@@ -17,13 +17,13 @@ Resource          ../../../../core/hang_hoa/danh_muc_list_action.robot
 
 *** Test Cases ***      Tên shop Tiki  Tên bảng giá      Mã hh
 Liên kết hh trong bảng giá chọn
-                        [Tags]          TIKIH
+                        [Tags]          TIKIH   TIKIH1
                         [Template]    mapapitk7
                         [Timeout]     3 minutes
                         KiotViet       Bảng giá Tiki     SIM001      TIKI1202
 
 Update công thức bảng giá
-                        [Tags]          TIKIH
+                        [Tags]          TIKIH   TIKIH2
                         [Template]    mapapitk8
                         [Timeout]     3 minutes
                         KiotViet       Bảng giá Tiki     HHCH02      20

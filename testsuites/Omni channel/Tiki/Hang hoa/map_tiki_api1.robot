@@ -17,7 +17,7 @@ Resource          ../../../../core/hang_hoa/danh_muc_list_action.robot
 
 *** Test Cases ***      Tên shop tiki   Loại hàng  Mã hh       Tên sp    Nhóm hàng   Giá bán   Tồn    Mã hh tiki
 Lien ket hang hoa
-                        [Tags]            TIKIH
+                        [Tags]            TIKIH    TIKIH16
                         [Template]    mapapitk1
                         [Timeout]     15 minutes
                         KiotViet        imei      tiki1        imei     Mỹ phẩm       75000       none    none    none    none    none     12324564991
@@ -28,7 +28,7 @@ Lien ket hang hoa
                         KiotViet        service   tiki6        dich vu     Mỹ phẩm       123000      none    none    none    none    none   243235356
 
 Tu dong lien ket hang hoa trung sku chua co lien ket va thay doi gia - sl
-                        [Tags]            TIKIH
+                        [Tags]            TIKIH   TIKIH17
                         [Template]    mapapitk3
                         [Timeout]     15 minutes
                         KiotViet        imei      54354554   imei     Mỹ phẩm       75000       none    none    none    none    none        85000     none

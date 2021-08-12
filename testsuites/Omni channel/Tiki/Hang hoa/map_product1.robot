@@ -18,25 +18,25 @@ Resource          ../../../../core/hang_hoa/danh_muc_list_action.robot
 
 *** Test Cases ***      Tên shop tiki        Mã hh         Tên sp       Nhóm hàng   Giá bán   Tồn    Mã hh tiki
 Lien ket hh o DMHH tab cap nhat
-                        [Tags]            TIKIH
+                        [Tags]            TIKIH   TIKIH12
                         [Template]    maphh7
                         [Timeout]     3 minutes
                         KiotViet              testtiki1       Test tiki     Mỹ phẩm     70000      25.56   TIKI01
 
 Lien ket hh o DMHH popup thao tac
-                        [Tags]            TIKIH
+                        [Tags]            TIKIH   TIKIH13
                         [Template]    maphh8
                         [Timeout]     3 minutes
                         KiotViet              testtiki1       Test tiki     Mỹ phẩm     55000         TIKI01
 
 Cap nhat hh trung SKU chua co lien ket voi hang dvt
-                        [Tags]            TIKIH
+                        [Tags]            TIKIH   TIKIH14
                         [Template]    maphh9
                         [Timeout]     3 minutes
                         KiotViet      testqdtk      75000       10.2     testqdtk1        135000      410E123       4
 
 Cap nhat hh trung SKU voi hang co lien ket
-                        [Tags]            TIKIH
+                        [Tags]            TIKIH   TIKIH15
                         [Template]    maphh10
                         [Timeout]     3 minutes
                         KiotViet           Testsp3        abcd   Mỹ phẩm     568888     59000     15     83284923959

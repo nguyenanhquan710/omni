@@ -26,7 +26,7 @@ Resource          ../../../../core/Giao_dich/hoa_don_list_action.robot
 
 
 *** Test Cases ***      Tên shop tiki       SP - SL               Giá bán             Giảm gía      Point             Tên KH        Địa chỉ           Thành phố     Khu vực         Phường xã             Điện thoại    Trạng thái
-Sync imei               [Tags]            TIKIO
+Sync imei               [Tags]            TIKIO    TIKIO1
                         [Template]    sync_tiki5
                         [Timeout]     20 minutes
                         KiotViet           ${list_prs_num}       ${list_giaban}     ${list_gg}      ${list_point}    Test kh tiki      1B Yết Kiêu     Hà Nội     Quận Hoàn Kiếm    Phường Trần Hưng Đạo     none    ${list_tiki1}

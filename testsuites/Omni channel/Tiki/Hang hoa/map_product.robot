@@ -18,12 +18,12 @@ Resource          ../../../../core/hang_hoa/danh_muc_list_action.robot
 
 *** Test Cases ***      Tên shop tiki             Mã hh         Tên sp          Nhóm hàng   Giá bán     Giá vốn   Tồn    Mã hh tiki
 Lien ket hh o Thiet Lap
-                        [Tags]            TIKIH
+                        [Tags]            TIKIH   TIKIH6
                         [Template]    maphh1
                         [Timeout]     3 minutes
                         KiotViet     TIKIMAP       Test map tiki     Mỹ phẩm     115000      70000     30    MM1111
 
-Xoa lien ket            [Tags]            TIKIH
+Xoa lien ket            [Tags]            TIKIH   TIKIH7
                         [Template]    maphh2
                         [Timeout]     3 minutes
                         KiotViet     TIKIMAP1       Test map tiki     Mỹ phẩm     125000      70000     40    MM1111

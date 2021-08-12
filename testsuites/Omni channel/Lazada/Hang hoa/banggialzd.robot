@@ -16,7 +16,7 @@ Resource          ../../../../core/hang_hoa/danh_muc_list_action.robot
 
 *** Test Cases ***      Tên shop lazada  Tên bảng giá      Mã hh
 Liên kết hh trong bảng giá chọn
-                        [Tags]          LZDH
+                        [Tags]          LZDH234433
                         [Template]    mapapilzd7
                         [Timeout]     3 minutes
                         TEST SELLER 3       Bảng giá Lazada     HTKM02       TE200

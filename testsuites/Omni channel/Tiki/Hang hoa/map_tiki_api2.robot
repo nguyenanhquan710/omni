@@ -17,7 +17,7 @@ Resource          ../../../../core/hang_hoa/danh_muc_list_action.robot
 
 *** Test Cases ***      Tên shop tiki   Loại hh    Mã hh      Tên sp   Nhóm hàng   Giá bán    Tồn    Mã hh tiki
 Tao moi hang hoa trung sku voi hang da co lien ket
-                        [Tags]            TIKIH
+                        [Tags]            TIKIH    TIKIH18
                         [Template]    mapapitk4
                         [Timeout]     10 minutes
                         KiotViet        imei      4533256     abc     Mỹ phẩm       75000       none    none    none    none    none
@@ -27,7 +27,7 @@ Tao moi hang hoa trung sku voi hang da co lien ket
                         KiotViet        manu      4533256      abc     Mỹ phẩm       132000       22.2    TPD025     2     TPD026    1
 
 Cap nhat hang hoa trung sku voi hang chua lien ket
-                        [Tags]            TIKIH
+                        [Tags]            TIKIH   TIKIH19
                         [Template]    mapapitk5
                         [Timeout]     10 minutes
                         KiotViet        imei      utiki13        imei     Mỹ phẩm       75000       none    none    none    none    none     09004092356788
@@ -38,7 +38,7 @@ Cap nhat hang hoa trung sku voi hang chua lien ket
                         KiotViet        service   utiki18        dich vu     Mỹ phẩm       123000      none    none    none    none    none   45442663
 
 Cap nhat hang hoa trung sku voi hang da co lien ket
-                        [Tags]           TIKIH
+                        [Tags]           TIKIH   TIKIH20
                         [Template]    mapapitk6
                         [Timeout]     10 minutes
                         KiotViet        imei      utiki7        imei     Mỹ phẩm       75000       none    none    none    none    none     4533256
