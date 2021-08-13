@@ -22,7 +22,7 @@ Resource          ../../../../core/hang_hoa/danh_muc_list_action.robot
 @{list_lzd3}     ready_to_ship   shipped     delivered
 
 *** Test Cases ***      Tên shop lazada      SP - GB         Tên KH      SDT          Địa chỉ        Khu vực         Phường xã    Xóa KH
-Create order            [Tags]        LZDO
+Create order            [Tags]        LZDO   LZDO1
                         [Template]    synlzd1
                         [Timeout]     15 minutes
                         TEST SELLER 3             ${dict_sp}         Hoa      0987456921    Hà Nội        Đống Đa         Yết Kiêu     True

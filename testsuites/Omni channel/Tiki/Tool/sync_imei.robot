@@ -59,14 +59,14 @@ sync_tiki5
     Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}
     :FOR      ${item_trangthai_tiki}   IN ZIP     ${list_trangthai_tiki}
     \     Update status delivery in Tiki order        ${get_ma_dh_tiki}    ${item_trangthai_tiki}
-    Wait Until Keyword Succeeds    10x    30s    Assert invoice omni succeed     ${ma_hd_kv}
+    Wait Until Keyword Succeeds    10x    40s    Assert invoice omni succeed     ${ma_hd_kv}
     #
     Log    chọn imei
     Reload Page
     Open popup Sync Tiki, Lazada, Shopee and search invoice code    ${ma_hd_kv}
     Choose imei in popup Sync Tiki, Lazada, Shopee    ${list_product}    ${imei_inlist}
     Click Element    ${button_omni_dongbo_tungdon}
-    Wait Until Keyword Succeeds    6x    20s    Assert invoice exist succeed   ${ma_hd_kv}
+    Wait Until Keyword Succeeds    6x    30s    Assert invoice exist succeed   ${ma_hd_kv}
     #
     Log   validate af ex
     Assert values by order code until succeed    ${ma_dh_kv}    ${ma_kh}    3    ${result_tongtienhang}    0    0
