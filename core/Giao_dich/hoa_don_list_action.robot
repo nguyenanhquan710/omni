@@ -141,6 +141,7 @@ Choose multi imei for product
     :FOR      ${item_imei}    IN ZIP    ${list_imei}
     \     ${xp_imei}     Format String    ${button_omni_imei}    ${item_imei}
     \     Click Element    ${xp_imei}
+    Wait Until Page Contains Element    ${button_omni_chon_imei_xong}     20s
     Click Element    ${button_omni_chon_imei_xong}
 
 Choose imei in popup Sync Tiki, Lazada, Shopee

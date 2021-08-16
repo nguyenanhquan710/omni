@@ -46,7 +46,7 @@ ${label_omni_ma_hd}   //strong[@class='txt-dark ng-binding']
 ${button_omni_chon_imei}    //a[contains(@ng-click,"vm.showpopup({0}")]      #0:id sp
 ${button_omni_imei}     //span[contains(text(),'{0}')]
 ${button_omni_tim_imei}     //div[@class='k-widget k-window k-window-custom k-window-serial kv-window']//input[@id='idTxtSearch']
-${button_omni_chon_imei_xong}   //div[@class='k-widget k-window k-window-custom k-window-serial kv-window']//button[@class='btn btn-success ng-binding'][contains(text(),'Xong')]
+${button_omni_chon_imei_xong}    //div[@kendo-window='serialtWindow']//i[@class='fa fa-check-square']
 ${button_omni_dongbo_tungdon}   //a[@class='txtGreen fas fa-sync-alt pull-right']
 ${button_omni_chon_lo}      //a[contains(text(),'Chọn lô')]
 ${textbox_omni_tim_lo}      //input[@id='idTxtSearchBatch']
