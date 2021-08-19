@@ -25,13 +25,13 @@ Resource          ../../../../core/Giao_dich/hoa_don_list_action.robot
 
 
 *** Test Cases ***      Tên shop tiki       SP - SL               Giá bán             Giảm gíá          Point             Tên KH          Địa chỉ        Thành phố     Khu vực         Phường xã             Điện thoại    Trạng thái
-Sync order              [Tags]            TIKIO
+Sync order              [Tags]            TIKIO   TIKIO4
                         [Template]    sync_tiki1
                         [Timeout]     15 minutes
                         KiotViet            ${list_prs_num1}       ${list_giaban1}     ${list_gg1}    ${list_point}     Test kh tiki      1B Yết Kiêu     Hà Nội     Quận Hoàn Kiếm    Phường Trần Hưng Đạo     none            True
                         KiotViet            ${list_prs_num1}       ${list_giaban1}     ${list_gg1}    ${list_point}     Test kh tiki      1B Yết Kiêu     Hà Nội     Quận Hoàn Kiếm    Phường Trần Hưng Đạo     0985214563      False
 
-Update order cancel     [Tags]          TIKIO
+Update order cancel     [Tags]          TIKIO    TIKIO5
                         [Template]    sync_tiki3
                         [Timeout]     10 minutes
                         KiotViet           ${list_prs_num1}       ${list_giaban1}     ${list_gg1}     ${list_point}       Test kh tiki      1B Yết Kiêu     Hà Nội     Quận Hoàn Kiếm    Phường Trần Hưng Đạo     none    canceled
@@ -50,6 +50,8 @@ sync_tiki1
     ${get_id_kh}   ${get_ma_kh}    Get customer id and code by number phone thr API   ${dien_thoai}
     Run Keyword If    ${get_id_kh}!=0 and '${gen_kh}'=='True'    Delete customer   ${get_id_kh}
     ${get_no_bf_execute}    ${get_tongban_bf_execute}    ${get_tongban_tru_trahang_bf_execute}    Run Keyword If    ${get_id_kh}!=0 and ${gen_kh}!=True    Get Customer Debt from API    ${get_ma_kh}
+    #Run Keyword If    ${get_id_kh}!=0     Delete customer   ${get_id_kh}    ELSE    Log   Ignore delete
+    #${get_no_bf_execute}    ${get_tongban_bf_execute}    ${get_tongban_tru_trahang_bf_execute}    Run Keyword If    ${get_ma_kh}!=0 and ${gen_kh}!=True    Get Customer Debt from API    ${get_ma_kh}
     #
     Log    tạo đơn đặt hàng tiki
     ${get_ma_dh_tiki}    Create order Tiki thr API     ${input_shop_tiki}  ${list_product_num}    ${list_price}     ${list_discount}     ${list_discount_point}  ${ten_kh}     ${dia_chi}   ${thanh_pho}    ${khu_vuc}      ${phuong_xa}   ${dien_thoai}
@@ -57,7 +59,6 @@ sync_tiki1
     ${ma_kh}      Set Variable    KHTIKI${get_ma_dh_tiki}
     ${result_ma_kh}   Set Variable If    '${gen_kh}'!='True' and ${get_id_kh}!=0   ${get_ma_kh}    ${ma_kh}
     Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}
-    #assert value order
     Log    validate af ex
     Assert values by order code until succeed    ${ma_dh_kv}    ${result_ma_kh}    1    ${result_tongtienhang}    0    0
     Assert delivery info by order code until succeed    ${ma_dh_kv}    TIKI    ${ten_kh}    ${dia_chi}   ${thanh_pho} - ${khu_vuc}    ${phuong_xa}

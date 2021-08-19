@@ -15,9 +15,9 @@ Lien ket              [Tags]               TIKI
                       KiotViet        ZY606          GHDT011
                       KiotViet        KPOS-XL-2302          GHDU001
                       KiotViet        KPOS-XL-5500A          GHDI002
-                      #KiotViet        1512314992784          GHDI003
+                      KiotViet        0099238232HH          GHDI003
                       KiotViet        KPOS-B06          TPG01
-                      #KiotViet        8186838883830          TPG02
-                      #KiotViet        4567221369577          TPG03
-                      #KiotViet        3354787661808          HHCH02
-                      #KiotViet        4086977163067          SIM002
+                      KiotViet        TIKIMAP3          TPG02
+                      KiotViet        MATCAMBIEN          TPG03
+                      KiotViet        sencayvuonginox-20          HHCH02
+                      KiotViet        667567          SIM002

@@ -20,33 +20,33 @@ Tao moi hang hoa trung sku voi hang da co lien ket
                         [Tags]            TIKIH    TIKIH18
                         [Template]    mapapitk4
                         [Timeout]     10 minutes
-                        KiotViet        imei      4533256     abc     Mỹ phẩm       75000       none    none    none    none    none
-                        KiotViet        lodate    4533256     abc     Mỹ phẩm       123000       none    none    none    none    none
-                        KiotViet        combo     4533256    abc     Mỹ phẩm       36000       43.36    TPD025     2    TPD026    1
-                        KiotViet        unit      4533256   abc     Mỹ phẩm       96000       33.98    4533256-1    4    none    none
-                        KiotViet        manu      4533256      abc     Mỹ phẩm       132000       22.2    TPD025     2     TPD026    1
+                        KiotViet        imei      SPKV020     abc     Mỹ phẩm       75000       none    none    none    none    none
+                        KiotViet        lodate    SPKV020     abc     Mỹ phẩm       123000       none    none    none    none    none
+                        KiotViet        combo     SPKV020    abc     Mỹ phẩm       36000       43.36    TPD025     2    TPD026    1
+                        KiotViet        unit      SPKV020   abc     Mỹ phẩm       96000       33.98    SPKV020-1    4    none    none
+                        KiotViet        manu      SPKV020      abc     Mỹ phẩm       132000       22.2    TPD025     2     TPD026    1
 
 Cap nhat hang hoa trung sku voi hang chua lien ket
                         [Tags]            TIKIH   TIKIH19
                         [Template]    mapapitk5
                         [Timeout]     10 minutes
-                        KiotViet        imei      utiki13        imei     Mỹ phẩm       75000       none    none    none    none    none     09004092356788
-                        KiotViet        lodate    utiki14        lodate     Mỹ phẩm       123000      none    none    none    none    none    34252222
-                        KiotViet        combo     utiki15        combo     Mỹ phẩm       36000       43.36    TPD025     2    TPD026    1     7888
-                        KiotViet        unit      utiki16        dvt     Mỹ phẩm       96000       33.98    tiki16-1    4    none    none    16111852
-                        KiotViet         manu     utiki17        sx     Mỹ phẩm       132000       22.2    TPD025     2     TPD026    1    8900
-                        KiotViet        service   utiki18        dich vu     Mỹ phẩm       123000      none    none    none    none    none   45442663
+                        KiotViet        imei      utiki13        imei     Mỹ phẩm       75000       none    none    none    none    none     KINH01
+                        KiotViet        lodate    utiki14        lodate     Mỹ phẩm       123000      none    none    none    none    none    0099238232HH
+                        KiotViet        combo     utiki15        combo     Mỹ phẩm       36000       43.36    TPD025     2    TPD026    1     990083NH
+                        KiotViet        unit      utiki16        dvt     Mỹ phẩm       96000       33.98    tiki16-1    4    none    none    0192912823KM
+                        KiotViet         manu     utiki17        sx     Mỹ phẩm       132000       22.2    TPD025     2     TPD026    1    GAUGUA
+                        KiotViet        service   utiki18        dich vu     Mỹ phẩm       123000      none    none    none    none    none   123HTYHFF
 
 Cap nhat hang hoa trung sku voi hang da co lien ket
                         [Tags]           TIKIH   TIKIH20
                         [Template]    mapapitk6
                         [Timeout]     10 minutes
-                        KiotViet        imei      utiki7        imei     Mỹ phẩm       75000       none    none    none    none    none     4533256
-                        KiotViet        lodate    utiki8        lodate     Mỹ phẩm       123000      none    none    none    none    none    4533256
-                        KiotViet        combo     utiki9        combo     Mỹ phẩm       36000       43.36    TPD025     2    TPD026    1     4533256
-                        KiotViet        unit      utiki10        dvt     Mỹ phẩm       96000       33.98    tiki10-1    4    none    none    4533256
-                        KiotViet         manu     utiki11        sx     Mỹ phẩm       132000       22.2    TPD025     2     TPD026    1    4533256
-                        KiotViet        service   utiki12        dich vu     Mỹ phẩm       123000      none    none    none    none    none   4533256
+                        KiotViet        imei      utiki7        imei     Mỹ phẩm       75000       none    none    none    none    none     SPKV020
+                        KiotViet        lodate    utiki8        lodate     Mỹ phẩm       123000      none    none    none    none    none    SPKV020
+                        KiotViet        combo     utiki9        combo     Mỹ phẩm       36000       43.36    TPD025     2    TPD026    1     SPKV020
+                        KiotViet        unit      utiki10        dvt     Mỹ phẩm       96000       33.98    tiki10-1    4    none    none    SPKV020
+                        KiotViet         manu     utiki11        sx     Mỹ phẩm       132000       22.2    TPD025     2     TPD026    1    SPKV020
+                        KiotViet        service   utiki12        dich vu     Mỹ phẩm       123000      none    none    none    none    none   SPKV020
 
 *** Keywords ***
 mapapitk4

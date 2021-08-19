@@ -21,29 +21,29 @@ Lien ket hh o Thiet Lap
                         [Tags]            TIKIH   TIKIH6
                         [Template]    maphh1
                         [Timeout]     3 minutes
-                        KiotViet     TIKIMAP       Test map tiki     Mỹ phẩm     115000      70000     30    MM1111
+                        KiotViet     TIKIMAP       Test map tiki     Mỹ phẩm     115000      70000     30    12111841
 
 Xoa lien ket            [Tags]            TIKIH   TIKIH7
                         [Template]    maphh2
                         [Timeout]     3 minutes
-                        KiotViet     TIKIMAP1       Test map tiki     Mỹ phẩm     125000      70000     40    MM1111
+                        KiotViet     TIKIMAP1       Test map tiki     Mỹ phẩm     125000      70000     40    12111841
 
-Tu dong lien kiet       [Tags]            TIKIH
+Tu dong lien kiet       [Tags]            TIKIH   TIKIH8
                         [Template]    maphh3
                         [Timeout]     3 minutes
                         KiotViet     54654747MM       Test tiki       Mỹ phẩm     95000      70000     35
 
-Thay doi gia - sl       [Tags]            TIKIH
+Thay doi gia - sl       [Tags]            TIKIH   TIKIH9
                         [Template]    maphh4
                         [Timeout]     3 minutes
                         KiotViet     SKU01   TIKIMAP3       Test tiki       Mỹ phẩm     75000      70000     75      99000     110
 
-Tao gd ban hang         [Tags]            TIKIH
+Tao gd ban hang         [Tags]            TIKIH   TIKIH10
                         [Template]    maphh5
                         [Timeout]     3 minutes
                         KiotViet     ${dict_sp}    1000
 
-Tao gd nhap hang        [Tags]            TIKIH
+Tao gd nhap hang        [Tags]            TIKIH   TIKIH11
                         [Template]    maphh6
                         [Timeout]     3 minutes
                         KiotViet     ${dict_sp}

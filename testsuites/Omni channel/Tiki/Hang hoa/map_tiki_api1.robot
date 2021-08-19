@@ -20,22 +20,22 @@ Lien ket hang hoa
                         [Tags]            TIKIH    TIKIH16
                         [Template]    mapapitk1
                         [Timeout]     15 minutes
-                        KiotViet        imei      tiki1        imei     Mỹ phẩm       75000       none    none    none    none    none     12324564991
-                        KiotViet        lodate    tiki2        lodate     Mỹ phẩm       123000      none    none    none    none    none    111111111111
-                        KiotViet        combo     tiki3        cpmbo     Mỹ phẩm       36000       43.36    TPD025     2    TPD026    1     38812883MMN
-                        KiotViet        unit      tiki4        dvt     Mỹ phẩm       96000       33.98    tiki4-1    4    none    none    444551
-                        KiotViet        manu      tiki5        sx     Mỹ phẩm       132000       22.2    TPD025     2     TPD026    1    77327373
-                        KiotViet        service   tiki6        dich vu     Mỹ phẩm       123000      none    none    none    none    none   243235356
+                        KiotViet        imei      tiki1        imei     Mỹ phẩm       75000       none    none    none    none    none     TIKI12110
+                        KiotViet        lodate    tiki2        lodate     Mỹ phẩm       123000      none    none    none    none    none    TIKI1301
+                        KiotViet        combo     tiki3        cpmbo     Mỹ phẩm       36000       43.36    TPD025     2    TPD026    1     TIKI1203
+                        KiotViet        unit      tiki4        dvt     Mỹ phẩm       96000       33.98    tiki4-1    4    none    none    TIKI1103
+                        KiotViet        manu      tiki5        sx     Mỹ phẩm       132000       22.2    TPD025     2     TPD026    1    TIKI1102
+                        KiotViet        service   tiki6        dich vu     Mỹ phẩm       123000      none    none    none    none    none   TIKI003
 
 Tu dong lien ket hang hoa trung sku chua co lien ket va thay doi gia - sl
                         [Tags]            TIKIH   TIKIH17
                         [Template]    mapapitk3
                         [Timeout]     15 minutes
-                        KiotViet        imei      54354554   imei     Mỹ phẩm       75000       none    none    none    none    none        85000     none
-                        KiotViet        lodate    49394JJJ   lodate     Mỹ phẩm       123000      none    none    none    none    none      133000     none
-                        KiotViet        combo     544433213   combo     Mỹ phẩm       36000       43.36    TPD025     2    TPD026    1      40000     none
-                        KiotViet        unit      73427488356HSDSD   dvt     Mỹ phẩm       96000       33.98    73427488356HSDSD-1    4    none    none     100000      35.96
-                        KiotViet        manu      3523627   sx     Mỹ phẩm       132000       22.8    TPD025     2     TPD026    1        140000        30
+                        KiotViet        imei      TIKI002   imei     Mỹ phẩm       75000       none    none    none    none    none        85000     none
+                        KiotViet        lodate    TIKI001   lodate     Mỹ phẩm       123000      none    none    none    none    none      133000     none
+                        KiotViet        combo     TMDT02   combo     Mỹ phẩm       36000       43.36    TPD025     2    TPD026    1      40000     none
+                        KiotViet        unit      TEST01   dvt     Mỹ phẩm       96000       33.98    TEST01-1    4    none    none     100000      35.96
+                        KiotViet        manu      SK111   sx     Mỹ phẩm       132000       22.8    TPD025     2     TPD026    1        140000        30
 
 *** Keywords ***
 mapapitk1

@@ -128,7 +128,7 @@ Validate invoice by customer infor
 
 Open popup Sync Tiki, Lazada, Shopee and search invoice code
     [Arguments]   ${invoice_code}
-    Wait Until Page Contains Element    ${button_omni_dongbo}     30s
+    Wait Until Page Contains Element    ${button_omni_dongbo}     20s
     Click Element    ${button_omni_dongbo}
     Wait Until Page Contains Element    ${textbox_omni_search_theo_mahd}     30s
     Input data    ${textbox_omni_search_theo_mahd}    ${invoice_code}

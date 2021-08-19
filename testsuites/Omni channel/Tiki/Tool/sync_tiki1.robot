@@ -29,7 +29,7 @@ Resource          ../../../prepare/Hang_hoa/Sources/hanghoa.robot
 @{list_tiki9}    picking     packaging    finished_packing      ready_to_ship      handover_to_partner    returned
 
 *** Test Cases ***       Tên shop tiki        SP - SL               Giá bán             Giảm gía       Point             Tên KH        Địa chỉ           Thành phố     Khu vực         Phường xã             Điện thoại    Trạng thái
-Update order            [Tags]            TIKIO
+Update order            [Tags]            TIKIO   TIKIO3
                         [Template]    sync_tiki2
                         [Timeout]    60 minutes
                         KiotViet            ${list_prs_num}       ${list_giaban}     ${list_gg}         ${list_point}     Test kh tiki      1B Yết Kiêu     Hà Nội     Quận Hoàn Kiếm    Phường Trần Hưng Đạo     none    ${list_tiki1}
@@ -62,10 +62,10 @@ sync_tiki2
     ${ma_dh_kv}   Set Variable    DHTIKI_${get_ma_dh_tiki}
     ${ma_hd_kv}   Set Variable    HDTIKI_${get_ma_dh_tiki}
     ${ma_kh}      Set Variable    KHTIKI${get_ma_dh_tiki}
-    Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}
+    Wait Until Keyword Succeeds    3x    50s    Assert order exist succeed    ${ma_dh_kv}
     :FOR      ${item_trangthai_tiki}   IN ZIP     ${list_trangthai_tiki}
     \     Update status delivery in Tiki order        ${get_ma_dh_tiki}    ${item_trangthai_tiki}
-    Wait Until Keyword Succeeds    10x    30s    Assert invoice exist succeed    ${ma_hd_kv}
+    Wait Until Keyword Succeeds    10x    50s    Assert invoice exist succeed    ${ma_hd_kv}
     #
     Log    validate af ax
     Assert values by order code until succeed    ${ma_dh_kv}    ${ma_kh}    3    ${result_tongtienhang}    0    0
@@ -76,4 +76,4 @@ sync_tiki2
     #
     Delete invoice by invoice code    ${ma_hd_kv}
     Delete order frm Order code    ${ma_dh_kv}
-    Delete customer by Customer Code    ${ma_kh}
+    #Delete customer by Customer Code    ${ma_kh}

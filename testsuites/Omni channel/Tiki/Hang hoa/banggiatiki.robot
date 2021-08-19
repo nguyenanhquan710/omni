@@ -29,19 +29,19 @@ Update công thức bảng giá
                         KiotViet       Bảng giá Tiki     HHCH02      20
 
 Update giá của bảng giá phụ thuộc
-                        [Tags]         TIKIH
+                        [Tags]         TIKIH   TIKIH3
                         [Template]    mapapitk9
                         [Timeout]     3 minutes
                         KiotViet      Bảng giá Tiki   HHCH02      10000
 
 Thêm hh vào bảng giá
-                        [Tags]          TIKIH
+                        [Tags]          TIKIH   TIKIH4
                         [Template]    mapapitk10
                         [Timeout]     3 minutes
                         KiotViet      Bảng giá Tiki   SIM002      10000
 
 Xóa hh khỏi bảng giá
-                        [Tags]          TIKIH
+                        [Tags]          TIKIH   TIKIH5
                         [Template]    mapapitk11
                         [Timeout]     3 minutes
                         KiotViet      Bảng giá Tiki   SIM002      10000
