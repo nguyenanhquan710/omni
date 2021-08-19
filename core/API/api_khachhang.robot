@@ -16,7 +16,8 @@ Resource          ../Doi_Tac/khachhang_list_action.robot
 
 *** Variables ***
 ${endpoint_khachhang}    /customers?format=json&Includes=TotalInvoiced&Includes=Location&Includes=WardName&ForManageScreen=true&ForSummaryRow=true&UsingTotalApi=true&UsingStoreProcedure=false&SwitchToOrmLite=true&%24inlinecount=allpage
-${endpoint_khachhang_info}    /customers?format=json&Includes=Location&Includes=WardName&ForManageScreen=true&%24top=15&%24filter=IsActive+eq+true
+#${endpoint_khachhang_info}    /customers?format=json&Includes=Location&Includes=WardName&ForManageScreen=true&%24top=15&%24filter=IsActive+eq+true
+${endpoint_khachhang_info}    /customers?format=json&Includes=TotalInvoiced&Includes=Location&Includes=WardName&ForManageScreen=true&ForSummaryRow=true&UsingTotalApi=true&UsingStoreProcedure=false&SwitchToOrmLite=true&%24inlinecount=allpages
 ${endpoint_tab_nocanthu}    /customers/{0}/debt?format=json&GroupCode=true&%24inlinecount=allpages&%24top=5    # 0: khach hang id
 ${endpoint_tab_lichsu_bantrahang}    /customers/{0}/transactionhistory?format=json&%24inlinecount=allpages&%24top=5    #id khách hàng
 ${value_tab_nocanthu_hoadon_trangthai}    3
