@@ -21,13 +21,13 @@ Lien ket hh o DMHH tab cap nhat
                         [Tags]            TIKIH   TIKIH12
                         [Template]    maphh7
                         [Timeout]     3 minutes
-                        KiotViet              testtiki1       Test tiki     Mỹ phẩm     70000      25.56   TIKI01
+                        KiotViet              testtiki1       Test tiki     Mỹ phẩm     70000      25.56   TIKI1101
 
 Lien ket hh o DMHH popup thao tac
                         [Tags]            TIKIH   TIKIH13
                         [Template]    maphh8
                         [Timeout]     3 minutes
-                        KiotViet              testtiki1       Test tiki     Mỹ phẩm     55000         TIKI01
+                        KiotViet              testtiki1       Test tiki     Mỹ phẩm     55000         TIKI1101
 
 Cap nhat hh trung SKU chua co lien ket voi hang dvt
                         [Tags]            TIKIH   TIKIH14
@@ -39,7 +39,7 @@ Cap nhat hh trung SKU voi hang co lien ket
                         [Tags]            TIKIH   TIKIH15
                         [Template]    maphh10
                         [Timeout]     3 minutes
-                        KiotViet           Testsp3        abcd   Mỹ phẩm     568888     59000     15     83284923959
+                        KiotViet           Testsp3        abcd   Mỹ phẩm     TIKI102       83284923959
 
 *** Keywords ***
 maphh7
@@ -110,11 +110,14 @@ maphh9
     Delete list product if list product is visible thr API    ${list_pr}
 
 maphh10
-    [Arguments]     ${shop_tiki}     ${ma_hh}    ${ten_sp}    ${ten_nhom}     ${ma_hh_Tiki}   ${gia_ban}      ${ton}   ${ma_hh_up}
+    [Arguments]     ${shop_tiki}     ${ma_hh}    ${ten_sp}    ${ten_nhom}     ${ma_hh_Tiki}      ${ma_hh_up}
     ${list_pr}      Create List    ${ma_hh}     ${ma_hh_up}
     Delete list product if list product is visible thr API    ${list_pr}
     ${get_channel_id}      Get Tiki channel id thr API    ${shop_tiki}
     ${get_cur_date}     Get Current Date    result_format=%Y-%m-%d %H:%M:%S
+    ${giaban_random}    Generate Random String      2     [NUMBERS]
+    ${ton}    Generate Random String      2     [NUMBERS]
+    ${gia_ban}    Set Variable    1${giaban_random}000
     Add imei product thr API     ${ma_hh}    ${ten_sp}    ${ten_nhom}    ${gia_ban}
     Mapping product with Tiki thr API     ${shop_tiki}      ${ma_hh_Tiki}    ${ma_hh}
     #
