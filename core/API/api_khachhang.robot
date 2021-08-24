@@ -139,6 +139,16 @@ Get info customer frm API
     ${get_phuongxa_kh}    Get data from API    ${endpoint_khachhang}    ${jsonpath_phuongxa_kh}
     Return From Keyword    ${get_ten_kh}    ${get_dienthoai_kh}    ${get_diachi_kh}    ${get_khuvuc_kh}    ${get_phuongxa_kh}
 
+Get customer code by ma dh frm API
+    [Arguments]    ${input_ma_dh}
+    [Timeout]    5 mins
+    ${jsonpath_id_dh}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
+    ${get_id_dh}    Get data from API    ${endpoint_order}    ${jsonpath_id_dh}
+    ${endpoint_orderdetail}    Format String    ${endpoint_order_detail}    ${get_id_dh}
+    ${get_resp}    Get Request and return body    ${endpoint_orderdetail}
+    ${get_ma_kh}    Get data from response json    ${get_resp}      $..Customer.Code
+    Return From Keyword    ${get_ma_kh}
+
 Validate info customer on invoice delivery
     [Arguments]    ${input_ma_kh}
     [Timeout]    5 mins
@@ -865,8 +875,8 @@ Update info customer
 Get customer id and code by number phone thr API
     [Arguments]    ${input_sdt_kh}
     [Timeout]    5 mins
-    ${jsonpath_id_kh}    Format String    $..Data[?(@.SearchNumber=='{0}')].Id    ${input_sdt_kh}
-    ${jsonpath_ma_kh}    Format String    $..Data[?(@.SearchNumber=='{0}')].Code    ${input_sdt_kh}
+    ${jsonpath_id_kh}    Format String    $..Data[?(@.ContactNumber=='{0}')].Id    ${input_sdt_kh}
+    ${jsonpath_ma_kh}    Format String    $..Data[?(@.ContactNumber=='{0}')].Code    ${input_sdt_kh}
     ${get_resp}   Get Request and return body    ${endpoint_khachhang}
     ${get_id_kh}    Get data from response json    ${get_resp}   ${jsonpath_id_kh}
     ${get_ma_kh}    Get data from response json    ${get_resp}    ${jsonpath_ma_kh}
@@ -932,3 +942,20 @@ Delete customer by phone number thr API
     [Arguments]     ${dien_thoai}
     ${get_id_kh}   ${get_ma_kh}    Get customer id and code by number phone thr API   ${dien_thoai}
     Run Keyword If    ${get_id_kh}!=0     Delete customer   ${get_id_kh}
+
+
+Get customer infor by customer code thr API
+    [Arguments]    ${input_ma_kh}
+    [Timeout]    5 mins
+    ${jsonpath_ten_kh}    Format String    $..Data[?(@.Code=='{0}')].Name    ${input_ma_kh}
+    ${jsonpath_sdt_kh}    Format String    $..Data[?(@.Code=='{0}')].ContactNumber    ${input_ma_kh}
+    ${get_resp}   Get Request and return body    ${endpoint_khachhang}
+    ${get_ten_kh}    Get data from response json    ${get_resp}   ${jsonpath_ten_kh}
+    ${get_sdt_kh}    Get data from response json    ${get_resp}    ${jsonpath_sdt_kh}
+    Return From Keyword    ${get_ten_kh}   ${get_sdt_kh}
+
+Assert customer info
+    [Arguments]     ${input_ma_kh}  ${input_ten_kh}   ${input_sdt_kh}
+    ${get_ten_kh}   ${get_sdt_kh}   Get customer infor by customer code thr API    ${input_ma_kh}
+    Should Be Equal As Strings    ${get_ten_kh}    ${input_ten_kh}
+    Should Be Equal As Strings    ${get_sdt_kh}    ${input_sdt_kh}
