@@ -19,33 +19,33 @@ Tao moi hang hoa trung sku voi hang da co lien ket
                         [Tags]      LZD   LZDH
                         [Template]    mapapilzd4
                         [Timeout]     10 minutes
-                        TEST SELLER 3        imei      V9     abc     Mỹ phẩm       75000       none    none    none    none    none
-                        TEST SELLER 3        lodate    V9     abc     Mỹ phẩm       123000       none    none    none    none    none
-                        TEST SELLER 3        combo     V9    abc     Mỹ phẩm       36000       43.36    TPD025     2    TPD026    1
-                        TEST SELLER 3        unit      V9   abc     Mỹ phẩm       96000       33.98    V9-1    4    none    none
-                        TEST SELLER 3        manu      V9      abc     Mỹ phẩm       132000       22.2    TPD025     2     TPD026    1
+                        VKAM - VI TEST        imei      V9     abc     Mỹ phẩm       75000       none    none    none    none    none
+                        VKAM - VI TEST        lodate    V9     abc     Mỹ phẩm       123000       none    none    none    none    none
+                        VKAM - VI TEST        combo     V9    abc     Mỹ phẩm       36000       43.36    TPD025     2    TPD026    1
+                        VKAM - VI TEST        unit      V9   abc     Mỹ phẩm       96000       33.98    V9-1    4    none    none
+                        VKAM - VI TEST        manu      V9      abc     Mỹ phẩm       132000       22.2    TPD025     2     TPD026    1
 
 Cap nhat hang hoa trung sku voi hang chua lien ket
                         [Tags]      LZD   LZDH
                         [Template]    mapapilzd5
                         [Timeout]     10 minutes
-                        TEST SELLER 3        imei      ulazada13        imei     Mỹ phẩm       75000       none    none    none    none    none     HH360
-                        TEST SELLER 3        lodate    ulazada14        lodate     Mỹ phẩm       123000      none    none    none    none    none    SP000095
-                        TEST SELLER 3        combo     ulazada15        combo     Mỹ phẩm       36000       43.36    TPD025     2    TPD026    1     XL – 5500A
-                        TEST SELLER 3        unit      ulazada16        dvt     Mỹ phẩm       96000       33.98    lazada16-1    4    none    none    L-50C
-                        TEST SELLER 3         manu     ulazada17        sx     Mỹ phẩm       132000       22.2    TPD025     2     TPD026    1    OPR-2001
-                        TEST SELLER 3        service   ulazada18        dich vu     Mỹ phẩm       123000      none    none    none    none    none   OPR-3201Z
+                        VKAM - VI TEST        imei      ulazada13        imei     Mỹ phẩm       75000       none    none    none    none    none     HH360
+                        VKAM - VI TEST        lodate    ulazada14        lodate     Mỹ phẩm       123000      none    none    none    none    none    SP000095
+                        VKAM - VI TEST        combo     ulazada15        combo     Mỹ phẩm       36000       43.36    TPD025     2    TPD026    1     XL – 5500A
+                        VKAM - VI TEST        unit      ulazada16        dvt     Mỹ phẩm       96000       33.98    lazada16-1    4    none    none    L-50C
+                        VKAM - VI TEST         manu     ulazada17        sx     Mỹ phẩm       132000       22.2    TPD025     2     TPD026    1    OPR-2001
+                        VKAM - VI TEST        service   ulazada18        dich vu     Mỹ phẩm       123000      none    none    none    none    none   OPR-3201Z
 
 Cap nhat hang hoa trung sku voi hang da co lien ket
                         [Tags]     LZD   LZDH
                         [Template]    mapapilzd6
                         [Timeout]     10 minutes
-                        TEST SELLER 3        imei      ulazada7        imei     Mỹ phẩm       75000       none    none    none    none    none     V9
-                        TEST SELLER 3        lodate    ulazada8        lodate     Mỹ phẩm       123000      none    none    none    none    none    V9
-                        TEST SELLER 3        combo     ulazada9        combo     Mỹ phẩm       36000       43.36    TPD025     2    TPD026    1     V9
-                        TEST SELLER 3        unit      ulazada10        dvt     Mỹ phẩm       96000       33.98    lazada10-1    4    none    none    V9
-                        TEST SELLER 3         manu     ulazada11        sx     Mỹ phẩm       132000       22.2    TPD025     2     TPD026    1    V9
-                        TEST SELLER 3        service   ulazada12        dich vu     Mỹ phẩm       123000      none    none    none    none    none   V9
+                        VKAM - VI TEST        imei      ulazada7        imei     Mỹ phẩm       75000       none    none    none    none    none     V9
+                        VKAM - VI TEST        lodate    ulazada8        lodate     Mỹ phẩm       123000      none    none    none    none    none    V9
+                        VKAM - VI TEST        combo     ulazada9        combo     Mỹ phẩm       36000       43.36    TPD025     2    TPD026    1     V9
+                        VKAM - VI TEST        unit      ulazada10        dvt     Mỹ phẩm       96000       33.98    lazada10-1    4    none    none    V9
+                        VKAM - VI TEST         manu     ulazada11        sx     Mỹ phẩm       132000       22.2    TPD025     2     TPD026    1    V9
+                        VKAM - VI TEST        service   ulazada12        dich vu     Mỹ phẩm       123000      none    none    none    none    none   V9
 
 *** Keywords ***
 mapapilzd4

@@ -21,32 +21,32 @@ Lien ket hh o Thiet lap
                         [Tags]         LZDH
                         [Template]    maplzd1
                         [Timeout]     3 minutes
-                        TEST SELLER 3                 LZDMAP       Test map lazada     Mỹ phẩm     122000      70000     30     DEN-BAN
+                        VKAM - VI TEST                 LZDMAP       Test map lazada     Mỹ phẩm     122000      70000     30     DEN-BAN
 
 Xoa lien ket            [Tags]         LZDH
                         [Template]    maplzd2
                         [Timeout]     3 minutes
-                        TEST SELLER 3              LZDMAP       Test map lazada     Mỹ phẩm     125000      70000     40     DEN-BAN
+                        VKAM - VI TEST              LZDMAP       Test map lazada     Mỹ phẩm     125000      70000     40     DEN-BAN
 
 Tu dong lien kiet       [Tags]         LZDH
                         [Template]    maplzd3
                         [Timeout]     3 minutes
-                        TEST SELLER 3                 SP000134       Test lazada       Mỹ phẩm     95000      35
+                        VKAM - VI TEST                 SP000134       Test lazada       Mỹ phẩm     95000      35
 
 Thay doi gia - sl       [Tags]         LZDH
                         [Template]    maplzd4
                         [Timeout]     3 minutes
-                        TEST SELLER 3              DEN-BAN       LZDMAP       Test lazada       Mỹ phẩm     75000      70000     75      99000     110
+                        VKAM - VI TEST              DEN-BAN       LZDMAP       Test lazada       Mỹ phẩm     75000      70000     75      99000     110
 
 Tao gd ban hang         [Tags]         LZDH
                         [Template]    maplzd5
                         [Timeout]     9 minutes
-                        TEST SELLER 3       ${dict_sp}    1000
+                        VKAM - VI TEST       ${dict_sp}    1000
 
 Tao gd nhap hang        [Tags]         LZDH
                         [Template]    maplzd6
                         [Timeout]     9 minutes
-                        TEST SELLER 3     ${dict_sp}
+                        VKAM - VI TEST     ${dict_sp}
 
 *** Keywords ***
 maplzd1

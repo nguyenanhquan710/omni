@@ -19,31 +19,31 @@ Liên kết hh trong bảng giá chọn
                         [Tags]          LZDH234433
                         [Template]    mapapilzd7
                         [Timeout]     3 minutes
-                        TEST SELLER 3       Bảng giá Lazada     HTKM02       TE200
+                        VKAM - VI TEST       Bảng giá Lazada     HTKM02       TE200
 
 Update công thức bảng giá
                         [Tags]          LZDH
                         [Template]    mapapilzd8
                         [Timeout]     3 minutes
-                        TEST SELLER 3       Bảng giá Lazada     HTKM01      20
+                        VKAM - VI TEST       Bảng giá Lazada     HTKM01      20
 
 Update giá của bảng giá phụ thuộc
                         [Tags]          LZDH
                         [Template]    mapapilzd9
                         [Timeout]     3 minutes
-                        TEST SELLER 3      Bảng giá Lazada     HTKM01      10000
+                        VKAM - VI TEST      Bảng giá Lazada     HTKM01      10000
 
 Thêm hh vào bảng giá
                         [Tags]          LZDH
                         [Template]    mapapilzd10
                         [Timeout]     3 minutes
-                        TEST SELLER 3      Bảng giá Lazada   TP232      10000
+                        VKAM - VI TEST      Bảng giá Lazada   TP232      10000
 
 Xóa hh khỏi bảng giá
                         [Tags]          LZDH
                         [Template]    mapapilzd11
                         [Timeout]     3 minutes
-                        TEST SELLER 3      Bảng giá Lazada   TP232      10000
+                        VKAM - VI TEST      Bảng giá Lazada   TP232      10000
 
 *** Keywords ***
 mapapilzd7

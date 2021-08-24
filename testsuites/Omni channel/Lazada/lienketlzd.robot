@@ -17,7 +17,7 @@ Resource         ../../../core/Shopee_UAT/shopee_banhang_action.robot
 *** Test Cases ***      Retailer               Tài khoản LZD                     Mật khẩu      Tên shop LZD
 Liên kết lazada             [Tags]      LKKB
                         [Template]    lklzd
-                        autotmdt${env}        linh.hd@citigovietnam.com         Acd123456      TEST SELLER 3
+                        autotmdt${env}        linh.hd@citigovietnam.com         Acd123456      VKAM - VI TEST
 
 *** Keywords ***
 lklzd

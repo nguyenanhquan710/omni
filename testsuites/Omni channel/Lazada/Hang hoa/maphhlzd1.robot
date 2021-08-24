@@ -23,25 +23,25 @@ Map product o DMHH > tab Lien ket kenh ban
                         [Tags]           LZDH
                         [Template]    maplzd7
                         [Timeout]     3 minutes
-                        TEST SELLER 3             Tetsplz1       Test Lazada     Mỹ phẩm     70000      sense4
+                        VKAM - VI TEST             Tetsplz1       Test Lazada     Mỹ phẩm     70000      sense4
 
 Map product o DMHH > Thao tac Lien ket kenh ban
                         [Tags]           LZDH
                         [Template]    maplzd8
                         [Timeout]     3 minutes
-                        TEST SELLER 3              Tetsplz1       Test Lazada     Mỹ phẩm     55000      sense4
+                        VKAM - VI TEST              Tetsplz1       Test Lazada     Mỹ phẩm     55000      sense4
 
 Cap nhat hh trung SKU chua co lien ket voi hang dvt
                         [Tags]           LZDH
                         [Template]    maplzd9
                         [Timeout]     3 minutes
-                        TEST SELLER 3             LZDQD      LZDQD1           5900        4
+                        VKAM - VI TEST             LZDQD      LZDQD1           5900        4
 
 Cap nhat hh trung SKU voi hang co lien ket
                         [Tags]           LZDH
                         [Template]    maplzd10
                         [Timeout]     3 minutes
-                        TEST SELLER 3            Tetsplz2        abcd   Mỹ phẩm     SP000094     SP000126
+                        VKAM - VI TEST            Tetsplz2        abcd   Mỹ phẩm     SP000094     SP000126
 
 *** Keywords ***
 maplzd7

@@ -18,22 +18,22 @@ Lien ket hang hoa
                         [Tags]         LZDH
                         [Template]    mapapilzd1
                         [Timeout]     15 minutes
-                        TEST SELLER 3        imei      lazada1        imei     Mỹ phẩm       75000.52       none    none    none    none    none      410E
-                        TEST SELLER 3        lodate    lazada2        lodate     Mỹ phẩm       123000.96      none    none    none    none    none    410F
-                        TEST SELLER 3        combo     lazada3        combo     Mỹ phẩm       36000       43.36    TPD025     2    TPD026    1       SP000110
-                        TEST SELLER 3        unit      lazada4        dvt     Mỹ phẩm       96000       33.98    lazada4-1    4    none    none    Otek M437RB
-                        TEST SELLER 3        manu      lazada5        sx     Mỹ phẩm       132000.11       22.2    TPD025     2     TPD026    1    Otek M437RC
-                        TEST SELLER 3        service   lazada6        dich vu     Mỹ phẩm       123000      none    none    none    none    none   Otek M437RD
+                        VKAM - VI TEST        imei      lazada1        imei     Mỹ phẩm       75000.52       none    none    none    none    none      410E
+                        VKAM - VI TEST        lodate    lazada2        lodate     Mỹ phẩm       123000.96      none    none    none    none    none    7319800199
+                        VKAM - VI TEST        combo     lazada3        combo     Mỹ phẩm       36000       43.36    TPD025     2    TPD026    1       SP000110
+                        VKAM - VI TEST        unit      lazada4        dvt     Mỹ phẩm       96000       33.98    lazada4-1    4    none    none    Otek M437RB
+                        VKAM - VI TEST        manu      lazada5        sx     Mỹ phẩm       132000.11       22.2    TPD025     2     TPD026    1    Otek M437RC
+                        VKAM - VI TEST        service   lazada6        dich vu     Mỹ phẩm       123000      none    none    none    none    none   Otek M437RD
 
 Tu dong lien ket hang hoa trung sku chua co lien ket va thay doi gia - sl
                         [Tags]        LZDH
                         [Template]    mapapilzd3
                         [Timeout]     15 minutes
-                        TEST SELLER 3        imei      1   imei     Mỹ phẩm       75000       none    none    none    none    none        85000     none
-                        TEST SELLER 3        lodate    SP000124   lodate     Mỹ phẩm       123000      none    none    none    none    none      133000     none
-                        TEST SELLER 3        combo     LPQ80   combo     Mỹ phẩm       36000       43.36    TPD025     2    TPD026    1      40000     none
-                        TEST SELLER 3        unit      SP000136   dvt     Mỹ phẩm       96000       33.98    SD0000001-1    4    none    none     100000      35.96
-                        TEST SELLER 3        manu      XL-2002   sx     Mỹ phẩm       132000       22.8    TPD025     2     TPD026    1        140000        30
+                        VKAM - VI TEST        imei      1   imei     Mỹ phẩm       75000       none    none    none    none    none        85000     none
+                        VKAM - VI TEST        lodate    SP000124   lodate     Mỹ phẩm       123000      none    none    none    none    none      133000     none
+                        VKAM - VI TEST        combo     LPQ80   combo     Mỹ phẩm       36000       43.36    TPD025     2    TPD026    1      40000     none
+                        VKAM - VI TEST        unit      SP000136   dvt     Mỹ phẩm       96000       33.98    SD0000001-1    4    none    none     100000      35.96
+                        VKAM - VI TEST        manu      XL-2002   sx     Mỹ phẩm       132000       22.8    TPD025     2     TPD026    1        140000        30
 
 *** Keywords ***
 mapapilzd1
