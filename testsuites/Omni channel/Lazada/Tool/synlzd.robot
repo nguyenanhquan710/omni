@@ -16,7 +16,7 @@ Resource          ../../../../core/hang_hoa/hang_hoa_add_page.robot
 Resource          ../../../../core/hang_hoa/danh_muc_list_action.robot
 
 *** Variables ***
-&{dict_sp}     GHDCB003=85000     GHDDV003=90000     GHDT001=112000   GHDU004=65000
+&{dict_sp}     GHDCB002=85000     GHDDV002=90000     GHDT004=112000   GHDU002=65000
 @{list_lzd1}     ready_to_ship
 @{list_lzd2}     ready_to_ship   shipped
 @{list_lzd3}     ready_to_ship   shipped     delivered
@@ -25,14 +25,14 @@ Resource          ../../../../core/hang_hoa/danh_muc_list_action.robot
 Create order            [Tags]        LZDO   LZDO1
                         [Template]    synlzd1
                         [Timeout]     15 minutes
-                        TEST SELLER 3             ${dict_sp}         Hoa      0987456921    Hà Nội        Đống Đa         Yết Kiêu     True
-                        TEST SELLER 3             ${dict_sp}         Hoa      0987565456    Hà Nội        Đống Đa         Yết Kiêu      False
+                        VKAM - VI TEST             ${dict_sp}         Hoa      0987456921    Hà Nội        Đống Đa         Yết Kiêu     True
+                        VKAM - VI TEST             ${dict_sp}         Hoa      0987565456    Hà Nội        Đống Đa         Yết Kiêu      False
 
-Update order            [Tags]         LZDO
+Update order            [Tags]         LZDO    LZDO2
                         [Template]    synlzd2
                         [Timeout]     10 minutes
-                        TEST SELLER 3             ${dict_sp}         Hoa      0986547896    Hà Nội        Đống Đa         Yết Kiêu     ${list_lzd2}
-                        TEST SELLER 3             ${dict_sp}         Hoa      0986547896    Hà Nội        Đống Đa         Yết Kiêu     ${list_lzd3}
+                        VKAM - VI TEST             ${dict_sp}         Hoa      0986547896    Hà Nội        Đống Đa         Yết Kiêu     ${list_lzd2}
+                        #VKAM - VI TEST             ${dict_sp}         Hoa      0986547896    Hà Nội        Đống Đa         Yết Kiêu     ${list_lzd3}
 
 *** Keywords ***
 synlzd1
@@ -59,9 +59,10 @@ synlzd1
     ${order_number}     Create order Lazada     ${list_sku}   ${ten_kh}   ${dien_thoai}    ${dia_chi}   ${khu_vuc}    ${phuong_xa}
     ${get_oder_id}    Get order id by order number thr API    ${order_number}
     ${ma_dh_kv}   Set Variable    DHLZD_${get_oder_id}
-    ${ma_kh}      Set Variable    KHLZD${get_oder_id}
-    ${result_ma_kh}   Set Variable If    '${gen_kh}'!='True' and ${get_id_kh}!=0   ${get_ma_kh}    ${ma_kh}
+    #${ma_kh}      Set Variable    KHLZD${get_oder_id}
     Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}
+    ${ma_kh}   Get customer code by ma dh frm API    ${ma_dh_kv}
+    ${result_ma_kh}   Set Variable If    '${gen_kh}'!='True' and ${get_id_kh}!=0   ${get_ma_kh}    ${ma_kh}
     #Get audit trail no payment info and validate    ${ma_dh_kv}    Đồng bộ Lazada    Đồng bộ đặt hàng
     #assert value order
     Log    vaidate af ex
@@ -106,10 +107,11 @@ synlzd2
     ${get_oder_id}    Get order id by order number thr API    ${order_number}
     ${ma_dh_kv}   Set Variable    DHLZD_${get_oder_id}
     ${ma_hd_kv}   Set Variable    HDLZD_${get_oder_id}.1
-    ${ma_kh}      Set Variable    KHLZD${get_oder_id}
+    #${ma_kh}      Set Variable    KHLZD${get_oder_id}
     Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}
     :FOR      ${item_trangthai_lzd}   IN ZIP     ${list_trangthai_lzd}
     \     Update status order Lazada    ${order_number}    ${list_sku}    ${list_price}     ${ten_kh}   ${dien_thoai}    ${dia_chi}   ${khu_vuc}    ${phuong_xa}    ${item_trangthai_lzd}
+    ${ma_kh}   Get customer code by ma dh frm API    ${ma_dh_kv}
     Wait Until Keyword Succeeds    10x    30s    Assert invoice exist succeed    ${ma_hd_kv}
     #
     Log    validate af ex
