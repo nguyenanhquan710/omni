@@ -8,7 +8,7 @@ ${mockapi_tiki}   https://tikimockapi.kvpos.com:9016
 ${endpoint_lazada}      /lazadas
 ${endpoint_mapping_lazada}      /omnichannel/addproductandmapping?kvuniqueparam=2020
 ${endpoint_product_lazada}    /omnichannel/getproductbychannelid?ChannelId={0}&BranchId={1}&channelType=1
-${api_lazada_client}    https://42.112.30.185:55023
+${api_lazada_client}    https://kvpos.com:55023
 ${endpoint_lazada_client_sku}     /skus?%24inlinecount=allpages&%24top=1000&%24filter=UserId+eq+%27lazada3%40gmail.com%27
 ${endpoint_lazada_client_order}     /Orders?%24inlinecount=allpages&%24top=10&%24orderby=CreateAt+desc&%24filter=startswith(OrderNumber%2C%27{0}%27)
 ${endpoint_delete_mapping}    /omnichannel/deleteProductMapping?kvuniqueparam=2020
@@ -123,11 +123,11 @@ Create order Lazada
     ${length}     Get Length    ${list_sku}
     ${data_item}      Create List
     :FOR    ${index}      IN RANGE    ${length}
-    \     Append To List     ${data_item}    {"OrderItemId":"","Sku":"${list_sku[${index}]}","ShippingType":"dropshipping","Status":"pending","ShipmentProvider":""}
+    \     Append To List     ${data_item}     {"OrderItemId":"","Sku":"${list_sku[${index}]}","ShippingType":"dropshipping","Status":"pending","ShipmentProvider":""}
     Log     ${data_item}
     Log     ${data_item}
     ${data_item}    Convert List to String    ${data_item}
-    ${data_str}    Set Variable     {"Order":{"OrderItems":[${data_item}],"UserId":"lazada3@gmail.com","OrderNumber":${order_number},"AddressBilling":{"FirstName":"${ten_kh}","LastName":"","Phone":"${sdt}"},"AddressShipping":{"FirstName":"${ten_kh}","LastName":"","Address1":"${dia_chi}","Ward":"${phuong_xa}","Region":"${khu_vuc}"},"WarehouseCode":"dropshipping"}}
+    ${data_str}    Set Variable   {"Order":{"OrderNumber":"${order_number}","AddressBilling":{"FirstName":"${ten_kh}","LastName":"","Phone":"${sdt}"},"AddressShipping":{"FirstName":"${ten_kh}","LastName":"","Address1":"${dia_chi}","Ward":"${phuong_xa}","Region":"${khu_vuc}"},"ShippingFee":"50000","WarehouseCode":"dropshipping","OrderItems":[${data_item}],"UserId":"lazada4@gmail.com"}}
     Log    ${data_str}
     ${headers}    Create Dictionary    Content-Type=application/json;charset=UTF-8
     Create Session    lolo      ${api_lazada_client}
