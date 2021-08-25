@@ -22,14 +22,14 @@ Resource          ../../../../core/Giao_dich/hoa_don_list_action.robot
 @{list_lzd1}     ready_to_ship   shipped
 
 *** Test Cases ***      Tên shop lazada       SP          Giá bán       Tên KH      SDT          Địa chỉ        Khu vực         Phường xã    Trạng thái
-Sync order lodate         [Tags]           LZDO   
+Sync order lodate         [Tags]           LZDO     LZDO7
                         [Template]    sync_lazada7
-                        TEST SELLER 3         LDLZD01        SP1488216 AT3T        75000         Mai       0986344896      Hà Nội        Đống Đa        Xã Đàn    ${list_lzd1}
+                        VKAM - VI TEST         LDLZD01        SP1488216 AT3T        75000         Mai       0986344896      Hà Nội        Đống Đa        Xã Đàn    ${list_lzd1}
 
-Sync return lodate        [Tags]           LZDO
+Sync return lodate        [Tags]           LZDO    LZDO8
                         [Template]    sync_lazada8
                         [Timeout]     15 minutes
-                        TEST SELLER 3         LDLZD02        GDGSMAR25-70     75000        Mai      0986367852       Hà Nội        Đống Đa          Xã Đàn    ${list_lzd2}
+                        VKAM - VI TEST         LDLZD02        GDGSMAR25-70     75000        Mai      0986367852       Hà Nội        Đống Đa          Xã Đàn    ${list_lzd2}
 
 *** Keywords ***
 sync_lazada7

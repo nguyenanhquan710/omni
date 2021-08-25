@@ -27,7 +27,7 @@ Resource          ../../../../core/Lazada/lazada_list_action.robot
 Create order            [Tags]        abc
                         [Template]    lzd1
                         [Timeout]     15 minutes
-                        TEST SELLER 3             ${dict_sp}         Hoa      0987456921    Hà Nội        Đống Đa         Yết Kiêu     True
+                        VKAM - VI TEST             ${dict_sp}         Hoa      0987456921    Hà Nội        Đống Đa         Yết Kiêu     True
 
 
 *** Keywords ***

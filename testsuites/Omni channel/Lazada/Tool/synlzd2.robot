@@ -19,20 +19,20 @@ Resource          ../../../../core/hang_hoa/danh_muc_list_action.robot
 Resource          ../../../../core/Giao_dich/hoa_don_list_action.robot
 
 *** Variables ***
-&{dict_sp}    GHDI005=80000      GHDI006=65000
+&{dict_sp}    GHDI003=80000      GHDI004=65000
 @{list_lzd2}     ready_to_ship   shipped   failed
 @{list_lzd1}     ready_to_ship   shipped
 
 *** Test Cases ***      Tên shop lazada      SP - GB         Tên KH      SDT          Địa chỉ        Khu vực         Phường xã    Trạng thái
-Sync order imei         [Tags]           LZDO
+Sync order imei         [Tags]           LZDO   LZDO5
                         [Template]    synlzd5
                         [Timeout]     15 minutes
-                        TEST SELLER 3             ${dict_sp}         Mai      0986367896    Hà Nội        Đống Đa           Xã Đàn    ${list_lzd1}
+                        VKAM - VI TEST             ${dict_sp}         Mai      0986367896    Hà Nội        Đống Đa           Xã Đàn    ${list_lzd1}
 
-Sync return imei        [Tags]           LZDO
+Sync return imei        [Tags]           LZDO   LZDO6
                         [Template]    synlzd6
                         [Timeout]     10 minutes
-                        TEST SELLER 3             ${dict_sp}         Hoa      0986547865    Hà Nội        Đống Đa           Xã Đàn     ${list_lzd2}
+                        VKAM - VI TEST             ${dict_sp}         Hoa      0986547865    Hà Nội        Đống Đa           Xã Đàn     ${list_lzd2}
 
 *** Keywords ***
 synlzd5
