@@ -22,11 +22,13 @@ Resource          ../../../../core/Giao_dich/hoa_don_list_action.robot
 @{list_shopee2}    SHIPPED   TO_CONFIRM_RECEIVE
 
 *** Test Cases ***      Tên shop shopee       SP     SP shopee      SL         Giá bán       Giảm giá      Khách hàng      Khu vực         Địa chỉ                SDT        Trạng thái
-Sync lodate             [Tags]           SPEO
+Sync lodate             [Tags]           SPEO   SPEO5
                         [Template]    sync_shopee6
                         [Timeout]     15 minutes
-                        Platform SANDBOX 3218 240f8e7da4611a92a8f6         LDSP01     SPETH215         3         65000        3000         kh shopee      Quận Hoàn Kiếm       Nguyễn Du         032563214     ${list_shopee}
-                        Platform SANDBOX 3218 240f8e7da4611a92a8f6         LDSP02     SPETH213         4         75000        5000         kh shopee      Quận Hoàn Kiếm       Nguyễn Du         036363234     ${list_shopee1}
+                        #Platform SANDBOX 3218 240f8e7da4611a92a8f6         LDSP01     SPETH215         3         65000        3000         kh shopee      Quận Hoàn Kiếm       Nguyễn Du         032563214     ${list_shopee}
+                        #Platform SANDBOX 3218 240f8e7da4611a92a8f6         LDSP02     SPETH213         4         75000        5000         kh shopee      Quận Hoàn Kiếm       Nguyễn Du         036363234     ${list_shopee1}
+                        Platform SANDBOX 3218 240f8e7da4611a92a8f6         LDSP02     SPETH213         4         75000        5000         kh shopee      Quận Hoàn Kiếm       Nguyễn Du         036363234     ${list_shopee2}
+
 
 *** Keywords ***
 sync_shopee6
@@ -58,9 +60,10 @@ sync_shopee6
     Update order status Shopee thr API    ${input_shop_shopee}   ${get_ma_dh_shopee}    READY_TO_SHIP     LOGISTICS_READY
     ${ma_dh_kv}   Set Variable    DHSPE_${get_ma_dh_shopee}
     ${ma_hd_kv}   Set Variable    HDSPE_${get_ma_dh_shopee}
-    ${ma_kh}      Set Variable    KHSPE${get_ma_dh_shopee}
+    #${ma_kh}      Set Variable    KHSPE${get_ma_dh_shopee}
     #Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}
     Wait Until Keyword Succeeds    10x    30s    Assert invoice omni succeed   ${ma_hd_kv}
+    ${ma_kh}   Get customer code by ma dh frm API    ${ma_dh_kv}
     #
     Log    chọn lô
     Reload Page
