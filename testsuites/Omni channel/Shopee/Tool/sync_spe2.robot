@@ -24,17 +24,17 @@ Resource         ../../../../core/Giao_dich/hoa_don_list_action.robot
 @{list_shopee1}    SHIPPED   TO_CONFIRM_RECEIVE     COMPLETED
 
 *** Test Cases ***      Tên shop      SP-SL             Giá bán       Giảm giá      Khách hàng            Khu vực                    Địa chỉ                    SDT         Xóa KH cũ
-Order cancelled         [Tags]           SPEO
+Order cancelled         [Tags]           SPEO   SPEO3
                         [Template]    sync_shopee4
                         [Timeout]     15 minutes
                         Platform SANDBOX 3218 240f8e7da4611a92a8f6     ${list_prs_num}       80000        0         Test kh shopee        Quận Hoàn Kiếm              Trần Hưng Đạo              0986545214     True
-                        Platform SANDBOX 3218 240f8e7da4611a92a8f6     ${list_prs_num}       75000        2000         kh shopee          Quận Hoàn Kiếm              Nguyễn Du                  0987542145     False
+                        #Platform SANDBOX 3218 240f8e7da4611a92a8f6     ${list_prs_num}       75000        2000         kh shopee          Quận Hoàn Kiếm              Nguyễn Du                  0987542145     False
 
-Sync imei               [Tags]          SPEO
+Sync imei               [Tags]          SPEO   SPEO4
                         [Template]    sync_shopee5
                         [Timeout]     10 minutes
                         Platform SANDBOX 3218 240f8e7da4611a92a8f6     ${list_prs_num1}       65000        3000         kh shopee          Quận Hoàn Kiếm              Nguyễn Du                  0986541236     ${list_shopee}
-                        Platform SANDBOX 3218 240f8e7da4611a92a8f6     ${list_prs_num2}       125000        5000         kh shopee         Quận Hoàn Kiếm              Nguyễn Du                  0987521452     ${list_shopee1}
+                        #Platform SANDBOX 3218 240f8e7da4611a92a8f6     ${list_prs_num2}       125000        5000         kh shopee         Quận Hoàn Kiếm              Nguyễn Du                  0987521452     ${list_shopee1}
 
 *** Keywords ***
 sync_shopee4
@@ -55,11 +55,13 @@ sync_shopee4
     #
     Log    tạo đơn đặt hàng shopee
     ${get_ma_dh_shopee}    Create order Shopee thr API      ${input_shop_shopee}  ${list_product_num}    ${input_price}     ${giam_gia_dh}    ${ten_kh}     ${dia_chi}   ${phuong_xa}   ${dien_thoai}
-    Update order status Shopee thr API    ${input_shop_shopee}   ${get_ma_dh_shopee}    CANCELLED     none
     ${ma_dh_kv}   Set Variable    DHSPE_${get_ma_dh_shopee}
-    ${ma_kh}      Set Variable    KHSPE${get_ma_dh_shopee}
-    ${result_ma_kh}   Set Variable If    '${gen_kh}'!='True' and ${get_id_kh}!=0   ${get_ma_kh}    ${ma_kh}
+
     Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}
+    ${ma_kh}   Get customer code by ma dh frm API    ${ma_dh_kv}
+    ${result_ma_kh}   Set Variable If    '${gen_kh}'!='True' and ${get_id_kh}!=0   ${get_ma_kh}    ${ma_kh}
+    Update order status cancelled Shopee thr API    ${input_shop_shopee}   ${get_ma_dh_shopee}    CANCELLED  LOGISTICS_READY
+
     #assert value order
     Assert values by order code until succeed     ${ma_dh_kv}    ${result_ma_kh}    4    ${result_khachcantra}    0    ${giam_gia_dh}
     Assert delivery info by order code until succeed    ${ma_dh_kv}    SHOPEE    ${ten_kh}    0    ${dia_chi}    ${phuong_xa}
