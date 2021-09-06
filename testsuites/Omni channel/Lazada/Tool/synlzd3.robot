@@ -18,24 +18,24 @@ Resource          ../../../../prepare/Hang_hoa/Sources/hanghoa.robot
 Resource          ../../../../core/Giao_dich/hoa_don_list_action.robot
 
 *** Variables ***
-@{list_lzd2}     ready_to_ship   shipped   failed
 @{list_lzd1}     ready_to_ship   shipped
+@{list_lzd2}     ready_to_ship   shipped    shipped_back_success
 
 *** Test Cases ***      Tên shop lazada       SP          Giá bán       Tên KH      SDT          Địa chỉ        Khu vực         Phường xã    Trạng thái
 Sync order lodate         [Tags]           LZDO     LZDO7
                         [Template]    sync_lazada7
-                        VKAM - VI TEST         LDLZD01        SP1488216 AT3T        75000         Mai       0986344896      Hà Nội        Đống Đa        Xã Đàn    ${list_lzd1}
+                       QUẦN ÁO BABY         LDLZD01        1841747        75000         Mai       0986344896      Hà Nội        Đống Đa        Xã Đàn    ${list_lzd1}
 
 Sync return lodate        [Tags]           LZDO    LZDO8
                         [Template]    sync_lazada8
                         [Timeout]     15 minutes
-                        VKAM - VI TEST         LDLZD02        GDGSMAR25-70     75000        Mai      0986367852       Hà Nội        Đống Đa          Xã Đàn    ${list_lzd2}
+                       QUẦN ÁO BABY         LDLZD02        piano1211     75000        Mai      0986367852       Hà Nội        Đống Đa          Xã Đàn    ${list_lzd2}
 
 *** Keywords ***
 sync_lazada7
     [Arguments]        ${input_shop_lzd}      ${ma_hh}     ${ma_hh_lzd}      ${gia_ban}   ${ten_kh}   ${dien_thoai}    ${dia_chi}   ${khu_vuc}    ${phuong_xa}   ${list_trangthai_lzd}
-    Log   check trạng thái đơn hàng, vận đơn
-    ${result_trangthai_hoadon}       ${result_trangthai_vandon}      ${result_status_vandon}    Check status order and status delivery Lazada    ${list_trangthai_lzd}
+    #Log   check trạng thái đơn hàng, vận đơn
+    #${result_trangthai_hoadon}       ${result_trangthai_vandon}      ${result_status_vandon}    Check status order and status delivery Lazada    ${list_trangthai_lzd}
     #
     Delete product if product is visible thr API    ${ma_hh}
     Add lodate product thr API    ${ma_hh}    test sync lodate   Mỹ phẩm     55000
@@ -74,8 +74,8 @@ sync_lazada7
     #
     Log   validate af ex
     Assert values by order code until succeed    ${ma_dh_kv}    ${ma_kh}    3     ${result_tongtienhang}    0    0
-    Assert values by invoice code until succeed    ${ma_hd_kv}    ${result_tongtienhang}    ${result_tongtienhang}    ${ma_kh}    0    0    ${result_trangthai_hoadon}
-    Assert delivery info by invoice code until succeed     ${ma_hd_kv}    LAZADA    ${ten_kh}${SPACE}    0    ${dia_chi}    ${khu_vuc}    ${phuong_xa}    ${result_status_vandon}    1
+    Assert values by invoice code until succeed    ${ma_hd_kv}    ${result_tongtienhang}    ${result_tongtienhang}    ${ma_kh}    0    0    Đang xử lý
+    Assert delivery info by invoice code until succeed     ${ma_hd_kv}    LAZADA    ${ten_kh}${SPACE}    0    ${dia_chi}    ${khu_vuc}    ${phuong_xa}    2    1
     Assert Cong no khach hang until succeed   ${ma_kh}     ${result_tongtienhang}    ${result_tongtienhang}    ${result_tongtienhang}
     Assert list of Onhand after execute until succeed      ${list_product}    ${list_result_onhand_af_ex}
     #
@@ -106,13 +106,16 @@ sync_lazada8
     Log    tạo đơn lazada và chuyển trạng thái
     ${list_sku}    Change price sku in lazada client thr API     ${input_shop_lzd}     ${list_product}     ${list_price}
     ${order_number}     Create order Lazada     ${list_sku}   ${ten_kh}   ${dien_thoai}    ${dia_chi}   ${khu_vuc}    ${phuong_xa}
-    Update status order Lazada    ${order_number}    ${list_sku}    ${list_price}     ${ten_kh}   ${dien_thoai}    ${dia_chi}   ${khu_vuc}    ${phuong_xa}    ready_to_ship
+    #Update status order Lazada    ${order_number}    ${list_sku}    ${list_price}     ${ten_kh}   ${dien_thoai}    ${dia_chi}   ${khu_vuc}    ${phuong_xa}    ready_to_ship
     ${get_oder_id}    Get order id by order number thr API    ${order_number}
     ${ma_dh_kv}   Set Variable    DHLZD_${get_oder_id}
     ${ma_hd_kv}   Set Variable    HDLZD_${get_oder_id}.1
-    ${ma_kh}      Set Variable    KHLZD${get_oder_id}
     ${ma_th_kv}   Set Variable    CHHDLZD_${get_oder_id}.1
     Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}
+    Log    chuyển trạng thái
+    :FOR      ${item_trangthai_lzd}   IN ZIP     ${list_trangthai_lzd}
+    \     Update status order Lazada    ${order_number}    ${list_sku}    ${list_price}     ${ten_kh}   ${dien_thoai}    ${dia_chi}   ${khu_vuc}    ${phuong_xa}    ${item_trangthai_lzd}
+    ${ma_kh}   Get customer code by ma dh frm API    ${ma_dh_kv}
     Wait Until Keyword Succeeds    15x    20s    Assert invoice omni succeed   ${ma_hd_kv}
     #Get audit trail no payment info and validate    ${ma_hd_kv}    Đồng bộ Lazada    Đồng bộ hóa đơn
     #
@@ -123,9 +126,7 @@ sync_lazada8
     Click Element    ${button_omni_dongbo_tungdon}
     Wait Until Keyword Succeeds    6x    30s    Assert invoice exist succeed   ${ma_hd_kv}
     #
-    Log    chuyển trạng thái
-    :FOR      ${item_trangthai_lzd}   IN ZIP     ${list_trangthai_lzd}
-    \     Update status order Lazada    ${order_number}    ${list_sku}    ${list_price}     ${ten_kh}   ${dien_thoai}    ${dia_chi}   ${khu_vuc}    ${phuong_xa}    ${item_trangthai_lzd}
+
     Wait Until Keyword Succeeds    10x    30s    Assert return exist succeed    ${ma_th_kv}
     #
     Log    validate af ex
