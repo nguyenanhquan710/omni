@@ -30,7 +30,7 @@ Order lodate            [Tags]    SDO   SDO7
                         [Template]    sync_sdo7
                         [Timeout]     20 minutes
                         KiotvietTest            ${list_prs_num}      TIKI1101      ${list_giaban}          25000        kh sendo      1B Yết Kiêu     Phường Trần Hưng Đạo        098785      ${list_sendo1}
-                        KiotvietTest            ${list_prs_num}      TIKI1101      ${list_giaban}          25000        kh sendo      1B Yết Kiêu     Phường Trần Hưng Đạo        098746      ${list_sendo2}
+                        #KiotvietTest            ${list_prs_num}      TIKI1101      ${list_giaban}          25000        kh sendo      1B Yết Kiêu     Phường Trần Hưng Đạo        098746      ${list_sendo2}
 
 Return lodate           [Tags]    SDO   SDO8
                         [Template]    sync_sdo8

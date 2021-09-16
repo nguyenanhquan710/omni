@@ -12,6 +12,7 @@ Resource          ../../../../core/API/api_trahang.robot
 Resource          ../../../../core/API/api_hanghoa.robot
 Resource          ../../../../share/constants.robot
 Resource          ../../../prepare/Hang_hoa/Sources/hanghoa.robot
+Resource         ../../../../core/API/api_danhmuc_hanghoa.robot
 
 *** Variables ***
 &{list_prs_num}        KLCB004=3     KLDV004=2     KLQD004=1   KLT0004=2
@@ -25,13 +26,13 @@ Sync order              [Tags]      SDO  SDO1
                         [Template]    sync_sdo1
                         [Timeout]     15 minutes
                         KiotvietTest            ${list_prs_num}       ${list_giaban}         30000        Test kh sendo      1B Yết Kiêu     Phường Trần Hưng Đạo     0856936         True
-                        KiotvietTest            ${list_prs_num}       ${list_giaban}         25000        Test kh sendo      1B Yết Kiêu     Phường Trần Hưng Đạo     0912754758      False
+                        #KiotvietTest            ${list_prs_num}       ${list_giaban}         25000        Test kh sendo      1B Yết Kiêu     Phường Trần Hưng Đạo     0912754758      False
 
 Update order            [Tags]      SDO   SDO2
                         [Template]    sync_sdo2
                         [Timeout]     15 minutes
                         KiotvietTest            ${list_prs_num}       ${list_giaban}          25000       Test kh sendo      1B Yết Kiêu     Phường Trần Hưng Đạo     02582       ${list_sendo1}
-                        KiotvietTest            ${list_prs_num}       ${list_giaban}          25000       Test kh sendo      1B Yết Kiêu     Phường Trần Hưng Đạo     02428       ${list_sendo2}
+                        #KiotvietTest            ${list_prs_num}       ${list_giaban}          25000       Test kh sendo      1B Yết Kiêu     Phường Trần Hưng Đạo     02428       ${list_sendo2}
 
 *** Keywords ***
 sync_sdo1
@@ -53,12 +54,16 @@ sync_sdo1
     Log    tạo đơn đặt hàng sendo
     ${get_ma_dh_sendo}    Create order Sendo    ${input_sendo}     ${list_product_num}       ${list_price}     ${discount}    ${ten_kh}     ${dia_chi}    ${phuong_xa}    ${dien_thoai}
     ${ma_dh_kv}   Set Variable    DHSDO_${get_ma_dh_sendo}
-    ${ma_kh}      Set Variable    KHSDO${get_ma_dh_sendo}
-    ${result_ma_kh}   Set Variable If    '${gen_kh}'!='True' and ${get_id_kh}!=0   ${get_ma_kh}    ${ma_kh}
     Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}
+    ${ma_kh}   Get customer code by ma dh frm API    ${ma_dh_kv}
+    #${ma_kh}      Set Variable    KHSDO${get_ma_dh_sendo}
+    ${result_ma_kh}   Set Variable If    '${gen_kh}'!='True' and ${get_id_kh}!=0   ${get_ma_kh}    ${ma_kh}
+    #${ma_kh}   Get customer code by ma dh frm API    ${ma_dh_kv}
     #assert value order
     Log    validate af ex
-    Assert values by order code until succeed    ${ma_dh_kv}    ${result_ma_kh}    1    ${result_tongcong}    0    ${discount}
+    #Assert values by order code until succeed    ${ma_dh_kv}    ${result_ma_kh}    1    ${result_tongcong}    0    ${discount}
+    #Assert sdt by order code until succeed    ${ma_dh_kv}    SENDO    ${ma_kh}   ${dienthoai}
+    Assert values by order code until succeed    ${ma_dh_kv}    ${ma_kh}    1    ${result_tongcong}    0    ${discount}
     Assert delivery info by order code until succeed    ${ma_dh_kv}    SENDO    ${ten_kh}    ${dia_chi}   Hồ Chí Minh - Quận 7    ${phuong_xa}
     Assert list of order summarry after execute    ${list_product}    ${list_result_order_summary}
     #
@@ -91,13 +96,17 @@ sync_sdo2
     ${get_ma_dh_sendo}    Create order Sendo     ${input_sendo}  ${list_product_num}    ${list_price}     ${discount}    ${ten_kh}   ${dia_chi}     ${phuong_xa}   ${dien_thoai}
     ${ma_dh_kv}   Set Variable    DHSDO_${get_ma_dh_sendo}
     ${ma_hd_kv}   Set Variable    HDSDO_${get_ma_dh_sendo}
-    ${ma_kh}      Set Variable    KHSDO${get_ma_dh_sendo}
+    #${ma_kh}  Get info customer by ma dh frm API    ${ma_dh_kv}
+    #${ma_kh}      Set Variable    KHSDO${get_ma_dh_sendo}
     Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}
+    ${ma_kh}   Get customer code by ma dh frm API    ${ma_dh_kv}
     :FOR      ${item_trangthai_sendo}   IN ZIP     ${list_trangthai_sendo}
     \     Update status Sendo     ${get_ma_dh_sendo}    ${item_trangthai_sendo}
     Wait Until Keyword Succeeds    10x    30s    Assert invoice exist succeed    ${ma_hd_kv}
     #
     Log    validate af ax
+    #Assert values by order code until succeed    ${ma_dh_kv}    ${ma_kh}    3    ${result_tongcong}    0    ${discount}
+    Assert customer info   ${ma_kh}    ${ten_kh}     ${dienthoai}
     Assert values by order code until succeed    ${ma_dh_kv}    ${ma_kh}    3    ${result_tongcong}    0    ${discount}
     Assert values by invoice code until succeed    ${ma_hd_kv}    ${result_tongcong}    ${result_tongtienhang}    ${ma_kh}    0    ${discount}    ${result_trangthai_hoadon}
     Assert delivery info by invoice code until succeed    ${ma_hd_kv}    SENDO    ${ten_kh}    ${dien_thoai}    ${dia_chi}     Hồ Chí Minh - Quận 7   ${phuong_xa}    ${result_status_vandon}    1

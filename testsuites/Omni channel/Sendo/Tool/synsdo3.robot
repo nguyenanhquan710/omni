@@ -30,7 +30,7 @@ Order imei              [Tags]      SDO   SDO5
                         [Template]    sync_sdo5
                         [Timeout]     20 minutes
                         KiotvietTest            ${list_prs_num}       ${list_giaban}          25000       Test kh sendo      1B Yết Kiêu     Phường Trần Hưng Đạo     087965      ${list_sendo1}
-                        KiotvietTest            ${list_prs_num}       ${list_giaban}          25000       Test kh sendo      1B Yết Kiêu     Phường Trần Hưng Đạo     098756      ${list_sendo2}
+                        #KiotvietTest            ${list_prs_num}       ${list_giaban}          25000       Test kh sendo      1B Yết Kiêu     Phường Trần Hưng Đạo     098756      ${list_sendo2}
 
 Return imei             [Tags]       SDO   SDO6
                         [Template]    sync_sdo6
@@ -64,8 +64,9 @@ sync_sdo5
     ${get_ma_dh_sendo}    Create order Sendo     ${input_sendo}  ${list_product_num}    ${list_price}     ${discount}    ${ten_kh}   ${dia_chi}     ${phuong_xa}   ${dien_thoai}
     ${ma_dh_kv}   Set Variable    DHSDO_${get_ma_dh_sendo}
     ${ma_hd_kv}   Set Variable    HDSDO_${get_ma_dh_sendo}
-    ${ma_kh}      Set Variable    KHSDO${get_ma_dh_sendo}
+    #${ma_kh}      Set Variable    KHSDO${get_ma_dh_sendo}
     Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}
+    ${ma_kh}   Get customer code by ma dh frm API    ${ma_dh_kv}
     :FOR      ${item_trangthai_sendo}   IN ZIP     ${list_trangthai_sendo}
     \     Update status Sendo     ${get_ma_dh_sendo}    ${item_trangthai_sendo}
     Wait Until Keyword Succeeds    10x    30s    Assert invoice omni succeed     ${ma_hd_kv}
@@ -137,7 +138,7 @@ sync_sdo6
     #
     Log    validate af ex
     Assert values by order code until succeed    ${ma_dh_kv}    ${ma_kh}    3    ${result_tongcong}    0    ${discount}
-    Assert values by invoice code until succeed    ${ma_hd_kv}    ${result_tongcong}    ${result_tongtienhang}    ${ma_kh}    0    ${discount}    Hoàn thành
+    Assert values by invoice code until succeed    ${ma_hd_kv}    ${result_tongcong}    ${result_tongtienhang}    ${ma_kh}    0    ${discount}    ${list_trangthai_sendo}
     Assert delivery info by invoice code until succeed    ${ma_hd_kv}    SENDO    ${ten_kh}    ${dien_thoai}    ${dia_chi}    Hồ Chí Minh - Quận 7     ${phuong_xa}    5    1
     Assert values by return code until succeed    ${ma_th_kv}    ${result_tongtienhang}    ${discount}    0    ${result_tongcong}    0
     Assert Cong no khach hang until succeed    ${ma_kh}    0     ${result_tongcong}     0

@@ -87,11 +87,11 @@ sync_sdo4
     Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}
     :FOR      ${item_trangthai_sendo}   IN ZIP     ${list_trangthai_sendo}
     \     Update status Sendo     ${get_ma_dh_sendo}    ${item_trangthai_sendo}
-    Wait Until Keyword Succeeds    10x    30s    Assert return exist succeed    ${ma_th_kv}
+    #Wait Until Keyword Succeeds    10x    30s    Assert return exist succeed    ${ma_th_kv}
     #
     Log    validate af ex
     Assert values by order code until succeed    ${ma_dh_kv}    ${ma_kh}    3    ${result_tongcong}    0    ${discount}
-    Assert values by invoice code until succeed    ${ma_hd_kv}    ${result_tongcong}    ${result_tongtienhang}    ${ma_kh}    0    ${discount}    Hoàn thành
+    Assert values by invoice code until succeed    ${ma_hd_kv}    ${result_tongcong}    ${result_tongtienhang}    ${ma_kh}    0    ${discount}    ${list_trangthai_sendo}
     Assert delivery info by invoice code until succeed    ${ma_hd_kv}    SENDO    ${ten_kh}    ${dien_thoai}    ${dia_chi}    Hồ Chí Minh - Quận 7     ${phuong_xa}    5    1
     Assert values by return code until succeed    ${ma_th_kv}    ${result_tongtienhang}    ${discount}    0    ${result_tongcong}    0
     Assert Cong no khach hang until succeed    ${ma_kh}    0     ${result_tongcong}     0
