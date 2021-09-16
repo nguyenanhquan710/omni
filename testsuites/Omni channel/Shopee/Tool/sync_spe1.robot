@@ -34,9 +34,9 @@ Sync order                 [Tags]          SPEO   SPEO1
 Create invoice             [Tags]         SPEO   SPEO2
                         [Template]    sync_shopee3
                         [Timeout]     15 minutes
-                        Platform SANDBOX 3218 240f8e7da4611a92a8f6     ${list_prs_num3}       125000        3000        test               Quận Hoàn Kiếm              Nguyễn Du                  098756325         ${list_shopee1}
+                        #Platform SANDBOX 3218 240f8e7da4611a92a8f6     ${list_prs_num3}       125000        3000        test               Quận Hoàn Kiếm              Nguyễn Du                  098756325         ${list_shopee1}
                         #Platform SANDBOX 3218 240f8e7da4611a92a8f6     ${list_prs_num4}       45000         2000        test               Quận Hoàn Kiếm             Nguyễn Du                  098965896         ${list_shopee2}
-                        #Platform SANDBOX 3218 240f8e7da4611a92a8f6     ${list_prs_num}       95000          2000         test              Quận Hoàn Kiếm             Nguyễn Du                  0832698745        ${list_shopee}
+                        Platform SANDBOX 3218 240f8e7da4611a92a8f6     ${list_prs_num}       95000          2000         test              Quận Hoàn Kiếm             Nguyễn Du                  0832698745        ${list_shopee}
 
 *** Keywords ***
 sync_shopee1
@@ -48,33 +48,34 @@ sync_shopee1
     ${result_tongtienhang}    Multiplication and round    ${input_price}     ${list_nums[0]}
     ${result_khachcantra}      Minus   ${result_tongtienhang}      ${giam_gia_dh}
     #
-    Log    tinh cong no kh
-    Log    ${gen_kh}=True : Xóa kh cũ
-    ${get_id_kh}   ${get_ma_kh}    Get customer id and code by number phone thr API   ${dien_thoai}
-    Run Keyword If    ${get_id_kh}!=0 and '${gen_kh}'=='True'    Delete customer   ${get_id_kh}
-    ${get_no_bf_execute}    ${get_tongban_bf_execute}    ${get_tongban_tru_trahang_bf_execute}    Run Keyword If    ${get_id_kh}!=0 and ${gen_kh}!=True    Get Customer Debt from API    ${get_ma_kh}
+    #Log    tinh cong no kh
+    #Log    ${gen_kh}=True : Xóa kh cũ
+    #${get_id_kh}   ${get_ma_kh}    Get customer id and code by number phone thr API   ${dien_thoai}
+    #Run Keyword If    ${get_id_kh}!=0 and '${gen_kh}'=='True'    Delete customer   ${get_id_kh}
+    #${get_no_bf_execute}    ${get_tongban_bf_execute}    ${get_tongban_tru_trahang_bf_execute}    Run Keyword If    ${get_id_kh}!=0 and ${gen_kh}!=True    Get Customer Debt from API    ${get_ma_kh}
     #
     Log    tạo đơn đặt hàng shopee
     ${get_ma_dh_shopee}    Create order Shopee thr API      ${input_shop_shopee}  ${list_product_num}    ${input_price}     ${giam_gia_dh}    ${ten_kh}     ${dia_chi}   ${phuong_xa}   ${dien_thoai}
     ${ma_dh_kv}   Set Variable    DHSPE_${get_ma_dh_shopee}
     Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}
+    #${ma_kh}      Set Variable    Khách lẻ
     ${ma_kh}   Get customer code by ma dh frm API    ${ma_dh_kv}
-    ${result_ma_kh}   Set Variable If    '${gen_kh}'!='True' and ${get_id_kh}!=0   ${get_ma_kh}    ${ma_kh}
+    #${result_ma_kh}   Set Variable If    '${gen_kh}'!='True' and ${get_id_kh}!=0   ${get_ma_kh}    ${ma_kh}
     #Get audit trail no payment info and validate    ${ma_dh_kv}    Đồng bộ Shopee    Đồng bộ đặt hàng
     #assert value order
     Log    validate af ex
-    Assert values by order code until succeed    ${ma_dh_kv}    ${result_ma_kh}    1    ${result_khachcantra}    0    ${giam_gia_dh}
+    Assert values by order code until succeed    ${ma_dh_kv}   ${ma_kh}    1    ${result_khachcantra}    0    ${giam_gia_dh}
     Assert delivery info by order code until succeed    ${ma_dh_kv}    SHOPEE    ${ten_kh}    0    ${dia_chi}    ${phuong_xa}
     Assert list of order summarry after execute    ${list_product}    ${list_tongso_dh}
-    Assert customer info   ${ma_kh}    ${ten_kh}     ${dienthoai}
+    #Assert customer info   ${ma_kh}    ${ten_kh}     ${dienthoai}
     #)
-    ${get_no_af_execute}    ${get_tongban_af_execute}    ${get_tongban_tru_trahang_af_execute}    Get Customer Debt from API    ${result_ma_kh}
-    Run Keyword If    '${gen_kh}'=='True' or ${get_id_kh}==0    Should Be Equal As Numbers    ${get_no_af_execute}    0    ELSE    Should Be Equal As Numbers    ${get_no_af_execute}    ${get_no_bf_execute}
-    Run Keyword If    '${gen_kh}'=='True' or ${get_id_kh}==0    Should Be Equal As Numbers    ${get_tongban_af_execute}    0     ELSE    Should Be Equal As Numbers    ${get_tongban_af_execute}    ${get_tongban_bf_execute}
-    Run Keyword If    '${gen_kh}'=='True' or ${get_id_kh}==0    Should Be Equal As Numbers    ${get_tongban_tru_trahang_af_execute}    0     ELSE    Should Be Equal As Numbers    ${get_tongban_tru_trahang_af_execute}     ${get_tongban_tru_trahang_bf_execute}
-    Validate history in customer if order is not paid    ${result_ma_kh}    ${ma_dh_kv}
+    #${get_no_af_execute}    ${get_tongban_af_execute}    ${get_tongban_tru_trahang_af_execute}    Get Customer Debt from API    ${result_ma_kh}
+    #Run Keyword If    '${gen_kh}'=='True' or ${get_id_kh}==0    Should Be Equal As Numbers    ${get_no_af_execute}    0    ELSE    Should Be Equal As Numbers    ${get_no_af_execute}    ${get_no_bf_execute}
+    #Run Keyword If    '${gen_kh}'=='True' or ${get_id_kh}==0    Should Be Equal As Numbers    ${get_tongban_af_execute}    0     ELSE    Should Be Equal As Numbers    ${get_tongban_af_execute}    ${get_tongban_bf_execute}
+    #Run Keyword If    '${gen_kh}'=='True' or ${get_id_kh}==0    Should Be Equal As Numbers    ${get_tongban_tru_trahang_af_execute}    0     ELSE    Should Be Equal As Numbers    ${get_tongban_tru_trahang_af_execute}     ${get_tongban_tru_trahang_bf_execute}
+    #Validate history in customer if order is not paid    ${result_ma_kh}    ${ma_dh_kv}
     #
-    #Delete order frm Order code    ${ma_dh_kv}
+    Delete order frm Order code    ${ma_dh_kv}
     #Run Keyword If    '${gen_kh}'=='True'    Delete customer by Customer Code    ${result_ma_kh}
 
 sync_shopee3
