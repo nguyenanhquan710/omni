@@ -25,14 +25,15 @@ Resource          ../../../../core/hang_hoa/danh_muc_list_action.robot
 Create order            [Tags]        LZDO   LZDO1
                         [Template]    synlzd1
                         [Timeout]     15 minutes
-                        VKAM - VI TEST             ${dict_sp}         Hoa      0987456921    Hà Nội        Đống Đa         Yết Kiêu     True
-                        VKAM - VI TEST             ${dict_sp}         Hoa      0987565456    Hà Nội        Đống Đa         Yết Kiêu      False
+                       QUẦN ÁO BABY             ${dict_sp}         Hoa      0987456921    Hà Nội        Đống Đa         Yết Kiêu     True
+                       QUẦN ÁO BABY             ${dict_sp}         Hoa      0987565456    Hà Nội        Đống Đa         Yết Kiêu      False
 
 Update order            [Tags]         LZDO    LZDO2
                         [Template]    synlzd2
                         [Timeout]     10 minutes
-                        VKAM - VI TEST             ${dict_sp}         Hoa      0986547896    Hà Nội        Đống Đa         Yết Kiêu     ${list_lzd2}
+                       QUẦN ÁO BABY             ${dict_sp}         Hoa      0986547896    Hà Nội        Đống Đa         Yết Kiêu     ${list_lzd2}
                         #VKAM - VI TEST             ${dict_sp}         Hoa      0986547896    Hà Nội        Đống Đa         Yết Kiêu     ${list_lzd3}
+
 
 *** Keywords ***
 synlzd1
@@ -116,8 +117,10 @@ synlzd2
     #
     Log    validate af ex
     Assert values by order code until succeed    ${ma_dh_kv}     ${ma_kh}    3   ${result_tongtienhang}    0    0
-    Assert values by invoice code until succeed    ${ma_hd_kv}    ${result_tongtienhang}    ${result_tongtienhang}    ${ma_kh}    0    0    ${result_trangthai_hoadon}
-    Assert delivery info by invoice code until succeed    ${ma_hd_kv}     LAZADA     ${ten_kh}${SPACE}    0    ${dia_chi}    ${khu_vuc}    ${phuong_xa}   ${result_status_vandon}   1
+    #Assert values by invoice code until succeed    ${ma_hd_kv}    ${result_tongtienhang}    ${result_tongtienhang}    ${ma_kh}    0    0    ${result_trangthai_hoadon}
+    Assert values by invoice code until succeed    ${ma_hd_kv}    ${result_tongtienhang}    ${result_tongtienhang}    ${ma_kh}    0    0     Đang xử lý
+    Assert delivery info by invoice code until succeed    ${ma_hd_kv}     LAZADA     ${ten_kh}${SPACE}    0    ${dia_chi}    ${khu_vuc}    ${phuong_xa}   2    1
+    #Assert delivery info by invoice code until succeed    ${ma_hd_kv}     LAZADA     ${ten_kh}${SPACE}    0    ${dia_chi}    ${khu_vuc}    ${phuong_xa}   ${result_status_vandon}   1
     Assert cong no khach hang until succeed   ${ma_kh}    ${result_tongtienhang}    ${result_tongtienhang}    ${result_tongtienhang}
     #
     #Log        Assert values in product list and stock card
