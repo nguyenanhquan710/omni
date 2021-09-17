@@ -4,7 +4,7 @@ Resource          api_danhmuc_hanghoa.robot
 Library           DateTime
 
 *** Variables ***
-${endpoint_shopee_tool}     https://api-hcm.kvpos.com:9018
+${endpoint_shopee_tool}     https://kvpos.com:57723
 ${endpoint_shopee}       /shopees
 ${endpoint_product_shopee}    /omnichannel/getproductbychannelid?ChannelId={0}&BranchId={1}&channelType=2
 ${endpoint_add_product_shopee}    /omnichannel/addproductandmapping?kvuniqueparam=2020
