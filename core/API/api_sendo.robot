@@ -5,7 +5,7 @@ Library           DateTime
 
 *** Variables ***
 ${endpoint_sendo}     /sendos
-${sendo_mock_api}    https://api-hcm.kvpos.com:9017/api
+${sendo_mock_api}    https://kvpos.com:53023/api
 ${endpoint_product_sendo}     /omnichannel/getproductbychannelid?ChannelId={0}&BranchId={1}&channelType=4
 ${endpoint_add_product_sendo}       /omnichannel/addproductandmapping?kvuniqueparam=2020
 ${endpoint_delete_mapping}    /omnichannel/deleteProductMapping?kvuniqueparam=2020
