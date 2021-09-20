@@ -47,11 +47,11 @@ sync_shopee4
     ${result_tongtienhang}    Multiplication and round    ${input_price}     ${list_nums[0]}
     ${result_khachcantra}      Minus   ${result_tongtienhang}      ${giam_gia_dh}
     #
-    Log    tinh cong no kh
-    Log    ${gen_kh}=True : Xóa kh cũ
-    ${get_id_kh}   ${get_ma_kh}    Get customer id and code by number phone thr API   ${dien_thoai}
-    Run Keyword If    ${get_id_kh}!=0 and '${gen_kh}'=='True'    Delete customer   ${get_id_kh}
-    ${get_no_bf_execute}    ${get_tongban_bf_execute}    ${get_tongban_tru_trahang_bf_execute}    Run Keyword If    ${get_id_kh}!=0 and ${gen_kh}!=True    Get Customer Debt from API    ${get_ma_kh}
+    #Log    tinh cong no kh
+    #Log    ${gen_kh}=True : Xóa kh cũ
+    #${get_id_kh}   ${get_ma_kh}    Get customer id and code by number phone thr API   ${dien_thoai}
+    #Run Keyword If    ${get_id_kh}!=0 and '${gen_kh}'=='True'    Delete customer   ${get_id_kh}
+    #${get_no_bf_execute}    ${get_tongban_bf_execute}    ${get_tongban_tru_trahang_bf_execute}    Run Keyword If    ${get_id_kh}!=0 and ${gen_kh}!=True    Get Customer Debt from API    ${get_ma_kh}
     #
     Log    tạo đơn đặt hàng shopee
     ${get_ma_dh_shopee}    Create order Shopee thr API      ${input_shop_shopee}  ${list_product_num}    ${input_price}     ${giam_gia_dh}    ${ten_kh}     ${dia_chi}   ${phuong_xa}   ${dien_thoai}
@@ -59,23 +59,23 @@ sync_shopee4
 
     Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}
     ${ma_kh}   Get customer code by ma dh frm API    ${ma_dh_kv}
-    ${result_ma_kh}   Set Variable If    '${gen_kh}'!='True' and ${get_id_kh}!=0   ${get_ma_kh}    ${ma_kh}
+    #${result_ma_kh}   Set Variable If    '${gen_kh}'!='True' and ${get_id_kh}!=0   ${get_ma_kh}    ${ma_kh}
     Update order status cancelled Shopee thr API    ${input_shop_shopee}   ${get_ma_dh_shopee}    CANCELLED  LOGISTICS_READY
 
     #assert value order
-    Assert values by order code until succeed     ${ma_dh_kv}    ${result_ma_kh}    4    ${result_khachcantra}    0    ${giam_gia_dh}
+    Assert values by order code until succeed     ${ma_dh_kv}    ${ma_kh}    4    ${result_khachcantra}    0    ${giam_gia_dh}
     Assert delivery info by order code until succeed    ${ma_dh_kv}    SHOPEE    ${ten_kh}    0    ${dia_chi}    ${phuong_xa}
     #
     ${order_summary_af_execute}    Get list order summary frm product API    ${list_product}
     Should Be Equal As Numbers    ${order_summary_af_execute[0]}    ${result_tongso_dh}
     #
-    Log    assert công nợ khách hàng
-    ${get_no_af_execute}    ${get_tongban_af_execute}    ${get_tongban_tru_trahang_af_execute}    Get Customer Debt from API    ${result_ma_kh}
-    Run Keyword If    '${gen_kh}'=='True'    Should Be Equal As Numbers    ${get_no_af_execute}    0    ELSE    Should Be Equal As Numbers    ${get_no_af_execute}    ${get_no_bf_execute}
-    Run Keyword If    '${gen_kh}'=='True'    Should Be Equal As Numbers    ${get_tongban_af_execute}    0     ELSE    Should Be Equal As Numbers    ${get_tongban_af_execute}    ${get_tongban_bf_execute}
-    Run Keyword If    '${gen_kh}'=='True'    Should Be Equal As Numbers    ${get_tongban_tru_trahang_af_execute}    0     ELSE    Should Be Equal As Numbers    ${get_tongban_tru_trahang_af_execute}     ${get_tongban_tru_trahang_bf_execute}
+    #Log    assert công nợ khách hàng
+    #${get_no_af_execute}    ${get_tongban_af_execute}    ${get_tongban_tru_trahang_af_execute}    Get Customer Debt from API    ${result_ma_kh}
+    #Run Keyword If    '${gen_kh}'=='True'    Should Be Equal As Numbers    ${get_no_af_execute}    0    ELSE    Should Be Equal As Numbers    ${get_no_af_execute}    ${get_no_bf_execute}
+    #Run Keyword If    '${gen_kh}'=='True'    Should Be Equal As Numbers    ${get_tongban_af_execute}    0     ELSE    Should Be Equal As Numbers    ${get_tongban_af_execute}    ${get_tongban_bf_execute}
+    #Run Keyword If    '${gen_kh}'=='True'    Should Be Equal As Numbers    ${get_tongban_tru_trahang_af_execute}    0     ELSE    Should Be Equal As Numbers    ${get_tongban_tru_trahang_af_execute}     ${get_tongban_tru_trahang_bf_execute}
     #
-    Run Keyword If    '${gen_kh}'=='True'    Delete customer by Customer Code    ${result_ma_kh}
+    #Run Keyword If    '${gen_kh}'=='True'    Delete customer by Customer Code    ${result_ma_kh}
 
 sync_shopee5
     [Arguments]    ${input_shop_shopee}     ${list_product_num}       ${input_price}    ${giam_gia_dh}    ${ten_kh}     ${dia_chi}   ${phuong_xa}   ${dien_thoai}     ${list_trangthai_shopee}
@@ -121,7 +121,7 @@ sync_shopee5
     Assert values by order code until succeed    ${ma_dh_kv}     ${ma_kh}    3    ${result_khachcantra}    0    ${giam_gia_dh}
     Assert values by invoice code until succeed    ${ma_hd_kv}     ${result_khachcantra}      ${result_tongtienhang}       ${ma_kh}    0    ${giam_gia_dh}    	Đang xử lý
     Assert delivery info by invoice code until succeed    ${ma_hd_kv}    SHOPEE    ${ten_kh}    ${dien_thoai}    0    ${dia_chi}     ${phuong_xa}     ${result_status_vandon}    1
-    Assert Cong no khach hang until succeed     ${ma_kh}    ${result_khachcantra}      ${result_khachcantra}    ${result_khachcantra}
+    #Assert Cong no khach hang until succeed     ${ma_kh}    ${result_khachcantra}      ${result_khachcantra}    ${result_khachcantra}
     Assert list of Onhand after execute      ${list_product}    ${list_result_onhand_af_ex}
     #
     #Log    assert LSTT

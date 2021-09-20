@@ -114,14 +114,14 @@ sync_shopee3
     Assert values by order code until succeed    ${ma_dh_kv}    ${ma_kh}    3    ${result_khachcantra}    0    ${giam_gia_dh}
     Assert values by invoice code until succeed    ${ma_hd_kv}     ${result_khachcantra}    ${result_tongtienhang}    ${ma_kh}    0    ${giam_gia_dh}    ${result_trangthai_hoadon}
     Assert delivery info by invoice code until succeed    ${ma_hd_kv}    SHOPEE    ${ten_kh}    ${dien_thoai}    0    ${dia_chi}    ${phuong_xa}    ${result_status_vandon}    1
-    Assert Cong no khach hang until succeed   ${ma_kh}   ${result_khachcantra}   ${result_khachcantra}   ${result_khachcantra}
+    #Assert Cong no khach hang until succeed   ${ma_kh}   ${result_khachcantra}   ${result_khachcantra}   ${result_khachcantra}
     Assert list of Onhand after execute      ${list_product}    ${list_result_onhand_af_ex}
-    Assert customer info   ${ma_kh}    ${ten_kh}     ${dienthoai}
+    #Assert customer info   ${ma_kh}    ${ten_kh}     ${dienthoai}
     #
     #Log    assert LSTT
     #${ton}    Replace floating point    ${list_result_onhand_af_ex[0]}
     #${list_audit_db}     Create list audit trail for sync product       ${list_product[0]}   none     ${ton}
     #Assert audit trail by action name       ${list_product[0]}    Đồng bộ hàng hóa    ${list_audit_db[0]}
-    #Delete invoice by invoice code    ${ma_hd_kv}
-    #Delete order frm Order code    ${ma_dh_kv}
+    Delete invoice by invoice code    ${ma_hd_kv}
+    Delete order frm Order code    ${ma_dh_kv}
     #Delete customer by Customer Code    ${ma_kh}
