@@ -1,7 +1,7 @@
 *** Settings ***
 Library           Collections
 Library           RequestsLibrary
-Library           SeleniumLibrary
+Library           Selenium2Library
 Library           OperatingSystem
 Library           String
 Library           JSONLibrary
@@ -11,7 +11,7 @@ Resource          api_danhmuc_hanghoa.robot
 Resource          api_doi_tac_giaohang.robot
 Resource          api_hoadon_banhang.robot
 Resource          api_khachhang.robot
-Resource          ../share/extract_retailer.robot
+#Resource          ../share/extract_retailer.robot
 Resource          api_access.robot
 Resource          api_thietlap.robot
 Resource          api_dathang.robot

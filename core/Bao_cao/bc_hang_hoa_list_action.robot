@@ -1,7 +1,7 @@
 *** Settings ***
 Resource          bc_list_page.robot
 Resource          bc_hang_hoa_list_page.robot
-Library           SeleniumLibrary
+Library           Selenium2Library
 Library           String Format
 Resource          ../share/discount.robot
 

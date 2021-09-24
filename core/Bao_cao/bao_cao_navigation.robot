@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 
 *** Variables ***
 ${domain_baocao}    //a[contains(text(),'Báo cáo')]

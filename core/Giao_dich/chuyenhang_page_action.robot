@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Resource          chuyenhang_form_page.robot
 Resource          ../share/discount.robot
 Resource          chuyenhang_page_list.robot

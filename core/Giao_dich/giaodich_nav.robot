@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Library           StringFormat
 Resource          ../share/javascript.robot
 Resource          nhap_hang_list_page.robot

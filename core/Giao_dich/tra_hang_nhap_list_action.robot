@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Library           Collections
 Library           StringFormat
 Resource          tra_hang_nhap_list_page.robot

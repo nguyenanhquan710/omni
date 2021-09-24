@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Library           DateTime
 Resource          ../share/constants.robot
 Resource          bangtinhluong_list_page.robot

@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Resource          tao_phieu_sx_add_page.robot
 Resource          ../share/javascript.robot
 Resource          ../share/constants.robot

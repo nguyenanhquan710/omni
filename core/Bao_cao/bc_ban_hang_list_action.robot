@@ -2,7 +2,7 @@
 Resource          bc_ban_hang_list_page.robot
 Library           DateTime
 Library           StringFormat
-Library           SeleniumLibrary
+Library           Selenium2Library
 
 *** Keywords ***
 Click thoi gian in BC ban hang

@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Resource          ../Ban Hang page menu.robot
 Resource          ../hang_hoa/hang_hoa_navigation.robot
 Resource          ../hang_hoa/danh_muc_list_action.robot

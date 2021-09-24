@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Resource          login_page.robot
 Resource          ../Ban_Hang/banhang_page.robot
 Resource          ../Tong_Quan/Tongquan_navigation.robot

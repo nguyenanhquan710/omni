@@ -1,6 +1,6 @@
 *** Settings ***
 Library           StringFormat
-Library           SeleniumLibrary
+Library           Selenium2Library
 
 *** Variables ***
 ${SERVER_URL}     https://autobot.kvpos.com:9009/api

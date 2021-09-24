@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Library           Collections
 Resource          nhap_hang_add_page.robot
 Resource          ../share/computation.robot

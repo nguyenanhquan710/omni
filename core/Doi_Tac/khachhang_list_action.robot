@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Library           String
 Library           StringFormat
 Resource          doitac_navigation.robot

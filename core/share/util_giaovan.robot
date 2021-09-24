@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Library           OperatingSystem
 Resource          ../../core/login/login_action.robot
 Resource          ../../core/share/popup.robot

@@ -1,6 +1,6 @@
 *** Settings ***
 Resource          hoa_don_giao_hang_page.robot
-Library           SeleniumLibrary
+Library           Selenium2Library
 Library           StringFormat
 Resource          hoa_don_list_page.robot
 Resource          hoa_don_list_action.robot

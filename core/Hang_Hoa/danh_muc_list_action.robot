@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Resource          danh_muc_list_page.robot
 Resource          ../share/computation.robot
 Resource          hang_hoa_add_page.robot

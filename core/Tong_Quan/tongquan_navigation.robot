@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 
 *** Variables ***
 ${menu_tongquan}    //a[contains(@ng-href, 'DashBoard')]

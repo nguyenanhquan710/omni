@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Resource          giao_hang_popup_page.robot
 Resource          ../share/computation.robot
 Resource          giaovan_price.robot

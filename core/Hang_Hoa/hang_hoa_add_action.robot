@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Resource          hang_hoa_add_page.robot
 Resource          hang_hoa_navigation.robot
 Resource          ../share/create_nhomhang_lv1.robot

@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Resource          banhang_page.robot
 Resource          ../share/constants.robot
 Resource          ../share/javascript.robot

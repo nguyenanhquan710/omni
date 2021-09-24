@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Resource          ../share/constants.robot
 Resource          ../share/javascript.robot
 Resource          ../share/computation.robot

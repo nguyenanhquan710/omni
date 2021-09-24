@@ -3,7 +3,7 @@ Library           String
 Library           StringFormat
 Library           DateTime
 Library           Collections
-Library           SeleniumLibrary
+Library           Selenium2Library
 Library           number
 
 *** Keywords ***

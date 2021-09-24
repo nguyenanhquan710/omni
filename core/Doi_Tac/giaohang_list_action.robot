@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Resource          giaohang_list_page.robot
 Resource          ../share/constants.robot
 Resource          khachhang_list_page.robot

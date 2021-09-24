@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Library           StringFormat
 Resource          ../share/toast_message.robot
 Resource          ../Giao_dich/chuyenhang_page_action.robot

@@ -1,6 +1,6 @@
 *** Settings ***
 Library           StringFormat
-Library           SeleniumLibrary
+Library           Selenium2Library
 Library           Collections
 Library           OperatingSystem
 Library           pabot.PabotLib

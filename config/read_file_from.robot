@@ -1,6 +1,6 @@
 *** Settings ***
 Library           StringFormat
-Library           SeleniumLibrary
+Library           Selenium2Library
 
 *** Variables ***
 ${folder}         H:${/}Exported Files${/}

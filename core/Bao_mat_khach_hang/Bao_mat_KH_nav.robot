@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Resource          ../share/print_preview.robot
 Resource          dat_hang_page.robot
 Resource          ../share/javascript.robot
