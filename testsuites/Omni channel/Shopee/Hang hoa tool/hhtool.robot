@@ -2,7 +2,7 @@
 Suite Setup       Init Test Environment    ${env}    ${remote}    ${account}    ${headless_browser}
 Test Setup        Before Test Quan ly
 Test Teardown     After Test
-Library           SeleniumLibrary
+Library           Selenium2Library
 Resource          ../../../../core/Thiet_lap/thiet_lap_nav.robot
 Resource          ../../../../core/Thiet_lap/thiet_lap_cuahang_list_action.robot
 Resource          ../../../../core/API/api_thietlap.robot
@@ -45,8 +45,9 @@ toolsp1
     Should Be Equal As Strings    ${get_lstt_noidung_lk[0]}    Thêm mới liên kết hàng hóa: Shopee shop: ${shop_shopee} - ${ma_hh}
     ${get_lstt_thoigian}   ${get_lstt_thaotac}    ${get_lstt_noidung}    ${get_id_lstt}    Wait Until Keyword Succeeds    10 times    20s     Get two audit trail succeed     ${get_cur_date}    ${ma_hh}    Đồng bộ Shopee
     ${list_lstt_noidung}  Create List
-    :FOR    ${item}     IN RANGE    2
-    \     Append To List      ${list_lstt_noidung}      ${get_lstt_noidung[${item}]}
+    FOR    ${item}     IN RANGE    2
+         Append To List      ${list_lstt_noidung}      ${get_lstt_noidung[${item}]}
+    END
     Log    ${list_lstt_noidung}
     ${gia_ban_conv}    Convert from number to vnd discount text    ${gia_ban}    000    ,000
     List Should Contain Value   ${list_lstt_noidung}    Đồng bộ thông tin giá bán hàng hóa: Shopee shop: ${shop_shopee}, Bảng giá bán: Bảng giá chung- ${ma_hh} thành công: Giá bán: ${gia_ban_conv}${SPACE}

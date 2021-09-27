@@ -2,7 +2,7 @@
 Suite Setup       Init Test Environment    ${env}    ${remote}    ${account}    ${headless_browser}
 Test Setup        Before Test QL Hoa Don
 Test Teardown     After Test
-Library           SeleniumLibrary
+Library           Selenium2Library
 Resource          ../../../../core/Thiet_lap/thiet_lap_nav.robot
 Resource          ../../../../core/Thiet_lap/thiet_lap_cuahang_list_action.robot
 Resource          ../../../../core/API/api_thietlap.robot
@@ -60,8 +60,9 @@ sync_tiki6
     ${ma_hd_kv}   Set Variable    HDTIKI_${get_ma_dh_tiki}
     ${ma_kh}      Set Variable    KHTIKI${get_ma_dh_tiki}
     Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}
-    :FOR      ${item_trangthai_tiki}   IN ZIP     ${list_trangthai_tiki}
-    \     Update status delivery in Tiki order        ${get_ma_dh_tiki}    ${item_trangthai_tiki}
+    FOR      ${item_trangthai_tiki}   IN ZIP     ${list_trangthai_tiki}
+         Update status delivery in Tiki order        ${get_ma_dh_tiki}    ${item_trangthai_tiki}
+    END
     Wait Until Keyword Succeeds    10x    30s    Assert invoice omni succeed     ${ma_hd_kv}
     #
     Log    chọn lo

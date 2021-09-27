@@ -59,16 +59,17 @@ Get list warranty imei info frm warranty api
     ${list_timetype_bh_pbh}   Create List
     ${list_time_bt_in_pbh}   Create List
     ${list_timetype_bt_in_pbh}   Create List
-    :FOR      ${item_imei}     IN    @{list_imei}
-    \    ${get_customer_in_pbh}    ${get_invoice_code_in_pbh}    ${get_quantity_in_pbh}    ${get_time_bh_in_pbh}    ${get_timetype_bh_in_pbh}
-    \    ...    ${get_time_bt_in_pbh}    ${get_timetype_bt_in_pbh}    Get warranty info by imei code    ${item_imei}
-    \    Append To List    ${list_customer_in_pbh}    ${get_customer_in_pbh}
-    \    Append To List    ${list_invoice_code_pbh}    ${get_invoice_code_in_pbh}
-    \    Append To List    ${list_quantity_in_pbh}    ${get_quantity_in_pbh}
-    \    Append To List    ${list_time_bh_in_pbh}    ${get_time_bh_in_pbh}
-    \    Append To List    ${list_timetype_bh_pbh}    ${get_timetype_bh_in_pbh}
-    \    Append To List    ${list_time_bt_in_pbh}    ${get_time_bt_in_pbh}
-    \    Append To List    ${list_timetype_bt_in_pbh}    ${get_timetype_bt_in_pbh}
+    FOR      ${item_imei}     IN    @{list_imei}
+        ${get_customer_in_pbh}    ${get_invoice_code_in_pbh}    ${get_quantity_in_pbh}    ${get_time_bh_in_pbh}    ${get_timetype_bh_in_pbh}
+        ...    ${get_time_bt_in_pbh}    ${get_timetype_bt_in_pbh}    Get warranty info by imei code    ${item_imei}
+        Append To List    ${list_customer_in_pbh}    ${get_customer_in_pbh}
+        Append To List    ${list_invoice_code_pbh}    ${get_invoice_code_in_pbh}
+        Append To List    ${list_quantity_in_pbh}    ${get_quantity_in_pbh}
+        Append To List    ${list_time_bh_in_pbh}    ${get_time_bh_in_pbh}
+        Append To List    ${list_timetype_bh_pbh}    ${get_timetype_bh_in_pbh}
+        Append To List    ${list_time_bt_in_pbh}    ${get_time_bt_in_pbh}
+        Append To List    ${list_timetype_bt_in_pbh}    ${get_timetype_bt_in_pbh}
+    END
     Return From Keyword    ${list_customer_in_pbh}    ${list_invoice_code_pbh}    ${list_quantity_in_pbh}    ${list_time_bh_in_pbh}
     ...    ${list_timetype_bh_pbh}    ${list_time_bt_in_pbh}    ${list_timetype_bt_in_pbh}
 
@@ -81,25 +82,27 @@ Get list warranty info frm warranty api
     ${list_timetype_bh_pbh}   Create List
     ${list_time_bt_in_pbh}   Create List
     ${list_timetype_bt_in_pbh}   Create List
-    :FOR      ${product}     IN    @{list_product}
-    \    ${get_customer_in_pbh}    ${get_quantity_in_pbh}    ${get_time_bh_in_pbh}    ${get_timetype_bh_in_pbh}
-    \    ...    ${get_time_bt_in_pbh}    ${get_timetype_bt_in_pbh}    Get warranty info by invoice code and product code    ${product}    ${invoice_code}
-    \    Append To List    ${list_customer_in_pbh}    ${get_customer_in_pbh}
-    \    Append To List    ${list_quantity_in_pbh}    ${get_quantity_in_pbh}
-    \    Append To List    ${list_time_bh_in_pbh}    ${get_time_bh_in_pbh}
-    \    Append To List    ${list_timetype_bh_pbh}    ${get_timetype_bh_in_pbh}
-    \    Append To List    ${list_time_bt_in_pbh}    ${get_time_bt_in_pbh}
-    \    Append To List    ${list_timetype_bt_in_pbh}    ${get_timetype_bt_in_pbh}
+    FOR      ${product}     IN    @{list_product}
+        ${get_customer_in_pbh}    ${get_quantity_in_pbh}    ${get_time_bh_in_pbh}    ${get_timetype_bh_in_pbh}
+        ...    ${get_time_bt_in_pbh}    ${get_timetype_bt_in_pbh}    Get warranty info by invoice code and product code    ${product}    ${invoice_code}
+        Append To List    ${list_customer_in_pbh}    ${get_customer_in_pbh}
+        Append To List    ${list_quantity_in_pbh}    ${get_quantity_in_pbh}
+        Append To List    ${list_time_bh_in_pbh}    ${get_time_bh_in_pbh}
+        Append To List    ${list_timetype_bh_pbh}    ${get_timetype_bh_in_pbh}
+        Append To List    ${list_time_bt_in_pbh}    ${get_time_bt_in_pbh}
+        Append To List    ${list_timetype_bt_in_pbh}    ${get_timetype_bt_in_pbh}
+    END
     Return From Keyword    ${list_customer_in_pbh}    ${list_quantity_in_pbh}    ${list_time_bh_in_pbh}
     ...    ${list_timetype_bh_pbh}    ${list_time_bt_in_pbh}    ${list_timetype_bt_in_pbh}
 
 Assert multi value in guarantee
       [Arguments]    ${list_time_bh_in_pbh}    ${list_timetype_bh_pbh}    ${list_time_bh_in_pro}    ${list_timetype_bh_in_pro}
       [Timeout]    5 minutes
-      :FOR    ${get_time_bh_pbh}    ${get_timetype_bh_pbh}    ${get_time_bh_in_pro}   ${get_timetype_bh_in_pro}   IN ZIP    ${list_time_bh_in_pbh}
+      FOR    ${get_time_bh_pbh}    ${get_timetype_bh_pbh}    ${get_time_bh_in_pro}   ${get_timetype_bh_in_pro}   IN ZIP    ${list_time_bh_in_pbh}
       ...    ${list_timetype_bh_pbh}    ${list_time_bh_in_pro}    ${list_timetype_bh_in_pro}
-      \     Should Be Equal As Numbers    ${get_time_bh_pbh}    ${get_time_bh_in_pro}
-      \     Should Be Equal As Numbers    ${get_timetype_bh_pbh}    ${get_timetype_bh_in_pro}
+           Should Be Equal As Numbers    ${get_time_bh_pbh}    ${get_time_bh_in_pro}
+           Should Be Equal As Numbers    ${get_timetype_bh_pbh}    ${get_timetype_bh_in_pro}
+      END
 
 Assert value in Warranty
     [Arguments]   ${list_product}    ${input_ma_kh}    ${invoice_code}   ${list_soluong_in_hd}    ${list_time_bh_in_pro}    ${list_timetype_bh_in_pro}
@@ -107,12 +110,13 @@ Assert value in Warranty
     [Timeout]    5 minutes
     ${list_customer_in_pbh}    ${list_quantity_in_pbh}    ${list_time_bh_in_pbh}    ${list_timetype_bh_pbh}
     ...    ${list_time_bt_in_pbh}    ${list_timetype_bt_in_pbh}   Get list warranty info frm warranty api    ${list_product}    ${invoice_code}
-    :FOR    ${get_ma_kh_pbh}    ${get_quantity_pbh}    ${get_time_bh_pbh}    ${get_timetype_bh_pbh}    ${get_time_bt_in_pbh}
+    FOR    ${get_ma_kh_pbh}    ${get_quantity_pbh}    ${get_time_bh_pbh}    ${get_timetype_bh_pbh}    ${get_time_bt_in_pbh}
     ...     ${get_timetype_bt_in_pbh}   ${get_time_bh_in_pro}   ${get_timetype_bh_in_pro}   ${get_time_bt_in_pro}   ${get_timetype_bt_in_pro}   ${get_so_luong_in_hd}   IN ZIP    ${list_customer_in_pbh}
     ...    ${list_quantity_in_pbh}    ${list_time_bh_in_pbh}    ${list_timetype_bh_pbh}    ${list_time_bt_in_pbh}    ${list_timetype_bt_in_pbh}
     ...    ${list_time_bh_in_pro}    ${list_timetype_bh_in_pro}    ${list_time_bt_in_pro}    ${list_timetype_bt_in_pro}   ${list_soluong_in_hd}
-    \     Should Be Equal As Strings    ${get_ma_kh_pbh}    ${input_ma_kh}
-    \     Should Be Equal As Numbers    ${get_quantity_pbh}    ${get_so_luong_in_hd}
-    \     Assert multi value in guarantee    ${get_time_bh_pbh}    ${get_timetype_bh_pbh}   ${get_time_bh_in_pro}   ${get_timetype_bh_in_pro}
-    \     Should Be Equal As Numbers    ${get_time_bt_in_pbh}    ${get_time_bt_in_pro}
-    \     Should Be Equal As Numbers    ${get_timetype_bt_in_pbh}    ${get_timetype_bt_in_pro}
+        Should Be Equal As Strings    ${get_ma_kh_pbh}    ${input_ma_kh}
+        Should Be Equal As Numbers    ${get_quantity_pbh}    ${get_so_luong_in_hd}
+        Assert multi value in guarantee    ${get_time_bh_pbh}    ${get_timetype_bh_pbh}   ${get_time_bh_in_pro}   ${get_timetype_bh_in_pro}
+        Should Be Equal As Numbers    ${get_time_bt_in_pbh}    ${get_time_bt_in_pro}
+        Should Be Equal As Numbers    ${get_timetype_bt_in_pbh}    ${get_timetype_bt_in_pro}
+    END

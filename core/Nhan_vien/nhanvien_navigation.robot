@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Resource          ../share/print_preview.robot
 Resource          ../Nhan_vien/nhanvien_list_page.robot
 

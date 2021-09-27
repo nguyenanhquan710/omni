@@ -1,6 +1,6 @@
 
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Library           DateTime
 Resource          ../share/constants.robot
 Resource          chamcong_list_page.robot
@@ -9,8 +9,9 @@ Resource          ../Thiet_lap/thiet_lap_nav.robot
 *** Keywords ***
 Select mutil shift
     [Arguments]   ${list_ca_lv}
-    :FOR    ${item_ca_lv}     IN ZIP      ${list_ca_lv}
-    \     Wait Until Keyword Succeeds    3 times    1s   Choose shift    ${item_ca_lv}
+    FOR    ${item_ca_lv}     IN ZIP      ${list_ca_lv}
+         Wait Until Keyword Succeeds    3 times    1s   Choose shift    ${item_ca_lv}
+    END
 
 Choose shift
     [Arguments]     ${input_ten_ca}
@@ -21,10 +22,11 @@ Choose shift
 
 Select multi employee
     [Arguments]   ${list_nhan_vien}
-    :FOR    ${item_nhan_vien}     IN ZIP      ${list_nhan_vien}
-    \     Input Text    ${textbox_nhanvien}    ${item_nhan_vien}
-    \     Wait Until Page Contains Element    ${item_nv_in_dropdown}      30s
-    \     Click Element    ${item_nv_in_dropdown}
+    FOR    ${item_nhan_vien}     IN ZIP      ${list_nhan_vien}
+        Input Text    ${textbox_nhanvien}    ${item_nhan_vien}
+        Wait Until Page Contains Element    ${item_nv_in_dropdown}      30s
+        Click Element    ${item_nv_in_dropdown}
+    END
 
 Input data in form Dat lich lam viec khong lap lai
     [Arguments]     ${list_ca_lv}     ${input_nhan_vien}

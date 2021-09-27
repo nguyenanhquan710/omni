@@ -1,6 +1,6 @@
 *** Settings ***
 Suite Setup       Init Test Environment    ${env}    ${remote}    ${account}    ${headless_browser}
-Library           SeleniumLibrary
+Library           Selenium2Library
 Resource          ../../../../core/Thiet_lap/thiet_lap_nav.robot
 Resource          ../../../../core/Thiet_lap/thiet_lap_cuahang_list_action.robot
 Resource          ../../../../core/API/api_thietlap.robot
@@ -74,8 +74,9 @@ synlzd4
     ${list_onhand_af_ex}    Get list of Onhand by Product Code     ${list_product}
     ${get_list_product_type}    ${get_list_imei_status}      Get list product type and imei status frm API   ${list_product}
     ${list_result_onhand_af_ex}     Create List
-    :FOR    ${item_pr_type}     ${item_imei_status}     ${item_ohand}     IN ZIP       ${get_list_product_type}   ${get_list_imei_status}    ${list_onhand_af_ex}
-    \       Run Keyword If    ${item_pr_type}==1 or ${item_pr_type}==3     Append To List    ${list_result_onhand_af_ex}    0       ELSE    Append To List   ${list_result_onhand_af_ex}    ${item_ohand}
+    FOR    ${item_pr_type}     ${item_imei_status}     ${item_ohand}     IN ZIP       ${get_list_product_type}   ${get_list_imei_status}    ${list_onhand_af_ex}
+           Run Keyword If    ${item_pr_type}==1 or ${item_pr_type}==3     Append To List    ${list_result_onhand_af_ex}    0       ELSE    Append To List   ${list_result_onhand_af_ex}    ${item_ohand}
+    END
     Log     ${list_result_onhand_af_ex}
     #
     Log    tạo đơn Lazada và chuyển trạng thái
@@ -87,8 +88,9 @@ synlzd4
     ${ma_hd_kv}   Set Variable    HDLZD_${get_oder_id}.1
     ${ma_th_kv}   Set Variable    CHHDLZD_${get_oder_id}.1
     Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}  
-    :FOR      ${item_trangthai_lzd}   IN ZIP     ${list_trangthai_lzd}
-    \     Update status order Lazada    ${order_number}    ${list_sku}    ${list_price}     ${ten_kh}   ${dien_thoai}    ${dia_chi}   ${khu_vuc}    ${phuong_xa}    ${item_trangthai_lzd}
+    FOR      ${item_trangthai_lzd}   IN ZIP     ${list_trangthai_lzd}
+         Update status order Lazada    ${order_number}    ${list_sku}    ${list_price}     ${ten_kh}   ${dien_thoai}    ${dia_chi}   ${khu_vuc}    ${phuong_xa}    ${item_trangthai_lzd}
+    END
     Wait Until Keyword Succeeds    10x    30s    Assert invoice exist succeed    ${ma_hd_kv}
     ${ma_kh}   Get customer code by ma dh frm API    ${ma_dh_kv}
     Wait Until Keyword Succeeds    10x    30s    Assert return exist succeed    ${ma_th_kv}

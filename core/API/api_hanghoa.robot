@@ -39,11 +39,12 @@ Generate list of products and quantities automatically
     [Arguments]       ${product_quantity}
     ${list_product_code}       Create list
     ${list_product_quantity}       Create list
-    : FOR    ${item}    IN RANGE     ${product_quantity}
-    \    ${product_code}     Create basic product thr API
-    \    ${quantity}      Set Variable    2
-    \    Append to List       ${list_product_code}       ${product_code}
-    \    Append to List       ${list_product_quantity}       ${quantity}
+    FOR    ${item}    IN RANGE     ${product_quantity}
+        ${product_code}     Create basic product thr API
+        ${quantity}      Set Variable    2
+        Append to List       ${list_product_code}       ${product_code}
+        Append to List       ${list_product_quantity}       ${quantity}
+    END
     Return From Keyword    ${list_product_code}       ${list_product_quantity}
 
 Get list product type and imei status frm API
@@ -53,13 +54,14 @@ Get list product type and imei status frm API
     ${list_imei_status}     Create List
     ${endpoint_hh}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_hh}
-    : FOR    ${item_ma_hh}    IN      @{list_sp}
-    \    ${jsonpath_productype}    Format String    $..Data[?(@.Code == '{0}')].ProductType    ${item_ma_hh}
-    \    ${get_product_type}    Get data from response json    ${get_resp}    ${jsonpath_productype}
-    \    ${jsonpath_imei_status}    Format String    $..Data[?(@.Code=="{0}")].IsLotSerialControl    ${item_ma_hh}
-    \    ${get_imei_status}    Get data from response json    ${get_resp}    ${jsonpath_imei_status}
-    \    Append To List    ${list_imei_status}    ${get_imei_status}
-    \    Append To List    ${list_product_type}    ${get_product_type}
+    FOR    ${item_ma_hh}    IN      @{list_sp}
+        ${jsonpath_productype}    Format String    $..Data[?(@.Code == '{0}')].ProductType    ${item_ma_hh}
+        ${get_product_type}    Get data from response json    ${get_resp}    ${jsonpath_productype}
+        ${jsonpath_imei_status}    Format String    $..Data[?(@.Code=="{0}")].IsLotSerialControl    ${item_ma_hh}
+        ${get_imei_status}    Get data from response json    ${get_resp}    ${jsonpath_imei_status}
+        Append To List    ${list_imei_status}    ${get_imei_status}
+        Append To List    ${list_product_type}    ${get_product_type}
+    END
     Return From Keyword    ${list_product_type}     ${list_imei_status}
 
 Get list product reward point frm API
@@ -68,13 +70,14 @@ Get list product reward point frm API
     ${list_pr_point}    Create List
     ${endpoint_hh}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_hh}
-    : FOR    ${item_ma_hh}    IN      @{list_sp}
-    \    ${jsonpath_pr_point}    Format String    $..Data[?(@.Code == '{0}')].RewardPoint    ${item_ma_hh}
-    \    ${jsonpath_pr_point_status}    Format String    $..Data[?(@.Code == '{0}')].IsRewardPoint      ${item_ma_hh}
-    \    ${get_product_point}    Get data from response json    ${get_resp}    ${jsonpath_pr_point}
-    \    ${get_product_point_status}    Get data from response json    ${get_resp}    ${jsonpath_pr_point_status}
-    \    ${result_point}      Set Variable If    '${get_product_point_status}'=='True'      ${get_product_point}    0
-    \    Append To List    ${list_pr_point}    ${result_point}
+    FOR    ${item_ma_hh}    IN      @{list_sp}
+        ${jsonpath_pr_point}    Format String    $..Data[?(@.Code == '{0}')].RewardPoint    ${item_ma_hh}
+        ${jsonpath_pr_point_status}    Format String    $..Data[?(@.Code == '{0}')].IsRewardPoint      ${item_ma_hh}
+        ${get_product_point}    Get data from response json    ${get_resp}    ${jsonpath_pr_point}
+        ${get_product_point_status}    Get data from response json    ${get_resp}    ${jsonpath_pr_point_status}
+        ${result_point}      Set Variable If    '${get_product_point_status}'=='True'      ${get_product_point}    0
+        Append To List    ${list_pr_point}    ${result_point}
+    END
     Return From Keyword    ${list_pr_point}
 
 Delete product by prodcut id thr API
@@ -97,8 +100,9 @@ Delete list product if list product is visible thr API
     [Arguments]    ${list_product}
     [Timeout]    3 minutes
     ${get_list_pr_id}    Get list product id thr API      ${list_product}
-    :FOR      ${item_pr_id}      IN ZIP    ${get_list_pr_id}
-    \     Run Keyword If    '${item_pr_id}'=='0'    Log    Ignore pr    ELSE      Delete product by prodcut id thr API    ${item_pr_id}
+    FOR      ${item_pr_id}      IN ZIP    ${get_list_pr_id}
+         Run Keyword If    '${item_pr_id}'=='0'    Log    Ignore pr    ELSE      Delete product by prodcut id thr API    ${item_pr_id}
+    END
 
 Add manufacture product thr API
     [Arguments]    ${ui_product_code}    ${ui_product_name}    ${tennhom}    ${giavon}    ${giaban}    ${ma_hang_thanh_phan}    ${soluong}
@@ -175,7 +179,8 @@ Computation list result order summary af excute
     [Timeout]    5 minutes
     ${list_order_summary}    Get list order summary frm product API    ${list_product}
     ${list_result_order_summary}    Create List
-    :FOR    ${item_order_summary}     ${item_num}   IN ZIP      ${list_order_summary}   ${list_num}
-    \     ${result_tongso_dh}    Sum and round 2    ${item_order_summary}    ${item_num}
-    \     Append To List    ${list_result_order_summary}    ${result_tongso_dh}
+    FOR    ${item_order_summary}     ${item_num}   IN ZIP      ${list_order_summary}   ${list_num}
+         ${result_tongso_dh}    Sum and round 2    ${item_order_summary}    ${item_num}
+         Append To List    ${list_result_order_summary}    ${result_tongso_dh}
+    END
     Return From Keyword        ${list_result_order_summary}

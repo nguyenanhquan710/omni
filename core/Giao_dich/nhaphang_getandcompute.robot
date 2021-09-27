@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Library           StringFormat
 Library           String
 Resource          nhap_hang_list_page.robot
@@ -17,20 +17,21 @@ Get list of total purchase receipt - result onhand in case of price change and h
     ${list_result_lastestprice_af}    Create List
     ${get_list_onhand_bf_purchase}    ${get_list_lastprice_bf_purchase}    ${get_list_cost_bf_purchase}    Get list of Onhand, LatestPurchasePrice and Cost frm API    ${input_list_product}
     ${get_list_slphieunhap}    Get list of total import product frm API    ${input_list_product}
-    : FOR    ${item_lastprice}    ${item_num}    ${item_discount}    ${item_onhand}    ${item_slphieunhap}    ${item_giavon}
+    FOR    ${item_lastprice}    ${item_num}    ${item_discount}    ${item_onhand}    ${item_slphieunhap}    ${item_giavon}
     ...    ${item_newprice}    IN ZIP    ${get_list_lastprice_bf_purchase}    ${input_list_num}    ${input_list_discount}    ${get_list_onhand_bf_purchase}
     ...    ${get_list_slphieunhap}    ${get_list_cost_bf_purchase}    ${input_list_newprice}
-    \    ${item_gianhap}    Set Variable If    ${item_slphieunhap} == 0    ${item_giavon}    ${item_lastprice}
-    \    ${item_newprice}    Set Variable If    '${item_newprice}'=='none'    ${item_gianhap}    ${item_newprice}
-    \    ${result_newprice}    Run Keyword If    0 < ${item_discount} < 100    Price after % discount product    ${item_newprice}    ${item_discount}
-    \    ...    ELSE IF    ${item_discount} > 100    Minus    ${item_newprice}    ${item_discount}
-    \    ...    ELSE    Set Variable    ${item_newprice}
-    \    ${result_totalsale}    Multiplication and round    ${item_num}    ${result_newprice}
-    \    ${result_onhand}    Sum    ${item_onhand}    ${item_num}
-    \    Append to list    ${list_result_totalsale}    ${result_totalsale}
-    \    Append to list    ${list_result_newprice}    ${result_newprice}
-    \    Append to list    ${list_result_onhand}    ${result_onhand}
-    \    Append to list    ${list_result_lastestprice_af}    ${item_newprice}
+        ${item_gianhap}    Set Variable If    ${item_slphieunhap} == 0    ${item_giavon}    ${item_lastprice}
+        ${item_newprice}    Set Variable If    '${item_newprice}'=='none'    ${item_gianhap}    ${item_newprice}
+        ${result_newprice}    Run Keyword If    0 < ${item_discount} < 100    Price after % discount product    ${item_newprice}    ${item_discount}
+        ...    ELSE IF    ${item_discount} > 100    Minus    ${item_newprice}    ${item_discount}
+        ...    ELSE    Set Variable    ${item_newprice}
+        ${result_totalsale}    Multiplication and round    ${item_num}    ${result_newprice}
+        ${result_onhand}    Sum    ${item_onhand}    ${item_num}
+        Append to list    ${list_result_totalsale}    ${result_totalsale}
+        Append to list    ${list_result_newprice}    ${result_newprice}
+        Append to list    ${list_result_onhand}    ${result_onhand}
+        Append to list    ${list_result_lastestprice_af}    ${item_newprice}
+    END
     Return From Keyword    ${list_result_totalsale}    ${list_result_newprice}    ${list_result_onhand}    ${list_result_lastestprice_af}
 
 Get list of total purchase receipt - result onhand actual product in case of price change and have discount
@@ -47,33 +48,34 @@ Get list of total purchase receipt - result onhand actual product in case of pri
     ${get_list_onhand_cb_bf_purchase}    ${get_list_lastprice_cb_bf_purchase}    ${get_list_cost_cb_bf_purchase}    Get list of Onhand, LatestPurchasePrice and Cost frm API    ${input_list_product}
     ${get_list_onhand_actual_bf_purchase}    ${get_list_lastprice_actual_bf_purchase}    ${get_list_cost_actual_bf_purchase}    ${get_list_dvqd}    Get list of Onhand, LastestPurchasePrice and Cost - Conversation values by searching product API    ${input_list_actualproduct}
     ${get_list_slphieunhap_cb}    Get list of total import product frm API    ${input_list_product}
-    : FOR    ${item_lastprice_cb}    ${item_num_acutal}    ${item_discount}    ${item_onhand_cb}    ${item_slphieunhap_cb}    ${item_cost_cb}
+    FOR    ${item_lastprice_cb}    ${item_num_acutal}    ${item_discount}    ${item_onhand_cb}    ${item_slphieunhap_cb}    ${item_cost_cb}
     ...    ${item_newprice}    ${item_onhand_actual_bf}    ${item_lastprice_actual_bf}    ${item_dvqd}    IN ZIP    ${get_list_lastprice_cb_bf_purchase}
     ...    ${input_list_num}    ${input_list_discount}    ${get_list_onhand_cb_bf_purchase}    ${get_list_slphieunhap_cb}    ${get_list_cost_cb_bf_purchase}    ${input_list_newprice}
     ...    ${get_list_onhand_actual_bf_purchase}    ${get_list_lastprice_actual_bf_purchase}    ${get_list_dvqd}
-    \    ${item_cost_actual}    Multiplication with price round 2    ${item_cost_cb}    ${item_dvqd}
-    \    ${item_gianhap}    Run Keyword If    ${item_slphieunhap_cb} == 0    Set Variable    ${item_cost_actual}
-    \    ...    ELSE    Set Variable    ${item_lastprice_actual_bf}
-    \    ${item_newprice}    Set Variable If    '${item_newprice}'=='none'    ${item_gianhap}    ${item_newprice}
-    \    ${result_dis_vnd}    Run Keyword If    0 < ${item_discount} < 100    Convert % discount to VND    ${item_newprice}    ${item_discount}
-    \    ...    ELSE    Set Variable    ${item_discount}
-    \    ${result_dis_vnd}    Evaluate    round(${result_dis_vnd},2)
-    \    ${result_newprice}    Minus    ${item_newprice}    ${result_dis_vnd}
-    \    ${result_newprice_cb}    Devision    ${result_newprice}    ${item_dvqd}
-    \    ${result_newprice_cb}    Evaluate    round(${result_newprice_cb}, 2)
-    \    ${result_thanhtien}    Multiplication and round    ${item_num_acutal}    ${result_newprice}
-    \    ${acutal_import_cb}    Multiplication for onhand    ${item_dvqd}    ${item_num_acutal}
-    \    ${result_onhand_cb}    Sum    ${acutal_import_cb}    ${item_onhand_cb}
-    \    ${result_onhand_actual}    sum    ${item_onhand_actual_bf}    ${item_num_acutal}
-    \    Append to list    ${list_result_thanhtien_af}    ${result_thanhtien}
-    \    Append to list    ${list_result_newprice_af}    ${result_newprice}
-    \    Append to list    ${list_result_onhand_cb_af}    ${result_onhand_cb}
-    \    Append to list    ${list_result_lastestprice_af}    ${item_newprice}
-    \    Append to list    ${list_result_onhand_actual_af}    ${result_onhand_actual}
-    \    Append To List    ${list_actual_num_cb}    ${acutal_import_cb}
-    \    Append To List    ${list_result_newprice_cb_af}    ${result_newprice_cb}
-    \    Append To List    ${list_result_newprice_bf}    ${item_newprice}
-    \    Append To List    ${list_result_discount_vnd}    ${result_dis_vnd}
+        ${item_cost_actual}    Multiplication with price round 2    ${item_cost_cb}    ${item_dvqd}
+        ${item_gianhap}    Run Keyword If    ${item_slphieunhap_cb} == 0    Set Variable    ${item_cost_actual}
+        ...    ELSE    Set Variable    ${item_lastprice_actual_bf}
+        ${item_newprice}    Set Variable If    '${item_newprice}'=='none'    ${item_gianhap}    ${item_newprice}
+        ${result_dis_vnd}    Run Keyword If    0 < ${item_discount} < 100    Convert % discount to VND    ${item_newprice}    ${item_discount}
+        ...    ELSE    Set Variable    ${item_discount}
+        ${result_dis_vnd}    Evaluate    round(${result_dis_vnd},2)
+        ${result_newprice}    Minus    ${item_newprice}    ${result_dis_vnd}
+        ${result_newprice_cb}    Devision    ${result_newprice}    ${item_dvqd}
+        ${result_newprice_cb}    Evaluate    round(${result_newprice_cb}, 2)
+        ${result_thanhtien}    Multiplication and round    ${item_num_acutal}    ${result_newprice}
+        ${acutal_import_cb}    Multiplication for onhand    ${item_dvqd}    ${item_num_acutal}
+        ${result_onhand_cb}    Sum    ${acutal_import_cb}    ${item_onhand_cb}
+        ${result_onhand_actual}    sum    ${item_onhand_actual_bf}    ${item_num_acutal}
+        Append to list    ${list_result_thanhtien_af}    ${result_thanhtien}
+        Append to list    ${list_result_newprice_af}    ${result_newprice}
+        Append to list    ${list_result_onhand_cb_af}    ${result_onhand_cb}
+        Append to list    ${list_result_lastestprice_af}    ${item_newprice}
+        Append to list    ${list_result_onhand_actual_af}    ${result_onhand_actual}
+        Append To List    ${list_actual_num_cb}    ${acutal_import_cb}
+        Append To List    ${list_result_newprice_cb_af}    ${result_newprice_cb}
+        Append To List    ${list_result_newprice_bf}    ${item_newprice}
+        Append To List    ${list_result_discount_vnd}    ${result_dis_vnd}
+    END
     Return From Keyword    ${list_result_thanhtien_af}    ${list_result_newprice_af}    ${list_result_onhand_cb_af}    ${list_result_lastestprice_af}    ${list_result_onhand_actual_af}    ${list_actual_num_cb}
     ...    ${list_result_newprice_cb_af}    ${list_result_newprice_bf}    ${list_result_discount_vnd}
 
@@ -82,16 +84,17 @@ Get product infor incase purchase
     ${list_result_total}    Create list
     ${list_result_newprice}    Create list
     ${list_result_ggsp}    Create List
-    : FOR    ${item_num}    ${item_discount}    ${item_newprice}    IN ZIP    ${input_list_num}    ${input_list_discount}
+    FOR    ${item_num}    ${item_discount}    ${item_newprice}    IN ZIP    ${input_list_num}    ${input_list_discount}
     ...    ${get_list_newprice}
-    \    ${result_ggsp}    Run Keyword If    0 <= ${item_discount} <= 100    Convert % discount to VND    ${item_newprice}    ${item_discount}
-    \    ...    ELSE    Set Variable    ${item_discount}
-    \    ${result_ggsp}    Evaluate    round(${result_ggsp}, 2)
-    \    ${result_newprice}    Minus    ${item_newprice}    ${result_ggsp}
-    \    ${result_total}    Multiplication and round    ${item_num}    ${result_newprice}
-    \    Append to list    ${list_result_total}    ${result_total}
-    \    Append to list    ${list_result_newprice}    ${result_newprice}
-    \    Append to list    ${list_result_ggsp}    ${result_ggsp}
+        ${result_ggsp}    Run Keyword If    0 <= ${item_discount} <= 100    Convert % discount to VND    ${item_newprice}    ${item_discount}
+        ...    ELSE    Set Variable    ${item_discount}
+        ${result_ggsp}    Evaluate    round(${result_ggsp}, 2)
+        ${result_newprice}    Minus    ${item_newprice}    ${result_ggsp}
+        ${result_total}    Multiplication and round    ${item_num}    ${result_newprice}
+        Append to list    ${list_result_total}    ${result_total}
+        Append to list    ${list_result_newprice}    ${result_newprice}
+        Append to list    ${list_result_ggsp}    ${result_ggsp}
+    END
     Return From Keyword    ${list_result_total}    ${list_result_newprice}    ${list_result_ggsp}
 
 Computation list of cost incase purchase order have discount and price change
@@ -101,15 +104,16 @@ Computation list of cost incase purchase order have discount and price change
     ${get_list_onhand_bf_purchase}    ${get_list_lastestprice_bf_purchase}    ${get_list_cos_bf_purchase}    Get list of Onhand, LatestPurchasePrice and Cost frm API    ${input_list_pr}
     ${list_giatri_quydoi}    Get list gia tri quy doi frm product API    ${input_list_pr}
     ${get_list_slphieunhap}    Get list of total import product frm API    ${input_list_pr}
-    : FOR    ${item_cost}    ${item_onhand}    ${item_cost_prev}    ${item_ohhand_prev}    ${item_slphieunhap}    ${item_cost_bf}
+    FOR    ${item_cost}    ${item_onhand}    ${item_cost_prev}    ${item_ohhand_prev}    ${item_slphieunhap}    ${item_cost_bf}
     ...    ${item_lastestprice}    ${item_dvqd}    IN ZIP    ${list_cost}    ${list_onhand}    ${list_cost_prev}
     ...    ${list_onhand_prev}    ${get_list_slphieunhap}    ${get_list_cos_bf_purchase}    ${get_list_lastestprice_bf_purchase}    ${list_giatri_quydoi}
-    \    ${item_gianhap}    Set Variable If    '${item_slphieunhap}' == '0'    ${item_cost_bf}    ${item_lastestprice}
-    \    ${giavon_moi}    Run Keyword If    '${item_cost}'=='none'    Average cost of capital af purchase order have discount    ${item_gianhap}    ${item_onhand}
-    \    ...    ${item_cost_prev}    ${item_ohhand_prev}    ${discount}    ${total}
-    \    ...    ELSE    Average cost of capital af purchase order have discount    ${item_cost}    ${item_onhand}    ${item_cost_prev}
-    \    ...    ${item_ohhand_prev}    ${discount}    ${total}
-    \    Append To List    ${list_cost_new}    ${giavon_moi}
+        ${item_gianhap}    Set Variable If    '${item_slphieunhap}' == '0'    ${item_cost_bf}    ${item_lastestprice}
+        ${giavon_moi}    Run Keyword If    '${item_cost}'=='none'    Average cost of capital af purchase order have discount    ${item_gianhap}    ${item_onhand}
+        ...    ${item_cost_prev}    ${item_ohhand_prev}    ${discount}    ${total}
+        ...    ELSE    Average cost of capital af purchase order have discount    ${item_cost}    ${item_onhand}    ${item_cost_prev}
+        ...    ${item_ohhand_prev}    ${discount}    ${total}
+        Append To List    ${list_cost_new}    ${giavon_moi}
+    END
     Return From Keyword    ${list_cost_new}
 
 Computation list of cost incase purchase order have discount, price change and have expense
@@ -118,24 +122,26 @@ Computation list of cost incase purchase order have discount, price change and h
     ${list_cost_prev}    ${list_onhand_prev}    Get list cost - onhand frm API    ${input_list_pr}
     ${get_list_onhand_bf_purchase}    ${get_list_lastestprice_bf_purchase}    ${get_list_cos_bf_purchase}    Get list of Onhand, LatestPurchasePrice and Cost frm API    ${input_list_pr}
     ${get_list_slphieunhap}    Get list of total import product frm API    ${input_list_pr}
-    : FOR    ${item_cost}    ${item_onhand}    ${item_cost_prev}    ${item_ohhand_prev}    ${item_slphieunhap}    ${item_cost_bf}
+    FOR    ${item_cost}    ${item_onhand}    ${item_cost_prev}    ${item_ohhand_prev}    ${item_slphieunhap}    ${item_cost_bf}
     ...    ${item_lastestprice}        IN ZIP    ${list_cost}    ${list_onhand}    ${list_cost_prev}
     ...    ${list_onhand_prev}    ${get_list_slphieunhap}    ${get_list_cos_bf_purchase}    ${get_list_lastestprice_bf_purchase}   
-    \    ${item_gianhap}    Set Variable If    '${item_slphieunhap}' == '0'    ${item_cost_bf}    ${item_lastestprice}
-    \    ${giavon_moi}    Run Keyword If    '${item_cost}'=='none'    Average cost of capital af purchase order have discount and expenses    ${item_gianhap}    ${item_onhand}
-    \    ...    ${item_cost_prev}    ${item_ohhand_prev}    ${discount}    ${total}    ${expense_value}
-    \    ...    ELSE    Average cost of capital af purchase order have discount and expenses    ${item_cost}    ${item_onhand}    ${item_cost_prev}
-    \    ...    ${item_ohhand_prev}    ${discount}    ${total}    ${expense_value}
-    \    Append To List    ${list_cost_new}    ${giavon_moi}
+        ${item_gianhap}    Set Variable If    '${item_slphieunhap}' == '0'    ${item_cost_bf}    ${item_lastestprice}
+        ${giavon_moi}    Run Keyword If    '${item_cost}'=='none'    Average cost of capital af purchase order have discount and expenses    ${item_gianhap}    ${item_onhand}
+        ...    ${item_cost_prev}    ${item_ohhand_prev}    ${discount}    ${total}    ${expense_value}
+        ...    ELSE    Average cost of capital af purchase order have discount and expenses    ${item_cost}    ${item_onhand}    ${item_cost_prev}
+        ...    ${item_ohhand_prev}    ${discount}    ${total}    ${expense_value}
+        Append To List    ${list_cost_new}    ${giavon_moi}
+    END
     Return From Keyword    ${list_cost_new}
 
 Get list onhand after purchase receipt
     [Arguments]    ${input_list_product}    ${so_luong_nhap}
     ${list_result_onhand}    Create list
     ${get_list_onhand_bf_purchase}    Get list onhand frm API    ${input_list_product}
-    : FOR    ${item_onhand}    ${item_num}    IN ZIP    ${get_list_onhand_bf_purchase}    ${so_luong_nhap}
-    \    ${result_onhand}    Sum    ${item_onhand}    ${item_num}
-    \    Append to list    ${list_result_onhand}    ${result_onhand}
+    FOR    ${item_onhand}    ${item_num}    IN ZIP    ${get_list_onhand_bf_purchase}    ${so_luong_nhap}
+        ${result_onhand}    Sum    ${item_onhand}    ${item_num}
+        Append to list    ${list_result_onhand}    ${result_onhand}
+    END
     Return From Keyword    ${list_result_onhand}
 
 Computation list price and num of basic product
@@ -143,14 +149,15 @@ Computation list price and num of basic product
     ${get_list_dvqd}    Get list dvqd by list products    ${get_list_prs}
     ${list_price_cb}    Create List
     ${list_num_cb}    Create List
-    : FOR    ${item_price}    ${item_num}    ${item_dvqd}    IN ZIP    ${list_price_af_discount}    ${list_num}
+    FOR    ${item_price}    ${item_num}    ${item_dvqd}    IN ZIP    ${list_price_af_discount}    ${list_num}
     ...    ${get_list_dvqd}
-    \    ${price_cb}    Devision    ${item_price}    ${item_dvqd}
-    \    ${num_cb}    Multiplication    ${item_num}    ${item_dvqd}
-    \    ${price_cb}    Evaluate    round(${price_cb}, 2)
-    \    ${num_cb}    Evaluate    round(${num_cb}, 3)
-    \    Append To List    ${list_price_cb}    ${price_cb}
-    \    Append To List    ${list_num_cb}    ${num_cb}
+        ${price_cb}    Devision    ${item_price}    ${item_dvqd}
+        ${num_cb}    Multiplication    ${item_num}    ${item_dvqd}
+        ${price_cb}    Evaluate    round(${price_cb}, 2)
+        ${num_cb}    Evaluate    round(${num_cb}, 3)
+        Append To List    ${list_price_cb}    ${price_cb}
+        Append To List    ${list_num_cb}    ${num_cb}
+    END
     Return From Keyword    ${list_price_cb}    ${list_num_cb}
 
 Computation list of cost incase purchase return have discount, price change and have expense
@@ -160,24 +167,26 @@ Computation list of cost incase purchase return have discount, price change and 
     ${get_list_onhand_bf_purchase}    ${get_list_lastestprice_bf_purchase}    ${get_list_cos_bf_purchase}    Get list of Onhand, LatestPurchasePrice and Cost frm API    ${input_list_pr}
     ${list_giatri_quydoi}    Get list gia tri quy doi frm product API    ${input_list_pr}
     ${get_list_slphieunhap}    Get list of total import product frm API    ${input_list_pr}
-    : FOR    ${item_cost}    ${item_onhand}    ${item_cost_prev}    ${item_ohhand_prev}    ${item_slphieunhap}    ${item_cost_bf}
+    FOR    ${item_cost}    ${item_onhand}    ${item_cost_prev}    ${item_ohhand_prev}    ${item_slphieunhap}    ${item_cost_bf}
     ...    ${item_lastestprice}    ${item_dvqd}    IN ZIP    ${list_cost}    ${list_onhand}    ${list_cost_prev}
     ...    ${list_onhand_prev}    ${get_list_slphieunhap}    ${get_list_cos_bf_purchase}    ${get_list_lastestprice_bf_purchase}    ${list_giatri_quydoi}
-    \    ${item_gianhap}    Set Variable If    '${item_slphieunhap}' == '0'    ${item_cost_bf}    ${item_lastestprice}
-    \    ${giavon_moi}    Run Keyword If    '${item_cost}'=='none'    Average cost of capital af purchase return    ${item_gianhap}    ${item_onhand}
-    \    ...    ${item_cost_prev}    ${item_ohhand_prev}    ${discount}    ${total}    ${expense_value}
-    \    ...    ELSE    Average cost of capital af purchase return    ${item_cost}    ${item_onhand}    ${item_cost_prev}
-    \    ...    ${item_ohhand_prev}    ${discount}    ${total}    ${expense_value}
-    \    Append To List    ${list_cost_new}    ${giavon_moi}
+        ${item_gianhap}    Set Variable If    '${item_slphieunhap}' == '0'    ${item_cost_bf}    ${item_lastestprice}
+        ${giavon_moi}    Run Keyword If    '${item_cost}'=='none'    Average cost of capital af purchase return    ${item_gianhap}    ${item_onhand}
+        ...    ${item_cost_prev}    ${item_ohhand_prev}    ${discount}    ${total}    ${expense_value}
+        ...    ELSE    Average cost of capital af purchase return    ${item_cost}    ${item_onhand}    ${item_cost_prev}
+        ...    ${item_ohhand_prev}    ${discount}    ${total}    ${expense_value}
+        Append To List    ${list_cost_new}    ${giavon_moi}
+    END
     Return From Keyword    ${list_cost_new}
 
 Computation list lots onhand of product af receipt
     [Arguments]    ${input_product}    ${input_product_cb}    ${list_tenlo}    ${list_nums}
     ${list_ton_lo_bf}    Get list lots onhand by unit in tab Lo - HSD frm API    ${input_product}    ${list_tenlo}    ${input_product_cb}
     ${list_tonlo_af_ex}    Create List
-    : FOR    ${item_num}    ${item_ton_lo_bf}    IN ZIP    ${list_nums}    ${list_ton_lo_bf}
-    \    ${result_ton_lo_af_ex}    Sum    ${item_num}    ${item_ton_lo_bf}
-    \    Append to list    ${list_tonlo_af_ex}    ${result_ton_lo_af_ex}
+    FOR    ${item_num}    ${item_ton_lo_bf}    IN ZIP    ${list_nums}    ${list_ton_lo_bf}
+        ${result_ton_lo_af_ex}    Sum    ${item_num}    ${item_ton_lo_bf}
+        Append to list    ${list_tonlo_af_ex}    ${result_ton_lo_af_ex}
+    END
     Return From Keyword    ${list_tonlo_af_ex}
 
 Get list of total purchase receipt - result onhand actual product in case of multi row product
@@ -192,38 +201,41 @@ Get list of total purchase receipt - result onhand actual product in case of mul
     ${get_list_onhand_cb_bf_purchase}    Get list onhand frm API    ${input_list_product}
     ${get_list_onhand_actual_bf_purchase}    ${get_list_lastprice_actual_bf_purchase}    ${get_list_cost_actual_bf_purchase}    ${get_list_dvqd}    Get list of Onhand, LastestPurchasePrice and Cost - Conversation values by searching product API    ${input_list_actualproduct}
     ${get_list_slphieunhap_cb}    Get list of total import product frm API    ${input_list_product}
-    : FOR    ${item_num_acutal}    ${item_discount}    ${item_onhand_cb}    ${item_newprice}    ${item_onhand_actual_bf}    ${item_dvqd}
+    FOR    ${item_num_acutal}    ${item_discount}    ${item_onhand_cb}    ${item_newprice}    ${item_onhand_actual_bf}    ${item_dvqd}
     ...    IN ZIP    ${input_list_num}    ${input_list_discount}    ${get_list_onhand_cb_bf_purchase}    ${input_list_newprice}    ${get_list_onhand_actual_bf_purchase}
     ...    ${get_list_dvqd}
-    \    ${item_newprice}    Convert string to list    ${item_newprice}
-    \    ${item_discount}    Convert string to list    ${item_discount}
-    \    ${item_num_acutal}    Convert string to list    ${item_num_acutal}
-    \    ${list_giamoi}    ${result_thanhtien}    ${list_giamgia}     ${list_thanhtien}   Computation list result price - total value in case receipt multi row    ${item_num_acutal}    ${item_newprice}    ${item_discount}
-    \    ${result_num}    Sum values in list    ${item_num_acutal}
-    \    ${result_num_cb}    Multiplication for onhand    ${item_dvqd}    ${result_num}
-    \    ${result_toncuoi_cb}    Sum    ${item_onhand_cb}    ${result_num_cb}
-    \    Append to list    ${list_result_thanhtien_af}    ${result_thanhtien}
-    \    Append to list    ${list_result_newprice_af}    ${list_giamoi}
-    \    Append to list    ${list_result_onhand_cb_af}    ${result_toncuoi_cb}
-    \    Append to list    ${list_actual_num_cb}    ${result_num_cb}
-    \    Append to list    ${list_result_giamgia}      ${list_giamgia}
-    \    Append to list    ${list_result_thanh_tien}      ${list_thanhtien}
+        ${item_newprice}    Convert string to list    ${item_newprice}
+        ${item_discount}    Convert string to list    ${item_discount}
+        ${item_num_acutal}    Convert string to list    ${item_num_acutal}
+        ${list_giamoi}    ${result_thanhtien}    ${list_giamgia}     ${list_thanhtien}   Computation list result price - total value in case receipt multi row    ${item_num_acutal}    ${item_newprice}    ${item_discount}
+        ${result_num}    Sum values in list    ${item_num_acutal}
+        ${result_num_cb}    Multiplication for onhand    ${item_dvqd}    ${result_num}
+        ${result_toncuoi_cb}    Sum    ${item_onhand_cb}    ${result_num_cb}
+        Append to list    ${list_result_thanhtien_af}    ${result_thanhtien}
+        Append to list    ${list_result_newprice_af}    ${list_giamoi}
+        Append to list    ${list_result_onhand_cb_af}    ${result_toncuoi_cb}
+        Append to list    ${list_actual_num_cb}    ${result_num_cb}
+        Append to list    ${list_result_giamgia}      ${list_giamgia}
+        Append to list    ${list_result_thanh_tien}      ${list_thanhtien}
+    END
     Return From Keyword    ${list_result_thanhtien_af}    ${list_result_newprice_af}    ${list_result_onhand_cb_af}    ${list_actual_num_cb}      ${list_result_giamgia}      ${list_result_thanh_tien}
 
 Computation list result price - total value in case receipt multi row
     [Arguments]    ${list_nums}    ${list_newprice}    ${list_discount}
     ${list_giamoi}    Create List
     ${list_giamgia}     Create List
-    : FOR    ${item_newprice}    ${item_discount}    IN ZIP    ${list_newprice}    ${list_discount}
-    \    ${result_giamgia}    Run Keyword If    0 < ${item_discount} < 100    Convert % discount to VND and round       ${item_newprice}    ${item_discount}    ELSE      Set Variable    ${item_discount}
-    \    ${result_giamoi}    Minus and replace floating point    ${item_newprice}    ${result_giamgia}
-    \    Append To List    ${list_giamgia}    ${result_giamgia}
-    \    Append To List    ${list_giamoi}    ${result_giamoi}
+    FOR    ${item_newprice}    ${item_discount}    IN ZIP    ${list_newprice}    ${list_discount}
+        ${result_giamgia}    Run Keyword If    0 < ${item_discount} < 100    Convert % discount to VND and round       ${item_newprice}    ${item_discount}    ELSE      Set Variable    ${item_discount}
+        ${result_giamoi}    Minus and replace floating point    ${item_newprice}    ${result_giamgia}
+        Append To List    ${list_giamgia}    ${result_giamgia}
+        Append To List    ${list_giamoi}    ${result_giamoi}
+    END
     Log    ${list_giamoi}
     ${list_thanhtien}    Create List
-    : FOR    ${item_num}    ${item_giamoi}    IN ZIP    ${list_nums}    ${list_giamoi}
-    \    ${thanhtien}    Multiplication and round    ${item_num}    ${item_giamoi}
-    \    Append To List    ${list_thanhtien}    ${thanhtien}
+    FOR    ${item_num}    ${item_giamoi}    IN ZIP    ${list_nums}    ${list_giamoi}
+        ${thanhtien}    Multiplication and round    ${item_num}    ${item_giamoi}
+        Append To List    ${list_thanhtien}    ${thanhtien}
+    END
     Log       ${list_giamoi}
     ${result_thanhtien}    Sum values in list    ${list_thanhtien}
     Return From Keyword        ${list_giamoi}    ${result_thanhtien}      ${list_giamgia}     ${list_thanhtien}
@@ -233,30 +245,33 @@ Computation list of cost incase purchase receipt multi row
     ${list_cost_new}    Create List
     ${list_cost_prev}    ${list_onhand_prev}    Get list cost - onhand frm API    ${input_list_pr_cb}
     ${list_giatri_quydoi}    Get list gia tri quy doi frm product API    ${input_list_pr}
-    : FOR    ${item_cost_prev}    ${item_ohhand_prev}    ${item_dvqd}    ${item_dongia}    ${item_num}    IN ZIP
+    FOR    ${item_cost_prev}    ${item_ohhand_prev}    ${item_dvqd}    ${item_dongia}    ${item_num}    IN ZIP
     ...    ${list_cost_prev}    ${list_onhand_prev}    ${list_giatri_quydoi}    ${list_dongia}    ${list_num}
-    \    ${item_num}    Convert string to list    ${item_num}
-    \    ${giavon_pb}    Computation cost of capital allocated incase purchase receipt multi row    ${item_dongia}    ${input_tong_cpnh}    ${input_ggpn}    ${input_tongtienhang}
-    \    ...    ${item_num}
-    \    ${giavon_pb_cb}    Devision    ${giavon_pb}    ${item_dvqd}
-    \    ${result_num}    Sum values in list    ${item_num}
-    \    ${result_num_cb}    Multiplication    ${result_num}    ${item_dvqd}
-    \    ${result_cost}    Average Cost Of Capital    ${giavon_pb_cb}    ${result_num_cb}    ${item_cost_prev}    ${item_ohhand_prev}
-    \    ...    2
-    \    Append To List    ${list_cost_new}    ${result_cost}
+        ${item_num}    Convert string to list    ${item_num}
+        ${giavon_pb}    Computation cost of capital allocated incase purchase receipt multi row    ${item_dongia}    ${input_tong_cpnh}    ${input_ggpn}    ${input_tongtienhang}
+        ...    ${item_num}
+        ${giavon_pb_cb}    Devision    ${giavon_pb}    ${item_dvqd}
+        ${result_num}    Sum values in list    ${item_num}
+        ${result_num_cb}    Multiplication    ${result_num}    ${item_dvqd}
+        ${result_cost}    Average Cost Of Capital    ${giavon_pb_cb}    ${result_num_cb}    ${item_cost_prev}    ${item_ohhand_prev}
+        ...    2
+        Append To List    ${list_cost_new}    ${result_cost}
+    END
     Return From Keyword    ${list_cost_new}
 
 Computation cost of capital allocated incase purchase receipt multi row
     [Arguments]    ${list_dongia}    ${input_tong_cpnh}    ${input_ggpn}    ${input_tongtienhang}    ${list_num}
     ${list_gianhap_phanbo_by_row}    Create List
-    :FOR    ${item_dongia}    IN ZIP    ${list_dongia}
-    \    ${item_gianhap}    Average cost of capital allocated after purchase receipt    ${item_dongia}    ${input_tong_cpnh}    ${input_ggpn}    ${input_tongtienhang}
-    \    Append to list    ${list_gianhap_phanbo_by_row}    ${item_gianhap}
+    FOR    ${item_dongia}    IN ZIP    ${list_dongia}
+        ${item_gianhap}    Average cost of capital allocated after purchase receipt    ${item_dongia}    ${input_tong_cpnh}    ${input_ggpn}    ${input_tongtienhang}
+        Append to list    ${list_gianhap_phanbo_by_row}    ${item_gianhap}
+    END
     Log    ${list_gianhap_phanbo_by_row}
     ${list_gianhap_pb}    Create List
-    :FOR     ${item_gn_pb}    ${item_num}    IN ZIP    ${list_gianhap_phanbo_by_row}    ${list_num}
-    \    ${item_gianhap_pb}    Multiplication    ${item_gn_pb}    ${item_num}
-    \    Append to list    ${list_gianhap_pb}    ${item_gianhap_pb}
+    FOR     ${item_gn_pb}    ${item_num}    IN ZIP    ${list_gianhap_phanbo_by_row}    ${list_num}
+        ${item_gianhap_pb}    Multiplication    ${item_gn_pb}    ${item_num}
+        Append to list    ${list_gianhap_pb}    ${item_gianhap_pb}
+    END
     Log    ${list_gianhap_pb}
     ${gianhap_pb}    Sum values in list    ${list_gianhap_pb}
     ${total_num}    Sum values in list    ${list_num}
@@ -269,16 +284,17 @@ Computation list of cost incase purchase return multi row
     ${list_cost_new}    Create List
     ${list_cost_prev}    ${list_onhand_prev}    Get list cost - onhand frm API    ${input_list_pr_cb}
     ${list_giatri_quydoi}    Get list gia tri quy doi frm product API    ${input_list_pr}
-    : FOR    ${item_cost_prev}    ${item_ohhand_prev}    ${item_dvqd}    ${item_dongia}    ${item_num}    IN ZIP
+    FOR    ${item_cost_prev}    ${item_ohhand_prev}    ${item_dvqd}    ${item_dongia}    ${item_num}    IN ZIP
     ...    ${list_cost_prev}    ${list_onhand_prev}    ${list_giatri_quydoi}    ${list_dongia}    ${list_num}
-    \    ${item_num}    Convert string to list    ${item_num}
-    \    ${giavon_pb}    Computation cost of capital allocated incase purchase receipt multi row    ${item_dongia}    ${input_tong_cpnh}    ${input_ggpn}    ${input_tongtienhang}
-    \    ...    ${item_num}
-    \    ${giavon_pb_cb}    Devision    ${giavon_pb}    ${item_dvqd}
-    \    ${result_num}    Sum values in list    ${item_num}
-    \    ${result_num_cb}    Multiplication    ${result_num}    ${item_dvqd}
-    \    ${result_cost}    Average Cost Of Capital Minus     ${giavon_pb_cb}    ${result_num_cb}    ${item_cost_prev}    ${item_ohhand_prev}
-    \    ...    2
-    \    ${result_cost}     Set Variable If    ${item_ohhand_prev}<0    ${item_cost_prev}   ${result_cost}
-    \    Append To List    ${list_cost_new}    ${result_cost}
+        ${item_num}    Convert string to list    ${item_num}
+        ${giavon_pb}    Computation cost of capital allocated incase purchase receipt multi row    ${item_dongia}    ${input_tong_cpnh}    ${input_ggpn}    ${input_tongtienhang}
+        ...    ${item_num}
+        ${giavon_pb_cb}    Devision    ${giavon_pb}    ${item_dvqd}
+        ${result_num}    Sum values in list    ${item_num}
+        ${result_num_cb}    Multiplication    ${result_num}    ${item_dvqd}
+        ${result_cost}    Average Cost Of Capital Minus     ${giavon_pb_cb}    ${result_num_cb}    ${item_cost_prev}    ${item_ohhand_prev}
+        ...    2
+        ${result_cost}     Set Variable If    ${item_ohhand_prev}<0    ${item_cost_prev}   ${result_cost}
+        Append To List    ${list_cost_new}    ${result_cost}
+    END
     Return From Keyword    ${list_cost_new}

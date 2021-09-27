@@ -1,7 +1,7 @@
 *** Settings ***
 Library           Collections
 Library           RequestsLibrary
-Library           SeleniumLibrary
+Library           Selenium2Library
 Library           OperatingSystem
 Library           String
 Library           JSONLibrary
@@ -44,9 +44,10 @@ Add new invoice no payment frm API
     ${request_payload}    Format String    {{"Invoice":{{"BranchId":{0},"RetailerId":{1},"CustomerId":{2},"SoldById":{3},"SoldBy":{{"CreatedBy":0,"CreatedDate":"2018-12-10T10:42:37.447Z","Email":"","GivenName":"admin","Id":{4},"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"SaleChannelId":0,"Seller":{{"CreatedBy":0,"CreatedDate":"2018-12-10T10:42:37.447Z","Email":"","GivenName":"admin","Id":{5},"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"OrderCode":"","Code":"Hóa đơn 1","InvoiceDetails":[{{"BasePrice":78000,"IsLotSerialControl":false,"IsRewardPoint":false,"Note":"","Price":{6},"ProductId":{7},"Quantity":{8},"ProductCode":"HH0123","ProductName":"Bánh trứng Belgi","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":795901,"MasterProductId":16094444,"Unit":"","Uuid":"","ProductWarranty":[]}}],"InvoiceOrderSurcharges":[],"InvoicePromotions":[],"Payments":[],"Status":1,"Total":15600000,"Surcharge":0,"Type":1,"Uuid":"{9}","addToAccount":"0","PayingAmount":0,"TotalBeforeDiscount":15600000,"ProductDiscount":0,"DebugUuid":"","InvoiceWarranties":[],"CreatedBy":196750}}}}    ${BRANCH_ID}    ${get_id_nguoitao}    ${get_id_kh}    ${get_id_nguoiban}
     ...    ${get_id_nguoiban}    ${get_id_nguoiban}    ${get_gia_ban}    ${get_id_sp}    ${input_soluong}    ${Uuid_code}
     Log    ${request_payload}
-    : FOR    ${time}    IN RANGE    5
-    \    ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
-    \    Exit For Loop If    '${resp.status_code}'=='200'
+    FOR    ${time}    IN RANGE    5
+        ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
+        Exit For Loop If    '${resp.status_code}'=='200'
+    END
     ${string}    Convert To String    ${resp.json()}
     ${dict}    Set Variable    ${resp.json()}
     ${invoice_code}    Get From Dictionary    ${dict}    Code
@@ -75,9 +76,10 @@ Add new invoice frm API
     ${request_payload}    Format String    {{"Invoice":{{"BranchId":{0},"RetailerId":{1},"CustomerId":{2},"SoldById":{3},"SoldBy":{{"CreatedBy":0,"CreatedDate":"2018-07-30T08:27:36.800Z","Email":"","GivenName":"anh.lv","Id":{4},"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"SaleChannelId":0,"SaleChannel":null,"Seller":{{"CreatedBy":0,"CreatedDate":"2018-07-30T08:27:36.800Z","Email":"","GivenName":"anh.lv","Id":{5},"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"OrderCode":"","Code":"Hóa đơn 1","InvoiceDetails":[{{"BasePrice":200000,"IsLotSerialControl":false,"IsRewardPoint":false,"Note":"","Price":{6},"ProductId":{7},"Quantity":{8},"ProductCode":"Combo01","ProductName":"Set nước hoa Vial 01","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":680823,"MasterProductId":15128664,"Unit":"","Uuid":"","ProductWarranty":[]}}],"InvoiceOrderSurcharges":[],"InvoicePromotions":[],"Payments":[{{"Method":"Cash","MethodStr":"Tiền mặt","Amount":{9},"Id":-1}}],"Status":1,"Total":200000,"Surcharge":0,"Type":1,"Uuid":"{10}","addToAccount":"0","PayingAmount":0,"TotalBeforeDiscount":200000,"ProductDiscount":0,"DebugUuid":"","InvoiceWarranties":[],"CreatedBy":201567}}}}    ${BRANCH_ID}    ${get_id_nguoitao}    ${get_id_kh}    ${get_id_nguoiban}
     ...    ${get_id_nguoiban}    ${get_id_nguoiban}    ${get_gia_ban}    ${get_id_sp}    ${input_soluong}    ${resull_khtt_all}    ${Uuid_code}
     Log    ${request_payload}
-    : FOR    ${time}    IN RANGE    5
-    \    ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
-    \    Exit For Loop If    '${resp.status_code}'=='200'
+    FOR    ${time}    IN RANGE    5
+        ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
+        Exit For Loop If    '${resp.status_code}'=='200'
+    END
     ${string}    Convert To String    ${resp.json()}
     ${dict}    Set Variable    ${resp.json()}
     ${invoice_code}    Get From Dictionary    ${dict}    Code
@@ -103,9 +105,10 @@ Create invoice incl one product frm API
     ${request_payload}    Format String    {{"Invoice":{{"BranchId":{0},"RetailerId":{1},"CustomerId":{2},"SoldById":{3},"SoldBy":{{"CreatedBy":0,"CreatedDate":"2018-07-30T08:27:36.800Z","Email":"","GivenName":"anh.lv","Id":{4},"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"SaleChannelId":0,"SaleChannel":null,"Seller":{{"CreatedBy":0,"CreatedDate":"2018-07-30T08:27:36.800Z","Email":"","GivenName":"anh.lv","Id":{5},"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"OrderCode":"","Code":"Hóa đơn 1","InvoiceDetails":[{{"BasePrice":200000,"IsLotSerialControl":false,"IsRewardPoint":false,"Note":"","Price":{6},"ProductId":{7},"Quantity":{8},"ProductCode":"Combo01","ProductName":"Set nước hoa Vial 01","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":680823,"MasterProductId":15128664,"Unit":"","Uuid":"","ProductWarranty":[]}}],"InvoiceOrderSurcharges":[],"InvoicePromotions":[],"Payments":[{{"Method":"Cash","MethodStr":"Tiền mặt","Amount":{9},"Id":-1}}],"Status":1,"Total":200000,"Surcharge":0,"Type":1,"Uuid":"{10}","addToAccount":"0","PayingAmount":0,"TotalBeforeDiscount":200000,"ProductDiscount":0,"DebugUuid":"","InvoiceWarranties":[],"CreatedBy":201567}}}}    ${BRANCH_ID}    ${get_id_nguoitao}    ${get_id_kh}    ${get_id_nguoiban}
     ...    ${get_id_nguoiban}    ${get_id_nguoiban}    ${get_gia_ban}    ${get_id_sp}    ${quantity}    ${resull_khtt_all}    ${Uuid_code}
     Log    ${request_payload}
-    : FOR    ${time}    IN RANGE    5
-    \    ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
-    \    Exit For Loop If    '${resp.status_code}'=='200'
+    FOR    ${time}    IN RANGE    5
+        ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
+        Exit For Loop If    '${resp.status_code}'=='200'
+    END
     ${string}    Convert To String    ${resp.json()}
     ${dict}    Set Variable    ${resp.json()}
     ${invoice_code}    Get From Dictionary    ${dict}    Code
@@ -127,9 +130,10 @@ Add new invoice with imei product
     ${request_payload}    Format String    {{"Invoice":{{"BranchId":{0},"RetailerId":{1},"CustomerId":{2},"SoldById":{3},"SoldBy":{{"CreatedBy":0,"CreatedDate":"2018-12-06T09:32:16.537Z","Email":"","GivenName":"mimi","Id":{3},"IsActive":true,"IsAdmin":true,"Type":0,"UserName":"admin","isDeleted":false}},"SaleChannelId":0,"Seller":{{"CreatedBy":0,"CreatedDate":"2018-12-06T09:32:16.537Z","Email":"","GivenName":"mimi","Id":{3},"IsActive":true,"IsAdmin":true,"Type":0,"UserName":"admin","isDeleted":false}},"OrderCode":"","Code":"Hóa đơn 1","InvoiceDetails":[{{"BasePrice":299000,"IsLotSerialControl":true,"IsRewardPoint":false,"Note":"","Price":{4},"ProductId":{5},"Quantity":{6},"ProductCode":"SI027","SerialNumbers":"{7}","ProductName":"Bàn Ủi Khô Philips HD1172","PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":13598,"MasterProductId":{5},"Unit":"","Uuid":"","ProductWarranty":[]}}],"InvoiceOrderSurcharges":[],"InvoicePromotions":[],"Payments":[],"Status":1,"Total":{8},"Surcharge":0,"Type":1,"Uuid":"{9}","addToAccount":"0","addToAccountSurplus":"0","addToAccountAllocation":"0","addToAccountPaymentAllocation":"0","PayingAmount":0,"TotalBeforeDiscount":299000,"ProductDiscount":0,"DebugUuid":"","InvoiceWarranties":[],"CreatedBy":1784}}}}    ${BRANCH_ID}    ${get_id_nguoitao}    ${get_id_kh}    ${get_id_nguoiban}
     ...    ${get_gia_ban}    ${get_id_sp}    ${input_nums}    ${input_imei}    ${result_thanhtien}    ${Uuid_code}
     Log    ${request_payload}
-    : FOR    ${time}    IN RANGE    5
-    \    ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
-    \    Exit For Loop If    '${resp.status_code}'=='200'
+    FOR    ${time}    IN RANGE    5
+        ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
+        Exit For Loop If    '${resp.status_code}'=='200'
+    END
     ${string}    Convert To String    ${resp.json()}
     ${dict}    Set Variable    ${resp.json()}
     ${invoice_code}    Get From Dictionary    ${dict}    Code
@@ -156,13 +160,14 @@ Add new invoice incase discount with multi product - no payment - get invoice co
     ${list_giaban}    ${list_result_ggsp}    ${list_id_sp}    Get product info frm list jsonpath product have discount product    ${get_resp_danhmuc_hh}    ${list_jsonpath_id_sp}    ${list_jsonpath_giaban}
     ...    ${list_ggsp}
     ${list_thanhtien_hh}    Create List
-    : FOR    ${giaban}    ${soluong}    ${item_ggsp}    IN ZIP    ${list_giaban}    ${list_nums}
+    FOR    ${giaban}    ${soluong}    ${item_ggsp}    IN ZIP    ${list_giaban}    ${list_nums}
     ...    ${list_ggsp}
-    \    ${result_giaban_af_discount}    Run Keyword If    0 < ${item_ggsp} < 100    Price after % discount product    ${giaban}    ${item_ggsp}
-    \    ...    ELSE IF    ${item_ggsp} > 100    Minus    ${giaban}    ${item_ggsp}
-    \    ...    ELSE    Set Variable    ${giaban}
-    \    ${result_item_thanhtien}    Multiplication and round    ${result_giaban_af_discount}    ${soluong}
-    \    Append To List    ${list_thanhtien_hh}    ${result_item_thanhtien}
+        ${result_giaban_af_discount}    Run Keyword If    0 < ${item_ggsp} < 100    Price after % discount product    ${giaban}    ${item_ggsp}
+        ...    ELSE IF    ${item_ggsp} > 100    Minus    ${giaban}    ${item_ggsp}
+        ...    ELSE    Set Variable    ${giaban}
+        ${result_item_thanhtien}    Multiplication and round    ${result_giaban_af_discount}    ${soluong}
+        Append To List    ${list_thanhtien_hh}    ${result_item_thanhtien}
+    END
     Log    ${list_thanhtien_hh}
     ${result_tongtienhang}    Sum values in list    ${list_thanhtien_hh}
     ${giamgia_hd}    Set Variable If    0 < ${input_gghd} < 100    ${input_gghd}    null
@@ -171,21 +176,23 @@ Add new invoice incase discount with multi product - no payment - get invoice co
     #post request
     ${liststring_prs_invoice_detail}    Set Variable    needdel
     Log    ${liststring_prs_invoice_detail}
-    : FOR    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}    ${item_imei}    ${item_result_ggsp}    ${item_ggsp}
+    FOR    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}    ${item_imei}    ${item_result_ggsp}    ${item_ggsp}
     ...    ${item_pr}    IN ZIP    ${list_giaban}    ${list_id_sp}    ${list_nums}    ${imei_inlist}
     ...    ${list_result_ggsp}    ${list_ggsp}    ${list_product}
-    \    ${item_imei}    Convert list to string and return    ${item_imei}
-    \    ${item_ggsp}    Set Variable If    0 < ${item_ggsp} < 100    ${item_ggsp}    0
-    \    ${payload_each_product}    Format string    {{"BasePrice":1000000,"IsLotSerialControl":true,"IsRewardPoint":true,"Price":{0},"ProductId":{1},"Quantity":{2},"ProductCode":"{6}","SerialNumbers":"{3}","Weight":0,"Discount":{4},"DiscountRatio":{5},"ProductName":"Điện thoại A","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":439203,"MasterProductId":{1},"Unit":"","Uuid":"","ProductWarranty":[]}}    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}
-    \    ...    ${item_imei}    ${item_result_ggsp}    ${item_ggsp}    ${item_pr}
-    \    ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
+        ${item_imei}    Convert list to string and return    ${item_imei}
+        ${item_ggsp}    Set Variable If    0 < ${item_ggsp} < 100    ${item_ggsp}    0
+        ${payload_each_product}    Format String    {{"BasePrice":1000000,"IsLotSerialControl":true,"IsRewardPoint":true,"Price":{0},"ProductId":{1},"Quantity":{2},"ProductCode":"{6}","SerialNumbers":"{3}","Weight":0,"Discount":{4},"DiscountRatio":{5},"ProductName":"Điện thoại A","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":439203,"MasterProductId":{1},"Unit":"","Uuid":"","ProductWarranty":[]}}    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}
+        ...    ${item_imei}    ${item_result_ggsp}    ${item_ggsp}    ${item_pr}
+        ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
+    END
     ${liststring_prs_invoice_detail}    Replace String    ${liststring_prs_invoice_detail}    needdel,    ${EMPTY}    count=1
     ${request_payload}    Format String    {{"Invoice":{{"BranchId":{0},"RetailerId":{1},"CustomerId":{2},"SoldById":{3},"SoldBy":{{"CreatedBy":0,"CreatedDate":"2017-04-24T11:33:52.877Z","Email":"ngokanh610@gmail.com","GivenName":"TestShard53","Id":{3},"IsActive":true,"IsAdmin":true,"Type":0,"UserName":"admin"}},"SaleChannelId":0,"Seller":{{"CreatedBy":0,"CreatedDate":"2017-04-24T11:33:52.877Z","Email":"ngokanh610@gmail.com","GivenName":"TestShard53","Id":{3},"IsActive":true,"IsAdmin":true,"Type":0,"UserName":"admin"}},"OrderCode":"","Code":"Hóa đơn 1","Discount":{4},"DiscountRatio":{5},"InvoiceDetails":[{6}],"InvoiceOrderSurcharges":[],"InvoicePromotions":[],"Payments":[],"Status":1,"Total":2129584,"Surcharge":0,"Type":1,"Uuid":"{7}","addToAccount":"0","PayingAmount":2129584,"TotalBeforeDiscount":3513115,"ProductDiscount":747422,"DebugUuid":"","InvoiceWarranties":[],"CreatedBy":2}}}}    ${BRANCH_ID}    ${get_id_nguoitao}    ${get_id_kh}    ${get_id_nguoiban}
     ...    ${result_gghd}    ${giamgia_hd}    ${liststring_prs_invoice_detail}    ${Uuid_code}
     Log    ${request_payload}
-    : FOR    ${time}    IN RANGE    5
-    \    ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
-    \    Exit For Loop If    '${resp.status_code}'=='200'
+    FOR    ${time}    IN RANGE    5
+        ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
+        Exit For Loop If    '${resp.status_code}'=='200'
+    END
     ${string}    Convert To String    ${resp.json()}
     ${dict}    Set Variable    ${resp.json()}
     ${invoice_code}    Get From Dictionary    ${dict}    Code
@@ -209,9 +216,10 @@ Add new invoice incase newprice with multi product - get invoice code
     ${list_giaban}    ${list_result_ggsp}    ${list_id_sp}    Get product info and new price frm list product    ${get_resp_danhmuc_hh}    ${list_jsonpath_id_sp}    ${list_jsonpath_giaban}
     ...    ${list_newprice}
     ${list_thanhtien_hh}    Create List
-    : FOR    ${giaban}    ${soluong}    IN ZIP    ${list_newprice}    ${list_nums}
-    \    ${result_item_thanhtien}    Multiplication and round    ${giaban}    ${soluong}
-    \    Append To List    ${list_thanhtien_hh}    ${result_item_thanhtien}
+    FOR    ${giaban}    ${soluong}    IN ZIP    ${list_newprice}    ${list_nums}
+        ${result_item_thanhtien}    Multiplication and round    ${giaban}    ${soluong}
+        Append To List    ${list_thanhtien_hh}    ${result_item_thanhtien}
+    END
     Log    ${list_thanhtien_hh}
     ${result_tongtienhang}    Sum values in list    ${list_thanhtien_hh}
     ${giamgia_hd}    Set Variable If    0 < ${input_gghd} < 100    ${input_gghd}    null
@@ -222,19 +230,21 @@ Add new invoice incase newprice with multi product - get invoice code
     #post request
     ${liststring_prs_invoice_detail}    Set Variable    needdel
     Log    ${liststring_prs_invoice_detail}
-    : FOR    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}    ${item_imei}    ${item_result_ggsp}    IN ZIP
+    FOR    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}    ${item_imei}    ${item_result_ggsp}    IN ZIP
     ...    ${list_giaban}    ${list_id_sp}    ${list_nums}    ${imei_inlist}    ${list_result_ggsp}
-    \    ${item_imei}    Convert list to string and return    ${item_imei}
-    \    ${payload_each_product}    Format string    {{"BasePrice":1000000,"IsLotSerialControl":true,"IsRewardPoint":true,"Price":{0},"ProductId":{1},"Quantity":{2},"ProductCode":"SP000447","SerialNumbers":"{3}","Weight":0,"Discount":{4},"ProductName":"Điện thoại A","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":439203,"MasterProductId":{1},"Unit":"","Uuid":"","ProductWarranty":[]}}    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}
-    \    ...    ${item_imei}    ${item_result_ggsp}
-    \    ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
+        ${item_imei}    Convert list to string and return    ${item_imei}
+        ${payload_each_product}    Format String    {{"BasePrice":1000000,"IsLotSerialControl":true,"IsRewardPoint":true,"Price":{0},"ProductId":{1},"Quantity":{2},"ProductCode":"SP000447","SerialNumbers":"{3}","Weight":0,"Discount":{4},"ProductName":"Điện thoại A","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":439203,"MasterProductId":{1},"Unit":"","Uuid":"","ProductWarranty":[]}}    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}
+        ...    ${item_imei}    ${item_result_ggsp}
+        ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
+    END
     ${liststring_prs_invoice_detail}    Replace String    ${liststring_prs_invoice_detail}    needdel,    ${EMPTY}    count=1
     ${request_payload}    Format String    {{"Invoice":{{"BranchId":{0},"RetailerId":{1},"CustomerId":{2},"SoldById":{3},"SoldBy":{{"CreatedBy":0,"CreatedDate":"2018-12-10T08:33:32.447Z","Email":"","GivenName":"admin","Id":{3},"IsActive":true,"IsAdmin":true,"Type":0,"UserName":"admin","isDeleted":false}},"SaleChannelId":0,"Seller":{{"CreatedBy":0,"CreatedDate":"2018-12-10T08:33:32.447Z","Email":"","GivenName":"admin","Id":{3},"IsActive":true,"IsAdmin":true,"Type":0,"UserName":"admin","isDeleted":false}},"OrderCode":"","Code":"Hóa đơn 1","Discount":{4},"DiscountRatio":{5},"InvoiceDetails":[{6}],"InvoiceOrderSurcharges":[],"InvoicePromotions":[],"Payments":[{{"Method":"Cash","MethodStr":"Tiền mặt","Amount":{7},"Id":-1}}],"Status":1,"Total":{8},"Surcharge":0,"Type":1,"Uuid":"{9}","addToAccount":"0","addToAccountSurplus":"0","PayingAmount":0,"TotalBeforeDiscount":1025000,"ProductDiscount":110000,"DebugUuid":"","InvoiceWarranties":[],"CreatedBy":441968}}}}    ${BRANCH_ID}    ${get_id_nguoitao}    ${get_id_kh}    ${get_id_nguoiban}
     ...    ${result_gghd}    ${giamgia_hd}    ${liststring_prs_invoice_detail}    ${actual_khtt}    ${result_khtt}    ${Uuid_code}
     Log    ${request_payload}
-    : FOR    ${time}    IN RANGE    5
-    \    ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
-    \    Exit For Loop If    '${resp.status_code}'=='200'
+    FOR    ${time}    IN RANGE    5
+        ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
+        Exit For Loop If    '${resp.status_code}'=='200'
+    END
     ${string}    Convert To String    ${resp.json()}
     ${dict}    Set Variable    ${resp.json()}
     ${invoice_code}    Get From Dictionary    ${dict}    Code
@@ -259,13 +269,14 @@ Add new invoice incase discount with multi product - get invoice code
     ${list_giaban}    ${list_result_ggsp}    ${list_id_sp}    Get product info frm list jsonpath product have discount product    ${get_resp_danhmuc_hh}    ${list_jsonpath_id_sp}    ${list_jsonpath_giaban}
     ...    ${list_ggsp}
     ${list_thanhtien_hh}    Create List
-    : FOR    ${giaban}    ${soluong}    ${item_ggsp}    IN ZIP    ${list_giaban}    ${list_nums}
+    FOR    ${giaban}    ${soluong}    ${item_ggsp}    IN ZIP    ${list_giaban}    ${list_nums}
     ...    ${list_ggsp}
-    \    ${result_giaban_af_discount}    Run Keyword If    0 < ${item_ggsp} < 100    Price after % discount product    ${giaban}    ${item_ggsp}
-    \    ...    ELSE IF    ${item_ggsp} > 100    Minus    ${giaban}    ${item_ggsp}
-    \    ...    ELSE    Set Variable    ${giaban}
-    \    ${result_item_thanhtien}    Multiplication and round    ${result_giaban_af_discount}    ${soluong}
-    \    Append To List    ${list_thanhtien_hh}    ${result_item_thanhtien}
+        ${result_giaban_af_discount}    Run Keyword If    0 < ${item_ggsp} < 100    Price after % discount product    ${giaban}    ${item_ggsp}
+        ...    ELSE IF    ${item_ggsp} > 100    Minus    ${giaban}    ${item_ggsp}
+        ...    ELSE    Set Variable    ${giaban}
+        ${result_item_thanhtien}    Multiplication and round    ${result_giaban_af_discount}    ${soluong}
+        Append To List    ${list_thanhtien_hh}    ${result_item_thanhtien}
+    END
     Log    ${list_thanhtien_hh}
     ${result_tongtienhang}    Sum values in list    ${list_thanhtien_hh}
     ${giamgia_hd}    Set Variable If    0 < ${input_gghd} < 100    ${input_gghd}    null
@@ -276,21 +287,23 @@ Add new invoice incase discount with multi product - get invoice code
     #post request
     ${liststring_prs_invoice_detail}    Set Variable    needdel
     Log    ${liststring_prs_invoice_detail}
-    : FOR    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}    ${item_imei}    ${item_result_ggsp}    ${item_ggsp}
+    FOR    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}    ${item_imei}    ${item_result_ggsp}    ${item_ggsp}
     ...    IN ZIP    ${list_giaban}    ${list_id_sp}    ${list_nums}    ${imei_inlist}    ${list_result_ggsp}
     ...    ${list_ggsp}
-    \    ${item_imei}    Convert list to string and return    ${item_imei}
-    \    ${item_ggsp}    Set Variable If    0 < ${item_ggsp} < 100    ${item_ggsp}    0
-    \    ${payload_each_product}    Format string    {{"BasePrice":1000000,"IsLotSerialControl":true,"IsRewardPoint":true,"Price":{0},"ProductId":{1},"Quantity":{2},"ProductCode":"SP000447","SerialNumbers":"{3}","Weight":0,"Discount":{4},"DiscountRatio":{5},"ProductName":"Điện thoại A","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":439203,"MasterProductId":{1},"Unit":"","Uuid":"","ProductWarranty":[]}}    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}
-    \    ...    ${item_imei}    ${item_result_ggsp}    ${item_ggsp}
-    \    ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
+        ${item_imei}    Convert list to string and return    ${item_imei}
+        ${item_ggsp}    Set Variable If    0 < ${item_ggsp} < 100    ${item_ggsp}    0
+        ${payload_each_product}    Format String    {{"BasePrice":1000000,"IsLotSerialControl":true,"IsRewardPoint":true,"Price":{0},"ProductId":{1},"Quantity":{2},"ProductCode":"SP000447","SerialNumbers":"{3}","Weight":0,"Discount":{4},"DiscountRatio":{5},"ProductName":"Điện thoại A","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":439203,"MasterProductId":{1},"Unit":"","Uuid":"","ProductWarranty":[]}}    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}
+        ...    ${item_imei}    ${item_result_ggsp}    ${item_ggsp}
+        ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
+    END
     ${liststring_prs_invoice_detail}    Replace String    ${liststring_prs_invoice_detail}    needdel,    ${EMPTY}    count=1
     ${request_payload}    Format String    {{"Invoice":{{"BranchId":{0},"RetailerId":{1},"CustomerId":{2},"SoldById":{3},"SoldBy":{{"CreatedBy":0,"CreatedDate":"2017-04-24T11:33:52.877Z","Email":"ngokanh610@gmail.com","GivenName":"TestShard53","Id":{3},"IsActive":true,"IsAdmin":true,"Type":0,"UserName":"admin"}},"SaleChannelId":0,"Seller":{{"CreatedBy":0,"CreatedDate":"2017-04-24T11:33:52.877Z","Email":"ngokanh610@gmail.com","GivenName":"TestShard53","Id":{3},"IsActive":true,"IsAdmin":true,"Type":0,"UserName":"admin"}},"OrderCode":"","Code":"Hóa đơn 1","Discount":{4},"DiscountRatio":{5},"InvoiceDetails":[{6}],"InvoiceOrderSurcharges":[],"InvoicePromotions":[],"Payments":[{{"Method":"Cash","MethodStr":"Tiền mặt","Amount":{7},"Id":-1}}],"Status":1,"Total":2129584,"Surcharge":0,"Type":1,"Uuid":"{8}","addToAccount":"0","PayingAmount":2129584,"TotalBeforeDiscount":3513115,"ProductDiscount":747422,"DebugUuid":"","InvoiceWarranties":[],"CreatedBy":2}}}}    ${BRANCH_ID}    ${get_id_nguoitao}    ${get_id_kh}    ${get_id_nguoiban}
     ...    ${result_gghd}    ${giamgia_hd}    ${liststring_prs_invoice_detail}    ${actual_khtt}    ${Uuid_code}
     Log    ${request_payload}
-    : FOR    ${time}    IN RANGE    5
-    \    ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
-    \    Exit For Loop If    '${resp.status_code}'=='200'
+    FOR    ${time}    IN RANGE    5
+        ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
+        Exit For Loop If    '${resp.status_code}'=='200'
+    END
     ${string}    Convert To String    ${resp.json()}
     ${dict}    Set Variable    ${resp.json()}
     ${invoice_code}    Get From Dictionary    ${dict}    Code
@@ -319,9 +332,10 @@ Add new invoice incase newprice with multi product - no payment - surcharge - ge
     ${list_giaban}    ${list_result_ggsp}    ${list_id_sp}    Get product info and new price frm list product    ${get_resp_danhmuc_hh}    ${list_jsonpath_id_sp}    ${list_jsonpath_giaban}
     ...    ${list_newprice}
     ${list_thanhtien_hh}    Create List
-    : FOR    ${giaban}    ${soluong}    IN ZIP    ${list_newprice}    ${list_nums}
-    \    ${result_item_thanhtien}    Multiplication and round    ${giaban}    ${soluong}
-    \    Append To List    ${list_thanhtien_hh}    ${result_item_thanhtien}
+    FOR    ${giaban}    ${soluong}    IN ZIP    ${list_newprice}    ${list_nums}
+        ${result_item_thanhtien}    Multiplication and round    ${giaban}    ${soluong}
+        Append To List    ${list_thanhtien_hh}    ${result_item_thanhtien}
+    END
     Log    ${list_thanhtien_hh}
     ${result_tongtienhang}    Sum values in list    ${list_thanhtien_hh}
     ${giamgia_hd}    Set Variable If    0 < ${input_gghd} < 100    ${input_gghd}    null
@@ -339,20 +353,22 @@ Add new invoice incase newprice with multi product - no payment - surcharge - ge
     #post request
     ${liststring_prs_invoice_detail}    Set Variable    needdel
     Log    ${liststring_prs_invoice_detail}
-    : FOR    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}    ${item_imei}    ${item_result_ggsp}    IN ZIP
+    FOR    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}    ${item_imei}    ${item_result_ggsp}    IN ZIP
     ...    ${list_giaban}    ${list_id_sp}    ${list_nums}    ${imei_inlist}    ${list_result_ggsp}
-    \    ${item_imei}    Convert list to string and return    ${item_imei}
-    \    ${payload_each_product}    Format string    {{"BasePrice":299000,"IsLotSerialControl":true,"IsRewardPoint":false,"Note":"","Price":{0},"ProductId":{1},"Quantity":{2},"ProductCode":"SI030","SerialNumbers":"{3}","Discount":{4},"DiscountRatio":null,"ProductName":"Máy Hút Bụi Electrolux ZLUX1811 - Tím","PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":794174,"MasterProductId":{1},"Unit":"","Uuid":"","ProductWarranty":[]}}    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}
-    \    ...    ${item_imei}    ${item_result_ggsp}
-    \    ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
+        ${item_imei}    Convert list to string and return    ${item_imei}
+        ${payload_each_product}    Format String    {{"BasePrice":299000,"IsLotSerialControl":true,"IsRewardPoint":false,"Note":"","Price":{0},"ProductId":{1},"Quantity":{2},"ProductCode":"SI030","SerialNumbers":"{3}","Discount":{4},"DiscountRatio":null,"ProductName":"Máy Hút Bụi Electrolux ZLUX1811 - Tím","PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":794174,"MasterProductId":{1},"Unit":"","Uuid":"","ProductWarranty":[]}}    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}
+        ...    ${item_imei}    ${item_result_ggsp}
+        ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
+    END
     ${liststring_prs_invoice_detail}    Replace String    ${liststring_prs_invoice_detail}    needdel,    ${EMPTY}    count=1
     ${request_payload}    Format String    {{"Invoice":{{"BranchId":{0},"RetailerId":{1},"UpdateInvoiceId":0,"UpdateReturnId":0,"CustomerId":{2},"SoldById":{3},"SoldBy":{{"CreatedBy":0,"CreatedDate":"2018-07-30T08:27:36.800Z","Email":"","GivenName":"anh.lv","Id":{3},"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"SaleChannelId":0,"Seller":{{"CreatedBy":0,"CreatedDate":"2018-07-30T08:27:36.800Z","Email":"","GivenName":"anh.lv","Id":{3},"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"OrderCode":"","Code":"Hóa đơn 1","Discount":{4},"DiscountRatio":{5},"InvoiceDetails":[{6}],"InvoiceOrderSurcharges":[{{"Code":"TK005","Name":"Phí giao hàng1","Order":{7},"RetailerId":{1},"{8}":{9},"SurchargeId":{10},"{12}":{9},"isAuto":true,"isReturnAuto":true,"UsageFlag":true,"Price":{11}}}],"InvoicePromotions":[],"Payments":[],"Status":1,"Total":866004,"Surcharge":{11},"Type":1,"Uuid":"{13}","addToAccount":"0","addToAccountSurplus":"0","addToAccountAllocation":"0","addToAccountPaymentAllocation":"0","PayingAmount":866004,"TotalBeforeDiscount":824250,"ProductDiscount":-46754,"DebugUuid":"","InvoiceWarranties":[],"CreatedBy":201567}}}}    ${get_branch_id}    ${get_id_nguoitao}    ${get_id_kh}    ${get_id_nguoiban}
     ...    ${result_gghd}    ${giamgia_hd}    ${liststring_prs_invoice_detail}    ${get_thutu_thukhac}    ${result_key_surcharge}    ${result_value_surcharge}
     ...    ${get_id_thukhac}    ${result_surcharge}    ${result_key}    ${Uuid_code}
     Log    ${request_payload}
-    : FOR    ${time}    IN RANGE    5
-    \    ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
-    \    Exit For Loop If    '${resp.status_code}'=='200'
+    FOR    ${time}    IN RANGE    5
+        ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
+        Exit For Loop If    '${resp.status_code}'=='200'
+    END
     ${string}    Convert To String    ${resp.json()}
     ${dict}    Set Variable    ${resp.json()}
     ${invoice_code}    Get From Dictionary    ${dict}    Code
@@ -388,9 +404,10 @@ Add new invoice incase newprice with multi product - multi surcharge - get invoi
     ${list_giaban}    ${list_result_ggsp}    ${list_id_sp}    Get product info and new price frm list product    ${get_resp_danhmuc_hh}    ${list_jsonpath_id_sp}    ${list_jsonpath_giaban}
     ...    ${list_newprice}
     ${list_thanhtien_hh}    Create List
-    : FOR    ${giaban}    ${soluong}    IN ZIP    ${list_newprice}    ${list_nums}
-    \    ${result_item_thanhtien}    Multiplication and round    ${giaban}    ${soluong}
-    \    Append To List    ${list_thanhtien_hh}    ${result_item_thanhtien}
+    FOR    ${giaban}    ${soluong}    IN ZIP    ${list_newprice}    ${list_nums}
+        ${result_item_thanhtien}    Multiplication and round    ${giaban}    ${soluong}
+        Append To List    ${list_thanhtien_hh}    ${result_item_thanhtien}
+    END
     Log    ${list_thanhtien_hh}
     ${result_tongtienhang}    Sum values in list    ${list_thanhtien_hh}
     ${giamgia_hd}    Set Variable If    0 < ${input_gghd} < 100    ${input_gghd}    null
@@ -409,20 +426,22 @@ Add new invoice incase newprice with multi product - multi surcharge - get invoi
     #post request
     ${liststring_prs_invoice_detail}    Set Variable    needdel
     Log    ${liststring_prs_invoice_detail}
-    : FOR    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}    ${item_imei}    ${item_result_ggsp}    IN ZIP
+    FOR    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}    ${item_imei}    ${item_result_ggsp}    IN ZIP
     ...    ${list_giaban}    ${list_id_sp}    ${list_nums}    ${imei_inlist}    ${list_result_ggsp}
-    \    ${item_imei}    Convert list to string and return    ${item_imei}
-    \    ${payload_each_product}    Format string    {{"BasePrice":299000,"IsLotSerialControl":true,"IsRewardPoint":false,"Note":"","Price":{0},"ProductId":{1},"Quantity":{2},"ProductCode":"SI030","SerialNumbers":"{3}","Discount":{4},"DiscountRatio":null,"ProductName":"Máy Hút Bụi Electrolux ZLUX1811 - Tím","PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":794174,"MasterProductId":{1},"Unit":"","Uuid":"","ProductWarranty":[]}}    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}
-    \    ...    ${item_imei}    ${item_result_ggsp}
-    \    ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
+        ${item_imei}    Convert list to string and return    ${item_imei}
+        ${payload_each_product}    Format String    {{"BasePrice":299000,"IsLotSerialControl":true,"IsRewardPoint":false,"Note":"","Price":{0},"ProductId":{1},"Quantity":{2},"ProductCode":"SI030","SerialNumbers":"{3}","Discount":{4},"DiscountRatio":null,"ProductName":"Máy Hút Bụi Electrolux ZLUX1811 - Tím","PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":794174,"MasterProductId":{1},"Unit":"","Uuid":"","ProductWarranty":[]}}    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}
+        ...    ${item_imei}    ${item_result_ggsp}
+        ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
+    END
     ${liststring_prs_invoice_detail}    Replace String    ${liststring_prs_invoice_detail}    needdel,    ${EMPTY}    count=1
     ${request_payload}    Format String    {{"Invoice":{{"BranchId":{0},"RetailerId":{1},"UpdateInvoiceId":0,"UpdateReturnId":0,"CustomerId":{2},"SoldById":{3},"SoldBy":{{"CreatedBy":0,"CreatedDate":"2018-07-30T08:27:36.800Z","Email":"","GivenName":"anh.lv","Id":{3},"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"SaleChannelId":0,"Seller":{{"CreatedBy":0,"CreatedDate":"2018-07-30T08:27:36.800Z","Email":"","GivenName":"anh.lv","Id":{3},"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"OrderCode":"","Code":"Hóa đơn 1","Discount":{4},"DiscountRatio":{5},"InvoiceDetails":[{6}],"InvoiceOrderSurcharges":[{{"Code":"TK005","Name":"Phí giao hàng1","Order":{7},"RetailerId":{1},"SurValue":{8},"SurchargeId":{9},"Value":{8},"isAuto":true,"isReturnAuto":true,"UsageFlag":true,"Price":{8}}},{{"Code":"TK001","Name":"Phí VAT1","Order":{10},"Price":{11},"RetailerId":{1},"SurValueRatio":{12},"SurchargeId":{13},"UsageFlag":true,"ValueRatio":{12},"isAuto":true,"isReturnAuto":true}}],"InvoicePromotions":[],"Payments":[{{"Method":"Cash","MethodStr":"Tiền mặt","Amount":{14},"Id":-1}}],"Status":1,"Total":682530,"Surcharge":{15},"Type":1,"Uuid":"{16}","addToAccount":"0","addToAccountSurplus":"0","addToAccountAllocation":"0","addToAccountPaymentAllocation":"0","PayingAmount":682530,"TotalBeforeDiscount":494000,"ProductDiscount":-140000,"DebugUuid":"","InvoiceWarranties":[],"CreatedBy":201567}}}}    ${BRANCH_ID}    ${get_id_nguoitao}    ${get_id_kh}    ${get_id_nguoiban}
     ...    ${result_gghd}    ${giamgia_hd}    ${liststring_prs_invoice_detail}    ${get_thutu_thukhac1}    ${actual_surcharge1_value}    ${get_id_thukhac1}
     ...    ${get_thutu_thukhac2}    ${result_surcharge2}    ${actual_surcharge2_value}    ${get_id_thukhac2}    ${actual_khtt}    ${total_surcharge}    ${Uuid_code}
     Log    ${request_payload}
-    : FOR    ${time}    IN RANGE    5
-    \    ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
-    \    Exit For Loop If    '${resp.status_code}'=='200'
+    FOR    ${time}    IN RANGE    5
+        ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
+        Exit For Loop If    '${resp.status_code}'=='200'
+    END
     ${string}    Convert To String    ${resp.json()}
     ${dict}    Set Variable    ${resp.json()}
     ${invoice_code}    Get From Dictionary    ${dict}    Code
@@ -456,9 +475,10 @@ Create invoice with imei product
     ${list_nums}    Get Dictionary Values    ${dict_product_nums}
     Create list imei and other product    ${list_prs}    ${list_nums}
     Sleep    10s
-    :FOR   ${imei}   ${input_product}   ${input_nums}   ${status}  IN ZIP    ${imei_inlist}    ${list_prs}    ${list_nums}   ${list_status_product}
-    \     Run Keyword If    '${status}' == 'True'   Add new invoice with imei product    ${input_ma_kh}   ${input_product}   ${input_nums}    ${imei}
-    \     ...   ELSE    Log    Igore input
+    FOR   ${imei}   ${input_product}   ${input_nums}   ${status}  IN ZIP    ${imei_inlist}    ${list_prs}    ${list_nums}   ${list_status_product}
+         Run Keyword If    '${status}' == 'True'   Add new invoice with imei product    ${input_ma_kh}   ${input_product}   ${input_nums}    ${imei}
+         ...   ELSE    Log    Igore input
+    END
 
 Add new invoice incase newprice with multi prouduct - payment by user
     [Arguments]    ${input_ma_kh}    ${ten_nv}    ${dict_product_nums}    ${list_newprice}    ${input_gghd}    ${ma_hh_combo}
@@ -479,9 +499,10 @@ Add new invoice incase newprice with multi prouduct - payment by user
     ${list_giaban}    ${list_result_ggsp}    ${list_id_sp}    Get product info and new price frm list product    ${get_resp_danhmuc_hh}    ${list_jsonpath_id_sp}    ${list_jsonpath_giaban}
     ...    ${list_newprice}
     ${list_thanhtien_hh}    Create List
-    : FOR    ${giaban}    ${soluong}    IN ZIP    ${list_newprice}    ${list_nums}
-    \    ${result_item_thanhtien}    Multiplication and round    ${giaban}    ${soluong}
-    \    Append To List    ${list_thanhtien_hh}    ${result_item_thanhtien}
+    FOR    ${giaban}    ${soluong}    IN ZIP    ${list_newprice}    ${list_nums}
+        ${result_item_thanhtien}    Multiplication and round    ${giaban}    ${soluong}
+        Append To List    ${list_thanhtien_hh}    ${result_item_thanhtien}
+    END
     Log    ${list_thanhtien_hh}
     ${result_tongtienhang}    Sum values in list    ${list_thanhtien_hh}
     ${giamgia_hd}    Set Variable If    0 < ${input_gghd} < 100    ${input_gghd}    null
@@ -495,19 +516,21 @@ Add new invoice incase newprice with multi prouduct - payment by user
     #post request
     ${liststring_prs_invoice_detail}    Set Variable    needdel
     Log    ${liststring_prs_invoice_detail}
-    : FOR    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}    ${item_imei}    ${item_result_ggsp}    IN ZIP
+    FOR    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}    ${item_imei}    ${item_result_ggsp}    IN ZIP
     ...    ${list_giaban}    ${list_id_sp}    ${list_nums}    ${imei_inlist}    ${list_result_ggsp}
-    \    ${item_imei}    Convert list to string and return    ${item_imei}
-    \    ${payload_each_product}    Format string    {{"BasePrice":1000000,"IsLotSerialControl":true,"IsRewardPoint":true,"Price":{0},"ProductId":{1},"Quantity":{2},"ProductCode":"SP000447","SerialNumbers":"{3}","Weight":0,"Discount":{4},"ProductName":"Điện thoại A","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":439203,"MasterProductId":{1},"Unit":"","Uuid":"","ProductWarranty":[]}}    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}
-    \    ...    ${item_imei}    ${item_result_ggsp}
-    \    ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
+        ${item_imei}    Convert list to string and return    ${item_imei}
+        ${payload_each_product}    Format String    {{"BasePrice":1000000,"IsLotSerialControl":true,"IsRewardPoint":true,"Price":{0},"ProductId":{1},"Quantity":{2},"ProductCode":"SP000447","SerialNumbers":"{3}","Weight":0,"Discount":{4},"ProductName":"Điện thoại A","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":439203,"MasterProductId":{1},"Unit":"","Uuid":"","ProductWarranty":[]}}    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}
+        ...    ${item_imei}    ${item_result_ggsp}
+        ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
+    END
     ${liststring_prs_invoice_detail}    Replace String    ${liststring_prs_invoice_detail}    needdel,    ${EMPTY}    count=1
     ${request_payload}    Format String    {{"Invoice":{{"BranchId":{0},"RetailerId":{1},"CustomerId":{2},"SoldById":{3},"SoldBy":{{"CreatedBy":0,"CreatedDate":"2018-12-10T08:33:32.447Z","Email":"","GivenName":"admin","Id":{3},"IsActive":true,"IsAdmin":true,"Type":0,"UserName":"admin","isDeleted":false}},"SaleChannelId":0,"Seller":{{"CreatedBy":0,"CreatedDate":"2018-12-10T08:33:32.447Z","Email":"","GivenName":"admin","Id":{3},"IsActive":true,"IsAdmin":true,"Type":0,"UserName":"admin","isDeleted":false}},"OrderCode":"","Code":"Hóa đơn 1","Discount":{4},"DiscountRatio":{5},"InvoiceDetails":[{6}],"InvoiceOrderSurcharges":[],"InvoicePromotions":[],"Payments":[{{"Method":"Cash","MethodStr":"Tiền mặt","Amount":{7},"Id":-1}}],"Status":1,"Total":914985,"Surcharge":0,"Type":1,"Uuid":"{8}","addToAccount":"0","addToAccountSurplus":"0","PayingAmount":0,"TotalBeforeDiscount":1025000,"ProductDiscount":110000,"DebugUuid":"","InvoiceWarranties":[],"CreatedBy":441968}}}}    ${BRANCH_ID}    ${get_id_nguoitao}    ${get_id_kh}    ${get_id_nguoiban}
     ...    ${result_gghd}    ${giamgia_hd}    ${liststring_prs_invoice_detail}    ${actual_khtt}    ${Uuid_code}
     Log    ${request_payload}
-    : FOR    ${time}    IN RANGE    5
-    \    ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
-    \    Exit For Loop If    '${resp.status_code}'=='200'
+    FOR    ${time}    IN RANGE    5
+        ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
+        Exit For Loop If    '${resp.status_code}'=='200'
+    END
     ${string}    Convert To String    ${resp.json()}
     ${dict}    Set Variable    ${resp.json()}
     ${invoice_code}    Get From Dictionary    ${dict}    Code
@@ -532,9 +555,10 @@ Add new invoice incase newprice with multi prouduct - payment - sale channel
     ${list_giaban}    ${list_result_ggsp}    ${list_id_sp}    Get product info and new price frm list product    ${get_resp_danhmuc_hh}    ${list_jsonpath_id_sp}    ${list_jsonpath_giaban}
     ...    ${list_newprice}
     ${list_thanhtien_hh}    Create List
-    : FOR    ${giaban}    ${soluong}    IN ZIP    ${list_newprice}    ${list_nums}
-    \    ${result_item_thanhtien}    Multiplication and round    ${giaban}    ${soluong}
-    \    Append To List    ${list_thanhtien_hh}    ${result_item_thanhtien}
+    FOR    ${giaban}    ${soluong}    IN ZIP    ${list_newprice}    ${list_nums}
+        ${result_item_thanhtien}    Multiplication and round    ${giaban}    ${soluong}
+        Append To List    ${list_thanhtien_hh}    ${result_item_thanhtien}
+    END
     Log    ${list_thanhtien_hh}
     ${result_tongtienhang}    Sum values in list    ${list_thanhtien_hh}
     ${giamgia_hd}    Set Variable If    0 < ${input_gghd} < 100    ${input_gghd}    null
@@ -545,19 +569,21 @@ Add new invoice incase newprice with multi prouduct - payment - sale channel
     #post request
     ${liststring_prs_invoice_detail}    Set Variable    needdel
     Log    ${liststring_prs_invoice_detail}
-    : FOR    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}    ${item_imei}    ${item_result_ggsp}    IN ZIP
+    FOR    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}    ${item_imei}    ${item_result_ggsp}    IN ZIP
     ...    ${list_giaban}    ${list_id_sp}    ${list_nums}    ${imei_inlist}    ${list_result_ggsp}
-    \    ${item_imei}    Convert list to string and return    ${item_imei}
-    \    ${payload_each_product}    Format string    {{"BasePrice":1000000,"IsLotSerialControl":true,"IsRewardPoint":true,"Price":{0},"ProductId":{1},"Quantity":{2},"ProductCode":"SP000447","SerialNumbers":"{3}","Weight":0,"Discount":{4},"ProductName":"Điện thoại A","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":439203,"MasterProductId":{1},"Unit":"","Uuid":"","ProductWarranty":[]}}    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}
-    \    ...    ${item_imei}    ${item_result_ggsp}
-    \    ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
+        ${item_imei}    Convert list to string and return    ${item_imei}
+        ${payload_each_product}    Format String    {{"BasePrice":1000000,"IsLotSerialControl":true,"IsRewardPoint":true,"Price":{0},"ProductId":{1},"Quantity":{2},"ProductCode":"SP000447","SerialNumbers":"{3}","Weight":0,"Discount":{4},"ProductName":"Điện thoại A","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":439203,"MasterProductId":{1},"Unit":"","Uuid":"","ProductWarranty":[]}}    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}
+        ...    ${item_imei}    ${item_result_ggsp}
+        ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
+    END
     ${liststring_prs_invoice_detail}    Replace String    ${liststring_prs_invoice_detail}    needdel,    ${EMPTY}    count=1
     ${request_payload}    Format String    {{"Invoice":{{"BranchId":{0},"RetailerId":{1},"UpdateInvoiceId":0,"UpdateReturnId":0,"CustomerId":{2},"SoldById":{3},"SoldBy":{{"CreatedBy":0,"CreatedDate":"2019-04-23T10:22:08.910Z","Email":"","GivenName":"admin","Id":{3},"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"SaleChannelId":{4},"SaleChannel":{{"Id":{4},"CreatedDate":"2019-09-14T09:51:34.1402021+07:00","CreatedBy":{3},"Name":"{5}","Description":"","IsActive":true,"Position":20,"RetailerId":{1},"Img":"fas fa-shopping-cart","Orders":[],"Invoices":[],"Returns":[]}},"Seller":{{"CreatedBy":0,"CreatedDate":"2019-04-23T10:22:08.910Z","Email":"","GivenName":"admin","Id":{3},"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"OrderCode":"","Code":"Hóa đơn 1","Discount":{6},"DiscountRatio":{7},"InvoiceDetails":[{8}],"InvoiceOrderSurcharges":[],"InvoicePromotions":[],"Payments":[{{"Method":"Cash","MethodStr":"Tiền mặt","Amount":{9},"Id":-1}}],"Status":1,"Total":960000,"Surcharge":0,"Type":1,"Uuid":"W15684295512033","addToAccount":"0","addToAccountSurplus":"0","addToAccountAllocation":"0","addToAccountPaymentAllocation":"0","PayingAmount":{9},"TotalBeforeDiscount":718200,"ProductDiscount":-481800,"DebugUuid":"156842955107723","InvoiceWarranties":[],"CreatedBy":{3}}}}}    ${BRANCH_ID}    ${get_id_nguoitao}    ${get_id_kh}    ${get_id_nguoiban}
     ...    ${get_kbh_id}    ${kenh_bh}    ${result_gghd}    ${giamgia_hd}    ${liststring_prs_invoice_detail}    ${actual_khtt}
     Log    ${request_payload}
-    : FOR    ${time}    IN RANGE    5
-    \    ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
-    \    Exit For Loop If    '${resp.status_code}'=='200'
+    FOR    ${time}    IN RANGE    5
+        ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
+        Exit For Loop If    '${resp.status_code}'=='200'
+    END
     ${string}    Convert To String    ${resp.json()}
     ${dict}    Set Variable    ${resp.json()}
     ${invoice_code}    Get From Dictionary    ${dict}    Code
@@ -582,9 +608,10 @@ Add invoice without customer no payment thr API
     ${request_payload}    Format String    {{"Invoice":{{"BranchId":{0},"RetailerId":{1},"SoldById":{2},"SoldBy":{{"CreatedBy":0,"CreatedDate":"2018-12-10T10:42:37.447Z","Email":"","GivenName":"admin","Id":{3},"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"SaleChannelId":0,"Seller":{{"CreatedBy":0,"CreatedDate":"2018-12-10T10:42:37.447Z","Email":"","GivenName":"admin","Id":{4},"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"OrderCode":"","Code":"Hóa đơn 1","InvoiceDetails":[{{"BasePrice":78000,"IsLotSerialControl":false,"IsRewardPoint":false,"Note":"","Price":{5},"ProductId":{6},"Quantity":{7},"ProductCode":"HH0123","ProductName":"Bánh trứng Belgi","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":795901,"MasterProductId":16094444,"Unit":"","Uuid":"{8}","ProductWarranty":[]}}],"InvoiceOrderSurcharges":[],"InvoicePromotions":[],"Payments":[],"Status":1,"Total":15600000,"Surcharge":0,"Type":1,"Uuid":"","addToAccount":"0","PayingAmount":0,"TotalBeforeDiscount":15600000,"ProductDiscount":0,"DebugUuid":"","InvoiceWarranties":[],"CreatedBy":196750}}}}    ${BRANCH_ID}    ${get_id_nguoitao}    ${get_id_nguoiban}    ${get_id_nguoiban}
     ...    ${get_id_nguoiban}    ${get_gia_ban}    ${get_id_sp}    ${input_soluong}    ${Uuid_code}
     Log    ${request_payload}
-    : FOR    ${time}    IN RANGE    5
-    \    ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
-    \    Exit For Loop If    '${resp.status_code}'=='200'
+    FOR    ${time}    IN RANGE    5
+        ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
+        Exit For Loop If    '${resp.status_code}'=='200'
+    END
     ${string}    Convert To String    ${resp.json()}
     ${dict}    Set Variable    ${resp.json()}
     ${invoice_code}    Get From Dictionary    ${dict}    Code
@@ -611,9 +638,10 @@ Add new invoice without customer thr API
     ${request_payload}    Format String    {{"Invoice":{{"BranchId":{0},"RetailerId":{1},"SoldById":{2},"SoldBy":{{"CreatedBy":0,"CreatedDate":"2018-07-30T08:27:36.800Z","Email":"","GivenName":"anh.lv","Id":{3},"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"SaleChannelId":0,"SaleChannel":null,"Seller":{{"CreatedBy":0,"CreatedDate":"2018-07-30T08:27:36.800Z","Email":"","GivenName":"anh.lv","Id":{4},"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"OrderCode":"","Code":"Hóa đơn 1","InvoiceDetails":[{{"BasePrice":200000,"IsLotSerialControl":false,"IsRewardPoint":false,"Note":"","Price":{5},"ProductId":{6},"Quantity":{7},"ProductCode":"Combo01","ProductName":"Set nước hoa Vial 01","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":680823,"MasterProductId":15128664,"Unit":"","Uuid":"","ProductWarranty":[]}}],"InvoiceOrderSurcharges":[],"InvoicePromotions":[],"Payments":[{{"Method":"Cash","MethodStr":"Tiền mặt","Amount":{8},"Id":-1}}],"Status":1,"Total":200000,"Surcharge":0,"Type":1,"Uuid":"{9}","addToAccount":"0","PayingAmount":0,"TotalBeforeDiscount":200000,"ProductDiscount":0,"DebugUuid":"","InvoiceWarranties":[],"CreatedBy":201567}}}}    ${BRANCH_ID}    ${get_id_nguoitao}    ${get_id_nguoiban}    ${get_id_nguoiban}
     ...    ${get_id_nguoiban}    ${get_gia_ban}    ${get_id_sp}    ${input_soluong}    ${resull_khtt_all}    ${Uuid_code}
     Log    ${request_payload}
-    : FOR    ${time}    IN RANGE    5
-    \    ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
-    \    Exit For Loop If    '${resp.status_code}'=='200'
+    FOR    ${time}    IN RANGE    5
+        ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
+        Exit For Loop If    '${resp.status_code}'=='200'
+    END
     ${string}    Convert To String    ${resp.json()}
     ${dict}    Set Variable    ${resp.json()}
     ${invoice_code}    Get From Dictionary    ${dict}    Code
@@ -634,9 +662,10 @@ Add new invoice incase changing price product without customer - no payment
     ${list_id_sp}    Get list product id thr API    ${list_product}
     ${list_giaban}    ${list_result_ggsp}    Computation list price and result discount incase changing price by product code    ${list_product}    ${list_change}    ${list_change_type}
     ${list_thanhtien_hh}    Create List
-    : FOR    ${giaban}    ${soluong}    IN ZIP    ${list_giaban}    ${list_nums}
-    \    ${result_item_thanhtien}    Multiplication and round    ${giaban}    ${soluong}
-    \    Append To List    ${list_thanhtien_hh}    ${result_item_thanhtien}
+    FOR    ${giaban}    ${soluong}    IN ZIP    ${list_giaban}    ${list_nums}
+        ${result_item_thanhtien}    Multiplication and round    ${giaban}    ${soluong}
+        Append To List    ${list_thanhtien_hh}    ${result_item_thanhtien}
+    END
     Log    ${list_thanhtien_hh}
     ${result_tongtienhang}    Sum values in list    ${list_thanhtien_hh}
     ${giamgia_hd}    Set Variable If    0 < ${input_gghd} < 100    ${input_gghd}    null
@@ -646,21 +675,23 @@ Add new invoice incase changing price product without customer - no payment
     #post request
     ${liststring_prs_invoice_detail}    Set Variable    needdel
     Log    ${liststring_prs_invoice_detail}
-    : FOR    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}    ${item_imei}    ${item_result_ggsp}    ${item_change}
+    FOR    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}    ${item_imei}    ${item_result_ggsp}    ${item_change}
     ...    ${item_change_type}    ${item_pr}    IN ZIP    ${get_list_baseprice}    ${list_id_sp}    ${list_nums}
     ...    ${imei_inlist}    ${list_result_ggsp}    ${list_change}    ${list_change_type}    ${list_product}
-    \    ${item_imei}    Convert list to string and return    ${item_imei}
-    \    ${item_ggsp}    Set Variable If    0 < ${item_change} < 100 and '${item_change_type}'=='dis'    ${item_change}    null
-    \    ${payload_each_product}    Format string    {{"BasePrice":{0},"IsLotSerialControl":true,"IsRewardPoint":true,"Price":{0},"ProductId":{1},"Quantity":{2},"ProductCode":"{6}","SerialNumbers":"{3}","Weight":0,"Discount":{4},"DiscountRatio":{5},"ProductName":"Điện thoại A","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":439203,"MasterProductId":{1},"Unit":"","Uuid":"","ProductWarranty":[]}}    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}
-    \    ...    ${item_imei}    ${item_result_ggsp}    ${item_ggsp}    ${item_pr}
-    \    ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
+        ${item_imei}    Convert list to string and return    ${item_imei}
+        ${item_ggsp}    Set Variable If    0 < ${item_change} < 100 and '${item_change_type}'=='dis'    ${item_change}    null
+        ${payload_each_product}    Format String    {{"BasePrice":{0},"IsLotSerialControl":true,"IsRewardPoint":true,"Price":{0},"ProductId":{1},"Quantity":{2},"ProductCode":"{6}","SerialNumbers":"{3}","Weight":0,"Discount":{4},"DiscountRatio":{5},"ProductName":"Điện thoại A","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":439203,"MasterProductId":{1},"Unit":"","Uuid":"","ProductWarranty":[]}}    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}
+        ...    ${item_imei}    ${item_result_ggsp}    ${item_ggsp}    ${item_pr}
+        ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
+    END
     ${liststring_prs_invoice_detail}    Replace String    ${liststring_prs_invoice_detail}    needdel,    ${EMPTY}    count=1
     ${request_payload}    Format String    {{"Invoice":{{"BranchId":{0},"RetailerId":{1},"SoldById":{2},"SoldBy":{{"CreatedBy":0,"CreatedDate":"2017-04-24T11:33:52.877Z","Email":"ngokanh610@gmail.com","GivenName":"TestShard53","Id":{2},"IsActive":true,"IsAdmin":true,"Type":0,"UserName":"admin"}},"SaleChannelId":0,"Seller":{{"CreatedBy":0,"CreatedDate":"2017-04-24T11:33:52.877Z","Email":"ngokanh610@gmail.com","GivenName":"TestShard53","Id":{2},"IsActive":true,"IsAdmin":true,"Type":0,"UserName":"admin"}},"OrderCode":"","Code":"Hóa đơn 1","Discount":{3},"DiscountRatio":{4},"InvoiceDetails":[{5}],"InvoiceOrderSurcharges":[],"InvoicePromotions":[],"Payments":[],"Status":1,"Total":2129584,"Surcharge":0,"Type":1,"Uuid":"{6}","addToAccount":"0","PayingAmount":2129584,"TotalBeforeDiscount":3513115,"ProductDiscount":747422,"DebugUuid":"","InvoiceWarranties":[],"CreatedBy":2}}}}    ${BRANCH_ID}    ${get_id_nguoitao}    ${get_id_nguoiban}    ${result_gghd}
     ...    ${giamgia_hd}    ${liststring_prs_invoice_detail}    ${Uuid_code}
     Log    ${request_payload}
-    : FOR    ${time}    IN RANGE    5
-    \    ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
-    \    Exit For Loop If    '${resp.status_code}'=='200'
+    FOR    ${time}    IN RANGE    5
+        ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
+        Exit For Loop If    '${resp.status_code}'=='200'
+    END
     ${string}    Convert To String    ${resp.json()}
     ${dict}    Set Variable    ${resp.json()}
     ${invoice_code}    Get From Dictionary    ${dict}    Code
@@ -681,9 +712,10 @@ Add new invoice incase changing price product without customer
     ${list_id_sp}    Get list product id thr API    ${list_product}
     ${list_giaban}    ${list_result_ggsp}    Computation list price and result discount incase changing price by product code    ${list_product}    ${list_change}    ${list_change_type}
     ${list_thanhtien_hh}    Create List
-    : FOR    ${giaban}    ${soluong}    IN ZIP    ${list_giaban}    ${list_nums}
-    \    ${result_item_thanhtien}    Multiplication and round    ${giaban}    ${soluong}
-    \    Append To List    ${list_thanhtien_hh}    ${result_item_thanhtien}
+    FOR    ${giaban}    ${soluong}    IN ZIP    ${list_giaban}    ${list_nums}
+        ${result_item_thanhtien}    Multiplication and round    ${giaban}    ${soluong}
+        Append To List    ${list_thanhtien_hh}    ${result_item_thanhtien}
+    END
     Log    ${list_thanhtien_hh}
     ${result_tongtienhang}    Sum values in list    ${list_thanhtien_hh}
     ${giamgia_hd}    Set Variable If    0 < ${input_gghd} < 100    ${input_gghd}    null
@@ -695,21 +727,23 @@ Add new invoice incase changing price product without customer
     #post request
     ${liststring_prs_invoice_detail}    Set Variable    needdel
     Log    ${liststring_prs_invoice_detail}
-    : FOR    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}    ${item_imei}    ${item_result_ggsp}    ${item_change}
+    FOR    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}    ${item_imei}    ${item_result_ggsp}    ${item_change}
     ...    ${item_change_type}    ${item_pr}    IN ZIP    ${get_list_baseprice}    ${list_id_sp}    ${list_nums}
     ...    ${imei_inlist}    ${list_result_ggsp}    ${list_change}    ${list_change_type}    ${list_product}
-    \    ${item_imei}    Convert list to string and return    ${item_imei}
-    \    ${item_ggsp}    Set Variable If    0 < ${item_change} < 100 and '${item_change_type}'=='dis'    ${item_change}    null
-    \    ${payload_each_product}    Format string    {{"BasePrice":{0},"IsLotSerialControl":true,"IsRewardPoint":true,"Price":{0},"ProductId":{1},"Quantity":{2},"ProductCode":"{6}","SerialNumbers":"{3}","Weight":0,"Discount":{4},"DiscountRatio":{5},"ProductName":"Điện thoại A","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":439203,"MasterProductId":{1},"Unit":"","Uuid":"","ProductWarranty":[]}}    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}
-    \    ...    ${item_imei}    ${item_result_ggsp}    ${item_ggsp}    ${item_pr}
-    \    ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
+        ${item_imei}    Convert list to string and return    ${item_imei}
+        ${item_ggsp}    Set Variable If    0 < ${item_change} < 100 and '${item_change_type}'=='dis'    ${item_change}    null
+        ${payload_each_product}    Format String    {{"BasePrice":{0},"IsLotSerialControl":true,"IsRewardPoint":true,"Price":{0},"ProductId":{1},"Quantity":{2},"ProductCode":"{6}","SerialNumbers":"{3}","Weight":0,"Discount":{4},"DiscountRatio":{5},"ProductName":"Điện thoại A","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":439203,"MasterProductId":{1},"Unit":"","Uuid":"","ProductWarranty":[]}}    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}
+        ...    ${item_imei}    ${item_result_ggsp}    ${item_ggsp}    ${item_pr}
+        ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
+    END
     ${liststring_prs_invoice_detail}    Replace String    ${liststring_prs_invoice_detail}    needdel,    ${EMPTY}    count=1
     ${request_payload}    Format String    {{"Invoice":{{"BranchId":{0},"RetailerId":{1},"SoldById":{2},"SoldBy":{{"CreatedBy":0,"CreatedDate":"2017-04-24T11:33:52.877Z","Email":"ngokanh610@gmail.com","GivenName":"TestShard53","Id":{2},"IsActive":true,"IsAdmin":true,"Type":0,"UserName":"admin"}},"SaleChannelId":0,"Seller":{{"CreatedBy":0,"CreatedDate":"2017-04-24T11:33:52.877Z","Email":"ngokanh610@gmail.com","GivenName":"TestShard53","Id":{2},"IsActive":true,"IsAdmin":true,"Type":0,"UserName":"admin"}},"OrderCode":"","Code":"Hóa đơn 1","Discount":{3},"DiscountRatio":{4},"InvoiceDetails":[{5}],"InvoiceOrderSurcharges":[],"InvoicePromotions":[],"Payments":[{{"Method":"Cash","MethodStr":"Tiền mặt","Amount":{6},"Id":-1}}],"Status":1,"Total":2129584,"Surcharge":0,"Type":1,"Uuid":"{7}","addToAccount":"0","PayingAmount":2129584,"TotalBeforeDiscount":3513115,"ProductDiscount":747422,"DebugUuid":"","InvoiceWarranties":[],"CreatedBy":2}}}}    ${BRANCH_ID}    ${get_id_nguoitao}    ${get_id_nguoiban}    ${result_gghd}
     ...    ${giamgia_hd}    ${liststring_prs_invoice_detail}    ${actual_khtt}    ${Uuid_code}
     Log    ${request_payload}
-    : FOR    ${time}    IN RANGE    5
-    \    ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
-    \    Exit For Loop If    '${resp.status_code}'=='200'
+    FOR    ${time}    IN RANGE    5
+        ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
+        Exit For Loop If    '${resp.status_code}'=='200'
+    END
     ${string}    Convert To String    ${resp.json()}
     ${dict}    Set Variable    ${resp.json()}
     ${invoice_code}    Get From Dictionary    ${dict}    Code
@@ -737,18 +771,20 @@ Add new invoice with multi row product thr API
     ${list_discount_product}    Convert string list to composite list    ${list_discount_product}
     ${get_no_bf_execute}    ${get_tongban_bf_execute}    ${get_tongban_tru_trahang_bf_execute}    ${get_customer_name}    Get Customer Info from API    ${input_bh_ma_kh}
     ${list_actual_quan}    Create List
-    : FOR    ${item_product}    ${item_list_num}    IN ZIP    ${list_products}    ${list_nums}
-    \    ${total_quan_by_product}    Sum values in list    ${item_list_num}
-    \    Append to List    ${list_actual_quan}    ${total_quan_by_product}
+    FOR    ${item_product}    ${item_list_num}    IN ZIP    ${list_products}    ${list_nums}
+        ${total_quan_by_product}    Sum values in list    ${item_list_num}
+        Append to List    ${list_actual_quan}    ${total_quan_by_product}
+    END
     Log    ${list_actual_quan}
     Log    Create list imei for imei products
     ${list_imei_all}    create list
-    : FOR    ${item_product}    ${item_num}    ${item_product_type}    IN ZIP    ${list_products}    ${list_nums}
+    FOR    ${item_product}    ${item_num}    ${item_product_type}    IN ZIP    ${list_products}    ${list_nums}
     ...    ${list_product_type}
-    \    ${list_num_by_product}    Convert String to List    ${item_num}
-    \    ${list_imei_by_single_product}=    Run Keyword If    '${item_product_type}' == 'imei'    Import multi imei for mul-line product    ${item_product}    ${list_num_by_product}
-    \    ...    ELSE    Create list by list Quantity    ${list_num_by_product}
-    \    Append to List    ${list_imei_all}    ${list_imei_by_single_product}
+        ${list_num_by_product}    Convert String to List    ${item_num}
+        ${list_imei_by_single_product}=    Run Keyword If    '${item_product_type}' == 'imei'    Import multi imei for mul-line product    ${item_product}    ${list_num_by_product}
+        ...    ELSE    Create list by list Quantity    ${list_num_by_product}
+        Append to List    ${list_imei_all}    ${list_imei_by_single_product}
+    END
     Log    ${list_imei_all}
     ${list_imei_for_validation}    Copy list    ${list_imei_all}
     Set Global Variable    \${list_imei_all}    ${list_imei_all}
@@ -791,9 +827,10 @@ Add new invoice with multi row product thr API
     ${request_payload}    Format String    {{"Invoice":{{"BranchId":{0},"RetailerId":{1},"CustomerId":{2},"SoldById":{3},"SoldBy":{{"CreatedBy":0,"CreatedDate":"2018-12-10T10:42:37.447Z","Email":"","GivenName":"admin","Id":{3},"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"SaleChannelId":0,"Seller":{{"CreatedBy":0,"CreatedDate":"2018-12-10T10:42:37.447Z","Email":"","GivenName":"admin","Id":{3},"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"OrderCode":"","Code":"Hóa đơn 1","Discount":{4},"DiscountRatio":{5},"InvoiceDetails":[{6}],"InvoiceOrderSurcharges":[],"InvoicePromotions":[],"Payments":[{{"Method":"Cash","MethodStr":"Tiền mặt","Amount":{8},"Id":-1}}],"Status":1,"Total":{7},"Surcharge":0,"Type":1,"Uuid":"{9}","addToAccount":"0","addToAccountSurplus":"0","PayingAmount":{8},"TotalBeforeDiscount":2170500,"ProductDiscount":1268000,"DebugUuid":"","InvoiceWarranties":[],"CreatedBy":196750}}}}    ${BRANCH_ID}    ${get_id_nguoitao}    ${get_id_kh}    ${get_id_nguoiban}
     ...    ${result_gghd}    ${input_invoice_discount_type}    ${liststring_prs_invoice_detail}    ${result_khachcantra}    ${actual_khachtt}    ${Uuid_code}
     Log    ${request_payload}
-    : FOR    ${time}    IN RANGE    5
-    \    ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
-    \    Exit For Loop If    '${resp.status_code}'=='200'
+    FOR    ${time}    IN RANGE    5
+        ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
+        Exit For Loop If    '${resp.status_code}'=='200'
+    END
     ${string}    Convert To String    ${resp.json()}
     ${dict}    Set Variable    ${resp.json()}
     ${invoice_code}    Get From Dictionary    ${dict}    Code
@@ -815,11 +852,12 @@ Add new invoice incase promotion invoice and product - invoice discount
     ${list_discount_type}    Get Dictionary Values    ${dict_discount_type}
     Log    Create list imei for imei products
     ${list_imei_all}    create list
-    : FOR    ${item_product}    ${item_num}    ${item_product_type}    IN ZIP    ${list_products}    ${list_nums}
+    FOR    ${item_product}    ${item_num}    ${item_product_type}    IN ZIP    ${list_products}    ${list_nums}
     ...    ${list_product_type}
-    \    ${list_imei_by_single_product}    Run Keyword If    '${item_product_type}' == 'imei'    Import multi imei for product    ${item_product}    ${item_num}
-    \    ...    ELSE    Set Variable    nonimei
-    \    Append to List    ${list_imei_all}    ${list_imei_by_single_product}
+        ${list_imei_by_single_product}    Run Keyword If    '${item_product_type}' == 'imei'    Import multi imei for product    ${item_product}    ${item_num}
+        ...    ELSE    Set Variable    nonimei
+        Append to List    ${list_imei_all}    ${list_imei_by_single_product}
+    END
     Log    ${list_imei_all}
     Set Test Variable    \${list_imei_all}    ${list_imei_all}
     ${list_result_thanhtien}    ${list_result_newprice}    Get list of total sale - result new price incase changing product price    ${list_products}    ${list_nums}    ${list_discount_product}    ${list_discount_type}
@@ -858,10 +896,11 @@ Add new invoice incase promotion invoice and product - invoice discount
     ${actual_text_discount}    Run Keyword If    ${discount_ratio} != 0    Convert from number to ratio discount text    ${discount_ratio}
     ...    ELSE    Convert from number to vnd discount text    ${discount}    000.0    ,000
     ${text_promo_info}    Format String    {0}: Tổng tiền hàng từ {1} và mua    ${name}    ${text_total_invoice}
-    : FOR    ${item_num}    ${item_pr}    ${item_name}    IN ZIP    ${list_nums}    ${list_products}
+    FOR    ${item_num}    ${item_pr}    ${item_name}    IN ZIP    ${list_nums}    ${list_products}
     ...    ${list_prs_name}
-    \    ${text_prs_info}    Format String    {0} {1} - {2}    ${item_num}    ${item_pr}    ${item_name}
-    \    ${text_promo_info}    Catenate    SEPARATOR=,*    ${text_promo_info}    ${text_prs_info}
+        ${text_prs_info}    Format String    {0} {1} - {2}    ${item_num}    ${item_pr}    ${item_name}
+        ${text_promo_info}    Catenate    SEPARATOR=,*    ${text_promo_info}    ${text_prs_info}
+    END
     Log    ${text_promo_info}
     ${text_promo_info}    Replace String    ${text_promo_info}    mua,    mua
     ${text_promo_info}    Evaluate    "${text_promo_info}".replace("*", " ")
@@ -876,9 +915,10 @@ Add new invoice incase promotion invoice and product - invoice discount
     ...    ${final_discount}    ${invoice_discount_type}    ${liststring_prs_invoice_detail}    ${result_khachcantra}    ${actual_khachtt}    ${text_promo_info}
     ...    ${promotion_sale_id}    ${promotion_id}    ${Uuid_code}
     Log    ${request_payload}
-    : FOR    ${time}    IN RANGE    5
-    \    ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
-    \    Exit For Loop If    '${resp.status_code}'=='200'
+    FOR    ${time}    IN RANGE    5
+        ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
+        Exit For Loop If    '${resp.status_code}'=='200'
+    END
     ${string}    Convert To String    ${resp.json()}
     ${dict}    Set Variable    ${resp.json()}
     ${invoice_code}    Get From Dictionary    ${dict}    Code
@@ -904,11 +944,12 @@ Add new invoice incase promotion invoice and product - product discount
     Log    Create list imei for imei products
     ${get_list_imei_status}    Get list imei status thr API    ${list_products}
     ${list_imei_all}    create list
-    : FOR    ${item_product}    ${item_num}    ${item_product_type}    IN ZIP    ${list_products}    ${list_nums}
+    FOR    ${item_product}    ${item_num}    ${item_product_type}    IN ZIP    ${list_products}    ${list_nums}
     ...    ${list_product_type}
-    \    ${list_imei_by_single_product}=    Run Keyword If    '${item_product_type}' == 'imei'    Import multi imei for product    ${item_product}    ${item_num}
-    \    ...    ELSE    Set Variable    nonimei
-    \    Append to List    ${list_imei_all}    ${list_imei_by_single_product}
+        ${list_imei_by_single_product}=    Run Keyword If    '${item_product_type}' == 'imei'    Import multi imei for product    ${item_product}    ${item_num}
+        ...    ELSE    Set Variable    nonimei
+        Append to List    ${list_imei_all}    ${list_imei_by_single_product}
+    END
     Log    ${list_imei_all}
     Set Test Variable    \${list_imei_all}    ${list_imei_all}
     ${list_product_id}    ${get_list_baseprice}    ${list_result_product_discount}    ${list_result_newprice}    ${list_result_totalsale}    Get list of product id - baseprice - result product discount - result new price - total sale incase changing product price    ${list_products}
@@ -920,19 +961,21 @@ Add new invoice incase promotion invoice and product - product discount
     ${get_id_kh}    Get data from API    ${endpoint_khachhang}    ${jsonpath_id_kh}
     ${giamgia_hd}    Set Variable If    0 < ${input_invoice_discount} < 100    ${input_invoice_discount}    null
     ${list_product_promo_id}    Create List
-    : FOR    ${item_pr_id}    ${item_promo_type}    ${item_pr}    IN ZIP    ${list_product_id}    ${list_promo_type}
+    FOR    ${item_pr_id}    ${item_promo_type}    ${item_pr}    IN ZIP    ${list_product_id}    ${list_promo_type}
     ...    ${list_products}
-    \    ${pr_promo_id}    Run Keyword If    '${item_promo_type}' == 'getpromo'    Set Variable    ${item_pr_id}
-    \    ...    ELSE    Log    Ingore
-    \    Run Keyword If    '${item_promo_type}' == 'getpromo'    Append To List    ${list_product_promo_id}    ${pr_promo_id}
-    \    ...    ELSE    Log    Ignore
+        ${pr_promo_id}    Run Keyword If    '${item_promo_type}' == 'getpromo'    Set Variable    ${item_pr_id}
+        ...    ELSE    Log    Ingore
+        Run Keyword If    '${item_promo_type}' == 'getpromo'    Append To List    ${list_product_promo_id}    ${pr_promo_id}
+        ...    ELSE    Log    Ignore
+    END
     Log    ${list_product_promo_id}
     ${product_promo_id}    Get From List    ${list_product_promo_id}    0
     ${list_promo_id_value_payload}    Create List
-    : FOR    ${item_promo_type}    IN ZIP    ${list_promo_type}
-    \    ${item_promo_id_value}    Run Keyword If    '${item_promo_type}' == 'getpromo'    Set Variable    ${promotion_sale_id}
-    \    ...    ELSE    Set Variable    null
-    \    Append to list    ${list_promo_id_value_payload}    ${item_promo_id_value}
+    FOR    ${item_promo_type}    IN ZIP    ${list_promo_type}
+        ${item_promo_id_value}    Run Keyword If    '${item_promo_type}' == 'getpromo'    Set Variable    ${promotion_sale_id}
+        ...    ELSE    Set Variable    null
+        Append to list    ${list_promo_id_value_payload}    ${item_promo_id_value}
+    END
     ${result_tongtienhang}    Sum values in list    ${list_result_totalsale}
     ${result_discount_invoice_by_vnd}    Run Keyword If    0 < ${input_invoice_discount} < 100    Convert % discount to VND and round    ${result_tongtienhang}    ${input_invoice_discount}
     ...    ELSE    Set Variable    ${input_invoice_discount}
@@ -941,9 +984,10 @@ Add new invoice incase promotion invoice and product - product discount
     ${invoice_discount_type}    Set Variable If    ${input_invoice_discount}>100    null    ${input_invoice_discount}
     #
     ${list_promo_discount}    Create List
-    : FOR    ${item_discount}    ${item_promo_type}    IN ZIP    ${list_discount_product}    ${list_promo_type}
-    \    Run Keyword If    '${item_promo_type}' == 'getpromo'    Append To List    ${list_promo_discount}    ${item_discount}
-    \    ...    ELSE    Log    ignore
+    FOR    ${item_discount}    ${item_promo_type}    IN ZIP    ${list_discount_product}    ${list_promo_type}
+        Run Keyword If    '${item_promo_type}' == 'getpromo'    Append To List    ${list_promo_discount}    ${item_discount}
+        ...    ELSE    Log    ignore
+    END
     Log    ${list_promo_discount}
     ${get_promo_discount}    Get From List    ${list_promo_discount}    0
     ${actual_text_dis}    Run Keyword If    ${get_promo_discount}<100    Convert from number to ratio discount text    ${get_promo_discount}
@@ -952,21 +996,23 @@ Add new invoice incase promotion invoice and product - product discount
     ${list_prs_name}    Get list product name thr API    ${list_products}
     ${text_total_invoice}    Convert from number to vnd discount text    ${invoice_value}    000000.0    ,000,000
     ${text_promo_info}    Format String    {0}: Tổng tiền hàng từ {1} và mua    ${name}    ${text_total_invoice}
-    : FOR    ${item_num}    ${item_pr}    ${item_name}    IN ZIP    ${list_nums}    ${list_products}
+    FOR    ${item_num}    ${item_pr}    ${item_name}    IN ZIP    ${list_nums}    ${list_products}
     ...    ${list_prs_name}
-    \    ${text_prs_info}    Format String    {0} {1} - {2}    ${item_num}    ${item_pr}    ${item_name}
-    \    ${text_promo_info}    Catenate    SEPARATOR=,*    ${text_promo_info}    ${text_prs_info}
+        ${text_prs_info}    Format String    {0} {1} - {2}    ${item_num}    ${item_pr}    ${item_name}
+        ${text_promo_info}    Catenate    SEPARATOR=,*    ${text_promo_info}    ${text_prs_info}
+    END
     Log    ${text_promo_info}
     ${text_promo_dis}    Format String    giảm giá {0} cho    ${actual_text_dis}
     ${text_promo_info}    Catenate    ${text_promo_info}    ${text_promo_dis}
-    : FOR    ${item_num}    ${item_pr}    ${item_name}    ${item_promo_type}    IN ZIP    ${list_nums}
+    FOR    ${item_num}    ${item_pr}    ${item_name}    ${item_promo_type}    IN ZIP    ${list_nums}
     ...    ${list_products}    ${list_prs_name}    ${list_promo_type}
-    \    ${text_km_info}    Run Keyword If    '${item_promo_type}' == 'getpromo'    Format String    {0} {1} - {2}    ${item_num}
-    \    ...    ${item_pr}    ${item_name}
-    \    ...    ELSE    Log    Ignore
-    \    ${text_promo_info}    Run Keyword If    '${item_promo_type}' == 'getpromo'    Catenate    SEPARATOR=,*    ${text_promo_info}
-    \    ...    ${text_prs_info}
-    \    ...    ELSE    Set Variable    ${text_promo_info}
+        ${text_km_info}    Run Keyword If    '${item_promo_type}' == 'getpromo'    Format String    {0} {1} - {2}    ${item_num}
+        ...    ${item_pr}    ${item_name}
+        ...    ELSE    Log    Ignore
+        ${text_promo_info}    Run Keyword If    '${item_promo_type}' == 'getpromo'    Catenate    SEPARATOR=,*    ${text_promo_info}
+        ...    ${text_prs_info}
+        ...    ELSE    Set Variable    ${text_promo_info}
+    END
     ${text_promo_info}    Replace String    ${text_promo_info}    mua,    mua
     ${text_promo_info}    Replace String    ${text_promo_info}    cho,    cho
     ${text_promo_info}    Evaluate    "${text_promo_info}".replace("*", " ")
@@ -977,9 +1023,10 @@ Add new invoice incase promotion invoice and product - product discount
     ...    ${result_discount_invoice_by_vnd}    ${invoice_discount_type}    ${liststring_prs_invoice_detail}    ${result_khachcantra}    ${actual_khachtt}    ${text_promo_info}
     ...    ${promotion_sale_id}    ${promotion_id}    ${product_promo_id}    ${Uuid_code}
     Log    ${request_payload}
-    : FOR    ${time}    IN RANGE    5
-    \    ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
-    \    Exit For Loop If    '${resp.status_code}'=='200'
+    FOR    ${time}    IN RANGE    5
+        ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
+        Exit For Loop If    '${resp.status_code}'=='200'
+    END
     ${string}    Convert To String    ${resp.json()}
     ${dict}    Set Variable    ${resp.json()}
     ${invoice_code}    Get From Dictionary    ${dict}    Code
@@ -1003,11 +1050,12 @@ Add new invoice incase promotion invoice and product - offering free items
     ${list_promo_type}    Get Dictionary Values    ${dict_promo_product}
     Log    Create list imei for imei products
     ${list_imei_all}    create list
-    : FOR    ${item_product}    ${item_num}    ${item_product_type}    IN ZIP    ${list_products}    ${list_nums}
+    FOR    ${item_product}    ${item_num}    ${item_product_type}    IN ZIP    ${list_products}    ${list_nums}
     ...    ${list_product_type}
-    \    ${list_imei_by_single_product}=    Run Keyword If    '${item_product_type}' == 'imei'    Import multi imei for product    ${item_product}    ${item_num}
-    \    ...    ELSE    Set Variable    nonimei
-    \    Append to List    ${list_imei_all}    ${list_imei_by_single_product}
+        ${list_imei_by_single_product}=    Run Keyword If    '${item_product_type}' == 'imei'    Import multi imei for product    ${item_product}    ${item_num}
+        ...    ELSE    Set Variable    nonimei
+        Append to List    ${list_imei_all}    ${list_imei_by_single_product}
+    END
     Log    ${list_imei_all}
     Set Test Variable    \${list_imei_all}    ${list_imei_all}
     #
@@ -1021,10 +1069,11 @@ Add new invoice incase promotion invoice and product - offering free items
     ${giamgia_hd}    Set Variable If    0 < ${input_invoice_discount} < 100    ${input_invoice_discount}    null
     ${product_promo_id}    Get product id thr API    DVT0215
     ${list_promo_id_value_payload}    Create List
-    : FOR    ${item_promo_type}    IN ZIP    ${list_promo_type}
-    \    ${item_promo_id_value}    Run Keyword If    '${item_promo_type}' == 'getpromo'    Set Variable    ${promotion_sale_id}
-    \    ...    ELSE    Set Variable    null
-    \    Append to list    ${list_promo_id_value_payload}    ${item_promo_id_value}
+    FOR    ${item_promo_type}    IN ZIP    ${list_promo_type}
+        ${item_promo_id_value}    Run Keyword If    '${item_promo_type}' == 'getpromo'    Set Variable    ${promotion_sale_id}
+        ...    ELSE    Set Variable    null
+        Append to list    ${list_promo_id_value_payload}    ${item_promo_id_value}
+    END
     ${result_tongtienhang}    Sum values in list    ${list_result_totalsale}
     ${result_discount_invoice_by_vnd}    Run Keyword If    0 < ${input_invoice_discount} < 100    Convert % discount to VND and round    ${result_tongtienhang}    ${input_invoice_discount}
     ...    ELSE    Set Variable    ${input_invoice_discount}
@@ -1035,20 +1084,22 @@ Add new invoice incase promotion invoice and product - offering free items
     ${list_prs_name}    Get list product name thr API    ${list_products}
     ${text_total_invoice}    Convert from number to vnd discount text    ${invoice_value}    000000.0    ,000,000
     ${text_promo_info}    Format String    {0}: Tổng tiền hàng từ {1} và mua    ${name}    ${text_total_invoice}
-    : FOR    ${item_num}    ${item_pr}    ${item_name}    IN ZIP    ${list_nums}    ${list_products}
+    FOR    ${item_num}    ${item_pr}    ${item_name}    IN ZIP    ${list_nums}    ${list_products}
     ...    ${list_prs_name}
-    \    ${text_prs_info}    Format String    {0} {1} - {2}    ${item_num}    ${item_pr}    ${item_name}
-    \    ${text_promo_info}    Catenate    SEPARATOR=,*    ${text_promo_info}    ${text_prs_info}
+        ${text_prs_info}    Format String    {0} {1} - {2}    ${item_num}    ${item_pr}    ${item_name}
+        ${text_promo_info}    Catenate    SEPARATOR=,*    ${text_promo_info}    ${text_prs_info}
+    END
     Log    ${text_promo_info}
     ${text_promo_info}    Catenate    ${text_promo_info}    tặng
-    : FOR    ${item_num}    ${item_pr}    ${item_name}    ${item_promo_type}    IN ZIP    ${list_nums}
+    FOR    ${item_num}    ${item_pr}    ${item_name}    ${item_promo_type}    IN ZIP    ${list_nums}
     ...    ${list_products}    ${list_prs_name}    ${list_promo_type}
-    \    ${text_km_info}    Run Keyword If    '${item_promo_type}' == 'getpromo'    Format String    {0} {1} - {2}    ${item_num}
-    \    ...    ${item_pr}    ${item_name}
-    \    ...    ELSE    Log    Ignore
-    \    ${text_promo_info}    Run Keyword If    '${item_promo_type}' == 'getpromo'    Catenate    SEPARATOR=,*    ${text_promo_info}
-    \    ...    ${text_prs_info}
-    \    ...    ELSE    Set Variable    ${text_promo_info}
+        ${text_km_info}    Run Keyword If    '${item_promo_type}' == 'getpromo'    Format String    {0} {1} - {2}    ${item_num}
+        ...    ${item_pr}    ${item_name}
+        ...    ELSE    Log    Ignore
+        ${text_promo_info}    Run Keyword If    '${item_promo_type}' == 'getpromo'    Catenate    SEPARATOR=,*    ${text_promo_info}
+        ...    ${text_prs_info}
+        ...    ELSE    Set Variable    ${text_promo_info}
+    END
     ${text_promo_info}    Replace String    ${text_promo_info}    mua,    mua
     ${text_promo_info}    Evaluate    "${text_promo_info}".replace("*", " ")
     #
@@ -1058,9 +1109,10 @@ Add new invoice incase promotion invoice and product - offering free items
     ...    ${result_discount_invoice_by_vnd}    ${invoice_discount_type}    ${liststring_prs_invoice_detail}    ${result_khachcantra}    ${actual_khachtt}    ${text_promo_info}
     ...    ${promotion_sale_id}    ${promotion_id}    ${product_promo_id}    ${Uuid_code}
     Log    ${request_payload}
-    : FOR    ${time}    IN RANGE    5
-    \    ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
-    \    Exit For Loop If    '${resp.status_code}'=='200'
+    FOR    ${time}    IN RANGE    5
+        ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
+        Exit For Loop If    '${resp.status_code}'=='200'
+    END
     ${string}    Convert To String    ${resp.json()}
     ${dict}    Set Variable    ${resp.json()}
     ${invoice_code}    Get From Dictionary    ${dict}    Code
@@ -1084,28 +1136,31 @@ Add new invoice - payment surplus frm API
     ${list_jsonpath_id_sp}    ${list_jsonpath_giaban}    Get list jsonpath product frm list product    ${list_product}
     ${list_giaban}    ${list_id_sp}    Get product info frm list jsonpath product    ${get_resp_danhmuc_hh}    ${list_jsonpath_id_sp}    ${list_jsonpath_giaban}
     ${list_thanhtien_hh}    Create List
-    : FOR    ${giaban}    ${soluong}    IN ZIP    ${list_giaban}    ${list_nums}
-    \    ${result_item_thanhtien}    Multiplication and round    ${giaban}    ${soluong}
-    \    Append To List    ${list_thanhtien_hh}    ${result_item_thanhtien}
+    FOR    ${giaban}    ${soluong}    IN ZIP    ${list_giaban}    ${list_nums}
+        ${result_item_thanhtien}    Multiplication and round    ${giaban}    ${soluong}
+        Append To List    ${list_thanhtien_hh}    ${result_item_thanhtien}
+    END
     Log    ${list_thanhtien_hh}
     ${result_tongtienhang}    Sum values in list    ${list_thanhtien_hh}
     ${actual_khtt}    Set Variable If    '${input_khtt}' == 'all'    ${result_tongtienhang}    ${input_khtt}
     #post request
     ${liststring_prs_invoice_detail}    Set Variable    needdel
     Log    ${liststring_prs_invoice_detail}
-    : FOR    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}    ${item_imei}    IN ZIP    ${list_giaban}
+    FOR    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}    ${item_imei}    IN ZIP    ${list_giaban}
     ...    ${list_id_sp}    ${list_nums}    ${imei_inlist}
-    \    ${item_imei}    Convert list to string and return    ${item_imei}
-    \    ${payload_each_product}    Format string    {{"BasePrice":{0},"IsLotSerialControl":true,"IsRewardPoint":true,"Price":{0},"ProductId":{1},"Quantity":{2},"ProductCode":"SP000447","SerialNumbers":"{3}","Weight":0,"Discount":0,"DiscountRatio":0,"ProductName":"Điện thoại A","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":439203,"MasterProductId":{1},"Unit":"","Uuid":"","ProductWarranty":[]}}    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}
-    \    ...    ${item_imei}
-    \    ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
+        ${item_imei}    Convert list to string and return    ${item_imei}
+        ${payload_each_product}    Format String    {{"BasePrice":{0},"IsLotSerialControl":true,"IsRewardPoint":true,"Price":{0},"ProductId":{1},"Quantity":{2},"ProductCode":"SP000447","SerialNumbers":"{3}","Weight":0,"Discount":0,"DiscountRatio":0,"ProductName":"Điện thoại A","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":439203,"MasterProductId":{1},"Unit":"","Uuid":"","ProductWarranty":[]}}    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}
+        ...    ${item_imei}
+        ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
+    END
     ${liststring_prs_invoice_detail}    Replace String    ${liststring_prs_invoice_detail}    needdel,    ${EMPTY}    count=1
     ${request_payload}    Format String    {{"Invoice":{{"BranchId":{0},"RetailerId":{1},"UpdateInvoiceId":0,"UpdateReturnId":0,"CustomerId":{2},"SoldById":{3},"SoldBy":{{"CreatedBy":0,"CreatedDate":"2018-07-30T08:27:36.800Z","Email":"","GivenName":"anh.lv","Id":{3},"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"SaleChannelId":0,"Seller":{{"CreatedBy":0,"CreatedDate":"2018-07-30T08:27:36.800Z","Email":"","GivenName":"anh.lv","Id":{3},"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"OrderCode":"","Code":"Hóa đơn 1","InvoiceDetails":[{4}],"InvoiceOrderSurcharges":[],"InvoicePromotions":[],"Payments":[{{"Method":"Cash","MethodStr":"Tiền mặt","Amount":{5},"Id":-1}}],"PaymentSurplus":[],"Status":1,"Total":{6},"Surcharge":0,"Type":1,"Uuid":"{7}","addToAccount":"0","addToAccountSurplus":"1","addToAccountAllocation":"0","addToAccountPaymentAllocation":"1","PayingAmount":{5},"TotalBeforeDiscount":{6},"ProductDiscount":0,"DebugUuid":"","InvoiceWarranties":[],"CreatedBy":201567}}}}    ${BRANCH_ID}    ${get_id_nguoitao}    ${get_id_kh}    ${get_id_nguoiban}
     ...    ${liststring_prs_invoice_detail}    ${actual_khtt}    ${result_tongtienhang}    ${Uuid_code}
     Log    ${request_payload}
-    : FOR    ${time}    IN RANGE    5
-    \    ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
-    \    Exit For Loop If    '${resp.status_code}'=='200'
+    FOR    ${time}    IN RANGE    5
+        ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
+        Exit For Loop If    '${resp.status_code}'=='200'
+    END
     ${string}    Convert To String    ${resp.json()}
     ${dict}    Set Variable    ${resp.json()}
     ${invoice_code}    Get From Dictionary    ${dict}    Code
@@ -1128,28 +1183,31 @@ Add new invoice - payment allocation frm API
     ${list_jsonpath_id_sp}    ${list_jsonpath_giaban}    Get list jsonpath product frm list product    ${list_product}
     ${list_giaban}    ${list_id_sp}    Get product info frm list jsonpath product    ${get_resp_danhmuc_hh}    ${list_jsonpath_id_sp}    ${list_jsonpath_giaban}
     ${list_thanhtien_hh}    Create List
-    : FOR    ${giaban}    ${soluong}    IN ZIP    ${list_giaban}    ${list_nums}
-    \    ${result_item_thanhtien}    Multiplication and round    ${giaban}    ${soluong}
-    \    Append To List    ${list_thanhtien_hh}    ${result_item_thanhtien}
+    FOR    ${giaban}    ${soluong}    IN ZIP    ${list_giaban}    ${list_nums}
+        ${result_item_thanhtien}    Multiplication and round    ${giaban}    ${soluong}
+        Append To List    ${list_thanhtien_hh}    ${result_item_thanhtien}
+    END
     Log    ${list_thanhtien_hh}
     ${result_tongtienhang}    Sum values in list    ${list_thanhtien_hh}
     ${actual_khtt}    Set Variable If    '${input_khtt}' == 'all'    ${result_tongtienhang}    ${input_khtt}
     #post request
     ${liststring_prs_invoice_detail}    Set Variable    needdel
     Log    ${liststring_prs_invoice_detail}
-    : FOR    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}    ${item_imei}    IN ZIP    ${list_giaban}
+    FOR    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}    ${item_imei}    IN ZIP    ${list_giaban}
     ...    ${list_id_sp}    ${list_nums}    ${imei_inlist}
-    \    ${item_imei}    Convert list to string and return    ${item_imei}
-    \    ${payload_each_product}    Format string    {{"BasePrice":{0},"IsLotSerialControl":true,"IsRewardPoint":true,"Price":{0},"ProductId":{1},"Quantity":{2},"ProductCode":"SP000447","SerialNumbers":"{3}","Weight":0,"Discount":0,"DiscountRatio":0,"ProductName":"Điện thoại A","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":439203,"MasterProductId":{1},"Unit":"","Uuid":"","ProductWarranty":[]}}    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}
-    \    ...    ${item_imei}
-    \    ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
+        ${item_imei}    Convert list to string and return    ${item_imei}
+        ${payload_each_product}    Format String    {{"BasePrice":{0},"IsLotSerialControl":true,"IsRewardPoint":true,"Price":{0},"ProductId":{1},"Quantity":{2},"ProductCode":"SP000447","SerialNumbers":"{3}","Weight":0,"Discount":0,"DiscountRatio":0,"ProductName":"Điện thoại A","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":439203,"MasterProductId":{1},"Unit":"","Uuid":"","ProductWarranty":[]}}    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}
+        ...    ${item_imei}
+        ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
+    END
     ${liststring_prs_invoice_detail}    Replace String    ${liststring_prs_invoice_detail}    needdel,    ${EMPTY}    count=1
     ${request_payload}    Format String    {{"Invoice":{{"BranchId":{0},"RetailerId":{1},"UpdateInvoiceId":0,"UpdateReturnId":0,"CustomerId":{2},"SoldById":{3},"SoldBy":{{"CreatedBy":0,"CreatedDate":"2018-07-30T08:27:36.800Z","Email":"","GivenName":"anh.lv","Id":{3},"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"SaleChannelId":0,"SaleChannel":null,"Seller":{{"CreatedBy":0,"CreatedDate":"2018-07-30T08:27:36.800Z","Email":"","GivenName":"anh.lv","Id":{3},"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"OrderCode":"","Code":"Hóa đơn 1","InvoiceDetails":[{4}],"InvoiceOrderSurcharges":[],"InvoicePromotions":[],"Payments":[{{"Method":"Cash","MethodStr":"Tiền mặt","Amount":{5},"Id":-1}}],"PaymentsAllocations":[],"Status":1,"Total":{6},"Surcharge":0,"Type":1,"Uuid":"{7}","addToAccount":"1","addToAccountSurplus":"0","addToAccountAllocation":"1","addToAccountPaymentAllocation":"0","PayingAmount":{5},"TotalBeforeDiscount":{6},"ProductDiscount":0,"DebugUuid":"","InvoiceWarranties":[],"CreatedBy":201567}}}}    ${BRANCH_ID}    ${get_id_nguoitao}    ${get_id_kh}    ${get_id_nguoiban}
     ...    ${liststring_prs_invoice_detail}    ${actual_khtt}    ${result_tongtienhang}    ${Uuid_code}
     Log    ${request_payload}
-    : FOR    ${time}    IN RANGE    5
-    \    ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
-    \    Exit For Loop If    '${resp.status_code}'=='200'
+    FOR    ${time}    IN RANGE    5
+        ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
+        Exit For Loop If    '${resp.status_code}'=='200'
+    END
     ${string}    Convert To String    ${resp.json()}
     ${dict}    Set Variable    ${resp.json()}
     ${invoice_code}    Get From Dictionary    ${dict}    Code
@@ -1181,9 +1239,10 @@ Add new invoice with product
     ${request_payload}    Format String    {{"Invoice":{{"BranchId":{0},"RetailerId":{1},"CustomerId":{2},"SoldById":{3},"SoldBy":{{"CreatedBy":0,"CreatedDate":"2018-07-30T08:27:36.800Z","Email":"","GivenName":"anh.lv","Id":{4},"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"SaleChannelId":0,"SaleChannel":null,"Seller":{{"CreatedBy":0,"CreatedDate":"2018-07-30T08:27:36.800Z","Email":"","GivenName":"anh.lv","Id":{5},"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"OrderCode":"","Code":"Hóa đơn 1","InvoiceDetails":[{{"BasePrice":200000,"IsLotSerialControl":false,"IsRewardPoint":false,"Note":"","Price":{6},"ProductId":{7},"Quantity":{8},"ProductCode":"Combo01","ProductName":"Set nước hoa Vial 01","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":680823,"MasterProductId":15128664,"Unit":"","Uuid":"","ProductWarranty":[]}}],"InvoiceOrderSurcharges":[],"InvoicePromotions":[],"Payments":[{{"Method":"Cash","MethodStr":"Tiền mặt","Amount":{9},"Id":-1}}],"Status":1,"Total":{9},"Surcharge":0,"Type":1,"Uuid":"","addToAccount":"0","PayingAmount":0,"TotalBeforeDiscount":{9},"ProductDiscount":0,"DebugUuid":"","InvoiceWarranties":[],"CreatedBy":201567}}}}    ${BRANCH_ID}    ${get_id_nguoitao}    ${get_id_kh}    ${get_id_nguoiban}
     ...    ${get_id_nguoiban}    ${get_id_nguoiban}    ${get_gia_ban}    ${get_id_sp}    ${input_soluong}    ${resull_khtt_all}
     Log    ${request_payload}
-    : FOR    ${time}    IN RANGE    5
-    \    ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
-    \    Exit For Loop If    '${resp.status_code}'=='200'
+    FOR    ${time}    IN RANGE    5
+        ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
+        Exit For Loop If    '${resp.status_code}'=='200'
+    END
     ${string}    Convert To String    ${resp.json()}
     ${dict}    Set Variable    ${resp.json()}
     ${invoice_code}    Get From Dictionary    ${dict}    Code
@@ -1213,21 +1272,23 @@ Add new invoice incase discount - no payment and return code
     #post request
     ${liststring_prs_invoice_detail}    Set Variable    needdel
     Log    ${liststring_prs_invoice_detail}
-    : FOR    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}    ${item_imei}    ${item_result_ggsp}    ${item_ggsp}
+    FOR    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}    ${item_imei}    ${item_result_ggsp}    ${item_ggsp}
     ...    ${item_pr}    IN ZIP    ${list_giaban}    ${list_id_sp}    ${list_nums_bf}    ${list_imei_all}
     ...    ${list_result_ggsp}    ${list_ggsp}    ${list_product_bf}
-    \    ${item_imei}    Convert list to string and return    ${item_imei}
-    \    ${item_ggsp}    Set Variable If    0 < ${item_ggsp} < 100    ${item_ggsp}    0
-    \    ${payload_each_product}    Format string    {{"BasePrice":{0},"IsLotSerialControl":true,"IsRewardPoint":true,"Price":{0},"ProductId":{1},"Quantity":{2},"ProductCode":"{6}","SerialNumbers":"{3}","Weight":0,"Discount":{4},"DiscountRatio":{5},"ProductName":"Điện thoại A","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":439203,"MasterProductId":{1},"Unit":"","Uuid":"","ProductWarranty":[]}}    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}
-    \    ...    ${item_imei}    ${item_result_ggsp}    ${item_ggsp}    ${item_pr}
-    \    ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
+        ${item_imei}    Convert list to string and return    ${item_imei}
+        ${item_ggsp}    Set Variable If    0 < ${item_ggsp} < 100    ${item_ggsp}    0
+        ${payload_each_product}    Format String    {{"BasePrice":{0},"IsLotSerialControl":true,"IsRewardPoint":true,"Price":{0},"ProductId":{1},"Quantity":{2},"ProductCode":"{6}","SerialNumbers":"{3}","Weight":0,"Discount":{4},"DiscountRatio":{5},"ProductName":"Điện thoại A","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":439203,"MasterProductId":{1},"Unit":"","Uuid":"","ProductWarranty":[]}}    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}
+        ...    ${item_imei}    ${item_result_ggsp}    ${item_ggsp}    ${item_pr}
+        ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
+    END
     ${liststring_prs_invoice_detail}    Replace String    ${liststring_prs_invoice_detail}    needdel,    ${EMPTY}    count=1
     ${request_payload}    Format String    {{"Invoice":{{"BranchId":{0},"RetailerId":{1},"CustomerId":{2},"SoldById":{3},"SoldBy":{{"CreatedBy":0,"CreatedDate":"2017-04-24T11:33:52.877Z","Email":"ngokanh610@gmail.com","GivenName":"TestShard53","Id":{3},"IsActive":true,"IsAdmin":true,"Type":0,"UserName":"admin"}},"SaleChannelId":0,"Seller":{{"CreatedBy":0,"CreatedDate":"2017-04-24T11:33:52.877Z","Email":"ngokanh610@gmail.com","GivenName":"TestShard53","Id":{3},"IsActive":true,"IsAdmin":true,"Type":0,"UserName":"admin"}},"OrderCode":"","Code":"Hóa đơn 1","Discount":{4},"DiscountRatio":{5},"InvoiceDetails":[{6}],"InvoiceOrderSurcharges":[],"InvoicePromotions":[],"Payments":[],"Status":1,"Total":2129584,"Surcharge":0,"Type":1,"Uuid":"{7}","addToAccount":"0","PayingAmount":2129584,"TotalBeforeDiscount":3513115,"ProductDiscount":747422,"DebugUuid":"","InvoiceWarranties":[],"CreatedBy":2}}}}    ${BRANCH_ID}    ${get_id_nguoitao}    ${get_id_kh}    ${get_id_nguoiban}
     ...    ${result_gghd}    ${giamgia_hd}    ${liststring_prs_invoice_detail}    ${Uuid_code}
     Log    ${request_payload}
-    : FOR    ${time}    IN RANGE    5
-    \    ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
-    \    Exit For Loop If    '${resp.status_code}'=='200'
+    FOR    ${time}    IN RANGE    5
+        ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
+        Exit For Loop If    '${resp.status_code}'=='200'
+    END
     ${string}    Convert To String    ${resp.json()}
     ${dict}    Set Variable    ${resp.json()}
     ${invoice_code}    Get From Dictionary    ${dict}    Code
@@ -1260,19 +1321,21 @@ Add new invoice incase discount - return code
     #post request
     ${liststring_prs_invoice_detail}    Set Variable    needdel
     Log    ${liststring_prs_invoice_detail}
-    : FOR    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}    ${item_imei}    ${item_result_ggsp}    ${item_ggsp}    IN ZIP    ${list_giaban}
+    FOR    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}    ${item_imei}    ${item_result_ggsp}    ${item_ggsp}    IN ZIP    ${list_giaban}
     ...    ${list_id_sp}    ${list_nums}    ${imei_inlist}    ${list_result_ggsp}    ${list_ggsp}
-    \    ${item_imei}    Convert list to string and return    ${item_imei}
-    \    ${item_ggsp}    Set Variable If    0 < ${item_ggsp} < 100    ${item_ggsp}    0
-    \    ${payload_each_product}    Format string    {{"BasePrice":{0},"IsLotSerialControl":true,"IsRewardPoint":true,"Price":{0},"ProductId":{1},"Quantity":{2},"ProductCode":"Combo66","SerialNumbers":"{3}","Weight":0,"Discount":{4},"DiscountRatio":{5},"ProductName":"Điện thoại A","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":439203,"MasterProductId":{1},"Unit":"","Uuid":"","ProductWarranty":[]}}    ${item_gia_ban}        ${item_id_sp}    ${item_soluong}    ${item_imei}    ${item_result_ggsp}    ${item_ggsp}
-    \    ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
+        ${item_imei}    Convert list to string and return    ${item_imei}
+        ${item_ggsp}    Set Variable If    0 < ${item_ggsp} < 100    ${item_ggsp}    0
+        ${payload_each_product}    Format String    {{"BasePrice":{0},"IsLotSerialControl":true,"IsRewardPoint":true,"Price":{0},"ProductId":{1},"Quantity":{2},"ProductCode":"Combo66","SerialNumbers":"{3}","Weight":0,"Discount":{4},"DiscountRatio":{5},"ProductName":"Điện thoại A","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":439203,"MasterProductId":{1},"Unit":"","Uuid":"","ProductWarranty":[]}}    ${item_gia_ban}        ${item_id_sp}    ${item_soluong}    ${item_imei}    ${item_result_ggsp}    ${item_ggsp}
+        ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
+    END
     ${liststring_prs_invoice_detail}    Replace String    ${liststring_prs_invoice_detail}    needdel,    ${EMPTY}    count=1
     ${request_payload}    Format String    {{"Invoice":{{"BranchId":{0},"RetailerId":{1},"CustomerId":{2},"SoldById":{3},"SoldBy":{{"CreatedBy":0,"CreatedDate":"2017-04-24T11:33:52.877Z","Email":"ngokanh610@gmail.com","GivenName":"TestShard53","Id":{3},"IsActive":true,"IsAdmin":true,"Type":0,"UserName":"admin"}},"SaleChannelId":0,"Seller":{{"CreatedBy":0,"CreatedDate":"2017-04-24T11:33:52.877Z","Email":"ngokanh610@gmail.com","GivenName":"TestShard53","Id":{3},"IsActive":true,"IsAdmin":true,"Type":0,"UserName":"admin"}},"OrderCode":"","Code":"Hóa đơn 1","Discount":{4},"DiscountRatio":{5},"InvoiceDetails":[{6}],"InvoiceOrderSurcharges":[],"InvoicePromotions":[],"Payments":[{{"Method":"Cash","MethodStr":"Tiền mặt","Amount":{7},"Id":-1}}],"Status":1,"Total":2129584,"Surcharge":0,"Type":1,"Uuid":"{8}","addToAccount":"0","PayingAmount":2129584,"TotalBeforeDiscount":3513115,"ProductDiscount":747422,"DebugUuid":"","InvoiceWarranties":[],"CreatedBy":2}}}}    ${BRANCH_ID}    ${get_id_nguoitao}    ${get_id_kh}    ${get_id_nguoiban}
     ...    ${result_gghd}    ${giamgia_hd}    ${liststring_prs_invoice_detail}    ${actual_khtt}    ${Uuid_code}
     Log    ${request_payload}
-    : FOR    ${time}    IN RANGE    5
-    \    ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
-    \    Exit For Loop If    '${resp.status_code}'=='200'
+    FOR    ${time}    IN RANGE    5
+        ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
+        Exit For Loop If    '${resp.status_code}'=='200'
+    END
     ${string}    Convert To String    ${resp.json()}
     ${dict}    Set Variable    ${resp.json()}
     ${invoice_code}    Get From Dictionary    ${dict}    Code
@@ -1296,9 +1359,10 @@ Add new invoice with multi product
     ${list_jsonpath_id_sp}    ${list_jsonpath_giaban}    Get list jsonpath product frm list product    ${list_product}
     ${list_giaban}    ${list_id_sp}    Get product info frm list jsonpath product    ${get_resp_danhmuc_hh}    ${list_jsonpath_id_sp}    ${list_jsonpath_giaban}
     ${list_result_thanhtien}    Create List
-    : FOR    ${item_giaban}    ${item_nums}    IN ZIP    ${list_giaban}    ${list_nums}
-    \    ${result_thanhtien}    Multiplication with price round 2    ${item_giaban}    ${item_nums}
-    \    Append To List    ${list_result_thanhtien}    ${result_thanhtien}
+    FOR    ${item_giaban}    ${item_nums}    IN ZIP    ${list_giaban}    ${list_nums}
+        ${result_thanhtien}    Multiplication with price round 2    ${item_giaban}    ${item_nums}
+        Append To List    ${list_result_thanhtien}    ${result_thanhtien}
+    END
     ${result_tongtienhang}    Sum values in list    ${list_result_thanhtien}
     ${giamgia_hd}    Set Variable If    0 < ${input_gghd} < 100    ${input_gghd}    null
     ${result_gghd}    Run Keyword If    0 < ${input_gghd} < 100    Convert % discount to VND    ${result_tongtienhang}    ${input_gghd}    ELSE    Set Variable    ${input_gghd}
@@ -1307,17 +1371,19 @@ Add new invoice with multi product
     #post request
     ${liststring_prs_invoice_detail}    Set Variable    needdel
     Log    ${liststring_prs_invoice_detail}
-    : FOR    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}    ${item_imei}    IN ZIP    ${list_giaban}    ${list_id_sp}    ${list_nums}    ${imei_inlist}
-    \    ${item_imei}    Convert list to string and return    ${item_imei}
-    \    ${payload_each_product}    Format string    {{"BasePrice":{0},"IsLotSerialControl":true,"IsRewardPoint":true,"Price":{0},"ProductId":{1},"Quantity":{2},"ProductCode":"Combo66","SerialNumbers":"{3}","Weight":0,"Discount":0,"DiscountRatio":0,"ProductName":"Điện thoại A","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":439203,"MasterProductId":{1},"Unit":"","Uuid":"","ProductWarranty":[]}}    ${item_gia_ban}        ${item_id_sp}    ${item_soluong}    ${item_imei}
-    \    ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
+    FOR    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}    ${item_imei}    IN ZIP    ${list_giaban}    ${list_id_sp}    ${list_nums}    ${imei_inlist}
+        ${item_imei}    Convert list to string and return    ${item_imei}
+        ${payload_each_product}    Format String    {{"BasePrice":{0},"IsLotSerialControl":true,"IsRewardPoint":true,"Price":{0},"ProductId":{1},"Quantity":{2},"ProductCode":"Combo66","SerialNumbers":"{3}","Weight":0,"Discount":0,"DiscountRatio":0,"ProductName":"Điện thoại A","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":439203,"MasterProductId":{1},"Unit":"","Uuid":"","ProductWarranty":[]}}    ${item_gia_ban}        ${item_id_sp}    ${item_soluong}    ${item_imei}
+        ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
+    END
     ${liststring_prs_invoice_detail}    Replace String    ${liststring_prs_invoice_detail}    needdel,    ${EMPTY}    count=1
     ${request_payload}    Format String    {{"Invoice":{{"BranchId":{0},"RetailerId":{1},"CustomerId":{2},"SoldById":{3},"SoldBy":{{"CreatedBy":0,"CreatedDate":"2017-04-24T11:33:52.877Z","Email":"ngokanh610@gmail.com","GivenName":"TestShard53","Id":{3},"IsActive":true,"IsAdmin":true,"Type":0,"UserName":"admin"}},"SaleChannelId":0,"Seller":{{"CreatedBy":0,"CreatedDate":"2017-04-24T11:33:52.877Z","Email":"ngokanh610@gmail.com","GivenName":"TestShard53","Id":{3},"IsActive":true,"IsAdmin":true,"Type":0,"UserName":"admin"}},"OrderCode":"","Code":"Hóa đơn 1","Discount":{4},"DiscountRatio":{5},"InvoiceDetails":[{6}],"InvoiceOrderSurcharges":[],"InvoicePromotions":[],"Payments":[{{"Method":"Cash","MethodStr":"Tiền mặt","Amount":{7},"Id":-1}}],"Status":1,"Total":2129584,"Surcharge":0,"Type":1,"Uuid":"{8}","addToAccount":"0","PayingAmount":2129584,"TotalBeforeDiscount":3513115,"ProductDiscount":747422,"DebugUuid":"","InvoiceWarranties":[],"CreatedBy":2}}}}    ${BRANCH_ID}    ${get_id_nguoitao}    ${get_id_kh}    ${get_id_nguoiban}
     ...    ${result_gghd}    ${giamgia_hd}    ${liststring_prs_invoice_detail}    ${actual_khtt}    ${Uuid_code}
     Log    ${request_payload}
-    : FOR    ${time}    IN RANGE    5
-    \    ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
-    \    Exit For Loop If    '${resp.status_code}'=='200'
+    FOR    ${time}    IN RANGE    5
+        ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
+        Exit For Loop If    '${resp.status_code}'=='200'
+    END
     ${string}    Convert To String    ${resp.json()}
     ${dict}    Set Variable    ${resp.json()}
     ${invoice_code}    Get From Dictionary    ${dict}    Code
@@ -1341,9 +1407,10 @@ Add new invoice with price book frm API
     ${resull_khtt_all}    Set Variable If    '${input_khtt}' == 'all'    ${result_thanhtien}    ${input_khtt}
     ${request_payload}    Format String    {{"Invoice":{{"BranchId":{0},"RetailerId":{1},"UpdateInvoiceId":0,"UpdateReturnId":0,"CustomerId":{2},"SoldById":{3},"SoldBy":{{"CreatedBy":0,"CreatedDate":"2019-04-23T10:22:08.910Z","Email":"","GivenName":"admin","Id":{3},"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"SaleChannelId":0,"SaleChannel":null,"Seller":{{"CreatedBy":0,"CreatedDate":"2019-04-23T10:22:08.910Z","Email":"","GivenName":"admin","Id":{3},"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"PriceBookId":{4},"OrderCode":"","Code":"Hóa đơn 1","InvoiceDetails":[{{"BasePrice":{5},"IsLotSerialControl":false,"IsRewardPoint":false,"Note":"","Price":{5},"ProductId":{6},"Quantity":{7},"ProductCode":"HH0040","ProductName":"Kẹo Mút Chupa Chups Hương Trái Cây","OriginPrice":{5},"ProductBatchExpireId":null,"CategoryId":173809,"MasterProductId":{6},"Unit":"","Uuid":"{8}","ProductWarranty":[]}}],"InvoiceOrderSurcharges":[],"InvoicePromotions":[],"Payments":[{{"Method":"Cash","MethodStr":"Tiền mặt","Amount":10000,"Id":-1}}],"Status":1,"Total":39900,"Surcharge":0,"Type":1,"Uuid":"{8}","addToAccount":"0","addToAccountSurplus":"0","addToAccountAllocation":"0","addToAccountPaymentAllocation":"0","PayingAmount":{9},"TotalBeforeDiscount":39900,"ProductDiscount":0,"DebugUuid":"158348468640430","InvoiceWarranties":[],"CreatedBy":{3}}}}}      ${BRANCH_ID}    ${get_id_nguoitao}      ${get_id_kh}       ${get_id_nguoiban}   ${get_pb_id}   ${get_gia_ban}    ${get_id_sp}    ${input_soluong}    ${Uuid_code}    ${resull_khtt_all}
     Log    ${request_payload}
-    : FOR    ${time}    IN RANGE    5
-    \    ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
-    \    Exit For Loop If    '${resp.status_code}'=='200'
+    FOR    ${time}    IN RANGE    5
+        ${resp.status_code}    ${resp.json()}    Post request to create invoice and get resp    ${request_payload}
+        Exit For Loop If    '${resp.status_code}'=='200'
+    END
     ${string}    Convert To String    ${resp.json()}
     ${dict}    Set Variable    ${resp.json()}
     ${invoice_code}    Get From Dictionary    ${dict}    Code
@@ -1367,9 +1434,10 @@ Add new exchange with price book
     ${get_list_pr_dth_id}    Get list product id thr API    ${list_product_dth}
     ${get_list_baseprice_dth}    Get list of Baseprice by Product Code    ${list_product_dth}
     ${list_result_ggsp}    Create List
-    : FOR    ${item_baseprice}    ${item_newprice}    IN ZIP    ${get_list_baseprice_dth}    ${list_newprice}
-    \    ${item_ggsp}    Minus and round 2    ${item_baseprice}    ${item_newprice}
-    \    Append To List    ${list_result_ggsp}    ${item_ggsp}
+    FOR    ${item_baseprice}    ${item_newprice}    IN ZIP    ${get_list_baseprice_dth}    ${list_newprice}
+        ${item_ggsp}    Minus and round 2    ${item_baseprice}    ${item_newprice}
+        Append To List    ${list_result_ggsp}    ${item_ggsp}
+    END
     Log    ${list_result_ggsp}
     #compute trả hàng
     ${result_tongtientra}    Sum values in list    ${list_result_thanhtien_th}
@@ -1394,24 +1462,26 @@ Add new exchange with price book
     ${get_id_kh}    Get customer id thr API    ${input_ma_kh}
     ${get_pb_id}      Get price book id       ${input_banggia}
     ${liststring_prs_return_detail}    Set Variable    needdel
-    : FOR    ${item_product_id}    ${item_price}    ${item_num}    IN ZIP    ${get_list_pr_th_id}    ${get_list_baseprice_th}
+    FOR    ${item_product_id}    ${item_price}    ${item_num}    IN ZIP    ${get_list_pr_th_id}    ${get_list_baseprice_th}
     ...    ${list_nums_th}
-    \    ${payload_each_product}    Format string    {{"BasePrice":{0},"IsLotSerialControl":false,"Note":"","Price":{0},"ProductId":{1},"Quantity":{2},"SellPrice":{0},"ProductName":"Son Lì Maybelline Intimatte Nude (3.9g)","CopiedPrice":{0},"ProductBatchExpireId":null}}    ${item_price}    ${item_product_id}    ${item_num}
-    \    ${liststring_prs_return_detail}    Catenate    SEPARATOR=,    ${liststring_prs_return_detail}    ${payload_each_product}
+        ${payload_each_product}    Format String    {{"BasePrice":{0},"IsLotSerialControl":false,"Note":"","Price":{0},"ProductId":{1},"Quantity":{2},"SellPrice":{0},"ProductName":"Son Lì Maybelline Intimatte Nude (3.9g)","CopiedPrice":{0},"ProductBatchExpireId":null}}    ${item_price}    ${item_product_id}    ${item_num}
+        ${liststring_prs_return_detail}    Catenate    SEPARATOR=,    ${liststring_prs_return_detail}    ${payload_each_product}
+    END
     Log    ${liststring_prs_return_detail}
     ${liststring_prs_return_detail}    Replace String    ${liststring_prs_return_detail}    needdel,    ${EMPTY}    count=1
     #invoice
     ${liststring_prs_invoice_detail}    Set Variable    needdel
     ${liststring_prs_invoice_detail1}    Set Variable    needdel
-    : FOR    ${item_product_id}    ${item_price}    ${item_num}    ${item_result_discountproduct}    ${item_newprice}
+    FOR    ${item_product_id}    ${item_price}    ${item_num}    ${item_result_discountproduct}    ${item_newprice}
     ...    ${item_pr}    IN ZIP    ${get_list_pr_dth_id}    ${get_list_baseprice_dth}    ${list_nums_dth}    ${list_result_ggsp}
     ...    ${list_newprice}      ${list_product_dth}
-    \    ${payload_each_product}    Format string    {{"ProductId":{0},"ProductName":"chuột quang hồng","ProductFullName":"chuột quang hồng","ProductNameNoUnit":"chuột quang hồng","ProductAttributeLabel":"","ProductSName":"chuột quang hồng","ProductCode":"{1}","ProductType":2,"ProductCategoryId":1147670,"MasterProductId":22601297,"OnHand":84,"OnOrder":0,"Reserved":0,"Price":{2},"Unit":"","Note":"","PromotionReceiverQty":1,"Quantity":{3},"ProductSerials":[],"Serials":[],"IsLotSerialControl":true,"IsRewardPoint":false,"CurrentQuery":"sim","CategoryId":1147670,"Promotions":[],"Discount":{4},"DiscountRatio":null,"BasePrice":{3},"DuplicationCartItems":[],"isDeleted":false,"ProductShelves":[],"AllowSale":true,"ProductWarranty":[],"Formulas":null,"Uuid":"W156698364593830","CartType":3,"Units":[],"MaxQuantity":null,"SerialNumbers":"{5}","discountPriceWoRound":{6},"discountRatioPriceWoRound":null}}    ${item_product_id}    ${item_pr}    ${item_price}
-    \    ...    ${item_num}    ${item_result_discountproduct}    ${EMPTY}    ${item_newprice}
-    \    ${payload_each_product_1}    Format string    {{"BasePrice":{0},"IsLotSerialControl":true,"IsRewardPoint":false,"Note":"","Price":{0},"ProductId":{1},"Quantity":{2},"SerialNumbers":"{3}","Discount":{4},"DiscountRatio":null,"ProductName":"chuột quang hồng","ProductCode":"{5}","ProductBatchExpireId":null,"Uuid":"W156698364593830"}}    ${item_price}    ${item_product_id}    ${item_num}
-    \    ...    ${EMPTY}    ${item_result_discountproduct}    ${item_pr}
-    \    ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
-    \    ${liststring_prs_invoice_detail1}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail1}    ${payload_each_product_1}
+        ${payload_each_product}    Format String    {{"ProductId":{0},"ProductName":"chuột quang hồng","ProductFullName":"chuột quang hồng","ProductNameNoUnit":"chuột quang hồng","ProductAttributeLabel":"","ProductSName":"chuột quang hồng","ProductCode":"{1}","ProductType":2,"ProductCategoryId":1147670,"MasterProductId":22601297,"OnHand":84,"OnOrder":0,"Reserved":0,"Price":{2},"Unit":"","Note":"","PromotionReceiverQty":1,"Quantity":{3},"ProductSerials":[],"Serials":[],"IsLotSerialControl":true,"IsRewardPoint":false,"CurrentQuery":"sim","CategoryId":1147670,"Promotions":[],"Discount":{4},"DiscountRatio":null,"BasePrice":{3},"DuplicationCartItems":[],"isDeleted":false,"ProductShelves":[],"AllowSale":true,"ProductWarranty":[],"Formulas":null,"Uuid":"W156698364593830","CartType":3,"Units":[],"MaxQuantity":null,"SerialNumbers":"{5}","discountPriceWoRound":{6},"discountRatioPriceWoRound":null}}    ${item_product_id}    ${item_pr}    ${item_price}
+        ...    ${item_num}    ${item_result_discountproduct}    ${EMPTY}    ${item_newprice}
+        ${payload_each_product_1}    Format String    {{"BasePrice":{0},"IsLotSerialControl":true,"IsRewardPoint":false,"Note":"","Price":{0},"ProductId":{1},"Quantity":{2},"SerialNumbers":"{3}","Discount":{4},"DiscountRatio":null,"ProductName":"chuột quang hồng","ProductCode":"{5}","ProductBatchExpireId":null,"Uuid":"W156698364593830"}}    ${item_price}    ${item_product_id}    ${item_num}
+        ...    ${EMPTY}    ${item_result_discountproduct}    ${item_pr}
+        ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
+        ${liststring_prs_invoice_detail1}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail1}    ${payload_each_product_1}
+    END
     Log    ${liststring_prs_invoice_detail}
     Log    ${liststring_prs_invoice_detail1}
     ${liststring_prs_invoice_detail}    Replace String    ${liststring_prs_invoice_detail}    needdel,    ${EMPTY}    count=1
@@ -1420,9 +1490,10 @@ Add new exchange with price book
     ...    ${result_phi_th}    ${input_phi_th}    ${liststring_prs_return_detail}    ${liststring_prs_invoice_detail}    ${actual_khtt}    ${result_kh_canthanhtoan}
     ...    ${result_tongtienmua_tru_gg}    ${result_ggdth}    ${input_ggdth}    ${liststring_prs_invoice_detail1}     ${get_pb_id}    ${Uuid_code}
     Log    ${request_payload}
-    : FOR    ${time}    IN RANGE    5
-    \    ${resp.status_code}    ${resp.json()}    Post request to create exchange and get resp    ${request_payload}
-    \    Exit For Loop If    '${resp.status_code}'=='200'
+    FOR    ${time}    IN RANGE    5
+        ${resp.status_code}    ${resp.json()}    Post request to create exchange and get resp    ${request_payload}
+        Exit For Loop If    '${resp.status_code}'=='200'
+    END
     ${dict}    Set Variable    ${resp.json()}
     Log    ${dict}
     ${return_code}    Get data from response json    ${dict}    $.Refund.Code
@@ -1444,17 +1515,19 @@ Add new return without customer and imei frm API
     # Post request BH
     ${liststring_prs_invoice_detail}    Set Variable    needdel
     Log    ${liststring_prs_invoice_detail}
-    : FOR    ${item_product_id}    ${item_price}    ${item_num}    IN ZIP    ${list_productid}    ${list_giaban}    ${list_nums}
-    \    ${payload_each_product}    Format string    {{"BasePrice":{0},"IsLotSerialControl":false,"Note":"","Price":{0},"ProductId":{1},"Quantity":{2},"SellPrice":{0},"ProductName":"Nước Hoa Jo Malone Sakura Cherry Blossom Limited Edition Cologne vial","CopiedPrice":{0},"ProductBatchExpireId":null}}    ${item_price}    ${item_product_id}
-    \    ...    ${item_num}
-    \    ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
+    FOR    ${item_product_id}    ${item_price}    ${item_num}    IN ZIP    ${list_productid}    ${list_giaban}    ${list_nums}
+        ${payload_each_product}    Format String    {{"BasePrice":{0},"IsLotSerialControl":false,"Note":"","Price":{0},"ProductId":{1},"Quantity":{2},"SellPrice":{0},"ProductName":"Nước Hoa Jo Malone Sakura Cherry Blossom Limited Edition Cologne vial","CopiedPrice":{0},"ProductBatchExpireId":null}}    ${item_price}    ${item_product_id}
+        ...    ${item_num}
+        ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
+    END
     Log    ${liststring_prs_invoice_detail}
     ${liststring_prs_invoice_detail}    Replace String    ${liststring_prs_invoice_detail}    needdel,    ${EMPTY}    count=1
     ${request_payload}    Format String    {{"Return":{{"BranchId":{0},"RetailerId":{1},"ReceivedById":{2},"ReceivedBy":{{"CreatedBy":0,"CreatedDate":"2018-12-10T08:33:32.447Z","Email":"","GivenName":"anh.lv","Id":{2},"IsActive":true,"IsAdmin":true,"Language":"vi-VN","MobilePhone":"","Type":0,"UserName":"admin","isDeleted":false}},"SaleChannelId":0,"SaleChannel":null,"Code":"Trả hàng 1","ReturnDiscount":0,"ReturnFee":0,"ReturnDetails":[{3}],"InvoiceDetails":[],"InvoiceOrderSurcharges":[],"Payments":[{{"Method":"Cash","MethodStr":"Tiền mặt","Amount":{4},"Id":-1}}],"Status":1,"Surcharge":0,"Type":3,"Uuid":"{5}","PayingAmount":{4},"TotalBeforeDiscount":0,"ProductDiscount":0,"TotalReturn":150000,"txtPay":"Tiền trả khách","addToAccount":"0","ReturnSurcharges":[],"CreatedBy":441968}}}}    ${BRANCH_ID}    ${get_id_nguoitao}    ${get_id_nguoiban}    ${liststring_prs_invoice_detail}    ${input_khtt}    ${Uuid_code}
     Log    ${request_payload}
-    : FOR    ${time}    IN RANGE    5
-    \    ${resp.status_code}    ${resp.json()}    Post request to create return and get resp    ${request_payload}
-    \    Exit For Loop If    '${resp.status_code}'=='200'
+    FOR    ${time}    IN RANGE    5
+        ${resp.status_code}    ${resp.json()}    Post request to create return and get resp    ${request_payload}
+        Exit For Loop If    '${resp.status_code}'=='200'
+    END
     ${string}    Convert To String    ${resp.json()}
     ${dict}    Set Variable    ${resp.json()}
     ${return_code}    Get From Dictionary    ${dict}    Code
@@ -1506,9 +1579,10 @@ Add new delivery invoice - no payment
     ${list_id_sp}    Get list product id thr API    ${list_product}
     ${list_giaban}    ${list_result_ggsp}    Computation list price and result discount incase changing price by product code    ${list_product}    ${list_change}    ${list_change_type}
     ${list_thanhtien_hh}    Create List
-    : FOR    ${giaban}    ${soluong}    IN ZIP    ${list_giaban}    ${list_nums}
-    \    ${result_item_thanhtien}    Multiplication and round    ${giaban}    ${soluong}
-    \    Append To List    ${list_thanhtien_hh}    ${result_item_thanhtien}
+    FOR    ${giaban}    ${soluong}    IN ZIP    ${list_giaban}    ${list_nums}
+        ${result_item_thanhtien}    Multiplication and round    ${giaban}    ${soluong}
+        Append To List    ${list_thanhtien_hh}    ${result_item_thanhtien}
+    END
     Log    ${list_thanhtien_hh}
     ${result_tongtienhang}    Sum values in list    ${list_thanhtien_hh}
     ${giamgia_hd}    Set Variable If    0 < ${input_gghd} < 100    ${input_gghd}    null
@@ -1521,14 +1595,15 @@ Add new delivery invoice - no payment
     #post request
     ${liststring_prs_invoice_detail}    Set Variable    needdel
     Log    ${liststring_prs_invoice_detail}
-    : FOR    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}    ${item_imei}    ${item_result_ggsp}    ${item_change}
+    FOR    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}    ${item_imei}    ${item_result_ggsp}    ${item_change}
     ...    ${item_change_type}    ${item_pr}    IN ZIP    ${get_list_baseprice}    ${list_id_sp}    ${list_nums}
     ...    ${imei_inlist}    ${list_result_ggsp}    ${list_change}    ${list_change_type}    ${list_product}
-    \    ${item_imei}    Convert list to string and return    ${item_imei}
-    \    ${item_ggsp}    Set Variable If    0 < ${item_change} < 100 and '${item_change_type}'=='dis'    ${item_change}    null
-    \    ${payload_each_product}    Format string    {{"BasePrice":{0},"IsLotSerialControl":true,"IsRewardPoint":true,"Price":{0},"ProductId":{1},"Quantity":{2},"ProductCode":"{6}","SerialNumbers":"{3}","Weight":0,"Discount":{4},"DiscountRatio":{5},"ProductName":"Điện thoại A","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":439203,"MasterProductId":{1},"Unit":"","Uuid":"","ProductWarranty":[]}}    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}
-    \    ...    ${item_imei}    ${item_result_ggsp}    ${item_ggsp}    ${item_pr}
-    \    ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
+        ${item_imei}    Convert list to string and return    ${item_imei}
+        ${item_ggsp}    Set Variable If    0 < ${item_change} < 100 and '${item_change_type}'=='dis'    ${item_change}    null
+        ${payload_each_product}    Format String    {{"BasePrice":{0},"IsLotSerialControl":true,"IsRewardPoint":true,"Price":{0},"ProductId":{1},"Quantity":{2},"ProductCode":"{6}","SerialNumbers":"{3}","Weight":0,"Discount":{4},"DiscountRatio":{5},"ProductName":"Điện thoại A","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":439203,"MasterProductId":{1},"Unit":"","Uuid":"","ProductWarranty":[]}}    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}
+        ...    ${item_imei}    ${item_result_ggsp}    ${item_ggsp}    ${item_pr}
+        ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
+    END
     ${liststring_prs_invoice_detail}    Replace String    ${liststring_prs_invoice_detail}    needdel,    ${EMPTY}    count=1
     ${request_payload}    Format String    {{"Invoice":{{"BranchId":{0},"RetailerId":{1},"UpdateInvoiceId":0,"UpdateReturnId":0,"IsChangeNormalToShippingDelivery":false,"CustomerId":{2},"SoldById":{3},"SoldBy":{{"CreatedBy":0,"CreatedDate":"","Email":"","GivenName":"admin","Id":{3},"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"SaleChannelId":0,"Seller":{{"CreatedBy":0,"CreatedDate":"","Email":"","GivenName":"admin","Id":{3},"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"OrderCode":"","Code":"Hóa đơn 1","Discount":{4},"DiscountRatio":{5},"InvoiceDetails":[{10}],"InvoiceOrderSurcharges":[],"InvoicePromotions":[],"DeliveryDetail":{{"Type":0,"TypeName":"","Status":1,"Receiver":"abc","DeliveryBy":{6},"LocationName":"","WardName":"","CustomerId":{2},"CustomerCode":"CTKH082","BranchTakingAddressId":null,"BranchTakingAddressStr":"Hà Nội, Phường Điện Biên, Quận Ba Đình, Hà Nội - 0987545635","UsingPriceCod":1,"LastLocation":"","LastWard":"","Width":1,"Height":1,"Length":1,"Weight":500,"UsingOfBilling":false,"Paymenter":0,"PackageType":0,"UseDefaultPartner":false,"ServiceCode":"0","TotalProductPrice":{7},"ServiceAdd":null,"Price":null,"DeliveryCode":null,"DeliveryStatus":null,"ExpectedDelivery":null,"PartnerCode":"DT00008","PartnerDelivery":{{"Type":0,"Code":"DT00008","ContactNumber":"01689346789","CreatedDate":"","Id":{6},"LocationName":"","Name":"Bùi Thị Hồng","PartnerDeliveryGroupDetails":[],"RetailerId":{1},"SearchNumber":"01689346789","WardName":"","isActive":true,"isDeleted":false}},"WeightEdited":true,"PartnerName":"","ExpectedDeliveryText":""}},"UsingCod":1,"Payments":[],"Status":3,"Total":{8},"Surcharge":0,"Type":1,"Uuid":"{9}","addToAccount":"0","addToAccountSurplus":"0","addToAccountAllocation":"0","addToAccountPaymentAllocation":"0","PayingAmount":0,"TotalBeforeDiscount":{7},"ProductDiscount":0,"DebugUuid":"","InvoiceWarranties":[],"CreatedBy":{3}}}}}    ${BRANCH_ID}    ${get_id_nguoitao}     ${get_id_kh}    ${get_id_nguoiban}    ${result_gghd}
     ...    ${giamgia_hd}    ${get_id_dtgh}    ${result_tongtienhang}     ${result_khachcantra}     ${Uuid_code}     ${liststring_prs_invoice_detail}
@@ -1554,9 +1629,10 @@ Add new delivery invoice - payment
     ${list_id_sp}    Get list product id thr API    ${list_product}
     ${list_giaban}    ${list_result_ggsp}    Computation list price and result discount incase changing price by product code    ${list_product}    ${list_change}    ${list_change_type}
     ${list_thanhtien_hh}    Create List
-    : FOR    ${giaban}    ${soluong}    IN ZIP    ${list_giaban}    ${list_nums}
-    \    ${result_item_thanhtien}    Multiplication and round    ${giaban}    ${soluong}
-    \    Append To List    ${list_thanhtien_hh}    ${result_item_thanhtien}
+    FOR    ${giaban}    ${soluong}    IN ZIP    ${list_giaban}    ${list_nums}
+        ${result_item_thanhtien}    Multiplication and round    ${giaban}    ${soluong}
+        Append To List    ${list_thanhtien_hh}    ${result_item_thanhtien}
+    END
     Log    ${list_thanhtien_hh}
     ${result_tongtienhang}    Sum values in list    ${list_thanhtien_hh}
     ${giamgia_hd}    Set Variable If    0 < ${input_gghd} < 100    ${input_gghd}    null
@@ -1570,14 +1646,15 @@ Add new delivery invoice - payment
     #post request
     ${liststring_prs_invoice_detail}    Set Variable    needdel
     Log    ${liststring_prs_invoice_detail}
-    : FOR    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}    ${item_imei}    ${item_result_ggsp}    ${item_change}
+    FOR    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}    ${item_imei}    ${item_result_ggsp}    ${item_change}
     ...    ${item_change_type}    ${item_pr}    IN ZIP    ${get_list_baseprice}    ${list_id_sp}    ${list_nums}
     ...    ${imei_inlist}    ${list_result_ggsp}    ${list_change}    ${list_change_type}    ${list_product}
-    \    ${item_imei}    Convert list to string and return    ${item_imei}
-    \    ${item_ggsp}    Set Variable If    0 < ${item_change} < 100 and '${item_change_type}'=='dis'    ${item_change}    null
-    \    ${payload_each_product}    Format string    {{"BasePrice":{0},"IsLotSerialControl":true,"IsRewardPoint":true,"Price":{0},"ProductId":{1},"Quantity":{2},"ProductCode":"{6}","SerialNumbers":"{3}","Weight":0,"Discount":{4},"DiscountRatio":{5},"ProductName":"Điện thoại A","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":439203,"MasterProductId":{1},"Unit":"","Uuid":"","ProductWarranty":[]}}    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}
-    \    ...    ${item_imei}    ${item_result_ggsp}    ${item_ggsp}    ${item_pr}
-    \    ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
+        ${item_imei}    Convert list to string and return    ${item_imei}
+        ${item_ggsp}    Set Variable If    0 < ${item_change} < 100 and '${item_change_type}'=='dis'    ${item_change}    null
+        ${payload_each_product}    Format String    {{"BasePrice":{0},"IsLotSerialControl":true,"IsRewardPoint":true,"Price":{0},"ProductId":{1},"Quantity":{2},"ProductCode":"{6}","SerialNumbers":"{3}","Weight":0,"Discount":{4},"DiscountRatio":{5},"ProductName":"Điện thoại A","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":439203,"MasterProductId":{1},"Unit":"","Uuid":"","ProductWarranty":[]}}    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}
+        ...    ${item_imei}    ${item_result_ggsp}    ${item_ggsp}    ${item_pr}
+        ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
+    END
     ${liststring_prs_invoice_detail}    Replace String    ${liststring_prs_invoice_detail}    needdel,    ${EMPTY}    count=1
     ${request_payload}    Format String    {{"Invoice":{{"BranchId":{0},"RetailerId":{1},"UpdateInvoiceId":0,"UpdateReturnId":0,"IsChangeNormalToShippingDelivery":false,"CustomerId":{2},"SoldById":{3},"SoldBy":{{"CreatedBy":0,"CreatedDate":"","Email":"","GivenName":"admin","Id":{3},"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"SaleChannelId":0,"Seller":{{"CreatedBy":0,"CreatedDate":"","Email":"","GivenName":"admin","Id":{3},"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"OrderCode":"","Code":"Hóa đơn 1","Discount":{4},"DiscountRatio":{5},"InvoiceDetails":[{10}],"InvoiceOrderSurcharges":[],"InvoicePromotions":[],"DeliveryDetail":{{"Type":0,"TypeName":"","Status":1,"Receiver":"abc","DeliveryBy":{6},"LocationName":"","WardName":"","CustomerId":{2},"CustomerCode":"CTKH082","BranchTakingAddressId":null,"BranchTakingAddressStr":"Hà Nội, Phường Điện Biên, Quận Ba Đình, Hà Nội - 0987545635","UsingPriceCod":1,"LastLocation":"","LastWard":"","Width":1,"Height":1,"Length":1,"Weight":500,"UsingOfBilling":false,"Paymenter":0,"PackageType":0,"UseDefaultPartner":false,"ServiceCode":"0","TotalProductPrice":{7},"ServiceAdd":null,"Price":null,"DeliveryCode":null,"DeliveryStatus":null,"ExpectedDelivery":null,"PartnerCode":"DT00008","PartnerDelivery":{{"Type":0,"Code":"DT00008","ContactNumber":"01689346789","CreatedDate":"","Id":{6},"LocationName":"","Name":"Bùi Thị Hồng","PartnerDeliveryGroupDetails":[],"RetailerId":{1},"SearchNumber":"01689346789","WardName":"","isActive":true,"isDeleted":false}},"WeightEdited":true,"PartnerName":"","ExpectedDeliveryText":""}},"UsingCod":1,"Payments":[{{"Method":"Cash","MethodStr":"Tiền mặt","Amount":{11},"Id":-1}}],"Status":3,"Total":{8},"Surcharge":0,"Type":1,"Uuid":"{9}","addToAccount":"0","addToAccountSurplus":"0","addToAccountAllocation":"0","addToAccountPaymentAllocation":"{11}","PayingAmount":0,"TotalBeforeDiscount":{7},"ProductDiscount":0,"DebugUuid":"","InvoiceWarranties":[],"CreatedBy":{3}}}}}    ${BRANCH_ID}    ${get_id_nguoitao}     ${get_id_kh}    ${get_id_nguoiban}    ${result_gghd}
     ...    ${giamgia_hd}    ${get_id_dtgh}    ${result_tongtienhang}     ${result_khachcantra}     ${Uuid_code}     ${liststring_prs_invoice_detail}      ${result_khtt}
@@ -1606,9 +1683,10 @@ Add new invoice incase delivery and promotion invoice discount - no payment
     ${list_id_sp}    Get list product id thr API    ${list_products}
     ${list_giaban}    ${list_result_ggsp}    Computation list price and result discount incase changing price by product code    ${list_products}    ${list_change}    ${list_change_type}
     ${list_thanhtien_hh}    Create List
-    : FOR    ${giaban}    ${soluong}    IN ZIP    ${list_giaban}    ${list_nums}
-    \    ${result_item_thanhtien}    Multiplication and round    ${giaban}    ${soluong}
-    \    Append To List    ${list_thanhtien_hh}    ${result_item_thanhtien}
+    FOR    ${giaban}    ${soluong}    IN ZIP    ${list_giaban}    ${list_nums}
+        ${result_item_thanhtien}    Multiplication and round    ${giaban}    ${soluong}
+        Append To List    ${list_thanhtien_hh}    ${result_item_thanhtien}
+    END
     Log    ${list_thanhtien_hh}
     ${result_tongtienhang}    Sum values in list    ${list_thanhtien_hh}
     ${actual_promo_discount_value}=    Run Keyword If    ${discount_ratio} != 0    Convert % discount to VND and round    ${result_tongtienhang}    ${discount_ratio}
@@ -1627,14 +1705,15 @@ Add new invoice incase delivery and promotion invoice discount - no payment
     #post request
     ${liststring_prs_invoice_detail}    Set Variable    needdel
     Log    ${liststring_prs_invoice_detail}
-    : FOR    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}    ${item_imei}    ${item_result_ggsp}    ${item_change}
+    FOR    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}    ${item_imei}    ${item_result_ggsp}    ${item_change}
     ...    ${item_change_type}    ${item_pr}    IN ZIP    ${get_list_baseprice}    ${list_id_sp}    ${list_nums}
     ...    ${imei_inlist}    ${list_result_ggsp}    ${list_change}    ${list_change_type}    ${list_products}
-    \    ${item_imei}    Convert list to string and return    ${item_imei}
-    \    ${item_ggsp}    Set Variable If    0 < ${item_change} < 100 and '${item_change_type}'=='dis'    ${item_change}    null
-    \    ${payload_each_product}    Format string    {{"BasePrice":{0},"IsLotSerialControl":true,"IsRewardPoint":true,"Price":{0},"ProductId":{1},"Quantity":{2},"ProductCode":"{6}","SerialNumbers":"{3}","Weight":0,"Discount":{4},"DiscountRatio":{5},"ProductName":"Điện thoại A","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":439203,"MasterProductId":{1},"Unit":"","Uuid":"","ProductWarranty":[]}}    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}
-    \    ...    ${item_imei}    ${item_result_ggsp}    ${item_ggsp}    ${item_pr}
-    \    ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
+        ${item_imei}    Convert list to string and return    ${item_imei}
+        ${item_ggsp}    Set Variable If    0 < ${item_change} < 100 and '${item_change_type}'=='dis'    ${item_change}    null
+        ${payload_each_product}    Format String    {{"BasePrice":{0},"IsLotSerialControl":true,"IsRewardPoint":true,"Price":{0},"ProductId":{1},"Quantity":{2},"ProductCode":"{6}","SerialNumbers":"{3}","Weight":0,"Discount":{4},"DiscountRatio":{5},"ProductName":"Điện thoại A","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":439203,"MasterProductId":{1},"Unit":"","Uuid":"","ProductWarranty":[]}}    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}
+        ...    ${item_imei}    ${item_result_ggsp}    ${item_ggsp}    ${item_pr}
+        ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
+    END
     ${liststring_prs_invoice_detail}    Replace String    ${liststring_prs_invoice_detail}    needdel,    ${EMPTY}    count=1
     ${request_payload}    Format String    {{"Invoice":{{"BranchId":{0},"RetailerId":{1},"UpdateInvoiceId":0,"UpdateReturnId":0,"IsChangeNormalToShippingDelivery":false,"CustomerId":{2},"SoldById":{3},"SoldBy":{{"CreatedBy":0,"CreatedDate":"","Email":"","GivenName":"admin","Id":{3},"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"SaleChannelId":0,"Seller":{{"CreatedBy":0,"CreatedDate":"","Email":"","GivenName":"admin","Id":{3},"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"OrderCode":"","Code":"Hóa đơn 1","Discount":{4},"InvoiceDetails":[{5}],"InvoiceOrderSurcharges":[],"InvoicePromotions":[{{"Type":1,"TargetType":0,"SalePromotionId":{6},"PromotionId":{7},"Discount":{4},"PromotionInfo":"{8}","PrintPromotionInfo":"{8}"}}],"DeliveryDetail":{{"Type":0,"TypeName":"","Status":1,"Address":"số 11 ngõ 123 Trần Đại nghĩa","ContactNumber":"0912754690","Receiver":"Nguyễn Thị Mai Anh","DeliveryBy":{9},"LocationId":244,"LocationName":"Hà Nội - Quận Hoàng Mai","WardName":"Phường Hoàng Liệt","CustomerId":{2},"CustomerCode":"CTKH001","BranchTakingAddressId":null,"BranchTakingAddressStr":"Hà Nội, Phường Điện Biên, Quận Ba Đình, Hà Nội - 0987545635","WardId":116,"UsingPriceCod":1,"LastLocation":"Hà Nội - Quận Hoàng Mai","LastWard":"Phường Hoàng Liệt","Width":1,"Height":1,"Length":1,"Weight":500,"UsingOfBilling":false,"Paymenter":0,"PackageType":0,"UseDefaultPartner":false,"ServiceCode":"0","TotalProductPrice":{10},"ServiceAdd":null,"Price":null,"DeliveryCode":null,"DeliveryStatus":null,"ExpectedDelivery":null,"PartnerCode":"DT00006","PartnerDelivery":{{"Type":0,"Code":"DT00006","ContactNumber":"01689346787","CreatedDate":"","Id":{9},"LocationName":"","Name":"Nguyễn Văn Nam","PartnerDeliveryGroupDetails":[],"RetailerId":{1},"SearchNumber":"01689346787","WardName":"","isActive":true,"isDeleted":false}},"WeightEdited":true,"PartnerName":"","ExpectedDeliveryText":""}},"UsingCod":1,"Payments":[],"Status":3,"Total":{11},"Surcharge":0,"Type":1,"Uuid":"{12}","addToAccount":"0","addToAccountSurplus":"0","addToAccountAllocation":"0","addToAccountPaymentAllocation":"0","PayingAmount":0,"TotalBeforeDiscount":{10},"ProductDiscount":0,"DebugUuid":"","InvoiceWarranties":[],"DiscountByPromotion":{4},"DiscountByPromotionValue":{4},"DiscountByPromotionRatio":0,"CreatedBy":{3}}}}}    ${BRANCH_ID}    ${get_id_nguoitao}     ${get_id_kh}    ${get_id_nguoiban}    ${final_discount}
     ...     ${liststring_prs_invoice_detail}    ${promotion_sale_id}    ${promotion_id}   ${text_promo_info}    ${get_id_dtgh}    ${result_tongtienhang}     ${result_khachcantra}     ${Uuid_code}
@@ -1665,9 +1744,10 @@ Add new invoice incase delivery and promotion invoice - offering free items - no
     ${list_id_sp}    Get list product id thr API    ${list_products}
     ${list_giaban}    ${list_result_ggsp}    Computation list price and result discount incase changing price by product code    ${list_products}    ${list_change}    ${list_change_type}
     ${list_thanhtien_hh}    Create List
-    : FOR    ${giaban}    ${soluong}    IN ZIP    ${list_giaban}    ${list_nums}
-    \    ${result_item_thanhtien}    Multiplication and round    ${giaban}    ${soluong}
-    \    Append To List    ${list_thanhtien_hh}    ${result_item_thanhtien}
+    FOR    ${giaban}    ${soluong}    IN ZIP    ${list_giaban}    ${list_nums}
+        ${result_item_thanhtien}    Multiplication and round    ${giaban}    ${soluong}
+        Append To List    ${list_thanhtien_hh}    ${result_item_thanhtien}
+    END
     Log    ${list_thanhtien_hh}
     ${result_tongtienhang}    Sum values in list    ${list_thanhtien_hh}
     ${result_tongtienhang}    Evaluate    round(${result_tongtienhang},0)
@@ -1676,19 +1756,21 @@ Add new invoice incase delivery and promotion invoice - offering free items - no
     ${list_prs_name}    Get list product name thr API    ${list_products}
     ${text_total_invoice}    Convert from number to vnd discount text    ${invoice_value}    000000.0    ,000,000
     ${text_promo_info}    Format String    {0}: Tổng tiền hàng từ {1} tặng    ${name}    ${text_total_invoice}
-    : FOR    ${item_num}    ${item_pr}    ${item_name}    ${item_promo_type}    IN ZIP    ${list_nums}
+    FOR    ${item_num}    ${item_pr}    ${item_name}    ${item_promo_type}    IN ZIP    ${list_nums}
     ...    ${list_products}    ${list_prs_name}    ${list_promo_type}
-    \    ${text_km_info}    Run Keyword If    '${item_promo_type}' == 'getpromo'    Format String    {0} {1} - {2}    ${item_num}
-    \    ...    ${item_pr}    ${item_name}    ELSE    Log    Ignore
-    \    ${text_promo_info}    Run Keyword If    '${item_promo_type}' == 'getpromo'    Catenate    SEPARATOR=,*    ${text_promo_info}
-    \    ...    ${text_km_info}    ELSE    Set Variable    ${text_promo_info}
+        ${text_km_info}    Run Keyword If    '${item_promo_type}' == 'getpromo'    Format String    {0} {1} - {2}    ${item_num}
+        ...    ${item_pr}    ${item_name}    ELSE    Log    Ignore
+        ${text_promo_info}    Run Keyword If    '${item_promo_type}' == 'getpromo'    Catenate    SEPARATOR=,*    ${text_promo_info}
+        ...    ${text_km_info}    ELSE    Set Variable    ${text_promo_info}
+    END
     ${text_promo_info}    Evaluate    "${text_promo_info}".replace("*", " ")
     #
     ${list_promo_id_value_payload}    Create List
-    : FOR    ${item_promo_type}    IN ZIP    ${list_promo_type}
-    \    ${item_promo_id_value}    Run Keyword If    '${item_promo_type}' == 'getpromo'    Set Variable    ${promotion_sale_id}
-    \    ...    ELSE    Set Variable    null
-    \    Append to list    ${list_promo_id_value_payload}    ${item_promo_id_value}
+    FOR    ${item_promo_type}    IN ZIP    ${list_promo_type}
+        ${item_promo_id_value}    Run Keyword If    '${item_promo_type}' == 'getpromo'    Set Variable    ${promotion_sale_id}
+        ...    ELSE    Set Variable    null
+        Append to list    ${list_promo_id_value_payload}    ${item_promo_id_value}
+    END
     #
     ${get_index_promo}      Get Index From List    ${list_promo_type}    getpromo
     ${product_promo_id}     Get From List    ${list_id_sp}    ${get_index_promo}
@@ -1696,14 +1778,15 @@ Add new invoice incase delivery and promotion invoice - offering free items - no
     #post request
     ${liststring_prs_invoice_detail}    Set Variable    needdel
     Log    ${liststring_prs_invoice_detail}
-    : FOR    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}    ${item_imei}    ${item_result_ggsp}    ${item_change}
+    FOR    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}    ${item_imei}    ${item_result_ggsp}    ${item_change}
     ...    ${item_change_type}    ${item_pr}      ${item_promo_id}      IN ZIP    ${get_list_baseprice}    ${list_id_sp}    ${list_nums}
     ...    ${imei_inlist}    ${list_result_ggsp}    ${list_change}    ${list_change_type}    ${list_products}     ${list_promo_id_value_payload}
-    \    ${item_imei}    Convert list to string and return    ${item_imei}
-    \    ${item_ggsp}    Set Variable If    0 < ${item_change} < 100 and '${item_change_type}'=='dis'    ${item_change}    null
-    \    ${payload_each_product}    Format string    {{"BasePrice":{0},"IsLotSerialControl":true,"IsRewardPoint":true,"Price":{0},"ProductId":{1},"Quantity":{2},"ProductCode":"{6}","SerialNumbers":"{3}","Weight":0,"Discount":{4},"DiscountRatio":{5},"ProductName":"Điện thoại A","SalePromotionId":{7},"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":439203,"MasterProductId":{1},"Unit":"","Uuid":"","ProductWarranty":[]}}    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}
-    \    ...    ${item_imei}    ${item_result_ggsp}    ${item_ggsp}    ${item_pr}   ${item_promo_id}
-    \    ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
+        ${item_imei}    Convert list to string and return    ${item_imei}
+        ${item_ggsp}    Set Variable If    0 < ${item_change} < 100 and '${item_change_type}'=='dis'    ${item_change}    null
+        ${payload_each_product}    Format String    {{"BasePrice":{0},"IsLotSerialControl":true,"IsRewardPoint":true,"Price":{0},"ProductId":{1},"Quantity":{2},"ProductCode":"{6}","SerialNumbers":"{3}","Weight":0,"Discount":{4},"DiscountRatio":{5},"ProductName":"Điện thoại A","SalePromotionId":{7},"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":439203,"MasterProductId":{1},"Unit":"","Uuid":"","ProductWarranty":[]}}    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}
+        ...    ${item_imei}    ${item_result_ggsp}    ${item_ggsp}    ${item_pr}   ${item_promo_id}
+        ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
+    END
     ${liststring_prs_invoice_detail}    Replace String    ${liststring_prs_invoice_detail}    needdel,    ${EMPTY}    count=1
     ${request_payload}    Format String    {{"Invoice":{{"BranchId":{0},"RetailerId":{1},"UpdateInvoiceId":0,"UpdateReturnId":0,"IsChangeNormalToShippingDelivery":false,"CustomerId":{2},"SoldById":{3},"SoldBy":{{"CreatedBy":0,"CreatedDate":"","Email":"","GivenName":"admin","Id":{3},"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"SaleChannelId":0,"Seller":{{"CreatedBy":0,"CreatedDate":"","Email":"","GivenName":"admin","Id":{3},"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"OrderCode":"","Code":"Hóa đơn 1","InvoiceDetails":[{4}],"InvoiceOrderSurcharges":[],"InvoicePromotions":[{{"Type":2,"TargetType":0,"SalePromotionId":{5},"PromotionId":{6},"ProductId":{7},"ProductQty":{8},"PromotionInfo":"{9}","PrintPromotionInfo":"{9}","ProductIds":"{7}","BackupSelectedSerials":{{}}}}],"DeliveryDetail":{{"Type":0,"TypeName":"","Status":1,"Address":"số 11 ngõ 123 Trần Đại nghĩa","ContactNumber":"0912754690","Receiver":"Nguyễn Thị Mai Anh","DeliveryBy":{10},"LocationId":244,"LocationName":"Hà Nội - Quận Hoàng Mai","WardName":"Phường Hoàng Liệt","CustomerId":{2},"CustomerCode":"CTKH001","BranchTakingAddressId":null,"BranchTakingAddressStr":"Hà Nội, Phường Điện Biên, Quận Ba Đình, Hà Nội - 0987545635","WardId":116,"LastLocation":"Hà Nội - Quận Hoàng Mai","LastWard":"Phường Hoàng Liệt","UsingPriceCod":1,"Width":1,"Height":1,"Length":1,"Weight":500,"UsingOfBilling":false,"Paymenter":0,"PackageType":0,"UseDefaultPartner":false,"ServiceCode":"0","TotalProductPrice":{11},"ServiceAdd":null,"Price":null,"DeliveryCode":null,"DeliveryStatus":null,"ExpectedDelivery":null,"PartnerCode":"DT00006","PartnerDelivery":{{"Type":0,"Code":"DT00006","ContactNumber":"01689346787","CreatedDate":"","Id":{10},"LocationName":"","Name":"Nguyễn Văn Nam","PartnerDeliveryGroupDetails":[],"RetailerId":{1},"SearchNumber":"01689346787","WardName":"","isActive":true,"isDeleted":false}},"WeightEdited":true,"PartnerName":"","ExpectedDeliveryText":""}},"UsingCod":1,"Payments":[],"Status":3,"Total":{11},"Surcharge":0,"Type":1,"Uuid":"{12}","addToAccount":"0","addToAccountSurplus":"0","addToAccountAllocation":"0","addToAccountPaymentAllocation":"0","PayingAmount":0,"TotalBeforeDiscount":5230000,"ProductDiscount":-130000,"DebugUuid":"","InvoiceWarranties":[],"CreatedBy":{3}}}}}    ${BRANCH_ID}    ${get_id_nguoitao}     ${get_id_kh}    ${get_id_nguoiban}
     ...     ${liststring_prs_invoice_detail}    ${promotion_sale_id}    ${promotion_id}     ${product_promo_id}   ${product_promo_num}  ${text_promo_info}    ${get_id_dtgh}    ${result_tongtienhang}     ${Uuid_code}

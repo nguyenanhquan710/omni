@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Library           String
 Resource          bc_cuoi_ngay_list_page.robot
 Resource          ../share/discount.robot

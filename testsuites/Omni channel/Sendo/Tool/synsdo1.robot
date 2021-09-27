@@ -1,6 +1,6 @@
 *** Settings ***
 Suite Setup       Init Test Environment    ${env}    ${remote}    ${account}    ${headless_browser}
-Library           SeleniumLibrary
+Library           Selenium2Library
 Resource          ../../../../core/Thiet_lap/thiet_lap_nav.robot
 Resource          ../../../../core/Thiet_lap/thiet_lap_cuahang_list_action.robot
 Resource          ../../../../core/API/api_thietlap.robot
@@ -100,8 +100,9 @@ sync_sdo2
     #${ma_kh}      Set Variable    KHSDO${get_ma_dh_sendo}
     Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}
     ${ma_kh}   Get customer code by ma dh frm API    ${ma_dh_kv}
-    :FOR      ${item_trangthai_sendo}   IN ZIP     ${list_trangthai_sendo}
-    \     Update status Sendo     ${get_ma_dh_sendo}    ${item_trangthai_sendo}
+    FOR      ${item_trangthai_sendo}   IN ZIP     ${list_trangthai_sendo}
+         Update status Sendo     ${get_ma_dh_sendo}    ${item_trangthai_sendo}
+    END
     Wait Until Keyword Succeeds    10x    30s    Assert invoice exist succeed    ${ma_hd_kv}
     #
     Log    validate af ax

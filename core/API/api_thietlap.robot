@@ -1,7 +1,7 @@
 *** Settings ***
 Library           Collections
 Library           RequestsLibrary
-Library           SeleniumLibrary
+Library           Selenium2Library
 Library           OperatingSystem
 Library           String
 Library           StringFormat
@@ -971,10 +971,11 @@ Get list expenses id
     ${endpoint_cpnh_by_branch}    Format String    ${endpoint_expense_list}    ${BranchID}
     ${resp}       Get Request and return body    ${endpoint_cpnh_by_branch}
     ${list_cpnh_id}   Create List
-    :FOR    ${item_cpnh}      IN ZIP    ${list_expense_code}
-    \     ${jsonpath_expense_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${item_cpnh}
-    \     ${exepense_id}    Get data from response json    ${resp}   ${jsonpath_expense_id}
-    \     Append To List    ${list_cpnh_id}    ${exepense_id}
+    FOR    ${item_cpnh}      IN ZIP    ${list_expense_code}
+         ${jsonpath_expense_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${item_cpnh}
+         ${exepense_id}    Get data from response json    ${resp}   ${jsonpath_expense_id}
+         Append To List    ${list_cpnh_id}    ${exepense_id}
+    END
     Return From Keyword        ${list_cpnh_id}
 
 Get location id
@@ -1201,9 +1202,10 @@ Get timesheet branch setting ưorking days
     ${list_working_days}      Replace sq blackets    ${list_working_days}
     ${list_working_days}      Convert String to List      ${list_working_days}
     ${list_result_working_days}     Create List
-    :FOR    ${item_working_days}      IN ZIP      ${list_working_days}
-    \     ${item_working_days}      Run Keyword If    '${item_working_days}'=='0'   Set Variable    CN      ELSE IF    '${item_working_days}'=='1'   Set Variable    T2      ELSE IF    '${item_working_days}'=='2'   Set Variable    T3    ELSE IF    '${item_working_days}'=='3'   Set Variable    T4    ELSE IF    '${item_working_days}'=='4'   Set Variable    T5      ELSE IF    '${item_working_days}'=='5'   Set Variable    T6      ELSE      Set Variable    T7
-    \     Append To List    ${list_result_working_days}    ${item_working_days}
+    FOR    ${item_working_days}      IN ZIP      ${list_working_days}
+         ${item_working_days}      Run Keyword If    '${item_working_days}'=='0'   Set Variable    CN      ELSE IF    '${item_working_days}'=='1'   Set Variable    T2      ELSE IF    '${item_working_days}'=='2'   Set Variable    T3    ELSE IF    '${item_working_days}'=='3'   Set Variable    T4    ELSE IF    '${item_working_days}'=='4'   Set Variable    T5      ELSE IF    '${item_working_days}'=='5'   Set Variable    T6      ELSE      Set Variable    T7
+         Append To List    ${list_result_working_days}    ${item_working_days}
+    END
     Return From Keyword         ${list_result_working_days}
 
 Update working day for branch
@@ -1213,8 +1215,9 @@ Update working day for branch
     ${item_ngay_nghi}      Run Keyword If    '${ngay_nghi}'=='Sunday'   Set Variable    0      ELSE IF    '${ngay_nghi}'=='Monday'   Set Variable    1      ELSE IF    '${ngay_nghi}'=='Tuesday'   Set Variable    2    ELSE IF    '${ngay_nghi}'=='Wednesday'   Set Variable    3    ELSE IF    '${ngay_nghi}'=='Thursday'   Set Variable    4      ELSE IF    '${ngay_nghi}'=='Friday'   Set Variable    5      ELSE      Set Variable    6
     Run Keyword If      '${ngay_nghi}'!='none'    Remove From List    ${list_day}    ${item_ngay_nghi}    ELSE      Log     Ignore
     ${working_days}    Set Variable    needdel
-    : FOR     ${item_day}    IN ZIP   ${list_day}
-    \    ${working_days}    Catenate    SEPARATOR=,    ${working_days}    ${item_day}
+    FOR     ${item_day}    IN ZIP   ${list_day}
+        ${working_days}    Catenate    SEPARATOR=,    ${working_days}    ${item_day}
+    END
     ${working_days}    Replace String    ${working_days}    needdel,    ${EMPTY}    count=1
     ${get_retailer_id}    Get RetailerID
     ${data_str}    Format String    {{"Branch":{{"Id":{0},"Name":"{1}","Type":0,"Address":"Hà Nội","Province":"Hà Nội","District":"Quận Ba Đình","ContactNumber":"0987545635","IsActive":true,"RetailerId":{2},"CreatedBy":20447,"LimitAccess":false,"LocationName":"Hà Nội - Quận Ba Đình","WardName":"Phường Điện Biên","isAcceptBookClosing":false,"GmbStatus":1,"Orders":[],"Transfers1":[],"Retailer":{{"CrudGuid":"","Id":437336,"CompanyName":"autobot2","CompanyAddress":"abc","Website":"Test Auto","Phone":"34534534","Code":"autobot2","IsActive":true,"IsAdminActive":true,"GroupId":1,"CreatedDate":"","ModifiedDate":"","ExpiryDate":"","UseCustomLogo":false,"Referrer":"","Zone":"Hà Nội","CreatedBy":0,"ModifiedBy":65774,"MakeSampleData":false,"LatestClearData":"2019-04-23T17:22:27.7930000+07:00","IndustryId":4,"SignUpType":"Web Site","MaximumProducts":0,"MaximumBranchs":20,"ContractType":2,"LimitKiotMailInMonth":0,"ContractDate":"","LocationName":"Hà Nội - Quận Cầu Giấy","Province":"Hà Nội","District":"Quận Cầu Giấy","WardName":"Phường Nghĩa Tân","MaximumFanpages":20,"Branches":[],"Customers":[],"ObjectAccesses":[],"PriceBooks":[],"PropertyAccesses":[],"PurchaseOrders":[],"PurchasePayments":[],"PurchaseReturns":[],"Returns":[],"StockTakes":[],"Suppliers":[],"BankAccounts":[],"EmailMarketings":[],"EmailTemplates":[],"Surcharges":[],"AdrApplications":[],"RewardPointCustomerGroups":[],"SmsEmailTemplates":[],"ProductSerials":[],"NotificationSettings":[],"PartnerDeliveries":[],"ExpensesOthers":[],"SaleChannels":[],"ImportExportFiles":[],"Devices":[],"BatchExpires":[],"WarrantyBranchGroups":[],"OrderSuppliers":[],"PriceBookDependencies":[],"MedicineManufacturers":[],"AddressBooks":[],"BranchTakingAddresses":[],"Patients":[],"DoctorOffices":[],"ShippingTasks":[],"Clinics":[],"Doctors":[],"DoctorQualifications":[],"DoctorSpecialities":[],"Prescriptions":[],"RetailerRouteOfAdministrations":[],"UserDevices":[],"ShippingTaskDetails":[],"ShippingTaskOrderDetails":[],"PayslipPayments":[],"PayslipPaymentAllocations":[],"DeliveryCrossChecks":[]}},"DamageItems":[],"SurchargeBranches":[],"AdrApplications":[],"Customers":[],"Suppliers":[],"ExpensesOtherBranches":[],"OrderSuppliers":[],"WarrantyBranchGroups":[],"BranchTakingAddresses":[],"Patients":[],"Clinics":[],"Doctors":[],"DoctorQualifications":[],"DoctorSpecialities":[],"Prescriptions":[],"PayslipPayments":[],"PayslipPaymentAllocations":[],"IdOld":0,"TotalUser":"3","CompareBranchName":"Nhánh A","StatusGmbValue":"Chưa đăng ký","TimeSheetBranchSettingWorkingDays":[{3}],"IsTimeSheetException":false,"LocationId":239,"WardId":9,"Status":"Đang hoạt động","GmbEmailInfo":"","PharmacySyncStatus":false,"timeSheetBranchSetting":{{"workingDays":[{3}]}},"temploc":"Hà Nội - Quận Ba Đình","tempw":"Phường Điện Biên"}},"BranchSetting":{{"workingDays":[{3}]}},"IsAddMore":false,"IsRemove":false,"ApplyFrom":null}}
@@ -1380,25 +1383,27 @@ Get audit trail by time
 Get list supplier charge values thr API
     [Arguments]      ${list_cpnh}
     ${list_supplier_charge_value}    Create List
-    : FOR    ${item_cpnh}    IN ZIP    ${list_cpnh}
-    \    ${supplier_charge_vnd}    Get expense VND value    ${item_cpnh}
-    \    ${supplier_charge_%}    Get expense percentage value    ${item_cpnh}
-    \    ${supplier_charge_value}    Set Variable If    ${supplier_charge_%}==0    ${supplier_charge_vnd}    ${supplier_charge_%}
-    \    Run Keyword If    ${supplier_charge_value}>100    Toggle supplier's charge VND    ${item_cpnh}    true
-    \    ...    ELSE    Toggle supplier's charge %    ${item_cpnh}    true
-    \    Append To List    ${list_supplier_charge_value}    ${supplier_charge_value}
+    FOR    ${item_cpnh}    IN ZIP    ${list_cpnh}
+        ${supplier_charge_vnd}    Get expense VND value    ${item_cpnh}
+        ${supplier_charge_%}    Get expense percentage value    ${item_cpnh}
+        ${supplier_charge_value}    Set Variable If    ${supplier_charge_%}==0    ${supplier_charge_vnd}    ${supplier_charge_%}
+        Run Keyword If    ${supplier_charge_value}>100    Toggle supplier's charge VND    ${item_cpnh}    true
+        ...    ELSE    Toggle supplier's charge %    ${item_cpnh}    true
+        Append To List    ${list_supplier_charge_value}    ${supplier_charge_value}
+    END
     Return From Keyword    ${list_supplier_charge_value}
 
 Get list other charge values thr API
     [Arguments]      ${list_cpnhk}
     ${list_other_charge_value}      Create List
-    : FOR    ${item_cpnhk}    IN ZIP    ${list_cpnhk}
-    \    ${other_charge_vnd}    Get expense VND value    ${item_cpnhk}
-    \    ${other_charge_%}    Get expense percentage value    ${item_cpnhk}
-    \    ${other_charge_value}    Set Variable If    ${other_charge_%}==0    ${other_charge_vnd}    ${other_charge_%}
-    \    Run Keyword If    ${other_charge_value}>100    Toggle other charge VND    ${item_cpnhk}    true
-    \    ...    ELSE    Toggle other charge %    ${item_cpnhk}    true
-    \    Append To List    ${list_other_charge_value}    ${other_charge_value}
+    FOR    ${item_cpnhk}    IN ZIP    ${list_cpnhk}
+        ${other_charge_vnd}    Get expense VND value    ${item_cpnhk}
+        ${other_charge_%}    Get expense percentage value    ${item_cpnhk}
+        ${other_charge_value}    Set Variable If    ${other_charge_%}==0    ${other_charge_vnd}    ${other_charge_%}
+        Run Keyword If    ${other_charge_value}>100    Toggle other charge VND    ${item_cpnhk}    true
+        ...    ELSE    Toggle other charge %    ${item_cpnhk}    true
+        Append To List    ${list_other_charge_value}    ${other_charge_value}
+    END
     Return From Keyword    ${list_other_charge_value}
 
 Create list audit trail for sync product
@@ -1417,15 +1422,17 @@ Assert audit trail by time succeed
     ${index}     Get Length    ${input_list_noidung}
     ${get_lstt_thoigian}   ${get_lstt_thaotac}    ${get_lstt_noidung}    ${get_id_lstt}     Run Keyword If    '${index}'=='2'  Wait Until Keyword Succeeds    1 times    5s    Get two audit trail succeed     ${input_thoigian}    ${ma_giaodich}   ${function_name}     ELSE      Wait Until Keyword Succeeds    20 times    5s      Get audit trail by time    ${input_thoigian}    ${ma_giaodich}   ${function_name}
     ${list_lstt_noidung}  Create List
-    :FOR    ${item}     IN RANGE    ${index}
-    \     ${get_lstt_noidung}     Get data from API      /logs/${get_id_lstt[${item}]}?kvuniqueparam=2020     $.Content
-    \     Append To List      ${list_lstt_noidung}      ${get_lstt_noidung}
+    FOR    ${item}     IN RANGE    ${index}
+         ${get_lstt_noidung}     Get data from API      /logs/${get_id_lstt[${item}]}?kvuniqueparam=2020     $.Content
+         Append To List      ${list_lstt_noidung}      ${get_lstt_noidung}
+    END
     Log    ${list_lstt_noidung}
     ${list_lstt_noidung}      Convert List to String    ${list_lstt_noidung}
     Log    ${input_list_noidung}
-    :FOR    ${item}     IN RANGE    ${index}
-    \     Log    ${input_list_noidung[${item}]}
-    \     Should Contain    ${list_lstt_noidung}    ${input_list_noidung[${item}]}
+    FOR    ${item}     IN RANGE    ${index}
+         Log    ${input_list_noidung[${item}]}
+         Should Contain    ${list_lstt_noidung}    ${input_list_noidung[${item}]}
+    END
 
 Assert audit trail by action name
     [Arguments]     ${ma_giaodich}    ${action_name}    ${input_noidung}

@@ -38,16 +38,17 @@ Get list base price - cost - onhand - gia tri quy doi frm API
     ${get_resp}    Get Request and return body    ${endpoint_pr}
     Log    ${get_resp}
     ${list_giatri_quydoi}    Get list gia tri quy doi frm product API    ${list_products}
-    : FOR    ${item_ma_hh}    ${get_giatri_quydoi}    IN ZIP    ${list_products}    ${list_giatri_quydoi}
-    \    ${jsonpath_giaban}    Format String    $..Data[?(@.Code=="{0}")].BasePrice      ${item_ma_hh}
-    \      ${jsonpath_giavon}    Format String    $..Data[?(@.Code=="{0}")].Cost    ${item_ma_hh}
-    \    ${giaban}    Get data from response json    ${get_resp}    ${jsonpath_giaban}
-    \    ${giavon}    ${ton}    Run Keyword If    '${get_giatri_quydoi}'=='1'    Get Cost and OnHand frm response API    ${item_ma_hh}
-    \    ...    ${get_resp}
-    \    ...    ELSE    Get cost and onhand incase unit product frm response API    ${item_ma_hh}    ${get_resp}
-    \    Append to list    ${list_baseprice}    ${giaban}
-    \    Append to list    ${list_cost}    ${giavon}
-    \    Append to list    ${list_onhand}    ${ton}
+    FOR    ${item_ma_hh}    ${get_giatri_quydoi}    IN ZIP    ${list_products}    ${list_giatri_quydoi}
+        ${jsonpath_giaban}    Format String    $..Data[?(@.Code=="{0}")].BasePrice      ${item_ma_hh}
+          ${jsonpath_giavon}    Format String    $..Data[?(@.Code=="{0}")].Cost    ${item_ma_hh}
+        ${giaban}    Get data from response json    ${get_resp}    ${jsonpath_giaban}
+        ${giavon}    ${ton}    Run Keyword If    '${get_giatri_quydoi}'=='1'    Get Cost and OnHand frm response API    ${item_ma_hh}
+        ...    ${get_resp}
+        ...    ELSE    Get cost and onhand incase unit product frm response API    ${item_ma_hh}    ${get_resp}
+        Append to list    ${list_baseprice}    ${giaban}
+        Append to list    ${list_cost}    ${giavon}
+        Append to list    ${list_onhand}    ${ton}
+    END
     Return From Keyword    ${list_baseprice}    ${list_cost}    ${list_onhand}    ${list_giatri_quydoi}
 
 Get list gia von - ton kho - gia tri quy doi
@@ -59,13 +60,14 @@ Get list gia von - ton kho - gia tri quy doi
     ${get_resp}    Get Request and return body    ${endpoint_pr}
     ${list_giatri_quydoi}    Get list gia tri quy doi frm product API    ${list_products}
     Log    ${get_resp}
-    : FOR    ${item_ma_hh}    ${get_giatri_quydoi}    IN ZIP    ${list_products}    ${list_giatri_quydoi}
-    \    ${jsonpath_giavon}    Format String    $..Data[?(@.Code=="{0}")].Cost    ${item_ma_hh}
-    \    ${giavon}    ${ton}    Run Keyword If    '${get_giatri_quydoi}'=='1'    Get Cost and OnHand frm response API    ${item_ma_hh}
-    \    ...    ${get_resp}
-    \    ...    ELSE    Get cost and onhand incase unit product frm response API    ${item_ma_hh}    ${get_resp}
-    \    Append to list    ${list_cost}    ${giavon}
-    \    Append to list    ${list_onhand}    ${ton}
+    FOR    ${item_ma_hh}    ${get_giatri_quydoi}    IN ZIP    ${list_products}    ${list_giatri_quydoi}
+        ${jsonpath_giavon}    Format String    $..Data[?(@.Code=="{0}")].Cost    ${item_ma_hh}
+        ${giavon}    ${ton}    Run Keyword If    '${get_giatri_quydoi}'=='1'    Get Cost and OnHand frm response API    ${item_ma_hh}
+        ...    ${get_resp}
+        ...    ELSE    Get cost and onhand incase unit product frm response API    ${item_ma_hh}    ${get_resp}
+        Append to list    ${list_cost}    ${giavon}
+        Append to list    ${list_onhand}    ${ton}
+    END
     Return From Keyword    ${list_cost}    ${list_onhand}    ${list_giatri_quydoi}
 
 Get list cost - onhand frm API
@@ -77,12 +79,13 @@ Get list cost - onhand frm API
     ${get_resp}    Get Request and return body    ${endpoint_pr}
     ${list_giatri_quydoi}    Get list gia tri quy doi frm product API    ${list_products}
     Log    ${get_resp}
-    : FOR    ${item_ma_hh}    ${get_giatri_quydoi}    IN ZIP    ${list_products}    ${list_giatri_quydoi}
-    \    ${giavon}    ${ton}    Run Keyword If    '${get_giatri_quydoi}'=='1'    Get Cost and OnHand frm response API    ${item_ma_hh}
-    \    ...    ${get_resp}
-    \    ...    ELSE    Get cost and onhand incase unit product frm response API    ${item_ma_hh}    ${get_resp}
-    \    Append to list    ${list_cost}    ${giavon}
-    \    Append to list    ${list_onhand}    ${ton}
+    FOR    ${item_ma_hh}    ${get_giatri_quydoi}    IN ZIP    ${list_products}    ${list_giatri_quydoi}
+        ${giavon}    ${ton}    Run Keyword If    '${get_giatri_quydoi}'=='1'    Get Cost and OnHand frm response API    ${item_ma_hh}
+        ...    ${get_resp}
+        ...    ELSE    Get cost and onhand incase unit product frm response API    ${item_ma_hh}    ${get_resp}
+        Append to list    ${list_cost}    ${giavon}
+        Append to list    ${list_onhand}    ${ton}
+    END
     Return From Keyword    ${list_cost}    ${list_onhand}
 
 Get list cost frm API by product code
@@ -91,10 +94,11 @@ Get list cost frm API by product code
     ${list_cost}    Create List
     ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_pr}
-    : FOR    ${item_product}   IN ZIP    ${list_products}
-    \    ${jsonpath_giavon}    Format String    $..Data[?(@.Code=="{0}")].Cost    ${item_product}
-    \    ${cost}    Get data from response json    ${get_resp}    ${jsonpath_giavon}
-    \    Append to list    ${list_cost}    ${cost}
+    FOR    ${item_product}   IN ZIP    ${list_products}
+        ${jsonpath_giavon}    Format String    $..Data[?(@.Code=="{0}")].Cost    ${item_product}
+        ${cost}    Get data from response json    ${get_resp}    ${jsonpath_giavon}
+        Append to list    ${list_cost}    ${cost}
+    END
     Return From Keyword    ${list_cost}
 
 Get Cost and OnHand frm response API
@@ -227,13 +231,14 @@ Get list base price and order summary frm product API
     ${get_resp}    Get Request and return body    ${endpoint_pr}
     ${list_baseprice}    Create List
     ${list_order_summary}    Create List
-    : FOR    ${item_ma_hh}    IN    @{list_product}
-    \    ${jsonpath_giaban}    Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${item_ma_hh}
-    \    ${jsonpath_tong_dh}    Format String    $..Data[?(@.Code == '{0}')].Reserved    ${item_ma_hh}
-    \    ${giaban}    Get data from response json    ${get_resp}    ${jsonpath_giaban}
-    \    ${get_tong_dh}    Get data from response json    ${get_resp}    ${jsonpath_tong_dh}
-    \    Append To List    ${list_baseprice}    ${giaban}
-    \    Append To List    ${list_order_summary}    ${get_tong_dh}
+    FOR    ${item_ma_hh}    IN    @{list_product}
+        ${jsonpath_giaban}    Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${item_ma_hh}
+        ${jsonpath_tong_dh}    Format String    $..Data[?(@.Code == '{0}')].Reserved    ${item_ma_hh}
+        ${giaban}    Get data from response json    ${get_resp}    ${jsonpath_giaban}
+        ${get_tong_dh}    Get data from response json    ${get_resp}    ${jsonpath_tong_dh}
+        Append To List    ${list_baseprice}    ${giaban}
+        Append To List    ${list_order_summary}    ${get_tong_dh}
+    END
     Return From Keyword    ${list_baseprice}    ${list_order_summary}
 
 Get Onhand and Baseprice frm API
@@ -256,15 +261,16 @@ Get list of Onhand and Baseprice frm API
     ${list_baseprice}    Create List
     ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${resp1.bodyjson}    Get Request and return body    ${endpoint_pr}
-    : FOR    ${item_product}    IN ZIP    ${list_product_code}
-    \    ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${item_product}
-    \    ${jsonpath_giaban}    Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${item_product}
-    \    ${ton}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_ton}
-    \    ${ton}    Convert To Number    ${ton}
-    \    ${ton}    Evaluate    round(${ton}, 3)
-    \    ${giaban}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_giaban}
-    \    Append to list    ${list_onhand}    ${ton}
-    \    Append to list    ${list_baseprice}    ${giaban}
+    FOR    ${item_product}    IN ZIP    ${list_product_code}
+        ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${item_product}
+        ${jsonpath_giaban}    Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${item_product}
+        ${ton}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_ton}
+        ${ton}    Convert To Number    ${ton}
+        ${ton}    Evaluate    round(${ton}, 3)
+        ${giaban}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_giaban}
+        Append to list    ${list_onhand}    ${ton}
+        Append to list    ${list_baseprice}    ${giaban}
+    END
     Return From Keyword    ${list_onhand}    ${list_baseprice}
 
 Get list of Onhand and Baseprice frm API by Branch Name
@@ -275,15 +281,16 @@ Get list of Onhand and Baseprice frm API by Branch Name
     ${branchid}      Get BranchID by BranchName     ${branch_name}
     ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${branchid}
     ${resp1.bodyjson}    Get Request and return body    ${endpoint_pr}
-    : FOR    ${item_product}    IN ZIP    ${list_product_codes}
-    \    ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${item_product}
-    \    ${jsonpath_giaban}    Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${item_product}
-    \    ${ton}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_ton}
-    \    ${ton}    Convert To Number    ${ton}
-    \    ${ton}    Evaluate    round(${ton}, 3)
-    \    ${giaban}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_giaban}
-    \    Append to list    ${list_onhand}    ${ton}
-    \    Append to list    ${list_baseprice}    ${giaban}
+    FOR    ${item_product}    IN ZIP    ${list_product_codes}
+        ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${item_product}
+        ${jsonpath_giaban}    Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${item_product}
+        ${ton}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_ton}
+        ${ton}    Convert To Number    ${ton}
+        ${ton}    Evaluate    round(${ton}, 3)
+        ${giaban}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_giaban}
+        Append to list    ${list_onhand}    ${ton}
+        Append to list    ${list_baseprice}    ${giaban}
+    END
     Return From Keyword    ${list_onhand}    ${list_baseprice}
 
 Get list of Onhands and Costs frm API
@@ -293,15 +300,16 @@ Get list of Onhands and Costs frm API
         ${list_cost}    Create List
         ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
         ${resp1.bodyjson}    Get Request and return body    ${endpoint_pr}
-        : FOR    ${item_product}    IN ZIP    ${list_product_code}
-        \    ${jsonpath_onhand}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${item_product}
-        \    ${jsonpath_cost}    Format String    $..Data[?(@.Code=="{0}")].Cost    ${item_product}
-        \    ${ton}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_onhand}
-        \    ${ton}    Convert To Number    ${ton}
-        \    ${ton}    Evaluate    round(${ton}, 3)
-        \    ${cost}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_cost}
-        \    Append to list    ${list_onhand}    ${ton}
-        \    Append to list    ${list_cost}    ${cost}
+        FOR    ${item_product}    IN ZIP    ${list_product_code}
+            ${jsonpath_onhand}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${item_product}
+            ${jsonpath_cost}    Format String    $..Data[?(@.Code=="{0}")].Cost    ${item_product}
+            ${ton}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_onhand}
+            ${ton}    Convert To Number    ${ton}
+            ${ton}    Evaluate    round(${ton}, 3)
+            ${cost}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_cost}
+            Append to list    ${list_onhand}    ${ton}
+            Append to list    ${list_cost}    ${cost}
+        END
         Return From Keyword    ${list_onhand}    ${list_cost}
 
 Get list of Baseprice by Product Code
@@ -310,11 +318,12 @@ Get list of Baseprice by Product Code
     ${list_baseprice}    Create List
     ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${resp1.bodyjson}    Get Request and return body    ${endpoint_pr}
-    : FOR    ${item_product}    IN ZIP    ${list_product_code}
-    \    ${jsonpath_giaban}    Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${item_product}
-    \    ${giaban_string}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_giaban}
-    \    ${giaban}    Convert To Number    ${giaban_string}
-    \    Append to list    ${list_baseprice}    ${giaban}
+    FOR    ${item_product}    IN ZIP    ${list_product_code}
+        ${jsonpath_giaban}    Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${item_product}
+        ${giaban_string}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_giaban}
+        ${giaban}    Convert To Number    ${giaban_string}
+        Append to list    ${list_baseprice}    ${giaban}
+    END
     Return From Keyword    ${list_baseprice}
 
 Get list of Product Id and Baseprice by Product Code
@@ -324,14 +333,15 @@ Get list of Product Id and Baseprice by Product Code
     ${list_product_id}    Create List
     ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${resp1.bodyjson}    Get Request and return body    ${endpoint_pr}
-    : FOR    ${item_product}    IN ZIP    ${list_product_code}
-    \    ${jsonpath_giaban}    Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${item_product}
-    \    ${jsonpath_productid}    Format String    $..Data[?(@.Code=="{0}")].Id    ${item_product}
-    \    ${giaban_string}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_giaban}
-    \    ${giaban}    Convert To Number    ${giaban_string}
-    \    ${product_id}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_productid}
-    \    Append to list    ${list_baseprice}    ${giaban}
-    \    Append to list    ${list_product_id}    ${product_id}
+    FOR    ${item_product}    IN ZIP    ${list_product_code}
+        ${jsonpath_giaban}    Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${item_product}
+        ${jsonpath_productid}    Format String    $..Data[?(@.Code=="{0}")].Id    ${item_product}
+        ${giaban_string}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_giaban}
+        ${giaban}    Convert To Number    ${giaban_string}
+        ${product_id}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_productid}
+        Append to list    ${list_baseprice}    ${giaban}
+        Append to list    ${list_product_id}    ${product_id}
+    END
     Return From Keyword    ${list_baseprice}    ${list_product_id}
 
 Get list of Onhand by Product Code
@@ -340,23 +350,25 @@ Get list of Onhand by Product Code
     ${list_onhand}    Create List
     ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${resp1.bodyjson}    Get Request and return body    ${endpoint_pr}
-    : FOR    ${item_product}    IN ZIP    ${list_product_code}
-    \    ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${item_product}
-    \    ${ton}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_ton}
-    \    ${ton}    Convert To Number    ${ton}
-    \    ${ton}    Evaluate    round(${ton}, 3)
-    \    Append to list    ${list_onhand}    ${ton}
+    FOR    ${item_product}    IN ZIP    ${list_product_code}
+        ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${item_product}
+        ${ton}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_ton}
+        ${ton}    Convert To Number    ${ton}
+        ${ton}    Evaluate    round(${ton}, 3)
+        Append to list    ${list_onhand}    ${ton}
+    END
     Return From Keyword    ${list_onhand}
 
 Get list of Baseprice from API by Id
     [Arguments]    ${list_product_id}
     [Timeout]    3 minute
     ${list_baseprice}    Create List
-    : FOR    ${item_product_id}    IN ZIP    ${list_product_id}
-    \    ${endpoint_product_by_id}    Format String    ${endpoint_single_product}    ${item_product_id}
-    \    ${giaban_string}    Get data from API    ${endpoint_product_by_id}    $.BasePrice
-    \    ${giaban}    Convert To Number    ${giaban_string}
-    \    Append to list    ${list_baseprice}    ${giaban}
+    FOR    ${item_product_id}    IN ZIP    ${list_product_id}
+        ${endpoint_product_by_id}    Format String    ${endpoint_single_product}    ${item_product_id}
+        ${giaban_string}    Get data from API    ${endpoint_product_by_id}    $.BasePrice
+        ${giaban}    Convert To Number    ${giaban_string}
+        Append to list    ${list_baseprice}    ${giaban}
+    END
     Return From Keyword    ${list_baseprice}
 
 Get list of Id from API by Product Code
@@ -365,18 +377,20 @@ Get list of Id from API by Product Code
     ${list_product_id}    Create List
     ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${resp1.bodyjson}    Get Request and return body    ${endpoint_pr}
-    : FOR    ${item_product_code}    IN ZIP    ${list_product_code}
-    \    ${jsonpath_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${item_product_code}
-    \    ${id_string}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_id}
-    \    Append to list    ${list_product_id}    ${id_string}
+    FOR    ${item_product_code}    IN ZIP    ${list_product_code}
+        ${jsonpath_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${item_product_code}
+        ${id_string}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_id}
+        Append to list    ${list_product_id}    ${id_string}
+    END
     Return From Keyword    ${list_product_id}
 
 Assert list of Onhand after execute
     [Arguments]    ${list_product_code}    ${list_result_onhand}
     [Timeout]    3 minutes
     ${get_list_onhand}    ${get_list_baseprice}    Get list of Onhand and Baseprice frm API    ${list_product_code}
-    : FOR    ${item_pr}   ${item_result_onhand}    ${item_onhand}    IN ZIP    ${list_product_code}   ${list_result_onhand}    ${get_list_onhand}
-    \    Should Be Equal As Numbers    ${item_result_onhand}    ${item_onhand}
+    FOR    ${item_pr}   ${item_result_onhand}    ${item_onhand}    IN ZIP    ${list_product_code}   ${list_result_onhand}    ${get_list_onhand}
+        Should Be Equal As Numbers    ${item_result_onhand}    ${item_onhand}
+    END
 
 Assert list of Onhand after execute until succeed
     [Arguments]   ${list_product_code}    ${list_result_onhand}
@@ -386,10 +400,11 @@ Assert list of Onhand after execute in case having multi-product types
     [Arguments]    ${list_product_code}    ${list_product_type}    ${list_result_onhand}
     [Timeout]    3 minutes
     ${get_list_onhand}    ${get_list_baseprice}    Get list of Onhand and Baseprice frm API    ${list_product_code}
-    : FOR    ${item_product_code}    ${item_product_type}    ${item_result_onhand}    ${item_onhand}    IN ZIP    ${list_product_code}
+    FOR    ${item_product_code}    ${item_product_type}    ${item_result_onhand}    ${item_onhand}    IN ZIP    ${list_product_code}
     ...    ${list_product_type}    ${list_result_onhand}    ${get_list_onhand}
-    \    Run Keyword If    '${item_product_type}' == 'ser'    Should Be Equal As Numbers    0.0    ${item_onhand}
-    \    ...    ELSE    Should Be Equal As Numbers    ${item_result_onhand}    ${item_onhand}
+        Run Keyword If    '${item_product_type}' == 'ser'    Should Be Equal As Numbers    0.0    ${item_onhand}
+        ...    ELSE    Should Be Equal As Numbers    ${item_result_onhand}    ${item_onhand}
+    END
 
 Assert list of Onhand after execute in case having multi-product types until success
     [Arguments]    ${list_product_code}    ${list_product_type}    ${list_result_onhand}
@@ -497,8 +512,9 @@ Assert imei not avaiable in SerialImei tab
     ${get_product_id}    Get data from API    ${endpoint_pr}    ${jsonpath_productid}
     ${endpoint_imei_tab_by_productid}    Format String    ${endpoint_imei_tab}    ${get_product_id}
     ${list_imei}    Get raw data from API    ${endpoint_imei_tab_by_productid}    $..SerialNumber
-    : FOR    ${item_imei_ex}    IN    @{list_imei_ex}
-    \    List Should Not Contain Value    ${list_imei}    ${item_imei_ex}
+    FOR    ${item_imei_ex}    IN    @{list_imei_ex}
+        List Should Not Contain Value    ${list_imei}    ${item_imei_ex}
+    END
 
 Get Cost and string-Imei OnHand frm API
     [Arguments]    ${input_mahang}
@@ -651,8 +667,9 @@ Assert imei not avaiable in SerialImei tab by BranchName
     ${get_product_id}    Get data from API    ${endpoint_pr}    ${jsonpath_productid}
     ${endpoint_imei_tab_by_productid}    Format String    ${endpoint_imei_tab}    ${get_product_id}
     ${list_imei}    Get raw data from API by BranchID    ${get_branch_id}    ${endpoint_imei_tab_by_productid}    $..SerialNumber
-    : FOR    ${item_imei_ex}    IN    @{list_imei_ex}
-    \    List Should Not Contain Value    ${list_imei}    ${item_imei_ex}
+    FOR    ${item_imei_ex}    IN    @{list_imei_ex}
+        List Should Not Contain Value    ${list_imei}    ${item_imei_ex}
+    END
 
 Get Cost and Onhand of Unit frm API by Branch
     [Arguments]    ${input_productcode}    ${input_branch_name}
@@ -708,10 +725,11 @@ Get list dvqd by list products
     ${list_dvqd_unit}    Create list
     ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${resp1.bodyjson}    Get Request and return body    ${endpoint_pr}
-    : FOR    ${item_product}    IN ZIP    ${input_list_product_code}
-    \    ${jsonpath_dvqd}    Format String    $.Data[?(@.Code == "{0}")].ConversionValue    ${item_product}
-    \    ${dvqd}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_dvqd}
-    \    Append to List    ${list_dvqd_unit}    ${dvqd}
+    FOR    ${item_product}    IN ZIP    ${input_list_product_code}
+        ${jsonpath_dvqd}    Format String    $.Data[?(@.Code == "{0}")].ConversionValue    ${item_product}
+        ${dvqd}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_dvqd}
+        Append to List    ${list_dvqd_unit}    ${dvqd}
+    END
     Return From Keyword     ${list_dvqd_unit}
 
 Validate product history frm API
@@ -757,15 +775,16 @@ Get list product type and ending stock of service frm API
     ${list_tonkho_service}    Create List
     ${endpoint_hh}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_hh}
-    : FOR    ${item_ma_hh}    IN    @{list_sp}
-    \    ${jsonpath_id_hh}    Format String    $.Data[?(@.Code == '{0}')].Id    ${item_ma_hh}
-    \    ${get_id_hh}    Get data from response json    ${get_resp}    ${jsonpath_id_hh}
-    \    ${endpoint_thekho_in_product}    Format String    ${endpoint_thekho}    ${get_id_hh}    ${BRANCH_ID}
-    \    ${jsonpath_productype}    Format String    $..Data[?(@.Code == '{0}')].ProductType    ${item_ma_hh}
-    \    ${get_product_type}    Get data from response json    ${get_resp}    ${jsonpath_productype}
-    \    ${get_endingstocks}    Get data from API    ${endpoint_thekho_in_product}    $.Data[0]..EndingStocks
-    \    Append To List    ${list_product_type}    ${get_product_type}
-    \    Append To List    ${list_tonkho_service}    ${get_endingstocks}
+    FOR    ${item_ma_hh}    IN    @{list_sp}
+        ${jsonpath_id_hh}    Format String    $.Data[?(@.Code == '{0}')].Id    ${item_ma_hh}
+        ${get_id_hh}    Get data from response json    ${get_resp}    ${jsonpath_id_hh}
+        ${endpoint_thekho_in_product}    Format String    ${endpoint_thekho}    ${get_id_hh}    ${BRANCH_ID}
+        ${jsonpath_productype}    Format String    $..Data[?(@.Code == '{0}')].ProductType    ${item_ma_hh}
+        ${get_product_type}    Get data from response json    ${get_resp}    ${jsonpath_productype}
+        ${get_endingstocks}    Get data from API    ${endpoint_thekho_in_product}    $.Data[0]..EndingStocks
+        Append To List    ${list_product_type}    ${get_product_type}
+        Append To List    ${list_tonkho_service}    ${get_endingstocks}
+    END
     Return From Keyword    ${list_product_type}    ${list_tonkho_service}
 
 Get list product type and ending stock of service with other branch
@@ -776,15 +795,16 @@ Get list product type and ending stock of service with other branch
     ${get_branch_id}    Get BranchID by BranchName    ${input_ten_branch}
     ${endpoint_hh}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${get_branch_id}
     ${get_resp}    Get Request and return body    ${endpoint_hh}
-    : FOR    ${item_ma_hh}    IN    @{list_sp}
-    \    ${jsonpath_id_hh}    Format String    $.Data[?(@.Code == '{0}')].Id    ${item_ma_hh}
-    \    ${get_id_hh}    Get data from response json    ${get_resp}    ${jsonpath_id_hh}
-    \    ${endpoint_thekho_in_product}    Format String    ${endpoint_thekho}    ${get_id_hh}    ${get_branch_id}
-    \    ${jsonpath_productype}    Format String    $..Data[?(@.Code == '{0}')].ProductType    ${item_ma_hh}
-    \    ${get_product_type}    Get data from response json    ${get_resp}    ${jsonpath_productype}
-    \    ${get_endingstocks}    Get data from API    ${endpoint_thekho_in_product}    $.Data[0]..EndingStocks
-    \    Append To List    ${list_product_type}    ${get_product_type}
-    \    Append To List    ${list_tonkho_service}    ${get_endingstocks}
+    FOR    ${item_ma_hh}    IN    @{list_sp}
+        ${jsonpath_id_hh}    Format String    $.Data[?(@.Code == '{0}')].Id    ${item_ma_hh}
+        ${get_id_hh}    Get data from response json    ${get_resp}    ${jsonpath_id_hh}
+        ${endpoint_thekho_in_product}    Format String    ${endpoint_thekho}    ${get_id_hh}    ${get_branch_id}
+        ${jsonpath_productype}    Format String    $..Data[?(@.Code == '{0}')].ProductType    ${item_ma_hh}
+        ${get_product_type}    Get data from response json    ${get_resp}    ${jsonpath_productype}
+        ${get_endingstocks}    Get data from API    ${endpoint_thekho_in_product}    $.Data[0]..EndingStocks
+        Append To List    ${list_product_type}    ${get_product_type}
+        Append To List    ${list_tonkho_service}    ${get_endingstocks}
+    END
     Return From Keyword    ${list_product_type}    ${list_tonkho_service}
 
 Assert Onhand after execute
@@ -831,31 +851,35 @@ Get list of Combo material product codes and actual sale quantity
     ${list_material_product_code}    Get Value From Json    ${resp.material}    $.Data..MaterialCode
     ${list_material_quantity}    Get Value From Json    ${resp.material}    $.Data..Quantity
     ${index}    Set Variable    -1
-    : FOR    ${item_in_materiallist}    IN    @{list_material_quantity}
-    \    ${index}    Evaluate    ${index} + 1
-    \    ${item_quantity}    Get From List    ${list_material_quantity}    ${index}
-    \    ${item_actualsale}    Multiplication    ${item_quantity}    ${input_combo_sale_quantity}
-    \    Append to list    ${list_actual_sale_quantity}    ${item_actualsale}
+    FOR    ${item_in_materiallist}    IN    @{list_material_quantity}
+        ${index}    Evaluate    ${index} + 1
+        ${item_quantity}    Get From List    ${list_material_quantity}    ${index}
+        ${item_actualsale}    Multiplication    ${item_quantity}    ${input_combo_sale_quantity}
+        Append to list    ${list_actual_sale_quantity}    ${item_actualsale}
+    END
     Return From Keyword    ${list_material_product_code}    ${list_actual_sale_quantity}
 
 Assert Onhand before execute in List
     [Arguments]    ${list_product}    ${invoice_code}    ${list_result_onhand}
     [Timeout]    5 minutes
-    : FOR    ${item_product}    ${item_result_onhand}    IN ZIP    ${list_product}    ${list_result_onhand}
-    \    Assert Onhand after execute    ${item_product}    ${invoice_code}    ${item_result_onhand}
+    FOR    ${item_product}    ${item_result_onhand}    IN ZIP    ${list_product}    ${list_result_onhand}
+        Assert Onhand after execute    ${item_product}    ${invoice_code}    ${item_result_onhand}
+    END
 
 Assert list by list of Onhand after execute
     [Arguments]    ${list_product}    ${list_result_onhand}
     [Timeout]    5 minutes
-    : FOR    ${item_list_product}    ${item_list_result_onhand}    IN ZIP    ${list_product}    ${list_result_onhand}
-    \    Assert list of Onhand after execute    ${item_list_product}    ${item_list_result_onhand}
+    FOR    ${item_list_product}    ${item_list_result_onhand}    IN ZIP    ${list_product}    ${list_result_onhand}
+        Assert list of Onhand after execute    ${item_list_product}    ${item_list_result_onhand}
+    END
 
 Assert values in Stock Card in List
     [Arguments]    ${ma_phieu}    ${list_product}    ${list_onhand}    ${list_num}
     [Timeout]    3 minute
-    : FOR    ${item_pr}    ${item_onhand}    ${item_num}    IN ZIP    ${list_product}    ${list_onhand}
+    FOR    ${item_pr}    ${item_onhand}    ${item_num}    IN ZIP    ${list_product}    ${list_onhand}
     ...    ${list_num}
-    \    Assert values in Stock Card    ${ma_phieu}    ${item_pr}    ${item_onhand}    ${item_num}
+        Assert values in Stock Card    ${ma_phieu}    ${item_pr}    ${item_onhand}    ${item_num}
+    END
 
 Assert values in Stock Card incase service product
     [Arguments]    ${ma_phieu}    ${ma_hh}    ${input_num}
@@ -898,16 +922,17 @@ Get list of master products and its quantity from unit product list
     ${list_master_product_quan}    Create list
     ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_danhmuc_hh_co_dvt}
-    : FOR    ${item_unit_product}    ${item_unit_quan}    IN ZIP    ${input_unit_product_list}    ${input_unit_product_quan_list}
-    \    ${jsonpath_id_hh_cb}    Format String    $..Data[?(@.Code == '{0}')].MasterUnitId    ${item_unit_product}
-    \    ${get_id_hh_cb}    Get data from response json    ${get_resp}    ${jsonpath_id_hh_cb}
-    \    ${jsonpath_ma_hh_cb}    Format String    $..Data[?(@.Id == {0})].Code    ${get_id_hh_cb}
-    \    ${jsonpath_dvqd}    Format String    $.Data[?(@.Code == "{0}")].ConversionValue    ${item_unit_product}
-    \    ${conversion_value}    Get data from response json    ${get_resp}    ${jsonpath_dvqd}
-    \    ${get_ma_hh_cb}    Get data from response json    ${get_resp}    ${jsonpath_ma_hh_cb}
-    \    ${item_master_quan}    Multiplication    ${item_unit_quan}    ${conversion_value}
-    \    Append to list    ${list_master_product}    ${get_ma_hh_cb}
-    \    Append to list    ${list_master_product_quan}    ${item_master_quan}
+    FOR    ${item_unit_product}    ${item_unit_quan}    IN ZIP    ${input_unit_product_list}    ${input_unit_product_quan_list}
+        ${jsonpath_id_hh_cb}    Format String    $..Data[?(@.Code == '{0}')].MasterUnitId    ${item_unit_product}
+        ${get_id_hh_cb}    Get data from response json    ${get_resp}    ${jsonpath_id_hh_cb}
+        ${jsonpath_ma_hh_cb}    Format String    $..Data[?(@.Id == {0})].Code    ${get_id_hh_cb}
+        ${jsonpath_dvqd}    Format String    $.Data[?(@.Code == "{0}")].ConversionValue    ${item_unit_product}
+        ${conversion_value}    Get data from response json    ${get_resp}    ${jsonpath_dvqd}
+        ${get_ma_hh_cb}    Get data from response json    ${get_resp}    ${jsonpath_ma_hh_cb}
+        ${item_master_quan}    Multiplication    ${item_unit_quan}    ${conversion_value}
+        Append to list    ${list_master_product}    ${get_ma_hh_cb}
+        Append to list    ${list_master_product_quan}    ${item_master_quan}
+    END
     Return From Keyword    ${list_master_product}    ${list_master_product_quan}
 
 Get list master product and its quantity from unit product
@@ -929,11 +954,12 @@ Get list jsonpath product frm list product
     [Timeout]    3 minutes
     ${list_jsonpath_id_sp}    Create List
     ${list_jsonpath_giaban}    Create List
-    : FOR    ${ma_hh}    IN    @{list_product}
-    \    ${jsonpath_id_sp}    Format String    $..Data[?(@.Code == '{0}')].Id    ${ma_hh}
-    \    ${jsonpath_gia_ban}    Format String    $..Data[?(@.Code == '{0}')].BasePrice    ${ma_hh}
-    \    Append To List    ${list_jsonpath_id_sp}    ${jsonpath_id_sp}
-    \    Append To List    ${list_jsonpath_giaban}    ${jsonpath_gia_ban}
+    FOR    ${ma_hh}    IN    @{list_product}
+        ${jsonpath_id_sp}    Format String    $..Data[?(@.Code == '{0}')].Id    ${ma_hh}
+        ${jsonpath_gia_ban}    Format String    $..Data[?(@.Code == '{0}')].BasePrice    ${ma_hh}
+        Append To List    ${list_jsonpath_id_sp}    ${jsonpath_id_sp}
+        Append To List    ${list_jsonpath_giaban}    ${jsonpath_gia_ban}
+    END
     Return From Keyword    ${list_jsonpath_id_sp}    ${list_jsonpath_giaban}
 
 Get product info frm list jsonpath product have discount product
@@ -942,15 +968,16 @@ Get product info frm list jsonpath product have discount product
     ${list_id_sp}    Create List
     ${list_result_ggsp}    Create List
     ${list_giaban}    Create List
-    : FOR    ${jsonpath_id_sp}    ${jsonpath_giaban}    ${giamgia_sp}    IN ZIP    ${list_jsonpath_id_sp}    ${list_jsonpath_giaban}
+    FOR    ${jsonpath_id_sp}    ${jsonpath_giaban}    ${giamgia_sp}    IN ZIP    ${list_jsonpath_id_sp}    ${list_jsonpath_giaban}
     ...    ${list_ggsp}
-    \    ${get_id_sp}    Get data from response json    ${get_resp_product}    ${jsonpath_id_sp}
-    \    ${get_gia_ban}    Get data from response json    ${get_resp_product}    ${jsonpath_giaban}
-    \    ${result_ggsp}    Run Keyword If    0 < ${giamgia_sp} < 100    Convert % discount to VND    ${get_gia_ban}    ${giamgia_sp}
-    \    ...    ELSE    Set Variable    ${giamgia_sp}
-    \    Append To List    ${list_giaban}    ${get_gia_ban}
-    \    Append To List    ${list_result_ggsp}    ${result_ggsp}
-    \    Append To List    ${list_id_sp}    ${get_id_sp}
+        ${get_id_sp}    Get data from response json    ${get_resp_product}    ${jsonpath_id_sp}
+        ${get_gia_ban}    Get data from response json    ${get_resp_product}    ${jsonpath_giaban}
+        ${result_ggsp}    Run Keyword If    0 < ${giamgia_sp} < 100    Convert % discount to VND    ${get_gia_ban}    ${giamgia_sp}
+        ...    ELSE    Set Variable    ${giamgia_sp}
+        Append To List    ${list_giaban}    ${get_gia_ban}
+        Append To List    ${list_result_ggsp}    ${result_ggsp}
+        Append To List    ${list_id_sp}    ${get_id_sp}
+    END
     Return From Keyword    ${list_giaban}    ${list_result_ggsp}    ${list_id_sp}
 
 Get product info frm list jsonpath product
@@ -958,11 +985,12 @@ Get product info frm list jsonpath product
     [Timeout]    20 minutes
     ${list_giaban}    Create List
     ${list_id_sp}    Create List
-    : FOR    ${jsonpath_id_sp}    ${jsonpath_gia_ban}    IN ZIP    ${list_jsonpath_id_sp}    ${list_jsonpath_gia_ban}
-    \    ${get_id_sp}    Get data from response json    ${get_resp_product}    ${jsonpath_id_sp}
-    \    ${get_gia_ban}    Get data from response json    ${get_resp_product}    ${jsonpath_gia_ban}
-    \    Append To List    ${list_giaban}    ${get_gia_ban}
-    \    Append To List    ${list_id_sp}    ${get_id_sp}
+    FOR    ${jsonpath_id_sp}    ${jsonpath_gia_ban}    IN ZIP    ${list_jsonpath_id_sp}    ${list_jsonpath_gia_ban}
+        ${get_id_sp}    Get data from response json    ${get_resp_product}    ${jsonpath_id_sp}
+        ${get_gia_ban}    Get data from response json    ${get_resp_product}    ${jsonpath_gia_ban}
+        Append To List    ${list_giaban}    ${get_gia_ban}
+        Append To List    ${list_id_sp}    ${get_id_sp}
+    END
     Return From Keyword    ${list_giaban}    ${list_id_sp}
 
 Get product info and new price frm list product
@@ -971,14 +999,15 @@ Get product info and new price frm list product
     ${list_giaban}    Create List
     ${list_result_ggsp}    Create List
     ${list_id_sp}    Create List
-    : FOR    ${jsonpath_id_sp}    ${jsonpath_gia_ban}    ${input_giamoi}    IN ZIP    ${list_jsonpath_id_sp}    ${list_jsonpath_gia_ban}
+    FOR    ${jsonpath_id_sp}    ${jsonpath_gia_ban}    ${input_giamoi}    IN ZIP    ${list_jsonpath_id_sp}    ${list_jsonpath_gia_ban}
     ...    ${list_giamoi}
-    \    ${get_id_sp}    Get data from response json    ${get_resp_product}    ${jsonpath_id_sp}
-    \    ${get_gia_ban}    Get data from response json    ${get_resp_product}    ${jsonpath_gia_ban}
-    \    ${result_ggsp}    Minus and round 2    ${get_gia_ban}    ${input_giamoi}
-    \    Append To List    ${list_giaban}    ${get_gia_ban}
-    \    Append To List    ${list_result_ggsp}    ${result_ggsp}
-    \    Append To List    ${list_id_sp}    ${get_id_sp}
+        ${get_id_sp}    Get data from response json    ${get_resp_product}    ${jsonpath_id_sp}
+        ${get_gia_ban}    Get data from response json    ${get_resp_product}    ${jsonpath_gia_ban}
+        ${result_ggsp}    Minus and round 2    ${get_gia_ban}    ${input_giamoi}
+        Append To List    ${list_giaban}    ${get_gia_ban}
+        Append To List    ${list_result_ggsp}    ${result_ggsp}
+        Append To List    ${list_id_sp}    ${get_id_sp}
+    END
     Return From Keyword    ${list_giaban}    ${list_result_ggsp}    ${list_id_sp}
 
 Get product name and price frm API
@@ -1032,11 +1061,12 @@ Get list order summary frm product API
     ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_danhmuc_hh_co_dvt}
     ${list_tong_dh}    Create List
-    : FOR    ${input_mahang}    IN    @{list_hanghoa}
-    \    ${jsonpath_tong_dh}    Format String    $..Data[?(@.Code=="{0}")].Reserved    ${input_mahang}
-    \    ${get_tong_dh_string}    Get data from response json    ${get_resp}    ${jsonpath_tong_dh}
-    \    ${get_ordersummary}    Convert To Number    ${get_tong_dh_string}
-    \    Append To List    ${list_tong_dh}    ${get_ordersummary}
+    FOR    ${input_mahang}    IN    @{list_hanghoa}
+        ${jsonpath_tong_dh}    Format String    $..Data[?(@.Code=="{0}")].Reserved    ${input_mahang}
+        ${get_tong_dh_string}    Get data from response json    ${get_resp}    ${jsonpath_tong_dh}
+        ${get_ordersummary}    Convert To Number    ${get_tong_dh_string}
+        Append To List    ${list_tong_dh}    ${get_ordersummary}
+    END
     Return From Keyword    ${list_tong_dh}
 
 Get order summary frm product API
@@ -1054,11 +1084,12 @@ Get list result order summary frm product API
     ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_danhmuc_hh_co_dvt}
     ${list_tong_dh}    Create List
-    : FOR    ${input_mahang}    ${input_soluong}    IN ZIP    ${list_hanghoa}    ${list_nums}
-    \    ${jsonpath_tong_dh}    Format String    $..Data[?(@.Code=="{0}")].Reserved    ${input_mahang}
-    \    ${get_tong_dh}    Get data from response json    ${get_resp}    ${jsonpath_tong_dh}
-    \    ${result_tong_dh}    Sum    ${get_tong_dh}    ${input_soluong}
-    \    Append To List    ${list_tong_dh}    ${result_tong_dh}
+    FOR    ${input_mahang}    ${input_soluong}    IN ZIP    ${list_hanghoa}    ${list_nums}
+        ${jsonpath_tong_dh}    Format String    $..Data[?(@.Code=="{0}")].Reserved    ${input_mahang}
+        ${get_tong_dh}    Get data from response json    ${get_resp}    ${jsonpath_tong_dh}
+        ${result_tong_dh}    Sum    ${get_tong_dh}    ${input_soluong}
+        Append To List    ${list_tong_dh}    ${result_tong_dh}
+    END
     Return From Keyword    ${list_tong_dh}
 
 Get list order summary incase delete product
@@ -1068,11 +1099,12 @@ Get list order summary incase delete product
     ${get_resp}    Get Request and return body    ${endpoint_danhmuc_hh_co_dvt}
     ${list_soluong_in_hd}    Get list quantity by order code    ${input_ma_dh}    ${list_hanghoa}
     ${list_tong_dh}    Create List
-    : FOR    ${input_mahang}    ${item_soluong}    IN ZIP    ${list_hanghoa}    ${list_soluong_in_hd}
-    \    ${jsonpath_tong_dh}    Format String    $..Data[?(@.Code=="{0}")].Reserved    ${input_mahang}
-    \    ${get_tong_dh}    Get data from response json    ${get_resp}    ${jsonpath_tong_dh}
-    \    ${result_tong_dh}    Minus    ${get_tong_dh}    ${item_soluong}
-    \    Append To List    ${list_tong_dh}    ${result_tong_dh}
+    FOR    ${input_mahang}    ${item_soluong}    IN ZIP    ${list_hanghoa}    ${list_soluong_in_hd}
+        ${jsonpath_tong_dh}    Format String    $..Data[?(@.Code=="{0}")].Reserved    ${input_mahang}
+        ${get_tong_dh}    Get data from response json    ${get_resp}    ${jsonpath_tong_dh}
+        ${result_tong_dh}    Minus    ${get_tong_dh}    ${item_soluong}
+        Append To List    ${list_tong_dh}    ${result_tong_dh}
+    END
     Return From Keyword    ${list_tong_dh}
 
 Computation price incase discount by product code
@@ -1091,12 +1123,13 @@ Get list onhand frm API
     ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_pr}
     ${list_onhand}    Create List
-    : FOR    ${input_mahang}    IN    @{list_product}
-    \    ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_mahang}
-    \    ${ton}    Get data from response json    ${get_resp}    ${jsonpath_ton}
-    \    ${ton}    Convert To Number    ${ton}
-    \    ${ton}    Evaluate    round(${ton}, 3)
-    \    Append to list    ${list_onhand}    ${ton}
+    FOR    ${input_mahang}    IN    @{list_product}
+        ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_mahang}
+        ${ton}    Get data from response json    ${get_resp}    ${jsonpath_ton}
+        ${ton}    Convert To Number    ${ton}
+        ${ton}    Evaluate    round(${ton}, 3)
+        Append to list    ${list_onhand}    ${ton}
+    END
     Return From Keyword    ${list_onhand}
 
 Get list onhand with other branch
@@ -1106,12 +1139,13 @@ Get list onhand with other branch
     ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${get_branch_id}
     ${get_resp}    Get Request and return body    ${endpoint_pr}
     ${list_onhand}    Create List
-    : FOR    ${input_mahang}    IN    @{list_product}
-    \    ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_mahang}
-    \    ${ton}    Get data from response json    ${get_resp}    ${jsonpath_ton}
-    \    ${ton}    Convert To Number    ${ton}
-    \    ${ton}    Evaluate    round(${ton}, 3)
-    \    Append to list    ${list_onhand}    ${ton}
+    FOR    ${input_mahang}    IN    @{list_product}
+        ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_mahang}
+        ${ton}    Get data from response json    ${get_resp}    ${jsonpath_ton}
+        ${ton}    Convert To Number    ${ton}
+        ${ton}    Evaluate    round(${ton}, 3)
+        Append to list    ${list_onhand}    ${ton}
+    END
     Return From Keyword    ${list_onhand}
 
 Get onhand frm API
@@ -1142,10 +1176,11 @@ Get list gia tri quy doi frm product API
     ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_pr}
     ${list_giatri_quydoi}    Create List
-    : FOR    ${item_product}    IN    @{list_product}
-    \    ${jsonpath_giatri_quydoi}    Format String    $.Data[?(@.Code == "{0}")].ConversionValue    ${item_product}
-    \    ${get_giatri_quydoi_in_hd}    Get data from response json    ${get_resp}    ${jsonpath_giatri_quydoi}
-    \    Append To List    ${list_giatri_quydoi}    ${get_giatri_quydoi_in_hd}
+    FOR    ${item_product}    IN    @{list_product}
+        ${jsonpath_giatri_quydoi}    Format String    $.Data[?(@.Code == "{0}")].ConversionValue    ${item_product}
+        ${get_giatri_quydoi_in_hd}    Get data from response json    ${get_resp}    ${jsonpath_giatri_quydoi}
+        Append To List    ${list_giatri_quydoi}    ${get_giatri_quydoi_in_hd}
+    END
     Return From Keyword    ${list_giatri_quydoi}
 
 Get list of Onhand and Base price - Conversation values by searching product API
@@ -1156,16 +1191,17 @@ Get list of Onhand and Base price - Conversation values by searching product API
     ${list_dvqd_unit}    Create list
     ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${resp1bodyjson}    Get Request and return body    ${endpoint_pr}
-    : FOR    ${item_product}    IN ZIP    ${input_list_product_code}
-    \    ${jsonpath_giaban}    Format String    $.Data[?(@.Code == "{0}")].BasePrice    ${item_product}
-    \    ${jsonpath_tonkho}    Format String    $.Data[?(@.Code == "{0}")].OnHand    ${item_product}
-    \    ${jsonpath_dvqd}    Format String    $.Data[?(@.Code == "{0}")].ConversionValue    ${item_product}
-    \    ${giaban}    Get data from response json    ${resp1bodyjson}    ${jsonpath_giaban}
-    \    ${ton}    Get data from response json    ${resp1bodyjson}    ${jsonpath_tonkho}
-    \    ${dvqd}    Get data from response json    ${resp1bodyjson}    ${jsonpath_dvqd}
-    \    Append to List    ${list_baseprice_unit}    ${giaban}
-    \    Append to List    ${list_onhand_unit}    ${ton}
-    \    Append to List    ${list_dvqd_unit}    ${dvqd}
+    FOR    ${item_product}    IN ZIP    ${input_list_product_code}
+        ${jsonpath_giaban}    Format String    $.Data[?(@.Code == "{0}")].BasePrice    ${item_product}
+        ${jsonpath_tonkho}    Format String    $.Data[?(@.Code == "{0}")].OnHand    ${item_product}
+        ${jsonpath_dvqd}    Format String    $.Data[?(@.Code == "{0}")].ConversionValue    ${item_product}
+        ${giaban}    Get data from response json    ${resp1bodyjson}    ${jsonpath_giaban}
+        ${ton}    Get data from response json    ${resp1bodyjson}    ${jsonpath_tonkho}
+        ${dvqd}    Get data from response json    ${resp1bodyjson}    ${jsonpath_dvqd}
+        Append to List    ${list_baseprice_unit}    ${giaban}
+        Append to List    ${list_onhand_unit}    ${ton}
+        Append to List    ${list_dvqd_unit}    ${dvqd}
+    END
     Return From Keyword    ${list_baseprice_unit}    ${list_onhand_unit}    ${list_dvqd_unit}
 
 Get Stock Card Lot in tab Lo - HSD frm API
@@ -1249,18 +1285,19 @@ Get list of Onhand, LatestPurchasePrice and Cost frm API
     ${list_cost}    Create List
     ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${resp1.bodyjson}    Get Request and return body    ${endpoint_pr}
-    : FOR    ${item_product}    IN ZIP    ${list_product_code}
-    \    ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${item_product}
-    \    ${jsonpath_gianhapcuoi}    Format String    $..Data[?(@.Code=="{0}")].LatestPurchasePrice    ${item_product}
-    \    ${jsonpath_giavon}    Format String    $..Data[?(@.Code=="{0}")].Cost    ${item_product}
-    \    ${ton}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_ton}
-    \    ${ton}    Convert To Number    ${ton}
-    \    ${ton}    Evaluate    round(${ton}, 3)
-    \    ${gianhapcuoi}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_gianhapcuoi}
-    \    ${giavon}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_giavon}
-    \    Append to list    ${list_onhand}    ${ton}
-    \    Append to list    ${list_latestprice}    ${gianhapcuoi}
-    \    Append to list    ${list_cost}    ${giavon}
+    FOR    ${item_product}    IN ZIP    ${list_product_code}
+        ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${item_product}
+        ${jsonpath_gianhapcuoi}    Format String    $..Data[?(@.Code=="{0}")].LatestPurchasePrice    ${item_product}
+        ${jsonpath_giavon}    Format String    $..Data[?(@.Code=="{0}")].Cost    ${item_product}
+        ${ton}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_ton}
+        ${ton}    Convert To Number    ${ton}
+        ${ton}    Evaluate    round(${ton}, 3)
+        ${gianhapcuoi}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_gianhapcuoi}
+        ${giavon}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_giavon}
+        Append to list    ${list_onhand}    ${ton}
+        Append to list    ${list_latestprice}    ${gianhapcuoi}
+        Append to list    ${list_cost}    ${giavon}
+    END
     Return From Keyword    ${list_onhand}    ${list_latestprice}    ${list_cost}
 
 Get list of Onhand, LastestPurchasePrice and Cost - Conversation values by searching product API
@@ -1272,51 +1309,55 @@ Get list of Onhand, LastestPurchasePrice and Cost - Conversation values by searc
     ${list_dvqd_unit}    Create list
     ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${resp1.bodyjson}    Get Request and return body    ${endpoint_pr}
-    : FOR    ${item_product}    IN ZIP    ${input_list_product_code}
-    \    ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${item_product}
-    \    ${jsonpath_gianhapcuoi}    Format String    $..Data[?(@.Code=="{0}")].LatestPurchasePrice    ${item_product}
-    \    ${jsonpath_giavon}    Format String    $..Data[?(@.Code=="{0}")].Cost    ${item_product}
-    \    ${jsonpath_dvqd}    Format String    $.Data[?(@.Code == "{0}")].ConversionValue    ${item_product}
-    \    ${ton}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_ton}
-    \    ${ton}    Convert To Number    ${ton}
-    \    ${ton}    Evaluate    round(${ton}, 3)
-    \    ${gianhapcuoi}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_gianhapcuoi}
-    \    ${giavon}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_giavon}
-    \    ${dvqd}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_dvqd}
-    \    Append to list    ${list_onhand}    ${ton}
-    \    Append to list    ${list_latestprice}    ${gianhapcuoi}
-    \    Append to list    ${list_cost}    ${giavon}
-    \    Append to List    ${list_dvqd_unit}    ${dvqd}
+    FOR    ${item_product}    IN ZIP    ${input_list_product_code}
+        ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${item_product}
+        ${jsonpath_gianhapcuoi}    Format String    $..Data[?(@.Code=="{0}")].LatestPurchasePrice    ${item_product}
+        ${jsonpath_giavon}    Format String    $..Data[?(@.Code=="{0}")].Cost    ${item_product}
+        ${jsonpath_dvqd}    Format String    $.Data[?(@.Code == "{0}")].ConversionValue    ${item_product}
+        ${ton}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_ton}
+        ${ton}    Convert To Number    ${ton}
+        ${ton}    Evaluate    round(${ton}, 3)
+        ${gianhapcuoi}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_gianhapcuoi}
+        ${giavon}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_giavon}
+        ${dvqd}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_dvqd}
+        Append to list    ${list_onhand}    ${ton}
+        Append to list    ${list_latestprice}    ${gianhapcuoi}
+        Append to list    ${list_cost}    ${giavon}
+        Append to List    ${list_dvqd_unit}    ${dvqd}
+    END
     Return From Keyword    ${list_onhand}    ${list_latestprice}    ${list_cost}    ${list_dvqd_unit}
 
 Assert list of onhand, cost, latestpurchaseprice af execute
     [Arguments]    ${list_prs}    ${list_result_onhand}    ${list_result_cost}    ${list_result_latestprice}
     [Timeout]    5 minutes
     ${get_list_onhand_af}    ${get_list_latestprice_af}    ${get_list_cost_af}    Get list of Onhand, LatestPurchasePrice and Cost frm API    ${list_prs}
-    : FOR    ${item_pr}    ${item_result_onhand}    ${item_result_cost}    ${item_result_latestprice}    ${item_onhand_af}    ${item_cost_af}
+    FOR    ${item_pr}    ${item_result_onhand}    ${item_result_cost}    ${item_result_latestprice}    ${item_onhand_af}    ${item_cost_af}
     ...    ${item_latestprice_af}    IN ZIP    ${list_prs}    ${list_result_onhand}    ${list_result_cost}    ${list_result_latestprice}
     ...    ${get_list_onhand_af}    ${get_list_cost_af}    ${get_list_latestprice_af}
-    \    Should Be Equal As Numbers    ${item_result_onhand}    ${item_onhand_af}
-    \    Should Be Equal As Numbers    ${item_result_latestprice}    ${item_latestprice_af}
-    \    ${chenh_lech}        Minus    ${item_cost_af}     ${item_result_cost}
-    \    ${chenh_lech}      Evaluate    abs(${chenh_lech})
-    \    Run Keyword If    ${chenh_lech}>0.15    Fail    Lệch giá vốn hàng ${item_pr}
+        Should Be Equal As Numbers    ${item_result_onhand}    ${item_onhand_af}
+        Should Be Equal As Numbers    ${item_result_latestprice}    ${item_latestprice_af}
+        ${chenh_lech}        Minus    ${item_cost_af}     ${item_result_cost}
+        ${chenh_lech}      Evaluate    abs(${chenh_lech})
+        Run Keyword If    ${chenh_lech}>0.15    Fail    Lệch giá vốn hàng ${item_pr}
+    END
 
 Assert list of onhand, cost af execute
     [Arguments]    ${list_prs}    ${list_result_onhand}    ${list_result_cost}
     ${list_result_cost_af_ex}    ${list_result_onhand_af_ex}    Get list cost - onhand frm API    ${list_prs}
-    : FOR    ${item_pr}   ${item_result_cost}    ${item_cost_af}    ${item_result_onhand}    ${item_onhand_af}    IN ZIP   ${list_prs}     ${list_result_cost}
+    FOR    ${item_pr}   ${item_result_cost}    ${item_cost_af}    ${item_result_onhand}    ${item_onhand_af}    IN ZIP   ${list_prs}     ${list_result_cost}
     ...    ${list_result_cost_af_ex}    ${list_result_onhand}    ${list_result_onhand_af_ex}
-    \    Should Be Equal As Numbers    ${item_result_onhand}    ${item_onhand_af}
-    \    ${chenh_lech}        Minus    ${item_cost_af}     ${item_result_cost}
-    \    ${chenh_lech}      Evaluate    abs(${chenh_lech})
-    \    Run Keyword If    ${chenh_lech}>0.15    Fail    Lệch giá vốn hàng ${item_pr}
+        Should Be Equal As Numbers    ${item_result_onhand}    ${item_onhand_af}
+        ${chenh_lech}        Minus    ${item_cost_af}     ${item_result_cost}
+        ${chenh_lech}      Evaluate    abs(${chenh_lech})
+        Run Keyword If    ${chenh_lech}>0.15    Fail    Lệch giá vốn hàng ${item_pr}
+    END
 
 Assert list on order af execute
     [Arguments]    ${list_prs}    ${list_on_order}
     ${get_list_actual_on_order_af}    Get list on order frm API    ${list_prs}
-    : FOR    ${item_pr}   ${item_on_order}    ${item_actual_on_order}    IN ZIP    ${list_prs}    ${list_on_order}    ${get_list_actual_on_order_af}
-    \    Should Be Equal As Numbers    ${item_on_order}    ${item_actual_on_order}
+    FOR    ${item_pr}   ${item_on_order}    ${item_actual_on_order}    IN ZIP    ${list_prs}    ${list_on_order}    ${get_list_actual_on_order_af}
+        Should Be Equal As Numbers    ${item_on_order}    ${item_actual_on_order}
+    END
 
 Assert lodate is not avaiable in tab Lo - HSD
     [Arguments]    ${input_product}    @{list_tenlo_ex}
@@ -1326,8 +1367,9 @@ Assert lodate is not avaiable in tab Lo - HSD
     ${get_id_sp}    Get data from API    ${endpoint_pr}    ${jsonpath_id_sp}
     ${endpoint_lodate}    Format String    ${endpoint_batchexpire_dvt}    ${get_id_sp}    1
     ${list_tenlo}    Get raw data from API    ${endpoint_lodate}    $..BatchName
-    : FOR    ${item_tenlo_ex}    IN    @{list_tenlo_ex}
-    \    List Should Not Contain Value    ${list_tenlo}    ${item_tenlo_ex}
+    FOR    ${item_tenlo_ex}    IN    @{list_tenlo_ex}
+        List Should Not Contain Value    ${list_tenlo}    ${item_tenlo_ex}
+    END
 
 Get lot onhand frm API by Branch Name
     [Arguments]    ${branch_name}    ${input_product}    ${input_tenlo}
@@ -1393,22 +1435,23 @@ Get list order summary - total sale - onhand incase discount by product list
     ${list_giatri_quydoi}    Get list gia tri quy doi frm product API    ${list_product}
     ${get_list_product_type}    ${list_tonkho_service}    Get list product type and ending stock of service frm API    ${list_product}
     ${list_onhand}    Get list onhand frm API    ${list_product}
-    : FOR    ${input_soluong}    ${input_ggsp}    ${get_ton_bf_execute}    ${get_toncuoi_dv_execute}    ${item_giaban}    ${get_product_type}
+    FOR    ${input_soluong}    ${input_ggsp}    ${get_ton_bf_execute}    ${get_toncuoi_dv_execute}    ${item_giaban}    ${get_product_type}
     ...   ${discount_type}    IN ZIP    ${list_soluong}    ${list_ggsp}    ${list_onhand}    ${list_tonkho_service}    ${list_base_price}
     ...    ${get_list_product_type}   ${list_discount_type}
-    \    ${result_toncuoi_hht}    Minus and round 2    ${get_ton_bf_execute}    ${input_soluong}
-    \    ${result_toncuoi_dv}    Minus and round 2    ${get_toncuoi_dv_execute}    ${input_soluong}
-    \    ${result_toncuoi_cb}    Set Variable If    '${get_product_type}' == '1'    0
-    \    ${result_toncuoi_bf}    Set Variable If    '${get_product_type}' == '2'    ${result_toncuoi_hht}    ${result_toncuoi_dv}
-    \    ${result_toncuoi}    Set Variable If    '${get_product_type}' == '1'    ${result_toncuoi_cb}    ${result_toncuoi_bf}
-    \    ${result_giamoi}    Run Keyword If    '${discount_type}' == 'dis'    Price after % discount product    ${item_giaban}    ${input_ggsp}
-    \    ...    ELSE IF    '${discount_type}' == 'disvnd'    Minus and round 2    ${item_giaban}    ${input_ggsp}
-    \    ...    ELSE IF    '${discount_type}' == 'changeup' or '${discount_type}' == 'changedown'   Set Variable   ${input_ggsp}
-    \    ...    ELSE     Set Variable    ${item_giaban}
-    \    ${result_thanhtien}    Multiplication and round    ${result_giamoi}    ${input_soluong}
-    \    Append To List    ${list_tonkho}    ${result_toncuoi}
-    \    Append To List    ${list_thanhtien}    ${result_thanhtien}
-    \    Append To List    ${list_giamoi}    ${result_giamoi}
+        ${result_toncuoi_hht}    Minus and round 2    ${get_ton_bf_execute}    ${input_soluong}
+        ${result_toncuoi_dv}    Minus and round 2    ${get_toncuoi_dv_execute}    ${input_soluong}
+        ${result_toncuoi_cb}    Set Variable If    '${get_product_type}' == '1'    0
+        ${result_toncuoi_bf}    Set Variable If    '${get_product_type}' == '2'    ${result_toncuoi_hht}    ${result_toncuoi_dv}
+        ${result_toncuoi}    Set Variable If    '${get_product_type}' == '1'    ${result_toncuoi_cb}    ${result_toncuoi_bf}
+        ${result_giamoi}    Run Keyword If    '${discount_type}' == 'dis'    Price after % discount product    ${item_giaban}    ${input_ggsp}
+        ...    ELSE IF    '${discount_type}' == 'disvnd'    Minus and round 2    ${item_giaban}    ${input_ggsp}
+        ...    ELSE IF    '${discount_type}' == 'changeup' or '${discount_type}' == 'changedown'   Set Variable   ${input_ggsp}
+        ...    ELSE     Set Variable    ${item_giaban}
+        ${result_thanhtien}    Multiplication and round    ${result_giamoi}    ${input_soluong}
+        Append To List    ${list_tonkho}    ${result_toncuoi}
+        Append To List    ${list_thanhtien}    ${result_thanhtien}
+        Append To List    ${list_giamoi}    ${result_giamoi}
+    END
     Return From Keyword    ${list_tongso_dh_bf_execute}    ${list_tonkho}    ${list_thanhtien}    ${list_giamoi}
 
 Get list total sale - endingstock - cost frm product api
@@ -1418,15 +1461,16 @@ Get list total sale - endingstock - cost frm product api
     ${list_result_toncuoi}    Create List
     ${list_baseprice}    ${list_cost}    ${list_onhand}    ${list_giatri_quydoi}    Get list base price - cost - onhand - gia tri quy doi frm API    ${list_product}
     ${get_list_product_type}    ${list_tonkho_service}    Get list product type and ending stock of service frm API    ${list_product}
-    : FOR    ${item_product}    ${item_nums}    ${item_price}    ${item_onhand}    ${get_giatri_quydoi}    ${get_product_type}
+    FOR    ${item_product}    ${item_nums}    ${item_price}    ${item_onhand}    ${get_giatri_quydoi}    ${get_product_type}
     ...    ${get_tonkho_dv}    IN ZIP    ${list_product}    ${list_nums}    ${list_baseprice}    ${list_onhand}
     ...    ${list_giatri_quydoi}    ${get_list_product_type}    ${list_tonkho_service}
-    \    ${result_thanhtien}    Multiplication and round    ${item_nums}    ${item_price}
-    \    ${result_toncuoi}    Run Keyword If    '${get_giatri_quydoi}' == '1'    Computation and get endingstock frm API    ${item_product}    ${item_nums}
-    \    ...    ${item_onhand}    ${get_product_type}    ${get_tonkho_dv}
-    \    ...    ELSE    Computation and get endingstock for unit product    ${item_product}    ${item_nums}    ${get_giatri_quydoi}
-    \    Append to list    ${list_result_thanhtien}    ${result_thanhtien}
-    \    Append to list    ${list_result_toncuoi}    ${result_toncuoi}
+        ${result_thanhtien}    Multiplication and round    ${item_nums}    ${item_price}
+        ${result_toncuoi}    Run Keyword If    '${get_giatri_quydoi}' == '1'    Computation and get endingstock frm API    ${item_product}    ${item_nums}
+        ...    ${item_onhand}    ${get_product_type}    ${get_tonkho_dv}
+        ...    ELSE    Computation and get endingstock for unit product    ${item_product}    ${item_nums}    ${get_giatri_quydoi}
+        Append to list    ${list_result_thanhtien}    ${result_thanhtien}
+        Append to list    ${list_result_toncuoi}    ${result_toncuoi}
+    END
     Return From Keyword    ${list_result_thanhtien}    ${list_cost}    ${list_result_toncuoi}
 
 Delete product thr API
@@ -1551,13 +1595,14 @@ Get list code basic of product unit
     ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${resp}    Get Request and return body    ${endpoint_pr}
     ${list_pr_cb}     Create List
-    :FOR      ${item_product}     IN ZIP    ${list_product}
-    \     ${jsonpath_id_sp_coban}    Format String    $..Data[?(@.Code=="{0}")].MasterUnitId    ${item_product}
-    \     ${id_sp_coban}    Get data from response json    ${resp}    ${jsonpath_id_sp_coban}
-    \     ${jsonpath_ma_sp_coban}    Format String    $..Data[?(@.Id=={0})].Code    ${id_sp_coban}
-    \     ${ma_sp_coban}    Get data from response json    ${resp}    ${jsonpath_ma_sp_coban}
-    \     ${ma_sp_cb}    Set Variable If    ${id_sp_coban}==0    ${item_product}    ${ma_sp_coban}
-    \     Append to list      ${list_pr_cb}     ${ma_sp_cb}
+    FOR      ${item_product}     IN ZIP    ${list_product}
+         ${jsonpath_id_sp_coban}    Format String    $..Data[?(@.Code=="{0}")].MasterUnitId    ${item_product}
+         ${id_sp_coban}    Get data from response json    ${resp}    ${jsonpath_id_sp_coban}
+         ${jsonpath_ma_sp_coban}    Format String    $..Data[?(@.Id=={0})].Code    ${id_sp_coban}
+         ${ma_sp_coban}    Get data from response json    ${resp}    ${jsonpath_ma_sp_coban}
+         ${ma_sp_cb}    Set Variable If    ${id_sp_coban}==0    ${item_product}    ${ma_sp_coban}
+         Append to list      ${list_pr_cb}     ${ma_sp_cb}
+     END
     Return From Keyword    ${list_pr_cb}
 
 Get product code from MasterProductId
@@ -1577,9 +1622,10 @@ Get list cost - onhand of product unit
     ${get_list_cost_cb_bf}    ${get_list_onhand_cb_bf}    Get list cost - onhand frm API    ${list_pr_cb}
     ${get_list_onhand_actual_bf}    ${get_list_latestprice_actual}    ${get_list_cost_actual_bf}    ${list_dvqd_unit}    Get list of Onhand, LastestPurchasePrice and Cost - Conversation values by searching product API    ${list_pr_qd}
     ${list_cost_qd}    Create List
-    : FOR    ${item_dvqd}    ${item_cost_cb}    IN ZIP    ${list_dvqd_unit}    ${get_list_cost_cb_bf}
-    \    ${result_cost_actual}    Multiplication with price round 2    ${item_cost_cb}    ${item_dvqd}
-    \    Append To List    ${list_cost_qd}    ${result_cost_actual}
+    FOR    ${item_dvqd}    ${item_cost_cb}    IN ZIP    ${list_dvqd_unit}    ${get_list_cost_cb_bf}
+        ${result_cost_actual}    Multiplication with price round 2    ${item_cost_cb}    ${item_dvqd}
+        Append To List    ${list_cost_qd}    ${result_cost_actual}
+    END
     Return From Keyword    ${list_cost_qd}    ${get_list_onhand_actual_bf}
 
 Get list product id thr API
@@ -1587,10 +1633,11 @@ Get list product id thr API
     ${list_id_sp}    Create List
     ${endpoint_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${resp}    Get Request and return body    ${endpoint_hh_co_dvt}
-    : FOR    ${ma_hh}    IN    @{list_product}
-    \    ${jsonpath_id_sp}    Format String    $..Data[?(@.Code == '{0}')].Id    ${ma_hh}
-    \    ${get_prd_id}    Get data from response json    ${resp}    ${jsonpath_id_sp}
-    \    Append To List    ${list_id_sp}    ${get_prd_id}
+    FOR    ${ma_hh}    IN    @{list_product}
+        ${jsonpath_id_sp}    Format String    $..Data[?(@.Code == '{0}')].Id    ${ma_hh}
+        ${get_prd_id}    Get data from response json    ${resp}    ${jsonpath_id_sp}
+        Append To List    ${list_id_sp}    ${get_prd_id}
+    END
     Return From Keyword    ${list_id_sp}
 
 Get product id thr API
@@ -1630,10 +1677,11 @@ Get list imei status thr API
     ${endpoint_hh}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${resp}    Get Request and return body    ${endpoint_hh}
     ${list_imei_status}    Create List
-    : FOR    ${item_pr}    IN ZIP    ${list_prs}
-    \    ${jsonpath_imei_status}    Format String    $..Data[?(@.Code=="{0}")].IsLotSerialControl    ${item_pr}
-    \    ${get_imei_status}    Get data from response json    ${resp}    ${jsonpath_imei_status}
-    \    Append To List    ${list_imei_status}    ${get_imei_status}
+    FOR    ${item_pr}    IN ZIP    ${list_prs}
+        ${jsonpath_imei_status}    Format String    $..Data[?(@.Code=="{0}")].IsLotSerialControl    ${item_pr}
+        ${get_imei_status}    Get data from response json    ${resp}    ${jsonpath_imei_status}
+        Append To List    ${list_imei_status}    ${get_imei_status}
+    END
     Log    ${list_imei_status}
     Return From Keyword    ${list_imei_status}
 
@@ -1643,13 +1691,14 @@ Get list imei status and id product thr API
     ${list_imei_status}    Create List
     ${endpoint_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${resp}    Get Request and return body    ${endpoint_hh_co_dvt}
-    : FOR    ${ma_hh}    IN    @{list_product}
-    \    ${jsonpath_id_sp}    Format String    $..Data[?(@.Code == '{0}')].Id    ${ma_hh}
-    \    ${jsonpath_imei_status}    Format String    $..Data[?(@.Code=="{0}")].IsLotSerialControl    ${ma_hh}
-    \    ${get_prd_id}    Get data from response json    ${resp}    ${jsonpath_id_sp}
-    \    ${get_imei_status}    Get data from response json    ${resp}    ${jsonpath_imei_status}
-    \    Append To List    ${list_imei_status}    ${get_imei_status}
-    \    Append To List    ${list_id_sp}    ${get_prd_id}
+    FOR    ${ma_hh}    IN    @{list_product}
+        ${jsonpath_id_sp}    Format String    $..Data[?(@.Code == '{0}')].Id    ${ma_hh}
+        ${jsonpath_imei_status}    Format String    $..Data[?(@.Code=="{0}")].IsLotSerialControl    ${ma_hh}
+        ${get_prd_id}    Get data from response json    ${resp}    ${jsonpath_id_sp}
+        ${get_imei_status}    Get data from response json    ${resp}    ${jsonpath_imei_status}
+        Append To List    ${list_imei_status}    ${get_imei_status}
+        Append To List    ${list_id_sp}    ${get_prd_id}
+    END
     Return From Keyword    ${list_id_sp}    ${list_imei_status}
 
 Get list on order frm API
@@ -1658,10 +1707,11 @@ Get list on order frm API
     ${endpoint_hh}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${resp}    Get Request and return body    ${endpoint_hh}
     ${list_on_order}    Create List
-    : FOR    ${item_pr}    IN ZIP    ${list_prs}
-    \    ${endpoint_on_order}    Format String    $..Data[?(@.Code=="{0}")].OnOrder    ${item_pr}
-    \    ${get_on_order}    Get data from response json    ${resp}    ${endpoint_on_order}
-    \    Append To List    ${list_on_order}    ${get_on_order}
+    FOR    ${item_pr}    IN ZIP    ${list_prs}
+        ${endpoint_on_order}    Format String    $..Data[?(@.Code=="{0}")].OnOrder    ${item_pr}
+        ${get_on_order}    Get data from response json    ${resp}    ${endpoint_on_order}
+        Append To List    ${list_on_order}    ${get_on_order}
+    END
     Log    ${list_on_order}
     Return From Keyword    ${list_on_order}
 
@@ -1670,11 +1720,12 @@ Get list of total import product frm API
     [Timeout]    3 minutes
     ${get_list_pr_id}    Get list product id thr API    ${list_product_code}
     ${list_total}    Create List
-    : FOR    ${item_product}    ${item_pr_id}    IN ZIP    ${list_product_code}    ${get_list_pr_id}
-    \    ${endpoint_tk}    Format String    ${endpoint_thekho}    ${item_pr_id}    ${BRANCH_ID}
-    \    ${list_document_cod}    Get data from API    ${endpoint_tk}    $..Data[?(@.DocumentType==2)].DocumentType
-    \    ${total}    Set Variable If    ${list_document_cod}!=0    1    0
-    \    Append To List    ${list_total}    ${total}
+    FOR    ${item_product}    ${item_pr_id}    IN ZIP    ${list_product_code}    ${get_list_pr_id}
+        ${endpoint_tk}    Format String    ${endpoint_thekho}    ${item_pr_id}    ${BRANCH_ID}
+        ${list_document_cod}    Get data from API    ${endpoint_tk}    $..Data[?(@.DocumentType==2)].DocumentType
+        ${total}    Set Variable If    ${list_document_cod}!=0    1    0
+        Append To List    ${list_total}    ${total}
+    END
     Log    ${list_total}
     Return From Keyword    ${list_total}
 
@@ -1682,13 +1733,14 @@ Assert list of onhand, cost af receipt
     [Arguments]    ${list_prs}    ${list_result_onhand}    ${list_result_cost}
     [Timeout]    3 minutes
     ${get_list_onhand_af}    ${get_list_latestprice_af}    ${get_list_cost_af}    Get list of Onhand, LatestPurchasePrice and Cost frm API    ${list_prs}
-    : FOR    ${item_pr}    ${item_result_onhand}    ${item_result_cost}    ${item_onhand_af}    ${item_cost_af}    ${item_latestprice_af}
+    FOR    ${item_pr}    ${item_result_onhand}    ${item_result_cost}    ${item_onhand_af}    ${item_cost_af}    ${item_latestprice_af}
     ...    IN ZIP    ${list_prs}    ${list_result_onhand}    ${list_result_cost}    ${get_list_onhand_af}    ${get_list_cost_af}
     ...    ${get_list_latestprice_af}
-    \    Should Be Equal As Numbers    ${item_result_onhand}    ${item_onhand_af}
-    \    ${chenh_lech}        Minus    ${item_cost_af}     ${item_result_cost}
-    \    ${chenh_lech}      Evaluate    abs(${chenh_lech})
-    \    Run Keyword If    ${chenh_lech}>0.15    Fail    Lệch giá vốn hàng ${item_pr}
+        Should Be Equal As Numbers    ${item_result_onhand}    ${item_onhand_af}
+        ${chenh_lech}        Minus    ${item_cost_af}     ${item_result_cost}
+        ${chenh_lech}      Evaluate    abs(${chenh_lech})
+        Run Keyword If    ${chenh_lech}>0.15    Fail    Lệch giá vốn hàng ${item_pr}
+    END
 
 Get list of total purchase return - result new price incase having imported products
     [Arguments]    ${input_list_product}    ${list_costs}    ${input_list_num}    ${input_list_discount}    ${input_list_discount_type}
@@ -1696,15 +1748,16 @@ Get list of total purchase return - result new price incase having imported prod
     [Timeout]    5 minutes
     ${list_result_total_purchase_return}    Create list
     ${list_result_newprice_purchase_return}    Create list
-    : FOR    ${item_product}    ${item_cost}    ${item_num}    ${item_discount}    ${item_discount_type}    IN ZIP
+    FOR    ${item_product}    ${item_cost}    ${item_num}    ${item_discount}    ${item_discount_type}    IN ZIP
     ...    ${input_list_product}    ${list_costs}    ${input_list_num}    ${input_list_discount}    ${input_list_discount_type}
-    \    ${result_newprice}=    Run Keyword If    '${item_discount_type}' == 'dis'    Price after % discount product    ${item_cost}    ${item_discount}
-    \    ...    ELSE IF    '${item_discount_type}' == 'disvnd'    Minus    ${item_cost}    ${item_discount}
-    \    ...    ELSE IF    '${item_discount_type}' == 'changeup' or '${item_discount_type}' == 'changedown'    Set Variable    ${item_discount}
-    \    ...    ELSE    Set Variable    ${item_cost}
-    \    ${result_total_pur_return}    Multiplication and round    ${item_num}    ${result_newprice}
-    \    Append to list    ${list_result_total_purchase_return}    ${result_total_pur_return}
-    \    Append to list    ${list_result_newprice_purchase_return}    ${result_newprice}
+        ${result_newprice}=    Run Keyword If    '${item_discount_type}' == 'dis'    Price after % discount product    ${item_cost}    ${item_discount}
+        ...    ELSE IF    '${item_discount_type}' == 'disvnd'    Minus    ${item_cost}    ${item_discount}
+        ...    ELSE IF    '${item_discount_type}' == 'changeup' or '${item_discount_type}' == 'changedown'    Set Variable    ${item_discount}
+        ...    ELSE    Set Variable    ${item_cost}
+        ${result_total_pur_return}    Multiplication and round    ${item_num}    ${result_newprice}
+        Append to list    ${list_result_total_purchase_return}    ${result_total_pur_return}
+        Append to list    ${list_result_newprice_purchase_return}    ${result_newprice}
+    END
     Return From Keyword    ${list_result_total_purchase_return}    ${list_result_newprice_purchase_return}
 
 #discount and newprice dùng chung KeyWord
@@ -1715,22 +1768,23 @@ Get product info frm list jsonpath product incase discount product - return tota
     ${list_result_ggsp}    Create List
     ${list_giaban}    Create List
     ${list_thanhtien}    Create List
-    : FOR    ${jsonpath_id_sp}    ${jsonpath_giaban}    ${item_nums}    ${giamgia_sp}    ${discount_type}    IN ZIP    ${list_jsonpath_id_sp}    ${list_jsonpath_giaban}
+    FOR    ${jsonpath_id_sp}    ${jsonpath_giaban}    ${item_nums}    ${giamgia_sp}    ${discount_type}    IN ZIP    ${list_jsonpath_id_sp}    ${list_jsonpath_giaban}
     ...    ${list_nums}    ${list_ggsp}    ${list_discount_type}
-    \    ${get_id_sp}    Get data from response json    ${get_resp_product}    ${jsonpath_id_sp}
-    \    ${get_gia_ban}    Get data from response json    ${get_resp_product}    ${jsonpath_giaban}
-    \    ${result_ggsp}    Run Keyword If    '${discount_type}' == 'dis'    Convert % discount to VND    ${get_gia_ban}    ${giamgia_sp}
-    \    ...    ELSE IF    '${discount_type}' == 'changeup' or '${discount_type}' == 'changedown'    Minus and round 2    ${get_gia_ban}    ${giamgia_sp}
-    \    ...    ELSE    Set Variable    ${giamgia_sp}
-    \    ${result_giamoi}    Run Keyword If    '${discount_type}' == 'dis'    Price after % discount product    ${get_gia_ban}    ${giamgia_sp}
-    \    ...    ELSE IF    '${discount_type}' == 'disvnd'    Minus and round 2    ${get_gia_ban}    ${giamgia_sp}
-    \    ...    ELSE IF    '${discount_type}' == 'changeup' or '${discount_type}' == 'changedown'    Set Variable    ${giamgia_sp}
-    \    ...    ELSE    Set Variable    ${get_gia_ban}
-    \    ${result_thanhtien}    Multiplication and round    ${result_giamoi}    ${item_nums}
-    \    Append To List    ${list_giaban}    ${get_gia_ban}
-    \    Append To List    ${list_result_ggsp}    ${result_ggsp}
-    \    Append To List    ${list_id_sp}    ${get_id_sp}
-    \    Append To List    ${list_thanhtien}    ${result_thanhtien}
+        ${get_id_sp}    Get data from response json    ${get_resp_product}    ${jsonpath_id_sp}
+        ${get_gia_ban}    Get data from response json    ${get_resp_product}    ${jsonpath_giaban}
+        ${result_ggsp}    Run Keyword If    '${discount_type}' == 'dis'    Convert % discount to VND    ${get_gia_ban}    ${giamgia_sp}
+        ...    ELSE IF    '${discount_type}' == 'changeup' or '${discount_type}' == 'changedown'    Minus and round 2    ${get_gia_ban}    ${giamgia_sp}
+        ...    ELSE    Set Variable    ${giamgia_sp}
+        ${result_giamoi}    Run Keyword If    '${discount_type}' == 'dis'    Price after % discount product    ${get_gia_ban}    ${giamgia_sp}
+        ...    ELSE IF    '${discount_type}' == 'disvnd'    Minus and round 2    ${get_gia_ban}    ${giamgia_sp}
+        ...    ELSE IF    '${discount_type}' == 'changeup' or '${discount_type}' == 'changedown'    Set Variable    ${giamgia_sp}
+        ...    ELSE    Set Variable    ${get_gia_ban}
+        ${result_thanhtien}    Multiplication and round    ${result_giamoi}    ${item_nums}
+        Append To List    ${list_giaban}    ${get_gia_ban}
+        Append To List    ${list_result_ggsp}    ${result_ggsp}
+        Append To List    ${list_id_sp}    ${get_id_sp}
+        Append To List    ${list_thanhtien}    ${result_thanhtien}
+    END
     Return From Keyword    ${list_giaban}    ${list_result_ggsp}    ${list_id_sp}    ${list_thanhtien}
 
 Get product info frm list jsonpath product incase discount product
@@ -1739,20 +1793,21 @@ Get product info frm list jsonpath product incase discount product
     ${list_id_sp}    Create List
     ${list_result_ggsp}    Create List
     ${list_giaban}    Create List
-    : FOR    ${jsonpath_id_sp}    ${jsonpath_giaban}    ${giamgia_sp}    ${discount_type}    IN ZIP    ${list_jsonpath_id_sp}    ${list_jsonpath_giaban}
+    FOR    ${jsonpath_id_sp}    ${jsonpath_giaban}    ${giamgia_sp}    ${discount_type}    IN ZIP    ${list_jsonpath_id_sp}    ${list_jsonpath_giaban}
     ...    ${list_ggsp}    ${list_discount_type}
-    \    ${get_id_sp}    Get data from response json    ${get_resp_product}    ${jsonpath_id_sp}
-    \    ${get_gia_ban}    Get data from response json    ${get_resp_product}    ${jsonpath_giaban}
-    \    ${result_ggsp}    Run Keyword If    '${discount_type}' == 'dis'    Convert % discount to VND    ${get_gia_ban}    ${giamgia_sp}
-    \    ...    ELSE IF    '${discount_type}' == 'changeup' or '${discount_type}' == 'changedown'    Minus and round 2    ${get_gia_ban}    ${giamgia_sp}
-    \    ...    ELSE    Set Variable    ${giamgia_sp}
-    \    ${result_giamoi}    Run Keyword If    '${discount_type}' == 'dis'    Price after % discount product    ${get_gia_ban}    ${giamgia_sp}
-    \    ...    ELSE IF    '${discount_type}' == 'disvnd'    Minus and round 2    ${get_gia_ban}    ${giamgia_sp}
-    \    ...    ELSE IF    '${discount_type}' == 'changeup' or '${discount_type}' == 'changedown'    Set Variable    ${giamgia_sp}
-    \    ...    ELSE    Set Variable    ${get_gia_ban}
-    \    Append To List    ${list_giaban}    ${get_gia_ban}
-    \    Append To List    ${list_result_ggsp}    ${result_ggsp}
-    \    Append To List    ${list_id_sp}    ${get_id_sp}
+        ${get_id_sp}    Get data from response json    ${get_resp_product}    ${jsonpath_id_sp}
+        ${get_gia_ban}    Get data from response json    ${get_resp_product}    ${jsonpath_giaban}
+        ${result_ggsp}    Run Keyword If    '${discount_type}' == 'dis'    Convert % discount to VND    ${get_gia_ban}    ${giamgia_sp}
+        ...    ELSE IF    '${discount_type}' == 'changeup' or '${discount_type}' == 'changedown'    Minus and round 2    ${get_gia_ban}    ${giamgia_sp}
+        ...    ELSE    Set Variable    ${giamgia_sp}
+        ${result_giamoi}    Run Keyword If    '${discount_type}' == 'dis'    Price after % discount product    ${get_gia_ban}    ${giamgia_sp}
+        ...    ELSE IF    '${discount_type}' == 'disvnd'    Minus and round 2    ${get_gia_ban}    ${giamgia_sp}
+        ...    ELSE IF    '${discount_type}' == 'changeup' or '${discount_type}' == 'changedown'    Set Variable    ${giamgia_sp}
+        ...    ELSE    Set Variable    ${get_gia_ban}
+        Append To List    ${list_giaban}    ${get_gia_ban}
+        Append To List    ${list_result_ggsp}    ${result_ggsp}
+        Append To List    ${list_id_sp}    ${get_id_sp}
+    END
     Return From Keyword    ${list_giaban}    ${list_result_ggsp}    ${list_id_sp}
 
 Get product info frm multi row jsonpath product have discount product
@@ -1761,35 +1816,38 @@ Get product info frm multi row jsonpath product have discount product
     ${list_id_sp}    Create List
     ${list_result_ggsp}    Create List
     ${list_giaban}    Create List
-    : FOR    ${jsonpath_id_sp}    ${jsonpath_giaban}    ${item_giamgia_sp}    ${item_discount_type}    IN ZIP    ${list_jsonpath_id_sp}
+    FOR    ${jsonpath_id_sp}    ${jsonpath_giaban}    ${item_giamgia_sp}    ${item_discount_type}    IN ZIP    ${list_jsonpath_id_sp}
     ...    ${list_jsonpath_giaban}    ${list_ggsp}    ${list_discount_type}
-    \    ${get_id_sp}    Get data from response json    ${get_resp_product}    ${jsonpath_id_sp}
-    \    ${get_gia_ban}    Get data from response json    ${get_resp_product}    ${jsonpath_giaban}
-    \    ${result_ggsp}    Get list discount product incase multi row product    ${get_gia_ban}    ${item_giamgia_sp}    ${item_discount_type}
-    \    Append To List    ${list_giaban}    ${get_gia_ban}
-    \    Append To List    ${list_result_ggsp}    ${result_ggsp}
-    \    Append To List    ${list_id_sp}    ${get_id_sp}
+        ${get_id_sp}    Get data from response json    ${get_resp_product}    ${jsonpath_id_sp}
+        ${get_gia_ban}    Get data from response json    ${get_resp_product}    ${jsonpath_giaban}
+        ${result_ggsp}    Get list discount product incase multi row product    ${get_gia_ban}    ${item_giamgia_sp}    ${item_discount_type}
+        Append To List    ${list_giaban}    ${get_gia_ban}
+        Append To List    ${list_result_ggsp}    ${result_ggsp}
+        Append To List    ${list_id_sp}    ${get_id_sp}
+    END
     Return From Keyword    ${list_giaban}    ${list_result_ggsp}    ${list_id_sp}
 
 Get list discount product incase multi row product
     [Arguments]    ${get_gia_ban}    ${list_ggsp}    ${list_discount_type}
     ${list_result_ggsp}    Create List
-    : FOR    ${item_ggsp}    ${discount_type}    IN ZIP    ${list_ggsp}    ${list_discount_type}
-    \    ${ggsp}    Run Keyword If    '${discount_type}' == 'dis'    Convert % discount to VND    ${get_gia_ban}    ${item_ggsp}
-    \    ...    ELSE IF    '${discount_type}' == 'disvnd'    Set Variable    ${item_ggsp}
-    \    ...    ELSE IF    '${discount_type}' == 'changeup' or '${discount_type}' == 'changedown'    Minus and round 2    ${get_gia_ban}    ${item_ggsp}
-    \    ...    ELSE    Set Variable    ${item_ggsp}
-    \    Append to List    ${list_result_ggsp}    ${ggsp}
+    FOR    ${item_ggsp}    ${discount_type}    IN ZIP    ${list_ggsp}    ${list_discount_type}
+        ${ggsp}    Run Keyword If    '${discount_type}' == 'dis'    Convert % discount to VND    ${get_gia_ban}    ${item_ggsp}
+        ...    ELSE IF    '${discount_type}' == 'disvnd'    Set Variable    ${item_ggsp}
+        ...    ELSE IF    '${discount_type}' == 'changeup' or '${discount_type}' == 'changedown'    Minus and round 2    ${get_gia_ban}    ${item_ggsp}
+        ...    ELSE    Set Variable    ${item_ggsp}
+        Append to List    ${list_result_ggsp}    ${ggsp}
+    END
     Return From Keyword    ${list_result_ggsp}
 
 Get payload product incase multi row product
     [Arguments]    ${item_gia_ban}    ${item_id_sp}    ${list_soluong}    ${list_result_ggsp}    ${list_ggsp}    ${liststring_prs_order_detail}
-    : FOR    ${item_soluong}    ${item_result_ggsp}    ${item_ggsp}    IN ZIP    ${list_soluong}    ${list_result_ggsp}
+    FOR    ${item_soluong}    ${item_result_ggsp}    ${item_ggsp}    IN ZIP    ${list_soluong}    ${list_result_ggsp}
     ...    ${list_ggsp}
-    \    ${item_ggsp}    Set Variable If    0 < ${item_ggsp} < 100    ${item_ggsp}    0
-    \    ${payload_each_product}    Format string    {{"BasePrice":25000.06,"Discount":{0},"DiscountRatio":{1},"IsLotSerialControl":false,"IsMaster":false,"IsRewardPoint":false,"Note":"","Price":{2},"ProductCode":"DV049","ProductId":{3},"ProductName":"Nails 1","Quantity":{4},"SerialNumbers":"","Uuid":"","OriginPrice":{2},"ProductBatchExpireId":null}}    ${item_result_ggsp}    ${item_ggsp}    ${item_gia_ban}
-    \    ...    ${item_id_sp}    ${item_soluong}
-    \    Append To List    ${liststring_prs_order_detail}    ${payload_each_product}
+        ${item_ggsp}    Set Variable If    0 < ${item_ggsp} < 100    ${item_ggsp}    0
+        ${payload_each_product}    Format String    {{"BasePrice":25000.06,"Discount":{0},"DiscountRatio":{1},"IsLotSerialControl":false,"IsMaster":false,"IsRewardPoint":false,"Note":"","Price":{2},"ProductCode":"DV049","ProductId":{3},"ProductName":"Nails 1","Quantity":{4},"SerialNumbers":"","Uuid":"","OriginPrice":{2},"ProductBatchExpireId":null}}    ${item_result_ggsp}    ${item_ggsp}    ${item_gia_ban}
+        ...    ${item_id_sp}    ${item_soluong}
+        Append To List    ${liststring_prs_order_detail}    ${payload_each_product}
+    END
     Return From Keyword    ${liststring_prs_order_detail}
 
 Get list baseprice - result discount - result newprice product incase changing price
@@ -1798,15 +1856,16 @@ Get list baseprice - result discount - result newprice product incase changing p
     ${list_result_ggsp}    Create List
     ${list_giaban}    Get list of Baseprice by Product Code    ${list_product}
     ${list_result_newprice}    Create List
-    : FOR    ${item_giaban}    ${item_change}    ${item_change_type}    IN ZIP    ${list_giaban}    ${list_change}
+    FOR    ${item_giaban}    ${item_change}    ${item_change_type}    IN ZIP    ${list_giaban}    ${list_change}
     ...    ${list_change_type}
-    \    ${result_ggsp}    Run Keyword If    0 <${item_change}< 100 and '${item_change_type}'=='dis'    Convert % discount to VND    ${item_giaban}    ${item_change}
-    \    ...    ELSE IF    '${item_change_type}'=='change'    Minus    ${item_giaban}    ${item_change}
-    \    ...    ELSE    Set Variable    ${item_change}
-    \    ${result_newprice}    Run Keyword If    '${item_change_type}'=='dis'    Minus    ${item_giaban}    ${result_ggsp}
-    \    ...    ELSE    Set Variable    ${item_change}
-    \    Append To List    ${list_result_ggsp}    ${result_ggsp}
-    \    Append To List    ${list_result_newprice}    ${result_newprice}
+        ${result_ggsp}    Run Keyword If    0 <${item_change}< 100 and '${item_change_type}'=='dis'    Convert % discount to VND    ${item_giaban}    ${item_change}
+        ...    ELSE IF    '${item_change_type}'=='change'    Minus    ${item_giaban}    ${item_change}
+        ...    ELSE    Set Variable    ${item_change}
+        ${result_newprice}    Run Keyword If    '${item_change_type}'=='dis'    Minus    ${item_giaban}    ${result_ggsp}
+        ...    ELSE    Set Variable    ${item_change}
+        Append To List    ${list_result_ggsp}    ${result_ggsp}
+        Append To List    ${list_result_newprice}    ${result_newprice}
+    END
     Return From Keyword    ${list_giaban}    ${list_result_ggsp}    ${list_result_newprice}
 
 Update price product thr API
@@ -1894,23 +1953,25 @@ Get actual quantity of master product by its product code
     [Arguments]       ${list_prs}       ${list_nums}
     ${list_dvqd}    Create List
     ${index_list_pr}    Set Variable    0
-    : FOR    ${item_pr}    IN    @{list_prs}
-    \    ${index_list_pr}    Evaluate    ${index_list_pr} + 1
-    \    ${dvqd}    Get DVQD by product code frm API    ${item_pr}
-    \    Append To List    ${list_dvqd}    ${dvqd}
-    \    Log Many    ${list_dvqd}
+    FOR    ${item_pr}    IN    @{list_prs}
+        ${index_list_pr}    Evaluate    ${index_list_pr} + 1
+        ${dvqd}    Get DVQD by product code frm API    ${item_pr}
+        Append To List    ${list_dvqd}    ${dvqd}
+        Log Many    ${list_dvqd}
+    END
     log many    ${list_dvqd}
     ### list actual num and cal
     ${list_actual_num}    Create List
     ${index_dvqd}    Set Variable    -1
     ${index_num}    Set Variable    -1
-    : FOR    ${item_dvqd}    ${item_num}    IN ZIP    ${list_dvqd}    ${list_nums}
-    \    ${index_dvqd}    Evaluate    ${index_dvqd} + 1
-    \    ${index_num}    Evaluate    ${index_num} + 1
-    \    ${item_dvqd}    Get From List    ${list_dvqd}    ${index_dvqd}
-    \    ${item_num}    Get From List    ${list_nums}    ${index_num}
-    \    ${actual_num}    Multiplication and replace floating point    ${item_dvqd}    ${item_num}
-    \    Append To List    ${list_actual_num}    ${actual_num}
+    FOR    ${item_dvqd}    ${item_num}    IN ZIP    ${list_dvqd}    ${list_nums}
+        ${index_dvqd}    Evaluate    ${index_dvqd} + 1
+        ${index_num}    Evaluate    ${index_num} + 1
+        ${item_dvqd}    Get From List    ${list_dvqd}    ${index_dvqd}
+        ${item_num}    Get From List    ${list_nums}    ${index_num}
+        ${actual_num}    Multiplication and replace floating point    ${item_dvqd}    ${item_num}
+        Append To List    ${list_actual_num}    ${actual_num}
+    END
     Log Many    ${list_actual_num}
     ${actual_num_pr}    Sum values in list    ${list_actual_num}
     Return From Keyword    ${actual_num_pr}
@@ -1921,10 +1982,11 @@ Get list product name thr API
     ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp_danhmuc_hh}    Get Request and return body    ${endpoint_danhmuc_hh_co_dvt}
     ${list_prs_name}      Create List
-    :FOR      ${item_pr}      IN ZIP      ${list_products}
-    \     ${jsonpath_productname}    Format String    $..Data[?(@.Code=="{0}")].FullName    ${item_pr}
-    \     ${productname}    Get data from response json    ${get_resp_danhmuc_hh}    ${jsonpath_productname}
-    \     Append To List    ${list_prs_name}    ${productname}
+    FOR      ${item_pr}      IN ZIP      ${list_products}
+        ${jsonpath_productname}    Format String    $..Data[?(@.Code=="{0}")].FullName    ${item_pr}
+        ${productname}    Get data from response json    ${get_resp_danhmuc_hh}    ${jsonpath_productname}
+        Append To List    ${list_prs_name}    ${productname}
+    END
     Return From Keyword    ${list_prs_name}
 
 Get list lots onhand by unit in tab Lo - HSD frm API
@@ -1940,24 +2002,26 @@ Get list lots onhand by unit in tab Lo - HSD frm API
     ${endpoint_batchexpire}    Format String    ${endpoint_batchexpire_dvt}    ${get_id_sp}    ${get_dvqd}
     ${resp_lo}      Get Request and return body    ${endpoint_batchexpire}
     ${list_ton_lo}    Create List
-    :FOR    ${item_lo}      IN ZIP      ${list_tenlo}
-    \     ${item_lo}    Convert To String    ${item_lo}
-    \     ${item_lo}    Replace sq blackets    ${item_lo}
-    \     ${jsonpath_onhand_lo}    Format String    $..Data[?(@.BatchName=="{0}")].OnHand    ${item_lo}
-    \     ${get_ton_lo}    Get data from response json    ${resp_lo}    ${jsonpath_onhand_lo}
-    \     ${get_ton_lo}    Convert To Number    ${get_ton_lo}
-    \     ${get_ton_lo}    Evaluate    round(${get_ton_lo}, 3)
-    \     Append to list      ${list_ton_lo}    ${get_ton_lo}
+    FOR    ${item_lo}      IN ZIP      ${list_tenlo}
+         ${item_lo}    Convert To String    ${item_lo}
+         ${item_lo}    Replace sq blackets    ${item_lo}
+         ${jsonpath_onhand_lo}    Format String    $..Data[?(@.BatchName=="{0}")].OnHand    ${item_lo}
+         ${get_ton_lo}    Get data from response json    ${resp_lo}    ${jsonpath_onhand_lo}
+         ${get_ton_lo}    Convert To Number    ${get_ton_lo}
+         ${get_ton_lo}    Evaluate    round(${get_ton_lo}, 3)
+         Append to list      ${list_ton_lo}    ${get_ton_lo}
+    END
     Return From Keyword    ${list_ton_lo}
 
 Assert list values in Stock Card in tab Lo - HSD
     [Arguments]    ${ma_phieu}      ${input_actual_product}      ${input_product}    ${list_toncuoi}    ${list_num}    ${list_tenlo}
     [Documentation]    So sánh giá trị trong thẻ kho tab Lô - HSD
     [Timeout]    5 minutes
-    :FOR        ${item_toncuoi}     ${item_num}       ${item_lo}      IN ZIP       ${list_toncuoi}    ${list_num}    ${list_tenlo}
-    \       ${soluong_in_thekho}    ${toncuoi_in_thekho}    Get Stock Card Lot in tab Lo - HSD frm API    ${ma_phieu}    ${input_actual_product}    ${input_product}    ${item_lo}
-    \       Should Be Equal As Numbers    ${toncuoi_in_thekho}    ${item_toncuoi}
-    \       Should Be Equal As Numbers    ${soluong_in_thekho}    ${item_num}
+    FOR        ${item_toncuoi}     ${item_num}       ${item_lo}      IN ZIP       ${list_toncuoi}    ${list_num}    ${list_tenlo}
+         ${soluong_in_thekho}    ${toncuoi_in_thekho}    Get Stock Card Lot in tab Lo - HSD frm API    ${ma_phieu}    ${input_actual_product}    ${input_product}    ${item_lo}
+         Should Be Equal As Numbers    ${toncuoi_in_thekho}    ${item_toncuoi}
+         Should Be Equal As Numbers    ${soluong_in_thekho}    ${item_num}
+    END
 
 Get list total sale - endingstock incase discount by product list
     [Arguments]    ${list_product}    ${list_soluong}    ${list_ggsp}
@@ -1968,20 +2032,21 @@ Get list total sale - endingstock incase discount by product list
     ${list_giatri_quydoi}    Get list gia tri quy doi frm product API    ${list_product}
     ${get_list_product_type}    ${list_tonkho_service}    Get list product type and ending stock of service frm API    ${list_product}
     ${list_onhand}    Get list onhand frm API    ${list_product}
-    : FOR    ${input_soluong}    ${input_ggsp}    ${get_ton_bf_execute}    ${get_toncuoi_dv_execute}    ${item_giaban}    ${get_product_type}
+    FOR    ${input_soluong}    ${input_ggsp}    ${get_ton_bf_execute}    ${get_toncuoi_dv_execute}    ${item_giaban}    ${get_product_type}
     ...    IN ZIP    ${list_soluong}    ${list_ggsp}    ${list_onhand}    ${list_tonkho_service}    ${list_base_price}
     ...    ${get_list_product_type}
-    \    ${result_toncuoi_hht}    Minus and round 2    ${get_ton_bf_execute}    ${input_soluong}
-    \    ${result_toncuoi_dv}    Minus and round 2    ${get_toncuoi_dv_execute}    ${input_soluong}
-    \    ${result_toncuoi_cb}    Set Variable If    '${get_product_type}' == '1'    0
-    \    ${result_toncuoi_bf}    Set Variable If    '${get_product_type}' == '2'    ${result_toncuoi_hht}    ${result_toncuoi_dv}
-    \    ${result_toncuoi}    Set Variable If    '${get_product_type}' == '1'    ${result_toncuoi_cb}    ${result_toncuoi_bf}
-    \    ${ressult_giamoi}    Run Keyword If    0 < ${input_ggsp} < 100    Price after % discount product    ${item_giaban}    ${input_ggsp}
-    \    ...    ELSE IF    ${input_ggsp} > 100    Minus and round 2    ${item_giaban}    ${input_ggsp}
-    \    ...    ELSE    Set Variable    ${item_giaban}
-    \    ${result_thanhtien}    Multiplication and round    ${ressult_giamoi}    ${input_soluong}
-    \    Append To List    ${list_tonkho}    ${result_toncuoi}
-    \    Append To List    ${list_thanhtien}    ${result_thanhtien}
+        ${result_toncuoi_hht}    Minus and round 2    ${get_ton_bf_execute}    ${input_soluong}
+        ${result_toncuoi_dv}    Minus and round 2    ${get_toncuoi_dv_execute}    ${input_soluong}
+        ${result_toncuoi_cb}    Set Variable If    '${get_product_type}' == '1'    0
+        ${result_toncuoi_bf}    Set Variable If    '${get_product_type}' == '2'    ${result_toncuoi_hht}    ${result_toncuoi_dv}
+        ${result_toncuoi}    Set Variable If    '${get_product_type}' == '1'    ${result_toncuoi_cb}    ${result_toncuoi_bf}
+        ${ressult_giamoi}    Run Keyword If    0 < ${input_ggsp} < 100    Price after % discount product    ${item_giaban}    ${input_ggsp}
+        ...    ELSE IF    ${input_ggsp} > 100    Minus and round 2    ${item_giaban}    ${input_ggsp}
+        ...    ELSE    Set Variable    ${item_giaban}
+        ${result_thanhtien}    Multiplication and round    ${ressult_giamoi}    ${input_soluong}
+        Append To List    ${list_tonkho}    ${result_toncuoi}
+        Append To List    ${list_thanhtien}    ${result_thanhtien}
+    END
     Return From Keyword    ${list_tonkho}    ${list_thanhtien}
 
 Get list of baseprice and order summary by product code and branch id
@@ -1992,15 +2057,16 @@ Get list of baseprice and order summary by product code and branch id
     ${get_id_branch}    Get BranchID by BranchName    ${input_ten_branch}
     ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${get_id_branch}
     ${get_resp}    Get Request and return body    ${endpoint_pr}
-    : FOR    ${item_product}    IN ZIP    ${list_product_code}
-    \    ${jsonpath_giaban}    Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${item_product}
-    \    ${jsonpath_tong_dh}    Format String    $..Data[?(@.Code=="{0}")].Reserved    ${item_product}
-    \    ${get_tong_dh_string}    Get data from response json    ${get_resp}    ${jsonpath_tong_dh}
-    \    ${giaban_string}    Get data from response json    ${get_resp}    ${jsonpath_giaban}
-    \    ${giaban}    Convert To Number    ${giaban_string}
-    \    ${get_ordersummary}    Convert To Number    ${get_tong_dh_string}
-    \    Append to list    ${list_baseprice}    ${giaban}
-    \    Append to list    ${list_order_summary}    ${get_ordersummary}
+    FOR    ${item_product}    IN ZIP    ${list_product_code}
+        ${jsonpath_giaban}    Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${item_product}
+        ${jsonpath_tong_dh}    Format String    $..Data[?(@.Code=="{0}")].Reserved    ${item_product}
+        ${get_tong_dh_string}    Get data from response json    ${get_resp}    ${jsonpath_tong_dh}
+        ${giaban_string}    Get data from response json    ${get_resp}    ${jsonpath_giaban}
+        ${giaban}    Convert To Number    ${giaban_string}
+        ${get_ordersummary}    Convert To Number    ${get_tong_dh_string}
+        Append to list    ${list_baseprice}    ${giaban}
+        Append to list    ${list_order_summary}    ${get_ordersummary}
+    END
     Return From Keyword    ${list_baseprice}    ${list_order_summary}
 
 Get list of order summary by product code and branch id
@@ -2010,20 +2076,22 @@ Get list of order summary by product code and branch id
     ${get_id_branch}    Get BranchID by BranchName    ${input_ten_branch}
     ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${get_id_branch}
     ${get_resp}    Get Request and return body    ${endpoint_pr}
-    : FOR    ${item_product}    IN ZIP    ${list_product_code}
-    \    ${jsonpath_tong_dh}    Format String    $..Data[?(@.Code=="{0}")].Reserved    ${item_product}
-    \    ${get_tong_dh_string}    Get data from response json    ${get_resp}    ${jsonpath_tong_dh}
-    \    ${get_ordersummary}    Convert To Number    ${get_tong_dh_string}
-    \    Append to list    ${list_order_summary}    ${get_ordersummary}
+    FOR    ${item_product}    IN ZIP    ${list_product_code}
+        ${jsonpath_tong_dh}    Format String    $..Data[?(@.Code=="{0}")].Reserved    ${item_product}
+        ${get_tong_dh_string}    Get data from response json    ${get_resp}    ${jsonpath_tong_dh}
+        ${get_ordersummary}    Convert To Number    ${get_tong_dh_string}
+        Append to list    ${list_order_summary}    ${get_ordersummary}
+    END
     Return From Keyword    ${list_order_summary}
 
 Get list product and nums imei for warranty
     [Arguments]   ${product_code}   ${nums}
     ${list_pr_imei}    Create List
     ${list_nums_imei}    Create List
-    :FOR    ${item}     IN RANGE    ${nums}
-    \     Append To List    ${list_nums_imei}      1
-    \     Append To List    ${list_pr_imei}   ${product_code}
+    FOR    ${item}     IN RANGE    ${nums}
+         Append To List    ${list_nums_imei}      1
+         Append To List    ${list_pr_imei}   ${product_code}
+     END
     Return From Keyword    ${list_pr_imei}    ${list_nums_imei}
 
 Get list component product and nums by combo code
@@ -2039,21 +2107,23 @@ Get list product and nums for warranty
     [Arguments]    ${list_product}    ${list_nums}    ${list_product_type}
     ${list_product_warranty}    Create List
     ${list_nums_warranty}    Create List
-    :FOR    ${product_code}    ${item_nums}   ${product_type}     IN ZIP    ${list_product}    ${list_nums}    ${list_product_type}
-    \     ${get_list_pr}    ${get_list_nums}    Run Keyword If    '${product_type}' == 'com'    Get list component product and nums by combo code    ${product_code}
-    \     ...   ELSE IF    '${product_type}' == 'imei'    Get list product and nums imei for warranty    ${product_code}    ${item_nums}   ELSE    Log     Ignore
-    \     Run Keyword If    '${product_type}' == 'com' or '${product_type}' == 'imei'    Remove Values From List    ${list_product}    ${product_code}
-    \     Run Keyword If    '${product_type}' == 'com' or '${product_type}' == 'imei'    Remove Values From List    ${list_nums}    ${item_nums}
-    \     Append To List    ${list_product_warranty}     ${get_list_pr}
-    \     Append To List    ${list_nums_warranty}     ${get_list_nums}
+    FOR    ${product_code}    ${item_nums}   ${product_type}     IN ZIP    ${list_product}    ${list_nums}    ${list_product_type}
+        ${get_list_pr}    ${get_list_nums}    Run Keyword If    '${product_type}' == 'com'    Get list component product and nums by combo code    ${product_code}
+        ...   ELSE IF    '${product_type}' == 'imei'    Get list product and nums imei for warranty    ${product_code}    ${item_nums}   ELSE    Log     Ignore
+        Run Keyword If    '${product_type}' == 'com' or '${product_type}' == 'imei'    Remove Values From List    ${list_product}    ${product_code}
+        Run Keyword If    '${product_type}' == 'com' or '${product_type}' == 'imei'    Remove Values From List    ${list_nums}    ${item_nums}
+        Append To List    ${list_product_warranty}     ${get_list_pr}
+        Append To List    ${list_nums_warranty}     ${get_list_nums}
+    END
     ${list_product_warranty}    Convert String to List    ${list_product_warranty}
     ${list_nums_warranty}    Convert String to List    ${list_nums_warranty}
     Remove Values From List    ${list_product_warranty}   None
     Remove Values From List    ${list_nums_warranty}   None
     Log    ${list_product}
-    :FOR    ${product_warranty}    ${nums_warranty}    IN ZIP    ${list_product_warranty}    ${list_nums_warranty}
-    \    Append To List    ${list_product}    ${product_warranty}
-    \    Append To List    ${list_nums}    ${nums_warranty}
+    FOR    ${product_warranty}    ${nums_warranty}    IN ZIP    ${list_product_warranty}    ${list_nums_warranty}
+        Append To List    ${list_product}    ${product_warranty}
+        Append To List    ${list_nums}    ${nums_warranty}
+    END
     Return From Keyword    ${list_product}    ${list_nums}
 
 Get warranty from product API
@@ -2078,12 +2148,13 @@ Get warranty from combo product
     ${list_time_bt}   Create List
     ${list_timetype_bt}   Create List
     ${get_list_product_id}    Get list product id thr API    ${get_list_product_component_id}
-    :FOR    ${item_id_product}   IN    @{get_list_product_id}
-    \     ${get_time_bh_in_pro}    ${get_timetype_bh_in_pro}    ${get_time_bt_in_pro}    ${get_timetype_bt_in_pro}    Get warranty from product API    ${item_id_product}    ${get_retailer_id}
-    \     Append To List    ${list_time_bh}    ${get_time_bh_in_pro}
-    \     Append To List    ${list_timetype_bh}    ${get_timetype_bh_in_pro}
-    \     Append To List    ${list_time_bt}    ${get_time_bt_in_pro}
-    \     Append To List    ${list_timetype_bt}    ${get_timetype_bt_in_pro}
+    FOR    ${item_id_product}   IN    @{get_list_product_id}
+         ${get_time_bh_in_pro}    ${get_timetype_bh_in_pro}    ${get_time_bt_in_pro}    ${get_timetype_bt_in_pro}    Get warranty from product API    ${item_id_product}    ${get_retailer_id}
+        Append To List    ${list_time_bh}    ${get_time_bh_in_pro}
+        Append To List    ${list_timetype_bh}    ${get_timetype_bh_in_pro}
+        Append To List    ${list_time_bt}    ${get_time_bt_in_pro}
+        Append To List    ${list_timetype_bt}    ${get_timetype_bt_in_pro}
+    END
     Return From Keyword    ${list_time_bh}    ${list_timetype_bh}    ${list_time_bt}   ${list_timetype_bt}
 
 Get list warranty from product API
@@ -2095,12 +2166,13 @@ Get list warranty from product API
     ${list_timetype_bt}   Create List
     ${get_list_product_id}    Get list product id thr API    ${list_product}
     ${get_retailer_id}    Get RetailerID
-    :FOR    ${item_id_product}   IN    @{get_list_product_id}
-    \     ${get_time_bh_in_pro}    ${get_timetype_bh_in_pro}    ${get_time_bt_in_pro}    ${get_timetype_bt_in_pro}    Get warranty from product API    ${item_id_product}    ${get_retailer_id}
-    \     Append To List    ${list_time_bh}    ${get_time_bh_in_pro}
-    \     Append To List    ${list_timetype_bh}    ${get_timetype_bh_in_pro}
-    \     Append To List    ${list_time_bt}    ${get_time_bt_in_pro}
-    \     Append To List    ${list_timetype_bt}    ${get_timetype_bt_in_pro}
+    FOR    ${item_id_product}   IN    @{get_list_product_id}
+        ${get_time_bh_in_pro}    ${get_timetype_bh_in_pro}    ${get_time_bt_in_pro}    ${get_timetype_bt_in_pro}    Get warranty from product API    ${item_id_product}    ${get_retailer_id}
+        Append To List    ${list_time_bh}    ${get_time_bh_in_pro}
+        Append To List    ${list_timetype_bh}    ${get_timetype_bh_in_pro}
+        Append To List    ${list_time_bt}    ${get_time_bt_in_pro}
+        Append To List    ${list_timetype_bt}    ${get_timetype_bt_in_pro}
+    END
     Return From Keyword    ${list_time_bh}    ${list_timetype_bh}    ${list_time_bt}   ${list_timetype_bt}
 
 Validate allow sale status by product code
@@ -2128,12 +2200,13 @@ Get list ending stocks frm API
     ${list_giatri_quydoi}    Get list gia tri quy doi frm product API    ${list_product}
     ${get_list_product_type}    ${list_tonkho_service}    Get list product type and ending stock of service frm API    ${list_product}
     ${get_list_ton_bf_execute}    Get list onhand frm API    ${list_product}
-    : FOR    ${item_product}    ${get_soluong_in_dh}   ${get_ton_bf_execute}    ${get_toncuoi_dv_execute}    ${giatri_quydoi}    ${get_product_type}    IN ZIP    ${list_product}
+    FOR    ${item_product}    ${get_soluong_in_dh}   ${get_ton_bf_execute}    ${get_toncuoi_dv_execute}    ${giatri_quydoi}    ${get_product_type}    IN ZIP    ${list_product}
     ...    ${list_nums}    ${get_list_ton_bf_execute}    ${list_tonkho_service}    ${list_giatri_quydoi}    ${get_list_product_type}
-    \    ${result_toncuoi}    Run Keyword If    '${giatri_quydoi}' == '1'    Computation and get list ending stock    ${get_ton_bf_execute}    ${get_toncuoi_dv_execute}
-    \    ...    ${get_soluong_in_dh}    ${get_product_type}
-    \    ...    ELSE    Computation and get list ending stock for unit product    ${item_product}    ${giatri_quydoi}    ${get_soluong_in_dh}
-    \    Append To List    ${list_tonkho}    ${result_toncuoi}
+        ${result_toncuoi}    Run Keyword If    '${giatri_quydoi}' == '1'    Computation and get list ending stock    ${get_ton_bf_execute}    ${get_toncuoi_dv_execute}
+        ...    ${get_soluong_in_dh}    ${get_product_type}
+        ...    ELSE    Computation and get list ending stock for unit product    ${item_product}    ${giatri_quydoi}    ${get_soluong_in_dh}
+        Append To List    ${list_tonkho}    ${result_toncuoi}
+    END
     Return From Keyword    ${list_tonkho}
 
 Get list batch expire id frm api
@@ -2142,13 +2215,14 @@ Get list batch expire id frm api
     ${list_batchexpire_id}    Create List
     ${get_list_giatri_quydoi}   Get list gia tri quy doi frm product API    ${list_product}
     ${get_list_product_id}    Get list product id thr API    ${list_product}
-    : FOR    ${item_tenlo}    ${get_dvqd}    ${get_id_sp}    IN ZIP    ${list_tenlo}    ${get_list_giatri_quydoi}    ${get_list_product_id}
-    \    ${item_tenlo}    Convert To String    ${item_tenlo}
-    \    ${item_tenlo}    Replace sq blackets    ${item_tenlo}
-    \    ${jsonpath_batchlname}    Format String    $..Data[?(@.BatchName=="{0}")].Id    ${item_tenlo}
-    \    ${endpoin_lodate}    Format String    ${endpoint_batchexpire}    ${get_id_sp}    ${get_dvqd}
-    \    ${lodate_id}    Get data from API    ${endpoin_lodate}    ${jsonpath_batchlname}
-    \    Append To List    ${list_batchexpire_id}    ${lodate_id}
+    FOR    ${item_tenlo}    ${get_dvqd}    ${get_id_sp}    IN ZIP    ${list_tenlo}    ${get_list_giatri_quydoi}    ${get_list_product_id}
+        ${item_tenlo}    Convert To String    ${item_tenlo}
+        ${item_tenlo}    Replace sq blackets    ${item_tenlo}
+        ${jsonpath_batchlname}    Format String    $..Data[?(@.BatchName=="{0}")].Id    ${item_tenlo}
+        ${endpoin_lodate}    Format String    ${endpoint_batchexpire}    ${get_id_sp}    ${get_dvqd}
+        ${lodate_id}    Get data from API    ${endpoin_lodate}    ${jsonpath_batchlname}
+        Append To List    ${list_batchexpire_id}    ${lodate_id}
+    END
     Return From Keyword    ${list_batchexpire_id}
 
 Set inactive for poduct thr API
@@ -2173,17 +2247,18 @@ Get list onhand lot from list product thr API
     ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp}     Get Request and return body    ${endpoint_pr}
     ${list_tonlo}    Create List
-    :FOR    ${item_product}   ${item_lo}     IN ZIP      ${list_product}      ${list_tenlo}
-    \    ${jsonpath_id_sp_actual}    Format String    $..Data[?(@.Code=="{0}")].Id    ${item_product}
-    \    ${jsonpath_id_sp}    Format String    $..Data[?(@.Code=="{0}")].Id    ${item_product}
-    \    ${get_id_sp}    Get data from response json    ${get_resp}     ${jsonpath_id_sp}
-    \    ${enpoint_batchexpire}    Format String    ${endpoint_batchexpire}    ${get_id_sp}    1
-    \    ${item_lo}    Replace sq blackets    ${item_lo}
-    \    ${jsonpath_onhand_lo}    Format String    $..Data[?(@.BatchName=="{0}")].OnHand    ${item_lo}
-    \    ${get_ton_lo}    Get data from API    ${enpoint_batchexpire}    ${jsonpath_onhand_lo}
-    \    ${get_ton_lo}    Convert To Number    ${get_ton_lo}
-    \    ${get_ton_lo}    Evaluate    round(${get_ton_lo}, 3)
-    \    Append to list     ${list_tonlo}     ${get_ton_lo}
+    FOR    ${item_product}   ${item_lo}     IN ZIP      ${list_product}      ${list_tenlo}
+        ${jsonpath_id_sp_actual}    Format String    $..Data[?(@.Code=="{0}")].Id    ${item_product}
+        ${jsonpath_id_sp}    Format String    $..Data[?(@.Code=="{0}")].Id    ${item_product}
+        ${get_id_sp}    Get data from response json    ${get_resp}     ${jsonpath_id_sp}
+        ${enpoint_batchexpire}    Format String    ${endpoint_batchexpire}    ${get_id_sp}    1
+        ${item_lo}    Replace sq blackets    ${item_lo}
+        ${jsonpath_onhand_lo}    Format String    $..Data[?(@.BatchName=="{0}")].OnHand    ${item_lo}
+        ${get_ton_lo}    Get data from API    ${enpoint_batchexpire}    ${jsonpath_onhand_lo}
+        ${get_ton_lo}    Convert To Number    ${get_ton_lo}
+        ${get_ton_lo}    Evaluate    round(${get_ton_lo}, 3)
+        Append to list     ${list_tonlo}     ${get_ton_lo}
+    END
     Return From Keyword    ${list_tonlo}
 
 Get list note frm product API
@@ -2192,11 +2267,12 @@ Get list note frm product API
     ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_danhmuc_hh_co_dvt}
     ${list_tong_dh}    Create List
-    : FOR    ${input_mahang}    IN    @{list_hanghoa}
-    \    ${jsonpath_tong_dh}    Format String    $..Data[?(@.Code=="{0}")].Reserved    ${input_mahang}
-    \    ${get_tong_dh_string}    Get data from response json    ${get_resp}    ${jsonpath_tong_dh}
-    \    ${get_ordersummary}    Convert To Number    ${get_tong_dh_string}
-    \    Append To List    ${list_tong_dh}    ${get_ordersummary}
+    FOR    ${input_mahang}    IN    @{list_hanghoa}
+        ${jsonpath_tong_dh}    Format String    $..Data[?(@.Code=="{0}")].Reserved    ${input_mahang}
+        ${get_tong_dh_string}    Get data from response json    ${get_resp}    ${jsonpath_tong_dh}
+        ${get_ordersummary}    Convert To Number    ${get_tong_dh_string}
+        Append To List    ${list_tong_dh}    ${get_ordersummary}
+    END
     Return From Keyword    ${list_tong_dh}
 
 Get list total sale and order summary frm api
@@ -2206,11 +2282,12 @@ Get list total sale and order summary frm api
     ${list_result_order_summary}    Create List
     ${list_order_summary}    Get list order summary frm product API    ${list_product}
     ${get_list_baseprice}   Get list of Baseprice by Product Code    ${list_product}
-    : FOR    ${item_ma_hh}    ${nums}    ${item_baseprice}    ${get_tong_dh}    IN ZIP    ${list_product}    ${list_soluong}    ${get_list_baseprice}    ${list_order_summary}
-    \    ${result_tongso_dh}    Sum    ${get_tong_dh}    ${nums}
-    \    ${result_thanhtien}    Multiplication and round    ${item_baseprice}    ${nums}
-    \    Append To List    ${list_result_thanhtien}    ${result_thanhtien}
-    \    Append To List    ${list_result_order_summary}    ${result_tongso_dh}
+    FOR    ${item_ma_hh}    ${nums}    ${item_baseprice}    ${get_tong_dh}    IN ZIP    ${list_product}    ${list_soluong}    ${get_list_baseprice}    ${list_order_summary}
+        ${result_tongso_dh}    Sum    ${get_tong_dh}    ${nums}
+        ${result_thanhtien}    Multiplication and round    ${item_baseprice}    ${nums}
+        Append To List    ${list_result_thanhtien}    ${result_thanhtien}
+        Append To List    ${list_result_order_summary}    ${result_tongso_dh}
+    END
     Return From Keyword    ${list_result_thanhtien}    ${list_result_order_summary}
 
 
@@ -2220,15 +2297,16 @@ Get list total sale and newprice incase discount
     ${list_result_thanhtien}    Create List
     ${list_newprice}    Create List
     ${get_list_baseprice}    Get list of Baseprice by Product Code    ${list_product}
-    : FOR    ${item_ma_hh}    ${nums}    ${input_ggsp}    ${get_giaban_bf_execute}    ${discount_type}    IN ZIP    ${list_product}     ${list_soluong}
+    FOR    ${item_ma_hh}    ${nums}    ${input_ggsp}    ${get_giaban_bf_execute}    ${discount_type}    IN ZIP    ${list_product}     ${list_soluong}
     ...    ${list_ggsp}    ${get_list_baseprice}   ${list_discount_type}
-    \    ${result_giamoi}    Run Keyword If    '${discount_type}' == 'dis'    Price after % discount product    ${get_giaban_bf_execute}    ${input_ggsp}
-    \    ...    ELSE IF    '${discount_type}' == 'disvnd'    Minus and round 2    ${get_giaban_bf_execute}    ${input_ggsp}
-    \    ...    ELSE IF    '${discount_type}' == 'changeup' or '${discount_type}' == 'changedown'   Set Variable   ${input_ggsp}
-    \    ...    ELSE     Set Variable    ${get_giaban_bf_execute}
-    \    ${result_thanhtien}    Multiplication and round    ${result_giamoi}    ${nums}
-    \    Append To List    ${list_result_thanhtien}    ${result_thanhtien}
-    \    Append To List    ${list_newprice}    ${result_giamoi}
+        ${result_giamoi}    Run Keyword If    '${discount_type}' == 'dis'    Price after % discount product    ${get_giaban_bf_execute}    ${input_ggsp}
+        ...    ELSE IF    '${discount_type}' == 'disvnd'    Minus and round 2    ${get_giaban_bf_execute}    ${input_ggsp}
+        ...    ELSE IF    '${discount_type}' == 'changeup' or '${discount_type}' == 'changedown'   Set Variable   ${input_ggsp}
+        ...    ELSE     Set Variable    ${get_giaban_bf_execute}
+        ${result_thanhtien}    Multiplication and round    ${result_giamoi}    ${nums}
+        Append To List    ${list_result_thanhtien}    ${result_thanhtien}
+        Append To List    ${list_newprice}    ${result_giamoi}
+    END
     Return From Keyword    ${list_result_thanhtien}    ${list_newprice}
 
 Get list product type and gia tri quy doi frm API
@@ -2238,41 +2316,45 @@ Get list product type and gia tri quy doi frm API
     ${list_giatri_quydoi}    Create List
     ${endpoint_hh}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_hh}
-    : FOR    ${item_ma_hh}    IN    @{list_sp}
-    \    ${jsonpath_giatri_quydoi}    Format String    $.Data[?(@.Code == "{0}")].ConversionValue    ${item_ma_hh}
-    \    ${jsonpath_productype}    Format String    $..Data[?(@.Code == '{0}')].ProductType    ${item_ma_hh}
-    \    ${get_product_type}    Get data from response json    ${get_resp}    ${jsonpath_productype}
-    \    ${get_giatri_quydoi_in_hd}    Get data from response json    ${get_resp}    ${jsonpath_giatri_quydoi}
-    \    Append To List    ${list_giatri_quydoi}    ${get_giatri_quydoi_in_hd}
-    \    Append To List    ${list_product_type}    ${get_product_type}
+    FOR    ${item_ma_hh}    IN    @{list_sp}
+        ${jsonpath_giatri_quydoi}    Format String    $.Data[?(@.Code == "{0}")].ConversionValue    ${item_ma_hh}
+        ${jsonpath_productype}    Format String    $..Data[?(@.Code == '{0}')].ProductType    ${item_ma_hh}
+        ${get_product_type}    Get data from response json    ${get_resp}    ${jsonpath_productype}
+        ${get_giatri_quydoi_in_hd}    Get data from response json    ${get_resp}    ${jsonpath_giatri_quydoi}
+        Append To List    ${list_giatri_quydoi}    ${get_giatri_quydoi_in_hd}
+        Append To List    ${list_product_type}    ${get_product_type}
+    END
     Return From Keyword    ${list_product_type}    ${list_giatri_quydoi}
 
 Assert product info
     [Arguments]    ${input_ma_hd}    ${input_ma_hh}    ${result_toncuoi}    ${product_type}    ${cost_product}    ${result_soluongban}
-    :FOR    ${time}     IN RANGE    10
-    \     ${num_soluong_in_chungtu}    ${toncuoi_in_chungtu}    Get Stock Card info frm API    ${input_ma_hd}    ${input_ma_hh}
-    \     Run Keyword If    '${num_soluong_in_chungtu}'=='${result_soluongban}'    Validate onhand and cost frm API    ${input_ma_hd}    ${input_ma_hh}    ${result_toncuoi}
-    \     ...    ${cost_product}    ${num_soluong_in_chungtu}
-    \     Exit For Loop If    '${num_soluong_in_chungtu}'=='${result_soluongban}'
+    FOR    ${time}     IN RANGE    10
+         ${num_soluong_in_chungtu}    ${toncuoi_in_chungtu}    Get Stock Card info frm API    ${input_ma_hd}    ${input_ma_hh}
+         Run Keyword If    '${num_soluong_in_chungtu}'=='${result_soluongban}'    Validate onhand and cost frm API    ${input_ma_hd}    ${input_ma_hh}    ${result_toncuoi}
+         ...    ${cost_product}    ${num_soluong_in_chungtu}
+         Exit For Loop If    '${num_soluong_in_chungtu}'=='${result_soluongban}'
+    END
 
 Assert unit product info
     [Arguments]    ${input_ma_hd}    ${input_ma_hh}    ${result_toncuoi}    ${get_so_luong_in_hd}    ${get_giatri_quydoi_hh}    ${cost_product}
     ${get_ma_hh_cb}    Get basic product frm unit product    ${input_ma_hh}
     ${result_soluongban}    Multiplication for onhand    ${get_so_luong_in_hd}    ${get_giatri_quydoi_hh}
-    :FOR    ${time}     IN RANGE    10
-    \     ${num_soluong_in_chungtu}    ${toncuoi_in_chungtu}    Get Stock Card info frm API    ${input_ma_hd}    ${input_ma_hh}
-    \     Run Keyword If    '${toncuoi_in_chungtu}'=='${result_toncuoi}'    Validate onhand and cost frm unit product    ${input_ma_hd}    ${input_ma_hh}
-    \     ...    ${result_toncuoi}    ${cost_product}    ${get_so_luong_in_hd}    ${get_giatri_quydoi_hh}     ${num_soluong_in_chungtu}
-    \     Exit For Loop If    '${toncuoi_in_chungtu}'=='${result_toncuoi}'
+    FOR    ${time}     IN RANGE    10
+         ${num_soluong_in_chungtu}    ${toncuoi_in_chungtu}    Get Stock Card info frm API    ${input_ma_hd}    ${input_ma_hh}
+         Run Keyword If    '${toncuoi_in_chungtu}'=='${result_toncuoi}'    Validate onhand and cost frm unit product    ${input_ma_hd}    ${input_ma_hh}
+         ...    ${result_toncuoi}    ${cost_product}    ${get_so_luong_in_hd}    ${get_giatri_quydoi_hh}     ${num_soluong_in_chungtu}
+         Exit For Loop If    '${toncuoi_in_chungtu}'=='${result_toncuoi}'
+    END
 
 Assert list of onhand after order process
     [Arguments]    ${invoice_code}    ${list_product}    ${list_nums}   ${list_result_onhand}
     ${list_product_type}    ${list_giatri_quydoi}    Get list product type and gia tri quy doi frm API    ${list_product}
     ${list_cost_product}     Get list cost frm API by product code    ${list_product}
-    : FOR    ${ma_hh}    ${result_toncuoi}    ${item_soluong}    ${get_giatri_quydoi}    ${product_type}    ${cost_product}    IN ZIP    ${list_product}
+    FOR    ${ma_hh}    ${result_toncuoi}    ${item_soluong}    ${get_giatri_quydoi}    ${product_type}    ${cost_product}    IN ZIP    ${list_product}
     ...    ${list_result_onhand}    ${list_nums}    ${list_giatri_quydoi}    ${list_product_type}    ${list_cost_product}
-    \    Run Keyword If    '${get_giatri_quydoi}' == '1'    Assert product info    ${invoice_code}    ${ma_hh}    ${result_toncuoi}   ${product_type}    ${cost_product}
-    \    ...    ${item_soluong}    ELSE    Assert unit product info    ${invoice_code}    ${ma_hh}    ${result_toncuoi}    ${item_soluong}    ${get_giatri_quydoi}    ${cost_product}
+        Run Keyword If    '${get_giatri_quydoi}' == '1'    Assert product info    ${invoice_code}    ${ma_hh}    ${result_toncuoi}   ${product_type}    ${cost_product}
+        ...    ${item_soluong}    ELSE    Assert unit product info    ${invoice_code}    ${ma_hh}    ${result_toncuoi}    ${item_soluong}    ${get_giatri_quydoi}    ${cost_product}
+    END
 
 Asssert value on order in Stock Card
     [Arguments]    ${product_id}
@@ -2289,8 +2371,9 @@ Get list master product from product code
     ${list_code}    Create List
     ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${resp}    Get Request and return body    ${endpoint_danhmuc_hh_co_dvt}
-    : FOR    ${input_mahang}    IN    @{list_pr}
-    \    ${jsonpath_mastercode}    Format String    $..Data[?(@.Code=="{0}")].MasterCode    ${input_mahang}
-    \    ${get_master_code}    Get data from response json    ${resp}    ${jsonpath_mastercode}
-    \    Append To List    ${list_code}    ${get_master_code}
+    FOR    ${input_mahang}    IN    @{list_pr}
+        ${jsonpath_mastercode}    Format String    $..Data[?(@.Code=="{0}")].MasterCode    ${input_mahang}
+        ${get_master_code}    Get data from response json    ${resp}    ${jsonpath_mastercode}
+        Append To List    ${list_code}    ${get_master_code}
+    END
     Return From Keyword    ${list_code}

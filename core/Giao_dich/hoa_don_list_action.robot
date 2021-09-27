@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Library           StringFormat
 Resource          hoa_don_list_page.robot
 Resource          ../share/javascript.robot
@@ -138,20 +138,22 @@ Open popup Sync Tiki, Lazada, Shopee and search invoice code
 Choose multi imei for product
     [Arguments]    ${list_imei}
     Wait Until Page Contains Element    ${button_omni_tim_imei}     20s
-    :FOR      ${item_imei}    IN ZIP    ${list_imei}
-    \     ${xp_imei}     Format String    ${button_omni_imei}    ${item_imei}
-    \     Click Element    ${xp_imei}
+    FOR      ${item_imei}    IN ZIP    ${list_imei}
+         ${xp_imei}     Format String    ${button_omni_imei}    ${item_imei}
+         Click Element    ${xp_imei}
+    END
     Wait Until Page Contains Element    ${button_omni_chon_imei_xong}     20s
     Click Element    ${button_omni_chon_imei_xong}
 
 Choose imei in popup Sync Tiki, Lazada, Shopee
     [Arguments]     ${list_product}      ${list_imei}
     ${get_pr_id}      Get list product id thr API    ${list_product}
-    :FOR      ${item_pr_id}     ${item_list_imei}     IN ZIP      ${get_pr_id}    ${list_imei}
-    \     ${xp_chon_imei}   Format String    ${button_omni_chon_imei}    ${item_pr_id}
-    \     Wait Until Page Contains Element    ${xp_chon_imei}   20s
-    \     Click Element    ${xp_chon_imei}
-    \     Choose multi imei for product    ${item_list_imei}
+    FOR      ${item_pr_id}     ${item_list_imei}     IN ZIP      ${get_pr_id}    ${list_imei}
+         ${xp_chon_imei}   Format String    ${button_omni_chon_imei}    ${item_pr_id}
+         Wait Until Page Contains Element    ${xp_chon_imei}   20s
+         Click Element    ${xp_chon_imei}
+         Choose multi imei for product    ${item_list_imei}
+    END
 
 Choose lo in popup Sync Tiki, Lazada, Shopee
     [Arguments]      ${input_lo}

@@ -105,11 +105,12 @@ Get list commission value of list product by commission thr API
     ${endpoint_hh_trong_bhh}    Format String    ${endpoint_hanghoa_trong_banghoahong}    ${get_bhh_id}
     ${resp}    Get Request and return body    ${endpoint_hh_trong_bhh}
     ${list_value}     Create List
-    :FOR      ${item_product}     IN ZIP      ${list_proudct}
-    \     ${jsonpath_value}     Format String     $..Data[?(@.Code=="{0}")].CommissionDetails..Value    ${item_product}
-    \     ${jsonpath_value_ratio}     Format String     $..Data[?(@.Code=="{0}")].CommissionDetails..ValueRatio    ${item_product}
-    \     ${get_value}    Get data from response json    ${resp}    ${jsonpath_value}
-    \     ${get_value_ratio}    Get data from response json    ${resp}    ${jsonpath_value_ratio}
-    \     ${result_value}   Set Variable If    ${get_value}==0      ${get_value_ratio}    ${get_value}
-    \     Append to list    ${list_value}     ${result_value}
+    FOR      ${item_product}     IN ZIP      ${list_proudct}
+         ${jsonpath_value}     Format String     $..Data[?(@.Code=="{0}")].CommissionDetails..Value    ${item_product}
+         ${jsonpath_value_ratio}     Format String     $..Data[?(@.Code=="{0}")].CommissionDetails..ValueRatio    ${item_product}
+         ${get_value}    Get data from response json    ${resp}    ${jsonpath_value}
+         ${get_value_ratio}    Get data from response json    ${resp}    ${jsonpath_value_ratio}
+         ${result_value}   Set Variable If    ${get_value}==0      ${get_value_ratio}    ${get_value}
+         Append to list    ${list_value}     ${result_value}
+    END
     Return From Keyword    ${list_value}

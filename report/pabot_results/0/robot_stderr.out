@@ -1,0 +1,2 @@
+[ ERROR ] Error in file 'D:\work_space01\Omni_AutomationTest\core\API\api_mhbh_dathang.robot' on line 14: Resource file '..\share\extract_retailer.robot' does not exist.
+[ ERROR ] Error in file 'D:\work_space01\Omni_AutomationTest\testsuites\Omni channel\Shopee\Tool\sync_spe2.robot' on line 15: Resource file '..\..\..\..\share\constants.robot' does not exist.

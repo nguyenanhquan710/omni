@@ -185,7 +185,7 @@ Add new inventory frm api
     Log    ${liststring_prs_inventory_detail}
     : FOR    ${item_product_id}    ${item_num}    ${status_imei}    IN ZIP    ${get_list_product_id}    ${list_nums}    ${get_list_status_imei}
     \    ${count}     Set Variable If    '${status_imei}' =='true'    null      1
-    \    ${payload_each_product}    Format string    {{\\"ProductName\\":\\"Giỏ đựng quà\\",\\"ProductId\\":0,\\"Count\\":{0},\\"Icon\\":\\"fa-edit\\",\\"Serials\\":\\"\\",\\"ActionName\\":\\"typ\\"}},{{\\"ProductName\\":\\"Giỏ đựng quà\\",\\"ProductId\\":{1},\\"Count\\":{2},\\"Icon\\":\\"fa-add\\",\\"Serials\\":\\"\\",\\"ActionName\\":\\"add\\"}}    ${item_num}    ${item_product_id}
+    \    ${payload_each_product}    Format String    {{\\"ProductName\\":\\"Giỏ đựng quà\\",\\"ProductId\\":0,\\"Count\\":{0},\\"Icon\\":\\"fa-edit\\",\\"Serials\\":\\"\\",\\"ActionName\\":\\"typ\\"}},{{\\"ProductName\\":\\"Giỏ đựng quà\\",\\"ProductId\\":{1},\\"Count\\":{2},\\"Icon\\":\\"fa-add\\",\\"Serials\\":\\"\\",\\"ActionName\\":\\"add\\"}}    ${item_num}    ${item_product_id}
     \    ...    ${count}
     \    ${liststring_prs_inventory_detail}    Catenate    SEPARATOR=,    ${liststring_prs_inventory_detail}    ${payload_each_product}
     Log    ${liststring_prs_inventory_detail}
@@ -196,7 +196,7 @@ Add new inventory frm api
     Log    ${liststring_prs_inventory_detail1}
     : FOR    ${item_product_id}    ${item_num}    IN ZIP    ${get_list_product_id}    ${list_nums}
     \    ${index_actualnums}    Evaluate    ${index_actualnums} + 1
-    \    ${payload_each_product1}    Format string    {{"Id":0,"ProductId":{0},"ActualCount":{1},"ProductName":"Giỏ đựng quà","ProductCode":"PIB05","IsDraft":false,"ConversionValue":1,"OrderByNumber":{2}}}    ${item_product_id}    ${item_num}
+    \    ${payload_each_product1}    Format String    {{"Id":0,"ProductId":{0},"ActualCount":{1},"ProductName":"Giỏ đựng quà","ProductCode":"PIB05","IsDraft":false,"ConversionValue":1,"OrderByNumber":{2}}}    ${item_product_id}    ${item_num}
     \    ...    ${index_actualnums}
     \    ${liststring_prs_inventory_detail1}    Catenate    SEPARATOR=,    ${liststring_prs_inventory_detail1}    ${payload_each_product1}
     Log    ${liststring_prs_inventory_detail1}

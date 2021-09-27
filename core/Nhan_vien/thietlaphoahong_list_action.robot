@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Resource          ../share/constants.robot
 Resource          thietlaphoahong_list_page.robot
 Resource          ../Thiet_lap/thiet_lap_nav.robot

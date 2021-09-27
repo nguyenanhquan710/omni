@@ -51,7 +51,7 @@ Create new shipping with invoice have customer and carrier
     ${liststring_prs_invoice_detail}    Set Variable    needdel
     Log    ${liststring_prs_invoice_detail}
     : FOR    ${item_product_id}    ${item_price}    ${item_num}    IN ZIP    ${list_id_sp}   ${list_giaban}    ${list_nums}
-    \    ${payload_each_product}    Format string    {{"BasePrice":{0},"IsLotSerialControl":true,"Note":"","Price":{0},"ProductId":{1},"Quantity":{2},"SellPrice":{0},"ProductName":"chuột quang hồng","Discount":0,"DiscountRatio":null,"CopiedPrice":134216.23,"ProductBatchExpireId":null}}    ${item_price}    ${item_product_id}
+    \    ${payload_each_product}    Format String    {{"BasePrice":{0},"IsLotSerialControl":true,"Note":"","Price":{0},"ProductId":{1},"Quantity":{2},"SellPrice":{0},"ProductName":"chuột quang hồng","Discount":0,"DiscountRatio":null,"CopiedPrice":134216.23,"ProductBatchExpireId":null}}    ${item_price}    ${item_product_id}
     \    ...    ${item_num}
     \    ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
     Log    ${liststring_prs_invoice_detail}

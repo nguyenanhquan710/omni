@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Library           StringFormat
 Resource          vandon_list_page.robot
 Resource          ../share/javascript.robot

@@ -2,7 +2,7 @@
 Suite Setup       Init Test Environment    ${env}    ${remote}    ${account}    ${headless_browser}
 Test Setup        Before Test QL Hoa Don
 Test Teardown     After Test
-Library           SeleniumLibrary
+Library           Selenium2Library
 Resource          ../../../../core/Thiet_lap/thiet_lap_nav.robot
 Resource          ../../../../core/Thiet_lap/thiet_lap_cuahang_list_action.robot
 Resource          ../../../../core/API/api_thietlap.robot
@@ -67,8 +67,9 @@ sync_sdo5
     #${ma_kh}      Set Variable    KHSDO${get_ma_dh_sendo}
     Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}
     ${ma_kh}   Get customer code by ma dh frm API    ${ma_dh_kv}
-    :FOR      ${item_trangthai_sendo}   IN ZIP     ${list_trangthai_sendo}
-    \     Update status Sendo     ${get_ma_dh_sendo}    ${item_trangthai_sendo}
+    FOR      ${item_trangthai_sendo}   IN ZIP     ${list_trangthai_sendo}
+         Update status Sendo     ${get_ma_dh_sendo}    ${item_trangthai_sendo}
+    END
     Wait Until Keyword Succeeds    10x    30s    Assert invoice omni succeed     ${ma_hd_kv}
     #
     Log    chọn imei
@@ -99,9 +100,10 @@ sync_sdo6
     Log    tinh ton kho af ex
     ${list_onhand_bf_ex}    Get list of Onhand by Product Code     ${list_product}
     ${list_result_onhand_af_ex}     Create List
-    :FOR       ${item_onhand}    ${item_num}     IN ZIP    ${list_onhand_bf_ex}   ${list_nums}
-    \       ${result_onhand}      Sum       ${item_onhand}      ${item_num}
-    \       Append To List    ${list_result_onhand_af_ex}    ${result_onhand}
+    FOR       ${item_onhand}    ${item_num}     IN ZIP    ${list_onhand_bf_ex}   ${list_nums}
+           ${result_onhand}      Sum       ${item_onhand}      ${item_num}
+           Append To List    ${list_result_onhand_af_ex}    ${result_onhand}
+    END
     Log     ${list_result_onhand_af_ex}
     #
     Create list imei and other product    ${list_product}     ${list_nums}
@@ -132,8 +134,9 @@ sync_sdo6
     Wait Until Keyword Succeeds    6x    30s    Assert invoice exist succeed   ${ma_hd_kv}
     #
     Log    chuyển trạng thái trả hàng
-    :FOR      ${item_trangthai_sendo}   IN ZIP     ${list_trangthai_sendo}
-    \     Update status Sendo     ${get_ma_dh_sendo}    ${item_trangthai_sendo}
+    FOR      ${item_trangthai_sendo}   IN ZIP     ${list_trangthai_sendo}
+         Update status Sendo     ${get_ma_dh_sendo}    ${item_trangthai_sendo}
+    END
     Wait Until Keyword Succeeds    10x    30s    Assert return exist succeed    ${ma_th_kv}
     #
     Log    validate af ex

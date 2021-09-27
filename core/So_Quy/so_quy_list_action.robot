@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Resource          so_quy_list_page.robot
 Resource          so_quy_navigation.robot
 Resource          ../share/constants.robot

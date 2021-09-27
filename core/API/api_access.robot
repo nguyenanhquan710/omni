@@ -17,21 +17,24 @@ ${endpoint_user}      /users
 Get data from API
     [Arguments]    ${END_POINT}    ${json_path}
     [Timeout]    5 minutes
-    : FOR    ${time}    IN RANGE    5
-    \    ${resp1}    ${resp1.status_code}    Get Request and validate status code    ${END_POINT}
-    \    Exit For Loop If    '${resp1.status_code}'=='200'
+    FOR    ${time}    IN RANGE    5
+        ${resp1}    ${resp1.status_code}    Get Request and validate status code    ${END_POINT}
+        Exit For Loop If    '${resp1.status_code}'=='200'
+    END
     Should Be Equal As Strings   ${resp1.status_code}    200
     ${get_raw_data}    Get Value From Json    ${resp1.json()}    ${json_path}
-    ${result} =    Evaluate    ${get_raw_data}[0] if ${get_raw_data} else 0
-    ${result} =    Evaluate    $result or 0
+    ${result}    set variable if    ${get_raw_data}   ${get_raw_data}[0]    0
+#    ${result} =    Evaluate    ${get_raw_data}[0] if ${get_raw_data} else 0
+#    ${result} =    Evaluate    $result or 0
     Return From Keyword    ${result}
 
 Get data from API by other url
     [Arguments]    ${API_SEC_URL}    ${END_POINT}    ${json_path}
     [Timeout]    5 minutes
-    : FOR    ${time}    IN RANGE    5
-    \    ${resp1}    ${resp1.status_code}    Get Request and validate status code By other url    ${API_SEC_URL}    ${END_POINT}
-    \    Exit For Loop If    '${resp1.status_code}'=='200'
+    FOR    ${time}    IN RANGE    5
+        ${resp1}    ${resp1.status_code}    Get Request and validate status code By other url    ${API_SEC_URL}    ${END_POINT}
+        Exit For Loop If    '${resp1.status_code}'=='200'
+    END
     Should Be Equal As Strings    ${resp1.status_code}    200
     ${get_raw_data}    Get Value From Json    ${resp1.json()}    ${json_path}
     ${result} =    Evaluate    ${get_raw_data}[0] if ${get_raw_data} else 0
@@ -41,18 +44,20 @@ Get data from API by other url
 Get response from API by other url
     [Arguments]    ${API_SEC_URL}    ${END_POINT}
     [Timeout]    5 minutes
-    : FOR    ${time}    IN RANGE    5
-    \    ${resp1}    ${resp1.status_code}    Get Request and validate status code By other url    ${API_SEC_URL}    ${END_POINT}
-    \    Exit For Loop If    '${resp1.status_code}'=='200'
+    FOR    ${time}    IN RANGE    5
+        ${resp1}    ${resp1.status_code}    Get Request and validate status code By other url    ${API_SEC_URL}    ${END_POINT}
+        Exit For Loop If    '${resp1.status_code}'=='200'
+    END
     Should Be Equal As Strings    ${resp1.status_code}    200
     Return From Keyword    ${resp1.json()}
 
 Get Request and return body
     [Arguments]    ${END_POINT}
     [Timeout]    5 minutes
-    : FOR    ${time}    IN RANGE    5
-    \    ${resp1}    ${resp1.status_code}    Get Request and validate status code    ${END_POINT}
-    \    Exit For Loop If    '${resp1.status_code}'=='200'
+    FOR    ${time}    IN RANGE    5
+        ${resp1}    ${resp1.status_code}    Get Request and validate status code    ${END_POINT}
+        Exit For Loop If    '${resp1.status_code}'=='200'
+    END
     Should Be Equal As Strings    ${resp1.status_code}    200
     Log    ${resp1.json()}
     Return From Keyword    ${resp1.json()}
@@ -60,9 +65,10 @@ Get Request and return body
 Get Request and return Json
     [Arguments]    ${END_POINT}    ${json_path}
     [Timeout]    5 minutes
-    : FOR    ${time}    IN RANGE    5
-    \    ${resp1}    ${resp1.status_code}    Get Request and validate status code    ${END_POINT}
-    \    Exit For Loop If    '${resp1.status_code}'=='200'
+    FOR    ${time}    IN RANGE    5
+        ${resp1}    ${resp1.status_code}    Get Request and validate status code    ${END_POINT}
+        Exit For Loop If    '${resp1.status_code}'=='200'
+    END
     Should Be Equal As Strings    ${resp1.status_code}    200
     ${get_raw_data}    Get Value From Json    ${resp1.json()}    ${json_path}
     Return From Keyword    ${resp1.json()}
@@ -71,8 +77,10 @@ Get data from response json
     [Arguments]    ${resp1.json}    ${json_path}
     [Timeout]    5 minutes
     ${get_raw_data}    Get Value From Json    ${resp1.json}    ${json_path}
-    ${result} =    Evaluate    ${get_raw_data}[0] if ${get_raw_data} else 0
-    ${result} =    Evaluate    $result or 0
+#    ${result} =    Evaluate    ${get_raw_data}[0] if ${get_raw_data} else 0
+    ${result}    set variable if    ${get_raw_data}   ${get_raw_data}[0]    0
+
+#    ${result} =    Evaluate    $result or 0
     Return From Keyword    ${result}
 
 Get data from response json and return false value
@@ -85,9 +93,10 @@ Get data from response json and return false value
 Get boolean value from API
     [Arguments]    ${END_POINT}    ${json_path}
     [Timeout]    5 minutes
-    : FOR    ${time}    IN RANGE    5
-    \    ${resp1}    ${resp1.status_code}    Get Request and validate status code    ${END_POINT}
-    \    Exit For Loop If    '${resp1.status_code}'=='200'
+    FOR    ${time}    IN RANGE    5
+        ${resp1}    ${resp1.status_code}    Get Request and validate status code    ${END_POINT}
+        Exit For Loop If    '${resp1.status_code}'=='200'
+    END
     Should Be Equal As Strings    ${resp1.status_code}    200
     ${get_raw_data}    Get Value From Json    ${resp1.json()}    ${json_path}
     ${result} =    Evaluate    ${get_raw_data}[0] if ${get_raw_data} else 0
@@ -112,7 +121,8 @@ Get BearerToken from API
     Log    ${resp.cookies}
     ${bearertoken}    Get Value From Json    ${resp.json()}    $..BearerToken
     Log    ${bearertoken}
-    ${bearertoken}=    Evaluate    ${bearertoken}[0] if ${bearertoken} else 0    modules=random, sys
+#    ${bearertoken}=    Evaluate    ${bearertoken}[0] if ${bearertoken} else 0    modules=random, sys
+    ${bearertoken}    set variable if     ${bearertoken}    ${bearertoken}[0]    0
     ${bearertoken}=    Catenate    Bearer    ${bearertoken}
     Log    ${bearertoken}
     Return From Keyword    ${bearertoken}    ${resp.cookies}
@@ -212,9 +222,10 @@ Get raw data from response json
 Get data from API by BranchID
     [Arguments]    ${branchid_bybranch}    ${END_POINT}    ${json_path}
     [Timeout]    5 minutes
-    : FOR    ${time}    IN RANGE    5
-    \    ${resp1}    ${resp1.status_code}    Get Request from API by BranchID and validate status code    ${branchid_bybranch}    ${END_POINT}
-    \    Exit For Loop If    '${resp1.status_code}'=='200'
+    FOR    ${time}    IN RANGE    5
+        ${resp1}    ${resp1.status_code}    Get Request from API by BranchID and validate status code    ${branchid_bybranch}    ${END_POINT}
+        Exit For Loop If    '${resp1.status_code}'=='200'
+    END
     Should Be Equal As Strings    ${resp1.status_code}    200
     ${get_raw_data}    Get Value From Json    ${resp1.json()}    ${json_path}
     ${result} =    Evaluate    ${get_raw_data}[0] if ${get_raw_data} else 0
@@ -225,27 +236,30 @@ Get data from API by BranchID
 Get Request and return body from API by BranchID
      [Arguments]    ${branchid_bybranch}    ${END_POINT}
      [Timeout]    5 minutes
-     : FOR    ${time}    IN RANGE    5
-     \    ${resp1}    ${resp1.status_code}    Get Request from API by BranchID and validate status code    ${branchid_bybranch}    ${END_POINT}
-     \    Exit For Loop If    '${resp1.status_code}'=='200'
+     FOR    ${time}    IN RANGE    5
+         ${resp1}    ${resp1.status_code}    Get Request from API by BranchID and validate status code    ${branchid_bybranch}    ${END_POINT}
+         Exit For Loop If    '${resp1.status_code}'=='200'
+     END
      Should Be Equal As Strings    ${resp1.status_code}    200
      Return From Keyword    ${resp1.json()}
 
  Get Request and return body from API by BranchID and UserID
       [Arguments]    ${branchid_bybranch}    ${END_POINT}   ${input_username}
       [Timeout]    5 minutes
-      : FOR    ${time}    IN RANGE    5
-      \    ${resp1}    ${resp1.status_code}    Get Request from API by BranchID and UserNameID    ${branchid_bybranch}    ${input_username}    ${END_POINT}
-      \    Exit For Loop If    '${resp1.status_code}'=='200'
+      FOR    ${time}    IN RANGE    5
+          ${resp1}    ${resp1.status_code}    Get Request from API by BranchID and UserNameID    ${branchid_bybranch}    ${input_username}    ${END_POINT}
+          Exit For Loop If    '${resp1.status_code}'=='200'
+      END
       Should Be Equal As Strings    ${resp1.status_code}    200
       Return From Keyword    ${resp1.json()}
 
 Get raw data from API by BranchID
     [Arguments]    ${branchid_bybranch}    ${END_POINT}    ${json_path}
     [Timeout]    5 minutes
-    : FOR    ${time}    IN RANGE    5
-    \    ${resp1}    ${resp1.status_code}    Get Request from API by BranchID and validate status code    ${branchid_bybranch}    ${END_POINT}
-    \    Exit For Loop If    '${resp1.status_code}'=='200'
+    FOR    ${time}    IN RANGE    5
+        ${resp1}    ${resp1.status_code}    Get Request from API by BranchID and validate status code    ${branchid_bybranch}    ${END_POINT}
+        Exit For Loop If    '${resp1.status_code}'=='200'
+    END
     Should Be Equal As Strings   ${resp1.status_code}    200
     ${get_raw_data}    Get Value From Json    ${resp1.json()}    ${json_path}
     Return From Keyword    ${get_raw_data}
@@ -390,9 +404,10 @@ Get Request from API by BranchID and UserNameID
 Get Request and return body by other url and branchid
     [Arguments]    ${API_SEC_URL}    ${END_POINT}
     [Timeout]    5 minutes
-    : FOR    ${time}    IN RANGE    5
-    \    ${resp1}    ${resp1.status_code}    Get Request and validate status code By other url and branchid    ${API_SEC_URL}    ${END_POINT}
-    \    Exit For Loop If    '${resp1.status_code}'=='200'
+    FOR    ${time}    IN RANGE    5
+        ${resp1}    ${resp1.status_code}    Get Request and validate status code By other url and branchid    ${API_SEC_URL}    ${END_POINT}
+        Exit For Loop If    '${resp1.status_code}'=='200'
+    END
     Should Be Equal As Strings    ${resp1.status_code}    200
     Return From Keyword    ${resp1.json()}
 
@@ -412,9 +427,10 @@ Get Request and validate status code - not cookies by other url
 Get Request and return body by other url
     [Arguments]    ${API_SEC_URL}    ${END_POINT}
     [Timeout]    5 minutes
-    : FOR    ${time}    IN RANGE    5
-    \    ${resp1}    ${resp1.status_code}    Get Request and validate status code - not cookies by other url    ${API_SEC_URL}    ${END_POINT}
-    \    Exit For Loop If    '${resp1.status_code}'=='200'
+    FOR    ${time}    IN RANGE    5
+        ${resp1}    ${resp1.status_code}    Get Request and validate status code - not cookies by other url    ${API_SEC_URL}    ${END_POINT}
+        Exit For Loop If    '${resp1.status_code}'=='200'
+    END
     Should Be Equal As Strings    ${resp1.status_code}    200
     Return From Keyword    ${resp1.json()}
 
@@ -443,14 +459,15 @@ Get User ID by UserName
 Post request and return body frm shipping api
     [Arguments]    ${END_POINT}   ${ma_vandon}   ${ma_dtgh}
     [Timeout]    5 minutes
-    : FOR    ${time}    IN RANGE    1
-    \       ${params}    Create Dictionary    ORDER_NUMBER=${ma_vandon}    client_code=${ma_dtgh}
-    \       Create Session    lolo    https://shipping.kiotapi.com/api
-    \       ${resp1}=    Post    lolo    ${END_POINT}
-    \       Log    ${resp1.request.body}
-    \       Log    ${resp1.json()}
-    \       log    ${resp1.status_code}
-    \    Exit For Loop If    '${resp1.status_code}'=='202'
+    FOR    ${time}    IN RANGE    1
+        ${params}    Create Dictionary    ORDER_NUMBER=${ma_vandon}    client_code=${ma_dtgh}
+        Create Session    lolo    https://shipping.kiotapi.com/api
+        ${resp1}=    Post    lolo    ${END_POINT}
+        Log    ${resp1.request.body}
+        Log    ${resp1.json()}
+        log    ${resp1.status_code}
+        Exit For Loop If    '${resp1.status_code}'=='202'
+    END
     ${get_resp}    Convert To String    ${resp1.json()}
     ${get_resp}    Replace String    ${get_resp}    \    ${EMPTY}
     ${get_resp}    Replace String    ${get_resp}    '    "

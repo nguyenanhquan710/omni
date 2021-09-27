@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Library           StringFormat
 
 *** Variables ***
@@ -35,7 +35,8 @@ Upload file
   \    Execute Javascript
 
 Get saved code until success
-  :FOR    ${time}   IN RANGE    10
-  \     ${saved_code}    Get saved code after execute
-  \     Exit For Loop If    '${saved_code}' !='${EMPTY}'
+  FOR    ${time}   IN RANGE    10
+       ${saved_code}    Get saved code after execute
+       Exit For Loop If    '${saved_code}' !='${EMPTY}'
+  END
   Return From Keyword    ${saved_code}

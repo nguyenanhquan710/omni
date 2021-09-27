@@ -63,10 +63,11 @@ Get list item id by list product code in Shopee thr API
     ${endpoint_product_shopee}      Format String     ${endpoint_product_shopee}    ${get_shopee_channel_id}   ${BRANCH_ID}
     ${get_resp}   Get Request and return body    ${endpoint_product_shopee}
     ${list_item_id}     Create List
-    :FOR    ${item_pr}    IN ZIP    ${list_product}
-    \     ${jsonpath_item_id}     Format String     $..Data[?(@.KvProductSku=='{0}')].ItemId    ${item_pr}
-    \     ${get_item_id}      Get data from response json    ${get_resp}    ${jsonpath_item_id}
-    \     Append To List      ${list_item_id}   ${get_item_id}
+    FOR    ${item_pr}    IN ZIP    ${list_product}
+         ${jsonpath_item_id}     Format String     $..Data[?(@.KvProductSku=='{0}')].ItemId    ${item_pr}
+         ${get_item_id}      Get data from response json    ${get_resp}    ${jsonpath_item_id}
+         Append To List      ${list_item_id}   ${get_item_id}
+    END
     Log    ${list_item_id}
     Return From Keyword   ${list_item_id}
 

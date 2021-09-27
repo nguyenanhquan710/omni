@@ -1,7 +1,7 @@
 *** Settings ***
 Library           Collections
 Library           RequestsLibrary
-Library           SeleniumLibrary
+Library           Selenium2Library
 Library           OperatingSystem
 Library           String
 Library           JSONLibrary
@@ -487,11 +487,12 @@ Add product have genuine guarantees
     log    ${resp1.status_code}
     Should Be Equal As Strings    ${resp1.status_code}    200
     Log to Console    ${resp1.json()}
-    :FOR    ${time}     IN RANGE      10
-    \   ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
-    \   ${jsonpath_product_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${ui_product_code}
-    \   ${get_product_id}    Get data from API    ${endpoint_danhmuc_hh_co_dvt}    ${jsonpath_product_id}
-    \   Exit For Loop If    ${get_product_id} != 0
+    FOR    ${time}     IN RANGE      10
+       ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+       ${jsonpath_product_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${ui_product_code}
+       ${get_product_id}    Get data from API    ${endpoint_danhmuc_hh_co_dvt}    ${jsonpath_product_id}
+       Exit For Loop If    ${get_product_id} != 0
+    END
     Return From Keyword    ${get_product_id}
 
 Add service have genuine guarantees

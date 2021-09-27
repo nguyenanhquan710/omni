@@ -1,7 +1,7 @@
 *** Settings ***
 Library           Collections
 Library           RequestsLibrary
-Library           SeleniumLibrary
+Library           Selenium2Library
 Library           OperatingSystem
 Library           String
 Library           StringFormat
@@ -417,13 +417,14 @@ Get list quantity and gia tri quy doi by invoice code
     ${get_invoice_id}    Get data from API    ${endpoint_hoadon_by_branch}    ${jsonpath_invoice_id}
     ${endpoint_invoice_by_id}    Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
     ${get_resp}    Get Request and return body    ${endpoint_invoice_by_id}
-    : FOR    ${input_ma_hang}    IN    @{list_product}
-    \    ${jsonpath_soluong}    Format String    $.InvoiceDetails[?(@.Product.Code == '{0}' )].Quantity    ${input_ma_hang}
-    \    ${jsonpath_giatri_quydoi}    Format String    $.InvoiceDetails[?(@.Product.Code == '{0}' )]..ConversionValue    ${input_ma_hang}
-    \    ${get_so_luong_in_hd}    Get data from response json    ${get_resp}    ${jsonpath_soluong}
-    \    ${get_giatri_quydoi_in_hd}    Get data from response json    ${get_resp}    ${jsonpath_giatri_quydoi}
-    \    Append To List    ${list_soluong_in_hd}    ${get_so_luong_in_hd}
-    \    Append To List    ${list_giatri_quydoi_in_hd}    ${get_giatri_quydoi_in_hd}
+    FOR    ${input_ma_hang}    IN    @{list_product}
+        ${jsonpath_soluong}    Format String    $.InvoiceDetails[?(@.Product.Code == '{0}' )].Quantity    ${input_ma_hang}
+        ${jsonpath_giatri_quydoi}    Format String    $.InvoiceDetails[?(@.Product.Code == '{0}' )]..ConversionValue    ${input_ma_hang}
+        ${get_so_luong_in_hd}    Get data from response json    ${get_resp}    ${jsonpath_soluong}
+        ${get_giatri_quydoi_in_hd}    Get data from response json    ${get_resp}    ${jsonpath_giatri_quydoi}
+        Append To List    ${list_soluong_in_hd}    ${get_so_luong_in_hd}
+        Append To List    ${list_giatri_quydoi_in_hd}    ${get_giatri_quydoi_in_hd}
+    END
     Return From Keyword    ${list_soluong_in_hd}    ${list_giatri_quydoi_in_hd}
 
 Delete invoice by invoice code
@@ -445,8 +446,9 @@ Delete list invoice by list code
     [Arguments]    ${order_code}
     [Timeout]    5 mins
     ${get_list_invoice_code}    Get list invoice code frm Order api    ${order_code}
-    : FOR    ${item_code}    IN    @{get_list_invoice_code}
-    \    Delete invoice by invoice code    ${item_code}
+    FOR    ${item_code}    IN    @{get_list_invoice_code}
+        Delete invoice by invoice code    ${item_code}
+    END
 
 
 Delete invoice by invoice code and other branch
@@ -594,12 +596,13 @@ Get list price after change pricebook frm invoice API
     ${get_id_hd}    Get data from API    ${endpoint_hoadon}    ${jsonpath_id_hd}
     ${endpoint_invoice}    Format String    ${endpoint_invoice_detail}    ${get_id_hd}
     ${get_resp}    Get Request and return body    ${endpoint_invoice}
-    : FOR    ${input_ma_hh}    IN    @{list_product}
-    \    ${jsonpath_id_hh}    Format String    $..InvoiceDetails[?(@.Product.Code == '{0}')].ProductId    ${input_ma_hh}
-    \    ${get_id_hh}    Get data from response json    ${get_resp}    ${jsonpath_id_hh}
-    \    ${jsonpath_giaban}    Format String    $.InvoiceDetails[?(@.ProductId == {0})].Price    ${get_id_hh}
-    \    ${get_giaban}    Get data from response json    ${get_resp}    ${jsonpath_giaban}
-    \    Append To List    ${list_giaban}    ${get_giaban}
+    FOR    ${input_ma_hh}    IN    @{list_product}
+        ${jsonpath_id_hh}    Format String    $..InvoiceDetails[?(@.Product.Code == '{0}')].ProductId    ${input_ma_hh}
+        ${get_id_hh}    Get data from response json    ${get_resp}    ${jsonpath_id_hh}
+        ${jsonpath_giaban}    Format String    $.InvoiceDetails[?(@.ProductId == {0})].Price    ${get_id_hh}
+        ${get_giaban}    Get data from response json    ${get_resp}    ${jsonpath_giaban}
+        Append To List    ${list_giaban}    ${get_giaban}
+    END
     Return From Keyword    ${list_giaban}
 
 Get list product and quantity frm invoice API
@@ -624,16 +627,17 @@ Get list discount and quantity frm invoice api
     ${get_id_hd}    Get data from API    ${endpoint_hoadon}    ${jsonpath_id_hd}
     ${endpoint_invoicedetail}    Format String    ${endpoint_invoice_detail}    ${get_id_hd}
     ${get_resp}    Get Request and return body    ${endpoint_invoicedetail}
-    : FOR    ${input_ma_hh}    IN    @{list_product}
-    \    ${jsonpath_ggsp}    Format String    $.InvoiceDetails[?(@.Product.Code =='{0}')].Discount    ${input_ma_hh}
-    \    ${jsonpath_ggsp_%}    Format String    $.InvoiceDetails[?(@.Product.Code =='{0}')].DiscountRatio    ${input_ma_hh}
-    \    ${jsonpath_quantity_hh}    Format String    $.InvoiceDetails[?(@.Product.Code =='{0}')].Quantity    ${input_ma_hh}
-    \    ${get_ggsp}    Get data from response json    ${get_resp}    ${jsonpath_ggsp}
-    \    ${get_ggsp_%}    Get data from response json    ${get_resp}    ${jsonpath_ggsp_%}
-    \    ${get_ggsp}    Set Variable If    0 < ${get_ggsp_%} < 100    ${get_ggsp_%}    ${get_ggsp}
-    \    ${get_quantity}    Get data from response json    ${get_resp}    ${jsonpath_quantity_hh}
-    \    Append To List    ${list_ggsp}    ${get_ggsp}
-    \    Append To List    ${list_quantity_in_hd}    ${get_quantity}
+    FOR    ${input_ma_hh}    IN    @{list_product}
+        ${jsonpath_ggsp}    Format String    $.InvoiceDetails[?(@.Product.Code =='{0}')].Discount    ${input_ma_hh}
+        ${jsonpath_ggsp_%}    Format String    $.InvoiceDetails[?(@.Product.Code =='{0}')].DiscountRatio    ${input_ma_hh}
+        ${jsonpath_quantity_hh}    Format String    $.InvoiceDetails[?(@.Product.Code =='{0}')].Quantity    ${input_ma_hh}
+        ${get_ggsp}    Get data from response json    ${get_resp}    ${jsonpath_ggsp}
+        ${get_ggsp_%}    Get data from response json    ${get_resp}    ${jsonpath_ggsp_%}
+        ${get_ggsp}    Set Variable If    0 < ${get_ggsp_%} < 100    ${get_ggsp_%}    ${get_ggsp}
+        ${get_quantity}    Get data from response json    ${get_resp}    ${jsonpath_quantity_hh}
+        Append To List    ${list_ggsp}    ${get_ggsp}
+        Append To List    ${list_quantity_in_hd}    ${get_quantity}
+    END
     Return From Keyword    ${list_ggsp}    ${list_quantity_in_hd}
 
 Get list discount by product code
@@ -645,13 +649,14 @@ Get list discount by product code
     ${get_id_hd}    Get data from API    ${endpoint_hoadon}    ${jsonpath_id_hd}
     ${endpoint_invoicedetail}    Format String    ${endpoint_invoice_detail}    ${get_id_hd}
     ${get_resp}    Get Request and return body    ${endpoint_invoicedetail}
-    : FOR    ${input_ma_hh}    IN    @{list_product}
-    \    ${jsonpath_ggsp}    Format String    $.InvoiceDetails[?(@.Product.Code =='{0}')].Discount    ${input_ma_hh}
-    \    ${jsonpath_ggsp_%}    Format String    $.InvoiceDetails[?(@.Product.Code =='{0}')].DiscountRatio    ${input_ma_hh}
-    \    ${get_ggsp}    Get data from response json    ${get_resp}    ${jsonpath_ggsp}
-    \    ${get_ggsp_%}    Get data from response json    ${get_resp}    ${jsonpath_ggsp_%}
-    \    ${get_ggsp}    Set Variable If    0 < ${get_ggsp_%} < 100    ${get_ggsp_%}    ${get_ggsp}
-    \    Append To List    ${list_ggsp}    ${get_ggsp}
+    FOR    ${input_ma_hh}    IN    @{list_product}
+        ${jsonpath_ggsp}    Format String    $.InvoiceDetails[?(@.Product.Code =='{0}')].Discount    ${input_ma_hh}
+        ${jsonpath_ggsp_%}    Format String    $.InvoiceDetails[?(@.Product.Code =='{0}')].DiscountRatio    ${input_ma_hh}
+        ${get_ggsp}    Get data from response json    ${get_resp}    ${jsonpath_ggsp}
+        ${get_ggsp_%}    Get data from response json    ${get_resp}    ${jsonpath_ggsp_%}
+        ${get_ggsp}    Set Variable If    0 < ${get_ggsp_%} < 100    ${get_ggsp_%}    ${get_ggsp}
+        Append To List    ${list_ggsp}    ${get_ggsp}
+    END
     Return From Keyword    ${list_ggsp}
 
 Get list newprice by product code
@@ -719,13 +724,14 @@ Get list quantity and gia tri quy doi frm additional invoice code
     ${get_id_dth }    Get data from API    ${endpoint_hd}    ${jsonpath_id_dth}
     ${endpoint_hoadon_detail}    Format String    ${endpoint_invoice_detail}    ${get_id_dth }
     ${get_resp}    Get Request and return body    ${endpoint_hoadon_detail}
-    : FOR    ${item_ma_hang}    IN    @{list_product}
-    \    ${jsonpath_soluong}    Format String    $.InvoiceDetails[?(@.Product.Code == '{0}')].Quantity    ${item_ma_hang}
-    \    ${jsonpath_giatri_quydoi}    Format String    $.InvoiceDetails[?(@.Product.Code == '{0}')]..ConversionValue    ${item_ma_hang}
-    \    ${get_so_luong_in_hd}    Get data from response json    ${get_resp}    ${jsonpath_soluong}
-    \    ${get_giatri_quydoi_in_hd}    Get data from response json    ${get_resp}    ${jsonpath_giatri_quydoi}
-    \    Append To list    ${list_soluong_in_hd}    ${get_so_luong_in_hd}
-    \    Append To list    ${list_giatriquydoi_in_hd}    ${get_giatri_quydoi_in_hd}
+    FOR    ${item_ma_hang}    IN    @{list_product}
+        ${jsonpath_soluong}    Format String    $.InvoiceDetails[?(@.Product.Code == '{0}')].Quantity    ${item_ma_hang}
+        ${jsonpath_giatri_quydoi}    Format String    $.InvoiceDetails[?(@.Product.Code == '{0}')]..ConversionValue    ${item_ma_hang}
+        ${get_so_luong_in_hd}    Get data from response json    ${get_resp}    ${jsonpath_soluong}
+        ${get_giatri_quydoi_in_hd}    Get data from response json    ${get_resp}    ${jsonpath_giatri_quydoi}
+        Append To list    ${list_soluong_in_hd}    ${get_so_luong_in_hd}
+        Append To list    ${list_giatriquydoi_in_hd}    ${get_giatri_quydoi_in_hd}
+    END
     Return From Keyword    ${list_soluong_in_hd}    ${list_giatriquydoi_in_hd}
 
 Get invoice id
@@ -750,10 +756,11 @@ Get list invoicedetail id frm invoice api
     ${endpoint_chi_tiet_hd}    Format String    ${endpoint_hd_contains_product_info}    ${get_invoice_id}
     ${get_resp}    Get Request and return body    ${endpoint_chi_tiet_hd}
     ${list_invoice_detail_id}    Create List
-    : FOR    ${item_product}    IN    @{list_product}
-    \    ${jsonpath_id_orderdetail}    Format String    $.InvoiceDetails[?(@.Product.Code == '{0}')].Id    ${item_product}
-    \    ${get_id_invoicedetail}    Get data from response json    ${get_resp}    ${jsonpath_id_orderdetail}
-    \    Append to list    ${list_invoice_detail_id}    ${get_id_invoicedetail}
+    FOR    ${item_product}    IN    @{list_product}
+        ${jsonpath_id_orderdetail}    Format String    $.InvoiceDetails[?(@.Product.Code == '{0}')].Id    ${item_product}
+        ${get_id_invoicedetail}    Get data from response json    ${get_resp}    ${jsonpath_id_orderdetail}
+        Append to list    ${list_invoice_detail_id}    ${get_id_invoicedetail}
+    END
     Return From Keyword    ${list_invoice_detail_id}
 
 Get list imei by product code in invoice
@@ -763,10 +770,11 @@ Get list imei by product code in invoice
     ${resp}    Get Request and return body    ${endpoint_chitiet_hd}
     ${get_list_pr_id}    Get list product id thr API    ${list_product}
     ${list_imei}    Create List
-    : FOR    ${item_pr}    IN ZIP    ${get_list_pr_id}
-    \    ${jsonpath_serail}    Format String    $.Data[?(@.ProductId=={0})].SerialNumbers    ${item_pr}
-    \    ${get_serial}    Get raw data from response json    ${resp}    ${jsonpath_serail}
-    \    Append To List    ${list_imei}    ${get_serial}
+    FOR    ${item_pr}    IN ZIP    ${get_list_pr_id}
+        ${jsonpath_serail}    Format String    $.Data[?(@.ProductId=={0})].SerialNumbers    ${item_pr}
+        ${get_serial}    Get raw data from response json    ${resp}    ${jsonpath_serail}
+        Append To List    ${list_imei}    ${get_serial}
+    END
     Log    ${list_imei}
     Return From Keyword    ${list_imei}
 
@@ -779,14 +787,15 @@ Get sale channel id thr API
 Create json for Invoice Details
      [Arguments]         ${list_product_id}       ${list_product_type}      ${get_list_baseprice}      ${list_nums}       ${list_discount_product}        ${list_result_product_discount}        ${list_discount_type}       ${list_imei_all}
      ${liststring_prs_invoice_detail}     Set Variable      needdel
-     : FOR    ${item_product_id}      ${item_product_type}       ${item_price}       ${item_num}        ${item_discount_value}       ${item_result_discountproduct}        ${item_discount_type}      ${item_imei}       IN ZIP       ${list_product_id}       ${list_product_type}      ${get_list_baseprice}      ${list_nums}       ${list_discount_product}        ${list_result_product_discount}        ${list_discount_type}       ${list_imei_all}
-     \    ${item_result_discountproduct}=        Run Keyword If     '${item_discount_type}' == 'none'    Set Variable      null       ELSE IF     '${item_discount_type}' == 'changedown'      Minus     0       ${item_result_discountproduct}     ELSE     Set Variable    ${item_result_discountproduct}
-     \    ${item_discount_ratio}=       Run Keyword If    '${item_discount_type}' == 'dis'     Set Variable       ${item_discount_value}        ELSE      Set Variable      null
-     \    ${item_imei}=      Run Keyword If    '${item_product_type}' == 'imei'       Set Variable    ${item_imei}      ELSE      Set Variable     ${EMPTY}
-     \    ${item_imei_string}       Convert List to String    ${item_imei}
-     \    ${payload_each_product}        Format string       {{"BasePrice":150000,"IsLotSerialControl":false,"IsRewardPoint":false,"Note":"","Price":{1},"ProductId":{0},"Quantity":{2},"ProductCode":"Combo30","SerialNumbers":"{5}","Discount":{3},"DiscountRatio":{4},"ProductName":"Set nước hoa Vial 06","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":795902,"Unit":"","Uuid":"","ProductWarranty":[]}}       ${item_product_id}      ${item_price}       ${item_num}       ${item_result_discountproduct}         ${item_discount_ratio}        ${item_imei_string}
-     \    Log        ${payload_each_product}
-     \    ${liststring_prs_invoice_detail}       Catenate      SEPARATOR=,      ${liststring_prs_invoice_detail}      ${payload_each_product}
+     FOR    ${item_product_id}      ${item_product_type}       ${item_price}       ${item_num}        ${item_discount_value}       ${item_result_discountproduct}        ${item_discount_type}      ${item_imei}       IN ZIP       ${list_product_id}       ${list_product_type}      ${get_list_baseprice}      ${list_nums}       ${list_discount_product}        ${list_result_product_discount}        ${list_discount_type}       ${list_imei_all}
+         ${item_result_discountproduct}=        Run Keyword If     '${item_discount_type}' == 'none'    Set Variable      null       ELSE IF     '${item_discount_type}' == 'changedown'      Minus     0       ${item_result_discountproduct}     ELSE     Set Variable    ${item_result_discountproduct}
+         ${item_discount_ratio}=       Run Keyword If    '${item_discount_type}' == 'dis'     Set Variable       ${item_discount_value}        ELSE      Set Variable      null
+         ${item_imei}=      Run Keyword If    '${item_product_type}' == 'imei'       Set Variable    ${item_imei}      ELSE      Set Variable     ${EMPTY}
+         ${item_imei_string}       Convert List to String    ${item_imei}
+         ${payload_each_product}        Format String       {{"BasePrice":150000,"IsLotSerialControl":false,"IsRewardPoint":false,"Note":"","Price":{1},"ProductId":{0},"Quantity":{2},"ProductCode":"Combo30","SerialNumbers":"{5}","Discount":{3},"DiscountRatio":{4},"ProductName":"Set nước hoa Vial 06","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":795902,"Unit":"","Uuid":"","ProductWarranty":[]}}       ${item_product_id}      ${item_price}       ${item_num}       ${item_result_discountproduct}         ${item_discount_ratio}        ${item_imei_string}
+         Log        ${payload_each_product}
+         ${liststring_prs_invoice_detail}       Catenate      SEPARATOR=,      ${liststring_prs_invoice_detail}      ${payload_each_product}
+     END
      ${liststring_prs_invoice_detail}       Replace String      ${liststring_prs_invoice_detail}       needdel,       ${EMPTY}      count=1
      Log       ${liststring_prs_invoice_detail}
      Return From Keyword      ${liststring_prs_invoice_detail}
@@ -794,14 +803,15 @@ Create json for Invoice Details
 Create json in case promotion for Invoice Details
     [Arguments]         ${list_product_id}       ${list_product_type}      ${get_list_baseprice}      ${list_nums}       ${list_discount_product}        ${list_result_product_discount}        ${list_discount_type}       ${list_imei_all}      ${list_promotion_id}
     ${liststring_prs_invoice_detail}     Set Variable      needdel
-    : FOR    ${item_product_id}      ${item_product_type}       ${item_price}       ${item_num}        ${item_discount_value}       ${item_result_discountproduct}        ${item_discount_type}      ${item_imei}       ${item_promotion_id}     IN ZIP       ${list_product_id}       ${list_product_type}      ${get_list_baseprice}      ${list_nums}       ${list_discount_product}        ${list_result_product_discount}        ${list_discount_type}       ${list_imei_all}        ${list_promotion_id}
-    \    ${item_result_discountproduct}=        Run Keyword If     '${item_discount_type}' == 'none'    Set Variable      null       ELSE IF     '${item_discount_type}' == 'changedown'      Minus     0       ${item_result_discountproduct}     ELSE     Set Variable    ${item_result_discountproduct}
-    \    ${item_discount_ratio}=       Run Keyword If    '${item_discount_type}' == 'dis'     Set Variable       ${item_discount_value}        ELSE      Set Variable      null
-    \    ${item_imei}=      Run Keyword If    '${item_product_type}' == 'imei'       Set Variable    ${item_imei}      ELSE      Set Variable     ${EMPTY}
-    \    ${item_imei_string}       Convert List to String    ${item_imei}
-    \    ${payload_each_product}        Format string       {{"BasePrice":150000,"IsLotSerialControl":false,"IsRewardPoint":false,"Note":"","Price":{1},"ProductId":{0},"Quantity":{2},"ProductCode":"Combo30","SerialNumbers":"{5}","Discount":{3},"DiscountRatio":{4},"ProductName":"Set nước hoa Vial 06","SalePromotionId":{6},"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":795902,"Unit":"","Uuid":"","ProductWarranty":[]}}       ${item_product_id}      ${item_price}       ${item_num}       ${item_result_discountproduct}         ${item_discount_ratio}        ${item_imei_string}      ${item_promotion_id}
-    \    Log        ${payload_each_product}
-    \    ${liststring_prs_invoice_detail}       Catenate      SEPARATOR=,      ${liststring_prs_invoice_detail}      ${payload_each_product}
+    FOR    ${item_product_id}      ${item_product_type}       ${item_price}       ${item_num}        ${item_discount_value}       ${item_result_discountproduct}        ${item_discount_type}      ${item_imei}       ${item_promotion_id}     IN ZIP       ${list_product_id}       ${list_product_type}      ${get_list_baseprice}      ${list_nums}       ${list_discount_product}        ${list_result_product_discount}        ${list_discount_type}       ${list_imei_all}        ${list_promotion_id}
+        ${item_result_discountproduct}=        Run Keyword If     '${item_discount_type}' == 'none'    Set Variable      null       ELSE IF     '${item_discount_type}' == 'changedown'      Minus     0       ${item_result_discountproduct}     ELSE     Set Variable    ${item_result_discountproduct}
+        ${item_discount_ratio}=       Run Keyword If    '${item_discount_type}' == 'dis'     Set Variable       ${item_discount_value}        ELSE      Set Variable      null
+        ${item_imei}=      Run Keyword If    '${item_product_type}' == 'imei'       Set Variable    ${item_imei}      ELSE      Set Variable     ${EMPTY}
+        ${item_imei_string}       Convert List to String    ${item_imei}
+        ${payload_each_product}        Format String       {{"BasePrice":150000,"IsLotSerialControl":false,"IsRewardPoint":false,"Note":"","Price":{1},"ProductId":{0},"Quantity":{2},"ProductCode":"Combo30","SerialNumbers":"{5}","Discount":{3},"DiscountRatio":{4},"ProductName":"Set nước hoa Vial 06","SalePromotionId":{6},"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":795902,"Unit":"","Uuid":"","ProductWarranty":[]}}       ${item_product_id}      ${item_price}       ${item_num}       ${item_result_discountproduct}         ${item_discount_ratio}        ${item_imei_string}      ${item_promotion_id}
+        Log        ${payload_each_product}
+        ${liststring_prs_invoice_detail}       Catenate      SEPARATOR=,      ${liststring_prs_invoice_detail}      ${payload_each_product}
+    END
     ${liststring_prs_invoice_detail}       Replace String      ${liststring_prs_invoice_detail}       needdel,       ${EMPTY}      count=1
     Log       ${liststring_prs_invoice_detail}
     Return From Keyword      ${liststring_prs_invoice_detail}
@@ -809,9 +819,10 @@ Create json in case promotion for Invoice Details
 Create json for Invoice Details in case multi-lines
       [Arguments]         ${list_product_id}       ${list_product_type}      ${list_baseprice}      ${list_nums}       ${list_discount_product}        ${list_result_product_discount}        ${list_discount_type}       ${list_imei_all}
       ${liststring_prs_invoice_detail}     Set Variable      needdel
-      : FOR    ${item_product_id}      ${item_product_type}       ${item_price}       ${item_list_num}        ${item_list_discount_value}       ${item_list_result_discountproduct}        ${item_list_discount_type}      ${item_list_imei}       IN ZIP       ${list_product_id}       ${list_product_type}      ${list_baseprice}      ${list_nums}       ${list_discount_product}        ${list_result_product_discount}        ${list_discount_type}       ${list_imei_all}
-      \    ${liststring_eachproduct_incl_mullines}       Create json for each product in Invoice Details in case multi-lines     ${item_product_id}      ${item_product_type}       ${item_price}       ${item_list_num}        ${item_list_discount_value}       ${item_list_result_discountproduct}        ${item_list_discount_type}      ${item_list_imei}
-      \    ${liststring_prs_invoice_detail}       Catenate      SEPARATOR=,      ${liststring_prs_invoice_detail}      ${liststring_eachproduct_incl_mullines}
+      FOR    ${item_product_id}      ${item_product_type}       ${item_price}       ${item_list_num}        ${item_list_discount_value}       ${item_list_result_discountproduct}        ${item_list_discount_type}      ${item_list_imei}       IN ZIP       ${list_product_id}       ${list_product_type}      ${list_baseprice}      ${list_nums}       ${list_discount_product}        ${list_result_product_discount}        ${list_discount_type}       ${list_imei_all}
+          ${liststring_eachproduct_incl_mullines}       Create json for each product in Invoice Details in case multi-lines     ${item_product_id}      ${item_product_type}       ${item_price}       ${item_list_num}        ${item_list_discount_value}       ${item_list_result_discountproduct}        ${item_list_discount_type}      ${item_list_imei}
+          ${liststring_prs_invoice_detail}       Catenate      SEPARATOR=,      ${liststring_prs_invoice_detail}      ${liststring_eachproduct_incl_mullines}
+      END
       ${liststring_prs_invoice_detail}       Replace String      ${liststring_prs_invoice_detail}       needdel,       ${EMPTY}      count=1
       Log       ${liststring_prs_invoice_detail}
       Return From Keyword      ${liststring_prs_invoice_detail}
@@ -819,14 +830,15 @@ Create json for Invoice Details in case multi-lines
 Create json for each product in Invoice Details in case multi-lines
        [Arguments]         ${product_id}       ${product_type}      ${baseprice}      ${list_nums}       ${list_discount_product}        ${list_result_product_discount}        ${list_discount_type}       ${list_imei}
        ${liststring_eachproduct_incl_mullines}     Set Variable      needdel
-       : FOR    ${item_num}        ${item_discount_value}       ${item_result_discountproduct}        ${item_discount_type}      ${item_imei}       IN ZIP       ${list_nums}       ${list_discount_product}        ${list_result_product_discount}        ${list_discount_type}       ${list_imei}
-       \    ${item_result_discountproduct}=        Run Keyword If     '${product_type}' == 'none'    Set Variable      null       ELSE IF     '${item_discount_type}' == 'changedown'      Minus     0       ${item_result_discountproduct}     ELSE     Set Variable    ${item_result_discountproduct}
-       \    ${item_discount_ratio}=       Run Keyword If    '${item_discount_type}' == 'dis'     Set Variable       ${item_discount_value}        ELSE      Set Variable      null
-       \    ${item_imei}=      Run Keyword If    '${product_type}' == 'imei'       Set Variable    ${item_imei}      ELSE      Set Variable     ${EMPTY}
-       \    ${item_imei_string}       Convert List to String    ${item_imei}
-       \    ${payload_each_product}        Format string       {{"BasePrice":150000,"IsLotSerialControl":false,"IsRewardPoint":false,"Note":"","Price":{1},"ProductId":{0},"Quantity":{2},"ProductCode":"Combo30","SerialNumbers":"{5}","Discount":{3},"DiscountRatio":{4},"ProductName":"Set nước hoa Vial 06","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":795902,"Unit":"","Uuid":"","ProductWarranty":[]}}       ${product_id}      ${baseprice}       ${item_num}       ${item_result_discountproduct}         ${item_discount_ratio}        ${item_imei_string}
-       \    Log        ${payload_each_product}
-       \    ${liststring_eachproduct_incl_mullines}       Catenate      SEPARATOR=,      ${liststring_eachproduct_incl_mullines}      ${payload_each_product}
+       FOR    ${item_num}        ${item_discount_value}       ${item_result_discountproduct}        ${item_discount_type}      ${item_imei}       IN ZIP       ${list_nums}       ${list_discount_product}        ${list_result_product_discount}        ${list_discount_type}       ${list_imei}
+           ${item_result_discountproduct}=        Run Keyword If     '${product_type}' == 'none'    Set Variable      null       ELSE IF     '${item_discount_type}' == 'changedown'      Minus     0       ${item_result_discountproduct}     ELSE     Set Variable    ${item_result_discountproduct}
+           ${item_discount_ratio}=       Run Keyword If    '${item_discount_type}' == 'dis'     Set Variable       ${item_discount_value}        ELSE      Set Variable      null
+           ${item_imei}=      Run Keyword If    '${product_type}' == 'imei'       Set Variable    ${item_imei}      ELSE      Set Variable     ${EMPTY}
+           ${item_imei_string}       Convert List to String    ${item_imei}
+           ${payload_each_product}        Format String       {{"BasePrice":150000,"IsLotSerialControl":false,"IsRewardPoint":false,"Note":"","Price":{1},"ProductId":{0},"Quantity":{2},"ProductCode":"Combo30","SerialNumbers":"{5}","Discount":{3},"DiscountRatio":{4},"ProductName":"Set nước hoa Vial 06","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":795902,"Unit":"","Uuid":"","ProductWarranty":[]}}       ${product_id}      ${baseprice}       ${item_num}       ${item_result_discountproduct}         ${item_discount_ratio}        ${item_imei_string}
+           Log        ${payload_each_product}
+           ${liststring_eachproduct_incl_mullines}       Catenate      SEPARATOR=,      ${liststring_eachproduct_incl_mullines}      ${payload_each_product}
+       END
        ${liststring_eachproduct_incl_mullines}       Replace String      ${liststring_eachproduct_incl_mullines}       needdel,       ${EMPTY}      count=1
        Log       ${liststring_eachproduct_incl_mullines}
        Return From Keyword      ${liststring_eachproduct_incl_mullines}
@@ -911,13 +923,14 @@ Get list guarranty info frm invoice API
     ${jsonpath_id_inv}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_inv_code}
     ${get_id_inv}    Get data from API    ${endpoint_hoadon_by_branch}    ${jsonpath_id_inv}
     ${get_list_product_id}    Get list product id thr API    ${list_product}
-    :FOR    ${product_id}   IN      @{get_list_product_id}
-    \    ${get_time_bh_in_order}    ${get_timetype_bh_in_order}    ${get_time_bt_in_order}    ${get_timetype_bt_in_order}   Get guarranty info frm invoice API
-    \    ...    ${get_id_inv}    ${product_id}
-    \    Append To List     ${list_time_bh_in_order}    ${get_time_bh_in_order}
-    \    Append To List     ${list_timetype_bh_order}    ${get_timetype_bh_in_order}
-    \    Append To List     ${list_time_bt_in_order}    ${get_time_bt_in_order}
-    \    Append To List     ${list_timetype_bt_in_order}    ${get_timetype_bt_in_order}
+    FOR    ${product_id}   IN      @{get_list_product_id}
+        ${get_time_bh_in_order}    ${get_timetype_bh_in_order}    ${get_time_bt_in_order}    ${get_timetype_bt_in_order}   Get guarranty info frm invoice API
+        ...    ${get_id_inv}    ${product_id}
+        Append To List     ${list_time_bh_in_order}    ${get_time_bh_in_order}
+        Append To List     ${list_timetype_bh_order}    ${get_timetype_bh_in_order}
+        Append To List     ${list_time_bt_in_order}    ${get_time_bt_in_order}
+        Append To List     ${list_timetype_bt_in_order}    ${get_timetype_bt_in_order}
+    END
     Return From Keyword     ${list_time_bh_in_order}     ${list_timetype_bh_order}     ${list_time_bt_in_order}     ${list_timetype_bt_in_order}
 
 Get invoice code frm api

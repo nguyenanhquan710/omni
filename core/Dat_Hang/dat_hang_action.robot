@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Resource          dat_hang_page.robot
 Resource          ../share/constants.robot
 Resource          ../share/javascript.robot

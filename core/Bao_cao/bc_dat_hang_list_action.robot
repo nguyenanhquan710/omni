@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Resource          bc_dat_hang_list_page.robot
 
 *** Keywords ***

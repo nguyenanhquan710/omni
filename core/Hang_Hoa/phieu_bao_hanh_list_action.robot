@@ -1,6 +1,6 @@
 
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Library           StringFormat
 Resource          phieu_bao_hanh_list_page.robot
 Resource          ../share/computation.robot

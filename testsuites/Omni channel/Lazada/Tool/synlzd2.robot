@@ -50,10 +50,11 @@ synlzd5
     #${list_onhand_bf_ex}    Get list of Onhand by Product Code     ${list_product}
     ${list_result_onhand_af_ex}   Get list of Onhand by Product Code     ${list_product}
     #${list_result_onhand_af_ex}     Create List
-    #:FOR    ${item_pr}     ${item_onhand}    IN ZIP      ${list_product}      ${list_onhand_bf_ex}
-    #\     ${result_onhand}      Sum     ${item_onhand}      1
-    #\     Append To List      ${list_nums}      1
-    #\     Append To List      ${list_result_onhand_af_ex}     ${result_onhand}
+    #FOR    ${item_pr}     ${item_onhand}    IN ZIP      ${list_product}      ${list_onhand_bf_ex}
+    #     ${result_onhand}      Sum     ${item_onhand}      1
+    #     Append To List      ${list_nums}      1
+    #     Append To List      ${list_result_onhand_af_ex}     ${result_onhand}
+#    END
     #Log     ${list_result_onhand_af_ex}
     Create list imei and other product    ${list_product}     ${list_nums}
     Sleep    25s
@@ -68,8 +69,9 @@ synlzd5
     ${ma_hd_kv}   Set Variable    HDLZD_${get_oder_id}.1
     ${ma_kh}      Set Variable    KHLZD${get_oder_id}
     Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}
-    :FOR      ${item_trangthai_lzd}   IN ZIP     ${list_trangthai_lzd}
-    \     Update status order Lazada    ${order_number}    ${list_sku}    ${list_price}     ${ten_kh}   ${dien_thoai}    ${dia_chi}   ${khu_vuc}    ${phuong_xa}    ${item_trangthai_lzd}
+    FOR      ${item_trangthai_lzd}   IN ZIP     ${list_trangthai_lzd}
+         Update status order Lazada    ${order_number}    ${list_sku}    ${list_price}     ${ten_kh}   ${dien_thoai}    ${dia_chi}   ${khu_vuc}    ${phuong_xa}    ${item_trangthai_lzd}
+    END
     Wait Until Keyword Succeeds    15x    20s    Assert invoice omni succeed   ${ma_hd_kv}
     #Get audit trail no payment info and validate    ${ma_hd_kv}    Đồng bộ Lazada    Đồng bộ hóa đơn
     #
@@ -108,10 +110,11 @@ synlzd6
     ${list_nums}    Create List
     ${list_onhand_bf_ex}    Get list of Onhand by Product Code     ${list_product}
     ${list_result_onhand_af_ex}     Create List
-    :FOR    ${item_pr}     ${item_onhand}    IN ZIP      ${list_product}    ${list_onhand_bf_ex}
-    \     ${result_onhand}      Sum     ${item_onhand}      1
-    \     Append To List      ${list_nums}      1
-    \     Append To List      ${list_result_onhand_af_ex}     ${result_onhand}
+    FOR    ${item_pr}     ${item_onhand}    IN ZIP      ${list_product}    ${list_onhand_bf_ex}
+         ${result_onhand}      Sum     ${item_onhand}      1
+         Append To List      ${list_nums}      1
+         Append To List      ${list_result_onhand_af_ex}     ${result_onhand}
+    END
     Create list imei and other product    ${list_product}     ${list_nums}
     Sleep    25s
     ${result_tongtienhang}      Sum values in list      ${list_price}
@@ -127,8 +130,9 @@ synlzd6
     ${ma_th_kv}   Set Variable    CHHDLZD_${get_oder_id}.1
     Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}
     Wait Until Keyword Succeeds    15x    20s    Assert invoice omni succeed   ${ma_hd_kv}
-    :FOR      ${item_trangthai_lzd}   IN ZIP     ${list_trangthai_lzd}
-    \     Update status order Lazada    ${order_number}    ${list_sku}    ${list_price}     ${ten_kh}   ${dien_thoai}    ${dia_chi}   ${khu_vuc}    ${phuong_xa}    ${item_trangthai_lzd}
+    FOR      ${item_trangthai_lzd}   IN ZIP     ${list_trangthai_lzd}
+         Update status order Lazada    ${order_number}    ${list_sku}    ${list_price}     ${ten_kh}   ${dien_thoai}    ${dia_chi}   ${khu_vuc}    ${phuong_xa}    ${item_trangthai_lzd}
+    END
     Wait Until Keyword Succeeds    15x    20s    Assert invoice omni succeed   ${ma_hd_kv}
     #Get audit trail no payment info and validate    ${ma_hd_kv}    Đồng bộ Lazada    Đồng bộ hóa đơn
     #

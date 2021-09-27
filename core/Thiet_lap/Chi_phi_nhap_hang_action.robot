@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Library           StringFormat
 Resource          Chi_phi_nhaphang_page.robot
 Resource          khuyenmai_list_page.robot

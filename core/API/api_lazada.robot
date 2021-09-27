@@ -61,9 +61,10 @@ Get list sku by product code thr API
     ${endpoint_product_lazada}      Format String     ${endpoint_product_lazada}    ${get_channel_id}   ${BRANCH_ID}
     ${get_resp}   Get Request and return body    ${endpoint_product_lazada}
     ${list_sku}   Create List
-    :FOR    ${item_product}     IN ZIP      ${list_product}
-    \     ${get_item_sku}      Get data from response json    ${get_resp}    $..Data[?(@.KvProductSku=='${item_product}')].ItemSku
-    \     Append To List     ${list_sku}    ${get_item_sku}
+    FOR    ${item_product}     IN ZIP      ${list_product}
+        ${get_item_sku}      Get data from response json    ${get_resp}    $..Data[?(@.KvProductSku=='${item_product}')].ItemSku
+        Append To List     ${list_sku}    ${get_item_sku}
+    END
     Log    ${list_sku}
     Return From Keyword   ${list_sku}
 
@@ -101,11 +102,12 @@ Get list id of sku in lazada client thr API
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    200
     ${list_id}      Create List
-    :FOR      ${item_sku}     IN ZIP    ${list_sku}
-    \     ${get_all_id_sku}    Get raw data from response json    ${resp.json()}     $..Data[?(@.Sku=='${item_sku}')].Id
-    \     ${length}     Get Length    ${get_all_id_sku}
-    \     ${index}      Minus and replace floating point    ${length}   1
-    \     Run Keyword If    ${index}<0    Append To List    ${list_id}      0    ELSE      Append To List      ${list_id}      ${get_all_id_sku[${index}]}
+    FOR      ${item_sku}     IN ZIP    ${list_sku}
+        ${get_all_id_sku}    Get raw data from response json    ${resp.json()}     $..Data[?(@.Sku=='${item_sku}')].Id
+        ${length}     Get Length    ${get_all_id_sku}
+        ${index}      Minus and replace floating point    ${length}   1
+        Run Keyword If    ${index}<0    Append To List    ${list_id}      0    ELSE      Append To List      ${list_id}      ${get_all_id_sku[${index}]}
+    END
     Log    ${list_id}
     Return From Keyword    ${list_id}
 
@@ -113,8 +115,9 @@ Change price sku in lazada client thr API
     [Arguments]     ${input_shop_lzd}     ${list_product}     ${list_price}
     ${list_sku}     Get list sku by product code thr API    ${input_shop_lzd}     ${list_product}
     ${list_id}    Get list id of sku in lazada client thr API    ${list_sku}
-    :FOR    ${item_id}      ${item_sku}     ${item_price}     IN ZIP    ${list_id}    ${list_sku}   ${list_price}
-    \     Run Keyword If    ${item_id}==0   Add new price for sku in lazada client thr API    ${item_sku}     ${item_price}   ELSE      Update price for sku in lazada client thr API    ${item_id}      ${item_sku}     ${item_price}
+    FOR    ${item_id}      ${item_sku}     ${item_price}     IN ZIP    ${list_id}    ${list_sku}   ${list_price}
+         Run Keyword If    ${item_id}==0   Add new price for sku in lazada client thr API    ${item_sku}     ${item_price}   ELSE      Update price for sku in lazada client thr API    ${item_id}      ${item_sku}     ${item_price}
+    END
     Return From Keyword     ${list_sku}
 
 Create order Lazada
@@ -122,12 +125,9 @@ Create order Lazada
     ${order_number}     Generate Random String      5     [NUMBERS]
     ${length}     Get Length    ${list_sku}
     ${data_item}      Create List
-    :FOR    ${index}      IN RANGE    ${length}
-    \     Append To List     ${data_item}     {"OrderItemId":"","Sku":"${list_sku[${index}]}","ShippingType":"dropshipping","Status":"pending","ShipmentProvider":""}
-
-    #:FOR   ${item_sku}    IN ZIP   ${list_sku}
-    #\     Append To List     ${data_item}     {"OrderItemId":"","Sku":"${item_sku}","ShippingType":"dropshipping","Status":"pending","ShipmentProvider":""}
-
+    FOR    ${index}      IN RANGE    ${length}
+         Append To List     ${data_item}     {"OrderItemId":"","Sku":"${list_sku[${index}]}","ShippingType":"dropshipping","Status":"pending","ShipmentProvider":""}
+    END
     Log     ${data_item}
     Log     ${data_item}
     ${data_item}    Convert List to String    ${data_item}
@@ -135,9 +135,10 @@ Create order Lazada
     Log    ${data_str}
     ${headers}    Create Dictionary    Content-Type=application/json;charset=UTF-8
     Create Session    lolo      ${api_lazada_client}
-    :FOR      ${time}     IN RANGE      5
-    \    ${resp}=    Post Request    lolo    /Orders   data=${data_str}    headers=${headers}
-    \    Exit For Loop If    '${resp.status_code}'=='204'
+    FOR      ${time}     IN RANGE      5
+        ${resp}=    Post Request    lolo    /Orders   data=${data_str}    headers=${headers}
+        Exit For Loop If    '${resp.status_code}'=='204'
+    END
     Log    ${resp.request.body}
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    204
@@ -185,9 +186,10 @@ Get list order item id by order number thr API
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    200
     ${list_order_item_id}   Create List
-    :FOR      ${item_sku}   IN ZIP    ${list_sku}
-    \    ${get_oder_item_id}      Get data from response json    ${resp.json()}     $..Data..OrderItems[?(@.Sku=='${item_sku}')].OrderItemId
-    \    Append To List   ${list_order_item_id}     ${get_oder_item_id}
+    FOR      ${item_sku}   IN ZIP    ${list_sku}
+        ${get_oder_item_id}      Get data from response json    ${resp.json()}     $..Data..OrderItems[?(@.Sku=='${item_sku}')].OrderItemId
+        Append To List   ${list_order_item_id}     ${get_oder_item_id}
+    END
     Log    ${list_order_item_id}
     Return From Keyword    ${list_order_item_id}
 
@@ -198,8 +200,9 @@ Update status order Lazada
     ${get_cur}    Get Current Date     result_format=%Y-%m-%d
     ${length}     Get Length    ${list_sku}
     ${data_item}      Create List
-    :FOR    ${index}      IN RANGE    ${length}
-    \     Append To List     ${data_item}    {"OrderItemId":${list_order_item_id[${index}]},"Sku":"${list_sku[${index}]}","ShippingType":"dropshipping","Status":"${status}","ShipmentProvider":"","ItemPrice":${list_price[${index}]},"OrderId":${get_oder_id}}
+    FOR    ${index}      IN RANGE    ${length}
+         Append To List     ${data_item}    {"OrderItemId":${list_order_item_id[${index}]},"Sku":"${list_sku[${index}]}","ShippingType":"dropshipping","Status":"${status}","ShipmentProvider":"","ItemPrice":${list_price[${index}]},"OrderId":${get_oder_id}}
+    END
     Log     ${data_item}
     Log     ${data_item}
     ${data_item}    Convert List to String    ${data_item}

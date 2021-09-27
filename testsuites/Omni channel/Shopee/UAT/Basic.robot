@@ -36,9 +36,10 @@ uat1
     Wait Until Page Contains Element    ${tab_tatca_sanpham}    40s
     Click Element       ${tab_tatca_sanpham}
     ${list_giaban_sp}   Create List
-    :FOR      ${item_tensp}     IN ZIP      ${list_tensp}
-    \     ${get_giaban_sap}     Choose product - add to card and return price    ${item_tensp}
-    \     Append To List      ${list_giaban_sp}     ${get_giaban_sap}
+    FOR      ${item_tensp}     IN ZIP      ${list_tensp}
+         ${get_giaban_sap}     Choose product - add to card and return price    ${item_tensp}
+         Append To List      ${list_giaban_sp}     ${get_giaban_sap}
+    END
     Go To   https://banhang.test-stable.shopee.vn//cart/
     Wait Until Page Contains Element    ${button_checkout_muahang}    40s
     Choose product and input number in cart    ${list_tensp}    ${list_num}

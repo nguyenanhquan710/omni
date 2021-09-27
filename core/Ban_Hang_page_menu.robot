@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Resource          share/javascript.robot
 Resource          hang_hoa/hang_hoa_navigation.robot
 

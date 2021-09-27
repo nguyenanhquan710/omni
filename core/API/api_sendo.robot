@@ -63,10 +63,11 @@ Get list item id by list product code in Sendo thr API
     ${endpoint_product_sendo}      Format String     ${endpoint_product_sendo}    ${get_sendo_channel_id}   ${BRANCH_ID}
     ${get_resp}   Get Request and return body    ${endpoint_product_sendo}
     ${list_item_id}     Create List
-    :FOR    ${item_pr}    IN ZIP    ${list_product}
-    \     ${jsonpath_item_id}     Format String     $..Data[?(@.KvProductSku=='{0}')].ItemId    ${item_pr}
-    \     ${get_item_id}      Get data from response json    ${get_resp}    ${jsonpath_item_id}
-    \     Append To List      ${list_item_id}   ${get_item_id}
+    FOR    ${item_pr}    IN ZIP    ${list_product}
+         ${jsonpath_item_id}     Format String     $..Data[?(@.KvProductSku=='{0}')].ItemId    ${item_pr}
+         ${get_item_id}      Get data from response json    ${get_resp}    ${jsonpath_item_id}
+         Append To List      ${list_item_id}   ${get_item_id}
+    END
     Log    ${list_item_id}
     Return From Keyword   ${list_item_id}
 
@@ -159,12 +160,13 @@ Get list product variant id and attribute hash by list product code
     ${get_resp}   Get Request and return body    ${endpoint_product_sendo}
     ${list_var_id}    Create List
     ${list_attr_hash}     Create List
-    :FOR      ${item_pr}    IN ZIP      ${list_product}
-    \     ${get_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.KvProductSku=='${item_pr}')].ItemId
-    \     ${get_var_id}      Get data from response json    ${get_resp}    $..Data[?(@.KvProductSku=='${item_pr}')].ParentItemId
-    \     ${attr_hash}   Run Keyword If    ${get_item_id}==${get_var_id}    Set Variable    null    ELSE      Remove String   ${get_item_id}    ${get_var_id}_
-    \     Append To List     ${list_var_id}   ${get_var_id}
-    \     Append To List     ${list_attr_hash}   ${attr_hash}
+    FOR      ${item_pr}    IN ZIP      ${list_product}
+         ${get_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.KvProductSku=='${item_pr}')].ItemId
+         ${get_var_id}      Get data from response json    ${get_resp}    $..Data[?(@.KvProductSku=='${item_pr}')].ParentItemId
+         ${attr_hash}   Run Keyword If    ${get_item_id}==${get_var_id}    Set Variable    null    ELSE      Remove String   ${get_item_id}    ${get_var_id}_
+         Append To List     ${list_var_id}   ${get_var_id}
+         Append To List     ${list_attr_hash}   ${attr_hash}
+    END
     Return From Keyword   ${list_var_id}      ${list_attr_hash}
 
 Create order Sendo
@@ -178,9 +180,10 @@ Create order Sendo
     ${dien_thoai}    Set Variable If    '${dien_thoai}'=='none'    ${EMPTY}   ${dien_thoai}
     ${length}     Get Length    ${list_product}
     ${sku_details}      Create List
-    :FOR    ${index}      IN RANGE    ${length}
-    \     ${result_attr_hash}     Set Variable If    '${list_attr_hash[${index}]}'=='null'    null       "${list_attr_hash[${index}]}"
-    \     Append To List     ${sku_details}    {"product_variant_id":${list_var_id[${index}]},"product_name":"Thú bông chó","sku":"SP3534595","quantity":${list_num[${index}]},"size":"","color":"","price":${list_price[${index}]},"sub_total":150000,"weight":10,"product_image":"https://media3.scdn.vn/img3/2019/9_10/c7OrsP.png","description":"Kích thước: 26 - Màu sắc: Vàng - phong cách: trẻ trung ","unit_id":2,"attribute_hash":${result_attr_hash},"shop_program_percent":5,"shop_program_amount":5000,"is_flash_sales":true,"flash_sale_amount":5000,"flash_deal_type_names":["BulkSale","ComboDiscount"],"is_combo_discount":true,"combo_parent_product_id":0}
+    FOR    ${index}      IN RANGE    ${length}
+         ${result_attr_hash}     Set Variable If    '${list_attr_hash[${index}]}'=='null'    null       "${list_attr_hash[${index}]}"
+         Append To List     ${sku_details}    {"product_variant_id":${list_var_id[${index}]},"product_name":"Thú bông chó","sku":"SP3534595","quantity":${list_num[${index}]},"size":"","color":"","price":${list_price[${index}]},"sub_total":150000,"weight":10,"product_image":"https://media3.scdn.vn/img3/2019/9_10/c7OrsP.png","description":"Kích thước: 26 - Màu sắc: Vàng - phong cách: trẻ trung ","unit_id":2,"attribute_hash":${result_attr_hash},"shop_program_percent":5,"shop_program_amount":5000,"is_flash_sales":true,"flash_sale_amount":5000,"flash_deal_type_names":["BulkSale","ComboDiscount"],"is_combo_discount":true,"combo_parent_product_id":0}
+    END
     Log     ${sku_details}
     ${sku_details}    Convert List to String    ${sku_details}
     Log    ${sku_details}

@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Resource          banhang_page.robot
 Resource          ../share/constants.robot
 Resource          ../share/javascript.robot
@@ -95,12 +95,13 @@ Get list of total sale and onhand results after execute
     ${list_result_totalsale}    Create list
     ${list_result_onhand_af_ex}    Create list
     ${get_list_onhand_bf_purchase}    ${get_list_baseprice_bf_purchase}    Get list of Onhand and Baseprice frm API    ${input_list_product}
-    : FOR    ${item_onhand}    ${item_baseprice}    ${item_num}    IN ZIP    ${get_list_onhand_bf_purchase}    ${get_list_baseprice_bf_purchase}
+    FOR    ${item_onhand}    ${item_baseprice}    ${item_num}    IN ZIP    ${get_list_onhand_bf_purchase}    ${get_list_baseprice_bf_purchase}
     ...    ${input_list_num}
-    \    ${result_onhand_af_ex}    Minus    ${item_onhand}    ${item_num}
-    \    ${result_totalsale}    Multiplication and round    ${item_num}    ${item_baseprice}
-    \    Append to list    ${list_result_totalsale}    ${result_totalsale}
-    \    Append to list    ${list_result_onhand_af_ex}    ${result_onhand_af_ex}
+        ${result_onhand_af_ex}    Minus    ${item_onhand}    ${item_num}
+        ${result_totalsale}    Multiplication and round    ${item_num}    ${item_baseprice}
+        Append to list    ${list_result_totalsale}    ${result_totalsale}
+        Append to list    ${list_result_onhand_af_ex}    ${result_onhand_af_ex}
+    END
     Return From Keyword    ${list_result_totalsale}    ${list_result_onhand_af_ex}
 
 Get list of total sale-result new price after execute
@@ -109,14 +110,15 @@ Get list of total sale-result new price after execute
     ${list_result_totalsale}    Create list
     ${list_result_newprice}    Create list
     ${get_list_baseprice_bf_purchase}    Get list of Baseprice by Product Code    ${input_list_product}
-    : FOR    ${item_baseprice}    ${item_num}    ${item_discount}    IN ZIP    ${get_list_baseprice_bf_purchase}    ${input_list_num}
+    FOR    ${item_baseprice}    ${item_num}    ${item_discount}    IN ZIP    ${get_list_baseprice_bf_purchase}    ${input_list_num}
     ...    ${input_list_discount}
-    \    ${result_newprice}    Run Keyword If    0 < ${item_discount} < 100    Price after % discount product    ${item_baseprice}    ${item_discount}
-    \    ...    ELSE IF    ${item_discount} > 100    Minus    ${item_baseprice}    ${item_discount}
-    \    ...    ELSE    Set Variable    ${item_baseprice}
-    \    ${result_totalsale}    Multiplication and round    ${item_num}    ${result_newprice}
-    \    Append to list    ${list_result_totalsale}    ${result_totalsale}
-    \    Append to list    ${list_result_newprice}    ${result_newprice}
+        ${result_newprice}    Run Keyword If    0 < ${item_discount} < 100    Price after % discount product    ${item_baseprice}    ${item_discount}
+        ...    ELSE IF    ${item_discount} > 100    Minus    ${item_baseprice}    ${item_discount}
+        ...    ELSE    Set Variable    ${item_baseprice}
+        ${result_totalsale}    Multiplication and round    ${item_num}    ${result_newprice}
+        Append to list    ${list_result_totalsale}    ${result_totalsale}
+        Append to list    ${list_result_newprice}    ${result_newprice}
+    END
     Return From Keyword    ${list_result_totalsale}    ${list_result_newprice}
 
 Get list of total sale - result onhand - result new price after execute
@@ -127,16 +129,17 @@ Get list of total sale - result onhand - result new price after execute
     ${list_result_newprice}    Create list
     ${list_result_onhand}    Create list
     ${get_list_onhand_bf_purchase}    ${get_list_baseprice_bf_purchase}    Get list of Onhand and Baseprice frm API    ${input_list_product}
-    : FOR    ${item_baseprice}    ${item_num}    ${item_discount}    ${item_onhand}    IN ZIP    ${get_list_baseprice_bf_purchase}
+    FOR    ${item_baseprice}    ${item_num}    ${item_discount}    ${item_onhand}    IN ZIP    ${get_list_baseprice_bf_purchase}
     ...    ${input_list_num}    ${input_list_discount}    ${get_list_onhand_bf_purchase}
-    \    ${result_newprice}    Run Keyword If    0 < ${item_discount} < 100    Price after % discount product    ${item_baseprice}    ${item_discount}
-    \    ...    ELSE IF    ${item_discount} > 100    Minus    ${item_baseprice}    ${item_discount}
-    \    ...    ELSE    Set Variable    ${item_baseprice}
-    \    ${result_totalsale}    Multiplication and round    ${item_num}    ${result_newprice}
-    \    ${result_onhand}    Minus    ${item_onhand}    ${item_num}
-    \    Append to list    ${list_result_totalsale}    ${result_totalsale}
-    \    Append to list    ${list_result_newprice}    ${result_newprice}
-    \    Append to list    ${list_result_onhand}    ${result_onhand}
+        ${result_newprice}    Run Keyword If    0 < ${item_discount} < 100    Price after % discount product    ${item_baseprice}    ${item_discount}
+        ...    ELSE IF    ${item_discount} > 100    Minus    ${item_baseprice}    ${item_discount}
+        ...    ELSE    Set Variable    ${item_baseprice}
+        ${result_totalsale}    Multiplication and round    ${item_num}    ${result_newprice}
+        ${result_onhand}    Minus    ${item_onhand}    ${item_num}
+        Append to list    ${list_result_totalsale}    ${result_totalsale}
+        Append to list    ${list_result_newprice}    ${result_newprice}
+        Append to list    ${list_result_onhand}    ${result_onhand}
+    END
     Return From Keyword    ${list_result_totalsale}    ${list_result_newprice}    ${list_result_onhand}
 
 Get list of total sale - result new price incase changing product price
@@ -146,15 +149,16 @@ Get list of total sale - result new price incase changing product price
     ${list_result_totalsale}    Create list
     ${list_result_newprice}    Create list
     ${get_list_baseprice_bf_purchase}    Get list of Baseprice by Product Code    ${input_list_product}
-    : FOR    ${item_baseprice}    ${item_num}    ${item_discount}    ${item_discount_type}    IN ZIP    ${get_list_baseprice_bf_purchase}
+    FOR    ${item_baseprice}    ${item_num}    ${item_discount}    ${item_discount_type}    IN ZIP    ${get_list_baseprice_bf_purchase}
     ...    ${input_list_num}    ${input_list_discount}    ${input_list_discount_type}
-    \    ${result_newprice}=    Run Keyword If    '${item_discount_type}' == 'dis'    Price after % discount product    ${item_baseprice}    ${item_discount}
-    \    ...    ELSE IF    '${item_discount_type}' == 'disvnd'    Minus    ${item_baseprice}    ${item_discount}
-    \    ...    ELSE IF    '${item_discount_type}' == 'changeup' or '${item_discount_type}' == 'changedown'    Set Variable    ${item_discount}
-    \    ...    ELSE    Set Variable    ${item_baseprice}
-    \    ${result_totalsale}    Multiplication and round    ${item_num}    ${result_newprice}
-    \    Append to list    ${list_result_totalsale}    ${result_totalsale}
-    \    Append to list    ${list_result_newprice}    ${result_newprice}
+        ${result_newprice}=    Run Keyword If    '${item_discount_type}' == 'dis'    Price after % discount product    ${item_baseprice}    ${item_discount}
+        ...    ELSE IF    '${item_discount_type}' == 'disvnd'    Minus    ${item_baseprice}    ${item_discount}
+        ...    ELSE IF    '${item_discount_type}' == 'changeup' or '${item_discount_type}' == 'changedown'    Set Variable    ${item_discount}
+        ...    ELSE    Set Variable    ${item_baseprice}
+        ${result_totalsale}    Multiplication and round    ${item_num}    ${result_newprice}
+        Append to list    ${list_result_totalsale}    ${result_totalsale}
+        Append to list    ${list_result_newprice}    ${result_newprice}
+    END
     Return From Keyword    ${list_result_totalsale}    ${list_result_newprice}
 
 Get list of multi lines total sale - result new price incase changing product price
@@ -164,31 +168,33 @@ Get list of multi lines total sale - result new price incase changing product pr
     ${list_result_totalsale}    Create list
     ${list_result_newprice_by_list_product_line}    Create list
     ${get_list_baseprice_bf_purchase}    Get list of Baseprice by Product Code    ${input_list_product}
-    : FOR    ${item_product_code}    ${item_baseprice}    ${item_list_quan_by_string}    ${item_list_discount_by_string}    ${list_discounttype_by_string}    IN ZIP
+    FOR    ${item_product_code}    ${item_baseprice}    ${item_list_quan_by_string}    ${item_list_discount_by_string}    ${list_discounttype_by_string}    IN ZIP
     ...    ${input_list_product}    ${get_list_baseprice_bf_purchase}    ${input_list_num_mul_lines}    ${input_list_discount_mul_lines}    ${input_list_discount_type_mul_lines}
-    \    ${list_quan}    Convert String to List    ${item_list_quan_by_string}
-    \    ${list_discount}    Convert String to List    ${item_list_discount_by_string}
-    \    ${list_discounttype}    Convert String to List    ${list_discounttype_by_string}
-    \    ${list_totalsale_by_each_product_code}    ${list_result_newprice_by_eachline_productcode}    Compute total sale and result new price by single row in case multi-lines    ${item_baseprice}    ${list_quan}    ${list_discount}
-    \    ...    ${list_discounttype}
-    \    ${result_totalsale_by_each_product_code}    Sum values in list    ${list_totalsale_by_each_product_code}
-    \    Append to list    ${list_result_totalsale}    ${result_totalsale_by_each_product_code}
-    \    Append to list    ${list_result_newprice_by_list_product_line}    ${list_result_newprice_by_eachline_productcode}
+        ${list_quan}    Convert String to List    ${item_list_quan_by_string}
+        ${list_discount}    Convert String to List    ${item_list_discount_by_string}
+        ${list_discounttype}    Convert String to List    ${list_discounttype_by_string}
+        ${list_totalsale_by_each_product_code}    ${list_result_newprice_by_eachline_productcode}    Compute total sale and result new price by single row in case multi-lines    ${item_baseprice}    ${list_quan}    ${list_discount}
+        ...    ${list_discounttype}
+        ${result_totalsale_by_each_product_code}    Sum values in list    ${list_totalsale_by_each_product_code}
+        Append to list    ${list_result_totalsale}    ${result_totalsale_by_each_product_code}
+        Append to list    ${list_result_newprice_by_list_product_line}    ${list_result_newprice_by_eachline_productcode}
+    END
     Return From Keyword    ${list_result_totalsale}    ${list_result_newprice_by_list_product_line}
 
 Compute total sale and result new price by single row in case multi-lines
     [Arguments]    ${baseprice}    ${list_quan}    ${list_discount}    ${list_discounttype}
     ${list_totalsale_by_each_product_code}    Create list
     ${list_result_newprice_by_eachline_productcode}    Create list
-    : FOR    ${item_quan}    ${item_discount}    ${item_discount_type}    IN ZIP    ${list_quan}    ${list_discount}
+    FOR    ${item_quan}    ${item_discount}    ${item_discount_type}    IN ZIP    ${list_quan}    ${list_discount}
     ...    ${list_discounttype}
-    \    ${result_newprice_each_line}=    Run Keyword If    '${item_discount_type}' == 'dis'    Price after % discount product    ${baseprice}    ${item_discount}
-    \    ...    ELSE IF    '${item_discount_type}' == 'disvnd'    Minus    ${baseprice}    ${item_discount}
-    \    ...    ELSE IF    '${item_discount_type}' == 'changeup' or '${item_discount_type}' == 'changedown'    Set Variable    ${item_discount}
-    \    ...    ELSE    Set Variable    ${baseprice}
-    \    ${result_totalsale_each_row}    Multiplication and round    ${item_quan}    ${result_newprice_each_line}
-    \    Append to List    ${list_totalsale_by_each_product_code}    ${result_totalsale_each_row}
-    \    Append to List    ${list_result_newprice_by_eachline_productcode}    ${result_newprice_each_line}
+        ${result_newprice_each_line}=    Run Keyword If    '${item_discount_type}' == 'dis'    Price after % discount product    ${baseprice}    ${item_discount}
+        ...    ELSE IF    '${item_discount_type}' == 'disvnd'    Minus    ${baseprice}    ${item_discount}
+        ...    ELSE IF    '${item_discount_type}' == 'changeup' or '${item_discount_type}' == 'changedown'    Set Variable    ${item_discount}
+        ...    ELSE    Set Variable    ${baseprice}
+        ${result_totalsale_each_row}    Multiplication and round    ${item_quan}    ${result_newprice_each_line}
+        Append to List    ${list_totalsale_by_each_product_code}    ${result_totalsale_each_row}
+        Append to List    ${list_result_newprice_by_eachline_productcode}    ${result_newprice_each_line}
+    END
     Return From Keyword    ${list_totalsale_by_each_product_code}    ${list_result_newprice_by_eachline_productcode}
 
 Compute total sale - result discount - result new price by single row in case multi-lines
@@ -196,20 +202,21 @@ Compute total sale - result discount - result new price by single row in case mu
     ${list_totalsale_by_each_product_code}    Create list
     ${list_result_discount_by_each_product_code}    Create list
     ${list_result_newprice_by_eachline_productcode}    Create list
-    : FOR    ${item_quan}    ${item_discount}    ${item_discount_type}    IN ZIP    ${list_quan}    ${list_discount}     ${list_discounttype}
-    \    ${result_newprice_each_line}=    Run Keyword If    '${item_discount_type}' == 'dis'    Price after % discount product    ${baseprice}    ${item_discount}
-    \    ...    ELSE IF    '${item_discount_type}' == 'disvnd'    Minus    ${baseprice}    ${item_discount}
-    \    ...    ELSE IF    '${item_discount_type}' == 'changeup' or '${item_discount_type}' == 'changedown'    Set Variable    ${item_discount}
-    \    ...    ELSE    Set Variable    ${baseprice}
-    \    ${result_product_discount}=    Run Keyword If    '${item_discount_type}' == 'dis'    Convert % discount to VND    ${baseprice}    ${item_discount}
-    \    ...    ELSE IF    '${item_discount_type}' == 'disvnd'    Set Variable    ${item_discount}
-    \    ...    ELSE IF    '${item_discount_type}' == 'changeup'    Minus    ${baseprice}    ${item_discount}
-    \    ...    ELSE IF    '${item_discount_type}' == 'changedown'    Minus    ${item_discount}    ${baseprice}
-    \    ...    ELSE    Set Variable    null
-    \    ${result_totalsale_each_row}    Multiplication and round    ${item_quan}    ${result_newprice_each_line}
-    \    Append to List    ${list_totalsale_by_each_product_code}    ${result_totalsale_each_row}
-    \    Append to List    ${list_result_newprice_by_eachline_productcode}    ${result_newprice_each_line}
-    \    Append to List    ${list_result_discount_by_each_product_code}    ${result_product_discount}
+    FOR    ${item_quan}    ${item_discount}    ${item_discount_type}    IN ZIP    ${list_quan}    ${list_discount}     ${list_discounttype}
+        ${result_newprice_each_line}=    Run Keyword If    '${item_discount_type}' == 'dis'    Price after % discount product    ${baseprice}    ${item_discount}
+        ...    ELSE IF    '${item_discount_type}' == 'disvnd'    Minus    ${baseprice}    ${item_discount}
+        ...    ELSE IF    '${item_discount_type}' == 'changeup' or '${item_discount_type}' == 'changedown'    Set Variable    ${item_discount}
+        ...    ELSE    Set Variable    ${baseprice}
+        ${result_product_discount}=    Run Keyword If    '${item_discount_type}' == 'dis'    Convert % discount to VND    ${baseprice}    ${item_discount}
+        ...    ELSE IF    '${item_discount_type}' == 'disvnd'    Set Variable    ${item_discount}
+        ...    ELSE IF    '${item_discount_type}' == 'changeup'    Minus    ${baseprice}    ${item_discount}
+        ...    ELSE IF    '${item_discount_type}' == 'changedown'    Minus    ${item_discount}    ${baseprice}
+        ...    ELSE    Set Variable    null
+        ${result_totalsale_each_row}    Multiplication and round    ${item_quan}    ${result_newprice_each_line}
+        Append to List    ${list_totalsale_by_each_product_code}    ${result_totalsale_each_row}
+        Append to List    ${list_result_newprice_by_eachline_productcode}    ${result_newprice_each_line}
+        Append to List    ${list_result_discount_by_each_product_code}    ${result_product_discount}
+    END
     Return From Keyword    ${list_totalsale_by_each_product_code}    ${list_result_discount_by_each_product_code}     ${list_result_newprice_by_eachline_productcode}
 
 Get list of product id - baseprice - result product discount - result new price - total sale incase changing product price
@@ -220,21 +227,22 @@ Get list of product id - baseprice - result product discount - result new price 
     ${list_result_newprice}    Create list
     ${list_result_product_discount}    Create list
     ${get_list_baseprice_bf_purchase}    ${list_product_id}    Get list of Product Id and Baseprice by Product Code    ${input_list_product}
-    : FOR    ${item_baseprice}    ${item_num}    ${item_discount}    ${item_discount_type}    IN ZIP    ${get_list_baseprice_bf_purchase}
+    FOR    ${item_baseprice}    ${item_num}    ${item_discount}    ${item_discount_type}    IN ZIP    ${get_list_baseprice_bf_purchase}
     ...    ${input_list_num}    ${input_list_discount}    ${input_list_discount_type}
-    \    ${result_newprice}=    Run Keyword If    '${item_discount_type}' == 'dis'    Price after % discount product    ${item_baseprice}    ${item_discount}
-    \    ...    ELSE IF    '${item_discount_type}' == 'disvnd'    Minus    ${item_baseprice}    ${item_discount}
-    \    ...    ELSE IF    '${item_discount_type}' == 'changeup' or '${item_discount_type}' == 'changedown'    Set Variable    ${item_discount}
-    \    ...    ELSE    Set Variable    ${item_baseprice}
-    \    ${result_product_discount}=    Run Keyword If    '${item_discount_type}' == 'dis'    Convert % discount to VND    ${item_baseprice}    ${item_discount}
-    \    ...    ELSE IF    '${item_discount_type}' == 'disvnd'    Set Variable    ${item_discount}
-    \    ...    ELSE IF    '${item_discount_type}' == 'changeup'    Minus    ${item_baseprice}    ${item_discount}
-    \    ...    ELSE IF    '${item_discount_type}' == 'changedown'    Minus    ${item_discount}    ${item_baseprice}
-    \    ...    ELSE    Set Variable    null
-    \    ${result_totalsale}    Multiplication and round    ${item_num}    ${result_newprice}
-    \    Append to list    ${list_result_totalsale}    ${result_totalsale}
-    \    Append to list    ${list_result_newprice}    ${result_newprice}
-    \    Append to list    ${list_result_product_discount}    ${result_product_discount}
+        ${result_newprice}=    Run Keyword If    '${item_discount_type}' == 'dis'    Price after % discount product    ${item_baseprice}    ${item_discount}
+        ...    ELSE IF    '${item_discount_type}' == 'disvnd'    Minus    ${item_baseprice}    ${item_discount}
+        ...    ELSE IF    '${item_discount_type}' == 'changeup' or '${item_discount_type}' == 'changedown'    Set Variable    ${item_discount}
+        ...    ELSE    Set Variable    ${item_baseprice}
+        ${result_product_discount}=    Run Keyword If    '${item_discount_type}' == 'dis'    Convert % discount to VND    ${item_baseprice}    ${item_discount}
+        ...    ELSE IF    '${item_discount_type}' == 'disvnd'    Set Variable    ${item_discount}
+        ...    ELSE IF    '${item_discount_type}' == 'changeup'    Minus    ${item_baseprice}    ${item_discount}
+        ...    ELSE IF    '${item_discount_type}' == 'changedown'    Minus    ${item_discount}    ${item_baseprice}
+        ...    ELSE    Set Variable    null
+        ${result_totalsale}    Multiplication and round    ${item_num}    ${result_newprice}
+        Append to list    ${list_result_totalsale}    ${result_totalsale}
+        Append to list    ${list_result_newprice}    ${result_newprice}
+        Append to list    ${list_result_product_discount}    ${result_product_discount}
+    END
     Return From Keyword    ${list_product_id}    ${get_list_baseprice_bf_purchase}    ${list_result_product_discount}    ${list_result_newprice}    ${list_result_totalsale}
 
 Get list of product id - baseprice - list result product discount - list result new price - list total sale incase changing product price
@@ -245,17 +253,18 @@ Get list of product id - baseprice - list result product discount - list result 
     ${list_result_newprice_by_list_product_line}    Create list
     ${list_result_product_discount_by_list_product_line}    Create list
     ${get_list_baseprice_bf_purchase}    ${list_product_id}    Get list of Product Id and Baseprice by Product Code    ${list_product}
-    : FOR    ${item_product_code}    ${item_baseprice}    ${item_list_quan_by_string}    ${item_list_discount_by_string}    ${list_discounttype_by_string}    IN ZIP
+    FOR    ${item_product_code}    ${item_baseprice}    ${item_list_quan_by_string}    ${item_list_discount_by_string}    ${list_discounttype_by_string}    IN ZIP
     ...    ${list_product}    ${get_list_baseprice_bf_purchase}    ${list_num_mul_lines}    ${list_discount_mul_lines}    ${list_discount_type_mul_lines}
-    \    ${list_quan}    Convert String to List    ${item_list_quan_by_string}
-    \    ${list_discount}    Convert String to List    ${item_list_discount_by_string}
-    \    ${list_discounttype}    Convert String to List    ${list_discounttype_by_string}
-    \    ${list_totalsale_by_each_product_code}    ${list_result_discount_by_each_product_code}     ${list_result_newprice_by_eachline_productcode}      Compute total sale - result discount - result new price by single row in case multi-lines    ${item_baseprice}    ${list_quan}    ${list_discount}
-    \    ...    ${list_discounttype}
-    \    ${result_totalsale_by_each_product_code}    Sum values in list    ${list_totalsale_by_each_product_code}
-    \    Append to list    ${list_result_totalsale}    ${result_totalsale_by_each_product_code}
-    \    Append to list    ${list_result_newprice_by_list_product_line}    ${list_result_newprice_by_eachline_productcode}
-    \    Append to list    ${list_result_product_discount_by_list_product_line}    ${list_result_discount_by_each_product_code}
+        ${list_quan}    Convert String to List    ${item_list_quan_by_string}
+        ${list_discount}    Convert String to List    ${item_list_discount_by_string}
+        ${list_discounttype}    Convert String to List    ${list_discounttype_by_string}
+        ${list_totalsale_by_each_product_code}    ${list_result_discount_by_each_product_code}     ${list_result_newprice_by_eachline_productcode}      Compute total sale - result discount - result new price by single row in case multi-lines    ${item_baseprice}    ${list_quan}    ${list_discount}
+        ...    ${list_discounttype}
+        ${result_totalsale_by_each_product_code}    Sum values in list    ${list_totalsale_by_each_product_code}
+        Append to list    ${list_result_totalsale}    ${result_totalsale_by_each_product_code}
+        Append to list    ${list_result_newprice_by_list_product_line}    ${list_result_newprice_by_eachline_productcode}
+        Append to list    ${list_result_product_discount_by_list_product_line}    ${list_result_discount_by_each_product_code}
+        END
     Return From Keyword    ${list_product_id}    ${get_list_baseprice_bf_purchase}    ${list_result_product_discount_by_list_product_line}    ${list_result_newprice_by_list_product_line}    ${list_result_totalsale}
 
 Get list of result onhand incase changing product price
@@ -265,9 +274,10 @@ Get list of result onhand incase changing product price
     ${list_result_onhand}    Create list
     ${get_list_onhand_bf_purchase}    Get list of Onhand by Product Code    ${input_list_product}
     ${get_list_product_type}    ${get_list_imei_status}      Get list product type and imei status frm API   ${input_list_product}
-    :FOR    ${item_pr}    ${item_pr_type}     ${item_imei_status}     ${item_onhand}   ${item_num}     IN ZIP    ${input_list_product}   ${get_list_product_type}   ${get_list_imei_status}    ${get_list_onhand_bf_purchase}   ${input_list_num}
-    \    ${result_onhand}    Minus    ${item_onhand}    ${item_num}
-    \    Run Keyword If    ${item_pr_type}==1 or ${item_pr_type}==3     Append To List    ${list_result_onhand}    0     ELSE         Append To List   ${list_result_onhand}    ${result_onhand}
+    FOR    ${item_pr}    ${item_pr_type}     ${item_imei_status}     ${item_onhand}   ${item_num}     IN ZIP    ${input_list_product}   ${get_list_product_type}   ${get_list_imei_status}    ${get_list_onhand_bf_purchase}   ${input_list_num}
+        ${result_onhand}    Minus    ${item_onhand}    ${item_num}
+        Run Keyword If    ${item_pr_type}==1 or ${item_pr_type}==3     Append To List    ${list_result_onhand}    0     ELSE         Append To List   ${list_result_onhand}    ${result_onhand}
+    END
     Return From Keyword    ${list_result_onhand}
 
 Get list of total sale in case of changing product price
@@ -275,11 +285,12 @@ Get list of total sale in case of changing product price
     [Timeout]    5 minutes
     ${list_result_totalsale}    Create list
     ${get_list_baseprice_bf_purchase}    Get list of Baseprice by Product Code    ${input_list_product}
-    : FOR    ${item_baseprice}    ${item_num}    ${item_newprice}    IN ZIP    ${get_list_baseprice_bf_purchase}    ${input_list_num}
+    FOR    ${item_baseprice}    ${item_num}    ${item_newprice}    IN ZIP    ${get_list_baseprice_bf_purchase}    ${input_list_num}
     ...    ${input_list_newprice}
-    \    ${result_totalsale}    Run Keyword If    '${item_newprice}' == 'none'    Multiplication and round    ${item_num}    ${item_baseprice}
-    \    ...    ELSE    Multiplication and round    ${item_num}    ${item_newprice}
-    \    Append to list    ${list_result_totalsale}    ${result_totalsale}
+        ${result_totalsale}    Run Keyword If    '${item_newprice}' == 'none'    Multiplication and round    ${item_num}    ${item_baseprice}
+        ...    ELSE    Multiplication and round    ${item_num}    ${item_newprice}
+        Append to list    ${list_result_totalsale}    ${result_totalsale}
+    END
     Return From Keyword    ${list_result_totalsale}
 
 Get list of total sale - result onhand - result newprice in case vnd discount product
@@ -289,16 +300,17 @@ Get list of total sale - result onhand - result newprice in case vnd discount pr
     ${list_result_totalsale}    Create list
     ${list_result_onhand_af_ex}    Create list
     ${list_result_newprice}    Create list
-    : FOR    ${item_onhand}    ${item_baseprice}    ${item_num}    ${item_discount_vnd}    IN ZIP    ${get_list_onhand_bf_purchase}
+    FOR    ${item_onhand}    ${item_baseprice}    ${item_num}    ${item_discount_vnd}    IN ZIP    ${get_list_onhand_bf_purchase}
     ...    ${get_list_baseprice_bf_purchase}    ${input_list_num}    ${input_list_product_discount}
-    \    Log many    ${list_result_onhand_af_ex}
-    \    ${result_new_price}    Minus    ${item_baseprice}    ${item_discount_vnd}
-    \    ${result_onhand_af_ex}    Minus    ${item_onhand}    ${item_num}
-    \    ${result_totalsale}    Multiplication and round    ${item_num}    ${result_new_price}
-    \    Append to list    ${list_result_newprice}    ${result_newprice}
-    \    Append to list    ${list_result_totalsale}    ${result_totalsale}
-    \    Append to list    ${list_result_onhand_af_ex}    ${result_onhand_af_ex}
-    \    Log many    ${list_result_onhand_af_ex}
+        Log many    ${list_result_onhand_af_ex}
+        ${result_new_price}    Minus    ${item_baseprice}    ${item_discount_vnd}
+        ${result_onhand_af_ex}    Minus    ${item_onhand}    ${item_num}
+        ${result_totalsale}    Multiplication and round    ${item_num}    ${result_new_price}
+        Append to list    ${list_result_newprice}    ${result_newprice}
+        Append to list    ${list_result_totalsale}    ${result_totalsale}
+        Append to list    ${list_result_onhand_af_ex}    ${result_onhand_af_ex}
+        Log many    ${list_result_onhand_af_ex}
+    END
     Return From Keyword    ${list_result_totalsale}    ${list_result_onhand_af_ex}    ${list_result_newprice}
 
 Get list of total sale - result onhand - result newprice in case % discount product
@@ -308,16 +320,17 @@ Get list of total sale - result onhand - result newprice in case % discount prod
     ${list_result_totalsale}    Create list
     ${list_result_onhand_af_ex}    Create list
     ${list_result_newprice}    Create list
-    : FOR    ${item_onhand}    ${item_baseprice}    ${item_num}    ${item_discount_%}    IN ZIP    ${get_list_onhand_bf_purchase}
+    FOR    ${item_onhand}    ${item_baseprice}    ${item_num}    ${item_discount_%}    IN ZIP    ${get_list_onhand_bf_purchase}
     ...    ${get_list_baseprice_bf_purchase}    ${input_list_num}    ${input_list_discount}
-    \    Log many    ${list_result_onhand_af_ex}
-    \    ${result_new_price}    Price after % discount product    ${item_baseprice}    ${item_discount_%}
-    \    ${result_onhand_af_ex}    Minus    ${item_onhand}    ${item_num}
-    \    ${result_totalsale}    Multiplication and round    ${item_num}    ${result_new_price}
-    \    Append to list    ${list_result_newprice}    ${result_newprice}
-    \    Append to list    ${list_result_totalsale}    ${result_totalsale}
-    \    Append to list    ${list_result_onhand_af_ex}    ${result_onhand_af_ex}
-    \    Log many    ${list_result_onhand_af_ex}
+        Log many    ${list_result_onhand_af_ex}
+        ${result_new_price}    Price after % discount product    ${item_baseprice}    ${item_discount_%}
+        ${result_onhand_af_ex}    Minus    ${item_onhand}    ${item_num}
+        ${result_totalsale}    Multiplication and round    ${item_num}    ${result_new_price}
+        Append to list    ${list_result_newprice}    ${result_newprice}
+        Append to list    ${list_result_totalsale}    ${result_totalsale}
+        Append to list    ${list_result_onhand_af_ex}    ${result_onhand_af_ex}
+        Log many    ${list_result_onhand_af_ex}
+    END
     Return From Keyword    ${list_result_totalsale}    ${list_result_onhand_af_ex}    ${list_result_newprice}
 
 Get list of total sale - result onhand with one discount
@@ -327,13 +340,14 @@ Get list of total sale - result onhand with one discount
     ${list_result_totalsale}    Create list
     ${list_result_onhand_af_ex}    Create list
     ${list_result_newprice}    Create list
-    : FOR    ${item_onhand}    ${item_baseprice}    ${item_num}    IN ZIP    ${get_list_onhand_bf_purchase}    ${get_list_baseprice_bf_purchase}
+    FOR    ${item_onhand}    ${item_baseprice}    ${item_num}    IN ZIP    ${get_list_onhand_bf_purchase}    ${get_list_baseprice_bf_purchase}
     ...    ${input_list_num}
-    \    Log many    ${list_result_onhand_af_ex}
-    \    ${result_onhand_af_ex}    Minus    ${item_onhand}    ${item_num}
-    \    ${result_totalsale}    Multiplication and round    ${item_num}    ${item_baseprice}
-    \    Append to list    ${list_result_totalsale}    ${result_totalsale}
-    \    Append to list    ${list_result_onhand_af_ex}    ${result_onhand_af_ex}
+        Log many    ${list_result_onhand_af_ex}
+        ${result_onhand_af_ex}    Minus    ${item_onhand}    ${item_num}
+        ${result_totalsale}    Multiplication and round    ${item_num}    ${item_baseprice}
+        Append to list    ${list_result_totalsale}    ${result_totalsale}
+        Append to list    ${list_result_onhand_af_ex}    ${result_onhand_af_ex}
+    END
     Return From Keyword    ${list_result_totalsale}    ${list_result_onhand_af_ex}
 
 Get list of total sale - result onhand in case discount product
@@ -343,16 +357,17 @@ Get list of total sale - result onhand in case discount product
     ${list_result_totalsale}    Create list
     ${list_result_onhand_af_ex}    Create list
     ${list_result_newprice}    Create list
-    : FOR    ${item_onhand}    ${item_baseprice}    ${item_num}    IN ZIP    ${get_list_onhand_bf_purchase}    ${get_list_baseprice_bf_purchase}
+    FOR    ${item_onhand}    ${item_baseprice}    ${item_num}    IN ZIP    ${get_list_onhand_bf_purchase}    ${get_list_baseprice_bf_purchase}
     ...    ${input_list_num}
-    \    Log many    ${list_result_onhand_af_ex}
-    \    ${result_newprice_ratio}    Price after % discount product    ${item_baseprice}    ${input_discount}
-    \    ${result_newprice_vnd}    Minus    ${item_baseprice}    ${input_discount}
-    \    ${actual_newprice}    Set Variable If    ${input_discount} > 100    ${result_newprice_vnd}    ${result_newprice_ratio}
-    \    ${result_onhand_af_ex}    Minus    ${item_onhand}    ${item_num}
-    \    ${result_totalsale}    Multiplication and round    ${item_num}    ${actual_newprice}
-    \    Append to list    ${list_result_totalsale}    ${result_totalsale}
-    \    Append to list    ${list_result_onhand_af_ex}    ${result_onhand_af_ex}
+        Log many    ${list_result_onhand_af_ex}
+        ${result_newprice_ratio}    Price after % discount product    ${item_baseprice}    ${input_discount}
+        ${result_newprice_vnd}    Minus    ${item_baseprice}    ${input_discount}
+        ${actual_newprice}    Set Variable If    ${input_discount} > 100    ${result_newprice_vnd}    ${result_newprice_ratio}
+        ${result_onhand_af_ex}    Minus    ${item_onhand}    ${item_num}
+        ${result_totalsale}    Multiplication and round    ${item_num}    ${actual_newprice}
+        Append to list    ${list_result_totalsale}    ${result_totalsale}
+        Append to list    ${list_result_onhand_af_ex}    ${result_onhand_af_ex}
+    END
     Return From Keyword    ${list_result_totalsale}    ${list_result_onhand_af_ex}
 
 Get list of total sale - result onhand in case promotion
@@ -362,12 +377,13 @@ Get list of total sale - result onhand in case promotion
     ${list_result_totalsale}    Create list
     ${list_result_onhand_af_ex}    Create list
     ${list_result_newprice}    Create list
-    : FOR    ${item_onhand}    ${item_baseprice}    ${item_num}    IN ZIP    ${get_list_onhand_bf_purchase}    ${get_list_baseprice_bf_purchase}
+    FOR    ${item_onhand}    ${item_baseprice}    ${item_num}    IN ZIP    ${get_list_onhand_bf_purchase}    ${get_list_baseprice_bf_purchase}
     ...    ${input_list_num}
-    \    ${result_onhand_af_ex}    Minus    ${item_onhand}    ${item_num}
-    \    ${result_totalsale}    Multiplication and round    ${product_price_promo}    ${item_num}
-    \    Append to list    ${list_result_totalsale}    ${result_totalsale}
-    \    Append to list    ${list_result_onhand_af_ex}    ${result_onhand_af_ex}
+        ${result_onhand_af_ex}    Minus    ${item_onhand}    ${item_num}
+        ${result_totalsale}    Multiplication and round    ${product_price_promo}    ${item_num}
+        Append to list    ${list_result_totalsale}    ${result_totalsale}
+        Append to list    ${list_result_onhand_af_ex}    ${result_onhand_af_ex}
+    END
     Return From Keyword    ${list_result_totalsale}    ${list_result_onhand_af_ex}
 
 Get list of total sale - result onhand in case of price change
@@ -376,13 +392,14 @@ Get list of total sale - result onhand in case of price change
     ${list_result_totalsale}    Create list
     ${list_result_onhand_af_ex}    Create list
     ${get_list_onhand_bf_purchase}    ${get_list_baseprice_bf_purchase}    Get list of Onhand and Baseprice frm API    ${input_list_product_code}
-    : FOR    ${item_onhand}    ${item_baseprice}    ${item_num}    ${item_newprice}    IN ZIP    ${get_list_onhand_bf_purchase}
+    FOR    ${item_onhand}    ${item_baseprice}    ${item_num}    ${item_newprice}    IN ZIP    ${get_list_onhand_bf_purchase}
     ...    ${get_list_baseprice_bf_purchase}    ${input_list_num}    ${input_list_newprice}
-    \    ${result_onhand_af_ex}    Minus    ${item_onhand}    ${item_num}
-    \    ${result_totalsale}=    Run keyword If    '${item_newprice}' == 'none'    Multiplication and round    ${item_num}    ${item_baseprice}
-    \    ...    ELSE    Multiplication and round    ${item_num}    ${item_newprice}
-    \    Append to list    ${list_result_totalsale}    ${result_totalsale}
-    \    Append to list    ${list_result_onhand_af_ex}    ${result_onhand_af_ex}
+        ${result_onhand_af_ex}    Minus    ${item_onhand}    ${item_num}
+        ${result_totalsale}=    Run keyword If    '${item_newprice}' == 'none'    Multiplication and round    ${item_num}    ${item_baseprice}
+        ...    ELSE    Multiplication and round    ${item_num}    ${item_newprice}
+        Append to list    ${list_result_totalsale}    ${result_totalsale}
+        Append to list    ${list_result_onhand_af_ex}    ${result_onhand_af_ex}
+    END
     Return From Keyword    ${list_result_totalsale}    ${list_result_onhand_af_ex}
 
 Get total sale and result onhand of material lists
@@ -390,16 +407,18 @@ Get total sale and result onhand of material lists
     [Timeout]    5 minutes
     ${list_result_thanhtien}    Create list
     ${get_list_onhand_bf_purchase}    ${get_list_baseprice_bf_purchase}    Get list of Onhand and Baseprice frm API    ${input_list_product_code}
-    : FOR    ${item_num}    ${item_baseprice}    IN ZIP    ${input_list_num}    ${get_list_baseprice_bf_purchase}
-    \    ${result_thanhtien}    Multiplication and round    ${item_num}    ${item_baseprice}
-    \    Append To List    ${list_result_thanhtien}    ${result_thanhtien}
+    FOR    ${item_num}    ${item_baseprice}    IN ZIP    ${input_list_num}    ${get_list_baseprice_bf_purchase}
+        ${result_thanhtien}    Multiplication and round    ${item_num}    ${item_baseprice}
+        Append To List    ${list_result_thanhtien}    ${result_thanhtien}
+    END
     ${list_result_onhand_all_material}    Create List
     ${list_actual_num_all_material}    Create List
-    : FOR    ${list_item_material}    ${list_item_quantity}    ${item_num}    IN ZIP    ${list_material}    ${list_quanlity_material}
+    FOR    ${list_item_material}    ${list_item_quantity}    ${item_num}    IN ZIP    ${list_material}    ${list_quanlity_material}
     ...    ${input_list_num}
-    \    ${list_result_onhand_material}    ${list_num_material}    Get list result onhand and sale number of material    ${list_item_material}    ${list_item_quantity}    ${item_num}
-    \    Append To List    ${list_result_onhand_all_material}    ${list_result_onhand_material}
-    \    Append To List    ${list_actual_num_all_material}    ${list_num_material}
+        ${list_result_onhand_material}    ${list_num_material}    Get list result onhand and sale number of material    ${list_item_material}    ${list_item_quantity}    ${item_num}
+        Append To List    ${list_result_onhand_all_material}    ${list_result_onhand_material}
+        Append To List    ${list_actual_num_all_material}    ${list_num_material}
+    END
     Return From Keyword    ${list_result_thanhtien}    ${list_result_onhand_all_material}    ${list_actual_num_all_material}
 
 Get list result onhand and sale number of material
@@ -407,12 +426,13 @@ Get list result onhand and sale number of material
     ${list_result_onhand_material}    Create list
     ${list_num_material}    Create list
     ${get_list_onhand_material_af_ex}    ${get_list_baseprice_material_bf_purchase}    Get list of Onhand and Baseprice frm API    ${list_material_by_combo}
-    : FOR    ${item_material}    ${item_quantity}    ${item_onhand_bycombo}    IN ZIP    ${list_material_by_combo}    ${list_quanlity_material_bycombo}
+    FOR    ${item_material}    ${item_quantity}    ${item_onhand_bycombo}    IN ZIP    ${list_material_by_combo}    ${list_quanlity_material_bycombo}
     ...    ${get_list_onhand_material_af_ex}
-    \    ${actual_num}    Multiplication for onhand    ${item_quantity}    ${input_num}
-    \    ${result_onhand_af_ex}    Minus    ${item_onhand_bycombo}    ${actual_num}
-    \    Append To List    ${list_result_onhand_material}    ${result_onhand_af_ex}
-    \    Append To List    ${list_num_material}    ${actual_num}
+        ${actual_num}    Multiplication for onhand    ${item_quantity}    ${input_num}
+        ${result_onhand_af_ex}    Minus    ${item_onhand_bycombo}    ${actual_num}
+        Append To List    ${list_result_onhand_material}    ${result_onhand_af_ex}
+        Append To List    ${list_num_material}    ${actual_num}
+    END
     Return From Keyword    ${list_result_onhand_material}    ${list_num_material}
 
 Get list of total sale - new price and result on hand of material in case discount product
@@ -421,20 +441,22 @@ Get list of total sale - new price and result on hand of material in case discou
     ${list_result_thanhtien}    Create list
     ${list_result_newprice}    Create list
     ${get_list_onhand_bf_purchase}    ${get_list_baseprice_bf_purchase}    Get list of Onhand and Baseprice frm API    ${input_list_product_code}
-    : FOR    ${item_num}    ${item_baseprice}    ${item_discount}    IN ZIP    ${input_list_num}    ${get_list_baseprice_bf_purchase}
+    FOR    ${item_num}    ${item_baseprice}    ${item_discount}    IN ZIP    ${input_list_num}    ${get_list_baseprice_bf_purchase}
     ...    ${input_list_discount}
-    \    ${newprice}    Run Keyword If    ${item_discount} > 100    Minus    ${item_baseprice}    ${item_discount}
-    \    ...    ELSE    Price after % discount product    ${item_baseprice}    ${item_discount}
-    \    ${result_thanhtien}    Multiplication and round    ${item_num}    ${newprice}
-    \    Append To List    ${list_result_thanhtien}    ${result_thanhtien}
-    \    Append to List    ${list_result_newprice}    ${newprice}
+        ${newprice}    Run Keyword If    ${item_discount} > 100    Minus    ${item_baseprice}    ${item_discount}
+        ...    ELSE    Price after % discount product    ${item_baseprice}    ${item_discount}
+        ${result_thanhtien}    Multiplication and round    ${item_num}    ${newprice}
+        Append To List    ${list_result_thanhtien}    ${result_thanhtien}
+        Append to List    ${list_result_newprice}    ${newprice}
+    END
     ${list_result_onhand_all_material}    Create List
     ${list_actual_num_all_material}    Create List
-    : FOR    ${list_item_material}    ${list_item_quantity}    ${item_num}    IN ZIP    ${list_material}    ${list_quanlity_material}
+    FOR    ${list_item_material}    ${list_item_quantity}    ${item_num}    IN ZIP    ${list_material}    ${list_quanlity_material}
     ...    ${input_list_num}
-    \    ${list_result_onhand_material}    ${list_num_material}    Get list result onhand and sale number of material    ${list_item_material}    ${list_item_quantity}    ${item_num}
-    \    Append To List    ${list_result_onhand_all_material}    ${list_result_onhand_material}
-    \    Append To List    ${list_actual_num_all_material}    ${list_num_material}
+        ${list_result_onhand_material}    ${list_num_material}    Get list result onhand and sale number of material    ${list_item_material}    ${list_item_quantity}    ${item_num}
+        Append To List    ${list_result_onhand_all_material}    ${list_result_onhand_material}
+        Append To List    ${list_actual_num_all_material}    ${list_num_material}
+    END
     Return From Keyword    ${list_result_thanhtien}    ${list_result_newprice}    ${list_result_onhand_all_material}    ${list_actual_num_all_material}
 
 Get list of total sale - new price and result on hand of material in case discount product by new API
@@ -444,20 +466,22 @@ Get list of total sale - new price and result on hand of material in case discou
     ${list_result_newprice}    Create list
     ${get_list_product_id}    Get list of Id from API by Product Code    ${input_list_product_code}
     ${get_list_baseprice_bf_purchase}    Get list of Baseprice from API by Id    ${get_list_product_id}
-    : FOR    ${item_num}    ${item_baseprice}    ${item_discount}    IN ZIP    ${input_list_num}    ${get_list_baseprice_bf_purchase}
+    FOR    ${item_num}    ${item_baseprice}    ${item_discount}    IN ZIP    ${input_list_num}    ${get_list_baseprice_bf_purchase}
     ...    ${input_list_discount}
-    \    ${newprice}    Run Keyword If    ${item_discount} > 100    Minus    ${item_baseprice}    ${item_discount}
-    \    ...    ELSE    Price after % discount product    ${item_baseprice}    ${item_discount}
-    \    ${result_thanhtien}    Multiplication and round    ${item_num}    ${newprice}
-    \    Append To List    ${list_result_thanhtien}    ${result_thanhtien}
-    \    Append to List    ${list_result_newprice}    ${newprice}
+        ${newprice}    Run Keyword If    ${item_discount} > 100    Minus    ${item_baseprice}    ${item_discount}
+        ...    ELSE    Price after % discount product    ${item_baseprice}    ${item_discount}
+        ${result_thanhtien}    Multiplication and round    ${item_num}    ${newprice}
+        Append To List    ${list_result_thanhtien}    ${result_thanhtien}
+        Append to List    ${list_result_newprice}    ${newprice}
+    END
     ${list_result_onhand_all_material}    Create List
     ${list_actual_num_all_material}    Create List
-    : FOR    ${list_item_material}    ${list_item_quantity}    ${item_num}    IN ZIP    ${list_material}    ${list_quanlity_material}
+    FOR    ${list_item_material}    ${list_item_quantity}    ${item_num}    IN ZIP    ${list_material}    ${list_quanlity_material}
     ...    ${input_list_num}
-    \    ${list_result_onhand_material}    ${list_num_material}    Get list result onhand and sale number of material    ${list_item_material}    ${list_item_quantity}    ${item_num}
-    \    Append To List    ${list_result_onhand_all_material}    ${list_result_onhand_material}
-    \    Append To List    ${list_actual_num_all_material}    ${list_num_material}
+        ${list_result_onhand_material}    ${list_num_material}    Get list result onhand and sale number of material    ${list_item_material}    ${list_item_quantity}    ${item_num}
+        Append To List    ${list_result_onhand_all_material}    ${list_result_onhand_material}
+        Append To List    ${list_actual_num_all_material}    ${list_num_material}
+    END
     Return From Keyword    ${list_result_thanhtien}    ${list_result_newprice}    ${list_result_onhand_all_material}    ${list_actual_num_all_material}
 
 Get list of total sale - result Onhand Actual product sale and Product Unit - actual number Unit - Newprice
@@ -471,21 +495,22 @@ Get list of total sale - result Onhand Actual product sale and Product Unit - ac
     ${list_new_price_sale}    Create list
     ${list_onhand_cb}    ${list_baseprice_cb}    Get list of Onhand and Baseprice frm API    ${list_products}
     ${get_list_giaban_actual_sale}    ${get_list_ton_actual_sale_bf_ex}    ${list_dvqd}    Get list of Onhand and Base price - Conversation values by searching product API    ${list_actualproduct_sale}
-    : FOR    ${item_baseprice_actual_sale}    ${item_onhand_actual_sale}    ${item_dvqd}    ${item_num}    ${item_discount}    ${item_onhand_cb}
+    FOR    ${item_baseprice_actual_sale}    ${item_onhand_actual_sale}    ${item_dvqd}    ${item_num}    ${item_discount}    ${item_onhand_cb}
     ...    IN ZIP    ${get_list_giaban_actual_sale}    ${get_list_ton_actual_sale_bf_ex}    ${list_dvqd}    ${list_num}    ${list_discount}
     ...    ${list_onhand_cb}
-    \    ${actual_sale_cb}    Multiplication for onhand    ${item_dvqd}    ${item_num}
-    \    ${result_onhand_cb}    Minus    ${item_onhand_cb}    ${actual_sale_cb}
-    \    ${result_onhand_actual_sale}    Minus    ${item_onhand_actual_sale}    ${item_num}
-    \    ${newprice}    Run Keyword If    0 < ${item_discount} < 100    Price after % discount product    ${item_baseprice_actual_sale}    ${item_discount}
-    \    ...    ELSE IF    ${item_discount} > 100    Minus    ${item_baseprice_actual_sale}    ${item_discount}
-    \    ...    ELSE    Set Variable    ${item_baseprice_actual_sale}
-    \    ${total_sale}    Multiplication and round    ${item_num}    ${newprice}
-    \    Append to list    ${list_result_thanhtien}    ${total_sale}
-    \    Append to list    ${list_result_onhand_actual_product}    ${result_onhand_actual_sale}
-    \    Append to list    ${list_result_onhand_cb}    ${result_onhand_cb}
-    \    Append to list    ${list_actual_num_cb}    ${actual_sale_cb}
-    \    Append to list    ${list_new_price_sale}    ${newprice}
+        ${actual_sale_cb}    Multiplication for onhand    ${item_dvqd}    ${item_num}
+        ${result_onhand_cb}    Minus    ${item_onhand_cb}    ${actual_sale_cb}
+        ${result_onhand_actual_sale}    Minus    ${item_onhand_actual_sale}    ${item_num}
+        ${newprice}    Run Keyword If    0 < ${item_discount} < 100    Price after % discount product    ${item_baseprice_actual_sale}    ${item_discount}
+        ...    ELSE IF    ${item_discount} > 100    Minus    ${item_baseprice_actual_sale}    ${item_discount}
+        ...    ELSE    Set Variable    ${item_baseprice_actual_sale}
+        ${total_sale}    Multiplication and round    ${item_num}    ${newprice}
+        Append to list    ${list_result_thanhtien}    ${total_sale}
+        Append to list    ${list_result_onhand_actual_product}    ${result_onhand_actual_sale}
+        Append to list    ${list_result_onhand_cb}    ${result_onhand_cb}
+        Append to list    ${list_actual_num_cb}    ${actual_sale_cb}
+        Append to list    ${list_new_price_sale}    ${newprice}
+    END
     Return From Keyword    ${list_result_thanhtien}    ${list_result_onhand_actual_product}    ${list_result_onhand_cb}    ${list_actual_num_cb}    ${list_new_price_sale}
 
 Get list of total sale - result Onhand Actual product sale and Product Unit - actual number Unit
@@ -498,45 +523,48 @@ Get list of total sale - result Onhand Actual product sale and Product Unit - ac
     ${list_actual_num_cb}    Create list
     ${list_onhand_cb}    ${list_baseprice_cb}    Get list of Onhand and Baseprice frm API    ${list_products}
     ${get_list_giaban_actual_sale}    ${get_list_ton_actual_sale_bf_ex}    ${list_dvqd}    Get list of Onhand and Base price - Conversation values by searching product API    ${list_actualproduct_sale}
-    : FOR    ${item_baseprice_actual_sale}    ${item_onhand_actual_sale}    ${item_dvqd}    ${item_num}    ${item_newprice}    ${item_onhand_cb}
+    FOR    ${item_baseprice_actual_sale}    ${item_onhand_actual_sale}    ${item_dvqd}    ${item_num}    ${item_newprice}    ${item_onhand_cb}
     ...    IN ZIP    ${get_list_giaban_actual_sale}    ${get_list_ton_actual_sale_bf_ex}    ${list_dvqd}    ${list_num}    ${list_newprice}
     ...    ${list_onhand_cb}
-    \    ${actual_sale_cb}    Multiplication for onhand    ${item_dvqd}    ${item_num}
-    \    ${result_onhand_cb}    Minus    ${item_onhand_cb}    ${actual_sale_cb}
-    \    ${result_onhand_actual_sale}    Minus    ${item_onhand_actual_sale}    ${item_num}
-    \    ${newprice}    Run Keyword If    '${item_newprice}' == 'none'    Set Variable    ${item_baseprice_actual_sale}
-    \    ...    ELSE    Set Variable    ${item_newprice}
-    \    ${total_sale}    Multiplication and round    ${item_num}    ${newprice}
-    \    Append to list    ${list_result_thanhtien}    ${total_sale}
-    \    Append to list    ${list_result_onhand_actual_product}    ${result_onhand_actual_sale}
-    \    Append to list    ${list_result_onhand_cb}    ${result_onhand_cb}
-    \    Append to list    ${list_actual_num_cb}    ${actual_sale_cb}
+        ${actual_sale_cb}    Multiplication for onhand    ${item_dvqd}    ${item_num}
+        ${result_onhand_cb}    Minus    ${item_onhand_cb}    ${actual_sale_cb}
+        ${result_onhand_actual_sale}    Minus    ${item_onhand_actual_sale}    ${item_num}
+        ${newprice}    Run Keyword If    '${item_newprice}' == 'none'    Set Variable    ${item_baseprice_actual_sale}
+        ...    ELSE    Set Variable    ${item_newprice}
+        ${total_sale}    Multiplication and round    ${item_num}    ${newprice}
+        Append to list    ${list_result_thanhtien}    ${total_sale}
+        Append to list    ${list_result_onhand_actual_product}    ${result_onhand_actual_sale}
+        Append to list    ${list_result_onhand_cb}    ${result_onhand_cb}
+        Append to list    ${list_actual_num_cb}    ${actual_sale_cb}
+    END
     Return From Keyword    ${list_result_thanhtien}    ${list_result_onhand_actual_product}    ${list_result_onhand_cb}    ${list_actual_num_cb}
 
 Get list result newprice incase discount product
     [Arguments]    ${input_list_product_code}    ${input_list_product_discount}
     ${get_list_baseprice_bf_purchase}    Get list of Baseprice by Product Code    ${input_list_product_code}
     ${list_result_newprice}    Create list
-    : FOR    ${item_baseprice}    ${item_discount}    IN ZIP    ${get_list_baseprice_bf_purchase}    ${input_list_product_discount}
-    \    ${result_newprice}    Run Keyword If    0 < ${item_discount} < 100    Price after % discount product    ${item_baseprice}    ${item_discount}
-    \    ...    ELSE IF    ${item_discount} > 100    Minus    ${item_baseprice}    ${item_discount}
-    \    ...    ELSE    Set Variable    ${item_baseprice}
-    \    Append to list    ${list_result_newprice}    ${result_newprice}
+    FOR    ${item_baseprice}    ${item_discount}    IN ZIP    ${get_list_baseprice_bf_purchase}    ${input_list_product_discount}
+        ${result_newprice}    Run Keyword If    0 < ${item_discount} < 100    Price after % discount product    ${item_baseprice}    ${item_discount}
+        ...    ELSE IF    ${item_discount} > 100    Minus    ${item_baseprice}    ${item_discount}
+        ...    ELSE    Set Variable    ${item_baseprice}
+        Append to list    ${list_result_newprice}    ${result_newprice}
+    END
     Return From Keyword    ${list_result_newprice}
 
 Computation list price and result discount incase discount by product code
     [Arguments]    ${list_pr}    ${list_ggsp}
     ${list_newprice}    Create List
     ${list_result_ggsp}    Create List
-    : FOR    ${item_pr}    ${item_ggsp}    IN ZIP    ${list_pr}    ${list_ggsp}
-    \    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
-    \    ${jsonpath_giaban}    Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${item_pr}
-    \    ${giaban}    Get data from API    ${endpoint_pr}    ${jsonpath_giaban}
-    \    ${result_ggsp}    Run Keyword If    0 < ${item_ggsp} < 100    Convert % discount to VND    ${giaban}    ${item_ggsp}
-    \    ...    ELSE    Set Variable    ${item_ggsp}
-    \    ${newprice}    Minus and round 2    ${giaban}    ${item_ggsp}
-    \    Append To List    ${list_newprice}    ${newprice}
-    \    Append To List    ${list_result_ggsp}    ${result_ggsp}
+    FOR    ${item_pr}    ${item_ggsp}    IN ZIP    ${list_pr}    ${list_ggsp}
+        ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+        ${jsonpath_giaban}    Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${item_pr}
+        ${giaban}    Get data from API    ${endpoint_pr}    ${jsonpath_giaban}
+        ${result_ggsp}    Run Keyword If    0 < ${item_ggsp} < 100    Convert % discount to VND    ${giaban}    ${item_ggsp}
+        ...    ELSE    Set Variable    ${item_ggsp}
+        ${newprice}    Minus and round 2    ${giaban}    ${item_ggsp}
+        Append To List    ${list_newprice}    ${newprice}
+        Append To List    ${list_result_ggsp}    ${result_ggsp}
+    END
     Return From Keyword    ${list_newprice}    ${list_result_ggsp}
 
 Computation list price and result discount incase changing price by product code
@@ -545,35 +573,37 @@ Computation list price and result discount incase changing price by product code
     ${get_list_baseprice_dth}    Get list of Baseprice by Product Code    ${list_pr}
     ${list_newprice}    Create List
     ${list_result_ggsp}    Create List
-    : FOR    ${item_pr}    ${item_change}    ${item_change_type}    ${item_baseprice}    IN ZIP    ${list_pr}
+    FOR    ${item_pr}    ${item_change}    ${item_change_type}    ${item_baseprice}    IN ZIP    ${list_pr}
     ...    ${list_change}    ${list_change_type}    ${get_list_baseprice_dth}
-    \    ${result_ggsp}    Run Keyword If    0 < ${item_change} < 100 and '${item_change_type}'=='dis'    Convert % discount to VND    ${item_baseprice}    ${item_change}
-    \    ...    ELSE IF    ${item_change} > 100 and '${item_change_type}'=='dis'    Set Variable    ${item_change}
-    \    ...    ELSE    Minus and round 2    ${item_baseprice}    ${item_change}
-    \    ${newprice}    Run Keyword If    '${item_change_type}'=='dis'    Minus and round 2    ${item_baseprice}    ${result_ggsp}
-    \    ...    ELSE    Set Variable    ${item_change}
-    \    ${result_ggsp}    Convert To Number    ${result_ggsp}
-    \    ${newprice}    Convert To Number    ${newprice}
-    \    Append To List    ${list_newprice}    ${newprice}
-    \    Append To List    ${list_result_ggsp}    ${result_ggsp}
+        ${result_ggsp}    Run Keyword If    0 < ${item_change} < 100 and '${item_change_type}'=='dis'    Convert % discount to VND    ${item_baseprice}    ${item_change}
+        ...    ELSE IF    ${item_change} > 100 and '${item_change_type}'=='dis'    Set Variable    ${item_change}
+        ...    ELSE    Minus and round 2    ${item_baseprice}    ${item_change}
+        ${newprice}    Run Keyword If    '${item_change_type}'=='dis'    Minus and round 2    ${item_baseprice}    ${result_ggsp}
+        ...    ELSE    Set Variable    ${item_change}
+        ${result_ggsp}    Convert To Number    ${result_ggsp}
+        ${newprice}    Convert To Number    ${newprice}
+        Append To List    ${list_newprice}    ${newprice}
+        Append To List    ${list_result_ggsp}    ${result_ggsp}
+    END
     Return From Keyword    ${list_newprice}    ${list_result_ggsp}
 
 Computation list price and result discount incase changing price - multi row
     [Arguments]    ${list_change}    ${list_change_type}    ${item_baseprice}
     ${list_newprice}    Create List
     ${list_result_ggsp}    Create List
-    : FOR    ${item_change}    ${item_change_type}    IN ZIP    ${list_change}    ${list_change_type}
-    \    ${result_ggsp}    Run Keyword If    0 < ${item_change} < 100 and '${item_change_type}'=='dis'    Convert % discount to VND    ${item_baseprice}    ${item_change}
-    \    ...    ELSE IF    ${item_change} > 100 and '${item_change_type}'=='dis'    Set Variable    ${item_change}
-    \    ...    ELSE IF    '${item_change_type}'=='change'    Minus and round 2    ${item_baseprice}    ${item_change}
-    \    ...    ELSE    Set Variable    0
-    \    ${newprice}    Run Keyword If    '${item_change_type}'=='dis'    Minus and round 2    ${item_baseprice}    ${result_ggsp}
-    \    ...    ELSE IF    '${item_change_type}'=='change'    Set Variable    ${item_change}
-    \    ...    ELSE    Set Variable    ${item_baseprice}
-    \    ${result_ggsp}    Convert To Number    ${result_ggsp}
-    \    ${newprice}    Convert To Number    ${newprice}
-    \    Append To List    ${list_newprice}    ${newprice}
-    \    Append To List    ${list_result_ggsp}    ${result_ggsp}
+    FOR    ${item_change}    ${item_change_type}    IN ZIP    ${list_change}    ${list_change_type}
+        ${result_ggsp}    Run Keyword If    0 < ${item_change} < 100 and '${item_change_type}'=='dis'    Convert % discount to VND    ${item_baseprice}    ${item_change}
+        ...    ELSE IF    ${item_change} > 100 and '${item_change_type}'=='dis'    Set Variable    ${item_change}
+        ...    ELSE IF    '${item_change_type}'=='change'    Minus and round 2    ${item_baseprice}    ${item_change}
+        ...    ELSE    Set Variable    0
+        ${newprice}    Run Keyword If    '${item_change_type}'=='dis'    Minus and round 2    ${item_baseprice}    ${result_ggsp}
+        ...    ELSE IF    '${item_change_type}'=='change'    Set Variable    ${item_change}
+        ...    ELSE    Set Variable    ${item_baseprice}
+        ${result_ggsp}    Convert To Number    ${result_ggsp}
+        ${newprice}    Convert To Number    ${newprice}
+        Append To List    ${list_newprice}    ${newprice}
+        Append To List    ${list_result_ggsp}    ${result_ggsp}
+    END
     Return From Keyword    ${list_newprice}    ${list_result_ggsp}
 
 Get list of total sale - result new price by price book incase changing product price
@@ -583,15 +613,16 @@ Get list of total sale - result new price by price book incase changing product 
     ${list_result_totalsale}    Create list
     ${list_result_newprice}    Create list
     ${list_giaban_banggia}    Get list products price by price book thr API   ${input_ten_bangia}    ${input_list_product}
-    : FOR    ${item_baseprice}    ${item_num}    ${item_discount}    ${item_discount_type}    IN ZIP    ${list_giaban_banggia}
+    FOR    ${item_baseprice}    ${item_num}    ${item_discount}    ${item_discount_type}    IN ZIP    ${list_giaban_banggia}
     ...    ${input_list_num}    ${input_list_discount}    ${input_list_discount_type}
-    \    ${result_newprice}=    Run Keyword If    '${item_discount_type}' == 'dis'    Price after % discount product    ${item_baseprice}    ${item_discount}
-    \    ...    ELSE IF    '${item_discount_type}' == 'disvnd'    Minus    ${item_baseprice}    ${item_discount}
-    \    ...    ELSE IF    '${item_discount_type}' == 'changeup' or '${item_discount_type}' == 'changedown'    Set Variable    ${item_discount}
-    \    ...    ELSE    Set Variable    ${item_baseprice}
-    \    ${result_totalsale}    Multiplication and round    ${item_num}    ${result_newprice}
-    \    Append to list    ${list_result_totalsale}    ${result_totalsale}
-    \    Append to list    ${list_result_newprice}    ${result_newprice}
+        ${result_newprice}=    Run Keyword If    '${item_discount_type}' == 'dis'    Price after % discount product    ${item_baseprice}    ${item_discount}
+        ...    ELSE IF    '${item_discount_type}' == 'disvnd'    Minus    ${item_baseprice}    ${item_discount}
+        ...    ELSE IF    '${item_discount_type}' == 'changeup' or '${item_discount_type}' == 'changedown'    Set Variable    ${item_discount}
+        ...    ELSE    Set Variable    ${item_baseprice}
+        ${result_totalsale}    Multiplication and round    ${item_num}    ${result_newprice}
+        Append to list    ${list_result_totalsale}    ${result_totalsale}
+        Append to list    ${list_result_newprice}    ${result_newprice}
+    END
     Return From Keyword    ${list_result_totalsale}    ${list_result_newprice}
 
 Get list result onhand af excute
@@ -599,18 +630,20 @@ Get list result onhand af excute
     [Timeout]    5 minutes
     ${list_result_onhand_af_ex}    Create list
     ${get_list_onhand_bf_purchase}    Get list onhand frm API    ${input_list_product_code}
-    : FOR    ${item_onhand}      ${item_num}     IN ZIP    ${get_list_onhand_bf_purchase}    ${input_list_num}
-    \    ${result_onhand_af_ex}    Minus    ${item_onhand}    ${item_num}
-    \    Append to list    ${list_result_onhand_af_ex}    ${result_onhand_af_ex}
+    FOR    ${item_onhand}      ${item_num}     IN ZIP    ${get_list_onhand_bf_purchase}    ${input_list_num}
+        ${result_onhand_af_ex}    Minus    ${item_onhand}    ${item_num}
+        Append to list    ${list_result_onhand_af_ex}    ${result_onhand_af_ex}
+    END
     Return From Keyword    ${list_result_onhand_af_ex}
 
 Computation result customer paid - discount invoice incase changing price by product code
     [Arguments]   ${list_pr}     ${list_num}    ${list_change}    ${list_change_type}    ${input_gghd}     ${input_khtt}
     ${list_giaban}    ${list_result_ggsp}    Computation list price and result discount incase changing price by product code    ${list_pr}    ${list_change}    ${list_change_type}
     ${list_thanhtien_hh}    Create List
-    : FOR    ${giaban}    ${soluong}    IN ZIP    ${list_giaban}    ${list_num}
-    \    ${result_item_thanhtien}    Multiplication and round    ${giaban}    ${soluong}
-    \    Append To List    ${list_thanhtien_hh}    ${result_item_thanhtien}
+    FOR    ${giaban}    ${soluong}    IN ZIP    ${list_giaban}    ${list_num}
+        ${result_item_thanhtien}    Multiplication and round    ${giaban}    ${soluong}
+        Append To List    ${list_thanhtien_hh}    ${result_item_thanhtien}
+    END
     Log    ${list_thanhtien_hh}
     ${result_tongtienhang}    Sum values in list    ${list_thanhtien_hh}
     ${result_gghd}    Run Keyword If    0 < ${input_gghd} < 100    Convert % discount to VND    ${result_tongtienhang}    ${input_gghd}

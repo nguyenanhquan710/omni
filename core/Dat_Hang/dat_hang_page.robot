@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 
 *** Variables ***
 ${button_close_hoadon1}    //div[contains(@class, 'content-tab')]//kv-scroll-tab-pane/li/a[span[contains(text(), 'Hóa đơn 1')]]//../span[@title='Đóng']

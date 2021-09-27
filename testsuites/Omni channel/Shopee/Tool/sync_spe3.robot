@@ -2,7 +2,7 @@
 Suite Setup       Init Test Environment    ${env}    ${remote}    ${account}    ${headless_browser}
 Test Setup        Before Test QL Hoa Don
 Test Teardown     After Test
-Library           SeleniumLibrary
+Library           Selenium2Library
 Resource          ../../../../core/Thiet_lap/thiet_lap_nav.robot
 Resource          ../../../../core/Thiet_lap/thiet_lap_cuahang_list_action.robot
 Resource          ../../../../core/API/api_thietlap.robot
@@ -74,10 +74,10 @@ sync_shopee6
     Wait Until Keyword Succeeds    6x    30s    Assert invoice exist succeed   ${ma_hd_kv}
     #
     Log    chuyển trạng thái hóa đơn
-    :FOR      ${item_trangthai_shopee}   IN ZIP     ${list_trangthai_shopee}
-    \     Run Keyword If    '${item_trangthai_shopee}'=='TO_CONFIRM_RECEIVE'      Update order status Shopee thr API    ${input_shop_shopee}   ${get_ma_dh_shopee}    ${item_trangthai_shopee}    none    ELSE IF     '${item_trangthai_shopee}'=='CANCELLED'     Update logistics status Shopee thr API      ${get_ma_dh_shopee}      ${item_trangthai_shopee}    LOGISTICS_DELIVERY_FAILED
-    \     ...   ELSE IF     '${item_trangthai_shopee}'=='COMPLETED'     Update logistics status Shopee thr API     ${get_ma_dh_shopee}      ${item_trangthai_shopee}    	LOGISTICS_DELIVERY_DONE
-    #
+    FOR      ${item_trangthai_shopee}   IN ZIP     ${list_trangthai_shopee}
+         Run Keyword If    '${item_trangthai_shopee}'=='TO_CONFIRM_RECEIVE'      Update order status Shopee thr API    ${input_shop_shopee}   ${get_ma_dh_shopee}    ${item_trangthai_shopee}    none    ELSE IF     '${item_trangthai_shopee}'=='CANCELLED'     Update logistics status Shopee thr API      ${get_ma_dh_shopee}      ${item_trangthai_shopee}    LOGISTICS_DELIVERY_FAILED
+         ...   ELSE IF     '${item_trangthai_shopee}'=='COMPLETED'     Update logistics status Shopee thr API     ${get_ma_dh_shopee}      ${item_trangthai_shopee}    	LOGISTICS_DELIVERY_DONE
+    END
     Log    validate af ex
     Assert values by order code until succeed    ${ma_dh_kv}     ${ma_kh}    3    ${result_khachcantra}    0    ${giam_gia_dh}
     Assert values by invoice code until succeed    ${ma_hd_kv}     ${result_khachcantra}      ${result_tongtienhang}       ${ma_kh}    0    ${giam_gia_dh}    Đang xử lý

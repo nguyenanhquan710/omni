@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Library           Collections
 Resource          banhang_page.robot
 Resource          ../share/constants.robot
@@ -271,9 +271,10 @@ Input voucher Code
 Release Giveaway voucher Code
     [Arguments]    ${list_voucher_code}
     Wait Until Element Is Visible    ${textbox_search_voucher_code}
-    : FOR    ${item_voucher_code}    IN ZIP    ${list_voucher_code}
-    \    Input Text    ${textbox_search_voucher_code}    ${item_voucher_code}
-    \    Press Key    ${textbox_search_voucher_code}    ${ENTER_KEY}
+    FOR    ${item_voucher_code}    IN ZIP    ${list_voucher_code}
+        Input Text    ${textbox_search_voucher_code}    ${item_voucher_code}
+        Press Key    ${textbox_search_voucher_code}    ${ENTER_KEY}
+    END
     Wait Until Element Is Enabled    ${radio_button_voucher_giveawaytype}
     Sleep    2 s
     Click Element JS    ${radio_button_voucher_giveawaytype}
@@ -283,9 +284,10 @@ Release Giveaway voucher Code
 Release sale voucher Code
     [Arguments]    ${list_voucher_code}    ${input_voucher_sale_value}
     Wait Until Element Is Visible    ${textbox_search_voucher_code}
-    : FOR    ${item_voucher_code}    IN ZIP    ${list_voucher_code}
-    \    Input Text    ${textbox_search_voucher_code}    ${item_voucher_code}
-    \    Press Key    ${textbox_search_voucher_code}    ${ENTER_KEY}
+    FOR    ${item_voucher_code}    IN ZIP    ${list_voucher_code}
+        Input Text    ${textbox_search_voucher_code}    ${item_voucher_code}
+        Press Key    ${textbox_search_voucher_code}    ${ENTER_KEY}
+    END
     Wait Until Element Is Enabled    ${radio_button_voucher_saletype}
     Wait Until Page Contains Element    ${textbox_giaban_otherpaymentmethod_popup}
     Input data    ${textbox_giaban_otherpaymentmethod_popup}    ${input_voucher_sale_value}
@@ -338,9 +340,10 @@ Apply multi method
     Wait Until Page Contains    Khách thanh toán
     Wait Until Page Contains Element    ${textbox_sotien_otherpaymentmethod_popup}
     Sleep    2 s
-    :FOR        ${item_phuongthuc}    ${item_giatri}     IN ZIP      ${list_phuongthuc}      ${list_gia_tri}
-    \       Input data    ${textbox_sotien_otherpaymentmethod_popup}    ${item_giatri}
-    \       Run Keyword If    '${item_phuongthuc}'=='Tiền mặt'    Click Element JS    ${button_cash_otherpaymentmethod_popup}    ELSE IF     '${item_phuongthuc}'=='Thẻ'     Click Element JS    ${button_card_otherpaymentmethod_popup}     ELSE   Click Element JS    ${button_transfer_otherpaymentmethod_popup}
+    FOR        ${item_phuongthuc}    ${item_giatri}     IN ZIP      ${list_phuongthuc}      ${list_gia_tri}
+        Input data    ${textbox_sotien_otherpaymentmethod_popup}    ${item_giatri}
+        Run Keyword If    '${item_phuongthuc}'=='Tiền mặt'    Click Element JS    ${button_cash_otherpaymentmethod_popup}    ELSE IF     '${item_phuongthuc}'=='Thẻ'     Click Element JS    ${button_card_otherpaymentmethod_popup}     ELSE   Click Element JS    ${button_transfer_otherpaymentmethod_popup}
+    END
 
 Apply surplus payment
     [Arguments]     ${ma_giaodich}    ${tongthanhtoan}

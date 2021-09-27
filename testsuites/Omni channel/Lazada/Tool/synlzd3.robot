@@ -2,7 +2,7 @@
 Suite Setup       Init Test Environment    ${env}    ${remote}    ${account}    ${headless_browser}
 Test Setup        Before Test QL Hoa Don
 Test Teardown     After Test
-Library           SeleniumLibrary
+Library           Selenium2Library
 Resource          ../../../../core/Thiet_lap/thiet_lap_nav.robot
 Resource          ../../../../core/Thiet_lap/thiet_lap_cuahang_list_action.robot
 Resource          ../../../../core/API/api_thietlap.robot
@@ -59,8 +59,9 @@ sync_lazada7
     ${ma_hd_kv}   Set Variable    HDLZD_${get_oder_id}.1
     ${ma_kh}      Set Variable    KHLZD${get_oder_id}
     Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}
-    :FOR      ${item_trangthai_lzd}   IN ZIP     ${list_trangthai_lzd}
-    \     Update status order Lazada    ${order_number}    ${list_sku}    ${list_price}     ${ten_kh}   ${dien_thoai}    ${dia_chi}   ${khu_vuc}    ${phuong_xa}    ${item_trangthai_lzd}
+    FOR      ${item_trangthai_lzd}   IN ZIP     ${list_trangthai_lzd}
+         Update status order Lazada    ${order_number}    ${list_sku}    ${list_price}     ${ten_kh}   ${dien_thoai}    ${dia_chi}   ${khu_vuc}    ${phuong_xa}    ${item_trangthai_lzd}
+    END
     Wait Until Keyword Succeeds    15x    20s    Assert invoice omni succeed   ${ma_hd_kv}
     #Get audit trail no payment info and validate    ${ma_hd_kv}    Đồng bộ Tiki    Đồng bộ hóa đơn
     #
@@ -113,8 +114,9 @@ sync_lazada8
     ${ma_th_kv}   Set Variable    CHHDLZD_${get_oder_id}.1
     Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}
     Log    chuyển trạng thái
-    :FOR      ${item_trangthai_lzd}   IN ZIP     ${list_trangthai_lzd}
-    \     Update status order Lazada    ${order_number}    ${list_sku}    ${list_price}     ${ten_kh}   ${dien_thoai}    ${dia_chi}   ${khu_vuc}    ${phuong_xa}    ${item_trangthai_lzd}
+    FOR      ${item_trangthai_lzd}   IN ZIP     ${list_trangthai_lzd}
+         Update status order Lazada    ${order_number}    ${list_sku}    ${list_price}     ${ten_kh}   ${dien_thoai}    ${dia_chi}   ${khu_vuc}    ${phuong_xa}    ${item_trangthai_lzd}
+    END
     ${ma_kh}   Get customer code by ma dh frm API    ${ma_dh_kv}
     Wait Until Keyword Succeeds    15x    20s    Assert invoice omni succeed   ${ma_hd_kv}
     #Get audit trail no payment info and validate    ${ma_hd_kv}    Đồng bộ Lazada    Đồng bộ hóa đơn

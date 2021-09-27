@@ -1,6 +1,6 @@
 *** Settings ***
 Suite Setup       Init Test Environment    ${env}    ${remote}    ${account}    ${headless_browser}
-Library           SeleniumLibrary
+Library           Selenium2Library
 Resource          ../../../../core/Thiet_lap/thiet_lap_nav.robot
 Resource          ../../../../core/Thiet_lap/thiet_lap_cuahang_list_action.robot
 Resource          ../../../../core/API/api_thietlap.robot
@@ -44,9 +44,10 @@ synlzd1
     ${result_tongtienhang}      Sum values in list      ${list_price}
     ${list_order_summary}    Get list order summary frm product API    ${list_product}
     ${list_result_order_summary}    Create List
-    :FOR    ${item_order_summary}   IN ZIP      ${list_order_summary}
-    \     ${result_tongso_dh}    Sum and round 2    ${item_order_summary}    1
-    \     Append To List    ${list_result_order_summary}    ${result_tongso_dh}
+    FOR    ${item_order_summary}   IN ZIP      ${list_order_summary}
+         ${result_tongso_dh}    Sum and round 2    ${item_order_summary}    1
+         Append To List    ${list_result_order_summary}    ${result_tongso_dh}
+    END
     Log    ${list_result_order_summary}
     #
     Log    tinh cong no kh
@@ -94,9 +95,10 @@ synlzd2
     ${list_onhand_af_ex}   Get list onhand frm API   ${list_product}
     ${get_list_product_type}    ${get_list_imei_status}      Get list product type and imei status frm API   ${list_product}
     ${list_result_onhand_af_ex}     Create List
-    :FOR    ${item_pr_type}     ${item_imei_status}     ${item_ohand}     IN ZIP       ${get_list_product_type}   ${get_list_imei_status}    ${list_onhand_af_ex}
-    \       ${result_onhand}      Minus    ${item_ohand}   1
-    \       Run Keyword If    ${item_pr_type}==1 or ${item_pr_type}==3     Append To List    ${list_result_onhand_af_ex}    0     ELSE IF      '${item_imei_status}'=='True'      Append To List   ${list_result_onhand_af_ex}    ${item_ohand}      ELSE    Append To List   ${list_result_onhand_af_ex}    ${result_onhand}
+    FOR    ${item_pr_type}     ${item_imei_status}     ${item_ohand}     IN ZIP       ${get_list_product_type}   ${get_list_imei_status}    ${list_onhand_af_ex}
+           ${result_onhand}      Minus    ${item_ohand}   1
+           Run Keyword If    ${item_pr_type}==1 or ${item_pr_type}==3     Append To List    ${list_result_onhand_af_ex}    0     ELSE IF      '${item_imei_status}'=='True'      Append To List   ${list_result_onhand_af_ex}    ${item_ohand}      ELSE    Append To List   ${list_result_onhand_af_ex}    ${result_onhand}
+    END
     Log     ${list_result_onhand_af_ex}
     #
     Log    tính tổng tiền hàng
@@ -110,8 +112,9 @@ synlzd2
     ${ma_hd_kv}   Set Variable    HDLZD_${get_oder_id}.1
     #${ma_kh}      Set Variable    KHLZD${get_oder_id}
     Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}
-    :FOR      ${item_trangthai_lzd}   IN ZIP     ${list_trangthai_lzd}
-    \     Update status order Lazada    ${order_number}    ${list_sku}    ${list_price}     ${ten_kh}   ${dien_thoai}    ${dia_chi}   ${khu_vuc}    ${phuong_xa}    ${item_trangthai_lzd}
+    FOR      ${item_trangthai_lzd}   IN ZIP     ${list_trangthai_lzd}
+         Update status order Lazada    ${order_number}    ${list_sku}    ${list_price}     ${ten_kh}   ${dien_thoai}    ${dia_chi}   ${khu_vuc}    ${phuong_xa}    ${item_trangthai_lzd}
+    END
     ${ma_kh}   Get customer code by ma dh frm API    ${ma_dh_kv}
     Wait Until Keyword Succeeds    10x    30s    Assert invoice exist succeed    ${ma_hd_kv}
     #

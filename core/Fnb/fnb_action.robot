@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Resource          fnb_page.robot
 Resource          ../share/constants.robot
 

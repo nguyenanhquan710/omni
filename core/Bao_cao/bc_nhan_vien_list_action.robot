@@ -1,7 +1,7 @@
 *** Settings ***
 Resource          bc_nhan_vien_list_page.robot
 Resource          bc_list_page.robot
-Library           SeleniumLibrary
+Library           Selenium2Library
 Library           String Format
 Library           BuiltIn
 Library           DateTime

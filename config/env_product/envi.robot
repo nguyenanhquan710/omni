@@ -1,6 +1,6 @@
 *** Settings ***
 Library           StringFormat
-Library           SeleniumLibrary
+Library           Selenium2Library
 Library           Collections
 Library           OperatingSystem
 Library           pabot.PabotLib
@@ -155,11 +155,12 @@ Headless Chrome - Open Browser
     Set Window Size    1920    1080
 
 KV Prepare Profile Folder
-    :FOR    ${key}    IN    @{DICT_PROFILE}
-    \    ${is_exist_profile_folder}    Run Keyword And Return Status    Directory Should Exist    C:\\Automation\\profiles\\chrome\\${DICT_PROFILE["${key}"]}
-    \    Run Keyword If    '${is_exist_profile_folder}'=='False'    Extract Zip File    ${EXECDIR}\\Profile-Template.zip    C:\\Automation\\profiles\\chrome\\${DICT_PROFILE["${key}"]}
-    \    ${is_exist_profile_download_folder}    Run Keyword And Return Status    Directory Should Exist    C:\\Automation\\profiles\\chrome\\${DICT_PROFILE["${key}"]}\\downloads
-    \    Run Keyword If    '${is_exist_profile_download_folder}'=='False'    Create Directory    C:\\Automation\\profiles\\chrome\\${DICT_PROFILE["${key}"]}\\downloads
+    FOR    ${key}    IN    @{DICT_PROFILE}
+        ${is_exist_profile_folder}    Run Keyword And Return Status    Directory Should Exist    C:\\Automation\\profiles\\chrome\\${DICT_PROFILE["${key}"]}
+        Run Keyword If    '${is_exist_profile_folder}'=='False'    Extract Zip File    ${EXECDIR}\\Profile-Template.zip    C:\\Automation\\profiles\\chrome\\${DICT_PROFILE["${key}"]}
+        ${is_exist_profile_download_folder}    Run Keyword And Return Status    Directory Should Exist    C:\\Automation\\profiles\\chrome\\${DICT_PROFILE["${key}"]}\\downloads
+        Run Keyword If    '${is_exist_profile_download_folder}'=='False'    Create Directory    C:\\Automation\\profiles\\chrome\\${DICT_PROFILE["${key}"]}\\downloads
+    END
 
 Cache Chrome - Open Browser
     [Arguments]     ${link_url}
@@ -196,8 +197,8 @@ Init Test Environment
     Set Global Variable    \${bearertoken}    ${token_value}
     Set Global Variable    \${resp.cookies}    ${resp.cookies}
     Append To Environment Variable    PATH    ${EXECDIR}${/}drivers
-    Set Screenshot Directory    ${EXECDIR}${/}out${/}failures
-    Set Selenium Speed    0.6s
+    Selenium2Library.Set Screenshot Directory    ${EXECDIR}${/}out${/}failures
+    Selenium2Library.Set Selenium Speed    0.6s
 
 
 
@@ -351,9 +352,10 @@ Before Test Sale IMEI
     ${list_prs}    Get Dictionary Keys    ${dict}
     ${list_num}    Get Dictionary Values    ${dict}
     ${imei_by_product_inlist}    create list
-    : FOR    ${item_product}    ${item_num}    IN ZIP    ${list_prs}    ${list_num}
-    \    ${imei_by_product}    Import multi imei for product    ${item_product}    ${item_num}
-    \    Append To List    ${imei_by_product_inlist}    ${imei_by_product}
+    FOR    ${item_product}    ${item_num}    IN ZIP    ${list_prs}    ${list_num}
+        ${imei_by_product}    Import multi imei for product    ${item_product}    ${item_num}
+        Append To List    ${imei_by_product_inlist}    ${imei_by_product}
+    END
     Log many    ${imei_by_product_inlist}
     Set Test Variable    \${imei_inlist}    ${imei_by_product_inlist}
     Set Test Variable    \${list_prs}    ${list_prs}
@@ -371,9 +373,10 @@ Before Test Inventory Transfer Imei
     ${list_prs}    Get Dictionary Keys    ${dict}
     ${list_num}    Get Dictionary Values    ${dict}
     ${imei_by_product_inlist}    create list
-    : FOR    ${item_product}    ${item_num}    IN ZIP    ${list_prs}    ${list_num}
-    \    ${imei_by_product}    Import multi imei for product    ${item_product}    ${item_num}
-    \    Append To List    ${imei_by_product_inlist}    ${imei_by_product}
+    FOR    ${item_product}    ${item_num}    IN ZIP    ${list_prs}    ${list_num}
+        ${imei_by_product}    Import multi imei for product    ${item_product}    ${item_num}
+        Append To List    ${imei_by_product_inlist}    ${imei_by_product}
+    END
     Log many    ${imei_by_product_inlist}
     Set Test Variable    \${imei_inlist}    ${imei_by_product_inlist}
     Set Test Variable    \${list_prs}    ${list_prs}
@@ -394,10 +397,11 @@ Before Test Import Product
 
 Access page
     [Arguments]    ${location_get_text}    ${text}
-    : FOR    ${checkStatus}    IN RANGE    0
-    \    ${status}    Get Matching Xpath Count    ${location_get_text}
-    \    Exit For Loop If    ${status}>0    # Break out of loop if status is expected value
-    \    Run Keyword    Reload Page
+    FOR    ${checkStatus}    IN RANGE    0
+        ${status}    Get Matching Xpath Count    ${location_get_text}
+        Exit For Loop If    ${status}>0    # Break out of loop if status is expected value
+        Run Keyword    Reload Page
+    END
 
 Get text on page and wait until it is visible
     [Arguments]    ${location_get_text}

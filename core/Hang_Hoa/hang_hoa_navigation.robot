@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Resource          danh_muc_list_page.robot
 Resource          ../share/javascript.robot
 Resource          ../share/constants.robot

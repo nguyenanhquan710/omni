@@ -1,5 +1,5 @@
 *** Setting ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Library           StringFormat
 Resource          constants.robot
 Resource          javascript.robot

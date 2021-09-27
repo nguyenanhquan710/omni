@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Library           StringFormat
 Library           String
 Resource          ../share/computation.robot
@@ -128,29 +128,32 @@ Computation list on order after Da xac nhan NCC
     [Arguments]    ${list_prs}    ${list_num}
     ${get_list_on_order_bf}    Get list on order frm API    ${list_prs}
     ${result_list_on_order_af}    Create List
-    : FOR    ${item_on_order}    ${item_num}    IN ZIP    ${get_list_on_order_bf}    ${list_num}
-    \    ${on_order_af}    Sum    ${item_on_order}    ${item_num}
-    \    Append To List    ${result_list_on_order_af}    ${on_order_af}
+    FOR    ${item_on_order}    ${item_num}    IN ZIP    ${get_list_on_order_bf}    ${list_num}
+        ${on_order_af}    Sum    ${item_on_order}    ${item_num}
+        Append To List    ${result_list_on_order_af}    ${on_order_af}
+    END
     Return From Keyword    ${result_list_on_order_af}
 
 Computation list on order after purchase receipt frm draft
     [Arguments]    ${list_prs}    ${list_num_order}    ${list_num}
     ${get_list_on_order_bf}    Get list on order frm API    ${list_prs}
     ${result_list_on_order_af}    Create List
-    : FOR    ${item_on_order}    ${item_num_order}    ${item_num}    IN ZIP    ${get_list_on_order_bf}    ${list_num_order}
+    FOR    ${item_on_order}    ${item_num_order}    ${item_num}    IN ZIP    ${get_list_on_order_bf}    ${list_num_order}
     ...    ${list_num}
-    \    ${on_order_af}    Minus    ${item_num_order}    ${item_num}
-    \    ${on_order_af}    Sum    ${item_on_order}    ${on_order_af}
-    \    Append To List    ${result_list_on_order_af}    ${on_order_af}
+        ${on_order_af}    Minus    ${item_num_order}    ${item_num}
+        ${on_order_af}    Sum    ${item_on_order}    ${on_order_af}
+        Append To List    ${result_list_on_order_af}    ${on_order_af}
+    END
     Return From Keyword    ${result_list_on_order_af}
 
 Computation list on order after purchase receipt frm processing
     [Arguments]    ${list_prs}    ${list_num}
     ${get_list_on_order_bf}    Get list on order frm API    ${list_prs}
     ${result_list_on_order_af}    Create List
-    : FOR    ${item_on_order}    ${item_num}    IN ZIP    ${get_list_on_order_bf}    ${list_num}
-    \    ${on_order_af}    Minus    ${item_on_order}    ${item_num}
-    \    Append To List    ${result_list_on_order_af}    ${on_order_af}
+    FOR    ${item_on_order}    ${item_num}    IN ZIP    ${get_list_on_order_bf}    ${list_num}
+        ${on_order_af}    Minus    ${item_on_order}    ${item_num}
+        Append To List    ${result_list_on_order_af}    ${on_order_af}
+    END
     Return From Keyword    ${result_list_on_order_af}
 
 Open supplier's charge and validate value
@@ -196,7 +199,8 @@ Open popup De xuat DHN and select list supplier - onhand
     Click Element JS    ${button_dexuat_dhn}
     Wait Until Page Contains Element    ${button_dx_chon_ncc}     30s
     Click Element    ${button_dx_chon_ncc}
-    :FOR      ${item_ncc}     IN ZIP      ${list_ncc}
-    \         Select supplier in popup De xuat DHN    ${item_ncc}
+    FOR      ${item_ncc}     IN ZIP      ${list_ncc}
+             Select supplier in popup De xuat DHN    ${item_ncc}
+    END
     Click Element    ${checkbox_dx_ko_xet_tonkho}
     Click Element    ${button_dx_xong}

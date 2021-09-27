@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Library           String
 Resource          banhang_page.robot
 Resource          ../share/print_preview.robot

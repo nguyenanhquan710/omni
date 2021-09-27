@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Library           StringFormat
 Resource          tra_hang_list_page.robot
 Resource          ../share/javascript.robot

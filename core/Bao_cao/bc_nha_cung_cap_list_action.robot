@@ -1,6 +1,6 @@
 *** Settings ***
 Resource          bc_nha_cung_cap_list_page.robot
-Library           SeleniumLibrary
+Library           Selenium2Library
 Library           BuiltIn
 Library           String Format
 Resource          bc_list_page.robot

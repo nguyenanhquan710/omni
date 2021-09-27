@@ -1,7 +1,7 @@
 *** Settings ***
 Library           Collections
 Library           RequestsLibrary
-Library           SeleniumLibrary
+Library           Selenium2Library
 Library           OperatingSystem
 Library           String
 Library           StringFormat
@@ -139,14 +139,15 @@ Delete payment created customer debt
 Delete purchase payment frm API
     [Arguments]    ${ma_phieu}
     [Timeout]     3 minute
-    :FOR      ${time}     IN RANGE    10
-    \   ${get_payment_code}    Get payment code by purchase code    ${ma_phieu}
-    \   ${get_payment_id}   Get payment id frm API    ${get_payment_code}
-    \   ${endpoint_delete}    Format String    ${endpoint_delete_purchase_payment}    ${get_payment_code}    ${get_payment_id}
-    \   Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
-    \   ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded
-    \   ${resp}=    Delete Request    lolo    ${endpoint_delete}    headers=${headers}
-    \   Exit For Loop If    '${get_payment_id}' != '0'
+    FOR      ${time}     IN RANGE    10
+       ${get_payment_code}    Get payment code by purchase code    ${ma_phieu}
+       ${get_payment_id}   Get payment id frm API    ${get_payment_code}
+       ${endpoint_delete}    Format String    ${endpoint_delete_purchase_payment}    ${get_payment_code}    ${get_payment_id}
+       Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+       ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded
+       ${resp}=    Delete Request    lolo    ${endpoint_delete}    headers=${headers}
+       Exit For Loop If    '${get_payment_id}' != '0'
+    END
     Log    ${resp.request.body}
     Log    ${resp.json()}
     log    ${resp.status_code}

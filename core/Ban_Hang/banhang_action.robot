@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Resource          banhang_page.robot
 Resource          ../share/constants.robot
 Resource          ../share/javascript.robot
@@ -91,8 +91,9 @@ Input product and its imei to BH form
     Wait Until Page Contains Element    ${cell_sanpham}    30s
     Click Element JS    ${cell_sanpham}
     Wait Until Page Contains Element    ${cell_bh_ma_sp}    30s
-    : FOR    ${imei}    IN    @{list_imei}
-    \    Input serial number by input to textbox Nhap serial    ${imei}
+    FOR    ${imei}    IN    @{list_imei}
+        Input serial number by input to textbox Nhap serial    ${imei}
+    END
     Run Keyword If    '${imei}' == 'CONTINUE'    Continue For Loop
 
 Input product to textbox search
@@ -216,12 +217,13 @@ Adding line and input imeis
     ${adding_row_number}    Get Length    ${list_remain_quan}
     Click adding button in first row    ${product_code}    ${adding_row_number}
     ${index_line_imei}    Set Variable    -1
-    : FOR    ${item_quan}    ${item_list_remain_imeis}    IN ZIP    ${list_remain_quan}    ${list_remain_imeis}
-    \    ${index_line_imei}    Evaluate    ${index_line_imei} + 1
-    \    ${textbox_input_imei_by_line_format}    Format String    ${textbox_input_imei_by_line}    ${productid}    ${index_line_imei}
-    \    Set Focus To Element    ${textbox_input_imei_by_line_format}
-    \    ${lastest_num}    Input list imei and return lastest number    ${textbox_input_imei_by_line_format}    ${item_serial_in_dropdown}    ${tag_single_imei_mhbh}    ${item_quan}
-    \    ...    ${item_list_remain_imeis}    ${lastest_num}
+    FOR    ${item_quan}    ${item_list_remain_imeis}    IN ZIP    ${list_remain_quan}    ${list_remain_imeis}
+        ${index_line_imei}    Evaluate    ${index_line_imei} + 1
+        ${textbox_input_imei_by_line_format}    Format String    ${textbox_input_imei_by_line}    ${productid}    ${index_line_imei}
+        Set Focus To Element    ${textbox_input_imei_by_line_format}
+        ${lastest_num}    Input list imei and return lastest number    ${textbox_input_imei_by_line_format}    ${item_serial_in_dropdown}    ${tag_single_imei_mhbh}    ${item_quan}
+        ...    ${item_list_remain_imeis}    ${lastest_num}
+    END
     Return From Keyword    ${lastest_num}
 
 Adding line and input quantity
@@ -232,18 +234,20 @@ Adding line and input quantity
     Remove From List    ${list_remain_quan}    0
     ${adding_row_number}    Get Length    ${list_remain_quan}
     Click adding button in first row    ${product_code}    ${adding_row_number}
-    : FOR    ${item_num}    IN    @{list_remain_quan}
-    \    ${index_line}    Evaluate    ${index_line} + 1
-    \    ${textbox_input_quan_by_line}    Format String    ${textbox_quantity_by_line}    ${productid}    ${index_line}
-    \    Input data    ${textbox_input_quan_by_line}    ${item_num}
+    FOR    ${item_num}    IN    @{list_remain_quan}
+        ${index_line}    Evaluate    ${index_line} + 1
+        ${textbox_input_quan_by_line}    Format String    ${textbox_quantity_by_line}    ${productid}    ${index_line}
+        Input data    ${textbox_input_quan_by_line}    ${item_num}
+    END
     ${lastest_num}    sum    ${adding_row_number}    ${lastest_num}
     Return From Keyword    ${lastest_num}
 
 Click adding button in first row
     [Arguments]    ${product_code}    ${adding_row_quantity}
-    : FOR    ${item_row}    IN RANGE    ${adding_row_quantity}
-    \    ${button_add_row_infirstline}    Format String    ${button_add_row_infirstline}    ${product_code}
-    \    Click Element JS    ${button_add_row_infirstline}
+    FOR    ${item_row}    IN RANGE    ${adding_row_quantity}
+        ${button_add_row_infirstline}    Format String    ${button_add_row_infirstline}    ${product_code}
+        Click Element JS    ${button_add_row_infirstline}
+    END
 
 Input product-num in sale form
     [Arguments]    ${input_ma_sp}    ${input_soluong}    ${lastest_num}    ${cell_laster_numbers}
@@ -366,10 +370,11 @@ Adding line and input imei
     Remove From List    ${list_remain_quan}    0
     ${adding_row_number}    Get Length    ${list_remain_quan}
     Click adding button in first row    ${product_code}    ${adding_row_number}
-    : FOR    ${item_num}    IN    @{list_remain_quan}
-    \    ${index_line}    Evaluate    ${index_line} + 1
-    \    ${textbox_input_quan_by_line}    Format String    ${textbox_quantity_by_line}    ${productid}    ${index_line}
-    \    ${lastest_num}    Input number and validate data    ${textbox_input_quan_by_line}    ${item_num}    ${lastest_num}    ${cell_lastest_number}
+    FOR    ${item_num}    IN    @{list_remain_quan}
+        ${index_line}    Evaluate    ${index_line} + 1
+        ${textbox_input_quan_by_line}    Format String    ${textbox_quantity_by_line}    ${productid}    ${index_line}
+        ${lastest_num}    Input number and validate data    ${textbox_input_quan_by_line}    ${item_num}    ${lastest_num}    ${cell_lastest_number}
+    END
     Return From Keyword    ${lastest_num}
 
 Input products and IMEIs - % product discount to BH form
@@ -386,12 +391,13 @@ Input products and IMEIs - vnd product discount to BH form
 
 Input products and IMEIs - new price to BH form
     [Arguments]    ${input_list_product}    ${input_list_imei}    ${input_list_newprice}
-    : FOR    ${item_product}    ${item_ime_by_pr}    ${item_newprice}    IN ZIP    ${input_list_product}    ${input_list_imei}
+    FOR    ${item_product}    ${item_ime_by_pr}    ${item_newprice}    IN ZIP    ${input_list_product}    ${input_list_imei}
     ...    ${input_list_newprice}
-    \    Wait Until Keyword Succeeds    3 times    20 s    Input product and its imei to any form    ${textbox_bh_search_ma_sp}    ${item_product}
-    \    ...    ${item_search_product_indropdow}    ${textbox_nhap_serial}    ${item_serial_in_dropdown}    ${cell_bh_ma_sp}    ${cell_item_input_imei}
-    \    ...    @{item_ime_by_pr}
-    \    Wait Until Keyword Succeeds    3 times    20 s    Input new price of product    ${item_newprice}
+        Wait Until Keyword Succeeds    3 times    20 s    Input product and its imei to any form    ${textbox_bh_search_ma_sp}    ${item_product}
+        ...    ${item_search_product_indropdow}    ${textbox_nhap_serial}    ${item_serial_in_dropdown}    ${cell_bh_ma_sp}    ${cell_item_input_imei}
+        ...    @{item_ime_by_pr}
+        Wait Until Keyword Succeeds    3 times    20 s    Input new price of product    ${item_newprice}
+    END
 
 Input Combo and nums and get total sale list in BH form
     [Arguments]    ${input_ma_sp}    ${input_soluong}    ${list_material}    ${list_quanlity_material}    ${list_result_thanhtien}    ${list_result_onhand_af_ex}
@@ -400,12 +406,13 @@ Input Combo and nums and get total sale list in BH form
     ${get_ton_bf_purchase}    ${get_giaban_bf_purchase}    Get Onhand and Baseprice frm API    ${input_ma_sp}
     ${list_result_onhand_material_af_ex}    Create List    ${EMPTY}
     ${list_actual_num_material_af_ex}    Create List    ${EMPTY}
-    : FOR    ${item_material}    ${item_quantity}    IN ZIP    ${list_material}    ${list_quanlity_material}
-    \    ${get_onhand_af_ex}    ${get_baseprice_bf_purchase}    Get Onhand and Baseprice frm API    ${item_material}
-    \    ${actual_num}    Multiplication for onhand    ${item_quantity}    ${input_soluong}
-    \    ${result_onhand_af_ex}    Minus    ${get_onhand_af_ex}    ${actual_num}
-    \    Append To List    ${list_result_onhand_material_af_ex}    ${result_onhand_af_ex}
-    \    Append To List    ${list_actual_num_material_af_ex}    ${actual_num}
+    FOR    ${item_material}    ${item_quantity}    IN ZIP    ${list_material}    ${list_quanlity_material}
+        ${get_onhand_af_ex}    ${get_baseprice_bf_purchase}    Get Onhand and Baseprice frm API    ${item_material}
+        ${actual_num}    Multiplication for onhand    ${item_quantity}    ${input_soluong}
+        ${result_onhand_af_ex}    Minus    ${get_onhand_af_ex}    ${actual_num}
+        Append To List    ${list_result_onhand_material_af_ex}    ${result_onhand_af_ex}
+        Append To List    ${list_actual_num_material_af_ex}    ${actual_num}
+    END
     Remove From List    ${list_result_onhand_material_af_ex}    0
     Remove From List    ${list_actual_num_material_af_ex}    0
     Append To List    ${list_result_onhand_af_ex}    ${list_result_onhand_material_af_ex}
@@ -425,12 +432,13 @@ Input Combo- nums- newprice and get total sale list in BH form
     [Timeout]    5 minutes
     ${list_result_onhand_material_af_ex}    Create List    ${EMPTY}
     ${list_actual_num_material_af_ex}    Create List    ${EMPTY}
-    : FOR    ${item_material}    ${item_quantity}    IN ZIP    ${list_material}    ${list_quanlity_material}
-    \    ${get_onhand_af_ex}    ${get_baseprice_bf_purchase}    Get Onhand and Baseprice frm API    ${item_material}
-    \    ${actual_num}    Multiplication for onhand    ${item_quantity}    ${input_soluong}
-    \    ${result_onhand_af_ex}    Minus    ${get_onhand_af_ex}    ${actual_num}
-    \    Append To List    ${list_result_onhand_material_af_ex}    ${result_onhand_af_ex}
-    \    Append To List    ${list_actual_num_material_af_ex}    ${actual_num}
+    FOR    ${item_material}    ${item_quantity}    IN ZIP    ${list_material}    ${list_quanlity_material}
+        ${get_onhand_af_ex}    ${get_baseprice_bf_purchase}    Get Onhand and Baseprice frm API    ${item_material}
+        ${actual_num}    Multiplication for onhand    ${item_quantity}    ${input_soluong}
+        ${result_onhand_af_ex}    Minus    ${get_onhand_af_ex}    ${actual_num}
+        Append To List    ${list_result_onhand_material_af_ex}    ${result_onhand_af_ex}
+        Append To List    ${list_actual_num_material_af_ex}    ${actual_num}
+    END
     Remove From List    ${list_result_onhand_material_af_ex}    0
     Remove From List    ${list_actual_num_material_af_ex}    0
     Append To List    ${list_result_onhand_af_ex}    ${list_result_onhand_material_af_ex}
@@ -452,12 +460,13 @@ Input Combo-nums-vnd discount product and get total sale in BH form
     ${get_ton_bf_purchase}    ${get_giaban_bf_purchase}    Get Onhand and Baseprice frm API    ${input_ma_sp}
     ${list_result_onhand_material_af_ex}    Create List    ${EMPTY}
     ${list_actual_num_material_af_ex}    Create List    ${EMPTY}
-    : FOR    ${item_material}    ${item_quantity}    IN ZIP    ${list_material}    ${list_quanlity_material}
-    \    ${get_onhand_af_ex}    ${get_baseprice_bf_purchase}    Get Onhand and Baseprice frm API    ${item_material}
-    \    ${actual_num}    Multiplication for onhand    ${item_quantity}    ${input_soluong}
-    \    ${result_onhand_af_ex}    Minus    ${get_onhand_af_ex}    ${actual_num}
-    \    Append To List    ${list_result_onhand_material_af_ex}    ${result_onhand_af_ex}
-    \    Append To List    ${list_actual_num_material_af_ex}    ${actual_num}
+    FOR    ${item_material}    ${item_quantity}    IN ZIP    ${list_material}    ${list_quanlity_material}
+        ${get_onhand_af_ex}    ${get_baseprice_bf_purchase}    Get Onhand and Baseprice frm API    ${item_material}
+        ${actual_num}    Multiplication for onhand    ${item_quantity}    ${input_soluong}
+        ${result_onhand_af_ex}    Minus    ${get_onhand_af_ex}    ${actual_num}
+        Append To List    ${list_result_onhand_material_af_ex}    ${result_onhand_af_ex}
+        Append To List    ${list_actual_num_material_af_ex}    ${actual_num}
+    END
     Remove From List    ${list_result_onhand_material_af_ex}    0
     Remove From List    ${list_actual_num_material_af_ex}    0
     Append To List    ${list_result_onhand_af_ex}    ${list_result_onhand_material_af_ex}
@@ -480,12 +489,13 @@ Input Combo-nums-% discount product and get total sale list in BH form
     ${get_ton_bf_purchase}    ${get_giaban_bf_purchase}    Get Onhand and Baseprice frm API    ${input_ma_sp}
     ${list_result_onhand_material_af_ex}    Create List    ${EMPTY}
     ${list_actual_num_material_af_ex}    Create List    ${EMPTY}
-    : FOR    ${item_material}    ${item_quantity}    IN ZIP    ${list_material}    ${list_quanlity_material}
-    \    ${get_onhand_af_ex}    ${get_baseprice_bf_purchase}    Get Onhand and Baseprice frm API    ${item_material}
-    \    ${actual_num}    Multiplication for onhand    ${item_quantity}    ${input_soluong}
-    \    ${result_onhand_af_ex}    Minus    ${get_onhand_af_ex}    ${actual_num}
-    \    Append To List    ${list_result_onhand_material_af_ex}    ${result_onhand_af_ex}
-    \    Append To List    ${list_actual_num_material_af_ex}    ${actual_num}
+    FOR    ${item_material}    ${item_quantity}    IN ZIP    ${list_material}    ${list_quanlity_material}
+        ${get_onhand_af_ex}    ${get_baseprice_bf_purchase}    Get Onhand and Baseprice frm API    ${item_material}
+        ${actual_num}    Multiplication for onhand    ${item_quantity}    ${input_soluong}
+        ${result_onhand_af_ex}    Minus    ${get_onhand_af_ex}    ${actual_num}
+        Append To List    ${list_result_onhand_material_af_ex}    ${result_onhand_af_ex}
+        Append To List    ${list_actual_num_material_af_ex}    ${actual_num}
+    END
     Remove From List    ${list_result_onhand_material_af_ex}    0
     Remove From List    ${list_actual_num_material_af_ex}    0
     Append To List    ${list_result_onhand_af_ex}    ${list_result_onhand_material_af_ex}
@@ -560,15 +570,17 @@ Select promotion and giveaway product
     ${textbox_timhangtang_by_promoname}    Format String    ${textbox_timhangtang}    ${promo_name}
     Click Element JS    ${textbox_timhangtang_by_promoname}
     Wait Until Element Is Visible    ${button_apply_in_select_giveaway_list}
-    : FOR    ${item_product_giveaway}    IN ZIP    ${list_product_giveaway}
-    \    ${xpath_item_product}    Format String    ${item_giveaway_product_inlist}    ${item_product_giveaway}
-    \    Wait Until Element Is Visible    ${xpath_item_product}
-    \    Click Element JS    ${xpath_item_product}
+    FOR    ${item_product_giveaway}    IN ZIP    ${list_product_giveaway}
+        ${xpath_item_product}    Format String    ${item_giveaway_product_inlist}    ${item_product_giveaway}
+        Wait Until Element Is Visible    ${xpath_item_product}
+        Click Element JS    ${xpath_item_product}
+    END
     Click Element JS    ${button_apply_in_select_giveaway_list}
     #input Number
-    : FOR    ${item_product_giveaway}    ${item_num_giveaway}    IN ZIP    ${list_product_giveaway}    ${list_num_giveaway}
-    \    ${xpath_textbox_number_giveaway}    Format String    ${cell_num_in_promo_screen}    ${item_product_giveaway}
-    \    Input Text    ${xpath_textbox_number_giveaway}    ${item_num_giveaway}
+    FOR    ${item_product_giveaway}    ${item_num_giveaway}    IN ZIP    ${list_product_giveaway}    ${list_num_giveaway}
+        ${xpath_textbox_number_giveaway}    Format String    ${cell_num_in_promo_screen}    ${item_product_giveaway}
+        Input Text    ${xpath_textbox_number_giveaway}    ${item_num_giveaway}
+    END
     #
     Click Element JS    ${button_apply_promo}
     Wait Until Element Is Visible    ${icon_promo_sale_in_pro_compo}
@@ -584,14 +596,16 @@ Select promotion and giveaway product by search product
     ${textbox_timhangtang_by_promoname}    Format String    ${textbox_timhangtang}    ${promo_name}
     Click Element JS    ${textbox_timhangtang_by_promoname}
     Wait Until Element Is Visible    ${button_apply_in_select_giveaway_list}
-    : FOR    ${item_product_giveaway}    IN ZIP    ${list_product_giveaway}
-    \    Wait Until Keyword Succeeds    3 times    8 s    Input data in textbox and click    ${textbox_timhangkhuyenmai}    ${item_product_giveaway}
-    \    ...    ${item_giveaway_product_inlist}    ${cell_result_timhangkhuyenmai}
+    FOR    ${item_product_giveaway}    IN ZIP    ${list_product_giveaway}
+        Wait Until Keyword Succeeds    3 times    8 s    Input data in textbox and click    ${textbox_timhangkhuyenmai}    ${item_product_giveaway}
+        ...    ${item_giveaway_product_inlist}    ${cell_result_timhangkhuyenmai}
+    END
     Click Element JS    ${button_apply_in_select_giveaway_list}
     #input Number
-    : FOR    ${item_product_giveaway}    ${item_num_giveaway}    IN ZIP    ${list_product_giveaway}    ${list_num_giveaway}
-    \    ${xpath_textbox_number_giveaway}    Format String    ${cell_num_in_promo_screen}    ${item_product_giveaway}
-    \    Input Text    ${xpath_textbox_number_giveaway}    ${item_num_giveaway}
+    FOR    ${item_product_giveaway}    ${item_num_giveaway}    IN ZIP    ${list_product_giveaway}    ${list_num_giveaway}
+        ${xpath_textbox_number_giveaway}    Format String    ${cell_num_in_promo_screen}    ${item_product_giveaway}
+        Input Text    ${xpath_textbox_number_giveaway}    ${item_num_giveaway}
+    END
     #
     Click Element JS    ${button_apply_promo}
     Wait Until Element Is Visible    ${icon_promo_sale_in_pro_compo}
@@ -607,16 +621,18 @@ Select promotion and giveaway product on the first row product
     ${textbox_timhangtang_by_promoname}    Format String    ${textbox_timhangtang}    ${promo_name}
     Click Element JS    ${textbox_timhangtang_by_promoname}
     Wait Until Element Is Visible    ${button_apply_in_select_giveaway_list}
-    : FOR    ${item_product_giveaway}    IN ZIP    ${list_product_giveaway}
-    \    Input Text    ${textbox_search_product_select_promoproduct}    ${item_product_giveaway}
-    \    ${xpath_item_product}    Format String    ${item_giveaway_product_inlist}    ${item_product_giveaway}
-    \    Wait Until Element Is Visible    ${xpath_item_product}
-    \    Click Element JS    ${xpath_item_product}
+    FOR    ${item_product_giveaway}    IN ZIP    ${list_product_giveaway}
+        Input Text    ${textbox_search_product_select_promoproduct}    ${item_product_giveaway}
+        ${xpath_item_product}    Format String    ${item_giveaway_product_inlist}    ${item_product_giveaway}
+        Wait Until Element Is Visible    ${xpath_item_product}
+        Click Element JS    ${xpath_item_product}
+    END
     Click Element JS    ${button_apply_in_select_giveaway_list}
     #input Number
-    : FOR    ${item_product_giveaway}    ${item_num_giveaway}    IN ZIP    ${list_product_giveaway}    ${list_num_giveaway}
-    \    ${xpath_textbox_number_giveaway}    Format String    ${cell_num_in_promo_screen}    ${item_product_giveaway}
-    \    Input Text    ${xpath_textbox_number_giveaway}    ${item_num_giveaway}
+    FOR    ${item_product_giveaway}    ${item_num_giveaway}    IN ZIP    ${list_product_giveaway}    ${list_num_giveaway}
+        ${xpath_textbox_number_giveaway}    Format String    ${cell_num_in_promo_screen}    ${item_product_giveaway}
+        Input Text    ${xpath_textbox_number_giveaway}    ${item_num_giveaway}
+    END
     #
     Click Element JS    ${button_apply_promo}
     Wait Until Element Is Visible    ${icon_activated_promo_on_row_product}
@@ -648,10 +664,11 @@ Input product and nums into Doi tra hang form
 
 Delete list product into BH form
     [Arguments]    ${list_product}
-    : FOR    ${input_ma_hh}    IN    @{list_product}
-    \    ${button_xoa_hh}    Format String    ${button_xoa_multi_hh}    ${input_ma_hh}
-    \    Wait Until Page Contains Element    ${button_xoa_hh}    2 mins
-    \    Click Element JS    ${button_xoa_hh}
+    FOR    ${input_ma_hh}    IN    @{list_product}
+        ${button_xoa_hh}    Format String    ${button_xoa_multi_hh}    ${input_ma_hh}
+        Wait Until Page Contains Element    ${button_xoa_hh}    2 mins
+        Click Element JS    ${button_xoa_hh}
+    END
 
 input products and lot name to BH form
     [Arguments]    ${input_product}    ${input_listlo}
@@ -669,11 +686,12 @@ Assert price in price book vs price in MHBH
     [Arguments]    ${ten_bang_gai}    ${list_ma_sp}    ${list_gia}
     Select Bang gia    ${ten_bang_gai}
     Sleep    3s
-    : FOR    ${item_hh}    ${item_price}    IN ZIP    ${list_ma_sp}    ${list_gia}
-    \    Wait Until Keyword Succeeds    3 times    10 s    Input data in textbox and wait until it is visible    ${textbox_bh_search_ma_sp}    ${item_hh}
-    \    ...    ${cell_sanpham}    ${cell_bh_ma_sp}
-    \    ${price}    Get New price from UI    ${button_giamoi}
-    \    Should Be Equal As Numbers    ${price}    ${item_price}
+    FOR    ${item_hh}    ${item_price}    IN ZIP    ${list_ma_sp}    ${list_gia}
+        Wait Until Keyword Succeeds    3 times    10 s    Input data in textbox and wait until it is visible    ${textbox_bh_search_ma_sp}    ${item_hh}
+        ...    ${cell_sanpham}    ${cell_bh_ma_sp}
+        ${price}    Get New price from UI    ${button_giamoi}
+        Should Be Equal As Numbers    ${price}    ${item_price}
+    END
 
 Validate UI Total Invoice value
     [Arguments]    ${result_tongtienhang}
@@ -735,90 +753,95 @@ Get value in icon warning
 Add row product incase multi product in MHBH
   [Arguments]    ${input_ma_hh}   ${list_nums_addrow}    ${list_discount_addrow}   ${list_newprice_addrow}   ${list_type_discount_addrow}
   ...   ${product_id}   ${lastest_num}    ${cell_tongsoluong_mhbh}
-  : FOR    ${nums_addrow}    ${input_ggsp}    ${result_giamoi_addrow}   ${discount_type_addrow}    IN ZIP   ${list_nums_addrow}
+  FOR    ${nums_addrow}    ${input_ggsp}    ${result_giamoi_addrow}   ${discount_type_addrow}    IN ZIP   ${list_nums_addrow}
   ...    ${list_discount_addrow}   ${list_newprice_addrow}   ${list_type_discount_addrow}
-  \     ${button_add_row_infirstline}    Format String     ${button_add_row_infirstline}   ${input_ma_hh}
-  \     Wait Until Element Is Visible    ${button_add_row_infirstline}
-  \     Click Element JS    ${button_add_row_infirstline}
-  \     ${textbox_soluong_multirow}   Format String    ${textbox_soluong_multirow}    ${product_id}
-  \     ${lastest_num}    Wait Until Keyword Succeeds    3 times    10 s    Input number and validate data    ${textbox_soluong_multirow}    ${nums_addrow}
-  \     ...   ${lastest_num}    ${cell_tongsoluong_mhbh}
-  \     ${button_giaban_multirow}   Format String    ${button_giaban_multi_productrow}    ${product_id}
-  \     Run Keyword If    '${discount_type_addrow}' == 'dis'   Wait Until Keyword Succeeds    3 times    5 s  Input % discount for anyform    ${button_giaban_multirow}    ${button_giamgia_hd_%}   ${input_ggsp}    ${result_giamoi_addrow}
-  \     ...    ELSE IF    '${discount_type_addrow}' == 'disvnd'  Wait Until Keyword Succeeds    3 times    5 s    Input VND discount for anyform    ${button_giaban_multirow}    ${textbox_giamgia_multirow}   ${input_ggsp}    ${result_giamoi_addrow}
-  \     ...    ELSE IF    '${discount_type_addrow}' == 'changeup' or '${discount_type_addrow}' == 'changedown'  Wait Until Keyword Succeeds    3 times    5 s    Input newprice for anyform    ${button_giaban_multirow}    ${textbox_giamoi_multirow}    0    ${input_ggsp}
-  \    ...    ELSE    Log    Ignore input
+       ${button_add_row_infirstline}    Format String     ${button_add_row_infirstline}   ${input_ma_hh}
+       Wait Until Element Is Visible    ${button_add_row_infirstline}
+       Click Element JS    ${button_add_row_infirstline}
+       ${textbox_soluong_multirow}   Format String    ${textbox_soluong_multirow}    ${product_id}
+       ${lastest_num}    Wait Until Keyword Succeeds    3 times    10 s    Input number and validate data    ${textbox_soluong_multirow}    ${nums_addrow}
+       ...   ${lastest_num}    ${cell_tongsoluong_mhbh}
+       ${button_giaban_multirow}   Format String    ${button_giaban_multi_productrow}    ${product_id}
+       Run Keyword If    '${discount_type_addrow}' == 'dis'   Wait Until Keyword Succeeds    3 times    5 s  Input % discount for anyform    ${button_giaban_multirow}    ${button_giamgia_hd_%}   ${input_ggsp}    ${result_giamoi_addrow}
+       ...    ELSE IF    '${discount_type_addrow}' == 'disvnd'  Wait Until Keyword Succeeds    3 times    5 s    Input VND discount for anyform    ${button_giaban_multirow}    ${textbox_giamgia_multirow}   ${input_ggsp}    ${result_giamoi_addrow}
+       ...    ELSE IF    '${discount_type_addrow}' == 'changeup' or '${discount_type_addrow}' == 'changedown'  Wait Until Keyword Succeeds    3 times    5 s    Input newprice for anyform    ${button_giaban_multirow}    ${textbox_giamoi_multirow}    0    ${input_ggsp}
+      ...    ELSE    Log    Ignore input
+  END
   Return From Keyword    ${lastest_num}
 
 Add row product incase imei in MHBH
     [Arguments]   ${input_ma_hh}  ${input_nums}    ${list_discount_type}   ${list_ggsp}   ${list_result_newprice}    ${product_id}    ${lastest_num}    ${xpath_tongsoluong}     ${imei_by_product}
     ${button_add_row_infirstline}    Format String     ${button_add_row_infirstline}   ${input_ma_hh}
     ${textbox_search_imei_multirow}    Format String     ${textbox_search_imei_multirow}   1
-    :FOR    ${imei}   ${input_ggsp}   ${discount_type}    ${result_newprice}   IN ZIP       ${imei_by_product}   ${list_ggsp}    ${list_discount_type}   ${list_result_newprice}
-    \     Wait Until Element Is Visible    ${button_add_row_infirstline}
-    \     Click Element JS    ${button_add_row_infirstline}
-    \     Wait Until Keyword Succeeds    3 times    10 s    Input imei incase multi product to any form    ${input_ma_hh}    ${textbox_search_imei_multirow}    ${item_serial_in_dropdown}    ${cell_item_imei_multirow}    @{imei}
-    \     ${button_giaban_multirow}   Format String    ${button_giaban_multi_productrow}    ${product_id}
-    \     Run Keyword If    '${discount_type}' == 'dis'   Wait Until Keyword Succeeds    3 times    5 s  Input % discount for anyform    ${button_giaban_multirow}    ${button_giamgia_hd_%}   ${input_ggsp}    ${result_newprice}
-    \     ...    ELSE IF    '${discount_type}' == 'disvnd'  Wait Until Keyword Succeeds    3 times    5 s    Input VND discount for anyform    ${button_giaban_multirow}    ${textbox_giamgia_multirow}   ${input_ggsp}    ${result_newprice}
-    \     ...    ELSE IF    '${discount_type}' == 'changeup' or '${discount_type}' == 'changedown'  Wait Until Keyword Succeeds    3 times    5 s    Input newprice for anyform    ${button_giaban_multirow}    ${textbox_giamoi_multirow}    0    ${input_ggsp}
-    \    ...    ELSE    Log    Ignore input
+    FOR    ${imei}   ${input_ggsp}   ${discount_type}    ${result_newprice}   IN ZIP       ${imei_by_product}   ${list_ggsp}    ${list_discount_type}   ${list_result_newprice}
+         Wait Until Element Is Visible    ${button_add_row_infirstline}
+         Click Element JS    ${button_add_row_infirstline}
+         Wait Until Keyword Succeeds    3 times    10 s    Input imei incase multi product to any form    ${input_ma_hh}    ${textbox_search_imei_multirow}    ${item_serial_in_dropdown}    ${cell_item_imei_multirow}    @{imei}
+         ${button_giaban_multirow}   Format String    ${button_giaban_multi_productrow}    ${product_id}
+         Run Keyword If    '${discount_type}' == 'dis'   Wait Until Keyword Succeeds    3 times    5 s  Input % discount for anyform    ${button_giaban_multirow}    ${button_giamgia_hd_%}   ${input_ggsp}    ${result_newprice}
+         ...    ELSE IF    '${discount_type}' == 'disvnd'  Wait Until Keyword Succeeds    3 times    5 s    Input VND discount for anyform    ${button_giaban_multirow}    ${textbox_giamgia_multirow}   ${input_ggsp}    ${result_newprice}
+         ...    ELSE IF    '${discount_type}' == 'changeup' or '${discount_type}' == 'changedown'  Wait Until Keyword Succeeds    3 times    5 s    Input newprice for anyform    ${button_giaban_multirow}    ${textbox_giamoi_multirow}    0    ${input_ggsp}
+        ...    ELSE    Log    Ignore input
+    END
     ${lastest_num}    Get Text    ${xpath_tongsoluong}
     Return From Keyword    ${lastest_num}
 
 Add row and input data in Doi tra hang form
     [Arguments]    ${ma_sp}   ${input_pr_id}    ${list_num}    ${lastest_num}    ${base_price}    ${list_change}    ${list_change_type}
     ${button_add_row_infirstline}    Format String    ${button_add_row_infirstline}    ${ma_sp}
-    : FOR    ${item_num}    ${item_change}    ${item_change_type}    IN ZIP    ${list_num}    ${list_change}
+    FOR    ${item_num}    ${item_change}    ${item_change_type}    IN ZIP    ${list_num}    ${list_change}
     ...    ${list_change_type}
-    \    Click Element JS    ${button_add_row_infirstline}
-    \    ${xp_num}    Format String    ${textbox_quantity_by_line}    ${input_pr_id}    0
-    \    ${lastest_num}    Input number and validate data    ${xp_num}    ${item_num}    ${lastest_num}    ${cell_tongsoluong_hangdoi}
-    \    ${newprice}    Run Keyword If    0<${item_change}<100 and '${item_change_type}'=='dis'    Price after % discount product    ${base_price}    ${item_change}
-    \    ...    ELSE IF    ${item_change}>100 and '${item_change_type}'=='dis'    Minus    ${base_price}    ${item_change}
-    \    ...    ELSE IF    '${item_change_type}'=='change'    Set Variable    ${item_change}
-    \    ...    ELSE    Set Variable    ${base_price}
-    \    Wait Until Keyword Succeeds    3 times    5s    Run Keyword If    0<${item_change}<100 and '${item_change_type}'=='dis'    Input % discount for multi row product
-    \    ...    ${input_pr_id}    ${item_change}    ${newprice}
-    \    ...    ELSE IF    ${item_change}>100 and '${item_change_type}'=='dis'    Input VND discount for multi row product    ${input_pr_id}    ${item_change}
-    \    ...    ${newprice}
-    \    ...    ELSE IF    '${item_change_type}'=='change'    Input newprice for multi row product    ${input_pr_id}    ${item_change}
-    \    ...    ELSE    Log    ingore input change
+        Click Element JS    ${button_add_row_infirstline}
+        ${xp_num}    Format String    ${textbox_quantity_by_line}    ${input_pr_id}    0
+        ${lastest_num}    Input number and validate data    ${xp_num}    ${item_num}    ${lastest_num}    ${cell_tongsoluong_hangdoi}
+        ${newprice}    Run Keyword If    0<${item_change}<100 and '${item_change_type}'=='dis'    Price after % discount product    ${base_price}    ${item_change}
+        ...    ELSE IF    ${item_change}>100 and '${item_change_type}'=='dis'    Minus    ${base_price}    ${item_change}
+        ...    ELSE IF    '${item_change_type}'=='change'    Set Variable    ${item_change}
+        ...    ELSE    Set Variable    ${base_price}
+        Wait Until Keyword Succeeds    3 times    5s    Run Keyword If    0<${item_change}<100 and '${item_change_type}'=='dis'    Input % discount for multi row product
+        ...    ${input_pr_id}    ${item_change}    ${newprice}
+        ...    ELSE IF    ${item_change}>100 and '${item_change_type}'=='dis'    Input VND discount for multi row product    ${input_pr_id}    ${item_change}
+        ...    ${newprice}
+        ...    ELSE IF    '${item_change_type}'=='change'    Input newprice for multi row product    ${input_pr_id}    ${item_change}
+        ...    ELSE    Log    ingore input change
+    END
     Return From Keyword    ${lastest_num}
 
 Add row and input data in additional invoice form
   [Arguments]    ${input_ma_hh}   ${list_nums_addrow}    ${list_discount_addrow}   ${list_newprice_addrow}   ${list_type_discount_addrow}
   ...   ${product_id}   ${lastest_num}    ${cell_tongsoluong_mhbh}
-  : FOR    ${nums_addrow}    ${input_ggsp}    ${result_giamoi_addrow}   ${discount_type_addrow}    IN ZIP   ${list_nums_addrow}
+  FOR    ${nums_addrow}    ${input_ggsp}    ${result_giamoi_addrow}   ${discount_type_addrow}    IN ZIP   ${list_nums_addrow}
   ...    ${list_discount_addrow}   ${list_newprice_addrow}   ${list_type_discount_addrow}
-  \     ${button_add_row_infirstline}    Format String     ${button_add_row_infirstline}   ${input_ma_hh}
-  \     Wait Until Element Is Visible    ${button_add_row_infirstline}
-  \     Click Element JS    ${button_add_row_infirstline}
-  \     ${textbox_soluong_multirow}   Format String    ${textbox_soluong_multirow}    ${product_id}
-  \     ${lastest_num}    Wait Until Keyword Succeeds    3 times    10 s    Input number and validate data    ${textbox_soluong_multirow}    ${nums_addrow}
-  \     ...   ${lastest_num}    ${cell_tongsoluong_mhbh}
-  \     ${button_giaban_multirow}   Format String    ${button_giaban_multi_productrow}    ${product_id}
-  \     Run Keyword If    '${discount_type_addrow}' == 'dis'   Wait Until Keyword Succeeds    3 times    5 s  Input % discount for anyform    ${button_giaban_multirow}    ${button_giamgia_hd_%}   ${input_ggsp}    ${result_giamoi_addrow}
-  \     ...    ELSE IF    '${discount_type_addrow}' == 'disvnd'  Wait Until Keyword Succeeds    3 times    5 s    Input VND discount for anyform    ${button_giaban_multirow}    ${textbox_giamgia_sp}   ${input_ggsp}    ${result_giamoi_addrow}
-  \     ...    ELSE IF    '${discount_type_addrow}' == 'changeup' or '${discount_type_addrow}' == 'changedown'  Wait Until Keyword Succeeds    3 times    5 s    Input newprice for anyform    ${button_giaban_multirow}    ${textbox_giaban}    0    ${input_ggsp}
-  \    ...    ELSE    Log    Ignore input
+       ${button_add_row_infirstline}    Format String     ${button_add_row_infirstline}   ${input_ma_hh}
+       Wait Until Element Is Visible    ${button_add_row_infirstline}
+       Click Element JS    ${button_add_row_infirstline}
+       ${textbox_soluong_multirow}   Format String    ${textbox_soluong_multirow}    ${product_id}
+       ${lastest_num}    Wait Until Keyword Succeeds    3 times    10 s    Input number and validate data    ${textbox_soluong_multirow}    ${nums_addrow}
+       ...   ${lastest_num}    ${cell_tongsoluong_mhbh}
+       ${button_giaban_multirow}   Format String    ${button_giaban_multi_productrow}    ${product_id}
+       Run Keyword If    '${discount_type_addrow}' == 'dis'   Wait Until Keyword Succeeds    3 times    5 s  Input % discount for anyform    ${button_giaban_multirow}    ${button_giamgia_hd_%}   ${input_ggsp}    ${result_giamoi_addrow}
+       ...    ELSE IF    '${discount_type_addrow}' == 'disvnd'  Wait Until Keyword Succeeds    3 times    5 s    Input VND discount for anyform    ${button_giaban_multirow}    ${textbox_giamgia_sp}   ${input_ggsp}    ${result_giamoi_addrow}
+       ...    ELSE IF    '${discount_type_addrow}' == 'changeup' or '${discount_type_addrow}' == 'changedown'  Wait Until Keyword Succeeds    3 times    5 s    Input newprice for anyform    ${button_giaban_multirow}    ${textbox_giaban}    0    ${input_ggsp}
+      ...    ELSE    Log    Ignore input
+  END
   Return From Keyword    ${lastest_num}
 
 Add row product incase imei in additional invoice form
     [Arguments]   ${input_ma_hh}  ${list_nums_addrow}    ${list_type_discount_addrow}   ${list_discount_addrow}   ${list_newprice_addrow}    ${product_id}    ${lastest_num}    ${xpath_tongsoluong}     ${imei_by_product}
     ${button_add_row_infirstline}    Format String     ${button_add_row_infirstline}   ${input_ma_hh}
     ${textbox_search_imei_multirow}    Format String     ${textbox_search_imei_multirow}   1
-    :FOR    ${nums_addrow}    ${input_ggsp}    ${result_giamoi_addrow}   ${discount_type_addrow}    ${imei}    IN ZIP   ${list_nums_addrow}
+    FOR    ${nums_addrow}    ${input_ggsp}    ${result_giamoi_addrow}   ${discount_type_addrow}    ${imei}    IN ZIP   ${list_nums_addrow}
     ...    ${list_discount_addrow}   ${list_newprice_addrow}   ${list_type_discount_addrow}   ${imei_by_product}
-    \     Wait Until Element Is Visible    ${button_add_row_infirstline}
-    \     Click Element JS    ${button_add_row_infirstline}
-    \     Wait Until Keyword Succeeds    3 times    10 s    Input imei incase multi product to any form    ${input_ma_hh}    ${textbox_search_imei_multirow}
-    \     ...    ${item_serial_in_dropdown}    ${cell_item_imei_multirow}    @{imei}
-    \     ${button_giaban_multirow}   Format String    ${button_giaban_multi_productrow}    ${product_id}
-    \     Run Keyword If    '${discount_type_addrow}' == 'dis'   Wait Until Keyword Succeeds    3 times    5 s  Input % discount for anyform    ${button_giaban_multirow}    ${button_giamgia_hd_%}   ${input_ggsp}    ${result_giamoi_addrow}
-    \     ...    ELSE IF    '${discount_type_addrow}' == 'disvnd'  Wait Until Keyword Succeeds    3 times    5 s    Input VND discount for anyform    ${button_giaban_multirow}    ${textbox_giamgia_sp}   ${input_ggsp}    ${result_giamoi_addrow}
-    \     ...    ELSE IF    '${discount_type_addrow}' == 'changeup' or '${discount_type_addrow}' == 'changedown'  Wait Until Keyword Succeeds    3 times    5 s    Input newprice for anyform    ${button_giaban_multirow}    ${textbox_giaban}    0    ${input_ggsp}
-    \    ...    ELSE    Log    Ignore input
+         Wait Until Element Is Visible    ${button_add_row_infirstline}
+         Click Element JS    ${button_add_row_infirstline}
+         Wait Until Keyword Succeeds    3 times    10 s    Input imei incase multi product to any form    ${input_ma_hh}    ${textbox_search_imei_multirow}
+         ...    ${item_serial_in_dropdown}    ${cell_item_imei_multirow}    @{imei}
+         ${button_giaban_multirow}   Format String    ${button_giaban_multi_productrow}    ${product_id}
+         Run Keyword If    '${discount_type_addrow}' == 'dis'   Wait Until Keyword Succeeds    3 times    5 s  Input % discount for anyform    ${button_giaban_multirow}    ${button_giamgia_hd_%}   ${input_ggsp}    ${result_giamoi_addrow}
+         ...    ELSE IF    '${discount_type_addrow}' == 'disvnd'  Wait Until Keyword Succeeds    3 times    5 s    Input VND discount for anyform    ${button_giaban_multirow}    ${textbox_giamgia_sp}   ${input_ggsp}    ${result_giamoi_addrow}
+         ...    ELSE IF    '${discount_type_addrow}' == 'changeup' or '${discount_type_addrow}' == 'changedown'  Wait Until Keyword Succeeds    3 times    5 s    Input newprice for anyform    ${button_giaban_multirow}    ${textbox_giaban}    0    ${input_ggsp}
+        ...    ELSE    Log    Ignore input
+    END
     ${lastest_num}    Get Text    ${xpath_tongsoluong}
     Return From Keyword    ${lastest_num}
 
@@ -826,19 +849,20 @@ Add row and input imei in Doi tra hang form
     [Arguments]    ${ma_sp}   ${input_pr_id}    ${list_imei}    ${base_price}    ${list_change}    ${list_change_type}
     ${button_add_row_infirstline}    Format String    ${button_add_row_infirstline}    ${ma_sp}
     ${xp_nhap_imei}    Format String    ${textbox_row_nhap_imei}    ${input_pr_id}
-    : FOR    ${item_change}    ${item_change_type}    ${item_imei}    IN ZIP    ${list_change}    ${list_change_type}    ${list_imei}
-    \    Click Element JS    ${button_add_row_infirstline}
-    \    Wait Until Keyword Succeeds    3 times    8 s    Input imei incase multi row to any form    ${input_pr_id}    ${textbox_row_nhap_imei}
-    \    ...    ${item_dth_imei_in_dropdown}    ${cell_imei_multirow}    ${item_imei}
-    \    ${newprice_imei}    Run Keyword If    '${item_change_type}'=='dis'    Computation price incase discount by product code    ${ma_sp}    ${item_change}
-    \    ...    ELSE IF    '${item_change_type}'=='chagne'    Set Variable    ${item_change}
-    \    ...    ELSE    Set Variable    ${base_price}
-    \    Wait Until Keyword Succeeds    3 times    5s    Run Keyword If    0<${item_change}<100 and '${item_change_type}'=='dis'    Input % discount for multi row product
-    \    ...    ${input_pr_id}    ${item_change}    ${newprice_imei}
-    \    ...    ELSE IF    ${item_change}>100 and '${item_change_type}'=='dis'    Input VND discount for multi row product    ${input_pr_id}    ${item_change}
-    \    ...    ${newprice_imei}
-    \    ...    ELSE IF    '${item_change_type}'=='change'    Input newprice for multi row product    ${input_pr_id}    ${item_change}
-    \    ...    ELSE    Log    ingnore input data
+    FOR    ${item_change}    ${item_change_type}    ${item_imei}    IN ZIP    ${list_change}    ${list_change_type}    ${list_imei}
+        Click Element JS    ${button_add_row_infirstline}
+        Wait Until Keyword Succeeds    3 times    8 s    Input imei incase multi row to any form    ${input_pr_id}    ${textbox_row_nhap_imei}
+        ...    ${item_dth_imei_in_dropdown}    ${cell_imei_multirow}    ${item_imei}
+        ${newprice_imei}    Run Keyword If    '${item_change_type}'=='dis'    Computation price incase discount by product code    ${ma_sp}    ${item_change}
+        ...    ELSE IF    '${item_change_type}'=='chagne'    Set Variable    ${item_change}
+        ...    ELSE    Set Variable    ${base_price}
+        Wait Until Keyword Succeeds    3 times    5s    Run Keyword If    0<${item_change}<100 and '${item_change_type}'=='dis'    Input % discount for multi row product
+        ...    ${input_pr_id}    ${item_change}    ${newprice_imei}
+        ...    ELSE IF    ${item_change}>100 and '${item_change_type}'=='dis'    Input VND discount for multi row product    ${input_pr_id}    ${item_change}
+        ...    ${newprice_imei}
+        ...    ELSE IF    '${item_change_type}'=='change'    Input newprice for multi row product    ${input_pr_id}    ${item_change}
+        ...    ELSE    Log    ingnore input data
+    END
 
 Input product and validate price in suggestion bar MHBH
     [Arguments]    ${input_ma_sp}    ${input_price}

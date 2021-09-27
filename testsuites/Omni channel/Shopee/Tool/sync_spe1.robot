@@ -1,6 +1,6 @@
 *** Settings ***
 Suite Setup       Init Test Environment    ${env}    ${remote}    ${account}    ${headless_browser}
-Library           SeleniumLibrary
+Library           Selenium2Library
 Resource         ../../../../core/Thiet_lap/thiet_lap_nav.robot
 Resource         ../../../../core/Thiet_lap/thiet_lap_cuahang_list_action.robot
 Resource         ../../../../core/API/api_thietlap.robot
@@ -57,7 +57,7 @@ sync_shopee1
     Log    tạo đơn đặt hàng shopee
     ${get_ma_dh_shopee}    Create order Shopee thr API      ${input_shop_shopee}  ${list_product_num}    ${input_price}     ${giam_gia_dh}    ${ten_kh}     ${dia_chi}   ${phuong_xa}   ${dien_thoai}
     ${ma_dh_kv}   Set Variable    DHSPE_${get_ma_dh_shopee}
-    Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}
+    Wait Until Keyword Succeeds    5x    30s    Assert order exist succeed    ${ma_dh_kv}
     #${ma_kh}      Set Variable    Khách lẻ
     ${ma_kh}   Get customer code by ma dh frm API    ${ma_dh_kv}
     #${result_ma_kh}   Set Variable If    '${gen_kh}'!='True' and ${get_id_kh}!=0   ${get_ma_kh}    ${ma_kh}
@@ -104,10 +104,11 @@ sync_shopee3
     Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}
     ${ma_kh}   Get customer code by ma dh frm API    ${ma_dh_kv}
     Wait Until Keyword Succeeds    10x    30s    Assert invoice exist succeed    ${ma_hd_kv}
-    :FOR      ${item_trangthai_shopee}   IN ZIP     ${list_trangthai_shopee}
-    \     Run Keyword If     '${item_trangthai_shopee}'=='READY_TO_SHIP'    Update order status Shopee thr API    ${input_shop_shopee}   ${get_ma_dh_shopee}    ${item_trangthai_shopee}     LOGISTICS_READY
-    \     ...   ELSE IF     '${item_trangthai_shopee}'=='TO_CONFIRM_RECEIVE'      Update order status Shopee thr API    ${input_shop_shopee}   ${get_ma_dh_shopee}    ${item_trangthai_shopee}    none    ELSE IF     '${item_trangthai_shopee}'=='CANCELLED'     Update logistics status Shopee thr API      ${get_ma_dh_shopee}      ${item_trangthai_shopee}    LOGISTICS_DELIVERY_FAILED
-    \     ...   ELSE IF     '${item_trangthai_shopee}'=='COMPLETED'     Update logistics status Shopee thr API     ${get_ma_dh_shopee}      ${item_trangthai_shopee}    	LOGISTICS_DELIVERY_DONE
+    FOR      ${item_trangthai_shopee}   IN ZIP     ${list_trangthai_shopee}
+         Run Keyword If     '${item_trangthai_shopee}'=='READY_TO_SHIP'    Update order status Shopee thr API    ${input_shop_shopee}   ${get_ma_dh_shopee}    ${item_trangthai_shopee}     LOGISTICS_READY
+         ...   ELSE IF     '${item_trangthai_shopee}'=='TO_CONFIRM_RECEIVE'      Update order status Shopee thr API    ${input_shop_shopee}   ${get_ma_dh_shopee}    ${item_trangthai_shopee}    none    ELSE IF     '${item_trangthai_shopee}'=='CANCELLED'     Update logistics status Shopee thr API      ${get_ma_dh_shopee}      ${item_trangthai_shopee}    LOGISTICS_DELIVERY_FAILED
+         ...   ELSE IF     '${item_trangthai_shopee}'=='COMPLETED'     Update logistics status Shopee thr API     ${get_ma_dh_shopee}      ${item_trangthai_shopee}    	LOGISTICS_DELIVERY_DONE
+    END
     #Get audit trail no payment info and validate    ${ma_hd_kv}    Đồng bộ Shopee    Đồng bộ hóa đơn
     #
     Log    validate af ex

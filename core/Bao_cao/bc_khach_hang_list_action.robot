@@ -1,6 +1,6 @@
 *** Settings ***
 Resource          bc_khach_hang_list_page.robot
-Library           SeleniumLibrary
+Library           Selenium2Library
 Resource          ../share/discount.robot
 Library           String Format
 Library           BuiltIn

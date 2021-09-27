@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Library           Collections
 Library           StringFormat
 Resource          discount.robot
@@ -16,11 +16,12 @@ Input products and lot name to any form auto fill lot
     Wait Until Keyword Succeeds    3 times    8s    Input data in textbox and wait until it is visible    ${textbox_search_ma_sp}    ${input_ma_sp}    ${item_product_indropdown}
     ...    ${cell_product_target}
     ${index_lo}    Set Variable    -1
-    : FOR    ${item}    IN    ${list_lo}
-    \    ${index_lo}    Evaluate    ${index_lo}+1
-    \    ${item_lo}    Get From List    ${list_lo}    ${index_lo}
-    \    Wait Until Keyword Succeeds    3 times    3s    Close button lot and input lot name    ${textbox_input_lo}    ${item_lo}
-    \    ...    ${item_lo_indropdown}    ${cell_item_lo}
+    FOR    ${item}    IN    ${list_lo}
+        ${index_lo}    Evaluate    ${index_lo}+1
+        ${item_lo}    Get From List    ${list_lo}    ${index_lo}
+        Wait Until Keyword Succeeds    3 times    3s    Close button lot and input lot name    ${textbox_input_lo}    ${item_lo}
+        ...    ${item_lo_indropdown}    ${cell_item_lo}
+    END
 
 Close button lot and input lot name
     [Arguments]    ${textbox_location}    ${input_text}    ${xpath_item_dropdown}    ${target_locator}
@@ -56,7 +57,8 @@ Generate randomly list lots by num
     [Arguments]     ${list_num}
     ${list_num}     Convert string to list      ${list_num}
     ${list_tenlo}     Create List
-    :FOR        ${item_num}       IN ZIP       ${list_num}
-    \     ${tenlo}    Generate Random String    5    [UPPER][NUMBERS]
-    \     Append To List    ${list_tenlo}    ${tenlo}
+    FOR        ${item_num}       IN ZIP       ${list_num}
+         ${tenlo}    Generate Random String    5    [UPPER][NUMBERS]
+         Append To List    ${list_tenlo}    ${tenlo}
+    END
     Return From Keyword    ${list_tenlo}

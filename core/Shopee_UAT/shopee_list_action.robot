@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Resource          shopee_list_page.robot
 Resource          ../share/constants.robot
 Resource          ../share/computation.robot
@@ -41,11 +41,12 @@ Choose product - add to card and return price
 Choose product and input number in cart
     [Documentation]      Chọn sản phẩm và điền giá bán trong giỏ hàng
     [Arguments]     ${list_tensp}     ${list_num}
-    :FOR    ${item_tensp}     ${item_num}     IN ZIP      ${list_tensp}     ${list_num}
-    \   ${xp_hanghoa}     Format String   ${checkbok_chon_hanghoa}    ${item_tensp}
-    \   ${xp_soluong}     Format String   ${textbox_input_soluong}     ${item_tensp}
-    \   Click Element    ${xp_hanghoa}
-    \   Input Text      ${xp_soluong}     ${item_num}
+    FOR    ${item_tensp}     ${item_num}     IN ZIP      ${list_tensp}     ${list_num}
+        ${xp_hanghoa}     Format String   ${checkbok_chon_hanghoa}    ${item_tensp}
+        ${xp_soluong}     Format String   ${textbox_input_soluong}     ${item_tensp}
+        Click Element    ${xp_hanghoa}
+        Input Text      ${xp_soluong}     ${item_num}
+    END
 
 Login to Authorize Shopee Openplatform
     [Arguments]   ${taikhoan}     ${matkhau}

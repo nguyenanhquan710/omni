@@ -1,7 +1,7 @@
 *** Settings ***
 Library           Collections
 Library           RequestsLibrary
-Library           SeleniumLibrary
+Library           Selenium2Library
 Library           OperatingSystem
 Library           String
 Library           StringFormat
@@ -178,7 +178,7 @@ Add employee and set salary by shift and allowance thr API
     \    ${value}    Set Variable If    ${item_giatri_phucap}>1000    ${item_giatri_phucap}   null
     \    ${valueRatio}      Set Variable If    ${item_giatri_phucap}<1000    ${item_giatri_phucap}   null
     \    ${type}      Set Variable If    ${item_giatri_phucap}>1000 and '${item_apdung_phucap}'=='yes'      1    null
-    \    ${payload_each_allowance}    Format string    {{"allowanceId":{0},"value":{1},"valueRatio":{2},"type":{3}}}    ${get_phucap_id}        ${value}    ${valueRatio}    ${type}
+    \    ${payload_each_allowance}    Format String    {{"allowanceId":{0},"value":{1},"valueRatio":{2},"type":{3}}}    ${get_phucap_id}        ${value}    ${valueRatio}    ${type}
     \    ${liststring_allowanceRuleValueDetails}    Catenate    SEPARATOR=,    ${liststring_allowanceRuleValueDetails}    ${payload_each_allowance}
     ${liststring_allowanceRuleValueDetails}    Replace String    ${liststring_allowanceRuleValueDetails}    needdel,    ${EMPTY}    count=1
     ${data_payRate}    Format String  {{"salaryPeriod":5,"payRateTemplateId":null,"mainSalaryRuleValue":{{"mainSalaryValueDetails":[{{"shiftId":0,"default":{0},"rank":0,"mainSalaryHolidays":[{{"moneyTypes":2,"type":6,"value":100,"isApply":false,"sort":0}},{{"moneyTypes":2,"type":0,"value":100,"isApply":false,"sort":1}},{{"moneyTypes":{1},"type":8,"value":{2},"isApply":true,"sort":2}},{{"moneyTypes":{3},"type":9,"value":{4},"isApply":true,"sort":3}}]}}],"type":2}},"overtimeSalaryRuleValue":null,"commissionSalaryRuleValue":null,"allowanceRuleValue":{{"allowanceRuleValueDetails":[{5}]}},"deductionRuleValue":{{"deductionRuleValueDetails":[]}}}}     ${input_mucluong_theoca}    ${moneytype_ngaynghi}     ${input_luong_ngaynghi}     ${moneytype_ngayle}     ${input_luong_ngayle}      ${liststring_allowanceRuleValueDetails}
@@ -209,7 +209,7 @@ Add employee and set salary by shift and deduction thr API
     \    ${value}    Set Variable If    ${item_giatri_giamtru}>1000    ${item_giatri_giamtru}   null
     \    ${valueRatio}      Set Variable If    ${item_giatri_giamtru}<1000    ${item_giatri_giamtru}   null
     \    ${type}      Set Variable If    ${item_giatri_giamtru}>1000 and '${item_apdung_giamtru}'=='yes'      1    null
-    \    ${payload_each_deduction}    Format string   {{"deductionId":{0},"value":{1},"valueRatio":{2},"type":{3}}}    ${get_giamtru_id}        ${value}    ${valueRatio}    ${type}
+    \    ${payload_each_deduction}    Format String   {{"deductionId":{0},"value":{1},"valueRatio":{2},"type":{3}}}    ${get_giamtru_id}        ${value}    ${valueRatio}    ${type}
     \    ${liststring_deductionRuleValueDetails}    Catenate    SEPARATOR=,    ${liststring_deductionRuleValueDetails}    ${payload_each_deduction}
     ${liststring_deductionRuleValueDetails}    Replace String    ${liststring_deductionRuleValueDetails}    needdel,    ${EMPTY}    count=1
     ${data_payRate}    Format String  {{"salaryPeriod":5,"payRateTemplateId":null,"mainSalaryRuleValue":{{"mainSalaryValueDetails":[{{"shiftId":0,"default":{0},"rank":0,"mainSalaryHolidays":[{{"moneyTypes":2,"type":6,"value":100,"isApply":false,"sort":0}},{{"moneyTypes":2,"type":0,"value":100,"isApply":false,"sort":1}},{{"moneyTypes":{1},"type":8,"value":{2},"isApply":true,"sort":2}},{{"moneyTypes":{3},"type":9,"value":{4},"isApply":true,"sort":3}}]}}],"type":2}},"overtimeSalaryRuleValue":null,"commissionSalaryRuleValue":null,"allowanceRuleValue":null,"deductionRuleValue":{{"deductionRuleValueDetails":[{5}]}}}}     ${input_mucluong_theoca}    ${moneytype_ngaynghi}     ${input_luong_ngaynghi}     ${moneytype_ngayle}     ${input_luong_ngayle}      ${liststring_deductionRuleValueDetails}
@@ -312,7 +312,7 @@ Add employee and set salary by the working hour thr API
     \    ${value}    Set Variable If    ${item_giatri_phucap}>1000    ${item_giatri_phucap}   null
     \    ${valueRatio}      Set Variable If    ${item_giatri_phucap}<1000    ${item_giatri_phucap}   null
     \    ${type}      Set Variable If    ${item_giatri_phucap}>1000 and '${item_apdung_phucap}'=='yes'      1    null
-    \    ${payload_each_allowance}    Format string    {{"allowanceId":{0},"value":{1},"valueRatio":{2},"type":{3}}}    ${get_phucap_id}        ${value}    ${valueRatio}    ${type}
+    \    ${payload_each_allowance}    Format String    {{"allowanceId":{0},"value":{1},"valueRatio":{2},"type":{3}}}    ${get_phucap_id}        ${value}    ${valueRatio}    ${type}
     \    ${liststring_allowanceRuleValueDetails}    Catenate    SEPARATOR=,    ${liststring_allowanceRuleValueDetails}    ${payload_each_allowance}
     ${liststring_allowanceRuleValueDetails}    Replace String    ${liststring_allowanceRuleValueDetails}    needdel,    ${EMPTY}    count=1
     Log    ${liststring_allowanceRuleValueDetails}
@@ -324,7 +324,7 @@ Add employee and set salary by the working hour thr API
     \    ${value}    Set Variable If    ${item_giatri_giamtru}>1000    ${item_giatri_giamtru}   null
     \    ${valueRatio}      Set Variable If    ${item_giatri_giamtru}<1000    ${item_giatri_giamtru}   null
     \    ${type}      Set Variable If    ${item_giatri_giamtru}>1000 and '${item_apdung_giamtru}'=='yes'      1    null
-    \    ${payload_each_deduction}    Format string   {{"deductionId":{0},"value":{1},"valueRatio":{2},"type":{3}}}    ${get_giamtru_id}        ${value}    ${valueRatio}    ${type}
+    \    ${payload_each_deduction}    Format String   {{"deductionId":{0},"value":{1},"valueRatio":{2},"type":{3}}}    ${get_giamtru_id}        ${value}    ${valueRatio}    ${type}
     \    ${liststring_deductionRuleValueDetails}    Catenate    SEPARATOR=,    ${liststring_deductionRuleValueDetails}    ${payload_each_deduction}
     ${liststring_deductionRuleValueDetails}    Replace String    ${liststring_deductionRuleValueDetails}    needdel,    ${EMPTY}    count=1
     Log    ${liststring_deductionRuleValueDetails}
@@ -356,7 +356,7 @@ Add employee and set salary fixed by the working hour thr API
     \    ${value}    Set Variable If    ${item_giatri_phucap}>1000    ${item_giatri_phucap}   null
     \    ${valueRatio}      Set Variable If    ${item_giatri_phucap}<1000    ${item_giatri_phucap}   null
     \    ${type}      Set Variable If    ${item_giatri_phucap}>1000 and '${item_apdung_phucap}'=='yes'      1    null
-    \    ${payload_each_allowance}    Format string    {{"allowanceId":{0},"value":{1},"valueRatio":{2},"type":{3}}}    ${get_phucap_id}        ${value}    ${valueRatio}    ${type}
+    \    ${payload_each_allowance}    Format String    {{"allowanceId":{0},"value":{1},"valueRatio":{2},"type":{3}}}    ${get_phucap_id}        ${value}    ${valueRatio}    ${type}
     \    ${liststring_allowanceRuleValueDetails}    Catenate    SEPARATOR=,    ${liststring_allowanceRuleValueDetails}    ${payload_each_allowance}
     ${liststring_allowanceRuleValueDetails}    Replace String    ${liststring_allowanceRuleValueDetails}    needdel,    ${EMPTY}    count=1
     Log    ${liststring_allowanceRuleValueDetails}
@@ -368,7 +368,7 @@ Add employee and set salary fixed by the working hour thr API
     \    ${value}    Set Variable If    ${item_giatri_giamtru}>1000    ${item_giatri_giamtru}   null
     \    ${valueRatio}      Set Variable If    ${item_giatri_giamtru}<1000    ${item_giatri_giamtru}   null
     \    ${type}      Set Variable If    ${item_giatri_giamtru}>1000 and '${item_apdung_giamtru}'=='yes'      1    null
-    \    ${payload_each_deduction}    Format string   {{"deductionId":{0},"value":{1},"valueRatio":{2},"type":{3}}}    ${get_giamtru_id}        ${value}    ${valueRatio}    ${type}
+    \    ${payload_each_deduction}    Format String   {{"deductionId":{0},"value":{1},"valueRatio":{2},"type":{3}}}    ${get_giamtru_id}        ${value}    ${valueRatio}    ${type}
     \    ${liststring_deductionRuleValueDetails}    Catenate    SEPARATOR=,    ${liststring_deductionRuleValueDetails}    ${payload_each_deduction}
     ${liststring_deductionRuleValueDetails}    Replace String    ${liststring_deductionRuleValueDetails}    needdel,    ${EMPTY}    count=1
     Log    ${liststring_deductionRuleValueDetails}
@@ -403,7 +403,7 @@ Add employee and set salary by standard day thr API
     \    ${value}    Set Variable If    ${item_giatri_phucap}>1000    ${item_giatri_phucap}   null
     \    ${valueRatio}      Set Variable If    ${item_giatri_phucap}<1000    ${item_giatri_phucap}   null
     \    ${type}      Set Variable If    ${item_giatri_phucap}>1000 and '${item_apdung_phucap}'=='yes'      1    null
-    \    ${payload_each_allowance}    Format string    {{"allowanceId":{0},"value":{1},"valueRatio":{2},"type":{3}}}    ${get_phucap_id}        ${value}    ${valueRatio}    ${type}
+    \    ${payload_each_allowance}    Format String    {{"allowanceId":{0},"value":{1},"valueRatio":{2},"type":{3}}}    ${get_phucap_id}        ${value}    ${valueRatio}    ${type}
     \    ${liststring_allowanceRuleValueDetails}    Catenate    SEPARATOR=,    ${liststring_allowanceRuleValueDetails}    ${payload_each_allowance}
     ${liststring_allowanceRuleValueDetails}    Replace String    ${liststring_allowanceRuleValueDetails}    needdel,    ${EMPTY}    count=1
     Log    ${liststring_allowanceRuleValueDetails}
@@ -415,7 +415,7 @@ Add employee and set salary by standard day thr API
     \    ${value}    Set Variable If    ${item_giatri_giamtru}>1000    ${item_giatri_giamtru}   null
     \    ${valueRatio}      Set Variable If    ${item_giatri_giamtru}<1000    ${item_giatri_giamtru}   null
     \    ${type}      Set Variable If    ${item_giatri_giamtru}>1000 and '${item_apdung_giamtru}'=='yes'      1    null
-    \    ${payload_each_deduction}    Format string   {{"deductionId":{0},"value":{1},"valueRatio":{2},"type":{3}}}    ${get_giamtru_id}        ${value}    ${valueRatio}    ${type}
+    \    ${payload_each_deduction}    Format String   {{"deductionId":{0},"value":{1},"valueRatio":{2},"type":{3}}}    ${get_giamtru_id}        ${value}    ${valueRatio}    ${type}
     \    ${liststring_deductionRuleValueDetails}    Catenate    SEPARATOR=,    ${liststring_deductionRuleValueDetails}    ${payload_each_deduction}
     ${liststring_deductionRuleValueDetails}    Replace String    ${liststring_deductionRuleValueDetails}    needdel,    ${EMPTY}    count=1
     Log    ${liststring_deductionRuleValueDetails}

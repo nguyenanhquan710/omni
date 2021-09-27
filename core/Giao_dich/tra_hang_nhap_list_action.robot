@@ -1,5 +1,5 @@
 *** Settings ***
-Library           SeleniumLibrary
+Library           Selenium2Library
 Library           Collections
 Library           StringFormat
 Resource          tra_hang_nhap_list_page.robot
@@ -164,10 +164,11 @@ Input imeis to Purchase Return form and return lastest number
       ${textbox_imei_by_productcode}       Format String      ${textbox_input_imei_by_productcode}       ${input_ma_sp}
       ${list_imei}       Convert String to List      @{list_imei}
       ${index_imei}    Set Variable    -1
-      : FOR    ${imei}    IN    @{list_imei}
-      \    ${index_imei}    Evaluate    ${index_imei} + 1
-      \    ${item_imei}    Get From List    ${list_imei}    ${index_imei}
-      \    Wait Until Keyword Succeeds    3 times    3 s      Input every single imei and validate data    ${textbox_imei_by_productcode}    ${item_imei}     ${dropdown_item_imei_display_thn}       ${tag_imei_thn}
+      FOR    ${imei}    IN    @{list_imei}
+          ${index_imei}    Evaluate    ${index_imei} + 1
+          ${item_imei}    Get From List    ${list_imei}    ${index_imei}
+          Wait Until Keyword Succeeds    3 times    3 s      Input every single imei and validate data    ${textbox_imei_by_productcode}    ${item_imei}     ${dropdown_item_imei_display_thn}       ${tag_imei_thn}
+      END
       ${result_lastest_number}    sum    ${input_number_imei}    ${lastest_num}
       Return From Keyword    ${result_lastest_number}
 
@@ -186,9 +187,10 @@ Open popup Chi phi nhap hoan lai and select returned expenses
       Wait Until Page Contains Element    ${button_chiphi_nhap_hoanlai}   15s
       Click Element    ${button_chiphi_nhap_hoanlai}
       Sleep    3s
-      :FOR    ${item_cpnh}      IN ZIP      ${list_cpnh}
-      \     ${chk_cpnh}     Format String    ${checkbox_ma_chihphi_hoanlai}    ${item_cpnh}
-      \     Click Element    ${chk_cpnh}
+      FOR    ${item_cpnh}      IN ZIP      ${list_cpnh}
+           ${chk_cpnh}     Format String    ${checkbox_ma_chihphi_hoanlai}    ${item_cpnh}
+           Click Element    ${chk_cpnh}
+      END
       ${total_expense_ui}   Get New price from UI    ${cell_chiphi_nhap_hoanlai}
       Should Be Equal As Numbers    ${total_returned_expense}    ${total_expense_ui}
       Click Element    ${button_close_popup_chiphi_nhap_hoanlai}
@@ -243,19 +245,20 @@ Add row and input data for proudct in THN form
     ${list_change}      Convert string to list      ${list_change}
     ${list_change_type}      Convert string to list      ${list_change_type}
     ${index}      Set Variable    -1
-    :FOR        ${item_change}    ${item_num}      ${item_change_type}    ${item_newprice}        IN ZIP       ${list_change}     ${list_num}      ${list_change_type}    ${list_newprice}
-    \     ${index}      Sum    ${index}    1
-    \     ${index}      Set Variable If    ${index}>0    1      0
-    \     ${index}      Replace floating point    ${index}
-    \     ${button_thn_them_dong}     Format String    ${button_thn_them_dong}    ${input_product_id}
-    \     ${textbox_soluong_row}     Format String    ${textbox_thn_soluong_in_row}      ${input_product_id}    ${index}
-    \     ${button_giatralai}    Format String    ${button_thn_giatralai_in_row}     ${input_product_id}     ${index}
-    \     Run Keyword If    ${index}==0     Log    Ingore add row       ELSE      Click Element     ${button_thn_them_dong}
-    \     Wait Until Page Contains Element    ${textbox_soluong_row}    2 mins
-    \     ${lastest_num}    Input number and validate data    ${textbox_soluong_row}    ${item_num}    ${lastest_num}    ${cell_lastest_number_thn}
-    \     Run keyword if    0<${item_change}<100 and '${item_change_type}'=='dis'    Wait Until Keyword Succeeds    3 times    2s    Input % discount for multi row product in THN form
-    \     ...      ${button_giatralai}   ${item_change}    ${item_newprice}    ELSE IF    ${item_change}>100 and '${item_change_type}'=='dis'    Wait Until Keyword Succeeds    3 times    2s
-    \     ...    Input VND discount for multi row product in THN form       ${button_giatralai}    ${item_change}    ${item_newprice}    ELSE IF     '${item_change_type}'=='change'    Wait Until Keyword Succeeds    3 times    2s      Input new price for multi row product in THN form    ${button_giatralai}   ${item_change}     ELSE      Log    ignore
+    FOR        ${item_change}    ${item_num}      ${item_change_type}    ${item_newprice}        IN ZIP       ${list_change}     ${list_num}      ${list_change_type}    ${list_newprice}
+         ${index}      Sum    ${index}    1
+         ${index}      Set Variable If    ${index}>0    1      0
+         ${index}      Replace floating point    ${index}
+         ${button_thn_them_dong}     Format String    ${button_thn_them_dong}    ${input_product_id}
+         ${textbox_soluong_row}     Format String    ${textbox_thn_soluong_in_row}      ${input_product_id}    ${index}
+         ${button_giatralai}    Format String    ${button_thn_giatralai_in_row}     ${input_product_id}     ${index}
+         Run Keyword If    ${index}==0     Log    Ingore add row       ELSE      Click Element     ${button_thn_them_dong}
+         Wait Until Page Contains Element    ${textbox_soluong_row}    2 mins
+         ${lastest_num}    Input number and validate data    ${textbox_soluong_row}    ${item_num}    ${lastest_num}    ${cell_lastest_number_thn}
+         Run keyword if    0<${item_change}<100 and '${item_change_type}'=='dis'    Wait Until Keyword Succeeds    3 times    2s    Input % discount for multi row product in THN form
+         ...      ${button_giatralai}   ${item_change}    ${item_newprice}    ELSE IF    ${item_change}>100 and '${item_change_type}'=='dis'    Wait Until Keyword Succeeds    3 times    2s
+         ...    Input VND discount for multi row product in THN form       ${button_giatralai}    ${item_change}    ${item_newprice}    ELSE IF     '${item_change_type}'=='change'    Wait Until Keyword Succeeds    3 times    2s      Input new price for multi row product in THN form    ${button_giatralai}   ${item_change}     ELSE      Log    ignore
+    END
     Return From Keyword    ${lastest_num}
 
 Add row and input data for imei proudct in THN form
@@ -268,54 +271,58 @@ Add row and input data for imei proudct in THN form
     ${list_change}      Convert string to list      ${list_change}
     ${list_change_type}      Convert string to list      ${list_change_type}
     ${index}      Set Variable    -1
-    :FOR        ${item_change}    ${item_num}      ${item_change_type}    ${item_newprice}      ${item_imei}    IN ZIP       ${list_change}     ${list_num}      ${list_change_type}    ${list_newprice}    ${list_imei}
-    \     ${index}      Sum    ${index}    1
-    \     ${index}      Set Variable If    ${index}>0    1      0
-    \     ${index}      Replace floating point    ${index}
-    \     ${lastest_num}    Sum    ${lastest_num}    ${item_num}
-    \     ${button_thn_them_dong}     Format String    ${button_thn_them_dong}    ${input_product_id}
-    \     ${textbox_soluong_row}     Format String    ${textbox_thn_soluong_in_row}      ${input_product_id}    ${index}
-    \     ${textbox_imei}     Format String    ${textbox_thn_imei_in_row}    ${input_product_id}      ${index}
-    \     ${textbox_imei}     Set Variable If    ${index}==0      ${textbox_input_serial_num_thn}     ${textbox_imei}
-    \     ${button_giatralai}    Format String    ${button_thn_giatralai_in_row}     ${input_product_id}     ${index}
-    \     Run Keyword If    ${index}==0     Log    Ingore add row       ELSE      Click Element     ${button_thn_them_dong}
-    \     Wait Until Keyword Succeeds    3 times    8 s    Input imei incase multi row to THN form   ${input_product_id}    ${textbox_imei}
-    \     ...    //em[contains(text(),'{0}')]      ${item_imei}
-    \     Run keyword if    0<${item_change}<100 and '${item_change_type}'=='dis'    Wait Until Keyword Succeeds    3 times    2s    Input % discount for multi row product in THN form
-    \     ...      ${button_giatralai}   ${item_change}    ${item_newprice}    ELSE IF    ${item_change}>100 and '${item_change_type}'=='dis'    Wait Until Keyword Succeeds    3 times    2s
-    \     ...    Input VND discount for multi row product in THN form       ${button_giatralai}    ${item_change}    ${item_newprice}    ELSE IF     '${item_change_type}'=='change'    Wait Until Keyword Succeeds    3 times    2s      Input new price for multi row product in THN form    ${button_giatralai}   ${item_change}     ELSE      Log    ignore
+    FOR        ${item_change}    ${item_num}      ${item_change_type}    ${item_newprice}      ${item_imei}    IN ZIP       ${list_change}     ${list_num}      ${list_change_type}    ${list_newprice}    ${list_imei}
+         ${index}      Sum    ${index}    1
+         ${index}      Set Variable If    ${index}>0    1      0
+         ${index}      Replace floating point    ${index}
+         ${lastest_num}    Sum    ${lastest_num}    ${item_num}
+         ${button_thn_them_dong}     Format String    ${button_thn_them_dong}    ${input_product_id}
+         ${textbox_soluong_row}     Format String    ${textbox_thn_soluong_in_row}      ${input_product_id}    ${index}
+         ${textbox_imei}     Format String    ${textbox_thn_imei_in_row}    ${input_product_id}      ${index}
+         ${textbox_imei}     Set Variable If    ${index}==0      ${textbox_input_serial_num_thn}     ${textbox_imei}
+         ${button_giatralai}    Format String    ${button_thn_giatralai_in_row}     ${input_product_id}     ${index}
+         Run Keyword If    ${index}==0     Log    Ingore add row       ELSE      Click Element     ${button_thn_them_dong}
+         Wait Until Keyword Succeeds    3 times    8 s    Input imei incase multi row to THN form   ${input_product_id}    ${textbox_imei}
+         ...    //em[contains(text(),'{0}')]      ${item_imei}
+         Run keyword if    0<${item_change}<100 and '${item_change_type}'=='dis'    Wait Until Keyword Succeeds    3 times    2s    Input % discount for multi row product in THN form
+         ...      ${button_giatralai}   ${item_change}    ${item_newprice}    ELSE IF    ${item_change}>100 and '${item_change_type}'=='dis'    Wait Until Keyword Succeeds    3 times    2s
+         ...    Input VND discount for multi row product in THN form       ${button_giatralai}    ${item_change}    ${item_newprice}    ELSE IF     '${item_change_type}'=='change'    Wait Until Keyword Succeeds    3 times    2s      Input new price for multi row product in THN form    ${button_giatralai}   ${item_change}     ELSE      Log    ignore
+    END
     Return From Keyword    ${lastest_num}
 
 Input imei incase multi row to THN form
     [Arguments]    ${input_pr_id}    ${textbox_input_imei}    ${item_imei_indropdown}     ${list_imei}
     ${index_imei}    Set Variable    -1
-    : FOR    ${imei}    IN    @{list_imei}
-    \    ${textbox_input_imei}    Format String    ${textbox_input_imei}    ${input_pr_id}
-    \    ${index_imei}    Evaluate    ${index_imei} + 1
-    \    ${item_imei}    Get From List    ${list_imei}    ${index_imei}
-    \    Wait Until Keyword Succeeds    3 times    2s    Input data in textbox and click item in dropdown      ${textbox_input_imei}    ${item_imei}
-    \    ...    ${item_imei_indropdown}
+    FOR    ${imei}    IN    @{list_imei}
+        ${textbox_input_imei}    Format String    ${textbox_input_imei}    ${input_pr_id}
+        ${index_imei}    Evaluate    ${index_imei} + 1
+        ${item_imei}    Get From List    ${list_imei}    ${index_imei}
+        Wait Until Keyword Succeeds    3 times    2s    Input data in textbox and click item in dropdown      ${textbox_input_imei}    ${item_imei}
+        ...    ${item_imei_indropdown}
+    END
 
 Input num for multi row product in THN form
     [Arguments]     ${input_product_id}     ${list_num}     ${index}
     ${list_num}     Convert string to list      ${list_num}
-    :FOR        ${item_num}         IN ZIP         ${list_num}
-    \     ${index}      Sum    ${index}    1
-    \     ${index}      Replace floating point    ${index}
-    \     ${textbox_soluong_row}     Format String    ${textbox_thn_soluong_in_row}      ${input_product_id}    ${index}
-    \     Input data    ${textbox_soluong_row}    ${item_num}
+    FOR        ${item_num}         IN ZIP         ${list_num}
+         ${index}      Sum    ${index}    1
+         ${index}      Replace floating point    ${index}
+         ${textbox_soluong_row}     Format String    ${textbox_thn_soluong_in_row}      ${input_product_id}    ${index}
+         Input data    ${textbox_soluong_row}    ${item_num}
+    END
     Return From Keyword    ${index}
 
 Input líst imeis for multi row product in THN form
     [Arguments]     ${input_product_id}    ${list_imei}     ${index}
     ${index1}     Set Variable    -1
-    :FOR        ${item_imei}    IN ZIP      ${list_imei}
-    \     ${index}      Sum    ${index}    1
-    \     ${index1}      Sum    ${index1}    1
-    \     ${index}      Replace floating point    ${index}
-    \     ${index1}      Replace floating point    ${index1}
-    \     ${textbox_imei}     Format String    ${textbox_thn_imei_in_row}    ${input_product_id}      ${index}
-    \     ${textbox_imei}     Set Variable If    ${index1}==0      ${textbox_input_serial_num_thn}     ${textbox_imei}
-    \     Wait Until Keyword Succeeds    3 times    2s    Input imei incase multi row to THN form   ${input_product_id}    ${textbox_imei}
-    \     ...    //em[contains(text(),'{0}')]      ${item_imei}
+    FOR        ${item_imei}    IN ZIP      ${list_imei}
+         ${index}      Sum    ${index}    1
+         ${index1}      Sum    ${index1}    1
+         ${index}      Replace floating point    ${index}
+         ${index1}      Replace floating point    ${index1}
+         ${textbox_imei}     Format String    ${textbox_thn_imei_in_row}    ${input_product_id}      ${index}
+         ${textbox_imei}     Set Variable If    ${index1}==0      ${textbox_input_serial_num_thn}     ${textbox_imei}
+         Wait Until Keyword Succeeds    3 times    2s    Input imei incase multi row to THN form   ${input_product_id}    ${textbox_imei}
+         ...    //em[contains(text(),'{0}')]      ${item_imei}
+    END
     Return From Keyword    ${index}

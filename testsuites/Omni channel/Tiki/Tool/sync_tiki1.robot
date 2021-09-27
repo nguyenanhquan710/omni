@@ -1,6 +1,6 @@
 *** Settings ***
 Suite Setup       Init Test Environment    ${env}    ${remote}    ${account}    ${headless_browser}
-Library           SeleniumLibrary
+Library           Selenium2Library
 Resource          ../../../../core/Thiet_lap/thiet_lap_nav.robot
 Resource          ../../../../core/Thiet_lap/thiet_lap_cuahang_list_action.robot
 Resource          ../../../../core/API/api_thietlap.robot
@@ -63,8 +63,9 @@ sync_tiki2
     ${ma_hd_kv}   Set Variable    HDTIKI_${get_ma_dh_tiki}
     ${ma_kh}      Set Variable    KHTIKI${get_ma_dh_tiki}
     Wait Until Keyword Succeeds    3x    50s    Assert order exist succeed    ${ma_dh_kv}
-    :FOR      ${item_trangthai_tiki}   IN ZIP     ${list_trangthai_tiki}
-    \     Update status delivery in Tiki order        ${get_ma_dh_tiki}    ${item_trangthai_tiki}
+    FOR      ${item_trangthai_tiki}   IN ZIP     ${list_trangthai_tiki}
+         Update status delivery in Tiki order        ${get_ma_dh_tiki}    ${item_trangthai_tiki}
+    END
     Wait Until Keyword Succeeds    10x    50s    Assert invoice exist succeed    ${ma_hd_kv}
     #
     Log    validate af ax

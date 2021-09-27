@@ -42,10 +42,11 @@ Get list item id by list product code in Tiki thr API
     ${endpoint_product_tiki}      Format String     ${endpoint_product_tiki}    ${get_channel_tiki_id}   ${BRANCH_ID}
     ${get_resp}   Get Request and return body    ${endpoint_product_tiki}
     ${list_item_id}     Create List
-    :FOR    ${item_pr}    IN ZIP    ${list_product}
-    \     ${jsonpath_item_id}     Format String     $..Data[?(@.KvProductSku=='{0}')].ItemId    ${item_pr}
-    \     ${get_item_id}      Get data from response json    ${get_resp}    ${jsonpath_item_id}
-    \     Append To List      ${list_item_id}   ${get_item_id}
+    FOR    ${item_pr}    IN ZIP    ${list_product}
+         ${jsonpath_item_id}     Format String     $..Data[?(@.KvProductSku=='{0}')].ItemId    ${item_pr}
+         ${get_item_id}      Get data from response json    ${get_resp}    ${jsonpath_item_id}
+         Append To List      ${list_item_id}   ${get_item_id}
+    END
     Log    ${list_item_id}
     Return From Keyword   ${list_item_id}
 
@@ -64,8 +65,9 @@ Create order Tiki thr API
     ${dien_thoai}    Set Variable If    '${dien_thoai}'=='none'    ${EMPTY}   ${dien_thoai}
     ${thanh_pho}    Set Variable If    '${thanh_pho}'=='none'    ${EMPTY}   ${thanh_pho}
     ${data_item}      Create List
-    :FOR    ${index}      IN RANGE    ${length}
-    \     Append To List     ${data_item}    {"id": 1,"product": {"id": ${list_item_id[${index}]},"type": "simple","super_id": 0,"master_id": 11464922,"sku": "410E123KK","name": "Gấu bông Bt21 gấu bông BTS Tata","catalog_group_name": null,"inventory_type": "backorder","imeis": [],"serial_numbers": [],"thumbnail": "https://salt.tikicdn.com/cache/280x280/ts/product/9d/df/0e/20272d014757fb8d94eabb8a630b088b.jpg","seller_product_code": "9780008141783","seller_supply_method": null},"invoice": {"price": ${list_price[${index}]},"quantity": ${list_num[${index}]},"subtotal": 0,"row_total": 0,"discount_amount": ${list_discount[${index}]},"discount_tikixu": ${list_discount_point[${index}]},"discount_promotion": 0,"discount_percent": 2000,"discount_coupon": 0,"discount_other": 0,"discount_tikier": 0,"discount_tiki_first": 0,"is_seller_discount_coupon": false,"is_taxable": false,"fob_price": 0,"seller_fee": 0,"seller_income": 0},"seller": {"id": 14626,"name": "Experal"},"confirmation": {"status": "confirmed"},"inventory_requisition": {"id": 15030509,"code": "SGN/BOP/20/08/350345","seller_inventory_id": 13175,"status": "done","is_printed": false,"pickup_method": "cross_border","warehouse_code": "sgn","error": null,"created_at": "2020-08-14 08:42:33"},"inventory_withdrawals": []}
+    FOR    ${index}      IN RANGE    ${length}
+         Append To List     ${data_item}    {"id": 1,"product": {"id": ${list_item_id[${index}]},"type": "simple","super_id": 0,"master_id": 11464922,"sku": "410E123KK","name": "Gấu bông Bt21 gấu bông BTS Tata","catalog_group_name": null,"inventory_type": "backorder","imeis": [],"serial_numbers": [],"thumbnail": "https://salt.tikicdn.com/cache/280x280/ts/product/9d/df/0e/20272d014757fb8d94eabb8a630b088b.jpg","seller_product_code": "9780008141783","seller_supply_method": null},"invoice": {"price": ${list_price[${index}]},"quantity": ${list_num[${index}]},"subtotal": 0,"row_total": 0,"discount_amount": ${list_discount[${index}]},"discount_tikixu": ${list_discount_point[${index}]},"discount_promotion": 0,"discount_percent": 2000,"discount_coupon": 0,"discount_other": 0,"discount_tikier": 0,"discount_tiki_first": 0,"is_seller_discount_coupon": false,"is_taxable": false,"fob_price": 0,"seller_fee": 0,"seller_income": 0},"seller": {"id": 14626,"name": "Experal"},"confirmation": {"status": "confirmed"},"inventory_requisition": {"id": 15030509,"code": "SGN/BOP/20/08/350345","seller_inventory_id": 13175,"status": "done","is_printed": false,"pickup_method": "cross_border","warehouse_code": "sgn","error": null,"created_at": "2020-08-14 08:42:33"},"inventory_withdrawals": []}
+    END
     Log     ${data_item}
     ${data_item}    Convert List to String    ${data_item}
     Log    ${data_item}
@@ -162,16 +164,18 @@ Create list audit trail for map product Tiki
 Computaton total order Tiki
     [Arguments]     ${list_nums}    ${list_price}   ${list_discount}   ${list_discount_point}
     ${list_gg_sp}   Create List
-    :FOR    ${item_num}   ${item_gg}    ${item_point}    IN ZIP      ${list_nums}    ${list_discount}   ${list_discount_point}
-    \     ${item_gg_sp}     Minus       ${item_gg}      ${item_point}
-    \     ${item_gg_sp}     Devision    ${item_gg_sp}   ${item_num}
-    \     ${item_gg_sp}     Evaluate    round(${item_gg_sp},0)
-    \     Append To List    ${list_gg_sp}   ${item_gg_sp}
+    FOR    ${item_num}   ${item_gg}    ${item_point}    IN ZIP      ${list_nums}    ${list_discount}   ${list_discount_point}
+         ${item_gg_sp}     Minus       ${item_gg}      ${item_point}
+         ${item_gg_sp}     Devision    ${item_gg_sp}   ${item_num}
+         ${item_gg_sp}     Evaluate    round(${item_gg_sp},0)
+         Append To List    ${list_gg_sp}   ${item_gg_sp}
+    END
     ${list_result_thanhtien}    Create List
-    :FOR    ${item_num}     ${item_price}   ${item_gg_sp}     IN ZIP      ${list_nums}    ${list_price}     ${list_gg_sp}
-    \     ${result_giamoi}    Minus     ${item_price}   ${item_gg_sp}
-    \     ${result_thanhtien}    Multiplication and round    ${result_giamoi}    ${item_num}
-    \     Append To List    ${list_result_thanhtien}    ${result_thanhtien}
+    FOR    ${item_num}     ${item_price}   ${item_gg_sp}     IN ZIP      ${list_nums}    ${list_price}     ${list_gg_sp}
+         ${result_giamoi}    Minus     ${item_price}   ${item_gg_sp}
+         ${result_thanhtien}    Multiplication and round    ${result_giamoi}    ${item_num}
+         Append To List    ${list_result_thanhtien}    ${result_thanhtien}
+    END
     Log    ${list_result_thanhtien}
     ${result_tongtienhang}    Sum values in list    ${list_result_thanhtien}
     Return From Keyword   ${result_tongtienhang}
