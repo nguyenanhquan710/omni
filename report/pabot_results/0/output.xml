@@ -1,0 +1,1492 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 4.1.1 (Python 3.9.7 on win32)" generated="20210927 17:24:25.109" rpa="false" schemaversion="2">
+<suite id="s1" name="Testsuites" source="D:\work_space01\Omni_AutomationTest\testsuites">
+<suite id="s1-s1" name="Omni channel" source="D:\work_space01\Omni_AutomationTest\testsuites\Omni channel">
+<suite id="s1-s1-s1" name="Shopee" source="D:\work_space01\Omni_AutomationTest\testsuites\Omni channel\Shopee">
+<suite id="s1-s1-s1-s1" name="Tool" source="D:\work_space01\Omni_AutomationTest\testsuites\Omni channel\Shopee\Tool">
+<suite id="s1-s1-s1-s1-s1" name="Sync Spe2" source="D:\work_space01\Omni_AutomationTest\testsuites\Omni channel\Shopee\Tool\sync_spe2.robot">
+<kw name="Init Test Environment" library="envi" type="SETUP">
+<arg>${env}</arg>
+<arg>${remote}</arg>
+<arg>${account}</arg>
+<arg>${headless_browser}</arg>
+<kw name="Fill env" library="envi">
+<arg>${env}</arg>
+<arg>${remote}</arg>
+<arg>${account}</arg>
+<arg>${headless_browser}</arg>
+<kw name="Log" library="BuiltIn">
+<arg>${env}</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20210927 17:24:26.840" level="INFO">59923</msg>
+<status status="PASS" starttime="20210927 17:24:26.839" endtime="20210927 17:24:26.840"/>
+</kw>
+<kw name="Create Dictionary" library="BuiltIn">
+<var>${DICT_API_URL}</var>
+<arg>live1=https://autobot.kiotviet.vn/api</arg>
+<arg>live2=https://autoto.kiotviet.vn/api</arg>
+<arg>live3=https://autobot2.kiotviet.vn/api</arg>
+<arg>live4=https://autobot3.kiotviet.vn/api</arg>
+<arg>ZONE1=https://auto1.kiotviet.vn/api</arg>
+<arg>ZONE2=https://auto2.kiotviet.vn/api</arg>
+<arg>ZONE3=https://auto3.kiotviet.vn/api</arg>
+<arg>ZONE4=https://auto4.kiotviet.vn/api</arg>
+<arg>ZONE5=https://auto5.kiotviet.vn/api</arg>
+<arg>ZONE6=https://auto6.kiotviet.vn/api</arg>
+<arg>ZONE8=https://auto8.kiotviet.vn/api</arg>
+<arg>ZONE9=https://auto9.kiotviet.vn/api</arg>
+<arg>ZONE10=https://auto10.kiotviet.vn/api</arg>
+<arg>ZONE11=https://auto11.kiotviet.vn/api</arg>
+<arg>ZONE12=https://auto12.kiotviet.vn/api</arg>
+<arg>ZONE13=https://auto13.kiotviet.vn/api</arg>
+<arg>ZONE14=https://auto14.kiotviet.vn/api</arg>
+<arg>ZONE17=https://auto17.kiotviet.vn/api</arg>
+<arg>ZONE18=https://auto18.kiotviet.vn/api</arg>
+<arg>ZONE19=https://auto19.kiotviet.vn/api</arg>
+<arg>ZONE20=https://auto20.kiotviet.vn/api</arg>
+<arg>ZONE21=https://auto21.kiotviet.vn/api</arg>
+<arg>ZONE24=https://auto24.kiotviet.vn/api</arg>
+<arg>ZONE26=https://auto26.kiotviet.vn/api</arg>
+<arg>LD=https://autoloda.kiotviet.vn/api</arg>
+<arg>DR=https://autotestdr.kiotviet.vn/api</arg>
+<arg>59922=https://auto59925.kvpos.com:59922/api</arg>
+<arg>59925=https://auto59925.kvpos.com:59925/api</arg>
+<arg>59909=https://autotest.kvpos.com:59909/api</arg>
+<arg>59927=https://auto59927.kvpos.com:59927/api</arg>
+<arg>59920=https://auto59920.kvpos.com:59920/api</arg>
+<arg>59912=https://auto59912.kvpos.com:59912/api</arg>
+<arg>59913=https://auto59913.kvpos.com:59913//api</arg>
+<arg>ML=https://autocheck.kiotviet.vn/api</arg>
+<arg>NT=https://autonhathuoc1.kiotviet.vn/api</arg>
+<arg>FNB=https://fnb.kiotviet.vn/api</arg>
+<arg>59916=https://auto59916.kvpos.com:59916/api</arg>
+<arg>CS=https://auto231.kiotviet.vn/api</arg>
+<arg>59511=https://fnb.kvpos.com:59511/api</arg>
+<arg>59923=https://autotmdt59910.kvpos.com:59923/api</arg>
+<arg>59517=https://fnb.kvpos.com:59517/api</arg>
+<arg>59924=https://auto59924.kvpos.com:59924/api</arg>
+<arg>59919=https://auto9019.kvpos.com:59919/api</arg>
+<arg>59918=https://auto59918.kvpos.com:59918/api</arg>
+<arg>9009=https://auto9009.kvpos.com:9009/api</arg>
+<arg>9001=https://auto9001.kvpos.com:9001/api</arg>
+<arg>NHIEUDL=https://nhieudata59922.kvpos.com:59922/api</arg>
+<arg>ZONE29=https://auto29.kiotviet.vn/api</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<msg timestamp="20210927 17:24:26.841" level="INFO">${DICT_API_URL} = {'live1': 'https://autobot.kiotviet.vn/api', 'live2': 'https://autoto.kiotviet.vn/api', 'live3': 'https://autobot2.kiotviet.vn/api', 'live4': 'https://autobot3.kiotviet.vn/api', 'ZONE1': 'https://auto...</msg>
+<status status="PASS" starttime="20210927 17:24:26.840" endtime="20210927 17:24:26.841"/>
+</kw>
+<kw name="Create Dictionary" library="BuiltIn">
+<var>${DICT_RETAILER_NAME}</var>
+<arg>live1=autobot</arg>
+<arg>live2=autoto</arg>
+<arg>live3=autobot2</arg>
+<arg>live4=autobot3</arg>
+<arg>ZONE1=auto1</arg>
+<arg>ZONE2=auto2</arg>
+<arg>ZONE3=auto3</arg>
+<arg>ZONE4=auto4</arg>
+<arg>ZONE5=auto5</arg>
+<arg>ZONE6=auto6</arg>
+<arg>ZONE8=auto8</arg>
+<arg>ZONE9=auto9</arg>
+<arg>ZONE10=auto10</arg>
+<arg>ZONE11=auto11</arg>
+<arg>ZONE12=auto12</arg>
+<arg>ZONE13=auto13</arg>
+<arg>ZONE14=auto14</arg>
+<arg>ZONE17=auto17</arg>
+<arg>ZONE18=auto18</arg>
+<arg>ZONE19=auto19</arg>
+<arg>ZONE20=auto20</arg>
+<arg>ZONE21=auto21</arg>
+<arg>ZONE24=auto24</arg>
+<arg>ZONE26=auto26</arg>
+<arg>LD=autoloda</arg>
+<arg>DR=autotestdr</arg>
+<arg>59922=auto59925</arg>
+<arg>59925=auto59925</arg>
+<arg>59909=autotest</arg>
+<arg>59927=auto59927</arg>
+<arg>59920=auto59920</arg>
+<arg>59912=auto59912</arg>
+<arg>59913=auto59913</arg>
+<arg>ML=autocheck</arg>
+<arg>NT=autonhathuoc1</arg>
+<arg>FNB=autotestfnb</arg>
+<arg>59916=auto59916</arg>
+<arg>CS=auto231</arg>
+<arg>59511=auto59511</arg>
+<arg>59923=autotmdt59910</arg>
+<arg>59517=auto59517</arg>
+<arg>59924=auto59924</arg>
+<arg>59919=auto9019</arg>
+<arg>59918=auto59918</arg>
+<arg>9009=auto9009</arg>
+<arg>9001=auto9001</arg>
+<arg>NHIEUDL=nhieudata59922</arg>
+<arg>ZONE29=auto29</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<msg timestamp="20210927 17:24:26.842" level="INFO">${DICT_RETAILER_NAME} = {'live1': 'autobot', 'live2': 'autoto', 'live3': 'autobot2', 'live4': 'autobot3', 'ZONE1': 'auto1', 'ZONE2': 'auto2', 'ZONE3': 'auto3', 'ZONE4': 'auto4', 'ZONE5': 'auto5', 'ZONE6': 'auto6', 'ZONE8': '...</msg>
+<status status="PASS" starttime="20210927 17:24:26.841" endtime="20210927 17:24:26.842"/>
+</kw>
+<kw name="Create Dictionary" library="BuiltIn">
+<var>${DICT_BRANCH_ID}</var>
+<arg>live1=62644</arg>
+<arg>live2=74831</arg>
+<arg>live3=11352</arg>
+<arg>live4=32224</arg>
+<arg>ZONE1=172786</arg>
+<arg>ZONE2=85976</arg>
+<arg>ZONE3=152624</arg>
+<arg>ZONE4=201570</arg>
+<arg>ZONE5=50018</arg>
+<arg>ZONE6=80994</arg>
+<arg>ZONE8=76246</arg>
+<arg>ZONE9=138</arg>
+<arg>ZONE10=30530</arg>
+<arg>ZONE11=76360</arg>
+<arg>ZONE12=181235</arg>
+<arg>ZONE13=43334</arg>
+<arg>ZONE14=110843</arg>
+<arg>ZONE17=63219</arg>
+<arg>ZONE18=8309</arg>
+<arg>ZONE19=48009</arg>
+<arg>ZONE20=64629</arg>
+<arg>ZONE21=14</arg>
+<arg>ZONE24=46988</arg>
+<arg>ZONE26=35</arg>
+<arg>LD=11889</arg>
+<arg>DR=28</arg>
+<arg>59922=35</arg>
+<arg>59925=35</arg>
+<arg>59909=1184</arg>
+<arg>59927=1016</arg>
+<arg>59920=15359</arg>
+<arg>59912=3873</arg>
+<arg>59913=5572</arg>
+<arg>ML=4114</arg>
+<arg>NT=9459</arg>
+<arg>FNB=17050</arg>
+<arg>59916=6077</arg>
+<arg>CS=14</arg>
+<arg>59511=7160</arg>
+<arg>59923=14</arg>
+<arg>59517=7395</arg>
+<arg>59924=17297</arg>
+<arg>59919=14097</arg>
+<arg>59918=22167</arg>
+<arg>9009=14739</arg>
+<arg>9001=15315</arg>
+<arg>NHIEUDL=10691</arg>
+<arg>ZONE29=3241</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<msg timestamp="20210927 17:24:26.844" level="INFO">${DICT_BRANCH_ID} = {'live1': '62644', 'live2': '74831', 'live3': '11352', 'live4': '32224', 'ZONE1': '172786', 'ZONE2': '85976', 'ZONE3': '152624', 'ZONE4': '201570', 'ZONE5': '50018', 'ZONE6': '80994', 'ZONE8': '76246'...</msg>
+<status status="PASS" starttime="20210927 17:24:26.843" endtime="20210927 17:24:26.844"/>
+</kw>
+<kw name="Create Dictionary" library="BuiltIn">
+<var>${DICT_LATESTBRANCH}</var>
+<arg>live1=LatestBranch_294113_172395</arg>
+<arg>live2=LatestBranch_307027_201567</arg>
+<arg>live3=LatestBranch_437336_20447</arg>
+<arg>live4=LatestBranch_764833_61034</arg>
+<arg>ZONE1=LatestBranch_366420_441968</arg>
+<arg>ZONE2=LatestBranch_366521_196750</arg>
+<arg>ZONE3=LatestBranch_366523_386013</arg>
+<arg>ZONE4=LatestBranch_366526_492065</arg>
+<arg>ZONE5=LatestBranch_366528_160324</arg>
+<arg>ZONE6=LatestBranch_364689_192226</arg>
+<arg>ZONE8=LatestBranch_366532_225382</arg>
+<arg>ZONE9=LatestBranch_364685_1784</arg>
+<arg>ZONE10=LatestBranch_388337_65584</arg>
+<arg>ZONE11=LatestBranch_366647_226492</arg>
+<arg>ZONE12=LatestBranch_339758_438680</arg>
+<arg>ZONE13=LatestBranch_614772_84572</arg>
+<arg>ZONE14=LatestBranch_614773_223338</arg>
+<arg>ZONE17=LatestBranch_614774_120324</arg>
+<arg>ZONE18=LatestBranch_561711_18176</arg>
+<arg>ZONE19=LatestBranch_559564_100334</arg>
+<arg>ZONE20=LatestBranch_415547_110623</arg>
+<arg>ZONE21=LatestBranch_425301_29</arg>
+<arg>ZONE24=LatestBranch_683557_106871</arg>
+<arg>ZONE26=LatestBranch_725753_60</arg>
+<arg>LD=LatestBranch_437946_21557</arg>
+<arg>DR=LatestBranch_526696_44</arg>
+<arg>59922=LatestBranch_19_47</arg>
+<arg>59925=LatestBranch_19_47</arg>
+<arg>59909=LatestBranch_279846_10752</arg>
+<arg>59927=LatestBranch_523851_10030</arg>
+<arg>59920=LatestBranch_391425_153582</arg>
+<arg>59912=LatestBranch_1007125_25168</arg>
+<arg>59913=LatestBranch_636438_53085</arg>
+<arg>ML=LatestBranch_634535_16640</arg>
+<arg>NT=LatestBranch_663303_20988</arg>
+<arg>FNB=LatestBranch_678521_36317</arg>
+<arg>59916=LatestBranch_386330_90282</arg>
+<arg>CS=LatestBranch_698269_29</arg>
+<arg>59511=LatestBranch_386331_82001</arg>
+<arg>59923=LatestBranch_384313_140323</arg>
+<arg>59517=LatestBranch_583284_130900</arg>
+<arg>59924=LatestBranch_15143_170278</arg>
+<arg>59919=LatestBranch_433237_162865</arg>
+<arg>59918=LatestBranch_308164_213837</arg>
+<arg>9009=LatestBranch_20201_160824</arg>
+<arg>PRELIVE=LatestBranch_20_8</arg>
+<arg>9001=LatestBranch_18117_160376</arg>
+<arg>ZONE29=LatestBranch_833753_6101</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<msg timestamp="20210927 17:24:26.845" level="INFO">${DICT_LATESTBRANCH} = {'live1': 'LatestBranch_294113_172395', 'live2': 'LatestBranch_307027_201567', 'live3': 'LatestBranch_437336_20447', 'live4': 'LatestBranch_764833_61034', 'ZONE1': 'LatestBranch_366420_441968', 'ZONE2...</msg>
+<status status="PASS" starttime="20210927 17:24:26.844" endtime="20210927 17:24:26.845"/>
+</kw>
+<kw name="Create Dictionary" library="BuiltIn">
+<var>${DICT_URL}</var>
+<arg>live1=https://autobot.kiotviet.vn</arg>
+<arg>live2=https://autoto.kiotviet.vn</arg>
+<arg>live3=https://autobot2.kiotviet.vn</arg>
+<arg>live4=https://autobot3.kiotviet.vn</arg>
+<arg>ZONE1=https://auto1.kiotviet.vn</arg>
+<arg>ZONE2=https://auto2.kiotviet.vn</arg>
+<arg>ZONE3=https://auto3.kiotviet.vn</arg>
+<arg>ZONE4=https://auto4.kiotviet.vn</arg>
+<arg>ZONE5=https://auto5.kiotviet.vn</arg>
+<arg>ZONE6=https://auto6.kiotviet.vn</arg>
+<arg>ZONE8=https://auto8.kiotviet.vn</arg>
+<arg>ZONE9=https://auto9.kiotviet.vn</arg>
+<arg>ZONE10=https://auto10.kiotviet.vn</arg>
+<arg>ZONE11=https://auto11.kiotviet.vn</arg>
+<arg>ZONE12=https://auto12.kiotviet.vn</arg>
+<arg>ZONE13=https://auto13.kiotviet.vn</arg>
+<arg>ZONE14=https://auto14.kiotviet.vn</arg>
+<arg>ZONE17=https://auto17.kiotviet.vn</arg>
+<arg>ZONE18=https://auto18.kiotviet.vn</arg>
+<arg>ZONE19=https://auto19.kiotviet.vn</arg>
+<arg>ZONE20=https://auto20.kiotviet.vn</arg>
+<arg>ZONE21=https://auto21.kiotviet.vn</arg>
+<arg>ZONE24=https://auto24.kiotviet.vn</arg>
+<arg>ZONE26=https://auto26.kiotviet.vn</arg>
+<arg>LD=https://autoloda.kiotviet.vn</arg>
+<arg>DR=https://autotestdr.kiotviet.vn</arg>
+<arg>59922=https://auto59925.kvpos.com:59922</arg>
+<arg>59925=https://auto59925.kvpos.com:59925</arg>
+<arg>59909=https://autotest.kvpos.com:59909</arg>
+<arg>59927=https://auto59927.kvpos.com:59927</arg>
+<arg>59920=https://auto59920.kvpos.com:59920</arg>
+<arg>59912=https://auto59912.kvpos.com:59912</arg>
+<arg>59913=https://auto59913.kvpos.com:59913</arg>
+<arg>ML=https://autocheck.kiotviet.vn</arg>
+<arg>NT=https://autonhathuoc1.kiotviet.vn</arg>
+<arg>FNB=https://fnb.kiotviet.vn</arg>
+<arg>59916=https://auto59916.kvpos.com:59916</arg>
+<arg>CS=https://auto231.kiotviet.vn</arg>
+<arg>59511=https://fnb.kvpos.com:59511</arg>
+<arg>59923=https://autotmdt59910.kvpos.com:59923</arg>
+<arg>59517=https://fnb.kvpos.com:59517</arg>
+<arg>59924=https://auto59924.kvpos.com:59924</arg>
+<arg>59919=https://auto9019.kvpos.com:59919</arg>
+<arg>59918=https://auto59918.kvpos.com:59918</arg>
+<arg>9009=https://auto9009.kvpos.com:9009</arg>
+<arg>PRELIVE=https://autoprelive1.kiotviet.fun</arg>
+<arg>9001=https://auto9001.kvpos.com:9001</arg>
+<arg>ZONE29=https://auto29.kiotviet.vn</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<msg timestamp="20210927 17:24:26.846" level="INFO">${DICT_URL} = {'live1': 'https://autobot.kiotviet.vn', 'live2': 'https://autoto.kiotviet.vn', 'live3': 'https://autobot2.kiotviet.vn', 'live4': 'https://autobot3.kiotviet.vn', 'ZONE1': 'https://auto1.kiotviet.vn', ...</msg>
+<status status="PASS" starttime="20210927 17:24:26.845" endtime="20210927 17:24:26.846"/>
+</kw>
+<kw name="Create Dictionary" library="BuiltIn">
+<var>${DICT_ADMIN}</var>
+<arg>live1=admin</arg>
+<arg>live2=admin</arg>
+<arg>live3=admin</arg>
+<arg>live4=admin</arg>
+<arg>ZONE1=admin</arg>
+<arg>ZONE2=admin</arg>
+<arg>ZONE3=admin</arg>
+<arg>ZONE4=admin</arg>
+<arg>ZONE5=admin</arg>
+<arg>ZONE6=admin</arg>
+<arg>ZONE8=admin</arg>
+<arg>ZONE9=admin</arg>
+<arg>ZONE10=admin</arg>
+<arg>ZONE11=admin</arg>
+<arg>ZONE12=admin</arg>
+<arg>ZONE13=admin</arg>
+<arg>ZONE14=admin</arg>
+<arg>ZONE17=admin</arg>
+<arg>ZONE18=admin</arg>
+<arg>ZONE19=admin</arg>
+<arg>ZONE20=admin</arg>
+<arg>ZONE21=admin</arg>
+<arg>ZONE24=admin</arg>
+<arg>ZONE26=admin</arg>
+<arg>LD=admin</arg>
+<arg>DR=admin</arg>
+<arg>59922=admin</arg>
+<arg>59925=admin</arg>
+<arg>59909=admin</arg>
+<arg>59927=admin</arg>
+<arg>59920=admin</arg>
+<arg>59912=admin</arg>
+<arg>59913=admin</arg>
+<arg>ML=admin</arg>
+<arg>NT=admin</arg>
+<arg>FNB=admin</arg>
+<arg>59916=admin</arg>
+<arg>CS=admin</arg>
+<arg>59511=admin</arg>
+<arg>59923=admin</arg>
+<arg>59517=admin</arg>
+<arg>59924=admin</arg>
+<arg>59919=admin</arg>
+<arg>59918=admin</arg>
+<arg>9009=admin</arg>
+<arg>PRELIVE=admin</arg>
+<arg>9001=admin</arg>
+<arg>ZONE29=admin</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<msg timestamp="20210927 17:24:26.848" level="INFO">${DICT_ADMIN} = {'live1': 'admin', 'live2': 'admin', 'live3': 'admin', 'live4': 'admin', 'ZONE1': 'admin', 'ZONE2': 'admin', 'ZONE3': 'admin', 'ZONE4': 'admin', 'ZONE5': 'admin', 'ZONE6': 'admin', 'ZONE8': 'admin', '...</msg>
+<status status="PASS" starttime="20210927 17:24:26.847" endtime="20210927 17:24:26.848"/>
+</kw>
+<kw name="Create Dictionary" library="BuiltIn">
+<var>${DICT_USER}</var>
+<arg>live1=admin</arg>
+<arg>live2=admin</arg>
+<arg>live3=tester</arg>
+<arg>live4=admin</arg>
+<arg>ZONE1=tester</arg>
+<arg>ZONE2=tester</arg>
+<arg>ZONE3=tester</arg>
+<arg>ZONE4=tester</arg>
+<arg>ZONE5=tester</arg>
+<arg>ZONE6=tester</arg>
+<arg>ZONE8=tester</arg>
+<arg>ZONE9=tester</arg>
+<arg>ZONE10=tester</arg>
+<arg>ZONE11=tester</arg>
+<arg>ZONE12=tester</arg>
+<arg>ZONE13=tester</arg>
+<arg>ZONE14=tester</arg>
+<arg>ZONE17=tester</arg>
+<arg>ZONE18=tester</arg>
+<arg>ZONE19=tester</arg>
+<arg>ZONE20=tester</arg>
+<arg>ZONE21=tester</arg>
+<arg>ZONE24=tester</arg>
+<arg>ZONE26=tester</arg>
+<arg>LD=tester</arg>
+<arg>DR=tester</arg>
+<arg>59922=tester</arg>
+<arg>59925=tester</arg>
+<arg>59909=tester</arg>
+<arg>59927=tester</arg>
+<arg>59920=tester</arg>
+<arg>59912=tester</arg>
+<arg>59913=tester</arg>
+<arg>ML=admin</arg>
+<arg>NT=admin</arg>
+<arg>FNB=admin</arg>
+<arg>59916=admin</arg>
+<arg>CS=tester</arg>
+<arg>59511=admin</arg>
+<arg>59923=admin</arg>
+<arg>59517=admin</arg>
+<arg>59924=tester</arg>
+<arg>59919=tester</arg>
+<arg>59918=tester</arg>
+<arg>9009=tester</arg>
+<arg>PRELIVE=admin</arg>
+<arg>9001=tester</arg>
+<arg>ZONE29=admin</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<msg timestamp="20210927 17:24:26.849" level="INFO">${DICT_USER} = {'live1': 'admin', 'live2': 'admin', 'live3': 'tester', 'live4': 'admin', 'ZONE1': 'tester', 'ZONE2': 'tester', 'ZONE3': 'tester', 'ZONE4': 'tester', 'ZONE5': 'tester', 'ZONE6': 'tester', 'ZONE8': 'te...</msg>
+<status status="PASS" starttime="20210927 17:24:26.848" endtime="20210927 17:24:26.849"/>
+</kw>
+<kw name="Create Dictionary" library="BuiltIn">
+<var>${DICT_PASSWORD}</var>
+<arg>live1=123</arg>
+<arg>live2=123</arg>
+<arg>live3=123</arg>
+<arg>live4=123</arg>
+<arg>ZONE1=123</arg>
+<arg>ZONE2=123</arg>
+<arg>ZONE3=123</arg>
+<arg>ZONE4=123</arg>
+<arg>ZONE5=123</arg>
+<arg>ZONE6=123</arg>
+<arg>ZONE8=123</arg>
+<arg>ZONE9=123</arg>
+<arg>ZONE10=123</arg>
+<arg>ZONE11=123</arg>
+<arg>ZONE12=123</arg>
+<arg>ZONE13=123</arg>
+<arg>ZONE14=123</arg>
+<arg>ZONE17=123</arg>
+<arg>ZONE18=123</arg>
+<arg>ZONE19=123</arg>
+<arg>ZONE20=123</arg>
+<arg>ZONE21=123</arg>
+<arg>ZONE24=123</arg>
+<arg>ZONE26=123</arg>
+<arg>LD=123</arg>
+<arg>DR=123</arg>
+<arg>59922=123</arg>
+<arg>59925=123</arg>
+<arg>59909=123</arg>
+<arg>59927=123</arg>
+<arg>59920=123</arg>
+<arg>59912=123</arg>
+<arg>59913=123</arg>
+<arg>ML=123</arg>
+<arg>NT=123</arg>
+<arg>FNB=123</arg>
+<arg>59916=123</arg>
+<arg>CS=123</arg>
+<arg>59511=123</arg>
+<arg>59923=123</arg>
+<arg>59517=123</arg>
+<arg>59924=123</arg>
+<arg>59919=123</arg>
+<arg>59918=123</arg>
+<arg>9009=123</arg>
+<arg>PRELIVE=123</arg>
+<arg>9001=123</arg>
+<arg>ZONE29=123</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<msg timestamp="20210927 17:24:26.851" level="INFO">${DICT_PASSWORD} = {'live1': '123', 'live2': '123', 'live3': '123', 'live4': '123', 'ZONE1': '123', 'ZONE2': '123', 'ZONE3': '123', 'ZONE4': '123', 'ZONE5': '123', 'ZONE6': '123', 'ZONE8': '123', 'ZONE9': '123', 'ZONE10...</msg>
+<status status="PASS" starttime="20210927 17:24:26.850" endtime="20210927 17:24:26.851"/>
+</kw>
+<kw name="Create Dictionary" library="BuiltIn">
+<var>${DICT_SALE_API_URL}</var>
+<arg>live1=https://sale.kiotapi.com/api</arg>
+<arg>live2=https://sale.kiotapi.com/api</arg>
+<arg>live3=https://sale.kiotapi.com/api</arg>
+<arg>live4=https://sale.kiotapi.com/api</arg>
+<arg>ZONE1=https://sale.kiotapi.com/api</arg>
+<arg>ZONE2=https://sale.kiotapi.com/api</arg>
+<arg>ZONE3=https://sale.kiotapi.com/api</arg>
+<arg>ZONE4=https://sale.kiotapi.com/api</arg>
+<arg>ZONE5=https://sale.kiotapi.com/api</arg>
+<arg>ZONE6=https://sale.kiotapi.com/api</arg>
+<arg>ZONE8=https://sale.kiotapi.com/api</arg>
+<arg>ZONE9=https://sale.kiotapi.com/api</arg>
+<arg>ZONE10=https://sale.kiotapi.com/api</arg>
+<arg>ZONE11=https://sale.kiotapi.com/api</arg>
+<arg>ZONE12=https://sale.kiotapi.com/api</arg>
+<arg>ZONE13=https://sale.kiotapi.com/api</arg>
+<arg>ZONE14=https://sale.kiotapi.com/api</arg>
+<arg>ZONE17=https://sale.kiotapi.com/api</arg>
+<arg>ZONE18=https://sale.kiotapi.com/api</arg>
+<arg>ZONE19=https://sale.kiotapi.com/api</arg>
+<arg>ZONE20=https://sale.kiotapi.com/api</arg>
+<arg>ZONE21=https://sale.kiotapi.com/api</arg>
+<arg>ZONE24=https://sale.kiotapi.com/api</arg>
+<arg>ZONE26=https://sale.kiotapi.com/api</arg>
+<arg>LD=https://sale.kiotapi.com/api</arg>
+<arg>DR=https://sale.kiotapi.com/api</arg>
+<arg>59922=https://kvpos.com:59322/api</arg>
+<arg>59925=https://kvpos.com:54925/api</arg>
+<arg>59909=https://autotest.kvpos.com:59909/api</arg>
+<arg>59927=https://saleapi.kvpos.com:59327/api</arg>
+<arg>59920=https://auto59920.kvpos.com:59920/api</arg>
+<arg>59912=https://auto59912.kvpos.com:59912/api</arg>
+<arg>59913=https://auto59913.kvpos.com:59913/api</arg>
+<arg>ML=https://sale.kiotapi.com/api</arg>
+<arg>NT=https://sale.kiotapi.com/api</arg>
+<arg>FNB=https://fnb.kiotviet.vn/api</arg>
+<arg>59916=https://kvpos.com:59316/api</arg>
+<arg>CS=https://sale.kiotapi.com/api</arg>
+<arg>59511=https://fnb.kvpos.com:59511/api</arg>
+<arg>59923=https://autotmdt59910.kvpos.com:59923/api</arg>
+<arg>59517=https://fnb.kvpos.com:59517/api</arg>
+<arg>59924=https://kvpos.com:59324/api</arg>
+<arg>59919=https://auto9019.kvpos.com:59919/api</arg>
+<arg>59918=https://auto59918.kvpos.com:59918/api</arg>
+<arg>9009=https://auto9009.kvpos.com:9009/api</arg>
+<arg>PRELIVE=https://sale.kiotviet.fun/api</arg>
+<arg>9001=https://auto9001.kvpos.com:9001/api</arg>
+<arg>ZONE29=https://sale.kiotapi.com/api</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<msg timestamp="20210927 17:24:26.852" level="INFO">${DICT_SALE_API_URL} = {'live1': 'https://sale.kiotapi.com/api', 'live2': 'https://sale.kiotapi.com/api', 'live3': 'https://sale.kiotapi.com/api', 'live4': 'https://sale.kiotapi.com/api', 'ZONE1': 'https://sale.kiotapi.com/...</msg>
+<status status="PASS" starttime="20210927 17:24:26.851" endtime="20210927 17:24:26.852"/>
+</kw>
+<kw name="Create Dictionary" library="BuiltIn">
+<var>${DICT_PROMO_API}</var>
+<arg>live1=https://promotion.kiotapi.com/api</arg>
+<arg>live2=https://promotion.kiotapi.com/api</arg>
+<arg>live3=https://promotion.kiotapi.com/api</arg>
+<arg>live4=https://promotion.kiotapi.com/api</arg>
+<arg>ZONE1=https://promotion.kiotapi.com/api</arg>
+<arg>ZONE2=https://promotion.kiotapi.com/api</arg>
+<arg>ZONE3=https://promotion.kiotapi.com/api</arg>
+<arg>ZONE4=https://promotion.kiotapi.com/api</arg>
+<arg>ZONE5=https://promotion.kiotapi.com/api</arg>
+<arg>ZONE6=https://promotion.kiotapi.com/api</arg>
+<arg>ZONE8=https://promotion.kiotapi.com/api</arg>
+<arg>ZONE9=https://api-promotion2.kiotviet.vn/api</arg>
+<arg>ZONE10=https://promotion.kiotapi.com/api</arg>
+<arg>ZONE11=https://promotion.kiotapi.com/api</arg>
+<arg>ZONE12=https://promotion.kiotapi.com/api</arg>
+<arg>ZONE13=https://promotion.kiotapi.com/api</arg>
+<arg>ZONE14=https://promotion.kiotapi.com/api</arg>
+<arg>ZONE17=https://promotion.kiotapi.com/api</arg>
+<arg>ZONE18=https://promotion.kiotapi.com/api</arg>
+<arg>ZONE19=https://promotion.kiotapi.com/api</arg>
+<arg>ZONE20=https://promotion.kiotapi.com/api</arg>
+<arg>ZONE21=https://promotion.kiotapi.com/api</arg>
+<arg>ZONE24=https://promotion.kiotapi.com/api</arg>
+<arg>ZONE26=https://promotion.kiotapi.com/api</arg>
+<arg>LD=https://promotion.kiotapi.com/api</arg>
+<arg>DR=https://promotion.kiotapi.com/api</arg>
+<arg>59922=https://kvpos.com:53222/api</arg>
+<arg>59925=https://kvpos.com:53225/api</arg>
+<arg>59909=https://kvpos.com:53209/api</arg>
+<arg>59927=https://kvpos.com:53227/api</arg>
+<arg>59920=https://kvpos.com:53220/api</arg>
+<arg>59912=https://kvpos.com:53212/api</arg>
+<arg>59913=https://kvpos.com:53213/api</arg>
+<arg>59916=https://promotionhcm.kvpos.com:9000/api</arg>
+<arg>CS=https://promotion.kiotapi.com/api</arg>
+<arg>ML=https://promotion.kiotapi.com/api</arg>
+<arg>NT=https://promotion.kiotapi.com/api</arg>
+<arg>FNB=https://promotion.kiotapi.com/api</arg>
+<arg>59511=https://fnb.kvpos.com:59511/api</arg>
+<arg>59923=https://kvpos.com:3209/api</arg>
+<arg>59517=https://promotion.kiotapi.com/api</arg>
+<arg>59924=https://kvpos.com:53224/api</arg>
+<arg>59919=https://kvpos.com:53209/api</arg>
+<arg>59918=https://kvpos.com:53218/api</arg>
+<arg>9009=https://promotionhcm.kvpos.com:9000/api</arg>
+<arg>PRELIVE=https://promotionapi.kiotviet.fun/api</arg>
+<arg>9001=https://promotion.kiotapi.com/api</arg>
+<arg>ZONE29=https://promotion.kiotapi.com/api</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<msg timestamp="20210927 17:24:26.854" level="INFO">${DICT_PROMO_API} = {'live1': 'https://promotion.kiotapi.com/api', 'live2': 'https://promotion.kiotapi.com/api', 'live3': 'https://promotion.kiotapi.com/api', 'live4': 'https://promotion.kiotapi.com/api', 'ZONE1': 'https...</msg>
+<status status="PASS" starttime="20210927 17:24:26.853" endtime="20210927 17:24:26.854"/>
+</kw>
+<kw name="Create Dictionary" library="BuiltIn">
+<var>${DICT_WARRANTY_API}</var>
+<arg>live1=https://api-guarantee.kiotviet.vn/api</arg>
+<arg>live2=https://api-guarantee.kiotviet.vn/api</arg>
+<arg>live3=https://api-guarantee.kiotviet.vn/api</arg>
+<arg>live4=https://api-guarantee.kiotviet.vn/api</arg>
+<arg>ZONE1=https://api-guarantee.kiotviet.vn/api</arg>
+<arg>ZONE2=https://api-guarantee.kiotviet.vn/api</arg>
+<arg>ZONE3=https://api-guarantee.kiotviet.vn/api</arg>
+<arg>ZONE4=https://api-guarantee.kiotviet.vn/api</arg>
+<arg>ZONE5=https://api-guarantee.kiotviet.vn/api</arg>
+<arg>ZONE6=https://api-guarantee.kiotviet.vn/api</arg>
+<arg>ZONE8=https://api-guarantee.kiotviet.vn/api</arg>
+<arg>ZONE9=https://api-guarantee2.kiotviet.vn/api</arg>
+<arg>ZONE10=https://api-guarantee.kiotviet.vn/api</arg>
+<arg>ZONE11=https://api-guarantee.kiotviet.vn/api</arg>
+<arg>ZONE12=https://api-guarantee.kiotviet.vn/api</arg>
+<arg>ZONE13=https://api-guarantee.kiotviet.vn/api</arg>
+<arg>ZONE14=https://api-guarantee.kiotviet.vn/api</arg>
+<arg>ZONE17=https://api-guarantee.kiotviet.vn/api</arg>
+<arg>ZONE18=https://api-guarantee.kiotviet.vn/api</arg>
+<arg>ZONE19=https://api-guarantee.kiotviet.vn/api</arg>
+<arg>ZONE20=https://api-guarantee.kiotviet.vn/api</arg>
+<arg>ZONE21=https://api-guarantee.kiotviet.vn/api</arg>
+<arg>ZONE24=https://api-guarantee.kiotviet.vn/api</arg>
+<arg>ZONE26=https://api-guarantee.kiotviet.vn/api</arg>
+<arg>LD=https://api-guarantee.kiotviet.vn/api</arg>
+<arg>DR=https://api-guarantee.kiotviet.vn/api</arg>
+<arg>59922=https://kvpos.com:53322/api</arg>
+<arg>59925=https://kvpos.com:53325/api</arg>
+<arg>59909=https://kvpos.com:53309/api</arg>
+<arg>59927=https://kvpos.com:53227/api</arg>
+<arg>59920=https://kvpos.com:53220/api</arg>
+<arg>59912=https://kvpos.com:53312/api</arg>
+<arg>59913=https://kvpos.com:53313/api</arg>
+<arg>ML=https://api-guarantee.kiotviet.vn/api</arg>
+<arg>NT=https://api-guarantee.kiotviet.vn/api</arg>
+<arg>FNB=https://api-guarantee.kiotviet.vn/api</arg>
+<arg>59916=https://warrantyhcm.kvpos.com:9000/api</arg>
+<arg>CS=https://api-guarantee.kiotviet.vn/api</arg>
+<arg>59511=https://fnb.kvpos.com:59511/api</arg>
+<arg>59923=https://kvpos.com:53310/api</arg>
+<arg>59517=https://api-guarantee.kiotviet.vn/api</arg>
+<arg>59924=https://kvpos.com:53324/api</arg>
+<arg>59919=https://kvpos.com:53309/api</arg>
+<arg>59918=https://kvpos.com:53318/api</arg>
+<arg>9009=https://warrantyhcm.kvpos.com:9000/api</arg>
+<arg>PRELIVE=https://guaranteeapi.kiotviet.fun/api</arg>
+<arg>9001=https://api-guarantee.kiotviet.vn/api</arg>
+<arg>ZONE29=https://api-guarantee.kiotviet.vn/api</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<msg timestamp="20210927 17:24:26.855" level="INFO">${DICT_WARRANTY_API} = {'live1': 'https://api-guarantee.kiotviet.vn/api', 'live2': 'https://api-guarantee.kiotviet.vn/api', 'live3': 'https://api-guarantee.kiotviet.vn/api', 'live4': 'https://api-guarantee.kiotviet.vn/api',...</msg>
+<status status="PASS" starttime="20210927 17:24:26.854" endtime="20210927 17:24:26.855"/>
+</kw>
+<kw name="Create Dictionary" library="BuiltIn">
+<var>${DICT_TIMESHEET_API}</var>
+<arg>live1=https://api-timesheet.kiotviet.vn</arg>
+<arg>live2=https://api-timesheet.kiotviet.vn</arg>
+<arg>live3=https://api-timesheet.kiotviet.vn</arg>
+<arg>live4=https://api-timesheet.kiotviet.vn</arg>
+<arg>ZONE1=https://api-timesheet.kiotviet.vn</arg>
+<arg>ZONE2=https://api-timesheet.kiotviet.vn</arg>
+<arg>ZONE3=https://api-timesheet.kiotviet.vn</arg>
+<arg>ZONE4=https://api-timesheet.kiotviet.vn</arg>
+<arg>ZONE5=https://api-timesheet.kiotviet.vn</arg>
+<arg>ZONE6=https://api-timesheet.kiotviet.vn</arg>
+<arg>ZONE8=https://api-timesheet.kiotviet.vn</arg>
+<arg>ZONE9=https://api-timesheet2.kiotviet.vn</arg>
+<arg>ZONE10=https://api-timesheet.kiotviet.vn</arg>
+<arg>ZONE11=https://api-timesheet.kiotviet.vn</arg>
+<arg>ZONE12=https://api-timesheet.kiotviet.vn</arg>
+<arg>ZONE13=https://api-timesheet.kiotviet.vn</arg>
+<arg>ZONE14=https://api-timesheet.kiotviet.vn</arg>
+<arg>ZONE17=https://api-timesheet.kiotviet.vn</arg>
+<arg>ZONE18=https://api-timesheet.kiotviet.vn</arg>
+<arg>ZONE19=https://api-timesheet.kiotviet.vn</arg>
+<arg>59916=https://kvpos.com:55011</arg>
+<arg>59909=https://kvpos.com:55009</arg>
+<arg>FNB=https://api-timesheet.kiotviet.vn</arg>
+<arg>ZONE20=https://api-timesheet.kiotviet.vn</arg>
+<arg>ZONE21=https://api-timesheet.kiotviet.vn</arg>
+<arg>ZONE24=https://api-timesheet.kiotviet.vn</arg>
+<arg>ZONE26=https://api-timesheet.kiotviet.vn</arg>
+<arg>LD=https://api-timesheet.kiotviet.vn</arg>
+<arg>DR=https://api-timesheet.kiotviet.vn</arg>
+<arg>NT=https://api-timesheet.kiotviet.vn</arg>
+<arg>59922=https://kvpos.com:53309/api</arg>
+<arg>CS=https://api-timesheet.kiotviet.vn</arg>
+<arg>59511=https://kvpos.com:55011</arg>
+<arg>59912=https://kvpos.com:55012</arg>
+<arg>59913=https://kvpos.com:53213</arg>
+<arg>59925=https://kvpos.com:55025</arg>
+<arg>59923=https://kvpos.com:55010</arg>
+<arg>59517=https://kvpos.com:55017</arg>
+<arg>59924=https://api-timesheet.kiotviet.vn</arg>
+<arg>59919=https://kvpos.com:53309/api</arg>
+<arg>59918=https://kvpos.com:53309/api</arg>
+<arg>9009=https://api-timesheet2.kiotviet.vn</arg>
+<arg>PRELIVE=https://timesheet.kiotviet.fun</arg>
+<arg>9001=https://api-timesheet.kiotviet.vn</arg>
+<arg>ZONE29=https://api-timesheet.kiotviet.vn</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<msg timestamp="20210927 17:24:26.857" level="INFO">${DICT_TIMESHEET_API} = {'live1': 'https://api-timesheet.kiotviet.vn', 'live2': 'https://api-timesheet.kiotviet.vn', 'live3': 'https://api-timesheet.kiotviet.vn', 'live4': 'https://api-timesheet.kiotviet.vn', 'ZONE1': 'https...</msg>
+<status status="PASS" starttime="20210927 17:24:26.856" endtime="20210927 17:24:26.857"/>
+</kw>
+<kw name="Get From Dictionary" library="Collections">
+<var>${API_URL}</var>
+<arg>${DICT_API_URL}</arg>
+<arg>${env}</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<msg timestamp="20210927 17:24:26.858" level="INFO">${API_URL} = https://autotmdt59910.kvpos.com:59923/api</msg>
+<status status="PASS" starttime="20210927 17:24:26.857" endtime="20210927 17:24:26.858"/>
+</kw>
+<kw name="Get From Dictionary" library="Collections">
+<var>${BRANCH_ID}</var>
+<arg>${DICT_BRANCH_ID}</arg>
+<arg>${env}</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<msg timestamp="20210927 17:24:26.859" level="INFO">${BRANCH_ID} = 14</msg>
+<status status="PASS" starttime="20210927 17:24:26.858" endtime="20210927 17:24:26.859"/>
+</kw>
+<kw name="Get From Dictionary" library="Collections">
+<var>${LATESTBRANCH}</var>
+<arg>${DICT_LATESTBRANCH}</arg>
+<arg>${env}</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<msg timestamp="20210927 17:24:26.860" level="INFO">${LATESTBRANCH} = LatestBranch_384313_140323</msg>
+<status status="PASS" starttime="20210927 17:24:26.859" endtime="20210927 17:24:26.860"/>
+</kw>
+<kw name="Get From Dictionary" library="Collections">
+<var>${URL}</var>
+<arg>${DICT_URL}</arg>
+<arg>${env}</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<msg timestamp="20210927 17:24:26.860" level="INFO">${URL} = https://autotmdt59910.kvpos.com:59923</msg>
+<status status="PASS" starttime="20210927 17:24:26.860" endtime="20210927 17:24:26.860"/>
+</kw>
+<kw name="Get From Dictionary" library="Collections">
+<var>${USER_ADMIN}</var>
+<arg>${DICT_ADMIN}</arg>
+<arg>${env}</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<msg timestamp="20210927 17:24:26.861" level="INFO">${USER_ADMIN} = admin</msg>
+<status status="PASS" starttime="20210927 17:24:26.861" endtime="20210927 17:24:26.861"/>
+</kw>
+<kw name="Get From Dictionary" library="Collections">
+<var>${USER_ND}</var>
+<arg>${DICT_USER}</arg>
+<arg>${env}</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<msg timestamp="20210927 17:24:26.862" level="INFO">${USER_ND} = admin</msg>
+<status status="PASS" starttime="20210927 17:24:26.861" endtime="20210927 17:24:26.862"/>
+</kw>
+<kw name="Get From Dictionary" library="Collections">
+<var>${PASSWORD}</var>
+<arg>${DICT_PASSWORD}</arg>
+<arg>${env}</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<msg timestamp="20210927 17:24:26.862" level="INFO">${PASSWORD} = 123</msg>
+<status status="PASS" starttime="20210927 17:24:26.862" endtime="20210927 17:24:26.862"/>
+</kw>
+<kw name="Get From Dictionary" library="Collections">
+<var>${RETAILER_NAME}</var>
+<arg>${DICT_RETAILER_NAME}</arg>
+<arg>${env}</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<msg timestamp="20210927 17:24:26.863" level="INFO">${RETAILER_NAME} = autotmdt59910</msg>
+<status status="PASS" starttime="20210927 17:24:26.863" endtime="20210927 17:24:26.863"/>
+</kw>
+<kw name="Get From Dictionary" library="Collections">
+<var>${SALE_API_URL}</var>
+<arg>${DICT_SALE_API_URL}</arg>
+<arg>${env}</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<msg timestamp="20210927 17:24:26.864" level="INFO">${SALE_API_URL} = https://autotmdt59910.kvpos.com:59923/api</msg>
+<status status="PASS" starttime="20210927 17:24:26.864" endtime="20210927 17:24:26.864"/>
+</kw>
+<kw name="Get From Dictionary" library="Collections">
+<var>${PROMO_API}</var>
+<arg>${DICT_PROMO_API}</arg>
+<arg>${env}</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<msg timestamp="20210927 17:24:26.865" level="INFO">${PROMO_API} = https://kvpos.com:3209/api</msg>
+<status status="PASS" starttime="20210927 17:24:26.864" endtime="20210927 17:24:26.865"/>
+</kw>
+<kw name="Get From Dictionary" library="Collections">
+<var>${WARRANTY_API}</var>
+<arg>${DICT_WARRANTY_API}</arg>
+<arg>${env}</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<msg timestamp="20210927 17:24:26.866" level="INFO">${WARRANTY_API} = https://kvpos.com:53310/api</msg>
+<status status="PASS" starttime="20210927 17:24:26.865" endtime="20210927 17:24:26.866"/>
+</kw>
+<kw name="Get From Dictionary" library="Collections">
+<var>${TIMESHEET_API}</var>
+<arg>${DICT_TIMESHEET_API}</arg>
+<arg>${env}</arg>
+<doc>Returns a value from the given ``dictionary`` based on the given ``key``.</doc>
+<msg timestamp="20210927 17:24:26.867" level="INFO">${TIMESHEET_API} = https://kvpos.com:55010</msg>
+<status status="PASS" starttime="20210927 17:24:26.866" endtime="20210927 17:24:26.867"/>
+</kw>
+<kw name="Set Global Variable" library="BuiltIn">
+<arg>\${BROWSER}</arg>
+<arg>Chrome</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<msg timestamp="20210927 17:24:26.868" level="INFO">${BROWSER} = Chrome</msg>
+<status status="PASS" starttime="20210927 17:24:26.867" endtime="20210927 17:24:26.868"/>
+</kw>
+<kw name="Set Global Variable" library="BuiltIn">
+<arg>\${API_URL}</arg>
+<arg>${API_URL}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<msg timestamp="20210927 17:24:26.869" level="INFO">${API_URL} = https://autotmdt59910.kvpos.com:59923/api</msg>
+<status status="PASS" starttime="20210927 17:24:26.869" endtime="20210927 17:24:26.869"/>
+</kw>
+<kw name="Set Global Variable" library="BuiltIn">
+<arg>\${BRANCH_ID}</arg>
+<arg>${BRANCH_ID}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<msg timestamp="20210927 17:24:26.870" level="INFO">${BRANCH_ID} = 14</msg>
+<status status="PASS" starttime="20210927 17:24:26.870" endtime="20210927 17:24:26.870"/>
+</kw>
+<kw name="Set Global Variable" library="BuiltIn">
+<arg>\${LATESTBRANCH}</arg>
+<arg>${LATESTBRANCH}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<msg timestamp="20210927 17:24:26.871" level="INFO">${LATESTBRANCH} = LatestBranch_384313_140323</msg>
+<status status="PASS" starttime="20210927 17:24:26.871" endtime="20210927 17:24:26.871"/>
+</kw>
+<kw name="Set Global Variable" library="BuiltIn">
+<arg>\${URL}</arg>
+<arg>${URL}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<msg timestamp="20210927 17:24:26.872" level="INFO">${URL} = https://autotmdt59910.kvpos.com:59923</msg>
+<status status="PASS" starttime="20210927 17:24:26.871" endtime="20210927 17:24:26.872"/>
+</kw>
+<kw name="Run Keyword If" library="BuiltIn">
+<arg>'${account}'=='admin'</arg>
+<arg>Set Global Variable</arg>
+<arg>\${USER_NAME}</arg>
+<arg>${USER_ADMIN}</arg>
+<arg>ELSE</arg>
+<arg>Set Global Variable</arg>
+<arg>\${USER_NAME}</arg>
+<arg>${USER_ND}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<kw name="Set Global Variable" library="BuiltIn">
+<arg>\${USER_NAME}</arg>
+<arg>${USER_ADMIN}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<msg timestamp="20210927 17:24:26.873" level="INFO">${USER_NAME} = admin</msg>
+<status status="PASS" starttime="20210927 17:24:26.873" endtime="20210927 17:24:26.873"/>
+</kw>
+<status status="PASS" starttime="20210927 17:24:26.872" endtime="20210927 17:24:26.874"/>
+</kw>
+<kw name="Set Global Variable" library="BuiltIn">
+<arg>\${USER_ADMIN}</arg>
+<arg>${USER_ADMIN}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<msg timestamp="20210927 17:24:26.874" level="INFO">${USER_ADMIN} = admin</msg>
+<status status="PASS" starttime="20210927 17:24:26.874" endtime="20210927 17:24:26.874"/>
+</kw>
+<kw name="Set Global Variable" library="BuiltIn">
+<arg>\${PASSWORD}</arg>
+<arg>${PASSWORD}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<msg timestamp="20210927 17:24:26.875" level="INFO">${PASSWORD} = 123</msg>
+<status status="PASS" starttime="20210927 17:24:26.875" endtime="20210927 17:24:26.875"/>
+</kw>
+<kw name="Set Global Variable" library="BuiltIn">
+<arg>\${REMOTE_URL}</arg>
+<arg>${remote}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<msg timestamp="20210927 17:24:26.876" level="INFO">${REMOTE_URL} = http://192.168.133.25:4444/wd/hub</msg>
+<status status="PASS" starttime="20210927 17:24:26.876" endtime="20210927 17:24:26.876"/>
+</kw>
+<kw name="Set Global Variable" library="BuiltIn">
+<arg>\${RETAILER_NAME}</arg>
+<arg>${RETAILER_NAME}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<msg timestamp="20210927 17:24:26.877" level="INFO">${RETAILER_NAME} = autotmdt59910</msg>
+<status status="PASS" starttime="20210927 17:24:26.876" endtime="20210927 17:24:26.877"/>
+</kw>
+<kw name="Set Global Variable" library="BuiltIn">
+<arg>\${SALE_API_URL}</arg>
+<arg>${SALE_API_URL}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<msg timestamp="20210927 17:24:26.878" level="INFO">${SALE_API_URL} = https://autotmdt59910.kvpos.com:59923/api</msg>
+<status status="PASS" starttime="20210927 17:24:26.877" endtime="20210927 17:24:26.878"/>
+</kw>
+<kw name="Set Global Variable" library="BuiltIn">
+<arg>\${PROMO_API}</arg>
+<arg>${PROMO_API}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<msg timestamp="20210927 17:24:26.878" level="INFO">${PROMO_API} = https://kvpos.com:3209/api</msg>
+<status status="PASS" starttime="20210927 17:24:26.878" endtime="20210927 17:24:26.879"/>
+</kw>
+<kw name="Set Global Variable" library="BuiltIn">
+<arg>\${WARRANTY_API}</arg>
+<arg>${WARRANTY_API}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<msg timestamp="20210927 17:24:26.879" level="INFO">${WARRANTY_API} = https://kvpos.com:53310/api</msg>
+<status status="PASS" starttime="20210927 17:24:26.879" endtime="20210927 17:24:26.879"/>
+</kw>
+<kw name="Set Global Variable" library="BuiltIn">
+<arg>\${IS_HEADLESS_BROWSER}</arg>
+<arg>${headless_browser}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<msg timestamp="20210927 17:24:26.880" level="INFO">${IS_HEADLESS_BROWSER} = F</msg>
+<status status="PASS" starttime="20210927 17:24:26.880" endtime="20210927 17:24:26.880"/>
+</kw>
+<kw name="Set Global Variable" library="BuiltIn">
+<arg>\${TIMESHEET_API}</arg>
+<arg>${TIMESHEET_API}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<msg timestamp="20210927 17:24:26.881" level="INFO">${TIMESHEET_API} = https://kvpos.com:55010</msg>
+<status status="PASS" starttime="20210927 17:24:26.881" endtime="20210927 17:24:26.881"/>
+</kw>
+<status status="PASS" starttime="20210927 17:24:26.839" endtime="20210927 17:24:26.882"/>
+</kw>
+<kw name="Get BearerToken from API" library="api_access">
+<var>${token_value}</var>
+<var>${resp.cookies}</var>
+<kw name="Create Dictionary" library="BuiltIn">
+<var>${credential}</var>
+<arg>UserName=${USER_NAME}</arg>
+<arg>Password=${PASSWORD}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<msg timestamp="20210927 17:24:26.884" level="INFO">${credential} = {'UserName': 'admin', 'Password': '123'}</msg>
+<status status="PASS" starttime="20210927 17:24:26.883" endtime="20210927 17:24:26.884"/>
+</kw>
+<kw name="Create Dictionary" library="BuiltIn">
+<var>${headers1}</var>
+<arg>Content-Type=application/json</arg>
+<arg>Retailer=${RETAILER_NAME}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<msg timestamp="20210927 17:24:26.885" level="INFO">${headers1} = {'Content-Type': 'application/json', 'Retailer': 'autotmdt59910'}</msg>
+<status status="PASS" starttime="20210927 17:24:26.885" endtime="20210927 17:24:26.885"/>
+</kw>
+<kw name="Create Session" library="RequestsLibrary">
+<arg>ali</arg>
+<arg>${URL}</arg>
+<arg>headers=${headers1}</arg>
+<arg>verify=True</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<msg timestamp="20210927 17:24:26.887" level="INFO">Creating Session using : alias=ali, url=https://autotmdt59910.kvpos.com:59923, headers={'Content-Type': 'application/json', 'Retailer': 'autotmdt59910'},                     cookies=None, auth=None, timeout=None, proxies=None, verify=True,                     debug=0 </msg>
+<status status="PASS" starttime="20210927 17:24:26.886" endtime="20210927 17:24:26.887"/>
+</kw>
+<kw name="Post Request" library="RequestsLibrary">
+<var>${resp}</var>
+<arg>ali</arg>
+<arg>/api/auth/salelogin</arg>
+<arg>data=${credential}</arg>
+<doc>Send a POST request on the session object found using the
+given `alias`</doc>
+<msg timestamp="20210927 17:24:27.196" level="INFO">Post Request using : alias=ali, uri=/api/auth/salelogin, data=&lt;empty&gt;, headers=None, files=None, allow_redirects=True </msg>
+<msg timestamp="20210927 17:24:27.196" level="INFO">${resp} = &lt;Response [200]&gt;</msg>
+<status status="PASS" starttime="20210927 17:24:26.888" endtime="20210927 17:24:27.196"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>${resp.json()}</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20210927 17:24:27.206" level="INFO">{'UserId': 14, 'UserName': 'admin', 'SessionId': 'mDa7cPSWDMX1koUrioB5', 'BearerToken': 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6IjJYViJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxNCwiaWF0IjoxNjMyNzM4MjY3LCJleHAiOjE2MzUzMzAyNjcsInByZWZlcnJlZF91c2VybmFtZSI6ImFkbWluIiwicm9sZXMiOlsiVXNlciJdLCJrdnNlcyI6ImU5YTUxMmMzMTg4NjQ4YWU4MTA0ODUzNTAwMTFlZjEwIiwia3Z1aWQiOjE0LCJrdnV0eXBlIjowLCJrdnVsaW1pdCI6IkZhbHNlIiwia3Z1YWRtaW4iOiJUcnVlIiwia3Z1YWN0IjoiVHJ1ZSIsImt2dWxpbWl0dHJhbnMiOiJGYWxzZSIsImt2dXNob3dzdW0iOiJUcnVlIiwia3ZiaWQiOjE0LCJrdnJpbmRpZCI6Mywia3ZyY29kZSI6ImF1dG90bWR0NTk5MTAiLCJrdnJpZCI6NjYzMDgzLCJrdnVyaWQiOjY2MzA4Mywia3ZyZ2lkIjoxLCJwZXJtcyI6IiJ9.PU7XhU3PxUWOcoOk5Lz7V47aB7vsnwzT-XAI8H528oI', 'CurrentBranchId': 14, 'IsShowNotificationPopupDr': True, 'IsOTPVerifcationRequired': False}</msg>
+<status status="PASS" starttime="20210927 17:24:27.197" endtime="20210927 17:24:27.207"/>
+</kw>
+<kw name="Should Be Equal As Strings" library="BuiltIn">
+<arg>${resp.status_code}</arg>
+<arg>200</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<msg timestamp="20210927 17:24:27.218" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;type 'unicode'&gt;</msg>
+<status status="PASS" starttime="20210927 17:24:27.207" endtime="20210927 17:24:27.218"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>${resp.cookies}</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20210927 17:24:27.229" level="INFO">&lt;RequestsCookieJar[&lt;Cookie LatestBranch_663083_14=14 for autotmdt59910.kvpos.com/&gt;, &lt;Cookie Retailer=autotmdt59910 for autotmdt59910.kvpos.com/&gt;, &lt;Cookie newfnb=0 for autotmdt59910.kvpos.com/&gt;, &lt;Cookie ss-id=mDa7cPSWDMX1koUrioB5 for autotmdt59910.kvpos.com/&gt;, &lt;Cookie ss-opt=temp for autotmdt59910.kvpos.com/&gt;, &lt;Cookie ss-pid=4YXDK5Z8YSruIm6VA4A6 for autotmdt59910.kvpos.com/&gt;, &lt;Cookie ss-tok=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6IjJYViJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxNCwiaWF0IjoxNjMyNzM4MjY3LCJleHAiOjE2MzUzMzAyNjcsInByZWZlcnJlZF91c2VybmFtZSI6ImFkbWluIiwicm9sZXMiOlsiVXNlciJdLCJrdnNlcyI6ImU5YTUxMmMzMTg4NjQ4YWU4MTA0ODUzNTAwMTFlZjEwIiwia3Z1aWQiOjE0LCJrdnV0eXBlIjowLCJrdnVsaW1pdCI6IkZhbHNlIiwia3Z1YWRtaW4iOiJUcnVlIiwia3Z1YWN0IjoiVHJ1ZSIsImt2dWxpbWl0dHJhbnMiOiJGYWxzZSIsImt2dXNob3dzdW0iOiJUcnVlIiwia3ZiaWQiOjE0LCJrdnJpbmRpZCI6Mywia3ZyY29kZSI6ImF1dG90bWR0NTk5MTAiLCJrdnJpZCI6NjYzMDgzLCJrdnVyaWQiOjY2MzA4Mywia3ZyZ2lkIjoxLCJwZXJtcyI6IiJ9.PU7XhU3PxUWOcoOk5Lz7V47aB7vsnwzT-XAI8H528oI for autotmdt59910.kvpos.com/&gt;]&gt;</msg>
+<status status="PASS" starttime="20210927 17:24:27.219" endtime="20210927 17:24:27.229"/>
+</kw>
+<kw name="Get Value From Json" library="JSONLibrary">
+<var>${bearertoken}</var>
+<arg>${resp.json()}</arg>
+<arg>$..BearerToken</arg>
+<doc>Get Value From JSON using JSONPath</doc>
+<msg timestamp="20210927 17:24:27.259" level="INFO">${bearertoken} = ['eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6IjJYViJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxNCwiaWF0IjoxNjMyNzM4MjY3LCJleHAiOjE2MzUzMzAyNjcsInByZWZlcnJlZF91c2VybmFtZSI6ImFkbWluIiwicm9sZXMiOlsiVXNlciJdLCJrd...</msg>
+<status status="PASS" starttime="20210927 17:24:27.229" endtime="20210927 17:24:27.259"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>${bearertoken}</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20210927 17:24:27.260" level="INFO">['eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6IjJYViJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxNCwiaWF0IjoxNjMyNzM4MjY3LCJleHAiOjE2MzUzMzAyNjcsInByZWZlcnJlZF91c2VybmFtZSI6ImFkbWluIiwicm9sZXMiOlsiVXNlciJdLCJrdnNlcyI6ImU5YTUxMmMzMTg4NjQ4YWU4MTA0ODUzNTAwMTFlZjEwIiwia3Z1aWQiOjE0LCJrdnV0eXBlIjowLCJrdnVsaW1pdCI6IkZhbHNlIiwia3Z1YWRtaW4iOiJUcnVlIiwia3Z1YWN0IjoiVHJ1ZSIsImt2dWxpbWl0dHJhbnMiOiJGYWxzZSIsImt2dXNob3dzdW0iOiJUcnVlIiwia3ZiaWQiOjE0LCJrdnJpbmRpZCI6Mywia3ZyY29kZSI6ImF1dG90bWR0NTk5MTAiLCJrdnJpZCI6NjYzMDgzLCJrdnVyaWQiOjY2MzA4Mywia3ZyZ2lkIjoxLCJwZXJtcyI6IiJ9.PU7XhU3PxUWOcoOk5Lz7V47aB7vsnwzT-XAI8H528oI']</msg>
+<status status="PASS" starttime="20210927 17:24:27.260" endtime="20210927 17:24:27.260"/>
+</kw>
+<kw name="Set Variable If" library="BuiltIn">
+<var>${bearertoken}</var>
+<arg>${bearertoken}</arg>
+<arg>${bearertoken}[0]</arg>
+<arg>0</arg>
+<doc>Sets variable based on the given condition.</doc>
+<msg timestamp="20210927 17:24:27.261" level="INFO">${bearertoken} = eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6IjJYViJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxNCwiaWF0IjoxNjMyNzM4MjY3LCJleHAiOjE2MzUzMzAyNjcsInByZWZlcnJlZF91c2VybmFtZSI6ImFkbWluIiwicm9sZXMiOlsiVXNlciJdLCJrdnN...</msg>
+<status status="PASS" starttime="20210927 17:24:27.261" endtime="20210927 17:24:27.261"/>
+</kw>
+<kw name="Catenate" library="BuiltIn">
+<var>${bearertoken}</var>
+<arg>Bearer</arg>
+<arg>${bearertoken}</arg>
+<doc>Catenates the given items together and returns the resulted string.</doc>
+<msg timestamp="20210927 17:24:27.262" level="INFO">${bearertoken} = Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6IjJYViJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxNCwiaWF0IjoxNjMyNzM4MjY3LCJleHAiOjE2MzUzMzAyNjcsInByZWZlcnJlZF91c2VybmFtZSI6ImFkbWluIiwicm9sZXMiOlsiVXNlciJd...</msg>
+<status status="PASS" starttime="20210927 17:24:27.262" endtime="20210927 17:24:27.262"/>
+</kw>
+<kw name="Log" library="BuiltIn">
+<arg>${bearertoken}</arg>
+<doc>Logs the given message with the given level.</doc>
+<msg timestamp="20210927 17:24:27.263" level="INFO">Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6IjJYViJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxNCwiaWF0IjoxNjMyNzM4MjY3LCJleHAiOjE2MzUzMzAyNjcsInByZWZlcnJlZF91c2VybmFtZSI6ImFkbWluIiwicm9sZXMiOlsiVXNlciJdLCJrdnNlcyI6ImU5YTUxMmMzMTg4NjQ4YWU4MTA0ODUzNTAwMTFlZjEwIiwia3Z1aWQiOjE0LCJrdnV0eXBlIjowLCJrdnVsaW1pdCI6IkZhbHNlIiwia3Z1YWRtaW4iOiJUcnVlIiwia3Z1YWN0IjoiVHJ1ZSIsImt2dWxpbWl0dHJhbnMiOiJGYWxzZSIsImt2dXNob3dzdW0iOiJUcnVlIiwia3ZiaWQiOjE0LCJrdnJpbmRpZCI6Mywia3ZyY29kZSI6ImF1dG90bWR0NTk5MTAiLCJrdnJpZCI6NjYzMDgzLCJrdnVyaWQiOjY2MzA4Mywia3ZyZ2lkIjoxLCJwZXJtcyI6IiJ9.PU7XhU3PxUWOcoOk5Lz7V47aB7vsnwzT-XAI8H528oI</msg>
+<status status="PASS" starttime="20210927 17:24:27.263" endtime="20210927 17:24:27.263"/>
+</kw>
+<kw name="Return From Keyword" library="BuiltIn">
+<arg>${bearertoken}</arg>
+<arg>${resp.cookies}</arg>
+<doc>Returns from the enclosing user keyword.</doc>
+<msg timestamp="20210927 17:24:27.264" level="INFO">Returning from the enclosing user keyword.</msg>
+<status status="PASS" starttime="20210927 17:24:27.264" endtime="20210927 17:24:27.264"/>
+</kw>
+<msg timestamp="20210927 17:24:27.275" level="INFO">${token_value} = Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6IjJYViJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxNCwiaWF0IjoxNjMyNzM4MjY3LCJleHAiOjE2MzUzMzAyNjcsInByZWZlcnJlZF91c2VybmFtZSI6ImFkbWluIiwicm9sZXMiOlsiVXNlciJd...</msg>
+<msg timestamp="20210927 17:24:27.290" level="INFO">${resp.cookies} = &lt;RequestsCookieJar[&lt;Cookie LatestBranch_663083_14=14 for autotmdt59910.kvpos.com/&gt;, &lt;Cookie Retailer=autotmdt59910 for autotmdt59910.kvpos.com/&gt;, &lt;Cookie newfnb=0 for autotmdt59910.kvpos.com/&gt;, &lt;Cooki...</msg>
+<timeout value="5 minutes"/>
+<status status="PASS" starttime="20210927 17:24:26.882" endtime="20210927 17:24:27.290"/>
+</kw>
+<kw name="Set Global Variable" library="BuiltIn">
+<arg>\${bearertoken}</arg>
+<arg>${token_value}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<msg timestamp="20210927 17:24:27.292" level="INFO">${bearertoken} = Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6IjJYViJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxNCwiaWF0IjoxNjMyNzM4MjY3LCJleHAiOjE2MzUzMzAyNjcsInByZWZlcnJlZF91c2VybmFtZSI6ImFkbWluIiwicm9sZXMiOlsiVXNlciJd...</msg>
+<status status="PASS" starttime="20210927 17:24:27.291" endtime="20210927 17:24:27.292"/>
+</kw>
+<kw name="Set Global Variable" library="BuiltIn">
+<arg>\${resp.cookies}</arg>
+<arg>${resp.cookies}</arg>
+<doc>Makes a variable available globally in all tests and suites.</doc>
+<msg timestamp="20210927 17:24:27.292" level="INFO">${resp.cookies} = &lt;RequestsCookieJar[&lt;Cookie LatestBranch_663083_14=14 for autotmdt59910.kvpos.com/&gt;, &lt;Cookie Retailer=autotmdt59910 for autotmdt59910.kvpos.com/&gt;, &lt;Cookie newfnb=0 for autotmdt59910.kvpos.com/&gt;, &lt;Cooki...</msg>
+<status status="PASS" starttime="20210927 17:24:27.292" endtime="20210927 17:24:27.293"/>
+</kw>
+<kw name="Append To Environment Variable" library="OperatingSystem">
+<arg>PATH</arg>
+<arg>${EXECDIR}${/}drivers</arg>
+<doc>Appends given ``values`` to environment variable ``name``.</doc>
+<msg timestamp="20210927 17:24:27.293" level="INFO">Environment variable 'PATH' set to value 'C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;D:\work_space01\Grid\Driver;C:\Users\sinhht\AppData\Local\Programs\Python\Python39\Scripts\;C:\Users\sinhht\AppData\Local\Programs\Python\Python39\;C:\Users\sinhht\AppData\Local\Microsoft\WindowsApps;C:\Users\sinhht\AppData\Local\atom\bin;C:\Program Files\JetBrains\PyCharm Community Edition 2021.2.1\bin;;D:\work_space01\Grid\Driver;;D:\work_space01\Omni_AutomationTest\drivers'.</msg>
+<status status="PASS" starttime="20210927 17:24:27.293" endtime="20210927 17:24:27.293"/>
+</kw>
+<kw name="Set Screenshot Directory" library="Selenium2Library">
+<arg>${EXECDIR}${/}out${/}failures</arg>
+<doc>Sets the directory for captured screenshots.</doc>
+<status status="PASS" starttime="20210927 17:24:27.294" endtime="20210927 17:24:27.294"/>
+</kw>
+<kw name="Set Selenium Speed" library="Selenium2Library">
+<arg>0.6s</arg>
+<doc>Sets the delay that is waited after each Selenium command.</doc>
+<status status="PASS" starttime="20210927 17:24:27.294" endtime="20210927 17:24:27.295"/>
+</kw>
+<status status="PASS" starttime="20210927 17:24:26.838" endtime="20210927 17:24:27.295"/>
+</kw>
+<test id="s1-s1-s1-s1-s1-t1" name="Order cancelled">
+<kw name="Before Test QL Hoa don" library="envi" type="SETUP">
+<kw name="Run Keyword If" library="BuiltIn">
+<arg>'${IS_HEADLESS_BROWSER}'=='T'</arg>
+<arg>Headless Chrome - Open Browser</arg>
+<arg>${URL}</arg>
+<arg>ELSE</arg>
+<arg>Open Browser</arg>
+<arg>${URL}</arg>
+<arg>${BROWSER}</arg>
+<arg>remote_url=${REMOTE_URL}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<kw name="Open Browser" library="Selenium2Library">
+<arg>${URL}</arg>
+<arg>${BROWSER}</arg>
+<arg>remote_url=${REMOTE_URL}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<msg timestamp="20210927 17:24:27.298" level="INFO">Opening browser 'Chrome' to base url 'https://autotmdt59910.kvpos.com:59923' through remote server at 'http://192.168.133.25:4444/wd/hub'.</msg>
+<status status="PASS" starttime="20210927 17:24:27.297" endtime="20210927 17:24:45.313"/>
+</kw>
+<status status="PASS" starttime="20210927 17:24:27.297" endtime="20210927 17:24:45.313"/>
+</kw>
+<kw name="Wait Until Keyword Succeeds" library="BuiltIn">
+<arg>3 times</arg>
+<arg>30 s</arg>
+<arg>Access page</arg>
+<arg>${page_open}</arg>
+<arg>Đăng nhập</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<kw name="Access page" library="envi">
+<arg>${page_open}</arg>
+<arg>Đăng nhập</arg>
+<for flavor="IN RANGE">
+<var>${checkStatus}</var>
+<value>0</value>
+<status status="PASS" starttime="20210927 17:24:45.315" endtime="20210927 17:24:45.315"/>
+</for>
+<status status="PASS" starttime="20210927 17:24:45.315" endtime="20210927 17:24:45.316"/>
+</kw>
+<status status="PASS" starttime="20210927 17:24:45.314" endtime="20210927 17:24:45.316"/>
+</kw>
+<kw name="Maximize Browser Window" library="Selenium2Library">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" starttime="20210927 17:24:45.316" endtime="20210927 17:24:46.088"/>
+</kw>
+<kw name="Wait Until Keyword Succeeds" library="BuiltIn">
+<arg>3 times</arg>
+<arg>30 s</arg>
+<arg>Login</arg>
+<arg>${USER_NAME}</arg>
+<arg>${PASSWORD}</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<kw name="Login" library="login_action">
+<arg>${USER_NAME}</arg>
+<arg>${PASSWORD}</arg>
+<kw name="Input Text" library="Selenium2Library">
+<arg>${textbox_login_username}</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20210927 17:24:46.091" level="INFO">Typing text 'admin' into text field '//*[@id='UserName']'.</msg>
+<status status="PASS" starttime="20210927 17:24:46.090" endtime="20210927 17:24:48.124"/>
+</kw>
+<kw name="Input Text" library="Selenium2Library">
+<arg>${textbox_login_password}</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<msg timestamp="20210927 17:24:48.125" level="INFO">Typing text '123' into text field '//*[@id='Password']'.</msg>
+<status status="PASS" starttime="20210927 17:24:48.124" endtime="20210927 17:24:50.105"/>
+</kw>
+<kw name="Wait Until Page Contains Element" library="Selenium2Library">
+<arg>${button_quanly}</arg>
+<arg>1 min</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="PASS" starttime="20210927 17:24:50.106" endtime="20210927 17:24:50.746"/>
+</kw>
+<kw name="Click Element" library="Selenium2Library">
+<arg>${button_quanly}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<msg timestamp="20210927 17:24:50.747" level="INFO">Clicking element '//section[contains(@class, 'loginBox')]//*[contains(@class, 'lgBtn')]//input[@type='submit']'.</msg>
+<status status="PASS" starttime="20210927 17:24:50.746" endtime="20210927 17:24:52.044"/>
+</kw>
+<kw name="Wait Until Keyword Succeeds" library="BuiltIn">
+<arg>3 times</arg>
+<arg>30 s</arg>
+<arg>Access page</arg>
+<arg>${menu_tongquan}</arg>
+<arg>Tổng quan</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<kw name="Access page" library="envi">
+<arg>${menu_tongquan}</arg>
+<arg>Tổng quan</arg>
+<for flavor="IN RANGE">
+<var>${checkStatus}</var>
+<value>0</value>
+<status status="PASS" starttime="20210927 17:24:52.046" endtime="20210927 17:24:52.046"/>
+</for>
+<status status="PASS" starttime="20210927 17:24:52.045" endtime="20210927 17:24:52.046"/>
+</kw>
+<status status="PASS" starttime="20210927 17:24:52.044" endtime="20210927 17:24:52.046"/>
+</kw>
+<kw name="Wait Until Keyword Succeeds" library="BuiltIn">
+<arg>3 times</arg>
+<arg>2s</arg>
+<arg>Close popups if visible</arg>
+<arg>${button_close_popup3}</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<kw name="Close popups if visible" library="login_action">
+<arg>${button_close_popup3}</arg>
+<kw name="Reload page if popup is not visible" library="login_action">
+<arg>${popup}</arg>
+<kw name=": FOR">
+<arg>${checkstatus}</arg>
+<arg>IN RANGE</arg>
+<arg>3</arg>
+<msg timestamp="20210927 17:24:52.049" level="FAIL">Support for the old for loop syntax has been removed. Replace ': FOR' with 'FOR', end the loop with 'END', and remove escaping backslashes.</msg>
+<status status="FAIL" starttime="20210927 17:24:52.049" endtime="20210927 17:24:52.049"/>
+</kw>
+<kw name="\">
+<arg>${status}</arg>
+<arg>Run Keyword And Return Status</arg>
+<arg>Wait Until Element Is Enabled</arg>
+<arg>${popup}</arg>
+<arg>15s</arg>
+<status status="NOT RUN" starttime="20210927 17:24:52.050" endtime="20210927 17:24:52.050"/>
+</kw>
+<kw name="\">
+<arg>Run Keyword If</arg>
+<arg>'${status}' == 'FAIL'</arg>
+<arg>Reload Page</arg>
+<status status="NOT RUN" starttime="20210927 17:24:52.051" endtime="20210927 17:24:52.052"/>
+</kw>
+<kw name="\">
+<arg>...</arg>
+<arg>ELSE</arg>
+<arg>Exit For Loop</arg>
+<status status="NOT RUN" starttime="20210927 17:24:52.053" endtime="20210927 17:24:52.053"/>
+</kw>
+<status status="FAIL" starttime="20210927 17:24:52.048" endtime="20210927 17:24:52.055"/>
+</kw>
+<kw name="Get Matching Xpath Count">
+<var>${count}</var>
+<arg>${popup}</arg>
+<status status="NOT RUN" starttime="20210927 17:24:52.078" endtime="20210927 17:24:52.079"/>
+</kw>
+<kw name="Get Matching Xpath Count">
+<var>${count1}</var>
+<arg>${checkbox_ko_hien_thi_lan_sau}</arg>
+<status status="NOT RUN" starttime="20210927 17:24:52.099" endtime="20210927 17:24:52.099"/>
+</kw>
+<kw name="Run Keyword If" library="BuiltIn">
+<arg>${count1}&gt;0</arg>
+<arg>Click Element JS</arg>
+<arg>${checkbox_ko_hien_thi_lan_sau}</arg>
+<arg>ELSE</arg>
+<arg>Log</arg>
+<arg>ignore</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="NOT RUN" starttime="20210927 17:24:52.100" endtime="20210927 17:24:52.100"/>
+</kw>
+<kw name="Run Keyword If" library="BuiltIn">
+<arg>${count}&gt;0</arg>
+<arg>Click Element JS</arg>
+<arg>${popup}</arg>
+<arg>ELSE</arg>
+<arg>Log</arg>
+<arg>ignore</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="NOT RUN" starttime="20210927 17:24:52.101" endtime="20210927 17:24:52.101"/>
+</kw>
+<status status="FAIL" starttime="20210927 17:24:52.047" endtime="20210927 17:24:52.102"/>
+</kw>
+<kw name="Close popups if visible" library="login_action">
+<arg>${button_close_popup3}</arg>
+<kw name="Reload page if popup is not visible" library="login_action">
+<arg>${popup}</arg>
+<kw name=": FOR">
+<arg>${checkstatus}</arg>
+<arg>IN RANGE</arg>
+<arg>3</arg>
+<msg timestamp="20210927 17:24:54.108" level="FAIL">Support for the old for loop syntax has been removed. Replace ': FOR' with 'FOR', end the loop with 'END', and remove escaping backslashes.</msg>
+<status status="FAIL" starttime="20210927 17:24:54.108" endtime="20210927 17:24:54.108"/>
+</kw>
+<kw name="\">
+<arg>${status}</arg>
+<arg>Run Keyword And Return Status</arg>
+<arg>Wait Until Element Is Enabled</arg>
+<arg>${popup}</arg>
+<arg>15s</arg>
+<status status="NOT RUN" starttime="20210927 17:24:54.112" endtime="20210927 17:24:54.113"/>
+</kw>
+<kw name="\">
+<arg>Run Keyword If</arg>
+<arg>'${status}' == 'FAIL'</arg>
+<arg>Reload Page</arg>
+<status status="NOT RUN" starttime="20210927 17:24:54.114" endtime="20210927 17:24:54.114"/>
+</kw>
+<kw name="\">
+<arg>...</arg>
+<arg>ELSE</arg>
+<arg>Exit For Loop</arg>
+<status status="NOT RUN" starttime="20210927 17:24:54.115" endtime="20210927 17:24:54.115"/>
+</kw>
+<status status="FAIL" starttime="20210927 17:24:54.107" endtime="20210927 17:24:54.116"/>
+</kw>
+<kw name="Get Matching Xpath Count">
+<var>${count}</var>
+<arg>${popup}</arg>
+<status status="NOT RUN" starttime="20210927 17:24:54.141" endtime="20210927 17:24:54.141"/>
+</kw>
+<kw name="Get Matching Xpath Count">
+<var>${count1}</var>
+<arg>${checkbox_ko_hien_thi_lan_sau}</arg>
+<status status="NOT RUN" starttime="20210927 17:24:54.163" endtime="20210927 17:24:54.164"/>
+</kw>
+<kw name="Run Keyword If" library="BuiltIn">
+<arg>${count1}&gt;0</arg>
+<arg>Click Element JS</arg>
+<arg>${checkbox_ko_hien_thi_lan_sau}</arg>
+<arg>ELSE</arg>
+<arg>Log</arg>
+<arg>ignore</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="NOT RUN" starttime="20210927 17:24:54.164" endtime="20210927 17:24:54.165"/>
+</kw>
+<kw name="Run Keyword If" library="BuiltIn">
+<arg>${count}&gt;0</arg>
+<arg>Click Element JS</arg>
+<arg>${popup}</arg>
+<arg>ELSE</arg>
+<arg>Log</arg>
+<arg>ignore</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="NOT RUN" starttime="20210927 17:24:54.165" endtime="20210927 17:24:54.166"/>
+</kw>
+<status status="FAIL" starttime="20210927 17:24:54.106" endtime="20210927 17:24:54.166"/>
+</kw>
+<kw name="Close popups if visible" library="login_action">
+<arg>${button_close_popup3}</arg>
+<kw name="Reload page if popup is not visible" library="login_action">
+<arg>${popup}</arg>
+<kw name=": FOR">
+<arg>${checkstatus}</arg>
+<arg>IN RANGE</arg>
+<arg>3</arg>
+<msg timestamp="20210927 17:24:56.183" level="FAIL">Support for the old for loop syntax has been removed. Replace ': FOR' with 'FOR', end the loop with 'END', and remove escaping backslashes.</msg>
+<status status="FAIL" starttime="20210927 17:24:56.183" endtime="20210927 17:24:56.183"/>
+</kw>
+<kw name="\">
+<arg>${status}</arg>
+<arg>Run Keyword And Return Status</arg>
+<arg>Wait Until Element Is Enabled</arg>
+<arg>${popup}</arg>
+<arg>15s</arg>
+<status status="NOT RUN" starttime="20210927 17:24:56.184" endtime="20210927 17:24:56.184"/>
+</kw>
+<kw name="\">
+<arg>Run Keyword If</arg>
+<arg>'${status}' == 'FAIL'</arg>
+<arg>Reload Page</arg>
+<status status="NOT RUN" starttime="20210927 17:24:56.184" endtime="20210927 17:24:56.184"/>
+</kw>
+<kw name="\">
+<arg>...</arg>
+<arg>ELSE</arg>
+<arg>Exit For Loop</arg>
+<status status="NOT RUN" starttime="20210927 17:24:56.185" endtime="20210927 17:24:56.185"/>
+</kw>
+<status status="FAIL" starttime="20210927 17:24:56.182" endtime="20210927 17:24:56.186"/>
+</kw>
+<kw name="Get Matching Xpath Count">
+<var>${count}</var>
+<arg>${popup}</arg>
+<status status="NOT RUN" starttime="20210927 17:24:56.205" endtime="20210927 17:24:56.205"/>
+</kw>
+<kw name="Get Matching Xpath Count">
+<var>${count1}</var>
+<arg>${checkbox_ko_hien_thi_lan_sau}</arg>
+<status status="NOT RUN" starttime="20210927 17:24:56.226" endtime="20210927 17:24:56.226"/>
+</kw>
+<kw name="Run Keyword If" library="BuiltIn">
+<arg>${count1}&gt;0</arg>
+<arg>Click Element JS</arg>
+<arg>${checkbox_ko_hien_thi_lan_sau}</arg>
+<arg>ELSE</arg>
+<arg>Log</arg>
+<arg>ignore</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="NOT RUN" starttime="20210927 17:24:56.226" endtime="20210927 17:24:56.226"/>
+</kw>
+<kw name="Run Keyword If" library="BuiltIn">
+<arg>${count}&gt;0</arg>
+<arg>Click Element JS</arg>
+<arg>${popup}</arg>
+<arg>ELSE</arg>
+<arg>Log</arg>
+<arg>ignore</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="NOT RUN" starttime="20210927 17:24:56.226" endtime="20210927 17:24:56.226"/>
+</kw>
+<status status="FAIL" starttime="20210927 17:24:56.181" endtime="20210927 17:24:56.227"/>
+</kw>
+<msg timestamp="20210927 17:24:56.228" level="FAIL">Keyword 'Close popups if visible' failed after retrying 3 times. The last error was: Support for the old for loop syntax has been removed. Replace ': FOR' with 'FOR', end the loop with 'END', and remove escaping backslashes.</msg>
+<status status="FAIL" starttime="20210927 17:24:52.047" endtime="20210927 17:24:56.228"/>
+</kw>
+<status status="FAIL" starttime="20210927 17:24:46.089" endtime="20210927 17:24:56.228"/>
+</kw>
+<kw name="Login" library="login_action">
+<arg>${USER_NAME}</arg>
+<arg>${PASSWORD}</arg>
+<kw name="Input Text" library="Selenium2Library">
+<arg>${textbox_login_username}</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<kw name="Capture Page Screenshot" library="Selenium2Library">
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<msg timestamp="20210927 17:25:27.663" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="../../../out/failures/selenium-screenshot-1.png"&gt;&lt;img src="../../../out/failures/selenium-screenshot-1.png" width="800px"&gt;&lt;/a&gt;</msg>
+<status status="PASS" starttime="20210927 17:25:26.874" endtime="20210927 17:25:27.663"/>
+</kw>
+<msg timestamp="20210927 17:25:26.244" level="INFO">Typing text 'admin' into text field '//*[@id='UserName']'.</msg>
+<msg timestamp="20210927 17:25:27.798" level="FAIL">Element with locator '//*[@id='UserName']' not found.</msg>
+<status status="FAIL" starttime="20210927 17:25:26.243" endtime="20210927 17:25:27.798"/>
+</kw>
+<kw name="Input Text" library="Selenium2Library">
+<arg>${textbox_login_password}</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="NOT RUN" starttime="20210927 17:25:27.799" endtime="20210927 17:25:27.799"/>
+</kw>
+<kw name="Wait Until Page Contains Element" library="Selenium2Library">
+<arg>${button_quanly}</arg>
+<arg>1 min</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="NOT RUN" starttime="20210927 17:25:27.800" endtime="20210927 17:25:27.800"/>
+</kw>
+<kw name="Click Element" library="Selenium2Library">
+<arg>${button_quanly}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" starttime="20210927 17:25:27.800" endtime="20210927 17:25:27.800"/>
+</kw>
+<kw name="Wait Until Keyword Succeeds" library="BuiltIn">
+<arg>3 times</arg>
+<arg>30 s</arg>
+<arg>Access page</arg>
+<arg>${menu_tongquan}</arg>
+<arg>Tổng quan</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="NOT RUN" starttime="20210927 17:25:27.801" endtime="20210927 17:25:27.801"/>
+</kw>
+<kw name="Wait Until Keyword Succeeds" library="BuiltIn">
+<arg>3 times</arg>
+<arg>2s</arg>
+<arg>Close popups if visible</arg>
+<arg>${button_close_popup3}</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="NOT RUN" starttime="20210927 17:25:27.802" endtime="20210927 17:25:27.802"/>
+</kw>
+<status status="FAIL" starttime="20210927 17:25:26.242" endtime="20210927 17:25:27.803"/>
+</kw>
+<kw name="Login" library="login_action">
+<arg>${USER_NAME}</arg>
+<arg>${PASSWORD}</arg>
+<kw name="Input Text" library="Selenium2Library">
+<arg>${textbox_login_username}</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<kw name="Capture Page Screenshot" library="Selenium2Library">
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<msg timestamp="20210927 17:25:59.204" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="../../../out/failures/selenium-screenshot-2.png"&gt;&lt;img src="../../../out/failures/selenium-screenshot-2.png" width="800px"&gt;&lt;/a&gt;</msg>
+<status status="PASS" starttime="20210927 17:25:58.442" endtime="20210927 17:25:59.204"/>
+</kw>
+<msg timestamp="20210927 17:25:57.819" level="INFO">Typing text 'admin' into text field '//*[@id='UserName']'.</msg>
+<msg timestamp="20210927 17:25:59.205" level="FAIL">Element with locator '//*[@id='UserName']' not found.</msg>
+<status status="FAIL" starttime="20210927 17:25:57.817" endtime="20210927 17:25:59.205"/>
+</kw>
+<kw name="Input Text" library="Selenium2Library">
+<arg>${textbox_login_password}</arg>
+<arg>${password}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="NOT RUN" starttime="20210927 17:25:59.206" endtime="20210927 17:25:59.206"/>
+</kw>
+<kw name="Wait Until Page Contains Element" library="Selenium2Library">
+<arg>${button_quanly}</arg>
+<arg>1 min</arg>
+<doc>Waits until the element ``locator`` appears on the current page.</doc>
+<status status="NOT RUN" starttime="20210927 17:25:59.207" endtime="20210927 17:25:59.207"/>
+</kw>
+<kw name="Click Element" library="Selenium2Library">
+<arg>${button_quanly}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" starttime="20210927 17:25:59.207" endtime="20210927 17:25:59.207"/>
+</kw>
+<kw name="Wait Until Keyword Succeeds" library="BuiltIn">
+<arg>3 times</arg>
+<arg>30 s</arg>
+<arg>Access page</arg>
+<arg>${menu_tongquan}</arg>
+<arg>Tổng quan</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="NOT RUN" starttime="20210927 17:25:59.208" endtime="20210927 17:25:59.208"/>
+</kw>
+<kw name="Wait Until Keyword Succeeds" library="BuiltIn">
+<arg>3 times</arg>
+<arg>2s</arg>
+<arg>Close popups if visible</arg>
+<arg>${button_close_popup3}</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="NOT RUN" starttime="20210927 17:25:59.208" endtime="20210927 17:25:59.208"/>
+</kw>
+<status status="FAIL" starttime="20210927 17:25:57.816" endtime="20210927 17:25:59.209"/>
+</kw>
+<msg timestamp="20210927 17:25:59.209" level="FAIL">Keyword 'Login' failed after retrying 3 times. The last error was: Element with locator '//*[@id='UserName']' not found.</msg>
+<status status="FAIL" starttime="20210927 17:24:46.089" endtime="20210927 17:25:59.209"/>
+</kw>
+<kw name="Wait Until Keyword Succeeds" library="BuiltIn">
+<arg>3 times</arg>
+<arg>5s</arg>
+<arg>Go to Hoa don</arg>
+<doc>Runs the specified keyword and retries if it fails.</doc>
+<status status="NOT RUN" starttime="20210927 17:25:59.210" endtime="20210927 17:25:59.210"/>
+</kw>
+<status status="FAIL" starttime="20210927 17:24:27.296" endtime="20210927 17:25:59.210"/>
+</kw>
+<kw name="After Test" library="envi" type="TEARDOWN">
+<kw name="Close All Browsers" library="Selenium2Library">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" starttime="20210927 17:25:59.212" endtime="20210927 17:25:59.893"/>
+</kw>
+<status status="PASS" starttime="20210927 17:25:59.211" endtime="20210927 17:25:59.893"/>
+</kw>
+<tag>SPEO</tag>
+<tag>SPEO3</tag>
+<timeout value="15 minutes"/>
+<status status="FAIL" starttime="20210927 17:24:27.295" endtime="20210927 17:25:59.893">Setup failed:
+Keyword 'Login' failed after retrying 3 times. The last error was: Element with locator '//*[@id='UserName']' not found.</status>
+</test>
+<status status="FAIL" starttime="20210927 17:24:25.144" endtime="20210927 17:25:59.894"/>
+</suite>
+<status status="FAIL" starttime="20210927 17:24:25.141" endtime="20210927 17:25:59.896"/>
+</suite>
+<status status="FAIL" starttime="20210927 17:24:25.139" endtime="20210927 17:25:59.897"/>
+</suite>
+<status status="FAIL" starttime="20210927 17:24:25.137" endtime="20210927 17:25:59.898"/>
+</suite>
+<status status="FAIL" starttime="20210927 17:24:25.118" endtime="20210927 17:25:59.899"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="0" fail="1" skip="0">SPEO</stat>
+<stat pass="0" fail="1" skip="0">SPEO3</stat>
+</tag>
+<suite>
+<stat pass="0" fail="1" skip="0" id="s1" name="Testsuites">Testsuites</stat>
+<stat pass="0" fail="1" skip="0" id="s1-s1" name="Omni channel">Testsuites.Omni channel</stat>
+<stat pass="0" fail="1" skip="0" id="s1-s1-s1" name="Shopee">Testsuites.Omni channel.Shopee</stat>
+<stat pass="0" fail="1" skip="0" id="s1-s1-s1-s1" name="Tool">Testsuites.Omni channel.Shopee.Tool</stat>
+<stat pass="0" fail="1" skip="0" id="s1-s1-s1-s1-s1" name="Sync Spe2">Testsuites.Omni channel.Shopee.Tool.Sync Spe2</stat>
+</suite>
+</statistics>
+<errors>
+<msg timestamp="20210927 17:24:26.781" level="ERROR">Error in file 'D:\work_space01\Omni_AutomationTest\core\API\api_mhbh_dathang.robot' on line 14: Resource file '..\share\extract_retailer.robot' does not exist.</msg>
+<msg timestamp="20210927 17:24:26.809" level="ERROR">Error in file 'D:\work_space01\Omni_AutomationTest\testsuites\Omni channel\Shopee\Tool\sync_spe2.robot' on line 15: Resource file '..\..\..\..\share\constants.robot' does not exist.</msg>
+<msg timestamp="20210927 17:26:01.915" level="ERROR">RuntimeError catched in remotelib keyword execution. Maybe there is no connection - is pabot called with --pabotlib option? ErrorDetails: RuntimeError('Connection to remote server broken: [WinError 10061] No connection could be made because the target machine actively refused it')</msg>
+</errors>
+</robot>

@@ -9,4 +9,23 @@ Testsuites.Omni channel.Shopee.Tool
 ==============================================================================
 Testsuites.Omni channel.Shopee.Tool.Sync Spe2                                 
 ==============================================================================
-Order cancelled                                                       
+Order cancelled                                                       | FAIL |
+Setup failed:
+Keyword 'Login' failed after retrying 3 times. The last error was: Element with locator '//*[@id='UserName']' not found.
+------------------------------------------------------------------------------
+Testsuites.Omni channel.Shopee.Tool.Sync Spe2                         | FAIL |
+1 test, 0 passed, 1 failed
+==============================================================================
+Testsuites.Omni channel.Shopee.Tool                                   | FAIL |
+1 test, 0 passed, 1 failed
+==============================================================================
+Testsuites.Omni channel.Shopee                                        | FAIL |
+1 test, 0 passed, 1 failed
+==============================================================================
+Testsuites.Omni channel                                               | FAIL |
+1 test, 0 passed, 1 failed
+==============================================================================
+Testsuites                                                            | FAIL |
+1 test, 0 passed, 1 failed
+==============================================================================
+Output:  D:\work_space01\Omni_AutomationTest\report\pabot_results\0\output.xml

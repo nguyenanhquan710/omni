@@ -1,2 +1,4 @@
 [ ERROR ] Error in file 'D:\work_space01\Omni_AutomationTest\core\API\api_mhbh_dathang.robot' on line 14: Resource file '..\share\extract_retailer.robot' does not exist.
 [ ERROR ] Error in file 'D:\work_space01\Omni_AutomationTest\testsuites\Omni channel\Shopee\Tool\sync_spe2.robot' on line 15: Resource file '..\..\..\..\share\constants.robot' does not exist.
+[ ERROR ] RuntimeError catched in remotelib keyword execution. Maybe there is no connection - is pabot called with --pabotlib option? ErrorDetails: RuntimeError('Connection to remote server broken: [WinError 10061] No connection could be made because the target machine actively refused it')
+pabot.PabotLib#_close: threw an exception: is --pabotlib flag used? ErrorDetails: RuntimeError('Connection to remote server broken: [WinError 10061] No connection could be made because the target machine actively refused it')
