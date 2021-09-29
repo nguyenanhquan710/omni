@@ -20,8 +20,8 @@ ${endpoint_shopee_update_logistics}   /api/v1/logistics/update/status
 Get shopee channel id and identitykey id thr API
     [Arguments]     ${input_shopee}
     ${get_resp}     Get Request and return body    ${endpoint_shopee}
-    ${jsonpath_identityke_id}    Format String    $..Data[?(@.Name=='{0}')].IdentityKey    ${input_shopee}
-    ${jsonpath_shopee_id}    Format String    $..Data[?(@.Name=='{0}')].Id    ${input_shopee}
+    ${jsonpath_identityke_id}    StringFormat.Format String    $..Data[?(@.Name=='{0}')].IdentityKey    ${input_shopee}
+    ${jsonpath_shopee_id}    StringFormat.Format String    $..Data[?(@.Name=='{0}')].Id    ${input_shopee}
     ${get_identitykey_id}    Get data from response json     ${get_resp}   ${jsonpath_identityke_id}
     ${get_shopee_channel_id}    Get data from response json     ${get_resp}   ${jsonpath_shopee_id}
     Return From Keyword    ${get_shopee_channel_id}     ${get_identitykey_id}
@@ -29,9 +29,9 @@ Get shopee channel id and identitykey id thr API
 Get map id, item id, parent item id in Shopee by item sku thr API
     [Arguments]     ${input_shopee}    ${input_ma_hh_shopee}
     ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
-    ${endpoint_product_shopee}      Format String     ${endpoint_product_shopee}    ${get_shopee_channel_id}   ${BRANCH_ID}
+    ${endpoint_product_shopee}      StringFormat.Format String     ${endpoint_product_shopee}    ${get_shopee_channel_id}   ${BRANCH_ID}
     ${get_resp}   Get Request and return body    ${endpoint_product_shopee}
-    ${jsonpath_item_id}     Format String     $..Data[?(@.ItemSku=='{0}')].ItemId    ${input_ma_hh_shopee}
+    ${jsonpath_item_id}     StringFormat.Format String     $..Data[?(@.ItemSku=='{0}')].ItemId    ${input_ma_hh_shopee}
     ${get_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemSku=='${input_ma_hh_shopee}')].ItemId
     ${get_map_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemSku=='${input_ma_hh_shopee}')].Id
     ${get_parent_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemSku=='${input_ma_hh_shopee}')].ParentItemId
@@ -41,7 +41,7 @@ Get item id, parent item id and item sku in Shopee by Kv Product Sku thr API
     [Arguments]     ${input_shopee}    ${input_product}
     Log    ${input_product}
     ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
-    ${endpoint_product_shopee}      Format String     ${endpoint_product_shopee}    ${get_shopee_channel_id}   ${BRANCH_ID}
+    ${endpoint_product_shopee}      StringFormat.Format String     ${endpoint_product_shopee}    ${get_shopee_channel_id}   ${BRANCH_ID}
     ${get_resp}   Get Request and return body    ${endpoint_product_shopee}
     ${get_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.KvProductSku=='${input_product}')].ItemId
     ${get_parent_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.KvProductSku=='${input_product}')].ParentItemId
@@ -51,7 +51,7 @@ Get item id, parent item id and item sku in Shopee by Kv Product Sku thr API
 Get item id in Shopee by product code thr API
     [Arguments]     ${input_shopee}    ${input_product}
     ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
-    ${endpoint_product_shopee}      Format String     ${endpoint_product_shopee}    ${get_shopee_channel_id}   ${BRANCH_ID}
+    ${endpoint_product_shopee}      StringFormat.Format String     ${endpoint_product_shopee}    ${get_shopee_channel_id}   ${BRANCH_ID}
     ${get_resp}   Get Request and return body    ${endpoint_product_shopee}
     ${jsonpath_item_id}   Set Variable    $..Data[?(@.KvProductSku=='${input_product}')].ItemId
     ${get_item_id}      Get data from response json    ${get_resp}    ${jsonpath_item_id}
@@ -60,11 +60,11 @@ Get item id in Shopee by product code thr API
 Get list item id by list product code in Shopee thr API
     [Arguments]     ${input_shopee}    ${list_product}
     ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
-    ${endpoint_product_shopee}      Format String     ${endpoint_product_shopee}    ${get_shopee_channel_id}   ${BRANCH_ID}
+    ${endpoint_product_shopee}      StringFormat.Format String     ${endpoint_product_shopee}    ${get_shopee_channel_id}   ${BRANCH_ID}
     ${get_resp}   Get Request and return body    ${endpoint_product_shopee}
     ${list_item_id}     Create List
     FOR    ${item_pr}    IN ZIP    ${list_product}
-         ${jsonpath_item_id}     Format String     $..Data[?(@.KvProductSku=='{0}')].ItemId    ${item_pr}
+         ${jsonpath_item_id}     StringFormat.Format String     $..Data[?(@.KvProductSku=='{0}')].ItemId    ${item_pr}
          ${get_item_id}      Get data from response json    ${get_resp}    ${jsonpath_item_id}
          Append To List      ${list_item_id}   ${get_item_id}
     END
@@ -292,7 +292,7 @@ Create product variation
 Get item sku shopee by kv product sku
     [Arguments]     ${input_shopee}    ${input_ma_hh}
     ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
-    ${endpoint_product_shopee}      Format String     ${endpoint_product_shopee}    ${get_shopee_channel_id}   ${BRANCH_ID}
+    ${endpoint_product_shopee}      StringFormat.Format String     ${endpoint_product_shopee}    ${get_shopee_channel_id}   ${BRANCH_ID}
     ${get_resp}   Get Request and return body    ${endpoint_product_shopee}
     ${get_item_sku}      Get data from response json    ${get_resp}    $..Data[?(@.KvProductSku=='${input_ma_hh}')].ItemSku
     Return From Keyword       ${get_item_sku}

@@ -45,13 +45,13 @@ Go to Add new Customer
 
 Select Customer Type
     [Arguments]    ${customer_type}
-    ${xpath_radiobutton_bycus}    Format String    ${radiobutton_custumer_type}    ${customer_type}
+    ${xpath_radiobutton_bycus}    StringFormat.Format String    ${radiobutton_custumer_type}    ${customer_type}
     Click Element    ${xpath_radiobutton_bycus}
 
 Select location
     [Arguments]    ${cus_location}
     Input data    ${textbox_customer_khuvuc}    ${cus_location}
-    ${xpath_dropdown_location}    Format String    ${dropdown_customer_khuvuc}    ${cus_location}
+    ${xpath_dropdown_location}    StringFormat.Format String    ${dropdown_customer_khuvuc}    ${cus_location}
     Wait Until Element Is Enabled    ${xpath_dropdown_location}
     Click Element JS    ${xpath_dropdown_location}
     Press Key    ${textbox_customer_khuvuc}    ${ESC_KEY}
@@ -59,14 +59,14 @@ Select location
 Select ward
     [Arguments]    ${cus_ward}
     Input text    ${textbox_customer_phuongxa}    ${cus_ward}
-    ${xpath_dropdown_ward}    Format String    ${dropdown_customer_phuongxa}    ${cus_ward}
+    ${xpath_dropdown_ward}    StringFormat.Format String    ${dropdown_customer_phuongxa}    ${cus_ward}
     Wait Until Element Is Enabled    ${xpath_dropdown_ward}
     Click Element JS    ${xpath_dropdown_ward}
     Press Key    ${textbox_customer_phuongxa}    ${ESC_KEY}
 
 Select Gender
     [Arguments]    ${customer_gender}
-    ${xpath_radiobutton_gender}    Format String    ${radiobutton_customer_gender}    ${customer_gender}
+    ${xpath_radiobutton_gender}    StringFormat.Format String    ${radiobutton_customer_gender}    ${customer_gender}
     Click Element JS    ${xpath_radiobutton_gender}
 
 Search customer
@@ -91,8 +91,8 @@ Input data in popup Dieu chinh
 
 Select payment method and bank account in popup Thanh toan
     [Arguments]     ${phuong_thuc}     ${tk_ngan_hang}
-    ${xp_phuongthuc}      Format String    ${phuong_thuc_in_dropdownlist}    ${phuong_thuc}
-    ${xp_taikhoan}      Format String    ${tai_khoan_in_dropdownlist}    ${tk_ngan_hang}
+    ${xp_phuongthuc}      StringFormat.Format String    ${phuong_thuc_in_dropdownlist}    ${phuong_thuc}
+    ${xp_taikhoan}      StringFormat.Format String    ${tai_khoan_in_dropdownlist}    ${tk_ngan_hang}
     Click Element    ${cell_chon_phuong_thuc}
     Wait Until Page Contains Element    ${xp_phuongthuc}    15s
     Click Element    ${xp_phuongthuc}
@@ -119,7 +119,7 @@ Go to select import or export
 
 Select checkbox of customer by customer Code
     [Arguments]       ${customer_code}
-    ${checkbox_customer_bycode}      Format String    ${checkbox_customercode}    ${customer_code}
+    ${checkbox_customer_bycode}      StringFormat.Format String    ${checkbox_customercode}    ${customer_code}
     Click Element    ${checkbox_customer_bycode}
 
 Assert info on Merge confirmation popup
@@ -145,7 +145,7 @@ Validate customer info thr API
 Generate email for customer
     ${mail}       Generate Random String       5       [LOWER]
     Set Test Variable    \${name_of_gmail}    ${mail}
-    ${mail_address}    Format String    ${format_mail}    ${mail}
+    ${mail_address}    StringFormat.Format String    ${format_mail}    ${mail}
     Return From Keyword    ${mail_address}
 
 Input data to textbox and press enter key
@@ -155,7 +155,7 @@ Input data to textbox and press enter key
 
 Validate customer info search by phone number and email
     [Arguments]    ${input_text}
-    ${str_validate}    Format String    ${cell_info_customer_email_and_phonenumber}    ${input_text}
+    ${str_validate}    StringFormat.Format String    ${cell_info_customer_email_and_phonenumber}    ${input_text}
     Wait Until Element Is Visible    ${str_validate}    10s
     Wait Until Element Is Visible    ${button_update_customer}    10s
     Wait Until Element Is Visible    ${button_active_customer}    10s
@@ -186,6 +186,6 @@ Delete customer using customer code on UI
     [Arguments]    ${customer_code}
     Wait Until Element Is Visible    ${button_delete_customer}    30s
     Click Element    ${button_delete_customer}
-    ${button_confirm}    Format String    ${button_confirm_delete_customer}    ${customer_code}
+    ${button_confirm}    StringFormat.Format String    ${button_confirm_delete_customer}    ${customer_code}
     Wait Until Page Contains Element    ${button_confirm}     30s
     Click Element    ${button_confirm}

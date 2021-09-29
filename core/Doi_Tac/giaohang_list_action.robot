@@ -19,13 +19,13 @@ Search delivery partner
 
 Select Delivery Partner Type
     [Arguments]       ${delivery_type}
-    ${xpath_radiobutton_bydelivery}        Format String       ${radiobutton_deliverypartner_type}        ${delivery_type}
+    ${xpath_radiobutton_bydelivery}        StringFormat.Format String       ${radiobutton_deliverypartner_type}        ${delivery_type}
     Click Element JS    ${xpath_radiobutton_bydelivery}
 
 Select location
         [Arguments]       ${deliverypartner_location}
         Input data       ${textbox_deliverypartner_location}      ${deliverypartner_location}
-        ${xpath_dropdown_location}       Format String    ${dropdown_deliverypartner_location}    ${deliverypartner_location}
+        ${xpath_dropdown_location}       StringFormat.Format String    ${dropdown_deliverypartner_location}    ${deliverypartner_location}
         Wait Until Element Is Enabled    ${xpath_dropdown_location}
         Click Element JS    ${xpath_dropdown_location}
         Press Key    ${textbox_deliverypartner_location}    ${ENTER_KEY}
@@ -33,7 +33,7 @@ Select location
 Select ward
         [Arguments]       ${deliverypartner_ward}
         Input text       ${textbox_deliverypartner_ward}      ${deliverypartner_ward}
-        ${xpath_dropdown_ward}       Format String    ${dropdown_deliverypartner_location}    ${deliverypartner_ward}
+        ${xpath_dropdown_ward}       StringFormat.Format String    ${dropdown_deliverypartner_location}    ${deliverypartner_ward}
         Wait Until Element Is Enabled    ${xpath_dropdown_ward}
         Click Element JS    ${xpath_dropdown_ward}
         Press Key    ${textbox_deliverypartner_ward}    ${ENTER_KEY}

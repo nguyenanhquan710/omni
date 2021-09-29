@@ -215,9 +215,12 @@ Init Test Direct Page
 
 Before Test Ban Hang
     [Timeout]    5 minutes
-    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
-    Maximize Browser Window
+#    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Wait Until Keyword Succeeds    3 times    30 s    Login    ${USER_NAME}    ${PASSWORD}
     Close popups if visible    ${button_close_popup4}
     Wait Until Page Contains Element    ${button_banhang_on_quanly}    2 mins
@@ -229,9 +232,12 @@ Before Test Ban Hang
 Before Test Ban Hang with other user
     [Timeout]    5 minutes
     [Arguments]    ${input_ten_user}    ${input_pass}
-    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
-    Maximize Browser Window
+#    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Wait Until Keyword Succeeds    3 times    30 s    Login    ${input_ten_user}    ${input_pass}
     Wait Until Page Contains Element    ${button_banhang_on_quanly}    2 mins
     Click Element    ${button_banhang_on_quanly}
@@ -240,9 +246,12 @@ Before Test Ban Hang with other user
 
 Before Test Ban Hang deactivate print warranty
     [Timeout]    5 minutes
-    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
-    Maximize Browser Window
+#    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Wait Until Keyword Succeeds    3 times    30 s    Login    ${USER_NAME}    ${PASSWORD}
     Wait Until Page Contains Element    ${button_banhang_on_quanly}    2 mins
     Click Element    ${button_banhang_on_quanly}
@@ -252,9 +261,12 @@ Before Test Ban Hang deactivate print warranty
 Before Test turning on display mode
     [Arguments]    ${xpath_icon_tuychonhienthi}
     [Timeout]    5 minutes
-    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
-    Maximize Browser Window
+#    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Wait Until Keyword Succeeds    3 times    30 s    Login    ${USER_NAME}    ${PASSWORD}
     Wait Until Page Contains Element    ${button_banhang_on_quanly}    2 mins
     Click Element    ${button_banhang_on_quanly}
@@ -264,17 +276,23 @@ Before Test turning on display mode
 
 Before Test creating new product
     [Timeout]
-    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
-    Maximize Browser Window
+#    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Wait Until Keyword Succeeds    3 times    30 s    Login    ${USER_NAME}    ${PASSWORD}
     Wait Until Page Contains Element    ${button_banhang_on_quanly}    2 mins
     Go To Danh Muc Hang Hoa
 
 Before Test Quan ly
-    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
-    Maximize Browser Window
+#    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Run Keyword If    '${URL}'!='https://fnb.kiotviet.vn'    Wait Until Keyword Succeeds    3 times    30 s    Login     ${USER_NAME}    ${PASSWORD}    ELSE    Wait Until Keyword Succeeds    3 times    30 s    Login Fnb    ${RETAILER_NAME}     ${USER_NAME}    ${PASSWORD}
     #Wait Until Keyword Succeeds    3 times    30 s    Login    ${USER_NAME}    ${PASSWORD}
 
@@ -297,9 +315,12 @@ After Test multiple tests in MHBH
     Close All Browsers
 
 Before Test BH co giao hang
-    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
-    Maximize Browser Window
+#    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Wait Until Keyword Succeeds    3 times    30 s    Login    ${USER_NAME}    ${PASSWORD}
     Wait Until Page Contains Element    ${button_banhang_on_quanly}    2 mins
     Click Element    ${button_banhang_on_quanly}
@@ -310,16 +331,22 @@ Before Test BH co giao hang
     Wait Until Keyword Succeeds    3 times    30 s    Deactivate print delivery
 
 Before Test Kiem Kho
-    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
-    Maximize Browser Window
+#    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Wait Until Keyword Succeeds    3 times    30 s    Login    ${USER_NAME}    ${PASSWORD}
     Go to Kiem kho
 
 Before Test Banhang with popup
-    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    Wait Until Keyword Succeeds    1 min    30 s    Access page    ${button_banhangfromLogin}
-    Maximize Browser Window
+#    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    Wait Until Keyword Succeeds    1 min    30 s    Access page    ${button_banhangfromLogin}
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Login Banhang frm Quanly    ${USER_NAME}    ${PASSWORD}
     Wait Until Page Contains Element    ${button_dong_popup}    2 mins
     Wait Until Keyword Succeeds    1 min    30 sec    Click Element JS    ${button_dong_popup}
@@ -328,20 +355,26 @@ Before Test Banhang with popup
     Wait Until Keyword Succeeds    1 min    30 sec    Deactivate print preview page
 
 Before Test Inventory Transfer
-    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
-    Maximize Browser Window
+#    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Wait Until Keyword Succeeds    3 times    30 s    Login    ${USER_NAME}    ${PASSWORD}
     Go To Inventory Transfer
 
 Headless Before Test Ban Hang
     [Timeout]    3 minutes
-    ${options}=    Evaluate    sys.modules['selenium.webdriver'].ChromeOptions()    sys, selenium.webdriver
-    Call Method    ${options}    add_argument    --headless
-    #my_create_webdriver    Chrome    ${options}
-    create webdriver    Chrome    chrome_options=${options}
-    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    Maximize Browser Window
+#    ${options}=    Evaluate    sys.modules['selenium.webdriver'].ChromeOptions()    sys, selenium.webdriver
+#    Call Method    ${options}    add_argument    --headless
+#    #my_create_webdriver    Chrome    ${options}
+#    create webdriver    Chrome    chrome_options=${options}
+#    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Login    ${USER_NAME}    ${PASSWORD}
     Wait Until Page Contains Element    ${button_banhang_on_quanly}    2 mins
     Click Element    ${button_banhang_on_quanly}
@@ -389,10 +422,13 @@ Before Test Inventory Transfer Imei
     Go To Inventory Transfer
 
 Before Test Import Product
-    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    #Wait Until Keyword Succeeds    3 times    30 s    Access page    ${button_banhangfromLogin}
-    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
-    Maximize Browser Window
+#    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    #Wait Until Keyword Succeeds    3 times    30 s    Access page    ${button_banhangfromLogin}
+#    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Wait Until Keyword Succeeds    3 times    30 s    Login    ${USER_NAME}    ${PASSWORD}
     Wait Until Keyword Succeeds    3 times    3s    Go To nhap Hang
 
@@ -412,52 +448,73 @@ Get text on page and wait until it is visible
     Return From Keyword    ${status}
 
 Before Test Thiet lap gia
-    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
-    Maximize Browser Window
+#    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Wait Until Keyword Succeeds    3 times    30 s    Login    ${USER_NAME}    ${PASSWORD}
     Wait Until Keyword Succeeds    3 times    15 s    Go to Thiet lap gia
 
 Before Test Xuat Huy
-    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
-    Maximize Browser Window
+#    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Wait Until Keyword Succeeds    3 times    30 s    Login    ${USER_NAME}    ${PASSWORD}
     Wait Until Keyword Succeeds    3 times    30 s    Go To Tao phieu Xuat Huy
 
 Before Test Hang Hoa
-    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
-    Maximize Browser Window
+#    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Wait Until Keyword Succeeds    3 times    30 s    Login    ${USER_NAME}    ${PASSWORD}
     Wait Until Keyword Succeeds    3 times    15s    Go To Danh Muc Hang Hoa
     Wait Until Keyword Succeeds    3 times    15s    Click DMHH
 
 Before Test So Quy
-    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
-    Maximize Browser Window
+#    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Wait Until Keyword Succeeds    3 times    30 s    Login    ${USER_NAME}    ${PASSWORD}
     Wait Until Keyword Succeeds    3 times    15s    Go to So quy
 
 Before Test Dat Hang Nhap
-    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
-    Maximize Browser Window
+#    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Wait Until Keyword Succeeds    3 times    30 s    Login    ${USER_NAME}    ${PASSWORD}
     Wait Until Keyword Succeeds    3 times    30 s    Go to Dat Hang Nhap
 
 Before Test Tra Hang Nhap
-    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
-    Maximize Browser Window
+#    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Wait Until Keyword Succeeds    3 times    30 s    Login    ${USER_NAME}    ${PASSWORD}
     Wait Until Keyword Succeeds    3 times    30 s    Go To Tra Hang Nhap
 
 Before Test Doi Tac Khach Hang
-    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
-    Maximize Browser Window
+#    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Wait Until Keyword Succeeds    3 times    30 s    Login    ${USER_NAME}    ${PASSWORD}
     Wait Until Keyword Succeeds    3 times    5s    Go to Khach Hang
     #Create new customer       ${cus1_name}
@@ -466,79 +523,112 @@ Before Test Doi Tac Khach Hang
     #Set Suite Variable    ${cus2_name}    \${cus2_name}
 
 Before Test Nha Cung Cap
-    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
-    Maximize Browser Window
+#    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Wait Until Keyword Succeeds    3 times    30 s    Login    ${USER_NAME}    ${PASSWORD}
     Wait Until Keyword Succeeds    3 times    5s    Go to Nha cung cap
 
 Before Test Doi Tac Giao Hang
-    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
-    Maximize Browser Window
+#    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Wait Until Keyword Succeeds    3 times    30 s    Login    ${USER_NAME}    ${PASSWORD}
     Wait Until Keyword Succeeds    3 times    5s    Go to Doi Tac Giao hang
 
 Before Test BC Cuoi Ngay
-    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
-    Maximize Browser Window
+#    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Wait Until Keyword Succeeds    3 times    30 s    Login    ${USER_NAME}    ${PASSWORD}
     Wait Until Keyword Succeeds    3 times    5s    Go to BC cuoi ngay
 
 Before Test BC Ban Hang
-    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
-    Maximize Browser Window
+#    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Wait Until Keyword Succeeds    3 times    30 s    Login    ${USER_NAME}    ${PASSWORD}
     Wait Until Keyword Succeeds    3 times    5s    Go to BC ban hang
 
 Before Test BC Dat Hang
-    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
-    Maximize Browser Window
+#    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Wait Until Keyword Succeeds    3 times    30 s    Login    ${USER_NAME}    ${PASSWORD}
     Wait Until Keyword Succeeds    3 times    5s    Go to BC dat hang
 
 Before Test BC Hang Hoa
-    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
-    Maximize Browser Window
+#    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Wait Until Keyword Succeeds    3 times    30 s    Login    ${USER_NAME}    ${PASSWORD}
     Wait Until Keyword Succeeds    3 times    5s    Go to BC hang hoa
 
 Before Test BC Khach Hang
-    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
-    Maximize Browser Window
+#    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Wait Until Keyword Succeeds    3 times    30 s    Login    ${USER_NAME}    ${PASSWORD}
     Wait Until Keyword Succeeds    3 times    5s    Go to BC khach hang
 
 Before Test BC Nha Cung Cap
-    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
-    Maximize Browser Window
+#    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Wait Until Keyword Succeeds    3 times    30 s    Login    ${USER_NAME}    ${PASSWORD}
     Wait Until Keyword Succeeds    3 times    5s    Go to BC nha cung cap
 
 Before Test BC Nhan Vien
-    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
-    Maximize Browser Window
+#    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Wait Until Keyword Succeeds    3 times    30 s    Login    ${USER_NAME}    ${PASSWORD}
     Wait Until Keyword Succeeds    3 times    5s    Go to BC nhan vien
 
 Before Test BC Kenh Ban Hang
-    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
-    Maximize Browser Window
+#    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Wait Until Keyword Succeeds    3 times    30 s    Login    ${USER_NAME}    ${PASSWORD}
     Wait Until Keyword Succeeds    3 times    5s    Go to BC kenh ban hang
 
 Before Test BC Tai Chinh
-    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
-    Maximize Browser Window
+#    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Wait Until Keyword Succeeds    3 times    30 s    Login    ${USER_NAME}    ${PASSWORD}
     Wait Until Keyword Succeeds    3 times    5s    Go to BC tai chinh
 
@@ -569,55 +659,76 @@ Before Test QL Hoa don
     Wait Until Keyword Succeeds    3 times    5s    Go to Hoa don
 
 Before Test QL Tra hang
-    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
-    Maximize Browser Window
+#    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Wait Until Keyword Succeeds    3 times    30 s    Login    ${USER_NAME}    ${PASSWORD}
     Wait Until Keyword Succeeds    3 times    5s    Go to Tra hang
 
 Before Test Banhang By Sale URL
     ${SALE_URL}      Set Variable    ${URL}/sale/#/
-    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser   ${SALE_URL}     ELSE    Open Browser    ${SALE_URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
-    Maximize Browser Window
+#    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser   ${SALE_URL}     ELSE    Open Browser    ${SALE_URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Wait Until Keyword Succeeds    3 times    30 s    Login BanHang      ${USER_NAME}    ${PASSWORD}
     Access page    //input[@placeholder='Tìm mặt hàng (F3)']    text
     Wait Until Keyword Succeeds    3 times    30 s    Deactivate print preview page
 
 Before Test Nhan vien
-    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
-    Maximize Browser Window
+#    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Run Keyword If    '${URL}'!='https://fnb.kiotviet.vn' and '${URL}'!='https://fnb.kvpos.com:59511'    Wait Until Keyword Succeeds    3 times    30 s    Login     ${USER_NAME}    ${PASSWORD}    ELSE    Wait Until Keyword Succeeds    3 times    30 s    Login Fnb    ${RETAILER_NAME}     ${USER_NAME}    ${PASSWORD}
     Wait Until Keyword Succeeds    3 times    2 s    Go to Nhan vien
 
 Before Test Bang tinh luong
-    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    Wait Until Keyword Succeeds    3 times    2 s    Access page    ${page_open}    Đăng nhập
-    Maximize Browser Window
+#    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    Wait Until Keyword Succeeds    3 times    2 s    Access page    ${page_open}    Đăng nhập
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Run Keyword If    '${URL}'!='https://fnb.kiotviet.vn' and '${URL}'!='https://fnb.kvpos.com:59511'    Wait Until Keyword Succeeds    3 times    30 s    Login     ${USER_NAME}    ${PASSWORD}    ELSE    Wait Until Keyword Succeeds    3 times    30 s    Login Fnb    ${RETAILER_NAME}     ${USER_NAME}    ${PASSWORD}
     Wait Until Keyword Succeeds    3 times    2 s    Go to Bang tinh luong
 
 Before Test Bang tinh luong and switch branch
     [Arguments]   ${input_branch}
-    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    Wait Until Keyword Succeeds    3 times    2 s    Access page    ${page_open}    Đăng nhập
-    Maximize Browser Window
+#    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    Wait Until Keyword Succeeds    3 times    2 s    Access page    ${page_open}    Đăng nhập
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Run Keyword If    '${URL}'!='https://fnb.kiotviet.vn' and '${URL}'!='https://fnb.kvpos.com:59511'    Wait Until Keyword Succeeds    3 times    30 s    Login     ${USER_NAME}    ${PASSWORD}    ELSE    Wait Until Keyword Succeeds    3 times    30 s    Login Fnb    ${RETAILER_NAME}     ${USER_NAME}    ${PASSWORD}
     Wait Until Keyword Succeeds    3 times    1 s    Switch Branch    Chi nhánh trung tâm    ${input_branch}
     Wait Until Keyword Succeeds    3 times    2 s    Go to Bang tinh luong
 
 Before Test Cham cong
-    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
-    Maximize Browser Window
+#    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Run Keyword If    '${URL}'!='https://fnb.kiotviet.vn' and '${URL}'!='https://fnb.kvpos.com:59511'    Wait Until Keyword Succeeds    3 times    30 s    Login     ${USER_NAME}    ${PASSWORD}    ELSE    Wait Until Keyword Succeeds    3 times    30 s    Login Fnb    ${RETAILER_NAME}     ${USER_NAME}    ${PASSWORD}
     Wait Until Keyword Succeeds    3 times    2 s    Go to Cham cong
 
 Before Test Thiet lap hoa hong
-    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
-    Maximize Browser Window
+#    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Run Keyword If   '${URL}'!='https://fnb.kiotviet.vn' and '${URL}'!='https://fnb.kvpos.com:59511'    Wait Until Keyword Succeeds    3 times    30 s    Login     ${USER_NAME}    ${PASSWORD}    ELSE    Wait Until Keyword Succeeds    3 times    30 s    Login Fnb    ${RETAILER_NAME}     ${USER_NAME}    ${PASSWORD}
     Wait Until Keyword Succeeds    3 times    2 s    Go to Thiet lap hoa hong
 
@@ -639,23 +750,32 @@ Before Test Hang Hoa and set up folder download default
     Wait Until Keyword Succeeds    3 times    15s    Click DMHH
 
 Before Test PHieu bao hanh
-    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
-    Maximize Browser Window
+#    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Wait Until Keyword Succeeds    3 times    30 s    Login     ${USER_NAME}    ${PASSWORD}
     Wait Until Keyword Succeeds    3 times    2 s    Go to PHieu bao hanh
 
 Before Test San xuat
-    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
-    Maximize Browser Window
+#    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Wait Until Keyword Succeeds    3 times    30 s    Login     ${USER_NAME}    ${PASSWORD}
     Wait Until Keyword Succeeds    3 times    2 s    Go To San Xuat
 
 Before Test Yeu Cau Sua Chua
-    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
-    Maximize Browser Window
+#    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Wait Until Keyword Succeeds    3 times    30 s    Login     ${USER_NAME}    ${PASSWORD}
     Wait Until Keyword Succeeds    3 times    2 s    Go to Yeu Cau Sua Chua
 

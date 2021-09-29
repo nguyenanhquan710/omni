@@ -14,15 +14,15 @@ ${cell_after_switch_br}    //span[@class='k-input ng-scope'][contains(text(),'{0
 *** Keywords ***
 Switch Branch
     [Arguments]    ${source_branch_name}    ${target_branch_name}
-    ${target_branch_by_name}    Format String    ${item_indropdown_branch_list}    ${target_branch_name}
-    ${source_recent_branch}    Format String    ${cell_recent_branch}    ${source_branch_name}
+    ${target_branch_by_name}    StringFormat.Format String    ${item_indropdown_branch_list}    ${target_branch_name}
+    ${source_recent_branch}    StringFormat.Format String    ${cell_recent_branch}    ${source_branch_name}
     Wait Until Page Contains Element    ${source_recent_branch}    1 min
     Click Element    ${source_recent_branch}
     Wait Until Page Contains Element    ${target_branch_by_name}    1 min
     Click Element    ${target_branch_by_name}
-    #${text_msg_chuyen}    Format String    Bạn vừa chuyển sang chi nhánh: {0}, màn hình bán hàng sẽ được tải lại theo chi nhánh mới.    ${target_branch_name}
+    #${text_msg_chuyen}    StringFormat.Format String    Bạn vừa chuyển sang chi nhánh: {0}, màn hình bán hàng sẽ được tải lại theo chi nhánh mới.    ${target_branch_name}
     #Toast flex message validation    ${text_msg_chuyen}
-    ${cell_new_branch_appear}    Format String    ${cell_after_switch_br}    ${target_branch_name}
+    ${cell_new_branch_appear}    StringFormat.Format String    ${cell_after_switch_br}    ${target_branch_name}
     Wait Until Page Contains Element    ${cell_new_branch_appear}    1 min
 
 Switch Branch and Go to Inventory form

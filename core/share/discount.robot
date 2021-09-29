@@ -74,7 +74,7 @@ Input VND discount for product
 Input VND product discount incase muli-row for any form
     [Arguments]    ${index_row}    ${product_id}    ${button_changeprice}    ${textbox_input_discount}    ${discount}    ${new_price}
     [Timeout]    5 minutes
-    ${button_changeprice_by_line_formatted}    Format String    ${button_changeprice}    ${product_id}    ${index_row}
+    ${button_changeprice_by_line_formatted}    StringFormat.Format String    ${button_changeprice}    ${product_id}    ${index_row}
     Click Element JS    ${button_changeprice_by_line_formatted}
     Wait Until Page Contains Element    ${textbox_input_discount}    3s
     Wait Until Keyword Succeeds    3 times    3 s    Input data    ${textbox_input_discount}    ${discount}
@@ -97,7 +97,7 @@ Input % product discount multi-row for any form
     [Arguments]    ${index_row}    ${product_id}    ${button_changeprice}    ${button_toggle_discount_ratio}    ${textbox_input_discount}    ${discount}
     ...    ${result_newprice_by_vnd}
     [Timeout]    5 minutes
-    ${button_changeprice_by_line}    Format String    ${button_changeprice}    ${product_id}    ${index_row}
+    ${button_changeprice_by_line}    StringFormat.Format String    ${button_changeprice}    ${product_id}    ${index_row}
     Click Element JS    ${button_changeprice_by_line}
     Wait Until Page Contains Element    ${button_toggle_discount_ratio}
     Click Element JS    ${button_toggle_discount_ratio}
@@ -109,7 +109,7 @@ Input % product discount multi-row for any form
 Input Product New Price multi-row for any form
     [Arguments]    ${index_row}    ${product_id}    ${button_changeprice}    ${textbox_newprice}    ${newprice}
     [Timeout]    5 minutes
-    ${button_changeprice_by_line}    Format String    ${button_changeprice}    ${product_id}    ${index_row}
+    ${button_changeprice_by_line}    StringFormat.Format String    ${button_changeprice}    ${product_id}    ${index_row}
     Click Element JS    ${button_changeprice_by_line}
     Wait Until Page Contains Element    ${textbox_newprice}    3s
     Wait Until Keyword Succeeds    3 times    3 s    Input data    ${textbox_newprice}    ${newprice}
@@ -162,7 +162,7 @@ Input data in textbox and wait until it is visible
     Wait Until Page Contains Element    ${textbox_location}    1 min
     Input text    ${textbox_location}    ${input_text}
     Sleep    3 s
-    ${item_dropdownlist}    Format String    ${xpath_item_dropdown}    ${input_text}
+    ${item_dropdownlist}    StringFormat.Format String    ${xpath_item_dropdown}    ${input_text}
     Wait Until Page Contains Element       ${item_dropdownlist}    30s
     Click Element JS    ${item_dropdownlist}
     Sleep    2s
@@ -174,7 +174,7 @@ Input data in textbox and click
     Wait Until Page Contains Element    ${textbox_location}    1 min
     Input text    ${textbox_location}    ${input_text}
     Sleep    3 s
-    ${item_dropdownlist}    Format String    ${xpath_item_dropdown}    ${input_text}
+    ${item_dropdownlist}    StringFormat.Format String    ${xpath_item_dropdown}    ${input_text}
     Wait Until Element Is Visible    ${item_dropdownlist}    30 s
     Click Element JS    ${item_dropdownlist}
     Sleep    5s
@@ -186,7 +186,7 @@ Input data in textbox and click item in dropdown
     Wait Until Page Contains Element    ${textbox_location}    1 min
     Input text    ${textbox_location}    ${input_text}
     Sleep    3 s
-    ${item_dropdownlist}    Format String    ${xpath_item_dropdown}    ${input_text}
+    ${item_dropdownlist}    StringFormat.Format String    ${xpath_item_dropdown}    ${input_text}
     Wait Until Element Is Visible    ${item_dropdownlist}    30 s
     Click Element JS    ${item_dropdownlist}
     Sleep   2s
@@ -197,7 +197,7 @@ Input data and click item in dropdownlist
     Wait Until Page Contains Element    ${textbox_location}    1 min
     Input text    ${textbox_location}    ${input_text}
     Sleep    3 s
-    ${item_dropdownlist}    Format String    ${xpath_item_dropdown}    ${text_in_dropdown}
+    ${item_dropdownlist}    StringFormat.Format String    ${xpath_item_dropdown}    ${text_in_dropdown}
     Wait Until Element Is Visible    ${item_dropdownlist}    30 s
     Click Element JS    ${item_dropdownlist}
     Sleep    5s
@@ -206,20 +206,20 @@ Input data and click item in dropdownlist
 Input item in dropdownlist
     [Arguments]    ${cell_click_to_select}    ${input_text}    ${item_to_select}
     Click Element    ${cell_click_to_select}
-    ${tem_by_input}    Format String    ${item_to_select}    ${input_text}
+    ${tem_by_input}    StringFormat.Format String    ${item_to_select}    ${input_text}
     Wait Until Page Contains Element    ${tem_by_input}    1 min
     Click Element    ${tem_by_input}
 
 Input gia moi with multi product
     [Arguments]    ${input_ma_hh}    ${input_giamoi}
-    ${button_multi_giamoi}    Format String    ${button_multi_giamoi}    ${input_ma_hh}
+    ${button_multi_giamoi}    StringFormat.Format String    ${button_multi_giamoi}    ${input_ma_hh}
     Click Element JS    ${button_multi_giamoi}
     Wait Until Page Contains Element    ${textbox_giaban}    2 mins
     Wait Until Keyword Succeeds    3 times    10 s    Input data    ${textbox_giaban}    ${input_giamoi}
 
 Input VND discount for multi product
     [Arguments]    ${input_ma_sp}    ${input_giamgia_vnd}    ${new_price}
-    ${button_multi_giamoi}    Format String    ${button_multi_giamoi}    ${input_ma_sp}
+    ${button_multi_giamoi}    StringFormat.Format String    ${button_multi_giamoi}    ${input_ma_sp}
     Click Element JS    ${button_multi_giamoi}
     Wait Until Page Contains Element    ${textbox_giamgia_sp}    3s
     Wait Until Keyword Succeeds    3 times    10 s    Input data    ${textbox_giamgia_sp}    ${input_giamgia_vnd}
@@ -233,7 +233,7 @@ Validate discount product
 
 Input % discount for multi product
     [Arguments]    ${input_ma_sp}    ${input_giamgia_%}    ${input_result_newprice_by_vnd}
-    ${button_multi_giamoi}    Format String    ${button_multi_giamoi}    ${input_ma_sp}
+    ${button_multi_giamoi}    StringFormat.Format String    ${button_multi_giamoi}    ${input_ma_sp}
     Click Element JS    ${button_multi_giamoi}
     Wait Until Page Contains Element    ${button_giamgia_sp%}
     Click Element JS    ${button_giamgia_sp%}
@@ -292,7 +292,7 @@ Get Change to customer from UI
 
 Get New price by xpath
     [Arguments]    ${input_ma_sp}
-    ${button_multi_giamoi}    Format String    ${button_multi_giamoi}    ${input_ma_sp}
+    ${button_multi_giamoi}    StringFormat.Format String    ${button_multi_giamoi}    ${input_ma_sp}
     ${newprice}    Get New price from UI    ${button_multi_giamoi}
     Return From Keyword    ${newprice}
 
@@ -351,7 +351,7 @@ Input number and validate data
 Input every single imei and validate data
     [Arguments]    ${textbox_input_imei}    ${imei}    ${item_imei_indropdown}    ${cell_item_imei}
     [Timeout]
-    ${tag_imei}    Format String    ${cell_item_imei}    ${imei}
+    ${tag_imei}    StringFormat.Format String    ${cell_item_imei}    ${imei}
     Input data in textbox and wait until it is visible    ${textbox_input_imei}    ${imei}    ${item_imei_indropdown}    ${tag_imei}
 
 Input every single imei mul-lines and validate data
@@ -362,13 +362,13 @@ Input every single imei mul-lines and validate data
         ${result_lastest_number}    sum    ${input_text}    ${lastest_num}
         Sleep    5s
         ${value_lastest_number}    Get text    ${value_validation_locator}
-        ${tag_imei}    Format String    ${cell_item_imei}    ${item_imei}
+        ${tag_imei}    StringFormat.Format String    ${cell_item_imei}    ${item_imei}
         Input data in textbox and wait until it is visible    ${textbox_input_imei_by_row}    ${item_imei}    ${item_imei_indropdown}    ${tag_imei}
     END
 
 Select one surcharge by pressing Enter
     [Arguments]    ${surcharge_code}    ${surcharge_value}    ${surcharge_location}
-    ${xpath_surchargecode_checkbox}    Format String    ${checkbox_surcharge_by_surchargecode}    ${surcharge_code}
+    ${xpath_surchargecode_checkbox}    StringFormat.Format String    ${checkbox_surcharge_by_surchargecode}    ${surcharge_code}
     Wait Until Element Is Enabled    ${surcharge_location}
     Press Key    ${surcharge_location}    ${ENTER_KEY}
     Wait Until Element Is Enabled    ${xpath_surchargecode_checkbox}
@@ -379,8 +379,8 @@ Select one surcharge by pressing Enter
 
 Select two surcharge by pressing Enter
     [Arguments]    ${surcharge_code1}    ${surcharge_code2}    ${surcharge_value}    ${surcharge_location}
-    ${xpath_surchargecode1_checkbox}    Format String    ${checkbox_surcharge_by_surchargecode}    ${surcharge_code1}
-    ${xpath_surchargecode2_checkbox}    Format String    ${checkbox_surcharge_by_surchargecode}    ${surcharge_code2}
+    ${xpath_surchargecode1_checkbox}    StringFormat.Format String    ${checkbox_surcharge_by_surchargecode}    ${surcharge_code1}
+    ${xpath_surchargecode2_checkbox}    StringFormat.Format String    ${checkbox_surcharge_by_surchargecode}    ${surcharge_code2}
     Wait Until Element Is Enabled    ${surcharge_location}
     Press Key    ${surcharge_location}    ${ENTER_KEY}
     Wait Until Element Is Enabled    ${xpath_surchargecode1_checkbox}
@@ -393,7 +393,7 @@ Select two surcharge by pressing Enter
 
 Select one surcharge
     [Arguments]    ${surcharge_code}    ${surcharge_value}    ${surcharge_location}
-    ${xpath_surchargecode_checkbox}    Format String    ${checkbox_surcharge_by_surchargecode}    ${surcharge_code}
+    ${xpath_surchargecode_checkbox}    StringFormat.Format String    ${checkbox_surcharge_by_surchargecode}    ${surcharge_code}
     Wait Until Element Is Enabled    ${surcharge_location}
     Click Element JS    ${surcharge_location}
     Wait Until Element Is Enabled    ${xpath_surchargecode_checkbox}
@@ -405,8 +405,8 @@ Select one surcharge
 
 Select two surcharge
     [Arguments]    ${surcharge_code1}    ${surcharge_code2}    ${surcharge_value}    ${surcharge_location}
-    ${xpath_surchargecode1_checkbox}    Format String    ${checkbox_surcharge_by_surchargecode}    ${surcharge_code1}
-    ${xpath_surchargecode2_checkbox}    Format String    ${checkbox_surcharge_by_surchargecode}    ${surcharge_code2}
+    ${xpath_surchargecode1_checkbox}    StringFormat.Format String    ${checkbox_surcharge_by_surchargecode}    ${surcharge_code1}
+    ${xpath_surchargecode2_checkbox}    StringFormat.Format String    ${checkbox_surcharge_by_surchargecode}    ${surcharge_code2}
     Wait Until Element Is Enabled    ${surcharge_location}
     Wait Until Keyword Succeeds    3 times    5 s    Click Element JS    ${surcharge_location}
     Wait Until Element Is Enabled    ${xpath_surchargecode1_checkbox}
@@ -419,7 +419,7 @@ Select two surcharge
 
 Input newprice for multi product
     [Arguments]    ${input_ma_hh}    ${input_giamoi}
-    ${button_multi_giamoi}    Format String    ${button_multi_giamoi}    ${input_ma_hh}
+    ${button_multi_giamoi}    StringFormat.Format String    ${button_multi_giamoi}    ${input_ma_hh}
     Click Element JS    ${button_multi_giamoi}
     Wait Until Page Contains Element    ${textbox_giaban}    3s
     Wait Until Keyword Succeeds    3 times    20 s    Input data    ${textbox_giaban}    ${input_giamoi}
@@ -429,7 +429,7 @@ Input newprice for multi product
 
 Select one surcharge and get value frm xpath invoice
     [Arguments]    ${surcharge_code}    ${surcharge_value}    ${surcharge_location1}    ${surcharge_location2}
-    ${xpath_surchargecode_checkbox}    Format String    ${checkbox_surcharge_by_surchargecode}    ${surcharge_code}
+    ${xpath_surchargecode_checkbox}    StringFormat.Format String    ${checkbox_surcharge_by_surchargecode}    ${surcharge_code}
     Wait Until Element Is Enabled    ${surcharge_location1}
     Click Element JS    ${surcharge_location1}
     Wait Until Element Is Enabled    ${xpath_surchargecode_checkbox}
@@ -441,8 +441,8 @@ Select one surcharge and get value frm xpath invoice
 
 Select two surcharege and get value frm xpath invoice
     [Arguments]    ${surcharge_code1}    ${surcharge_code2}    ${surcharge_value}    ${surcharge_location1}    ${surcharge_location2}
-    ${xpath_surchargecode1_checkbox}    Format String    ${checkbox_surcharge_by_surchargecode}    ${surcharge_code1}
-    ${xpath_surchargecode2_checkbox}    Format String    ${checkbox_surcharge_by_surchargecode}    ${surcharge_code2}
+    ${xpath_surchargecode1_checkbox}    StringFormat.Format String    ${checkbox_surcharge_by_surchargecode}    ${surcharge_code1}
+    ${xpath_surchargecode2_checkbox}    StringFormat.Format String    ${checkbox_surcharge_by_surchargecode}    ${surcharge_code2}
     Wait Until Element Is Enabled    ${surcharge_location1}
     Click Element JS    ${surcharge_location1}
     Wait Until Element Is Enabled    ${xpath_surchargecode1_checkbox}
@@ -514,7 +514,7 @@ Input % discount for anyform
 
 Input newprice for anyform
     [Arguments]    ${button_giaban}    ${textbox_giaban}    ${input_value}    ${input_giamoi}
-    ${button_giamoi}    Format String    ${button_giaban}    ${input_value}
+    ${button_giamoi}    StringFormat.Format String    ${button_giaban}    ${input_value}
     Click Element JS    ${button_giamoi}
     Wait Until Page Contains Element    ${textbox_giaban}    3s
     Wait Until Keyword Succeeds    3 times    20 s    Input data    ${textbox_giaban}    ${input_giamoi}
@@ -528,7 +528,7 @@ Input data in textbox and click element
     Wait Until Page Contains Element    ${textbox_location}    1 min
     Input text    ${textbox_location}    ${input_text}
     Sleep    3 s
-    ${item_dropdownlist}    Format String    ${xpath_item_dropdown}    ${input_text}
+    ${item_dropdownlist}    StringFormat.Format String    ${xpath_item_dropdown}    ${input_text}
     Wait Until Element Is Visible    ${item_dropdownlist}    30 s
     Click Element    ${item_dropdownlist}
     Sleep    2s
@@ -536,7 +536,7 @@ Input data in textbox and click element
 
 Click button up quantity and validate data
     [Arguments]    ${ma_sp}    ${xp_button_up}    ${lastest_num}    ${value_validation_locator}
-    ${xp_button_up}    Format String    ${xp_button_up}    ${ma_sp}
+    ${xp_button_up}    StringFormat.Format String    ${xp_button_up}    ${ma_sp}
     Wait Until Keyword Succeeds    3 times    5s    Access button down up visible    ${ma_sp}    ${xp_button_up}
     Click Element    ${xp_button_up}
     ${result_lastest_number}    Sum    ${lastest_num}    1
@@ -547,7 +547,7 @@ Click button up quantity and validate data
 
 Click button down quantity and validate data
     [Arguments]    ${ma_sp}    ${xp_button_down}    ${lastest_num}    ${value_validation_locator}
-    ${xp_button_down}    Format String    ${xp_button_down}    ${ma_sp}
+    ${xp_button_down}    StringFormat.Format String    ${xp_button_down}    ${ma_sp}
     Wait Until Keyword Succeeds    3 times    5s    Access button down up visible    ${ma_sp}    ${xp_button_down}
     Click Element    ${xp_button_down}
     ${result_lastest_number}    Minus    ${lastest_num}    1
@@ -573,13 +573,13 @@ Click button down quantity in MHBH
 
 Access button down up visible
     [Arguments]    ${ma_sp}    ${button_tanggiam_locator}
-    ${textbox_sl}    Format String    ${textbox_multi_soluong}    ${ma_sp}
+    ${textbox_sl}    StringFormat.Format String    ${textbox_multi_soluong}    ${ma_sp}
     Click Element    ${textbox_sl}
     Wait Until Element Is Visible    ${button_tanggiam_locator}
 
 Input VND discount for multi row product
     [Arguments]    ${input_pr_id}    ${input_giamgia_vnd}    ${new_price}
-    ${button_nd_giamoi}    Format String    ${button_changeprice_by_line}    ${input_pr_id}    0
+    ${button_nd_giamoi}    StringFormat.Format String    ${button_changeprice_by_line}    ${input_pr_id}    0
     Wait Until Page Contains Element    ${button_nd_giamoi}     20s
     Wait Until Keyword Succeeds    3 times    5s    Click Element JS       ${button_nd_giamoi}
     Wait Until Page Contains Element    ${textbox_giamgia_sp}    7s
@@ -590,7 +590,7 @@ Input VND discount for multi row product
 
 Input newprice for multi row product
     [Arguments]    ${input_pr_id}    ${input_giamoi}
-    ${button_nd_giamoi}    Format String    ${button_changeprice_by_line}    ${input_pr_id}    0
+    ${button_nd_giamoi}    StringFormat.Format String    ${button_changeprice_by_line}    ${input_pr_id}    0
     Wait Until Page Contains Element    ${button_nd_giamoi}    20s
     Wait Until Keyword Succeeds    3 times    5s    Click Element JS        ${button_nd_giamoi}
     Wait Until Page Contains Element    ${textbox_giaban_otherpaymentmethod_popup}    7s
@@ -601,7 +601,7 @@ Input newprice for multi row product
 
 Input % discount for multi row product
     [Arguments]    ${input_pr_id}    ${input_giamgia_%}    ${input_result_newprice_by_vnd}
-    ${button_nd_giamoi}    Format String    ${button_changeprice_by_line}    ${input_pr_id}    0
+    ${button_nd_giamoi}    StringFormat.Format String    ${button_changeprice_by_line}    ${input_pr_id}    0
     Wait Until Page Contains Element    ${button_nd_giamoi}     20s
     Wait Until Keyword Succeeds    3 times    5s    Click Element JS    ${button_nd_giamoi}
     Wait Until Page Contains Element    ${button_giamgia_sp%}
@@ -649,7 +649,7 @@ Change product price in case multi-lines
     FOR    ${item_discount_type}    ${item_discount}    ${item_result_newprice}    IN ZIP    ${list_discount_type}    ${list_discount}
     ...    ${list_result_newprice}
         ${index_row_discount}    Evaluate    ${index_row_discount} + 1
-        ${button_changeprice_by_line}    Format String    ${button_changeprice_by_line}    ${productid}    ${index_row_discount}
+        ${button_changeprice_by_line}    StringFormat.Format String    ${button_changeprice_by_line}    ${productid}    ${index_row_discount}
         Run Keyword If    '${item_discount_type}'=='disvnd'    Wait Until Keyword Succeeds    3 times    3 s    Input VND product discount incase muli-row for any form
         ...    ${index_row_discount}    ${product_id}    ${button_changeprice_by_line}    ${textbox_giamgia_sp}    ${item_discount}
         ...    ${item_result_newprice}
@@ -668,8 +668,8 @@ Input data in textbox and get price in suggestion bar
     Wait Until Page Contains Element    ${textbox_location}    1 min
     Input Text    ${textbox_location}    ${input_text}
     Sleep    3s
-    ${item_dropdownlist}    Format String    ${xpath_item_dropdown}    ${input_text}
-    ${item_price_dropdownlist}    Format String    ${xpath_price_dropdown}    ${input_text}
+    ${item_dropdownlist}    StringFormat.Format String    ${xpath_item_dropdown}    ${input_text}
+    ${item_price_dropdownlist}    StringFormat.Format String    ${xpath_price_dropdown}    ${input_text}
     Wait Until Element Is Visible    ${item_dropdownlist}    30s
     ${get_price}    Get New price from UI    ${item_price_dropdownlist}
     Should Be Equal As Numbers    ${get_price}    ${input_price}
@@ -680,7 +680,7 @@ Select list surcharge by pressing Enter
     Wait Until Element Is Enabled    ${surcharge_location}
     Press Key    ${surcharge_location}    ${ENTER_KEY}
     FOR    ${item_surcharge}    IN ZIP    ${list_surcharge_code}
-        ${xpath_surchargecode_checkbox}    Format String    ${checkbox_surcharge_by_surchargecode}    ${item_surcharge}
+        ${xpath_surchargecode_checkbox}    StringFormat.Format String    ${checkbox_surcharge_by_surchargecode}    ${item_surcharge}
         Wait Until Element Is Enabled    ${xpath_surchargecode_checkbox}
         Click Element JS    ${xpath_surchargecode_checkbox}
     END
@@ -690,6 +690,6 @@ Select list surcharge by pressing Enter
 
 Input value for any product
     [Arguments]       ${input_product}    ${input_value}      ${xpath_value}
-    ${xpath_value}      Format String    ${xpath_value}    ${input_product}
+    ${xpath_value}      StringFormat.Format String    ${xpath_value}    ${input_product}
     Wait Until Element Is Visible    ${xpath_value}       15s
     Input data    ${xpath_value}    ${input_value}

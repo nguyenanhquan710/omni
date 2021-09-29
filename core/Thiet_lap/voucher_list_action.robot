@@ -7,7 +7,7 @@ Resource          ../share/constants.robot
 *** Keywords ***
 Select category from Chon nhom hang popup
     [Arguments]    ${xpath_button}    ${input_nhomhang}
-    ${checkbox_item_nhomhang_inpopup}    Format String    ${checkbox_item_nhomhang_inpopup}    ${input_nhomhang}
+    ${checkbox_item_nhomhang_inpopup}    StringFormat.Format String    ${checkbox_item_nhomhang_inpopup}    ${input_nhomhang}
     Wait Until Element Is Visible    ${xpath_button}
     Click Element    ${xpath_button}
     Wait Until Element Is Visible    ${checkbox_item_nhomhang_inpopup}

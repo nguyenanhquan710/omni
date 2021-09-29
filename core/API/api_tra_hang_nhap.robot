@@ -23,21 +23,21 @@ ${endpoint_delete_ptnh}    /PurchaseReturns/{0}?CompareCode={1}&CompareStatus=1&
 Get purchase return id thr API
     [Arguments]     ${input_purchase_return_code}
     [Timeout]    5 mins
-    ${jsonpath_pur_order_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_purchase_return_code}
-    ${endpoint_phieu_tra_nhap_hang}    Format String    ${endpoint_phieu_tra_nhap_hang}    ${BRANCH_ID}
+    ${jsonpath_pur_order_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_purchase_return_code}
+    ${endpoint_phieu_tra_nhap_hang}    StringFormat.Format String    ${endpoint_phieu_tra_nhap_hang}    ${BRANCH_ID}
     ${get_pur_return_id}    Get data from API    ${endpoint_phieu_tra_nhap_hang}    ${jsonpath_pur_order_id}
     Return From Keyword    ${get_pur_return_id}
 
 Get Purchase Return Info
     [Arguments]    ${input_purchase_return_code}
     [Timeout]    5 mins
-    ${endpoint_purchase_return_endpoint_by_branch}    Format String    ${endpoint_phieu_tra_nhap_hang}    ${BRANCH_ID}
+    ${endpoint_purchase_return_endpoint_by_branch}    StringFormat.Format String    ${endpoint_phieu_tra_nhap_hang}    ${BRANCH_ID}
     ${respbody}    Get Request and return body    ${endpoint_purchase_return_endpoint_by_branch}
-    ${jsonpath_status}    Format String    $.Data[?(@.Code=='{0}')].Status    ${input_purchase_return_code}
-    ${jsonpath_quantity_total}    Format String    $.Data[?(@.Code=='{0}')].TotalQuantity    ${input_purchase_return_code}
-    ${jsonpath_payment_return_total}    Format String    $.Data[?(@.Code=='{0}')].SubTotal    ${input_purchase_return_code}
-    ${jsonpath_supplier_need_pay}    Format String    $.Data[?(@.Code=='{0}')].TotalReturn    ${input_purchase_return_code}
-    ${jsonpath_supplier_payment}    Format String    $.Data[?(@.Code=='{0}')].TotalPayment    ${input_purchase_return_code}
+    ${jsonpath_status}    StringFormat.Format String    $.Data[?(@.Code=='{0}')].Status    ${input_purchase_return_code}
+    ${jsonpath_quantity_total}    StringFormat.Format String    $.Data[?(@.Code=='{0}')].TotalQuantity    ${input_purchase_return_code}
+    ${jsonpath_payment_return_total}    StringFormat.Format String    $.Data[?(@.Code=='{0}')].SubTotal    ${input_purchase_return_code}
+    ${jsonpath_supplier_need_pay}    StringFormat.Format String    $.Data[?(@.Code=='{0}')].TotalReturn    ${input_purchase_return_code}
+    ${jsonpath_supplier_payment}    StringFormat.Format String    $.Data[?(@.Code=='{0}')].TotalPayment    ${input_purchase_return_code}
     ${quantity_total}    Get data from response json    ${respbody}    ${jsonpath_quantity_total}
     ${payment_return_total}    Get data from response json    ${respbody}    ${jsonpath_payment_return_total}
     ${supplier_need_pay}    Get data from response json    ${respbody}    ${jsonpath_supplier_need_pay}
@@ -52,10 +52,10 @@ Get Purchase Return Info
 Delete purchase return code
     [Arguments]    ${purchase_return_code}
     [Timeout]    5 mins
-    ${jsonpath_pur_order_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${purchase_return_code}
-    ${endpoint_phieu_tra_nhap_hang}    Format String    ${endpoint_phieu_tra_nhap_hang}    ${BRANCH_ID}
+    ${jsonpath_pur_order_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${purchase_return_code}
+    ${endpoint_phieu_tra_nhap_hang}    StringFormat.Format String    ${endpoint_phieu_tra_nhap_hang}    ${BRANCH_ID}
     ${get_pur_return_id}    Get data from API    ${endpoint_phieu_tra_nhap_hang}    ${jsonpath_pur_order_id}
-    ${endpoint_delete_pnh_by_id}    Format String    ${endpoint_delete_ptnh}    ${get_pur_return_id}    ${purchase_return_code}
+    ${endpoint_delete_pnh_by_id}    StringFormat.Format String    ${endpoint_delete_ptnh}    ${get_pur_return_id}    ${purchase_return_code}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded
     ${resp}=    RequestsLibrary.Delete Request    lolo    ${endpoint_delete_pnh_by_id}    headers=${headers}    allow_redirects=True
@@ -147,7 +147,7 @@ Add new purchase return no payment without supplier
     ## Get info ton cuoi, cong no khach hang
     ${list_product}    Get Dictionary Keys    ${dict_product_num}
     ${list_nums}    Get Dictionary Values    ${dict_product_num}
-    ${endpoint_danhmuc_hh_by_branch}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_by_branch}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_list_prd_id}    Get list product id thr API    ${list_product}
     ${get_list_baseprice}   Get list of Baseprice by Product Code    ${list_product}
     ${list_thanhtien}   Create List
@@ -164,11 +164,11 @@ Add new purchase return no payment without supplier
     ${liststring_prs_purchase_detail}    Set Variable    needdel
     Log    ${liststring_prs_purchase_detail}
     FOR    ${item_product_id}    ${item_price}    ${item_num}    IN ZIP    ${get_list_prd_id}    ${get_list_baseprice}    ${list_nums}
-        ${payload_each_product}    Format String    {{"PurchaseOrderSerials":"","ProductBatchExpires":[],"ProductId":{0},"Product":{{"Id":{0},"Name":"Bánh xu kem Nhật","Code":"HH0001","IsLotSerialControl":false,"IsBatchExpireControl":false,"ProductShelvesStr":"","OnHand":1200,"Reserved":67.5}},"BuyPrice":{1},"suggestedReturnPrice":{1},"ReturnPrice":{1},"Quantity":{2},"ReturnQuantity":0,"SellQuantity":null,"ReturnSerials":null,"IsLotSerialControl":false,"IsBatchExpireControl":false,"ConversionValue":1,"ListProductUnit":[{{"Id":{0},"Unit":"","Code":"HH0001","Conversion":0,"MasterUnitId":0}}],"Units":[{{"Id":{0},"Unit":"","Code":"HH0001","Conversion":0,"MasterUnitId":0}}],"Unit":"","SelectedUnit":{0},"ShowUnit":false,"OnHand":1200,"OnOrder":0,"Reserved":67.5,"UniqueId":"20171638_0","ViewIndex":1,"rowPerProduct":1,"isOdd":true,"ProductCode":"HH0001","ProductName":"Bánh xu kem Nhật","OrderByNumber":0}}    ${item_product_id}    ${item_price}    ${item_num}
+        ${payload_each_product}    StringFormat.Format String    {{"PurchaseOrderSerials":"","ProductBatchExpires":[],"ProductId":{0},"Product":{{"Id":{0},"Name":"Bánh xu kem Nhật","Code":"HH0001","IsLotSerialControl":false,"IsBatchExpireControl":false,"ProductShelvesStr":"","OnHand":1200,"Reserved":67.5}},"BuyPrice":{1},"suggestedReturnPrice":{1},"ReturnPrice":{1},"Quantity":{2},"ReturnQuantity":0,"SellQuantity":null,"ReturnSerials":null,"IsLotSerialControl":false,"IsBatchExpireControl":false,"ConversionValue":1,"ListProductUnit":[{{"Id":{0},"Unit":"","Code":"HH0001","Conversion":0,"MasterUnitId":0}}],"Units":[{{"Id":{0},"Unit":"","Code":"HH0001","Conversion":0,"MasterUnitId":0}}],"Unit":"","SelectedUnit":{0},"ShowUnit":false,"OnHand":1200,"OnOrder":0,"Reserved":67.5,"UniqueId":"20171638_0","ViewIndex":1,"rowPerProduct":1,"isOdd":true,"ProductCode":"HH0001","ProductName":"Bánh xu kem Nhật","OrderByNumber":0}}    ${item_product_id}    ${item_price}    ${item_num}
         ${liststring_prs_purchase_detail}    Catenate    SEPARATOR=,    ${liststring_prs_purchase_detail}    ${payload_each_product}
     END
     ${liststring_prs_purchase_detail}    Replace String    ${liststring_prs_purchase_detail}    needdel,    ${EMPTY}    count=1
-    ${request_payload}    Format String    {{"PurchaseReturn":{{"Code":"{0}","PurchaseReturnDetails":[{1}],"PurchaseOrderDetails":[],"UserId":{2},"User":{{"id":{2},"username":"admin","givenName":"anh.lv","Id":{2},"UserName":"admin","GivenName":"anh.lv","IsAdmin":true,"IsLimitedByTrans":false,"IsShowSumRow":true,"Theme":""}},"ReceivedById":{2},"CompareReceivedById":{2},"CompareReturnDate":"","ModifiedDate":"","Description":"","Supplier":null,"SupplierId":null,"SubTotal":{3},"Branch":{{"id":74831,"name":"Chi nhánh trung tâm","Id":{4},"Name":"Chi nhánh trung tâm","Address":"1B Yết Kiêu","LocationName":"Hà Nội - Quận Hoàn Kiếm","WardName":"","ContactNumber":"","SubContactNumber":""}},"Status":3,"CompareStatus":3,"StatusValue":"Phiếu tạm","Discount":0,"DiscountRatio":null,"Id":0,"TotalReturn":{3},"BalanceDue":90000,"PaidAmount":0,"PayingAmount":0,"ChangeAmount":-90000,"Account":{{}},"paymentMethod":null,"ExpensesOthersTitle":"","PurchaseOrderExpensesOthers":[],"PurchaseReturnExpensesOthers":[],"ExReturnSuppliers":0,"PurchaseOrderSubTotal":0,"isAutoChangeDiscount":false,"paymentMethodObj":null,"TotalQuantity":1,"OriginTotal":90000,"Total":0,"PurchaseOrderExpensesOthersRtp":[],"PurchaseOrderExpensesOthersRs":[],"BranchId":{4}}},"Completed":true,"CopyFrom":"","PurchaseReturnOld":"new"}}    ${ma_phieu}    ${liststring_prs_purchase_detail}    ${get_id_nguoiban}
+    ${request_payload}    StringFormat.Format String    {{"PurchaseReturn":{{"Code":"{0}","PurchaseReturnDetails":[{1}],"PurchaseOrderDetails":[],"UserId":{2},"User":{{"id":{2},"username":"admin","givenName":"anh.lv","Id":{2},"UserName":"admin","GivenName":"anh.lv","IsAdmin":true,"IsLimitedByTrans":false,"IsShowSumRow":true,"Theme":""}},"ReceivedById":{2},"CompareReceivedById":{2},"CompareReturnDate":"","ModifiedDate":"","Description":"","Supplier":null,"SupplierId":null,"SubTotal":{3},"Branch":{{"id":74831,"name":"Chi nhánh trung tâm","Id":{4},"Name":"Chi nhánh trung tâm","Address":"1B Yết Kiêu","LocationName":"Hà Nội - Quận Hoàn Kiếm","WardName":"","ContactNumber":"","SubContactNumber":""}},"Status":3,"CompareStatus":3,"StatusValue":"Phiếu tạm","Discount":0,"DiscountRatio":null,"Id":0,"TotalReturn":{3},"BalanceDue":90000,"PaidAmount":0,"PayingAmount":0,"ChangeAmount":-90000,"Account":{{}},"paymentMethod":null,"ExpensesOthersTitle":"","PurchaseOrderExpensesOthers":[],"PurchaseReturnExpensesOthers":[],"ExReturnSuppliers":0,"PurchaseOrderSubTotal":0,"isAutoChangeDiscount":false,"paymentMethodObj":null,"TotalQuantity":1,"OriginTotal":90000,"Total":0,"PurchaseOrderExpensesOthersRtp":[],"PurchaseOrderExpensesOthersRs":[],"BranchId":{4}}},"Completed":true,"CopyFrom":"","PurchaseReturnOld":"new"}}    ${ma_phieu}    ${liststring_prs_purchase_detail}    ${get_id_nguoiban}
     ...    ${result_tongtienhang}    ${BRANCH_ID}
     Log    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=UTF-8    Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}

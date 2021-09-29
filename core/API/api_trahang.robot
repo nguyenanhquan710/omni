@@ -21,10 +21,10 @@ ${endpoint_trahang_currentdate}   /returns?format=json&%24filter=(BranchId+eq+{0
 Get list product frm Return API
     [Arguments]    ${input_ma_th}
     [Timeout]    3 minute
-    ${jsonpath_id_th}    Format String    $.Data[?(@.Code == '{0}')].Id    ${input_ma_th}
-    ${endpoint_trahang_by_branch}    Format String    ${endpoint_trahang}    ${BRANCH_ID}
+    ${jsonpath_id_th}    StringFormat.Format String    $.Data[?(@.Code == '{0}')].Id    ${input_ma_th}
+    ${endpoint_trahang_by_branch}    StringFormat.Format String    ${endpoint_trahang}    ${BRANCH_ID}
     ${get_id_th }    Get data from API    ${endpoint_trahang_by_branch}    ${jsonpath_id_th}
-    ${endpoint_returndetail}    Format String    ${endpoint_return_detail}    ${get_id_th}
+    ${endpoint_returndetail}    StringFormat.Format String    ${endpoint_return_detail}    ${get_id_th}
     ${get_list_hh_in_return}    Get raw data from API    ${endpoint_returndetail}    $.ReturnDetails..Code
     Return From Keyword    ${get_list_hh_in_return}
 
@@ -33,14 +33,14 @@ Get list quantity and gia tri quy doi with return have multi product
     [Timeout]    5 minute
     ${list_soluong_in_hd}    Create List
     ${list_giatriquydoi_in_hd}    Create List
-    ${jsonpath_id_th}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_th}
-    ${endpoint_trahang_by_branch}    Format String    ${endpoint_trahang}    ${BRANCH_ID}
+    ${jsonpath_id_th}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_th}
+    ${endpoint_trahang_by_branch}    StringFormat.Format String    ${endpoint_trahang}    ${BRANCH_ID}
     ${get_id_th }    Get data from API    ${endpoint_trahang_by_branch}    ${jsonpath_id_th}
-    ${endpoint_returndetail}    Format String    ${endpoint_return_detail}    ${get_id_th }
+    ${endpoint_returndetail}    StringFormat.Format String    ${endpoint_return_detail}    ${get_id_th }
     ${get_resp}    Get Request and return body    ${endpoint_returndetail}
     FOR    ${item_ma_hang}    IN    @{list_product}
-        ${jsonpath_soluong}    Format String    $.ReturnDetails[?(@.Product.Code == '{0}')].Quantity    ${item_ma_hang}
-        ${jsonpath_giatri_quydoi}    Format String    $.ReturnDetails[?(@.Product.Code == '{0}')]..ConversionValue    ${item_ma_hang}
+        ${jsonpath_soluong}    StringFormat.Format String    $.ReturnDetails[?(@.Product.Code == '{0}')].Quantity    ${item_ma_hang}
+        ${jsonpath_giatri_quydoi}    StringFormat.Format String    $.ReturnDetails[?(@.Product.Code == '{0}')]..ConversionValue    ${item_ma_hang}
         ${get_so_luong_in_hd}    Get data from response json    ${get_resp}    ${jsonpath_soluong}
         ${get_giatri_quydoi_in_hd}    Get data from response json    ${get_resp}    ${jsonpath_giatri_quydoi}
         Append To list    ${list_soluong_in_hd}    ${get_so_luong_in_hd}
@@ -51,13 +51,13 @@ Get list quantity and gia tri quy doi with return have multi product
 Get return info by return code
     [Arguments]    ${input_ma_th}
     [Timeout]    5 minute
-    ${endpoint_trahang}    Format String    ${endpoint_trahang}    ${BranchId}
+    ${endpoint_trahang}    StringFormat.Format String    ${endpoint_trahang}    ${BranchId}
     ${get_resp}    Get Request and return body    ${endpoint_trahang}
-    ${jsonpath_tongtienhangtra}    Format String    $.Data[?(@.Code == '{0}')].TotalReturn    ${input_ma_th}
-    ${jsonpath_phitrahang}    Format String    $.Data[?(@.Code == '{0}')].ReturnFee    ${input_ma_th}
-    ${jsonpath_cantrakhach}    Format String    $.Data[?(@.Code == '{0}')].NewReturnTotal    ${input_ma_th}
-    ${jsonpath_datrakhach}    Format String    $.Data[?(@.Code == '{0}')].TotalPayment    ${input_ma_th}
-    ${jsonpath_tongtien_hoadontra}    Format String    $.Data[?(@.Code == '{0}')].ReturnTotal    ${input_ma_th}
+    ${jsonpath_tongtienhangtra}    StringFormat.Format String    $.Data[?(@.Code == '{0}')].TotalReturn    ${input_ma_th}
+    ${jsonpath_phitrahang}    StringFormat.Format String    $.Data[?(@.Code == '{0}')].ReturnFee    ${input_ma_th}
+    ${jsonpath_cantrakhach}    StringFormat.Format String    $.Data[?(@.Code == '{0}')].NewReturnTotal    ${input_ma_th}
+    ${jsonpath_datrakhach}    StringFormat.Format String    $.Data[?(@.Code == '{0}')].TotalPayment    ${input_ma_th}
+    ${jsonpath_tongtien_hoadontra}    StringFormat.Format String    $.Data[?(@.Code == '{0}')].ReturnTotal    ${input_ma_th}
     ${get_tongtienhangtra}    Get data from response json    ${get_resp}    ${jsonpath_tongtienhangtra}
     ${get_phitrahang}    Get data from response json    ${get_resp}    ${jsonpath_phitrahang}
     ${get_cantrakhach}    Get data from response json    ${get_resp}    ${jsonpath_cantrakhach}
@@ -72,14 +72,14 @@ Get return info by return code
 Get return info incase discount by return code
     [Arguments]    ${input_ma_th}
     [Timeout]    5 minute
-    ${endpoint_trahang}    Format String    ${endpoint_trahang}    ${BranchId}
+    ${endpoint_trahang}    StringFormat.Format String    ${endpoint_trahang}    ${BranchId}
     ${get_resp}    Get Request and return body    ${endpoint_trahang}
-    ${jsonpath_tongtienhangtra}    Format String    $.Data[?(@.Code == '{0}')].TotalReturn    ${input_ma_th}
-    ${jsonpath_giamgiaphieutra}    Format String    $.Data[?(@.Code == '{0}')].ReturnDiscount    ${input_ma_th}
-    ${jsonpath_phitrahang}    Format String    $.Data[?(@.Code == '{0}')].ReturnFee    ${input_ma_th}
-    ${jsonpath_cantrakhach}    Format String    $.Data[?(@.Code == '{0}')].NewReturnTotal    ${input_ma_th}
-    ${jsonpath_datrakhach}    Format String    $.Data[?(@.Code == '{0}')].TotalPayment    ${input_ma_th}
-    ${jsonpath_tongtien_hoadontra}    Format String    $.Data[?(@.Code == '{0}')].ReturnTotal    ${input_ma_th}
+    ${jsonpath_tongtienhangtra}    StringFormat.Format String    $.Data[?(@.Code == '{0}')].TotalReturn    ${input_ma_th}
+    ${jsonpath_giamgiaphieutra}    StringFormat.Format String    $.Data[?(@.Code == '{0}')].ReturnDiscount    ${input_ma_th}
+    ${jsonpath_phitrahang}    StringFormat.Format String    $.Data[?(@.Code == '{0}')].ReturnFee    ${input_ma_th}
+    ${jsonpath_cantrakhach}    StringFormat.Format String    $.Data[?(@.Code == '{0}')].NewReturnTotal    ${input_ma_th}
+    ${jsonpath_datrakhach}    StringFormat.Format String    $.Data[?(@.Code == '{0}')].TotalPayment    ${input_ma_th}
+    ${jsonpath_tongtien_hoadontra}    StringFormat.Format String    $.Data[?(@.Code == '{0}')].ReturnTotal    ${input_ma_th}
     ${get_tongtienhangtra}    Get data from response json    ${get_resp}    ${jsonpath_tongtienhangtra}
     ${get_giamgiaphieutra}    Get data from response json    ${get_resp}    ${jsonpath_giamgiaphieutra}
     ${get_phitrahang}    Get data from response json    ${get_resp}    ${jsonpath_phitrahang}
@@ -94,9 +94,9 @@ Get return info incase discount by return code
 Get status and payment to return
     [Arguments]    ${input_ma_th}
     [Timeout]    5 minute
-    ${jsonpath_return_status}    Format String    $.Data[?(@.Code == '{0}')].Status    ${input_ma_th}
-    ${jsonpath_return_payment}    Format String    $.Data[?(@.Code == '{0}')].ReturnTotal    ${input_ma_th}
-    ${endpoint_trahang_by_branch}    Format String    ${endpoint_trahang}    ${BRANCH_ID}
+    ${jsonpath_return_status}    StringFormat.Format String    $.Data[?(@.Code == '{0}')].Status    ${input_ma_th}
+    ${jsonpath_return_payment}    StringFormat.Format String    $.Data[?(@.Code == '{0}')].ReturnTotal    ${input_ma_th}
+    ${endpoint_trahang_by_branch}    StringFormat.Format String    ${endpoint_trahang}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_trahang_by_branch}
     ${get_trangthai_th}    Get data from response json    ${get_resp}    ${jsonpath_return_status}
     ${get_can_tra_khach}    Get data from response json    ${get_resp}    ${jsonpath_return_payment}
@@ -106,10 +106,10 @@ Get status and payment to return
 Get PTT info to return
     [Arguments]    ${input_ma_th}
     [Timeout]    5 minute
-    ${jsonpath_ma_phieu_ttth}    Format String    $.Data[?(@.Code == '{0}')].PaymentCode    ${input_ma_th}
-    ${endpoint_trahang_by_branch}    Format String    ${endpoint_trahang}    ${BRANCH_ID}
+    ${jsonpath_ma_phieu_ttth}    StringFormat.Format String    $.Data[?(@.Code == '{0}')].PaymentCode    ${input_ma_th}
+    ${endpoint_trahang_by_branch}    StringFormat.Format String    ${endpoint_trahang}    ${BRANCH_ID}
     ${get_ma_phieu_tt}    Get data from API    ${endpoint_trahang_by_branch}    ${jsonpath_ma_phieu_ttth}
-    ${endpoint_phieu_ttdh}    Format String    ${endpoint_phieu_thanhtoan_th}    ${get_ma_phieu_tt}
+    ${endpoint_phieu_ttdh}    StringFormat.Format String    ${endpoint_phieu_thanhtoan_th}    ${get_ma_phieu_tt}
     ${get_tienthu_tt}    Get data from API    ${endpoint_phieu_ttdh}    $.Data..Amount
     ${get_tienthu_tt}    Convert To String    ${get_tienthu_tt}
     ${get_tienthu_tt}    Replace String    ${get_tienthu_tt}    -    ${EMPTY}
@@ -119,10 +119,10 @@ Get PTT info to return
 Get return history by invoice code
     [Arguments]    ${input_ma_hd}
     [Timeout]    3 minute
-    ${jsonpath_id_hd}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_hd}
-    ${endpoint_hoadon}    Format String    ${endpoint_hoadon}    ${BRANCH_ID}
+    ${jsonpath_id_hd}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_hd}
+    ${endpoint_hoadon}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
     ${get_id_hd}    Get data from API    ${endpoint_hoadon}    ${jsonpath_id_hd}
-    ${endpoint_tab_lichsu_th}    Format String    ${endpoint_tab_lichsu_trahang_in_invoice}    ${get_id_hd}
+    ${endpoint_tab_lichsu_th}    StringFormat.Format String    ${endpoint_tab_lichsu_trahang_in_invoice}    ${get_id_hd}
     ${get_resp}    Get Request and return body    ${endpoint_tab_lichsu_th}
     ${get_ma_th}    Get data from response json    ${get_resp}    $.Data..Code
     ${get_giatri}    Get data from response json    ${get_resp}    $.Data..TotalReturn
@@ -140,10 +140,10 @@ Validate return history by invoice code
 Get additional invoice code by return code
     [Arguments]    ${input_ma_trahang}
     [Timeout]    3 minute
-    ${endpoint_trahang}    Format String    ${endpoint_trahang}    ${BRANCH_ID}
-    ${jsonpath_id_ma_dth}    Format String    $..Data[?(@.Code == '{0}')].NewInvoiceId    ${input_ma_trahang}
+    ${endpoint_trahang}    StringFormat.Format String    ${endpoint_trahang}    ${BRANCH_ID}
+    ${jsonpath_id_ma_dth}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].NewInvoiceId    ${input_ma_trahang}
     ${get_id_ma_dth}    Get data from API    ${endpoint_trahang}    ${jsonpath_id_ma_dth}
-    ${endpoint_hoadon_doihang}    Format String    ${endpoint_hoadon_doihang}    ${get_id_ma_dth}
+    ${endpoint_hoadon_doihang}    StringFormat.Format String    ${endpoint_hoadon_doihang}    ${get_id_ma_dth}
     ${get_ma_hoadon_doihang}    Get data from API    ${endpoint_hoadon_doihang}    $.Code
     Return From Keyword    ${get_ma_hoadon_doihang}
 
@@ -238,8 +238,8 @@ Post request to create return and get resp
 Get return id
     [Arguments]    ${input_ma_th}
     [Timeout]    3 minutes
-    ${jsonpath_id_th}    Format String    $.Data[?(@.Code == '{0}')].Id    ${input_ma_th}
-    ${endpoint_trahang_by_branch}    Format String    ${endpoint_trahang}    ${BRANCH_ID}
+    ${jsonpath_id_th}    StringFormat.Format String    $.Data[?(@.Code == '{0}')].Id    ${input_ma_th}
+    ${endpoint_trahang_by_branch}    StringFormat.Format String    ${endpoint_trahang}    ${BRANCH_ID}
     ${get_id_th}    Get data from API    ${endpoint_trahang_by_branch}    ${jsonpath_id_th}
     Return From Keyword    ${get_id_th}
 
@@ -247,7 +247,7 @@ Delete return thr API
     [Arguments]    ${return_code}
     [Timeout]    3 minutes
     ${get_return_id}    Get return id    ${return_code}
-    ${endpoint_delete_phieutra}    Format String    ${endpoint_delete_return}    ${get_return_id}    ${return_code}
+    ${endpoint_delete_phieutra}    StringFormat.Format String    ${endpoint_delete_return}    ${get_return_id}    ${return_code}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded
     ${resp}=    RequestsLibrary.Delete Request    lolo    ${endpoint_delete_phieutra}    headers=${headers}    allow_redirects=True
@@ -263,7 +263,7 @@ Add new return to invoice thr API
     ## Get info ton cuoi, cong no khach hang
     ${Uuid}      Generate Random String    4    [NUMBERS][NUMBERS]
     ${Uuid_code}      Catenate      SEPARATOR=      WA     ${Uuid}
-    ${endpoint_danhmuc_hh_by_branch}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_by_branch}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${resp_product_list}    Get Request and return body    ${endpoint_danhmuc_hh_by_branch}
     ${list_id_sp}    Get list product id thr API    ${list_product}
     ${list_baseprice}    Get list of Baseprice by Product Code    ${list_product}
@@ -287,7 +287,7 @@ Add new return to invoice thr API
     ##
     ${get_id_nguoitao}    Get RetailerID
     ${get_id_nguoiban}    Get User ID
-    ${jsonpath_id_kh}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_kh}
+    ${jsonpath_id_kh}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_kh}
     ${get_id_kh}    Get data from API    ${endpoint_khachhang}    ${jsonpath_id_kh}
     ${giamgia_hd}    Set Variable If    0 < ${input_discount} < 100    ${input_discount}    null
     ${result_gghd}    Run Keyword If    0 < ${input_discount} < 100    Convert % discount to VND    ${result_tongtienhang}    ${input_discount}
@@ -301,14 +301,14 @@ Add new return to invoice thr API
     FOR    ${item_product_id}    ${item_price}    ${item_num}    ${item_imei}    ${item_baseprice}    IN ZIP
     ...    ${list_id_sp}    ${list_newprice}    ${list_num}    ${imei_inlist}    ${list_baseprice}
         ${item_imei}    Convert list to string and return    ${item_imei}
-        ${payload_each_product}    Format String    {{"BasePrice":{0},"IsLotSerialControl":true,"Note":"","Price":{1},"ProductId":{2},"Quantity":{3},"SerialNumbers":"{4}","SellPrice":{1},"ProductName":"Máy Xay Sinh Tố Philips HR2115 (600W)","CopiedPrice":{1},"InvoiceDetailId":{5},"IsMaster":true,"ProductBatchExpireId":null}}    ${item_baseprice}    ${item_price}    ${item_product_id}
+        ${payload_each_product}    StringFormat.Format String    {{"BasePrice":{0},"IsLotSerialControl":true,"Note":"","Price":{1},"ProductId":{2},"Quantity":{3},"SerialNumbers":"{4}","SellPrice":{1},"ProductName":"Máy Xay Sinh Tố Philips HR2115 (600W)","CopiedPrice":{1},"InvoiceDetailId":{5},"IsMaster":true,"ProductBatchExpireId":null}}    ${item_baseprice}    ${item_price}    ${item_product_id}
         ...    ${item_num}    ${item_imei}    ${get_invoice_detail_id}
         ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
     END
     Log    ${liststring_prs_invoice_detail}
     ${phi_trahang}    Set Variable If    0 < ${input_phi_trahang} < 100    ${input_phi_trahang}    null
     ${liststring_prs_invoice_detail}    Replace String    ${liststring_prs_invoice_detail}    needdel,    ${EMPTY}    count=1
-    ${request_payload}    Format String    {{"Return":{{"BranchId":{0},"RetailerId":{1},"InvoiceId":{2},"CustomerId":{3},"ReceivedById":{4},"ReceivedBy":{{"CreatedBy":0,"CreatedDate":"2019-04-23T10:22:08.910Z","GivenName":"admin","Id":20447,"IsActive":true,"IsAdmin":true,"Type":0,"isDeleted":false,"Name":"admin"}},"SaleChannelId":0,"SaleChannel":null,"Code":"Trả hàng 1","ReturnDiscount":{5},"ReturnFee":{6},"ReturnFeeRatio":{7},"ReturnDetails":[{9}],"InvoiceDetails":[],"InvoiceOrderSurcharges":[],"Payments":[{{"Method":"Cash","MethodStr":"Tiền mặt","Amount":{8},"Id":-1}}],"Status":1,"Surcharge":0,"Type":3,"Uuid":"{10}","PayingAmount":{8},"TotalBeforeDiscount":0,"ProductDiscount":0,"TotalReturn":119990,"txtPay":"Tiền trả khách","addToAccount":"0","InvoiceComparePurchaseDate":"2019-08-10T16:18:47.1900000+07:00","ReturnSurcharges":[],"CreatedBy":20447}}}}    ${BRANCH_ID}    ${get_id_nguoitao}    ${get_invoice_id}    ${get_id_kh}
+    ${request_payload}    StringFormat.Format String    {{"Return":{{"BranchId":{0},"RetailerId":{1},"InvoiceId":{2},"CustomerId":{3},"ReceivedById":{4},"ReceivedBy":{{"CreatedBy":0,"CreatedDate":"2019-04-23T10:22:08.910Z","GivenName":"admin","Id":20447,"IsActive":true,"IsAdmin":true,"Type":0,"isDeleted":false,"Name":"admin"}},"SaleChannelId":0,"SaleChannel":null,"Code":"Trả hàng 1","ReturnDiscount":{5},"ReturnFee":{6},"ReturnFeeRatio":{7},"ReturnDetails":[{9}],"InvoiceDetails":[],"InvoiceOrderSurcharges":[],"Payments":[{{"Method":"Cash","MethodStr":"Tiền mặt","Amount":{8},"Id":-1}}],"Status":1,"Surcharge":0,"Type":3,"Uuid":"{10}","PayingAmount":{8},"TotalBeforeDiscount":0,"ProductDiscount":0,"TotalReturn":119990,"txtPay":"Tiền trả khách","addToAccount":"0","InvoiceComparePurchaseDate":"2019-08-10T16:18:47.1900000+07:00","ReturnSurcharges":[],"CreatedBy":20447}}}}    ${BRANCH_ID}    ${get_id_nguoitao}    ${get_invoice_id}    ${get_id_kh}
     ...    ${get_id_nguoiban}    ${result_gghd}    ${result_phitrahang}    ${phi_trahang}    ${actual_cantrakhach}    ${liststring_prs_invoice_detail}    ${Uuid_code}
     Log    ${request_payload}
     FOR    ${time}    IN RANGE    5
@@ -327,7 +327,7 @@ Add new return to invoice incase discount
     ## Get info ton cuoi, cong no khach hang
     ${Uuid}      Generate Random String    4    [NUMBERS][NUMBERS]
     ${Uuid_code}      Catenate      SEPARATOR=      WA     ${Uuid}
-    ${endpoint_danhmuc_hh_by_branch}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_by_branch}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${resp_product_list}    Get Request and return body    ${endpoint_danhmuc_hh_by_branch}
     ${get_id_nguoitao}    Get RetailerID
     ${get_id_nguoiban}    Get User ID
@@ -360,14 +360,14 @@ Add new return to invoice incase discount
         ...    ELSE IF    '${discount_type}' == 'changeup' or '${discount_type}' == 'changedown'   Set Variable      ${item_ggsp}     ELSE    Set Variable    ${item_baseprice}
         ${item_imei}    Convert list to string and return    ${item_imei}
         ${item_ggsp}   Set Variable If    0 < ${item_ggsp} < 100    ${item_ggsp}   0
-        ${payload_each_product}    Format String    {{"BasePrice":{0},"IsLotSerialControl":true,"Note":"","Price":{1},"ProductId":{2},"Quantity":{3},"SerialNumbers":"{4}","SellPrice":{0},"ProductName":"Máy Xay Sinh Tố Philips HR2115 (600W)","Discount":{5},"DiscountRatio":{6},"CopiedPrice":{0},"InvoiceDetailId":{7},"IsMaster":true,"ProductBatchExpireId":null}}    ${item_baseprice}    ${result_new_price}    ${item_product_id}
+        ${payload_each_product}    StringFormat.Format String    {{"BasePrice":{0},"IsLotSerialControl":true,"Note":"","Price":{1},"ProductId":{2},"Quantity":{3},"SerialNumbers":"{4}","SellPrice":{0},"ProductName":"Máy Xay Sinh Tố Philips HR2115 (600W)","Discount":{5},"DiscountRatio":{6},"CopiedPrice":{0},"InvoiceDetailId":{7},"IsMaster":true,"ProductBatchExpireId":null}}    ${item_baseprice}    ${result_new_price}    ${item_product_id}
         ...    ${item_num}   ${item_imei}   ${result_ggsp}    ${item_ggsp}    ${get_invoice_detail_id}
         ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
     END
     Log    ${liststring_prs_invoice_detail}
     ${phi_trahang}    Set Variable If    0 < ${input_phi_trahang} < 100    ${input_phi_trahang}    null
     ${liststring_prs_invoice_detail}    Replace String    ${liststring_prs_invoice_detail}    needdel,    ${EMPTY}    count=1
-    ${request_payload}    Format String    {{"Return":{{"BranchId":{0},"RetailerId":{1},"InvoiceId":{2},"CustomerId":{3},"ReceivedById":{4},"ReceivedBy":{{"CreatedBy":0,"CreatedDate":"2019-04-23T10:22:08.910Z","GivenName":"admin","Id":20447,"IsActive":true,"IsAdmin":true,"Type":0,"isDeleted":false,"Name":"admin"}},"SaleChannelId":0,"SaleChannel":null,"Code":"Trả hàng 1","ReturnDiscount":{5},"ReturnFee":{6},"ReturnFeeRatio":{7},"ReturnDetails":[{9}],"InvoiceDetails":[],"InvoiceOrderSurcharges":[],"Payments":[{{"Method":"Cash","MethodStr":"Tiền mặt","Amount":{8},"Id":-1}}],"Status":1,"Surcharge":0,"Type":3,"Uuid":"{10}","PayingAmount":{8},"TotalBeforeDiscount":0,"ProductDiscount":0,"TotalReturn":119990,"txtPay":"Tiền trả khách","addToAccount":"0","InvoiceComparePurchaseDate":"2019-08-10T16:18:47.1900000+07:00","ReturnSurcharges":[],"CreatedBy":20447}}}}    ${BRANCH_ID}    ${get_id_nguoitao}    ${get_invoice_id}    ${get_id_kh}
+    ${request_payload}    StringFormat.Format String    {{"Return":{{"BranchId":{0},"RetailerId":{1},"InvoiceId":{2},"CustomerId":{3},"ReceivedById":{4},"ReceivedBy":{{"CreatedBy":0,"CreatedDate":"2019-04-23T10:22:08.910Z","GivenName":"admin","Id":20447,"IsActive":true,"IsAdmin":true,"Type":0,"isDeleted":false,"Name":"admin"}},"SaleChannelId":0,"SaleChannel":null,"Code":"Trả hàng 1","ReturnDiscount":{5},"ReturnFee":{6},"ReturnFeeRatio":{7},"ReturnDetails":[{9}],"InvoiceDetails":[],"InvoiceOrderSurcharges":[],"Payments":[{{"Method":"Cash","MethodStr":"Tiền mặt","Amount":{8},"Id":-1}}],"Status":1,"Surcharge":0,"Type":3,"Uuid":"{10}","PayingAmount":{8},"TotalBeforeDiscount":0,"ProductDiscount":0,"TotalReturn":119990,"txtPay":"Tiền trả khách","addToAccount":"0","InvoiceComparePurchaseDate":"2019-08-10T16:18:47.1900000+07:00","ReturnSurcharges":[],"CreatedBy":20447}}}}    ${BRANCH_ID}    ${get_id_nguoitao}    ${get_invoice_id}    ${get_id_kh}
     ...    ${get_id_nguoiban}    ${result_discount_invoice}    ${result_phitrahang}    ${phi_trahang}    ${actual_cantrakhach}    ${liststring_prs_invoice_detail}    ${Uuid_code}
     Log    ${request_payload}
     FOR    ${time}    IN RANGE    5
@@ -421,7 +421,7 @@ Add new return thr API
     Log many    ${imei_by_product_inlist}
     ${list_result_thanhtien_newprice}    ${list_giavon}    ${list_result_toncuoi}    Get list total sale - endingstock - cost incase newprice    ${list_products}    ${list_nums}    ${list_newprice}
     #
-    ${endpoint_danhmuc_hh_by_branch}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_by_branch}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${resp_product_list}    Get Request and return body    ${endpoint_danhmuc_hh_by_branch}
     ${list_jsonpath_id_sp}    ${list_jsonpath_giaban}    Get List Jsonpath Product Frm List Product    ${list_products}
     ${list_giaban}    ${list_result_ggsp}    ${list_id_sp}    Get product info and new price frm list product    ${resp_product_list}    ${list_jsonpath_id_sp}    ${list_jsonpath_giaban}
@@ -439,7 +439,7 @@ Add new return thr API
     ##
     ${get_id_nguoitao}    Get RetailerID
     ${get_id_nguoiban}    Get User ID
-    ${jsonpath_id_kh}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_kh}
+    ${jsonpath_id_kh}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_kh}
     ${get_id_kh}    Get data from API    ${endpoint_khachhang}    ${jsonpath_id_kh}
     ${giamgia_th}    Set Variable If    0 < ${input_ggth} < 100    ${input_ggth}    null
     ${result_ggth}    Run Keyword If    0 < ${input_ggth} < 100    Convert % discount to VND    ${result_tongtienhangtra}    ${input_ggth}
@@ -452,13 +452,13 @@ Add new return thr API
     ...    IN ZIP    ${list_id_sp}    ${list_giaban}    ${list_nums}    ${list_result_ggsp}    ${list_newprice}
     ...    ${imei_by_product_inlist}
         ${imei}    Convert list to string and return    ${item_imei}
-        ${payload_each_product}    Format String    {{"BasePrice":{0},"IsLotSerialControl":true,"Note":"","Price":{1},"ProductId":{2},"Quantity":{3},"SerialNumbers":"{4}","SellPrice":{0},"ProductName":"chuột quang hồng","Discount":{5},"DiscountRatio":null,"CopiedPrice":134216.23,"ProductBatchExpireId":null}}    ${item_price}    ${item_newprice}    ${item_product_id}
+        ${payload_each_product}    StringFormat.Format String    {{"BasePrice":{0},"IsLotSerialControl":true,"Note":"","Price":{1},"ProductId":{2},"Quantity":{3},"SerialNumbers":"{4}","SellPrice":{0},"ProductName":"chuột quang hồng","Discount":{5},"DiscountRatio":null,"CopiedPrice":134216.23,"ProductBatchExpireId":null}}    ${item_price}    ${item_newprice}    ${item_product_id}
         ...    ${item_num}    ${imei}    ${item_result_discountproduct}
         ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
     END
     Log    ${liststring_prs_invoice_detail}
     ${liststring_prs_invoice_detail}    Replace String    ${liststring_prs_invoice_detail}    needdel,    ${EMPTY}    count=1
-    ${request_payload}    Format String    {{"Return":{{"BranchId":{0},"RetailerId":{1},"CustomerId":{2},"ReceivedById":{3},"ReceivedBy":{{"CreatedBy":0,"CreatedDate":"2019-04-23T10:22:08.910Z","Email":"","GivenName":"admin","Id":20447,"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"SaleChannelId":0,"SaleChannel":null,"Code":"Trả hàng 1","ReturnDiscount":{4},"ReturnFee":{5},"ReturnFeeRatio":{6},"ReturnDetails":[{8}],"InvoiceDetails":[],"InvoiceOrderSurcharges":[],"Payments":[{{"Method":"Cash","MethodStr":"Tiền mặt","Amount":{7},"Id":-1}}],"Status":1,"Surcharge":0,"Type":3,"Uuid":"{9}","PayingAmount":{7},"TotalBeforeDiscount":0,"ProductDiscount":0,"TotalReturn":576000,"txtPay":"Tiền trả khách","addToAccount":"0","addToAccountSurplus":"0","addToAccountAllocation":"0","addToAccountPaymentAllocation":"0","ReturnSurcharges":[],"CreatedBy":20447}}}}    ${BRANCH_ID}    ${get_id_nguoitao}    ${get_id_kh}    ${get_id_nguoiban}
+    ${request_payload}    StringFormat.Format String    {{"Return":{{"BranchId":{0},"RetailerId":{1},"CustomerId":{2},"ReceivedById":{3},"ReceivedBy":{{"CreatedBy":0,"CreatedDate":"2019-04-23T10:22:08.910Z","Email":"","GivenName":"admin","Id":20447,"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"SaleChannelId":0,"SaleChannel":null,"Code":"Trả hàng 1","ReturnDiscount":{4},"ReturnFee":{5},"ReturnFeeRatio":{6},"ReturnDetails":[{8}],"InvoiceDetails":[],"InvoiceOrderSurcharges":[],"Payments":[{{"Method":"Cash","MethodStr":"Tiền mặt","Amount":{7},"Id":-1}}],"Status":1,"Surcharge":0,"Type":3,"Uuid":"{9}","PayingAmount":{7},"TotalBeforeDiscount":0,"ProductDiscount":0,"TotalReturn":576000,"txtPay":"Tiền trả khách","addToAccount":"0","addToAccountSurplus":"0","addToAccountAllocation":"0","addToAccountPaymentAllocation":"0","ReturnSurcharges":[],"CreatedBy":20447}}}}    ${BRANCH_ID}    ${get_id_nguoitao}    ${get_id_kh}    ${get_id_nguoiban}
     ...    ${result_ggth}    ${result_phi_th}    ${input_phi_th}    ${actual_khtt}    ${liststring_prs_invoice_detail}    ${Uuid_code}
     Log    ${request_payload}
     FOR    ${time}    IN RANGE    5
@@ -478,9 +478,9 @@ Infuse value into multi row product
     FOR    ${item_num}    ${item_change}    ${item_change_type}    ${item_disvnd}    IN ZIP    ${list_num}
     ...    ${list_change}    ${list_change_type}    ${list_disvnd}
         ${item_dis%}    Set Variable If    0<${item_change}<100 and '${item_change_type}'=='dis'    ${item_change}    null
-        ${payload_each_product}    Format String    {{"ProductId":{0},"ProductName":"Sản phẩm IMEI 9","ProductFullName":"Sản phẩm IMEI 9","ProductNameNoUnit":"Sản phẩm IMEI 9","ProductAttributeLabel":"","ProductSName":"Sản phẩm IMEI 9","ProductCode":"RPSI0009","ProductType":2,"ProductCategoryId":173814,"MasterProductId":{0},"OnHand":7,"OnOrder":0,"Reserved":0,"Price":{1},"OriginSalePrice":{1},"Unit":"","Note":"","PromotionReceiverQty":1,"Quantity":{2},"ProductSerials":[],"Serials":[],"IsLotSerialControl":true,"IsRewardPoint":false,"CurrentQuery":"RPSI0009","CategoryId":173814,"Promotions":[],"Discount":{3},"DiscountRatio":{4},"BasePrice":{1},"isDeleted":false,"ProductShelves":[],"AllowSale":true,"ProductWarranty":[],"Formulas":null,"CartType":3,"Units":[],"MaxQuantity":null,"IsMaster":false,"ChildNumber":1,"SerialNumbers":"","subBatchProducts":null,"BatchExpire":null,"Uuid":"","discountRatioPriceWoRound":{4},"discountPriceWoRound":{3}}}    ${item_pr_id}    ${item_giaban}    ${item_num}
+        ${payload_each_product}    StringFormat.Format String    {{"ProductId":{0},"ProductName":"Sản phẩm IMEI 9","ProductFullName":"Sản phẩm IMEI 9","ProductNameNoUnit":"Sản phẩm IMEI 9","ProductAttributeLabel":"","ProductSName":"Sản phẩm IMEI 9","ProductCode":"RPSI0009","ProductType":2,"ProductCategoryId":173814,"MasterProductId":{0},"OnHand":7,"OnOrder":0,"Reserved":0,"Price":{1},"OriginSalePrice":{1},"Unit":"","Note":"","PromotionReceiverQty":1,"Quantity":{2},"ProductSerials":[],"Serials":[],"IsLotSerialControl":true,"IsRewardPoint":false,"CurrentQuery":"RPSI0009","CategoryId":173814,"Promotions":[],"Discount":{3},"DiscountRatio":{4},"BasePrice":{1},"isDeleted":false,"ProductShelves":[],"AllowSale":true,"ProductWarranty":[],"Formulas":null,"CartType":3,"Units":[],"MaxQuantity":null,"IsMaster":false,"ChildNumber":1,"SerialNumbers":"","subBatchProducts":null,"BatchExpire":null,"Uuid":"","discountRatioPriceWoRound":{4},"discountPriceWoRound":{3}}}    ${item_pr_id}    ${item_giaban}    ${item_num}
         ...    ${item_disvnd}    ${item_dis%}
-        ${payload_each_product1}    Format String    {{"BasePrice":{0},"IsLotSerialControl":true,"IsRewardPoint":false,"Note":"","Price":{0},"OriginPrice":{0},"ProductId":{1},"Quantity":{2},"SerialNumbers":"","Discount":{3},"DiscountRatio":{4},"ProductName":"Sản phẩm IMEI 9","ProductCode":"RPSI0009","ProductBatchExpireId":null,"Uuid":""}}    ${item_giaban}    ${item_pr_id}    ${item_num}
+        ${payload_each_product1}    StringFormat.Format String    {{"BasePrice":{0},"IsLotSerialControl":true,"IsRewardPoint":false,"Note":"","Price":{0},"OriginPrice":{0},"ProductId":{1},"Quantity":{2},"SerialNumbers":"","Discount":{3},"DiscountRatio":{4},"ProductName":"Sản phẩm IMEI 9","ProductCode":"RPSI0009","ProductBatchExpireId":null,"Uuid":""}}    ${item_giaban}    ${item_pr_id}    ${item_num}
         ...    ${item_disvnd}    ${item_dis%}
         ${liststring_prs}    Catenate    SEPARATOR=,    ${liststring_prs}    ${payload_each_product}
         ${liststring_prs1}    Catenate    SEPARATOR=,    ${liststring_prs1}    ${payload_each_product1}
@@ -499,9 +499,9 @@ Infuse value into multi row product imei
     ...    ${list_num}    ${list_change}    ${list_change_type}    ${list_disvnd}    ${list_imei}
         ${item_imei}    Replace sq blackets    ${item_imei}
         ${item_dis%}    Set Variable If    0<${item_change}<100 and '${item_change_type}'=='dis'    ${item_change}    null
-        ${payload_each_product}    Format String    {{"ProductId":{0},"ProductName":"Sản phẩm IMEI 9","ProductFullName":"Sản phẩm IMEI 9","ProductNameNoUnit":"Sản phẩm IMEI 9","ProductAttributeLabel":"","ProductSName":"Sản phẩm IMEI 9","ProductCode":"RPSI0009","ProductType":2,"ProductCategoryId":173814,"MasterProductId":{0},"OnHand":7,"OnOrder":0,"Reserved":0,"Price":{1},"OriginSalePrice":{1},"Unit":"","Note":"","PromotionReceiverQty":1,"Quantity":{2},"ProductSerials":[],"Serials":[],"IsLotSerialControl":true,"IsRewardPoint":false,"CurrentQuery":"RPSI0009","CategoryId":173814,"Promotions":[],"Discount":{3},"DiscountRatio":{4},"BasePrice":{1},"isDeleted":false,"ProductShelves":[],"AllowSale":true,"ProductWarranty":[],"Formulas":null,"CartType":3,"Units":[],"MaxQuantity":null,"IsMaster":false,"ChildNumber":1,"SerialNumbers":"{5}","subBatchProducts":null,"BatchExpire":null,"Uuid":"","discountRatioPriceWoRound":{4},"discountPriceWoRound":{3}}}    ${item_pr_id}    ${item_giaban}    ${item_num}
+        ${payload_each_product}    StringFormat.Format String    {{"ProductId":{0},"ProductName":"Sản phẩm IMEI 9","ProductFullName":"Sản phẩm IMEI 9","ProductNameNoUnit":"Sản phẩm IMEI 9","ProductAttributeLabel":"","ProductSName":"Sản phẩm IMEI 9","ProductCode":"RPSI0009","ProductType":2,"ProductCategoryId":173814,"MasterProductId":{0},"OnHand":7,"OnOrder":0,"Reserved":0,"Price":{1},"OriginSalePrice":{1},"Unit":"","Note":"","PromotionReceiverQty":1,"Quantity":{2},"ProductSerials":[],"Serials":[],"IsLotSerialControl":true,"IsRewardPoint":false,"CurrentQuery":"RPSI0009","CategoryId":173814,"Promotions":[],"Discount":{3},"DiscountRatio":{4},"BasePrice":{1},"isDeleted":false,"ProductShelves":[],"AllowSale":true,"ProductWarranty":[],"Formulas":null,"CartType":3,"Units":[],"MaxQuantity":null,"IsMaster":false,"ChildNumber":1,"SerialNumbers":"{5}","subBatchProducts":null,"BatchExpire":null,"Uuid":"","discountRatioPriceWoRound":{4},"discountPriceWoRound":{3}}}    ${item_pr_id}    ${item_giaban}    ${item_num}
         ...    ${item_disvnd}    ${item_dis%}    ${item_imei}
-        ${payload_each_product1}    Format String    {{"BasePrice":{0},"IsLotSerialControl":true,"IsRewardPoint":false,"Note":"","Price":{0},"OriginPrice":{0},"ProductId":{1},"Quantity":{2},"SerialNumbers":"{3}","Discount":{4},"DiscountRatio":{5},"ProductName":"Sản phẩm IMEI 9","ProductCode":"RPSI0009","ProductBatchExpireId":null,"Uuid":""}}    ${item_giaban}    ${item_pr_id}    ${item_num}
+        ${payload_each_product1}    StringFormat.Format String    {{"BasePrice":{0},"IsLotSerialControl":true,"IsRewardPoint":false,"Note":"","Price":{0},"OriginPrice":{0},"ProductId":{1},"Quantity":{2},"SerialNumbers":"{3}","Discount":{4},"DiscountRatio":{5},"ProductName":"Sản phẩm IMEI 9","ProductCode":"RPSI0009","ProductBatchExpireId":null,"Uuid":""}}    ${item_giaban}    ${item_pr_id}    ${item_num}
         ...    ${item_imei}    ${item_disvnd}    ${item_dis%}
         ${liststring_prs}    Catenate    SEPARATOR=,    ${liststring_prs}    ${payload_each_product}
         ${liststring_prs1}    Catenate    SEPARATOR=,    ${liststring_prs1}    ${payload_each_product1}
@@ -517,14 +517,14 @@ Get payload product incase multi row product and additional invoice
     ${liststring_prs_addrow}    Set Variable    needdel
     FOR    ${item_num_addrow}    ${item_ggsp_addrow}    ${result_ggsp_addrow}    IN ZIP    ${list_num_addrow}    ${list_ggsp_addrow}    ${list_result_ggsp_addrow}
          ${item_ggsp_addrow}    Set Variable If    0 < ${item_ggsp_addrow} < 100    ${item_ggsp_addrow}    0
-        ${payload_duplicate_product}    Format String    {{"ProductId":{0},"ProductName":"chuột quang hồng","ProductFullName":"chuột quang hồng","ProductNameNoUnit":"chuột quang hồng","ProductAttributeLabel":"","ProductSName":"chuột quang hồng","ProductCode":"SI001","ProductType":2,"ProductCategoryId":794174,"MasterProductId":{0},"OnHand":20,"OnOrder":0,"Reserved":64,"Price":{1},"OriginSalePrice":{1},"Unit":"","Note":"","PromotionReceiverQty":1,"Quantity":{2},"ProductSerials":[],"IsLotSerialControl":true,"IsRewardPoint":false,"CurrentQuery":"SI001","CategoryId":794174,"Discount":{3},"DiscountRatio":{4},"BasePrice":{1},"isDeleted":false,"ProductShelves":[],"AllowSale":true,"ProductWarranty":[],"Formulas":null,"CartType":{2},"Units":[],"MaxQuantity":null,"SerialNumbers":"","IsMaster":false,"ChildNumber":0,"subBatchProducts":null,"BatchExpire":null,"Uuid":""}}
+        ${payload_duplicate_product}    StringFormat.Format String    {{"ProductId":{0},"ProductName":"chuột quang hồng","ProductFullName":"chuột quang hồng","ProductNameNoUnit":"chuột quang hồng","ProductAttributeLabel":"","ProductSName":"chuột quang hồng","ProductCode":"SI001","ProductType":2,"ProductCategoryId":794174,"MasterProductId":{0},"OnHand":20,"OnOrder":0,"Reserved":64,"Price":{1},"OriginSalePrice":{1},"Unit":"","Note":"","PromotionReceiverQty":1,"Quantity":{2},"ProductSerials":[],"IsLotSerialControl":true,"IsRewardPoint":false,"CurrentQuery":"SI001","CategoryId":794174,"Discount":{3},"DiscountRatio":{4},"BasePrice":{1},"isDeleted":false,"ProductShelves":[],"AllowSale":true,"ProductWarranty":[],"Formulas":null,"CartType":{2},"Units":[],"MaxQuantity":null,"SerialNumbers":"","IsMaster":false,"ChildNumber":0,"subBatchProducts":null,"BatchExpire":null,"Uuid":""}}
         ...    ${item_pr_id}    ${item_giaban}    ${item_num_addrow}    ${result_ggsp_addrow}    ${item_ggsp_addrow}
         ${liststring_prs_addrow}    Catenate    SEPARATOR=,    ${liststring_prs_addrow}    ${payload_duplicate_product}
    END
     ${liststring_prs_addrow}    Replace String    ${liststring_prs_addrow}    needdel,    ${EMPTY}    count=1
     Log    ${liststring_prs_addrow}
     ${item_ggsp}    Set Variable If    0 < ${item_ggsp} < 100    ${item_ggsp}    0
-    ${payload_product}    Format String    {{"ProductId":{0},"ProductName":"chuột quang hồng","ProductFullName":"chuột quang hồng","ProductNameNoUnit":"chuột quang hồng","ProductAttributeLabel":"","ProductSName":"chuột quang hồng","ProductCode":"SI001","ProductType":2,"ProductCategoryId":794174,"MasterProductId":{0},"OnHand":20,"OnOrder":0,"Reserved":64,"Price":{1},"OriginSalePrice":{1},"Unit":"","Note":"","PromotionReceiverQty":1,"Quantity":{2},"ProductSerials":[],"Serials":[],"IsLotSerialControl":true,"IsRewardPoint":false,"CurrentQuery":"SI001","CategoryId":794174,"Promotions":[],"BasePrice":{1},"DuplicationCartItems":[{3}],"isDeleted":false,"ProductShelves":[],"AllowSale":true,"ProductWarranty":[],"Formulas":null,"Uuid":"","CartType":3,"Units":[],"MaxQuantity":null,"SerialNumbers":"","discountPriceWoRound":{4},"discountRatioPriceWoRound":{5},"IsMaster":true}}
+    ${payload_product}    StringFormat.Format String    {{"ProductId":{0},"ProductName":"chuột quang hồng","ProductFullName":"chuột quang hồng","ProductNameNoUnit":"chuột quang hồng","ProductAttributeLabel":"","ProductSName":"chuột quang hồng","ProductCode":"SI001","ProductType":2,"ProductCategoryId":794174,"MasterProductId":{0},"OnHand":20,"OnOrder":0,"Reserved":64,"Price":{1},"OriginSalePrice":{1},"Unit":"","Note":"","PromotionReceiverQty":1,"Quantity":{2},"ProductSerials":[],"Serials":[],"IsLotSerialControl":true,"IsRewardPoint":false,"CurrentQuery":"SI001","CategoryId":794174,"Promotions":[],"BasePrice":{1},"DuplicationCartItems":[{3}],"isDeleted":false,"ProductShelves":[],"AllowSale":true,"ProductWarranty":[],"Formulas":null,"Uuid":"","CartType":3,"Units":[],"MaxQuantity":null,"SerialNumbers":"","discountPriceWoRound":{4},"discountRatioPriceWoRound":{5},"IsMaster":true}}
     ...    ${item_pr_id}    ${item_giaban}    ${item_nums}    ${liststring_prs_addrow}   ${item_result_ggsp}    ${item_ggsp}
     Return From Keyword    ${payload_product}
 
@@ -536,7 +536,7 @@ Get payload imei product incase multi row product and additional invoice
     FOR    ${item_num_addrow}    ${item_ggsp_addrow}    ${result_ggsp_addrow}   ${item_imei_addrow}    IN ZIP    ${list_num_addrow}    ${list_ggsp_addrow}    ${list_result_ggsp_addrow}    ${list_imei_addrow}
         ${item_imei_addrow}    Convert list to string and return    ${item_imei_addrow}
          ${item_ggsp_addrow}    Set Variable If    0 < ${item_ggsp_addrow} < 100    ${item_ggsp_addrow}    0
-        ${payload_duplicate_product}    Format String    {{"ProductId":{0},"ProductName":"chuột quang hồng","ProductFullName":"chuột quang hồng","ProductNameNoUnit":"chuột quang hồng","ProductAttributeLabel":"","ProductSName":"chuột quang hồng","ProductCode":"SI001","ProductType":2,"ProductCategoryId":794174,"MasterProductId":{0},"OnHand":20,"OnOrder":0,"Reserved":64,"Price":{1},"OriginSalePrice":{1},"Unit":"","Note":"","PromotionReceiverQty":1,"Quantity":{2},"ProductSerials":[],"IsLotSerialControl":true,"IsRewardPoint":false,"CurrentQuery":"SI001","CategoryId":794174,"Discount":{3},"DiscountRatio":{4},"BasePrice":{1},"isDeleted":false,"ProductShelves":[],"AllowSale":true,"ProductWarranty":[],"Formulas":null,"CartType":{2},"Units":[],"MaxQuantity":null,"SerialNumbers":"{5}","IsMaster":false,"ChildNumber":0,"subBatchProducts":null,"BatchExpire":null,"Uuid":""}}
+        ${payload_duplicate_product}    StringFormat.Format String    {{"ProductId":{0},"ProductName":"chuột quang hồng","ProductFullName":"chuột quang hồng","ProductNameNoUnit":"chuột quang hồng","ProductAttributeLabel":"","ProductSName":"chuột quang hồng","ProductCode":"SI001","ProductType":2,"ProductCategoryId":794174,"MasterProductId":{0},"OnHand":20,"OnOrder":0,"Reserved":64,"Price":{1},"OriginSalePrice":{1},"Unit":"","Note":"","PromotionReceiverQty":1,"Quantity":{2},"ProductSerials":[],"IsLotSerialControl":true,"IsRewardPoint":false,"CurrentQuery":"SI001","CategoryId":794174,"Discount":{3},"DiscountRatio":{4},"BasePrice":{1},"isDeleted":false,"ProductShelves":[],"AllowSale":true,"ProductWarranty":[],"Formulas":null,"CartType":{2},"Units":[],"MaxQuantity":null,"SerialNumbers":"{5}","IsMaster":false,"ChildNumber":0,"subBatchProducts":null,"BatchExpire":null,"Uuid":""}}
         ...    ${item_pr_id}    ${item_giaban}    ${item_num_addrow}    ${result_ggsp_addrow}    ${item_ggsp_addrow}    ${item_imei_addrow}
         ${liststring_prs_addrow}    Catenate    SEPARATOR=,    ${liststring_prs_addrow}    ${payload_duplicate_product}
     END
@@ -544,7 +544,7 @@ Get payload imei product incase multi row product and additional invoice
     Log    ${liststring_prs_addrow}
     ${item_ggsp}    Set Variable If    0 < ${item_ggsp} < 100    ${item_ggsp}    0
     ${item_imei}    Convert list to string and return    ${list_imei}
-    ${payload_product}    Format String    {{"ProductId":{0},"ProductName":"chuột quang hồng","ProductFullName":"chuột quang hồng","ProductNameNoUnit":"chuột quang hồng","ProductAttributeLabel":"","ProductSName":"chuột quang hồng","ProductCode":"SI001","ProductType":2,"ProductCategoryId":794174,"MasterProductId":{0},"OnHand":20,"OnOrder":0,"Reserved":64,"Price":{1},"OriginSalePrice":{1},"Unit":"","Note":"","PromotionReceiverQty":1,"Quantity":{2},"ProductSerials":[],"Serials":[],"IsLotSerialControl":true,"IsRewardPoint":false,"CurrentQuery":"SI001","CategoryId":794174,"Promotions":[],"BasePrice":{1},"DuplicationCartItems":[{3}],"isDeleted":false,"ProductShelves":[],"AllowSale":true,"ProductWarranty":[],"Formulas":null,"Uuid":"","CartType":3,"Units":[],"MaxQuantity":null,"SerialNumbers":"{4}","discountPriceWoRound":{5},"discountRatioPriceWoRound":{6},"IsMaster":true}}
+    ${payload_product}    StringFormat.Format String    {{"ProductId":{0},"ProductName":"chuột quang hồng","ProductFullName":"chuột quang hồng","ProductNameNoUnit":"chuột quang hồng","ProductAttributeLabel":"","ProductSName":"chuột quang hồng","ProductCode":"SI001","ProductType":2,"ProductCategoryId":794174,"MasterProductId":{0},"OnHand":20,"OnOrder":0,"Reserved":64,"Price":{1},"OriginSalePrice":{1},"Unit":"","Note":"","PromotionReceiverQty":1,"Quantity":{2},"ProductSerials":[],"Serials":[],"IsLotSerialControl":true,"IsRewardPoint":false,"CurrentQuery":"SI001","CategoryId":794174,"Promotions":[],"BasePrice":{1},"DuplicationCartItems":[{3}],"isDeleted":false,"ProductShelves":[],"AllowSale":true,"ProductWarranty":[],"Formulas":null,"Uuid":"","CartType":3,"Units":[],"MaxQuantity":null,"SerialNumbers":"{4}","discountPriceWoRound":{5},"discountRatioPriceWoRound":{6},"IsMaster":true}}
     ...    ${item_pr_id}    ${item_giaban}    ${item_nums}    ${liststring_prs_addrow}   ${item_imei}    ${item_result_ggsp}    ${item_ggsp}
     Return From Keyword    ${payload_product}
 
@@ -553,7 +553,7 @@ Get payload product incase create additional invoice
     [Timeout]    3 minutes
     FOR    ${result_ggsp}    ${item_ggsp}    ${item_num}    ${item_discount_type}    IN ZIP    ${list_result_ggsp_addrow}    ${list_ggsp_addrow}    ${list_num_addrow}    ${list_discount_type_addrow}
          ${item_ggsp}    Set Variable If    0 < ${item_ggsp} < 100    ${item_ggsp}    0
-        ${payload_each_product}    Format String    {{"BasePrice":{0},"IsLotSerialControl":true,"IsRewardPoint":false,"Note":"","Price":{0},"OriginPrice":{0},"ProductId":{1},"Quantity":{2},"SerialNumbers":"","Discount":{3},"DiscountRatio":{4},"ProductName":"Máy Làm Tỏi Đen Tiross TS906 - Màu Bạc","ProductCode":"DTS05","ProductBatchExpireId":null,"Uuid":""}}
+        ${payload_each_product}    StringFormat.Format String    {{"BasePrice":{0},"IsLotSerialControl":true,"IsRewardPoint":false,"Note":"","Price":{0},"OriginPrice":{0},"ProductId":{1},"Quantity":{2},"SerialNumbers":"","Discount":{3},"DiscountRatio":{4},"ProductName":"Máy Làm Tỏi Đen Tiross TS906 - Màu Bạc","ProductCode":"DTS05","ProductBatchExpireId":null,"Uuid":""}}
        ...    ${item_giaban}    ${item_pr_id}    ${item_num}    ${result_ggsp}    ${item_ggsp}
         Append To List      ${liststring_prs_invoice_detail}    ${payload_each_product}
     END
@@ -566,7 +566,7 @@ Get payload imei product incase create additional invoice
     ...    ${list_discount_type_addrow}    ${list_imei_inlist}
         ${item_imei}    Convert list to string and return    ${item_imei}
          ${item_ggsp}    Set Variable If    0 < ${item_ggsp} < 100    ${item_ggsp}    0
-        ${payload_each_product}    Format String    {{"BasePrice":{0},"IsLotSerialControl":true,"IsRewardPoint":false,"Note":"","Price":{0},"OriginPrice":{0},"ProductId":{1},"Quantity":{2},"SerialNumbers":"{3}","Discount":{4},"DiscountRatio":{5},"ProductName":"Máy Làm Tỏi Đen Tiross TS906 - Màu Bạc","ProductCode":"DTS05","ProductBatchExpireId":null,"Uuid":""}}
+        ${payload_each_product}    StringFormat.Format String    {{"BasePrice":{0},"IsLotSerialControl":true,"IsRewardPoint":false,"Note":"","Price":{0},"OriginPrice":{0},"ProductId":{1},"Quantity":{2},"SerialNumbers":"{3}","Discount":{4},"DiscountRatio":{5},"ProductName":"Máy Làm Tỏi Đen Tiross TS906 - Màu Bạc","ProductCode":"DTS05","ProductBatchExpireId":null,"Uuid":""}}
         ...    ${item_giaban}    ${item_pr_id}    ${item_num}    ${item_imei}    ${result_ggsp}    ${item_ggsp}
         Append To List      ${liststring_prs_invoice_detail}    ${payload_each_product}
     END
@@ -601,7 +601,7 @@ Add new return without customer to invoice thr API
     ## Get info ton cuoi, cong no khach hang
     ${Uuid}      Generate Random String    4    [NUMBERS][NUMBERS]
     ${Uuid_code}      Catenate      SEPARATOR=      WA     ${Uuid}
-    ${endpoint_danhmuc_hh_by_branch}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_by_branch}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${resp_product_list}    Get Request and return body    ${endpoint_danhmuc_hh_by_branch}
     ${list_id_sp}    Get list product id thr API    ${list_product}
     ${list_baseprice}    Get list of Baseprice by Product Code    ${list_product}
@@ -637,14 +637,14 @@ Add new return without customer to invoice thr API
     FOR    ${item_product_id}    ${item_price}    ${item_num}    ${item_imei}    ${item_baseprice}    IN ZIP
     ...    ${list_id_sp}    ${list_newprice}    ${list_num}    ${imei_inlist}    ${list_baseprice}
         ${item_imei}    Convert list to string and return    ${item_imei}
-        ${payload_each_product}    Format String    {{"BasePrice":{0},"IsLotSerialControl":true,"Note":"","Price":{1},"ProductId":{2},"Quantity":{3},"SerialNumbers":"{4}","SellPrice":{1},"ProductName":"Máy Xay Sinh Tố Philips HR2115 (600W)","CopiedPrice":{1},"InvoiceDetailId":{5},"IsMaster":true,"ProductBatchExpireId":null}}    ${item_baseprice}    ${item_price}    ${item_product_id}
+        ${payload_each_product}    StringFormat.Format String    {{"BasePrice":{0},"IsLotSerialControl":true,"Note":"","Price":{1},"ProductId":{2},"Quantity":{3},"SerialNumbers":"{4}","SellPrice":{1},"ProductName":"Máy Xay Sinh Tố Philips HR2115 (600W)","CopiedPrice":{1},"InvoiceDetailId":{5},"IsMaster":true,"ProductBatchExpireId":null}}    ${item_baseprice}    ${item_price}    ${item_product_id}
         ...    ${item_num}    ${item_imei}    ${get_invoice_detail_id}
         ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
     END
     Log    ${liststring_prs_invoice_detail}
     ${phi_trahang}    Set Variable If    0 < ${input_phi_trahang} < 100    ${input_phi_trahang}    null
     ${liststring_prs_invoice_detail}    Replace String    ${liststring_prs_invoice_detail}    needdel,    ${EMPTY}    count=1
-    ${request_payload}    Format String    {{"Return":{{"BranchId":{0},"RetailerId":{1},"InvoiceId":{2},"ReceivedById":{3},"ReceivedBy":{{"CreatedBy":0,"CreatedDate":"2019-04-23T10:22:08.910Z","GivenName":"admin","Id":20447,"IsActive":true,"IsAdmin":true,"Type":0,"isDeleted":false,"Name":"admin"}},"SaleChannelId":0,"SaleChannel":null,"Code":"Trả hàng 1","ReturnDiscount":{4},"ReturnFee":{5},"ReturnFeeRatio":{6},"ReturnDetails":[{8}],"InvoiceDetails":[],"InvoiceOrderSurcharges":[],"Payments":[{{"Method":"Cash","MethodStr":"Tiền mặt","Amount":{7},"Id":-1}}],"Status":1,"Surcharge":0,"Type":3,"Uuid":"{9}","PayingAmount":{7},"TotalBeforeDiscount":0,"ProductDiscount":0,"TotalReturn":119990,"txtPay":"Tiền trả khách","addToAccount":"0","InvoiceComparePurchaseDate":"2019-08-10T16:18:47.1900000+07:00","ReturnSurcharges":[],"CreatedBy":20447}}}}    ${BRANCH_ID}    ${get_id_nguoitao}    ${get_invoice_id}    ${get_id_nguoiban}
+    ${request_payload}    StringFormat.Format String    {{"Return":{{"BranchId":{0},"RetailerId":{1},"InvoiceId":{2},"ReceivedById":{3},"ReceivedBy":{{"CreatedBy":0,"CreatedDate":"2019-04-23T10:22:08.910Z","GivenName":"admin","Id":20447,"IsActive":true,"IsAdmin":true,"Type":0,"isDeleted":false,"Name":"admin"}},"SaleChannelId":0,"SaleChannel":null,"Code":"Trả hàng 1","ReturnDiscount":{4},"ReturnFee":{5},"ReturnFeeRatio":{6},"ReturnDetails":[{8}],"InvoiceDetails":[],"InvoiceOrderSurcharges":[],"Payments":[{{"Method":"Cash","MethodStr":"Tiền mặt","Amount":{7},"Id":-1}}],"Status":1,"Surcharge":0,"Type":3,"Uuid":"{9}","PayingAmount":{7},"TotalBeforeDiscount":0,"ProductDiscount":0,"TotalReturn":119990,"txtPay":"Tiền trả khách","addToAccount":"0","InvoiceComparePurchaseDate":"2019-08-10T16:18:47.1900000+07:00","ReturnSurcharges":[],"CreatedBy":20447}}}}    ${BRANCH_ID}    ${get_id_nguoitao}    ${get_invoice_id}    ${get_id_nguoiban}
     ...    ${result_gghd}    ${result_phitrahang}    ${phi_trahang}    ${actual_cantrakhach}    ${liststring_prs_invoice_detail}    ${Uuid_code}
     Log    ${request_payload}
     FOR    ${time}    IN RANGE    5
@@ -711,7 +711,7 @@ Create json for each product in csse return multi row
     ...    ${list_imeii_all}
         ${item_list_imei}    Convert List to String    ${item_list_imei}
         ${item_list_imei}    Set Variable If    '${prd_type}'=='imei'    ${item_list_imei}    ${EMPTY}
-        ${payload_each_prd}    Format String    {{"BasePrice":{0},"IsLotSerialControl":true,"Note":"","Price":{1},"ProductId":{2},"Quantity":{3},"UsePoint":false,"SerialNumbers":"{4}","SellPrice":{1},"ProductName":"chuột quang hồng","InvoiceDetailId":{5},"IsMaster":false,"ProductBatchExpireId":null}}    ${item_baseprices}    ${item_newprice}    ${prd_id}
+        ${payload_each_prd}    StringFormat.Format String    {{"BasePrice":{0},"IsLotSerialControl":true,"Note":"","Price":{1},"ProductId":{2},"Quantity":{3},"UsePoint":false,"SerialNumbers":"{4}","SellPrice":{1},"ProductName":"chuột quang hồng","InvoiceDetailId":{5},"IsMaster":false,"ProductBatchExpireId":null}}    ${item_baseprices}    ${item_newprice}    ${prd_id}
         ...    ${item_num}    ${item_list_imei}    ${invoice_detail_id}
         ${payload_each_prd}    Set Variable If    '${item_num}'=='0'    ${EMPTY}    ${payload_each_prd}
         ${liststring_prs_return_detail}    Run Keyword If    '${item_num}'!='0'    Catenate    SEPARATOR=,    ${liststring_prs_return_detail}
@@ -732,9 +732,9 @@ Add new return - payment surplus frm API
     #get product info
     ${get_id_nguoitao}    Get RetailerID
     ${get_id_nguoiban}    Get User ID
-    ${jsonpath_id_kh}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_kh}
+    ${jsonpath_id_kh}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_kh}
     ${get_id_kh}    Get data from API    ${endpoint_khachhang}    ${jsonpath_id_kh}
-    ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_list_hh_in_mhbh}    ${BRANCH_ID}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_list_hh_in_mhbh}    ${BRANCH_ID}    ${BRANCH_ID}
     ${get_resp_danhmuc_hh}    Get Request and return body    ${endpoint_danhmuc_hh_co_dvt}
     ${list_jsonpath_id_sp}    ${list_jsonpath_giaban}    Get list jsonpath product frm list product    ${list_product}
     ${list_giaban}    ${list_id_sp}    Get product info frm list jsonpath product    ${get_resp_danhmuc_hh}    ${list_jsonpath_id_sp}    ${list_jsonpath_giaban}
@@ -751,11 +751,11 @@ Add new return - payment surplus frm API
     Log    ${liststring_prs_return_detail}
     FOR    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}    ${item_imei}    IN ZIP    ${list_giaban}    ${list_id_sp}    ${list_nums}    ${imei_inlist}
         ${item_imei}    Convert list to string and return    ${item_imei}
-        ${payload_each_product}    Format String    {{"BasePrice":{0},"IsLotSerialControl":false,"Note":"","Price":{0},"ProductId":{1},"Quantity":{2},"SerialNumbers":"{3}","SellPrice":{0},"ProductName":"MHH01","CopiedPrice":{0},"ProductBatchExpireId":null}}    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}   ${item_imei}
+        ${payload_each_product}    StringFormat.Format String    {{"BasePrice":{0},"IsLotSerialControl":false,"Note":"","Price":{0},"ProductId":{1},"Quantity":{2},"SerialNumbers":"{3}","SellPrice":{0},"ProductName":"MHH01","CopiedPrice":{0},"ProductBatchExpireId":null}}    ${item_gia_ban}    ${item_id_sp}    ${item_soluong}   ${item_imei}
         ${liststring_prs_return_detail}    Catenate    SEPARATOR=,    ${liststring_prs_return_detail}    ${payload_each_product}
     END
     ${liststring_prs_return_detail}    Replace String    ${liststring_prs_return_detail}    needdel,    ${EMPTY}    count=1
-    ${request_payload}    Format String    {{"Return":{{"BranchId":{0},"RetailerId":{1},"CustomerId":{2},"ReceivedById":{3},"ReceivedBy":{{"CreatedBy":0,"CreatedDate":"2018-07-30T08:27:36.800Z","Email":"","GivenName":"anh.lv","Id":{3},"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"SaleChannelId":0,"SaleChannel":null,"Code":"Trả hàng 1","ReturnDiscount":0,"ReturnFee":0,"ReturnDetails":[{4}],"InvoiceDetails":[],"InvoiceOrderSurcharges":[],"Payments":[{{"Method":"Cash","MethodStr":"Tiền mặt","Amount":{5},"Id":-1}}],"PaymentSurplus":[],"Status":1,"Surcharge":0,"Type":3,"Uuid":"{7}","PayingAmount":{5},"TotalBeforeDiscount":0,"ProductDiscount":0,"TotalReturn":{6},"txtPay":"Tiền trả khách","addToAccount":"0","addToAccountSurplus":"1","addToAccountAllocation":"0","addToAccountPaymentAllocation":"1","ReturnSurcharges":[],"CreatedBy":201567}}}}    ${BRANCH_ID}    ${get_id_nguoitao}    ${get_id_kh}    ${get_id_nguoiban}
+    ${request_payload}    StringFormat.Format String    {{"Return":{{"BranchId":{0},"RetailerId":{1},"CustomerId":{2},"ReceivedById":{3},"ReceivedBy":{{"CreatedBy":0,"CreatedDate":"2018-07-30T08:27:36.800Z","Email":"","GivenName":"anh.lv","Id":{3},"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"SaleChannelId":0,"SaleChannel":null,"Code":"Trả hàng 1","ReturnDiscount":0,"ReturnFee":0,"ReturnDetails":[{4}],"InvoiceDetails":[],"InvoiceOrderSurcharges":[],"Payments":[{{"Method":"Cash","MethodStr":"Tiền mặt","Amount":{5},"Id":-1}}],"PaymentSurplus":[],"Status":1,"Surcharge":0,"Type":3,"Uuid":"{7}","PayingAmount":{5},"TotalBeforeDiscount":0,"ProductDiscount":0,"TotalReturn":{6},"txtPay":"Tiền trả khách","addToAccount":"0","addToAccountSurplus":"1","addToAccountAllocation":"0","addToAccountPaymentAllocation":"1","ReturnSurcharges":[],"CreatedBy":201567}}}}    ${BRANCH_ID}    ${get_id_nguoitao}    ${get_id_kh}    ${get_id_nguoiban}
     ...    ${liststring_prs_return_detail}    ${actual_khtt}    ${result_tongtienhang}    ${Uuid_code}
     Log    ${request_payload}
     FOR    ${time}    IN RANGE    5
@@ -770,16 +770,16 @@ Add new return - payment surplus frm API
 Get return info after allocate
     [Arguments]    ${input_ma_th}    ${input_phieuthanhtoan}
     [Timeout]    5 minute
-    ${endpoint_trahang}    Format String    ${endpoint_trahang}    ${BranchId}
+    ${endpoint_trahang}    StringFormat.Format String    ${endpoint_trahang}    ${BranchId}
     ${get_resp}    Get Request and return body    ${endpoint_trahang}
-    ${jsonpath_datrakhach}    Format String    $.Data[?(@.Code == '{0}')].TotalPayment    ${input_ma_th}
+    ${jsonpath_datrakhach}    StringFormat.Format String    $.Data[?(@.Code == '{0}')].TotalPayment    ${input_ma_th}
     ${get_datrakhach}    Get data from response json    ${get_resp}    ${jsonpath_datrakhach}
     ${get_datrakhach}    Convert To String    ${get_datrakhach}
     ${get_datrakhach}    Replace String    ${get_datrakhach}    -    ${EMPTY}
     ${get_datrakhach}    Convert To Number    ${get_datrakhach}
     ${get_return_id}    Get return id    ${input_ma_th}
-    ${endpoint_ptt_by_id}   Format String    ${endpoint_phieu_thanhtoan_thnhanh}    ${get_return_id}
-    ${jsonpath_ptt_pb}    Format String    $..Data[?(@.Code == "{0}")].PaidValue    ${input_phieuthanhtoan}
+    ${endpoint_ptt_by_id}   StringFormat.Format String    ${endpoint_phieu_thanhtoan_thnhanh}    ${get_return_id}
+    ${jsonpath_ptt_pb}    StringFormat.Format String    $..Data[?(@.Code == "{0}")].PaidValue    ${input_phieuthanhtoan}
     ${get_ptt_pb}   Get data from API    ${endpoint_ptt_by_id}    ${jsonpath_ptt_pb}
     Return From Keyword    ${get_datrakhach}    ${get_ptt_pb}
 
@@ -851,17 +851,17 @@ Get list total sale - endingstock - cost frm api
 Get price book in return detail
     [Arguments]    ${input_ma_th}
     [Timeout]    3 minute
-    ${jsonpath_id_th}    Format String    $.Data[?(@.Code == '{0}')].Id    ${input_ma_th}
-    ${endpoint_trahang_by_branch}    Format String    ${endpoint_trahang}    ${BRANCH_ID}
+    ${jsonpath_id_th}    StringFormat.Format String    $.Data[?(@.Code == '{0}')].Id    ${input_ma_th}
+    ${endpoint_trahang_by_branch}    StringFormat.Format String    ${endpoint_trahang}    ${BRANCH_ID}
     ${get_id_th}    Get data from API    ${endpoint_trahang_by_branch}    ${jsonpath_id_th}
-    ${endpoint_returndetail}    Format String    ${endpoint_return_detail}    ${get_id_th}
+    ${endpoint_returndetail}    StringFormat.Format String    ${endpoint_return_detail}    ${get_id_th}
     ${get_ten_banggia}    Get data from API    ${endpoint_returndetail}    $.PriceBook..Name
     Return From Keyword    ${get_ten_banggia}
 
 Get list return by current date
     [Timeout]    3 minute
     ${date_current}   Get Current Date      result_format=%Y-%m-%d
-    ${endpoint_trahang}    Format String    ${endpoint_trahang_currentdate}    ${BRANCH_ID}    ${date_current}
+    ${endpoint_trahang}    StringFormat.Format String    ${endpoint_trahang_currentdate}    ${BRANCH_ID}    ${date_current}
     ${get_list_return}    Get raw data from API    ${endpoint_trahang}    $.Data..Code
     ${get_summary_retunr}   Get data from API    ${endpoint_trahang}    $.Total1Value
     Return From Keyword    ${get_list_return}    ${get_summary_retunr}
@@ -876,7 +876,7 @@ Add new return without customer
     ${list_nums}    Get Dictionary Values    ${dict_product_nums}
     ${list_result_thanhtien}    ${list_giavon}    ${list_result_toncuoi}    Get list total sale - endingstock - cost frm api    ${list_products}    ${list_nums}
     #
-    ${endpoint_danhmuc_hh_by_branch}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_by_branch}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${resp_product_list}    Get Request and return body    ${endpoint_danhmuc_hh_by_branch}
     ${list_jsonpath_id_sp}    ${list_jsonpath_giaban}    Get List Jsonpath Product Frm List Product    ${list_products}
     ${list_giaban}    ${list_id_sp}    Get product info frm list jsonpath product    ${resp_product_list}    ${list_jsonpath_id_sp}    ${list_jsonpath_giaban}
@@ -891,13 +891,13 @@ Add new return without customer
     ${liststring_prs_invoice_detail}    Set Variable    needdel
     Log    ${liststring_prs_invoice_detail}
     FOR    ${item_product_id}    ${item_price}    ${item_num}    IN ZIP    ${list_id_sp}   ${list_giaban}    ${list_nums}
-        ${payload_each_product}    Format String    {{"BasePrice":{0},"IsLotSerialControl":true,"Note":"","Price":{0},"ProductId":{1},"Quantity":{2},"SellPrice":{0},"ProductName":"chuột quang hồng","Discount":0,"DiscountRatio":null,"CopiedPrice":134216.23,"ProductBatchExpireId":null}}    ${item_price}    ${item_product_id}
+        ${payload_each_product}    StringFormat.Format String    {{"BasePrice":{0},"IsLotSerialControl":true,"Note":"","Price":{0},"ProductId":{1},"Quantity":{2},"SellPrice":{0},"ProductName":"chuột quang hồng","Discount":0,"DiscountRatio":null,"CopiedPrice":134216.23,"ProductBatchExpireId":null}}    ${item_price}    ${item_product_id}
         ...    ${item_num}
         ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
     END
     Log    ${liststring_prs_invoice_detail}
     ${liststring_prs_invoice_detail}    Replace String    ${liststring_prs_invoice_detail}    needdel,    ${EMPTY}    count=1
-    ${request_payload}    Format String    {{"Return":{{"BranchId":{0},"RetailerId":{1},"ReceivedById":{2},"ReceivedBy":{{"CreatedBy":0,"CreatedDate":"2019-04-23T10:22:08.910Z","Email":"","GivenName":"admin","Id":20447,"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"SaleChannelId":0,"SaleChannel":null,"Code":"Trả hàng 1","ReturnDiscount":0,"ReturnFee":0,"ReturnFeeRatio":0,"ReturnDetails":[{3}],"InvoiceDetails":[],"InvoiceOrderSurcharges":[],"Payments":[{{"Method":"Cash","MethodStr":"Tiền mặt","Amount":{4},"Id":-1}}],"Status":1,"Surcharge":0,"Type":3,"Uuid":"{5}","PayingAmount":{4},"TotalBeforeDiscount":0,"ProductDiscount":0,"TotalReturn":576000,"txtPay":"Tiền trả khách","addToAccount":"0","addToAccountSurplus":"0","addToAccountAllocation":"0","addToAccountPaymentAllocation":"0","ReturnSurcharges":[],"CreatedBy":20447}}}}    ${BRANCH_ID}    ${get_id_nguoitao}    ${get_id_nguoiban}
+    ${request_payload}    StringFormat.Format String    {{"Return":{{"BranchId":{0},"RetailerId":{1},"ReceivedById":{2},"ReceivedBy":{{"CreatedBy":0,"CreatedDate":"2019-04-23T10:22:08.910Z","Email":"","GivenName":"admin","Id":20447,"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"SaleChannelId":0,"SaleChannel":null,"Code":"Trả hàng 1","ReturnDiscount":0,"ReturnFee":0,"ReturnFeeRatio":0,"ReturnDetails":[{3}],"InvoiceDetails":[],"InvoiceOrderSurcharges":[],"Payments":[{{"Method":"Cash","MethodStr":"Tiền mặt","Amount":{4},"Id":-1}}],"Status":1,"Surcharge":0,"Type":3,"Uuid":"{5}","PayingAmount":{4},"TotalBeforeDiscount":0,"ProductDiscount":0,"TotalReturn":576000,"txtPay":"Tiền trả khách","addToAccount":"0","addToAccountSurplus":"0","addToAccountAllocation":"0","addToAccountPaymentAllocation":"0","ReturnSurcharges":[],"CreatedBy":20447}}}}    ${BRANCH_ID}    ${get_id_nguoitao}    ${get_id_nguoiban}
     ...    ${liststring_prs_invoice_detail}    ${actual_khtt}    ${Uuid_code}
     Log    ${request_payload}
     FOR    ${time}    IN RANGE    5
@@ -920,7 +920,7 @@ Add new return with customer
     ${list_nums}    Get Dictionary Values    ${dict_product_nums}
     ${list_result_thanhtien}    ${list_giavon}    ${list_result_toncuoi}    Get list total sale - endingstock - cost frm api    ${list_products}    ${list_nums}
     #
-    ${endpoint_danhmuc_hh_by_branch}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_by_branch}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${resp_product_list}    Get Request and return body    ${endpoint_danhmuc_hh_by_branch}
     ${list_jsonpath_id_sp}    ${list_jsonpath_giaban}    Get List Jsonpath Product Frm List Product    ${list_products}
     ${list_giaban}    ${list_id_sp}    Get product info frm list jsonpath product    ${resp_product_list}    ${list_jsonpath_id_sp}    ${list_jsonpath_giaban}
@@ -935,13 +935,13 @@ Add new return with customer
     ${liststring_prs_invoice_detail}    Set Variable    needdel
     Log    ${liststring_prs_invoice_detail}
     FOR    ${item_product_id}    ${item_price}    ${item_num}    IN ZIP    ${list_id_sp}   ${list_giaban}    ${list_nums}
-        ${payload_each_product}    Format String    {{"BasePrice":{0},"IsLotSerialControl":true,"Note":"","Price":{0},"ProductId":{1},"Quantity":{2},"SellPrice":{0},"ProductName":"chuột quang hồng","Discount":0,"DiscountRatio":null,"CopiedPrice":134216.23,"ProductBatchExpireId":null}}    ${item_price}    ${item_product_id}
+        ${payload_each_product}    StringFormat.Format String    {{"BasePrice":{0},"IsLotSerialControl":true,"Note":"","Price":{0},"ProductId":{1},"Quantity":{2},"SellPrice":{0},"ProductName":"chuột quang hồng","Discount":0,"DiscountRatio":null,"CopiedPrice":134216.23,"ProductBatchExpireId":null}}    ${item_price}    ${item_product_id}
         ...    ${item_num}
         ${liststring_prs_invoice_detail}    Catenate    SEPARATOR=,    ${liststring_prs_invoice_detail}    ${payload_each_product}
     END
     Log    ${liststring_prs_invoice_detail}
     ${liststring_prs_invoice_detail}    Replace String    ${liststring_prs_invoice_detail}    needdel,    ${EMPTY}    count=1
-    ${request_payload}    Format String    {{"Return":{{"BranchId":{0},"RetailerId":{1},"CustomerId":{2},"ReceivedById":{3},"ReceivedBy":{{"CreatedBy":0,"CreatedDate":"2020-09-07T04:58:15.743Z","Email":"tthao@gmail.com","GivenName":"thao11","Id":{3},"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"SaleChannelId":0,"Code":"Trả hàng 1","ReturnDiscount":0,"ReturnFee":0,"ReturnDetails":[{4}],"InvoiceDetails":[],"InvoiceOrderSurcharges":[],"Payments":[{{"Method":"Cash","MethodStr":"Tiền mặt","Amount":{5},"Id":-1}}],"Status":1,"Surcharge":0,"Type":3,"Uuid":"{6}","PayingAmount":{5},"TotalBeforeDiscount":0,"ProductDiscount":0,"TotalReturn":{5},"txtPay":"Tiền trả khách","addToAccount":"0","addToAccountSurplus":"0","addToAccountAllocation":"0","addToAccountPaymentAllocation":"0","ReturnSurcharges":[],"CreatedBy":{3}}}}}    ${BRANCH_ID}    ${get_id_nguoitao}    ${get_id_kh}    ${get_id_nguoiban}
+    ${request_payload}    StringFormat.Format String    {{"Return":{{"BranchId":{0},"RetailerId":{1},"CustomerId":{2},"ReceivedById":{3},"ReceivedBy":{{"CreatedBy":0,"CreatedDate":"2020-09-07T04:58:15.743Z","Email":"tthao@gmail.com","GivenName":"thao11","Id":{3},"IsActive":true,"IsAdmin":true,"Language":"vi-VN","Type":0,"UserName":"admin","isDeleted":false}},"SaleChannelId":0,"Code":"Trả hàng 1","ReturnDiscount":0,"ReturnFee":0,"ReturnDetails":[{4}],"InvoiceDetails":[],"InvoiceOrderSurcharges":[],"Payments":[{{"Method":"Cash","MethodStr":"Tiền mặt","Amount":{5},"Id":-1}}],"Status":1,"Surcharge":0,"Type":3,"Uuid":"{6}","PayingAmount":{5},"TotalBeforeDiscount":0,"ProductDiscount":0,"TotalReturn":{5},"txtPay":"Tiền trả khách","addToAccount":"0","addToAccountSurplus":"0","addToAccountAllocation":"0","addToAccountPaymentAllocation":"0","ReturnSurcharges":[],"CreatedBy":{3}}}}}    ${BRANCH_ID}    ${get_id_nguoitao}    ${get_id_kh}    ${get_id_nguoiban}
     ...    ${liststring_prs_invoice_detail}    ${actual_khtt}    ${Uuid_code}
     Log    ${request_payload}
     FOR    ${time}    IN RANGE    5
@@ -987,7 +987,7 @@ Assert list onhand and cost by return code
 
 Get return summary infor by order code thr API
     [Arguments]     ${return_code}
-    ${endpoint_trahang_by_branch}    Format String    ${endpoint_trahang}    ${BRANCH_ID}
+    ${endpoint_trahang_by_branch}    StringFormat.Format String    ${endpoint_trahang}    ${BRANCH_ID}
     ${resp}     Get Request and return body    ${endpoint_trahang_by_branch}
     ${get_ma_kh}      Get data from response json    ${resp}    $.Data[?(@.Code=='${return_code}')].Customer.Code
     #${get_catrakhach}      Get data from response json    ${resp}    $.Data[?(@.Code=='${return_code}')].ReturnTotal

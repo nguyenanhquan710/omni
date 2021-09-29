@@ -12,10 +12,10 @@ ${endpoint_list_baohanh_in_product}   /warranty?ProductIds={0}&RetailerId={1}   
 Get warranty info by invoice code and product code
     [Arguments]    ${input_ma_hh}   ${input_ma_hd}
     [Timeout]    5 minutes
-    ${endpoint_deltail_pbh}   Format String   ${endpoint_phieubaohanh_deltail}    ${input_ma_hh}   ${input_ma_hd}    ${BRANCH_ID}
+    ${endpoint_deltail_pbh}   StringFormat.Format String   ${endpoint_phieubaohanh_deltail}    ${input_ma_hh}   ${input_ma_hd}    ${BRANCH_ID}
     ${resp}  Get Request and return body    ${endpoint_deltail_pbh}
-    ${jsonpath_ma_kh}    Format String    $.Data..CustomerCode    ${input_ma_hh}
-    ${jsonpath_quantity}    Format String    $.Data..Quantity    ${input_ma_hh}
+    ${jsonpath_ma_kh}    StringFormat.Format String    $.Data..CustomerCode    ${input_ma_hh}
+    ${jsonpath_quantity}    StringFormat.Format String    $.Data..Quantity    ${input_ma_hh}
     ${get_customer_in_pbh}    Get data from response json    ${resp}    ${jsonpath_ma_kh}
     ${get_quantity_in_pbh}    Get data from response json    ${resp}    ${jsonpath_quantity}
     ${get_time_bh_in_pbh}    Get raw data from response json    ${resp}    $..ProductWarranties[?(@.WarrantyType==1)].NumberTime
@@ -31,11 +31,11 @@ Get warranty info by invoice code and product code
 Get warranty info by imei code
     [Arguments]    ${input_imei}
     [Timeout]    5 minutes
-    ${endpoint_deltail_pbh}   Format String   ${endpoint_phieubaohanh_imei_detail}    ${input_imei}    ${BRANCH_ID}
+    ${endpoint_deltail_pbh}   StringFormat.Format String   ${endpoint_phieubaohanh_imei_detail}    ${input_imei}    ${BRANCH_ID}
     ${resp}  Get Request and return body    ${endpoint_deltail_pbh}
-    ${jsonpath_ma_hd}    Format String    $.Data[?(@.SerialNumbers== "{0}")]..Code    ${input_imei}
-    ${jsonpath_ma_kh}    Format String    $.Data[?(@.SerialNumbers=='{0}')].CustomerCode    ${input_imei}
-    ${jsonpath_quantity}    Format String    $.Data[?(@.SerialNumbers=='{0}')]..Quantity    ${input_imei}
+    ${jsonpath_ma_hd}    StringFormat.Format String    $.Data[?(@.SerialNumbers== "{0}")]..Code    ${input_imei}
+    ${jsonpath_ma_kh}    StringFormat.Format String    $.Data[?(@.SerialNumbers=='{0}')].CustomerCode    ${input_imei}
+    ${jsonpath_quantity}    StringFormat.Format String    $.Data[?(@.SerialNumbers=='{0}')]..Quantity    ${input_imei}
     ${get_customer_in_pbh}    Get data from response json    ${resp}    ${jsonpath_ma_kh}
     ${get_invoice_code_in_pbh}    Get data from response json    ${resp}    ${jsonpath_ma_hd}
     ${get_quantity_in_pbh}    Get data from response json    ${resp}    ${jsonpath_quantity}

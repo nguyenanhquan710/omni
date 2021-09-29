@@ -14,15 +14,15 @@ ${endpoint_delete_mapping}    /omnichannel/deleteProductMapping?kvuniqueparam=20
 Get Sendo channel id thr API
     [Arguments]     ${input_sendo}
     ${get_resp}     Get Request and return body    ${endpoint_sendo}
-    ${jsonpath_sendo_id}    Format String    $..Data[?(@.Name=='{0}')].Id    ${input_sendo}
+    ${jsonpath_sendo_id}    StringFormat.Format String    $..Data[?(@.Name=='{0}')].Id    ${input_sendo}
     ${get_sendo_channel_id}    Get data from response json     ${get_resp}   ${jsonpath_sendo_id}
     Return From Keyword    ${get_sendo_channel_id}
 
 Get Sendo channel id and identitykey id thr API
     [Arguments]     ${input_sendo}
     ${get_resp}     Get Request and return body    ${endpoint_sendo}
-    ${jsonpath_identityke_id}    Format String    $..Data[?(@.Name=='{0}')].IdentityKey    ${input_sendo}
-    ${jsonpath_sendo_id}    Format String    $..Data[?(@.Name=='{0}')].Id    ${input_sendo}
+    ${jsonpath_identityke_id}    StringFormat.Format String    $..Data[?(@.Name=='{0}')].IdentityKey    ${input_sendo}
+    ${jsonpath_sendo_id}    StringFormat.Format String    $..Data[?(@.Name=='{0}')].Id    ${input_sendo}
     ${get_identitykey_id}    Get data from response json     ${get_resp}   ${jsonpath_identityke_id}
     ${get_sendo_channel_id}    Get data from response json     ${get_resp}   ${jsonpath_sendo_id}
     Return From Keyword    ${get_sendo_channel_id}     ${get_identitykey_id}
@@ -30,9 +30,9 @@ Get Sendo channel id and identitykey id thr API
 Get map id, item id, parent item id in Sendo by item sku thr API
     [Arguments]     ${input_sendo}    ${input_ma_hh_sendo}
     ${get_sendo_channel_id}      ${get_identitykey_id}     Get Sendo channel id and identitykey id thr API    ${input_sendo}
-    ${endpoint_product_sendo}      Format String     ${endpoint_product_sendo}    ${get_sendo_channel_id}   ${BRANCH_ID}
+    ${endpoint_product_sendo}      StringFormat.Format String     ${endpoint_product_sendo}    ${get_sendo_channel_id}   ${BRANCH_ID}
     ${get_resp}   Get Request and return body    ${endpoint_product_sendo}
-    ${jsonpath_item_id}     Format String     $..Data[?(@.ItemSku=='{0}')].ItemId    ${input_ma_hh_sendo}
+    ${jsonpath_item_id}     StringFormat.Format String     $..Data[?(@.ItemSku=='{0}')].ItemId    ${input_ma_hh_sendo}
     ${get_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemSku=='${input_ma_hh_sendo}')].ItemId
     ${get_map_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemSku=='${input_ma_hh_sendo}')].Id
     ${get_parent_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemSku=='${input_ma_hh_sendo}')].ParentItemId
@@ -41,7 +41,7 @@ Get map id, item id, parent item id in Sendo by item sku thr API
 Get item id, parent item id and item sku in Sendo by Kv Product Sku thr API
     [Arguments]     ${input_sendo}    ${input_product}
     ${get_sendo_channel_id}      ${get_identitykey_id}     Get Sendo channel id and identitykey id thr API    ${input_sendo}
-    ${endpoint_product_sendo}      Format String     ${endpoint_product_sendo}    ${get_sendo_channel_id}   ${BRANCH_ID}
+    ${endpoint_product_sendo}      StringFormat.Format String     ${endpoint_product_sendo}    ${get_sendo_channel_id}   ${BRANCH_ID}
     ${get_resp}   Get Request and return body    ${endpoint_product_sendo}
     ${get_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.KvProductSku=='${input_product}')].ItemId
     ${get_parent_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.KvProductSku=='${input_product}')].ParentItemId
@@ -51,7 +51,7 @@ Get item id, parent item id and item sku in Sendo by Kv Product Sku thr API
 Get item id in Sendo by product code thr API
     [Arguments]     ${input_sendo}    ${input_product}
     ${get_sendo_channel_id}      ${get_identitykey_id}     Get sendo channel id and identitykey id thr API    ${input_sendo}
-    ${endpoint_product_sendo}      Format String     ${endpoint_product_sendo}    ${get_sendo_channel_id}   ${BRANCH_ID}
+    ${endpoint_product_sendo}      StringFormat.Format String     ${endpoint_product_sendo}    ${get_sendo_channel_id}   ${BRANCH_ID}
     ${get_resp}   Get Request and return body    ${endpoint_product_sendo}
     ${jsonpath_item_id}   Set Variable    $..Data[?(@.KvProductSku=='${input_product}')].ItemId
     ${get_item_id}      Get data from response json    ${get_resp}    ${jsonpath_item_id}
@@ -60,11 +60,11 @@ Get item id in Sendo by product code thr API
 Get list item id by list product code in Sendo thr API
     [Arguments]     ${input_sendo}    ${list_product}
     ${get_sendo_channel_id}      ${get_identitykey_id}     Get Sendo channel id and identitykey id thr API    ${input_sendo}
-    ${endpoint_product_sendo}      Format String     ${endpoint_product_sendo}    ${get_sendo_channel_id}   ${BRANCH_ID}
+    ${endpoint_product_sendo}      StringFormat.Format String     ${endpoint_product_sendo}    ${get_sendo_channel_id}   ${BRANCH_ID}
     ${get_resp}   Get Request and return body    ${endpoint_product_sendo}
     ${list_item_id}     Create List
     FOR    ${item_pr}    IN ZIP    ${list_product}
-         ${jsonpath_item_id}     Format String     $..Data[?(@.KvProductSku=='{0}')].ItemId    ${item_pr}
+         ${jsonpath_item_id}     StringFormat.Format String     $..Data[?(@.KvProductSku=='{0}')].ItemId    ${item_pr}
          ${get_item_id}      Get data from response json    ${get_resp}    ${jsonpath_item_id}
          Append To List      ${list_item_id}   ${get_item_id}
     END
@@ -120,7 +120,7 @@ Delete Sendo integration thr API
 Get item sku Sendo by kv product sku
     [Arguments]     ${input_sendo}    ${input_ma_hh}
     ${get_sendo_channel_id}      ${get_identitykey_id}     Get sendo channel id and identitykey id thr API    ${input_sendo}
-    ${endpoint_product_sendo}      Format String     ${endpoint_product_sendo}    ${get_sendo_channel_id}   ${BRANCH_ID}
+    ${endpoint_product_sendo}      StringFormat.Format String     ${endpoint_product_sendo}    ${get_sendo_channel_id}   ${BRANCH_ID}
     ${get_resp}   Get Request and return body    ${endpoint_product_sendo}
     ${get_item_sku}      Get data from response json    ${get_resp}    $..Data[?(@.KvProductSku=='${input_ma_hh}')].ItemSku
     Return From Keyword       ${get_item_sku}
@@ -128,7 +128,7 @@ Get item sku Sendo by kv product sku
 Get item id and parent item id in Sendo by product code thr API
     [Arguments]     ${input_sendo}    ${input_product}
     ${get_sendo_channel_id}      ${get_identitykey_id}     Get sendo channel id and identitykey id thr API    ${input_sendo}
-    ${endpoint_product_sendo}      Format String     ${endpoint_product_sendo}    ${get_sendo_channel_id}   ${BRANCH_ID}
+    ${endpoint_product_sendo}      StringFormat.Format String     ${endpoint_product_sendo}    ${get_sendo_channel_id}   ${BRANCH_ID}
     ${get_resp}   Get Request and return body    ${endpoint_product_sendo}
     ${get_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.KvProductSku=='${input_product}')].ItemId
     ${get_parent_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.KvProductSku=='${input_product}')].ParentItemId
@@ -156,7 +156,7 @@ Get product variant id and attribute hash by product code
 Get list product variant id and attribute hash by list product code
     [Arguments]     ${input_sendo}    ${list_product}
     ${get_sendo_channel_id}      ${get_identitykey_id}     Get sendo channel id and identitykey id thr API    ${input_sendo}
-    ${endpoint_product_sendo}      Format String     ${endpoint_product_sendo}    ${get_sendo_channel_id}   ${BRANCH_ID}
+    ${endpoint_product_sendo}      StringFormat.Format String     ${endpoint_product_sendo}    ${get_sendo_channel_id}   ${BRANCH_ID}
     ${get_resp}   Get Request and return body    ${endpoint_product_sendo}
     ${list_var_id}    Create List
     ${list_attr_hash}     Create List

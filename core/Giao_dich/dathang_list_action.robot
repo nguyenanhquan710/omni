@@ -16,7 +16,7 @@ Search order code
 Search and choose order by order code
     [Arguments]     ${ma_phieu}
     Wait Until Page Contains Element    ${textbox_ma_phieu_dat}     1 min
-    ${checkbox_chon_don_dathang}    Format String    ${checkbox_chon_don_dathang}    ${ma_phieu}
+    ${checkbox_chon_don_dathang}    StringFormat.Format String    ${checkbox_chon_don_dathang}    ${ma_phieu}
     Input data    ${textbox_ma_phieu_dat}    ${ma_phieu}
     Wait Until Page Contains Element    ${checkbox_chon_don_dathang}      30s
     Wait Until Keyword Succeeds    3x    5s     Click Element     ${checkbox_chon_don_dathang}
@@ -46,19 +46,19 @@ Select multiple branches
     [Arguments]    ${input_chinhanh}
     Wait Until Element Is Visible    ${droplist_chinhanh}
     Click Element     ${droplist_chinhanh}
-    ${chinhanh}    Format String    ${item_chinhanh}    ${input_chinhanh}
+    ${chinhanh}    StringFormat.Format String    ${item_chinhanh}    ${input_chinhanh}
     Wait Until Element Is Visible    ${chinhanh}
     Click Element     ${chinhanh}
 
 Choose order by order code on popup
     [Arguments]    ${ma_dh1}    ${ma_dh2}    ${ma_kh}
-    ${order1}    Format String    ${checkbox_chonphieugop_popup}    ${ma_dh1}
-    ${order2}    Format String    ${checkbox_chonphieugop_popup}    ${ma_dh2}
+    ${order1}    StringFormat.Format String    ${checkbox_chonphieugop_popup}    ${ma_dh1}
+    ${order2}    StringFormat.Format String    ${checkbox_chonphieugop_popup}    ${ma_dh2}
     Wait Until Element Is Visible    ${order1}    30s
     Click Element    ${order1}
     Wait Until Element Is Visible    ${order2}    30s
     Click Element    ${order2}
-    ${button_gopdon}    Format String    ${button_gopdon_popup}    ${ma_kh}
+    ${button_gopdon}    StringFormat.Format String    ${button_gopdon_popup}    ${ma_kh}
     Wait Until Element Is Visible    ${button_gopdon}
     Click Element    ${button_gopdon}
 
@@ -74,8 +74,8 @@ Search order by customer info
 
 Validate order by customer infor
     [Arguments]    ${order_code}    ${cus_code}    ${cus_name}
-    ${str_ma_phieu}     Format String    ${ma_phieu}    ${order_code}
-    ${str_khach_hang}     Format String    ${khach_hang}    ${cus_code}    ${cus_name}
+    ${str_ma_phieu}     StringFormat.Format String    ${ma_phieu}    ${order_code}
+    ${str_khach_hang}     StringFormat.Format String    ${khach_hang}    ${cus_code}    ${cus_name}
     Wait Until Element Is Visible    ${str_ma_phieu}
     Wait Until Element Is Visible    ${str_khach_hang}
     Wait Until Element Is Visible    ${button_dh_ket_thuc}

@@ -33,7 +33,7 @@ Search code frm manager
 
 Go to select export file
     [Arguments]   ${button_export}   ${input_code}
-    ${label_code_in_QL}   Format String     ${label_trans_code_in_QL}   ${input_code}
+    ${label_code_in_QL}   StringFormat.Format String     ${label_trans_code_in_QL}   ${input_code}
     Wait Until Page Contains Element    ${label_code_in_QL}    1 mins
     ${get_trans_code_UI}    Get Text    ${label_code_in_QL}
     ${get_trans_code_UI}    Replace String    ${get_trans_code_UI}    ${SPACE}    ${EMPTY}
@@ -46,7 +46,7 @@ Go to select export file
 
 Go to select export file other form
     [Arguments]   ${button_export}   ${input_code}
-    ${label_code_in_QL}   Format String     ${cell_trans_code_in_other_form}   ${input_code}
+    ${label_code_in_QL}   StringFormat.Format String     ${cell_trans_code_in_other_form}   ${input_code}
     Wait Until Page Contains Element    ${label_code_in_QL}    1 mins
     ${get_trans_code_UI}    Get Text    ${label_code_in_QL}
     ${get_trans_code_UI}    Replace String    ${get_trans_code_UI}    ${SPACE}    ${EMPTY}

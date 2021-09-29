@@ -22,7 +22,7 @@ Add new pay sheet and input pay period
 Click Tuy chon tra luong
     Wait Until Page Contains Element    ${cell_kyhantraluong}     30s
     Click Element    ${cell_kyhantraluong}
-    ${xpath_tuychon}    Format String    ${item_kyhan_in_dropdowlist}    Tùy chọn
+    ${xpath_tuychon}    StringFormat.Format String    ${item_kyhan_in_dropdowlist}    Tùy chọn
     Wait Until Page Contains Element    ${xpath_tuychon}    30s
     Click Element    ${xpath_tuychon}
 
@@ -38,7 +38,7 @@ Input data in popup payment and create payment
     Click Element    ${tab_phieuluong}
     Wait Until Page Contains Element    ${button_thanhtoan_luong}     30s
     Click Element    ${button_thanhtoan_luong}
-    ${textbox_giatri}     Format String       ${textbox_tientra_nv_theo_phieu}      ${input_maphieu}
+    ${textbox_giatri}     StringFormat.Format String       ${textbox_tientra_nv_theo_phieu}      ${input_maphieu}
     Wait Until Page Contains Element    ${textbox_giatri}     30s
     Run Keyword If    '${input_tientra_nv}'=='all'   Log    Ignore    ELSE    Input Text    ${textbox_giatri}     ${input_tientra_nv}
     Click Element    ${button_tao_phieu_chi}

@@ -45,9 +45,9 @@ Select Customer option on form receiver/payer and search transaction by customer
 
 Validate transaction by customer info
     [Arguments]    ${input_code}    ${cus_code}    ${cus_name}    ${cus_sdt}
-    ${str_ma_phieu}     Format String    ${ma_phieu_thu}    ${input_code}
-    ${str_kh_hang}    Format String    ${nguoi_nop}    ${cus_code}    ${cus_name}
-    ${str_sdt}    Format String    ${sdt_nguoi_nop}    ${cus_sdt}
+    ${str_ma_phieu}     StringFormat.Format String    ${ma_phieu_thu}    ${input_code}
+    ${str_kh_hang}    StringFormat.Format String    ${nguoi_nop}    ${cus_code}    ${cus_name}
+    ${str_sdt}    StringFormat.Format String    ${sdt_nguoi_nop}    ${cus_sdt}
     Wait Until Element Is Visible    ${str_ma_phieu}    5s
     Wait Until Element Is Visible    ${str_kh_hang}    5s
     Wait Until Element Is Visible    ${button_mophieu}    5s

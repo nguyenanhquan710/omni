@@ -25,7 +25,7 @@ Search customer and wait element is visible in BC cuoi ngay
 
 Validate Sales info by customer info
     [Arguments]    ${input_ma_hd}
-    ${str_ma_hd}    Format String    ${ma_hd}    ${input_ma_hd}
+    ${str_ma_hd}    StringFormat.Format String    ${ma_hd}    ${input_ma_hd}
     Wait Until Element Is Visible    ${icon_expanse}    5s
     Sleep    5s
     Click Element    ${icon_expanse}
@@ -33,9 +33,9 @@ Validate Sales info by customer info
 
 Validate Receipt/Payment info
     [Arguments]    ${input_ma_hd}    ${input_khtt}
-    ${str_ma_hd}    Format String    ${ma_hd}    ${input_ma_hd}
+    ${str_ma_hd}    StringFormat.Format String    ${ma_hd}    ${input_ma_hd}
     ${khtt}    Convert To String    ${input_khtt}
     ${khtt}    Replace String    ${khtt}    000    ,000
-    ${str_kh_tt}    Format String    ${tt_khach_tt}    ${khtt}
+    ${str_kh_tt}    StringFormat.Format String    ${tt_khach_tt}    ${khtt}
     Wait Until Element Is Visible    ${str_ma_hd}    5s
     Wait Until Element Is Visible    ${str_kh_tt}    5s

@@ -17,8 +17,8 @@ Search shipping by customer infor
 
 Validate shipping by customer infor
     [Arguments]    ${shipping_code}    ${cus_name}
-    ${str_ma_phieu}     Format String    ${thongtin_hoadon}    ${shipping_code}
-    ${str_khach_hang}     Format String    ${thongtin_hoadon}    ${cus_name}
+    ${str_ma_phieu}     StringFormat.Format String    ${thongtin_hoadon}    ${shipping_code}
+    ${str_khach_hang}     StringFormat.Format String    ${thongtin_hoadon}    ${cus_name}
     Wait Until Element Is Visible    ${str_ma_phieu}     5s
     Wait Until Element Is Visible    ${str_khach_hang}    5s
     Wait Until Element Is Visible    ${button_thanh_toan_van_don}    5s

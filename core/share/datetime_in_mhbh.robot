@@ -15,13 +15,13 @@ ${cell_time}      //ul[@id='PurchaseDateCart_timeview']/li[contains(@unselectabl
 Change date
     [Arguments]    ${month}    ${date}    ${year}
     Click Element JS    ${button_date_calendar}
-    ${changed_date}=    Format String    ${cell_date}    ${month}    ${date}    ${year}
+    ${changed_date}=    StringFormat.Format String    ${cell_date}    ${month}    ${date}    ${year}
     Click Element JS    ${changed_date}
 
 Change time
     [Arguments]    ${hour}    ${mins}
     Click Element JS    ${button_time_calendar}
-    ${changed_time}=    Format String    ${cell_time}    ${hour}    ${mins}
+    ${changed_time}=    StringFormat.Format String    ${cell_time}    ${hour}    ${mins}
     Click Element JS    ${changed_time}
 
 Convert minute to hour

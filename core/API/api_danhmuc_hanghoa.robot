@@ -34,13 +34,13 @@ Get list base price - cost - onhand - gia tri quy doi frm API
     ${list_baseprice}    Create List
     ${list_cost}    Create List
     ${list_onhand}    Create List
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_pr}
     Log    ${get_resp}
     ${list_giatri_quydoi}    Get list gia tri quy doi frm product API    ${list_products}
     FOR    ${item_ma_hh}    ${get_giatri_quydoi}    IN ZIP    ${list_products}    ${list_giatri_quydoi}
-        ${jsonpath_giaban}    Format String    $..Data[?(@.Code=="{0}")].BasePrice      ${item_ma_hh}
-          ${jsonpath_giavon}    Format String    $..Data[?(@.Code=="{0}")].Cost    ${item_ma_hh}
+        ${jsonpath_giaban}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].BasePrice      ${item_ma_hh}
+          ${jsonpath_giavon}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Cost    ${item_ma_hh}
         ${giaban}    Get data from response json    ${get_resp}    ${jsonpath_giaban}
         ${giavon}    ${ton}    Run Keyword If    '${get_giatri_quydoi}'=='1'    Get Cost and OnHand frm response API    ${item_ma_hh}
         ...    ${get_resp}
@@ -56,12 +56,12 @@ Get list gia von - ton kho - gia tri quy doi
     [Timeout]    5 minute
     ${list_cost}    Create List
     ${list_onhand}    Create List
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_pr}
     ${list_giatri_quydoi}    Get list gia tri quy doi frm product API    ${list_products}
     Log    ${get_resp}
     FOR    ${item_ma_hh}    ${get_giatri_quydoi}    IN ZIP    ${list_products}    ${list_giatri_quydoi}
-        ${jsonpath_giavon}    Format String    $..Data[?(@.Code=="{0}")].Cost    ${item_ma_hh}
+        ${jsonpath_giavon}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Cost    ${item_ma_hh}
         ${giavon}    ${ton}    Run Keyword If    '${get_giatri_quydoi}'=='1'    Get Cost and OnHand frm response API    ${item_ma_hh}
         ...    ${get_resp}
         ...    ELSE    Get cost and onhand incase unit product frm response API    ${item_ma_hh}    ${get_resp}
@@ -75,7 +75,7 @@ Get list cost - onhand frm API
     [Timeout]    5 minute
     ${list_cost}    Create List
     ${list_onhand}    Create List
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_pr}
     ${list_giatri_quydoi}    Get list gia tri quy doi frm product API    ${list_products}
     Log    ${get_resp}
@@ -92,10 +92,10 @@ Get list cost frm API by product code
     [Arguments]    ${list_products}
     [Timeout]    5 minute
     ${list_cost}    Create List
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_pr}
     FOR    ${item_product}   IN ZIP    ${list_products}
-        ${jsonpath_giavon}    Format String    $..Data[?(@.Code=="{0}")].Cost    ${item_product}
+        ${jsonpath_giavon}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Cost    ${item_product}
         ${cost}    Get data from response json    ${get_resp}    ${jsonpath_giavon}
         Append to list    ${list_cost}    ${cost}
     END
@@ -104,8 +104,8 @@ Get list cost frm API by product code
 Get Cost and OnHand frm response API
     [Arguments]    ${input_products}    ${get_resp}
     [Timeout]    5 minute
-    ${jsonpath_giavon}    Format String    $..Data[?(@.Code=="{0}")].Cost    ${input_products}
-    ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_products}
+    ${jsonpath_giavon}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Cost    ${input_products}
+    ${jsonpath_ton}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_products}
     ${cost}    Get data from response json    ${get_resp}    ${jsonpath_giavon}
     ${onhand}    Get data from response json    ${get_resp}    ${jsonpath_ton}
     ${onhand}    Convert To Number    ${onhand}
@@ -115,8 +115,8 @@ Get Cost and OnHand frm response API
 Get cost and onhand incase unit product frm response API
     [Arguments]    ${input_products}    ${get_resp}
     ${get_ma_hh_cb}    Get basic product frm unit product    ${input_products}
-    ${jsonpath_giavon}    Format String    $..Data[?(@.Code=="{0}")].Cost    ${get_ma_hh_cb}
-    ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${get_ma_hh_cb}
+    ${jsonpath_giavon}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Cost    ${get_ma_hh_cb}
+    ${jsonpath_ton}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].OnHand    ${get_ma_hh_cb}
     ${cost}    Get data from response json    ${get_resp}    ${jsonpath_giavon}
     ${ton}    Get data from response json    ${get_resp}    ${jsonpath_ton}
     ${ton}    Convert To Number    ${ton}
@@ -126,19 +126,19 @@ Get cost and onhand incase unit product frm response API
 Get The kho Info frm API
     [Arguments]    ${input_sochungtu}    ${input_ma_hh}
     [Timeout]    3 minute
-    ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${list_toncuoi_in_chungtu}    Create List
     ${list_num_soluong_in_chungtu}    Create List
-    ${jsonpath_productid}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_ma_hh}
+    ${jsonpath_productid}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_ma_hh}
     ${get_product_id}    Get data from API    ${endpoint_danhmuc_hh_co_dvt}    ${jsonpath_productid}
-    ${endpoint_thekho_in_product}    Format String    ${endpoint_thekho}    ${get_product_id}    ${BRANCH_ID}
+    ${endpoint_thekho_in_product}    StringFormat.Format String    ${endpoint_thekho}    ${get_product_id}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_thekho_in_product}
-    ${jsonpath_soluong_in_chungtu}    Format String    $..Data[?(@.DocumentCode=="{0}")].Quantity    ${input_sochungtu}
+    ${jsonpath_soluong_in_chungtu}    StringFormat.Format String    $..Data[?(@.DocumentCode=="{0}")].Quantity    ${input_sochungtu}
     ${soluong_in_chungtu}    Get data from response json    ${get_resp}    ${jsonpath_soluong_in_chungtu}
     ${soluong_in_chungtu}    Convert To String    ${soluong_in_chungtu}
     ${string_soluong_in_chungtu}    Replace String    ${soluong_in_chungtu}    -    ${EMPTY}
     ${num_soluong_in_chungtu}    Convert To Number    ${string_soluong_in_chungtu}
-    ${jsonpath_toncuoi_in_chungtu}    Format String    $..Data[?(@.DocumentCode=="{0}")].EndingStocks    ${input_sochungtu}
+    ${jsonpath_toncuoi_in_chungtu}    StringFormat.Format String    $..Data[?(@.DocumentCode=="{0}")].EndingStocks    ${input_sochungtu}
     ${toncuoi_in_chungtu}    Get data from response json    ${get_resp}    ${jsonpath_toncuoi_in_chungtu}
     ${toncuoi_in_chungtu}    Convert to Number    ${toncuoi_in_chungtu}
     Return From Keyword    ${num_soluong_in_chungtu}    ${toncuoi_in_chungtu}
@@ -146,10 +146,10 @@ Get The kho Info frm API
 Get code unit frm API
     [Arguments]    ${input_ma_sp}    ${unitname}
     [Timeout]    3 minute
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${id_coban}    Get product id thr API    ${input_ma_sp}
-    ${endpoint_pr}    Format String    ${enpoint_unit_detail}    ${id_coban}
-    ${jsonpath_mahang_unit}    Format String    $..ProductUnits[?(@.Unit=="{0}")].Code    ${unitname}
+    ${endpoint_pr}    StringFormat.Format String    ${enpoint_unit_detail}    ${id_coban}
+    ${jsonpath_mahang_unit}    StringFormat.Format String    $..ProductUnits[?(@.Unit=="{0}")].Code    ${unitname}
     ${mahang_unit}    Get data from API    ${endpoint_pr}    ${jsonpath_mahang_unit}
     Return From Keyword    ${mahang_unit}
 
@@ -157,7 +157,7 @@ Get list of unit codes and onhands frm API
     [Arguments]    ${product_code}
     [Timeout]    3 minute
     ${product_id}       Get product id thr API    ${product_code}
-    ${endpoint_info_unit}    Format String    ${endpoint_unit_info}    ${BRANCH_ID}       ${product_id}
+    ${endpoint_info_unit}    StringFormat.Format String    ${endpoint_unit_info}    ${BRANCH_ID}       ${product_id}
     ${resp_list_unit_info}     Get Request and return body    ${endpoint_info_unit}
     ${list_units}    Get raw data from response json    ${resp_list_unit_info}    $..Code
     ${list_onhands}    Get raw data from response json    ${resp_list_unit_info}     $..OnHand
@@ -167,7 +167,7 @@ Get list of unit codes frm API
     [Arguments]    ${product_code}
     [Timeout]    3 minute
     ${product_id}       Get product id thr API    ${product_code}
-    ${endpoint_info_unit}    Format String    ${endpoint_unit_info}    ${BRANCH_ID}       ${product_id}
+    ${endpoint_info_unit}    StringFormat.Format String    ${endpoint_unit_info}    ${BRANCH_ID}       ${product_id}
     ${resp_list_unit_info}     Get Request and return body    ${endpoint_info_unit}
     ${list_units}    Get raw data from response json    ${resp_list_unit_info}    $..Code
     Return From Keyword      ${list_units}
@@ -176,8 +176,8 @@ Get DVQD frm API
     [Arguments]    ${input_ma_sp}    ${unitname}
     [Timeout]    3 minute
     ${id_unit_coban}    Get product id thr API    ${input_ma_sp}
-    ${endpoint_pr}    Format String    ${enpoint_unit_detail}    ${id_unit_coban}
-    ${jsonpath_dvqd}    Format String    $..ProductUnits[?(@.Unit=="{0}")].ConversionValue    ${unitname}
+    ${endpoint_pr}    StringFormat.Format String    ${enpoint_unit_detail}    ${id_unit_coban}
+    ${jsonpath_dvqd}    StringFormat.Format String    $..ProductUnits[?(@.Unit=="{0}")].ConversionValue    ${unitname}
     ${dvqd}    Get data from API    ${endpoint_pr}    ${jsonpath_dvqd}
     ${dvqd}    Convert To Number    ${dvqd}
     Return From Keyword    ${dvqd}
@@ -185,16 +185,16 @@ Get DVQD frm API
 Get Gia ban Gia von Ton kho frm API after purchase
     [Arguments]    ${input_mahang}    ${input_ma_hd}
     [Timeout]    5 minute
-    ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
-    ${jsonpath_productid}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_mahang}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${jsonpath_productid}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_mahang}
     ${get_product_id}    Get data from API    ${endpoint_danhmuc_hh_co_dvt}    ${jsonpath_productid}
-    ${endpoint_thekho_in_product}    Format String    ${endpoint_thekho}    ${get_product_id}    ${BRANCH_ID}
+    ${endpoint_thekho_in_product}    StringFormat.Format String    ${endpoint_thekho}    ${get_product_id}    ${BRANCH_ID}
     Wait Until Keyword Succeeds    3 times    50 s    Get and validate data from API    ${endpoint_thekho_in_product}    ${input_ma_hd}    $..Data[0].DocumentCode
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp_pr}    Get Request and return body    ${endpoint_pr}
-    ${jsonpath_giaban}    Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${input_mahang}
-    ${jsonpath_giavon}    Format String    $..Data[?(@.Code=="{0}")].Cost    ${input_mahang}
-    ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_mahang}
+    ${jsonpath_giaban}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${input_mahang}
+    ${jsonpath_giavon}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Cost    ${input_mahang}
+    ${jsonpath_ton}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_mahang}
     ${giaban}    Get data from response json    ${get_resp_pr}    ${jsonpath_giaban}
     ${giavon}    Get data from response json    ${get_resp_pr}    ${jsonpath_giavon}
     ${ton}    Get data from response json    ${get_resp_pr}    ${jsonpath_ton}
@@ -205,16 +205,16 @@ Get Gia ban Gia von Ton kho frm API after purchase
 Get Cost - onhand - quantity frm API after purchase
     [Arguments]    ${input_ma_chungtu}    ${input_ma_hh}
     [Timeout]    5 minute
-    ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp_pr}    Get Request and return body    ${endpoint_danhmuc_hh_co_dvt}
-    ${jsonpath_productid}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_ma_hh}
+    ${jsonpath_productid}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_ma_hh}
     ${get_product_id}    Get data from response json    ${get_resp_pr}    ${jsonpath_productid}
-    ${endpoint_thekho_in_product}    Format String    ${endpoint_thekho}    ${get_product_id}    ${BRANCH_ID}
+    ${endpoint_thekho_in_product}    StringFormat.Format String    ${endpoint_thekho}    ${get_product_id}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_thekho_in_product}
     Wait Until Keyword Succeeds    3 times    50 s    Get and validate data from API    ${endpoint_thekho_in_product}    ${input_ma_chungtu}    $..Data[0].DocumentCode
-    ${jsonpath_giavon}    Format String    $.Data[?(@.DocumentCode =='{0}')].Cost    ${input_ma_chungtu}
-    ${jsonpath_ton}    Format String    $.Data[?(@.DocumentCode =='{0}')].EndingStocks    ${input_ma_chungtu}
-    ${jsonpath_soluong_in_chungtu}    Format String    $.Data[?(@.DocumentCode =='{0}')].Quantity    ${input_ma_chungtu}
+    ${jsonpath_giavon}    StringFormat.Format String    $.Data[?(@.DocumentCode =='{0}')].Cost    ${input_ma_chungtu}
+    ${jsonpath_ton}    StringFormat.Format String    $.Data[?(@.DocumentCode =='{0}')].EndingStocks    ${input_ma_chungtu}
+    ${jsonpath_soluong_in_chungtu}    StringFormat.Format String    $.Data[?(@.DocumentCode =='{0}')].Quantity    ${input_ma_chungtu}
     ${soluong_in_chungtu}    Get data from response json    ${get_resp}    ${jsonpath_soluong_in_chungtu}
     ${soluong_in_chungtu}    Convert To String    ${soluong_in_chungtu}
     ${string_soluong_in_chungtu}    Replace String    ${soluong_in_chungtu}    -    ${EMPTY}
@@ -227,13 +227,13 @@ Get Cost - onhand - quantity frm API after purchase
 
 Get list base price and order summary frm product API
     [Arguments]    ${list_product}
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_pr}
     ${list_baseprice}    Create List
     ${list_order_summary}    Create List
     FOR    ${item_ma_hh}    IN    @{list_product}
-        ${jsonpath_giaban}    Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${item_ma_hh}
-        ${jsonpath_tong_dh}    Format String    $..Data[?(@.Code == '{0}')].Reserved    ${item_ma_hh}
+        ${jsonpath_giaban}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${item_ma_hh}
+        ${jsonpath_tong_dh}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Reserved    ${item_ma_hh}
         ${giaban}    Get data from response json    ${get_resp}    ${jsonpath_giaban}
         ${get_tong_dh}    Get data from response json    ${get_resp}    ${jsonpath_tong_dh}
         Append To List    ${list_baseprice}    ${giaban}
@@ -244,10 +244,10 @@ Get list base price and order summary frm product API
 Get Onhand and Baseprice frm API
     [Arguments]    ${input_mahang}
     [Timeout]    3 minute
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_pr}
-    ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_mahang}
-    ${jsonpath_giaban}    Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${input_mahang}
+    ${jsonpath_ton}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_mahang}
+    ${jsonpath_giaban}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${input_mahang}
     ${ton}    Get data from response json    ${get_resp}    ${jsonpath_ton}
     ${ton}    Convert To Number    ${ton}
     ${ton}    Evaluate    round(${ton}, 3)
@@ -259,11 +259,11 @@ Get list of Onhand and Baseprice frm API
     [Timeout]    3 minute
     ${list_onhand}    Create List
     ${list_baseprice}    Create List
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${resp1.bodyjson}    Get Request and return body    ${endpoint_pr}
     FOR    ${item_product}    IN ZIP    ${list_product_code}
-        ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${item_product}
-        ${jsonpath_giaban}    Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${item_product}
+        ${jsonpath_ton}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].OnHand    ${item_product}
+        ${jsonpath_giaban}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${item_product}
         ${ton}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_ton}
         ${ton}    Convert To Number    ${ton}
         ${ton}    Evaluate    round(${ton}, 3)
@@ -279,11 +279,11 @@ Get list of Onhand and Baseprice frm API by Branch Name
     ${list_onhand}    Create List
     ${list_baseprice}    Create List
     ${branchid}      Get BranchID by BranchName     ${branch_name}
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${branchid}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${branchid}
     ${resp1.bodyjson}    Get Request and return body    ${endpoint_pr}
     FOR    ${item_product}    IN ZIP    ${list_product_codes}
-        ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${item_product}
-        ${jsonpath_giaban}    Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${item_product}
+        ${jsonpath_ton}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].OnHand    ${item_product}
+        ${jsonpath_giaban}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${item_product}
         ${ton}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_ton}
         ${ton}    Convert To Number    ${ton}
         ${ton}    Evaluate    round(${ton}, 3)
@@ -298,11 +298,11 @@ Get list of Onhands and Costs frm API
         [Timeout]    3 minute
         ${list_onhand}    Create List
         ${list_cost}    Create List
-        ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+        ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
         ${resp1.bodyjson}    Get Request and return body    ${endpoint_pr}
         FOR    ${item_product}    IN ZIP    ${list_product_code}
-            ${jsonpath_onhand}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${item_product}
-            ${jsonpath_cost}    Format String    $..Data[?(@.Code=="{0}")].Cost    ${item_product}
+            ${jsonpath_onhand}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].OnHand    ${item_product}
+            ${jsonpath_cost}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Cost    ${item_product}
             ${ton}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_onhand}
             ${ton}    Convert To Number    ${ton}
             ${ton}    Evaluate    round(${ton}, 3)
@@ -316,10 +316,10 @@ Get list of Baseprice by Product Code
     [Arguments]    ${list_product_code}
     [Timeout]    3 minute
     ${list_baseprice}    Create List
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${resp1.bodyjson}    Get Request and return body    ${endpoint_pr}
     FOR    ${item_product}    IN ZIP    ${list_product_code}
-        ${jsonpath_giaban}    Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${item_product}
+        ${jsonpath_giaban}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${item_product}
         ${giaban_string}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_giaban}
         ${giaban}    Convert To Number    ${giaban_string}
         Append to list    ${list_baseprice}    ${giaban}
@@ -331,11 +331,11 @@ Get list of Product Id and Baseprice by Product Code
     [Timeout]    3 minute
     ${list_baseprice}    Create List
     ${list_product_id}    Create List
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${resp1.bodyjson}    Get Request and return body    ${endpoint_pr}
     FOR    ${item_product}    IN ZIP    ${list_product_code}
-        ${jsonpath_giaban}    Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${item_product}
-        ${jsonpath_productid}    Format String    $..Data[?(@.Code=="{0}")].Id    ${item_product}
+        ${jsonpath_giaban}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${item_product}
+        ${jsonpath_productid}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${item_product}
         ${giaban_string}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_giaban}
         ${giaban}    Convert To Number    ${giaban_string}
         ${product_id}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_productid}
@@ -348,10 +348,10 @@ Get list of Onhand by Product Code
     [Arguments]    ${list_product_code}
     [Timeout]    3 minute
     ${list_onhand}    Create List
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${resp1.bodyjson}    Get Request and return body    ${endpoint_pr}
     FOR    ${item_product}    IN ZIP    ${list_product_code}
-        ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${item_product}
+        ${jsonpath_ton}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].OnHand    ${item_product}
         ${ton}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_ton}
         ${ton}    Convert To Number    ${ton}
         ${ton}    Evaluate    round(${ton}, 3)
@@ -364,7 +364,7 @@ Get list of Baseprice from API by Id
     [Timeout]    3 minute
     ${list_baseprice}    Create List
     FOR    ${item_product_id}    IN ZIP    ${list_product_id}
-        ${endpoint_product_by_id}    Format String    ${endpoint_single_product}    ${item_product_id}
+        ${endpoint_product_by_id}    StringFormat.Format String    ${endpoint_single_product}    ${item_product_id}
         ${giaban_string}    Get data from API    ${endpoint_product_by_id}    $.BasePrice
         ${giaban}    Convert To Number    ${giaban_string}
         Append to list    ${list_baseprice}    ${giaban}
@@ -375,10 +375,10 @@ Get list of Id from API by Product Code
     [Arguments]    ${list_product_code}
     [Timeout]    3 minute
     ${list_product_id}    Create List
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${resp1.bodyjson}    Get Request and return body    ${endpoint_pr}
     FOR    ${item_product_code}    IN ZIP    ${list_product_code}
-        ${jsonpath_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${item_product_code}
+        ${jsonpath_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${item_product_code}
         ${id_string}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_id}
         Append to list    ${list_product_id}    ${id_string}
     END
@@ -413,13 +413,13 @@ Assert list of Onhand after execute in case having multi-product types until suc
 Get Onhand frm API after purchase
     [Arguments]    ${input_mahang}    ${input_ma_hd}
     [Timeout]   3 minute
-    ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
-    ${jsonpath_productid}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_mahang}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${jsonpath_productid}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_mahang}
     ${get_product_id}    Get data from API    ${endpoint_danhmuc_hh_co_dvt}    ${jsonpath_productid}
-    ${endpoint_thekho_in_product}    Format String    ${endpoint_thekho}    ${get_product_id}    ${BRANCH_ID}
+    ${endpoint_thekho_in_product}    StringFormat.Format String    ${endpoint_thekho}    ${get_product_id}    ${BRANCH_ID}
     Wait Until Keyword Succeeds    3 times    50 s    Get and validate data from API    ${endpoint_thekho_in_product}    ${input_ma_hd}    $..Data[0].DocumentCode
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
-    ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_mahang}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${jsonpath_ton}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_mahang}
     ${ton}    Get data from API    ${endpoint_pr}    ${jsonpath_ton}
     ${ton}    Convert To Number    ${ton}
     ${ton}    Evaluate    round(${ton}, 3)
@@ -428,10 +428,10 @@ Get Onhand frm API after purchase
 Get Cost and OnHand frm API
     [Arguments]    ${input_mahang}
     [Timeout]    3 minute
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_pr}
-    ${jsonpath_giavon}    Format String    $..Data[?(@.Code=="{0}")].Cost    ${input_mahang}
-    ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_mahang}
+    ${jsonpath_giavon}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Cost    ${input_mahang}
+    ${jsonpath_ton}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_mahang}
     ${cost}    Get data from response json    ${get_resp}    ${jsonpath_giavon}
     ${onhand}    Get data from response json    ${get_resp}    ${jsonpath_ton}
     Return From Keyword    ${onhand}    ${cost}
@@ -441,13 +441,13 @@ Get Stock Card info frm API
     [Documentation]    lấy dữ liệu số lượng và tồn cuối được ghi nhật trên mã chứng từ
     ...    Không xóa dấu âm của số lượng
     [Timeout]    3 minute
-    ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
-    ${jsonpath_productid}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_mahang}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${jsonpath_productid}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_mahang}
     ${get_product_id}    Get data from API    ${endpoint_danhmuc_hh_co_dvt}    ${jsonpath_productid}
-    ${endpoint_thekho_in_product}    Format String    ${endpoint_thekho}    ${get_product_id}    ${BRANCH_ID}
+    ${endpoint_thekho_in_product}    StringFormat.Format String    ${endpoint_thekho}    ${get_product_id}    ${BRANCH_ID}
     ${resp.stockcard}    Get Request and return body    ${endpoint_thekho_in_product}
-    ${jsonpath_soluong_in_chungtu}    Format String    $..Data[?(@.DocumentCode=="{0}")].Quantity    ${input_sochungtu}
-    ${jsonpath_toncuoi_in_chungtu}    Format String    $..Data[?(@.DocumentCode=="{0}")].EndingStocks    ${input_sochungtu}
+    ${jsonpath_soluong_in_chungtu}    StringFormat.Format String    $..Data[?(@.DocumentCode=="{0}")].Quantity    ${input_sochungtu}
+    ${jsonpath_toncuoi_in_chungtu}    StringFormat.Format String    $..Data[?(@.DocumentCode=="{0}")].EndingStocks    ${input_sochungtu}
     ${num_soluong_in_chungtu}    Get data from response json    ${resp.stockcard}    ${jsonpath_soluong_in_chungtu}
     ${toncuoi_in_chungtu}    Get data from response json    ${resp.stockcard}    ${jsonpath_toncuoi_in_chungtu}
     ${num_soluong_in_chungtu}    Convert To Number    ${num_soluong_in_chungtu}
@@ -459,23 +459,23 @@ Get all documents in Stock Card
     [Documentation]    lấy dữ liệu số lượng và tồn cuối được ghi nhật trên mã chứng từ
     ...    Không xóa dấu âm của số lượng
     [Timeout]    3 minute
-    ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
-    ${jsonpath_productid}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_mahang}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${jsonpath_productid}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_mahang}
     ${get_product_id}    Get data from API    ${endpoint_danhmuc_hh_co_dvt}    ${jsonpath_productid}
-    ${endpoint_thekho_in_product}    Format String    ${endpoint_thekho}    ${get_product_id}    ${BRANCH_ID}
+    ${endpoint_thekho_in_product}    StringFormat.Format String    ${endpoint_thekho}    ${get_product_id}    ${BRANCH_ID}
     ${all_docs}    Get raw data from API    ${endpoint_thekho_in_product}    $..DocumentCode
     Return From Keyword    ${all_docs}
 
 Get Cost and Imei OnHand frm API
     [Arguments]    ${input_mahang}
     [Timeout]    3 minute
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_pr}
-    ${jsonpath_giavon}    Format String    $..Data[?(@.Code=="{0}")].Cost    ${input_mahang}
-    ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_mahang}
-    ${jsonpath_productid}    Format String    $..Data[?(@.Code=="{0}")].ProductId    ${input_mahang}
+    ${jsonpath_giavon}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Cost    ${input_mahang}
+    ${jsonpath_ton}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_mahang}
+    ${jsonpath_productid}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].ProductId    ${input_mahang}
     ${get_product_id}    Get data from response json    ${get_resp}    ${jsonpath_productid}
-    ${endpoint_imei_tab_by_productid}    Format String    ${endpoint_imei_tab}    ${get_product_id}
+    ${endpoint_imei_tab_by_productid}    StringFormat.Format String    ${endpoint_imei_tab}    ${get_product_id}
     ${list_imei}    Get raw data from API    ${endpoint_imei_tab_by_productid}    $..SerialNumber
     ${giavon}    Get data from response json    ${get_resp}    ${jsonpath_giavon}
     ${ton}    Get data from response json    ${get_resp}    ${jsonpath_ton}
@@ -497,20 +497,20 @@ Assert values in Stock Card
 Assert imei avaiable in SerialImei tab
     [Arguments]    ${input_mahang}    ${list_counted_imei}
     [Timeout]    3 minute
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
-    ${jsonpath_productid}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_mahang}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${jsonpath_productid}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_mahang}
     ${get_product_id}    Get data from API    ${endpoint_pr}    ${jsonpath_productid}
-    ${endpoint_imei_tab_by_productid}    Format String    ${endpoint_imei_tab}    ${get_product_id}
+    ${endpoint_imei_tab_by_productid}    StringFormat.Format String    ${endpoint_imei_tab}    ${get_product_id}
     ${list_imei}    Get raw data from API    ${endpoint_imei_tab_by_productid}    $..SerialNumber
     List Should Contain Sub List    ${list_imei}    ${list_counted_imei}
 
 Assert imei not avaiable in SerialImei tab
     [Arguments]    ${input_mahang}    @{list_imei_ex}
     [Timeout]    3 minute
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
-    ${jsonpath_productid}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_mahang}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${jsonpath_productid}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_mahang}
     ${get_product_id}    Get data from API    ${endpoint_pr}    ${jsonpath_productid}
-    ${endpoint_imei_tab_by_productid}    Format String    ${endpoint_imei_tab}    ${get_product_id}
+    ${endpoint_imei_tab_by_productid}    StringFormat.Format String    ${endpoint_imei_tab}    ${get_product_id}
     ${list_imei}    Get raw data from API    ${endpoint_imei_tab_by_productid}    $..SerialNumber
     FOR    ${item_imei_ex}    IN    @{list_imei_ex}
         List Should Not Contain Value    ${list_imei}    ${item_imei_ex}
@@ -519,13 +519,13 @@ Assert imei not avaiable in SerialImei tab
 Get Cost and string-Imei OnHand frm API
     [Arguments]    ${input_mahang}
     [Timeout]    3 minute
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
-    ${jsonpath_giavon}    Format String    $..Data[?(@.Code=="{0}")].Cost    ${input_mahang}
-    ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_mahang}
-    ${jsonpath_productid}    Format String    $..Data[?(@.Code=="{0}")].ProductId    ${input_mahang}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${jsonpath_giavon}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Cost    ${input_mahang}
+    ${jsonpath_ton}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_mahang}
+    ${jsonpath_productid}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].ProductId    ${input_mahang}
     ${resp_product_list}    Get Request and return body    ${endpoint_pr}
     ${get_product_id}    Get data from response json    ${resp_product_list}    ${jsonpath_productid}
-    ${endpoint_imei_tab_by_productid}    Format String    ${endpoint_imei_tab}    ${get_product_id}
+    ${endpoint_imei_tab_by_productid}    StringFormat.Format String    ${endpoint_imei_tab}    ${get_product_id}
     ${list_imei}    Get raw data from API    ${endpoint_imei_tab_by_productid}    $..SerialNumber
     ${giavon}    Get data from response json    ${resp_product_list}    ${jsonpath_giavon}
     ${ton}    Get data from response json    ${resp_product_list}    ${jsonpath_ton}
@@ -534,7 +534,7 @@ Get Cost and string-Imei OnHand frm API
 Get String-Imei OnHand by Product Id frm API
      [Arguments]    ${product_id}
      [Timeout]    3 minute
-     ${endpoint_imei_tab_by_productid}    Format String    ${endpoint_imei_tab}    ${product_id}
+     ${endpoint_imei_tab_by_productid}    StringFormat.Format String    ${endpoint_imei_tab}    ${product_id}
      ${list_imei}    Get raw data from API    ${endpoint_imei_tab_by_productid}    $..SerialNumber
      Return From Keyword     ${list_imei}
 
@@ -542,8 +542,8 @@ Get Cost and Onhand frm API by Branch
     [Arguments]    ${input_productcode}    ${input_branch_name}
     [Timeout]    3 minute
     ${branchid}    ${endpoint_product_list_bybranch}    Get BranchID and Endpoint Product list by BranchName    ${input_branch_name}
-    ${jsonpath_giavon}    Format String    $..Data[?(@.Code=="{0}")].Cost    ${input_productcode}
-    ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_productcode}
+    ${jsonpath_giavon}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Cost    ${input_productcode}
+    ${jsonpath_ton}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_productcode}
     ${resp_product_list_by_branch}        Get Request and return body    ${endpoint_product_list_bybranch}
     ${onhand}    Get data from response json    ${resp_product_list_by_branch}    ${jsonpath_ton}
     ${cost}    Get data from response json    ${resp_product_list_by_branch}    ${jsonpath_giavon}
@@ -552,9 +552,9 @@ Get Cost and Onhand frm API by Branch
 Get BranchID and Endpoint Product list by BranchName
     [Arguments]    ${input_branch_name}
     [Timeout]    3 minute
-    ${jsonpath_product_id_byname}    Format String    $..Data[?(@.Name=="{0}")].Id    ${input_branch_name}
+    ${jsonpath_product_id_byname}    StringFormat.Format String    $..Data[?(@.Name=="{0}")].Id    ${input_branch_name}
     ${get_branch_id}    Get data from API    ${endpoint_branch_list}    ${jsonpath_product_id_byname}
-    ${endpoint_productlist_by_branch}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${get_branch_id}
+    ${endpoint_productlist_by_branch}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${get_branch_id}
     Return From Keyword    ${get_branch_id}    ${endpoint_productlist_by_branch}
 
 Get Stock Card info frm API by Branch
@@ -563,11 +563,11 @@ Get Stock Card info frm API by Branch
     ...    Không xóa dấu âm của số lượng
     [Timeout]    3 minute
     ${branchid_by_branch}    ${endpoint_product_list_bybranch}    Get BranchID and Endpoint Product list by BranchName    ${input_branch_name}
-    ${jsonpath_productid}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_mahang}
+    ${jsonpath_productid}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_mahang}
     ${get_product_id}    Get data from API    ${endpoint_product_list_bybranch}    ${jsonpath_productid}
-    ${endpoint_thekho_in_product}    Format String    ${endpoint_thekho}    ${get_product_id}    ${branchid_by_branch}
-    ${jsonpath_soluong_in_chungtu}    Format String    $..Data[?(@.DocumentCode=="{0}")].Quantity    ${input_sochungtu}
-    ${jsonpath_toncuoi_in_chungtu}    Format String    $..Data[?(@.DocumentCode=="{0}")].EndingStocks    ${input_sochungtu}
+    ${endpoint_thekho_in_product}    StringFormat.Format String    ${endpoint_thekho}    ${get_product_id}    ${branchid_by_branch}
+    ${jsonpath_soluong_in_chungtu}    StringFormat.Format String    $..Data[?(@.DocumentCode=="{0}")].Quantity    ${input_sochungtu}
+    ${jsonpath_toncuoi_in_chungtu}    StringFormat.Format String    $..Data[?(@.DocumentCode=="{0}")].EndingStocks    ${input_sochungtu}
     ${resp_stockcard}       Get Request and return body from API by BranchID     ${branchid_by_branch}    ${endpoint_thekho_in_product}
     ${soluong_in_chungtu}    Get data from response json       ${resp_stockcard}    ${jsonpath_soluong_in_chungtu}
     ${toncuoi_in_chungtu}    Get data from response json    ${resp_stockcard}     ${jsonpath_toncuoi_in_chungtu}
@@ -581,11 +581,11 @@ Get Stock Card info frm API by Branch and User
     ...    Không xóa dấu âm của số lượng
     [Timeout]    3 minute
     ${branchid_by_branch}    ${endpoint_product_list_bybranch}    Get BranchID and Endpoint Product list by BranchName    ${input_branch_name}
-    ${jsonpath_productid}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_mahang}
+    ${jsonpath_productid}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_mahang}
     ${get_product_id}    Get data from API    ${endpoint_product_list_bybranch}    ${jsonpath_productid}
-    ${endpoint_thekho_in_product}    Format String    ${endpoint_thekho}    ${get_product_id}    ${branchid_by_branch}
-    ${jsonpath_soluong_in_chungtu}    Format String    $..Data[?(@.DocumentCode=='{0}')].Quantity    ${input_sochungtu}
-    ${jsonpath_toncuoi_in_chungtu}    Format String    $..Data[?(@.DocumentCode=='{0}')].EndingStocks    ${input_sochungtu}
+    ${endpoint_thekho_in_product}    StringFormat.Format String    ${endpoint_thekho}    ${get_product_id}    ${branchid_by_branch}
+    ${jsonpath_soluong_in_chungtu}    StringFormat.Format String    $..Data[?(@.DocumentCode=='{0}')].Quantity    ${input_sochungtu}
+    ${jsonpath_toncuoi_in_chungtu}    StringFormat.Format String    $..Data[?(@.DocumentCode=='{0}')].EndingStocks    ${input_sochungtu}
     ${resp_stockcard}        Get Request and return body from API by BranchID and UserID    ${branchid_by_branch}    ${endpoint_thekho_in_product}    ${input_user_name}
     ${soluong_in_chungtu}    Get data from response json       ${resp_stockcard}    ${jsonpath_soluong_in_chungtu}
     ${toncuoi_in_chungtu}    Get data from response json    ${resp_stockcard}     ${jsonpath_toncuoi_in_chungtu}
@@ -608,10 +608,10 @@ Get all documents in Stock Card by Branch Name
     ...    Không xóa dấu âm của số lượng
     [Timeout]    5 minute
     ${get_branch_id}    ${endpoint_productlist_by_branch}    Get BranchID and Endpoint Product list by BranchName    ${input_branch_name}
-    ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${get_branch_id}
-    ${jsonpath_productid}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_mahang}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${get_branch_id}
+    ${jsonpath_productid}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_mahang}
     ${get_product_id}    Get data from API by BranchID    ${get_branch_id}    ${endpoint_danhmuc_hh_co_dvt}    ${jsonpath_productid}
-    ${endpoint_thekho_in_product}    Format String    ${endpoint_thekho}    ${get_product_id}    ${get_branch_id}
+    ${endpoint_thekho_in_product}    StringFormat.Format String    ${endpoint_thekho}    ${get_product_id}    ${get_branch_id}
     ${all_docs}    Get raw data from API by BranchID    ${get_branch_id}    ${endpoint_thekho_in_product}    $..DocumentCode
     Return From Keyword    ${all_docs}
 
@@ -625,12 +625,12 @@ Get Cost and Imei OnHand frm API by Branch Name
     [Arguments]    ${branch_name}    ${input_mahang}
     [Timeout]    3 minute
     ${get_branch_id}    ${endpoint_productlist_by_branch}    Get BranchID and Endpoint Product list by BranchName    ${branch_name}
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${get_branch_id}
-    ${jsonpath_giavon}    Format String    $..Data[?(@.Code=="{0}")].Cost    ${input_mahang}
-    ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_mahang}
-    ${jsonpath_productid}    Format String    $..Data[?(@.Code=="{0}")].ProductId    ${input_mahang}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${get_branch_id}
+    ${jsonpath_giavon}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Cost    ${input_mahang}
+    ${jsonpath_ton}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_mahang}
+    ${jsonpath_productid}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].ProductId    ${input_mahang}
     ${get_product_id}    Get data from API by BranchID    ${get_branch_id}    ${endpoint_pr}    ${jsonpath_productid}
-    ${endpoint_imei_tab_by_productid}    Format String    ${endpoint_imei_tab}    ${get_product_id}
+    ${endpoint_imei_tab_by_productid}    StringFormat.Format String    ${endpoint_imei_tab}    ${get_product_id}
     ${list_imei}    Get raw data from API by BranchID    ${get_branch_id}    ${endpoint_imei_tab_by_productid}    $..SerialNumber
     ${giavon}    Get data from API by BranchID    ${get_branch_id}    ${endpoint_pr}    ${jsonpath_giavon}
     ${ton}    Get data from API by BranchID    ${get_branch_id}    ${endpoint_pr}    ${jsonpath_ton}
@@ -640,10 +640,10 @@ Get List IMEI by product by BranchName
     [Arguments]    ${branch_name}    ${input_mahang}
     [Timeout]    3 minute
     ${get_branch_id}    ${endpoint_productlist_by_branch}    Get BranchID and Endpoint Product list by BranchName    ${branch_name}
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${get_branch_id}
-    ${jsonpath_productid}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_mahang}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${get_branch_id}
+    ${jsonpath_productid}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_mahang}
     ${get_product_id}    Get data from API    ${endpoint_pr}    ${jsonpath_productid}
-    ${endpoint_imei_tab_by_productid}    Format String    ${endpoint_imei_tab}    ${get_product_id}
+    ${endpoint_imei_tab_by_productid}    StringFormat.Format String    ${endpoint_imei_tab}    ${get_product_id}
     ${list_imei}    Get raw data from API    ${endpoint_imei_tab_by_productid}    $..SerialNumber
     Return From Keyword    ${list_imei}
 
@@ -651,10 +651,10 @@ Assert imei avaiable in SerialImei tab by BranchName
     [Arguments]    ${branch_name}    ${input_mahang}    ${list_counted_imei}
     [Timeout]    3 minute
     ${get_branch_id}    ${endpoint_productlist_by_branch}    Get BranchID and Endpoint Product list by BranchName    ${branch_name}
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${get_branch_id}
-    ${jsonpath_productid}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_mahang}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${get_branch_id}
+    ${jsonpath_productid}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_mahang}
     ${get_product_id}    Get data from API    ${endpoint_pr}    ${jsonpath_productid}
-    ${endpoint_imei_tab_by_productid}    Format String    ${endpoint_imei_tab}    ${get_product_id}
+    ${endpoint_imei_tab_by_productid}    StringFormat.Format String    ${endpoint_imei_tab}    ${get_product_id}
     ${list_imei}    Get raw data from API by BranchID    ${get_branch_id}    ${endpoint_imei_tab_by_productid}    $..SerialNumber
     List Should Contain Sub List    ${list_imei}    ${list_counted_imei}
 
@@ -662,10 +662,10 @@ Assert imei not avaiable in SerialImei tab by BranchName
     [Arguments]    ${branch_name}    ${input_mahang}    @{list_imei_ex}
     [Timeout]    3 minute
     ${get_branch_id}    ${endpoint_productlist_by_branch}    Get BranchID and Endpoint Product list by BranchName    ${branch_name}
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${get_branch_id}
-    ${jsonpath_productid}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_mahang}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${get_branch_id}
+    ${jsonpath_productid}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_mahang}
     ${get_product_id}    Get data from API    ${endpoint_pr}    ${jsonpath_productid}
-    ${endpoint_imei_tab_by_productid}    Format String    ${endpoint_imei_tab}    ${get_product_id}
+    ${endpoint_imei_tab_by_productid}    StringFormat.Format String    ${endpoint_imei_tab}    ${get_product_id}
     ${list_imei}    Get raw data from API by BranchID    ${get_branch_id}    ${endpoint_imei_tab_by_productid}    $..SerialNumber
     FOR    ${item_imei_ex}    IN    @{list_imei_ex}
         List Should Not Contain Value    ${list_imei}    ${item_imei_ex}
@@ -675,8 +675,8 @@ Get Cost and Onhand of Unit frm API by Branch
     [Arguments]    ${input_productcode}    ${input_branch_name}
     [Timeout]    3 minute
     ${branchid}    ${endpoint_product_list_bybranch}    Get BranchID and Endpoint unit product list by BranchName    ${input_branch_name}
-    ${jsonpath_giavon}    Format String    $..Data[?(@.Code=="{0}")].Cost    ${input_productcode}
-    ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_productcode}
+    ${jsonpath_giavon}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Cost    ${input_productcode}
+    ${jsonpath_ton}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_productcode}
     ${resp_product_list_by_branch}       Get Request and return body       ${endpoint_product_list_bybranch}
     ${onhand}     Get data from response json    ${resp_product_list_by_branch}    ${jsonpath_ton}
     ${cost}    Get data from response json    ${resp_product_list_by_branch}    ${jsonpath_giavon}
@@ -685,9 +685,9 @@ Get Cost and Onhand of Unit frm API by Branch
 Get Cost and OnHand of Unit frm API
     [Arguments]    ${input_mahang}
     [Timeout]    3 minute
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
-    ${jsonpath_giavon}    Format String    $..Data[?(@.Code=="{0}")].Cost    ${input_mahang}
-    ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_mahang}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${jsonpath_giavon}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Cost    ${input_mahang}
+    ${jsonpath_ton}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_mahang}
     ${resp_product_list}       Get Request and return body    ${endpoint_pr}
     ${cost}    Get data from response json    ${resp_product_list}    ${jsonpath_giavon}
     ${onhand}    Get data from response json    ${resp_product_list}    ${jsonpath_ton}
@@ -696,16 +696,16 @@ Get Cost and OnHand of Unit frm API
 Get BranchID and Endpoint unit product list by BranchName
     [Arguments]    ${input_branch_name}
     [Timeout]    3 minute
-    ${jsonpath_product_id_byname}    Format String    $..Data[?(@.Name=="{0}")].Id    ${input_branch_name}
+    ${jsonpath_product_id_byname}    StringFormat.Format String    $..Data[?(@.Name=="{0}")].Id    ${input_branch_name}
     ${get_branch_id}    Get data from API    ${endpoint_branch_list}    ${jsonpath_product_id_byname}
-    ${endpoint_productlist_by_branch}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${get_branch_id}
+    ${endpoint_productlist_by_branch}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${get_branch_id}
     Return From Keyword    ${get_branch_id}    ${endpoint_productlist_by_branch}
 
 Get DVQD by product code frm API
     [Arguments]    ${input_ma_sp}
     [Timeout]    2 minute
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
-    ${jsonpath_dvqd}    Format String    $..Data[?(@.Code=="{0}")].ConversionValue    ${input_ma_sp}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${jsonpath_dvqd}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].ConversionValue    ${input_ma_sp}
     ${dvqd}    Get data from API    ${endpoint_pr}    ${jsonpath_dvqd}
     ${dvqd}    Convert To Number    ${dvqd}
     Return From Keyword    ${dvqd}
@@ -714,8 +714,8 @@ Get list DVQD by product code
     [Arguments]    ${input_ma_sp}
     [Timeout]    3 minute
     ${id_unit_coban}    Get product id thr API    ${input_ma_sp}
-    ${endpoint_pr}    Format String    ${enpoint_unit_detail}    ${id_unit_coban}
-    ${jsonpath_dvqd}    Format String    $..ProductUnits..Code
+    ${endpoint_pr}    StringFormat.Format String    ${enpoint_unit_detail}    ${id_unit_coban}
+    ${jsonpath_dvqd}    StringFormat.Format String    $..ProductUnits..Code
     ${list_dvqd}    Get raw data from API    ${endpoint_pr}    ${jsonpath_dvqd}
     Return From Keyword    ${list_dvqd}
 
@@ -723,10 +723,10 @@ Get list dvqd by list products
     [Arguments]    ${input_list_product_code}
     [Timeout]    2 minute
     ${list_dvqd_unit}    Create list
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${resp1.bodyjson}    Get Request and return body    ${endpoint_pr}
     FOR    ${item_product}    IN ZIP    ${input_list_product_code}
-        ${jsonpath_dvqd}    Format String    $.Data[?(@.Code == "{0}")].ConversionValue    ${item_product}
+        ${jsonpath_dvqd}    StringFormat.Format String    $.Data[?(@.Code == "{0}")].ConversionValue    ${item_product}
         ${dvqd}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_dvqd}
         Append to List    ${list_dvqd_unit}    ${dvqd}
     END
@@ -773,13 +773,13 @@ Get list product type and ending stock of service frm API
     [Timeout]    5 minute
     ${list_product_type}    Create List
     ${list_tonkho_service}    Create List
-    ${endpoint_hh}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_hh}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_hh}
     FOR    ${item_ma_hh}    IN    @{list_sp}
-        ${jsonpath_id_hh}    Format String    $.Data[?(@.Code == '{0}')].Id    ${item_ma_hh}
+        ${jsonpath_id_hh}    StringFormat.Format String    $.Data[?(@.Code == '{0}')].Id    ${item_ma_hh}
         ${get_id_hh}    Get data from response json    ${get_resp}    ${jsonpath_id_hh}
-        ${endpoint_thekho_in_product}    Format String    ${endpoint_thekho}    ${get_id_hh}    ${BRANCH_ID}
-        ${jsonpath_productype}    Format String    $..Data[?(@.Code == '{0}')].ProductType    ${item_ma_hh}
+        ${endpoint_thekho_in_product}    StringFormat.Format String    ${endpoint_thekho}    ${get_id_hh}    ${BRANCH_ID}
+        ${jsonpath_productype}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].ProductType    ${item_ma_hh}
         ${get_product_type}    Get data from response json    ${get_resp}    ${jsonpath_productype}
         ${get_endingstocks}    Get data from API    ${endpoint_thekho_in_product}    $.Data[0]..EndingStocks
         Append To List    ${list_product_type}    ${get_product_type}
@@ -793,13 +793,13 @@ Get list product type and ending stock of service with other branch
     ${list_product_type}    Create List
     ${list_tonkho_service}    Create List
     ${get_branch_id}    Get BranchID by BranchName    ${input_ten_branch}
-    ${endpoint_hh}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${get_branch_id}
+    ${endpoint_hh}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${get_branch_id}
     ${get_resp}    Get Request and return body    ${endpoint_hh}
     FOR    ${item_ma_hh}    IN    @{list_sp}
-        ${jsonpath_id_hh}    Format String    $.Data[?(@.Code == '{0}')].Id    ${item_ma_hh}
+        ${jsonpath_id_hh}    StringFormat.Format String    $.Data[?(@.Code == '{0}')].Id    ${item_ma_hh}
         ${get_id_hh}    Get data from response json    ${get_resp}    ${jsonpath_id_hh}
-        ${endpoint_thekho_in_product}    Format String    ${endpoint_thekho}    ${get_id_hh}    ${get_branch_id}
-        ${jsonpath_productype}    Format String    $..Data[?(@.Code == '{0}')].ProductType    ${item_ma_hh}
+        ${endpoint_thekho_in_product}    StringFormat.Format String    ${endpoint_thekho}    ${get_id_hh}    ${get_branch_id}
+        ${jsonpath_productype}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].ProductType    ${item_ma_hh}
         ${get_product_type}    Get data from response json    ${get_resp}    ${jsonpath_productype}
         ${get_endingstocks}    Get data from API    ${endpoint_thekho_in_product}    $.Data[0]..EndingStocks
         Append To List    ${list_product_type}    ${get_product_type}
@@ -816,12 +816,12 @@ Assert Onhand after execute
 Get Baseprice-Imei-OnHand frm API
     [Arguments]    ${input_mahang}
     [Timeout]    3 minute
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
-    ${jsonpath_baseprice}    Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${input_mahang}
-    ${jsonpath_onhand}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_mahang}
-    ${jsonpath_productid}    Format String    $..Data[?(@.Code=="{0}")].ProductId    ${input_mahang}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${jsonpath_baseprice}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${input_mahang}
+    ${jsonpath_onhand}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_mahang}
+    ${jsonpath_productid}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].ProductId    ${input_mahang}
     ${get_product_id}    Get data from API    ${endpoint_pr}    ${jsonpath_productid}
-    ${endpoint_imei_tab_by_productid}    Format String    ${endpoint_imei_tab}    ${get_product_id}
+    ${endpoint_imei_tab_by_productid}    StringFormat.Format String    ${endpoint_imei_tab}    ${get_product_id}
     ${list_imei}    Get raw data from API    ${endpoint_imei_tab_by_productid}    $..SerialNumber
     ${baseprice}    Get data from API    ${endpoint_pr}    ${jsonpath_baseprice}
     ${onhand}    Get data from API    ${endpoint_pr}    ${jsonpath_onhand}
@@ -830,10 +830,10 @@ Get Baseprice-Imei-OnHand frm API
 Get material product code and quantity lists of combo
     [Arguments]    ${input_combo_ui_code}
     [Timeout]    3 minute
-    ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
-    ${jsonpath_comboid}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_combo_ui_code}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${jsonpath_comboid}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_combo_ui_code}
     ${get_combo_id}    Get data from API    ${endpoint_danhmuc_hh_co_dvt}    ${jsonpath_comboid}
-    ${endpoint_material_by_combo_id}    Format String    ${endpoint_material}    ${get_combo_id}
+    ${endpoint_material_by_combo_id}    StringFormat.Format String    ${endpoint_material}    ${get_combo_id}
     ${resp.material}    Get Request and return body    ${endpoint_material_by_combo_id}
     ${list_material_product_code}    Get Value From Json    ${resp.material}    $.Data..MaterialCode
     ${list_material_quantity}    Get Value From Json    ${resp.material}    $.Data..Quantity
@@ -843,10 +843,10 @@ Get list of Combo material product codes and actual sale quantity
     [Arguments]    ${input_combo_code}    ${input_combo_sale_quantity}
     [Timeout]    2 minute
     ${list_actual_sale_quantity}    Create list
-    ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
-    ${jsonpath_comboid}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_combo_code}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${jsonpath_comboid}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_combo_code}
     ${get_combo_id}    Get data from API    ${endpoint_danhmuc_hh_co_dvt}    ${jsonpath_comboid}
-    ${endpoint_material_by_combo_id}    Format String    ${endpoint_material}    ${get_combo_id}
+    ${endpoint_material_by_combo_id}    StringFormat.Format String    ${endpoint_material}    ${get_combo_id}
     ${resp.material}    Get Request and return body    ${endpoint_material_by_combo_id}
     ${list_material_product_code}    Get Value From Json    ${resp.material}    $.Data..MaterialCode
     ${list_material_quantity}    Get Value From Json    ${resp.material}    $.Data..Quantity
@@ -890,16 +890,16 @@ Assert values in Stock Card incase service product
 Get The kho info with unit product
     [Arguments]    ${input_ma_hh_unit}    ${input_sochungtu}
     [Timeout]    5 minutes
-    ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
-    ${jsonpath_id_hh_cb}    Format String    $..Data[?(@.Code == '{0}')].MasterProductId    ${input_ma_hh_unit}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${jsonpath_id_hh_cb}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].MasterProductId    ${input_ma_hh_unit}
     ${get_id_hh_cb}    Get data from API    ${endpoint_danhmuc_hh_co_dvt}    ${jsonpath_id_hh_cb}
-    ${endpoint_thekho_in_product}    Format String    ${endpoint_thekho}    ${get_id_hh_cb}    ${BRANCH_ID}
-    ${jsonpath_soluong_in_chungtu}    Format String    $..Data[?(@.DocumentCode=="{0}")].Quantity    ${input_sochungtu}    #mã hóa đơn, kiểm kho, nhập hàng...
+    ${endpoint_thekho_in_product}    StringFormat.Format String    ${endpoint_thekho}    ${get_id_hh_cb}    ${BRANCH_ID}
+    ${jsonpath_soluong_in_chungtu}    StringFormat.Format String    $..Data[?(@.DocumentCode=="{0}")].Quantity    ${input_sochungtu}    #mã hóa đơn, kiểm kho, nhập hàng...
     ${soluong_in_chungtu}    Get data from API    ${endpoint_thekho_in_product}    ${jsonpath_soluong_in_chungtu}
     ${soluong_in_chungtu}    Convert To String    ${soluong_in_chungtu}
     ${string_soluong_in_chungtu}    Replace String    ${soluong_in_chungtu}    -    ${EMPTY}
     ${num_soluong_in_chungtu}    Convert To Number    ${string_soluong_in_chungtu}
-    ${jsonpath_toncuoi_in_chungtu}    Format String    $..Data[?(@.DocumentCode=="{0}")].EndingStocks    ${input_sochungtu}
+    ${jsonpath_toncuoi_in_chungtu}    StringFormat.Format String    $..Data[?(@.DocumentCode=="{0}")].EndingStocks    ${input_sochungtu}
     ${toncuoi_in_chungtu}    Get data from API    ${endpoint_thekho_in_product}    ${jsonpath_toncuoi_in_chungtu}
     ${toncuoi_in_chungtu}    Convert to Number    ${toncuoi_in_chungtu}
     Return From Keyword    ${num_soluong_in_chungtu}    ${toncuoi_in_chungtu}
@@ -907,11 +907,11 @@ Get The kho info with unit product
 Get basic product frm unit product
     [Arguments]    ${input_ma_hh_unit}
     [Timeout]    5 minutes
-    ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_danhmuc_hh_co_dvt}
-    ${jsonpath_id_hh_cb}    Format String    $..Data[?(@.Code == '{0}')].MasterUnitId    ${input_ma_hh_unit}
+    ${jsonpath_id_hh_cb}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].MasterUnitId    ${input_ma_hh_unit}
     ${get_id_hh_cb}    Get data from response json    ${get_resp}    ${jsonpath_id_hh_cb}
-    ${jsonpath_ma_hh_cb}    Format String    $..Data[?(@.Id == {0})].Code    ${get_id_hh_cb}
+    ${jsonpath_ma_hh_cb}    StringFormat.Format String    $..Data[?(@.Id == {0})].Code    ${get_id_hh_cb}
     ${get_ma_hh_cb}    Get data from response json    ${get_resp}    ${jsonpath_ma_hh_cb}
     Return From Keyword    ${get_ma_hh_cb}
 
@@ -920,13 +920,13 @@ Get list of master products and its quantity from unit product list
     [Timeout]    5 minutes
     ${list_master_product}    Create list
     ${list_master_product_quan}    Create list
-    ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_danhmuc_hh_co_dvt}
     FOR    ${item_unit_product}    ${item_unit_quan}    IN ZIP    ${input_unit_product_list}    ${input_unit_product_quan_list}
-        ${jsonpath_id_hh_cb}    Format String    $..Data[?(@.Code == '{0}')].MasterUnitId    ${item_unit_product}
+        ${jsonpath_id_hh_cb}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].MasterUnitId    ${item_unit_product}
         ${get_id_hh_cb}    Get data from response json    ${get_resp}    ${jsonpath_id_hh_cb}
-        ${jsonpath_ma_hh_cb}    Format String    $..Data[?(@.Id == {0})].Code    ${get_id_hh_cb}
-        ${jsonpath_dvqd}    Format String    $.Data[?(@.Code == "{0}")].ConversionValue    ${item_unit_product}
+        ${jsonpath_ma_hh_cb}    StringFormat.Format String    $..Data[?(@.Id == {0})].Code    ${get_id_hh_cb}
+        ${jsonpath_dvqd}    StringFormat.Format String    $.Data[?(@.Code == "{0}")].ConversionValue    ${item_unit_product}
         ${conversion_value}    Get data from response json    ${get_resp}    ${jsonpath_dvqd}
         ${get_ma_hh_cb}    Get data from response json    ${get_resp}    ${jsonpath_ma_hh_cb}
         ${item_master_quan}    Multiplication    ${item_unit_quan}    ${conversion_value}
@@ -938,12 +938,12 @@ Get list of master products and its quantity from unit product list
 Get list master product and its quantity from unit product
     [Arguments]    ${input_unit_product}    ${input_unit_product_quan}
     [Timeout]    5 minutes
-    ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_danhmuc_hh_co_dvt}
-    ${jsonpath_id_hh_cb}    Format String    $..Data[?(@.Code == '{0}')].MasterUnitId    ${input_unit_product}
+    ${jsonpath_id_hh_cb}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].MasterUnitId    ${input_unit_product}
     ${get_id_hh_cb}    Get data from response json    ${get_resp}    ${jsonpath_id_hh_cb}
-    ${jsonpath_ma_hh_cb}    Format String    $..Data[?(@.Id == {0})].Code    ${get_id_hh_cb}
-    ${jsonpath_dvqd}    Format String    $.Data[?(@.Code == "{0}")].ConversionValue    ${input_unit_product}
+    ${jsonpath_ma_hh_cb}    StringFormat.Format String    $..Data[?(@.Id == {0})].Code    ${get_id_hh_cb}
+    ${jsonpath_dvqd}    StringFormat.Format String    $.Data[?(@.Code == "{0}")].ConversionValue    ${input_unit_product}
     ${conversion_value}    Get data from response json    ${get_resp}    ${jsonpath_dvqd}
     ${get_ma_hh_cb}    Get data from response json    ${get_resp}    ${jsonpath_ma_hh_cb}
     ${item_master_quan}    Multiplication    ${input_unit_product_quan}    ${conversion_value}
@@ -955,8 +955,8 @@ Get list jsonpath product frm list product
     ${list_jsonpath_id_sp}    Create List
     ${list_jsonpath_giaban}    Create List
     FOR    ${ma_hh}    IN    @{list_product}
-        ${jsonpath_id_sp}    Format String    $..Data[?(@.Code == '{0}')].Id    ${ma_hh}
-        ${jsonpath_gia_ban}    Format String    $..Data[?(@.Code == '{0}')].BasePrice    ${ma_hh}
+        ${jsonpath_id_sp}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${ma_hh}
+        ${jsonpath_gia_ban}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].BasePrice    ${ma_hh}
         Append To List    ${list_jsonpath_id_sp}    ${jsonpath_id_sp}
         Append To List    ${list_jsonpath_giaban}    ${jsonpath_gia_ban}
     END
@@ -1013,10 +1013,10 @@ Get product info and new price frm list product
 Get product name and price frm API
     [Arguments]    ${input_mahang}
     [Timeout]    3 minutes
-    ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp_danhmuc_hh}    Get Request and return body    ${endpoint_danhmuc_hh_co_dvt}
-    ${jsonpath_productname}    Format String    $..Data[?(@.Code=="{0}")].FullName    ${input_mahang}
-    ${jsonpath_baseprice}    Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${input_mahang}
+    ${jsonpath_productname}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].FullName    ${input_mahang}
+    ${jsonpath_baseprice}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${input_mahang}
     ${productname}    Get data from response json    ${get_resp_danhmuc_hh}    ${jsonpath_productname}
     ${baseprice}    Get data from response json    ${get_resp_danhmuc_hh}    ${jsonpath_baseprice}
     Return From Keyword    ${productname}    ${baseprice}
@@ -1024,13 +1024,13 @@ Get product name and price frm API
 Get product name and price frm unit product API
     [Arguments]    ${input_ma_sp}    ${unit_name}
     [Timeout]    5 minutes
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp_danhmuc_hh}    Get Request and return body    ${endpoint_pr}
     ${mahang_unit}    Get code unit frm API    ${input_ma_sp}    ${unit_name}
-    ${jsonpath_ten_hh_unit_bf}    Format String    $..Data[?(@.Code=="{0}")].FullName    ${mahang_unit}
+    ${jsonpath_ten_hh_unit_bf}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].FullName    ${mahang_unit}
     ${ten_hh_unit_bf}    Get data from response json    ${get_resp_danhmuc_hh}    ${jsonpath_ten_hh_unit_bf}
     ${ten_hh_unit}    Convert To String    ${ten_hh_unit_bf}
-    ${jsonpath_baseprice}    Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${mahang_unit}
+    ${jsonpath_baseprice}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${mahang_unit}
     ${giaban_hh_unit}    Get data from response json    ${get_resp_danhmuc_hh}    ${jsonpath_baseprice}
     Return From Keyword    ${ten_hh_unit}    ${giaban_hh_unit}
 
@@ -1044,10 +1044,10 @@ Assert imei avaiable in Invoice
 Get weight - price - onhand frm product API
     [Arguments]    ${input_mahang}
     [Timeout]    5 minutes
-    ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
-    ${jsonpath_trongluong}    Format String    $..Data[?(@.Code=="{0}")].Weight    ${input_mahang}
-    ${jsonpath_baseprice}    Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${input_mahang}
-    ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_mahang}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${jsonpath_trongluong}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Weight    ${input_mahang}
+    ${jsonpath_baseprice}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${input_mahang}
+    ${jsonpath_ton}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_mahang}
     ${ton}    Get data from API    ${endpoint_danhmuc_hh_co_dvt}    ${jsonpath_ton}
     ${ton}    Convert To Number    ${ton}
     ${ton}    Evaluate    round(${ton}, 3)
@@ -1058,11 +1058,11 @@ Get weight - price - onhand frm product API
 Get list order summary frm product API
     [Arguments]    ${list_hanghoa}
     [Timeout]    5 minutes
-    ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_danhmuc_hh_co_dvt}
     ${list_tong_dh}    Create List
     FOR    ${input_mahang}    IN    @{list_hanghoa}
-        ${jsonpath_tong_dh}    Format String    $..Data[?(@.Code=="{0}")].Reserved    ${input_mahang}
+        ${jsonpath_tong_dh}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Reserved    ${input_mahang}
         ${get_tong_dh_string}    Get data from response json    ${get_resp}    ${jsonpath_tong_dh}
         ${get_ordersummary}    Convert To Number    ${get_tong_dh_string}
         Append To List    ${list_tong_dh}    ${get_ordersummary}
@@ -1072,8 +1072,8 @@ Get list order summary frm product API
 Get order summary frm product API
     [Arguments]    ${input_mahang}
     [Timeout]    3 minutes
-    ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
-    ${jsonpath_tong_dh}    Format String    $..Data[?(@.Code=="{0}")].Reserved    ${input_mahang}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${jsonpath_tong_dh}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Reserved    ${input_mahang}
     ${get_tong_dh_string}    Get data from API    ${endpoint_danhmuc_hh_co_dvt}    ${jsonpath_tong_dh}
     ${get_ordersummary}    Convert To Number    ${get_tong_dh_string}
     Return From Keyword    ${get_ordersummary}
@@ -1081,11 +1081,11 @@ Get order summary frm product API
 Get list result order summary frm product API
     [Arguments]    ${list_hanghoa}    ${list_nums}
     [Timeout]    3 minutes
-    ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_danhmuc_hh_co_dvt}
     ${list_tong_dh}    Create List
     FOR    ${input_mahang}    ${input_soluong}    IN ZIP    ${list_hanghoa}    ${list_nums}
-        ${jsonpath_tong_dh}    Format String    $..Data[?(@.Code=="{0}")].Reserved    ${input_mahang}
+        ${jsonpath_tong_dh}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Reserved    ${input_mahang}
         ${get_tong_dh}    Get data from response json    ${get_resp}    ${jsonpath_tong_dh}
         ${result_tong_dh}    Sum    ${get_tong_dh}    ${input_soluong}
         Append To List    ${list_tong_dh}    ${result_tong_dh}
@@ -1095,12 +1095,12 @@ Get list result order summary frm product API
 Get list order summary incase delete product
     [Arguments]    ${input_ma_dh}    ${list_hanghoa}
     [Timeout]    5 minutes
-    ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_danhmuc_hh_co_dvt}
     ${list_soluong_in_hd}    Get list quantity by order code    ${input_ma_dh}    ${list_hanghoa}
     ${list_tong_dh}    Create List
     FOR    ${input_mahang}    ${item_soluong}    IN ZIP    ${list_hanghoa}    ${list_soluong_in_hd}
-        ${jsonpath_tong_dh}    Format String    $..Data[?(@.Code=="{0}")].Reserved    ${input_mahang}
+        ${jsonpath_tong_dh}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Reserved    ${input_mahang}
         ${get_tong_dh}    Get data from response json    ${get_resp}    ${jsonpath_tong_dh}
         ${result_tong_dh}    Minus    ${get_tong_dh}    ${item_soluong}
         Append To List    ${list_tong_dh}    ${result_tong_dh}
@@ -1110,8 +1110,8 @@ Get list order summary incase delete product
 Computation price incase discount by product code
     [Arguments]    ${input_mahang}    ${input_ggsp}
     [Timeout]    5 minutes
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
-    ${jsonpath_giaban}    Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${input_mahang}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${jsonpath_giaban}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${input_mahang}
     ${giaban}    Get data from API    ${endpoint_pr}    ${jsonpath_giaban}
     ${newprice}    Run Keyword If    0 < ${input_ggsp} < 100    Price after % discount product    ${giaban}    ${input_ggsp}
     ...    ELSE    Minus and round 2    ${giaban}    ${input_ggsp}
@@ -1120,11 +1120,11 @@ Computation price incase discount by product code
 Get list onhand frm API
     [Arguments]    ${list_product}
     [Timeout]    3 minutes
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_pr}
     ${list_onhand}    Create List
     FOR    ${input_mahang}    IN    @{list_product}
-        ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_mahang}
+        ${jsonpath_ton}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_mahang}
         ${ton}    Get data from response json    ${get_resp}    ${jsonpath_ton}
         ${ton}    Convert To Number    ${ton}
         ${ton}    Evaluate    round(${ton}, 3)
@@ -1136,11 +1136,11 @@ Get list onhand with other branch
     [Arguments]    ${list_product}    ${input_ten_branch}
     [Timeout]    3 minutes
     ${get_branch_id}   Get BranchID by BranchName     ${input_ten_branch}
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${get_branch_id}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${get_branch_id}
     ${get_resp}    Get Request and return body    ${endpoint_pr}
     ${list_onhand}    Create List
     FOR    ${input_mahang}    IN    @{list_product}
-        ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_mahang}
+        ${jsonpath_ton}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_mahang}
         ${ton}    Get data from response json    ${get_resp}    ${jsonpath_ton}
         ${ton}    Convert To Number    ${ton}
         ${ton}    Evaluate    round(${ton}, 3)
@@ -1151,9 +1151,9 @@ Get list onhand with other branch
 Get onhand frm API
     [Arguments]    ${input_mahang}
     [Timeout]    3 minutes
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_pr}
-    ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_mahang}
+    ${jsonpath_ton}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_mahang}
     ${ton}    Get data from response json    ${get_resp}    ${jsonpath_ton}
     ${ton}    Convert To Number    ${ton}
     ${ton}    Evaluate    round(${ton}, 3)
@@ -1162,9 +1162,9 @@ Get onhand frm API
 Get unit onhand frm API
     [Arguments]    ${input_mahang}
     ${get_ma_hh_cb}    Get basic product frm unit product    ${input_mahang}
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_pr}
-    ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${get_ma_hh_cb}
+    ${jsonpath_ton}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].OnHand    ${get_ma_hh_cb}
     ${ton}    Get data from response json    ${get_resp}    ${jsonpath_ton}
     ${ton}    Convert To Number    ${ton}
     ${ton}    Evaluate    round(${ton}, 3)
@@ -1173,11 +1173,11 @@ Get unit onhand frm API
 Get list gia tri quy doi frm product API
     [Arguments]    ${list_product}
     [Timeout]    3 minutes
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_pr}
     ${list_giatri_quydoi}    Create List
     FOR    ${item_product}    IN    @{list_product}
-        ${jsonpath_giatri_quydoi}    Format String    $.Data[?(@.Code == "{0}")].ConversionValue    ${item_product}
+        ${jsonpath_giatri_quydoi}    StringFormat.Format String    $.Data[?(@.Code == "{0}")].ConversionValue    ${item_product}
         ${get_giatri_quydoi_in_hd}    Get data from response json    ${get_resp}    ${jsonpath_giatri_quydoi}
         Append To List    ${list_giatri_quydoi}    ${get_giatri_quydoi_in_hd}
     END
@@ -1189,12 +1189,12 @@ Get list of Onhand and Base price - Conversation values by searching product API
     ${list_baseprice_unit}    Create List
     ${list_onhand_unit}    Create list
     ${list_dvqd_unit}    Create list
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${resp1bodyjson}    Get Request and return body    ${endpoint_pr}
     FOR    ${item_product}    IN ZIP    ${input_list_product_code}
-        ${jsonpath_giaban}    Format String    $.Data[?(@.Code == "{0}")].BasePrice    ${item_product}
-        ${jsonpath_tonkho}    Format String    $.Data[?(@.Code == "{0}")].OnHand    ${item_product}
-        ${jsonpath_dvqd}    Format String    $.Data[?(@.Code == "{0}")].ConversionValue    ${item_product}
+        ${jsonpath_giaban}    StringFormat.Format String    $.Data[?(@.Code == "{0}")].BasePrice    ${item_product}
+        ${jsonpath_tonkho}    StringFormat.Format String    $.Data[?(@.Code == "{0}")].OnHand    ${item_product}
+        ${jsonpath_dvqd}    StringFormat.Format String    $.Data[?(@.Code == "{0}")].ConversionValue    ${item_product}
         ${giaban}    Get data from response json    ${resp1bodyjson}    ${jsonpath_giaban}
         ${ton}    Get data from response json    ${resp1bodyjson}    ${jsonpath_tonkho}
         ${dvqd}    Get data from response json    ${resp1bodyjson}    ${jsonpath_dvqd}
@@ -1207,26 +1207,26 @@ Get list of Onhand and Base price - Conversation values by searching product API
 Get Stock Card Lot in tab Lo - HSD frm API
     [Arguments]    ${input_sochungtu}    ${input_actual_product}    ${input_product}    ${item_tenlo}
     [Timeout]    5 minutes
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
-    ${jsonpath_id_sp_actual}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_actual_product}
-    ${jsonpath_id_sp}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_product}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${jsonpath_id_sp_actual}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_actual_product}
+    ${jsonpath_id_sp}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_product}
     ${resp_pr}    Get Request and return body    ${endpoint_pr}
     ${get_id_sp_actual}    Get data from response json    ${resp_pr}    ${jsonpath_id_sp_actual}
     ${get_id_sp}    Get data from response json    ${resp_pr}    ${jsonpath_id_sp}
-    ${jsonpath_dvqd}    Format String    $.Data[?(@.Code == "{0}")].ConversionValue    ${input_actual_product}
+    ${jsonpath_dvqd}    StringFormat.Format String    $.Data[?(@.Code == "{0}")].ConversionValue    ${input_actual_product}
     ${get_dvqd}    Get data from response json    ${resp_pr}    ${jsonpath_dvqd}
     #get id batchexpire
     ${item_tenlo}    Convert To String    ${item_tenlo}
     ${item_tenlo}    Replace sq blackets    ${item_tenlo}
-    ${jsonpath_batchlname}    Format String    $..Data[?(@.BatchName=="{0}")].Id    ${item_tenlo}
-    ${endpoin_lodate}    Format String    ${endpoint_batchexpire_dvt}    ${get_id_sp}    ${get_dvqd}
+    ${jsonpath_batchlname}    StringFormat.Format String    $..Data[?(@.BatchName=="{0}")].Id    ${item_tenlo}
+    ${endpoin_lodate}    StringFormat.Format String    ${endpoint_batchexpire_dvt}    ${get_id_sp}    ${get_dvqd}
     ${lodate_id}    Get data from API    ${endpoin_lodate}    ${jsonpath_batchlname}
     log    ${lodate_id}
     #
-    ${endpoint_thekho_lo}    Format String    ${endpoint_thekho_lo_dvt}    ${get_id_sp}    ${lodate_id}    ${get_dvqd}
+    ${endpoint_thekho_lo}    StringFormat.Format String    ${endpoint_thekho_lo_dvt}    ${get_id_sp}    ${lodate_id}    ${get_dvqd}
     ${resp.stockcard}    Get Request and return body    ${endpoint_thekho_lo}
-    ${jsonpath_soluong_in_chungtu}    Format String    $..Data[?(@.DocumentCode=="{0}")].Quantity    ${input_sochungtu}
-    ${jsonpath_toncuoi_in_chungtu}    Format String    $..Data[?(@.DocumentCode=="{0}")].EndingStocks    ${input_sochungtu}
+    ${jsonpath_soluong_in_chungtu}    StringFormat.Format String    $..Data[?(@.DocumentCode=="{0}")].Quantity    ${input_sochungtu}
+    ${jsonpath_toncuoi_in_chungtu}    StringFormat.Format String    $..Data[?(@.DocumentCode=="{0}")].EndingStocks    ${input_sochungtu}
     ${num_soluong_in_chungtu}    Get data from response json    ${resp.stockcard}    ${jsonpath_soluong_in_chungtu}
     ${toncuoi_in_chungtu}    Get data from response json    ${resp.stockcard}    ${jsonpath_toncuoi_in_chungtu}
     ${num_soluong_in_chungtu}    Convert To Number    ${num_soluong_in_chungtu}
@@ -1237,16 +1237,16 @@ Get Onhand Lot by unit in tab Lo - HSD frm API
     [Arguments]    ${input_actual_product}    ${input_tenlo}    ${input_product}
     [Documentation]    get tồn kho của lô theo dvt ở tab Lô - HSD
     [Timeout]    5 minutes
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
-    ${jsonpath_id_sp}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_product}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${jsonpath_id_sp}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_product}
     ${resp_pr}    Get Request and return body    ${endpoint_pr}
     ${get_id_sp}    Get data from response json    ${resp_pr}    ${jsonpath_id_sp}
-    ${jsonpath_dvqd}    Format String    $.Data[?(@.Code == "{0}")].ConversionValue    ${input_actual_product}
+    ${jsonpath_dvqd}    StringFormat.Format String    $.Data[?(@.Code == "{0}")].ConversionValue    ${input_actual_product}
     ${get_dvqd}    Get data from response json    ${resp_pr}    ${jsonpath_dvqd}
-    ${enpoint_batchexpire}    Format String    ${endpoint_batchexpire_dvt}    ${get_id_sp}    ${get_dvqd}
+    ${enpoint_batchexpire}    StringFormat.Format String    ${endpoint_batchexpire_dvt}    ${get_id_sp}    ${get_dvqd}
     ${input_tenlo}    Convert To String    ${input_tenlo}
     ${input_tenlo}    Replace sq blackets    ${input_tenlo}
-    ${jsonpath_onhand_lo}    Format String    $..Data[?(@.BatchName=="{0}")].OnHand    ${input_tenlo}
+    ${jsonpath_onhand_lo}    StringFormat.Format String    $..Data[?(@.BatchName=="{0}")].OnHand    ${input_tenlo}
     ${get_ton_lo}    Get data from API    ${enpoint_batchexpire}    ${jsonpath_onhand_lo}
     ${get_ton_lo}    Convert To Number    ${get_ton_lo}
     ${get_ton_lo}    Evaluate    round(${get_ton_lo}, 3)
@@ -1256,14 +1256,14 @@ Get Onhand Lot in tab Lo - HSD frm API
     [Arguments]    ${input_product}    ${input_tenlo}
     [Documentation]    get tồn kho lô ở tab Lô - HSD
     [Timeout]    5 minutes
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
-    ${jsonpath_id_sp_actual}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_product}
-    ${jsonpath_id_sp}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_product}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${jsonpath_id_sp_actual}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_product}
+    ${jsonpath_id_sp}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_product}
     ${get_id_sp}    Get data from API    ${endpoint_pr}    ${jsonpath_id_sp}
-    ${enpoint_batchexpire}    Format String    ${endpoint_batchexpire_dvt}    ${get_id_sp}    1
+    ${enpoint_batchexpire}    StringFormat.Format String    ${endpoint_batchexpire_dvt}    ${get_id_sp}    1
     ${input_tenlo}    Convert To String    ${input_tenlo}
     ${input_tenlo}    Replace sq blackets    ${input_tenlo}
-    ${jsonpath_onhand_lo}    Format String    $..Data[?(@.BatchName=="{0}")].OnHand    ${input_tenlo}
+    ${jsonpath_onhand_lo}    StringFormat.Format String    $..Data[?(@.BatchName=="{0}")].OnHand    ${input_tenlo}
     ${get_ton_lo}    Get data from API    ${enpoint_batchexpire}    ${jsonpath_onhand_lo}
     ${get_ton_lo}    Convert To Number    ${get_ton_lo}
     ${get_ton_lo}    Evaluate    round(${get_ton_lo}, 3)
@@ -1283,12 +1283,12 @@ Get list of Onhand, LatestPurchasePrice and Cost frm API
     ${list_onhand}    Create List
     ${list_latestprice}    Create List
     ${list_cost}    Create List
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${resp1.bodyjson}    Get Request and return body    ${endpoint_pr}
     FOR    ${item_product}    IN ZIP    ${list_product_code}
-        ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${item_product}
-        ${jsonpath_gianhapcuoi}    Format String    $..Data[?(@.Code=="{0}")].LatestPurchasePrice    ${item_product}
-        ${jsonpath_giavon}    Format String    $..Data[?(@.Code=="{0}")].Cost    ${item_product}
+        ${jsonpath_ton}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].OnHand    ${item_product}
+        ${jsonpath_gianhapcuoi}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].LatestPurchasePrice    ${item_product}
+        ${jsonpath_giavon}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Cost    ${item_product}
         ${ton}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_ton}
         ${ton}    Convert To Number    ${ton}
         ${ton}    Evaluate    round(${ton}, 3)
@@ -1307,13 +1307,13 @@ Get list of Onhand, LastestPurchasePrice and Cost - Conversation values by searc
     ${list_latestprice}    Create List
     ${list_cost}    Create List
     ${list_dvqd_unit}    Create list
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${resp1.bodyjson}    Get Request and return body    ${endpoint_pr}
     FOR    ${item_product}    IN ZIP    ${input_list_product_code}
-        ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${item_product}
-        ${jsonpath_gianhapcuoi}    Format String    $..Data[?(@.Code=="{0}")].LatestPurchasePrice    ${item_product}
-        ${jsonpath_giavon}    Format String    $..Data[?(@.Code=="{0}")].Cost    ${item_product}
-        ${jsonpath_dvqd}    Format String    $.Data[?(@.Code == "{0}")].ConversionValue    ${item_product}
+        ${jsonpath_ton}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].OnHand    ${item_product}
+        ${jsonpath_gianhapcuoi}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].LatestPurchasePrice    ${item_product}
+        ${jsonpath_giavon}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Cost    ${item_product}
+        ${jsonpath_dvqd}    StringFormat.Format String    $.Data[?(@.Code == "{0}")].ConversionValue    ${item_product}
         ${ton}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_ton}
         ${ton}    Convert To Number    ${ton}
         ${ton}    Evaluate    round(${ton}, 3)
@@ -1362,10 +1362,10 @@ Assert list on order af execute
 Assert lodate is not avaiable in tab Lo - HSD
     [Arguments]    ${input_product}    @{list_tenlo_ex}
     [Timeout]    3 minutes
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
-    ${jsonpath_id_sp}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_product}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${jsonpath_id_sp}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_product}
     ${get_id_sp}    Get data from API    ${endpoint_pr}    ${jsonpath_id_sp}
-    ${endpoint_lodate}    Format String    ${endpoint_batchexpire_dvt}    ${get_id_sp}    1
+    ${endpoint_lodate}    StringFormat.Format String    ${endpoint_batchexpire_dvt}    ${get_id_sp}    1
     ${list_tenlo}    Get raw data from API    ${endpoint_lodate}    $..BatchName
     FOR    ${item_tenlo_ex}    IN    @{list_tenlo_ex}
         List Should Not Contain Value    ${list_tenlo}    ${item_tenlo_ex}
@@ -1375,14 +1375,14 @@ Get lot onhand frm API by Branch Name
     [Arguments]    ${branch_name}    ${input_product}    ${input_tenlo}
     [Timeout]    3 minutes
     ${get_branch_id}    ${endpoint_productlist_by_branch}    Get BranchID and Endpoint Product list by BranchName    ${branch_name}
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${get_branch_id}
-    ${jsonpath_id_sp_actual}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_product}
-    ${jsonpath_id_sp}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_product}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${get_branch_id}
+    ${jsonpath_id_sp_actual}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_product}
+    ${jsonpath_id_sp}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_product}
     ${get_id_sp}    Get data from API    ${endpoint_pr}    ${jsonpath_id_sp}
-    ${enpoint_batchexpire}    Format String    ${endpoint_batchexpire_dvt}    ${get_id_sp}    1
+    ${enpoint_batchexpire}    StringFormat.Format String    ${endpoint_batchexpire_dvt}    ${get_id_sp}    1
     ${input_tenlo}    Convert To String    ${input_tenlo}
     ${input_tenlo}    Replace sq blackets    ${input_tenlo}
-    ${jsonpath_onhand_lo}    Format String    $..Data[?(@.BatchName=="{0}")].OnHand    ${input_tenlo}
+    ${jsonpath_onhand_lo}    StringFormat.Format String    $..Data[?(@.BatchName=="{0}")].OnHand    ${input_tenlo}
     ${get_ton_lo}    Get data from API by BranchID    ${get_branch_id}    ${enpoint_batchexpire}    ${jsonpath_onhand_lo}
     ${get_ton_lo}    Convert To Number    ${get_ton_lo}
     ${get_ton_lo}    Evaluate    round(${get_ton_lo}, 3)
@@ -1392,23 +1392,23 @@ Get Stock Card Lot in tab Lo - HSD frm API by Branch Name
     [Arguments]    ${branch_name}    ${input_sochungtu}    ${input_actual_product}    ${input_product}    ${item_tenlo}
     [Timeout]    5 minutes
     ${get_branch_id}    ${endpoint_productlist_by_branch}    Get BranchID and Endpoint Product list by BranchName    ${branch_name}
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
-    ${jsonpath_id_sp_actual}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_actual_product}
-    ${jsonpath_id_sp}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_product}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${jsonpath_id_sp_actual}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_actual_product}
+    ${jsonpath_id_sp}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_product}
     ${resp_pr}    Get Request and return body    ${endpoint_pr}
     ${get_id_sp_actual}    Get data from response json    ${resp_pr}    ${jsonpath_id_sp_actual}
     ${get_id_sp}    Get data from response json    ${resp_pr}    ${jsonpath_id_sp}
-    ${jsonpath_dvqd}    Format String    $.Data[?(@.Code == "{0}")].ConversionValue    ${input_actual_product}
+    ${jsonpath_dvqd}    StringFormat.Format String    $.Data[?(@.Code == "{0}")].ConversionValue    ${input_actual_product}
     ${get_dvqd}    Get data from response json    ${resp_pr}    ${jsonpath_dvqd}
     #get id batchexpire
     ${item_tenlo}    Convert To String    ${item_tenlo}
     ${item_tenlo}    Replace sq blackets    ${item_tenlo}
-    ${jsonpath_batchlname}    Format String    $..Data[?(@.BatchName=="{0}")].Id    ${item_tenlo}
-    ${endpoin_lodate}    Format String    ${endpoint_batchexpire_dvt}    ${get_id_sp}    ${get_dvqd}
+    ${jsonpath_batchlname}    StringFormat.Format String    $..Data[?(@.BatchName=="{0}")].Id    ${item_tenlo}
+    ${endpoin_lodate}    StringFormat.Format String    ${endpoint_batchexpire_dvt}    ${get_id_sp}    ${get_dvqd}
     ${lodate_id}    Get data from API    ${endpoin_lodate}    ${jsonpath_batchlname}
-    ${endpoint_thekho_lo}    Format String    ${endpoint_thekho_lo_dvt}    ${get_id_sp}    ${lodate_id}    ${get_dvqd}
-    ${jsonpath_soluong_in_chungtu}    Format String    $..Data[?(@.DocumentCode=="{0}")].Quantity    ${input_sochungtu}
-    ${jsonpath_toncuoi_in_chungtu}    Format String    $..Data[?(@.DocumentCode=="{0}")].EndingStocks    ${input_sochungtu}
+    ${endpoint_thekho_lo}    StringFormat.Format String    ${endpoint_thekho_lo_dvt}    ${get_id_sp}    ${lodate_id}    ${get_dvqd}
+    ${jsonpath_soluong_in_chungtu}    StringFormat.Format String    $..Data[?(@.DocumentCode=="{0}")].Quantity    ${input_sochungtu}
+    ${jsonpath_toncuoi_in_chungtu}    StringFormat.Format String    $..Data[?(@.DocumentCode=="{0}")].EndingStocks    ${input_sochungtu}
     ${num_soluong_in_chungtu}    Get data from API by BranchID    ${get_branch_id}    ${endpoint_thekho_lo}    ${jsonpath_soluong_in_chungtu}
     ${toncuoi_in_chungtu}    Get data from API by BranchID    ${get_branch_id}    ${endpoint_thekho_lo}    ${jsonpath_toncuoi_in_chungtu}
     ${num_soluong_in_chungtu}    Convert To Number    ${num_soluong_in_chungtu}
@@ -1476,10 +1476,10 @@ Get list total sale - endingstock - cost frm product api
 Delete product thr API
     [Arguments]    ${input_prd_code}
     [Timeout]    3 minutes
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
-    ${jsonpath_product_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_prd_code}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${jsonpath_product_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_prd_code}
     ${get_product_id}    Get data from API    ${endpoint_pr}    ${jsonpath_product_id}
-    ${endpoint_delete_prd}    Format String    ${endpoint_delete_product}    ${get_product_id}
+    ${endpoint_delete_prd}    StringFormat.Format String    ${endpoint_delete_product}    ${get_product_id}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
     ${resp1}=    Delete Request    lolo    ${endpoint_delete_prd}
     Log    ${resp1.json()}
@@ -1491,7 +1491,7 @@ Delete list product thr API
     [Timeout]    3 minutes
     ${list_product_id}    Get list product id thr API    ${list_product_code}
     ${string_list_product_id}         Convert list of integers to String       ${list_product_id}
-    ${reqpayload}      Format String        {{"Ids":[{0}]}}        ${string_list_product_id}
+    ${reqpayload}      StringFormat.Format String        {{"Ids":[{0}]}}        ${string_list_product_id}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
     Create Session    lolo    ${API_URL}      cookies=${resp.cookies}
     ${resp}=    Post Request    lolo    ${endpoint_delete_list_product}    data=${reqpayload}    headers=${headers1}
@@ -1503,14 +1503,14 @@ Delete list product thr API
 Assert data in case create product
     [Arguments]    ${input_mahang}    ${input_ten_sp}    ${input_nhomhang}    ${input_ton}    ${input_giavon}    ${input_giaban}
     [Timeout]    3 minutes
-    #${endpoint_pr}    Format String    /branchs/{0}/masterproducts?format=json&Includes=ProductAttributes&ForSummaryRow=true&CategoryId=0&AttributeFilter=%5B%5D&KeyWord={1}    ${BRANCH_ID}    ${input_mahang}
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    #${endpoint_pr}    StringFormat.Format String    /branchs/{0}/masterproducts?format=json&Includes=ProductAttributes&ForSummaryRow=true&CategoryId=0&AttributeFilter=%5B%5D&KeyWord={1}    ${BRANCH_ID}    ${input_mahang}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_pr}
-    ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_mahang}
-    ${jsonpath_price}    Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${input_mahang}
-    ${jsonpath_cost}    Format String    $..Data[?(@.Code=="{0}")].Cost    ${input_mahang}
-    ${jsonpath_name}    Format String    $..Data[?(@.Code=="{0}")].FullName    ${input_mahang}
-    ${jsonpath_group}    Format String    $..Data[?(@.Code=="{0}")].CategoryName    ${input_mahang}
+    ${jsonpath_ton}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_mahang}
+    ${jsonpath_price}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${input_mahang}
+    ${jsonpath_cost}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Cost    ${input_mahang}
+    ${jsonpath_name}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].FullName    ${input_mahang}
+    ${jsonpath_group}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].CategoryName    ${input_mahang}
     ${ten}    Get data from response json    ${get_resp}    ${jsonpath_name}
     ${nhomhang}    Get data from response json    ${get_resp}    ${jsonpath_group}
     ${giaban}    Get data from response json    ${get_resp}    ${jsonpath_price}
@@ -1525,15 +1525,15 @@ Assert data in case create product
 Assert data in case create product have trade mark name
     [Arguments]    ${input_mahang}    ${input_ma_vach}    ${input_ten_sp}    ${input_nhomhang}    ${input_ton}    ${input_giavon}    ${input_giaban}    ${input_thuong_hieu}
     [Timeout]    3 minutes
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_pr}
-    ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_mahang}
-    ${jsonpath_price}    Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${input_mahang}
-    ${jsonpath_cost}    Format String    $..Data[?(@.Code=="{0}")].Cost    ${input_mahang}
-    ${jsonpath_name}    Format String    $..Data[?(@.Code=="{0}")].FullName    ${input_mahang}
-    ${jsonpath_group}    Format String    $..Data[?(@.Code=="{0}")].CategoryName    ${input_mahang}
-    ${jsonpath_thuong_hieu}    Format String    $..Data[?(@.Code=="{0}")].TradeMarkName    ${input_mahang}
-    ${jsonpath_ma_vach}    Format String    $..Data[?(@.Code=="{0}")].Barcode    ${input_mahang}
+    ${jsonpath_ton}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_mahang}
+    ${jsonpath_price}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${input_mahang}
+    ${jsonpath_cost}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Cost    ${input_mahang}
+    ${jsonpath_name}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].FullName    ${input_mahang}
+    ${jsonpath_group}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].CategoryName    ${input_mahang}
+    ${jsonpath_thuong_hieu}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].TradeMarkName    ${input_mahang}
+    ${jsonpath_ma_vach}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Barcode    ${input_mahang}
     ${ten}    Get data from response json    ${get_resp}    ${jsonpath_name}
     ${nhomhang}    Get data from response json    ${get_resp}    ${jsonpath_group}
     ${giaban}    Get data from response json    ${get_resp}    ${jsonpath_price}
@@ -1553,7 +1553,7 @@ Delete category thr API
     [Arguments]    ${ten_nhom}
     [Timeout]    3 minutes
     ${cat_id}    Get category ID    ${ten_nhom}
-    ${endpoint_delete_cat}    Format String    ${endpoint_delete_category}    ${cat_id}
+    ${endpoint_delete_cat}    StringFormat.Format String    ${endpoint_delete_category}    ${cat_id}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
     ${resp1}=    Delete Request    lolo    ${endpoint_delete_cat}
     Log   ${resp1.status_code}
@@ -1563,7 +1563,7 @@ Delete category thr API
 Assert product is not available thr API
     [Arguments]    ${item_pr}
     [Timeout]    3 minutes
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${list_pr}    Get raw data from API    ${endpoint_pr}    $..Code
     List Should Not Contain Value    ${list_pr}    ${item_pr}
 
@@ -1571,7 +1571,7 @@ Get total product in category thr API
     [Arguments]    ${ten_nhom}    ${tongsl}
     [Timeout]    3 minutes
     ${cat_id}    Get category ID    ${ten_nhom}
-    ${endpoint_hanghoa_theo_nhom}    Format String    ${endpoint_hanghoa_theo_nhom}    ${BRANCH_ID}    ${cat_id}
+    ${endpoint_hanghoa_theo_nhom}    StringFormat.Format String    ${endpoint_hanghoa_theo_nhom}    ${BRANCH_ID}    ${cat_id}
     ${total}    Get data from API    ${endpoint_hanghoa_theo_nhom}    $..TotalProduct
     ${total}    Sum    ${total}    ${tongsl}
     Return From Keyword    ${total}
@@ -1579,11 +1579,11 @@ Get total product in category thr API
 Get cost, lastest purchase price, baseprice thr API
     [Arguments]    ${item_product}
     [Timeout]    3 minutes
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${resp1.bodyjson}    Get Request and return body    ${endpoint_pr}
-    ${jsonpath_gianhapcuoi}    Format String    $..Data[?(@.Code=="{0}")].LatestPurchasePrice    ${item_product}
-    ${jsonpath_giavon}    Format String    $..Data[?(@.Code=="{0}")].Cost    ${item_product}
-    ${jsonpath_giaban}    Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${item_product}
+    ${jsonpath_gianhapcuoi}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].LatestPurchasePrice    ${item_product}
+    ${jsonpath_giavon}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Cost    ${item_product}
+    ${jsonpath_giaban}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${item_product}
     ${gianhapcuoi}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_gianhapcuoi}
     ${giavon}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_giavon}
     ${giaban}    Get data from response json    ${resp1.bodyjson}    ${jsonpath_giaban}
@@ -1592,13 +1592,13 @@ Get cost, lastest purchase price, baseprice thr API
 Get list code basic of product unit
     [Arguments]    ${list_product}
     [Timeout]    3 minutes
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${resp}    Get Request and return body    ${endpoint_pr}
     ${list_pr_cb}     Create List
     FOR      ${item_product}     IN ZIP    ${list_product}
-         ${jsonpath_id_sp_coban}    Format String    $..Data[?(@.Code=="{0}")].MasterUnitId    ${item_product}
+         ${jsonpath_id_sp_coban}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].MasterUnitId    ${item_product}
          ${id_sp_coban}    Get data from response json    ${resp}    ${jsonpath_id_sp_coban}
-         ${jsonpath_ma_sp_coban}    Format String    $..Data[?(@.Id=={0})].Code    ${id_sp_coban}
+         ${jsonpath_ma_sp_coban}    StringFormat.Format String    $..Data[?(@.Id=={0})].Code    ${id_sp_coban}
          ${ma_sp_coban}    Get data from response json    ${resp}    ${jsonpath_ma_sp_coban}
          ${ma_sp_cb}    Set Variable If    ${id_sp_coban}==0    ${item_product}    ${ma_sp_coban}
          Append to list      ${list_pr_cb}     ${ma_sp_cb}
@@ -1608,11 +1608,11 @@ Get list code basic of product unit
 Get product code from MasterProductId
     [Arguments]    ${input_mahang}
     [Timeout]    3 minutes
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${resp}    Get Request and return body    ${endpoint_pr}
-    ${jsonpath_id_sp}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_mahang}
+    ${jsonpath_id_sp}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_mahang}
     ${get_id_sp_coban}    Get data from response json    ${resp}    ${jsonpath_id_sp}
-    ${jsonpath_ma_sp_thuoc_tinh}    Format String    $..Data[?(@.MasterProductId=={0})].Code    ${get_id_sp_coban}
+    ${jsonpath_ma_sp_thuoc_tinh}    StringFormat.Format String    $..Data[?(@.MasterProductId=={0})].Code    ${get_id_sp_coban}
     ${get_list_sp_thuoc_tinh}    Get raw data from response json    ${resp}    ${jsonpath_ma_sp_thuoc_tinh}
     Return From Keyword    ${get_list_sp_thuoc_tinh}
 
@@ -1631,10 +1631,10 @@ Get list cost - onhand of product unit
 Get list product id thr API
     [Arguments]    ${list_product}
     ${list_id_sp}    Create List
-    ${endpoint_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${resp}    Get Request and return body    ${endpoint_hh_co_dvt}
     FOR    ${ma_hh}    IN    @{list_product}
-        ${jsonpath_id_sp}    Format String    $..Data[?(@.Code == '{0}')].Id    ${ma_hh}
+        ${jsonpath_id_sp}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${ma_hh}
         ${get_prd_id}    Get data from response json    ${resp}    ${jsonpath_id_sp}
         Append To List    ${list_id_sp}    ${get_prd_id}
     END
@@ -1643,23 +1643,23 @@ Get list product id thr API
 Get product id thr API
     [Arguments]    ${input_product}
     ${list_id_sp}    Create List
-    ${endpoint_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${resp}    Get Request and return body    ${endpoint_hh_co_dvt}
-    ${jsonpath_id_sp}    Format String     $..Data[?(@.Code == '{0}')].Id    ${input_product}
+    ${jsonpath_id_sp}    StringFormat.Format String     $..Data[?(@.Code == '{0}')].Id    ${input_product}
     ${get_prd_id}    Get data from response json    ${resp}    ${jsonpath_id_sp}
     Return From Keyword    ${get_prd_id}
 
 Assert data in case create unit product
     [Arguments]    ${input_mahang}    ${input_ten_sp}    ${input_nhomhang}    ${input_ton}    ${input_giavon}    ${input_giaban}
     [Timeout]    3 minutes
-    #${endpoint_pr}    Format String    /branchs/{0}/masterproducts?format=json&Includes=ProductAttributes&ForSummaryRow=true&CategoryId=0&AttributeFilter=%5B%5D&KeyWord={1}    ${BRANCH_ID}    ${input_mahang}
-    ${endpoint_pr}    Format String     ${endpoint_danhmuc_hh_co_dvt}       ${BRANCH_ID}
+    #${endpoint_pr}    StringFormat.Format String    /branchs/{0}/masterproducts?format=json&Includes=ProductAttributes&ForSummaryRow=true&CategoryId=0&AttributeFilter=%5B%5D&KeyWord={1}    ${BRANCH_ID}    ${input_mahang}
+    ${endpoint_pr}    StringFormat.Format String     ${endpoint_danhmuc_hh_co_dvt}       ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_pr}
-    ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_mahang}
-    ${jsonpath_price}    Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${input_mahang}
-    ${jsonpath_cost}    Format String    $..Data[?(@.Code=="{0}")].Cost    ${input_mahang}
-    ${jsonpath_name}    Format String    $..Data[?(@.Code=="{0}")].FullName    ${input_mahang}
-    ${jsonpath_group}    Format String    $..Data[?(@.Code=="{0}")].CategoryName    ${input_mahang}
+    ${jsonpath_ton}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_mahang}
+    ${jsonpath_price}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${input_mahang}
+    ${jsonpath_cost}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Cost    ${input_mahang}
+    ${jsonpath_name}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].FullName    ${input_mahang}
+    ${jsonpath_group}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].CategoryName    ${input_mahang}
     ${ten}    Get data from response json    ${get_resp}    ${jsonpath_name}
     ${nhomhang}    Get data from response json    ${get_resp}    ${jsonpath_group}
     ${giaban}    Get data from response json    ${get_resp}    ${jsonpath_price}
@@ -1674,11 +1674,11 @@ Assert data in case create unit product
 Get list imei status thr API
     [Arguments]    ${list_prs}
     [Timeout]    20 minutes
-    ${endpoint_hh}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_hh}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${resp}    Get Request and return body    ${endpoint_hh}
     ${list_imei_status}    Create List
     FOR    ${item_pr}    IN ZIP    ${list_prs}
-        ${jsonpath_imei_status}    Format String    $..Data[?(@.Code=="{0}")].IsLotSerialControl    ${item_pr}
+        ${jsonpath_imei_status}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].IsLotSerialControl    ${item_pr}
         ${get_imei_status}    Get data from response json    ${resp}    ${jsonpath_imei_status}
         Append To List    ${list_imei_status}    ${get_imei_status}
     END
@@ -1689,11 +1689,11 @@ Get list imei status and id product thr API
     [Arguments]    ${list_product}
     ${list_id_sp}    Create List
     ${list_imei_status}    Create List
-    ${endpoint_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${resp}    Get Request and return body    ${endpoint_hh_co_dvt}
     FOR    ${ma_hh}    IN    @{list_product}
-        ${jsonpath_id_sp}    Format String    $..Data[?(@.Code == '{0}')].Id    ${ma_hh}
-        ${jsonpath_imei_status}    Format String    $..Data[?(@.Code=="{0}")].IsLotSerialControl    ${ma_hh}
+        ${jsonpath_id_sp}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${ma_hh}
+        ${jsonpath_imei_status}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].IsLotSerialControl    ${ma_hh}
         ${get_prd_id}    Get data from response json    ${resp}    ${jsonpath_id_sp}
         ${get_imei_status}    Get data from response json    ${resp}    ${jsonpath_imei_status}
         Append To List    ${list_imei_status}    ${get_imei_status}
@@ -1704,11 +1704,11 @@ Get list imei status and id product thr API
 Get list on order frm API
     [Arguments]    ${list_prs}
     [Timeout]    3 minutes
-    ${endpoint_hh}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_hh}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${resp}    Get Request and return body    ${endpoint_hh}
     ${list_on_order}    Create List
     FOR    ${item_pr}    IN ZIP    ${list_prs}
-        ${endpoint_on_order}    Format String    $..Data[?(@.Code=="{0}")].OnOrder    ${item_pr}
+        ${endpoint_on_order}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].OnOrder    ${item_pr}
         ${get_on_order}    Get data from response json    ${resp}    ${endpoint_on_order}
         Append To List    ${list_on_order}    ${get_on_order}
     END
@@ -1721,7 +1721,7 @@ Get list of total import product frm API
     ${get_list_pr_id}    Get list product id thr API    ${list_product_code}
     ${list_total}    Create List
     FOR    ${item_product}    ${item_pr_id}    IN ZIP    ${list_product_code}    ${get_list_pr_id}
-        ${endpoint_tk}    Format String    ${endpoint_thekho}    ${item_pr_id}    ${BRANCH_ID}
+        ${endpoint_tk}    StringFormat.Format String    ${endpoint_thekho}    ${item_pr_id}    ${BRANCH_ID}
         ${list_document_cod}    Get data from API    ${endpoint_tk}    $..Data[?(@.DocumentType==2)].DocumentType
         ${total}    Set Variable If    ${list_document_cod}!=0    1    0
         Append To List    ${list_total}    ${total}
@@ -1844,7 +1844,7 @@ Get payload product incase multi row product
     FOR    ${item_soluong}    ${item_result_ggsp}    ${item_ggsp}    IN ZIP    ${list_soluong}    ${list_result_ggsp}
     ...    ${list_ggsp}
         ${item_ggsp}    Set Variable If    0 < ${item_ggsp} < 100    ${item_ggsp}    0
-        ${payload_each_product}    Format String    {{"BasePrice":25000.06,"Discount":{0},"DiscountRatio":{1},"IsLotSerialControl":false,"IsMaster":false,"IsRewardPoint":false,"Note":"","Price":{2},"ProductCode":"DV049","ProductId":{3},"ProductName":"Nails 1","Quantity":{4},"SerialNumbers":"","Uuid":"","OriginPrice":{2},"ProductBatchExpireId":null}}    ${item_result_ggsp}    ${item_ggsp}    ${item_gia_ban}
+        ${payload_each_product}    StringFormat.Format String    {{"BasePrice":25000.06,"Discount":{0},"DiscountRatio":{1},"IsLotSerialControl":false,"IsMaster":false,"IsRewardPoint":false,"Note":"","Price":{2},"ProductCode":"DV049","ProductId":{3},"ProductName":"Nails 1","Quantity":{4},"SerialNumbers":"","Uuid":"","OriginPrice":{2},"ProductBatchExpireId":null}}    ${item_result_ggsp}    ${item_ggsp}    ${item_gia_ban}
         ...    ${item_id_sp}    ${item_soluong}
         Append To List    ${liststring_prs_order_detail}    ${payload_each_product}
     END
@@ -1872,16 +1872,16 @@ Update price product thr API
     [Arguments]    ${ma_sp}    ${pr_type}    ${gia_ban}
     [Timeout]    3 minutes
     ${get_prd_id}    Get product ID    ${ma_sp}
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_pr}
-    ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${ma_sp}
-    ${jsonpath_price}    Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${ma_sp}
-    ${jsonpath_cost}    Format String    $..Data[?(@.Code=="{0}")].Cost    ${ma_sp}
-    ${jsonpath_name}    Format String    $..Data[?(@.Code=="{0}")].Name    ${ma_sp}
-    ${jsonpath_group}    Format String    $..Data[?(@.Code=="{0}")].CategoryName    ${ma_sp}
-    ${jsonpath_lastestpurchase}    Format String    $..Data[?(@.Code=="{0}")].LatestPurchasePrice    ${ma_sp}
-    ${jsonpath_group}    Format String    $..Data[?(@.Code=="{0}")].CategoryName    ${ma_sp}
-    ${jsonpath_unit}    Format String    $..Data[?(@.Code=="{0}")].Unit    ${ma_sp}
+    ${jsonpath_ton}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].OnHand    ${ma_sp}
+    ${jsonpath_price}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${ma_sp}
+    ${jsonpath_cost}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Cost    ${ma_sp}
+    ${jsonpath_name}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Name    ${ma_sp}
+    ${jsonpath_group}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].CategoryName    ${ma_sp}
+    ${jsonpath_lastestpurchase}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].LatestPurchasePrice    ${ma_sp}
+    ${jsonpath_group}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].CategoryName    ${ma_sp}
+    ${jsonpath_unit}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Unit    ${ma_sp}
     ${ten}    Get data from response json    ${get_resp}    ${jsonpath_name}
     ${nhomhang}    Get data from response json    ${get_resp}    ${jsonpath_group}
     ${giaban_bf}    Get data from response json    ${get_resp}    ${jsonpath_price}
@@ -1903,19 +1903,19 @@ Update price product thr API
     ...    ELSE    Set Variable    none
     ${get_cat_id}    Get category ID    ${nhomhang}
     ${get_retailer_id}    Get RetailerID
-    ${format_data}    Run Keyword If    '${pr_type}'=='pro'    Format String    "Id":{0},"ProductType":2,"CategoryId":{1},"CategoryName":"","isActive":true,"HasVariants":false,"VariantCount":0,"AllowsSale":true,"isDeleted":false,"Name":"{8}","FullName":"{8}","Code":"{2}","BasePrice":{3},"Cost":{4},"LatestPurchasePrice":{5},"OnHand":{6},"OnOrder":0,"OnHandCompareMin":0,"OnHandCompareMax":0,"CompareOnHand":0,"CompareCost":{4},"CompareBasePrice":{7},"CompareCode":"{2}","CompareName":"{8}","CompareUnit":"","CompareProductShelves":[],"Reserved":0,"MinQuantity":0,"MaxQuantity":999999999,"CustomId":0,"CustomValue":0,"Unit":"","ConversionValue":1,"OrderTemplate":"","ProductAttributes":[],"ProductShelves":[],"ProductUnits":[],"IsLotSerialControl":false,"IsRewardPoint":false,"IsBatchExpireControl":false,"FormulaCount":0,"TradeMarkName":"","MasterCode":"SPC002324","GenuineGuarantees":[],"StoreGuarantees":[],"RepeatGuarantee":{{"Uuid":-1,"TimeType":2,"ProductId":{0},"RetailerId":{9},"Description":"Toàn bộ sản phẩm"}},"GuaranteesToDelete":[],"ProductFormulas":[],"ProductFormulasOld":[],"ProductImages":[],"ListPriceBookDetail":[]    ${get_prd_id}    ${get_cat_id}
+    ${format_data}    Run Keyword If    '${pr_type}'=='pro'    StringFormat.Format String    "Id":{0},"ProductType":2,"CategoryId":{1},"CategoryName":"","isActive":true,"HasVariants":false,"VariantCount":0,"AllowsSale":true,"isDeleted":false,"Name":"{8}","FullName":"{8}","Code":"{2}","BasePrice":{3},"Cost":{4},"LatestPurchasePrice":{5},"OnHand":{6},"OnOrder":0,"OnHandCompareMin":0,"OnHandCompareMax":0,"CompareOnHand":0,"CompareCost":{4},"CompareBasePrice":{7},"CompareCode":"{2}","CompareName":"{8}","CompareUnit":"","CompareProductShelves":[],"Reserved":0,"MinQuantity":0,"MaxQuantity":999999999,"CustomId":0,"CustomValue":0,"Unit":"","ConversionValue":1,"OrderTemplate":"","ProductAttributes":[],"ProductShelves":[],"ProductUnits":[],"IsLotSerialControl":false,"IsRewardPoint":false,"IsBatchExpireControl":false,"FormulaCount":0,"TradeMarkName":"","MasterCode":"SPC002324","GenuineGuarantees":[],"StoreGuarantees":[],"RepeatGuarantee":{{"Uuid":-1,"TimeType":2,"ProductId":{0},"RetailerId":{9},"Description":"Toàn bộ sản phẩm"}},"GuaranteesToDelete":[],"ProductFormulas":[],"ProductFormulasOld":[],"ProductImages":[],"ListPriceBookDetail":[]    ${get_prd_id}    ${get_cat_id}
     ...    ${ma_sp}    ${gia_ban}    ${giavon}    ${lastestprice}    ${ton}    ${giaban_bf}
     ...    ${ten}    ${get_retailer_id}
-    ...    ELSE IF    '${pr_type}'=='ser'    Format String    "Id":{0},"ProductType":3,"CategoryId":{1},"CategoryName":"","isActive":true,"HasVariants":false,"VariantCount":0,"AllowsSale":true,"isDeleted":false,"Name":"{8}","FullName":"{8}","Code":"{2}","BasePrice":{3},"Cost":{4},"LatestPurchasePrice":{5},"OnHand":{6},"OnOrder":0,"OnHandCompareMin":0,"OnHandCompareMax":0,"CompareOnHand":0,"CompareCost":{4},"CompareBasePrice":{7},"CompareCode":"KLDV020","CompareName":"{8}","CompareUnit":"","CompareProductShelves":[],"Reserved":0,"MinQuantity":0,"MaxQuantity":0,"CustomId":0,"CustomValue":0,"Unit":"","ConversionValue":1,"OrderTemplate":"","ProductAttributes":[],"ProductShelves":[],"ProductUnits":[],"IsLotSerialControl":false,"IsRewardPoint":false,"IsBatchExpireControl":false,"FormulaCount":0,"TradeMarkName":"","MasterCode":"SPC002360","GenuineGuarantees":[],"StoreGuarantees":[],"RepeatGuarantee":{{"Uuid":-1,"TimeType":2,"ProductId":{0},"RetailerId":{9},"Description":"Toàn bộ sản phẩm"}},"GuaranteesToDelete":[],"ProductFormulas":[],"ProductFormulasOld":[],"ProductImages":[],"ListPriceBookDetail":[]    ${get_prd_id}    ${get_cat_id}
+    ...    ELSE IF    '${pr_type}'=='ser'    StringFormat.Format String    "Id":{0},"ProductType":3,"CategoryId":{1},"CategoryName":"","isActive":true,"HasVariants":false,"VariantCount":0,"AllowsSale":true,"isDeleted":false,"Name":"{8}","FullName":"{8}","Code":"{2}","BasePrice":{3},"Cost":{4},"LatestPurchasePrice":{5},"OnHand":{6},"OnOrder":0,"OnHandCompareMin":0,"OnHandCompareMax":0,"CompareOnHand":0,"CompareCost":{4},"CompareBasePrice":{7},"CompareCode":"KLDV020","CompareName":"{8}","CompareUnit":"","CompareProductShelves":[],"Reserved":0,"MinQuantity":0,"MaxQuantity":0,"CustomId":0,"CustomValue":0,"Unit":"","ConversionValue":1,"OrderTemplate":"","ProductAttributes":[],"ProductShelves":[],"ProductUnits":[],"IsLotSerialControl":false,"IsRewardPoint":false,"IsBatchExpireControl":false,"FormulaCount":0,"TradeMarkName":"","MasterCode":"SPC002360","GenuineGuarantees":[],"StoreGuarantees":[],"RepeatGuarantee":{{"Uuid":-1,"TimeType":2,"ProductId":{0},"RetailerId":{9},"Description":"Toàn bộ sản phẩm"}},"GuaranteesToDelete":[],"ProductFormulas":[],"ProductFormulasOld":[],"ProductImages":[],"ListPriceBookDetail":[]    ${get_prd_id}    ${get_cat_id}
     ...    ${ma_sp}    ${gia_ban}    ${giavon}    ${lastestprice}    ${ton}    ${giaban_bf}
     ...    ${ten}    ${get_retailer_id}
-    ...    ELSE IF    '${pr_type}'=='imei'    Format String    "Id":{0},"ProductType":2,"CategoryId":{1},"CategoryName":"","isActive":true,"HasVariants":false,"VariantCount":0,"AllowsSale":true,"isDeleted":false,"Name":"{8}","FullName":"{8}","Code":"{2}","BasePrice":{3},"Cost":{4},"LatestPurchasePrice":{5},"OnHand":{6},"OnOrder":0,"OnHandCompareMin":0,"OnHandCompareMax":0,"CompareOnHand":0,"CompareCost":{4},"CompareBasePrice":{7},"CompareCode":"{2}","CompareName":"{8}","CompareUnit":"","CompareProductShelves":[],"Reserved":0,"MinQuantity":0,"MaxQuantity":999999999,"CustomId":0,"CustomValue":0,"Unit":"","ConversionValue":1,"OrderTemplate":"","ProductAttributes":[],"ProductShelves":[],"ProductUnits":[],"IsLotSerialControl":true,"IsRewardPoint":false,"IsBatchExpireControl":false,"FormulaCount":0,"TradeMarkName":"","MasterCode":"SPC002324","GenuineGuarantees":[],"StoreGuarantees":[],"RepeatGuarantee":{{"Uuid":-1,"TimeType":2,"ProductId":{0},"RetailerId":{9},"Description":"Toàn bộ sản phẩm"}},"GuaranteesToDelete":[],"ProductFormulas":[],"ProductFormulasOld":[],"ProductImages":[],"ListPriceBookDetail":[]    ${get_prd_id}    ${get_cat_id}
+    ...    ELSE IF    '${pr_type}'=='imei'    StringFormat.Format String    "Id":{0},"ProductType":2,"CategoryId":{1},"CategoryName":"","isActive":true,"HasVariants":false,"VariantCount":0,"AllowsSale":true,"isDeleted":false,"Name":"{8}","FullName":"{8}","Code":"{2}","BasePrice":{3},"Cost":{4},"LatestPurchasePrice":{5},"OnHand":{6},"OnOrder":0,"OnHandCompareMin":0,"OnHandCompareMax":0,"CompareOnHand":0,"CompareCost":{4},"CompareBasePrice":{7},"CompareCode":"{2}","CompareName":"{8}","CompareUnit":"","CompareProductShelves":[],"Reserved":0,"MinQuantity":0,"MaxQuantity":999999999,"CustomId":0,"CustomValue":0,"Unit":"","ConversionValue":1,"OrderTemplate":"","ProductAttributes":[],"ProductShelves":[],"ProductUnits":[],"IsLotSerialControl":true,"IsRewardPoint":false,"IsBatchExpireControl":false,"FormulaCount":0,"TradeMarkName":"","MasterCode":"SPC002324","GenuineGuarantees":[],"StoreGuarantees":[],"RepeatGuarantee":{{"Uuid":-1,"TimeType":2,"ProductId":{0},"RetailerId":{9},"Description":"Toàn bộ sản phẩm"}},"GuaranteesToDelete":[],"ProductFormulas":[],"ProductFormulasOld":[],"ProductImages":[],"ListPriceBookDetail":[]    ${get_prd_id}    ${get_cat_id}
     ...    ${ma_sp}    ${gia_ban}    ${giavon}    ${lastestprice}    ${ton}    ${giaban_bf}
     ...    ${ten}    ${get_retailer_id}
-    ...    ELSE IF    '${pr_type}'=='unit'    Format String    "Id":{0},"ProductType":2,"CategoryId":{1},"CategoryName":"","isActive":true,"HasVariants":false,"VariantCount":0,"AllowsSale":true,"isDeleted":false,"Name":"{8}","FullName":"{8}","Code":"{2}","BasePrice":{3},"Cost":{4},"LatestPurchasePrice":{5},"OnHand":{6},"OnOrder":0,"OnHandCompareMin":0,"OnHandCompareMax":0,"CompareOnHand":150,"CompareCost":{4},"CompareBasePrice":{7},"CompareCode":"{2}","CompareName":"{8}","CompareUnit":"{9}","CompareProductShelves":[],"Reserved":0,"MinQuantity":0,"MaxQuantity":999999999,"CustomId":0,"CustomValue":0,"Unit":"{9}","ConversionValue":1,"OrderTemplate":"","ProductAttributes":[],"ProductShelves":[],"ProductUnits":[],"IsLotSerialControl":false,"IsRewardPoint":false,"IsBatchExpireControl":false,"FormulaCount":0,"TradeMarkName":"","MasterCode":"SPC002317","GenuineGuarantees":[],"StoreGuarantees":[],"RepeatGuarantee":{{"Uuid":-1,"TimeType":2,"ProductId":{0},"RetailerId":{10},"Description":"Toàn bộ sản phẩm"}},"GuaranteesToDelete":[],"ProductFormulas":[],"ProductFormulasOld":[],"ProductImages":[],"ListPriceBookDetail":[]    ${get_prd_id}    ${get_cat_id}
+    ...    ELSE IF    '${pr_type}'=='unit'    StringFormat.Format String    "Id":{0},"ProductType":2,"CategoryId":{1},"CategoryName":"","isActive":true,"HasVariants":false,"VariantCount":0,"AllowsSale":true,"isDeleted":false,"Name":"{8}","FullName":"{8}","Code":"{2}","BasePrice":{3},"Cost":{4},"LatestPurchasePrice":{5},"OnHand":{6},"OnOrder":0,"OnHandCompareMin":0,"OnHandCompareMax":0,"CompareOnHand":150,"CompareCost":{4},"CompareBasePrice":{7},"CompareCode":"{2}","CompareName":"{8}","CompareUnit":"{9}","CompareProductShelves":[],"Reserved":0,"MinQuantity":0,"MaxQuantity":999999999,"CustomId":0,"CustomValue":0,"Unit":"{9}","ConversionValue":1,"OrderTemplate":"","ProductAttributes":[],"ProductShelves":[],"ProductUnits":[],"IsLotSerialControl":false,"IsRewardPoint":false,"IsBatchExpireControl":false,"FormulaCount":0,"TradeMarkName":"","MasterCode":"SPC002317","GenuineGuarantees":[],"StoreGuarantees":[],"RepeatGuarantee":{{"Uuid":-1,"TimeType":2,"ProductId":{0},"RetailerId":{10},"Description":"Toàn bộ sản phẩm"}},"GuaranteesToDelete":[],"ProductFormulas":[],"ProductFormulasOld":[],"ProductImages":[],"ListPriceBookDetail":[]    ${get_prd_id}    ${get_cat_id}
     ...    ${ma_sp}    ${gia_ban}    ${giavon}    ${lastestprice}    ${ton}    ${giaban_bf}
     ...    ${ten}    ${unit}    ${get_retailer_id}
-    ...    ELSE    Format String    "Id":{0},"ProductType":1,"CategoryId":{1},"CategoryName":"","isActive":true,"HasVariants":false,"VariantCount":0,"AllowsSale":true,"isDeleted":false,"Name":"{2}","FullName":"{2}","Code":"{3}","BasePrice":{4},"Cost":{5},"LatestPurchasePrice":0,"OnHand":{6},"OnOrder":0,"OnHandCompareMin":0,"OnHandCompareMax":0,"CompareOnHand":0,"CompareCost":{5},"CompareBasePrice":{7},"CompareCode":"{3}","CompareName":"{2}","CompareUnit":"","CompareProductShelves":[],"Reserved":0,"MinQuantity":0,"MaxQuantity":0,"CustomId":0,"CustomValue":0,"Unit":"","ConversionValue":1,"OrderTemplate":"","ProductAttributes":[],"ProductShelves":[],"ProductFormulas":[{{"MaterialId":{8},"MaterialCode":"RPT0011","MaterialName":"Ô mai chanh đào Hồng Lam","Quantity":{9},"Cost":30000,"BasePrice":60000,"$$hashKey":"object:12313"}},{{"MaterialId":{10},"MaterialCode":"RPT0015","MaterialName":"Kem whipping cream Anchor","Quantity":{11},"Cost":35000,"BasePrice":20025.46,"$$hashKey":"object:12314"}}],"ProductUnits":[],"IsLotSerialControl":false,"IsRewardPoint":false,"IsBatchExpireControl":false,"FormulaCount":0,"TradeMarkName":"","MasterCode":"SPC002377","GenuineGuarantees":[],"StoreGuarantees":[],"RepeatGuarantee":{{"Uuid":-1,"TimeType":2,"ProductId":{0},"RetailerId":{12},"Description":"Toàn bộ sản phẩm"}},"GuaranteesToDelete":[],"ProductFormulasOld":[{{"MaterialId":{8},"MaterialCode":"RPT0011","MaterialName":"Ô mai chanh đào Hồng Lam","Quantity":{9},"Cost":30000,"BasePrice":60000,"$$hashKey":"object:12313"}},{{"MaterialId":{10},"MaterialCode":"RPT0015","MaterialName":"Kem whipping cream Anchor","Quantity":{11},"Cost":35000,"BasePrice":20025.46,"$$hashKey":"object:12314"}}],"ProductImages":[],"ListPriceBookDetail":[]    ${get_prd_id}    ${get_cat_id}    ${ten}
+    ...    ELSE    StringFormat.Format String    "Id":{0},"ProductType":1,"CategoryId":{1},"CategoryName":"","isActive":true,"HasVariants":false,"VariantCount":0,"AllowsSale":true,"isDeleted":false,"Name":"{2}","FullName":"{2}","Code":"{3}","BasePrice":{4},"Cost":{5},"LatestPurchasePrice":0,"OnHand":{6},"OnOrder":0,"OnHandCompareMin":0,"OnHandCompareMax":0,"CompareOnHand":0,"CompareCost":{5},"CompareBasePrice":{7},"CompareCode":"{3}","CompareName":"{2}","CompareUnit":"","CompareProductShelves":[],"Reserved":0,"MinQuantity":0,"MaxQuantity":0,"CustomId":0,"CustomValue":0,"Unit":"","ConversionValue":1,"OrderTemplate":"","ProductAttributes":[],"ProductShelves":[],"ProductFormulas":[{{"MaterialId":{8},"MaterialCode":"RPT0011","MaterialName":"Ô mai chanh đào Hồng Lam","Quantity":{9},"Cost":30000,"BasePrice":60000,"$$hashKey":"object:12313"}},{{"MaterialId":{10},"MaterialCode":"RPT0015","MaterialName":"Kem whipping cream Anchor","Quantity":{11},"Cost":35000,"BasePrice":20025.46,"$$hashKey":"object:12314"}}],"ProductUnits":[],"IsLotSerialControl":false,"IsRewardPoint":false,"IsBatchExpireControl":false,"FormulaCount":0,"TradeMarkName":"","MasterCode":"SPC002377","GenuineGuarantees":[],"StoreGuarantees":[],"RepeatGuarantee":{{"Uuid":-1,"TimeType":2,"ProductId":{0},"RetailerId":{12},"Description":"Toàn bộ sản phẩm"}},"GuaranteesToDelete":[],"ProductFormulasOld":[{{"MaterialId":{8},"MaterialCode":"RPT0011","MaterialName":"Ô mai chanh đào Hồng Lam","Quantity":{9},"Cost":30000,"BasePrice":60000,"$$hashKey":"object:12313"}},{{"MaterialId":{10},"MaterialCode":"RPT0015","MaterialName":"Kem whipping cream Anchor","Quantity":{11},"Cost":35000,"BasePrice":20025.46,"$$hashKey":"object:12314"}}],"ProductImages":[],"ListPriceBookDetail":[]    ${get_prd_id}    ${get_cat_id}    ${ten}
     ...    ${ma_sp}    ${gia_ban}    ${giavon}    ${ton}    ${giaban_bf}    ${get_material_id_1}
     ...    ${get_quantity_1}    ${get_material_id_2}    ${get_quantity_2}    ${get_retailer_id}
     log    ${format_data}
@@ -1933,7 +1933,7 @@ Update price product thr API
 Get material id of combo product thr API
     [Arguments]    ${ma_hh}
     [Timeout]    3 minutes
-    ${endpoint_list_hh}    Format String    ${endpoint_list_hh_in_mhbh}    ${BRANCH_ID}    ${BRANCH_ID}
+    ${endpoint_list_hh}    StringFormat.Format String    ${endpoint_list_hh_in_mhbh}    ${BRANCH_ID}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_list_hh}
     ${jsonpath_materialid}    FormatString    $.Data[?(@.Code == "{0}")].MaterialId    ${ma_hh}
     ${jsonpath_quantity}    FormatString    $.Data[?(@.Code == "{0}")].Quantity    ${ma_hh}
@@ -1944,7 +1944,7 @@ Get material id of combo product thr API
 Get lists of product code in group
     [Arguments]       ${category_name}
     ${cat_id}       Get category ID        ${category_name}
-    ${endpoint_list_pro_by_cat}       Format String        ${endpoint_hanghoa_theo_nhom}       ${BRANCH_ID}      ${cat_id}
+    ${endpoint_list_pro_by_cat}       StringFormat.Format String        ${endpoint_hanghoa_theo_nhom}       ${BRANCH_ID}      ${cat_id}
     ${resp_list_pro_by_cat}       Get Request and return body    ${endpoint_list_pro_by_cat}
     ${list_products}        Get raw data from response json    ${resp_list_pro_by_cat}    $..Code
     Return From Keyword    ${list_products}
@@ -1979,11 +1979,11 @@ Get actual quantity of master product by its product code
 Get list product name thr API
     [Arguments]    ${list_products}
     [Timeout]    3 minutes
-    ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp_danhmuc_hh}    Get Request and return body    ${endpoint_danhmuc_hh_co_dvt}
     ${list_prs_name}      Create List
     FOR      ${item_pr}      IN ZIP      ${list_products}
-        ${jsonpath_productname}    Format String    $..Data[?(@.Code=="{0}")].FullName    ${item_pr}
+        ${jsonpath_productname}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].FullName    ${item_pr}
         ${productname}    Get data from response json    ${get_resp_danhmuc_hh}    ${jsonpath_productname}
         Append To List    ${list_prs_name}    ${productname}
     END
@@ -1993,19 +1993,19 @@ Get list lots onhand by unit in tab Lo - HSD frm API
     [Arguments]    ${input_product}    ${list_tenlo}    ${input_product_cb}
     [Documentation]    get tồn kho của lô theo dvt ở tab Lô - HSD
     [Timeout]    5 minutes
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${resp_pr}    Get Request and return body    ${endpoint_pr}
-    ${jsonpath_id_sp}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_product_cb}
+    ${jsonpath_id_sp}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_product_cb}
     ${get_id_sp}    Get data from response json    ${resp_pr}    ${jsonpath_id_sp}
-    ${jsonpath_dvqd}    Format String    $.Data[?(@.Code == "{0}")].ConversionValue    ${input_product}
+    ${jsonpath_dvqd}    StringFormat.Format String    $.Data[?(@.Code == "{0}")].ConversionValue    ${input_product}
     ${get_dvqd}    Get data from response json    ${resp_pr}    ${jsonpath_dvqd}
-    ${endpoint_batchexpire}    Format String    ${endpoint_batchexpire_dvt}    ${get_id_sp}    ${get_dvqd}
+    ${endpoint_batchexpire}    StringFormat.Format String    ${endpoint_batchexpire_dvt}    ${get_id_sp}    ${get_dvqd}
     ${resp_lo}      Get Request and return body    ${endpoint_batchexpire}
     ${list_ton_lo}    Create List
     FOR    ${item_lo}      IN ZIP      ${list_tenlo}
          ${item_lo}    Convert To String    ${item_lo}
          ${item_lo}    Replace sq blackets    ${item_lo}
-         ${jsonpath_onhand_lo}    Format String    $..Data[?(@.BatchName=="{0}")].OnHand    ${item_lo}
+         ${jsonpath_onhand_lo}    StringFormat.Format String    $..Data[?(@.BatchName=="{0}")].OnHand    ${item_lo}
          ${get_ton_lo}    Get data from response json    ${resp_lo}    ${jsonpath_onhand_lo}
          ${get_ton_lo}    Convert To Number    ${get_ton_lo}
          ${get_ton_lo}    Evaluate    round(${get_ton_lo}, 3)
@@ -2055,11 +2055,11 @@ Get list of baseprice and order summary by product code and branch id
     ${list_baseprice}    Create List
     ${list_order_summary}    Create List
     ${get_id_branch}    Get BranchID by BranchName    ${input_ten_branch}
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${get_id_branch}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${get_id_branch}
     ${get_resp}    Get Request and return body    ${endpoint_pr}
     FOR    ${item_product}    IN ZIP    ${list_product_code}
-        ${jsonpath_giaban}    Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${item_product}
-        ${jsonpath_tong_dh}    Format String    $..Data[?(@.Code=="{0}")].Reserved    ${item_product}
+        ${jsonpath_giaban}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${item_product}
+        ${jsonpath_tong_dh}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Reserved    ${item_product}
         ${get_tong_dh_string}    Get data from response json    ${get_resp}    ${jsonpath_tong_dh}
         ${giaban_string}    Get data from response json    ${get_resp}    ${jsonpath_giaban}
         ${giaban}    Convert To Number    ${giaban_string}
@@ -2074,10 +2074,10 @@ Get list of order summary by product code and branch id
     [Timeout]    3 minute
     ${list_order_summary}    Create List
     ${get_id_branch}    Get BranchID by BranchName    ${input_ten_branch}
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${get_id_branch}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${get_id_branch}
     ${get_resp}    Get Request and return body    ${endpoint_pr}
     FOR    ${item_product}    IN ZIP    ${list_product_code}
-        ${jsonpath_tong_dh}    Format String    $..Data[?(@.Code=="{0}")].Reserved    ${item_product}
+        ${jsonpath_tong_dh}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Reserved    ${item_product}
         ${get_tong_dh_string}    Get data from response json    ${get_resp}    ${jsonpath_tong_dh}
         ${get_ordersummary}    Convert To Number    ${get_tong_dh_string}
         Append to list    ${list_order_summary}    ${get_ordersummary}
@@ -2098,7 +2098,7 @@ Get list component product and nums by combo code
     [Arguments]    ${product_code}
     [Timeout]    3 minute
     ${get_id_product}   Get product id thr API    ${product_code}
-    ${endpoint_chitiet_hh}    Format String   ${endpoint_chitiet_hh}    ${get_id_product}
+    ${endpoint_chitiet_hh}    StringFormat.Format String   ${endpoint_chitiet_hh}    ${get_id_product}
     ${get_list_component_pr}    Get raw data from API    ${endpoint_chitiet_hh}    $..ProductFormulas..MaterialCode
     ${get_list_component_pr_nums}    Get raw data from API    ${endpoint_chitiet_hh}    $..ProductFormulas..Quantity
     Return From Keyword    ${get_list_component_pr}    ${get_list_component_pr_nums}
@@ -2129,7 +2129,7 @@ Get list product and nums for warranty
 Get warranty from product API
     [Arguments]    ${input_id_hh}   ${retailer_id}
     [Timeout]    3 minutes
-    ${endpoint_baohanh_baotri_in_product}   Format String   ${endpoint_list_baohanh_in_product}    ${input_id_hh}   ${retailer_id}
+    ${endpoint_baohanh_baotri_in_product}   StringFormat.Format String   ${endpoint_list_baohanh_in_product}    ${input_id_hh}   ${retailer_id}
     ${resp}  Get Request and return body by other url    ${WARRANTY_API}    ${endpoint_baohanh_baotri_in_product}
     ${get_time_bh_in_pro}    Get raw data from response json    ${resp}    $[?(@.WarrantyType == 1)].NumberTime
     ${get_timetype_bh_in_pro}    Get raw data from response json    ${resp}    $[?(@.WarrantyType == 1)].TimeType
@@ -2178,9 +2178,9 @@ Get list warranty from product API
 Validate allow sale status by product code
     [Arguments]    ${input_mahang}    ${input_status_allowsale}
     [Timeout]    3 minutes
-    ${endpoint_pr}    Format String    /branchs/{0}/masterproducts?format=json&Includes=ProductAttributes&ForSummaryRow=true&CategoryId=0&AttributeFilter=%5B%5D&ProductKey={1}&ProductTypes=&IsImei=2&IsFormulas=2&IsActive=true&AllowSale=&IsBatchExpireControl=2&ShelvesIds=&TrademarkIds=&StockoutDate=alltime&supplierIds=&take=10&skip=0&page=1&pageSize=10&filter%5Blogic%5D=and    ${BRANCH_ID}    ${input_mahang}
+    ${endpoint_pr}    StringFormat.Format String    /branchs/{0}/masterproducts?format=json&Includes=ProductAttributes&ForSummaryRow=true&CategoryId=0&AttributeFilter=%5B%5D&ProductKey={1}&ProductTypes=&IsImei=2&IsFormulas=2&IsActive=true&AllowSale=&IsBatchExpireControl=2&ShelvesIds=&TrademarkIds=&StockoutDate=alltime&supplierIds=&take=10&skip=0&page=1&pageSize=10&filter%5Blogic%5D=and    ${BRANCH_ID}    ${input_mahang}
     ${get_resp}    Get Request and return body    ${endpoint_pr}
-    ${jsonpath_allowsale}    Format String    $..Data[?(@.Code=="{0}")].AllowsSale    ${input_mahang}
+    ${jsonpath_allowsale}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].AllowsSale    ${input_mahang}
     ${status}    Get data from response json and return false value    ${get_resp}    ${jsonpath_allowsale}
     Run Keyword If    '${input_status_allowsale}' == 'true'    Should Be Equal As Strings    ${status}    True    ELSE    Should Be Equal As Strings    ${status}    False
 
@@ -2188,7 +2188,7 @@ Get list of unit name have allow sale
     [Arguments]    ${product_code}
     [Timeout]    3 minute
     ${get_product_id}   Get product id thr API    ${product_code}
-    ${endpoint_product_detail}    Format String     ${endpoint_unit_info}    ${BRANCH_ID}    ${get_product_id}
+    ${endpoint_product_detail}    StringFormat.Format String     ${endpoint_unit_info}    ${BRANCH_ID}    ${get_product_id}
     ${get_resp}   Get Request and return body    ${endpoint_product_detail}
     ${list_unit_name}    Get raw data from response json    ${get_resp}    $.Data[?(@.AllowsSale == true)].Unit
     Return From Keyword      ${list_unit_name}
@@ -2218,8 +2218,8 @@ Get list batch expire id frm api
     FOR    ${item_tenlo}    ${get_dvqd}    ${get_id_sp}    IN ZIP    ${list_tenlo}    ${get_list_giatri_quydoi}    ${get_list_product_id}
         ${item_tenlo}    Convert To String    ${item_tenlo}
         ${item_tenlo}    Replace sq blackets    ${item_tenlo}
-        ${jsonpath_batchlname}    Format String    $..Data[?(@.BatchName=="{0}")].Id    ${item_tenlo}
-        ${endpoin_lodate}    Format String    ${endpoint_batchexpire}    ${get_id_sp}    ${get_dvqd}
+        ${jsonpath_batchlname}    StringFormat.Format String    $..Data[?(@.BatchName=="{0}")].Id    ${item_tenlo}
+        ${endpoin_lodate}    StringFormat.Format String    ${endpoint_batchexpire}    ${get_id_sp}    ${get_dvqd}
         ${lodate_id}    Get data from API    ${endpoin_lodate}    ${jsonpath_batchlname}
         Append To List    ${list_batchexpire_id}    ${lodate_id}
     END
@@ -2228,8 +2228,8 @@ Get list batch expire id frm api
 Set inactive for poduct thr API
     [Arguments]    ${input_mahang}
     ${get_pr_id}    Get product id thr API    ${input_mahang}
-    ${request_payload}    Format String   {{"productId":{0},"CompareCode":"PIB10035","IsActive":true,"Branches":[]}}    ${get_pr_id}
-    ${endpoint_ngung_kd}      Format String    ${endpoint_ngung_kd}    ${get_pr_id}
+    ${request_payload}    StringFormat.Format String   {{"productId":{0},"CompareCode":"PIB10035","IsActive":true,"Branches":[]}}    ${get_pr_id}
+    ${endpoint_ngung_kd}      StringFormat.Format String    ${endpoint_ngung_kd}    ${get_pr_id}
     log    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1
@@ -2244,16 +2244,16 @@ Get list onhand lot from list product thr API
     [Arguments]    ${list_product}    ${list_tenlo}
     [Documentation]    get tồn kho lô ở tab Lô - HSD
     [Timeout]    5 minutes
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp}     Get Request and return body    ${endpoint_pr}
     ${list_tonlo}    Create List
     FOR    ${item_product}   ${item_lo}     IN ZIP      ${list_product}      ${list_tenlo}
-        ${jsonpath_id_sp_actual}    Format String    $..Data[?(@.Code=="{0}")].Id    ${item_product}
-        ${jsonpath_id_sp}    Format String    $..Data[?(@.Code=="{0}")].Id    ${item_product}
+        ${jsonpath_id_sp_actual}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${item_product}
+        ${jsonpath_id_sp}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${item_product}
         ${get_id_sp}    Get data from response json    ${get_resp}     ${jsonpath_id_sp}
-        ${enpoint_batchexpire}    Format String    ${endpoint_batchexpire}    ${get_id_sp}    1
+        ${enpoint_batchexpire}    StringFormat.Format String    ${endpoint_batchexpire}    ${get_id_sp}    1
         ${item_lo}    Replace sq blackets    ${item_lo}
-        ${jsonpath_onhand_lo}    Format String    $..Data[?(@.BatchName=="{0}")].OnHand    ${item_lo}
+        ${jsonpath_onhand_lo}    StringFormat.Format String    $..Data[?(@.BatchName=="{0}")].OnHand    ${item_lo}
         ${get_ton_lo}    Get data from API    ${enpoint_batchexpire}    ${jsonpath_onhand_lo}
         ${get_ton_lo}    Convert To Number    ${get_ton_lo}
         ${get_ton_lo}    Evaluate    round(${get_ton_lo}, 3)
@@ -2264,11 +2264,11 @@ Get list onhand lot from list product thr API
 Get list note frm product API
     [Arguments]    ${list_hanghoa}
     [Timeout]    5 minutes
-    ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_danhmuc_hh_co_dvt}
     ${list_tong_dh}    Create List
     FOR    ${input_mahang}    IN    @{list_hanghoa}
-        ${jsonpath_tong_dh}    Format String    $..Data[?(@.Code=="{0}")].Reserved    ${input_mahang}
+        ${jsonpath_tong_dh}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Reserved    ${input_mahang}
         ${get_tong_dh_string}    Get data from response json    ${get_resp}    ${jsonpath_tong_dh}
         ${get_ordersummary}    Convert To Number    ${get_tong_dh_string}
         Append To List    ${list_tong_dh}    ${get_ordersummary}
@@ -2314,11 +2314,11 @@ Get list product type and gia tri quy doi frm API
     [Timeout]    5 minute
     ${list_product_type}    Create List
     ${list_giatri_quydoi}    Create List
-    ${endpoint_hh}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_hh}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_hh}
     FOR    ${item_ma_hh}    IN    @{list_sp}
-        ${jsonpath_giatri_quydoi}    Format String    $.Data[?(@.Code == "{0}")].ConversionValue    ${item_ma_hh}
-        ${jsonpath_productype}    Format String    $..Data[?(@.Code == '{0}')].ProductType    ${item_ma_hh}
+        ${jsonpath_giatri_quydoi}    StringFormat.Format String    $.Data[?(@.Code == "{0}")].ConversionValue    ${item_ma_hh}
+        ${jsonpath_productype}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].ProductType    ${item_ma_hh}
         ${get_product_type}    Get data from response json    ${get_resp}    ${jsonpath_productype}
         ${get_giatri_quydoi_in_hd}    Get data from response json    ${get_resp}    ${jsonpath_giatri_quydoi}
         Append To List    ${list_giatri_quydoi}    ${get_giatri_quydoi_in_hd}
@@ -2359,9 +2359,9 @@ Assert list of onhand after order process
 Asssert value on order in Stock Card
     [Arguments]    ${product_id}
     [Timeout]    5 minutes
-    ${endpoint_tonkho}    Format String    ${endpoint_onhandbybranch}    ${product_id}
+    ${endpoint_tonkho}    StringFormat.Format String    ${endpoint_onhandbybranch}    ${product_id}
     ${get_resp}    Get Request and return body    ${endpoint_tonkho}
-    ${jsonpath_on_order}    Format String    $..Data[?(@.BranchId=={0})].OnOrder    ${BRANCH_ID}
+    ${jsonpath_on_order}    StringFormat.Format String    $..Data[?(@.BranchId=={0})].OnOrder    ${BRANCH_ID}
     ${get_on_order}    Get data from response json    ${get_resp}    ${jsonpath_on_order}
     ${get_sl_on_order}    Convert To Number    ${get_on_order}
     Return From Keyword    ${get_sl_on_order}
@@ -2369,10 +2369,10 @@ Asssert value on order in Stock Card
 Get list master product from product code
     [Arguments]   ${list_pr}
     ${list_code}    Create List
-    ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${resp}    Get Request and return body    ${endpoint_danhmuc_hh_co_dvt}
     FOR    ${input_mahang}    IN    @{list_pr}
-        ${jsonpath_mastercode}    Format String    $..Data[?(@.Code=="{0}")].MasterCode    ${input_mahang}
+        ${jsonpath_mastercode}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].MasterCode    ${input_mahang}
         ${get_master_code}    Get data from response json    ${resp}    ${jsonpath_mastercode}
         Append To List    ${list_code}    ${get_master_code}
     END

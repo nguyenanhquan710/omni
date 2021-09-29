@@ -13,13 +13,13 @@ Select report with transaction
 Validate transaction table
     [Arguments]    ${input_ma_dh}
     [Documentation]    kieu hien thi: bao cao + giao dich
-    ${str_ma_hd}    Format String    ${ma_dh}    ${input_ma_dh}
+    ${str_ma_hd}    StringFormat.Format String    ${ma_dh}    ${input_ma_dh}
     Wait Until Page Contains Element    ${str_ma_hd}    5s
 
 Validate product table
     [Arguments]    ${input_ma_dh}
     [Documentation]    kieu hien thi: bao cao + hang hoa
-    ${str_ma_hd}    Format String    ${ma_dh}    ${input_ma_dh}
+    ${str_ma_hd}    StringFormat.Format String    ${ma_dh}    ${input_ma_dh}
     Wait Until Element Is Visible    ${radio_button_hang_hoa}    5s
     Click Element    ${radio_button_hang_hoa}
     Sleep    5s

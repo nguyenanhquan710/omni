@@ -13,13 +13,13 @@ ${endpoint_duong_dung}      /medicines/routeOfAdministration/search
 Get infor of medicine thr API
     [Arguments]       ${ten_thuoc}
     ${get_resp}    Get Request and return body    ${endpoint_danhmuc_thuoc}
-    ${jsonpath_ma_thuoc}    Format String    $..Data[?(@.Name=="{0}")].Code    ${ten_thuoc}
-    ${jsonpath_so_dk}    Format String    $..Data[?(@.Name=="{0}")].RegistrationNo    ${ten_thuoc}
-    ${jsonpath_hoat_chat}    Format String    $..Data[?(@.Name=="{0}")].ActiveElement    ${ten_thuoc}
-    ${jsonpath_ham_luong}    Format String    $..Data[?(@.Name=="{0}")].Content    ${ten_thuoc}
-    ${jsonpath_hang_san_xuat}    Format String    $..Data[?(@.Name=="{0}")].GlobalManufacturerName    ${ten_thuoc}
-    ${jsonpath_quy_cach_dong_goi}    Format String    $..Data[?(@.Name=="{0}")].PackagingSize    ${ten_thuoc}
-    ${jsonpath_don_vi}    Format String    $..Data[?(@.Name=="{0}")].Unit    ${ten_thuoc}
+    ${jsonpath_ma_thuoc}    StringFormat.Format String    $..Data[?(@.Name=="{0}")].Code    ${ten_thuoc}
+    ${jsonpath_so_dk}    StringFormat.Format String    $..Data[?(@.Name=="{0}")].RegistrationNo    ${ten_thuoc}
+    ${jsonpath_hoat_chat}    StringFormat.Format String    $..Data[?(@.Name=="{0}")].ActiveElement    ${ten_thuoc}
+    ${jsonpath_ham_luong}    StringFormat.Format String    $..Data[?(@.Name=="{0}")].Content    ${ten_thuoc}
+    ${jsonpath_hang_san_xuat}    StringFormat.Format String    $..Data[?(@.Name=="{0}")].GlobalManufacturerName    ${ten_thuoc}
+    ${jsonpath_quy_cach_dong_goi}    StringFormat.Format String    $..Data[?(@.Name=="{0}")].PackagingSize    ${ten_thuoc}
+    ${jsonpath_don_vi}    StringFormat.Format String    $..Data[?(@.Name=="{0}")].Unit    ${ten_thuoc}
     ${get_ma_thuoc}       Get data from response json    ${get_resp}    ${jsonpath_ma_thuoc}
     ${get_so_dk}    Get data from response json    ${get_resp}    ${jsonpath_so_dk}
     ${get_hoat_chat}    Get data from response json    ${get_resp}    ${jsonpath_hoat_chat}
@@ -32,20 +32,20 @@ Get infor of medicine thr API
 Assert data in case create medicine
     [Arguments]    ${input_mahang}    ${input_ten_thuoc}    ${input_nhomhang}    ${input_ton}    ${input_giavon}    ${input_giaban}    ${input_duong_dung}
     [Timeout]    3 minutes
-    ${endpoint_pr}    Format String    ${endpoint_hh_nha_thuoc}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_hh_nha_thuoc}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_pr}
-    ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_mahang}
-    ${jsonpath_price}    Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${input_mahang}
-    ${jsonpath_cost}    Format String    $..Data[?(@.Code=="{0}")].Cost    ${input_mahang}
-    ${jsonpath_name}    Format String    $..Data[?(@.Code=="{0}")].FullName    ${input_mahang}
-    ${jsonpath_group}    Format String    $..Data[?(@.Code=="{0}")].CategoryName    ${input_mahang}
-    ${jsonpath_duong_dung}    Format String    $..Data[?(@.Code=="{0}")].RouteOfAdministration    ${input_mahang}
-    ${jsonpath_so_dk}    Format String    $..Data[?(@.Code=="{0}")].RegistrationNo    ${input_mahang}
-    ${jsonpath_hoat_chat}    Format String    $..Data[?(@.Code=="{0}")].ActiveElement    ${input_mahang}
-    ${jsonpath_ham_luong}    Format String    $..Data[?(@.Code=="{0}")].ActiveElement    ${input_mahang}
-    ${jsonpath_hang_san_xuat}    Format String    $..Data[?(@.Code=="{0}")].GlobalManufacturerName    ${input_mahang}
-    ${jsonpath_quy_cach_dong_goi}    Format String    $..Data[?(@.Code=="{0}")].PackagingSize    ${input_mahang}
-    ${jsonpath_don_vi}    Format String    $..Data[?(@.Code=="{0}")].Unit    ${input_mahang}
+    ${jsonpath_ton}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_mahang}
+    ${jsonpath_price}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${input_mahang}
+    ${jsonpath_cost}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Cost    ${input_mahang}
+    ${jsonpath_name}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].FullName    ${input_mahang}
+    ${jsonpath_group}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].CategoryName    ${input_mahang}
+    ${jsonpath_duong_dung}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].RouteOfAdministration    ${input_mahang}
+    ${jsonpath_so_dk}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].RegistrationNo    ${input_mahang}
+    ${jsonpath_hoat_chat}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].ActiveElement    ${input_mahang}
+    ${jsonpath_ham_luong}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].ActiveElement    ${input_mahang}
+    ${jsonpath_hang_san_xuat}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].GlobalManufacturerName    ${input_mahang}
+    ${jsonpath_quy_cach_dong_goi}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].PackagingSize    ${input_mahang}
+    ${jsonpath_don_vi}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Unit    ${input_mahang}
     ${ten_thuoc}    Get data from response json    ${get_resp}    ${jsonpath_name}
     ${nhomhang}    Get data from response json    ${get_resp}    ${jsonpath_group}
     ${giaban}    Get data from response json    ${get_resp}    ${jsonpath_price}
@@ -73,6 +73,6 @@ Assert data in case create medicine
 
 Get id duong dung thr API
     [Arguments]       ${ten_duong_dung}
-    ${jsonpath_duong_dung}    Format String    $[?(@.Name=="{0}")].Id    ${ten_duong_dung}
+    ${jsonpath_duong_dung}    StringFormat.Format String    $[?(@.Name=="{0}")].Id    ${ten_duong_dung}
     ${get_id_duongdung}    Get data from API    ${endpoint_duong_dung}    ${jsonpath_duong_dung}
     Return From Keyword    ${get_id_duongdung}

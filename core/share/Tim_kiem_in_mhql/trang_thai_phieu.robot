@@ -8,5 +8,5 @@ ${checkbox_trangthai}    //h3[text()='Trạng thái']/..//div[contains(@class, '
 *** Keywords ***
 Select Trang thai
     [Arguments]    ${input_trangthai}
-    ${trangthai}    Format String    ${checkbox_trangthai}    ${input_trangthai}
+    ${trangthai}    StringFormat.Format String    ${checkbox_trangthai}    ${input_trangthai}
     Click Element    ${trangthai}

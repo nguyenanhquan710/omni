@@ -12,13 +12,13 @@ ${dropdown_insearch_maten}    ${EMPTY}
 *** Keywords ***
 Get Ten
     [Arguments]    ${input_ten_sp}
-    ${input_textcell_ten}    Format String    ${textcell_in_search_mth_tensp}    ${input_ten_sp}
+    ${input_textcell_ten}    StringFormat.Format String    ${textcell_in_search_mth_tensp}    ${input_ten_sp}
     ${get_textcell_ten}    Get Text    ${input_textcell_ten}
     Return From Keyword    ${get_textcell_ten}
 
 Get MaSP
     [Arguments]    ${input_ten_sp}
-    ${input_textcell_masp}    Format String    ${textcell_in_search_mth_masp}    ${input_ten_sp}
+    ${input_textcell_masp}    StringFormat.Format String    ${textcell_in_search_mth_masp}    ${input_ten_sp}
     ${get_textcell_masp}    Get Text    ${input_textcell_masp}
     Return From Keyword    ${get_textcell_masp}
 

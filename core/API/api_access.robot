@@ -344,7 +344,7 @@ Get Request from API by BranchID and validate status code
     ${branchid_bybranch}    Catenate    ${branchid_bybranch}
     ${get_user_id}    Get User ID by UserName    ${USER_NAME}
     ${get_retailer_id}    Get RetailerID
-    ${result_lastestbranch}     Format String        LatestBranch_{0}_{1}     ${get_retailer_id}      ${get_user_id}
+    ${result_lastestbranch}     StringFormat.Format String        LatestBranch_{0}_{1}     ${get_retailer_id}      ${get_user_id}
     ${cookies_by_br}    Create Dictionary    ss-id=${ss-id}    ss-pid=${ss-pid}    ss-tok=${ss-tok}     ${result_lastestbranch}=${branchid_bybranch}    #ss-opt=${ss-opt}
     log    ${cookies_by_br}
     Create Session    lolo    ${API_URL}    cookies=${cookies_by_br}
@@ -391,7 +391,7 @@ Get Request from API by BranchID and UserNameID
     ${branchid_bybranch}    Catenate    ${branchid_bybranch}
     ${get_user_id}    Get User ID by UserName    ${input_username}
     ${get_retailer_id}    Get RetailerID
-    ${result_lastestbranch}     Format String        LatestBranch_{0}_{1}     ${get_retailer_id}      ${get_user_id}
+    ${result_lastestbranch}     StringFormat.Format String        LatestBranch_{0}_{1}     ${get_retailer_id}      ${get_user_id}
     ${cookies_by_br}    Create Dictionary    ss-id=${ss-id}    ss-opt=${ss-opt}    ss-pid=${ss-pid}    ss-tok=${ss-tok}     ${result_lastestbranch}=${branchid_bybranch}
     log    ${cookies_by_br}
     Create Session    lolo    ${API_URL}    cookies=${cookies_by_br}
@@ -437,7 +437,7 @@ Get Request and return body by other url
 Get BranchID by BranchName
         [Arguments]    ${input_branch_name}
         [Timeout]    1 minute
-        ${jsonpath_product_id_byname}    Format String    $..Data[?(@.Name=="{0}")].Id    ${input_branch_name}
+        ${jsonpath_product_id_byname}    StringFormat.Format String    $..Data[?(@.Name=="{0}")].Id    ${input_branch_name}
         ${get_branch_id}    Get data from API    ${endpoint_branch_list}    ${jsonpath_product_id_byname}
         ${get_branch_id}    Convert To String    ${get_branch_id}
         Return From Keyword    ${get_branch_id}
@@ -445,14 +445,14 @@ Get BranchID by BranchName
 Get BranchID by Contact number
     [Arguments]    ${input_contactnumber}
     [Timeout]    1 minute
-    ${jsonpath_product_id_byname}    Format String    $..Data[?(@.ContactNumber=="{0}")].Id    ${input_contactnumber}
+    ${jsonpath_product_id_byname}    StringFormat.Format String    $..Data[?(@.ContactNumber=="{0}")].Id    ${input_contactnumber}
     ${get_branch_id}    Get data from API    ${endpoint_branch_list}    ${jsonpath_product_id_byname}
     ${get_branch_id}    Convert To String    ${get_branch_id}
     Return From Keyword    ${get_branch_id}
 
 Get User ID by UserName
     [Arguments]     ${username}
-    ${jsonpath_user_id}     Format String     $..Data[?(@.UserName=="{0}")].Id       ${username}
+    ${jsonpath_user_id}     StringFormat.Format String     $..Data[?(@.UserName=="{0}")].Id       ${username}
     ${get_user_id}    Get data from API    ${endpoint_user}     ${jsonpath_user_id}
     Return From Keyword    ${get_user_id}
 

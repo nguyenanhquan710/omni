@@ -50,8 +50,8 @@ Get counted nums and diff quantity
 
 Get counted nums and diff quantity by product code
     [Arguments]        ${product_code}
-    ${cell_diff_quan_by_product_code}      Format String         ${cell_diff_quan_by_product_code}     ${product_code}
-    ${cell_diff_value_by_product_code}      Format String         ${cell_diff_value_by_product_code}     ${product_code}
+    ${cell_diff_quan_by_product_code}      StringFormat.Format String         ${cell_diff_quan_by_product_code}     ${product_code}
+    ${cell_diff_value_by_product_code}      StringFormat.Format String         ${cell_diff_value_by_product_code}     ${product_code}
     ${gettext_soluong_lech}    Get Text    ${cell_diff_quan_by_product_code}
     ${gettext_giatri_lech}    Get Text    ${cell_diff_value_by_product_code}
     ${gettext_soluong_lech}    Replace String    ${gettext_soluong_lech}    ,    ${EMPTY}
@@ -78,19 +78,19 @@ Click Agree button on inventory balancing popup
 Get and assert data from Match Tab
     [Arguments]    ${input_num_of_counted_product}
     ${gettext_match_tab}    Get Text    ${tab_match}
-    ${text_in_match_tab}    Format String    Khớp ({0})    ${input_num_of_counted_product}
+    ${text_in_match_tab}    StringFormat.Format String    Khớp ({0})    ${input_num_of_counted_product}
     Should Be Equal    ${gettext_match_tab}    ${text_in_match_tab}
 
 Get and assert data from NotMatch Tab
     [Arguments]    ${input_num_of_counted_product}
     ${gettext_notmatch_tab}    Get Text    ${tab_not_match}
-    ${text_in_notmatch_tab}    Format String    Lệch ({0})    ${input_num_of_counted_product}
+    ${text_in_notmatch_tab}    StringFormat.Format String    Lệch ({0})    ${input_num_of_counted_product}
     Should Be Equal    ${gettext_notmatch_tab}    ${text_in_notmatch_tab}
 
 Get and assert data from Not Control Tab
     [Arguments]    ${input_num_of_counted_product}
     ${gettext_notcontrol_tab}    Get Text    ${tab_not_match}
-    ${text_in_notcontrol_tab}    Format String    Chưa kiểm (0)    ${input_num_of_counted_product}
+    ${text_in_notcontrol_tab}    StringFormat.Format String    Chưa kiểm (0)    ${input_num_of_counted_product}
     Should Be Equal    ${gettext_notcontrol_tab}    ${text_in_notcontrol_tab}
 
 Get Total OnHand
@@ -129,7 +129,7 @@ Input products and nums to Inventory form then assert values
 Input current quantity for normal product to Inventory form then assert values
     [Arguments]    ${product_code}      ${onhand}     ${cost}     ${current_quantity}      ${lastest_num}
     [Documentation]    input dữ liệu, assert số lượng lệch và giá trị lệch
-    ${textbox_current_quan_by_product_code}         Format String        ${textbox_current_quan_by_product_code}       ${product_code}
+    ${textbox_current_quan_by_product_code}         StringFormat.Format String        ${textbox_current_quan_by_product_code}       ${product_code}
     Wait Until Page Contains Element    ${textbox_current_quan_by_product_code}    20 s
     ${result_lastest_number}    Input number and validate data    ${textbox_current_quan_by_product_code}    ${current_quantity}    ${lastest_num}    ${cell_tong_soluong_thucte}
     Focus    ${textbox_ma_kiemkho}
@@ -221,7 +221,7 @@ Input current imeis in Inventory form then assert values
         [Documentation]    input dữ liệu, assert số lượng lệch và giá trị lệch
         ${list_current_imeis}        Create list imei by generating random    ${current_quantity}
         ${product_id}        Get product id thr API    ${product_code}
-        ${textbox_input_imei_by_product_id}        Format String      ${textbox_input_imei_by_product_id}       ${product_id}
+        ${textbox_input_imei_by_product_id}        StringFormat.Format String      ${textbox_input_imei_by_product_id}       ${product_id}
         ${index_imei}    Set Variable    -1
         FOR    ${imei}    IN    @{list_current_imeis}
             ${index_imei}    Evaluate    ${index_imei} + 1
@@ -288,7 +288,7 @@ Go to select group pop up
 
 Select Group for counting products
     [Arguments]         ${group_name}
-    ${xpath_groupname}       Format String        ${checkbox_group_selectgrouppopup}        ${group_name}
+    ${xpath_groupname}       StringFormat.Format String        ${checkbox_group_selectgrouppopup}        ${group_name}
     Wait Until Element Is Enabled    ${xpath_groupname}
     Click Element JS         ${xpath_groupname}
     Click Element    ${button_xong_selectgrouppopup}

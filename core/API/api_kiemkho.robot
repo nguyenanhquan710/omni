@@ -18,9 +18,9 @@ Get created inventory code info and assert values
     [Arguments]    ${input_inventory_code}    ${comp_ma_hh}    ${comp_tonkho}    ${comp_thucte}    ${comp_soluong_lech}    ${comp_giatri_lech}
     [Timeout]          5 mins
     [Documentation]    Lấy mã hàng hóa, tồn kho, thực tế, số lượng lệch, giá trị lệch
-    ${jsonpath_inventory_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_inventory_code}
+    ${jsonpath_inventory_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_inventory_code}
     ${get_inventory_count_id}    Get data from API    ${endpoint_phieukiem_list}    ${jsonpath_inventory_id}
-    ${endpoint_inventory_count_detail}    Format String    ${endpoint_inventory_count_detailed}    ${get_inventory_count_id}
+    ${endpoint_inventory_count_detail}    StringFormat.Format String    ${endpoint_inventory_count_detailed}    ${get_inventory_count_id}
     ${resp_inventory_count_detail}       Get Request and return body      ${endpoint_inventory_count_detail}
     ${ma_hh}    Get data from response json     ${resp_inventory_count_detail}    $..Data[0].ProductCode
     ${tonkho}    Get data from response json     ${resp_inventory_count_detail}    $..Data[0].SystemCount
@@ -42,21 +42,21 @@ Get and assert info of products in inventory code
     ...    ${index}    ${status}
     [Documentation]    Lấy mã hàng hóa, tồn kho, thực tế, số lượng lệch, giá trị lệch
     [Timeout]          5 mins
-    ${jsonpath_inventory_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_inventory_code}
+    ${jsonpath_inventory_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_inventory_code}
     ${get_inventory_count_id}    Get data from API    ${endpoint_phieukiem_list}    ${jsonpath_inventory_id}
-    ${endpoint_inventory_count_detail}    Format String    ${endpoint_inventory_count_detailed}    ${get_inventory_count_id}
+    ${endpoint_inventory_count_detail}    StringFormat.Format String    ${endpoint_inventory_count_detailed}    ${get_inventory_count_id}
     ${get_resp}     Get Request and return body    ${endpoint_inventory_count_detail}
-    ${jsonpath_productcode}    Format String    $..Data[{0}].ProductCode    ${index}
-    ${jsonpath_onhand}    Format String    $..Data[{0}].SystemCount    ${index}
-    ${jsonpath_actualcount}    Format String    $..Data[{0}].ActualCount    ${index}
-    ${jsonpath_num_diff}    Format String    $..Data[{0}].AdjustmentValue    ${index}
-    ${jsonpath_cost_diff}    Format String    $..Data[{0}].Cost    ${index}
+    ${jsonpath_productcode}    StringFormat.Format String    $..Data[{0}].ProductCode    ${index}
+    ${jsonpath_onhand}    StringFormat.Format String    $..Data[{0}].SystemCount    ${index}
+    ${jsonpath_actualcount}    StringFormat.Format String    $..Data[{0}].ActualCount    ${index}
+    ${jsonpath_num_diff}    StringFormat.Format String    $..Data[{0}].AdjustmentValue    ${index}
+    ${jsonpath_cost_diff}    StringFormat.Format String    $..Data[{0}].Cost    ${index}
     ${ma_hh}    Get data from response json    ${get_resp}    ${jsonpath_productcode}
     ${tonkho}    Get data from response json    ${get_resp}    ${jsonpath_onhand}
     ${thucte}    Get data from response json    ${get_resp}    ${jsonpath_actualcount}
     ${soluong_lech}    Get data from response json    ${get_resp}    ${jsonpath_num_diff}
     ${giatri_lech}    Get data from response json    ${get_resp}    ${jsonpath_cost_diff}
-    ${jsonpath_status}    Format String    $..Data[?(@.Code=="{0}")].Status    ${input_inventory_code}
+    ${jsonpath_status}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Status    ${input_inventory_code}
     ${status_inventorycode}    Get data from API    ${endpoint_phieukiem_list}    ${jsonpath_status}
     ${tonkho}    Convert To Number    ${tonkho}
     ${thucte}    Convert To Number    ${thucte}
@@ -75,18 +75,18 @@ Get and assert info of imei in Inventory
     ...    ${index}    ${status}    @{list_imei}
     [Documentation]    Lấy mã hàng hóa, tồn kho, thực tế, số lượng lệch, giá trị lệch
     [Timeout]          5 mins
-    ${jsonpath_inventory_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_inventory_code}
-    ${jsonpath_status}    Format String    $..Data[?(@.Code=="{0}")].Status    ${input_inventory_code}
+    ${jsonpath_inventory_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_inventory_code}
+    ${jsonpath_status}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Status    ${input_inventory_code}
     ${resp_inventory_list}       Get Request and return body       ${endpoint_phieukiem_list}
     ${get_inventory_count_id}   Get data from response json    ${resp_inventory_list}    ${jsonpath_inventory_id}
     ${status_inventorycode}    Get data from response json    ${resp_inventory_list}    ${jsonpath_status}
-    ${endpoint_inventory_count_detail}    Format String    ${endpoint_inventory_count_detailed}    ${get_inventory_count_id}
-    ${jsonpath_productcode}    Format String    $..Data[{0}].ProductCode    ${index}
-    ${jsonpath_onhand}    Format String    $..Data[{0}].SystemCount    ${index}
-    ${jsonpath_actualcount}    Format String    $..Data[{0}].ActualCount    ${index}
-    ${jsonpath_num_diff}    Format String    $..Data[{0}].AdjustmentValue    ${index}
-    ${jsonpath_cost_diff}    Format String    $..Data[{0}].Cost    ${index}
-    ${jsonpath_serial_actualcounted}    Format String    $..Data[{0}].SerialNumbers    ${index}
+    ${endpoint_inventory_count_detail}    StringFormat.Format String    ${endpoint_inventory_count_detailed}    ${get_inventory_count_id}
+    ${jsonpath_productcode}    StringFormat.Format String    $..Data[{0}].ProductCode    ${index}
+    ${jsonpath_onhand}    StringFormat.Format String    $..Data[{0}].SystemCount    ${index}
+    ${jsonpath_actualcount}    StringFormat.Format String    $..Data[{0}].ActualCount    ${index}
+    ${jsonpath_num_diff}    StringFormat.Format String    $..Data[{0}].AdjustmentValue    ${index}
+    ${jsonpath_cost_diff}    StringFormat.Format String    $..Data[{0}].Cost    ${index}
+    ${jsonpath_serial_actualcounted}    StringFormat.Format String    $..Data[{0}].SerialNumbers    ${index}
     ${resp_inventory_count_detail}       Get Request and return body      ${endpoint_inventory_count_detail}
     ${ma_hh}    Get data from response json    ${resp_inventory_count_detail}    ${jsonpath_productcode}
     ${tonkho}    Get data from response json    ${resp_inventory_count_detail}    ${jsonpath_onhand}
@@ -114,18 +114,18 @@ Get and assert info of imeis in Inventory
     ...    ${index}    ${status}    ${list_imei}
     [Documentation]    Lấy mã hàng hóa, tồn kho, thực tế, số lượng lệch, giá trị lệch
     [Timeout]          5 mins
-    ${jsonpath_inventory_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_inventory_code}
-    ${jsonpath_status}    Format String    $..Data[?(@.Code=="{0}")].Status    ${input_inventory_code}
+    ${jsonpath_inventory_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_inventory_code}
+    ${jsonpath_status}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Status    ${input_inventory_code}
     ${resp_inventory_list}       Get Request and return body       ${endpoint_phieukiem_list}
     ${get_inventory_count_id}   Get data from response json    ${resp_inventory_list}    ${jsonpath_inventory_id}
     ${status_inventorycode}    Get data from response json    ${resp_inventory_list}    ${jsonpath_status}
-    ${endpoint_inventory_count_detail}    Format String    ${endpoint_inventory_count_detailed}    ${get_inventory_count_id}
-    ${jsonpath_productcode}    Format String    $..Data[{0}].ProductCode    ${index}
-    ${jsonpath_onhand}    Format String    $..Data[{0}].SystemCount    ${index}
-    ${jsonpath_actualcount}    Format String    $..Data[{0}].ActualCount    ${index}
-    ${jsonpath_num_diff}    Format String    $..Data[{0}].AdjustmentValue    ${index}
-    ${jsonpath_cost_diff}    Format String    $..Data[{0}].Cost    ${index}
-    ${jsonpath_serial_actualcounted}    Format String    $..Data[{0}].SerialNumbers    ${index}
+    ${endpoint_inventory_count_detail}    StringFormat.Format String    ${endpoint_inventory_count_detailed}    ${get_inventory_count_id}
+    ${jsonpath_productcode}    StringFormat.Format String    $..Data[{0}].ProductCode    ${index}
+    ${jsonpath_onhand}    StringFormat.Format String    $..Data[{0}].SystemCount    ${index}
+    ${jsonpath_actualcount}    StringFormat.Format String    $..Data[{0}].ActualCount    ${index}
+    ${jsonpath_num_diff}    StringFormat.Format String    $..Data[{0}].AdjustmentValue    ${index}
+    ${jsonpath_cost_diff}    StringFormat.Format String    $..Data[{0}].Cost    ${index}
+    ${jsonpath_serial_actualcounted}    StringFormat.Format String    $..Data[{0}].SerialNumbers    ${index}
     ${resp_inventory_count_detail}       Get Request and return body      ${endpoint_inventory_count_detail}
     ${ma_hh}    Get data from response json    ${resp_inventory_count_detail}    ${jsonpath_productcode}
     ${tonkho}    Get data from response json    ${resp_inventory_count_detail}    ${jsonpath_onhand}
@@ -152,12 +152,12 @@ Get and assert info in Inventory
     [Arguments]    ${inventory_code}    ${list_product_codes}    ${list_system_count}    ${list_currentquan}       ${status}
     [Documentation]    Lấy ra list sản phẩm, tồn thực tế, tồn ghi nhận trong hệ thống và so sánh. Validate trạng thái
     [Timeout]          5 mins
-    ${jsonpath_inventory_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${inventory_code}
-    ${jsonpath_status}    Format String    $..Data[?(@.Code=="{0}")].Status    ${inventory_code}
+    ${jsonpath_inventory_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${inventory_code}
+    ${jsonpath_status}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Status    ${inventory_code}
     ${resp_inventory_list}       Get Request and return body       ${endpoint_phieukiem_list}
     ${get_inventory_count_id}   Get data from response json    ${resp_inventory_list}    ${jsonpath_inventory_id}
     ${status_inventorycode}    Get data from response json    ${resp_inventory_list}    ${jsonpath_status}
-    ${endpoint_inventory_count_detail}    Format String    ${endpoint_inventory_count_detailed}    ${get_inventory_count_id}
+    ${endpoint_inventory_count_detail}    StringFormat.Format String    ${endpoint_inventory_count_detailed}    ${get_inventory_count_id}
     ${resp_inventory_count_detail}       Get Request and return body      ${endpoint_inventory_count_detail}
     ${list_product_codes_inventory}    Get raw data from response json    ${resp_inventory_count_detail}      $..ProductCode
     ${list_actualcount_inventory}    Get raw data from response json   ${resp_inventory_count_detail}    $..ActualCount
@@ -185,7 +185,7 @@ Add new inventory frm api
     Log    ${liststring_prs_inventory_detail}
     FOR    ${item_product_id}    ${item_num}    ${status_imei}    IN ZIP    ${get_list_product_id}    ${list_nums}    ${get_list_status_imei}
         ${count}     Set Variable If    '${status_imei}' =='true'    null      1
-        ${payload_each_product}    Format String    {{\\"ProductName\\":\\"Giỏ đựng quà\\",\\"ProductId\\":0,\\"Count\\":{0},\\"Icon\\":\\"fa-edit\\",\\"Serials\\":\\"\\",\\"ActionName\\":\\"typ\\"}},{{\\"ProductName\\":\\"Giỏ đựng quà\\",\\"ProductId\\":{1},\\"Count\\":{2},\\"Icon\\":\\"fa-add\\",\\"Serials\\":\\"\\",\\"ActionName\\":\\"add\\"}}    ${item_num}    ${item_product_id}
+        ${payload_each_product}    StringFormat.Format String    {{\\"ProductName\\":\\"Giỏ đựng quà\\",\\"ProductId\\":0,\\"Count\\":{0},\\"Icon\\":\\"fa-edit\\",\\"Serials\\":\\"\\",\\"ActionName\\":\\"typ\\"}},{{\\"ProductName\\":\\"Giỏ đựng quà\\",\\"ProductId\\":{1},\\"Count\\":{2},\\"Icon\\":\\"fa-add\\",\\"Serials\\":\\"\\",\\"ActionName\\":\\"add\\"}}    ${item_num}    ${item_product_id}
         ...    ${count}
         ${liststring_prs_inventory_detail}    Catenate    SEPARATOR=,    ${liststring_prs_inventory_detail}    ${payload_each_product}
     END
@@ -197,13 +197,13 @@ Add new inventory frm api
     Log    ${liststring_prs_inventory_detail1}
     FOR    ${item_product_id}    ${item_num}    IN ZIP    ${get_list_product_id}    ${list_nums}
         ${index_actualnums}    Evaluate    ${index_actualnums} + 1
-        ${payload_each_product1}    Format String    {{"Id":0,"ProductId":{0},"ActualCount":{1},"ProductName":"Giỏ đựng quà","ProductCode":"PIB05","IsDraft":false,"ConversionValue":1,"OrderByNumber":{2}}}    ${item_product_id}    ${item_num}
+        ${payload_each_product1}    StringFormat.Format String    {{"Id":0,"ProductId":{0},"ActualCount":{1},"ProductName":"Giỏ đựng quà","ProductCode":"PIB05","IsDraft":false,"ConversionValue":1,"OrderByNumber":{2}}}    ${item_product_id}    ${item_num}
         ...    ${index_actualnums}
         ${liststring_prs_inventory_detail1}    Catenate    SEPARATOR=,    ${liststring_prs_inventory_detail1}    ${payload_each_product1}
     END
     Log    ${liststring_prs_inventory_detail1}
     ${liststring_prs_inventory_detail1}    Replace String    ${liststring_prs_inventory_detail1}    needdel,    ${EMPTY}    count=1
-    ${request_payload}    Format String    {{"IsAdjust":true,"StockTake":{{"CreatedBy":{0},"BranchId":{1},"Id":0,"Code":"{2}","CreatedDate":"","Description":"","RecentHistory":"[{3}]"}},"StockTakeDetail":[{4}],"StockTakeDetailLargeData":null,"CompareIsAjust":false}}    ${get_id_nguoiban}    ${BRANCH_ID}      ${ma_phieukiem}    ${liststring_prs_inventory_detail}
+    ${request_payload}    StringFormat.Format String    {{"IsAdjust":true,"StockTake":{{"CreatedBy":{0},"BranchId":{1},"Id":0,"Code":"{2}","CreatedDate":"","Description":"","RecentHistory":"[{3}]"}},"StockTakeDetail":[{4}],"StockTakeDetailLargeData":null,"CompareIsAjust":false}}    ${get_id_nguoiban}    ${BRANCH_ID}      ${ma_phieukiem}    ${liststring_prs_inventory_detail}
     ...    ${liststring_prs_inventory_detail1}
     Log    ${request_payload}
     FOR    ${time}    IN RANGE    5
@@ -227,15 +227,15 @@ Post request to create inventory and get resp
 Get Inventory code id thr API
     [Arguments]    ${input_inventory_code}
     [Timeout]          2 mins
-    ${jsonpath_inventory_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_inventory_code}
+    ${jsonpath_inventory_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_inventory_code}
     ${get_inventory_count_id}    Get data from API    ${endpoint_phieukiem_list}    ${jsonpath_inventory_id}
     Return From Keyword    ${get_inventory_count_id}
 
 Delete Inventory code in Inventory Counting List
     [Arguments]    ${input_inventory_code}
     [Timeout]          5 mins
-    ${jsonpath_inventory_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_inventory_code}
+    ${jsonpath_inventory_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_inventory_code}
     ${get_inventory_count_id}    Get data from API    ${endpoint_phieukiem_list}    ${jsonpath_inventory_id}
-    ${endpoint_inventory_del_inventorycode}    Format String    ${endpoint_delete_inventory_code}    ${get_inventory_count_id}    ${input_inventory_code}
+    ${endpoint_inventory_del_inventorycode}    StringFormat.Format String    ${endpoint_delete_inventory_code}    ${get_inventory_count_id}    ${input_inventory_code}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
     ${resp1}=    Delete Request    lolo    ${endpoint_inventory_del_inventorycode}

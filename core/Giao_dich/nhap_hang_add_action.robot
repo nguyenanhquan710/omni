@@ -161,7 +161,7 @@ Input products and lot name to NH form
         ${item_lo}    Get From List    ${list_lo}    ${index_lo}
         Input Text    ${textbox_nh_nhap_lo}    ${item_lo}
         ${item_lo}    Replace sq blackets    ${item_lo}
-        ${item_dropdownlist}    Format String    ${item_nh_lo_in_dropdown}    ${item_lo}
+        ${item_dropdownlist}    StringFormat.Format String    ${item_nh_lo_in_dropdown}    ${item_lo}
         Wait Until Element Is Visible    ${item_dropdownlist}    30 s
         Press Key    ${textbox_nh_nhap_lo}    ${ENTER_KEY}
         Wait Until Page Contains Element    ${textbox_nh_soluong_lo}    20s
@@ -181,7 +181,7 @@ Input lot name and num to NH form
         ${item_lo}    Get From List    ${list_lo}    ${index_lo}
         Input Text    ${textbox_nh_nhap_lo}    ${item_lo}
         ${item_lo}    Replace sq blackets    ${item_lo}
-        ${item_dropdownlist}    Format String    ${item_nh_lo_in_dropdown}    ${item_lo}
+        ${item_dropdownlist}    StringFormat.Format String    ${item_nh_lo_in_dropdown}    ${item_lo}
         Wait Until Element Is Visible    ${item_dropdownlist}    30 s
         Press Key    ${textbox_nh_nhap_lo}    ${ENTER_KEY}
         Wait Until Page Contains Element    ${textbox_nh_soluong_lo}    20s
@@ -240,9 +240,9 @@ Select supplier's charge and input value
     Sleep    3s
     ${total_expense_value}    Set Variable    0
     FOR    ${item_ma_cpnh}    ${item_value}    IN ZIP    ${list_expense}    ${list_value}
-        ${checkbox_cpnh}    Format String    ${checkbox_nh_cpnh}    ${item_ma_cpnh}
+        ${checkbox_cpnh}    StringFormat.Format String    ${checkbox_nh_cpnh}    ${item_ma_cpnh}
         Click Element    ${checkbox_cpnh}
-        ${cell_nh_chi_phi_nhap}    Format String    ${cell_nh_chi_phi_nhap_theo_macp}    ${item_ma_cpnh}
+        ${cell_nh_chi_phi_nhap}    StringFormat.Format String    ${cell_nh_chi_phi_nhap_theo_macp}    ${item_ma_cpnh}
         Click Element    ${cell_nh_chi_phi_nhap}
         Wait Until Page Contains Element    ${button_nh_cpnh_%}
         Run Keyword If    ${item_value}>100    Click Element    ${button_nh_cpnh_vnd}
@@ -270,9 +270,9 @@ Select other charge and input value
     Sleep    3s
     ${total_expense_value}    Set Variable    0
     FOR    ${item_ma_cpnh}    ${item_value}    IN ZIP    ${list_expense}    ${list_value}
-        ${checkbox_cpnh}    Format String    ${checkbox_nh_cpnh}    ${item_ma_cpnh}
+        ${checkbox_cpnh}    StringFormat.Format String    ${checkbox_nh_cpnh}    ${item_ma_cpnh}
         Click Element    ${checkbox_cpnh}
-        ${cell_nh_chi_phi_nhap}    Format String    ${cell_nh_chi_phi_nhap_theo_macp}    ${item_ma_cpnh}
+        ${cell_nh_chi_phi_nhap}    StringFormat.Format String    ${cell_nh_chi_phi_nhap_theo_macp}    ${item_ma_cpnh}
         Click Element    ${cell_nh_chi_phi_nhap}
         Wait Until Page Contains Element    ${button_nh_cpnh_%}
         Run Keyword If    ${item_value}>100    Click Element    ${button_nh_cpnh_vnd}
@@ -293,7 +293,7 @@ Select other charge and input value
 
 Input IMEIs in NH form
     [Arguments]    ${product}    ${list_imei}
-    ${xpath_nhap_serial}    Format String    ${textbox_nh_nhap_serial}    ${product}
+    ${xpath_nhap_serial}    StringFormat.Format String    ${textbox_nh_nhap_serial}    ${product}
     ${index_imei}    Set Variable    -1
     FOR    ${imei}    IN    @{list_imei}
         ${index_imei}    Evaluate    ${index_imei} + 1
@@ -307,7 +307,7 @@ Input list lot name and list num of product to NH form
     ${list_result_nums}    Convert string to list    ${list_nums}
     FOR    ${item_lo}    ${item_num}    IN ZIP    ${list_result_lo}    ${list_result_nums}
         Input Text    ${textbox_nh_nhap_lo}    ${item_lo}
-        ${item_dropdownlist}    Format String    ${item_nh_lo_in_dropdown}    ${item_lo}
+        ${item_dropdownlist}    StringFormat.Format String    ${item_nh_lo_in_dropdown}    ${item_lo}
         Wait Until Element Is Visible    ${item_dropdownlist}    30 s
         Press Key    ${textbox_nh_nhap_lo}    ${ENTER_KEY}
         Wait Until Page Contains Element    ${textbox_nh_soluong_lo}    20s
@@ -364,7 +364,7 @@ Input num for any product in NH form
 Input newprice - discount for any product in NH form
     [Arguments]    ${input_product}    ${input_newprice}    ${input_discount}
     Input value for any product    ${input_product}    ${input_newprice}    ${textbox_nh_dongia_any_pr}
-    ${button_nh_giamgia_any_pr}    Format String    ${button_nh_giamgia_any_pr}    ${input_product}
+    ${button_nh_giamgia_any_pr}    StringFormat.Format String    ${button_nh_giamgia_any_pr}    ${input_product}
     Run Keyword If    ${input_discount} > 100    Wait Until Keyword Succeeds    3 times    3s    Input vnd discount for any product in NH form      ${button_nh_giamgia_any_pr}        ${input_discount}
     ...    ELSE    Input % discount for any product in NH form      ${button_nh_giamgia_any_pr}     ${input_discount}     ${input_newprice}
 
@@ -388,10 +388,10 @@ Add row and input data for proudct in NH form
          ${index1}     Minus     ${index}      1
          ${index}      Replace floating point    ${index}
          ${index1}     Replace floating point    ${index1}
-         ${button_them_dong}     Run Keyword If    '${index1}'=='-1'     Format String     ${button_nh_add_row_by_pr}      ${EMPTY}    ELSE      Format String     ${button_nh_add_row_by_pr}      ${index1}
-         ${textbox_soluong}    Run Keyword If    '${index}'=='-1'    Format String     ${textbox_nh_soluong_pr_in_row}      ${EMPTY}      ELSE      Format String     ${textbox_nh_soluong_pr_in_row}      ${index}
-         ${textbox_donggia}    Run Keyword If    '${index}'=='-1'    Format String     ${textbox_nh_dongia_pr_in_row}      ${EMPTY}      ELSE      Format String     ${textbox_nh_dongia_pr_in_row}      ${index}
-         ${button_giamgia}    Run Keyword If    '${index}'=='-1'    Format String     ${button_nh_giamgia_pr_in_row}      ${EMPTY}      ELSE      Format String     ${button_nh_giamgia_pr_in_row}      ${index}
+         ${button_them_dong}     Run Keyword If    '${index1}'=='-1'     StringFormat.Format String     ${button_nh_add_row_by_pr}      ${EMPTY}    ELSE      StringFormat.Format String     ${button_nh_add_row_by_pr}      ${index1}
+         ${textbox_soluong}    Run Keyword If    '${index}'=='-1'    StringFormat.Format String     ${textbox_nh_soluong_pr_in_row}      ${EMPTY}      ELSE      StringFormat.Format String     ${textbox_nh_soluong_pr_in_row}      ${index}
+         ${textbox_donggia}    Run Keyword If    '${index}'=='-1'    StringFormat.Format String     ${textbox_nh_dongia_pr_in_row}      ${EMPTY}      ELSE      StringFormat.Format String     ${textbox_nh_dongia_pr_in_row}      ${index}
+         ${button_giamgia}    Run Keyword If    '${index}'=='-1'    StringFormat.Format String     ${button_nh_giamgia_pr_in_row}      ${EMPTY}      ELSE      StringFormat.Format String     ${button_nh_giamgia_pr_in_row}      ${index}
          Run Keyword If    '${index1}'=='-2'      Log     Ignore      ELSE      Click Element    ${button_them_dong}
          ${lastest_num}    Input number and validate data    ${textbox_soluong}    ${item_num}    ${lastest_num}    ${cell_nh_lastest_number}
          Run Keyword If    '${item_newprice}'=='none'    Log    Ignore newprice    ELSE    Wait Until Keyword Succeeds    3 times    3s    Input new price for any product in NH form       ${textbox_donggia}    ${item_newprice}
@@ -414,10 +414,10 @@ Add row and input data for imei proudct in NH form
          ${index1}     Minus     ${index}      1
          ${index}      Replace floating point    ${index}
          ${index1}     Replace floating point    ${index1}
-         ${button_them_dong}     Run Keyword If    '${index1}'=='-1'     Format String     ${button_nh_add_row_by_pr}      ${EMPTY}    ELSE      Format String     ${button_nh_add_row_by_pr}      ${index1}
-         ${textbox_nhap_imei}    Run Keyword If    '${index}'=='-1'    Format String     ${textbox_nh_nhapimei_in_row}      ${EMPTY}      ELSE      Format String     ${textbox_nh_nhapimei_in_row}      ${index}
-         ${textbox_donggia}    Run Keyword If    '${index}'=='-1'    Format String     ${textbox_nh_dongia_pr_in_row}      ${EMPTY}      ELSE      Format String     ${textbox_nh_dongia_pr_in_row}      ${index}
-         ${button_giamgia}    Run Keyword If    '${index}'=='-1'    Format String     ${button_nh_giamgia_pr_in_row}      ${EMPTY}      ELSE      Format String     ${button_nh_giamgia_pr_in_row}      ${index}
+         ${button_them_dong}     Run Keyword If    '${index1}'=='-1'     StringFormat.Format String     ${button_nh_add_row_by_pr}      ${EMPTY}    ELSE      StringFormat.Format String     ${button_nh_add_row_by_pr}      ${index1}
+         ${textbox_nhap_imei}    Run Keyword If    '${index}'=='-1'    StringFormat.Format String     ${textbox_nh_nhapimei_in_row}      ${EMPTY}      ELSE      StringFormat.Format String     ${textbox_nh_nhapimei_in_row}      ${index}
+         ${textbox_donggia}    Run Keyword If    '${index}'=='-1'    StringFormat.Format String     ${textbox_nh_dongia_pr_in_row}      ${EMPTY}      ELSE      StringFormat.Format String     ${textbox_nh_dongia_pr_in_row}      ${index}
+         ${button_giamgia}    Run Keyword If    '${index}'=='-1'    StringFormat.Format String     ${button_nh_giamgia_pr_in_row}      ${EMPTY}      ELSE      StringFormat.Format String     ${button_nh_giamgia_pr_in_row}      ${index}
          Run Keyword If    '${index1}'=='-2'      Log     Ignore      ELSE      Click Element    ${button_them_dong}
          ${lastest_num}    SUm     ${lastest_num}    ${item_num}
          Input IMEIs for any proudct in NH form    ${textbox_nhap_imei}    ${item_imei}

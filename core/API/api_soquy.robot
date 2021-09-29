@@ -33,10 +33,10 @@ ${endpoint_delete_purchase_payment}   /purchasepayments?Code={0}&PartnerId={1}&k
 Validate So quy info from Rest API if Invoice is paid
     [Arguments]    ${input_ma_chungtu}    ${input_khachtt}
     [Timeout]     3 minute
-    ${get_endpoint_by_branch}    Format String    ${endpoint_tong_quy}    ${BRANCH_ID}
+    ${get_endpoint_by_branch}    StringFormat.Format String    ${endpoint_tong_quy}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${get_endpoint_by_branch}
-    ${jsonpath_giatri_hd}    Format String    $..Data[?(@.Code=="{0}")].Amount    ${input_ma_chungtu}
-    ${jsonpath_loaithuchi}    Format String    $..Data[?(@.Code=="{0}")].CashGroup    ${input_ma_chungtu}
+    ${jsonpath_giatri_hd}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Amount    ${input_ma_chungtu}
+    ${jsonpath_loaithuchi}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].CashGroup    ${input_ma_chungtu}
     ${get_hd_giatri}    Get data from response json    ${get_resp}    ${jsonpath_giatri_hd}
     ${get_loaithutien}    Get data from response json    ${get_resp}    ${jsonpath_loaithuchi}
     ${get_khachtt}    Minus    0    ${input_khachtt}
@@ -46,8 +46,8 @@ Validate So quy info from Rest API if Invoice is paid
 Validate So quy info from Rest API if Invoice is not paid
     [Arguments]    ${input_ma_chungtu}
     [Timeout]     3 minute
-    ${get_endpoint_sqtm_by_branch}    Format String    ${endpoint_soquytienmat}    ${BRANCH_ID}
-    ${jsonpath_first_maphieu}    Format String    $..Data[0].Code
+    ${get_endpoint_sqtm_by_branch}    StringFormat.Format String    ${endpoint_soquytienmat}    ${BRANCH_ID}
+    ${jsonpath_first_maphieu}    StringFormat.Format String    $..Data[0].Code
     ${get_maphieu_ontop}    Get data from API    ${get_endpoint_sqtm_by_branch}    ${jsonpath_first_maphieu}
     Should Not Be Equal    ${get_maphieu_ontop}    ${input_ma_chungtu}
 
@@ -55,11 +55,11 @@ Validate So quy info from Rest API if Invoice is paid in case multi-payments
     [Arguments]    ${input_ma_chungtu}    ${input_cash_payment}        ${input_other_payment}
     [Timeout]     3 minute
     ${doc_code_for_other_paymentmethod}        Catenate        SEPARATOR=      ${input_ma_chungtu}     -1
-    ${get_endpoint_by_branch}    Format String    ${endpoint_tong_quy}    ${BRANCH_ID}
+    ${get_endpoint_by_branch}    StringFormat.Format String    ${endpoint_tong_quy}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${get_endpoint_by_branch}
-    ${jsonpath_cash_amount}    Format String    $..Data[?(@.Code=="{0}")].Amount    ${input_ma_chungtu}
-    ${jsonpath_other_amount}    Format String    $..Data[?(@.Code=="{0}")].Amount    ${doc_code_for_other_paymentmethod}
-    ${jsonpath_loaithuchi}    Format String    $..Data[?(@.Code=="{0}")].CashGroup    ${input_ma_chungtu}
+    ${jsonpath_cash_amount}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Amount    ${input_ma_chungtu}
+    ${jsonpath_other_amount}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Amount    ${doc_code_for_other_paymentmethod}
+    ${jsonpath_loaithuchi}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].CashGroup    ${input_ma_chungtu}
     ${get_cash_amount}    Get data from response json    ${get_resp}    ${jsonpath_cash_amount}
     ${get_other_amount}    Get data from response json    ${get_resp}    ${jsonpath_other_amount}
     ${get_loaithutien}    Get data from response json    ${get_resp}    ${jsonpath_loaithuchi}
@@ -69,10 +69,10 @@ Validate So quy info from Rest API if Invoice is paid in case multi-payments
 Validate So quy info from Rest API if Purchase return is paid
     [Arguments]    ${input_ma_chungtu}    ${input_khachtt}
     [Timeout]     3 minute
-    ${get_endpoint_by_branch}    Format String    ${endpoint_soquytienmat}    ${BRANCH_ID}
+    ${get_endpoint_by_branch}    StringFormat.Format String    ${endpoint_soquytienmat}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${get_endpoint_by_branch}
-    ${jsonpath_giatri_hd}    Format String    $..Data[?(@.Code=="{0}")].Amount    ${input_ma_chungtu}
-    ${jsonpath_loaithuchi}    Format String    $..Data[?(@.Code=="{0}")].CashGroup    ${input_ma_chungtu}
+    ${jsonpath_giatri_hd}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Amount    ${input_ma_chungtu}
+    ${jsonpath_loaithuchi}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].CashGroup    ${input_ma_chungtu}
     ${get_hd_giatri}    Get data from response json    ${get_resp}    ${jsonpath_giatri_hd}
     ${get_loaithutien}    Get data from response json    ${get_resp}    ${jsonpath_loaithuchi}
     ${get_khachtt}    Minus    0    ${input_khachtt}
@@ -82,16 +82,16 @@ Validate So quy info from Rest API if Purchase return is paid
 Validate So quy info if Order is paid
     [Arguments]    ${input_ma_dh}    ${input_khachtt}
     [Timeout]     3 minute
-    ${get_endpoint_by_branch}    Format String    ${endpoint_tong_quy}    ${BRANCH_ID}
-    ${jsonpath_giatri_hd}    Format String    $..Data[?(@.Code=="{0}")].Amount    ${input_ma_dh}
+    ${get_endpoint_by_branch}    StringFormat.Format String    ${endpoint_tong_quy}    ${BRANCH_ID}
+    ${jsonpath_giatri_hd}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Amount    ${input_ma_dh}
     ${get_hd_giatri}    Get data from API    ${get_endpoint_by_branch}    ${jsonpath_giatri_hd}
     Should Be Equal As Numbers    ${get_hd_giatri}    ${input_khachtt}
 
 Validate So quy info if Order is not paid
     [Arguments]    ${input_ma_dh}
     [Timeout]     3 minute
-    ${get_endpoint_sqtm_by_branch}    Format String    ${endpoint_tong_quy}    ${BRANCH_ID}
-    ${jsonpath_first_maphieu}    Format String    $..Data[0].Code
+    ${get_endpoint_sqtm_by_branch}    StringFormat.Format String    ${endpoint_tong_quy}    ${BRANCH_ID}
+    ${jsonpath_first_maphieu}    StringFormat.Format String    $..Data[0].Code
     ${get_maphieu_ontop}    Get data from API    ${get_endpoint_sqtm_by_branch}    ${jsonpath_first_maphieu}
     Should Not Be Equal    ${get_maphieu_ontop}    ${input_ma_dh}
 
@@ -115,7 +115,7 @@ Delete payment frm API
     [Arguments]    ${ma_phieu}
     [Timeout]     3 minute
     ${get_id_phieu}    Get payment id frm API    ${ma_phieu}
-    ${endpoint_deletei}    Format String    ${endpoint_delete_phieu_thuchi}    ${get_id_phieu}    ${ma_phieu}
+    ${endpoint_deletei}    StringFormat.Format String    ${endpoint_delete_phieu_thuchi}    ${get_id_phieu}    ${ma_phieu}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded
     ${resp}=    Delete Request    lolo    ${endpoint_deletei}    headers=${headers}
@@ -127,7 +127,7 @@ Delete payment frm API
 Delete payment created customer debt
     [Arguments]    ${ma_phieu}
     [Timeout]     3 minute
-    ${endpoint_deletei}    Format String    ${endpoint_delete_payment_in_customerdebt}    ${ma_phieu}
+    ${endpoint_deletei}    StringFormat.Format String    ${endpoint_delete_payment_in_customerdebt}    ${ma_phieu}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded
     ${resp}=    Delete Request    lolo    ${endpoint_deletei}    headers=${headers}
@@ -142,7 +142,7 @@ Delete purchase payment frm API
     FOR      ${time}     IN RANGE    10
        ${get_payment_code}    Get payment code by purchase code    ${ma_phieu}
        ${get_payment_id}   Get payment id frm API    ${get_payment_code}
-       ${endpoint_delete}    Format String    ${endpoint_delete_purchase_payment}    ${get_payment_code}    ${get_payment_id}
+       ${endpoint_delete}    StringFormat.Format String    ${endpoint_delete_purchase_payment}    ${get_payment_code}    ${get_payment_id}
        Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
        ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded
        ${resp}=    Delete Request    lolo    ${endpoint_delete}    headers=${headers}
@@ -156,8 +156,8 @@ Delete purchase payment frm API
 Get payment id frm API
     [Arguments]    ${ma_phieu}
     [Timeout]     3 minute
-    ${endpointd_ds_phieu}    Format String    $..Data[?(@.Code=="{0}")].Id    ${ma_phieu}
-    ${endpoint_sq}    Format String    ${endpoint_so_quy}    ${BRANCH_ID}
+    ${endpointd_ds_phieu}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${ma_phieu}
+    ${endpoint_sq}    StringFormat.Format String    ${endpoint_so_quy}    ${BRANCH_ID}
     Log    ${endpoint_sq}
     ${get_id_phieu}    Get data from API    ${endpoint_sq}    ${endpointd_ds_phieu}
     Return From Keyword    ${get_id_phieu}
@@ -165,13 +165,13 @@ Get payment id frm API
 Get paymen infor frm API
     [Arguments]    ${ma_phieu}
     [Timeout]     5 minute
-    ${endpoint_sq}    Format String    ${endpoint_so_quy}    ${BRANCH_ID}
+    ${endpoint_sq}    StringFormat.Format String    ${endpoint_so_quy}    ${BRANCH_ID}
     ${resp}    Get Request and return body    ${endpoint_sq}
-    ${jsonpath_phuongthuc}    Format String    $..Data[?(@.Code=="{0}")].Method    ${ma_phieu}
-    ${jsonpath_trangthai}    Format String    $..Data[?(@.Code=="{0}")].StatusValue    ${ma_phieu}
-    ${jsonpath_loai_thu_chi}    Format String    $..Data[?(@.Code=="{0}")].CashGroup    ${ma_phieu}
-    ${jsonpath_teni}    Format String    $..Data[?(@.Code=="{0}")].PartnerName    ${ma_phieu}
-    ${jsonpath_giatri}    Format String    $..Data[?(@.Code=="{0}")].Amount    ${ma_phieu}
+    ${jsonpath_phuongthuc}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Method    ${ma_phieu}
+    ${jsonpath_trangthai}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].StatusValue    ${ma_phieu}
+    ${jsonpath_loai_thu_chi}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].CashGroup    ${ma_phieu}
+    ${jsonpath_teni}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].PartnerName    ${ma_phieu}
+    ${jsonpath_giatri}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Amount    ${ma_phieu}
     ${get_phuongthuc}    Get data from response json    ${resp}    ${jsonpath_phuongthuc}
     ${get_trang_thai}    Get data from response json    ${resp}    ${jsonpath_trangthai}
     ${get_loai_thu_chi}    Get data from response json    ${resp}    ${jsonpath_loai_thu_chi}
@@ -183,7 +183,7 @@ Get payment detail frm API
     [Arguments]    ${ma_phieu}
     [Timeout]     3 minute
     ${get_id_phieu}    Get payment id frm API    ${ma_phieu}
-    ${endpoint_chitiet}    Format String    ${endpoint_so_quy_chi_tiet}    ${get_id_phieu}    ${ma_phieu}
+    ${endpoint_chitiet}    StringFormat.Format String    ${endpoint_so_quy_chi_tiet}    ${get_id_phieu}    ${ma_phieu}
     ${resp}    Get Request and return body    ${endpoint_chitiet}
     ${get_phuongthuc}    Get data from response json    ${resp}    $..PaymentMethod
     ${get_trang_thai}    Get data from response json    ${resp}    $..StatusValue
@@ -194,14 +194,14 @@ Get payment detail frm API
 Get cashflow info frm API
     [Arguments]    ${ma_phieu}
     [Timeout]     5 minute
-    ${endpoint_sq}    Format String    ${endpoint_so_quy}    ${BRANCH_ID}
+    ${endpoint_sq}    StringFormat.Format String    ${endpoint_so_quy}    ${BRANCH_ID}
     ${resp}    Get Request and return body    ${endpoint_sq}
-    ${jsonpath_giatri}    Format String    $..Data[?(@.Code=="{0}")].Amount    ${ma_phieu}
-    ${jsonpath_loai_thu_chi}    Format String    $..Data[?(@.Code=="{0}")].CashGroup    ${ma_phieu}
-    ${jsonpath_ten}    Format String    $..Data[?(@.Code=="{0}")].ParnerUserName    ${ma_phieu}
-    ${jsonpath_trangthai}    Format String    $..Data[?(@.Code=="{0}")].StatusValue    ${ma_phieu}
-    ${jsonpath_doituongnop}    Format String    $..Data[?(@.Code=="{0}")].PartnerName    ${ma_phieu}
-    ${jsonpath_hachtoan}    Format String    $..Data[?(@.Code=="{0}")].UsedForFinancialReporting    ${ma_phieu}
+    ${jsonpath_giatri}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Amount    ${ma_phieu}
+    ${jsonpath_loai_thu_chi}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].CashGroup    ${ma_phieu}
+    ${jsonpath_ten}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].ParnerUserName    ${ma_phieu}
+    ${jsonpath_trangthai}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].StatusValue    ${ma_phieu}
+    ${jsonpath_doituongnop}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].PartnerName    ${ma_phieu}
+    ${jsonpath_hachtoan}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].UsedForFinancialReporting    ${ma_phieu}
     ${get_gia_tri}    Get data from response json    ${resp}    ${jsonpath_giatri}
     ${get_loai_thu_chi}    Get data from response json    ${resp}    ${jsonpath_loai_thu_chi}
     ${get_ten}    Get data from response json    ${resp}    ${jsonpath_ten}
@@ -214,12 +214,12 @@ Get cashflow info with automatic payment
     [Arguments]    ${ma_phieu}
     [Timeout]     5 minute
     ${resp}    Get Request and return body    ${endpoint_soquy_allbranch}
-    ${jsonpath_giatri}    Format String    $..Data[?(@.Code=="{0}")].Amount    ${ma_phieu}
-    ${jsonpath_loai_thu_chi}    Format String    $..Data[?(@.Code=="{0}")].CashGroup    ${ma_phieu}
-    ${jsonpath_ten}    Format String    $..Data[?(@.Code=="{0}")].ParnerUserName    ${ma_phieu}
-    ${jsonpath_trangthai}    Format String    $..Data[?(@.Code=="{0}")].StatusValue    ${ma_phieu}
-    ${jsonpath_doituongnop}    Format String    $..Data[?(@.Code=="{0}")].PartnerName    ${ma_phieu}
-    ${jsonpath_hachtoan}    Format String    $..Data[?(@.Code=="{0}")].UsedForFinancialReporting    ${ma_phieu}
+    ${jsonpath_giatri}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Amount    ${ma_phieu}
+    ${jsonpath_loai_thu_chi}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].CashGroup    ${ma_phieu}
+    ${jsonpath_ten}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].ParnerUserName    ${ma_phieu}
+    ${jsonpath_trangthai}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].StatusValue    ${ma_phieu}
+    ${jsonpath_doituongnop}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].PartnerName    ${ma_phieu}
+    ${jsonpath_hachtoan}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].UsedForFinancialReporting    ${ma_phieu}
     ${get_gia_tri}    Get data from response json    ${resp}    ${jsonpath_giatri}
     ${get_gia_tri}    Replace floating point    ${get_gia_tri}
     ${get_loai_thu_chi}    Get data from response json    ${resp}    ${jsonpath_loai_thu_chi}
@@ -233,14 +233,14 @@ Get automatic payment code frm api
     [Arguments]    ${ma_phieu}
     [Timeout]     3 minute
     ${get_id_maphieu}   Get payment id frm API    ${ma_phieu}
-    ${jsonpath_maphieu_tudong}    Format String    $.Data[?(@.PairedId == {0})].Code    ${get_id_maphieu}
+    ${jsonpath_maphieu_tudong}    StringFormat.Format String    $.Data[?(@.PairedId == {0})].Code    ${get_id_maphieu}
     ${get_maphieu_tudong}    Get data from API    ${endpoint_soquy_allbranch}    ${jsonpath_maphieu_tudong}
     Return From Keyword    ${get_maphieu_tudong}
 
 Get payment detail for customer not used for financial reporting
     [Arguments]    ${ma_phieu}
     [Timeout]     3 minute
-    ${endpoint_chitiet}    Format String    ${endpoint_chi_tiet_so_quy_kh_ko_hach_toan}    ${ma_phieu}
+    ${endpoint_chitiet}    StringFormat.Format String    ${endpoint_chi_tiet_so_quy_kh_ko_hach_toan}    ${ma_phieu}
     ${resp}    Get Request and return body    ${endpoint_chitiet}
     ${get_phuongthuc}    Get data from response json    ${resp}    $..Method
     ${get_trang_thai}    Get data from response json    ${resp}    $..Status
@@ -250,7 +250,7 @@ Get payment detail for customer not used for financial reporting
 
 Get balance in So quy Tien mat
     [Timeout]     3 minute
-    ${endpoint_tm}    Format String    ${endpoint_tienmat}    ${BRANCH_ID}
+    ${endpoint_tm}    StringFormat.Format String    ${endpoint_tienmat}    ${BRANCH_ID}
     ${resp}    Get Request and return body    ${endpoint_tm}
     ${get_tong_thu}    Get data from response json    ${resp}    $..Total1Value
     ${get_tong_chi}    Get data from response json    ${resp}    $..Total2Value
@@ -260,7 +260,7 @@ Get balance in So quy Tien mat
 
 Get balance in So quy Ngan hang
     [Timeout]     3 minute
-    ${endpoint_nh}    Format String    ${endpoint_nganhang}    ${BRANCH_ID}
+    ${endpoint_nh}    StringFormat.Format String    ${endpoint_nganhang}    ${BRANCH_ID}
     ${resp}    Get Request and return body    ${endpoint_nh}
     ${get_tong_thu}    Get data from response json    ${resp}    $..Total1Value
     ${get_tong_chi}    Get data from response json    ${resp}    $..Total2Value
@@ -271,7 +271,7 @@ Get balance in So quy Ngan hang
 Get balance in So quy Tien mat for other branch
     [Arguments]    ${input_branch_id}
     [Timeout]     3 minute
-    ${endpoint_tm}    Format String    ${endpoint_tienmat}    ${input_branch_id}
+    ${endpoint_tm}    StringFormat.Format String    ${endpoint_tienmat}    ${input_branch_id}
     ${resp}    Get Request and return body    ${endpoint_tm}
     ${get_tong_thu}    Get data from response json    ${resp}    $..Total1Value
     ${get_tong_chi}    Get data from response json    ${resp}    $..Total2Value
@@ -282,7 +282,7 @@ Get balance in So quy Tien mat for other branch
 Get balance in So quy Ngan hang for other branch
     [Arguments]    ${input_branch_id}
     [Timeout]     3 minute
-    ${endpoint_nh}    Format String    ${endpoint_nganhang}    ${input_branch_id}
+    ${endpoint_nh}    StringFormat.Format String    ${endpoint_nganhang}    ${input_branch_id}
     ${resp}    Get Request and return body    ${endpoint_nh}
     ${get_tong_thu}    Get data from response json    ${resp}    $..Total1Value
     ${get_tong_chi}    Get data from response json    ${resp}    $..Total2Value
@@ -365,7 +365,7 @@ Compute balance in tab Ngan hang with other branch
 Get customer payment detail frm API
     [Arguments]    ${ma_phieu}
     [Timeout]     3 minute
-    ${endpoint_chitiet}    Format String    ${endpoint_so_quy_chi_tiet}    ${ma_phieu}
+    ${endpoint_chitiet}    StringFormat.Format String    ${endpoint_so_quy_chi_tiet}    ${ma_phieu}
     ${resp}    Get Request and return body    ${endpoint_chitiet}
     ${get_phuongthuc}    Get data from response json    ${resp}    $..PaymentMethod
     ${get_trang_thai}    Get data from response json    ${resp}    $..StatusValue
@@ -376,21 +376,21 @@ Get customer payment detail frm API
 Get payment category id
     [Arguments]    ${ten}
     [Timeout]     3 minute
-    ${jsonpath_id}    Format String    $..Data[?(@.Name=="{0}")].Id    ${ten}
+    ${jsonpath_id}    StringFormat.Format String    $..Data[?(@.Name=="{0}")].Id    ${ten}
     ${get_id_phieu}    Get data from API    ${endpoint_loai_thu_chi}    ${jsonpath_id}
     Return From Keyword    ${get_id_phieu}
 
 Get bank account id
     [Arguments]    ${ten}
     [Timeout]     3 minute
-    ${jsonpath_id}    Format String    $..Data[?(@.Account=="{0}")].Id    ${ten}
+    ${jsonpath_id}    StringFormat.Format String    $..Data[?(@.Account=="{0}")].Id    ${ten}
     ${get_id_acc}    Get data from API    ${endpoint_tk_ngan_hang}    ${jsonpath_id}
     Return From Keyword    ${get_id_acc}
 
 Get status used for financial reporting frm API
     [Arguments]    ${ten}
     [Timeout]     3 minute
-    ${jsonpath_status}    Format String    $..Data[?(@.Name=="{0}")].UsedForFinancialReporting    ${ten}
+    ${jsonpath_status}    StringFormat.Format String    $..Data[?(@.Name=="{0}")].UsedForFinancialReporting    ${ten}
     ${get_status}    Get data from API    ${endpoint_loai_thu_chi}    ${jsonpath_status}
     Return From Keyword    ${get_status}
 
@@ -400,7 +400,7 @@ Add cash flow in tab Tien mat for customer and not used for financial reporting
     ${ma_phieu}    Generate code automatically    TCTM
     ${get_id_loai_thu}    Get payment category id    ${loai_thu_chi}
     ${gei_id_kh}    Get customer id thr API    ${ma_kh}
-    ${data_str}    Format String    {{"Payments":[{{"Code":"{0}","DocumentCode":null,"Amount":{1},"Method":"Cash","CustomerId":{2},"CustomerName":"","Description":"{3}","AccountId":null,"CashFlowGroupId":{4},"AutoAllocation":null,"Uuid":""}}],"BranchId":{5}}}    ${ma_phieu}    ${gia_tri}    ${gei_id_kh}    ${ghi_chu}
+    ${data_str}    StringFormat.Format String    {{"Payments":[{{"Code":"{0}","DocumentCode":null,"Amount":{1},"Method":"Cash","CustomerId":{2},"CustomerName":"","Description":"{3}","AccountId":null,"CashFlowGroupId":{4},"AutoAllocation":null,"Uuid":""}}],"BranchId":{5}}}    ${ma_phieu}    ${gia_tri}    ${gei_id_kh}    ${ghi_chu}
     ...    ${get_id_loai_thu}    ${BRANCH_ID}
     Log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
@@ -416,7 +416,7 @@ Delete payment for cutomer not used for financial reporting thr API
     [Arguments]    ${ma_phieu}
     [Timeout]     5 minute
     ${get_id_phieu}    Get payment id frm API    ${ma_phieu}
-    ${endpoint_deletei}    Format String    /payments?Code={0}    ${ma_phieu}
+    ${endpoint_deletei}    StringFormat.Format String    /payments?Code={0}    ${ma_phieu}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded
     ${resp}=    Delete Request    lolo    ${endpoint_deletei}    headers=${headers}
@@ -432,7 +432,7 @@ Add cash flow in tab Ngan hang for customer and not used for financial reporting
     ${get_id_loai_thu}    Get payment category id    ${loai_thu_chi}
     ${gei_id_kh}    Get customer id thr API    ${ma_kh}
     ${get_id_tk}    Get bank account id    ${tk_nh}
-    ${data_str}    Format String    {{"Payments":[{{"Code":"{0}","DocumentCode":null,"Amount":{1},"Method":"{2}","CustomerId":{3},"CustomerName":"","Description":"{4}","AccountId":{5},"CashFlowGroupId":{6},"AutoAllocation":null,"Uuid":""}}],"BranchId":{7}}}    ${ma_phieu}    ${gia_tri}    ${phuong_thuc}    ${gei_id_kh}
+    ${data_str}    StringFormat.Format String    {{"Payments":[{{"Code":"{0}","DocumentCode":null,"Amount":{1},"Method":"{2}","CustomerId":{3},"CustomerName":"","Description":"{4}","AccountId":{5},"CashFlowGroupId":{6},"AutoAllocation":null,"Uuid":""}}],"BranchId":{7}}}    ${ma_phieu}    ${gia_tri}    ${phuong_thuc}    ${gei_id_kh}
     ...    ${ghi_chu}    ${get_id_tk}    ${get_id_loai_thu}    ${BRANCH_ID}
     Log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
@@ -450,7 +450,7 @@ Add cash flow in tab Tien mat for other
     ${ma_phieu}    Generate code automatically    TCTMK
     ${get_id_loai_thu_chi}    Get payment category id    ${loai_thu_chi}
     ${get_id_partner}    Get partner id    ${ten_nguoi_nop}
-    ${data_str}    Format String    {{"Cashflow":{{"Value":{0},"UsedForFinancialReporting":{1},"PartnerType":"O","PaymentMethod":"Cash","PartnerId":{2},"PartnerName":"{3}","PartnerContactNo":"0764566","Code":"{4}","Description":"{5}","CashFlowGroupId":{6},"BranchId":{7}}},"ComparePartnerName":"","CashflowGroupName":"","CompareCashFlowGroupId":"","CompareDescription":"","CompareCashflowGroupName":"Tìm loại thu","PartnerName":""}}    ${gia_tri}    ${hach_toan}    ${get_id_partner}    ${ten_nguoi_nop}
+    ${data_str}    StringFormat.Format String    {{"Cashflow":{{"Value":{0},"UsedForFinancialReporting":{1},"PartnerType":"O","PaymentMethod":"Cash","PartnerId":{2},"PartnerName":"{3}","PartnerContactNo":"0764566","Code":"{4}","Description":"{5}","CashFlowGroupId":{6},"BranchId":{7}}},"ComparePartnerName":"","CashflowGroupName":"","CompareCashFlowGroupId":"","CompareDescription":"","CompareCashflowGroupName":"Tìm loại thu","PartnerName":""}}    ${gia_tri}    ${hach_toan}    ${get_id_partner}    ${ten_nguoi_nop}
     ...    ${ma_phieu}    ${ghi_chu}    ${get_id_loai_thu_chi}    ${BRANCH_ID}
     Log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
@@ -465,7 +465,7 @@ Add cash flow in tab Tien mat for other
 Get partner id
     [Arguments]    ${name}
     [Timeout]     3 minute
-    ${jsonpath_user_id}    Format String    $..Data[?(@.Name == '{0}')].Id    ${name}
+    ${jsonpath_user_id}    StringFormat.Format String    $..Data[?(@.Name == '{0}')].Id    ${name}
     ${get_user_id}    Get data from API    /partners    ${jsonpath_user_id}
     Return From Keyword    ${get_user_id}
 
@@ -477,7 +477,7 @@ Add cash flow in tab Ngan hang for other
     ${get_id_loai_thu_chi}    Get payment category id    ${loai_thu_chi}
     ${get_id_partner}    Get partner id    ${ten_nguoi_nop}
     ${get_id_tk}    Get bank account id    ${tk_nh}
-    ${data_str}    Format String    {{"Cashflow":{{"Value":{0},"UsedForFinancialReporting":{1},"PartnerType":"O","PaymentMethod":"{2}","Total":0,"Plus":0,"PartnerId":{3},"PartnerName":"","PartnerContactNo":"","Description":"{4}","Code":"{5}","CashFlowGroupId":{6},"AccountId":{7},"BranchId":{8}}},"ComparePartnerName":"","CashflowGroupName":"","CompareCashFlowGroupId":"","CompareDescription":"","CompareCashflowGroupName":"","PartnerName":""}}    ${gia_tri}    ${hach_toan}    ${phuong_thuc}    ${get_id_partner}
+    ${data_str}    StringFormat.Format String    {{"Cashflow":{{"Value":{0},"UsedForFinancialReporting":{1},"PartnerType":"O","PaymentMethod":"{2}","Total":0,"Plus":0,"PartnerId":{3},"PartnerName":"","PartnerContactNo":"","Description":"{4}","Code":"{5}","CashFlowGroupId":{6},"AccountId":{7},"BranchId":{8}}},"ComparePartnerName":"","CashflowGroupName":"","CompareCashFlowGroupId":"","CompareDescription":"","CompareCashflowGroupName":"","PartnerName":""}}    ${gia_tri}    ${hach_toan}    ${phuong_thuc}    ${get_id_partner}
     ...    ${ghi_chu}    ${ma_phieu}    ${get_id_loai_thu_chi}    ${get_id_tk}    ${BRANCH_ID}    #
     ...    # 0    1    2    3    # 4    5
     ...    # 6    7    8
@@ -497,7 +497,7 @@ Add cash flow in tab Tien mat for employee
     ${ma_phieu}    Generate code automatically    TCTMU
     ${get_id_loai_thu_chi}    Get payment category id    ${loai_thu_chi}
     ${get_id_partner}    Get User ID by UserName    ${ten_nguoi_nop}
-    ${data_str}    Format String    {{"Cashflow":{{"Value":{0},"UsedForFinancialReporting":{1},"PartnerType":"U","PaymentMethod":"Cash","Total":0,"Plus":0,"PartnerId":{2},"PartnerName":"","PartnerContactNo":"","Code":"{3}","Description":"{4}","CashFlowGroupId":{5},"BranchId":{6}}},"ComparePartnerName":"","CashflowGroupName":"","CompareCashFlowGroupId":"","CompareDescription":"","CompareCashflowGroupName":"","PartnerName":""}}    ${gia_tri}    ${hach_toan}    ${get_id_partner}    ${ma_phieu}
+    ${data_str}    StringFormat.Format String    {{"Cashflow":{{"Value":{0},"UsedForFinancialReporting":{1},"PartnerType":"U","PaymentMethod":"Cash","Total":0,"Plus":0,"PartnerId":{2},"PartnerName":"","PartnerContactNo":"","Code":"{3}","Description":"{4}","CashFlowGroupId":{5},"BranchId":{6}}},"ComparePartnerName":"","CashflowGroupName":"","CompareCashFlowGroupId":"","CompareDescription":"","CompareCashflowGroupName":"","PartnerName":""}}    ${gia_tri}    ${hach_toan}    ${get_id_partner}    ${ma_phieu}
     ...    ${ghi_chu}    ${get_id_loai_thu_chi}    ${BRANCH_ID}
     Log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
@@ -517,7 +517,7 @@ Add cash flow in tab Ngan hang for employee
     ${get_id_loai_thu_chi}    Get payment category id    ${loai_thu_chi}
     ${get_user_id}    Get User ID by UserName    ${ten_nguoi_nop}
     ${get_id_tk}    Get bank account id    ${tk_nh}
-    ${data_str}    Format String    {{"Cashflow":{{"Value":{0},"UsedForFinancialReporting":{1},"PartnerType":"U","PaymentMethod":"{2}","Total":0,"Plus":0,"PartnerId":{3},"PartnerName":"","Description":"{4}","Code":"{5}","CashFlowGroupId":{6},"AccountId":{7},"BranchId":{8}}},"ComparePartnerName":"","CashflowGroupName":"","CompareCashFlowGroupId":"","CompareDescription":"","CompareCashflowGroupName":"","PartnerName":""}}    ${gia_tri}    ${hach_toan}    ${phuong_thuc}    ${get_user_id}
+    ${data_str}    StringFormat.Format String    {{"Cashflow":{{"Value":{0},"UsedForFinancialReporting":{1},"PartnerType":"U","PaymentMethod":"{2}","Total":0,"Plus":0,"PartnerId":{3},"PartnerName":"","Description":"{4}","Code":"{5}","CashFlowGroupId":{6},"AccountId":{7},"BranchId":{8}}},"ComparePartnerName":"","CashflowGroupName":"","CompareCashFlowGroupId":"","CompareDescription":"","CompareCashflowGroupName":"","PartnerName":""}}    ${gia_tri}    ${hach_toan}    ${phuong_thuc}    ${get_user_id}
     ...    ${ghi_chu}    ${ma_phieu}    ${get_id_loai_thu_chi}    ${get_id_tk}    ${BRANCH_ID}    #
     ...    # 0    1    2    3    # 4    5
     ...    # 6    7    8
@@ -534,11 +534,11 @@ Add cash flow in tab Ngan hang for employee
 Get payment detail in tab Tong quy thr API
     [Arguments]    ${input_ma_chungtu}
     [Timeout]     3 minute
-    ${get_endpoint_by_branch}    Format String    ${endpoint_tong_quy}    ${BRANCH_ID}
+    ${get_endpoint_by_branch}    StringFormat.Format String    ${endpoint_tong_quy}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${get_endpoint_by_branch}
-    ${jsonpath_giatri_hd}    Format String    $..Data[?(@.Code=="{0}")].Amount    ${input_ma_chungtu}
-    ${jsonpath_loaithuchi}    Format String    $..Data[?(@.Code=="{0}")].CashGroup    ${input_ma_chungtu}
-    ${jsonpath_id_kh}       Format String    $..Data[?(@.Code=="{0}")].PartnerId    ${input_ma_chungtu}
+    ${jsonpath_giatri_hd}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Amount    ${input_ma_chungtu}
+    ${jsonpath_loaithuchi}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].CashGroup    ${input_ma_chungtu}
+    ${jsonpath_id_kh}       StringFormat.Format String    $..Data[?(@.Code=="{0}")].PartnerId    ${input_ma_chungtu}
     ${get_hd_giatri}    Get data from response json    ${get_resp}    ${jsonpath_giatri_hd}
     ${get_loaithutien}    Get data from response json    ${get_resp}    ${jsonpath_loaithuchi}
     ${get_id_kh}        Get data from response json    ${get_resp}    ${jsonpath_id_kh}
@@ -546,7 +546,7 @@ Get payment detail in tab Tong quy thr API
 
 Add new payment/receipt type
     [Arguments]    ${name}
-    ${data_str}    Format String    {{"Group":{{"FlowType":1,"UsedForFinancialReporting":true,"Name":"{0}"}}}}    ${name}
+    ${data_str}    StringFormat.Format String    {{"Group":{{"FlowType":1,"UsedForFinancialReporting":true,"Name":"{0}"}}}}    ${name}
     Log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}

@@ -19,7 +19,7 @@ Select Nhom nguoi nop/nhan
     [Arguments]    ${nhom_nguoi_nop}
     Wait Until Page Contains Element    ${cell_nhom_nguoi_nop/nhan}
     Click Element    ${cell_nhom_nguoi_nop/nhan}
-    ${xpath_nguoi_nop}    Format String    ${item_nhomnguoinop/nhan_indropdow}    ${nhom_nguoi_nop}
+    ${xpath_nguoi_nop}    StringFormat.Format String    ${item_nhomnguoinop/nhan_indropdow}    ${nhom_nguoi_nop}
     Wait Until Page Contains Element    ${xpath_nguoi_nop}    1 min
     Click Element    ${xpath_nguoi_nop}
     #Sleep    3s    Click DMHH
@@ -39,7 +39,7 @@ Input ten nguoi nop/nhan
     ...    ELSE IF    '${nhom_nguoi}'=='Nhà cung cấp'    Get supplier name frm API    ${ma}
     ...    ELSE IF    '${nhom_nguoi}'=='Đối tác giao hàng'    Get DTGH name frm API    ${ma}
     ...    ELSE    Set Variable    ${ma}
-    ${item_ten}    Format String    ${item_tennguoi_indropdow}    ${ten}
+    ${item_ten}    StringFormat.Format String    ${item_tennguoi_indropdow}    ${ten}
     Input Text    ${textbox_ten_nguoi_nop/nhan}    ${ma}
     Wait Until Page Contains Element    ${item_ten}    1 min
     Click Element    ${item_ten}
@@ -61,7 +61,7 @@ Input data in form Lap phieu thu chi (Ngan hang)
 Select method
     [Arguments]    ${phuong_thuc}
     Wait Until Page Contains Element    ${cell_phuongthuc}    1 min
-    ${item_phuong_thuc}    Format String    ${item_phuongthuc_indropdown}    ${phuong_thuc}
+    ${item_phuong_thuc}    StringFormat.Format String    ${item_phuongthuc_indropdown}    ${phuong_thuc}
     Click Element    ${cell_phuongthuc}
     Wait Until Element Is Visible    ${item_phuong_thuc}    1 min
     Click Element    ${item_phuong_thuc}
@@ -69,7 +69,7 @@ Select method
 Select bank account
     [Arguments]    ${tai_khoan}
     Wait Until Page Contains Element    ${cell_chon_tai_khoan}    1 min
-    ${item_tai_khoan}    Format String    ${item_tai_khoan_indropdown}    ${tai_khoan}
+    ${item_tai_khoan}    StringFormat.Format String    ${item_tai_khoan_indropdown}    ${tai_khoan}
     Click Element    ${cell_chon_tai_khoan}
     Wait Until Element Is Visible    ${item_tai_khoan}    1 min
     Click Element    ${item_tai_khoan}
@@ -77,7 +77,7 @@ Select bank account
 Input loai thu chi
     [Arguments]    ${loai_thu_chi}
     Wait Until Page Contains Element    ${textbox_loai_thu_chi}    30s
-    ${item_loai_thu}    Format String    ${item_loaithuchi_indropdown}    ${loai_thu_chi}
+    ${item_loai_thu}    StringFormat.Format String    ${item_loaithuchi_indropdown}    ${loai_thu_chi}
     Input Text    ${textbox_loai_thu_chi}    ${loai_thu_chi}
     Sleep    3s
     Click Element    ${item_loai_thu}
@@ -85,7 +85,7 @@ Input loai thu chi
 Select payer group
     [Arguments]   ${cell_xpath_doituong}    ${input_payer_group}
     Wait Until Page Contains Element    ${cell_xpath_doituong}    1 min
-    ${item_doituong_nop}    Format String    ${item_doituong_indropdown}    ${input_payer_group}
+    ${item_doituong_nop}    StringFormat.Format String    ${item_doituong_indropdown}    ${input_payer_group}
     Click Element JS    ${cell_xpath_doituong}
     Wait Until Element Is Visible    ${item_doituong_nop}    1 min
     Click Element JS    ${item_doituong_nop}

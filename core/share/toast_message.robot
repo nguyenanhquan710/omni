@@ -24,7 +24,7 @@ Invoice message success validation
 Invoice message unsuccess validation
     [Timeout]    15 seconds
     #${get_text_productname}    Get Text    ${cell_product_name}
-    #get_text_productname}=    Format String    ${SPACE}    ${get_text_productname}
+    #get_text_productname}=    StringFormat.Format String    ${SPACE}    ${get_text_productname}
     Element Should Contain    ${toast_message}    Không đủ số lượng tồn kho cho sản phẩm    #${get_text_productname}
 
 Order message success validation
@@ -54,7 +54,7 @@ Pnh message success validation
 Invoice message unsuccess for serial product validation
     [Timeout]    15 seconds
     #${get_text_productname}    Get Text    ${cell_product_name}
-    #get_text_productname}=    Format String    ${SPACE}    ${get_text_productname}
+    #get_text_productname}=    StringFormat.Format String    ${SPACE}    ${get_text_productname}
     Element Should Contain    ${toast_message}    không tồn tại trong hệ thống, đã bán, không thuộc chi nhánh hiện tại hoặc nằm trong giao dịch offline chưa được đồng bộ. Bạn hãy đồng bộ các giao dịch offline.    #${get_text_productname}
 
 Product exchange message success validation
@@ -66,7 +66,7 @@ Update invoice success validation
     [Arguments]    ${input_ma_hd}
     [Timeout]    15 seconds
     Wait Until Element Is Visible    ${toast_message}
-    ${toast_message_full}    Format String    Hóa đơn {0} được cập nhật thành công    ${input_ma_hd}
+    ${toast_message_full}    StringFormat.Format String    Hóa đơn {0} được cập nhật thành công    ${input_ma_hd}
     Element Should Contain    ${toast_message}    ${toast_message_full}
 
 Toast flex message validation
@@ -79,7 +79,7 @@ Toast flex message validation
 Purchase receipt message success validation
     [Arguments]    ${input_ma_pn}
     Wait Until Element Is Visible    ${toast_message}    2 min
-    ${toast_message_full}    Format String    Phiếu nhập hàng {0} được cập nhật thành công    ${input_ma_pn}
+    ${toast_message_full}    StringFormat.Format String    Phiếu nhập hàng {0} được cập nhật thành công    ${input_ma_pn}
     Element Should Contain    ${toast_message}    ${toast_message_full}
 
 Product create success validation
@@ -90,13 +90,13 @@ Product create success validation
 Delete product success validation
     [Arguments]    ${masp}
     Wait Until Page Contains Element    ${toast_message}
-    ${msg}    Format String    Xóa hàng hóa: {0} thành công    ${masp}
+    ${msg}    StringFormat.Format String    Xóa hàng hóa: {0} thành công    ${masp}
     Element Should Contain    ${toast_message}    ${msg}
 
 Delete unit product success validation
     [Arguments]    ${masp}
     Wait Until Page Contains Element    ${toast_message}    30s
-    ${msg}    Format String    Xóa hàng hóa {0} và các đơn vị tính liên quan thành công    ${masp}
+    ${msg}    StringFormat.Format String    Xóa hàng hóa {0} và các đơn vị tính liên quan thành công    ${masp}
     Element Should Contain    ${toast_message}    ${msg}
 
 Delete data success validation
@@ -106,19 +106,19 @@ Delete data success validation
 Damage doc message success validation
     [Arguments]    ${input_ma_phieu}
     Wait Until Element Is Visible    ${toast_message}    2 min
-    ${toast_message_full}    Format String    Phiếu xuất hủy {0} được cập nhật thành công    ${input_ma_phieu}
+    ${toast_message_full}    StringFormat.Format String    Phiếu xuất hủy {0} được cập nhật thành công    ${input_ma_phieu}
     Element Should Contain    ${toast_message}    ${toast_message_full}
 
 Purchase order message success validation
     [Arguments]    ${input_ma_phieu}
     Wait Until Element Is Visible    ${toast_message}    2 min
-    ${toast_message_full}    Format String    Phiếu đặt hàng nhập {0} được cập nhật thành công    ${input_ma_phieu}
+    ${toast_message_full}    StringFormat.Format String    Phiếu đặt hàng nhập {0} được cập nhật thành công    ${input_ma_phieu}
     Element Should Contain    ${toast_message}    ${toast_message_full}
 
 Purchase receipt message update validation
     [Arguments]    ${input_ma_pn}
     Wait Until Element Is Visible    ${toast_message}    2 min
-    ${toast_message_full}    Format String    Phiếu nhập hàng {0} được cập nhật thành công    ${input_ma_pn}
+    ${toast_message_full}    StringFormat.Format String    Phiếu nhập hàng {0} được cập nhật thành công    ${input_ma_pn}
     Element Should Contain    ${toast_message}    ${toast_message_full}
 
 Branch message create validation
@@ -129,13 +129,13 @@ Branch message create validation
 Delete pricebook message success validation
     [Arguments]    ${bang_gia}
     Wait Until Page Contains Element    ${toast_message}    2 min
-    ${text}    Format String    Xóa bảng giá {0} thành công    ${bang_gia}
+    ${text}    StringFormat.Format String    Xóa bảng giá {0} thành công    ${bang_gia}
     Element Should Contain    ${toast_message}    ${text}
 
 Delete promotion message succest validation
     [Arguments]    ${input_ma_promo}
     Wait Until Page Contains Element    ${toast_message}    2 min
-    ${text}    Format String    Xóa chương trình khuyến mại: {0} thành công    ${input_ma_promo}
+    ${text}    StringFormat.Format String    Xóa chương trình khuyến mại: {0} thành công    ${input_ma_promo}
     Element Should Contain    ${toast_message}    ${text}
 
 Expenses other message success validation
@@ -153,28 +153,28 @@ Delete order message success validation
     [Timeout]    2 minutes
     [Arguments]   ${ma_phieu}
     Wait Until Page Contains Element    ${toast_message}    1 min
-    ${text_msg}   Format String    Hủy phiếu đặt hàng: {0} thành công    ${ma_phieu}
+    ${text_msg}   StringFormat.Format String    Hủy phiếu đặt hàng: {0} thành công    ${ma_phieu}
     Wait Until Element Contains    ${toast_message}    ${text_msg}
 
 Invoice update message success validation
     [Timeout]   2 minutes
     [Arguments]     ${ma_phieu}
     Wait Until Page Contains Element    ${toast_message}    1 min
-    ${text_msg}      Format String    Hóa đơn {0} được cập nhật thành công    ${ma_phieu}
+    ${text_msg}      StringFormat.Format String    Hóa đơn {0} được cập nhật thành công    ${ma_phieu}
     Wait Until Element Contains    ${toast_message}    ${text_msg}
 
 Invoice delete message success validation
     [Timeout]   2 minutes
     [Arguments]     ${ma_phieu}
     Wait Until Page Contains Element    ${toast_message}    1 min
-    ${text_msg}      Format String    Hủy hóa đơn: {0} thành công    ${ma_phieu}
+    ${text_msg}      StringFormat.Format String    Hủy hóa đơn: {0} thành công    ${ma_phieu}
     Wait Until Element Contains    ${toast_message}    ${text_msg}
 
 Return delete message success validation
     [Timeout]   2 minutes
     [Arguments]     ${ma_phieu}
     Wait Until Page Contains Element    ${toast_message}    1 min
-    ${text_msg}      Format String    Hủy trả hàng: {0} thành công    ${ma_phieu}
+    ${text_msg}      StringFormat.Format String    Hủy trả hàng: {0} thành công    ${ma_phieu}
     Wait Until Element Contains    ${toast_message}    ${text_msg}
 
 Create data message success validation
@@ -186,7 +186,7 @@ Return update message success validation
     [Timeout]   2 minutes
     [Arguments]     ${ma_phieu}
     Wait Until Page Contains Element    ${toast_message}    1 min
-    ${text_msg}      Format String    Trả hàng {0} được cập nhật thành công    ${ma_phieu}
+    ${text_msg}      StringFormat.Format String    Trả hàng {0} được cập nhật thành công    ${ma_phieu}
     Wait Until Element Contains    ${toast_message}    ${text_msg}
 
 Medicine create success validation
@@ -197,7 +197,7 @@ Medicine create success validation
 Delete medicine success validation
     [Arguments]    ${masp}
     Wait Until Page Contains Element    ${toast_message}
-    ${msg}    Format String    Xóa thuốc: {0} thành công    ${masp}
+    ${msg}    StringFormat.Format String    Xóa thuốc: {0} thành công    ${masp}
     Element Should Contain    ${toast_message}    ${msg}
 
 Create employee success validation
@@ -215,7 +215,7 @@ Delete employee success validation
 Create pay sheet success validation
     [Arguments]     ${ma_bang_luong}
     Wait Until Page Contains Element    ${toast_message}      20s
-    ${text}     Format String    Chốt bảng lương {0} thành công      ${ma_bang_luong}
+    ${text}     StringFormat.Format String    Chốt bảng lương {0} thành công      ${ma_bang_luong}
     Element Should Contain    ${toast_message}    ${text}
 
 Create shift success validation
@@ -233,7 +233,7 @@ Update clocking success validation
 Update multi clocking success validation
     [Arguments]     ${total_ca_lamviec}
     Wait Until Page Contains Element    ${toast_message}      20s
-    ${text_msg}   Format String    Chấm công thành công cho {0} Chi tiết làm việc    ${total_ca_lamviec}
+    ${text_msg}   StringFormat.Format String    Chấm công thành công cho {0} Chi tiết làm việc    ${total_ca_lamviec}
     Element Should Contain    ${toast_message}    ${text_msg}
 
 Create commission success validation
@@ -247,13 +247,13 @@ Update commission success validation
 Delete commission success validation
     [Arguments]     ${input_banghoahong}
     Wait Until Page Contains Element    ${toast_message}      20s
-    ${text_msg}   Format String    Xóa bảng hoa hồng {0} thành công    ${input_banghoahong}
+    ${text_msg}   StringFormat.Format String    Xóa bảng hoa hồng {0} thành công    ${input_banghoahong}
     Element Should Contain    ${toast_message}    ${text_msg}
 
 Update pay sheet success validation
     [Arguments]     ${ten_bang_luong}
     Wait Until Page Contains Element    ${toast_message}      20s
-    ${text}     Format String    Tạo mới bảng lương {0} thành công      ${ten_bang_luong}
+    ${text}     StringFormat.Format String    Tạo mới bảng lương {0} thành công      ${ten_bang_luong}
     Element Should Contain    ${toast_message}    ${text}
 
 Create payment success validation

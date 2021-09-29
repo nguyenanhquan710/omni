@@ -19,5 +19,5 @@ Search kenh ban hang in BC kenh ban hang
 Click thoi gian in BC kenh ban hang
     ${date}    Get Current Date    result_format=%d/%m/%Y
     ${date}    Convert To String    ${date}
-    ${locator_thoigian}    Format String    ${cell_bckbh_thoi_gian}    ${date}
+    ${locator_thoigian}    StringFormat.Format String    ${cell_bckbh_thoi_gian}    ${date}
     Wait Until Keyword Succeeds    3 times    1s    Click Element    ${locator_thoigian}

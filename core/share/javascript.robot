@@ -11,17 +11,17 @@ ${mes_getvalue}    document.evaluate("{0}", document, null, XPathResult.FIRST_OR
 Click Element JS
     [Arguments]    ${xpathElement}
     [Timeout]    15 seconds
-    ${xpath}    Format String    ${mes_click}    ${xpathElement}
+    ${xpath}    StringFormat.Format String    ${mes_click}    ${xpathElement}
     Execute Javascript    ${xpath}
 
 Sendkey JS
     [Arguments]    ${xpathElement}
-    ${xpath}    Format String    ${mes_sendkey}    ${xpathElement}
+    ${xpath}    StringFormat.Format String    ${mes_sendkey}    ${xpathElement}
     Execute Javascript    ${xpath}
 
 Get value JS
     [Arguments]    ${xpathElement}
-    ${xpath}    Format String    ${mes_getvalue}    ${xpathElement}
+    ${xpath}    StringFormat.Format String    ${mes_getvalue}    ${xpathElement}
     Execute Javascript    ${xpath}
 
 Get saved code after execute

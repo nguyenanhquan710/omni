@@ -35,7 +35,7 @@ lksd
     #
     ${get_user_id}    Get User ID by UserName    ${USER_ADMIN}
     ${get_retailer_id}    Get RetailerID
-    ${result_lastestbranch}    Format String    LatestBranch_{0}_{1}    ${get_retailer_id}    ${get_user_id}
+    ${result_lastestbranch}    StringFormat.Format String    LatestBranch_{0}_{1}    ${get_retailer_id}    ${get_user_id}
     #
     Set Global Variable    \${LATESTBRANCH}    ${result_lastestbranch}
     ${get_channel_id}       Get Sendo channel id thr API        ${shop_sendo}

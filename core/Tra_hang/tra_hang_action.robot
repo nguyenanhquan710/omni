@@ -21,7 +21,7 @@ Select Invoice from Ban Hang page
     Click Element JS    ${icon_select_th_hd}
     Wait Until Page Contains Element    ${textbox_th_search_ma_hd}    2 mins
     Input data    ${textbox_th_search_ma_hd}    ${input_th_ma_hd}
-    ${button_th_chon_hd}    Format String    ${button_th_chon_hd}    ${input_th_ma_hd}
+    ${button_th_chon_hd}    StringFormat.Format String    ${button_th_chon_hd}    ${input_th_ma_hd}
     Wait Until Page Contains Element    ${button_th_chon_hd}    2 mins
     Click Element JS    ${button_th_chon_hd}
     Wait Until Page Contains Element    ${cell_th_giamoi_hangtra}       1 min
@@ -181,7 +181,7 @@ Input num for adding product
     ${adding_row_number}    Get Length    ${list_remain_quan}
     FOR    ${item_num}    IN    @{list_remain_quan}
         ${index_line}    Evaluate    ${index_line} + 1
-        ${textbox_input_quan_by_line}    Format String    ${textbox_quantity_by_line}    ${productid}    ${index_line}
+        ${textbox_input_quan_by_line}    StringFormat.Format String    ${textbox_quantity_by_line}    ${productid}    ${index_line}
         Run Keyword If    ${item_num}!=0    Input data    ${textbox_input_quan_by_line}    ${item_num}
         ...    ELSE    Log    Ignore input num
     END

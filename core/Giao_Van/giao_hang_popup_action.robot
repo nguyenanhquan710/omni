@@ -65,7 +65,7 @@ Select trang thai giao hang frm sale
     Set Selenium Speed    0.5s
     Wait Until Page Contains Element    ${dropdowlist_trangthai_gh}    2 mins
     Wait Until Keyword Succeeds    3 times    20 s    Click Element JS    ${dropdowlist_trangthai_gh}
-    ${trangthai_gh}    Format String    ${item_trangthai_gh}    ${input_trangthai_gh}
+    ${trangthai_gh}    StringFormat.Format String    ${item_trangthai_gh}    ${input_trangthai_gh}
     Wait Until Keyword Succeeds    3 times    20 s    Click Element JS    ${trangthai_gh}
 
 Input mandatory fields in Giao Hang form
@@ -82,7 +82,7 @@ Select delivery time frm BH
     Set Selenium Speed    0.5s
     Wait Until Page Contains Element    ${icon_calendarmini}    2 mins
     Wait Until Keyword Succeeds    3 times    20 s    Click Element JS    ${icon_calendarmini}
-    ${item_ngay_gh}    Format String    ${cell_item_calendar}    ${input_ngay_gh}
+    ${item_ngay_gh}    StringFormat.Format String    ${cell_item_calendar}    ${input_ngay_gh}
     Wait Until Keyword Succeeds    3 times    20 s    Click Element JS    ${item_ngay_gh}
 
 Input DTGH in Giao hang popup

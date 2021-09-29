@@ -14,8 +14,8 @@ ${endpoint_payslip}   /payslip/getPayslipsByPaysheetId?PaysheetId={0}&OrderBy=Id
 *** Keywords ***
 Get paysheet id thr API
     [Arguments]     ${ma_bang_luong}     ${input_branch_id}
-    ${endpoint_paysheet}      Format String    ${endpoint_paysheet}    ${input_branch_id}
-    ${jsonpath_bangluong_id}    Format String    $..data[?(@.code=="{0}")].id    ${ma_bang_luong}
+    ${endpoint_paysheet}      StringFormat.Format String    ${endpoint_paysheet}    ${input_branch_id}
+    ${jsonpath_bangluong_id}    StringFormat.Format String    $..data[?(@.code=="{0}")].id    ${ma_bang_luong}
     ${resp}  Get Request and return body by other url    ${TIMESHEET_API}    ${endpoint_paysheet}
     ${get_id_bangluong}    Get data from response json    ${resp}    ${jsonpath_bangluong_id}
     Return From Keyword    ${get_id_bangluong}
@@ -24,7 +24,7 @@ Delete pay sheet thr API
     [Timeout]   2 mins
     [Arguments]    ${ma_bang_luong}     ${input_branch_id}
     ${get_id_bangluong}   Get paysheet id thr API    ${ma_bang_luong}     ${input_branch_id}
-    ${payload}    Format String    {{"Id":{0},"isCheckPayslipPayment":true,"isCancelPayment":false}}   ${get_id_bangluong}
+    ${payload}    StringFormat.Format String    {{"Id":{0},"isCheckPayslipPayment":true,"isCancelPayment":false}}   ${get_id_bangluong}
     Log    ${payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=UTF-8    accept=application/json, text/plain, */*     branchid=${input_branch_id}     retailer=${RETAILER_NAME}
     Log     ${headers}
@@ -38,8 +38,8 @@ Delete pay sheet thr API
 Get total net salary by pay sheet code thr API
     [Timeout]   2 mins
     [Arguments]    ${ma_bang_luong}     ${input_branch_id}
-    ${endpoint_paysheet}      Format String     ${endpoint_paysheet}        ${input_branch_id}
-    ${jsonpath_total_net}    Format String     $..result..data[?(@.code=="{0}")].totalNetSalary   ${ma_bang_luong}
+    ${endpoint_paysheet}      StringFormat.Format String     ${endpoint_paysheet}        ${input_branch_id}
+    ${jsonpath_total_net}    StringFormat.Format String     $..result..data[?(@.code=="{0}")].totalNetSalary   ${ma_bang_luong}
     ${resp}  Get Request and return body by other url    ${TIMESHEET_API}    ${endpoint_paysheet}
     ${get_total_net}    Get data from response json    ${resp}    ${jsonpath_total_net}
     Return From Keyword    ${get_total_net}
@@ -48,9 +48,9 @@ Get total payment and total need pay by pay sheet code
     [Timeout]   2 mins
     [Arguments]    ${ma_bang_luong}   ${ma_phieu_luong}     ${input_branch_id}
     ${get_id_bangluong}   Get paysheet id thr API     ${ma_bang_luong}     ${input_branch_id}
-    ${endpoint_payslip}      Format String     ${endpoint_payslip}        ${get_id_bangluong}
-    ${jsonpath_total_need_pay}    Format String     $..result..data[?(@.code=="{0}")].totalNeedPay   ${ma_phieu_luong}
-    ${jsonpath_total_payment}    Format String     $..result..data[?(@.code=="{0}")].totalPayment   ${ma_phieu_luong}
+    ${endpoint_payslip}      StringFormat.Format String     ${endpoint_payslip}        ${get_id_bangluong}
+    ${jsonpath_total_need_pay}    StringFormat.Format String     $..result..data[?(@.code=="{0}")].totalNeedPay   ${ma_phieu_luong}
+    ${jsonpath_total_payment}    StringFormat.Format String     $..result..data[?(@.code=="{0}")].totalPayment   ${ma_phieu_luong}
     ${resp}  Get Request and return body by other url    ${TIMESHEET_API}    ${endpoint_payslip}
     ${get_total_payment}    Get data from response json    ${resp}    ${jsonpath_total_payment}
     ${get_total_need_pay}    Get data from response json    ${resp}    ${jsonpath_total_need_pay}
@@ -62,16 +62,16 @@ Get pay sheet infor by pay sheet code
     [Timeout]   2 mins
     [Arguments]    ${ma_bang_luong}   ${ma_phieu_luong}     ${input_branch_id}
     ${get_id_bangluong}   Get paysheet id thr API     ${ma_bang_luong}     ${input_branch_id}
-    ${endpoint_payslip}      Format String     ${endpoint_payslip}        ${get_id_bangluong}
-    ${jsonpath_payslipStatus}    Format String     $..result..data[?(@.code=="{0}")].payslipStatus   ${ma_phieu_luong}
-    ${jsonpath_mainSalary}    Format String     $..result..data[?(@.code=="{0}")].mainSalary   ${ma_phieu_luong}
-    ${jsonpath_hoahong}    Format String     $..result..data[?(@.code=="{0}")].commissionSalary   ${ma_phieu_luong}
-    ${jsonpath_lamthem}    Format String     $..result..data[?(@.code=="{0}")].overtimeSalary   ${ma_phieu_luong}
-    ${jsonpath_phucap}    Format String     $..result..data[?(@.code=="{0}")].allowance   ${ma_phieu_luong}
-    ${jsonpath_giamtru}    Format String     $..result..data[?(@.code=="{0}")].deduction   ${ma_phieu_luong}
-    ${jsonpath_datra}    Format String     $..result..data[?(@.code=="{0}")].totalPayment   ${ma_phieu_luong}
-    ${jsonpath_cantra}    Format String     $..result..data[?(@.code=="{0}")].totalNeedPay   ${ma_phieu_luong}
-    ${jsonpath_thuong}    Format String     $..result..data[?(@.code=="{0}")].bonus   ${ma_phieu_luong}
+    ${endpoint_payslip}      StringFormat.Format String     ${endpoint_payslip}        ${get_id_bangluong}
+    ${jsonpath_payslipStatus}    StringFormat.Format String     $..result..data[?(@.code=="{0}")].payslipStatus   ${ma_phieu_luong}
+    ${jsonpath_mainSalary}    StringFormat.Format String     $..result..data[?(@.code=="{0}")].mainSalary   ${ma_phieu_luong}
+    ${jsonpath_hoahong}    StringFormat.Format String     $..result..data[?(@.code=="{0}")].commissionSalary   ${ma_phieu_luong}
+    ${jsonpath_lamthem}    StringFormat.Format String     $..result..data[?(@.code=="{0}")].overtimeSalary   ${ma_phieu_luong}
+    ${jsonpath_phucap}    StringFormat.Format String     $..result..data[?(@.code=="{0}")].allowance   ${ma_phieu_luong}
+    ${jsonpath_giamtru}    StringFormat.Format String     $..result..data[?(@.code=="{0}")].deduction   ${ma_phieu_luong}
+    ${jsonpath_datra}    StringFormat.Format String     $..result..data[?(@.code=="{0}")].totalPayment   ${ma_phieu_luong}
+    ${jsonpath_cantra}    StringFormat.Format String     $..result..data[?(@.code=="{0}")].totalNeedPay   ${ma_phieu_luong}
+    ${jsonpath_thuong}    StringFormat.Format String     $..result..data[?(@.code=="{0}")].bonus   ${ma_phieu_luong}
     ${resp}  Get Request and return body by other url    ${TIMESHEET_API}    ${endpoint_payslip}
     ${get_trangthai}    Get data from response json    ${resp}    ${jsonpath_payslipStatus}
     ${get_luongchinh}    Get data from response json    ${resp}    ${jsonpath_mainSalary}

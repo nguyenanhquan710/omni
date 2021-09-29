@@ -11,7 +11,7 @@ Resource          ../../../core/API/api_thietlaphoahong.robot
 *** Keywords ***
 Create department
     [Arguments]     ${input_phong_ban}
-    ${payload}    Format String    {{"department":{{"id":0,"name":"{0}","description":"","isActive":true}}}}    ${input_phong_ban}
+    ${payload}    StringFormat.Format String    {{"department":{{"id":0,"name":"{0}","description":"","isActive":true}}}}    ${input_phong_ban}
     Log    ${payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8    accept=application/json, text/plain, */*      branchid=${BRANCH_ID}     retailer=${RETAILER_NAME}
     Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=True    debug=1
@@ -24,7 +24,7 @@ Create department
 
 Create job title
     [Arguments]     ${input_chuc_vu}
-    ${payload}    Format String    {{"jobTitle":{{"id":0,"name":"{0}","description":"","isActive":true}}}}    ${input_chuc_vu}
+    ${payload}    StringFormat.Format String    {{"jobTitle":{{"id":0,"name":"{0}","description":"","isActive":true}}}}    ${input_chuc_vu}
     Log    ${payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8    accept=application/json, text/plain, */*      branchid=${BRANCH_ID}     retailer=${RETAILER_NAME}
     Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=True    debug=1
@@ -36,7 +36,7 @@ Create job title
 
 Create allowance
     [Arguments]     ${input_phu_cap}
-    ${payload}    Format String    {{"allowance":{{"id":0,"name":"{0}"}}}}    ${input_phu_cap}
+    ${payload}    StringFormat.Format String    {{"allowance":{{"id":0,"name":"{0}"}}}}    ${input_phu_cap}
     Log    ${payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8    accept=application/json, text/plain, */*      branchid=${BRANCH_ID}     retailer=${RETAILER_NAME}
     Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=True    debug=1
@@ -48,7 +48,7 @@ Create allowance
 
 Create deduction
     [Arguments]     ${input_giam_tru}
-    ${payload}    Format String    {{"deduction":{{"id":0,"name":"{0}"}}}}    ${input_giam_tru}
+    ${payload}    StringFormat.Format String    {{"deduction":{{"id":0,"name":"{0}"}}}}    ${input_giam_tru}
     Log    ${payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8    accept=application/json, text/plain, */*      branchid=${BRANCH_ID}     retailer=${RETAILER_NAME}
     Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=True    debug=1

@@ -27,7 +27,7 @@ Search employee and click delete
 
 Choose gioi tinh
     [Arguments]     ${input_gioitinh}
-    ${checkbox_gioitinh}      Format String    ${checkbox_gioitinh}    ${input_gioitinh}
+    ${checkbox_gioitinh}      StringFormat.Format String    ${checkbox_gioitinh}    ${input_gioitinh}
     Click Element    ${checkbox_gioitinh}
 
 Input data in popup Them moi nhan vien

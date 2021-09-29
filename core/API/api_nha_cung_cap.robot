@@ -27,9 +27,9 @@ ${endpoint_tao_phieu_tt_ncc}      /purchasepayments?kvuniqueparam=2020
 Get Supplier Info
     [Arguments]    ${input_ma_ncc}
     [Timeout]          5 mins
-    ${jsonpath_no_ncc_hientai}    Format String    $..Data[?(@.Code=="{0}")].Debt    ${input_ma_ncc}
-    ${jsonpath_tongmua}    Format String    $..Data[?(@.Code=="{0}")].TotalInvoiced    ${input_ma_ncc}
-    ${jsonpath_name}    Format String    $..Data[?(@.Code=="{0}")].Name    ${input_ma_ncc}
+    ${jsonpath_no_ncc_hientai}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Debt    ${input_ma_ncc}
+    ${jsonpath_tongmua}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].TotalInvoiced    ${input_ma_ncc}
+    ${jsonpath_name}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Name    ${input_ma_ncc}
     ${resp_body}      Get Request and return body    ${endpoint_ncc}
     ${get_no_ncc_hientai}    Get data from response json    ${resp_body}    ${jsonpath_no_ncc_hientai}
     ${get_tong_mua}    Get data from response json   ${resp_body}    ${jsonpath_tongmua}
@@ -39,10 +39,10 @@ Get Supplier Info
 Get ma phieu if purchase oder is not paid
     [Arguments]    ${input_ma_ncc}    ${ma_phieunhap}
     [Timeout]          5 mins
-    ${jsonpath_ncc_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_ma_ncc}
+    ${jsonpath_ncc_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_ma_ncc}
     ${get_ncc_id}    Get data from API    ${endpoint_ncc}    ${jsonpath_ncc_id}
-    ${endpoint_tab_by_ncc_id}    Format String    ${endpoint_tab_nocantra_ncc}    ${get_ncc_id}
-    ${jsonpath_trangthai_ma_phieunhap}    Format String    $..Data[?(@.DocumentCode=="{0}")].DocumentType    ${ma_phieunhap}
+    ${endpoint_tab_by_ncc_id}    StringFormat.Format String    ${endpoint_tab_nocantra_ncc}    ${get_ncc_id}
+    ${jsonpath_trangthai_ma_phieunhap}    StringFormat.Format String    $..Data[?(@.DocumentCode=="{0}")].DocumentType    ${ma_phieunhap}
     ${get_trangthai_ma_phieunhap}    Get data from API    ${endpoint_tab_by_ncc_id}    ${jsonpath_trangthai_ma_phieunhap}
     Return From Keyword    ${get_trangthai_ma_phieunhap}
 
@@ -65,12 +65,12 @@ Validate status in Tab No can tra NCC incase purchase order
 Get ma phieu if purchase order is paid
     [Arguments]    ${input_ma_ncc}    ${ma_phieu_thanhtoan}    ${ma_phieunhap}
     [Timeout]          5 mins
-    ${jsonpath_ncc_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_ma_ncc}
+    ${jsonpath_ncc_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_ma_ncc}
     ${get_ncc_id}    Get data from API    ${endpoint_ncc}    ${jsonpath_ncc_id}
-    ${endpoint_tab_by_ncc_id}    Format String    ${endpoint_tab_nocantra_ncc}    ${get_ncc_id}
-    ${jsonpath_trangthai_maphieu_thanhtoan}    Format String    $..Data[?(@.DocumentCode=="{0}")].DocumentType    ${ma_phieu_thanhtoan}
+    ${endpoint_tab_by_ncc_id}    StringFormat.Format String    ${endpoint_tab_nocantra_ncc}    ${get_ncc_id}
+    ${jsonpath_trangthai_maphieu_thanhtoan}    StringFormat.Format String    $..Data[?(@.DocumentCode=="{0}")].DocumentType    ${ma_phieu_thanhtoan}
     ${get_trangthai_maphieu_thanhtoan}    Get data from API    ${endpoint_tab_by_ncc_id}    ${jsonpath_trangthai_maphieu_thanhtoan}
-    ${jsonpath_trangthai_ma_phieunhap}    Format String    $..Data[?(@.DocumentCode=="{0}")].DocumentType    ${ma_phieunhap}
+    ${jsonpath_trangthai_ma_phieunhap}    StringFormat.Format String    $..Data[?(@.DocumentCode=="{0}")].DocumentType    ${ma_phieunhap}
     ${get_trangthai_ma_phieunhap}    Get data from API    ${endpoint_tab_by_ncc_id}    ${jsonpath_trangthai_ma_phieunhap}
     Return From Keyword    ${get_trangthai_maphieu_thanhtoan}    ${get_trangthai_ma_phieunhap}
 
@@ -89,16 +89,16 @@ Validate status in Tab No can tra NCC if purchase order is paid until success
 Get Supplier Debt from API after purchase
     [Arguments]    ${input_ma_ncc}    ${input_ma_pn}    ${input_tientra_ncc}
     [Timeout]          5 mins
-    ${jsonpath_id_nhcc}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_ncc}
+    ${jsonpath_id_nhcc}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_ncc}
     ${get_id_ncc}    Get data from API    ${endpoint_ncc}    ${jsonpath_id_nhcc}
-    ${endpoint_history_tab_by_supplier}    Format String    ${endpoint_tab_lichsu_nth}    ${get_id_ncc}
-    ${endpoint_debt_tab_by_supplier}    Format String    ${endpoint_tab_nocantra_ncc}    ${get_id_ncc}
+    ${endpoint_history_tab_by_supplier}    StringFormat.Format String    ${endpoint_tab_lichsu_nth}    ${get_id_ncc}
+    ${endpoint_debt_tab_by_supplier}    StringFormat.Format String    ${endpoint_tab_nocantra_ncc}    ${get_id_ncc}
     Wait Until Keyword Succeeds    3 times    50 s    Get and validate data from API    ${endpoint_history_tab_by_supplier}    ${input_ma_pn}    $..Data[0].Code
-    ${jsonpath_tongmua}    Format String    $..Data[?(@.Code=="{0}")].TotalInvoiced    ${input_ma_ncc}
-    ${jsonpath_tongmua_trutrahang}    Format String    $..Data[?(@.Code=="{0}")].TotalInvoicedWithoutReturn    ${input_ma_ncc}
+    ${jsonpath_tongmua}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].TotalInvoiced    ${input_ma_ncc}
+    ${jsonpath_tongmua_trutrahang}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].TotalInvoicedWithoutReturn    ${input_ma_ncc}
     ${document_code_if_paid}    Catenate    SEPARATOR=    PC    ${input_ma_pn}
     ${actual_code_thanhtoan}    Set Variable If    '${input_tientra_ncc}' == '0'    ${input_ma_pn}    ${document_code_if_paid}
-    ${jsonpath_no}    Format String    $..Data[?(@.DocumentCode == '{0}')].Balance    ${actual_code_thanhtoan}
+    ${jsonpath_no}    StringFormat.Format String    $..Data[?(@.DocumentCode == '{0}')].Balance    ${actual_code_thanhtoan}
     ${get_no}    Get data from API    ${endpoint_debt_tab_by_supplier}    ${jsonpath_no}
     ${get_tongmua}    Get data from API    ${endpoint_ncc}    ${jsonpath_tongmua}
     ${get_tongmua_tru_trahang}    Get data from API    ${endpoint_ncc}    ${jsonpath_tongmua_trutrahang}
@@ -107,9 +107,9 @@ Get Supplier Debt from API after purchase
 Get Supplier Debt from API
     [Arguments]    ${input_ma_ncc}
     [Timeout]          5 mins
-    ${jsonpath_no_ncc_hientai}    Format String    $..Data[?(@.Code=="{0}")].Debt    ${input_ma_ncc}
-    ${jsonpath_tongmua}    Format String    $..Data[?(@.Code=="{0}")].TotalInvoiced    ${input_ma_ncc}
-    ${jsonpath_tongmua_tru_trahang}    Format String    $..Data[?(@.Code=="{0}")].TotalInvoicedWithoutReturn    ${input_ma_ncc}
+    ${jsonpath_no_ncc_hientai}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Debt    ${input_ma_ncc}
+    ${jsonpath_tongmua}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].TotalInvoiced    ${input_ma_ncc}
+    ${jsonpath_tongmua_tru_trahang}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].TotalInvoicedWithoutReturn    ${input_ma_ncc}
     ${resp_ncc}    Get Request and return body    ${endpoint_ncc}
     ${get_no_ncc_hientai}    Get data from response json    ${resp_ncc}    ${jsonpath_no_ncc_hientai}
     ${get_tong_mua}    Get data from response json    ${resp_ncc}    ${jsonpath_tongmua}
@@ -125,10 +125,10 @@ Validate status in Tab No can tra NCC if purchase order draft is paid
 Get payment code if purchase order is paid
     [Arguments]    ${input_ma_ncc}    ${ma_phieu_thanhtoan}
     [Timeout]          5 mins
-    ${jsonpath_ncc_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_ma_ncc}
+    ${jsonpath_ncc_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_ma_ncc}
     ${get_ncc_id}    Get data from API    ${endpoint_ncc}    ${jsonpath_ncc_id}
-    ${endpoint_tab_by_ncc_id}    Format String    ${endpoint_tab_nocantra_ncc}    ${get_ncc_id}
-    ${jsonpath_trangthai_maphieu_thanhtoan}    Format String    $..Data[?(@.DocumentCode=="{0}")].DocumentType    ${ma_phieu_thanhtoan}
+    ${endpoint_tab_by_ncc_id}    StringFormat.Format String    ${endpoint_tab_nocantra_ncc}    ${get_ncc_id}
+    ${jsonpath_trangthai_maphieu_thanhtoan}    StringFormat.Format String    $..Data[?(@.DocumentCode=="{0}")].DocumentType    ${ma_phieu_thanhtoan}
     ${get_trangthai_maphieu_thanhtoan}    Get data from API    ${endpoint_tab_by_ncc_id}    ${jsonpath_trangthai_maphieu_thanhtoan}
     Return From Keyword    ${get_trangthai_maphieu_thanhtoan}
 
@@ -140,18 +140,18 @@ Validate status in Tab No can tra NCC if purchase order draft is paid until succ
 Get all documents in Tab No can tra NCC
     [Arguments]    ${input_ma_ncc}
     [Timeout]          5 mins
-    ${jsonpath_ncc_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_ma_ncc}
+    ${jsonpath_ncc_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_ma_ncc}
     ${get_ncc_id}    Get data from API    ${endpoint_ncc}    ${jsonpath_ncc_id}
-    ${endpoint_tab_nocantra_ncc}    Format String    ${endpoint_tab_nocantra_ncc}    ${get_ncc_id}
+    ${endpoint_tab_nocantra_ncc}    StringFormat.Format String    ${endpoint_tab_nocantra_ncc}    ${get_ncc_id}
     ${all_docs}    Get raw data from API    ${endpoint_tab_nocantra_ncc}    $..DocumentCode
     Return From Keyword    ${all_docs}
 
 Get all documents in Tab Lich su nhap/tra hang
     [Arguments]    ${input_ma_ncc}
     [Timeout]          5 mins
-    ${jsonpath_ncc_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_ma_ncc}
+    ${jsonpath_ncc_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_ma_ncc}
     ${get_ncc_id}    Get data from API    ${endpoint_ncc}    ${jsonpath_ncc_id}
-    ${endpoint_tab_lichsu_ncc}    Format String    ${endpoint_tab_lichsu_nth}    ${get_ncc_id}
+    ${endpoint_tab_lichsu_ncc}    StringFormat.Format String    ${endpoint_tab_lichsu_nth}    ${get_ncc_id}
     ${all_docs}    Get raw data from API    ${endpoint_tab_lichsu_ncc}    $..Code
     Return From Keyword    ${all_docs}
 
@@ -180,28 +180,28 @@ Assert expense value
 Get supplier name frm API
     [Arguments]    ${input_ma_mcc}
     [Timeout]          5 mins
-    ${jsonpath_ten_ncc}    Format String    $..Data[?(@.Code == '{0}')].Name    ${input_ma_mcc}
+    ${jsonpath_ten_ncc}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Name    ${input_ma_mcc}
     ${get_ten_ncc}    Get data from API    ${endpoint_ncc}    ${jsonpath_ten_ncc}
     Return From Keyword    ${get_ten_ncc}
 
 Get supplier debt after cash flow
     [Arguments]    ${input_ma_ncc}    ${input_ma_phieu}
     [Timeout]          5 mins
-    ${jsonpath_id_nhcc}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_ncc}
+    ${jsonpath_id_nhcc}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_ncc}
     ${get_id_ncc}    Get data from API    ${endpoint_ncc}    ${jsonpath_id_nhcc}
-    ${endpoint_debt_tab_by_supplier}    Format String    ${endpoint_tab_nocantra_ncc}    ${get_id_ncc}
-    ${jsonpath_no}    Format String    $..Data[?(@.DocumentCode == '{0}')].Value    ${input_ma_phieu}
+    ${endpoint_debt_tab_by_supplier}    StringFormat.Format String    ${endpoint_tab_nocantra_ncc}    ${get_id_ncc}
+    ${jsonpath_no}    StringFormat.Format String    $..Data[?(@.DocumentCode == '{0}')].Value    ${input_ma_phieu}
     ${get_no}    Get data from API    ${endpoint_debt_tab_by_supplier}    ${jsonpath_no}
     Return From Keyword    ${get_no}
 
 Get sumary in tab Lich su dat hang nhap
     [Arguments]    ${input_ma_ncc}    ${input_ma_phieu}
     [Timeout]          5 mins
-    ${jsonpath_ncc_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_ma_ncc}
+    ${jsonpath_ncc_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_ma_ncc}
     ${get_ncc_id}    Get data from API    ${endpoint_ncc}    ${jsonpath_ncc_id}
-    ${endpoint_tab_nocantra_ncc}    Format String    ${endpoint_tab_lichsu_dathangnhap}    ${get_ncc_id}
-    ${jsonpath_status}    Format String    $..Data[?(@.Code=="{0}")].Status    ${input_ma_phieu}
-    ${jsonpath_total}    Format String    $..Data[?(@.Code=="{0}")].Total    ${input_ma_phieu}
+    ${endpoint_tab_nocantra_ncc}    StringFormat.Format String    ${endpoint_tab_lichsu_dathangnhap}    ${get_ncc_id}
+    ${jsonpath_status}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Status    ${input_ma_phieu}
+    ${jsonpath_total}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Total    ${input_ma_phieu}
     ${resp}    Get Request and return body    ${endpoint_tab_nocantra_ncc}
     ${get_status}    Get data from response json    ${resp}    ${jsonpath_status}
     ${get_total}    Get data from response json    ${resp}    ${jsonpath_total}
@@ -216,7 +216,7 @@ Assert sumary in tab Lich su dat hang nhap
 Get Supplier Id
     [Arguments]    ${input_ma_ncc}
     [Timeout]          5 mins
-    ${jsonpath_id_nhcc}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_ncc}
+    ${jsonpath_id_nhcc}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_ncc}
     ${get_id_ncc}    Get data from API    ${endpoint_ncc}    ${jsonpath_id_nhcc}
     Return From Keyword    ${get_id_ncc}
 
@@ -224,7 +224,7 @@ Get first purchase order code frm API
     [Arguments]    ${ma_ncc}
     [Timeout]          5 mins
     ${get_id_ncc}    Get Supplier Id    ${ma_ncc}
-    ${endpoint_tab_dhn}    Format String    ${endpoint_tab_lichsu_dathangnhap}    ${get_id_ncc}
+    ${endpoint_tab_dhn}    StringFormat.Format String    ${endpoint_tab_lichsu_dathangnhap}    ${get_id_ncc}
     ${resp}    Get Request and return body    ${endpoint_tab_dhn}
     ${get_ma_dh}    Get data from response json    ${resp}    $.Data[0].Code
     Return From Keyword    ${get_ma_dh}
@@ -233,15 +233,15 @@ Get supplier info and validate
     [Arguments]      ${supplier_code}      ${sup_name}     ${sup_mobile}      ${sup_address}       ${sup_location}     ${sup_ward}      ${sup_email}      ${sup_company}      ${sup_note}
     [Timeout]          5 mins
     ${response_khachhang_info}    Get Request and return body    ${endpoint_ncc}
-    ${jsonpath_suppliername}    Format String    $..Data[?(@.Code=="{0}")].Name    ${supplier_code}
-    ${jsonpath_mobile}    Format String    $..Data[?(@.Code=="{0}")].Phone    ${supplier_code}
-    ${jsonpath_location}    Format String    $..Data[?(@.Code=="{0}")].LocationName    ${supplier_code}
-    ${jsonpath_ward}    Format String    $..Data[?(@.Code=="{0}")].WardName    ${supplier_code}
-    ${jsonpath_address}    Format String    $..Data[?(@.Code=="{0}")].Address    ${supplier_code}
-    ${jsonpath_email}    Format String    $..Data[?(@.Code=="{0}")].Email    ${supplier_code}
-    ${jsonpath_cus_company}    Format String    $..Data[?(@.Code=="{0}")].Company    ${supplier_code}
-    ${jsonpath_cus_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${supplier_code}
-    ${jsonpath_cus_note}    Format String    $..Data[?(@.Code=="{0}")].Comment    ${supplier_code}
+    ${jsonpath_suppliername}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Name    ${supplier_code}
+    ${jsonpath_mobile}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Phone    ${supplier_code}
+    ${jsonpath_location}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].LocationName    ${supplier_code}
+    ${jsonpath_ward}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].WardName    ${supplier_code}
+    ${jsonpath_address}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Address    ${supplier_code}
+    ${jsonpath_email}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Email    ${supplier_code}
+    ${jsonpath_cus_company}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Company    ${supplier_code}
+    ${jsonpath_cus_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${supplier_code}
+    ${jsonpath_cus_note}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Comment    ${supplier_code}
     ${get_supplier_name}    Get data from response json    ${response_khachhang_info}    ${jsonpath_suppliername}
     ${get_supplier_mobile}    Get data from response json    ${response_khachhang_info}    ${jsonpath_mobile}
     ${get_supplier_location}    Get data from response json    ${response_khachhang_info}    ${jsonpath_location}
@@ -264,11 +264,11 @@ Get supplier info and validate
 Delete supplier
     [Arguments]         ${supplier_id}
     [Timeout]          5 mins
-    ${data_str}    Format String    {{"Ids":[{0}]}}      ${supplier_id}
+    ${data_str}    StringFormat.Format String    {{"Ids":[{0}]}}      ${supplier_id}
     log    ${data_str}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
-    ${endpoint_delete_sup_byid}       Format String    ${endpoint_delete_suppliers}    ${supplier_id}
+    ${endpoint_delete_sup_byid}       StringFormat.Format String    ${endpoint_delete_suppliers}    ${supplier_id}
     ${resp}=    RequestsLibrary.Delete Request    lolo    ${endpoint_delete_sup_byid}    headers=${headers}    allow_redirects=True
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -306,11 +306,11 @@ Get ma phieu, gia tri, du no in tab No can tra NCC
     [Arguments]   ${input_ma_ccc}
     [Timeout]   3 mins
     ${get_id_ncc}    Get Supplier Id      ${input_ma_ccc}
-    ${endpoint_congno_ncc}    Format String    ${endpoint_tab_nocantra_ncc}    ${get_id_ncc}
+    ${endpoint_congno_ncc}    StringFormat.Format String    ${endpoint_tab_nocantra_ncc}    ${get_id_ncc}
     ${get_resp}     Get Request and return body    ${endpoint_congno_ncc}
     ${get_ma_phieu}   Get data from response json    ${get_resp}    $.Data..DocumentCode
-    ${jsonpath_giatri}    Format String    $..Data[?(@.DocumentCode=="{0}")].Value    ${get_ma_phieu}
-    ${jsonpath_duno}    Format String    $..Data[?(@.DocumentCode=="{0}")].Balance    ${get_ma_phieu}
+    ${jsonpath_giatri}    StringFormat.Format String    $..Data[?(@.DocumentCode=="{0}")].Value    ${get_ma_phieu}
+    ${jsonpath_duno}    StringFormat.Format String    $..Data[?(@.DocumentCode=="{0}")].Balance    ${get_ma_phieu}
     ${get_giatri}   Get data from response json    ${get_resp}    ${jsonpath_giatri}
     ${get_duno}     Get data from response json    ${get_resp}    ${jsonpath_duno}
     Return From Keyword    ${get_ma_phieu}    ${get_giatri}     ${get_duno}
@@ -319,12 +319,12 @@ Delete debt supplier thr API
     [Arguments]   ${input_ma_ccc}    ${ma_phieu}
     [Timeout]   3 mins
     ${get_id_ncc}    Get Supplier Id       ${input_ma_ccc}
-    ${endpoint_delete_phieu}      Format String    ${endpoint_xoa_phieu_tab_nocantra}    ${get_id_ncc}
-    ${endpoint_congno_ncc}    Format String    ${endpoint_tab_nocantra_ncc}    ${get_id_ncc}
-    ${jsonpath_id_phieu}      Format String  $..Data[?(@.DocumentCode=="{0}")].DocumentId    ${ma_phieu}
+    ${endpoint_delete_phieu}      StringFormat.Format String    ${endpoint_xoa_phieu_tab_nocantra}    ${get_id_ncc}
+    ${endpoint_congno_ncc}    StringFormat.Format String    ${endpoint_tab_nocantra_ncc}    ${get_id_ncc}
+    ${jsonpath_id_phieu}      StringFormat.Format String  $..Data[?(@.DocumentCode=="{0}")].DocumentId    ${ma_phieu}
     ${get_id_phieu}   Get data from API    ${endpoint_congno_ncc}      ${jsonpath_id_phieu}
     ${get_retailer_id}      Get RetailerID
-    ${data_str}   Format String    {{"Adjustment":{{"Id":{0},"Code":"{1}","PartnerId":{2},"PartnerType":1,"CreatedDate":"","CreatedBy":20447,"RetailerId":{3},"Balance":22222,"AdjustmentDate":"","User":{{"IdOld":0,"CompareGivenName":"admin","CompareIsLimitedByTrans":false,"CompareIsShowSumRow":true,"CompareUserName":"admin","IsTimeSheetException":false,"Id":20447,"Email":"","GivenName":"admin","CreatedDate":"","IsActive":true,"IsAdmin":true,"RetailerId":{3},"UserName":"admin","Type":0,"CreatedBy":0,"CanAccessAnySite":false,"Language":"vi-VN","LocationName":"","WardName":"","isDeleted":false,"TfaSecretKey":"","Permissions":[],"Apps":[],"Invoices":[],"Transfers1":[],"PriceBookUsers":[],"CashFlows":[],"Invoices1":[],"Orders":[],"Returns1":[],"Manufacturings":[],"DamageItems":[],"TokenApis":[],"SmsEmailTemplates":[],"BalanceAdjustments1":[],"PointAdjustments":[],"PointAdjustmentsCreatedBy":[],"NotificationSettings":[],"DamageItems1":[],"PurchaseOrders1":[],"PurchaseReturns1":[],"CostAdjustments":[],"Devices":[],"OrderSuppliers":[],"OrderSuppliers1":[],"UserDevices":[],"PayslipPayments":[],"PayslipPaymentAllocations":[]}},"IdOld":0}},"supplierId":{2},"CompareCode":"NCC0043","CompareName":"abc"}}        ${get_id_phieu}     ${ma_phieu}   ${get_id_ncc}    ${get_retailer_id}
+    ${data_str}   StringFormat.Format String    {{"Adjustment":{{"Id":{0},"Code":"{1}","PartnerId":{2},"PartnerType":1,"CreatedDate":"","CreatedBy":20447,"RetailerId":{3},"Balance":22222,"AdjustmentDate":"","User":{{"IdOld":0,"CompareGivenName":"admin","CompareIsLimitedByTrans":false,"CompareIsShowSumRow":true,"CompareUserName":"admin","IsTimeSheetException":false,"Id":20447,"Email":"","GivenName":"admin","CreatedDate":"","IsActive":true,"IsAdmin":true,"RetailerId":{3},"UserName":"admin","Type":0,"CreatedBy":0,"CanAccessAnySite":false,"Language":"vi-VN","LocationName":"","WardName":"","isDeleted":false,"TfaSecretKey":"","Permissions":[],"Apps":[],"Invoices":[],"Transfers1":[],"PriceBookUsers":[],"CashFlows":[],"Invoices1":[],"Orders":[],"Returns1":[],"Manufacturings":[],"DamageItems":[],"TokenApis":[],"SmsEmailTemplates":[],"BalanceAdjustments1":[],"PointAdjustments":[],"PointAdjustmentsCreatedBy":[],"NotificationSettings":[],"DamageItems1":[],"PurchaseOrders1":[],"PurchaseReturns1":[],"CostAdjustments":[],"Devices":[],"OrderSuppliers":[],"OrderSuppliers1":[],"UserDevices":[],"PayslipPayments":[],"PayslipPaymentAllocations":[]}},"IdOld":0}},"supplierId":{2},"CompareCode":"NCC0043","CompareName":"abc"}}        ${get_id_phieu}     ${ma_phieu}   ${get_id_ncc}    ${get_retailer_id}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
     ${resp3}=    Post Request    lolo    ${endpoint_delete_phieu}    data=${data_str}    headers=${headers1}
@@ -335,11 +335,11 @@ Delete debt supplier thr API
 Adapt Supplier Dept
     [Arguments]        ${supplier_code}        ${adjusted_amount}
     ${get_id_ncc}    Get Supplier Id    ${supplier_code}
-    ${data_str}    Format String    {{"Adjustment":{{"Balance":{0},"Value":44222,"AdjustmentDate":"2020-08-12T04:35:57.086Z"}},"supplierId":{1},"CompareCode":"{2}","CompareName":"abc","CompareBalance":222,"CompareAdjustmentDate":""}}    ${adjusted_amount}     ${get_id_ncc}    ${supplier_code}
+    ${data_str}    StringFormat.Format String    {{"Adjustment":{{"Balance":{0},"Value":44222,"AdjustmentDate":"2020-08-12T04:35:57.086Z"}},"supplierId":{1},"CompareCode":"{2}","CompareName":"abc","CompareBalance":222,"CompareAdjustmentDate":""}}    ${adjusted_amount}     ${get_id_ncc}    ${supplier_code}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
-    ${endpoint_adjust_debt}        Format String        ${endpoint_tao_phieu_dieu_chinh_ncc}        ${get_id_ncc}
+    ${endpoint_adjust_debt}        StringFormat.Format String        ${endpoint_tao_phieu_dieu_chinh_ncc}        ${get_id_ncc}
     ${resp3}=    Post Request    lolo    ${endpoint_adjust_debt}    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -351,7 +351,7 @@ Add new purchase payment thr API
     [Arguments]        ${supplier_code}        ${adjusted_amount}
     ${get_id_ncc}    Get Supplier Id    ${supplier_code}
     ${get_cur_date}     Get Current Date        result_format=%Y-%m-%d
-    ${data_str}    Format String    {{"PurchasePayments":[{{"Amount":{0},"Method":"Cash","SupplierId":{1},"SupplierName":"abc","TransDate":"{3}","AccountId":0,"Uuid":""}}],"BranchId":{2}}}   ${adjusted_amount}     ${get_id_ncc}    ${BRANCH_ID}     ${get_cur_date}
+    ${data_str}    StringFormat.Format String    {{"PurchasePayments":[{{"Amount":{0},"Method":"Cash","SupplierId":{1},"SupplierName":"abc","TransDate":"{3}","AccountId":0,"Uuid":""}}],"BranchId":{2}}}   ${adjusted_amount}     ${get_id_ncc}    ${BRANCH_ID}     ${get_cur_date}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}

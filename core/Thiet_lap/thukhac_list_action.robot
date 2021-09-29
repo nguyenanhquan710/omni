@@ -9,7 +9,7 @@ Select branch in add surcharge popup
     Wait Until Element Is Visible    ${checkbox_surcharge_chinhanh}
     Click Element    ${checkbox_surcharge_chinhanh}
     Input text    ${textbox_surcharge_chinhanh}    ${input_chinhanh}
-    ${cell_item_surcharge_chinhanh}    Format String    ${cell_item_surcharge_chinhanh}    ${input_chinhanh}
+    ${cell_item_surcharge_chinhanh}    StringFormat.Format String    ${cell_item_surcharge_chinhanh}    ${input_chinhanh}
     Wait Until Element Is Enabled    ${cell_item_surcharge_chinhanh}
     Click Element    ${cell_item_surcharge_chinhanh}
 

@@ -28,7 +28,7 @@ Input data in form Detail
     Input Text    ${textbox_qlkv_domain}    ${domain_name}
     Run Keyword If    '${phone}' == 'none'    Log     Ignore input      ELSE    Input Text    ${textbox_qlkv_phone}    ${phone}
     Run Keyword If    '${website}' == 'none'    Log     Ignore input      ELSE    Input Text    ${textbox_qlkv_website}    ${website}
-    ${contract_type}     Format String    ${contract_type}    ${contract}
+    ${contract_type}     StringFormat.Format String    ${contract_type}    ${contract}
     Click Element    ${combobox_contract_type}
     Wait Until Page Contains Element    ${contract_type}      20s
     Click Element    ${contract_type}
@@ -36,7 +36,7 @@ Input data in form Detail
     Run Keyword If    '${maximum_product}' == 'none'    Log     Ignore input      ELSE    Input Text    ${textbox_maximum_product}    ${maximun_product}
     Run Keyword If    '${maximum_fanpage}' == 'none'    Log     Ignore input      ELSE    Input Text    ${textbox_maximum_fanpage}    ${maximun_fanpage}
     Run Keyword If    '${kiotmail}' == 'none'    Log     Ignore input      ELSE    Input Text    ${textbox_purchase_kiotmail}    ${kiotmail}
-    ${industry_type}     Format String    ${item_industry_indropdown}    ${industry}
+    ${industry_type}     StringFormat.Format String    ${item_industry_indropdown}    ${industry}
     Click Element    ${combobox_industry}
     Wait Until Page Contains Element    ${industry_type}      20s
     Click Element    ${industry_type}

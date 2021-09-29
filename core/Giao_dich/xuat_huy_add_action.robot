@@ -36,7 +36,7 @@ Select unit to XH form
     [Arguments]    ${item_unit}
     Wait Until Page Contains Element    ${cell_xh_unit}     30s
     Click Element     ${cell_xh_unit}
-    ${item_unit}    Format String    ${item_unit_xh_inlist}    ${item_unit}
+    ${item_unit}    StringFormat.Format String    ${item_unit_xh_inlist}    ${item_unit}
     Log    ${item_unit}
     Wait Until Page Contains Element    ${item_unit}    1 min
     Click Element    ${item_unit}
@@ -124,7 +124,7 @@ Input unit - num in XH form
 
 Remove product from damage doc and validate data
     [Arguments]    ${ma_sp}    ${num}    ${lastest_num}    ${total}    ${gt_huy}
-    ${button_xoa}    Format String    ${button_xh_xoa_sp}    ${ma_sp}
+    ${button_xoa}    StringFormat.Format String    ${button_xh_xoa_sp}    ${ma_sp}
     Wait Until Page Contains Element    ${button_xoa}    15s
     Click Element    ${button_xoa}
     ${lastest_num}    Minus    ${lastest_num}    ${num}
@@ -138,6 +138,6 @@ Remove product from damage doc and validate data
 Input num by product code to XH form
     [Arguments]    ${ma_sp}    ${input_soluong}    ${lastest_num}
     Wait Until Page Contains Element    ${textbox_xh_nhap_soluong}    15s
-    ${textbox_xh_nhap_soluong_theo_sp}    Format String    ${textbox_xh_nhap_soluong_theo_sp}    ${ma_sp}
+    ${textbox_xh_nhap_soluong_theo_sp}    StringFormat.Format String    ${textbox_xh_nhap_soluong_theo_sp}    ${ma_sp}
     ${lastest_num}    Input number and validate data    ${textbox_xh_nhap_soluong_theo_sp}    ${input_soluong}    ${lastest_num}    ${cell_xh_lastest_num}
     Return From Keyword    ${lastest_num}

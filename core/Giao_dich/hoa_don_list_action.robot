@@ -10,7 +10,7 @@ Resource          ../API/api_hoadon_banhang.robot
 Get the first hoa don info
     ${get_ma_hd}    Get Text    ${cell_first_ma_hd}
     Click Element    ${cell_first_ma_hd}
-    ${cell_product_01}    Format String    ${cell_ma_sp_hd}    1
+    ${cell_product_01}    StringFormat.Format String    ${cell_ma_sp_hd}    1
     ${get_ma_sp_tra}    Get Text    ${cell_product_01}
     ${get_khachhang_ten}    Get Text    ${cell_khachhang_name}
     Return From Keyword    ${get_ma_hd}    ${get_ma_sp_tra}    ${get_khachhang_ten}
@@ -35,7 +35,7 @@ Select sale channel
     Click Element JS    ${button_hd_kenhban}
     Wait Until Page Contains Element    ${textbox_hd_kenhban}   15s
     Input Text    ${textbox_hd_kenhban}    ${kenh_bh}
-    ${xp_kenhban}   Format String    ${item_hd_kenhban_in_dropdown}    ${kenh_bh}
+    ${xp_kenhban}   StringFormat.Format String    ${item_hd_kenhban_in_dropdown}    ${kenh_bh}
     Wait Until Page Contains Element   ${xp_kenhban}     15s
     Click Element    ${xp_kenhban}
 
@@ -45,7 +45,7 @@ Select nguoi ban in MHBH
     Wait Until Keyword Succeeds    3x    5s    Click Element JS    ${cell_nguoiban}
     Wait Until Page Contains Element    ${textbox_nguoiban}   20s
     Input Text    ${textbox_nguoiban}    ${ten_nguoiban}
-    ${xp_nguoiban}      Format String    ${item_nguoiban_in_dropdownlist}    ${ten_nguoiban}
+    ${xp_nguoiban}      StringFormat.Format String    ${item_nguoiban_in_dropdownlist}    ${ten_nguoiban}
     Wait Until Page Contains Element    ${xp_nguoiban}
     Click Element JS    ${xp_nguoiban}
 
@@ -69,15 +69,15 @@ Access popup Gop hoa don
     Reload Page
     Wait Until Page Contains Element    ${button_gop_hoa_don}       50s
     Click Element     ${button_gop_hoa_don}
-    ${button_gop_don_theo_kh}    Format String    ${button_gop_don_theo_kh}    ${input_ma_kh}
+    ${button_gop_don_theo_kh}    StringFormat.Format String    ${button_gop_don_theo_kh}    ${input_ma_kh}
     Wait Until Page Contains Element    ${button_gop_don_theo_kh}     50s
 
 Combine invoice and select invoice
     [Arguments]   ${input_ma_kh}    ${invoice_code}     ${invoice_code_1}
     Wait Until Keyword Succeeds    3x    1s    Access popup Gop hoa don    ${input_ma_kh}
-    ${chk_invoice}    Format String    ${checkbox_hoa_don_gop}    ${invoice_code}
-    ${chk_invoice_1}    Format String    ${checkbox_hoa_don_gop}    ${invoice_code_1}
-    ${button_gop_don_theo_kh}    Format String    ${button_gop_don_theo_kh}    ${input_ma_kh}
+    ${chk_invoice}    StringFormat.Format String    ${checkbox_hoa_don_gop}    ${invoice_code}
+    ${chk_invoice_1}    StringFormat.Format String    ${checkbox_hoa_don_gop}    ${invoice_code_1}
+    ${button_gop_don_theo_kh}    StringFormat.Format String    ${button_gop_don_theo_kh}    ${input_ma_kh}
     Click Element    ${chk_invoice}
     Click Element    ${chk_invoice_1}
     Click Element    ${button_gop_don_theo_kh}
@@ -95,7 +95,7 @@ Update delivery status by invoice code
     Click Element    ${cell_trangthaigiao}
     Wait Until Page Contains Element    ${textbox_trangthaigiao}     10s
     Input Text    ${textbox_trangthaigiao}    ${input_trangthaigiao}
-    ${item_trangthaigiao}   Format String    ${item_trangthaigiao}    ${input_trangthaigiao}
+    ${item_trangthaigiao}   StringFormat.Format String    ${item_trangthaigiao}    ${input_trangthaigiao}
     Wait Until Page Contains Element    ${item_trangthaigiao}     10s
     Click Element    ${item_trangthaigiao}
     Click Element    ${button_hd_luu}
@@ -120,15 +120,15 @@ Search invoice by customer info
 
 Validate invoice by customer infor
     [Arguments]    ${invoice_code}    ${cus_code}    ${cus_name}
-    ${str_ma_phieu}     Format String    ${ma_phieu}    ${invoice_code}
-    ${str_khach_hang}     Format String    ${khach_hang}    ${cus_code}    ${cus_name}
+    ${str_ma_phieu}     StringFormat.Format String    ${ma_phieu}    ${invoice_code}
+    ${str_khach_hang}     StringFormat.Format String    ${khach_hang}    ${cus_code}    ${cus_name}
     Wait Until Element Is Visible    ${str_ma_phieu}
     Wait Until Element Is Visible    ${str_khach_hang}
     Wait Until Element Is Visible    ${button_hd_mo_phieu}
 
 Open popup Sync Tiki, Lazada, Shopee and search invoice code
     [Arguments]   ${invoice_code}
-    Wait Until Page Contains Element    ${button_omni_dongbo}     20s
+    wait until element is enabled    ${button_omni_dongbo}     20s
     Sleep  3s
     Click Element    ${button_omni_dongbo}
     Wait Until Page Contains Element    ${textbox_omni_search_theo_mahd}     30s
@@ -140,7 +140,7 @@ Choose multi imei for product
     [Arguments]    ${list_imei}
     Wait Until Page Contains Element    ${button_omni_tim_imei}     20s
     FOR      ${item_imei}    IN ZIP    ${list_imei}
-         ${xp_imei}     Format String    ${button_omni_imei}    ${item_imei}
+         ${xp_imei}     StringFormat.Format String    ${button_omni_imei}    ${item_imei}
          Click Element    ${xp_imei}
     END
     Wait Until Page Contains Element    ${button_omni_chon_imei_xong}     20s
@@ -150,7 +150,7 @@ Choose imei in popup Sync Tiki, Lazada, Shopee
     [Arguments]     ${list_product}      ${list_imei}
     ${get_pr_id}      Get list product id thr API    ${list_product}
     FOR      ${item_pr_id}     ${item_list_imei}     IN ZIP      ${get_pr_id}    ${list_imei}
-         ${xp_chon_imei}   Format String    ${button_omni_chon_imei}    ${item_pr_id}
+         ${xp_chon_imei}   StringFormat.Format String    ${button_omni_chon_imei}    ${item_pr_id}
          Wait Until Page Contains Element    ${xp_chon_imei}   20s
          Click Element    ${xp_chon_imei}
          Choose multi imei for product    ${item_list_imei}
@@ -162,7 +162,7 @@ Choose lo in popup Sync Tiki, Lazada, Shopee
     Click Element    ${button_omni_chon_lo}
     Wait Until Page Contains Element    ${textbox_omni_tim_lo}   20s
     Input Text   ${textbox_omni_tim_lo}     ${input_lo}
-    ${xp_chon_lo}   Format String    ${label_omni_chon_lo}    ${input_lo}
+    ${xp_chon_lo}   StringFormat.Format String    ${label_omni_chon_lo}    ${input_lo}
     Wait Until Page Contains Element    ${xp_chon_lo}   20s
     Click Element    ${xp_chon_lo}
     Click Element    ${button_omni_chon_lo_xong}

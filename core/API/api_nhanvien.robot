@@ -26,8 +26,8 @@ ${endpoint_tab_noluong_nhanvien}     /employees/{0}/debt?format=json&GroupCode=t
 Get employee id thr API
     [Arguments]     ${input_nv}
     [Timeout]     2 mins
-    ${jsonpath_nv_id}    Format String    $..data[?(@.code=="{0}")].id    ${input_nv}
-    ${endpoint_nhanvien}      Format String       ${endpoint_themmoi_nhanvien}    ${BRANCH_ID}
+    ${jsonpath_nv_id}    StringFormat.Format String    $..data[?(@.code=="{0}")].id    ${input_nv}
+    ${endpoint_nhanvien}      StringFormat.Format String       ${endpoint_themmoi_nhanvien}    ${BRANCH_ID}
     ${resp}  Get Request and return body by other url    ${TIMESHEET_API}    ${endpoint_nhanvien}
     ${get_id_nv}    Get data from response json    ${resp}    ${jsonpath_nv_id}
     Return From Keyword    ${get_id_nv}
@@ -36,7 +36,7 @@ Delete employee thr API
     [Arguments]         ${input_ma_nv}
     [Timeout]          5 mins
     ${get_id_nv}      Get employee id thr API    ${input_ma_nv}
-    ${endpoint_delete_nhanvien}     Format String     ${endpoint_delete_nhanvien}     ${get_id_nv}
+    ${endpoint_delete_nhanvien}     StringFormat.Format String     ${endpoint_delete_nhanvien}     ${get_id_nv}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    accept=application/json, text/plain, */*      branchid=${BRANCH_ID}     retailer=${RETAILER_NAME}
     Create Session    lolo    ${TIMESHEET_API}    cookies=${resp.cookies}
     ${resp}=    RequestsLibrary.Delete Request    lolo    ${endpoint_delete_nhanvien}    headers=${headers}
@@ -47,21 +47,21 @@ Delete employee thr API
 Get employee infor thr API
     [Arguments]    ${input_ma_nv}
     [Timeout]    5 mins
-    ${jsonpath_ten_nv}    Format String   $..data[?(@.code=="{0}")].name    ${input_ma_nv}
-    ${jsonpath_ngaysinh}    Format String    $..data[?(@.code=="{0}")].dob     ${input_ma_nv}
-    ${jsonpath_gioitinh}    Format String   $..data[?(@.code=="{0}")].gender    ${input_ma_nv}
-    ${jsonpath_cmtnd}    Format String    $..data[?(@.code=="{0}")].identityNumber     ${input_ma_nv}
-    ${jsonpath_phongban}    Format String   $..data[?(@.code=="{0}")].department.name    ${input_ma_nv}
-    ${jsonpath_chucdanh}    Format String    $..data[?(@.code=="{0}")].jobTitle.name     ${input_ma_nv}
-    ${jsonpath_chinhanh_id}    Format String    $..data[?(@.code=="{0}")].branchId     ${input_ma_nv}
-    ${jsonpath_user_id}    Format String   $..data[?(@.code=="{0}")].user.id    ${input_ma_nv}
-    ${jsonpath_sdt}    Format String   $..data[?(@.code=="{0}")].mobilePhone    ${input_ma_nv}
-    ${jsonpath_email}    Format String    $..data[?(@.code=="{0}")].email     ${input_ma_nv}
-    ${jsonpath_facebook}    Format String   $..data[?(@.code=="{0}")].facebook    ${input_ma_nv}
-    ${jsonpath_diachi}    Format String    $..data[?(@.code=="{0}")].address     ${input_ma_nv}
-    ${jsonpath_khuvuc}    Format String   $..data[?(@.code=="{0}")].locationName    ${input_ma_nv}
-    ${jsonpath_phuongxa}    Format String    $..data[?(@.code=="{0}")].wardName     ${input_ma_nv}
-    ${endpoint_nhanvien}      Format String       ${endpoint_nhanvien}    ${BRANCH_ID}
+    ${jsonpath_ten_nv}    StringFormat.Format String   $..data[?(@.code=="{0}")].name    ${input_ma_nv}
+    ${jsonpath_ngaysinh}    StringFormat.Format String    $..data[?(@.code=="{0}")].dob     ${input_ma_nv}
+    ${jsonpath_gioitinh}    StringFormat.Format String   $..data[?(@.code=="{0}")].gender    ${input_ma_nv}
+    ${jsonpath_cmtnd}    StringFormat.Format String    $..data[?(@.code=="{0}")].identityNumber     ${input_ma_nv}
+    ${jsonpath_phongban}    StringFormat.Format String   $..data[?(@.code=="{0}")].department.name    ${input_ma_nv}
+    ${jsonpath_chucdanh}    StringFormat.Format String    $..data[?(@.code=="{0}")].jobTitle.name     ${input_ma_nv}
+    ${jsonpath_chinhanh_id}    StringFormat.Format String    $..data[?(@.code=="{0}")].branchId     ${input_ma_nv}
+    ${jsonpath_user_id}    StringFormat.Format String   $..data[?(@.code=="{0}")].user.id    ${input_ma_nv}
+    ${jsonpath_sdt}    StringFormat.Format String   $..data[?(@.code=="{0}")].mobilePhone    ${input_ma_nv}
+    ${jsonpath_email}    StringFormat.Format String    $..data[?(@.code=="{0}")].email     ${input_ma_nv}
+    ${jsonpath_facebook}    StringFormat.Format String   $..data[?(@.code=="{0}")].facebook    ${input_ma_nv}
+    ${jsonpath_diachi}    StringFormat.Format String    $..data[?(@.code=="{0}")].address     ${input_ma_nv}
+    ${jsonpath_khuvuc}    StringFormat.Format String   $..data[?(@.code=="{0}")].locationName    ${input_ma_nv}
+    ${jsonpath_phuongxa}    StringFormat.Format String    $..data[?(@.code=="{0}")].wardName     ${input_ma_nv}
+    ${endpoint_nhanvien}      StringFormat.Format String       ${endpoint_nhanvien}    ${BRANCH_ID}
     ${resp}    Get Request and return body by other url    ${TIMESHEET_API}     ${endpoint_nhanvien}
     ${get_ten_nv}    Get data from response json    ${resp}    ${jsonpath_ten_nv}
     ${get_ngaysinh}    Get data from response json    ${resp}    ${jsonpath_ngaysinh}
@@ -106,7 +106,7 @@ Add employee thr API
     [Arguments]    ${ma_nv}    ${ten_nv}      ${input_branch}
     ${get_branch_id}      Get BranchID by BranchName    ${input_branch}
     ${get_branch_id}      Convert To String    ${${get_branch_id}}
-    ${data_employee}    Format String    {{"id":0,"code":"{0}","name":"{1}","dob":null,"gender":null,"identityNumber":null,"mobilePhone":null,"email":null,"facebook":null,"address":null,"LocationName":"","WardName":"","note":null,"branchId":{2},"profilePictures":[],"departmentId":null,"jobTitleId":null,"userId":null,"tenantId":2,"temploc":"","tempw":"","workBranchIds":[{2}],"isNotUpdateUserId":false}}    ${ma_nv}    ${ten_nv}    ${get_branch_id}
+    ${data_employee}    StringFormat.Format String    {{"id":0,"code":"{0}","name":"{1}","dob":null,"gender":null,"identityNumber":null,"mobilePhone":null,"email":null,"facebook":null,"address":null,"LocationName":"","WardName":"","note":null,"branchId":{2},"profilePictures":[],"departmentId":null,"jobTitleId":null,"userId":null,"tenantId":2,"temploc":"","tempw":"","workBranchIds":[{2}],"isNotUpdateUserId":false}}    ${ma_nv}    ${ten_nv}    ${get_branch_id}
     ${data_payrate}   Set Variable    {"salaryPeriod":1,"payRateTemplateId":null,"mainSalaryRuleValue":null,"overtimeSalaryRuleValue":null,"commissionSalaryRuleValue":null,"allowanceRuleValue":null,"deductionRuleValue":{"deductionRuleValueDetails":[]}}
     log    ${data_employee}
     ${payload}    Create Dictionary    employee=${data_employee}   payRate=${data_payrate}
@@ -126,8 +126,8 @@ Add employee and set salary by shift thr API
     ${get_branch_id}      Get BranchID by BranchName    ${input_branch}
     ${moneytype_ngaynghi}   Set Variable If    ${input_luong_ngaynghi}>1000    1       2
     ${moneytype_ngayle}   Set Variable If    ${input_luong_ngayle}>1000    1       2
-    ${data_employee}    Format String    {{"id":0,"code":"{0}","name":"{1}","dob":null,"gender":null,"identityNumber":null,"mobilePhone":null,"email":null,"facebook":null,"address":null,"LocationName":"","WardName":"","note":null,"branchId":{2},"profilePictures":[],"departmentId":null,"jobTitleId":null,"userId":null,"tenantId":2,"temploc":"","tempw":"","workBranchIds":[{2}],"isNotUpdateUserId":false}}    ${ma_nv}    ${ten_nv}    ${get_branch_id}
-    ${data_payRate}    Format String  {{"salaryPeriod":5,"payRateTemplateId":null,"mainSalaryRuleValue":{{"mainSalaryValueDetails":[{{"shiftId":0,"default":{0},"rank":0,"mainSalaryHolidays":[{{"moneyTypes":2,"type":6,"value":100,"isApply":false,"sort":0}},{{"moneyTypes":2,"type":0,"value":100,"isApply":false,"sort":1}},{{"moneyTypes":{1},"type":8,"value":{2},"isApply":true,"sort":2}},{{"moneyTypes":{3},"type":9,"value":{4},"isApply":true,"sort":3}}]}}],"type":2}},"overtimeSalaryRuleValue":null,"commissionSalaryRuleValue":null,"allowanceRuleValue":null,"deductionRuleValue":{{"deductionRuleValueDetails":[]}}}}     ${input_mucluong_theoca}    ${moneytype_ngaynghi}     ${input_luong_ngaynghi}     ${moneytype_ngayle}     ${input_luong_ngayle}
+    ${data_employee}    StringFormat.Format String    {{"id":0,"code":"{0}","name":"{1}","dob":null,"gender":null,"identityNumber":null,"mobilePhone":null,"email":null,"facebook":null,"address":null,"LocationName":"","WardName":"","note":null,"branchId":{2},"profilePictures":[],"departmentId":null,"jobTitleId":null,"userId":null,"tenantId":2,"temploc":"","tempw":"","workBranchIds":[{2}],"isNotUpdateUserId":false}}    ${ma_nv}    ${ten_nv}    ${get_branch_id}
+    ${data_payRate}    StringFormat.Format String  {{"salaryPeriod":5,"payRateTemplateId":null,"mainSalaryRuleValue":{{"mainSalaryValueDetails":[{{"shiftId":0,"default":{0},"rank":0,"mainSalaryHolidays":[{{"moneyTypes":2,"type":6,"value":100,"isApply":false,"sort":0}},{{"moneyTypes":2,"type":0,"value":100,"isApply":false,"sort":1}},{{"moneyTypes":{1},"type":8,"value":{2},"isApply":true,"sort":2}},{{"moneyTypes":{3},"type":9,"value":{4},"isApply":true,"sort":3}}]}}],"type":2}},"overtimeSalaryRuleValue":null,"commissionSalaryRuleValue":null,"allowanceRuleValue":null,"deductionRuleValue":{{"deductionRuleValueDetails":[]}}}}     ${input_mucluong_theoca}    ${moneytype_ngaynghi}     ${input_luong_ngaynghi}     ${moneytype_ngayle}     ${input_luong_ngayle}
     Log    ${data_employee}
     Log    ${data_payRate}
     ${payload}    Create Dictionary    employee=${data_employee}     payRate=${data_payRate}
@@ -145,21 +145,21 @@ Get pay slip by employee thr API
     [Timeout]     2 mins
     [Arguments]     ${ma_nhan_vien}
     ${get_nv_id}      Get employee id thr API    ${ma_nhan_vien}
-    ${endpoint_phieuluong_nv}      Format String       ${endpoint_phieuluong_nv}    ${get_nv_id}
+    ${endpoint_phieuluong_nv}      StringFormat.Format String       ${endpoint_phieuluong_nv}    ${get_nv_id}
     ${resp}  Get Request and return body by other url    ${TIMESHEET_API}    ${endpoint_phieuluong_nv}
     ${get_ma_phieu}    Get data from response json    ${resp}    $..result..data..code
     Return From Keyword    ${get_ma_phieu}
 
 Get allowance id thr API
     [Arguments]     ${input_phu_cap}
-    ${jsonpath_phucap_id}    Format String    $..data[?(@.name=="{0}")].id    ${input_phu_cap}
+    ${jsonpath_phucap_id}    StringFormat.Format String    $..data[?(@.name=="{0}")].id    ${input_phu_cap}
     ${resp}  Get Request and return body by other url    ${TIMESHEET_API}     ${endpoint_phu_cap}
     ${get_phucap_id}    Get data from response json    ${resp}    ${jsonpath_phucap_id}
     Return From Keyword    ${get_phucap_id}
 
 Get deducation id thr API
     [Arguments]     ${input_phu_cap}
-    ${jsonpath_giamtru_id}    Format String    $..data[?(@.name=="{0}")].id    ${input_phu_cap}
+    ${jsonpath_giamtru_id}    StringFormat.Format String    $..data[?(@.name=="{0}")].id    ${input_phu_cap}
     ${resp}  Get Request and return body by other url    ${TIMESHEET_API}     ${endpoint_giam_tru}
     ${get_giamtru_id}    Get data from response json    ${resp}    ${jsonpath_giamtru_id}
     Return From Keyword    ${get_giamtru_id}
@@ -170,7 +170,7 @@ Add employee and set salary by shift and allowance thr API
     ${get_branch_id}      Get BranchID by BranchName    ${input_branch}
     ${moneytype_ngaynghi}   Set Variable If    ${input_luong_ngaynghi}>1000    1       2
     ${moneytype_ngayle}   Set Variable If    ${input_luong_ngayle}>1000    1       2
-    ${data_employee}    Format String    {{"id":0,"code":"{0}","name":"{1}","dob":null,"gender":null,"identityNumber":null,"mobilePhone":null,"email":null,"facebook":null,"address":null,"LocationName":"","WardName":"","note":null,"branchId":{2},"profilePictures":[],"departmentId":null,"jobTitleId":null,"userId":null,"tenantId":2,"temploc":"","tempw":"","workBranchIds":[{2}],"isNotUpdateUserId":false}}    ${ma_nv}    ${ten_nv}    ${get_branch_id}
+    ${data_employee}    StringFormat.Format String    {{"id":0,"code":"{0}","name":"{1}","dob":null,"gender":null,"identityNumber":null,"mobilePhone":null,"email":null,"facebook":null,"address":null,"LocationName":"","WardName":"","note":null,"branchId":{2},"profilePictures":[],"departmentId":null,"jobTitleId":null,"userId":null,"tenantId":2,"temploc":"","tempw":"","workBranchIds":[{2}],"isNotUpdateUserId":false}}    ${ma_nv}    ${ten_nv}    ${get_branch_id}
     ${liststring_allowanceRuleValueDetails}    Set Variable    needdel
     FOR    ${item_ten_phu_cap}    ${item_giatri_phucap}    ${item_apdung_phucap}      IN ZIP
     ...    ${list_ten_phu_cap}     ${list_giatri_phucap}       ${list_apdung_phucap}
@@ -178,11 +178,11 @@ Add employee and set salary by shift and allowance thr API
         ${value}    Set Variable If    ${item_giatri_phucap}>1000    ${item_giatri_phucap}   null
         ${valueRatio}      Set Variable If    ${item_giatri_phucap}<1000    ${item_giatri_phucap}   null
         ${type}      Set Variable If    ${item_giatri_phucap}>1000 and '${item_apdung_phucap}'=='yes'      1    null
-        ${payload_each_allowance}    Format String    {{"allowanceId":{0},"value":{1},"valueRatio":{2},"type":{3}}}    ${get_phucap_id}        ${value}    ${valueRatio}    ${type}
+        ${payload_each_allowance}    StringFormat.Format String    {{"allowanceId":{0},"value":{1},"valueRatio":{2},"type":{3}}}    ${get_phucap_id}        ${value}    ${valueRatio}    ${type}
         ${liststring_allowanceRuleValueDetails}    Catenate    SEPARATOR=,    ${liststring_allowanceRuleValueDetails}    ${payload_each_allowance}
     END
     ${liststring_allowanceRuleValueDetails}    Replace String    ${liststring_allowanceRuleValueDetails}    needdel,    ${EMPTY}    count=1
-    ${data_payRate}    Format String  {{"salaryPeriod":5,"payRateTemplateId":null,"mainSalaryRuleValue":{{"mainSalaryValueDetails":[{{"shiftId":0,"default":{0},"rank":0,"mainSalaryHolidays":[{{"moneyTypes":2,"type":6,"value":100,"isApply":false,"sort":0}},{{"moneyTypes":2,"type":0,"value":100,"isApply":false,"sort":1}},{{"moneyTypes":{1},"type":8,"value":{2},"isApply":true,"sort":2}},{{"moneyTypes":{3},"type":9,"value":{4},"isApply":true,"sort":3}}]}}],"type":2}},"overtimeSalaryRuleValue":null,"commissionSalaryRuleValue":null,"allowanceRuleValue":{{"allowanceRuleValueDetails":[{5}]}},"deductionRuleValue":{{"deductionRuleValueDetails":[]}}}}     ${input_mucluong_theoca}    ${moneytype_ngaynghi}     ${input_luong_ngaynghi}     ${moneytype_ngayle}     ${input_luong_ngayle}      ${liststring_allowanceRuleValueDetails}
+    ${data_payRate}    StringFormat.Format String  {{"salaryPeriod":5,"payRateTemplateId":null,"mainSalaryRuleValue":{{"mainSalaryValueDetails":[{{"shiftId":0,"default":{0},"rank":0,"mainSalaryHolidays":[{{"moneyTypes":2,"type":6,"value":100,"isApply":false,"sort":0}},{{"moneyTypes":2,"type":0,"value":100,"isApply":false,"sort":1}},{{"moneyTypes":{1},"type":8,"value":{2},"isApply":true,"sort":2}},{{"moneyTypes":{3},"type":9,"value":{4},"isApply":true,"sort":3}}]}}],"type":2}},"overtimeSalaryRuleValue":null,"commissionSalaryRuleValue":null,"allowanceRuleValue":{{"allowanceRuleValueDetails":[{5}]}},"deductionRuleValue":{{"deductionRuleValueDetails":[]}}}}     ${input_mucluong_theoca}    ${moneytype_ngaynghi}     ${input_luong_ngaynghi}     ${moneytype_ngayle}     ${input_luong_ngayle}      ${liststring_allowanceRuleValueDetails}
     Log    ${data_employee}
     Log    ${data_payRate}
     ${payload}    Create Dictionary    employee=${data_employee}     payRate=${data_payRate}
@@ -202,7 +202,7 @@ Add employee and set salary by shift and deduction thr API
     ${get_branch_id}      Get BranchID by BranchName    ${input_branch}
     ${moneytype_ngaynghi}   Set Variable If    ${input_luong_ngaynghi}>1000    1       2
     ${moneytype_ngayle}   Set Variable If    ${input_luong_ngayle}>1000    1       2
-    ${data_employee}    Format String    {{"id":0,"code":"{0}","name":"{1}","dob":null,"gender":null,"identityNumber":null,"mobilePhone":null,"email":null,"facebook":null,"address":null,"LocationName":"","WardName":"","note":null,"branchId":{2},"profilePictures":[],"departmentId":null,"jobTitleId":null,"userId":null,"tenantId":2,"temploc":"","tempw":"","workBranchIds":[{2}],"isNotUpdateUserId":false}}    ${ma_nv}    ${ten_nv}    ${get_branch_id}
+    ${data_employee}    StringFormat.Format String    {{"id":0,"code":"{0}","name":"{1}","dob":null,"gender":null,"identityNumber":null,"mobilePhone":null,"email":null,"facebook":null,"address":null,"LocationName":"","WardName":"","note":null,"branchId":{2},"profilePictures":[],"departmentId":null,"jobTitleId":null,"userId":null,"tenantId":2,"temploc":"","tempw":"","workBranchIds":[{2}],"isNotUpdateUserId":false}}    ${ma_nv}    ${ten_nv}    ${get_branch_id}
     ${liststring_deductionRuleValueDetails}    Set Variable    needdel
     FOR    ${item_ten_giam_tru}    ${item_giatri_giamtru}    ${item_apdung_giamtru}      IN ZIP
     ...   ${list_ten_giam_tru}     ${list_giatri_giamtru}       ${list_apdung_giamtru}
@@ -210,11 +210,11 @@ Add employee and set salary by shift and deduction thr API
         ${value}    Set Variable If    ${item_giatri_giamtru}>1000    ${item_giatri_giamtru}   null
         ${valueRatio}      Set Variable If    ${item_giatri_giamtru}<1000    ${item_giatri_giamtru}   null
         ${type}      Set Variable If    ${item_giatri_giamtru}>1000 and '${item_apdung_giamtru}'=='yes'      1    null
-        ${payload_each_deduction}    Format String   {{"deductionId":{0},"value":{1},"valueRatio":{2},"type":{3}}}    ${get_giamtru_id}        ${value}    ${valueRatio}    ${type}
+        ${payload_each_deduction}    StringFormat.Format String   {{"deductionId":{0},"value":{1},"valueRatio":{2},"type":{3}}}    ${get_giamtru_id}        ${value}    ${valueRatio}    ${type}
         ${liststring_deductionRuleValueDetails}    Catenate    SEPARATOR=,    ${liststring_deductionRuleValueDetails}    ${payload_each_deduction}
     END
     ${liststring_deductionRuleValueDetails}    Replace String    ${liststring_deductionRuleValueDetails}    needdel,    ${EMPTY}    count=1
-    ${data_payRate}    Format String  {{"salaryPeriod":5,"payRateTemplateId":null,"mainSalaryRuleValue":{{"mainSalaryValueDetails":[{{"shiftId":0,"default":{0},"rank":0,"mainSalaryHolidays":[{{"moneyTypes":2,"type":6,"value":100,"isApply":false,"sort":0}},{{"moneyTypes":2,"type":0,"value":100,"isApply":false,"sort":1}},{{"moneyTypes":{1},"type":8,"value":{2},"isApply":true,"sort":2}},{{"moneyTypes":{3},"type":9,"value":{4},"isApply":true,"sort":3}}]}}],"type":2}},"overtimeSalaryRuleValue":null,"commissionSalaryRuleValue":null,"allowanceRuleValue":null,"deductionRuleValue":{{"deductionRuleValueDetails":[{5}]}}}}     ${input_mucluong_theoca}    ${moneytype_ngaynghi}     ${input_luong_ngaynghi}     ${moneytype_ngayle}     ${input_luong_ngayle}      ${liststring_deductionRuleValueDetails}
+    ${data_payRate}    StringFormat.Format String  {{"salaryPeriod":5,"payRateTemplateId":null,"mainSalaryRuleValue":{{"mainSalaryValueDetails":[{{"shiftId":0,"default":{0},"rank":0,"mainSalaryHolidays":[{{"moneyTypes":2,"type":6,"value":100,"isApply":false,"sort":0}},{{"moneyTypes":2,"type":0,"value":100,"isApply":false,"sort":1}},{{"moneyTypes":{1},"type":8,"value":{2},"isApply":true,"sort":2}},{{"moneyTypes":{3},"type":9,"value":{4},"isApply":true,"sort":3}}]}}],"type":2}},"overtimeSalaryRuleValue":null,"commissionSalaryRuleValue":null,"allowanceRuleValue":null,"deductionRuleValue":{{"deductionRuleValueDetails":[{5}]}}}}     ${input_mucluong_theoca}    ${moneytype_ngaynghi}     ${input_luong_ngaynghi}     ${moneytype_ngayle}     ${input_luong_ngayle}      ${liststring_deductionRuleValueDetails}
     Log    ${data_employee}
     Log    ${data_payRate}
     ${payload}    Create Dictionary    employee=${data_employee}     payRate=${data_payRate}
@@ -237,8 +237,8 @@ Add employee and set salary by shift and over time thr API
     ${moneytype_ot_ngaythuong}   Set Variable If    ${input_ot_ngaythuong}>1000    1       2
     ${moneytype_ot_ngaynghi}   Set Variable If    ${input_ot_ngaynghi}>1000    1       2
     ${moneytype_ot_ngayle}   Set Variable If    ${input_ot_ngayle}>1000    1       2
-    ${data_employee}    Format String    {{"id":0,"code":"{0}","name":"{1}","dob":null,"gender":null,"identityNumber":null,"mobilePhone":null,"email":null,"facebook":null,"address":null,"LocationName":"","WardName":"","note":null,"branchId":{2},"profilePictures":[],"departmentId":null,"jobTitleId":null,"userId":null,"tenantId":2,"temploc":"","tempw":"","workBranchIds":[{2}],"isNotUpdateUserId":false}}    ${ma_nv}    ${ten_nv}    ${get_branch_id}
-    ${data_payRate}    Format String  {{"salaryPeriod":5,"payRateTemplateId":null,"mainSalaryRuleValue":{{"mainSalaryValueDetails":[{{"shiftId":0,"default":{0},"rank":0,"mainSalaryHolidays":[{{"moneyTypes":2,"type":6,"value":100,"isApply":false,"sort":0}},{{"moneyTypes":2,"type":0,"value":100,"isApply":false,"sort":1}},{{"moneyTypes":{1},"type":8,"value":{2},"isApply":true,"sort":2}},{{"moneyTypes":{3},"type":9,"value":{4},"isApply":true,"sort":3}}]}}],"type":2}},"overtimeSalaryRuleValue":{{"overtimeSalaryDays":[{{"value":{5},"moneyTypes":{6},"type":7,"isApply":true,"sort":0}},{{"value":200,"moneyTypes":2,"type":6,"isApply":false,"sort":1}},{{"value":200,"moneyTypes":2,"type":0,"isApply":false,"sort":2}},{{"value":{7},"moneyTypes":{8},"type":8,"isApply":true,"sort":3}},{{"value":{9},"moneyTypes":{10},"type":9,"isApply":true,"sort":4}}]}},"commissionSalaryRuleValue":null,"allowanceRuleValue":null,"deductionRuleValue":{{"deductionRuleValueDetails":[]}}}}    ${input_mucluong_theoca}    ${moneytype_ngaynghi}     ${input_luong_ngaynghi}     ${moneytype_ngayle}     ${input_luong_ngayle}      ${input_ot_ngaythuong}     ${moneytype_ot_ngaythuong}    ${input_ot_ngaynghi}     ${moneytype_ot_ngaynghi}      ${input_ot_ngayle}    ${moneytype_ot_ngayle}
+    ${data_employee}    StringFormat.Format String    {{"id":0,"code":"{0}","name":"{1}","dob":null,"gender":null,"identityNumber":null,"mobilePhone":null,"email":null,"facebook":null,"address":null,"LocationName":"","WardName":"","note":null,"branchId":{2},"profilePictures":[],"departmentId":null,"jobTitleId":null,"userId":null,"tenantId":2,"temploc":"","tempw":"","workBranchIds":[{2}],"isNotUpdateUserId":false}}    ${ma_nv}    ${ten_nv}    ${get_branch_id}
+    ${data_payRate}    StringFormat.Format String  {{"salaryPeriod":5,"payRateTemplateId":null,"mainSalaryRuleValue":{{"mainSalaryValueDetails":[{{"shiftId":0,"default":{0},"rank":0,"mainSalaryHolidays":[{{"moneyTypes":2,"type":6,"value":100,"isApply":false,"sort":0}},{{"moneyTypes":2,"type":0,"value":100,"isApply":false,"sort":1}},{{"moneyTypes":{1},"type":8,"value":{2},"isApply":true,"sort":2}},{{"moneyTypes":{3},"type":9,"value":{4},"isApply":true,"sort":3}}]}}],"type":2}},"overtimeSalaryRuleValue":{{"overtimeSalaryDays":[{{"value":{5},"moneyTypes":{6},"type":7,"isApply":true,"sort":0}},{{"value":200,"moneyTypes":2,"type":6,"isApply":false,"sort":1}},{{"value":200,"moneyTypes":2,"type":0,"isApply":false,"sort":2}},{{"value":{7},"moneyTypes":{8},"type":8,"isApply":true,"sort":3}},{{"value":{9},"moneyTypes":{10},"type":9,"isApply":true,"sort":4}}]}},"commissionSalaryRuleValue":null,"allowanceRuleValue":null,"deductionRuleValue":{{"deductionRuleValueDetails":[]}}}}    ${input_mucluong_theoca}    ${moneytype_ngaynghi}     ${input_luong_ngaynghi}     ${moneytype_ngayle}     ${input_luong_ngayle}      ${input_ot_ngaythuong}     ${moneytype_ot_ngaythuong}    ${input_ot_ngaynghi}     ${moneytype_ot_ngaynghi}      ${input_ot_ngayle}    ${moneytype_ot_ngayle}
     Log    ${data_employee}
     Log    ${data_payRate}
     ${payload}    Create Dictionary    employee=${data_employee}     payRate=${data_payRate}
@@ -261,8 +261,8 @@ Add employee and set salary by shift and over time bay day thr API
     ${moneytype_ot_ngaythuong}   Set Variable If    ${input_ot_ngaythuong}>1000    1       2
     ${moneytype_ot_ngaynghi}   Set Variable If    ${input_ot_ngaynghi}>1000    1       2
     ${moneytype_ot_ngayle}   Set Variable If    ${input_ot_ngayle}>1000    1       2
-    ${data_employee}    Format String    {{"id":0,"code":"{0}","name":"{1}","dob":null,"gender":null,"identityNumber":null,"mobilePhone":null,"email":null,"facebook":null,"address":null,"LocationName":"","WardName":"","note":null,"branchId":{2},"profilePictures":[],"departmentId":null,"jobTitleId":null,"userId":null,"tenantId":2,"temploc":"","tempw":"","workBranchIds":[{2}],"isNotUpdateUserId":false}}    ${ma_nv}    ${ten_nv}    ${get_branch_id}
-    ${data_payRate}    Format String  {{"salaryPeriod":5,"payRateTemplateId":null,"mainSalaryRuleValue":{{"mainSalaryValueDetails":[{{"shiftId":0,"default":{0},"rank":0,"mainSalaryHolidays":[{{"moneyTypes":2,"type":6,"value":100,"isApply":false,"sort":0}},{{"moneyTypes":2,"type":0,"value":100,"isApply":false,"sort":1}},{{"moneyTypes":{1},"type":8,"value":{2},"isApply":true,"sort":2}},{{"moneyTypes":{3},"type":9,"value":{4},"isApply":true,"sort":3}}]}}],"type":2}},"overtimeSalaryRuleValue":{{"overtimeSalaryDays":[{{"value":{5},"moneyTypes":{6},"type":7,"isApply":true,"sort":0}},{{"value":200,"moneyTypes":2,"type":6,"isApply":false,"sort":1}},{{"value":200,"moneyTypes":2,"type":0,"isApply":false,"sort":2}},{{"value":{7},"moneyTypes":{8},"type":8,"isApply":true,"sort":3}},{{"value":{9},"moneyTypes":{10},"type":9,"isApply":true,"sort":4}}]}},"commissionSalaryRuleValue":null,"allowanceRuleValue":null,"deductionRuleValue":{{"deductionRuleValueDetails":[]}}}}    ${input_mucluong_theoca}    ${moneytype_ngaynghi}     ${input_luong_ngaynghi}     ${moneytype_ngayle}     ${input_luong_ngayle}      ${input_ot_ngaythuong}     ${moneytype_ot_ngaythuong}    ${input_ot_ngaynghi}     ${moneytype_ot_ngaynghi}      ${input_ot_ngayle}    ${moneytype_ot_ngayle}
+    ${data_employee}    StringFormat.Format String    {{"id":0,"code":"{0}","name":"{1}","dob":null,"gender":null,"identityNumber":null,"mobilePhone":null,"email":null,"facebook":null,"address":null,"LocationName":"","WardName":"","note":null,"branchId":{2},"profilePictures":[],"departmentId":null,"jobTitleId":null,"userId":null,"tenantId":2,"temploc":"","tempw":"","workBranchIds":[{2}],"isNotUpdateUserId":false}}    ${ma_nv}    ${ten_nv}    ${get_branch_id}
+    ${data_payRate}    StringFormat.Format String  {{"salaryPeriod":5,"payRateTemplateId":null,"mainSalaryRuleValue":{{"mainSalaryValueDetails":[{{"shiftId":0,"default":{0},"rank":0,"mainSalaryHolidays":[{{"moneyTypes":2,"type":6,"value":100,"isApply":false,"sort":0}},{{"moneyTypes":2,"type":0,"value":100,"isApply":false,"sort":1}},{{"moneyTypes":{1},"type":8,"value":{2},"isApply":true,"sort":2}},{{"moneyTypes":{3},"type":9,"value":{4},"isApply":true,"sort":3}}]}}],"type":2}},"overtimeSalaryRuleValue":{{"overtimeSalaryDays":[{{"value":{5},"moneyTypes":{6},"type":7,"isApply":true,"sort":0}},{{"value":200,"moneyTypes":2,"type":6,"isApply":false,"sort":1}},{{"value":200,"moneyTypes":2,"type":0,"isApply":false,"sort":2}},{{"value":{7},"moneyTypes":{8},"type":8,"isApply":true,"sort":3}},{{"value":{9},"moneyTypes":{10},"type":9,"isApply":true,"sort":4}}]}},"commissionSalaryRuleValue":null,"allowanceRuleValue":null,"deductionRuleValue":{{"deductionRuleValueDetails":[]}}}}    ${input_mucluong_theoca}    ${moneytype_ngaynghi}     ${input_luong_ngaynghi}     ${moneytype_ngayle}     ${input_luong_ngayle}      ${input_ot_ngaythuong}     ${moneytype_ot_ngaythuong}    ${input_ot_ngaynghi}     ${moneytype_ot_ngaynghi}      ${input_ot_ngayle}    ${moneytype_ot_ngayle}
     Log    ${data_employee}
     Log    ${data_payRate}
     ${payload}    Create Dictionary    employee=${data_employee}     payRate=${data_payRate}
@@ -284,8 +284,8 @@ Add employee and set salary by shift and commission thr API
     ${get_value}     Set Variable If     '${input_type}'=='VND'     ${input_giatri}     null
     ${get_value_ratio}     Set Variable If     '${input_type}'=='% Doanh thu'     ${input_giatri}     null
     ${get_commission_id}      Run Keyword If    '${input_type}'=='VND' or '${input_type}'=='% Doanh thu'   Set Variable    null      ELSE      Get commission id    ${input_type}
-    ${data_employee}    Format String   {{"id":0,"code":"{0}","name":"{1}","dob":null,"gender":null,"identityNumber":null,"mobilePhone":null,"email":null,"facebook":null,"address":null,"LocationName":"","WardName":"","note":null,"branchId":{2},"profilePictures":[],"departmentId":null,"jobTitleId":null,"userId":{3},"tenantId":2,"temploc":"","tempw":"","workBranchIds":[{2}],"isNotUpdateUserId":false}}     ${ma_nv}    ${ten_nv}    ${get_branch_id}      ${get_user_id}
-    ${data_payRate}    Format String  {{"salaryPeriod":5,"payRateTemplateId":null,"mainSalaryRuleValue":{{"mainSalaryValueDetails":[{{"shiftId":0,"default":{0},"rank":0,"mainSalaryHolidays":[{{"moneyTypes":2,"type":6,"value":100,"isApply":false,"sort":0}},{{"moneyTypes":2,"type":0,"value":100,"isApply":false,"sort":1}},{{"moneyTypes":2,"type":8,"value":100,"isApply":true,"sort":2}},{{"moneyTypes":2,"type":9,"value":100,"isApply":true,"sort":3}}]}}],"type":2}},"overtimeSalaryRuleValue":null,"commissionSalaryRuleValue":{{"type":1,"commissionSalaryRuleValueDetails":[{{"commissionLevel":{1},"commissionTableId":{2},"value":{3},"valueRatio":{4}}}]}},"allowanceRuleValue":null,"deductionRuleValue":{{"deductionRuleValueDetails":[]}}}}    ${input_mucluong_theoca}    ${input_doanhthu}     ${get_commission_id}     ${get_value}     ${get_value_ratio}
+    ${data_employee}    StringFormat.Format String   {{"id":0,"code":"{0}","name":"{1}","dob":null,"gender":null,"identityNumber":null,"mobilePhone":null,"email":null,"facebook":null,"address":null,"LocationName":"","WardName":"","note":null,"branchId":{2},"profilePictures":[],"departmentId":null,"jobTitleId":null,"userId":{3},"tenantId":2,"temploc":"","tempw":"","workBranchIds":[{2}],"isNotUpdateUserId":false}}     ${ma_nv}    ${ten_nv}    ${get_branch_id}      ${get_user_id}
+    ${data_payRate}    StringFormat.Format String  {{"salaryPeriod":5,"payRateTemplateId":null,"mainSalaryRuleValue":{{"mainSalaryValueDetails":[{{"shiftId":0,"default":{0},"rank":0,"mainSalaryHolidays":[{{"moneyTypes":2,"type":6,"value":100,"isApply":false,"sort":0}},{{"moneyTypes":2,"type":0,"value":100,"isApply":false,"sort":1}},{{"moneyTypes":2,"type":8,"value":100,"isApply":true,"sort":2}},{{"moneyTypes":2,"type":9,"value":100,"isApply":true,"sort":3}}]}}],"type":2}},"overtimeSalaryRuleValue":null,"commissionSalaryRuleValue":{{"type":1,"commissionSalaryRuleValueDetails":[{{"commissionLevel":{1},"commissionTableId":{2},"value":{3},"valueRatio":{4}}}]}},"allowanceRuleValue":null,"deductionRuleValue":{{"deductionRuleValueDetails":[]}}}}    ${input_mucluong_theoca}    ${input_doanhthu}     ${get_commission_id}     ${get_value}     ${get_value_ratio}
     Log    ${data_employee}
     Log    ${data_payRate}
     ${payload}    Create Dictionary    employee=${data_employee}     payRate=${data_payRate}
@@ -305,7 +305,7 @@ Add employee and set salary by the working hour thr API
     ${get_branch_id}      Get BranchID by BranchName    ${input_branch}
     ${moneytype_ngaynghi}   Set Variable If    ${input_luong_ngaynghi}>1000    1       2
     ${moneytype_ngayle}   Set Variable If    ${input_luong_ngayle}>1000    1       2
-    ${data_employee}    Format String    {{"id":0,"code":"{0}","name":"{1}","dob":null,"gender":null,"identityNumber":null,"mobilePhone":null,"email":null,"facebook":null,"address":null,"LocationName":"","WardName":"","note":null,"branchId":{2},"profilePictures":[],"departmentId":null,"jobTitleId":null,"userId":null,"tenantId":2,"temploc":"","tempw":"","workBranchIds":[{2}],"isNotUpdateUserId":false}}    ${ma_nv}    ${ten_nv}    ${get_branch_id}
+    ${data_employee}    StringFormat.Format String    {{"id":0,"code":"{0}","name":"{1}","dob":null,"gender":null,"identityNumber":null,"mobilePhone":null,"email":null,"facebook":null,"address":null,"LocationName":"","WardName":"","note":null,"branchId":{2},"profilePictures":[],"departmentId":null,"jobTitleId":null,"userId":null,"tenantId":2,"temploc":"","tempw":"","workBranchIds":[{2}],"isNotUpdateUserId":false}}    ${ma_nv}    ${ten_nv}    ${get_branch_id}
     #
     ${liststring_allowanceRuleValueDetails}    Set Variable    needdel
     FOR    ${item_ten_phu_cap}    ${item_giatri_phucap}    ${item_apdung_phucap}      IN ZIP
@@ -314,7 +314,7 @@ Add employee and set salary by the working hour thr API
         ${value}    Set Variable If    ${item_giatri_phucap}>1000    ${item_giatri_phucap}   null
         ${valueRatio}      Set Variable If    ${item_giatri_phucap}<1000    ${item_giatri_phucap}   null
         ${type}      Set Variable If    ${item_giatri_phucap}>1000 and '${item_apdung_phucap}'=='yes'      1    null
-        ${payload_each_allowance}    Format String    {{"allowanceId":{0},"value":{1},"valueRatio":{2},"type":{3}}}    ${get_phucap_id}        ${value}    ${valueRatio}    ${type}
+        ${payload_each_allowance}    StringFormat.Format String    {{"allowanceId":{0},"value":{1},"valueRatio":{2},"type":{3}}}    ${get_phucap_id}        ${value}    ${valueRatio}    ${type}
         ${liststring_allowanceRuleValueDetails}    Catenate    SEPARATOR=,    ${liststring_allowanceRuleValueDetails}    ${payload_each_allowance}
     END
     ${liststring_allowanceRuleValueDetails}    Replace String    ${liststring_allowanceRuleValueDetails}    needdel,    ${EMPTY}    count=1
@@ -327,13 +327,13 @@ Add employee and set salary by the working hour thr API
         ${value}    Set Variable If    ${item_giatri_giamtru}>1000    ${item_giatri_giamtru}   null
         ${valueRatio}      Set Variable If    ${item_giatri_giamtru}<1000    ${item_giatri_giamtru}   null
         ${type}      Set Variable If    ${item_giatri_giamtru}>1000 and '${item_apdung_giamtru}'=='yes'      1    null
-        ${payload_each_deduction}    Format String   {{"deductionId":{0},"value":{1},"valueRatio":{2},"type":{3}}}    ${get_giamtru_id}        ${value}    ${valueRatio}    ${type}
+        ${payload_each_deduction}    StringFormat.Format String   {{"deductionId":{0},"value":{1},"valueRatio":{2},"type":{3}}}    ${get_giamtru_id}        ${value}    ${valueRatio}    ${type}
         ${liststring_deductionRuleValueDetails}    Catenate    SEPARATOR=,    ${liststring_deductionRuleValueDetails}    ${payload_each_deduction}
     END
     {liststring_deductionRuleValueDetails}    Replace String    ${liststring_deductionRuleValueDetails}    needdel,    ${EMPTY}    count=1
     Log    ${liststring_deductionRuleValueDetails}
     #
-    ${data_payRate}    Format String  {{"salaryPeriod":5,"payRateTemplateId":null,"mainSalaryRuleValue":{{"mainSalaryValueDetails":[{{"shiftId":0,"default":{0},"rank":0,"mainSalaryHolidays":[{{"moneyTypes":2,"type":6,"value":100,"isApply":false,"sort":0}},{{"moneyTypes":2,"type":0,"value":100,"isApply":false,"sort":1}},{{"moneyTypes":{1},"type":8,"value":{2},"isApply":true,"sort":2}},{{"moneyTypes":{3},"type":9,"value":{4},"isApply":true,"sort":3}}]}}],"type":1}},"overtimeSalaryRuleValue":null,"commissionSalaryRuleValue":null,"allowanceRuleValue":{{"allowanceRuleValueDetails":[{5}]}},"deductionRuleValue":{{"deductionRuleValueDetails":[{6}]}}}}     ${input_mucluong_theogio}    ${moneytype_ngaynghi}     ${input_luong_ngaynghi}     ${moneytype_ngayle}     ${input_luong_ngayle}     ${liststring_allowanceRuleValueDetails}   ${liststring_deductionRuleValueDetails}
+    ${data_payRate}    StringFormat.Format String  {{"salaryPeriod":5,"payRateTemplateId":null,"mainSalaryRuleValue":{{"mainSalaryValueDetails":[{{"shiftId":0,"default":{0},"rank":0,"mainSalaryHolidays":[{{"moneyTypes":2,"type":6,"value":100,"isApply":false,"sort":0}},{{"moneyTypes":2,"type":0,"value":100,"isApply":false,"sort":1}},{{"moneyTypes":{1},"type":8,"value":{2},"isApply":true,"sort":2}},{{"moneyTypes":{3},"type":9,"value":{4},"isApply":true,"sort":3}}]}}],"type":1}},"overtimeSalaryRuleValue":null,"commissionSalaryRuleValue":null,"allowanceRuleValue":{{"allowanceRuleValueDetails":[{5}]}},"deductionRuleValue":{{"deductionRuleValueDetails":[{6}]}}}}     ${input_mucluong_theogio}    ${moneytype_ngaynghi}     ${input_luong_ngaynghi}     ${moneytype_ngayle}     ${input_luong_ngayle}     ${liststring_allowanceRuleValueDetails}   ${liststring_deductionRuleValueDetails}
     Log    ${data_employee}
     Log    ${data_payRate}
     ${payload}    Create Dictionary    employee=${data_employee}     payRate=${data_payRate}
@@ -351,7 +351,7 @@ Add employee and set salary fixed by the working hour thr API
     [Timeout]   2 mins
     [Arguments]    ${ma_nv}    ${ten_nv}      ${input_branch}   ${input_mucluong_codinh}      ${list_ten_phu_cap}     ${list_giatri_phucap}       ${list_apdung_phucap}   ${list_ten_giam_tru}     ${list_giatri_giamtru}       ${list_apdung_giamtru}
     ${get_branch_id}      Get BranchID by BranchName    ${input_branch}
-    ${data_employee}    Format String    {{"id":0,"code":"{0}","name":"{1}","dob":null,"gender":null,"identityNumber":null,"mobilePhone":null,"email":null,"facebook":null,"address":null,"LocationName":"","WardName":"","note":null,"branchId":{2},"profilePictures":[],"departmentId":null,"jobTitleId":null,"userId":null,"tenantId":2,"temploc":"","tempw":"","workBranchIds":[{2}],"isNotUpdateUserId":false}}    ${ma_nv}    ${ten_nv}    ${get_branch_id}
+    ${data_employee}    StringFormat.Format String    {{"id":0,"code":"{0}","name":"{1}","dob":null,"gender":null,"identityNumber":null,"mobilePhone":null,"email":null,"facebook":null,"address":null,"LocationName":"","WardName":"","note":null,"branchId":{2},"profilePictures":[],"departmentId":null,"jobTitleId":null,"userId":null,"tenantId":2,"temploc":"","tempw":"","workBranchIds":[{2}],"isNotUpdateUserId":false}}    ${ma_nv}    ${ten_nv}    ${get_branch_id}
     #
     ${liststring_allowanceRuleValueDetails}    Set Variable    needdel
     FOR    ${item_ten_phu_cap}    ${item_giatri_phucap}    ${item_apdung_phucap}      IN ZIP
@@ -360,7 +360,7 @@ Add employee and set salary fixed by the working hour thr API
         ${value}    Set Variable If    ${item_giatri_phucap}>1000    ${item_giatri_phucap}   null
         ${valueRatio}      Set Variable If    ${item_giatri_phucap}<1000    ${item_giatri_phucap}   null
         ${type}      Set Variable If    ${item_giatri_phucap}>1000 and '${item_apdung_phucap}'=='yes'      1    null
-        ${payload_each_allowance}    Format String    {{"allowanceId":{0},"value":{1},"valueRatio":{2},"type":{3}}}    ${get_phucap_id}        ${value}    ${valueRatio}    ${type}
+        ${payload_each_allowance}    StringFormat.Format String    {{"allowanceId":{0},"value":{1},"valueRatio":{2},"type":{3}}}    ${get_phucap_id}        ${value}    ${valueRatio}    ${type}
         ${liststring_allowanceRuleValueDetails}    Catenate    SEPARATOR=,    ${liststring_allowanceRuleValueDetails}    ${payload_each_allowance}
     END
     ${liststring_allowanceRuleValueDetails}    Replace String    ${liststring_allowanceRuleValueDetails}    needdel,    ${EMPTY}    count=1
@@ -373,13 +373,13 @@ Add employee and set salary fixed by the working hour thr API
         ${value}    Set Variable If    ${item_giatri_giamtru}>1000    ${item_giatri_giamtru}   null
         ${valueRatio}      Set Variable If    ${item_giatri_giamtru}<1000    ${item_giatri_giamtru}   null
         ${type}      Set Variable If    ${item_giatri_giamtru}>1000 and '${item_apdung_giamtru}'=='yes'      1    null
-        ${payload_each_deduction}    Format String   {{"deductionId":{0},"value":{1},"valueRatio":{2},"type":{3}}}    ${get_giamtru_id}        ${value}    ${valueRatio}    ${type}
+        ${payload_each_deduction}    StringFormat.Format String   {{"deductionId":{0},"value":{1},"valueRatio":{2},"type":{3}}}    ${get_giamtru_id}        ${value}    ${valueRatio}    ${type}
         ${liststring_deductionRuleValueDetails}    Catenate    SEPARATOR=,    ${liststring_deductionRuleValueDetails}    ${payload_each_deduction}
     END
     ${liststring_deductionRuleValueDetails}    Replace String    ${liststring_deductionRuleValueDetails}    needdel,    ${EMPTY}    count=1
     Log    ${liststring_deductionRuleValueDetails}
     #
-    ${data_payRate}    Format String  {{"salaryPeriod":5,"payRateTemplateId":null,"mainSalaryRuleValue":{{"mainSalaryValueDetails":[{{"shiftId":0,"default":{0},"rank":0,"mainSalaryHolidays":[]}}],"type":4}},"overtimeSalaryRuleValue":null,"commissionSalaryRuleValue":null,"allowanceRuleValue":{{"allowanceRuleValueDetails":[{1}]}},"deductionRuleValue":{{"deductionRuleValueDetails":[{2}]}}}}     ${input_mucluong_codinh}        ${liststring_allowanceRuleValueDetails}   ${liststring_deductionRuleValueDetails}
+    ${data_payRate}    StringFormat.Format String  {{"salaryPeriod":5,"payRateTemplateId":null,"mainSalaryRuleValue":{{"mainSalaryValueDetails":[{{"shiftId":0,"default":{0},"rank":0,"mainSalaryHolidays":[]}}],"type":4}},"overtimeSalaryRuleValue":null,"commissionSalaryRuleValue":null,"allowanceRuleValue":{{"allowanceRuleValueDetails":[{1}]}},"deductionRuleValue":{{"deductionRuleValueDetails":[{2}]}}}}     ${input_mucluong_codinh}        ${liststring_allowanceRuleValueDetails}   ${liststring_deductionRuleValueDetails}
     Log    ${data_employee}
     Log    ${data_payRate}
     ${payload}    Create Dictionary    employee=${data_employee}     payRate=${data_payRate}
@@ -400,7 +400,7 @@ Add employee and set salary by standard day thr API
     ${moneytype_ot_ngaythuong}   Set Variable If    ${input_luong_ot_ngaythuong}>1000    1       2
     ${moneytype_ot_ngaynghi}   Set Variable If    ${input_luong_ot_ngaynghi}>1000    1       2
     ${moneytype_ot_ngayle}   Set Variable If    ${input_luong_ot_ngayle}>1000    1       2
-    ${data_employee}    Format String    {{"id":0,"code":"{0}","name":"{1}","dob":null,"gender":null,"identityNumber":null,"mobilePhone":null,"email":null,"facebook":null,"address":null,"LocationName":"","WardName":"","note":null,"branchId":{2},"profilePictures":[],"departmentId":null,"jobTitleId":null,"userId":null,"tenantId":2,"temploc":"","tempw":"","workBranchIds":[{2}],"isNotUpdateUserId":false}}    ${ma_nv}    ${ten_nv}    ${get_branch_id}
+    ${data_employee}    StringFormat.Format String    {{"id":0,"code":"{0}","name":"{1}","dob":null,"gender":null,"identityNumber":null,"mobilePhone":null,"email":null,"facebook":null,"address":null,"LocationName":"","WardName":"","note":null,"branchId":{2},"profilePictures":[],"departmentId":null,"jobTitleId":null,"userId":null,"tenantId":2,"temploc":"","tempw":"","workBranchIds":[{2}],"isNotUpdateUserId":false}}    ${ma_nv}    ${ten_nv}    ${get_branch_id}
     #
     ${liststring_allowanceRuleValueDetails}    Set Variable    needdel
     FOR    ${item_ten_phu_cap}    ${item_giatri_phucap}    ${item_apdung_phucap}      IN ZIP
@@ -409,7 +409,7 @@ Add employee and set salary by standard day thr API
         ${value}    Set Variable If    ${item_giatri_phucap}>1000    ${item_giatri_phucap}   null
         ${valueRatio}      Set Variable If    ${item_giatri_phucap}<1000    ${item_giatri_phucap}   null
         ${type}      Set Variable If    ${item_giatri_phucap}>1000 and '${item_apdung_phucap}'=='yes'      1    null
-        ${payload_each_allowance}    Format String    {{"allowanceId":{0},"value":{1},"valueRatio":{2},"type":{3}}}    ${get_phucap_id}        ${value}    ${valueRatio}    ${type}
+        ${payload_each_allowance}    StringFormat.Format String    {{"allowanceId":{0},"value":{1},"valueRatio":{2},"type":{3}}}    ${get_phucap_id}        ${value}    ${valueRatio}    ${type}
         ${liststring_allowanceRuleValueDetails}    Catenate    SEPARATOR=,    ${liststring_allowanceRuleValueDetails}    ${payload_each_allowance}
     END
     ${liststring_allowanceRuleValueDetails}    Replace String    ${liststring_allowanceRuleValueDetails}    needdel,    ${EMPTY}    count=1
@@ -422,13 +422,13 @@ Add employee and set salary by standard day thr API
         ${value}    Set Variable If    ${item_giatri_giamtru}>1000    ${item_giatri_giamtru}   null
         ${valueRatio}      Set Variable If    ${item_giatri_giamtru}<1000    ${item_giatri_giamtru}   null
         ${type}      Set Variable If    ${item_giatri_giamtru}>1000 and '${item_apdung_giamtru}'=='yes'      1    null
-        ${payload_each_deduction}    Format String   {{"deductionId":{0},"value":{1},"valueRatio":{2},"type":{3}}}    ${get_giamtru_id}        ${value}    ${valueRatio}    ${type}
+        ${payload_each_deduction}    StringFormat.Format String   {{"deductionId":{0},"value":{1},"valueRatio":{2},"type":{3}}}    ${get_giamtru_id}        ${value}    ${valueRatio}    ${type}
         ${liststring_deductionRuleValueDetails}    Catenate    SEPARATOR=,    ${liststring_deductionRuleValueDetails}    ${payload_each_deduction}
     END
     ${liststring_deductionRuleValueDetails}    Replace String    ${liststring_deductionRuleValueDetails}    needdel,    ${EMPTY}    count=1
     Log    ${liststring_deductionRuleValueDetails}
     #
-    ${data_payRate}    Format String  {{"salaryPeriod":5,"payRateTemplateId":null,"mainSalaryRuleValue":{{"mainSalaryValueDetails":[{{"shiftId":0,"default":{0},"rank":0,"mainSalaryHolidays":[]}}],"type":3}},"overtimeSalaryRuleValue":{{"overtimeSalaryDays":[{{"value":{1},"moneyTypes":{2},"type":7,"isApply":true,"sort":0}},{{"value":200,"moneyTypes":2,"type":6,"isApply":false,"sort":1}},{{"value":200,"moneyTypes":2,"type":0,"isApply":false,"sort":2}},{{"value":{3},"moneyTypes":{4},"type":8,"isApply":true,"sort":3}},{{"value":{5},"moneyTypes":{6},"type":9,"isApply":true,"sort":4}}]}},"commissionSalaryRuleValue":null,"allowanceRuleValue":{{"allowanceRuleValueDetails":[{7}]}},"deductionRuleValue":{{"deductionRuleValueDetails":[{8}]}}}}     ${input_mucluong_ngaycong}    ${input_luong_ot_ngaythuong}     ${moneytype_ot_ngaythuong}     ${input_luong_ot_ngaynghi}   ${moneytype_ot_ngaynghi}     ${input_luong_ot_ngayle}       ${moneytype_ot_ngayle}       ${liststring_allowanceRuleValueDetails}   ${liststring_deductionRuleValueDetails}
+    ${data_payRate}    StringFormat.Format String  {{"salaryPeriod":5,"payRateTemplateId":null,"mainSalaryRuleValue":{{"mainSalaryValueDetails":[{{"shiftId":0,"default":{0},"rank":0,"mainSalaryHolidays":[]}}],"type":3}},"overtimeSalaryRuleValue":{{"overtimeSalaryDays":[{{"value":{1},"moneyTypes":{2},"type":7,"isApply":true,"sort":0}},{{"value":200,"moneyTypes":2,"type":6,"isApply":false,"sort":1}},{{"value":200,"moneyTypes":2,"type":0,"isApply":false,"sort":2}},{{"value":{3},"moneyTypes":{4},"type":8,"isApply":true,"sort":3}},{{"value":{5},"moneyTypes":{6},"type":9,"isApply":true,"sort":4}}]}},"commissionSalaryRuleValue":null,"allowanceRuleValue":{{"allowanceRuleValueDetails":[{7}]}},"deductionRuleValue":{{"deductionRuleValueDetails":[{8}]}}}}     ${input_mucluong_ngaycong}    ${input_luong_ot_ngaythuong}     ${moneytype_ot_ngaythuong}     ${input_luong_ot_ngaynghi}   ${moneytype_ot_ngaynghi}     ${input_luong_ot_ngayle}       ${moneytype_ot_ngayle}       ${liststring_allowanceRuleValueDetails}   ${liststring_deductionRuleValueDetails}
     Log    ${data_employee}
     Log    ${data_payRate}
     ${payload}    Create Dictionary    employee=${data_employee}     payRate=${data_payRate}
@@ -450,8 +450,8 @@ Update employee and salary by shift thr API
     ${moneytype_ngaynghi}   Set Variable If    ${input_luong_ngaynghi}>1000    1       2
     ${moneytype_ngayle}   Set Variable If    ${input_luong_ngayle}>1000    1       2
     ${salary_period}      Run Keyword If    '${ky_han_traluong}'=='Hàng tháng'    Set Variable    1     ELSE IF     '${ky_han_traluong}'=='2 lần 1 tháng'    Set Variable    2    ELSE IF     '${ky_han_traluong}'=='Hàng tuần'    Set Variable    3    ELSE IF     '${ky_han_traluong}'=='2 tuần 1 lần'    Set Variable    4    ELSE     Set Variable    5
-    ${data_employee}    Format String    {{"id":{0},"code":"{1}","name":"{2}","identityNumber":"","mobilePhone":"","email":"","facebook":"","address":"","LocationName":"","WardName":"","note":"","branchId":{3},"profilePictures":[],"userId":null,"tenantId":437336,"temploc":"","tempw":"","isNotUpdateUserId":false}}    ${get_emplyee_id}   ${ma_nv}    ${ten_nv}    ${get_branch_id}
-    ${data_payRate}    Format String  {{"salaryPeriod":{5},"payRateTemplateId":0,"mainSalaryRuleValue":{{"mainSalaryValueDetails":[{{"shiftId":0,"default":{0},"rank":0,"mainSalaryHolidays":[{{"moneyTypes":2,"type":6,"value":100,"isApply":false,"sort":0}},{{"moneyTypes":2,"type":0,"value":100,"isApply":false,"sort":1}},{{"moneyTypes":{1},"type":8,"value":{2},"isApply":true,"sort":2}},{{"moneyTypes":{3},"type":9,"value":{4},"isApply":true,"sort":3}}]}}],"type":2}},"overtimeSalaryRuleValue":null,"commissionSalaryRuleValue":null,"allowanceRuleValue":null,"deductionRuleValue":{{"deductionRuleValueDetails":[]}}}}     ${input_mucluong_theoca}    ${moneytype_ngaynghi}     ${input_luong_ngaynghi}     ${moneytype_ngayle}     ${input_luong_ngayle}      ${salary_period}
+    ${data_employee}    StringFormat.Format String    {{"id":{0},"code":"{1}","name":"{2}","identityNumber":"","mobilePhone":"","email":"","facebook":"","address":"","LocationName":"","WardName":"","note":"","branchId":{3},"profilePictures":[],"userId":null,"tenantId":437336,"temploc":"","tempw":"","isNotUpdateUserId":false}}    ${get_emplyee_id}   ${ma_nv}    ${ten_nv}    ${get_branch_id}
+    ${data_payRate}    StringFormat.Format String  {{"salaryPeriod":{5},"payRateTemplateId":0,"mainSalaryRuleValue":{{"mainSalaryValueDetails":[{{"shiftId":0,"default":{0},"rank":0,"mainSalaryHolidays":[{{"moneyTypes":2,"type":6,"value":100,"isApply":false,"sort":0}},{{"moneyTypes":2,"type":0,"value":100,"isApply":false,"sort":1}},{{"moneyTypes":{1},"type":8,"value":{2},"isApply":true,"sort":2}},{{"moneyTypes":{3},"type":9,"value":{4},"isApply":true,"sort":3}}]}}],"type":2}},"overtimeSalaryRuleValue":null,"commissionSalaryRuleValue":null,"allowanceRuleValue":null,"deductionRuleValue":{{"deductionRuleValueDetails":[]}}}}     ${input_mucluong_theoca}    ${moneytype_ngaynghi}     ${input_luong_ngaynghi}     ${moneytype_ngayle}     ${input_luong_ngayle}      ${salary_period}
     Log    ${data_employee}
     Log    ${data_payRate}
     ${payload}    Create Dictionary    employee=${data_employee}     payRate=${data_payRate}
@@ -477,11 +477,11 @@ Get document type and value in Tab No luong nhan vien
     [Arguments]    ${input_ma_nv}    ${input_ma_phieu}
     [Timeout]    5 mins
     ${get_nv_id}      Get employee id thr API    ${input_ma_nv}
-    ${endpoint_tab_noluong}    Format String    ${endpoint_tab_noluong_nhanvien}    ${get_nv_id}
+    ${endpoint_tab_noluong}    StringFormat.Format String    ${endpoint_tab_noluong_nhanvien}    ${get_nv_id}
     ${get_resp}     Get Request and return body    ${endpoint_tab_noluong}
-    ${jsonpath_trangthai_phieuluong}    Format String    $..Data[?(@.DocumentCode=="{0}")].DocumentType    ${input_ma_phieu}
-    ${jsonpath_giatri_phieuluong}    Format String    $..Data[?(@.DocumentCode=="{0}")].Value    ${input_ma_phieu}
-    ${jsonpath_duno}    Format String    $..Data[?(@.DocumentCode=="{0}")].Balance    ${input_ma_phieu}
+    ${jsonpath_trangthai_phieuluong}    StringFormat.Format String    $..Data[?(@.DocumentCode=="{0}")].DocumentType    ${input_ma_phieu}
+    ${jsonpath_giatri_phieuluong}    StringFormat.Format String    $..Data[?(@.DocumentCode=="{0}")].Value    ${input_ma_phieu}
+    ${jsonpath_duno}    StringFormat.Format String    $..Data[?(@.DocumentCode=="{0}")].Balance    ${input_ma_phieu}
     ${get_trangthai_phieuluong}     Get data from response json    ${get_resp}    ${jsonpath_trangthai_phieuluong}
     ${get_giatri_phieuluong}     Get data from response json    ${get_resp}    ${jsonpath_giatri_phieuluong}
     ${get_duno}      Get data from response json      ${get_resp}    ${jsonpath_duno}
@@ -491,11 +491,11 @@ Get Emplyee Debt from API
     [Arguments]    ${input_ma_nv}    ${input_ma_phieu}    ${input_tientra_nv}
     [Timeout]    5 mins
     ${get_nv_id}      Get employee id thr API    ${input_ma_nv}
-    ${endpoint_tab_noluong}    Format String    ${endpoint_tab_noluong_nhanvien}    ${get_nv_id}
-    ${jsonpath_duno}    Format String    $..Data[?(@.Code=="{0}")].Balance    ${input_ma_phieu}
-    ${jsonpath_tongban_trutrahang}    Format String    $..Data[?(@.Code=="{0}")].TotalRevenue    ${input_ma_kh}
+    ${endpoint_tab_noluong}    StringFormat.Format String    ${endpoint_tab_noluong_nhanvien}    ${get_nv_id}
+    ${jsonpath_duno}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Balance    ${input_ma_phieu}
+    ${jsonpath_tongban_trutrahang}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].TotalRevenue    ${input_ma_kh}
     ${actual_code_thanhtoan}    Set Variable If    '${input_khach_tt}' == '0'    ${input_ma_hd}    ${document_code_if_paid}
-    ${jsonpath_no}    Format String    $..Data[?(@.DocumentCode == '{0}')].Balance    ${actual_code_thanhtoan}
+    ${jsonpath_no}    StringFormat.Format String    $..Data[?(@.DocumentCode == '{0}')].Balance    ${actual_code_thanhtoan}
     ${get_no}    Get data from response json    ${get_resp}    ${jsonpath_no}
     ${get_tongban}    Get data from response json    ${get_resp}    ${jsonpath_tongban}
     ${get_tongban_tru_trahang}    Get data from response json    ${get_resp}    ${jsonpath_tongban_trutrahang}
@@ -505,7 +505,7 @@ Get all pay slip by employee thr API
     [Timeout]     2 mins
     [Arguments]     ${ma_nhan_vien}
     ${get_nv_id}      Get employee id thr API    ${ma_nhan_vien}
-    ${endpoint_phieuluong_nv}      Format String       ${endpoint_phieuluong_nv}    ${get_nv_id}
+    ${endpoint_phieuluong_nv}      StringFormat.Format String       ${endpoint_phieuluong_nv}    ${get_nv_id}
     ${resp}  Get Request and return body by other url    ${TIMESHEET_API}    ${endpoint_phieuluong_nv}
     ${get_list_phieu}    Get raw data from response json    ${resp}    $..result..data..code
     Return From Keyword    ${get_list_phieu}
@@ -513,7 +513,7 @@ Get all pay slip by employee thr API
 Create payslip payment for employee and return code thr API
     [Arguments]     ${input_ma_nv}     ${input_thanhtoan}   ${input_branch_id}
     ${get_nv_id}      Get employee id thr API    ${input_ma_nv}
-    ${payload}    Format String  {{"PayslipPayments":[{{"AccountId":0,"BranchId":{0},"Amount":{1},"EmployeeId":{2},"EmployeeName":"abcd","EmployeeCode":"NV000010","Method":"Cash","TransDate":""}}],"Paysheets":[]}}      ${input_branch_id}      ${input_thanhtoan}      ${get_nv_id}
+    ${payload}    StringFormat.Format String  {{"PayslipPayments":[{{"AccountId":0,"BranchId":{0},"Amount":{1},"EmployeeId":{2},"EmployeeName":"abcd","EmployeeCode":"NV000010","Method":"Cash","TransDate":""}}],"Paysheets":[]}}      ${input_branch_id}      ${input_thanhtoan}      ${get_nv_id}
     Log    ${payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=UTF-8    accept=application/json, text/plain, */*     branchid=${input_branch_id}     retailer=${RETAILER_NAME}
     Log     ${headers}

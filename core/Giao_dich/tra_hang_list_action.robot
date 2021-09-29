@@ -25,8 +25,8 @@ Search return by customer info
 
 Validate return by customer infor
     [Arguments]    ${return_code}    ${cus_code}    ${cus_name}
-    ${str_ma_phieu}     Format String    ${ma_phieu}    ${return_code}
-    ${str_khach_hang}     Format String    ${khach_hang}    ${cus_code}    ${cus_name}
+    ${str_ma_phieu}     StringFormat.Format String    ${ma_phieu}    ${return_code}
+    ${str_khach_hang}     StringFormat.Format String    ${khach_hang}    ${cus_code}    ${cus_name}
     Wait Until Element Is Visible    ${str_ma_phieu}     5s
     Wait Until Element Is Visible    ${str_khach_hang}    5s
     Wait Until Element Is Visible    ${button_th_luu}    5s

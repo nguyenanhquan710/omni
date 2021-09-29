@@ -16,7 +16,7 @@ Assert Thanh tien
     [Arguments]    ${input_soluong}    ${input_gia}
     [Timeout]    15 seconds
     ${result_thanhtien}    Multiplication    ${input_soluong}    ${input_gia}
-    ${get_bh_thanhtien}    Format String    ${cell_bh_thanhtien}    1
+    ${get_bh_thanhtien}    StringFormat.Format String    ${cell_bh_thanhtien}    1
     ${gettext_bh_thanhtien}    Get Text    ${get_bh_thanhtien}
     ${get_bh_thanhtien}    Convert Any To Number    ${gettext_bh_thanhtien}
     Should Be Equal As Numbers    ${get_bh_thanhtien}    ${result_thanhtien}
@@ -73,7 +73,7 @@ Assert Thanh tien if discount product price VND
     [Timeout]    15 seconds
     ${result_price_afterdiscount}    Price after % discount
     ${result_thanhtien}    Multiplication    ${input_soluong}    ${input_giam}
-    ${get_bh_thanhtien}    Format String    ${cell_bh_thanhtien}    1
+    ${get_bh_thanhtien}    StringFormat.Format String    ${cell_bh_thanhtien}    1
     ${gettext_bh_thanhtien}    Get Text    ${get_bh_thanhtien}
     ${get_bh_thanhtien}    Convert Any To Number    ${gettext_bh_thanhtien}
     Should Be Equal As Numbers    ${get_bh_thanhtien}    ${result_thanhtien}
@@ -556,8 +556,8 @@ Computation list price and result discount incase discount by product code
     ${list_newprice}    Create List
     ${list_result_ggsp}    Create List
     FOR    ${item_pr}    ${item_ggsp}    IN ZIP    ${list_pr}    ${list_ggsp}
-        ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
-        ${jsonpath_giaban}    Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${item_pr}
+        ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+        ${jsonpath_giaban}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${item_pr}
         ${giaban}    Get data from API    ${endpoint_pr}    ${jsonpath_giaban}
         ${result_ggsp}    Run Keyword If    0 < ${item_ggsp} < 100    Convert % discount to VND    ${giaban}    ${item_ggsp}
         ...    ELSE    Set Variable    ${item_ggsp}

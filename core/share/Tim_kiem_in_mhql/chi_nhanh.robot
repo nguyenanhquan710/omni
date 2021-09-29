@@ -11,12 +11,12 @@ ${button_delete_any_chinnhanh}    //h3[text()='Chi nhánh ']/..//div[@class='k-m
 Select Branch
     [Arguments]    ${input_chinhanh}
     Click Element    ${box_chi_nhanh}
-    ${select_chinhanh}    Format String    ${item_in_chinhanh}    ${input_chinhanh}
+    ${select_chinhanh}    StringFormat.Format String    ${item_in_chinhanh}    ${input_chinhanh}
     Click Element    ${select_chinhanh}
 
 Delete recent branch and select another
     [Arguments]    ${input_chinhanh}
     Click Element    ${button_delete_any_chinnhanh}
     Click Element    ${box_chi_nhanh}
-    ${chinhanh_selected}    Format String    ${item_in_chinhanh}    ${input_chinhanh}
+    ${chinhanh_selected}    StringFormat.Format String    ${item_in_chinhanh}    ${input_chinhanh}
     Click Element    ${chinhanh_selected}

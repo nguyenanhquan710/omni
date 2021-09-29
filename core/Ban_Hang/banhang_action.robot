@@ -54,7 +54,7 @@ Input serial number by input to textbox Nhap serial
     Wait Until Page Contains Element    ${textbox_nhap_serial}    30s
     Wait Until Keyword Succeeds    3 times    20 s    Input data    ${textbox_nhap_serial}    ${input_serial_num}
     #Wait Until Page Contains Element    ${cell_serial_imei}    30s
-    #${cell_serial_imei}    Format String    ${cell_serial_imei}    ${input_serial_num}
+    #${cell_serial_imei}    StringFormat.Format String    ${cell_serial_imei}    ${input_serial_num}
     #Wait Until Page Contains Element    ${cell_serial_imei}    30s
     #Wait Until Keyword Succeeds    3 times    20 s    Click Element JS    ${cell_serial_imei}
     #Press Key    ${textbox_nhap_serial}    ${ENTER_KEY}
@@ -70,13 +70,13 @@ Input Customer and validate
     Wait Until Page Contains Element    ${textbox_bh_search_khachhang}    1 min
     Wait Until Keyword Succeeds    3 times    3 s    Input Customer to Customer textbox    ${input_bh_khachhang}
     Click Element JS    ${cell_khachhang}
-    ${xpath_customer_inplace_byname}    Format String    ${cell_auto_complete_customer}    ${customer_name}
+    ${xpath_customer_inplace_byname}    StringFormat.Format String    ${cell_auto_complete_customer}    ${customer_name}
     Wait Until Element Is Enabled    ${xpath_customer_inplace_byname}
 
 Select to unit
     [Arguments]    ${ten_unit}
     Click Element JS    ${cell_bh_unit}
-    ${item_unit}    Format String    ${item_unit_in_list}    ${ten_unit}
+    ${item_unit}    StringFormat.Format String    ${item_unit_in_list}    ${ten_unit}
     log    ${item_unit}
     Wait Until Page Contains Element    ${item_unit}    1min
     Click Element JS    ${item_unit}
@@ -124,7 +124,7 @@ Input bang gia and wait bang gia is visible
     [Arguments]    ${input_ten_banggia}
     Wait Until Page Contains Element    ${textbox_banggia}    20s
     Input Text    ${textbox_banggia}    ${input_ten_banggia}
-    ${item_banggia}    Format String    ${item_banggia_in_dropdow}    ${input_ten_banggia}
+    ${item_banggia}    StringFormat.Format String    ${item_banggia_in_dropdow}    ${input_ten_banggia}
     Wait Until Page Contains Element    ${item_banggia}    20s
     Click Element JS    ${item_banggia}
 
@@ -219,7 +219,7 @@ Adding line and input imeis
     ${index_line_imei}    Set Variable    -1
     FOR    ${item_quan}    ${item_list_remain_imeis}    IN ZIP    ${list_remain_quan}    ${list_remain_imeis}
         ${index_line_imei}    Evaluate    ${index_line_imei} + 1
-        ${textbox_input_imei_by_line_format}    Format String    ${textbox_input_imei_by_line}    ${productid}    ${index_line_imei}
+        ${textbox_input_imei_by_line_format}    StringFormat.Format String    ${textbox_input_imei_by_line}    ${productid}    ${index_line_imei}
         Set Focus To Element    ${textbox_input_imei_by_line_format}
         ${lastest_num}    Input list imei and return lastest number    ${textbox_input_imei_by_line_format}    ${item_serial_in_dropdown}    ${tag_single_imei_mhbh}    ${item_quan}
         ...    ${item_list_remain_imeis}    ${lastest_num}
@@ -236,7 +236,7 @@ Adding line and input quantity
     Click adding button in first row    ${product_code}    ${adding_row_number}
     FOR    ${item_num}    IN    @{list_remain_quan}
         ${index_line}    Evaluate    ${index_line} + 1
-        ${textbox_input_quan_by_line}    Format String    ${textbox_quantity_by_line}    ${productid}    ${index_line}
+        ${textbox_input_quan_by_line}    StringFormat.Format String    ${textbox_quantity_by_line}    ${productid}    ${index_line}
         Input data    ${textbox_input_quan_by_line}    ${item_num}
     END
     ${lastest_num}    sum    ${adding_row_number}    ${lastest_num}
@@ -245,7 +245,7 @@ Adding line and input quantity
 Click adding button in first row
     [Arguments]    ${product_code}    ${adding_row_quantity}
     FOR    ${item_row}    IN RANGE    ${adding_row_quantity}
-        ${button_add_row_infirstline}    Format String    ${button_add_row_infirstline}    ${product_code}
+        ${button_add_row_infirstline}    StringFormat.Format String    ${button_add_row_infirstline}    ${product_code}
         Click Element JS    ${button_add_row_infirstline}
     END
 
@@ -372,7 +372,7 @@ Adding line and input imei
     Click adding button in first row    ${product_code}    ${adding_row_number}
     FOR    ${item_num}    IN    @{list_remain_quan}
         ${index_line}    Evaluate    ${index_line} + 1
-        ${textbox_input_quan_by_line}    Format String    ${textbox_quantity_by_line}    ${productid}    ${index_line}
+        ${textbox_input_quan_by_line}    StringFormat.Format String    ${textbox_quantity_by_line}    ${productid}    ${index_line}
         ${lastest_num}    Input number and validate data    ${textbox_input_quan_by_line}    ${item_num}    ${lastest_num}    ${cell_lastest_number}
     END
     Return From Keyword    ${lastest_num}
@@ -533,7 +533,7 @@ Select promotion
     [Arguments]    ${promo_name}
     Wait Until Element Is Visible    ${button_promo}
     Click Element JS    ${button_promo}
-    ${checkbox_promo_to_select}    Format String    ${checkbox_promo_by_promoname}    ${promo_name}
+    ${checkbox_promo_to_select}    StringFormat.Format String    ${checkbox_promo_by_promoname}    ${promo_name}
     Wait Until Element Is Visible    ${checkbox_promo_to_select}
     Click Element JS    ${checkbox_promo_to_select}
     Click Element JS    ${button_apply_promo}
@@ -543,7 +543,7 @@ Select promotion on each product line
     [Arguments]    ${promo_name}
     Wait Until Element Is Visible    ${button_promo_icon_on_row_product}
     Click Element JS    ${button_promo_icon_on_row_product}
-    ${checkbox_promo_to_select}    Format String    ${checkbox_promo_by_promoname}    ${promo_name}
+    ${checkbox_promo_to_select}    StringFormat.Format String    ${checkbox_promo_by_promoname}    ${promo_name}
     Wait Until Element Is Visible    ${checkbox_promo_to_select}
     Click Element JS    ${checkbox_promo_to_select}
     Click Element JS    ${button_apply_promo}
@@ -553,7 +553,7 @@ Select multi promotion on each product line
     [Arguments]    ${promo_name}
     Wait Until Element Is Visible    ${button_multi_promo_icon_on_row_product}
     Click Element JS    ${button_multi_promo_icon_on_row_product}
-    ${checkbox_promo_to_select}    Format String    ${checkbox_promo_by_promoname}    ${promo_name}
+    ${checkbox_promo_to_select}    StringFormat.Format String    ${checkbox_promo_by_promoname}    ${promo_name}
     Wait Until Element Is Visible    ${checkbox_promo_to_select}
     Click Element JS    ${checkbox_promo_to_select}
     Click Element JS    ${button_apply_promo}
@@ -563,22 +563,22 @@ Select promotion and giveaway product
     [Arguments]    ${promo_name}    ${list_product_giveaway}    ${list_num_giveaway}
     Wait Until Element Is Visible    ${button_promo}
     Click Element JS    ${button_promo}
-    ${checkbox_promo_to_select}    Format String    ${checkbox_promo_by_promoname}    ${promo_name}
+    ${checkbox_promo_to_select}    StringFormat.Format String    ${checkbox_promo_by_promoname}    ${promo_name}
     Wait Until Element Is Visible    ${checkbox_promo_to_select}
     Click Element JS    ${checkbox_promo_to_select}
     ##
-    ${textbox_timhangtang_by_promoname}    Format String    ${textbox_timhangtang}    ${promo_name}
+    ${textbox_timhangtang_by_promoname}    StringFormat.Format String    ${textbox_timhangtang}    ${promo_name}
     Click Element JS    ${textbox_timhangtang_by_promoname}
     Wait Until Element Is Visible    ${button_apply_in_select_giveaway_list}
     FOR    ${item_product_giveaway}    IN ZIP    ${list_product_giveaway}
-        ${xpath_item_product}    Format String    ${item_giveaway_product_inlist}    ${item_product_giveaway}
+        ${xpath_item_product}    StringFormat.Format String    ${item_giveaway_product_inlist}    ${item_product_giveaway}
         Wait Until Element Is Visible    ${xpath_item_product}
         Click Element JS    ${xpath_item_product}
     END
     Click Element JS    ${button_apply_in_select_giveaway_list}
     #input Number
     FOR    ${item_product_giveaway}    ${item_num_giveaway}    IN ZIP    ${list_product_giveaway}    ${list_num_giveaway}
-        ${xpath_textbox_number_giveaway}    Format String    ${cell_num_in_promo_screen}    ${item_product_giveaway}
+        ${xpath_textbox_number_giveaway}    StringFormat.Format String    ${cell_num_in_promo_screen}    ${item_product_giveaway}
         Input Text    ${xpath_textbox_number_giveaway}    ${item_num_giveaway}
     END
     #
@@ -589,11 +589,11 @@ Select promotion and giveaway product by search product
     [Arguments]    ${promo_name}    ${list_product_giveaway}    ${list_num_giveaway}
     Wait Until Element Is Visible    ${button_promo}
     Click Element JS    ${button_promo}
-    ${checkbox_promo_to_select}    Format String    ${checkbox_promo_by_promoname}    ${promo_name}
+    ${checkbox_promo_to_select}    StringFormat.Format String    ${checkbox_promo_by_promoname}    ${promo_name}
     Wait Until Element Is Visible    ${checkbox_promo_to_select}
     Click Element JS    ${checkbox_promo_to_select}
     ##
-    ${textbox_timhangtang_by_promoname}    Format String    ${textbox_timhangtang}    ${promo_name}
+    ${textbox_timhangtang_by_promoname}    StringFormat.Format String    ${textbox_timhangtang}    ${promo_name}
     Click Element JS    ${textbox_timhangtang_by_promoname}
     Wait Until Element Is Visible    ${button_apply_in_select_giveaway_list}
     FOR    ${item_product_giveaway}    IN ZIP    ${list_product_giveaway}
@@ -603,7 +603,7 @@ Select promotion and giveaway product by search product
     Click Element JS    ${button_apply_in_select_giveaway_list}
     #input Number
     FOR    ${item_product_giveaway}    ${item_num_giveaway}    IN ZIP    ${list_product_giveaway}    ${list_num_giveaway}
-        ${xpath_textbox_number_giveaway}    Format String    ${cell_num_in_promo_screen}    ${item_product_giveaway}
+        ${xpath_textbox_number_giveaway}    StringFormat.Format String    ${cell_num_in_promo_screen}    ${item_product_giveaway}
         Input Text    ${xpath_textbox_number_giveaway}    ${item_num_giveaway}
     END
     #
@@ -614,23 +614,23 @@ Select promotion and giveaway product on the first row product
     [Arguments]    ${promo_name}    ${list_product_giveaway}    ${list_num_giveaway}
     Wait Until Element Is Visible    ${button_promo_icon_on_row_product}
     Click Element JS    ${button_promo_icon_on_row_product}
-    ${checkbox_promo_to_select}    Format String    ${checkbox_promo_by_promoname}    ${promo_name}
+    ${checkbox_promo_to_select}    StringFormat.Format String    ${checkbox_promo_by_promoname}    ${promo_name}
     Wait Until Element Is Visible    ${checkbox_promo_to_select}
     Click Element JS    ${checkbox_promo_to_select}
     ##
-    ${textbox_timhangtang_by_promoname}    Format String    ${textbox_timhangtang}    ${promo_name}
+    ${textbox_timhangtang_by_promoname}    StringFormat.Format String    ${textbox_timhangtang}    ${promo_name}
     Click Element JS    ${textbox_timhangtang_by_promoname}
     Wait Until Element Is Visible    ${button_apply_in_select_giveaway_list}
     FOR    ${item_product_giveaway}    IN ZIP    ${list_product_giveaway}
         Input Text    ${textbox_search_product_select_promoproduct}    ${item_product_giveaway}
-        ${xpath_item_product}    Format String    ${item_giveaway_product_inlist}    ${item_product_giveaway}
+        ${xpath_item_product}    StringFormat.Format String    ${item_giveaway_product_inlist}    ${item_product_giveaway}
         Wait Until Element Is Visible    ${xpath_item_product}
         Click Element JS    ${xpath_item_product}
     END
     Click Element JS    ${button_apply_in_select_giveaway_list}
     #input Number
     FOR    ${item_product_giveaway}    ${item_num_giveaway}    IN ZIP    ${list_product_giveaway}    ${list_num_giveaway}
-        ${xpath_textbox_number_giveaway}    Format String    ${cell_num_in_promo_screen}    ${item_product_giveaway}
+        ${xpath_textbox_number_giveaway}    StringFormat.Format String    ${cell_num_in_promo_screen}    ${item_product_giveaway}
         Input Text    ${xpath_textbox_number_giveaway}    ${item_num_giveaway}
     END
     #
@@ -639,14 +639,14 @@ Select promotion and giveaway product on the first row product
 
 Delete product to any form
     [Arguments]    ${input_ma_hh}
-    ${button_xoa_hh}    Format String    ${button_xoa_multi_hh}    ${input_ma_hh}
+    ${button_xoa_hh}    StringFormat.Format String    ${button_xoa_multi_hh}    ${input_ma_hh}
     Wait Until Page Contains Element    ${button_xoa_hh}    2 mins
     Wait Until Keyword Succeeds    3 times    10s    Click Element JS    ${button_xoa_hh}
 
 Input nums for multi product
     [Arguments]    ${input_ma_sp}    ${input_soluong}    ${lastest_num}    ${cell_laster_numbers}
     [Timeout]    5 minutes
-    ${textbox_multi_soluong}    Format String    ${textbox_multi_soluong}    ${input_ma_sp}
+    ${textbox_multi_soluong}    StringFormat.Format String    ${textbox_multi_soluong}    ${input_ma_sp}
     Wait Until Page Contains Element    ${textbox_multi_soluong}    2 mins
     ${lastest_num}    Input number and validate data    ${textbox_multi_soluong}    ${input_soluong}    ${lastest_num}    ${cell_laster_numbers}
     Return From Keyword    ${lastest_num}
@@ -657,7 +657,7 @@ Input product and nums into Doi tra hang form
     Wait Until Page Contains Element    ${textbox_th_search_hangdoi}    2 mins
     Wait Until Keyword Succeeds    3 times    10 s    Input data in textbox and wait until it is visible    ${textbox_th_search_hangdoi}    ${input_ma_sp}    ${cell_dth_sanpham}
     ...    ${cell_dth_ma_sanpham}
-    ${textbox_multi_soluong}    Format String    ${textbox_multi_soluong}    ${input_ma_sp}
+    ${textbox_multi_soluong}    StringFormat.Format String    ${textbox_multi_soluong}    ${input_ma_sp}
     Wait Until Page Contains Element    ${textbox_multi_soluong}    2 mins
     ${lastest_num}    Input number and validate data    ${textbox_multi_soluong}    ${input_soluong}    ${lastest_num}    ${cell_tongsoluong_hangdoi}
     Return From Keyword    ${lastest_num}
@@ -665,7 +665,7 @@ Input product and nums into Doi tra hang form
 Delete list product into BH form
     [Arguments]    ${list_product}
     FOR    ${input_ma_hh}    IN    @{list_product}
-        ${button_xoa_hh}    Format String    ${button_xoa_multi_hh}    ${input_ma_hh}
+        ${button_xoa_hh}    StringFormat.Format String    ${button_xoa_multi_hh}    ${input_ma_hh}
         Wait Until Page Contains Element    ${button_xoa_hh}    2 mins
         Click Element JS    ${button_xoa_hh}
     END
@@ -744,7 +744,7 @@ Input product - num and click button down quantity in Doi tra hang form
 
 Get value in icon warning
     [Arguments]    ${ma_sp}
-    ${xp_icon}    Format String    ${icon_warning}    ${ma_sp}
+    ${xp_icon}    StringFormat.Format String    ${icon_warning}    ${ma_sp}
     Wait Until Element Is Visible    ${xp_icon}
     ${value}    Get Element Attribute    ${xp_icon}@uib-popover
     ${value}    Convert To String    ${value}
@@ -755,13 +755,13 @@ Add row product incase multi product in MHBH
   ...   ${product_id}   ${lastest_num}    ${cell_tongsoluong_mhbh}
   FOR    ${nums_addrow}    ${input_ggsp}    ${result_giamoi_addrow}   ${discount_type_addrow}    IN ZIP   ${list_nums_addrow}
   ...    ${list_discount_addrow}   ${list_newprice_addrow}   ${list_type_discount_addrow}
-       ${button_add_row_infirstline}    Format String     ${button_add_row_infirstline}   ${input_ma_hh}
+       ${button_add_row_infirstline}    StringFormat.Format String     ${button_add_row_infirstline}   ${input_ma_hh}
        Wait Until Element Is Visible    ${button_add_row_infirstline}
        Click Element JS    ${button_add_row_infirstline}
-       ${textbox_soluong_multirow}   Format String    ${textbox_soluong_multirow}    ${product_id}
+       ${textbox_soluong_multirow}   StringFormat.Format String    ${textbox_soluong_multirow}    ${product_id}
        ${lastest_num}    Wait Until Keyword Succeeds    3 times    10 s    Input number and validate data    ${textbox_soluong_multirow}    ${nums_addrow}
        ...   ${lastest_num}    ${cell_tongsoluong_mhbh}
-       ${button_giaban_multirow}   Format String    ${button_giaban_multi_productrow}    ${product_id}
+       ${button_giaban_multirow}   StringFormat.Format String    ${button_giaban_multi_productrow}    ${product_id}
        Run Keyword If    '${discount_type_addrow}' == 'dis'   Wait Until Keyword Succeeds    3 times    5 s  Input % discount for anyform    ${button_giaban_multirow}    ${button_giamgia_hd_%}   ${input_ggsp}    ${result_giamoi_addrow}
        ...    ELSE IF    '${discount_type_addrow}' == 'disvnd'  Wait Until Keyword Succeeds    3 times    5 s    Input VND discount for anyform    ${button_giaban_multirow}    ${textbox_giamgia_multirow}   ${input_ggsp}    ${result_giamoi_addrow}
        ...    ELSE IF    '${discount_type_addrow}' == 'changeup' or '${discount_type_addrow}' == 'changedown'  Wait Until Keyword Succeeds    3 times    5 s    Input newprice for anyform    ${button_giaban_multirow}    ${textbox_giamoi_multirow}    0    ${input_ggsp}
@@ -771,13 +771,13 @@ Add row product incase multi product in MHBH
 
 Add row product incase imei in MHBH
     [Arguments]   ${input_ma_hh}  ${input_nums}    ${list_discount_type}   ${list_ggsp}   ${list_result_newprice}    ${product_id}    ${lastest_num}    ${xpath_tongsoluong}     ${imei_by_product}
-    ${button_add_row_infirstline}    Format String     ${button_add_row_infirstline}   ${input_ma_hh}
-    ${textbox_search_imei_multirow}    Format String     ${textbox_search_imei_multirow}   1
+    ${button_add_row_infirstline}    StringFormat.Format String     ${button_add_row_infirstline}   ${input_ma_hh}
+    ${textbox_search_imei_multirow}    StringFormat.Format String     ${textbox_search_imei_multirow}   1
     FOR    ${imei}   ${input_ggsp}   ${discount_type}    ${result_newprice}   IN ZIP       ${imei_by_product}   ${list_ggsp}    ${list_discount_type}   ${list_result_newprice}
          Wait Until Element Is Visible    ${button_add_row_infirstline}
          Click Element JS    ${button_add_row_infirstline}
          Wait Until Keyword Succeeds    3 times    10 s    Input imei incase multi product to any form    ${input_ma_hh}    ${textbox_search_imei_multirow}    ${item_serial_in_dropdown}    ${cell_item_imei_multirow}    @{imei}
-         ${button_giaban_multirow}   Format String    ${button_giaban_multi_productrow}    ${product_id}
+         ${button_giaban_multirow}   StringFormat.Format String    ${button_giaban_multi_productrow}    ${product_id}
          Run Keyword If    '${discount_type}' == 'dis'   Wait Until Keyword Succeeds    3 times    5 s  Input % discount for anyform    ${button_giaban_multirow}    ${button_giamgia_hd_%}   ${input_ggsp}    ${result_newprice}
          ...    ELSE IF    '${discount_type}' == 'disvnd'  Wait Until Keyword Succeeds    3 times    5 s    Input VND discount for anyform    ${button_giaban_multirow}    ${textbox_giamgia_multirow}   ${input_ggsp}    ${result_newprice}
          ...    ELSE IF    '${discount_type}' == 'changeup' or '${discount_type}' == 'changedown'  Wait Until Keyword Succeeds    3 times    5 s    Input newprice for anyform    ${button_giaban_multirow}    ${textbox_giamoi_multirow}    0    ${input_ggsp}
@@ -788,11 +788,11 @@ Add row product incase imei in MHBH
 
 Add row and input data in Doi tra hang form
     [Arguments]    ${ma_sp}   ${input_pr_id}    ${list_num}    ${lastest_num}    ${base_price}    ${list_change}    ${list_change_type}
-    ${button_add_row_infirstline}    Format String    ${button_add_row_infirstline}    ${ma_sp}
+    ${button_add_row_infirstline}    StringFormat.Format String    ${button_add_row_infirstline}    ${ma_sp}
     FOR    ${item_num}    ${item_change}    ${item_change_type}    IN ZIP    ${list_num}    ${list_change}
     ...    ${list_change_type}
         Click Element JS    ${button_add_row_infirstline}
-        ${xp_num}    Format String    ${textbox_quantity_by_line}    ${input_pr_id}    0
+        ${xp_num}    StringFormat.Format String    ${textbox_quantity_by_line}    ${input_pr_id}    0
         ${lastest_num}    Input number and validate data    ${xp_num}    ${item_num}    ${lastest_num}    ${cell_tongsoluong_hangdoi}
         ${newprice}    Run Keyword If    0<${item_change}<100 and '${item_change_type}'=='dis'    Price after % discount product    ${base_price}    ${item_change}
         ...    ELSE IF    ${item_change}>100 and '${item_change_type}'=='dis'    Minus    ${base_price}    ${item_change}
@@ -812,13 +812,13 @@ Add row and input data in additional invoice form
   ...   ${product_id}   ${lastest_num}    ${cell_tongsoluong_mhbh}
   FOR    ${nums_addrow}    ${input_ggsp}    ${result_giamoi_addrow}   ${discount_type_addrow}    IN ZIP   ${list_nums_addrow}
   ...    ${list_discount_addrow}   ${list_newprice_addrow}   ${list_type_discount_addrow}
-       ${button_add_row_infirstline}    Format String     ${button_add_row_infirstline}   ${input_ma_hh}
+       ${button_add_row_infirstline}    StringFormat.Format String     ${button_add_row_infirstline}   ${input_ma_hh}
        Wait Until Element Is Visible    ${button_add_row_infirstline}
        Click Element JS    ${button_add_row_infirstline}
-       ${textbox_soluong_multirow}   Format String    ${textbox_soluong_multirow}    ${product_id}
+       ${textbox_soluong_multirow}   StringFormat.Format String    ${textbox_soluong_multirow}    ${product_id}
        ${lastest_num}    Wait Until Keyword Succeeds    3 times    10 s    Input number and validate data    ${textbox_soluong_multirow}    ${nums_addrow}
        ...   ${lastest_num}    ${cell_tongsoluong_mhbh}
-       ${button_giaban_multirow}   Format String    ${button_giaban_multi_productrow}    ${product_id}
+       ${button_giaban_multirow}   StringFormat.Format String    ${button_giaban_multi_productrow}    ${product_id}
        Run Keyword If    '${discount_type_addrow}' == 'dis'   Wait Until Keyword Succeeds    3 times    5 s  Input % discount for anyform    ${button_giaban_multirow}    ${button_giamgia_hd_%}   ${input_ggsp}    ${result_giamoi_addrow}
        ...    ELSE IF    '${discount_type_addrow}' == 'disvnd'  Wait Until Keyword Succeeds    3 times    5 s    Input VND discount for anyform    ${button_giaban_multirow}    ${textbox_giamgia_sp}   ${input_ggsp}    ${result_giamoi_addrow}
        ...    ELSE IF    '${discount_type_addrow}' == 'changeup' or '${discount_type_addrow}' == 'changedown'  Wait Until Keyword Succeeds    3 times    5 s    Input newprice for anyform    ${button_giaban_multirow}    ${textbox_giaban}    0    ${input_ggsp}
@@ -828,15 +828,15 @@ Add row and input data in additional invoice form
 
 Add row product incase imei in additional invoice form
     [Arguments]   ${input_ma_hh}  ${list_nums_addrow}    ${list_type_discount_addrow}   ${list_discount_addrow}   ${list_newprice_addrow}    ${product_id}    ${lastest_num}    ${xpath_tongsoluong}     ${imei_by_product}
-    ${button_add_row_infirstline}    Format String     ${button_add_row_infirstline}   ${input_ma_hh}
-    ${textbox_search_imei_multirow}    Format String     ${textbox_search_imei_multirow}   1
+    ${button_add_row_infirstline}    StringFormat.Format String     ${button_add_row_infirstline}   ${input_ma_hh}
+    ${textbox_search_imei_multirow}    StringFormat.Format String     ${textbox_search_imei_multirow}   1
     FOR    ${nums_addrow}    ${input_ggsp}    ${result_giamoi_addrow}   ${discount_type_addrow}    ${imei}    IN ZIP   ${list_nums_addrow}
     ...    ${list_discount_addrow}   ${list_newprice_addrow}   ${list_type_discount_addrow}   ${imei_by_product}
          Wait Until Element Is Visible    ${button_add_row_infirstline}
          Click Element JS    ${button_add_row_infirstline}
          Wait Until Keyword Succeeds    3 times    10 s    Input imei incase multi product to any form    ${input_ma_hh}    ${textbox_search_imei_multirow}
          ...    ${item_serial_in_dropdown}    ${cell_item_imei_multirow}    @{imei}
-         ${button_giaban_multirow}   Format String    ${button_giaban_multi_productrow}    ${product_id}
+         ${button_giaban_multirow}   StringFormat.Format String    ${button_giaban_multi_productrow}    ${product_id}
          Run Keyword If    '${discount_type_addrow}' == 'dis'   Wait Until Keyword Succeeds    3 times    5 s  Input % discount for anyform    ${button_giaban_multirow}    ${button_giamgia_hd_%}   ${input_ggsp}    ${result_giamoi_addrow}
          ...    ELSE IF    '${discount_type_addrow}' == 'disvnd'  Wait Until Keyword Succeeds    3 times    5 s    Input VND discount for anyform    ${button_giaban_multirow}    ${textbox_giamgia_sp}   ${input_ggsp}    ${result_giamoi_addrow}
          ...    ELSE IF    '${discount_type_addrow}' == 'changeup' or '${discount_type_addrow}' == 'changedown'  Wait Until Keyword Succeeds    3 times    5 s    Input newprice for anyform    ${button_giaban_multirow}    ${textbox_giaban}    0    ${input_ggsp}
@@ -847,8 +847,8 @@ Add row product incase imei in additional invoice form
 
 Add row and input imei in Doi tra hang form
     [Arguments]    ${ma_sp}   ${input_pr_id}    ${list_imei}    ${base_price}    ${list_change}    ${list_change_type}
-    ${button_add_row_infirstline}    Format String    ${button_add_row_infirstline}    ${ma_sp}
-    ${xp_nhap_imei}    Format String    ${textbox_row_nhap_imei}    ${input_pr_id}
+    ${button_add_row_infirstline}    StringFormat.Format String    ${button_add_row_infirstline}    ${ma_sp}
+    ${xp_nhap_imei}    StringFormat.Format String    ${textbox_row_nhap_imei}    ${input_pr_id}
     FOR    ${item_change}    ${item_change_type}    ${item_imei}    IN ZIP    ${list_change}    ${list_change_type}    ${list_imei}
         Click Element JS    ${button_add_row_infirstline}
         Wait Until Keyword Succeeds    3 times    8 s    Input imei incase multi row to any form    ${input_pr_id}    ${textbox_row_nhap_imei}
@@ -874,7 +874,7 @@ Filter group product in MHBH
     Wait Until Page Contains Element    ${toggle_filter_product}    1 min
     Click Element JS    ${toggle_filter_product}
     Input data    ${textbox_bh_tknhomhang}    ${nhom_hang}
-    ${xpath_checkbox_nh}    Format String    ${checkbox_bh_nhomhang}    ${nhom_hang}
+    ${xpath_checkbox_nh}    StringFormat.Format String    ${checkbox_bh_nhomhang}    ${nhom_hang}
     Wait Until Element Is Visible    ${xpath_checkbox_nh}    30s
     Click Element JS    ${xpath_checkbox_nh}
     Click Element JS    ${button_filter_xong}

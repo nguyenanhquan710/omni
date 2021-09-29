@@ -62,7 +62,7 @@ synlzd1
     ${get_oder_id}    Get order id by order number thr API    ${order_number}
     ${ma_dh_kv}   Set Variable    DHLZD_${get_oder_id}
     #${ma_kh}      Set Variable    KHLZD${get_oder_id}
-    Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}
+    Wait Until Keyword Succeeds    4x    30s    Assert order exist succeed    ${ma_dh_kv}
     ${ma_kh}   Get customer code by ma dh frm API    ${ma_dh_kv}
     ${result_ma_kh}   Set Variable If    '${gen_kh}'!='True' and ${get_id_kh}!=0   ${get_ma_kh}    ${ma_kh}
     #Get audit trail no payment info and validate    ${ma_dh_kv}    Đồng bộ Lazada    Đồng bộ đặt hàng
@@ -111,7 +111,7 @@ synlzd2
     ${ma_dh_kv}   Set Variable    DHLZD_${get_oder_id}
     ${ma_hd_kv}   Set Variable    HDLZD_${get_oder_id}.1
     #${ma_kh}      Set Variable    KHLZD${get_oder_id}
-    Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}
+    Wait Until Keyword Succeeds    5x    30s    Assert order exist succeed    ${ma_dh_kv}
     FOR      ${item_trangthai_lzd}   IN ZIP     ${list_trangthai_lzd}
          Update status order Lazada    ${order_number}    ${list_sku}    ${list_price}     ${ten_kh}   ${dien_thoai}    ${dia_chi}   ${khu_vuc}    ${phuong_xa}    ${item_trangthai_lzd}
     END

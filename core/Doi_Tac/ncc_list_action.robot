@@ -24,8 +24,8 @@ Search ncc to get info in No can tra ncc tab
     Sleep    2s
     Wait Until Element Is Visible    ${tab_nocantra_ncc}
     Click Element JS    ${tab_nocantra_ncc}
-    ${cell_nocantra_ncc}    Format String    ${cell_nocantra_ncc}    ${row}
-    ${cell_giatri_addedrow}    Format String    ${cell_giatri}    ${row}
+    ${cell_nocantra_ncc}    StringFormat.Format String    ${cell_nocantra_ncc}    ${row}
+    ${cell_giatri_addedrow}    StringFormat.Format String    ${cell_giatri}    ${row}
     ${get_nocantra_ncc}    Get Text    ${cell_nocantra_ncc}
     ${get_giatri}    Get Text    ${cell_giatri_addedrow}
     ${get_nocantra_ncc}    Convert Any To Number    ${get_nocantra_ncc}
@@ -40,7 +40,7 @@ Go to Add new Supplier
 Select location
         [Arguments]       ${sup_location}
         Input text       ${textbox_supplier_location}      ${sup_location}
-        ${xpath_dropdown_location}       Format String    ${dropdown_supplier_location}    ${sup_location}
+        ${xpath_dropdown_location}       StringFormat.Format String    ${dropdown_supplier_location}    ${sup_location}
         Wait Until Element Is Enabled    ${xpath_dropdown_location}
         Click Element JS    ${xpath_dropdown_location}
         Press Key    ${textbox_supplier_location}    ${ENTER_KEY}
@@ -48,7 +48,7 @@ Select location
 Select ward
         [Arguments]       ${sup_ward}
         Input text       ${textbox_supplier_ward}      ${sup_ward}
-        ${xpath_dropdown_ward}       Format String    ${dropdown_supplier_location}    ${sup_ward}
+        ${xpath_dropdown_ward}       StringFormat.Format String    ${dropdown_supplier_location}    ${sup_ward}
         Wait Until Element Is Enabled    ${xpath_dropdown_ward}
         Click Element JS    ${xpath_dropdown_ward}
         Press Key    ${textbox_supplier_ward}    ${ENTER_KEY}

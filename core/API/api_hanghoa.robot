@@ -15,7 +15,7 @@ Create basic product thr API
     ${product_code}      Generate code automatically    HH
     ${baseprice}     Set Variable    78900
     ${product_name}      Set Variable    Hàng hóa test
-    ${format_data}    Format String    "Id":0,"ProductType":2,"CategoryId":{0},"CategoryName":"","isActive":false,"VariantCount":0,"AllowsSale":true,"isDeleted":false,"Code":"{1}","BasePrice":{2},"Cost":38000,"LatestPurchasePrice":0,"OnHand":40,"OnHandCompareMin":0,"OnHandCompareMax":0,"CompareOnHand":0,"CompareCost":0,"CompareBasePrice":0,"CompareCode":"","CompareUnit":"","Reserved":0,"MinQuantity":0,"MaxQuantity":999999999,"CustomId":0,"CustomValue":0,"MasterProductId":0,"Unit":"","ConversionValue":1,"OrderTemplate":"","IsLotSerialControl":false,"IsRewardPoint":false,"ProductFormulas":[],"Name":"{3}","ListPriceBookDetail":[],"ProductImages":[]    ${cat_id}    ${product_code}    ${baseprice}    ${product_name}
+    ${format_data}    StringFormat.Format String    "Id":0,"ProductType":2,"CategoryId":{0},"CategoryName":"","isActive":false,"VariantCount":0,"AllowsSale":true,"isDeleted":false,"Code":"{1}","BasePrice":{2},"Cost":38000,"LatestPurchasePrice":0,"OnHand":40,"OnHandCompareMin":0,"OnHandCompareMax":0,"CompareOnHand":0,"CompareCost":0,"CompareBasePrice":0,"CompareCode":"","CompareUnit":"","Reserved":0,"MinQuantity":0,"MaxQuantity":999999999,"CustomId":0,"CustomValue":0,"MasterProductId":0,"Unit":"","ConversionValue":1,"OrderTemplate":"","IsLotSerialControl":false,"IsRewardPoint":false,"ProductFormulas":[],"Name":"{3}","ListPriceBookDetail":[],"ProductImages":[]    ${cat_id}    ${product_code}    ${baseprice}    ${product_name}
     log    ${format_data}
     ${data}    Evaluate    (None, '[{${format_data}}]')
     ${payload}    Create Dictionary    ListProducts=${data}
@@ -52,12 +52,12 @@ Get list product type and imei status frm API
     [Timeout]    5 minute
     ${list_product_type}    Create List
     ${list_imei_status}     Create List
-    ${endpoint_hh}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_hh}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_hh}
     FOR    ${item_ma_hh}    IN      @{list_sp}
-        ${jsonpath_productype}    Format String    $..Data[?(@.Code == '{0}')].ProductType    ${item_ma_hh}
+        ${jsonpath_productype}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].ProductType    ${item_ma_hh}
         ${get_product_type}    Get data from response json    ${get_resp}    ${jsonpath_productype}
-        ${jsonpath_imei_status}    Format String    $..Data[?(@.Code=="{0}")].IsLotSerialControl    ${item_ma_hh}
+        ${jsonpath_imei_status}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].IsLotSerialControl    ${item_ma_hh}
         ${get_imei_status}    Get data from response json    ${get_resp}    ${jsonpath_imei_status}
         Append To List    ${list_imei_status}    ${get_imei_status}
         Append To List    ${list_product_type}    ${get_product_type}
@@ -68,11 +68,11 @@ Get list product reward point frm API
     [Arguments]    ${list_sp}
     [Timeout]    5 minute
     ${list_pr_point}    Create List
-    ${endpoint_hh}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_hh}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_hh}
     FOR    ${item_ma_hh}    IN      @{list_sp}
-        ${jsonpath_pr_point}    Format String    $..Data[?(@.Code == '{0}')].RewardPoint    ${item_ma_hh}
-        ${jsonpath_pr_point_status}    Format String    $..Data[?(@.Code == '{0}')].IsRewardPoint      ${item_ma_hh}
+        ${jsonpath_pr_point}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].RewardPoint    ${item_ma_hh}
+        ${jsonpath_pr_point_status}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].IsRewardPoint      ${item_ma_hh}
         ${get_product_point}    Get data from response json    ${get_resp}    ${jsonpath_pr_point}
         ${get_product_point_status}    Get data from response json    ${get_resp}    ${jsonpath_pr_point_status}
         ${result_point}      Set Variable If    '${get_product_point_status}'=='True'      ${get_product_point}    0
@@ -83,7 +83,7 @@ Get list product reward point frm API
 Delete product by prodcut id thr API
     [Arguments]    ${product_id}
     [Timeout]    3 minutes
-    ${endpoint_delete_prd}    Format String    ${endpoint_delete_product}    ${product_id}
+    ${endpoint_delete_prd}    StringFormat.Format String    ${endpoint_delete_product}    ${product_id}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
     ${resp1}=    Delete Request    lolo    ${endpoint_delete_prd}
     Log    ${resp1.json()}
@@ -110,7 +110,7 @@ Add manufacture product thr API
     Log    ${cat_id}
     ${pro_id}    Get product id thr API    ${ma_hang_thanh_phan}
     ${object}    Generate Random String     4    [NUMBERS]
-    ${format_data}    Format String    "Id":0,"ProductType":2,"CategoryId":{0},"CategoryName":"","isActive":false,"VariantCount":0,"AllowsSale":true,"isDeleted":false,"Code":"{1}","BasePrice":{2},"Cost":{3},"LatestPurchasePrice":0,"OnHand":0,"OnOrder":0,"OnHandCompareMin":0,"OnHandCompareMax":0,"CompareOnHand":0,"CompareCost":0,"CompareBasePrice":0,"CompareCode":"","CompareBarcode":"","CompareUnit":"","Reserved":0,"ActualReserved":0,"MinQuantity":0,"MaxQuantity":999999999,"CustomId":0,"CustomValue":0,"MasterProductId":0,"Unit":"","ConversionValue":1,"OrderTemplate":"","IsLotSerialControl":false,"IsRewardPoint":false,"ProductFormulas":[{{"MaterialId":{5},"MaterialName":"Ấm đun KBO2001","MaterialCode":"{6}","Quantity":{7},"Cost":1050000,"BasePrice":1650000,"$$hashKey":"object:{8}"}}],"Name":"{4}","ListPriceBookDetail":[],"ProductFormulasOld":[],"ProductImages":[],"IsWarranty":0
+    ${format_data}    StringFormat.Format String    "Id":0,"ProductType":2,"CategoryId":{0},"CategoryName":"","isActive":false,"VariantCount":0,"AllowsSale":true,"isDeleted":false,"Code":"{1}","BasePrice":{2},"Cost":{3},"LatestPurchasePrice":0,"OnHand":0,"OnOrder":0,"OnHandCompareMin":0,"OnHandCompareMax":0,"CompareOnHand":0,"CompareCost":0,"CompareBasePrice":0,"CompareCode":"","CompareBarcode":"","CompareUnit":"","Reserved":0,"ActualReserved":0,"MinQuantity":0,"MaxQuantity":999999999,"CustomId":0,"CustomValue":0,"MasterProductId":0,"Unit":"","ConversionValue":1,"OrderTemplate":"","IsLotSerialControl":false,"IsRewardPoint":false,"ProductFormulas":[{{"MaterialId":{5},"MaterialName":"Ấm đun KBO2001","MaterialCode":"{6}","Quantity":{7},"Cost":1050000,"BasePrice":1650000,"$$hashKey":"object:{8}"}}],"Name":"{4}","ListPriceBookDetail":[],"ProductFormulasOld":[],"ProductImages":[],"IsWarranty":0
     ...    ${cat_id}    ${ui_product_code}    ${giavon}    ${giaban}    ${ui_product_name}    ${pro_id}    ${ma_hang_thanh_phan}    ${soluong}    ${object}
     Log    ${format_data}
     ${data}    Evaluate    (None,'[{${format_data}}]')
@@ -126,8 +126,8 @@ Add manufacture product thr API
     Log    ${resp1.status_code}
     Should Be Equal As Strings    ${resp1.status_code}    200
     Log To Console    ${resp1.json()}
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
-    ${jsonpath_product_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${ui_product_code}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${jsonpath_product_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${ui_product_code}
     ${get_product_id}    Get data from API    ${endpoint_pr}    ${jsonpath_product_id}
     Return From Keyword    ${get_product_id}
 
@@ -141,10 +141,10 @@ Add product by product type thr API
 Get list product infor thr API
     [Arguments]    ${input_mahang}
     [Timeout]    3 minutes
-    ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp_danhmuc_hh}    Get Request and return body    ${endpoint_danhmuc_hh_co_dvt}
-    #${jsonpath_productname}    Format String    $..Data[?(@.Code=="{0}")].FullName    ${input_mahang}
-    #${jsonpath_baseprice}    Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${input_mahang}
+    #${jsonpath_productname}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].FullName    ${input_mahang}
+    #${jsonpath_baseprice}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${input_mahang}
     #${productname}    Get data from response json    ${get_resp_danhmuc_hh}    ${jsonpath_productname}
     #${baseprice}    Get data from response json    ${get_resp_danhmuc_hh}    ${jsonpath_baseprice}
     ${list_product_infor}     Get value from json     ${get_resp_danhmuc_hh}       $..Data[?(@.Code=="${input_mahang}")].Id,FullName,CategoryId,BasePrice,Cost,OnHand

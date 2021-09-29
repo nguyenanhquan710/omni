@@ -24,7 +24,7 @@ Input pay for supplier and validate in DHN form
 
 Remove product frm DHN form and validate data
     [Arguments]    ${ma_sp}    ${lastest_num}    ${num}    ${total}    ${gt_del}
-    ${xpath_xoa_sp}    Format String    ${button_dhn_xoa_sp}    ${ma_sp}
+    ${xpath_xoa_sp}    StringFormat.Format String    ${button_dhn_xoa_sp}    ${ma_sp}
     Wait Until Page Contains Element    ${xpath_xoa_sp}    1 min
     Click Element    ${xpath_xoa_sp}
     ${lastest_num}    ${total}    Validate data in case remove product frm DHN form    ${lastest_num}    ${num}    ${total}    ${gt_del}
@@ -32,9 +32,9 @@ Remove product frm DHN form and validate data
 
 Edit product infor in DHN form
     [Arguments]    ${code}    ${num}    ${newprice}    ${discount}
-    ${xpath_soluong}    Format String    ${textbox_dhn_so_luong}    ${code}
-    ${xpath_giamoi}    Format String    ${textbox_dhn_don_gia}    ${code}
-    ${xpath_giamgia}    Format String    ${textbox_dhn_giam_gia_sp}
+    ${xpath_soluong}    StringFormat.Format String    ${textbox_dhn_so_luong}    ${code}
+    ${xpath_giamoi}    StringFormat.Format String    ${textbox_dhn_don_gia}    ${code}
+    ${xpath_giamgia}    StringFormat.Format String    ${textbox_dhn_giam_gia_sp}
     Input data    ${xpath_soluong}    ${num}
     Input data    ${xpath_giamoi}    ${newprice}
     Click Element    ${xpath_giamgia}
@@ -42,7 +42,7 @@ Edit product infor in DHN form
     ...    ${newprice}
 
 Input discount product VND in DHN form
-    ${xpath_dongia}    Format String    ${textbox_dhn_giam_gia_sp}    ${code}
+    ${xpath_dongia}    StringFormat.Format String    ${textbox_dhn_giam_gia_sp}    ${code}
     Wait Until Page Contains Element    ${xpath_dongia}    1 min
     Run Keyword If    '${input_newprice}'=='none'    Log    Ignore newprice
     ...    ELSE    Wait Until Keyword Succeeds    3 times    20 s    Input new price of product in NH form    ${input_newprice}
@@ -63,7 +63,7 @@ Validate data in case remove product frm DHN form
 
 Input num - newprice - discount in DHN form
     [Arguments]    ${ma_sp}    ${input_newprice}    ${input_soluong}    ${lastest_num}    ${input_giamgia_sp}    ${result_newprice}
-    ${xpath_soluong}    Format String    ${textbox_dhn_so_luong}    ${ma_sp}
+    ${xpath_soluong}    StringFormat.Format String    ${textbox_dhn_so_luong}    ${ma_sp}
     Wait Until Page Contains Element    ${xpath_soluong}    1 min
     ${lastest_num}    Input number and validate data    ${xpath_soluong}    ${input_soluong}    ${lastest_num}    ${cell_nh_lastest_number}
     Input newprice product in DHN form    ${ma_sp}    ${input_newprice}
@@ -75,12 +75,12 @@ Input num - newprice - discount in DHN form
 
 Input newprice product in DHN form
     [Arguments]    ${ma_sp}    ${input_giamoi}
-    ${xpath_gia_moi}    Format String    ${textbox_dhn_don_gia}    ${ma_sp}
+    ${xpath_gia_moi}    StringFormat.Format String    ${textbox_dhn_don_gia}    ${ma_sp}
     Wait Until Keyword Succeeds    3 times    20s    Input data    ${xpath_gia_moi}    ${input_giamoi}
 
 Input % discount product in DHN form
     [Arguments]    ${ma_sp}    ${input_giamgia_%}    ${input_result_newprice_by_vnd}
-    ${xpath_giamgia}    Format String    ${button_dhn_giam_gia_sp}    ${ma_sp}
+    ${xpath_giamgia}    StringFormat.Format String    ${button_dhn_giam_gia_sp}    ${ma_sp}
     Click Element    ${xpath_giamgia}
     Wait Until Page Contains Element    ${button_nh_giamgiasp_vnd%}    1 min
     Click Element JS    ${button_nh_giamgiasp_vnd%}
@@ -91,7 +91,7 @@ Input % discount product in DHN form
 
 Input VND discount product in DHN form
     [Arguments]    ${ma_sp}    ${input_giamgia_vnd}
-    ${xpath_giamgia}    Format String    ${button_dhn_giam_gia_sp}    ${ma_sp}
+    ${xpath_giamgia}    StringFormat.Format String    ${button_dhn_giam_gia_sp}    ${ma_sp}
     Click Element    ${xpath_giamgia}
     Wait Until Page Contains Element    ${button_nh_giamgiasp_vnd}    30s
     Click Element    ${button_nh_giamgiasp_vnd}
@@ -107,20 +107,20 @@ Input product in DHN form
 
 Input num in DHN form
     [Arguments]    ${ma_sp}    ${input_soluong}
-    ${xpath_soluong}    Format String    ${textbox_dhn_so_luong}    ${ma_sp}
+    ${xpath_soluong}    StringFormat.Format String    ${textbox_dhn_so_luong}    ${ma_sp}
     Wait Until Page Contains Element    ${xpath_soluong}    1 min
     Input data    ${xpath_soluong}    ${input_soluong}
 
 Remove product frm DHN from
     [Arguments]    ${ma_sp}
-    ${xpath_xoa_sp}    Format String    ${button_dhn_xoa_sp}    ${ma_sp}
+    ${xpath_xoa_sp}    StringFormat.Format String    ${button_dhn_xoa_sp}    ${ma_sp}
     Wait Until Page Contains Element    ${xpath_xoa_sp}    1 min
     Click Element    ${xpath_xoa_sp}
 
 Select status Da xac nhan in DHN form
     Wait Until Page Contains Element    ${cell_dhn_trang_thai}    1 min
     Click Element    ${cell_dhn_trang_thai}
-    ${item_dxn}    Format String    ${item_dhn_trang_thai_indropdow}    Đã xác nhận NCC
+    ${item_dxn}    StringFormat.Format String    ${item_dhn_trang_thai_indropdow}    Đã xác nhận NCC
     Wait Until Page Contains Element    ${item_dxn}    1 min
     Click Element    ${item_dxn}
 
@@ -180,7 +180,7 @@ Select supplier in popup De xuat DHN
     [Arguments]     ${ten_ncc}
     Wait Until Element Is Visible    ${input_dx_chon_ncc}
     Input Text    ${input_dx_chon_ncc}    ${ten_ncc}
-    ${xp_ncc}     Format String    ${item_dx_ncc_in_drơpdown}    ${ten_ncc}
+    ${xp_ncc}     StringFormat.Format String    ${item_dx_ncc_in_drơpdown}    ${ten_ncc}
     Wait Until Page Contains Element    ${xp_ncc}     20s
     Click Element    ${xp_ncc}
 

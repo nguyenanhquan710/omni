@@ -60,22 +60,22 @@ Toggle surcharge percentage
     [Timeout]    5 minute
     ${retailer_id}    Get RetailerID
     ${user_id}    Get User ID
-    ${endpoint_thukhac_by_branch}    Format String    ${endpoint_surcharge_list}    ${BranchID}
+    ${endpoint_thukhac_by_branch}    StringFormat.Format String    ${endpoint_surcharge_list}    ${BranchID}
     ${get_resp}    Get Request and return body    ${endpoint_thukhac_by_branch}
     Log    ${get_resp}
-    ${jsonpath_surcharge_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${surchage_code}
-    ${jsonpath_surcharge_name}    Format String    $..Data[?(@.Code=="{0}")].Name    ${surchage_code}
-    ${jsonpath_surcharge_ratio}    Format String    $..Data[?(@.Code=="{0}")].ValueRatio    ${surchage_code}
-    ${jsonpath_surcharge_autogen}    Format String    $..Data[?(@.Code=="{0}")].isAuto    ${surchage_code}
-    ${jsonpath_surcharge_returnautogen}    Format String    $..Data[?(@.Code=="{0}")].isReturnAuto    ${surchage_code}
-    ${jsonpath_surcharge_order}    Format String    $..Data[?(@.Code=="{0}")].Order    ${surchage_code}
+    ${jsonpath_surcharge_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${surchage_code}
+    ${jsonpath_surcharge_name}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Name    ${surchage_code}
+    ${jsonpath_surcharge_ratio}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].ValueRatio    ${surchage_code}
+    ${jsonpath_surcharge_autogen}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].isAuto    ${surchage_code}
+    ${jsonpath_surcharge_returnautogen}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].isReturnAuto    ${surchage_code}
+    ${jsonpath_surcharge_order}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Order    ${surchage_code}
     ${surcharge_name}    Get data from response json    ${get_resp}    ${jsonpath_surcharge_name}
     ${ratio}    Get data from response json    ${get_resp}    ${jsonpath_surcharge_ratio}
     ${surcharge_id}    Get data from response json    ${get_resp}    ${jsonpath_surcharge_id}
     ${autogen}    Get boolean value from API    ${endpoint_thukhac_by_branch}    ${jsonpath_surcharge_autogen}
     ${return_autogen}    Get boolean value from API    ${endpoint_thukhac_by_branch}    ${jsonpath_surcharge_returnautogen}
     ${order}    Get data from response json    ${get_resp}    ${jsonpath_surcharge_order}
-    ${data_str}    Format String    {{"Surcharge":{{"__type":"KiotViet.Persistence.Surcharge, KiotViet.Persistence","Id":{0},"Code":"{3}","Name":"{4}","ForAllBranch":true,"ValueRatio":{5},"isActive":{8},"isAuto":{6},"RetailerId":{1},"CreatedDate":"","CreatedBy":{2},"Order":{9},"isReturnAuto":{7},"SurchargeBranches":[],"InvoiceOrderSurcharges":[],"ValueText":"","Status":"","IdForExpandRow":{0}}}}}    ${surcharge_id}    ${retailer_id}    ${user_id}    ${surchage_code}
+    ${data_str}    StringFormat.Format String    {{"Surcharge":{{"__type":"KiotViet.Persistence.Surcharge, KiotViet.Persistence","Id":{0},"Code":"{3}","Name":"{4}","ForAllBranch":true,"ValueRatio":{5},"isActive":{8},"isAuto":{6},"RetailerId":{1},"CreatedDate":"","CreatedBy":{2},"Order":{9},"isReturnAuto":{7},"SurchargeBranches":[],"InvoiceOrderSurcharges":[],"ValueText":"","Status":"","IdForExpandRow":{0}}}}}    ${surcharge_id}    ${retailer_id}    ${user_id}    ${surchage_code}
     ...    ${surcharge_name}    ${ratio}    ${autogen}    ${return_autogen}    ${status}    ${order}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
@@ -91,22 +91,22 @@ Toggle surcharge VND
     [Timeout]    5 minute
     ${retailer_id}    Get RetailerID
     ${user_id}    Get User ID
-    ${endpoint_thukhac_by_branch}    Format String    ${endpoint_surcharge_list}    ${BranchID}
+    ${endpoint_thukhac_by_branch}    StringFormat.Format String    ${endpoint_surcharge_list}    ${BranchID}
     ${get_resp}    Get Request and return body    ${endpoint_thukhac_by_branch}
     Log    ${get_resp}
-    ${jsonpath_surcharge_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${surchage_code}
-    ${jsonpath_surcharge_name}    Format String    $..Data[?(@.Code=="{0}")].Name    ${surchage_code}
-    ${jsonpath_surcharge_vnd}    Format String    $..Data[?(@.Code=="{0}")].Value    ${surchage_code}
-    ${jsonpath_surcharge_autogen}    Format String    $..Data[?(@.Code=="{0}")].isAuto    ${surchage_code}
-    ${jsonpath_surcharge_returnautogen}    Format String    $..Data[?(@.Code=="{0}")].isReturnAuto    ${surchage_code}
-    ${jsonpath_surcharge_order}    Format String    $..Data[?(@.Code=="{0}")].Order    ${surchage_code}
+    ${jsonpath_surcharge_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${surchage_code}
+    ${jsonpath_surcharge_name}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Name    ${surchage_code}
+    ${jsonpath_surcharge_vnd}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Value    ${surchage_code}
+    ${jsonpath_surcharge_autogen}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].isAuto    ${surchage_code}
+    ${jsonpath_surcharge_returnautogen}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].isReturnAuto    ${surchage_code}
+    ${jsonpath_surcharge_order}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Order    ${surchage_code}
     ${surcharge_name}    Get data from response json    ${get_resp}    ${jsonpath_surcharge_name}
     ${value}    Get data from response json    ${get_resp}    ${jsonpath_surcharge_vnd}
     ${surcharge_id}    Get data from response json    ${get_resp}    ${jsonpath_surcharge_id}
     ${autogen}    Get boolean value from API    ${endpoint_thukhac_by_branch}    ${jsonpath_surcharge_autogen}
     ${return_autogen}    Get boolean value from API    ${endpoint_thukhac_by_branch}    ${jsonpath_surcharge_returnautogen}
     ${order}    Get data from response json    ${get_resp}    ${jsonpath_surcharge_order}
-    ${data_str}    Format String    {{"Surcharge":{{"__type":"KiotViet.Persistence.Surcharge, KiotViet.Persistence","Id":{0},"Code":"{3}","Name":"{4}","ForAllBranch":true,"Value":{5},"isActive":{8},"isAuto":{6},"RetailerId":{1},"CreatedDate":"","CreatedBy":{2},"Order":{9},"isReturnAuto":{7},"SurchargeBranches":[],"InvoiceOrderSurcharges":[],"ValueText":"","Status":"","IdForExpandRow":{0}}}}}    ${surcharge_id}    ${retailer_id}    ${user_id}    ${surchage_code}
+    ${data_str}    StringFormat.Format String    {{"Surcharge":{{"__type":"KiotViet.Persistence.Surcharge, KiotViet.Persistence","Id":{0},"Code":"{3}","Name":"{4}","ForAllBranch":true,"Value":{5},"isActive":{8},"isAuto":{6},"RetailerId":{1},"CreatedDate":"","CreatedBy":{2},"Order":{9},"isReturnAuto":{7},"SurchargeBranches":[],"InvoiceOrderSurcharges":[],"ValueText":"","Status":"","IdForExpandRow":{0}}}}}    ${surcharge_id}    ${retailer_id}    ${user_id}    ${surchage_code}
     ...    ${surcharge_name}    ${value}    ${autogen}    ${return_autogen}    ${status}    ${order}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
@@ -120,8 +120,8 @@ Toggle surcharge VND
 Get surcharge vnd value
     [Arguments]    ${surchage_code}
     [Timeout]    3 minute
-    ${endpoint_thukhac_by_branch}    Format String    ${endpoint_surcharge_list}    ${BranchID}
-    ${jsonpath_surcharge_vnd}    Format String    $..Data[?(@.Code=="{0}")].Value    ${surchage_code}
+    ${endpoint_thukhac_by_branch}    StringFormat.Format String    ${endpoint_surcharge_list}    ${BranchID}
+    ${jsonpath_surcharge_vnd}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Value    ${surchage_code}
     ${value}    Get data from API    ${endpoint_thukhac_by_branch}    ${jsonpath_surcharge_vnd}
     ${value}    Convert To Number    ${value}
     Return From Keyword    ${value}
@@ -129,8 +129,8 @@ Get surcharge vnd value
 Get surcharge percentage value
     [Arguments]    ${surchage_code}
     [Timeout]    3 minute
-    ${endpoint_thukhac_by_branch}    Format String    ${endpoint_surcharge_list}    ${BranchID}
-    ${jsonpath_surcharge_%}    Format String    $..Data[?(@.Code=="{0}")].ValueRatio    ${surchage_code}
+    ${endpoint_thukhac_by_branch}    StringFormat.Format String    ${endpoint_surcharge_list}    ${BranchID}
+    ${jsonpath_surcharge_%}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].ValueRatio    ${surchage_code}
     ${value}    Get data from API    ${endpoint_thukhac_by_branch}    ${jsonpath_surcharge_%}
     ${value}    Convert To Number    ${value}
     Return From Keyword    ${value}
@@ -138,8 +138,8 @@ Get surcharge percentage value
 Get Id promotion
     [Arguments]    ${promotion_code}
     [Timeout]    3 minute
-    ${jsonpath_campaign_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${promotion_code}
-    ${endpoint_campaign_list_by_retailername}    Format String    ${endpoint_campaign_list}    ${RETAILER_NAME}
+    ${jsonpath_campaign_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${promotion_code}
+    ${endpoint_campaign_list_by_retailername}    StringFormat.Format String    ${endpoint_campaign_list}    ${RETAILER_NAME}
     ${campaign_id}=    Get data from API by other url    ${PROMO_API}    ${endpoint_campaign_list_by_retailername}    ${jsonpath_campaign_id}
     Return From Keyword    ${campaign_id}
 
@@ -149,8 +149,8 @@ Toggle status of promotion
     ${curdatetime}    Get Current Date    result_format=datetime
     ${month}    Evaluate    $curdatetime.month
     ${date}    Evaluate    $curdatetime.day
-    ${jsonpath_cam}    Format String    $..Data[?(@.Code=="{0}")]    ${promotion_code}
-    ${endpoint_campaign_list_by_retailername}    Format String    ${endpoint_campaign_list}    ${RETAILER_NAME}
+    ${jsonpath_cam}    StringFormat.Format String    $..Data[?(@.Code=="{0}")]    ${promotion_code}
+    ${endpoint_campaign_list_by_retailername}    StringFormat.Format String    ${endpoint_campaign_list}    ${RETAILER_NAME}
     ${cam}    Get data from API by other url    ${PROMO_API}    ${endpoint_campaign_list_by_retailername}    ${jsonpath_cam}
     ${cam}    Convert To String    ${cam}
     ${cam}    Replace String    ${cam}    True    true
@@ -173,7 +173,7 @@ Get Invoice value - Discounts - Promotion Name from Promotion Code
     [Documentation]    Lay gia tri tong tien hang dap ung, discount hóa đơn, ten cua khuyen mai
     [Timeout]    5 minute
     ${promotion_id}    Get Id promotion    ${promotion_code}
-    ${endpoint_cam_detail_by_id}    Format String    ${endpoint_cam_detail}    ${promotion_id}
+    ${endpoint_cam_detail_by_id}    StringFormat.Format String    ${endpoint_cam_detail}    ${promotion_id}
     ${response_campaign}    Get response from API by other url    ${PROMO_API}    ${endpoint_cam_detail_by_id}
     ${cam}    Convert To String    ${response_campaign}
     ${cam}    Replace String    ${cam}    True    true
@@ -192,7 +192,7 @@ Get Invoice value - Discounts - Promotion Name - Promotion Sale - Id from Promot
         [Documentation]    Lay gia tri tong tien hang dap ung, discount hóa đơn, ten cua khuyen mai
         [Timeout]    5 minute
         ${promotion_id}    Get Id promotion    ${promotion_code}
-        ${endpoint_cam_detail_by_id}    Format String    ${endpoint_cam_detail}    ${promotion_id}
+        ${endpoint_cam_detail_by_id}    StringFormat.Format String    ${endpoint_cam_detail}    ${promotion_id}
         ${response_campaign}    Get response from API by other url    ${PROMO_API}    ${endpoint_cam_detail_by_id}
         ${cam}    Convert To String    ${response_campaign}
         ${cam}    Replace String    ${cam}    True    true
@@ -212,7 +212,7 @@ Get Invoice value - Product Discounts - Promotion Name from Promotion Code
         [Documentation]    Lay gia tri tong tien hang dap ung, discount hóa đơn, ten cua khuyen mai
         [Timeout]    5 minute
         ${promotion_id}    Get Id promotion    ${promotion_code}
-        ${endpoint_cam_detail_by_id}    Format String    ${endpoint_cam_detail}    ${promotion_id}
+        ${endpoint_cam_detail_by_id}    StringFormat.Format String    ${endpoint_cam_detail}    ${promotion_id}
         ${response_campaign}    Get response from API by other url    ${PROMO_API}    ${endpoint_cam_detail_by_id}
         ${cam}    Convert To String    ${response_campaign}
         ${cam}    Replace String    ${cam}    True    true
@@ -231,7 +231,7 @@ Get Invoice value - Product Discounts - Promotion Name - Promotion Id - Campaign
     [Documentation]    Lay gia tri tong tien hang dap ung, discount hóa đơn, ten cua khuyen mai
     [Timeout]    5 minute
     ${promotion_id}    Get Id promotion    ${promotion_code}
-    ${endpoint_cam_detail_by_id}    Format String    ${endpoint_cam_detail}    ${promotion_id}
+    ${endpoint_cam_detail_by_id}    StringFormat.Format String    ${endpoint_cam_detail}    ${promotion_id}
     ${response_campaign}    Get response from API by other url    ${PROMO_API}    ${endpoint_cam_detail_by_id}
     ${cam}    Convert To String    ${response_campaign}
     ${cam}    Replace String    ${cam}    True    true
@@ -251,7 +251,7 @@ Get Invoice value - Received value - Discounts - Promotion Name from Promotion C
     [Documentation]    Lay gia tri tong tien hang dap ung, so luong tặng, giam gia SP, ten cua khuyen mai
     [Timeout]    5 minute
     ${promotion_id}    Get Id promotion    ${promotion_code}
-    ${endpoint_cam_detail_by_id}    Format String    ${endpoint_cam_detail}    ${promotion_id}
+    ${endpoint_cam_detail_by_id}    StringFormat.Format String    ${endpoint_cam_detail}    ${promotion_id}
     ${response_campaign}    Get response from API by other url    ${PROMO_API}    ${endpoint_cam_detail_by_id}
     ${cam}    Convert To String    ${response_campaign}
     ${cam}    Replace String    ${cam}    True    true
@@ -271,7 +271,7 @@ Get Invoice value - Received value - Discounts - Promotion Name - Promotion Id -
     [Documentation]    Lay gia tri tong tien hang dap ung, so luong tặng, giam gia SP, ten cua khuyen mai
     [Timeout]    5 minute
     ${promotion_id}    Get Id promotion    ${promotion_code}
-    ${endpoint_cam_detail_by_id}    Format String    ${endpoint_cam_detail}    ${promotion_id}
+    ${endpoint_cam_detail_by_id}    StringFormat.Format String    ${endpoint_cam_detail}    ${promotion_id}
     ${response_campaign}    Get response from API by other url    ${PROMO_API}    ${endpoint_cam_detail_by_id}
     ${cam}    Convert To String    ${response_campaign}
     ${cam}    Replace String    ${cam}    True    true
@@ -292,7 +292,7 @@ Get Number of sale product - promo product - promo value and name
     [Documentation]    Lấy giá trị số lượng hàng bán, số lượng hàng được giảm giá, giá trị khuyến mại, giá sản phẩm bán với KM số lượng đáp ứng
     [Timeout]    5 minute
     ${promotion_id}    Get Id promotion    ${promotion_code}
-    ${endpoint_cam_detail_by_id}    Format String    ${endpoint_cam_detail}    ${promotion_id}
+    ${endpoint_cam_detail_by_id}    StringFormat.Format String    ${endpoint_cam_detail}    ${promotion_id}
     ${response_campaign}    Get response from API by other url    ${PROMO_API}    ${endpoint_cam_detail_by_id}
     ${cam}    Convert To String    ${response_campaign}
     ${cam}    Replace String    ${cam}    True    true
@@ -312,11 +312,11 @@ Add new voucher code
     [Arguments]    ${voucher_issue_code}    ${number}
     [Documentation]    Tao moi voucher code
     [Timeout]    5 minute
-    ${json_path_voucher_issue_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${voucher_issue_code}
+    ${json_path_voucher_issue_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${voucher_issue_code}
     ${voucher_issue_id}    Get data from API    ${endpoint_voucher_issue_list}    ${json_path_voucher_issue_id}
     ${list_voucher_code}    Generate Voucher code automatically in list    ${number}
     ${list_voucher_code_tosend}    Catenate    SEPARATOR=","    @{list_voucher_code}
-    ${data_str}    Format String    {{"Vouchers":["{1}"],"CampaignId":{0}}}    ${voucher_issue_id}    ${list_voucher_code_tosend}
+    ${data_str}    StringFormat.Format String    {{"Vouchers":["{1}"],"CampaignId":{0}}}    ${voucher_issue_id}    ${list_voucher_code_tosend}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
@@ -328,16 +328,16 @@ Add new voucher and publish by API
     [Arguments]    ${voucher_issue_code}    ${number}    ${voucher_value}    ${type_sell}
     [Documentation]    publish voucher in case of saling this voucher
     [Timeout]    5 minute
-    ${jsonpath_voucher_issue_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${voucher_issue_code}
-    ${jsonpath_voucher_value}    Format String    $..Data[?(@.Code=="{0}")].Price    ${voucher_issue_code}
-    ${jsonpath_minimum_invoicetotal}    Format String    $..Data[?(@.Code=="{0}")].PrereqPrice    ${voucher_issue_code}
+    ${jsonpath_voucher_issue_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${voucher_issue_code}
+    ${jsonpath_voucher_value}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Price    ${voucher_issue_code}
+    ${jsonpath_minimum_invoicetotal}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].PrereqPrice    ${voucher_issue_code}
     ${respvoucher}    Get Request and return body    ${endpoint_voucher_issue_list}
     ${voucher_issue_id}    Get data from response json    ${respvoucher}    ${jsonpath_voucher_issue_id}
     ${voucher_value}    Get data from response json    ${respvoucher}    ${jsonpath_voucher_value}
     ${voucher_minimum_invoicetotal}    Get data from response json    ${respvoucher}    ${jsonpath_minimum_invoicetotal}
     ${list_voucher_code}    Generate Voucher code automatically in list    ${number}
     ${list_voucher_code_tosend}    Catenate    SEPARATOR=","    @{list_voucher_code}
-    ${data_str}    Format String    {{"Vouchers":["{1}"],"CampaignId":{0}}}    ${voucher_issue_id}    ${list_voucher_code_tosend}
+    ${data_str}    StringFormat.Format String    {{"Vouchers":["{1}"],"CampaignId":{0}}}    ${voucher_issue_id}    ${list_voucher_code_tosend}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
@@ -345,12 +345,12 @@ Add new voucher and publish by API
     Log    ${resp3.request.body}
     #publish
     ${item_voucher_toapply}    Get From List    ${list_voucher_code}    0
-    ${jsonpath_list_voucher}    Format String    ${endpoint_list_vouchercode}    ${voucher_issue_id}
+    ${jsonpath_list_voucher}    StringFormat.Format String    ${endpoint_list_vouchercode}    ${voucher_issue_id}
     ${resplistvoucher}    Get Request and return body    ${jsonpath_list_voucher}
-    ${jsonpath_voucher_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${item_voucher_toapply}
+    ${jsonpath_voucher_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${item_voucher_toapply}
     ${voucher_id}    Get data from response json    ${resplistvoucher}    ${jsonpath_voucher_id}
     ${currentdate}    Get Current Date
-    ${data_payload}    Format String    {{"CampaignId":{0},"Vouchers":[{{"Id":{1},"Code":"SYLN1BXO","Status":0}}],"ReleaseDate":"{2}","Price":{3},"Cashflow":{{"PartnerType":"O","Value":{3},"PaymentMethod":"Cash","AccountId":null}},"SellType":"{4}","ComparePartnerName":null}}    ${voucher_issue_id}    ${voucher_id}    ${currentdate}    ${voucher_value}
+    ${data_payload}    StringFormat.Format String    {{"CampaignId":{0},"Vouchers":[{{"Id":{1},"Code":"SYLN1BXO","Status":0}}],"ReleaseDate":"{2}","Price":{3},"Cashflow":{{"PartnerType":"O","Value":{3},"PaymentMethod":"Cash","AccountId":null}},"SellType":"{4}","ComparePartnerName":null}}    ${voucher_issue_id}    ${voucher_id}    ${currentdate}    ${voucher_value}
     ...    ${type_sell}
     ${resp3}=    Post Request    lolo    /voucher/release    data=${data_payload}    headers=${headers1}
     Log    ${resp3.request.body}
@@ -360,16 +360,16 @@ Get voucher issue info and create new voucher code
     [Arguments]    ${voucher_code}    ${number}
     [Documentation]    Tao moi voucher code
     [Timeout]    5 minute
-    ${jsonpath_voucher_issue_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${voucher_code}
-    ${jsonpath_voucher_value}    Format String    $..Data[?(@.Code=="{0}")].Price    ${voucher_code}
-    ${jsonpath_minimum_invoicetotal}    Format String    $..Data[?(@.Code=="{0}")].PrereqPrice    ${voucher_code}
+    ${jsonpath_voucher_issue_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${voucher_code}
+    ${jsonpath_voucher_value}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Price    ${voucher_code}
+    ${jsonpath_minimum_invoicetotal}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].PrereqPrice    ${voucher_code}
     ${respvoucher}    Get Request and return body    ${endpoint_voucher_issue_list}
     ${voucher_issue_id}    Get data from response json    ${respvoucher}    ${jsonpath_voucher_issue_id}
     ${voucher_value}    Get data from response json    ${respvoucher}    ${jsonpath_voucher_value}
     ${voucher_minimum_invoicetotal}    Get data from response json    ${respvoucher}    ${jsonpath_minimum_invoicetotal}
     ${list_voucher_code}    Generate Voucher code automatically in list    ${number}
     ${list_voucher_code_tosend}    Catenate    SEPARATOR=","    @{list_voucher_code}
-    ${data_str}    Format String    {{"Vouchers":["{1}"],"CampaignId":{0}}}    ${voucher_issue_id}    ${list_voucher_code_tosend}
+    ${data_str}    StringFormat.Format String    {{"Vouchers":["{1}"],"CampaignId":{0}}}    ${voucher_issue_id}    ${list_voucher_code_tosend}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
@@ -382,19 +382,19 @@ Toggle supplier's charge VND
     [Timeout]    5 minute
     ${retailer_id}    Get RetailerID
     ${user_id}    Get User ID
-    ${endpoint_cpnh_by_branch}    Format String    ${endpoint_expense_list}    ${BranchID}
+    ${endpoint_cpnh_by_branch}    StringFormat.Format String    ${endpoint_expense_list}    ${BranchID}
     ${get_resp}    Get Request and return body    ${endpoint_cpnh_by_branch}
-    ${jsonpath_expense_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${expense_code}
-    ${jsonpath_expense_name}    Format String    $..Data[?(@.Code=="{0}")].Name    ${expense_code}
-    ${jsonpath_expense_vnd}    Format String    $..Data[?(@.Code=="{0}")].Value    ${expense_code}
-    ${jsonpath_expense_autogen}    Format String    $..Data[?(@.Code=="{0}")].isAuto    ${expense_code}
-    ${jsonpath_expense_returnautogen}    Format String    $..Data[?(@.Code=="{0}")].isReturnAuto    ${expense_code}
+    ${jsonpath_expense_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${expense_code}
+    ${jsonpath_expense_name}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Name    ${expense_code}
+    ${jsonpath_expense_vnd}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Value    ${expense_code}
+    ${jsonpath_expense_autogen}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].isAuto    ${expense_code}
+    ${jsonpath_expense_returnautogen}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].isReturnAuto    ${expense_code}
     ${expense_name}    Get data from response json    ${get_resp}    ${jsonpath_expense_name}
     ${value}    Get data from response json    ${get_resp}    ${jsonpath_expense_vnd}
     ${exepense_id}    Get data from response json    ${get_resp}    ${jsonpath_expense_id}
     ${autogen}    Get boolean value from API    ${endpoint_cpnh_by_branch}    ${jsonpath_expense_autogen}
     ${return_autogen}    Get boolean value from API    ${endpoint_cpnh_by_branch}    ${jsonpath_expense_returnautogen}
-    ${data_str}    Format String    {{"ExpensesOther":{{"__type":"KiotViet.Persistence.ExpensesOther, KiotViet.Persistence","Id":{0},"Code":"{1}","Name":"{2}","ForAllBranch":true,"Value":{3},"Form":0,"isActive":{4},"isAuto":{5},"CreatedDate":"","CreatedBy":{6},"isReturnAuto":{7},"RetailerId":{8},"PurchaseOrderExpensesOthers":[],"PurchaseReturnExpensesOthers":[],"ExpensesOtherBranches":[],"OrderSupplierExpensesOthers":[],"ValueText":"","Status":"","FormText":"","IdForExpandRow":{0},"isDetailexpand":true,"isOrder":true}}}}    ${exepense_id}    ${expense_code}    ${expense_name}    ${value}
+    ${data_str}    StringFormat.Format String    {{"ExpensesOther":{{"__type":"KiotViet.Persistence.ExpensesOther, KiotViet.Persistence","Id":{0},"Code":"{1}","Name":"{2}","ForAllBranch":true,"Value":{3},"Form":0,"isActive":{4},"isAuto":{5},"CreatedDate":"","CreatedBy":{6},"isReturnAuto":{7},"RetailerId":{8},"PurchaseOrderExpensesOthers":[],"PurchaseReturnExpensesOthers":[],"ExpensesOtherBranches":[],"OrderSupplierExpensesOthers":[],"ValueText":"","Status":"","FormText":"","IdForExpandRow":{0},"isDetailexpand":true,"isOrder":true}}}}    ${exepense_id}    ${expense_code}    ${expense_name}    ${value}
     ...    ${status}    ${autogen}    ${user_id}    ${return_autogen}    ${retailer_id}
     Log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
@@ -410,19 +410,19 @@ Toggle supplier's charge %
     [Timeout]    5 minute
     ${retailer_id}    Get RetailerID
     ${user_id}    Get User ID
-    ${endpoint_cpnh_by_branch}    Format String    ${endpoint_expense_list}    ${BranchID}
+    ${endpoint_cpnh_by_branch}    StringFormat.Format String    ${endpoint_expense_list}    ${BranchID}
     ${get_resp}    Get Request and return body    ${endpoint_cpnh_by_branch}
-    ${jsonpath_expense_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${expense_code}
-    ${jsonpath_expense_name}    Format String    $..Data[?(@.Code=="{0}")].Name    ${expense_code}
-    ${jsonpath_expense_vnd}    Format String    $..Data[?(@.Code=="{0}")].ValueRatio    ${expense_code}
-    ${jsonpath_expense_autogen}    Format String    $..Data[?(@.Code=="{0}")].isAuto    ${expense_code}
-    ${jsonpath_expense_returnautogen}    Format String    $..Data[?(@.Code=="{0}")].isReturnAuto    ${expense_code}
+    ${jsonpath_expense_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${expense_code}
+    ${jsonpath_expense_name}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Name    ${expense_code}
+    ${jsonpath_expense_vnd}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].ValueRatio    ${expense_code}
+    ${jsonpath_expense_autogen}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].isAuto    ${expense_code}
+    ${jsonpath_expense_returnautogen}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].isReturnAuto    ${expense_code}
     ${expense_name}    Get data from response json    ${get_resp}    ${jsonpath_expense_name}
     ${value}    Get data from response json    ${get_resp}    ${jsonpath_expense_vnd}
     ${exepense_id}    Get data from response json    ${get_resp}    ${jsonpath_expense_id}
     ${autogen}    Get boolean value from API    ${endpoint_cpnh_by_branch}    ${jsonpath_expense_autogen}
     ${return_autogen}    Get boolean value from API    ${endpoint_cpnh_by_branch}    ${jsonpath_expense_returnautogen}
-    ${data_str}    Format String    {{"ExpensesOther":{{"__type":"KiotViet.Persistence.ExpensesOther, KiotViet.Persistence","Id":{0},"Code":"{1}","Name":"{2}","ForAllBranch":true,"ValueRatio":{3},"Form":0,"isActive":{4},"isAuto":{5},"CreatedDate":"","CreatedBy":{6},"isReturnAuto":{7},"RetailerId":{8},"PurchaseOrderExpensesOthers":[],"PurchaseReturnExpensesOthers":[],"ExpensesOtherBranches":[],"OrderSupplierExpensesOthers":[],"ValueText":"","Status":"","FormText":"","IdForExpandRow":{0},"isDetailexpand":true,"isOrder":true}}}}    ${exepense_id}    ${expense_code}    ${expense_name}    ${value}
+    ${data_str}    StringFormat.Format String    {{"ExpensesOther":{{"__type":"KiotViet.Persistence.ExpensesOther, KiotViet.Persistence","Id":{0},"Code":"{1}","Name":"{2}","ForAllBranch":true,"ValueRatio":{3},"Form":0,"isActive":{4},"isAuto":{5},"CreatedDate":"","CreatedBy":{6},"isReturnAuto":{7},"RetailerId":{8},"PurchaseOrderExpensesOthers":[],"PurchaseReturnExpensesOthers":[],"ExpensesOtherBranches":[],"OrderSupplierExpensesOthers":[],"ValueText":"","Status":"","FormText":"","IdForExpandRow":{0},"isDetailexpand":true,"isOrder":true}}}}    ${exepense_id}    ${expense_code}    ${expense_name}    ${value}
     ...    ${status}    ${autogen}    ${user_id}    ${return_autogen}    ${retailer_id}
     Log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
@@ -438,19 +438,19 @@ Toggle other charge VND
     [Timeout]    5 minute
     ${retailer_id}    Get RetailerID
     ${user_id}    Get User ID
-    ${endpoint_cpnh_by_branch}    Format String    ${endpoint_expense_list}    ${BranchID}
+    ${endpoint_cpnh_by_branch}    StringFormat.Format String    ${endpoint_expense_list}    ${BranchID}
     ${get_resp}    Get Request and return body    ${endpoint_cpnh_by_branch}
-    ${jsonpath_expense_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${expense_code}
-    ${jsonpath_expense_name}    Format String    $..Data[?(@.Code=="{0}")].Name    ${expense_code}
-    ${jsonpath_expense_vnd}    Format String    $..Data[?(@.Code=="{0}")].Value    ${expense_code}
-    ${jsonpath_expense_autogen}    Format String    $..Data[?(@.Code=="{0}")].isAuto    ${expense_code}
-    ${jsonpath_expense_returnautogen}    Format String    $..Data[?(@.Code=="{0}")].isReturnAuto    ${expense_code}
+    ${jsonpath_expense_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${expense_code}
+    ${jsonpath_expense_name}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Name    ${expense_code}
+    ${jsonpath_expense_vnd}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Value    ${expense_code}
+    ${jsonpath_expense_autogen}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].isAuto    ${expense_code}
+    ${jsonpath_expense_returnautogen}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].isReturnAuto    ${expense_code}
     ${expense_name}    Get data from response json    ${get_resp}    ${jsonpath_expense_name}
     ${value}    Get data from response json    ${get_resp}    ${jsonpath_expense_vnd}
     ${exepense_id}    Get data from response json    ${get_resp}    ${jsonpath_expense_id}
     ${autogen}    Get boolean value from API    ${endpoint_cpnh_by_branch}    ${jsonpath_expense_autogen}
     ${return_autogen}    Get boolean value from API    ${endpoint_cpnh_by_branch}    ${jsonpath_expense_returnautogen}
-    ${data_str}    Format String    {{"ExpensesOther":{{"__type":"KiotViet.Persistence.ExpensesOther, KiotViet.Persistence","Id":{0},"Code":"{1}","Name":"{2}","ForAllBranch":true,"Value":{3},"Form":1,"isActive":{4},"isAuto":{5},"CreatedDate":"","CreatedBy":{6},"isReturnAuto":false,"RetailerId":{7},"PurchaseOrderExpensesOthers":[],"PurchaseReturnExpensesOthers":[],"ExpensesOtherBranches":[],"OrderSupplierExpensesOthers":[],"ValueText":"","Status":"Đ","FormText":"","IdForExpandRow":{0},"isDetailexpand":true,"isOrder":true}}}}    ${exepense_id}    ${expense_code}    ${expense_name}    ${value}
+    ${data_str}    StringFormat.Format String    {{"ExpensesOther":{{"__type":"KiotViet.Persistence.ExpensesOther, KiotViet.Persistence","Id":{0},"Code":"{1}","Name":"{2}","ForAllBranch":true,"Value":{3},"Form":1,"isActive":{4},"isAuto":{5},"CreatedDate":"","CreatedBy":{6},"isReturnAuto":false,"RetailerId":{7},"PurchaseOrderExpensesOthers":[],"PurchaseReturnExpensesOthers":[],"ExpensesOtherBranches":[],"OrderSupplierExpensesOthers":[],"ValueText":"","Status":"Đ","FormText":"","IdForExpandRow":{0},"isDetailexpand":true,"isOrder":true}}}}    ${exepense_id}    ${expense_code}    ${expense_name}    ${value}
     ...    ${status}    ${autogen}    ${user_id}    ${retailer_id}
     Log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
@@ -466,18 +466,18 @@ Toggle other charge %
     [Timeout]    5 minute
     ${retailer_id}    Get RetailerID
     ${user_id}    Get User ID
-    ${endpoint_cpnh_by_branch}    Format String    ${endpoint_expense_list}    ${BranchID}
-    ${jsonpath_expense_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${expense_code}
-    ${jsonpath_expense_name}    Format String    $..Data[?(@.Code=="{0}")].Name    ${expense_code}
-    ${jsonpath_expense_vnd}    Format String    $..Data[?(@.Code=="{0}")].ValueRatio    ${expense_code}
-    ${jsonpath_expense_autogen}    Format String    $..Data[?(@.Code=="{0}")].isAuto    ${expense_code}
-    ${jsonpath_expense_returnautogen}    Format String    $..Data[?(@.Code=="{0}")].isReturnAuto    ${expense_code}
+    ${endpoint_cpnh_by_branch}    StringFormat.Format String    ${endpoint_expense_list}    ${BranchID}
+    ${jsonpath_expense_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${expense_code}
+    ${jsonpath_expense_name}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Name    ${expense_code}
+    ${jsonpath_expense_vnd}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].ValueRatio    ${expense_code}
+    ${jsonpath_expense_autogen}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].isAuto    ${expense_code}
+    ${jsonpath_expense_returnautogen}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].isReturnAuto    ${expense_code}
     ${expense_name}    Get data from API    ${endpoint_cpnh_by_branch}    ${jsonpath_expense_name}
     ${value}    Get data from API    ${endpoint_cpnh_by_branch}    ${jsonpath_expense_vnd}
     ${exepense_id}    Get data from API    ${endpoint_cpnh_by_branch}    ${jsonpath_expense_id}
     ${autogen}    Get boolean value from API    ${endpoint_cpnh_by_branch}    ${jsonpath_expense_autogen}
     ${return_autogen}    Get boolean value from API    ${endpoint_cpnh_by_branch}    ${jsonpath_expense_returnautogen}
-    ${data_str}    Format String    {{"ExpensesOther":{{"__type":"KiotViet.Persistence.ExpensesOther, KiotViet.Persistence","Id":{0},"Code":"{1}","Name":"{2}","ForAllBranch":true,"ValueRatio":{3},"Form":1,"isActive":{4},"isAuto":{5},"CreatedDate":"","CreatedBy":{6},"ModifiedDate":"","ModifiedBy":20447,"isReturnAuto":false,"RetailerId":{7},"PurchaseOrderExpensesOthers":[],"PurchaseReturnExpensesOthers":[],"ExpensesOtherBranches":[],"OrderSupplierExpensesOthers":[],"ValueText":"","Status":"","FormText":"","IdForExpandRow":{0},"isDetailexpand":true,"isOrder":true}}}}    ${exepense_id}    ${expense_code}    ${expense_name}    ${value}
+    ${data_str}    StringFormat.Format String    {{"ExpensesOther":{{"__type":"KiotViet.Persistence.ExpensesOther, KiotViet.Persistence","Id":{0},"Code":"{1}","Name":"{2}","ForAllBranch":true,"ValueRatio":{3},"Form":1,"isActive":{4},"isAuto":{5},"CreatedDate":"","CreatedBy":{6},"ModifiedDate":"","ModifiedBy":20447,"isReturnAuto":false,"RetailerId":{7},"PurchaseOrderExpensesOthers":[],"PurchaseReturnExpensesOthers":[],"ExpensesOtherBranches":[],"OrderSupplierExpensesOthers":[],"ValueText":"","Status":"","FormText":"","IdForExpandRow":{0},"isDetailexpand":true,"isOrder":true}}}}    ${exepense_id}    ${expense_code}    ${expense_name}    ${value}
     ...    ${status}    ${autogen}    ${user_id}    ${retailer_id}
     Log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
@@ -491,8 +491,8 @@ Toggle other charge %
 Get expense VND value
     [Arguments]    ${expense_code}
     [Timeout]    3 minute
-    ${endpoint_expense_by_branch}    Format String    ${endpoint_expense_list}    ${BranchID}
-    ${jsonpath_expense_vnd}    Format String    $..Data[?(@.Code=="{0}")].Value    ${expense_code}
+    ${endpoint_expense_by_branch}    StringFormat.Format String    ${endpoint_expense_list}    ${BranchID}
+    ${jsonpath_expense_vnd}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Value    ${expense_code}
     ${value}    Get data from API    ${endpoint_expense_by_branch}    ${jsonpath_expense_vnd}
     ${value}    Convert To Number    ${value}
     Return From Keyword    ${value}
@@ -500,8 +500,8 @@ Get expense VND value
 Get expense percentage value
     [Arguments]    ${expense_code}
     [Timeout]    3 minute
-    ${endpoint_expense_by_branch}    Format String    ${endpoint_expense_list}    ${BranchID}
-    ${jsonpath_expense_%}    Format String    $..Data[?(@.Code=="{0}")].ValueRatio    ${expense_code}
+    ${endpoint_expense_by_branch}    StringFormat.Format String    ${endpoint_expense_list}    ${BranchID}
+    ${jsonpath_expense_%}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].ValueRatio    ${expense_code}
     ${value}    Get data from API    ${endpoint_expense_by_branch}    ${jsonpath_expense_%}
     ${value}    Convert To Number    ${value}
     Return From Keyword    ${value}
@@ -510,9 +510,9 @@ Get Id and order surchage
     [Arguments]    ${ma_thukhac}
     [Documentation]    Lay ID thu khac tu API list thu khac
     [Timeout]    3 minute
-    ${jsonpath_id_surcharge}    Format String    $.Data[?(@.Code == "{0}")].Id    ${ma_thukhac}
-    ${jsonpath_thutu_thukhac}    Format String    $.Data[?(@.Code == "{0}")].Order    ${ma_thukhac}
-    ${endpoint_list_surcharge}    Format String    ${endpoint_surcharge_list}    ${BranchID}
+    ${jsonpath_id_surcharge}    StringFormat.Format String    $.Data[?(@.Code == "{0}")].Id    ${ma_thukhac}
+    ${jsonpath_thutu_thukhac}    StringFormat.Format String    $.Data[?(@.Code == "{0}")].Order    ${ma_thukhac}
+    ${endpoint_list_surcharge}    StringFormat.Format String    ${endpoint_surcharge_list}    ${BranchID}
     ${get_resp}    Get Request and return body    ${endpoint_list_surcharge}
     ${get_id_surcharge}    Get data from response json    ${get_resp}    ${jsonpath_id_surcharge}
     ${get_thutu_thukhac}    Get data from response json    ${get_resp}    ${jsonpath_thutu_thukhac}
@@ -521,14 +521,14 @@ Get Id and order surchage
 Get Id sale promotion
     [Arguments]    ${input_ma_promo}
     [Timeout]    3 minute
-    ${endpoint_promo}    Format String    ${endpoint_promo_detail}    ${input_ma_promo}    ${input_ma_promo}
+    ${endpoint_promo}    StringFormat.Format String    ${endpoint_promo_detail}    ${input_ma_promo}    ${input_ma_promo}
     ${get_id_sale_promo}    Get data from API by other url    ${PROMO_API}    ${endpoint_promo}    $..SalePromotions..Id
     Return From Keyword    ${get_id_sale_promo}
 
 Get promotion info
     [Arguments]    ${input_ma_promo}
     [Timeout]    3 minute
-    ${endpoint_promo}    Format String    ${endpoint_promo_detail}    ${input_ma_promo}    ${input_ma_promo}
+    ${endpoint_promo}    StringFormat.Format String    ${endpoint_promo_detail}    ${input_ma_promo}    ${input_ma_promo}
     ${get_resp}    Get Request and return body by other url and branchid    ${PROMO_API}    ${endpoint_promo}
     ${get_id_sale_promo}    Get data from response json    ${get_resp}    $..SalePromotions..Id
     ${get_id_promo}    Get data from response json    ${get_resp}    $..SalePromotions..CampaignId
@@ -543,9 +543,9 @@ Get promotion info
 Get status of return auto by surcharge code
     [Arguments]    ${input_surcharge_code}
     [Timeout]    3 minute
-    ${endpoint_surcharge_list}    Format String    ${endpoint_surcharge_list}    ${BranchID}
+    ${endpoint_surcharge_list}    StringFormat.Format String    ${endpoint_surcharge_list}    ${BranchID}
     ${get_resp}    Get Request and return body    ${endpoint_surcharge_list}
-    ${jsonpath_hoantrahang}    Format String    $.Data[?(@.Code == "{0}")].isReturnAuto    ${input_surcharge_code}
+    ${jsonpath_hoantrahang}    StringFormat.Format String    $.Data[?(@.Code == "{0}")].isReturnAuto    ${input_surcharge_code}
     ${get_hoantra_khitrahang}    Get data from response json    ${get_resp}    ${jsonpath_hoantrahang}
     Return From Keyword    ${get_hoantra_khitrahang}
 
@@ -557,7 +557,7 @@ Get role id
 Get role id by role name
     [Timeout]   3 mins
     [Arguments]   ${role_name}
-    ${jsonpath_role_id}     Format String    $[?(@.Name=="{0}")].Id    ${role_name}
+    ${jsonpath_role_id}     StringFormat.Format String    $[?(@.Name=="{0}")].Id    ${role_name}
     ${get_role_id}      Get data from API    ${endpoint_role}    ${jsonpath_role_id}
     Return From Keyword    ${get_role_id}
 
@@ -567,14 +567,14 @@ Get user info and validate
     ${response_user_info}    Get Request and return body    ${endpoint_user}
     ${res_permission}    Get Request and return body    ${endpoint_detail_role}
     ${resp_branch}    Get Request and return body    ${endpoint_branch_list}
-    ${jsonpath_name}    Format String    $..Data[?(@.CompareUserName=="{0}")].UserName    ${user_name}
-    ${jsonpath_mobile}    Format String    $..Data[?(@.CompareUserName=="{0}")].MobilePhone    ${user_name}
-    ${jsonpath_email}    Format String    $..Data[?(@.CompareUserName=="{0}")].Email    ${user_name}
-    ${jsonpath_user_type}    Format String    $..Data[?(@.CompareUserName=="{0}")].Type    ${user_name}
-    ${jsonpath_user_id}    Format String    $..Data[?(@.CompareUserName=="{0}")].Id    ${user_name}
-    ${jsonpath_permission}    Format String    $[?(@.CompareName == '{0}')].Name    ${user_permissionname}
-    ${jsonpath_branch_name}    Format String    $.Data[?(@.CompareBranchName== "{0}")].Name    ${user_branchname}
-    ${jsonpath_phanquyen}    Format String    $[?(@.CompareName == '{0}')].Privileges    ${user_permissionname}
+    ${jsonpath_name}    StringFormat.Format String    $..Data[?(@.CompareUserName=="{0}")].UserName    ${user_name}
+    ${jsonpath_mobile}    StringFormat.Format String    $..Data[?(@.CompareUserName=="{0}")].MobilePhone    ${user_name}
+    ${jsonpath_email}    StringFormat.Format String    $..Data[?(@.CompareUserName=="{0}")].Email    ${user_name}
+    ${jsonpath_user_type}    StringFormat.Format String    $..Data[?(@.CompareUserName=="{0}")].Type    ${user_name}
+    ${jsonpath_user_id}    StringFormat.Format String    $..Data[?(@.CompareUserName=="{0}")].Id    ${user_name}
+    ${jsonpath_permission}    StringFormat.Format String    $[?(@.CompareName == '{0}')].Name    ${user_permissionname}
+    ${jsonpath_branch_name}    StringFormat.Format String    $.Data[?(@.CompareBranchName== "{0}")].Name    ${user_branchname}
+    ${jsonpath_phanquyen}    StringFormat.Format String    $[?(@.CompareName == '{0}')].Privileges    ${user_permissionname}
     ${get_name}    Get data from response json    ${response_user_info}    ${jsonpath_name}
     ${get_user_mobile}    Get data from response json    ${response_user_info}    ${jsonpath_mobile}
     ${get_user_email}    Get data from response json    ${response_user_info}    ${jsonpath_email}
@@ -599,13 +599,13 @@ Get name of user
     [Arguments]    ${user_name}
     [Timeout]    5 mins
     ${response_user_info}    Get Request and return body    ${endpoint_user}
-    ${jsonpath_username}    Format String    $..Data[?(@.CompareUserName=="{0}")].GivenName    ${user_name}
+    ${jsonpath_username}    StringFormat.Format String    $..Data[?(@.CompareUserName=="{0}")].GivenName    ${user_name}
     ${get_name}    Get data from response json    ${response_user_info}    ${jsonpath_username}
     Return From Keyword    ${get_name}
 
 Delete user
     [Arguments]    ${get_user_id}
-    ${endpoint_delete_user}    Format String    ${endpoint_delete_user}    ${get_user_id}
+    ${endpoint_delete_user}    StringFormat.Format String    ${endpoint_delete_user}    ${get_user_id}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}
     ${resp}=    RequestsLibrary.Delete Request    lolo    ${endpoint_delete_user}    headers=${headers}    allow_redirects=True
@@ -619,15 +619,15 @@ Get branch info and validate
     ...    ${branch_email}
     [Timeout]    5 mins
     ${response_branch_info}    Get Request and return body    ${endpoint_branch_list}
-    ${jsonpath_name}    Format String    $..Data[?(@.CompareBranchName=="{0}")].Name    ${branch_name}
-    ${jsonpath_mobile1}    Format String    $..Data[?(@.CompareBranchName=="{0}")].ContactNumber    ${branch_name}
-    ${jsonpath_mobile2}    Format String    $..Data[?(@.CompareBranchName=="{0}")].SubContactNumber    ${branch_name}
-    ${jsonpath_location}    Format String    $..Data[?(@.CompareBranchName=="{0}")].LocationName    ${branch_name}
-    ${jsonpath_ward}    Format String    $..Data[?(@.CompareBranchName=="{0}")].WardName    ${branch_name}
-    ${jsonpath_address}    Format String    $..Data[?(@.CompareBranchName=="{0}")].Address    ${branch_name}
-    ${jsonpath_email}    Format String    $..Data[?(@.CompareBranchName=="{0}")].Email    ${branch_name}
-    ${jsonpath_branch_type}    Format String    $..Data[?(@.CompareBranchName=="{0}")].Type    ${branch_name}
-    ${jsonpath_branch_id}    Format String    $..Data[?(@.CompareBranchName=="{0}")].Id    ${branch_name}
+    ${jsonpath_name}    StringFormat.Format String    $..Data[?(@.CompareBranchName=="{0}")].Name    ${branch_name}
+    ${jsonpath_mobile1}    StringFormat.Format String    $..Data[?(@.CompareBranchName=="{0}")].ContactNumber    ${branch_name}
+    ${jsonpath_mobile2}    StringFormat.Format String    $..Data[?(@.CompareBranchName=="{0}")].SubContactNumber    ${branch_name}
+    ${jsonpath_location}    StringFormat.Format String    $..Data[?(@.CompareBranchName=="{0}")].LocationName    ${branch_name}
+    ${jsonpath_ward}    StringFormat.Format String    $..Data[?(@.CompareBranchName=="{0}")].WardName    ${branch_name}
+    ${jsonpath_address}    StringFormat.Format String    $..Data[?(@.CompareBranchName=="{0}")].Address    ${branch_name}
+    ${jsonpath_email}    StringFormat.Format String    $..Data[?(@.CompareBranchName=="{0}")].Email    ${branch_name}
+    ${jsonpath_branch_type}    StringFormat.Format String    $..Data[?(@.CompareBranchName=="{0}")].Type    ${branch_name}
+    ${jsonpath_branch_id}    StringFormat.Format String    $..Data[?(@.CompareBranchName=="{0}")].Id    ${branch_name}
     ${get_branch_name}    Get data from response json    ${response_branch_info}    ${jsonpath_name}
     ${get_branch_mobile1}    Get data from response json    ${response_branch_info}    ${jsonpath_mobile1}
     ${get_branch_mobile2}    Get data from response json    ${response_branch_info}    ${jsonpath_mobile2}
@@ -651,7 +651,7 @@ Get branch info and validate
 
 Delete Branch
     [Arguments]    ${get_id_branch}
-    ${endpoint_delete_branch}    Format String    ${endpoint_delete_branch}    ${get_id_branch}
+    ${endpoint_delete_branch}    StringFormat.Format String    ${endpoint_delete_branch}    ${get_id_branch}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}
     ${resp}=    RequestsLibrary.Delete Request    lolo    ${endpoint_delete_branch}    headers=${headers}    allow_redirects=True
@@ -664,14 +664,14 @@ Get surcharge info and validate
     [Arguments]    ${surcharge_code}    ${surcharge_name}    ${surcharge_value}    ${surcharge_chinhanh}    ${surcharge_tudong_hoadon}    ${surcharge_tudong_hoantra}
     [Timeout]    5 mins
     ${response_surcharge_info}    Get Request and return body    ${endpoint_surcharge_list_all}
-    ${jsonpath_surcharge_name}    Format String    $..Data[?(@.Code=="{0}")].Name    ${surcharge_code}
-    ${jsonpath_surcharge_value_vnd}    Format String    $..Data[?(@.Code=="{0}")].Value    ${surcharge_code}
-    ${jsonpath_surcharge_valueratio}    Format String    $..Data[?(@.Code=="{0}")].ValueRatio    ${surcharge_code}
-    ${jsonpath_trangthai}    Format String    $..Data[?(@.Code=="{0}")].isActive    ${surcharge_code}
-    ${jsonpath_tudong_hoadon}    Format String    $..Data[?(@.Code=="{0}")].isAuto    ${surcharge_code}
-    ${jsonpath_tudong_hoantra}    Format String    $..Data[?(@.Code=="{0}")].isReturnAuto    ${surcharge_code}
-    ${jsonpath_chinhanh}    Format String    $..Data[?(@.Code=="{0}")].ForAllBranch    ${surcharge_code}
-    ${jsonpath_surcharge_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${surcharge_code}
+    ${jsonpath_surcharge_name}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Name    ${surcharge_code}
+    ${jsonpath_surcharge_value_vnd}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Value    ${surcharge_code}
+    ${jsonpath_surcharge_valueratio}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].ValueRatio    ${surcharge_code}
+    ${jsonpath_trangthai}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].isActive    ${surcharge_code}
+    ${jsonpath_tudong_hoadon}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].isAuto    ${surcharge_code}
+    ${jsonpath_tudong_hoantra}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].isReturnAuto    ${surcharge_code}
+    ${jsonpath_chinhanh}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].ForAllBranch    ${surcharge_code}
+    ${jsonpath_surcharge_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${surcharge_code}
     ${get_surcharge_name}    Get data from response json    ${response_surcharge_info}    ${jsonpath_surcharge_name}
     ${get_surcharge_value_vnd}    Get data from response json    ${response_surcharge_info}    ${jsonpath_surcharge_value_vnd}
     ${get_surcharge_valueratio}    Get data from response json    ${response_surcharge_info}    ${jsonpath_surcharge_valueratio}
@@ -695,13 +695,13 @@ Get surcharge info and validate
 Get surcharge id frm API
     [Arguments]    ${surcharge_code}
     ${response_surcharge_info}    Get Request and return body    ${endpoint_surcharge_list_all}
-    ${jsonpath_surcharge_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${surcharge_code}
+    ${jsonpath_surcharge_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${surcharge_code}
     ${get_surcharge_id}    Get data from response json    ${response_surcharge_info}    ${jsonpath_surcharge_id}
     Return From Keyword    ${get_surcharge_id}
 
 Delete Surcharge
     [Arguments]    ${get_id_surcharge}
-    ${endpoint_delete_surcharge}    Format String    ${endpoint_delete_surcharge}    ${get_id_surcharge}
+    ${endpoint_delete_surcharge}    StringFormat.Format String    ${endpoint_delete_surcharge}    ${get_id_surcharge}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}
     ${resp}=    RequestsLibrary.Delete Request    lolo    ${endpoint_delete_surcharge}    headers=${headers}    allow_redirects=True
@@ -714,7 +714,7 @@ Get promo info and invoice validate
     [Arguments]    ${promo_code}    ${promo_name}    ${status}    ${tongtienhang}    ${promo_value}
     [Timeout]    5 mins
     ${get_id_promo}    Get Id promotion    ${promo_code}
-    ${endpoint_promo_detail}    Format String    ${endpoint_cam_detail}    ${get_id_promo}
+    ${endpoint_promo_detail}    StringFormat.Format String    ${endpoint_cam_detail}    ${get_id_promo}
     ${response_promo_info}    Get response from API by other url    ${PROMO_API}    ${endpoint_promo_detail}
     ${get_promo_name}    Get data from response json    ${response_promo_info}    $.Name
     ${get_promo_trangthai}    Get data from response json and return false value    ${response_promo_info}    $.IsActive
@@ -737,7 +737,7 @@ Get promo info and product validate
     ${get_id_promo}    Get Id promotion    ${promo_code}
     ${get_id_nhomhang_buy}    Get category ID    ${input_nhomhang_mua}
     ${get_id_nhomhang_discount}    Get category ID    ${input_nhomhang_giamgia}
-    ${endpoint_promo_detail}    Format String    ${endpoint_cam_detail}    ${get_id_promo}
+    ${endpoint_promo_detail}    StringFormat.Format String    ${endpoint_cam_detail}    ${get_id_promo}
     ${response_promo_info}    Get response from API by other url    ${PROMO_API}    ${endpoint_promo_detail}
     ${get_promo_name}    Get data from response json    ${response_promo_info}    $.Name
     ${get_promo_trangthai}    Get data from response json and return false value    ${response_promo_info}    $.IsActive
@@ -762,7 +762,7 @@ Get promo info and invoice - product validate
     ${get_id_promo}    Get Id promotion    ${promo_code}
     ${get_id_nhomhang_buy}    Get category ID    ${input_nhomhang_mua}
     ${get_id_nhomhang_discount}    Get category ID    ${input_nhomhang_giamgia}
-    ${endpoint_promo_detail}    Format String    ${endpoint_cam_detail}    ${get_id_promo}
+    ${endpoint_promo_detail}    StringFormat.Format String    ${endpoint_cam_detail}    ${get_id_promo}
     ${response_promo_info}    Get response from API by other url    ${PROMO_API}    ${endpoint_promo_detail}
     ${get_promo_name}    Get data from response json    ${response_promo_info}    $.Name
     ${get_promo_trangthai}    Get data from response json and return false value    ${response_promo_info}    $.IsActive
@@ -788,7 +788,7 @@ Get promo info and invoice - product validate
 
 Delete promo
     [Arguments]    ${get_id_promo}
-    ${endpoint_delete_promo}    Format String    ${endpoint_delete_promo}    ${get_id_promo}
+    ${endpoint_delete_promo}    StringFormat.Format String    ${endpoint_delete_promo}    ${get_id_promo}
     Create Session    lolo    ${PROMO_API}    cookies=${resp.cookies}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}
     ${resp}=    RequestsLibrary.Delete Request    lolo    ${endpoint_delete_promo}    headers=${headers}    allow_redirects=True
@@ -801,13 +801,13 @@ Get audit trail no payment info and validate
     [Arguments]    ${ma_giaodich}    ${function_name}    ${input_thaotac}
     ${date_current}    Get Current Date    result_format=%Y-%m-%d
     ${get_id_nguoiban}    Get User ID
-    ${endpoint_audittrail_detail}    Format String    ${endpoint_audittrail_detail}    ${BranchID}    ${ma_giaodich}    ${date_current}
+    ${endpoint_audittrail_detail}    StringFormat.Format String    ${endpoint_audittrail_detail}    ${BranchID}    ${ma_giaodich}    ${date_current}
     ${response_audittrail_info}    Get Request and return body    ${endpoint_audittrail_detail}
-    ${jsonpath_id_nhanvien}    Format String    $.Data[?(@.FunctionName =='{0}')].UserId    ${function_name}
-    ${jsonpath_thoigian}    Format String    $.Data[?(@.FunctionName =='{0}')].CreatedDate    ${function_name}
-    ${jsonpath_thaotac}    Format String    $.Data[?(@.FunctionName =='{0}')].ActionName    ${function_name}
-    ${jsonpath_id_chinhanh}    Format String    $.Data[?(@.FunctionName =='{0}')].BranchId    ${function_name}
-    ${jsonpath_id_noidung}    Format String    $.Data[?(@.FunctionName =='{0}')].SubContent    ${function_name}
+    ${jsonpath_id_nhanvien}    StringFormat.Format String    $.Data[?(@.FunctionName =='{0}')].UserId    ${function_name}
+    ${jsonpath_thoigian}    StringFormat.Format String    $.Data[?(@.FunctionName =='{0}')].CreatedDate    ${function_name}
+    ${jsonpath_thaotac}    StringFormat.Format String    $.Data[?(@.FunctionName =='{0}')].ActionName    ${function_name}
+    ${jsonpath_id_chinhanh}    StringFormat.Format String    $.Data[?(@.FunctionName =='{0}')].BranchId    ${function_name}
+    ${jsonpath_id_noidung}    StringFormat.Format String    $.Data[?(@.FunctionName =='{0}')].SubContent    ${function_name}
     ${get_lstt_id_nv}    Get data from response json    ${response_audittrail_info}    ${jsonpath_id_nhanvien}
     ${get_lstt_thoigian}    Get data from response json    ${response_audittrail_info}    ${jsonpath_thoigian}
     ${time_cut}    Replace String    ${get_lstt_thoigian}    0000+07:00    ${EMPTY}
@@ -823,16 +823,16 @@ Get audit trail payment info and validate
     [Arguments]    ${ma_giaodich}    ${function_name}    ${function_payment}    ${input_thaotac}
     ${date_current}    Get Current Date    result_format=%Y-%m-%d
     ${get_id_nguoiban}    Get User ID
-    ${endpoint_audittrail_detail}    Format String    ${endpoint_audittrail_detail}    ${BranchID}    ${ma_giaodich}    ${date_current}
+    ${endpoint_audittrail_detail}    StringFormat.Format String    ${endpoint_audittrail_detail}    ${BranchID}    ${ma_giaodich}    ${date_current}
     ${response_audittrail_info}    Get Request and return body    ${endpoint_audittrail_detail}
-    ${jsonpath_id_nhanvien}    Format String    $.Data[?(@.FunctionName =='{0}')].UserId    ${function_name}
-    ${jsonpath_thoigian}    Format String    $.Data[?(@.FunctionName =='{0}')].CreatedDate    ${function_name}
-    ${jsonpath_thaotac}    Format String    $.Data[?(@.FunctionName =='{0}')].ActionName    ${function_name}
-    ${jsonpath_id_chinhanh}    Format String    $.Data[?(@.FunctionName =='{0}')].BranchId    ${function_name}
-    ${jsonpath_id_nhanvien_payment}    Format String    $.Data[?(@.FunctionName =='{0}')].UserId    ${function_payment}
-    ${jsonpath_thoigian_payment}    Format String    $.Data[?(@.FunctionName =='{0}')].CreatedDate    ${function_payment}
-    ${jsonpath_thaotac_payment}    Format String    $.Data[?(@.FunctionName =='{0}')].ActionName    ${function_payment}
-    ${jsonpath_id_chinhanh_payment}    Format String    $.Data[?(@.FunctionName =='{0}')].BranchId    ${function_payment}
+    ${jsonpath_id_nhanvien}    StringFormat.Format String    $.Data[?(@.FunctionName =='{0}')].UserId    ${function_name}
+    ${jsonpath_thoigian}    StringFormat.Format String    $.Data[?(@.FunctionName =='{0}')].CreatedDate    ${function_name}
+    ${jsonpath_thaotac}    StringFormat.Format String    $.Data[?(@.FunctionName =='{0}')].ActionName    ${function_name}
+    ${jsonpath_id_chinhanh}    StringFormat.Format String    $.Data[?(@.FunctionName =='{0}')].BranchId    ${function_name}
+    ${jsonpath_id_nhanvien_payment}    StringFormat.Format String    $.Data[?(@.FunctionName =='{0}')].UserId    ${function_payment}
+    ${jsonpath_thoigian_payment}    StringFormat.Format String    $.Data[?(@.FunctionName =='{0}')].CreatedDate    ${function_payment}
+    ${jsonpath_thaotac_payment}    StringFormat.Format String    $.Data[?(@.FunctionName =='{0}')].ActionName    ${function_payment}
+    ${jsonpath_id_chinhanh_payment}    StringFormat.Format String    $.Data[?(@.FunctionName =='{0}')].BranchId    ${function_payment}
     ${get_lstt_id_nv}    Get data from response json    ${response_audittrail_info}    ${jsonpath_id_nhanvien}
     ${get_lstt_thoigian}    Get data from response json    ${response_audittrail_info}    ${jsonpath_thoigian}
     ${time_cut}    Replace String    ${get_lstt_thoigian}    0000+07:00    ${EMPTY}
@@ -909,7 +909,7 @@ Turn off value in shop config by api
 
 Turn on - off allow sell when out stock in shop config thr API
     [Arguments]     ${status}
-    ${request_payload}      Format String    {{"Key":"AllowSellWhenOutStock","Settings":{{"UseCod":true,"RewardPoint":true,"ManagerCustomerByBranch":false,"SellAllowDeposit":false,"ShowPaymentMethod":false,"AllowSellWhenOutStock":{0},"IsLimitUserDeviceAccess":false,"IsOffTwoFa":false,"SellDefaultChange":true,"LimitTimeReturn":false,"SellAllowOrder":true,"AllowOrderWhenOutStock":true,"UseTokenApi":false,"PurchaseDefaultChange":false,"AllowUsedDebtorCustomer":false,"LimitDebtorValue":false,"AllowUsedDebtorSupplier":false,"UseAvgCost":true,"UseVariants":true,"UseMultiUnit":true,"UseImei":true,"UseBatchExpire":false,"UseBarcode":true,"UseCodBranchReceiverReturnConfirm":false,"AutoCheckCod":false,"UsePriceCod":true,"UseCodByKvCarrier":false,"UseSurcharge":true,"HideKVInfo":false,"UseCustomLogo":false,"HideKVAd":false,"UseTotalQuantity":true,"PrintPreview":true,"SMSEmailMarketing":true,"UsePromotion":true,"UseSaleOnline":true,"UsePromotionCombine":false,"UsePromotionForOrder":true,"UseAutoPromotionForInvoice":false,"ExpensesOther":true,"UseVoucher":true,"UseVoucherCombinePromotion":false,"AllowReturnInvoiceHasVoucher":false,"UseElectronicScales":false,"ElectronicScalesCodePad":6,"ChecksumCodePad":0,"AutoSyncKitchen":true,"AllowSellWhenOrderOutStock":true,"UseManufacturing":false,"UseLazadaIntergate":true,"UseShopeeIntergate":true,"UseTikiIntergate":true,"UseSendoIntergate":true,"UseOmniChannelIntergate":true,"NotAllowModifyPurchaseDate":false,"UseExportReportEod":false,"NotAllowModifyOrderDate":true,"NotAllowModifyInvoiceDate":true,"NotAllowModifyReturnDate":true,"NotAllowModifyOrderSupplierDate":false,"NotAllowModifyPurchaseOrderDate":false,"NotAllowModifyPurchaseReturnDate":false,"NotAllowModifyTransferDate":false,"NotAllowModifyDemageItemsDate":false,"NotAllowModifyCashFlowDate":false,"NotAllowModifyStockTakeDate":false,"NotAllowModifyManufacturingDate":false,"RewardPoint_MoneyPerPoint":10000,"RewardPoint_IsPointToMoney":true,"RewardPoint_PointToMoney":1,"RewardPoint_MoneyToPoint":1000,"RewardPoint_ForDiscountProduct":false,"RewardPoint_ForDiscountInvoice":false,"RewardPoint_ForInvoiceUsingRewardPoint":false,"RewardPoint_ForInvoiceUsingVoucher":false,"RewardPoint_ForAllCustomer":true,"RewardPoint_InvoiceCount":0,"RewardPoint_Type":0,"RewardPoint_Product_IsMoneyPerPoint":true,"RewardPoint_Product_MoneyPerPoint":10000,"RewardPoint_Product_IsPointToMoney":false,"RewardPoint_Product_PointToMoney":0,"RewardPoint_Product_MoneyToPoint":0,"RewardPoint_Product_ForDiscountProduct":false,"RewardPoint_Product_ForDiscountInvoice":false,"RewardPoint_Product_ForInvoiceUsingRewardPoint":false,"RewardPoint_Product_ForInvoiceUsingVoucher":false,"RewardPoint_Product_ForAllCustomer":false,"RewardPoint_Product_InvoiceCount":0,"UseLimitTimeToReturn":false,"BookClosing":false,"ManagerSupplierByBranch":false,"IsWarningReturn":true,"NumberDayToReturn":null,"UseMyKiot":false,"UseOrderSupplier":true,"Warranty":true,"TimeSheet":true,"Warranty_RemindOutOfWarrantyDate":false,"WarrantyNotifyDefault":true,"Warranty_RemindOutOfWarrantyDate_BeforeNumDays":0,"Warranty_RemindRepeatWarrantyDate":false,"MaintenanceNotifyDefault":true,"Warranty_RemindRepeatWarrantyDate_BeforeNumDays":0,"Warranty_RemindReturningWarrantyProduct":false,"Warranty_RemindReturningWarrantyProduct_BeforeNumDays":0,"Warranty_DefaultDeliveryDateWarrantyProduct_AfterNumDays":0,"CodePad":6,"IsConnectVG":false,"VgAppToken":"","MailServiceType":0,"GoogleMailAccount":"","GoogleMailPassword":"","YahooMailAccount":"","YahooMailPassword":"","SmtpServer":"","RetailerEmail":"","RetailerEmailAccount":"","RetailerEmailPassword":"","ReplyEmail":"","BccEmail":"","Port":0,"IsUseSSL":false,"CountKiotMailInMonth":0,"LastestSentKiotMail":29,"IsConnectedZalo":false,"ZaloBranchName":"","ZaloBranchId":-1,"ZaloName":"","IsUseZaloSmsHappyBirthday":true,"IsUseZaloSmsConfirmOrder":true,"IsUseZaloSmsConfirmInvoice":true,"ZaloSmsHappyBirthday":"{{Ten_Cua_Hang}} trân trọng chúc quý khách {{Khach_Hang}} những lời chúc tốt đẹp nhất nhân dịp sinh nhật. Kính chúc quý khách một sinh nhật nhiều niềm vui và hạnh phúc.","ZaloSmsConfirmOrder":"{{Ten_Cua_Hang}} cảm ơn quý khách đã đặt hàng tại cửa hàng. Đơn hàng {{Ma_Don_Hang}} gồm hàng hóa {{Ten_Hang_Hoa}} với tổng số tiền {{Tong_Cong}}.","ZaloSmsConfirmInvoice":"{{Ten_Cua_Hang}} shop cảm ơn quý khách đã mua hàng tại cửa hàng. Đơn hàng mã {{Ma_Don_Hang}} gồm hàng hóa {{Ten_Hang_Hoa}} với tổng số tiền {{Tong_Cong}}.","CodEmailReceiver":"","CodEmailNotification":"","CodContactNumberReceiver":"#retailer_phone_default","CodAccountId":0,"IsConnectedClientDelivery":false}},"UpdateKeys":["AllowSellWhenOutStock"]}}    ${status}
+    ${request_payload}      StringFormat.Format String    {{"Key":"AllowSellWhenOutStock","Settings":{{"UseCod":true,"RewardPoint":true,"ManagerCustomerByBranch":false,"SellAllowDeposit":false,"ShowPaymentMethod":false,"AllowSellWhenOutStock":{0},"IsLimitUserDeviceAccess":false,"IsOffTwoFa":false,"SellDefaultChange":true,"LimitTimeReturn":false,"SellAllowOrder":true,"AllowOrderWhenOutStock":true,"UseTokenApi":false,"PurchaseDefaultChange":false,"AllowUsedDebtorCustomer":false,"LimitDebtorValue":false,"AllowUsedDebtorSupplier":false,"UseAvgCost":true,"UseVariants":true,"UseMultiUnit":true,"UseImei":true,"UseBatchExpire":false,"UseBarcode":true,"UseCodBranchReceiverReturnConfirm":false,"AutoCheckCod":false,"UsePriceCod":true,"UseCodByKvCarrier":false,"UseSurcharge":true,"HideKVInfo":false,"UseCustomLogo":false,"HideKVAd":false,"UseTotalQuantity":true,"PrintPreview":true,"SMSEmailMarketing":true,"UsePromotion":true,"UseSaleOnline":true,"UsePromotionCombine":false,"UsePromotionForOrder":true,"UseAutoPromotionForInvoice":false,"ExpensesOther":true,"UseVoucher":true,"UseVoucherCombinePromotion":false,"AllowReturnInvoiceHasVoucher":false,"UseElectronicScales":false,"ElectronicScalesCodePad":6,"ChecksumCodePad":0,"AutoSyncKitchen":true,"AllowSellWhenOrderOutStock":true,"UseManufacturing":false,"UseLazadaIntergate":true,"UseShopeeIntergate":true,"UseTikiIntergate":true,"UseSendoIntergate":true,"UseOmniChannelIntergate":true,"NotAllowModifyPurchaseDate":false,"UseExportReportEod":false,"NotAllowModifyOrderDate":true,"NotAllowModifyInvoiceDate":true,"NotAllowModifyReturnDate":true,"NotAllowModifyOrderSupplierDate":false,"NotAllowModifyPurchaseOrderDate":false,"NotAllowModifyPurchaseReturnDate":false,"NotAllowModifyTransferDate":false,"NotAllowModifyDemageItemsDate":false,"NotAllowModifyCashFlowDate":false,"NotAllowModifyStockTakeDate":false,"NotAllowModifyManufacturingDate":false,"RewardPoint_MoneyPerPoint":10000,"RewardPoint_IsPointToMoney":true,"RewardPoint_PointToMoney":1,"RewardPoint_MoneyToPoint":1000,"RewardPoint_ForDiscountProduct":false,"RewardPoint_ForDiscountInvoice":false,"RewardPoint_ForInvoiceUsingRewardPoint":false,"RewardPoint_ForInvoiceUsingVoucher":false,"RewardPoint_ForAllCustomer":true,"RewardPoint_InvoiceCount":0,"RewardPoint_Type":0,"RewardPoint_Product_IsMoneyPerPoint":true,"RewardPoint_Product_MoneyPerPoint":10000,"RewardPoint_Product_IsPointToMoney":false,"RewardPoint_Product_PointToMoney":0,"RewardPoint_Product_MoneyToPoint":0,"RewardPoint_Product_ForDiscountProduct":false,"RewardPoint_Product_ForDiscountInvoice":false,"RewardPoint_Product_ForInvoiceUsingRewardPoint":false,"RewardPoint_Product_ForInvoiceUsingVoucher":false,"RewardPoint_Product_ForAllCustomer":false,"RewardPoint_Product_InvoiceCount":0,"UseLimitTimeToReturn":false,"BookClosing":false,"ManagerSupplierByBranch":false,"IsWarningReturn":true,"NumberDayToReturn":null,"UseMyKiot":false,"UseOrderSupplier":true,"Warranty":true,"TimeSheet":true,"Warranty_RemindOutOfWarrantyDate":false,"WarrantyNotifyDefault":true,"Warranty_RemindOutOfWarrantyDate_BeforeNumDays":0,"Warranty_RemindRepeatWarrantyDate":false,"MaintenanceNotifyDefault":true,"Warranty_RemindRepeatWarrantyDate_BeforeNumDays":0,"Warranty_RemindReturningWarrantyProduct":false,"Warranty_RemindReturningWarrantyProduct_BeforeNumDays":0,"Warranty_DefaultDeliveryDateWarrantyProduct_AfterNumDays":0,"CodePad":6,"IsConnectVG":false,"VgAppToken":"","MailServiceType":0,"GoogleMailAccount":"","GoogleMailPassword":"","YahooMailAccount":"","YahooMailPassword":"","SmtpServer":"","RetailerEmail":"","RetailerEmailAccount":"","RetailerEmailPassword":"","ReplyEmail":"","BccEmail":"","Port":0,"IsUseSSL":false,"CountKiotMailInMonth":0,"LastestSentKiotMail":29,"IsConnectedZalo":false,"ZaloBranchName":"","ZaloBranchId":-1,"ZaloName":"","IsUseZaloSmsHappyBirthday":true,"IsUseZaloSmsConfirmOrder":true,"IsUseZaloSmsConfirmInvoice":true,"ZaloSmsHappyBirthday":"{{Ten_Cua_Hang}} trân trọng chúc quý khách {{Khach_Hang}} những lời chúc tốt đẹp nhất nhân dịp sinh nhật. Kính chúc quý khách một sinh nhật nhiều niềm vui và hạnh phúc.","ZaloSmsConfirmOrder":"{{Ten_Cua_Hang}} cảm ơn quý khách đã đặt hàng tại cửa hàng. Đơn hàng {{Ma_Don_Hang}} gồm hàng hóa {{Ten_Hang_Hoa}} với tổng số tiền {{Tong_Cong}}.","ZaloSmsConfirmInvoice":"{{Ten_Cua_Hang}} shop cảm ơn quý khách đã mua hàng tại cửa hàng. Đơn hàng mã {{Ma_Don_Hang}} gồm hàng hóa {{Ten_Hang_Hoa}} với tổng số tiền {{Tong_Cong}}.","CodEmailReceiver":"","CodEmailNotification":"","CodContactNumberReceiver":"#retailer_phone_default","CodAccountId":0,"IsConnectedClientDelivery":false}},"UpdateKeys":["AllowSellWhenOutStock"]}}    ${status}
     Log    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json
     Create Session    kiotvietapi    ${API_URL}    cookies=${resp.cookies}
@@ -968,11 +968,11 @@ Get list expenses id
     [Timeout]    5 minute
     ${retailer_id}    Get RetailerID
     ${user_id}    Get User ID
-    ${endpoint_cpnh_by_branch}    Format String    ${endpoint_expense_list}    ${BranchID}
+    ${endpoint_cpnh_by_branch}    StringFormat.Format String    ${endpoint_expense_list}    ${BranchID}
     ${resp}       Get Request and return body    ${endpoint_cpnh_by_branch}
     ${list_cpnh_id}   Create List
     FOR    ${item_cpnh}      IN ZIP    ${list_expense_code}
-         ${jsonpath_expense_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${item_cpnh}
+         ${jsonpath_expense_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${item_cpnh}
          ${exepense_id}    Get data from response json    ${resp}   ${jsonpath_expense_id}
          Append To List    ${list_cpnh_id}    ${exepense_id}
     END
@@ -982,7 +982,7 @@ Get location id
     [Arguments]    ${input_khuvuc}
     [Timeout]    3 minute
     ${resp}       Get Request and return body    ${endpoint_list_khuvuc}
-    ${jsonpath_khuvuc}    Format String    $.Data[?(@.NormalName == "{0}")].Id    ${input_khuvuc}
+    ${jsonpath_khuvuc}    StringFormat.Format String    $.Data[?(@.NormalName == "{0}")].Id    ${input_khuvuc}
     ${get_id_khuvuc}    Get data from response json    ${resp}    ${jsonpath_khuvuc}
     Return From Keyword        ${get_id_khuvuc}
 
@@ -990,7 +990,7 @@ Get ward id
     [Arguments]    ${input_phuongxa}
     [Timeout]    3 minute
     ${resp}       Get Request and return body    ${endpont_list_phuongxa}
-    ${jsonpath_phuongxa}    Format String    $.Data[?(@.NormalName == "{0}")].Id    ${input_phuongxa}
+    ${jsonpath_phuongxa}    StringFormat.Format String    $.Data[?(@.NormalName == "{0}")].Id    ${input_phuongxa}
     ${get_id_phuongxa}    Get data from response json    ${resp}    ${jsonpath_phuongxa}
     Return From Keyword        ${get_id_phuongxa}
 
@@ -998,9 +998,9 @@ Create new branch
     [Arguments]    ${input_tenchinhanh}    ${input_diachi}    ${input_quanhuyen}    ${input_phuongxa}   ${input_sdt}
     ${get_id_khuvuc}    Get location id    ${input_quanhuyen}
     ${get_id_phuongxa}    Get ward id    ${input_phuongxa}
-    #${data_str}    Format String    {{"Branch":{{"temploc":"{0}","Name":"{1}","ContactNumber":"{2}","Address":"{3}","LocationName":"{0}","WardName":"{5}","WardId":{6},,"LocationId":{4}}},"IsAddMore":false,"IsRemove":false,"ApplyFrom":null}}    ${input_quanhuyen}
+    #${data_str}    StringFormat.Format String    {{"Branch":{{"temploc":"{0}","Name":"{1}","ContactNumber":"{2}","Address":"{3}","LocationName":"{0}","WardName":"{5}","WardId":{6},,"LocationId":{4}}},"IsAddMore":false,"IsRemove":false,"ApplyFrom":null}}    ${input_quanhuyen}
     #...     ${input_tenchinhanh}      ${input_sdt}      ${input_diachi}    ${get_id_khuvuc}
-    ${data_str}    Format String    {{"Branch":{{"timeSheetBranchSetting":{{"workingDays":[1,2,3,4,5,6,0]}},"temploc":"{0}","tempw":"{1}","LocationName":"{0}","WardName":"{1}","LocationId":{2},"WardId":{3},"Name":"{4}","ContactNumber":"{5}","Address":"{6}"}},"BranchSetting":{{"workingDays":[1,2,3,4,5,6,0]}},"IsAddMore":false,"IsRemove":false,"ApplyFrom":null}}    ${input_quanhuyen}      ${input_phuongxa}     ${get_id_khuvuc}    ${get_id_phuongxa}
+    ${data_str}    StringFormat.Format String    {{"Branch":{{"timeSheetBranchSetting":{{"workingDays":[1,2,3,4,5,6,0]}},"temploc":"{0}","tempw":"{1}","LocationName":"{0}","WardName":"{1}","LocationId":{2},"WardId":{3},"Name":"{4}","ContactNumber":"{5}","Address":"{6}"}},"BranchSetting":{{"workingDays":[1,2,3,4,5,6,0]}},"IsAddMore":false,"IsRemove":false,"ApplyFrom":null}}    ${input_quanhuyen}      ${input_phuongxa}     ${get_id_khuvuc}    ${get_id_phuongxa}
     ...   ${input_tenchinhanh}      ${input_sdt}      ${input_diachi}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
@@ -1016,15 +1016,15 @@ Get expenses other info and validate
     ...    ${input_hoantra_trahangnhap}
     [Timeout]    5 mins
     ${response_chiphi_info}    Get Request and return body    ${endpoint_list_chiphi_nhaphang}
-    ${jsonpath_name}    Format String    $..Data[?(@.Code=="{0}")].Name    ${input_ma_cpnh}
-    ${jsonpath_giatri_vnd}    Format String    $..Data[?(@.Code=="{0}")].Value    ${input_ma_cpnh}
-    ${jsonpath_giatri_%}    Format String    $..Data[?(@.Code=="{0}")].ValueRatio    ${input_ma_cpnh}
-    ${jsonpath_hinhthuc}    Format String    $..Data[?(@.Code=="{0}")].Form    ${input_ma_cpnh}
-    ${jsonpath_branch}    Format String    $..Data[?(@.Code=="{0}")].ForAllBranch    ${input_ma_cpnh}
-    ${jsonpath_tudong_nhaphang}    Format String    $..Data[?(@.Code=="{0}")].isAuto    ${input_ma_cpnh}
-    ${jsonpath_status}    Format String    $..Data[?(@.Code=="{0}")].isActive    ${input_ma_cpnh}
-    ${jsonpath_hoantra_trahangnhap}    Format String    $..Data[?(@.Code=="{0}")].isReturnAuto    ${input_ma_cpnh}
-    ${jsonpath_id_expense}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_ma_cpnh}
+    ${jsonpath_name}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Name    ${input_ma_cpnh}
+    ${jsonpath_giatri_vnd}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Value    ${input_ma_cpnh}
+    ${jsonpath_giatri_%}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].ValueRatio    ${input_ma_cpnh}
+    ${jsonpath_hinhthuc}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Form    ${input_ma_cpnh}
+    ${jsonpath_branch}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].ForAllBranch    ${input_ma_cpnh}
+    ${jsonpath_tudong_nhaphang}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].isAuto    ${input_ma_cpnh}
+    ${jsonpath_status}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].isActive    ${input_ma_cpnh}
+    ${jsonpath_hoantra_trahangnhap}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].isReturnAuto    ${input_ma_cpnh}
+    ${jsonpath_id_expense}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_ma_cpnh}
     ${get_expense_name}    Get data from response json    ${response_chiphi_info}    ${jsonpath_name}
     ${get_expense_giatri_vnd}    Get data from response json    ${response_chiphi_info}    ${jsonpath_giatri_vnd}
     ${get_expense_giatri_vnd}    Replace floating point    ${get_expense_giatri_vnd}
@@ -1054,13 +1054,13 @@ Get expenses other info and validate
 Get expenses id frm api
     [Arguments]    ${input_ma_cpnh}
     ${response_chiphi_info}    Get Request and return body    ${endpoint_list_chiphi_nhaphang}
-    ${jsonpath_id_expense}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_ma_cpnh}
+    ${jsonpath_id_expense}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_ma_cpnh}
     ${get_expense_id}    Get data from response json    ${response_chiphi_info}    ${jsonpath_id_expense}
     Return From Keyword    ${get_expense_id}
 
 Delete expense other
     [Arguments]    ${get_expense_id}
-    ${endpoint_del_expense}    Format String    ${endpoint_del_chiphi_nhaphang}    ${get_expense_id}
+    ${endpoint_del_expense}    StringFormat.Format String    ${endpoint_del_chiphi_nhaphang}    ${get_expense_id}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}
     ${resp}=    RequestsLibrary.Delete Request    lolo    ${endpoint_del_expense}    headers=${headers}    allow_redirects=True
@@ -1079,7 +1079,7 @@ Toggle status of promotion and not for all branch
     ${curdatetime}    Get Current Date    result_format=datetime
     ${month}    Evaluate    $curdatetime.month
     ${date}    Evaluate    $curdatetime.day
-    ${request_payload}    Format String    {{"Campaign":{{"Id":{0},"Name":"Khuyến mại giảm giá Hóa đơn VNĐ theo chi nhanh","IsActive":"{6}","ApplyMonths":"{1}","ApplyDates":"{2}","Weekday":null,"Hour":null,"IsGlobal":false,"ForAllUser":true,"ForAllCusGroup":true,"Type":0,"PromotionType":1,"SalePromotions":[{{"Id":{3},"Type":0,"InvoiceValue":5000000,"PromotionType":1,"Discount":200000,"RetailerId":{4},"CampaignId":{0},"PrereqApplySameKind":false,"ReceivedApplySameKind":false,"GiftIsBuyProduct":false,"DiscountType":"VND","ProductDiscountType":"VND","Uuid":""}}],"StartDate":null,"EndDate":null,"BirthdayTimeType":1,"_events":{{"change":[null]}},"_handlers":{{"CampaignBranches":{{}},"CampainCustomerGroups":{{}},"SalePromotions":{{}},"CampaignUsers":{{}}}},"Code":"{7}","CreatedDate":"2020-02-01T11:21:44.7830000","CreatedBy":438680,"ModifiedDate":"2020-02-01T11:24:53.9630000","ModifiedBy":438680,"RetailerId":{4},"CampaignBranches":[{{"BranchId":{5},"BranchName":"Nhánh A"}}],"CampainCustomerGroups":[],"CampaignUsers":[],"InvoiceValue":438680,"HasTransactions":false,"uid":"980c5287-959e-4e0e-b213-3e20700708ad","view_ApplyMonths":"Tháng 2","view_ApplyDates":"Ngày 1","view_Weekday":"","view_Hour":"","view_BirthdayTimeType":"ngày","InvoiceValueType":1,"selectedBranch":[{5}],"selectedBranchObj":[{{"Id":{5},"Name":"Nhánh A","Type":0,"Address":"129 Phố Và","Province":"Bắc Ninh","District":"Thành phố Bắc Ninh","ContactNumber":"0987878877","IsActive":true,"RetailerId":{4},"CreatedBy":438680,"LimitAccess":false,"LocationName":"Bắc Ninh - Thành phố Bắc Ninh","WardName":"Phường Hạp Lĩnh","isAcceptBookClosing":false,"GmbStatus":1,"Orders":[],"Transfers1":[],"DamageItems":[],"SurchargeBranches":[],"AdrApplications":[],"Customers":[],"Suppliers":[],"ExpensesOtherBranches":[],"OrderSuppliers":[],"WarrantyBranchGroups":[],"BranchTakingAddresses":[],"Patients":[],"Clinics":[],"Doctors":[],"DoctorQualifications":[],"DoctorSpecialities":[],"Prescriptions":[],"PayslipPayments":[],"PayslipPaymentAllocations":[],"IdOld":0,"TotalUser":1,"CompareBranchName":"Nhánh A","StatusGmbValue":"Chưa đăng ký","IsTimeSheetException":false}}],"selectedUser":[],"selectedUserObj":[],"selectedCustomerGroup":[],"selectedCustomerGroupObj":[]}}}}       ${get_id_promo}    ${month}    ${date}   ${get_id_sale_promo}    ${retailer_id}    ${get_id_branch}    ${status}   ${promotion_code}
+    ${request_payload}    StringFormat.Format String    {{"Campaign":{{"Id":{0},"Name":"Khuyến mại giảm giá Hóa đơn VNĐ theo chi nhanh","IsActive":"{6}","ApplyMonths":"{1}","ApplyDates":"{2}","Weekday":null,"Hour":null,"IsGlobal":false,"ForAllUser":true,"ForAllCusGroup":true,"Type":0,"PromotionType":1,"SalePromotions":[{{"Id":{3},"Type":0,"InvoiceValue":5000000,"PromotionType":1,"Discount":200000,"RetailerId":{4},"CampaignId":{0},"PrereqApplySameKind":false,"ReceivedApplySameKind":false,"GiftIsBuyProduct":false,"DiscountType":"VND","ProductDiscountType":"VND","Uuid":""}}],"StartDate":null,"EndDate":null,"BirthdayTimeType":1,"_events":{{"change":[null]}},"_handlers":{{"CampaignBranches":{{}},"CampainCustomerGroups":{{}},"SalePromotions":{{}},"CampaignUsers":{{}}}},"Code":"{7}","CreatedDate":"2020-02-01T11:21:44.7830000","CreatedBy":438680,"ModifiedDate":"2020-02-01T11:24:53.9630000","ModifiedBy":438680,"RetailerId":{4},"CampaignBranches":[{{"BranchId":{5},"BranchName":"Nhánh A"}}],"CampainCustomerGroups":[],"CampaignUsers":[],"InvoiceValue":438680,"HasTransactions":false,"uid":"980c5287-959e-4e0e-b213-3e20700708ad","view_ApplyMonths":"Tháng 2","view_ApplyDates":"Ngày 1","view_Weekday":"","view_Hour":"","view_BirthdayTimeType":"ngày","InvoiceValueType":1,"selectedBranch":[{5}],"selectedBranchObj":[{{"Id":{5},"Name":"Nhánh A","Type":0,"Address":"129 Phố Và","Province":"Bắc Ninh","District":"Thành phố Bắc Ninh","ContactNumber":"0987878877","IsActive":true,"RetailerId":{4},"CreatedBy":438680,"LimitAccess":false,"LocationName":"Bắc Ninh - Thành phố Bắc Ninh","WardName":"Phường Hạp Lĩnh","isAcceptBookClosing":false,"GmbStatus":1,"Orders":[],"Transfers1":[],"DamageItems":[],"SurchargeBranches":[],"AdrApplications":[],"Customers":[],"Suppliers":[],"ExpensesOtherBranches":[],"OrderSuppliers":[],"WarrantyBranchGroups":[],"BranchTakingAddresses":[],"Patients":[],"Clinics":[],"Doctors":[],"DoctorQualifications":[],"DoctorSpecialities":[],"Prescriptions":[],"PayslipPayments":[],"PayslipPaymentAllocations":[],"IdOld":0,"TotalUser":1,"CompareBranchName":"Nhánh A","StatusGmbValue":"Chưa đăng ký","IsTimeSheetException":false}}],"selectedUser":[],"selectedUserObj":[],"selectedCustomerGroup":[],"selectedCustomerGroupObj":[]}}}}       ${get_id_promo}    ${month}    ${date}   ${get_id_sale_promo}    ${retailer_id}    ${get_id_branch}    ${status}   ${promotion_code}
     ${bearertoken1}    ${resp.cookies1}     Get BearerToken by Admin from API
     ${headers1}=    Create Dictionary    Authorization=${bearertoken1}    Content-Type=application/json;charset=utf-8    Retailer=${retailer_name}
     Create Session    mai    ${PROMO_API}
@@ -1097,7 +1097,7 @@ Toggle status of promotion and not for all user
     ${curdatetime}    Get Current Date    result_format=datetime
     ${month}    Evaluate    $curdatetime.month
     ${date}    Evaluate    $curdatetime.day
-    ${request_payload}    Format String    {{"Campaign":{{"Id":{0},"Name":"KM theo HH hình thức giá bán theo SL mua theo user","IsActive":"{1}","ApplyMonths":"{2}","ApplyDates":"{3}","Weekday":null,"Hour":null,"IsGlobal":true,"ForAllUser":false,"ForAllCusGroup":true,"Type":1,"PromotionType":8,"SalePromotions":[{{"PrereqProductId":null,"PrereqProductIds":null,"PrereqCategoryId":{7},"PrereqCategoryIds":"{7}","PrereqEntity":{{"__type":"KiotViet.Web.Api.ProductAndGroup, KiotViet.Web.Api","Id":{7},"Name":"Nhóm:KM hàng","Code":"","Type":4,"LongName":"KM hàng","SubCategoryIds":[{7}],"IsRewardPoint":true,"HasVariants":false,"ProductIds":"","HasRelated":true,"MasterProductIds":[null],"ProductCodes":"","ApplySameKind":false,"CategoryIds":"{7}","Uuid":""}},"Type":1,"PromotionType":8,"InvoiceValue":0,"PrereqQuantity":3,"PrereqApplySameKind":false,"ProductPrice":50000,"ProductDiscount":null,"ProductDiscountRatio":null,"RetailerId":{4},"CampaignId":{0}}}],"StartDate":null,"EndDate":null,"BirthdayTimeType":1,"_events":{{"change":[null]}},"_handlers":{{"CampaignBranches":{{}},"CampainCustomerGroups":{{}},"SalePromotions":{{}},"CampaignUsers":{{}}}},"Code":"{6}","CreatedDate":"2020-01-31T10:33:03.1700000","CreatedBy":438680,"ModifiedDate":"2020-01-31T15:21:57.8430000","ModifiedBy":438680,"RetailerId":{4},"CampaignBranches":[],"CampainCustomerGroups":[],"CampaignUsers":[{{"UserId":{5},"GivenName":"tester"}}],"InvoiceValue":438680,"HasTransactions":false,"uid":"","view_ApplyMonths":"Tháng 1","view_ApplyDates":"Ngày 31","view_Weekday":"","view_Hour":"","view_BirthdayTimeType":"ngày","InvoiceValueType":1,"selectedBranch":[],"selectedBranchObj":[],"selectedUser":[{5}],"selectedUserObj":[{{"IdOld":0,"CompareGivenName":"tester","CompareIsLimitedByTrans":false,"CompareIsShowSumRow":true,"IsTimeSheetException":false,"Id":{5},"GivenName":"tester","CreatedDate":"2020-01-13T10:50:17.3700000+07:00","IsActive":true,"IsAdmin":false,"RetailerId":{4},"Type":0,"CreatedBy":438680,"CanAccessAnySite":false,"IsShowSumRow":true,"isDeleted":false,"Permissions":[],"Apps":[],"Invoices":[],"Transfers1":[],"PriceBookUsers":[],"CashFlows":[],"Invoices1":[],"Orders":[],"Returns1":[],"Manufacturings":[],"DamageItems":[],"TokenApis":[],"SmsEmailTemplates":[],"BalanceAdjustments1":[],"PointAdjustments":[],"PointAdjustmentsCreatedBy":[],"NotificationSettings":[],"DamageItems1":[],"PurchaseOrders1":[],"PurchaseReturns1":[],"CostAdjustments":[],"Devices":[],"OrderSuppliers":[],"OrderSuppliers1":[],"UserDevices":[],"PayslipPayments":[],"PayslipPaymentAllocations":[]}}],"selectedCustomerGroup":[],"selectedCustomerGroupObj":[]}}}}       ${get_id_promo}    ${status}    ${month}    ${date}    ${retailer_id}    ${get_id_user}   ${promotion_code}    ${get_id_cat}
+    ${request_payload}    StringFormat.Format String    {{"Campaign":{{"Id":{0},"Name":"KM theo HH hình thức giá bán theo SL mua theo user","IsActive":"{1}","ApplyMonths":"{2}","ApplyDates":"{3}","Weekday":null,"Hour":null,"IsGlobal":true,"ForAllUser":false,"ForAllCusGroup":true,"Type":1,"PromotionType":8,"SalePromotions":[{{"PrereqProductId":null,"PrereqProductIds":null,"PrereqCategoryId":{7},"PrereqCategoryIds":"{7}","PrereqEntity":{{"__type":"KiotViet.Web.Api.ProductAndGroup, KiotViet.Web.Api","Id":{7},"Name":"Nhóm:KM hàng","Code":"","Type":4,"LongName":"KM hàng","SubCategoryIds":[{7}],"IsRewardPoint":true,"HasVariants":false,"ProductIds":"","HasRelated":true,"MasterProductIds":[null],"ProductCodes":"","ApplySameKind":false,"CategoryIds":"{7}","Uuid":""}},"Type":1,"PromotionType":8,"InvoiceValue":0,"PrereqQuantity":3,"PrereqApplySameKind":false,"ProductPrice":50000,"ProductDiscount":null,"ProductDiscountRatio":null,"RetailerId":{4},"CampaignId":{0}}}],"StartDate":null,"EndDate":null,"BirthdayTimeType":1,"_events":{{"change":[null]}},"_handlers":{{"CampaignBranches":{{}},"CampainCustomerGroups":{{}},"SalePromotions":{{}},"CampaignUsers":{{}}}},"Code":"{6}","CreatedDate":"2020-01-31T10:33:03.1700000","CreatedBy":438680,"ModifiedDate":"2020-01-31T15:21:57.8430000","ModifiedBy":438680,"RetailerId":{4},"CampaignBranches":[],"CampainCustomerGroups":[],"CampaignUsers":[{{"UserId":{5},"GivenName":"tester"}}],"InvoiceValue":438680,"HasTransactions":false,"uid":"","view_ApplyMonths":"Tháng 1","view_ApplyDates":"Ngày 31","view_Weekday":"","view_Hour":"","view_BirthdayTimeType":"ngày","InvoiceValueType":1,"selectedBranch":[],"selectedBranchObj":[],"selectedUser":[{5}],"selectedUserObj":[{{"IdOld":0,"CompareGivenName":"tester","CompareIsLimitedByTrans":false,"CompareIsShowSumRow":true,"IsTimeSheetException":false,"Id":{5},"GivenName":"tester","CreatedDate":"2020-01-13T10:50:17.3700000+07:00","IsActive":true,"IsAdmin":false,"RetailerId":{4},"Type":0,"CreatedBy":438680,"CanAccessAnySite":false,"IsShowSumRow":true,"isDeleted":false,"Permissions":[],"Apps":[],"Invoices":[],"Transfers1":[],"PriceBookUsers":[],"CashFlows":[],"Invoices1":[],"Orders":[],"Returns1":[],"Manufacturings":[],"DamageItems":[],"TokenApis":[],"SmsEmailTemplates":[],"BalanceAdjustments1":[],"PointAdjustments":[],"PointAdjustmentsCreatedBy":[],"NotificationSettings":[],"DamageItems1":[],"PurchaseOrders1":[],"PurchaseReturns1":[],"CostAdjustments":[],"Devices":[],"OrderSuppliers":[],"OrderSuppliers1":[],"UserDevices":[],"PayslipPayments":[],"PayslipPaymentAllocations":[]}}],"selectedCustomerGroup":[],"selectedCustomerGroupObj":[]}}}}       ${get_id_promo}    ${status}    ${month}    ${date}    ${retailer_id}    ${get_id_user}   ${promotion_code}    ${get_id_cat}
     ${bearertoken1}    ${resp.cookies1}     Get BearerToken by Admin from API
     ${headers1}=    Create Dictionary    Authorization=${bearertoken1}    Content-Type=application/json;charset=utf-8    Retailer=${retailer_name}
     Create Session    mai    ${PROMO_API}
@@ -1116,7 +1116,7 @@ Toggle status of promotion and not for all customer
     ${curdatetime}    Get Current Date    result_format=datetime
     ${month}    Evaluate    $curdatetime.month
     ${date}    Evaluate    $curdatetime.day
-    ${request_payload}    Format String     {{"Campaign":{{"Id":{0},"Name":"KM theo HH và HĐ hình thức tặng hàng theo nhóm KH","IsActive":"{1}","ApplyMonths":"{2}","ApplyDates":"{3}","Weekday":null,"Hour":null,"IsGlobal":true,"ForAllUser":true,"ForAllCusGroup":false,"Type":2,"PromotionType":16,"SalePromotions":[{{"Id":{4},"Type":2,"InvoiceValue":5000000,"PrereqCategoryId":{8},"PromotionType":16,"ReceivedCategoryId":{9},"PrereqQuantity":2,"ReceivedQuantity":1,"RetailerId":{5},"CampaignId":{0},"PrereqApplySameKind":false,"ReceivedApplySameKind":false,"ReceivedCategoryIds":"{9}","PrereqCategoryIds":"{8}","DiscountType":"VND","ProductDiscountType":"VND","Uuid":"","PrereqHirenchyCategoryStr":"Dịch vụ","PrereqProductId":null,"PrereqProductIds":null,"PrereqEntity":{{"__type":"KiotViet.Web.Api.ProductAndGroup, KiotViet.Web.Api","Id":{8},"Name":"Nhóm:Dịch vụ","Code":"","Type":4,"LongName":"Dịch vụ","SubCategoryIds":[{8}],"IsRewardPoint":true,"HasVariants":false,"ProductIds":"","HasRelated":true,"MasterProductIds":[null],"ProductCodes":"","ApplySameKind":false,"CategoryIds":"{8}","Uuid":""}},"PrereqProductCodes":null,"MasterProductIds":null,"CategoryIds":null,"ReceivedHirenchyCategoryStr":"Bánh nhập KM","ReceivedProductId":null,"ReceivedProductIds":null,"ReceivedEntity":{{"__type":"KiotViet.Web.Api.ProductAndGroup, KiotViet.Web.Api","Id":{9},"Name":"Nhóm:Bánh nhập KM","Code":"","Type":4,"LongName":"Bánh nhập KM","SubCategoryIds":[{9}],"IsRewardPoint":true,"HasVariants":false,"ProductIds":"","HasRelated":true,"MasterProductIds":[null],"ProductCodes":"","ApplySameKind":false,"CategoryIds":"{9}","Uuid":""}},"ReceivedProductCodes":null}}],"StartDate":null,"EndDate":null,"BirthdayTimeType":1,"_events":{{"change":[null]}},"_handlers":{{"CampaignBranches":{{}},"CampainCustomerGroups":{{}},"SalePromotions":{{}},"CampaignUsers":{{}}}},"Code":"{6}","CreatedDate":"2020-01-31T15:25:15.8170000","CreatedBy":438680,"RetailerId":{5},"CampaignBranches":[],"CampainCustomerGroups":[{{"CustomerGroupId":{7},"CustomerGroupName":"Nhóm khách VIP"}}],"CampaignUsers":[],"InvoiceValue":438680,"HasTransactions":false,"uid":"","view_ApplyMonths":"Tháng 1","view_ApplyDates":"Ngày 31","view_Weekday":"","view_Hour":"","view_BirthdayTimeType":"ngày","InvoiceValueType":1,"selectedBranch":[],"selectedBranchObj":[],"selectedUser":[],"selectedUserObj":[],"selectedCustomerGroup":[{7}],"selectedCustomerGroupObj":[{{"Id":{7},"Name":"Nhóm khách VIP","Description":"","CreatedDate":"2020-01-31T11:01:06.7800000+07:00","CreatedBy":438680,"RetailerId":{5},"Filter":"[{{\\"FieldName\\":\\"TotalRevenue\\",\\"Operator\\":0,\\"Value\\":500000,\\"DataType\\":\\"number\\",\\"$$hashKey\\":\\"object:5622\\"}}]","DiscountRatio":15,"TypeUpdate":5,"CustomerGroupDetails":[],"PriceBookCustomerGroups":[],"RewardPointCustomerGroups":[],"VoucherCustomerGroups":[],"CompareName":"Nhóm khách VIP","IdOld":0}}]}}}}       ${get_id_promo}    ${status}    ${month}    ${date}   ${get_id_sale_promo}    ${retailer_id}   ${promotion_code}    ${get_cus_group_id}    ${category_id_sale}    ${category_id_giveaway}
+    ${request_payload}    StringFormat.Format String     {{"Campaign":{{"Id":{0},"Name":"KM theo HH và HĐ hình thức tặng hàng theo nhóm KH","IsActive":"{1}","ApplyMonths":"{2}","ApplyDates":"{3}","Weekday":null,"Hour":null,"IsGlobal":true,"ForAllUser":true,"ForAllCusGroup":false,"Type":2,"PromotionType":16,"SalePromotions":[{{"Id":{4},"Type":2,"InvoiceValue":5000000,"PrereqCategoryId":{8},"PromotionType":16,"ReceivedCategoryId":{9},"PrereqQuantity":2,"ReceivedQuantity":1,"RetailerId":{5},"CampaignId":{0},"PrereqApplySameKind":false,"ReceivedApplySameKind":false,"ReceivedCategoryIds":"{9}","PrereqCategoryIds":"{8}","DiscountType":"VND","ProductDiscountType":"VND","Uuid":"","PrereqHirenchyCategoryStr":"Dịch vụ","PrereqProductId":null,"PrereqProductIds":null,"PrereqEntity":{{"__type":"KiotViet.Web.Api.ProductAndGroup, KiotViet.Web.Api","Id":{8},"Name":"Nhóm:Dịch vụ","Code":"","Type":4,"LongName":"Dịch vụ","SubCategoryIds":[{8}],"IsRewardPoint":true,"HasVariants":false,"ProductIds":"","HasRelated":true,"MasterProductIds":[null],"ProductCodes":"","ApplySameKind":false,"CategoryIds":"{8}","Uuid":""}},"PrereqProductCodes":null,"MasterProductIds":null,"CategoryIds":null,"ReceivedHirenchyCategoryStr":"Bánh nhập KM","ReceivedProductId":null,"ReceivedProductIds":null,"ReceivedEntity":{{"__type":"KiotViet.Web.Api.ProductAndGroup, KiotViet.Web.Api","Id":{9},"Name":"Nhóm:Bánh nhập KM","Code":"","Type":4,"LongName":"Bánh nhập KM","SubCategoryIds":[{9}],"IsRewardPoint":true,"HasVariants":false,"ProductIds":"","HasRelated":true,"MasterProductIds":[null],"ProductCodes":"","ApplySameKind":false,"CategoryIds":"{9}","Uuid":""}},"ReceivedProductCodes":null}}],"StartDate":null,"EndDate":null,"BirthdayTimeType":1,"_events":{{"change":[null]}},"_handlers":{{"CampaignBranches":{{}},"CampainCustomerGroups":{{}},"SalePromotions":{{}},"CampaignUsers":{{}}}},"Code":"{6}","CreatedDate":"2020-01-31T15:25:15.8170000","CreatedBy":438680,"RetailerId":{5},"CampaignBranches":[],"CampainCustomerGroups":[{{"CustomerGroupId":{7},"CustomerGroupName":"Nhóm khách VIP"}}],"CampaignUsers":[],"InvoiceValue":438680,"HasTransactions":false,"uid":"","view_ApplyMonths":"Tháng 1","view_ApplyDates":"Ngày 31","view_Weekday":"","view_Hour":"","view_BirthdayTimeType":"ngày","InvoiceValueType":1,"selectedBranch":[],"selectedBranchObj":[],"selectedUser":[],"selectedUserObj":[],"selectedCustomerGroup":[{7}],"selectedCustomerGroupObj":[{{"Id":{7},"Name":"Nhóm khách VIP","Description":"","CreatedDate":"2020-01-31T11:01:06.7800000+07:00","CreatedBy":438680,"RetailerId":{5},"Filter":"[{{\\"FieldName\\":\\"TotalRevenue\\",\\"Operator\\":0,\\"Value\\":500000,\\"DataType\\":\\"number\\",\\"$$hashKey\\":\\"object:5622\\"}}]","DiscountRatio":15,"TypeUpdate":5,"CustomerGroupDetails":[],"PriceBookCustomerGroups":[],"RewardPointCustomerGroups":[],"VoucherCustomerGroups":[],"CompareName":"Nhóm khách VIP","IdOld":0}}]}}}}       ${get_id_promo}    ${status}    ${month}    ${date}   ${get_id_sale_promo}    ${retailer_id}   ${promotion_code}    ${get_cus_group_id}    ${category_id_sale}    ${category_id_giveaway}
     ${bearertoken1}    ${resp.cookies1}     Get BearerToken by Admin from API
     ${headers1}=    Create Dictionary    Authorization=${bearertoken1}    Content-Type=application/json;charset=utf-8    Retailer=${retailer_name}
     Create Session    mai    ${PROMO_API}
@@ -1137,7 +1137,7 @@ Toggle status of promotion and not for all filter
     ${curdatetime}    Get Current Date    result_format=datetime
     ${month}    Evaluate    $curdatetime.month
     ${date}    Evaluate    $curdatetime.day
-    ${request_payload}    Format String    {{"Campaign":{{"Id":{0},"Name":"KM theo HH và HĐ hình thức GG hàng VND và không áp dụng all filter","IsActive":"{1}","ApplyMonths":"{2}","ApplyDates":"{3}","Weekday":null,"Hour":null,"IsGlobal":false,"ForAllUser":false,"ForAllCusGroup":false,"Type":2,"PromotionType":17,"SalePromotions":[{{"Id":{4},"Type":2,"InvoiceValue":5000000,"PrereqCategoryId":{10},"PromotionType":17,"ReceivedCategoryId":{11},"ProductDiscount":60000,"PrereqQuantity":3,"ReceivedQuantity":1,"RetailerId":{5},"CampaignId":{0},"PrereqApplySameKind":false,"ReceivedApplySameKind":false,"ReceivedCategoryIds":"{11}","PrereqCategoryIds":"{10}","DiscountType":"VND","ProductDiscountType":"VND","Uuid":"","PrereqHirenchyCategoryStr":"KM Hàng mua","PrereqProductId":null,"PrereqProductIds":null,"PrereqEntity":{{"__type":"KiotViet.Web.Api.ProductAndGroup, KiotViet.Web.Api","Id":{10},"Name":"Nhóm:KM Hàng mua","Code":"","Type":4,"LongName":"KM Hàng mua","SubCategoryIds":[{10}],"IsRewardPoint":true,"HasVariants":false,"ProductIds":"","HasRelated":true,"MasterProductIds":[null],"ProductCodes":"","ApplySameKind":false,"CategoryIds":"{10}","Uuid":""}},"PrereqProductCodes":null,"MasterProductIds":null,"CategoryIds":null,"ReceivedHirenchyCategoryStr":"KM Hàng tặng","ReceivedProductId":null,"ReceivedProductIds":null,"ReceivedEntity":{{"__type":"KiotViet.Web.Api.ProductAndGroup, KiotViet.Web.Api","Id":{11},"Name":"Nhóm:KM Hàng tặng","Code":"","Type":4,"LongName":"KM Hàng tặng","SubCategoryIds":[{11}],"IsRewardPoint":true,"HasVariants":false,"ProductIds":"","HasRelated":true,"MasterProductIds":[null],"ProductCodes":"","ApplySameKind":false,"CategoryIds":"{11}","Uuid":""}},"ReceivedProductCodes":null}}],"StartDate":null,"EndDate":null,"BirthdayTimeType":1,"_events":{{"change":[null]}},"_handlers":{{"CampaignBranches":{{}},"CampainCustomerGroups":{{}},"SalePromotions":{{}},"CampaignUsers":{{}}}},"Code":"{9}","CreatedDate":"2020-01-31T16:46:26.6670000","CreatedBy":438680,"RetailerId":{5},"CampaignBranches":[{{"BranchId":{6},"BranchName":"Nhánh A"}}],"CampainCustomerGroups":[{{"CustomerGroupId":{7},"CustomerGroupName":"Nhóm khách VIP"}}],"CampaignUsers":[{{"UserId":{8},"GivenName":"tester"}}],"InvoiceValue":438680,"HasTransactions":false,"uid":"","view_ApplyMonths":"Tháng 1","view_ApplyDates":"Ngày 31","view_Weekday":"","view_Hour":"","view_BirthdayTimeType":"ngày","InvoiceValueType":1,"selectedBranch":[{6}],"selectedBranchObj":[{{"Id":{6},"Name":"Nhánh A","Type":0,"Address":"129 Phố Và","Province":"Bắc Ninh","District":"Thành phố Bắc Ninh","ContactNumber":"0987878877","IsActive":true,"RetailerId":{5},"CreatedBy":438680,"LimitAccess":false,"LocationName":"Bắc Ninh - Thành phố Bắc Ninh","WardName":"Phường Hạp Lĩnh","isAcceptBookClosing":false,"GmbStatus":1,"Orders":[],"Transfers1":[],"DamageItems":[],"SurchargeBranches":[],"AdrApplications":[],"Customers":[],"Suppliers":[],"ExpensesOtherBranches":[],"OrderSuppliers":[],"WarrantyBranchGroups":[],"BranchTakingAddresses":[],"Patients":[],"Clinics":[],"Doctors":[],"DoctorQualifications":[],"DoctorSpecialities":[],"Prescriptions":[],"PayslipPayments":[],"PayslipPaymentAllocations":[],"IdOld":0,"TotalUser":1,"CompareBranchName":"Nhánh A","StatusGmbValue":"Chưa đăng ký","IsTimeSheetException":false}}],"selectedUser":[{8}],"selectedUserObj":[{{"IdOld":0,"CompareGivenName":"tester","CompareIsLimitedByTrans":false,"CompareIsShowSumRow":true,"IsTimeSheetException":false,"Id":{8},"GivenName":"tester","CreatedDate":"2020-01-13T10:50:17.3700000+07:00","IsActive":true,"IsAdmin":false,"RetailerId":{5},"Type":0,"CreatedBy":438680,"CanAccessAnySite":false,"IsShowSumRow":true,"isDeleted":false,"Permissions":[],"Apps":[],"Invoices":[],"Transfers1":[],"PriceBookUsers":[],"CashFlows":[],"Invoices1":[],"Orders":[],"Returns1":[],"Manufacturings":[],"DamageItems":[],"TokenApis":[],"SmsEmailTemplates":[],"BalanceAdjustments1":[],"PointAdjustments":[],"PointAdjustmentsCreatedBy":[],"NotificationSettings":[],"DamageItems1":[],"PurchaseOrders1":[],"PurchaseReturns1":[],"CostAdjustments":[],"Devices":[],"OrderSuppliers":[],"OrderSuppliers1":[],"UserDevices":[],"PayslipPayments":[],"PayslipPaymentAllocations":[]}}],"selectedCustomerGroup":[{7}],"selectedCustomerGroupObj":[{{"Id":{7},"Name":"Nhóm khách VIP","Description":"","CreatedDate":"2020-01-31T11:01:06.7800000+07:00","CreatedBy":438680,"RetailerId":{5},"Filter":"[{{\\"FieldName\\":\\"TotalRevenue\\",\\"Operator\\":0,\\"Value\\":500000,\\"DataType\\":\\"number\\",\\"$$hashKey\\":\\"object:5622\\"}}]","DiscountRatio":15,"TypeUpdate":5,"CustomerGroupDetails":[],"PriceBookCustomerGroups":[],"RewardPointCustomerGroups":[],"VoucherCustomerGroups":[],"CompareName":"Nhóm khách VIP","IdOld":0}}]}}}}       ${get_id_promo}    ${status}    ${month}    ${date}   ${get_id_sale_promo}    ${retailer_id}    ${get_id_branch}    ${get_cus_group_id}    ${get_id_user}   ${promotion_code}    ${category_id_sale}    ${category_id_giveaway}
+    ${request_payload}    StringFormat.Format String    {{"Campaign":{{"Id":{0},"Name":"KM theo HH và HĐ hình thức GG hàng VND và không áp dụng all filter","IsActive":"{1}","ApplyMonths":"{2}","ApplyDates":"{3}","Weekday":null,"Hour":null,"IsGlobal":false,"ForAllUser":false,"ForAllCusGroup":false,"Type":2,"PromotionType":17,"SalePromotions":[{{"Id":{4},"Type":2,"InvoiceValue":5000000,"PrereqCategoryId":{10},"PromotionType":17,"ReceivedCategoryId":{11},"ProductDiscount":60000,"PrereqQuantity":3,"ReceivedQuantity":1,"RetailerId":{5},"CampaignId":{0},"PrereqApplySameKind":false,"ReceivedApplySameKind":false,"ReceivedCategoryIds":"{11}","PrereqCategoryIds":"{10}","DiscountType":"VND","ProductDiscountType":"VND","Uuid":"","PrereqHirenchyCategoryStr":"KM Hàng mua","PrereqProductId":null,"PrereqProductIds":null,"PrereqEntity":{{"__type":"KiotViet.Web.Api.ProductAndGroup, KiotViet.Web.Api","Id":{10},"Name":"Nhóm:KM Hàng mua","Code":"","Type":4,"LongName":"KM Hàng mua","SubCategoryIds":[{10}],"IsRewardPoint":true,"HasVariants":false,"ProductIds":"","HasRelated":true,"MasterProductIds":[null],"ProductCodes":"","ApplySameKind":false,"CategoryIds":"{10}","Uuid":""}},"PrereqProductCodes":null,"MasterProductIds":null,"CategoryIds":null,"ReceivedHirenchyCategoryStr":"KM Hàng tặng","ReceivedProductId":null,"ReceivedProductIds":null,"ReceivedEntity":{{"__type":"KiotViet.Web.Api.ProductAndGroup, KiotViet.Web.Api","Id":{11},"Name":"Nhóm:KM Hàng tặng","Code":"","Type":4,"LongName":"KM Hàng tặng","SubCategoryIds":[{11}],"IsRewardPoint":true,"HasVariants":false,"ProductIds":"","HasRelated":true,"MasterProductIds":[null],"ProductCodes":"","ApplySameKind":false,"CategoryIds":"{11}","Uuid":""}},"ReceivedProductCodes":null}}],"StartDate":null,"EndDate":null,"BirthdayTimeType":1,"_events":{{"change":[null]}},"_handlers":{{"CampaignBranches":{{}},"CampainCustomerGroups":{{}},"SalePromotions":{{}},"CampaignUsers":{{}}}},"Code":"{9}","CreatedDate":"2020-01-31T16:46:26.6670000","CreatedBy":438680,"RetailerId":{5},"CampaignBranches":[{{"BranchId":{6},"BranchName":"Nhánh A"}}],"CampainCustomerGroups":[{{"CustomerGroupId":{7},"CustomerGroupName":"Nhóm khách VIP"}}],"CampaignUsers":[{{"UserId":{8},"GivenName":"tester"}}],"InvoiceValue":438680,"HasTransactions":false,"uid":"","view_ApplyMonths":"Tháng 1","view_ApplyDates":"Ngày 31","view_Weekday":"","view_Hour":"","view_BirthdayTimeType":"ngày","InvoiceValueType":1,"selectedBranch":[{6}],"selectedBranchObj":[{{"Id":{6},"Name":"Nhánh A","Type":0,"Address":"129 Phố Và","Province":"Bắc Ninh","District":"Thành phố Bắc Ninh","ContactNumber":"0987878877","IsActive":true,"RetailerId":{5},"CreatedBy":438680,"LimitAccess":false,"LocationName":"Bắc Ninh - Thành phố Bắc Ninh","WardName":"Phường Hạp Lĩnh","isAcceptBookClosing":false,"GmbStatus":1,"Orders":[],"Transfers1":[],"DamageItems":[],"SurchargeBranches":[],"AdrApplications":[],"Customers":[],"Suppliers":[],"ExpensesOtherBranches":[],"OrderSuppliers":[],"WarrantyBranchGroups":[],"BranchTakingAddresses":[],"Patients":[],"Clinics":[],"Doctors":[],"DoctorQualifications":[],"DoctorSpecialities":[],"Prescriptions":[],"PayslipPayments":[],"PayslipPaymentAllocations":[],"IdOld":0,"TotalUser":1,"CompareBranchName":"Nhánh A","StatusGmbValue":"Chưa đăng ký","IsTimeSheetException":false}}],"selectedUser":[{8}],"selectedUserObj":[{{"IdOld":0,"CompareGivenName":"tester","CompareIsLimitedByTrans":false,"CompareIsShowSumRow":true,"IsTimeSheetException":false,"Id":{8},"GivenName":"tester","CreatedDate":"2020-01-13T10:50:17.3700000+07:00","IsActive":true,"IsAdmin":false,"RetailerId":{5},"Type":0,"CreatedBy":438680,"CanAccessAnySite":false,"IsShowSumRow":true,"isDeleted":false,"Permissions":[],"Apps":[],"Invoices":[],"Transfers1":[],"PriceBookUsers":[],"CashFlows":[],"Invoices1":[],"Orders":[],"Returns1":[],"Manufacturings":[],"DamageItems":[],"TokenApis":[],"SmsEmailTemplates":[],"BalanceAdjustments1":[],"PointAdjustments":[],"PointAdjustmentsCreatedBy":[],"NotificationSettings":[],"DamageItems1":[],"PurchaseOrders1":[],"PurchaseReturns1":[],"CostAdjustments":[],"Devices":[],"OrderSuppliers":[],"OrderSuppliers1":[],"UserDevices":[],"PayslipPayments":[],"PayslipPaymentAllocations":[]}}],"selectedCustomerGroup":[{7}],"selectedCustomerGroupObj":[{{"Id":{7},"Name":"Nhóm khách VIP","Description":"","CreatedDate":"2020-01-31T11:01:06.7800000+07:00","CreatedBy":438680,"RetailerId":{5},"Filter":"[{{\\"FieldName\\":\\"TotalRevenue\\",\\"Operator\\":0,\\"Value\\":500000,\\"DataType\\":\\"number\\",\\"$$hashKey\\":\\"object:5622\\"}}]","DiscountRatio":15,"TypeUpdate":5,"CustomerGroupDetails":[],"PriceBookCustomerGroups":[],"RewardPointCustomerGroups":[],"VoucherCustomerGroups":[],"CompareName":"Nhóm khách VIP","IdOld":0}}]}}}}       ${get_id_promo}    ${status}    ${month}    ${date}   ${get_id_sale_promo}    ${retailer_id}    ${get_id_branch}    ${get_cus_group_id}    ${get_id_user}   ${promotion_code}    ${category_id_sale}    ${category_id_giveaway}
     ${bearertoken1}    ${resp.cookies1}     Get BearerToken by Admin from API
     ${headers1}=    Create Dictionary    Authorization=${bearertoken1}    Content-Type=application/json;charset=utf-8    Retailer=${retailer_name}
     Create Session    mai    ${PROMO_API}
@@ -1148,7 +1148,7 @@ Update full time acesss thr API
     [Arguments]     ${taikhoan}
     ${get_user_id}      Get User ID by UserName     ${taikhoan}
     ${get_retaier_id}    Get RetailerID
-    ${payload}        Format String    {{"UserId":{0},"IsLimitTime":false,"TimeAccess":[{{"IsChild":false,"NumberOrder":0,"UserId":{0},"DayOfWeek":"Monday","Name":"Thứ hai","IsActive":false,"RetailerId":{1}}},{{"IsChild":false,"NumberOrder":1,"UserId":{0},"DayOfWeek":"Tuesday","Name":"Thứ ba","IsActive":false,"RetailerId":{1}}},{{"IsChild":false,"NumberOrder":2,"UserId":{0},"DayOfWeek":"Wednesday","Name":"Thứ tư","IsActive":false,"RetailerId":{1}}},{{"IsChild":false,"NumberOrder":3,"UserId":{0},"DayOfWeek":"Thursday","Name":"Thứ năm","IsActive":false,"RetailerId":{1}}},{{"IsChild":false,"NumberOrder":4,"UserId":{0},"DayOfWeek":"Friday","Name":"Thứ sáu","IsActive":false,"RetailerId":{1}}},{{"IsChild":false,"NumberOrder":{1},"UserId":{0},"DayOfWeek":"Saturday","Name":"Thứ bảy","IsActive":false,"RetailerId":{1}}},{{"IsChild":false,"NumberOrder":6,"UserId":{0},"DayOfWeek":"Sunday","Name":"Chủ nhật","IsActive":false,"RetailerId":{1}}}]}}     ${get_user_id}     ${get_retaier_id}
+    ${payload}        StringFormat.Format String    {{"UserId":{0},"IsLimitTime":false,"TimeAccess":[{{"IsChild":false,"NumberOrder":0,"UserId":{0},"DayOfWeek":"Monday","Name":"Thứ hai","IsActive":false,"RetailerId":{1}}},{{"IsChild":false,"NumberOrder":1,"UserId":{0},"DayOfWeek":"Tuesday","Name":"Thứ ba","IsActive":false,"RetailerId":{1}}},{{"IsChild":false,"NumberOrder":2,"UserId":{0},"DayOfWeek":"Wednesday","Name":"Thứ tư","IsActive":false,"RetailerId":{1}}},{{"IsChild":false,"NumberOrder":3,"UserId":{0},"DayOfWeek":"Thursday","Name":"Thứ năm","IsActive":false,"RetailerId":{1}}},{{"IsChild":false,"NumberOrder":4,"UserId":{0},"DayOfWeek":"Friday","Name":"Thứ sáu","IsActive":false,"RetailerId":{1}}},{{"IsChild":false,"NumberOrder":{1},"UserId":{0},"DayOfWeek":"Saturday","Name":"Thứ bảy","IsActive":false,"RetailerId":{1}}},{{"IsChild":false,"NumberOrder":6,"UserId":{0},"DayOfWeek":"Sunday","Name":"Chủ nhật","IsActive":false,"RetailerId":{1}}}]}}     ${get_user_id}     ${get_retaier_id}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
     ${resp3}=    Post Request    lolo    /users/timeaccess      data=${payload}    headers=${headers1}
@@ -1160,15 +1160,15 @@ Update full time acesss thr API
 Update only accessible by time frame thr API
     [Arguments]      ${taikhoan}     ${input_day}      ${time_start}     ${time_end}
     ${get_user_id}      Get User ID by UserName     ${taikhoan}
-    ${list_str_monday}      Run Keyword If    '${input_day}'=='Monday'     Format String    {{"NumberOrder":0,"DayOfWeek":"Monday","Name":"Thứ hai","From":"{0}","To":"{1}","IsActive":{2}}}    ${time_start}      ${time_end}       true      ELSE       Format String    {{"NumberOrder":0,"DayOfWeek":"Monday","Name":"Thứ hai","From":"{0}","To":"{1}","IsActive":{2}}}    ${time_start}      ${time_end}       false
-    ${list_str_tuesday}     Run Keyword If    '${input_day}'=='Tuesday'    Format String    {{"NumberOrder":1,"DayOfWeek":"Tuesday","Name":"Thứ ba","From":"{0}","To":"{1}","IsActive":{2}}}    ${time_start}      ${time_end}       true     ELSE       Format String    {{"NumberOrder":1,"DayOfWeek":"Tuesday","Name":"Thứ ba","From":"{0}","To":"{1}","IsActive":{2}}}    ${time_start}      ${time_end}       false
-    ${list_str_wednesday}     Run Keyword If    '${input_day}'=='Wednesday'     Format String   {{"NumberOrder":2,"DayOfWeek":"Wednesday","Name":"Thứ tư","From":"{0}","To":"{1}","IsActive":{2}}}      ${time_start}      ${time_end}       true     ELSE       Format String      {{"NumberOrder":2,"DayOfWeek":"Wednesday","Name":"Thứ tư","From":"{0}","To":"{1}","IsActive":{2}}}      ${time_start}      ${time_end}       false
-    ${list_str_thursday}      Run Keyword If    '${input_day}'=='Thursday'     Format String   {{"NumberOrder":3,"DayOfWeek":"Thursday","Name":"Thứ năm","From":"{0}","To":"{1}","IsActive":{2}}}      ${time_start}      ${time_end}       true     ELSE       Format String      {{"NumberOrder":3,"DayOfWeek":"Thursday","Name":"Thứ năm","From":"{0}","To":"{1}","IsActive":{2}}}     ${time_start}      ${time_end}       false
-    ${list_str_friday}      Run Keyword If    '${input_day}'=='Friday'     Format String      {{"NumberOrder":4,"DayOfWeek":"Friday","Name":"Thứ sáu","From":"{0}","To":"{1}","IsActive":{2}}}      ${time_start}      ${time_end}       true     ELSE       Format String      {{"NumberOrder":4,"DayOfWeek":"Friday","Name":"Thứ sáu","From":"{0}","To":"{1}","IsActive":{2}}}    ${time_start}      ${time_end}       false
-    ${list_str_saturday}      Run Keyword If    '${input_day}'=='Saturday'     Format String   {{"NumberOrder":5,"DayOfWeek":"Saturday","Name":"Thứ bảy","From":"{0}","To":"{1}","IsActive":{2}}}      ${time_start}      ${time_end}       true     ELSE       Format String      {{"NumberOrder":5,"DayOfWeek":"Saturday","Name":"Thứ bảy","From":"{0}","To":"{1}","IsActive":{2}}}     ${time_start}      ${time_end}       false
-    ${list_str_sunday}      Run Keyword If    '${input_day}'=='Sunday'     Format String     {{"NumberOrder":6,"DayOfWeek":"Sunday","Name":"Chủ nhật","From":"{0}","To":"{1}","IsActive":{2}}}      ${time_start}      ${time_end}       true     ELSE       Format String      {{"NumberOrder":6,"DayOfWeek":"Sunday","Name":"Chủ nhật","From":"{0}","To":"{1}","IsActive":{2}}}    ${time_start}      ${time_end}       false
+    ${list_str_monday}      Run Keyword If    '${input_day}'=='Monday'     StringFormat.Format String    {{"NumberOrder":0,"DayOfWeek":"Monday","Name":"Thứ hai","From":"{0}","To":"{1}","IsActive":{2}}}    ${time_start}      ${time_end}       true      ELSE       StringFormat.Format String    {{"NumberOrder":0,"DayOfWeek":"Monday","Name":"Thứ hai","From":"{0}","To":"{1}","IsActive":{2}}}    ${time_start}      ${time_end}       false
+    ${list_str_tuesday}     Run Keyword If    '${input_day}'=='Tuesday'    StringFormat.Format String    {{"NumberOrder":1,"DayOfWeek":"Tuesday","Name":"Thứ ba","From":"{0}","To":"{1}","IsActive":{2}}}    ${time_start}      ${time_end}       true     ELSE       StringFormat.Format String    {{"NumberOrder":1,"DayOfWeek":"Tuesday","Name":"Thứ ba","From":"{0}","To":"{1}","IsActive":{2}}}    ${time_start}      ${time_end}       false
+    ${list_str_wednesday}     Run Keyword If    '${input_day}'=='Wednesday'     StringFormat.Format String   {{"NumberOrder":2,"DayOfWeek":"Wednesday","Name":"Thứ tư","From":"{0}","To":"{1}","IsActive":{2}}}      ${time_start}      ${time_end}       true     ELSE       StringFormat.Format String      {{"NumberOrder":2,"DayOfWeek":"Wednesday","Name":"Thứ tư","From":"{0}","To":"{1}","IsActive":{2}}}      ${time_start}      ${time_end}       false
+    ${list_str_thursday}      Run Keyword If    '${input_day}'=='Thursday'     StringFormat.Format String   {{"NumberOrder":3,"DayOfWeek":"Thursday","Name":"Thứ năm","From":"{0}","To":"{1}","IsActive":{2}}}      ${time_start}      ${time_end}       true     ELSE       StringFormat.Format String      {{"NumberOrder":3,"DayOfWeek":"Thursday","Name":"Thứ năm","From":"{0}","To":"{1}","IsActive":{2}}}     ${time_start}      ${time_end}       false
+    ${list_str_friday}      Run Keyword If    '${input_day}'=='Friday'     StringFormat.Format String      {{"NumberOrder":4,"DayOfWeek":"Friday","Name":"Thứ sáu","From":"{0}","To":"{1}","IsActive":{2}}}      ${time_start}      ${time_end}       true     ELSE       StringFormat.Format String      {{"NumberOrder":4,"DayOfWeek":"Friday","Name":"Thứ sáu","From":"{0}","To":"{1}","IsActive":{2}}}    ${time_start}      ${time_end}       false
+    ${list_str_saturday}      Run Keyword If    '${input_day}'=='Saturday'     StringFormat.Format String   {{"NumberOrder":5,"DayOfWeek":"Saturday","Name":"Thứ bảy","From":"{0}","To":"{1}","IsActive":{2}}}      ${time_start}      ${time_end}       true     ELSE       StringFormat.Format String      {{"NumberOrder":5,"DayOfWeek":"Saturday","Name":"Thứ bảy","From":"{0}","To":"{1}","IsActive":{2}}}     ${time_start}      ${time_end}       false
+    ${list_str_sunday}      Run Keyword If    '${input_day}'=='Sunday'     StringFormat.Format String     {{"NumberOrder":6,"DayOfWeek":"Sunday","Name":"Chủ nhật","From":"{0}","To":"{1}","IsActive":{2}}}      ${time_start}      ${time_end}       true     ELSE       StringFormat.Format String      {{"NumberOrder":6,"DayOfWeek":"Sunday","Name":"Chủ nhật","From":"{0}","To":"{1}","IsActive":{2}}}    ${time_start}      ${time_end}       false
     ${list_str_day}     Set Variable    ${list_str_monday},${list_str_tuesday},${list_str_wednesday},${list_str_thursday},${list_str_friday},${list_str_saturday},${list_str_sunday}
-    ${payload1}        Format String    {{"UserId":{0},"IsLimitTime":true,"TimeAccess":[{1}]}}    ${get_user_id}    ${list_str_day}
+    ${payload1}        StringFormat.Format String    {{"UserId":{0},"IsLimitTime":true,"TimeAccess":[{1}]}}    ${get_user_id}    ${list_str_day}
     Log    ${payload1}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
@@ -1197,7 +1197,7 @@ Get timesheet branch setting ưorking days
     [Arguments]    ${branch_name}
     [Timeout]    5 mins
     ${response_branch_info}    Get Request and return body    ${endpoint_branch_list}
-    ${jsonpath_ưorking_days}    Format String    $..Data[?(@.Name=="{0}")].TimeSheetBranchSettingWorkingDays   ${branch_name}
+    ${jsonpath_ưorking_days}    StringFormat.Format String    $..Data[?(@.Name=="{0}")].TimeSheetBranchSettingWorkingDays   ${branch_name}
     ${list_working_days}    Get raw data from response json    ${response_branch_info}    ${jsonpath_ưorking_days}
     ${list_working_days}      Replace sq blackets    ${list_working_days}
     ${list_working_days}      Convert String to List      ${list_working_days}
@@ -1220,7 +1220,7 @@ Update working day for branch
     END
     ${working_days}    Replace String    ${working_days}    needdel,    ${EMPTY}    count=1
     ${get_retailer_id}    Get RetailerID
-    ${data_str}    Format String    {{"Branch":{{"Id":{0},"Name":"{1}","Type":0,"Address":"Hà Nội","Province":"Hà Nội","District":"Quận Ba Đình","ContactNumber":"0987545635","IsActive":true,"RetailerId":{2},"CreatedBy":20447,"LimitAccess":false,"LocationName":"Hà Nội - Quận Ba Đình","WardName":"Phường Điện Biên","isAcceptBookClosing":false,"GmbStatus":1,"Orders":[],"Transfers1":[],"Retailer":{{"CrudGuid":"","Id":437336,"CompanyName":"autobot2","CompanyAddress":"abc","Website":"Test Auto","Phone":"34534534","Code":"autobot2","IsActive":true,"IsAdminActive":true,"GroupId":1,"CreatedDate":"","ModifiedDate":"","ExpiryDate":"","UseCustomLogo":false,"Referrer":"","Zone":"Hà Nội","CreatedBy":0,"ModifiedBy":65774,"MakeSampleData":false,"LatestClearData":"2019-04-23T17:22:27.7930000+07:00","IndustryId":4,"SignUpType":"Web Site","MaximumProducts":0,"MaximumBranchs":20,"ContractType":2,"LimitKiotMailInMonth":0,"ContractDate":"","LocationName":"Hà Nội - Quận Cầu Giấy","Province":"Hà Nội","District":"Quận Cầu Giấy","WardName":"Phường Nghĩa Tân","MaximumFanpages":20,"Branches":[],"Customers":[],"ObjectAccesses":[],"PriceBooks":[],"PropertyAccesses":[],"PurchaseOrders":[],"PurchasePayments":[],"PurchaseReturns":[],"Returns":[],"StockTakes":[],"Suppliers":[],"BankAccounts":[],"EmailMarketings":[],"EmailTemplates":[],"Surcharges":[],"AdrApplications":[],"RewardPointCustomerGroups":[],"SmsEmailTemplates":[],"ProductSerials":[],"NotificationSettings":[],"PartnerDeliveries":[],"ExpensesOthers":[],"SaleChannels":[],"ImportExportFiles":[],"Devices":[],"BatchExpires":[],"WarrantyBranchGroups":[],"OrderSuppliers":[],"PriceBookDependencies":[],"MedicineManufacturers":[],"AddressBooks":[],"BranchTakingAddresses":[],"Patients":[],"DoctorOffices":[],"ShippingTasks":[],"Clinics":[],"Doctors":[],"DoctorQualifications":[],"DoctorSpecialities":[],"Prescriptions":[],"RetailerRouteOfAdministrations":[],"UserDevices":[],"ShippingTaskDetails":[],"ShippingTaskOrderDetails":[],"PayslipPayments":[],"PayslipPaymentAllocations":[],"DeliveryCrossChecks":[]}},"DamageItems":[],"SurchargeBranches":[],"AdrApplications":[],"Customers":[],"Suppliers":[],"ExpensesOtherBranches":[],"OrderSuppliers":[],"WarrantyBranchGroups":[],"BranchTakingAddresses":[],"Patients":[],"Clinics":[],"Doctors":[],"DoctorQualifications":[],"DoctorSpecialities":[],"Prescriptions":[],"PayslipPayments":[],"PayslipPaymentAllocations":[],"IdOld":0,"TotalUser":"3","CompareBranchName":"Nhánh A","StatusGmbValue":"Chưa đăng ký","TimeSheetBranchSettingWorkingDays":[{3}],"IsTimeSheetException":false,"LocationId":239,"WardId":9,"Status":"Đang hoạt động","GmbEmailInfo":"","PharmacySyncStatus":false,"timeSheetBranchSetting":{{"workingDays":[{3}]}},"temploc":"Hà Nội - Quận Ba Đình","tempw":"Phường Điện Biên"}},"BranchSetting":{{"workingDays":[{3}]}},"IsAddMore":false,"IsRemove":false,"ApplyFrom":null}}
+    ${data_str}    StringFormat.Format String    {{"Branch":{{"Id":{0},"Name":"{1}","Type":0,"Address":"Hà Nội","Province":"Hà Nội","District":"Quận Ba Đình","ContactNumber":"0987545635","IsActive":true,"RetailerId":{2},"CreatedBy":20447,"LimitAccess":false,"LocationName":"Hà Nội - Quận Ba Đình","WardName":"Phường Điện Biên","isAcceptBookClosing":false,"GmbStatus":1,"Orders":[],"Transfers1":[],"Retailer":{{"CrudGuid":"","Id":437336,"CompanyName":"autobot2","CompanyAddress":"abc","Website":"Test Auto","Phone":"34534534","Code":"autobot2","IsActive":true,"IsAdminActive":true,"GroupId":1,"CreatedDate":"","ModifiedDate":"","ExpiryDate":"","UseCustomLogo":false,"Referrer":"","Zone":"Hà Nội","CreatedBy":0,"ModifiedBy":65774,"MakeSampleData":false,"LatestClearData":"2019-04-23T17:22:27.7930000+07:00","IndustryId":4,"SignUpType":"Web Site","MaximumProducts":0,"MaximumBranchs":20,"ContractType":2,"LimitKiotMailInMonth":0,"ContractDate":"","LocationName":"Hà Nội - Quận Cầu Giấy","Province":"Hà Nội","District":"Quận Cầu Giấy","WardName":"Phường Nghĩa Tân","MaximumFanpages":20,"Branches":[],"Customers":[],"ObjectAccesses":[],"PriceBooks":[],"PropertyAccesses":[],"PurchaseOrders":[],"PurchasePayments":[],"PurchaseReturns":[],"Returns":[],"StockTakes":[],"Suppliers":[],"BankAccounts":[],"EmailMarketings":[],"EmailTemplates":[],"Surcharges":[],"AdrApplications":[],"RewardPointCustomerGroups":[],"SmsEmailTemplates":[],"ProductSerials":[],"NotificationSettings":[],"PartnerDeliveries":[],"ExpensesOthers":[],"SaleChannels":[],"ImportExportFiles":[],"Devices":[],"BatchExpires":[],"WarrantyBranchGroups":[],"OrderSuppliers":[],"PriceBookDependencies":[],"MedicineManufacturers":[],"AddressBooks":[],"BranchTakingAddresses":[],"Patients":[],"DoctorOffices":[],"ShippingTasks":[],"Clinics":[],"Doctors":[],"DoctorQualifications":[],"DoctorSpecialities":[],"Prescriptions":[],"RetailerRouteOfAdministrations":[],"UserDevices":[],"ShippingTaskDetails":[],"ShippingTaskOrderDetails":[],"PayslipPayments":[],"PayslipPaymentAllocations":[],"DeliveryCrossChecks":[]}},"DamageItems":[],"SurchargeBranches":[],"AdrApplications":[],"Customers":[],"Suppliers":[],"ExpensesOtherBranches":[],"OrderSuppliers":[],"WarrantyBranchGroups":[],"BranchTakingAddresses":[],"Patients":[],"Clinics":[],"Doctors":[],"DoctorQualifications":[],"DoctorSpecialities":[],"Prescriptions":[],"PayslipPayments":[],"PayslipPaymentAllocations":[],"IdOld":0,"TotalUser":"3","CompareBranchName":"Nhánh A","StatusGmbValue":"Chưa đăng ký","TimeSheetBranchSettingWorkingDays":[{3}],"IsTimeSheetException":false,"LocationId":239,"WardId":9,"Status":"Đang hoạt động","GmbEmailInfo":"","PharmacySyncStatus":false,"timeSheetBranchSetting":{{"workingDays":[{3}]}},"temploc":"Hà Nội - Quận Ba Đình","tempw":"Phường Điện Biên"}},"BranchSetting":{{"workingDays":[{3}]}},"IsAddMore":false,"IsRemove":false,"ApplyFrom":null}}
     ...   ${input_branch_id}    ${input_branch}        ${get_retailer_id}   ${working_days}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
@@ -1235,7 +1235,7 @@ Get sms email template id frm api
     [Arguments]    ${input_tieude}
     [Timeout]    2 minute
     ${resp}    Get Request and return body    ${endpoint_list_sms_email}
-    ${jsonpath_id_sms}    Format String    $..Data[?(@.Title=="{0}")].Id    ${input_tieude}
+    ${jsonpath_id_sms}    StringFormat.Format String    $..Data[?(@.Title=="{0}")].Id    ${input_tieude}
     ${get_sms_id}    Get data from response json    ${resp}    ${jsonpath_id_sms}
     Return From Keyword    ${get_sms_id}
 
@@ -1243,7 +1243,7 @@ Delete sms email template
     [Arguments]    ${input_tieude}
     [Timeout]    2 minute
     ${get_sms_id}     Get sms email template id frm api    ${input_tieude}
-    ${endpoint_del_sms}    Format String    ${endpoint_del_sms}    ${get_sms_id}
+    ${endpoint_del_sms}    StringFormat.Format String    ${endpoint_del_sms}    ${get_sms_id}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}
     ${resp}=    Delete Request    lolo    ${endpoint_del_sms}    headers=${headers}    allow_redirects=True
@@ -1255,7 +1255,7 @@ Delete sms email template
 Add sms email template thr API
     [Arguments]    ${input_tieude}    ${input_noidung}
     [Timeout]    2 minute
-    ${data_str}    Format String    {{"Template":{{"Type":1,"Title":"{0}","Content":"{1}"}}}}    ${input_tieude}    ${input_noidung}
+    ${data_str}    StringFormat.Format String    {{"Template":{{"Type":1,"Title":"{0}","Content":"{1}"}}}}    ${input_tieude}    ${input_noidung}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
@@ -1269,14 +1269,14 @@ Add sms email template thr API
 Get voucher campaign id
     [Arguments]    ${voucher_code}
     [Timeout]    3 minute
-    ${jsonpath_voucher_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${voucher_code}
+    ${jsonpath_voucher_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${voucher_code}
     ${voucher_id}=    Get data from API by other url    ${API_URL}    ${endpoint_voucher_issue_list}    ${jsonpath_voucher_id}
     Return From Keyword    ${voucher_id}
 
 Delete voucher campaign
     [Arguments]    ${voucher_name}
     ${get_id_voucher}    Get voucher campaign id    ${voucher_name}
-    ${endpoint_voucher}    Format String    ${endpoint_delete_voucher}    ${get_id_voucher}
+    ${endpoint_voucher}    StringFormat.Format String    ${endpoint_delete_voucher}    ${get_id_voucher}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}
     ${resp}=    RequestsLibrary.Delete Request    lolo    ${endpoint_voucher}    headers=${headers}    allow_redirects=True
@@ -1289,7 +1289,7 @@ Get voucher campaign info and validate
     [Arguments]    ${voucher_code}    ${voucher_name}    ${tongtienhang}    ${menhgia}
     [Timeout]    5 mins
     ${get_id_voucher}    Get voucher campaign id    ${voucher_code}
-    ${endpoint_voucher_detail}    Format String    ${endpoint_voucher}    ${get_id_voucher}
+    ${endpoint_voucher_detail}    StringFormat.Format String    ${endpoint_voucher}    ${get_id_voucher}
     ${response_voucher_info}    Get response from API by other url    ${API_URL}    ${endpoint_voucher_detail}
     ${get_voucher_name}    Get data from response json    ${response_voucher_info}    $.Name
     ${get_voucher_menhgia}    Get data from response json    ${response_voucher_info}    $.Price
@@ -1304,8 +1304,8 @@ Get voucher id
     [Arguments]    ${campaignID}    ${voucher_code}
     ${voucher_name}    Replace sq blackets    ${voucher_code}
     [Timeout]    3 minute
-    ${endpoint_voucher_code}    Format String    ${endpoint_vouchercode}    ${campaignID}
-    ${jsonpath_voucher_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${voucher_name}
+    ${endpoint_voucher_code}    StringFormat.Format String    ${endpoint_vouchercode}    ${campaignID}
+    ${jsonpath_voucher_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${voucher_name}
     ${voucher_id}=    Get data from API by other url    ${API_URL}    ${endpoint_voucher_code}    ${jsonpath_voucher_id}
     Return From Keyword    ${voucher_id}
 
@@ -1316,7 +1316,7 @@ Return voucher code by API
     ${voucher_name}    Replace sq blackets    ${voucher_code}
     ${get_voucher_campaign_id}    Get voucher campaign id    ${vouchercampaign_code}
     ${get_voucherId}    Get voucher id    ${get_voucher_campaign_id}    ${voucher_code}
-    ${data_str}    Format String    {{"CampaignId":{0},"Vouchers":[{{"Id":{1},"Code":"{2}","Status":1,"Price":0}}],"ReturnDate":"{3}","Price":0,"Cashflow":{{"PartnerType":"O","Value":0,"PaymentMethod":"Cash","AccountId":null}},"KeepTime":true,"ComparePartnerName":null}}    ${get_voucher_campaign_id}    ${get_voucherId}    ${voucher_name}    ${return_date}
+    ${data_str}    StringFormat.Format String    {{"CampaignId":{0},"Vouchers":[{{"Id":{1},"Code":"{2}","Status":1,"Price":0}}],"ReturnDate":"{3}","Price":0,"Cashflow":{{"PartnerType":"O","Value":0,"PaymentMethod":"Cash","AccountId":null}},"KeepTime":true,"ComparePartnerName":null}}    ${get_voucher_campaign_id}    ${get_voucherId}    ${voucher_name}    ${return_date}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
@@ -1330,12 +1330,12 @@ Get audit trail info thr API
     [Arguments]    ${ma_giaodich}    ${function_name}
     ${date_current}    Get Current Date    result_format=%Y-%m-%d
     ${get_id_nguoiban}    Get User ID
-    ${endpoint_audittrail_detail}    Format String    ${endpoint_audittrail_detail}    ${BranchID}    ${ma_giaodich}    ${date_current}
+    ${endpoint_audittrail_detail}    StringFormat.Format String    ${endpoint_audittrail_detail}    ${BranchID}    ${ma_giaodich}    ${date_current}
     ${response_audittrail_info}    Get Request and return body    ${endpoint_audittrail_detail}
-    ${jsonpath_thoigian}    Format String    $.Data[?(@.FunctionName =='{0}')].CreatedDate    ${function_name}
-    ${jsonpath_thaotac}    Format String    $.Data[?(@.FunctionName =='{0}')].ActionName    ${function_name}
-    ${jsonpath_noidung}    Format String    $.Data[?(@.FunctionName =='{0}')].SubContent    ${function_name}
-    ${jsonpath_id_lstt}     Format String    $.Data[?(@.FunctionName =='{0}')].Id    ${function_name}
+    ${jsonpath_thoigian}    StringFormat.Format String    $.Data[?(@.FunctionName =='{0}')].CreatedDate    ${function_name}
+    ${jsonpath_thaotac}    StringFormat.Format String    $.Data[?(@.FunctionName =='{0}')].ActionName    ${function_name}
+    ${jsonpath_noidung}    StringFormat.Format String    $.Data[?(@.FunctionName =='{0}')].SubContent    ${function_name}
+    ${jsonpath_id_lstt}     StringFormat.Format String    $.Data[?(@.FunctionName =='{0}')].Id    ${function_name}
     ${get_lstt_thoigian}    Get raw data from response json    ${response_audittrail_info}    ${jsonpath_thoigian}
     ${get_lstt_thaotac}    Get raw data from response json    ${response_audittrail_info}    ${jsonpath_thaotac}
     ${get_lstt_noidung}    Get raw data from response json    ${response_audittrail_info}    ${jsonpath_noidung}
@@ -1358,12 +1358,12 @@ Get audit trail info by action name thr API
     Log     ${ma_giaodich}
     ${date_current}    Get Current Date    result_format=%Y-%m-%d
     ${get_id_nguoiban}    Get User ID
-    ${endpoint_audittrail_detail}    Format String    ${endpoint_audittrail_detail}    ${BranchID}    ${ma_giaodich}    ${date_current}
+    ${endpoint_audittrail_detail}    StringFormat.Format String    ${endpoint_audittrail_detail}    ${BranchID}    ${ma_giaodich}    ${date_current}
     ${response_audittrail_info}    Get Request and return body    ${endpoint_audittrail_detail}
-    ${jsonpath_thoigian}    Format String    $.Data[?(@.ActionName =='{0}')].CreatedDate    ${function_name}
-    ${jsonpath_chucnang}    Format String    $.Data[?(@.ActionName =='{0}')].FunctionName    ${function_name}
-    ${jsonpath_noidung}    Format String    $.Data[?(@.ActionName =='{0}')].SubContent    ${function_name}
-    ${jsonpath_id_lstt}     Format String    $.Data[?(@.ActionName =='{0}')].Id    ${function_name}
+    ${jsonpath_thoigian}    StringFormat.Format String    $.Data[?(@.ActionName =='{0}')].CreatedDate    ${function_name}
+    ${jsonpath_chucnang}    StringFormat.Format String    $.Data[?(@.ActionName =='{0}')].FunctionName    ${function_name}
+    ${jsonpath_noidung}    StringFormat.Format String    $.Data[?(@.ActionName =='{0}')].SubContent    ${function_name}
+    ${jsonpath_id_lstt}     StringFormat.Format String    $.Data[?(@.ActionName =='{0}')].Id    ${function_name}
     ${get_lstt_thoigian}    Get data from response json    ${response_audittrail_info}    ${jsonpath_thoigian}
     ${get_lstt_chucnang}    Get data from response json    ${response_audittrail_info}    ${jsonpath_chucnang}
     ${get_lstt_noidung}    Get data from response json    ${response_audittrail_info}    ${jsonpath_noidung}

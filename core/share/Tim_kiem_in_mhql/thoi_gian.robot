@@ -14,15 +14,15 @@ ${button_timkiem_luachonkhac}    //div[contains(@class, 'boxBtn')]//a[text()='TÃ
 Select Thoi gian
     [Arguments]    ${input_time}
     Click Element    ${button_change_toanthoigian}
-    ${time_selection}    Format String    ${selection_time_toanthoigian}    ${input_time}
+    ${time_selection}    StringFormat.Format String    ${selection_time_toanthoigian}    ${input_time}
     Click Element    ${time_selection}
 
 Select start-end date
     [Arguments]    ${input_startdate}    ${input_enddate}
     Click Element    ${button_luachonkhac}
-    ${select_startdate}    Format String    ${selection_fromdate}    ${input_startdate}
+    ${select_startdate}    StringFormat.Format String    ${selection_fromdate}    ${input_startdate}
     Click Element    ${select_startdate}
-    ${select_enddate}    Format String    ${selection_todate}    ${input_enddate}
+    ${select_enddate}    StringFormat.Format String    ${selection_todate}    ${input_enddate}
     Click Element    ${select_enddate}
     sleep    2s
     Click Element    ${button_timkiem_luachonkhac}

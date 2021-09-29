@@ -15,7 +15,7 @@ Delete price book thr API
     [Arguments]    ${name}
     [Timeout]    3 minute
     ${get_pricet_id}    Get price book id    ${name}
-    ${endpoint_dl_price}    Format String    ${endpoint_delete_price_book}    ${get_pricet_id}
+    ${endpoint_dl_price}    StringFormat.Format String    ${endpoint_delete_price_book}    ${get_pricet_id}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
     ${resp1}=    Delete Request    lolo    ${endpoint_dl_price}
     Log    ${resp1.request.body}
@@ -27,14 +27,14 @@ Get total product in price book thr API
     [Arguments]    ${name}
     [Timeout]    3 minute
     ${price_id}    Get price book id    ${name}
-    ${endpoint_hh_trong_banggia}    Format String    ${endpoint_hh_trong_banggia}    ${price_id}
+    ${endpoint_hh_trong_banggia}    StringFormat.Format String    ${endpoint_hh_trong_banggia}    ${price_id}
     ${total}    Get data from API    ${endpoint_hh_trong_banggia}    $..Total
     Return From Keyword    ${total}
 
 Get price book id
     [Arguments]    ${name}
     [Timeout]    3 minute
-    ${jsonpath_price_book_id}    Format String    $..Data[?(@.Name=="{0}")].Id    ${name}
+    ${jsonpath_price_book_id}    StringFormat.Format String    $..Data[?(@.Name=="{0}")].Id    ${name}
     ${get_pricet_id}    Get data from API    ${endpoint_ds_bang_gia}    ${jsonpath_price_book_id}
     Return From Keyword    ${get_pricet_id}
 
@@ -122,7 +122,7 @@ Assert product is not avaiable in price book
     [Arguments]    ${ten_bang_gia}    ${list_hh}
     [Timeout]    3 minute
     ${get_pb_id}    Get price book id    ${ten_bang_gia}
-    ${endpoint_hh_trong_banggia}    Format String    ${endpoint_hh_trong_banggia}    ${get_pb_id}
+    ${endpoint_hh_trong_banggia}    StringFormat.Format String    ${endpoint_hh_trong_banggia}    ${get_pb_id}
     ${get_all_prd}    Get raw data from API    ${endpoint_hh_trong_banggia}    $..Code
     Log    ${get_all_prd}
     FOR    ${item_hh}    IN ZIP    ${list_hh}
@@ -133,9 +133,9 @@ Get price of product in price book thr API
     [Arguments]    ${ten_bang_gia}    ${ma_sp}
     [Timeout]    5 minute
     ${get_pricebook_id}    Get price book id    ${ten_bang_gia}
-    ${endpoint_bg}    Format String    ${endpoint_hh_trong_banggia}    ${get_pricebook_id}
+    ${endpoint_bg}    StringFormat.Format String    ${endpoint_hh_trong_banggia}    ${get_pricebook_id}
     ${resp}    Get Request and return body    ${endpoint_bg}
-    ${jsonpath_giaban}    Format String    $..Data[?(@.Code=="{0}")].Pb1    ${ma_sp}
+    ${jsonpath_giaban}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Pb1    ${ma_sp}
     ${giaban}    Get data from response json    ${resp}    ${jsonpath_giaban}
     Return From Keyword    ${giaban}
 
@@ -144,9 +144,9 @@ Get price and value in tab Advanced settings
     [Timeout]    5 minute
     ${resp}    Get Request and return body    ${endpoint_ds_bang_gia}
     Log    ${resp}
-    ${jsonpath_paren_id}    Format String    $..Data[?(@.Name=="{0}")].PriceBookDependency.ParentId    ${ten_bang_gia}
-    ${jsonpath_value_%}    Format String    $..Data[?(@.Name=="{0}")].PriceBookDependency.ValueRatio    ${ten_bang_gia}
-    ${jsonpath_value_vnd}    Format String    $..Data[?(@.Name=="{0}")].PriceBookDependency.Value    ${ten_bang_gia}
+    ${jsonpath_paren_id}    StringFormat.Format String    $..Data[?(@.Name=="{0}")].PriceBookDependency.ParentId    ${ten_bang_gia}
+    ${jsonpath_value_%}    StringFormat.Format String    $..Data[?(@.Name=="{0}")].PriceBookDependency.ValueRatio    ${ten_bang_gia}
+    ${jsonpath_value_vnd}    StringFormat.Format String    $..Data[?(@.Name=="{0}")].PriceBookDependency.Value    ${ten_bang_gia}
     ${get_paren_id}    Get data from response json    ${resp}    ${jsonpath_paren_id}
     ${get_value_%}    Get data from response json    ${resp}    ${jsonpath_value_%}
     ${get_value_vnd}    Get data from response json    ${resp}    ${jsonpath_value_vnd}
@@ -185,7 +185,7 @@ Changing price in price book thr API
     [Timeout]    3 minutes
     ${get_pb_id}    Get price book id    ${ten_bang_gia}
     ${get_prd_id}    Get product ID    ${ma_sp}
-    ${payload}    Format String    {{"PricebookId":{0},"ItemCalc":{{"PricebookId":{0},"ProductId":{1},"PriceDirect":{2}}}}}    ${get_pb_id}    ${get_prd_id}    ${gia_moi}
+    ${payload}    StringFormat.Format String    {{"PricebookId":{0},"ItemCalc":{{"PricebookId":{0},"ProductId":{1},"PriceDirect":{2}}}}}    ${get_pb_id}    ${get_prd_id}    ${gia_moi}
     Log    ${payload}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
@@ -208,10 +208,10 @@ Get list products price by price book thr API
     [Timeout]    3 minutes
     ${list_giaban}    Create List
     ${get_id_banggia}     Get price book id    ${input_ten_banggia}
-    ${endpoint_pricebook}    Format String    ${endpoint_pricebook_detail}    ${get_id_banggia}
+    ${endpoint_pricebook}    StringFormat.Format String    ${endpoint_pricebook_detail}    ${get_id_banggia}
     ${get_resp}    Get Request and return body    ${endpoint_pricebook}
     FOR    ${input_ma_hh}    IN    @{list_product}
-        ${jsonpath_giaban}    Format String    $..Data[?(@.Code == '{0}')].Pb1    ${input_ma_hh}
+        ${jsonpath_giaban}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Pb1    ${input_ma_hh}
         ${get_giaban}    Get data from response json    ${get_resp}    ${jsonpath_giaban}
         Append To List    ${list_giaban}    ${get_giaban}
     END
@@ -220,7 +220,7 @@ Get list products price by price book thr API
 Add new price book had parent
     [Arguments]    ${input_banggia}     ${input_banggia_cha}      ${input_discount}
     ${get_pb_cha_id}      Get price book id    ${input_banggia_cha}
-    ${request_payload}    Format String    {{"PriceBook":{{"Id":0,"Name":"{0}","IsGlobal":true,"IsActive":true,"ForAllUser":true,"ForAllCusGroup":true,"StartDate":"2020-03-09T10:47:52.540Z","EndDate":"2025-03-09T10:47:52.540Z","price":0,"CommodityDisplayType":1,"discountTypes":{{"money":"VND","percent":"%"}},"CalcValueType":"%","CalcValue":{1},"CalcZone":true,"CalcPriceType":{2},"oparationTypes":{{"plus":"+","sub":"-"}},"oparation":"-","TotalPriceBookDetail":0,"UseAutoCreateProducts":false,"UseAutoRound":false,"UseAutoRoundValue":0,"selectedUser":[],"selectedBranch":[],"selectedCustomerGroup":[],"defaultCalcPriceType":-999999,"calcActive":1,"PriceBookCustomerGroups":[],"PriceBookUsers":[],"PriceBookBranches":[],"PriceBookDependencyDto":{{"ParentId":{2},"Value":null,"ValueRatio":-10,"IsAuto":true,"UseAutoRoundValue":null,"IsPlusSign":false,"UseAutoCreateProducts":false}}}},"IsUpdateProduct":false}}    ${input_banggia}     ${input_discount}     ${get_pb_cha_id}
+    ${request_payload}    StringFormat.Format String    {{"PriceBook":{{"Id":0,"Name":"{0}","IsGlobal":true,"IsActive":true,"ForAllUser":true,"ForAllCusGroup":true,"StartDate":"2020-03-09T10:47:52.540Z","EndDate":"2025-03-09T10:47:52.540Z","price":0,"CommodityDisplayType":1,"discountTypes":{{"money":"VND","percent":"%"}},"CalcValueType":"%","CalcValue":{1},"CalcZone":true,"CalcPriceType":{2},"oparationTypes":{{"plus":"+","sub":"-"}},"oparation":"-","TotalPriceBookDetail":0,"UseAutoCreateProducts":false,"UseAutoRound":false,"UseAutoRoundValue":0,"selectedUser":[],"selectedBranch":[],"selectedCustomerGroup":[],"defaultCalcPriceType":-999999,"calcActive":1,"PriceBookCustomerGroups":[],"PriceBookUsers":[],"PriceBookBranches":[],"PriceBookDependencyDto":{{"ParentId":{2},"Value":null,"ValueRatio":-10,"IsAuto":true,"UseAutoRoundValue":null,"IsPlusSign":false,"UseAutoCreateProducts":false}}}},"IsUpdateProduct":false}}    ${input_banggia}     ${input_discount}     ${get_pb_cha_id}
     log    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1

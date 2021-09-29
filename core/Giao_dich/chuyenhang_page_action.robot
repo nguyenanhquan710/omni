@@ -38,7 +38,7 @@ Input products and nums to Inventory transfer form
 Input quantity to Inventory transfer form
         [Arguments]    ${product_code}    ${trans_quan}    ${source_onhand_bf_trans}    ${target_onhand_bf_trans}    ${lastest_num}
         Wait Until Page Contains Element    ${textbox_chuyenhang_search_product}    2 min
-        ${textbox_quantity_by_product_code}        Format String       ${textbox_quantity_by_product_code}       ${product_code}
+        ${textbox_quantity_by_product_code}        StringFormat.Format String       ${textbox_quantity_by_product_code}       ${product_code}
         Wait Until Page Contains Element    ${textbox_ch_nums}    2 min
         ${ignore_lastest_num}    Input number and validate data    ${textbox_quantity_by_product_code}    ${trans_quan}    ${lastest_num}    ${cell_lastest_num}
         Focus    ${textbox_ma_phieu_chuyen}
@@ -88,8 +88,8 @@ Get transferring Onhand and received Onhand on UI
 
 Get source - received Onhands by Product Code on UI
     [Arguments]        ${product_code}
-    ${cell_source_onhand_by_product_code}      Format String       ${cell_source_onhand_by_product_code}      ${product_code}
-    ${cell_target_onhand_by_product_code}      Format String       ${cell_target_onhand_by_product_code}      ${product_code}
+    ${cell_source_onhand_by_product_code}      StringFormat.Format String       ${cell_source_onhand_by_product_code}      ${product_code}
+    ${cell_target_onhand_by_product_code}      StringFormat.Format String       ${cell_target_onhand_by_product_code}      ${product_code}
     ${get_transferring_onhand}    Get Text    ${cell_source_onhand_by_product_code}
     ${get_received_onhand}    Get text    ${cell_target_onhand_by_product_code}
     ${get_transferring_onhand}    Run Keyword If    '${get_transferring_onhand}' != '${EMPTY}'    Replace string    ${get_transferring_onhand}    ,    ${EMPTY}       ELSE       Set Variable    0
@@ -117,7 +117,7 @@ Accept transferring proccess with A part and adding note
     FOR    ${item_in_list_num_changed}    IN    @{list_num_change}
         ${index_row}    Evaluate    ${index_row} + 1
         ${index_in_list_change}    Evaluate    ${index_in_list_change} + 1
-        ${cell_trans_code_in_received_trans_form}    Format String    ${cell_trans_code_in_received_trans_form}    ${index_row}
+        ${cell_trans_code_in_received_trans_form}    StringFormat.Format String    ${cell_trans_code_in_received_trans_form}    ${index_row}
         Wait Until Page Contains Element    ${cell_trans_code_in_received_trans_form}
         ${item_in_list_num_changed}    Get From List    ${list_num_change}    ${index_in_list_change}
         Change receiving num in Transfer form    ${index_row}    ${item_in_list_num_changed}
@@ -135,7 +135,7 @@ Accept transferring proccess with A part
     FOR    ${item_in_list_num_changed}    IN    @{list_num_change}
         ${index_row}    Evaluate    ${index_row} + 1
         ${index_in_list_change}    Evaluate    ${index_in_list_change} + 1
-        ${cell_trans_code_in_received_trans_form}    Format String    ${cell_trans_code_in_received_trans_form}    ${index_row}
+        ${cell_trans_code_in_received_trans_form}    StringFormat.Format String    ${cell_trans_code_in_received_trans_form}    ${index_row}
         Wait Until Page Contains Element    ${cell_trans_code_in_received_trans_form}
         ${item_in_list_num_changed}    Get From List    ${list_num_change}    ${index_in_list_change}
         Change receiving num in Transfer form    ${index_row}    ${item_in_list_num_changed}
@@ -143,12 +143,12 @@ Accept transferring proccess with A part
 
 Change receiving num in Transfer form
     [Arguments]    ${row}    ${number_change}
-    ${textbox_changed_num_by_row}    Format String    ${textbox_change_received_num_in_receive_screen}    ${row}
+    ${textbox_changed_num_by_row}    StringFormat.Format String    ${textbox_change_received_num_in_receive_screen}    ${row}
     Input data    ${textbox_changed_num_by_row}    ${number_change}
 
 Change receiving quantity by product code in Transfer form
     [Arguments]    ${product_code}    ${number_change}
-    ${textbox_changed_num_by_product_code}    Format String    ${textbox_quantity_receive_by_product_code}    ${product_code}
+    ${textbox_changed_num_by_product_code}    StringFormat.Format String    ${textbox_quantity_receive_by_product_code}    ${product_code}
     Input data    ${textbox_changed_num_by_product_code}    ${number_change}
 
 Input products and nums to Inventory transfer form in case receiving a part
@@ -258,9 +258,9 @@ Input products and IMEI to Inventory transfer form
 Input IMEI to Inventory transfer form
         [Arguments]    ${product_code}    ${trans_quan}    ${source_onhand_bf_trans}    ${target_onhand_bf_trans}    ${list_imei}     ${lastest_num}
         ${product_id}        Get product id thr API    ${product_code}
-        ${textbox_input_imei_by_product_id}        Format String      ${textbox_input_imei_by_product_id}       ${product_id}
+        ${textbox_input_imei_by_product_id}        StringFormat.Format String      ${textbox_input_imei_by_product_id}       ${product_id}
         FOR    ${item_imei}    IN ZIP    ${list_imei}
-            ${item_imei_indropdown_by_productcode1}        Format String      ${item_imei_indropdown_by_productcode}       ${product_id}      ${item_imei}
+            ${item_imei_indropdown_by_productcode1}        StringFormat.Format String      ${item_imei_indropdown_by_productcode}       ${product_id}      ${item_imei}
             Wait Until Keyword Succeeds    3 times    3 s    Input data in textbox and wait until it is visible    ${textbox_input_imei_by_product_id}    ${item_imei}
             ...    ${item_imei_indropdown_by_productcode1}    ${cell_item_imei}
         END
@@ -303,7 +303,7 @@ Delete imeis in Transfer form
     FOR    ${item_in_imei_list_by_pro}    IN    @{list_imei_by_pr}
         ${index_imei}    Evaluate    ${index_imei} + 1
         ${item_in_list_num_changed}    Get From List    ${list_imei_by_pr}    ${index_imei}
-        ${item_imei_del}    Format String    ${button_delete_imei_ch}    ${item_in_list_num_changed}
+        ${item_imei_del}    StringFormat.Format String    ${button_delete_imei_ch}    ${item_in_list_num_changed}
         Wait Until Page Contains Element    ${item_imei_del}    1 min
         Click Element    ${item_imei_del}
     END
@@ -381,19 +381,19 @@ Input Unit products and nums to Inventory transfer form
 
 Open Transfer Form in Target Branch
     [Arguments]    ${input_trans_code}
-    ${button_open_transform_by_code}    Format String    ${button_open_trans_form}    ${input_trans_code}
+    ${button_open_transform_by_code}    StringFormat.Format String    ${button_open_trans_form}    ${input_trans_code}
     Wait Until Page Contains Element    ${button_open_transform_by_code}    10 s
     Click Element    ${button_open_transform_by_code}
     sleep    3 s
-    ${cell_trans_code_by_input_in_trans_form}    Format String    ${cell_trans_code_in_received_trans_form}    ${input_trans_code}    # cell mã phiếu trong form nhận hàng
+    ${cell_trans_code_by_input_in_trans_form}    StringFormat.Format String    ${cell_trans_code_in_received_trans_form}    ${input_trans_code}    # cell mã phiếu trong form nhận hàng
     Wait Until Page Contains Element    ${cell_trans_code_by_input_in_trans_form}    10 s
 
 Click record contains Transfer code
     [Arguments]    ${input_trans_code}
-    ${cell_trans_code_by_input}    Format String    ${cell_transfer_code}    ${input_trans_code}    # record chứa mã phiếu chuyển
+    ${cell_trans_code_by_input}    StringFormat.Format String    ${cell_transfer_code}    ${input_trans_code}    # record chứa mã phiếu chuyển
     Wait Until Page Contains Element    ${cell_trans_code_by_input}    10 s
     Click Element    ${cell_trans_code_by_input}
-    ${button_open_transform_by_code}    Format String    ${button_open_trans_form}    ${input_trans_code}
+    ${button_open_transform_by_code}    StringFormat.Format String    ${button_open_trans_form}    ${input_trans_code}
     Wait Until Element Is Visible    ${button_open_transform_by_code}    10 s
 
 Input products - lot name - nums to Inventory transfer form in case receiving a part
@@ -509,7 +509,7 @@ Go to select group pop up for transfer
 
 Select Group for transfer products
     [Arguments]         ${group_name}
-    ${xpath_groupname}       Format String        ${checkbox_group_selectgrouppopup}        ${group_name}
+    ${xpath_groupname}       StringFormat.Format String        ${checkbox_group_selectgrouppopup}        ${group_name}
     Wait Until Element Is Enabled    ${xpath_groupname}
     Click Element JS         ${xpath_groupname}
     Click Element    ${button_xong_selectgrouppopup}

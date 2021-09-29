@@ -31,7 +31,7 @@ Input product and its imei to any form and return lastest number
     ...    ${cell_product_target}
     ${index_imei}    Set Variable    -1
     FOR    ${imei}    IN    @{list_imei}
-        ${cell_item_imei}    Format String    ${cell_each_imei}    ${imei}
+        ${cell_item_imei}    StringFormat.Format String    ${cell_each_imei}    ${imei}
         ${index_imei}    Evaluate    ${index_imei} + 1
         ${item_imei}    Get From List    ${list_imei}    ${index_imei}
         Wait Until Keyword Succeeds    3 times    3 s    Input data in textbox and wait until it is visible    ${textbox_input_imei}    ${item_imei}
@@ -44,8 +44,8 @@ Input imei and return lastest number
     [Arguments]    ${item_product}    ${textbox_input_imei}    ${item_imei_indropdown}    ${cell_item_imei}    ${input_number_imei}    ${lastest_num}    @{list_imei}
     ${index_imei}    Set Variable    -1
     FOR    ${imei}    IN    @{list_imei}
-        ${textbox_input_imei}    Format String    ${textbox_input_imei}    ${item_product}
-        ${cell_item_imei}    Format String    ${cell_each_imei}    ${imei}
+        ${textbox_input_imei}    StringFormat.Format String    ${textbox_input_imei}    ${item_product}
+        ${cell_item_imei}    StringFormat.Format String    ${cell_each_imei}    ${imei}
         ${index_imei}    Evaluate    ${index_imei} + 1
         ${item_imei}    Get From List    ${list_imei}    ${index_imei}
         Wait Until Keyword Succeeds    3 times    8 s    Input data in textbox and wait until it is visible    ${textbox_input_imei}    ${item_imei}
@@ -132,8 +132,8 @@ Input imei incase multi product to any form
     [Arguments]    ${item_product}    ${textbox_input_imei}    ${item_imei_indropdown}    ${cell_item_imei}    @{list_imei}
     ${index_imei}    Set Variable    -1
     FOR    ${imei}    IN    @{list_imei}
-        ${textbox_input_imei}    Format String    ${textbox_input_imei}    ${item_product}
-        ${cell_item_imei}    Format String    ${cell_each_imei}    ${imei}
+        ${textbox_input_imei}    StringFormat.Format String    ${textbox_input_imei}    ${item_product}
+        ${cell_item_imei}    StringFormat.Format String    ${cell_each_imei}    ${imei}
         ${index_imei}    Evaluate    ${index_imei} + 1
         ${item_imei}    Get From List    ${list_imei}    ${index_imei}
         Wait Until Keyword Succeeds    3 times    8 s    Input data in textbox and wait until it is visible    ${textbox_input_imei}    ${item_imei}
@@ -144,8 +144,8 @@ Input imei incase multi product to any form - return lastest
     [Arguments]    ${item_product}    ${input_nums}    ${textbox_input_imei}    ${item_imei_indropdown}    ${cell_item_imei}   ${lastest_num}    @{list_imei}
     ${index_imei}    Set Variable    -1
     FOR    ${imei}    IN    @{list_imei}
-        ${textbox_input_imei}    Format String    ${textbox_input_imei}    ${item_product}
-        ${cell_item_imei}    Format String    ${cell_each_imei}    ${imei}
+        ${textbox_input_imei}    StringFormat.Format String    ${textbox_input_imei}    ${item_product}
+        ${cell_item_imei}    StringFormat.Format String    ${cell_each_imei}    ${imei}
         ${index_imei}    Evaluate    ${index_imei} + 1
         ${item_imei}    Get From List    ${list_imei}    ${index_imei}
         Wait Until Keyword Succeeds    3 times    8 s    Input data in textbox and wait until it is visible    ${textbox_input_imei}    ${item_imei}
@@ -161,8 +161,8 @@ Input product and imei incase multi product to any form
     ...    ${cell_product_target}
     ${index_imei}    Set Variable    -1
     FOR    ${imei}    IN    @{list_imei}
-        ${textbox_input_imei}    Format String    ${textbox_input_imei}    ${input_ma_sp}
-        ${cell_item_imei}    Format String    ${cell_item_imei}    ${input_ma_sp}
+        ${textbox_input_imei}    StringFormat.Format String    ${textbox_input_imei}    ${input_ma_sp}
+        ${cell_item_imei}    StringFormat.Format String    ${cell_item_imei}    ${input_ma_sp}
         ${index_imei}    Evaluate    ${index_imei} + 1
         ${item_imei}    Get From List    ${list_imei}    ${index_imei}
         Wait Until Keyword Succeeds    3 times    8 s    Input data in textbox and wait until it is visible    ${textbox_input_imei}    ${item_imei}
@@ -206,10 +206,10 @@ Generate list imei by receipt multi row
 
 Input imei incase multi row to any form
     [Arguments]    ${input_pr_id}    ${textbox_input_imei}    ${item_imei_indropdown}    ${cell_item_imei}    ${list_imei}
-    ${cell_item_imei}    Format String    ${cell_item_imei}    ${input_pr_id}
+    ${cell_item_imei}    StringFormat.Format String    ${cell_item_imei}    ${input_pr_id}
     ${index_imei}    Set Variable    -1
     FOR    ${imei}    IN    @{list_imei}
-        ${textbox_input_imei}    Format String    ${textbox_input_imei}    ${input_pr_id}
+        ${textbox_input_imei}    StringFormat.Format String    ${textbox_input_imei}    ${input_pr_id}
         ${index_imei}    Evaluate    ${index_imei} + 1
         ${item_imei}    Get From List    ${list_imei}    ${index_imei}
         Wait Until Keyword Succeeds    3 times    2s    Input data in textbox and click      ${textbox_input_imei}    ${item_imei}

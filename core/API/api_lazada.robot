@@ -16,7 +16,7 @@ ${endpoint_delete_mapping}    /omnichannel/deleteProductMapping?kvuniqueparam=20
 *** Keywords ***
 Get lazada channel id thr API
     [Arguments]     ${input_shop_lazada}
-    ${jsonpath_id_lzd}    Format String    $..Data[?(@.Name=='{0}')].Id    ${input_shop_lazada}
+    ${jsonpath_id_lzd}    StringFormat.Format String    $..Data[?(@.Name=='{0}')].Id    ${input_shop_lazada}
     ${get_channel_lzd_id}    Get data from API    ${endpoint_lazada}    ${jsonpath_id_lzd}
     Return From Keyword    ${get_channel_lzd_id}
 
@@ -33,7 +33,7 @@ Delete lazada integration thr API
 Get id and item id in Lazada by item sku thr API
     [Arguments]     ${input_shop_lzd}    ${input_ma_hh_lzd}
     ${get_channel_id}   Get lazada channel id thr API      ${input_shop_lzd}
-    ${endpoint_product_lazada}      Format String     ${endpoint_product_lazada}    ${get_channel_id}   ${BRANCH_ID}
+    ${endpoint_product_lazada}      StringFormat.Format String     ${endpoint_product_lazada}    ${get_channel_id}   ${BRANCH_ID}
     ${get_resp}   Get Request and return body    ${endpoint_product_lazada}
     ${get_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemSku=='${input_ma_hh_lzd}')].ItemId
     ${get_map_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemSku=='${input_ma_hh_lzd}')].Id
@@ -58,7 +58,7 @@ Mapping product with Lazada thr API
 Get list sku by product code thr API
     [Arguments]     ${input_shop_lzd}     ${list_product}
     ${get_channel_id}   Get lazada channel id thr API      ${input_shop_lzd}
-    ${endpoint_product_lazada}      Format String     ${endpoint_product_lazada}    ${get_channel_id}   ${BRANCH_ID}
+    ${endpoint_product_lazada}      StringFormat.Format String     ${endpoint_product_lazada}    ${get_channel_id}   ${BRANCH_ID}
     ${get_resp}   Get Request and return body    ${endpoint_product_lazada}
     ${list_sku}   Create List
     FOR    ${item_product}     IN ZIP      ${list_product}
@@ -146,7 +146,7 @@ Create order Lazada
 
 Get order id by order number thr API
     [Arguments]     ${order_number}
-    ${endpoint_lazada_client_order}   Format String     ${endpoint_lazada_client_order}   ${order_number}
+    ${endpoint_lazada_client_order}   StringFormat.Format String     ${endpoint_lazada_client_order}   ${order_number}
     ${header}    Create Dictionary    Accept=application/json, text/javascript, */*; q=0.01
     ${params}    Create Dictionary    format=json
     Create Session    lzd    ${api_lazada_client}
@@ -160,7 +160,7 @@ Get order id by order number thr API
 
 Get order id, address shipping id and address billing id by order number thr API
     [Arguments]     ${order_number}
-    ${endpoint_lazada_client_order}   Format String     ${endpoint_lazada_client_order}   ${order_number}
+    ${endpoint_lazada_client_order}   StringFormat.Format String     ${endpoint_lazada_client_order}   ${order_number}
     ${header}    Create Dictionary    Accept=application/json, text/javascript, */*; q=0.01
     ${params}    Create Dictionary    format=json
     Create Session    lzd    ${api_lazada_client}
@@ -176,7 +176,7 @@ Get order id, address shipping id and address billing id by order number thr API
 
 Get list order item id by order number thr API
     [Arguments]     ${order_number}     ${list_sku}
-    ${endpoint_lazada_client_order}   Format String     ${endpoint_lazada_client_order}   ${order_number}
+    ${endpoint_lazada_client_order}   StringFormat.Format String     ${endpoint_lazada_client_order}   ${order_number}
     ${header}    Create Dictionary    Accept=application/json, text/javascript, */*; q=0.01
     ${params}    Create Dictionary    format=json
     Create Session    lzd    ${api_lazada_client}
@@ -218,7 +218,7 @@ Update status order Lazada
 Get item id in Lazada by product code thr API
     [Arguments]     ${input_shop_lazada}    ${input_product}
     ${get_channel_id}     Get lazada channel id thr API        ${input_shop_lazada}
-    ${endpoint_product_lzd}      Format String     ${endpoint_product_lazada}    ${get_channel_id}   ${BRANCH_ID}
+    ${endpoint_product_lzd}      StringFormat.Format String     ${endpoint_product_lazada}    ${get_channel_id}   ${BRANCH_ID}
     ${get_resp}   Get Request and return body    ${endpoint_product_lzd}
     ${jsonpath_item_id}   Set Variable    $..Data[?(@.KvProductSku=='${input_product}')].ItemId
     ${get_item_id}      Get data from response json    ${get_resp}    ${jsonpath_item_id}
@@ -228,7 +228,7 @@ Get item sku lazada by kv product sku
     [Arguments]     ${input_shop_lazada}    ${input_ma_hh}
     Log    ${input_ma_hh}
     ${get_channel_id}      Get lazada channel id thr API        ${input_shop_lazada}
-    ${endpoint_product_lzd}      Format String     ${endpoint_product_lazada}    ${get_channel_id}   ${BRANCH_ID}
+    ${endpoint_product_lzd}      StringFormat.Format String     ${endpoint_product_lazada}    ${get_channel_id}   ${BRANCH_ID}
     ${get_resp}   Get Request and return body    ${endpoint_product_lzd}
     ${get_item_sku}      Get data from response json    ${get_resp}    $..Data[?(@.KvProductSku=='${input_ma_hh}')].ItemSku
     Return From Keyword       ${get_item_sku}
@@ -236,7 +236,7 @@ Get item sku lazada by kv product sku
 Get item id and parent item id in Lazada by kv product sku
     [Arguments]     ${input_shop_lazada}    ${input_ma_hh}
     ${get_channel_id}      Get lazada channel id thr API        ${input_shop_lazada}
-    ${endpoint_product_lzd}      Format String     ${endpoint_product_lazada}    ${get_channel_id}   ${BRANCH_ID}
+    ${endpoint_product_lzd}      StringFormat.Format String     ${endpoint_product_lazada}    ${get_channel_id}   ${BRANCH_ID}
     ${get_resp}   Get Request and return body    ${endpoint_product_lzd}
     ${get_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.KvProductSku=='${input_ma_hh}')].ItemId
     ${get_parent_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.KvProductSku=='${input_ma_hh}')].ParentItemId

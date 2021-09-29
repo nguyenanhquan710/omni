@@ -39,7 +39,7 @@ ${endpoint_list_invoice}      /invoices/list?format=json&Includes=BranchName&Inc
 Get Endpoint Invoice incl product info
     [Arguments]    ${id}
     [Timeout]    5 mins
-    ${ep}    Format String    ${endpoint_hd_contains_product_info}    ${id}
+    ${ep}    StringFormat.Format String    ${endpoint_hd_contains_product_info}    ${id}
     Return From Keyword    ${ep}
 
 Get product exchange info
@@ -49,7 +49,7 @@ Get product exchange info
     ...    Mã sản phẩm trả
     [Timeout]    5 mins
     ${get_first_ma_hd}    Get data from API    ${endpoint_hoadon_giaohang}    $..Data[1].Code
-    ${jsonpath_ten_kh}    Format String    $..Data[?(@.Code == '{0}')].CustomerCode    ${get_first_ma_hd}
+    ${jsonpath_ten_kh}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].CustomerCode    ${get_first_ma_hd}
     ${get_ten_kh}    Get data from API    ${endpoint_hd_contains_customer_info}    ${jsonpath_ten_kh}
     ${ID}    Get data from API    ${endpoint_hd_contains_customer_info}    $..Data[1].Id
     ${endpoint_incl_product}    Get Endpoint Invoice incl product info    ${ID}
@@ -59,10 +59,10 @@ Get product exchange info
 Get invoice info
     [Arguments]    ${invoice_code}
     [Timeout]    5 mins
-    ${endpoint_hoadon_by_branch}    Format String    ${endpoint_hoadon}    ${BRANCH_ID}
-    ${jsonpath_invoice_id}    Format String    $..Data[?(@.Code=="{0}")]..Id    ${invoice_code}
+    ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
+    ${jsonpath_invoice_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")]..Id    ${invoice_code}
     ${get_invoice_id}    Get data from API    ${endpoint_hoadon_by_branch}    ${jsonpath_invoice_id}
-    ${endpoint_invoice_by_id}    Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
+    ${endpoint_invoice_by_id}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
     ${get_thoigian_hd}    Get data from API    ${endpoint_invoice_by_id}    $.PurchaseDate
     ${get_ma_kh}    Get data from API    ${endpoint_invoice_by_id}    $.CustomerCode
     ${get_banggia_by_hd}    Get data from API    ${endpoint_invoice_by_id}    $..PriceBook.CompareName
@@ -72,7 +72,7 @@ Get invoice info
     ${get_nguoi_ban_in_hd}    Get data from API    ${endpoint_invoice_by_id}    $.SoldBy.GivenName
     ${get_nguoi_tao_in_hd}    Get data from API    ${endpoint_invoice_by_id}    $.User.GivenName
     ${get_id_kenh_bh}    Get data from API    ${endpoint_kenhbanhang}    $..Data[0].Id
-    ${endpoint_kenh_bh_by_id}    Format String    ${endpoint_kenhbanhang}    ${get_id_kenh_bh}
+    ${endpoint_kenh_bh_by_id}    StringFormat.Format String    ${endpoint_kenhbanhang}    ${get_id_kenh_bh}
     ${get_ten_kenh_bh}    Get data from API    ${endpoint_kenhbanhang}    $..Data..Name
     Return From Keyword    ${get_thoigian_hd}    ${get_ma_kh}    ${get_banggia_by_hd}    ${get_ma_dh_in_hd}    ${get_trangthai}    ${get_branch}
     ...    ${get_nguoi_ban_in_hd}    ${get_nguoi_tao_in_hd}    ${get_ten_kenh_bh}
@@ -80,15 +80,15 @@ Get invoice info
 Get every single product sale in detail in invoice
     [Arguments]    ${invoice_code}    ${input_ma_sp}
     [Timeout]    5 mins
-    ${endpoint_hoadon_by_branch}    Format String    ${endpoint_hoadon}    ${BRANCH_ID}
-    ${jsonpath_invoice_id}    Format String    $..Data[?(@.Code=="{0}")]..Id    ${invoice_code}
+    ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
+    ${jsonpath_invoice_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")]..Id    ${invoice_code}
     ${get_invoice_id}    Get data from API    ${endpoint_hoadon_by_branch}    ${jsonpath_invoice_id}
-    ${endpoint_invoice_by_id}    Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
-    ${jsonpath_ten_hh}    Format String    $.InvoiceDetails[?(@.Product.Code == '{0}')]..FullName    ${input_ma_sp}
-    ${jsonpath_soluong_hh}    Format String    $.InvoiceDetails[?(@.Product.Code == '{0}')]..Quantity    ${input_ma_sp}
-    ${jsonpath_discount_hh}    Format String    $.InvoiceDetails[?(@.Product.Code == '{0}')]..Discount    ${input_ma_sp}
-    ${jsonpath_giaban_hh}    Format String    $.InvoiceDetails[?(@.Product.Code == '{0}')]..Price    ${input_ma_sp}
-    ${jsonpath_thanhtien_hh}    Format String    $.InvoiceDetails[?(@.Product.Code == '{0}')]..SubTotal    ${input_ma_sp}
+    ${endpoint_invoice_by_id}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
+    ${jsonpath_ten_hh}    StringFormat.Format String    $.InvoiceDetails[?(@.Product.Code == '{0}')]..FullName    ${input_ma_sp}
+    ${jsonpath_soluong_hh}    StringFormat.Format String    $.InvoiceDetails[?(@.Product.Code == '{0}')]..Quantity    ${input_ma_sp}
+    ${jsonpath_discount_hh}    StringFormat.Format String    $.InvoiceDetails[?(@.Product.Code == '{0}')]..Discount    ${input_ma_sp}
+    ${jsonpath_giaban_hh}    StringFormat.Format String    $.InvoiceDetails[?(@.Product.Code == '{0}')]..Price    ${input_ma_sp}
+    ${jsonpath_thanhtien_hh}    StringFormat.Format String    $.InvoiceDetails[?(@.Product.Code == '{0}')]..SubTotal    ${input_ma_sp}
     ${get_ten_sp_in_hd}    Get data from API    ${endpoint_invoice_by_id}    ${jsonpath_ten_hh}
     ${get_so_luong_in_hd}    Get data from API    ${endpoint_invoice_by_id}    ${jsonpath_soluong_hh}
     ${get_don_gia_in_hd}    Get data from API    ${endpoint_invoice_by_id}    ${jsonpath_giaban_hh}
@@ -111,9 +111,9 @@ Assert sale products info in invoice
 Get invoice info payment
     [Arguments]    ${invoice_code}
     [Timeout]    5 mins
-    ${jsonpath_invoice_id}    Format String    $..Data[?(@.Code=="{0}")]..Id    ${invoice_code}
+    ${jsonpath_invoice_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")]..Id    ${invoice_code}
     ${get_invoice_id}    Get data from API    ${endpoint_hoadon}    ${jsonpath_invoice_id}
-    ${endpoint_invoice_by_id}    Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
+    ${endpoint_invoice_by_id}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
     ${get_tong_so_luong}    Get data from API    ${endpoint_invoice_by_id}    $.TotalQuantity
     ${get_discount_hd}    Get data from API    ${endpoint_invoice_by_id}    $.Discount
     ${get_thu_khac}    Get data from API    ${endpoint_invoice_by_id}    $.Surcharge
@@ -138,15 +138,15 @@ Get invoice info incl khach can tra
     ...    Tên Khách hàng
     ...    Mã sản phẩm trả
     [Timeout]    5 mins
-    ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
-    ${jsonpath_productid}    Format String    $..Data[?(@.Code=="{0}")].ProductId    ${input_mahang}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${jsonpath_productid}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].ProductId    ${input_mahang}
     ${get_product_id}    Get data from API    ${endpoint_danhmuc_hh_co_dvt}    ${jsonpath_productid}
-    ${endpoint_thekho_in_product}    Format String    ${endpoint_thekho}    ${get_product_id}    ${BRANCH_ID}
+    ${endpoint_thekho_in_product}    StringFormat.Format String    ${endpoint_thekho}    ${get_product_id}    ${BRANCH_ID}
     ${get_first_ma_hd}    Get data from API    ${endpoint_thekho_in_product}    $.Data[0]..DocumentCode
-    ${jsonpath_invoice_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${get_first_ma_hd}
-    ${endpoint_hoadon_by_branch}    Format String    ${endpoint_hoadon}    ${BRANCH_ID}
+    ${jsonpath_invoice_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${get_first_ma_hd}
+    ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
     ${get_invoice_id}    Get data from API    ${endpoint_hoadon_by_branch}    ${jsonpath_invoice_id}
-    ${endpoint_invoice_by_id}    Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
+    ${endpoint_invoice_by_id}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
     ${get_ma_kh_by_hd}    Get data from API    ${endpoint_invoice_by_id}    $.CustomerCode
     ${get_tong_tien_hang}    Get data from API    ${endpoint_invoice_by_id}    $.InvoiceDetails..SubTotal
     ${get_khach_tt}    Get data from API    ${endpoint_invoice_by_id}    $.TotalPayment
@@ -159,15 +159,15 @@ Get invoice info incl khach can tra
 Get invoice info with new price
     [Arguments]    ${input_mahang}
     [Timeout]    5 mins
-    ${endpoint_hoadon_by_branch}    Format String    ${endpoint_hoadon}    ${BRANCH_ID}
-    ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
-    ${jsonpath_productid}    Format String    $..Data[?(@.Code=="{0}")].ProductId    ${input_mahang}
+    ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${jsonpath_productid}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].ProductId    ${input_mahang}
     ${get_product_id}    Get data from API    ${endpoint_danhmuc_hh_co_dvt}    ${jsonpath_productid}
-    ${endpoint_thekho_in_product}    Format String    ${endpoint_thekho}    ${get_product_id}    ${BRANCH_ID}
+    ${endpoint_thekho_in_product}    StringFormat.Format String    ${endpoint_thekho}    ${get_product_id}    ${BRANCH_ID}
     ${get_first_ma_hd}    Get data from API    ${endpoint_thekho_in_product}    $.Data[0]..DocumentCode
-    ${jsonpath_invoice_id}    Format String    $..Data[?(@.Code=="{0}")]..Id    ${get_first_ma_hd}
+    ${jsonpath_invoice_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")]..Id    ${get_first_ma_hd}
     ${get_invoice_id}    Get data from API    ${endpoint_hoadon_by_branch}    ${jsonpath_invoice_id}
-    ${endpoint_invoice_by_id}    Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
+    ${endpoint_invoice_by_id}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
     ${get_discount_giamoi}    Get data from API    ${endpoint_invoice_by_id}    $.InvoiceDetails..Discount
     ${get_dongia_in_hd}    Get data from API    ${endpoint_invoice_by_id}    $.InvoiceDetails..Price
     ${get_giamoi_in_hd}    Minus    ${get_dongia_in_hd}    ${get_discount_giamoi}
@@ -179,24 +179,24 @@ Get invoice info with new price
 Get serial number in invoice details
     [Arguments]    ${input_ma_hd}    ${input_mahang}
     [Timeout]    5 mins
-    ${jsonpath_invoice_id}    Format String    $..Data[?(@.Code=="{0}")]..Id    ${input_ma_hd}
+    ${jsonpath_invoice_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")]..Id    ${input_ma_hd}
     ${get_invoice_id}    Get data from API    ${endpoint_hoadon}    ${jsonpath_invoice_id}
-    ${endpoint_invoice_by_id}    Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
-    ${jsonpathu_serialnumber}    Format String    $.InvoiceDetails[?(@.Product.Code == '{0}')].SerialNumbers    ${input_mahang}
+    ${endpoint_invoice_by_id}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
+    ${jsonpathu_serialnumber}    StringFormat.Format String    $.InvoiceDetails[?(@.Product.Code == '{0}')].SerialNumbers    ${input_mahang}
     ${get_list_serialnumber}    Get raw data from API    ${endpoint_invoice_by_id}    ${jsonpathu_serialnumber}
     Return From Keyword    ${get_list_serialnumber}
 
 Get invoice details incl units
     [Arguments]    ${input_mahang}
     [Timeout]    5 mins
-    ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
-    ${jsonpath_productid}    Format String    $..Data[?(@.Code=="{0}")].ProductId    ${input_mahang}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${jsonpath_productid}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].ProductId    ${input_mahang}
     ${get_product_id}    Get data from API    ${endpoint_danhmuc_hh_co_dvt}    ${jsonpath_productid}
-    ${endpoint_thekho_in_product}    Format String    ${endpoint_thekho}    ${get_product_id}    ${BRANCH_ID}
+    ${endpoint_thekho_in_product}    StringFormat.Format String    ${endpoint_thekho}    ${get_product_id}    ${BRANCH_ID}
     ${get_first_ma_hd}    Get data from API    ${endpoint_thekho_in_product}    $.Data[0]..DocumentCode
-    ${jsonpath_invoice_id}    Format String    $..Data[?(@.Code=="{0}")]..Id    ${get_first_ma_hd}
+    ${jsonpath_invoice_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")]..Id    ${get_first_ma_hd}
     ${get_invoice_id}    Get data from API    ${endpoint_hoadon}    ${jsonpath_invoice_id}
-    ${endpoint_invoice_by_id}    Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
+    ${endpoint_invoice_by_id}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
     ${get_ma_sp_in_hd}    Get data from API    ${endpoint_invoice_by_id}    $..Product.Code
     ${get_tenhang_unit_in_hd}    Get data from API    ${endpoint_invoice_by_id}    $..FullName
     ${get_so_luong_in_hd}    Get data from API    ${endpoint_invoice_by_id}    $.InvoiceDetails..Quantity
@@ -209,7 +209,7 @@ Get delivery info frm invoice API
     [Arguments]    ${input_ma_hd}
     [Timeout]    5 mins
     ${get_invoice_id}    Get invoice id    ${input_ma_hd}
-    ${endpoint_invoice_by_id}    Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
+    ${endpoint_invoice_by_id}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
     ${get_resp}       Get Request and return body    ${endpoint_invoice_by_id}
     ${get_tennguoinhan_gh_in_hd}    Get data from response json       ${get_resp}    $.InvoiceDelivery.Receiver
     ${get_dienthoai_gh_in_hd}    Get data from response json     ${get_resp}    $.InvoiceDelivery.ContactNumber
@@ -228,14 +228,14 @@ Get delivery info frm invoice API
 Get invoice code and total payment frm API
     [Arguments]    ${input_ma_kh}
     [Timeout]    5 mins
-    ${jsonpath_id_khachhang}    Format String    $.Data[?(@.Code == '{0}')].Id    ${input_ma_kh}
+    ${jsonpath_id_khachhang}    StringFormat.Format String    $.Data[?(@.Code == '{0}')].Id    ${input_ma_kh}
     ${get_id_khachhang}    Get data from API    ${endpoint_khachhang}    ${jsonpath_id_khachhang}
-    ${endpoint_lichsu_bantrahang}    Format String    ${endpoint_tab_lichsu_bantrahang}    ${get_id_khachhang}
+    ${endpoint_lichsu_bantrahang}    StringFormat.Format String    ${endpoint_tab_lichsu_bantrahang}    ${get_id_khachhang}
     ${get_ma_hd}    Get data from API    ${endpoint_lichsu_bantrahang}    $.Data[0]..Code
-    ${endpoint_hoadon_by_branch}    Format String    ${endpoint_hoadon}    ${BRANCH_ID}
-    ${jsonpath_id_hd}    Format String    $.Data[?(@.Code == '{0}')].Id    ${get_ma_hd}
+    ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
+    ${jsonpath_id_hd}    StringFormat.Format String    $.Data[?(@.Code == '{0}')].Id    ${get_ma_hd}
     ${get_id_hd}    Get data from API    ${endpoint_hoadon_by_branch}    ${jsonpath_id_hd}
-    ${endpoint_hd_detail}    Format String    ${endpoint_invoice_detail}    ${get_id_hd}
+    ${endpoint_hd_detail}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_id_hd}
     ${get_khachthanhtoan_in_hd}    Get data from API    ${endpoint_hd_detail}    $.TotalPayment
     Return From Keyword    ${get_ma_hd}    ${get_khachthanhtoan_in_hd}
 
@@ -243,10 +243,10 @@ Get PTT invoice info
     [Arguments]    ${input_ma_hd}
     [Documentation]    1. Chọn hóa đơn 2.Click Tab lịch sử thanh toán 3. Get phiếu thanh toán hóa đơn
     [Timeout]    5 mins
-    ${jsonpath_id_hd}    Format String    $..Data[?(@.Code =="{0}")].Id    ${input_ma_hd}
-    ${endpoint_hoadon_by_branch}    Format String    ${endpoint_hoadon}    ${BRANCH_ID}
+    ${jsonpath_id_hd}    StringFormat.Format String    $..Data[?(@.Code =="{0}")].Id    ${input_ma_hd}
+    ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
     ${get_id_hd}    Get data from API    ${endpoint_hoadon_by_branch}    ${jsonpath_id_hd}
-    ${endpoint_phieu_tt_hd}    Format String    ${endpoint_phieu_thanhtoan_hd}    ${get_id_hd}
+    ${endpoint_phieu_tt_hd}    StringFormat.Format String    ${endpoint_phieu_thanhtoan_hd}    ${get_id_hd}
     ${get_resp}    Get Request and return body    ${endpoint_phieu_tt_hd}
     ${get_ma_phieu_tt}    Get data from response json    ${get_resp}    $..Code
     ${get_phuongthuc_tt}    Get data from response json    ${get_resp}    $..Method
@@ -264,10 +264,10 @@ Create invoice with delivery
 Get list product frm Invoice API
     [Arguments]    ${input_ma_hd}
     [Timeout]    5 mins
-    ${jsonpath_id_hd}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_hd}
-    ${endpoint_hoadon_by_branch}    Format String    ${endpoint_hoadon}    ${BRANCH_ID}
+    ${jsonpath_id_hd}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_hd}
+    ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
     ${get_id_hd }    Get data from API    ${endpoint_hoadon_by_branch}    ${jsonpath_id_hd}
-    ${endpoint_invoicedetail}    Format String    ${endpoint_invoice_detail}    ${get_id_hd }
+    ${endpoint_invoicedetail}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_id_hd }
     ${get_list_hh_in_order}    Get raw data from API    ${endpoint_invoicedetail}    $.InvoiceDetails..Code
     Return From Keyword    ${get_list_hh_in_order}
 
@@ -278,10 +278,10 @@ Get invoice info by invoice code
     ...    Tên Khách hàng
     ...    Mã sản phẩm trả
     [Timeout]    5 mins
-    ${endpoint_hoadon_by_branch}    Format String    ${endpoint_hoadon}    ${BRANCH_ID}
-    ${jsonpath_invoice_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${invoice_code}
+    ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
+    ${jsonpath_invoice_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${invoice_code}
     ${get_invoice_id}    Get data from API    ${endpoint_hoadon_by_branch}    ${jsonpath_invoice_id}
-    ${endpoint_invoice_by_id}    Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
+    ${endpoint_invoice_by_id}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
     ${get_resp}    Get Request and return body    ${endpoint_invoice_by_id}
     ${get_ma_kh_by_hd}    Get data from response json    ${get_resp}    $..CustomerCode
     ${get_tong_tien_hang}    Get data from response json    ${get_resp}    $..Total
@@ -296,11 +296,11 @@ Get invoice info incase discount by invoice code
     ...    Tên Khách hàng
     ...    Mã sản phẩm trả
     [Timeout]    5 mins
-    ${endpoint_hoadon_by_branch}    Format String    ${endpoint_hoadon}    ${BRANCH_ID}
+    ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
     Log    ${endpoint_hoadon_by_branch}
-    ${jsonpath_invoice_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${invoice_code}
+    ${jsonpath_invoice_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${invoice_code}
     ${get_invoice_id}    Get data from API by BranchID    ${BRANCH_ID}    ${endpoint_hoadon_by_branch}    ${jsonpath_invoice_id}
-    ${endpoint_invoice_by_id}    Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
+    ${endpoint_invoice_by_id}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
     ${get_resp}    Get Request and return body    ${endpoint_invoice_by_id}
     ${get_ma_kh_by_hd}    Get data from response json    ${get_resp}    $.CustomerCode
     ${get_tong_tien_hang}    Get data from response json    ${get_resp}    $.SubTotal
@@ -332,12 +332,12 @@ Get invoice info have note by invoice code
     ...    Tên Khách hàng
     ...    Mã sản phẩm trả
     [Timeout]    5 mins
-    ${endpoint_hoadon_by_branch}    Format String    ${endpoint_hoadon}    ${BRANCH_ID}
+    ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
     ${get_resp_hd}    Get Request and return body    ${endpoint_hoadon_by_branch}
-    ${jsonpath_invoice_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${invoice_code}
-    ${jsonpath_ghichu}    Format String    $..Data[?(@.Code == '{0}')].Description    ${invoice_code}
+    ${jsonpath_invoice_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${invoice_code}
+    ${jsonpath_ghichu}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Description    ${invoice_code}
     ${get_invoice_id}    Get data from response json    ${get_resp_hd}    ${jsonpath_invoice_id}
-    ${endpoint_invoice_by_id}    Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
+    ${endpoint_invoice_by_id}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
     ${get_resp}    Get Request and return body    ${endpoint_invoice_by_id}
     ${get_ma_kh_by_hd}    Get data from response json    ${get_resp}    $..CustomerCode
     ${get_tong_tien_hang}    Get data from response json    ${get_resp}    $..Total
@@ -354,12 +354,12 @@ Get invoice info have note incase discount by invoice code
     ...    Tên Khách hàng
     ...    Mã sản phẩm trả
     [Timeout]    5 mins
-    ${endpoint_hoadon_by_branch}    Format String    ${endpoint_hoadon}    ${BRANCH_ID}
+    ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
     ${get_resp_hd}    Get Request and return body    ${endpoint_hoadon_by_branch}
-    ${jsonpath_invoice_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${invoice_code}
-    ${jsonpath_ghichu}    Format String    $..Data[?(@.Code == '{0}')].Description    ${invoice_code}
+    ${jsonpath_invoice_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${invoice_code}
+    ${jsonpath_ghichu}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Description    ${invoice_code}
     ${get_invoice_id}    Get data from response json    ${get_resp_hd}    ${jsonpath_invoice_id}
-    ${endpoint_invoice_by_id}    Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
+    ${endpoint_invoice_by_id}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
     ${get_resp}    Get Request and return body    ${endpoint_invoice_by_id}
     ${get_ma_kh_by_hd}    Get data from response json    ${get_resp}    $.CustomerCode
     ${get_tong_tien_hang}    Get data from response json    ${get_resp}    $.SubTotal
@@ -374,13 +374,13 @@ Get invoice info have note incase discount by invoice code
 
 Get invoice info after allocate
     [Arguments]    ${invoice_code}    ${input_phieuthanhtoan}
-    ${endpoint_hoadon_by_branch}    Format String    ${endpoint_hoadon}    ${BRANCH_ID}
-    ${jsonpath_invoice_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${invoice_code}
+    ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
+    ${jsonpath_invoice_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${invoice_code}
     ${get_invoice_id}    Get data from API    ${endpoint_hoadon_by_branch}    ${jsonpath_invoice_id}
-    ${endpoint_invoice_by_id}    Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
+    ${endpoint_invoice_by_id}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
     ${get_khach_tt}    Get data from API    ${endpoint_invoice_by_id}    $.TotalPayment
-    ${endpoint_ptt_by_id}   Format String    ${endpoint_phieu_thanhtoan_hd}    ${get_invoice_id}
-    ${jsonpath_ptt_pb}    Format String    $..Data[?(@.Code == "{0}")].PaidValue    ${input_phieuthanhtoan}
+    ${endpoint_ptt_by_id}   StringFormat.Format String    ${endpoint_phieu_thanhtoan_hd}    ${get_invoice_id}
+    ${jsonpath_ptt_pb}    StringFormat.Format String    $..Data[?(@.Code == "{0}")].PaidValue    ${input_phieuthanhtoan}
     ${get_ptt_pb}   Get data from API    ${endpoint_ptt_by_id}    ${jsonpath_ptt_pb}
     Return From Keyword    ${get_khach_tt}    ${get_ptt_pb}
 
@@ -392,11 +392,11 @@ Get invoice info with other branch and user
     ...    Mã sản phẩm trả
     [Timeout]    5 mins
     ${get_branch_id}    Get BranchID by BranchName    ${input_ten_branch}
-    ${endpoint_hoadon_by_branch}    Format String    ${endpoint_hoadon}    ${get_branch_id}
+    ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    ${get_branch_id}
     ${get_resp_hd}    Get Request and return body from API by BranchID and UserID    ${get_branch_id}    ${endpoint_hoadon_by_branch}    ${input_ten_user}
-    ${jsonpath_invoice_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${invoice_code}
+    ${jsonpath_invoice_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${invoice_code}
     ${get_invoice_id}    Get data from response json    ${get_resp_hd}    ${jsonpath_invoice_id}
-    ${endpoint_invoice_by_id}    Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
+    ${endpoint_invoice_by_id}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
     ${get_resp}    Get Request and return body from API by BranchID and UserID    ${get_branch_id}    ${endpoint_invoice_by_id}    ${input_ten_user}
     ${get_ma_kh_by_hd}    Get data from response json    ${get_resp}    $.CustomerCode
     ${get_tong_tien_hang}    Get data from response json    ${get_resp}    $.SubTotal
@@ -412,14 +412,14 @@ Get list quantity and gia tri quy doi by invoice code
     [Timeout]    5 mins
     ${list_soluong_in_hd}    Create List
     ${list_giatri_quydoi_in_hd}    Create List
-    ${jsonpath_invoice_id}    Format String    $..Data[?(@.Code=="{0}")]..Id    ${input_ma_hd}
-    ${endpoint_hoadon_by_branch}    Format String    ${endpoint_hoadon}    ${BRANCH_ID}
+    ${jsonpath_invoice_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")]..Id    ${input_ma_hd}
+    ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
     ${get_invoice_id}    Get data from API    ${endpoint_hoadon_by_branch}    ${jsonpath_invoice_id}
-    ${endpoint_invoice_by_id}    Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
+    ${endpoint_invoice_by_id}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
     ${get_resp}    Get Request and return body    ${endpoint_invoice_by_id}
     FOR    ${input_ma_hang}    IN    @{list_product}
-        ${jsonpath_soluong}    Format String    $.InvoiceDetails[?(@.Product.Code == '{0}' )].Quantity    ${input_ma_hang}
-        ${jsonpath_giatri_quydoi}    Format String    $.InvoiceDetails[?(@.Product.Code == '{0}' )]..ConversionValue    ${input_ma_hang}
+        ${jsonpath_soluong}    StringFormat.Format String    $.InvoiceDetails[?(@.Product.Code == '{0}' )].Quantity    ${input_ma_hang}
+        ${jsonpath_giatri_quydoi}    StringFormat.Format String    $.InvoiceDetails[?(@.Product.Code == '{0}' )]..ConversionValue    ${input_ma_hang}
         ${get_so_luong_in_hd}    Get data from response json    ${get_resp}    ${jsonpath_soluong}
         ${get_giatri_quydoi_in_hd}    Get data from response json    ${get_resp}    ${jsonpath_giatri_quydoi}
         Append To List    ${list_soluong_in_hd}    ${get_so_luong_in_hd}
@@ -430,10 +430,10 @@ Get list quantity and gia tri quy doi by invoice code
 Delete invoice by invoice code
     [Arguments]    ${invoice_code}
     [Timeout]    5 mins
-    ${jsonpath_id_hd}    Format String    $..Data[?(@.Code == '{0}')].Id    ${invoice_code}
-    ${endpoint_hoadon_by_branch}    Format String    ${endpoint_hoadon}    ${BRANCH_ID}
+    ${jsonpath_id_hd}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${invoice_code}
+    ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
     ${get_id_hd}    Get data from API    ${endpoint_hoadon_by_branch}    ${jsonpath_id_hd}
-    ${endpoint_delete_hd}    Format String    ${endpoint_delete_hd}    ${get_id_hd}    ${invoice_code}
+    ${endpoint_delete_hd}    StringFormat.Format String    ${endpoint_delete_hd}    ${get_id_hd}    ${invoice_code}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded
     ${resp}=    RequestsLibrary.Delete Request    lolo    ${endpoint_delete_hd}    headers=${headers}    allow_redirects=True
@@ -455,10 +455,10 @@ Delete invoice by invoice code and other branch
     [Arguments]    ${invoice_code}    ${inpute_ten_branch}
     [Timeout]    5 mins
     ${get_branch_id}    Get BranchID by BranchName    ${inpute_ten_branch}
-    ${jsonpath_id_hd}    Format String    $..Data[?(@.Code == '{0}')].Id    ${invoice_code}
-    ${endpoint_hoadon_by_branch}    Format String    ${endpoint_hoadon}    ${get_branch_id}
+    ${jsonpath_id_hd}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${invoice_code}
+    ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    ${get_branch_id}
     ${get_id_hd}    Get data from API    ${endpoint_hoadon_by_branch}    ${jsonpath_id_hd}
-    ${endpoint_delete_hd}    Format String    ${endpoint_delete_hd}    ${get_id_hd}    ${invoice_code}
+    ${endpoint_delete_hd}    StringFormat.Format String    ${endpoint_delete_hd}    ${get_id_hd}    ${invoice_code}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded
     ${resp}=    RequestsLibrary.Delete Request    lolo    ${endpoint_delete_hd}    headers=${headers}    allow_redirects=True
@@ -470,10 +470,10 @@ Delete invoice by invoice code and other branch
 Get list product after create invoice
     [Arguments]    ${input_ma_hd}
     [Timeout]    5 mins
-    ${endpoint_hoadon}    Format String    ${endpoint_hoadon}    ${BRANCH_ID}
-    ${jsonpath_id_hd}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_hd}
+    ${endpoint_hoadon}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
+    ${jsonpath_id_hd}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_hd}
     ${get_id_hd }    Get data from API    ${endpoint_hoadon}    ${jsonpath_id_hd}
-    ${endpoint_invoice_detail}    Format String    ${endpoint_invoice_detail}    ${get_id_hd }
+    ${endpoint_invoice_detail}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_id_hd }
     ${get_resp}    Get Request and return body    ${endpoint_invoice_detail}
     ${get_list_hh_in_hd}    Get raw data from response json    ${get_resp}    $.InvoiceDetails..Code
     Return From Keyword    ${get_list_hh_in_hd}
@@ -481,10 +481,10 @@ Get list product after create invoice
 Get status and customer payment to invoice
     [Arguments]    ${input_ma_hd}
     [Timeout]    5 mins
-    ${endpoint_hoadon_by_branch}    Format String    ${endpoint_hoadon}    ${BRANCH_ID}
-    ${jsonpath_invoice_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_ma_hd}
+    ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
+    ${jsonpath_invoice_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_ma_hd}
     ${get_invoice_id}    Get data from API    ${endpoint_hoadon_by_branch}    ${jsonpath_invoice_id}
-    ${endpoint_invoice_by_id}    Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
+    ${endpoint_invoice_by_id}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
     ${get_resp}    Get Request and return body    ${endpoint_invoice_by_id}
     ${get_trangthai_hd}    Get data from response json    ${get_resp}    $.Status
     ${get_khach_can_tra}    Get data from response json    ${get_resp}    $.Total
@@ -512,7 +512,7 @@ Get delivery status frm Invoice
     [Arguments]    ${input_ma_hd}
     [Timeout]    5 mins
     ${get_invoice_id}    Get invoice id    ${input_ma_hd}
-    ${endpoint_invoice_by_id}    Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
+    ${endpoint_invoice_by_id}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
     ${get_resp_hd}    Get Request and return body    ${endpoint_invoice_by_id}
     ${get_trangthai_gh_in_hd}    Get data from response json    ${get_resp_hd}    $.InvoiceDelivery..Status
     ${get_khach_can_tra}    Get data from response json    ${get_resp_hd}    $.Total
@@ -520,7 +520,7 @@ Get delivery status frm Invoice
 
 Get delivery info frm shipping api
     [Arguments]    ${input_mavandon}    ${input_ma_dtgh}
-    ${endpoint_shipping}    Format String    ${input_mavandon}    ${input_ma_dtgh}
+    ${endpoint_shipping}    StringFormat.Format String    ${input_mavandon}    ${input_ma_dtgh}
     ${get_resp_shipping}    Post Request and return body frm shipping api    ${endpoint_shipping}
     ${get_money_total}    Get data from response json    ${get_resp_shipping}    $..MONEY_TOTAL
     ${get_status}    Get data from response json    ${get_resp_shipping}    $..ORDER_STATUS
@@ -530,10 +530,10 @@ Get delivery info frm shipping api
 Get invoice info by delivery invoice code
     [Arguments]    ${invoice_code}
     [Timeout]    5 mins
-    ${endpoint_hoadon_by_branch}    Format String    ${endpoint_hoadon_giaohang}    ${BRANCH_ID}
-    ${jsonpath_invoice_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${invoice_code}
+    ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon_giaohang}    ${BRANCH_ID}
+    ${jsonpath_invoice_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${invoice_code}
     ${get_invoice_id}    Get data from API    ${endpoint_hoadon_by_branch}    ${jsonpath_invoice_id}
-    ${endpoint_invoice_by_id}    Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
+    ${endpoint_invoice_by_id}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
     ${get_tong_tien_hang}    Get data from API    ${endpoint_invoice_by_id}    $..Total
     ${get_khach_tt}    Get data from API    ${endpoint_invoice_by_id}    $..PayingAmount
     Return From Keyword    ${get_tong_tien_hang}    ${get_khach_tt}
@@ -541,10 +541,10 @@ Get invoice info by delivery invoice code
 Get invoice info incase discount by delivery invoice code
     [Arguments]    ${invoice_code}
     [Timeout]    5 mins
-    ${endpoint_hoadon_by_branch}    Format String    ${endpoint_hoadon}    ${BRANCH_ID}
-    ${jsonpath_invoice_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${invoice_code}
+    ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
+    ${jsonpath_invoice_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${invoice_code}
     ${get_invoice_id}    Get data from API by BranchID    ${BRANCH_ID}    ${endpoint_hoadon_by_branch}    ${jsonpath_invoice_id}
-    ${endpoint_invoice_by_id}    Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
+    ${endpoint_invoice_by_id}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
     ${get_resp}    Get Request and return body    ${endpoint_invoice_by_id}
     ${get_tong_tien_hang}    Get data from response json    ${get_resp}    $.SubTotal
     ${get_khach_tt}    Get data from response json    ${get_resp}    $.TotalPayment
@@ -556,10 +556,10 @@ Get invoice info incase discount by delivery invoice code
 Get invoice info incase discount and haved payment by invoice code
     [Arguments]    ${invoice_code}
     [Timeout]    5 mins
-    ${endpoint_hoadon_by_branch}    Format String    ${endpoint_hoadon}    ${BRANCH_ID}
-    ${jsonpath_invoice_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${invoice_code}
+    ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
+    ${jsonpath_invoice_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${invoice_code}
     ${get_invoice_id}    Get data from API by BranchID    ${BRANCH_ID}    ${endpoint_hoadon_by_branch}    ${jsonpath_invoice_id}
-    ${endpoint_invoice_by_id}    Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
+    ${endpoint_invoice_by_id}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
     ${get_resp}    Get Request and return body    ${endpoint_invoice_by_id}
     ${get_ma_kh_by_hd}    Get data from response json    ${get_resp}    $.CustomerCode
     ${get_tong_tien_hang}    Get data from response json    ${get_resp}    $.SubTotal
@@ -572,10 +572,10 @@ Get invoice info incase discount and haved payment by invoice code
 Get PTT to invoice have deposit refund
     [Arguments]    ${input_ma_hd}
     [Timeout]    5 mins
-    ${endpoint_hoadon_by_branch}    Format String    ${endpoint_hoadon}    ${BRANCH_ID}
-    ${jsonpath_invoice_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_ma_hd}
+    ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
+    ${jsonpath_invoice_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_ma_hd}
     ${get_id_hd}    Get data from API    ${endpoint_hoadon_by_branch}    ${jsonpath_invoice_id}
-    ${endpoint_phieu_tt_hd}    Format String    ${endpoint_phieu_thanhtoan_hd}    ${get_id_hd}
+    ${endpoint_phieu_tt_hd}    StringFormat.Format String    ${endpoint_phieu_thanhtoan_hd}    ${get_id_hd}
     ${get_resp}    Get Request and return body    ${endpoint_phieu_tt_hd}
     ${get_ma_phieu_tt}    Get data from response json    ${get_resp}    $..Code
     ${get_phuongthuc_tt}    Get data from response json    ${get_resp}    $..Method
@@ -590,16 +590,16 @@ Get list price after change pricebook frm invoice API
     [Arguments]    ${list_product}    ${input_ma_hd}
     [Timeout]    5 mins
     ${list_giaban}    Create List
-    ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
-    ${jsonpath_id_hd}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_hd}
-    ${endpoint_hoadon}    Format String    ${endpoint_hoadon}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${jsonpath_id_hd}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_hd}
+    ${endpoint_hoadon}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
     ${get_id_hd}    Get data from API    ${endpoint_hoadon}    ${jsonpath_id_hd}
-    ${endpoint_invoice}    Format String    ${endpoint_invoice_detail}    ${get_id_hd}
+    ${endpoint_invoice}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_id_hd}
     ${get_resp}    Get Request and return body    ${endpoint_invoice}
     FOR    ${input_ma_hh}    IN    @{list_product}
-        ${jsonpath_id_hh}    Format String    $..InvoiceDetails[?(@.Product.Code == '{0}')].ProductId    ${input_ma_hh}
+        ${jsonpath_id_hh}    StringFormat.Format String    $..InvoiceDetails[?(@.Product.Code == '{0}')].ProductId    ${input_ma_hh}
         ${get_id_hh}    Get data from response json    ${get_resp}    ${jsonpath_id_hh}
-        ${jsonpath_giaban}    Format String    $.InvoiceDetails[?(@.ProductId == {0})].Price    ${get_id_hh}
+        ${jsonpath_giaban}    StringFormat.Format String    $.InvoiceDetails[?(@.ProductId == {0})].Price    ${get_id_hh}
         ${get_giaban}    Get data from response json    ${get_resp}    ${jsonpath_giaban}
         Append To List    ${list_giaban}    ${get_giaban}
     END
@@ -608,10 +608,10 @@ Get list price after change pricebook frm invoice API
 Get list product and quantity frm invoice API
     [Arguments]    ${input_ma_hd}
     [Timeout]    5 mins
-    ${endpoint_hoadon}    Format String    ${endpoint_hoadon}    ${BRANCH_ID}
-    ${jsonpath_id_hd}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_hd}
+    ${endpoint_hoadon}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
+    ${jsonpath_id_hd}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_hd}
     ${get_id_hd}    Get data from API    ${endpoint_hoadon}    ${jsonpath_id_hd}
-    ${endpoint_invoicedetail}    Format String    ${endpoint_invoice_detail}    ${get_id_hd}
+    ${endpoint_invoicedetail}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_id_hd}
     ${get_resp}    Get Request and return body    ${endpoint_invoicedetail}
     ${get_list_hh_in_hd}    Get raw data from response json    ${get_resp}    $.InvoiceDetails..Code
     ${get_list_sl_in_hd}    Get raw data from response json    ${get_resp}    $.InvoiceDetails..Quantity
@@ -622,15 +622,15 @@ Get list discount and quantity frm invoice api
     [Timeout]    5 mins
     ${list_ggsp}    Create List
     ${list_quantity_in_hd}    Create List
-    ${endpoint_hoadon}    Format String    ${endpoint_hoadon}    ${BRANCH_ID}
-    ${jsonpath_id_hd}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_hd}
+    ${endpoint_hoadon}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
+    ${jsonpath_id_hd}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_hd}
     ${get_id_hd}    Get data from API    ${endpoint_hoadon}    ${jsonpath_id_hd}
-    ${endpoint_invoicedetail}    Format String    ${endpoint_invoice_detail}    ${get_id_hd}
+    ${endpoint_invoicedetail}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_id_hd}
     ${get_resp}    Get Request and return body    ${endpoint_invoicedetail}
     FOR    ${input_ma_hh}    IN    @{list_product}
-        ${jsonpath_ggsp}    Format String    $.InvoiceDetails[?(@.Product.Code =='{0}')].Discount    ${input_ma_hh}
-        ${jsonpath_ggsp_%}    Format String    $.InvoiceDetails[?(@.Product.Code =='{0}')].DiscountRatio    ${input_ma_hh}
-        ${jsonpath_quantity_hh}    Format String    $.InvoiceDetails[?(@.Product.Code =='{0}')].Quantity    ${input_ma_hh}
+        ${jsonpath_ggsp}    StringFormat.Format String    $.InvoiceDetails[?(@.Product.Code =='{0}')].Discount    ${input_ma_hh}
+        ${jsonpath_ggsp_%}    StringFormat.Format String    $.InvoiceDetails[?(@.Product.Code =='{0}')].DiscountRatio    ${input_ma_hh}
+        ${jsonpath_quantity_hh}    StringFormat.Format String    $.InvoiceDetails[?(@.Product.Code =='{0}')].Quantity    ${input_ma_hh}
         ${get_ggsp}    Get data from response json    ${get_resp}    ${jsonpath_ggsp}
         ${get_ggsp_%}    Get data from response json    ${get_resp}    ${jsonpath_ggsp_%}
         ${get_ggsp}    Set Variable If    0 < ${get_ggsp_%} < 100    ${get_ggsp_%}    ${get_ggsp}
@@ -644,14 +644,14 @@ Get list discount by product code
     [Arguments]    ${input_ma_hd}    ${list_product}
     [Timeout]    5 mins
     ${list_ggsp}    Create List
-    ${endpoint_hoadon}    Format String    ${endpoint_hoadon}    ${BRANCH_ID}
-    ${jsonpath_id_hd}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_hd}
+    ${endpoint_hoadon}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
+    ${jsonpath_id_hd}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_hd}
     ${get_id_hd}    Get data from API    ${endpoint_hoadon}    ${jsonpath_id_hd}
-    ${endpoint_invoicedetail}    Format String    ${endpoint_invoice_detail}    ${get_id_hd}
+    ${endpoint_invoicedetail}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_id_hd}
     ${get_resp}    Get Request and return body    ${endpoint_invoicedetail}
     FOR    ${input_ma_hh}    IN    @{list_product}
-        ${jsonpath_ggsp}    Format String    $.InvoiceDetails[?(@.Product.Code =='{0}')].Discount    ${input_ma_hh}
-        ${jsonpath_ggsp_%}    Format String    $.InvoiceDetails[?(@.Product.Code =='{0}')].DiscountRatio    ${input_ma_hh}
+        ${jsonpath_ggsp}    StringFormat.Format String    $.InvoiceDetails[?(@.Product.Code =='{0}')].Discount    ${input_ma_hh}
+        ${jsonpath_ggsp_%}    StringFormat.Format String    $.InvoiceDetails[?(@.Product.Code =='{0}')].DiscountRatio    ${input_ma_hh}
         ${get_ggsp}    Get data from response json    ${get_resp}    ${jsonpath_ggsp}
         ${get_ggsp_%}    Get data from response json    ${get_resp}    ${jsonpath_ggsp_%}
         ${get_ggsp}    Set Variable If    0 < ${get_ggsp_%} < 100    ${get_ggsp_%}    ${get_ggsp}
@@ -662,13 +662,13 @@ Get list discount by product code
 Get list newprice by product code
     [Arguments]    ${input_ma_hd}    ${input_ma_hh}    ${list_newprice}
     [Timeout]    5 mins
-    ${endpoint_hoadon}    Format String    ${endpoint_hoadon}    ${BRANCH_ID}
-    ${jsonpath_id_hd}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_hd}
+    ${endpoint_hoadon}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
+    ${jsonpath_id_hd}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_hd}
     ${get_id_hd}    Get data from API    ${endpoint_hoadon}    ${jsonpath_id_hd}
-    ${endpoint_invoicedetail}    Format String    ${endpoint_invoice_detail}    ${get_id_hd}
+    ${endpoint_invoicedetail}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_id_hd}
     ${get_resp}    Get Request and return body    ${endpoint_invoicedetail}
-    ${jsonpath_newprice}    Format String    $.InvoiceDetails[?(@.Product.Code =='{0}')].Price    ${input_ma_hh}
-    ${jsonpath_discount}    Format String    $.InvoiceDetails[?(@.Product.Code =='{0}')].Discount    ${input_ma_hh}
+    ${jsonpath_newprice}    StringFormat.Format String    $.InvoiceDetails[?(@.Product.Code =='{0}')].Price    ${input_ma_hh}
+    ${jsonpath_discount}    StringFormat.Format String    $.InvoiceDetails[?(@.Product.Code =='{0}')].Discount    ${input_ma_hh}
     ${get_newprice}    Get data from response json    ${get_resp}    ${jsonpath_newprice}
     ${get_discount}    Get data from response json    ${get_resp}    ${jsonpath_discount}
     ${result_giamoi}    Minus and round 2    ${get_newprice}    ${get_discount}
@@ -682,10 +682,10 @@ Get additional invoice info by additional invoice code
     ...    Tên Khách hàng
     ...    Mã sản phẩm trả
     [Timeout]    5 mins
-    ${endpoint_hoadon_by_branch}    Format String    ${endpoint_hoadon}    ${BRANCH_ID}
-    ${jsonpath_invoice_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${invoice_code}
+    ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
+    ${jsonpath_invoice_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${invoice_code}
     ${get_invoice_id}    Get data from API    ${endpoint_hoadon_by_branch}    ${jsonpath_invoice_id}
-    ${endpoint_invoice_by_id}    Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
+    ${endpoint_invoice_by_id}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
     ${get_resp}    Get Request and return body    ${endpoint_invoice_by_id}
     ${get_ma_kh_by_hd}    Get data from response json    ${get_resp}    $.CustomerCode
     ${get_tong_tien_hang}    Get data from response json    ${get_resp}    $..Total
@@ -701,10 +701,10 @@ Get additional invoice info incase discount by additional invoice code
     ...    Tên Khách hàng
     ...    Mã sản phẩm trả
     [Timeout]    5 mins
-    ${endpoint_hoadon_by_branch}    Format String    ${endpoint_hoadon}    ${BRANCH_ID}
-    ${jsonpath_invoice_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${invoice_code}
+    ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
+    ${jsonpath_invoice_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${invoice_code}
     ${get_invoice_id}    Get data from API by BranchID    ${BRANCH_ID}    ${endpoint_hoadon_by_branch}    ${jsonpath_invoice_id}
-    ${endpoint_invoice_by_id}    Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
+    ${endpoint_invoice_by_id}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
     ${get_resp}    Get Request and return body    ${endpoint_invoice_by_id}
     ${get_ma_kh_by_hd}    Get data from response json    ${get_resp}    $.CustomerCode
     ${get_tong_tien_hang}    Get data from response json    ${get_resp}    $.SubTotal
@@ -719,14 +719,14 @@ Get list quantity and gia tri quy doi frm additional invoice code
     [Timeout]    5 mins
     ${list_soluong_in_hd}    Create List
     ${list_giatriquydoi_in_hd}    Create List
-    ${jsonpath_id_dth}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dth}
-    ${endpoint_hd}    Format String    ${endpoint_hoadon}    ${BRANCH_ID}
+    ${jsonpath_id_dth}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dth}
+    ${endpoint_hd}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
     ${get_id_dth }    Get data from API    ${endpoint_hd}    ${jsonpath_id_dth}
-    ${endpoint_hoadon_detail}    Format String    ${endpoint_invoice_detail}    ${get_id_dth }
+    ${endpoint_hoadon_detail}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_id_dth }
     ${get_resp}    Get Request and return body    ${endpoint_hoadon_detail}
     FOR    ${item_ma_hang}    IN    @{list_product}
-        ${jsonpath_soluong}    Format String    $.InvoiceDetails[?(@.Product.Code == '{0}')].Quantity    ${item_ma_hang}
-        ${jsonpath_giatri_quydoi}    Format String    $.InvoiceDetails[?(@.Product.Code == '{0}')]..ConversionValue    ${item_ma_hang}
+        ${jsonpath_soluong}    StringFormat.Format String    $.InvoiceDetails[?(@.Product.Code == '{0}')].Quantity    ${item_ma_hang}
+        ${jsonpath_giatri_quydoi}    StringFormat.Format String    $.InvoiceDetails[?(@.Product.Code == '{0}')]..ConversionValue    ${item_ma_hang}
         ${get_so_luong_in_hd}    Get data from response json    ${get_resp}    ${jsonpath_soluong}
         ${get_giatri_quydoi_in_hd}    Get data from response json    ${get_resp}    ${jsonpath_giatri_quydoi}
         Append To list    ${list_soluong_in_hd}    ${get_so_luong_in_hd}
@@ -736,16 +736,16 @@ Get list quantity and gia tri quy doi frm additional invoice code
 
 Get invoice id
     [Arguments]    ${invoice_code}
-    ${jsonpath_id_hd}    Format String    $..Data[?(@.Code == '{0}')].Id    ${invoice_code}
-    ${endpoint_hoadon_by_branch}    Format String    ${endpoint_hoadon}    ${BRANCH_ID}
+    ${jsonpath_id_hd}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${invoice_code}
+    ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
     ${get_id_hd}    Get data from API    ${endpoint_hoadon_by_branch}    ${jsonpath_id_hd}
     Return From Keyword    ${get_id_hd}
 
 Get invoice detail id
     [Arguments]    ${invoice_code}
     ${get_invoice_id}    Get invoice id    ${invoice_code}
-    ${endpoint_chi_tiet_hd}    Format String    ${endpoint_hd_contains_product_info}    ${get_invoice_id}
-    ${jsonpath_invoice_detail_id}    Format String    $..Data[?(@.InvoiceId== {0})].Id    ${get_invoice_id}
+    ${endpoint_chi_tiet_hd}    StringFormat.Format String    ${endpoint_hd_contains_product_info}    ${get_invoice_id}
+    ${jsonpath_invoice_detail_id}    StringFormat.Format String    $..Data[?(@.InvoiceId== {0})].Id    ${get_invoice_id}
     ${get_invoice_detail_id}    Get data from API    ${endpoint_chi_tiet_hd}    ${jsonpath_invoice_detail_id}
     Return From Keyword    ${get_invoice_detail_id}
 
@@ -753,11 +753,11 @@ Get list invoicedetail id frm invoice api
     [Arguments]    ${invoice_code}    ${list_product}
     [Timeout]    3 minutes
     ${get_invoice_id}    Get invoice id    ${invoice_code}
-    ${endpoint_chi_tiet_hd}    Format String    ${endpoint_hd_contains_product_info}    ${get_invoice_id}
+    ${endpoint_chi_tiet_hd}    StringFormat.Format String    ${endpoint_hd_contains_product_info}    ${get_invoice_id}
     ${get_resp}    Get Request and return body    ${endpoint_chi_tiet_hd}
     ${list_invoice_detail_id}    Create List
     FOR    ${item_product}    IN    @{list_product}
-        ${jsonpath_id_orderdetail}    Format String    $.InvoiceDetails[?(@.Product.Code == '{0}')].Id    ${item_product}
+        ${jsonpath_id_orderdetail}    StringFormat.Format String    $.InvoiceDetails[?(@.Product.Code == '{0}')].Id    ${item_product}
         ${get_id_invoicedetail}    Get data from response json    ${get_resp}    ${jsonpath_id_orderdetail}
         Append to list    ${list_invoice_detail_id}    ${get_id_invoicedetail}
     END
@@ -766,12 +766,12 @@ Get list invoicedetail id frm invoice api
 Get list imei by product code in invoice
     [Arguments]    ${ma_hd}    ${list_product}
     ${get_invoice_id}    Get invoice id    ${ma_hd}
-    ${endpoint_chitiet_hd}    Format String    ${endpoint_hd_contains_product_info}    ${get_invoice_id}
+    ${endpoint_chitiet_hd}    StringFormat.Format String    ${endpoint_hd_contains_product_info}    ${get_invoice_id}
     ${resp}    Get Request and return body    ${endpoint_chitiet_hd}
     ${get_list_pr_id}    Get list product id thr API    ${list_product}
     ${list_imei}    Create List
     FOR    ${item_pr}    IN ZIP    ${get_list_pr_id}
-        ${jsonpath_serail}    Format String    $.Data[?(@.ProductId=={0})].SerialNumbers    ${item_pr}
+        ${jsonpath_serail}    StringFormat.Format String    $.Data[?(@.ProductId=={0})].SerialNumbers    ${item_pr}
         ${get_serial}    Get raw data from response json    ${resp}    ${jsonpath_serail}
         Append To List    ${list_imei}    ${get_serial}
     END
@@ -780,7 +780,7 @@ Get list imei by product code in invoice
 
 Get sale channel id thr API
     [Arguments]    ${ten_kenh}
-    ${jsonpath_id_kenh}    Format String    $..Data[?(@.Name == '{0}')].Id    ${ten_kenh}
+    ${jsonpath_id_kenh}    StringFormat.Format String    $..Data[?(@.Name == '{0}')].Id    ${ten_kenh}
     ${get_id_kenh}    Get data from API    ${endpoint_kenhbanhang}    ${jsonpath_id_kenh}
     Return From Keyword    ${get_id_kenh}
 
@@ -792,7 +792,7 @@ Create json for Invoice Details
          ${item_discount_ratio}=       Run Keyword If    '${item_discount_type}' == 'dis'     Set Variable       ${item_discount_value}        ELSE      Set Variable      null
          ${item_imei}=      Run Keyword If    '${item_product_type}' == 'imei'       Set Variable    ${item_imei}      ELSE      Set Variable     ${EMPTY}
          ${item_imei_string}       Convert List to String    ${item_imei}
-         ${payload_each_product}        Format String       {{"BasePrice":150000,"IsLotSerialControl":false,"IsRewardPoint":false,"Note":"","Price":{1},"ProductId":{0},"Quantity":{2},"ProductCode":"Combo30","SerialNumbers":"{5}","Discount":{3},"DiscountRatio":{4},"ProductName":"Set nước hoa Vial 06","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":795902,"Unit":"","Uuid":"","ProductWarranty":[]}}       ${item_product_id}      ${item_price}       ${item_num}       ${item_result_discountproduct}         ${item_discount_ratio}        ${item_imei_string}
+         ${payload_each_product}        StringFormat.Format String       {{"BasePrice":150000,"IsLotSerialControl":false,"IsRewardPoint":false,"Note":"","Price":{1},"ProductId":{0},"Quantity":{2},"ProductCode":"Combo30","SerialNumbers":"{5}","Discount":{3},"DiscountRatio":{4},"ProductName":"Set nước hoa Vial 06","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":795902,"Unit":"","Uuid":"","ProductWarranty":[]}}       ${item_product_id}      ${item_price}       ${item_num}       ${item_result_discountproduct}         ${item_discount_ratio}        ${item_imei_string}
          Log        ${payload_each_product}
          ${liststring_prs_invoice_detail}       Catenate      SEPARATOR=,      ${liststring_prs_invoice_detail}      ${payload_each_product}
      END
@@ -808,7 +808,7 @@ Create json in case promotion for Invoice Details
         ${item_discount_ratio}=       Run Keyword If    '${item_discount_type}' == 'dis'     Set Variable       ${item_discount_value}        ELSE      Set Variable      null
         ${item_imei}=      Run Keyword If    '${item_product_type}' == 'imei'       Set Variable    ${item_imei}      ELSE      Set Variable     ${EMPTY}
         ${item_imei_string}       Convert List to String    ${item_imei}
-        ${payload_each_product}        Format String       {{"BasePrice":150000,"IsLotSerialControl":false,"IsRewardPoint":false,"Note":"","Price":{1},"ProductId":{0},"Quantity":{2},"ProductCode":"Combo30","SerialNumbers":"{5}","Discount":{3},"DiscountRatio":{4},"ProductName":"Set nước hoa Vial 06","SalePromotionId":{6},"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":795902,"Unit":"","Uuid":"","ProductWarranty":[]}}       ${item_product_id}      ${item_price}       ${item_num}       ${item_result_discountproduct}         ${item_discount_ratio}        ${item_imei_string}      ${item_promotion_id}
+        ${payload_each_product}        StringFormat.Format String       {{"BasePrice":150000,"IsLotSerialControl":false,"IsRewardPoint":false,"Note":"","Price":{1},"ProductId":{0},"Quantity":{2},"ProductCode":"Combo30","SerialNumbers":"{5}","Discount":{3},"DiscountRatio":{4},"ProductName":"Set nước hoa Vial 06","SalePromotionId":{6},"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":795902,"Unit":"","Uuid":"","ProductWarranty":[]}}       ${item_product_id}      ${item_price}       ${item_num}       ${item_result_discountproduct}         ${item_discount_ratio}        ${item_imei_string}      ${item_promotion_id}
         Log        ${payload_each_product}
         ${liststring_prs_invoice_detail}       Catenate      SEPARATOR=,      ${liststring_prs_invoice_detail}      ${payload_each_product}
     END
@@ -835,7 +835,7 @@ Create json for each product in Invoice Details in case multi-lines
            ${item_discount_ratio}=       Run Keyword If    '${item_discount_type}' == 'dis'     Set Variable       ${item_discount_value}        ELSE      Set Variable      null
            ${item_imei}=      Run Keyword If    '${product_type}' == 'imei'       Set Variable    ${item_imei}      ELSE      Set Variable     ${EMPTY}
            ${item_imei_string}       Convert List to String    ${item_imei}
-           ${payload_each_product}        Format String       {{"BasePrice":150000,"IsLotSerialControl":false,"IsRewardPoint":false,"Note":"","Price":{1},"ProductId":{0},"Quantity":{2},"ProductCode":"Combo30","SerialNumbers":"{5}","Discount":{3},"DiscountRatio":{4},"ProductName":"Set nước hoa Vial 06","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":795902,"Unit":"","Uuid":"","ProductWarranty":[]}}       ${product_id}      ${baseprice}       ${item_num}       ${item_result_discountproduct}         ${item_discount_ratio}        ${item_imei_string}
+           ${payload_each_product}        StringFormat.Format String       {{"BasePrice":150000,"IsLotSerialControl":false,"IsRewardPoint":false,"Note":"","Price":{1},"ProductId":{0},"Quantity":{2},"ProductCode":"Combo30","SerialNumbers":"{5}","Discount":{3},"DiscountRatio":{4},"ProductName":"Set nước hoa Vial 06","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":795902,"Unit":"","Uuid":"","ProductWarranty":[]}}       ${product_id}      ${baseprice}       ${item_num}       ${item_result_discountproduct}         ${item_discount_ratio}        ${item_imei_string}
            Log        ${payload_each_product}
            ${liststring_eachproduct_incl_mullines}       Catenate      SEPARATOR=,      ${liststring_eachproduct_incl_mullines}      ${payload_each_product}
        END
@@ -846,10 +846,10 @@ Create json for each product in Invoice Details in case multi-lines
 Get du no hoa don thr API
    [Arguments]    ${invoice_code}
    [Timeout]    5 mins
-   ${endpoint_hoadon_by_branch}    Format String    ${endpoint_hoadon}    ${BRANCH_ID}
-   ${jsonpath_invoice_id}    Format String    $..Data[?(@.Code=="{0}")]..Id    ${invoice_code}
+   ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
+   ${jsonpath_invoice_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")]..Id    ${invoice_code}
    ${get_invoice_id}    Get data from API    ${endpoint_hoadon_by_branch}    ${jsonpath_invoice_id}
-   ${endpoint_invoice_by_id}    Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
+   ${endpoint_invoice_by_id}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
    ${get_khach_can_tra}    Get data from API    ${endpoint_invoice_by_id}    $.Total
    ${get_khachtt}    Get data from API    ${endpoint_invoice_by_id}    $.TotalPayment
    ${result_no_hd}     Minus    ${get_khach_can_tra}    ${get_khachtt}
@@ -858,10 +858,10 @@ Get du no hoa don thr API
 Get receipt number - method - amount in tab Lich su thanh toan hoa don thr API
     [Arguments]    ${input_ma_hd}
     [Timeout]    5 mins
-    ${jsonpath_id_hd}    Format String    $..Data[?(@.Code =="{0}")].Id    ${input_ma_hd}
-    ${endpoint_hoadon_by_branch}    Format String    ${endpoint_hoadon}    ${BRANCH_ID}
+    ${jsonpath_id_hd}    StringFormat.Format String    $..Data[?(@.Code =="{0}")].Id    ${input_ma_hd}
+    ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
     ${get_id_hd}    Get data from API    ${endpoint_hoadon_by_branch}    ${jsonpath_id_hd}
-    ${endpoint_phieu_tt_hd}    Format String    ${endpoint_phieu_thanhtoan_hd}    ${get_id_hd}
+    ${endpoint_phieu_tt_hd}    StringFormat.Format String    ${endpoint_phieu_thanhtoan_hd}    ${get_id_hd}
     ${get_resp}    Get Request and return body    ${endpoint_phieu_tt_hd}
     ${get_ma_phieu_tt}    Get raw data from response json        ${get_resp}    $..Code
     ${get_phuongthuc_tt}    Get raw data from response json    ${get_resp}    $..Method
@@ -871,10 +871,10 @@ Get receipt number - method - amount in tab Lich su thanh toan hoa don thr API
 Get paid value from invoice api
     [Arguments]    ${invoice_code}
     [Timeout]    5 mins
-    ${endpoint_hoadon}    Format String    ${endpoint_hoadon}    ${BRANCH_ID}
-    ${jsonpath_invoice_id}    Format String    $..Data[?(@.Code=="{0}")]..Id    ${invoice_code}
+    ${endpoint_hoadon}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
+    ${jsonpath_invoice_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")]..Id    ${invoice_code}
     ${get_invoice_id}    Get data from API    ${endpoint_hoadon}    ${jsonpath_invoice_id}
-    ${endpoint_invoice_by_id}    Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
+    ${endpoint_invoice_by_id}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
     ${get_khach_can_tra}    Get data from API    ${endpoint_invoice_by_id}    $.Total
     ${get_khachtt}    Get data from API    ${endpoint_invoice_by_id}    $.TotalPayment
     Return From Keyword    ${get_khach_can_tra}    ${get_khachtt}
@@ -883,17 +883,17 @@ Get seller name from invoice code
     [Arguments]    ${invoice_code}
     [Documentation]    Tên người bán
     [Timeout]    5 mins
-    ${endpoint_hoadon_by_branch}    Format String    ${endpoint_hoadon}    ${BRANCH_ID}
-    ${jsonpath_invoice_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${invoice_code}
+    ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
+    ${jsonpath_invoice_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${invoice_code}
     ${get_invoice_id}    Get data from API by BranchID    ${BRANCH_ID}    ${endpoint_hoadon_by_branch}    ${jsonpath_invoice_id}
-    ${endpoint_invoice_by_id}    Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
+    ${endpoint_invoice_by_id}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
     ${get_resp}    Get Request and return body    ${endpoint_invoice_by_id}
     ${get_nguoi_ban}    Get data from response json    ${get_resp}    $.SoldBy.GivenName
     Return From Keyword    ${get_nguoi_ban}
 
 Get guarranty info frm invoice API
     [Arguments]    ${input_inv_id}    ${input_product_id}
-    ${endpoint_warranty_detail}    Format String     ${endpoint_warranty_detail_in_invoice}    ${input_inv_id}    ${input_product_id}
+    ${endpoint_warranty_detail}    StringFormat.Format String     ${endpoint_warranty_detail_in_invoice}    ${input_inv_id}    ${input_product_id}
     ${resp}   Get Request and return body    ${endpoint_warranty_detail}
     ${get_time_bh_in_order}    Get raw data from response json    ${resp}    $..Data[?(@.WarrantyType==1)].NumberTime
     ${get_timetype_bh_in_order}    Get raw data from response json    ${resp}    $..Data[?(@.WarrantyType==1)].TimeType
@@ -905,7 +905,7 @@ Get guarranty info frm invoice API
 
 Get guarranty imei info frm invoice API
     [Arguments]    ${input_inv_id}    ${input_product_id}
-    ${endpoint_warranty_detail}    Format String     ${endpoint_warranty_detail_in_invoice}    ${input_inv_id}    ${input_product_id}
+    ${endpoint_warranty_detail}    StringFormat.Format String     ${endpoint_warranty_detail_in_invoice}    ${input_inv_id}    ${input_product_id}
     ${resp}   Get Request and return body    ${endpoint_warranty_detail}
     ${get_time_bh_in_order}    Get raw data from response json    ${resp}    $..Data[?(@.WarrantyType==1)].NumberTime
     ${get_timetype_bh_in_order}    Get raw data from response json    ${resp}    $..Data[?(@.WarrantyType==1)].TimeType
@@ -919,8 +919,8 @@ Get list guarranty info frm invoice API
     ${list_timetype_bh_order}   Create List
     ${list_time_bt_in_order}   Create List
     ${list_timetype_bt_in_order}   Create List
-    ${endpoint_hoadon_by_branch}    Format String    ${endpoint_hoadon}    ${BRANCH_ID}
-    ${jsonpath_id_inv}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_inv_code}
+    ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
+    ${jsonpath_id_inv}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_inv_code}
     ${get_id_inv}    Get data from API    ${endpoint_hoadon_by_branch}    ${jsonpath_id_inv}
     ${get_list_product_id}    Get list product id thr API    ${list_product}
     FOR    ${product_id}   IN      @{get_list_product_id}
@@ -934,7 +934,7 @@ Get list guarranty info frm invoice API
     Return From Keyword     ${list_time_bh_in_order}     ${list_timetype_bh_order}     ${list_time_bt_in_order}     ${list_timetype_bt_in_order}
 
 Get invoice code frm api
-    ${endpoint_hoadon_by_branch}    Format String    ${endpoint_hoadon}    ${BRANCH_ID}
+    ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
     ${get_invoice_code}    Get data from API    ${endpoint_hoadon_by_branch}    $.Data[1]..Code
     Return From Keyword    ${get_invoice_code}
 
@@ -942,7 +942,7 @@ Get price book in invoice detail
     [Arguments]    ${input_ma_hd}
     [Timeout]    3 minutes
     ${get_id_hd}      Get invoice id    ${input_ma_hd}
-    ${endpoint_invoice_detail}    Format String    ${endpoint_invoice_detail}    ${get_id_hd}
+    ${endpoint_invoice_detail}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_id_hd}
     ${get_resp}     Get Request and return body    ${endpoint_invoice_detail}
     ${get_ten_banggia}    Get data from response json       ${get_resp}    $.PriceBook..Name
     Return From Keyword    ${get_ten_banggia}
@@ -950,8 +950,8 @@ Get price book in invoice detail
 Get list invoice by current date
     [Timeout]    3 minutes
     ${date_current}   Get Current Date      result_format=%Y-%m-%d
-    ${endpoint_invoice}    Format String    ${endpoint_list_invoice_currentdate}    ${BRANCH_ID}    ${date_current}
-    ${endpoint_summary_invoice}   Format String    ${endpoint_summary_inv_currentdate}    ${BRANCH_ID}    ${date_current}
+    ${endpoint_invoice}    StringFormat.Format String    ${endpoint_list_invoice_currentdate}    ${BRANCH_ID}    ${date_current}
+    ${endpoint_summary_invoice}   StringFormat.Format String    ${endpoint_summary_inv_currentdate}    ${BRANCH_ID}    ${date_current}
     ${get_list_invoice}    Get raw data from API    ${endpoint_invoice}    $.Data..Code
     ${get_summary_invoice}    Get data from API    ${endpoint_summary_invoice}    $.Total1Value
     Return From Keyword    ${get_list_invoice}    ${get_summary_invoice}
@@ -959,19 +959,19 @@ Get list invoice by current date
 Get Thong tin don thuoc from invoice code
     [Arguments]    ${invoice_code}
     ${resp}   Get Request and return body    ${endpoint_hoadon_nhathuoc}
-    ${jsonpath_madonthuoc}      Format String    $..Data[?(@.Code=='{0}')].Prescription.Code    ${invoice_code}
-    ${jsonpath_bskd}      Format String    $..Data[?(@.Code=='{0}')].Prescription.Doctor.Name    ${invoice_code}
-    ${jsonpath_cskb}      Format String    $..Data[?(@.Code=='{0}')].Prescription.Clinic.Name    ${invoice_code}
-    ${jsonpath_tenbn}      Format String    $..Data[?(@.Code=='{0}')].Patient.Name   ${invoice_code}
-    ${jsonpath_tuoibn}      Format String    $..Data[?(@.Code=='{0}')].Patient.Age    ${invoice_code}
-    ${jsonpath_gioitinh}      Format String    $..Data[?(@.Code=='{0}')].Patient.Gender    ${invoice_code}
-    ${jsonpath_cannang}      Format String    $..Data[?(@.Code=='{0}')].Patient.Weight    ${invoice_code}
-    ${jsonpath_cmt}      Format String    $..Data[?(@.Code=='{0}')].Patient.IdentityCard    ${invoice_code}
-    ${jsonpath_bhyt}      Format String    $..Data[?(@.Code=='{0}')].Patient.HealthInsuranceCard    ${invoice_code}
-    ${jsonpath_diachi}      Format String    $..Data[?(@.Code=='{0}')].Patient.Address     ${invoice_code}
-    ${jsonpath_nguoigiamho}      Format String    $..Data[?(@.Code=='{0}')].Patient.Guardian    ${invoice_code}
-    ${jsonpath_sdt}      Format String    $..Data[?(@.Code=='{0}')].Patient.PhoneNumber    ${invoice_code}
-    ${jsonpath_chandoan}      Format String    $..Data[?(@.Code=='{0}')].Prescription.Description    ${invoice_code}
+    ${jsonpath_madonthuoc}      StringFormat.Format String    $..Data[?(@.Code=='{0}')].Prescription.Code    ${invoice_code}
+    ${jsonpath_bskd}      StringFormat.Format String    $..Data[?(@.Code=='{0}')].Prescription.Doctor.Name    ${invoice_code}
+    ${jsonpath_cskb}      StringFormat.Format String    $..Data[?(@.Code=='{0}')].Prescription.Clinic.Name    ${invoice_code}
+    ${jsonpath_tenbn}      StringFormat.Format String    $..Data[?(@.Code=='{0}')].Patient.Name   ${invoice_code}
+    ${jsonpath_tuoibn}      StringFormat.Format String    $..Data[?(@.Code=='{0}')].Patient.Age    ${invoice_code}
+    ${jsonpath_gioitinh}      StringFormat.Format String    $..Data[?(@.Code=='{0}')].Patient.Gender    ${invoice_code}
+    ${jsonpath_cannang}      StringFormat.Format String    $..Data[?(@.Code=='{0}')].Patient.Weight    ${invoice_code}
+    ${jsonpath_cmt}      StringFormat.Format String    $..Data[?(@.Code=='{0}')].Patient.IdentityCard    ${invoice_code}
+    ${jsonpath_bhyt}      StringFormat.Format String    $..Data[?(@.Code=='{0}')].Patient.HealthInsuranceCard    ${invoice_code}
+    ${jsonpath_diachi}      StringFormat.Format String    $..Data[?(@.Code=='{0}')].Patient.Address     ${invoice_code}
+    ${jsonpath_nguoigiamho}      StringFormat.Format String    $..Data[?(@.Code=='{0}')].Patient.Guardian    ${invoice_code}
+    ${jsonpath_sdt}      StringFormat.Format String    $..Data[?(@.Code=='{0}')].Patient.PhoneNumber    ${invoice_code}
+    ${jsonpath_chandoan}      StringFormat.Format String    $..Data[?(@.Code=='{0}')].Prescription.Description    ${invoice_code}
     ${get_madonthuoc}    Get data from response json    ${resp}    ${jsonpath_madonthuoc}
     ${get_bskd}    Get data from response json    ${resp}    ${jsonpath_bskd}
     ${get_cskb}    Get data from response json    ${resp}    ${jsonpath_cskb}
@@ -989,19 +989,19 @@ Get Thong tin don thuoc from invoice code
 
 Assert infor invoice incase combine invoice
     [Arguments]   ${invoice_code}   ${invoice_code_1}     ${invoice_combine}    ${input_ma_dtgh}      ${message}
-    ${endpoint_hoadon_by_branch}    Format String    ${endpoint_hoadon}    ${BRANCH_ID}
+    ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
     ${get_resp_hd}    Get Request and return body    ${endpoint_hoadon_by_branch}
-    ${jsonpath_invoice_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${invoice_code}
-    ${jsonpath_invoice_id_1}    Format String    $..Data[?(@.Code == '{0}')].Id    ${invoice_code_1}
-    ${jsonpath_hd_gop_id}    Format String    $..Data[?(@.Code == '{0}')].Id    ${invoice_combine}
+    ${jsonpath_invoice_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${invoice_code}
+    ${jsonpath_invoice_id_1}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${invoice_code_1}
+    ${jsonpath_hd_gop_id}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${invoice_combine}
     ${get_invoice_id}    Get data from response json    ${get_resp_hd}    ${jsonpath_invoice_id}
     ${get_invoice_id_1}    Get data from response json    ${get_resp_hd}    ${jsonpath_invoice_id_1}
     ${get_hd_gop_id}    Get data from response json    ${get_resp_hd}    ${jsonpath_hd_gop_id}
-    ${endpoint_invoice}    Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
+    ${endpoint_invoice}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
     ${get_trangthai_hd}    Get data from API    ${endpoint_invoice}    $.StatusValue
-    ${endpoint_invoice_1}    Format String    ${endpoint_invoice_detail}    ${get_invoice_id_1}
+    ${endpoint_invoice_1}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_invoice_id_1}
     ${get_trangthai_hd_1}    Get data from API    ${endpoint_invoice_1}    $.StatusValue
-    ${endpoint_hd_gop}    Format String    ${endpoint_invoice_detail}    ${get_hd_gop_id}
+    ${endpoint_hd_gop}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_hd_gop_id}
     ${get_ghi_chu}    Get data from API    ${endpoint_hd_gop}    $.Description
     ${get_ma_dtgh}      Get data from API    ${endpoint_hd_gop}    $..DeliveryInfo.PartnerCode
     Should Be Equal As Strings    ${get_ma_dtgh}    ${input_ma_dtgh}
@@ -1016,7 +1016,7 @@ Assert invoice exist succeed
 
 Get invoice omni id
     [Arguments]    ${invoice_code}
-    ${jsonpath_id_hd}    Format String    $..Data[?(@.Code=='{0}')].Id    ${invoice_code}
+    ${jsonpath_id_hd}    StringFormat.Format String    $..Data[?(@.Code=='{0}')].Id    ${invoice_code}
     ${get_id_hd}    Get data from API    ${endpoint_invoice_omni}    ${jsonpath_id_hd}
     Return From Keyword    ${get_id_hd}
 

@@ -32,8 +32,8 @@ Search warranty by customer infor
 
 Validate warranty by customer infor
     [Arguments]    ${warranty_code}    ${cus_code}    ${cus_name}
-    ${str_ma_phieu}     Format String    ${ma_phieu}    ${warranty_code}
-    ${str_khach_hang}     Format String    ${khach_hang}    ${cus_code}    ${cus_name}
+    ${str_ma_phieu}     StringFormat.Format String    ${ma_phieu}    ${warranty_code}
+    ${str_khach_hang}     StringFormat.Format String    ${khach_hang}    ${cus_code}    ${cus_name}
     Wait Until Element Is Visible    ${str_ma_phieu}     5s
     Wait Until Element Is Visible    ${str_khach_hang}    5s
     Wait Until Element Is Visible    ${button_sc_xu_ly_yeu_cau}    5s

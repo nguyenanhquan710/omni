@@ -17,10 +17,10 @@ Input data in popup Them moi bang hoa hong
 
 Add category into commission
     [Arguments]     ${ten_nhom}
-    ${cell_nhom}   Format String     //span[contains(text(),'{0}')]      ${ten_nhom}
+    ${cell_nhom}   StringFormat.Format String     //span[contains(text(),'{0}')]      ${ten_nhom}
     Wait Until Page Contains Element    ${cell_nhom}    20s
     Mouse Over    ${cell_nhom}
-    ${cell_nhomhang}    Format String    ${cell_nhomhang_banghoahong}    ${ten_nhom}
+    ${cell_nhomhang}    StringFormat.Format String    ${cell_nhomhang_banghoahong}    ${ten_nhom}
     Wait Until Page Contains Element    ${cell_nhom}    20s
     Click Element     ${cell_nhomhang}
     Sleep    2s

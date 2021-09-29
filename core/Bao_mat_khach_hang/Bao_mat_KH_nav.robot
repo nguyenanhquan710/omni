@@ -12,7 +12,7 @@ ${domain_dangxuat}    //section[contains(@class,'user')]//ul//li[a[text()=' Đă
 *** Keywords ***
 Go to Tai khoan popup
     [Arguments]     ${input_ten_user}
-    ${menu}   Format String     ${menu_user}     ${input_ten_user}
+    ${menu}   StringFormat.Format String     ${menu_user}     ${input_ten_user}
     Click Element    ${menu}
     Wait Until Element Is Visible    ${domain_taikhoan}
     Click Element    ${domain_taikhoan}

@@ -14,7 +14,7 @@ Resource          dat_hang_navigation.robot
 *** Keywords ***
 Get DH thanh tien value
     [Arguments]    ${row_thanhtien}
-    ${get_dh_thanhtien_com}    Format String    ${cell_dh_thanhtien}    ${row_thanhtien}
+    ${get_dh_thanhtien_com}    StringFormat.Format String    ${cell_dh_thanhtien}    ${row_thanhtien}
     ${get_dh_thanhtien}    Get Text    ${get_dh_thanhtien_com}
     ${get_dh_thanhtien}    Convert Any To Number    ${get_dh_thanhtien}
     Return From Keyword    ${get_dh_thanhtien}
@@ -44,7 +44,7 @@ Input text to Ghi chu field
 
 Update quantity into DH form
     [Arguments]    ${input_ma_hh}    ${input_soluong}    ${lastest_num}
-    ${textbox_multi_soluong}    Format String    ${textbox_multi_soluong}    ${input_ma_hh}
+    ${textbox_multi_soluong}    StringFormat.Format String    ${textbox_multi_soluong}    ${input_ma_hh}
     Wait Until Page Contains Element    ${textbox_multi_soluong}    2 mins
     ${lastest_number}    Input number and validate data    ${textbox_multi_soluong}    ${input_soluong}    ${lastest_num}    ${cell_tongsoluong_dh}
     Return From Keyword    ${lastest_number}
@@ -55,7 +55,7 @@ Go to xu ly dat hang
     Wait Until Page Contains Element    ${button_xuly_dathang_in_mhbh}    2 mins
     Click Element JS    ${button_xuly_dathang_in_mhbh}
     Input data    ${textbox_search_order}    ${input_ma_dh}
-    ${button_select_order}    Format String    ${button_chon_order}    ${input_ma_dh}
+    ${button_select_order}    StringFormat.Format String    ${button_chon_order}    ${input_ma_dh}
     Wait Until Page Contains Element    ${button_select_order}    2 mins
     Click Element JS    ${button_select_order}
     Wait Until Element Is Visible    ${button_dh_giamoi}    2 mins
@@ -85,14 +85,14 @@ Computation and get list ending stock for unit product
 Go to BH frm process order
     [Arguments]    ${input_ma_dh}
     Click Element JS    ${button_taohoadon}
-    ${cell_order_code}    Format String    ${cell_order_code_in_BH_form}      ${input_ma_dh}
+    ${cell_order_code}    StringFormat.Format String    ${cell_order_code_in_BH_form}      ${input_ma_dh}
     Wait Until Element Is Visible    ${cell_order_code}
 
 Select order promotion
     [Arguments]    ${promo_name}
     Wait Until Element Is Visible    ${button_promo_order}
     Click Element JS    ${button_promo_order}
-    ${checkbox_promo_to_select}    Format String    ${checkbox_promo_by_promoname}    ${promo_name}
+    ${checkbox_promo_to_select}    StringFormat.Format String    ${checkbox_promo_by_promoname}    ${promo_name}
     Wait Until Element Is Visible    ${checkbox_promo_to_select}
     Click Element JS    ${checkbox_promo_to_select}
     Click Element JS    ${button_apply_promo}
@@ -102,7 +102,7 @@ Select order multi promotion
     [Arguments]    ${promo_name}
     Wait Until Element Is Visible    ${button_multi_promo_order_payment}
     Click Element JS    ${button_multi_promo_order_payment}
-    ${checkbox_promo_to_select}    Format String    ${checkbox_promo_by_promoname}    ${promo_name}
+    ${checkbox_promo_to_select}    StringFormat.Format String    ${checkbox_promo_by_promoname}    ${promo_name}
     Wait Until Element Is Visible    ${checkbox_promo_to_select}
     Click Element JS    ${checkbox_promo_to_select}
     Click Element JS    ${button_apply_promo}
@@ -112,11 +112,11 @@ Select order promotion and giveaway product by search product
     [Arguments]    ${promo_name}    ${list_product_giveaway}    ${list_num_giveaway}
     Wait Until Element Is Visible    ${button_promo_order}
     Click Element JS    ${button_promo_order}
-    ${checkbox_promo_to_select}    Format String    ${checkbox_promo_by_promoname}    ${promo_name}
+    ${checkbox_promo_to_select}    StringFormat.Format String    ${checkbox_promo_by_promoname}    ${promo_name}
     Wait Until Element Is Visible    ${checkbox_promo_to_select}
     Click Element JS    ${checkbox_promo_to_select}
     ##
-    ${textbox_timhangtang}    Format String    ${textbox_timhangtang}    ${promo_name}
+    ${textbox_timhangtang}    StringFormat.Format String    ${textbox_timhangtang}    ${promo_name}
     Click Element JS    ${textbox_timhangtang}
     Wait Until Element Is Visible    ${button_apply_in_select_giveaway_list}
     FOR    ${item_product_giveaway}    IN ZIP    ${list_product_giveaway}
@@ -125,7 +125,7 @@ Select order promotion and giveaway product by search product
     Click Element JS    ${button_apply_in_select_giveaway_list}
     #input Number
     FOR    ${item_product_giveaway}    ${item_num_giveaway}    IN ZIP    ${list_product_giveaway}    ${list_num_giveaway}
-        ${xpath_textbox_number_giveaway}    Format String    ${cell_num_in_promo_screen}    ${item_product_giveaway}
+        ${xpath_textbox_number_giveaway}    StringFormat.Format String    ${cell_num_in_promo_screen}    ${item_product_giveaway}
         Input Text    ${xpath_textbox_number_giveaway}    ${item_num_giveaway}
     END
     #
@@ -140,7 +140,7 @@ Computation and get list ending stock incase multi row and unit product
 
 Choose Tai khoan nhan in popup Khach thanh toan
     [Arguments]   ${phuong_thuc}      ${so_tai_khoan}
-    ${tkn_indropdow}    Format String    ${item_dh_tk_nhan_in_dropdowlist}    ${so_tai_khoan}
+    ${tkn_indropdow}    StringFormat.Format String    ${item_dh_tk_nhan_in_dropdowlist}    ${so_tai_khoan}
     Click Element JS    ${cell_dh_tk_nhan}
     Wait Until Page Contains Element    ${tkn_indropdow}    20s
     Click Element JS       ${tkn_indropdow}
@@ -151,7 +151,7 @@ Open popup Khach thanh toan and choose payment method in DH Format
     Wait Until Element Is Visible    ${textbox_dh_sotien_khachtt}     10s
     #Input Text      ${textbox_dh_sotien_khachtt}    ${input_khachtt}
     Input data   ${textbox_dh_sotien_khachtt}    ${input_khachtt}
-    ${button_pttt}    Format String    ${button_dh_phuongthuc_tt}    ${phuong_thuc}
+    ${button_pttt}    StringFormat.Format String    ${button_dh_phuongthuc_tt}    ${phuong_thuc}
     Click Element JS      ${button_pttt}
     Run Keyword If    '${phuong_thuc}'!='Tiền mặt'    Choose Tai khoan nhan in popup Khach thanh toan    ${phuong_thuc}    ${so_tai_khoan}   ELSE   Log    Ignore choose tkn
     Click Element JS      ${button_dh_pttt_xong}

@@ -108,7 +108,7 @@ Input Dinh Muc Ton
 Select Nhom Hang
     [Arguments]    ${ten_nhom}
     Click Element    ${cell_luachon_nhomhang}
-    ${group_name}    Format String    ${item_nhomhang}    ${ten_nhom}
+    ${group_name}    StringFormat.Format String    ${item_nhomhang}    ${ten_nhom}
     Click Element    ${group_name}
 
 Assert ton kho
@@ -118,8 +118,8 @@ Assert ton kho
 Input component product
     [Arguments]    ${product}    ${num}    ${total_giavon}    ${total_giaban}
     Wait Until Element Is Visible    ${textbox_hanghoa_thanhphan}
-    ${cell_tp_masp}    Format String    //td[text()='{0}']    ${product}
-    ${textbox_sl}    Format String    ${textbox_thanhphan_soluong}    ${product}
+    ${cell_tp_masp}    StringFormat.Format String    //td[text()='{0}']    ${product}
+    ${textbox_sl}    StringFormat.Format String    ${textbox_thanhphan_soluong}    ${product}
     Wait Until Keyword Succeeds    5 times    1s    Input data in textbox and wait until it is visible    ${textbox_hanghoa_thanhphan}    ${product}    //li[contains(@class,'ng-binding ng-scope')]
     ...    ${cell_tp_masp}
     ${ton}    ${giavon}    Get Cost and OnHand frm API    ${product}
@@ -199,7 +199,7 @@ Input data in Them hang hoa form without cost and onhand
 Input amount component product
     [Arguments]    ${product}    ${num}    ${total_giavon}    ${total_giaban}
     Wait Until Element Is Visible    ${textbox_hanghoa_thanhphan}
-    ${textbox_sl}    Format String    ${textbox_thanhphan_soluong}    ${product}
+    ${textbox_sl}    StringFormat.Format String    ${textbox_thanhphan_soluong}    ${product}
     ${ton}    ${giavon}    Get Cost and OnHand frm API    ${product}
     ${ton}    ${giaban}    Get Onhand and Baseprice frm API    ${product}
     Input Text    ${textbox_sl}    ${num}
@@ -247,7 +247,7 @@ Input attributes in Them hang hoa form
     Wait Until Element Is Visible    ${button_them_thuoctinh}
     Click Element    ${button_them_thuoctinh}
     Wait Until Element Is Visible    ${cell_thuoctinh}
-    ${item_thuoctinh1}    Format String    ${item_thuoctinh}    ${attr}
+    ${item_thuoctinh1}    StringFormat.Format String    ${item_thuoctinh}    ${attr}
     Click Element    ${cell_thuoctinh}
     Wait Until Element Is Visible    ${item_thuoctinh1}
     Click Element    ${item_thuoctinh1}
@@ -260,7 +260,7 @@ Select shelve
     [Arguments]    ${list_vitri}
     FOR    ${item}    IN ZIP    ${list_vitri}
         Input Text    ${textbox_vitri}    ${item}
-        ${xp_vitri}    Format String    ${item_vitri}    ${item}
+        ${xp_vitri}    StringFormat.Format String    ${item_vitri}    ${item}
         Wait Until Page Contains Element    ${xp_vitri}    1 min
         Click Element    ${xp_vitri}
     END
@@ -292,13 +292,13 @@ Select thuong hieu
 Select Duong dung
     [Arguments]    ${ten_nhom}
     Click Element    ${cell_duong_dung}
-    ${group_duongdung}    Format String    ${item_duongdung_indropdow}    ${ten_nhom}
+    ${group_duongdung}    StringFormat.Format String    ${item_duongdung_indropdow}    ${ten_nhom}
     Click Element    ${group_duongdung}
 
 Search ten thuoc
     [Arguments]     ${ten_hanghoa}
     Input Text     ${textbox_ten_thuoc}     ${ten_hanghoa}
-    ${xp_tenthuoc}    Format String       ${item_thuoc_indropdown}      ${ten_hanghoa}
+    ${xp_tenthuoc}    StringFormat.Format String       ${item_thuoc_indropdown}      ${ten_hanghoa}
     Wait Until Page Contains Element    ${xp_tenthuoc}    30s
     Press Key     ${textbox_ten_thuoc}      ${ENTER_KEY}
 

@@ -22,7 +22,7 @@ Input data to Dat hang form
 
 Get DH thanh tien value
     [Arguments]    ${row_thanhtien}
-    ${get_dh_thanhtien_com}    Format String    ${cell_dh_thanhtien}    ${row_thanhtien}
+    ${get_dh_thanhtien_com}    StringFormat.Format String    ${cell_dh_thanhtien}    ${row_thanhtien}
     ${get_dh_thanhtien}    Get Text    ${get_dh_thanhtien_com}
     ${get_dh_thanhtien}    Convert Any To Number    ${get_dh_thanhtien}
     Return From Keyword    ${get_dh_thanhtien}
@@ -42,7 +42,7 @@ Input Order info
 
 Delete product in order
     [Arguments]    ${input_ma_hh}
-    ${button_xoa_hh}    Format String    ${button_xoa_multi_hh}    ${input_ma_hh}
+    ${button_xoa_hh}    StringFormat.Format String    ${button_xoa_multi_hh}    ${input_ma_hh}
     Wait Until Page Contains Element    ${button_xoa_hh}    2 mins
     Click Element JS    ${button_xoa_hh}
 
@@ -58,7 +58,7 @@ Input text to Ghi chu field
 
 Update quantity into DH form
     [Arguments]    ${input_ma_hh}    ${input_soluong}
-    ${textbox_multi_soluong}    Format String    ${textbox_multi_soluong}    ${input_ma_hh}
+    ${textbox_multi_soluong}    StringFormat.Format String    ${textbox_multi_soluong}    ${input_ma_hh}
     Wait Until Page Contains Element    ${textbox_multi_soluong}    2 mins
     Wait Until Keyword Succeeds    3 times    10 s    Input data    ${textbox_multi_soluong}    ${input_soluong}
 

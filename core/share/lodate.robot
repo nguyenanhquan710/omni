@@ -27,22 +27,22 @@ Close button lot and input lot name
     [Arguments]    ${textbox_location}    ${input_text}    ${xpath_item_dropdown}    ${target_locator}
     Wait Until Page Contains Element    ${textbox_location}    1 min
     ${get_ten_lo}    Get lot name frm UI    ${txt_lo}
-    ${btn_dong_lo_sp}    Format String    ${button_dong_lo}    ${get_ten_lo}
+    ${btn_dong_lo_sp}    StringFormat.Format String    ${button_dong_lo}    ${get_ten_lo}
     Click Element    ${btn_dong_lo_sp}
     Input Text    ${textbox_location}    ${input_text}
-    ${item_dropdownlist}    Format String    ${xpath_item_dropdown}    ${input_text}
+    ${item_dropdownlist}    StringFormat.Format String    ${xpath_item_dropdown}    ${input_text}
     Wait Until Element Is Visible    ${item_dropdownlist}    30 s
     Press Key    ${textbox_location}    ${ENTER_KEY}
     Element Should Contain    ${target_locator}    ${input_text}
 
 Close button lot and input lot name for any product
     [Arguments]    ${input_product}    ${input_lo}
-    ${button_dong_lo_any_product}     Format String    ${button_dong_lo_any_product}    ${input_product}
+    ${button_dong_lo_any_product}     StringFormat.Format String    ${button_dong_lo_any_product}    ${input_product}
     Wait Until Page Contains Element    ${button_dong_lo_any_product}    1 min
     Click Element     ${button_dong_lo_any_product}
-    ${textbox_lo}     Format String    ${textbox_nhap_lo_any_pr}    ${input_product}
+    ${textbox_lo}     StringFormat.Format String    ${textbox_nhap_lo_any_pr}    ${input_product}
     Input Text    ${textbox_lo}     ${input_lo}
-    ${item_dropdownlist}    Format String    ${item_lo_in_dropdown}     ${input_lo}
+    ${item_dropdownlist}    StringFormat.Format String    ${item_lo_in_dropdown}     ${input_lo}
     Wait Until Element Is Visible    ${item_dropdownlist}    30 s
     Press Key     ${textbox_lo}    ${ENTER_KEY}
 

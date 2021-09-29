@@ -16,7 +16,7 @@ Select mutil shift
 Choose shift
     [Arguments]     ${input_ten_ca}
     Click Element    ${cell_chonca_lamviec}
-    ${locator_ca_lv}    Format String     ${item_ca_lamviec_in_dropdown}      ${input_ten_ca}
+    ${locator_ca_lv}    StringFormat.Format String     ${item_ca_lamviec_in_dropdown}      ${input_ten_ca}
     Wait Until Page Contains Element    ${locator_ca_lv}      10s
     Click Element    ${locator_ca_lv}
 
@@ -43,10 +43,10 @@ Input data in form Dat lich lam viec lap lai
     Input data      ${textbox_ngaybatdau}     ${input_ngaybatdau}
     Input_data      ${textbox_ngayketthuc}     ${input_ngayketthuc}
     Click Element    ${cell_laplaimoi}
-    #${item_sogaylap}     Format String     ${item_ngay_indropdow}      ${input_songaylap}
+    #${item_sogaylap}     StringFormat.Format String     ${item_ngay_indropdow}      ${input_songaylap}
     #Click Element    ${item_sogaylap}
     #Click Element    ${cell_ngay}
-    #${item_ngaylap}      Format String     ${item_ngay_indropdow}      ${input_ngaylap}
+    #${item_ngaylap}      StringFormat.Format String     ${item_ngay_indropdow}      ${input_ngaylap}
     #Click Element    ${item_ngaylap}
     Select mutil shift    ${list_ca_lv}
     Input Text    ${textbox_nhanvien}    ${input_nhan_vien}

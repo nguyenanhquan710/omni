@@ -37,20 +37,20 @@ Go to any thiet lap
 Select dropdown anyform by double click
     [Arguments]    ${xpath_textbox}    ${xpath_dropdown}    ${value}
     Input text    ${xpath_textbox}    ${value}
-    ${xpath_dropdown_location}    Format String    ${xpath_dropdown}    ${value}
+    ${xpath_dropdown_location}    StringFormat.Format String    ${xpath_dropdown}    ${value}
     Wait Until Element Is Enabled    ${xpath_dropdown_location}
     Double Click Element    ${xpath_dropdown_location}
 
 Select dropdown anyform
     [Arguments]    ${xpath_textbox}    ${xpath_dropdown}    ${value}
     Input text    ${xpath_textbox}    ${value}
-    ${xpath_dropdown_location}    Format String    ${xpath_dropdown}    ${value}
+    ${xpath_dropdown_location}    StringFormat.Format String    ${xpath_dropdown}    ${value}
     Wait Until Page Contains Element    ${xpath_dropdown_location}    39s
     Press Key    ${xpath_textbox}    ${ENTER_KEY}
 
 Select combobox any form
     [Arguments]    ${xpath_dropdown}    ${xpath_cell_item}    ${value}
-    ${xpath_item}    Format String    ${xpath_cell_item}    ${value}
+    ${xpath_item}    StringFormat.Format String    ${xpath_cell_item}    ${value}
     Click Element JS    ${xpath_dropdown}
     Wait Until Element Is Enabled    ${xpath_item}
     Sleep    1s
@@ -64,7 +64,7 @@ Select value any form
 
 Select dropdown anyform and click element js
     [Arguments]    ${xpath_textbox}    ${xpath_dropdown}    ${value}
-    ${xpath_dropdown_location}    Format String    ${xpath_dropdown}    ${value}
+    ${xpath_dropdown_location}    StringFormat.Format String    ${xpath_dropdown}    ${value}
     Input text    ${xpath_textbox}    ${value}
     Wait Until Page Contains Element    ${xpath_dropdown_location}    20s
     Click Element JS    ${xpath_dropdown_location}
@@ -72,7 +72,7 @@ Select dropdown anyform and click element js
 
 Select combobox any form and click element
     [Arguments]    ${xpath_dropdown}    ${xpath_cell_item}    ${value}
-    ${xpath_item}    Format String    ${xpath_cell_item}    ${value}
+    ${xpath_item}    StringFormat.Format String    ${xpath_cell_item}    ${value}
     Click Element    ${xpath_dropdown}
     Wait Until Page Contains Element    ${xpath_item}    30s
     Click Element    ${xpath_item}

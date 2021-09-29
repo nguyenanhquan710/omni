@@ -18,7 +18,7 @@ Search product and add to cart in shop Shopee
     [Arguments]     ${input_ten_sp}
     Wait Until Page Contains Element    ${textbox_search_timtrongshopnay}     30s
     Input data    ${textbox_search_timtrongshopnay}     ${input_ten_sp}
-    ${xp_item_sp}     Format String     ${item_sanpham_shopee}    ${input_ten_sp}
+    ${xp_item_sp}     StringFormat.Format String     ${item_sanpham_shopee}    ${input_ten_sp}
     Wait Until Page Contains Element    ${xp_item_sp}     30s
     Click Element    ${xp_item_sp}
     Wait Until Page Contains Element    ${button_add_themvao_giohang}     30s
@@ -27,7 +27,7 @@ Search product and add to cart in shop Shopee
 Choose product - add to card and return price
     [Documentation]      Chọn sản phẩm và add vào giỏ hàng
     [Arguments]     ${input_ten_sp}
-    ${xp_item_sp}     Format String     ${item_sanpham_shopee}   ${input_ten_sp}
+    ${xp_item_sp}     StringFormat.Format String     ${item_sanpham_shopee}   ${input_ten_sp}
     Wait Until Page Contains Element    ${xp_item_sp}     40s
     Click Element    ${xp_item_sp}
     Wait Until Page Contains Element     ${button_add_themvao_giohang}    30s
@@ -42,8 +42,8 @@ Choose product and input number in cart
     [Documentation]      Chọn sản phẩm và điền giá bán trong giỏ hàng
     [Arguments]     ${list_tensp}     ${list_num}
     FOR    ${item_tensp}     ${item_num}     IN ZIP      ${list_tensp}     ${list_num}
-        ${xp_hanghoa}     Format String   ${checkbok_chon_hanghoa}    ${item_tensp}
-        ${xp_soluong}     Format String   ${textbox_input_soluong}     ${item_tensp}
+        ${xp_hanghoa}     StringFormat.Format String   ${checkbok_chon_hanghoa}    ${item_tensp}
+        ${xp_soluong}     StringFormat.Format String   ${textbox_input_soluong}     ${item_tensp}
         Click Element    ${xp_hanghoa}
         Input Text      ${xp_soluong}     ${item_num}
     END

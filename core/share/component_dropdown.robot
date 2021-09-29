@@ -12,10 +12,10 @@ ${dropdown_item}    //div[contains(@class, 'k-list-container') and *//input[@ari
 *** Keywords ***
 Select Item In DropDown
     [Arguments]    ${dropdown_label}    ${dropdown_value}
-    ${dropdown_list}=    Format String    ${dropdown_listbox}    ${dropdown_label}
+    ${dropdown_list}=    StringFormat.Format String    ${dropdown_listbox}    ${dropdown_label}
     ${dropdown_id}=    Get Element Attribute    ${dropdown_list}    ${dropdown_attr}
-    ${dropdown_input_by_id}=    Format String    ${dropdown_input}    ${dropdown_id}
-    ${dropdown_item_by_id}=    Format String    ${dropdown_item}    ${dropdown_id}
+    ${dropdown_input_by_id}=    StringFormat.Format String    ${dropdown_input}    ${dropdown_id}
+    ${dropdown_item_by_id}=    StringFormat.Format String    ${dropdown_item}    ${dropdown_id}
     Click Element    ${dropdown_list}
     sleep    2s
     Input Text    ${dropdown_input_by_id}    ${dropdown_value}

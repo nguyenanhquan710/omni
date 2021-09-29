@@ -67,7 +67,7 @@ Click button xem ban in
     [Arguments]   ${kho_giay}
     Wait Until Page Contains Element    ${button_in_tem_ma}     30s
     Click Element    ${button_in_tem_ma}
-    ${locator_intem}      Format String    ${button_xembanin_theo_kho_giay}   ${kho_giay}
+    ${locator_intem}      StringFormat.Format String    ${button_xembanin_theo_kho_giay}   ${kho_giay}
     Wait Until Page Contains Element    ${locator_intem}     30s
     Wait Until Keyword Succeeds   3 times     4s    Click Element    ${locator_intem}
 
@@ -87,26 +87,26 @@ Go to tab Lien ket kenh ban and click update
 
 Select channel Tiki
     [Arguments]     ${ten_kenh}
-    ${checkbox_kenhban_tiki}      Format String     ${checkbox_kenhban_tiki}    ${ten_kenh}
+    ${checkbox_kenhban_tiki}      StringFormat.Format String     ${checkbox_kenhban_tiki}    ${ten_kenh}
     Wait Until Page Contains Element    ${checkbox_kenhban_tiki}     30s
     Click Element    ${checkbox_kenhban_tiki}
 
 Select channel Lazada
     [Arguments]     ${ten_kenh}
-    ${checkbox_kenhban_lazada}      Format String     ${checkbox_kenhban_lazada}    ${ten_kenh}
+    ${checkbox_kenhban_lazada}      StringFormat.Format String     ${checkbox_kenhban_lazada}    ${ten_kenh}
     Wait Until Page Contains Element    ${checkbox_kenhban_lazada}     30s
     Click Element    ${checkbox_kenhban_lazada}
 
 Select channel Shopee
     [Arguments]     ${ten_kenh}
-    ${checkbox_kenhban_shopee}      Format String     ${checkbox_kenhban_shopee}    ${ten_kenh}
+    ${checkbox_kenhban_shopee}      StringFormat.Format String     ${checkbox_kenhban_shopee}    ${ten_kenh}
     Wait Until Page Contains Element    ${checkbox_kenhban_shopee}     30s
     Click Element    ${checkbox_kenhban_shopee}
 
 Choose the associated product
     [Arguments]     ${channel_id}     ${ma_sp}      ${sku}
-    ${cell_chonhang_lienket}     Format String     ${cell_chonhang_lienket}        ${ma_sp}      ${channel_id}
-    ${textbox_chonhang_lienket}     Format String     ${textbox_chonhang_lienket}        ${ma_sp}      ${channel_id}
+    ${cell_chonhang_lienket}     StringFormat.Format String     ${cell_chonhang_lienket}        ${ma_sp}      ${channel_id}
+    ${textbox_chonhang_lienket}     StringFormat.Format String     ${textbox_chonhang_lienket}        ${ma_sp}      ${channel_id}
     Wait Until Page Contains Element    ${cell_chonhang_lienket}     30s
     Click Element    ${cell_chonhang_lienket}
     Input Text        ${textbox_chonhang_lienket}       ${sku}
@@ -116,12 +116,12 @@ Choose the associated product
 Search and select product
     [Arguments]     ${ma_sp}
     Search product code    ${ma_sp}
-    ${checkbox_hanghoa}     Format String     ${checkbox_hanghoa}     ${ma_sp}
+    ${checkbox_hanghoa}     StringFormat.Format String     ${checkbox_hanghoa}     ${ma_sp}
     Wait Until Page Contains Element    ${checkbox_hanghoa}     20s
     Wait Until Keyword Succeeds    3x    1s    Click Element    ${checkbox_hanghoa}
 
 Select channel Sendo
     [Arguments]     ${ten_kenh}
-    ${checkbox_kenhban_sendo}      Format String     ${checkbox_kenhban_sendo}    ${ten_kenh}
+    ${checkbox_kenhban_sendo}      StringFormat.Format String     ${checkbox_kenhban_sendo}    ${ten_kenh}
     Wait Until Page Contains Element    ${checkbox_kenhban_sendo}     30s
     Click Element    ${checkbox_kenhban_sendo}

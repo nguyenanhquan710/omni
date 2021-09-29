@@ -13,5 +13,5 @@ Check Popup If Visible Then Close
 
 Click Popup Button
     [Arguments]    ${label}
-    ${button}=    Format String    ${pop_up}    ${label}
+    ${button}=    StringFormat.Format String    ${pop_up}    ${label}
     Click Element    ${button}

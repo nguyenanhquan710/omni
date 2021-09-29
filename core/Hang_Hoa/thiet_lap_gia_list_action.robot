@@ -11,7 +11,7 @@ Resource          them_bang_gia_page.robot
 *** Keywords ***
 Select Bang gia for Bang gia
     [Arguments]    ${banggia_ten}
-    ${item_banggia}    Format String    ${item_banggia_indropdown}    ${banggia_ten}
+    ${item_banggia}    StringFormat.Format String    ${item_banggia_indropdown}    ${banggia_ten}
     Wait Until Page Contains Element    ${button_xoa_banggiachung}    1 min
     Click Element    ${button_xoa_banggiachung}
     Wait Until Keyword Succeeds    3 times    3s    Input data in textbox and wait until it is visible    ${textbox_chon_bang_gia}    ${banggia_ten}    ${item_banggia}
@@ -29,9 +29,9 @@ Add new price book
 Add category into price book
     [Arguments]    ${ten_bang_gia}    ${ten_nhom}
     Wait Until Page Contains Element    ${textbox_tlg_timkiem_nhomhang}    30s
-    ${add_nhom}    Format String    ${button_them_nhomhang_vao_banggia}    ${ten_nhom}
+    ${add_nhom}    StringFormat.Format String    ${button_them_nhomhang_vao_banggia}    ${ten_nhom}
     Input Text    ${textbox_tlg_timkiem_nhomhang}    ${ten_nhom}
-    ${cell_tlg_tennhom}    Format String    ${cell_tlg_tennhom}    ${ten_nhom}
+    ${cell_tlg_tennhom}    StringFormat.Format String    ${cell_tlg_tennhom}    ${ten_nhom}
     Mouse Over    ${cell_tlg_tennhom}
     Wait Until Page Contains Element    ${add_nhom}    30s
     Click Element JS    ${add_nhom}
@@ -59,7 +59,7 @@ Delete price book thr UI
 Add product into price book
     [Arguments]    ${mahh}
     Wait Until Element Is Enabled    ${textbox_themhh_vao_banggia}
-    ${cell_sp}    Format String    ${cell_bg_mahh}    ${mahh}
+    ${cell_sp}    StringFormat.Format String    ${cell_bg_mahh}    ${mahh}
     Wait Until Keyword Succeeds    3 times    15s    Input data in textbox and click element        ${textbox_themhh_vao_banggia}    ${mahh}    ${item_hh_in_dropdown}
     ...    ${cell_sp}
 
@@ -72,9 +72,9 @@ Discount price for all product in price book
 
 Assert cost, lastest purchase price, price in price book
     [Arguments]    ${mahh}
-    ${xp_giavon}    Format String    ${cell_bg_giavon}    ${mahh}
-    ${xp_lastestprice}    Format String    ${cell_bg_dongia_nhapcuoi}    ${mahh}
-    ${xp_price}    Format String    ${cell_bg_giachung}    ${mahh}
+    ${xp_giavon}    StringFormat.Format String    ${cell_bg_giavon}    ${mahh}
+    ${xp_lastestprice}    StringFormat.Format String    ${cell_bg_dongia_nhapcuoi}    ${mahh}
+    ${xp_price}    StringFormat.Format String    ${cell_bg_giachung}    ${mahh}
     ${giavon}    ${gianhap}    ${giaban}    Get cost, lastest purchase price, baseprice thr API    ${mahh}
     ${giavon_ui}    Get New price from UI    ${xp_giavon}
     ${gianhap_ui}    Get New price from UI    ${xp_lastestprice}
@@ -85,7 +85,7 @@ Assert cost, lastest purchase price, price in price book
 
 Input new price for product in price book
     [Arguments]    ${mahh}    ${giamoi}
-    ${xp_giamoi}    Format String    ${textbox_bg_giamoi}    ${mahh}
+    ${xp_giamoi}    StringFormat.Format String    ${textbox_bg_giamoi}    ${mahh}
     Input data    ${xp_giamoi}    ${giamoi}
     Wait Until Keyword Succeeds    3 times    3s    Update data success validation
 
@@ -107,11 +107,11 @@ Input % discount for product in price book
 
 Select price in price book
     [Arguments]    ${mahh}    ${gia_ss}
-    ${xp_giamoi}    Format String    ${textbox_bg_giamoi}    ${mahh}
+    ${xp_giamoi}    StringFormat.Format String    ${textbox_bg_giamoi}    ${mahh}
     Click Element    ${xp_giamoi}
     Wait Until Page Contains Element    ${dropdownlist_chon_bang_gia}    15s
     Click Element    ${dropdownlist_chon_bang_gia}
-    ${cell_gia}    Format String    ${cell_bg_giia_ss}    ${gia_ss}
+    ${cell_gia}    StringFormat.Format String    ${cell_bg_giia_ss}    ${gia_ss}
     Wait Until Keyword Succeeds    3 times    3s    Input data in textbox and wait until it is visible    ${textbox_nhap_bang_gia}    ${gia_ss}    ${cell_gia}
     ...    ${cell_banggia_duoc_chon}
 
@@ -172,7 +172,7 @@ Edit price book
 Search and emove product from price book
     [Arguments]    ${mahh}
     Add product into price book    ${mahh}
-    ${xpath_xoa}    Format String    ${button_xoa_sp_khoi_banggia}    ${mahh}
+    ${xpath_xoa}    StringFormat.Format String    ${button_xoa_sp_khoi_banggia}    ${mahh}
     Click Element JS    ${xpath_xoa}
     Wait Until Page Contains Element    ${button_dongy_xoa_bianggia}
 
@@ -192,7 +192,7 @@ Add new price book have pricebook and value in tab Thiet lap nang cao
     Input data    ${textbox_nhap_ten_banggia}    ${input_ten_bang_gia}
     Click Element    ${button_tab_tihet_lap_nang_cao}
     Wait Until Element Is Visible    ${dropdownlist_popup_chon_bang_gia}    30
-    ${item_bang_gia}    Format String    ${item_bang_gia_indropdown_popup}    ${gia_ss}
+    ${item_bang_gia}    StringFormat.Format String    ${item_bang_gia_indropdown_popup}    ${gia_ss}
     Click Element    ${dropdownlist_popup_chon_bang_gia}
     Input data in textbox and wait until it is visible    ${textbox_popup_bang_gia}    ${gia_ss}    ${item_bang_gia}    ${cell_popup_bang_gia}
     Run Keyword If    ${value} > 999 and '${tanggiam}'=='tăng'    Input increase NVD in tab Thiet lap nang cao    ${value}
@@ -256,7 +256,7 @@ Edit infor in tab Thiet lap nang cao
     Wait Until Page Contains Element    ${button_tab_tihet_lap_nang_cao}    1 min
     Click Element    ${button_tab_tihet_lap_nang_cao}
     Wait Until Element Is Visible    ${dropdownlist_popup_chon_bang_gia}    30
-    ${item_bang_gia}    Format String    ${item_bang_gia_indropdown_popup}    ${gia_ss}
+    ${item_bang_gia}    StringFormat.Format String    ${item_bang_gia_indropdown_popup}    ${gia_ss}
     Click Element    ${dropdownlist_popup_chon_bang_gia}
     Input data in textbox and wait until it is visible    ${textbox_popup_bang_gia}    ${gia_ss}    ${item_bang_gia}    ${cell_popup_bang_gia}
     Run Keyword If    ${value} > 999 and '${tanggiam}'=='tăng'    Input increase NVD in tab Thiet lap nang cao    ${value}

@@ -23,17 +23,17 @@ PIB                   [Tags]     DELP
 *** Keywords ***
 Delete product list thr API
     [Arguments]    ${list_product_codes}
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${responseproductlist}    Get Request and return body    ${endpoint_pr}
     ${list_product_id}         Create list
     : FOR       ${item_product_code}     IN ZIP     ${list_product_codes}
-    \      ${jsonpath_item_product_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${item_product_code}
+    \      ${jsonpath_item_product_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${item_product_code}
     \      ${product_id}     Get data from response json    ${responseproductlist}    ${jsonpath_item_product_id}
     \      ${product_id}       Convert To String    ${product_id}
     \      Append to List         ${list_product_id}     ${product_id}
     Log     ${list_product_id}
     ${string_list_product_id}         Convert List to String       ${list_product_id}
-    ${reqpayload}      Format String        {{"Ids":[{0}]}}        ${string_list_product_id}
+    ${reqpayload}      StringFormat.Format String        {{"Ids":[{0}]}}        ${string_list_product_id}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
     Create Session    lolo    ${API_URL}      cookies=${resp.cookies}
     ${resp}=    Post Request    lolo    /products/deleteproductlist    data=${reqpayload}    headers=${headers1}

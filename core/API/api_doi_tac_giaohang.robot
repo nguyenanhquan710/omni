@@ -20,12 +20,12 @@ ${endpoint_tao_phieu_dieu_chinh_dtgh}     /partnerdelivery/{0}/debt?kvuniquepara
 Get info tab lich su giao hang
     [Arguments]    ${input_ma_DTGH}    ${input_ma_hd}
     [Timeout]          5 mins
-    ${jsonpath_parternid}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_ma_DTGH}
-    ${jsonpath_giatri_hd}    Format String    $..Data[?(@.InvoiceCode=="{0}")].NewInvoiceTotal    ${input_ma_hd}
-    ${jsonpath_phi_gh}    Format String    $..Data[?(@.InvoiceCode=="{0}")].Price    ${input_ma_hd}
-    ${jsonpath_trangthai_gh}    Format String    $..Data[?(@.InvoiceCode=="{0}")].Status    ${input_ma_hd}
+    ${jsonpath_parternid}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_ma_DTGH}
+    ${jsonpath_giatri_hd}    StringFormat.Format String    $..Data[?(@.InvoiceCode=="{0}")].NewInvoiceTotal    ${input_ma_hd}
+    ${jsonpath_phi_gh}    StringFormat.Format String    $..Data[?(@.InvoiceCode=="{0}")].Price    ${input_ma_hd}
+    ${jsonpath_trangthai_gh}    StringFormat.Format String    $..Data[?(@.InvoiceCode=="{0}")].Status    ${input_ma_hd}
     ${get_id_dtgh}    Get data from API    ${endpoint_dtgh}    ${jsonpath_parternid}
-    ${endpoint_tab_lichsu_gh}    Format String    ${endpoint_tab_lichsu_gh}    ${get_id_dtgh}
+    ${endpoint_tab_lichsu_gh}    StringFormat.Format String    ${endpoint_tab_lichsu_gh}    ${get_id_dtgh}
     ${get_giatri_hd_in_tab_lichsu}    Get data from API    ${endpoint_tab_lichsu_gh}    ${jsonpath_giatri_hd}
     ${get_phi_gh_in_tab_lichsu}    Get data from API    ${endpoint_tab_lichsu_gh}    ${jsonpath_phi_gh}
     ${get_ttgh_in_tab_lichsu}    Get data from API    ${endpoint_tab_lichsu_gh}    ${jsonpath_trangthai_gh}
@@ -47,12 +47,12 @@ Validate partnerdelivery if TTGH is not Chua giao hang or Da huy
 Get info tab phi can tra DTGH frm API
     [Arguments]    ${input_ma_DTGH}    ${input_ma_hd}
     [Timeout]          5 mins
-    ${jsonpath_parternid}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_ma_DTGH}
+    ${jsonpath_parternid}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_ma_DTGH}
     ${get_id_dtgh}    Get data from API    ${endpoint_dtgh}    ${jsonpath_parternid}
-    ${jsonpath_loai}    Format String    $..Data[?(@.DocumentCode=="{0}")].DocumentType    ${input_ma_hd}
-    ${jsonpath_giatri}    Format String    $..Data[?(@.DocumentCode=="{0}")].Value    ${input_ma_hd}
-    ${jsonpath_no_hientai}    Format String    $..Data[?(@.DocumentCode=="{0}")].Balance    ${input_ma_hd}
-    ${endpoint_congno_dtgh}    Format String    ${endpoint_tab_cong_no_dtgh}    ${get_id_dtgh}
+    ${jsonpath_loai}    StringFormat.Format String    $..Data[?(@.DocumentCode=="{0}")].DocumentType    ${input_ma_hd}
+    ${jsonpath_giatri}    StringFormat.Format String    $..Data[?(@.DocumentCode=="{0}")].Value    ${input_ma_hd}
+    ${jsonpath_no_hientai}    StringFormat.Format String    $..Data[?(@.DocumentCode=="{0}")].Balance    ${input_ma_hd}
+    ${endpoint_congno_dtgh}    StringFormat.Format String    ${endpoint_tab_cong_no_dtgh}    ${get_id_dtgh}
     ${get_loai_in_tab_congno}    Get data from API    ${endpoint_congno_dtgh}    ${jsonpath_loai}
     ${get_giatri_in_tab_congno_bf}    Get data from API    ${endpoint_congno_dtgh}    ${jsonpath_giatri}
     ${get_string_giatri_in_tab_congno}    Convert To String    ${get_giatri_in_tab_congno_bf}
@@ -77,9 +77,9 @@ Validate partnerdelivery if TTGH is Chua giao hang or Da huy
 Get cong no DTGH frm API
     [Arguments]    ${input_ma_DTGH}
     [Timeout]          5 mins
-    ${jsonpath_tong_hd}    Format String    $..Data[?(@.Code=="{0}")].TotalInvoices    ${input_ma_DTGH}
-    ${jsonpath_no_hientai}    Format String    $..Data[?(@.Code=="{0}")].TotalDebt    ${input_ma_DTGH}
-    ${jsonpath_tong_phi_gh}    Format String    $..Data[?(@.Code=="{0}")].TotalCost    ${input_ma_DTGH}
+    ${jsonpath_tong_hd}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].TotalInvoices    ${input_ma_DTGH}
+    ${jsonpath_no_hientai}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].TotalDebt    ${input_ma_DTGH}
+    ${jsonpath_tong_phi_gh}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].TotalCost    ${input_ma_DTGH}
     ${get_resp}     Get Request and return body    ${endpoint_dtgh}
     ${get_tong_hd_execute}    Get data from response json       ${get_resp}    ${jsonpath_tong_hd}
     ${get_no_hientai_execute}   Get data from response json       ${get_resp}    ${jsonpath_no_hientai}
@@ -110,11 +110,11 @@ Validate partnerdelivery if Phi giao hang is set zero
 Get info ĐTGH frm APi
     [Arguments]    ${input_ten_DTGH}
     [Timeout]          5 mins
-    ${jsonpath_ma_DTGh}    Format String    $..Data[?(@.Name == '{0}')].Code    ${input_ten_DTGH}
-    ${jsonpath_id_DTGH}    Format String    $..Data[?(@.Name == '{0}')].Id    ${input_ten_DTGH}
+    ${jsonpath_ma_DTGh}    StringFormat.Format String    $..Data[?(@.Name == '{0}')].Code    ${input_ten_DTGH}
+    ${jsonpath_id_DTGH}    StringFormat.Format String    $..Data[?(@.Name == '{0}')].Id    ${input_ten_DTGH}
     ${get_ma_DTGH}    Get data from API    ${endpoint_dtgh}    ${jsonpath_ma_DTGh}
     ${get_id_DTGH}    Get data from API    ${endpoint_dtgh}    ${jsonpath_id_DTGH}
-    ${endpoint_congno_dtgh}    Format String    ${endpoint_tab_cong_no_dtgh}    ${get_id_DTGH}
+    ${endpoint_congno_dtgh}    StringFormat.Format String    ${endpoint_tab_cong_no_dtgh}    ${get_id_DTGH}
     ${get_first_ma_hd_tab_lichsu_gh}    Get data from API    ${endpoint_congno_dtgh}    $..Data[0].DocumentCode
     Return From Keyword    ${get_first_ma_hd_tab_lichsu_gh}    ${get_ma_DTGH}    ${get_id_DTGH}
 
@@ -137,31 +137,31 @@ Computation Cong no DTGH
 Get DTGH name frm API
     [Arguments]    ${input_ma_dtgh}
     [Timeout]          5 mins
-    ${jsonpath_ten_dtgh}    Format String    $..Data[?(@.Code == '{0}')].Name    ${input_ma_dtgh}
+    ${jsonpath_ten_dtgh}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Name    ${input_ma_dtgh}
     ${get_ten_dtgh}    Get data from API    ${endpoint_dtgh}    ${jsonpath_ten_dtgh}
     Return From Keyword    ${get_ten_dtgh}
 
 Get DTGH debt after cash flow
     [Arguments]    ${input_ma_DTGH}    ${input_ma_phieu}
     [Timeout]          5 mins
-    ${jsonpath_parternid}    Format String    $..Data[?(@.Code=="{0}")].Id    ${input_ma_DTGH}
+    ${jsonpath_parternid}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_ma_DTGH}
     ${get_id_dtgh}    Get data from API    ${endpoint_dtgh}    ${jsonpath_parternid}
-    ${endpoint_debt_tab_by_dtgh}    Format String    ${endpoint_tab_cong_no_dtgh}    ${get_id_dtgh}
-    ${jsonpath_no}    Format String    $..Data[?(@.DocumentCode == '{0}')].Value    ${input_ma_phieu}
+    ${endpoint_debt_tab_by_dtgh}    StringFormat.Format String    ${endpoint_tab_cong_no_dtgh}    ${get_id_dtgh}
+    ${jsonpath_no}    StringFormat.Format String    $..Data[?(@.DocumentCode == '{0}')].Value    ${input_ma_phieu}
     ${get_no}    Get data from API    ${endpoint_debt_tab_by_dtgh}    ${jsonpath_no}
     Return From Keyword    ${get_no}
 
 Get deliverypartner info and validate
     [Arguments]      ${deliverypartner_code}      ${deliverypartner_name}     ${delivery_mobile}      ${delivery_address}       ${delivery_location}     ${delivery_ward}      ${delivery_email}      ${delivery_note}
     [Timeout]          5 mins
-    ${jsonpath_deliverypartnername}    Format String    $..Data[?(@.Code=="{0}")].Name    ${deliverypartner_code}
-    ${jsonpath_mobile}    Format String    $..Data[?(@.Code=="{0}")].ContactNumber    ${deliverypartner_code}
-    ${jsonpath_location}    Format String    $..Data[?(@.Code=="{0}")].LocationName    ${deliverypartner_code}
-    ${jsonpath_ward}    Format String    $..Data[?(@.Code=="{0}")].WardName    ${deliverypartner_code}
-    ${jsonpath_address}    Format String    $..Data[?(@.Code=="{0}")].Address    ${deliverypartner_code}
-    ${jsonpath_email}    Format String    $..Data[?(@.Code=="{0}")].Email    ${deliverypartner_code}
-    ${jsonpath_delivery_note}      Format String    $..Data[?(@.Code=="{0}")].Comments    ${deliverypartner_code}
-    ${jsonpath_delivery_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${deliverypartner_code}
+    ${jsonpath_deliverypartnername}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Name    ${deliverypartner_code}
+    ${jsonpath_mobile}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].ContactNumber    ${deliverypartner_code}
+    ${jsonpath_location}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].LocationName    ${deliverypartner_code}
+    ${jsonpath_ward}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].WardName    ${deliverypartner_code}
+    ${jsonpath_address}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Address    ${deliverypartner_code}
+    ${jsonpath_email}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Email    ${deliverypartner_code}
+    ${jsonpath_delivery_note}      StringFormat.Format String    $..Data[?(@.Code=="{0}")].Comments    ${deliverypartner_code}
+    ${jsonpath_delivery_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${deliverypartner_code}
     ${response_dtgh_info}    Get Request and return body    ${endpoint_dtgh}
     ${get_deliverypartner_name}    Get data from response json    ${response_dtgh_info}    ${jsonpath_deliverypartnername}
     ${get_deliverypartner_mobile}    Get data from response json    ${response_dtgh_info}    ${jsonpath_mobile}
@@ -184,16 +184,16 @@ Get deliverypartner info and validate
 Get deliverypartner id frm api
     [Arguments]      ${deliverypartner_code}
     ${response_dtgh_info}    Get Request and return body    ${endpoint_dtgh}
-    ${jsonpath_delivery_id}    Format String    $..Data[?(@.Code=="{0}")].Id    ${deliverypartner_code}
+    ${jsonpath_delivery_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${deliverypartner_code}
     ${get_deliverypartner_id}    Get data from response json    ${response_dtgh_info}    ${jsonpath_delivery_id}
     Return From Keyword    ${get_deliverypartner_id}
 
 Delete DeliveryPartner
       [Arguments]         ${delivery_id}
       [Timeout]          5 mins
-      ${data_str}    Format String    {{"Ids":[{0}]}}      ${delivery_id}
+      ${data_str}    StringFormat.Format String    {{"Ids":[{0}]}}      ${delivery_id}
       log    ${data_str}
-      ${endpoint_delete_delivery_byid}       Format String    ${endpoint_delete_partner}    ${delivery_id}
+      ${endpoint_delete_delivery_byid}       StringFormat.Format String    ${endpoint_delete_partner}    ${delivery_id}
       Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
       ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded
       ${resp}=    RequestsLibrary.Delete Request    lolo    ${endpoint_delete_delivery_byid}    headers=${headers}    allow_redirects=True
@@ -205,11 +205,11 @@ Delete DeliveryPartner
 Adapt Delivery Partner Dept
     [Arguments]        ${deliverypartner_code}        ${adjusted_amount}
     ${get_id_dtgh}    Get deliverypartner id frm api        ${deliverypartner_code}
-    ${data_str}    Format String    {{"Adjustment":{{"Balance":{0},"Value":null,"AdjustmentDate":""}},"partnerdeliveryId":{1},"CompareCode":"{2}","CompareName":"abc"}}    ${adjusted_amount}     ${get_id_dtgh}    ${deliverypartner_code}
+    ${data_str}    StringFormat.Format String    {{"Adjustment":{{"Balance":{0},"Value":null,"AdjustmentDate":""}},"partnerdeliveryId":{1},"CompareCode":"{2}","CompareName":"abc"}}    ${adjusted_amount}     ${get_id_dtgh}    ${deliverypartner_code}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
-    ${endpoint_adjust_debt}        Format String        ${endpoint_tao_phieu_dieu_chinh_dtgh}        ${get_id_dtgh}
+    ${endpoint_adjust_debt}        StringFormat.Format String        ${endpoint_tao_phieu_dieu_chinh_dtgh}        ${get_id_dtgh}
     ${resp3}=    Post Request    lolo    ${endpoint_adjust_debt}    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}

@@ -308,10 +308,10 @@ Release sale voucher Code
 Select received Group
     [Arguments]    ${groupname}
     Wait Until Page Contains Element    ${arrow_dropdown_group_received}
-    ${item_group_indropdown}    Format String    ${item_dropdown_group_received}    ${groupname}
+    ${item_group_indropdown}    StringFormat.Format String    ${item_dropdown_group_received}    ${groupname}
     Wait Until Page Contains Element    ${item_group_indropdown}
     Click Element JS    ${item_group_indropdown}
-    ${item_af_selected}    Format String    ${textbox_af_selectedgroup}    ${groupname}
+    ${item_af_selected}    StringFormat.Format String    ${textbox_af_selectedgroup}    ${groupname}
     Wait Until Element Is Enabled    ${item_af_selected}
 
 Select received name
@@ -363,7 +363,7 @@ Apply surplus payment
 
 Switch branch in sale form
     [Arguments]     ${input_ten_branch}
-    ${cell_item_branch}   Format String   ${cell_item_branch}     ${input_ten_branch}
+    ${cell_item_branch}   StringFormat.Format String   ${cell_item_branch}     ${input_ten_branch}
     Wait Until Element Is Visible    ${icon_select_branch_in_mhbh}
     Click Element JS    ${icon_select_branch_in_mhbh}
     Wait Until Element Is Visible    ${cell_item_branch}

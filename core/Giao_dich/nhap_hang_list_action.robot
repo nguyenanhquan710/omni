@@ -12,12 +12,12 @@ Resource          ../share/discount.robot
 Assert Record By NCC
     [Arguments]    ${row}    ${input_ncc}    ${input_trangthai}    ${input_tongtienhang}
     Sleep    2s
-    ${cell_ncc}    Format String    ${cell_ncc}    ${row}
+    ${cell_ncc}    StringFormat.Format String    ${cell_ncc}    ${row}
     ${get_ncc}    Get Text    ${cell_ncc}
-    ${cell_cantra_ncc}    Format String    ${cell_cantra_ncc}    ${row}
+    ${cell_cantra_ncc}    StringFormat.Format String    ${cell_cantra_ncc}    ${row}
     ${get_cantrancc}    Get Text    ${cell_cantra_ncc}
     ${get_cantrancc}    Convert Any To Number    ${get_cantrancc}
-    ${cell_trang_thai}    Format String    ${cell_trang_thai}    ${row}
+    ${cell_trang_thai}    StringFormat.Format String    ${cell_trang_thai}    ${row}
     ${get_trangthai}    Get Text    ${cell_trang_thai}
     Should Be Equal As Strings    ${get_cantrancc}    ${input_tongtienhang}
     Should Be Equal As Strings    ${get_ncc}    ${input_ncc}

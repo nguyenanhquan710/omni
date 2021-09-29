@@ -13,16 +13,16 @@ ${endpoint_delete_mapping}    /omnichannel/deleteProductMapping?kvuniqueparam=20
 *** Keywords ***
 Get tiki channel id thr API
     [Arguments]     ${input_shop_tiki}
-    ${jsonpath_id_tiki}    Format String    $..Data[?(@.Name=='{0}')].Id    ${input_shop_tiki}
+    ${jsonpath_id_tiki}    StringFormat.Format String    $..Data[?(@.Name=='{0}')].Id    ${input_shop_tiki}
     ${get_channel_tiki_id}    Get data from API    ${endpoint_tiki}    ${jsonpath_id_tiki}
     Return From Keyword    ${get_channel_tiki_id}
 
 Get id and item id in Tiki by item sku thr API
     [Arguments]     ${input_shop_tiki}    ${input_ma_hh_tiki}
     ${get_channel_tiki_id}   Get tiki channel id thr API    ${input_shop_tiki}
-    ${endpoint_product_tiki}      Format String     ${endpoint_product_tiki}    ${get_channel_tiki_id}   ${BRANCH_ID}
+    ${endpoint_product_tiki}      StringFormat.Format String     ${endpoint_product_tiki}    ${get_channel_tiki_id}   ${BRANCH_ID}
     ${get_resp}   Get Request and return body    ${endpoint_product_tiki}
-    ${jsonpath_item_id}     Format String     $..Data[?(@.ItemSku=='{0}')].ItemId    ${input_ma_hh_tiki}
+    ${jsonpath_item_id}     StringFormat.Format String     $..Data[?(@.ItemSku=='{0}')].ItemId    ${input_ma_hh_tiki}
     ${get_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemSku=='${input_ma_hh_tiki}')].ItemId
     ${get_map_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemSku=='${input_ma_hh_tiki}')].Id
     Return From Keyword   ${get_item_id}      ${get_map_id}
@@ -30,7 +30,7 @@ Get id and item id in Tiki by item sku thr API
 Get item id in Tiki by product code thr API
     [Arguments]     ${input_shop_tiki}    ${input_product}
     ${get_channel_tiki_id}   Get tiki channel id thr API    ${input_shop_tiki}
-    ${endpoint_product_tiki}      Format String     ${endpoint_product_tiki}    ${get_channel_tiki_id}   ${BRANCH_ID}
+    ${endpoint_product_tiki}      StringFormat.Format String     ${endpoint_product_tiki}    ${get_channel_tiki_id}   ${BRANCH_ID}
     ${get_resp}   Get Request and return body    ${endpoint_product_tiki}
     ${jsonpath_item_id}   Set Variable    $..Data[?(@.KvProductSku=='${input_product}')].ItemId
     ${get_item_id}      Get data from response json    ${get_resp}    ${jsonpath_item_id}
@@ -39,11 +39,11 @@ Get item id in Tiki by product code thr API
 Get list item id by list product code in Tiki thr API
     [Arguments]     ${input_shop_tiki}    ${list_product}
     ${get_channel_tiki_id}   Get tiki channel id thr API    ${input_shop_tiki}
-    ${endpoint_product_tiki}      Format String     ${endpoint_product_tiki}    ${get_channel_tiki_id}   ${BRANCH_ID}
+    ${endpoint_product_tiki}      StringFormat.Format String     ${endpoint_product_tiki}    ${get_channel_tiki_id}   ${BRANCH_ID}
     ${get_resp}   Get Request and return body    ${endpoint_product_tiki}
     ${list_item_id}     Create List
     FOR    ${item_pr}    IN ZIP    ${list_product}
-         ${jsonpath_item_id}     Format String     $..Data[?(@.KvProductSku=='{0}')].ItemId    ${item_pr}
+         ${jsonpath_item_id}     StringFormat.Format String     $..Data[?(@.KvProductSku=='{0}')].ItemId    ${item_pr}
          ${get_item_id}      Get data from response json    ${get_resp}    ${jsonpath_item_id}
          Append To List      ${list_item_id}   ${get_item_id}
     END
@@ -138,7 +138,7 @@ Delete tiki integration thr API
 Get item sku tiki by kv product sku
     [Arguments]     ${input_tiki}    ${input_ma_hh}
     ${get_channel_id}       Get tiki channel id thr API    ${input_tiki}
-    ${endpoint_product_tiki}      Format String     ${endpoint_product_tiki}    ${get_channel_id}   ${BRANCH_ID}
+    ${endpoint_product_tiki}      StringFormat.Format String     ${endpoint_product_tiki}    ${get_channel_id}   ${BRANCH_ID}
     ${get_resp}   Get Request and return body    ${endpoint_product_tiki}
     ${get_item_sku}      Get data from response json    ${get_resp}    $..Data[?(@.KvProductSku=='${input_ma_hh}')].ItemSku
     Return From Keyword       ${get_item_sku}

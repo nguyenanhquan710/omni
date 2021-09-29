@@ -14,7 +14,7 @@ Select thanh pho
     Wait Until Page Contains Element    ${textbox_dky_thanh_pho}    1 min
     Sleep    2s
     Input text        ${textbox_dky_thanh_pho}    ${input_location}
-    ${xpath_dropdown_location}    Format String    ${item_thanhpho_in_dropdowlist}    ${input_location}
+    ${xpath_dropdown_location}    StringFormat.Format String    ${item_thanhpho_in_dropdowlist}    ${input_location}
     Wait Until Element Is Enabled    ${xpath_dropdown_location}    1 min
     Click Element    ${xpath_dropdown_location}
 
@@ -32,6 +32,6 @@ Input informations in popup Tao tai khoan KiotViet
 Select nganh hang
     [Arguments]     ${input_nganh_hang}
     Wait Until Keyword Succeeds    3 times    3s    Click element     ${button_dky_dung_thu_mien_phi}
-    ${button_nganh_hang}      Format String    ${button_nganh_hang}    ${input_nganh_hang}
+    ${button_nganh_hang}      StringFormat.Format String    ${button_nganh_hang}    ${input_nganh_hang}
     Wait Until Page Contains Element    ${button_nganh_hang}  30s
     Wait Until Keyword Succeeds    3 times   3s     Click element     ${button_nganh_hang}

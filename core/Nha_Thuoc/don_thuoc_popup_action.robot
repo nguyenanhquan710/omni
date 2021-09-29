@@ -20,16 +20,16 @@ Input data in popup Ban thuoc theo don
     Wait Until Page Contains Element    ${textbox_ma_don_thuoc}     30s
     Input Text      ${textbox_ma_don_thuoc}     ${input_madonthuoc}
     Click Element    ${cell_bs_kedon}
-    ${item_Bs}      Format String    ${item_bs_indropdown}    ${input_bskd}
+    ${item_Bs}      StringFormat.Format String    ${item_bs_indropdown}    ${input_bskd}
     Wait Until Page Contains Element    ${item_Bs}     30s
     Click Element    ${item_Bs}
     Click Element    ${cell_cskb}
-    ${item_cskb}      Format String    ${item_bs_indropdown}    ${input_cskb}
+    ${item_cskb}      StringFormat.Format String    ${item_bs_indropdown}    ${input_cskb}
     Wait Until Page Contains Element    ${item_cskb}     30s
     Click Element    ${item_cskb}
     Input Text    ${textbox_ten_bn}     ${input_tenbn}
     Input Text    ${textbox_tuoi_bn}     ${input_tuoibn}
-    ${ckb_gioitinh}      Format String    ${checkbox_gioitinh_bn}    ${input_gioitinh}
+    ${ckb_gioitinh}      StringFormat.Format String    ${checkbox_gioitinh_bn}    ${input_gioitinh}
     Click Element    ${ckb_gioitinh}
     Input Text    ${textbox_cannang_bn}     ${input_cannang}
     Input Text    ${textbox_nhap_cmt}     ${input_cmt}

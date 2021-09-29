@@ -10,5 +10,5 @@ ${button_thugon}    //article[contains(@class, 'boxLeft')]//a[contains(text(), '
 *** Keywords ***
 Select and input data to textsearch
     [Arguments]    ${input_search_in}    ${input_textsearch}
-    ${search_in_ma_sx}    Format String    ${text_search}    ${input_search_in}
+    ${search_in_ma_sx}    StringFormat.Format String    ${text_search}    ${input_search_in}
     Input Text    ${search_in_ma_sx}    ${input_textsearch}

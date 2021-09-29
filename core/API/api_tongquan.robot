@@ -31,7 +31,7 @@ Get result sale dashboard
     [Arguments]     ${endpoint}
     [Timeout]    3 minute
     ${date_current}   Get Current Date      result_format=%Y-%m-%d
-    ${endpoint_result}    Format String    ${endpoint}    ${BRANCH_ID}    ${date_current}
+    ${endpoint_result}    StringFormat.Format String    ${endpoint}    ${BRANCH_ID}    ${date_current}
     ${get_summary}   Get data from API    ${endpoint_result}    $.Total1Value
     ${get_summary_quanlity}   Get data from API    ${endpoint_result}    $.Total
     Return From Keyword    ${get_summary}    ${get_summary_quanlity}
@@ -39,7 +39,7 @@ Get result sale dashboard
 Get top 10 product in dashboard
     [Timeout]    3 minute
     ${date_current}   Get Current Date      result_format=%Y-%m-%d
-    ${endpoint_top10}    Format String    ${endpoint_top10_product_dashboard}    ${date_current}
+    ${endpoint_top10}    StringFormat.Format String    ${endpoint_top10_product_dashboard}    ${date_current}
     ${header}    Create Dictionary    Authorization=${bearertoken}
     ${params}    Create Dictionary    format=json
     Create Session    lolo    ${URL}    cookies=${resp.cookies}
@@ -61,7 +61,7 @@ Get list customer from birthday dashboard
 Get net revenue this month in dashboard
     [Timeout]    3 minute
     ${date_current}   Get Current Date      result_format=%Y-%m-%d
-    ${endpoint_dt}    Format String    ${endpoint_doanhthuthuan_theo_thang_dashoard}    ${date_current}
+    ${endpoint_dt}    StringFormat.Format String    ${endpoint_doanhthuthuan_theo_thang_dashoard}    ${date_current}
     ${header}    Create Dictionary    Authorization=${bearertoken}
     ${params}    Create Dictionary    format=json
     Create Session    lolo    ${URL}    cookies=${resp.cookies}
@@ -77,14 +77,14 @@ Get net revenue current date in dashboard
     [Timeout]    3 minute
     ${date_current}   Get Current Date      result_format=%Y-%m-%d
     ${day_current}   Get Current Date      result_format=%d
-    ${endpoint_dt}    Format String    ${endpoint_doanhthuthuan_theo_ngay_dashoard}    ${date_current}
+    ${endpoint_dt}    StringFormat.Format String    ${endpoint_doanhthuthuan_theo_ngay_dashoard}    ${date_current}
     ${header}    Create Dictionary    Authorization=${bearertoken}
     ${params}    Create Dictionary    format=json
     Create Session    lolo    ${URL}    cookies=${resp.cookies}
     ${resp1}=    RequestsLibrary.Get Request    lolo    ${endpoint_dt}    params=${params}    headers=${header}
     Should Be Equal As Strings    ${resp1.status_code}    200
     Log    ${resp1.json()}
-    ${jsonpath_dt_theo_ngay}    Format String    $[?(@.Subject=='{0}')].Total    ${day_current}
+    ${jsonpath_dt_theo_ngay}    StringFormat.Format String    $[?(@.Subject=='{0}')].Total    ${day_current}
     ${get_dt_thuan}    Get Value From Json    ${resp1.json()}    ${jsonpath_dt_theo_ngay}
     ${get_dt_thuan}   Replace floating point    ${get_dt_thuan}
     ${get_dt_thuan}     Replace sq blackets    ${get_dt_thuan}
@@ -94,14 +94,14 @@ Get net revenue current hour in dashboard
     [Timeout]    3 minute
     [Arguments]     ${hour}
     ${date_current}   Get Current Date      result_format=%Y-%m-%d
-    ${endpoint_dt}    Format String    ${endpoint_doanhthuthuan_theo_gio_dashoard}    ${date_current}
+    ${endpoint_dt}    StringFormat.Format String    ${endpoint_doanhthuthuan_theo_gio_dashoard}    ${date_current}
     ${header}    Create Dictionary    Authorization=${bearertoken}
     ${params}    Create Dictionary    format=json
     Create Session    lolo    ${URL}    cookies=${resp.cookies}
     ${resp1}=    RequestsLibrary.Get Request    lolo    ${endpoint_dt}    params=${params}    headers=${header}
     Should Be Equal As Strings    ${resp1.status_code}    200
     Log to Console    ${resp1.json()}
-    ${jsonpath_dt_theo_ngay}    Format String    $[?(@.Subject=='{0}')].Total    ${hour}
+    ${jsonpath_dt_theo_ngay}    StringFormat.Format String    $[?(@.Subject=='{0}')].Total    ${hour}
     ${get_dt_thuan}    Get Value From Json    ${resp1.json()}    ${jsonpath_dt_theo_ngay}
     ${get_dt_thuan}     Replace sq blackets    ${get_dt_thuan}
     Return From Keyword    ${get_dt_thuan}
@@ -111,14 +111,14 @@ Get net revenue current day in dashboard
     ${date_current}   Get Current Date      result_format=%Y-%m-%d
     ${day_current}    Get Current Date      result_format=%A
     ${day_current}    Run Keyword If    '${day_current}'=='Monday'    Set Variable    T2      ELSE IF     '${day_current}'=='Tuesday'    Set Variable    T3      ELSE IF   '${day_current}'=='Wednesday'    Set Variable    T4      ELSE IF     '${day_current}'=='Thursday'    Set Variable    T5      ELSE IF     '${day_current}'=='Friday'    Set Variable    T6      ELSE IF   '${day_current}'=='Saturday'    Set Variable    T7      ELSE     Set Variable    CN
-    ${endpoint_top10}    Format String    ${endpoint_doanhthuthuan_theo_thu_dashoard}    ${date_current}
+    ${endpoint_top10}    StringFormat.Format String    ${endpoint_doanhthuthuan_theo_thu_dashoard}    ${date_current}
     ${header}    Create Dictionary    Authorization=${bearertoken}
     ${params}    Create Dictionary    format=json
     Create Session    lolo    ${URL}    cookies=${resp.cookies}
     ${resp1}=    RequestsLibrary.Get Request    lolo    ${endpoint_top10}    params=${params}    headers=${header}
     Should Be Equal As Strings    ${resp1.status_code}    200
     Log to Console    ${resp1.json()}
-    ${jsonpath_dt_theo_ngay}    Format String    $[?(@.Subject=='{0}')].Total    ${day_current}
+    ${jsonpath_dt_theo_ngay}    StringFormat.Format String    $[?(@.Subject=='{0}')].Total    ${day_current}
     ${get_dt_thuan}    Get Value From Json    ${resp1.json()}    ${jsonpath_dt_theo_ngay}
     ${get_dt_thuan}     Replace sq blackets    ${get_dt_thuan}
     Return From Keyword    ${get_dt_thuan}

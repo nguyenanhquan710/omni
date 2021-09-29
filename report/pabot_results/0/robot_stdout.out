@@ -3,27 +3,29 @@ Testsuites
 ==============================================================================
 Testsuites.Omni channel                                                       
 ==============================================================================
-Testsuites.Omni channel.Shopee                                                
+Testsuites.Omni channel.Sendo                                                 
 ==============================================================================
-Testsuites.Omni channel.Shopee.Tool                                           
+Testsuites.Omni channel.Sendo.Tool                                            
 ==============================================================================
-Testsuites.Omni channel.Shopee.Tool.Sync Spe2                                 
+Testsuites.Omni channel.Sendo.Tool.Synsdo4                                    
 ==============================================================================
-Sync imei                                                             | PASS |
+Return lodate                                                         {'Message': 'Hàng hóa ?ã ???c t?o thành công', 'Data': [{'IdOld': 0, 'CrudGuid': '00000000000000000000000000000000', 'CategoryOld': 0, 'Id': 12099, 'Code': 'LDSD01', 'Name': 'test sync lodate Sendo', 'CategoryId': 10, 'AllowsSale': True, 'BasePrice': 55000, 'Tax': 0, 'RetailerId': 663083, 'isActive': True, 'CreatedDate': '2021-09-29T17:21:02.1075017+07:00', 'ProductType': 2, 'HasVariants': False, 'Unit': '', 'ConversionValue': 1, 'OrderTemplate': '', 'FullName': 'test sync lodate Sendo', 'IsLotSerialControl': False, 'IsRewardPoint': False, 'isDeleted': False, 'MasterCode': 'SPC001018', 'Revision': 'AAAAAAADv4o=', 'IsBatchExpireControl': True, 'Formula': [], 'ProductImages': [], 'PurchaseReturnDetails': [], 'ProductChild': [], 'ProductAttributes': [], 'ProductChildUnit': [], 'PriceBookDetails': [], 'ProductBranches': [], 'TableAndRooms': [], 'Manufacturings': [], 'ManufacturingDetails': [], 'DamageDetails': [], 'ProductSerials': [], 'ProductFormulaHistories': [], 'OrderSupplierDetails': [], 'ProductShelves': [], 'PrescriptionDetails': [], 'SamplePrescriptionDetails': []}]}
+| FAIL |
+Resolving variable '${resp.json()}' failed: JSONDecodeError: Expecting value: line 1 column 1 (char 0)
 ------------------------------------------------------------------------------
-Testsuites.Omni channel.Shopee.Tool.Sync Spe2                         | PASS |
-1 test, 1 passed, 0 failed
+Testsuites.Omni channel.Sendo.Tool.Synsdo4                            | FAIL |
+1 test, 0 passed, 1 failed
 ==============================================================================
-Testsuites.Omni channel.Shopee.Tool                                   | PASS |
-1 test, 1 passed, 0 failed
+Testsuites.Omni channel.Sendo.Tool                                    | FAIL |
+1 test, 0 passed, 1 failed
 ==============================================================================
-Testsuites.Omni channel.Shopee                                        | PASS |
-1 test, 1 passed, 0 failed
+Testsuites.Omni channel.Sendo                                         | FAIL |
+1 test, 0 passed, 1 failed
 ==============================================================================
-Testsuites.Omni channel                                               | PASS |
-1 test, 1 passed, 0 failed
+Testsuites.Omni channel                                               | FAIL |
+1 test, 0 passed, 1 failed
 ==============================================================================
-Testsuites                                                            | PASS |
-1 test, 1 passed, 0 failed
+Testsuites                                                            | FAIL |
+1 test, 0 passed, 1 failed
 ==============================================================================
 Output:  D:\work_space01\Omni_AutomationTest\report\pabot_results\0\output.xml

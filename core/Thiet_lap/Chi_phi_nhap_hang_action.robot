@@ -12,7 +12,7 @@ ${cell_after_switch_br}    //span[@class='k-input ng-scope'][contains(text(),'{0
 *** Keywords ***
 Select hinh thuc CPNH
     [Arguments]   ${input_hinhthuc}
-    ${cell_item_dropdown}   Format String    ${cell_item_dropdown_cpnh}    ${input_hinhthuc}
+    ${cell_item_dropdown}   StringFormat.Format String    ${cell_item_dropdown_cpnh}    ${input_hinhthuc}
     Wait Until Element Is Visible    ${dropdown_hinhthuc_cpnh}
     Click Element    ${dropdown_hinhthuc_cpnh}
     Wait Until Element Is Visible    ${cell_item_dropdown}
@@ -20,7 +20,7 @@ Select hinh thuc CPNH
 
 Select branch in CPNH
     [Arguments]   ${input_chinhanh}
-    ${cell_item_dropdown}   Format String    ${cell_item_dropdown_cpnh}    ${input_chinhanh}
+    ${cell_item_dropdown}   StringFormat.Format String    ${cell_item_dropdown_cpnh}    ${input_chinhanh}
     Wait Until Element Is Visible    ${checkbox_chinhanh_cpnh}
     Click Element    ${checkbox_chinhanh_cpnh}
     Wait Until Element Is Visible    ${textbox_chonchinhanh}

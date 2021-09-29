@@ -24,9 +24,9 @@ ${endpoint_order_by_ordercode}    /Orders?format=json&Includes=Branch&Includes=C
 Get order info
     [Arguments]    ${input_ma_dh}
     [Timeout]    5 minutes
-    ${jsonpath_id_order}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
+    ${jsonpath_id_order}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
     ${get_id_order}    Get data from API    ${endpoint_order}    ${jsonpath_id_order}
-    ${endpoint_order_detail}    Format String    ${endpoint_order_detail}    ${get_id_order}
+    ${endpoint_order_detail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_order}
     ${get_ma_kh_in_order}    Get data from API    ${endpoint_order_detail}    $.Customer.Code
     ${get_trangthai_in_order}    Get data from API    ${endpoint_order_detail}    $.StatusValue
     ${get_chinhanh_in_order}    Get data from API    ${endpoint_order_detail}    $.BranchId
@@ -38,15 +38,15 @@ Get order info
 Get list order summary by order code
     [Arguments]    ${input_ma_dh}
     [Timeout]    3 minutes
-    ${jsonpath_id_order}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
+    ${jsonpath_id_order}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
     ${get_id_order}    Get data from API    ${endpoint_order}    ${jsonpath_id_order}
-    ${endpoint_order_detail}    Format String    ${endpoint_order_detail}    ${get_id_order}
+    ${endpoint_order_detail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_order}
     ${get_list_ma_hh_in_order}    Get raw data from API    ${endpoint_order_detail}    $.OrderDetails..Code
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_pr}
     ${list_tong_dh}    Create List
     FOR    ${ma_hh}    IN    @{get_list_ma_hh_in_order}
-        ${jsonpath_tong_dh}    Format String    $..Data[?(@.Code == '{0}')].Reserved    ${ma_hh}
+        ${jsonpath_tong_dh}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Reserved    ${ma_hh}
         ${get_tong_dh}    Get data from response json    ${get_resp}    ${jsonpath_tong_dh}
         ${get_ordersummary}    Convert To Number    ${get_tong_dh}
         Append To List    ${list_tong_dh}    ${get_ordersummary}
@@ -56,12 +56,12 @@ Get list order summary by order code
 Get order summary by order code
     [Arguments]    ${input_ma_dh}
     [Timeout]    3 minutes
-    ${jsonpath_id_order}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
+    ${jsonpath_id_order}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
     ${get_id_order}    Get data from API    ${endpoint_order}    ${jsonpath_id_order}
-    ${endpoint_order_detail}    Format String    ${endpoint_order_detail}    ${get_id_order}
+    ${endpoint_order_detail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_order}
     ${ma_hh}    Get data from API    ${endpoint_order_detail}    $.OrderDetails..Code
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
-    ${jsonpath_tong_dh}    Format String    $..Data[?(@.Code == '{0}')].Reserved    ${ma_hh}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${jsonpath_tong_dh}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Reserved    ${ma_hh}
     ${get_tong_dh}    Get data from API    ${endpoint_pr}    ${jsonpath_tong_dh}
     ${get_ordersummary}    Convert To Number    ${get_tong_dh}
     Return From Keyword    ${get_ordersummary}
@@ -97,14 +97,14 @@ Get list order summary after create invoice
 Get order detail info with multi products
     [Arguments]    ${input_ma_dh}    ${input_ma_sp}
     [Timeout]    5 minutes
-    ${jsonpath_id_order}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
+    ${jsonpath_id_order}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
     ${get_id_order}    Get data from API    ${endpoint_order}    ${jsonpath_id_order}
-    ${endpoint_order_detail}    Format String    ${endpoint_order_detail}    ${get_id_order}
-    ${jsonpath_ten_hh}    Format String    $.OrderDetails[?(@.Product.Code == '{0}')]..Name    ${input_ma_sp}
-    ${jsonpath_soluong_hh}    Format String    $.OrderDetails[?(@.Product.Code == '{0}')]..Quantity    ${input_ma_sp}
-    ${jsonpath_discount_hh}    Format String    $.OrderDetails[?(@.Product.Code == '{0}')]..Discount    ${input_ma_sp}
-    ${jsonpath_giaban_hh}    Format String    $.OrderDetails[?(@.Product.Code == '{0}')]..Price    ${input_ma_sp}
-    ${jsonpath_thanhtien_hh}    Format String    $.OrderDetails[?(@.Product.Code == '{0}')]..SubTotal    ${input_ma_sp}
+    ${endpoint_order_detail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_order}
+    ${jsonpath_ten_hh}    StringFormat.Format String    $.OrderDetails[?(@.Product.Code == '{0}')]..Name    ${input_ma_sp}
+    ${jsonpath_soluong_hh}    StringFormat.Format String    $.OrderDetails[?(@.Product.Code == '{0}')]..Quantity    ${input_ma_sp}
+    ${jsonpath_discount_hh}    StringFormat.Format String    $.OrderDetails[?(@.Product.Code == '{0}')]..Discount    ${input_ma_sp}
+    ${jsonpath_giaban_hh}    StringFormat.Format String    $.OrderDetails[?(@.Product.Code == '{0}')]..Price    ${input_ma_sp}
+    ${jsonpath_thanhtien_hh}    StringFormat.Format String    $.OrderDetails[?(@.Product.Code == '{0}')]..SubTotal    ${input_ma_sp}
     ${get_ten_hh_in_order}    Get data from API    ${endpoint_order_detail}    ${jsonpath_ten_hh}
     ${get_soluong_in_order}    Get data from API    ${endpoint_order_detail}    ${jsonpath_soluong_hh}
     ${get_discount_hh}    Get data from API    ${endpoint_order_detail}    ${jsonpath_discount_hh}
@@ -115,10 +115,10 @@ Get order detail info with multi products
 Get order info incase discount by order code
     [Arguments]    ${input_ma_dh}
     [Timeout]    3 minutes
-    ${jsonpath_ghichu}    Format String    $..Data[?(@.Code == '{0}')].Description    ${input_ma_dh}
-    ${jsonpath_id_dh}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
+    ${jsonpath_ghichu}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Description    ${input_ma_dh}
+    ${jsonpath_id_dh}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
     ${get_id_dh}    Get data from API    ${endpoint_order}    ${jsonpath_id_dh}
-    ${endpoint_orderdetail}    Format String    ${endpoint_order_detail}    ${get_id_dh}
+    ${endpoint_orderdetail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_dh}
     ${get_resp}    Get Request and return body    ${endpoint_orderdetail}
     ${get_ma_kh}    Get data from response json    ${get_resp}    $.Customer.Code
     ${get_TTDH}    Get data from response json    ${get_resp}    $.Status
@@ -134,9 +134,9 @@ Get order info incase discount by order code
 Get order info incase discount not note by order code
     [Arguments]    ${input_ma_dh}
     [Timeout]    3 minutes
-    ${jsonpath_id_dh}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
+    ${jsonpath_id_dh}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
     ${get_id_dh}    Get data from API    ${endpoint_order}    ${jsonpath_id_dh}
-    ${endpoint_orderdetail}    Format String    ${endpoint_order_detail}    ${get_id_dh}
+    ${endpoint_orderdetail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_dh}
     ${get_resp}    Get Request and return body    ${endpoint_orderdetail}
     ${get_ma_kh}    Get data from response json    ${get_resp}    $.Customer.Code
     ${get_TTDH}    Get data from response json    ${get_resp}    $.Status
@@ -151,27 +151,27 @@ Get order info incase discount not note by order code
 Get ma phieu thanh toan dat hang frm API
     [Arguments]    ${input_ma_dh}
     [Timeout]    3 minutes
-    ${jsonpath_id_dh}    Format String    $..Data[?(@.Code == "{0}")].Id    ${input_ma_dh}
+    ${jsonpath_id_dh}    StringFormat.Format String    $..Data[?(@.Code == "{0}")].Id    ${input_ma_dh}
     ${get_id_dh}    Get data from API    ${endpoint_order}    ${jsonpath_id_dh}
-    ${endpoint_order_payment}    Format String    ${endpoint_order_payment}    ${get_id_dh}
+    ${endpoint_order_payment}    StringFormat.Format String    ${endpoint_order_payment}    ${get_id_dh}
     ${get_ma_phieutt}    Get data from API    ${endpoint_order_payment}    $..Code
     Return From Keyword    ${get_ma_phieutt}
 
 Get list product frm API
     [Arguments]    ${input_ma_dh}
     [Timeout]    3 minutes
-    ${jsonpath_id_order}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
+    ${jsonpath_id_order}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
     ${get_id_order }    Get data from API    ${endpoint_order}    ${jsonpath_id_order}
-    ${endpoint_orderdetail}    Format String    ${endpoint_order_detail}    ${get_id_order }
+    ${endpoint_orderdetail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_order }
     ${get_list_hh_in_order}    Get raw data from API    ${endpoint_orderdetail}    $.OrderDetails..Code
     Return From Keyword    ${get_list_hh_in_order}
 
 Get list product and quantity frm API
     [Arguments]    ${input_ma_dh}
     [Timeout]    3 minutes
-    ${jsonpath_id_order}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
+    ${jsonpath_id_order}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
     ${get_id_order }    Get data from API    ${endpoint_order}    ${jsonpath_id_order}
-    ${endpoint_orderdetail}    Format String    ${endpoint_order_detail}    ${get_id_order }
+    ${endpoint_orderdetail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_order }
     ${get_list_hh_in_order}    Get raw data from API    ${endpoint_orderdetail}    $.OrderDetails..Code
     ${get_list_sl_in_order}    Get raw data from API    ${endpoint_orderdetail}    $.OrderDetails..Quantity
     ${get_list_sl_in_order}    Convert String to List    ${get_list_sl_in_order}
@@ -184,17 +184,17 @@ Get list quantity - sub total - order summary - ending stock frm API
     ${list_soluong_in_dh}    Create List
     ${list_order_summary}    Create List
     ${list_onhand}    Create List
-    ${jsonpath_id_order}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
+    ${jsonpath_id_order}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
     ${get_id_order}   Get data from API    ${endpoint_order}    ${jsonpath_id_order}
-    ${endpoint_order_detail}    Format String    ${endpoint_order_detail}    ${get_id_order}
-    ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_order_detail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_order}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp_orderdetail}    Get Request and return body    ${endpoint_order_detail}
     ${get_resp_danhmuc_hh}    Get Request and return body    ${endpoint_danhmuc_hh_co_dvt}
     FOR    ${input_ma_hh}    IN    @{list_product}
-        ${jsonpath_sub_total}    Format String    $.OrderDetails[?(@.Product.Code == '{0}')].SubTotal    ${input_ma_hh}
-        ${jsonpath_quantity}    Format String    $.OrderDetails[?(@.Product.Code == '{0}')].Quantity    ${input_ma_hh}
-        ${jsonpath_tong_dh}    Format String    $..Data[?(@.Code=="{0}")].Reserved    ${input_ma_hh}
-        ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_ma_hh}
+        ${jsonpath_sub_total}    StringFormat.Format String    $.OrderDetails[?(@.Product.Code == '{0}')].SubTotal    ${input_ma_hh}
+        ${jsonpath_quantity}    StringFormat.Format String    $.OrderDetails[?(@.Product.Code == '{0}')].Quantity    ${input_ma_hh}
+        ${jsonpath_tong_dh}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Reserved    ${input_ma_hh}
+        ${jsonpath_ton}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].OnHand    ${input_ma_hh}
         ${get_thanhtien_in_dh}    Get data from response json    ${get_resp_orderdetail}    ${jsonpath_sub_total}
         ${get_soluong_in_dh}    Get data from response json    ${get_resp_orderdetail}    ${jsonpath_quantity}
         ${get_tong_dh}    Get data from response json    ${get_resp_danhmuc_hh}    ${jsonpath_tong_dh}
@@ -215,17 +215,17 @@ Get list quantity - price - order summary - ending stock frm API
     ${list_baseprice}    Create List
     ${list_order_summary}    Create List
     ${list_onhand}    Create List
-    ${jsonpath_id_order}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
+    ${jsonpath_id_order}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
     ${get_id_order}    Get data from API    ${endpoint_order}    ${jsonpath_id_order}
-    ${endpoint_order_detail}    Format String    ${endpoint_order_detail}    ${get_id_order}
-    ${endpoint_pr}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_order_detail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_order}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp_orderdetail}    Get Request and return body    ${endpoint_order_detail}
     ${get_resp_product}    Get Request and return body    ${endpoint_pr}
     FOR    ${item_product}    IN    @{list_product}
-        ${jsonpath_quantity}    Format String    $.OrderDetails[?(@.Product.Code == '{0}')].Quantity    ${item_product}
-        ${jsonpath_giaban}    Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${item_product}
-        ${jsonpath_tong_dh}    Format String    $..Data[?(@.Code == '{0}')].Reserved    ${item_product}
-        ${jsonpath_ton}    Format String    $..Data[?(@.Code=="{0}")].OnHand    ${item_product}
+        ${jsonpath_quantity}    StringFormat.Format String    $.OrderDetails[?(@.Product.Code == '{0}')].Quantity    ${item_product}
+        ${jsonpath_giaban}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${item_product}
+        ${jsonpath_tong_dh}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Reserved    ${item_product}
+        ${jsonpath_ton}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].OnHand    ${item_product}
         ${get_soluong_in_dh}    Get data from response json    ${get_resp_orderdetail}    ${jsonpath_quantity}
         ${giaban}    Get data from response json    ${get_resp_product}    ${jsonpath_giaban}
         ${get_tong_dh}    Get data from response json    ${get_resp_product}    ${jsonpath_tong_dh}
@@ -242,10 +242,10 @@ Get list quantity - price - order summary - ending stock frm API
 Get quantity frm API
     [Arguments]    ${input_ma_dh}    ${input_ma_hh}
     [Timeout]    3 minutes
-    ${jsonpath_quantity}    Format String    $.OrderDetails[?(@.Product.Code == '{0}')].Quantity    ${input_ma_hh}
-    ${jsonpath_id_order}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
+    ${jsonpath_quantity}    StringFormat.Format String    $.OrderDetails[?(@.Product.Code == '{0}')].Quantity    ${input_ma_hh}
+    ${jsonpath_id_order}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
     ${get_id_order}    Get data from API    ${endpoint_order}    ${jsonpath_id_order}
-    ${endpoint_order_detail}    Format String    ${endpoint_order_detail}    ${get_id_order}
+    ${endpoint_order_detail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_order}
     ${get_resp_orderdetail}    Get Request and return body    ${endpoint_order_detail}
     ${get_soluong_in_dh}    Get data from response json    ${get_resp_orderdetail}    ${jsonpath_quantity}
     Return From Keyword    ${get_soluong_in_dh}
@@ -253,10 +253,10 @@ Get quantity frm API
 Get ghi chu and list product frm API
     [Arguments]    ${input_ma_dh}
     [Timeout]    3 minutes
-    ${jsonpath_ghichu}    Format String    $..Data[?(@.Code == '{0}')].Description    ${input_ma_dh}
-    ${jsonpath_id_order}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
+    ${jsonpath_ghichu}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Description    ${input_ma_dh}
+    ${jsonpath_id_order}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
     ${get_id_order }    Get data from API    ${endpoint_order}    ${jsonpath_id_order}
-    ${endpoint_orderdetail}    Format String    ${endpoint_order_detail}    ${get_id_order }
+    ${endpoint_orderdetail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_order }
     ${get_list_hh_in_order}    Get raw data from API    ${endpoint_orderdetail}    $.OrderDetails..Code
     ${get_ghichu}    Get data from API    ${endpoint_order}    ${jsonpath_ghichu}
     Return From Keyword    ${get_list_hh_in_order}    ${get_ghichu}
@@ -265,15 +265,15 @@ Get ghi chu - list product - list quantity by order code
     [Arguments]    ${input_ma_dh}   ${list_hh}
     [Timeout]    3 minutes
     ${list_sl_in_dh}    Create List
-    ${jsonpath_ghichu}    Format String    $..Data[?(@.Code == '{0}')].Description    ${input_ma_dh}
-    ${jsonpath_id_order}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
+    ${jsonpath_ghichu}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Description    ${input_ma_dh}
+    ${jsonpath_id_order}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
     ${get_id_order }    Get data from API    ${endpoint_order}    ${jsonpath_id_order}
-    ${endpoint_orderdetail}    Format String    ${endpoint_order_detail}    ${get_id_order }
+    ${endpoint_orderdetail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_order }
     ${get_resp}    Get Request and return body    ${endpoint_order_detail}
     ${get_list_hh_in_order}    Get raw data from response json    ${get_resp}    $.OrderDetails..Code
     ${get_ghichu}    Get data from response json    ${get_resp}    ${jsonpath_ghichu}
     FOR    ${input_ma_hh}    IN    @{list_hh}
-        ${jsonpath_quantity}    Format String    $.OrderDetails[?(@.Product.Code == '{0}')].Quantity    ${input_ma_hh}
+        ${jsonpath_quantity}    StringFormat.Format String    $.OrderDetails[?(@.Product.Code == '{0}')].Quantity    ${input_ma_hh}
         ${get_soluong_in_dh}    Get data from response json    ${get_resp}    ${jsonpath_quantity}
         ${get_soluong_in_dh}    Convert To Number    ${get_soluong_in_dh}
         ${get_soluong_in_dh}    Replace floating point    ${get_soluong_in_dh}
@@ -285,10 +285,10 @@ Get ghi chu - list product - list quantity by order code
 Get order info have note by order code
     [Arguments]    ${input_ma_dh}
     [Timeout]    3 minutes
-    ${jsonpath_ghichu}    Format String    $..Data[?(@.Code == '{0}')].Description    ${input_ma_dh}
-    ${jsonpath_id_dh}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
+    ${jsonpath_ghichu}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Description    ${input_ma_dh}
+    ${jsonpath_id_dh}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
     ${get_id_dh}    Get data from API    ${endpoint_order}    ${jsonpath_id_dh}
-    ${endpoint_order_detail}    Format String    ${endpoint_order_detail}    ${get_id_dh}
+    ${endpoint_order_detail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_dh}
     ${get_resp_orderdetail}    Get Request and return body    ${endpoint_order_detail}
     ${get_ma_kh}    Get data from response json    ${get_resp_orderdetail}    $.Customer.Code
     ${get_TTDH}    Get data from response json    ${get_resp_orderdetail}    $.Status
@@ -300,10 +300,10 @@ Get order info have note by order code
 Get order info have note incase discount by order code
     [Arguments]    ${input_ma_dh}
     [Timeout]    3 minutes
-    ${jsonpath_ghichu}    Format String    $..Data[?(@.Code == '{0}')].Description    ${input_ma_dh}
-    ${jsonpath_id_dh}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
+    ${jsonpath_ghichu}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Description    ${input_ma_dh}
+    ${jsonpath_id_dh}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
     ${get_id_dh}    Get data from API    ${endpoint_order}    ${jsonpath_id_dh}
-    ${endpoint_orderdetail}    Format String    ${endpoint_order_detail}    ${get_id_dh}
+    ${endpoint_orderdetail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_dh}
     ${get_resp_orderdetail}    Get Request and return body    ${endpoint_orderdetail}
     ${get_ma_kh}    Get data from response json    ${get_resp_orderdetail}    $.Customer.Code
     ${get_TTDH}    Get data from response json    ${get_resp_orderdetail}    $.Status
@@ -320,15 +320,15 @@ Get list gia ban from PriceBook api
     [Arguments]    ${input_ten_banggia}    ${list_product}
     [Timeout]    3 minutes
     ${list_newprice}    Create List
-    ${jsonpath_id_banggia}    Format String    $..Data[?(@.Name == '{0}')].Id    ${input_ten_banggia}
+    ${jsonpath_id_banggia}    StringFormat.Format String    $..Data[?(@.Name == '{0}')].Id    ${input_ten_banggia}
     ${get_id_banggia}    Get data from API    ${endpoint_pricebook}    ${jsonpath_id_banggia}
-    ${enpoint_pricebook}    Format String    ${endpoint_pricebook_detail}    ${get_id_banggia}
-    ${endpont_product}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BranchID}
+    ${enpoint_pricebook}    StringFormat.Format String    ${endpoint_pricebook_detail}    ${get_id_banggia}
+    ${endpont_product}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BranchID}
     ${get_resp_pr}    Get Request and return body    ${endpont_product}
     ${get_resp}    Get Request and return body    ${enpoint_pricebook}
     FOR    ${input_ma_hh}    IN    @{list_product}
-        ${jsonpath_giaban}    Format String    $..Data[?(@.Code == '{0}')].Pb1    ${input_ma_hh}
-        ${jsonpath_baseprice}    Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${input_ma_hh}
+        ${jsonpath_giaban}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Pb1    ${input_ma_hh}
+        ${jsonpath_baseprice}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${input_ma_hh}
         ${get_giaban}    Get data from response json    ${get_resp}    ${jsonpath_giaban}
         ${get_giaban}    Run Keyword If    "${get_giaban}" == "0"    Get data from response json    ${get_resp_pr}    ${jsonpath_baseprice}
         ...    ELSE    Set Variable    ${get_giaban}
@@ -353,13 +353,13 @@ Validate price when change pricebook
 Get new price after change pricebook
     [Arguments]    ${input_ma_hh}    ${input_ma_dh}
     [Timeout]    3 minutes
-    ${jsonpath_id_hh}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_hh}
-    ${jsonpath_id_dh}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
-    ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${jsonpath_id_hh}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_hh}
+    ${jsonpath_id_dh}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_id_hh}    Get data from API    ${endpoint_danhmuc_hh_co_dvt}    ${jsonpath_id_hh}
     ${get_id_dh}    Get data from API    ${endpoint_order}    ${jsonpath_id_dh}
-    ${result_endpoint_order_detail}    Format String    ${endpoint_order_detail}    ${get_id_dh}
-    ${jsonpath_giaban}    Format String    $..OrderDetails[?(@.ProductId == {0})].Price    ${get_id_hh}
+    ${result_endpoint_order_detail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_dh}
+    ${jsonpath_giaban}    StringFormat.Format String    $..OrderDetails[?(@.ProductId == {0})].Price    ${get_id_hh}
     ${get_giaban}    Get data from API    ${result_endpoint_order_detail}    ${jsonpath_giaban}
     ${get_giaban}    Replace floating point    ${get_giaban}
     Return From Keyword    ${get_giaban}
@@ -367,11 +367,11 @@ Get new price after change pricebook
 Get invoice history frm Order
     [Arguments]    ${input_ma_dh}    ${input_ma_hd}
     [Timeout]    3 minutes
-    ${jsonpath_id_order}    Format String    $.Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
-    ${jsonpath_giatri}    Format String    $.Data[?(@.Code == "{0}")].Total    ${input_ma_hd}
-    ${jsonpath_trangthai}    Format String    $.Data[?(@.Code == "{0}")].Status    ${input_ma_hd}
+    ${jsonpath_id_order}    StringFormat.Format String    $.Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
+    ${jsonpath_giatri}    StringFormat.Format String    $.Data[?(@.Code == "{0}")].Total    ${input_ma_hd}
+    ${jsonpath_trangthai}    StringFormat.Format String    $.Data[?(@.Code == "{0}")].Status    ${input_ma_hd}
     ${get_id_order}    Get data from API    ${endpoint_order}    ${jsonpath_id_order}
-    ${endpoint_invoice_history}    Format String    ${endpoint_invoice_history}    ${get_id_order}
+    ${endpoint_invoice_history}    StringFormat.Format String    ${endpoint_invoice_history}    ${get_id_order}
     ${get_resp}    Get Request and return body    ${endpoint_invoice_history}
     ${get_giatri}    Get data from response json    ${get_resp}    ${jsonpath_giatri}
     ${get_trangthai}    Get data from response json    ${get_resp}    ${jsonpath_trangthai}
@@ -387,11 +387,11 @@ Validate invoice history frm Order
 Get list product and quantity of invoice frm Order API
     [Arguments]    ${input_ma_dh}
     [Timeout]    3 minutes
-    ${jsonpath_id_order}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
+    ${jsonpath_id_order}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
     ${get_id_order }    Get data from API    ${endpoint_order}    ${jsonpath_id_order}
-    ${endpoint_orderdetail}    Format String    ${endpoint_order_detail}    ${get_id_order }
+    ${endpoint_orderdetail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_order }
     ${get_id_hd}    Get data from API    ${endpoint_orderdetail}    $.Invoices..Id
-    ${endpoint_invoice_detail}    Format String    ${endpoint_invoice_detail}    ${get_id_hd}
+    ${endpoint_invoice_detail}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_id_hd}
     ${get_list_hh_in_invoice}    Get raw data from API    ${endpoint_invoice_detail}    $.InvoiceDetails..Code
     ${get_list_sl_in_invoice}    Get raw data from API    ${endpoint_invoice_detail}    $.InvoiceDetails..Quantity
     Return From Keyword    ${get_list_hh_in_invoice}    ${get_list_sl_in_invoice}
@@ -499,9 +499,9 @@ Get list order summary - total sale - ending stocks incase discount and newprice
 Get list invoice and total payment frm Order api
     [Arguments]    ${input_ma_dh}
     [Timeout]    3 minutes
-    ${jsonpath_id_order}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
+    ${jsonpath_id_order}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
     ${get_id_order }    Get data from API    ${endpoint_order}    ${jsonpath_id_order}
-    ${endpoint_orderdetail}    Format String    ${endpoint_order_detail}    ${get_id_order }
+    ${endpoint_orderdetail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_order }
     ${get_resp}    Get Request and return body    ${endpoint_orderdetail}
     ${get_list_id_hd}    Get raw data from response json    ${get_resp}    $.Invoices..Id
     ${get_list_khachdatra_in_hd}    Get raw data from response json    ${get_resp}    $.Invoices..TotalPayment
@@ -510,9 +510,9 @@ Get list invoice and total payment frm Order api
 Get list invoice code frm Order api
     [Arguments]    ${input_ma_dh}
     [Timeout]    3 minutes
-    ${jsonpath_id_order}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
+    ${jsonpath_id_order}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
     ${get_id_order }    Get data from API    ${endpoint_order}    ${jsonpath_id_order}
-    ${endpoint_orderdetail}    Format String    ${endpoint_order_detail}    ${get_id_order }
+    ${endpoint_orderdetail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_order }
     ${get_resp}    Get Request and return body    ${endpoint_orderdetail}
     ${get_list_id_hd}    Get raw data from response json    ${get_resp}    $.Invoices..Code
     Return From Keyword    ${get_list_id_hd}
@@ -521,7 +521,7 @@ Get list invoice code frm Order api
 Get list product frm list invoice frm Order api
     [Arguments]    ${get_id_hd}    ${list_hh_in_hd}
     [Timeout]    3 minutes
-    ${endpoint_invoice_detail}    Format String    ${endpoint_invoice_detail}    ${get_id_hd}
+    ${endpoint_invoice_detail}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_id_hd}
     ${get_resp}    Get Request and return body    ${endpoint_invoice_detail}
     ${get_list_hh_in_invoice}    Get raw data from response json    ${get_resp}    $.InvoiceDetails..Code
     ${get_list_hh_in_hd}    Combine Lists    ${get_list_hh_in_invoice}    ${list_hh_in_hd}
@@ -530,18 +530,18 @@ Get list product frm list invoice frm Order api
 Get order code frm API
     [Arguments]    ${input_ma_kh}
     [Timeout]    3 minutes
-    ${jsonpath_id_kh}    Format String    $.Data[?(@.Code == '{0}')].Id    ${input_ma_kh}
+    ${jsonpath_id_kh}    StringFormat.Format String    $.Data[?(@.Code == '{0}')].Id    ${input_ma_kh}
     ${get_id_kh}    Get data from API    ${endpoint_khachhang}    ${jsonpath_id_kh}
-    ${endpoint_tab_lichsu_dathang}    Format String    ${endpoint_tab_lichsu_dathang}    ${get_id_kh}
+    ${endpoint_tab_lichsu_dathang}    StringFormat.Format String    ${endpoint_tab_lichsu_dathang}    ${get_id_kh}
     ${get_ma_dh}    Get data from API    ${endpoint_tab_lichsu_dathang}    $.Data[0].Code
     Return From Keyword    ${get_ma_dh}
 
 Get list thanh tien frm Order API
     [Arguments]    ${input_ma_dh}
     [Timeout]    3 minutes
-    ${jsonpath_id_dh}    Format String    $.Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
+    ${jsonpath_id_dh}    StringFormat.Format String    $.Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
     ${get_id_dh}    Get data from API    ${endpoint_order}    ${jsonpath_id_dh}
-    ${endpoint_order_detail}    Format String    ${endpoint_order_detail}    ${get_id_dh}
+    ${endpoint_order_detail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_dh}
     ${get_list_thanhtien}    Get raw data from API    ${endpoint_order_detail}    $.OrderDetails..SubTotal
     Return From Keyword    ${get_list_thanhtien}
 
@@ -598,9 +598,9 @@ Validate info product with % discount
 Get total payment and status by order code
     [Arguments]    ${input_ma_dh}
     [Timeout]    3 minutes
-    ${jsonpath_id_dh}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
+    ${jsonpath_id_dh}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
     ${get_id_dh}    Get data from API    ${endpoint_order}    ${jsonpath_id_dh}
-    ${endpoint_orderdetail}    Format String    ${endpoint_order_detail}    ${get_id_dh}
+    ${endpoint_orderdetail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_dh}
     ${get_resp}    Get Request and return body    ${endpoint_orderdetail}
     ${get_tongcong}    Get data from response json    ${get_resp}    $.Total
     ${get_TTDH}    Get data from response json    ${get_resp}    $.Status
@@ -609,9 +609,9 @@ Get total payment and status by order code
 Get paid value frm API
     [Arguments]    ${input_ma_dh}
     [Timeout]    3 minutes
-    ${jsonpath_id_dh}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
+    ${jsonpath_id_dh}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
     ${get_id_dh}    Get data from API    ${endpoint_order}    ${jsonpath_id_dh}
-    ${endpoint_orderdetail}    Format String    ${endpoint_order_detail}    ${get_id_dh}
+    ${endpoint_orderdetail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_dh}
     ${get_resp}    Get Request and return body    ${endpoint_orderdetail}
     ${get_khachdatra}    Get data from response json    ${get_resp}    $.TotalPayment
     ${get_tongtienhang}    Get data from response json    ${get_resp}    $.Total
@@ -620,13 +620,13 @@ Get paid value frm API
 Get order code and paid value frm API
     [Arguments]    ${input_ma_kh}
     [Timeout]    3 minutes
-    ${jsonpath_id_kh}    Format String    $.Data[?(@.Code == '{0}')].Id    ${input_ma_kh}
+    ${jsonpath_id_kh}    StringFormat.Format String    $.Data[?(@.Code == '{0}')].Id    ${input_ma_kh}
     ${get_id_kh}    Get data from API    ${endpoint_khachhang}    ${jsonpath_id_kh}
-    ${endpoint_tab_lichsu_dathang}    Format String    ${endpoint_tab_lichsu_dathang}    ${get_id_kh}
+    ${endpoint_tab_lichsu_dathang}    StringFormat.Format String    ${endpoint_tab_lichsu_dathang}    ${get_id_kh}
     ${get_ma_dh}    Get data from API    ${endpoint_tab_lichsu_dathang}    $.Data[0].Code
-    ${jsonpath_id_dh}    Format String    $..Data[?(@.Code == '{0}')].Id    ${get_ma_dh}
+    ${jsonpath_id_dh}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${get_ma_dh}
     ${get_id_dh}    Get data from API    ${endpoint_order}    ${jsonpath_id_dh}
-    ${endpoint_orderdetail}    Format String    ${endpoint_order_detail}    ${get_id_dh}
+    ${endpoint_orderdetail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_dh}
     ${get_resp}    Get Request and return body    ${endpoint_orderdetail}
     ${get_khachdatra}    Get data from response json    ${get_resp}    $.TotalPayment
     ${get_tongtienhang}    Get data from response json    ${get_resp}    $.Total
@@ -635,13 +635,13 @@ Get order code and paid value frm API
 Get order code - paid - discount value frm API
     [Arguments]    ${input_ma_kh}
     [Timeout]    3 minutes
-    ${jsonpath_id_kh}    Format String    $.Data[?(@.Code == '{0}')].Id    ${input_ma_kh}
+    ${jsonpath_id_kh}    StringFormat.Format String    $.Data[?(@.Code == '{0}')].Id    ${input_ma_kh}
     ${get_id_kh}    Get data from API    ${endpoint_khachhang}    ${jsonpath_id_kh}
-    ${endpoint_tab_lichsu_dathang}    Format String    ${endpoint_tab_lichsu_dathang}    ${get_id_kh}
+    ${endpoint_tab_lichsu_dathang}    StringFormat.Format String    ${endpoint_tab_lichsu_dathang}    ${get_id_kh}
     ${get_ma_dh}    Get data from API    ${endpoint_tab_lichsu_dathang}    $.Data[0].Code
-    ${jsonpath_id_dh}    Format String    $..Data[?(@.Code == '{0}')].Id    ${get_ma_dh}
+    ${jsonpath_id_dh}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${get_ma_dh}
     ${get_id_dh}    Get data from API    ${endpoint_order}    ${jsonpath_id_dh}
-    ${endpoint_orderdetail}    Format String    ${endpoint_order_detail}    ${get_id_dh}
+    ${endpoint_orderdetail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_dh}
     ${get_resp}    Get Request and return body    ${endpoint_orderdetail}
     ${get_khachdatra}    Get data from response json    ${get_resp}    $.TotalPayment
     ${get_giamgia_vnd_hd}    Get data from response json    ${get_resp}    $.Discount
@@ -656,14 +656,14 @@ Get list quantity and discount by order code
     [Timeout]    3 minutes
     ${list_discount_product_in_dh}    Create List
     ${list_sl_in_dh}    Create List
-    ${jsonpath_id_order}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
+    ${jsonpath_id_order}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
     ${get_id_order}    Get data from API    ${endpoint_order}    ${jsonpath_id_order}
-    ${endpoint_order_detail}    Format String    ${endpoint_order_detail}    ${get_id_order}
+    ${endpoint_order_detail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_order}
     ${get_resp}    Get Request and return body    ${endpoint_order_detail}
     FOR    ${input_ma_hh}    IN    @{list_hh}
-        ${jsonpath_quantity}    Format String    $.OrderDetails[?(@.Product.Code == '{0}')].Quantity    ${input_ma_hh}
-        ${jsonpath_discount}    Format String    $.OrderDetails[?(@.Product.Code == '{0}')].Discount    ${input_ma_hh}
-        ${jsonpath_discount_%}    Format String    $.OrderDetails[?(@.Product.Code == '{0}')].DiscountRatio    ${input_ma_hh}
+        ${jsonpath_quantity}    StringFormat.Format String    $.OrderDetails[?(@.Product.Code == '{0}')].Quantity    ${input_ma_hh}
+        ${jsonpath_discount}    StringFormat.Format String    $.OrderDetails[?(@.Product.Code == '{0}')].Discount    ${input_ma_hh}
+        ${jsonpath_discount_%}    StringFormat.Format String    $.OrderDetails[?(@.Product.Code == '{0}')].DiscountRatio    ${input_ma_hh}
         ${get_soluong_in_dh}    Get data from response json    ${get_resp}    ${jsonpath_quantity}
         ${get_soluong_in_dh}    Convert To Number    ${get_soluong_in_dh}
         ${get_discount_in_dh}    Get data from response json    ${get_resp}    ${jsonpath_discount}
@@ -682,12 +682,12 @@ Get list quantity by order code
     [Arguments]    ${input_ma_dh}    ${list_hh}
     [Timeout]    3 minutes
     ${list_sl_in_dh}    Create List
-    ${jsonpath_id_order}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
+    ${jsonpath_id_order}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
     ${get_id_order}    Get data from API    ${endpoint_order}    ${jsonpath_id_order}
-    ${endpoint_order_detail}    Format String    ${endpoint_order_detail}    ${get_id_order}
+    ${endpoint_order_detail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_order}
     ${get_resp}    Get Request and return body    ${endpoint_order_detail}
     FOR    ${input_ma_hh}    IN    @{list_hh}
-        ${jsonpath_quantity}    Format String    $.OrderDetails[?(@.Product.Code == '{0}')].Quantity    ${input_ma_hh}
+        ${jsonpath_quantity}    StringFormat.Format String    $.OrderDetails[?(@.Product.Code == '{0}')].Quantity    ${input_ma_hh}
         ${get_soluong_in_dh}    Get data from response json    ${get_resp}    ${jsonpath_quantity}
         ${get_soluong_in_dh}    Convert To Number    ${get_soluong_in_dh}
         ${get_soluong_in_dh}    Replace floating point    ${get_soluong_in_dh}
@@ -701,15 +701,15 @@ Get list quantity - order summary frm API
     [Timeout]    3 minutes
     ${list_sl_in_dh}    Create List
     ${list_tong_dh}    Create List
-    ${jsonpath_id_order}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
+    ${jsonpath_id_order}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
     ${get_id_order}    Get data from API    ${endpoint_order}    ${jsonpath_id_order}
-    ${endpoint_order_detail}    Format String    ${endpoint_order_detail}    ${get_id_order}
+    ${endpoint_order_detail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_order}
     ${get_resp}    Get Request and return body    ${endpoint_order_detail}
-    ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${get_resp_danhmuc_hh}    Get Request and return body    ${endpoint_danhmuc_hh_co_dvt}
     FOR    ${input_ma_hh}    IN    @{list_hh}
-        ${jsonpath_quantity}    Format String    $.OrderDetails[?(@.Product.Code == '{0}')].Quantity    ${input_ma_hh}
-        ${jsonpath_tong_dh}    Format String    $..Data[?(@.Code == '{0}')].Reserved    ${input_ma_hh}
+        ${jsonpath_quantity}    StringFormat.Format String    $.OrderDetails[?(@.Product.Code == '{0}')].Quantity    ${input_ma_hh}
+        ${jsonpath_tong_dh}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Reserved    ${input_ma_hh}
         ${get_tong_dh}    Get data from response json    ${get_resp_danhmuc_hh}    ${jsonpath_tong_dh}
         ${get_ordersummary}    Convert To Number    ${get_tong_dh}
         ${get_soluong_in_dh}    Get data from response json    ${get_resp}    ${jsonpath_quantity}
@@ -725,12 +725,12 @@ Get list total sale product frm API
     [Arguments]    ${input_ma_dh}    ${list_hh}
     [Timeout]    3 minutes
     ${list_thanhtien}    Create List
-    ${jsonpath_id_order}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
+    ${jsonpath_id_order}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
     ${get_id_order}    Get data from API    ${endpoint_order}    ${jsonpath_id_order}
-    ${endpoint_order_detail}    Format String    ${endpoint_order_detail}    ${get_id_order}
+    ${endpoint_order_detail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_order}
     ${get_resp}    Get Request and return body    ${endpoint_order_detail}
     FOR    ${input_ma_hh}    IN    @{list_hh}
-        ${jsonpath_total_sale}    Format String    $.OrderDetails[?(@.Product.Code == '{0}')].SubTotal    ${input_ma_hh}
+        ${jsonpath_total_sale}    StringFormat.Format String    $.OrderDetails[?(@.Product.Code == '{0}')].SubTotal    ${input_ma_hh}
         ${get_thanhtien_in_dh}    Get data from response json    ${get_resp}    ${jsonpath_total_sale}
         ${get_thanhtien_in_dh}    Convert To Number    ${get_thanhtien_in_dh}
         Append To List    ${list_thanhtien}    ${get_thanhtien_in_dh}
@@ -889,34 +889,34 @@ Get list total sale - order summary incase newprice discount and update quantity
 Get order - payment frm order api
     [Arguments]    ${input_ma_dh}
     [Timeout]    3 minutes
-    ${jsonpath_id_order}    Format String    $.Data[?(@.Code == '{0}' )].Id    ${input_ma_dh}
+    ${jsonpath_id_order}    StringFormat.Format String    $.Data[?(@.Code == '{0}' )].Id    ${input_ma_dh}
     ${get_id_order}    Get data from API    ${endpoint_order}    ${jsonpath_id_order}
-    ${endpoint_order_payment}    Format String    ${endpoint_order_payment}    ${get_id_order}
-    ${endpoint_orderdetail}    Format String    ${endpoint_order_detail}    ${get_id_order}
+    ${endpoint_order_payment}    StringFormat.Format String    ${endpoint_order_payment}    ${get_id_order}
+    ${endpoint_orderdetail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_order}
     ${get_id_phieu_thanhtoan}    Get data from API    ${endpoint_order_payment}    $.Data..Id
     Return From Keyword    ${get_id_order}    ${get_id_phieu_thanhtoan}
 
 Get orderdetail id frm order api
     [Arguments]    ${input_ma_dh}    ${input_product}
     [Timeout]    3 minutes
-    ${jsonpath_id_order}    Format String    $.Data[?(@.Code == '{0}' )].Id    ${input_ma_dh}
+    ${jsonpath_id_order}    StringFormat.Format String    $.Data[?(@.Code == '{0}' )].Id    ${input_ma_dh}
     ${get_id_order}    Get data from API    ${endpoint_order}    ${jsonpath_id_order}
-    ${endpoint_orderdetail}    Format String    ${endpoint_order_detail}    ${get_id_order}
+    ${endpoint_orderdetail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_order}
     ${get_resp}    Get Request and return body    ${endpoint_orderdetail}
-    ${jsonpath_id_orderdetail}    Format String    $.OrderDetails[?(@.Product.Code == '{0}')].Id    ${input_product}
+    ${jsonpath_id_orderdetail}    StringFormat.Format String    $.OrderDetails[?(@.Product.Code == '{0}')].Id    ${input_product}
     ${get_id_orderdetail}    Get data from response json    ${get_resp}    ${jsonpath_id_orderdetail}
     Return From Keyword    ${get_id_orderdetail}
 
 Get list orderdetail id frm order api
     [Arguments]    ${input_ma_dh}    ${list_product}
     [Timeout]    3 minutes
-    ${jsonpath_id_order}    Format String    $.Data[?(@.Code == '{0}' )].Id    ${input_ma_dh}
+    ${jsonpath_id_order}    StringFormat.Format String    $.Data[?(@.Code == '{0}' )].Id    ${input_ma_dh}
     ${get_id_order}    Get data from API    ${endpoint_order}    ${jsonpath_id_order}
-    ${endpoint_orderdetail}    Format String    ${endpoint_order_detail}    ${get_id_order}
+    ${endpoint_orderdetail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_order}
     ${get_resp}    Get Request and return body    ${endpoint_orderdetail}
     ${list_order_detail_id}    Create List
     FOR    ${item_product}    IN    @{list_product}
-        ${jsonpath_id_orderdetail}    Format String    $.OrderDetails[?(@.Product.Code == '{0}')].Id    ${item_product}
+        ${jsonpath_id_orderdetail}    StringFormat.Format String    $.OrderDetails[?(@.Product.Code == '{0}')].Id    ${item_product}
         ${get_id_orderdetail}    Get data from response json    ${get_resp}    ${jsonpath_id_orderdetail}
         Append to list    ${list_order_detail_id}    ${get_id_orderdetail}
     END
@@ -1089,9 +1089,9 @@ Get list total sale and order summary incase discount and newprice
 Get receipt number - method - amount in tab Lich su thanh toan dat hang thr API
     [Arguments]    ${input_ma_dh}
     [Timeout]    5 mins
-    ${jsonpath_id_order}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
+    ${jsonpath_id_order}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
     ${get_id_order}    Get data from API    ${endpoint_order}    ${jsonpath_id_order}
-    ${endpoint_phieu_tt_hd}    Format String    ${endpoint_phieu_thanhtoan_dh}    ${get_id_order}
+    ${endpoint_phieu_tt_hd}    StringFormat.Format String    ${endpoint_phieu_thanhtoan_dh}    ${get_id_order}
     ${get_resp}    Get Request and return body    ${endpoint_phieu_tt_hd}
     ${get_ma_phieu_tt}    Get raw data from response json        ${get_resp}    $..Code
     ${get_phuongthuc_tt}    Get raw data from response json    ${get_resp}    $..Method
@@ -1102,7 +1102,7 @@ Get payload product incase create order
     [Arguments]    ${item_gia_ban}    ${item_id_sp}   ${list_soluong}    ${list_result_ggsp}   ${list_ggsp}      ${liststring_prs_order_detail}
     FOR    ${item_soluong}    ${item_result_ggsp}   ${item_ggsp}      IN ZIP       ${list_soluong}   ${list_result_ggsp}    ${list_ggsp}
         ${item_ggsp}   Set Variable If    0 < ${item_ggsp} < 100    ${item_ggsp}   0
-        ${payload_each_product}        Format String           {{"BasePrice":25000.06,"Discount":{0},"DiscountRatio":{1},"IsLotSerialControl":false,"IsMaster":false,"IsRewardPoint":false,"Note":"","Price":{2},"ProductCode":"DV049","ProductId":{3},"ProductName":"Nails 1","Quantity":{4},"SerialNumbers":"","Uuid":"","OriginPrice":{2},"ProductBatchExpireId":null}}    ${item_result_ggsp}   ${item_ggsp}    ${item_gia_ban}   ${item_id_sp}   ${item_soluong}
+        ${payload_each_product}        StringFormat.Format String           {{"BasePrice":25000.06,"Discount":{0},"DiscountRatio":{1},"IsLotSerialControl":false,"IsMaster":false,"IsRewardPoint":false,"Note":"","Price":{2},"ProductCode":"DV049","ProductId":{3},"ProductName":"Nails 1","Quantity":{4},"SerialNumbers":"","Uuid":"","OriginPrice":{2},"ProductBatchExpireId":null}}    ${item_result_ggsp}   ${item_ggsp}    ${item_gia_ban}   ${item_id_sp}   ${item_soluong}
         Append To List      ${liststring_prs_order_detail}    ${payload_each_product}
     END
     Return From Keyword    ${liststring_prs_order_detail}
@@ -1111,7 +1111,7 @@ Get payload product incase update order
     [Arguments]    ${item_gia_ban}   ${orderdetail_id}    ${item_id_sp}   ${list_soluong}    ${list_result_ggsp}   ${list_ggsp}      ${liststring_prs_order_detail}
     FOR    ${item_soluong}    ${item_result_ggsp}   ${item_ggsp}      IN ZIP       ${list_soluong}   ${list_result_ggsp}    ${list_ggsp}
         ${item_ggsp}   Set Variable If    0 < ${item_ggsp} < 100    ${item_ggsp}   0
-        ${payload_each_product}        Format String           {{"BasePrice":{0},"Discount":{1},"DiscountRatio":{2},"Id":{3},"IsBatchExpireControl":false,"IsLotSerialControl":false,"IsMaster":false,"IsRewardPoint":false,"MaxQuantity":0,"Note":"","Price":{0},"ProductCode":"HH0040","ProductId":{4},"ProductName":"Kẹo Mút Chupa Chups Hương Trái Cây","Quantity":{5},"SerialNumbers":"","Uuid":"","OriginPrice":{0},"ProductBatchExpireId":null}}    ${item_gia_ban}    ${item_result_ggsp}   ${item_ggsp}       ${orderdetail_id}   ${item_id_sp}   ${item_soluong}
+        ${payload_each_product}        StringFormat.Format String           {{"BasePrice":{0},"Discount":{1},"DiscountRatio":{2},"Id":{3},"IsBatchExpireControl":false,"IsLotSerialControl":false,"IsMaster":false,"IsRewardPoint":false,"MaxQuantity":0,"Note":"","Price":{0},"ProductCode":"HH0040","ProductId":{4},"ProductName":"Kẹo Mút Chupa Chups Hương Trái Cây","Quantity":{5},"SerialNumbers":"","Uuid":"","OriginPrice":{0},"ProductBatchExpireId":null}}    ${item_gia_ban}    ${item_result_ggsp}   ${item_ggsp}       ${orderdetail_id}   ${item_id_sp}   ${item_soluong}
         Append To List      ${liststring_prs_order_detail}    ${payload_each_product}
     END
     Return From Keyword    ${liststring_prs_order_detail}
@@ -1120,7 +1120,7 @@ Get payload product incase process order
     [Arguments]    ${item_gia_ban}   ${item_id_sp}   ${list_soluong}    ${list_result_ggsp}   ${list_ggsp}   ${item_orderdetail_id}     ${liststring_prs_order_detail}
     FOR    ${item_soluong}    ${item_result_ggsp}   ${item_ggsp}    IN ZIP       ${list_soluong}   ${list_result_ggsp}    ${list_ggsp}
         ${item_ggsp}   Set Variable If    0 < ${item_ggsp} < 100    ${item_ggsp}   0
-        ${payload_each_product}        Format String           {{"BasePrice":{0},"IsLotSerialControl":false,"IsRewardPoint":false,"Note":"","Price":{0},"ProductId":{1},"Quantity":{2},"ProductCode":"DV008","Discount":{3},"DiscountRatio":{4},"ProductName":"Nhuộm tóc - Loreal","OriginPrice":{0},"PriceByPromotion":null,"IsMaster":true,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":794172,"MasterProductId":{1},"Unit":"","Uuid":"","OrderDetailId":{5},"ProductWarranty":[]}}    ${item_gia_ban}   ${item_id_sp}   ${item_soluong}    ${item_result_ggsp}   ${item_ggsp}   ${item_orderdetail_id}
+        ${payload_each_product}        StringFormat.Format String           {{"BasePrice":{0},"IsLotSerialControl":false,"IsRewardPoint":false,"Note":"","Price":{0},"ProductId":{1},"Quantity":{2},"ProductCode":"DV008","Discount":{3},"DiscountRatio":{4},"ProductName":"Nhuộm tóc - Loreal","OriginPrice":{0},"PriceByPromotion":null,"IsMaster":true,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":794172,"MasterProductId":{1},"Unit":"","Uuid":"","OrderDetailId":{5},"ProductWarranty":[]}}    ${item_gia_ban}   ${item_id_sp}   ${item_soluong}    ${item_result_ggsp}   ${item_ggsp}   ${item_orderdetail_id}
         Append To List      ${liststring_prs_order_detail}    ${payload_each_product}
     END
     Return From Keyword    ${liststring_prs_order_detail}
@@ -1130,7 +1130,7 @@ Get payload product incase process order have imei
     FOR    ${item_soluong}    ${item_result_ggsp}   ${item_ggsp}    ${item_imei}      IN ZIP       ${list_soluong}   ${list_result_ggsp}    ${list_ggsp}     ${list_serialnumber}
         ${item_ggsp}   Set Variable If    0 < ${item_ggsp} < 100    ${item_ggsp}   0
         ${item_imei}    Run Keyword If    ${imei_status} !=0     Convert list to string and return    ${item_imei}   ELSE    Set Variable    ${EMPTY}
-        ${payload_each_product}        Format String           {{"BasePrice":{0},"IsLotSerialControl":true,"IsRewardPoint":false,"Note":"","Price":{0},"ProductId":{1},"Quantity":{2},"ProductCode":"SI008","SerialNumbers":"{3}","Discount":{4},"DiscountRatio":{5},"ProductName":"Bàn phím cơ ducky","OriginPrice":{0},"PriceByPromotion":null,"IsMaster":true,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":794174,"MasterProductId":{1},"Unit":"","Uuid":"","OrderDetailId":{6},"ProductWarranty":[]}}    ${item_gia_ban}   ${item_id_sp}   ${item_soluong}     ${item_imei}
+        ${payload_each_product}        StringFormat.Format String           {{"BasePrice":{0},"IsLotSerialControl":true,"IsRewardPoint":false,"Note":"","Price":{0},"ProductId":{1},"Quantity":{2},"ProductCode":"SI008","SerialNumbers":"{3}","Discount":{4},"DiscountRatio":{5},"ProductName":"Bàn phím cơ ducky","OriginPrice":{0},"PriceByPromotion":null,"IsMaster":true,"PromotionParentProductId":null,"ProductBatchExpireId":null,"CategoryId":794174,"MasterProductId":{1},"Unit":"","Uuid":"","OrderDetailId":{6},"ProductWarranty":[]}}    ${item_gia_ban}   ${item_id_sp}   ${item_soluong}     ${item_imei}
         ...    ${item_result_ggsp}   ${item_ggsp}   ${item_orderdetail_id}
         Append To List      ${liststring_prs_order_detail}    ${payload_each_product}
     END
@@ -1138,7 +1138,7 @@ Get payload product incase process order have imei
 
 Get guarranty info frm order API
     [Arguments]    ${input_order_id}    ${input_product_id}
-    ${endpoint_warranty_detail}    Format String     ${endpoint_warranty_detail_in_order}    ${input_order_id}    ${input_product_id}
+    ${endpoint_warranty_detail}    StringFormat.Format String     ${endpoint_warranty_detail_in_order}    ${input_order_id}    ${input_product_id}
     ${resp}   Get Request and return body    ${endpoint_warranty_detail}
     ${get_time_bh_in_order}    Get raw data from response json    ${resp}    $..Data[?(@.WarrantyType==1)].NumberTime
     ${get_timetype_bh_in_order}    Get raw data from response json    ${resp}    $..Data[?(@.WarrantyType==1)].TimeType
@@ -1152,7 +1152,7 @@ Get list guarranty info frm order API
     ${list_timetype_bh_order}   Create List
     ${list_time_bt_in_order}   Create List
     ${list_timetype_bt_in_order}   Create List
-    ${jsonpath_id_order}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ordercode}
+    ${jsonpath_id_order}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ordercode}
     ${get_id_order}    Get data from API    ${endpoint_order}    ${jsonpath_id_order}
     ${get_list_product_id}    Get list product id thr API    ${list_product}
     FOR    ${product_id}   IN      @{get_list_product_id}
@@ -1193,9 +1193,9 @@ Assert list order summary in order api
 Get order id and order detail id thr API
     [Arguments]    ${input_ma_dh}
     [Timeout]    5 mins
-    ${jsonpath_id_order}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
+    ${jsonpath_id_order}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
     ${get_id_order}    Get data from API    ${endpoint_order}    ${jsonpath_id_order}
-    ${endpoint_order_detail}    Format String    ${endpoint_order_detail}    ${get_id_order}
+    ${endpoint_order_detail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_order}
     ${get_id_orderdetail}    Get data from API    ${endpoint_order_detail}    $.OrderDetails..Id
     Return From Keyword    ${get_id_order}     ${get_id_orderdetail}
 
@@ -1203,7 +1203,7 @@ Get price book in order detail
     [Arguments]    ${input_ma_hd}
     [Timeout]    3 minutes
     ${get_id_hd}      Get order id
-    ${endpoint_invoice_detail}    Format String    ${endpoint_invoice_detail}    ${get_id_hd}
+    ${endpoint_invoice_detail}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_id_hd}
     ${get_resp}     Get Request and return body    ${endpoint_invoice_detail}
     ${get_ten_banggia}    Get data from response json       ${get_resp}    $.PriceBook..Name
     Return From Keyword    ${get_ten_banggia}
@@ -1212,20 +1212,20 @@ Get discount product in orders
     [Arguments]    ${input_ma_dh}    ${input_product}
     [Timeout]    3 minutes
     ${get_id_hh}    Get product id thr API    ${input_product}
-    ${jsonpath_id_order}    Format String    $..Data[?(@.Code =='{0}')].Id    ${input_ma_dh}
+    ${jsonpath_id_order}    StringFormat.Format String    $..Data[?(@.Code =='{0}')].Id    ${input_ma_dh}
     ${get_id_order}    Get data from API    ${endpoint_order}    ${jsonpath_id_order}
-    ${endpoint_orderdetail}    Format String    ${endpoint_order_detail}    ${get_id_order}
+    ${endpoint_orderdetail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_order}
     ${get_resp}    Get Request and return body    ${endpoint_orderdetail}
-    ${jsonpath_discount}    Format String    $..OrderDetails[?(@.ProductId=={0})].Discount    ${get_id_hh}
+    ${jsonpath_discount}    StringFormat.Format String    $..OrderDetails[?(@.ProductId=={0})].Discount    ${get_id_hh}
     ${get_discount}    Get data from response json    ${get_resp}    ${jsonpath_discount}
     Return From Keyword    ${get_discount}
 
 Get order status value
     [Arguments]    ${input_ma_dh}
     [Timeout]    2 minutes
-    ${jsonpath_id_order}    Format String    $..Data[?(@.Code =={0})].Id    ${input_ma_dh}
+    ${jsonpath_id_order}    StringFormat.Format String    $..Data[?(@.Code =={0})].Id    ${input_ma_dh}
     ${get_id_order}    Get data from API    ${endpoint_order}    ${jsonpath_id_order}
-    ${endpoint_orderdetail}    Format String    ${endpoint_order_detail}    ${get_id_order}
+    ${endpoint_orderdetail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_order}
     ${get_resp}    Get Request and return body    ${endpoint_orderdetail}
     ${get_status}    Get data from response json    ${get_resp}    $..StatusValue
     Return From Keyword    ${get_status}
@@ -1233,9 +1233,9 @@ Get order status value
 Get promo id and discount value of order
     [Arguments]    ${input_ma_dh}
     [Timeout]    2 minutes
-    ${jsonpath_id_order}    Format String    $..Data[?(@.Code =={0})].Id    ${input_ma_dh}
+    ${jsonpath_id_order}    StringFormat.Format String    $..Data[?(@.Code =={0})].Id    ${input_ma_dh}
     ${get_id_order}    Get data from API    ${endpoint_order}    ${jsonpath_id_order}
-    ${endpoint_orderdetail}    Format String    ${endpoint_order_detail}    ${get_id_order}
+    ${endpoint_orderdetail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_order}
     ${get_resp}    Get Request and return body    ${endpoint_orderdetail}
     ${get_discount}    Get data from response json    ${get_resp}    $..CompareDiscount
     ${get_promo_id}    Get data from response json    ${get_resp}    $..OrderPromotions..PromotionId
@@ -1247,11 +1247,11 @@ Get discounts of product in order
     [Timeout]    3 minutes
     ${get_list_discount}    Create List
     ${get_id_hh}    Get product id thr API    ${input_product}
-    ${jsonpath_id_order}    Format String    $..Data[?(@.Code =='{0}')].Id    ${input_ma_dh}
+    ${jsonpath_id_order}    StringFormat.Format String    $..Data[?(@.Code =='{0}')].Id    ${input_ma_dh}
     ${get_id_order}    Get data from API    ${endpoint_order}    ${jsonpath_id_order}
-    ${endpoint_orderdetail}    Format String    ${endpoint_order_detail}    ${get_id_order}
+    ${endpoint_orderdetail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_order}
     ${get_resp}    Get Request and return body    ${endpoint_orderdetail}
-    ${jsonpath_discount}    Format String    $..OrderDetails[?(@.ProductId=={0})].Discount    ${get_id_hh}
+    ${jsonpath_discount}    StringFormat.Format String    $..OrderDetails[?(@.ProductId=={0})].Discount    ${get_id_hh}
     ${get_list_discount}    Get raw data from response json    ${get_resp}    ${jsonpath_discount}
     ${get_discount}    Get From List    ${get_list_discount}    ${index}
     Return From Keyword    ${get_discount}
@@ -1259,9 +1259,9 @@ Get discounts of product in order
 Get values in combine order
     [Arguments]    ${input_ma_dh}
     [Timeout]    2 minutes
-    ${jsonpath_id_order}    Format String    $..Data[?(@.Code =={0})].Id    ${input_ma_dh}
+    ${jsonpath_id_order}    StringFormat.Format String    $..Data[?(@.Code =={0})].Id    ${input_ma_dh}
     ${get_id_order}    Get data from API    ${endpoint_order}    ${jsonpath_id_order}
-    ${endpoint_orderdetail}    Format String    ${endpoint_order_detail}    ${get_id_order}
+    ${endpoint_orderdetail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_order}
     ${get_resp}    Get Request and return body    ${endpoint_orderdetail}
     ${get_soluong}    Get data from response json    ${get_resp}    $.TotalQuantity
     ${get_comparetotal}    Get data from response json    ${get_resp}    $.CompareTotal
@@ -1407,16 +1407,16 @@ Get info and validate order combine - orders have promotion
 
 Assert order exist succeed
     [Arguments]    ${input_ma_dh}
-    ${jsonpath_id_order}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
+    ${jsonpath_id_order}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
     ${get_id_order}    Get data from API    ${endpoint_order}    ${jsonpath_id_order}
     Should Not Be Equal As Numbers    ${get_id_order}     0
 
 Get delivery order info thr API
     [Arguments]    ${input_ma_dh}
     [Timeout]    3 minutes
-    ${jsonpath_id_dh}    Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
+    ${jsonpath_id_dh}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
     ${get_id_dh}    Get data from API    ${endpoint_order}    ${jsonpath_id_dh}
-    ${endpoint_orderdetail}    Format String    ${endpoint_order_detail}    ${get_id_dh}
+    ${endpoint_orderdetail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_dh}
     ${get_resp}    Get Request and return body    ${endpoint_orderdetail}
     ${get_diachi}    Get data from response json    ${get_resp}    $.DeliveryDetail.Address
     ${get_khuvuc}    Get data from response json    ${get_resp}    $.DeliveryDetail.LocationName
@@ -1493,7 +1493,7 @@ Assert customer debit amount and general ledger after execute
 
 Get order summary infor by order code thr API
     [Arguments]     ${order_code}
-    ${endpoint_order_by_ordercode}      Format String     ${endpoint_order_by_ordercode}      ${order_code}
+    ${endpoint_order_by_ordercode}      StringFormat.Format String     ${endpoint_order_by_ordercode}      ${order_code}
     ${resp}     Get Request and return body    ${endpoint_order_by_ordercode}
     ${get_ma_kh}      Get data from response json    ${resp}    $.Data[?(@.Code=='${order_code}')].Customer.Code
     ${get_khachcantra}      Get data from response json    ${resp}    $.Data[?(@.Code=='${order_code}')].Total
