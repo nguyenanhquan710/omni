@@ -2,5 +2,5 @@ robotframework
 robotframework-StringFormat
 robotframework-jsonlibrary
 robotframework-requests
-robotframework-SeleniumLibrary
+robotframework-Selenium2Library
 robotframework-pabot

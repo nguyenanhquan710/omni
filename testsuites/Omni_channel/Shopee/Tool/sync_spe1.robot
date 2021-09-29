@@ -11,7 +11,7 @@ Resource         ../../../../core/API/api_dathang.robot
 Resource         ../../../../core/API/api_trahang.robot
 Resource         ../../../../core/API/api_hanghoa.robot
 Resource         ../../../../core/API/api_danhmuc_hanghoa.robot
-Resource         ../../../../share/constants.robot
+Resource         ../../../../core/share/constants.robot
 Resource         ../../../../prepare/Hang_hoa/Sources/hanghoa.robot
 
 *** Variables ***
