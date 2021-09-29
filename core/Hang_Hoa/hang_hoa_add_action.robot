@@ -251,17 +251,19 @@ Input attributes in Them hang hoa form
     Click Element    ${cell_thuoctinh}
     Wait Until Element Is Visible    ${item_thuoctinh1}
     Click Element    ${item_thuoctinh1}
-    : FOR    ${item_attr1}    IN ZIP    ${list_attr}
-    \    Input Text    ${textbox_nhapthuoctinh}    ${item_attr1}
-    \    Press Key    ${textbox_nhapthuoctinh}    ${ENTER_KEY}
+    FOR    ${item_attr1}    IN ZIP    ${list_attr}
+        Input Text    ${textbox_nhapthuoctinh}    ${item_attr1}
+        Press Key    ${textbox_nhapthuoctinh}    ${ENTER_KEY}
+    END
 
 Select shelve
     [Arguments]    ${list_vitri}
-    : FOR    ${item}    IN ZIP    ${list_vitri}
-    \    Input Text    ${textbox_vitri}    ${item}
-    \    ${xp_vitri}    Format String    ${item_vitri}    ${item}
-    \    Wait Until Page Contains Element    ${xp_vitri}    1 min
-    \    Click Element    ${xp_vitri}
+    FOR    ${item}    IN ZIP    ${list_vitri}
+        Input Text    ${textbox_vitri}    ${item}
+        ${xp_vitri}    Format String    ${item_vitri}    ${item}
+        Wait Until Page Contains Element    ${xp_vitri}    1 min
+        Click Element    ${xp_vitri}
+    END
 
 Input 2 unit have sell in store
     [Arguments]    ${ma_hh_1}    ${dvcb}    ${dv1}    ${gtqd1}    ${ma_hh_2}    ${dv2}

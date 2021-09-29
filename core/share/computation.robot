@@ -339,10 +339,11 @@ Sum values in list
     [Arguments]    ${list_values}
     ${indext_to_sum}    Set Variable    -1
     ${result_sum}    Set Variable    0
-    : FOR    ${item}    IN    @{list_values}
-    \    ${indext_to_sum}    Evaluate    ${indext_to_sum} + 1
-    \    ${item}    Get From List    ${list_values}    ${indext_to_sum}
-    \    ${result_sum}    Sum    ${result_sum}    ${item}
+    FOR    ${item}    IN    @{list_values}
+        ${indext_to_sum}    Evaluate    ${indext_to_sum} + 1
+        ${item}    Get From List    ${list_values}    ${indext_to_sum}
+        ${result_sum}    Sum    ${result_sum}    ${item}
+    END
     #\    ${result_sum}    Convert To Number    ${result_sum}    0
     Return From Keyword    ${result_sum}
 
@@ -350,10 +351,11 @@ Sum values in list and round
     [Arguments]    ${list_values}
     ${indext_to_sum}    Set Variable    -1
     ${result_sum}    Set Variable    0
-    : FOR    ${item}    IN    @{list_values}
-    \    ${indext_to_sum}    Evaluate    ${indext_to_sum} + 1
-    \    ${item}    Get From List    ${list_values}    ${indext_to_sum}
-    \    ${result_sum}    Sum    ${result_sum}    ${item}
+    FOR    ${item}    IN    @{list_values}
+        ${indext_to_sum}    Evaluate    ${indext_to_sum} + 1
+        ${item}    Get From List    ${list_values}    ${indext_to_sum}
+        ${result_sum}    Sum    ${result_sum}    ${item}
+    END
     ${result_sum}    Convert To Number    ${result_sum}    0
     Return From Keyword    ${result_sum}
 
@@ -361,11 +363,12 @@ Sum values in list and round 2
     [Arguments]    ${list_values}
     ${indext_to_sum}    Set Variable    -1
     ${result_sum}    Set Variable    0
-    : FOR    ${item}    IN    @{list_values}
-    \    ${indext_to_sum}    Evaluate    ${indext_to_sum} + 1
-    \    ${item}    Get From List    ${list_values}    ${indext_to_sum}
-    \    ${result_sum}    Sum    ${result_sum}    ${item}
-    \    ${result_sum}=    Evaluate    round(${result_sum}, 2)
+    FOR    ${item}    IN    @{list_values}
+        ${indext_to_sum}    Evaluate    ${indext_to_sum} + 1
+        ${item}    Get From List    ${list_values}    ${indext_to_sum}
+        ${result_sum}    Sum    ${result_sum}    ${item}
+        ${result_sum}=    Evaluate    round(${result_sum}, 2)
+    END
     Return From Keyword    ${result_sum}
 
 Sum and replace floating point
@@ -406,11 +409,12 @@ Generate code automatically
 Convert native number
     ${list_result_num_in_instock_trans_branch}    create list    ${EMPTY}
     ${index_in_list_num}    Set Variable    -1
-    : FOR    ${item_num}    IN    @{list_nums}
-    \    ${index_in_list_num}=    Evaluate    ${index_in_list_num} + 1
-    \    ${item_num}    Get From List    ${list_nums}    ${index_in_list_num}
-    \    ${item_num}    Minus    0    ${item_num}
-    \    Append To List    ${list_result_num_in_instock_trans_branch}    ${item_num}
+    FOR    ${item_num}    IN    @{list_nums}
+        ${index_in_list_num}=    Evaluate    ${index_in_list_num} + 1
+        ${item_num}    Get From List    ${list_nums}    ${index_in_list_num}
+        ${item_num}    Minus    0    ${item_num}
+        Append To List    ${list_result_num_in_instock_trans_branch}    ${item_num}
+    END
     Remove From List    ${list_result_num_in_instock_trans_branch}    0
     Log    ${list_result_num_in_instock_trans_branch}
 
@@ -421,9 +425,10 @@ Generate Imei code automatically
 Generate Voucher code automatically in list
     [Arguments]    ${number}
     ${list_voucher_code}    Create List
-    : FOR    ${item_num}    IN RANGE    ${number}
-    \    ${vo_code}    Generate Random String    8    [UPPER][NUMBERS]
-    \    Append To List    ${list_voucher_code}    ${vo_code}
+    FOR    ${item_num}    IN RANGE    ${number}
+        ${vo_code}    Generate Random String    8    [UPPER][NUMBERS]
+        Append To List    ${list_voucher_code}    ${vo_code}
+    END
     Return From Keyword    ${list_voucher_code}
 
 Minusx3 and replace foating point
@@ -541,11 +546,12 @@ Sum values in list and not round
     [Arguments]    ${list_values}
     ${indext_to_sum}    Set Variable    -1
     ${result_sum}    Set Variable    0
-    : FOR    ${item}    IN    @{list_values}
-    \    ${indext_to_sum}    Evaluate    ${indext_to_sum} + 1
-    \    ${item}    Get From List    ${list_values}    ${indext_to_sum}
-    \    ${result_sum}    Sum    ${result_sum}    ${item}
-    \    ${result_sum}    Convert To Number    ${result_sum}
+    FOR    ${item}    IN    @{list_values}
+        ${indext_to_sum}    Evaluate    ${indext_to_sum} + 1
+        ${item}    Get From List    ${list_values}    ${indext_to_sum}
+        ${result_sum}    Sum    ${result_sum}    ${item}
+        ${result_sum}    Convert To Number    ${result_sum}
+    END
     Return From Keyword    ${result_sum}
 
 Sum and round 3

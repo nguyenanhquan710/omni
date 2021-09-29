@@ -125,8 +125,9 @@ Assert product is not avaiable in price book
     ${endpoint_hh_trong_banggia}    Format String    ${endpoint_hh_trong_banggia}    ${get_pb_id}
     ${get_all_prd}    Get raw data from API    ${endpoint_hh_trong_banggia}    $..Code
     Log    ${get_all_prd}
-    : FOR    ${item_hh}    IN ZIP    ${list_hh}
-    \    List Should Not Contain Value    ${get_all_prd}    ${item_hh}
+    FOR    ${item_hh}    IN ZIP    ${list_hh}
+        List Should Not Contain Value    ${get_all_prd}    ${item_hh}
+    END
 
 Get price of product in price book thr API
     [Arguments]    ${ten_bang_gia}    ${ma_sp}
@@ -198,8 +199,9 @@ Changing price in price book thr API
 Changing list price in price book thr API
     [Arguments]    ${ten_bang_gia}    ${list_prs}    ${list_price}
     [Timeout]    5 minutes
-    : FOR    ${item_pr}    ${item_price}    IN ZIP    ${list_prs}    ${list_price}
-    \    Changing price in price book thr API    ${ten_bang_gia}    ${item_pr}    ${item_price}
+    FOR    ${item_pr}    ${item_price}    IN ZIP    ${list_prs}    ${list_price}
+        Changing price in price book thr API    ${ten_bang_gia}    ${item_pr}    ${item_price}
+    END
 
 Get list products price by price book thr API
     [Arguments]    ${input_ten_banggia}    ${list_product}
@@ -208,10 +210,11 @@ Get list products price by price book thr API
     ${get_id_banggia}     Get price book id    ${input_ten_banggia}
     ${endpoint_pricebook}    Format String    ${endpoint_pricebook_detail}    ${get_id_banggia}
     ${get_resp}    Get Request and return body    ${endpoint_pricebook}
-    : FOR    ${input_ma_hh}    IN    @{list_product}
-    \    ${jsonpath_giaban}    Format String    $..Data[?(@.Code == '{0}')].Pb1    ${input_ma_hh}
-    \    ${get_giaban}    Get data from response json    ${get_resp}    ${jsonpath_giaban}
-    \    Append To List    ${list_giaban}    ${get_giaban}
+    FOR    ${input_ma_hh}    IN    @{list_product}
+        ${jsonpath_giaban}    Format String    $..Data[?(@.Code == '{0}')].Pb1    ${input_ma_hh}
+        ${get_giaban}    Get data from response json    ${get_resp}    ${jsonpath_giaban}
+        Append To List    ${list_giaban}    ${get_giaban}
+    END
     Return From Keyword    ${list_giaban}
 
 Add new price book had parent

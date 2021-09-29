@@ -58,19 +58,19 @@ Login Banhang frm Quanly
 Close popups if visible
     [Arguments]    ${popup}
     Reload page if popup is not visible   ${popup}
-    #Wait Until Element Is Enabled    ${popup}        2s
-    ${count}    Get Matching Xpath Count    ${popup}
-    ${count1}   Get Matching Xpath Count    ${checkbox_ko_hien_thi_lan_sau}
+    ${count}    Get Element Count    ${popup}
+    ${count1}   Get Element Count    ${checkbox_ko_hien_thi_lan_sau}
     Run Keyword If    ${count1}>0           Click Element JS    ${checkbox_ko_hien_thi_lan_sau}       ELSE       Log      ignore
     Run Keyword If    ${count}>0           Click Element JS    ${popup}       ELSE       Log      ignore
     #Wait Until Page Does Not Contain Element      ${popup}       1 s
 
 Reload page if popup is not visible
     [Arguments]    ${popup}
-    : FOR    ${checkstatus}    IN RANGE    3
-    \    ${status}    Run Keyword And Return Status    Wait Until Element Is Enabled    ${popup}      15s
-    \    Run Keyword If    '${status}' == 'FAIL'    Reload Page
-    \    ...    ELSE    Exit For Loop
+    FOR    ${checkstatus}    IN RANGE    3
+        ${status}    Run Keyword And Return Status    Wait Until Element Is Enabled    ${popup}      15s
+        Run Keyword If    '${status}' == 'FAIL'    Reload Page
+        ...    ELSE    Exit For Loop
+    END
 
 Go to Access KV Account
     Wait Until Element Is Visible    ${button_login_kvpage}     1 min

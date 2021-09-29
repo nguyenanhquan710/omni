@@ -182,36 +182,37 @@ Input products and imeis in Inventory form then assert values
     ${list_system_imei_by_product_bf_counted}    Create List
     ${list_actual_nums}    Create List
     ${index_product}    Set Variable    -1
-    : FOR    ${product}    IN    @{list_product}
-    \    ${index_product}    Evaluate    ${index_product} + 1
-    \    ${product}    Get From List    ${list_product}    ${index_product}
-    \    ${imei_by_product}    Get From Dictionary    ${dict}    ${product}
-    \    ${imei_by_product_inlist}    Convert String to List    ${imei_by_product}
-    \    Input product and its imei with enter key    ${textbox_search_ma_hh}    ${product}    ${item_first_product_dropdownlist}    ${textbox_imei_num}    ${cell_first_product_code}
-    \    ...    @{imei_by_product_inlist}
-    \    Click Element    ${textbox_ma_kiemkho}
-    \    ${get_actual_nums}    Get Length    ${imei_by_product_inlist}
-    \    Get and assert value in recent activites    ${get_actual_nums}
-    \    ${gettext_soluong_lech}    ${gettext_giatri_lech}    Get counted nums and diff quantity
-    \    ${gia_von_bf_kiem}    ${ton_bf_kiem}    ${list_imei_bf_kiem}    Get Cost and string-Imei OnHand frm API    ${product}
-    \    ${result_soluong_lech}    Minus    ${get_actual_nums}    ${ton_bf_kiem}
-    \    ${result_giatri_lech}    Multiplication and round    ${result_soluong_lech}    ${gia_von_bf_kiem}
-    \    Should Be Equal As Numbers    ${gettext_soluong_lech}    ${result_soluong_lech}
-    \    Should Be Equal As Numbers    ${gettext_giatri_lech}    ${result_giatri_lech}
-    \    Append To List    ${list_result_giavon_af_count}    ${gia_von_bf_kiem}
-    \    Append To List    ${list_result_ton_af_count}    ${ton_bf_kiem}
-    \    Append To List    ${list_result_soluong_lech}    ${result_soluong_lech}
-    \    Append To List    ${list_result_giatri_lech}    ${result_giatri_lech}
-    \    Append To List    ${list_counted_imei_by_product_onrow}    ${imei_by_product}
-    \    Append To List    ${list_system_imei_by_product_bf_counted}    ${list_imei_bf_kiem}
-    \    Append To List    ${list_actual_nums}    ${get_actual_nums}
-    \    Log Many    ${list_result_giavon_af_count}
-    \    Log Many    ${list_result_ton_af_count}
-    \    Log Many    ${list_result_soluong_lech}
-    \    Log Many    ${list_result_giatri_lech}
-    \    Log Many    ${list_counted_imei_by_product_onrow}
-    \    Log Many    ${list_system_imei_by_product_bf_counted}
-    \    Log Many    ${list_actual_nums}
+    FOR    ${product}    IN    @{list_product}
+        ${index_product}    Evaluate    ${index_product} + 1
+        ${product}    Get From List    ${list_product}    ${index_product}
+        ${imei_by_product}    Get From Dictionary    ${dict}    ${product}
+        ${imei_by_product_inlist}    Convert String to List    ${imei_by_product}
+        Input product and its imei with enter key    ${textbox_search_ma_hh}    ${product}    ${item_first_product_dropdownlist}    ${textbox_imei_num}    ${cell_first_product_code}
+        ...    @{imei_by_product_inlist}
+        Click Element    ${textbox_ma_kiemkho}
+        ${get_actual_nums}    Get Length    ${imei_by_product_inlist}
+        Get and assert value in recent activites    ${get_actual_nums}
+        ${gettext_soluong_lech}    ${gettext_giatri_lech}    Get counted nums and diff quantity
+        ${gia_von_bf_kiem}    ${ton_bf_kiem}    ${list_imei_bf_kiem}    Get Cost and string-Imei OnHand frm API    ${product}
+        ${result_soluong_lech}    Minus    ${get_actual_nums}    ${ton_bf_kiem}
+        ${result_giatri_lech}    Multiplication and round    ${result_soluong_lech}    ${gia_von_bf_kiem}
+        Should Be Equal As Numbers    ${gettext_soluong_lech}    ${result_soluong_lech}
+        Should Be Equal As Numbers    ${gettext_giatri_lech}    ${result_giatri_lech}
+        Append To List    ${list_result_giavon_af_count}    ${gia_von_bf_kiem}
+        Append To List    ${list_result_ton_af_count}    ${ton_bf_kiem}
+        Append To List    ${list_result_soluong_lech}    ${result_soluong_lech}
+        Append To List    ${list_result_giatri_lech}    ${result_giatri_lech}
+        Append To List    ${list_counted_imei_by_product_onrow}    ${imei_by_product}
+        Append To List    ${list_system_imei_by_product_bf_counted}    ${list_imei_bf_kiem}
+        Append To List    ${list_actual_nums}    ${get_actual_nums}
+        Log Many    ${list_result_giavon_af_count}
+        Log Many    ${list_result_ton_af_count}
+        Log Many    ${list_result_soluong_lech}
+        Log Many    ${list_result_giatri_lech}
+        Log Many    ${list_counted_imei_by_product_onrow}
+        Log Many    ${list_system_imei_by_product_bf_counted}
+        Log Many    ${list_actual_nums}
+    END
     Return From Keyword    ${list_result_giavon_af_count}    ${list_result_ton_af_count}    ${list_result_soluong_lech}    ${list_result_giatri_lech}    ${list_counted_imei_by_product_onrow}    ${list_system_imei_by_product_bf_counted}
     ...    ${list_actual_nums}
 
@@ -222,10 +223,11 @@ Input current imeis in Inventory form then assert values
         ${product_id}        Get product id thr API    ${product_code}
         ${textbox_input_imei_by_product_id}        Format String      ${textbox_input_imei_by_product_id}       ${product_id}
         ${index_imei}    Set Variable    -1
-        : FOR    ${imei}    IN    @{list_current_imeis}
-        \    ${index_imei}    Evaluate    ${index_imei} + 1
-        \    ${item_imei}    Get From List    ${list_current_imeis}    ${index_imei}
-        \    Wait Until Keyword Succeeds    3 times    8 s    input data    ${textbox_input_imei_by_product_id}    ${item_imei}
+        FOR    ${imei}    IN    @{list_current_imeis}
+            ${index_imei}    Evaluate    ${index_imei} + 1
+            ${item_imei}    Get From List    ${list_current_imeis}    ${index_imei}
+            Wait Until Keyword Succeeds    3 times    8 s    input data    ${textbox_input_imei_by_product_id}    ${item_imei}
+        END
         Click Element    ${textbox_ma_kiemkho}
         Get and assert value in recent activites    ${current_quantity}
         ${gettext_diff_quan}    ${gettext_diff_value}    Get counted nums and diff quantity by product code    ${product_code}
@@ -265,17 +267,18 @@ Get lists of Primary and Unit products
     ...    - Giá trị lệch HH quy đổi
     ...    - Tồn HH quy đổi
     ##
-    : FOR    ${item_pr_qd}    ${item_dvqd}    ${item_qd_num}    IN ZIP    ${list_qd_product}    ${list_dvqd}
+    FOR    ${item_pr_qd}    ${item_dvqd}    ${item_qd_num}    IN ZIP    ${list_qd_product}    ${list_dvqd}
     ...    ${list_qd_num}
-    \    ${ton_bf_kiem}    ${gia_von_bf_kiem}    Get Cost and OnHand frm API    ${item_pr_qd}
-    \    ${result_diff_num_unit}    Minus    ${item_qd_num}    ${ton_bf_kiem}
-    \    ${result_diff_num_primary_product}    Multiplication with price round 2    ${result_diff_num_unit}    ${item_dvqd}
-    \    ${result_diff_value_primary_product}    Multiplication with price round 2    ${result_diff_num_primary_product}    ${gia_von_bf_kiem_primary_pr}
-    \    ${result_num_actual_primary_product}    Multiplication with price round 2    ${item_qd_num}    ${item_dvqd}
-    \    Append To List    ${list_result_soluong_lech}    ${result_diff_num_unit}
-    \    Append To List    ${list_result_giatri_lech}    ${result_diff_value_primary_product}
-    \    Append To List    ${list_result_ton_bf_count}    ${ton_bf_kiem}
-    \    Append To List    ${list_num_actual_cb}    ${result_num_actual_primary_product}
+        ${ton_bf_kiem}    ${gia_von_bf_kiem}    Get Cost and OnHand frm API    ${item_pr_qd}
+        ${result_diff_num_unit}    Minus    ${item_qd_num}    ${ton_bf_kiem}
+        ${result_diff_num_primary_product}    Multiplication with price round 2    ${result_diff_num_unit}    ${item_dvqd}
+        ${result_diff_value_primary_product}    Multiplication with price round 2    ${result_diff_num_primary_product}    ${gia_von_bf_kiem_primary_pr}
+        ${result_num_actual_primary_product}    Multiplication with price round 2    ${item_qd_num}    ${item_dvqd}
+        Append To List    ${list_result_soluong_lech}    ${result_diff_num_unit}
+        Append To List    ${list_result_giatri_lech}    ${result_diff_value_primary_product}
+        Append To List    ${list_result_ton_bf_count}    ${ton_bf_kiem}
+        Append To List    ${list_num_actual_cb}    ${result_num_actual_primary_product}
+    END
     Return From Keyword    ${list_result_soluong_lech}    ${list_result_giatri_lech}    ${list_result_ton_bf_count}    ${list_num_actual_cb}
 
 Go to select group pop up
@@ -295,10 +298,11 @@ Get displayed product list in Inventory Form incase counting by Group
     [Documentation]         Lấy ra list sản phẩm hàng hóa khi kiểm kho theo nhóm có hàng đơn vị tính
     [Arguments]      ${list_products}      ${list_product_types}
     ${list_displayed_products}         Copy List        ${list_products}
-    : FOR    ${item_product}    ${item_product_type}      IN ZIP    ${list_products}    ${list_product_types}
-    \    Run Keyword If    '${item_product_type}' == 'master'       Remove values from list          ${list_displayed_products}     ${item_product}       ELSE        Log           Ignore
-    \    ${list_added_products}     Run Keyword If    '${item_product_type}' == 'master'     Get list of unit codes frm API     ${item_product}      ELSE     Set Variable    ${EMPTY}
-    \    ${list_displayed_products}       Run Keyword If    '${item_product_type}' == 'master'      Combine Lists      ${list_displayed_products}       ${list_added_products}       ELSE       Set Variable       ${list_displayed_products}
+    FOR    ${item_product}    ${item_product_type}      IN ZIP    ${list_products}    ${list_product_types}
+        Run Keyword If    '${item_product_type}' == 'master'       Remove values from list          ${list_displayed_products}     ${item_product}       ELSE        Log           Ignore
+        ${list_added_products}     Run Keyword If    '${item_product_type}' == 'master'     Get list of unit codes frm API     ${item_product}      ELSE     Set Variable    ${EMPTY}
+        ${list_displayed_products}       Run Keyword If    '${item_product_type}' == 'master'      Combine Lists      ${list_displayed_products}       ${list_added_products}       ELSE       Set Variable       ${list_displayed_products}
+    END
     Return From Keyword     ${list_displayed_products}
 
 Select item search

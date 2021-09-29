@@ -46,12 +46,13 @@ Go to Them moi Hang Hoa
     Wait Until Page Contains Element    ${button_them_moi}    2 mins
     Sleep    7s
     Click Element    ${button_them_moi}
-    : FOR    ${checkstatus}    IN RANGE    3
-    \    ${status}    Run Keyword And Return Status    Wait Until Page Contains Element    ${button_them_hh}    15s
-    \    Run Keyword If    '${status}' == 'FAIL'    Reload Page
-    \    ...    ELSE    Log    ignore
-    \    Run Keyword If    '${status}' == 'FAIL'    Click Element    ${button_them_moi}
-    \    ...    ELSE    Exit For Loop
+    FOR    ${checkstatus}    IN RANGE    3
+        ${status}    Run Keyword And Return Status    Wait Until Page Contains Element    ${button_them_hh}    15s
+        Run Keyword If    '${status}' == 'FAIL'    Reload Page
+        ...    ELSE    Log    ignore
+        Run Keyword If    '${status}' == 'FAIL'    Click Element    ${button_them_moi}
+        ...    ELSE    Exit For Loop
+    END
     Click Element    ${button_them_hh}
     Wait Until Page Contains Element    ${textbox_ma_hh}    1 min
 
@@ -60,12 +61,13 @@ Go to Them moi Combo
     Wait Until Page Contains Element    ${button_them_moi}    2 mins
     Sleep    7s
     Click Element    ${button_them_moi}
-    : FOR    ${checkstatus}    IN RANGE    3
-    \    ${status}    Run Keyword And Return Status    Wait Until Page Contains Element    ${button_them_combo}    15s
-    \    Run Keyword If    '${status}' == 'FAIL'    Reload Page
-    \    ...    ELSE    Log    ignore
-    \    Run Keyword If    '${status}' == 'FAIL'    Click Element At Coordinates    ${button_them_moi}    2    2
-    \    ...    ELSE    Exit For Loop
+    FOR    ${checkstatus}    IN RANGE    3
+        ${status}    Run Keyword And Return Status    Wait Until Page Contains Element    ${button_them_combo}    15s
+        Run Keyword If    '${status}' == 'FAIL'    Reload Page
+        ...    ELSE    Log    ignore
+        Run Keyword If    '${status}' == 'FAIL'    Click Element At Coordinates    ${button_them_moi}    2    2
+        ...    ELSE    Exit For Loop
+    END
     Click Element At Coordinates    ${button_them_combo}    2    2
 
 Go to Thiet lap gia
@@ -102,12 +104,13 @@ Go to Them Thuoc
     Wait Until Page Contains Element    ${button_them_moi}    2 mins
     Sleep    7s
     Click Element    ${button_them_moi}
-    : FOR    ${checkstatus}    IN RANGE    3
-    \    ${status}    Run Keyword And Return Status    Wait Until Page Contains Element    ${button_them_thuoc}    15s
-    \    Run Keyword If    '${status}' == 'FAIL'    Reload Page
-    \    ...    ELSE    Log    ignore
-    \    Run Keyword If    '${status}' == 'FAIL'    Click Element    ${button_them_moi}
-    \    ...    ELSE    Exit For Loop
+    FOR    ${checkstatus}    IN RANGE    3
+        ${status}    Run Keyword And Return Status    Wait Until Page Contains Element    ${button_them_thuoc}    15s
+        Run Keyword If    '${status}' == 'FAIL'    Reload Page
+        ...    ELSE    Log    ignore
+        Run Keyword If    '${status}' == 'FAIL'    Click Element    ${button_them_moi}
+        ...    ELSE    Exit For Loop
+    END
     Click Element    ${button_them_thuoc}
     Wait Until Page Contains Element    ${textbox_ma_hh}    1 min
 

@@ -26,7 +26,7 @@ Combine 2 order by order code
     Wait Until Element Is Visible    ${button_xacnhan_chonphieugop}    2mins
     Click Element    ${button_xacnhan_chonphieugop}
     ${count}    Set Variable    0
-    ${count}    Get Matching Xpath Count    ${button_xacnhan_huyCTKM}
+    ${count}    Get Element Count    ${button_xacnhan_huyCTKM}
     Run Keyword If    ${count} > 0    Click Element JS    ${button_xacnhan_huyCTKM}    ELSE    Log    ignore
     Log    ${count}
     Wait Until Element Is Visible    ${button_xacnhan_hanghoa}

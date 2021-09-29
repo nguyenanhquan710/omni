@@ -246,9 +246,10 @@ Input Type Flex
     [Arguments]    ${locator}    ${text}
     [Documentation]    write text letter by letter
     ${items}    Get Length    ${text}
-    : FOR    ${item}    IN RANGE    0    ${items}
-    \    Log    ${text[${item}]}
-    \    Press Key    ${locator}    ${text[${item}]}
+    FOR    ${item}    IN RANGE    0    ${items}
+        Log    ${text[${item}]}
+        Press Key    ${locator}    ${text[${item}]}
+    END
 
 Get New price from UI
     [Arguments]    ${locator}
@@ -323,26 +324,28 @@ Update payment from customer
 
 Convert newprice to discount lists
     [Arguments]    ${list_baseprice}    ${list_newprice}    ${list_discount_by_newprice}
-    : FOR    ${item_baseprice}    ${item_newprice}    IN ZIP    ${list_baseprice}    ${list_newprice}
-    \    ${discount_if_increaseprice}    Minus    ${item_baseprice}    ${item_newprice}
-    \    #\    ${discount_if_decreaseprice}    Minus    ${item_baseprice}    ${item_newprice}
-    \    #\    ${actual_discount}    Set Variable If    '${item_baseprice}' < '${item_newprice}'    ${discount_if_increaseprice}    ${discount_if_decreaseprice}
-    \    #\    Log    ${actual_discount}
-    \    Append to list    ${list_discount_by_newprice}    ${discount_if_increaseprice}
+    FOR    ${item_baseprice}    ${item_newprice}    IN ZIP    ${list_baseprice}    ${list_newprice}
+        ${discount_if_increaseprice}    Minus    ${item_baseprice}    ${item_newprice}
+        #\    ${discount_if_decreaseprice}    Minus    ${item_baseprice}    ${item_newprice}
+        #\    ${actual_discount}    Set Variable If    '${item_baseprice}' < '${item_newprice}'    ${discount_if_increaseprice}    ${discount_if_decreaseprice}
+        #\    Log    ${actual_discount}
+        Append to list    ${list_discount_by_newprice}    ${discount_if_increaseprice}
+    END
     Return From Keyword    ${list_discount_by_newprice}
 
 Input number and validate data
     [Arguments]    ${textbox_location}    ${input_num}    ${lastest_num}    ${value_validation_locator}
     [Timeout]
-    : FOR    ${time}    IN RANGE    3
-    \    Input data    ${textbox_location}    ${input_num}
-    \    Click Element JS    ${value_validation_locator}
-    \    ${result_lastest_number}    sum    ${input_num}    ${lastest_num}
-    \    Sleep    5s
-    \    ${value_lastest_number}    Get text    ${value_validation_locator}
-    \    ${value_lastest_number}    Replace String    ${value_lastest_number}    ,    ${EMPTY}
-    \    ${value_lastest_number}    Convert To Number    ${value_lastest_number}
-    \    Exit for loop if    '${result_lastest_number}' == '${value_lastest_number}'
+    FOR    ${time}    IN RANGE    3
+        Input data    ${textbox_location}    ${input_num}
+        Click Element JS    ${value_validation_locator}
+        ${result_lastest_number}    sum    ${input_num}    ${lastest_num}
+        Sleep    5s
+        ${value_lastest_number}    Get text    ${value_validation_locator}
+        ${value_lastest_number}    Replace String    ${value_lastest_number}    ,    ${EMPTY}
+        ${value_lastest_number}    Convert To Number    ${value_lastest_number}
+        Exit for loop if    '${result_lastest_number}' == '${value_lastest_number}'
+    END
     Return From Keyword    ${result_lastest_number}
 
 Input every single imei and validate data
@@ -354,13 +357,14 @@ Input every single imei and validate data
 Input every single imei mul-lines and validate data
     [Arguments]    ${textbox_input_imei_by_row}    ${list_imei_by_row}    ${item_imei_indropdown}    ${cell_item_imei}
     [Timeout]
-    : FOR    ${time}    IN RANGE    3
-    \    Input data    ${textbox_location}    ${input_text}
-    \    ${result_lastest_number}    sum    ${input_text}    ${lastest_num}
-    \    Sleep    5s
-    \    ${value_lastest_number}    Get text    ${value_validation_locator}
-    \    ${tag_imei}    Format String    ${cell_item_imei}    ${item_imei}
-    \    Input data in textbox and wait until it is visible    ${textbox_input_imei_by_row}    ${item_imei}    ${item_imei_indropdown}    ${tag_imei}
+    FOR    ${time}    IN RANGE    3
+        Input data    ${textbox_location}    ${input_text}
+        ${result_lastest_number}    sum    ${input_text}    ${lastest_num}
+        Sleep    5s
+        ${value_lastest_number}    Get text    ${value_validation_locator}
+        ${tag_imei}    Format String    ${cell_item_imei}    ${item_imei}
+        Input data in textbox and wait until it is visible    ${textbox_input_imei_by_row}    ${item_imei}    ${item_imei_indropdown}    ${tag_imei}
+    END
 
 Select one surcharge by pressing Enter
     [Arguments]    ${surcharge_code}    ${surcharge_value}    ${surcharge_location}
@@ -554,16 +558,18 @@ Click button down quantity and validate data
 
 Click button up quantity in MHBH
     [Arguments]    ${ma_sp}    ${button_tang_locator}    ${num}    ${lastest_num}    ${value_validation_locator}
-    : FOR    ${time}    IN RANGE    10
-    \    ${lastest_num}    Click button up quantity and validate data    ${ma_sp}    ${button_tang_locator}    ${lastest_num}    ${value_validation_locator}
-    \    Log    ${num}
-    \    Exit For Loop If    ${lastest_num}==${num}
+    FOR    ${time}    IN RANGE    10
+        ${lastest_num}    Click button up quantity and validate data    ${ma_sp}    ${button_tang_locator}    ${lastest_num}    ${value_validation_locator}
+        Log    ${num}
+        Exit For Loop If    ${lastest_num}==${num}
+    END
 
 Click button down quantity in MHBH
     [Arguments]    ${ma_sp}    ${button_giam_locator}    ${num}    ${lastest_num}    ${value_validation_locator}
-    : FOR    ${time}    IN RANGE    10
-    \    ${lastest_num}    Click button down quantity and validate data    ${ma_sp}    ${button_giam_locator}    ${lastest_num}    ${value_validation_locator}
-    \    Exit For Loop If    ${lastest_num}==${num}
+    FOR    ${time}    IN RANGE    10
+        ${lastest_num}    Click button down quantity and validate data    ${ma_sp}    ${button_giam_locator}    ${lastest_num}    ${value_validation_locator}
+        Exit For Loop If    ${lastest_num}==${num}
+    END
 
 Access button down up visible
     [Arguments]    ${ma_sp}    ${button_tanggiam_locator}
@@ -624,35 +630,37 @@ Input discount or change price for product in case apply multi-rows
     Remove From List    ${list_remain_discount}    0
     Remove From List    ${list_remain_discount_type}    0
     Remove From List    ${list_remain_result_newprice}    0
-    : FOR    ${item_discount_type}    ${item_discount}    ${item_newprice}    IN ZIP    ${list_remain_discount_type}    ${list_remain_discount}
+    FOR    ${item_discount_type}    ${item_discount}    ${item_newprice}    IN ZIP    ${list_remain_discount_type}    ${list_remain_discount}
     ...    ${list_remain_result_newprice}
-    \    Run keyword if    '${item_discount_type}'=='dis' and '${line_quantity}'=='1'    Wait Until Keyword Succeeds    3 times    3 s    Input % discount for product
-    \    ...    ${item_discount}    ${item_newprice}
-    \    ...    ELSE IF    '${item_discount_type}'=='disvnd' and '${line_quantity}'=='1'    Wait Until Keyword Succeeds    3 times    3 s
-    \    ...    Input vnd discount for product    ${item_discount}    ${item_newprice}
-    \    ...    ELSE IF    '${item_discount_type}'=='changeup' or '${item_discount_type}'=='changedown' and '${line_quantity}'=='1'    Wait Until Keyword Succeeds    3 times    3 s
-    \    ...    Input new price of product    ${item_newprice}
-    \    ...    ELSE IF    ${line_quantity}>1    Change product price in case multi-lines    ${product_id}    ${list_remain_discount_type}
-    \    ...    ${list_remain_discount}    ${list_remain_result_newprice}
+        Run keyword if    '${item_discount_type}'=='dis' and '${line_quantity}'=='1'    Wait Until Keyword Succeeds    3 times    3 s    Input % discount for product
+        ...    ${item_discount}    ${item_newprice}
+        ...    ELSE IF    '${item_discount_type}'=='disvnd' and '${line_quantity}'=='1'    Wait Until Keyword Succeeds    3 times    3 s
+        ...    Input vnd discount for product    ${item_discount}    ${item_newprice}
+        ...    ELSE IF    '${item_discount_type}'=='changeup' or '${item_discount_type}'=='changedown' and '${line_quantity}'=='1'    Wait Until Keyword Succeeds    3 times    3 s
+        ...    Input new price of product    ${item_newprice}
+        ...    ELSE IF    ${line_quantity}>1    Change product price in case multi-lines    ${product_id}    ${list_remain_discount_type}
+        ...    ${list_remain_discount}    ${list_remain_result_newprice}
+    END
 
 Change product price in case multi-lines
     [Arguments]    ${product_id}    ${list_discount_type}    ${list_discount}    ${list_result_newprice}
     [Timeout]    5 minutes
     ${index_row_discount}    Set Variable    -1
-    : FOR    ${item_discount_type}    ${item_discount}    ${item_result_newprice}    IN ZIP    ${list_discount_type}    ${list_discount}
+    FOR    ${item_discount_type}    ${item_discount}    ${item_result_newprice}    IN ZIP    ${list_discount_type}    ${list_discount}
     ...    ${list_result_newprice}
-    \    ${index_row_discount}    Evaluate    ${index_row_discount} + 1
-    \    ${button_changeprice_by_line}    Format String    ${button_changeprice_by_line}    ${productid}    ${index_row_discount}
-    \    Run Keyword If    '${item_discount_type}'=='disvnd'    Wait Until Keyword Succeeds    3 times    3 s    Input VND product discount incase muli-row for any form
-    \    ...    ${index_row_discount}    ${product_id}    ${button_changeprice_by_line}    ${textbox_giamgia_sp}    ${item_discount}
-    \    ...    ${item_result_newprice}
-    \    ...    ELSE IF    '${item_discount_type}'=='dis'    Wait Until Keyword Succeeds    3 times    3 s
-    \    ...    Input % product discount multi-row for any form    ${index_row_discount}    ${product_id}    ${button_changeprice_by_line}    ${button_giamgia_sp%}
-    \    ...    ${textbox_giamgia_sp}    ${item_discount}    ${item_result_newprice}
-    \    ...    ELSE IF    '${item_discount_type}' == 'changeup' or '${item_discount_type}' == 'changedown'    Wait Until Keyword Succeeds    3 times    3 s
-    \    ...    Input Product New Price multi-row for any form    ${index_row_discount}    ${product_id}    ${button_changeprice_by_line}    ${textbox_giaban}
-    \    ...    ${item_discount}
-    \    ...    ELSE    Log    ignore
+        ${index_row_discount}    Evaluate    ${index_row_discount} + 1
+        ${button_changeprice_by_line}    Format String    ${button_changeprice_by_line}    ${productid}    ${index_row_discount}
+        Run Keyword If    '${item_discount_type}'=='disvnd'    Wait Until Keyword Succeeds    3 times    3 s    Input VND product discount incase muli-row for any form
+        ...    ${index_row_discount}    ${product_id}    ${button_changeprice_by_line}    ${textbox_giamgia_sp}    ${item_discount}
+        ...    ${item_result_newprice}
+        ...    ELSE IF    '${item_discount_type}'=='dis'    Wait Until Keyword Succeeds    3 times    3 s
+        ...    Input % product discount multi-row for any form    ${index_row_discount}    ${product_id}    ${button_changeprice_by_line}    ${button_giamgia_sp%}
+        ...    ${textbox_giamgia_sp}    ${item_discount}    ${item_result_newprice}
+        ...    ELSE IF    '${item_discount_type}' == 'changeup' or '${item_discount_type}' == 'changedown'    Wait Until Keyword Succeeds    3 times    3 s
+        ...    Input Product New Price multi-row for any form    ${index_row_discount}    ${product_id}    ${button_changeprice_by_line}    ${textbox_giaban}
+        ...    ${item_discount}
+        ...    ELSE    Log    ignore
+    END
 
 Input data in textbox and get price in suggestion bar
     [Arguments]    ${textbox_location}    ${input_text}    ${xpath_item_dropdown}    ${target_locator}    ${xpath_price_dropdown}    ${input_price}
@@ -671,10 +679,11 @@ Select list surcharge by pressing Enter
     [Arguments]    ${list_surcharge_code}    ${surcharge_value}    ${surcharge_location}
     Wait Until Element Is Enabled    ${surcharge_location}
     Press Key    ${surcharge_location}    ${ENTER_KEY}
-    : FOR    ${item_surcharge}    IN ZIP    ${list_surcharge_code}
-    \    ${xpath_surchargecode_checkbox}    Format String    ${checkbox_surcharge_by_surchargecode}    ${item_surcharge}
-    \    Wait Until Element Is Enabled    ${xpath_surchargecode_checkbox}
-    \    Click Element JS    ${xpath_surchargecode_checkbox}
+    FOR    ${item_surcharge}    IN ZIP    ${list_surcharge_code}
+        ${xpath_surchargecode_checkbox}    Format String    ${checkbox_surcharge_by_surchargecode}    ${item_surcharge}
+        Wait Until Element Is Enabled    ${xpath_surchargecode_checkbox}
+        Click Element JS    ${xpath_surchargecode_checkbox}
+    END
     Click Element JS    //span[contains(@class,'k-i-close')]
     ${get_surcharge_value}    Get text and convert to number    ${surcharge_location}
     Should Be Equal As Numbers    ${get_surcharge_value}    ${surcharge_value}

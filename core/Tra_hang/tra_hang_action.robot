@@ -179,11 +179,12 @@ Input num for adding product
     ${list_remain_quan}    Copy List    ${list_quan}
     Remove From List    ${list_remain_quan}    0
     ${adding_row_number}    Get Length    ${list_remain_quan}
-    : FOR    ${item_num}    IN    @{list_remain_quan}
-    \    ${index_line}    Evaluate    ${index_line} + 1
-    \    ${textbox_input_quan_by_line}    Format String    ${textbox_quantity_by_line}    ${productid}    ${index_line}
-    \    Run Keyword If    ${item_num}!=0    Input data    ${textbox_input_quan_by_line}    ${item_num}
-    \    ...    ELSE    Log    Ignore input num
+    FOR    ${item_num}    IN    @{list_remain_quan}
+        ${index_line}    Evaluate    ${index_line} + 1
+        ${textbox_input_quan_by_line}    Format String    ${textbox_quantity_by_line}    ${productid}    ${index_line}
+        Run Keyword If    ${item_num}!=0    Input data    ${textbox_input_quan_by_line}    ${item_num}
+        ...    ELSE    Log    Ignore input num
+    END
     ${lastest_num}    Sum    ${adding_row_number}    ${lastest_num}
     Return From Keyword    ${lastest_num}
 
@@ -198,8 +199,9 @@ Input imei for multi row product in Tra hang form
     ...    ELSE    Log    ignore
     ${total_num}    Sum values in list    ${list_num}
     ${lastest_num}    Sum    ${lastest_num}    ${total_num}
-    : FOR    ${item_list_imei}    IN ZIP    ${list_imei}
-    \    Run Keyword If    ${item_line}>1    Input imei incase multi product to any form    ${product_id}    ${textbox_row_nhap_imei}    ${item_serial_in_dropdown}
-    \    ...    ${cell_imei_multirow}    @{item_list_imei}
-    \    ...    ELSE    Log    Ignore
+    FOR    ${item_list_imei}    IN ZIP    ${list_imei}
+        Run Keyword If    ${item_line}>1    Input imei incase multi product to any form    ${product_id}    ${textbox_row_nhap_imei}    ${item_serial_in_dropdown}
+        ...    ${cell_imei_multirow}    @{item_list_imei}
+        ...    ELSE    Log    Ignore
+    END
     Return From Keyword    ${lastest_num}

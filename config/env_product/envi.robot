@@ -5,6 +5,7 @@ Library           Collections
 Library           OperatingSystem
 Library           pabot.PabotLib
 Library           ArchiveLibrary
+Library           ../../lib/setup.py
 Resource          ../../core/login/login_action.robot
 Resource          ../../core/share/print_preview.robot
 Resource          ../../core/API/api_access.robot
@@ -398,7 +399,7 @@ Before Test Import Product
 Access page
     [Arguments]    ${location_get_text}    ${text}
     FOR    ${checkStatus}    IN RANGE    0
-        ${status}    Get Matching Xpath Count    ${location_get_text}
+        ${status}    Get Element Count    ${location_get_text}
         Exit For Loop If    ${status}>0    # Break out of loop if status is expected value
         Run Keyword    Reload Page
     END
@@ -548,16 +549,22 @@ Before Test Dang Ky Shop Moi
     Wait Until Keyword Succeeds    3 times    3s    Element Should Be Visible    ${button_dky_dung_thu_mien_phi}
 
 Before Test QL Dat Hang
-    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
-    Maximize Browser Window
+#    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Wait Until Keyword Succeeds    3 times    30 s    Login    ${USER_NAME}    ${PASSWORD}
     Wait Until Keyword Succeeds    3 times    5s    Go to Dat hang
 
 Before Test QL Hoa don
-    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
-    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
-    Maximize Browser Window
+#    Run Keyword If    '${IS_HEADLESS_BROWSER}'=='T'   Headless Chrome - Open Browser    ${URL}      ELSE    Open Browser    ${URL}    ${BROWSER}    remote_url=${REMOTE_URL}
+#    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${page_open}    Đăng nhập
+#    Maximize Browser Window
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
     Wait Until Keyword Succeeds    3 times    30 s    Login    ${USER_NAME}    ${PASSWORD}
     Wait Until Keyword Succeeds    3 times    5s    Go to Hoa don
 

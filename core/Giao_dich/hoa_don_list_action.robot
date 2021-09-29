@@ -111,7 +111,7 @@ Search invoice by customer info
     Wait Until Element Is Visible    ${button_dropdown_search}    30s
     Click Element    ${button_dropdown_search}
     ${count}    Set Variable    0
-    ${count}    Get Matching Xpath Count    ${button_morong_timkiem}
+    ${count}    Get Element Count    ${button_morong_timkiem}
     Run Keyword If    ${count}== 1    Run Keywords    Wait Until Page Contains Element    ${button_morong_timkiem}    30s    AND    Click Element JS    ${button_morong_timkiem}    ELSE    Log    ignore
     Wait Until Element Is Visible    ${textbox_tim_kiem_ma_ten_sdt_kh}    30s
     Clear Element Text    ${textbox_tim_kiem_ma_ten_sdt_kh}
@@ -129,6 +129,7 @@ Validate invoice by customer infor
 Open popup Sync Tiki, Lazada, Shopee and search invoice code
     [Arguments]   ${invoice_code}
     Wait Until Page Contains Element    ${button_omni_dongbo}     20s
+    Sleep  3s
     Click Element    ${button_omni_dongbo}
     Wait Until Page Contains Element    ${textbox_omni_search_theo_mahd}     30s
     Input data    ${textbox_omni_search_theo_mahd}    ${invoice_code}

@@ -48,14 +48,15 @@ Get list of damage value - result onhand - result cost after excute
     ${list_result_onhand}    Create List
     ${list_result_cost}    Create List
     ${get_list_onhand_bf_ex}    ${get_lastprice_bf}    ${get_list_cost_bf_ex}    Get list of Onhand, LatestPurchasePrice and Cost frm API    ${list_pr}
-    : FOR    ${item_cost}    ${item_onhand}    ${item_num}    IN ZIP    ${get_list_cost_bf_ex}    ${get_list_onhand_bf_ex}
+    FOR    ${item_cost}    ${item_onhand}    ${item_num}    IN ZIP    ${get_list_cost_bf_ex}    ${get_list_onhand_bf_ex}
     ...    ${list_num}
-    \    ${result_total}    Multiplication and round    ${item_cost}    ${item_num}
-    \    ${result_onhand}    Minus and round 2    ${item_onhand}    ${item_num}
-    \    ${result_cost}    Set Variable    ${item_cost}
-    \    Append To List    ${list_result_total}    ${result_total}
-    \    Append To List    ${list_result_onhand}    ${result_onhand}
-    \    Append To List    ${list_result_cost}    ${result_cost}
+        ${result_total}    Multiplication and round    ${item_cost}    ${item_num}
+        ${result_onhand}    Minus and round 2    ${item_onhand}    ${item_num}
+        ${result_cost}    Set Variable    ${item_cost}
+        Append To List    ${list_result_total}    ${result_total}
+        Append To List    ${list_result_onhand}    ${result_onhand}
+        Append To List    ${list_result_cost}    ${result_cost}
+    END
     Return From Keyword    ${list_result_total}    ${list_result_onhand}    ${list_result_cost}
 
 Get list of damage value - result onhand - result cost Actual product and Product unit - actual number unit
@@ -68,21 +69,22 @@ Get list of damage value - result onhand - result cost Actual product and Produc
     ${list_cost_cb}     Create List
     ${get_list_cost_cb_bf}    ${get_list_onhand_cb_bf}    Get list cost - onhand frm API    ${list_pr}
     ${get_list_onhand_actual_bf}    ${get_list_latestprice_actual}    ${get_list_cost_actual_bf}    ${list_dvqd_unit}    Get list of Onhand, LastestPurchasePrice and Cost - Conversation values by searching product API    ${list_actual_pr}
-    : FOR    ${item_onhand_actual}    ${item_cost_actual}    ${item_dvqd}    ${item_num}    ${item_onhand_cb}    ${item_cost_cb}
+    FOR    ${item_onhand_actual}    ${item_cost_actual}    ${item_dvqd}    ${item_num}    ${item_onhand_cb}    ${item_cost_cb}
     ...    IN ZIP    ${get_list_onhand_actual_bf}    ${get_list_cost_actual_bf}    ${list_dvqd_unit}    ${list_num}    ${get_list_onhand_cb_bf}
     ...    ${get_list_cost_cb_bf}
-    \    ${actual_pr_num_cb}    Multiplication    ${item_dvqd}    ${item_num}
-    \    ${actual_pr_num_cb}=    Evaluate    round(${actual_pr_num_cb}, 3)
-    \    ${result_onhand_cb}    Minus    ${item_onhand_cb}    ${actual_pr_num_cb}
-    \    ${result_onhand_actual}    Minus    ${item_onhand_actual}    ${item_num}
-    \    ${result_cost_actual}    Multiplication with price round 2    ${item_cost_cb}    ${item_dvqd}
-    \    ${total}    Multiplication and round    ${item_num}    ${result_cost_actual}
-    \    Append To List    ${list_result_total}    ${total}
-    \    Append To List    ${list_result_onhand_actual}    ${result_onhand_actual}
-    \    Append To List    ${list_result_onhand_cb}    ${result_onhand_cb}
-    \    Append To List    ${list_actual_num_cb}    ${actual_pr_num_cb}
-    \    Append To List    ${list_actual_cost}    ${result_cost_actual}
-    \    Append To List    ${list_cost_cb}    ${item_cost_cb}
+        ${actual_pr_num_cb}    Multiplication    ${item_dvqd}    ${item_num}
+        ${actual_pr_num_cb}=    Evaluate    round(${actual_pr_num_cb}, 3)
+        ${result_onhand_cb}    Minus    ${item_onhand_cb}    ${actual_pr_num_cb}
+        ${result_onhand_actual}    Minus    ${item_onhand_actual}    ${item_num}
+        ${result_cost_actual}    Multiplication with price round 2    ${item_cost_cb}    ${item_dvqd}
+        ${total}    Multiplication and round    ${item_num}    ${result_cost_actual}
+        Append To List    ${list_result_total}    ${total}
+        Append To List    ${list_result_onhand_actual}    ${result_onhand_actual}
+        Append To List    ${list_result_onhand_cb}    ${result_onhand_cb}
+        Append To List    ${list_actual_num_cb}    ${actual_pr_num_cb}
+        Append To List    ${list_actual_cost}    ${result_cost_actual}
+        Append To List    ${list_cost_cb}    ${item_cost_cb}
+    END
     Return From Keyword    ${list_result_total}    ${list_result_onhand_actual}    ${list_result_onhand_cb}    ${list_actual_num_cb}    ${list_actual_cost}     ${list_cost_cb}
 
 Assert cost and damage value from UI

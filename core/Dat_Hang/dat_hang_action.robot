@@ -119,13 +119,15 @@ Select order promotion and giveaway product by search product
     ${textbox_timhangtang}    Format String    ${textbox_timhangtang}    ${promo_name}
     Click Element JS    ${textbox_timhangtang}
     Wait Until Element Is Visible    ${button_apply_in_select_giveaway_list}
-    : FOR    ${item_product_giveaway}    IN ZIP    ${list_product_giveaway}
-    \    Wait Until Keyword Succeeds    3 times    8 s      Input data in textbox and click    ${textbox_timhangkhuyenmai}    ${item_product_giveaway}    ${item_giveaway_product_inlist}    ${cell_result_timhangkhuyenmai}
+    FOR    ${item_product_giveaway}    IN ZIP    ${list_product_giveaway}
+        Wait Until Keyword Succeeds    3 times    8 s      Input data in textbox and click    ${textbox_timhangkhuyenmai}    ${item_product_giveaway}    ${item_giveaway_product_inlist}    ${cell_result_timhangkhuyenmai}
+    END
     Click Element JS    ${button_apply_in_select_giveaway_list}
     #input Number
-    : FOR    ${item_product_giveaway}    ${item_num_giveaway}    IN ZIP    ${list_product_giveaway}    ${list_num_giveaway}
-    \    ${xpath_textbox_number_giveaway}    Format String    ${cell_num_in_promo_screen}    ${item_product_giveaway}
-    \    Input Text    ${xpath_textbox_number_giveaway}    ${item_num_giveaway}
+    FOR    ${item_product_giveaway}    ${item_num_giveaway}    IN ZIP    ${list_product_giveaway}    ${list_num_giveaway}
+        ${xpath_textbox_number_giveaway}    Format String    ${cell_num_in_promo_screen}    ${item_product_giveaway}
+        Input Text    ${xpath_textbox_number_giveaway}    ${item_num_giveaway}
+    END
     #
     Click Element JS    ${button_apply_promo}
     Wait Until Element Is Visible    ${icon_promo_sale_in_pro_compo}

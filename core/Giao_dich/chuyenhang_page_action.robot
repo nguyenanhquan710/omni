@@ -57,11 +57,12 @@ Get lists of recent source - target onhands and result source - result target on
     ${list_result_target_onhand_af_trans}      Create List
     ${list_source_onhand_bf_trans}    ${list_source_baseprice_bf_trans}        Get list of Onhand and Baseprice frm API    ${list_product_codes}
     ${list_target_onhand_bf_trans}    ${list_target_baseprice_bf_trans}        Get list of Onhand and Baseprice frm API by Branch Name    ${list_product_codes}       ${branch_name}
-    : FOR    ${item_product}    ${item_trans_quan}      ${item_source_onhand_bf_trans}     ${item_target_onhand_bf_trans}     IN ZIP    ${list_product_codes}      ${list_trans_quans}    ${list_source_onhand_bf_trans}       ${list_target_onhand_bf_trans}
-    \      ${source_onhand_af_trans}    Minus    ${item_source_onhand_bf_trans}    ${item_trans_quan}
-    \      ${target_onhand_af_trans}    Sum    ${item_target_onhand_bf_trans}    ${item_trans_quan}
-    \      Append To List    ${list_result_source_onhand_af_trans}    ${source_onhand_af_trans}
-    \      Append To List    ${list_result_target_onhand_af_trans}    ${target_onhand_af_trans}
+    FOR    ${item_product}    ${item_trans_quan}      ${item_source_onhand_bf_trans}     ${item_target_onhand_bf_trans}     IN ZIP    ${list_product_codes}      ${list_trans_quans}    ${list_source_onhand_bf_trans}       ${list_target_onhand_bf_trans}
+          ${source_onhand_af_trans}    Minus    ${item_source_onhand_bf_trans}    ${item_trans_quan}
+          ${target_onhand_af_trans}    Sum    ${item_target_onhand_bf_trans}    ${item_trans_quan}
+          Append To List    ${list_result_source_onhand_af_trans}    ${source_onhand_af_trans}
+          Append To List    ${list_result_target_onhand_af_trans}    ${target_onhand_af_trans}
+    END
     Return From Keyword      ${list_source_onhand_bf_trans}       ${list_target_onhand_bf_trans}     ${list_result_source_onhand_af_trans}    ${list_result_target_onhand_af_trans}
 
 Go to Inventory Transfer form
@@ -113,13 +114,14 @@ Accept transferring proccess with A part and adding note
     #Click Element    //a[@class='k-link']//span[@class='k-icon k-i-arrow-s']
     ${index_row}    Set Variable    0
     ${index_in_list_change}    Set Variable    -1
-    : FOR    ${item_in_list_num_changed}    IN    @{list_num_change}
-    \    ${index_row}    Evaluate    ${index_row} + 1
-    \    ${index_in_list_change}    Evaluate    ${index_in_list_change} + 1
-    \    ${cell_trans_code_in_received_trans_form}    Format String    ${cell_trans_code_in_received_trans_form}    ${index_row}
-    \    Wait Until Page Contains Element    ${cell_trans_code_in_received_trans_form}
-    \    ${item_in_list_num_changed}    Get From List    ${list_num_change}    ${index_in_list_change}
-    \    Change receiving num in Transfer form    ${index_row}    ${item_in_list_num_changed}
+    FOR    ${item_in_list_num_changed}    IN    @{list_num_change}
+        ${index_row}    Evaluate    ${index_row} + 1
+        ${index_in_list_change}    Evaluate    ${index_in_list_change} + 1
+        ${cell_trans_code_in_received_trans_form}    Format String    ${cell_trans_code_in_received_trans_form}    ${index_row}
+        Wait Until Page Contains Element    ${cell_trans_code_in_received_trans_form}
+        ${item_in_list_num_changed}    Get From List    ${list_num_change}    ${index_in_list_change}
+        Change receiving num in Transfer form    ${index_row}    ${item_in_list_num_changed}
+    END
     Input data    ${textbox_note_in_received_screen}    ${text_note}
     Wait Until Element Is Enabled    ${button_complete}    1 min
     Click Element    ${button_complete}
@@ -130,13 +132,14 @@ Accept transferring proccess with A part
     Wait Until Keyword Succeeds    3 times    10 s    Open Transfer Form in Target Branch    ${input_trans_code}
     ${index_row}    Set Variable    0
     ${index_in_list_change}    Set Variable    -1
-    : FOR    ${item_in_list_num_changed}    IN    @{list_num_change}
-    \    ${index_row}    Evaluate    ${index_row} + 1
-    \    ${index_in_list_change}    Evaluate    ${index_in_list_change} + 1
-    \    ${cell_trans_code_in_received_trans_form}    Format String    ${cell_trans_code_in_received_trans_form}    ${index_row}
-    \    Wait Until Page Contains Element    ${cell_trans_code_in_received_trans_form}
-    \    ${item_in_list_num_changed}    Get From List    ${list_num_change}    ${index_in_list_change}
-    \    Change receiving num in Transfer form    ${index_row}    ${item_in_list_num_changed}
+    FOR    ${item_in_list_num_changed}    IN    @{list_num_change}
+        ${index_row}    Evaluate    ${index_row} + 1
+        ${index_in_list_change}    Evaluate    ${index_in_list_change} + 1
+        ${cell_trans_code_in_received_trans_form}    Format String    ${cell_trans_code_in_received_trans_form}    ${index_row}
+        Wait Until Page Contains Element    ${cell_trans_code_in_received_trans_form}
+        ${item_in_list_num_changed}    Get From List    ${list_num_change}    ${index_in_list_change}
+        Change receiving num in Transfer form    ${index_row}    ${item_in_list_num_changed}
+    END
 
 Change receiving num in Transfer form
     [Arguments]    ${row}    ${number_change}
@@ -234,31 +237,33 @@ Click button cancel transferring
 
 Input products and IMEI to Inventory transfer form
     [Arguments]    ${list_result_source_onhand_af_trans}    ${list_result_target_onhand_af_trans}    ${branch_name}    ${input_list_product}    ${input_list_imei}    ${input_list_num}
-    : FOR    ${item_product}    ${item_imei_inlist}    ${item_num}    IN ZIP    ${input_list_product}    ${input_list_imei}
+    FOR    ${item_product}    ${item_imei_inlist}    ${item_num}    IN ZIP    ${input_list_product}    ${input_list_imei}
     ...    ${input_list_num}
-    \    Input product and its imei to any form    ${textbox_chuyenhang_search_product}    ${item_product}    ${item_ch_first_product_dropdownlist_search}    ${textbox_ch_serial}    ${item_ch_imei_indropdown}
-    \    ...    ${cell_first_product_code}    ${cell_item_imei}    @{item_imei_inlist}
-    \    ${source_branch_cost_bf_trans}    ${source_branch_onhand_bf_trans}    ${source_branch_imei_by_pr_bf_ex}    Get Cost and Imei OnHand frm API    ${item_product}
-    \    ${target_branch_cost_bf_trans}    ${target_branch_onhand_bf_trans}    ${target_branch_imei_by_pr_bf_ex}    Get Cost and Imei OnHand frm API by Branch Name    ${branch_name}    ${item_product}
-    \    ${get_source_onhand}    ${get_target_onhand}    Get transferring Onhand and received Onhand on UI
-    \    ### Assert values UI Onhand on both Branchs
-    \    Should Be Equal As Numbers    ${get_source_onhand}    ${source_branch_onhand_bf_trans}
-    \    Should Be Equal As Numbers    ${get_target_onhand}    ${target_branch_onhand_bf_trans}
-    \    ## Compute and append to list
-    \    ${source_onhand_af_ex}    Minus    ${source_branch_onhand_bf_trans}    ${item_num}
-    \    ${target_onhand_af_trans}    Sum    ${target_branch_onhand_bf_trans}    ${item_num}
-    \    Append To List    ${list_result_source_onhand_af_trans}    ${source_onhand_af_ex}
-    \    Append To List    ${list_result_target_onhand_af_trans}    ${target_onhand_af_trans}
+        Input product and its imei to any form    ${textbox_chuyenhang_search_product}    ${item_product}    ${item_ch_first_product_dropdownlist_search}    ${textbox_ch_serial}    ${item_ch_imei_indropdown}
+        ...    ${cell_first_product_code}    ${cell_item_imei}    @{item_imei_inlist}
+        ${source_branch_cost_bf_trans}    ${source_branch_onhand_bf_trans}    ${source_branch_imei_by_pr_bf_ex}    Get Cost and Imei OnHand frm API    ${item_product}
+        ${target_branch_cost_bf_trans}    ${target_branch_onhand_bf_trans}    ${target_branch_imei_by_pr_bf_ex}    Get Cost and Imei OnHand frm API by Branch Name    ${branch_name}    ${item_product}
+        ${get_source_onhand}    ${get_target_onhand}    Get transferring Onhand and received Onhand on UI
+        ### Assert values UI Onhand on both Branchs
+        Should Be Equal As Numbers    ${get_source_onhand}    ${source_branch_onhand_bf_trans}
+        Should Be Equal As Numbers    ${get_target_onhand}    ${target_branch_onhand_bf_trans}
+        ## Compute and append to list
+        ${source_onhand_af_ex}    Minus    ${source_branch_onhand_bf_trans}    ${item_num}
+        ${target_onhand_af_trans}    Sum    ${target_branch_onhand_bf_trans}    ${item_num}
+        Append To List    ${list_result_source_onhand_af_trans}    ${source_onhand_af_ex}
+        Append To List    ${list_result_target_onhand_af_trans}    ${target_onhand_af_trans}
+    END
     Return From Keyword    ${list_result_source_onhand_af_trans}    ${list_result_target_onhand_af_trans}
 
 Input IMEI to Inventory transfer form
         [Arguments]    ${product_code}    ${trans_quan}    ${source_onhand_bf_trans}    ${target_onhand_bf_trans}    ${list_imei}     ${lastest_num}
         ${product_id}        Get product id thr API    ${product_code}
         ${textbox_input_imei_by_product_id}        Format String      ${textbox_input_imei_by_product_id}       ${product_id}
-        : FOR    ${item_imei}    IN ZIP    ${list_imei}
-        \    ${item_imei_indropdown_by_productcode1}        Format String      ${item_imei_indropdown_by_productcode}       ${product_id}      ${item_imei}
-        \    Wait Until Keyword Succeeds    3 times    3 s    Input data in textbox and wait until it is visible    ${textbox_input_imei_by_product_id}    ${item_imei}
-        \    ...    ${item_imei_indropdown_by_productcode1}    ${cell_item_imei}
+        FOR    ${item_imei}    IN ZIP    ${list_imei}
+            ${item_imei_indropdown_by_productcode1}        Format String      ${item_imei_indropdown_by_productcode}       ${product_id}      ${item_imei}
+            Wait Until Keyword Succeeds    3 times    3 s    Input data in textbox and wait until it is visible    ${textbox_input_imei_by_product_id}    ${item_imei}
+            ...    ${item_imei_indropdown_by_productcode1}    ${cell_item_imei}
+        END
         ${result_lastest_number}      Sum      ${lastest_num}    ${trans_quan}
         ${get_source_onhand}    ${get_target_onhand}    Get source - received Onhands by Product Code on UI    ${product_code}
         Should Be Equal As Numbers    ${get_source_onhand}    ${source_onhand_bf_trans}
@@ -267,25 +272,27 @@ Input IMEI to Inventory transfer form
 
 Input products and IMEI to Inventory transfer form in case receiving a part
     [Arguments]    ${branch_name}    ${input_list_product}    ${input_list_imei}
-    : FOR    ${item_product}    ${item_imei_inlist}    IN ZIP    ${input_list_product}    ${input_list_imei}
-    \    Input product and its imei to any form    ${textbox_chuyenhang_search_product}    ${item_product}    ${item_ch_first_product_dropdownlist_search}    ${textbox_ch_serial}    ${item_ch_imei_indropdown}
-    \    ...    ${cell_first_product_code}    ${cell_item_imei}    @{item_imei_inlist}
-    \    ${source_branch_cost_bf_trans}    ${source_branch_onhand_bf_trans}    ${source_branch_imei_by_pr_bf_ex}    Get Cost and Imei OnHand frm API    ${item_product}
-    \    ${target_branch_cost_bf_trans}    ${target_branch_onhand_bf_trans}    ${target_branch_imei_by_pr_bf_ex}    Get Cost and Imei OnHand frm API by Branch Name    ${branch_name}    ${item_product}
-    \    ${get_source_onhand}    ${get_target_onhand}    Get transferring Onhand and received Onhand on UI
-    \    ### Assert values UI Onhand on both Branchs
-    \    Should Be Equal As Numbers    ${get_source_onhand}    ${source_branch_onhand_bf_trans}
-    \    Should Be Equal As Numbers    ${get_target_onhand}    ${target_branch_onhand_bf_trans}
+    FOR    ${item_product}    ${item_imei_inlist}    IN ZIP    ${input_list_product}    ${input_list_imei}
+        Input product and its imei to any form    ${textbox_chuyenhang_search_product}    ${item_product}    ${item_ch_first_product_dropdownlist_search}    ${textbox_ch_serial}    ${item_ch_imei_indropdown}
+        ...    ${cell_first_product_code}    ${cell_item_imei}    @{item_imei_inlist}
+        ${source_branch_cost_bf_trans}    ${source_branch_onhand_bf_trans}    ${source_branch_imei_by_pr_bf_ex}    Get Cost and Imei OnHand frm API    ${item_product}
+        ${target_branch_cost_bf_trans}    ${target_branch_onhand_bf_trans}    ${target_branch_imei_by_pr_bf_ex}    Get Cost and Imei OnHand frm API by Branch Name    ${branch_name}    ${item_product}
+        ${get_source_onhand}    ${get_target_onhand}    Get transferring Onhand and received Onhand on UI
+        ### Assert values UI Onhand on both Branchs
+        Should Be Equal As Numbers    ${get_source_onhand}    ${source_branch_onhand_bf_trans}
+        Should Be Equal As Numbers    ${get_target_onhand}    ${target_branch_onhand_bf_trans}
+    END
 
 Accept transferring proccess and delete some IMEIs and adding note
     [Arguments]    ${input_trans_code}    ${list_imei_del}    ${text_note}
     Wait Until Keyword Succeeds    3 times    10 s    Click record contains Transfer code    ${input_trans_code}
     Wait Until Keyword Succeeds    3 times    10 s    Open Transfer Form in Target Branch    ${input_trans_code}
     ${index_in_list_change}    Set Variable    -1
-    : FOR    ${item_in_list_imei_del}    IN    @{list_imei_del}
-    \    ${index_in_list_change}    Evaluate    ${index_in_list_change} + 1
-    \    ${item_in_list_imei_del}    Convert String to List    ${item_in_list_imei_del}
-    \    Delete imeis in Transfer form    @{item_in_list_imei_del}
+    FOR    ${item_in_list_imei_del}    IN    @{list_imei_del}
+        ${index_in_list_change}    Evaluate    ${index_in_list_change} + 1
+        ${item_in_list_imei_del}    Convert String to List    ${item_in_list_imei_del}
+        Delete imeis in Transfer form    @{item_in_list_imei_del}
+    END
     Input data    ${textbox_note_in_received_screen}    ${text_note}
     Wait Until Element Is Enabled    ${button_complete}    1 min
     Click Element    ${button_complete}
@@ -293,63 +300,67 @@ Accept transferring proccess and delete some IMEIs and adding note
 Delete imeis in Transfer form
     [Arguments]    @{list_imei_by_pr}
     ${index_imei}    Set Variable    -1
-    : FOR    ${item_in_imei_list_by_pro}    IN    @{list_imei_by_pr}
-    \    ${index_imei}    Evaluate    ${index_imei} + 1
-    \    ${item_in_list_num_changed}    Get From List    ${list_imei_by_pr}    ${index_imei}
-    \    ${item_imei_del}    Format String    ${button_delete_imei_ch}    ${item_in_list_num_changed}
-    \    Wait Until Page Contains Element    ${item_imei_del}    1 min
-    \    Click Element    ${item_imei_del}
+    FOR    ${item_in_imei_list_by_pro}    IN    @{list_imei_by_pr}
+        ${index_imei}    Evaluate    ${index_imei} + 1
+        ${item_in_list_num_changed}    Get From List    ${list_imei_by_pr}    ${index_imei}
+        ${item_imei_del}    Format String    ${button_delete_imei_ch}    ${item_in_list_num_changed}
+        Wait Until Page Contains Element    ${item_imei_del}    1 min
+        Click Element    ${item_imei_del}
+    END
 
 Get list of onhands-remain imei
     [Arguments]    ${list_result_source_onhand_af_trans}    ${list_result_target_onhand_af_trans}    ${list_result_trans_actual_num}    ${list_remain_imei}    ${branch_name}    ${input_list_product}
     ...    ${input_list_imei}    ${input_list_imei_del}
-    : FOR    ${product}    ${item_imei_input_inlist}    ${item_imei_del_inlist}    IN ZIP    ${input_list_product}    ${input_list_imei}
+    FOR    ${product}    ${item_imei_input_inlist}    ${item_imei_del_inlist}    IN ZIP    ${input_list_product}    ${input_list_imei}
     ...    ${input_list_imei_del}
-    \    ${imei_remain_by_product}    Replace list from list    ${item_imei_input_inlist}    ${item_imei_del_inlist}
-    \    Append to List    ${list_remain_imei}    ${imei_remain_by_product}
-    \    ${get_actual_nums}    Get Length    ${imei_remain_by_product}
-    \    ${source_branch_cost_bf_trans}    ${source_branch_onhand_bf_trans}    ${source_branch_imei_by_pr_bf_ex}    Get Cost and Imei OnHand frm API    ${product}
-    \    ${target_branch_cost_bf_trans}    ${target_branch_onhand_bf_trans}    ${target_branch_imei_by_pr_bf_ex}    Get Cost and Imei OnHand frm API by Branch Name    ${branch_name}    ${product}
-    \    ## Compute and append to list
-    \    ${source_onhand_af_ex}    Minus    ${source_branch_onhand_bf_trans}    ${get_actual_nums}
-    \    ${target_onhand_af_trans}    Sum    ${target_branch_onhand_bf_trans}    ${get_actual_nums}
-    \    Append To List    ${list_result_source_onhand_af_trans}    ${source_onhand_af_ex}
-    \    Append To List    ${list_result_target_onhand_af_trans}    ${target_onhand_af_trans}
-    \    Append to List    ${list_result_trans_actual_num}    ${get_actual_nums}
+        ${imei_remain_by_product}    Replace list from list    ${item_imei_input_inlist}    ${item_imei_del_inlist}
+        Append to List    ${list_remain_imei}    ${imei_remain_by_product}
+        ${get_actual_nums}    Get Length    ${imei_remain_by_product}
+        ${source_branch_cost_bf_trans}    ${source_branch_onhand_bf_trans}    ${source_branch_imei_by_pr_bf_ex}    Get Cost and Imei OnHand frm API    ${product}
+        ${target_branch_cost_bf_trans}    ${target_branch_onhand_bf_trans}    ${target_branch_imei_by_pr_bf_ex}    Get Cost and Imei OnHand frm API by Branch Name    ${branch_name}    ${product}
+        ## Compute and append to list
+        ${source_onhand_af_ex}    Minus    ${source_branch_onhand_bf_trans}    ${get_actual_nums}
+        ${target_onhand_af_trans}    Sum    ${target_branch_onhand_bf_trans}    ${get_actual_nums}
+        Append To List    ${list_result_source_onhand_af_trans}    ${source_onhand_af_ex}
+        Append To List    ${list_result_target_onhand_af_trans}    ${target_onhand_af_trans}
+        Append to List    ${list_result_trans_actual_num}    ${get_actual_nums}
+    END
     Return From Keyword    ${list_result_source_onhand_af_trans}    ${list_result_target_onhand_af_trans}    ${list_result_trans_actual_num}    ${list_remain_imei}
 
 Input products and imeis to Inventory Transfer form in case not finish
     [Arguments]    ${list_result_source_onhand_af_trans}    ${list_result_target_onhand_af_trans}    ${input_list_product}    ${input_list_imei}    ${input_list_num}    ${branch_name}
-    : FOR    ${item_product}    ${item_imei_inlist}    ${item_num}    IN ZIP    ${input_list_product}    ${input_list_imei}
+    FOR    ${item_product}    ${item_imei_inlist}    ${item_num}    IN ZIP    ${input_list_product}    ${input_list_imei}
     ...    ${input_list_num}
-    \    Input product and its imei to any form    ${textbox_chuyenhang_search_product}    ${item_product}    ${item_ch_first_product_dropdownlist_search}    ${textbox_ch_serial}    ${item_ch_imei_indropdown}
-    \    ...    ${cell_first_product_code}    ${cell_item_imei}    @{item_imei_inlist}
-    \    ${source_branch_cost_bf_trans}    ${source_branch_onhand_bf_trans}    ${source_branch_imei_by_pr_bf_ex}    Get Cost and Imei OnHand frm API    ${item_product}
-    \    ${target_branch_cost_bf_trans}    ${target_branch_onhand_bf_trans}    ${target_branch_imei_by_pr_bf_ex}    Get Cost and Imei OnHand frm API by Branch Name    ${branch_name}    ${item_product}
-    \    ${get_source_onhand}    ${get_target_onhand}    Get transferring Onhand and received Onhand on UI
-    \    ## Compute and append to list
-    \    ${source_onhand_af_ex}    Minus    ${source_branch_onhand_bf_trans}    ${item_num}
-    \    ${target_onhand_af_trans}    Sum    ${target_branch_onhand_bf_trans}    0
-    \    ### Assert values UI Onhand on both Branchs
-    \    Should Be Equal As Numbers    ${get_source_onhand}    ${source_branch_onhand_bf_trans}
-    \    Should Be Equal As Numbers    ${get_target_onhand}    ${target_branch_onhand_bf_trans}
-    \    Append To List    ${list_result_source_onhand_af_trans}    ${source_onhand_af_ex}
-    \    Append To List    ${list_result_target_onhand_af_trans}    ${target_onhand_af_trans}
+        Input product and its imei to any form    ${textbox_chuyenhang_search_product}    ${item_product}    ${item_ch_first_product_dropdownlist_search}    ${textbox_ch_serial}    ${item_ch_imei_indropdown}
+        ...    ${cell_first_product_code}    ${cell_item_imei}    @{item_imei_inlist}
+        ${source_branch_cost_bf_trans}    ${source_branch_onhand_bf_trans}    ${source_branch_imei_by_pr_bf_ex}    Get Cost and Imei OnHand frm API    ${item_product}
+        ${target_branch_cost_bf_trans}    ${target_branch_onhand_bf_trans}    ${target_branch_imei_by_pr_bf_ex}    Get Cost and Imei OnHand frm API by Branch Name    ${branch_name}    ${item_product}
+        ${get_source_onhand}    ${get_target_onhand}    Get transferring Onhand and received Onhand on UI
+        ## Compute and append to list
+        ${source_onhand_af_ex}    Minus    ${source_branch_onhand_bf_trans}    ${item_num}
+        ${target_onhand_af_trans}    Sum    ${target_branch_onhand_bf_trans}    0
+        ### Assert values UI Onhand on both Branchs
+        Should Be Equal As Numbers    ${get_source_onhand}    ${source_branch_onhand_bf_trans}
+        Should Be Equal As Numbers    ${get_target_onhand}    ${target_branch_onhand_bf_trans}
+        Append To List    ${list_result_source_onhand_af_trans}    ${source_onhand_af_ex}
+        Append To List    ${list_result_target_onhand_af_trans}    ${target_onhand_af_trans}
+    END
     Return From Keyword    ${list_result_source_onhand_af_trans}    ${list_result_target_onhand_af_trans}
 
 Input products and imeis to Inventory Transfer form in case cancel
     [Arguments]    ${list_result_source_onhand_af_trans}    ${list_result_target_onhand_af_trans}    ${input_list_product}    ${input_list_imei}    ${branch_name}
-    : FOR    ${item_product}    ${item_imei_inlist}    IN ZIP    ${input_list_product}    ${input_list_imei}
-    \    Input product and its imei to any form    ${textbox_chuyenhang_search_product}    ${item_product}    ${item_ch_first_product_dropdownlist_search}    ${textbox_ch_serial}    ${item_ch_imei_indropdown}
-    \    ...    ${cell_first_product_code}    ${cell_item_imei}    @{item_imei_inlist}
-    \    ${source_branch_cost_bf_trans}    ${source_branch_onhand_bf_trans}    ${source_branch_imei_by_pr_bf_ex}    Get Cost and Imei OnHand frm API    ${item_product}
-    \    ${target_branch_cost_bf_trans}    ${target_branch_onhand_bf_trans}    ${target_branch_imei_by_pr_bf_ex}    Get Cost and Imei OnHand frm API by Branch Name    ${branch_name}    ${item_product}
-    \    ${get_source_onhand}    ${get_target_onhand}    Get transferring Onhand and received Onhand on UI
-    \    ### Assert values UI Onhand on both Branchs
-    \    Should Be Equal As Numbers    ${get_source_onhand}    ${source_branch_onhand_bf_trans}
-    \    Should Be Equal As Numbers    ${get_target_onhand}    ${target_branch_onhand_bf_trans}
-    \    Append To List    ${list_result_source_onhand_af_trans}    ${source_branch_onhand_bf_trans}
-    \    Append To List    ${list_result_target_onhand_af_trans}    ${target_branch_onhand_bf_trans}
+    FOR    ${item_product}    ${item_imei_inlist}    IN ZIP    ${input_list_product}    ${input_list_imei}
+        Input product and its imei to any form    ${textbox_chuyenhang_search_product}    ${item_product}    ${item_ch_first_product_dropdownlist_search}    ${textbox_ch_serial}    ${item_ch_imei_indropdown}
+        ...    ${cell_first_product_code}    ${cell_item_imei}    @{item_imei_inlist}
+        ${source_branch_cost_bf_trans}    ${source_branch_onhand_bf_trans}    ${source_branch_imei_by_pr_bf_ex}    Get Cost and Imei OnHand frm API    ${item_product}
+        ${target_branch_cost_bf_trans}    ${target_branch_onhand_bf_trans}    ${target_branch_imei_by_pr_bf_ex}    Get Cost and Imei OnHand frm API by Branch Name    ${branch_name}    ${item_product}
+        ${get_source_onhand}    ${get_target_onhand}    Get transferring Onhand and received Onhand on UI
+        ### Assert values UI Onhand on both Branchs
+        Should Be Equal As Numbers    ${get_source_onhand}    ${source_branch_onhand_bf_trans}
+        Should Be Equal As Numbers    ${get_target_onhand}    ${target_branch_onhand_bf_trans}
+        Append To List    ${list_result_source_onhand_af_trans}    ${source_branch_onhand_bf_trans}
+        Append To List    ${list_result_target_onhand_af_trans}    ${target_branch_onhand_bf_trans}
+    END
     Return From Keyword    ${list_result_source_onhand_af_trans}    ${list_result_target_onhand_af_trans}
 
 Input Unit products and nums to Inventory transfer form

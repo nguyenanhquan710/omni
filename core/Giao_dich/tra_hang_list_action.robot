@@ -15,7 +15,7 @@ Search return by customer info
     Wait Until Element Is Visible    ${btn_dropdown_search}    30s
     Click Element    ${btn_dropdown_search}
     ${count}    Set Variable    0
-    ${count}    Get Matching Xpath Count    ${button_tim_kiem_mo_rong}
+    ${count}    Get Element Count    ${button_tim_kiem_mo_rong}
     Run Keyword If    ${count} > 0    Click Element    ${button_tim_kiem_mo_rong}    ELSE    Log    ignore
     Wait Until Element Is Visible    ${textbox_timkiem_theo_khach_hang}
     Clear Element Text    ${textbox_timkiem_theo_khach_hang}

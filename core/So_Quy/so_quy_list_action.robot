@@ -37,7 +37,7 @@ Go to So quy and update transaction form
 Select Customer option on form receiver/payer and search transaction by customer info
     [Arguments]    ${locator}    ${input_text}
     ${count}    Set Variable    0
-    ${count}    Get Matching Xpath Count    ${combobox_da_chon_KH}
+    ${count}    Get Element Count    ${combobox_da_chon_KH}
     Run Keyword If    ${count} > 0    Run Keywords    Clear Element Text    ${locator}    AND    Input Type Flex    ${locator}    ${input_text}    AND    Press Key    ${locator}    ${ENTER_KEY}    ELSE    Run Keywords    Clear Element Text    ${locator}    AND    Wait Until Element Is Visible    ${combobox_doi_tuong}    5s    AND    Click Element    ${combobox_doi_tuong}
     ...    AND    Wait Until Element Is Visible    ${option_doi_tuong_khach_hang}    5s    AND    Click Element    ${option_doi_tuong_khach_hang}
     ...    AND    Input Type Flex    ${locator}    ${input_text}    AND    Press Key    ${locator}    ${ENTER_KEY}

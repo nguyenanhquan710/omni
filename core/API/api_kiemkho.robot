@@ -183,30 +183,33 @@ Add new inventory frm api
     # Post request BH
     ${liststring_prs_inventory_detail}    Set Variable    needdel
     Log    ${liststring_prs_inventory_detail}
-    : FOR    ${item_product_id}    ${item_num}    ${status_imei}    IN ZIP    ${get_list_product_id}    ${list_nums}    ${get_list_status_imei}
-    \    ${count}     Set Variable If    '${status_imei}' =='true'    null      1
-    \    ${payload_each_product}    Format String    {{\\"ProductName\\":\\"Giỏ đựng quà\\",\\"ProductId\\":0,\\"Count\\":{0},\\"Icon\\":\\"fa-edit\\",\\"Serials\\":\\"\\",\\"ActionName\\":\\"typ\\"}},{{\\"ProductName\\":\\"Giỏ đựng quà\\",\\"ProductId\\":{1},\\"Count\\":{2},\\"Icon\\":\\"fa-add\\",\\"Serials\\":\\"\\",\\"ActionName\\":\\"add\\"}}    ${item_num}    ${item_product_id}
-    \    ...    ${count}
-    \    ${liststring_prs_inventory_detail}    Catenate    SEPARATOR=,    ${liststring_prs_inventory_detail}    ${payload_each_product}
+    FOR    ${item_product_id}    ${item_num}    ${status_imei}    IN ZIP    ${get_list_product_id}    ${list_nums}    ${get_list_status_imei}
+        ${count}     Set Variable If    '${status_imei}' =='true'    null      1
+        ${payload_each_product}    Format String    {{\\"ProductName\\":\\"Giỏ đựng quà\\",\\"ProductId\\":0,\\"Count\\":{0},\\"Icon\\":\\"fa-edit\\",\\"Serials\\":\\"\\",\\"ActionName\\":\\"typ\\"}},{{\\"ProductName\\":\\"Giỏ đựng quà\\",\\"ProductId\\":{1},\\"Count\\":{2},\\"Icon\\":\\"fa-add\\",\\"Serials\\":\\"\\",\\"ActionName\\":\\"add\\"}}    ${item_num}    ${item_product_id}
+        ...    ${count}
+        ${liststring_prs_inventory_detail}    Catenate    SEPARATOR=,    ${liststring_prs_inventory_detail}    ${payload_each_product}
+    END
     Log    ${liststring_prs_inventory_detail}
     ${liststring_prs_inventory_detail}    Replace String    ${liststring_prs_inventory_detail}    needdel,    ${EMPTY}    count=1
     ###
     ${liststring_prs_inventory_detail1}    Set Variable    needdel
     ${index_actualnums}    Set Variable    -1
     Log    ${liststring_prs_inventory_detail1}
-    : FOR    ${item_product_id}    ${item_num}    IN ZIP    ${get_list_product_id}    ${list_nums}
-    \    ${index_actualnums}    Evaluate    ${index_actualnums} + 1
-    \    ${payload_each_product1}    Format String    {{"Id":0,"ProductId":{0},"ActualCount":{1},"ProductName":"Giỏ đựng quà","ProductCode":"PIB05","IsDraft":false,"ConversionValue":1,"OrderByNumber":{2}}}    ${item_product_id}    ${item_num}
-    \    ...    ${index_actualnums}
-    \    ${liststring_prs_inventory_detail1}    Catenate    SEPARATOR=,    ${liststring_prs_inventory_detail1}    ${payload_each_product1}
+    FOR    ${item_product_id}    ${item_num}    IN ZIP    ${get_list_product_id}    ${list_nums}
+        ${index_actualnums}    Evaluate    ${index_actualnums} + 1
+        ${payload_each_product1}    Format String    {{"Id":0,"ProductId":{0},"ActualCount":{1},"ProductName":"Giỏ đựng quà","ProductCode":"PIB05","IsDraft":false,"ConversionValue":1,"OrderByNumber":{2}}}    ${item_product_id}    ${item_num}
+        ...    ${index_actualnums}
+        ${liststring_prs_inventory_detail1}    Catenate    SEPARATOR=,    ${liststring_prs_inventory_detail1}    ${payload_each_product1}
+    END
     Log    ${liststring_prs_inventory_detail1}
     ${liststring_prs_inventory_detail1}    Replace String    ${liststring_prs_inventory_detail1}    needdel,    ${EMPTY}    count=1
     ${request_payload}    Format String    {{"IsAdjust":true,"StockTake":{{"CreatedBy":{0},"BranchId":{1},"Id":0,"Code":"{2}","CreatedDate":"","Description":"","RecentHistory":"[{3}]"}},"StockTakeDetail":[{4}],"StockTakeDetailLargeData":null,"CompareIsAjust":false}}    ${get_id_nguoiban}    ${BRANCH_ID}      ${ma_phieukiem}    ${liststring_prs_inventory_detail}
     ...    ${liststring_prs_inventory_detail1}
     Log    ${request_payload}
-    : FOR    ${time}    IN RANGE    5
-    \    ${resp.status_code}    Post request to create inventory and get resp    ${request_payload}
-    \    Exit For Loop If    '${resp.status_code}'=='200'
+    FOR    ${time}    IN RANGE    5
+        ${resp.status_code}    Post request to create inventory and get resp    ${request_payload}
+        Exit For Loop If    '${resp.status_code}'=='200'
+    END
     Return From Keyword    ${ma_phieukiem}
 
 Post request to create inventory and get resp
