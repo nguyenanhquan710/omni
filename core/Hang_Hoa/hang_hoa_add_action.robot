@@ -6,8 +6,23 @@ Resource          ../share/create_nhomhang_lv1.robot
 Resource          ../share/javascript.robot
 Resource          ../share/toast_message.robot
 Resource          ../share/discount.robot
-
+Resource           ../common_key.robot
+*** Variables ***
+${hh_dropdown-toggle}    //button[@class="btn-icon dropdown-toggle"]
+${hh_input_quickSearch}    //input[@ng-enter="quickSearch()" and @ ng-model="filterProduct"]
+${cap_nhat_btn_hh}    //*[@id="tabstrip-1"]/div[2]/a[1]/i
 *** Keywords ***
+tim kiem hang hoa tren trang danh muc
+    [Arguments]    ${ten_san_pham}
+    [Documentation]     nhập tên sản phẩm, ví dụ | tim kiem hang hoa tren trang danh muc | gấu bông nhỏ |
+    click element    ${hh_dropdown-toggle}
+    sleep    1s
+    wait until element is enabled and input text    ${hh_input_quickSearch}     ${ten_san_pham}
+    click element    //button[@ng-click="quickSearch()"]
+    sleep    2s
+    wait until element is enabled and click element    ${cap_nhat_btn_hh}
+    sleep    1s
+
 Input data in Them hang hoa form
     [Arguments]    ${ma_hh}    ${ten_hh}    ${nhom_hang}    ${giaban}    ${giavon}    ${tonkho}
     [Documentation]    Input dữ liệu với Nhóm hàng đã có sẵn trên hệ thống

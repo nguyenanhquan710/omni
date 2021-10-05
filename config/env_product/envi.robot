@@ -26,6 +26,7 @@ Resource          ../../core/Nhan_vien/nhanvien_navigation.robot
 Resource          ../../core/Thiet_lap/branch_list_action.robot
 Resource          ../../core/Shopee_UAT/shopee_list_action.robot
 Resource          ../../core/Lazada/lazada_list_action.robot
+Resource          ../../core/common_key.robot
 
 *** Variables ***
 ${page_open}      //section/h3
@@ -145,7 +146,23 @@ Fill env
     Set Global Variable    \${WARRANTY_API}    ${WARRANTY_API}
     Set Global Variable    \${IS_HEADLESS_BROWSER}    ${headless_browser}
     Set Global Variable    \${TIMESHEET_API}    ${TIMESHEET_API}
-
+Login To AutoTMDT
+    [Documentation]    help user login to Auto TMDT with admin acount
+    [Arguments]    ${URL}    ${USER_NAME}    ${PASSWORD}
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${URL}
+    Wait Until Keyword Succeeds    3 times    30 s    Login    ${USER_NAME}    ${PASSWORD}
+Login to Seller Center Lazada
+    [Documentation]    help user login to Seller Center Lazada
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    https://sellercenter.lazada.vn/apps/seller/login?
+#    Wait Until Keyword Succeeds    3 times    30 s    Login    huyenbeory@gmail.com    Khai221210
+    wait until element is enabled and input text    account    huyenbeory@gmail.com
+    wait until element is enabled and input text    password    Khai221210
+    wait until element is enabled and click element    //button[@data-spm="home_next"]
+    sleep    3s
 Headless Chrome - Open Browser
     [Arguments]     ${link_url}
     ${chrome_options} =     Evaluate    sys.modules['selenium.webdriver'].ChromeOptions()    sys, selenium.webdriver

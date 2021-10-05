@@ -68,3 +68,18 @@ ${label_sendo_shop}     //div[@class='commerce-item shopee-item']
 ${textbox_taikhoan_sendo}     //input[@id='field-username']
 ${button_luu_ketnoi_sendo}    //a[@ng-click='vm.preSaveSendo()']
 ${textbox_timtheo_mahh_sendo}    //input[@placeholder='Tìm kiếm theo item ID, mã SKU, tên hàng']
+
+
+#sinh tao 30/09/2021
+${tlch_lzd_kiotviet_shop}    //div[@ng-show="dataItem.IdentityKey && dataItem.IsActive"][text()="KiotViet"]
+${tlch-LZD}    //*[@id="tab-lazada"]
+${pop_up_update_connection_LZD}    //div[@class="form-group logo-e-commerce form-labels-140"]
+${tlch_quan_ao_bb_shop}    //div[@class="ng-binding"][text()="QUẦN ÁO BABY"]
+${auto_link_if_same_sku_ON}    //span[@class="toogle" and @ng-click="vm.onToggleChange('autoMappingSKU')"]     #//label[@class="txtGrayLight mt10 ng-binding"]
+${click_on_or_off_if_same_SKU}    //div[@class="form-wrap"]/span[@ng-click="vm.onToggleChange('autoMappingSKU')"]
+${auto_link_if_same_sku_OFF}     //span[@class="toogle active" and @ng-click="vm.onToggleChange('autoMappingSKU')"]    #//label[@class="txtGrayLight mt10 ng-binding ng-hide" and @ng-show="vm.lazada.IsAutoMappingProduct"]
+${linked_goods_baby_shop}    //div[@class="ng-binding"][text()="QUẦN ÁO BABY"]//a
+${tlch_danh_sach_hang_lien_ket}    //span[@class="k-window-title"][text()="Danh sách hàng liên kết"]
+${tlch_table_role_return}    //*[@id="grdChannelProduct"]/div[2]/table
+${save_update_connection}    //button[@class="btn btn-success kv2BtnSetting ng-binding"]
+${save_update_connection_LDZ}    //a[@class="btn btn-success ng-binding" and @ng-click="vm.preSaveLazada()"]

@@ -76,3 +76,5 @@ ${item_hang_lienket_in_dropdown}     //li[@suggestion]
 ${button_thaotac}     //span[contains(normalize-space(),'Thao tác')]
 ${button_lienket_kenhban}     //a[@ng-click='mappingChannelProduct()']
 ${checkbox_hanghoa}     //span[contains(text(),'{0}')]/..//..//td[@class="cell-check"]//a
+${them_moi_hh_button}    //div[@class="addProductBtn"]
+${them_moi_hh_link}    //a[@ng-click="AddProduct(pTypeValue.Purchased)"]

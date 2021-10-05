@@ -15,7 +15,7 @@ Login
     Input Text    ${textbox_login_password}    ${password}
     Wait Until Page Contains Element    ${button_quanly}    1 min
     Click Element    ${button_quanly}
-    Wait Until Keyword Succeeds    3 times    30 s    Access page    ${menu_tongquan}    Tổng quan
+    Wait Until Keyword Succeeds    2 times    30 s    Access page    ${menu_tongquan}    Tổng quan
     #Wait Until Keyword Succeeds    3 times    2s    Close popups if visible    ${button_dong_popup}
     #Wait Until Keyword Succeeds    3 times    2s    Close popups if visible    ${button_close_popup2}    ${checkbox_ko_hien_thi_lan_sau_2}
     Wait Until Keyword Succeeds    3 times    2s    Close popups if visible    ${button_close_popup3}
