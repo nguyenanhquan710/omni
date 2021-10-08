@@ -31,7 +31,7 @@ Resource          ../../core/common_key.robot
 *** Variables ***
 ${page_open}      //section/h3
 &{DICT_PROFILE}    live1=Profie 1   live2=Profie 2
-
+${sendo_quan_li_site}    https://ban.sendo.vn/
 *** Keywords ***
 Fill env
     [Arguments]    ${env}    ${remote}    ${account}      ${headless_browser}
@@ -152,7 +152,24 @@ Login To AutoTMDT
     ${driver}    create chrome options
     Create Webdriver    Chrome    chrome_options=${driver}
     Go to    ${URL}
-    Wait Until Keyword Succeeds    3 times    30 s    Login    ${USER_NAME}    ${PASSWORD}
+#    Wait Until Keyword Succeeds    3 times    30 s    Login    ${USER_NAME}    ${PASSWORD}
+    wait until element is enabled and input text    ${textbox_login_username}    ${username}
+    wait until element is enabled and input text    ${textbox_login_password}    ${password}
+    wait until element is enabled and click element    ${button_quanly}
+    wait until element is not visible    ${button_quanly}    timeout=20s
+    sleep    2s
+login to quan ly site Sendo
+    [Documentation]    help user login to Auto TMDT with admin acount
+#    [Arguments]    ${URL}    ${USER_NAME}    ${PASSWORD}
+    ${driver}    create chrome options
+    Create Webdriver    Chrome    chrome_options=${driver}
+    Go to    ${sendo_quan_li_site}
+#    Wait Until Keyword Succeeds    3 times    30 s    Login    ${USER_NAME}    ${PASSWORD}
+    wait until element is enabled and input text    field-username    0934617946
+    wait until element is enabled and input text    field-password    pqa123456
+    wait until element is enabled and click element    //*[@id="account-forms"]/div[2]//button
+    wait until element is not visible    ${button_quanly}
+    sleep    3s
 Login to Seller Center Lazada
     [Documentation]    help user login to Seller Center Lazada
     ${driver}    create chrome options

@@ -83,3 +83,15 @@ ${tlch_danh_sach_hang_lien_ket}    //span[@class="k-window-title"][text()="Danh 
 ${tlch_table_role_return}    //*[@id="grdChannelProduct"]/div[2]/table
 ${save_update_connection}    //button[@class="btn btn-success kv2BtnSetting ng-binding"]
 ${save_update_connection_LDZ}    //a[@class="btn btn-success ng-binding" and @ng-click="vm.preSaveLazada()"]
+#cập nhật kết nối sàn giao dịch LZD
+${delete_link_if_SKU_code_changed_ON}    //span[@class="toogle"and @ng-click="vm.onToggleChange('autoDeleteMapping')"]
+${delete_link_if_SKU_code_changed_OFF}    //span[@class="toogle active"and @ng-click="vm.onToggleChange('autoDeleteMapping')"]
+${btn_close_yes_no_delete_link_if_SKU_code_changed}    //div[@class="k-overlay"]/following-sibling::div//button[.="Đồng ý"]    #//div[not(contains(@style,'display:none'))]//button[.='Đồng ý' and @ng-click="closeManagerCustomerByBranchWindow()"]
+
+${close_danh_sach_hang_lk_btn}    //div[@kendo-window="myKendoWindow"]/preceding-sibling::div//a[@role="button"]
+
+
+#sendo
+#THIẾT LẬP CỬA HÀNG
+
+#TIKI

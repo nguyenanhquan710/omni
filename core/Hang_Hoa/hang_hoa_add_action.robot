@@ -7,20 +7,35 @@ Resource          ../share/javascript.robot
 Resource          ../share/toast_message.robot
 Resource          ../share/discount.robot
 Resource           ../common_key.robot
+Resource          ../hang_hoa/hanghoa_list_search.robot
 *** Variables ***
 ${hh_dropdown-toggle}    //button[@class="btn-icon dropdown-toggle"]
 ${hh_input_quickSearch}    //input[@ng-enter="quickSearch()" and @ ng-model="filterProduct"]
 ${cap_nhat_btn_hh}    //*[@id="tabstrip-1"]/div[2]/a[1]/i
+${san_pham_page}    https://autotmdt59910.kvpos.com:59923/man/#/Products
 *** Keywords ***
+Sua lai ma hang hoa tren trang danh muc hang hoa
+    [Arguments]    ${ten_hang_hoa}    ${goods_code}
+    [Documentation]    keyword này sẽ sửa lại mã hàng hoá, cách sử dụng điền tên mới của hàng hoá muốn đổi. ex | Sua lai ten hang hoa | xyz | => sau keyword, hàng hoá sẽ có tên xyz
+#    sua lai seller id sao cho ma hang KHÔNG trùng SKU
+    reload page
+    go to    ${san_pham_page}
+    wait until element is enabled    ${search_mahang_tenHang}    timeout=20
+    sleep    3s
+    tim kiem hang hoa tren trang danh muc    ${ten_hang_hoa}
+    # sua lai seller id sao cho ma hang trùng SKU
+    wait until element is enabled and input text     ${sua_hh_ma_hang}    ${goods_code}
+    click element    ${edit_hh_save}
+    wait until element is enabled    //strong[@class="ng-binding"][text()="${goods_code}"]    timeout=1m
 tim kiem hang hoa tren trang danh muc
-    [Arguments]    ${ten_san_pham}
+    [Arguments]    ${ten_san_pham}    ${z}=1
     [Documentation]     nhập tên sản phẩm, ví dụ | tim kiem hang hoa tren trang danh muc | gấu bông nhỏ |
     click element    ${hh_dropdown-toggle}
     sleep    1s
     wait until element is enabled and input text    ${hh_input_quickSearch}     ${ten_san_pham}
     click element    //button[@ng-click="quickSearch()"]
     sleep    2s
-    wait until element is enabled and click element    ${cap_nhat_btn_hh}
+    run keyword if    '${z}'=='1'    wait until element is enabled and click element    ${cap_nhat_btn_hh}
     sleep    1s
 
 Input data in Them hang hoa form
