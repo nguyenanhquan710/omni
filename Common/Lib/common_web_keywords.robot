@@ -16,6 +16,7 @@ Open browser url
     ...    ELSE IF    '${browser}' == 'headlesschrome'       Start Chrome Headless Browser    ${url}
     ...    ELSE IF    '${browser}' == 'remote'               Start Chrome Headless Browser Remote    ${url}
     ...    ELSE    fail
+    Set selenium implicit wait    20s
 
 Open browser ${url} with ${browser} browser and download to ${dir} directory
     [Documentation]    supported browsers: chrome, headlesschrome
