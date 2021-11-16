@@ -9,6 +9,7 @@ Suite Teardown     Close all browsers
 
 *** Test Cases ***
 Thiết lập giá bán trên Kiotviet
+    [Tags]    KV-1
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT      Shopee
     Chọn danh sách hàng liên kết theo tên shop    ${shopee_shop}
