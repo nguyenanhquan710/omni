@@ -1,0 +1,31 @@
+*** Settings ***
+Resource        ../../Common/Lib/common_web_keywords.robot
+Resource        ../../Common/Lib/common_kiotviet_keywords.robot
+Resource        ../../Resources/Environment_Data/Env_Product/${env}.robot
+
+*** Keywords ***
+Nhập 'Tên đăng nhập'
+    [Arguments]     ${user_name}
+    input text      ${textbox_ten_dang_nhap}        ${user_name}
+
+Nhập 'Mật khẩu'
+    [Arguments]     ${password}
+    input text      ${textbox_password}             ${password}
+
+Đăng nhập quản lý
+    click button    ${button_quan_ly}
+    wait until page contains element    ${title_kiotviet}
+
+Đăng nhập quản lý trên Kiotviet
+    [Arguments]     ${URL}    ${user_name}    ${password}
+    Open browser url      ${URL}   ${browser}
+    Nhập 'Tên đăng nhập'    ${user_name}
+    Nhập 'Mật khẩu'         ${password}
+    Đăng nhập quản lý
+    Wait until page finish loading
+
+*** Variables ***
+${textbox_ten_dang_nhap}             //*[@id='UserName']
+${textbox_password}                  //*[@id='Password']
+${button_quan_ly}                    //input[@type='submit' and @name='quan-ly']
+${title_kiotviet}                    //img[@title='KiotViet']

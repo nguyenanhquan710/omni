@@ -1,6 +1,0 @@
-robotframework
-robotframework-StringFormat
-robotframework-jsonlibrary
-robotframework-requests
-robotframework-Selenium2Library
-robotframework-pabot

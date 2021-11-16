@@ -1,0 +1,273 @@
+*** Settings ***
+Resource          api_hoadon_banhang.robot
+Resource          api_access.robot
+Resource          api_danhmuc_hanghoa.robot
+
+*** Variables ***
+${endpoint_delete_price_book}    /pricebook/{0}
+${endpoint_ds_bang_gia}    /pricebook/filter?includeAll=true&Includes=PriceBookBranches&Includes=PriceBookCustomerGroups&Includes=PriceBookUsers&Includes=PriceBookDependency&IncludeSortName=true&%24inlinecount=allpages
+${endpoint_hh_trong_banggia}    /pricebook/getlistitems?PriceBookIds={0}&%24inlinecount=allpage
+${endpoint_banggia_add_nhomhang}    /pricebook/addcategory
+${endpoint_banggia_chinhsua_gia}    /pricebook/calcprice
+
+*** Keywords ***
+Delete price book thr API
+    [Arguments]    ${name}
+    [Timeout]    3 minute
+    ${get_pricet_id}    Get price book id    ${name}
+    ${endpoint_dl_price}    StringFormat.Format String    ${endpoint_delete_price_book}    ${get_pricet_id}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
+    ${resp1}=    Delete Request    lolo    ${endpoint_dl_price}
+    Log    ${resp1.request.body}
+    Log    ${resp1.json()}
+    log    ${resp1.status_code}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+
+Get total product in price book thr API
+    [Arguments]    ${name}
+    [Timeout]    3 minute
+    ${price_id}    Get price book id    ${name}
+    ${endpoint_hh_trong_banggia}    StringFormat.Format String    ${endpoint_hh_trong_banggia}    ${price_id}
+    ${total}    Get data from API    ${endpoint_hh_trong_banggia}    $..Total
+    Return From Keyword    ${total}
+
+Get price book id
+    [Arguments]    ${name}
+    [Timeout]    3 minute
+    ${jsonpath_price_book_id}    StringFormat.Format String    $..Data[?(@.Name=="{0}")].Id    ${name}
+    ${get_pricet_id}    Get data from API    ${endpoint_ds_bang_gia}    ${jsonpath_price_book_id}
+    Return From Keyword    ${get_pricet_id}
+
+Assert price in price book thr API
+    [Arguments]    ${ten_bang_gia}    ${ma_hh}    ${input_giamoi}
+    ${giaban}    Get price of product in price book thr API    ${ten_bang_gia}    ${ma_hh}
+    Should Be Equal As Numbers    ${giaban}    ${input_giamoi}
+
+Get and compute new price incase discount % product in price book
+    [Arguments]    ${ma_hh}    ${giamgia}    ${gia_ss}
+    [Timeout]    5 minute
+    ${giavon}    ${gianhap}    ${giaban}    Get cost, lastest purchase price, baseprice thr API    ${ma_hh}
+    ${result_giavon}    Price after % discount product    ${giavon}    ${giamgia}
+    ${result_gianhap}    Price after % discount product    ${gianhap}    ${giamgia}
+    ${result_giaban}    Price after % discount product    ${giaban}    ${giamgia}
+    ${giaban_bg}    Get price of product in price book thr API    ${gia_ss}    ${ma_hh}
+    ${result_giaban_bg}    Price after % discount product    ${giaban_bg}    ${giamgia}
+    ${new_price}    Run Keyword If    '${gia_ss}'=='Giá vốn'    Set Variable    ${result_giavon}
+    ...    ELSE IF    '${gia_ss}'=='Giá chung' or '${gia_ss}'=='Giá hiện tại'    Set Variable    ${result_giaban}
+    ...    ELSE IF    '${gia_ss}'=='Giá nhập lần cuối'    Set Variable    ${result_gianhap}
+    ...    ELSE    Set Variable    ${result_giaban_bg}
+    ${new_price}    Run Keyword If    ${new_price}<0    Set Variable    0
+    ...    ELSE    Set Variable    ${new_price}
+    Return From Keyword    ${new_price}
+
+Get and compute new price incase discount VND product in price book
+    [Arguments]    ${ma_hh}    ${giamgia}    ${gia_ss}
+    [Timeout]    5 minute
+    ${giavon}    ${gianhap}    ${giaban}    Get cost, lastest purchase price, baseprice thr API    ${ma_hh}
+    ${result_giavon}    Minus and round 2    ${giavon}    ${giamgia}
+    ${result_gianhap}    Minus and round 2    ${gianhap}    ${giamgia}
+    ${result_giaban}    Minus and round 2    ${giaban}    ${giamgia}
+    ${giaban_bg}    Get price of product in price book thr API    ${gia_ss}    ${ma_hh}
+    ${result_giaban_bg}    Minus and round 2    ${giaban_bg}    ${giamgia}
+    ${new_price}    Run Keyword If    '${gia_ss}'=='Giá vốn'    Set Variable    ${result_giavon}
+    ...    ELSE IF    '${gia_ss}'=='Giá chung' or '${gia_ss}'=='Giá hiện tại'    Set Variable    ${result_giaban}
+    ...    ELSE IF    '${gia_ss}'=='Giá nhập lần cuối'    Set Variable    ${result_gianhap}
+    ...    ELSE    Set Variable    ${result_giaban_bg}
+    ${new_price}    Run Keyword If    ${new_price}<0    Set Variable    0
+    ...    ELSE    Set Variable    ${new_price}
+    Return From Keyword    ${new_price}
+
+Get and compute new price incase increase VND product in price book
+    [Arguments]    ${ma_hh}    ${giamgia}    ${gia_ss}
+    [Timeout]    5 minute
+    ${giavon}    ${gianhap}    ${giaban}    Get cost, lastest purchase price, baseprice thr API    ${ma_hh}
+    ${result_giavon}    Sum and round 2    ${giavon}    ${giamgia}
+    ${result_gianhap}    Sum and round 2    ${gianhap}    ${giamgia}
+    ${result_giaban}    Sum and round 2    ${giaban}    ${giamgia}
+    ${giaban_bg}    Get price of product in price book thr API    ${gia_ss}    ${ma_hh}
+    ${result_giaban_bg}    Sum and round 2    ${giaban_bg}    ${giamgia}
+    ${new_price}    Run Keyword If    '${gia_ss}'=='Giá vốn'    Set Variable    ${result_giavon}
+    ...    ELSE IF    '${gia_ss}'=='Giá chung'    Set Variable    ${result_giaban}
+    ...    ELSE IF    '${gia_ss}'=='Giá nhập lần cuối'    Set Variable    ${result_gianhap}
+    ...    ELSE    Set Variable    ${result_giaban_bg}
+    Return From Keyword    ${new_price}
+
+Get and compute new price incase increase % product in price book
+    [Arguments]    ${ma_hh}    ${giamgia}    ${gia_ss}
+    [Timeout]    5 minute
+    ${giavon}    ${gianhap}    ${giaban}    Get cost, lastest purchase price, baseprice thr API    ${ma_hh}
+    ${result_giavon}    Price after % increase product    ${giavon}    ${giamgia}
+    ${result_gianhap}    Price after % increase product    ${gianhap}    ${giamgia}
+    ${result_giaban}    Price after % increase product    ${giaban}    ${giamgia}
+    ${giaban_bg}    Get price of product in price book thr API    ${gia_ss}    ${ma_hh}
+    ${result_giaban_bg}    Price after % increase product    ${giaban_bg}    ${giamgia}
+    ${new_price}    Run Keyword If    '${gia_ss}'=='Giá vốn'    Set Variable    ${result_giavon}
+    ...    ELSE IF    '${gia_ss}'=='Giá chung'    Set Variable    ${result_giaban}
+    ...    ELSE IF    '${gia_ss}'=='Giá nhập lần cuối'    Set Variable    ${result_gianhap}
+    ...    ELSE    Set Variable    ${result_giaban_bg}
+    Return From Keyword    ${new_price}
+
+Assert price book is not avaiable thr API
+    [Arguments]    ${ten_bang_gia}
+    [Timeout]    3 minute
+    ${all_price_book}    Get all price book name thr API
+    List Should Not Contain Value    ${all_price_book}    ${ten_bang_gia}
+
+Get all price book name thr API
+    [Timeout]    3 minute
+    ${all_price_book}    Get raw data from API    ${endpoint_ds_bang_gia}    $..CompareName
+    Return From Keyword    ${all_price_book}
+
+Assert product is not avaiable in price book
+    [Arguments]    ${ten_bang_gia}    ${list_hh}
+    [Timeout]    3 minute
+    ${get_pb_id}    Get price book id    ${ten_bang_gia}
+    ${endpoint_hh_trong_banggia}    StringFormat.Format String    ${endpoint_hh_trong_banggia}    ${get_pb_id}
+    ${get_all_prd}    Get raw data from API    ${endpoint_hh_trong_banggia}    $..Code
+    Log    ${get_all_prd}
+    FOR    ${item_hh}    IN ZIP    ${list_hh}
+        List Should Not Contain Value    ${get_all_prd}    ${item_hh}
+    END
+
+Get price of product in price book thr API
+    [Arguments]    ${ten_bang_gia}    ${ma_sp}
+    [Timeout]    5 minute
+    ${get_pricebook_id}    Get price book id    ${ten_bang_gia}
+    ${endpoint_bg}    StringFormat.Format String    ${endpoint_hh_trong_banggia}    ${get_pricebook_id}
+    ${resp}    Get Request and return body    ${endpoint_bg}
+    ${jsonpath_giaban}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Pb1    ${ma_sp}
+    ${giaban}    Get data from response json    ${resp}    ${jsonpath_giaban}
+    Return From Keyword    ${giaban}
+
+Get price and value in tab Advanced settings
+    [Arguments]    ${ten_bang_gia}
+    [Timeout]    5 minute
+    ${resp}    Get Request and return body    ${endpoint_ds_bang_gia}
+    Log    ${resp}
+    ${jsonpath_paren_id}    StringFormat.Format String    $..Data[?(@.Name=="{0}")].PriceBookDependency.ParentId    ${ten_bang_gia}
+    ${jsonpath_value_%}    StringFormat.Format String    $..Data[?(@.Name=="{0}")].PriceBookDependency.ValueRatio    ${ten_bang_gia}
+    ${jsonpath_value_vnd}    StringFormat.Format String    $..Data[?(@.Name=="{0}")].PriceBookDependency.Value    ${ten_bang_gia}
+    ${get_paren_id}    Get data from response json    ${resp}    ${jsonpath_paren_id}
+    ${get_value_%}    Get data from response json    ${resp}    ${jsonpath_value_%}
+    ${get_value_vnd}    Get data from response json    ${resp}    ${jsonpath_value_vnd}
+    ${value}    Run Keyword If    ${get_value_%}==0 and ${get_value_vnd}!=0    Set Variable    ${get_value_vnd}
+    ...    ELSE IF    ${get_value_%}!=0 and ${get_value_vnd}==0    Set Variable    ${get_value_%}
+    ...    ELSE    Set Variable    0
+    Return From Keyword    ${get_paren_id}    ${value}
+
+Assert price and value in tab Advanced settings in case discount all price
+    [Arguments]    ${ten_bang_gia}    ${gia_ss}    ${value}
+    [Timeout]    5 minute
+    ${get_paren_id}    ${get_value}    Get price and value in tab Advanced settings    ${ten_bang_gia}
+    ${get_pricebook_id}    Get price book id    ${gia_ss}
+    ${praren_id}    Run Keyword If    '${gia_ss}'=='Giá vốn'    Set Variable    -2
+    ...    ELSE IF    '${gia_ss}'=='Giá nhập lần cuối'    Set Variable    -1
+    ...    ELSE IF    '${gia_ss}'=='Giá chung'    Set Variable    0
+    ...    ELSE    Set Variable    ${get_pricebook_id}
+    ${result_value}    Minus    0    ${value}
+    Should Be Equal As Numbers    ${get_paren_id}    ${praren_id}
+    Should Be Equal As Numbers    ${get_value}    ${result_value}
+
+Assert price and value in tab Advanced settings in case increase all price
+    [Arguments]    ${ten_bang_gia}    ${gia_ss}    ${value}
+    [Timeout]    5 minute
+    ${get_paren_id}    ${get_value}    Get price and value in tab Advanced settings    ${ten_bang_gia}
+    ${get_pricebook_id}    Get price book id    ${gia_ss}
+    ${praren_id}    Run Keyword If    '${gia_ss}'=='Giá vốn'    Set Variable    -2
+    ...    ELSE IF    '${gia_ss}'=='Giá nhập lần cuối'    Set Variable    -1
+    ...    ELSE IF    '${gia_ss}'=='Giá chungi'    Set Variable    0
+    ...    ELSE    Set Variable    ${get_pricebook_id}
+    Should Be Equal As Numbers    ${get_paren_id}    ${praren_id}
+    Should Be Equal As Numbers    ${get_value}    ${value}
+
+Changing price in price book thr API
+    [Arguments]    ${ten_bang_gia}    ${ma_sp}    ${gia_moi}
+    [Timeout]    3 minutes
+    ${get_pb_id}    Get price book id    ${ten_bang_gia}
+    ${get_prd_id}    Get product ID    ${ma_sp}
+    ${payload}    StringFormat.Format String    {{"PricebookId":{0},"ItemCalc":{{"PricebookId":{0},"ProductId":{1},"PriceDirect":{2}}}}}    ${get_pb_id}    ${get_prd_id}    ${gia_moi}
+    Log    ${payload}
+    ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
+    ${resp1}=    Post Request    lolo    /pricebook/calcPriceForAllItems    data=${payload}    headers=${headers1}
+    Log    ${resp1.request.body}
+    Log    ${resp1.json()}
+    Log    ${resp1.status_code}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    Log to Console    ${resp1.json()}
+
+Changing list price in price book thr API
+    [Arguments]    ${ten_bang_gia}    ${list_prs}    ${list_price}
+    [Timeout]    5 minutes
+    FOR    ${item_pr}    ${item_price}    IN ZIP    ${list_prs}    ${list_price}
+        Changing price in price book thr API    ${ten_bang_gia}    ${item_pr}    ${item_price}
+    END
+
+Get list products price by price book thr API
+    [Arguments]    ${input_ten_banggia}    ${list_product}
+    [Timeout]    3 minutes
+    ${list_giaban}    Create List
+    ${get_id_banggia}     Get price book id    ${input_ten_banggia}
+    ${endpoint_pricebook}    StringFormat.Format String    ${endpoint_pricebook_detail}    ${get_id_banggia}
+    ${get_resp}    Get Request and return body    ${endpoint_pricebook}
+    FOR    ${input_ma_hh}    IN    @{list_product}
+        ${jsonpath_giaban}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Pb1    ${input_ma_hh}
+        ${get_giaban}    Get data from response json    ${get_resp}    ${jsonpath_giaban}
+        Append To List    ${list_giaban}    ${get_giaban}
+    END
+    Return From Keyword    ${list_giaban}
+
+Add new price book had parent
+    [Arguments]    ${input_banggia}     ${input_banggia_cha}      ${input_discount}
+    ${get_pb_cha_id}      Get price book id    ${input_banggia_cha}
+    ${request_payload}    StringFormat.Format String    {{"PriceBook":{{"Id":0,"Name":"{0}","IsGlobal":true,"IsActive":true,"ForAllUser":true,"ForAllCusGroup":true,"StartDate":"2020-03-09T10:47:52.540Z","EndDate":"2025-03-09T10:47:52.540Z","price":0,"CommodityDisplayType":1,"discountTypes":{{"money":"VND","percent":"%"}},"CalcValueType":"%","CalcValue":{1},"CalcZone":true,"CalcPriceType":{2},"oparationTypes":{{"plus":"+","sub":"-"}},"oparation":"-","TotalPriceBookDetail":0,"UseAutoCreateProducts":false,"UseAutoRound":false,"UseAutoRoundValue":0,"selectedUser":[],"selectedBranch":[],"selectedCustomerGroup":[],"defaultCalcPriceType":-999999,"calcActive":1,"PriceBookCustomerGroups":[],"PriceBookUsers":[],"PriceBookBranches":[],"PriceBookDependencyDto":{{"ParentId":{2},"Value":null,"ValueRatio":-10,"IsAuto":true,"UseAutoRoundValue":null,"IsPlusSign":false,"UseAutoCreateProducts":false}}}},"IsUpdateProduct":false}}    ${input_banggia}     ${input_discount}     ${get_pb_cha_id}
+    log    ${request_payload}
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1
+    ${resp1}=    Post Request    lolo    /pricebook    data=${request_payload}    headers=${headers}
+    Log    ${resp1.request.body}
+    Log    ${resp1.json()}
+    log    ${resp1.status_code}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+
+Update price formula increase percent thr API
+    [Arguments]    ${input_banggia}     ${input_percent}      ${input_active}
+    ${get_user_id}      Get User ID
+    ${get_retailer_id}    Get RetailerID
+    ${get_bg_id}      Get price book id     ${input_banggia}
+    ${request_payload}   Set Variable     {"PriceBook":{"IdOld":0,"CompareName":"${input_banggia}","CompareIsActive":true,"CompareStartDate":"","CompareEndDate":"","CompareCommodityDisplayType":1,"TotalPriceBookDetail":9,"Id":${get_bg_id},"Name":"${input_banggia}","IsActive":${input_active},"IsGlobal":true,"CreatedDate":"","CreatedBy":${get_user_id},"ModifiedDate":"","ModifiedBy":${get_user_id},"RetailerId":${get_retailer_id},"StartDate":"2020-11-24T14:14:54.5430000+07:00","EndDate":"2022-11-24T14:14:54.5430000+07:00","ForAllUser":true,"ForAllCusGroup":true,"CommodityDisplayType":1,"PriceBookBranches":[],"PriceBookDetails":[],"PriceBookCustomerGroups":[],"PriceBookUsers":[],"Invoices":[],"AdrApplications":[],"PriceBookDependency":{"PriceBookId":${get_bg_id},"RetailerId":${get_user_id},"ParentId":0,"IsAuto":true,"ValueRatio":${input_percent},"IsPlusSign":true},"Returns":[],"discountTypes":{"money":"VND","percent":"%"},"CalcValueType":"%","CalcValue":${input_percent},"CalcZone":true,"CalcPriceType":0,"oparationTypes":{"plus":"+","sub":"-"},"oparation":"+","UseAutoCreateProducts":false,"UseAutoRound":false,"UseAutoRoundValue":0,"selectedUser":[],"selectedBranch":[],"selectedCustomerGroup":[],"defaultCalcPriceType":-999999,"PriceBookDependencyDto":{"ParentId":0,"Value":null,"ValueRatio":${input_percent},"IsAuto":true,"UseAutoRoundValue":null,"IsPlusSign":true,"UseAutoCreateProducts":null}},"IsUpdateProduct":true}
+    log    ${request_payload}
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1
+    ${resp1}=    Post Request    lolo    /pricebook?kvuniqueparam=2020    data=${request_payload}    headers=${headers}
+    Log    ${resp1.request.body}
+    Log    ${resp1.json()}
+    log    ${resp1.status_code}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+
+Add product into pricebook thr API
+    [Arguments]     ${input_banggia}    ${input_ma_hh}
+    ${get_pr_id}      Get product id thr API    ${input_ma_hh}
+    ${get_bg_id}      Get price book id    ${input_banggia}
+    ${ton}      ${gia_ban}    Get Onhand and Baseprice frm API    ${input_ma_hh}
+    ${request_payload}    Set Variable    {"ProductId":${get_pr_id},"PriceBookIds":[${get_bg_id}],"Price": ${gia_ban}}
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1
+    ${resp1}=    Post Request    lolo    /pricebook/addItemsIntoPricebookDetails?kvuniqueparam=2020    data=${request_payload}    headers=${headers}
+    Log    ${resp1.request.body}
+    Log    ${resp1.json()}
+    log    ${resp1.status_code}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+
+Remove product from pricebook thr API
+    [Arguments]     ${input_banggia}    ${input_ma_hh}
+    ${get_pr_id}      Get product id thr API    ${input_ma_hh}
+    ${get_bg_id}      Get price book id    ${input_banggia}
+    ${ton}      ${gia_ban}    Get Onhand and Baseprice frm API    ${input_ma_hh}
+    ${enpoint_xoa_hh_banggia}    Set Variable    /pricebook/pricebookdeleteitems?PriceBookIds=${get_bg_id}&ProductIds=${get_pr_id}&kvuniqueparam=2020
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
+    ${resp1}=    Delete Request    lolo    ${enpoint_xoa_hh_banggia}
+    Log    ${resp1.request.body}
+    Log    ${resp1.json()}
+    log    ${resp1.status_code}
+    Should Be Equal As Strings    ${resp1.status_code}    200

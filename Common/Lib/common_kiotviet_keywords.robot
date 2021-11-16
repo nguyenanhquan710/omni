@@ -1,0 +1,12 @@
+*** Settings ***
+Library           SeleniumLibrary
+
+*** Keywords ***
+Wait until page finish loading
+    run keyword and ignore error    wait until page does not contain element    ${loading_pannel}
+    run keyword and ignore error    wait until page contains element    ${loading_pannel}
+    wait until page does not contain element        ${loading_mask}
+
+*** Variables ***
+${loading_pannel}       //div[@id='LoadingPanel' and @style='display: none;']
+${loading_mask}         //div[@class='k-loading-mask']
