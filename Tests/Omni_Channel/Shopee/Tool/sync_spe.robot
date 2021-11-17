@@ -13,16 +13,15 @@ Suite Setup     Get BearerToken as suite variable    admin
 @{list_shopee2}    SHIPPED   TO_CONFIRM_RECEIVE
 
 *** Test Cases ***
-Tạo hóa đơn
+Tao hoa don
     [Tags]     KV-2
-    log    2
-#    [Setup]    Nhập test data       Platform SANDBOX 3218 240f8e7da4611a92a8f6     ${list_prs_num}       95000          2000         test              Quận Hoàn Kiếm             Nguyễn Du                  0832698745        ${list_shopee}
-#    Xóa dữ liệu khách hàng cũ
-#    Kiểm tra trạng thái đơn hàng, vận đơn
-#    Tính tổng tiền hàng, tồn kho
-#    Tạo đơn shopee và chuyển trạng thái
-#    Kiểm tra dữ liệu đơn hàng
-#    [Teardown]    Xóa đơn hàng và hóa đơn
+    [Setup]    Nhập test data       Platform SANDBOX 3218 240f8e7da4611a92a8f6     ${list_prs_num}       95000          2000         test              Quận Hoàn Kiếm             Nguyễn Du                  0832698745        ${list_shopee}
+    Xóa dữ liệu khách hàng cũ
+    Kiểm tra trạng thái đơn hàng, vận đơn
+    Tính tổng tiền hàng, tồn kho
+    Tạo đơn shopee và chuyển trạng thái
+    Kiểm tra dữ liệu đơn hàng
+    [Teardown]    Xóa đơn hàng và hóa đơn
 
 *** Keywords ***
 Nhập test data
