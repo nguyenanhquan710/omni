@@ -1,6 +1,6 @@
 *** Variables ***
 ${browser}                  chrome
-${web_url}                      https://xteamtestauto01.kiotviet.vn/man/
+${web_url}                  https://xteamtestauto01.kiotviet.vn/man/
 ${account}                  admin
 ${password}                 123
 

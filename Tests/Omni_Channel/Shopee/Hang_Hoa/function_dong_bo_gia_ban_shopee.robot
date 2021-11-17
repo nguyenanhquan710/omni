@@ -19,6 +19,7 @@ Thiết lập giá bán trên Kiotviet
 
 *** Keywords ***
 Lấy danh sách hàng đã liên kết với sàn TMDT trên thiết lập cửa hàng
+    sleep    1s
     ${danh_sach_hang}    Lấy danh sách hàng Kiotviet
     set test variable    ${danh_sach_hang}    ${danh_sach_hang}
 
@@ -28,7 +29,7 @@ So sánh bảng giá với danh sách hàng đã liên kết
     FOR    ${i}    IN RANGE    ${sp_count}
         Đi đến 'Thiết lập giá'
         Tìm kiếm hàng hóa    ${sp[${i}][0]}
-        Chọn giá của hàng hóa
+        Chọn giá của hàng hóa   ${sp[${i}][0]}
         ${gia_moi_hang_hoa}    Lấy giá mới của hàng hóa
         ${gia_moi_hang_hoa}    should match regexp    ${gia_moi_hang_hoa}    \\d+.\\d+|\\d+
         should be true    '${gia_moi_hang_hoa}'=='${sp[${i}][1]}'

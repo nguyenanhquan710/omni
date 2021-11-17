@@ -21,19 +21,19 @@ Chọn tích hợp kênh bán Tiki
 
 Chọn tích hợp kênh bán theo tên sàn TMDT
     [Arguments]      ${ten_san_tmdt}
-    wait until page contains element    //span[text()='${ten_san_tmdt}']
-    click element    //span[text()='${ten_san_tmdt}']
+    wait element and click    //span[text()='${ten_san_tmdt}']
 
 Chọn danh sách hàng liên kết theo tên shop
     [Arguments]      ${ten_shop}
     wait until page contains element    //div[@class="ng-binding"][text()="${ten_shop}"]/a
     click element    //div[@class="ng-binding"][text()="${ten_shop}"]/a
+    wait until page finish loading
 
 Chọn filter 'Đã liên kết'
-    click element    ${radio_da_lien_ket}
+    wait element and click    ${radio_da_lien_ket}
 
 Đóng menu danh sách hàng liên kết
-    click element    ${button_close_danh_sach_hang_lk}
+    wait element and click    ${button_close_danh_sach_hang_lk}
 
 Lấy danh sách hàng Kiotviet
     Wait until page finish loading
@@ -49,4 +49,4 @@ ${label_kenh_tiki}                       //span[text()='Tiki']
 ${radio_da_lien_ket}                     //span[@class="ng-binding"][.="Đã liên kết"]
 ${button_close_danh_sach_hang_lk}        //div[@kendo-window="myKendoWindow"]/preceding-sibling::div//a[@role="button"]
 ${table_danh_sach_hang}                  //*[@id="grdChannelProduct"]/div[2]/table
-${url_thiet_lap_cua_hang}                ${url}/#/PosParameter#tab-product
+${url_thiet_lap_cua_hang}                ${web_url}/#/PosParameter#tab-product

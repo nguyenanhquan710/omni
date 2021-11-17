@@ -16,7 +16,7 @@ Open browser url
     ...    ELSE IF    '${browser}' == 'headlesschrome'       Start Chrome Headless Browser    ${url}
     ...    ELSE IF    '${browser}' == 'remote'               Start Chrome Headless Browser Remote    ${url}
     ...    ELSE    fail
-    Set selenium implicit wait    20s
+    Set selenium implicit wait    5s
 
 Open browser ${url} with ${browser} browser and download to ${dir} directory
     [Documentation]    supported browsers: chrome, headlesschrome
@@ -34,7 +34,6 @@ Open phantomjs browser
 Start new browser session
     Delete all cookies
     Reload page
-
 
 Scroll To Element By Xpath
     [Arguments]    ${locator}
@@ -55,6 +54,22 @@ Scroll right on page
 
 Scroll down on page
     Execute Javascript    window.scrollTo(0,document.body.scrollHeight);
+
+Wait Element And Click
+    [Arguments]    ${locator}
+    wait until page contains element    ${locator}
+    click element    ${locator}
+
+Wait Element And Input Text
+    [Arguments]    ${locator}   ${text}
+    wait until page contains element    ${locator}
+    input text     ${locator}   ${text}
+
+Wait Element And Get Text
+    [Arguments]    ${locator}
+    wait until page contains element    ${locator}
+    ${text}     get text     ${locator}
+    [Return]    ${text}
 
 Execute JavaScript Click On Element By Xpath
     [Arguments]    ${locator}
