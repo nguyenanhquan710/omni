@@ -3,7 +3,7 @@ robotframework==4.1.2
 robotframework-archivelibrary==0.4.0
 robotframework-databaselibrary==1.2.4
 robotframework-excellib==2.0.1
-robotframework-jsonlibrar==0.3.1
+robotframework-jsonlibrary==0.3.1
 robotframework-metrics==3.1.6
 robotframework-pabot==2.0.1
 robotframework-pythonlibcore==2.1.0
