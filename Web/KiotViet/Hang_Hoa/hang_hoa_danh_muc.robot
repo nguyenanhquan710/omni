@@ -76,7 +76,7 @@ ${input_tim_kiem_hh}                //input[@placeholder="Tìm kiếm tên hàng
 ${label_input_gia_popup}            //label[@class="control-label ng-binding"]
 
 
-${textbox_cap_nhat_ten_hang_hoa}     //input[@kv-valid-special-chars="Tên hàng"]
+${textbox_cap_nhat_ten_hang_hoa}     //input[@kv-valid-special-chars='Tên hàng']
 
 
 

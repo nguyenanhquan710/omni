@@ -41,9 +41,7 @@ test
     Đi đến 'Hàng hoa danh mục'
     tìm kiếm hàng hoá trên trang danh mục hàng hoá    inventoryCase2 Son môi xinh xắn
     Đổi mã hàng hoá KV   inventoryCase2 Son môi xinh xắn    !@#dghj
-    Đi đến 'Hàng hoa danh mục'
-    tìm kiếm hàng hoá trên trang danh mục hàng hoá    inventoryCase2 Son môi xinh xắn
-    Đổi mã hàng hoá KV   inventoryCase2 Son môi xinh xắn    !@#dghj45
+
 *** Keywords ***
 xoá liên kết hàng hoá và tắt tự động mapping hàng hoá
     [Arguments]     ${ten_san_pham_tren_san}     ${ten_san_pham_tren_KV}    ${ma_hang_hoa_KV}
