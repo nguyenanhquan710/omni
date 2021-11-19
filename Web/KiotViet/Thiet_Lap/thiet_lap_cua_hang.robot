@@ -92,7 +92,7 @@ Bật tự động liên kết hàng hoá khi trùng SKU
     click element   //a[@ng-click="vm.preSave${ten_kenh_ban}()"]
     wait until element is not visible     //a[@ng-click="vm.preSave${ten_kenh_ban}()"]    timeout=1m
 
-xoá hàng hoá liên kết trên sàn và KV
+Xoá hàng hoá liên kết trên sàn và KV
     [Arguments]    ${ten_kenh_ban}    ${ten_shop}    ${ten_san_pham_tren_san}
     Chọn tích hợp kênh bán theo tên sàn TMDT    ${ten_kenh_ban}
     wait until page finish loading
@@ -122,7 +122,7 @@ Tắt tự động liên kết hàng hoá khi trùng SKU
     click element   //a[@ng-click="vm.preSave${ten_kenh_ban}()"]
     wait until element is not visible     //a[@ng-click="vm.preSave${ten_kenh_ban}()"]    timeout=1m
 
-tìm kiếm hàng hoá trên sàn TMDT
+Tìm kiếm hàng hoá trên sàn TMDT
     [Documentation]    sinhht
     ...
     [Arguments]    ${ten_kenh_ban}    ${ten_shop}   ${ten_san_pham_tren_san}
