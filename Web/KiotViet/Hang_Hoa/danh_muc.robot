@@ -46,7 +46,7 @@ Tìm kiếm hàng hoá trên trang danh mục hàng hoá
     wait until element is not visible    ${btn_cap_nhat_hh_luu}
     wait until element is visible    //strong[@class="ng-binding"][text()="${ma_hang_hoa_new}"]    timeout=20s
 
-thông tin liên kết kênh bán trên trang danh mục hàng hoá
+Thông tin liên kết kênh bán trên trang danh mục hàng hoá
     [Documentation]    lấy thông tin trên Liên kết kênh bán tại trang Hàng hoá -> danh mục
     [Arguments]     ${ten_kenh_ban}
     ${ten_kenh_ban}    convert to title case     ${ten_kenh_ban}

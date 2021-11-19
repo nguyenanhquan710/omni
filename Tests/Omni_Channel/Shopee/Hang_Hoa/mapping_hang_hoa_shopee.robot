@@ -23,15 +23,15 @@ Tự động mapping hàng hoá nếu trùng SKU
     Đi đến 'Hàng hoa danh mục'
     #{lấy ra 1 sản phẩm trên KV, chưa liên kết với hàng hoá trên sàn}
     ${list_ten_hang_hoa_KV}    ${list_ma_hang_hoa_KV}    Danh sách hàng hoá theo điều kiện trên trang danh mục    Không liên kết kênh bán
-    tìm kiếm hàng hoá trên trang danh mục hàng hoá     ${list_ten_hang_hoa_KV}[0]
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá     ${list_ten_hang_hoa_KV}[0]
     #đổi mã hàng trùng với SKU
     Đổi mã hàng hoá KV     ${list_ten_hang_hoa_KV}[0]    ${ma_sku}[0]
-    kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết    ${ten_san_pham_tren_san}[0]    ${list_ten_hang_hoa_KV}[0]
+    Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết    ${ten_san_pham_tren_san}[0]    ${list_ten_hang_hoa_KV}[0]
     Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá     ${ten_shop_1}    ${ten_san_pham_tren_san}[0]    ${list_ten_hang_hoa_KV}[0]
     [Teardown]    xoá liên kết hàng hoá và tắt tự động mapping hàng hoá      ${ten_san_pham_tren_san}[0]    ${list_ten_hang_hoa_KV}[0]      ${list_ma_hang_hoa_KV}[0]
 
 *** Keywords ***
-xoá liên kết hàng hoá và tắt tự động mapping hàng hoá
+Xoá liên kết hàng hoá và tắt tự động mapping hàng hoá
     [Arguments]     ${ten_san_pham_tren_san}     ${ten_san_pham_tren_KV}    ${ma_hang_hoa_KV}
     Đi đến 'Thiết lập cửa hàng'
     Tắt tự động liên kết hàng hoá khi trùng SKU    ${ten_kenh_ban}    ${ten_shop_1}
@@ -49,7 +49,7 @@ Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá
     ${sp_lien_ket}    thông tin liên kết kênh bán trên trang danh mục hàng hoá    ${ten_kenh_ban}
     should contains    ${sp_lien_ket}    ${ten_shop}    ${ten_san_pham_tren_san}
 
-kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết
+Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết
     [Arguments]    ${ten_san_pham_tren_san}    ${ten_san_pham_KV}
     FOR   ${i}   IN RANGE    0    4
         Đi đến 'Thiết lập cửa hàng'
