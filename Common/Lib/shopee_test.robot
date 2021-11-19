@@ -20,3 +20,4 @@ Shopee test
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
     Should Be Equal As Strings    ${resp1.status_code}    200
+    log    test
