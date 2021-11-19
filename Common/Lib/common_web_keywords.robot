@@ -57,19 +57,28 @@ Scroll down on page
 
 Wait Element And Click
     [Arguments]    ${locator}
-    wait until page contains element    ${locator}
+    wait until element is visible    ${locator}
     click element    ${locator}
 
 Wait Element And Input Text
     [Arguments]    ${locator}   ${text}
-    wait until page contains element    ${locator}
+    wait until element is visible    ${locator}
     input text     ${locator}   ${text}
 
 Wait Element And Get Text
     [Arguments]    ${locator}
-    wait until page contains element    ${locator}
+    wait until element is visible    ${locator}
     ${text}     get text     ${locator}
     [Return]    ${text}
+
+Execute JavaScript Wait Till Element Has Value
+    [Arguments]    ${xpath}     ${expected_value}
+    FOR     ${i}    IN RANGE    10
+        ${value}    Execute Javascript    return document.evaluate("${xpath}", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.value
+        Exit For Loop If    ${value} == ${expected_value}
+        Sleep   1s
+        should be true    ${i}<10
+    END
 
 Execute JavaScript Click On Element By Xpath
     [Arguments]    ${locator}
