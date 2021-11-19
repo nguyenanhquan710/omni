@@ -2,7 +2,7 @@
 Resource           ../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource           ../../../../Web/KiotViet/dang_nhap.robot
 Resource           ../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
-Resource           ../../../../Web/KiotViet/Hang_Hoa/hang_hoa_danh_muc.robot
+Resource           ../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
 Resource
 
 Suite Setup        Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
