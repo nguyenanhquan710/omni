@@ -21,7 +21,6 @@ Tự động mapping hàng hoá nếu trùng SKU
 #    lấy ra 1 sản phẩm trên sàn chưa có liên kết với KV
     ${ten_san_pham_tren_san}    ${ma_sku}    Lấy Danh sách tên và Sku hàng hoá Chưa liên kết trên sàn TMDT    ${ten_kenh_ban}    ${ten_shop_1}
     Đi đến 'Hàng hoa danh mục'
-    wait until page finish loading
     #{lấy ra 1 sản phẩm trên KV, chưa liên kết với hàng hoá trên sàn}
     ${list_ten_hang_hoa_KV}    ${list_ma_hang_hoa_KV}    Danh sách hàng hoá theo điều kiện trên trang danh mục    Không liên kết kênh bán
     tìm kiếm hàng hoá trên trang danh mục hàng hoá     ${list_ten_hang_hoa_KV}[0]
@@ -30,12 +29,6 @@ Tự động mapping hàng hoá nếu trùng SKU
     kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết    ${ten_san_pham_tren_san}[0]    ${list_ten_hang_hoa_KV}[0]
     Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá     ${ten_shop_1}    ${ten_san_pham_tren_san}[0]    ${list_ten_hang_hoa_KV}[0]
     [Teardown]    xoá liên kết hàng hoá và tắt tự động mapping hàng hoá      ${ten_san_pham_tren_san}[0]    ${list_ten_hang_hoa_KV}[0]      ${list_ma_hang_hoa_KV}[0]
-
-
-
-
-
-
 
 *** Keywords ***
 xoá liên kết hàng hoá và tắt tự động mapping hàng hoá
@@ -47,7 +40,6 @@ xoá liên kết hàng hoá và tắt tự động mapping hàng hoá
     wait until page finish loading
     tìm kiếm hàng hoá trên trang danh mục hàng hoá    ${ten_san_pham_tren_KV}
     Đổi mã hàng hoá KV    ${ten_san_pham_tren_KV}    ${ma_hang_hoa_KV}
-
 
 Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá
     [Arguments]    ${ten_shop}    ${ten_san_pham_tren_san}    ${ten_san_pham_KV}

@@ -74,7 +74,7 @@ Wait Element And Get Text
 Execute JavaScript Wait Till Element Has Value
     [Arguments]    ${xpath}     ${expected_value}
     FOR     ${i}    IN RANGE    10
-        ${x}    ${value}    run keyword and ignore error    Execute Javascript    return document.evaluate("${xpath}", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.value
+        ${none}    ${value}    run keyword and ignore error    Execute Javascript    return document.evaluate("${xpath}", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.value
         Exit For Loop If    '${value}' == '${expected_value}'
         Sleep   1s
         should be true    ${i}<10

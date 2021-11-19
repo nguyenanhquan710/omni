@@ -6,7 +6,7 @@ Resource        ../../../Resources/Environment_Data/Env_Product/${env}.robot
 *** Keywords ***
 Đi đến 'Thiết lập cửa hàng'
     go to   ${url_thiet_lap_cua_hang}
-
+    wait until page finish loading
 Chọn tích hợp kênh bán Shopee
     click element    ${label_kenh_shopee}
 
@@ -40,20 +40,20 @@ Lấy danh sách hàng trên Sàn TMDT
     ${danh_sach_hang}    get text    ${table_danh_sach_hang}
     Đóng menu danh sách hàng liên kết
     [Return]    ${danh_sach_hang}
-#sinh----
+
 Lấy Danh sách tên và Sku hàng hoá Chưa liên kết trên sàn TMDT
     [Documentation]    sinht
     ...    Điều kiện: Đã liên kết hoặc chưa liên kết. mặc định: tất cả
     ...    Note: đăng nhập và đi đến thiết lập cửa hàng, chỉ lấy ra list sản phẩm trong trang đầu tiên của kết uqra tìm kiếm
     ...     keyword trả về kết quả là tên sản phẩm, và mã sku
-    [Arguments]    ${ten_kenh_ban}    ${ten_shop}    #${dieu_kien_tim_kiem}=Tất cả
+    [Arguments]    ${ten_kenh_ban}    ${ten_shop}
     wait until page finish loading
     Chọn tích hợp kênh bán theo tên sàn TMDT    ${ten_kenh_ban}
     ${ten_kenh_ban}    convert to lower case    ${ten_kenh_ban}
     wait element and click    //*[@id="${ten_kenh_ban}s"]//div[text()="${ten_shop}" and not(contains(@class,'hide'))]/a
     Wait until page finish loading
     #click element    //input[@name="isConnectedRadio"]/following-sibling::span[.="${dieu_kien_tim_kiem}"]
-    click element    //span[.="Chưa liên kết"]
+    click element    ${radio_text_loc_hang_hoa_chua_lien_ket}
     Wait until page finish loading
     ${danh_sach_hang}    get text    ${table_danh_sach_hang}
     log    ${danh_sach_hang}
@@ -92,7 +92,6 @@ Bật tự động liên kết hàng hoá khi trùng SKU
     click element   //a[@ng-click="vm.preSave${ten_kenh_ban}()"]
     wait until element is not visible     //a[@ng-click="vm.preSave${ten_kenh_ban}()"]    timeout=1m
 
-
 xoá hàng hoá liên kết trên sàn và KV
     [Arguments]    ${ten_kenh_ban}    ${ten_shop}    ${ten_san_pham_tren_san}
     Chọn tích hợp kênh bán theo tên sàn TMDT    ${ten_kenh_ban}
@@ -111,7 +110,6 @@ Tắt tự động liên kết hàng hoá khi trùng SKU
     ...    Note: cần đăng nhập và đi tới trang thiết lập cửa hàng, tên shop cần viết giống y hệt hiển thị trên giao diện
     [Arguments]    ${ten_kenh_ban}    ${ten_shop}
     Chọn tích hợp kênh bán theo tên sàn TMDT    ${ten_kenh_ban}
-
     # click vào tên shop để hiện popup cập nhật kết nối sàn giao dịch
     wait element and click    (//div[text()="${ten_shop}" and not(contains(@class,'hide'))])[1]
     Wait until page finish loading
@@ -134,13 +132,8 @@ tìm kiếm hàng hoá trên sàn TMDT
     ${ket_qua}    Lấy danh sách hàng trên Sàn TMDT
     [Return]    ${ket_qua}
 
-
-
-
-
-
-#sinh----
 *** Variables ***
+${radio_text_loc_hang_hoa_chua_lien_ket}    //span[.="Chưa liên kết"]
 ${textbox_tim_kiem}    //input[@placeholder="Tìm kiếm theo item ID, mã hàng, tên hàng"] | //input[@placeholder='Tìm kiếm theo item ID, mã SKU, tên hàng']
 ${label_kenh_shopee}                     //span[text()='Shopee']
 ${label_kenh_lazada}                     //span[text()='Lazada']
@@ -151,7 +144,6 @@ ${button_close_danh_sach_hang_lk}        //div[@kendo-window="myKendoWindow"]/pr
 ${table_danh_sach_hang}                  //*[@id="grdChannelProduct"]/div[2]/table
 ${url_thiet_lap_cua_hang}                ${web_url}/#/PosParameter#tab-product
 ${btn_huy_lien_ket_tren_thiet_lap}     //a[@title="Hủy liên kết"]
-
 #popup cập nhật kết nối sàn giao dịch
 ${auto_link_if_same_sku_ON_btn}    //span[@class="toogle" and @ng-click="vm.onToggleChange('autoMappingSKU')"]    #xpath hiển thị tự động mapping đang đc bật
 ${auto_link_if_same_sku_OFF_btn}     //span[@class="toogle active" and @ng-click="vm.onToggleChange('autoMappingSKU')"]    #xpath hiển thị tự động mapping đang đc tắt

@@ -3,11 +3,10 @@ Library        String.py
 Resource        ../../../Common/Lib/common_kiotviet_keywords.robot
 Resource        ../../../Common/Lib/common_web_keywords.robot
 Resource        ../../../Resources/Environment_Data/Env_Product/${env}.robot
-
-
 *** Keywords ***
 Đi đến 'Hàng hoa danh mục'
     go to   ${url_hang_hoa_danh_muc}
+    wait until page finish loading
 
 Danh sách hàng hoá theo điều kiện trên trang danh mục
     [Arguments]    ${lien_ket_kenh_ban}=Tất cả    ${loai_hang}=Tất cả    ${nhom_hang}=Tất cả    ${ton_kho}=Tất cả
@@ -33,7 +32,6 @@ Tìm kiếm hàng hoá trên trang danh mục hàng hoá
     wait element and input text    ${text_box_tim_kiem_hang_hoa}     ${ten_san_pham}
     press keys    ${text_box_tim_kiem_hang_hoa}    ENTER
     wait until element is visible    //strong[@class="ng-binding"][.="${ten_san_pham}"] | //h3[@class="title ng-binding"][text()="${ten_san_pham}"]    timeout=10s
-
 
 Đổi mã hàng hoá KV
     [Documentation]    cần vào trang danh mục hàng hoá, tìm kiếm hàng hoá để đổi mã hàng
@@ -61,8 +59,6 @@ thông tin liên kết kênh bán trên trang danh mục hàng hoá
 
 *** Variables ***
 ${btn_onConfirm}    (//button[.="Đồng ý"])[last()]
-
-
 ${toast_msg}     //div[@class="toast-message"][.="Cập nhật dữ liệu thành công"]
 ${btn_cap_nhat_hh_luu}    //a[@ng-enter="SaveProduct()"]
 ${btn_cap_nhat_hh}     //*[@id="tabstrip-1"]/div[2]/a[.=" Cập nhật"]
@@ -74,12 +70,7 @@ ${table_danh_sach_hang_hoa}    //*[@id="products"]
 ${url_hang_hoa_danh_muc}                ${web_url}/#/Products
 ${input_tim_kiem_hh}                //input[@placeholder="Tìm kiếm tên hàng"]
 ${label_input_gia_popup}            //label[@class="control-label ng-binding"]
-
-
 ${textbox_cap_nhat_ten_hang_hoa}     //input[@kv-valid-special-chars='Tên hàng']
-
-
-
 #tab liên kết kênh bán
 ${xpath_hh_lien_ket_kenh_ban}     //span[@class="k-link"][text()="Liên kết kênh bán"]
 ${table_lien_ket_kenh_ban}      //b[@class="ng-binding" and text()="{}"]/ancestor::div[@ng-repeat="channelType in channelTypes"]
