@@ -14,6 +14,7 @@ Danh sách hàng hoá theo điều kiện trên trang danh mục
     execute javascript    window.scrollTo(0, 300);
     ${xpath_chon_lien_ket_kenh_ban}    replace string using regexp    ${xpath_chon_lien_ket_kenh_ban}    {}     ${lien_ket_kenh_ban}
     click element    ${xpath_chon_lien_ket_kenh_ban}
+    sleep    1s
     wait until page finish loading
     ${table_list}    get text     ${table_danh_sach_hang_hoa}
     log    ${table_list}
