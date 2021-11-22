@@ -9,15 +9,15 @@ ${ban_hang_shopee}          https://banhang.shopee.vn/
 ${shopee_shop}              kiotviet_test2021
 
 #Api
-${API_URL}                  https://autotmdt59910.kvpos.com:59923/api
-${BRANCH_ID}                14
-${LATESTBRANCH}             LatestBranch_384313_140323
-${URL}                      https://autotmdt59910.kvpos.com:59923
+${API_URL}                  https://xteamtestauto01.kiotviet.vn/api
+${BRANCH_ID}                1306000
+${LATESTBRANCH}             LatestBranch_1139555_1310980
+${URL}                      https://xteamtestauto01.kiotviet.vn
 ${USER_ADMIN}               admin
 ${USER_ND}                  admin
 ${USER_PASSWORD}            123
-${RETAILER_NAME}            autotmdt59910
-${SALE_API_URL}             https://autotmdt59910.kvpos.com:59923/api
+${RETAILER_NAME}            xteamtestauto01
+${SALE_API_URL}             https://sale.kiotapi.com/api
 ${PROMO_API}                https://kvpos.com:3209/api
 ${WARRANTY_API}             https://kvpos.com:53310/api
 ${TIMESHEET_API}            https://kvpos.com:55010
