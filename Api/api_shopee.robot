@@ -18,53 +18,6 @@ ${endpoint_shopee_create_logistics}    /api/v1/logistics/tracking/create
 ${endpoint_shopee_update_logistics}   /api/v1/logistics/update/status
 
 *** Keywords ***
-Get item id, parent item id and item sku in Shopee by Shopee Product Sku thr API
-    [Arguments]     ${input_shopee}    ${input_product}
-    Log    ${input_product}
-    ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
-    ${endpoint_product_shopee}      StringFormat.Format String     ${endpoint_product_shopee}    ${get_shopee_channel_id}   ${BRANCH_ID}
-    ${get_resp}   Get Request and return body    ${endpoint_product_shopee}
-    ${get_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemSku=='${input_product}')].ItemId
-    ${get_parent_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemSku=='${input_product}')].ParentItemId
-    ${get_item_sku_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemSku=='${input_product}')].ItemSku
-    Return From Keyword        ${get_item_id}    ${get_parent_item_id}    ${get_item_sku_id}
-
-Create order Shopee thr API using Shopee Product Sku
-    [Documentation]    dùng keyword này có thể sử dụng mã SKU của sản phẩm trên sàn để tạo đơn hàng, (thích hợp dùng cho case tạo đơn hàng lỗi)
-    ...    check đồng bộ đơn lỗi, vì sản phẩm đặt hàng trên sàn chưa liên kết với sản phẩm KV
-    [Arguments]    ${input_shopee}  ${list_product_num}      ${input_price}     ${giam_gia_dh}    ${ten_kh}       ${dia_chi}      ${phuong_xa}      ${dien_thoai}
-    [Timeout]    3 minute
-    Log    Tạo đơn shopee
-    ${list_product}   Get Dictionary Keys      ${list_product_num}
-    ${list_num}   Get Dictionary Values      ${list_product_num}
-    ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
-    ${get_item_id}   ${get_parent_item_id}     ${get_item_sku}   Get item id, parent item id and item sku in Shopee by Shopee Product Sku thr API    ${input_shopee}    ${list_product[0]}
-    ${status_thuoctinh}     Set Variable If    '${get_item_id}'=='${get_parent_item_id}'    False      True
-    ${data_str_ko_tt}    Set Variable   {"recipientAddress":{"name":"${ten_kh}","phone":"${dien_thoai}","city":"${dia_chi}","district":"${phuong_xa}","state":"${dia_chi}","fullAddress":"${dia_chi}"},"messageToSeller":"${phuong_xa}","note":"${phuong_xa}","orderItems":[{"itemId":${get_item_id},"itemSku":"${get_item_sku}","variationOriginalPrice":${input_price},"variationQuantityPurchased":${list_num[0]}}],"trackingNo":"trackingNo","buyerUsername":"${ten_kh}","shopId":${get_identitykey_id}}
-    ${data_str_tt}    Set Variable    {"recipientAddress":{"name":"${ten_kh}","phone":"${dien_thoai}","city":"${dia_chi}","district":"${phuong_xa}","state":"${dia_chi}","fullAddress":"${dia_chi}"},"messageToSeller":"${phuong_xa}","note":"${phuong_xa}","orderItems":[{"itemId":${get_parent_item_id},"itemSku":"${get_item_sku}","variationId":${get_item_id},"variationSku":"${get_item_sku}","variationOriginalPrice":${input_price},"variationQuantityPurchased": ${list_num[0]}}],"trackingNo":"trackingNo","buyerUsername":"${ten_kh}","shopId":${get_identitykey_id}}
-    ${data_str}    Set Variable If    '${status_thuoctinh}'==False      ${data_str_ko_tt}     ${data_str_tt}
-    Log    ${data_str}
-    ${headers}    Create Dictionary    Content-Type=application/json
-    Create Session    lolo    ${endpoint_shopee_tool}
-    ${resp}=    Post Request    lolo    ${endpoint_shopee_create_order}   data=${data_str}    headers=${headers}
-    Log    ${resp.request.body}
-    Log    ${resp.json()}
-    log    ${resp.status_code}
-    Should Be Equal As Strings    ${resp.status_code}    201
-    ${get_ma_dh_shopee}      Get data from response json     ${resp.json()}      $..orderSn
-    #
-    Log    create my income
-    ${data_my_income}    Set Variable    {"order":{"orderSn": ${get_ma_dh_shopee},"shopId": ${get_identitykey_id},"incomeDetails":{"voucherSeller": ${giam_gia_dh}}}}
-    Log    ${data_my_income}
-    Create Session    lolo1    ${endpoint_shopee_tool}
-    ${resp1}=    Post Request    lolo1    ${endpoint_shopee_my_income}   data=${data_my_income}    headers=${headers}
-    Log    ${resp1.request.body}
-    Log    ${resp1.json()}
-    log    ${resp1.status_code}
-    Should Be Equal As Strings    ${resp1.status_code}    201
-    Log    ${get_ma_dh_shopee}
-    [Return]    ${get_ma_dh_shopee}    ${get_item_id}
-
 Get shopee channel id and identitykey id thr API
     [Arguments]     ${input_shopee}
     ${get_resp}     Get Request and return body    ${endpoint_shopee}
