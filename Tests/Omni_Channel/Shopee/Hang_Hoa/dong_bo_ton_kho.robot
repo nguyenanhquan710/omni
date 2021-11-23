@@ -13,37 +13,37 @@ Suite Teardown     Close all browsers
     [Tags]    inventoryCase1    dong_bo
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
-    Mở menu cập nhật kết nối sàn giao dịch                                  kiotviet_test2021
+    Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
     Bật tính năng đồng bộ số lượng bán
     Tùy chỉnh cấu hình đồng bộ số lượng bán                                 Tồn kho - Đặt hàng
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Chọn danh sách hàng liên kết theo tên shop                              kiotviet_test2021
-    Liên kết hàng hóa đầu tiên trên shopee với hàng hóa trên kiotviet       Yomost cam 180ml
+    Chọn danh sách hàng liên kết theo tên shop                              ${shopee_shop}
+    Liên kết hàng hóa đầu tiên trên shopee với hàng hóa trên kiotviet       AUTOinventoryCase1
     Đi đến 'Hàng hoa danh mục'
-    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          Yomost cam 180ml
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOinventoryCase1
     Chọn cập nhật hàng hóa
     Thay đổi giá trị tồn kho
-    Tính giá trị tồn kho không bao gồm hàng đẵ đặt                          Yomost cam 180ml
+    Tính giá trị tồn kho không bao gồm hàng đẵ đặt                          AUTOinventoryCase1
     Kiểm tra đồng bộ tồn kho trên Shopee thông qua API
 
 Đồng bộ giá bán trên shopee
     [Tags]    TLGBcase1     dong_bo
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
-    Mở menu cập nhật kết nối sàn giao dịch                                  kiotviet_test2021
+    Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
     Bật tính năng đồng bộ giá bán
     Tùy chỉnh cấu hình đồng bộ giá bán                                      Bảng giá chung
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Chọn danh sách hàng liên kết theo tên shop                              kiotviet_test2021
+    Chọn danh sách hàng liên kết theo tên shop                              ${shopee_shop}
     Liên kết hàng hóa đầu tiên trên shopee với hàng hóa trên kiotviet       AUTOTLGBcase1
-    Chọn danh sách hàng liên kết theo tên shop                              kiotviet_test2021
-    Liên kết hàng hóa thứ 2 trên shopee với hàng hóa trên kiotviet          Yomost cam 180ml
+    Chọn danh sách hàng liên kết theo tên shop                              ${shopee_shop}
+    Liên kết hàng hóa thứ 2 trên shopee với hàng hóa trên kiotviet          AUTOinventoryCase1
     Đi đến 'Hàng hoa danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOTLGBcase1
     Chọn cập nhật hàng hóa
     Thay đổi giá bán tăng
     Đi đến 'Hàng hoa danh mục'
-    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          Yomost cam 180ml
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOinventoryCase1
     Chọn cập nhật hàng hóa
     Thay đổi giá bán giảm
     Kiểm tra đồng bộ giá trên Shopee thông qua API
