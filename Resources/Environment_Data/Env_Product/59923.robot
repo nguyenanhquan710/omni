@@ -6,7 +6,11 @@ ${password}                 123
 
 #Shopee Shop
 ${ban_hang_shopee}          https://banhang.test-stable.shopee.vn/
-${shopee_shop}              	SANDBOX.240f8e7da4611a92a8f6
+${shopee_shop}              Platform SANDBOX 3218 240f8e7da4611a92a8f6
+${shopee_api_endpoint}      https://partner.test-stable.shopeemobile.com
+${shopee_api_partner_id}    100734
+${shopee_api_secret_key}    1e22f9756a2bc61b87ee3041be757e8c23bee112dae88be47dc00ad837530c55
+${shopee_api_shop_id}       2962
 
 #Api
 ${API_URL}                  https://autotmdt59910.kvpos.com:59923/api

@@ -242,6 +242,14 @@ Lấy id hàng hóa đầu tiên
     ${text}=    wait element and get text    ${label_id_hang_hoa_dau_tien}
     [Return]    ${text}
 
+Lấy tên hàng hóa thứ hai
+    ${text}=    wait element and get text    ${label_ten_hang_hoa_thu_hai}
+    [Return]    ${text}
+
+Lấy id hàng hóa thứ hai
+    ${text}=    wait element and get text    ${label_id_hang_hoa_thu_hai}
+    [Return]    ${text}
+
 *** Variables ***
 ${label_kenh_shopee}                                //span[text()='Shopee']
 ${label_kenh_lazada}                                //span[text()='Lazada']
@@ -265,6 +273,8 @@ ${textbox_chon_hang_lien_ket}                       //span[@class="txtGray curso
 ${input_chon_hang_lien_ket}                         //input[@type="text" and @placeholder="Tìm hàng hóa theo mã, tên hàng"]
 ${label_ten_hang_hoa_dau_tien}                      //tr[1]/td[@class='tdProduct']//span[contains(@ng-show,'ItemName')]
 ${label_id_hang_hoa_dau_tien}                       //tr[1]/td[@class='tdProduct']//span[@class='txtEditChannel']//a
+${label_ten_hang_hoa_thu_hai}                       //tr[2]/td[@class='tdProduct']//span[contains(@ng-show,'ItemName')]
+${label_id_hang_hoa_thu_hai}                        //tr[2]/td[@class='tdProduct']//span[@class='txtEditChannel']//a
 
 #popup cập nhật kết nối sàn giao dịch
 ${auto_link_if_same_sku_ON_btn}                     //span[@class="toogle" and @ng-click="vm.onToggleChange('autoMappingSKU')"]    #xpath hiển thị tự động mapping đang đc bật

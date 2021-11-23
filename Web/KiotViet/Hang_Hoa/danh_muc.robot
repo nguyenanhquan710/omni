@@ -65,9 +65,17 @@ Nhập giá trị tồn kho
     [Arguments]    ${so_luong_ton_kho}
     wait element and input text    ${input_ton_kho}    ${so_luong_ton_kho}
 
+Nhập giá bán
+    [Arguments]    ${gia_ban}
+    wait element and input text    ${input_gia_ban}    ${gia_ban}
+
 Lấy giá trị tồn kho
     ${so_luong_ton_kho}     execute javascript wait till element has value    ${input_ton_kho}
     [Return]    ${so_luong_ton_kho}
+
+Lấy giá bán
+    ${gia_ban}     execute javascript wait till element has value    ${input_gia_ban}
+    [Return]    ${gia_ban}
 
 Lưu thay đổi hàng hóa
     wait element and click    ${button_cap_nhat_hh_luu}
@@ -93,6 +101,7 @@ ${input_tim_kiem_hh}                    //input[@placeholder='Tìm kiếm tên h
 ${label_input_gia_popup}                //label[@class='control-label ng-binding']
 ${textbox_cap_nhat_ten_hang_hoa}        //input[@kv-valid-special-chars='Tên hàng']
 ${input_ton_kho}                        //input[@ng-model='product.OnHand']
+${input_gia_ban}                        //input[@ng-model='product.BasePrice']
 #tab liên kết kênh bán
 ${tab_hh_lien_ket_kenh_ban}             //span[@class='k-link'][text()='Liên kết kênh bán']
 ${table_lien_ket_kenh_ban}              //b[@class='ng-binding' and text()='{}']/ancestor::div[@ng-repeat='channelType in channelTypes']

@@ -10,45 +10,61 @@ Suite Teardown     Close all browsers
 
 *** Test Cases ***
 Đồng bộ tồn kho trên shopee
+    [Tags]    inventoryCase1    dong_bo
     Đi đến 'Thiết lập cửa hàng'
-    Chọn tích hợp kênh bán theo tên sàn TMDT            Shopee
-    Mở menu cập nhật kết nối sàn giao dịch              kiotviet_test2021
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
+    Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
     Bật tính năng đồng bộ số lượng bán
-    Tùy chỉnh cấu hình đồng bộ số lượng bán             Tồn kho - Đặt hàng
+    Tùy chỉnh cấu hình đồng bộ số lượng bán                                 Tồn kho - Đặt hàng
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Chọn danh sách hàng liên kết theo tên shop          kiotviet_test2021
-    Liên kết 1 hàng hóa trên shopee với hàng hóa trên kiotviet
+    Chọn danh sách hàng liên kết theo tên shop                              ${shopee_shop}
+    Liên kết hàng hóa đầu tiên trên shopee với hàng hóa trên kiotviet       AUTOinventoryCase1
     Đi đến 'Hàng hoa danh mục'
-    Tìm kiếm hàng hoá trên trang danh mục hàng hoá      Yomost cam 180ml
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOinventoryCase1
     Chọn cập nhật hàng hóa
     Thay đổi giá trị tồn kho
-    Tính giá trị tồn kho không bao gồm hàng đẵ đặt
+    Tính giá trị tồn kho không bao gồm hàng đẵ đặt                          AUTOinventoryCase1
     Kiểm tra đồng bộ tồn kho trên Shopee thông qua API
 
 Đồng bộ giá bán trên shopee
+    [Tags]    TLGBcase1     dong_bo
     Đi đến 'Thiết lập cửa hàng'
-    Chọn tích hợp kênh bán theo tên sàn TMDT            Shopee
-    Mở menu cập nhật kết nối sàn giao dịch              kiotviet_test2021
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
+    Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
     Bật tính năng đồng bộ giá bán
-    Tùy chỉnh cấu hình đồng bộ giá bán                  Bảng giá chung
+    Tùy chỉnh cấu hình đồng bộ giá bán                                      Bảng giá chung
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Chọn danh sách hàng liên kết theo tên shop          kiotviet_test2021
-    Liên kết 1 hàng hóa trên shopee với hàng hóa trên kiotviet
+    Chọn danh sách hàng liên kết theo tên shop                              ${shopee_shop}
+    Liên kết hàng hóa đầu tiên trên shopee với hàng hóa trên kiotviet       AUTOTLGBcase1
+    Chọn danh sách hàng liên kết theo tên shop                              ${shopee_shop}
+    Liên kết hàng hóa thứ 2 trên shopee với hàng hóa trên kiotviet          AUTOinventoryCase1
     Đi đến 'Hàng hoa danh mục'
-    Tìm kiếm hàng hoá trên trang danh mục hàng hoá      Yomost cam 180ml
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOTLGBcase1
     Chọn cập nhật hàng hóa
-    Thay đổi giá trị tồn kho
-    Tính giá trị tồn kho không bao gồm hàng đẵ đặt
-    Kiểm tra đồng bộ tồn kho trên Shopee thông qua API
+    Thay đổi giá bán tăng
+    Đi đến 'Hàng hoa danh mục'
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOinventoryCase1
+    Chọn cập nhật hàng hóa
+    Thay đổi giá bán giảm
+    Kiểm tra đồng bộ giá trên Shopee thông qua API
 
 *** Keywords ***
-Liên kết 1 hàng hóa trên shopee với hàng hóa trên kiotviet
-    sleep    1s
+Liên kết hàng hóa đầu tiên trên shopee với hàng hóa trên kiotviet
+    [Arguments]    ${hang_kv}
     ${ten_hang_hoa}     Lấy tên hàng hóa đầu tiên
     ${id_hang_hoa}      Lấy id hàng hóa đầu tiên
     set test variable    ${ten_hang_hoa}   ${ten_hang_hoa}
     set test variable    ${id_hang_hoa}   ${id_hang_hoa}
-    Liên kết hàng hóa với sản phẩm trên kiotviet     ${ten_hang_hoa}     Yomost cam 180ml
+    Liên kết hàng hóa với sản phẩm trên kiotviet     ${ten_hang_hoa}     ${hang_kv}
+    Đóng menu danh sách hàng liên kết
+
+Liên kết hàng hóa thứ 2 trên shopee với hàng hóa trên kiotviet
+    [Arguments]    ${hang_kv}
+    ${ten_hang_hoa}     Lấy tên hàng hóa thứ hai
+    ${id_hang_hoa}      Lấy id hàng hóa thứ hai
+    set test variable    ${ten_hang_hoa_2}   ${ten_hang_hoa}
+    set test variable    ${id_hang_hoa_2}   ${id_hang_hoa}
+    Liên kết hàng hóa với sản phẩm trên kiotviet     ${ten_hang_hoa_2}     ${hang_kv}
     Đóng menu danh sách hàng liên kết
 
 Thay đổi giá trị tồn kho
@@ -58,18 +74,49 @@ Thay đổi giá trị tồn kho
     Nhập giá trị tồn kho    ${so_luong}
     Lưu thay đổi hàng hóa
 
+Thay đổi giá bán tăng
+    ${gia_ban}  Lấy giá bán
+    ${gia_ban}  replace string    ${gia_ban}    ,   ${EMPTY}
+    ${gia_ban}    Evaluate    ${gia_ban}+1000
+    set test variable    ${gia_ban_tang}     ${gia_ban}
+    Nhập giá bán    ${gia_ban_tang}
+    Lưu thay đổi hàng hóa
+
+Thay đổi giá bán giảm
+    ${gia_ban}  Lấy giá bán
+    ${gia_ban}  replace string    ${gia_ban}    ,   ${EMPTY}
+    ${gia_ban}    Evaluate    ${gia_ban}-1
+    set test variable    ${gia_ban_giam}     ${gia_ban}
+    Nhập giá bán    ${gia_ban_giam}
+    Lưu thay đổi hàng hóa
+
 Tính giá trị tồn kho không bao gồm hàng đẵ đặt
-    ${so_luong_KH_dat}  Lấy giá trị hàng hóa KH đặt     Yomost cam 180ml
+    [Arguments]    ${hang_kv}
+    ${so_luong_KH_dat}  Lấy giá trị hàng hóa KH đặt     ${hang_kv}
     ${so_luong}   Evaluate    ${so_luong}-${so_luong_KH_dat}
     run keyword if    ${so_luong}<0   evaluate    ${so_luong}   0
     set test variable   ${so_luong}     ${so_luong}
 
 Kiểm tra đồng bộ tồn kho trên Shopee thông qua API
-    FOR     ${i}    IN RANGE    6
+    FOR     ${i}    IN RANGE    7
         ${none}    ${response}    run keyword and ignore error    Get item information via shopee api     ${id_hang_hoa}
         log    ${response}
+        set test variable   ${response}    ${response}
         exit for loop if    ${response.json()['item']['stock']}==${so_luong}
-        Sleep   10s
+        run keyword if    ${i}==6   should be equal as numbers    ${response.json()['item']['stock']}   ${so_luong}
+        sleep   10s
     END
-    should be equal     ${response.json()['item']['stock']}  ${so_luong}
 
+Kiểm tra đồng bộ giá trên Shopee thông qua API
+    FOR     ${i}    IN RANGE    7
+        ${response}     Get item information via shopee api     ${id_hang_hoa}
+        ${result}    ${return}  run keyword and ignore error    should be equal as numbers     ${response.json()['item']['price']}  ${gia_ban_tang}
+        exit for loop if    '${result}'=='PASS'
+        run keyword if    ${i}==6   should be equal as numbers   ${response.json()['item']['price']}  ${gia_ban_tang}
+
+        ${response2}     Get item information via shopee api     ${id_hang_hoa_2}
+        ${result2}  ${return}   run keyword and ignore error    should be equal as numbers     ${response2.json()['item']['price']}  ${gia_ban_giam}
+        exit for loop if    '${result2}'=='PASS'
+        run keyword if    ${i}==6   should be equal as numbers   ${response2.json()['item']['price']}  ${gia_ban_giam}
+        sleep   10s
+    END
