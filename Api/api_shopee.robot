@@ -2,6 +2,7 @@
 Resource          api_access.robot
 Resource          api_danhmuc_hanghoa.robot
 Library           DateTime
+Library           ../Common/Lib/shopee.py
 
 *** Variables ***
 ${endpoint_shopee_tool}     https://kvpos.com:57723
@@ -334,3 +335,19 @@ Check status order and status delivery Shopee
     ${result_trangthai_vandon}      Run Keyword If      '${list_trangthai_shopee[${end_status}]}'=='READY_TO_SHIP'    Set Variable   Chưa giao hàng    ELSE IF      '${list_trangthai_shopee[${end_status}]}'=='CANCELLED'     Set Variable    Đang chuyển hoàn    ELSE IF     '${list_trangthai_shopee[${end_status}]}'=='SHIPPED' or '${list_trangthai_shopee[${end_status}]}'=='TO_CONFIRM_RECEIVE'    Set Variable   Đang giao hàng    ELSE IF   '${list_trangthai_shopee[${end_status}]}'=='COMPLETED'      Set Variable   Giao thành công
     ${result_status_vandon}      Run Keyword If      '${result_trangthai_vandon}'=='Đang lấy hàng'    Set Variable    7   ELSE IF      '${result_trangthai_vandon}'=='Đã lấy hàng'    Set Variable   9   ELSE IF     '${result_trangthai_vandon}'=='Đang giao hàng'    Set Variable   2    ELSE IF   '${result_trangthai_vandon}'=='Giao thành công'     Set Variable   3      ELSE    Set Variable    4
     Return From Keyword    ${result_trangthai_hoadon}       ${result_trangthai_vandon}      ${result_status_vandon}
+
+Get item information via shopee api
+    [Arguments]    ${item_id}
+    ${timestamp}=    get timestamp
+    ${data}        StringFormat.Format String
+    ...     {{"item_id":{0},"shopid":{1},"partner_id":{2},"timestamp":{3}}}
+    ...     ${item_id}
+    ...     ${shopee_api_shop_id}
+    ...     ${shopee_api_partner_id}
+    ...     ${timestamp}
+    ${sign}=    get signature    ${shopee_api_endpoint}    /api/v1/item/get    ${data}   ${shopee_api_secret_key}
+    ${headers}=    Create Dictionary    Authorization=${sign}   Content-Type=application/json
+    Create Session    API    ${shopee_api_endpoint}   verify=True
+    ${response}=    Post Request    API   /api/v1/item/get   data=${data}    headers=${headers}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
