@@ -75,8 +75,7 @@ Execute JavaScript Wait Till Element Has Value
     [Arguments]    ${xpath}
     FOR     ${i}    IN RANGE    10
         ${result}    ${value}    run keyword and ignore error    Execute Javascript    return document.evaluate("${xpath}", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.value
-        log    ${value}
-        Exit For Loop If    '${result}' != 'FAIL'
+        Exit For Loop If    '${value}' != '${EMPTY}'
         Sleep   1s
         should be true    ${i}<10
     END
@@ -86,7 +85,7 @@ Execute JavaScript Get Text
     [Arguments]    ${xpath}
     FOR     ${i}    IN RANGE    10
         ${none}    ${value}    run keyword and ignore error    Execute Javascript    return document.evaluate("${xpath}", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.text
-        Exit For Loop If    '${value}' != ''
+        Exit For Loop If    '${value}' != '${EMPTY}'
         Sleep   1s
         should be true    ${i}<10
     END
