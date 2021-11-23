@@ -1,14 +1,10 @@
 *** Settings ***
-Library            DateTime.py
 Resource           ../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource           ../../../../Web/KiotViet/dang_nhap.robot
 Resource           ../../../../Web/KiotViet/Ban_hang/ban_hang.robot
 Resource           ../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
 Resource           ../../../../Web/KiotViet/Giao_dich/dat_hang.robot
-Library    ./shopee.py
-Library    JSONLibrary
-Library    RequestsLibrary
-Library    StringFormat
+Library            StringFormat
 #Suite Setup            Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
 Suite Teardown     Close all browsers
 *** Variables ***

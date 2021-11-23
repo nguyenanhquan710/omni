@@ -1,5 +1,4 @@
 *** Settings ***
-Library        String.py
 Resource        ../../../Common/Lib/common_kiotviet_keywords.robot
 Resource        ../../../Common/Lib/common_web_keywords.robot
 Resource        ../../../Resources/Environment_Data/Env_Product/${env}.robot
@@ -7,6 +6,7 @@ Resource        ../../../Resources/Environment_Data/Env_Product/${env}.robot
 Đi đến trang 'đặt hàng'
     go to   ${url_giao_dich_dat_hang}
     wait until page finish loading
+
 Tìm kiếm đơn hàng theo mã phiếu đặt
     [Arguments]    ${ma_phieu_dat_hang}
     Wait Element And Input Text    ${textbox_tim_kiem_phieu_dat_hang}    ${ma_phieu_dat_hang}
@@ -15,6 +15,7 @@ Tìm kiếm đơn hàng theo mã phiếu đặt
     ${results}    wait element and get text    ${table_ket_qua_tim_kiem}
     log    ${results}
     [Return]    ${results}
+
 Xoá đơn đặt hàng trên KV
     [Arguments]    ${ma_phieu_dat_hang}
     Đi đến trang 'đặt hàng'
@@ -22,6 +23,7 @@ Xoá đơn đặt hàng trên KV
     Wait Element And Click    ${btn_huy_phieu_dat_hang}
     wait element and click    ${btn_dong_y}
     wait until page finish loading
+
 *** Variables ***
 ${url_giao_dich_dat_hang}    ${web_url}/#/Orders
 ${textbox_tim_kiem_phieu_dat_hang}    //input[@placeholder="Theo mã phiếu đặt" and @ng-model="filterQuickSearch"]

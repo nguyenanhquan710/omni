@@ -80,13 +80,26 @@ Wait Element And Get Text
     [Return]    ${text}
 
 Execute JavaScript Wait Till Element Has Value
-    [Arguments]    ${xpath}     ${expected_value}
+    [Arguments]    ${xpath}
     FOR     ${i}    IN RANGE    10
-        ${none}    ${value}    run keyword and ignore error    Execute Javascript    return document.evaluate("${xpath}", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.value
-        Exit For Loop If    '${value}' == '${expected_value}'
+        ${result}    ${value}    run keyword and ignore error    Execute Javascript    return document.evaluate("${xpath}", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.value
+        log    ${value}
+        Exit For Loop If    '${result}' != 'FAIL'
         Sleep   1s
         should be true    ${i}<10
     END
+    [Return]    ${value}
+
+Execute JavaScript Get Text
+    [Arguments]    ${xpath}
+    FOR     ${i}    IN RANGE    10
+        ${none}    ${value}    run keyword and ignore error    Execute Javascript    return document.evaluate("${xpath}", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.text
+        Exit For Loop If    '${value}' != ''
+        Sleep   1s
+        should be true    ${i}<10
+    END
+    [Return]    ${value}
+
 
 Execute JavaScript Click On Element By Xpath
     [Arguments]    ${locator}
