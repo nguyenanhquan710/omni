@@ -9,7 +9,8 @@ Resource        ../../../Resources/Environment_Data/Env_Product/${env}.robot
     wait until page finish loading
 
 Danh sách hàng hoá theo điều kiện trên trang danh mục
-    [Arguments]    ${lien_ket_kenh_ban}=Tất cả    ${loai_hang}=Tất cả    ${nhom_hang}=Tất cả    ${ton_kho}=Tất cả
+    [Arguments]    ${lien_ket_kenh_ban}=Tất cả    ${loai_hang}=Hàng hóa thường    ${nhom_hang}=Tất cả    ${ton_kho}=Tất cả
+#    wait element and click      //label[@class="checked"][.="${loai_hang}"]
     scroll element into view    ${xpath_lien_ket_kenh_ban_box}
     execute javascript    window.scrollTo(0, 300);
     ${xpath_chon_lien_ket_kenh_ban}    replace string using regexp    ${xpath_chon_lien_ket_kenh_ban}    {}     ${lien_ket_kenh_ban}
@@ -35,16 +36,18 @@ Tìm kiếm hàng hoá trên trang danh mục hàng hoá
     wait until element is visible    //strong[@class="ng-binding"][.="${ten_san_pham}"] | //h3[@class="title ng-binding"][text()="${ten_san_pham}"]    timeout=10s
 
 Đổi mã hàng hoá KV
-    [Documentation]    cần vào trang danh mục hàng hoá, tìm kiếm hàng hoá để đổi mã hàng
+    [Documentation]    cần vào trang danh mục hàng hoá, tìm kiếm hàng hoá để đổi mã hàng.
+    ...    NOTE: Keyword hay đi cùng key "Tìm kiếm hàng hoá trên trang danh mục hàng hoá "nên sử dụng mã hàng hoá để tìm kiếm
+    ...    vì nó chỉ cho 1 kết quả duy nhất, nếu sử dụng tên hàng hoá sẽ dễ ra nhiều kết quả tìm kiếm
     [Arguments]    ${ten_san_pham}    ${ma_hang_hoa_new}
-    page should contain element    //h3[@class="title ng-binding"][text()="${ten_san_pham}"]
+    page should contain element    //h3[@class="title ng-binding"][text()="${ten_san_pham}"] | //strong[@class="ng-binding"][text()="${ten_san_pham}"]
     wait element and click    ${btn_cap_nhat_hh}
     Execute JavaScript Wait Till Element Has Value    ${textbox_cap_nhat_ten_hang_hoa}    ${ten_san_pham}
     wait element and input text    ${textbox_sua_hh_ma_hang}    ${ma_hang_hoa_new}
     wait element and click    ${btn_cap_nhat_hh_luu}
     RUN KEYWORD AND IGNORE ERROR    click element  ${btn_onConfirm}
     wait until element is not visible    ${btn_cap_nhat_hh_luu}
-    wait until element is visible    //strong[@class="ng-binding"][text()="${ma_hang_hoa_new}"]    timeout=20s
+#    wait until element is visible    //strong[@class="ng-binding"][text()="${ma_hang_hoa_new}"]    timeout=20s
 
 Thông tin liên kết kênh bán trên trang danh mục hàng hoá
     [Documentation]    lấy thông tin trên Liên kết kênh bán tại trang Hàng hoá -> danh mục
