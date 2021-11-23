@@ -7,6 +7,7 @@ Resource        ../../../Resources/Environment_Data/Env_Product/${env}.robot
 Đi đến 'Thiết lập cửa hàng'
     go to   ${url_thiet_lap_cua_hang}
     wait until page finish loading
+
 Chọn tích hợp kênh bán Shopee
     click element    ${label_kenh_shopee}
 
@@ -44,20 +45,34 @@ Chọn filter 'Tất cả'
 Lấy danh sách hàng trên Sàn TMDT
     Wait until page finish loading
     ${danh_sach_hang}    get text    ${table_danh_sach_hang}
-    Đóng menu danh sách hàng liên kết
     [Return]    ${danh_sach_hang}
 
 Mở menu cập nhật kết nối sàn giao dịch
     [Arguments]    ${ten_shop}
     wait element and click    //div[text()='${ten_shop}' and @class='ng-binding']
+    wait until page finish loading
 
 Bật tính năng đồng bộ số lượng bán
-    run keyword and ignore error    wait until element is visible    ${toogle_dong_bo_so_luong_ban_not_active}
+    ${display}     run keyword and return status       wait until element is visible    ${toogle_dong_bo_so_luong_ban_active}
+    run keyword if
+    ...     '${display}'=='False'
+    ...     click element    ${toogle_dong_bo_so_luong_ban_not_active}
+
+Bật tính năng đồng bộ giá bán
+    ${display}     run keyword and return status       wait until element is visible    ${toogle_dong_bo_gia_ban_active}
+    run keyword if
+    ...     '${display}'=='False'
+    ...     click element    ${toogle_dong_bo_gia_ban_not_active}
 
 Tùy chỉnh cấu hình đồng bộ số lượng bán
     [Arguments]    ${tuy_chinh_so_luong_ban}
     click element    ${select_so_luong_ban}
     wait element and click    //li[@role="option"][.="${tuy_chinh_so_luong_ban}"]
+
+Tùy chỉnh cấu hình đồng bộ giá bán
+    [Arguments]    ${tuy_chinh_gia_ban}
+    click element    ${select_gia_ban}
+    wait element and click    //li[@role="option"][.="${tuy_chinh_gia_ban}"]
 
 Lưu cấu hình cập nhật kết nối sàn giao dịch
     click element    ${button_luu_cau_hinh_ket_noi}
@@ -154,6 +169,46 @@ Tìm kiếm hàng hoá trên sàn TMDT
     ${ket_qua}    Lấy danh sách hàng trên Sàn TMDT
     [Return]    ${ket_qua}
 
+Tìm kiếm hàng hóa trên sàn
+    [Arguments]    ${ten_hang_hoa}
+    wait element and input text    ${textbox_tim_kiem}     ${ten_hang_hoa}
+    press keys    ${textbox_tim_kiem}     ENTER
+    wait until page finish loading
+
+Liên kết hàng hóa với sản phẩm trên kiotviet
+    [Arguments]    ${ten_hang_hoa_tmdt}    ${ten_hang_hoa_kv}
+    Tìm kiếm hàng hóa trên sàn    ${ten_hang_hoa_tmdt}
+    ${display}     run keyword and return status       wait until element is visible    //td[preceding-sibling::td//span[text()='${ten_hang_hoa_tmdt}']]//a[@title='Hủy liên kết']
+    run keyword if
+    ...     '${display}'=='True'
+    ...     run keywords
+    ...     click element    //td[preceding-sibling::td//span[text()='${ten_hang_hoa_tmdt}']]//a[@title='Hủy liên kết']
+    ...     AND
+    ...     wait until page finish loading
+    click element    ${textbox_chon_hang_lien_ket}
+    input text    ${input_chon_hang_lien_ket}    ${ten_hang_hoa_kv}
+    press keys    ${input_chon_hang_lien_ket}    ENTER
+    wait until page finish loading
+
+Xóa liên kết hàng hóa với sản phẩm trên kiotviet
+    [Arguments]    ${ten_hang_hoa_tmdt}
+    Tìm kiếm hàng hóa trên sàn    ${ten_hang_hoa_tmdt}
+    ${display}     run keyword and return status       wait until element is visible    //td[preceding-sibling::td//span[text()='${ten_hang_hoa_tmdt}']]//a[@title='Hủy liên kết']
+    run keyword if
+    ...     '${display}'=='True'
+    ...     run keywords
+    ...     click element    //td[preceding-sibling::td//span[text()='${ten_hang_hoa_tmdt}']]//a[@title='Hủy liên kết']
+    ...     AND
+    ...     wait until page finish loading
+
+Lấy tên hàng hóa đầu tiên
+    ${text}=    wait element and get text    ${label_ten_hang_hoa_dau_tien}
+    [Return]    ${text}
+
+Lấy id hàng hóa đầu tiên
+    ${text}=    wait element and get text    ${label_id_hang_hoa_dau_tien}
+    [Return]    ${text}
+
 *** Variables ***
 ${label_kenh_shopee}                                //span[text()='Shopee']
 ${label_kenh_lazada}                                //span[text()='Lazada']
@@ -166,10 +221,17 @@ ${button_close_danh_sach_hang_lk}                   //div[@kendo-window="myKendo
 ${table_danh_sach_hang}                             //*[@id="grdChannelProduct"]/div[2]/table
 ${toogle_dong_bo_so_luong_ban_not_active}           //div[preceding-sibling::label[text()='Đồng bộ số lượng bán']]/span[@class='toogle']
 ${toogle_dong_bo_so_luong_ban_active}               //div[preceding-sibling::label[text()='Đồng bộ số lượng bán']]/span[@class='toogle active']
+${toogle_dong_bo_gia_ban_not_active}                //div[preceding-sibling::label[text()='Đồng bộ giá bán']]/span[@class='toogle']
+${toogle_dong_bo_gia_ban_active}                    //div[preceding-sibling::label[text()='Đồng bộ giá bán']]/span[@class='toogle active']
 ${select_so_luong_ban}                              //div[@ng-show="vm.IsSyncOnHand"]//span[@class="k-select"]
+${select_gia_ban}                                   //div[@ng-show="vm.IsSyncPrice"]//span[@class="k-select"]
 ${button_luu_cau_hinh_ket_noi}                      //div[@kendo-window='myKendoWindow']//a[text()='Lưu']
-${textbox_tim_kiem}                                 //input[@placeholder="Tìm kiếm theo item ID, mã hàng, tên hàng"] | //input[@placeholder='Tìm kiếm theo item ID, mã SKU, tên hàng']
+${textbox_tim_kiem}                                 //input[@placeholder="Tìm kiếm theo item ID, mã SKU, tên hàng"]
 ${btn_huy_lien_ket_tren_thiet_lap}                  //a[@title="Hủy liên kết"]
+${textbox_chon_hang_lien_ket}                       //span[@class="txtGray cursor ng-binding"][text()="Chọn hàng liên kết"]
+${input_chon_hang_lien_ket}                         //input[@type="text" and @placeholder="Tìm hàng hóa theo mã, tên hàng"]
+${label_ten_hang_hoa_dau_tien}                      //tr[1]/td[@class='tdProduct']//span[contains(@ng-show,'ItemName')]
+${label_id_hang_hoa_dau_tien}                       //tr[1]/td[@class='tdProduct']//span[@class='txtEditChannel']//a
 
 #popup cập nhật kết nối sàn giao dịch
 ${auto_link_if_same_sku_ON_btn}                     //span[@class="toogle" and @ng-click="vm.onToggleChange('autoMappingSKU')"]    #xpath hiển thị tự động mapping đang đc bật

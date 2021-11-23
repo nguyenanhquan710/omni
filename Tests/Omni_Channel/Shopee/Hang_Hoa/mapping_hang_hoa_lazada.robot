@@ -3,7 +3,7 @@ Resource           ../../../../Resources/Environment_Data/Env_Product/${env}.rob
 Resource           ../../../../Web/KiotViet/dang_nhap.robot
 Resource           ../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
 Resource           ../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
-Resource
+Resource           ../../../../Common/Lib/common_keywords.robot
 
 Suite Setup        Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
 Suite Teardown     Close all browsers
@@ -18,7 +18,7 @@ Tự động mapping hàng hoá nếu trùng SKU
     [Tags]      LZDMAPP    LZDMAPPHH1
     Đi đến 'Thiết lập cửa hàng'
     Bật tự động liên kết hàng hoá khi trùng SKU    ${ten_kenh_ban}    ${ten_shop_1}
-#    lấy ra 1 sản phẩm trên sàn chưa có liên kết với KV
+    #lấy ra 1 sản phẩm trên sàn chưa có liên kết với KV
     ${ten_san_pham_tren_san}    ${ma_sku}    Lấy Danh sách tên và Sku hàng hoá Chưa liên kết trên sàn TMDT    ${ten_kenh_ban}    ${ten_shop_1}
     Đi đến 'Hàng hoa danh mục'
     #{lấy ra 1 sản phẩm trên KV, chưa liên kết với hàng hoá trên sàn}

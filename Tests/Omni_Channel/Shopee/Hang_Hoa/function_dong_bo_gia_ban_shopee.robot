@@ -20,7 +20,7 @@ Thiet lap gia ban tren Kiotviet
 *** Keywords ***
 Lấy danh sách hàng đã liên kết với sàn TMDT trên thiết lập cửa hàng
     sleep    1s
-    ${danh_sach_hang}    Lấy danh sách hàng Kiotviet
+    ${danh_sach_hang}    Lấy danh sách hàng trên Sàn TMDT
     set test variable    ${danh_sach_hang}    ${danh_sach_hang}
 
 So sánh bảng giá với danh sách hàng đã liên kết
