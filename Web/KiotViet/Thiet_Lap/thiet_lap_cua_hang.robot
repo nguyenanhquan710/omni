@@ -96,7 +96,7 @@ Lấy Danh sách tên và Sku hàng hoá đã liên kết với hàng KV trên s
     ${lenght}   get line count    ${danh_sach_hang}
     @{list_ten_san_pham}    create list
     @{list_sku_san_pham}    create list
-     FOR    ${i}    IN RANGE    0    30    4
+     FOR    ${i}    IN RANGE    0    ${lenght}    4
         ${ten_san_pham}    get line    ${danh_sach_hang}    ${i}
         append to list    ${list_ten_san_pham}    ${ten_san_pham}
         ${i+}    evaluate    ${i}+1

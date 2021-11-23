@@ -16,14 +16,14 @@ Suite Setup           Get BearerToken as suite variable    admin
 Suite Teardown     Close all browsers
 *** Variables ***
 ${ten_kenh_ban}    Shopee
-${ten_shop}    Platform SANDBOX 3218 240f8e7da4611a92a8f6
+
 
 *** Test Cases ***
 Tạo_đơn_đặt_hàng_trên_sàn_Shopee
     [Tags]    shopee_Synch_Case1
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
-    Lấy Danh sách tên và Sku hàng hoá đã liên kết với hàng KV trên sàn TMDT    ${ten_kenh_ban}    ${ten_shop}
+    ${list_ten_san_pham}     ${list_sku_san_pham}    Lấy Danh sách tên và Sku hàng hoá đã liên kết với hàng KV trên sàn TMDT    ${ten_kenh_ban}    ${shopee_shop}
 #    ${list_prs_num}     create dictionary    ${ma_sku}[6]=3
 
 
@@ -34,15 +34,15 @@ Tạo_đơn_đặt_hàng_trên_sàn_Shopee
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     #case 1
     Đi đến 'Thiết lập cửa hàng'
-    ${ten_san_pham_tren_san}    ${ma_sku}    Lấy Danh sách tên và Sku hàng hoá Chưa liên kết trên sàn TMDT    ${ten_kenh_ban}    ${ten_shop}
+    ${ten_san_pham_tren_san}    ${ma_sku}    Lấy Danh sách tên và Sku hàng hoá Chưa liên kết trên sàn TMDT    ${ten_kenh_ban}    ${shopee_shop}
     ${list_prs_num}     create dictionary    ${ma_sku}[6]=3
-    ${ma_dh_kv}    ${get_item_id}    Tạo đơn đặt hàng trên sàn shopee với sản phẩm chưa có liên kết với hàng của KV    ${ten_shop}    ${list_prs_num}   80000    0   Test kh shopee   Quận Hoàn Kiếm     Nguyễn Du    098745214    True
+    ${ma_dh_kv}    ${get_item_id}    Tạo đơn đặt hàng trên sàn shopee với sản phẩm chưa có liên kết với hàng của KV    ${shopee_shop}    ${list_prs_num}   80000    0   Test kh shopee   Quận Hoàn Kiếm     Nguyễn Du    098745214    True
     # check trên giao diện
     Đi đến trang 'đặt hàng'
     Check kết quả Tạo đơn đặt hàng trên sàn shopee với sản phẩm chưa có liên kết với hàng của KV    ${ma_dh_kv}    ${get_item_id}
     #CASE 2
     Đi đến 'Thiết lập cửa hàng'
-    Tìm kiếm hàng hoá trên sàn tmdt    ${ten_kenh_ban}    ${ten_shop}    ${ten_san_pham_tren_san}[6]
+    Tìm kiếm hàng hoá trên sàn tmdt    ${ten_kenh_ban}    ${shopee_shop}    ${ten_san_pham_tren_san}[6]
     Liên kết tay sản phẩm trên sàn với sản phẩm KV    ${ten_san_pham_tren_san}[6]    ${ten_san_pham_KV}
     Đóng menu danh sách hàng liên kết
     # đồng bộ đơn qua danh sách lỗi
