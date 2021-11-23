@@ -33,17 +33,16 @@ Tìm kiếm hàng hoá trên trang danh mục hàng hoá
     wait until element is visible    //strong[@class='ng-binding'][.='${ten_san_pham}'] | //h3[@class='title ng-binding'][text()='${ten_san_pham}']    timeout=10s
 
 Đổi mã hàng hoá KV
-    [Documentation]    cần vào trang danh mục hàng hoá, tìm kiếm hàng hoá để đổi mã hàng.
-    ...    NOTE: Keyword hay đi cùng key "Tìm kiếm hàng hoá trên trang danh mục hàng hoá "nên sử dụng mã hàng hoá để tìm kiếm
-    ...    vì nó chỉ cho 1 kết quả duy nhất, nếu sử dụng tên hàng hoá sẽ dễ ra nhiều kết quả tìm kiếm
+    [Documentation]    cần vào trang danh mục hàng hoá, tìm kiếm hàng hoá để đổi mã hàng
     [Arguments]    ${ten_san_pham}    ${ma_hang_hoa_new}
-    page should contain element    //h3[@class="title ng-binding"][text()="${ten_san_pham}"] | //strong[@class="ng-binding"][text()="${ten_san_pham}"]
-    wait element and click    ${button_cap_nhat_hh}
+    page should contain element    //h3[@class='title ng-binding'][text()='${ten_san_pham}']
+    chọn cập nhật hàng hóa
     Execute JavaScript Wait Till Element Has Value    ${textbox_cap_nhat_ten_hang_hoa}
     wait element and input text    ${textbox_sua_hh_ma_hang}    ${ma_hang_hoa_new}
     wait element and click    ${button_cap_nhat_hh_luu}
     RUN KEYWORD AND IGNORE ERROR    click element  ${button_onConfirm}
     wait until element is not visible    ${button_cap_nhat_hh_luu}
+    wait until element is visible    //strong[@class='ng-binding'][text()='${ma_hang_hoa_new}']    timeout=20s
 
 Thông tin liên kết kênh bán trên trang danh mục hàng hoá
     [Documentation]    lấy thông tin trên Liên kết kênh bán tại trang Hàng hoá -> danh mục
