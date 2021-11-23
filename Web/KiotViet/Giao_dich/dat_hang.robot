@@ -30,3 +30,10 @@ ${textbox_tim_kiem_phieu_dat_hang}    //input[@placeholder="Theo mã phiếu đ�
 ${table_ket_qua_tim_kiem}    (//tbody[@role="rowgroup"])[2]    #//*[@id="tblsub"]
 ${btn_huy_phieu_dat_hang}    //a[@ng-show="hasVoid"]
 ${btn_dong_y}    //button[@ng-enter="onConfirm()"]
+${xpath_hoa_don_dat_hang}    //form[@name="invoice"]
+#đồng bộ đơn đặt hàng trên sàn về KV
+${button_kvopenSyncSalesChannel}    //a[@class="btn btn-success kvopenSyncSalesChannel"]
+${text_box_tim_kiem_theo_ma_dat_hang}    //input[@placeholder="Theo mã đặt hàng"]
+${xpath_results_search}    //div[@ng-if="vm.itemType == 'order'"]
+${button_close_oder_errors}     //span[@class="k-window-title"][.="Đồng bộ Tiki, Lazada, Shopee, Sendo"]/following-sibling::div//a[@role="button"]
+${button_dong_bo_lai}    //a[@title="Đồng bộ lại"]

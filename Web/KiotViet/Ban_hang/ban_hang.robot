@@ -34,7 +34,8 @@ Tạo hoá đơn trên trang bán hàng
     #tạo số lượng đơn đặt hàng
     wait element and input text    ${sl_dat_hang_xpath}    ${so_luong_mua}
     click element trên trang bán hàng    ${btn_thanh_toan}
-    wait until element is not visible    ${btn_thanh_toan}
+    wait until table finish loading
+
 
 Tạo đơn đặt hàng trên trang bán hàng
     [Documentation]    sinhht

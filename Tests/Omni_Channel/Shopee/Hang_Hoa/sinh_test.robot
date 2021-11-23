@@ -34,6 +34,12 @@ Tạo_đơn_đặt_hàng_trên_KV_giao_diện
     [Teardown]     run keyword and ignore error    Xoá đơn hàng đặt hàng trên KV    ${ma_don_hang}[0]
 
 Tạo_hoá_đơn_trên_KV
+    Đi đến 'Hàng hoa danh mục'
+    #{lấy ra 1 sản phẩm trên KV, chưa liên kết với hàng hoá trên sàn}
+    ${list_ten_hang_hoa_KV}    ${list_ma_hang_hoa_KV}    Danh sách hàng hoá theo điều kiện trên trang danh mục    Tất cả
+    Đi đến trang 'Bán hàng'
+    Tạo hoá đơn trên trang bán hàng    ${list_ten_hang_hoa_KV}[2]     3
+Test
     ${BearerToken}    lấy BearerToken Trên Live    ${BRANCH_ID}    ${RETAILER_NAME}    ${USER_ADMIN}    ${USER_PASSWORD}
     Tạo đơn hàng trên KV bằng Api    ${BearerToken}    ${BRANCH_ID}    ${RETAILER_ID}    inventoryCase1111    inventoryCase1 vở học sinh
 *** Keywords ***
