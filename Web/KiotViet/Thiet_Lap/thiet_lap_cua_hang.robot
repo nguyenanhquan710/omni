@@ -94,21 +94,36 @@ Lấy Danh sách tên và Sku hàng hoá đã liên kết với hàng KV trên s
     ${danh_sach_hang}    get text    ${table_danh_sach_hang}
     log    ${danh_sach_hang}
     ${lenght}   get line count    ${danh_sach_hang}
-    @{list_ten_san_pham}    create list
-    @{list_sku_san_pham}    create list
+    @{list_ten_san_pham_san}    create list
+    @{list_sku_san_pham_san}    create list
+    @{list_ten_san_pham_KV}    create list
+    @{list_ma_san_pham_KV}    create list
      FOR    ${i}    IN RANGE    0    ${lenght}    4
+     #lấy tên sản phẩm trên sàn
         ${ten_san_pham}    get line    ${danh_sach_hang}    ${i}
-        append to list    ${list_ten_san_pham}    ${ten_san_pham}
+        append to list    ${list_ten_san_pham_san}    ${ten_san_pham}
+        # lấy SKU sản phẩm trên sàn
         ${i+}    evaluate    ${i}+1
         ${ma_sku_raw}    get line    ${danh_sach_hang}    ${i+}
         ${ma_sku}    get regexp matches    ${ma_sku_raw}    \\d+.-.(.*)    1
         log    ${ma_sku[0]}
-        append to list    ${list_sku_san_pham}    ${ma_sku[0]}
+        append to list    ${list_sku_san_pham_san}    ${ma_sku[0]}
+        #lấy tên sản phẩm KV liên kết với sản phẩm trên sàn
+        ${i2}    evaluate    ${i}+2
+        ${ten_san_pham2}    get line    ${danh_sach_hang}    ${i2}
+        append to list    ${list_ten_san_pham_KV}    ${ten_san_pham2}
+        #lấy mã hàng hoá trên KV liên kết với sản phẩm trên sàn
+        ${i3}    evaluate    ${i}+3
+        ${ma_hang_hoa_raw}    get line    ${danh_sach_hang}    ${i3}
+        ${ma_hang_hoa}    get regexp matches    ${ma_hang_hoa_raw}    (.*).-    1
+        append to list    ${list_ma_san_pham_KV}    ${ma_hang_hoa}[0]
     END
-    log many    ${list_ten_san_pham}
-    log many    ${list_sku_san_pham}
+    log many    ${list_ten_san_pham_san}
+    log many    ${list_sku_san_pham_san}
+    log    ${list_ten_san_pham_KV}
+    log    ${list_ma_san_pham_KV}
     Đóng menu danh sách hàng liên kết
-    [Return]    ${list_ten_san_pham}     ${list_sku_san_pham}
+    [Return]     ${list_ten_san_pham_san}    ${list_sku_san_pham_san}    ${list_ten_san_pham_KV}    ${list_ma_san_pham_KV}
 
 
 Lấy Danh sách tên và Sku hàng hoá Chưa liên kết trên sàn TMDT
@@ -122,7 +137,6 @@ Lấy Danh sách tên và Sku hàng hoá Chưa liên kết trên sàn TMDT
     ${ten_kenh_ban}    convert to lower case    ${ten_kenh_ban}
     wait element and click    //*[@id="${ten_kenh_ban}s"]//div[text()="${ten_shop}" and not(contains(@class,'hide'))]/a
     Wait until page finish loading
-    #click element    //input[@name="isConnectedRadio"]/following-sibling::span[.="${dieu_kien_tim_kiem}"]
     click element    ${radio_chua_lien_ket}
     Wait until page finish loading
     ${danh_sach_hang}    get text    ${table_danh_sach_hang}
