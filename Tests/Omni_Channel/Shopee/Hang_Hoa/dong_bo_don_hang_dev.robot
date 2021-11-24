@@ -16,7 +16,7 @@ ${ten_san_pham_KV}    inventoryCase1 vở học sinh
 @{list_shopee}     SHIPPED   TO_CONFIRM_RECEIVE     CANCELLED
 *** Test Cases ***
 Tạo đơn đặt hàng trên sàn Shopee
-    [Tags]    shopee_Synch_Case1
+    [Tags]    shopee_Synch_Case1    dong_bo_dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     ${list_prs_num}     Lấy mã sản phẩm và số lượng đặt hàng đã liên kết với hàng KV trên sàn shopee     3
@@ -28,14 +28,14 @@ Tạo đơn đặt hàng trên sàn Shopee
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
 Tạo hoá đơn
-    [Tags]    shopee_Synch_Case2
+    [Tags]    shopee_Synch_Case2    dong_bo_dev
     ${ma_hd_kv}    ${ma_dh_kv}    Tạo hoá đơn    ${shopee_shop}     ${list_prs_num}    95000     2000    test    Quận Hoàn Kiếm    Nguyễn Du        0832698745     ${list_shopee}
     [Teardown]    run keyword and ignore error    run keywords  Delete invoice by invoice code    ${ma_hd_kv}    AND    Delete order frm Order code    ${ma_dh_kv}
 
 Đồng bộ đơn hàng thành công qua danh sách lỗi
     [Documentation]    case1: Hàng hóa chưa được liên kết     expect: 1: Đơn hiển thị trong DS đơn lỗi
     ...    case2: liên kết hàng hoá với hàng trên KV      expect: đơn được đồng bộ thành công qua danh sách lỗi
-    [Tags]    shopee_Synch_Case3
+    [Tags]    shopee_Synch_Case3    dong_bo_dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     #case 1
     Đi đến 'Thiết lập cửa hàng'

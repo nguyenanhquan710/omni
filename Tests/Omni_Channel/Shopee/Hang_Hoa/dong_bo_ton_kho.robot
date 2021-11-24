@@ -10,7 +10,7 @@ Suite Teardown     Close all browsers
 
 *** Test Cases ***
 Đồng bộ tồn kho trên shopee
-    [Tags]    inventoryCase1    dong_bo
+    [Tags]    inventoryCase1    dong_bo_live    dong_bo_dev
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
@@ -29,7 +29,7 @@ Suite Teardown     Close all browsers
     Kiểm tra đồng bộ tồn kho trên Shopee thông qua API
 
 Đồng bộ giá bán trên shopee
-    [Tags]    TLGBcase1     dong_bo
+    [Tags]    TLGBcase1     dong_bo_live    dong_bo_dev
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}

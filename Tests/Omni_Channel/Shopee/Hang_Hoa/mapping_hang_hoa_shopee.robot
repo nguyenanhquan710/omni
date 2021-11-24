@@ -12,7 +12,7 @@ Suite Teardown     Close all browsers
 *** Test Cases ***
 Tự động mapping hàng hoá nếu trùng SKU
     [Documentation]  -1 shop trên sàn có 1 Sp A trên sàn có SKU và 123 -SP B trên kv có mã hàng là 123  => TỰ ĐỘNG LIÊN KẾT SP A TRÊN SÀN A - B TRÊN KV
-    [Tags]      SHOPEEMAP    SHOPEEMAPHH1
+    [Tags]      SHOPEEMAP    SHOPEEMAPHH1   dong_bo_live    dong_bo_dev
     Đi đến 'Thiết lập cửa hàng'
     Bật tự động liên kết hàng hoá khi trùng SKU    Shopee    ${shopee_shop}
 #    lấy ra 1 sản phẩm trên sàn chưa có liên kết với KV
