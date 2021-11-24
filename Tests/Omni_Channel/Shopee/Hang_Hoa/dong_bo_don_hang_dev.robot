@@ -31,8 +31,8 @@ Tạo_đơn_đặt_hàng_trên_sàn_Shopee
 
 Tạo hoá đơn
     [Tags]    shopee_Synch_Case2
-    Tạo hoá đơn    ${shopee_shop}     ${list_prs_num}    95000     2000    test    Quận Hoàn Kiếm    Nguyễn Du        0832698745     ${list_shopee}
-    [Teardown]    run keyword and ignore error    run keywords         Delete invoice by invoice code    ${ma_hd_kv}    AND    Delete order frm Order code    ${ma_dh_kv}
+    ${ma_hd_kv}    ${ma_dh_kv}    Tạo hoá đơn    ${shopee_shop}     ${list_prs_num}    95000     2000    test    Quận Hoàn Kiếm    Nguyễn Du        0832698745     ${list_shopee}
+    [Teardown]    run keyword and ignore error    run keywords  Delete invoice by invoice code    ${ma_hd_kv}    AND    Delete order frm Order code    ${ma_dh_kv}
 
 Đồng bộ đơn hàng thành công qua danh sách lỗi
     [Documentation]    case1: Hàng hóa chưa được liên kết     expect: 1: Đơn hiển thị trong DS đơn lỗi
@@ -94,6 +94,7 @@ Tạo hoá đơn
     Assert values by invoice code until succeed    ${ma_hd_kv}     ${result_khachcantra}    ${result_tongtienhang}    ${ma_kh}    0    ${giam_gia_dh}    ${result_trangthai_hoadon}
     Assert delivery info by invoice code until succeed    ${ma_hd_kv}    SHOPEE    ${ten_kh}    ${dien_thoai}    0    ${dia_chi}    ${phuong_xa}    ${result_status_vandon}    1
     Assert list of Onhand after execute      ${list_product}    ${list_result_onhand_af_ex}
+    [Return]    ${ma_hd_kv}    ${ma_dh_kv}
 
 Check kết quả tạo đơn hàng vừa đặt trên trang Giao dịch đặt hàng
     [Arguments]    ${ma_phieu_dat_hang}    ${ten_hang_hoa_tren_KV}
