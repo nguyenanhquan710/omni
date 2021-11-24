@@ -23,7 +23,7 @@ Tự động mapping hàng hoá nếu trùng SKU
     Đi đến 'Hàng hoa danh mục'
     #{lấy ra 1 sản phẩm trên KV, chưa liên kết với hàng hoá trên sàn}
     ${list_ten_hang_hoa_KV}    ${list_ma_hang_hoa_KV}    Danh sách hàng hoá theo điều kiện trên trang danh mục    Không liên kết kênh bán
-    Tìm kiếm hàng hoá trên trang danh mục hàng hoá     ${list_ma_hang_hoa_KV}[0]
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá     ${list_ten_hang_hoa_KV}[0]
     #đổi mã hàng trùng với SKU
     Đổi mã hàng hoá KV     ${list_ten_hang_hoa_KV}[0]    ${ma_sku}[0]
     Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết    ${ten_san_pham_tren_san}[0]    ${list_ten_hang_hoa_KV}[0]

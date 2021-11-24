@@ -18,6 +18,8 @@ Suite Teardown     Close all browsers
     Tùy chỉnh cấu hình đồng bộ số lượng bán                                 Tồn kho - Đặt hàng
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Chọn danh sách hàng liên kết theo tên shop                              ${shopee_shop}
+    Xóa liên kết 1 hàng hóa của kiotviet với tất cả hàng hóa trên sàn       AUTOinventoryCase1
+    Chọn danh sách hàng liên kết theo tên shop                              ${shopee_shop}
     Liên kết hàng hóa đầu tiên trên shopee với hàng hóa trên kiotviet       AUTOinventoryCase1
     Đi đến 'Hàng hoa danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOinventoryCase1
@@ -35,6 +37,10 @@ Suite Teardown     Close all browsers
     Tùy chỉnh cấu hình đồng bộ giá bán                                      Bảng giá chung
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Chọn danh sách hàng liên kết theo tên shop                              ${shopee_shop}
+    Xóa liên kết 1 hàng hóa của kiotviet với tất cả hàng hóa trên sàn       AUTOinventoryCase1
+    Chọn danh sách hàng liên kết theo tên shop                              ${shopee_shop}
+    Xóa liên kết 1 hàng hóa của kiotviet với tất cả hàng hóa trên sàn       AUTOTLGBcase1
+    Chọn danh sách hàng liên kết theo tên shop                              ${shopee_shop}
     Liên kết hàng hóa đầu tiên trên shopee với hàng hóa trên kiotviet       AUTOTLGBcase1
     Chọn danh sách hàng liên kết theo tên shop                              ${shopee_shop}
     Liên kết hàng hóa thứ 2 trên shopee với hàng hóa trên kiotviet          AUTOinventoryCase1
@@ -49,6 +55,12 @@ Suite Teardown     Close all browsers
     Kiểm tra đồng bộ giá trên Shopee thông qua API
 
 *** Keywords ***
+Xóa liên kết 1 hàng hóa của kiotviet với tất cả hàng hóa trên sàn
+    [Arguments]    ${ten_hang_hoa_kv}
+    Tìm kiếm hàng hóa trên kiotviet                                         ${ten_hang_hoa_kv}
+    Xóa tất cả liên kết hàng hóa kiotviet đã liên kết
+    Đóng menu danh sách hàng liên kết
+
 Liên kết hàng hóa đầu tiên trên shopee với hàng hóa trên kiotviet
     [Arguments]    ${hang_kv}
     ${ten_hang_hoa}     Lấy tên hàng hóa đầu tiên

@@ -125,7 +125,6 @@ Lấy Danh sách tên và Sku hàng hoá đã liên kết với hàng KV trên s
     Đóng menu danh sách hàng liên kết
     [Return]     ${list_ten_san_pham_san}    ${list_sku_san_pham_san}    ${list_ten_san_pham_KV}    ${list_ma_san_pham_KV}
 
-
 Lấy Danh sách tên và Sku hàng hoá Chưa liên kết trên sàn TMDT
     [Documentation]    sinht
     ...    Điều kiện: Đã liên kết hoặc chưa liên kết. mặc định: tất cả
@@ -185,7 +184,7 @@ Xoá hàng hoá liên kết trên sàn và KV
     Wait until page finish loading
     ${results}    get text    ${table_danh_sach_hang}
     ${check}   run keyword and return status    should contains    ${results}     Chọn hàng liên kết
-    run keyword if    '${check}'=='False'    click element    ${btn_huy_lien_ket_tren_thiet_lap}
+    run keyword if    '${check}'=='False'    click element    ${button_huy_lien_ket_tren_thiet_lap}
     wait until page finish loading
     Đóng menu danh sách hàng liên kết
 
@@ -221,6 +220,24 @@ Tìm kiếm hàng hóa trên sàn
     wait element and input text    ${textbox_tim_kiem}     ${ten_hang_hoa}
     press keys    ${textbox_tim_kiem}     ENTER
     wait until page finish loading
+
+Tìm kiếm hàng hóa trên kiotviet
+    [Arguments]    ${ten_hang_hoa}
+    wait element and input text    ${textbox_tim_kiem_kiotviet}     ${ten_hang_hoa}
+    press keys    ${textbox_tim_kiem}     ENTER
+    wait until page finish loading
+
+Xóa tất cả liên kết hàng hóa kiotviet đã liên kết
+    FOR    ${i}    IN RANGE    10
+        ${display}     run keyword and return status       wait until element is visible    (${button_huy_lien_ket_tren_thiet_lap})[1]
+        exit for loop if    '${display}'!='True'
+        run keyword if
+        ...     '${display}'=='True'
+        ...     run keywords
+        ...     click element    (${button_huy_lien_ket_tren_thiet_lap})[1]
+        ...     AND
+        ...     wait until page finish loading
+    END
 
 Liên kết hàng hóa với sản phẩm trên kiotviet
     [Arguments]    ${ten_hang_hoa_tmdt}    ${ten_hang_hoa_kv}
@@ -282,7 +299,8 @@ ${select_so_luong_ban}                              //div[@ng-show="vm.IsSyncOnH
 ${select_gia_ban}                                   //div[@ng-show="vm.IsSyncPrice"]//span[@class="k-select"]
 ${button_luu_cau_hinh_ket_noi}                      //div[@kendo-window='myKendoWindow']//a[text()='Lưu']
 ${textbox_tim_kiem}                                 //input[@placeholder="Tìm kiếm theo item ID, mã SKU, tên hàng"]
-${btn_huy_lien_ket_tren_thiet_lap}                  //a[@title="Hủy liên kết"]
+${textbox_tim_kiem_kiotviet}                        //input[@placeholder="Tìm kiếm theo mã, tên hàng"]
+${button_huy_lien_ket_tren_thiet_lap}                  //td/div[not(@class='ng-hide')]//a[@title='Hủy liên kết']
 ${textbox_chon_hang_lien_ket}                       //span[@class="txtGray cursor ng-binding"][text()="Chọn hàng liên kết"]
 ${input_chon_hang_lien_ket}                         //input[@type="text" and @placeholder="Tìm hàng hóa theo mã, tên hàng"]
 ${label_ten_hang_hoa_dau_tien}                      //tr[1]/td[@class='tdProduct']//span[contains(@ng-show,'ItemName')]
@@ -293,4 +311,5 @@ ${label_id_hang_hoa_thu_hai}                        //tr[2]/td[@class='tdProduct
 #popup cập nhật kết nối sàn giao dịch
 ${auto_link_if_same_sku_ON_btn}                     //span[@class="toogle" and @ng-click="vm.onToggleChange('autoMappingSKU')"]    #xpath hiển thị tự động mapping đang đc bật
 ${auto_link_if_same_sku_OFF_btn}                    //span[@class="toogle active" and @ng-click="vm.onToggleChange('autoMappingSKU')"]    #xpath hiển thị tự động mapping đang đc tắt
+
 ${url_thiet_lap_cua_hang}                           ${web_url}/#/PosParameter#tab-product
