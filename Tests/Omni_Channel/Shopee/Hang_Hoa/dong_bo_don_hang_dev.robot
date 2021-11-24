@@ -7,6 +7,7 @@ Resource           ../../../../Api/api_shopee.robot
 Resource           ../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
 Resource           ../../../../Api/api_access.robot
 Resource           ../../../../Api/api_mhbh_dathang.robot
+Resource           ../../../../Common/Lib/common_keywords.robot
 Suite Setup           Get BearerToken as suite variable    admin
 Suite Teardown        Close all browsers
 *** Variables ***
