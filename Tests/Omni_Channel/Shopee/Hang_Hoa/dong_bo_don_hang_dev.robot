@@ -1,0 +1,169 @@
+*** Settings ***
+Resource           ../../../../Resources/Environment_Data/Env_Product/${env}.robot
+Resource           ../../../../Web/KiotViet/dang_nhap.robot
+Resource           ../../../../Web/KiotViet/Giao_dich/dat_hang.robot
+Resource           ../../../../Api/api_hanghoa.robot
+Resource           ../../../../Api/api_shopee.robot
+Resource           ../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
+Resource           ../../../../Api/api_access.robot
+Resource           ../../../../Api/api_mhbh_dathang.robot
+Resource           ../../../../Common/Lib/common_keywords.robot
+Suite Setup           Get BearerToken as suite variable    admin
+Suite Teardown        Close all browsers
+*** Variables ***
+${ten_san_pham_KV}    inventoryCase1 vở học sinh
+&{list_prs_num}        TPC001=3
+@{list_shopee}     SHIPPED   TO_CONFIRM_RECEIVE     CANCELLED
+*** Test Cases ***
+Tạo đơn đặt hàng trên sàn Shopee
+    [Tags]    shopee_Synch_Case1
+    [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Đi đến 'Thiết lập cửa hàng'
+    ${list_prs_num}     Lấy mã sản phẩm và số lượng đặt hàng đã liên kết với hàng KV trên sàn shopee     3
+    #Tạo đơn đặt hàng trên sàn shopee với sản phẩm đã liên kết với hàng của KV
+    ${ma_dh_kv}    ${get_item_id}    Tạo đơn đặt hàng trên sàn shopee   ${shopee_shop}    ${list_prs_num}   100000    0   Test kh shopee   Quận Hoàn Kiếm     Nguyễn Du    098745214    True
+    # check trên giao diện
+    Đi đến trang 'đặt hàng'
+    Check kết quả tạo đơn hàng vừa đặt trên trang Giao dịch đặt hàng    ${ma_dh_kv}    ${ten_san_pham_KV}[3]
+    [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
+
+Tạo hoá đơn
+    [Tags]    shopee_Synch_Case2
+    ${ma_hd_kv}    ${ma_dh_kv}    Tạo hoá đơn    ${shopee_shop}     ${list_prs_num}    95000     2000    test    Quận Hoàn Kiếm    Nguyễn Du        0832698745     ${list_shopee}
+    [Teardown]    run keyword and ignore error    run keywords  Delete invoice by invoice code    ${ma_hd_kv}    AND    Delete order frm Order code    ${ma_dh_kv}
+
+Đồng bộ đơn hàng thành công qua danh sách lỗi
+    [Documentation]    case1: Hàng hóa chưa được liên kết     expect: 1: Đơn hiển thị trong DS đơn lỗi
+    ...    case2: liên kết hàng hoá với hàng trên KV      expect: đơn được đồng bộ thành công qua danh sách lỗi
+    [Tags]    shopee_Synch_Case3
+    [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    #case 1
+    Đi đến 'Thiết lập cửa hàng'
+    ${list_prs_num}     Lấy mã sản phẩm và số lượng đặt hàng chưa liên kết với hàng KV trên sàn shopee    2
+    #Tạo đơn đặt hàng trên sàn shopee với sản phẩm chưa có liên kết với hàng của KV
+    ${ma_dh_kv}    ${get_item_id}    Tạo đơn đặt hàng trên sàn shopee   ${shopee_shop}    ${list_prs_num}   80000    0   Test kh shopee   Quận Hoàn Kiếm     Nguyễn Du    098745214    True
+    # check trên giao diện
+    Đi đến trang 'đặt hàng'
+    Check kết quả Tạo đơn đặt hàng trên sàn shopee với sản phẩm chưa có liên kết với hàng của KV    ${ma_dh_kv}    ${get_item_id}
+    #CASE 2
+    Đi đến 'Thiết lập cửa hàng'
+    Tìm kiếm hàng hoá trên sàn tmdt    Shopee    ${shopee_shop}    ${ten_san_pham_tren_san}[6]
+    Liên kết tay sản phẩm trên sàn với sản phẩm KV    ${ten_san_pham_tren_san}[6]    ${ten_san_pham_KV}
+    Đóng menu danh sách hàng liên kết
+    # đồng bộ đơn qua danh sách lỗi
+    Đi đến trang 'đặt hàng'
+    Đồng bộ đơn hàng qua danh sách đặt hàng lỗi    ${ma_dh_kv}
+    Check kết quả tạo đơn hàng vừa đặt trên trang Giao dịch đặt hàng    ${ma_dh_kv}    ${ten_san_pham_KV}
+    [Teardown]    run keywordS    Xoá liên kết hàng hoá    ${ten_san_pham_tren_san}[6]    AND    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
+
+*** Keywords ***
+Lấy mã sản phẩm và số lượng đặt hàng chưa liên kết với hàng KV trên sàn shopee
+    [Arguments]    ${so_luong_dat_hang}
+    ${ten_san_pham_tren_san}    ${ma_sku}    Lấy Danh sách tên và Sku hàng hoá Chưa liên kết trên sàn TMDT    Shopee    ${shopee_shop}
+    ${list_prs_num}     create dictionary    ${ma_sku}[6]=${so_luong_dat_hang}
+    [Return]    ${list_prs_num}
+
+Lấy mã sản phẩm và số lượng đặt hàng đã liên kết với hàng KV trên sàn shopee
+    [Arguments]    ${so_luong_dat_hang}
+    ${list_ten_san_pham_tren san}     ${list_sku_san_pham_tren_san}    ${ten_san_pham_KV}    ${none}
+    ...    Lấy Danh sách tên và Sku hàng hoá đã liên kết với hàng KV trên sàn TMDT    Shopee    ${shopee_shop}
+    ${list_prs_num}     create dictionary    ${list_sku_san_pham_tren_san}[3]=${so_luong_dat_hang}
+    [Return]    ${list_prs_num}
+
+Tạo hoá đơn
+    [Arguments]    ${input_shop_shopee}     ${list_product_num}       ${input_price}    ${giam_gia_dh}    ${ten_kh}     ${dia_chi}   ${phuong_xa}   ${dien_thoai}     ${list_trangthai_shopee}
+    ${get_id_kh}   ${get_ma_kh}    Get customer id and code by number phone thr API   ${dien_thoai}
+    Run Keyword If    ${get_id_kh}!=0     Delete customer   ${get_id_kh}
+    Log   check trạng thái đơn hàng, vận đơn
+    ${result_trangthai_hoadon}       ${result_trangthai_vandon}      ${result_status_vandon}    Check status order and status delivery Shopee    ${list_trangthai_shopee}
+    Log    tính tổng tiền hàng, tồn kho
+    ${list_product}   Get Dictionary Keys     ${list_product_num}
+    ${list_nums}   Get Dictionary Values     ${list_product_num}
+    ${result_tongtienhang}    Multiplication and round    ${input_price}     ${list_nums[0]}
+    ${result_khachcantra}      Minus   ${result_tongtienhang}      ${giam_gia_dh}
+    ${get_list_product_type}    ${get_list_imei_status}      Get list product type and imei status frm API   ${list_product}
+    ${result_onhand}   Get onhand frm API       ${list_product[0]}
+    ${result_onhand}      Minus    ${result_onhand}    ${list_nums[0]}
+    ${result_onhand_af_ex}      Run Keyword If    ${get_list_product_type[0]}==1 or ${get_list_product_type[0]}==3     Set Variable      0     ELSE    Set Variable      ${result_onhand}
+    ${list_result_onhand_af_ex}   Create List    ${result_onhand_af_ex}
+    Log    tạo đơn shopee và chuyển trạng thái
+    ${get_ma_dh_shopee}    Create order Shopee thr API      ${input_shop_shopee}  ${list_product_num}    ${input_price}     ${giam_gia_dh}    ${ten_kh}     ${dia_chi}   ${phuong_xa}   ${dien_thoai}
+    Update order status Shopee thr API    ${input_shop_shopee}   ${get_ma_dh_shopee}   READY_TO_SHIP     LOGISTICS_READY
+    ${ma_dh_kv}   Set Variable    DHSPE_${get_ma_dh_shopee}
+    ${ma_hd_kv}   Set Variable    HDSPE_${get_ma_dh_shopee}
+    Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}
+    ${ma_kh}   Get customer code by ma dh frm API    ${ma_dh_kv}
+    Wait Until Keyword Succeeds    10x    30s    Assert invoice exist succeed    ${ma_hd_kv}
+    FOR      ${item_trangthai_shopee}   IN ZIP     ${list_trangthai_shopee}
+         Run Keyword If     '${item_trangthai_shopee}'=='READY_TO_SHIP'    Update order status Shopee thr API    ${input_shop_shopee}   ${get_ma_dh_shopee}    ${item_trangthai_shopee}     LOGISTICS_READY
+         ...   ELSE IF     '${item_trangthai_shopee}'=='TO_CONFIRM_RECEIVE'      Update order status Shopee thr API    ${input_shop_shopee}   ${get_ma_dh_shopee}    ${item_trangthai_shopee}    none    ELSE IF     '${item_trangthai_shopee}'=='CANCELLED'     Update logistics status Shopee thr API      ${get_ma_dh_shopee}      ${item_trangthai_shopee}    LOGISTICS_DELIVERY_FAILED
+         ...   ELSE IF     '${item_trangthai_shopee}'=='COMPLETED'     Update logistics status Shopee thr API     ${get_ma_dh_shopee}      ${item_trangthai_shopee}    	LOGISTICS_DELIVERY_DONE
+    END
+    Log    validate af ex
+    Assert values by order code until succeed    ${ma_dh_kv}    ${ma_kh}    3    ${result_khachcantra}    0    ${giam_gia_dh}
+    Assert values by invoice code until succeed    ${ma_hd_kv}     ${result_khachcantra}    ${result_tongtienhang}    ${ma_kh}    0    ${giam_gia_dh}    ${result_trangthai_hoadon}
+    Assert delivery info by invoice code until succeed    ${ma_hd_kv}    SHOPEE    ${ten_kh}    ${dien_thoai}    0    ${dia_chi}    ${phuong_xa}    ${result_status_vandon}    1
+    Assert list of Onhand after execute      ${list_product}    ${list_result_onhand_af_ex}
+    [Return]    ${ma_hd_kv}    ${ma_dh_kv}
+
+Check kết quả tạo đơn hàng vừa đặt trên trang Giao dịch đặt hàng
+    [Arguments]    ${ma_phieu_dat_hang}    ${ten_hang_hoa_tren_KV}
+    FOR    ${i}    IN RANGE    3
+        ${check}    ${results}    run keyword and ignore error    Tìm kiếm đơn hàng theo mã phiếu đặt    ${ma_phieu_dat_hang}
+        run keyword if    '${check}'=='PASS'    exit for loop
+        sleep    15s
+    END
+    Should contain    ${results}    ${ten_hang_hoa_tren_KV}
+
+Liên kết tay sản phẩm trên sàn với sản phẩm KV
+    [Arguments]    ${ten_san_pham_tren_san}    ${ten_san_pham_kv}
+    Wait Element And Click    ${textbox_chon_hang_lien_ket}
+    wait element and input text    ${input_chon_hang_lien_ket}    ${ten_san_pham_kv}
+    wait until page finish loading
+    press keys    ${input_chon_hang_lien_ket}    ENTER
+    wait until page finish loading
+
+Tạo đơn đặt hàng trên sàn shopee
+     [Arguments]    ${input_shop_shopee}     ${list_product_num}     ${input_price}    ${giam_gia_dh}    ${ten_kh}     ${dia_chi}   ${phuong_xa}   ${dien_thoai}     ${gen_kh}
+     #    tính tổng tiền hàng, số lượng đặt
+    ${list_product}   Get Dictionary Keys     ${list_product_num}
+    ${list_nums}   Get Dictionary Values     ${list_product_num}
+    ${list_tongso_dh}    Computation list result order summary af excute    ${list_product}   ${list_nums}
+    ${result_tongtienhang}    Multiplication and round    ${input_price}     ${list_nums[0]}
+    ${result_khachcantra}      Minus   ${result_tongtienhang}      ${giam_gia_dh}
+    #   tạo đơn đặt hàng shopee
+    ${get_ma_dh_shopee}    ${item_id}    Create order Shopee thr API using Shopee Product Sku     ${input_shop_shopee}  ${list_product_num}    ${input_price}     ${giam_gia_dh}    ${ten_kh}     ${dia_chi}   ${phuong_xa}   ${dien_thoai}
+    ${ma_dh_kv}   Set Variable    DHSPE_${get_ma_dh_shopee}
+    [Return]    ${ma_dh_kv}    ${item_id}
+
+Check kết quả Tạo đơn đặt hàng trên sàn shopee với sản phẩm chưa có liên kết với hàng của KV
+    [Arguments]    ${ma_dh_kv}    ${item_id}
+    FOR    ${i}    IN RANGE    4
+        Wait Element And Click    ${button_kvopenSyncSalesChannel}
+        Wait Element And Input Text    ${text_box_tim_kiem_theo_ma_dat_hang}    ${ma_dh_kv}
+        press keys    ${text_box_tim_kiem_theo_ma_dat_hang}    ENTER
+        wait until page finish loading
+        ${chk}    run keyword and return status    wait until element is enabled     ${xpath_results_search}
+        ${results}    run keyword if    '${chk}'=='True'     get text    ${xpath_results_search}
+        ${check}    run keyword and return status    should contains      ${results}     Hàng hóa (${item_id}) chưa liên kết với hàng hóa nào trên KiotViet;    ${ma_dh_kv}
+        click element   ${button_close_oder_errors}
+        exit for loop if   '${check}'=='True'
+        sleep    10
+        run keyword if    '${i}'=='3'   failure occurred
+    END
+
+Đồng bộ đơn hàng qua danh sách đặt hàng lỗi
+    [Arguments]    ${ma_dh_kv}
+    Wait Element And Click    ${button_kvopenSyncSalesChannel}
+    Wait Element And Input Text    ${text_box_tim_kiem_theo_ma_dat_hang}    ${ma_dh_kv}
+    press keys    ${text_box_tim_kiem_theo_ma_dat_hang}    ENTER
+    wait until page finish loading
+    wait element and click    //a[@title="Đồng bộ lại"]
+    wait until page finish loading
+    run keyword and ignore error    click element   ${button_close_oder_errors}
+
+Xoá liên kết hàng hoá
+    [Arguments]     ${ten_san_pham_tren_san}
+    Đi đến 'Thiết lập cửa hàng'
+    xoá hàng hoá liên kết trên sàn và KV    Shopee    ${shopee_shop}    ${ten_san_pham_tren_san}
+
