@@ -19,7 +19,9 @@ Tạo đơn đặt hàng trên sàn Shopee
     [Tags]    shopee_Synch_Case1
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
-    ${list_prs_num}     Lấy mã sản phẩm và số lượng đặt hàng đã liên kết với hàng KV trên sàn shopee     3
+    ${list_ten_san_pham_tren san}     ${list_sku_san_pham_tren_san}    ${ten_san_pham_KV}    ${none}
+    ...    Lấy Danh sách tên và Sku hàng hoá đã liên kết với hàng KV trên sàn TMDT    Shopee    ${shopee_shop}
+    ${list_prs_num}    tạo list gồm SKU sản phẩm và số lượng đặt hàng     ${list_sku_san_pham_tren_san}[3]       2
     #Tạo đơn đặt hàng trên sàn shopee với sản phẩm đã liên kết với hàng của KV
     ${ma_dh_kv}    ${get_item_id}    Tạo đơn đặt hàng trên sàn shopee   ${shopee_shop}    ${list_prs_num}   100000    0   Test kh shopee   Quận Hoàn Kiếm     Nguyễn Du    098745214    True
     # check trên giao diện
@@ -39,8 +41,9 @@ Tạo hoá đơn
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     #case 1
     Đi đến 'Thiết lập cửa hàng'
-    ${list_prs_num}     Lấy mã sản phẩm và số lượng đặt hàng chưa liên kết với hàng KV trên sàn shopee    2
     #Tạo đơn đặt hàng trên sàn shopee với sản phẩm chưa có liên kết với hàng của KV
+    ${ten_san_pham_tren_san}    ${ma_sku}    Lấy Danh sách tên và Sku hàng hoá Chưa liên kết trên sàn TMDT    Shopee    ${shopee_shop}
+    ${list_prs_num}    tạo list gồm SKU sản phẩm và số lượng đặt hàng    ${ma_sku}[6]    2
     ${ma_dh_kv}    ${get_item_id}    Tạo đơn đặt hàng trên sàn shopee   ${shopee_shop}    ${list_prs_num}   80000    0   Test kh shopee   Quận Hoàn Kiếm     Nguyễn Du    098745214    True
     # check trên giao diện
     Đi đến trang 'đặt hàng'
@@ -57,17 +60,9 @@ Tạo hoá đơn
     [Teardown]    run keywordS    Xoá liên kết hàng hoá    ${ten_san_pham_tren_san}[6]    AND    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
 *** Keywords ***
-Lấy mã sản phẩm và số lượng đặt hàng chưa liên kết với hàng KV trên sàn shopee
-    [Arguments]    ${so_luong_dat_hang}
-    ${ten_san_pham_tren_san}    ${ma_sku}    Lấy Danh sách tên và Sku hàng hoá Chưa liên kết trên sàn TMDT    Shopee    ${shopee_shop}
-    ${list_prs_num}     create dictionary    ${ma_sku}[6]=${so_luong_dat_hang}
-    [Return]    ${list_prs_num}
-
-Lấy mã sản phẩm và số lượng đặt hàng đã liên kết với hàng KV trên sàn shopee
-    [Arguments]    ${so_luong_dat_hang}
-    ${list_ten_san_pham_tren san}     ${list_sku_san_pham_tren_san}    ${ten_san_pham_KV}    ${none}
-    ...    Lấy Danh sách tên và Sku hàng hoá đã liên kết với hàng KV trên sàn TMDT    Shopee    ${shopee_shop}
-    ${list_prs_num}     create dictionary    ${list_sku_san_pham_tren_san}[3]=${so_luong_dat_hang}
+tạo list gồm SKU sản phẩm và số lượng đặt hàng
+    [Arguments]     ${ma_sku}    ${so_luong_dat_hang}
+    ${list_prs_num}     create dictionary    ${ma_sku}=${so_luong_dat_hang}
     [Return]    ${list_prs_num}
 
 Tạo hoá đơn
