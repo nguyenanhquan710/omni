@@ -101,6 +101,7 @@ Execute JavaScript Click On Element By Xpath
 Click element using JS
     [Arguments]    ${locator}
     [Documentation]    Execute JavaScript Click On Element By Xpath
+    wait until element is visible    ${locator}
     Execute JavaScript    document.evaluate("${locator}", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.click()
 
 Clear text sing JS

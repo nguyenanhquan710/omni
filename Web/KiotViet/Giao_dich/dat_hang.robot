@@ -20,16 +20,16 @@ Xoá đơn đặt hàng trên KV
     [Arguments]    ${ma_phieu_dat_hang}
     Đi đến trang 'đặt hàng'
     ${res}    Tìm kiếm đơn hàng theo mã phiếu đặt    ${ma_phieu_dat_hang}
-    Wait Element And Click    ${btn_huy_phieu_dat_hang}
-    wait element and click    ${btn_dong_y}
+    Wait Element And Click    ${button_huy_phieu_dat_hang}
+    wait element and click    ${button_dong_y}
     wait until page finish loading
 
 *** Variables ***
 ${url_giao_dich_dat_hang}    ${web_url}/#/Orders
 ${textbox_tim_kiem_phieu_dat_hang}    //input[@placeholder="Theo mã phiếu đặt" and @ng-model="filterQuickSearch"]
 ${table_ket_qua_tim_kiem}    (//tbody[@role="rowgroup"])[2]    #//*[@id="tblsub"]
-${btn_huy_phieu_dat_hang}    //a[@ng-show="hasVoid"]
-${btn_dong_y}    //button[@ng-enter="onConfirm()"]
+${button_huy_phieu_dat_hang}    //a[@ng-show="hasVoid"]
+${button_dong_y}    //button[@ng-enter="onConfirm()"]
 ${xpath_hoa_don_dat_hang}    //form[@name="invoice"]
 #đồng bộ đơn đặt hàng trên sàn về KV
 ${button_kvopenSyncSalesChannel}    //a[@class="btn btn-success kvopenSyncSalesChannel"]
