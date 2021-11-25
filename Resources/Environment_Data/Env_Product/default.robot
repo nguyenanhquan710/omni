@@ -12,6 +12,19 @@ ${shopee_api_partner_id}    841312
 ${shopee_api_secret_key}    bd0008a4a86d7d076480ce55ab4a9319493ffb141f150dac5b5b16081d4a5d62
 ${shopee_api_shop_id}       39732564
 
+#Lazada Shop
+${lazada_api_endpoint}      https://api.lazada.vn/rest
+${lazada_access_token}      50000700f32Bk5nraaagYfowgSSi7ijUhKxVGoHOmvlq1eb940eezFlxODB3chy
+${lazada_app_key}           101343
+${lazada_sign_method}       sha256
+${lazada_secret_key}        fq3PbbVkM8dGjPTUewuTBRCWAlO1yuql
+${lazada_shop}              QUẦN ÁO BABY
+
+#Tiki Shop
+${tiki_api_endpoint}        https://api.tiki.vn
+${tiki_bearer_token}        Kf5B5gwXn93hYq3KiBSWqCOc4Z0TYR_62-vr3wGd79E.sWn9ttK3AeCZq_rF2siF2aqjE5T4Njipo7GZoHUS-sQ
+${tiki_shop}                QUẦN ÁO BABY
+
 #Api
 ${API_URL}                  https://xteamtestauto01.kiotviet.vn/api
 ${BRANCH_ID}                1306000

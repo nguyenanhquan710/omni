@@ -2,6 +2,7 @@
 Resource          api_access.robot
 Resource          api_danhmuc_hanghoa.robot
 Library           DateTime
+Library           ../Common/Lib/authorize.py
 
 *** Variables ***
 ${mockapi_tiki}   https://tikimockapi.kvpos.com:9016
@@ -285,3 +286,15 @@ Check status order and status delivery Lazada
     ${result_trangthai_vandon}      Run Keyword If       '${list_trangthai_lzd[${end_status}]}'=='ready_to_ship'    Set Variable    Đã lấy hàng    ELSE IF     '${list_trangthai_lzd[${end_status}]}'=='shipped'    Set Variable   Đang giao hàng    ELSE IF   '${list_trangthai_lzd[${end_status}]}'=='delivered'      Set Variable   Giao thành công       ELSE IF      '${list_trangthai_lzd[${end_status}]}'=='failed_delivery'    Set Variable    Đang chuyển hoàn  ELSE IF      '${list_trangthai_lzd[${end_status}]}'=='shipped_back'    Set Variable    Đang chuyển hoàn ELSE IF      '${list_trangthai_lzd[${end_status}]}'=='shipped_back_failed'    Set Variable    Đang chuyển hoàn  ELSE IF      '${list_trangthai_lzd[${end_status}]}'=='package_scrapped'    Set Variable    Đang chuyển hoàn  ELSE IF      '${list_trangthai_lzd[${end_status}]}'=='lost_by_3pl'    Set Variable    Đang chuyển hoàn  ELSE IF      '${list_trangthai_lzd[${end_status}]}'=='damaged_by_3pl'    Set Variable    Đang chuyển hoàn ELSE IF      '${list_trangthai_lzd[${end_status}]}'=='canceled'    Set Variable    Đã hủy  ELSE    Set Variable    Đang chuyển hoán
     ${result_status_vandon}      Run Keyword If      '${result_trangthai_vandon}'=='Đang lấy hàng'    Set Variable    7   ELSE IF      '${result_trangthai_vandon}'=='Đã lấy hàng'    Set Variable   9   ELSE IF     '${result_trangthai_vandon}'=='Đang giao hàng'    Set Variable   2    ELSE IF   '${result_trangthai_vandon}'=='Giao thành công'     Set Variable   3  ELSE IF   '${result_trangthai_vandon}'=='Đang chuyển hoàn'     Set Variable   4    ELSE    Set Variable    5
     Return From Keyword    ${result_trangthai_hoadon}       ${result_trangthai_vandon}      ${result_status_vandon}
+
+Get item information via lazada api
+    [Arguments]      ${item_id}      ${seller_sku}
+    ${timestamp}     get milli timestamp
+    ${path}          catenate    /product/item/get
+    ${param}         catenate    access_token=${lazada_access_token}&app_key=${lazada_app_key}&item_id=${item_id}&seller_sku=${seller_sku}&sign_method=${lazada_sign_method}&timestamp=${timestamp}
+    ${sign}          get signature lazada    ${path}    ${param}    ${lazada_secret_key}
+    ${param}         catenate    ${param}&sign=${sign}
+    Create Session    API    ${lazada_api_endpoint}   verify=True
+    ${response}=     get Request    API   ${path}?${param}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}

@@ -190,3 +190,13 @@ Check status order and status delivery Tiki
     ${result_trangthai_vandon}      Run Keyword If      '${input_trangthai_tiki}'=='picking'    Set Variable    Đang lấy hàng   ELSE IF      '${input_trangthai_tiki}'=='packaging' or '${input_trangthai_tiki}'=='finished_packing' or '${input_trangthai_tiki}'=='ready_to_ship'    Set Variable    Đã lấy hàng    ELSE IF     '${input_trangthai_tiki}'=='shipping' or '${input_trangthai_tiki}'=='handover_to_partner'    Set Variable   Đang giao hàng    ELSE IF   '${input_trangthai_tiki}'=='successful_delivery' or '${input_trangthai_tiki}'=='complete'     Set Variable   Giao thành công      ELSE IF       '${input_trangthai_tiki}'=='canceled'    Set Variable    Đã hủy    ELSE    Set Variable    Đang chuyển hoán
     ${result_status_vandon}      Run Keyword If      '${result_trangthai_vandon}'=='Đang lấy hàng'    Set Variable    7   ELSE IF      '${result_trangthai_vandon}'=='Đã lấy hàng'    Set Variable   9   ELSE IF     '${result_trangthai_vandon}'=='Đang giao hàng'    Set Variable   2    ELSE IF   '${result_trangthai_vandon}'=='Giao thành công'     Set Variable   3      ELSE    Set Variable    4
     Return From Keyword    ${result_trangthai_hoadon}       ${result_trangthai_vandon}      ${result_status_vandon}
+
+Get item information via tiki api
+    [Arguments]      ${item_id}
+    ${path}          catenate    /integration/v1/products/${item_id}
+    Create Session    API    ${tiki_api_endpoint}   verify=True
+    ${headers}   create dictionary
+    ...     Authorization=Bearer ${tiki_bearer_token}
+    ${response}=     get request    API   ${path}   headers=${headers}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}

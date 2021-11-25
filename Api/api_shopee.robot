@@ -2,7 +2,7 @@
 Resource          api_access.robot
 Resource          api_danhmuc_hanghoa.robot
 Library           DateTime
-Library           ../Common/Lib/shopee.py
+Library           ../Common/Lib/authorize.py
 
 *** Variables ***
 ${endpoint_shopee_tool}     https://kvpos.com:57723
@@ -45,7 +45,7 @@ Create order Shopee thr API using Shopee Product Sku
     ${data_str}    Set Variable If    '${status_thuoctinh}'==False      ${data_str_ko_tt}     ${data_str_tt}
     Log    ${data_str}
     ${headers}    Create Dictionary    Content-Type=application/json
-    Create Session    lolo    ${endpoint_shopee_tool}
+    Create Session    lolo    ${endpoint_shopee_tool}   verify=True
     ${resp}=    Post Request    lolo    ${endpoint_shopee_create_order}   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -55,7 +55,7 @@ Create order Shopee thr API using Shopee Product Sku
     Log    create my income
     ${data_my_income}    Set Variable    {"order":{"orderSn": ${get_ma_dh_shopee},"shopId": ${get_identitykey_id},"incomeDetails":{"voucherSeller": ${giam_gia_dh}}}}
     Log    ${data_my_income}
-    Create Session    lolo1    ${endpoint_shopee_tool}
+    Create Session    lolo1    ${endpoint_shopee_tool}  verify=True
     ${resp1}=    Post Request    lolo1    ${endpoint_shopee_my_income}   data=${data_my_income}    headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}

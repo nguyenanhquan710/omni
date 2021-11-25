@@ -270,6 +270,11 @@ Lấy tên hàng hóa đầu tiên
     [Return]    ${text}
 
 Lấy id hàng hóa đầu tiên
+    ${link}=    get element attribute        ${label_id_hang_hoa_dau_tien}      ng-href
+    ${text}     get regexp matches           ${link}       ([^\/]+$)
+    [Return]    ${text}[0]
+
+Lấy seller SKU hàng hóa đầu tiên
     ${text}=    wait element and get text    ${label_id_hang_hoa_dau_tien}
     [Return]    ${text}
 
@@ -278,6 +283,11 @@ Lấy tên hàng hóa thứ hai
     [Return]    ${text}
 
 Lấy id hàng hóa thứ hai
+    ${link}=    get element attribute        ${label_id_hang_hoa_thu_hai}      ng-href
+    ${text}     get regexp matches           ${link}       ([^\/]+$)
+    [Return]    ${text}[0]
+
+Lấy seller SKU hàng hóa thứ hai
     ${text}=    wait element and get text    ${label_id_hang_hoa_thu_hai}
     [Return]    ${text}
 
