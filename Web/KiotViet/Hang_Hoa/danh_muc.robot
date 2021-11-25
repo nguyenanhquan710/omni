@@ -41,7 +41,8 @@ Tìm kiếm hàng hoá trên trang danh mục hàng hoá
     Execute JavaScript Wait Till Element Has Value    ${textbox_cap_nhat_ten_hang_hoa}
     wait element and input text    ${textbox_sua_hh_ma_hang}    ${ma_hang_hoa_new}
     wait element and click    ${button_cap_nhat_hh_luu}
-    RUN KEYWORD AND IGNORE ERROR    click element  ${button_onConfirm}
+    ${check_ma_hang_co_kt_dac_biet}    get element count    ${button_onConfirm}
+    run keyword if    '${check_ma_hang_co_kt_dac_biet}'!='0'   click element    ${button_onConfirm}
     wait until element is not visible    ${button_cap_nhat_hh_luu}
 
 Thông tin liên kết kênh bán trên trang danh mục hàng hoá

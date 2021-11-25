@@ -5,13 +5,11 @@ Resource           ../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
 Resource           ../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
 Resource           ../../../../Common/Lib/common_keywords.robot
 
-Suite Setup        Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
-Suite Teardown     Close all browsers
-
 *** Test Cases ***
 Tự động mapping hàng hoá nếu trùng SKU
     [Documentation]  -1 shop trên sàn có 1 Sp A trên sàn có SKU và 123 -SP B trên kv có mã hàng là 123  => TỰ ĐỘNG LIÊN KẾT SP A TRÊN SÀN A - B TRÊN KV
-    [Tags]      SHOPEEMAP    SHOPEEMAPHH1   song_chet_live    song_chet_dev
+    [Tags]      SHOPEEMAP    SHOPEEMAPHH1
+    [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Bật tự động liên kết hàng hoá khi trùng SKU    Shopee    ${shopee_shop}
 #    lấy ra 1 sản phẩm trên sàn chưa có liên kết với KV
@@ -24,7 +22,7 @@ Tự động mapping hàng hoá nếu trùng SKU
     Đổi mã hàng hoá KV     ${list_ten_hang_hoa_KV}[0]    ${ma_sku}[0]
     Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết    ${ten_san_pham_tren_san}[0]    ${list_ten_hang_hoa_KV}[0]
     Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá     ${shopee_shop}    ${ten_san_pham_tren_san}[0]    ${list_ten_hang_hoa_KV}[0]
-    [Teardown]    xoá liên kết hàng hoá và tắt tự động mapping hàng hoá      ${ten_san_pham_tren_san}[0]    ${list_ten_hang_hoa_KV}[0]      ${list_ma_hang_hoa_KV}[0]
+    [Teardown]    run keywords    xoá liên kết hàng hoá và tắt tự động mapping hàng hoá      ${ten_san_pham_tren_san}[0]    ${list_ten_hang_hoa_KV}[0]      ${list_ma_hang_hoa_KV}[0]    AND    close all browsers
 
 *** Keywords ***
 Xoá liên kết hàng hoá và tắt tự động mapping hàng hoá
