@@ -5,16 +5,11 @@ Resource           ../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
 Resource           ../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
 Resource           ../../../../Common/Lib/common_keywords.robot
 
-Suite Setup        Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
-Suite Teardown     Close all browsers
-
-*** Variables ***
-${ten_shop_1}    QUẦN ÁO BABY
-${ten_shop_2}    KiotViet
 *** Test Cases ***
 Tự động mapping hàng hoá nếu trùng SKU
     [Documentation]  -1 shop trên sàn có 1 Sp A trên sàn có SKU và 123 -SP B trên kv có mã hàng là 123  => TỰ ĐỘNG LIÊN KẾT SP A TRÊN SÀN A - B TRÊN KV
-    [Tags]      LZDMAPP    LZDMAPPHH1
+    [Tags]      LZDMAPP    LZDMAPPHH1   song_chet_live    song_chet_dev
+    [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Bật tự động liên kết hàng hoá khi trùng SKU    Lazada    ${lazada_shop}
     #lấy ra 1 sản phẩm trên sàn chưa có liên kết với KV
@@ -27,7 +22,7 @@ Tự động mapping hàng hoá nếu trùng SKU
     Đổi mã hàng hoá KV     ${list_ten_hang_hoa_KV}[0]    ${ma_sku}[0]
     Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết    ${ten_san_pham_tren_san}[0]    ${list_ten_hang_hoa_KV}[0]
     Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá     ${lazada_shop}    ${ten_san_pham_tren_san}[0]    ${list_ten_hang_hoa_KV}[0]
-    [Teardown]    Xoá liên kết hàng hoá và tắt tự động mapping hàng hoá      ${ten_san_pham_tren_san}[0]    ${list_ten_hang_hoa_KV}[0]      ${list_ma_hang_hoa_KV}[0]
+    [Teardown]    RUN KEYWORDS    Xoá liên kết hàng hoá và tắt tự động mapping hàng hoá      ${ten_san_pham_tren_san}[0]    ${list_ten_hang_hoa_KV}[0]      ${list_ma_hang_hoa_KV}[0]    AND    close all browsers
 
 *** Keywords ***
 xoá liên kết hàng hoá và tắt tự động mapping hàng hoá
@@ -54,8 +49,8 @@ Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết
         Đi đến 'Thiết lập cửa hàng'
         ${results}    Tìm kiếm hàng hoá trên sàn TMDT    Lazada    ${lazada_shop}    ${ten_san_pham_tren_san}
         ${check}   run keyword and return status    should contains    ${results}     ${ten_san_pham_KV}
-        exit for loop if    '${check}'=='True'
         Đóng menu danh sách hàng liên kết
+        exit for loop if    '${check}'=='True'
         sleep    15s
         run keyword if    '${i}'=='3'   return
     END

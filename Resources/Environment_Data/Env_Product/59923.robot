@@ -12,6 +12,15 @@ ${shopee_api_partner_id}    100734
 ${shopee_api_secret_key}    1e22f9756a2bc61b87ee3041be757e8c23bee112dae88be47dc00ad837530c55
 ${shopee_api_shop_id}       2962
 
+#Lazada Shop
+${lazada_shop}              QUẦN ÁO BABY
+
+#Tiki Shop
+${tiki_shop}                KiotViet
+
+#Sendo Shop
+${sendo_shop}    Kiotviet2021
+
 #Api
 ${API_URL}                  https://autotmdt59910.kvpos.com:59923/api
 ${BRANCH_ID}                14
