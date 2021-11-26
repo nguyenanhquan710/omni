@@ -11,9 +11,9 @@ Tự động mapping hàng hoá nếu trùng SKU
     [Tags]      LZDMAPP    LZDMAPPHH1   song_chet_live    song_chet_dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
-    Bật tự động liên kết hàng hoá khi trùng SKU    Sendo    ${tiki_shop}
+    Bật tự động liên kết hàng hoá khi trùng SKU    Sendo    ${sendo_shop}
     #lấy ra 1 sản phẩm trên sàn chưa có liên kết với KV
-    ${ten_san_pham_tren_san}    ${ma_sku}    Lấy Danh sách tên và Sku hàng hoá Chưa liên kết trên sàn TMDT    Sendo    ${tiki_shop}
+    ${ten_san_pham_tren_san}    ${ma_sku}    Lấy Danh sách tên và Sku hàng hoá Chưa liên kết trên sàn TMDT    Sendo    ${sendo_shop}
     Đi đến 'Hàng hoa danh mục'
     #{lấy ra 1 sản phẩm trên KV, chưa liên kết với hàng hoá trên sàn}
     ${list_ten_hang_hoa_KV}    ${list_ma_hang_hoa_KV}    Danh sách hàng hoá theo điều kiện trên trang danh mục    Không liên kết kênh bán
@@ -21,15 +21,15 @@ Tự động mapping hàng hoá nếu trùng SKU
     #đổi mã hàng trùng với SKU
     Đổi mã hàng hoá KV     ${list_ten_hang_hoa_KV}[0]    ${ma_sku}[0]
     Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết    ${ten_san_pham_tren_san}[0]    ${list_ten_hang_hoa_KV}[0]
-    Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá     ${tiki_shop}    ${ten_san_pham_tren_san}[0]    ${list_ten_hang_hoa_KV}[0]
+    Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá     ${sendo_shop}    ${ten_san_pham_tren_san}[0]    ${list_ten_hang_hoa_KV}[0]
     [Teardown]    RUN KEYWORDS    Xoá liên kết hàng hoá và tắt tự động mapping hàng hoá      ${ten_san_pham_tren_san}[0]    ${list_ten_hang_hoa_KV}[0]      ${list_ma_hang_hoa_KV}[0]    AND    close all browsers
 
 *** Keywords ***
 xoá liên kết hàng hoá và tắt tự động mapping hàng hoá
     [Arguments]     ${ten_san_pham_tren_san}     ${ten_san_pham_tren_KV}    ${ma_hang_hoa_KV}
     Đi đến 'Thiết lập cửa hàng'
-    Tắt tự động liên kết hàng hoá khi trùng SKU    Sendo   ${tiki_shop}
-    Xoá hàng hoá liên kết trên sàn và KV    Sendo    ${tiki_shop}    ${ten_san_pham_tren_san}
+    Tắt tự động liên kết hàng hoá khi trùng SKU    Sendo   ${sendo_shop}
+    Xoá hàng hoá liên kết trên sàn và KV    Sendo    ${sendo_shop}    ${ten_san_pham_tren_san}
     Đi đến 'Hàng hoa danh mục'
     wait until page finish loading
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá    ${ten_san_pham_tren_KV}
@@ -47,7 +47,7 @@ Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết
     [Arguments]    ${ten_san_pham_tren_san}    ${ten_san_pham_KV}
     FOR   ${i}   IN RANGE    0    4
         Đi đến 'Thiết lập cửa hàng'
-        ${results}    Tìm kiếm hàng hoá trên sàn TMDT    Sendo    ${tiki_shop}    ${ten_san_pham_tren_san}
+        ${results}    Tìm kiếm hàng hoá trên sàn TMDT    Sendo    ${sendo_shop}    ${ten_san_pham_tren_san}
         ${check}   run keyword and return status    should contains    ${results}     ${ten_san_pham_KV}
         Đóng menu danh sách hàng liên kết
         exit for loop if    '${check}'=='True'

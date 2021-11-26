@@ -23,7 +23,10 @@ ${lazada_shop}              QUẦN ÁO BABY
 #Tiki Shop
 ${tiki_api_endpoint}        https://api.tiki.vn
 ${tiki_bearer_token}        Kf5B5gwXn93hYq3KiBSWqCOc4Z0TYR_62-vr3wGd79E.sWn9ttK3AeCZq_rF2siF2aqjE5T4Njipo7GZoHUS-sQ
-${tiki_shop}                QUẦN ÁO BABY
+${tiki_shop}                KiotViet
+
+#Sendo shop
+${sendo_shop}               KiotvietTest
 
 #Api
 ${API_URL}                  https://xteamtestauto01.kiotviet.vn/api
