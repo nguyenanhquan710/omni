@@ -30,6 +30,7 @@ Tìm kiếm hàng hoá trên trang danh mục hàng hoá
     wait until page finish loading
     wait element and input text    ${textbox_tim_kiem_hang_hoa}     ${ten_san_pham}
     press keys    ${textbox_tim_kiem_hang_hoa}    ENTER
+    wait until page finish loading
     wait until element is visible    //strong[@class='ng-binding'][.='${ten_san_pham}'] | //h3[@class='title ng-binding'][text()='${ten_san_pham}']    timeout=10s
 
 Đổi mã hàng hoá KV
@@ -42,7 +43,7 @@ Tìm kiếm hàng hoá trên trang danh mục hàng hoá
     wait element and input text    ${textbox_sua_hh_ma_hang}    ${ma_hang_hoa_new}
     wait element and click    ${button_cap_nhat_hh_luu}
     ${check_ma_hang_co_kt_dac_biet}    get element count    ${button_onConfirm}
-    run keyword and ignore error    run keyword if    '${check_ma_hang_co_kt_dac_biet}'!='0'   click element    ${button_onConfirm}
+    run keyword and ignore error     run keyword if    '${check_ma_hang_co_kt_dac_biet}'!='0'   click element    ${button_onConfirm}
     wait until element is not visible    ${button_cap_nhat_hh_luu}
 
 Thông tin liên kết kênh bán trên trang danh mục hàng hoá

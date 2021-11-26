@@ -19,7 +19,7 @@ ${lazada_shop}              QUẦN ÁO BABY
 ${tiki_shop}                KiotViet
 
 #Sendo Shop
-${sendo_shop}    Kiotviet2021
+${sendo_shop}               Kiotviet2021
 
 #Api
 ${API_URL}                  https://autotmdt59910.kvpos.com:59923/api

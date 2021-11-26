@@ -53,6 +53,5 @@ Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết
         exit for loop if    '${check}'=='True'
         sleep    15s
         run keyword if    '${i}'=='3'   return
-
     END
 
