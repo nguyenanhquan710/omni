@@ -308,7 +308,7 @@ ${toogle_dong_bo_gia_ban_active}                    //div[preceding-sibling::lab
 ${select_so_luong_ban}                              //div[@ng-show="vm.IsSyncOnHand"]//span[@class="k-select"]
 ${select_gia_ban}                                   //div[@ng-show="vm.IsSyncPrice"]//span[@class="k-select"]
 ${button_luu_cau_hinh_ket_noi}                      //div[@kendo-window='myKendoWindow']//a[text()='Lưu']
-${textbox_tim_kiem}                                 //input[@placeholder="Tìm kiếm theo item ID, mã SKU, tên hàng"]
+${textbox_tim_kiem}                                 //input[@placeholder='Theo mã, tên hàng' and @ng-model='filterQuickSearch'] | //input[@placeholder="Tìm kiếm theo item ID, mã hàng, tên hàng"]
 ${textbox_tim_kiem_kiotviet}                        //input[@placeholder="Tìm kiếm theo mã, tên hàng"]
 ${button_huy_lien_ket_tren_thiet_lap}                  //td/div[not(@class='ng-hide')]//a[@title='Hủy liên kết']
 ${textbox_chon_hang_lien_ket}                       //span[@class="txtGray cursor ng-binding"][text()="Chọn hàng liên kết"]
