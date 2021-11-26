@@ -26,7 +26,7 @@ ${tiki_bearer_token}        Kf5B5gwXn93hYq3KiBSWqCOc4Z0TYR_62-vr3wGd79E.sWn9ttK3
 ${tiki_shop}                KiotViet
 
 #Sendo shop
-${sendo_shop}               Kiotviet2021
+${sendo_shop}               KiotvietTest
 
 #Api
 ${API_URL}                  https://xteamtestauto01.kiotviet.vn/api
