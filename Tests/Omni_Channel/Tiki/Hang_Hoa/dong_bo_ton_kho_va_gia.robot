@@ -18,9 +18,7 @@ Suite Teardown     Close all browsers
     Tùy chỉnh cấu hình đồng bộ số lượng bán                                 Tồn kho - Đặt hàng
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Chọn danh sách hàng liên kết theo tên shop                              ${tiki_shop}
-    Xóa liên kết 1 hàng hóa của kiotviet với tất cả hàng hóa trên sàn       AUTOinventoryCaseTiki
-    Chọn danh sách hàng liên kết theo tên shop                              ${tiki_shop}
-    Liên kết hàng hóa đầu tiên trên Tiki với hàng hóa trên kiotviet         AUTOinventoryCaseTiki
+    Liên kết hàng hóa đầu tiên trên Tiki với hàng hóa trên kiotviet         Gấu bông Pokemon Gấu Trúc Nekkoala  AUTOinventoryCaseTiki
     Đi đến 'Hàng hoa danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOinventoryCaseTiki
     Chọn cập nhật hàng hóa
@@ -37,13 +35,9 @@ Suite Teardown     Close all browsers
     Tùy chỉnh cấu hình đồng bộ giá bán                                      Bảng giá chung
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Chọn danh sách hàng liên kết theo tên shop                              ${tiki_shop}
-    Xóa liên kết 1 hàng hóa của kiotviet với tất cả hàng hóa trên sàn       AUTOinventoryCaseTiki
+    Liên kết hàng hóa đầu tiên trên tiki với hàng hóa trên kiotviet         Gấu bông Pokemon Dơi Zubat dạng Fit  AUTOTLGBcaseTiki
     Chọn danh sách hàng liên kết theo tên shop                              ${tiki_shop}
-    Xóa liên kết 1 hàng hóa của kiotviet với tất cả hàng hóa trên sàn       AUTOTLGBcaseTiki
-    Chọn danh sách hàng liên kết theo tên shop                              ${tiki_shop}
-    Liên kết hàng hóa đầu tiên trên Tiki với hàng hóa trên kiotviet         AUTOTLGBcaseTiki
-    Chọn danh sách hàng liên kết theo tên shop                              ${tiki_shop}
-    Liên kết hàng hóa thứ 2 trên Tiki với hàng hóa trên kiotviet            AUTOinventoryCaseTiki
+    Liên kết hàng hóa thứ 2 trên tiki với hàng hóa trên kiotviet            Gấu bông Pokemon Gấu Trúc Nekkoala  AUTOinventoryCaseTiki
     Đi đến 'Hàng hoa danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOTLGBcaseTiki
     Chọn cập nhật hàng hóa
@@ -62,7 +56,8 @@ Xóa liên kết 1 hàng hóa của kiotviet với tất cả hàng hóa trên s
     Đóng menu danh sách hàng liên kết
 
 Liên kết hàng hóa đầu tiên trên Tiki với hàng hóa trên kiotviet
-    [Arguments]    ${hang_kv}
+    [Arguments]    ${hang_tiki}   ${hang_kv}
+    Tìm kiếm hàng hóa trên sàn  ${hang_tiki}
     ${ten_hang_hoa}             Lấy tên hàng hóa đầu tiên
     ${id_hang_hoa}              Lấy id hàng hóa đầu tiên
     ${seller_sku_hang_hoa}      Lấy seller SKU hàng hóa đầu tiên
@@ -73,9 +68,10 @@ Liên kết hàng hóa đầu tiên trên Tiki với hàng hóa trên kiotviet
     Đóng menu danh sách hàng liên kết
 
 Liên kết hàng hóa thứ 2 trên Tiki với hàng hóa trên kiotviet
-    [Arguments]    ${hang_kv}
-    ${ten_hang_hoa}             Lấy tên hàng hóa thứ hai
-    ${id_hang_hoa}              Lấy id hàng hóa thứ hai
+    [Arguments]    ${hang_tiki}   ${hang_kv}
+    Tìm kiếm hàng hóa trên sàn  ${hang_tiki}
+    ${ten_hang_hoa}             Lấy tên hàng hóa đầu tiên
+    ${id_hang_hoa}              Lấy id hàng hóa đầu tiên
     ${seller_sku_hang_hoa}      Lấy seller SKU hàng hóa đầu tiên
     set test variable           ${ten_hang_hoa_2}   ${ten_hang_hoa}
     set test variable           ${id_hang_hoa_2}   ${id_hang_hoa}
@@ -115,27 +111,27 @@ Tính giá trị tồn kho không bao gồm hàng đẵ đặt
 
 Kiểm tra đồng bộ tồn kho trên Tiki thông qua API
     FOR     ${i}    IN RANGE    7
-        ${response}     Get item information via Tiki api     ${id_hang_hoa}      ${seller_sku_hang_hoa}
+        ${response}     Get item information via Tiki api     ${id_hang_hoa}
         log    ${response.json()}
-        ${result}    ${return}  run keyword and ignore error    should be equal as numbers     ${response.json()['data']['skus'][0]['quantity']}   ${so_luong}
+        ${result}    ${return}  run keyword and ignore error    should be equal as numbers     ${response.json()['inventory']['quantity']}   ${so_luong}
         exit for loop if    '${result}'=='PASS'
-        run keyword if    ${i}==6   should be equal as numbers    ${response.json()['data']['skus'][0]['quantity']}   ${so_luong}
+        run keyword if    ${i}==6   should be equal as numbers    ${response.json()['inventory']['quantity']}   ${so_luong}
         sleep   10s
     END
 
 Kiểm tra đồng bộ giá trên Tiki thông qua API
     FOR     ${i}    IN RANGE    7
-        ${response}     Get item information via Tiki api     ${id_hang_hoa}      ${seller_sku_hang_hoa}
-        ${result}    ${return}  run keyword and ignore error    should be equal as numbers     ${response.json()['data']['skus'][0]['price']}  ${gia_ban_tang}
+        ${response}     Get item information via tiki api     ${id_hang_hoa}
+        ${result}    ${return}  run keyword and ignore error    should be equal as numbers     ${response.json()['price']}  ${gia_ban_tang}
         exit for loop if    '${result}'=='PASS'
-        run keyword if    ${i}==6   should be equal as numbers  ${response.json()['data']['skus'][0]['price']}  ${gia_ban_tang}
+        run keyword if    ${i}==6   should be equal as numbers  ${response.json()['price']}  ${gia_ban_tang}
         sleep   10s
     END
     FOR     ${i}    IN RANGE    7
-        ${response2}     Get item information via Tiki api     ${id_hang_hoa_2}   ${seller_sku_hang_hoa_2}
-        ${result2}  ${return}   run keyword and ignore error    should be equal as numbers     ${response2.json()['data']['skus'][0]['price']}  ${gia_ban_giam}
+        ${response2}     Get item information via Tiki api     ${id_hang_hoa_2}
+        ${result2}  ${return}   run keyword and ignore error    should be equal as numbers     ${response2.json()['price']}  ${gia_ban_giam}
         exit for loop if    '${result2}'=='PASS'
-        run keyword if    ${i}==6   should be equal as numbers   ${response2.json()['data']['skus'][0]['price']}  ${gia_ban_giam}
+        run keyword if    ${i}==6   should be equal as numbers   ${response2.json()['price']}  ${gia_ban_giam}
         sleep   10s
     END
 

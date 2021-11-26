@@ -241,7 +241,7 @@ Xóa tất cả liên kết hàng hóa kiotviet đã liên kết
 
 Liên kết hàng hóa với sản phẩm trên kiotviet
     [Arguments]    ${ten_hang_hoa_tmdt}    ${ten_hang_hoa_kv}
-    Tìm kiếm hàng hóa trên sàn    ${ten_hang_hoa_tmdt}
+#    Tìm kiếm hàng hóa trên sàn    ${ten_hang_hoa_tmdt}
     ${display}     run keyword and return status       wait until element is visible    //td[preceding-sibling::td//span[text()='${ten_hang_hoa_tmdt}']]//a[@title='Hủy liên kết']
     run keyword if
     ...     '${display}'=='True'
@@ -301,16 +301,16 @@ ${radio_chua_lien_ket}                              //span[@class="ng-binding"][
 ${radio_tat_ca}                                     //span[@class="ng-binding"][.="Tất cả"]
 ${button_close_danh_sach_hang_lk}                   //div[@kendo-window="myKendoWindow"]/preceding-sibling::div//a[@role="button"]
 ${table_danh_sach_hang}                             //*[@id="grdChannelProduct"]/div[2]/table
-${toogle_dong_bo_so_luong_ban_not_active}           //div[preceding-sibling::label[text()='Đồng bộ số lượng bán']]/span[@class='toogle']
-${toogle_dong_bo_so_luong_ban_active}               //div[preceding-sibling::label[text()='Đồng bộ số lượng bán']]/span[@class='toogle active']
-${toogle_dong_bo_gia_ban_not_active}                //div[preceding-sibling::label[text()='Đồng bộ giá bán']]/span[@class='toogle']
-${toogle_dong_bo_gia_ban_active}                    //div[preceding-sibling::label[text()='Đồng bộ giá bán']]/span[@class='toogle active']
+${toogle_dong_bo_so_luong_ban_not_active}           //div[preceding-sibling::label[normalize-space(text())='Đồng bộ số lượng bán']]/span[@class='toogle']
+${toogle_dong_bo_so_luong_ban_active}               //div[preceding-sibling::label[normalize-space(text())='Đồng bộ số lượng bán']]/span[@class='toogle active']
+${toogle_dong_bo_gia_ban_not_active}                //div[preceding-sibling::label[normalize-space(text())='Đồng bộ giá bán']]/span[@class='toogle']
+${toogle_dong_bo_gia_ban_active}                    //div[preceding-sibling::label[normalize-space(text())='Đồng bộ giá bán']]/span[@class='toogle active']
 ${select_so_luong_ban}                              //div[@ng-show="vm.IsSyncOnHand"]//span[@class="k-select"]
 ${select_gia_ban}                                   //div[@ng-show="vm.IsSyncPrice"]//span[@class="k-select"]
 ${button_luu_cau_hinh_ket_noi}                      //div[@kendo-window='myKendoWindow']//a[text()='Lưu']
-${textbox_tim_kiem}                                 //input[@placeholder="Tìm kiếm theo item ID, mã SKU, tên hàng"]
+${textbox_tim_kiem}                                 //input[@placeholder="Tìm kiếm theo item ID, mã SKU, tên hàng" or @placeholder='Tìm kiếm theo item ID, mã hàng, tên hàng']
 ${textbox_tim_kiem_kiotviet}                        //input[@placeholder="Tìm kiếm theo mã, tên hàng"]
-${button_huy_lien_ket_tren_thiet_lap}                  //td/div[not(@class='ng-hide')]//a[@title='Hủy liên kết']
+${button_huy_lien_ket_tren_thiet_lap}               //td/div[not(@class='ng-hide')]//a[@title='Hủy liên kết']
 ${textbox_chon_hang_lien_ket}                       //span[@class="txtGray cursor ng-binding"][text()="Chọn hàng liên kết"]
 ${input_chon_hang_lien_ket}                         //input[@type="text" and @placeholder="Tìm hàng hóa theo mã, tên hàng"]
 ${label_ten_hang_hoa_dau_tien}                      //tr[1]/td[@class='tdProduct']//span[contains(@ng-show,'ItemName')]

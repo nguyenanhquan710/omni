@@ -197,6 +197,7 @@ Get item information via tiki api
     Create Session    API    ${tiki_api_endpoint}   verify=True
     ${headers}   create dictionary
     ...     Authorization=Bearer ${tiki_bearer_token}
+    ...     User-Agent=kiotviet
     ${response}=     get request    API   ${path}   headers=${headers}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}

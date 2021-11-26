@@ -22,8 +22,13 @@ ${lazada_shop}              QUẦN ÁO BABY
 
 #Tiki Shop
 ${tiki_api_endpoint}        https://api.tiki.vn
-${tiki_bearer_token}        Kf5B5gwXn93hYq3KiBSWqCOc4Z0TYR_62-vr3wGd79E.sWn9ttK3AeCZq_rF2siF2aqjE5T4Njipo7GZoHUS-sQ
-${tiki_shop}                QUẦN ÁO BABY
+${tiki_bearer_token}        MjilyFKsRtTQm9lDOMG8quiIk9vXTn68BGhkByUsK7Y.EscJ7mSLGPFxZhAQsUq61MIcfqnZvfyA9kxdRBqkyOQ
+${tiki_shop}                KiotViet
+
+#Sendo Shop
+${sendo_api_endpoint}       https://open.sendo.vn
+${sendo_bearer_token}       eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJTdG9yZUlkIjoiODUyMTM5IiwiVXNlck5hbWUiOiIiLCJTdG9yZVN0YXR1cyI6IjIiLCJTaG9wVHlwZSI6IjEiLCJTdG9yZUxldmVsIjoiMCIsImV4cCI6MTYzNzk1Mjk4MiwiaXNzIjoiODUyMTM5IiwiYXVkIjoiODUyMTM5In0.a3NKhR5teSdeBZsBC8yMScT4GuA96yihTHHusYgtmGk
+${sendo_shop}               KiotvietTest
 
 #Api
 ${API_URL}                  https://xteamtestauto01.kiotviet.vn/api
