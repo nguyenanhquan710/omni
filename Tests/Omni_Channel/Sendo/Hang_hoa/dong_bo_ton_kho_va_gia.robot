@@ -10,7 +10,7 @@ Suite Teardown     Close all browsers
 
 *** Test Cases ***
 Đồng bộ tồn kho trên Sendo
-    [Tags]    inventoryCase1    song_chet_live    song_chet_dev
+    [Tags]    inventoryCase1    song_chet_live
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Sendo
     Mở menu cập nhật kết nối sàn giao dịch                                  ${sendo_shop}
@@ -27,7 +27,7 @@ Suite Teardown     Close all browsers
     Kiểm tra đồng bộ tồn kho trên Sendo thông qua API
 
 Đồng bộ giá bán trên Sendo
-    [Tags]    TLGBcase1     song_chet_live    song_chet_dev
+    [Tags]    TLGBcase1     song_chet_live
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Sendo
     Mở menu cập nhật kết nối sàn giao dịch                                  ${sendo_shop}
@@ -128,7 +128,7 @@ Kiểm tra đồng bộ giá trên Sendo thông qua API
         sleep   10s
     END
     FOR     ${i}    IN RANGE    7
-        ${response2}     Get item information via Sendo api     ${id_hang_hoa_2}   
+        ${response2}     Get item information via Sendo api     ${id_hang_hoa_2}
         ${result2}  ${return}   run keyword and ignore error    should be equal as numbers     ${response2.json()['result']['price']}  ${gia_ban_giam}
         exit for loop if    '${result2}'=='PASS'
         run keyword if    ${i}==6   should be equal as numbers   ${response2.json()['result']['price']}  ${gia_ban_giam}
