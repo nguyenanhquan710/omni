@@ -10,7 +10,7 @@ Suite Teardown     Close all browsers
 
 *** Test Cases ***
 Đồng bộ tồn kho trên Lazada
-    [Tags]    inventoryCase1    song_chet_live    song_chet_dev
+    [Tags]    inventoryCase1    song_chet_live
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
     Mở menu cập nhật kết nối sàn giao dịch                                  ${lazada_shop}
@@ -18,9 +18,7 @@ Suite Teardown     Close all browsers
     Tùy chỉnh cấu hình đồng bộ số lượng bán                                 Tồn kho - Đặt hàng
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Chọn danh sách hàng liên kết theo tên shop                              ${lazada_shop}
-    Xóa liên kết 1 hàng hóa của kiotviet với tất cả hàng hóa trên sàn       AUTOinventoryCaseLazada
-    Chọn danh sách hàng liên kết theo tên shop                              ${lazada_shop}
-    Liên kết hàng hóa đầu tiên trên Lazada với hàng hóa trên kiotviet       AUTOinventoryCaseLazada
+    Liên kết hàng hóa đầu tiên trên Lazada với hàng hóa trên kiotviet       AUTOinventoryCaseLazada  AUTOinventoryCaseLazada
     Đi đến 'Hàng hoa danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOinventoryCaseLazada
     Chọn cập nhật hàng hóa
@@ -29,7 +27,7 @@ Suite Teardown     Close all browsers
     Kiểm tra đồng bộ tồn kho trên Lazada thông qua API
 
 Đồng bộ giá bán trên Lazada
-    [Tags]    TLGBcase1     song_chet_live    song_chet_dev
+    [Tags]    TLGBcase1     song_chet_live
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
     Mở menu cập nhật kết nối sàn giao dịch                                  ${lazada_shop}
@@ -37,13 +35,9 @@ Suite Teardown     Close all browsers
     Tùy chỉnh cấu hình đồng bộ giá bán                                      Bảng giá chung
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Chọn danh sách hàng liên kết theo tên shop                              ${lazada_shop}
-    Xóa liên kết 1 hàng hóa của kiotviet với tất cả hàng hóa trên sàn       AUTOinventoryCaseLazada
+    Liên kết hàng hóa đầu tiên trên lazada với hàng hóa trên kiotviet       AUTOTLGBcaseLazada  AUTOTLGBcaseLazada
     Chọn danh sách hàng liên kết theo tên shop                              ${lazada_shop}
-    Xóa liên kết 1 hàng hóa của kiotviet với tất cả hàng hóa trên sàn       AUTOTLGBcaseLazada
-    Chọn danh sách hàng liên kết theo tên shop                              ${lazada_shop}
-    Liên kết hàng hóa đầu tiên trên lazada với hàng hóa trên kiotviet       AUTOTLGBcaseLazada
-    Chọn danh sách hàng liên kết theo tên shop                              ${lazada_shop}
-    Liên kết hàng hóa thứ 2 trên lazada với hàng hóa trên kiotviet          AUTOinventoryCaseLazada
+    Liên kết hàng hóa thứ 2 trên lazada với hàng hóa trên kiotviet          AUTOinventoryCaseLazada  AUTOinventoryCaseLazada
     Đi đến 'Hàng hoa danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOTLGBcaseLazada
     Chọn cập nhật hàng hóa
@@ -62,7 +56,8 @@ Xóa liên kết 1 hàng hóa của kiotviet với tất cả hàng hóa trên s
     Đóng menu danh sách hàng liên kết
 
 Liên kết hàng hóa đầu tiên trên Lazada với hàng hóa trên kiotviet
-    [Arguments]    ${hang_kv}
+    [Arguments]    ${hang_lazada}   ${hang_kv}
+    Tìm kiếm hàng hóa trên sàn  ${hang_lazada}
     ${ten_hang_hoa}             Lấy tên hàng hóa đầu tiên
     ${id_hang_hoa}              Lấy id hàng hóa đầu tiên
     ${seller_sku_hang_hoa}      Lấy seller SKU hàng hóa đầu tiên
@@ -73,9 +68,10 @@ Liên kết hàng hóa đầu tiên trên Lazada với hàng hóa trên kiotviet
     Đóng menu danh sách hàng liên kết
 
 Liên kết hàng hóa thứ 2 trên Lazada với hàng hóa trên kiotviet
-    [Arguments]    ${hang_kv}
-    ${ten_hang_hoa}             Lấy tên hàng hóa thứ hai
-    ${id_hang_hoa}              Lấy id hàng hóa thứ hai
+    [Arguments]    ${hang_lazada}   ${hang_kv}
+    Tìm kiếm hàng hóa trên sàn  ${hang_lazada}
+    ${ten_hang_hoa}             Lấy tên hàng hóa đầu tiên
+    ${id_hang_hoa}              Lấy id hàng hóa đầu tiên
     ${seller_sku_hang_hoa}      Lấy seller SKU hàng hóa đầu tiên
     set test variable           ${ten_hang_hoa_2}   ${ten_hang_hoa}
     set test variable           ${id_hang_hoa_2}   ${id_hang_hoa}

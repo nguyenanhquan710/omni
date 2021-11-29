@@ -24,9 +24,11 @@ Nhập 'Mật khẩu'
     Nhập 'Mật khẩu'         ${password}
     Đăng nhập quản lý
     Wait until page finish loading
+    wait until element is visible    ${label_tong_quan}
 
 *** Variables ***
 ${textbox_ten_dang_nhap}             //*[@id='UserName']
 ${textbox_password}                  //*[@id='Password']
 ${button_quan_ly}                    //input[@type='submit' and @name='quan-ly']
 ${title_kiotviet}                    //img[@title='KiotViet']
+${label_tong_quan}                   //a[text()='Tổng quan']
