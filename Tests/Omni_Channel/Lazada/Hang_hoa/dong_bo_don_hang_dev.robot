@@ -2,64 +2,62 @@
 Resource           ../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource           ../../../../Web/KiotViet/dang_nhap.robot
 Resource           ../../../../Web/KiotViet/Giao_dich/dat_hang.robot
-Resource           ../../../../Api/api_hanghoa.robot
 Resource           ../../../../Api/api_lazada.robot
 Resource           ../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
 Resource           ../../../../Api/api_access.robot
-Resource           ../../../../Api/api_mhbh_dathang.robot
-Resource           ../../../../Common/Lib/common_keywords.robot
 Suite Setup           Get BearerToken as suite variable    admin
 Suite Teardown        Close all browsers
 *** Variables ***
-&{dict_sp}     GHDT004=20000   GHDU002=10000    #GHDT004=auto LZD create oder Kẹo hương bạc hà nhân sô cô la    GHDDV002=auto LZD Create oder Bánh Milano Vị Bạc Hà Pepperidge Farm
-#
-@{list_lzd1}     ready_to_ship
-@{list_lzd2}     ready_to_ship   shipped
-@{list_lzd3}     ready_to_ship   shipped     delivered
-
+&{list_sanpham}    GHDCB002=90000     #  => NOTE: nếu kiểm tra thấy đơn hàng về trong đơn hàng lỗi, kiểm tra số lượng tồn kho
+${ten_san_pham_KV_case1}     auto LZD CREATE ODER Bộ mỹ phẩm 04
+${ma_san_pham_tren_san_case1}     BSH
+#${list_prs_num_case3}    SP1234567=2
 *** Test Cases ***
-Tạo đơn đặt hàng trên sàn Shopee
-    [Tags]    lazada_Synch_Case1     lzd_create_oders
-    [Documentation]
-    ${list_product}    ${list_price}    Tính tổng tiền và số lượng đặt hàng     ${dict_sp}
-    Tính công nợ khách hàng    True    0987456921
-    Tạo đơn đặt hàng
+Tạo đơn đặt hàng trên KV
+    [Tags]      LZD    create_oder_lazada_case1
+    [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Đi đến 'Thiết lập cửa hàng'
+    Kiểm tra liên kết hàng hoá giữa sàn và KV    ${ma_san_pham_tren_san_case1}    ${ten_san_pham_KV_case1}
+    ${ma_dh_kv}    Tạo đơn đặt hàng trên sàn Lazada đã có liên kết hàng hoá với hàng KV    ${lazada_shop}
+    ...    ${list_sanpham}     Hoa      0987456921    Hà Nội        Đống Đa         Yết Kiêu
+    Đi đến trang 'đặt hàng'
+    Tìm đơn hàng vừa đặt trên trang Giao dịch đặt hàng    ${ma_dh_kv}    ${ten_san_pham_KV_case1}
+    Kiểm tra thông tin số lượng đặt hàng, tiền hàng    ${ten_san_pham_KV_case1}    1    90000
+    Kiểm tra thông tin khách hàng    ${ma_dh_kv}    Hà Nội        Đống Đa         Yết Kiêu     True
+    [Teardown]    run keywords    Delete customer by Customer Code    ${ma_dh_kv}     AND    close all browsers
 
 *** Keywords ***
-Tính tổng tiền và số lượng đặt hàng
-    [Arguments]      ${list_product_price}
+Kiểm tra liên kết hàng hoá giữa sàn và KV
+    [Arguments]     ${hang_tren_san}    ${ten_hang_KV}
+    ${check_text}    Tìm kiếm hàng hoá trên sàn TMDT     Lazada     ${lazada_shop}    ${hang_tren_san}
+    ${check}    run keyword and return status    should contain     ${check_text}    ${ten_hang_KV}
+    run keyword if     '${check}'=='False'    Liên kết hàng hóa với sản phẩm trên kiotviet     ${ten_hang_KV}     ${ten_hang_KV}
+    Đóng menu danh sách hàng liên kết
+
+Tạo đơn đặt hàng trên sàn Lazada đã có liên kết hàng hoá với hàng KV
+    [Arguments]     ${input_shop_lzd}     ${list_product_price}   ${ten_kh}   ${dien_thoai}    ${dia_chi}   ${khu_vuc}    ${phuong_xa}
     ${list_product}   Get Dictionary Keys     ${list_product_price}
     ${list_price}   Get Dictionary Values     ${list_product_price}
-    ${result_tongtienhang}      Sum values in list      ${list_price}
-    ${list_order_summary}    Get list order summary frm product API    ${list_product}
-    ${list_result_order_summary}    Create List
-    FOR    ${item_order_summary}   IN ZIP      ${list_order_summary}
-         ${result_tongso_dh}    Sum and round 2    ${item_order_summary}    1
-         Append To List    ${list_result_order_summary}    ${result_tongso_dh}
-    END
-    Log    ${list_result_order_summary}
-    [Return]    ${list_product}    ${list_price}
-
-Tính công nợ khách hàng
-    [Arguments]     ${gen_kh}    ${dien_thoai}
-    Log    ${gen_kh}=True : Xóa kh cũ
-    ${get_id_kh}   ${get_ma_kh}    Get customer id and code by number phone thr API   ${dien_thoai}
-    Run Keyword If    ${get_id_kh}!=0 and '${gen_kh}'=='True'    Delete customer   ${get_id_kh}
-    ${get_no_bf_execute}    ${get_tongban_bf_execute}    ${get_tongban_tru_trahang_bf_execute}    Run Keyword If    ${get_id_kh}!=0 and
-
-Tạo đơn đặt hàng
-    [Arguments]    ${list_product}    ${list_price}    ${ten_kh}   ${dien_thoai}    ${dia_chi}   ${khu_vuc}    ${phuong_xa}
-    ${list_sku}    Change price sku in lazada client thr API     ${lazada_shop}     ${list_product}     ${list_price}
+    ${list_sku}    Change price sku in lazada client thr API     ${input_shop_lzd}     ${list_product}     ${list_price}
     ${order_number}     Create order Lazada     ${list_sku}   ${ten_kh}   ${dien_thoai}    ${dia_chi}   ${khu_vuc}    ${phuong_xa}
     ${get_oder_id}    Get order id by order number thr API    ${order_number}
     ${ma_dh_kv}   Set Variable    DHLZD_${get_oder_id}
-    #${ma_kh}      Set Variable    KHLZD${get_oder_id}
-    Wait Until Keyword Succeeds    4x    20s    Assert order exist succeed    ${ma_dh_kv}
-    ${ma_kh}   Get customer code by ma dh frm API    ${ma_dh_kv}
-#    ${result_ma_kh}   Set Variable If    '${gen_kh}'!='True' and ${get_id_kh}!=0   ${get_ma_kh}    ${ma_kh}
+    Wait Until Keyword Succeeds    10x    50s    Assert order exist succeed    ${ma_dh_kv}
+    [Return]    ${ma_dh_kv}
 
-tạo list gồm SKU sản phẩm và số lượng đặt hàng
-    [Arguments]     ${ma_sku}    ${so_luong_dat_hang}
-    ${list_prs_num}     create dictionary    ${ma_sku}=${so_luong_dat_hang}
-    [Return]    ${list_prs_num}
+Tạo đơn đặt hàng trên sàn Sendo chưa có liên kết với hàng KV
+
+
+Tìm đơn hàng vừa đặt trên trang Giao dịch đặt hàng
+    [Arguments]    ${ma_phieu_dat_hang}    ${ten_hang_hoa_tren_KV}
+    FOR    ${i}    IN RANGE    3
+        ${check}    ${results}    run keyword and ignore error    Tìm kiếm đơn hàng theo mã phiếu đặt    ${ma_phieu_dat_hang}
+        run keyword if    '${check}'=='PASS'    exit for loop
+        sleep    15s
+    END
+    Should contain    ${results}    ${ten_hang_hoa_tren_KV}
+
+Kiểm tra thông tin khách hàng
+    [Arguments]    ${ma_dh_kv}    ${ten_kh}    ${dia_chi}    ${khu_vuc}    ${phuong_xa}
+    Assert delivery info by order code until succeed    ${ma_dh_kv}    LAZADA    ${ten_kh}${SPACE}    ${dia_chi}    ${khu_vuc}    ${phuong_xa}
 

@@ -14,6 +14,7 @@ Danh sách hàng hoá theo điều kiện trên trang danh mục
     ${radio_chon_lien_ket_kenh_ban}    replace string using regexp    ${radio_chon_lien_ket_kenh_ban}    {}     ${lien_ket_kenh_ban}
     click element    ${radio_chon_lien_ket_kenh_ban}
     wait until page finish loading
+    sleep    1s
     ${table_list}    get text     ${table_danh_sach_hang_hoa}
     log    ${table_list}
     ${list_hang_hoa}    get regexp matches    ${table_list}     ---\\n(.*).\\n(.*)   1    2
@@ -31,7 +32,8 @@ Tìm kiếm hàng hoá trên trang danh mục hàng hoá
     wait element and input text    ${textbox_tim_kiem_hang_hoa}     ${ten_san_pham}
     press keys    ${textbox_tim_kiem_hang_hoa}    ENTER
     wait until page finish loading
-    wait until element is visible    //strong[@class='ng-binding'][.='${ten_san_pham}'] | //h3[@class='title ng-binding'][text()='${ten_san_pham}']    timeout=10s
+    ${check}    run keyword and return status    wait until element is visible    //strong[@class='ng-binding'][.='${ten_san_pham}'] | //h3[@class='title ng-binding'][text()='${ten_san_pham}']    timeout=10s
+    run keyword if    '${check}'=='False'    wait element and click     //td/span[normalize-space(text())='${ten_san_pham}'] | //td[normalize-space(text())='${ten_san_pham}']
 
 Đổi mã hàng hoá KV
     [Documentation]    cần vào trang danh mục hàng hoá, tìm kiếm hàng hoá để đổi mã hàng
