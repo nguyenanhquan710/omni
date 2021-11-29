@@ -23,7 +23,7 @@ Tạo đơn đặt hàng trên KV
     Đi đến trang 'đặt hàng'
     Tìm đơn hàng vừa đặt trên trang Giao dịch đặt hàng    ${ma_dh_kv}    ${ten_san_pham_KV_case1}
     Kiểm tra thông tin số lượng đặt hàng, tiền hàng    ${ten_san_pham_KV_case1}    1    90000
-    Kiểm tra thông tin khách hàng    ${ma_dh_kv}    Hà Nội        Đống Đa         Yết Kiêu     True
+    Kiểm tra thông tin khách hàng    ${ma_dh_kv}    Hoa    Hà Nội        Đống Đa         Yết Kiêu
     [Teardown]    run keywords    Delete customer by Customer Code    ${ma_dh_kv}     AND    close all browsers
 
 *** Keywords ***
@@ -42,7 +42,7 @@ Tạo đơn đặt hàng trên sàn Lazada đã có liên kết hàng hoá với
     ${order_number}     Create order Lazada     ${list_sku}   ${ten_kh}   ${dien_thoai}    ${dia_chi}   ${khu_vuc}    ${phuong_xa}
     ${get_oder_id}    Get order id by order number thr API    ${order_number}
     ${ma_dh_kv}   Set Variable    DHLZD_${get_oder_id}
-    Wait Until Keyword Succeeds    10x    50s    Assert order exist succeed    ${ma_dh_kv}
+    Wait Until Keyword Succeeds    4x    50s    Assert order exist succeed    ${ma_dh_kv}
     [Return]    ${ma_dh_kv}
 
 Tạo đơn đặt hàng trên sàn Sendo chưa có liên kết với hàng KV
