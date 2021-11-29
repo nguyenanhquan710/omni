@@ -61,7 +61,7 @@ ${button_close_oder_errors}                     //span[@class="k-window-title"][
 ${button_dong_bo_lai}                           //a[@title="Đồng bộ lại"]
 #thông tin đơn hàng trên đơn đặt hàng
 ${xpath_thong_tin_don_hang}                     (//tbody[@role="rowgroup"]/tr)[4]
-${xpath_giam_gia_phieu_dat}                     //td[.="Giảm giá phiếu đặt :"]/following-sibling	::td/following-sibling::td
+${xpath_giam_gia_phieu_dat}                     //td[.="Giảm giá phiếu đặt :"]/following-sibling::td/following-sibling::td
 ${xpath_tong_so_tien}                           //td[.="Tổng cộng:"]/following-sibling	::td/following-sibling::td
 #thông tin khách hàng trên đơn đặt hàng
 
