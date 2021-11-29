@@ -184,3 +184,15 @@ Computation list result order summary af excute
          Append To List    ${list_result_order_summary}    ${result_tongso_dh}
     END
     Return From Keyword        ${list_result_order_summary}
+Get list of total sale in case of changing product price
+    [Arguments]    ${input_list_product}    ${input_list_num}    ${input_list_newprice}
+    [Timeout]    5 minutes
+    ${list_result_totalsale}    Create list
+    ${get_list_baseprice_bf_purchase}    Get list of Baseprice by Product Code    ${input_list_product}
+    FOR    ${item_baseprice}    ${item_num}    ${item_newprice}    IN ZIP    ${get_list_baseprice_bf_purchase}    ${input_list_num}
+    ...    ${input_list_newprice}
+        ${result_totalsale}    Run Keyword If    '${item_newprice}' == 'none'    Multiplication and round    ${item_num}    ${item_baseprice}
+        ...    ELSE    Multiplication and round    ${item_num}    ${item_newprice}
+        Append to list    ${list_result_totalsale}    ${result_totalsale}
+    END
+    Return From Keyword    ${list_result_totalsale}
