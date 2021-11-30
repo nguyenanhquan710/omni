@@ -4,27 +4,48 @@ Resource           ../../../../Web/KiotViet/dang_nhap.robot
 Resource           ../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
 Resource           ../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
 Resource           ../../../../Common/Lib/common_keywords.robot
+Resource           ../../../../Api/api_access.robot
+Resource           ../../../../Api/api_danhmuc_hanghoa.robot
 
+Suite Setup           Get BearerToken as suite variable    admin
+*** Variables ***
+${ten_san_pham_tren_san_case1}     AUTO mapping hh case 1 bánh ngọt
+${ma_Sku_san_pham_tren_san_case1}    automapcase11458796
+${ten_san_pham_tren_KV_case1}    Auto mapping hh bánh ngọt xinh xinh đẹp
+${ma_san_pham_tren_KV_case1}    automaphhcase1 songchet
 *** Test Cases ***
+
 Tự động mapping hàng hoá nếu trùng SKU
     [Documentation]  -1 shop trên sàn có 1 Sp A trên sàn có SKU và 123 -SP B trên kv có mã hàng là 123  => TỰ ĐỘNG LIÊN KẾT SP A TRÊN SÀN A - B TRÊN KV
     [Tags]      LZDMAPP    LZDMAPPHH1   song_chet_live    song_chet_dev
-    [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    [Setup]   Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
-    Bật tự động liên kết hàng hoá khi trùng SKU    Lazada    ${lazada_shop}
-    #lấy ra 1 sản phẩm trên sàn chưa có liên kết với KV
-    ${ten_san_pham_tren_san}    ${ma_sku}    Lấy Danh sách tên và Sku hàng hoá Chưa liên kết trên sàn TMDT    Lazada    ${lazada_shop}
+    Bật tự động liên kết hàng hoá khi trùng SKU    Lazada   ${lazada_shop}
+    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV      ${ten_san_pham_tren_san_case1}
     Đi đến 'Hàng hoa danh mục'
     #{lấy ra 1 sản phẩm trên KV, chưa liên kết với hàng hoá trên sàn}
-    ${list_ten_hang_hoa_KV}    ${list_ma_hang_hoa_KV}    Danh sách hàng hoá theo điều kiện trên trang danh mục    Không liên kết kênh bán
-    Tìm kiếm hàng hoá trên trang danh mục hàng hoá     ${list_ma_hang_hoa_KV}[0]
+    Tìm kiếm hàng hoá trên KV     ${ten_san_pham_tren_KV_case1}
     #đổi mã hàng trùng với SKU
-    Đổi mã hàng hoá KV     ${list_ten_hang_hoa_KV}[0]    ${ma_sku}[0]
-    Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết    ${ten_san_pham_tren_san}[0]    ${list_ten_hang_hoa_KV}[0]
-    Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá     ${lazada_shop}    ${ten_san_pham_tren_san}[0]    ${list_ten_hang_hoa_KV}[0]
-    [Teardown]    RUN KEYWORDS    Xoá liên kết hàng hoá và tắt tự động mapping hàng hoá      ${ten_san_pham_tren_san}[0]    ${list_ten_hang_hoa_KV}[0]      ${list_ma_hang_hoa_KV}[0]    AND    close all browsers
+    Đổi mã hàng hoá KV    ${ten_san_pham_tren_KV_case1}     ${ma_Sku_san_pham_tren_san_case1}
+    Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết    ${ten_san_pham_tren_san_case1}    ${ten_san_pham_tren_KV_case1}
+    Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá     ${lazada_shop}    ${ten_san_pham_tren_san_case1}    ${ten_san_pham_tren_KV_case1}
+    [Teardown]    RUN KEYWORDS    Xoá liên kết hàng hoá và tắt tự động mapping hàng hoá      ${ten_san_pham_tren_san_case1}    ${ten_san_pham_tren_KV_case1}      ${ma_san_pham_tren_KV_case1}
+                  ...    AND    close all browsers
 
 *** Keywords ***
+Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV
+    [Arguments]    ${ten_san_pham_tren_san}
+    ${check_text}    Tìm kiếm hàng hoá trên sàn TMDT     Lazada     ${lazada_shop}    ${ten_san_pham_tren_san_case1}
+    ${check}    run keyword and return status    should contain     ${check_text}    Chọn hàng liên kết
+    run keyword if     '${check}'=='False'    Xóa tất cả liên kết hàng hóa kiotviet đã liên kết
+    Đóng menu danh sách hàng liên kết
+
+Tìm kiếm hàng hoá trên KV
+    [Arguments]    ${ten_san_pham_tren_san}
+    ${check}   run keyword and return status    Tìm kiếm hàng hoá trên trang danh mục hàng hoá     ${ten_san_pham_tren_san}
+    run keyword if    '${check}'=='False'    Tạo hàng hoá KV trên trang Danh mục qua API     ${ma_san_pham_tren_KV_case1}    ${ten_san_pham_tren_KV_case1}     auto_test    20000    10000    999
+    run keyword if    '${check}'=='False'    run keywords     reload page     AND    Tìm kiếm hàng hoá trên trang danh mục hàng hoá     ${ten_san_pham_tren_san}
+
 xoá liên kết hàng hoá và tắt tự động mapping hàng hoá
     [Arguments]     ${ten_san_pham_tren_san}     ${ten_san_pham_tren_KV}    ${ma_hang_hoa_KV}
     Đi đến 'Thiết lập cửa hàng'
@@ -45,7 +66,7 @@ Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá
 
 Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết
     [Arguments]    ${ten_san_pham_tren_san}    ${ten_san_pham_KV}
-    FOR   ${i}   IN RANGE    0    4
+    FOR   ${i}   IN RANGE    0    5
         Đi đến 'Thiết lập cửa hàng'
         ${results}    Tìm kiếm hàng hoá trên sàn TMDT    Lazada    ${lazada_shop}    ${ten_san_pham_tren_san}
         ${check}   run keyword and return status    should contains    ${results}     ${ten_san_pham_KV}

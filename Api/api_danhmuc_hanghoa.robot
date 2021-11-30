@@ -1472,6 +1472,26 @@ Get list total sale - endingstock - cost frm product api
     END
     Return From Keyword    ${list_result_thanhtien}    ${list_cost}    ${list_result_toncuoi}
 
+Tạo hàng hoá KV trên trang Danh mục qua API
+    [Arguments]    ${ui_product_code}    ${ten_sp}    ${ten_nhom}    ${gia_ban}    ${giavon}    ${ton}
+    ${cat_id}    Hanghoa.Get category ID    ${ten_nhom}
+    log    ${cat_id}
+    ${format_data}    StringFormat.Format String    "Id":0,"ProductType":2,"CategoryId":{0},"CategoryName":"","isActive":false,"VariantCount":0,"AllowsSale":true,"isDeleted":false,"Code":"{1}","BasePrice":{2},"Cost":{3},"LatestPurchasePrice":0,"OnHand":{4},"OnHandCompareMin":0,"OnHandCompareMax":0,"CompareOnHand":0,"CompareCost":0,"CompareBasePrice":0,"CompareCode":"","CompareUnit":"","Reserved":0,"MinQuantity":0,"MaxQuantity":999999999,"CustomId":0,"CustomValue":0,"MasterProductId":0,"Unit":"","ConversionValue":1,"OrderTemplate":"","IsLotSerialControl":false,"IsRewardPoint":false,"ProductFormulas":[],"Name":"{5}","ListPriceBookDetail":[],"ProductImages":[]    ${cat_id}    ${ui_product_code}    ${gia_ban}    ${giavon}
+    ...    ${ton}    ${ten_sp}
+    log    ${format_data}
+    ${data}    Evaluate    (None, '[{${format_data}}]')
+    ${branch_pr_cost}   Set Variable    "Id":${BRANCH_ID},"Name":"Chi nhánh trung tâm"
+    ${branch_pr_cost}     Evaluate    (None, '[{${branch_pr_cost}}]')
+    ${payload}    Create Dictionary    ListProducts=${data}     BranchForProductCosts=${branch_pr_cost}
+    Log    ${payload}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1
+    ${resp1}=    Post Request    lolo    /products/addmany    files=${payload}
+    Log    ${resp1.request.body}
+    Log    ${resp1.json()}
+    log    ${resp1.status_code}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    Log to Console    ${resp1.json()}
+
 Delete product thr API
     [Arguments]    ${input_prd_code}
     [Timeout]    3 minutes
