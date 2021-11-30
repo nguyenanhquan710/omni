@@ -14,6 +14,7 @@ Danh sách hàng hoá theo điều kiện trên trang danh mục
     ${radio_chon_lien_ket_kenh_ban}    replace string using regexp    ${radio_chon_lien_ket_kenh_ban}    {}     ${lien_ket_kenh_ban}
     click element    ${radio_chon_lien_ket_kenh_ban}
     wait until page finish loading
+    sleep    1s
     ${table_list}    get text     ${table_danh_sach_hang_hoa}
     log    ${table_list}
     ${list_hang_hoa}    get regexp matches    ${table_list}     ---\\n(.*).\\n(.*)   1    2
@@ -93,7 +94,7 @@ ${label_msg}                            //div[@class='toast-message'][.='Cập n
 ${button_cap_nhat_hh_luu}               //a[@ng-enter='SaveProduct()']
 ${button_cap_nhat_hh}                   //*[@id='tabstrip-1']/div[2]/a[.=' Cập nhật']
 ${textbox_sua_hh_ma_hang}               //input[@kv-valid-special-chars='Mã hàng']
-${textbox_tim_kiem_hang_hoa}            //input[@placeholder='Theo mã, tên hàng' and @ng-model='filterQuickSearch'] | //input[@placeholder="Tìm kiếm theo item ID, mã hàng, tên hàng"]
+${textbox_tim_kiem_hang_hoa}            //input[@placeholder='Theo mã, tên hàng' and @ng-model='filterQuickSearch'] | //input[@placeholder='Tìm kiếm theo item ID, mã hàng, tên hàng']
 ${radio_chon_lien_ket_kenh_ban}         //h3[@class='leftTitle cursor']/following-sibling::aside//label[.='{}']    #chọn loại hàng goá trên liên kết kênh bán
 ${menu_lien_ket_kenh_ban_box}           //article[@ng-show='channelTypes.length > 0']
 ${table_danh_sach_hang_hoa}             //*[@id='products']

@@ -91,7 +91,6 @@ Execute JavaScript Get Text
     END
     [Return]    ${value}
 
-
 Execute JavaScript Click On Element By Xpath
     [Arguments]    ${locator}
     [Documentation]    Execute JavaScript Click On Element By Xpath
@@ -165,6 +164,16 @@ Click element and wait for loading using js
     [Arguments]    ${locator}
     [Documentation]    Try to click element at ${locator} and wait screen to finish loading data
     click element using js    ${locator}
+
+Click element till it disappear
+    [Arguments]    ${xpath}
+    FOR     ${i}    IN RANGE    5
+        run keyword and ignore error    click element    ${xpath}
+        ${result}    ${value}    run keyword and ignore error    wait until page does not contain element    ${xpath}
+        Exit For Loop If    '${result}' == 'PASS'
+        ${myHtml}    Get Source
+        Log     ${myHtml}
+    END
 
 Try to click on element until expected item appears
     [Arguments]    ${locator}    ${expectedItem}    ${timeout}=30

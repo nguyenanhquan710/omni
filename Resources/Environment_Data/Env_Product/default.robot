@@ -27,7 +27,8 @@ ${tiki_shop}                KiotViet
 
 #Sendo Shop
 ${sendo_api_endpoint}       https://open.sendo.vn
-${sendo_bearer_token}       eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJTdG9yZUlkIjoiODUyMTM5IiwiVXNlck5hbWUiOiIiLCJTdG9yZVN0YXR1cyI6IjIiLCJTaG9wVHlwZSI6IjEiLCJTdG9yZUxldmVsIjoiMCIsImV4cCI6MTYzNzk1Mjk4MiwiaXNzIjoiODUyMTM5IiwiYXVkIjoiODUyMTM5In0.a3NKhR5teSdeBZsBC8yMScT4GuA96yihTHHusYgtmGk
+${sendo_shop_key}           4fae271f909940dcb81c570cdbc34f56
+${sendo_secret_key}         1d16c82e0ad94938ba5f31d2c49ae051
 ${sendo_shop}               KiotvietTest
 
 #Api

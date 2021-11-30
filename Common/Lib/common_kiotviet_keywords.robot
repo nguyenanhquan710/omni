@@ -4,9 +4,9 @@ Library           SeleniumLibrary
 *** Keywords ***
 Wait until page finish loading
 #    run keyword and ignore error    wait until page does not contain element    ${loading_pannel}
-    run keyword and ignore error    wait until page does not contain element    ${loading_pannel}                    20s
-#    run keyword and ignore error    wait until page contain element             ${loading_pannel_display_none}       20s
-    run keyword and ignore error    wait until page does not contain element    ${loading_mask}                      20s
+    run keyword and ignore error    wait until page does not contain element    ${loading_pannel}                    15s
+    run keyword and ignore error    wait until page does not contain element    ${loading_mask}                      15s
+    run keyword and ignore error    wait until page contain element             ${loading_pannel_display_none}       15s
 
 Wait until table finish loading
     run keyword and ignore error    wait until page contains element            ${loading_mask}

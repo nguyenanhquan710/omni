@@ -261,14 +261,26 @@ Get secret key and shop key Sendo thr API
     ${get_shop_key}      Get data from response json     ${resp.json()}      $..shop_key
     Return From Keyword    ${get_secret_key}    ${get_shop_key}
 
+Get bearer token via sendo api
+    ${path}          catenate    /login
+    Create Session    API    ${sendo_api_endpoint}   verify=True
+    ${headers}   create dictionary
+    ...     Content-type=application/json
+    ${body}          catenate    {"shop_key":"${sendo_shop_key}","secret_key":"${sendo_secret_key}"}
+    ${response}=     post request    API   ${path}   data=${body}    headers=${headers}
+    Should Be Equal As Strings    ${response.status_code}    200
+    ${bearer_token}    catenate    ${response.json()['result']['token']}
+    [Return]    ${bearer_token}
+
 Get item information via sendo api
     [Arguments]      ${item_id}
     ${path}          catenate    /api/partner/product
     Create Session    API    ${sendo_api_endpoint}   verify=True
     ${params}    create dictionary
     ...     id=${item_id}
+    ${bearer_token}   Get bearer token via sendo api
     ${headers}   create dictionary
-    ...     Authorization=Bearer ${sendo_bearer_token}
-    ${response}=     get request    API   ${path}   params=${params}        headers=${headers}
+    ...     Authorization=Bearer ${bearer_token}
+    ${response}=     get request    API   ${path}   params=${params}    headers=${headers}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}

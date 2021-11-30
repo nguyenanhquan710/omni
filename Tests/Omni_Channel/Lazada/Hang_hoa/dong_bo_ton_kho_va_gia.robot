@@ -5,8 +5,9 @@ Resource           ../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
 Resource           ../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
 Resource           ../../../../API/api_lazada.robot
 
-Suite Setup        Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+Test Setup         Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
 Suite Teardown     Close all browsers
+Test Teardown      Close browser
 
 *** Test Cases ***
 Đồng bộ tồn kho trên Lazada
