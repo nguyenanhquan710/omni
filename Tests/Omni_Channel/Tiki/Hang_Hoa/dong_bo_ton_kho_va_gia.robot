@@ -19,7 +19,7 @@ Test Teardown      Close browser
     Tùy chỉnh cấu hình đồng bộ số lượng bán                                 Tồn kho - Đặt hàng
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Chọn danh sách hàng liên kết theo tên shop                              ${tiki_shop}
-    Liên kết hàng hóa đầu tiên trên Tiki với hàng hóa trên kiotviet         Gấu bông Pokemon Gấu Trúc Nekkoala  AUTOinventoryCaseTiki
+    Liên kết hàng hóa đầu tiên trên Tiki với hàng hóa trên kiotviet         Gấu Bông Trái Cây Gối Ôm Hình Trái Bơ Dài Siêu Mịn Tiện Lợi 65cm  AUTOinventoryCaseTiki
     Đi đến 'Hàng hoa danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOinventoryCaseTiki
     Chọn cập nhật hàng hóa
@@ -36,9 +36,9 @@ Test Teardown      Close browser
     Tùy chỉnh cấu hình đồng bộ giá bán                                      Bảng giá chung
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Chọn danh sách hàng liên kết theo tên shop                              ${tiki_shop}
-    Liên kết hàng hóa đầu tiên trên tiki với hàng hóa trên kiotviet         Gấu bông Pokemon Dơi Zubat dạng Fit  AUTOTLGBcaseTiki
+    Liên kết hàng hóa đầu tiên trên tiki với hàng hóa trên kiotviet         Gấu bông teddy cao cấp khổ vải 1m6 cao 1m4  AUTOTLGBcaseTiki
     Chọn danh sách hàng liên kết theo tên shop                              ${tiki_shop}
-    Liên kết hàng hóa thứ 2 trên tiki với hàng hóa trên kiotviet            Gấu bông Pokemon Gấu Trúc Nekkoala  AUTOinventoryCaseTiki
+    Liên kết hàng hóa thứ 2 trên tiki với hàng hóa trên kiotviet            Gấu Bông Trái Cây Gối Ôm Hình Trái Bơ Dài Siêu Mịn Tiện Lợi 65cm  AUTOinventoryCaseTiki
     Đi đến 'Hàng hoa danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOTLGBcaseTiki
     Chọn cập nhật hàng hóa
