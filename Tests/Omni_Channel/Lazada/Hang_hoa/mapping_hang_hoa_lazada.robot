@@ -66,7 +66,7 @@ Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá
 
 Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết
     [Arguments]    ${ten_san_pham_tren_san}    ${ten_san_pham_KV}
-    FOR   ${i}   IN RANGE    0    4
+    FOR   ${i}   IN RANGE    0    5
         Đi đến 'Thiết lập cửa hàng'
         ${results}    Tìm kiếm hàng hoá trên sàn TMDT    Lazada    ${lazada_shop}    ${ten_san_pham_tren_san}
         ${check}   run keyword and return status    should contains    ${results}     ${ten_san_pham_KV}
