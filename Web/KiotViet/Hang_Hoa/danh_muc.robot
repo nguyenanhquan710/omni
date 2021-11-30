@@ -2,6 +2,7 @@
 Resource        ../../../Common/Lib/common_kiotviet_keywords.robot
 Resource        ../../../Common/Lib/common_web_keywords.robot
 Resource        ../../../Resources/Environment_Data/Env_Product/${env}.robot
+
 *** Keywords ***
 Đi đến 'Hàng hoa danh mục'
     go to   ${url_hang_hoa_danh_muc}
@@ -32,7 +33,8 @@ Tìm kiếm hàng hoá trên trang danh mục hàng hoá
     wait element and input text    ${textbox_tim_kiem_hang_hoa}     ${ten_san_pham}
     press keys    ${textbox_tim_kiem_hang_hoa}    ENTER
     wait until page finish loading
-    wait until element is visible    //strong[@class='ng-binding'][.='${ten_san_pham}'] | //h3[@class='title ng-binding'][text()='${ten_san_pham}']    timeout=10s
+    ${check}    run keyword and return status    wait until element is visible    //strong[@class='ng-binding'][.='${ten_san_pham}'] | //h3[@class='title ng-binding'][text()='${ten_san_pham}']    timeout=10s
+    run keyword if    '${check}'=='False'    wait element and click     //td/span[normalize-space(text())='${ten_san_pham}'] | //td[normalize-space(text())='${ten_san_pham}']
 
 Đổi mã hàng hoá KV
     [Documentation]    cần vào trang danh mục hàng hoá, tìm kiếm hàng hoá để đổi mã hàng
@@ -55,7 +57,6 @@ Thông tin liên kết kênh bán trên trang danh mục hàng hoá
     wait element and click    ${tab_hh_lien_ket_kenh_ban}
     wait until page finish loading
     ${table_lien_ket_kenh_ban}    replace string using regexp    ${table_lien_ket_kenh_ban}     {}    ${ten_kenh_ban}
-
     ${results}    wait element and get text    ${table_lien_ket_kenh_ban}
     [Return]    ${results}
 
