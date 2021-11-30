@@ -13,12 +13,22 @@ ${shopee_api_secret_key}    1e22f9756a2bc61b87ee3041be757e8c23bee112dae88be47dc0
 ${shopee_api_shop_id}       2962
 
 #Lazada Shop
+${lazada_api_endpoint}      https://api.lazada.vn/rest
+${lazada_access_token}      50000700f32Bk5nraaagYfowgSSi7ijUhKxVGoHOmvlq1eb940eezFlxODB3chy
+${lazada_app_key}           101343
+${lazada_sign_method}       sha256
+${lazada_secret_key}        fq3PbbVkM8dGjPTUewuTBRCWAlO1yuql
 ${lazada_shop}              QUẦN ÁO BABY
 
 #Tiki Shop
+${tiki_api_endpoint}        https://api.tiki.vn
+${tiki_bearer_token}        MjilyFKsRtTQm9lDOMG8quiIk9vXTn68BGhkByUsK7Y.EscJ7mSLGPFxZhAQsUq61MIcfqnZvfyA9kxdRBqkyOQ
 ${tiki_shop}                KiotViet
 
 #Sendo Shop
+${sendo_api_endpoint}       https://open.sendo.vn
+${sendo_shop_key}           4fae271f909940dcb81c570cdbc34f56
+${sendo_secret_key}         1d16c82e0ad94938ba5f31d2c49ae051
 ${sendo_shop}               KiotvietTest
 
 #Api

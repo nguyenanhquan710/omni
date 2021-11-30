@@ -12,9 +12,10 @@ Suite Teardown        Close all browsers
 ${ten_san_pham_KV_case1}     auto LZD CREATE ODER Bộ mỹ phẩm 04
 ${ma_san_pham_tren_san_case1}     BSH
 #${list_prs_num_case3}    SP1234567=2
+
 *** Test Cases ***
 Tạo đơn đặt hàng trên KV
-    [Tags]      LZD    create_oder_lazada_case1
+    [Tags]      LZD    create_oder_lazada_case1     song_chet_dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Kiểm tra liên kết hàng hoá giữa sàn và KV    ${ma_san_pham_tren_san_case1}    ${ten_san_pham_KV_case1}
