@@ -213,7 +213,6 @@ Tắt tự động liên kết hàng hoá khi trùng SKU
 
 Tìm kiếm hàng hoá trên sàn TMDT
     [Documentation]    sinhht
-    ...
     [Arguments]    ${ten_kenh_ban}    ${ten_shop}   ${ten_san_pham_tren_san}
     Chọn tích hợp kênh bán theo tên sàn TMDT    ${ten_kenh_ban}
     Chọn danh sách hàng liên kết theo tên shop    ${ten_shop}
