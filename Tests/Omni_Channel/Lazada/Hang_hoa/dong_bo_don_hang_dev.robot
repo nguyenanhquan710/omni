@@ -45,9 +45,6 @@ Tạo đơn đặt hàng trên sàn Lazada đã có liên kết hàng hoá với
     Wait Until Keyword Succeeds    4x    50s    Assert order exist succeed    ${ma_dh_kv}
     [Return]    ${ma_dh_kv}
 
-Tạo đơn đặt hàng trên sàn Sendo chưa có liên kết với hàng KV
-
-
 Tìm đơn hàng vừa đặt trên trang Giao dịch đặt hàng
     [Arguments]    ${ma_phieu_dat_hang}    ${ten_hang_hoa_tren_KV}
     FOR    ${i}    IN RANGE    3
