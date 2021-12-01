@@ -12,11 +12,11 @@ Suite Teardown        Close all browsers
 ${ten_san_pham_KV_case1}     auto create_oder_sendo_case1 KLCB004
 ${ma_san_pham_tren_san_case1}     SKU31020
 @{list_giaban_case1}        75000
-
 #${list_prs_num_case3}    SP1234567=2
+
 *** Test Cases ***
 Tạo đơn đặt hàng trên KV
-    [Tags]      Sendo    create_oder_sendo_case1
+    [Tags]      Sendo    create_oder_sendo_case1        song_chet_dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Kiểm tra liên kết hàng hoá giữa sàn và KV    ${ma_san_pham_tren_san_case1}    ${ten_san_pham_KV_case1}
@@ -29,7 +29,7 @@ Tạo đơn đặt hàng trên KV
     [Teardown]    run keywords    Delete customer by Customer Code    ${ma_dh_kv}     AND    close all browsers
 
 Đồng bộ đơn hàng thành công qua danh sách lỗi
-    [Tags]      Sendo    create_oder_sendo_case3
+    [Tags]      Sendo    create_oder_sendo_case3        song_chet_dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     #Tạo đơn đặt hàng trên sàn shopee với sản phẩm chưa có liên kết với hàng của KV
@@ -38,6 +38,7 @@ Tạo đơn đặt hàng trên KV
     ${ma_dh_kv}    ${get_item_id}    Tạo đơn đặt hàng trên sàn Sendo đã có liên kết hàng hoá với hàng KV   ${sendo_shop}    ${list_prs_num_case3}   80000    0   Test kh shopee   Quận Hoàn Kiếm     Nguyễn Du    098745214    True
     # check trên giao diện
     Đi đến trang 'đặt hàng'
+
 *** Keywords ***
 Kiểm tra liên kết hàng hoá giữa sàn và KV
     [Arguments]     ${hang_tren_san}    ${ten_hang_KV}
@@ -52,8 +53,6 @@ Tạo đơn đặt hàng trên sàn Sendo đã có liên kết hàng hoá với 
     ${ma_dh_kv}   Set Variable    DHSDO_${get_ma_dh_sendo}
     Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}
     [Return]    ${ma_dh_kv}
-
-#Tạo đơn đặt hàng trên sàn Sendo chưa có liên kết với hàng KV
 
 Tìm đơn hàng vừa đặt trên trang Giao dịch đặt hàng
     [Arguments]    ${ma_phieu_dat_hang}    ${ten_hang_hoa_tren_KV}
