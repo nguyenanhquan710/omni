@@ -113,6 +113,7 @@ Get list id of sku in lazada client thr API
     Return From Keyword    ${list_id}
 
 Change price sku in lazada client thr API
+    [Documentation]      Tạo bằng sản phẩm trên KV, đã có liên kết với sản phẩm trên sàn
     [Arguments]     ${input_shop_lzd}     ${list_product}     ${list_price}
     ${list_sku}     Get list sku by product code thr API    ${input_shop_lzd}     ${list_product}
     ${list_id}    Get list id of sku in lazada client thr API    ${list_sku}
@@ -120,6 +121,16 @@ Change price sku in lazada client thr API
          Run Keyword If    ${item_id}==0   Add new price for sku in lazada client thr API    ${item_sku}     ${item_price}   ELSE      Update price for sku in lazada client thr API    ${item_id}      ${item_sku}     ${item_price}
     END
     Return From Keyword     ${list_sku}
+
+Change price sku in lazada client thr API by lazada product
+    [Documentation]     tạo bằng sản phẩm trên sàn, chưa có liên kết hàng hoá với K
+    ...    phù hợp dùng tạo đơn hàng lỗi (khi mặt hàng trên sàn chưa liên kết với hàng hoá trên KV)
+    [Arguments]     ${input_shop_lzd}     ${list_sku_sp_tren_san}     ${list_price}
+    ${list_id}    Get list id of sku in lazada client thr API    ${list_sku_sp_tren_san}
+    FOR    ${item_id}      ${item_sku}     ${item_price}     IN ZIP    ${list_id}    ${list_sku_sp_tren_san}   ${list_price}
+         Run Keyword If    ${item_id}==0   Add new price for sku in lazada client thr API    ${item_sku}     ${item_price}   ELSE      Update price for sku in lazada client thr API    ${item_id}      ${item_sku}     ${item_price}
+    END
+    Return From Keyword     ${list_sku_sp_tren_san}
 
 Create order Lazada
     [Arguments]     ${list_sku}   ${ten_kh}   ${sdt}    ${dia_chi}   ${khu_vuc}    ${phuong_xa}
