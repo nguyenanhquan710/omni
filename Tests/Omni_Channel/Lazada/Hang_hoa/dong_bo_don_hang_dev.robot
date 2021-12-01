@@ -15,7 +15,7 @@ ${ma_san_pham_tren_san_case1}     BSH
 @{list_trang_thai_van_don}   ready_to_ship    shipped    #
 &{list_sanpham_case_hoa_don}     auto478583414=20000    #tên sản phẩm KV auto LZD Create invoices Bánh Milano
 ${ten_san_pham_tren_san_case2}    Auto lazada create_oder_lazada_case2 Đồ chơi 1
-&{list_sanpham_case_oder_loi_case2}    GHDT0011=15000    #phải thêm mã sản phẩm trên https://kvpos.com:55023/ khi tạo đơn hàng với sản phẩm mới
+&{list_sanpham_case_oder_loi_case2}    GHDT0011=15000    #check mã sản phẩm trên https://kvpos.com:55023/ khi tạo đơn hàng với sản phẩm mới vì có thể gây confic giá sản phẩm
 ${ten_san_pham_KV_case2}    orderERORcase2 sản phẩm tạo đơn đặt hàng lỗi LZD
 
 *** Test Cases ***
