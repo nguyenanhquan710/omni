@@ -155,7 +155,7 @@ Check kết quả Tạo đơn đặt hàng trên sàn shopee với sản phẩm 
     Wait Element And Input Text    ${text_box_tim_kiem_theo_ma_dat_hang}    ${ma_dh_kv}
     press keys    ${text_box_tim_kiem_theo_ma_dat_hang}    ENTER
     wait until page finish loading
-    wait element and click    //a[@title="Đồng bộ lại"]
+    wait element and click    ${button_dong_bo_lai}
     wait until page finish loading
     run keyword and ignore error    click element   ${button_close_oder_errors}
 
