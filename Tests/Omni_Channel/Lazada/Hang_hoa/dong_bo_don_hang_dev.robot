@@ -41,7 +41,7 @@ Tạo hoá đơn trên KV
     Kiểm tra thông tin hoá đơn    ${ma_hoa_don_kv}    Hoa    Hà Nội        Đống Đa         Yết Kiêu
     [Teardown]    Teardown cho tạo hoá đơn     ${ma_don_hang_kv}    ${ma_hoa_don_kv}    0986547896
 
-Đồng bộ đơn hàng thành công qua danh sách lỗi case
+Đồng bộ đơn hàng thành công qua danh sách lỗi
     [Documentation]    CASE: Chưa có liên kết hàng hoá giữa hàng trên sàn LAZADA và KiotViet
     [Tags]      LZD    create_oder_lazada_case2     song_chet_dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
@@ -184,7 +184,7 @@ Liên kết tay sản phẩm trên sàn với sản phẩm KV
     Wait Element And Input Text    ${text_box_tim_kiem_theo_ma_dat_hang}    ${ma_dh_kv}
     press keys    ${text_box_tim_kiem_theo_ma_dat_hang}    ENTER
     wait until page finish loading
-    wait element and click    //a[@title="Đồng bộ lại"]
+    wait element and click    ${button_dong_bo_lai}
     wait until page finish loading
     run keyword and ignore error    click element   ${button_close_oder_errors}
 
