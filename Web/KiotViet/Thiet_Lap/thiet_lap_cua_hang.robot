@@ -26,7 +26,7 @@ Chọn tích hợp kênh bán theo tên sàn TMDT
 
 Chọn danh sách hàng liên kết theo tên shop
     [Arguments]      ${ten_shop}
-    wait until page contains element    //div[@class='ng-binding'][text()='${ten_shop}']/a
+    wait until element is visible    //div[@class='ng-binding'][text()='${ten_shop}']/a
     click element    //div[@class='ng-binding'][text()='${ten_shop}']/a
     wait until page finish loading
 
