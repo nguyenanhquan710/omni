@@ -7,7 +7,7 @@ Resource           ../../../../Common/Lib/common_keywords.robot
 Resource           ../../../../Api/api_access.robot
 Resource           ../../../../Api/api_danhmuc_hanghoa.robot
 
-Suite Setup           Get BearerToken as suite variable    admin
+#Suite Setup           Get BearerToken as suite variable    admin
 *** Variables ***
 ${ten_san_pham_tren_san_case1}     Máy bán hàng cầm tay KPOS Mobile – B06
 ${ma_Sku_san_pham_tren_san_case1}     KPOS-B06

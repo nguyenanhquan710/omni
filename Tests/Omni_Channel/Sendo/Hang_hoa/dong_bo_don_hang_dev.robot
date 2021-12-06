@@ -12,13 +12,20 @@ Suite Teardown        Close all browsers
 ${ten_san_pham_KV_case1}     auto create_oder_sendo_case1 KLCB004
 ${ma_san_pham_tren_san_case1}     SKU31020
 @{list_giaban_case1}        75000
-#${list_prs_num_case3}    SP1234567=2
+#create_INVOCE_sendo_case1
+@{list_trang_thai_van_don}    6     7       8
+&{list_sanpham_case_hoa_don}    KLCB004=2
+${gia_ban}    30000
 
 *** Test Cases ***
 Tạo đơn đặt hàng trên KV
     [Tags]      Sendo    create_oder_sendo_case1        song_chet_dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                Sendo
+    Mở menu cập nhật kết nối sàn giao dịch                                  ${sendo_shop}
+    Bật tính năng đồng bộ đơn hàng
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
     Kiểm tra liên kết hàng hoá giữa sàn và KV    ${ma_san_pham_tren_san_case1}    ${ten_san_pham_KV_case1}
     ${ma_dh_kv}    Tạo đơn đặt hàng trên sàn Sendo đã có liên kết hàng hoá với hàng KV    ${sendo_shop}
     ...    ${list_prs_num_case1}    ${list_giaban_case1}    2000    Test kh sendo      1B Yết Kiêu     Phường Trần Hưng Đạo     0856936         True
@@ -27,6 +34,18 @@ Tạo đơn đặt hàng trên KV
     Kiểm tra thông tin số lượng đặt hàng, tiền hàng    ${ten_san_pham_KV_case1}    1    @{list_giaban_case1}    2000
     Kiểm tra thông tin khách hàng    ${ma_dh_kv}    Test kh sendo      1B Yết Kiêu     Phường Trần Hưng Đạo
     [Teardown]    run keywords    Delete customer by Customer Code    ${ma_dh_kv}     AND    close all browsers
+
+Tạo hoá đơn KV
+    [Tags]    Sendo    create_INVOCE_sendo_case1        song_chet_dev
+    Xoá khách hàng cũ     02582
+    Kiểm tra trạng thái đơn hàng vận đơn    ${list_trang_thai_van_don}
+    ${ma_dh_kv}    ${get_ma_dh_sendo}    Tạo đơn đặt hàng trên sàn Sendo    ${sendo_Shop}    ${list_sanpham_case_hoa_don}     ${gia_ban}     0
+    ...    Test kh sendo      1B Yết Kiêu     Phường Trần Hưng Đạo     02582
+    ${ma_hd_kv}    Chuyển trạng thái đơn hàng và tạo hoá đơn    ${ma_dh_kv}    ${get_ma_dh_sendo}    ${list_trang_thai_van_don}
+#    Kiểm tra kết quả tạo đơn hàng và hoá đơn    ${ma_don_hang_kv}    ${ma_hoa_don_kv}    20000    20000
+#    Kiểm tra thông tin hoá đơn    ${ma_hoa_don_kv}    Hoa    Hà Nội        Đống Đa         Yết Kiêu
+    [Teardown]    Teardown cho tạo hoá đơn     ${ma_don_hang_kv}    ${ma_hoa_don_kv}    0986547896
+
 
 Đồng bộ đơn hàng thành công qua danh sách lỗi
     [Tags]      Sendo    create_oder_sendo_case3        song_chet_dev
@@ -71,3 +90,31 @@ Tạo list gồm SKU sản phẩm và số lượng đặt hàng
     [Arguments]     ${ma_sku}    ${so_luong_dat_hang}
     ${list_prs_num}     create dictionary    ${ma_sku}=${so_luong_dat_hang}
     [Return]    ${list_prs_num}
+
+Xoá khách hàng cũ
+    [Arguments]     ${dien_thoai}
+    Delete customer by phone number thr API      ${dien_thoai}
+
+Kiểm tra trạng thái đơn hàng vận đơn
+    [Arguments]    ${list_trangthai_sendo}
+    ${result_trangthai_hoadon}       ${result_trangthai_vandon}      ${result_status_vandon}    Check status order and status delivery Sendo    ${list_trangthai_sendo}
+
+Tạo đơn đặt hàng trên sàn Sendo
+    [Arguments]    ${input_sendo}  ${list_product_num}    ${list_price}     ${discount}    ${ten_kh}   ${dia_chi}     ${phuong_xa}   ${dien_thoai}
+    ${get_ma_dh_sendo}    Create order Sendo     ${input_sendo}  ${list_product_num}    ${list_price}     ${discount}    ${ten_kh}   ${dia_chi}     ${phuong_xa}   ${dien_thoai}
+     ${ma_dh_kv}   Set Variable    DHSDO_${get_ma_dh_sendo}
+     Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}
+    [Return]    ${ma_dh_kv}    ${get_ma_dh_sendo}
+
+Chuyển trạng thái đơn hàng và tạo hoá đơn
+    [Arguments]    ${ma_dh_kv}    ${get_ma_dh_sendo}    ${list_trangthai_sendo}
+    ${ma_hd_kv}   Set Variable    HDSDO_${get_ma_dh_sendo}
+    ${ma_kh}   Get customer code by ma dh frm API    ${ma_dh_kv}
+    FOR      ${item_trangthai_sendo}   IN ZIP     ${list_trangthai_sendo}
+         Update status Sendo     ${get_ma_dh_sendo}    ${item_trangthai_sendo}
+    END
+    Wait Until Keyword Succeeds    10x    30s    Assert invoice exist succeed    ${ma_hd_kv}
+    [Return]       ${ma_hd_kv}
+
+Teardown cho tạo hoá đơn
+    [Arguments]     ${ma_hd_kv}    ${ma_dh_kv}    ${ma_kh}

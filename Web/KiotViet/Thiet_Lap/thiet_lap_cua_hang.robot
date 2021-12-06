@@ -58,6 +58,12 @@ Bật tính năng đồng bộ số lượng bán
     ...     '${display}'=='False'
     ...     click element    ${toogle_dong_bo_so_luong_ban_not_active}
 
+Bật tính năng đồng bộ đơn hàng
+    ${display}     run keyword and return status       wait until element is visible    ${toogle_dong_bo_don_hang_active}
+    run keyword if
+    ...     '${display}'=='False'
+    ...     click element    ${toogle_dong_bo_don_hang_not_active}
+
 Bật tính năng đồng bộ giá bán
     ${display}     run keyword and return status       wait until element is visible    ${toogle_dong_bo_gia_ban_active}
     run keyword if
@@ -181,6 +187,7 @@ Bật tự động liên kết hàng hoá khi trùng SKU
     click element   //a[@ng-click='vm.preSave${ten_kenh_ban}()']
     wait until element is not visible     //a[@ng-click='vm.preSave${ten_kenh_ban}()']    timeout=1m
 
+
 Xoá hàng hoá liên kết trên sàn và KV
     [Arguments]    ${ten_kenh_ban}    ${ten_shop}    ${ten_san_pham_tren_san}
     Chọn tích hợp kênh bán theo tên sàn TMDT    ${ten_kenh_ban}
@@ -299,6 +306,8 @@ Lấy seller SKU hàng hóa thứ hai
     [Return]    ${text}
 
 *** Variables ***
+${toogle_dong_bo_don_hang_active}                       //span[@class='toogle active' and @ng-click="vm.onToggleChange('syncOrder')"]
+${toogle_dong_bo_don_hang_not_active}                   //span[@class="toogle"and @ng-click="vm.onToggleChange('syncOrder')"]
 ${label_kenh_shopee}                                    //span[text()='Shopee']
 ${label_kenh_lazada}                                    //span[text()='Lazada']
 ${label_kenh_sendo}                                     //span[text()='Sendo']

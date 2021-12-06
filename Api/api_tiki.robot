@@ -52,13 +52,13 @@ Get list item id by list product code in Tiki thr API
 
 Create order Tiki thr API by Sku product of Tiki
     [Documentation]     keyword tạo đơn hàng bằng mã SKU sản phẩm trên sàn, có thể sử dụng sản phẩm đã liên kết với KV hoặc chưa có liên kết với KV
-    [Arguments]    ${input_shop_tiki}    ${list_product_num}    ${produc_name}     ${list_price}     ${list_discount}       ${list_discount_point}   ${ten_kh}     ${dia_chi}     ${thanh_pho}    ${khu_vuc}      ${phuong_xa}      ${dien_thoai}
+    [Arguments]    ${input_shop_tiki}  ${list_product_num}    ${produc_name}    ${list_price}     ${list_discount}       ${list_discount_point}   ${ten_kh}     ${dia_chi}     ${thanh_pho}    ${khu_vuc}      ${phuong_xa}      ${dien_thoai}
     ${list_product}   Get Dictionary Keys      ${list_product_num}
     ${list_num}   Get Dictionary Values      ${list_product_num}
-    ${list_item_id}   ${get_map_id}    Get id and item id in Tiki by item sku thr API     ${input_shop_tiki}  ${list_product}[0]
+    ${get_item_id}      ${get_map_id}   Get id and item id in Tiki by item sku thr API     ${input_shop_tiki}  ${list_product}[0]
     ${get_cur_date}     Get Current Date    result_format=%Y-%m-%d %H:%M:%S
     ${date}   Add Time To Date    ${get_cur_date}     1 hour    result_format=%Y-%m-%d %H:%M:%S
-    ${length}     Get Length    ${list_num}
+    ${length}     Get Length    ${list_product}
     ${dia_chi}    Set Variable If    '${dia_chi}'=='none'    ${EMPTY}   ${dia_chi}
     ${khu_vuc}    Set Variable If    '${khu_vuc}'=='none'    ${EMPTY}   ${khu_vuc}
     ${phuong_xa}    Set Variable If    '${phuong_xa}'=='none'    ${EMPTY}   ${phuong_xa}
@@ -66,7 +66,7 @@ Create order Tiki thr API by Sku product of Tiki
     ${thanh_pho}    Set Variable If    '${thanh_pho}'=='none'    ${EMPTY}   ${thanh_pho}
     ${data_item}      Create List
     FOR    ${index}      IN RANGE    ${length}
-         Append To List     ${data_item}    {"id": 1,"product": {"id": ${list_item_id[${index}]},"type": "simple","super_id": 0,"master_id": 11464922,"sku": "${list_product}[0]","name": "${produc_name}","catalog_group_name": null,"inventory_type": "backorder","": [],"serial_numbers": [],"thumbnail": "https://salt.tikicdn.com/cache/280x280/ts/product/9d/df/0e/20272d014757fb8d94eabb8a630b088b.jpg","seller_product_code": "9780008141783","seller_supply_method": null},"invoice": {"price": ${list_price[${index}]},"quantity": ${list_num[${index}]},"subtotal": 0,"row_total": 0,"discount_amount": ${list_discount[${index}]},"discount_tikixu": ${list_discount_point[${index}]},"discount_promotion": 0,"discount_percent": 2000,"discount_coupon": 0,"discount_other": 0,"discount_tikier": 0,"discount_tiki_first": 0,"is_seller_discount_coupon": false,"is_taxable": false,"fob_price": 0,"seller_fee": 0,"seller_income": 0},"seller": {"id": 14626,"name": "Experal"},"confirmation": {"status": "confirmed"},"inventory_requisition": {"id": 15030509,"code": "SGN/BOP/20/08/350345","seller_inventory_id": 13175,"status": "done","is_printed": false,"pickup_method": "cross_border","warehouse_code": "sgn","error": null,"created_at": "2020-08-14 08:42:33"},"inventory_withdrawals": []}
+         Append To List     ${data_item}    {"id": 1,"product": {"id": ${get_item_id},"type": "simple","super_id": 0,"master_id": ${get_item_id},"sku": " ${list_product[${index}]}","name": "${produc_name}","catalog_group_name": null,"inventory_type": "backorder","imeis": [],"serial_numbers": [],"thumbnail": "https://salt.tikicdn.com/cache/280x280/ts/product/9d/df/0e/20272d014757fb8d94eabb8a630b088b.jpg","seller_product_code": "9780008141783","seller_supply_method": null},"invoice": {"price": ${list_price[${index}]},"quantity": ${list_num[${index}]},"subtotal": 0,"row_total": 0,"discount_amount": ${list_discount[${index}]},"discount_tikixu": ${list_discount_point[${index}]},"discount_promotion": 0,"discount_percent": 2000,"discount_coupon": 0,"discount_other": 0,"discount_tikier": 0,"discount_tiki_first": 0,"is_seller_discount_coupon": false,"is_taxable": false,"fob_price": 0,"seller_fee": 0,"seller_income": 0},"seller": {"id": 14626,"name": "Experal"},"confirmation": {"status": "confirmed"},"inventory_requisition": {"id": 15030509,"code": "SGN/BOP/20/08/350345","seller_inventory_id": 13175,"status": "done","is_printed": false,"pickup_method": "cross_border","warehouse_code": "sgn","error": null,"created_at": "2020-08-14 08:42:33"},"inventory_withdrawals": []}
     END
     Log     ${data_item}
     ${data_item}    Convert List to String    ${data_item}
@@ -84,8 +84,7 @@ Create order Tiki thr API by Sku product of Tiki
 
 Create order Tiki thr API
     [Documentation]     keyword này để tạo đơn thành công cần sử dụng hàng hoá KV đã liên kết với sản phẩm trên sàn
-    [Arguments]    ${input_shop_tiki}  ${list_product_num}      ${list_price}     ${list_discount}       ${list_discount_point}   ${ten_kh}     ${dia_chi}     ${thanh_pho}    ${khu_vuc}      ${phuong_xa}      ${dien_thoai}
-    [Timeout]    5 minute
+    [Arguments]    ${input_shop_tiki}  ${list_product_num}    ${produc_name}    ${list_price}     ${list_discount}       ${list_discount_point}   ${ten_kh}     ${dia_chi}     ${thanh_pho}    ${khu_vuc}      ${phuong_xa}      ${dien_thoai}
     ${list_product}   Get Dictionary Keys      ${list_product_num}
     ${list_num}   Get Dictionary Values      ${list_product_num}
     ${list_item_id}   Get list item id by list product code in Tiki thr API     ${input_shop_tiki}  ${list_product}
@@ -99,7 +98,7 @@ Create order Tiki thr API
     ${thanh_pho}    Set Variable If    '${thanh_pho}'=='none'    ${EMPTY}   ${thanh_pho}
     ${data_item}      Create List
     FOR    ${index}      IN RANGE    ${length}
-         Append To List     ${data_item}    {"id": 1,"product": {"id": ${list_item_id[${index}]},"type": "simple","super_id": 0,"master_id": 11464922,"sku": "410E123KK","name": "Gấu bông Bt21 gấu bông BTS Tata","catalog_group_name": null,"inventory_type": "backorder","imeis": [],"serial_numbers": [],"thumbnail": "https://salt.tikicdn.com/cache/280x280/ts/product/9d/df/0e/20272d014757fb8d94eabb8a630b088b.jpg","seller_product_code": "9780008141783","seller_supply_method": null},"invoice": {"price": ${list_price[${index}]},"quantity": ${list_num[${index}]},"subtotal": 0,"row_total": 0,"discount_amount": ${list_discount[${index}]},"discount_tikixu": ${list_discount_point[${index}]},"discount_promotion": 0,"discount_percent": 2000,"discount_coupon": 0,"discount_other": 0,"discount_tikier": 0,"discount_tiki_first": 0,"is_seller_discount_coupon": false,"is_taxable": false,"fob_price": 0,"seller_fee": 0,"seller_income": 0},"seller": {"id": 14626,"name": "Experal"},"confirmation": {"status": "confirmed"},"inventory_requisition": {"id": 15030509,"code": "SGN/BOP/20/08/350345","seller_inventory_id": 13175,"status": "done","is_printed": false,"pickup_method": "cross_border","warehouse_code": "sgn","error": null,"created_at": "2020-08-14 08:42:33"},"inventory_withdrawals": []}
+         Append To List     ${data_item}    {"id": 1,"product": {"id": ${list_item_id[${index}]},"type": "simple","super_id": 0,"master_id": ${list_item_id[${index}]},"sku": " ${list_product[${index}]}","name": "${produc_name}","catalog_group_name": null,"inventory_type": "backorder","imeis": [],"serial_numbers": [],"thumbnail": "https://salt.tikicdn.com/cache/280x280/ts/product/9d/df/0e/20272d014757fb8d94eabb8a630b088b.jpg","seller_product_code": "9780008141783","seller_supply_method": null},"invoice": {"price": ${list_price[${index}]},"quantity": ${list_num[${index}]},"subtotal": 0,"row_total": 0,"discount_amount": ${list_discount[${index}]},"discount_tikixu": ${list_discount_point[${index}]},"discount_promotion": 0,"discount_percent": 2000,"discount_coupon": 0,"discount_other": 0,"discount_tikier": 0,"discount_tiki_first": 0,"is_seller_discount_coupon": false,"is_taxable": false,"fob_price": 0,"seller_fee": 0,"seller_income": 0},"seller": {"id": 14626,"name": "Experal"},"confirmation": {"status": "confirmed"},"inventory_requisition": {"id": 15030509,"code": "SGN/BOP/20/08/350345","seller_inventory_id": 13175,"status": "done","is_printed": false,"pickup_method": "cross_border","warehouse_code": "sgn","error": null,"created_at": "2020-08-14 08:42:33"},"inventory_withdrawals": []}
     END
     Log     ${data_item}
     ${data_item}    Convert List to String    ${data_item}

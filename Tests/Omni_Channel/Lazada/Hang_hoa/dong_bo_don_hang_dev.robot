@@ -23,6 +23,10 @@ Tạo đơn đặt hàng trên KV
     [Tags]      LZD    create_oder_lazada_case1     song_chet_dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
+    Mở menu cập nhật kết nối sàn giao dịch                                  ${lazada_shop}
+    Bật tính năng đồng bộ đơn hàng
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
     Kiểm tra liên kết hàng hoá giữa sàn và KV    ${ma_san_pham_tren_san_case1}    ${ten_san_pham_KV_case1}
     ${ma_dh_kv}    Tạo đơn đặt hàng trên sàn Lazada đã có liên kết hàng hoá với hàng KV    ${lazada_shop}
     ...    ${list_sanpham_case_oder}     Hoa      0987456921    Hà Nội        Đống Đa         Yết Kiêu
@@ -46,6 +50,10 @@ Tạo hoá đơn trên KV
     [Tags]      LZD    create_oder_lazada_case2     song_chet_dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
+    Mở menu cập nhật kết nối sàn giao dịch                                  ${lazada_shop}
+    Bật tính năng đồng bộ đơn hàng
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
     Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV    ${ten_san_pham_tren_san_case2}
     ${ma_dh_kv}    Tạo đơn đặt hàng trên sàn Lazada với hàng hoá chưa có liên kết với KV    ${lazada_shop}
     ...    ${list_sanpham_case_oder_loi_case2}     Hoa      0987456921    Hà Nội        Đống Đa         Yết Kiêu

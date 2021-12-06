@@ -14,14 +14,16 @@ Suite Teardown        Close all browsers
 @{gia_san_pham_case1_oder}      66666
 ${ten_san_pham_KV_case1}     Auto create oder Tiki Bút bi
 ${ma_san_pham_tren_san_case1}     12111841                          # tên sản phẩm: Gấu Bông Gối Ôm Hình Hải Cẩu Dễ Thương Vải 3D Siêu Mịn 50cm Quà Tặng Độc Lạ
+${ten_san_pham_tren_san_case1}    Gấu Bông Gối Ôm Hình Hải Cẩu Dễ Thương Vải 3D Siêu Mịn 50cm Quà Tặng Độc Lạ
 #case 2 tạo hoá đơn
 @{list_trang_thai_van_don}   picking     packaging    finished_packing      ready_to_ship      shipping    successful_delivery
 &{list_sanpham_case_invoice}     TPG01autoInvoice=2     #Auto create invoce Tiki Dầu gội số 1 - list gồm mã sản phẩm KV và số lượng đặt hàng
 @{gia_san_pham_case1_invoice}      20000
+${ten_san_pham_tren_san_case_invoice}    Gấu bông sư tử nằm nhồi bông size 70cm
 #case 3 Đồng bộ đơn hàng thành công qau danh sách đơn lỗi
 ${ten_san_pham_tren_san_case2}    GẤU BÔNG set 3 ANH EM NHÀ GẤU
 &{list_sanpham_case_oder_loi_case2}    TIKI1102=2    #check mã sản phẩm trên https://kvpos.com:55023/ khi tạo đơn hàng với sản phẩm mới vì có thể gây confic giá sản phẩm
-@{gia_san_pham_order_error}    200000
+@{gia_san_pham_order_error}    140000
 ${ten_san_pham_KV_case2}    Auto tạo đơn đặt hàng lỗi Tiki son môi
 
 *** Test Cases ***
@@ -30,8 +32,12 @@ Tạo đơn đặt hàng trên KV
     [Tags]      Tiki    create_oder_TIKI_case1     song_chet_dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
+    Mở menu cập nhật kết nối sàn giao dịch                                  ${tiki_shop}
+    Bật tính năng đồng bộ đơn hàng
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
     Kiểm tra liên kết hàng hoá giữa sàn và KV    ${ma_san_pham_tren_san_case1}    ${ten_san_pham_KV_case1}
-    ${ma_dh_kv}    Tạo đơn đặt hàng trên sàn Tiki đã có liên kết hàng hoá với hàng KV    ${tiki_shop}    ${list_sanpham_case_oder}
+    ${ma_dh_kv}    Tạo đơn đặt hàng trên sàn Tiki đã có liên kết hàng hoá với hàng KV    ${tiki_shop}    ${list_sanpham_case_oder}    ${ten_san_pham_tren_san_case1}
     ...    ${gia_san_pham_case1_oder}     0    0    Test kh tiki    1B Yết Kiêu     Hà Nội     Quận Hoàn Kiếm    Phường Trần Hưng Đạo     0985214563
     Đi đến trang 'đặt hàng'
     Tìm đơn hàng vừa đặt trên trang Giao dịch đặt hàng    ${ma_dh_kv}    ${ten_san_pham_KV_case1}
@@ -42,10 +48,10 @@ Tạo đơn đặt hàng trên KV
 Tạo hoá đơn trên KV
     [Documentation]     tạo hoá đơn với case "đơn hàng được giao thành công
     [Tags]      LZD    create_invoice_tiki_case1     song_chet_dev
-    ${ma_dh_kv}    ${ma_hd_kv}    ${ma_kh}    Tạo đơn đặt hàng trên sàn Tiki và chuyển trạng thái giao hàng   ${tiki_shop}    ${list_sanpham_case_invoice}
+    ${ma_dh_kv}    ${ma_hd_kv}    ${ma_kh}    Tạo đơn đặt hàng trên sàn Tiki và chuyển trạng thái giao hàng   ${tiki_shop}    ${list_sanpham_case_invoice}    ${ten_san_pham_tren_san_case_invoice}
     ...    ${gia_san_pham_case1_invoice}    0    0    Test kh tiki      1B Yết Kiêu     Hà Nội     Quận Hoàn Kiếm    Phường Trần Hưng Đạo     none    ${list_trang_thai_van_don}
-    Kiểm tra kết quả tạo đơn hàng và hoá đơn    DHTIKI_7013    HDTIKI_7013    KHTIKI7013     40000
-    Kiểm tra thông tin hoá đơn    HDTIKI_7013    TIKI    Test kh tiki    none      1B Yết Kiêu     Hà Nội     Quận Hoàn Kiếm    Phường Trần Hưng Đạo
+    Kiểm tra kết quả tạo đơn hàng và hoá đơn    ${ma_dh_kv}    ${ma_hd_kv}    ${ma_kh}     40000
+    Kiểm tra thông tin hoá đơn    ${ma_hd_kv}    TIKI    Test kh tiki    none      1B Yết Kiêu     Hà Nội     Quận Hoàn Kiếm    Phường Trần Hưng Đạo
     [Teardown]    Teardown cho tạo hoá đơn      ${ma_dh_kv}    ${ma_hd_kv}    ${ma_kh}
 
 Đồng bộ đơn hàng thành công qua danh sách lỗi
@@ -53,6 +59,10 @@ Tạo hoá đơn trên KV
     [Tags]      TIKI    create_oder_tiki_case2     song_chet_dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
+    Mở menu cập nhật kết nối sàn giao dịch                                  ${tiki_shop}
+    Bật tính năng đồng bộ đơn hàng
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
     Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV    ${ten_san_pham_tren_san_case2}
     ${ma_dh_kv}    Tạo đơn đặt hàng trên sàn Tiki với hàng hoá chưa có liên kết với KV    ${tiki_shop}    ${list_sanpham_case_oder_loi_case2}
     ...    ${ten_san_pham_tren_san_case2}    ${gia_san_pham_order_error}      0    0    Test kh tiki    1B Yết Kiêu     Hà Nội     Quận Hoàn Kiếm    Phường Trần Hưng Đạo     0985214563
@@ -66,8 +76,8 @@ Tạo hoá đơn trên KV
     Đi đến trang 'đặt hàng'
     Đồng bộ đơn hàng qua danh sách đặt hàng lỗi    ${ma_dh_kv}
     Check kết quả tạo đơn hàng vừa đặt trên trang Giao dịch đặt hàng    ${ma_dh_kv}    ${ten_san_pham_KV_case2}
-    Kiểm tra thông tin số lượng đặt hàng, tiền hàng    ${ten_san_pham_KV_case2}    2    400000
-    Kiểm tra thông tin khách hàng    ${ma_dh_kv}    TIKI    Test kh tiki     1B Yết Kiêu     Hà Nội     Quận Hoàn Kiếm    Phường Trần Hưng Đạo
+    Kiểm tra thông tin số lượng đặt hàng, tiền hàng    ${ten_san_pham_KV_case2}    2    280000
+    Kiểm tra thông tin khách hàng case đơn lỗi    ${ma_dh_kv}   TIKI    Test kh tiki     1B Yết Kiêu     Việt Nam    Phường Trần Hưng Đạo
     [Teardown]    run keywords    Xoá liên kết hàng hoá    ${ten_san_pham_tren_san_case2}   AND    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
 *** Keywords ***
@@ -79,8 +89,8 @@ Kiểm tra liên kết hàng hoá giữa sàn và KV
     Đóng menu danh sách hàng liên kết
 
 Tạo đơn đặt hàng trên sàn Tiki đã có liên kết hàng hoá với hàng KV
-    [Arguments]     ${input_shop_tiki}    ${list_product_num}    ${list_price}     ${list_discount}     ${list_discount_point}     ${ten_kh}     ${dia_chi}   ${thanh_pho}    ${khu_vuc}      ${phuong_xa}   ${dien_thoai}
-    ${get_ma_dh_tiki}    Create order Tiki thr API     ${input_shop_tiki}  ${list_product_num}    ${list_price}     ${list_discount}     ${list_discount_point}     ${ten_kh}     ${dia_chi}   ${thanh_pho}    ${khu_vuc}      ${phuong_xa}   ${dien_thoai}
+    [Arguments]     ${input_shop_tiki}    ${list_product_num}    ${product_name}    ${list_price}     ${list_discount}     ${list_discount_point}     ${ten_kh}     ${dia_chi}   ${thanh_pho}    ${khu_vuc}      ${phuong_xa}   ${dien_thoai}
+    ${get_ma_dh_tiki}    Create order Tiki thr API     ${input_shop_tiki}  ${list_product_num}    ${product_name}    ${list_price}     ${list_discount}     ${list_discount_point}     ${ten_kh}     ${dia_chi}   ${thanh_pho}    ${khu_vuc}      ${phuong_xa}   ${dien_thoai}
     ${ma_dh_kv}   Set Variable    DHTIKI_${get_ma_dh_tiki}
     Wait Until Keyword Succeeds    5x    30s    Assert order exist succeed    ${ma_dh_kv}
     [Return]    ${ma_dh_kv}
@@ -98,9 +108,13 @@ Kiểm tra thông tin khách hàng
     [Arguments]   ${ma_dh_kv}     ${input_dtgh}     ${input_ten_kh}   ${input_diachi}   ${input_thanhpho}    ${input_khuvuc}   ${input_phuongxa}
     Assert delivery info by order code until succeed   ${ma_dh_kv}    ${input_dtgh}    ${input_ten_kh}    ${input_diachi}   ${input_thanhpho} - ${input_khuvuc}    ${input_phuongxa}
 
+Kiểm tra thông tin khách hàng case đơn lỗi
+    [Arguments]   ${ma_dh_kv}     ${input_dtgh}     ${input_ten_kh}   ${input_diachi}    ${input_khuvuc}   ${input_phuongxa}
+    Assert delivery info by order code until succeed   ${ma_dh_kv}    ${input_dtgh}    ${input_ten_kh}    ${input_diachi}     ${input_khuvuc}    ${input_phuongxa}
+
 Tạo đơn đặt hàng trên sàn Tiki và chuyển trạng thái giao hàng
-    [Arguments]    ${input_shop_tiki}  ${list_product_num}    ${list_price}     ${list_discount}     ${list_discount_point}     ${ten_kh}     ${dia_chi}   ${thanh_pho}    ${khu_vuc}      ${phuong_xa}   ${dien_thoai}    ${list_trangthai_tiki}
-    ${get_ma_dh_tiki}    Create order Tiki thr API     ${input_shop_tiki}  ${list_product_num}    ${list_price}     ${list_discount}     ${list_discount_point}     ${ten_kh}     ${dia_chi}   ${thanh_pho}    ${khu_vuc}      ${phuong_xa}   ${dien_thoai}
+    [Arguments]    ${input_shop_tiki}  ${list_product_num}   ${product_name}     ${list_price}     ${list_discount}     ${list_discount_point}     ${ten_kh}     ${dia_chi}   ${thanh_pho}    ${khu_vuc}      ${phuong_xa}   ${dien_thoai}    ${list_trangthai_tiki}
+    ${get_ma_dh_tiki}    Create order Tiki thr API     ${input_shop_tiki}  ${list_product_num}    ${product_name}    ${list_price}     ${list_discount}     ${list_discount_point}     ${ten_kh}     ${dia_chi}   ${thanh_pho}    ${khu_vuc}      ${phuong_xa}   ${dien_thoai}
     #chuyển sang trạng thái picking
     Update status delivery in Tiki order        ${get_ma_dh_tiki}    ${list_trangthai_tiki[0]}
     ${ma_dh_kv}   Set Variable    DHTIKI_${get_ma_dh_tiki}
