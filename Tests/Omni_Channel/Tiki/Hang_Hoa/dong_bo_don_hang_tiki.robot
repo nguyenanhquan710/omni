@@ -77,7 +77,7 @@ Tạo hoá đơn trên KV
     Đồng bộ đơn hàng qua danh sách đặt hàng lỗi    ${ma_dh_kv}
     Check kết quả tạo đơn hàng vừa đặt trên trang Giao dịch đặt hàng    ${ma_dh_kv}    ${ten_san_pham_KV_case2}
     Kiểm tra thông tin số lượng đặt hàng, tiền hàng    ${ten_san_pham_KV_case2}    2    280000
-    Kiểm tra thông tin khách hàng    ${ma_dh_kv}    TIKI    Test kh tiki     1B Yết Kiêu     Hà Nội     Quận Hoàn Kiếm    Phường Trần Hưng Đạo
+    Kiểm tra thông tin khách hàng    ${ma_dh_kv}    TIKI    Test kh tiki     1B Yết Kiêu     Việt Nam     Phường Trần Hưng Đạo
     [Teardown]    run keywords    Xoá liên kết hàng hoá    ${ten_san_pham_tren_san_case2}   AND    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
 *** Keywords ***
