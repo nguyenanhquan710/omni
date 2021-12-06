@@ -53,7 +53,6 @@ Get list item id by list product code in Tiki thr API
 Create order Tiki thr API by Sku product of Tiki
     [Documentation]     keyword tạo đơn hàng bằng mã SKU sản phẩm trên sàn, có thể sử dụng sản phẩm đã liên kết với KV hoặc chưa có liên kết với KV
     [Arguments]    ${input_shop_tiki}    ${list_product_num}    ${produc_name}     ${list_price}     ${list_discount}       ${list_discount_point}   ${ten_kh}     ${dia_chi}     ${thanh_pho}    ${khu_vuc}      ${phuong_xa}      ${dien_thoai}
-    [Timeout]    5 minute
     ${list_product}   Get Dictionary Keys      ${list_product_num}
     ${list_num}   Get Dictionary Values      ${list_product_num}
     ${list_item_id}   ${get_map_id}    Get id and item id in Tiki by item sku thr API     ${input_shop_tiki}  ${list_product}[0]

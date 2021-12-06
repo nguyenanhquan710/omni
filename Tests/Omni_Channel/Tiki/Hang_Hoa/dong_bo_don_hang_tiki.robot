@@ -54,7 +54,7 @@ Tạo hoá đơn trên KV
 
 Đồng bộ đơn hàng thành công qua danh sách lỗi
     [Documentation]    CASE: Chưa có liên kết hàng hoá giữa hàng trên sàn TIKI và KiotViet
-    [Tags]      LZD    create_oder_tiki_case2     song_chet_dev
+    [Tags]      TIKI    create_oder_tiki_case2     song_chet_dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
 #    Đi đến 'Thiết lập cửa hàng'
 #    Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
