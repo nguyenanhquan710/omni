@@ -56,12 +56,12 @@ Tạo hoá đơn trên KV
     [Documentation]    CASE: Chưa có liên kết hàng hoá giữa hàng trên sàn TIKI và KiotViet
     [Tags]      TIKI    create_oder_tiki_case2     song_chet_dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
-#    Đi đến 'Thiết lập cửa hàng'
-#    Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
-#    Mở menu cập nhật kết nối sàn giao dịch                                  ${tiki_shop}
-#    Bật tính năng đồng bộ đơn hàng
-#    Lưu cấu hình cập nhật kết nối sàn giao dịch
-#    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV    ${ten_san_pham_tren_san_case2}
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
+    Mở menu cập nhật kết nối sàn giao dịch                                  ${tiki_shop}
+    Bật tính năng đồng bộ đơn hàng
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
+    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV    ${ten_san_pham_tren_san_case2}
     ${ma_dh_kv}    Tạo đơn đặt hàng trên sàn Tiki với hàng hoá chưa có liên kết với KV    ${tiki_shop}    ${list_sanpham_case_oder_loi_case2}
     ...    ${ten_san_pham_tren_san_case2}    ${gia_san_pham_order_error}      0    0    Test kh tiki    1B Yết Kiêu     Hà Nội     Quận Hoàn Kiếm    Phường Trần Hưng Đạo     0985214563
     Đi đến trang 'đặt hàng'
