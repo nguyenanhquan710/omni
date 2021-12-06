@@ -62,13 +62,13 @@ Bật tính năng đồng bộ đơn hàng
     ${display}     run keyword and return status       wait until element is visible    ${toogle_dong_bo_don_hang_active}
     run keyword if
     ...     '${display}'=='False'
-    ...     click element    ${toogle_dong_bo_gia_ban_not_active}
+    ...     click element    ${toogle_dong_bo_don_hang_not_active}
 
 Bật tính năng đồng bộ giá bán
     ${display}     run keyword and return status       wait until element is visible    ${toogle_dong_bo_gia_ban_active}
     run keyword if
     ...     '${display}'=='False'
-    ...     click element    ${toogle_dong_bo_don_hang_not_active}
+    ...     click element    ${toogle_dong_bo_gia_ban_not_active}
 
 Tắt tính năng tự động liên kết hàng trùng mã hàng - sku
     ${display}     run keyword and return status       wait until element is visible    ${toggle_tu_dong_lien_ket_trung_ma_hang_not_active}
