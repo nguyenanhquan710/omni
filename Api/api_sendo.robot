@@ -239,7 +239,7 @@ Update status Sendo
     Create Session    lolo    ${sendo_mock_api}
     ${resp}=    Put Request    lolo    /partner/salesorder/updateStatus/${input_ma_dh_sendo}   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
-    Log    ${resp.json()}
+#    Log    ${resp.json()}
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    200
 

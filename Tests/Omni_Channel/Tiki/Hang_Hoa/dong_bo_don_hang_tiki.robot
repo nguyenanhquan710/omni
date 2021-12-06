@@ -21,7 +21,7 @@ ${ma_san_pham_tren_san_case1}     12111841                          # tên sản
 #case 3 Đồng bộ đơn hàng thành công qau danh sách đơn lỗi
 ${ten_san_pham_tren_san_case2}    GẤU BÔNG set 3 ANH EM NHÀ GẤU
 &{list_sanpham_case_oder_loi_case2}    TIKI1102=2    #check mã sản phẩm trên https://kvpos.com:55023/ khi tạo đơn hàng với sản phẩm mới vì có thể gây confic giá sản phẩm
-@{gia_san_pham_order_error}    200000
+@{gia_san_pham_order_error}    140000
 ${ten_san_pham_KV_case2}    Auto tạo đơn đặt hàng lỗi Tiki son môi
 
 *** Test Cases ***
@@ -30,6 +30,10 @@ Tạo đơn đặt hàng trên KV
     [Tags]      Tiki    create_oder_TIKI_case1     song_chet_dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
+    Mở menu cập nhật kết nối sàn giao dịch                                  ${tiki_shop}
+    Bật tính năng đồng bộ đơn hàng
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
     Kiểm tra liên kết hàng hoá giữa sàn và KV    ${ma_san_pham_tren_san_case1}    ${ten_san_pham_KV_case1}
     ${ma_dh_kv}    Tạo đơn đặt hàng trên sàn Tiki đã có liên kết hàng hoá với hàng KV    ${tiki_shop}    ${list_sanpham_case_oder}
     ...    ${gia_san_pham_case1_oder}     0    0    Test kh tiki    1B Yết Kiêu     Hà Nội     Quận Hoàn Kiếm    Phường Trần Hưng Đạo     0985214563
@@ -52,8 +56,12 @@ Tạo hoá đơn trên KV
     [Documentation]    CASE: Chưa có liên kết hàng hoá giữa hàng trên sàn TIKI và KiotViet
     [Tags]      LZD    create_oder_tiki_case2     song_chet_dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
-    Đi đến 'Thiết lập cửa hàng'
-    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV    ${ten_san_pham_tren_san_case2}
+#    Đi đến 'Thiết lập cửa hàng'
+#    Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
+#    Mở menu cập nhật kết nối sàn giao dịch                                  ${tiki_shop}
+#    Bật tính năng đồng bộ đơn hàng
+#    Lưu cấu hình cập nhật kết nối sàn giao dịch
+#    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV    ${ten_san_pham_tren_san_case2}
     ${ma_dh_kv}    Tạo đơn đặt hàng trên sàn Tiki với hàng hoá chưa có liên kết với KV    ${tiki_shop}    ${list_sanpham_case_oder_loi_case2}
     ...    ${ten_san_pham_tren_san_case2}    ${gia_san_pham_order_error}      0    0    Test kh tiki    1B Yết Kiêu     Hà Nội     Quận Hoàn Kiếm    Phường Trần Hưng Đạo     0985214563
     Đi đến trang 'đặt hàng'
