@@ -9,8 +9,8 @@ Resource           ../../../../Api/api_danhmuc_hanghoa.robot
 
 Suite Setup           Get BearerToken as suite variable    admin
 *** Variables ***
-${ten_san_pham_tren_san_case1}     Auto mapping hh sendo Búp bê thỏ xanh case 1
-${ma_Sku_san_pham_tren_san_case1}    autocase1145575622
+${ten_san_pham_tren_san_case1}     Dao rọc giấy shop A
+${ma_Sku_san_pham_tren_san_case1}    SENDOMAPPHH3
 ${ten_san_pham_tren_KV_case1}    Auto mapping hh case cho sendo
 ${ma_san_pham_tren_KV_case1}    automaphhcase1_songchet_sendo
 *** Test Cases ***
