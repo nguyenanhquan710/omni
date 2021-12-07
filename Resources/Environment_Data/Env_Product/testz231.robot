@@ -32,14 +32,14 @@ ${sendo_secret_key}         1d16c82e0ad94938ba5f31d2c49ae051
 ${sendo_shop}               KiotvietTest
 
 #Api
-${API_URL}                  https://xteamtestauto01.kiotviet.vn/api
-${BRANCH_ID}                1306000
-${LATESTBRANCH}             LatestBranch_1139555_1310980
-${URL}                      https://xteamtestauto01.kiotviet.vn
+${API_URL}                  https://testz231.kiotviet.vn/api
+${BRANCH_ID}                17
+${LATESTBRANCH}             LatestBranch_698268_45
+${URL}                      https://testz231.kiotviet.vn
 ${USER_ADMIN}               admin
 ${USER_ND}                  admin
 ${USER_PASSWORD}            123
-${RETAILER_NAME}            xteamtestauto01
+${RETAILER_NAME}            testz231
 ${SALE_API_URL}             https://sale.kiotapi.com/api
 ${PROMO_API}                https://kvpos.com:3209/api
 ${WARRANTY_API}             https://kvpos.com:53310/api
