@@ -41,7 +41,7 @@ Create order Shopee thr API using Shopee Product Sku
     ${get_item_id}   ${get_parent_item_id}     ${get_item_sku}    Get item id, parent item id and item sku in Shopee by Shopee Product Sku thr API    ${input_shopee}    ${list_product[0]}
     ${status_thuoctinh}     Set Variable If    '${get_item_id}'=='${get_parent_item_id}'    False      True
     ${data_str_ko_tt}    Set Variable   {"recipientAddress":{"name":"${ten_kh}","phone":"${dien_thoai}","city":"${dia_chi}","district":"${phuong_xa}","state":"${dia_chi}","fullAddress":"${dia_chi}"},"messageToSeller":"${phuong_xa}","note":"${phuong_xa}","orderItems":[{"itemId":${get_item_id},"itemSku":"${get_item_sku}","variationOriginalPrice":${input_price},"variationQuantityPurchased":${list_num[0]}}],"trackingNo":"trackingNo","buyerUsername":"${ten_kh}","shopId":${get_identitykey_id}}
-    ${data_str_tt}    Set Variable    {"recipientAddress":{"name":"${ten_kh}","phone":"${dien_thoai}","city":"${dia_chi}","district":"${phuong_xa}","state":"${dia_chi}","fullAddress":"${dia_chi}"},"messageToSeller":"${phuong_xa}","note":"${phuong_xa}","orderItems":[{"itemId":${get_parent_item_id},"itemSku":"${get_item_sku}","variationId":${get_item_id},"variationSku":"${get_item_sku}","variationOriginalPrice":${input_price},"variationQuantityPurchased": ${list_num[0]}}],"trackingNo":"trackingNo","buyerUsername":"${ten_kh}","shopId":${get_identitykey_id}}
+    ${data_str_tt}    Set Variable      {"recipientAddress":{"name":"${ten_kh}","phone":"${dien_thoai}","city":"${dia_chi}","district":"${phuong_xa}","state":"${dia_chi}","fullAddress":"${dia_chi}"},"messageToSeller":"${phuong_xa}","note":"${phuong_xa}","orderItems":[{"itemId":${get_parent_item_id},"itemSku":"${get_item_sku}","variationId":${get_item_id},"variationSku":"${get_item_sku}","variationOriginalPrice":${input_price},"variationQuantityPurchased": ${list_num[0]}}],"trackingNo":"trackingNo","buyerUsername":"${ten_kh}","shopId":${get_identitykey_id}}
     ${data_str}    Set Variable If    '${status_thuoctinh}'==False      ${data_str_ko_tt}     ${data_str_tt}
     Log    ${data_str}
     ${headers}    Create Dictionary    Content-Type=application/json
@@ -62,6 +62,41 @@ Create order Shopee thr API using Shopee Product Sku
     log    ${resp1.status_code}
     Should Be Equal As Strings    ${resp1.status_code}    201
     Log    ${get_ma_dh_shopee}
+    [Return]    ${get_ma_dh_shopee}    ${get_item_id}
+
+Create order Shopee
+    [Arguments]    ${input_shopee}   ${list_product_num}
+    ${rand_str}       generate random string    10
+    ${rand_num}       generate random string    8    [NUMBERS]
+    ${ten_kh}       catenate    AUTO_NAME_${rand_str}
+    ${dia_chi}      catenate    AUTO_ADDRESS_${rand_str}
+    ${phuong_xa}    catenate    AUTO_ADDRESS2_${rand_str}
+    ${dien_thoai}   catenate    09${rand_num}
+    ${list_product}   Get Dictionary Keys      ${list_product_num}
+    ${list_num}   Get Dictionary Values      ${list_product_num}
+    ${length}     Get Length    ${list_product}
+    ${data_item}      Create List
+    FOR    ${index}      IN RANGE    ${length}
+        ${get_item_id}   ${get_parent_item_id}     ${get_item_sku}    Get item id, parent item id and item sku in Shopee by Shopee Product Sku thr API    ${input_shopee}    ${list_product[${index}]}
+        IF     '${get_item_id}'=='${get_parent_item_id}'
+            Append To List     ${data_item}     {"itemId":${get_item_id},"itemSku":"${get_item_sku}","variationQuantityPurchased":${list_num[${index}]}}
+        ELSE
+            Append To List     ${data_item}     {"itemId":${get_parent_item_id},"itemSku":"${get_item_sku}","variationId":${get_item_id},"variationSku":"${get_item_sku}","variationQuantityPurchased": ${list_num[${index}]}}
+        END
+    END
+    Log     ${data_item}
+    ${data_item}    Convert List to String    ${data_item}
+    ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
+    ${data}         Catenate    {"recipientAddress":{"name":"${ten_kh}","phone":"${dien_thoai}","city":"${dia_chi}","district":"${phuong_xa}","state":"${dia_chi}","fullAddress":"${dia_chi}"},"messageToSeller":"${phuong_xa}","note":"${phuong_xa}","orderItems":[${data_item}],"trackingNo":"trackingNo","buyerUsername":"${ten_kh}","shopId":${get_identitykey_id}}
+    Log    ${data}
+    ${headers}    Create Dictionary    Content-Type=application/json
+    Create Session    lolo    ${endpoint_shopee_tool}   verify=True
+    ${resp}=    Post Request    lolo    ${endpoint_shopee_create_order}   data=${data}    headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.json()}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    201
+    ${get_ma_dh_shopee}      Get data from response json     ${resp.json()}      $..orderSn
     [Return]    ${get_ma_dh_shopee}    ${get_item_id}
 
 Get shopee channel id and identitykey id thr API

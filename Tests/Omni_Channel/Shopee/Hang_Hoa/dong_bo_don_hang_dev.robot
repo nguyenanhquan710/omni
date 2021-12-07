@@ -69,6 +69,20 @@ Tạo hoá đơn
     Check kết quả tạo đơn hàng vừa đặt trên trang Giao dịch đặt hàng    ${ma_dh_kv}    ${ten_san_pham_KV}
     [Teardown]    run keywordS    Xoá liên kết hàng hoá    ${ten_san_pham_tren_san}[6]    AND    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
+Tạo đơn đặt hàng cho hàng hóa thường
+    [Tags]    SPE01
+    [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
+    Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
+    Bật tính năng đồng bộ đơn hàng
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
+    ${list_ten_san_pham_tren san}     ${list_sku_san_pham_tren_san}    ${ten_san_pham_KV}    ${none}
+    ...    Lấy Danh sách tên và Sku hàng hoá đã liên kết với hàng KV trên sàn TMDT    Shopee    ${shopee_shop}
+    ${list_prs_num}    tạo list gồm SKU sản phẩm và số lượng đặt hàng     ${list_sku_san_pham_tren_san}[3]       2
+    #Tạo đơn đặt hàng trên sàn shopee với sản phẩm đã liên kết với hàng của KV
+    ${ma_dh_kv}    ${get_item_id}    Tạo đơn đặt hàng trên sàn shopee   ${shopee_shop}    ${list_prs_num}   100000    0   Test kh shopee   Quận Hoàn Kiếm     Nguyễn Du    098745214
+
 *** Keywords ***
 tạo list gồm SKU sản phẩm và số lượng đặt hàng
     [Arguments]     ${ma_sku}    ${so_luong_dat_hang}
@@ -129,15 +143,8 @@ Liên kết tay sản phẩm trên sàn với sản phẩm KV
     wait until page finish loading
 
 Tạo đơn đặt hàng trên sàn shopee
-     [Arguments]    ${input_shop_shopee}     ${list_product_num}     ${input_price}    ${giam_gia_dh}    ${ten_kh}     ${dia_chi}   ${phuong_xa}   ${dien_thoai}
-     #    tính tổng tiền hàng, số lượng đặt
-    ${list_product}   Get Dictionary Keys     ${list_product_num}
-    ${list_nums}   Get Dictionary Values     ${list_product_num}
-    ${list_tongso_dh}    Computation list result order summary af excute    ${list_product}   ${list_nums}
-    ${result_tongtienhang}    Multiplication and round    ${input_price}     ${list_nums[0]}
-    ${result_khachcantra}      Minus   ${result_tongtienhang}      ${giam_gia_dh}
-    #   tạo đơn đặt hàng shopee
-    ${get_ma_dh_shopee}    ${item_id}    Create order Shopee thr API using Shopee Product Sku     ${input_shop_shopee}  ${list_product_num}    ${input_price}     ${giam_gia_dh}    ${ten_kh}     ${dia_chi}   ${phuong_xa}   ${dien_thoai}
+     [Arguments]    ${input_shop_shopee}     ${list_product_num}
+    ${get_ma_dh_shopee}    ${item_id}    Create order Shopee     ${input_shop_shopee}  ${list_product_num}
     ${ma_dh_kv}   Set Variable    DHSPE_${get_ma_dh_shopee}
     [Return]    ${ma_dh_kv}    ${item_id}
 
