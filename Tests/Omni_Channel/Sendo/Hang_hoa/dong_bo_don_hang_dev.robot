@@ -42,9 +42,9 @@ Tạo hoá đơn KV
     ${ma_dh_kv}    ${get_ma_dh_sendo}    Tạo đơn đặt hàng trên sàn Sendo    ${sendo_Shop}    ${list_sanpham_case_hoa_don}     ${gia_ban}     0
     ...    Test kh sendo      1B Yết Kiêu     Phường Trần Hưng Đạo     02582
     ${ma_hd_kv}    Chuyển trạng thái đơn hàng và tạo hoá đơn    ${ma_dh_kv}    ${get_ma_dh_sendo}    ${list_trang_thai_van_don}
-#    Kiểm tra kết quả tạo đơn hàng và hoá đơn    ${ma_don_hang_kv}    ${ma_hoa_don_kv}    20000    20000
-#    Kiểm tra thông tin hoá đơn    ${ma_hoa_don_kv}    Hoa    Hà Nội        Đống Đa         Yết Kiêu
-    [Teardown]    Teardown cho tạo hoá đơn     ${ma_don_hang_kv}    ${ma_hoa_don_kv}    0986547896
+    Kiểm tra kết quả tạo đơn hàng và hoá đơn    ${ma_don_hang_kv}    ${ma_hoa_don_kv}    20000    20000
+    Kiểm tra thông tin hoá đơn    ${ma_hoa_don_kv}    Hoa    Hà Nội        Đống Đa         Yết Kiêu
+    [Teardown]    Teardown cho tạo hoá đơn     ${ma_dh_kv}    ${ma_hd_kv}    02582
 
 
 Đồng bộ đơn hàng thành công qua danh sách lỗi
@@ -86,11 +86,6 @@ Kiểm tra thông tin khách hàng
     [Arguments]    ${ma_dh_kv}    ${ten_kh}    ${dia_chi}    ${phuong_xa}
     Assert delivery info by order code until succeed    ${ma_dh_kv}    SENDO    ${ten_kh}    ${dia_chi}   Hồ Chí Minh - Quận 7    ${phuong_xa}
 
-Tạo list gồm SKU sản phẩm và số lượng đặt hàng
-    [Arguments]     ${ma_sku}    ${so_luong_dat_hang}
-    ${list_prs_num}     create dictionary    ${ma_sku}=${so_luong_dat_hang}
-    [Return]    ${list_prs_num}
-
 Xoá khách hàng cũ
     [Arguments]     ${dien_thoai}
     Delete customer by phone number thr API      ${dien_thoai}
@@ -115,6 +110,16 @@ Chuyển trạng thái đơn hàng và tạo hoá đơn
     END
     Wait Until Keyword Succeeds    10x    30s    Assert invoice exist succeed    ${ma_hd_kv}
     [Return]       ${ma_hd_kv}
+
+Kiểm tra kết quả tạo đơn hàng
+    [Arguments]    ${ma_dh_kv}    ${ma_kh}     ${result_tongcong}     ${discount}
+    Assert values by order code until succeed    ${ma_dh_kv}    ${ma_kh}    3    ${result_tongcong}    0    ${discount}
+Kiểm tra thông tin hóa đơn
+    [Arguments]     ${ma_hd_kv}    ${result_tongcong}    ${result_tongtienhang}    ${ma_kh}    0    ${discount}    ${list_trangthai_sendo}
+    Assert values by invoice code until succeed    ${ma_hd_kv}    ${result_tongcong}    ${result_tongtienhang}    ${ma_kh}    0    ${discount}    ${list_trangthai_sendo}
+Kiểm tra thông tin khách hàng
+    [Arguments]      ${ma_hd_kv}    ${ten_kh}    ${dien_thoai}    ${dia_chi}    Hồ Chí Minh - Quận 7     ${phuong_xa}
+    Assert delivery info by invoice code until succeed    ${ma_hd_kv}    SENDO    ${ten_kh}    ${dien_thoai}    ${dia_chi}    Hồ Chí Minh - Quận 7     ${phuong_xa}    5    1
 
 Teardown cho tạo hoá đơn
     [Arguments]     ${ma_hd_kv}    ${ma_dh_kv}    ${ma_kh}

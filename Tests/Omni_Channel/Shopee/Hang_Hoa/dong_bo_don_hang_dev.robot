@@ -12,10 +12,19 @@ Suite Setup           Get BearerToken as suite variable    admin
 Suite Teardown        Close all browsers
 
 *** Variables ***
+#case 1 tạo đơn đặt hàng
+${ten_san_pham_tren_san_case_oder_1}    Muối sấy Ngọc Yến
+${sku_san_pham_tren_san_case_oder_1}    MSNY1
+${ten_san_pham_tren_KV_case_oder1}    auto create_oder_shopee_case1 son moi
+&{san_pham_case_order_1}    MSNY1=1
+# case 2 tạo hóa đơm
 ${ten_san_pham_KV}    inventoryCase1 vở học sinh
 &{list_prs_num}        TPC001=3
 @{list_shopee}     SHIPPED   TO_CONFIRM_RECEIVE     CANCELLED
-
+#case 3 đồng bộ đơn hàng qua danh sách đơn lỗi
+${ten_san_pham_tren_san_oder_erorr}     new product
+&{san_pham_case_invoice}     SPT002=2
+${ten_san_pham_KV_case_invoice}    Auto oder erorr case nước hoa
 *** Test Cases ***
 Tạo đơn đặt hàng trên sàn Shopee
     [Tags]    shopee_Synch_Case1    song_chet_dev
@@ -25,19 +34,18 @@ Tạo đơn đặt hàng trên sàn Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
     Bật tính năng đồng bộ đơn hàng
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    ${list_ten_san_pham_tren san}     ${list_sku_san_pham_tren_san}    ${ten_san_pham_KV}    ${none}
-    ...    Lấy Danh sách tên và Sku hàng hoá đã liên kết với hàng KV trên sàn TMDT    Shopee    ${shopee_shop}
-    ${list_prs_num}    tạo list gồm SKU sản phẩm và số lượng đặt hàng     ${list_sku_san_pham_tren_san}[3]       2
     #Tạo đơn đặt hàng trên sàn shopee với sản phẩm đã liên kết với hàng của KV
-    ${ma_dh_kv}    ${get_item_id}    Tạo đơn đặt hàng trên sàn shopee   ${shopee_shop}    ${list_prs_num}   100000    0   Test kh shopee   Quận Hoàn Kiếm     Nguyễn Du    098745214
+    Kiểm tra liên kết hàng hoá giữa sàn và KV    ${ten_san_pham_tren_san_case_oder_1}    ${ten_san_pham_tren_KV_case_oder1}
+    ${ma_dh_kv}    ${get_item_id}    Tạo đơn đặt hàng trên sàn shopee   ${shopee_shop}    ${san_pham_case_order_1}   20000    0   Test kh shopee   Quận Hoàn Kiếm     Nguyễn Du    098745214
+    Chờ đến khi đơn hàng tạo thành công    ${ma_dh_kv}
     # check trên giao diện
     Đi đến trang 'đặt hàng'
-    Check kết quả tạo đơn hàng vừa đặt trên trang Giao dịch đặt hàng    ${ma_dh_kv}    ${ten_san_pham_KV}[3]
+    Check kết quả tạo đơn hàng vừa đặt trên trang Giao dịch đặt hàng    ${ma_dh_kv}    ${ten_san_pham_tren_KV_case_oder1}
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
 Tạo hoá đơn
     [Tags]    shopee_Synch_Case2    song_chet_dev
-    ${ma_hd_kv}    ${ma_dh_kv}    Tạo hoá đơn    ${shopee_shop}     ${list_prs_num}    95000     2000    test    Quận Hoàn Kiếm    Nguyễn Du        0832698745     ${list_shopee}
+    ${ma_hd_kv}    ${ma_dh_kv}    Tạo hoá đơn    ${shopee_shop}     ${list_prs_num}    150000     2000    test    Quận Hoàn Kiếm    Nguyễn Du        0832698745     ${list_shopee}
     [Teardown]    run keyword and ignore error    run keywords  Delete invoice by invoice code    ${ma_hd_kv}    AND    Delete order frm Order code    ${ma_dh_kv}
 
 Đồng bộ đơn hàng thành công qua danh sách lỗi
@@ -52,22 +60,20 @@ Tạo hoá đơn
     Bật tính năng đồng bộ đơn hàng
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     #Tạo đơn đặt hàng trên sàn shopee với sản phẩm chưa có liên kết với hàng của KV
-    ${ten_san_pham_tren_san}    ${ma_sku}    Lấy Danh sách tên và Sku hàng hoá Chưa liên kết trên sàn TMDT    Shopee    ${shopee_shop}
-    ${list_prs_num}    tạo list gồm SKU sản phẩm và số lượng đặt hàng    ${ma_sku}[6]    2
-    ${ma_dh_kv}    ${get_item_id}    Tạo đơn đặt hàng trên sàn shopee   ${shopee_shop}    ${list_prs_num}   80000    0   Test kh shopee   Quận Hoàn Kiếm     Nguyễn Du    098745214
-    # check trên giao diện
+    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV    ${ten_san_pham_tren_san_oder_erorr}
+    ${ma_dh_kv}    ${get_item_id}    Tạo đơn đặt hàng trên sàn shopee   ${shopee_shop}    ${san_pham_case_invoice}   80000    0   Test kh shopee   Quận Hoàn Kiếm     Nguyễn Du    098745214
     Đi đến trang 'đặt hàng'
     Check kết quả Tạo đơn đặt hàng trên sàn shopee với sản phẩm chưa có liên kết với hàng của KV    ${ma_dh_kv}    ${get_item_id}
     #CASE 2
     Đi đến 'Thiết lập cửa hàng'
-    Tìm kiếm hàng hoá trên sàn tmdt    Shopee    ${shopee_shop}    ${ten_san_pham_tren_san}[6]
-    Liên kết tay sản phẩm trên sàn với sản phẩm KV    ${ten_san_pham_tren_san}[6]    ${ten_san_pham_KV}
+    Tìm kiếm hàng hoá trên sàn tmdt    Shopee    ${shopee_shop}    ${ten_san_pham_tren_san_oder_erorr}
+    Liên kết tay sản phẩm trên sàn với sản phẩm KV    ${ten_san_pham_tren_san_oder_erorr}     ${ten_san_pham_KV_case_invoice}
     Đóng menu danh sách hàng liên kết
     # đồng bộ đơn qua danh sách lỗi
     Đi đến trang 'đặt hàng'
     Đồng bộ đơn hàng qua danh sách đặt hàng lỗi    ${ma_dh_kv}
-    Check kết quả tạo đơn hàng vừa đặt trên trang Giao dịch đặt hàng    ${ma_dh_kv}    ${ten_san_pham_KV}
-    [Teardown]    run keywordS    Xoá liên kết hàng hoá    ${ten_san_pham_tren_san}[6]    AND    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
+    Check kết quả tạo đơn hàng vừa đặt trên trang Giao dịch đặt hàng    ${ma_dh_kv}    ${ten_san_pham_KV_case_invoice}
+    [Teardown]    run keywordS    Xoá liên kết hàng hoá    ${ten_san_pham_tren_san_oder_erorr}    AND    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
 Tạo đơn đặt hàng cho hàng hóa thường
     [Tags]    SPE01
@@ -84,10 +90,19 @@ Tạo đơn đặt hàng cho hàng hóa thường
     ${ma_dh_kv}    ${get_item_id}    Tạo đơn đặt hàng trên sàn shopee   ${shopee_shop}    ${list_prs_num}   100000    0   Test kh shopee   Quận Hoàn Kiếm     Nguyễn Du    098745214
 
 *** Keywords ***
-tạo list gồm SKU sản phẩm và số lượng đặt hàng
-    [Arguments]     ${ma_sku}    ${so_luong_dat_hang}
-    ${list_prs_num}     create dictionary    ${ma_sku}=${so_luong_dat_hang}
-    [Return]    ${list_prs_num}
+Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV
+    [Arguments]    ${ten_san_pham_tren_san}
+    ${check_text}    Tìm kiếm hàng hoá trên sàn TMDT     Shopee     ${shopee_shop}    ${ten_san_pham_tren_san}
+    ${check}    run keyword and return status    should contain     ${check_text}    Chọn hàng liên kết
+    run keyword if     '${check}'=='False'    Xóa tất cả liên kết hàng hóa kiotviet đã liên kết
+    Đóng menu danh sách hàng liên kết
+
+Kiểm tra liên kết hàng hoá giữa sàn và KV
+    [Arguments]     ${hang_tren_san}    ${ten_hang_KV}
+    ${check_text}    Tìm kiếm hàng hoá trên sàn TMDT     Shopee     ${shopee_shop}    ${hang_tren_san}
+    ${check}    run keyword and return status    should contain     ${check_text}    ${ten_hang_KV}
+    run keyword if     '${check}'=='False'    Liên kết hàng hóa với sản phẩm trên kiotviet     ${ten_hang_KV}     ${ten_hang_KV}
+    Đóng menu danh sách hàng liên kết
 
 Tạo hoá đơn
     [Arguments]    ${input_shop_shopee}     ${list_product_num}       ${input_price}    ${giam_gia_dh}    ${ten_kh}     ${dia_chi}   ${phuong_xa}   ${dien_thoai}     ${list_trangthai_shopee}
@@ -124,6 +139,10 @@ Tạo hoá đơn
     Assert delivery info by invoice code until succeed    ${ma_hd_kv}    SHOPEE    ${ten_kh}    ${dien_thoai}    0    ${dia_chi}    ${phuong_xa}    ${result_status_vandon}    1
     Assert list of Onhand after execute      ${list_product}    ${list_result_onhand_af_ex}
     [Return]    ${ma_hd_kv}    ${ma_dh_kv}
+
+Chờ đến khi đơn hàng tạo thành công
+    [Arguments]    ${ma_dh_kv}
+    Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}
 
 Check kết quả tạo đơn hàng vừa đặt trên trang Giao dịch đặt hàng
     [Arguments]    ${ma_phieu_dat_hang}    ${ten_hang_hoa_tren_KV}
