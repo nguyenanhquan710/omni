@@ -25,6 +25,7 @@ ${ten_san_pham_KV}    inventoryCase1 vở học sinh
 ${ten_san_pham_tren_san_oder_erorr}     new product
 &{san_pham_case_invoice}     SPT002=2
 ${ten_san_pham_KV_case_invoice}    Auto oder erorr case nước hoa
+
 *** Test Cases ***
 Tạo đơn đặt hàng trên sàn Shopee
     [Tags]    shopee_Synch_Case1    song_chet_dev
@@ -36,9 +37,9 @@ Tạo đơn đặt hàng trên sàn Shopee
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     #Tạo đơn đặt hàng trên sàn shopee với sản phẩm đã liên kết với hàng của KV
     Kiểm tra liên kết hàng hoá giữa sàn và KV    ${ten_san_pham_tren_san_case_oder_1}    ${ten_san_pham_tren_KV_case_oder1}
-    ${ma_dh_kv}    ${get_item_id}    Tạo đơn đặt hàng trên sàn shopee   ${shopee_shop}    ${san_pham_case_order_1}   20000    0   Test kh shopee   Quận Hoàn Kiếm     Nguyễn Du    098745214
+    Tạo đơn đặt hàng trên sàn shopee   ${shopee_shop}    ${san_pham_case_order_1}
     Chờ đến khi đơn hàng tạo thành công    ${ma_dh_kv}
-    # check trên giao diện
+    #Check trên giao diện
     Đi đến trang 'đặt hàng'
     Check kết quả tạo đơn hàng vừa đặt trên trang Giao dịch đặt hàng    ${ma_dh_kv}    ${ten_san_pham_tren_KV_case_oder1}
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
@@ -165,7 +166,8 @@ Tạo đơn đặt hàng trên sàn shopee
      [Arguments]    ${input_shop_shopee}     ${list_product_num}
     ${get_ma_dh_shopee}    ${item_id}    Create order Shopee     ${input_shop_shopee}  ${list_product_num}
     ${ma_dh_kv}   Set Variable    DHSPE_${get_ma_dh_shopee}
-    [Return]    ${ma_dh_kv}    ${item_id}
+    set test variable   ${ma_dh_kv}     ${ma_dh_kv}
+    set test variable   ${get_item_id}     ${item_id}
 
 Check kết quả Tạo đơn đặt hàng trên sàn shopee với sản phẩm chưa có liên kết với hàng của KV
     [Arguments]    ${ma_dh_kv}    ${item_id}
