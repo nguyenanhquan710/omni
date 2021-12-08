@@ -78,17 +78,18 @@ Tạo hoá đơn
 
 Tạo đơn đặt hàng cho hàng hóa thường
     [Tags]    SPE01
-    [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
     Bật tính năng đồng bộ đơn hàng
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    ${list_ten_san_pham_tren san}     ${list_sku_san_pham_tren_san}    ${ten_san_pham_KV}    ${none}
-    ...    Lấy Danh sách tên và Sku hàng hoá đã liên kết với hàng KV trên sàn TMDT    Shopee    ${shopee_shop}
-    ${list_prs_num}    tạo list gồm SKU sản phẩm và số lượng đặt hàng     ${list_sku_san_pham_tren_san}[3]       2
-    #Tạo đơn đặt hàng trên sàn shopee với sản phẩm đã liên kết với hàng của KV
-    ${ma_dh_kv}    ${get_item_id}    Tạo đơn đặt hàng trên sàn shopee   ${shopee_shop}    ${list_prs_num}   100000    0   Test kh shopee   Quận Hoàn Kiếm     Nguyễn Du    098745214
+    Kiểm tra liên kết hàng hoá giữa sàn và KV    ${ten_san_pham_tren_san_case_oder_1}    ${ten_san_pham_tren_KV_case_oder1}
+    Tạo đơn đặt hàng trên sàn shopee   ${shopee_shop}    ${san_pham_case_order_1}
+    Chờ đến khi đơn hàng tạo thành công    ${ma_dh_kv}
+    Đi đến trang 'đặt hàng'
+    Check kết quả tạo đơn hàng vừa đặt trên trang Giao dịch đặt hàng    ${ma_dh_kv}    ${ten_san_pham_tren_KV_case_oder1}
+    [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
 *** Keywords ***
 Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV

@@ -65,7 +65,7 @@ Create order Shopee thr API using Shopee Product Sku
     [Return]    ${get_ma_dh_shopee}    ${get_item_id}
 
 Create order Shopee
-    [Arguments]    ${input_shopee}   ${list_product_num}
+    [Arguments]    ${input_shopee}   ${list_product_num}    ${giam_gia_dh}=0
     ${rand_str}       generate random string    10
     ${rand_num}       generate random string    8    [NUMBERS]
     ${ten_kh}       catenate    AUTO_NAME_${rand_str}
@@ -79,7 +79,7 @@ Create order Shopee
     FOR    ${index}      IN RANGE    ${length}
         ${get_item_id}   ${get_parent_item_id}     ${get_item_sku}    Get item id, parent item id and item sku in Shopee by Shopee Product Sku thr API    ${input_shopee}    ${list_product[${index}]}
         IF     '${get_item_id}'=='${get_parent_item_id}'
-            Append To List     ${data_item}     {"itemId":${get_item_id},"itemSku":"${get_item_sku}","variationQuantityPurchased":${list_num[${index}]}}
+            Append To List     ${data_item}     {"itemId":${get_item_id},"itemSku":"${get_item_sku}","variationOriginalPrice": 100000,"variationQuantityPurchased":${list_num[${index}]}}
         ELSE
             Append To List     ${data_item}     {"itemId":${get_parent_item_id},"itemSku":"${get_item_sku}","variationId":${get_item_id},"variationSku":"${get_item_sku}","variationQuantityPurchased": ${list_num[${index}]}}
         END
@@ -97,6 +97,14 @@ Create order Shopee
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    201
     ${get_ma_dh_shopee}      Get data from response json     ${resp.json()}      $..orderSn
+    ${data_my_income}    Set Variable    {"order":{"orderSn": "${get_ma_dh_shopee}","shopId": ${get_identitykey_id},"incomeDetails":{"voucherSeller": ${giam_gia_dh}}}}
+    Log    ${data_my_income}
+    Create Session    lolo1    ${endpoint_shopee_tool}
+    ${resp1}=    Post Request    lolo1    ${endpoint_shopee_my_income}   data=${data_my_income}    headers=${headers}
+    Log    ${resp1.request.body}
+    Log    ${resp1.json()}
+    log    ${resp1.status_code}
+    Should Be Equal As Strings    ${resp1.status_code}    201
     [Return]    ${get_ma_dh_shopee}    ${get_item_id}
 
 Get shopee channel id and identitykey id thr API
