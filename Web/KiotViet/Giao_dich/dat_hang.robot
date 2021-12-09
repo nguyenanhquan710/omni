@@ -27,6 +27,34 @@ Xoá đơn đặt hàng trên KV
     wait element and click    ${button_dong_y}
     wait until page finish loading
 
+Chọn filter 'Đã hủy'
+    wait element and click    ${check_box_da_huy}
+
+Kiểm tra giá trị mã đặt hàng
+    [Arguments]    ${ma_dh}
+    ${text}     wait element and get text    ${label_ma_dat_hang}
+    should be equal as strings     ${text}      ${ma_dh}
+
+Kiểm tra giá trị tên khách hàng
+    [Arguments]    ${ten_kh}
+    ${text}     wait element and get text    ${label_ten_khach_hang}
+    should be equal as strings     ${text}      ${ten_kh}
+
+Kiểm tra trạng thái đơn hàng
+    [Arguments]    ${trang_thai}
+    ${text}     wait element and get text    ${label_trang_thai}
+    should be equal as strings     ${text}      ${trang_thai}
+
+Kiểm tra tổng giá của đơn hàng
+    [Arguments]    ${tong_gia}
+    ${text}     wait element and get text    ${label_tong_cong}
+    should be equal as strings     ${text}      ${tong_gia}
+
+Kiểm tra số tiền khách đã trả của đơn hàng
+    [Arguments]    ${ten_kh}
+    ${text}     wait element and get text    ${label_khach_da_tra}
+    should be equal as strings     ${text}      ${ten_kh}
+
 Kiểm tra thông tin số lượng đặt hàng, tiền hàng
     [Arguments]    ${ten_hang}    ${so_luong}    ${don_gia}    ${giam_gia}=0
     wait until element is visible      ${xpath_thong_tin_don_hang}
@@ -53,6 +81,7 @@ ${table_ket_qua_tim_kiem}                       (//tbody[@role='rowgroup'])[2]  
 ${button_huy_phieu_dat_hang}                    //a[@ng-show='hasVoid']
 ${button_dong_y}                                //button[@ng-enter='onConfirm()']
 ${xpath_hoa_don_dat_hang}                       //form[@name='invoice']
+${check_box_da_huy}                             //label[text()='Đã hủy']
 #đồng bộ đơn đặt hàng trên sàn về KV
 ${button_kvopenSyncSalesChannel}                //a[@class='btn btn-success kvopenSyncSalesChannel']
 ${text_box_tim_kiem_theo_ma_dat_hang}           //input[@placeholder='Theo mã đặt hàng']
@@ -63,4 +92,10 @@ ${button_dong_bo_lai}                           //a[@title='Đồng bộ lại']
 ${xpath_thong_tin_don_hang}                     (//tbody[@role="rowgroup"]/tr)[4]
 ${xpath_giam_gia_phieu_dat}                     //td[.="Giảm giá phiếu đặt :"]/following-sibling::td/following-sibling::td
 ${xpath_tong_so_tien}                           //td[.="Tổng cộng:"]/following-sibling::td/following-sibling::td
+${label_ma_dat_hang}                            //div[preceding-sibling::label[text()='Mã đặt hàng:']]/strong
+${label_ten_khach_hang}                         //div[preceding-sibling::label[text()='Khách hàng:']]/a
+${label_trang_thai}                             //div[preceding-sibling::label[text()='Trạng thái:']]//span[contains(@class,'k-input')]
+${label_giam_gia}                               //td[@class='txtB totalPrice ng-binding' and preceding-sibling::td[text()='Giảm giá phiếu đặt :']]
+${label_tong_cong}                              //td[@class='txtB totalPrice ng-binding' and preceding-sibling::td[text()='Tổng cộng:']]
+${label_khach_da_tra}                           //td[@class='txtB totalPrice ng-binding' and preceding-sibling::td[text()='Khách đã trả:']]
 #thông tin khách hàng trên đơn đặt hàng
