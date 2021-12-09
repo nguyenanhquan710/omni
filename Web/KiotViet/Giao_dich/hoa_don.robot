@@ -20,26 +20,17 @@ Tìm hoá đơn lỗi theo mã hoá đơn
     Wait Until Element Contains    ${label_omni_ma_hd}    ${invoice_code}
 
 Chọn imei trên popup Sync Tiki, Lazada, Shopee, Sendo
-    [Arguments]    ${list_product}    ${list_imei}
-    ${get_pr_id}      Get list product id thr API    ${list_product}
-    FOR       ${item_pr_id}     ${item_list_imei}     IN ZIP      ${get_pr_id}    ${list_imei}
-         ${xp_chon_imei}   StringFormat.Format String    ${button_omni_chon_imei}    ${item_pr_id}
-         wait element and click    ${xp_chon_imei}
-         Chọn nhiều imei cho sản phẩm    ${item_list_imei}
-    END
+    [Documentation]    key này chỉ chọn 1 Imei
+    wait element and click    ${button_chon_imei}
+    wait element and click    ${xpath_imie_dau_tien_trong_list}
+    click element using js    ${button_chon_imei_xong}
+    wait until element is not visible    ${button_chon_imei_xong}
 
-Chọn nhiều imei cho sản phẩm
-    [Arguments]    ${list_imei}
-    Wait Until Page Contains Element    ${button_omni_tim_imei}     20s
-    FOR      ${item_imei}    IN ZIP    ${list_imei}
-         ${xp_imei}     StringFormat.Format String    ${button_omni_imei}    ${item_imei}
-         Click Element    ${xp_imei}
-    END
-    wait element and click    ${button_omni_chon_imei_xong}
 
 Click đồng bộ hoá đơn lỗi
     Click Element    ${button_omni_dongbo_tungdon}
     wait until page finish loading
+    Wait Element And Click     ${button_close_invoice_error}
 
 *** Variables ***
 ${url_hoa_don}                ${URL}/#/Invoices
@@ -50,9 +41,8 @@ ${table_responsive}                          //div[@class="table-responsive"][1]
 ${button_omni_dongbo}                        //i[@class='fas fa-sync-alt']
 ${textbox_omni_search_theo_mahd}             //input[@ng-model="vm.orderCode"][@placeholder="Theo mã hóa đơn"]
 ${label_omni_ma_hd}                         //strong[@class='txt-dark ng-binding']
-${button_omni_chon_imei}    //a[contains(@ng-click,"vm.showpopup({0}")]      #0:id sp
-${button_omni_imei}     //span[contains(text(),'{0}')]
-${button_omni_dongbo_tungdon}   //a[@class='txtGreen fas fa-sync-alt pull-right']
-${button_omni_imei}     //span[contains(text(),'{0}')]
-${button_omni_chon_imei_xong}    //div[@kendo-window='serialtWindow']//i[@class='fa fa-check-square']
-${button_omni_tim_imei}     //div[@class='k-widget k-window k-window-custom k-window-serial kv-window']//input[@id='idTxtSearch']
+${button_omni_dongbo_tungdon}               //a[@title="Đồng bộ lại"]
+${button_chon_imei}                         //a[@class="chooseImei ng-scope"][.="Chọn IMEI"]
+${xpath_imie_dau_tien_trong_list}           (//label[@class="serialChk"]/span)[1]
+${button_chon_imei_xong}                    (//button[@ng-click='close()'][.='Xong'])[last()]
+${button_close_invoice_error}               //span[@class='k-window-title'][.='Đồng bộ Tiki, Lazada, Shopee, Sendo']/following-sibling::div//a[@role='button']
