@@ -65,23 +65,21 @@ Create order Shopee thr API using Shopee Product Sku
     [Return]    ${get_ma_dh_shopee}    ${get_item_id}
 
 Create order Shopee
-    [Arguments]    ${input_shopee}   ${list_product_num}    ${giam_gia_dh}=0
+    [Arguments]    ${input_shopee}   ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${giam_gia_dh}=0
     ${rand_str}       generate random string    10
     ${rand_num}       generate random string    8    [NUMBERS]
     ${ten_kh}       catenate    AUTO_NAME_${rand_str}
     ${dia_chi}      catenate    AUTO_ADDRESS_${rand_str}
     ${phuong_xa}    catenate    AUTO_ADDRESS2_${rand_str}
     ${dien_thoai}   catenate    09${rand_num}
-    ${list_product}   Get Dictionary Keys      ${list_product_num}
-    ${list_num}   Get Dictionary Values      ${list_product_num}
-    ${length}     Get Length    ${list_product}
+    ${length}     Get Length    ${list_sku_san_pham}
     ${data_item}      Create List
     FOR    ${index}      IN RANGE    ${length}
-        ${get_item_id}   ${get_parent_item_id}     ${get_item_sku}    Get item id, parent item id and item sku in Shopee by Shopee Product Sku thr API    ${input_shopee}    ${list_product[${index}]}
+        ${get_item_id}   ${get_parent_item_id}     ${get_item_sku}    Get item id, parent item id and item sku in Shopee by Shopee Product Sku thr API    ${input_shopee}    ${list_sku_san_pham[${index}]}
         IF     '${get_item_id}'=='${get_parent_item_id}'
-            Append To List     ${data_item}     {"itemId":${get_item_id},"itemSku":"${get_item_sku}","variationQuantityPurchased":${list_num[${index}]}}
+            Append To List     ${data_item}     {"itemId":${get_item_id},"itemSku":"${get_item_sku}","variationOriginalPrice": ${list_gia_san_pham[${index}]},"variationQuantityPurchased":${list_so_luong_san_pham[${index}]}}
         ELSE
-            Append To List     ${data_item}     {"itemId":${get_parent_item_id},"itemSku":"${get_item_sku}","variationId":${get_item_id},"variationSku":"${get_item_sku}","variationQuantityPurchased": ${list_num[${index}]}}
+            Append To List     ${data_item}     {"itemId":${get_parent_item_id},"itemSku":"${get_item_sku}","variationId":${get_item_id},"variationSku":"${get_item_sku}","variationOriginalPrice": ${list_gia_san_pham[${index}]},"variationQuantityPurchased": ${list_so_luong_san_pham[${index}]}}
         END
     END
     Log     ${data_item}
