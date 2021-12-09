@@ -26,7 +26,6 @@ Chọn imei trên popup Sync Tiki, Lazada, Shopee, Sendo
     click element using js    ${button_chon_imei_xong}
     wait until element is not visible    ${button_chon_imei_xong}
 
-
 Click đồng bộ hoá đơn lỗi
     Click Element    ${button_omni_dongbo_tungdon}
     wait until page finish loading
