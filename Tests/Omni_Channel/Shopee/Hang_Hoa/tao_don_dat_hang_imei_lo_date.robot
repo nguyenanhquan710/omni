@@ -90,7 +90,7 @@ Tạo đơn hàng và Hoá đơn với hàng Imei case1
     Tạo hoá đơn lỗi trên trang hoá đơn    ${ma_dh}
 #     #bước chọn Imei để đồng bộ thành công hoá đơn lỗi
     Đi đến trang 'hoá đơn'
-    Tìm hoá đơn lỗi    HDSPE_KOL1639045894616    #${ma_hd_kv}
+    Tìm hoá đơn lỗi    ${ma_hd_kv}
     Chọn imei trên popup Sync Tiki, Lazada, Shopee, Sendo
     Click đồng bộ hoá đơn lỗi
     Chờ hoá đơn được tạo thành công    ${ma_hd_kv}
