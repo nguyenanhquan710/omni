@@ -40,7 +40,7 @@ Tạo đơn đặt hàng trên sàn Shopee
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     #Tạo đơn đặt hàng trên sàn shopee với sản phẩm đã liên kết với hàng của KV
     Kiểm tra liên kết hàng hoá giữa sàn và KV    ${ten_san_pham_tren_san_case_oder_1}    ${ten_san_pham_tren_KV_case_oder1}
-    Tạo đơn đặt hàng trên sàn shopee   ${shopee_shop}    ${san_pham_case_order_1}
+    Tạo đơn đặt hàng trên sàn shopee   ${shopee_shop}   ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}
     Chờ đến khi đơn hàng tạo thành công    ${ma_dh_kv}
     #Check trên giao diện
     Đi đến trang 'đặt hàng'
