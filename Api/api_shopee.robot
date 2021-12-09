@@ -79,7 +79,7 @@ Create order Shopee
     FOR    ${index}      IN RANGE    ${length}
         ${get_item_id}   ${get_parent_item_id}     ${get_item_sku}    Get item id, parent item id and item sku in Shopee by Shopee Product Sku thr API    ${input_shopee}    ${list_product[${index}]}
         IF     '${get_item_id}'=='${get_parent_item_id}'
-            Append To List     ${data_item}     {"itemId":${get_item_id},"itemSku":"${get_item_sku}","variationOriginalPrice": 100000,"variationQuantityPurchased":${list_num[${index}]}}
+            Append To List     ${data_item}     {"itemId":${get_item_id},"itemSku":"${get_item_sku}","variationQuantityPurchased":${list_num[${index}]}}
         ELSE
             Append To List     ${data_item}     {"itemId":${get_parent_item_id},"itemSku":"${get_item_sku}","variationId":${get_item_id},"variationSku":"${get_item_sku}","variationQuantityPurchased": ${list_num[${index}]}}
         END
@@ -105,7 +105,14 @@ Create order Shopee
     Log    ${resp1.json()}
     log    ${resp1.status_code}
     Should Be Equal As Strings    ${resp1.status_code}    201
-    [Return]    ${get_ma_dh_shopee}    ${get_item_id}
+    ${info}    create dictionary
+    ...    ten_kh=${ten_kh}
+    ...    dia_chi=${dia_chi}
+    ...    phuong_xa=${phuong_xa}
+    ...    dien_thoai=${dien_thoai}
+    ...    ma_dh_shopee=${get_ma_dh_shopee}
+    ...    item_id=${get_item_id}
+    [Return]    ${info}
 
 Get shopee channel id and identitykey id thr API
     [Arguments]     ${input_shopee}
