@@ -17,6 +17,9 @@ ${ten_san_pham_tren_san_case_oder_1}    Muối sấy Ngọc Yến
 ${sku_san_pham_tren_san_case_oder_1}    MSNY1
 ${ten_san_pham_tren_KV_case_oder1}    auto create_oder_shopee_case1 son moi
 &{san_pham_case_order_1}    MSNY1=1
+@{list_sku_san_pham}        MSNY1
+@{list_so_luong_san_pham}   1
+@{list_gia_san_pham}        100000
 # case 2 tạo hóa đơm
 ${ten_san_pham_KV}    inventoryCase1 vở học sinh
 &{list_prs_num}        TPC001=3
@@ -88,8 +91,26 @@ Tạo đơn đặt hàng cho hàng hóa thường
     Tạo đơn đặt hàng trên sàn shopee   ${shopee_shop}    ${san_pham_case_order_1}
     Chờ đến khi đơn hàng tạo thành công    ${ma_dh_kv}
     Đi đến trang 'đặt hàng'
-    Check kết quả tạo đơn hàng vừa đặt trên trang Giao dịch đặt hàng    ${ma_dh_kv}    ${ten_san_pham_tren_KV_case_oder1}
+    Kiểm tra thông tin đơn hàng trên Kiotviet
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
+
+Tạo đơn đặt hàng cho hàng hóa thường
+    [Tags]    SPE03
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
+    Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
+    Bật tính năng đồng bộ đơn hàng
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
+    Kiểm tra liên kết hàng hoá giữa sàn và KV    ${ten_san_pham_tren_san_case_oder_1}    ${ten_san_pham_tren_KV_case_oder1}
+    Tạo đơn đặt hàng trên sàn shopee    ${shopee_shop}   ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}
+    Update order status cancelled Shopee thr API    ${shopee_shop}   ${ma_dh}    CANCELLED  LOGISTICS_READY
+    Chờ đến khi đơn hàng tạo thành công    ${ma_dh_kv}
+    Đi đến trang 'đặt hàng'
+    Chọn filter 'Đã hủy'
+    Kiểm tra thông tin đơn hàng trên Kiotviet   Đã Hủy
+
+#    [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
 *** Keywords ***
 Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV
@@ -147,13 +168,20 @@ Chờ đến khi đơn hàng tạo thành công
     Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}
 
 Check kết quả tạo đơn hàng vừa đặt trên trang Giao dịch đặt hàng
-    [Arguments]    ${ma_phieu_dat_hang}    ${ten_hang_hoa_tren_KV}
+    [Arguments]    ${ma_dh_kv}      ${ten_hang_hoa_tren_KV}
     FOR    ${i}    IN RANGE    3
-        ${check}    ${results}    run keyword and ignore error    Tìm kiếm đơn hàng theo mã phiếu đặt    ${ma_phieu_dat_hang}
+        ${check}    ${results}    run keyword and ignore error    Tìm kiếm đơn hàng theo mã phiếu đặt    ${ma_dh_kv}
         run keyword if    '${check}'=='PASS'    exit for loop
         sleep    15s
     END
     Should contain    ${results}    ${ten_hang_hoa_tren_KV}
+
+Kiểm tra thông tin đơn hàng trên Kiotviet
+    [Arguments]    ${trang_thai}=Phiếu tạm
+    Tìm kiếm đơn hàng theo mã phiếu đặt     ${ma_dh_kv}
+    Kiểm tra giá trị mã đặt hàng            ${ma_dh_kv}
+    Kiểm tra giá trị tên khách hàng         ${ma_kh}
+    Kiểm tra trạng thái đơn hàng            ${trang_thai}
 
 Liên kết tay sản phẩm trên sàn với sản phẩm KV
     [Arguments]    ${ten_san_pham_tren_san}    ${ten_san_pham_kv}
@@ -164,11 +192,18 @@ Liên kết tay sản phẩm trên sàn với sản phẩm KV
     wait until page finish loading
 
 Tạo đơn đặt hàng trên sàn shopee
-     [Arguments]    ${input_shop_shopee}     ${list_product_num}
-    ${get_ma_dh_shopee}    ${item_id}    Create order Shopee     ${input_shop_shopee}  ${list_product_num}
-    ${ma_dh_kv}   Set Variable    DHSPE_${get_ma_dh_shopee}
+     [Arguments]    ${input_shop_shopee}     ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}
+#    ${get_ma_dh_shopee}    ${item_id}    Create order Shopee     ${input_shop_shopee}  ${list_product_num}
+    ${info}    create order Shopee     ${input_shop_shopee}  ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}
+    ${get_ma_dh_shopee}    get from dictionary    ${info}     ma_dh_shopee
+    ${item_id}             get from dictionary    ${info}     item_id
+    ${ten_kh}             get from dictionary    ${info}     ten_kh
+    ${ma_dh_kv}   Catenate    DHSPE_${get_ma_dh_shopee}
+    ${ma_kh}      Catenate    KHSPE${get_ma_dh_shopee} - ${ten_kh}
+    set test variable   ${ma_dh}        ${get_ma_dh_shopee}
     set test variable   ${ma_dh_kv}     ${ma_dh_kv}
-    set test variable   ${get_item_id}     ${item_id}
+    set test variable   ${get_item_id}  ${item_id}
+    set test variable   ${ma_kh}        ${ma_kh}
 
 Check kết quả Tạo đơn đặt hàng trên sàn shopee với sản phẩm chưa có liên kết với hàng của KV
     [Arguments]    ${ma_dh_kv}    ${item_id}
