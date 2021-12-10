@@ -1409,6 +1409,13 @@ Assert order exist succeed
     ${get_id_order}    Get data from API    ${endpoint_order}    ${jsonpath_id_order}
     Should Not Be Equal As Numbers    ${get_id_order}     0
 
+Assert values by status
+    [Documentation]    #1 : Phiếu tạm, 2: Đang giao hàng, 3: Hoàn thành, 4: Đã hủy
+    [Arguments]     ${ma_dh_kv}      ${input_trangthai_dathang}
+    ${get_ma_kh_in_dh_af_execute}    ${get_TTDH_in_dh_af_execute}    ${get_tongtienhang_in_dh_af_exxecute}    ${get_khachdatra_in_dh_af_execute}    ${get_giamgia_in_dh_af_execute}    ${get_tongcong_in_dh_af_execute}    ${get_ghichu_in_dh_af_execute}
+    ...    Get order info incase discount by order code    ${ma_dh_kv}
+    Should Be Equal As Numbers    ${get_TTDH_in_dh_af_execute}    ${input_trangthai_dathang}
+
 Get delivery order info thr API
     [Arguments]    ${input_ma_dh}
     [Timeout]    3 minutes

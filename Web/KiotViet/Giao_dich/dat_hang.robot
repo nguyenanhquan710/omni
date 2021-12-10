@@ -12,6 +12,16 @@ Library         ../../../Common/Lib/number.py
 
 Tìm kiếm đơn hàng theo mã phiếu đặt
     [Arguments]    ${ma_phieu_dat_hang}
+    FOR    ${i}    IN RANGE    10
+        ${display}     run keyword and return status       wait until element is visible    (${button_huy_lien_ket_tren_thiet_lap})[1]
+        exit for loop if    '${display}'!='True'
+        run keyword if
+        ...     '${display}'=='True'
+        ...     run keywords
+        ...     click element    (${button_huy_lien_ket_tren_thiet_lap})[1]
+        ...     AND
+        ...     wait until page finish loading
+    END
     Wait Element And Input Text    ${textbox_tim_kiem_phieu_dat_hang}    ${ma_phieu_dat_hang}
     press keys    ${textbox_tim_kiem_phieu_dat_hang}    ENTER
     wait until element is visible    //strong[@class='ng-binding'][text()='${ma_phieu_dat_hang}']    timeout=10s
@@ -40,20 +50,64 @@ Kiểm tra giá trị tên khách hàng
     ${text}     wait element and get text    ${label_ten_khach_hang}
     should be equal as strings     ${text}      ${ten_kh}
 
+Kiểm tra giá trị người nhận
+    [Arguments]    ${nguoi_nhan}
+    ${text}     get inner text     ${label_nguoi_nhan}
+    should be equal as strings     ${text}      ${nguoi_nhan}
+
+Kiểm tra giá trị điện thoại
+    [Arguments]    ${dien_thoai}
+    ${text}     get inner text    ${label_dien_thoai}
+    should be equal as strings     ${text}      ${dien_thoai}
+
+Kiểm tra giá trị địa chỉ
+    [Arguments]    ${dia_chi}
+    ${text}     get inner text    ${label_dia_chi}
+    should be equal as strings     ${text}      ${dia_chi}
+
+Kiểm tra giá trị khu vực
+    [Arguments]    ${khu_vuc}
+    ${text}     get inner text    ${label_khu_vuc}
+    should be equal as strings     ${text}      ${khu_vuc}
+
+Kiểm tra giá trị phường xã
+    [Arguments]    ${phuong_xa}
+    ${text}     get inner text    ${label_phuong_xa}
+    should be equal as strings     ${text}      ${phuong_xa}
+
 Kiểm tra trạng thái đơn hàng
     [Arguments]    ${trang_thai}
-    ${text}     wait element and get text    ${label_trang_thai}
+    ${text}    get inner text    ${label_trang_thai}
     should be equal as strings     ${text}      ${trang_thai}
+
+Kiểm tra tổng số lượng của đơn hàng
+    [Arguments]    ${tong_so_luong}
+    ${text}     wait element and get text    ${label_tong_so_luong}
+    should be equal as strings     ${text}      ${tong_so_luong}
+
+Kiểm tra tổng tiền hàng của đơn hàng
+    [Arguments]    ${tong_tien_hang}
+    ${tong_tien_hang}  format vnd price    ${tong_tien_hang}
+    ${text}     wait element and get text    ${label_tong_tien_hang}
+    should be equal as strings     ${text}      ${tong_tien_hang}
+
+Kiểm tra giảm giá của đơn hàng
+    [Arguments]    ${giam_gia}
+    ${giam_gia}  format vnd price    ${giam_gia}
+    ${text}     wait element and get text    ${label_giam_gia_phieu_dat}
+    should be equal as strings     ${text}      ${giam_gia}
 
 Kiểm tra tổng giá của đơn hàng
     [Arguments]    ${tong_gia}
+    ${tong_gia}  format vnd price    ${tong_gia}
     ${text}     wait element and get text    ${label_tong_cong}
     should be equal as strings     ${text}      ${tong_gia}
 
 Kiểm tra số tiền khách đã trả của đơn hàng
-    [Arguments]    ${ten_kh}
+    [Arguments]    ${tien_kh}
+    ${tien_kh}  format vnd price    ${tien_kh}
     ${text}     wait element and get text    ${label_khach_da_tra}
-    should be equal as strings     ${text}      ${ten_kh}
+    should be equal as strings     ${text}      ${tien_kh}
 
 Kiểm tra thông tin số lượng đặt hàng, tiền hàng
     [Arguments]    ${ten_hang}    ${so_luong}    ${don_gia}    ${giam_gia}=0
@@ -73,6 +127,21 @@ Kiểm tra thông tin số lượng đặt hàng, tiền hàng
     ${tong_don_gia}    evaluate     ${don_gia}-${giam_gia}
     ${tong_don_gia}    format price    ${tong_don_gia}
     should be equal as strings    ${tong_tien}    ${tong_don_gia}
+
+Kiểm tra danh sách hàng hóa trong đơn hàng
+    [Arguments]    ${list_ma_hang}  ${list_ten_hang}  ${list_so_luong}  ${list_don_gia}  ${list_giam_gia}  ${list_gia_ban}  ${list_thanh_tien}
+    ${length}   get length    ${list_ma_hang}
+    FOR    ${index}      IN RANGE    ${length}
+        ${don_ban}       format vnd price    ${list_don_gia[${index}]}
+        ${gia_ban}       format vnd price    ${list_gia_ban[${index}]}
+        ${thanh_tien}    format vnd price    ${list_thanh_tien[${index}]}
+        wait until page contains element    //td[preceding-sibling::td/a[text()='${list_ma_hang[${index}]}'] and text()='${list_ten_hang[${index}]}' and position()=(//th[@data-title='Tên hàng']/@data-index)+1]
+        wait until page contains element    //td[preceding-sibling::td/a[text()='${list_ma_hang[${index}]}'] and text()='${list_so_luong[${index}]}/' and position()=(//th[@data-title='Số lượng']/@data-index)+1]
+        wait until page contains element    //td[preceding-sibling::td/a[text()='${list_ma_hang[${index}]}'] and text()='${don_ban}' and position()=(//th[@data-title='Đơn giá']/@data-index)+1]
+        wait until page contains element    //td[preceding-sibling::td/a[text()='${list_ma_hang[${index}]}'] and text()='${list_giam_gia[${index}]}' and position()=(//div[@id='tblsub']//th[@data-title='Giảm giá']/@data-index)+1]
+        wait until page contains element    //td[preceding-sibling::td/a[text()='${list_ma_hang[${index}]}'] and text()='${gia_ban}' and position()=(//div[@id='tblsub']//th[@data-title='Giá bán']/@data-index)+1]
+        wait until page contains element    //td[preceding-sibling::td/a[text()='${list_ma_hang[${index}]}'] and text()='${thanh_tien}' and position()=(//div[@id='tblsub']//th[@data-title='Thành tiền']/@data-index)+1]
+    END
 
 *** Variables ***
 ${url_giao_dich_dat_hang}                       ${web_url}/#/Orders
@@ -94,8 +163,15 @@ ${xpath_giam_gia_phieu_dat}                     //td[.="Giảm giá phiếu đ�
 ${xpath_tong_so_tien}                           //td[.="Tổng cộng:"]/following-sibling::td/following-sibling::td
 ${label_ma_dat_hang}                            //div[preceding-sibling::label[text()='Mã đặt hàng:']]/strong
 ${label_ten_khach_hang}                         //div[preceding-sibling::label[text()='Khách hàng:']]/a
-${label_trang_thai}                             //div[preceding-sibling::label[text()='Trạng thái:']]//span[contains(@class,'k-input')]
-${label_giam_gia}                               //td[@class='txtB totalPrice ng-binding' and preceding-sibling::td[text()='Giảm giá phiếu đặt :']]
-${label_tong_cong}                              //td[@class='txtB totalPrice ng-binding' and preceding-sibling::td[text()='Tổng cộng:']]
-${label_khach_da_tra}                           //td[@class='txtB totalPrice ng-binding' and preceding-sibling::td[text()='Khách đã trả:']]
+${label_trang_thai}                             //div[preceding-sibling::label[text()='Trạng thái:'] and @ng-show='!enabledEditStatus']
+${label_nguoi_nhan}                             //div[preceding-sibling::label[text()='Người nhận:']]/span
+${label_dien_thoai}                             //div[preceding-sibling::label[text()='Điện thoại:']]/span
+${label_dia_chi}                                //div[preceding-sibling::label[text()='Địa chỉ:']]/span
+${label_khu_vuc}                                //div[preceding-sibling::label[text()='Khu vực']]/span
+${label_phuong_xa}                              //div[preceding-sibling::label[text()='Phường xã']]/span
+${label_tong_so_luong}                          //td[@class='txtB totalPrice ng-binding' and preceding-sibling::td[contains(text(),'Tổng số lượng')]]
+${label_tong_tien_hang}                         //td[@class='txtB totalPrice ng-binding' and preceding-sibling::td[contains(text(),'Tổng tiền hàng')]]
+${label_giam_gia_phieu_dat}                     //td[@class='txtB totalPrice ng-binding' and preceding-sibling::td[contains(text(),'Giảm giá phiếu đặt')]]
+${label_tong_cong}                              //td[@class='txtB totalPrice ng-binding' and preceding-sibling::td[contains(text(),'Tổng cộng')]]
+${label_khach_da_tra}                           //td[@class='txtB totalPrice ng-binding' and preceding-sibling::td[contains(text(),'Khách đã trả')]]
 #thông tin khách hàng trên đơn đặt hàng
