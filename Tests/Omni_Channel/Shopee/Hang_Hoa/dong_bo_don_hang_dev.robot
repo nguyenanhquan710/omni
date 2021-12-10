@@ -2,6 +2,7 @@
 Resource           ../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource           ../../../../Web/KiotViet/dang_nhap.robot
 Resource           ../../../../Web/KiotViet/Giao_dich/dat_hang.robot
+Resource           ../../../../Web/KiotViet/Giao_dich/hoa_don.robot
 Resource           ../../../../Api/api_hanghoa.robot
 Resource           ../../../../Api/api_shopee.robot
 Resource           ../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
@@ -12,51 +13,92 @@ Suite Setup           Get BearerToken as suite variable    admin
 #Suite Teardown        Close all browsers
 
 *** Variables ***
-#case 1 tạo đơn đặt hàng
-${ten_san_pham_tren_san_case_oder_1}    Muối sấy Ngọc Yến
-${sku_san_pham_tren_san_case_oder_1}    MSNY1
-${ten_san_pham_tren_KV_case_oder1}      auto create_oder_shopee_case1 son moi
-&{san_pham_case_order_1}                MSNY1=1
-@{list_ten_san_pham_tren_san}           Muối sấy Ngọc Yến   Nắp cốc silicon
-@{list_sku_san_pham}                    MSNY1  SP003035
-@{list_ma_hang_tren_kv}                 taoDonHangShopee147     TP142
-@{list_ten_san_pham_tren_kv}            auto create_oder_shopee_case1 son moi   Bộ Kem Chống Nắng Không Gây Nhờn Rít La
-@{list_so_luong_san_pham}               1  2
-@{list_don_gia_san_pham}                100000  150000
-@{list_gia_ban_san_pham}                100000  150000
-@{list_giam_gia_san_pham}               0  0
-@{list_thanh_tien}                      100000  300000
-${giam_gia}                             0
-# case 2 tạo hóa đơm
-${ten_san_pham_KV}    inventoryCase1 vở học sinh
-&{list_prs_num}        TPC001=3
-@{list_shopee}     SHIPPED   TO_CONFIRM_RECEIVE     CANCELLED
-#case 3 đồng bộ đơn hàng qua danh sách đơn lỗi
-${ten_san_pham_tren_san_oder_erorr}     new product
+@{list_ten_san_pham_tren_san}                       Muối sấy Ngọc Yến   Bánh đậu xanh
+@{list_sku_san_pham}                                MSNY1   bbbbb
+@{list_ma_hang_tren_kv}                             taoDonHangShopee147     TP142
+@{list_ten_san_pham_tren_kv}                        auto create_oder_shopee_case1 son moi   Bộ Kem Chống Nắng Không Gây Nhờn Rít La
+@{list_so_luong_san_pham}                           1  2
+@{list_don_gia_san_pham}                            100000  150000
+@{list_gia_ban_san_pham}                            100000  150000
+@{list_giam_gia_san_pham}                           0  0
+@{list_thanh_tien}                                  100000  300000
+${giam_gia}                                         1000
+
+${ten_san_pham_KV}                                  inventoryCase1 vở học sinh
+&{list_prs_num}                                     TPC001=3
+@{list_shopee}                                      SHIPPED   TO_CONFIRM_RECEIVE     CANCELLED
+
+${ten_san_pham_tren_san_oder_erorr}                 new product
 @{list_ma_SKU_sna_pham_tren_san_case_oder_error}    SPT002
-@{list_so_luong_san_pham_case_oder_erorr}    2
-@{list_gia_san_pham_case_oder_erorr}    100000
-${ten_san_pham_KV_case_invoice}    Auto oder erorr case nước hoa
+@{list_so_luong_san_pham_case_oder_erorr}           2
+@{list_gia_san_pham_case_oder_erorr}                100000
+${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước hoa
 
 *** Test Cases ***
-Tạo đơn đặt hàng trên sàn Shopee
-    [Tags]    shopee_Synch_Case1    song_chet_dev
-    [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+Test
+    [Tags]    test
+    should be equal as numbers    1     1
+
+Test 2
+    [Tags]    test
+    should be equal as numbers    1     2
+
+Tạo đơn đặt hàng cho hàng hóa thường
+    [Tags]    SPE01     song_chet_dev
+    Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
-    Chọn tích hợp kênh bán theo tên sàn TMDT                            Shopee
-    Mở menu cập nhật kết nối sàn giao dịch                              ${shopee_shop}
+    Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
+    Mở menu cập nhật kết nối sàn giao dịch                          ${shopee_shop}
     Bật tính năng đồng bộ đơn hàng
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Kiểm tra liên kết hàng hoá giữa sàn và KV                           ${list_ten_san_pham_tren_san}    ${list_ten_san_pham_tren_kv}
-    Tạo đơn đặt hàng trên sàn shopee                                    ${shopee_shop}   ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_ban_san_pham}
-    Chờ đến khi đơn hàng tạo thành công                                 ${ma_dh_kv}
+    Kiểm tra liên kết hàng hoá giữa sàn và KV                       ${list_ten_san_pham_tren_san}    ${list_ten_san_pham_tren_kv}
+    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}   ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_ban_san_pham}    ${giam_gia}
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
     Đi đến trang 'đặt hàng'
-    Check kết quả tạo đơn hàng vừa đặt trên trang Giao dịch đặt hàng    ${ma_dh_kv}    ${ten_san_pham_tren_KV_case_oder1}
+    Tìm kiếm đơn hàng theo mã phiếu đặt                             ${ma_dh_kv}
+    Kiểm tra thông tin đơn hàng trên Kiotviet
+    [Teardown]    run keywords    Delete order frm Order code       ${ma_dh_kv}    AND    close all browsers
+
+Tạo đơn đặt hàng cho hàng hóa thường
+    [Tags]    SPE03
+    Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
+    Mở menu cập nhật kết nối sàn giao dịch                          ${shopee_shop}
+    Bật tính năng đồng bộ đơn hàng
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
+    Kiểm tra liên kết hàng hoá giữa sàn và KV                       ${list_ten_san_pham_tren_san}    ${list_ten_san_pham_tren_kv}
+    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}   ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_ban_san_pham}    ${giam_gia}
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
+    Update order status cancelled Shopee thr API                    ${shopee_shop}   ${ma_dh}    CANCELLED  LOGISTICS_READY
+    Chờ đến khi đơn hàng thay đổi trạng thái                        ${ma_dh_kv}      2
+    Đi đến trang 'đặt hàng'
+    Tìm kiếm đơn hàng theo mã phiếu đặt                             ${ma_dh_kv}
+    Kiểm tra thông tin đơn hàng trên Kiotviet                       Đã hủy
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
+
+Tạo hóa đơn cho hàng hóa thường
+    [Tags]    SPE04
+    Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
+    Mở menu cập nhật kết nối sàn giao dịch                          ${shopee_shop}
+    Bật tính năng đồng bộ đơn hàng
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
+    Kiểm tra liên kết hàng hoá giữa sàn và KV                       ${list_ten_san_pham_tren_san}    ${list_ten_san_pham_tren_kv}
+    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}   ${list_sku_san_pham}   ${list_so_luong_san_pham}    ${list_gia_ban_san_pham}    ${giam_gia}
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
+    Thay đổi trạng thái hóa đơn                                     ${shopee_shop}   ${ma_dh}    READY_TO_SHIP  LOGISTICS_REQUEST_CREATED
+    Chờ đến khi đơn hàng thay đổi trạng thái                        ${ma_dh_kv}      3
+    Đi đến trang 'hoá đơn'
+    Chọn filter 'Đã hủy'
+    Tìm kiếm đơn hàng theo mã phiếu đặt                             ${ma_hd}
+    Kiểm tra thông tin đơn hàng trên Kiotviet                       Đã hủy
+#    [Teardown]    run keywords    Delete order frm Order code       ${ma_dh_kv}    AND    close all browsers
 
 Tạo hoá đơn cho sản phẩm thường
     [Tags]    shopee_Synch_Case2    song_chet_dev
-     Đi đến 'Thiết lập cửa hàng'
+    Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
     Bật tính năng đồng bộ đơn hàng
@@ -97,41 +139,6 @@ Tạo hoá đơn cho sản phẩm thường
     Check kết quả tạo đơn hàng vừa đặt trên trang Giao dịch đặt hàng    ${ma_dh_kv}    ${ten_san_pham_KV_case_invoice}
     [Teardown]    run keywords    Xoá liên kết hàng hoá    ${ten_san_pham_tren_san_oder_erorr}    AND    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
-Tạo đơn đặt hàng cho hàng hóa thường
-    [Tags]    SPE01
-    Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
-    Đi đến 'Thiết lập cửa hàng'
-    Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
-    Mở menu cập nhật kết nối sàn giao dịch                          ${shopee_shop}
-    Bật tính năng đồng bộ đơn hàng
-    Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Kiểm tra liên kết hàng hoá giữa sàn và KV                       ${list_ten_san_pham_tren_san}    ${list_ten_san_pham_tren_kv}
-    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}   ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_ban_san_pham}
-    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
-    Đi đến trang 'đặt hàng'
-    Tìm kiếm đơn hàng theo mã phiếu đặt                             ${ma_dh_kv}
-    Kiểm tra thông tin đơn hàng trên Kiotviet
-    [Teardown]    run keywords    Delete order frm Order code       ${ma_dh_kv}    AND    close all browsers
-
-Tạo đơn đặt hàng cho hàng hóa thường
-    [Tags]    SPE03
-    Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
-    Đi đến 'Thiết lập cửa hàng'
-    Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
-    Mở menu cập nhật kết nối sàn giao dịch                          ${shopee_shop}
-    Bật tính năng đồng bộ đơn hàng
-    Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Kiểm tra liên kết hàng hoá giữa sàn và KV                       ${list_ten_san_pham_tren_san}    ${list_ten_san_pham_tren_kv}
-    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}   ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_ban_san_pham}
-    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
-    Update order status cancelled Shopee thr API                    ${shopee_shop}   ${ma_dh}    CANCELLED  LOGISTICS_READY
-    Chờ đến khi đơn hàng hủy thành công                             ${ma_dh_kv}
-    Đi đến trang 'đặt hàng'
-    Chọn filter 'Đã hủy'
-    Tìm kiếm đơn hàng theo mã phiếu đặt                             ${ma_dh_kv}
-    Kiểm tra thông tin đơn hàng trên Kiotviet                       Đã hủy
-    [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
-
 *** Keywords ***
 Chờ đến khi hoá đơn được tạo thành công
     [Arguments]    ${ma_dh}
@@ -149,6 +156,10 @@ Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV
     ${check}    run keyword and return status    should contain     ${check_text}    Chọn hàng liên kết
     run keyword if     '${check}'=='False'    Xóa tất cả liên kết hàng hóa kiotviet đã liên kết
     Đóng menu danh sách hàng liên kết
+
+Thay đổi trạng thái hóa đơn
+    [Arguments]     ${shopee_shop}  ${input_ma_dh}  ${input_order_status}  ${logistics_status}
+    Update order status cancelled Shopee thr API          ${shopee_shop}   ${input_ma_dh}    ${input_order_status}  ${logistics_status}
 
 Kiểm tra liên kết hàng hoá giữa sàn và KV
     [Arguments]     ${list_san_pham_san}    ${list_san_pham_kv}
@@ -200,9 +211,9 @@ Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
     Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}
 
-Chờ đến khi đơn hàng hủy thành công
+Chờ đến khi đơn hàng thay đổi trạng thái
     [Arguments]    ${ma_dh_kv}     ${trang_thai}=4
-    Wait Until Keyword Succeeds    10x    30s    Assert values by status    ${ma_dh_kv}     4
+    Wait Until Keyword Succeeds    10x    30s    Assert values by status    ${ma_dh_kv}     ${trang_thai}
 
 Check kết quả tạo đơn hàng vừa đặt trên trang Giao dịch đặt hàng
     [Arguments]    ${ma_dh_kv}      ${ten_hang_hoa_tren_KV}
@@ -255,17 +266,19 @@ Liên kết tay sản phẩm trên sàn với sản phẩm KV
 
 Tạo đơn đặt hàng trên sàn shopee
     [Arguments]    ${input_shop_shopee}     ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}     ${giam_gia}
-    ${info}    create order Shopee     ${input_shop_shopee}  ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${giam_gia}
+    ${info}    create order Shopee     ${input_shop_shopee}  ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}
     ${get_ma_dh_shopee}     get from dictionary    ${info}     ma_dh_shopee
     ${item_id}              get from dictionary    ${info}     item_id
     ${ten_kh}               get from dictionary    ${info}     ten_kh
     ${dien_thoai}           get from dictionary    ${info}     dien_thoai
     ${dia_chi}              get from dictionary    ${info}     dia_chi
     ${phuong_xa}            get from dictionary    ${info}     phuong_xa
-    ${ma_dh_kv}   Catenate    DHSPE_${get_ma_dh_shopee}
-    ${ma_kh}      Catenate    KHSPE${get_ma_dh_shopee} - ${ten_kh}
+    ${ma_dh_kv}   catenate    DHSPE_${get_ma_dh_shopee}
+    ${ma_kh}      catenate    KHSPE${get_ma_dh_shopee} - ${ten_kh}
+    ${ma_hd}      catenate    HDSPE_${get_ma_dh_shopee}
     set test variable   ${ma_dh}        ${get_ma_dh_shopee}
     set test variable   ${ma_dh_kv}     ${ma_dh_kv}
+    set test variable   ${ma_hd}        ${ma_hd}
     set test variable   ${get_item_id}  ${item_id}
     set test variable   ${ma_kh}        ${ma_kh}
     set test variable   ${ten_kh}       ${ten_kh}
