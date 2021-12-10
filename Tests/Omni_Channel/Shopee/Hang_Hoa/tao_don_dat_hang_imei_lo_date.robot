@@ -9,30 +9,34 @@ Resource           ../../../../Api/api_access.robot
 Resource           ../../../../Api/api_mhbh_dathang.robot
 Resource           ../../../../Common/Lib/common_keywords.robot
 Resource           ../../../../Web/KiotViet/Giao_dich/hoa_don.robot
-Library            String.py
 Suite Setup           Get BearerToken as suite variable    admin
 Suite Teardown        Close all browsers
 
 *** Variables ***
 #case 1 tạo đơn đặt hàng với hàng lodate
-${ten_san_pham_tren_san_case_oder_1}    Sữa rửa mặt 146887
-@{list_sku_san_pham_tren_san_case_oder_1}    SP00909146887
-${ten_san_pham_tren_KV_case_oder1}    Tạo đơn hàng lodate shopee sản phẩm 1
-@{list_so_luong_dat_hang_case_1}    1
-@{list_gia_san_pham_case_1}    30000
+${ten_san_pham_tren_san_case_lodate}    Sữa rửa mặt 146887
+@{list_sku_san_pham_tren_san_case_lodate}    SP00909146887
+######### check thông tin tạo đơn hàng case lodate
+@{list_ma_hang_tren_kv_case_lodate}    lodateCreateOder457
+@{list_ten_san_pham_tren_kv_case_lodate}    Tạo đơn hàng lodate shopee sản phẩm 1
+@{list_so_luong_san_pham_case_lodate}    1
+@{list_don_gia_san_pham_case_lodate}     30000
+@{list_giam_gia_san_pham_case_lodate}     0
+@{list_gia_ban_san_pham_case_lodate}     30000
+@{list_thanh_tien_case_lodate}           30000
 # case 2 tạo đơn đặt hàng imie
-${ten_san_pham_KV_case_oder_2}    tạo đơn hàng imei auto case oder hoặc invoces          # Chú ý số lượng tồn kho hàng imie
-@{list_so_luong_dat_hang_case_2}        1
-@{list_gia_san_pham_case_2}      25000
-${ten_san_pham_tren_san_case_oder_2}    tất chân cho bé nam
-@{list_sku_san_pham_tren_san_case_oder_2}    SKU94410281
-@{list_ma_hang_hoa_kv_case_oder_2}    hangimei4788
-#${list_product_KV_invoice_case2}
-#${imei_inlist_KV_invoice_case2}
+${ten_san_pham_tren_san_case_Imei}    tất chân cho bé nam
+@{list_sku_san_pham_tren_san_case_Imei}    SKU94410281
+########### check thông tin tạo đơn hàng case Imei
+@{list_ma_hang_tren_kv_case_Imei}    hangimei4788    # Chú ý số lượng tồn kho hàng imie
+@{list_ten_san_pham_tren_kv_case_Imei}    tạo đơn hàng imei auto case oder hoặc invoces
+@{list_so_luong_san_pham_case_Imei}    1
+@{list_don_gia_san_pham_case_Imei}     25000
+@{list_giam_gia_san_pham_case_Imei}     0
+@{list_gia_ban_san_pham_case_Imei}     25000
+@{list_thanh_tien_case_Imei}           25000
 #case 3 đồng bộ đơn hàng qua danh sách đơn lỗi
-${ten_san_pham_tren_san_oder_erorr}     new product
-&{san_pham_case_invoice}     SPT002=2
-${ten_san_pham_KV_case_invoice}    Auto oder erorr case nước hoa
+
 *** Test Cases ***
 Tạo đơn đặt hàng trên sàn Shopee với hàng lodate
     [Documentation]    TẠO ĐƠN ĐẶT HÀNG
@@ -44,13 +48,15 @@ Tạo đơn đặt hàng trên sàn Shopee với hàng lodate
     Bật tính năng đồng bộ đơn hàng
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     #Tạo đơn đặt hàng trên sàn shopee với sản phẩm đã liên kết với hàng của KV
-    Kiểm tra liên kết hàng hoá giữa sàn và KV    ${ten_san_pham_tren_san_case_oder_1}    ${ten_san_pham_tren_KV_case_oder1}
-    Tạo đơn đặt hàng trên sàn shopee    ${shopee_shop}     ${list_sku_san_pham_tren_san_case_oder_1}     ${list_so_luong_dat_hang_case_1}    ${list_gia_san_pham_case_1}
+    Kiểm tra liên kết hàng hoá giữa sàn và KV    ${ten_san_pham_tren_san_case_lodate}    ${list_ten_san_pham_tren_kv_case_lodate}[0]
+    Tạo đơn đặt hàng trên sàn shopee    ${shopee_shop}     ${list_sku_san_pham_tren_san_case_lodate}     ${list_so_luong_san_pham_case_lodate}    ${list_don_gia_san_pham_case_lodate}
     Chờ đến khi đơn hàng tạo thành công    ${ma_dh_kv}
     #Check trên giao diện
     Đi đến trang 'đặt hàng'
-    Check kết quả tạo đơn hàng vừa đặt trên trang Giao dịch đặt hàng    ${ma_dh_kv}    ${ten_san_pham_tren_KV_case_oder1}
-    Kiểm tra thông tin đơn hàng    ${ma_dh_kv}    ${list_gia_san_pham_case_1}[0]    0
+    Tìm kiếm đơn hàng theo mã phiếu đặt    ${ma_dh_kv}
+    Kiểm tra thông tin đơn hàng trên Kiotviet    ${list_ma_hang_tren_kv_case_lodate}    ${list_ten_san_pham_tren_kv_case_lodate}
+    ...    ${list_so_luong_san_pham_case_lodate}    ${list_don_gia_san_pham_case_lodate}    ${list_giam_gia_san_pham_case_lodate}
+    ...    ${list_gia_ban_san_pham_case_lodate}    ${list_thanh_tien_case_lodate}
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
 Tạo đơn đặt hàng trên sàn Shopee với hàng Imei
@@ -63,13 +69,15 @@ Tạo đơn đặt hàng trên sàn Shopee với hàng Imei
     Bật tính năng đồng bộ đơn hàng
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     #Tạo đơn đặt hàng trên sàn shopee với sản phẩm đã liên kết với hàng của KV
-    Kiểm tra liên kết hàng hoá giữa sàn và KV    ${ten_san_pham_tren_san_case_oder_2}    ${ten_san_pham_KV_case_oder_2}
-    Tạo đơn đặt hàng trên sàn shopee   ${shopee_shop}     ${list_sku_san_pham_tren_san_case_oder_2}     ${list_so_luong_dat_hang_case_2}    ${list_gia_san_pham_case_2}
+    Kiểm tra liên kết hàng hoá giữa sàn và KV    ${ten_san_pham_tren_san_case_imei}    ${list_ten_san_pham_tren_kv_case_Imei}[0]
+    Tạo đơn đặt hàng trên sàn shopee   ${shopee_shop}     ${list_sku_san_pham_tren_san_case_imei}     ${list_so_luong_san_pham_case_Imei}    ${list_don_gia_san_pham_case_Imei}
     Chờ đến khi đơn hàng tạo thành công    ${ma_dh_kv}
     #Check trên giao diện
     Đi đến trang 'đặt hàng'
-    Check kết quả tạo đơn hàng vừa đặt trên trang Giao dịch đặt hàng    ${ma_dh_kv}    ${ten_san_pham_KV_case_oder_2}
-    Kiểm tra thông tin đơn hàng    ${ma_dh_kv}    ${list_gia_san_pham_case_2}[0]   0
+    Tìm kiếm đơn hàng theo mã phiếu đặt    ${ma_dh_kv}
+    Kiểm tra thông tin đơn hàng trên Kiotviet    ${list_ma_hang_tren_kv_case_Imei}    ${list_ten_san_pham_tren_kv_case_Imei}
+    ...    ${list_so_luong_san_pham_case_Imei}    ${list_don_gia_san_pham_case_Imei}    ${list_giam_gia_san_pham_case_Imei}
+    ...    ${list_gia_ban_san_pham_case_Imei}    ${list_thanh_tien_case_Imei}
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
 Tạo đơn hàng và Hoá đơn với hàng Imei case1
@@ -82,12 +90,12 @@ Tạo đơn hàng và Hoá đơn với hàng Imei case1
     Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
     Bật tính năng đồng bộ đơn hàng
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    #Tạo đơn đặt hàng trên sàn shopee với sản phẩm đã liên kết với hàng của KV nếu sản phẩm trên sàn chưa liên kết thì đơn đặt hàng sẽ nằm trong danh sách đơn lỗi
-    Kiểm tra liên kết hàng hoá giữa sàn và KV    ${ten_san_pham_tren_san_case_oder_2}    ${ten_san_pham_KV_case_oder_2}
-    Tạo đơn đặt hàng trên sàn shopee   ${shopee_shop}    ${list_sku_san_pham_tren_san_case_oder_2}     ${list_so_luong_dat_hang_case_2}    ${list_gia_san_pham_case_2}
+    #Tạo đơn đặt hàng trên sàn shopee với sản phẩm đã liên kết với hàng của KV
+    Kiểm tra liên kết hàng hoá giữa sàn và KV    ${ten_san_pham_tren_san_case_imei}    ${list_ten_san_pham_tren_kv_case_Imei}[0]
+    Tạo đơn đặt hàng trên sàn shopee   ${shopee_shop}     ${list_sku_san_pham_tren_san_case_imei}     ${list_so_luong_san_pham_case_Imei}    ${list_don_gia_san_pham_case_Imei}
     Chờ đến khi đơn hàng tạo thành công    ${ma_dh_kv}
     Chuyển trạng thái đơn hàng    ${shopee_shop}    ${ma_dh}    READY_TO_SHIP   LOGISTICS_READY
-    Tạo hoá đơn lỗi trên trang hoá đơn    ${ma_dh}
+    Chờ hoá đơn được tạo thành công    ${ma_dh}
      #bước chọn Imei để đồng bộ thành công hoá đơn lỗi
     Đi đến trang 'hoá đơn'
     Tìm hoá đơn lỗi    ${ma_hd_kv}
@@ -97,9 +105,9 @@ Tạo đơn hàng và Hoá đơn với hàng Imei case1
     Tìm kiếm hoá đơn trên trang 'Hoá đơn'    ${ma_hd_kv}
     [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
 
-Tạo đơn hàng và hoá đơn với hàng lodate case1
+Tạo đơn hàng và hoá đơn với hàng lodate case 1
     [Documentation]    TẠO hoá đơn khi bật chức năng tự động chọn hàng lô date khi tạo hoá đơn, hoá đơn được tạo sẽ vào danh sách đơn thành công
-    [Tags]    shopee_Synch_Lodate_Case1    song_chet_dev
+    [Tags]    shopee_Synch_Lodate_Case3    song_chet_dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
@@ -108,18 +116,18 @@ Tạo đơn hàng và hoá đơn với hàng lodate case1
     Click bật chức năng tự động chọn hàng lô date khi tạo hoá đơn
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     #Tạo đơn đặt hàng trên sàn shopee với sản phẩm đã liên kết với hàng của KV
-    Kiểm tra liên kết hàng hoá giữa sàn và KV    ${ten_san_pham_tren_san_case_oder_1}    ${ten_san_pham_tren_KV_case_oder1}
-    Tạo đơn đặt hàng trên sàn shopee    ${shopee_shop}     ${list_sku_san_pham_tren_san_case_oder_1}     ${list_so_luong_dat_hang_case_1}    ${list_gia_san_pham_case_1}
+    Kiểm tra liên kết hàng hoá giữa sàn và KV    ${ten_san_pham_tren_san_case_lodate}    ${list_ten_san_pham_tren_kv_case_lodate}[0]
+    Tạo đơn đặt hàng trên sàn shopee    ${shopee_shop}     ${list_sku_san_pham_tren_san_case_lodate}     ${list_so_luong_san_pham_case_lodate}    ${list_don_gia_san_pham_case_lodate}
     Chờ đến khi đơn hàng tạo thành công    ${ma_dh_kv}
     Chuyển trạng thái đơn hàng    ${shopee_shop}    ${ma_dh}    SHIPPED    LOGISTICS_READY
-#     Wait Until Keyword Succeeds    10x    30s    Assert invoice omni succeed   ${ma_hd_kv}
-     Đi đến trang 'hoá đơn'
-     Check kết quả tạo hoá đơn hàng lodate    ${ma_hd_kv}
+#    Chờ hoá đơn được tạo thành công   ${ma_hd_kv}
+    Đi đến trang 'hoá đơn'
+    Check kết quả tạo hoá đơn hàng lodate    ${ma_hd_kv}
     [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
 
 Tạo đơn hàng và hoá đơn với hàng lodate case 2
     [Documentation]    TẠO hoá đơn khi TẮT chức năng tự động chọn hàng lô date khi tạo hoá đơn, hoá đơn được tạo sẽ vào dnah sách đơn lỗi
-    [Tags]    shopee_Synch_Lodate_Case2    song_chet_dev
+    [Tags]    shopee_Synch_Lodate_Case3    song_chet_dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
@@ -128,11 +136,11 @@ Tạo đơn hàng và hoá đơn với hàng lodate case 2
     Click tắt chức năng tự động chọn hàng lô date khi tạo hoá đơn
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     #Tạo đơn đặt hàng trên sàn shopee với sản phẩm đã liên kết với hàng của KV
-    Kiểm tra liên kết hàng hoá giữa sàn và KV    ${ten_san_pham_tren_san_case_oder_1}    ${ten_san_pham_tren_KV_case_oder1}
-    Tạo đơn đặt hàng trên sàn shopee    ${shopee_shop}     ${list_sku_san_pham_tren_san_case_oder_1}     ${list_so_luong_dat_hang_case_1}    ${list_gia_san_pham_case_1}
+    Kiểm tra liên kết hàng hoá giữa sàn và KV    ${ten_san_pham_tren_san_case_lodate}    ${list_ten_san_pham_tren_kv_case_lodate}[0]
+    Tạo đơn đặt hàng trên sàn shopee    ${shopee_shop}     ${list_sku_san_pham_tren_san_case_lodate}     ${list_so_luong_san_pham_case_lodate}    ${list_don_gia_san_pham_case_lodate}
     Chờ đến khi đơn hàng tạo thành công    ${ma_dh_kv}
     Chuyển trạng thái đơn hàng    ${shopee_shop}    ${ma_dh}    SHIPPED    LOGISTICS_READY
-    Wait Until Keyword Succeeds    10x    30s    Assert invoice omni succeed   ${ma_hd_kv}
+    Chờ hoá đơn được tạo thành công   ${ma_hd_kv}
     Đi đến trang 'hoá đơn'
     Tìm hoá đơn lỗi    ${ma_hd_kv}
     Chọn lô trên popup Sync Tiki, Lazada, Shopee, Sendo    1
@@ -140,15 +148,47 @@ Tạo đơn hàng và hoá đơn với hàng lodate case 2
     Check kết quả tạo hoá đơn hàng lodate    ${ma_hd_kv}
    [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
 *** Keywords ***
+Kiểm tra thông tin đơn hàng trên Kiotviet
+    [Arguments]    ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}    ${list_so_luong_san_pham}    ${list_don_gia_san_pham}
+    ...    ${list_giam_gia_san_pham}    ${list_gia_ban_san_pham}    ${list_thanh_tien}    ${giam_gia}=0    ${trang_thai}=Phiếu tạm
+    ${tong_so_luong}    evaluate    0
+    ${tong_tien_hang}   evaluate    0
+    ${length}   get length    ${list_so_luong_san_pham}
+    FOR    ${index}    IN RANGE    ${length}
+        ${tong_so_luong}    evaluate    ${tong_so_luong}+${list_so_luong_san_pham[${index}]}
+        ${tong_tien_hang}   evaluate    ${tong_tien_hang}+${list_gia_ban_san_pham[${index}]}*${list_so_luong_san_pham[${index}]}
+    END
+    ${tong_cong}        evaluate    ${tong_tien_hang}-${giam_gia}
+    Kiểm tra giá trị mã đặt hàng                    ${ma_dh_kv}
+    Kiểm tra giá trị tên khách hàng                 ${ma_kh}
+    Kiểm tra trạng thái đơn hàng                    ${trang_thai}
+    Kiểm tra giá trị người nhận                     ${ten_kh}
+    Kiểm tra giá trị điện thoại                     ${dien_thoai}
+    Kiểm tra giá trị địa chỉ                        ${dia_chi}
+    Kiểm tra giá trị khu vực                        ${dia_chi}
+    Kiểm tra giá trị phường xã                      ${phuong_xa}
+    Kiểm tra danh sách hàng hóa trong đơn hàng
+    ...     ${list_ma_hang_tren_kv}
+    ...     ${list_ten_san_pham_tren_KV}
+    ...     ${list_so_luong_san_pham}
+    ...     ${list_don_gia_san_pham}
+    ...     ${list_giam_gia_san_pham}
+    ...     ${list_gia_ban_san_pham}
+    ...     ${list_thanh_tien}
+    Kiểm tra tổng số lượng của đơn hàng             ${tong_so_luong}
+    Kiểm tra tổng tiền hàng của đơn hàng            ${tong_tien_hang}
+    Kiểm tra giảm giá của đơn hàng                  ${giam_gia}
+    Kiểm tra tổng giá của đơn hàng                  ${tong_cong}
+    Kiểm tra số tiền khách đã trả của đơn hàng      0
+
 Check kết quả tạo hoá đơn hàng lodate
     [Arguments]    ${ma_hd_kv}
     FOR    ${i}    IN RANGE    4
         ${check}    ${results}    run keyword and ignore error    Tìm kiếm hoá đơn trên trang 'Hoá đơn'    ${ma_hd_kv}
         run keyword if    '${check}'=='PASS'    exit for loop
-        RUN KEYWORD IF    '${i}'==3    failure occurred
+        RUN KEYWORD IF    '${i}'=='3'   failure occurred
         sleep    15s
     END
-
 
 Teardown cho Tạo đơn hàng và Hoá đơn
     [Arguments]    ${ma_hd_kv}    ${ma_dh_kv}
@@ -165,14 +205,10 @@ Chuyển trạng thái đơn hàng
     [Arguments]    ${input_shop_shopee}    ${get_ma_dh_shopee}    ${input_trang_thai_dh_1}    ${input_trang_thai_dh_2}
     Update order status Shopee thr API    ${input_shop_shopee}   ${get_ma_dh_shopee}    ${input_trang_thai_dh_1}    ${input_trang_thai_dh_2}
 
-Tạo hoá đơn lỗi trên trang hoá đơn
-     [Arguments]    ${ma_hd_kv}
-     Wait Until Keyword Succeeds    10x    30s    Assert invoice omni succeed   ${ma_hd_kv}
-     set test variable    ${ma_hd_kv}    ${ma_hd_kv}
-
 Chờ hoá đơn được tạo thành công
     [Arguments]    ${ma_hd_kv}
      Wait Until Keyword Succeeds    6x    30s    Assert invoice exist succeed   ${ma_hd_kv}
+
 Kiểm tra thông tin đơn hàng
     [Arguments]     ${ma_dh_kv}    ${input_tong_tien_hang}    ${input_giam_gia}
     ${ma_kh}    replace string    ${ma_dh_kv}    DHSPE_    KHSPE
@@ -196,19 +232,9 @@ Kiểm tra liên kết hàng hoá giữa sàn và KV
     run keyword if     '${check}'=='False'    Liên kết hàng hóa với sản phẩm trên kiotviet     ${ten_hang_KV}     ${ten_hang_KV}
     Đóng menu danh sách hàng liên kết
 
-
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
     Wait Until Keyword Succeeds    7x    30s    Assert order exist succeed    ${ma_dh_kv}
-
-Check kết quả tạo đơn hàng vừa đặt trên trang Giao dịch đặt hàng
-    [Arguments]    ${ma_phieu_dat_hang}    ${ten_hang_hoa_tren_KV}
-    FOR    ${i}    IN RANGE    3
-        ${check}    ${results}    run keyword and ignore error    Tìm kiếm đơn hàng theo mã phiếu đặt    ${ma_phieu_dat_hang}
-        run keyword if    '${check}'=='PASS'    exit for loop
-        sleep    15s
-    END
-    Should contain    ${results}    ${ten_hang_hoa_tren_KV}
 
 Liên kết tay sản phẩm trên sàn với sản phẩm KV
     [Arguments]    ${ten_san_pham_tren_san}    ${ten_san_pham_kv}
@@ -219,19 +245,25 @@ Liên kết tay sản phẩm trên sàn với sản phẩm KV
     wait until page finish loading
 
 Tạo đơn đặt hàng trên sàn shopee
-     [Arguments]    ${input_shop_shopee}     ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}
-#    ${get_ma_dh_shopee}    ${item_id}    Create order Shopee     ${input_shop_shopee}  ${list_product_num}
-    ${info}    create order Shopee     ${input_shop_shopee}  ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}
-    ${get_ma_dh_shopee}    get from dictionary    ${info}     ma_dh_shopee
-    ${item_id}             get from dictionary    ${info}     item_id
-    ${ten_kh}             get from dictionary    ${info}     ten_kh
+    [Arguments]    ${input_shop_shopee}     ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}     ${giam_gia}=0
+    ${info}    create order Shopee     ${input_shop_shopee}  ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${giam_gia}
+    ${get_ma_dh_shopee}     get from dictionary    ${info}     ma_dh_shopee
+    ${item_id}              get from dictionary    ${info}     item_id
+    ${ten_kh}               get from dictionary    ${info}     ten_kh
+    ${dien_thoai}           get from dictionary    ${info}     dien_thoai
+    ${dia_chi}              get from dictionary    ${info}     dia_chi
+    ${phuong_xa}            get from dictionary    ${info}     phuong_xa
     ${ma_dh_kv}   Catenate    DHSPE_${get_ma_dh_shopee}
     ${ma_kh}      Catenate    KHSPE${get_ma_dh_shopee} - ${ten_kh}
     set test variable   ${ma_dh}        ${get_ma_dh_shopee}
     set test variable   ${ma_dh_kv}     ${ma_dh_kv}
     set test variable   ${get_item_id}  ${item_id}
     set test variable   ${ma_kh}        ${ma_kh}
-    set test variable    ${ma_hd_kv}    HDSPE_${ma_dh}
+    set test variable   ${ten_kh}       ${ten_kh}
+    set test variable   ${dien_thoai}   ${dien_thoai}
+    set test variable   ${dia_chi}      ${dia_chi}
+    set test variable   ${phuong_xa}    ${phuong_xa}
+    set test variable   ${ma_hd_kv}     HDSPE_${get_ma_dh_shopee}
 
 Check kết quả Tạo đơn đặt hàng trên sàn shopee với sản phẩm chưa có liên kết với hàng của KV
     [Arguments]    ${ma_dh_kv}    ${item_id}
