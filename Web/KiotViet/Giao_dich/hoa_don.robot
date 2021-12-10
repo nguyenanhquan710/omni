@@ -46,7 +46,7 @@ Tìm kiếm hoá đơn trên trang 'Hoá đơn'
     wait until element is visible      //strong[@class="ng-binding"][text()="${invoce_code}"]
 
 Chọn lô trên popup Sync Tiki, Lazada, Shopee, Sendo
-    [Documentation]    cho phép chọn số lượng hàng hó ở lô đầu tiên
+    [Documentation]    cho phép chọn số lượng hàng hóa ở lô đầu tiên
     [Arguments]      ${so_luong_hang}
     wait element and click    ${button_chon_lo}
     wait element and click    ${label_lo_dau_tien_trong_list}
