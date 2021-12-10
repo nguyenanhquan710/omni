@@ -65,7 +65,7 @@ Create order Shopee thr API using Shopee Product Sku
     [Return]    ${get_ma_dh_shopee}    ${get_item_id}
 
 Create order Shopee
-    [Arguments]    ${input_shopee}   ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${giam_gia_dh}=0
+    [Arguments]    ${input_shopee}   ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${giam_gia_dh}=1000
     ${rand_str}       generate random string    10
     ${rand_num}       generate random string    8    [NUMBERS]
     ${ten_kh}       catenate    AUTO_NAME_${rand_str}
