@@ -16,8 +16,7 @@ Suite Setup           Get BearerToken as suite variable    admin
 ${ten_san_pham_tren_san_case_oder_1}    Muối sấy Ngọc Yến
 ${sku_san_pham_tren_san_case_oder_1}    MSNY1
 ${ten_san_pham_tren_KV_case_oder1}      auto create_oder_shopee_case1 son moi
-&{san_pham_case_order_1}    MSNY1=1
-
+&{san_pham_case_order_1}                MSNY1=1
 @{list_ten_san_pham_tren_san}           Muối sấy Ngọc Yến   Nắp cốc silicon
 @{list_sku_san_pham}                    MSNY1  SP003035
 @{list_ma_hang_tren_kv}                 taoDonHangShopee147     TP142
@@ -28,14 +27,15 @@ ${ten_san_pham_tren_KV_case_oder1}      auto create_oder_shopee_case1 son moi
 @{list_giam_gia_san_pham}               0  0
 @{list_thanh_tien}                      100000  300000
 ${giam_gia}                             0
-
 # case 2 tạo hóa đơm
 ${ten_san_pham_KV}    inventoryCase1 vở học sinh
 &{list_prs_num}        TPC001=3
 @{list_shopee}     SHIPPED   TO_CONFIRM_RECEIVE     CANCELLED
 #case 3 đồng bộ đơn hàng qua danh sách đơn lỗi
 ${ten_san_pham_tren_san_oder_erorr}     new product
-&{san_pham_case_invoice}     SPT002=2
+@{list_ma_SKU_sna_pham_tren_san_case_oder_error}    SPT002
+@{list_so_luong_san_pham_case_oder_erorr}    2
+@{list_gia_san_pham_case_oder_erorr}    100000
 ${ten_san_pham_KV_case_invoice}    Auto oder erorr case nước hoa
 
 *** Test Cases ***
@@ -54,9 +54,19 @@ Tạo đơn đặt hàng trên sàn Shopee
     Check kết quả tạo đơn hàng vừa đặt trên trang Giao dịch đặt hàng    ${ma_dh_kv}    ${ten_san_pham_tren_KV_case_oder1}
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
-Tạo hoá đơn
+Tạo hoá đơn cho sản phẩm thường
     [Tags]    shopee_Synch_Case2    song_chet_dev
-    ${ma_hd_kv}    ${ma_dh_kv}    Tạo hoá đơn    ${shopee_shop}     ${list_prs_num}    150000     2000    test    Quận Hoàn Kiếm    Nguyễn Du        0832698745     ${list_shopee}
+     Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
+    Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
+    Bật tính năng đồng bộ đơn hàng
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
+    #Tạo đơn đặt hàng trên sàn shopee với sản phẩm đã liên kết với hàng của KV nếu sản phẩm trên sàn chưa liên kết thì đơn đặt hàng sẽ nằm trong danh sách đơn lỗi
+    Kiểm tra liên kết hàng hoá giữa sàn và KV    ${ten_san_pham_tren_san_case_oder_2}    ${ten_san_pham_KV_case_oder_2}
+    Tạo đơn đặt hàng trên sàn shopee   ${shopee_shop}    ${list_sku_san_pham_tren_san_case_oder_2}     ${list_so_luong_dat_hang_case_2}    ${list_gia_san_pham_case_2}
+    Chờ đến khi đơn hàng tạo thành công    ${ma_dh_kv}
+    Chuyển trạng thái đơn hàng    ${shopee_shop}    ${ma_dh}    READY_TO_SHIP     LOGISTICS_READY
+    Chờ đến khi hoá đơn được tạo thành công    ${ma_dh}
     [Teardown]    run keyword and ignore error    run keywords  Delete invoice by invoice code    ${ma_hd_kv}    AND    Delete order frm Order code    ${ma_dh_kv}
 
 Đồng bộ đơn hàng thành công qua danh sách lỗi
@@ -72,7 +82,8 @@ Tạo hoá đơn
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     #Tạo đơn đặt hàng trên sàn shopee với sản phẩm chưa có liên kết với hàng của KV
     Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV    ${ten_san_pham_tren_san_oder_erorr}
-    ${ma_dh_kv}    ${get_item_id}    Tạo đơn đặt hàng trên sàn shopee   ${shopee_shop}    ${san_pham_case_invoice}   80000    0   Test kh shopee   Quận Hoàn Kiếm     Nguyễn Du    098745214
+    Tạo đơn đặt hàng trên sàn shopee   ${shopee_shop}   ${list_ma_SKU_sna_pham_tren_san_case_oder_error}   ${list_so_luong_san_pham_case_oder_erorr}
+    ...    ${list_gia_san_pham_case_oder_erorr}
     Đi đến trang 'đặt hàng'
     Check kết quả Tạo đơn đặt hàng trên sàn shopee với sản phẩm chưa có liên kết với hàng của KV    ${ma_dh_kv}    ${get_item_id}
     #CASE 2
@@ -122,6 +133,16 @@ Tạo đơn đặt hàng cho hàng hóa thường
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
 *** Keywords ***
+Chờ đến khi hoá đơn được tạo thành công
+    [Arguments]    ${ma_dh}
+    ${ma_hd_kv}    set variable    HDSPE_${ma_dh}
+    Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}
+    set test variable    ${ma_hd_kv}    ${ma_hd_kv}
+
+Chuyển trạng thái đơn hàng
+    [Arguments]    ${input_shop_shopee}   ${get_ma_dh_shopee}     ${trang_thai_dh}    ${logic_dh}
+    Update order status Shopee thr API    ${input_shop_shopee}   ${get_ma_dh_shopee}     ${trang_thai_dh}    ${logic_dh}
+
 Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV
     [Arguments]    ${ten_san_pham_tren_san}
     ${check_text}    Tìm kiếm hàng hoá trên sàn TMDT     Shopee     ${shopee_shop}    ${ten_san_pham_tren_san}
@@ -139,7 +160,7 @@ Kiểm tra liên kết hàng hoá giữa sàn và KV
         Đóng menu danh sách hàng liên kết
     END
 
-Tạo hoá đơn
+Tạo hoá đơn     #SẼ XOÁ VÀO LẦN TỚI
     [Arguments]    ${input_shop_shopee}     ${list_product_num}       ${input_price}    ${giam_gia_dh}    ${ten_kh}     ${dia_chi}   ${phuong_xa}   ${dien_thoai}     ${list_trangthai_shopee}
     ${get_id_kh}   ${get_ma_kh}    Get customer id and code by number phone thr API   ${dien_thoai}
     Run Keyword If    ${get_id_kh}!=0     Delete customer   ${get_id_kh}

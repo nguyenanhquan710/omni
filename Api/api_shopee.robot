@@ -285,10 +285,10 @@ Update order status Shopee thr API
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
     log    ${resp1.status_code}
-    Run Keyword If    '${logistics_status}'=='LOGISTICS_READY'   Should Be Equal As Strings    ${resp1.status_code}    201    ELSE    Should Be Equal As Strings    ${resp1.status_code}    400
-    #
+#    Run Keyword If    '${logistics_status}'=='LOGISTICS_READY'   Should Be Equal As Strings    ${resp1.status_code}    201    ELSE    Should Be Equal As Strings    ${resp1.status_code}    400
+    Should Be Equal As Strings    ${resp1.status_code}    201
     Log    create my income
-    ${data_my_income}    Set Variable    {"order":{"orderSn": ${input_ma_dh},"shopId": ${get_identitykey_id},"incomeDetails":{"voucherSeller": 1000}}}
+    ${data_my_income}    Set Variable    {"order":{"orderSn": "${input_ma_dh}","shopId": ${get_identitykey_id},"incomeDetails":{"voucherSeller": 1000}}}
     Log    ${data_my_income}
     Create Session    lolo2    ${endpoint_shopee_tool}      verify=True
     ${resp2}=    Post Request    lolo2    ${endpoint_shopee_my_income}   data=${data_my_income}    headers=${headers}
