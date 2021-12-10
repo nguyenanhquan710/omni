@@ -8,4 +8,4 @@ New-Item -ItemType Directory -Force -Path reports/tag | Out-Null
 Write-Host "RUN TAG: "$tag
 Write-Host "----------------------------"
 
-pabot -d $report/$tag -r $report_file -l log_$report_file --variable env:default --include smoke --include $tag
+pabot -d $report/$tag -r $report_file -l log_$report_file --variable env:default --include smoke --include $tag Tests
