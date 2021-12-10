@@ -35,29 +35,6 @@ Tạo đơn đặt hàng trên KV
     Kiểm tra thông tin khách hàng    ${ma_dh_kv}    Test kh sendo      1B Yết Kiêu     Phường Trần Hưng Đạo
     [Teardown]    run keywords    Delete customer by Customer Code    ${ma_dh_kv}     AND    close all browsers
 
-Tạo hoá đơn KV
-    [Tags]    Sendo    create_INVOCE_sendo_case1        song_chet_dev
-    Xoá khách hàng cũ     02582
-    Kiểm tra trạng thái đơn hàng vận đơn    ${list_trang_thai_van_don}
-    ${ma_dh_kv}    ${get_ma_dh_sendo}    Tạo đơn đặt hàng trên sàn Sendo    ${sendo_Shop}    ${list_sanpham_case_hoa_don}     ${gia_ban}     0
-    ...    Test kh sendo      1B Yết Kiêu     Phường Trần Hưng Đạo     02582
-    ${ma_hd_kv}    Chuyển trạng thái đơn hàng và tạo hoá đơn    ${ma_dh_kv}    ${get_ma_dh_sendo}    ${list_trang_thai_van_don}
-    Kiểm tra kết quả tạo đơn hàng và hoá đơn    ${ma_don_hang_kv}    ${ma_hoa_don_kv}    20000    20000
-    Kiểm tra thông tin hoá đơn    ${ma_hoa_don_kv}    Hoa    Hà Nội        Đống Đa         Yết Kiêu
-    [Teardown]    Teardown cho tạo hoá đơn     ${ma_dh_kv}    ${ma_hd_kv}    02582
-
-
-Đồng bộ đơn hàng thành công qua danh sách lỗi
-    [Tags]      Sendo    create_oder_sendo_case3        song_chet_dev
-    [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
-    Đi đến 'Thiết lập cửa hàng'
-    #Tạo đơn đặt hàng trên sàn shopee với sản phẩm chưa có liên kết với hàng của KV
-    ${ten_san_pham_tren_san}    ${ma_sku}    Lấy Danh sách tên và Sku hàng hoá Chưa liên kết trên sàn TMDT    Sendo    ${sendo_shop}
-    ${list_prs_num_case3}    Tạo list gồm SKU sản phẩm và số lượng đặt hàng    ${ma_sku}[6]    2
-    ${ma_dh_kv}    ${get_item_id}    Tạo đơn đặt hàng trên sàn Sendo đã có liên kết hàng hoá với hàng KV   ${sendo_shop}    ${list_prs_num_case3}   80000    0   Test kh shopee   Quận Hoàn Kiếm     Nguyễn Du    098745214    True
-    # check trên giao diện
-    Đi đến trang 'đặt hàng'
-
 *** Keywords ***
 Kiểm tra liên kết hàng hoá giữa sàn và KV
     [Arguments]     ${hang_tren_san}    ${ten_hang_KV}
