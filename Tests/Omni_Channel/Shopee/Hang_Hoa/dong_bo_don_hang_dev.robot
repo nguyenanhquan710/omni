@@ -56,7 +56,7 @@ Tạo hoá đơn cho sản phẩm thường
     Chờ đến khi đơn hàng tạo thành công    ${ma_dh_kv}
     Chuyển trạng thái đơn hàng    ${shopee_shop}    ${ma_dh}    SHIPPED    LOGISTICS_READY
     chờ đến khi hoá đơn được tạo thành công    ${ma_hd_kv}
-    Đi đến trang 'hoá đơn'
+#    Đi đến trang 'hoá đơn'
     Tìm hoá đơn trên trang 'Hoá đơn'    ${ma_hd_kv}
     Kiểm tra thông tin hoá đơn trên Kiotviet    ${list_ma_hang_tren_kv_case_invoice}    ${list_ten_san_pham_tren_kv_case_invoice}
     ...    1    150000    0    150000    150000
@@ -139,6 +139,7 @@ Tìm hoá đơn trên trang 'Hoá đơn'
         RUN KEYWORD IF    '${i}'=='3'   failure occurred
         sleep    15s
     END
+
 Kiểm tra thông tin hoá đơn trên Kiotviet
     [Documentation]     keyword chỉ kiểm tra giá trị của đơn hàng số lượng đặt là 1
     [Arguments]     ${list_ma_hang}  ${list_ten_hang}  ${list_so_luong}  ${list_don_gia}  ${list_giam_gia}  ${list_gia_ban}  ${list_thanh_tien}
@@ -188,15 +189,6 @@ Chờ đến khi đơn hàng tạo thành công
 Chờ đến khi đơn hàng hủy thành công
     [Arguments]    ${ma_dh_kv}     ${trang_thai}=4
     Wait Until Keyword Succeeds    10x    30s    Assert values by status    ${ma_dh_kv}     4
-
-Check kết quả tạo đơn hàng vừa đặt trên trang Giao dịch đặt hàng
-    [Arguments]    ${ma_dh_kv}      ${ten_hang_hoa_tren_KV}
-    FOR    ${i}    IN RANGE    3
-        ${check}    ${results}    run keyword and ignore error    Tìm kiếm đơn hàng theo mã phiếu đặt    ${ma_dh_kv}
-        run keyword if    '${check}'=='PASS'    exit for loop
-        sleep    15s
-    END
-    Should contain    ${results}    ${ten_hang_hoa_tren_KV}
 
 Kiểm tra thông tin đơn hàng trên Kiotviet
     [Arguments]    ${trang_thai}=Phiếu tạm
@@ -270,16 +262,6 @@ Tìm kiếm đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, L
         sleep    15s
         run keyword if    '${i}'=='3'   failure occurred
     END
-
-Đồng bộ đơn hàng qua danh sách đặt hàng lỗi
-    [Arguments]    ${ma_dh_kv}
-    Wait Element And Click    ${button_kvopenSyncSalesChannel}
-    Wait Element And Input Text    ${text_box_tim_kiem_theo_ma_dat_hang}    ${ma_dh_kv}
-    press keys    ${text_box_tim_kiem_theo_ma_dat_hang}    ENTER
-    wait until page finish loading
-    wait element and click    ${button_dong_bo_lai}
-    wait until page finish loading
-    run keyword and ignore error    click element   ${button_close_oder_errors}
 
 Xoá liên kết hàng hoá
     [Arguments]     ${ten_san_pham_tren_san}
