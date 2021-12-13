@@ -102,7 +102,7 @@ Kiểm tra giảm giá của đơn hàng trên hóa đơn
 Kiểm tra tổng giá của đơn hàng trên hóa đơn
     [Arguments]    ${tong_gia}
     ${tong_gia}  format vnd price    ${tong_gia}
-    ${text}     wait element and get text    ${label_tong_cong_hoa_don}
+    ${text}     wait element and get text    ${label_khach_can_tra_hoa_don}
     should be equal as strings     ${text}      ${tong_gia}
 
 Kiểm tra số tiền khách đã trả của đơn hàng trên hóa đơn
@@ -131,7 +131,6 @@ ${url_hoa_don}                                  ${URL}/#/Invoices
 ${xpath_hoa_don_cuoi_cung}                      //*[@id="grdInvoices"]/div[2]/table/tbody/tr[2]
 ${table_hoa_don}                                (//tbody[@role="rowgroup"])[2]
 ${table_responsive}                             //div[@class="table-responsive"][1]
-#XPATH    trên popup Sync HOÁ ĐƠN Tiki, Lazada, Shopee, Sendo
 ${button_omni_dongbo}                           //i[@class='fas fa-sync-alt']
 ${textbox_omni_search_theo_mahd}                //input[@ng-model="vm.orderCode"][@placeholder="Theo mã hóa đơn"]
 ${label_omni_ma_hd}                             //strong[@class='txt-dark ng-binding']
@@ -153,5 +152,5 @@ ${label_phuong_xa_hoa_don}                      //div[preceding-sibling::label[t
 ${label_tong_so_luong_hoa_don}                  //td[preceding-sibling::td[contains(text(),'Tổng số lượng')]]
 ${label_tong_tien_hang_hoa_don}                 //td[preceding-sibling::td[contains(text(),'Tổng tiền hàng')]]
 ${label_giam_gia_phieu_dat_hoa_don}             //td[preceding-sibling::td[contains(text(),'Giảm giá hóa đơn')]]
-${label_tong_cong_hoa_don}                      //td[preceding-sibling::td[contains(text(),'Tổng cộng')]]
+${label_khach_can_tra_hoa_don}                  //td[preceding-sibling::td[contains(text(),'Khách cần trả')]]
 ${label_khach_da_tra_hoa_don}                   //td[preceding-sibling::td[contains(text(),'Khách đã trả')]]
