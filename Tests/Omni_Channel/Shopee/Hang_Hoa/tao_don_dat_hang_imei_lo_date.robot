@@ -170,7 +170,7 @@ Tạo đơn hàng và hoá đơn với hàng lodate case 2
     Tìm kiếm đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, Lazada, Shopee, Sendo     ${ma_dh_kv}    ${get_item_id}
     Đi đến 'Thiết lập cửa hàng'
     Tìm kiếm hàng hoá trên sàn tmdt    Shopee    ${shopee_shop}    ${list_ten_san_pham_tren_kv_case_Imei_error}[0]
-    Liên kết tay sản phẩm trên sàn với sản phẩm KV    ${ten_san_pham_tren_san_oder_erorr}     ${ten_san_pham_KV_case_invoice}
+    Liên kết tay sản phẩm trên sàn với sản phẩm KV    ${ten_san_pham_tren_san_case_Imei_error}     ${list_ten_san_pham_tren_kv_case_Imei_error}[0]
     Đóng menu danh sách hàng liên kết
 
 
