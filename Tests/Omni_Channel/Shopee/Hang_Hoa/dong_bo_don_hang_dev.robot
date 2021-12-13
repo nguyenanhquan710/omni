@@ -35,14 +35,6 @@ ${ten_san_pham_tren_san_oder_erorr}                 new product
 ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước hoa
 
 *** Test Cases ***
-Test
-    [Tags]    test
-    should be equal as numbers    1     1
-
-Test 2
-    [Tags]    test
-    should be equal as numbers    1     2
-
 Tạo đơn đặt hàng cho hàng hóa thường
     [Tags]    SPE01     song_chet_dev
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
@@ -91,10 +83,9 @@ Tạo hóa đơn cho hàng hóa thường
     Thay đổi trạng thái hóa đơn                                     ${shopee_shop}   ${ma_dh}    READY_TO_SHIP  LOGISTICS_REQUEST_CREATED
     Chờ đến khi đơn hàng thay đổi trạng thái                        ${ma_dh_kv}      3
     Đi đến trang 'hoá đơn'
-    Chọn filter 'Đã hủy'
-    Tìm kiếm đơn hàng theo mã phiếu đặt                             ${ma_hd}
-    Kiểm tra thông tin đơn hàng trên Kiotviet                       Đã hủy
-#    [Teardown]    run keywords    Delete order frm Order code       ${ma_dh_kv}    AND    close all browsers
+    Tìm kiếm hóa đơn theo mã hóa đơn                                ${ma_hd}
+    Kiểm tra thông tin hóa đơn trên Kiotviet                        Đang xử lý
+    [Teardown]    run keywords    Delete order frm Order code       ${ma_dh_kv}    AND    close all browsers
 
 Tạo hoá đơn cho sản phẩm thường
     [Tags]    shopee_Synch_Case2    song_chet_dev
@@ -255,6 +246,38 @@ Kiểm tra thông tin đơn hàng trên Kiotviet
     Kiểm tra giảm giá của đơn hàng                  ${giam_gia}
     Kiểm tra tổng giá của đơn hàng                  ${tong_cong}
     Kiểm tra số tiền khách đã trả của đơn hàng      0
+
+Kiểm tra thông tin hóa đơn trên Kiotviet
+    [Arguments]    ${trang_thai}=Phiếu tạm
+    ${tong_so_luong}    evaluate    0
+    ${tong_tien_hang}   evaluate    0
+    ${length}   get length    ${list_so_luong_san_pham}
+    FOR    ${index}    IN RANGE    ${length}
+        ${tong_so_luong}    evaluate    ${tong_so_luong}+${list_so_luong_san_pham[${index}]}
+        ${tong_tien_hang}   evaluate    ${tong_tien_hang}+${list_gia_ban_san_pham[${index}]}*${list_so_luong_san_pham[${index}]}
+    END
+    ${tong_cong}        evaluate    ${tong_tien_hang}-${giam_gia}
+    Kiểm tra giá trị mã đặt hàng trên hóa đơn                    ${ma_dh_kv}
+    Kiểm tra giá trị tên khách hàng trên hóa đơn                 ${ma_kh}
+    Kiểm tra trạng thái đơn hàng trên hóa đơn                    ${trang_thai}
+    Kiểm tra giá trị người nhận trên hóa đơn                     ${ten_kh}
+    Kiểm tra giá trị điện thoại trên hóa đơn                     ${dien_thoai}
+    Kiểm tra giá trị địa chỉ trên hóa đơn                        ${dia_chi}
+    Kiểm tra giá trị khu vực trên hóa đơn                        ${dia_chi}
+    Kiểm tra giá trị phường xã trên hóa đơn                      ${phuong_xa}
+    Kiểm tra danh sách hàng hóa trong đơn hàng trên hóa đơn
+    ...     ${list_ma_hang_tren_kv}
+    ...     ${list_ten_san_pham_tren_kv}
+    ...     ${list_so_luong_san_pham}
+    ...     ${list_don_gia_san_pham}
+    ...     ${list_giam_gia_san_pham}
+    ...     ${list_gia_ban_san_pham}
+    ...     ${list_thanh_tien}
+    Kiểm tra tổng số lượng của đơn hàng trên hóa đơn             ${tong_so_luong}
+    Kiểm tra tổng tiền hàng của đơn hàng trên hóa đơn            ${tong_tien_hang}
+    Kiểm tra giảm giá của đơn hàng trên hóa đơn                  ${giam_gia}
+    Kiểm tra tổng giá của đơn hàng trên hóa đơn                  ${tong_cong}
+    Kiểm tra số tiền khách đã trả của đơn hàng trên hóa đơn      0
 
 Liên kết tay sản phẩm trên sàn với sản phẩm KV
     [Arguments]    ${ten_san_pham_tren_san}    ${ten_san_pham_kv}

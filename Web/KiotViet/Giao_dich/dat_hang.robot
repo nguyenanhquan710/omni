@@ -120,10 +120,10 @@ Kiểm tra thông tin số lượng đặt hàng, tiền hàng
     ${giam_gia_r}    format price    ${giam_gia}
     should contains     ${result}    ${ten_hang}    ${so_luong}    ${don_gia_r}
     #kiểm tra giảm giá
-    ${giam_gia_web}    get text    ${xpath_giam_gia_phieu_dat}
+    ${giam_gia_web}    get text    ${label_giam_gia_phieu_dat}
     should be equal as strings    ${giam_gia_web}    ${giam_gia_r}
     #kiểm tra tiền hàng
-    ${tong_tien}    get text     ${xpath_tong_so_tien}
+    ${tong_tien}    get text     ${label_tong_cong}
     ${tong_don_gia}    evaluate     ${don_gia}-${giam_gia}
     ${tong_don_gia}    format price    ${tong_don_gia}
     should be equal as strings    ${tong_tien}    ${tong_don_gia}
@@ -159,8 +159,6 @@ ${button_close_oder_errors}                     //span[@class='k-window-title'][
 ${button_dong_bo_lai}                           //a[@title='Đồng bộ lại']
 #thông tin đơn hàng trên đơn đặt hàng
 ${xpath_thong_tin_don_hang}                     (//tbody[@role="rowgroup"]/tr)[4]
-${xpath_giam_gia_phieu_dat}                     //td[.="Giảm giá phiếu đặt :"]/following-sibling::td/following-sibling::td
-${xpath_tong_so_tien}                           //td[.="Tổng cộng:"]/following-sibling::td/following-sibling::td
 ${label_ma_dat_hang}                            //div[preceding-sibling::label[text()='Mã đặt hàng:']]/strong
 ${label_ten_khach_hang}                         //div[preceding-sibling::label[text()='Khách hàng:']]/a
 ${label_trang_thai}                             //div[preceding-sibling::label[text()='Trạng thái:'] and @ng-show='!enabledEditStatus']

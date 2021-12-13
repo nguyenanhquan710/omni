@@ -260,7 +260,8 @@ Update order status cancelled Shopee thr API
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
     log    ${resp1.status_code}
-    Run Keyword If    '${logistics_status}'=='LOGISTICS_READY'   Should Be Equal As Strings    ${resp1.status_code}    201    ELSE    Should Be Equal As Strings    ${resp1.status_code}    400
+    Should Be Equal As Strings    ${resp1.status_code}    201
+#    Run Keyword If    '${logistics_status}'=='LOGISTICS_READY'   Should Be Equal As Strings    ${resp1.status_code}    201    ELSE    Should Be Equal As Strings    ${resp1.status_code}    400
 
 Update order status Shopee thr API
     [Arguments]     ${input_shopee}     ${input_ma_dh}    ${input_order_status}   ${logistics_status}
