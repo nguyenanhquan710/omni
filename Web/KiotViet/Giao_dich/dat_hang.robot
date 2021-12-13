@@ -9,6 +9,20 @@ Library         ../../../Common/Lib/number.py
 Đi đến trang 'đặt hàng'
     go to   ${url_giao_dich_dat_hang}
     wait until page finish loading
+Mở popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
+    wait element and click    ${button_kvopenSyncSalesChannel}
+    wait until page finish loading
+
+Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
+    wait element and click    ${button_close_oder_errors}
+    wait until element is not visible    ${button_close_oder_errors}
+
+Tìm kiếm đơn đặt hàng lỗi theo mã đặt hàng
+     [Arguments]    ${ma_dh_kv}    #    ${ma_dh_kv}= mã đơn đặt hàng
+     Wait Element And Input Text    ${text_box_tim_kiem_theo_ma_dat_hang}    ${ma_dh_kv}
+     press keys    ${text_box_tim_kiem_theo_ma_dat_hang}    ENTER
+     wait until page finish loading
+     wait until element is visible      //strong[text()="${ma_dh_kv}"]
 
 Tìm kiếm đơn hàng theo mã phiếu đặt
     [Arguments]    ${ma_phieu_dat_hang}

@@ -35,12 +35,19 @@ ${ten_san_pham_tren_san_case_Imei}    tất chân cho bé nam
 @{list_giam_gia_san_pham_case_Imei}     0
 @{list_gia_ban_san_pham_case_Imei}     25000
 @{list_thanh_tien_case_Imei}           25000
-#case 3 đồng bộ đơn hàng qua danh sách đơn lỗi
+#case 3 đồng bộ đơn hàng qua danh sách đơn lỗi    hangimei45788745    Auto sản phẩm test đồng bộ hàng imei qua danh sách lỗi
+${ten_san_pham_tren_san_case_Imei_error}    Hàng test đẩy sp    #Auto sản phẩm test đồng bộ hàng imei qua danh sách lỗi
+@{list_sku_san_pham_tren_san_case_Imei_error}    abc    #hangimei45788745
+@{list_ten_san_pham_tren_kv_case_Imei_error}    shopee tạo đơn đặt hàng lỗi với hàng Imei
+${list_so_luong_san_pham_Imei_error}    1
+${list_don_gia_san_pham_Imei_error}    22000
+@{list_giam_gia_san_pham_case_Imei_error}     0
+
 
 *** Test Cases ***
 Tạo đơn đặt hàng trên sàn Shopee với hàng lodate
     [Documentation]    TẠO ĐƠN ĐẶT HÀNG
-    [Tags]    shopee_Synch_Lodate_Case1    song_chet_dev
+    [Tags]    shopee_Synch_Lodate_Case1    system_oder_case
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
@@ -61,7 +68,7 @@ Tạo đơn đặt hàng trên sàn Shopee với hàng lodate
 
 Tạo đơn đặt hàng trên sàn Shopee với hàng Imei
     [Documentation]    TẠO ĐƠN ĐẶT HÀNG
-    [Tags]    shopee_Synch_Imei_Case1    song_chet_dev
+    [Tags]    shopee_Synch_Imei_Case1    system_oder_case
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
@@ -83,7 +90,7 @@ Tạo đơn đặt hàng trên sàn Shopee với hàng Imei
 Tạo đơn hàng và Hoá đơn với hàng Imei case1
     [Documentation]    TẠO ĐƠN ĐẶT HÀNG xong chuyển trạng thái  READY_TO_SHIP -> LOGISTICS_READY để tạo hoá đơn. Tuy nhiên hoá đơn vẫn nằm trong danh sách đơn lỗi
     ...    tại vì đối với hàng Imei cần phải chọn imei bằng tay thì mới có thể tạo được hoá đơn
-    [Tags]    shopee_Synch_Imei_invoice_Case1    song_chet_dev
+    [Tags]    shopee_Synch_Imei_invoice_Case1    system_invoice_case
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
@@ -107,7 +114,7 @@ Tạo đơn hàng và Hoá đơn với hàng Imei case1
 
 Tạo đơn hàng và hoá đơn với hàng lodate case 1
     [Documentation]    TẠO hoá đơn khi bật chức năng tự động chọn hàng lô date khi tạo hoá đơn, hoá đơn được tạo sẽ vào danh sách đơn thành công
-    [Tags]    shopee_Synch_Lodate_Case3    song_chet_dev
+    [Tags]    shopee_Synch_Lodate_Case3    system_invoce_case
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
@@ -126,7 +133,7 @@ Tạo đơn hàng và hoá đơn với hàng lodate case 1
 
 Tạo đơn hàng và hoá đơn với hàng lodate case 2
     [Documentation]    TẠO hoá đơn khi TẮT chức năng tự động chọn hàng lô date khi tạo hoá đơn, hoá đơn được tạo sẽ vào dnah sách đơn lỗi
-    [Tags]    shopee_Synch_Lodate_Case3    song_chet_dev
+    [Tags]    shopee_Synch_Lodate_Case3    system_oder_case
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
@@ -146,7 +153,27 @@ Tạo đơn hàng và hoá đơn với hàng lodate case 2
     Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
     Check kết quả tạo hoá đơn hàng lodate    ${ma_hd_kv}
    [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
-   
+
+Đồng bộ đơn đặt hàng lỗi của hàng Imei case 1
+    [Documentation]    CASE hàng hóa trên sàn chưa liên kết với hàng hoá ở KV
+    [Tags]    oder_error_case_1    system_oder_case
+    [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+#    Đi đến 'Thiết lập cửa hàng'
+#    Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
+#    Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
+#    Bật tính năng đồng bộ đơn hàng
+#    Lưu cấu hình cập nhật kết nối sàn giao dịch
+#    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV    ${ten_san_pham_tren_san_case_Imei_error}
+#    Tạo đơn đặt hàng trên sàn shopee    ${shopee_shop}     ${list_sku_san_pham_tren_san_case_Imei_error}     ${list_so_luong_san_pham_Imei_error}    ${list_don_gia_san_pham_Imei_error}
+    Đi đến trang 'đặt hàng'
+    Mở popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
+    Tìm kiếm đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, Lazada, Shopee, Sendo     ${ma_dh_kv}    ${get_item_id}
+    Đi đến 'Thiết lập cửa hàng'
+    Tìm kiếm hàng hoá trên sàn tmdt    Shopee    ${shopee_shop}    ${list_ten_san_pham_tren_kv_case_Imei_error}[0]
+    Liên kết tay sản phẩm trên sàn với sản phẩm KV    ${ten_san_pham_tren_san_oder_erorr}     ${ten_san_pham_KV_case_invoice}
+    Đóng menu danh sách hàng liên kết
+
+
 *** Keywords ***
 Kiểm tra thông tin đơn hàng trên Kiotviet
     [Arguments]    ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}    ${list_so_luong_san_pham}    ${list_don_gia_san_pham}
@@ -270,19 +297,15 @@ Tạo đơn đặt hàng trên sàn shopee
     set test variable   ${phuong_xa}    ${phuong_xa}
     set test variable   ${ma_hd_kv}     HDSPE_${get_ma_dh_shopee}
 
-Check kết quả Tạo đơn đặt hàng trên sàn shopee với sản phẩm chưa có liên kết với hàng của KV
+Tìm kiếm đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, Lazada, Shopee, Sendo
     [Arguments]    ${ma_dh_kv}    ${item_id}
     FOR    ${i}    IN RANGE    4
-        Wait Element And Click    ${button_kvopenSyncSalesChannel}
-        Wait Element And Input Text    ${text_box_tim_kiem_theo_ma_dat_hang}    ${ma_dh_kv}
-        press keys    ${text_box_tim_kiem_theo_ma_dat_hang}    ENTER
-        wait until page finish loading
+        run keyword and ignore error    Tìm kiếm đơn đặt hàng lỗi theo mã đặt hàng    ${ma_dh_kv}
         ${chk}    run keyword and return status    wait until element is enabled     ${xpath_results_search}
         ${results}    run keyword if    '${chk}'=='True'     get text    ${xpath_results_search}
         ${check}    run keyword and return status    should contains      ${results}     Hàng hóa (${item_id}) chưa liên kết với hàng hóa nào trên KiotViet;    ${ma_dh_kv}
-        click element   ${button_close_oder_errors}
         exit for loop if   '${check}'=='True'
-        sleep    10
+        sleep    15s
         run keyword if    '${i}'=='3'   failure occurred
     END
 
