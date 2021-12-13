@@ -39,6 +39,7 @@ ${ten_san_pham_tren_san_case_Imei}    tất chân cho bé nam
 ${ten_san_pham_tren_san_case_Imei_error}    Hàng test đẩy sp    #Auto sản phẩm test đồng bộ hàng imei qua danh sách lỗi
 @{list_sku_san_pham_tren_san_case_Imei_error}    abc    #hangimei45788745
 @{list_ten_san_pham_tren_kv_case_Imei_error}    shopee tạo đơn đặt hàng lỗi với hàng Imei
+@{list_ma_hang_tren_kv_case_Imei_error}    shopeeImeiErorr478
 ${list_so_luong_san_pham_Imei_error}    1
 ${list_don_gia_san_pham_Imei_error}    22000
 @{list_giam_gia_san_pham_case_Imei_error}     0
@@ -106,10 +107,13 @@ Tạo đơn hàng và Hoá đơn với hàng Imei case1
     Đi đến trang 'hoá đơn'
     Tìm hoá đơn lỗi trên popup Sync hoá đơn    ${ma_hd_kv}
     Chọn imei trên popup Sync Tiki, Lazada, Shopee, Sendo    1
-    Click đồng bộ hoá đơn lỗi
+    Click đồng bộ đơn lỗi
     Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
     Chờ hoá đơn được tạo thành công    ${ma_hd_kv}
     Tìm kiếm hoá đơn trên trang 'Hoá đơn'    ${ma_hd_kv}
+    Kiểm tra thông tin hoá đơn trên Kiotviet    ${list_ma_hang_tren_kv_case_Imei}    ${list_ten_san_pham_tren_kv_case_Imei}
+    ...    ${list_so_luong_san_pham_case_Imei}    ${list_don_gia_san_pham_case_Imei}    ${list_giam_gia_san_pham_case_Imei}
+    ...    ${list_gia_ban_san_pham_case_Imei}    ${list_thanh_tien_case_Imei}
     [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
 
 Tạo đơn hàng và hoá đơn với hàng lodate case 1
@@ -128,7 +132,10 @@ Tạo đơn hàng và hoá đơn với hàng lodate case 1
     Chờ đến khi đơn hàng tạo thành công    ${ma_dh_kv}
     Chuyển trạng thái đơn hàng    ${shopee_shop}    ${ma_dh}    SHIPPED    LOGISTICS_READY
     Đi đến trang 'hoá đơn'
-    Check kết quả tạo hoá đơn hàng lodate    ${ma_hd_kv}
+    Tìm hoá đơn hàng lodate trên trang 'Hoá đơn'    ${ma_hd_kv}
+    Kiểm tra thông tin hoá đơn trên Kiotviet    ${list_ma_hang_tren_kv_case_lodate}    ${list_ten_san_pham_tren_kv_case_lodate}
+    ...    ${list_so_luong_san_pham_case_lodate}    ${list_don_gia_san_pham_case_lodate}    ${list_giam_gia_san_pham_case_lodate}
+    ...    ${list_gia_ban_san_pham_case_lodate}    ${list_thanh_tien_case_lodate}
     [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
 
 Tạo đơn hàng và hoá đơn với hàng lodate case 2
@@ -149,32 +156,59 @@ Tạo đơn hàng và hoá đơn với hàng lodate case 2
     Đi đến trang 'hoá đơn'
     Tìm hoá đơn lỗi trên popup Sync hoá đơn    ${ma_hd_kv}
     Chọn lô trên popup Sync Tiki, Lazada, Shopee, Sendo    1
-    Click đồng bộ hoá đơn lỗi
+    Click đồng bộ đơn lỗi
     Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
-    Check kết quả tạo hoá đơn hàng lodate    ${ma_hd_kv}
+    Tìm hoá đơn hàng lodate trên trang 'Hoá đơn'    ${ma_hd_kv}
+    Kiểm tra thông tin hoá đơn trên Kiotviet    ${list_ma_hang_tren_kv_case_lodate}    ${list_ten_san_pham_tren_kv_case_lodate}
+    ...    ${list_so_luong_san_pham_case_lodate}    ${list_don_gia_san_pham_case_lodate}    ${list_giam_gia_san_pham_case_lodate}
+    ...    ${list_gia_ban_san_pham_case_lodate}    ${list_thanh_tien_case_lodate}
    [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
 
 Đồng bộ đơn đặt hàng lỗi của hàng Imei case 1
     [Documentation]    CASE hàng hóa trên sàn chưa liên kết với hàng hoá ở KV
     [Tags]    oder_error_case_1    system_oder_case
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
-#    Đi đến 'Thiết lập cửa hàng'
-#    Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
-#    Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
-#    Bật tính năng đồng bộ đơn hàng
-#    Lưu cấu hình cập nhật kết nối sàn giao dịch
-#    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV    ${ten_san_pham_tren_san_case_Imei_error}
-#    Tạo đơn đặt hàng trên sàn shopee    ${shopee_shop}     ${list_sku_san_pham_tren_san_case_Imei_error}     ${list_so_luong_san_pham_Imei_error}    ${list_don_gia_san_pham_Imei_error}
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
+    Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
+    Bật tính năng đồng bộ đơn hàng
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
+    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV    ${ten_san_pham_tren_san_case_Imei_error}
+    Tạo đơn đặt hàng trên sàn shopee    ${shopee_shop}     ${list_sku_san_pham_tren_san_case_Imei_error}     ${list_so_luong_san_pham_Imei_error}    ${list_don_gia_san_pham_Imei_error}
     Đi đến trang 'đặt hàng'
     Mở popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
     Tìm kiếm đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, Lazada, Shopee, Sendo     ${ma_dh_kv}    ${get_item_id}
+    Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
     Đi đến 'Thiết lập cửa hàng'
-    Tìm kiếm hàng hoá trên sàn tmdt    Shopee    ${shopee_shop}    ${list_ten_san_pham_tren_kv_case_Imei_error}[0]
+    Tìm kiếm hàng hoá trên sàn tmdt    Shopee    ${shopee_shop}    ${ten_san_pham_tren_san_case_Imei_error}
     Liên kết tay sản phẩm trên sàn với sản phẩm KV    ${ten_san_pham_tren_san_case_Imei_error}     ${list_ten_san_pham_tren_kv_case_Imei_error}[0]
     Đóng menu danh sách hàng liên kết
-
+    Đi đến trang 'đặt hàng'
+    Mở popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
+    Tìm kiếm đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, Lazada, Shopee, Sendo     ${ma_dh_kv}    ${get_item_id}
+    Click đồng bộ đơn lỗi
+    Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
+    Tìm kiếm đơn hàng theo mã phiếu đặt    ${ma_dh_kv}
+    Kiểm tra thông tin đơn hàng trên Kiotviet    ${list_ma_hang_tren_kv_case_Imei_error}    ${list_ten_san_pham_tren_kv_case_Imei_error}
+    ...    ${list_so_luong_san_pham_Imei_error}    ${list_don_gia_san_pham_Imei_error}    ${list_giam_gia_san_pham_case_Imei_error}
+    ...    ${list_don_gia_san_pham_Imei_error}    ${list_don_gia_san_pham_Imei_error}
+    [Teardown]    run keywords    Xoá liên kết hàng hoá    ${ten_san_pham_tren_san_case_Imei_error}    AND    teardown cho tạo đơn hàng và hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
 
 *** Keywords ***
+Kiểm tra thông tin hoá đơn trên Kiotviet
+    [Documentation]     keyword chỉ kiểm tra giá trị của đơn hàng số lượng đặt là 1
+    [Arguments]     ${list_ma_hang}  ${list_ten_hang}  ${list_so_luong}  ${list_don_gia}  ${list_giam_gia}  ${list_gia_ban}  ${list_thanh_tien}
+    Kiểm tra giá trị mã đặt hàng trên hóa đơn               ${ma_dh_kv}
+    Kiểm tra giá trị tên khách hàng trên hóa đơn            ${ma_kh}
+    Kiểm tra giá trị người nhận trên hóa đơn                ${ten_kh}
+    Kiểm tra giá trị điện thoại trên hóa đơn                ${dien_thoai}
+    Kiểm tra giá trị địa chỉ trên hóa đơn                   ${dia_chi}
+    Kiểm tra giá trị khu vực trên hóa đơn                   ${dia_chi}
+    Kiểm tra giá trị phường xã trên hóa đơn                 ${phuong_xa}
+    Kiểm tra tổng số lượng của đơn hàng trên hóa đơn        ${list_so_luong}
+    Kiểm tra tổng tiền hàng của đơn hàng trên hóa đơn       ${list_don_gia}
+    Kiểm tra số tiền khách đã trả của đơn hàng trên hóa đơn    ${list_giam_gia}
+    Kiểm tra danh sách hàng hóa trong đơn hàng trên hóa đơn    ${list_ma_hang}  ${list_ten_hang}  ${list_so_luong}  ${list_don_gia}  ${list_giam_gia}  ${list_gia_ban}  ${list_thanh_tien}
 Kiểm tra thông tin đơn hàng trên Kiotviet
     [Arguments]    ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}    ${list_so_luong_san_pham}    ${list_don_gia_san_pham}
     ...    ${list_giam_gia_san_pham}    ${list_gia_ban_san_pham}    ${list_thanh_tien}    ${giam_gia}=0    ${trang_thai}=Phiếu tạm
@@ -208,7 +242,7 @@ Kiểm tra thông tin đơn hàng trên Kiotviet
     Kiểm tra tổng giá của đơn hàng                  ${tong_cong}
     Kiểm tra số tiền khách đã trả của đơn hàng      0
 
-Check kết quả tạo hoá đơn hàng lodate
+Tìm hoá đơn hàng lodate trên trang 'Hoá đơn'
     [Arguments]    ${ma_hd_kv}
     FOR    ${i}    IN RANGE    4
         ${check}    ${results}    run keyword and ignore error    Tìm kiếm hoá đơn trên trang 'Hoá đơn'    ${ma_hd_kv}
@@ -240,15 +274,6 @@ Chuyển trạng thái đơn hàng
 Chờ hoá đơn được tạo thành công
     [Arguments]    ${ma_hd_kv}
      Wait Until Keyword Succeeds    6x    30s    Assert invoice exist succeed   ${ma_hd_kv}
-
-Kiểm tra thông tin đơn hàng
-    [Arguments]     ${ma_dh_kv}    ${input_tong_tien_hang}    ${input_giam_gia}
-    ${ma_kh}    replace string    ${ma_dh_kv}    DHSPE_    KHSPE
-     ${get_ma_kh_in_dh_af_execute}    ${get_TTDH_in_dh_af_execute}    ${get_tongtienhang_in_dh_af_exxecute}    ${get_khachdatra_in_dh_af_execute}    ${get_giamgia_in_dh_af_execute}    ${get_tongcong_in_dh_af_execute}    ${get_ghichu_in_dh_af_execute}
-    ...    Get order info incase discount by order code    ${ma_dh_kv}
-    should be equal as numbers    ${input_tong_tien_hang}    ${get_tongtienhang_in_dh_af_exxecute}
-    should be equal as numbers     ${input_giam_gia}    ${get_giamgia_in_dh_af_execute}
-    Should Be Equal As Strings     ${get_ma_kh_in_dh_af_execute}    ${ma_kh}
 
 Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV
     [Arguments]    ${ten_san_pham_tren_san}
@@ -308,16 +333,6 @@ Tìm kiếm đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, L
         sleep    15s
         run keyword if    '${i}'=='3'   failure occurred
     END
-
-Đồng bộ đơn hàng qua danh sách đặt hàng lỗi
-    [Arguments]    ${ma_dh_kv}
-    Wait Element And Click    ${button_kvopenSyncSalesChannel}
-    Wait Element And Input Text    ${text_box_tim_kiem_theo_ma_dat_hang}    ${ma_dh_kv}
-    press keys    ${text_box_tim_kiem_theo_ma_dat_hang}    ENTER
-    wait until page finish loading
-    wait element and click    ${button_dong_bo_lai}
-    wait until page finish loading
-    run keyword and ignore error    click element   ${button_close_oder_errors}
 
 Xoá liên kết hàng hoá
     [Arguments]     ${ten_san_pham_tren_san}

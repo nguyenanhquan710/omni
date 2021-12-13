@@ -8,8 +8,9 @@ Resource           ../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
 Resource           ../../../../Api/api_access.robot
 Resource           ../../../../Api/api_mhbh_dathang.robot
 Resource           ../../../../Common/Lib/common_keywords.robot
+Resource           ../../../../Web/KiotViet/Giao_dich/hoa_don.robot
 Suite Setup           Get BearerToken as suite variable    admin
-#Suite Teardown        Close all browsers
+Suite Teardown        Close all browsers
 
 *** Variables ***
 #case 1 tạo đơn đặt hàng
@@ -28,9 +29,10 @@ ${ten_san_pham_tren_KV_case_oder1}      auto create_oder_shopee_case1 son moi
 @{list_thanh_tien}                      100000  300000
 ${giam_gia}                             0
 # case 2 tạo hóa đơm
-${ten_san_pham_KV}    inventoryCase1 vở học sinh
-&{list_prs_num}        TPC001=3
-@{list_shopee}     SHIPPED   TO_CONFIRM_RECEIVE     CANCELLED
+@{ten_san_pham_tren_san_case_invoice}    SP002974 SP002974 SP002974
+@{list_ten_san_pham_tren_kv_case_invoice}    auto CASE INVOICE Sữa Rửa Mặt Tạo Bọt
+@{list_sku_san_pham_tren_san_case_invoice}    SP002974
+@{list_ma_hang_tren_kv_case_invoice}    TP129
 #case 3 đồng bộ đơn hàng qua danh sách đơn lỗi
 ${ten_san_pham_tren_san_oder_erorr}     new product
 @{list_ma_SKU_sna_pham_tren_san_case_oder_error}    SPT002
@@ -39,34 +41,25 @@ ${ten_san_pham_tren_san_oder_erorr}     new product
 ${ten_san_pham_KV_case_invoice}    Auto oder erorr case nước hoa
 
 *** Test Cases ***
-Tạo đơn đặt hàng trên sàn Shopee
-    [Tags]    shopee_Synch_Case1    song_chet_dev
-    [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
-    Đi đến 'Thiết lập cửa hàng'
-    Chọn tích hợp kênh bán theo tên sàn TMDT                            Shopee
-    Mở menu cập nhật kết nối sàn giao dịch                              ${shopee_shop}
-    Bật tính năng đồng bộ đơn hàng
-    Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Kiểm tra liên kết hàng hoá giữa sàn và KV                           ${list_ten_san_pham_tren_san}    ${list_ten_san_pham_tren_kv}
-    Tạo đơn đặt hàng trên sàn shopee                                    ${shopee_shop}   ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_ban_san_pham}
-    Chờ đến khi đơn hàng tạo thành công                                 ${ma_dh_kv}
-    Đi đến trang 'đặt hàng'
-    Check kết quả tạo đơn hàng vừa đặt trên trang Giao dịch đặt hàng    ${ma_dh_kv}    ${ten_san_pham_tren_KV_case_oder1}
-    [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
-
 Tạo hoá đơn cho sản phẩm thường
+    [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     [Tags]    shopee_Synch_Case2    song_chet_dev
-     Đi đến 'Thiết lập cửa hàng'
+    Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
     Bật tính năng đồng bộ đơn hàng
+    Click bật chức năng tự động chọn hàng lô date khi tạo hoá đơn
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    #Tạo đơn đặt hàng trên sàn shopee với sản phẩm đã liên kết với hàng của KV nếu sản phẩm trên sàn chưa liên kết thì đơn đặt hàng sẽ nằm trong danh sách đơn lỗi
-    Kiểm tra liên kết hàng hoá giữa sàn và KV    ${ten_san_pham_tren_san_case_oder_2}    ${ten_san_pham_KV_case_oder_2}
-    Tạo đơn đặt hàng trên sàn shopee   ${shopee_shop}    ${list_sku_san_pham_tren_san_case_oder_2}     ${list_so_luong_dat_hang_case_2}    ${list_gia_san_pham_case_2}
+    #Tạo đơn đặt hàng trên sàn shopee với sản phẩm đã liên kết với hàng của KV
+    Kiểm tra liên kết hàng hoá giữa sàn và KV    ${ten_san_pham_tren_san_case_invoice}    ${list_ten_san_pham_tren_kv_case_invoice}
+    Tạo đơn đặt hàng trên sàn shopee    ${shopee_shop}     ${list_sku_san_pham_tren_san_case_invoice}     1    150000    0
     Chờ đến khi đơn hàng tạo thành công    ${ma_dh_kv}
-    Chuyển trạng thái đơn hàng    ${shopee_shop}    ${ma_dh}    READY_TO_SHIP     LOGISTICS_READY
-    Chờ đến khi hoá đơn được tạo thành công    ${ma_dh}
+    Chuyển trạng thái đơn hàng    ${shopee_shop}    ${ma_dh}    SHIPPED    LOGISTICS_READY
+    chờ đến khi hoá đơn được tạo thành công    ${ma_hd_kv}
+    Đi đến trang 'hoá đơn'
+    Tìm hoá đơn trên trang 'Hoá đơn'    ${ma_hd_kv}
+    Kiểm tra thông tin hoá đơn trên Kiotviet    ${list_ma_hang_tren_kv_case_invoice}    ${list_ten_san_pham_tren_kv_case_invoice}
+    ...    1    150000    0    150000    150000
     [Teardown]    run keyword and ignore error    run keywords  Delete invoice by invoice code    ${ma_hd_kv}    AND    Delete order frm Order code    ${ma_dh_kv}
 
 Đồng bộ đơn hàng thành công qua danh sách lỗi
@@ -83,9 +76,11 @@ Tạo hoá đơn cho sản phẩm thường
     #Tạo đơn đặt hàng trên sàn shopee với sản phẩm chưa có liên kết với hàng của KV
     Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV    ${ten_san_pham_tren_san_oder_erorr}
     Tạo đơn đặt hàng trên sàn shopee   ${shopee_shop}   ${list_ma_SKU_sna_pham_tren_san_case_oder_error}   ${list_so_luong_san_pham_case_oder_erorr}
-    ...    ${list_gia_san_pham_case_oder_erorr}
+    ...    ${list_gia_san_pham_case_oder_erorr}    0
     Đi đến trang 'đặt hàng'
-    Check kết quả Tạo đơn đặt hàng trên sàn shopee với sản phẩm chưa có liên kết với hàng của KV    ${ma_dh_kv}    ${get_item_id}
+    Mở popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
+    Tìm kiếm đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, Lazada, Shopee, Sendo     ${ma_dh_kv}    ${get_item_id}
+    Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
     #CASE 2
     Đi đến 'Thiết lập cửa hàng'
     Tìm kiếm hàng hoá trên sàn tmdt    Shopee    ${shopee_shop}    ${ten_san_pham_tren_san_oder_erorr}
@@ -93,8 +88,11 @@ Tạo hoá đơn cho sản phẩm thường
     Đóng menu danh sách hàng liên kết
     # đồng bộ đơn qua danh sách lỗi
     Đi đến trang 'đặt hàng'
-    Đồng bộ đơn hàng qua danh sách đặt hàng lỗi    ${ma_dh_kv}
-    Check kết quả tạo đơn hàng vừa đặt trên trang Giao dịch đặt hàng    ${ma_dh_kv}    ${ten_san_pham_KV_case_invoice}
+    Mở popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
+    Tìm kiếm đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, Lazada, Shopee, Sendo     ${ma_dh_kv}    ${get_item_id}
+    Click đồng bộ đơn lỗi
+    Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
+    Tìm kiếm đơn hàng theo mã phiếu đặt    ${ma_dh_kv}
     [Teardown]    run keywords    Xoá liên kết hàng hoá    ${ten_san_pham_tren_san_oder_erorr}    AND    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
 Tạo đơn đặt hàng cho hàng hóa thường
@@ -133,6 +131,29 @@ Tạo đơn đặt hàng cho hàng hóa thường
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
 *** Keywords ***
+Tìm hoá đơn trên trang 'Hoá đơn'
+    [Arguments]    ${ma_hd_kv}
+    FOR    ${i}    IN RANGE    4
+        ${check}    ${results}    run keyword and ignore error    Tìm kiếm hoá đơn trên trang 'Hoá đơn'    ${ma_hd_kv}
+        run keyword if    '${check}'=='PASS'    exit for loop
+        RUN KEYWORD IF    '${i}'=='3'   failure occurred
+        sleep    15s
+    END
+Kiểm tra thông tin hoá đơn trên Kiotviet
+    [Documentation]     keyword chỉ kiểm tra giá trị của đơn hàng số lượng đặt là 1
+    [Arguments]     ${list_ma_hang}  ${list_ten_hang}  ${list_so_luong}  ${list_don_gia}  ${list_giam_gia}  ${list_gia_ban}  ${list_thanh_tien}
+    Kiểm tra giá trị mã đặt hàng trên hóa đơn               ${ma_dh_kv}
+    Kiểm tra giá trị tên khách hàng trên hóa đơn            ${ma_kh}
+    Kiểm tra giá trị người nhận trên hóa đơn                ${ten_kh}
+    Kiểm tra giá trị điện thoại trên hóa đơn                ${dien_thoai}
+    Kiểm tra giá trị địa chỉ trên hóa đơn                   ${dia_chi}
+    Kiểm tra giá trị khu vực trên hóa đơn                   ${dia_chi}
+    Kiểm tra giá trị phường xã trên hóa đơn                 ${phuong_xa}
+    Kiểm tra tổng số lượng của đơn hàng trên hóa đơn        ${list_so_luong}
+    Kiểm tra tổng tiền hàng của đơn hàng trên hóa đơn       ${list_don_gia}
+    Kiểm tra số tiền khách đã trả của đơn hàng trên hóa đơn    ${list_giam_gia}
+    Kiểm tra danh sách hàng hóa trong đơn hàng trên hóa đơn    ${list_ma_hang}  ${list_ten_hang}  ${list_so_luong}  ${list_don_gia}  ${list_giam_gia}  ${list_gia_ban}  ${list_thanh_tien}
+
 Chờ đến khi hoá đơn được tạo thành công
     [Arguments]    ${ma_dh}
     ${ma_hd_kv}    set variable    HDSPE_${ma_dh}
@@ -159,42 +180,6 @@ Kiểm tra liên kết hàng hoá giữa sàn và KV
         run keyword if     '${check}'=='False'    Liên kết hàng hóa với sản phẩm trên kiotviet     ${list_san_pham_san[${index}]}     ${list_san_pham_kv[${index}]}
         Đóng menu danh sách hàng liên kết
     END
-
-Tạo hoá đơn     #SẼ XOÁ VÀO LẦN TỚI
-    [Arguments]    ${input_shop_shopee}     ${list_product_num}       ${input_price}    ${giam_gia_dh}    ${ten_kh}     ${dia_chi}   ${phuong_xa}   ${dien_thoai}     ${list_trangthai_shopee}
-    ${get_id_kh}   ${get_ma_kh}    Get customer id and code by number phone thr API   ${dien_thoai}
-    Run Keyword If    ${get_id_kh}!=0     Delete customer   ${get_id_kh}
-    Log   check trạng thái đơn hàng, vận đơn
-    ${result_trangthai_hoadon}       ${result_trangthai_vandon}      ${result_status_vandon}    Check status order and status delivery Shopee    ${list_trangthai_shopee}
-    Log    tính tổng tiền hàng, tồn kho
-    ${list_product}   Get Dictionary Keys     ${list_product_num}
-    ${list_nums}   Get Dictionary Values     ${list_product_num}
-    ${result_tongtienhang}    Multiplication and round    ${input_price}     ${list_nums[0]}
-    ${result_khachcantra}      Minus   ${result_tongtienhang}      ${giam_gia_dh}
-    ${get_list_product_type}    ${get_list_imei_status}      Get list product type and imei status frm API   ${list_product}
-    ${result_onhand}   Get onhand frm API       ${list_product[0]}
-    ${result_onhand}      Minus    ${result_onhand}    ${list_nums[0]}
-    ${result_onhand_af_ex}      Run Keyword If    ${get_list_product_type[0]}==1 or ${get_list_product_type[0]}==3     Set Variable      0     ELSE    Set Variable      ${result_onhand}
-    ${list_result_onhand_af_ex}   Create List    ${result_onhand_af_ex}
-    Log    tạo đơn shopee và chuyển trạng thái
-    ${get_ma_dh_shopee}    Create order Shopee thr API      ${input_shop_shopee}  ${list_product_num}    ${input_price}     ${giam_gia_dh}    ${ten_kh}     ${dia_chi}   ${phuong_xa}   ${dien_thoai}
-    Update order status Shopee thr API    ${input_shop_shopee}   ${get_ma_dh_shopee}   READY_TO_SHIP     LOGISTICS_READY
-    ${ma_dh_kv}   Set Variable    DHSPE_${get_ma_dh_shopee}
-    ${ma_hd_kv}   Set Variable    HDSPE_${get_ma_dh_shopee}
-    Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}
-    ${ma_kh}   Get customer code by ma dh frm API    ${ma_dh_kv}
-    Wait Until Keyword Succeeds    10x    30s    Assert invoice exist succeed    ${ma_hd_kv}
-    FOR      ${item_trangthai_shopee}   IN ZIP     ${list_trangthai_shopee}
-         Run Keyword If     '${item_trangthai_shopee}'=='READY_TO_SHIP'    Update order status Shopee thr API    ${input_shop_shopee}   ${get_ma_dh_shopee}    ${item_trangthai_shopee}     LOGISTICS_READY
-         ...   ELSE IF     '${item_trangthai_shopee}'=='TO_CONFIRM_RECEIVE'      Update order status Shopee thr API    ${input_shop_shopee}   ${get_ma_dh_shopee}    ${item_trangthai_shopee}    none    ELSE IF     '${item_trangthai_shopee}'=='CANCELLED'     Update logistics status Shopee thr API      ${get_ma_dh_shopee}      ${item_trangthai_shopee}    LOGISTICS_DELIVERY_FAILED
-         ...   ELSE IF     '${item_trangthai_shopee}'=='COMPLETED'     Update logistics status Shopee thr API     ${get_ma_dh_shopee}      ${item_trangthai_shopee}    	LOGISTICS_DELIVERY_DONE
-    END
-    Log    validate af ex
-    Assert values by order code until succeed    ${ma_dh_kv}    ${ma_kh}    3    ${result_khachcantra}    0    ${giam_gia_dh}
-    Assert values by invoice code until succeed    ${ma_hd_kv}     ${result_khachcantra}    ${result_tongtienhang}    ${ma_kh}    0    ${giam_gia_dh}    ${result_trangthai_hoadon}
-    Assert delivery info by invoice code until succeed    ${ma_hd_kv}    SHOPEE    ${ten_kh}    ${dien_thoai}    0    ${dia_chi}    ${phuong_xa}    ${result_status_vandon}    1
-    Assert list of Onhand after execute      ${list_product}    ${list_result_onhand_af_ex}
-    [Return]    ${ma_hd_kv}    ${ma_dh_kv}
 
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
@@ -272,20 +257,17 @@ Tạo đơn đặt hàng trên sàn shopee
     set test variable   ${dien_thoai}   ${dien_thoai}
     set test variable   ${dia_chi}      ${dia_chi}
     set test variable   ${phuong_xa}    ${phuong_xa}
+    set test variable   ${ma_dh_kv}     HDSPE_${get_ma_dh_shopee}
 
-Check kết quả Tạo đơn đặt hàng trên sàn shopee với sản phẩm chưa có liên kết với hàng của KV
+Tìm kiếm đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, Lazada, Shopee, Sendo
     [Arguments]    ${ma_dh_kv}    ${item_id}
     FOR    ${i}    IN RANGE    4
-        Wait Element And Click    ${button_kvopenSyncSalesChannel}
-        Wait Element And Input Text    ${text_box_tim_kiem_theo_ma_dat_hang}    ${ma_dh_kv}
-        press keys    ${text_box_tim_kiem_theo_ma_dat_hang}    ENTER
-        wait until page finish loading
+        run keyword and ignore error    Tìm kiếm đơn đặt hàng lỗi theo mã đặt hàng    ${ma_dh_kv}
         ${chk}    run keyword and return status    wait until element is enabled     ${xpath_results_search}
         ${results}    run keyword if    '${chk}'=='True'     get text    ${xpath_results_search}
         ${check}    run keyword and return status    should contains      ${results}     Hàng hóa (${item_id}) chưa liên kết với hàng hóa nào trên KiotViet;    ${ma_dh_kv}
-        click element   ${button_close_oder_errors}
         exit for loop if   '${check}'=='True'
-        sleep    10
+        sleep    15s
         run keyword if    '${i}'=='3'   failure occurred
     END
 
