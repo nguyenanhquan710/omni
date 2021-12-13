@@ -147,7 +147,7 @@ Kiểm tra thông tin hoá đơn trên Kiotviet
 
 Chờ đến khi hoá đơn được tạo thành công
     [Arguments]    ${ma_hd_kv}
-    Wait Until Keyword Succeeds    10x    30s    Assert invoice exist succeed    ${ma_dh_kv}
+    Wait Until Keyword Succeeds    10x    30s    Assert invoice exist succeed    ${ma_hd_kv}
 
 Chuyển trạng thái đơn hàng
     [Arguments]    ${input_shop_shopee}   ${get_ma_dh_shopee}     ${trang_thai_dh}    ${logic_dh}
