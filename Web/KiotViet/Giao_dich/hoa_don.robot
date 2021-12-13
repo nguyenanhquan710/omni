@@ -9,9 +9,12 @@ Resource        ../../../Api/api_danhmuc_hanghoa.robot
     go to   ${url_hoa_don}
     wait until page finish loading
 
-Mở popup Sync Tiki, Lazada, Shopee, Sendo
+Mở popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
     wait element and click     ${button_omni_dongbo}
     wait until page finish loading
+
+Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
+    Wait Element And Click     ${button_close_invoice_error}
 
 Tìm hoá đơn lỗi theo mã hoá đơn
     [Arguments]   ${invoice_code}
@@ -36,7 +39,6 @@ Chọn imei trên popup Sync Tiki, Lazada, Shopee, Sendo
 Click đồng bộ hoá đơn lỗi
     Click Element    ${button_omni_dongbo_tungdon}
     wait until page finish loading
-    Wait Element And Click     ${button_close_invoice_error}
 
 Tìm kiếm hoá đơn trên trang 'Hoá đơn'
     [Arguments]    ${invoce_code}

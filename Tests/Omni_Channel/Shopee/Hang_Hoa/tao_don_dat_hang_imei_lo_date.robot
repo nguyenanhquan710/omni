@@ -95,12 +95,12 @@ Tạo đơn hàng và Hoá đơn với hàng Imei case1
     Tạo đơn đặt hàng trên sàn shopee   ${shopee_shop}     ${list_sku_san_pham_tren_san_case_imei}     ${list_so_luong_san_pham_case_Imei}    ${list_don_gia_san_pham_case_Imei}
     Chờ đến khi đơn hàng tạo thành công    ${ma_dh_kv}
     Chuyển trạng thái đơn hàng    ${shopee_shop}    ${ma_dh}    READY_TO_SHIP   LOGISTICS_READY
-    Chờ hoá đơn được tạo thành công    ${ma_dh}
      #bước chọn Imei để đồng bộ thành công hoá đơn lỗi
     Đi đến trang 'hoá đơn'
-    Tìm hoá đơn lỗi    ${ma_hd_kv}
+    Tìm hoá đơn lỗi trên popup Sync hoá đơn    ${ma_hd_kv}
     Chọn imei trên popup Sync Tiki, Lazada, Shopee, Sendo    1
     Click đồng bộ hoá đơn lỗi
+    Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
     Chờ hoá đơn được tạo thành công    ${ma_hd_kv}
     Tìm kiếm hoá đơn trên trang 'Hoá đơn'    ${ma_hd_kv}
     [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
@@ -120,7 +120,6 @@ Tạo đơn hàng và hoá đơn với hàng lodate case 1
     Tạo đơn đặt hàng trên sàn shopee    ${shopee_shop}     ${list_sku_san_pham_tren_san_case_lodate}     ${list_so_luong_san_pham_case_lodate}    ${list_don_gia_san_pham_case_lodate}
     Chờ đến khi đơn hàng tạo thành công    ${ma_dh_kv}
     Chuyển trạng thái đơn hàng    ${shopee_shop}    ${ma_dh}    SHIPPED    LOGISTICS_READY
-#    Chờ hoá đơn được tạo thành công   ${ma_hd_kv}
     Đi đến trang 'hoá đơn'
     Check kết quả tạo hoá đơn hàng lodate    ${ma_hd_kv}
     [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
@@ -140,13 +139,14 @@ Tạo đơn hàng và hoá đơn với hàng lodate case 2
     Tạo đơn đặt hàng trên sàn shopee    ${shopee_shop}     ${list_sku_san_pham_tren_san_case_lodate}     ${list_so_luong_san_pham_case_lodate}    ${list_don_gia_san_pham_case_lodate}
     Chờ đến khi đơn hàng tạo thành công    ${ma_dh_kv}
     Chuyển trạng thái đơn hàng    ${shopee_shop}    ${ma_dh}    SHIPPED    LOGISTICS_READY
-    Chờ hoá đơn được tạo thành công   ${ma_hd_kv}
     Đi đến trang 'hoá đơn'
-    Tìm hoá đơn lỗi    ${ma_hd_kv}
+    Tìm hoá đơn lỗi trên popup Sync hoá đơn    ${ma_hd_kv}
     Chọn lô trên popup Sync Tiki, Lazada, Shopee, Sendo    1
     Click đồng bộ hoá đơn lỗi
+    Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
     Check kết quả tạo hoá đơn hàng lodate    ${ma_hd_kv}
    [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
+   
 *** Keywords ***
 Kiểm tra thông tin đơn hàng trên Kiotviet
     [Arguments]    ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}    ${list_so_luong_san_pham}    ${list_don_gia_san_pham}
@@ -196,10 +196,15 @@ Teardown cho Tạo đơn hàng và Hoá đơn
     Delete order frm Order code    ${ma_dh_kv}
     close all browsers
 
-Tìm hoá đơn lỗi
+Tìm hoá đơn lỗi trên popup Sync hoá đơn
     [Arguments]    ${invoice_code}
-    Mở popup Sync Tiki, Lazada, Shopee, Sendo
-    Tìm hoá đơn lỗi theo mã hoá đơn    ${invoice_code}
+    Mở popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
+    FOR    ${i}    IN RANGE    4
+        ${check}    run keyword and return status    Tìm hoá đơn lỗi theo mã hoá đơn    ${invoice_code}
+        exit for loop if    ${check}
+        sleep    15s
+        run keyword if    '${i}'=='3'    failure occurred
+    END
 
 Chuyển trạng thái đơn hàng
     [Arguments]    ${input_shop_shopee}    ${get_ma_dh_shopee}    ${input_trang_thai_dh_1}    ${input_trang_thai_dh_2}
