@@ -50,14 +50,13 @@ Tạo hoá đơn cho sản phẩm thường
     Bật tính năng đồng bộ đơn hàng
     Click bật chức năng tự động chọn hàng lô date khi tạo hoá đơn
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    #Tạo đơn đặt hàng trên sàn shopee với sản phẩm đã liên kết với hàng của KV
     Kiểm tra liên kết hàng hoá giữa sàn và KV    ${ten_san_pham_tren_san_case_invoice}    ${list_ten_san_pham_tren_kv_case_invoice}
     Tạo đơn đặt hàng trên sàn shopee    ${shopee_shop}     ${list_sku_san_pham_tren_san_case_invoice}     1    150000    0
     Chờ đến khi đơn hàng tạo thành công    ${ma_dh_kv}
     Chuyển trạng thái đơn hàng    ${shopee_shop}    ${ma_dh}    SHIPPED    LOGISTICS_READY
     chờ đến khi hoá đơn được tạo thành công    ${ma_hd_kv}
-#    Đi đến trang 'hoá đơn'
-    Tìm hoá đơn trên trang 'Hoá đơn'    ${ma_hd_kv}
+    Đi đến trang 'hoá đơn'
+    Tìm kiếm hoá đơn trên trang 'Hoá đơn'    ${ma_hd_kv}
     Kiểm tra thông tin hoá đơn trên Kiotviet    ${list_ma_hang_tren_kv_case_invoice}    ${list_ten_san_pham_tren_kv_case_invoice}
     ...    1    150000    0    150000    150000
     [Teardown]    run keyword and ignore error    run keywords  Delete invoice by invoice code    ${ma_hd_kv}    AND    Delete order frm Order code    ${ma_dh_kv}
@@ -131,15 +130,6 @@ Tạo đơn đặt hàng cho hàng hóa thường
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
 *** Keywords ***
-Tìm hoá đơn trên trang 'Hoá đơn'
-    [Arguments]    ${ma_hd_kv}
-    FOR    ${i}    IN RANGE    4
-        ${check}    ${results}    run keyword and ignore error    Tìm kiếm hoá đơn trên trang 'Hoá đơn'    ${ma_hd_kv}
-        run keyword if    '${check}'=='PASS'    exit for loop
-        RUN KEYWORD IF    '${i}'=='3'   failure occurred
-        sleep    15s
-    END
-
 Kiểm tra thông tin hoá đơn trên Kiotviet
     [Documentation]     keyword chỉ kiểm tra giá trị của đơn hàng số lượng đặt là 1
     [Arguments]     ${list_ma_hang}  ${list_ten_hang}  ${list_so_luong}  ${list_don_gia}  ${list_giam_gia}  ${list_gia_ban}  ${list_thanh_tien}
@@ -156,10 +146,8 @@ Kiểm tra thông tin hoá đơn trên Kiotviet
     Kiểm tra danh sách hàng hóa trong đơn hàng trên hóa đơn    ${list_ma_hang}  ${list_ten_hang}  ${list_so_luong}  ${list_don_gia}  ${list_giam_gia}  ${list_gia_ban}  ${list_thanh_tien}
 
 Chờ đến khi hoá đơn được tạo thành công
-    [Arguments]    ${ma_dh}
-    ${ma_hd_kv}    set variable    HDSPE_${ma_dh}
-    Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}
-    set test variable    ${ma_hd_kv}    ${ma_hd_kv}
+    [Arguments]    ${ma_hd_kv}
+    Wait Until Keyword Succeeds    10x    30s    Assert invoice exist succeed    ${ma_dh_kv}
 
 Chuyển trạng thái đơn hàng
     [Arguments]    ${input_shop_shopee}   ${get_ma_dh_shopee}     ${trang_thai_dh}    ${logic_dh}
@@ -249,7 +237,7 @@ Tạo đơn đặt hàng trên sàn shopee
     set test variable   ${dien_thoai}   ${dien_thoai}
     set test variable   ${dia_chi}      ${dia_chi}
     set test variable   ${phuong_xa}    ${phuong_xa}
-    set test variable   ${ma_dh_kv}     HDSPE_${get_ma_dh_shopee}
+    set test variable   ${ma_hd_kv}     HDSPE_${get_ma_dh_shopee}
 
 Tìm kiếm đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, Lazada, Shopee, Sendo
     [Arguments]    ${ma_dh_kv}    ${item_id}
