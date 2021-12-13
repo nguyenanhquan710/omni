@@ -17,7 +17,6 @@ Suite Teardown        Close all browsers
 ${ten_san_pham_tren_san_case_oder_1}    Muối sấy Ngọc Yến
 ${sku_san_pham_tren_san_case_oder_1}    MSNY1
 ${ten_san_pham_tren_KV_case_oder1}      auto create_oder_shopee_case1 son moi
-&{san_pham_case_order_1}                MSNY1=1
 @{list_ten_san_pham_tren_san}           Muối sấy Ngọc Yến   Nắp cốc silicon
 @{list_sku_san_pham}                    MSNY1  SP003035
 @{list_ma_hang_tren_kv}                 taoDonHangShopee147     TP142
@@ -51,16 +50,18 @@ Tạo hoá đơn cho sản phẩm thường
     Bật tính năng đồng bộ đơn hàng
     Click bật chức năng tự động chọn hàng lô date khi tạo hoá đơn
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Kiểm tra liên kết hàng hoá giữa sàn và KV    ${ten_san_pham_tren_san_case_invoice}    ${list_ten_san_pham_tren_kv_case_invoice}
-    Tạo đơn đặt hàng trên sàn shopee    ${shopee_shop}     ${list_sku_san_pham_tren_san_case_invoice}     1    150000    0
-    Chờ đến khi đơn hàng tạo thành công    ${ma_dh_kv}
-    Chuyển trạng thái đơn hàng    ${shopee_shop}    ${ma_dh}    SHIPPED    LOGISTICS_READY
-    chờ đến khi hoá đơn được tạo thành công    ${ma_hd_kv}
+    Kiểm tra liên kết hàng hoá giữa sàn và KV                               ${ten_san_pham_tren_san_case_invoice}    ${list_ten_san_pham_tren_kv_case_invoice}
+    Tạo đơn đặt hàng trên sàn shopee                                        ${shopee_shop}     ${list_sku_san_pham_tren_san_case_invoice}     1    ${list_don_gia_san_pham_case_invoice}    0
+    Chờ đến khi đơn hàng tạo thành công                                     ${ma_dh_kv}
+    Chuyển trạng thái đơn hàng                                              ${shopee_shop}    ${ma_dh}    SHIPPED    LOGISTICS_READY
+    chờ đến khi hoá đơn được tạo thành công                                 ${ma_hd_kv}
     Đi đến trang 'hoá đơn'
-    Tìm kiếm hoá đơn trên trang 'Hoá đơn'    ${ma_hd_kv}
-    Kiểm tra thông tin hoá đơn trên Kiotviet    ${list_ma_hang_tren_kv_case_invoice}    ${list_ten_san_pham_tren_kv_case_invoice}
-    ...    1    ${list_don_gia_san_pham_case_invoice}    0    ${list_don_gia_san_pham_case_invoice}    ${list_don_gia_san_pham_case_invoice}
-    [Teardown]    run keyword and ignore error    run keywords  Delete invoice by invoice code    ${ma_hd_kv}    AND    Delete order frm Order code    ${ma_dh_kv}
+    Tìm kiếm hoá đơn trên trang 'Hoá đơn'                                   ${ma_hd_kv}
+    Kiểm tra thông tin hoá đơn trên Kiotviet                                ${list_ma_hang_tren_kv_case_invoice}    ${list_ten_san_pham_tren_kv_case_invoice}
+                                                                            ...    1    ${list_don_gia_san_pham_case_invoice}    0
+                                                                            ...    ${list_don_gia_san_pham_case_invoice}    ${list_don_gia_san_pham_case_invoice}
+    [Teardown]    run keyword and ignore error    run keywords  Delete invoice by invoice code    ${ma_hd_kv}
+                  ...    AND    Delete order frm Order code    ${ma_dh_kv}
 
 Đồng bộ đơn hàng thành công qua danh sách lỗi
     [Documentation]    case1: Hàng hóa chưa được liên kết     expect: 1: Đơn hiển thị trong DS đơn lỗi
@@ -69,22 +70,21 @@ Tạo hoá đơn cho sản phẩm thường
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     #case 1
     Đi đến 'Thiết lập cửa hàng'
-    Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
-    Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                            Shopee
+    Mở menu cập nhật kết nối sàn giao dịch                                              ${shopee_shop}
     Bật tính năng đồng bộ đơn hàng
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    #Tạo đơn đặt hàng trên sàn shopee với sản phẩm chưa có liên kết với hàng của KV
-    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV    ${ten_san_pham_tren_san_oder_erorr}
-    Tạo đơn đặt hàng trên sàn shopee   ${shopee_shop}   ${list_ma_SKU_sna_pham_tren_san_case_oder_error}   ${list_so_luong_san_pham_case_oder_erorr}
-    ...    ${list_gia_san_pham_case_oder_erorr}    0
+    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV                              ${ten_san_pham_tren_san_oder_erorr}
+    Tạo đơn đặt hàng trên sàn shopee                                                    ${shopee_shop}   ${list_ma_SKU_sna_pham_tren_san_case_oder_error}
+                                                                                        ...       ${list_so_luong_san_pham_case_oder_erorr}    ${list_gia_san_pham_case_oder_erorr}    0
     Đi đến trang 'đặt hàng'
     Mở popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
     Tìm kiếm đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, Lazada, Shopee, Sendo     ${ma_dh_kv}    ${get_item_id}
     Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
     #CASE 2
     Đi đến 'Thiết lập cửa hàng'
-    Tìm kiếm hàng hoá trên sàn tmdt    Shopee    ${shopee_shop}    ${ten_san_pham_tren_san_oder_erorr}
-    Liên kết tay sản phẩm trên sàn với sản phẩm KV    ${ten_san_pham_tren_san_oder_erorr}     ${ten_san_pham_KV_case_invoice}
+    Tìm kiếm hàng hoá trên sàn tmdt                                                      Shopee    ${shopee_shop}    ${ten_san_pham_tren_san_oder_erorr}
+    Liên kết tay sản phẩm trên sàn với sản phẩm KV                                       ${ten_san_pham_tren_san_oder_erorr}     ${ten_san_pham_KV_case_invoice}
     Đóng menu danh sách hàng liên kết
     # đồng bộ đơn qua danh sách lỗi
     Đi đến trang 'đặt hàng'
@@ -92,7 +92,7 @@ Tạo hoá đơn cho sản phẩm thường
     Tìm kiếm đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, Lazada, Shopee, Sendo     ${ma_dh_kv}    ${get_item_id}
     Click đồng bộ đơn lỗi
     Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
-    Tìm kiếm đơn hàng theo mã phiếu đặt    ${ma_dh_kv}
+    Tìm kiếm đơn hàng theo mã phiếu đặt                                                   ${ma_dh_kv}
     [Teardown]    run keywords    Xoá liên kết hàng hoá    ${ten_san_pham_tren_san_oder_erorr}    AND    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
 Tạo đơn đặt hàng cho hàng hóa thường
