@@ -33,6 +33,7 @@ ${giam_gia}                             0
 @{list_ten_san_pham_tren_kv_case_invoice}    auto CASE INVOICE Sữa Rửa Mặt Tạo Bọt
 @{list_sku_san_pham_tren_san_case_invoice}    SP002974
 @{list_ma_hang_tren_kv_case_invoice}    TP129
+@{list_don_gia_san_pham_case_invoice}    150000
 #case 3 đồng bộ đơn hàng qua danh sách đơn lỗi
 ${ten_san_pham_tren_san_oder_erorr}     new product
 @{list_ma_SKU_sna_pham_tren_san_case_oder_error}    SPT002
@@ -58,7 +59,7 @@ Tạo hoá đơn cho sản phẩm thường
     Đi đến trang 'hoá đơn'
     Tìm kiếm hoá đơn trên trang 'Hoá đơn'    ${ma_hd_kv}
     Kiểm tra thông tin hoá đơn trên Kiotviet    ${list_ma_hang_tren_kv_case_invoice}    ${list_ten_san_pham_tren_kv_case_invoice}
-    ...    1    150000    0    150000    150000
+    ...    1    ${list_don_gia_san_pham_case_invoice}    0    ${list_don_gia_san_pham_case_invoice}    ${list_don_gia_san_pham_case_invoice}
     [Teardown]    run keyword and ignore error    run keywords  Delete invoice by invoice code    ${ma_hd_kv}    AND    Delete order frm Order code    ${ma_dh_kv}
 
 Đồng bộ đơn hàng thành công qua danh sách lỗi
