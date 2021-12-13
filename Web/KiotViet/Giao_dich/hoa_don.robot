@@ -2,7 +2,8 @@
 Resource        ../../../Common/Lib/common_kiotviet_keywords.robot
 Resource        ../../../Common/Lib/common_web_keywords.robot
 Resource        ../../../Resources/Environment_Data/Env_Product/${env}.robot
-Resource        ../../../Api/api_danhmuc_hanghoa.robot
+Library         ../../../Common/Lib/number.py
+
 *** Keywords ***
 Đi đến trang 'hoá đơn'
     go to   ${url_hoa_don}
@@ -125,7 +126,7 @@ Kiểm tra giảm giá của đơn hàng trên hóa đơn
 Kiểm tra tổng giá của đơn hàng trên hóa đơn
     [Arguments]    ${tong_gia}
     ${tong_gia}  format vnd price    ${tong_gia}
-    ${text}     wait element and get text    ${label_tong_cong_hoa_don}
+    ${text}     wait element and get text    ${label_khach_can_tra_hoa_don}
     should be equal as strings     ${text}      ${tong_gia}
 
 Kiểm tra số tiền khách đã trả của đơn hàng trên hóa đơn
@@ -151,10 +152,10 @@ Kiểm tra danh sách hàng hóa trong đơn hàng trên hóa đơn
 
 *** Variables ***
 ${url_hoa_don}                                  ${URL}/#/Invoices
-${textbox_tim_kiem_theo_ma_phieu_dat}        //input[@ng-model="filterQuickSearch" and @placeholder="Theo mã hóa đơn"]
+${textbox_tim_kiem_theo_ma_phieu_dat}           //input[@ng-model="filterQuickSearch" and @placeholder="Theo mã hóa đơn"]
 #XPATH    trên popup Sync HOÁ ĐƠN Tiki, Lazada, Shopee, Sendo
 ${button_omni_dongbo}                           //i[@class='fas fa-sync-alt']
-${textbox_omni_search_theo_mahd_loi}                //input[@ng-model="vm.orderCode"][@placeholder="Theo mã hóa đơn"]
+${textbox_omni_search_theo_mahd_loi}            //input[@ng-model="vm.orderCode"][@placeholder="Theo mã hóa đơn"]
 ${label_omni_ma_hd}                             //strong[@class='txt-dark ng-binding']
 ${button_omni_dongbo_tungdon}                   //a[@title="Đồng bộ lại"]
 ${button_chon_imei}                             //a[@class="chooseImei ng-scope"][.="Chọn IMEI"]
@@ -173,10 +174,10 @@ ${label_phuong_xa_hoa_don}                      //div[preceding-sibling::label[t
 ${label_tong_so_luong_hoa_don}                  //td[preceding-sibling::td[contains(text(),'Tổng số lượng')]]
 ${label_tong_tien_hang_hoa_don}                 //td[preceding-sibling::td[contains(text(),'Tổng tiền hàng')]]
 ${label_giam_gia_phieu_dat_hoa_don}             //td[preceding-sibling::td[contains(text(),'Giảm giá hóa đơn')]]
-${label_tong_cong_hoa_don}                      //td[preceding-sibling::td[contains(text(),'Tổng cộng')]]
+${label_imie_dau_tien_trong_list}               (//label[@class="serialChk"]/span){}
+${button_chon_lo}                               //a[@class="chooseImei ng-scope"][.="Chọn lô"]
+${label_lo_dau_tien_trong_list}                 (//label[@class="serialChk form-label control-label"]/span)[1]
+${button_chon_lo_xong}                          (//button[@ng-enter='close()'][.='Xong'])[last()-1]
+${textbox_so_luong_hang_lodate}                 //input[@ng-change="onChangeBatchItem(item.Id)" and contains(@class,'ng-not-empty')]
+${label_khach_can_tra_hoa_don}                  //td[preceding-sibling::td[contains(text(),'Khách cần trả')]]
 ${label_khach_da_tra_hoa_don}                   //td[preceding-sibling::td[contains(text(),'Khách đã trả')]]
-${label_imie_dau_tien_trong_list}           (//label[@class="serialChk"]/span){}
-${button_chon_lo}                           //a[@class="chooseImei ng-scope"][.="Chọn lô"]
-${label_lo_dau_tien_trong_list}             (//label[@class="serialChk form-label control-label"]/span)[1]
-${button_chon_lo_xong}                      (//button[@ng-enter='close()'][.='Xong'])[last()-1]
-${textbox_so_luong_hang_lodate}             //input[@ng-change="onChangeBatchItem(item.Id)" and contains(@class,'ng-not-empty')]

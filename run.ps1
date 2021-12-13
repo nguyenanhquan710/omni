@@ -2,6 +2,7 @@ param (
 	[Parameter(Mandatory=$true)][string]$report,
 	[Parameter(Mandatory=$true)][string]$report_file,
 	[Parameter(Mandatory=$true)][string]$env,
+	[Parameter(Mandatory=$true)][string]$jobNumber,
     [Parameter(Mandatory=$true)][string]$tag
 )
 

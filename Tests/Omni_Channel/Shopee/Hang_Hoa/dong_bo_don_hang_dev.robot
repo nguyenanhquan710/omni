@@ -2,66 +2,56 @@
 Resource           ../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource           ../../../../Web/KiotViet/dang_nhap.robot
 Resource           ../../../../Web/KiotViet/Giao_dich/dat_hang.robot
+Resource           ../../../../Web/KiotViet/Giao_dich/hoa_don.robot
 Resource           ../../../../Api/api_hanghoa.robot
 Resource           ../../../../Api/api_shopee.robot
 Resource           ../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
 Resource           ../../../../Api/api_access.robot
 Resource           ../../../../Api/api_mhbh_dathang.robot
 Resource           ../../../../Common/Lib/common_keywords.robot
-Resource           ../../../../Web/KiotViet/Giao_dich/hoa_don.robot
 Suite Setup           Get BearerToken as suite variable    admin
 Suite Teardown        Close all browsers
 
 *** Variables ***
 #case 1 tạo đơn đặt hàng
-${ten_san_pham_tren_san_case_oder_1}    Muối sấy Ngọc Yến
-${sku_san_pham_tren_san_case_oder_1}    MSNY1
-${ten_san_pham_tren_KV_case_oder1}      auto create_oder_shopee_case1 son moi
-@{list_ten_san_pham_tren_san}           Muối sấy Ngọc Yến   Nắp cốc silicon
-@{list_sku_san_pham}                    MSNY1  SP003035
-@{list_ma_hang_tren_kv}                 taoDonHangShopee147     TP142
-@{list_ten_san_pham_tren_kv}            auto create_oder_shopee_case1 son moi   Bộ Kem Chống Nắng Không Gây Nhờn Rít La
-@{list_so_luong_san_pham}               1  2
-@{list_don_gia_san_pham}                100000  150000
-@{list_gia_ban_san_pham}                100000  150000
-@{list_giam_gia_san_pham}               0  0
-@{list_thanh_tien}                      100000  300000
-${giam_gia}                             0
-# case 2 tạo hóa đơm
-@{ten_san_pham_tren_san_case_invoice}    SP002974 SP002974 SP002974
-@{list_ten_san_pham_tren_kv_case_invoice}    auto CASE INVOICE Sữa Rửa Mặt Tạo Bọt
-@{list_sku_san_pham_tren_san_case_invoice}    SP002974
-@{list_ma_hang_tren_kv_case_invoice}    TP129
-@{list_don_gia_san_pham_case_invoice}    150000
+${ten_san_pham_tren_san_case_oder_1}                Muối sấy Ngọc Yến
+${sku_san_pham_tren_san_case_oder_1}                MSNY1
+${ten_san_pham_tren_KV_case_oder1}                  auto create_oder_shopee_case1 son moi
+@{list_ten_san_pham_tren_san}                       Muối sấy Ngọc Yến   Nắp cốc silicon
+@{list_sku_san_pham}                                MSNY1  SP003035
+@{list_ma_hang_tren_kv}                             taoDonHangShopee147     TP142
+@{list_ten_san_pham_tren_kv}                        auto create_oder_shopee_case1 son moi   Bộ Kem Chống Nắng Không Gây Nhờn Rít La
+@{list_so_luong_san_pham}                           1  2
+@{list_don_gia_san_pham}                            100000  150000
+@{list_gia_ban_san_pham}                            100000  150000
+@{list_giam_gia_san_pham}                           0  0
+@{list_thanh_tien}                                  100000  300000
+${giam_gia}                                         0
 #case 3 đồng bộ đơn hàng qua danh sách đơn lỗi
-${ten_san_pham_tren_san_oder_erorr}     new product
+${ten_san_pham_tren_san_oder_erorr}                 new product
 @{list_ma_SKU_sna_pham_tren_san_case_oder_error}    SPT002
-@{list_so_luong_san_pham_case_oder_erorr}    2
-@{list_gia_san_pham_case_oder_erorr}    100000
-${ten_san_pham_KV_case_invoice}    Auto oder erorr case nước hoa
+@{list_so_luong_san_pham_case_oder_erorr}           2
+@{list_gia_san_pham_case_oder_erorr}                100000
+${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước hoa
 
 *** Test Cases ***
-Tạo hoá đơn cho sản phẩm thường
-    [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
-    [Tags]    shopee_Synch_Case2    song_chet_dev
+Tạo hóa đơn cho hàng hóa thường
+    [Tags]    SPE04    song_chet_dev
+    Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
-    Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
-    Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
+    Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
+    Mở menu cập nhật kết nối sàn giao dịch                          ${shopee_shop}
     Bật tính năng đồng bộ đơn hàng
-    Click bật chức năng tự động chọn hàng lô date khi tạo hoá đơn
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Kiểm tra liên kết hàng hoá giữa sàn và KV                               ${ten_san_pham_tren_san_case_invoice}    ${list_ten_san_pham_tren_kv_case_invoice}
-    Tạo đơn đặt hàng trên sàn shopee                                        ${shopee_shop}     ${list_sku_san_pham_tren_san_case_invoice}     1    ${list_don_gia_san_pham_case_invoice}    0
-    Chờ đến khi đơn hàng tạo thành công                                     ${ma_dh_kv}
-    Chuyển trạng thái đơn hàng                                              ${shopee_shop}    ${ma_dh}    SHIPPED    LOGISTICS_READY
-    chờ đến khi hoá đơn được tạo thành công                                 ${ma_hd_kv}
+    Kiểm tra liên kết hàng hoá giữa sàn và KV                       ${list_ten_san_pham_tren_san}    ${list_ten_san_pham_tren_kv}
+    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}   ${list_sku_san_pham}   ${list_so_luong_san_pham}    ${list_gia_ban_san_pham}    ${giam_gia}
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
+    Thay đổi trạng thái hóa đơn                                     ${shopee_shop}   ${ma_dh}    READY_TO_SHIP  LOGISTICS_REQUEST_CREATED
+    Chờ đến khi đơn hàng thay đổi trạng thái                        ${ma_dh_kv}      3
     Đi đến trang 'hoá đơn'
-    Tìm kiếm hoá đơn trên trang 'Hoá đơn'                                   ${ma_hd_kv}
-    Kiểm tra thông tin hoá đơn trên Kiotviet                                ${list_ma_hang_tren_kv_case_invoice}    ${list_ten_san_pham_tren_kv_case_invoice}
-                                                                            ...    1    ${list_don_gia_san_pham_case_invoice}    0
-                                                                            ...    ${list_don_gia_san_pham_case_invoice}    ${list_don_gia_san_pham_case_invoice}
-    [Teardown]    run keyword and ignore error    run keywords  Delete invoice by invoice code    ${ma_hd_kv}
-                  ...    AND    Delete order frm Order code    ${ma_dh_kv}
+    Tìm kiếm hóa đơn theo mã hóa đơn                                ${ma_hd}
+    Kiểm tra thông tin hóa đơn trên Kiotviet                        Đang xử lý
+    [Teardown]    run keywords    Delete order frm Order code       ${ma_dh_kv}    AND    close all browsers
 
 Đồng bộ đơn hàng thành công qua danh sách lỗi
     [Documentation]    case1: Hàng hóa chưa được liên kết     expect: 1: Đơn hiển thị trong DS đơn lỗi
@@ -96,7 +86,7 @@ Tạo hoá đơn cho sản phẩm thường
     [Teardown]    run keywords    Xoá liên kết hàng hoá    ${ten_san_pham_tren_san_oder_erorr}    AND    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
 Tạo đơn đặt hàng cho hàng hóa thường
-    [Tags]    SPE01
+    [Tags]    SPE01    song_chet_dev
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
@@ -111,7 +101,7 @@ Tạo đơn đặt hàng cho hàng hóa thường
     Kiểm tra thông tin đơn hàng trên Kiotviet
     [Teardown]    run keywords    Delete order frm Order code       ${ma_dh_kv}    AND    close all browsers
 
-Tạo đơn đặt hàng cho hàng hóa thường
+Huỷ đơn đặt hàng cho hàng hóa thường
     [Tags]    SPE03
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
@@ -131,28 +121,79 @@ Tạo đơn đặt hàng cho hàng hóa thường
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
 *** Keywords ***
-Kiểm tra thông tin hoá đơn trên Kiotviet
-    [Documentation]     keyword chỉ kiểm tra giá trị của đơn hàng số lượng đặt là 1
-    [Arguments]     ${list_ma_hang}  ${list_ten_hang}  ${list_so_luong}  ${list_don_gia}  ${list_giam_gia}  ${list_gia_ban}  ${list_thanh_tien}
-    Kiểm tra giá trị mã đặt hàng trên hóa đơn               ${ma_dh_kv}
-    Kiểm tra giá trị tên khách hàng trên hóa đơn            ${ma_kh}
-    Kiểm tra giá trị người nhận trên hóa đơn                ${ten_kh}
-    Kiểm tra giá trị điện thoại trên hóa đơn                ${dien_thoai}
-    Kiểm tra giá trị địa chỉ trên hóa đơn                   ${dia_chi}
-    Kiểm tra giá trị khu vực trên hóa đơn                   ${dia_chi}
-    Kiểm tra giá trị phường xã trên hóa đơn                 ${phuong_xa}
-    Kiểm tra tổng số lượng của đơn hàng trên hóa đơn        ${list_so_luong}
-    Kiểm tra tổng tiền hàng của đơn hàng trên hóa đơn       ${list_don_gia}
-    Kiểm tra số tiền khách đã trả của đơn hàng trên hóa đơn    ${list_giam_gia}
-    Kiểm tra danh sách hàng hóa trong đơn hàng trên hóa đơn    ${list_ma_hang}  ${list_ten_hang}  ${list_so_luong}  ${list_don_gia}  ${list_giam_gia}  ${list_gia_ban}  ${list_thanh_tien}
+Thay đổi trạng thái hóa đơn
+    [Arguments]     ${shopee_shop}  ${input_ma_dh}  ${input_order_status}  ${logistics_status}
+    Update order status cancelled Shopee thr API          ${shopee_shop}   ${input_ma_dh}    ${input_order_status}  ${logistics_status}
+
+Kiểm tra thông tin hóa đơn trên Kiotviet
+    [Arguments]    ${trang_thai}=Phiếu tạm
+    ${tong_so_luong}    evaluate    0
+    ${tong_tien_hang}   evaluate    0
+    ${length}   get length    ${list_so_luong_san_pham}
+    FOR    ${index}    IN RANGE    ${length}
+        ${tong_so_luong}    evaluate    ${tong_so_luong}+${list_so_luong_san_pham[${index}]}
+        ${tong_tien_hang}   evaluate    ${tong_tien_hang}+${list_gia_ban_san_pham[${index}]}*${list_so_luong_san_pham[${index}]}
+    END
+    ${tong_cong}        evaluate    ${tong_tien_hang}-${giam_gia}
+    Kiểm tra giá trị mã đặt hàng trên hóa đơn                    ${ma_dh_kv}
+    Kiểm tra giá trị tên khách hàng trên hóa đơn                 ${ma_kh}
+    Kiểm tra trạng thái đơn hàng trên hóa đơn                    ${trang_thai}
+    Kiểm tra giá trị người nhận trên hóa đơn                     ${ten_kh}
+    Kiểm tra giá trị điện thoại trên hóa đơn                     ${dien_thoai}
+    Kiểm tra giá trị địa chỉ trên hóa đơn                        ${dia_chi}
+    Kiểm tra giá trị khu vực trên hóa đơn                        ${dia_chi}
+    Kiểm tra giá trị phường xã trên hóa đơn                      ${phuong_xa}
+    Kiểm tra danh sách hàng hóa trong đơn hàng trên hóa đơn
+    ...     ${list_ma_hang_tren_kv}
+    ...     ${list_ten_san_pham_tren_kv}
+    ...     ${list_so_luong_san_pham}
+    ...     ${list_don_gia_san_pham}
+    ...     ${list_giam_gia_san_pham}
+    ...     ${list_gia_ban_san_pham}
+    ...     ${list_thanh_tien}
+    Kiểm tra tổng số lượng của đơn hàng trên hóa đơn             ${tong_so_luong}
+    Kiểm tra tổng tiền hàng của đơn hàng trên hóa đơn            ${tong_tien_hang}
+    Kiểm tra giảm giá của đơn hàng trên hóa đơn                  ${giam_gia}
+    Kiểm tra tổng giá của đơn hàng trên hóa đơn                  ${tong_cong}
+    Kiểm tra số tiền khách đã trả của đơn hàng trên hóa đơn      0	Kiểm tra thông tin hóa đơn trên Kiotviet
+    [Arguments]    ${trang_thai}=Phiếu tạm
+    ${tong_so_luong}    evaluate    0
+    ${tong_tien_hang}   evaluate    0
+    ${length}   get length    ${list_so_luong_san_pham}
+    FOR    ${index}    IN RANGE    ${length}
+        ${tong_so_luong}    evaluate    ${tong_so_luong}+${list_so_luong_san_pham[${index}]}
+        ${tong_tien_hang}   evaluate    ${tong_tien_hang}+${list_gia_ban_san_pham[${index}]}*${list_so_luong_san_pham[${index}]}
+    END
+    ${tong_cong}        evaluate    ${tong_tien_hang}-${giam_gia}
+    Kiểm tra giá trị mã đặt hàng trên hóa đơn                    ${ma_dh_kv}
+    Kiểm tra giá trị tên khách hàng trên hóa đơn                 ${ma_kh}
+    Kiểm tra trạng thái đơn hàng trên hóa đơn                    ${trang_thai}
+    Kiểm tra giá trị người nhận trên hóa đơn                     ${ten_kh}
+    Kiểm tra giá trị điện thoại trên hóa đơn                     ${dien_thoai}
+    Kiểm tra giá trị địa chỉ trên hóa đơn                        ${dia_chi}
+    Kiểm tra giá trị khu vực trên hóa đơn                        ${dia_chi}
+    Kiểm tra giá trị phường xã trên hóa đơn                      ${phuong_xa}
+    Kiểm tra danh sách hàng hóa trong đơn hàng trên hóa đơn
+    ...     ${list_ma_hang_tren_kv}
+    ...     ${list_ten_san_pham_tren_kv}
+    ...     ${list_so_luong_san_pham}
+    ...     ${list_don_gia_san_pham}
+    ...     ${list_giam_gia_san_pham}
+    ...     ${list_gia_ban_san_pham}
+    ...     ${list_thanh_tien}
+    Kiểm tra tổng số lượng của đơn hàng trên hóa đơn             ${tong_so_luong}
+    Kiểm tra tổng tiền hàng của đơn hàng trên hóa đơn            ${tong_tien_hang}
+    Kiểm tra giảm giá của đơn hàng trên hóa đơn                  ${giam_gia}
+    Kiểm tra tổng giá của đơn hàng trên hóa đơn                  ${tong_cong}
+    Kiểm tra số tiền khách đã trả của đơn hàng trên hóa đơn      0
 
 Chờ đến khi hoá đơn được tạo thành công
     [Arguments]    ${ma_hd_kv}
     Wait Until Keyword Succeeds    10x    30s    Assert invoice exist succeed    ${ma_hd_kv}
 
-Chuyển trạng thái đơn hàng
-    [Arguments]    ${input_shop_shopee}   ${get_ma_dh_shopee}     ${trang_thai_dh}    ${logic_dh}
-    Update order status Shopee thr API    ${input_shop_shopee}   ${get_ma_dh_shopee}     ${trang_thai_dh}    ${logic_dh}
+Chờ đến khi đơn hàng thay đổi trạng thái
+    [Arguments]    ${ma_dh_kv}     ${trang_thai}=4
+    Wait Until Keyword Succeeds    10x    30s    Assert values by status    ${ma_dh_kv}     ${trang_thai}
 
 Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV
     [Arguments]    ${ten_san_pham_tren_san}
@@ -230,6 +271,7 @@ Tạo đơn đặt hàng trên sàn shopee
     ${phuong_xa}            get from dictionary    ${info}     phuong_xa
     ${ma_dh_kv}   Catenate    DHSPE_${get_ma_dh_shopee}
     ${ma_kh}      Catenate    KHSPE${get_ma_dh_shopee} - ${ten_kh}
+    ${ma_hd}      catenate    HDSPE_${get_ma_dh_shopee}
     set test variable   ${ma_dh}        ${get_ma_dh_shopee}
     set test variable   ${ma_dh_kv}     ${ma_dh_kv}
     set test variable   ${get_item_id}  ${item_id}
@@ -238,7 +280,6 @@ Tạo đơn đặt hàng trên sàn shopee
     set test variable   ${dien_thoai}   ${dien_thoai}
     set test variable   ${dia_chi}      ${dia_chi}
     set test variable   ${phuong_xa}    ${phuong_xa}
-    set test variable   ${ma_hd_kv}     HDSPE_${get_ma_dh_shopee}
 
 Tìm kiếm đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, Lazada, Shopee, Sendo
     [Arguments]    ${ma_dh_kv}    ${item_id}
