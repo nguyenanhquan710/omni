@@ -242,10 +242,9 @@ Huỷ đơn đặt hàng với hàng Imei
     Đi đến trang 'đặt hàng'
     Chọn filter 'Đã hủy'
     Tìm kiếm đơn hàng theo mã phiếu đặt                                         ${ma_dh_kv}
-    Kiểm tra thông tin đơn hàng trên Kiotviet                                   Đã hủy
     Kiểm tra thông tin đơn hàng trên Kiotviet                                   ${list_ma_hang_tren_kv_case_Imei}    ${list_ten_san_pham_tren_kv_case_Imei}
                                                                                 ...    ${list_so_luong_san_pham_case_Imei}    ${list_don_gia_san_pham_case_Imei}    ${list_giam_gia_san_pham_case_Imei}
-                                                                                ...    ${list_gia_ban_san_pham_case_Imei}    ${list_thanh_tien_case_Imei}
+                                                                                ...    ${list_gia_ban_san_pham_case_Imei}    ${list_thanh_tien_case_Imei}    Đã hủy
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 *** Keywords ***
 Chờ đến khi đơn hàng hủy thành công
