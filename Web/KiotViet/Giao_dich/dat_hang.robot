@@ -9,6 +9,20 @@ Library         ../../../Common/Lib/number.py
 Đi đến trang 'đặt hàng'
     go to   ${url_giao_dich_dat_hang}
     wait until page finish loading
+Mở popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
+    wait element and click    ${button_kvopenSyncSalesChannel}
+    wait until page finish loading
+
+Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
+    wait element and click    ${button_close_oder_errors}
+    wait until element is not visible    ${button_close_oder_errors}
+
+Tìm kiếm đơn đặt hàng lỗi theo mã đặt hàng
+     [Arguments]    ${ma_dh_kv}    #    ${ma_dh_kv}= mã đơn đặt hàng
+     Wait Element And Input Text    ${text_box_tim_kiem_theo_ma_dat_hang}    ${ma_dh_kv}
+     press keys    ${text_box_tim_kiem_theo_ma_dat_hang}    ENTER
+     wait until page finish loading
+     wait until element is visible      //strong[text()="${ma_dh_kv}"]
 
 Tìm kiếm đơn hàng theo mã phiếu đặt
     [Arguments]    ${ma_phieu_dat_hang}
@@ -142,7 +156,10 @@ Kiểm tra danh sách hàng hóa trong đơn hàng
         wait until page contains element    //td[preceding-sibling::td/a[text()='${list_ma_hang[${index}]}'] and text()='${gia_ban}' and position()=(//div[@id='tblsub']//th[@data-title='Giá bán']/@data-index)+1]
         wait until page contains element    //td[preceding-sibling::td/a[text()='${list_ma_hang[${index}]}'] and text()='${thanh_tien}' and position()=(//div[@id='tblsub']//th[@data-title='Thành tiền']/@data-index)+1]
     END
-
+Click đồng bộ đơn hàng lỗi
+    [Documentation]      DÙNG Được cho cả case đơn hàng và case hoá đơn
+    Click Element    ${button_dong_bo_lai}
+    wait until page finish loading
 *** Variables ***
 ${url_giao_dich_dat_hang}                       ${web_url}/#/Orders
 ${textbox_tim_kiem_phieu_dat_hang}              //input[@placeholder='Theo mã phiếu đặt' and @ng-model='filterQuickSearch']

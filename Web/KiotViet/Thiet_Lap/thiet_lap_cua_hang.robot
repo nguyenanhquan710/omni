@@ -308,7 +308,15 @@ Lấy seller SKU hàng hóa thứ hai
     ${text}=    wait element and get text    ${label_id_hang_hoa_thu_hai}
     [Return]    ${text}
 
+Click bật chức năng tự động chọn hàng lô date khi tạo hoá đơn
+    ${check}    run keyword and return status    page should contain element    ${checkbox_auto_select_lodate_not_active}
+    run keyword if    '${check}'=='True'    Click element using JS   ${checkbox_auto_select_lodate_not_active}
+Click tắt chức năng tự động chọn hàng lô date khi tạo hoá đơn
+    ${check}    run keyword and return status    page should contain element    ${checkbox_auto_select_lodate_active}
+    run keyword if    '${check}'=='True'    Click element using JS   ${checkbox_auto_select_lodate_active}
 *** Variables ***
+${checkbox_auto_select_lodate_active}                   //span[text()='Tự động chọn hàng lô date khi tạo hóa đơn ']/preceding-sibling::input[contains(@class,'ng-not-empty')]
+${checkbox_auto_select_lodate_not_active}               //span[text()='Tự động chọn hàng lô date khi tạo hóa đơn ']/preceding-sibling::input[contains(@class,'ng-empty')]
 ${button_confirm_da_hieu}                               //a[@ng-disabled="vm.locked"][.="Đã hiểu"]
 ${toogle_dong_bo_don_hang_active}                       //span[@class='toogle active' and @ng-click="vm.onToggleChange('syncOrder')"]
 ${toogle_dong_bo_don_hang_not_active}                   //span[@class="toogle"and @ng-click="vm.onToggleChange('syncOrder')"]
