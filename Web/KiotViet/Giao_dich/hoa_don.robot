@@ -3,11 +3,19 @@ Resource        ../../../Common/Lib/common_kiotviet_keywords.robot
 Resource        ../../../Common/Lib/common_web_keywords.robot
 Resource        ../../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource        ../../../Api/api_danhmuc_hanghoa.robot
-
 *** Keywords ***
 Đi đến trang 'hoá đơn'
     go to   ${url_hoa_don}
     wait until page finish loading
+
+Tìm kiếm hóa đơn theo mã hóa đơn
+    [Arguments]    ${ma_hd}
+    Wait Element And Input Text    ${input_tim_kiem_hoa_don}    ${ma_hd}
+    press keys    ${input_tim_kiem_hoa_don}    ENTER
+    wait until element is visible    ${label_ma_hoa_don}   10s
+    wait until page finish loading
+    ${text}     get text    ${label_ma_hoa_don}
+    should be equal as strings    ${ma_hd}      ${text}
 
 Mở popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
     wait element and click     ${button_omni_dongbo}
@@ -56,10 +64,121 @@ Chọn lô trên popup Sync Tiki, Lazada, Shopee, Sendo
     click element using js    ${button_chon_lo_xong}
     wait until element is not visible    ${button_chon_lo_xong}
 
+Kiểm tra giá trị mã đặt hàng trên hóa đơn
+    [Arguments]    ${ma_dh}
+    ${text}     wait element and get text    ${label_ma_dat_hang_hoa_don}
+    should be equal as strings     ${text}      ${ma_dh}
+
+Kiểm tra giá trị tên khách hàng trên hóa đơn
+    [Arguments]    ${ten_kh}
+    ${text}     wait element and get text    ${label_ten_khach_hang_hoa_don}
+    should be equal as strings     ${text}      ${ten_kh}
+
+Kiểm tra giá trị người nhận trên hóa đơn
+    [Arguments]    ${nguoi_nhan}
+    ${text}     get inner text              ${label_nguoi_nhan_hoa_don}
+    should be equal as strings              ${text}      ${nguoi_nhan}
+
+Kiểm tra giá trị điện thoại trên hóa đơn
+    [Arguments]    ${dien_thoai}
+    ${text}     get inner text    ${label_dien_thoai_hoa_don}
+    should be equal as strings     ${text}      ${dien_thoai}
+
+Kiểm tra giá trị địa chỉ trên hóa đơn
+    [Arguments]    ${dia_chi}
+    ${text}     get inner text    ${label_dia_chi_hoa_don}
+    should be equal as strings     ${text}      ${dia_chi}
+
+Kiểm tra giá trị khu vực trên hóa đơn
+    [Arguments]    ${khu_vuc}
+    ${text}     get inner text    ${label_khu_vuc_hoa_don}
+    should be equal as strings     ${text}      ${khu_vuc}
+
+Kiểm tra giá trị phường xã trên hóa đơn
+    [Arguments]    ${phuong_xa}
+    ${text}     get inner text    ${label_phuong_xa_hoa_don}
+    should be equal as strings     ${text}      ${phuong_xa}
+
+Kiểm tra trạng thái đơn hàng trên hóa đơn
+    [Arguments]    ${trang_thai}
+    ${text}    get inner text    ${label_trang_thai_hoa_don}
+    should be equal as strings     ${text}      ${trang_thai}
+
+Kiểm tra tổng số lượng của đơn hàng trên hóa đơn
+    [Arguments]    ${tong_so_luong}
+    ${text}     wait element and get text    ${label_tong_so_luong_hoa_don}
+    should be equal as strings     ${text}      ${tong_so_luong}
+
+Kiểm tra tổng tiền hàng của đơn hàng trên hóa đơn
+    [Arguments]    ${tong_tien_hang}
+    ${tong_tien_hang}  format vnd price    ${tong_tien_hang}
+    ${text}     wait element and get text    ${label_tong_tien_hang_hoa_don}
+    should be equal as strings     ${text}      ${tong_tien_hang}
+
+Kiểm tra giảm giá của đơn hàng trên hóa đơn
+    [Arguments]    ${giam_gia}
+    ${giam_gia}  format vnd price    ${giam_gia}
+    ${text}     wait element and get text    ${label_giam_gia_phieu_dat_hoa_don}
+    should be equal as strings     ${text}      ${giam_gia}
+
+Kiểm tra tổng giá của đơn hàng trên hóa đơn
+    [Arguments]    ${tong_gia}
+    ${tong_gia}  format vnd price    ${tong_gia}
+    ${text}     wait element and get text    ${label_tong_cong_hoa_don}
+    should be equal as strings     ${text}      ${tong_gia}
+
+Kiểm tra số tiền khách đã trả của đơn hàng trên hóa đơn
+    [Arguments]    ${tien_kh}
+    ${tien_kh}  format vnd price    ${tien_kh}
+    ${text}     wait element and get text    ${label_khach_da_tra_hoa_don}
+    should be equal as strings     ${text}      ${tien_kh}
+
+Kiểm tra danh sách hàng hóa trong đơn hàng trên hóa đơn
+    [Arguments]    ${list_ma_hang}  ${list_ten_hang}  ${list_so_luong}  ${list_don_gia}  ${list_giam_gia}  ${list_gia_ban}  ${list_thanh_tien}
+    ${length}   get length    ${list_ma_hang}
+    FOR    ${index}      IN RANGE    ${length}
+        ${don_gia}       format vnd price    ${list_don_gia[${index}]}
+        ${gia_ban}       format vnd price    ${list_gia_ban[${index}]}
+        ${thanh_tien}    format vnd price    ${list_thanh_tien[${index}]}
+        wait until page contains element    //td[preceding-sibling::td/a[text()='${list_ma_hang[${index}]}'] and text()='${list_ten_hang[${index}]}' and position()=(//th[@data-title='Tên hàng']/@data-index)+1]
+        wait until page contains element    //td[preceding-sibling::td/a[text()='${list_ma_hang[${index}]}'] and text()='${list_so_luong[${index}]}' and position()=(//th[@data-title='Số lượng']/@data-index)+1]
+        wait until page contains element    //td[preceding-sibling::td/a[text()='${list_ma_hang[${index}]}'] and text()='${don_gia}' and position()=(//th[@data-title='Đơn giá']/@data-index)+1]
+#        wait until page contains element    //td[preceding-sibling::td/a[text()='${list_ma_hang[${index}]}'] and text()='${list_giam_gia[${index}]}' and position()=(//div[@id='tblsub']//th[@data-title='Giảm giá']/@data-index)+1]
+        wait until page contains element    //td[preceding-sibling::td/a[text()='${list_ma_hang[${index}]}'] and text()='${gia_ban}' and position()=(//th[@data-title='Giá bán']/@data-index)+1]
+        wait until page contains element    //td[preceding-sibling::td/a[text()='${list_ma_hang[${index}]}'] and text()='${thanh_tien}' and position()=(//th[@data-title='Thành tiền']/@data-index)+1]
+    END
+
 *** Variables ***
+${url_hoa_don}                                  ${URL}/#/Invoices
+${xpath_hoa_don_cuoi_cung}                      //*[@id="grdInvoices"]/div[2]/table/tbody/tr[2]
+${table_hoa_don}                                (//tbody[@role="rowgroup"])[2]
+${table_responsive}                             //div[@class="table-responsive"][1]
 ${url_hoa_don}                ${URL}/#/Invoices
 ${textbox_tim_kiem_theo_ma_phieu_dat}        //input[@ng-model="filterQuickSearch" and @placeholder="Theo mã hóa đơn"]
 #XPATH    trên popup Sync HOÁ ĐƠN Tiki, Lazada, Shopee, Sendo
+${button_omni_dongbo}                           //i[@class='fas fa-sync-alt']
+${textbox_omni_search_theo_mahd}                //input[@ng-model="vm.orderCode"][@placeholder="Theo mã hóa đơn"]
+${label_omni_ma_hd}                             //strong[@class='txt-dark ng-binding']
+${button_omni_dongbo_tungdon}                   //a[@title="Đồng bộ lại"]
+${button_chon_imei}                             //a[@class="chooseImei ng-scope"][.="Chọn IMEI"]
+${xpath_imie_dau_tien_trong_list}               (//label[@class="serialChk"]/span)[1]
+${button_chon_imei_xong}                        (//button[@ng-click='close()'][.='Xong'])[last()]
+${button_close_invoice_error}                   //span[@class='k-window-title'][.='Đồng bộ Tiki, Lazada, Shopee, Sendo']/following-sibling::div//a[@role='button']
+${input_tim_kiem_hoa_don}                       //input[@ng-model='filterQuickSearch']
+${label_ma_hoa_don}                             //div[preceding-sibling::label[text()='Mã hóa đơn:']]/strong
+${label_ma_dat_hang_hoa_don}                    //div[preceding-sibling::label[text()='Mã đặt hàng:']]/strong
+${label_ten_khach_hang_hoa_don}                 //div[preceding-sibling::label[text()='Khách hàng:']]/a
+${label_trang_thai_hoa_don}                     (//div[preceding-sibling::label[text()='Trạng thái:']])[1]
+${label_nguoi_nhan_hoa_don}                     //div[preceding-sibling::label[text()='Người nhận:']]/span
+${label_dien_thoai_hoa_don}                     //div[preceding-sibling::label[text()='Điện thoại:']]/span
+${label_dia_chi_hoa_don}                        //div[preceding-sibling::label[text()='Địa chỉ:']]/span
+${label_khu_vuc_hoa_don}                        //div[preceding-sibling::label[text()='Khu vực']]/span
+${label_phuong_xa_hoa_don}                      //div[preceding-sibling::label[text()='Phường xã']]/span
+${label_tong_so_luong_hoa_don}                  //td[preceding-sibling::td[contains(text(),'Tổng số lượng')]]
+${label_tong_tien_hang_hoa_don}                 //td[preceding-sibling::td[contains(text(),'Tổng tiền hàng')]]
+${label_giam_gia_phieu_dat_hoa_don}             //td[preceding-sibling::td[contains(text(),'Giảm giá hóa đơn')]]
+${label_tong_cong_hoa_don}                      //td[preceding-sibling::td[contains(text(),'Tổng cộng')]]
+${label_khach_da_tra_hoa_don}                   //td[preceding-sibling::td[contains(text(),'Khách đã trả')]]
 ${button_omni_dongbo}                        //i[@class='fas fa-sync-alt']
 ${textbox_omni_search_theo_mahd_loi}         //input[@ng-model="vm.orderCode"][@placeholder="Theo mã hóa đơn"]
 ${label_omni_ma_hd}                         //strong[@class='txt-dark ng-binding']

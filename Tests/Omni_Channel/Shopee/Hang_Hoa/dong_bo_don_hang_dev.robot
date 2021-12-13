@@ -94,7 +94,7 @@ Tạo hoá đơn cho sản phẩm thường
     # đồng bộ đơn qua danh sách lỗi
     Đi đến trang 'đặt hàng'
     Đồng bộ đơn hàng qua danh sách đặt hàng lỗi    ${ma_dh_kv}
-    Kiểm tra thông tin đơn hàng trên Kiotviet
+    Check kết quả tạo đơn hàng vừa đặt trên trang Giao dịch đặt hàng    ${ma_dh_kv}    ${ten_san_pham_KV_case_invoice}
     [Teardown]    run keywords    Xoá liên kết hàng hoá    ${ten_san_pham_tren_san_oder_erorr}    AND    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
 Tạo đơn đặt hàng cho hàng hóa thường
@@ -160,6 +160,42 @@ Kiểm tra liên kết hàng hoá giữa sàn và KV
         Đóng menu danh sách hàng liên kết
     END
 
+Tạo hoá đơn     #SẼ XOÁ VÀO LẦN TỚI
+    [Arguments]    ${input_shop_shopee}     ${list_product_num}       ${input_price}    ${giam_gia_dh}    ${ten_kh}     ${dia_chi}   ${phuong_xa}   ${dien_thoai}     ${list_trangthai_shopee}
+    ${get_id_kh}   ${get_ma_kh}    Get customer id and code by number phone thr API   ${dien_thoai}
+    Run Keyword If    ${get_id_kh}!=0     Delete customer   ${get_id_kh}
+    Log   check trạng thái đơn hàng, vận đơn
+    ${result_trangthai_hoadon}       ${result_trangthai_vandon}      ${result_status_vandon}    Check status order and status delivery Shopee    ${list_trangthai_shopee}
+    Log    tính tổng tiền hàng, tồn kho
+    ${list_product}   Get Dictionary Keys     ${list_product_num}
+    ${list_nums}   Get Dictionary Values     ${list_product_num}
+    ${result_tongtienhang}    Multiplication and round    ${input_price}     ${list_nums[0]}
+    ${result_khachcantra}      Minus   ${result_tongtienhang}      ${giam_gia_dh}
+    ${get_list_product_type}    ${get_list_imei_status}      Get list product type and imei status frm API   ${list_product}
+    ${result_onhand}   Get onhand frm API       ${list_product[0]}
+    ${result_onhand}      Minus    ${result_onhand}    ${list_nums[0]}
+    ${result_onhand_af_ex}      Run Keyword If    ${get_list_product_type[0]}==1 or ${get_list_product_type[0]}==3     Set Variable      0     ELSE    Set Variable      ${result_onhand}
+    ${list_result_onhand_af_ex}   Create List    ${result_onhand_af_ex}
+    Log    tạo đơn shopee và chuyển trạng thái
+    ${get_ma_dh_shopee}    Create order Shopee thr API      ${input_shop_shopee}  ${list_product_num}    ${input_price}     ${giam_gia_dh}    ${ten_kh}     ${dia_chi}   ${phuong_xa}   ${dien_thoai}
+    Update order status Shopee thr API    ${input_shop_shopee}   ${get_ma_dh_shopee}   READY_TO_SHIP     LOGISTICS_READY
+    ${ma_dh_kv}   Set Variable    DHSPE_${get_ma_dh_shopee}
+    ${ma_hd_kv}   Set Variable    HDSPE_${get_ma_dh_shopee}
+    Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}
+    ${ma_kh}   Get customer code by ma dh frm API    ${ma_dh_kv}
+    Wait Until Keyword Succeeds    10x    30s    Assert invoice exist succeed    ${ma_hd_kv}
+    FOR      ${item_trangthai_shopee}   IN ZIP     ${list_trangthai_shopee}
+         Run Keyword If     '${item_trangthai_shopee}'=='READY_TO_SHIP'    Update order status Shopee thr API    ${input_shop_shopee}   ${get_ma_dh_shopee}    ${item_trangthai_shopee}     LOGISTICS_READY
+         ...   ELSE IF     '${item_trangthai_shopee}'=='TO_CONFIRM_RECEIVE'      Update order status Shopee thr API    ${input_shop_shopee}   ${get_ma_dh_shopee}    ${item_trangthai_shopee}    none    ELSE IF     '${item_trangthai_shopee}'=='CANCELLED'     Update logistics status Shopee thr API      ${get_ma_dh_shopee}      ${item_trangthai_shopee}    LOGISTICS_DELIVERY_FAILED
+         ...   ELSE IF     '${item_trangthai_shopee}'=='COMPLETED'     Update logistics status Shopee thr API     ${get_ma_dh_shopee}      ${item_trangthai_shopee}    	LOGISTICS_DELIVERY_DONE
+    END
+    Log    validate af ex
+    Assert values by order code until succeed    ${ma_dh_kv}    ${ma_kh}    3    ${result_khachcantra}    0    ${giam_gia_dh}
+    Assert values by invoice code until succeed    ${ma_hd_kv}     ${result_khachcantra}    ${result_tongtienhang}    ${ma_kh}    0    ${giam_gia_dh}    ${result_trangthai_hoadon}
+    Assert delivery info by invoice code until succeed    ${ma_hd_kv}    SHOPEE    ${ten_kh}    ${dien_thoai}    0    ${dia_chi}    ${phuong_xa}    ${result_status_vandon}    1
+    Assert list of Onhand after execute      ${list_product}    ${list_result_onhand_af_ex}
+    [Return]    ${ma_hd_kv}    ${ma_dh_kv}
+
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
     Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}
@@ -218,7 +254,7 @@ Liên kết tay sản phẩm trên sàn với sản phẩm KV
     wait until page finish loading
 
 Tạo đơn đặt hàng trên sàn shopee
-    [Arguments]    ${input_shop_shopee}     ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}     ${giam_gia}=1000
+    [Arguments]    ${input_shop_shopee}     ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}     ${giam_gia}
     ${info}    create order Shopee     ${input_shop_shopee}  ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${giam_gia}
     ${get_ma_dh_shopee}     get from dictionary    ${info}     ma_dh_shopee
     ${item_id}              get from dictionary    ${info}     item_id
