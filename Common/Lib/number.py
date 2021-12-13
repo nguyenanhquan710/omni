@@ -6,12 +6,6 @@ def format_price(num):
     return num_format
 
 
-def format_vnd_price(num):
-    locale.setlocale(locale.LC_ALL, '')
-    num_format = locale.format_string("%s", num, grouping=True)
-    return num_format
-
-
 def format_vnd_price(number):
     s = '%s' % number
     groups = []

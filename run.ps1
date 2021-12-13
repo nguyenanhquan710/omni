@@ -3,11 +3,21 @@ param (
 	[Parameter(Mandatory=$true)][string]$report_file,
 	[Parameter(Mandatory=$true)][string]$env,
 	[Parameter(Mandatory=$true)][string]$jobNumber,
-    [Parameter(Mandatory=$true)][string]$tag
+    [Parameter(Mandatory=$true)][string[]]$tags
 )
 
 New-Item -ItemType Directory -Force -Path reports/tag | Out-Null
 Write-Host "RUN TAG: "$tag
 Write-Host "----------------------------"
 
-pabot -d $report/$tag -r $report_file -l log_$report_file --variable env:$env --include smoke --include $tag Tests
+$includeTags = ""
+ForEach ($tag in $tags) {
+    $includeTags += " --include " + $tag
+}
+
+pabot -d $report -r $report_file -l log_$report_file --variable env:$env $includeTags Tests
+
+pabot -d $report --variable env:$env $includeTags Tests/
+pabot -d $report/rerun --rerunfailed $report/output.xml --output rerun.xml --variable env:$env Tests/
+rebot -d $report -r $report_file -l log_$report_file --output output.xml --merge results/output.xml results/rerun/rerun.xml
+java -jar xteam_utilities.jar $report/output.xml $report_file/output.json
