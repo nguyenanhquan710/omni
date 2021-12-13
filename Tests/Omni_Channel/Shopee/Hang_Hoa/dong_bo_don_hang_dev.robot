@@ -80,7 +80,7 @@ Tạo hóa đơn cho hàng hóa thường
     Đi đến trang 'đặt hàng'
     Mở popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
     Tìm kiếm đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, Lazada, Shopee, Sendo     ${ma_dh_kv}    ${get_item_id}
-    Click đồng bộ đơn lỗi
+    Click đồng bộ đơn hàng lỗi
     Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
     Tìm kiếm đơn hàng theo mã phiếu đặt                                                   ${ma_dh_kv}
     [Teardown]    run keywords    Xoá liên kết hàng hoá    ${ten_san_pham_tren_san_oder_erorr}    AND    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers

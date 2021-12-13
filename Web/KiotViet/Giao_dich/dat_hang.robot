@@ -156,7 +156,7 @@ Kiểm tra danh sách hàng hóa trong đơn hàng
         wait until page contains element    //td[preceding-sibling::td/a[text()='${list_ma_hang[${index}]}'] and text()='${gia_ban}' and position()=(//div[@id='tblsub']//th[@data-title='Giá bán']/@data-index)+1]
         wait until page contains element    //td[preceding-sibling::td/a[text()='${list_ma_hang[${index}]}'] and text()='${thanh_tien}' and position()=(//div[@id='tblsub']//th[@data-title='Thành tiền']/@data-index)+1]
     END
-Click đồng bộ đơn lỗi
+Click đồng bộ đơn hàng lỗi
     [Arguments]    DÙNG Được cho cả case đơn hàng và case hoá đơn
     Click Element    ${button_dong_bo_lai}
     wait until page finish loading

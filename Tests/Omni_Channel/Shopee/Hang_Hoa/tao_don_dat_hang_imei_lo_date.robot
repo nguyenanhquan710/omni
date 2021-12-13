@@ -107,7 +107,7 @@ Tạo đơn hàng và Hoá đơn với hàng Imei case1
     Đi đến trang 'hoá đơn'
     Tìm hoá đơn lỗi trên popup Sync hoá đơn                                         ${ma_hd_kv}
     Chọn imei trên popup Sync Tiki, Lazada, Shopee, Sendo                           1
-    Click đồng bộ đơn lỗi
+    Click đồng bộ hoá đơn lỗi
     Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
     Chờ hoá đơn được tạo thành công                                                 ${ma_hd_kv}
     Tìm kiếm hoá đơn trên trang 'Hoá đơn'                                           ${ma_hd_kv}
@@ -156,7 +156,7 @@ Tạo đơn hàng và hoá đơn với hàng lodate case 2
     Đi đến trang 'hoá đơn'
     Tìm hoá đơn lỗi trên popup Sync hoá đơn                                     ${ma_hd_kv}
     Chọn lô trên popup Sync Tiki, Lazada, Shopee, Sendo                         1
-    Click đồng bộ đơn lỗi
+    Click đồng bộ hoá đơn lỗi
     Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
     Tìm hoá đơn hàng lodate trên trang 'Hoá đơn'                                ${ma_hd_kv}
     Kiểm tra thông tin hoá đơn trên Kiotviet                                    ${list_ma_hang_tren_kv_case_lodate}    ${list_ten_san_pham_tren_kv_case_lodate}
@@ -187,7 +187,7 @@ Tạo đơn hàng và hoá đơn với hàng lodate case 2
     Đi đến trang 'đặt hàng'
     Mở popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
     Tìm kiếm đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, Lazada, Shopee, Sendo     ${ma_dh_kv}    ${get_item_id}
-    Click đồng bộ đơn lỗi
+    Click đồng bộ đơn hàng lỗi
     Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
     Tìm kiếm đơn hàng theo mã phiếu đặt                                         ${ma_dh_kv}
     Kiểm tra thông tin đơn hàng trên Kiotviet                                   ${list_ma_hang_tren_kv_case_Imei_error}    ${list_ten_san_pham_tren_kv_case_Imei_error}
@@ -217,7 +217,7 @@ Tạo đơn hàng và hoá đơn với hàng lodate case 2
 #    Đi đến trang 'đặt hàng'
 #    Mở popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
 #    Tìm kiếm đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, Lazada, Shopee, Sendo     ${ma_dh_kv}    ${get_item_id}
-#    Click đồng bộ đơn lỗi
+#    Click đồng bộ hoá đơn lỗi
 #    Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
 #    Tìm kiếm đơn hàng theo mã phiếu đặt    ${ma_dh_kv}
 #    Kiểm tra thông tin đơn hàng trên Kiotviet    ${list_ma_hang_tren_kv_case_Imei_error}    ${list_ten_san_pham_tren_kv_case_Imei_error}

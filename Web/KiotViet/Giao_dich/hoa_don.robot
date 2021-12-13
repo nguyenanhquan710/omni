@@ -45,7 +45,7 @@ Chọn imei trên popup Sync Tiki, Lazada, Shopee, Sendo
         wait until element is not visible    ${button_chon_imei_xong}
     END
 
-Click đồng bộ đơn lỗi
+Click đồng bộ hoá đơn lỗi
     [Arguments]    DÙNG Được cho cả case đơn hàng và case hoá đơn
     Click Element    ${button_omni_dongbo_tungdon}
     wait until page finish loading
