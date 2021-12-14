@@ -58,7 +58,7 @@ Lấy thông tin nội dung chi tiết
         ${table_line_chuc_nang}    replace string using regexp    ${table_chuc_nang}    {}    [${i}]
         ${i+}    evaluate    ${i}+1
         ${table_line_noi_dung_chi_tiet}     replace string using regexp    ${table_noi_dung_chi_tiet}    {}    [${i+}]
-        run keyword if    '${i+}'!='2'   click element    ${table_line_chuc_nang}
+        run keyword if    '${so_luong}'!='3'   click element    ${table_line_chuc_nang}
         sleep    1s
         ${chi_tiet}    get text   ${table_line_noi_dung_chi_tiet}
         append to list    ${noi_dung}    ${chi_tiet}
