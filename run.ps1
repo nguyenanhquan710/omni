@@ -3,22 +3,29 @@ param (
 	[Parameter(Mandatory=$true)][string]$report_file,
 	[Parameter(Mandatory=$true)][string]$env,
 	[Parameter(Mandatory=$true)][string]$jobNumber,
-    [Parameter(Mandatory=$true)][string[]]$tags,
-	[Parameter(Mandatory=$true)][string]$jobName,
+    [Parameter(Mandatory=$true)][string[]]$tag,
+	[Parameter(Mandatory=$true)][string]$jobName
 )
 
-New-Item -ItemType Directory -Force -Path reports/tag | Out-Null
 Write-Host "RUN TAG: "$tag
 Write-Host "----------------------------"
 
 $includeTags = ""
-ForEach ($tag in $tags) {
-    $includeTags += " --include " + $tag
+ForEach ($t in $tag) {
+    $includeTags += " --include " + $t
 }
 
-pabot -d $report --variable env:$env $includeTags Tests/
-pabot -d $report/rerun --rerunfailed $report/output.xml --output rerun.xml --variable env:$env Tests/
-rebot -d $report -r $report_file -l log_$report_file --output output.xml --merge results/output.xml results/rerun/rerun.xml
+${command1} = "pabot -d "+ $report+" --variable env:"+$env+$includeTags+" Tests/"
+Write-Host $command1
+Invoke-Expression -Command $command1
 
-java -jar xteam_utilities.jar $report/output.xml $report_file/$jobName/$jobNumber/output.json
-java -jar xteam_utilities.jar $report/output.xml log_$report_file/$jobName/$jobNumber/output.json
+${command2} = "pabot -d " +$report+"/rerun --rerunfailed "+$report+"/output.xml --output rerun.xml --variable env:"+$env+" Tests/"
+Write-Host $command2
+Invoke-Expression -Command $command2
+
+${command3} = "rebot -d "+ $report+" -r "+$report_file+" -l log_"+$report_file+" --output output.xml --merge "+$report+"/output.xml "+$report+"/rerun/rerun.xml"
+Write-Host $command3
+Invoke-Expression -Command $command3
+
+java -jar xteam_utilities.jar $report/output.xml $report/$report_file/$jobName/$jobNumber/output.json
+java -jar xteam_utilities.jar $report/output.xml $report/log_$report_file/$jobName/$jobNumber/output.json
