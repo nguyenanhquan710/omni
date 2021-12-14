@@ -9,6 +9,7 @@ Resource           ../../../../Api/api_access.robot
 Resource           ../../../../Api/api_mhbh_dathang.robot
 Resource           ../../../../Common/Lib/common_keywords.robot
 Resource           ../../../../Web/KiotViet/Giao_dich/hoa_don.robot
+Resource           ../../../../Web/KiotViet/Thiet_Lap/lich_su_thao_tac.robot
 Suite Setup           Get BearerToken as suite variable    admin
 Suite Teardown        Close all browsers
 
@@ -63,10 +64,14 @@ Tạo đơn đặt hàng trên sàn Shopee với hàng lodate
     Kiểm tra thông tin đơn hàng trên Kiotviet                                       ${list_ma_hang_tren_kv_case_lodate}    ${list_ten_san_pham_tren_kv_case_lodate}
                                                                                     ...    ${list_so_luong_san_pham_case_lodate}    ${list_don_gia_san_pham_case_lodate}    ${list_giam_gia_san_pham_case_lodate}
                                                                                     ...    ${list_gia_ban_san_pham_case_lodate}    ${list_thanh_tien_case_lodate}
+    Đi đến 'Lịch sử thao tác'
+    Tìm kiếm nội dung trên 'Lịch sử thao tác'                                       ${ma_dh_kv}
+    Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác                       admin    Đồng bộ Shopee
+    ...    Tạo đơn đặt hàng: ${ma_dh_kv} từ đơn đặt hàng ${ma_dh} trên Shopee    giá trị: 30,000    ${list_ma_hang_tren_kv_case_lodate}[0]
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
 Tạo đơn đặt hàng trên sàn Shopee với hàng Imei
-    [Documentation]    TẠO ĐƠN ĐẶT HÀNG
+    [Documentation]    Tạo đơn đặt hàng trên sàn shopee với sản phẩm đã liên kết với hàng của KV
     [Tags]    shopee_Synch_Imei_Case1    system_oder_case
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
@@ -74,22 +79,25 @@ Tạo đơn đặt hàng trên sàn Shopee với hàng Imei
     Mở menu cập nhật kết nối sàn giao dịch                                          ${shopee_shop}
     Bật tính năng đồng bộ đơn hàng
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    #Tạo đơn đặt hàng trên sàn shopee với sản phẩm đã liên kết với hàng của KV
     Kiểm tra liên kết hàng hoá giữa sàn và KV                                       ${ten_san_pham_tren_san_case_imei}    ${list_ten_san_pham_tren_kv_case_Imei}[0]
     Tạo đơn đặt hàng trên sàn shopee                                                ${shopee_shop}     ${list_sku_san_pham_tren_san_case_imei}
                                                                                     ...    ${list_so_luong_san_pham_case_Imei}    ${list_don_gia_san_pham_case_Imei}
     Chờ đến khi đơn hàng tạo thành công                                             ${ma_dh_kv}
-    #Check trên giao diện
     Đi đến trang 'đặt hàng'
     Tìm kiếm đơn hàng theo mã phiếu đặt                                             ${ma_dh_kv}
     Kiểm tra thông tin đơn hàng trên Kiotviet                                       ${list_ma_hang_tren_kv_case_Imei}    ${list_ten_san_pham_tren_kv_case_Imei}
                                                                                     ...    ${list_so_luong_san_pham_case_Imei}    ${list_don_gia_san_pham_case_Imei}    ${list_giam_gia_san_pham_case_Imei}
                                                                                     ...    ${list_gia_ban_san_pham_case_Imei}    ${list_thanh_tien_case_Imei}
+    Đi đến 'Lịch sử thao tác'
+    Tìm kiếm nội dung trên 'Lịch sử thao tác'                                       ${ma_dh_kv}
+    Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác                       admin    Đồng bộ Shopee
+    ...    Tạo đơn đặt hàng: ${ma_dh_kv} từ đơn đặt hàng ${ma_dh} trên Shopee    giá trị: 25,000    ${list_ma_hang_tren_kv_case_Imei}[0]
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
 Tạo đơn hàng và Hoá đơn với hàng Imei case1
     [Documentation]    TẠO ĐƠN ĐẶT HÀNG xong chuyển trạng thái  READY_TO_SHIP -> LOGISTICS_READY để tạo hoá đơn. Tuy nhiên hoá đơn vẫn nằm trong danh sách đơn lỗi
     ...    tại vì đối với hàng Imei cần phải chọn imei bằng tay thì mới có thể tạo được hoá đơn
+    ...    Tạo đơn đặt hàng trên sàn shopee với sản phẩm đã liên kết với hàng của KV
     [Tags]    shopee_Synch_Imei_invoice_Case1    system_invoice_case
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
@@ -97,13 +105,11 @@ Tạo đơn hàng và Hoá đơn với hàng Imei case1
     Mở menu cập nhật kết nối sàn giao dịch                                          ${shopee_shop}
     Bật tính năng đồng bộ đơn hàng
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    #Tạo đơn đặt hàng trên sàn shopee với sản phẩm đã liên kết với hàng của KV
     Kiểm tra liên kết hàng hoá giữa sàn và KV                                       ${ten_san_pham_tren_san_case_imei}    ${list_ten_san_pham_tren_kv_case_Imei}[0]
     Tạo đơn đặt hàng trên sàn shopee                                                ${shopee_shop}     ${list_sku_san_pham_tren_san_case_imei}
                                                                                     ...    ${list_so_luong_san_pham_case_Imei}    ${list_don_gia_san_pham_case_Imei}
     Chờ đến khi đơn hàng tạo thành công                                             ${ma_dh_kv}
     Chuyển trạng thái đơn hàng                                                      ${shopee_shop}    ${ma_dh}    READY_TO_SHIP   LOGISTICS_READY
-     #bước chọn Imei để đồng bộ thành công hoá đơn lỗi
     Đi đến trang 'hoá đơn'
     Tìm hoá đơn lỗi trên popup Sync hoá đơn                                         ${ma_hd_kv}
     Chọn imei trên popup Sync Tiki, Lazada, Shopee, Sendo                           1
@@ -111,9 +117,13 @@ Tạo đơn hàng và Hoá đơn với hàng Imei case1
     Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
     Chờ hoá đơn được tạo thành công                                                 ${ma_hd_kv}
     Tìm kiếm hoá đơn trên trang 'Hoá đơn'                                           ${ma_hd_kv}
+    Kiểm tra trạng thái đơn hàng trên hóa đơn                                       Đang xử lý
+
     Kiểm tra thông tin hoá đơn trên Kiotviet                                        ${list_ma_hang_tren_kv_case_Imei}    ${list_ten_san_pham_tren_kv_case_Imei}
                                                                                     ...    ${list_so_luong_san_pham_case_Imei}    ${list_don_gia_san_pham_case_Imei}    ${list_giam_gia_san_pham_case_Imei}
-                                                                                    ...    ${list_gia_ban_san_pham_case_Imei}    ${list_thanh_tien_case_Imei}
+                                                                                    ...    ${list_gia_ban_san_pham_case_Imei}    ${list_thanh_tien_case_Imei}    	Đang xử lý
+    Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác                       admin    Đồng bộ Shopee
+    ...    Tạo đơn đặt hàng: ${ma_dh_kv} từ đơn đặt hàng ${ma_dh} trên Shopee    giá trị: 25,000    ${list_ma_hang_tren_kv_case_Imei}[0]
     [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
 
 Tạo đơn hàng và hoá đơn với hàng lodate case 1
@@ -126,7 +136,6 @@ Tạo đơn hàng và hoá đơn với hàng lodate case 1
     Bật tính năng đồng bộ đơn hàng
     Click bật chức năng tự động chọn hàng lô date khi tạo hoá đơn
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    #Tạo đơn đặt hàng trên sàn shopee với sản phẩm đã liên kết với hàng của KV
     Kiểm tra liên kết hàng hoá giữa sàn và KV                                   ${ten_san_pham_tren_san_case_lodate}    ${list_ten_san_pham_tren_kv_case_lodate}[0]
     Tạo đơn đặt hàng trên sàn shopee                                            ${shopee_shop}     ${list_sku_san_pham_tren_san_case_lodate}     ${list_so_luong_san_pham_case_lodate}    ${list_don_gia_san_pham_case_lodate}
     Chờ đến khi đơn hàng tạo thành công                                         ${ma_dh_kv}
@@ -135,7 +144,7 @@ Tạo đơn hàng và hoá đơn với hàng lodate case 1
     Tìm hoá đơn hàng lodate trên trang 'Hoá đơn'                                ${ma_hd_kv}
     Kiểm tra thông tin hoá đơn trên Kiotviet                                    ${list_ma_hang_tren_kv_case_lodate}    ${list_ten_san_pham_tren_kv_case_lodate}
                                                                                 ...    ${list_so_luong_san_pham_case_lodate}    ${list_don_gia_san_pham_case_lodate}    ${list_giam_gia_san_pham_case_lodate}
-                                                                                ...    ${list_gia_ban_san_pham_case_lodate}    ${list_thanh_tien_case_lodate}
+                                                                                ...    ${list_gia_ban_san_pham_case_lodate}    ${list_thanh_tien_case_lodate}     	Đang xử lý
     [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
 
 Tạo đơn hàng và hoá đơn với hàng lodate case 2
@@ -148,7 +157,6 @@ Tạo đơn hàng và hoá đơn với hàng lodate case 2
     Bật tính năng đồng bộ đơn hàng
     Click tắt chức năng tự động chọn hàng lô date khi tạo hoá đơn
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    #Tạo đơn đặt hàng trên sàn shopee với sản phẩm đã liên kết với hàng của KV
     Kiểm tra liên kết hàng hoá giữa sàn và KV                                   ${ten_san_pham_tren_san_case_lodate}    ${list_ten_san_pham_tren_kv_case_lodate}[0]
     Tạo đơn đặt hàng trên sàn shopee                                            ${shopee_shop}     ${list_sku_san_pham_tren_san_case_lodate}     ${list_so_luong_san_pham_case_lodate}    ${list_don_gia_san_pham_case_lodate}
     Chờ đến khi đơn hàng tạo thành công                                         ${ma_dh_kv}
@@ -161,7 +169,7 @@ Tạo đơn hàng và hoá đơn với hàng lodate case 2
     Tìm hoá đơn hàng lodate trên trang 'Hoá đơn'                                ${ma_hd_kv}
     Kiểm tra thông tin hoá đơn trên Kiotviet                                    ${list_ma_hang_tren_kv_case_lodate}    ${list_ten_san_pham_tren_kv_case_lodate}
                                                                                 ...    ${list_so_luong_san_pham_case_lodate}    ${list_don_gia_san_pham_case_lodate}    ${list_giam_gia_san_pham_case_lodate}
-                                                                                ...    ${list_gia_ban_san_pham_case_lodate}    ${list_thanh_tien_case_lodate}
+                                                                                ...    ${list_gia_ban_san_pham_case_lodate}    ${list_thanh_tien_case_lodate}    	Đang xử lý
    [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
 
 Đồng bộ đơn đặt hàng lỗi của hàng Imei case 1
@@ -193,79 +201,126 @@ Tạo đơn hàng và hoá đơn với hàng lodate case 2
     Kiểm tra thông tin đơn hàng trên Kiotviet                                   ${list_ma_hang_tren_kv_case_Imei_error}    ${list_ten_san_pham_tren_kv_case_Imei_error}
                                                                                 ...    ${list_so_luong_san_pham_Imei_error}    ${list_don_gia_san_pham_Imei_error}    ${list_giam_gia_san_pham_case_Imei_error}
                                                                                 ...    ${list_don_gia_san_pham_Imei_error}    ${list_don_gia_san_pham_Imei_error}
-    [Teardown]    run keywords    Xoá liên kết hàng hoá    ${ten_san_pham_tren_san_case_Imei_error}    AND    teardown cho tạo đơn hàng và hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
+    [Teardown]    run keywords     Xoá liên kết hàng hoá    ${ten_san_pham_tren_san_case_Imei_error}    AND    Delete order frm Order code    ${ma_dh_kv}
+                                                                                            ...    AND    close browser
 
 Đồng bộ đơn đặt hàng lỗi của hàng Lodate case 1
     [Documentation]    CASE hàng hóa trên sàn chưa liên kết với hàng hoá ở KV
     [Tags]    oder_error_case_1    system_oder_case
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
-    Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
-    Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                            Shopee
+    Mở menu cập nhật kết nối sàn giao dịch                                              ${shopee_shop}
     Bật tính năng đồng bộ đơn hàng
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-#    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV    ${ten_san_pham_tren_san_case_Imei_error}
-#    Tạo đơn đặt hàng trên sàn shopee    ${shopee_shop}     ${list_sku_san_pham_tren_san_case_Imei_error}     ${list_so_luong_san_pham_Imei_error}    ${list_don_gia_san_pham_Imei_error}
-#    Đi đến trang 'đặt hàng'
-#    Mở popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
-#    Tìm kiếm đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, Lazada, Shopee, Sendo     ${ma_dh_kv}    ${get_item_id}
-#    Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
-#    Đi đến 'Thiết lập cửa hàng'
-#    Tìm kiếm hàng hoá trên sàn tmdt    Shopee    ${shopee_shop}    ${ten_san_pham_tren_san_case_Imei_error}
-#    Liên kết tay sản phẩm trên sàn với sản phẩm KV    ${ten_san_pham_tren_san_case_Imei_error}     ${list_ten_san_pham_tren_kv_case_Imei_error}[0]
-#    Đóng menu danh sách hàng liên kết
-#    Đi đến trang 'đặt hàng'
-#    Mở popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
-#    Tìm kiếm đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, Lazada, Shopee, Sendo     ${ma_dh_kv}    ${get_item_id}
-#    Click đồng bộ hoá đơn lỗi
-#    Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
-#    Tìm kiếm đơn hàng theo mã phiếu đặt    ${ma_dh_kv}
-#    Kiểm tra thông tin đơn hàng trên Kiotviet    ${list_ma_hang_tren_kv_case_Imei_error}    ${list_ten_san_pham_tren_kv_case_Imei_error}
-#    ...    ${list_so_luong_san_pham_Imei_error}    ${list_don_gia_san_pham_Imei_error}    ${list_giam_gia_san_pham_case_Imei_error}
-#    ...    ${list_don_gia_san_pham_Imei_error}    ${list_don_gia_san_pham_Imei_error}
-#    [Teardown]    run keywords    Xoá liên kết hàng hoá    ${ten_san_pham_tren_san_case_Imei_error}    AND    teardown cho tạo đơn hàng và hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
+    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV                              ${ten_san_pham_tren_san_case_lodate}
+    Tạo đơn đặt hàng trên sàn shopee                                                    ${shopee_shop}     ${list_sku_san_pham_tren_san_case_lodate}     ${list_so_luong_san_pham_case_lodate}    ${list_don_gia_san_pham_case_lodate}
+#    Chờ đến khi đơn hàng tạo thành công                                                ${ma_dh_kv}
+    Đi đến trang 'đặt hàng'
+    Mở popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
+    Tìm kiếm đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, Lazada, Shopee, Sendo     ${ma_dh_kv}    ${get_item_id}
+    Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
+    Đi đến 'Thiết lập cửa hàng'
+    Tìm kiếm hàng hoá trên sàn tmdt                                                     Shopee    ${shopee_shop}    ${ten_san_pham_tren_san_case_lodate}
+    Liên kết tay sản phẩm trên sàn với sản phẩm KV                                      ${ten_san_pham_tren_san_case_lodate}     ${list_ten_san_pham_tren_kv_case_lodate}[0]
+    Đóng menu danh sách hàng liên kết
+    Đi đến trang 'đặt hàng'
+    Mở popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
+    Tìm kiếm đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, Lazada, Shopee, Sendo     ${ma_dh_kv}    ${get_item_id}
+    Click đồng bộ đơn hàng lỗi
+    Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
+    Tìm kiếm đơn hàng theo mã phiếu đặt                                                 ${ma_dh_kv}
+    Kiểm tra thông tin đơn hàng trên Kiotviet                                           ${list_ma_hang_tren_kv_case_lodate}    ${list_ten_san_pham_tren_kv_case_lodate}
+                                                                                        ...    ${list_so_luong_san_pham_case_lodate}    ${list_don_gia_san_pham_case_lodate}    ${list_giam_gia_san_pham_case_lodate}
+                                                                                        ...    ${list_gia_ban_san_pham_case_lodate}    ${list_thanh_tien_case_lodate}
+    [Teardown]    run keywords    Xoá liên kết hàng hoá    ${ten_san_pham_tren_san_case_lodate}    AND    Delete order frm Order code    ${ma_dh_kv}
+                                                                                            ...    AND    close browser
 
 Huỷ đơn đặt hàng với hàng Imei
     [Documentation]
-    [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
+    [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
-    Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
-    Mở menu cập nhật kết nối sàn giao dịch                                      ${shopee_shop}
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
+    Mở menu cập nhật kết nối sàn giao dịch                                          ${shopee_shop}
     Bật tính năng đồng bộ đơn hàng
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    #Tạo đơn đặt hàng trên sàn shopee với sản phẩm đã liên kết với hàng của KV
-    Kiểm tra liên kết hàng hoá giữa sàn và KV                                   ${ten_san_pham_tren_san_case_imei}    ${list_ten_san_pham_tren_kv_case_Imei}[0]
-    Tạo đơn đặt hàng trên sàn shopee                                            ${shopee_shop}     ${list_sku_san_pham_tren_san_case_imei}     ${list_so_luong_san_pham_case_Imei}    ${list_don_gia_san_pham_case_Imei}
-    Chờ đến khi đơn hàng tạo thành công                                         ${ma_dh_kv}
-    Update order status cancelled Shopee thr API                                ${shopee_shop}   ${ma_dh}    CANCELLED  LOGISTICS_READY
-    Chờ đến khi đơn hàng hủy thành công                                         ${ma_dh_kv}
+    Kiểm tra liên kết hàng hoá giữa sàn và KV                                       ${ten_san_pham_tren_san_case_imei}    ${list_ten_san_pham_tren_kv_case_Imei}[0]
+    Tạo đơn đặt hàng trên sàn shopee                                                ${shopee_shop}     ${list_sku_san_pham_tren_san_case_imei}     ${list_so_luong_san_pham_case_Imei}    ${list_don_gia_san_pham_case_Imei}
+    Chờ đến khi đơn hàng tạo thành công                                             ${ma_dh_kv}
+    Update order status cancelled Shopee thr API                                    ${shopee_shop}   ${ma_dh}    CANCELLED  LOGISTICS_READY
+    Chờ đến khi đơn hàng hủy thành công                                             ${ma_dh_kv}
     Đi đến trang 'đặt hàng'
     Chọn filter 'Đã hủy'
-    Tìm kiếm đơn hàng theo mã phiếu đặt                                         ${ma_dh_kv}
-    Kiểm tra thông tin đơn hàng trên Kiotviet                                   Đã hủy
-    Kiểm tra thông tin đơn hàng trên Kiotviet                                   ${list_ma_hang_tren_kv_case_Imei}    ${list_ten_san_pham_tren_kv_case_Imei}
-                                                                                ...    ${list_so_luong_san_pham_case_Imei}    ${list_don_gia_san_pham_case_Imei}    ${list_giam_gia_san_pham_case_Imei}
-                                                                                ...    ${list_gia_ban_san_pham_case_Imei}    ${list_thanh_tien_case_Imei}
+    Tìm kiếm đơn hàng theo mã phiếu đặt                                             ${ma_dh_kv}
+    Kiểm tra thông tin đơn hàng trên Kiotviet                                       ${list_ma_hang_tren_kv_case_Imei}    ${list_ten_san_pham_tren_kv_case_Imei}
+                                                                                    ...    ${list_so_luong_san_pham_case_Imei}    ${list_don_gia_san_pham_case_Imei}    ${list_giam_gia_san_pham_case_Imei}
+                                                                                    ...    ${list_gia_ban_san_pham_case_Imei}    ${list_thanh_tien_case_Imei}    trang_thai=Đã hủy
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
+
+Huỷ đơn đặt hàng với hàng Lodate
+    [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
+    Mở menu cập nhật kết nối sàn giao dịch                                          ${shopee_shop}
+    Bật tính năng đồng bộ đơn hàng
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
+    Kiểm tra liên kết hàng hoá giữa sàn và KV                                       ${ten_san_pham_tren_san_case_lodate}    ${list_ten_san_pham_tren_kv_case_lodate}[0]
+    Tạo đơn đặt hàng trên sàn shopee                                                ${shopee_shop}     ${list_sku_san_pham_tren_san_case_lodate}     ${list_so_luong_san_pham_case_lodate}    ${list_don_gia_san_pham_case_lodate}
+    Chờ đến khi đơn hàng tạo thành công                                             ${ma_dh_kv}
+    Update order status cancelled Shopee thr API                                    ${shopee_shop}   ${ma_dh}    CANCELLED  LOGISTICS_READY
+    Chờ đến khi đơn hàng hủy thành công                                             ${ma_dh_kv}
+    Đi đến trang 'đặt hàng'
+    Chọn filter 'Đã hủy'
+    Tìm kiếm đơn hàng theo mã phiếu đặt                                             ${ma_dh_kv}
+    Kiểm tra thông tin đơn hàng trên Kiotviet                                       ${list_ma_hang_tren_kv_case_lodate}    ${list_ten_san_pham_tren_kv_case_lodate}
+                                                                                    ...    ${list_so_luong_san_pham_case_lodate}    ${list_don_gia_san_pham_case_lodate}    ${list_giam_gia_san_pham_case_lodate}
+                                                                                    ...    ${list_gia_ban_san_pham_case_lodate}    ${list_thanh_tien_case_lodate}    trang_thai=Đã hủy
+    [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
+
+
 *** Keywords ***
+Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác
+    [Arguments]     @{noi_dung_can_check}
+    ${check}    Lấy nội dung thông tin trên 'Lịch sử thao tác' theo tên nhân viên               admin
+    should contains     ${check}     @{noi_dung_can_check}
+
 Chờ đến khi đơn hàng hủy thành công
     [Arguments]    ${ma_dh_kv}     ${trang_thai}=4
     Wait Until Keyword Succeeds    10x    30s    Assert values by status    ${ma_dh_kv}     4
 
 Kiểm tra thông tin hoá đơn trên Kiotviet
-    [Documentation]     keyword chỉ kiểm tra giá trị của đơn hàng số lượng đặt là 1
-    [Arguments]     ${list_ma_hang}  ${list_ten_hang}  ${list_so_luong}  ${list_don_gia}  ${list_giam_gia}  ${list_gia_ban}  ${list_thanh_tien}
-    Kiểm tra giá trị mã đặt hàng trên hóa đơn               ${ma_dh_kv}
-    Kiểm tra giá trị tên khách hàng trên hóa đơn            ${ma_kh}
-    Kiểm tra giá trị người nhận trên hóa đơn                ${ten_kh}
-    Kiểm tra giá trị điện thoại trên hóa đơn                ${dien_thoai}
-    Kiểm tra giá trị địa chỉ trên hóa đơn                   ${dia_chi}
-    Kiểm tra giá trị khu vực trên hóa đơn                   ${dia_chi}
-    Kiểm tra giá trị phường xã trên hóa đơn                 ${phuong_xa}
-    Kiểm tra tổng số lượng của đơn hàng trên hóa đơn        ${list_so_luong}
-    Kiểm tra tổng tiền hàng của đơn hàng trên hóa đơn       ${list_don_gia}
-    Kiểm tra số tiền khách đã trả của đơn hàng trên hóa đơn    ${list_giam_gia}
-    Kiểm tra danh sách hàng hóa trong đơn hàng trên hóa đơn    ${list_ma_hang}  ${list_ten_hang}  ${list_so_luong}  ${list_don_gia}  ${list_giam_gia}  ${list_gia_ban}  ${list_thanh_tien}
+    [Arguments]    ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}     ${list_so_luong_san_pham}     ${list_don_gia_san_pham}    ${list_giam_gia_san_pham}
+    ...     ${list_gia_ban_san_pham}     ${list_thanh_tien}    ${trang_thai}=Phiếu tạm
+    ${giam_gia}    evaluate    0
+    ${tong_so_luong}    evaluate    0
+    ${tong_tien_hang}   evaluate    0
+    ${length}   get length    ${list_so_luong_san_pham}
+    FOR    ${index}    IN RANGE    ${length}
+        ${tong_so_luong}    evaluate    ${tong_so_luong}+${list_so_luong_san_pham[${index}]}
+        ${tong_tien_hang}   evaluate    ${tong_tien_hang}+${list_gia_ban_san_pham[${index}]}*${list_so_luong_san_pham[${index}]}
+    END
+    ${tong_cong}        evaluate    ${tong_tien_hang}-${giam_gia}
+    Kiểm tra giá trị mã đặt hàng trên hóa đơn                    ${ma_dh_kv}
+    Kiểm tra giá trị tên khách hàng trên hóa đơn                 ${ma_kh}
+    Kiểm tra trạng thái đơn hàng trên hóa đơn                    ${trang_thai}
+    Kiểm tra giá trị người nhận trên hóa đơn                     ${ten_kh}
+    Kiểm tra giá trị điện thoại trên hóa đơn                     ${dien_thoai}
+    Kiểm tra giá trị địa chỉ trên hóa đơn                        ${dia_chi}
+    Kiểm tra giá trị khu vực trên hóa đơn                        ${dia_chi}
+    Kiểm tra giá trị phường xã trên hóa đơn                      ${phuong_xa}
+    Kiểm tra danh sách hàng hóa trong đơn hàng trên hóa đơn
+    ...     ${list_ma_hang_tren_kv}
+    ...     ${list_ten_san_pham_tren_kv}
+    ...     ${list_so_luong_san_pham}
+    ...     ${list_don_gia_san_pham}
+    ...     ${list_giam_gia_san_pham}
+    ...     ${list_gia_ban_san_pham}
+    ...     ${list_thanh_tien}
+    Kiểm tra tổng số lượng của đơn hàng trên hóa đơn             ${tong_so_luong}
+    Kiểm tra tổng tiền hàng của đơn hàng trên hóa đơn            ${tong_tien_hang}
+    Kiểm tra giảm giá của đơn hàng trên hóa đơn                  ${giam_gia}
+    Kiểm tra tổng giá của đơn hàng trên hóa đơn                  ${tong_cong}
+    Kiểm tra số tiền khách đã trả của đơn hàng trên hóa đơn      0
 
 Kiểm tra thông tin đơn hàng trên Kiotviet
     [Arguments]    ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}    ${list_so_luong_san_pham}    ${list_don_gia_san_pham}
