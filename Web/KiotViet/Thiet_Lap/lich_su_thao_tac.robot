@@ -27,7 +27,7 @@ Lấy thông tin cột nhân viên
     [Return]   ${nhan_vien}
 
 Lấy thông tin cột Chức năng
-    [Documentation]    số lượng là số lượng dòng muốn lấy thông tin. ví dụ lấy thông tin nhân viên của 5 dòng đầu tiên
+    [Documentation]    số lượng là số lượng dòng muốn lấy thông tin. ví dụ lấy thông tin cột chức năng của 5 dòng đầu tiên
     [Arguments]    ${so_luong}
     ${lenght}    evaluate    ${so_luong}+1
     @{chuc_nang}    create list
@@ -39,7 +39,7 @@ Lấy thông tin cột Chức năng
     [Return]   ${chuc_nang}
 
 Lấy thông tin cột thời gian
-    [Documentation]    số lượng là số lượng dòng muốn lấy thông tin. ví dụ lấy thông tin nhân viên của 5 dòng đầu tiên
+    [Documentation]    số lượng là số lượng dòng muốn lấy thông tin. ví dụ lấy thông tin cột thời gian của 5 dòng đầu tiên
     [Arguments]    ${so_luong}
     ${lenght}    evaluate    ${so_luong}+1
     @{thoi_gian}    create list
