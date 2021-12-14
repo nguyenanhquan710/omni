@@ -60,7 +60,7 @@ Lấy thông tin nội dung chi tiết
         ${table_line_noi_dung_chi_tiet}     replace string using regexp    ${table_noi_dung_chi_tiet}    {}    [${i+}]
         run keyword if    '${i+}'!='2'   click element    ${table_line_chuc_nang}
         sleep    1s
-        ${chi_tiet}    get text   ${table_line_noi_dung_chi_tiet}|//*[@id="tblInfo"]
+        ${chi_tiet}    get text   ${table_line_noi_dung_chi_tiet}
         append to list    ${noi_dung}    ${chi_tiet}
     END
     log    ${noi_dung}
@@ -90,6 +90,6 @@ ${url_lich_su_thao_tac}                             https://autotmdt59910.kvpos.
 ${textbox_tim_kiem}                                 //input[@placeholder="Nhập từ khóa"]
 ${table_thong_tin}                                  //table[@role="treegrid"]
 ${table_chuc_nang}                                  //*[@id="grdLogs"]//tr{}/td[3]      # dòng chứa thông tin được lưu lại trên lịch sử thao tác
-${table_noi_dung_chi_tiet}                          //*[@id="grdLogs"]//tr{}/td[2]//div[@id="tblInfo"]
+${table_noi_dung_chi_tiet}                          //*[@id="grdLogs"]//tr{}/td[2]//div[@id="tblInfo"]|//*[@id="tblInfo"]
 ${table_nhan_vien}                                  //*[@id="grdLogs"]/div[2]//tr{}/td[2]
 ${table_thoi_gian}                                  //*[@id="grdLogs"]/div[2]//tr{}/td[4]
