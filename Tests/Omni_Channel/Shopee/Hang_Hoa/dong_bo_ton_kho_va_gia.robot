@@ -10,6 +10,10 @@ Suite Teardown     Close all browsers
 Test Teardown      Close browser
 
 *** Test Cases ***
+Test
+    [Tags]    smoke     test
+    should be equal as numbers     1    2
+    
 Đồng bộ tồn kho trên shopee
     [Tags]    inventoryCase1    song_chet_live    song_chet_dev
     Đi đến 'Thiết lập cửa hàng'
