@@ -27,8 +27,6 @@ ${command3} = "rebot -d "+ $report+" -r "+$report_file+" -l log_"+$report_file+"
 Write-Host $command3
 Invoke-Expression -Command $command3
 
-Write-Host  $report+" "+$jobName +" "+ $report_file
-
-${command4} = "java -jar xteam_utilities.jar "+$report+"/output.xml "+$report+"/"+$report_file+"/"+$jobName+"/"+$jobNumber+"/output.json"
+${command4} = "java -jar xteam_utilities.jar "+$report+"/output.xml "+$report+"/"+$jobName+"/"+$jobNumber+"/output.json"
 Write-Host $command4
 Invoke-Expression -Command $command4
