@@ -89,7 +89,7 @@ Lấy nội dung thông tin trên 'Lịch sử thao tác' theo tên nhân viên
 ${url_lich_su_thao_tac}                             https://autotmdt59910.kvpos.com:59923/man/#/AuditTrail
 ${textbox_tim_kiem}                                 //input[@placeholder="Nhập từ khóa"]
 ${table_thong_tin}                                  //table[@role="treegrid"]
-${table_chuc_nang}                             //*[@id="grdLogs"]//tr{}/td[3]      # dòng chứa thông tin được lưu lại trên lịch sử thao tác
-${table_noi_dung_chi_tiet}                     //*[@id="grdLogs"]//tr{}/td[2]//div[@id="tblInfo"]
-${table_nhan_vien}                             //*[@id="grdLogs"]/div[2]//tr{}/td[2]
-${table_thoi_gian}                             //*[@id="grdLogs"]/div[2]//tr{}/td[4]
+${table_chuc_nang}                                  //*[@id="grdLogs"]//tr{}/td[3]      # dòng chứa thông tin được lưu lại trên lịch sử thao tác
+${table_noi_dung_chi_tiet}                          //*[@id="grdLogs"]//tr{}/td[2]//div[@id="tblInfo"]
+${table_nhan_vien}                                  //*[@id="grdLogs"]/div[2]//tr{}/td[2]
+${table_thoi_gian}                                  //*[@id="grdLogs"]/div[2]//tr{}/td[4]
