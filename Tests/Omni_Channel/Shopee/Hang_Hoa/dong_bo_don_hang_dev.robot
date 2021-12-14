@@ -244,6 +244,7 @@ Tạo đơn đặt hàng trên sàn shopee
     ${ma_hd}      catenate    HDSPE_${get_ma_dh_shopee}
     set test variable   ${ma_dh}        ${get_ma_dh_shopee}
     set test variable   ${ma_dh_kv}     ${ma_dh_kv}
+    set test variable   ${ma_hd}        ${ma_hd}
     set test variable   ${get_item_id}  ${item_id}
     set test variable   ${ma_kh}        ${ma_kh}
     set test variable   ${ten_kh}       ${ten_kh}
