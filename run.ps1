@@ -27,7 +27,7 @@ ${command3} = "rebot -d "+ $report+" -r "+$report_file+" -l log_"+$report_file+"
 Write-Host $command3
 Invoke-Expression -Command $command3
 
-New-Item -Path $report/$report_file/$jobName -Name "$jobNumber" -ItemType "directory"
+New-Item -Path "$report/$report_file/$jobName" -Name "$jobNumber" -ItemType "directory"
 
 ${command4} = "java -jar xteam_utilities.jar "+$report+"/output.xml "+$report+"/"+$report_file+"/"+$jobName+"/"+$jobNumber+"/output.json"
 Write-Host $command4
