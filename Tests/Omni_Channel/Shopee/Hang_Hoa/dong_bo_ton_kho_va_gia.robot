@@ -15,7 +15,7 @@ Test
     should be equal as numbers     1    2
 
 Đồng bộ tồn kho trên shopee
-    [Tags]    inventoryCase1    song_chet_live    song_chet_dev
+    [Tags]    inventoryCase1    smoke    live    song_chet_dev
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
@@ -32,7 +32,7 @@ Test
     Kiểm tra đồng bộ tồn kho trên Shopee thông qua API
 
 Đồng bộ giá bán trên shopee
-    [Tags]    TLGBcase1     song_chet_live    song_chet_dev
+    [Tags]    TLGBcase1     smoke   live    song_chet_dev
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
