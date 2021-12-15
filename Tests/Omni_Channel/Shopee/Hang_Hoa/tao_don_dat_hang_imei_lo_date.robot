@@ -252,6 +252,7 @@ Tạo đơn hàng và hoá đơn với hàng lodate case 2
 
 Huỷ đơn đặt hàng với hàng Imei
     [Documentation]
+    [Tags]    oder_cancel_case_imei    system_oder_case
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
@@ -272,6 +273,7 @@ Huỷ đơn đặt hàng với hàng Imei
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
 Huỷ đơn đặt hàng với hàng Lodate
+    [Tags]    oder_cancel_case_lodate    system_oder_case
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
@@ -286,9 +288,9 @@ Huỷ đơn đặt hàng với hàng Lodate
     Đi đến trang 'đặt hàng'
     Chọn filter 'Đã hủy'
     Tìm kiếm đơn hàng theo mã phiếu đặt                                             ${ma_dh_kv}
-#    Kiểm tra thông tin đơn hàng trên Kiotviet                                       ${list_ma_hang_tren_kv_case_lodate}    ${list_ten_san_pham_tren_kv_case_lodate}
-#                                                                                    ...    ${list_so_luong_san_pham_case_lodate}    ${list_don_gia_san_pham_case_lodate}    ${list_giam_gia_san_pham_case_lodate}
-#                                                                                    ...    ${list_gia_ban_san_pham_case_lodate}    ${list_thanh_tien_case_lodate}    trang_thai=Đã hủy
+    Kiểm tra thông tin đơn hàng trên Kiotviet                                       ${list_ma_hang_tren_kv_case_lodate}    ${list_ten_san_pham_tren_kv_case_lodate}
+                                                                                    ...    ${list_so_luong_san_pham_case_lodate}    ${list_don_gia_san_pham_case_lodate}    ${list_giam_gia_san_pham_case_lodate}
+                                                                                    ...    ${list_gia_ban_san_pham_case_lodate}    ${list_thanh_tien_case_lodate}    trang_thai=Đã hủy
     Đi đến 'Lịch sử thao tác'
     Tìm kiếm nội dung trên 'Lịch sử thao tác'                                       ${ma_dh_kv}
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác                       admin    Đồng bộ Shopee
