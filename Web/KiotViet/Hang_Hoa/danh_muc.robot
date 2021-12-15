@@ -101,6 +101,7 @@ Lấy thông tin thẻ kho của lô hàng đầu tiên trong danh sách
 Đóng thông tin thẻ kho
     wait element and click    ${button_close_the_kho}
     wait until element is not visible    ${button_close_the_kho}
+    
 *** Variables ***
 ${button_onConfirm}                     (//button[.='Đồng ý'])[last()]
 ${label_msg}                            //div[@class='toast-message'][.='Cập nhật dữ liệu thành công']
@@ -120,7 +121,7 @@ ${input_gia_ban}                        //input[@ng-model='product.BasePrice']
 #tab liên kết kênh bán
 ${tab_hh_lien_ket_kenh_ban}             //span[@class='k-link'][text()='Liên kết kênh bán']
 ${table_lien_ket_kenh_ban}              //b[@class='ng-binding' and text()='{}']/ancestor::div[@ng-repeat='channelType in channelTypes']
-${label_lo_han_su_dung}                 //span[text()="Lô – hạn sử dụng"]
-${button_lo_date_dau_tien}              (//span[@class="serialNumb"])[1]
-${table_the_kho_hang_lo_date}           //div[@kendo-window="myKendoWindow"]//tbody[@role="rowgroup"]
-${button_close_the_kho}                 //div[preceding-sibling::span[text()='Thẻ kho']]/a/span[.="Close"]
+${label_lo_han_su_dung}                 //span[text()='Lô – hạn sử dụng']
+${button_lo_date_dau_tien}              (//span[@class='serialNumb'])[1]
+${table_the_kho_hang_lo_date}           //div[@kendo-window='myKendoWindow']//tbody[@role='rowgroup']
+${button_close_the_kho}                 //div[preceding-sibling::span[text()='Thẻ kho']]/a/span[.='Close']
