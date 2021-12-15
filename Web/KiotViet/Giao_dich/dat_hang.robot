@@ -178,7 +178,7 @@ ${button_dong_bo_lai}                           //a[@title='Đồng bộ lại']
 ${xpath_thong_tin_don_hang}                     (//tbody[@role="rowgroup"]/tr)[4]
 ${label_ma_dat_hang}                            //div[preceding-sibling::label[text()='Mã đặt hàng:']]/strong
 ${label_ten_khach_hang}                         //div[preceding-sibling::label[text()='Khách hàng:']]/a
-${label_trang_thai}                             //div[preceding-sibling::label[text()='Trạng thái:'] and @ng-show='!enabledEditStatus']
+${label_trang_thai}                             //div[preceding-sibling::label[text()='Trạng thái:']]
 ${label_nguoi_nhan}                             //div[preceding-sibling::label[text()='Người nhận:']]/span
 ${label_dien_thoai}                             //div[preceding-sibling::label[text()='Điện thoại:']]/span
 ${label_dia_chi}                                //div[preceding-sibling::label[text()='Địa chỉ:']]/span

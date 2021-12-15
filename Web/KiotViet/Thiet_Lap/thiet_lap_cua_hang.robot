@@ -114,8 +114,8 @@ Lấy Danh sách tên và Sku hàng hoá đã liên kết với hàng KV trên s
     @{list_sku_san_pham_san}    create list
     @{list_ten_san_pham_KV}    create list
     @{list_ma_san_pham_KV}    create list
-     FOR    ${i}    IN RANGE    0    ${lenght}    4
-     #lấy tên sản phẩm trên sàn
+    FOR    ${i}    IN RANGE    0    ${lenght}    4
+        #lấy tên sản phẩm trên sàn
         ${ten_san_pham}    get line    ${danh_sach_hang}    ${i}
         append to list    ${list_ten_san_pham_san}    ${ten_san_pham}
         # lấy SKU sản phẩm trên sàn
@@ -315,6 +315,7 @@ Click bật chức năng tự động chọn hàng lô date khi tạo hoá đơn
 Click tắt chức năng tự động chọn hàng lô date khi tạo hoá đơn
     ${check}    run keyword and return status    page should contain element    ${checkbox_auto_select_lodate_active}
     run keyword if    '${check}'=='True'    Click element using JS   ${checkbox_auto_select_lodate_active}
+
 *** Variables ***
 ${checkbox_auto_select_lodate_active}                   //span[text()='Tự động chọn hàng lô date khi tạo hóa đơn ']/preceding-sibling::input[contains(@class,'ng-not-empty')]
 ${checkbox_auto_select_lodate_not_active}               //span[text()='Tự động chọn hàng lô date khi tạo hóa đơn ']/preceding-sibling::input[contains(@class,'ng-empty')]

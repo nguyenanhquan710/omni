@@ -1035,6 +1035,12 @@ Assert values by invoice code
     Should Be Equal As Numbers    ${get_giamgia_hd}    ${input_gghd}
     Should Be Equal As Strings    ${get_trangthai}    ${input_trangthai}
 
+Assert status by invoice code
+    [Arguments]     ${ma_hd_kv}     ${input_trangthai}
+    ${get_ma_kh_by_hd}    ${get_tong_tien_hang}    ${get_khach_tt}    ${get_giamgia_hd}    ${get_khachcantra}    ${get_trangthai}    Get invoice info incase discount by invoice code
+    ...    ${ma_hd_kv}
+    Should Be Equal As Strings    ${get_trangthai}    ${input_trangthai}
+
 Assert values by invoice code until succeed
     [Arguments]     ${ma_hd_kv}   ${input_khachcantra}      ${input_tongtienhang}     ${input_makh}    ${input_khtt}      ${input_gghd}      ${input_trangthai}
     Wait Until Keyword Succeeds    5x     3s      Assert values by invoice code    ${ma_hd_kv}   ${input_khachcantra}      ${input_tongtienhang}     ${input_makh}    ${input_khtt}      ${input_gghd}      ${input_trangthai}
