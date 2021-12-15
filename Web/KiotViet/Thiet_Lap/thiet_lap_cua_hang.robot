@@ -92,6 +92,7 @@ Lưu cấu hình cập nhật kết nối sàn giao dịch
     ${check}    get element count     ${button_confirm_da_hieu}
     run keyword if    '${check}'!='0'    click element    ${button_confirm_da_hieu}
     run keyword if    '${check}'!='0'    wait until page finish loading
+    wait until element is not visible    ${button_luu_cau_hinh_ket_noi}    timeout=10s
 
 Lấy Danh sách tên và Sku hàng hoá đã liên kết với hàng KV trên sàn TMDT
     [Documentation]    sinht
