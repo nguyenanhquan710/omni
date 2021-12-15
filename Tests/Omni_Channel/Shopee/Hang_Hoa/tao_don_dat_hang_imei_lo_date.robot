@@ -48,12 +48,6 @@ ${ten_san_pham_tren_san_case_Imei_error}                Hàng test đẩy sp    
 
 
 *** Test Cases ***
-TEST123
-     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
-     Đi đến 'Lịch sử thao tác'
-     Tìm kiếm nội dung trên 'Lịch sử thao tác'    DHSPE_KOL1639475670789    #DHSPE_KOL1639457905603
-     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác    admin    Đặt hàng    Hủy đơn đặt hàng: DHSPE_KOL1639467891139   dfgg
-
 Tạo đơn đặt hàng trên sàn Shopee với hàng lodate
     [Documentation]    TẠO ĐƠN ĐẶT HÀNG
     [Tags]    shopee_Synch_Lodate_Case1    system_oder_case
@@ -107,33 +101,33 @@ Tạo đơn hàng và Hoá đơn với hàng Imei case1
     ...    Tạo đơn đặt hàng trên sàn shopee với sản phẩm đã liên kết với hàng của KV
     [Tags]    shopee_Synch_Imei_invoice_Case1    system_invoice_case
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}
-#    Đi đến 'Thiết lập cửa hàng'
-#    Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
-#    Mở menu cập nhật kết nối sàn giao dịch                                          ${shopee_shop}
-#    Bật tính năng đồng bộ đơn hàng
-#    Lưu cấu hình cập nhật kết nối sàn giao dịch
-#    Kiểm tra liên kết hàng hoá giữa sàn và KV                                       ${ten_san_pham_tren_san_case_imei}    ${list_ten_san_pham_tren_kv_case_Imei}[0]
-#    Tạo đơn đặt hàng trên sàn shopee                                                ${shopee_shop}     ${list_sku_san_pham_tren_san_case_imei}
-#                                                                                    ...    ${list_so_luong_san_pham_case_Imei}    ${list_don_gia_san_pham_case_Imei}
-#    Chờ đến khi đơn hàng tạo thành công                                             ${ma_dh_kv}
-#    Chuyển trạng thái đơn hàng                                                      ${shopee_shop}    ${ma_dh}    READY_TO_SHIP   LOGISTICS_READY
-#    Đi đến trang 'hoá đơn'
-#    Tìm hoá đơn lỗi trên popup Sync hoá đơn                                         ${ma_hd_kv}
-#    Chọn imei trên popup Sync Tiki, Lazada, Shopee, Sendo                           1
-#    Click đồng bộ hoá đơn lỗi
-#    Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
-#    Tìm kiếm hoá đơn trên trang 'Hoá đơn'                                           ${ma_hd_kv}
-#    Kiểm tra trạng thái đơn hàng trên hóa đơn                                       Đang xử lý
-#
-#    Kiểm tra thông tin hoá đơn trên Kiotviet                                        ${list_ma_hang_tren_kv_case_Imei}    ${list_ten_san_pham_tren_kv_case_Imei}
-#                                                                                    ...    ${list_so_luong_san_pham_case_Imei}    ${list_don_gia_san_pham_case_Imei}    ${list_giam_gia_san_pham_case_Imei}
-#                                                                                    ...    ${list_gia_ban_san_pham_case_Imei}    ${list_thanh_tien_case_Imei}    	Đang xử lý
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
+    Mở menu cập nhật kết nối sàn giao dịch                                          ${shopee_shop}
+    Bật tính năng đồng bộ đơn hàng
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
+    Kiểm tra liên kết hàng hoá giữa sàn và KV                                       ${ten_san_pham_tren_san_case_imei}    ${list_ten_san_pham_tren_kv_case_Imei}[0]
+    Tạo đơn đặt hàng trên sàn shopee                                                ${shopee_shop}     ${list_sku_san_pham_tren_san_case_imei}
+                                                                                    ...    ${list_so_luong_san_pham_case_Imei}    ${list_don_gia_san_pham_case_Imei}
+    Chờ đến khi đơn hàng tạo thành công                                             ${ma_dh_kv}
+    Chuyển trạng thái đơn hàng                                                      ${shopee_shop}    ${ma_dh}    READY_TO_SHIP   LOGISTICS_READY
+    Đi đến trang 'hoá đơn'
+    Tìm hoá đơn lỗi trên popup Sync hoá đơn                                         ${ma_hd_kv}
+    Chọn imei trên popup Sync Tiki, Lazada, Shopee, Sendo                           1
+    Click đồng bộ hoá đơn lỗi
+    Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
+    Tìm kiếm hoá đơn trên trang 'Hoá đơn'                                           ${ma_hd_kv}
+    Kiểm tra trạng thái đơn hàng trên hóa đơn                                       Đang xử lý
+
+    Kiểm tra thông tin hoá đơn trên Kiotviet                                        ${list_ma_hang_tren_kv_case_Imei}    ${list_ten_san_pham_tren_kv_case_Imei}
+                                                                                    ...    ${list_so_luong_san_pham_case_Imei}    ${list_don_gia_san_pham_case_Imei}    ${list_giam_gia_san_pham_case_Imei}
+                                                                                    ...    ${list_gia_ban_san_pham_case_Imei}    ${list_thanh_tien_case_Imei}    	Đang xử lý
     Đi đến 'Lịch sử thao tác'
-    Tìm kiếm nội dung trên 'Lịch sử thao tác'                                       DHSPE_KOL1639558241329    #${ma_dh_kv}
+    Tìm kiếm nội dung trên 'Lịch sử thao tác'                                       ${ma_dh_kv}
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác                       admin    Đồng bộ Shopee
     ...    Tạo hóa đơn HDSPE_KOL1639558241329 (cho đơn đặt hàng DHSPE_KOL1639558241329)     giá trị: 25,000    ${list_ma_hang_tren_kv_case_Imei}[0]
     ...    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
-#    [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
+    [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
 
 Tạo đơn hàng và hoá đơn với hàng lodate case 1
     [Documentation]    TẠO hoá đơn khi bật chức năng tự động chọn hàng lô date khi tạo hoá đơn, hoá đơn được tạo sẽ vào danh sách đơn thành công
@@ -162,7 +156,7 @@ Tạo đơn hàng và hoá đơn với hàng lodate case 1
     Tìm kiếm nội dung trên 'Lịch sử thao tác'                                       ${ma_dh_kv}
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác                       admin    Đồng bộ Shopee
     ...    Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})    giá trị: 30,000    ${list_ma_hang_tren_kv_case_lodate}[0]    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
-#    [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
+    [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
 
 Tạo đơn hàng và hoá đơn với hàng lodate case 2
     [Documentation]    TẠO hoá đơn khi TẮT chức năng tự động chọn hàng lô date khi tạo hoá đơn, hoá đơn được tạo sẽ vào dnah sách đơn lỗi
@@ -177,7 +171,7 @@ Tạo đơn hàng và hoá đơn với hàng lodate case 2
     Kiểm tra liên kết hàng hoá giữa sàn và KV                                   ${ten_san_pham_tren_san_case_lodate}    ${list_ten_san_pham_tren_kv_case_lodate}[0]
     Tạo đơn đặt hàng trên sàn shopee                                            ${shopee_shop}     ${list_sku_san_pham_tren_san_case_lodate}     ${list_so_luong_san_pham_case_lodate}    ${list_don_gia_san_pham_case_lodate}
     Chờ đến khi đơn hàng tạo thành công                                         ${ma_dh_kv}
-    Chuyển trạng thái đơn hàng                                                  ${shopee_shop}    ${ma_dh}    SHIPPED    LOGISTICS_READY
+    Chuyển trạng thái đơn hàng                                                  ${shopee_shop}    ${ma_dh}    READY_TO_SHIP    LOGISTICS_REQUEST_CREATED
     Đi đến trang 'hoá đơn'
     Tìm hoá đơn lỗi trên popup Sync hoá đơn                                     ${ma_hd_kv}
     Chọn lô trên popup Sync Tiki, Lazada, Shopee, Sendo                         1
@@ -187,6 +181,10 @@ Tạo đơn hàng và hoá đơn với hàng lodate case 2
     Kiểm tra thông tin hoá đơn trên Kiotviet                                    ${list_ma_hang_tren_kv_case_lodate}    ${list_ten_san_pham_tren_kv_case_lodate}
                                                                                 ...    ${list_so_luong_san_pham_case_lodate}    ${list_don_gia_san_pham_case_lodate}    ${list_giam_gia_san_pham_case_lodate}
                                                                                 ...    ${list_gia_ban_san_pham_case_lodate}    ${list_thanh_tien_case_lodate}    	Đang xử lý
+    Đi đến 'Lịch sử thao tác'
+    Tìm kiếm nội dung trên 'Lịch sử thao tác'                                       ${ma_dh_kv}
+    Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác                       admin    Đồng bộ Shopee
+    ...    Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})    giá trị: 30,000    ${list_ma_hang_tren_kv_case_lodate}[0]    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
    [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
 
 Đồng bộ đơn đặt hàng lỗi của hàng Imei case 1
