@@ -124,7 +124,7 @@ Tạo đơn hàng và Hoá đơn với hàng Imei case1
     Đi đến 'Lịch sử thao tác'
     Tìm kiếm nội dung trên 'Lịch sử thao tác'                                       ${ma_dh_kv}
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác                       admin    Đồng bộ Shopee
-    ...    Tạo hóa đơn HDSPE_KOL1639558241329 (cho đơn đặt hàng DHSPE_KOL1639558241329)     giá trị: 25,000    ${list_ma_hang_tren_kv_case_Imei}[0]
+    ...    Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})     giá trị: 25,000    ${list_ma_hang_tren_kv_case_Imei}[0]
     ...    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
     [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
 
