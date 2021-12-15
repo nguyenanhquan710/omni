@@ -13,7 +13,7 @@ Test Teardown      Close browser
 Test
     [Tags]    smoke     test
     should be equal as numbers     1    2
-    
+
 Đồng bộ tồn kho trên shopee
     [Tags]    inventoryCase1    song_chet_live    song_chet_dev
     Đi đến 'Thiết lập cửa hàng'
@@ -111,25 +111,25 @@ Tính giá trị tồn kho không bao gồm hàng đẵ đặt
     set test variable   ${so_luong}     ${so_luong}
 
 Kiểm tra đồng bộ tồn kho trên Shopee thông qua API
-    FOR     ${i}    IN RANGE    7
+    FOR     ${i}    IN RANGE    10
         ${none}    ${response}    run keyword and ignore error    Get item information via shopee api     ${id_hang_hoa}
         log    ${response}
         set test variable   ${response}    ${response}
         exit for loop if    ${response.json()['item']['stock']}==${so_luong}
-        run keyword if    ${i}==6   should be equal as numbers    ${response.json()['item']['stock']}   ${so_luong}
+        run keyword if    ${i}==9   should be equal as numbers    ${response.json()['item']['stock']}   ${so_luong}
         sleep   10s
     END
 
 Kiểm tra đồng bộ giá trên Shopee thông qua API
-    FOR     ${i}    IN RANGE    7
+    FOR     ${i}    IN RANGE    10
         ${response}     Get item information via shopee api     ${id_hang_hoa}
         ${result}    ${return}  run keyword and ignore error    should be equal as numbers     ${response.json()['item']['price']}  ${gia_ban_tang}
         exit for loop if    '${result}'=='PASS'
-        run keyword if    ${i}==6   should be equal as numbers   ${response.json()['item']['price']}  ${gia_ban_tang}
+        run keyword if    ${i}==9   should be equal as numbers   ${response.json()['item']['price']}  ${gia_ban_tang}
 
         ${response2}     Get item information via shopee api     ${id_hang_hoa_2}
         ${result2}  ${return}   run keyword and ignore error    should be equal as numbers     ${response2.json()['item']['price']}  ${gia_ban_giam}
         exit for loop if    '${result2}'=='PASS'
-        run keyword if    ${i}==6   should be equal as numbers   ${response2.json()['item']['price']}  ${gia_ban_giam}
+        run keyword if    ${i}==9   should be equal as numbers   ${response2.json()['item']['price']}  ${gia_ban_giam}
         sleep   10s
     END

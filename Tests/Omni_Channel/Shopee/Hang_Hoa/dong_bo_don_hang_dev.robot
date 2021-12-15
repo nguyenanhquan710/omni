@@ -10,7 +10,7 @@ Resource           ../../../../Api/api_access.robot
 Resource           ../../../../Api/api_mhbh_dathang.robot
 Resource           ../../../../Common/Lib/common_keywords.robot
 Suite Setup           Get BearerToken as suite variable    admin
-Suite Teardown        Close all browsers
+#Suite Teardown        Close all browsers
 
 *** Variables ***
 #case 1 tạo đơn đặt hàng
@@ -35,8 +35,8 @@ ${ten_san_pham_tren_san_oder_erorr}                 new product
 ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước hoa
 
 *** Test Cases ***
-Tạo hóa đơn cho hàng hóa thường
-    [Tags]    SPE04    song_chet_dev
+Tạo hóa đơn cho hàng hóa thường có trạng thái giao thành công
+    [Tags]    SPE02-01    song_chet_dev
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
@@ -50,8 +50,44 @@ Tạo hóa đơn cho hàng hóa thường
     Chờ đến khi đơn hàng thay đổi trạng thái                        ${ma_dh_kv}      3
     Đi đến trang 'hoá đơn'
     Tìm kiếm hóa đơn theo mã hóa đơn                                ${ma_hd}
-    Kiểm tra thông tin hóa đơn trên Kiotviet                        Đang xử lý
-    [Teardown]    run keywords    Delete order frm Order code       ${ma_dh_kv}    AND    close all browsers
+    Kiểm tra thông tin hóa đơn trên Kiotviet                        Đang xử lý      Chờ xử lý
+    Chuyển trạng thái hóa đơn                                       ${shopee_shop}   ${ma_dh}    SHIPPED
+    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd}        Đang giao hàng
+    Kiểm tra thông tin hóa đơn trên Kiotviet                        Đang xử lý      Đang giao hàng
+    Chuyển trạng thái hóa đơn                                       ${shopee_shop}   ${ma_dh}    TO_CONFIRM_RECEIVE
+    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd}        Đang giao hàng
+    Kiểm tra thông tin hóa đơn trên Kiotviet                        Đang xử lý      Đang giao hàng
+    Chuyển trạng thái hóa đơn                                       ${shopee_shop}   ${ma_dh}    COMPLETED
+    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd}        Giao thành công
+    Kiểm tra thông tin hóa đơn trên Kiotviet                        Đang xử lý      Giao thành công
+#    [Teardown]    Close browser
+
+Tạo hóa đơn cho hàng hóa thường có trạng thái chuyển hoàn
+    [Tags]    SPE02-02    song_chet_dev
+    Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
+    Mở menu cập nhật kết nối sàn giao dịch                          ${shopee_shop}
+    Bật tính năng đồng bộ đơn hàng
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
+    Kiểm tra liên kết hàng hoá giữa sàn và KV                       ${list_ten_san_pham_tren_san}    ${list_ten_san_pham_tren_kv}
+    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}   ${list_sku_san_pham}   ${list_so_luong_san_pham}    ${list_gia_ban_san_pham}    ${giam_gia}
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
+    Thay đổi trạng thái hóa đơn                                     ${shopee_shop}   ${ma_dh}    READY_TO_SHIP  LOGISTICS_REQUEST_CREATED
+    Chờ đến khi đơn hàng thay đổi trạng thái                        ${ma_dh_kv}      3
+    Đi đến trang 'hoá đơn'
+    Tìm kiếm hóa đơn theo mã hóa đơn                                ${ma_hd}
+    Kiểm tra thông tin hóa đơn trên Kiotviet                        Đang xử lý      Chờ xử lý
+    Chuyển trạng thái hóa đơn                                       ${shopee_shop}   ${ma_dh}    SHIPPED
+    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd}        Đang giao hàng
+    Kiểm tra thông tin hóa đơn trên Kiotviet                        Đang xử lý      Đang giao hàng
+    Chuyển trạng thái hóa đơn                                       ${shopee_shop}   ${ma_dh}    TO_CONFIRM_RECEIVE
+    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd}        Đang giao hàng
+    Kiểm tra thông tin hóa đơn trên Kiotviet                        Đang xử lý      Đang giao hàng
+    Thay đổi trạng thái hóa đơn                                     ${shopee_shop}   ${ma_dh}    CANCELLED    LOGISTICS_DELIVERY_FAILED
+    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd}        Đang chuyển hoàn
+    Kiểm tra thông tin hóa đơn trên Kiotviet                        Đang xử lý      Đang chuyển hoàn
+#    [Teardown]    Close browser
 
 Đồng bộ đơn hàng thành công qua danh sách lỗi
     [Documentation]    case1: Hàng hóa chưa được liên kết     expect: 1: Đơn hiển thị trong DS đơn lỗi
@@ -125,8 +161,12 @@ Thay đổi trạng thái hóa đơn
     [Arguments]     ${shopee_shop}  ${input_ma_dh}  ${input_order_status}  ${logistics_status}
     Update order status cancelled Shopee thr API          ${shopee_shop}   ${input_ma_dh}    ${input_order_status}  ${logistics_status}
 
+Chuyển trạng thái hóa đơn
+    [Arguments]    ${shopee_shop}  ${input_ma_dh}  ${input_order_status}
+    Update order status thr API                           ${shopee_shop}   ${input_ma_dh}    ${input_order_status}
+
 Kiểm tra thông tin hóa đơn trên Kiotviet
-    [Arguments]    ${trang_thai}=Phiếu tạm
+    [Arguments]    ${trang_thai_don_hang}   ${trang_thai_van_don}
     ${tong_so_luong}    evaluate    0
     ${tong_tien_hang}   evaluate    0
     ${length}   get length    ${list_so_luong_san_pham}
@@ -137,7 +177,8 @@ Kiểm tra thông tin hóa đơn trên Kiotviet
     ${tong_cong}        evaluate    ${tong_tien_hang}-${giam_gia}
     Kiểm tra giá trị mã đặt hàng trên hóa đơn                    ${ma_dh_kv}
     Kiểm tra giá trị tên khách hàng trên hóa đơn                 ${ma_kh}
-    Kiểm tra trạng thái đơn hàng trên hóa đơn                    ${trang_thai}
+    Kiểm tra trạng thái đơn hàng                                 ${trang_thai_don_hang}
+    Kiểm tra trạng thái giao trên hóa đơn                        ${trang_thai_van_don}
     Kiểm tra giá trị người nhận trên hóa đơn                     ${ten_kh}
     Kiểm tra giá trị điện thoại trên hóa đơn                     ${dien_thoai}
     Kiểm tra giá trị địa chỉ trên hóa đơn                        ${dia_chi}
@@ -164,6 +205,19 @@ Chờ đến khi hoá đơn được tạo thành công
 Chờ đến khi đơn hàng thay đổi trạng thái
     [Arguments]    ${ma_dh_kv}     ${trang_thai}=4
     Wait Until Keyword Succeeds    10x    30s    Assert values by status    ${ma_dh_kv}     ${trang_thai}
+
+Chờ đến khi hóa đơn thay đổi trạng thái
+    [Arguments]    ${ma_hd_kv}     ${trang_thai}
+    FOR     ${i}    IN RANGE    6
+        Đi đến trang 'hoá đơn'
+        Filter hóa đơn có trạng thái không giao được
+        Filter hóa đơn có trạng thái đã hủy
+        Tìm kiếm hóa đơn theo mã hóa đơn                        ${ma_hd_kv}
+        ${status}    ${result}  run keyword and ignore error    Kiểm tra trạng thái giao trên hóa đơn     ${trang_thai}
+        exit for loop if    '${status}'=='PASS'
+        run keyword if    ${i}==5   fail    ${result}
+        sleep   10s
+    END
 
 Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV
     [Arguments]    ${ten_san_pham_tren_san}

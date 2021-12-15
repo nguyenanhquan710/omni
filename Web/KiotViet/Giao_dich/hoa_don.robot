@@ -66,6 +66,12 @@ Chọn lô trên popup Sync Tiki, Lazada, Shopee, Sendo
     click element using js    ${button_chon_lo_xong}
     wait until element is not visible    ${button_chon_lo_xong}
 
+Filter hóa đơn có trạng thái đã hủy
+    wait element and click    ${checkbox_filter_da_huy}
+
+Filter hóa đơn có trạng thái không giao được
+    wait element and click    ${checkbox_filter_khong_giao_duoc}
+
 Kiểm tra giá trị mã đặt hàng trên hóa đơn
     [Arguments]    ${ma_dh}
     ${text}     wait element and get text    ${label_ma_dat_hang_hoa_don}
@@ -105,6 +111,12 @@ Kiểm tra trạng thái đơn hàng trên hóa đơn
     [Arguments]    ${trang_thai}
     ${text}    get inner text    ${label_trang_thai_hoa_don}
     should be equal as strings     ${text}      ${trang_thai}
+
+Kiểm tra trạng thái giao trên hóa đơn
+    [Arguments]    ${trang_thai}
+    ${text}    get inner text    ${label_trang_thai_giao}
+    should be equal as strings     ${text}      ${trang_thai}
+    [Return]    ${text}
 
 Kiểm tra tổng số lượng của đơn hàng trên hóa đơn
     [Arguments]    ${tong_so_luong}
@@ -162,10 +174,13 @@ ${button_chon_imei}                             //a[@class="chooseImei ng-scope"
 ${button_chon_imei_xong}                        (//button[@ng-click='close()'][.='Xong'])[last()]
 ${button_close_invoice_error}                   //span[@class='k-window-title'][.='Đồng bộ Tiki, Lazada, Shopee, Sendo']/following-sibling::div//a[@role='button']
 ${input_tim_kiem_hoa_don}                       //input[@ng-model='filterQuickSearch']
+${checkbox_filter_khong_giao_duoc}              //aside[preceding-sibling::h3[text()='Trạng thái']]//a[following-sibling::label[text()='Không giao được']]
+${checkbox_filter_da_huy}                       //aside[preceding-sibling::h3[text()='Trạng thái']]//a[following-sibling::label[text()='Đã hủy']]
 ${label_ma_hoa_don}                             //div[preceding-sibling::label[text()='Mã hóa đơn:']]/strong
 ${label_ma_dat_hang_hoa_don}                    //div[preceding-sibling::label[text()='Mã đặt hàng:']]/strong
 ${label_ten_khach_hang_hoa_don}                 //div[preceding-sibling::label[text()='Khách hàng:']]/a
 ${label_trang_thai_hoa_don}                     (//div[preceding-sibling::label[text()='Trạng thái:']])[1]
+${label_trang_thai_giao}                        (//div[preceding-sibling::label[text()='Trạng thái giao:']]//select/option[@selected])[1]
 ${label_nguoi_nhan_hoa_don}                     //div[preceding-sibling::label[text()='Người nhận:']]/span
 ${label_dien_thoai_hoa_don}                     //div[preceding-sibling::label[text()='Điện thoại:']]/span
 ${label_dia_chi_hoa_don}                        //div[preceding-sibling::label[text()='Địa chỉ:']]/span

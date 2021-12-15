@@ -111,28 +111,28 @@ Tính giá trị tồn kho không bao gồm hàng đẵ đặt
     set test variable   ${so_luong}     ${so_luong}
 
 Kiểm tra đồng bộ tồn kho trên Tiki thông qua API
-    FOR     ${i}    IN RANGE    7
+    FOR     ${i}    IN RANGE    10
         ${response}     Get item information via Tiki api     ${id_hang_hoa}
         log    ${response.json()}
         ${result}    ${return}  run keyword and ignore error    should be equal as numbers     ${response.json()['inventory']['quantity']}   ${so_luong}
         exit for loop if    '${result}'=='PASS'
-        run keyword if    ${i}==6   should be equal as numbers    ${response.json()['inventory']['quantity']}   ${so_luong}
+        run keyword if    ${i}==9   should be equal as numbers    ${response.json()['inventory']['quantity']}   ${so_luong}
         sleep   10s
     END
 
 Kiểm tra đồng bộ giá trên Tiki thông qua API
-    FOR     ${i}    IN RANGE    7
+    FOR     ${i}    IN RANGE    10
         ${response}     Get item information via tiki api     ${id_hang_hoa}
         ${result}    ${return}  run keyword and ignore error    should be equal as numbers     ${response.json()['price']}  ${gia_ban_tang}
         exit for loop if    '${result}'=='PASS'
-        run keyword if    ${i}==6   should be equal as numbers  ${response.json()['price']}  ${gia_ban_tang}
+        run keyword if    ${i}==9   should be equal as numbers  ${response.json()['price']}  ${gia_ban_tang}
         sleep   10s
     END
-    FOR     ${i}    IN RANGE    7
+    FOR     ${i}    IN RANGE    10
         ${response2}     Get item information via Tiki api     ${id_hang_hoa_2}
         ${result2}  ${return}   run keyword and ignore error    should be equal as numbers     ${response2.json()['price']}  ${gia_ban_giam}
         exit for loop if    '${result2}'=='PASS'
-        run keyword if    ${i}==6   should be equal as numbers   ${response2.json()['price']}  ${gia_ban_giam}
+        run keyword if    ${i}==9   should be equal as numbers   ${response2.json()['price']}  ${gia_ban_giam}
         sleep   10s
     END
 

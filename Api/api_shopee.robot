@@ -236,6 +236,19 @@ Create order Shopee thr API
     Log    ${get_ma_dh_shopee}
     Return From Keyword    ${get_ma_dh_shopee}
 
+Update order status thr API
+    [Arguments]     ${input_shopee}     ${input_ma_dh}    ${input_order_status}
+    Log    update order
+    ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
+    ${data_str}    Set Variable    {"orderSn": "${input_ma_dh}", "orderStatus": "${input_order_status}"}
+    Log    ${data_str}
+    ${headers}    Create Dictionary    Content-Type=application/json
+    Create Session    lolo    ${endpoint_shopee_tool}       verify=True
+    ${resp}=    Post Request    lolo    ${endpoint_shopee_update_order_status}   data=${data_str}    headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.json()}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200
 
 Update order status cancelled Shopee thr API
     [Arguments]     ${input_shopee}     ${input_ma_dh}    ${input_order_status}   ${logistics_status}
