@@ -46,7 +46,6 @@ ${ten_san_pham_tren_san_case_Imei_error}                Hàng test đẩy sp    
 @{list_don_gia_san_pham_Imei_error}                     22000
 @{list_giam_gia_san_pham_case_Imei_error}               0
 
-
 *** Test Cases ***
 Tạo đơn đặt hàng trên sàn Shopee với hàng lodate
     [Documentation]    TẠO ĐƠN ĐẶT HÀNG
