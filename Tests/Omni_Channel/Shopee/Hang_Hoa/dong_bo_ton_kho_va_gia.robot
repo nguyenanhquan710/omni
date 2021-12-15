@@ -24,7 +24,7 @@ Test
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Chọn danh sách hàng liên kết theo tên shop                              ${shopee_shop}
     Liên kết hàng hóa đầu tiên trên shopee với hàng hóa trên kiotviet       AUTOinventoryCaseShopee     AUTOinventoryCase1
-    Đi đến 'Hàng hoa danh mục'
+    Đi đến 'Danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOinventoryCase1
     Chọn cập nhật hàng hóa
     Thay đổi giá trị tồn kho
@@ -43,11 +43,11 @@ Test
     Liên kết hàng hóa đầu tiên trên shopee với hàng hóa trên kiotviet       AUTOTLGBcaseShopee      AUTOTLGBcase1
     Chọn danh sách hàng liên kết theo tên shop                              ${shopee_shop}
     Liên kết hàng hóa thứ 2 trên shopee với hàng hóa trên kiotviet          AUTOinventoryCaseShopee     AUTOinventoryCase1
-    Đi đến 'Hàng hoa danh mục'
+    Đi đến 'Danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOTLGBcase1
     Chọn cập nhật hàng hóa
     Thay đổi giá bán tăng
-    Đi đến 'Hàng hoa danh mục'
+    Đi đến 'Danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOinventoryCase1
     Chọn cập nhật hàng hóa
     Thay đổi giá bán giảm

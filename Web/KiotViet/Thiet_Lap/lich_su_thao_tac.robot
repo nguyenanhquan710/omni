@@ -52,15 +52,17 @@ Lấy thông tin cột thời gian
 
 Lấy thông tin nội dung chi tiết
     [Arguments]    ${so_luong}
-    ${lenght}    evaluate    ${so_luong}+2
+    ${lenght}    evaluate    ${so_luong}*2+1
     @{noi_dung}    create dictionary
     FOR    ${i}    IN RANGE    1    ${lenght}    2
         ${table_line_chuc_nang}    replace string using regexp    ${table_chuc_nang}    {}    [${i}]
         ${i+}    evaluate    ${i}+1
         ${table_line_noi_dung_chi_tiet}     replace string using regexp    ${table_noi_dung_chi_tiet}    {}    [${i+}]
-        run keyword if    '${so_luong}'!='3'   click element    ${table_line_chuc_nang}
+        run keyword if    '${lenght}'!='3'   click element    ${table_line_chuc_nang}
         sleep    1s
-        ${chi_tiet}    get text   ${table_line_noi_dung_chi_tiet}
+        ${chi_tiet1}    get text   ${table_line_noi_dung_chi_tiet}
+        ${chi_tiet2}    get text   ${table_chi_tiet_only}
+        ${chi_tiet}    set variable if    '${lenght}'=='3'    ${chi_tiet2}    ${chi_tiet1}
         append to list    ${noi_dung}    ${chi_tiet}
     END
     log    ${noi_dung}
@@ -90,6 +92,7 @@ ${url_lich_su_thao_tac}                             https://autotmdt59910.kvpos.
 ${textbox_tim_kiem}                                 //input[@placeholder="Nhập từ khóa"]
 ${table_thong_tin}                                  //table[@role="treegrid"]
 ${table_chuc_nang}                                  //*[@id="grdLogs"]//tr{}/td[3]      # dòng chứa thông tin được lưu lại trên lịch sử thao tác
-${table_noi_dung_chi_tiet}                          //*[@id="grdLogs"]//tr{}/td[2]//div[@id="tblInfo"]|//*[@id="tblInfo"]
+${table_noi_dung_chi_tiet}                          //*[@id="grdLogs"]//tr{}/td[2]//div[@id="tblInfo"]
+${table_chi_tiet_only}                              //*[@id="tblInfo"]
 ${table_nhan_vien}                                  //*[@id="grdLogs"]/div[2]//tr{}/td[2]
 ${table_thoi_gian}                                  //*[@id="grdLogs"]/div[2]//tr{}/td[4]

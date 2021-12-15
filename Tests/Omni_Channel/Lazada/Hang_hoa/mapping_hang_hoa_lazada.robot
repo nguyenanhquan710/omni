@@ -22,8 +22,7 @@ Tự động mapping hàng hoá nếu trùng SKU
     Đi đến 'Thiết lập cửa hàng'
     Bật tự động liên kết hàng hoá khi trùng SKU    Lazada   ${lazada_shop}
     Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV      ${ten_san_pham_tren_san_case1}
-    Đi đến 'Hàng hoa danh mục'
-    #{lấy ra 1 sản phẩm trên KV, chưa liên kết với hàng hoá trên sàn}
+    Đi đến 'Danh mục'
     Tìm kiếm hàng hoá trên KV     ${ten_san_pham_tren_KV_case1}
     #đổi mã hàng trùng với SKU
     Đổi mã hàng hoá KV    ${ten_san_pham_tren_KV_case1}     ${ma_Sku_san_pham_tren_san_case1}
@@ -51,14 +50,14 @@ xoá liên kết hàng hoá và tắt tự động mapping hàng hoá
     Đi đến 'Thiết lập cửa hàng'
     Tắt tự động liên kết hàng hoá khi trùng SKU    Lazada   ${lazada_shop}
     Xoá hàng hoá liên kết trên sàn và KV    Lazada    ${lazada_shop}    ${ten_san_pham_tren_san}
-    Đi đến 'Hàng hoa danh mục'
+    Đi đến 'Danh mục'
     wait until page finish loading
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá    ${ten_san_pham_tren_KV}
     Đổi mã hàng hoá KV    ${ten_san_pham_tren_KV}    ${ma_hang_hoa_KV}
 
 Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá
     [Arguments]    ${ten_shop}    ${ten_san_pham_tren_san}    ${ten_san_pham_KV}
-    Đi đến 'Hàng hoa danh mục'
+    Đi đến 'Danh mục'
     wait until page finish loading
     tìm kiếm hàng hoá trên trang danh mục hàng hoá     ${ten_san_pham_KV}
     ${sp_lien_ket}    thông tin liên kết kênh bán trên trang danh mục hàng hoá    Lazada
