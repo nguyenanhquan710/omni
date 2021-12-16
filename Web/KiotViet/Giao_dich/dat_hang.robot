@@ -40,6 +40,7 @@ Tìm kiếm đơn hàng theo mã phiếu đặt
     press keys    ${textbox_tim_kiem_phieu_dat_hang}    ENTER
     wait until element is visible    //strong[@class='ng-binding'][text()='${ma_phieu_dat_hang}']    timeout=10s
     ${results}    wait element and get text    ${table_ket_qua_tim_kiem}
+    wait until page finish loading
     log    ${results}
     [Return]    ${results}
 
@@ -160,6 +161,12 @@ Click đồng bộ đơn hàng lỗi
     [Documentation]      DÙNG Được cho cả case đơn hàng và case hoá đơn
     Click Element    ${button_dong_bo_lai}
     wait until page finish loading
+
+Kiểm tra messages lỗi trên popup Sync đơn đặt hàng Tiki, Lazada, Shopee, Sendo
+    [Documentation]    NOTE: chỉ dùng được với case tìm kiếm được kết quả hiển thị là 1 đơn đặt hàng
+    [Arguments]    ${msg_error}
+    ${text}    wait element and get text    ${label_messages_loi_hoa_don}
+    should contain    ${text}    ${msg_error}
 *** Variables ***
 ${url_giao_dich_dat_hang}                       ${web_url}/#/Orders
 ${textbox_tim_kiem_phieu_dat_hang}              //input[@placeholder='Theo mã phiếu đặt' and @ng-model='filterQuickSearch']
@@ -178,7 +185,7 @@ ${button_dong_bo_lai}                           //a[@title='Đồng bộ lại']
 ${xpath_thong_tin_don_hang}                     (//tbody[@role="rowgroup"]/tr)[4]
 ${label_ma_dat_hang}                            //div[preceding-sibling::label[text()='Mã đặt hàng:']]/strong
 ${label_ten_khach_hang}                         //div[preceding-sibling::label[text()='Khách hàng:']]/a
-${label_trang_thai}                             //div[preceding-sibling::label[text()='Trạng thái:']]
+${label_trang_thai}                             (//div[preceding-sibling::label[text()='Trạng thái:']])[last()]
 ${label_nguoi_nhan}                             //div[preceding-sibling::label[text()='Người nhận:']]/span
 ${label_dien_thoai}                             //div[preceding-sibling::label[text()='Điện thoại:']]/span
 ${label_dia_chi}                                //div[preceding-sibling::label[text()='Địa chỉ:']]/span
@@ -189,4 +196,4 @@ ${label_tong_tien_hang}                         //td[@class='txtB totalPrice ng-
 ${label_giam_gia_phieu_dat}                     //td[@class='txtB totalPrice ng-binding' and preceding-sibling::td[contains(text(),'Giảm giá phiếu đặt')]]
 ${label_tong_cong}                              //td[@class='txtB totalPrice ng-binding' and preceding-sibling::td[contains(text(),'Tổng cộng')]]
 ${label_khach_da_tra}                           //td[@class='txtB totalPrice ng-binding' and preceding-sibling::td[contains(text(),'Khách đã trả')]]
-#thông tin khách hàng trên đơn đặt hàng
+${label_messages_loi_hoa_don}                   //label[@class='warning-title txtRed ng-binding']

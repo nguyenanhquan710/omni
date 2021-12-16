@@ -20,7 +20,7 @@ Test Teardown      Close browser
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Chọn danh sách hàng liên kết theo tên shop                              ${lazada_shop}
     Liên kết hàng hóa đầu tiên trên Lazada với hàng hóa trên kiotviet       AUTOinventoryCaseLazada  AUTOinventoryCaseLazada
-    Đi đến 'Hàng hoa danh mục'
+    Đi đến 'Danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOinventoryCaseLazada
     Chọn cập nhật hàng hóa
     Thay đổi giá trị tồn kho
@@ -39,11 +39,11 @@ Test Teardown      Close browser
     Liên kết hàng hóa đầu tiên trên lazada với hàng hóa trên kiotviet       AUTOTLGBcaseLazada  AUTOTLGBcaseLazada
     Chọn danh sách hàng liên kết theo tên shop                              ${lazada_shop}
     Liên kết hàng hóa thứ 2 trên lazada với hàng hóa trên kiotviet          AUTOinventoryCaseLazada  AUTOinventoryCaseLazada
-    Đi đến 'Hàng hoa danh mục'
+    Đi đến 'Danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOTLGBcaseLazada
     Chọn cập nhật hàng hóa
     Thay đổi giá bán tăng
-    Đi đến 'Hàng hoa danh mục'
+    Đi đến 'Danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOinventoryCaseLazada
     Chọn cập nhật hàng hóa
     Thay đổi giá bán giảm
