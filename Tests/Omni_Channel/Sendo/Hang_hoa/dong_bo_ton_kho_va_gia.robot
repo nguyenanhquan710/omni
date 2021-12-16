@@ -11,7 +11,7 @@ Test Teardown      Close browser
 
 *** Test Cases ***
 Đồng bộ tồn kho trên Sendo
-    [Tags]    inventoryCase1    smoke    live
+    [Tags]    inventoryCase1    smoke    live   sample
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Sendo
     Mở menu cập nhật kết nối sàn giao dịch                                  ${sendo_shop}

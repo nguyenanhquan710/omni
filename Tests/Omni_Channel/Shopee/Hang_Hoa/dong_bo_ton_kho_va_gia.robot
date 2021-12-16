@@ -11,7 +11,7 @@ Test Teardown      Close browser
 
 *** Test Cases ***
 Đồng bộ tồn kho trên shopee
-    [Tags]    inventoryCase1    smoke    live    song_chet_dev
+    [Tags]    inventoryCase1    smoke    live    song_chet_dev   sample
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
