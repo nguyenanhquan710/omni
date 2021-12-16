@@ -39,7 +39,7 @@ Chọn imei trên popup Sync Tiki, Lazada, Shopee, Sendo
     ${length}    evaluate   ${so_luong_imei}+1
     FOR    ${i}    IN RANGE    1    ${length}
         wait element and click    ${button_chon_imei}
-        ${xpath_imie_dau_tien_trong_list}    replace string using regexp    ${label_imie_dau_tien_trong_list}    {}    [${so_luong_imei}]
+        ${xpath_imie_dau_tien_trong_list}    replace string using regexp    ${label_imie_dau_tien_trong_list}    {}    [${i}]
         wait element and click    ${xpath_imie_dau_tien_trong_list}
         click element using js    ${button_chon_imei_xong}
         wait until element is not visible    ${button_chon_imei_xong}
