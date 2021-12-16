@@ -1,5 +1,3 @@
-whoami
-Set-ExecutionPolicy Unrestricted
 param (
 	[Parameter(Mandatory=$true)][string]$report,
 	[Parameter(Mandatory=$true)][string]$report_file,
