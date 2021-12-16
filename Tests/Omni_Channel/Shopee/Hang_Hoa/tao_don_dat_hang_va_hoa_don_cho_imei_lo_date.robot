@@ -131,7 +131,7 @@ Tạo đơn hàng và Hoá đơn với hàng Imei case1
 
 Tạo đơn hàng và hoá đơn với hàng lodate case 1
     [Documentation]    TẠO hoá đơn khi bật chức năng tự động chọn hàng lô date khi tạo hoá đơn, hoá đơn được tạo sẽ vào danh sách đơn thành công
-    [Tags]    shopee_Synch_Lodate_Case3    system_invoce_case
+    [Tags]    shopee_Synch_Lodate_Case2    system_invoce_case
     [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
