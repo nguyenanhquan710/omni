@@ -112,6 +112,7 @@ Tạo đơn hàng và Hoá đơn với hàng Imei case1
     Chuyển trạng thái đơn hàng                                                      ${shopee_shop}    ${ma_dh}    READY_TO_SHIP   LOGISTICS_READY
     Đi đến trang 'hoá đơn'
     Tìm hoá đơn lỗi trên popup Sync hoá đơn                                         ${ma_hd_kv}
+    Kiểm tra messages lỗi trên popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo       ${list_ma_hang_tren_kv_case_Imei}[0]: chưa được chọn Serial/IMEI để tạo hóa đơn;
     Chọn imei trên popup Sync Tiki, Lazada, Shopee, Sendo                           1
     Click đồng bộ hoá đơn lỗi
     Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
@@ -173,6 +174,7 @@ Tạo đơn hàng và hoá đơn với hàng lodate case 2
     Chuyển trạng thái đơn hàng                                                  ${shopee_shop}    ${ma_dh}    READY_TO_SHIP    LOGISTICS_REQUEST_CREATED
     Đi đến trang 'hoá đơn'
     Tìm hoá đơn lỗi trên popup Sync hoá đơn                                     ${ma_hd_kv}
+    Kiểm tra messages lỗi trên popup sync hoá đơn tiki, lazada, shopee, sendo   ${list_ma_hang_tren_kv_case_lodate}[0]: chưa xác định Lô/date để tạo hóa đơn;
     Chọn lô trên popup Sync Tiki, Lazada, Shopee, Sendo                         1
     Click đồng bộ hoá đơn lỗi
     Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
@@ -296,7 +298,6 @@ Huỷ đơn đặt hàng với hàng Lodate
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác                       admin    Đồng bộ Shopee
     ...    Tạo đơn đặt hàng: ${ma_dh_kv} từ đơn đặt hàng ${ma_dh} trên Shopee    giá trị: 30,000    ${list_ma_hang_tren_kv_case_lodate}[0]
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
-
 
 *** Keywords ***
 Kiểm tra thông tin hoá đơn hàng lodate trên trang 'Danh mục'

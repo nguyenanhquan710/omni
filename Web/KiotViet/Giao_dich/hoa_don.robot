@@ -166,6 +166,12 @@ Kiểm tra lô hàng
     [Arguments]    ${lo_date_info}    #example    lo 3 - 08/01/2022
     ${text}     wait element and get text    ${label_lo_date_info}
     should be equal as strings     ${text}      ${lo_date_info}
+
+Kiểm tra messages lỗi trên popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
+    [Documentation]    NOTE: chỉ dùng được với case tìm kiếm được kết quả hiển thị là 1 hoá đơn
+    [Arguments]    ${msg_error}
+    ${text}    wait element and get text    ${label_messages_loi_hoa_don}
+    should contain    ${text}    ${msg_error}
 *** Variables ***
 ${url_hoa_don}                                  ${URL}/#/Invoices
 ${textbox_tim_kiem_theo_ma_phieu_dat}           //input[@ng-model="filterQuickSearch" and @placeholder="Theo mã hóa đơn"]
@@ -201,3 +207,4 @@ ${textbox_so_luong_hang_lodate}                 //input[@ng-change="onChangeBatc
 ${label_khach_can_tra_hoa_don}                  //td[preceding-sibling::td[contains(text(),'Khách cần trả')]]
 ${label_khach_da_tra_hoa_don}                   //td[preceding-sibling::td[contains(text(),'Khách đã trả')]]
 ${label_lo_date_info}                           //li[@class="tag-item ng-binding ng-scope"]
+${label_messages_loi_hoa_don}                   //label[@class='warning-title txtRed ng-binding']
