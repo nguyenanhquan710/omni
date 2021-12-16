@@ -183,7 +183,7 @@ ${checkbox_filter_da_huy}                       //aside[preceding-sibling::h3[te
 ${label_ma_hoa_don}                             //div[preceding-sibling::label[text()='Mã hóa đơn:']]/strong
 ${label_ma_dat_hang_hoa_don}                    //div[preceding-sibling::label[text()='Mã đặt hàng:']]/strong
 ${label_ten_khach_hang_hoa_don}                 //div[preceding-sibling::label[text()='Khách hàng:']]/a
-${label_trang_thai_hoa_don}                     (//div[preceding-sibling::label[text()='Trạng thái:']])[1]
+${label_trang_thai_hoa_don}                     (//div[preceding-sibling::label[text()='Trạng thái:']])[last()]
 ${label_trang_thai_giao}                        (//div[preceding-sibling::label[text()='Trạng thái giao:']]//select/option[@selected])[1]
 ${label_nguoi_nhan_hoa_don}                     //div[preceding-sibling::label[text()='Người nhận:']]/span
 ${label_dien_thoai_hoa_don}                     //div[preceding-sibling::label[text()='Điện thoại:']]/span

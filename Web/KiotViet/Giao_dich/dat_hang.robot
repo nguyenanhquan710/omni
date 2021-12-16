@@ -40,6 +40,7 @@ Tìm kiếm đơn hàng theo mã phiếu đặt
     press keys    ${textbox_tim_kiem_phieu_dat_hang}    ENTER
     wait until element is visible    //strong[@class='ng-binding'][text()='${ma_phieu_dat_hang}']    timeout=10s
     ${results}    wait element and get text    ${table_ket_qua_tim_kiem}
+    wait until page finish loading
     log    ${results}
     [Return]    ${results}
 
