@@ -162,6 +162,16 @@ Kiểm tra danh sách hàng hóa trong đơn hàng trên hóa đơn
         wait until page contains element    //td[preceding-sibling::td/a[text()='${list_ma_hang[${index}]}'] and text()='${thanh_tien}' and position()=(//th[@data-title='Thành tiền']/@data-index)+1]
     END
 
+Kiểm tra lô hàng
+    [Arguments]    ${lo_date_info}    #example    lo 3 - 08/01/2022
+    ${text}     wait element and get text    ${label_lo_date_info}
+    should be equal as strings     ${text}      ${lo_date_info}
+
+Kiểm tra messages lỗi trên popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
+    [Documentation]    NOTE: chỉ dùng được với case tìm kiếm được kết quả hiển thị là 1 hoá đơn
+    [Arguments]    ${msg_error}
+    ${text}    wait element and get text    ${label_messages_loi_hoa_don}
+    should contain    ${text}    ${msg_error}
 *** Variables ***
 ${url_hoa_don}                                  ${URL}/#/Invoices
 ${textbox_tim_kiem_theo_ma_phieu_dat}           //input[@ng-model="filterQuickSearch" and @placeholder="Theo mã hóa đơn"]
@@ -179,7 +189,7 @@ ${checkbox_filter_da_huy}                       //aside[preceding-sibling::h3[te
 ${label_ma_hoa_don}                             //div[preceding-sibling::label[text()='Mã hóa đơn:']]/strong
 ${label_ma_dat_hang_hoa_don}                    //div[preceding-sibling::label[text()='Mã đặt hàng:']]/strong
 ${label_ten_khach_hang_hoa_don}                 //div[preceding-sibling::label[text()='Khách hàng:']]/a
-${label_trang_thai_hoa_don}                     (//div[preceding-sibling::label[text()='Trạng thái:']])[1]
+${label_trang_thai_hoa_don}                     (//div[preceding-sibling::label[text()='Trạng thái:']])[last()]
 ${label_trang_thai_giao}                        (//div[preceding-sibling::label[text()='Trạng thái giao:']]//select/option[@selected])[1]
 ${label_nguoi_nhan_hoa_don}                     //div[preceding-sibling::label[text()='Người nhận:']]/span
 ${label_dien_thoai_hoa_don}                     //div[preceding-sibling::label[text()='Điện thoại:']]/span
@@ -196,3 +206,5 @@ ${button_chon_lo_xong}                          (//button[@ng-enter='close()'][.
 ${textbox_so_luong_hang_lodate}                 //input[@ng-change="onChangeBatchItem(item.Id)" and contains(@class,'ng-not-empty')]
 ${label_khach_can_tra_hoa_don}                  //td[preceding-sibling::td[contains(text(),'Khách cần trả')]]
 ${label_khach_da_tra_hoa_don}                   //td[preceding-sibling::td[contains(text(),'Khách đã trả')]]
+${label_lo_date_info}                           //li[@class="tag-item ng-binding ng-scope"]
+${label_messages_loi_hoa_don}                   //label[@class='warning-title txtRed ng-binding']
