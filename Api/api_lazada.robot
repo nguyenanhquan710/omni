@@ -167,7 +167,6 @@ Tạo đơn đặt hàng Lazada qua API
     ...    ma_dh_lazada=${order_number}
     [Return]    ${info}
 
-
 Create order Lazada
     [Arguments]     ${list_sku}   ${ten_kh}   ${sdt}    ${dia_chi}   ${khu_vuc}    ${phuong_xa}
     ${order_number}     Generate Random String      5     [NUMBERS]
