@@ -19,7 +19,7 @@ ${command1} = "pabot --processes 10 -d "+ $report+" -r "+$report_file+" -l log_"
 Write-Host $command1
 Invoke-Expression -Command $command1
 
-${command2} = "pabot --processes 10 -d " +$report+"/rerun -r "+$report_file+" -l log_"+$report_file+ "--rerunfailed "+$report+"/output.xml --output rerun.xml --variable env:"+$env+" Tests/"
+${command2} = "pabot --processes 10 -d " +$report+"/rerun --rerunfailed "+$report+"/output.xml --output rerun.xml --variable env:"+$env+" Tests/"
 Write-Host $command2
 Invoke-Expression -Command $command2
 

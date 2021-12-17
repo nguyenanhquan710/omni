@@ -28,7 +28,7 @@ Test Teardown      Close browser
     Kiểm tra đồng bộ tồn kho trên Sendo thông qua API
 
 Đồng bộ giá bán trên Sendo
-    [Tags]    TLGBcase1     smoke      live
+    [Tags]    TLGBcase1     smoke    live
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Sendo
     Mở menu cập nhật kết nối sàn giao dịch                                  ${sendo_shop}

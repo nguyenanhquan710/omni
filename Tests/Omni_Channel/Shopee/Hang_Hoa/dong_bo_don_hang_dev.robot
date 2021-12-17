@@ -78,10 +78,10 @@ Tạo hóa đơn cho hàng hóa thường có trạng thái chuyển hoàn
     Đi đến trang 'hoá đơn'
     Tìm kiếm hóa đơn theo mã hóa đơn                                ${ma_hd}
     Kiểm tra thông tin hóa đơn trên Kiotviet                        Đang xử lý      Chờ xử lý
-    Chuyển trạng thái hóa đơn                                       ${shopee_shop}   ${ma_dh}    SHIPPED
+    Thay đổi trạng thái hóa đơn                                     ${shopee_shop}   ${ma_dh}    SHIPPED      LOGISTICS_READY
     Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd}        Đang giao hàng
     Kiểm tra thông tin hóa đơn trên Kiotviet                        Đang xử lý      Đang giao hàng
-    Chuyển trạng thái hóa đơn                                       ${shopee_shop}   ${ma_dh}    TO_CONFIRM_RECEIVE
+    Thay đổi trạng thái hóa đơn                                     ${shopee_shop}   ${ma_dh}    TO_CONFIRM_RECEIVE     LOGISTICS_READY
     Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd}        Đang giao hàng
     Kiểm tra thông tin hóa đơn trên Kiotviet                        Đang xử lý      Đang giao hàng
     Thay đổi trạng thái hóa đơn                                     ${shopee_shop}   ${ma_dh}    CANCELLED    LOGISTICS_DELIVERY_FAILED
@@ -159,7 +159,7 @@ Huỷ đơn đặt hàng cho hàng hóa thường
 *** Keywords ***
 Thay đổi trạng thái hóa đơn
     [Arguments]     ${shopee_shop}  ${input_ma_dh}  ${input_order_status}  ${logistics_status}
-    Update order status cancelled Shopee thr API          ${shopee_shop}   ${input_ma_dh}    ${input_order_status}  ${logistics_status}
+    Update logistics status Shopee thr API          ${input_ma_dh}    ${input_order_status}  ${logistics_status}
 
 Chuyển trạng thái hóa đơn
     [Arguments]    ${shopee_shop}  ${input_ma_dh}  ${input_order_status}
