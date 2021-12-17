@@ -29,7 +29,7 @@ Get item id, parent item id and item sku in Shopee by Shopee Product Sku thr API
     ${get_item_sku_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemSku=='${input_product}')].ItemSku
     Return From Keyword        ${get_item_id}    ${get_parent_item_id}    ${get_item_sku_id}
 
-Create order Shopee thr API using Shopee Product Sku with customer
+Create order Shopee thr API using Shopee Product Sku
     [Documentation]    dùng keyword này có thể sử dụng mã SKU của sản phẩm trên sàn để tạo đơn hàng, (thích hợp dùng cho case tạo đơn hàng lỗi)
     ...    check đồng bộ đơn lỗi, vì sản phẩm đặt hàng trên sàn chưa liên kết với sản phẩm KV
     [Arguments]    ${input_shopee}  ${list_product_num}      ${input_price}     ${giam_gia_dh}    ${ten_kh}       ${dia_chi}      ${phuong_xa}      ${dien_thoai}
