@@ -15,11 +15,13 @@ ForEach ($t in $tag) {
     $includeTags += " --include " + $t
 }
 
+${command0} = "Remove-Item –path "+$report+"/rerun –recurse"
+Write-Host $command0
+Invoke-Expression -Command $command0
+
 ${command1} = "pabot --processes 10 -d "+ $report+" --variable env:"+$env+$includeTags+" Tests/"
 Write-Host $command1
 Invoke-Expression -Command $command1
-
-Remove-Item –path $report/rerun –recurse
 
 ${command2} = "pabot --processes 10 -d " +$report+"/rerun --rerunfailed "+$report+"/output.xml --output rerun.xml --variable env:"+$env+" Tests/"
 Write-Host $command2
