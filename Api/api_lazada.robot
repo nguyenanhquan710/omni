@@ -132,6 +132,42 @@ Change price sku in lazada client thr API by lazada product
     END
     Return From Keyword     ${list_sku_sp_tren_san}
 
+Tạo đơn đặt hàng Lazada qua API
+    [Arguments]    ${list_sku_san_pham}   ${list_so_luong_san_pham}    ${khu_vuc}=Việt Nam    ${ShippingFee}=0
+    ${rand_str}       generate random string    10
+    ${rand_num}       generate random string    8    [NUMBERS]
+    ${ten_kh}       catenate    AUTO_NAME_${rand_str}
+    ${dia_chi}      catenate    AUTO_ADDRESS_${rand_str}
+    ${phuong_xa}    catenate    AUTO_ADDRESS2_${rand_str}
+    ${dien_thoai}   catenate    09${rand_num}
+    ${length}     Get Length    ${list_sku_san_pham}
+    ${order_number}     Generate Random String      5     [NUMBERS]
+    ${data_item}      Create List
+    FOR    ${index}      IN RANGE    ${length}
+         Append To List     ${data_item}     {"OrderItemId":"","Sku":"${list_sku_san_pham[${index}]}","ShippingType":"dropshipping","Status":"pending","ShipmentProvider":""}
+    END
+    Log     ${data_item}
+    ${data_item}    Convert List to String    ${data_item}
+    ${data_str}    Set Variable   {"Order":{"OrderNumber":"${order_number}","AddressBilling":{"FirstName":"${ten_kh}","LastName":"","Phone":"${dien_thoai}"},"AddressShipping":{"FirstName":"${ten_kh}","LastName":"","Address1":"${dia_chi}","Ward":"${phuong_xa}","Region":"${khu_vuc}"},"ShippingFee":"${ShippingFee}","WarehouseCode":"dropshipping","OrderItems":[${data_item}],"UserId":"lazada4@gmail.com"}}
+    Log    ${data_str}
+    ${headers}    Create Dictionary    Content-Type=application/json;charset=UTF-8
+    Create Session    lolo      ${api_lazada_client}        verify=True
+    FOR      ${time}     IN RANGE      5
+        ${resp}=    Post Request    lolo    /Orders   data=${data_str}    headers=${headers}
+        Exit For Loop If    '${resp.status_code}'=='204'
+    END
+    Log    ${resp.request.body}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    204
+    ${info}    create dictionary
+    ...    ten_kh=${ten_kh}
+    ...    dia_chi=${dia_chi}
+    ...    phuong_xa=${phuong_xa}
+    ...    dien_thoai=${dien_thoai}
+    ...    ma_dh_lazada=${order_number}
+    [Return]    ${info}
+
+
 Create order Lazada
     [Arguments]     ${list_sku}   ${ten_kh}   ${sdt}    ${dia_chi}   ${khu_vuc}    ${phuong_xa}
     ${order_number}     Generate Random String      5     [NUMBERS]
@@ -227,12 +263,12 @@ Update status order Lazada
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    204
 
-Get item id in Lazada by product code thr API
-    [Arguments]     ${input_shop_lazada}    ${input_product}
+Get item id in Lazada by product SKU code thr API
+    [Arguments]     ${input_shop_lazada}    ${input_SKU_lzd_product}
     ${get_channel_id}     Get lazada channel id thr API        ${input_shop_lazada}
     ${endpoint_product_lzd}      StringFormat.Format String     ${endpoint_product_lazada}    ${get_channel_id}   ${BRANCH_ID}
     ${get_resp}   Get Request and return body    ${endpoint_product_lzd}
-    ${jsonpath_item_id}   Set Variable    $..Data[?(@.KvProductSku=='${input_product}')].ItemId
+    ${jsonpath_item_id}   Set Variable    $..Data[?(@.Sku=='${input_SKU_lzd_product}')].ItemId
     ${get_item_id}      Get data from response json    ${get_resp}    ${jsonpath_item_id}
     Return From Keyword   ${get_item_id}
 
@@ -270,7 +306,7 @@ Create list audit trail for map product Lazada
 
 Delete product mapping Lazada thr API
     [Arguments]     ${input_shop_lazada}     ${input_product}
-    ${get_item_id}      Get item id in Lazada by product code thr API      ${input_shop_lazada}    ${input_product}
+    ${get_item_id}      Get item sku lazada by kv product sku      ${input_shop_lazada}    ${input_product}
     ${get_channel_id}       Get lazada channel id thr API    ${input_shop_lazada}
     ${get_product_id}   Get product id thr API    ${input_product}
     ${data_str}    Set Variable     {"ChannelId":${get_channel_id},"KvProductId":${get_product_id},"ChannelProductId":${get_item_id}}

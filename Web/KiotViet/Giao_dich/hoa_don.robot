@@ -49,6 +49,12 @@ Click đồng bộ hoá đơn lỗi
     [Documentation]      DÙNG Được cho cả case đơn hàng và case hoá đơn
     Click Element    ${button_omni_dongbo_tungdon}
     wait until page finish loading
+    wait until element is not visible    ${button_omni_dongbo_tungdon}
+
+Click đồng bộ tất cả hoá đơn
+    [Documentation]      DÙNG Được cho cả case đơn hàng và case hoá đơn
+    Click Element    ${button_omni_dongbo_tat_ca}
+    wait until page finish loading
 
 Tìm kiếm hoá đơn trên trang 'Hoá đơn'
     [Arguments]    ${invoce_code}
@@ -180,6 +186,7 @@ ${button_omni_dongbo}                           //i[@class='fas fa-sync-alt']
 ${textbox_omni_search_theo_mahd_loi}            //input[@ng-model="vm.orderCode"][@placeholder="Theo mã hóa đơn"]
 ${label_omni_ma_hd}                             //strong[@class='txt-dark ng-binding']
 ${button_omni_dongbo_tungdon}                   //a[@title="Đồng bộ lại"]
+${button_omni_dongbo_tat_ca}                    //button[text()='Đồng bộ tất cả']
 ${button_chon_imei}                             //a[@class="chooseImei ng-scope"][.="Chọn IMEI"]
 ${button_chon_imei_xong}                        (//button[@ng-click='close()'][.='Xong'])[last()]
 ${button_close_invoice_error}                   //span[@class='k-window-title'][.='Đồng bộ Tiki, Lazada, Shopee, Sendo']/following-sibling::div//a[@role='button']

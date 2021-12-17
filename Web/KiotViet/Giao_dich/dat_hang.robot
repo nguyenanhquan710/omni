@@ -24,6 +24,12 @@ Tìm kiếm đơn đặt hàng lỗi theo mã đặt hàng
      wait until page finish loading
      wait until element is visible      //strong[text()="${ma_dh_kv}"]
 
+Tìm đơn đặt hàng lỗi theo tên hoặc mã hàng hoá
+    [Arguments]    ${ten_ma_hang_hoa}
+    wait element and input text      ${textbox_tim_theo_ten_ma_hang_hoa}    ${ten_ma_hang_hoa}
+    press keys    ${textbox_tim_theo_ten_ma_hang_hoa}    ENTER
+    wait until page finish loading
+
 Tìm kiếm đơn hàng theo mã phiếu đặt
     [Arguments]    ${ma_phieu_dat_hang}
     FOR    ${i}    IN RANGE    10
@@ -162,6 +168,10 @@ Click đồng bộ đơn hàng lỗi
     Click Element    ${button_dong_bo_lai}
     wait until page finish loading
 
+Click đồng bộ tất cả đơn hàng
+    [Documentation]      DÙNG Được cho cả case đơn hàng và case hoá đơn
+    Click Element    ${button_omni_dongbo_tat_ca}
+    wait until page finish loading
 Kiểm tra messages lỗi trên popup Sync đơn đặt hàng Tiki, Lazada, Shopee, Sendo
     [Documentation]    NOTE: chỉ dùng được với case tìm kiếm được kết quả hiển thị là 1 đơn đặt hàng
     [Arguments]    ${msg_error}
@@ -197,3 +207,5 @@ ${label_giam_gia_phieu_dat}                     //td[@class='txtB totalPrice ng-
 ${label_tong_cong}                              //td[@class='txtB totalPrice ng-binding' and preceding-sibling::td[contains(text(),'Tổng cộng')]]
 ${label_khach_da_tra}                           //td[@class='txtB totalPrice ng-binding' and preceding-sibling::td[contains(text(),'Khách đã trả')]]
 ${label_messages_loi_hoa_don}                   //label[@class='warning-title txtRed ng-binding']
+${textbox_tim_theo_ten_ma_hang_hoa}             (//input[@placeholder='Theo mã, tên hàng hóa'])[1]
+${button_omni_dongbo_tat_ca}                    //button[text()='Đồng bộ tất cả']
