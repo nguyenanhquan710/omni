@@ -19,6 +19,8 @@ ${command1} = "pabot --processes 10 -d "+ $report+" --variable env:"+$env+$inclu
 Write-Host $command1
 Invoke-Expression -Command $command1
 
+Remove-Item –path $report/rerun –recurse
+
 ${command2} = "pabot --processes 10 -d " +$report+"/rerun --rerunfailed "+$report+"/output.xml --output rerun.xml --variable env:"+$env+" Tests/"
 Write-Host $command2
 Invoke-Expression -Command $command2
