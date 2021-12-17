@@ -125,21 +125,27 @@ Dong bo tung don dat hang loi case Pass, Fail, đồng bộ tất cả
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Kiểm tra liên kết hàng hoá giữa sàn và KV                                   ${list_ten_hang_hoa_tren_san_lodate}    ${list_ten_san_pham_tren_KV_lodate}
     Tạo đơn đặt hàng trên sàn shopee                                            ${shopee_shop}     ${list_ma_SKU_hang_hoa_tren_san_lodate}
-                                                                                ...    ${list_so_luong_san_pham_lodate}    ${list_don_gia_san_pham_lodate}    ma_dh_kv_1
+                                                                                ...    ${list_so_luong_san_pham_lodate}    ${list_don_gia_san_pham_lodate}    don_hang=ma_dh_kv_1
     Chờ đến khi đơn hàng tạo thành công                                         ${ma_dh_kv_1}
     Chuyển trạng thái đơn hàng                                                  ${shopee_shop}    ${ma_dh}    READY_TO_SHIP    LOGISTICS_REQUEST_CREATED
     Đi đến trang 'hoá đơn'
-    Tạo mã hoá đơn theo mã đơn hàng                                             ${ma_dh_kv_1}    ma_hd_kv_1
+    Tạo mã hoá đơn theo mã đơn hàng                                             DHSPE_KOL1639738655933     ma_hd_kv_1    #${ma_dh_kv_1}    ma_hd_kv_1
     Tìm hoá đơn lỗi trên popup Sync hoá đơn                                     ${ma_hd_kv_1}
     Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
     Tạo đơn đặt hàng trên sàn shopee                                            ${shopee_shop}     ${list_ma_SKU_hang_hoa_tren_san_lodate}
-                                                                                ...    ${list_so_luong_san_pham_lodate}    ${list_don_gia_san_pham_lodate}    ma_dh_kv_2
-    Chờ đến khi đơn hàng tạo thành công                                         ${ma_dh_kv_1}
+                                                                                ...    ${list_so_luong_san_pham_lodate}    ${list_don_gia_san_pham_lodate}    don_hang=ma_dh_kv_2
+    Chờ đến khi đơn hàng tạo thành công                                         ${ma_dh_kv_2}
     Chuyển trạng thái đơn hàng                                                  ${shopee_shop}    ${ma_dh}    READY_TO_SHIP    LOGISTICS_REQUEST_CREATED
     Đi đến trang 'hoá đơn'
-    Tạo mã hoá đơn theo mã đơn hàng                                             ${ma_dh_kv_2}    ma_hd_kv_2
+    Tạo mã hoá đơn theo mã đơn hàng                                             DHSPE_KOL1639739060537    ma_hd_kv_2    #${ma_dh_kv_2}    ma_hd_kv_2
     Tìm hoá đơn lỗi trên popup Sync hoá đơn                                     ${ma_hd_kv_2}
-#    Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
+    Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
+    Mở popup sync đơn hàng tiki, lazada, shopee, sendo
+    Tìm đơn đặt hàng lỗi theo tên hoặc mã hàng hoá                                  ${list_ma_SKU_hang_hoa_tren_san_lodate}[0]
+    Chọn lô trên popup Sync Tiki, Lazada, Shopee, Sendo                            2
+    click đồng bộ tất cả đơn hàng
+    Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
+    close browser
 
 
 check_test12
@@ -156,7 +162,7 @@ Tìm hoá đơn lỗi trên popup Sync hoá đơn
     Mở popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
     FOR    ${i}    IN RANGE    5
         ${check}    run keyword and return status    Tìm hoá đơn lỗi theo mã hoá đơn    ${invoice_code}
-        exit for loop isf    ${check}
+        exit for loop if    ${check}
         sleep    15s
         run keyword if    '${i}'=='4'    failure occurred
     END

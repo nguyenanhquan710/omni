@@ -66,7 +66,7 @@ Tìm kiếm hoá đơn trên trang 'Hoá đơn'
 Chọn lô trên popup Sync Tiki, Lazada, Shopee, Sendo
     [Documentation]    cho phép chọn số lượng hàng hóa ở lô đầu tiên
     [Arguments]      ${so_luong_hang}
-    wait element and click    ${button_chon_lo}
+    wait element and click    (${button_chon_lo})[1]
     wait element and click    ${label_lo_dau_tien_trong_list}
     wait element and input text    ${textbox_so_luong_hang_lodate}     ${so_luong_hang}
     click element using js    ${button_chon_lo_xong}
@@ -209,7 +209,7 @@ ${label_giam_gia_phieu_dat_hoa_don}             //td[preceding-sibling::td[conta
 ${label_imie_dau_tien_trong_list}               (//label[@class="serialChk"]/span){}
 ${button_chon_lo}                               //a[@class="chooseImei ng-scope"][.="Chọn lô"]
 ${label_lo_dau_tien_trong_list}                 (//label[@class="serialChk form-label control-label"]/span)[1]
-${button_chon_lo_xong}                          (//button[@ng-enter='close()'][.='Xong'])[last()-1]
+${button_chon_lo_xong}                          (//span[text()='Chọn lô, hạn sử dụng']/following::div//button[text()='Xong'])[1]
 ${textbox_so_luong_hang_lodate}                 //input[@ng-change="onChangeBatchItem(item.Id)" and contains(@class,'ng-not-empty')]
 ${label_khach_can_tra_hoa_don}                  //td[preceding-sibling::td[contains(text(),'Khách cần trả')]]
 ${label_khach_da_tra_hoa_don}                   //td[preceding-sibling::td[contains(text(),'Khách đã trả')]]
