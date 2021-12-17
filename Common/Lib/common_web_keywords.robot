@@ -167,7 +167,7 @@ Click element and wait for loading using js
 Click element till it disappear
     [Arguments]    ${xpath}
     FOR     ${i}    IN RANGE    5
-        run keyword and ignore error    click element    ${xpath}
+        run keyword and ignore error    click element using js    ${xpath}
         ${result}    ${value}    run keyword and ignore error    wait until page does not contain element    ${xpath}
         Exit For Loop If    '${result}' == 'PASS'
         ${myHtml}    Get Source
