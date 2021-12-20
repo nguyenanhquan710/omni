@@ -13,11 +13,11 @@ ${ten_san_pham_tren_san_case1}     auto mapping hang hoa case 1 Sữa 887670
 ${ma_Sku_san_pham_tren_san_case1}    SP00909887670
 ${ten_san_pham_tren_KV_case1}    Auto mapping hh case cho shopee
 ${ma_san_pham_tren_KV_case1}    automaphhcase1_shopee
-*** Test Cases ***
 
+*** Test Cases ***
 Tự động mapping hàng hoá nếu trùng SKU
     [Documentation]  -1 shop trên sàn có 1 Sp A trên sàn có SKU và 123 -SP B trên kv có mã hàng là 123  => TỰ ĐỘNG LIÊN KẾT SP A TRÊN SÀN A - B TRÊN KV
-    [Tags]      Shopee    shopeemapping_case1   smoke    live    song_chet_dev
+    [Tags]      Shopee    shopeemapping_case1   smoke    live   dev
     [Setup]   Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Bật tự động liên kết hàng hoá khi trùng SKU    Shopee    ${shopee_shop}
