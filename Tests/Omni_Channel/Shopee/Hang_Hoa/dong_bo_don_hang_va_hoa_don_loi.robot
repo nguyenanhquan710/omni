@@ -97,8 +97,8 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
     Kiểm tra messages lỗi trên popup sync đơn đặt hàng tiki, lazada, shopee, sendo      Hàng hóa - Item variation name (${get_item_id}) chưa liên kết với hàng hóa nào trên KiotViet;
     Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
     Đi đến 'Thiết lập cửa hàng'
-    Tìm kiếm hàng hoá trên sàn tmdt                                                     Shopee    ${shopee_shop}    ${list_ten_hang_hoa_tren_san_lodate}
-    Liên kết tay sản phẩm trên sàn với sản phẩm KV                                      ${list_ten_hang_hoa_tren_san_lodate}[0]     ${list_ten_san_pham_tren_KV_lodate}[0]
+    Tìm kiếm hàng hoá trên sàn tmdt                                                     Shopee    ${shopee_shop}    ${list_ten_hang_hoa_tren_san_lodate}[0]
+    Liên kết tay sản phẩm trên sàn với sản phẩm KV                                      ${list_ten_hang_hoa_tren_san_lodate}[0]    ${list_ten_san_pham_tren_KV_lodate}[0]
     Đóng menu danh sách hàng liên kết
     Đi đến trang 'đặt hàng'
     Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng                                       ${ma_dh_kv}
