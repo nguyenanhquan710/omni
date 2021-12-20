@@ -27,6 +27,7 @@ Suite Teardown        Close all browsers
 @{list_ma_SKU_hang_hoa_tren_san_lodate}                         SP000014
 @{list_ten_hang_hoa_tren_san_lodate}                            Chân váy xinh xinh
 @{list_ten_san_pham_tren_KV_lodate}                             Auto lodate tạo hoá đơn lỗi 47891d
+@{list_ma_hang_tren_kv_lodate}                                  lodateInvoices47884a
 @{list_so_luong_san_pham_lodate}                                2
 @{list_don_gia_san_pham_lodate}                                 8000
 @{tong_tien_hang_lodate}                                        16000
@@ -38,9 +39,79 @@ Suite Teardown        Close all browsers
 @{list_so_luong_san_pham_case_XNCH}                              1
 @{list_don_gia_san_pham_case_XNCH}                               10000
 @{tong_tien_hang_case_XNCH}                                      10000
+# case tạo đơn đặt hàng imie
+${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩy sp
+@{list_sku_san_pham_tren_san_case_Imei_error}                   abc
+@{list_ten_san_pham_tren_kv_case_Imei_error}                    shopee tạo đơn đặt hàng lỗi với hàng Imei
+@{list_ma_hang_tren_kv_case_Imei_error}                         shopeeImeiErorr478
+@{list_so_luong_san_pham_Imei_error}                            1
+@{list_don_gia_san_pham_Imei_error}                             22000
+@{list_giam_gia_san_pham_case_Imei_error}                       0
 
 *** Test Cases ***
-Đồng bộ đơn đặt hàng lỗi cho hàng hoá thường
+Đồng bộ đơn đặt hàng lỗi khi chưa liên kết hàng hoá giữa sàn và KV của hàng Imei
+    [Documentation]    CASE hàng hóa trên sàn chưa liên kết với hàng hoá ở KV
+    [Tags]    oder_error_case_1    system   dev
+    [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
+    Mở menu cập nhật kết nối sàn giao dịch                                      ${shopee_shop}
+    Bật tính năng đồng bộ đơn hàng
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
+    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV                      ${ten_san_pham_tren_san_case_Imei_error}
+    Tạo đơn đặt hàng trên sàn shopee                                            ${shopee_shop}     ${list_sku_san_pham_tren_san_case_Imei_error}
+                                                                                ...    ${list_so_luong_san_pham_Imei_error}    ${list_don_gia_san_pham_Imei_error}    don_hang=ma_dh_kv
+    Đi đến trang 'đặt hàng'
+    Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng                               ${ma_dh_kv}
+    Kiểm tra messages lỗi trên popup sync đơn đặt hàng tiki, lazada, shopee, sendo      Hàng hóa - Item variation name (${get_item_id}) chưa liên kết với hàng hóa nào trên KiotViet;
+    Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
+    Đi đến 'Thiết lập cửa hàng'
+    Tìm kiếm hàng hoá trên sàn tmdt                                             Shopee    ${shopee_shop}    ${ten_san_pham_tren_san_case_Imei_error}
+    Liên kết tay sản phẩm trên sàn với sản phẩm KV                              ${ten_san_pham_tren_san_case_Imei_error}     ${list_ten_san_pham_tren_kv_case_Imei_error}[0]
+    Đóng menu danh sách hàng liên kết
+    Đi đến trang 'đặt hàng'
+    Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng                               ${ma_dh_kv}
+    Click đồng bộ đơn hàng lỗi
+    Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
+    Tìm kiếm đơn hàng theo mã phiếu đặt                                         ${ma_dh_kv}
+    Kiểm tra thông tin đơn hàng trên Kiotviet                                   ${list_ma_hang_tren_kv_case_Imei_error}    ${list_ten_san_pham_tren_kv_case_Imei_error}
+                                                                                ...    ${list_so_luong_san_pham_Imei_error}    ${list_don_gia_san_pham_Imei_error}    ${list_giam_gia_san_pham_case_Imei_error}
+                                                                                ...    ${list_don_gia_san_pham_Imei_error}    ${list_don_gia_san_pham_Imei_error}
+    [Teardown]    run keywords     Xoá liên kết hàng hoá    ${ten_san_pham_tren_san_case_Imei_error}    AND    Delete order frm Order code    ${ma_dh_kv}
+                                                                                            ...    AND    close browser
+
+Đồng bộ đơn đặt hàng lỗi khi chưa liên kết hàng hoá giữa sàn và KV của hàng Lodate
+    [Documentation]    CASE hàng hóa trên sàn chưa liên kết với hàng hoá ở KV
+    [Tags]    oder_error_case_1    system    dev
+    [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                            Shopee
+    Mở menu cập nhật kết nối sàn giao dịch                                              ${shopee_shop}
+    Bật tính năng đồng bộ đơn hàng
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
+    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV                              ${list_ten_hang_hoa_tren_san_lodate}[0]
+    Tạo đơn đặt hàng trên sàn shopee                                                    ${shopee_shop}     ${list_ma_SKU_hang_hoa_tren_san_lodate}     ${list_so_luong_san_pham_lodate}
+                                                                                        ...    ${list_don_gia_san_pham_lodate}    don_hang=ma_dh_kv
+    Đi đến trang 'đặt hàng'
+    Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng                                       ${ma_dh_kv}
+    Kiểm tra messages lỗi trên popup sync đơn đặt hàng tiki, lazada, shopee, sendo      Hàng hóa - Item variation name (${get_item_id}) chưa liên kết với hàng hóa nào trên KiotViet;
+    Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
+    Đi đến 'Thiết lập cửa hàng'
+    Tìm kiếm hàng hoá trên sàn tmdt                                                     Shopee    ${shopee_shop}    ${list_ten_hang_hoa_tren_san_lodate}[0]
+    Liên kết tay sản phẩm trên sàn với sản phẩm KV                                      ${list_ten_hang_hoa_tren_san_lodate}[0]    ${list_ten_san_pham_tren_KV_lodate}[0]
+    Đóng menu danh sách hàng liên kết
+    Đi đến trang 'đặt hàng'
+    Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng                                       ${ma_dh_kv}
+    Click đồng bộ đơn hàng lỗi
+    Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
+    Tìm kiếm đơn hàng theo mã phiếu đặt                                                 ${ma_dh_kv}
+    Kiểm tra thông tin đơn hàng trên Kiotviet                                           ${list_ma_hang_tren_kv_lodate}    ${list_ten_san_pham_tren_KV_lodate}
+                                                                                        ...    ${list_so_luong_san_pham_lodate}    ${list_don_gia_san_pham_lodate}    0
+                                                                                        ...    ${tong_tien_hang_lodate}    ${tong_tien_hang_lodate}
+    [Teardown]    run keywords    Xoá liên kết hàng hoá    ${ten_san_pham_tren_san_case_lodate}    AND    Delete order frm Order code    ${ma_dh_kv}
+                                                                                            ...    AND    close browser
+
+Đồng bộ đơn đặt hàng lỗi khi không đủ tồn cho hàng hoá thường
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
     [Tags]    shopee_Synch_Case4    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}
@@ -74,7 +145,7 @@ Suite Teardown        Close all browsers
                                                                                     ...    ${list_don_gia_san_pham}    ${tong_tien_hang}
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
-Đồng bộ tất cả đơn đặt hàng cho hàng hoá thường
+Đồng bộ tất cả đơn đặt hàng khi không đủ tồn cho cho hàng hoá thường
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
     [Tags]    shopee_Synch_Case5    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}
@@ -120,7 +191,7 @@ Suite Teardown        Close all browsers
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv_1}
                             ...    AND    close all browsers
 
-Đồng bộ tất cả đơn đặt hàng cho hàng hoá lô date
+Đồng bộ tất cả đơn đặt hàng khi không đủ tồn cho cho hàng hoá lô date
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
     [Tags]    shopee_Synch_Case4    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
@@ -198,6 +269,33 @@ Không tự động xác nhận vân đơn đã chuyển hoàn
                             ...    AND    close all browsers
 
 *** Keywords ***
+Liên kết tay sản phẩm trên sàn với sản phẩm KV
+    [Arguments]    ${ten_san_pham_tren_san}    ${ten_san_pham_kv}
+    Wait Element And Click    ${textbox_chon_hang_lien_ket}
+    wait element and input text    ${input_chon_hang_lien_ket}    ${ten_san_pham_kv}
+    wait until page finish loading
+    press keys    ${input_chon_hang_lien_ket}    ENTER
+    wait until page finish loading
+
+Tìm kiếm đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, Lazada, Shopee, Sendo
+    [Arguments]    ${ma_dh_kv}    ${item_id}
+    FOR    ${i}    IN RANGE    4
+        run keyword and ignore error    Tìm kiếm đơn đặt hàng lỗi theo mã đặt hàng    ${ma_dh_kv}
+        ${chk}    run keyword and return status    wait until element is enabled     ${xpath_results_search}
+        ${results}    run keyword if    '${chk}'=='True'     get text    ${xpath_results_search}
+        ${check}    run keyword and return status    should contains      ${results}     Hàng hóa (${item_id}) chưa liên kết với hàng hóa nào trên KiotViet;    ${ma_dh_kv}
+        exit for loop if   '${check}'=='True'
+        sleep    15s
+        run keyword if    '${i}'=='3'   failure occurred
+    END
+
+Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV
+    [Arguments]    ${ten_san_pham_tren_san}
+    ${check_text}    Tìm kiếm hàng hoá trên sàn TMDT     Shopee     ${shopee_shop}    ${ten_san_pham_tren_san}
+    ${check}    run keyword and return status    should contain     ${check_text}    Chọn hàng liên kết
+    run keyword if     '${check}'=='False'    Xóa tất cả liên kết hàng hóa kiotviet đã liên kết
+    Đóng menu danh sách hàng liên kết
+
 Bật lại chức năng tự động chọn click đã chuyển hoàn
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
@@ -376,3 +474,8 @@ Chờ đến khi đơn hàng tạo thành công
 Chuyển trạng thái đơn hàng
     [Arguments]    ${input_shop_shopee}    ${get_ma_dh_shopee}    ${input_order_status}   ${logistics_status}
     Update order status Shopee thr API    ${input_shop_shopee}   ${get_ma_dh_shopee}    ${input_order_status}   ${logistics_status}
+
+Xoá liên kết hàng hoá
+    [Arguments]     ${ten_san_pham_tren_san}
+    Đi đến 'Thiết lập cửa hàng'
+    xoá hàng hoá liên kết trên sàn và KV    Shopee    ${shopee_shop}    ${ten_san_pham_tren_san}
