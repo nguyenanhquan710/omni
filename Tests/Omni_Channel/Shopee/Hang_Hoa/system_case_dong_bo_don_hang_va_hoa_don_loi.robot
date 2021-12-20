@@ -113,7 +113,7 @@ Suite Teardown        Close all browsers
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv_1}
                             ...    AND    close all browsers
 
-Đồng bộ hoá đơn lỗi case case Pass, Fail, đồng bộ tất cả
+Đồng bộ hoá đơn lỗi case Pass, Fail, đồng bộ tất cả
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
     [Tags]    shopee_Synch_Case4    system_invoice_case
     [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
