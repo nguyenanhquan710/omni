@@ -67,7 +67,7 @@ Suite Setup           Get BearerToken as suite variable    admin
                                                                                     ...    ${list_don_gia_san_pham}    ${tong_tien_hang}
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
-Dong bo tung don dat hang loi case Pass, Fail, đồng bộ tất cả
+Đồng bộ từng đơn đặt hàng lỗi case Pass, Fail, đồng bộ tất cả
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
     [Tags]    shopee_Synch_Case5    system_oder_case
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}
@@ -129,7 +129,7 @@ Dong bo tung don dat hang loi case Pass, Fail, đồng bộ tất cả
     Chờ đến khi đơn hàng tạo thành công                                         ${ma_dh_kv_1}
     Chuyển trạng thái đơn hàng                                                  ${shopee_shop}    ${ma_dh}    READY_TO_SHIP    LOGISTICS_REQUEST_CREATED
     Đi đến trang 'hoá đơn'
-    Tạo mã hoá đơn theo mã đơn hàng                                             DHSPE_KOL1639738655933     ma_hd_kv_1    #${ma_dh_kv_1}    ma_hd_kv_1
+    Tạo mã hoá đơn theo mã đơn hàng                                             ${ma_dh_kv_1}    ma_hd_kv_1
     Tìm hoá đơn lỗi trên popup Sync hoá đơn                                     ${ma_hd_kv_1}
     Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
     Tạo đơn đặt hàng trên sàn shopee                                            ${shopee_shop}     ${list_ma_SKU_hang_hoa_tren_san_lodate}
@@ -137,21 +137,32 @@ Dong bo tung don dat hang loi case Pass, Fail, đồng bộ tất cả
     Chờ đến khi đơn hàng tạo thành công                                         ${ma_dh_kv_2}
     Chuyển trạng thái đơn hàng                                                  ${shopee_shop}    ${ma_dh}    READY_TO_SHIP    LOGISTICS_REQUEST_CREATED
     Đi đến trang 'hoá đơn'
-    Tạo mã hoá đơn theo mã đơn hàng                                             DHSPE_KOL1639739060537    ma_hd_kv_2    #${ma_dh_kv_2}    ma_hd_kv_2
+    Tạo mã hoá đơn theo mã đơn hàng                                             ${ma_dh_kv_2}    ma_hd_kv_2
     Tìm hoá đơn lỗi trên popup Sync hoá đơn                                     ${ma_hd_kv_2}
     Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
     Mở popup sync đơn hàng tiki, lazada, shopee, sendo
-    Tìm đơn đặt hàng lỗi theo tên hoặc mã hàng hoá                                  ${list_ma_SKU_hang_hoa_tren_san_lodate}[0]
-    Chọn lô trên popup Sync Tiki, Lazada, Shopee, Sendo                            2
+    Tìm đơn đặt hàng lỗi theo tên hoặc mã hàng hoá                              ${list_ma_SKU_hang_hoa_tren_san_lodate}[0]
+    Lấy tên mã đơn hàng (hoá đơn) đầu tiên trong danh sách đơn lỗi
+    Lấy tên mã đơn hàng (hoá đơn) thứ hai trong danh sách đơn lỗi
+    Chọn lô trên popup Sync Tiki, Lazada, Shopee, Sendo                         2
     click đồng bộ tất cả đơn hàng
     Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
+    #đơn đầu tiên đã chọn lô sẽ đồng bộ thành công, đơn 2 vẫn nằm trong danh sách lỗi
+    Tìm kiếm hoá đơn trên trang 'Hoá đơn'                                       ${ma_dh_kv_loi_1}
+    Tìm hoá đơn lỗi trên popup Sync hoá đơn                                     ${ma_dh_kv_loi_2}
+    Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
     close browser
-
-
-check_test12
-
-
+    [Teardown]    run keywords    Delete order frm Order code                   ${ma_dh_kv_1}
+                            ...    AND    close all browsers
 *** Keywords ***
+Lấy tên mã đơn hàng (hoá đơn) thứ hai trong danh sách đơn lỗi
+    ${ma_dh_kv_loi_2}    wait element and get text    ${label_ma_don_hang_loi_dau_tien}
+    set test variable    ${ma_dh_kv_loi_2}    ${ma_dh_kv_loi_2}
+
+Lấy tên mã đơn hàng (hoá đơn) đầu tiên trong danh sách đơn lỗi
+    ${ma_dh_kv_loi_1}    wait element and get text    ${label_ma_don_hang_loi_dau_tien}
+    set test variable    ${ma_dh_kv_loi_1}    ${ma_dh_kv_loi_1}
+
 Tạo mã hoá đơn theo mã đơn hàng
     [Arguments]    ${ma_dh_kv}    ${hoa_don}=hoa_don
     ${ma_hd_kv}    replace string using regexp    ${ma_dh_kv}    DHSPE_    HDSPE_
@@ -166,6 +177,40 @@ Tìm hoá đơn lỗi trên popup Sync hoá đơn
         sleep    15s
         run keyword if    '${i}'=='4'    failure occurred
     END
+
+Kiểm tra thông tin hoá đơn trên Kiotviet
+    [Arguments]    ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}     ${list_so_luong_san_pham}     ${list_don_gia_san_pham}    ${list_giam_gia_san_pham}
+    ...     ${list_gia_ban_san_pham}     ${list_thanh_tien}    ${trang_thai}=Phiếu tạm
+    ${giam_gia}    evaluate    0
+    ${tong_so_luong}    evaluate    0
+    ${tong_tien_hang}   evaluate    0
+    ${length}   get length    ${list_so_luong_san_pham}
+    FOR    ${index}    IN RANGE    ${length}
+        ${tong_so_luong}    evaluate    ${tong_so_luong}+${list_so_luong_san_pham[${index}]}
+        ${tong_tien_hang}   evaluate    ${tong_tien_hang}+${list_gia_ban_san_pham[${index}]}*${list_so_luong_san_pham[${index}]}
+    END
+    ${tong_cong}        evaluate    ${tong_tien_hang}-${giam_gia}
+    Kiểm tra giá trị mã đặt hàng trên hóa đơn                    ${ma_dh_kv}
+    Kiểm tra giá trị tên khách hàng trên hóa đơn                 ${ma_kh}
+    Kiểm tra trạng thái đơn hàng trên hóa đơn                    ${trang_thai}
+    Kiểm tra giá trị người nhận trên hóa đơn                     ${ten_kh}
+    Kiểm tra giá trị điện thoại trên hóa đơn                     ${dien_thoai}
+    Kiểm tra giá trị địa chỉ trên hóa đơn                        ${dia_chi}
+    Kiểm tra giá trị khu vực trên hóa đơn                        ${dia_chi}
+    Kiểm tra giá trị phường xã trên hóa đơn                      ${phuong_xa}
+    Kiểm tra danh sách hàng hóa trong đơn hàng trên hóa đơn
+    ...     ${list_ma_hang_tren_kv}
+    ...     ${list_ten_san_pham_tren_kv}
+    ...     ${list_so_luong_san_pham}
+    ...     ${list_don_gia_san_pham}
+    ...     ${list_giam_gia_san_pham}
+    ...     ${list_gia_ban_san_pham}
+    ...     ${list_thanh_tien}
+    Kiểm tra tổng số lượng của đơn hàng trên hóa đơn             ${tong_so_luong}
+    Kiểm tra tổng tiền hàng của đơn hàng trên hóa đơn            ${tong_tien_hang}
+    Kiểm tra giảm giá của đơn hàng trên hóa đơn                  ${giam_gia}
+    Kiểm tra tổng giá của đơn hàng trên hóa đơn                  ${tong_cong}
+    Kiểm tra số tiền khách đã trả của đơn hàng trên hóa đơn      0
 
 Kiểm tra thông tin đơn hàng trên Kiotviet
     [Arguments]    ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}    ${list_so_luong_san_pham}    ${list_don_gia_san_pham}
