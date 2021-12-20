@@ -212,4 +212,4 @@ ${label_khach_da_tra}                           //td[@class='txtB totalPrice ng-
 ${label_messages_loi_hoa_don}                   //label[@class='warning-title txtRed ng-binding']
 ${textbox_tim_theo_ten_ma_hang_hoa}             (//input[@placeholder='Theo mã, tên hàng hóa'])[last()]
 ${button_omni_dongbo_tat_ca}                    //button[text()='Đồng bộ tất cả']
-${label_ma_don_hang_loi_dau_tien}               (//strong[@class="txt-dark ng-binding"])[1]
+${label_ma_don_hang_loi}               //strong[@class="txt-dark ng-binding"]

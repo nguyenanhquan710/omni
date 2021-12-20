@@ -361,7 +361,7 @@ Kiểm tra thông tin đơn hàng trên Kiotviet
     END
     ${tong_cong}        evaluate    ${tong_tien_hang}-${giam_gia}
     Kiểm tra giá trị mã đặt hàng                    ${ma_dh_kv}
-    Kiểm tra giá trị tên khách hàng                 ${ma_kh}
+    wait until keyword succeeds    3x   1s    Kiểm tra giá trị tên khách hàng                 ${ma_kh}
     Kiểm tra trạng thái đơn hàng                    ${trang_thai}
     Kiểm tra giá trị người nhận                     ${ten_kh}
     Kiểm tra giá trị điện thoại                     ${dien_thoai}
