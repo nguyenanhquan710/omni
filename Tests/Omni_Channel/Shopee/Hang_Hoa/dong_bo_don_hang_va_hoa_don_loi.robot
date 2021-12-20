@@ -263,10 +263,7 @@ Không tự động xác nhận vân đơn đã chuyển hoàn
     Kiểm tra thông tin đơn hàng trên Kiotviet                                       ${list_ma_SKU_hang_hoa_tren_san_case_XNCH}    ${list_ten_san_pham_tren_KV_case_XNCH}
                                                                                     ...    ${list_so_luong_san_pham_case_XNCH}    ${list_don_gia_san_pham_case_XNCH}    0
                                                                                     ...    ${tong_tien_hang_case_XNCH}    ${tong_tien_hang_case_XNCH}     trang_thai=Hoàn thành
-    [Teardown]    run keywords    run keywords     Delete invoice by invoice code    ${ma_hd_kv}
-                            ...    AND    Delete order frm Order code                   ${ma_dh_kv}
-                            ...    AND    Bật lại chức năng tự động chọn click đã chuyển hoàn
-                            ...    AND    close all browsers
+    [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn                              ${ma_hd_kv}    ${ma_dh_kv}
 
 *** Keywords ***
 Liên kết tay sản phẩm trên sàn với sản phẩm KV
@@ -405,6 +402,7 @@ Kiểm tra thông tin đơn hàng trên Kiotviet
     ...     ${list_giam_gia_san_pham}
     ...     ${list_gia_ban_san_pham}
     ...     ${list_thanh_tien}
+    execute javascript      window.scroll(0, 600)
     Kiểm tra tổng số lượng của đơn hàng             ${tong_so_luong}
     Kiểm tra tổng tiền hàng của đơn hàng            ${tong_tien_hang}
     Kiểm tra giảm giá của đơn hàng                  ${giam_gia}
@@ -479,3 +477,10 @@ Xoá liên kết hàng hoá
     [Arguments]     ${ten_san_pham_tren_san}
     Đi đến 'Thiết lập cửa hàng'
     xoá hàng hoá liên kết trên sàn và KV    Shopee    ${shopee_shop}    ${ten_san_pham_tren_san}
+
+Teardown cho Tạo đơn hàng và Hoá đơn
+    [Arguments]    ${ma_hd_kv}    ${ma_dh_kv}
+    Delete invoice by invoice code    ${ma_hd_kv}
+    Delete order frm Order code    ${ma_dh_kv}
+    Bật lại chức năng tự động chọn click đã chuyển hoàn
+    close all browsers
