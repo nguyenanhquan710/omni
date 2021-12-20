@@ -101,6 +101,11 @@ Lấy thông tin thẻ kho của lô hàng đầu tiên trong danh sách
 Đóng thông tin thẻ kho
     wait element and click    ${button_close_the_kho}
     wait until element is not visible    ${button_close_the_kho}
+
+Lấy số lượng hàng khách hàng đã đặt
+    [Documentation]   dùng sau keyword tìm kiếm hàng hoá, chỉ pass khi số lượng hàng tìm được là 1
+    ${so_luong_KH_dat}    wait element and get text    ${table_KH_dat}
+    [Return]    ${so_luong_KH_dat}
     
 *** Variables ***
 ${button_onConfirm}                     (//button[.='Đồng ý'])[last()]
@@ -125,3 +130,4 @@ ${label_lo_han_su_dung}                 //span[text()='Lô – hạn sử dụng
 ${button_lo_date_dau_tien}              (//span[@class='serialNumb'])[1]
 ${table_the_kho_hang_lo_date}           //div[@kendo-window='myKendoWindow']//tbody[@role='rowgroup']
 ${button_close_the_kho}                 //div[preceding-sibling::span[text()='Thẻ kho']]/a/span[.='Close']
+${table_KH_dat}                         (//td[@class='cell-total txtR onOrderReserved']/a)[last()]
