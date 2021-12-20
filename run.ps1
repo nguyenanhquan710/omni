@@ -10,10 +10,12 @@ param (
 Write-Host "RUN TAG: "$tag
 Write-Host "----------------------------"
 
-$includeTags = ""
-ForEach ($t in $tag) {
-    $includeTags += " --include " + $t
-}
+$tags = [string]$tag
+$tags = $tags.Replace(",","AND")
+$includeTags += " --include " + $tags
+# ForEach ($t in $tag) {
+#     $includeTags += " --include " + $t
+# }
 
 ${command1} = "pabot --processes 5 -d "+ $report+" -r "+$report_file+" -l log_"+$report_file+" --variable env:"+$env+$includeTags+" Tests/"
 Write-Host $command1
