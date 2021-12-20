@@ -323,15 +323,15 @@ Click tắt chức năng tự động chọn hàng lô date khi tạo hoá đơn
     run keyword if    '${check}'=='True'    Click element using JS   ${checkbox_auto_select_lodate_active}
 
 Click bật chức năng 'Xác nhận vận đơn chuyển hoàn'
-    ${check}    run keyword and return status    page should contain element    ${checkbox_auto_xn_van_don_chuyen_hoan_not_click}
+    ${check}    run keyword and return status    element should be enabled    ${checkbox_auto_xn_van_don_chuyen_hoan_not_click}
     run keyword if    '${check}'=='True'    Click element using JS   ${checkbox_auto_xn_van_don_chuyen_hoan_not_click}
 
 Click tắt chức năng 'Xác nhận vận đơn chuyển hoàn'
-    ${check}    run keyword and return status    page should contain element    ${checkbox_auto_xn_van_don_chuyen_hoan_click}
-    run keyword if    '${check}'=='True'    Click element using JS   ${checkbox_auto_xn_van_don_chuyen_hoan_click}
+    ${check}    run keyword and return status    element should be enabled   ${checkbox_auto_xn_van_don_chuyen_hoan_click}
+    run keyword if    '${check}'=='True'    Click element using JS  ${checkbox_auto_xn_van_don_chuyen_hoan_click}
 *** Variables ***
-${checkbox_auto_xn_van_don_chuyen_hoan_not_click}       //span[normalize-space(text())='Xác nhận vận đơn chuyển hoàn']/parent::label/input[contains(@class,'ng-empty')]
-${checkbox_auto_xn_van_don_chuyen_hoan_click}           //span[normalize-space(text())='Xác nhận vận đơn chuyển hoàn']/parent::label/input[contains(@class,'ng-not-empty')]
+${checkbox_auto_xn_van_don_chuyen_hoan_not_click}       //input[following-sibling::span/a[contains(@data-original-title,'vận đơn chuyển hoàn')] and contains(@class,'ng-empty')]
+${checkbox_auto_xn_van_don_chuyen_hoan_click}           //input[following-sibling::span/a[contains(@data-original-title,'vận đơn chuyển hoàn')] and contains(@class,'ng-not-empty')]
 ${checkbox_auto_select_lodate_active}                   //span[text()='Tự động chọn hàng lô date khi tạo hóa đơn ']/preceding-sibling::input[contains(@class,'ng-not-empty')]
 ${checkbox_auto_select_lodate_not_active}               //span[text()='Tự động chọn hàng lô date khi tạo hóa đơn ']/preceding-sibling::input[contains(@class,'ng-empty')]
 ${button_confirm_da_hieu}                               //a[@ng-disabled="vm.locked"][.="Đã hiểu"]

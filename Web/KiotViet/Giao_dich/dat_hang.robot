@@ -68,8 +68,12 @@ Kiểm tra giá trị mã đặt hàng
 
 Kiểm tra giá trị tên khách hàng
     [Arguments]    ${ten_kh}
-    ${text}     wait element and get text    ${label_ten_khach_hang}
-    should be equal as strings     ${text}      ${ten_kh}
+    FOR    ${i}    IN RANGE    3
+        ${text}     wait element and get text    ${label_ten_khach_hang}
+        ${check}    run keyword and return status    should be equal as strings     ${text}      ${ten_kh}
+        exit for loop if    '${check}'=='True'
+        sleep    1s
+    END
 
 Kiểm tra giá trị người nhận
     [Arguments]    ${nguoi_nhan}
