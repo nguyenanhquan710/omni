@@ -38,6 +38,7 @@ Suite Teardown        Close all browsers
 @{list_so_luong_san_pham_case_XNCH}                              1
 @{list_don_gia_san_pham_case_XNCH}                               10000
 @{tong_tien_hang_case_XNCH}                                      10000
+
 *** Test Cases ***
 Đồng bộ đơn đặt hàng lỗi cho hàng hoá thường
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
@@ -196,14 +197,6 @@ Không tự động xác nhận vân đơn đã chuyển hoàn
                             ...    AND    Bật lại chức năng tự động chọn click đã chuyển hoàn
                             ...    AND    close all browsers
 
-check234
-    [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}
-    Đi đến 'Thiết lập cửa hàng'
-    Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
-    Mở menu cập nhật kết nối sàn giao dịch                                          ${shopee_shop}
-    Bật tính năng đồng bộ đơn hàng
-    Click bật chức năng 'Xác nhận vận đơn chuyển hoàn'
-    Lưu cấu hình cập nhật kết nối sàn giao dịch
 *** Keywords ***
 Bật lại chức năng tự động chọn click đã chuyển hoàn
     Đi đến 'Thiết lập cửa hàng'

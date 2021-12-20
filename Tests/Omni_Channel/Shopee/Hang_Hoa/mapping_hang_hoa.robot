@@ -8,6 +8,7 @@ Resource           ../../../../Api/api_access.robot
 Resource           ../../../../Api/api_danhmuc_hanghoa.robot
 
 Suite Setup           Get BearerToken as suite variable    admin
+
 *** Variables ***
 ${ten_san_pham_tren_san_case1}     auto mapping hang hoa case 1 Sữa 887670
 ${ma_Sku_san_pham_tren_san_case1}    SP00909887670
