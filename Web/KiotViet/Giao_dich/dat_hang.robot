@@ -68,8 +68,12 @@ Kiểm tra giá trị mã đặt hàng
 
 Kiểm tra giá trị tên khách hàng
     [Arguments]    ${ten_kh}
-    ${text}     wait element and get text    ${label_ten_khach_hang}
-    should be equal as strings     ${text}      ${ten_kh}
+    FOR    ${i}    IN RANGE    3
+        ${text}     wait element and get text    ${label_ten_khach_hang}
+        ${check}    run keyword and return status    should be equal as strings     ${text}      ${ten_kh}
+        exit for loop if    '${check}'=='True'
+        sleep    1s
+    END
 
 Kiểm tra giá trị người nhận
     [Arguments]    ${nguoi_nhan}
@@ -212,4 +216,4 @@ ${label_khach_da_tra}                           //td[@class='txtB totalPrice ng-
 ${label_messages_loi_hoa_don}                   //label[@class='warning-title txtRed ng-binding']
 ${textbox_tim_theo_ten_ma_hang_hoa}             (//input[@placeholder='Theo mã, tên hàng hóa'])[last()]
 ${button_omni_dongbo_tat_ca}                    //button[text()='Đồng bộ tất cả']
-${label_ma_don_hang_loi_dau_tien}               (//strong[@class="txt-dark ng-binding"])[1]
+${label_ma_don_hang_loi}                        //strong[@class="txt-dark ng-binding"]

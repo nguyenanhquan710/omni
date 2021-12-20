@@ -49,7 +49,7 @@ ${ten_san_pham_tren_san_case_Imei_error}                Hàng test đẩy sp    
 *** Test Cases ***
 Tạo đơn đặt hàng trên sàn Shopee với hàng lodate
     [Documentation]    TẠO ĐƠN ĐẶT HÀNG
-    [Tags]    shopee_Synch_Lodate_Case1    system_oder_case
+    [Tags]    shopee_Synch_Lodate_Case1    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
@@ -72,7 +72,7 @@ Tạo đơn đặt hàng trên sàn Shopee với hàng lodate
 
 Tạo đơn đặt hàng trên sàn Shopee với hàng Imei
     [Documentation]    Tạo đơn đặt hàng trên sàn shopee với sản phẩm đã liên kết với hàng của KV
-    [Tags]    shopee_Synch_Imei_Case1    system_oder_case
+    [Tags]    shopee_Synch_Imei_Case1    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
@@ -94,11 +94,11 @@ Tạo đơn đặt hàng trên sàn Shopee với hàng Imei
     ...    Tạo đơn đặt hàng: ${ma_dh_kv} từ đơn đặt hàng ${ma_dh} trên Shopee    giá trị: 25,000    ${list_ma_hang_tren_kv_case_Imei}[0]
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
-Tạo đơn hàng và Hoá đơn với hàng Imei case1
+Tạo Hoá đơn với hàng Imei có trạng thái Shipped -To confirm receive - Completed
     [Documentation]    TẠO ĐƠN ĐẶT HÀNG xong chuyển trạng thái  READY_TO_SHIP -> LOGISTICS_READY để tạo hoá đơn. Tuy nhiên hoá đơn vẫn nằm trong danh sách đơn lỗi
     ...    tại vì đối với hàng Imei cần phải chọn imei bằng tay thì mới có thể tạo được hoá đơn
     ...    Tạo đơn đặt hàng trên sàn shopee với sản phẩm đã liên kết với hàng của KV
-    [Tags]    shopee_Synch_Imei_invoice_Case1    system_invoice_case
+    [Tags]    shopee_Synch_Imei_invoice_Case1    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
@@ -129,9 +129,9 @@ Tạo đơn hàng và Hoá đơn với hàng Imei case1
     ...    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
     [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
 
-Tạo đơn hàng và hoá đơn với hàng lodate case 1
+Tạo hoá đơn với hàng lodate thành công khi bật chức năng tự động chọn hàng lô date
     [Documentation]    TẠO hoá đơn khi bật chức năng tự động chọn hàng lô date khi tạo hoá đơn, hoá đơn được tạo sẽ vào danh sách đơn thành công
-    [Tags]    shopee_Synch_Lodate_Case2    system_invoce_case
+    [Tags]    shopee_Synch_Lodate_Case2    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
@@ -158,9 +158,9 @@ Tạo đơn hàng và hoá đơn với hàng lodate case 1
     ...    Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})    giá trị: 30,000    ${list_ma_hang_tren_kv_case_lodate}[0]    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
     [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
 
-Tạo đơn hàng và hoá đơn với hàng lodate case 2
+Tạo hoá đơn với hàng lodate thành công khi tắt chức năng tự động chọn hàng lô date
     [Documentation]    TẠO hoá đơn khi TẮT chức năng tự động chọn hàng lô date khi tạo hoá đơn, hoá đơn được tạo sẽ vào dnah sách đơn lỗi
-    [Tags]    shopee_Synch_Lodate_Case3    system_oder_case
+    [Tags]    shopee_Synch_Lodate_Case3    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
@@ -188,9 +188,9 @@ Tạo đơn hàng và hoá đơn với hàng lodate case 2
     ...    Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})    giá trị: 30,000    ${list_ma_hang_tren_kv_case_lodate}[0]    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
    [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
 
-Đồng bộ đơn đặt hàng lỗi của hàng Imei case 1
+Đồng bộ đơn đặt hàng lỗi của hàng Imei
     [Documentation]    CASE hàng hóa trên sàn chưa liên kết với hàng hoá ở KV
-    [Tags]    oder_error_case_1    system_oder_case
+    [Tags]    oder_error_case_1    system   dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
@@ -220,9 +220,9 @@ Tạo đơn hàng và hoá đơn với hàng lodate case 2
     [Teardown]    run keywords     Xoá liên kết hàng hoá    ${ten_san_pham_tren_san_case_Imei_error}    AND    Delete order frm Order code    ${ma_dh_kv}
                                                                                             ...    AND    close browser
 
-Đồng bộ đơn đặt hàng lỗi của hàng Lodate case 1
+Đồng bộ đơn đặt hàng lỗi của hàng Lodate
     [Documentation]    CASE hàng hóa trên sàn chưa liên kết với hàng hoá ở KV
-    [Tags]    oder_error_case_1    system_oder_case
+    [Tags]    oder_error_case_1    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                            Shopee
@@ -254,7 +254,7 @@ Tạo đơn hàng và hoá đơn với hàng lodate case 2
 
 Huỷ đơn đặt hàng với hàng Imei
     [Documentation]
-    [Tags]    oder_cancel_case_imei    system_oder_case
+    [Tags]    oder_cancel_case_imei    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
@@ -275,7 +275,7 @@ Huỷ đơn đặt hàng với hàng Imei
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
 Huỷ đơn đặt hàng với hàng Lodate
-    [Tags]    oder_cancel_case_lodate    system_oder_case
+    [Tags]    oder_cancel_case_lodate    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
@@ -361,7 +361,7 @@ Kiểm tra thông tin đơn hàng trên Kiotviet
     END
     ${tong_cong}        evaluate    ${tong_tien_hang}-${giam_gia}
     Kiểm tra giá trị mã đặt hàng                    ${ma_dh_kv}
-    Kiểm tra giá trị tên khách hàng                 ${ma_kh}
+    wait until keyword succeeds    3x   1s    Kiểm tra giá trị tên khách hàng                 ${ma_kh}
     Kiểm tra trạng thái đơn hàng                    ${trang_thai}
     Kiểm tra giá trị người nhận                     ${ten_kh}
     Kiểm tra giá trị điện thoại                     ${dien_thoai}
