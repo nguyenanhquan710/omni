@@ -10,8 +10,9 @@ param (
 Write-Host "RUN TAG: "$tag
 Write-Host "----------------------------"
 
+$tags = $tag[0].Split(",")
 $includeTags = ""
-ForEach ($t in $tag) {
+ForEach ($t in $tags) {
     $includeTags += " --include " + $t
 }
 
