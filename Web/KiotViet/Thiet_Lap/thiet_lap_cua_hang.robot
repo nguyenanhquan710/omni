@@ -89,7 +89,7 @@ Tùy chỉnh cấu hình đồng bộ giá bán
 Tùy chỉnh cấu hình bảng giá khuyến mãi
     [Arguments]    ${tuy_chinh_gia_khuyen_mai}
     execute javascript click on element by xpath    ${select_bang_gia_khuyen_mai}
-    execute javascript click on element by xpath    //ul[@aria-hidden='false']/li[@role='option' and text()='${tuy_chinh_gia_ban}']
+    execute javascript click on element by xpath    //ul[@aria-hidden='false']/li[@role='option' and text()='${tuy_chinh_gia_khuyen_mai}']
 
 Lưu cấu hình cập nhật kết nối sàn giao dịch
     execute javascript click on element by xpath    ${button_luu_cau_hinh_ket_noi}

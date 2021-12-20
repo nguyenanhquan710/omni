@@ -1,14 +1,16 @@
 *** Settings ***
+Resource           ../../../../Common/Lib/common_keywords.robot
 Resource           ../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource           ../../../../Web/KiotViet/dang_nhap.robot
 Resource           ../../../../Web/KiotViet/Giao_dich/dat_hang.robot
 Resource           ../../../../Web/KiotViet/Giao_dich/hoa_don.robot
+Resource           ../../../../Web/KiotViet/Thiet_Lap/lich_su_thao_tac.robot
+Resource           ../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
 Resource           ../../../../Api/api_hanghoa.robot
 Resource           ../../../../Api/api_shopee.robot
-Resource           ../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
 Resource           ../../../../Api/api_access.robot
 Resource           ../../../../Api/api_mhbh_dathang.robot
-Resource           ../../../../Common/Lib/common_keywords.robot
+
 Suite Setup           Get BearerToken as suite variable    admin
 #Suite Teardown        Close all browsers
 
@@ -35,8 +37,43 @@ ${ten_san_pham_tren_san_oder_erorr}                 new product
 ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước hoa
 
 *** Test Cases ***
-Tạo hóa đơn cho hàng hóa thường có trạng thái giao thành công
-    [Tags]    SPE02-01    song_chet_dev
+Tạo đơn đặt hàng cho hàng hóa thường
+    [Tags]    SPE01    smoke    dev     system
+    Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
+    Mở menu cập nhật kết nối sàn giao dịch                          ${shopee_shop}
+    Bật tính năng đồng bộ đơn hàng
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
+    Kiểm tra liên kết hàng hoá giữa sàn và KV                       ${list_ten_san_pham_tren_san}    ${list_ten_san_pham_tren_kv}
+    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}   ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_ban_san_pham}
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
+    Đi đến trang 'đặt hàng'
+    Tìm kiếm đơn hàng theo mã phiếu đặt                             ${ma_dh_kv}
+    Kiểm tra thông tin đơn hàng trên Kiotviet
+    [Teardown]    run keywords    Delete order frm Order code       ${ma_dh_kv}    AND    close all browsers
+
+Huỷ đơn đặt hàng cho hàng hóa thường
+    [Tags]    SPE02    system        dev
+    Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
+    Mở menu cập nhật kết nối sàn giao dịch                          ${shopee_shop}
+    Bật tính năng đồng bộ đơn hàng
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
+    Kiểm tra liên kết hàng hoá giữa sàn và KV                       ${list_ten_san_pham_tren_san}    ${list_ten_san_pham_tren_kv}
+    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}   ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_ban_san_pham}
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
+    Update order status cancelled Shopee thr API                    ${shopee_shop}   ${ma_dh}    CANCELLED  LOGISTICS_READY
+    Chờ đến khi đơn hàng hủy thành công                             ${ma_dh_kv}
+    Đi đến trang 'đặt hàng'
+    Chọn filter 'Đã hủy'
+    Tìm kiếm đơn hàng theo mã phiếu đặt                             ${ma_dh_kv}
+    Kiểm tra thông tin đơn hàng trên Kiotviet                       Đã hủy
+    [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
+
+Tạo hóa đơn cho hàng hóa thường có trạng thái COMPLETED - LOGISTICS_DELIVERY_DONE
+    [Tags]    SPE03-01    smoke     dev     system
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
@@ -46,24 +83,25 @@ Tạo hóa đơn cho hàng hóa thường có trạng thái giao thành công
     Kiểm tra liên kết hàng hoá giữa sàn và KV                       ${list_ten_san_pham_tren_san}    ${list_ten_san_pham_tren_kv}
     Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}   ${list_sku_san_pham}   ${list_so_luong_san_pham}    ${list_gia_ban_san_pham}    ${giam_gia}
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
-    Thay đổi trạng thái hóa đơn                                     ${shopee_shop}   ${ma_dh}    READY_TO_SHIP  LOGISTICS_REQUEST_CREATED
-    Chờ đến khi đơn hàng thay đổi trạng thái                        ${ma_dh_kv}      3
-    Đi đến trang 'hoá đơn'
-    Tìm kiếm hóa đơn theo mã hóa đơn                                ${ma_hd}
+    Chuyển trạng thái hóa đơn                                       ${shopee_shop}   ${ma_dh}       READY_TO_SHIP       LOGISTICS_REQUEST_CREATED
+    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd}        Chờ xử lý
     Kiểm tra thông tin hóa đơn trên Kiotviet                        Đang xử lý      Chờ xử lý
-    Chuyển trạng thái hóa đơn                                       ${shopee_shop}   ${ma_dh}    SHIPPED
+    Thay đổi trạng thái hóa đơn                                     ${shopee_shop}   ${ma_dh}       SHIPPED             LOGISTICS_READY
     Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd}        Đang giao hàng
     Kiểm tra thông tin hóa đơn trên Kiotviet                        Đang xử lý      Đang giao hàng
-    Chuyển trạng thái hóa đơn                                       ${shopee_shop}   ${ma_dh}    TO_CONFIRM_RECEIVE
+    Thay đổi trạng thái hóa đơn                                     ${shopee_shop}   ${ma_dh}       TO_CONFIRM_RECEIVE  LOGISTICS_READY
     Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd}        Đang giao hàng
     Kiểm tra thông tin hóa đơn trên Kiotviet                        Đang xử lý      Đang giao hàng
-    Chuyển trạng thái hóa đơn                                       ${shopee_shop}   ${ma_dh}    COMPLETED
+    Thay đổi trạng thái hóa đơn                                     ${shopee_shop}   ${ma_dh}       COMPLETED           LOGISTICS_DELIVERY_DONE
     Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd}        Giao thành công
     Kiểm tra thông tin hóa đơn trên Kiotviet                        Đang xử lý      Giao thành công
-#    [Teardown]    Close browser
+    Đi đến 'Lịch sử thao tác'
+    Tìm kiếm nội dung trên 'Lịch sử thao tác'                       ${ma_hd}
+    Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác       Đồng bộ trạng thái hóa đơn (${ma_hd})   Vận đơn: Trạng thái: Đang giao hàng -> Giao thành công
+    [Teardown]    Close browser
 
-Tạo hóa đơn cho hàng hóa thường có trạng thái chuyển hoàn
-    [Tags]    SPE02-02    song_chet_dev
+Tạo hóa đơn cho hàng hóa thường có trạng thái CANCELLED - LOGISTICS_DELIVERY_FAILED
+    [Tags]    SPE03-02     system
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
@@ -73,10 +111,8 @@ Tạo hóa đơn cho hàng hóa thường có trạng thái chuyển hoàn
     Kiểm tra liên kết hàng hoá giữa sàn và KV                       ${list_ten_san_pham_tren_san}    ${list_ten_san_pham_tren_kv}
     Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}   ${list_sku_san_pham}   ${list_so_luong_san_pham}    ${list_gia_ban_san_pham}    ${giam_gia}
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
-    Thay đổi trạng thái hóa đơn                                     ${shopee_shop}   ${ma_dh}    READY_TO_SHIP  LOGISTICS_REQUEST_CREATED
-    Chờ đến khi đơn hàng thay đổi trạng thái                        ${ma_dh_kv}      3
-    Đi đến trang 'hoá đơn'
-    Tìm kiếm hóa đơn theo mã hóa đơn                                ${ma_hd}
+    Chuyển trạng thái hóa đơn                                       ${shopee_shop}   ${ma_dh}    READY_TO_SHIP  LOGISTICS_READY
+    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd}        Chờ xử lý
     Kiểm tra thông tin hóa đơn trên Kiotviet                        Đang xử lý      Chờ xử lý
     Thay đổi trạng thái hóa đơn                                     ${shopee_shop}   ${ma_dh}    SHIPPED      LOGISTICS_READY
     Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd}        Đang giao hàng
@@ -87,7 +123,35 @@ Tạo hóa đơn cho hàng hóa thường có trạng thái chuyển hoàn
     Thay đổi trạng thái hóa đơn                                     ${shopee_shop}   ${ma_dh}    CANCELLED    LOGISTICS_DELIVERY_FAILED
     Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd}        Đang chuyển hoàn
     Kiểm tra thông tin hóa đơn trên Kiotviet                        Đang xử lý      Đang chuyển hoàn
-#    [Teardown]    Close browser
+    Đi đến 'Lịch sử thao tác'
+    Tìm kiếm nội dung trên 'Lịch sử thao tác'                       ${ma_hd}
+    Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác       Đồng bộ trạng thái hóa đơn (${ma_hd})   Vận đơn: Trạng thái: Đang giao hàng -> Đang chuyển hoàn
+    [Teardown]    Close browser
+
+Tạo hóa đơn cho hàng hóa thường có trạng thái TO_CONFIRM_RECEIVE - LOGISTICS_DELIVERY_DONE
+    [Tags]    SPE03-03    system
+    Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
+    Mở menu cập nhật kết nối sàn giao dịch                          ${shopee_shop}
+    Bật tính năng đồng bộ đơn hàng
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
+    Kiểm tra liên kết hàng hoá giữa sàn và KV                       ${list_ten_san_pham_tren_san}    ${list_ten_san_pham_tren_kv}
+    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}   ${list_sku_san_pham}   ${list_so_luong_san_pham}    ${list_gia_ban_san_pham}    ${giam_gia}
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
+    Chuyển trạng thái hóa đơn                                       ${shopee_shop}   ${ma_dh}    READY_TO_SHIP  LOGISTICS_READY
+    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd}        Chờ xử lý
+    Kiểm tra thông tin hóa đơn trên Kiotviet                        Đang xử lý      Chờ xử lý
+    Thay đổi trạng thái hóa đơn                                     ${shopee_shop}   ${ma_dh}    SHIPPED      LOGISTICS_READY
+    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd}        Đang giao hàng
+    Kiểm tra thông tin hóa đơn trên Kiotviet                        Đang xử lý      Đang giao hàng
+    Thay đổi trạng thái hóa đơn                                     ${shopee_shop}   ${ma_dh}    TO_CONFIRM_RECEIVE     LOGISTICS_DELIVERY_DONE
+    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd}        Giao thành công
+    Kiểm tra thông tin hóa đơn trên Kiotviet                        Đang xử lý      Giao thành công
+    Đi đến 'Lịch sử thao tác'
+    Tìm kiếm nội dung trên 'Lịch sử thao tác'                       ${ma_hd}
+    Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác       Đồng bộ trạng thái hóa đơn (${ma_hd})   Vận đơn: Trạng thái: Đang giao hàng -> Giao thành công
+    [Teardown]    Close browser
 
 Đồng bộ đơn hàng thành công qua danh sách lỗi
     [Documentation]    case1: Hàng hóa chưa được liên kết     expect: 1: Đơn hiển thị trong DS đơn lỗi
@@ -121,49 +185,14 @@ Tạo hóa đơn cho hàng hóa thường có trạng thái chuyển hoàn
     Tìm kiếm đơn hàng theo mã phiếu đặt                                                   ${ma_dh_kv}
     [Teardown]    run keywords    Xoá liên kết hàng hoá    ${ten_san_pham_tren_san_oder_erorr}    AND    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
-Tạo đơn đặt hàng cho hàng hóa thường
-    [Tags]    SPE01    song_chet_dev
-    Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
-    Đi đến 'Thiết lập cửa hàng'
-    Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
-    Mở menu cập nhật kết nối sàn giao dịch                          ${shopee_shop}
-    Bật tính năng đồng bộ đơn hàng
-    Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Kiểm tra liên kết hàng hoá giữa sàn và KV                       ${list_ten_san_pham_tren_san}    ${list_ten_san_pham_tren_kv}
-    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}   ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_ban_san_pham}
-    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
-    Đi đến trang 'đặt hàng'
-    Tìm kiếm đơn hàng theo mã phiếu đặt                             ${ma_dh_kv}
-    Kiểm tra thông tin đơn hàng trên Kiotviet
-    [Teardown]    run keywords    Delete order frm Order code       ${ma_dh_kv}    AND    close all browsers
-
-Huỷ đơn đặt hàng cho hàng hóa thường
-    [Tags]    SPE03
-    Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
-    Đi đến 'Thiết lập cửa hàng'
-    Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
-    Mở menu cập nhật kết nối sàn giao dịch                          ${shopee_shop}
-    Bật tính năng đồng bộ đơn hàng
-    Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Kiểm tra liên kết hàng hoá giữa sàn và KV                       ${list_ten_san_pham_tren_san}    ${list_ten_san_pham_tren_kv}
-    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}   ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_ban_san_pham}
-    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
-    Update order status cancelled Shopee thr API                    ${shopee_shop}   ${ma_dh}    CANCELLED  LOGISTICS_READY
-    Chờ đến khi đơn hàng hủy thành công                             ${ma_dh_kv}
-    Đi đến trang 'đặt hàng'
-    Chọn filter 'Đã hủy'
-    Tìm kiếm đơn hàng theo mã phiếu đặt                             ${ma_dh_kv}
-    Kiểm tra thông tin đơn hàng trên Kiotviet                       Đã hủy
-    [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
-
 *** Keywords ***
 Thay đổi trạng thái hóa đơn
     [Arguments]     ${shopee_shop}  ${input_ma_dh}  ${input_order_status}  ${logistics_status}
     Update logistics status Shopee thr API          ${input_ma_dh}    ${input_order_status}  ${logistics_status}
 
 Chuyển trạng thái hóa đơn
-    [Arguments]    ${shopee_shop}  ${input_ma_dh}  ${input_order_status}
-    Update order status thr API                           ${shopee_shop}   ${input_ma_dh}    ${input_order_status}
+    [Arguments]    ${shopee_shop}  ${input_ma_dh}  ${input_order_status}    ${logistics_status}
+    Update order status Shopee thr API              ${shopee_shop}   ${input_ma_dh}    ${input_order_status}   ${logistics_status}
 
 Kiểm tra thông tin hóa đơn trên Kiotviet
     [Arguments]    ${trang_thai_don_hang}   ${trang_thai_van_don}
@@ -212,7 +241,7 @@ Chờ đến khi hóa đơn thay đổi trạng thái
         Đi đến trang 'hoá đơn'
         Filter hóa đơn có trạng thái không giao được
         Filter hóa đơn có trạng thái đã hủy
-        Tìm kiếm hóa đơn theo mã hóa đơn                        ${ma_hd_kv}
+        run keyword and ignore error    Tìm kiếm hóa đơn theo mã hóa đơn    ${ma_hd_kv}
         ${status}    ${result}  run keyword and ignore error    Kiểm tra trạng thái giao trên hóa đơn     ${trang_thai}
         exit for loop if    '${status}'=='PASS'
         run keyword if    ${i}==5   fail    ${result}
@@ -323,3 +352,7 @@ Xoá liên kết hàng hoá
     Đi đến 'Thiết lập cửa hàng'
     xoá hàng hoá liên kết trên sàn và KV    Shopee    ${shopee_shop}    ${ten_san_pham_tren_san}
 
+Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác
+    [Arguments]     @{noi_dung_can_check}
+    ${check}    Lấy nội dung thông tin trên 'Lịch sử thao tác' theo tên nhân viên          ${account}
+    should contains     ${check}     @{noi_dung_can_check}
