@@ -1,5 +1,5 @@
 *** Variables ***
-${browser}                  chrome
+${browser}                  headlesschrome
 ${web_url}                  https://testz231.kiotviet.vn/man/
 ${account}                  admin
 ${password}                 123
