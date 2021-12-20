@@ -47,6 +47,7 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
 @{list_so_luong_san_pham_Imei_error}                            1
 @{list_don_gia_san_pham_Imei_error}                             22000
 @{list_giam_gia_san_pham_case_Imei_error}                       0
+
 *** Test Cases ***
 Đồng bộ đơn đặt hàng lỗi khi chưa liên kết hàng hoá giữa sàn và KV của hàng Imei
     [Documentation]    CASE hàng hóa trên sàn chưa liên kết với hàng hoá ở KV
