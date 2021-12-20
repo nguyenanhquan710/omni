@@ -49,7 +49,6 @@ Click đồng bộ hoá đơn lỗi
     [Documentation]      DÙNG Được cho cả case đơn hàng và case hoá đơn
     Click Element    ${button_omni_dongbo_tungdon}
     wait until page finish loading
-    wait until element is not visible    ${button_omni_dongbo_tungdon}
 
 Click đồng bộ tất cả hoá đơn
     [Documentation]      DÙNG Được cho cả case đơn hàng và case hoá đơn
