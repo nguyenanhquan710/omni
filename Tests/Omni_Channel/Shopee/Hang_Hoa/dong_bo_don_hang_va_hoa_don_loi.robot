@@ -16,13 +16,13 @@ Suite Teardown        Close all browsers
 
 *** Variables ***
 #case đơn đặt hàng
-@{list_ma_SKU_hang_hoa_tren_san}                         oderInvoces47885
-@{list_ten_hang_hoa_tren_san}                            auto đồng bộ đơn hàng lỗi cho case oder invoce
-@{list_ten_san_pham_tren_KV}                             auto sp KV đồng bộ đơn hàng lỗi cho case oder invoce
-@{list_so_luong_san_pham}                                5
-@{list_don_gia_san_pham}                                 10000
-@{tong_tien_hang}                                        50000
-@{list_so_luong_san_pham_qua_muc_ton}                    20
+@{list_ma_SKU_hang_hoa_tren_san}                                oderInvoces47885
+@{list_ten_hang_hoa_tren_san}                                   auto đồng bộ đơn hàng lỗi cho case oder invoce
+@{list_ten_san_pham_tren_KV}                                    auto sp KV đồng bộ đơn hàng lỗi cho case oder invoce
+@{list_so_luong_san_pham}                                       5
+@{list_don_gia_san_pham}                                        10000
+@{tong_tien_hang}                                               50000
+@{list_so_luong_san_pham_qua_muc_ton}                           20
 #case hoá đơn lỗi
 @{list_ma_SKU_hang_hoa_tren_san_lodate}                         SP000014
 @{list_ten_hang_hoa_tren_san_lodate}                            Chân váy xinh xinh
@@ -31,10 +31,17 @@ Suite Teardown        Close all browsers
 @{list_don_gia_san_pham_lodate}                                 8000
 @{tong_tien_hang_lodate}                                        16000
 @{list_so_luong_san_pham_qua_muc_ton_lodate}                    10
+#case tự động xác nhận đơn đã chuyển hoàn
+@{list_ma_SKU_hang_hoa_tren_san_case_XNCH}                       SKU94410283
+@{list_ten_hang_hoa_tren_san_case_XNCH}                          Tất Da Chân Ngắn Cổ Cực Xinh 94410283
+@{list_ten_san_pham_tren_KV_case_XNCH}                           tự động xác nhận đơn đã chuyển hoàn auto case 124
+@{list_so_luong_san_pham_case_XNCH}                              1
+@{list_don_gia_san_pham_case_XNCH}                               10000
+@{tong_tien_hang_case_XNCH}                                      10000
 *** Test Cases ***
-Đồng bộ đơn đặt hàng lỗi case 1 đơn
+Đồng bộ đơn đặt hàng lỗi cho hàng hoá thường
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
-    [Tags]    shopee_Synch_Case4    system_oder_case
+    [Tags]    shopee_Synch_Case4    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
@@ -61,15 +68,14 @@ Suite Teardown        Close all browsers
     Click đồng bộ đơn hàng lỗi
     Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
     Tìm kiếm đơn hàng theo mã phiếu đặt                                             ${ma_dh_kv}
-    sleep    1s
     Kiểm tra thông tin đơn hàng trên Kiotviet                                       ${list_ma_SKU_hang_hoa_tren_san}    ${list_ten_san_pham_tren_KV}
                                                                                     ...    ${list_so_luong_san_pham}    ${list_don_gia_san_pham}    0
                                                                                     ...    ${list_don_gia_san_pham}    ${tong_tien_hang}
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
-Đồng bộ từng đơn đặt hàng lỗi case Pass, Fail, đồng bộ tất cả
+Đồng bộ tất cả đơn đặt hàng cho hàng hoá thường
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
-    [Tags]    shopee_Synch_Case5    system_oder_case
+    [Tags]    shopee_Synch_Case5    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
@@ -113,9 +119,9 @@ Suite Teardown        Close all browsers
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv_1}
                             ...    AND    close all browsers
 
-Đồng bộ hoá đơn lỗi case case Pass, Fail, đồng bộ tất cả
+Đồng bộ tất cả đơn đặt hàng cho hàng hoá lô date
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
-    [Tags]    shopee_Synch_Case4    system_invoice_case
+    [Tags]    shopee_Synch_Case4    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
@@ -154,13 +160,82 @@ Suite Teardown        Close all browsers
     close browser
     [Teardown]    run keywords    Delete order frm Order code                   ${ma_dh_kv_1}
                             ...    AND    close all browsers
+
+Không tự động xác nhận vân đơn đã chuyển hoàn
+    [Documentation]    Không Tick chọn tự động xác nhận vận đơn đã chuyển hoàn
+    [Tags]    shopee_Synch_Case5    system    dev
+    [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
+    Mở menu cập nhật kết nối sàn giao dịch                                          ${shopee_shop}
+    Bật tính năng đồng bộ đơn hàng
+    Click tắt chức năng 'Xác nhận vận đơn chuyển hoàn'
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
+    Kiểm tra liên kết hàng hoá giữa sàn và KV                                       ${list_ten_hang_hoa_tren_san_case_XNCH}    ${list_ten_san_pham_tren_KV_case_XNCH}
+    Tạo đơn đặt hàng trên sàn shopee                                                ${shopee_shop}     ${list_ma_SKU_hang_hoa_tren_san_case_XNCH}
+                                                                                    ...    ${list_so_luong_san_pham_case_XNCH}    ${list_don_gia_san_pham_case_XNCH}    don_hang=ma_dh_kv
+    Chờ đến khi đơn hàng tạo thành công                                             ${ma_dh_kv}
+    Chuyển trạng thái đơn hàng                                                      ${shopee_shop}    ${ma_dh}    READY_TO_SHIP    LOGISTICS_REQUEST_CREATED
+    Chờ đến khi hóa đơn thay đổi trạng thái                                         ${ma_hd_kv}        Chờ xử lý
+    Kiểm tra trạng thái đơn hàng                                                    Đang xử lý
+    Kiểm tra trạng thái giao trên hóa đơn                                           Chờ xử lý
+    Thay đổi trạng thái hóa đơn                                                     ${shopee_shop}   ${ma_dh}       SHIPPED             LOGISTICS_READY
+    Chờ đến khi hóa đơn thay đổi trạng thái                                         ${ma_hd_kv}        Đang giao hàng
+    Kiểm tra trạng thái giao trên hóa đơn                                           Đang giao hàng
+    Thay đổi trạng thái hóa đơn                                                     ${shopee_shop}   ${ma_dh}       TO_CONFIRM_RECEIVE  LOGISTICS_READY
+    Chờ đến khi hóa đơn thay đổi trạng thái                                         ${ma_hd_kv}        Đang giao hàng
+    Kiểm tra trạng thái giao trên hóa đơn                                           Đang giao hàng
+    Thay đổi trạng thái hóa đơn                                                     ${shopee_shop}   ${ma_dh}      CANCELLED    LOGISTICS_DELIVERY_FAILED
+    Chờ đến khi hóa đơn thay đổi trạng thái                                         ${ma_hd_kv}        Đã chuyển hoàn
+    Kiểm tra trạng thái giao trên hóa đơn                                           Đã chuyển hoàn
+    Kiểm tra thông tin đơn hàng trên Kiotviet                                       ${list_ma_SKU_hang_hoa_tren_san_case_XNCH}    ${list_ten_san_pham_tren_KV_case_XNCH}
+                                                                                    ...    ${list_so_luong_san_pham_case_XNCH}    ${list_don_gia_san_pham_case_XNCH}    0
+                                                                                    ...    ${tong_tien_hang_case_XNCH}    ${tong_tien_hang_case_XNCH}     trang_thai=	Hoàn thành
+    [Teardown]    run keywords    run keywords     Delete invoice by invoice code    ${ma_hd_kv}
+                            ...    AND    Delete order frm Order code                   ${ma_dh_kv}
+                            ...    AND    Bật lại chức năng tự động chọn click đã chuyển hoàn
+                            ...    AND    close all browsers
+
+check234
+    [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
+    Mở menu cập nhật kết nối sàn giao dịch                                          ${shopee_shop}
+    Bật tính năng đồng bộ đơn hàng
+    Click bật chức năng 'Xác nhận vận đơn chuyển hoàn'
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
 *** Keywords ***
+Bật lại chức năng tự động chọn click đã chuyển hoàn
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
+    Mở menu cập nhật kết nối sàn giao dịch                                          ${shopee_shop}
+    Bật tính năng đồng bộ đơn hàng
+    Click bật chức năng 'Xác nhận vận đơn chuyển hoàn'
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
+
+Thay đổi trạng thái hóa đơn
+    [Arguments]     ${shopee_shop}  ${input_ma_dh}  ${input_order_status}  ${logistics_status}
+    Update logistics status Shopee thr API          ${input_ma_dh}    ${input_order_status}  ${logistics_status}
+
+Chờ đến khi hóa đơn thay đổi trạng thái
+    [Arguments]    ${ma_hd_kv}     ${trang_thai}
+    FOR     ${i}    IN RANGE    6
+        Đi đến trang 'hoá đơn'
+        Filter hóa đơn có trạng thái không giao được
+        Filter hóa đơn có trạng thái đã hủy
+        run keyword and ignore error    Tìm kiếm hóa đơn theo mã hóa đơn    ${ma_hd_kv}
+        ${status}    ${result}  run keyword and ignore error    Kiểm tra trạng thái giao trên hóa đơn     ${trang_thai}
+        exit for loop if    '${status}'=='PASS'
+        run keyword if    ${i}==5   fail    ${result}
+        sleep   10s
+    END
+
 Lấy tên mã đơn hàng (hoá đơn) thứ hai trong danh sách đơn lỗi
-    ${ma_dh_kv_loi_2}    wait element and get text    ${label_ma_don_hang_loi_dau_tien}
+    ${ma_dh_kv_loi_2}    wait element and get text    (${label_ma_don_hang_loi})[2]
     set test variable    ${ma_dh_kv_loi_2}    ${ma_dh_kv_loi_2}
 
 Lấy tên mã đơn hàng (hoá đơn) đầu tiên trong danh sách đơn lỗi
-    ${ma_dh_kv_loi_1}    wait element and get text    ${label_ma_don_hang_loi_dau_tien}
+    ${ma_dh_kv_loi_1}    wait element and get text    (${label_ma_don_hang_loi})[1]
     set test variable    ${ma_dh_kv_loi_1}    ${ma_dh_kv_loi_1}
 
 Tạo mã hoá đơn theo mã đơn hàng
@@ -170,7 +245,7 @@ Tạo mã hoá đơn theo mã đơn hàng
 
 Tìm hoá đơn lỗi trên popup Sync hoá đơn
     [Arguments]    ${invoice_code}
-    Mở popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
+    wait until keyword succeeds    3x    2s    Mở popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
     FOR    ${i}    IN RANGE    5
         ${check}    run keyword and return status    Tìm hoá đơn lỗi theo mã hoá đơn    ${invoice_code}
         exit for loop if    ${check}
