@@ -11,9 +11,9 @@ Resource           ../../../../Common/Lib/common_keywords.robot
 Resource           ../../../../Web/KiotViet/Giao_dich/hoa_don.robot
 Resource           ../../../../Web/KiotViet/Thiet_Lap/lich_su_thao_tac.robot
 Resource           ../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
-#Library            String.py
 Suite Setup           Get BearerToken as suite variable    admin
-#Suite Teardown        Close all browsers
+Suite Teardown        Close all browsers
+
 *** Variables ***
 #case đơn đặt hàng
 @{list_ma_SKU_hang_hoa_tren_san}                         oderInvoces47885
