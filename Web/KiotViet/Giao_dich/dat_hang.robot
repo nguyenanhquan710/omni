@@ -24,6 +24,12 @@ Tìm kiếm đơn đặt hàng lỗi theo mã đặt hàng
      wait until page finish loading
      wait until element is visible      //strong[text()="${ma_dh_kv}"]
 
+Tìm đơn đặt hàng lỗi theo tên hoặc mã hàng hoá
+    [Arguments]    ${ten_ma_hang_hoa}
+    wait element and input text      ${textbox_tim_theo_ten_ma_hang_hoa}    ${ten_ma_hang_hoa}
+    press keys    ${textbox_tim_theo_ten_ma_hang_hoa}    ENTER
+    wait until page finish loading
+
 Tìm kiếm đơn hàng theo mã phiếu đặt
     [Arguments]    ${ma_phieu_dat_hang}
     FOR    ${i}    IN RANGE    10
@@ -157,9 +163,15 @@ Kiểm tra danh sách hàng hóa trong đơn hàng
         wait until page contains element    //td[preceding-sibling::td/a[text()='${list_ma_hang[${index}]}'] and text()='${gia_ban}' and position()=(//div[@id='tblsub']//th[@data-title='Giá bán']/@data-index)+1]
         wait until page contains element    //td[preceding-sibling::td/a[text()='${list_ma_hang[${index}]}'] and text()='${thanh_tien}' and position()=(//div[@id='tblsub']//th[@data-title='Thành tiền']/@data-index)+1]
     END
+
 Click đồng bộ đơn hàng lỗi
     [Documentation]      DÙNG Được cho cả case đơn hàng và case hoá đơn
-    Click Element    ${button_dong_bo_lai}
+    Click Element    (${button_dong_bo_lai})[1]
+    wait until page finish loading
+
+Click đồng bộ tất cả đơn hàng
+    [Documentation]      DÙNG Được cho cả case đơn hàng và case hoá đơn
+    Click Element    ${button_omni_dongbo_tat_ca}
     wait until page finish loading
 
 Kiểm tra messages lỗi trên popup Sync đơn đặt hàng Tiki, Lazada, Shopee, Sendo
@@ -167,6 +179,7 @@ Kiểm tra messages lỗi trên popup Sync đơn đặt hàng Tiki, Lazada, Shop
     [Arguments]    ${msg_error}
     ${text}    wait element and get text    ${label_messages_loi_hoa_don}
     should contain    ${text}    ${msg_error}
+
 *** Variables ***
 ${url_giao_dich_dat_hang}                       ${web_url}/#/Orders
 ${textbox_tim_kiem_phieu_dat_hang}              //input[@placeholder='Theo mã phiếu đặt' and @ng-model='filterQuickSearch']
@@ -197,3 +210,6 @@ ${label_giam_gia_phieu_dat}                     //td[@class='txtB totalPrice ng-
 ${label_tong_cong}                              //td[@class='txtB totalPrice ng-binding' and preceding-sibling::td[contains(text(),'Tổng cộng')]]
 ${label_khach_da_tra}                           //td[@class='txtB totalPrice ng-binding' and preceding-sibling::td[contains(text(),'Khách đã trả')]]
 ${label_messages_loi_hoa_don}                   //label[@class='warning-title txtRed ng-binding']
+${textbox_tim_theo_ten_ma_hang_hoa}             (//input[@placeholder='Theo mã, tên hàng hóa'])[last()]
+${button_omni_dongbo_tat_ca}                    //button[text()='Đồng bộ tất cả']
+${label_ma_don_hang_loi_dau_tien}               (//strong[@class="txt-dark ng-binding"])[1]

@@ -39,7 +39,7 @@ Chọn imei trên popup Sync Tiki, Lazada, Shopee, Sendo
     ${length}    evaluate   ${so_luong_imei}+1
     FOR    ${i}    IN RANGE    1    ${length}
         wait element and click    ${button_chon_imei}
-        ${xpath_imie_dau_tien_trong_list}    replace string using regexp    ${label_imie_dau_tien_trong_list}    {}    [${so_luong_imei}]
+        ${xpath_imie_dau_tien_trong_list}    replace string using regexp    ${label_imie_dau_tien_trong_list}    {}    [${i}]
         wait element and click    ${xpath_imie_dau_tien_trong_list}
         click element using js    ${button_chon_imei_xong}
         wait until element is not visible    ${button_chon_imei_xong}
@@ -48,6 +48,12 @@ Chọn imei trên popup Sync Tiki, Lazada, Shopee, Sendo
 Click đồng bộ hoá đơn lỗi
     [Documentation]      DÙNG Được cho cả case đơn hàng và case hoá đơn
     Click Element    ${button_omni_dongbo_tungdon}
+    wait until page finish loading
+    wait until element is not visible    ${button_omni_dongbo_tungdon}
+
+Click đồng bộ tất cả hoá đơn
+    [Documentation]      DÙNG Được cho cả case đơn hàng và case hoá đơn
+    Click Element    ${button_omni_dongbo_tat_ca}
     wait until page finish loading
 
 Tìm kiếm hoá đơn trên trang 'Hoá đơn'
@@ -60,7 +66,7 @@ Tìm kiếm hoá đơn trên trang 'Hoá đơn'
 Chọn lô trên popup Sync Tiki, Lazada, Shopee, Sendo
     [Documentation]    cho phép chọn số lượng hàng hóa ở lô đầu tiên
     [Arguments]      ${so_luong_hang}
-    wait element and click    ${button_chon_lo}
+    wait element and click    (${button_chon_lo})[1]
     wait element and click    ${label_lo_dau_tien_trong_list}
     wait element and input text    ${textbox_so_luong_hang_lodate}     ${so_luong_hang}
     click element using js    ${button_chon_lo_xong}
@@ -180,6 +186,7 @@ ${button_omni_dongbo}                           //i[@class='fas fa-sync-alt']
 ${textbox_omni_search_theo_mahd_loi}            //input[@ng-model="vm.orderCode"][@placeholder="Theo mã hóa đơn"]
 ${label_omni_ma_hd}                             //strong[@class='txt-dark ng-binding']
 ${button_omni_dongbo_tungdon}                   //a[@title="Đồng bộ lại"]
+${button_omni_dongbo_tat_ca}                    //button[text()='Đồng bộ tất cả']
 ${button_chon_imei}                             //a[@class="chooseImei ng-scope"][.="Chọn IMEI"]
 ${button_chon_imei_xong}                        (//button[@ng-click='close()'][.='Xong'])[last()]
 ${button_close_invoice_error}                   //span[@class='k-window-title'][.='Đồng bộ Tiki, Lazada, Shopee, Sendo']/following-sibling::div//a[@role='button']
@@ -202,7 +209,7 @@ ${label_giam_gia_phieu_dat_hoa_don}             //td[preceding-sibling::td[conta
 ${label_imie_dau_tien_trong_list}               (//label[@class="serialChk"]/span){}
 ${button_chon_lo}                               //a[@class="chooseImei ng-scope"][.="Chọn lô"]
 ${label_lo_dau_tien_trong_list}                 (//label[@class="serialChk form-label control-label"]/span)[1]
-${button_chon_lo_xong}                          (//button[@ng-enter='close()'][.='Xong'])[last()-1]
+${button_chon_lo_xong}                          (//span[text()='Chọn lô, hạn sử dụng']/following::div//button[text()='Xong'])[1]
 ${textbox_so_luong_hang_lodate}                 //input[@ng-change="onChangeBatchItem(item.Id)" and contains(@class,'ng-not-empty')]
 ${label_khach_can_tra_hoa_don}                  //td[preceding-sibling::td[contains(text(),'Khách cần trả')]]
 ${label_khach_da_tra_hoa_don}                   //td[preceding-sibling::td[contains(text(),'Khách đã trả')]]
