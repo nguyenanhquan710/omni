@@ -389,22 +389,22 @@ Kiểm tra thông tin đơn hàng trên Kiotviet
         ${tong_tien_hang}   evaluate    ${tong_tien_hang}+${list_gia_ban_san_pham[${index}]}*${list_so_luong_san_pham[${index}]}
     END
     ${tong_cong}        evaluate    ${tong_tien_hang}-${giam_gia}
-#    Kiểm tra giá trị mã đặt hàng                    ${ma_dh_kv}
-#    Kiểm tra giá trị tên khách hàng                 ${ma_kh}
-#    Kiểm tra trạng thái đơn hàng                    ${trang_thai}
-#    Kiểm tra giá trị người nhận                     ${ten_kh}
-#    Kiểm tra giá trị điện thoại                     ${dien_thoai}
-#    Kiểm tra giá trị địa chỉ                        ${dia_chi}
-#    Kiểm tra giá trị khu vực                        ${dia_chi}
-#    Kiểm tra giá trị phường xã                      ${phuong_xa}
-#    Kiểm tra danh sách hàng hóa trong đơn hàng
-#    ...     ${list_ma_hang_tren_kv}
-#    ...     ${list_ten_san_pham_tren_KV}
-#    ...     ${list_so_luong_san_pham}
-#    ...     ${list_don_gia_san_pham}
-#    ...     ${list_giam_gia_san_pham}
-#    ...     ${list_gia_ban_san_pham}
-#    ...     ${list_thanh_tien}
+    Kiểm tra giá trị mã đặt hàng                    ${ma_dh_kv}
+    Kiểm tra giá trị tên khách hàng                 ${ma_kh}
+    Kiểm tra trạng thái đơn hàng                    ${trang_thai}
+    Kiểm tra giá trị người nhận                     ${ten_kh}
+    Kiểm tra giá trị điện thoại                     ${dien_thoai}
+    Kiểm tra giá trị địa chỉ                        ${dia_chi}
+    Kiểm tra giá trị khu vực                        ${dia_chi}
+    Kiểm tra giá trị phường xã                      ${phuong_xa}
+    Kiểm tra danh sách hàng hóa trong đơn hàng
+    ...     ${list_ma_hang_tren_kv}
+    ...     ${list_ten_san_pham_tren_KV}
+    ...     ${list_so_luong_san_pham}
+    ...     ${list_don_gia_san_pham}
+    ...     ${list_giam_gia_san_pham}
+    ...     ${list_gia_ban_san_pham}
+    ...     ${list_thanh_tien}
     Kiểm tra tổng số lượng của đơn hàng             ${tong_so_luong}
     Kiểm tra tổng tiền hàng của đơn hàng            ${tong_tien_hang}
     Kiểm tra giảm giá của đơn hàng                  ${giam_gia}
