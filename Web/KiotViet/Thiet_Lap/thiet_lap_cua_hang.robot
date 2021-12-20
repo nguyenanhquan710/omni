@@ -83,8 +83,13 @@ Tùy chỉnh cấu hình đồng bộ số lượng bán
 
 Tùy chỉnh cấu hình đồng bộ giá bán
     [Arguments]    ${tuy_chinh_gia_ban}
-    execute javascript click on element by xpath    ${select_gia_ban}
-    execute javascript click on element by xpath    //li[@role='option'][.='${tuy_chinh_gia_ban}']
+    execute javascript click on element by xpath    ${select_bang_gia_ban}
+    execute javascript click on element by xpath    //ul[@aria-hidden='false']/li[@role='option' and text()='${tuy_chinh_gia_ban}']
+
+Tùy chỉnh cấu hình bảng giá khuyến mãi
+    [Arguments]    ${tuy_chinh_gia_khuyen_mai}
+    execute javascript click on element by xpath    ${select_bang_gia_khuyen_mai}
+    execute javascript click on element by xpath    //ul[@aria-hidden='false']/li[@role='option' and text()='${tuy_chinh_gia_khuyen_mai}']
 
 Lưu cấu hình cập nhật kết nối sàn giao dịch
     execute javascript click on element by xpath    ${button_luu_cau_hinh_ket_noi}
@@ -348,7 +353,8 @@ ${toogle_dong_bo_gia_ban_active}                        //div[preceding-sibling:
 ${toggle_tu_dong_lien_ket_trung_ma_hang_not_active}     //span[@class='toogle' and contains(@ng-click,'autoMappingSKU')]    #xpath hiển thị tự động mapping đang đc bật
 ${toggle_tu_dong_lien_ket_trung_ma_hang_active}         //span[@class='toogle active' and contains(@ng-click,'autoMappingSKU')]    #xpath hiển thị tự động mapping đang đc tắt
 ${select_so_luong_ban}                                  //div[@ng-show='vm.IsSyncOnHand']//span[@class='k-select']
-${select_gia_ban}                                       //div[@ng-show='vm.IsSyncPrice']//span[@class='k-select']
+${select_bang_gia_ban}                                  //div[preceding-sibling::label[text()='Bảng giá bán']]//span[@class='k-select']
+${select_bang_gia_khuyen_mai}                           //div[preceding-sibling::label[text()='Bảng giá khuyến mại']]//span[@class='k-select']
 ${button_luu_cau_hinh_ket_noi}                          //div[@kendo-window='myKendoWindow']//a[text()='Lưu']
 ${textbox_tim_kiem_tren_san}                            //input[@placeholder='Tìm kiếm theo item ID, mã SKU, tên hàng' or @placeholder='Tìm kiếm theo item ID, mã hàng, tên hàng']
 ${textbox_tim_kiem_kiotviet}                            //input[@placeholder='Tìm kiếm theo mã, tên hàng']

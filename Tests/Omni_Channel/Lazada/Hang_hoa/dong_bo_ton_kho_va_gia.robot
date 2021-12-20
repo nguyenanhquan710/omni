@@ -11,7 +11,7 @@ Test Teardown      Close browser
 
 *** Test Cases ***
 Đồng bộ tồn kho trên Lazada
-    [Tags]    inventoryCase1    smoke     live      song_chet_dev   sample
+    [Tags]    inventoryCase1    smoke     live    song_chet_dev   sample
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
     Mở menu cập nhật kết nối sàn giao dịch                                  ${lazada_shop}
@@ -34,6 +34,7 @@ Test Teardown      Close browser
     Mở menu cập nhật kết nối sàn giao dịch                                  ${lazada_shop}
     Bật tính năng đồng bộ giá bán
     Tùy chỉnh cấu hình đồng bộ giá bán                                      Bảng giá chung
+    Tùy chỉnh cấu hình bảng giá khuyến mãi                                  Bảng giá chung
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Chọn danh sách hàng liên kết theo tên shop                              ${lazada_shop}
     Liên kết hàng hóa đầu tiên trên lazada với hàng hóa trên kiotviet       AUTOTLGBcaseLazada  AUTOTLGBcaseLazada

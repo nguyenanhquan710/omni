@@ -8,13 +8,14 @@ Resource           ../../../../Api/api_access.robot
 Resource           ../../../../Api/api_danhmuc_hanghoa.robot
 
 Suite Setup           Get BearerToken as suite variable    admin
+
 *** Variables ***
 ${ten_san_pham_tren_san_case1}     AUTO mapping hh case 1 bánh ngọt
 ${ma_Sku_san_pham_tren_san_case1}    automapcase11458796
 ${ten_san_pham_tren_KV_case1}    Auto mapping hh bánh ngọt xinh xinh đẹp
 ${ma_san_pham_tren_KV_case1}    automaphhcase1 songchet
-*** Test Cases ***
 
+*** Test Cases ***
 Tự động mapping hàng hoá nếu trùng SKU
     [Documentation]  -1 shop trên sàn có 1 Sp A trên sàn có SKU và 123 -SP B trên kv có mã hàng là 123  => TỰ ĐỘNG LIÊN KẾT SP A TRÊN SÀN A - B TRÊN KV
     [Tags]      LZDMAPP    LZDMAPPHH1   smoke    live    song_chet_dev

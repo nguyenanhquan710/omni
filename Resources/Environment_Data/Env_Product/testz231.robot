@@ -1,5 +1,5 @@
 *** Variables ***
-${browser}                  chrome
+${browser}                  headlesschrome
 ${web_url}                  https://testz231.kiotviet.vn/man/
 ${account}                  admin
 ${password}                 123
@@ -22,7 +22,7 @@ ${lazada_shop}              QUẦN ÁO BABY
 
 #Tiki Shop
 ${tiki_api_endpoint}        https://api.tiki.vn
-${tiki_bearer_token}        MjilyFKsRtTQm9lDOMG8quiIk9vXTn68BGhkByUsK7Y.EscJ7mSLGPFxZhAQsUq61MIcfqnZvfyA9kxdRBqkyOQ
+${tiki_bearer_token}        2rWYyd69xTF9Uyje_YFOzpHNsP50bhiCcjHBjKig9X8.8HC-cfUJnzdHhg-qoItqIKcdufR65LuDAD32CJHWsgE
 ${tiki_shop}                KiotViet
 
 #Sendo Shop
