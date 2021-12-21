@@ -283,7 +283,7 @@ Tìm kiếm đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, L
         ${check}    run keyword and return status    should contains      ${results}     Hàng hóa (${item_id}) chưa liên kết với hàng hóa nào trên KiotViet;    ${ma_dh_kv}
         exit for loop if   '${check}'=='True'
         sleep    15s
-        run keyword if    '${i}'=='3'   failure occurred
+        run keyword if    '${i}'=='3'   Không tìm thấy đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, Lazada, Shopee, Sendo
     END
 
 Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV
@@ -338,7 +338,7 @@ Tìm hoá đơn lỗi trên popup Sync hoá đơn
         ${check}    run keyword and return status    Tìm hoá đơn lỗi theo mã hoá đơn    ${invoice_code}
         exit for loop if    ${check}
         sleep    15s
-        run keyword if    '${i}'=='4'    failure occurred
+        run keyword if    '${i}'=='4'    KHông tìm thấy hoá đơn lỗi trên popup sync hoá đơn
     END
 
 Kiểm tra thông tin hoá đơn trên Kiotviet
@@ -424,7 +424,7 @@ Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng
         ${check}    run keyword and return status    tìm kiếm đơn đặt hàng lỗi theo mã đặt hàng   ${invoice_code}
         exit for loop if    ${check}
         sleep    15s
-        run keyword if    '${i}'=='4'    failure occurred
+        run keyword if    '${i}'=='4'    Không tìm thấy đơn đặt hàng lỗi trên popup sync đơn hàng
     END
     [Return]
 

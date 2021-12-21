@@ -74,6 +74,6 @@ Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết
         Đóng menu danh sách hàng liên kết
         exit for loop if    '${check}'=='True'
         sleep    15s
-        run keyword if    '${i}'=='4'   return
+        run keyword if    '${i}'=='4'   Hàng hoá trên sàn chưa liên kết với hàng hoá KiotViet
     END
 
