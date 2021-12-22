@@ -133,7 +133,7 @@ Change price sku in lazada client thr API by lazada product
     Return From Keyword     ${list_sku_sp_tren_san}
 
 Tạo đơn đặt hàng Lazada qua API
-    [Arguments]    ${list_sku_san_pham}   ${list_so_luong_san_pham}    ${khu_vuc}=Việt Nam    ${ShippingFee}=0
+    [Arguments]    ${list_sku_san_pham}    ${khu_vuc}=Việt Nam    ${ShippingFee}=0
     ${rand_str}       generate random string    10
     ${rand_num}       generate random string    8    [NUMBERS]
     ${ten_kh}       catenate    AUTO_NAME_${rand_str}
