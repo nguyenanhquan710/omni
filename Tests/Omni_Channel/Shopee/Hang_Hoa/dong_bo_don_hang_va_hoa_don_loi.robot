@@ -262,11 +262,8 @@ Không tự động xác nhận vân đơn đã chuyển hoàn
     Kiểm tra trạng thái giao trên hóa đơn                                           Đã chuyển hoàn
     Kiểm tra thông tin đơn hàng trên Kiotviet                                       ${list_ma_SKU_hang_hoa_tren_san_case_XNCH}    ${list_ten_san_pham_tren_KV_case_XNCH}
                                                                                     ...    ${list_so_luong_san_pham_case_XNCH}    ${list_don_gia_san_pham_case_XNCH}    0
-                                                                                    ...    ${tong_tien_hang_case_XNCH}    ${tong_tien_hang_case_XNCH}     trang_thai=	Hoàn thành
-    [Teardown]    run keywords    run keywords     Delete invoice by invoice code    ${ma_hd_kv}
-                            ...    AND    Delete order frm Order code                   ${ma_dh_kv}
-                            ...    AND    Bật lại chức năng tự động chọn click đã chuyển hoàn
-                            ...    AND    close all browsers
+                                                                                    ...    ${tong_tien_hang_case_XNCH}    ${tong_tien_hang_case_XNCH}     trang_thai=Hoàn thành
+    [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn                              ${ma_hd_kv}    ${ma_dh_kv}
 
 *** Keywords ***
 Liên kết tay sản phẩm trên sàn với sản phẩm KV
@@ -286,7 +283,7 @@ Tìm kiếm đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, L
         ${check}    run keyword and return status    should contains      ${results}     Hàng hóa (${item_id}) chưa liên kết với hàng hóa nào trên KiotViet;    ${ma_dh_kv}
         exit for loop if   '${check}'=='True'
         sleep    15s
-        run keyword if    '${i}'=='3'   failure occurred
+        run keyword if    '${i}'=='3'   Không tìm thấy đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, Lazada, Shopee, Sendo
     END
 
 Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV
@@ -341,7 +338,7 @@ Tìm hoá đơn lỗi trên popup Sync hoá đơn
         ${check}    run keyword and return status    Tìm hoá đơn lỗi theo mã hoá đơn    ${invoice_code}
         exit for loop if    ${check}
         sleep    15s
-        run keyword if    '${i}'=='4'    failure occurred
+        run keyword if    '${i}'=='4'    KHông tìm thấy hoá đơn lỗi trên popup sync hoá đơn
     END
 
 Kiểm tra thông tin hoá đơn trên Kiotviet
@@ -405,6 +402,7 @@ Kiểm tra thông tin đơn hàng trên Kiotviet
     ...     ${list_giam_gia_san_pham}
     ...     ${list_gia_ban_san_pham}
     ...     ${list_thanh_tien}
+    execute javascript      window.scroll(0, 600)
     Kiểm tra tổng số lượng của đơn hàng             ${tong_so_luong}
     Kiểm tra tổng tiền hàng của đơn hàng            ${tong_tien_hang}
     Kiểm tra giảm giá của đơn hàng                  ${giam_gia}
@@ -426,7 +424,7 @@ Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng
         ${check}    run keyword and return status    tìm kiếm đơn đặt hàng lỗi theo mã đặt hàng   ${invoice_code}
         exit for loop if    ${check}
         sleep    15s
-        run keyword if    '${i}'=='4'    failure occurred
+        run keyword if    '${i}'=='4'    Không tìm thấy đơn đặt hàng lỗi trên popup sync đơn hàng
     END
     [Return]
 
@@ -479,3 +477,10 @@ Xoá liên kết hàng hoá
     [Arguments]     ${ten_san_pham_tren_san}
     Đi đến 'Thiết lập cửa hàng'
     xoá hàng hoá liên kết trên sàn và KV    Shopee    ${shopee_shop}    ${ten_san_pham_tren_san}
+
+Teardown cho Tạo đơn hàng và Hoá đơn
+    [Arguments]    ${ma_hd_kv}    ${ma_dh_kv}
+    Delete invoice by invoice code    ${ma_hd_kv}
+    Delete order frm Order code    ${ma_dh_kv}
+    Bật lại chức năng tự động chọn click đã chuyển hoàn
+    close all browsers
