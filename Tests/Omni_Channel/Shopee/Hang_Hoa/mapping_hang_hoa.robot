@@ -32,7 +32,6 @@ Tự động mapping hàng hoá nếu trùng SKU
     Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá     ${shopee_shop}    ${ten_san_pham_tren_san_case1}    ${ten_san_pham_tren_KV_case1}
     [Teardown]    RUN KEYWORDS    Xoá liên kết hàng hoá và tắt tự động mapping hàng hoá      ${ten_san_pham_tren_san_case1}    ${ten_san_pham_tren_KV_case1}      ${ma_san_pham_tren_KV_case1}
                   ...    AND    close all browsers
-
 *** Keywords ***
 Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV
     [Arguments]    ${ten_san_pham_tren_san}

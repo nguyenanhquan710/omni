@@ -109,7 +109,7 @@ Kiểm tra thông tin trên phiếu đặt hàng
     ${tong_cong}        evaluate    ${tong_tien_hang}-${giam_gia}
     Kiểm tra giá trị mã đặt hàng                    ${ma_dh_kv}
     Kiểm tra trạng thái đơn hàng                    ${trang_thai}
-    Kiểm tra giá trị người nhận                     ${ten_kh}
+    Kiểm tra giá trị người nhận                     ${ten_kh}${SPACE}
 #    Kiểm tra giá trị điện thoại                     ${dien_thoai}
     Kiểm tra giá trị địa chỉ                        ${dia_chi}
     Kiểm tra giá trị khu vực                        Việt Nam
