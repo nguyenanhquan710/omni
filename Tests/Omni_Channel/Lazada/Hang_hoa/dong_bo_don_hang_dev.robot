@@ -83,8 +83,9 @@ Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái can
                                                                             ...    trang_thai=Đã hủy
     [Teardown]    run keywords    Delete customer by Customer Code    ${ma_dh_kv}     AND    close all browsers
 
-Tạo hoá đơn trên KV
+Tạo hoá đơn trên KV với sản phẩm thường trạng thái ready_to_ship
     [Tags]      LZD    create_invoice_lazada_case1     song_chet_dev
+    [Setup]    Đăng nhập quản lý trên Kiotviet                              ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
     Mở menu cập nhật kết nối sàn giao dịch                                  ${lazada_shop}
@@ -93,12 +94,14 @@ Tạo hoá đơn trên KV
     Kiểm tra liên kết hàng hoá giữa sàn và KV                               ${ten_san_pham_KV_case1}    ${ten_san_pham_KV_case1}
     Tạo đơn đặt hàng trên sàn Lazada                                        ${ma_SKU_san_pham_tren_san_case1}    pending
     Chờ đến khi đơn hàng tạo thành công                                     ${ma_dh_kv}
-
+    Chuyển trạng thái đơn hàng                                              ${ma_SKU_san_pham_tren_san_case1}    ${list_don_gia_san_pham}     ready_to_ship
     Đi đến trang 'hoá đơn'
-
-    Kiểm tra thông tin trên phiếu đặt hàng    ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}    1
-    ...    ${list_don_gia_san_pham}    ${list_don_gia_san_pham}    ${list_don_gia_san_pham}
+    Tìm hoá đơn trên trang Hoá đơn                                          ${ma_hd_kv}
+    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                      Đang xử lý    Chờ xử lý
+    Kiểm tra thông tin hoá đơn trên Kiotviet                                ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}    1
+                                                                            ...    ${list_don_gia_san_pham}    ${list_don_gia_san_pham}    ${list_don_gia_san_pham}
     [Teardown]    Teardown cho tạo hoá đơn     ${ma_don_hang_kv}    ${ma_hoa_don_kv}    0986547896
+
 
 Đồng bộ đơn hàng thành công qua danh sách lỗi
     [Documentation]    CASE: Chưa có liên kết hàng hoá giữa hàng trên sàn LAZADA và KiotViet
@@ -127,6 +130,24 @@ Tạo hoá đơn trên KV
     [Teardown]    run keywords    Xoá liên kết hàng hoá    ${ten_san_pham_tren_san_case2}   AND    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
 *** Keywords ***
+Tìm hoá đơn trên trang Hoá đơn
+    [Arguments]    ${ma_hd_kv}
+    FOR     ${i}    IN RANGE    6
+        ${check}    run keyword and return status    Tìm kiếm hóa đơn theo mã hóa đơn    ${ma_hd_kv}
+        exit for loop if    '${check}'=='True'
+        run keyword if   '${i}'=='5'   Không tìm thấy mã hoá đơn
+        sleep   10s
+    END
+
+Kiểm tra trạng thái đơn hàng và trạng thái vận đơn
+    [Arguments]    ${trang_thai_don_hang}    ${trang_thai_van_don}
+    Kiểm tra trạng thái đơn hàng                                 ${trang_thai_don_hang}
+    Kiểm tra trạng thái giao trên hóa đơn                        ${trang_thai_van_don}
+
+Chờ đến khi tạo được hoá đơn
+    [Arguments]    ${ma_hd_kv}
+    Wait Until Keyword Succeeds    10x    30s    Assert invoice exist succeed    ${ma_hd_kv}
+
 Chờ đến khi hóa đơn thay đổi trạng thái đơn hàng
     [Arguments]    ${ma_hd_kv}     ${trang_thai}
     FOR     ${i}    IN RANGE    6
@@ -138,8 +159,8 @@ Chờ đến khi hóa đơn thay đổi trạng thái đơn hàng
     END
 
 Chuyển trạng thái đơn hàng
-    [Arguments]    ${order_number}      ${list_sku}    ${list_price}     ${ten_kh}   ${sdt}    ${dia_chi}    ${phuong_xa}   ${status}
-    Update status order Lazada    ${order_number}      ${list_sku}    ${list_price}     ${ten_kh}   ${sdt}    ${dia_chi}    ${phuong_xa}   ${status}
+    [Arguments]    ${list_sku}    ${list_price}    ${status}
+    Update status order Lazada    ${order_number}      ${list_sku}    ${list_price}     ${ten_kh}   ${dien_thoai}    ${dia_chi}    ${phuong_xa}   ${status}
 
 Chờ đến khi hoá đơn tạo thành công
 
@@ -147,6 +168,39 @@ Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
     ${check}    run keyword and return status    Wait Until Keyword Succeeds    6x    30s    Assert order exist succeed    ${ma_dh_kv}
     run keyword if    '${check}'=='False'    fail Không tạo đơn hàng thành công
+
+Kiểm tra thông tin hoá đơn trên Kiotviet
+    [Arguments]    ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}     ${list_so_luong_san_pham}     ${list_don_gia_san_pham}    ${list_giam_gia_san_pham}
+    ...     ${list_gia_ban_san_pham}     ${list_thanh_tien}    ${trang_thai}=Phiếu tạm
+    ${giam_gia}    evaluate    0
+    ${tong_so_luong}    evaluate    0
+    ${tong_tien_hang}   evaluate    0
+    ${length}   get length    ${list_so_luong_san_pham}
+    FOR    ${index}    IN RANGE    ${length}
+        ${tong_so_luong}    evaluate    ${tong_so_luong}+${list_so_luong_san_pham[${index}]}
+        ${tong_tien_hang}   evaluate    ${tong_tien_hang}+${list_gia_ban_san_pham[${index}]}*${list_so_luong_san_pham[${index}]}
+    END
+    ${tong_cong}        evaluate    ${tong_tien_hang}-${giam_gia}
+    Kiểm tra giá trị mã đặt hàng trên hóa đơn                    ${ma_dh_kv}
+    Kiểm tra giá trị tên khách hàng trên hóa đơn                 ${ma_kh}
+    Kiểm tra giá trị người nhận trên hóa đơn                     ${ten_kh}
+    Kiểm tra giá trị điện thoại trên hóa đơn                     ${dien_thoai}
+    Kiểm tra giá trị địa chỉ trên hóa đơn                        ${dia_chi}
+    Kiểm tra giá trị khu vực trên hóa đơn                        ${dia_chi}
+    Kiểm tra giá trị phường xã trên hóa đơn                      ${phuong_xa}
+    Kiểm tra danh sách hàng hóa trong đơn hàng trên hóa đơn
+    ...     ${list_ma_hang_tren_kv}
+    ...     ${list_ten_san_pham_tren_kv}
+    ...     ${list_so_luong_san_pham}
+    ...     ${list_don_gia_san_pham}
+    ...     ${list_giam_gia_san_pham}
+    ...     ${list_gia_ban_san_pham}
+    ...     ${list_thanh_tien}
+    Kiểm tra tổng số lượng của đơn hàng trên hóa đơn             ${tong_so_luong}
+    Kiểm tra tổng tiền hàng của đơn hàng trên hóa đơn            ${tong_tien_hang}
+    Kiểm tra giảm giá của đơn hàng trên hóa đơn                  ${giam_gia}
+    Kiểm tra tổng giá của đơn hàng trên hóa đơn                  ${tong_cong}
+    Kiểm tra số tiền khách đã trả của đơn hàng trên hóa đơn      0
 
 Kiểm tra thông tin trên phiếu đặt hàng
    [Arguments]    ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}    ${list_so_luong_san_pham}    ${list_don_gia_san_pham}
@@ -255,7 +309,7 @@ Kiểm tra thông tin hoá đơn
     Assert delivery info by invoice code until succeed    ${ma_hd_kv}     LAZADA     ${ten_kh}${SPACE}    0    ${dia_chi}    ${khu_vuc}    ${phuong_xa}   2    1
 
 Teardown cho tạo hoá đơn
-    [Arguments]    ${ma_dh_kv}    ${ma_hd_kv}    ${dien_thoai}
+    [Arguments]    ${ma_dh_kv}    ${ma_hd_kv}
     Delete invoice by invoice code    ${ma_hd_kv}
     Delete order frm Order code    ${ma_dh_kv}
     ${get_id_kh}   ${get_ma_kh}    Get customer id and code by number phone thr API   ${dien_thoai}
