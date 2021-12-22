@@ -17,7 +17,9 @@ $includeTags += " --include " + $tags
 #     $includeTags += " --include " + $t
 # }
 
-pip install robotframework-stringformat==0.1.7
+${install} = "pip install robotframework-stringformat==0.1.7"
+Write-Host $install
+Invoke-Expression -Command $install
 
 ${preRunning} = "E:\Automation-Xteam\mypython\Scripts\activate.ps1"
 Write-Host $preRunning
