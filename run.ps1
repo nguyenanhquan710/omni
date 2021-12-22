@@ -17,7 +17,7 @@ $includeTags += " --include " + $tags
 #     $includeTags += " --include " + $t
 # }
 
-${preRunning} = "pip install -r .\requirement.txt"
+${preRunning} = "pip install -r requirements.txt"
 Write-Host $preRunning
 Invoke-Expression -Command $preRunning
 
