@@ -9,6 +9,7 @@ Library           ../Common/Lib/authorize.py
 ${endpoint_shopee_tool}     https://kvpos.com:57723
 ${endpoint_shopee}       /shopees
 ${endpoint_product_shopee}    /omnichannel/getproductbychannelid?ChannelId={0}&BranchId={1}&channelType=2
+${endpoint_product_shopee_sample}       /omnichannel/getproductbychannelid?ChannelId={{channel_id}}&BranchId={{breand_id}}&channelType=2
 ${endpoint_add_product_shopee}    /omnichannel/addproductandmapping?kvuniqueparam=2020
 ${endpoint_delete_mapping}    /omnichannel/deleteProductMapping?kvuniqueparam=2020
 ${endpoint_mapping_shopee}      /omnichannel/mappingproducts?kvuniqueparam=2020
@@ -23,7 +24,10 @@ Get item id, parent item id and item sku in Shopee by Shopee Product Sku thr API
     [Arguments]     ${input_shopee}    ${input_product}
     Log    ${input_product}
     ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
-    ${endpoint_product_shopee}      StringFormat.Format String     ${endpoint_product_shopee}    ${get_shopee_channel_id}   ${BRANCH_ID}
+    ${get_shopee_channel_id}    catenate    ${get_shopee_channel_id}
+    ${BRANCH_ID}                catenate    ${BRANCH_ID}
+    ${endpoint_product_shopee}      replace string        ${endpoint_product_shopee}   {0}   ${get_shopee_channel_id}
+    ${endpoint_product_shopee}      replace string        ${endpoint_product_shopee}   {1}   ${BRANCH_ID}
     ${get_resp}   Get Request and return body    ${endpoint_product_shopee}
     ${get_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemSku=='${input_product}')].ItemId
     ${get_parent_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemSku=='${input_product}')].ParentItemId
@@ -116,8 +120,8 @@ Create order Shopee
 Get shopee channel id and identitykey id thr API
     [Arguments]     ${input_shopee}
     ${get_resp}     Get Request and return body    ${endpoint_shopee}
-    ${jsonpath_identityke_id}    StringFormat.Format String    $..Data[?(@.Name=='{0}')].IdentityKey    ${input_shopee}
-    ${jsonpath_shopee_id}    StringFormat.Format String    $..Data[?(@.Name=='{0}')].Id    ${input_shopee}
+    ${jsonpath_identityke_id}    Catenate    $..Data[?(@.Name=='${input_shopee}')].IdentityKey    #${input_shopee}
+    ${jsonpath_shopee_id}    Catenate    $..Data[?(@.Name=='${input_shopee}')].Id    #${input_shopee}
     ${get_identitykey_id}    Get data from response json     ${get_resp}   ${jsonpath_identityke_id}
     ${get_shopee_channel_id}    Get data from response json     ${get_resp}   ${jsonpath_shopee_id}
     Return From Keyword    ${get_shopee_channel_id}     ${get_identitykey_id}
