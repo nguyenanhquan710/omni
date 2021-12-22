@@ -17,8 +17,11 @@ $includeTags += " --include " + $tags
 #     $includeTags += " --include " + $t
 # }
 
-${preRunning} = "E:\Automation-Xteam\mypython\Scripts\activate"
+pip install robotframework-stringformat==0.1.7
+
+${preRunning} = "E:\Automation-Xteam\mypython\Scripts\activate.ps1"
 Write-Host $preRunning
+Invoke-Expression -Command $preRunning
 E:\Automation-Xteam\mypython\Scripts\activate.ps1
 
 ${command1} = "pabot --processes 5 -d "+ $report+" -r "+$report_file+" -l log_"+$report_file+" --variable env:"+$env+$includeTags+" Tests/"
