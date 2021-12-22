@@ -1405,7 +1405,7 @@ Get info and validate order combine - orders have promotion
 
 Assert order exist succeed
     [Arguments]    ${input_ma_dh}
-    ${jsonpath_id_order}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
+    ${jsonpath_id_order}    catenate    $..Data[?(@.Code == '${input_ma_dh}')].Id
     ${get_id_order}    Get data from API    ${endpoint_order}    ${jsonpath_id_order}
     Should Not Be Equal As Numbers    ${get_id_order}     0
 
