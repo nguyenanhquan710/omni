@@ -3,8 +3,7 @@ Suite Setup       Get BearerToken as suite variable    admin
 Force Tags        INIT
 Resource          ../Sources/hanghoa.robot
 Resource          ../../../config/env_product/envi.robot
-Library           String.py
-*** Variables ***
+
 *** Test Cases ***
 Tạo thư mục auto test cho shop
     [Documentation]    note: CHỈ CHẠY 1 LẦN Ở shop mới chưa có sản phẩm, nếu đã có sản phẩm trên shop đó rồi TC sẽ fail vì không tạo đc hàng hoá
@@ -27,10 +26,16 @@ Tạo mới hàng hoá thường trên KV case đồng bộ tồn kho và giá
     [Tags]    Prepare    dev    live
     [Template]    Tạo hàng hoá KV trên trang Danh mục qua API
     #   mã hh                               tên sp                                          nhóm          giá bán       giá vốn         tồn kho
-    SP3534596       AUTOinventoryCase1           auto_test        99939                    0        129    #shopee
-    SP909887672      AUTOinventoryCaseLazada        auto_test       314938                 0        303      #lzd
-    SP909887675      AUTOinventoryCaseSendo         auto_test       250000                 0        250         #sendo
-    SP909887673      AUTOinventoryCaseTiki          auto_test       249953                 0        282     #tiki
+    SP3534597           AUTOTLGBcase1                   auto_test           71000                  0        200    #shopee
+    SP3534596           AUTOinventoryCase1              auto_test           99939                  0        129    #shopee
+    SP909887672         AUTOinventoryCaseLazada         auto_test           314938                 0        303      #lzd
+    SP909887671         AUTOTLGBcaseLazada              auto_test           131000                 0        220
+    SP909887675         AUTOinventoryCaseSendo          auto_test           250000                 0        250         #sendo
+    SP909887676         AUTOTLGBcaseSendo               auto_test           250000                 0        260
+    SP909887673         AUTOinventoryCaseTiki           auto_test           249953                 0        282     #tiki
+    SP909887674         AUTOTLGBcaseTiki                auto_test           297000                 0        550
+
+
 Tạo mới hàng hoá imei trên KV case tạo đơn hàng và hoá đơn
     [Documentation]    note: CHỈ CHẠY 1 LẦN Ở shop mới chưa có sản phẩm, nếu đã có sản phẩm trên shop đó rồi TC sẽ fail vì không tạo đc hàng hoá
     ...       do số lượng Imei cần tạo quá lớn, mà API nay chỉ tạo đc sản phẩm Imei mới với số lượng là 1, cần lên trên sàn nhập = tay
