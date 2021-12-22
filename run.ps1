@@ -17,7 +17,7 @@ $includeTags += " --include " + $tags
 #     $includeTags += " --include " + $t
 # }
 
-${preRunning} = "pip list"
+${preRunning} = "E:\Automation-Xteam\mypython\Scripts\activate"
 Write-Host $preRunning
 Invoke-Expression -Command $preRunning
 
