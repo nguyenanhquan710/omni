@@ -133,7 +133,7 @@ Change price sku in lazada client thr API by lazada product
     Return From Keyword     ${list_sku_sp_tren_san}
 
 Tạo đơn đặt hàng Lazada qua API
-    [Arguments]    ${list_sku_san_pham}    ${khu_vuc}=Việt Nam    ${ShippingFee}=0
+    [Arguments]    ${list_sku_san_pham}    ${oder_status}    ${khu_vuc}=Việt Nam    ${ShippingFee}=0
     ${rand_str}       generate random string    10
     ${rand_num}       generate random string    8    [NUMBERS]
     ${ten_kh}       catenate    AUTO_NAME_${rand_str}
@@ -144,7 +144,7 @@ Tạo đơn đặt hàng Lazada qua API
     ${order_number}     Generate Random String      5     [NUMBERS]
     ${data_item}      Create List
     FOR    ${index}      IN RANGE    ${length}
-         Append To List     ${data_item}     {"OrderItemId":"","Sku":"${list_sku_san_pham[${index}]}","ShippingType":"dropshipping","Status":"pending","ShipmentProvider":""}
+         Append To List     ${data_item}     {"OrderItemId":"","Sku":"${list_sku_san_pham[${index}]}","ShippingType":"dropshipping","Status":"${oder_status}","ShipmentProvider":""}
     END
     Log     ${data_item}
     ${data_item}    Convert List to String    ${data_item}
@@ -241,7 +241,7 @@ Get list order item id by order number thr API
     Return From Keyword    ${list_order_item_id}
 
 Update status order Lazada
-    [Arguments]      ${order_number}      ${list_sku}    ${list_price}     ${ten_kh}   ${sdt}    ${dia_chi}   ${khu_vuc}    ${phuong_xa}   ${status}
+    [Arguments]      ${order_number}      ${list_sku}    ${list_price}     ${ten_kh}   ${sdt}    ${dia_chi}    ${phuong_xa}   ${status}       ${khu_vuc}=Việt Nam
     ${get_oder_id}   ${get_shipping_id}    ${get_billing_id}   Get order id, address shipping id and address billing id by order number thr API    ${order_number}
     ${list_order_item_id}     Get list order item id by order number thr API    ${order_number}    ${list_sku}
     ${get_cur}    Get Current Date     result_format=%Y-%m-%d
