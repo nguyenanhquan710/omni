@@ -735,8 +735,9 @@ Get list quantity and gia tri quy doi frm additional invoice code
 
 Get invoice id
     [Arguments]    ${invoice_code}
-    ${jsonpath_id_hd}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${invoice_code}
-    ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
+    ${jsonpath_id_hd}    catenate    $..Data[?(@.Code == ' ${invoice_code}')].Id
+    ${BRANCH_ID}    catenate    ${BRANCH_ID}
+    ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    {0}   ${BRANCH_ID}
     ${get_id_hd}    Get data from API    ${endpoint_hoadon_by_branch}    ${jsonpath_id_hd}
     Return From Keyword    ${get_id_hd}
 
@@ -1015,7 +1016,7 @@ Assert invoice exist succeed
 
 Get invoice omni id
     [Arguments]    ${invoice_code}
-    ${jsonpath_id_hd}    StringFormat.Format String    $..Data[?(@.Code=='{0}')].Id    ${invoice_code}
+    ${jsonpath_id_hd}    catenate    $..Data[?(@.Code=='${invoice_code}')].Id
     ${get_id_hd}    Get data from API    ${endpoint_invoice_omni}    ${jsonpath_id_hd}
     Return From Keyword    ${get_id_hd}
 

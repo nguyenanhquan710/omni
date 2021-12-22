@@ -113,8 +113,8 @@ Get order detail info with multi products
 Get order info incase discount by order code
     [Arguments]    ${input_ma_dh}
     [Timeout]    3 minutes
-    ${jsonpath_ghichu}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Description    ${input_ma_dh}
-    ${jsonpath_id_dh}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
+    ${jsonpath_ghichu}    catenate    $..Data[?(@.Code == '${input_ma_dh}')].Description
+    ${jsonpath_id_dh}    catenate    $..Data[?(@.Code == '${input_ma_dh}')].Id
     ${get_id_dh}    Get data from API    ${endpoint_order}    ${jsonpath_id_dh}
     ${endpoint_orderdetail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_dh}
     ${get_resp}    Get Request and return body    ${endpoint_orderdetail}
