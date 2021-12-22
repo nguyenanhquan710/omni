@@ -37,7 +37,7 @@ Import serial numbers
     ${resp3}=    Post Request    ali    /purchaseOrders    data=${data_str}    headers=${headers1}
     sleep    3 s
     Log    ${resp3.request.body}
-    Log    ${resp3.json()}
+#    Log    ${resp3.json()}
     Should Be Equal As Strings    ${resp3.status_code}    200
 
 import Lot for prd

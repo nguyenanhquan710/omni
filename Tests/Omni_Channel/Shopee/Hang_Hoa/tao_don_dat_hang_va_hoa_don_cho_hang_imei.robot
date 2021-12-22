@@ -315,4 +315,4 @@ Tạo đơn đặt hàng trên sàn shopee
     set test variable   ${dia_chi}      ${dia_chi}
     set test variable   ${phuong_xa}    ${phuong_xa}
     set test variable   ${ma_hd_kv}     HDSPE_${get_ma_dh_shopee}
-    log to console      ${ma_dh_kv}
+    log to console     Check mã đơn hàng  ${ma_dh_kv}

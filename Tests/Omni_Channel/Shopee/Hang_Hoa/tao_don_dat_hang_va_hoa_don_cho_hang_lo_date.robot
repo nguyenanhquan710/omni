@@ -26,18 +26,6 @@ ${ten_san_pham_tren_san_case_lodate}                    Sữa rửa mặt 146887
 @{list_giam_gia_san_pham_case_lodate}                   0
 @{list_gia_ban_san_pham_case_lodate}                    30000
 @{list_thanh_tien_case_lodate}                          30000
-# case 2 tạo đơn đặt hàng imie
-${ten_san_pham_tren_san_case_Imei}                      tất chân cho bé nam
-@{list_sku_san_pham_tren_san_case_Imei}                 SKU94410281
-########### check thông tin tạo đơn hàng case Imei
-@{list_ma_hang_tren_kv_case_Imei}                       hangimei4788    # Chú ý số lượng tồn kho hàng imie
-@{list_ten_san_pham_tren_kv_case_Imei}                  tạo đơn hàng imei auto case oder hoặc invoces
-@{list_so_luong_san_pham_case_Imei}                     1
-@{list_don_gia_san_pham_case_Imei}                      25000
-@{list_giam_gia_san_pham_case_Imei}                     0
-@{list_gia_ban_san_pham_case_Imei}                      25000
-@{list_thanh_tien_case_Imei}                            25000
-
 *** Test Cases ***
 Tạo đơn đặt hàng trên sàn Shopee với hàng lodate
     [Documentation]    TẠO ĐƠN ĐẶT HÀNG
@@ -420,4 +408,4 @@ Tạo đơn đặt hàng trên sàn shopee
     set test variable   ${dia_chi}      ${dia_chi}
     set test variable   ${phuong_xa}    ${phuong_xa}
     set test variable   ${ma_hd_kv}     HDSPE_${get_ma_dh_shopee}
-    log to console      ${ma_dh_kv}
+    log to console     Check mã đơn hàng  ${ma_dh_kv}

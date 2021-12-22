@@ -214,7 +214,7 @@ Import serial numbers in dev env
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
     ${resp3}=    Post Request    ali    /purchaseOrders    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
-    Log    ${resp3.json()}
+#    Log    ${resp3.json()}
     Should Be Equal As Strings    ${resp3.status_code}    200
 
 Add HH co trong luong thr API
