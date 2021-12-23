@@ -1,5 +1,5 @@
 *** Variables ***
-${browser}                  chrome    #headlesschrome
+${browser}                  headlesschrome
 ${web_url}                  https://autotmdt01.kvpos.com:59923/man/
 ${account}                  admin
 ${password}                 123

@@ -10,11 +10,11 @@ Resource           ../../../../Web/KiotViet/Giao_dich/hoa_don.robot
 Suite Setup           Get BearerToken as suite variable    admin
 Suite Teardown        Close all browsers
 *** Variables ***
-&{list_sanpham_case_oder}    GHDCB002=90000     #  => NOTE: nếu kiểm tra thấy đơn hàng về trong đơn hàng lỗi, kiểm tra số lượng tồn kho
+#  => NOTE: nếu kiểm tra thấy đơn hàng về trong đơn hàng lỗi, kiểm tra số lượng tồn kho
 @{ten_san_pham_KV_case1}     auto LZD CREATE ODER Bộ mỹ phẩm 04
 @{ma_SKU_san_pham_tren_san_case1}     BSH
 @{list_ma_hang_tren_kv}    GHDCB002
-@{list_ten_san_pham_tren_kv}    auto LZD CREATE ODER Bộ mỹ phẩm 04
+@{list_ten_san_pham_tren_kv}    auto LZD CREATE ODER Bộ mỹ phẩm 0423
 @{list_so_luong_san_pham}    2
 @{list_don_gia_san_pham}     90000
 @{list_trang_thai_van_don}   ready_to_ship    shipped    #
@@ -26,9 +26,9 @@ ${ten_san_pham_KV_case2}    orderERORcase2 sản phẩm tạo đơn đặt hàng
 *** Test Cases ***
 Tạo hàng hoá trên KV cho testcase chạy lần đầu tại môi trường mới
     [Tags]    SET_PREPARE
-    Tạo hàng hoá KV trên trang Danh mục qua API     @{list_ten_san_pham_tren_kv}[0]    ${list_ma_hang_tren_kv}[0]    auto_test    90000    70000    9999
+    Tạo hàng hoá KV trên trang Danh mục qua API     GHDCB002    auto LZD CREATE ODER Bộ mỹ phẩm 0423       auto_test    90000    70000    9999
 
-Tạo đơn đặt hàng trên KV với sản phẩm thường
+Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái pending
     [Tags]      create_oder_lazada_case1     song_chet_dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                              ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
@@ -37,7 +37,7 @@ Tạo đơn đặt hàng trên KV với sản phẩm thường
     Bật tính năng đồng bộ đơn hàng
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Kiểm tra liên kết hàng hoá giữa sàn và KV                               ${ten_san_pham_KV_case1}    ${ten_san_pham_KV_case1}
-    Tạo đơn đặt hàng trên sàn Lazada                                        ${ma_SKU_san_pham_tren_san_case1}
+    Tạo đơn đặt hàng trên sàn Lazada                                        ${ma_SKU_san_pham_tren_san_case1}    pending
     Chờ đến khi đơn hàng tạo thành công                                     ${ma_dh_kv}
     Đi đến trang 'đặt hàng'
     Tìm đơn hàng vừa đặt trên trang Giao dịch đặt hàng                      ${ma_dh_kv}
@@ -45,22 +45,63 @@ Tạo đơn đặt hàng trên KV với sản phẩm thường
                                                                             ...    ${list_don_gia_san_pham}    ${list_don_gia_san_pham}    ${list_don_gia_san_pham}
     [Teardown]    run keywords    Delete customer by Customer Code    ${ma_dh_kv}     AND    close all browsers
 
-Tạo hoá đơn trên KV
-    [Tags]      LZD    create_invoice_lazada_case1     song_chet_dev
+Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái packed
+    [Tags]      create_oder_lazada_case2     dev    system
+    [Setup]    Đăng nhập quản lý trên Kiotviet                              ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
     Mở menu cập nhật kết nối sàn giao dịch                                  ${lazada_shop}
     Bật tính năng đồng bộ đơn hàng
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Kiểm tra liên kết hàng hoá giữa sàn và KV                               ${ten_san_pham_KV_case1}    ${ten_san_pham_KV_case1}
-    Tạo đơn đặt hàng trên sàn Lazada                                        ${ma_SKU_san_pham_tren_san_case1}
+    Tạo đơn đặt hàng trên sàn Lazada                                        ${ma_SKU_san_pham_tren_san_case1}    packed
     Chờ đến khi đơn hàng tạo thành công                                     ${ma_dh_kv}
+    Đi đến trang 'đặt hàng'
+    Tìm đơn hàng vừa đặt trên trang Giao dịch đặt hàng                      ${ma_dh_kv}
+    Kiểm tra thông tin trên phiếu đặt hàng                                  ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}    1
+                                                                            ...    ${list_don_gia_san_pham}    ${list_don_gia_san_pham}    ${list_don_gia_san_pham}
+    [Teardown]    run keywords    Delete customer by Customer Code    ${ma_dh_kv}     AND    close all browsers
 
+Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái canceled
+    [Tags]      create_oder_lazada_case3     dev    system
+    [Setup]    Đăng nhập quản lý trên Kiotviet                              ${web_url}    ${account}    ${password}
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
+    Mở menu cập nhật kết nối sàn giao dịch                                  ${lazada_shop}
+    Bật tính năng đồng bộ đơn hàng
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
+    Kiểm tra liên kết hàng hoá giữa sàn và KV                               ${ten_san_pham_KV_case1}    ${ten_san_pham_KV_case1}
+    Tạo đơn đặt hàng trên sàn Lazada                                        ${ma_SKU_san_pham_tren_san_case1}    pending
+    Chờ đến khi đơn hàng tạo thành công                                     ${ma_dh_kv}
+    Chuyển trạng thái đơn hàng                                              ${order_number}    ${ma_SKU_san_pham_tren_san_case1}    ${list_don_gia_san_pham}
+                                                                            ...    ${ten_kh}   ${dien_thoai}    ${dia_chi}    ${phuong_xa}   canceled
+    Đi đến trang 'đặt hàng'
+    Chọn filter 'Đã hủy'
+    Chờ đến khi hóa đơn thay đổi trạng thái đơn hàng                        ${ma_dh_kv}     Đã hủy
+    Kiểm tra thông tin trên phiếu đặt hàng                                  ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}    1
+                                                                            ...    ${list_don_gia_san_pham}    ${list_don_gia_san_pham}    ${list_don_gia_san_pham}
+                                                                            ...    trang_thai=Đã hủy
+    [Teardown]    run keywords    Delete customer by Customer Code    ${ma_dh_kv}     AND    close all browsers
+
+Tạo hoá đơn trên KV với sản phẩm thường trạng thái ready_to_ship
+    [Tags]      LZD    create_invoice_lazada_case1     song_chet_dev
+    [Setup]    Đăng nhập quản lý trên Kiotviet                              ${web_url}    ${account}    ${password}
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
+    Mở menu cập nhật kết nối sàn giao dịch                                  ${lazada_shop}
+    Bật tính năng đồng bộ đơn hàng
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
+    Kiểm tra liên kết hàng hoá giữa sàn và KV                               ${ten_san_pham_KV_case1}    ${ten_san_pham_KV_case1}
+    Tạo đơn đặt hàng trên sàn Lazada                                        ${ma_SKU_san_pham_tren_san_case1}    pending
+    Chờ đến khi đơn hàng tạo thành công                                     ${ma_dh_kv}
+    Chuyển trạng thái đơn hàng                                              ${ma_SKU_san_pham_tren_san_case1}    ${list_don_gia_san_pham}     ready_to_ship
     Đi đến trang 'hoá đơn'
-
-    Kiểm tra thông tin trên phiếu đặt hàng    ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}    1
-    ...    ${list_don_gia_san_pham}    ${list_don_gia_san_pham}    ${list_don_gia_san_pham}
+    Tìm hoá đơn trên trang Hoá đơn                                          ${ma_hd_kv}
+    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                      Đang xử lý    Chờ xử lý
+    Kiểm tra thông tin hoá đơn trên Kiotviet                                ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}    1
+                                                                            ...    ${list_don_gia_san_pham}    ${list_don_gia_san_pham}    ${list_don_gia_san_pham}
     [Teardown]    Teardown cho tạo hoá đơn     ${ma_don_hang_kv}    ${ma_hoa_don_kv}    0986547896
+
 
 Đồng bộ đơn hàng thành công qua danh sách lỗi
     [Documentation]    CASE: Chưa có liên kết hàng hoá giữa hàng trên sàn LAZADA và KiotViet
@@ -89,12 +130,77 @@ Tạo hoá đơn trên KV
     [Teardown]    run keywords    Xoá liên kết hàng hoá    ${ten_san_pham_tren_san_case2}   AND    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
 *** Keywords ***
+Tìm hoá đơn trên trang Hoá đơn
+    [Arguments]    ${ma_hd_kv}
+    FOR     ${i}    IN RANGE    6
+        ${check}    run keyword and return status    Tìm kiếm hóa đơn theo mã hóa đơn    ${ma_hd_kv}
+        exit for loop if    '${check}'=='True'
+        run keyword if   '${i}'=='5'   Không tìm thấy mã hoá đơn
+        sleep   10s
+    END
+
+Kiểm tra trạng thái đơn hàng và trạng thái vận đơn
+    [Arguments]    ${trang_thai_don_hang}    ${trang_thai_van_don}
+    Kiểm tra trạng thái đơn hàng                                 ${trang_thai_don_hang}
+    Kiểm tra trạng thái giao trên hóa đơn                        ${trang_thai_van_don}
+
+Chờ đến khi tạo được hoá đơn
+    [Arguments]    ${ma_hd_kv}
+    Wait Until Keyword Succeeds    10x    30s    Assert invoice exist succeed    ${ma_hd_kv}
+
+Chờ đến khi hóa đơn thay đổi trạng thái đơn hàng
+    [Arguments]    ${ma_hd_kv}     ${trang_thai}
+    FOR     ${i}    IN RANGE    6
+        run keyword and ignore error    Tìm kiếm đơn hàng theo mã phiếu đặt    ${ma_hd_kv}
+        ${status}    ${result}  run keyword and ignore error    Kiểm tra trạng thái đơn hàng     ${trang_thai}
+        exit for loop if    '${status}'=='PASS'
+        run keyword if    ${i}==5   fail    ${result}
+        sleep   10s
+    END
+
 Chuyển trạng thái đơn hàng
+    [Arguments]    ${list_sku}    ${list_price}    ${status}
+    Update status order Lazada    ${order_number}      ${list_sku}    ${list_price}     ${ten_kh}   ${dien_thoai}    ${dia_chi}    ${phuong_xa}   ${status}
+
+Chờ đến khi hoá đơn tạo thành công
 
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
     ${check}    run keyword and return status    Wait Until Keyword Succeeds    6x    30s    Assert order exist succeed    ${ma_dh_kv}
     run keyword if    '${check}'=='False'    fail Không tạo đơn hàng thành công
+
+Kiểm tra thông tin hoá đơn trên Kiotviet
+    [Arguments]    ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}     ${list_so_luong_san_pham}     ${list_don_gia_san_pham}    ${list_giam_gia_san_pham}
+    ...     ${list_gia_ban_san_pham}     ${list_thanh_tien}    ${trang_thai}=Phiếu tạm
+    ${giam_gia}    evaluate    0
+    ${tong_so_luong}    evaluate    0
+    ${tong_tien_hang}   evaluate    0
+    ${length}   get length    ${list_so_luong_san_pham}
+    FOR    ${index}    IN RANGE    ${length}
+        ${tong_so_luong}    evaluate    ${tong_so_luong}+${list_so_luong_san_pham[${index}]}
+        ${tong_tien_hang}   evaluate    ${tong_tien_hang}+${list_gia_ban_san_pham[${index}]}*${list_so_luong_san_pham[${index}]}
+    END
+    ${tong_cong}        evaluate    ${tong_tien_hang}-${giam_gia}
+    Kiểm tra giá trị mã đặt hàng trên hóa đơn                    ${ma_dh_kv}
+    Kiểm tra giá trị tên khách hàng trên hóa đơn                 ${ma_kh}
+    Kiểm tra giá trị người nhận trên hóa đơn                     ${ten_kh}
+    Kiểm tra giá trị điện thoại trên hóa đơn                     ${dien_thoai}
+    Kiểm tra giá trị địa chỉ trên hóa đơn                        ${dia_chi}
+    Kiểm tra giá trị khu vực trên hóa đơn                        ${dia_chi}
+    Kiểm tra giá trị phường xã trên hóa đơn                      ${phuong_xa}
+    Kiểm tra danh sách hàng hóa trong đơn hàng trên hóa đơn
+    ...     ${list_ma_hang_tren_kv}
+    ...     ${list_ten_san_pham_tren_kv}
+    ...     ${list_so_luong_san_pham}
+    ...     ${list_don_gia_san_pham}
+    ...     ${list_giam_gia_san_pham}
+    ...     ${list_gia_ban_san_pham}
+    ...     ${list_thanh_tien}
+    Kiểm tra tổng số lượng của đơn hàng trên hóa đơn             ${tong_so_luong}
+    Kiểm tra tổng tiền hàng của đơn hàng trên hóa đơn            ${tong_tien_hang}
+    Kiểm tra giảm giá của đơn hàng trên hóa đơn                  ${giam_gia}
+    Kiểm tra tổng giá của đơn hàng trên hóa đơn                  ${tong_cong}
+    Kiểm tra số tiền khách đã trả của đơn hàng trên hóa đơn      0
 
 Kiểm tra thông tin trên phiếu đặt hàng
    [Arguments]    ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}    ${list_so_luong_san_pham}    ${list_don_gia_san_pham}
@@ -139,8 +245,8 @@ Kiểm tra liên kết hàng hoá giữa sàn và KV
     END
 
 Tạo đơn đặt hàng trên sàn Lazada
-    [Arguments]    ${list_sku_san_pham}
-    ${info}     Tạo đơn đặt hàng Lazada qua API     ${list_sku_san_pham}
+    [Arguments]    ${list_sku_san_pham}    ${oder_status}
+    ${info}     Tạo đơn đặt hàng Lazada qua API     ${list_sku_san_pham}    ${oder_status}
     ${order_number}     get from dictionary    ${info}     ma_dh_lazada
     ${ten_kh}               get from dictionary    ${info}     ten_kh
     ${dien_thoai}           get from dictionary    ${info}     dien_thoai
@@ -155,6 +261,8 @@ Tạo đơn đặt hàng trên sàn Lazada
     set test variable    ${phuong_xa}    ${phuong_xa}
     set test variable    ${ma_hd_kv}     ${ma_hoa_don_kv}
     set test variable    ${ten_kh}       ${ten_kh}
+    set test variable    ${order_number}    ${order_number}
+    log to console       check mã đơn hàng ${ma_dh_kv}
 
 Tìm đơn hàng vừa đặt trên trang Giao dịch đặt hàng
     [Arguments]    ${ma_phieu_dat_hang}
@@ -165,11 +273,7 @@ Tìm đơn hàng vừa đặt trên trang Giao dịch đặt hàng
         run keyword if    '${i}'=='3'    Không Tìm thấy đơn hàng nào trên trang đặt hàng
     END
 
-Kiểm tra thông tin khách hàng
-    [Arguments]    ${ma_dh_kv}    ${ten_kh}    ${dia_chi}    ${khu_vuc}    ${phuong_xa}
-    Assert delivery info by order code until succeed    ${ma_dh_kv}    LAZADA    ${ten_kh}${SPACE}    ${dia_chi}    ${khu_vuc}    ${phuong_xa}
-
-Xoá khách hàng cũ
+Xoá khách hàng
     [Arguments]    ${dien_thoai}
     Delete customer by phone number thr API      ${dien_thoai}
 
@@ -205,7 +309,7 @@ Kiểm tra thông tin hoá đơn
     Assert delivery info by invoice code until succeed    ${ma_hd_kv}     LAZADA     ${ten_kh}${SPACE}    0    ${dia_chi}    ${khu_vuc}    ${phuong_xa}   2    1
 
 Teardown cho tạo hoá đơn
-    [Arguments]    ${ma_dh_kv}    ${ma_hd_kv}    ${dien_thoai}
+    [Arguments]    ${ma_dh_kv}    ${ma_hd_kv}
     Delete invoice by invoice code    ${ma_hd_kv}
     Delete order frm Order code    ${ma_dh_kv}
     ${get_id_kh}   ${get_ma_kh}    Get customer id and code by number phone thr API   ${dien_thoai}

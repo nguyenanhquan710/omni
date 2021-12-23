@@ -88,7 +88,7 @@ Lấy nội dung thông tin trên 'Lịch sử thao tác' theo tên nhân viên
     [Return]    ${noi_dung_bang_lstt}
 
 *** Variables ***
-${url_lich_su_thao_tac}                             https://autotmdt59910.kvpos.com:59923/man/#/AuditTrail
+${url_lich_su_thao_tac}                             ${web_url}/#/AuditTrail
 ${textbox_tim_kiem}                                 //input[@placeholder="Nhập từ khóa"]
 ${table_thong_tin}                                  //table[@role="treegrid"]
 ${table_chuc_nang}                                  //*[@id="grdLogs"]//tr{}/td[3]      # dòng chứa thông tin được lưu lại trên lịch sử thao tác
