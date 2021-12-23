@@ -166,16 +166,16 @@ Tạo hoá đơn với hàng lodate trạng thái Shipped -To confirm receive
     Kiểm tra liên kết hàng hoá giữa sàn và KV                                   ${ten_san_pham_tren_san_case_lodate}    ${list_ten_san_pham_tren_kv_case_lodate}[0]
     Tạo đơn đặt hàng trên sàn shopee                                            ${shopee_shop}     ${list_sku_san_pham_tren_san_case_lodate}     ${list_so_luong_san_pham_case_lodate}    ${list_don_gia_san_pham_case_lodate}
     Chờ đến khi đơn hàng tạo thành công                                         ${ma_dh_kv}
-    Chuyển trạng thái đơn hàng                                                  ${shopee_shop}    ${ma_dh}    READY_TO_SHIP    LOGISTICS_REQUEST_CREATED
+    Chuyển trạng thái đơn hàng                                                  ${shopee_shop}          ${ma_dh}    READY_TO_SHIP    LOGISTICS_REQUEST_CREATED
     Đi đến trang 'hoá đơn'
     Tìm hoá đơn hàng lodate trên trang 'Hoá đơn'                                ${ma_hd_kv}
-    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                              Đang xử lý    Chờ xử lý
-    Thay đổi trạng thái hóa đơn                                                     ${shopee_shop}   ${ma_dh}   SHIPPED   LOGISTICS_DELIVERY_DONE
-    Chờ đến khi hóa đơn thay đổi trạng thái                                         ${ma_hd_kv}        Đang giao hàng
-    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                              Đang xử lý      Đang giao hàng
-    Thay đổi trạng thái hóa đơn                                                     ${shopee_shop}   ${ma_dh}       TO_CONFIRM_RECEIVE  LOGISTICS_READY
-    Chờ đến khi hóa đơn thay đổi trạng thái                                         ${ma_hd_kv}        Giao thành công
-    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                              Đang xử lý      Giao thành công
+    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                          Đang xử lý              Chờ xử lý
+    Thay đổi trạng thái hóa đơn                                                 ${shopee_shop}          ${ma_dh}   SHIPPED   LOGISTICS_READY
+    Chờ đến khi hóa đơn thay đổi trạng thái                                     ${ma_hd_kv}             Đang giao hàng
+    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                          Đang xử lý              Đang giao hàng
+    Thay đổi trạng thái hóa đơn                                                 ${shopee_shop}          ${ma_dh}       TO_CONFIRM_RECEIVE  LOGISTICS_DELIVERY_DONE
+    Chờ đến khi hóa đơn thay đổi trạng thái                                     ${ma_hd_kv}             Giao thành công
+    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                          Đang xử lý              Giao thành công
     Kiểm tra thông tin hoá đơn trên Kiotviet                                    ${list_ma_hang_tren_kv_case_lodate}    ${list_ten_san_pham_tren_kv_case_lodate}
                                                                                 ...    ${list_so_luong_san_pham_case_lodate}    ${list_don_gia_san_pham_case_lodate}    ${list_giam_gia_san_pham_case_lodate}
                                                                                 ...    ${list_gia_ban_san_pham_case_lodate}    ${list_thanh_tien_case_lodate}     	Đang xử lý
