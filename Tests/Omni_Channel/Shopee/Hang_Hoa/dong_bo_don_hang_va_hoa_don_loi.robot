@@ -36,6 +36,7 @@ Suite Teardown        Close all browsers
 @{list_ma_SKU_hang_hoa_tren_san_case_XNCH}                      SKU94410283
 @{list_ten_hang_hoa_tren_san_case_XNCH}                         Tất Da Chân Ngắn Cổ Cực Xinh 94410283
 @{list_ten_san_pham_tren_KV_case_XNCH}                          tự động xác nhận đơn đã chuyển hoàn auto case 124
+@{list_ma_hang_tren_kv_case_XNCH}                               autoXNdonChuyenHoan123
 @{list_so_luong_san_pham_case_XNCH}                             1
 @{list_don_gia_san_pham_case_XNCH}                              10000
 @{tong_tien_hang_case_XNCH}                                     10000
@@ -107,8 +108,8 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
     Tìm kiếm đơn hàng theo mã phiếu đặt                                                 ${ma_dh_kv}
     Kiểm tra thông tin đơn hàng trên Kiotviet                                           ${list_ma_hang_tren_kv_lodate}    ${list_ten_san_pham_tren_KV_lodate}
                                                                                         ...    ${list_so_luong_san_pham_lodate}    ${list_don_gia_san_pham_lodate}    0
-                                                                                        ...    ${tong_tien_hang_lodate}    ${tong_tien_hang_lodate}
-    [Teardown]    run keywords    Xoá liên kết hàng hoá    ${ten_san_pham_tren_san_case_lodate}    AND    Delete order frm Order code    ${ma_dh_kv}
+                                                                                        ...    ${list_don_gia_san_pham_lodate}    ${tong_tien_hang_lodate}
+    [Teardown]    run keywords    Xoá liên kết hàng hoá    ${list_ten_hang_hoa_tren_san_lodate}[0]    AND    Delete order frm Order code    ${ma_dh_kv}
                                                                                             ...    AND    close browser
 
 Đồng bộ đơn đặt hàng lỗi khi không đủ tồn cho hàng hoá thường
@@ -260,7 +261,7 @@ Không tự động xác nhận vân đơn đã chuyển hoàn
     Thay đổi trạng thái hóa đơn                                                     ${shopee_shop}   ${ma_dh}      CANCELLED    LOGISTICS_DELIVERY_FAILED
     Chờ đến khi hóa đơn thay đổi trạng thái                                         ${ma_hd_kv}        Đã chuyển hoàn
     Kiểm tra trạng thái giao trên hóa đơn                                           Đã chuyển hoàn
-    Kiểm tra thông tin đơn hàng trên Kiotviet                                       ${list_ma_SKU_hang_hoa_tren_san_case_XNCH}    ${list_ten_san_pham_tren_KV_case_XNCH}
+    Kiểm tra thông tin đơn hàng trên Kiotviet                                       ${list_ma_hang_tren_kv_case_XNCH}    ${list_ten_san_pham_tren_KV_case_XNCH}
                                                                                     ...    ${list_so_luong_san_pham_case_XNCH}    ${list_don_gia_san_pham_case_XNCH}    0
                                                                                     ...    ${tong_tien_hang_case_XNCH}    ${tong_tien_hang_case_XNCH}     trang_thai=Hoàn thành
     [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn                              ${ma_hd_kv}    ${ma_dh_kv}
@@ -410,8 +411,9 @@ Kiểm tra thông tin đơn hàng trên Kiotviet
 
 Tính số lượng đặt hàng
     [Arguments]    ${so_luong_old}
-    ${KH_dat}    Lấy số lượng hàng khách hàng đã đặt
+    ${status}    ${KH_dat}    run keyword and ignore error    Lấy số lượng hàng khách hàng đã đặt
     ${so_luong_old}    convert to integer    ${so_luong_old}
+    ${KH_dat}    set variable if   '${status}'=='FAIL'   0    ${KH_dat}
     ${KH_dat}     convert to integer    ${KH_dat}
     ${so_luong}    evaluate    ${so_luong_old}+${KH_dat}
     set test variable    ${so_luong}    ${so_luong}
