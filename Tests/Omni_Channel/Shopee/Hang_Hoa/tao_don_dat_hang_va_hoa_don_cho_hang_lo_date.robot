@@ -174,8 +174,8 @@ Tạo hoá đơn với hàng lodate trạng thái Shipped -To confirm receive
     Chờ đến khi hóa đơn thay đổi trạng thái                                         ${ma_hd_kv}        Đang giao hàng
     Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                              Đang xử lý      Đang giao hàng
     Thay đổi trạng thái hóa đơn                                                     ${shopee_shop}   ${ma_dh}       TO_CONFIRM_RECEIVE  LOGISTICS_READY
-    Chờ đến khi hóa đơn thay đổi trạng thái                                         ${ma_hd_kv}        Giao thành côn
-    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                              Đang xử lý      Giao thành côn
+    Chờ đến khi hóa đơn thay đổi trạng thái                                         ${ma_hd_kv}        Giao thành công
+    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                              Đang xử lý      Giao thành công
     Kiểm tra thông tin hoá đơn trên Kiotviet                                    ${list_ma_hang_tren_kv_case_lodate}    ${list_ten_san_pham_tren_kv_case_lodate}
                                                                                 ...    ${list_so_luong_san_pham_case_lodate}    ${list_don_gia_san_pham_case_lodate}    ${list_giam_gia_san_pham_case_lodate}
                                                                                 ...    ${list_gia_ban_san_pham_case_lodate}    ${list_thanh_tien_case_lodate}     	Đang xử lý
