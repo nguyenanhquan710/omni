@@ -260,7 +260,9 @@ Không tự động xác nhận vân đơn đã chuyển hoàn
     Kiểm tra trạng thái giao trên hóa đơn                                           Đang giao hàng
     Thay đổi trạng thái hóa đơn                                                     ${shopee_shop}   ${ma_dh}      CANCELLED    LOGISTICS_DELIVERY_FAILED
     Chờ đến khi hóa đơn thay đổi trạng thái                                         ${ma_hd_kv}        Đã chuyển hoàn
+    Kiểm tra trạng thái đơn hàng                                                    Hoàn thành
     Kiểm tra trạng thái giao trên hóa đơn                                           Đã chuyển hoàn
+    Kiểm tra mã chuyển hoàn trên hoá đơn Shopee                                     ${ma_dh}
     Kiểm tra thông tin hoá đơn trên Kiotviet                                        ${list_ma_hang_tren_kv_case_XNCH}    ${list_ten_san_pham_tren_KV_case_XNCH}
                                                                                     ...    ${list_so_luong_san_pham_case_XNCH}    ${list_don_gia_san_pham_case_XNCH}    0
                                                                                     ...    ${tong_tien_hang_case_XNCH}    ${tong_tien_hang_case_XNCH}
@@ -356,7 +358,6 @@ Kiểm tra thông tin hoá đơn trên Kiotviet
     ${tong_cong}        evaluate    ${tong_tien_hang}-${giam_gia}
     Kiểm tra giá trị mã đặt hàng trên hóa đơn                    ${ma_dh_kv}
     Kiểm tra giá trị tên khách hàng trên hóa đơn                 ${ma_kh}
-    Kiểm tra trạng thái đơn hàng trên hóa đơn                    ${trang_thai}
     Kiểm tra giá trị người nhận trên hóa đơn                     ${ten_kh}
     Kiểm tra giá trị điện thoại trên hóa đơn                     ${dien_thoai}
     Kiểm tra giá trị địa chỉ trên hóa đơn                        ${dia_chi}
