@@ -54,8 +54,9 @@ Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái pac
     Bật tính năng đồng bộ đơn hàng
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Kiểm tra liên kết hàng hoá giữa sàn và KV                               ${ten_san_pham_KV_case1}    ${ten_san_pham_KV_case1}
-    Tạo đơn đặt hàng trên sàn Lazada                                        ${ma_SKU_san_pham_tren_san_case1}    packed
+    Tạo đơn đặt hàng trên sàn Lazada                                        ${ma_SKU_san_pham_tren_san_case1}    pending
     Chờ đến khi đơn hàng tạo thành công                                     ${ma_dh_kv}
+    Chuyển trạng thái đơn hàng                                              ${ma_SKU_san_pham_tren_san_case1}    ${list_don_gia_san_pham}    packed
     Đi đến trang 'đặt hàng'
     Tìm đơn hàng vừa đặt trên trang Giao dịch đặt hàng                      ${ma_dh_kv}
     Kiểm tra thông tin trên phiếu đặt hàng                                  ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}    1
@@ -73,8 +74,7 @@ Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái can
     Kiểm tra liên kết hàng hoá giữa sàn và KV                               ${ten_san_pham_KV_case1}    ${ten_san_pham_KV_case1}
     Tạo đơn đặt hàng trên sàn Lazada                                        ${ma_SKU_san_pham_tren_san_case1}    pending
     Chờ đến khi đơn hàng tạo thành công                                     ${ma_dh_kv}
-    Chuyển trạng thái đơn hàng                                              ${order_number}    ${ma_SKU_san_pham_tren_san_case1}    ${list_don_gia_san_pham}
-                                                                            ...    ${ten_kh}   ${dien_thoai}    ${dia_chi}    ${phuong_xa}   canceled
+    Chuyển trạng thái đơn hàng                                              ${ma_SKU_san_pham_tren_san_case1}    ${list_don_gia_san_pham}   canceled
     Đi đến trang 'đặt hàng'
     Chọn filter 'Đã hủy'
     Chờ đến khi hóa đơn thay đổi trạng thái đơn hàng                        ${ma_dh_kv}     Đã hủy
@@ -101,7 +101,6 @@ Tạo hoá đơn trên KV với sản phẩm thường trạng thái ready_to_sh
     Kiểm tra thông tin hoá đơn trên Kiotviet                                ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}    1
                                                                             ...    ${list_don_gia_san_pham}    ${list_don_gia_san_pham}    ${list_don_gia_san_pham}
     [Teardown]    Teardown cho tạo hoá đơn     ${ma_don_hang_kv}    ${ma_hoa_don_kv}    0986547896
-
 
 Đồng bộ đơn hàng thành công qua danh sách lỗi
     [Documentation]    CASE: Chưa có liên kết hàng hoá giữa hàng trên sàn LAZADA và KiotViet
@@ -164,6 +163,9 @@ Chuyển trạng thái đơn hàng
 
 Chờ đến khi hoá đơn tạo thành công
 
+
+
+
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
     ${check}    run keyword and return status    Wait Until Keyword Succeeds    6x    30s    Assert order exist succeed    ${ma_dh_kv}
@@ -171,7 +173,7 @@ Chờ đến khi đơn hàng tạo thành công
 
 Kiểm tra thông tin hoá đơn trên Kiotviet
     [Arguments]    ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}     ${list_so_luong_san_pham}     ${list_don_gia_san_pham}    ${list_giam_gia_san_pham}
-    ...     ${list_gia_ban_san_pham}     ${list_thanh_tien}    ${trang_thai}=Phiếu tạm
+    ...     ${list_gia_ban_san_pham}     ${list_thanh_tien}
     ${giam_gia}    evaluate    0
     ${tong_so_luong}    evaluate    0
     ${tong_tien_hang}   evaluate    0
@@ -181,10 +183,11 @@ Kiểm tra thông tin hoá đơn trên Kiotviet
         ${tong_tien_hang}   evaluate    ${tong_tien_hang}+${list_gia_ban_san_pham[${index}]}*${list_so_luong_san_pham[${index}]}
     END
     ${tong_cong}        evaluate    ${tong_tien_hang}-${giam_gia}
+    ${ma_kh}   Get customer code by ma dh frm API                ${ma_dh_kv}
     Kiểm tra giá trị mã đặt hàng trên hóa đơn                    ${ma_dh_kv}
     Kiểm tra giá trị tên khách hàng trên hóa đơn                 ${ma_kh}
     Kiểm tra giá trị người nhận trên hóa đơn                     ${ten_kh}
-    Kiểm tra giá trị điện thoại trên hóa đơn                     ${dien_thoai}
+#    Kiểm tra giá trị điện thoại trên hóa đơn                     ${dien_thoai}
     Kiểm tra giá trị địa chỉ trên hóa đơn                        ${dia_chi}
     Kiểm tra giá trị khu vực trên hóa đơn                        ${dia_chi}
     Kiểm tra giá trị phường xã trên hóa đơn                      ${phuong_xa}
