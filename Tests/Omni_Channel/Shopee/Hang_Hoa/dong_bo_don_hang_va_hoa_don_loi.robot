@@ -194,7 +194,7 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
 
 Đồng bộ tất cả đơn đặt hàng khi không đủ tồn cho cho hàng hoá lô date
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
-    [Tags]    shopee_Synch_Case4    system    dev
+    [Tags]    shopee_Synch_Case6    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
@@ -220,7 +220,7 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
     Tìm hoá đơn lỗi trên popup Sync hoá đơn                                     ${ma_hd_kv_2}
     Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
     Mở popup sync đơn hàng tiki, lazada, shopee, sendo
-    Tìm đơn đặt hàng lỗi theo tên hoặc mã hàng hoá                              ${list_ma_SKU_hang_hoa_tren_san_lodate}[0]
+    Tìm hoá đơn lỗi theo tên hoặc mã hàng hoá                                   ${list_ma_SKU_hang_hoa_tren_san_lodate}[0]
     Lấy tên mã đơn hàng (hoá đơn) đầu tiên trong danh sách đơn lỗi
     Lấy tên mã đơn hàng (hoá đơn) thứ hai trong danh sách đơn lỗi
     Chọn lô trên popup Sync Tiki, Lazada, Shopee, Sendo                         2
@@ -236,7 +236,7 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
 
 Không tự động xác nhận vân đơn đã chuyển hoàn
     [Documentation]    Không Tick chọn tự động xác nhận vận đơn đã chuyển hoàn
-    [Tags]    shopee_Synch_Case5    system    dev
+    [Tags]    shopee_Synch_Case8    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
@@ -261,9 +261,9 @@ Không tự động xác nhận vân đơn đã chuyển hoàn
     Thay đổi trạng thái hóa đơn                                                     ${shopee_shop}   ${ma_dh}      CANCELLED    LOGISTICS_DELIVERY_FAILED
     Chờ đến khi hóa đơn thay đổi trạng thái                                         ${ma_hd_kv}        Đã chuyển hoàn
     Kiểm tra trạng thái giao trên hóa đơn                                           Đã chuyển hoàn
-    Kiểm tra thông tin đơn hàng trên Kiotviet                                       ${list_ma_hang_tren_kv_case_XNCH}    ${list_ten_san_pham_tren_KV_case_XNCH}
+    Kiểm tra thông tin hoá đơn trên Kiotviet                                        ${list_ma_hang_tren_kv_case_XNCH}    ${list_ten_san_pham_tren_KV_case_XNCH}
                                                                                     ...    ${list_so_luong_san_pham_case_XNCH}    ${list_don_gia_san_pham_case_XNCH}    0
-                                                                                    ...    ${tong_tien_hang_case_XNCH}    ${tong_tien_hang_case_XNCH}     trang_thai=Hoàn thành
+                                                                                    ...    ${tong_tien_hang_case_XNCH}    ${tong_tien_hang_case_XNCH}
     [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn                              ${ma_hd_kv}    ${ma_dh_kv}
 
 *** Keywords ***
@@ -344,7 +344,7 @@ Tìm hoá đơn lỗi trên popup Sync hoá đơn
 
 Kiểm tra thông tin hoá đơn trên Kiotviet
     [Arguments]    ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}     ${list_so_luong_san_pham}     ${list_don_gia_san_pham}    ${list_giam_gia_san_pham}
-    ...     ${list_gia_ban_san_pham}     ${list_thanh_tien}    ${trang_thai}=Phiếu tạm
+    ...     ${list_gia_ban_san_pham}     ${list_thanh_tien}
     ${giam_gia}    evaluate    0
     ${tong_so_luong}    evaluate    0
     ${tong_tien_hang}   evaluate    0

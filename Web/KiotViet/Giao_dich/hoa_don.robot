@@ -177,6 +177,12 @@ Kiểm tra messages lỗi trên popup Sync hoá đơn Tiki, Lazada, Shopee, Send
     [Arguments]    ${msg_error}
     ${text}    wait element and get text    ${label_messages_loi_hoa_don}
     should contain    ${text}    ${msg_error}
+
+Tìm hoá đơn lỗi theo tên hoặc mã hàng hoá
+    [Arguments]    ${ten_ma_hang_hoa}
+    wait element and input text      ${textbox_tim_theo_ten_ma_hang_hoa}    ${ten_ma_hang_hoa}
+    press keys    ${textbox_tim_theo_ten_ma_hang_hoa}    ENTER
+    wait until page finish loading
 *** Variables ***
 ${url_hoa_don}                                  ${URL}/#/Invoices
 ${textbox_tim_kiem_theo_ma_phieu_dat}           //input[@ng-model="filterQuickSearch" and @placeholder="Theo mã hóa đơn"]
@@ -214,3 +220,4 @@ ${label_khach_can_tra_hoa_don}                  //td[preceding-sibling::td[conta
 ${label_khach_da_tra_hoa_don}                   //td[preceding-sibling::td[contains(text(),'Khách đã trả')]]
 ${label_lo_date_info}                           //li[@class="tag-item ng-binding ng-scope"]
 ${label_messages_loi_hoa_don}                   //label[@class='warning-title txtRed ng-binding']
+${textbox_tim_theo_ten_ma_hang_hoa}             (//input[@placeholder='Theo mã, tên hàng hóa'])[last()]
