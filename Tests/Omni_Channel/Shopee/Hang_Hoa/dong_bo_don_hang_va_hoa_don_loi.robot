@@ -33,12 +33,12 @@ Suite Teardown        Close all browsers
 @{tong_tien_hang_lodate}                                        16000
 @{list_so_luong_san_pham_qua_muc_ton_lodate}                    10
 #case tự động xác nhận đơn đã chuyển hoàn
-@{list_ma_SKU_hang_hoa_tren_san_case_XNCH}                       SKU94410283
-@{list_ten_hang_hoa_tren_san_case_XNCH}                          Tất Da Chân Ngắn Cổ Cực Xinh 94410283
-@{list_ten_san_pham_tren_KV_case_XNCH}                           tự động xác nhận đơn đã chuyển hoàn auto case 124
-@{list_so_luong_san_pham_case_XNCH}                              1
-@{list_don_gia_san_pham_case_XNCH}                               10000
-@{tong_tien_hang_case_XNCH}                                      10000
+@{list_ma_SKU_hang_hoa_tren_san_case_XNCH}                      SKU94410283
+@{list_ten_hang_hoa_tren_san_case_XNCH}                         Tất Da Chân Ngắn Cổ Cực Xinh 94410283
+@{list_ten_san_pham_tren_KV_case_XNCH}                          tự động xác nhận đơn đã chuyển hoàn auto case 124
+@{list_so_luong_san_pham_case_XNCH}                             1
+@{list_don_gia_san_pham_case_XNCH}                              10000
+@{tong_tien_hang_case_XNCH}                                     10000
 # case tạo đơn đặt hàng imie
 ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩy sp
 @{list_sku_san_pham_tren_san_case_Imei_error}                   abc
@@ -402,7 +402,6 @@ Kiểm tra thông tin đơn hàng trên Kiotviet
     ...     ${list_giam_gia_san_pham}
     ...     ${list_gia_ban_san_pham}
     ...     ${list_thanh_tien}
-    execute javascript      window.scroll(0, 600)
     Kiểm tra tổng số lượng của đơn hàng             ${tong_so_luong}
     Kiểm tra tổng tiền hàng của đơn hàng            ${tong_tien_hang}
     Kiểm tra giảm giá của đơn hàng                  ${giam_gia}
