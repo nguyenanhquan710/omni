@@ -8,6 +8,7 @@ Resource           ../../../../Api/api_access.robot
 Resource           ../../../../Api/api_mhbh_dathang.robot
 Resource           ../../../../Web/KiotViet/Giao_dich/hoa_don.robot
 Resource           ../../../../Web/KiotViet/Thiet_Lap/lich_su_thao_tac.robot
+Resource           ../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
 Suite Setup           Get BearerToken as suite variable    admin
 Suite Teardown        Close all browsers
 *** Variables ***
@@ -93,6 +94,10 @@ Tạo hoá đơn hàng Lô date ready_to_ship - shipped - shipped_back_success
     Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                      Hoàn thành     Đã chuyển hoàn
     Kiểm tra thông tin hoá đơn trên Kiotviet                                ${list_ma_hang_tren_kv_case_lodate}           ${list_ten_san_pham_tren_kv_case_lodate}    @{list_so_luong_san_pham_lodate}     ${list_don_gia_san_pham_lodate}
                                                                             ...    0    ${list_don_gia_san_pham_lodate}        ${list_don_gia_san_pham_lodate}
+    Đi đến 'Danh mục'
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                              ${list_ten_san_pham_tren_kv_case_lodate}[0]
+    Click vào Lô - hạn sử dụng
+    Kiểm tra thông tin hoá đơn hàng lodate trên trang 'Danh mục'                 ${ma_hd_kv}           Bán hàng
     Đi đến 'Lịch sử thao tác'
     Tìm kiếm nội dung trên 'Lịch sử thao tác'                               ${ma_hd_kv}
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác               Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})
@@ -102,6 +107,12 @@ Tạo hoá đơn hàng Lô date ready_to_ship - shipped - shipped_back_success
     [Teardown]    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
 
 *** Keywords ***
+Kiểm tra thông tin hoá đơn hàng lodate trên trang 'Danh mục'
+    [Arguments]     @{thong_tin_can_kiem_tra}
+    ${check}    Lấy thông tin thẻ kho của lô hàng đầu tiên trong danh sách
+    should contains    ${check}    @{thong_tin_can_kiem_tra}
+    Đóng thông tin thẻ kho
+
 Tìm hoá đơn lỗi trên popup Sync hoá đơn
     [Arguments]    ${invoice_code}
     FOR    ${i}    IN RANGE    4
