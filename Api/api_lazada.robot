@@ -71,7 +71,7 @@ Get list sku by product code thr API
 
 Add new price for sku in lazada client thr API
     [Arguments]     ${input_sku}    ${input_price}
-    ${data_str}     Set Variable    {"Sku":{"UserId":"lazada3@gmail.com","Sku":"${input_sku}","Price":${input_price}}}
+    ${data_str}     Set Variable    {"Sku":{"UserId":"lazada4@gmail.com","Sku":"${input_sku}","Price":${input_price}}}
     Log    ${data_str}
     ${headers}    Create Dictionary    Content-Type=application/json;charset=UTF-8
     Create Session    lolo    ${api_lazada_client}      verify=True
@@ -83,7 +83,7 @@ Add new price for sku in lazada client thr API
 Update price for sku in lazada client thr API
     [Arguments]     ${input_id_sku}   ${input_sku}    ${input_price}
     ${get_cur}    Get Current Date     result_format=%Y-%m-%d
-    ${data_str}     Set Variable    {"Sku":{"Id":${input_id_sku},"Sku":"${input_sku}","Price":${input_price},"CreateAt":"${get_cur}","UserId":"lazada3@gmail.com"}}
+    ${data_str}     Set Variable    {"Sku":{"Id":${input_id_sku},"Sku":"${input_sku}","Price":${input_price},"CreateAt":"${get_cur}","UserId":"lazada4@gmail.com"}}
     Log    ${data_str}
     ${headers}    Create Dictionary    Content-Type=application/json;charset=UTF-8    Accept=application/json, text/plain, */*
     Create Session    lolo    ${api_lazada_client}      verify=True
@@ -253,7 +253,7 @@ Update status order Lazada
     Log     ${data_item}
     Log     ${data_item}
     ${data_item}    Convert List to String    ${data_item}
-    ${data_str}    Set Variable     {"Order":{"OrderId":${get_oder_id},"OrderNumber":${order_number},"OrderItems":[${data_item}],"AddressBillingId":${get_billing_id},"AddressShippingId":${get_shipping_id},"AddressBilling":{"Id":${get_billing_id},"FirstName":"${ten_kh}","LastName":"","Phone":"${sdt}"},"AddressShipping":{"Id":${get_shipping_id},"FirstName":"${ten_kh}","LastName":"","Address1":"${dia_chi}","Ward":"${phuong_xa}","Region":"${khu_vuc}"},"CreateAt":"${get_cur}","UserId":"lazada3@gmail.com","WarehouseCode":"dropshipping"}}
+    ${data_str}    Set Variable     {"Order":{"OrderId":${get_oder_id},"OrderNumber":${order_number},"OrderItems":[${data_item}],"AddressBillingId":${get_billing_id},"AddressShippingId":${get_shipping_id},"AddressBilling":{"Id":${get_billing_id},"FirstName":"${ten_kh}","LastName":"","Phone":"${sdt}"},"AddressShipping":{"Id":${get_shipping_id},"FirstName":"${ten_kh}","LastName":"","Address1":"${dia_chi}","Ward":"${phuong_xa}","Region":"${khu_vuc}"},"CreateAt":"${get_cur}","UserId":"lazada4@gmail.com","WarehouseCode":"dropshipping"}}
     Log    ${data_str}
     ${headers}    Create Dictionary    Content-Type=application/json;charset=UTF-8
     Create Session    lolo      ${api_lazada_client}        verify=True

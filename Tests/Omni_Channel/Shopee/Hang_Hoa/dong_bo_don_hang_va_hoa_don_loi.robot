@@ -33,12 +33,13 @@ Suite Teardown        Close all browsers
 @{tong_tien_hang_lodate}                                        16000
 @{list_so_luong_san_pham_qua_muc_ton_lodate}                    10
 #case tự động xác nhận đơn đã chuyển hoàn
-@{list_ma_SKU_hang_hoa_tren_san_case_XNCH}                       SKU94410283
-@{list_ten_hang_hoa_tren_san_case_XNCH}                          Tất Da Chân Ngắn Cổ Cực Xinh 94410283
-@{list_ten_san_pham_tren_KV_case_XNCH}                           tự động xác nhận đơn đã chuyển hoàn auto case 124
-@{list_so_luong_san_pham_case_XNCH}                              1
-@{list_don_gia_san_pham_case_XNCH}                               10000
-@{tong_tien_hang_case_XNCH}                                      10000
+@{list_ma_SKU_hang_hoa_tren_san_case_XNCH}                      SKU94410283
+@{list_ten_hang_hoa_tren_san_case_XNCH}                         Tất Da Chân Ngắn Cổ Cực Xinh 94410283
+@{list_ten_san_pham_tren_KV_case_XNCH}                          tự động xác nhận đơn đã chuyển hoàn auto case 124
+@{list_ma_hang_tren_kv_case_XNCH}                               autoXNdonChuyenHoan123
+@{list_so_luong_san_pham_case_XNCH}                             1
+@{list_don_gia_san_pham_case_XNCH}                              10000
+@{tong_tien_hang_case_XNCH}                                     10000
 # case tạo đơn đặt hàng imie
 ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩy sp
 @{list_sku_san_pham_tren_san_case_Imei_error}                   abc
@@ -107,8 +108,8 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
     Tìm kiếm đơn hàng theo mã phiếu đặt                                                 ${ma_dh_kv}
     Kiểm tra thông tin đơn hàng trên Kiotviet                                           ${list_ma_hang_tren_kv_lodate}    ${list_ten_san_pham_tren_KV_lodate}
                                                                                         ...    ${list_so_luong_san_pham_lodate}    ${list_don_gia_san_pham_lodate}    0
-                                                                                        ...    ${tong_tien_hang_lodate}    ${tong_tien_hang_lodate}
-    [Teardown]    run keywords    Xoá liên kết hàng hoá    ${ten_san_pham_tren_san_case_lodate}    AND    Delete order frm Order code    ${ma_dh_kv}
+                                                                                        ...    ${list_don_gia_san_pham_lodate}    ${tong_tien_hang_lodate}
+    [Teardown]    run keywords    Xoá liên kết hàng hoá    ${list_ten_hang_hoa_tren_san_lodate}[0]    AND    Delete order frm Order code    ${ma_dh_kv}
                                                                                             ...    AND    close browser
 
 Đồng bộ đơn đặt hàng lỗi khi không đủ tồn cho hàng hoá thường
@@ -193,7 +194,7 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
 
 Đồng bộ tất cả đơn đặt hàng khi không đủ tồn cho cho hàng hoá lô date
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
-    [Tags]    shopee_Synch_Case4    system    dev
+    [Tags]    shopee_Synch_Case6    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
@@ -219,7 +220,7 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
     Tìm hoá đơn lỗi trên popup Sync hoá đơn                                     ${ma_hd_kv_2}
     Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
     Mở popup sync đơn hàng tiki, lazada, shopee, sendo
-    Tìm đơn đặt hàng lỗi theo tên hoặc mã hàng hoá                              ${list_ma_SKU_hang_hoa_tren_san_lodate}[0]
+    Tìm hoá đơn lỗi theo tên hoặc mã hàng hoá                                   ${list_ma_SKU_hang_hoa_tren_san_lodate}[0]
     Lấy tên mã đơn hàng (hoá đơn) đầu tiên trong danh sách đơn lỗi
     Lấy tên mã đơn hàng (hoá đơn) thứ hai trong danh sách đơn lỗi
     Chọn lô trên popup Sync Tiki, Lazada, Shopee, Sendo                         2
@@ -235,7 +236,7 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
 
 Không tự động xác nhận vân đơn đã chuyển hoàn
     [Documentation]    Không Tick chọn tự động xác nhận vận đơn đã chuyển hoàn
-    [Tags]    shopee_Synch_Case5    system    dev
+    [Tags]    shopee_Synch_Case8    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
@@ -259,10 +260,12 @@ Không tự động xác nhận vân đơn đã chuyển hoàn
     Kiểm tra trạng thái giao trên hóa đơn                                           Đang giao hàng
     Thay đổi trạng thái hóa đơn                                                     ${shopee_shop}   ${ma_dh}      CANCELLED    LOGISTICS_DELIVERY_FAILED
     Chờ đến khi hóa đơn thay đổi trạng thái                                         ${ma_hd_kv}        Đã chuyển hoàn
+    Kiểm tra trạng thái đơn hàng                                                    Hoàn thành
     Kiểm tra trạng thái giao trên hóa đơn                                           Đã chuyển hoàn
-    Kiểm tra thông tin đơn hàng trên Kiotviet                                       ${list_ma_SKU_hang_hoa_tren_san_case_XNCH}    ${list_ten_san_pham_tren_KV_case_XNCH}
+    Kiểm tra mã chuyển hoàn trên hoá đơn Shopee                                     ${ma_dh}
+    Kiểm tra thông tin hoá đơn trên Kiotviet                                        ${list_ma_hang_tren_kv_case_XNCH}    ${list_ten_san_pham_tren_KV_case_XNCH}
                                                                                     ...    ${list_so_luong_san_pham_case_XNCH}    ${list_don_gia_san_pham_case_XNCH}    0
-                                                                                    ...    ${tong_tien_hang_case_XNCH}    ${tong_tien_hang_case_XNCH}     trang_thai=Hoàn thành
+                                                                                    ...    ${tong_tien_hang_case_XNCH}    ${tong_tien_hang_case_XNCH}
     [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn                              ${ma_hd_kv}    ${ma_dh_kv}
 
 *** Keywords ***
@@ -343,7 +346,7 @@ Tìm hoá đơn lỗi trên popup Sync hoá đơn
 
 Kiểm tra thông tin hoá đơn trên Kiotviet
     [Arguments]    ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}     ${list_so_luong_san_pham}     ${list_don_gia_san_pham}    ${list_giam_gia_san_pham}
-    ...     ${list_gia_ban_san_pham}     ${list_thanh_tien}    ${trang_thai}=Phiếu tạm
+    ...     ${list_gia_ban_san_pham}     ${list_thanh_tien}
     ${giam_gia}    evaluate    0
     ${tong_so_luong}    evaluate    0
     ${tong_tien_hang}   evaluate    0
@@ -355,7 +358,6 @@ Kiểm tra thông tin hoá đơn trên Kiotviet
     ${tong_cong}        evaluate    ${tong_tien_hang}-${giam_gia}
     Kiểm tra giá trị mã đặt hàng trên hóa đơn                    ${ma_dh_kv}
     Kiểm tra giá trị tên khách hàng trên hóa đơn                 ${ma_kh}
-    Kiểm tra trạng thái đơn hàng trên hóa đơn                    ${trang_thai}
     Kiểm tra giá trị người nhận trên hóa đơn                     ${ten_kh}
     Kiểm tra giá trị điện thoại trên hóa đơn                     ${dien_thoai}
     Kiểm tra giá trị địa chỉ trên hóa đơn                        ${dia_chi}
@@ -402,7 +404,6 @@ Kiểm tra thông tin đơn hàng trên Kiotviet
     ...     ${list_giam_gia_san_pham}
     ...     ${list_gia_ban_san_pham}
     ...     ${list_thanh_tien}
-    execute javascript      window.scroll(0, 600)
     Kiểm tra tổng số lượng của đơn hàng             ${tong_so_luong}
     Kiểm tra tổng tiền hàng của đơn hàng            ${tong_tien_hang}
     Kiểm tra giảm giá của đơn hàng                  ${giam_gia}
@@ -411,8 +412,9 @@ Kiểm tra thông tin đơn hàng trên Kiotviet
 
 Tính số lượng đặt hàng
     [Arguments]    ${so_luong_old}
-    ${KH_dat}    Lấy số lượng hàng khách hàng đã đặt
+    ${status}    ${KH_dat}    run keyword and ignore error    Lấy số lượng hàng khách hàng đã đặt
     ${so_luong_old}    convert to integer    ${so_luong_old}
+    ${KH_dat}    set variable if   '${status}'=='FAIL'   0    ${KH_dat}
     ${KH_dat}     convert to integer    ${KH_dat}
     ${so_luong}    evaluate    ${so_luong_old}+${KH_dat}
     set test variable    ${so_luong}    ${so_luong}

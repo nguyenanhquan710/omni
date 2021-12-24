@@ -214,6 +214,6 @@ ${label_giam_gia_phieu_dat}                     //td[@class='txtB totalPrice ng-
 ${label_tong_cong}                              //td[@class='txtB totalPrice ng-binding' and preceding-sibling::td[contains(text(),'Tổng cộng')]]
 ${label_khach_da_tra}                           //td[@class='txtB totalPrice ng-binding' and preceding-sibling::td[contains(text(),'Khách đã trả')]]
 ${label_messages_loi_hoa_don}                   //label[@class='warning-title txtRed ng-binding']
-${textbox_tim_theo_ten_ma_hang_hoa}             (//input[@placeholder='Theo mã, tên hàng hóa'])[last()]
+${textbox_tim_theo_ten_ma_hang_hoa}             (//input[@placeholder='Theo mã, tên hàng hóa'])[1]
 ${button_omni_dongbo_tat_ca}                    //button[text()='Đồng bộ tất cả']
 ${label_ma_don_hang_loi}                        //strong[@class="txt-dark ng-binding"]

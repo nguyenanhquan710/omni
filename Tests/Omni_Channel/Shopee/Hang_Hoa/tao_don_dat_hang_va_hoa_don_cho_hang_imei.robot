@@ -200,7 +200,7 @@ Chờ đến khi đơn hàng hủy thành công
 
 Kiểm tra thông tin hoá đơn trên Kiotviet
     [Arguments]    ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}     ${list_so_luong_san_pham}     ${list_don_gia_san_pham}    ${list_giam_gia_san_pham}
-    ...     ${list_gia_ban_san_pham}     ${list_thanh_tien}    ${trang_thai}=Phiếu tạm
+    ...     ${list_gia_ban_san_pham}     ${list_thanh_tien}
     ${giam_gia}    evaluate    0
     ${tong_so_luong}    evaluate    0
     ${tong_tien_hang}   evaluate    0
