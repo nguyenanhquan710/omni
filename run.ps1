@@ -3,23 +3,25 @@ param (
 	[Parameter(Mandatory=$true)][string]$report_file,
 	[Parameter(Mandatory=$true)][string]$env,
 	[Parameter(Mandatory=$true)][string]$jobNumber,
-    [Parameter(Mandatory=$true)][string]$tag,
+    [Parameter(Mandatory=$true)][string[]]$tag,
 	[Parameter(Mandatory=$true)][string]$jobName
 )
 
 Write-Host "RUN TAG: "$tag
 Write-Host "----------------------------"
 
-$tag = $tag.Replace(",","AND")
-$includeTags += " --include " + $tag
+$tags = [string]$tag
+$tags = $tags.Replace(",","AND")
+$tags = $tags.Replace(" ","AND")
+$includeTags += " --include " + $tags
 # ForEach ($t in $tag) {
 #     $includeTags += " --include " + $t
 # }
 
-${install} = "pip list"
-Write-Host $install
-Invoke-Expression -Command $install
-pip list
+# ${install} = "pip list"
+# Write-Host $install
+# Invoke-Expression -Command $install
+# pip install robotframework-stringformat==0.1.7
 #
 # ${preRunning} = "E:\Automation-Xteam\mypython\Scripts\activate.ps1"
 # Write-Host $preRunning
