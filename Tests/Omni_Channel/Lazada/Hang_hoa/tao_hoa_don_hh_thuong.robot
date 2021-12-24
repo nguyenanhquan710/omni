@@ -25,7 +25,7 @@ Tạo hàng hoá trên KV cho testcase chạy lần đầu tại môi trường 
     Tạo hàng hoá KV trên trang Danh mục qua API     GHDCB002    auto LZD CREATE ODER Bộ mỹ phẩm 0423       auto_test    90000    70000    9999
 
 Tạo hoá đơn trên KV với sản phẩm thường trạng thái ready_to_ship
-    [Tags]      LZD    create_invoice_lazada_case1     song_chet_dev
+    [Tags]      LZD    create_invoice_lazada_case1     smoke     dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                              ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada

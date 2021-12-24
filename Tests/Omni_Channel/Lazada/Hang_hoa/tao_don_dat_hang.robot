@@ -32,7 +32,7 @@ Tạo hàng hoá trên KV cho testcase chạy lần đầu tại môi trường 
     Tạo hàng hoá KV trên trang Danh mục qua API     AutoTaoODER1234478    Auto tạo đơn hàng cho LZD acnd 47       auto_test    20000    10000    9999
 
 Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái pending
-    [Tags]      create_oder_lazada_case1     song_chet_dev
+    [Tags]      create_oder_lazada_case1     smoke     dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                              ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
@@ -98,7 +98,7 @@ Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái can
 
 Đồng bộ đơn hàng thành công qua danh sách lỗi
     [Documentation]    CASE: Chưa có liên kết hàng hoá giữa hàng trên sàn LAZADA và KiotViet
-    [Tags]      LZD    create_oderEror_lazada_case1     song_chet_dev
+    [Tags]      LZD    create_oderEror_lazada_case1     smoke     dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}          ${account}          ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Lazada

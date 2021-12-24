@@ -12,15 +12,16 @@ Write-Host "----------------------------"
 
 $tags = [string]$tag
 $tags = $tags.Replace(",","AND")
+$tags = $tags.Replace(" ","AND")
 $includeTags += " --include " + $tags
 # ForEach ($t in $tag) {
 #     $includeTags += " --include " + $t
 # }
 
-${install} = "pip list"
-Write-Host $install
-Invoke-Expression -Command $install
-pip list
+# ${install} = "pip list"
+# Write-Host $install
+# Invoke-Expression -Command $install
+# pip install robotframework-stringformat==0.1.7
 #
 # ${preRunning} = "E:\Automation-Xteam\mypython\Scripts\activate.ps1"
 # Write-Host $preRunning

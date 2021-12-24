@@ -29,7 +29,7 @@ ${ten_san_pham_KV_case2}    Auto tạo đơn đặt hàng lỗi Tiki son môi
 *** Test Cases ***
 Tạo đơn đặt hàng trên KV
     [Documentation]     NOTE: yêu cầu sản phẩm trên sàn có liên kết với hàng hoá trên KV
-    [Tags]      Tiki    create_oder_TIKI_case1     song_chet_dev
+    [Tags]      Tiki    create_oder_TIKI_case1     smoke      dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
@@ -47,7 +47,7 @@ Tạo đơn đặt hàng trên KV
 
 Tạo hoá đơn trên KV
     [Documentation]     tạo hoá đơn với case "đơn hàng được giao thành công
-    [Tags]      LZD    create_invoice_tiki_case1     song_chet_dev
+    [Tags]      LZD    create_invoice_tiki_case1     smoke      dev
     ${ma_dh_kv}    ${ma_hd_kv}    ${ma_kh}    Tạo đơn đặt hàng trên sàn Tiki và chuyển trạng thái giao hàng   ${tiki_shop}    ${list_sanpham_case_invoice}    ${ten_san_pham_tren_san_case_invoice}
     ...    ${gia_san_pham_case1_invoice}    0    0    Test kh tiki      1B Yết Kiêu     Hà Nội     Quận Hoàn Kiếm    Phường Trần Hưng Đạo     none    ${list_trang_thai_van_don}
     Kiểm tra kết quả tạo đơn hàng và hoá đơn    ${ma_dh_kv}    ${ma_hd_kv}    ${ma_kh}     40000
@@ -56,7 +56,7 @@ Tạo hoá đơn trên KV
 
 Đồng bộ đơn hàng thành công qua danh sách lỗi
     [Documentation]    CASE: Chưa có liên kết hàng hoá giữa hàng trên sàn TIKI và KiotViet
-    [Tags]      TIKI    create_oder_tiki_case2     song_chet_dev
+    [Tags]      TIKI    create_oder_tiki_case2     smoke      dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
