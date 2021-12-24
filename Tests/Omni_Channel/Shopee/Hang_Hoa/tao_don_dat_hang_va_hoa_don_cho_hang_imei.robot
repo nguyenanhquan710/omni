@@ -109,7 +109,7 @@ Tạo Hoá đơn với hàng Imei có trạng thái Shipped -To confirm receive 
     Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                              Đang xử lý      Giao thành công
     Kiểm tra thông tin hoá đơn trên Kiotviet                                        ${list_ma_hang_tren_kv_case_Imei}    ${list_ten_san_pham_tren_kv_case_Imei}
                                                                                     ...    ${list_so_luong_san_pham_case_Imei}    ${list_don_gia_san_pham_case_Imei}    ${list_giam_gia_san_pham_case_Imei}
-                                                                                    ...    ${list_gia_ban_san_pham_case_Imei}    ${list_thanh_tien_case_Imei}    	Đang xử lý
+                                                                                    ...    ${list_gia_ban_san_pham_case_Imei}    ${list_thanh_tien_case_Imei}
     Đi đến 'Lịch sử thao tác'
     Tìm kiếm nội dung trên 'Lịch sử thao tác'                                       ${ma_dh_kv}
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác                       admin    Đồng bộ Shopee
@@ -152,7 +152,7 @@ Tạo Hoá đơn với hàng Imei có trạng thái Shipped -To confirm receive 
     Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                              Đang xử lý      Đang chuyển hoàn
     Kiểm tra thông tin hoá đơn trên Kiotviet                                        ${list_ma_hang_tren_kv_case_Imei}    ${list_ten_san_pham_tren_kv_case_Imei}
                                                                                     ...    ${list_so_luong_san_pham_case_Imei}    ${list_don_gia_san_pham_case_Imei}    ${list_giam_gia_san_pham_case_Imei}
-                                                                                    ...    ${list_gia_ban_san_pham_case_Imei}    ${list_thanh_tien_case_Imei}    	Đang xử lý
+                                                                                    ...    ${list_gia_ban_san_pham_case_Imei}    ${list_thanh_tien_case_Imei}
     Đi đến 'Lịch sử thao tác'
     Tìm kiếm nội dung trên 'Lịch sử thao tác'                                       ${ma_dh_kv}
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác                       admin    Đồng bộ Shopee
