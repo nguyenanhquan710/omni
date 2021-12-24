@@ -44,10 +44,10 @@ Test Teardown      Close browser
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOTLGBcaseLazada
     Chọn cập nhật hàng hóa
     Thay đổi giá bán tăng
-    Đi đến 'Danh mục'
-    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOinventoryCaseLazada
-    Chọn cập nhật hàng hóa
-    Thay đổi giá bán giảm
+#    Đi đến 'Danh mục'
+#    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOinventoryCaseLazada
+#    Chọn cập nhật hàng hóa
+#    Thay đổi giá bán giảm
     Kiểm tra đồng bộ giá trên Lazada thông qua API
 
 *** Keywords ***
@@ -129,11 +129,11 @@ Kiểm tra đồng bộ giá trên Lazada thông qua API
         run keyword if    ${i}==9   should be equal as numbers  ${response.json()['data']['skus'][0]['price']}  ${gia_ban_tang}
         sleep   10s
     END
-    FOR     ${i}    IN RANGE    10
-        ${response2}     Get item information via Lazada api     ${id_hang_hoa_2}   ${seller_sku_hang_hoa_2}
-        ${result2}  ${return}   run keyword and ignore error    should be equal as numbers     ${response2.json()['data']['skus'][0]['price']}  ${gia_ban_giam}
-        exit for loop if    '${result2}'=='PASS'
-        run keyword if    ${i}==9   should be equal as numbers   ${response2.json()['data']['skus'][0]['price']}  ${gia_ban_giam}
-        sleep   10s
-    END
+#    FOR     ${i}    IN RANGE    10
+#        ${response2}     Get item information via Lazada api     ${id_hang_hoa_2}   ${seller_sku_hang_hoa_2}
+#        ${result2}  ${return}   run keyword and ignore error    should be equal as numbers     ${response2.json()['data']['skus'][0]['price']}  ${gia_ban_giam}
+#        exit for loop if    '${result2}'=='PASS'
+#        run keyword if    ${i}==9   should be equal as numbers   ${response2.json()['data']['skus'][0]['price']}  ${gia_ban_giam}
+#        sleep   10s
+#    END
 
