@@ -3,16 +3,15 @@ param (
 	[Parameter(Mandatory=$true)][string]$report_file,
 	[Parameter(Mandatory=$true)][string]$env,
 	[Parameter(Mandatory=$true)][string]$jobNumber,
-    [Parameter(Mandatory=$true)][string[]]$tag,
+    [Parameter(Mandatory=$true)][string]$tag,
 	[Parameter(Mandatory=$true)][string]$jobName
 )
 
 Write-Host "RUN TAG: "$tag
 Write-Host "----------------------------"
 
-$tags = [string]$tag
-$tags = $tags.Replace(",","AND")
-$includeTags += " --include " + $tags
+$tag = $tag.Replace(",","AND")
+$includeTags += " --include " + $tag
 # ForEach ($t in $tag) {
 #     $includeTags += " --include " + $t
 # }
