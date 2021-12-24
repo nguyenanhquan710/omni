@@ -72,7 +72,7 @@ Tạo hoá đơn hàng Lô date ready_to_ship - shipped - shipped_back_success
     Mở menu cập nhật kết nối sàn giao dịch                                  ${lazada_shop}
     Bật tính năng đồng bộ đơn hàng
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Kiểm tra liên kết hàng hoá giữa sàn và KV                               ${ten_san_pham_tren_san_case_lodate}          ${list_ten_san_pham_tren_kv_case_lodate}
+    Kiểm tra liên kết hàng hoá giữa sàn và KV                               ${ten_san_pham_tren_san_case_loadte}          ${list_ten_san_pham_tren_kv_case_lodate}
     Tạo đơn đặt hàng trên sàn Lazada                                        ${ma_SKU_san_pham_tren_san_case_lodate}       pending
     Chờ đến khi đơn hàng tạo thành công                                     ${ma_dh_kv}
     Chuyển trạng thái đơn hàng                                              ${ma_SKU_san_pham_tren_san_case_lodate}       ${list_don_gia_san_pham_lodate}     ready_to_ship
