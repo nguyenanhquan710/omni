@@ -405,6 +405,7 @@ Teardown cho tạo hoá đơn
     Delete order frm Order code    ${ma_dh_kv}
     ${get_id_kh}   ${get_ma_kh}    Get customer id and code by number phone thr API   ${dien_thoai}
     Delete customer   ${get_id_kh}
+    close browser
 
 Xoá liên kết hàng hoá
     [Arguments]     ${ten_san_pham_tren_san}

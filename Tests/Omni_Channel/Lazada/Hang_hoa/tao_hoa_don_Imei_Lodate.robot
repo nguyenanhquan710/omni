@@ -12,66 +12,27 @@ Suite Setup           Get BearerToken as suite variable    admin
 Suite Teardown        Close all browsers
 *** Variables ***
 #  => NOTE: nếu kiểm tra thấy đơn hàng về trong đơn hàng lỗi, kiểm tra số lượng tồn kho
-@{ten_san_pham_tren_san_case1}                      đèn t630 phong cách
-@{ma_SKU_san_pham_tren_san_case1}                   t630
-@{list_ma_hang_tren_kv}                             ImeiLZDcreatedInvoice14
-@{list_ten_san_pham_tren_kv}                        Auto tạo hoá đơn với hàngImei
+# => chạy sản phẩm mới tao, thêm mới SKU trên tool https://kvpos.com:55023/    (admin 123)
+@{ten_san_pham_tren_san_case_Imei}                      kem nền 2
+@{ma_SKU_san_pham_tren_san_case_Imei}                   SPKNPLTN123
+@{list_ma_hang_tren_kv_case_Imei}                             ImeiLZDcreatedInvoice14
+@{list_ten_san_pham_tren_kv_case_Imei}                        Auto tạo hoá đơn với hàngImei
 @{list_so_luong_san_pham}                           1
 @{list_don_gia_san_pham}                            20000
-
+############# LÔ DATE ############
+@{ten_san_pham_tren_san_case_loadte}                      kem nền 2
+@{ma_SKU_san_pham_tren_san_case_lodate}                   SPKNPLTN123
+@{list_ma_hang_tren_kv_case_lodate}                             ImeiLZDcreatedInvoice14
+@{list_ten_san_pham_tren_kv_case_lodate}                        Auto tạo hoá đơn với hàngImei
+@{list_so_luong_san_pham_lodate}                           1
+@{list_don_gia_san_pham_lodate}                            20000
 *** Test Cases ***
 Tạo hàng hoá trên KV cho testcase chạy lần đầu tại môi trường mới
     [Tags]    SET_PREPARE
     Tạo hàng hoá KV trên trang Danh mục qua API     ImeiLZDcreatedInvoice14    Auto tạo hoá đơn với hàngImei       auto_test    90000    70000    9999
 
-Tạo hoá đơn trên KV với sản phẩm thường trạng thái ready_to_ship
-    [Tags]      LZD    create_invoice_lazada_case1     song_chet_dev
-    [Setup]    Đăng nhập quản lý trên Kiotviet                              ${web_url}    ${account}    ${password}
-    Đi đến 'Thiết lập cửa hàng'
-    Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
-    Mở menu cập nhật kết nối sàn giao dịch                                  ${lazada_shop}
-    Bật tính năng đồng bộ đơn hàng
-    Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Kiểm tra liên kết hàng hoá giữa sàn và KV                               ${ten_san_pham_tren_san_case1}    ${list_ten_san_pham_tren_kv}
-    Tạo đơn đặt hàng trên sàn Lazada                                        ${ma_SKU_san_pham_tren_san_case1}    pending
-    Chờ đến khi đơn hàng tạo thành công                                     ${ma_dh_kv}
-    Chuyển trạng thái đơn hàng                                              ${ma_SKU_san_pham_tren_san_case1}    ${list_don_gia_san_pham}     ready_to_ship
-    Đi đến trang 'hoá đơn'
-    Tìm hoá đơn trên trang Hoá đơn                                          ${ma_hd_kv}
-    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                      Đang xử lý    Chờ xử lý
-    Kiểm tra thông tin hoá đơn trên Kiotviet                                ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}    @{list_so_luong_san_pham}     ${list_don_gia_san_pham}
-                                                                            ...    0    ${list_don_gia_san_pham}    ${list_don_gia_san_pham}
-    Đi đến 'Lịch sử thao tác'
-    Tìm kiếm nội dung trên 'Lịch sử thao tác'                               ${ma_hd_kv}
-    Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác               Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})
-                                                                            ...    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
-    [Teardown]    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
 
-Tạo hoá đơn trên KV với sản phẩm thường trạng thái ready_to_ship_pending
-    [Tags]      LZD    create_invoice_lazada_case2     system    dev
-    [Setup]    Đăng nhập quản lý trên Kiotviet                              ${web_url}    ${account}    ${password}
-    Đi đến 'Thiết lập cửa hàng'
-    Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
-    Mở menu cập nhật kết nối sàn giao dịch                                  ${lazada_shop}
-    Bật tính năng đồng bộ đơn hàng
-    Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Kiểm tra liên kết hàng hoá giữa sàn và KV                               ${ten_san_pham_tren_san_case1}    ${list_ten_san_pham_tren_kv}
-    Tạo đơn đặt hàng trên sàn Lazada                                        ${ma_SKU_san_pham_tren_san_case1}           pending
-    Chờ đến khi đơn hàng tạo thành công                                     ${ma_dh_kv}
-    Chuyển trạng thái đơn hàng                                              ${ma_SKU_san_pham_tren_san_case1}           ${list_don_gia_san_pham}        packed
-    Chuyển trạng thái đơn hàng                                              ${ma_SKU_san_pham_tren_san_case1}           ${list_don_gia_san_pham}        ready_to_ship_pending
-    Đi đến trang 'hoá đơn'
-    Tìm hoá đơn trên trang Hoá đơn                                          ${ma_hd_kv}
-    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                      Đang xử lý    Chờ xử lý
-    Kiểm tra thông tin hoá đơn trên Kiotviet                                ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}    @{list_so_luong_san_pham}     ${list_don_gia_san_pham}
-                                                                            ...    0    ${list_don_gia_san_pham}    ${list_don_gia_san_pham}
-    Đi đến 'Lịch sử thao tác'
-    Tìm kiếm nội dung trên 'Lịch sử thao tác'                               ${ma_hd_kv}
-    Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác               Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})
-                                                                            ...    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
-    [Teardown]    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
-
-Tạo hoá đơn trên KV với sản phẩm thường trạng thái ready_to_ship - shipped - delivered
+Tạo hoá đơn Imei trên KV trạng thái ready_to_ship - shipped
     [Tags]      LZD    create_invoice_lazada_case3     system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                              ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
@@ -79,52 +40,60 @@ Tạo hoá đơn trên KV với sản phẩm thường trạng thái ready_to_sh
     Mở menu cập nhật kết nối sàn giao dịch                                  ${lazada_shop}
     Bật tính năng đồng bộ đơn hàng
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Kiểm tra liên kết hàng hoá giữa sàn và KV                               ${ten_san_pham_tren_san_case1}    ${list_ten_san_pham_tren_kv}
-    Tạo đơn đặt hàng trên sàn Lazada                                        ${ma_SKU_san_pham_tren_san_case1}    pending
+    Kiểm tra liên kết hàng hoá giữa sàn và KV                               ${ten_san_pham_tren_san_case_Imei}          ${list_ten_san_pham_tren_kv_case_Imei}
+    Tạo đơn đặt hàng trên sàn Lazada                                        ${ma_SKU_san_pham_tren_san_case_Imei}       pending
     Chờ đến khi đơn hàng tạo thành công                                     ${ma_dh_kv}
-    Chuyển trạng thái đơn hàng                                              ${ma_SKU_san_pham_tren_san_case1}    ${list_don_gia_san_pham}     ready_to_ship
+    Chuyển trạng thái đơn hàng                                              ${ma_SKU_san_pham_tren_san_case_Imei}       ${list_don_gia_san_pham}     ready_to_ship
     Đi đến trang 'hoá đơn'
+    Mở popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
+    Tìm hoá đơn lỗi trên popup Sync hoá đơn                                 ${ma_hd_kv}
+    Kiểm tra messages lỗi trên popup sync hoá đơn tiki, lazada, shopee, sendo     ${list_ma_hang_tren_kv_case_Imei}[0]: chưa được chọn Serial/IMEI để tạo hóa đơn;
+    Chọn imei trên popup Sync Tiki, Lazada, Shopee, Sendo                           1
+    Click đồng bộ hoá đơn lỗi
+    Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
     Tìm hoá đơn trên trang Hoá đơn                                          ${ma_hd_kv}
     Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                      Đang xử lý    Chờ xử lý
-    Chuyển trạng thái đơn hàng                                              ${ma_SKU_san_pham_tren_san_case1}    ${list_don_gia_san_pham}     shipped
+    Chuyển trạng thái đơn hàng                                              ${ma_SKU_san_pham_tren_san_case_Imei}       ${list_don_gia_san_pham}     shipped
     Chờ đến khi hóa đơn thay đổi trạng thái                                 ${ma_hd_kv}    Đang giao hàng
     Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                      Đang xử lý     Đang giao hàng
-    Chuyển trạng thái đơn hàng                                              ${ma_SKU_san_pham_tren_san_case1}    ${list_don_gia_san_pham}     delivered
-    Chờ đến khi hóa đơn thay đổi trạng thái                                 ${ma_hd_kv}    Giao thành công
-    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                      Đang xử lý     Giao thành công
-    Kiểm tra thông tin hoá đơn trên Kiotviet                                ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}    @{list_so_luong_san_pham}     ${list_don_gia_san_pham}
-                                                                               ...    0    ${list_don_gia_san_pham}    ${list_don_gia_san_pham}
+    Kiểm tra thông tin hoá đơn trên Kiotviet                                ${list_ma_hang_tren_kv_case_Imei}           ${list_ten_san_pham_tren_kv_case_Imei}    @{list_so_luong_san_pham}     ${list_don_gia_san_pham}
+                                                                               ...    0    ${list_don_gia_san_pham}     ${list_don_gia_san_pham}
     Đi đến 'Lịch sử thao tác'
     Tìm kiếm nội dung trên 'Lịch sử thao tác'                               ${ma_hd_kv}
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác               Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})
                                                                             ...    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
                                                                             ...    Vận đơn: Trạng thái: Chờ xử lý -> Đang giao hàng
-                                                                            ...    Vận đơn: Trạng thái: Đang giao hàng -> Giao thành công
     [Teardown]    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
 
-Tạo hoá đơn ready_to_ship - shipped - shipped_back_success
-    [Tags]      LZD    create_invoice_lazada_case4     system    dev
+Tạo hoá đơn Imei ready_to_ship - shipped -shipped_back_success
+    [Tags]      LZD    create_invoice_lazada_case3     system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                              ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
     Mở menu cập nhật kết nối sàn giao dịch                                  ${lazada_shop}
     Bật tính năng đồng bộ đơn hàng
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Kiểm tra liên kết hàng hoá giữa sàn và KV                               ${ten_san_pham_tren_san_case1}    ${list_ten_san_pham_tren_kv}
-    Tạo đơn đặt hàng trên sàn Lazada                                        ${ma_SKU_san_pham_tren_san_case1}    pending
+    Kiểm tra liên kết hàng hoá giữa sàn và KV                               ${ten_san_pham_tren_san_case_Imei}          ${list_ten_san_pham_tren_kv_case_Imei}
+    Tạo đơn đặt hàng trên sàn Lazada                                        ${ma_SKU_san_pham_tren_san_case_Imei}       pending
     Chờ đến khi đơn hàng tạo thành công                                     ${ma_dh_kv}
-    Chuyển trạng thái đơn hàng                                              ${ma_SKU_san_pham_tren_san_case1}    ${list_don_gia_san_pham}     ready_to_ship
+    Chuyển trạng thái đơn hàng                                              ${ma_SKU_san_pham_tren_san_case_Imei}       ${list_don_gia_san_pham}     ready_to_ship
     Đi đến trang 'hoá đơn'
+    Mở popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
+    Tìm hoá đơn lỗi trên popup Sync hoá đơn                                 ${ma_hd_kv}
+    Kiểm tra messages lỗi trên popup sync hoá đơn tiki, lazada, shopee, sendo     ${list_ma_hang_tren_kv_case_Imei}[0]: chưa được chọn Serial/IMEI để tạo hóa đơn;
+    Chọn imei trên popup Sync Tiki, Lazada, Shopee, Sendo                           1
+    Click đồng bộ hoá đơn lỗi
+    Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
     Tìm hoá đơn trên trang Hoá đơn                                          ${ma_hd_kv}
     Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                      Đang xử lý    Chờ xử lý
-    Chuyển trạng thái đơn hàng                                              ${ma_SKU_san_pham_tren_san_case1}    ${list_don_gia_san_pham}     shipped
+    Chuyển trạng thái đơn hàng                                              ${ma_SKU_san_pham_tren_san_case_Imei}       ${list_don_gia_san_pham}     shipped
     Chờ đến khi hóa đơn thay đổi trạng thái                                 ${ma_hd_kv}    Đang giao hàng
     Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                      Đang xử lý     Đang giao hàng
-    Chuyển trạng thái đơn hàng                                              ${ma_SKU_san_pham_tren_san_case1}    ${list_don_gia_san_pham}     shipped_back_success
+    Chuyển trạng thái đơn hàng                                              ${ma_SKU_san_pham_tren_san_case_Imei}       ${list_don_gia_san_pham}     shipped_back_success
     Chờ đến khi hóa đơn thay đổi trạng thái                                 ${ma_hd_kv}    Đã chuyển hoàn
     Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                      Hoàn thành     Đã chuyển hoàn
-    Kiểm tra thông tin hoá đơn trên Kiotviet                                ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}    @{list_so_luong_san_pham}     ${list_don_gia_san_pham}
-                                                                               ...    0    ${list_don_gia_san_pham}    ${list_don_gia_san_pham}
+    Kiểm tra thông tin hoá đơn trên Kiotviet                                ${list_ma_hang_tren_kv_case_Imei}           ${list_ten_san_pham_tren_kv_case_Imei}    @{list_so_luong_san_pham}     ${list_don_gia_san_pham}
+                                                                            ...    0    ${list_don_gia_san_pham}        ${list_don_gia_san_pham}
     Đi đến 'Lịch sử thao tác'
     Tìm kiếm nội dung trên 'Lịch sử thao tác'                               ${ma_hd_kv}
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác               Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})
@@ -133,162 +102,52 @@ Tạo hoá đơn ready_to_ship - shipped - shipped_back_success
                                                                             ...    Trạng thái: Đang giao hàng -> Đã chuyển hoàn
     [Teardown]    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
 
-Tạo hoá đơn ready_to_ship - shipped- failed_delivery
-    [Tags]      LZD    create_invoice_lazada_case5     system    dev
+Tạo hoá đơn hàng Lô date ready_to_ship - shipped - shipped_back_success
+    [Tags]      LZD    create_invoice_lazada_case3     system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                              ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
     Mở menu cập nhật kết nối sàn giao dịch                                  ${lazada_shop}
     Bật tính năng đồng bộ đơn hàng
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Kiểm tra liên kết hàng hoá giữa sàn và KV                               ${ten_san_pham_tren_san_case1}    ${list_ten_san_pham_tren_kv}
-    Tạo đơn đặt hàng trên sàn Lazada                                        ${ma_SKU_san_pham_tren_san_case1}    pending
+    Kiểm tra liên kết hàng hoá giữa sàn và KV                               ${ten_san_pham_tren_san_case_lodate}          ${list_ten_san_pham_tren_kv_case_lodate}
+    Tạo đơn đặt hàng trên sàn Lazada                                        ${ma_SKU_san_pham_tren_san_case_lodate}       pending
     Chờ đến khi đơn hàng tạo thành công                                     ${ma_dh_kv}
-    Chuyển trạng thái đơn hàng                                              ${ma_SKU_san_pham_tren_san_case1}    ${list_don_gia_san_pham}     ready_to_ship
+    Chuyển trạng thái đơn hàng                                              ${ma_SKU_san_pham_tren_san_case_lodate}       ${list_don_gia_san_pham_lodate}     ready_to_ship
     Đi đến trang 'hoá đơn'
+    Mở popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
+    Tìm hoá đơn lỗi trên popup Sync hoá đơn                                 ${ma_hd_kv}
+    Kiểm tra messages lỗi trên popup sync hoá đơn tiki, lazada, shopee, sendo     ${list_ma_hang_tren_kv_case_lodate}[0]: chưa xác định Lô/date để tạo hóa đơn;
+    Chọn lô trên popup Sync Tiki, Lazada, Shopee, Sendo                         1
+    Click đồng bộ hoá đơn lỗi
+    Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
     Tìm hoá đơn trên trang Hoá đơn                                          ${ma_hd_kv}
     Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                      Đang xử lý    Chờ xử lý
-    Chuyển trạng thái đơn hàng                                              ${ma_SKU_san_pham_tren_san_case1}    ${list_don_gia_san_pham}     shipped
+    Chuyển trạng thái đơn hàng                                              ${ma_SKU_san_pham_tren_san_case_lodate}       ${list_don_gia_san_pham_lodate}     shipped
     Chờ đến khi hóa đơn thay đổi trạng thái                                 ${ma_hd_kv}    Đang giao hàng
     Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                      Đang xử lý     Đang giao hàng
-    Chuyển trạng thái đơn hàng                                              ${ma_SKU_san_pham_tren_san_case1}    ${list_don_gia_san_pham}     failed_delivery
-    Chờ đến khi hóa đơn thay đổi trạng thái                                 ${ma_hd_kv}    Đang chuyển hoàn
-    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                      Đang xử lý     Đang chuyển hoàn
-    Kiểm tra thông tin hoá đơn trên Kiotviet                                ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}    @{list_so_luong_san_pham}     ${list_don_gia_san_pham}
-                                                                               ...    0    ${list_don_gia_san_pham}    ${list_don_gia_san_pham}
+    Chuyển trạng thái đơn hàng                                              ${ma_SKU_san_pham_tren_san_case_lodate}       ${list_don_gia_san_pham_lodate}     shipped_back_success
+    Chờ đến khi hóa đơn thay đổi trạng thái                                 ${ma_hd_kv}    Đã chuyển hoàn
+    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                      Hoàn thành     Đã chuyển hoàn
+    Kiểm tra thông tin hoá đơn trên Kiotviet                                ${list_ma_hang_tren_kv_case_lodate}           ${list_ten_san_pham_tren_kv_case_lodate}    @{list_so_luong_san_pham_lodate}     ${list_don_gia_san_pham_lodate}
+                                                                            ...    0    ${list_don_gia_san_pham_lodate}        ${list_don_gia_san_pham_lodate}
     Đi đến 'Lịch sử thao tác'
     Tìm kiếm nội dung trên 'Lịch sử thao tác'                               ${ma_hd_kv}
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác               Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})
                                                                             ...    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
-                                                                            ...    Vận đơn: Trạng thái: Chờ xử lý -> Đang giao hàng
-                                                                            ...    Vận đơn: Trạng thái: Đang giao hàng -> Đang chuyển hoàn
-    [Teardown]    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
-
-Tạo hoá đơn ready_to_ship - shipped- shipped_back
-    [Tags]      LZD    create_invoice_lazada_case9     system    dev
-    [Setup]    Đăng nhập quản lý trên Kiotviet                              ${web_url}    ${account}    ${password}
-    Đi đến 'Thiết lập cửa hàng'
-    Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
-    Mở menu cập nhật kết nối sàn giao dịch                                  ${lazada_shop}
-    Bật tính năng đồng bộ đơn hàng
-    Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Kiểm tra liên kết hàng hoá giữa sàn và KV                               ${ten_san_pham_tren_san_case1}    ${list_ten_san_pham_tren_kv}
-    Tạo đơn đặt hàng trên sàn Lazada                                        ${ma_SKU_san_pham_tren_san_case1}    pending
-    Chờ đến khi đơn hàng tạo thành công                                     ${ma_dh_kv}
-    Chuyển trạng thái đơn hàng                                              ${ma_SKU_san_pham_tren_san_case1}    ${list_don_gia_san_pham}     ready_to_ship
-    Đi đến trang 'hoá đơn'
-    Tìm hoá đơn trên trang Hoá đơn                                          ${ma_hd_kv}
-    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                      Đang xử lý    Chờ xử lý
-    Chuyển trạng thái đơn hàng                                              ${ma_SKU_san_pham_tren_san_case1}    ${list_don_gia_san_pham}     shipped
-    Chờ đến khi hóa đơn thay đổi trạng thái                                 ${ma_hd_kv}    Đang giao hàng
-    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                      Đang xử lý     Đang giao hàng
-    Chuyển trạng thái đơn hàng                                              ${ma_SKU_san_pham_tren_san_case1}    ${list_don_gia_san_pham}     shipped_back
-    Chờ đến khi hóa đơn thay đổi trạng thái                                 ${ma_hd_kv}    Đang chuyển hoàn
-    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                      Đang xử lý     Đang chuyển hoàn
-    Kiểm tra thông tin hoá đơn trên Kiotviet                                ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}    @{list_so_luong_san_pham}     ${list_don_gia_san_pham}
-                                                                               ...    0    ${list_don_gia_san_pham}    ${list_don_gia_san_pham}
-    Đi đến 'Lịch sử thao tác'
-    Tìm kiếm nội dung trên 'Lịch sử thao tác'                               ${ma_hd_kv}
-    Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác               Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})
-                                                                            ...    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
-                                                                            ...    Vận đơn: Trạng thái: Chờ xử lý -> Đang giao hàng
-                                                                            ...    Vận đơn: Trạng thái: Đang giao hàng -> Đang chuyển hoàn
-    [Teardown]    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
-
-Tạo hoá đơn ready_to_ship - shipped- package_scrapped
-    [Tags]      LZD    create_invoice_lazada_case6     system    dev
-    [Setup]    Đăng nhập quản lý trên Kiotviet                              ${web_url}    ${account}    ${password}
-    Đi đến 'Thiết lập cửa hàng'
-    Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
-    Mở menu cập nhật kết nối sàn giao dịch                                  ${lazada_shop}
-    Bật tính năng đồng bộ đơn hàng
-    Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Kiểm tra liên kết hàng hoá giữa sàn và KV                               ${ten_san_pham_tren_san_case1}    ${list_ten_san_pham_tren_kv}
-    Tạo đơn đặt hàng trên sàn Lazada                                        ${ma_SKU_san_pham_tren_san_case1}    pending
-    Chờ đến khi đơn hàng tạo thành công                                     ${ma_dh_kv}
-    Chuyển trạng thái đơn hàng                                              ${ma_SKU_san_pham_tren_san_case1}    ${list_don_gia_san_pham}     ready_to_ship
-    Đi đến trang 'hoá đơn'
-    Tìm hoá đơn trên trang Hoá đơn                                          ${ma_hd_kv}
-    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                      Đang xử lý    Chờ xử lý
-    Chuyển trạng thái đơn hàng                                              ${ma_SKU_san_pham_tren_san_case1}    ${list_don_gia_san_pham}     shipped
-    Chờ đến khi hóa đơn thay đổi trạng thái                                 ${ma_hd_kv}    Đang giao hàng
-    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                      Đang xử lý     Đang giao hàng
-    Chuyển trạng thái đơn hàng                                              ${ma_SKU_san_pham_tren_san_case1}    ${list_don_gia_san_pham}     package_scrapped
-    Chờ đến khi hóa đơn thay đổi trạng thái                                 ${ma_hd_kv}    Đang chuyển hoàn
-    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                      Đang xử lý     Đang chuyển hoàn
-    Kiểm tra thông tin hoá đơn trên Kiotviet                                ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}    @{list_so_luong_san_pham}     ${list_don_gia_san_pham}
-                                                                               ...    0    ${list_don_gia_san_pham}    ${list_don_gia_san_pham}
-    Đi đến 'Lịch sử thao tác'
-    Tìm kiếm nội dung trên 'Lịch sử thao tác'                               ${ma_hd_kv}
-    Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác               Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})
-                                                                            ...    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
-                                                                            ...    Vận đơn: Trạng thái: Chờ xử lý -> Đang giao hàng
-                                                                            ...    Vận đơn: Trạng thái: Đang giao hàng -> Đang chuyển hoàn
-    [Teardown]    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
-
-Tạo hoá đơn ready_to_ship - shipped- lost_by_3pl
-    [Tags]      LZD    create_invoice_lazada_case7     system    dev
-    [Setup]    Đăng nhập quản lý trên Kiotviet                              ${web_url}    ${account}    ${password}
-    Đi đến 'Thiết lập cửa hàng'
-    Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
-    Mở menu cập nhật kết nối sàn giao dịch                                  ${lazada_shop}
-    Bật tính năng đồng bộ đơn hàng
-    Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Kiểm tra liên kết hàng hoá giữa sàn và KV                               ${ten_san_pham_tren_san_case1}    ${list_ten_san_pham_tren_kv}
-    Tạo đơn đặt hàng trên sàn Lazada                                        ${ma_SKU_san_pham_tren_san_case1}    pending
-    Chờ đến khi đơn hàng tạo thành công                                     ${ma_dh_kv}
-    Chuyển trạng thái đơn hàng                                              ${ma_SKU_san_pham_tren_san_case1}    ${list_don_gia_san_pham}     ready_to_ship
-    Đi đến trang 'hoá đơn'
-    Tìm hoá đơn trên trang Hoá đơn                                          ${ma_hd_kv}
-    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                      Đang xử lý    Chờ xử lý
-    Chuyển trạng thái đơn hàng                                              ${ma_SKU_san_pham_tren_san_case1}    ${list_don_gia_san_pham}     shipped
-    Chờ đến khi hóa đơn thay đổi trạng thái                                 ${ma_hd_kv}    Đang giao hàng
-    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                      Đang xử lý     Đang giao hàng
-    Chuyển trạng thái đơn hàng                                              ${ma_SKU_san_pham_tren_san_case1}    ${list_don_gia_san_pham}     lost_by_3pl
-    Chờ đến khi hóa đơn thay đổi trạng thái                                 ${ma_hd_kv}    Đang chuyển hoàn
-    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                      Đang xử lý     Đang chuyển hoàn
-    Kiểm tra thông tin hoá đơn trên Kiotviet                                ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}    @{list_so_luong_san_pham}     ${list_don_gia_san_pham}
-                                                                               ...    0    ${list_don_gia_san_pham}    ${list_don_gia_san_pham}
-    Đi đến 'Lịch sử thao tác'
-    Tìm kiếm nội dung trên 'Lịch sử thao tác'                               ${ma_hd_kv}
-    Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác               Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})
-                                                                            ...    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
-                                                                            ...    Vận đơn: Trạng thái: Chờ xử lý -> Đang giao hàng
-                                                                            ...    Vận đơn: Trạng thái: Đang giao hàng -> Đang chuyển hoàn
-    [Teardown]    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
-
-Tạo hoá đơn ready_to_ship - shipped - damaged_by_3pl
-    [Tags]      LZD    create_invoice_lazada_case8     system    dev
-    [Setup]    Đăng nhập quản lý trên Kiotviet                              ${web_url}    ${account}    ${password}
-    Đi đến 'Thiết lập cửa hàng'
-    Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
-    Mở menu cập nhật kết nối sàn giao dịch                                  ${lazada_shop}
-    Bật tính năng đồng bộ đơn hàng
-    Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Kiểm tra liên kết hàng hoá giữa sàn và KV                               ${ten_san_pham_tren_san_case1}    ${list_ten_san_pham_tren_kv}
-    Tạo đơn đặt hàng trên sàn Lazada                                        ${ma_SKU_san_pham_tren_san_case1}    pending
-    Chờ đến khi đơn hàng tạo thành công                                     ${ma_dh_kv}
-    Chuyển trạng thái đơn hàng                                              ${ma_SKU_san_pham_tren_san_case1}    ${list_don_gia_san_pham}     ready_to_ship
-    Đi đến trang 'hoá đơn'
-    Tìm hoá đơn trên trang Hoá đơn                                          ${ma_hd_kv}
-    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                      Đang xử lý    Chờ xử lý
-    Chuyển trạng thái đơn hàng                                              ${ma_SKU_san_pham_tren_san_case1}    ${list_don_gia_san_pham}     shipped
-    Chờ đến khi hóa đơn thay đổi trạng thái                                 ${ma_hd_kv}    Đang giao hàng
-    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                      Đang xử lý     Đang giao hàng
-    Chuyển trạng thái đơn hàng                                              ${ma_SKU_san_pham_tren_san_case1}    ${list_don_gia_san_pham}     damaged_by_3pl
-    Chờ đến khi hóa đơn thay đổi trạng thái                                 ${ma_hd_kv}    Đang chuyển hoàn
-    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                      Đang xử lý     Đang chuyển hoàn
-    Kiểm tra thông tin hoá đơn trên Kiotviet                                ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}    @{list_so_luong_san_pham}     ${list_don_gia_san_pham}
-                                                                               ...    0    ${list_don_gia_san_pham}    ${list_don_gia_san_pham}
-    Đi đến 'Lịch sử thao tác'
-    Tìm kiếm nội dung trên 'Lịch sử thao tác'                               ${ma_hd_kv}
-    Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác               Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})
-                                                                            ...    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
-                                                                            ...    Vận đơn: Trạng thái: Chờ xử lý -> Đang giao hàng
-                                                                            ...    Vận đơn: Trạng thái: Đang giao hàng -> Đang chuyển hoàn
+                                                                            ...    Trạng thái: Chờ xử lý -> Đang giao hàng
+                                                                            ...    Trạng thái: Đang giao hàng -> Đã chuyển hoàn
     [Teardown]    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
 
 *** Keywords ***
+Tìm hoá đơn lỗi trên popup Sync hoá đơn
+    [Arguments]    ${invoice_code}
+    FOR    ${i}    IN RANGE    4
+        ${check}    run keyword and return status    Tìm hoá đơn lỗi theo mã hoá đơn    ${invoice_code}
+        exit for loop if    ${check}
+        sleep    15s
+        run keyword if    '${i}'=='3'    Không tìm được hoá đơn lỗi trên popup sync hoá đơn
+    END
 Chờ đến khi hóa đơn thay đổi trạng thái
     [Arguments]    ${ma_hd_kv}     ${trang_thai}
     FOR     ${i}    IN RANGE    6
@@ -405,6 +264,7 @@ Teardown cho tạo hoá đơn
     Delete order frm Order code    ${ma_dh_kv}
     ${get_id_kh}   ${get_ma_kh}    Get customer id and code by number phone thr API   ${dien_thoai}
     Delete customer   ${get_id_kh}
+    close browser
 
 Xoá liên kết hàng hoá
     [Arguments]     ${ten_san_pham_tren_san}
