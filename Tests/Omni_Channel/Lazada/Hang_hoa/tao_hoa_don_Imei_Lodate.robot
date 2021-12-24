@@ -110,6 +110,7 @@ Tìm hoá đơn lỗi trên popup Sync hoá đơn
         sleep    15s
         run keyword if    '${i}'=='3'    Không tìm được hoá đơn lỗi trên popup sync hoá đơn
     END
+
 Chờ đến khi hóa đơn thay đổi trạng thái
     [Arguments]    ${ma_hd_kv}     ${trang_thai}
     FOR     ${i}    IN RANGE    6
