@@ -129,7 +129,7 @@ Tạo hoá đơn ready_to_ship - shipped - shipped_back_success
     Tìm kiếm nội dung trên 'Lịch sử thao tác'                               ${ma_hd_kv}
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác               Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})
                                                                             ...    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
-                                                                            ...    Đồng bộ trạng thái hóa đơn (${ma_dh_kv}), vận đơn thành công:\n- Vận đơn: Trạng thái: Chờ xử lý -> Đang giao hàng
+                                                                            ...    Đồng bộ trạng thái hóa đơn (${ma_hd_kv}), vận đơn thành công:\n- Vận đơn: Trạng thái: Chờ xử lý -> Đang giao hàng
                                                                             ...    Trạng thái: Đang giao hàng -> Đã chuyển hoàn
     [Teardown]    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
 
@@ -400,7 +400,7 @@ Xoá khách hàng
     Delete customer by phone number thr API      ${dien_thoai}
 
 Teardown cho tạo hoá đơn
-    [Arguments]    ${ma_dh_kv}    ${ma_hd_kv}
+    [Arguments]    ${ma_hd_kv}    ${ma_dh_kv}
     Delete invoice by invoice code    ${ma_hd_kv}
     Delete order frm Order code    ${ma_dh_kv}
     ${get_id_kh}   ${get_ma_kh}    Get customer id and code by number phone thr API   ${dien_thoai}
