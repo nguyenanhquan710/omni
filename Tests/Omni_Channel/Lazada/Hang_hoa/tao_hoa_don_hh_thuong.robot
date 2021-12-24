@@ -129,7 +129,7 @@ Tạo hoá đơn ready_to_ship - shipped - shipped_back_success
     Tìm kiếm nội dung trên 'Lịch sử thao tác'                               ${ma_hd_kv}
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác               Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})
                                                                             ...    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
-                                                                            ...    Đồng bộ trạng thái hóa đơn (${ma_hd_kv}), vận đơn thành công:\n- Vận đơn: Trạng thái: Chờ xử lý -> Đang giao hàng
+                                                                            ...    Trạng thái: Chờ xử lý -> Đang giao hàng
                                                                             ...    Trạng thái: Đang giao hàng -> Đã chuyển hoàn
     [Teardown]    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
 
