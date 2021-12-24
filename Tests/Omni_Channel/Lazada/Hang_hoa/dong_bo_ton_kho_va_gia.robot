@@ -11,7 +11,7 @@ Test Teardown      Close browser
 
 *** Test Cases ***
 Đồng bộ tồn kho trên Lazada
-    [Tags]    inventoryCase1    smoke     live    song_chet_dev   sample
+    [Tags]    inventoryCase1    smoke     live    dev
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
     Mở menu cập nhật kết nối sàn giao dịch                                  ${lazada_shop}
@@ -28,7 +28,7 @@ Test Teardown      Close browser
     Kiểm tra đồng bộ tồn kho trên Lazada thông qua API
 
 Đồng bộ giá bán trên Lazada
-    [Tags]    TLGBcase1     smoke    live      song_chet_dev
+    [Tags]    TLGBcase1     smoke    live      dev
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
     Mở menu cập nhật kết nối sàn giao dịch                                  ${lazada_shop}
