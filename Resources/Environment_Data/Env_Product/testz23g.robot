@@ -1,16 +1,16 @@
 *** Variables ***
 ${browser}                  headlesschrome
-${web_url}                  https://autotmdt59910.kvpos.com:59923/man/
+${web_url}                  https://testz23g.kiotviet.vn/man/
 ${account}                  admin
 ${password}                 123
 
 #Shopee Shop
-${ban_hang_shopee}          https://banhang.test-stable.shopee.vn/
-${shopee_shop}              Platform SANDBOX 3218 240f8e7da4611a92a8f6
-${shopee_api_endpoint}      https://partner.test-stable.shopeemobile.com
-${shopee_api_partner_id}    100734
-${shopee_api_secret_key}    1e22f9756a2bc61b87ee3041be757e8c23bee112dae88be47dc00ad837530c55
-${shopee_api_shop_id}       2962
+${ban_hang_shopee}          https://banhang.shopee.vn/
+${shopee_shop}              kiotviet_test2021
+${shopee_api_endpoint}      https://partner.shopeemobile.com
+${shopee_api_partner_id}    841312
+${shopee_api_secret_key}    bd0008a4a86d7d076480ce55ab4a9319493ffb141f150dac5b5b16081d4a5d62
+${shopee_api_shop_id}       39732564
 
 #Lazada Shop
 ${lazada_api_endpoint}      https://api.lazada.vn/rest
@@ -22,7 +22,7 @@ ${lazada_shop}              QUẦN ÁO BABY
 
 #Tiki Shop
 ${tiki_api_endpoint}        https://api.tiki.vn
-${tiki_bearer_token}        MjilyFKsRtTQm9lDOMG8quiIk9vXTn68BGhkByUsK7Y.EscJ7mSLGPFxZhAQsUq61MIcfqnZvfyA9kxdRBqkyOQ
+${tiki_bearer_token}        vxD0B_XSi5BeOZQY6vVtInx5681rSxgx_QVPdZekCNE.z33OPJb3lnsEDxHwmxmNZldz_0qlRDgItzXmj3kC8Ek
 ${tiki_shop}                KiotViet
 
 #Sendo Shop
@@ -32,15 +32,15 @@ ${sendo_secret_key}         1d16c82e0ad94938ba5f31d2c49ae051
 ${sendo_shop}               KiotvietTest
 
 #Api
-${API_URL}                  https://autotmdt59910.kvpos.com:59923/api
-${BRANCH_ID}                14
-${LATESTBRANCH}             LatestBranch_384313_140323
-${URL}                      https://autotmdt59910.kvpos.com:59923
+${API_URL}                  https://testz23g.kiotviet.vn/api
+${BRANCH_ID}                17
+${LATESTBRANCH}             LatestBranch_698268_45
+${URL}                      https://testz23g.kiotviet.vn
 ${USER_ADMIN}               admin
 ${USER_ND}                  admin
 ${USER_PASSWORD}            123
-${RETAILER_NAME}            autotmdt59910
-${SALE_API_URL}             https://autotmdt59910.kvpos.com:59923/api
+${RETAILER_NAME}            testz23g
+${SALE_API_URL}             https://sale.kiotapi.com/api
 ${PROMO_API}                https://kvpos.com:3209/api
 ${WARRANTY_API}             https://kvpos.com:53310/api
 ${TIMESHEET_API}            https://kvpos.com:55010

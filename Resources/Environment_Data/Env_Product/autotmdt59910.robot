@@ -1,0 +1,46 @@
+*** Variables ***
+${browser}                  headlesschrome
+${web_url}                  https://autotmdt59910.kvpos.com:59923/man/
+${account}                  admin
+${password}                 123
+
+#Shopee Shop
+${ban_hang_shopee}          https://banhang.test-stable.shopee.vn/
+${shopee_shop}              Platform SANDBOX 3218 240f8e7da4611a92a8f6
+${shopee_api_endpoint}      https://partner.test-stable.shopeemobile.com
+${shopee_api_partner_id}    100734
+${shopee_api_secret_key}    1e22f9756a2bc61b87ee3041be757e8c23bee112dae88be47dc00ad837530c55
+${shopee_api_shop_id}       2962
+
+#Lazada Shop
+${lazada_api_endpoint}      https://api.lazada.vn/rest
+${lazada_access_token}      50000700f32Bk5nraaagYfowgSSi7ijUhKxVGoHOmvlq1eb940eezFlxODB3chy
+${lazada_app_key}           101343
+${lazada_sign_method}       sha256
+${lazada_secret_key}        fq3PbbVkM8dGjPTUewuTBRCWAlO1yuql
+${lazada_shop}              QUẦN ÁO BABY
+
+#Tiki Shop
+${tiki_api_endpoint}        https://api.tiki.vn
+${tiki_bearer_token}        vxD0B_XSi5BeOZQY6vVtInx5681rSxgx_QVPdZekCNE.z33OPJb3lnsEDxHwmxmNZldz_0qlRDgItzXmj3kC8Ek
+${tiki_shop}                KiotViet
+
+#Sendo Shop
+${sendo_api_endpoint}       https://open.sendo.vn
+${sendo_shop_key}           4fae271f909940dcb81c570cdbc34f56
+${sendo_secret_key}         1d16c82e0ad94938ba5f31d2c49ae051
+${sendo_shop}               KiotvietTest
+
+#Api
+${API_URL}                  https://autotmdt59910.kvpos.com:59923/api
+${BRANCH_ID}                14
+${LATESTBRANCH}             LatestBranch_384313_140323
+${URL}                      https://autotmdt59910.kvpos.com:59923
+${USER_ADMIN}               admin
+${USER_ND}                  admin
+${USER_PASSWORD}            123
+${RETAILER_NAME}            autotmdt59910
+${SALE_API_URL}             https://autotmdt59910.kvpos.com:59923/api
+${PROMO_API}                https://kvpos.com:3209/api
+${WARRANTY_API}             https://kvpos.com:53310/api
+${TIMESHEET_API}            https://kvpos.com:55010
