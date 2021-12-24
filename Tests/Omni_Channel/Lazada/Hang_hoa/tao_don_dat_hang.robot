@@ -49,7 +49,7 @@ Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái pen
     Đi đến 'Lịch sử thao tác'
     Tìm kiếm nội dung trên 'Lịch sử thao tác'                               ${ma_dh_kv}
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác               Tạo đơn đặt hàng: ${ma_dh_kv} từ đơn đặt hàng ${ma_dh} trên Lazada
-    [Teardown]    run keywords    Delete customer by Customer Code    ${ma_dh_kv}     AND    close all browsers
+    [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}   ${ma_dh_kv}     AND    close all browsers
 
 Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái packed
     [Tags]      create_oder_lazada_case2     dev    system
@@ -70,7 +70,7 @@ Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái pac
     Đi đến 'Lịch sử thao tác'
     Tìm kiếm nội dung trên 'Lịch sử thao tác'                               ${ma_dh_kv}
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác               Tạo đơn đặt hàng: ${ma_dh_kv} từ đơn đặt hàng ${ma_dh} trên Lazada
-    [Teardown]    run keywords    Delete customer by Customer Code    ${ma_dh_kv}     AND    close all browsers
+    [Teardown]    run keywords    Delete order frm Order code               ${ma_dh_kv}     AND    close all browsers
 
 Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái canceled
     [Tags]      create_oder_lazada_case3     dev    system
@@ -94,7 +94,7 @@ Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái can
     Tìm kiếm nội dung trên 'Lịch sử thao tác'                               ${ma_dh_kv}
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác               Tạo hóa đơn KHÔNG thành công: HDLZD_${ma_dh} (cho đơn đặt hàng: ${ma_dh_kv})
                                                                             ...    lý do: đơn đặt hàng đã hủy trên Lazada
-    [Teardown]    run keywords    Delete customer by Customer Code    ${ma_dh_kv}     AND    close all browsers
+    [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}     AND    close all browsers
 
 Đồng bộ đơn hàng thành công qua danh sách lỗi
     [Documentation]    CASE: Chưa có liên kết hàng hoá giữa hàng trên sàn LAZADA và KiotViet
