@@ -45,7 +45,7 @@ Tạo hoá đơn trên KV với sản phẩm thường trạng thái ready_to_sh
     Tìm kiếm nội dung trên 'Lịch sử thao tác'                               ${ma_hd_kv}
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác               Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})
                                                                             ...    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
-    [Teardown]    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_hd_kv}
+    [Teardown]    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
 
 Tạo hoá đơn trên KV với sản phẩm thường trạng thái ready_to_ship_pending
     [Tags]      LZD    create_invoice_lazada_case2     system    dev
@@ -69,7 +69,7 @@ Tạo hoá đơn trên KV với sản phẩm thường trạng thái ready_to_sh
     Tìm kiếm nội dung trên 'Lịch sử thao tác'                               ${ma_hd_kv}
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác               Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})
                                                                             ...    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
-    [Teardown]    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_hd_kv}
+    [Teardown]    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
 
 Tạo hoá đơn trên KV với sản phẩm thường trạng thái ready_to_ship - shipped - delivered
     [Tags]      LZD    create_invoice_lazada_case3     system    dev
