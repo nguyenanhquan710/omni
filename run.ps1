@@ -19,18 +19,18 @@ $index = $report_file.LastIndexOf("/") + 1
 $length = $report_file.Length-$index
 $html_report_file =  $report_file.Substring($index,$length)
 
-${command1} = "pabot --processes 5 -d "+ $report+ "/" + $report_file+" -r "+$html_report_file+" --variable env:"+$env+$includeTags+" Tests/"
+${command1} = "pabot --processes 5 -d "+ $report+"/"+$jobName+"/"+$jobNumber+" -r "+$html_report_file+" --variable env:"+$env+$includeTags+" Tests/"
 Write-Host $command1
 Invoke-Expression -Command $command1
 
-${command2} = "pabot --processes 5 -d " +$report+ "/" + $report_file+" --rerunfailed "+$report+ "/" + $report_file+"/output.xml --output rerun.xml --variable env:"+$env+" Tests/"
+${command2} = "pabot --processes 5 -d " +$report+"/"+$jobName+"/"+$jobNumber+" --rerunfailed "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml --output rerun.xml --variable env:"+$env+" Tests/"
 Write-Host $command2
 Invoke-Expression -Command $command2
 
-${command3} = "rebot -d "+ $report+ "/" + $report_file+" -r "+$html_report_file+" --output output.xml --merge "+$report+ "/" + $report_file+"/output.xml "+$report+ "/" + $report_file+"/rerun.xml"
+${command3} = "rebot -d "+ $report+"/"+$jobName+"/"+$jobNumber+" -r "+$html_report_file+" --output output.xml --merge "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml "+$report+"/"+$jobName+"/"+$jobNumber+"/rerun.xml"
 Write-Host $command3
 Invoke-Expression -Command $command3
 
-${command4} = "java -jar xteam_utilities.jar "+$report+ "/" + $report_file+"/output.xml "+$report+"/"+$jobName+"/"+$jobNumber+"/output.json"
+${command4} = "java -jar xteam_utilities.jar "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml "+$report+"/"+$jobName+"/"+$jobNumber+"/output.json"
 Write-Host $command4
 Invoke-Expression -Command $command4
