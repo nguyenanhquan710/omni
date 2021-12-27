@@ -15,7 +15,7 @@ $tags = $tags.Replace(",","AND")
 $tags = $tags.Replace(" ","AND")
 $includeTags += " --include " + $tags
 
-$html_file = $report_file.Substring($report_file.LastIndexOf('/'),$report_file.Length)
+$html_file = $report_file.Substring($report_file.LastIndexOf("/"),$report_file.Length-1)
 
 ${command1} = "pabot --processes 5 -d "+ $report_file+" -r "+$html_file+" --variable env:"+$env+$includeTags+" Tests/"
 Write-Host $command1
