@@ -10,16 +10,6 @@ param (
 Write-Host "RUN TAG: "$tag
 Write-Host "----------------------------"
 
-${install} = "pip install robotframework-stringformat==0.4.7"
-Write-Host $install
-Invoke-Expression -Command $install
-pip install robotframework-requests==0.4.7
-
-${install1} = "pip list"
-Write-Host $install1
-Invoke-Expression -Command $install1
-pip list
-
 $tags = [string]$tag
 $tags = $tags.Replace(",","AND")
 $tags = $tags.Replace(" ","AND")
@@ -41,6 +31,6 @@ ${command3} = "rebot -d "+ $report+ "/" + $report_file+" -r "+$html_report_file+
 Write-Host $command3
 Invoke-Expression -Command $command3
 
-${command4} = "java -jar xteam_utilities.jar "+$report+ "/" + $report_file+"/output.xml "+ $report+ "/" + $report_file + "/output.json"
+${command4} = "java -jar xteam_utilities.jar "+$report+ "/" + $report_file+"/output.xml "+$report+"/"+$jobName+"/"+$jobNumber+"/output.json"
 Write-Host $command4
 Invoke-Expression -Command $command4
