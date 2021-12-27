@@ -14,32 +14,23 @@ $tags = [string]$tag
 $tags = $tags.Replace(",","AND")
 $tags = $tags.Replace(" ","AND")
 $includeTags += " --include " + $tags
-# ForEach ($t in $tag) {
-#     $includeTags += " --include " + $t
-# }
 
-# ${install} = "pip list"
-# Write-Host $install
-# Invoke-Expression -Command $install
-# pip install robotframework-stringformat==0.1.7
-#
-# ${preRunning} = "E:\Automation-Xteam\mypython\Scripts\activate.ps1"
-# Write-Host $preRunning
-# Invoke-Expression -Command $preRunning
-# E:\Automation-Xteam\mypython\Scripts\activate.ps1
+$index = $report_file.LastIndexOf("/") + 1
+$length = $report_file.Length-$index
+$html_report_file =  $report_file.Substring($index,$length)
 
-${command1} = "pabot --processes 5 -d "+ $report+" -r "+$report_file+" -l log_"+$report_file+" --variable env:"+$env+$includeTags+" Tests/"
+${command1} = "pabot --processes 5 -d "+ $report+"/"+$jobName+"/"+$jobNumber+" -r "+$html_report_file+" --variable env:"+$env+$includeTags+" Tests/"
 Write-Host $command1
 Invoke-Expression -Command $command1
 
-${command2} = "pabot --processes 5 -d " +$report+"/rerun --rerunfailed "+$report+"/output.xml --output rerun.xml --variable env:"+$env+" Tests/"
+${command2} = "pabot --processes 5 -d " +$report+"/"+$jobName+"/"+$jobNumber+" --rerunfailed "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml --output rerun.xml --variable env:"+$env+" Tests/"
 Write-Host $command2
 Invoke-Expression -Command $command2
 
-${command3} = "rebot -d "+ $report+" -r "+$report_file+" -l log_"+$report_file+" --output output.xml --merge "+$report+"/output.xml "+$report+"/rerun/rerun.xml"
+${command3} = "rebot -d "+ $report+"/"+$jobName+"/"+$jobNumber+" -r "+$html_report_file+" --output output.xml --merge "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml "+$report+"/"+$jobName+"/"+$jobNumber+"/rerun.xml"
 Write-Host $command3
 Invoke-Expression -Command $command3
 
-${command4} = "java -jar xteam_utilities.jar "+$report+"/output.xml "+$report+"/"+$jobName+"/"+$jobNumber+"/output.json"
+${command4} = "java -jar xteam_utilities.jar "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml "+$report+"/"+$jobName+"/"+$jobNumber+"/output.json"
 Write-Host $command4
 Invoke-Expression -Command $command4
