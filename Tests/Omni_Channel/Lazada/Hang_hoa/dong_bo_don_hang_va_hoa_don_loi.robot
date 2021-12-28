@@ -155,12 +155,12 @@ Suite Teardown        Close all browsers
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv_1}
                             ...    AND    close all browsers
 
-Đồng bộ tất cả đơn đặt hàng chưa chọn lô cho hàng hoá lô date
+Đồng bộ tất cả hoá đơn chưa chọn lô cho hàng hoá lô date
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
     [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
-    Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
-    Mở menu cập nhật kết nối sàn giao dịch                                      ${shopee_shop}
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                    Lazada
+    Mở menu cập nhật kết nối sàn giao dịch                                      ${lazada_shop}
     Bật tính năng đồng bộ đơn hàng
     Click tắt chức năng tự động chọn hàng lô date khi tạo hoá đơn
     Lưu cấu hình cập nhật kết nối sàn giao dịch
@@ -168,17 +168,16 @@ Suite Teardown        Close all browsers
     Tạo đơn đặt hàng trên sàn Lazada                                            ${ma_SKU_sp_tren_san_lodate}       pending    don_hang=ma_dh_kv_1
     Chờ đến khi đơn hàng tạo thành công                                         ${ma_dh_kv_1}
     Chuyển trạng thái đơn hàng                                                  ${ma_SKU_sp_tren_san_lodate}       ${so_tien_lodate}     ready_to_ship
+    Tạo mã hoá đơn theo mã đơn hàng                                             ma_hd_kv_1
     Đi đến trang 'hoá đơn'
     Mở popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
-    Tìm hoá đơn lỗi trên popup Sync hoá đơn                                     ${ma_hd_kv_1}
-    Tạo mã hoá đơn theo mã đơn hàng                                             ${ma_dh_kv_1}    ma_hd_kv_1
     Tìm hoá đơn lỗi trên popup Sync hoá đơn                                     ${ma_hd_kv_1}
     Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
     Tạo đơn đặt hàng trên sàn Lazada                                            ${ma_SKU_sp_tren_san_lodate}       pending    don_hang=ma_dh_kv_2
     Chờ đến khi đơn hàng tạo thành công                                         ${ma_dh_kv_2}
     Chuyển trạng thái đơn hàng                                                  ${ma_SKU_sp_tren_san_lodate}       ${so_tien_lodate}     ready_to_ship
     Đi đến trang 'hoá đơn'
-    Tạo mã hoá đơn theo mã đơn hàng                                             ${ma_dh_kv_2}    ma_hd_kv_2
+    Tạo mã hoá đơn theo mã đơn hàng                                             ma_hd_kv_2
     Tìm hoá đơn lỗi trên popup Sync hoá đơn                                     ${ma_hd_kv_2}
     Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
     Mở popup sync đơn hàng tiki, lazada, shopee, sendo
@@ -206,18 +205,16 @@ Lấy tên mã đơn hàng (hoá đơn) đầu tiên trong danh sách đơn lỗ
     set test variable    ${ma_dh_kv_loi_1}    ${ma_dh_kv_loi_1}
 
 Tạo mã hoá đơn theo mã đơn hàng
-    [Arguments]    ${ma_dh_kv}    ${hoa_don}=hoa_don
-    ${ma_hd_kv}    replace string using regexp    ${ma_dh_kv}    DHSPE_    HDSPE_
+    [Arguments]     ${hoa_don}=hoa_don
     set test variable   ${${hoa_don}}      ${ma_hd_kv}
 
 Tìm hoá đơn lỗi trên popup Sync hoá đơn
     [Arguments]    ${invoice_code}
-    Mở popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
     FOR    ${i}    IN RANGE    5
         ${check}    run keyword and return status    Tìm hoá đơn lỗi theo mã hoá đơn    ${invoice_code}
         exit for loop if    ${check}
         sleep    15s
-        run keyword if    '${i}'=='4'    FAIL    fail    KHông tìm thấy hoá đơn lỗi trên popup sync hoá đơn
+        run keyword if    '${i}'=='4'    FAIL    KHông tìm thấy hoá đơn lỗi trên popup sync hoá đơn
     END
 
 Kiểm tra thông tin hoá đơn trên Kiotviet
@@ -252,11 +249,6 @@ Kiểm tra thông tin hoá đơn trên Kiotviet
     Kiểm tra giảm giá của đơn hàng trên hóa đơn                  ${giam_gia}
     Kiểm tra tổng giá của đơn hàng trên hóa đơn                  ${tong_cong}
     Kiểm tra số tiền khách đã trả của đơn hàng trên hóa đơn      0
-
-Tạo mã hoá đơn theo mã đơn hàng
-    [Arguments]    ${ma_dh_kv}    ${hoa_don}=hoa_don
-    ${ma_hd_kv}    replace string using regexp    ${ma_dh_kv}    DHSPE_    HDSPE_
-    set test variable   ${${hoa_don}}      ${ma_hd_kv}
 
 Thay đổi giá trị tồn kho
     [Arguments]    ${so_luong}
