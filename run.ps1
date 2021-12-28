@@ -4,7 +4,10 @@ param (
 	[Parameter(Mandatory=$true)][string]$env,
 	[Parameter(Mandatory=$true)][string]$jobNumber,
     [Parameter(Mandatory=$true)][string[]]$tag,
-	[Parameter(Mandatory=$true)][string]$jobName
+	[Parameter(Mandatory=$true)][string]$jobName,
+	[Parameter(Mandatory=$true)][string]$xray_importer,
+	[Parameter(Mandatory=$true)][string]$project_key,
+	[Parameter(Mandatory=$true)][string]$execution_id
 )
 
 Write-Host "RUN TAG: "$tag
@@ -42,3 +45,11 @@ Invoke-Expression -Command $command3
 ${command4} = "java -jar xteam_utilities.jar "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml "+$report+"/"+$jobName+"/"+$jobNumber+"/output.json"
 Write-Host $command4
 Invoke-Expression -Command $command4
+
+if($xray_importer -eq "true"){
+    if($execution_id -eq ""){
+        java -DprojectKey=$project_key -Dfile=$report/$jobName/$jobNumber/output.xml  -jar xray_importer.jar
+    }else{
+        java -DprojectKey=$project_key -DtestExecKey=$execution_id -Dfile=$report/$jobName/$jobNumber/output.xml -jar xray_importer.jar
+    }
+}
