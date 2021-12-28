@@ -23,7 +23,7 @@ ${command1} = "pabot --processes 5 -d "+ $report+"/"+$jobName+"/"+$jobNumber+" -
 Write-Host $command1
 Invoke-Expression -Command $command1
 
-get-content -Raw $report/$jobName/$jobNumber/output.xml | % {$_ -replace "\<errors((.|\n)*)errors\>",""} |  Out-File $report/$jobName/$jobNumber/output_new.xml
+get-content -Raw -Encoding utf8 $report/$jobName/$jobNumber/output.xml | % {$_ -replace "\<errors((.|\n)*)errors\>",""} |  Out-File $report/$jobName/$jobNumber/output_new.xml -Encoding utf8
 Remove-Item $report/$jobName/$jobNumber/output.xml
 Rename-Item -Path $report/$jobName/$jobNumber/output_new.xml -Newname $report/$jobName/$jobNumber/output.xml
 
@@ -31,7 +31,7 @@ ${command2} = "pabot --processes 5 -d " +$report+"/"+$jobName+"/"+$jobNumber+" -
 Write-Host $command2
 Invoke-Expression -Command $command2
 
-get-content -Raw $report/$jobName/$jobNumber/rerun.xml | % {$_ -replace "\<errors((.|\n)*)errors\>",""} |  Out-File $report/$jobName/$jobNumber/rerun_new.xml
+get-content -Raw -Encoding utf8 $report/$jobName/$jobNumber/rerun.xml | % {$_ -replace "\<errors((.|\n)*)errors\>",""} |  Out-File $report/$jobName/$jobNumber/rerun_new.xml -Encoding utf8
 Remove-Item $report/$jobName/$jobNumber/rerun.xml
 Rename-Item -Path $report/$jobName/$jobNumber/rerun_new.xml -Newname $report/$jobName/$jobNumber/rerun.xml
 
