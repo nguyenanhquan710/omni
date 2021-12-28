@@ -4,10 +4,10 @@ param (
 	[Parameter(Mandatory=$true)][string]$env,
 	[Parameter(Mandatory=$true)][string]$jobNumber,
     [Parameter(Mandatory=$true)][string[]]$tag,
-	[Parameter(Mandatory=$true)][string]$jobName,
-	[Parameter(Mandatory=$true)][string]$xray_importer,
-	[Parameter(Mandatory=$true)][string]$project_key,
-	[Parameter(Mandatory=$true)][string]$execution_id
+	[Parameter(Mandatory=$true)][string]$jobName
+# 	[Parameter(Mandatory=$true)][string]$xray_importer,
+# 	[Parameter(Mandatory=$true)][string]$project_key,
+# 	[Parameter(Mandatory=$true)][string]$execution_id
 )
 
 Write-Host "RUN TAG: "$tag
