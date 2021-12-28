@@ -22,21 +22,21 @@ Suite Teardown        Close all browsers
 @{ten_sp_tren_KV_1}         Auto tao Oder Invoice LZD lỗi không đủ tồn kho hh thường
 @{ma_sp_KV_1}               taoOrderInvoice478596LZD
 @{so_luong_sp_1}            1
-@{so_tien_1}                1000
+@{so_tien_1}                10000
 #case không liên kết hh
 @{list_ten_san_pham_tren_san_case_oder_erorr}       pinano đồ chơi cho bé gái
 @{ma_SKU_san_pham_tren_san_case_oder_erorr}         piano1211
 @{list_ma_hang_tren_kv_case_oder_erorr}             GHDT0011autoOderEr
 @{list_ten_san_pham_tren_kv_case_oder_erorr}        auto LZD đồng bộ đơn hàng lỗi case 1
 @{list_so_luong_san_pham_case_oder_erorr}           1
-@{list_don_gia_san_pham_case_oder_erorr}            2000
+@{list_don_gia_san_pham_case_oder_erorr}            20000
 #case hoá đơn lỗi
 @{ten_sp_tren_san_lodate}        Quần áo baby
 @{ma_SKU_sp_tren_san_lodate}     278484
 @{ten_sp_tren_KV_lodate}         Auto đồng bộ hoá đơn lỗi hàng loạt xgbdgw
 @{ma_sp_KV_lodate}               AutoInvocedError45772
 @{so_luong_sp_lodate}            1
-@{so_tien_lodate}                2000
+@{so_tien_lodate}                20000
 *** Test Cases ***
 Đồng bộ đơn hàng thành công qua danh sách lỗi khi chưa liên kết hh giữa sàn và KV
     [Documentation]    CASE: Chưa có liên kết hàng hoá giữa hàng trên sàn LAZADA và KiotViet
