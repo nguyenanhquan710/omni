@@ -345,7 +345,7 @@ Tìm kiếm đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, L
         ${check}    run keyword and return status    should contains      ${results}     Hàng hóa - Item variation name (${item_id}) chưa liên kết với hàng hóa nào trên KiotViet;    ${ma_dh_kv}
         exit for loop if   '${check}'=='True'
         sleep    15s
-        run keyword if    '${i}'=='3'   Không tìm được đơn hàng trên danh sách đồng bộ đơn lỗi Tiki, Lazada, Shopee, Sendo
+        run keyword if    '${i}'=='3'   Fail    Không tìm được đơn hàng trên danh sách đồng bộ đơn lỗi Tiki, Lazada, Shopee, Sendo
     END
 
 Xoá liên kết hàng hoá

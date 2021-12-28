@@ -33,7 +33,7 @@ ${sendo_shop}               KiotvietTest
 
 #Api
 ${API_URL}                  https://testautoxteamz2.kiotviet.vn/api
-${BRANCH_ID}                1306000
+${BRANCH_ID}                55
 ${LATESTBRANCH}             LatestBranch_1139555_1310980
 ${URL}                      https://testautoxteamz2.kiotviet.vn
 ${USER_ADMIN}               admin
