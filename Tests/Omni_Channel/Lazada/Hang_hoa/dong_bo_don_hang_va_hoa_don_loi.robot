@@ -191,7 +191,6 @@ Suite Teardown        Close all browsers
     Tìm kiếm hoá đơn trên trang 'Hoá đơn'                                       ${ma_dh_kv_loi_1}
     Tìm hoá đơn lỗi trên popup Sync hoá đơn                                     ${ma_dh_kv_loi_2}
     Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
-    close browser
     [Teardown]    run keywords    Delete order frm Order code                   ${ma_dh_kv_1}
                             ...    AND    close all browsers
 
