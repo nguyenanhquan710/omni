@@ -22,11 +22,11 @@ Suite Teardown        Close all browsers
 
 *** Test Cases ***
 Tạo hàng hoá trên KV cho testcase chạy lần đầu tại môi trường mới
-    [Tags]    SET_PREPARE
+    [Tags]    lazada     SET_PREPARE
     Tạo hàng hoá KV trên trang Danh mục qua API     AutoTaoODER1234478    Auto tạo đơn hàng cho LZD acnd 47       auto_test    20000    10000    9999
 
 Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái pending
-    [Tags]      create_oder_lazada_case1     smoke     dev
+    [Tags]      lazada    create_oder_lazada_case1     smoke     dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                              ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
@@ -46,7 +46,7 @@ Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái pen
     [Teardown]    run keywords    Delete order frm Order code               ${ma_dh_kv}     AND    close all browsers
 
 Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái packed
-    [Tags]      create_oder_lazada_case2     dev    system
+    [Tags]      lazada    create_oder_lazada_case2     dev    system
     [Setup]    Đăng nhập quản lý trên Kiotviet                              ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
@@ -67,7 +67,7 @@ Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái pac
     [Teardown]    run keywords    Delete order frm Order code               ${ma_dh_kv}     AND    close all browsers
 
 Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái canceled
-    [Tags]      create_oder_lazada_case3     dev    system
+    [Tags]      lazada    create_oder_lazada_case3     dev    system
     [Setup]    Đăng nhập quản lý trên Kiotviet                              ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada

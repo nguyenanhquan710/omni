@@ -29,7 +29,7 @@ ${ten_san_pham_KV_case2}    Auto tạo đơn đặt hàng lỗi Tiki son môi
 *** Test Cases ***
 Tạo đơn đặt hàng trên KV
     [Documentation]     NOTE: yêu cầu sản phẩm trên sàn có liên kết với hàng hoá trên KV
-    [Tags]      Tiki    create_oder_TIKI_case1     smoke      dev
+    [Tags]      tiki    create_oder_TIKI_case1     smoke      dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki

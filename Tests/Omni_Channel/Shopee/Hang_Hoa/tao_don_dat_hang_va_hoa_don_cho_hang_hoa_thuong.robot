@@ -38,7 +38,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
 
 *** Test Cases ***
 Tạo đơn đặt hàng cho hàng hóa thường
-    [Tags]    SPE01    smoke    dev     system
+    [Tags]    shopee    SPE01    smoke    dev     system
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
@@ -54,7 +54,7 @@ Tạo đơn đặt hàng cho hàng hóa thường
     [Teardown]    run keywords    Delete order frm Order code       ${ma_dh_kv}    AND    close all browsers
 
 Huỷ đơn đặt hàng cho hàng hóa thường
-    [Tags]    SPE02    system        dev
+    [Tags]    shopee    SPE02    system        dev
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
@@ -73,7 +73,7 @@ Huỷ đơn đặt hàng cho hàng hóa thường
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
 Tạo hóa đơn cho hàng hóa thường có trạng thái COMPLETED - LOGISTICS_DELIVERY_DONE
-    [Tags]    SPE03-01    smoke     dev     system
+    [Tags]    shopee    SPE03-01    smoke     dev     system
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
@@ -101,7 +101,7 @@ Tạo hóa đơn cho hàng hóa thường có trạng thái COMPLETED - LOGISTIC
     [Teardown]    Close browser
 
 Tạo hóa đơn cho hàng hóa thường có trạng thái CANCELLED - LOGISTICS_DELIVERY_FAILED
-    [Tags]    SPE03-02     system
+    [Tags]    shopee    SPE03-02     system
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
@@ -129,7 +129,7 @@ Tạo hóa đơn cho hàng hóa thường có trạng thái CANCELLED - LOGISTIC
     [Teardown]    Close browser
 
 Tạo hóa đơn cho hàng hóa thường có trạng thái TO_CONFIRM_RECEIVE - LOGISTICS_DELIVERY_DONE
-    [Tags]    SPE03-03    system
+    [Tags]    shopee    SPE03-03    system
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
@@ -156,7 +156,7 @@ Tạo hóa đơn cho hàng hóa thường có trạng thái TO_CONFIRM_RECEIVE -
 Đồng bộ đơn hàng thành công qua danh sách lỗi
     [Documentation]    case1: Hàng hóa chưa được liên kết     expect: 1: Đơn hiển thị trong DS đơn lỗi
     ...    case2: liên kết hàng hoá với hàng trên KV      expect: đơn được đồng bộ thành công qua danh sách lỗi
-    [Tags]    shopee_Synch_Case3    song_chet_dev
+    [Tags]    shopee    shopee_Synch_Case3    song_chet_dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     #case 1
     Đi đến 'Thiết lập cửa hàng'

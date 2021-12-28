@@ -29,7 +29,7 @@ ${ten_san_pham_tren_san_case_lodate}                    Sữa rửa mặt 146887
 *** Test Cases ***
 Tạo đơn đặt hàng trên sàn Shopee với hàng lodate
     [Documentation]    TẠO ĐƠN ĐẶT HÀNG
-    [Tags]    shopee_Synch_Lodate_Case1    system    dev
+    [Tags]    shopee    shopee_Synch_Lodate_Case1    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
@@ -51,7 +51,7 @@ Tạo đơn đặt hàng trên sàn Shopee với hàng lodate
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
 Huỷ đơn đặt hàng với hàng Lodate
-    [Tags]    oder_cancel_case_lodate    system    dev
+    [Tags]    shopee    oder_cancel_case_lodate    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
@@ -77,7 +77,7 @@ Huỷ đơn đặt hàng với hàng Lodate
 
 Tạo hoá đơn với hàng lodate trạng thái Shipped -To confirm receive - Complete
     [Documentation]    TẠO hoá đơn khi bật chức năng tự động chọn hàng lô date khi tạo hoá đơn, hoá đơn được tạo sẽ vào danh sách đơn thành công
-    [Tags]    shopee_Synch_Lodate_Case2    system    dev
+    [Tags]    shopee    shopee_Synch_Lodate_Case2    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
@@ -116,7 +116,7 @@ Tạo hoá đơn với hàng lodate trạng thái Shipped -To confirm receive - 
 
 Tạo hoá đơn với hàng lodate trạng thái Shipped -To confirm receive - Canceled
     [Documentation]    TẠO hoá đơn khi bật chức năng tự động chọn hàng lô date khi tạo hoá đơn, hoá đơn được tạo sẽ vào danh sách đơn thành công
-    [Tags]    shopee_Synch_Lodate_Case2    system    dev
+    [Tags]    shopee    shopee_Synch_Lodate_Case2    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
@@ -155,7 +155,7 @@ Tạo hoá đơn với hàng lodate trạng thái Shipped -To confirm receive - 
 
 Tạo hoá đơn với hàng lodate trạng thái Shipped -To confirm receive
     [Documentation]    TẠO hoá đơn khi bật chức năng tự động chọn hàng lô date khi tạo hoá đơn, hoá đơn được tạo sẽ vào danh sách đơn thành công
-    [Tags]    shopee_Synch_Lodate_Case234    system    dev
+    [Tags]    shopee    shopee_Synch_Lodate_Case234    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
@@ -187,7 +187,7 @@ Tạo hoá đơn với hàng lodate trạng thái Shipped -To confirm receive
 
 Tạo hoá đơn với hàng lodate thành công khi bật chức năng tự động chọn hàng lô date
     [Documentation]    TẠO hoá đơn khi bật chức năng tự động chọn hàng lô date khi tạo hoá đơn, hoá đơn được tạo sẽ vào danh sách đơn thành công
-    [Tags]    shopee_Synch_Lodate_Case2    system    dev
+    [Tags]    shopee    shopee_Synch_Lodate_Case2    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
@@ -216,7 +216,7 @@ Tạo hoá đơn với hàng lodate thành công khi bật chức năng tự đ�
 
 Tạo hoá đơn với hàng lodate thành công khi tắt chức năng tự động chọn hàng lô date
     [Documentation]    TẠO hoá đơn khi TẮT chức năng tự động chọn hàng lô date khi tạo hoá đơn, hoá đơn được tạo sẽ vào dnah sách đơn lỗi
-    [Tags]    shopee_Synch_Lodate_Case3    system    dev
+    [Tags]    shopee    shopee_Synch_Lodate_Case3    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee

@@ -33,7 +33,7 @@ Suite Teardown        Close all browsers
 *** Test Cases ***
 Đồng bộ đơn hàng thành công qua danh sách lỗi khi chưa liên kết hh giữa sàn và KV
     [Documentation]    CASE: Chưa có liên kết hàng hoá giữa hàng trên sàn LAZADA và KiotViet
-    [Tags]      LZD    create_oderEror_lazada_case1     smoke     dev
+    [Tags]      lazada    create_oderEror_lazada_case1     smoke     dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}          ${account}          ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Lazada
@@ -64,6 +64,7 @@ Suite Teardown        Close all browsers
                               ...    AND    Delete order frm Order code             ${ma_dh_kv}    AND    close all browsers
 
 Đồng bộ đơn hàng thành công qua danh sách lỗi khi không đủ tồn
+    [Tags]     lazada    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}                          ${account}                      ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Lazada
@@ -103,7 +104,7 @@ Suite Teardown        Close all browsers
 
 Đồng bộ tất cả đơn đặt hàng khi không đủ tồn cho cho hàng hoá thường
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
-    [Tags]    shopee_Synch_Case5    system    dev
+    [Tags]    lazada    shopee_Synch_Case5    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}                          ${account}                      ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Lazada
@@ -149,6 +150,7 @@ Suite Teardown        Close all browsers
                             ...    AND    close all browsers
 
 Đồng bộ tất cả đơn đặt hàng khi không đủ tồn cho cho hàng hoá lô date
+    [Tags]    lazada    system    dev
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
     [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'

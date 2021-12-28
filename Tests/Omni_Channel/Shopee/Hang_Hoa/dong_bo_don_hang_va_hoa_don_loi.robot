@@ -52,7 +52,7 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
 *** Test Cases ***
 Đồng bộ đơn đặt hàng lỗi khi chưa liên kết hàng hoá giữa sàn và KV của hàng Imei
     [Documentation]    CASE hàng hóa trên sàn chưa liên kết với hàng hoá ở KV
-    [Tags]    oder_error_case_1    system   dev
+    [Tags]    shopee    oder_error_case_1    system   dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
@@ -192,7 +192,7 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv_1}
                             ...    AND    close all browsers
 
-Đồng bộ tất cả đơn đặt hàng khi không đủ tồn cho cho hàng hoá lô date
+Đồng bộ tất cả hoá đơn khi không đủ tồn cho cho hàng hoá lô date
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
     [Tags]    shopee_Synch_Case6    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
