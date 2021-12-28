@@ -117,6 +117,7 @@ Get BearerToken from API
     ${headers1}=    Create Dictionary    Content-Type=application/json    Retailer=${RETAILER_NAME}
     Create Session    ali    ${URL}    headers=${headers1}    verify=True
     ${resp}=    Post Request    ali    /api/auth/salelogin    data=${credential}
+    Log    ${resp.text}
     Log    ${resp.json()}
     Should Be Equal As Strings    ${resp.status_code}    200
     Log    ${resp.cookies}
