@@ -19,12 +19,6 @@ Suite Teardown        Close all browsers
 @{list_so_luong_san_pham}                           1
 @{list_don_gia_san_pham}                            20000
 #check mã sản phẩm trên https://kvpos.com:55023/ khi tạo đơn hàng với sản phẩm mới vì có thể gây confic giá sản phẩm
-@{list_ten_san_pham_tren_san_case_oder_erorr}       pinano đồ chơi cho bé gái
-@{ma_SKU_san_pham_tren_san_case_oder_erorr}         piano1211
-@{list_ma_hang_tren_kv_case_oder_erorr}             GHDT0011autoOderEr
-@{list_ten_san_pham_tren_kv_case_oder_erorr}        auto LZD đồng bộ đơn hàng lỗi case 1
-@{list_so_luong_san_pham_case_oder_erorr}           1
-@{list_don_gia_san_pham_case_oder_erorr}            2000
 
 *** Test Cases ***
 Tạo hàng hoá trên KV cho testcase chạy lần đầu tại môi trường mới
@@ -95,38 +89,6 @@ Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái can
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác               Tạo hóa đơn KHÔNG thành công: HDLZD_${ma_dh} (cho đơn đặt hàng: ${ma_dh_kv})
                                                                             ...    lý do: đơn đặt hàng đã hủy trên Lazada
     [Teardown]    run keywords    Delete order frm Order code               ${ma_dh_kv}     AND    close all browsers
-
-Đồng bộ đơn hàng thành công qua danh sách lỗi
-    [Documentation]    CASE: Chưa có liên kết hàng hoá giữa hàng trên sàn LAZADA và KiotViet
-    [Tags]      LZD    create_oderEror_lazada_case1     smoke     dev
-    [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}          ${account}          ${password}
-    Đi đến 'Thiết lập cửa hàng'
-    Chọn tích hợp kênh bán theo tên sàn TMDT                                        Lazada
-    Mở menu cập nhật kết nối sàn giao dịch                                          ${lazada_shop}
-    Bật tính năng đồng bộ đơn hàng
-    Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV                          ${list_ten_san_pham_tren_san_case_oder_erorr}
-    Tạo đơn đặt hàng trên sàn Lazada                                                ${ma_SKU_san_pham_tren_san_case_oder_erorr}    pending
-    Đi đến trang 'đặt hàng'
-    Mở popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
-    Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng                                        ${ma_dh_kv}
-    Kiểm tra messages lỗi trên popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo       Hàng hóa (${ma_SKU_san_pham_tren_san_case_oder_erorr}[0]) chưa liên kết với hàng hóa nào trên KiotViet;
-    Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
-    Đi đến 'Thiết lập cửa hàng'
-    Tìm kiếm hàng hoá trên sàn tmdt                                                 Lazada    ${lazada_shop}    ${list_ten_san_pham_tren_san_case_oder_erorr}[0]
-    Liên kết tay sản phẩm trên sàn với sản phẩm KV                                  ${list_ten_san_pham_tren_kv_case_oder_erorr}[0]
-    Đóng menu danh sách hàng liên kết
-    Đi đến trang 'đặt hàng'
-    Mở popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
-    Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng                                         ${ma_dh_kv}
-    Click đồng bộ đơn hàng lỗi
-    Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
-    Tìm kiếm đơn hàng theo mã phiếu đặt                                             ${ma_dh_kv}
-    Kiểm tra thông tin trên phiếu đặt hàng                                          ${list_ma_hang_tren_kv_case_oder_erorr}             ${list_ten_san_pham_tren_kv_case_oder_erorr}    @{list_so_luong_san_pham}
-                                                                                    ...    ${list_don_gia_san_pham_case_oder_erorr}         ${list_don_gia_san_pham_case_oder_erorr}
-                                                                                    ...    ${list_don_gia_san_pham_case_oder_erorr}
-    [Teardown]    run keywords    Xoá liên kết hàng hoá                             ${list_ten_san_pham_tren_san_case_oder_erorr}[0]
-                              ...    AND    Delete order frm Order code             ${ma_dh_kv}    AND    close all browsers
 
 *** Keywords ***
 Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác
@@ -224,35 +186,3 @@ Tìm đơn hàng vừa đặt trên trang Giao dịch đặt hàng
         sleep    15s
         run keyword if    '${i}'=='3'    Không Tìm thấy đơn hàng nào trên trang đặt hàng
     END
-
-Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV
-    [Arguments]    ${list_san_pham_san}
-    ${length}     Get Length    ${list_san_pham_san}
-    FOR    ${index}      IN RANGE    ${length}
-        ${text}    Tìm kiếm hàng hoá trên sàn TMDT     Lazada     ${lazada_shop}    ${list_san_pham_san[${index}]}
-        ${check}    run keyword and return status    should contain     ${text}     Chọn hàng liên kết
-        run keyword if     '${check}'=='False'    Xóa tất cả liên kết hàng hóa kiotviet đã liên kết
-    END
-    Đóng menu danh sách hàng liên kết
-
-Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng
-    [Arguments]    ${invoice_code}
-    FOR    ${i}    IN RANGE    5
-        ${check}    run keyword and return status    tìm kiếm đơn đặt hàng lỗi theo mã đặt hàng   ${invoice_code}
-        exit for loop if    ${check}
-        sleep    15s
-        run keyword if    '${i}'=='4'    Không tìm thấy đơn đặt hàng lỗi trên popup sync đơn hàng
-    END
-
-Liên kết tay sản phẩm trên sàn với sản phẩm KV
-    [Arguments]    ${ten_san_pham_kv}
-    Wait Element And Click    ${textbox_chon_hang_lien_ket}
-    wait element and input text    ${input_chon_hang_lien_ket}    ${ten_san_pham_kv}
-    wait until page finish loading
-    press keys    ${input_chon_hang_lien_ket}    ENTER
-    wait until page finish loading
-
-Xoá liên kết hàng hoá
-    [Arguments]     ${ten_san_pham_tren_san}
-    Đi đến 'Thiết lập cửa hàng'
-    xoá hàng hoá liên kết trên sàn và KV    Lazada    ${lazada_shop}    ${ten_san_pham_tren_san}
