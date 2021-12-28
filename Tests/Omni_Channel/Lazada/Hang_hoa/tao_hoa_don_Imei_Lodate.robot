@@ -157,7 +157,7 @@ Tìm hoá đơn lỗi trên popup Sync hoá đơn
         ${check}    run keyword and return status    Tìm hoá đơn lỗi theo mã hoá đơn    ${invoice_code}
         exit for loop if    ${check}
         sleep    15s
-        run keyword if    '${i}'=='3'    Không tìm được hoá đơn lỗi trên popup sync hoá đơn
+        run keyword if    '${i}'=='3'    Fail    Không tìm được hoá đơn lỗi trên popup sync hoá đơn
     END
 
 Chờ đến khi hóa đơn thay đổi trạng thái
@@ -183,7 +183,7 @@ Tìm hoá đơn trên trang Hoá đơn
     FOR     ${i}    IN RANGE    6
         ${check}    run keyword and return status    Tìm kiếm hóa đơn theo mã hóa đơn    ${ma_hd_kv}
         exit for loop if    '${check}'=='True'
-        run keyword if   '${i}'=='5'   Không tìm thấy mã hoá đơn
+        run keyword if   '${i}'=='5'   Fail    Không tìm thấy mã hoá đơn
         sleep   10s
     END
 
@@ -199,7 +199,7 @@ Chuyển trạng thái đơn hàng
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
     ${check}    run keyword and return status    Wait Until Keyword Succeeds    6x    30s    Assert order exist succeed    ${ma_dh_kv}
-    run keyword if    '${check}'=='False'    fail Không tạo đơn hàng thành công
+    run keyword if    '${check}'=='False'    fail   Không tạo đơn hàng thành công
 
 Kiểm tra thông tin hoá đơn trên Kiotviet
     [Arguments]    ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}     ${list_so_luong_san_pham}     ${list_don_gia_san_pham}    ${list_giam_gia_san_pham}

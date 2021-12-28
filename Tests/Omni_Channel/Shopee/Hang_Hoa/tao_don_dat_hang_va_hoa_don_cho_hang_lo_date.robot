@@ -353,7 +353,7 @@ Tìm hoá đơn hàng lodate trên trang 'Hoá đơn'
     FOR    ${i}    IN RANGE    5
         ${check}    ${results}    run keyword and ignore error    Tìm kiếm hoá đơn trên trang 'Hoá đơn'    ${ma_hd_kv}
         run keyword if    '${check}'=='PASS'    exit for loop
-        RUN KEYWORD IF    '${i}'=='4'   Không tìm được hoá đơn cho hàng lodate trên trang Hoá đơn
+        RUN KEYWORD IF    '${i}'=='4'   Fail    Không tìm được hoá đơn cho hàng lodate trên trang Hoá đơn
         sleep    15s
     END
 
@@ -370,7 +370,7 @@ Tìm hoá đơn lỗi trên popup Sync hoá đơn
         ${check}    run keyword and return status    Tìm hoá đơn lỗi theo mã hoá đơn    ${invoice_code}
         exit for loop if    ${check}
         sleep    15s
-        run keyword if    '${i}'=='3'    Không tìm được hoá đơn lỗi trên popup sync hoá đơn
+        run keyword if    '${i}'=='3'    Fail    Không tìm được hoá đơn lỗi trên popup sync hoá đơn
     END
 
 Chuyển trạng thái đơn hàng

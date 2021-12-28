@@ -113,7 +113,7 @@ Chuyển trạng thái đơn hàng
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
     ${check}    run keyword and return status    Wait Until Keyword Succeeds    6x    30s    Assert order exist succeed    ${ma_dh_kv}
-    run keyword if    '${check}'=='False'    fail Không tạo đơn hàng thành công
+    run keyword if    '${check}'=='False'    Fail     Không tạo đơn hàng thành công
 
 Kiểm tra thông tin trên phiếu đặt hàng
    [Arguments]    ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}    ${list_so_luong_san_pham}    ${list_don_gia_san_pham}
@@ -184,5 +184,5 @@ Tìm đơn hàng vừa đặt trên trang Giao dịch đặt hàng
         ${check}    ${results}    run keyword and ignore error    Tìm kiếm đơn hàng theo mã phiếu đặt    ${ma_phieu_dat_hang}
         run keyword if    '${check}'=='PASS'    exit for loop
         sleep    15s
-        run keyword if    '${i}'=='3'    Không Tìm thấy đơn hàng nào trên trang đặt hàng
+        run keyword if    '${i}'=='3'    Fail    Không Tìm thấy đơn hàng nào trên trang đặt hàng
     END
