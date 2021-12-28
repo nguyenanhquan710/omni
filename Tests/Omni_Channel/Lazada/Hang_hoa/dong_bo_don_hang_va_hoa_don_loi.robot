@@ -30,6 +30,13 @@ Suite Teardown        Close all browsers
 @{list_ten_san_pham_tren_kv_case_oder_erorr}        auto LZD đồng bộ đơn hàng lỗi case 1
 @{list_so_luong_san_pham_case_oder_erorr}           1
 @{list_don_gia_san_pham_case_oder_erorr}            2000
+#case hoá đơn lỗi
+@{ten_sp_tren_san_lodate}        Quần áo baby
+@{ma_SKU_sp_tren_san_lodate}     278484
+@{ten_sp_tren_KV_lodate}         Auto đồng bộ hoá đơn lỗi hàng loạt xgbdgw
+@{ma_sp_KV_lodate}               AutoInvocedError45772
+@{so_luong_sp_lodate}            1
+@{so_tien_lodate}                2000
 *** Test Cases ***
 Đồng bộ đơn hàng thành công qua danh sách lỗi khi chưa liên kết hh giữa sàn và KV
     [Documentation]    CASE: Chưa có liên kết hàng hoá giữa hàng trên sàn LAZADA và KiotViet
@@ -148,7 +155,7 @@ Suite Teardown        Close all browsers
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv_1}
                             ...    AND    close all browsers
 
-Đồng bộ tất cả đơn đặt hàng khi không đủ tồn cho cho hàng hoá lô date
+Đồng bộ tất cả đơn đặt hàng chưa chọn lô cho hàng hoá lô date
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
     [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
@@ -157,23 +164,25 @@ Suite Teardown        Close all browsers
     Bật tính năng đồng bộ đơn hàng
     Click tắt chức năng tự động chọn hàng lô date khi tạo hoá đơn
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Kiểm tra liên kết hàng hoá giữa sàn và KV                                   ${list_ten_hang_hoa_tren_san_lodate}    ${list_ten_san_pham_tren_KV_lodate}
-    Tạo đơn đặt hàng trên sàn Lazada                                            ${ma_SKU_sp_tren_san_1}             pending    don_hang=ma_dh_kv_1
+    Kiểm tra liên kết hàng hoá giữa sàn và KV                                   ${ten_sp_tren_san_lodate}    ${ten_sp_tren_KV_lodate}
+    Tạo đơn đặt hàng trên sàn Lazada                                            ${ma_SKU_sp_tren_san_lodate}       pending    don_hang=ma_dh_kv_1
     Chờ đến khi đơn hàng tạo thành công                                         ${ma_dh_kv_1}
-    Chuyển trạng thái đơn hàng                                                  ${shopee_shop}    ${ma_dh}    READY_TO_SHIP    LOGISTICS_REQUEST_CREATED
+    Chuyển trạng thái đơn hàng                                                  ${ma_SKU_sp_tren_san_lodate}       ${so_tien_lodate}     ready_to_ship
     Đi đến trang 'hoá đơn'
+    Mở popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
+    Tìm hoá đơn lỗi trên popup Sync hoá đơn                                     ${ma_hd_kv_1}
     Tạo mã hoá đơn theo mã đơn hàng                                             ${ma_dh_kv_1}    ma_hd_kv_1
     Tìm hoá đơn lỗi trên popup Sync hoá đơn                                     ${ma_hd_kv_1}
     Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
-    Tạo đơn đặt hàng trên sàn Lazada                                                don_hang=ma_dh_kv_2
+    Tạo đơn đặt hàng trên sàn Lazada                                            ${ma_SKU_sp_tren_san_lodate}       pending    don_hang=ma_dh_kv_2
     Chờ đến khi đơn hàng tạo thành công                                         ${ma_dh_kv_2}
-    Chuyển trạng thái đơn hàng                                                  ${shopee_shop}    ${ma_dh}    READY_TO_SHIP    LOGISTICS_REQUEST_CREATED
+    Chuyển trạng thái đơn hàng                                                  ${ma_SKU_sp_tren_san_lodate}       ${so_tien_lodate}     ready_to_ship
     Đi đến trang 'hoá đơn'
     Tạo mã hoá đơn theo mã đơn hàng                                             ${ma_dh_kv_2}    ma_hd_kv_2
     Tìm hoá đơn lỗi trên popup Sync hoá đơn                                     ${ma_hd_kv_2}
     Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
     Mở popup sync đơn hàng tiki, lazada, shopee, sendo
-    Tìm hoá đơn lỗi theo tên hoặc mã hàng hoá                                   ${list_ma_SKU_hang_hoa_tren_san_lodate}[0]
+    Tìm hoá đơn lỗi theo tên hoặc mã hàng hoá                                   ${ma_SKU_sp_tren_san_lodate}[0]
     Lấy tên mã đơn hàng (hoá đơn) đầu tiên trong danh sách đơn lỗi
     Lấy tên mã đơn hàng (hoá đơn) thứ hai trong danh sách đơn lỗi
     Chọn lô trên popup Sync Tiki, Lazada, Shopee, Sendo                         2
@@ -208,7 +217,7 @@ Tìm hoá đơn lỗi trên popup Sync hoá đơn
         ${check}    run keyword and return status    Tìm hoá đơn lỗi theo mã hoá đơn    ${invoice_code}
         exit for loop if    ${check}
         sleep    15s
-        run keyword if    '${i}'=='4'    Fail    KHông tìm thấy hoá đơn lỗi trên popup sync hoá đơn
+        run keyword if    '${i}'=='4'    FAIL    fail    KHông tìm thấy hoá đơn lỗi trên popup sync hoá đơn
     END
 
 Kiểm tra thông tin hoá đơn trên Kiotviet
@@ -285,7 +294,7 @@ Chuyển trạng thái đơn hàng
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
     ${check}    run keyword and return status    Wait Until Keyword Succeeds    6x    30s    Assert order exist succeed    ${ma_dh_kv}
-    run keyword if    '${check}'=='False'    Fail    Không tạo đơn hàng thành công
+    run keyword if    '${check}'=='False'    fail   Không tạo đơn hàng thành công
 
 Kiểm tra thông tin trên phiếu đặt hàng
    [Arguments]    ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}    ${list_so_luong_san_pham}    ${list_don_gia_san_pham}
@@ -356,7 +365,7 @@ Tìm đơn hàng vừa đặt trên trang Giao dịch đặt hàng
         ${check}    ${results}    run keyword and ignore error    Tìm kiếm đơn hàng theo mã phiếu đặt    ${ma_phieu_dat_hang}
         run keyword if    '${check}'=='PASS'    exit for loop
         sleep    15s
-        run keyword if    '${i}'=='3'    Fail    Không Tìm thấy đơn hàng nào trên trang đặt hàng
+        run keyword if    '${i}'=='3'    fail   Không Tìm thấy đơn hàng nào trên trang đặt hàng
     END
 
 Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV
@@ -375,7 +384,7 @@ Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng
         ${check}    run keyword and return status    tìm kiếm đơn đặt hàng lỗi theo mã đặt hàng   ${invoice_code}
         exit for loop if    ${check}
         sleep    15s
-        run keyword if    '${i}'=='4'    Fail    Không tìm thấy đơn đặt hàng lỗi trên popup sync đơn hàng
+        run keyword if    '${i}'=='4'    fail    Không tìm thấy đơn đặt hàng lỗi trên popup sync đơn hàng
     END
 
 Liên kết tay sản phẩm trên sàn với sản phẩm KV
