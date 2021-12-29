@@ -18,7 +18,7 @@ ${ma_san_pham_tren_san_case1}     SKU31020
 ${gia_ban}    30000
 
 *** Test Cases ***
-Tạo đơn đặt hàng trên KV
+[Sendo] Tạo đơn đặt hàng trên KV
     [Tags]      sendo    create_oder_sendo_case1        song_chet_dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'

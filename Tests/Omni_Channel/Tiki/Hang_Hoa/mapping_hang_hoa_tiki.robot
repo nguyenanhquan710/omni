@@ -7,15 +7,14 @@ Resource           ../../../../Common/Lib/common_keywords.robot
 Resource           ../../../../Api/api_access.robot
 Resource           ../../../../Api/api_danhmuc_hanghoa.robot
 
-#Suite Setup           Get BearerToken as suite variable    admin
 *** Variables ***
 ${ten_san_pham_tren_san_case1}     Máy bán hàng cầm tay KPOS Mobile – B06
 ${ma_Sku_san_pham_tren_san_case1}     KPOS-B06
 ${ten_san_pham_tren_KV_case1}    Auto mapping hh case cho Tiki
 ${ma_san_pham_tren_KV_case1}    automaphhcase1TIKI
-*** Test Cases ***
 
-Tự động mapping hàng hoá nếu trùng SKU
+*** Test Cases ***
+[Tiki] Tự động mapping hàng hoá nếu trùng SKU
     [Documentation]  -1 shop trên sàn có 1 Sp A trên sàn có SKU và 123 -SP B trên kv có mã hàng là 123  => TỰ ĐỘNG LIÊN KẾT SP A TRÊN SÀN A - B TRÊN KV
     [Tags]      tiki    Tikimapping_case1   smoke    live    dev
     [Setup]   Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}

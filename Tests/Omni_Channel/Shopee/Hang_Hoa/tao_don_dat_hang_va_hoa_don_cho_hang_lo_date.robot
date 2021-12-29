@@ -26,8 +26,9 @@ ${ten_san_pham_tren_san_case_lodate}                    Sữa rửa mặt 146887
 @{list_giam_gia_san_pham_case_lodate}                   0
 @{list_gia_ban_san_pham_case_lodate}                    30000
 @{list_thanh_tien_case_lodate}                          30000
+
 *** Test Cases ***
-Tạo đơn đặt hàng trên sàn Shopee với hàng lodate
+[Shopee] Tạo đơn đặt hàng trên sàn Shopee với hàng lodate
     [Documentation]    TẠO ĐƠN ĐẶT HÀNG
     [Tags]    shopee    shopee_Synch_Lodate_Case1    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}
@@ -50,7 +51,7 @@ Tạo đơn đặt hàng trên sàn Shopee với hàng lodate
     ...    Tạo đơn đặt hàng: ${ma_dh_kv} từ đơn đặt hàng ${ma_dh} trên Shopee    giá trị: 30,000    ${list_ma_hang_tren_kv_case_lodate}[0]
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
-Huỷ đơn đặt hàng với hàng Lodate
+[Shopee] Huỷ đơn đặt hàng với hàng Lodate
     [Tags]    shopee    oder_cancel_case_lodate    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
@@ -75,7 +76,7 @@ Huỷ đơn đặt hàng với hàng Lodate
     ...    Tạo đơn đặt hàng: ${ma_dh_kv} từ đơn đặt hàng ${ma_dh} trên Shopee    giá trị: 30,000    ${list_ma_hang_tren_kv_case_lodate}[0]
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
-Tạo hoá đơn với hàng lodate trạng thái Shipped -To confirm receive - Complete
+[Shopee] Tạo hoá đơn với hàng lodate trạng thái Shipped -To confirm receive - Complete
     [Documentation]    TẠO hoá đơn khi bật chức năng tự động chọn hàng lô date khi tạo hoá đơn, hoá đơn được tạo sẽ vào danh sách đơn thành công
     [Tags]    shopee    shopee_Synch_Lodate_Case2    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
@@ -114,7 +115,7 @@ Tạo hoá đơn với hàng lodate trạng thái Shipped -To confirm receive - 
     ...    Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})    giá trị: 30,000    ${list_ma_hang_tren_kv_case_lodate}[0]    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
     [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
 
-Tạo hoá đơn với hàng lodate trạng thái Shipped -To confirm receive - Canceled
+[Shopee] Tạo hoá đơn với hàng lodate trạng thái Shipped -To confirm receive - Canceled
     [Documentation]    TẠO hoá đơn khi bật chức năng tự động chọn hàng lô date khi tạo hoá đơn, hoá đơn được tạo sẽ vào danh sách đơn thành công
     [Tags]    shopee    shopee_Synch_Lodate_Case2    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
@@ -153,7 +154,7 @@ Tạo hoá đơn với hàng lodate trạng thái Shipped -To confirm receive - 
     ...    Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})    giá trị: 30,000    ${list_ma_hang_tren_kv_case_lodate}[0]    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
     [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
 
-Tạo hoá đơn với hàng lodate trạng thái Shipped -To confirm receive
+[Shopee] Tạo hoá đơn với hàng lodate trạng thái Shipped -To confirm receive
     [Documentation]    TẠO hoá đơn khi bật chức năng tự động chọn hàng lô date khi tạo hoá đơn, hoá đơn được tạo sẽ vào danh sách đơn thành công
     [Tags]    shopee    shopee_Synch_Lodate_Case234    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
@@ -185,7 +186,7 @@ Tạo hoá đơn với hàng lodate trạng thái Shipped -To confirm receive
     ...    Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})    giá trị: 30,000    ${list_ma_hang_tren_kv_case_lodate}[0]    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
     [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
 
-Tạo hoá đơn với hàng lodate thành công khi bật chức năng tự động chọn hàng lô date
+[Shopee] Tạo hoá đơn với hàng lodate thành công khi bật chức năng tự động chọn hàng lô date
     [Documentation]    TẠO hoá đơn khi bật chức năng tự động chọn hàng lô date khi tạo hoá đơn, hoá đơn được tạo sẽ vào danh sách đơn thành công
     [Tags]    shopee    shopee_Synch_Lodate_Case2    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
@@ -214,7 +215,7 @@ Tạo hoá đơn với hàng lodate thành công khi bật chức năng tự đ�
     ...    Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})    giá trị: 30,000    ${list_ma_hang_tren_kv_case_lodate}[0]    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
     [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
 
-Tạo hoá đơn với hàng lodate thành công khi tắt chức năng tự động chọn hàng lô date
+[Shopee] Tạo hoá đơn với hàng lodate thành công khi tắt chức năng tự động chọn hàng lô date
     [Documentation]    TẠO hoá đơn khi TẮT chức năng tự động chọn hàng lô date khi tạo hoá đơn, hoá đơn được tạo sẽ vào dnah sách đơn lỗi
     [Tags]    shopee    shopee_Synch_Lodate_Case3    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}

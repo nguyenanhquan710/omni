@@ -10,7 +10,7 @@ Suite Teardown     Close all browsers
 Test Teardown      Close browser
 
 *** Test Cases ***
-Đồng bộ tồn kho trên Sendo
+[Sendo] Đồng bộ tồn kho trên Sendo
     [Tags]    sendo    inventoryCase1    smoke    live
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Sendo
@@ -27,7 +27,7 @@ Test Teardown      Close browser
     Tính giá trị tồn kho không bao gồm hàng đẵ đặt                          AUTOinventoryCaseSendo
     Kiểm tra đồng bộ tồn kho trên Sendo thông qua API
 
-Đồng bộ giá bán trên Sendo
+[Sendo] Đồng bộ giá bán trên Sendo
     [Tags]    sendo    TLGBcase1     smoke    live
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Sendo

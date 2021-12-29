@@ -37,7 +37,7 @@ ${ten_san_pham_tren_san_oder_erorr}                 new product
 ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước hoa
 
 *** Test Cases ***
-Tạo đơn đặt hàng cho hàng hóa thường
+[Shopee] Tạo đơn đặt hàng cho hàng hóa thường
     [Tags]    shopee    SPE01    smoke    dev     system
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
@@ -53,7 +53,7 @@ Tạo đơn đặt hàng cho hàng hóa thường
     Kiểm tra thông tin đơn hàng trên Kiotviet
     [Teardown]    run keywords    Delete order frm Order code       ${ma_dh_kv}    AND    close all browsers
 
-Huỷ đơn đặt hàng cho hàng hóa thường
+[Shopee] Huỷ đơn đặt hàng cho hàng hóa thường
     [Tags]    shopee    SPE02    system        dev
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
@@ -72,7 +72,7 @@ Huỷ đơn đặt hàng cho hàng hóa thường
     Kiểm tra thông tin đơn hàng trên Kiotviet                       Đã hủy
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
-Tạo hóa đơn cho hàng hóa thường có trạng thái COMPLETED - LOGISTICS_DELIVERY_DONE
+[Shopee] Tạo hóa đơn cho hàng hóa thường có trạng thái COMPLETED - LOGISTICS_DELIVERY_DONE
     [Tags]    shopee    SPE03-01    smoke     dev     system
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
@@ -100,7 +100,7 @@ Tạo hóa đơn cho hàng hóa thường có trạng thái COMPLETED - LOGISTIC
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác       Đồng bộ trạng thái hóa đơn (${ma_hd})   Vận đơn: Trạng thái: Đang giao hàng -> Giao thành công
     [Teardown]    Close browser
 
-Tạo hóa đơn cho hàng hóa thường có trạng thái CANCELLED - LOGISTICS_DELIVERY_FAILED
+[Shopee] Tạo hóa đơn cho hàng hóa thường có trạng thái CANCELLED - LOGISTICS_DELIVERY_FAILED
     [Tags]    shopee    SPE03-02     system
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
@@ -128,7 +128,7 @@ Tạo hóa đơn cho hàng hóa thường có trạng thái CANCELLED - LOGISTIC
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác       Đồng bộ trạng thái hóa đơn (${ma_hd})   Vận đơn: Trạng thái: Đang giao hàng -> Đang chuyển hoàn
     [Teardown]    Close browser
 
-Tạo hóa đơn cho hàng hóa thường có trạng thái TO_CONFIRM_RECEIVE - LOGISTICS_DELIVERY_DONE
+[Shopee] Tạo hóa đơn cho hàng hóa thường có trạng thái TO_CONFIRM_RECEIVE - LOGISTICS_DELIVERY_DONE
     [Tags]    shopee    SPE03-03    system
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
@@ -153,7 +153,7 @@ Tạo hóa đơn cho hàng hóa thường có trạng thái TO_CONFIRM_RECEIVE -
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác       Đồng bộ trạng thái hóa đơn (${ma_hd})   Vận đơn: Trạng thái: Đang giao hàng -> Giao thành công
     [Teardown]    Close browser
 
-Đồng bộ đơn hàng thành công qua danh sách lỗi
+[Shopee] Đồng bộ đơn hàng thành công qua danh sách lỗi
     [Documentation]    case1: Hàng hóa chưa được liên kết     expect: 1: Đơn hiển thị trong DS đơn lỗi
     ...    case2: liên kết hàng hoá với hàng trên KV      expect: đơn được đồng bộ thành công qua danh sách lỗi
     [Tags]    shopee    shopee_Synch_Case3    song_chet_dev

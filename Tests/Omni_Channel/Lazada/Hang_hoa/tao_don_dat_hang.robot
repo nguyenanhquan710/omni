@@ -21,11 +21,11 @@ Suite Teardown        Close all browsers
 #check mã sản phẩm trên https://kvpos.com:55023/ khi tạo đơn hàng với sản phẩm mới vì có thể gây confic giá sản phẩm
 
 *** Test Cases ***
-Tạo hàng hoá trên KV cho testcase chạy lần đầu tại môi trường mới
+[Lazada] Tạo hàng hoá trên KV cho testcase chạy lần đầu tại môi trường mới
     [Tags]    lazada     SET_PREPARE
     Tạo hàng hoá KV trên trang Danh mục qua API     AutoTaoODER1234478    Auto tạo đơn hàng cho LZD acnd 47       auto_test    20000    10000    9999
 
-Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái pending
+[Lazada] Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái pending
     [Tags]      lazada    create_oder_lazada_case1     smoke     dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                              ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
@@ -45,7 +45,7 @@ Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái pen
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác               Tạo đơn đặt hàng: ${ma_dh_kv} từ đơn đặt hàng ${ma_dh} trên Lazada
     [Teardown]    run keywords    Delete order frm Order code               ${ma_dh_kv}     AND    close all browsers
 
-Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái packed
+[Lazada] Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái packed
     [Tags]      lazada    create_oder_lazada_case2     dev    system
     [Setup]    Đăng nhập quản lý trên Kiotviet                              ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
@@ -66,7 +66,7 @@ Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái pac
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác               Tạo đơn đặt hàng: ${ma_dh_kv} từ đơn đặt hàng ${ma_dh} trên Lazada
     [Teardown]    run keywords    Delete order frm Order code               ${ma_dh_kv}     AND    close all browsers
 
-Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái canceled
+[Lazada] Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái canceled
     [Tags]      lazada    create_oder_lazada_case3     dev    system
     [Setup]    Đăng nhập quản lý trên Kiotviet                              ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'

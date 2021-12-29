@@ -10,7 +10,7 @@ Suite Teardown     Close all browsers
 Test Teardown      Close browser
 
 *** Test Cases ***
-Đồng bộ tồn kho trên Tiki
+[Tiki] Đồng bộ tồn kho trên Tiki
     [Tags]    tiki    inventoryCase1    smoke    live    dev
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
@@ -27,7 +27,7 @@ Test Teardown      Close browser
     Tính giá trị tồn kho không bao gồm hàng đẵ đặt                          AUTOinventoryCaseTiki
     Kiểm tra đồng bộ tồn kho trên Tiki thông qua API
 
-Đồng bộ giá bán trên Tiki
+[Tiki] Đồng bộ giá bán trên Tiki
     [Tags]    tiki    TLGBcase1     smoke    live      dev
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki

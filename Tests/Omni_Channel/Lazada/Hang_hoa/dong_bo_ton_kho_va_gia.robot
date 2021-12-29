@@ -10,7 +10,7 @@ Suite Teardown     Close all browsers
 Test Teardown      Close browser
 
 *** Test Cases ***
-Đồng bộ tồn kho trên Lazada
+[Lazada] Đồng bộ tồn kho trên Lazada
     [Tags]    lazada    inventoryCase1    smoke     live    dev
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
@@ -27,7 +27,7 @@ Test Teardown      Close browser
     Tính giá trị tồn kho không bao gồm hàng đẵ đặt                          AUTOinventoryCaseLazada
     Kiểm tra đồng bộ tồn kho trên Lazada thông qua API
 
-Đồng bộ giá bán trên Lazada
+[Lazada] Đồng bộ giá bán trên Lazada
     [Tags]    lazada    TLGBcase1     smoke    live      dev
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada

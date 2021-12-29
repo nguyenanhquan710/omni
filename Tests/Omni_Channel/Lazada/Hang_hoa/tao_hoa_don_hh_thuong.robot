@@ -20,11 +20,11 @@ Suite Teardown        Close all browsers
 @{list_don_gia_san_pham}                            90000
 
 *** Test Cases ***
-Tạo hàng hoá trên KV cho testcase chạy lần đầu tại môi trường mới
+[Lazada] Tạo hàng hoá trên KV cho testcase chạy lần đầu tại môi trường mới
     [Tags]    lazada    SET_PREPARE
     Tạo hàng hoá KV trên trang Danh mục qua API     GHDCB002    auto LZD CREATE ODER Bộ mỹ phẩm 0423       auto_test    90000    70000    9999
 
-Tạo hoá đơn trên KV với sản phẩm thường trạng thái ready_to_ship
+[Lazada] Tạo hoá đơn trên KV với sản phẩm thường trạng thái ready_to_ship
     [Tags]      lazada    create_invoice_lazada_case1     smoke     dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                              ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
@@ -47,7 +47,7 @@ Tạo hoá đơn trên KV với sản phẩm thường trạng thái ready_to_sh
                                                                             ...    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
     [Teardown]    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
 
-Tạo hoá đơn trên KV với sản phẩm thường trạng thái ready_to_ship_pending
+[Lazada] Tạo hoá đơn trên KV với sản phẩm thường trạng thái ready_to_ship_pending
     [Tags]      lazada    create_invoice_lazada_case2     system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                              ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
@@ -71,7 +71,7 @@ Tạo hoá đơn trên KV với sản phẩm thường trạng thái ready_to_sh
                                                                             ...    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
     [Teardown]    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
 
-Tạo hoá đơn trên KV với sản phẩm thường trạng thái ready_to_ship - shipped - delivered
+[Lazada] Tạo hoá đơn trên KV với sản phẩm thường trạng thái ready_to_ship - shipped - delivered
     [Tags]      lazada    create_invoice_lazada_case3     system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                              ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
@@ -102,7 +102,7 @@ Tạo hoá đơn trên KV với sản phẩm thường trạng thái ready_to_sh
                                                                             ...    Vận đơn: Trạng thái: Đang giao hàng -> Giao thành công
     [Teardown]    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
 
-Tạo hoá đơn ready_to_ship - shipped - shipped_back_success
+[Lazada] Tạo hoá đơn ready_to_ship - shipped - shipped_back_success
     [Tags]      lazada    create_invoice_lazada_case4     system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                              ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
@@ -133,7 +133,7 @@ Tạo hoá đơn ready_to_ship - shipped - shipped_back_success
                                                                             ...    Trạng thái: Đang giao hàng -> Đã chuyển hoàn
     [Teardown]    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
 
-Tạo hoá đơn ready_to_ship - shipped- failed_delivery
+[Lazada] Tạo hoá đơn ready_to_ship - shipped- failed_delivery
     [Tags]      lazada    create_invoice_lazada_case5     system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                              ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
@@ -164,7 +164,7 @@ Tạo hoá đơn ready_to_ship - shipped- failed_delivery
                                                                             ...    Vận đơn: Trạng thái: Đang giao hàng -> Đang chuyển hoàn
     [Teardown]    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
 
-Tạo hoá đơn ready_to_ship - shipped- shipped_back
+[Lazada] Tạo hoá đơn ready_to_ship - shipped- shipped_back
     [Tags]      lazada    create_invoice_lazada_case9     system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                              ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
@@ -195,7 +195,7 @@ Tạo hoá đơn ready_to_ship - shipped- shipped_back
                                                                             ...    Vận đơn: Trạng thái: Đang giao hàng -> Đang chuyển hoàn
     [Teardown]    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
 
-Tạo hoá đơn ready_to_ship - shipped- package_scrapped
+[Lazada] Tạo hoá đơn ready_to_ship - shipped- package_scrapped
     [Tags]      lazada    create_invoice_lazada_case6     system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                              ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
@@ -226,7 +226,7 @@ Tạo hoá đơn ready_to_ship - shipped- package_scrapped
                                                                             ...    Vận đơn: Trạng thái: Đang giao hàng -> Đang chuyển hoàn
     [Teardown]    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
 
-Tạo hoá đơn ready_to_ship - shipped- lost_by_3pl
+[Lazada] Tạo hoá đơn ready_to_ship - shipped- lost_by_3pl
     [Tags]      lazada    create_invoice_lazada_case7     system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                              ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
@@ -257,7 +257,7 @@ Tạo hoá đơn ready_to_ship - shipped- lost_by_3pl
                                                                             ...    Vận đơn: Trạng thái: Đang giao hàng -> Đang chuyển hoàn
     [Teardown]    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
 
-Tạo hoá đơn ready_to_ship - shipped - damaged_by_3pl
+[Lazada] Tạo hoá đơn ready_to_ship - shipped - damaged_by_3pl
     [Tags]      lazada    create_invoice_lazada_case8     system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                              ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'

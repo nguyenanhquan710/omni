@@ -28,7 +28,7 @@ ${ten_san_pham_tren_san_case_Imei}                      tất chân cho bé nam
 @{list_thanh_tien_case_Imei}                            25000
 
 *** Test Cases ***
-Tạo đơn đặt hàng trên sàn Shopee với hàng Imei
+[Shopee] Tạo đơn đặt hàng trên sàn Shopee với hàng Imei
     [Documentation]    Tạo đơn đặt hàng trên sàn shopee với sản phẩm đã liên kết với hàng của KV
     [Tags]    shopee    shopee_Synch_Imei_Case1    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}
@@ -52,7 +52,7 @@ Tạo đơn đặt hàng trên sàn Shopee với hàng Imei
     ...    Tạo đơn đặt hàng: ${ma_dh_kv} từ đơn đặt hàng ${ma_dh} trên Shopee    giá trị: 25,000    ${list_ma_hang_tren_kv_case_Imei}[0]
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
-Huỷ đơn đặt hàng với hàng Imei
+[Shopee] Huỷ đơn đặt hàng với hàng Imei
     [Documentation]
     [Tags]    shopee    oder_cancel_case_imei    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}
@@ -74,7 +74,7 @@ Huỷ đơn đặt hàng với hàng Imei
                                                                                     ...    ${list_gia_ban_san_pham_case_Imei}    ${list_thanh_tien_case_Imei}    trang_thai=Đã hủy
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
-Tạo Hoá đơn với hàng Imei có trạng thái Shipped -To confirm receive - Completed
+[Shopee] Tạo Hoá đơn với hàng Imei có trạng thái Shipped -To confirm receive - Completed
     [Documentation]    TẠO ĐƠN ĐẶT HÀNG xong chuyển trạng thái  READY_TO_SHIP -> LOGISTICS_READY để tạo hoá đơn. Tuy nhiên hoá đơn vẫn nằm trong danh sách đơn lỗi
     ...    tại vì đối với hàng Imei cần phải chọn imei bằng tay thì mới có thể tạo được hoá đơn
     ...    Tạo đơn đặt hàng trên sàn shopee với sản phẩm đã liên kết với hàng của KV
@@ -117,7 +117,7 @@ Tạo Hoá đơn với hàng Imei có trạng thái Shipped -To confirm receive 
     ...    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
     [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
 
-Tạo Hoá đơn với hàng Imei có trạng thái Shipped -To confirm receive - Canceled
+[Shopee] Tạo Hoá đơn với hàng Imei có trạng thái Shipped -To confirm receive - Canceled
     [Documentation]    TẠO ĐƠN ĐẶT HÀNG xong chuyển trạng thái  READY_TO_SHIP -> LOGISTICS_READY để tạo hoá đơn. Tuy nhiên hoá đơn vẫn nằm trong danh sách đơn lỗi
     ...    tại vì đối với hàng Imei cần phải chọn imei bằng tay thì mới có thể tạo được hoá đơn
     ...    Tạo đơn đặt hàng trên sàn shopee với sản phẩm đã liên kết với hàng của KV

@@ -50,7 +50,7 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
 @{list_giam_gia_san_pham_case_Imei_error}                       0
 
 *** Test Cases ***
-Đồng bộ đơn đặt hàng lỗi khi chưa liên kết hàng hoá giữa sàn và KV của hàng Imei
+[Shopee] Đồng bộ đơn đặt hàng lỗi khi chưa liên kết hàng hoá giữa sàn và KV của hàng Imei
     [Documentation]    CASE hàng hóa trên sàn chưa liên kết với hàng hoá ở KV
     [Tags]    shopee    oder_error_case_1    system   dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
@@ -81,7 +81,7 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
     [Teardown]    run keywords     Xoá liên kết hàng hoá    ${ten_san_pham_tren_san_case_Imei_error}    AND    Delete order frm Order code    ${ma_dh_kv}
                                                                                             ...    AND    close browser
 
-Đồng bộ đơn đặt hàng lỗi khi chưa liên kết hàng hoá giữa sàn và KV của hàng Lodate
+[Shopee] Đồng bộ đơn đặt hàng lỗi khi chưa liên kết hàng hoá giữa sàn và KV của hàng Lodate
     [Documentation]    CASE hàng hóa trên sàn chưa liên kết với hàng hoá ở KV
     [Tags]    oder_error_case_1    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
@@ -112,7 +112,7 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
     [Teardown]    run keywords    Xoá liên kết hàng hoá    ${list_ten_hang_hoa_tren_san_lodate}[0]    AND    Delete order frm Order code    ${ma_dh_kv}
                                                                                             ...    AND    close browser
 
-Đồng bộ đơn đặt hàng lỗi khi không đủ tồn cho hàng hoá thường
+[Shopee] Đồng bộ đơn đặt hàng lỗi khi không đủ tồn cho hàng hoá thường
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
     [Tags]    shopee_Synch_Case4    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}
@@ -146,7 +146,7 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
                                                                                     ...    ${list_don_gia_san_pham}    ${tong_tien_hang}
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
-Đồng bộ tất cả đơn đặt hàng khi không đủ tồn cho cho hàng hoá thường
+[Shopee] Đồng bộ tất cả đơn đặt hàng khi không đủ tồn cho cho hàng hoá thường
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
     [Tags]    shopee_Synch_Case5    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}
@@ -192,7 +192,7 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv_1}
                             ...    AND    close all browsers
 
-Đồng bộ tất cả hoá đơn khi không đủ tồn cho cho hàng hoá lô date
+[Shopee] Đồng bộ tất cả hoá đơn khi không đủ tồn cho cho hàng hoá lô date
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
     [Tags]    shopee_Synch_Case6    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
@@ -234,7 +234,7 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
     [Teardown]    run keywords    Delete order frm Order code                   ${ma_dh_kv_1}
                             ...    AND    close all browsers
 
-Không tự động xác nhận vân đơn đã chuyển hoàn
+[Shopee] Không tự động xác nhận vân đơn đã chuyển hoàn
     [Documentation]    Không Tick chọn tự động xác nhận vận đơn đã chuyển hoàn
     [Tags]    shopee_Synch_Case8    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}

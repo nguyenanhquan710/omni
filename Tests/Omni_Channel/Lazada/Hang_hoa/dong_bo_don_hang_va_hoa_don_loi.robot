@@ -38,7 +38,7 @@ Suite Teardown        Close all browsers
 @{so_luong_sp_lodate}            1
 @{so_tien_lodate}                20000
 *** Test Cases ***
-Đồng bộ đơn hàng thành công qua danh sách lỗi khi chưa liên kết hh giữa sàn và KV
+[Lazada] Đồng bộ đơn hàng thành công qua danh sách lỗi khi chưa liên kết hh giữa sàn và KV
     [Documentation]    CASE: Chưa có liên kết hàng hoá giữa hàng trên sàn LAZADA và KiotViet
     [Tags]      lazada    create_oderEror_lazada_case1     smoke     dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}          ${account}          ${password}
@@ -51,7 +51,7 @@ Suite Teardown        Close all browsers
     Tạo đơn đặt hàng trên sàn Lazada                                                ${ma_SKU_san_pham_tren_san_case_oder_erorr}    pending
     Đi đến trang 'đặt hàng'
     Mở popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
-    Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng                                        ${ma_dh_kv}
+    Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng                                   ${ma_dh_kv}
     Kiểm tra messages lỗi trên popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo       Hàng hóa (${ma_SKU_san_pham_tren_san_case_oder_erorr}[0]) chưa liên kết với hàng hóa nào trên KiotViet;
     Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
     Đi đến 'Thiết lập cửa hàng'
@@ -60,7 +60,7 @@ Suite Teardown        Close all browsers
     Đóng menu danh sách hàng liên kết
     Đi đến trang 'đặt hàng'
     Mở popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
-    Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng                                         ${ma_dh_kv}
+    Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng                                   ${ma_dh_kv}
     Click đồng bộ đơn hàng lỗi
     Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
     Tìm kiếm đơn hàng theo mã phiếu đặt                                             ${ma_dh_kv}
@@ -70,7 +70,7 @@ Suite Teardown        Close all browsers
     [Teardown]    run keywords    Xoá liên kết hàng hoá                             ${list_ten_san_pham_tren_san_case_oder_erorr}[0]
                               ...    AND    Delete order frm Order code             ${ma_dh_kv}    AND    close all browsers
 
-Đồng bộ đơn hàng thành công qua danh sách lỗi khi không đủ tồn
+[Lazada] Đồng bộ đơn hàng thành công qua danh sách lỗi khi không đủ tồn
     [Tags]     lazada    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}                          ${account}                      ${password}
     Đi đến 'Thiết lập cửa hàng'
@@ -109,7 +109,7 @@ Suite Teardown        Close all browsers
                                                                                     ...    ${ten_sp_tren_KV_1}[0]: Đặt hàng quá số lượng cho phép
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
-Đồng bộ tất cả đơn đặt hàng khi không đủ tồn cho cho hàng hoá thường
+[Lazada] Đồng bộ tất cả đơn đặt hàng khi không đủ tồn cho cho hàng hoá thường
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
     [Tags]    lazada    shopee_Synch_Case5    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}                          ${account}                      ${password}
@@ -156,7 +156,7 @@ Suite Teardown        Close all browsers
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv_1}
                             ...    AND    close all browsers
 
-Đồng bộ tất cả đơn đặt hàng khi không đủ tồn cho cho hàng hoá lô date
+[Lazada] Đồng bộ tất cả đơn đặt hàng khi không đủ tồn cho cho hàng hoá lô date
     [Tags]    lazada    system    dev
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
     [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}

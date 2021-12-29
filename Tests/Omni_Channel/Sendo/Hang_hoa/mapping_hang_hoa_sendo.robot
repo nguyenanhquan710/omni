@@ -14,7 +14,7 @@ ${ma_Sku_san_pham_tren_san_case1}    22327085874
 ${ten_san_pham_tren_KV_case1}    Auto mapping hh case cho sendo
 ${ma_san_pham_tren_KV_case1}    automaphhcase1_songchet_sendo
 *** Test Cases ***
-Tự động mapping hàng hoá nếu trùng SKU
+[Sendo] Tự động mapping hàng hoá nếu trùng SKU
     [Documentation]  -1 shop trên sàn có 1 Sp A trên sàn có SKU và 123 -SP B trên kv có mã hàng là 123  => TỰ ĐỘNG LIÊN KẾT SP A TRÊN SÀN A - B TRÊN KV
     [Tags]      sendo    sendomapping_case1   smoke    live    dev
     [Setup]   Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}

@@ -8,6 +8,7 @@ Resource           ../../../../Api/api_access.robot
 Resource           ../../../../Api/api_mhbh_dathang.robot
 Suite Setup           Get BearerToken as suite variable    admin
 Suite Teardown        Close all browsers
+
 *** Variables ***
 #case 1 tạo đơn đặt hàng
 &{list_sanpham_case_oder}    ATtikicreateODERcase1=2     # list gồm mã sản phẩm KV và số lượng đặt hàng => NOTE: nếu kiểm tra thấy đơn hàng về trong đơn hàng lỗi, kiểm tra số lượng tồn kho
@@ -27,7 +28,7 @@ ${ten_san_pham_tren_san_case2}    GẤU BÔNG set 3 ANH EM NHÀ GẤU
 ${ten_san_pham_KV_case2}    Auto tạo đơn đặt hàng lỗi Tiki son môi
 
 *** Test Cases ***
-Tạo đơn đặt hàng trên KV
+[Tiki] Tạo đơn đặt hàng trên KV
     [Documentation]     NOTE: yêu cầu sản phẩm trên sàn có liên kết với hàng hoá trên KV
     [Tags]      tiki    create_oder_TIKI_case1     smoke      dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
@@ -45,7 +46,7 @@ Tạo đơn đặt hàng trên KV
     Kiểm tra thông tin khách hàng    ${ma_dh_kv}    TIKI    Test kh tiki     1B Yết Kiêu     Hà Nội     Quận Hoàn Kiếm    Phường Trần Hưng Đạo
     [Teardown]    run keywords    Delete customer by Customer Code    ${ma_dh_kv}     AND    close all browsers
 
-Tạo hoá đơn trên KV
+[Tiki] Tạo hoá đơn trên KV
     [Documentation]     tạo hoá đơn với case "đơn hàng được giao thành công
     [Tags]      LZD    create_invoice_tiki_case1     smoke      dev
     ${ma_dh_kv}    ${ma_hd_kv}    ${ma_kh}    Tạo đơn đặt hàng trên sàn Tiki và chuyển trạng thái giao hàng   ${tiki_shop}    ${list_sanpham_case_invoice}    ${ten_san_pham_tren_san_case_invoice}
@@ -54,7 +55,7 @@ Tạo hoá đơn trên KV
     Kiểm tra thông tin hoá đơn    ${ma_hd_kv}    TIKI    Test kh tiki    none      1B Yết Kiêu     Hà Nội     Quận Hoàn Kiếm    Phường Trần Hưng Đạo
     [Teardown]    Teardown cho tạo hoá đơn      ${ma_dh_kv}    ${ma_hd_kv}    ${ma_kh}
 
-Đồng bộ đơn hàng thành công qua danh sách lỗi
+[Tiki] Đồng bộ đơn hàng thành công qua danh sách lỗi
     [Documentation]    CASE: Chưa có liên kết hàng hoá giữa hàng trên sàn TIKI và KiotViet
     [Tags]      TIKI    create_oder_tiki_case2     smoke      dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}

@@ -10,7 +10,7 @@ Suite Teardown     Close all browsers
 Test Teardown      Close browser
 
 *** Test Cases ***
-Đồng bộ tồn kho trên shopee
+[Shopee] Đồng bộ tồn kho trên shopee
     [Tags]    shopee    inventoryCase1    smoke    live    dev
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
@@ -27,7 +27,7 @@ Test Teardown      Close browser
     Tính giá trị tồn kho không bao gồm hàng đẵ đặt                          AUTOinventoryCase1
     Kiểm tra đồng bộ tồn kho trên Shopee thông qua API
 
-Đồng bộ giá bán trên shopee
+[Shopee] Đồng bộ giá bán trên shopee
     [Tags]    shopee    TLGBcase1     smoke   live    dev
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
