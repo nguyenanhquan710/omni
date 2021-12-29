@@ -51,7 +51,7 @@ Suite Teardown        Close all browsers
     Đi đến trang 'đặt hàng'
     Mở popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
     Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng                                   ${ma_dh_kv}
-    Kiểm tra messages lỗi trên popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo       Hàng hóa (${list_SKU_sp_tren_san_2}[0]) chưa liên kết với hàng hóa nào trên KiotViet;
+    Kiểm tra messages lỗi trên popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo       Hàng hóa ${list_ten_sp_tren_san_2}[0] (72214115) chưa liên kết với hàng hóa nào trên KiotViet;
     Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
     Đi đến 'Thiết lập cửa hàng'
     Tìm kiếm hàng hoá trên sàn tmdt                                                 Tiki    ${tiki_shop}    ${list_ten_sp_tren_san_2}[0]
@@ -363,6 +363,7 @@ Tạo đơn đặt hàng trên sàn Tiki
     ${thanh_pho}            get from dictionary    ${info}     thanh_pho
     ${khu_vuc}              get from dictionary    ${info}     khu_vuc
     ${phuong_xa}            get from dictionary    ${info}     phuong_xa
+    ${get_item_id}          get from dictionary    ${info}     item_id
     set test variable    ${ma_dh_kv}     DHTIKI_${get_ma_dh_tiki}
     set test variable    ${ma_kh}        KHTIKI${get_ma_dh_tiki}
     set test variable    ${ma_hd_Kv}     HDTIKI_${get_ma_dh_tiki}
