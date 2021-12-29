@@ -277,7 +277,7 @@ Tìm hoá đơn lỗi trên popup Sync hoá đơn
         ${check}    run keyword and return status    Tìm hoá đơn lỗi theo mã hoá đơn    ${invoice_code}
         exit for loop if    ${check}
         sleep    15s
-        run keyword if    '${i}'=='3'    Không tìm được hoá đơn lỗi trên popup sync hoá đơn
+        run keyword if    '${i}'=='3'    Fail    Không tìm được hoá đơn lỗi trên popup sync hoá đơn
     END
 
 Chuyển trạng thái đơn hàng

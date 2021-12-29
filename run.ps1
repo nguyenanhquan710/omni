@@ -4,11 +4,15 @@ param (
 	[Parameter(Mandatory=$true)][string]$env,
 	[Parameter(Mandatory=$true)][string]$jobNumber,
     [Parameter(Mandatory=$true)][string[]]$tag,
-	[Parameter(Mandatory=$true)][string]$jobName
+	[Parameter(Mandatory=$true)][string]$jobName,
+	[Parameter(Mandatory=$true)][string]$xray_importer,
+	[Parameter(Mandatory=$true)][string]$execution_id,
+	[Parameter(Mandatory=$true)][string]$project_key
 )
 
 Write-Host "RUN TAG: "$tag
 Write-Host "----------------------------"
+Write-Host $xray_importer + $execution_id + $project_key
 
 $tags = [string]$tag
 $tags = $tags.Replace(",","AND")
@@ -42,3 +46,17 @@ Invoke-Expression -Command $command3
 ${command4} = "java -jar xteam_utilities.jar "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml "+$report+"/"+$jobName+"/"+$jobNumber+"/output.json"
 Write-Host $command4
 Invoke-Expression -Command $command4
+
+if($xray_importer -eq "true"){
+    if($execution_id -eq "new"){
+        ${command5} = "java -DprojectKey="+$project_key+" -Dfile="+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml -jar xray_importer.jar"
+        Write-Host $command5
+        Invoke-Expression -Command $command5
+    }else{
+        ${command5} = "java -DprojectKey="+$project_key+ " -DtestExecKey="+$execution_id+" -Dfile="+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml -jar xray_importer.jar"
+        Write-Host $command5
+        Invoke-Expression -Command $command5
+    }
+}else{
+    Write-Host "Skip importing Xray"
+}

@@ -16,6 +16,10 @@ ${ten_san_pham_tren_KV_case1}    Auto mapping hh case cho shopee
 ${ma_san_pham_tren_KV_case1}    automaphhcase1_shopee
 
 *** Test Cases ***
+test case sample đẩy data xray
+    [Tags]    sample
+    log    1
+
 Tự động mapping hàng hoá nếu trùng SKU
     [Documentation]  -1 shop trên sàn có 1 Sp A trên sàn có SKU và 123 -SP B trên kv có mã hàng là 123  => TỰ ĐỘNG LIÊN KẾT SP A TRÊN SÀN A - B TRÊN KV
     [Tags]      shopee    shopeemapping_case1   smoke    live   dev
@@ -73,6 +77,6 @@ Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết
         Đóng menu danh sách hàng liên kết
         exit for loop if    '${check}'=='True'
         sleep    15s
-        run keyword if    '${i}'=='4'   Hàng hoá trên sàn chưa liên kết với hàng hoá KiotViet
+        run keyword if    '${i}'=='4'   Fail    Hàng hoá trên sàn chưa liên kết với hàng hoá KiotViet
     END
 
