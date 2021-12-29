@@ -11,7 +11,7 @@ Test Teardown      Close browser
 
 *** Test Cases ***
 [Shopee] Đồng bộ tồn kho trên shopee
-    [Tags]    shopee    inventoryCase1    smoke    live    dev
+    [Tags]    KOL-1623  shopee   smoke    live    dev
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
@@ -28,7 +28,7 @@ Test Teardown      Close browser
     Kiểm tra đồng bộ tồn kho trên Shopee thông qua API
 
 [Shopee] Đồng bộ giá bán trên shopee
-    [Tags]    shopee    TLGBcase1     smoke   live    dev
+    [Tags]   KOL-1624  shopee   smoke   live    dev
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
