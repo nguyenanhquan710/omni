@@ -6,7 +6,7 @@ param (
     [Parameter(Mandatory=$true)][string[]]$tag,
 	[Parameter(Mandatory=$true)][string]$jobName,
 	[Parameter(Mandatory=$true)][string]$xray_importer,
-	[Parameter(Mandatory=$true)][string]$execution_id,
+	[Parameter(Mandatory=$false)][string]$execution_id,
 	[Parameter(Mandatory=$true)][string]$project_key
 )
 
