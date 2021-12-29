@@ -18,7 +18,7 @@ ${ma_san_pham_tren_KV_case1}    automaphhcase1 songchet
 *** Test Cases ***
 Tự động mapping hàng hoá nếu trùng SKU
     [Documentation]  -1 shop trên sàn có 1 Sp A trên sàn có SKU và 123 -SP B trên kv có mã hàng là 123  => TỰ ĐỘNG LIÊN KẾT SP A TRÊN SÀN A - B TRÊN KV
-    [Tags]      LZDMAPP    LZDMAPPHH1   smoke    live    dev
+    [Tags]      lazada    LZDMAPPHH1   smoke    live    dev
     [Setup]   Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Bật tự động liên kết hàng hoá khi trùng SKU    Lazada   ${lazada_shop}
