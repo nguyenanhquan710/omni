@@ -210,7 +210,7 @@ Suite Teardown        Close all browsers
                                                                             ...    Trạng thái: Đang lấy hàng -> Đã lấy hàng
     [Teardown]    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}
 
-Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - shipping - returned
+[Tiki] Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - shipping - returned
     [Tags]      tiki    create_oder_TIKI_case1     smoke      dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
