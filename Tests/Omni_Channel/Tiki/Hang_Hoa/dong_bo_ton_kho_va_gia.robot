@@ -11,7 +11,7 @@ Test Teardown      Close browser
 
 *** Test Cases ***
 [Tiki] Đồng bộ tồn kho trên Tiki
-    [Tags]    tiki    inventoryCase1    smoke    live    dev
+    [Tags]    KOL-1631  tiki  smoke    live    dev
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
     Mở menu cập nhật kết nối sàn giao dịch                                  ${tiki_shop}
@@ -28,7 +28,7 @@ Test Teardown      Close browser
     Kiểm tra đồng bộ tồn kho trên Tiki thông qua API
 
 [Tiki] Đồng bộ giá bán trên Tiki
-    [Tags]    tiki    TLGBcase1     smoke    live      dev
+    [Tags]   KOL-1632  tiki  smoke    live      dev
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
     Mở menu cập nhật kết nối sàn giao dịch                                  ${tiki_shop}

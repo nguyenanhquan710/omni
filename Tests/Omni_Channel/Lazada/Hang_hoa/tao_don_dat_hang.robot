@@ -26,7 +26,7 @@ Suite Teardown        Close all browsers
     Tạo hàng hoá KV trên trang Danh mục qua API     AutoTaoODER1234478    Auto tạo đơn hàng cho LZD acnd 47       auto_test    20000    10000    9999
 
 [Lazada] Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái pending
-    [Tags]      lazada    create_oder_lazada_case1     smoke     dev
+    [Tags]     KOL-1652    lazada    smoke     dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                              ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada

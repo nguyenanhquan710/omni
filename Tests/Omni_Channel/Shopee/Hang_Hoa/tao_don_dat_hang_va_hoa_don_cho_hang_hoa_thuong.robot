@@ -38,7 +38,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
 
 *** Test Cases ***
 [Shopee] Tạo đơn đặt hàng cho hàng hóa thường
-    [Tags]    shopee    SPE01    smoke    dev     system
+    [Tags]   KOL-1646  shopee   smoke    dev     system
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
@@ -73,7 +73,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
 [Shopee] Tạo hóa đơn cho hàng hóa thường có trạng thái COMPLETED - LOGISTICS_DELIVERY_DONE
-    [Tags]    shopee    SPE03-01    smoke     dev     system
+    [Tags]    KOL-1647    shopee     smoke     dev     system
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
