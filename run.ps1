@@ -43,17 +43,17 @@ ${command3} = "rebot -d "+ $report+"/"+$jobName+"/"+$jobNumber+" -r "+$html_repo
 Write-Host $command3
 Invoke-Expression -Command $command3
 
-${command4} = "java -jar xteam_utilities.jar "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml "+$report+"/"+$jobName+"/"+$jobNumber+"/output.json"
+${command4} = "java -Xmx5G -Xms2G -jar xteam_utilities.jar "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml "+$report+"/"+$jobName+"/"+$jobNumber+"/output.json"
 Write-Host $command4
 Invoke-Expression -Command $command4
 
 if($xray_importer -eq "true"){
     if($execution_id -eq "new"){
-        ${command5} = "java -DprojectKey="+$project_key+" -Dfile="+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml -jar xray_importer.jar"
+        ${command5} = "java -Xmx5G -Xms2G -DprojectKey="+$project_key+" -Dfile="+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml -jar xray_importer.jar"
         Write-Host $command5
         Invoke-Expression -Command $command5
     }else{
-        ${command5} = "java -DprojectKey="+$project_key+ " -DtestExecKey="+$execution_id+" -Dfile="+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml -jar xray_importer.jar"
+        ${command5} = "java -Xmx5G -Xms2G -DprojectKey="+$project_key+ " -DtestExecKey="+$execution_id+" -Dfile="+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml -jar xray_importer.jar"
         Write-Host $command5
         Invoke-Expression -Command $command5
     }
