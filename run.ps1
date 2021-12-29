@@ -49,8 +49,14 @@ Invoke-Expression -Command $command4
 
 if($xray_importer -eq "true"){
     if($execution_id -eq "new"){
-        java -DprojectKey=$project_key -Dfile=$report/$jobName/$jobNumber/output.xml  -jar xray_importer.jar
+        ${command5} = "java -DprojectKey="+$project_key+" -Dfile="+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml -jar xray_importer.jar"
+        Write-Host $command5
+        Invoke-Expression -Command $command5
     }else{
-        java -DprojectKey=$project_key -DtestExecKey=$execution_id -Dfile=$report/$jobName/$jobNumber/output.xml -jar xray_importer.jar
+        ${command5} = "java -DprojectKey="+$project_key+ " -DtestExecKey="+$execution_id+" -Dfile="+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml -jar xray_importer.jar"
+        Write-Host $command5
+        Invoke-Expression -Command $command5
     }
+}else{
+    Write-Host "Skip importing Xray"
 }
