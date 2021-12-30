@@ -67,7 +67,8 @@ Suite Teardown        Close all browsers
 #                                                                                    ...    ${list_gia_sp_2}                 ${list_gia_sp_2}                ${thanh_tien_2}
     Đi đến 'Lịch sử thao tác'
     Tìm kiếm nội dung trên 'Lịch sử thao tác'                                       ${ma_dh_kv}
-    Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác                       Tạo đơn đặt hàng: ${ma_dh_kv} từ đơn đặt hàng ${get_ma_dh_tiki} trên Tiki
+    Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác                       Tạo đơn đặt hàng KHÔNG thành công: ${ma_dh_kv}
+                                                                                    ...    ${list_SKU_sp_tren_san_2}[0] (${get_item_id}): chưa xác định trên KiotViet
     [Teardown]    run keywords    Xoá liên kết hàng hoá    ${list_ten_sp_tren_san_2}[0]   AND    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
 [Tiki] Tạo đơn đặt hàng trên KV trạng thái processing
@@ -504,7 +505,7 @@ Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV
     [Arguments]    ${list_san_pham_san}
     ${length}     Get Length    ${list_san_pham_san}
     FOR    ${index}      IN RANGE    ${length}
-        ${text}    Tìm kiếm hàng hoá trên sàn TMDT     Lazada     ${lazada_shop}    ${list_san_pham_san[${index}]}
+        ${text}    Tìm kiếm hàng hoá trên sàn TMDT     Tiki     ${tiki_shop}    ${list_san_pham_san[${index}]}
         ${check}    run keyword and return status    should contain     ${text}     Chọn hàng liên kết
         run keyword if     '${check}'=='False'    Xóa tất cả liên kết hàng hóa kiotviet đã liên kết
     END
