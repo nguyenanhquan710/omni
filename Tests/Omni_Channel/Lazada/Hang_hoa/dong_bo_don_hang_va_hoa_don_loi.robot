@@ -72,7 +72,7 @@ Suite Teardown        Close all browsers
                               ...    AND    Delete order frm Order code             ${ma_dh_kv}    AND    close all browsers
 
 [Lazada] Đồng bộ đơn hàng thành công qua danh sách lỗi khi không đủ tồn
-    [Tags]     lazada    system    dev
+    [Tags]     KOL-1700	    lazada    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}                          ${account}                      ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Lazada
@@ -112,7 +112,7 @@ Suite Teardown        Close all browsers
 
 [Lazada] Đồng bộ tất cả đơn đặt hàng khi không đủ tồn cho cho hàng hoá thường
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
-    [Tags]    lazada    shopee_Synch_Case5    system    dev
+    [Tags]     KOL-1701    lazada    shopee_Synch_Case5    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}                          ${account}                      ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Lazada
@@ -158,8 +158,8 @@ Suite Teardown        Close all browsers
                             ...    AND    close all browsers
 
 [Lazada] Đồng bộ tất cả đơn đặt hàng khi không đủ tồn cho cho hàng hoá lô date
-    [Tags]    lazada    system    dev
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
+    [Tags]     KOL-1702    lazada    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Lazada
