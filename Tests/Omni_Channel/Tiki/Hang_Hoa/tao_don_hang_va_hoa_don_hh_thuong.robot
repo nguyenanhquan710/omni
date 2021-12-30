@@ -208,7 +208,7 @@ Suite Teardown        Close all browsers
                                                                             ...    Trạng thái: Đang lấy hàng -> Đã lấy hàng
     [Teardown]    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}                             ${ma_hd_kv}
 
-[Tiki] Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - successful_delivery -complete
+[Tiki] Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - shipping - successful_delivery -complete
     [Tags]      tiki    create_oder_TIKI_case7     system      dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
@@ -229,6 +229,9 @@ Suite Teardown        Close all browsers
     Chuyển trạng thái đơn hàng                                              ${get_ma_dh_tiki}                        ready_to_ship
     Chờ đến khi hóa đơn thay đổi trạng thái                                 ${ma_hd_kv}                              Đã lấy hàng
     Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                      Đang xử lý                               Đã lấy hàng
+    Chuyển trạng thái đơn hàng                                              ${get_ma_dh_tiki}                        shipping
+    Chờ đến khi hóa đơn thay đổi trạng thái                                 ${ma_hd_kv}                              Đang giao hàng
+    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                      Đang xử lý                               Đang giao hàng
     Chuyển trạng thái đơn hàng                                              ${get_ma_dh_tiki}                        successful_delivery
     Chờ đến khi hóa đơn thay đổi trạng thái                                 ${ma_hd_kv}                              Giao thành công
     Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                      Đang xử lý                               Giao thành công
@@ -279,7 +282,7 @@ Suite Teardown        Close all browsers
                                                                             ...    Trạng thái: Đang giao hàng -> Đang chuyển hoàn
     [Teardown]    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}                              ${ma_hd_kv}
 
-Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - handover to partner - returned
+[Tiki] Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - handover to partner - returned
     [Tags]      tiki    create_oder_TIKI_case9     system      dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
