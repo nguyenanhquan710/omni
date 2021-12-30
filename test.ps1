@@ -1,0 +1,1 @@
+pabot --processes 10 -d E:/Automation-Xteam/report/X-TEAM/smoke-test-live/78 -r fe55d981-9f24-4da2-840d-ff2048ebda70 --variable env:default --include smokeANDlive Tests
