@@ -324,7 +324,6 @@ Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng
         run keyword if    '${i}'=='4'    fail    Không tìm thấy đơn đặt hàng lỗi trên popup sync đơn hàng
     END
 
-
 Teardown cho tạo hoá đơn
     [Arguments]    ${ma_dh_kv}    ${ma_hd_kv}
     Delete invoice by invoice code    ${ma_hd_kv}
@@ -460,47 +459,14 @@ Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
     Wait Until Keyword Succeeds    6x    30s    Assert order exist succeed    ${ma_dh_kv}
 
-
 Tìm đơn hàng vừa đặt trên trang Giao dịch đặt hàng
     [Arguments]    ${ma_phieu_dat_hang}
-    FOR    ${i}    IN RANGE    3
+    FOR    ${i}    IN RANGE    4
         ${check}    ${results}    run keyword and ignore error    Tìm kiếm đơn hàng theo mã phiếu đặt    ${ma_phieu_dat_hang}
         run keyword if    '${check}'=='PASS'    exit for loop
         sleep    15s
+        run keyword if    '${i}'=='3'    fail    Không tìm thấy đơn hàng vừa tạo trên trang Giao dịch đặt hàng
     END
-
-Kiểm tra thông tin khách hàng
-    [Arguments]   ${ma_dh_kv}     ${input_dtgh}     ${input_ten_kh}   ${input_diachi}   ${input_thanhpho}    ${input_khuvuc}   ${input_phuongxa}
-    Assert delivery info by order code until succeed   ${ma_dh_kv}    ${input_dtgh}    ${input_ten_kh}    ${input_diachi}   ${input_thanhpho} - ${input_khuvuc}    ${input_phuongxa}
-
-Kiểm tra thông tin khách hàng case đơn lỗi
-    [Arguments]   ${ma_dh_kv}     ${input_dtgh}     ${input_ten_kh}   ${input_diachi}    ${input_khuvuc}   ${input_phuongxa}
-    Assert delivery info by order code until succeed   ${ma_dh_kv}    ${input_dtgh}    ${input_ten_kh}    ${input_diachi}     ${input_khuvuc}    ${input_phuongxa}
-
-Tạo đơn đặt hàng trên sàn Tiki và chuyển trạng thái giao hàng
-    [Arguments]    ${input_shop_tiki}  ${list_product_num}   ${product_name}     ${list_price}     ${list_discount}     ${list_discount_point}     ${ten_kh}     ${dia_chi}   ${thanh_pho}    ${khu_vuc}      ${phuong_xa}   ${dien_thoai}    ${list_trangthai_tiki}
-    ${get_ma_dh_tiki}    Create order Tiki thr API     ${input_shop_tiki}  ${list_product_num}    ${product_name}    ${list_price}     ${list_discount}     ${list_discount_point}     ${ten_kh}     ${dia_chi}   ${thanh_pho}    ${khu_vuc}      ${phuong_xa}   ${dien_thoai}
-    #chuyển sang trạng thái picking
-    Update status delivery in Tiki order        ${get_ma_dh_tiki}    ${list_trangthai_tiki[0]}
-    ${ma_dh_kv}   Set Variable    DHTIKI_${get_ma_dh_tiki}
-    ${ma_hd_kv}   Set Variable    HDTIKI_${get_ma_dh_tiki}
-    ${ma_kh}      Set Variable    KHTIKI${get_ma_dh_tiki}
-    Wait Until Keyword Succeeds    5x    40s    Assert order exist succeed    ${ma_dh_kv}
-    #chuyển các trạng thái giao hàng
-    FOR      ${item_trangthai_tiki}   IN ZIP     ${list_trangthai_tiki}
-         Update status delivery in Tiki order        ${get_ma_dh_tiki}    ${item_trangthai_tiki}
-    END
-    Wait Until Keyword Succeeds    4x    60s    Assert invoice exist succeed     ${ma_hd_kv}
-    [Return]    ${ma_dh_kv}    ${ma_hd_kv}    ${ma_kh}
-
-Kiểm tra kết quả tạo đơn hàng và hoá đơn
-    [Arguments]    ${ma_dh_kv}    ${ma_hd_kv}    ${ma_kh}    ${input_tongtienhang}
-    Assert values by order code until succeed    ${ma_dh_kv}    ${ma_kh}    3    ${input_tongtienhang}    0    0
-    Assert values by invoice code until succeed     ${ma_hd_kv}     ${input_tongtienhang}    ${input_tongtienhang}    ${ma_kh}     0    0     Đang xử lý
-
-Kiểm tra thông tin hoá đơn
-    [Arguments]    ${ma_hd_kv}     ${input_dtgh}     ${input_ten_kh}    ${input_sdt}    ${input_diachi}   ${input_thanhpho}    ${input_khuvuc}   ${input_phuongxa}
-    Assert delivery info by invoice code until succeed    ${ma_hd_kv}     ${input_dtgh}    ${input_ten_kh}    ${EMPTY}    ${input_diachi}    ${input_thanhpho} - ${input_khuvuc}    ${input_phuongxa}    3    1
 
 Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV
     [Arguments]    ${list_san_pham_san}
@@ -512,28 +478,6 @@ Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV
     END
     Đóng menu danh sách hàng liên kết
 
-Tạo đơn đặt hàng trên sàn Tiki với hàng hoá chưa có liên kết với KV
-    [Arguments]     ${input_shop_tiki}    ${list_product_num}    ${product_name}    ${list_price}     ${list_discount}     ${list_discount_point}     ${ten_kh}     ${dia_chi}   ${thanh_pho}    ${khu_vuc}      ${phuong_xa}   ${dien_thoai}
-    ${get_ma_dh_tiki}    Create order Tiki thr API by Sku product of Tiki     ${input_shop_tiki}   ${list_product_num}    ${product_name}    ${list_price}     ${list_discount}     ${list_discount_point}     ${ten_kh}     ${dia_chi}   ${thanh_pho}    ${khu_vuc}      ${phuong_xa}   ${dien_thoai}
-    ${ma_dh_kv}   Set Variable    DHTIKI_${get_ma_dh_tiki}
-    [Return]    ${ma_dh_kv}
-
-Check kết quả Tạo đơn đặt hàng lỗi trên trang đặt hàng với sản phẩm chưa có liên kết với hàng của KV
-    [Arguments]    ${ma_dh_kv}    ${item_id}
-    FOR    ${i}    IN RANGE    4
-        Wait Element And Click    ${button_kvopenSyncSalesChannel}
-        Wait Element And Input Text    ${text_box_tim_kiem_theo_ma_dat_hang}    ${ma_dh_kv}
-        press keys    ${text_box_tim_kiem_theo_ma_dat_hang}    ENTER
-        wait until page finish loading
-        ${chk}    run keyword and return status    wait until element is enabled     ${xpath_results_search}
-        ${results}    run keyword if    '${chk}'=='True'     get text    ${xpath_results_search}
-        ${check}    run keyword and return status    should match regexp      ${results}     Hàng hóa ${ten_san_pham_tren_san_case2}.*chưa liên kết với hàng hóa nào trên KiotViet;    ${ma_dh_kv}
-        click element   ${button_close_oder_errors}
-        exit for loop if   '${check}'=='True'
-        sleep    30s
-        run keyword if    '${i}'=='3'   failure occurred
-    END
-
 Liên kết tay sản phẩm trên sàn với sản phẩm KV
     [Arguments]    ${ten_san_pham_tren_san}    ${ten_san_pham_kv}
     Wait Element And Click    ${textbox_chon_hang_lien_ket}
@@ -541,25 +485,6 @@ Liên kết tay sản phẩm trên sàn với sản phẩm KV
     wait until page finish loading
     press keys    ${input_chon_hang_lien_ket}    ENTER
     wait until page finish loading
-
-Đồng bộ đơn hàng qua danh sách đặt hàng lỗi
-    [Arguments]    ${ma_dh_kv}
-    Wait Element And Click    ${button_kvopenSyncSalesChannel}
-    Wait Element And Input Text    ${text_box_tim_kiem_theo_ma_dat_hang}    ${ma_dh_kv}
-    press keys    ${text_box_tim_kiem_theo_ma_dat_hang}    ENTER
-    wait until page finish loading
-    wait element and click    ${button_dong_bo_lai}
-    wait until page finish loading
-    run keyword and ignore error    click element   ${button_close_oder_errors}
-
-Check kết quả tạo đơn hàng vừa đặt trên trang Giao dịch đặt hàng
-    [Arguments]    ${ma_phieu_dat_hang}    ${ten_hang_hoa_tren_KV}
-    FOR    ${i}    IN RANGE    3
-        ${check}    ${results}    run keyword and ignore error    Tìm kiếm đơn hàng theo mã phiếu đặt    ${ma_phieu_dat_hang}
-        run keyword if    '${check}'=='PASS'    exit for loop
-        sleep    20s
-    END
-    Should contain    ${results}    ${ten_hang_hoa_tren_KV}
 
 Xoá liên kết hàng hoá
     [Arguments]     ${ten_san_pham_tren_san}
