@@ -330,6 +330,7 @@ Teardown cho tạo hoá đơn
     Delete invoice by invoice code    ${ma_hd_kv}
     Delete order frm Order code    ${ma_dh_kv}
     Delete customer by Customer Code    ${ma_kh}
+    close browser
 
 Chờ đến khi hóa đơn thay đổi trạng thái
     [Arguments]    ${ma_hd_kv}     ${trang_thai}
