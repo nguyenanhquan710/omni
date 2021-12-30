@@ -13,10 +13,6 @@ param (
 Write-Host "RUN TAG: "$tag
 Write-Host "----------------------------"
 
-${command0} = "(systeminfo | Select-String 'Total Physical Memory:').ToString().Split(':')[1].Trim()"
-Write-Host $command0
-Invoke-Expression -Command $command0
-
 $tags = [string]$tag
 $tags = $tags.Replace(",","AND")
 $tags = $tags.Replace(" ","AND")
