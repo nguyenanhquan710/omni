@@ -148,7 +148,7 @@ Tạo đơn đặt hàng Lazada qua API
     END
     Log     ${data_item}
     ${data_item}    Convert List to String    ${data_item}
-    ${data_str}    Set Variable   {"Order":{"OrderNumber":"${order_number}","AddressBilling":{"FirstName":"${ten_kh}","LastName":"","Phone":"${dien_thoai}"},"AddressShipping":{"FirstName":"${ten_kh}","LastName":"","Address1":"${dia_chi}","Ward":"${phuong_xa}","Region":"${khu_vuc}"},"ShippingFee":"${ShippingFee}","WarehouseCode":"dropshipping","OrderItems":[${data_item}],"UserId":"lazada4@gmail.com"}}
+    ${data_str}    Set Variable    {"Order":{"OrderNumber":"${order_number}","AddressBilling":{"FirstName":"${ten_kh}","LastName":"","Phone":"${dien_thoai}"},"AddressShipping":{"FirstName":"${ten_kh}","LastName":"","Address1":"${dia_chi}","Ward":"${phuong_xa}","Region":"${khu_vuc}","Phone":"${dien_thoai}"},"ShippingFee":"${ShippingFee}","WarehouseCode":"dropshipping","OrderItems":[${data_item}],"UserId":"lazada4@gmail.com"}}
     Log    ${data_str}
     ${headers}    Create Dictionary    Content-Type=application/json;charset=UTF-8
     Create Session    lolo      ${api_lazada_client}        verify=True

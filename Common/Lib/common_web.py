@@ -20,7 +20,6 @@ def get_driver_path():
 
 def start_chrome_browser(url):
     options = webdriver.ChromeOptions()
-    options.binary_location = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
     options.add_experimental_option('excludeSwitches', ['enable-logging'])
     options.add_argument("--start-maximized")
     options.add_argument("--ignore-certificate-errors")

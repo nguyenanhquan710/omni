@@ -81,6 +81,7 @@ Tạo đơn đặt hàng sàn Tiki
     Should Be Equal As Strings    ${resp.status_code}    200
     ${get_ma_dh_tiki}      Get data from response json     ${resp.json()}      $..code
     ${info}    create dictionary
+    ...    item_id=${get_item_id}
     ...    ten_kh=${ten_kh}
     ...    dia_chi=${dia_chi}
     ...    thanh_pho=${thanh_pho}

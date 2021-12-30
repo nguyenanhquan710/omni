@@ -19,8 +19,13 @@ Tìm kiếm hóa đơn theo mã hóa đơn
     should be equal as strings    ${ma_hd}      ${text}
 
 Mở popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
-    wait element and click     ${button_omni_dongbo}
-    wait until page finish loading
+    FOR    ${i}    IN RANGE    3
+        ${check}    run keyword and return status    wait element and click    ${button_omni_dongbo}
+        run keyword if    '${check}'=='False'    reload page
+        wait until page finish loading
+        exit for loop if    ${check}
+        run keyword if    '${i}'=='2'    fail     Nút đồng bộ đơn lỗi không hiển thị trên giao diện trang đặt hàng
+    END
 
 Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
     Wait Element And Click     ${button_close_invoice_error}
