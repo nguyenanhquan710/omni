@@ -138,14 +138,14 @@ Suite Teardown        Close all browsers
     Click đồng bộ hoá đơn lỗi
     Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
     Tìm hoá đơn trên trang Hoá đơn                                          ${ma_hd_kv}
-    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                      Phiếu tạm                               Đang lấy hàng
+    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                      Đang xử lý                              Đang lấy hàng
     Kiểm tra thông tin hoá đơn trên Kiotviet                                ${list_ma_hang_KV_1}                    ${list_ten_sp_KV_1}             ${list_so_luong_sp_1}
                                                                             ...    ${list_gia_sp_1}                 ${list_gia_sp_1}                ${thanh_tien_1}
     Đi đến 'Lịch sử thao tác'
     Tìm kiếm nội dung trên 'Lịch sử thao tác'                               ${ma_dh_kv}
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác               Tạo hóa đơn KHÔNG thành công: ${ma_hd_kv} (cho đơn đặt hàng: ${ma_dh_kv})
                                                                             ...    lý do: đơn đặt hàng đã hủy trên Tiki
-    [Teardown]    run keywords    Delete customer by Customer Code    ${ma_dh_kv}     AND    close all browsers
+    [Teardown]    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}
 
 *** Keywords ***
 Kiểm tra thông tin hoá đơn trên Kiotviet
@@ -219,6 +219,7 @@ Teardown cho tạo hoá đơn
     Delete invoice by invoice code    ${ma_hd_kv}
     Delete order frm Order code    ${ma_dh_kv}
     Delete customer by Customer Code    ${ma_kh}
+    close browser
 
 Chờ đến khi hóa đơn thay đổi trạng thái
     [Arguments]    ${ma_hd_kv}     ${trang_thai}
