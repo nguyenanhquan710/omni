@@ -138,7 +138,8 @@ Suite Teardown        Close all browsers
                                                                             ...    trang_thai=Đã hủy
     Đi đến 'Lịch sử thao tác'
     Tìm kiếm nội dung trên 'Lịch sử thao tác'                               ${ma_dh_kv}
-    Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác               Tạo đơn đặt hàng: ${ma_dh_kv} từ đơn đặt hàng ${get_ma_dh_tiki} trên Tiki
+    Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác               Tạo hóa đơn KHÔNG thành công: ${ma_hd_kv} (cho đơn đặt hàng: ${ma_dh_kv})
+                                                                            ...    lý do: đơn đặt hàng đã hủy trên Tiki
     [Teardown]    run keywords    Delete customer by Customer Code    ${ma_dh_kv}     AND    close all browsers
 
 [Tiki] Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready_to_ship - shipping
