@@ -24,7 +24,7 @@ Mở popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
         run keyword if    '${check}'=='False'    reload page
         wait until page finish loading
         exit for loop if    ${check}
-        run keyword if    '${i}'=='2'    fail     Nút đồng bộ đơn lỗi không hiển thị trên giao diện trang đặt hàng
+        run keyword if    '${i}'=='2'    fail     Nút đồng bộ đơn lỗi không hiển thị trên giao diện trang hoá đơn
     END
 
 Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
