@@ -60,25 +60,25 @@ ${ten_san_pham_KV_case2}    Auto tạo đơn đặt hàng lỗi Tiki son môi
     [Tags]     	KOL-1650   TIKI    smoke      dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
-    Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
-    Mở menu cập nhật kết nối sàn giao dịch                                  ${tiki_shop}
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                            Tiki
+    Mở menu cập nhật kết nối sàn giao dịch                                              ${tiki_shop}
     Bật tính năng đồng bộ đơn hàng
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV    ${ten_san_pham_tren_san_case2}
-    ${ma_dh_kv}    Tạo đơn đặt hàng trên sàn Tiki với hàng hoá chưa có liên kết với KV    ${tiki_shop}    ${list_sanpham_case_oder_loi_case2}
+    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV                              ${ten_san_pham_tren_san_case2}
+    ${ma_dh_kv}    Tạo đơn đặt hàng trên sàn Tiki với hàng hoá chưa có liên kết với KV  ${tiki_shop}    ${list_sanpham_case_oder_loi_case2}
     ...    ${ten_san_pham_tren_san_case2}    ${gia_san_pham_order_error}      0    0    Test kh tiki    1B Yết Kiêu     Hà Nội     Quận Hoàn Kiếm    Phường Trần Hưng Đạo     0985214563
     Đi đến trang 'đặt hàng'
     Check kết quả Tạo đơn đặt hàng lỗi trên trang đặt hàng với sản phẩm chưa có liên kết với hàng của KV    ${ma_dh_kv}    667567
     Đi đến 'Thiết lập cửa hàng'
-    Tìm kiếm hàng hoá trên sàn tmdt    Tiki    ${tiki_shop}    ${ten_san_pham_tren_san_case2}
-    Liên kết tay sản phẩm trên sàn với sản phẩm KV    ${ten_san_pham_tren_san_case2}    ${ten_san_pham_KV_case2}
+    Tìm kiếm hàng hoá trên sàn tmdt    Tiki                                             ${tiki_shop}    ${ten_san_pham_tren_san_case2}
+    Liên kết tay sản phẩm trên sàn với sản phẩm KV                                      ${ten_san_pham_tren_san_case2}    ${ten_san_pham_KV_case2}
     Đóng menu danh sách hàng liên kết
     # đồng bộ đơn qua danh sách lỗi
     Đi đến trang 'đặt hàng'
-    Đồng bộ đơn hàng qua danh sách đặt hàng lỗi    ${ma_dh_kv}
-    Check kết quả tạo đơn hàng vừa đặt trên trang Giao dịch đặt hàng    ${ma_dh_kv}    ${ten_san_pham_KV_case2}
-    Kiểm tra thông tin số lượng đặt hàng, tiền hàng    ${ten_san_pham_KV_case2}    2    280000
-    Kiểm tra thông tin khách hàng case đơn lỗi    ${ma_dh_kv}   TIKI    Test kh tiki     1B Yết Kiêu     Việt Nam    Phường Trần Hưng Đạo
+    Đồng bộ đơn hàng qua danh sách đặt hàng lỗi                                         ${ma_dh_kv}
+    Check kết quả tạo đơn hàng vừa đặt trên trang Giao dịch đặt hàng                    ${ma_dh_kv}    ${ten_san_pham_KV_case2}
+    Kiểm tra thông tin số lượng đặt hàng, tiền hàng                                     ${ten_san_pham_KV_case2}    2    280000
+    Kiểm tra thông tin khách hàng case đơn lỗi                                          ${ma_dh_kv}   TIKI    Test kh tiki     1B Yết Kiêu     Việt Nam    Phường Trần Hưng Đạo
     [Teardown]    run keywords    Xoá liên kết hàng hoá    ${ten_san_pham_tren_san_case2}   AND    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
 *** Keywords ***

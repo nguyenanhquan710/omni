@@ -37,6 +37,7 @@ Suite Teardown        Close all browsers
 @{ma_sp_KV_lodate}               AutoInvocedError45772
 @{so_luong_sp_lodate}            1
 @{so_tien_lodate}                20000
+
 *** Test Cases ***
 [Lazada] Đồng bộ đơn hàng thành công qua danh sách lỗi khi chưa liên kết hh giữa sàn và KV
     [Documentation]    CASE: Chưa có liên kết hàng hoá giữa hàng trên sàn LAZADA và KiotViet

@@ -19,16 +19,16 @@ ${ma_san_pham_tren_KV_case1}    automaphhcase1 songchet
 [Lazada] Tự động mapping hàng hoá nếu trùng SKU
     [Documentation]  -1 shop trên sàn có 1 Sp A trên sàn có SKU và 123 -SP B trên kv có mã hàng là 123  => TỰ ĐỘNG LIÊN KẾT SP A TRÊN SÀN A - B TRÊN KV
     [Tags]    KOL-1627  lazada    smoke    live    dev
-    [Setup]   Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    [Setup]   Đăng nhập quản lý trên Kiotviet                           ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
-    Bật tự động liên kết hàng hoá khi trùng SKU    Lazada   ${lazada_shop}
-    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV      ${ten_san_pham_tren_san_case1}
+    Bật tự động liên kết hàng hoá khi trùng SKU                         Lazada   ${lazada_shop}
+    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV              ${ten_san_pham_tren_san_case1}
     Đi đến 'Danh mục'
-    Tìm kiếm hàng hoá trên KV     ${ten_san_pham_tren_KV_case1}
+    Tìm kiếm hàng hoá trên KV                                           ${ten_san_pham_tren_KV_case1}
     #đổi mã hàng trùng với SKU
-    Đổi mã hàng hoá KV    ${ten_san_pham_tren_KV_case1}     ${ma_Sku_san_pham_tren_san_case1}
-    Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết    ${ten_san_pham_tren_san_case1}    ${ten_san_pham_tren_KV_case1}
-    Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá     ${lazada_shop}    ${ten_san_pham_tren_san_case1}    ${ten_san_pham_tren_KV_case1}
+    Đổi mã hàng hoá KV                                                  ${ten_san_pham_tren_KV_case1}     ${ma_Sku_san_pham_tren_san_case1}
+    Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết     ${ten_san_pham_tren_san_case1}    ${ten_san_pham_tren_KV_case1}
+    Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá       ${lazada_shop}    ${ten_san_pham_tren_san_case1}    ${ten_san_pham_tren_KV_case1}
     [Teardown]    RUN KEYWORDS    Xoá liên kết hàng hoá và tắt tự động mapping hàng hoá      ${ten_san_pham_tren_san_case1}    ${ten_san_pham_tren_KV_case1}      ${ma_san_pham_tren_KV_case1}
                   ...    AND    close all browsers
 
