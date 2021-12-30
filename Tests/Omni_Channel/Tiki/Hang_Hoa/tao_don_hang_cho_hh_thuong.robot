@@ -203,7 +203,7 @@ Suite Teardown        Close all browsers
                                                                             ...    trạng thái: Đang xử lý, trạng thái giao: Đang lấy hàng
                                                                             ...    Trạng thái: Đã lấy hàng -> Đang giao hàng
                                                                             ...    Trạng thái: Đang lấy hàng -> Đã lấy hàng
-    [Teardown]    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}
+    [Teardown]    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}                             ${ma_hd_kv}
 
 [Tiki] Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - successful_delivery -complete
     [Tags]      tiki    create_oder_TIKI_case1     system      dev
@@ -238,7 +238,7 @@ Suite Teardown        Close all browsers
                                                                             ...    trạng thái: Đang xử lý, trạng thái giao: Đang lấy hàng
                                                                             ...    Trạng thái: Đã lấy hàng -> Đang giao hàng
                                                                             ...    Trạng thái: Đang lấy hàng -> Đã lấy hàng
-    [Teardown]    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}
+    [Teardown]    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}                             ${ma_hd_kv}
 
 [Tiki] Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - shipping - returned
     [Tags]      tiki    create_oder_TIKI_case1     system      dev
