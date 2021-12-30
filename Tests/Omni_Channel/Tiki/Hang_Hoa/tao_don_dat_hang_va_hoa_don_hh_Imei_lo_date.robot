@@ -321,19 +321,6 @@ Chờ đến khi hóa đơn thay đổi trạng thái
         sleep   10s
     END
 
-Chờ đến khi hóa đơn thay đổi trạng thái hoàn thành
-    [Arguments]    ${ma_hd_kv}     ${trang_thai}
-    FOR     ${i}    IN RANGE    6
-        Đi đến trang 'hoá đơn'
-        Filter hóa đơn có trạng thái không giao được
-        Filter hóa đơn có trạng thái đã hủy
-        run keyword and ignore error    Tìm kiếm hóa đơn theo mã hóa đơn    ${ma_hd_kv}
-        ${status}    ${result}  run keyword and ignore error    Kiểm tra trạng thái đơn hàng     ${trang_thai}
-        exit for loop if    '${status}'=='PASS'
-        run keyword if    ${i}==5   fail    ${result}
-        sleep   10s
-    END
-
 Kiểm tra trạng thái đơn hàng và trạng thái vận đơn
     [Arguments]    ${trang_thai_don_hang}    ${trang_thai_van_don}
     Kiểm tra trạng thái đơn hàng                                 ${trang_thai_don_hang}
@@ -348,16 +335,6 @@ Tìm hoá đơn trên trang Hoá đơn
         sleep   10s
     END
 
-Chờ đến khi đơn hàng thay đổi trạng thái
-    [Arguments]    ${ma_dh_kv}     ${trang_thai}
-    FOR     ${i}    IN RANGE    6
-        run keyword and ignore error    Tìm kiếm đơn hàng theo mã phiếu đặt    ${ma_dh_kv}
-        ${status}    ${result}  run keyword and ignore error    Kiểm tra trạng thái đơn hàng     ${trang_thai}
-        exit for loop if    '${status}'=='PASS'
-        run keyword if    ${i}==5   fail    ${result}
-        sleep   10s
-    END
-
 Chuyển trạng thái đơn hàng
     [Arguments]    ${get_ma_dh_tiki}    ${input_trangthai_tiki}
     Update status delivery in Tiki order        ${get_ma_dh_tiki}    ${input_trangthai_tiki}
@@ -366,38 +343,6 @@ Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác
     [Arguments]     @{noi_dung_can_check}
     ${check}    Lấy nội dung thông tin trên 'Lịch sử thao tác' theo tên nhân viên          ${account}
     should contains     ${check}     @{noi_dung_can_check}
-
-Kiểm tra thông tin trên phiếu đặt hàng
-   [Arguments]    ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}    ${list_so_luong_san_pham}    ${list_don_gia_san_pham}
-    ...     ${list_gia_ban_san_pham}    ${list_thanh_tien}     ${trang_thai}=Phiếu tạm    ${list_giam_gia_san_pham}=0    ${giam_gia}=0
-    ${tong_so_luong}    evaluate    0
-    ${tong_tien_hang}   evaluate    0
-    ${length}   get length    ${list_so_luong_san_pham}
-    FOR    ${index}    IN RANGE    ${length}
-        ${tong_so_luong}    evaluate    ${tong_so_luong}+${list_so_luong_san_pham[${index}]}
-        ${tong_tien_hang}   evaluate    ${tong_tien_hang}+${list_gia_ban_san_pham[${index}]}*${list_so_luong_san_pham[${index}]}
-    END
-    ${tong_cong}        evaluate    ${tong_tien_hang}-${giam_gia}
-    Kiểm tra giá trị mã đặt hàng                    ${ma_dh_kv}
-    Kiểm tra trạng thái đơn hàng                    ${trang_thai}
-    Kiểm tra giá trị người nhận                     ${ten_kh}
-    Kiểm tra giá trị điện thoại                     ${dien_thoai}
-    Kiểm tra giá trị địa chỉ                        ${dia_chi}
-    Kiểm tra giá trị khu vực                        ${thanh_pho} - ${khu_vuc}
-    Kiểm tra giá trị phường xã                      ${phuong_xa}
-    Kiểm tra danh sách hàng hóa trong đơn hàng
-    ...     ${list_ma_hang_tren_kv}
-    ...     ${list_ten_san_pham_tren_kv}
-    ...     ${list_so_luong_san_pham}
-    ...     ${list_don_gia_san_pham}
-    ...     ${list_giam_gia_san_pham}
-    ...     ${list_gia_ban_san_pham}
-    ...     ${list_thanh_tien}
-    Kiểm tra tổng số lượng của đơn hàng             ${tong_so_luong}
-    Kiểm tra tổng tiền hàng của đơn hàng            ${tong_tien_hang}
-    Kiểm tra giảm giá của đơn hàng                  0
-    Kiểm tra tổng giá của đơn hàng                  ${tong_cong}
-    Kiểm tra số tiền khách đã trả của đơn hàng      0
 
 Tạo đơn đặt hàng trên sàn Tiki
         [Arguments]    ${input_shop_tiki}    ${list_sku_san_pham}     ${list_ten_san_pham}    ${list_gia_san_pham}    ${list_so_luong_san_pham}
@@ -436,35 +381,3 @@ Kiểm tra liên kết hàng hoá giữa sàn và KV
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
     Wait Until Keyword Succeeds    6x    30s    Assert order exist succeed    ${ma_dh_kv}
-
-Tìm đơn hàng vừa đặt trên trang Giao dịch đặt hàng
-    [Arguments]    ${ma_phieu_dat_hang}
-    FOR    ${i}    IN RANGE    4
-        ${check}    ${results}    run keyword and ignore error    Tìm kiếm đơn hàng theo mã phiếu đặt    ${ma_phieu_dat_hang}
-        run keyword if    '${check}'=='PASS'    exit for loop
-        sleep    15s
-        run keyword if    '${i}'=='3'    fail    Không tìm thấy đơn hàng vừa tạo trên trang Giao dịch đặt hàng
-    END
-
-Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV
-    [Arguments]    ${list_san_pham_san}
-    ${length}     Get Length    ${list_san_pham_san}
-    FOR    ${index}      IN RANGE    ${length}
-        ${text}    Tìm kiếm hàng hoá trên sàn TMDT     Tiki     ${tiki_shop}    ${list_san_pham_san[${index}]}
-        ${check}    run keyword and return status    should contain     ${text}     Chọn hàng liên kết
-        run keyword if     '${check}'=='False'    Xóa tất cả liên kết hàng hóa kiotviet đã liên kết
-    END
-    Đóng menu danh sách hàng liên kết
-
-Liên kết tay sản phẩm trên sàn với sản phẩm KV
-    [Arguments]    ${ten_san_pham_tren_san}    ${ten_san_pham_kv}
-    Wait Element And Click    ${textbox_chon_hang_lien_ket}
-    wait element and input text    ${input_chon_hang_lien_ket}    ${ten_san_pham_kv}
-    wait until page finish loading
-    press keys    ${input_chon_hang_lien_ket}    ENTER
-    wait until page finish loading
-
-Xoá liên kết hàng hoá
-    [Arguments]     ${ten_san_pham_tren_san}
-    Đi đến 'Thiết lập cửa hàng'
-    xoá hàng hoá liên kết trên sàn và KV    Tiki    ${tiki_shop}    ${ten_san_pham_tren_san}
