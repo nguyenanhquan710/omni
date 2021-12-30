@@ -54,7 +54,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     [Teardown]    run keywords    Delete order frm Order code       ${ma_dh_kv}    AND    close all browsers
 
 [Shopee] Huỷ đơn đặt hàng cho hàng hóa thường
-    [Tags]    shopee    SPE02    system        dev
+    [Tags]    KOL-1670    shopee     system        dev
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
@@ -101,7 +101,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     [Teardown]    Close browser
 
 [Shopee] Tạo hóa đơn cho hàng hóa thường có trạng thái CANCELLED - LOGISTICS_DELIVERY_FAILED
-    [Tags]    shopee    SPE03-02     system
+    [Tags]   KOL-1672    shopee    SPE03-02     system
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
@@ -156,7 +156,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
 [Shopee] Đồng bộ đơn hàng thành công qua danh sách lỗi
     [Documentation]    case1: Hàng hóa chưa được liên kết     expect: 1: Đơn hiển thị trong DS đơn lỗi
     ...    case2: liên kết hàng hoá với hàng trên KV      expect: đơn được đồng bộ thành công qua danh sách lỗi
-    [Tags]    shopee    shopee_Synch_Case3    song_chet_dev
+    [Tags]    KOL-1673     shopee    shopee_Synch_Case3    song_chet_dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     #case 1
     Đi đến 'Thiết lập cửa hàng'
