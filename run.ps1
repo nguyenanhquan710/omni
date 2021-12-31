@@ -13,20 +13,21 @@ param (
 Write-Host "RUN TAG: "$tag
 Write-Host "----------------------------"
 
-$tags = [string]$tag
-$tags = $tags.Replace(",","AND")
-$tags = $tags.Replace(" ","AND")
-$includeTags += " --include " + $tags
-
-$index = $report_file.LastIndexOf("/") + 1
-$length = $report_file.Length-$index
-$html_report_file =  $report_file.Substring($index,$length)
-
-Invoke-Expression -Command "$env:UserName"
-
-${command1} = "pabot --processes 8 -d "+ $report+"/"+$jobName+"/"+$jobNumber+" -r "+$html_report_file+" --variable env:"+$env+$includeTags+" Tests/"
-Write-Host $command1
-Invoke-Expression -Command $command1
+.\\run1.ps1 -report E:/Automation-Xteam/report -report_file X-TEAM/smoke-test-live/106/fbb4419e-9d25-4904-9d12-4f220c717ee4 -env default -jobNumber 106 -jobName X-TEAM/smoke-test-live -xray_importer false -project_key KOL -execution_id KOL-1550 -tag smoke,live
+# $tags = [string]$tag
+# $tags = $tags.Replace(",","AND")
+# $tags = $tags.Replace(" ","AND")
+# $includeTags += " --include " + $tags
+#
+# $index = $report_file.LastIndexOf("/") + 1
+# $length = $report_file.Length-$index
+# $html_report_file =  $report_file.Substring($index,$length)
+#
+# Invoke-Expression -Command "$env:UserName"
+#
+# ${command1} = "pabot --processes 8 -d "+ $report+"/"+$jobName+"/"+$jobNumber+" -r "+$html_report_file+" --variable env:"+$env+$includeTags+" Tests/"
+# Write-Host $command1
+# Invoke-Expression -Command $command1
 
 # get-content -Raw -Encoding utf8 $report/$jobName/$jobNumber/output.xml | % {$_ -replace "\<errors((.|\n)*)errors\>",""} |  Out-File $report/$jobName/$jobNumber/output_new.xml -Encoding utf8
 # Remove-Item $report/$jobName/$jobNumber/output.xml
@@ -44,20 +45,20 @@ Invoke-Expression -Command $command1
 # Write-Host $command3
 # Invoke-Expression -Command $command3
 
-${command4} = "java -jar xteam_utilities.jar "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml "+$report+"/"+$jobName+"/"+$jobNumber+"/output.json"
-Write-Host $command4
-Invoke-Expression -Command $command4
-
-if($xray_importer -eq "true"){
-    if($execution_id -eq "new"){
-        ${command5} = "java -DprojectKey="+$project_key+" -Dfile="+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml -jar xray_importer.jar"
-        Write-Host $command5
-        Invoke-Expression -Command $command5
-    }else{
-        ${command5} = "java -DprojectKey="+$project_key+ " -DtestExecKey="+$execution_id+" -Dfile="+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml -jar xray_importer.jar"
-        Write-Host $command5
-        Invoke-Expression -Command $command5
-    }
-}else{
-    Write-Host "Skip importing Xray"
-}
+# ${command4} = "java -jar xteam_utilities.jar "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml "+$report+"/"+$jobName+"/"+$jobNumber+"/output.json"
+# Write-Host $command4
+# Invoke-Expression -Command $command4
+#
+# if($xray_importer -eq "true"){
+#     if($execution_id -eq "new"){
+#         ${command5} = "java -DprojectKey="+$project_key+" -Dfile="+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml -jar xray_importer.jar"
+#         Write-Host $command5
+#         Invoke-Expression -Command $command5
+#     }else{
+#         ${command5} = "java -DprojectKey="+$project_key+ " -DtestExecKey="+$execution_id+" -Dfile="+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml -jar xray_importer.jar"
+#         Write-Host $command5
+#         Invoke-Expression -Command $command5
+#     }
+# }else{
+#     Write-Host "Skip importing Xray"
+# }
