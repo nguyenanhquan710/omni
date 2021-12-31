@@ -22,25 +22,27 @@ $index = $report_file.LastIndexOf("/") + 1
 $length = $report_file.Length-$index
 $html_report_file =  $report_file.Substring($index,$length)
 
+Invoke-Expression -Command "$env:UserName"
+
 ${command1} = "pabot --processes 8 -d "+ $report+"/"+$jobName+"/"+$jobNumber+" -r "+$html_report_file+" --variable env:"+$env+$includeTags+" Tests/"
 Write-Host $command1
 Invoke-Expression -Command $command1
 
-get-content -Raw -Encoding utf8 $report/$jobName/$jobNumber/output.xml | % {$_ -replace "\<errors((.|\n)*)errors\>",""} |  Out-File $report/$jobName/$jobNumber/output_new.xml -Encoding utf8
-Remove-Item $report/$jobName/$jobNumber/output.xml
-Rename-Item -Path $report/$jobName/$jobNumber/output_new.xml -Newname $report/$jobName/$jobNumber/output.xml
-
-${command2} = "pabot --processes 5 -d " +$report+"/"+$jobName+"/"+$jobNumber+" --rerunfailed "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml --output rerun.xml --variable env:"+$env+" Tests/"
-Write-Host $command2
-Invoke-Expression -Command $command2
-
-get-content -Raw -Encoding utf8 $report/$jobName/$jobNumber/rerun.xml | % {$_ -replace "\<errors((.|\n)*)errors\>",""} |  Out-File $report/$jobName/$jobNumber/rerun_new.xml -Encoding utf8
-Remove-Item $report/$jobName/$jobNumber/rerun.xml
-Rename-Item -Path $report/$jobName/$jobNumber/rerun_new.xml -Newname $report/$jobName/$jobNumber/rerun.xml
-
-${command3} = "rebot -d "+ $report+"/"+$jobName+"/"+$jobNumber+" -r "+$html_report_file+" --output output.xml --merge "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml "+$report+"/"+$jobName+"/"+$jobNumber+"/rerun.xml"
-Write-Host $command3
-Invoke-Expression -Command $command3
+# get-content -Raw -Encoding utf8 $report/$jobName/$jobNumber/output.xml | % {$_ -replace "\<errors((.|\n)*)errors\>",""} |  Out-File $report/$jobName/$jobNumber/output_new.xml -Encoding utf8
+# Remove-Item $report/$jobName/$jobNumber/output.xml
+# Rename-Item -Path $report/$jobName/$jobNumber/output_new.xml -Newname $report/$jobName/$jobNumber/output.xml
+#
+# ${command2} = "pabot --processes 5 -d " +$report+"/"+$jobName+"/"+$jobNumber+" --rerunfailed "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml --output rerun.xml --variable env:"+$env+" Tests/"
+# Write-Host $command2
+# Invoke-Expression -Command $command2
+#
+# get-content -Raw -Encoding utf8 $report/$jobName/$jobNumber/rerun.xml | % {$_ -replace "\<errors((.|\n)*)errors\>",""} |  Out-File $report/$jobName/$jobNumber/rerun_new.xml -Encoding utf8
+# Remove-Item $report/$jobName/$jobNumber/rerun.xml
+# Rename-Item -Path $report/$jobName/$jobNumber/rerun_new.xml -Newname $report/$jobName/$jobNumber/rerun.xml
+#
+# ${command3} = "rebot -d "+ $report+"/"+$jobName+"/"+$jobNumber+" -r "+$html_report_file+" --output output.xml --merge "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml "+$report+"/"+$jobName+"/"+$jobNumber+"/rerun.xml"
+# Write-Host $command3
+# Invoke-Expression -Command $command3
 
 ${command4} = "java -jar xteam_utilities.jar "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml "+$report+"/"+$jobName+"/"+$jobNumber+"/output.json"
 Write-Host $command4
