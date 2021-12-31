@@ -346,7 +346,7 @@ Kiểm tra thông tin hoá đơn trên Kiotviet
     Kiểm tra giá trị mã đặt hàng trên hóa đơn                    ${ma_dh_kv}
     Kiểm tra giá trị tên khách hàng trên hóa đơn                 ${ma_kh} - ${ten_kh}
     Kiểm tra giá trị người nhận trên hóa đơn                     ${ten_kh}${SPACE}
-#    Kiểm tra giá trị điện thoại trên hóa đơn                     ${dien_thoai}
+    Kiểm tra giá trị điện thoại trên hóa đơn                     ${dien_thoai}
     Kiểm tra giá trị địa chỉ trên hóa đơn                        ${dia_chi}
     Kiểm tra giá trị khu vực trên hóa đơn                        Việt Nam
     Kiểm tra giá trị phường xã trên hóa đơn                      ${phuong_xa}

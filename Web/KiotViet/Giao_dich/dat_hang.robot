@@ -9,9 +9,15 @@ Library         ../../../Common/Lib/number.py
 Đi đến trang 'đặt hàng'
     go to   ${url_giao_dich_dat_hang}
     wait until page finish loading
+
 Mở popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
-    wait element and click    ${button_kvopenSyncSalesChannel}
-    wait until page finish loading
+    FOR    ${i}    IN RANGE    3
+        ${check}    run keyword and return status    wait element and click    ${button_kvopenSyncSalesChannel}
+        run keyword if    '${check}'=='False'    reload page
+        wait until page finish loading
+        exit for loop if    ${check}
+        run keyword if    '${i}'=='2'    fail     Nút đồng bộ đơn lỗi không hiển thị trên giao diện trang đặt hàng
+    END
 
 Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
     wait element and click    ${button_close_oder_errors}
