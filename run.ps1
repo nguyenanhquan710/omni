@@ -13,6 +13,8 @@ param (
 Write-Host "RUN TAG: "$tag
 Write-Host "----------------------------"
 
+Set-DisplayResolution -Width 1920 -Height 1080 -Force
+
 $tags = [string]$tag
 $tags = $tags.Replace(",","AND")
 $tags = $tags.Replace(" ","AND")
