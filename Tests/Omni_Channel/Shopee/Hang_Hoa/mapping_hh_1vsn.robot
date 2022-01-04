@@ -1,0 +1,111 @@
+*** Settings ***
+Resource           ../../../../Resources/Environment_Data/Env_Product/${env}.robot
+Resource           ../../../../Web/KiotViet/dang_nhap.robot
+Resource           ../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
+Resource           ../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
+Resource           ../../../../Common/Lib/common_keywords.robot
+Resource           ../../../../Api/api_access.robot
+Resource           ../../../../Api/api_danhmuc_hanghoa.robot
+
+Suite Setup           Get BearerToken as suite variable    admin
+
+*** Variables ***
+${ten_sp_X_tren_san_1}                      SP Test 16 son kem lì m1
+${ma_Sku_sp_X_tren_san_1}                   shopee100056xdf
+${ten_sp_Y_tren_san_1}                      SP test 2 Chỉ nha khoa
+${ma_Sku_sp_Y_tren_san_1}                   shopee10002l1
+${ten_sp_Z_tren_KV_1}                       Auto mapping hh 1 vs n shoppe case 1
+${ma_sp_Z_tren_KV_1}                        automaphhcase1vsN
+
+#${ten_san_pham_tren_KV_1_2}                   Auto mp 1 vs n shoppe 1 hàng khác sku
+#${ma_san_pham_tren_KV_1_2}                    automaphh1vsn4shy2d
+*** Test Cases ***
+Tạo sản phẩm trên KV khi chạy TC ở môi trường mới
+    [Documentation]    note: CHỈ CHẠY 1 LẦN Ở shop mới chưa có sản phẩm, nếu đã có sản phẩm trên shop đó rồi TC sẽ fail vì không tạo đc hàng hoá
+    [Tags]    Prepare    dev    live
+    [Template]    Tạo hàng hoá KV trên trang Danh mục qua API
+#   mã hh                           tên sp                                          nhóm         giá bán        giá vốn         tồn kho
+    automaphhcase1vsN               Auto mapping hh 1 vs n shoppe case 1            auto_test    20000          10000           999          #shopee
+    automaphh1vsn4shy2d             Auto mp 1 vs n shoppe 1 hàng khác sku           auto_test     10000         5000            145
+
+Liên kết sản phẩm Y tới sản phẩm X đã có liên kết hh với KV
+    [Documentation]    1: Hàng X trên KV có mã hàng "123" đã liên kết tới sản phẩm "Z -SKU 345" trên sàn.
+                ...    2: Sản phẩm trên sàn"Y - sku 223" chưa có liên kết tới KV -> Thêm liên kết giữa Hàng Y tới sản phẩm Z trên sàn
+                ...    Expect: 1: Hệ thống xử lý tự động lưu lại liên kết
+                ...    2: Hiển thị thông tin gồm: Tên hàng - Thuộc tính (ĐVT), Mã hàng, Giá bán, Tồn, KH đặt, Đặt NCC.
+    [Tags]    KOL-cvfh   shopee    live   dev    system
+    [Setup]   Đăng nhập quản lý trên Kiotviet                           ${web_url}    ${account}    ${password}
+    # case không tự động mapping
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
+    Chọn danh sách hàng liên kết theo tên shop                                  ${shopee_shop}
+    Tìm kiếm hàng hóa trên sàn                                                  ${ten_sp_X_tren_san_1}
+    Kiểm tra đã tồn tại liên kết hàng hoá giữa Sp trên sàn và KV                ${ten_sp_X_tren_san_1}    ${ten_sp_Z_tren_KV_1}
+    Chọn danh sách hàng liên kết theo tên shop                                  ${shopee_shop}
+    Tìm kiếm hàng hóa trên sàn                                                  ${ten_sp_Y_tren_san_1}
+    Liên kết hàng hóa với sản phẩm trên kiotviet                                ${ten_sp_Y_tren_san_1}    ${ten_sp_Z_tren_KV_1}
+    Kiểm tra liên kết hàng hoá giữa sản phẩm trên sàn và KV                     ${ten_sp_Z_tren_KV_1}     ${ma_sp_Z_tren_KV_1}
+                                                                                ...    Giá: 20,000 - Tồn: 999 - KH đặt: 0 - Đặt NCC: 0
+    Xóa tất cả liên kết hàng hóa kiotviet đã liên kết
+    Đóng menu danh sách hàng liên kết
+    #case 2: tự động mapping
+    Mở menu cập nhật kết nối sàn giao dịch                                      ${shopee_shop}
+    Bật tính năng tự động liên kết hàng hoá khi trùng SKU
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
+    Đi đến 'danh mục'
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                              ${ten_sp_Z_tren_KV_1}
+    # Đổi mã hh Z trùng vs Y để tự động mapping hh Z -Y
+    Đổi mã hàng hoá KV                                                          ${ten_sp_Z_tren_KV_1}         ${ma_Sku_sp_Y_tren_san_1}
+    Đi đến 'Thiết lập cửa hàng'
+    Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết             ${ten_sp_Y_tren_san_1}    ${ten_sp_Z_tren_KV_1}
+    [Teardown]    Teardown đổi lại mã hàng hoá và xoá liên kết hàng hoá khi trùng SKU    ${ten_sp_Y_tren_san_1}    ${ten_sp_Z_tren_KV_1}    ${ma_sp_Z_tren_KV_1}
+
+
+
+
+
+*** Keywords ***
+Teardown đổi lại mã hàng hoá và xoá liên kết hàng hoá khi trùng SKU
+    [Arguments]    ${ten_sp_tren_san}    ${ten_sp_tren_KV}         ${ma_Sku_sp_tren_san}
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
+    Mở menu cập nhật kết nối sàn giao dịch                                      ${shopee_shop}
+    Tắt tính năng tự động liên kết hàng trùng mã hàng - sku
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
+    Chọn danh sách hàng liên kết theo tên shop                                  ${shopee_shop}
+    Tìm kiếm hàng hóa trên sàn                                                  ${ten_sp_tren_san}
+    run keyword and ignore error                                                Xóa tất cả liên kết hàng hóa kiotviet đã liên kết
+    Đóng menu danh sách hàng liên kết
+    Đi đến 'Danh mục'
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                              ${ten_sp_tren_KV}
+    Đổi mã hàng hoá KV                                                          ${ten_sp_tren_KV}         ${ma_Sku_sp_tren_san}
+    close browser
+
+Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết
+    [Arguments]    ${ten_san_pham_tren_san}    ${ten_san_pham_KV}
+    FOR   ${i}   IN RANGE    0    5
+        ${results}    Tìm kiếm hàng hoá trên sàn TMDT    Shopee    ${shopee_shop}    ${ten_san_pham_tren_san}
+        ${check}   run keyword and return status    should contains    ${results}     ${ten_san_pham_KV}
+        Đóng menu danh sách hàng liên kết
+        exit for loop if    '${check}'=='True'
+        sleep    15s
+        run keyword if    '${i}'=='4'   Fail    Hàng hoá trên sàn chưa liên kết với hàng hoá KiotViet
+    END
+
+Kiểm tra liên kết hàng hoá giữa sản phẩm trên sàn và KV
+    [Arguments]     @{check_list}
+    ${ket_qua}    Lấy danh sách hàng trên Sàn TMDT
+    should contains    ${ket_qua}    @{check_list}
+
+Kiểm tra đã tồn tại liên kết hàng hoá giữa Sp trên sàn và KV
+    [Arguments]     ${ten_sp_tren_san}     ${ten_sp_tren_KV}
+    ${ket_qua}    Lấy danh sách hàng trên Sàn TMDT
+    ${check}    run keyword and return status    should contain    ${ket_qua}    ${ten_sp_tren_KV}
+    run keyword if    '${check}'=='False'    Liên kết hàng hóa với sản phẩm trên kiotviet      ${ten_sp_tren_san}    ${ten_sp_tren_KV}
+    Đóng menu danh sách hàng liên kết
+
+Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV
+    [Arguments]    ${ten_san_pham_tren_san}
+    ${check_text}    Tìm kiếm hàng hoá trên sàn TMDT     Shopee     ${shopee_shop}    ${ten_san_pham_tren_san_case1}
+    ${check}    run keyword and return status    should contain     ${check_text}    Chọn hàng liên kết
+    run keyword if     '${check}'=='False'    Xóa tất cả liên kết hàng hóa kiotviet đã liên kết
+    Đóng menu danh sách hàng liên kết
