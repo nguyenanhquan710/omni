@@ -13,6 +13,8 @@ param (
 Write-Host "RUN TAG: "$tag
 Write-Host "----------------------------"
 
+Set-DisplayResolution -Width 1920 -Height 969 -Force
+
 $tags = [string]$tag
 $tags = $tags.Replace(",","AND")
 $tags = $tags.Replace(" ","AND")
@@ -21,6 +23,8 @@ $includeTags += " --include " + $tags
 $index = $report_file.LastIndexOf("/") + 1
 $length = $report_file.Length-$index
 $html_report_file =  $report_file.Substring($index,$length)
+
+Invoke-Expression -Command "$env:UserName"
 
 ${command1} = "pabot --processes 8 -d "+ $report+"/"+$jobName+"/"+$jobNumber+" -r "+$html_report_file+" --variable env:"+$env+$includeTags+" Tests/"
 Write-Host $command1
