@@ -65,7 +65,7 @@ Suite Teardown        Close all browsers
     Click đồng bộ đơn hàng lỗi
     Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
     Tìm kiếm đơn hàng theo mã phiếu đặt                                             ${ma_dh_kv}
-    Kiểm tra thông tin trên phiếu đặt hàng                                          ${list_ma_hang_tren_kv_case_oder_erorr}             ${list_ten_san_pham_tren_kv_case_oder_erorr}    @{list_so_luong_san_pham}
+    Kiểm tra thông tin trên phiếu đặt hàng                                          ${list_ma_hang_tren_kv_case_oder_erorr}             ${list_ten_san_pham_tren_kv_case_oder_erorr}    ${list_so_luong_san_pham_case_oder_erorr}
                                                                                     ...    ${list_don_gia_san_pham_case_oder_erorr}         ${list_don_gia_san_pham_case_oder_erorr}
                                                                                     ...    ${list_don_gia_san_pham_case_oder_erorr}
     [Teardown]    run keywords    Xoá liên kết hàng hoá                             ${list_ten_san_pham_tren_san_case_oder_erorr}[0]

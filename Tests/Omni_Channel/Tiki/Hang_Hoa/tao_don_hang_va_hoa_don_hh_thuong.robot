@@ -36,41 +36,6 @@ Suite Teardown        Close all browsers
     ATtikicreateODERcase1               Auto create oder Tiki Bút bi                auto_test    6000          1000           9999
     ATtikicreateODERError123            Auto tạo đơn đặt hàng lỗi Tiki son môi      auto_test    14000         10000           55465
 
-[Tiki] Đồng bộ đơn hàng qua danh sách lỗi chưa liên kết hàng hoá với KV
-    [Documentation]    CASE: Chưa có liên kết hàng hoá giữa hàng trên sàn TIKI và KiotViet
-    [Tags]      TIKI    create_oder_tiki_case1     smoke      dev
-    [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
-    Đi đến 'Thiết lập cửa hàng'
-    Chọn tích hợp kênh bán theo tên sàn TMDT                                        Tiki
-    Mở menu cập nhật kết nối sàn giao dịch                                          ${tiki_shop}
-    Bật tính năng đồng bộ đơn hàng
-    Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV                          ${list_ten_sp_tren_san_2}
-    Tạo đơn đặt hàng trên sàn Tiki                                                  ${tiki_shop}                            ${list_SKU_sp_tren_san_2}       ${list_ten_sp_tren_san_2}
-                                                                                    ...    ${list_gia_sp_2}                 ${list_so_luong_sp_2}
-    Đi đến trang 'đặt hàng'
-    Mở popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
-    Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng                                   ${ma_dh_kv}
-    Kiểm tra messages lỗi trên popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo       Hàng hóa ${list_ten_sp_tren_san_2}[0] (${get_item_id}) chưa liên kết với hàng hóa nào trên KiotViet;
-    Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
-    Đi đến 'Thiết lập cửa hàng'
-    Tìm kiếm hàng hoá trên sàn tmdt                                                 Tiki    ${tiki_shop}    ${list_ten_sp_tren_san_2}[0]
-    Liên kết tay sản phẩm trên sàn với sản phẩm KV                                  ${list_ten_sp_tren_san_2}[0]            ${list_ten_sp_KV_2}[0]
-    Đóng menu danh sách hàng liên kết
-    Đi đến trang 'đặt hàng'
-    Mở popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
-    Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng                                   ${ma_dh_kv}
-    Click đồng bộ đơn hàng lỗi
-    Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
-    Tìm đơn hàng vừa đặt trên trang Giao dịch đặt hàng                              ${ma_dh_kv}
-#    Kiểm tra thông tin trên phiếu đặt hàng                                          ${list_ma_hang_KV_2}                    ${list_ten_sp_KV_2}             ${list_so_luong_sp_2}
-#                                                                                    ...    ${list_gia_sp_2}                 ${list_gia_sp_2}                ${thanh_tien_2}
-    Đi đến 'Lịch sử thao tác'
-    Tìm kiếm nội dung trên 'Lịch sử thao tác'                                       ${ma_dh_kv}
-    Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác                       Tạo đơn đặt hàng KHÔNG thành công: ${ma_dh_kv}
-                                                                                    ...    ${list_SKU_sp_tren_san_2}[0] (${get_item_id}): chưa xác định trên KiotViet
-    [Teardown]    run keywords    Xoá liên kết hàng hoá    ${list_ten_sp_tren_san_2}[0]   AND    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
-
 [Tiki] Tạo đơn đặt hàng trên KV trạng thái processing
     [Documentation]     NOTE: yêu cầu sản phẩm trên sàn có liên kết với hàng hoá trên KV
     [Tags]      tiki    create_oder_TIKI_case2     smoke      dev
@@ -363,15 +328,6 @@ Kiểm tra thông tin hoá đơn trên Kiotviet
     Kiểm tra tổng giá của đơn hàng trên hóa đơn                  ${tong_cong}
     Kiểm tra số tiền khách đã trả của đơn hàng trên hóa đơn      0
 
-Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng
-    [Arguments]    ${invoice_code}
-    FOR    ${i}    IN RANGE    5
-        ${check}    run keyword and return status    tìm kiếm đơn đặt hàng lỗi theo mã đặt hàng   ${invoice_code}
-        exit for loop if    ${check}
-        sleep    15s
-        run keyword if    '${i}'=='4'    fail    Không tìm thấy đơn đặt hàng lỗi trên popup sync đơn hàng
-    END
-
 Teardown cho tạo hoá đơn
     [Arguments]    ${ma_dh_kv}    ${ma_hd_kv}
     Delete invoice by invoice code    ${ma_hd_kv}
@@ -516,26 +472,3 @@ Tìm đơn hàng vừa đặt trên trang Giao dịch đặt hàng
         sleep    15s
         run keyword if    '${i}'=='3'    fail    Không tìm thấy đơn hàng vừa tạo trên trang Giao dịch đặt hàng
     END
-
-Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV
-    [Arguments]    ${list_san_pham_san}
-    ${length}     Get Length    ${list_san_pham_san}
-    FOR    ${index}      IN RANGE    ${length}
-        ${text}    Tìm kiếm hàng hoá trên sàn TMDT     Tiki     ${tiki_shop}    ${list_san_pham_san[${index}]}
-        ${check}    run keyword and return status    should contain     ${text}     Chọn hàng liên kết
-        run keyword if     '${check}'=='False'    Xóa tất cả liên kết hàng hóa kiotviet đã liên kết
-    END
-    Đóng menu danh sách hàng liên kết
-
-Liên kết tay sản phẩm trên sàn với sản phẩm KV
-    [Arguments]    ${ten_san_pham_tren_san}    ${ten_san_pham_kv}
-    Wait Element And Click    ${textbox_chon_hang_lien_ket}
-    wait element and input text    ${input_chon_hang_lien_ket}    ${ten_san_pham_kv}
-    wait until page finish loading
-    press keys    ${input_chon_hang_lien_ket}    ENTER
-    wait until page finish loading
-
-Xoá liên kết hàng hoá
-    [Arguments]     ${ten_san_pham_tren_san}
-    Đi đến 'Thiết lập cửa hàng'
-    xoá hàng hoá liên kết trên sàn và KV    Tiki    ${tiki_shop}    ${ten_san_pham_tren_san}
