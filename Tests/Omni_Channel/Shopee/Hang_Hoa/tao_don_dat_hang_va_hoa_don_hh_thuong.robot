@@ -267,11 +267,11 @@ Kiểm tra liên kết hàng hoá giữa sàn và KV
 
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
-    Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}
+    Wait Until Keyword Succeeds    6x    30s    Assert order exist succeed    ${ma_dh_kv}
 
 Chờ đến khi đơn hàng hủy thành công
     [Arguments]    ${ma_dh_kv}     ${trang_thai}=4
-    Wait Until Keyword Succeeds    10x    30s    Assert values by status    ${ma_dh_kv}     4
+    Wait Until Keyword Succeeds    6x    30s    Assert values by status    ${ma_dh_kv}     4
 
 Kiểm tra thông tin đơn hàng trên Kiotviet
     [Arguments]    ${trang_thai}=Phiếu tạm
