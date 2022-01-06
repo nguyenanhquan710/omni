@@ -157,7 +157,7 @@ Suite Teardown        Close all browsers
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv_1}
                             ...    AND    close all browsers
 
-[Lazada] Đồng bộ tất cả đơn đặt hàng khi không đủ tồn cho cho hàng hoá lô date
+[Lazada] Đồng bộ tất cả hoá đơn cho hàng hoá lô date
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
     [Tags]     KOL-1702    lazada    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
