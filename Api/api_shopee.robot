@@ -462,5 +462,6 @@ Get item information via shopee api
     ${headers}=    Create Dictionary    Authorization=${sign}   Content-Type=application/json
     Create Session    API    ${shopee_api_endpoint}   verify=True
     ${response}=    Post Request    API   /api/v1/item/get   data=${data}    headers=${headers}
+    log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
