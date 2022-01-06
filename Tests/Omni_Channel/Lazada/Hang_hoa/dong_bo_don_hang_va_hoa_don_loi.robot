@@ -41,7 +41,7 @@ Suite Teardown        Close all browsers
 *** Test Cases ***
 [Lazada] Đồng bộ đơn hàng thành công qua danh sách lỗi khi chưa liên kết hh giữa sàn và KV
     [Documentation]    CASE: Chưa có liên kết hàng hoá giữa hàng trên sàn LAZADA và KiotViet
-    [Tags]     KOL-1651  lazada   smoke     dev
+    [Tags]     KOL-1651  lazada   system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}          ${account}          ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Lazada

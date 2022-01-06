@@ -3,6 +3,7 @@ Resource           ../../../../Resources/Environment_Data/Env_Product/${env}.rob
 Resource           ../../../../Web/KiotViet/dang_nhap.robot
 Resource           ../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
 Resource           ../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
+Resource           ../../../../Web/KiotViet/Hang_Hoa/thiet_lap_gia.robot
 Resource           ../../../../API/api_shopee.robot
 
 Test Setup         Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
@@ -28,7 +29,7 @@ Test Teardown      Close browser
     Kiểm tra đồng bộ tồn kho trên Shopee thông qua API
 
 [Shopee] Đồng bộ giá bán trên shopee
-    [Tags]   KOL-1624  shopee   smoke   live    dev
+    [Tags]   KOL-1624  shopee   smoke   system   live    dev
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
@@ -48,6 +49,67 @@ Test Teardown      Close browser
     Chọn cập nhật hàng hóa
     Thay đổi giá bán giảm
     Kiểm tra đồng bộ giá trên Shopee thông qua API
+
+[Shopee] Thay đổi bảng giá đồng bộ trên shopee
+    [Tags]    shopee   system   live   dev
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
+    Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
+    Bật tính năng đồng bộ giá bán
+    Tùy chỉnh cấu hình đồng bộ giá bán                                      AutoPricebook
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
+    Chọn danh sách hàng liên kết theo tên shop                              ${shopee_shop}
+    Liên kết hàng hóa đầu tiên trên shopee với hàng hóa trên kiotviet       AutoSyncPricebookShopee     AutoSyncPricebookShopee
+    Đi đến 'Thiết lập giá'
+    Xóa bộ lọc bảng giá                                                     Bảng giá chung
+    Thêm bộ lọc bảng giá                                                    AutoPricebook
+    Thêm mới hàng hóa vào bảng giá                                          AutoSyncPricebookShopee
+    Mở thiết lập sửa bảng giá
+    Thay đổi giá bán thay đổi theo VND
+    Lấy giá bán mới                                                         AutoSyncPricebookShopee
+    Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API
+
+[Shopee] Thêm hàng hóa vào bảng giá thiết lập
+    [Tags]    shopee   system   live   dev
+    Đi đến 'Thiết lập giá'
+    Xóa bộ lọc bảng giá                                                     Bảng giá chung
+    Thêm bộ lọc bảng giá                                                    AutoPricebook
+    Xóa hàng hóa trong bảng giá                                             AutoSyncPricebookShopee
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
+    Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
+    Bật tính năng đồng bộ giá bán
+    Tùy chỉnh cấu hình đồng bộ giá bán                                      AutoPricebook
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
+    Chọn danh sách hàng liên kết theo tên shop                              ${shopee_shop}
+    Liên kết hàng hóa đầu tiên trên shopee với hàng hóa trên kiotviet       AutoSyncPricebookShopee     AutoSyncPricebookShopee
+    Đi đến 'Thiết lập giá'
+    Xóa bộ lọc bảng giá                                                     Bảng giá chung
+    Thêm bộ lọc bảng giá                                                    AutoPricebook
+    Mở thiết lập sửa bảng giá
+    Thay đổi giá bán thay đổi theo VND
+    Thêm mới hàng hóa vào bảng giá                                          AutoSyncPricebookShopee
+    Lấy giá bán mới                                                         AutoSyncPricebookShopee
+    Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API
+
+[Shopee] Xóa hàng hóa khỏi bảng giá thiết lập
+    [Tags]    shopee   system   live   dev  new
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
+    Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
+    Bật tính năng đồng bộ giá bán
+    Tùy chỉnh cấu hình đồng bộ giá bán                                      AutoPricebook
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
+    Chọn danh sách hàng liên kết theo tên shop                              ${shopee_shop}
+    Liên kết hàng hóa đầu tiên trên shopee với hàng hóa trên kiotviet       AutoSyncPricebookShopee     AutoSyncPricebookShopee
+    Lấy giá của hàng hóa trên sàn tmdt
+    Đi đến 'Thiết lập giá'
+    Xóa bộ lọc bảng giá                                                     Bảng giá chung
+    Thêm bộ lọc bảng giá                                                    AutoPricebook
+    Xóa hàng hóa trong bảng giá                                             AutoSyncPricebookShopee
+    Mở thiết lập sửa bảng giá
+    Thay đổi giá bán thay đổi theo VND
+    Kiểm tra giá của hàng hóa không đồng bộ lên sàn
 
 *** Keywords ***
 Xóa liên kết 1 hàng hóa của kiotviet với tất cả hàng hóa trên sàn
@@ -129,3 +191,33 @@ Kiểm tra đồng bộ giá trên Shopee thông qua API
         run keyword if    ${i}==9   should be equal as numbers   ${response2.json()['item']['price']}  ${gia_ban_giam}
         sleep   10s
     END
+
+Thay đổi giá bán thay đổi theo VND
+    Mở tab thiết lập nâng cao
+    ${thay_doi}     generate random string      5   [NUMBERS]
+    Thiết lập giá bán tăng theo bảng giá        Giá vốn     ${thay_doi}
+    Lưu thiết lập sửa bảng giá
+
+Lấy giá bán mới
+    [Arguments]    ${ten_hang_hoa}
+    ${gia_moi}  Lấy giá đồng bộ                 ${ten_hang_hoa}
+    ${gia_moi}  replace string                  ${gia_moi}    ,   ${EMPTY}
+    set test variable                           ${gia_moi}     ${gia_moi}
+
+Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API
+    FOR     ${i}    IN RANGE    10
+        ${response}     Get item information via shopee api     ${id_hang_hoa}
+        ${result}    ${return}  run keyword and ignore error    should be equal as numbers     ${response.json()['item']['price']}  ${gia_moi}
+        exit for loop if    '${result}'=='PASS'
+        run keyword if    ${i}==9   should be equal as numbers   ${response.json()['item']['price']}  ${gia_moi}
+        sleep   10s
+    END
+
+Lấy giá của hàng hóa trên sàn tmdt
+    ${response}     Get item information via shopee api     ${id_hang_hoa}
+    set test variable    ${gia_cu}     ${response.json()['item']['price']}
+
+Kiểm tra giá của hàng hóa không đồng bộ lên sàn
+    sleep    60s
+    ${response}     Get item information via shopee api     ${id_hang_hoa}
+    should be equal      ${gia_cu}     ${response.json()['item']['price']}

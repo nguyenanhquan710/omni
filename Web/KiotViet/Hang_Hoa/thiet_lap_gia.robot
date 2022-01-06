@@ -21,7 +21,105 @@ Lấy giá mới của hàng hóa
     ${gia_moi_hang_hoa}    get text    ${label_input_gia_popup}
     [Return]    ${gia_moi_hang_hoa}
 
+Xóa bộ lọc bảng giá
+    [Arguments]    ${bang_gia}
+    wait element and click    //span[preceding-sibling::span[text()='${bang_gia}']]
+    wait until page finish loading
+
+Thêm bộ lọc bảng giá
+    [Arguments]    ${bang_gia}
+    input text    ${input_them_bo_loc_pricebook}    ${bang_gia}
+    press keys    ${input_them_bo_loc_pricebook}    ENTER
+    wait until page finish loading
+
+Mở thiết lập sửa bảng giá
+    click element    ${button_sua_bang_gia}
+    wait until page finish loading
+
+Mở tab thiết lập nâng cao
+    click element    ${tab_thiet_lap_nang_cao}
+    wait until page finish loading
+
+Lấy giá bán thay đổi trong thiết lập giá
+    ${value}    execute javascript get text    //input[@ng-model='pricebook.CalcValue']
+    [Return]    ${value}
+
+Lấy giá đồng bộ
+    [Arguments]    ${ten_san_pham}
+    click element    //td[preceding-sibling::td/span[text()='${ten_san_pham}']]/input[@ng-model='dataItem.Pb1']
+    wait until page finish loading
+    ${value}    get text            ${label_gia_moi}
+    ${value}    replace string      ${value}            [       ${EMPTY}
+    ${value}    replace string      ${value}            ]       ${EMPTY}
+    [Return]    ${value}
+
+Thiết lập giá bán tăng theo bảng giá
+    [Arguments]    ${bang_gia}  ${so_tien_tang}
+    click element    ${input_bang_gia_thiet_lap}
+    wait element and click    //ul[@aria-hidden='false']/li[text()='Giá vốn']
+    click element    ${option_gia_ban_tang}
+    input text    ${input_gia_ban_thay_doi}    ${so_tien_tang}
+
+Lưu thiết lập sửa bảng giá
+    click element    ${button_luu_sua_bang_gia}
+    wait until page finish loading
+    run keyword and ignore error    click element    ${button_dong_y_popup}
+    wait until page finish loading
+
+Tìm kiếm tên hàng trong thiết lập giá
+    [Arguments]    ${ten_hang_hoa}
+    ${count}    get element count    ${input_tim_kiem_ten_hang}
+    run keyword if    '${count}' == '1'     run keywords
+    ...     input text    ${input_tim_kiem_ten_hang}    ${ten_hang_hoa}
+    ...     AND
+    ...     press keys    ${input_tim_kiem_ten_hang}    ENTER
+    wait until page finish loading
+
+Xóa hàng hóa đầu tiên trong bảng giá
+    click element    ${icon_xoa_hang_hoa_dau_tien}
+    click element    ${button_dong_y_popup}
+    wait until page finish loading
+
+Thêm mới hàng hóa vào bảng giá
+    [Arguments]    ${ten_hang_hoa}
+    Tìm kiếm tên hàng trong thiết lập giá       ${ten_hang_hoa}
+    ${count}    get element count               //td[following-sibling::td/span[text()='${ten_hang_hoa}']]/a[@title='Xóa']/i
+    run keyword if    '${count}' == '0'         run keywords
+    ...     input text    ${input_them_hang_hoa}    ${ten_hang_hoa}
+    ...     AND
+    ...     wait until page contains element    ${input_suggestion}     15s
+    ...     AND
+    ...     press keys    ${input_them_hang_hoa}    ENTER
+    wait until page finish loading
+
+Xóa hàng hóa trong bảng giá
+    [Arguments]    ${ten_hang_hoa}
+    Tìm kiếm tên hàng trong thiết lập giá       ${ten_hang_hoa}
+    ${count}    get element count               //td[following-sibling::td/span[text()='${ten_hang_hoa}']]/a[@title='Xóa']/i
+    run keyword if    '${count}' == '1'         run keywords
+    ...     click element    //td[following-sibling::td/span[text()='${ten_hang_hoa}']]/a[@title='Xóa']/i
+    ...     AND
+    ...     click element    ${button_dong_y_popup}
+    wait until page finish loading
+
 *** Variables ***
 ${url_thiet_lap_gia}                ${web_url}/#/PriceBook
 ${input_tim_kiem_hh}                //input[@placeholder="Tìm kiếm tên hàng"]
 ${label_input_gia_popup}            //label[@class="control-label ng-binding"]
+${input_them_bo_loc_pricebook}      //input[contains(@aria-owns,'multiselectPriceBooks')]
+${button_sua_bang_gia}              //a[@title='Sửa bảng giá']
+${tab_thiet_lap_nang_cao}           //a[text()='Thiết lập nâng cao']
+${option_gia_ban_tang}              //section[contains(@class,'addPriceBook')]//a[text()='+']
+${option_gia_ban_giam}              //section[contains(@class,'addPriceBook')]//a[text()='-']
+${input_bang_gia_thiet_lap}         //span[@aria-owns='ParrentPriceBook_listbox' and @aria-expanded='false']
+${option_gia_ban_vnd}               //kv-toggle[@ng-model='pricebook.CalcValueType']/a[text()='VND']
+${option_gia_ban_percent}           //kv-toggle[@ng-model='pricebook.CalcValueType']/a[text()='%']
+${button_luu_sua_bang_gia}          //a[text()='Lưu (F9)']
+${button_dong_y_popup}              (//button[@ng-enter="onConfirm()"])[last()]
+${button_bo_qua_popup}              (//button[@ng-enter="onCancel()"])[last()]
+${input_gia_ban_thay_doi}           //input[@ng-model='pricebook.CalcValue']
+${label_gia_moi}                    //label[contains(text(),'Giá mới')]/span
+${input_tim_kiem_ten_hang}          //tr[not(@style='display: none;')]//input[@placeholder='Tìm kiếm tên hàng']
+${icon_xoa_hang_hoa_dau_tien}       (//a[@title='Xóa']/i)[1]
+${input_them_hang_hoa}              //input[@placeholder='Thêm hàng hóa vào bảng giá']
+${input_suggestion}                 //li[@suggestion]

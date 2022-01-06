@@ -6,7 +6,7 @@ Resource        ../../Resources/Environment_Data/Env_Product/${env}.robot
 *** Keywords ***
 Nhập 'Tên đăng nhập'
     [Arguments]     ${user_name}
-    input text      ${textbox_ten_dang_nhap}        ${user_name}
+    wait element and input text      ${textbox_ten_dang_nhap}        ${user_name}
 
 Nhập 'Mật khẩu'
     [Arguments]     ${password}
