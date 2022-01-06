@@ -31,14 +31,14 @@ Suite Teardown        Close all browsers
 
 *** Test Cases ***
 [Tiki] Tạo sản phẩm Kv khi lần đầu chạy TC trên shop mới
-    [Tags]   tiki    Prepare
+    [Tags]   Prepare
     [Template]    Tạo hàng hoá KV trên trang Danh mục qua API
     ATtikicreateODERcase1               Auto create oder Tiki Bút bi                auto_test    6000          1000           9999
     ATtikicreateODERError123            Auto tạo đơn đặt hàng lỗi Tiki son môi      auto_test    14000         10000           55465
 
 [Tiki] Tạo đơn đặt hàng trên KV trạng thái processing
     [Documentation]     NOTE: yêu cầu sản phẩm trên sàn có liên kết với hàng hoá trên KV
-    [Tags]      tiki    create_oder_TIKI_case2     smoke      dev
+    [Tags]      tiki    KOL-1816     smoke      dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
@@ -60,7 +60,7 @@ Suite Teardown        Close all browsers
 
 [Tiki] Tạo đơn đặt hàng trên KV trạng thái queueing
     [Documentation]     NOTE: yêu cầu sản phẩm trên sàn có liên kết với hàng hoá trên KV
-    [Tags]      tiki    create_oder_TIKI_case3     system      dev
+    [Tags]      tiki    KOL-1817     system      dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
@@ -83,7 +83,7 @@ Suite Teardown        Close all browsers
 
 [Tiki] Huỷ đơn đặt hàng trên KV
     [Documentation]     NOTE: yêu cầu sản phẩm trên sàn có liên kết với hàng hoá trên KV. Đây là TC tạo đơn hàng với trạng thái canceled
-    [Tags]      tiki    create_oder_TIKI_case4     system      dev
+    [Tags]      tiki    KOL-1818     system      dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
@@ -110,7 +110,7 @@ Suite Teardown        Close all browsers
 
 [Tiki] Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready_to_ship - shipping
     [Documentation]     NOTE: yêu cầu sản phẩm trên sàn có liên kết với hàng hoá trên KV. Đây là TC tạo đơn hàng với trạng thái canceled
-    [Tags]      tiki    create_oder_TIKI_case5     smoke      dev
+    [Tags]      tiki    KOL-1819     smoke      dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
@@ -144,7 +144,7 @@ Suite Teardown        Close all browsers
     [Teardown]    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}                              ${ma_hd_kv}
 
 [Tiki] Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - handover to partner
-    [Tags]      tiki    create_oder_TIKI_case6     system      dev
+    [Tags]      tiki    KOL-1820     system      dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
@@ -178,7 +178,7 @@ Suite Teardown        Close all browsers
     [Teardown]    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}                             ${ma_hd_kv}
 
 [Tiki] Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - shipping - successful_delivery -complete
-    [Tags]      tiki    create_oder_TIKI_case7     system      dev
+    [Tags]      tiki    KOL-1821     system      dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
@@ -218,7 +218,7 @@ Suite Teardown        Close all browsers
     [Teardown]    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}                             ${ma_hd_kv}
 
 [Tiki] Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - shipping - returned
-    [Tags]      tiki    create_oder_TIKI_case8     system      dev
+    [Tags]      tiki    KOL-1822     system      dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
@@ -256,7 +256,7 @@ Suite Teardown        Close all browsers
     [Teardown]    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}                              ${ma_hd_kv}
 
 [Tiki] Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - handover to partner - returned
-    [Tags]      tiki    create_oder_TIKI_case9     system      dev
+    [Tags]      tiki    KOL-1823     system      dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki

@@ -47,7 +47,7 @@ Tạo hàng hoá KV lần đầu chạy TC
 
 [Tiki] Đồng bộ đơn hàng qua danh sách lỗi chưa liên kết hàng hoá với KV
     [Documentation]    CASE: Chưa có liên kết hàng hoá giữa hàng trên sàn TIKI và KiotViet
-    [Tags]      tiki    create_orderInvc_Err_case1     smoke      dev
+    [Tags]      tiki    KOL-1824     smoke      dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Tiki
@@ -82,7 +82,7 @@ Tạo hàng hoá KV lần đầu chạy TC
 
 [Tiki] Đồng bộ đơn hàng thành công qua danh sách lỗi khi không đủ tồn
     [Documentation]
-    [Tags]     tiki    create_orderInvc_Err_case2     system      dev
+    [Tags]     tiki    KOL-1825     system      dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Tiki
@@ -131,7 +131,7 @@ Tạo hàng hoá KV lần đầu chạy TC
 
 [Tiki] Đồng bộ tất cả hoá đơn qua danh sách lỗi hàng lô date
     [Documentation]
-    [Tags]       tiki    create_orderInvc_Err_case3     system      dev
+    [Tags]       tiki    KOL-1826     system      dev
     [Setup]     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
      Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Tiki
@@ -141,8 +141,7 @@ Tạo hàng hoá KV lần đầu chạy TC
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Kiểm tra liên kết hàng hoá giữa sàn và KV                                   ${list_SKU_sp_tren_san_1}    ${list_ten_sp_KV_1}
     Tạo đơn đặt hàng trên sàn Tiki                                                  ${tiki_shop}                            ${list_SKU_sp_tren_san_1}       ${list_ten_sp_tren_san_1}
-                                                                                    ...    ${list_gia_sp_1}                 ${list_so_luong_sp_1}           don_hang=ma_dh_kv_1
-
+                                                                                 ...    ${list_gia_sp_1}                 ${list_so_luong_sp_1}           don_hang=ma_dh_kv_1
     Chờ đến khi đơn hàng tạo thành công                                         ${ma_dh_kv_1}
     Chuyển trạng thái đơn hàng                                                  ${get_ma_dh_tiki}                        ready_to_ship
     Tạo mã hoá đơn theo mã đơn hàng                                             ma_hd_kv_1
@@ -153,7 +152,6 @@ Tạo hàng hoá KV lần đầu chạy TC
     Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
     Tạo đơn đặt hàng trên sàn Tiki                                                  ${tiki_shop}                            ${list_SKU_sp_tren_san_1}       ${list_ten_sp_tren_san_1}
                                                                                     ...    ${list_gia_sp_1}                 ${list_so_luong_sp_1}           don_hang=ma_dh_kv_2
-
     Chờ đến khi đơn hàng tạo thành công                                         ${ma_dh_kv_2}
     Chuyển trạng thái đơn hàng                                                  ${get_ma_dh_tiki}                        ready_to_ship
     Đi đến trang 'hoá đơn'
@@ -170,7 +168,7 @@ Tạo hàng hoá KV lần đầu chạy TC
     Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
     #đơn đầu tiên đã chọn lô sẽ đồng bộ thành công, đơn 2 vẫn nằm trong danh sách lỗi
     Tìm kiếm hoá đơn trên trang 'Hoá đơn'                                       ${ma_dh_kv_loi_1}
-    Kiểm tra thông tin hoá đơn trên Kiotviet                                          ${list_ma_hang_KV_1}                    ${list_ten_sp_KV_1}             ${list_so_luong_sp_1}
+    Kiểm tra thông tin hoá đơn trên Kiotviet                                    ${list_ma_hang_KV_1}                    ${list_ten_sp_KV_1}             ${list_so_luong_sp_1}
                                                                                     ...    ${list_gia_sp_1}                 ${list_gia_sp_1}                ${thanh_tien_1}
     Tìm hoá đơn lỗi trên popup Sync hoá đơn                                     ${ma_dh_kv_loi_2}
     Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
