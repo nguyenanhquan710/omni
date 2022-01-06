@@ -184,10 +184,10 @@ Suite Teardown        Close all browsers
                                                                             ...    ${list_gia_sp_2}                 ${list_gia_sp_2}                ${thanh_tien_2}
     Đi đến 'Lịch sử thao tác'
     Tìm kiếm nội dung trên 'Lịch sử thao tác'                               ${ma_hd_kv}
-    Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác               Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})
-                                                                            ...    trạng thái: Đang xử lý, trạng thái giao: Đang lấy hàng
-                                                                            ...    Trạng thái: Đã lấy hàng -> Đang giao hàng
-                                                                            ...    Trạng thái: Đang lấy hàng -> Đã lấy hàng
+    Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác               Tạo hóa đơn KHÔNG thành công: ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv}) lý do:
+                                                                            ...    ${list_ma_hang_KV_2}[0]: là sản phẩm serial/imei
+                                                                            ...    Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})     trạng thái: Đang xử lý, trạng thái giao: Đang lấy hàng
+                                                                            ...    Trạng thái: Đã lấy hàng -> Đang giao hàng    Trạng thái: Đang lấy hàng -> Đã lấy hàng
     [Teardown]    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}                             ${ma_hd_kv}
 
 [Tiki] Imei Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - shipping - returned
@@ -228,11 +228,11 @@ Suite Teardown        Close all browsers
                                                                             ...    ${list_gia_sp_2}                 ${list_gia_sp_2}                ${thanh_tien_2}
     Đi đến 'Lịch sử thao tác'
     Tìm kiếm nội dung trên 'Lịch sử thao tác'                               ${ma_hd_kv}
-    Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác               Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})
-                                                                            ...    trạng thái: Đang xử lý, trạng thái giao: Đang lấy hàng
-                                                                            ...    Trạng thái: Đang lấy hàng -> Đã lấy hàng
-                                                                            ...    Trạng thái: Đã lấy hàng -> Đang giao hàng
-                                                                            ...    Trạng thái: Đang giao hàng -> Đang chuyển hoàn
+    Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác               Tạo hóa đơn KHÔNG thành công: ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv}) lý do:
+                                                                            ...    ${list_ma_hang_KV_2}[0]: là sản phẩm serial/imei
+                                                                            ...    Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})
+                                                                            ...    trạng thái: Đang xử lý, trạng thái giao: Đang lấy hàng     Trạng thái: Đang lấy hàng -> Đã lấy hàng
+                                                                            ...    Trạng thái: Đã lấy hàng -> Đang giao hàng     Trạng thái: Đang giao hàng -> Đang chuyển hoàn
     [Teardown]    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}                             ${ma_hd_kv}
 
 *** Keywords ***
