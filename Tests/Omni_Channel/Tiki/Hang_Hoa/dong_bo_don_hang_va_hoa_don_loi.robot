@@ -149,6 +149,7 @@ Tạo hàng hoá KV lần đầu chạy TC
     Đi đến trang 'hoá đơn'
     Mở popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
     Tìm hoá đơn lỗi trên popup Sync hoá đơn                                     ${ma_hd_kv_1}
+    Kiểm tra messages lỗi trên popup sync hoá đơn tiki, lazada, shopee, sendo               ${list_ma_hang_KV_1}[0]: chưa xác định Lô/date để tạo hóa đơn;
     Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
     Tạo đơn đặt hàng trên sàn Tiki                                                  ${tiki_shop}                            ${list_SKU_sp_tren_san_1}       ${list_ten_sp_tren_san_1}
                                                                                     ...    ${list_gia_sp_1}                 ${list_so_luong_sp_1}           don_hang=ma_dh_kv_2
@@ -158,6 +159,7 @@ Tạo hàng hoá KV lần đầu chạy TC
     Đi đến trang 'hoá đơn'
     Tạo mã hoá đơn theo mã đơn hàng                                             ma_hd_kv_2
     Tìm hoá đơn lỗi trên popup Sync hoá đơn                                     ${ma_hd_kv_2}
+    Kiểm tra messages lỗi trên popup sync hoá đơn tiki, lazada, shopee, sendo               ${list_ma_hang_KV_1}[0]: chưa xác định Lô/date để tạo hóa đơn;
     Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
     Mở popup sync đơn hàng tiki, lazada, shopee, sendo
     Tìm hoá đơn lỗi theo tên hoặc mã hàng hoá                                   ${list_SKU_sp_tren_san_1}[0]
@@ -168,6 +170,8 @@ Tạo hàng hoá KV lần đầu chạy TC
     Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
     #đơn đầu tiên đã chọn lô sẽ đồng bộ thành công, đơn 2 vẫn nằm trong danh sách lỗi
     Tìm kiếm hoá đơn trên trang 'Hoá đơn'                                       ${ma_dh_kv_loi_1}
+    Kiểm tra thông tin hoá đơn trên Kiotviet                                          ${list_ma_hang_KV_1}                    ${list_ten_sp_KV_1}             ${list_so_luong_sp_1}
+                                                                                    ...    ${list_gia_sp_1}                 ${list_gia_sp_1}                ${thanh_tien_1}
     Tìm hoá đơn lỗi trên popup Sync hoá đơn                                     ${ma_dh_kv_loi_2}
     Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
     [Teardown]    run keywords     Teardown cho tạo hoá đơn     ${ma_dh_kv_2}    ${ma_dh_kv_loi_1}
