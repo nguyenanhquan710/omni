@@ -243,7 +243,7 @@ Tìm kiếm hàng hóa trên sàn
     [Arguments]    ${ten_hang_hoa}
     wait element and input text    ${textbox_tim_kiem_tren_san}     ${ten_hang_hoa}
     press keys    ${textbox_tim_kiem_tren_san}     ENTER
-    wait until page contains element    //tr[1]/td[@class='tdProduct']//span[text()='${ten_hang_hoa}']
+#    wait until page contains element    //tr[1]/td[@class='tdProduct']//span[text()='${ten_hang_hoa}']
     wait until page finish loading
 
 Tìm kiếm hàng hóa trên kiotviet

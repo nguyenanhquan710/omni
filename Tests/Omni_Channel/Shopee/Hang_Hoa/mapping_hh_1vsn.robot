@@ -27,7 +27,7 @@ ${ma_sp_B_tren_KV_2}                        automaphhcase1vsN
 #${ten_san_pham_tren_KV_2}                   Auto mp 1 vs n shoppe 1 hàng khác sku
 #${ma_san_pham_tren_KV_2}                    automaphh1vsn4shy2d
 *** Test Cases ***
-Tạo sản phẩm trên KV khi chạy TC ở môi trường mới
+[Shopee] Tạo sản phẩm trên KV khi chạy TC ở môi trường mới
     [Documentation]    note: CHỈ CHẠY 1 LẦN Ở shop mới chưa có sản phẩm, nếu đã có sản phẩm trên shop đó rồi TC sẽ fail vì không tạo đc hàng hoá
     [Tags]    Prepare    dev    live
     [Template]    Tạo hàng hoá KV trên trang Danh mục qua API
@@ -36,7 +36,7 @@ Tạo sản phẩm trên KV khi chạy TC ở môi trường mới
 #    automaphh1vsn4shy2d             Auto mp 1 vs n shoppe 1 hàng khác sku           auto_test     10000         5000            145
     AUTOmphhtrung 3SKU              Auto mp trùng 3 SKU với KV 14agv                auto_test       20000        10000           451
 
-Liên kết sản phẩm Y tới sản phẩm X đã có liên kết hh với KV
+[Shopee] Liên kết sản phẩm Y tới sản phẩm X đã có liên kết hh với KV
     [Documentation]    1: Hàng X trên KV có mã hàng "123" đã liên kết tới sản phẩm "Z -SKU 345" trên sàn.
                 ...    2: Sản phẩm trên sàn"Y - sku 223" chưa có liên kết tới KV -> Thêm liên kết giữa Hàng Y tới sản phẩm Z trên sàn
                 ...    Expect: 1: Hệ thống xử lý tự động lưu lại liên kết
@@ -69,7 +69,7 @@ Liên kết sản phẩm Y tới sản phẩm X đã có liên kết hh với KV
     Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết             ${ten_sp_Y_tren_san_1}    ${ten_sp_Z_tren_KV_1}
     [Teardown]    Teardown đổi lại mã hàng hoá và xoá liên kết hàng hoá khi trùng SKU    ${ten_sp_Y_tren_san_1}    ${ten_sp_Z_tren_KV_1}    ${ma_sp_Z_tren_KV_1}
 
-Liên kết 3 sản phẩm có SKU trùng với mã hàng KV
+[Shopee] Liên kết 3 sản phẩm có SKU trùng với mã hàng KV
     [Documentation]    1: 1: Tắt tự động mapping nếu trùng SKU, Trong ds hàng liên kết có 3 sp có SKU trùng với mã hàng trên KV
                 ...
                 ...    Expect: 1: 1: Hệ thống không tự động mapping những sản phẩm trên sàn có SKU trùng mã hàng trên KV .
@@ -86,14 +86,8 @@ Liên kết 3 sản phẩm có SKU trùng với mã hàng KV
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                              ${ten_sp_B_tren_KV_2}
     Đổi mã hàng hoá KV                                                          ${ten_sp_B_tren_KV_2}       ${ma_sku_sp_san_trung_3}
     Đi đến 'Thiết lập cửa hàng'
-    Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
-    Chọn danh sách hàng liên kết theo tên shop                                  ${shopee_shop}
-    Tìm kiếm hàng hóa trên sàn                                                  ${ten_sp_A1_tren_san_2}
-    Kiểm tra liên kết hàng hoá giữa sản phẩm trên sàn và KV                     Chọn hàng liên kết
-    Tìm kiếm hàng hóa trên sàn                                                  ${ten_sp_A2_tren_san_2}
-    Kiểm tra liên kết hàng hoá giữa sản phẩm trên sàn và KV                     Chọn hàng liên kết
-    Tìm kiếm hàng hóa trên sàn                                                  ${ten_sp_A3_tren_san_2}
-    Kiểm tra liên kết hàng hoá giữa sản phẩm trên sàn và KV                     Chọn hàng liên kết
+    Tìm kiếm hàng hoá trên sàn TMDT                                             Shopee    ${shopee_shop}    ${ma_sku_sp_san_trung_3}
+    Kiểm tra không tồn tại liên kết hàng hoá giữa sản phẩm trên sàn và KV       ${ten_sp_B_tren_KV_2}
     Đóng menu danh sách hàng liên kết
     #case 2: Bật tự động mapping => tự động liên kết hh với 3 sản phẩm
     Mở menu cập nhật kết nối sàn giao dịch                                      ${shopee_shop}
@@ -103,6 +97,8 @@ Liên kết 3 sản phẩm có SKU trùng với mã hàng KV
     Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết             ${ten_sp_A2_tren_san_2}     ${ten_sp_B_tren_KV_2}
     Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết             ${ten_sp_A2_tren_san_2}     ${ten_sp_B_tren_KV_2}
     [Teardown]      Teardown đổi lại mã hàng hoá và xoá liên kết hàng hoá khi trùng SKU     ${ma_sku_sp_san_trung_3}        ${ten_sp_B_tren_KV_2}       ${ma_sp_B_tren_KV_2}
+
+
 
 *** Keywords ***
 Teardown đổi lại mã hàng hoá và xoá liên kết hàng hoá khi trùng SKU
@@ -130,6 +126,11 @@ Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết
         sleep    15s
         run keyword if    '${i}'=='4'   Fail    Hàng hoá trên sàn chưa liên kết với hàng hoá KiotViet
     END
+
+Kiểm tra không tồn tại liên kết hàng hoá giữa sản phẩm trên sàn và KV
+    [Arguments]     ${check_msg}
+    ${ket_qua}    Lấy danh sách hàng trên Sàn TMDT
+    should not contain    ${ket_qua}    ${check_msg}
 
 Kiểm tra liên kết hàng hoá giữa sản phẩm trên sàn và KV
     [Arguments]     @{check_list}
