@@ -37,8 +37,22 @@ Suite Teardown        Close all browsers
 @{list_ten_sp_KV_2}                         Auto tạo đơn đặt hàng lỗi Tiki son môi
 @{list_ma_hang_KV_2}                        ATtikicreateODERError123
 @{thanh_tien_2}                             14000
-
+#case hh thường ko đủ tồn
+@{list_SKU_sp_tren_san_3}                   TIKI1301
+@{list_ten_sp_tren_san_3}                   Thú Bông Gấu Trúc Panda Em Út Siêu Dễ Thương - 20cm
+@{list_gia_sp_3}                            20000
+@{list_so_luong_sp_3}                       1
+@{list_ten_sp_KV_3}                         Auto Tiki tạo đơn hàng ko đủ tồn 41sf
+@{list_ma_hang_KV_3}                        autoTiki234OderErr
+@{thanh_tien_3}                             40000
 *** Test Cases ***
+Tạo hàng hoá KV lần đầu chạy TC
+    [Documentation]    note: CHỈ CHẠY 1 LẦN Ở shop mới chưa có sản phẩm, nếu đã có sản phẩm trên shop đó rồi TC sẽ fail vì không tạo đc hàng hoá
+    [Tags]    Prepare    dev    live
+#   mã hh                               tên sp                                          nhóm         giá bán        giá vốn         tồn kho
+    Tạo hàng hoá KV trên trang Danh mục qua API
+    ...    autoTiki234OderErr               Auto Tiki tạo đơn hàng ko đủ tồn 41sf                 auto_test    20000          10000           999          #Tiki
+
 [Tiki] Đồng bộ đơn hàng qua danh sách lỗi chưa liên kết hàng hoá với KV
     [Documentation]    CASE: Chưa có liên kết hàng hoá giữa hàng trên sàn TIKI và KiotViet
     [Tags]      TIKI    create_oder_tiki_case1     smoke      dev
@@ -66,8 +80,8 @@ Suite Teardown        Close all browsers
     Click đồng bộ đơn hàng lỗi
     Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
     Tìm đơn hàng vừa đặt trên trang Giao dịch đặt hàng                              ${ma_dh_kv}
-#    Kiểm tra thông tin trên phiếu đặt hàng                                          ${list_ma_hang_KV_2}                    ${list_ten_sp_KV_2}             ${list_so_luong_sp_2}
-#                                                                                    ...    ${list_gia_sp_2}                 ${list_gia_sp_2}                ${thanh_tien_2}
+    Kiểm tra thông tin trên phiếu đặt hàng                                          ${list_ma_hang_KV_2}                    ${list_ten_sp_KV_2}             ${list_so_luong_sp_2}
+                                                                                    ...    ${list_gia_sp_2}                 ${list_gia_sp_2}                ${thanh_tien_2}
     Đi đến 'Lịch sử thao tác'
     Tìm kiếm nội dung trên 'Lịch sử thao tác'                                       ${ma_dh_kv}
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác                       Tạo đơn đặt hàng KHÔNG thành công: ${ma_dh_kv}
@@ -82,21 +96,92 @@ Suite Teardown        Close all browsers
     Mở menu cập nhật kết nối sàn giao dịch                                          ${tiki_shop}
     Bật tính năng đồng bộ đơn hàng
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV                          ${list_ten_sp_tren_san_2}
+    Kiểm tra liên kết hàng hoá giữa sàn và KV                                       ${list_SKU_sp_tren_san_3}               ${list_ten_sp_KV_3}
     Đi đến 'Danh mục'
-    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                                  ${ten_sp_tren_KV_1}[0]
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                                  ${list_ma_hang_KV_3}[0]
     Chọn cập nhật hàng hóa
     Thay đổi giá trị tồn kho                                                        0
-    Tạo đơn đặt hàng trên sàn Tiki                                                  ${tiki_shop}                            ${list_SKU_sp_tren_san_2}       ${list_ten_sp_tren_san_2}
-                                                                                    ...    ${list_gia_sp_2}                 ${list_so_luong_sp_2}
+    Tạo đơn đặt hàng trên sàn Tiki                                                  ${tiki_shop}                            ${list_SKU_sp_tren_san_3}       ${list_ten_sp_tren_san_3}
+                                                                                    ...    ${list_gia_sp_3}                 ${list_so_luong_sp_3}           don_hang=ma_dh_kv_1
     Đi đến trang 'đặt hàng'
     Mở popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
     Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng                                   ${ma_dh_kv_1}
-    kiểm tra messages lỗi trên popup sync đơn đặt hàng tiki, lazada, shopee, sendo     ${ten_sp_tren_KV_1}[0]: Đặt hàng quá số lượng cho phép
+    kiểm tra messages lỗi trên popup sync đơn đặt hàng tiki, lazada, shopee, sendo     ${list_ten_sp_KV_3}[0]: Đặt hàng quá số lượng cho phép
     Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
-    Tạo đơn đặt hàng trên sàn Tiki                                                  ${tiki_shop}                            ${list_SKU_sp_tren_san_2}       ${list_ten_sp_tren_san_2}
-                                                                                    ...    ${list_gia_sp_2}                 ${list_so_luong_sp_2}
+    Tạo đơn đặt hàng trên sàn Tiki                                                  ${tiki_shop}                            ${list_SKU_sp_tren_san_3}       ${list_ten_sp_tren_san_3}
+                                                                                    ...    ${list_gia_sp_3}                 ${list_so_luong_sp_3}           don_hang=ma_dh_kv_2
+    Mở popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
+    Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng                                   ${ma_dh_kv_1}
+    kiểm tra messages lỗi trên popup sync đơn đặt hàng tiki, lazada, shopee, sendo     ${list_ten_sp_KV_3}[0]: Đặt hàng quá số lượng cho phép
+    Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
+    Đi đến 'Danh mục'
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                                  ${list_ten_sp_KV_3}[0]
+    Tính số lượng đặt hàng                                                           1
+    Chọn cập nhật hàng hóa
+    Thay đổi giá trị tồn kho                                                        ${so_luong}     #đơn 1 đặt 5, đơn 2 đặt 20, tồn kho 10 sẽ đồng bộ được đơn 1, đơn 2 lỗi
+    Đi đến trang 'đặt hàng'
+    mở popup sync đơn hàng tiki, lazada, shopee, sendo
+    Tìm đơn đặt hàng lỗi theo tên hoặc mã hàng hoá                                  ${list_SKU_sp_tren_san_3}[0]
+    Click đồng bộ tất cả đơn hàng
+    Đóng popup sync đơn hàng tiki, lazada, shopee, sendo
+    #tìm kiếm đơn hàng thành công đơn 1
+    Tìm kiếm đơn hàng theo mã phiếu đặt                                             ${ma_dh_kv_1}
+    Kiểm tra giá trị mã đặt hàng                                                    ${ma_dh_kv_1}
+    Kiểm tra tổng số lượng của đơn hàng                                             ${list_so_luong_sp_3}[0]
+    #đơn 2 vẫn nằm trong danh sách lỗi vì không đủ tồn
+    Mở popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
+    Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng                                   ${ma_dh_kv_2}
+    kiểm tra messages lỗi trên popup sync đơn đặt hàng tiki, lazada, shopee, sendo     ${list_ten_sp_KV_3}[0]: Đặt hàng quá số lượng cho phép
+    Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
+    [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv_1}
+                            ...    AND    close all browsers
 *** Keywords ***
+Kiểm tra tổng số lượng của đơn hàng
+    [Arguments]    ${tong_so_luong}
+    ${text}     wait element and get text    ${label_tong_so_luong}
+    should be equal as strings     ${text}      ${tong_so_luong}
+
+Tính số lượng đặt hàng
+    [Arguments]    ${so_luong_old}
+    ${status}    ${KH_dat}    run keyword and ignore error    Lấy số lượng hàng khách hàng đã đặt
+    ${so_luong_old}    convert to integer    ${so_luong_old}
+    ${KH_dat}    set variable if   '${status}'=='FAIL'   0    ${KH_dat}
+    ${KH_dat}     convert to integer    ${KH_dat}
+    ${so_luong}    evaluate    ${so_luong_old}+${KH_dat}
+    set test variable    ${so_luong}    ${so_luong}
+
+Kiểm tra thông tin trên phiếu đặt hàng
+   [Arguments]    ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}    ${list_so_luong_san_pham}    ${list_don_gia_san_pham}
+    ...     ${list_gia_ban_san_pham}    ${list_thanh_tien}     ${trang_thai}=Phiếu tạm    ${list_giam_gia_san_pham}=0    ${giam_gia}=0
+    ${tong_so_luong}    evaluate    0
+    ${tong_tien_hang}   evaluate    0
+    ${length}   get length    ${list_so_luong_san_pham}
+    FOR    ${index}    IN RANGE    ${length}
+        ${tong_so_luong}    evaluate    ${tong_so_luong}+${list_so_luong_san_pham[${index}]}
+        ${tong_tien_hang}   evaluate    ${tong_tien_hang}+${list_gia_ban_san_pham[${index}]}*${list_so_luong_san_pham[${index}]}
+    END
+    ${tong_cong}        evaluate    ${tong_tien_hang}-${giam_gia}
+    Kiểm tra giá trị mã đặt hàng                    ${ma_dh_kv}
+    Kiểm tra trạng thái đơn hàng                    ${trang_thai}
+    Kiểm tra giá trị người nhận                     ${ten_kh}
+    Kiểm tra giá trị điện thoại                     ${dien_thoai}
+    Kiểm tra giá trị địa chỉ                        ${dia_chi}
+    Kiểm tra giá trị khu vực                        ${thanh_pho} - ${khu_vuc}
+    Kiểm tra giá trị phường xã                      ${phuong_xa}
+    Kiểm tra danh sách hàng hóa trong đơn hàng
+    ...     ${list_ma_hang_tren_kv}
+    ...     ${list_ten_san_pham_tren_kv}
+    ...     ${list_so_luong_san_pham}
+    ...     ${list_don_gia_san_pham}
+    ...     ${list_giam_gia_san_pham}
+    ...     ${list_gia_ban_san_pham}
+    ...     ${list_thanh_tien}
+    Kiểm tra tổng số lượng của đơn hàng             ${tong_so_luong}
+    Kiểm tra tổng tiền hàng của đơn hàng            ${tong_tien_hang}
+    Kiểm tra giảm giá của đơn hàng                  0
+    Kiểm tra tổng giá của đơn hàng                  ${tong_cong}
+    Kiểm tra số tiền khách đã trả của đơn hàng      0
+
 Thay đổi giá trị tồn kho
     [Arguments]    ${so_luong}
     Nhập giá trị tồn kho    ${so_luong}
@@ -212,7 +297,7 @@ Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác
     should contains     ${check}     @{noi_dung_can_check}
 
 Tạo đơn đặt hàng trên sàn Tiki
-        [Arguments]    ${input_shop_tiki}    ${list_sku_san_pham}     ${list_ten_san_pham}    ${list_gia_san_pham}    ${list_so_luong_san_pham}
+        [Arguments]    ${input_shop_tiki}    ${list_sku_san_pham}     ${list_ten_san_pham}    ${list_gia_san_pham}    ${list_so_luong_san_pham}    ${don_hang}=ma_dh_kv
     ${info}    Tạo đơn đặt hàng sàn Tiki     ${input_shop_tiki}    ${list_sku_san_pham}   ${list_ten_san_pham}    ${list_gia_san_pham}    ${list_so_luong_san_pham}
     ${get_ma_dh_tiki}     get from dictionary    ${info}     ma_dh_tiki
     ${ten_kh}               get from dictionary    ${info}     ten_kh
@@ -222,7 +307,7 @@ Tạo đơn đặt hàng trên sàn Tiki
     ${khu_vuc}              get from dictionary    ${info}     khu_vuc
     ${phuong_xa}            get from dictionary    ${info}     phuong_xa
     ${get_item_id}          get from dictionary    ${info}     item_id
-    set test variable    ${ma_dh_kv}     DHTIKI_${get_ma_dh_tiki}
+    set test variable    ${${don_hang}}     DHTIKI_${get_ma_dh_tiki}
     set test variable    ${ma_kh}        KHTIKI${get_ma_dh_tiki}
     set test variable    ${ma_hd_Kv}     HDTIKI_${get_ma_dh_tiki}
     set test variable    ${get_ma_dh_tiki}        ${get_ma_dh_tiki}
@@ -233,7 +318,7 @@ Tạo đơn đặt hàng trên sàn Tiki
     set test variable    ${phuong_xa}    ${phuong_xa}
     set test variable    ${thanh_pho}    ${thanh_pho}
     set test variable    ${khu_vuc}      ${khu_vuc}
-    log to console      Check mã đơn hàng ${ma_dh_kv}
+    log to console      Check mã đơn hàng ${${don_hang}}
 
 Kiểm tra liên kết hàng hoá giữa sàn và KV
     [Arguments]     ${list_san_pham_san}    ${list_san_pham_kv}
