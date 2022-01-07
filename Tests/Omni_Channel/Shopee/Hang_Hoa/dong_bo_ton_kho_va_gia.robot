@@ -93,7 +93,7 @@ Test Teardown      Close browser
     Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API
 
 [Shopee] Xóa hàng hóa khỏi bảng giá thiết lập
-    [Tags]    shopee   system   live   dev  new
+    [Tags]    shopee   system   live   dev
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}

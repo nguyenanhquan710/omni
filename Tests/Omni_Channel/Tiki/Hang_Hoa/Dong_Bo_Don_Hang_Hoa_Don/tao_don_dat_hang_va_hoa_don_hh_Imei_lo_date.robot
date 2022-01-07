@@ -144,7 +144,7 @@ Suite Teardown        Close all browsers
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác               Tạo hóa đơn KHÔNG thành công: ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})
                                                                             ...    ${list_ma_hang_KV_1}[0]: là sản phẩm lô/hạn
                                                                             ...    Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})
-    [Teardown]    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}
+    [Teardown]    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}             ${ma_hd_kv}
 
 [Tiki] Imei Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - shipping - successful_delivery
     [Documentation]    NOTE: bật tự động chọn lô date khi tạo hoá đơn

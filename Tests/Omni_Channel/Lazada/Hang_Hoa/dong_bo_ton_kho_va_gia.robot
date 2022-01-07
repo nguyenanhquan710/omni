@@ -71,7 +71,7 @@ Test Teardown      Close browser
     Kiểm tra đồng bộ giá theo thiết lập giá trên Lazada thông qua API
 
 [Lazada] Thêm hàng hóa vào bảng giá thiết lập
-    [Tags]    lazada   system   live   dev      new
+    [Tags]    lazada   system   live   dev
     Đi đến 'Thiết lập giá'
     Xóa bộ lọc bảng giá                                                     Bảng giá chung
     Thêm bộ lọc bảng giá                                                    AutoPricebook
