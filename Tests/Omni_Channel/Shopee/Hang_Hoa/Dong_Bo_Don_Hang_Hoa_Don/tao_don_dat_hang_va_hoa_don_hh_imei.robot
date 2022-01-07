@@ -1,16 +1,16 @@
 *** Settings ***
-Resource           ../../../../Resources/Environment_Data/Env_Product/${env}.robot
-Resource           ../../../../Web/KiotViet/dang_nhap.robot
-Resource           ../../../../Web/KiotViet/Giao_dich/dat_hang.robot
-Resource           ../../../../Api/api_hanghoa.robot
-Resource           ../../../../Api/api_shopee.robot
-Resource           ../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
-Resource           ../../../../Api/api_access.robot
-Resource           ../../../../Api/api_mhbh_dathang.robot
-Resource           ../../../../Common/Lib/common_keywords.robot
-Resource           ../../../../Web/KiotViet/Giao_dich/hoa_don.robot
-Resource           ../../../../Web/KiotViet/Thiet_Lap/lich_su_thao_tac.robot
-Resource           ../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
+Resource           ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
+Resource           ../../../../../Web/KiotViet/dang_nhap.robot
+Resource           ../../../../../Web/KiotViet/Giao_dich/dat_hang.robot
+Resource           ../../../../../Api/api_hanghoa.robot
+Resource           ../../../../../Api/api_shopee.robot
+Resource           ../../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
+Resource           ../../../../../Api/api_access.robot
+Resource           ../../../../../Api/api_mhbh_dathang.robot
+Resource           ../../../../../Common/Lib/common_keywords.robot
+Resource           ../../../../../Web/KiotViet/Giao_dich/hoa_don.robot
+Resource           ../../../../../Web/KiotViet/Thiet_Lap/lich_su_thao_tac.robot
+Resource           ../../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
 Suite Setup           Get BearerToken as suite variable    admin
 Suite Teardown        Close all browsers
 
@@ -196,7 +196,7 @@ Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác
 
 Chờ đến khi đơn hàng hủy thành công
     [Arguments]    ${ma_dh_kv}     ${trang_thai}=4
-    Wait Until Keyword Succeeds    10x    30s    Assert values by status    ${ma_dh_kv}     4
+    Wait Until Keyword Succeeds    10x    15s    Assert values by status    ${ma_dh_kv}     4
 
 Kiểm tra thông tin hoá đơn trên Kiotviet
     [Arguments]    ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}     ${list_so_luong_san_pham}     ${list_don_gia_san_pham}    ${list_giam_gia_san_pham}
@@ -293,7 +293,7 @@ Kiểm tra liên kết hàng hoá giữa sàn và KV
 
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
-    Wait Until Keyword Succeeds    7x    30s    Assert order exist succeed    ${ma_dh_kv}
+    Wait Until Keyword Succeeds    10x    15s    Assert order exist succeed    ${ma_dh_kv}
 
 Tạo đơn đặt hàng trên sàn shopee
     [Arguments]    ${input_shop_shopee}     ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}     ${giam_gia}=0
