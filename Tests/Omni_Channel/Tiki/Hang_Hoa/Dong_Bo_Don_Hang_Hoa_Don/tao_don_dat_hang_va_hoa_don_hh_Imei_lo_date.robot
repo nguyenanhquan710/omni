@@ -37,7 +37,7 @@ Suite Teardown        Close all browsers
 
 [Tiki] Lô date Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - shipping - successful_delivery
     [Documentation]    NOTE: bật tự động chọn lô date khi tạo hoá đơn
-    [Tags]      tiki    KOL-1828     system      dev
+    [Tags]      tiki    KOL-1828     system      dev    quick
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
@@ -76,7 +76,7 @@ Suite Teardown        Close all browsers
 
 [Tiki] Lô date Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - shipping - returned
     [Documentation]    NOTE: bật tự động chọn lô date khi tạo hoá đơn
-    [Tags]      tiki    KOL-1829     system      dev
+    [Tags]      tiki    KOL-1829     system      dev    quick
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
@@ -116,7 +116,7 @@ Suite Teardown        Close all browsers
 
 [Tiki] Lô date Tắt tự động chọn lodate khi tạo hoá đơn
     [Documentation]    NOTE: Tắt tự động chọn lô date khi tạo hoá đơn
-    [Tags]      tiki    KOL-1830     system      dev
+    [Tags]      tiki    KOL-1830     system      dev    quick
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
@@ -148,7 +148,7 @@ Suite Teardown        Close all browsers
 
 [Tiki] Imei Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - shipping - successful_delivery
     [Documentation]    NOTE: bật tự động chọn lô date khi tạo hoá đơn
-    [Tags]      tiki    KOL-1831     system      dev
+    [Tags]      tiki    KOL-1831     system      dev    quick
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
@@ -192,7 +192,7 @@ Suite Teardown        Close all browsers
 
 [Tiki] Imei Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - shipping - returned
     [Documentation]    NOTE: bật tự động chọn lô date khi tạo hoá đơn
-    [Tags]      tiki    KOL-1832     system      dev
+    [Tags]      tiki    KOL-1832     system      dev    quick
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki

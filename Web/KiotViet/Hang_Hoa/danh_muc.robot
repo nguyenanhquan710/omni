@@ -49,12 +49,15 @@ Tìm kiếm hàng hoá trên trang danh mục hàng hoá
     run keyword and ignore error     run keyword if    '${check_ma_hang_co_kt_dac_biet}'!='0'   click element    ${button_onConfirm}
     wait until element is not visible    ${button_cap_nhat_hh_luu}
 
+Click liên kết kênh bán
+    wait until page finish loading
+    wait element and click    ${tab_hh_lien_ket_kenh_ban}
+
 Thông tin liên kết kênh bán trên trang danh mục hàng hoá
     [Documentation]    lấy thông tin trên Liên kết kênh bán tại trang Hàng hoá -> danh mục
     [Arguments]     ${ten_kenh_ban}
     ${ten_kenh_ban}    convert to title case     ${ten_kenh_ban}
-    wait until page finish loading
-    wait element and click    ${tab_hh_lien_ket_kenh_ban}
+    Click liên kết kênh bán
     wait until page finish loading
     ${table_lien_ket_kenh_ban}    replace string using regexp    ${table_lien_ket_kenh_ban}     {}    ${ten_kenh_ban}
     ${results}    wait element and get text    ${table_lien_ket_kenh_ban}

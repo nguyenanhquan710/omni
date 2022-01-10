@@ -78,7 +78,7 @@ ${ten_san_pham_tren_san_case_lodate}                    Sữa rửa mặt 146887
 
 [Shopee] Tạo hoá đơn với hàng lodate trạng thái Shipped -To confirm receive - Complete
     [Documentation]    TẠO hoá đơn khi bật chức năng tự động chọn hàng lô date khi tạo hoá đơn, hoá đơn được tạo sẽ vào danh sách đơn thành công
-    [Tags]    KOL-1686    shopee    shopee_Synch_Lodate_Case2    system    dev
+    [Tags]    KOL-1686    shopee    quick         system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
@@ -117,7 +117,7 @@ ${ten_san_pham_tren_san_case_lodate}                    Sữa rửa mặt 146887
 
 [Shopee] Tạo hoá đơn với hàng lodate trạng thái Shipped -To confirm receive - Canceled
     [Documentation]    TẠO hoá đơn khi bật chức năng tự động chọn hàng lô date khi tạo hoá đơn, hoá đơn được tạo sẽ vào danh sách đơn thành công
-    [Tags]    KOL-1687    shopee    shopee_Synch_Lodate_Case2    system    dev
+    [Tags]    KOL-1687    shopee    quick         system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee

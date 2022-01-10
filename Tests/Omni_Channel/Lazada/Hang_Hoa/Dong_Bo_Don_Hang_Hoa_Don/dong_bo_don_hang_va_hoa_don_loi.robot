@@ -41,7 +41,7 @@ Suite Teardown        Close all browsers
 *** Test Cases ***
 [Lazada] Đồng bộ đơn hàng thành công qua danh sách lỗi khi chưa liên kết hh giữa sàn và KV
     [Documentation]    CASE: Chưa có liên kết hàng hoá giữa hàng trên sàn LAZADA và KiotViet
-    [Tags]     KOL-1651  lazada   system    dev
+    [Tags]     KOL-1651  lazada   quick     system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}          ${account}          ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Lazada
@@ -112,7 +112,7 @@ Suite Teardown        Close all browsers
 
 [Lazada] Đồng bộ tất cả đơn đặt hàng khi không đủ tồn cho cho hàng hoá thường
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
-    [Tags]     KOL-1701    lazada    shopee_Synch_Case5    system    dev
+    [Tags]     KOL-1701    lazada    quick     system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}                          ${account}                      ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Lazada
@@ -159,7 +159,7 @@ Suite Teardown        Close all browsers
 
 [Lazada] Đồng bộ tất cả hoá đơn cho hàng hoá lô date
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
-    [Tags]     KOL-1702    lazada    system    dev
+    [Tags]     KOL-1702    lazada    quick     system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Lazada

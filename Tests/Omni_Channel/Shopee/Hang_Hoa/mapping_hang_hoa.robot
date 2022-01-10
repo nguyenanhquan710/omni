@@ -18,13 +18,15 @@ ${ma_san_pham_tren_KV_case1}    automaphhcase1_shopee
 *** Test Cases ***
 [Shopee] Tự động mapping hàng hoá nếu trùng SKU
     [Documentation]  -1 shop trên sàn có 1 Sp A trên sàn có SKU và 123 -SP B trên kv có mã hàng là 123  => TỰ ĐỘNG LIÊN KẾT SP A TRÊN SÀN A - B TRÊN KV
-    [Tags]    KOL-1622   shopee    smoke    live   dev
+    [Tags]    KOL-1622   shopee    smoke    live   dev    quick
     [Setup]   Đăng nhập quản lý trên Kiotviet                           ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
-    Bật tự động liên kết hàng hoá khi trùng SKU                         Shopee    ${shopee_shop}
+    Chọn tích hợp kênh bán theo tên sàn TMDT                            Shopee
+    Mở menu cập nhật kết nối sàn giao dịch                              ${shopee_shop}
+    Bật tính năng tự động liên kết hàng hoá khi trùng SKU
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
     Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV              ${ten_san_pham_tren_san_case1}
     Đi đến 'Danh mục'
-    #{lấy ra 1 sản phẩm trên KV, chưa liên kết với hàng hoá trên sàn}
     Tìm kiếm hàng hoá trên KV                                           ${ten_san_pham_tren_KV_case1}
     #đổi mã hàng trùng với SKU
     Đổi mã hàng hoá KV                                                  ${ten_san_pham_tren_KV_case1}     ${ma_Sku_san_pham_tren_san_case1}

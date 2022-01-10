@@ -16,7 +16,7 @@ ${ma_san_pham_tren_KV_case1}    automaphhcase1TIKI
 *** Test Cases ***
 [Tiki] Tự động mapping hàng hoá nếu trùng SKU
     [Documentation]  -1 shop trên sàn có 1 Sp A trên sàn có SKU và 123 -SP B trên kv có mã hàng là 123  => TỰ ĐỘNG LIÊN KẾT SP A TRÊN SÀN A - B TRÊN KV
-    [Tags]    KOL-1633   tiki   smoke    live    dev
+    [Tags]    KOL-1633   tiki   smoke    live    dev    quick
     [Setup]   Đăng nhập quản lý trên Kiotviet                           ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Bật tự động liên kết hàng hoá khi trùng SKU                         Tiki    ${tiki_shop}

@@ -147,7 +147,7 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
 
 [Shopee] Đồng bộ tất cả đơn đặt hàng khi không đủ tồn cho cho hàng hoá thường
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
-    [Tags]    KOL-1677    shopee_Synch_Case5    shopee   system    dev
+    [Tags]    KOL-1677    quick         shopee   system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
@@ -193,7 +193,7 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
 
 [Shopee] Đồng bộ tất cả hoá đơn khi không đủ tồn cho cho hàng hoá lô date
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
-    [Tags]    KOL-1678    shopee_Synch_Case6  shopee   system    dev
+    [Tags]    KOL-1678    shopee   quick     system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
@@ -235,7 +235,7 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
 
 [Shopee] Không tự động xác nhận vân đơn đã chuyển hoàn
     [Documentation]    Không Tick chọn tự động xác nhận vận đơn đã chuyển hoàn
-    [Tags]    KOL-1679    shopee_Synch_Case8  shopee  system    dev
+    [Tags]    KOL-1679    quick       shopee    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee

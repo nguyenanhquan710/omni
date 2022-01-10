@@ -70,10 +70,14 @@ Bật tính năng đồng bộ giá bán
     ...     '${display}'=='False'
     ...     click element    ${toogle_dong_bo_gia_ban_not_active}
 
+Bật tính năng tự động liên kết hàng hoá khi trùng SKU
+    ${GET_auto_link_if_same_sku_ON}    run keyword and return status    wait until element is visible    ${toggle_tu_dong_lien_ket_trung_ma_hang_not_active}
+    run keyword if    '${GET_auto_link_if_same_sku_ON}'=='True'    click element    ${toggle_tu_dong_lien_ket_trung_ma_hang_not_active}
+
 Tắt tính năng tự động liên kết hàng trùng mã hàng - sku
-    ${display}     run keyword and return status       wait until element is visible    ${toggle_tu_dong_lien_ket_trung_ma_hang_not_active}
+    ${display}     run keyword and return status       wait until element is visible    ${toggle_tu_dong_lien_ket_trung_ma_hang_active}
     run keyword if
-    ...     '${display}'=='False'
+    ...     '${display}'=='True'
     ...     click element    ${toggle_tu_dong_lien_ket_trung_ma_hang_active}
 
 Tùy chỉnh cấu hình đồng bộ số lượng bán
@@ -196,7 +200,6 @@ Bật tự động liên kết hàng hoá khi trùng SKU
     click element   //a[@ng-click='vm.preSave${ten_kenh_ban}()']
     wait until element is not visible     //a[@ng-click='vm.preSave${ten_kenh_ban}()']    timeout=1m
 
-
 Xoá hàng hoá liên kết trên sàn và KV
     [Arguments]    ${ten_kenh_ban}    ${ten_shop}    ${ten_san_pham_tren_san}
     Chọn tích hợp kênh bán theo tên sàn TMDT    ${ten_kenh_ban}
@@ -240,7 +243,7 @@ Tìm kiếm hàng hóa trên sàn
     [Arguments]    ${ten_hang_hoa}
     wait element and input text    ${textbox_tim_kiem_tren_san}     ${ten_hang_hoa}
     press keys    ${textbox_tim_kiem_tren_san}     ENTER
-    wait until page contains element    //tr[1]/td[@class='tdProduct']//span[text()='${ten_hang_hoa}']
+#    wait until page contains element    //tr[1]/td[@class='tdProduct']//span[text()='${ten_hang_hoa}']
     wait until page finish loading
 
 Tìm kiếm hàng hóa trên kiotviet

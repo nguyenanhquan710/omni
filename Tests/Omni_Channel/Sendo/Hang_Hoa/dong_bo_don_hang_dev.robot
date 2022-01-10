@@ -20,7 +20,7 @@ ${gia_ban}    30000
 
 *** Test Cases ***
 [Sendo] Tạo đơn đặt hàng trên KV
-    [Tags]      sendo    create_oder_sendo_case1        song_chet_dev
+    [Tags]      sendo    create_oder_sendo_case1        quick      song_chet_dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Sendo
