@@ -267,19 +267,11 @@ Kiểm tra liên kết hàng hoá giữa sàn và KV
 
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
-<<<<<<< HEAD:Tests/Omni_Channel/Shopee/Hang_Hoa/tao_don_dat_hang_va_hoa_don_hh_thuong.robot
-    Wait Until Keyword Succeeds    6x    30s    Assert order exist succeed    ${ma_dh_kv}
-
-Chờ đến khi đơn hàng hủy thành công
-    [Arguments]    ${ma_dh_kv}     ${trang_thai}=4
-    Wait Until Keyword Succeeds    6x    30s    Assert values by status    ${ma_dh_kv}     4
-=======
     Wait Until Keyword Succeeds    10x    15s    Assert order exist succeed    ${ma_dh_kv}
 
 Chờ đến khi đơn hàng hủy thành công
     [Arguments]    ${ma_dh_kv}     ${trang_thai}=4
     Wait Until Keyword Succeeds    10x    15s    Assert values by status    ${ma_dh_kv}     4
->>>>>>> develop:Tests/Omni_Channel/Shopee/Hang_Hoa/Dong_Bo_Don_Hang_Hoa_Don/tao_don_dat_hang_va_hoa_don_hh_thuong.robot
 
 Kiểm tra thông tin đơn hàng trên Kiotviet
     [Arguments]    ${trang_thai}=Phiếu tạm
