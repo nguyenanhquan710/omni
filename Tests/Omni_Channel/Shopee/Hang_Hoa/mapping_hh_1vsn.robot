@@ -46,9 +46,7 @@ ${ma_sp_B_tren_KV_2}                        automaphhcase1vsN
     # case không tự động mapping
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
-    Chọn danh sách hàng liên kết theo tên shop                                  ${shopee_shop}
-    Tìm kiếm hàng hóa trên sàn                                                  ${ten_sp_X_tren_san_1}
-    Kiểm tra đã tồn tại liên kết hàng hoá giữa Sp trên sàn và KV                ${ten_sp_X_tren_san_1}    ${ten_sp_Z_tren_KV_1}
+    Kiểm tra đã tồn tại liên kết hàng hoá giữa Sp trên sàn và KV                ${ten_sp_Z_tren_KV_1}    ${ten_sp_X_tren_san_1}
     Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV                      ${ten_sp_Y_tren_san_1}
     Chọn danh sách hàng liên kết theo tên shop                                  ${shopee_shop}
     Tìm kiếm hàng hóa trên sàn                                                  ${ten_sp_Y_tren_san_1}
@@ -64,9 +62,12 @@ ${ma_sp_B_tren_KV_2}                        automaphhcase1vsN
     Đi đến 'danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                              ${ten_sp_Z_tren_KV_1}
     # Đổi mã hh Z trùng vs Y để tự động mapping hh Z -Y
-    Đổi mã hàng hoá KV                                                          ${ten_sp_Z_tren_KV_1}         ${ma_Sku_sp_Y_tren_san_1}
+    Đổi mã hàng hoá KV                                                          ${ten_sp_Z_tren_KV_1}       ${ma_Sku_sp_Y_tren_san_1}
     Đi đến 'Thiết lập cửa hàng'
-    Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết             ${ten_sp_Y_tren_san_1}    ${ten_sp_Z_tren_KV_1}
+    Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết             ${ten_sp_Y_tren_san_1}      ${ten_sp_Z_tren_KV_1}
+    Đi đến 'Danh mục'
+    Click liên kết kênh bán
+    Kiểm tra thông tin liên kết kênh bán                                        ${ten_sp_Y_tren_san_1}      ${ten_sp_X_tren_san_1}
     [Teardown]    Teardown đổi lại mã hàng hoá và xoá liên kết hàng hoá khi trùng SKU    ${ten_sp_Y_tren_san_1}    ${ten_sp_Z_tren_KV_1}    ${ma_sp_Z_tren_KV_1}
 
 [Shopee] Liên kết 3 sản phẩm có SKU trùng với mã hàng KV
@@ -96,13 +97,27 @@ ${ma_sp_B_tren_KV_2}                        automaphhcase1vsN
     Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết             ${ten_sp_A1_tren_san_2}     ${ten_sp_B_tren_KV_2}
     Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết             ${ten_sp_A2_tren_san_2}     ${ten_sp_B_tren_KV_2}
     Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết             ${ten_sp_A2_tren_san_2}     ${ten_sp_B_tren_KV_2}
+    Đi đến 'Danh mục'
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                              ${ten_sp_B_tren_KV_2}
+    Click liên kết kênh bán
+    Kiểm tra thông tin liên kết kênh bán                                        ${ten_sp_Y_tren_san_1}      ${ten_sp_X_tren_san_1}
     [Teardown]      Teardown đổi lại mã hàng hoá và xoá liên kết hàng hoá khi trùng SKU     ${ma_sku_sp_san_trung_3}        ${ten_sp_B_tren_KV_2}       ${ma_sp_B_tren_KV_2}
 
-
+[Shopee] xoá hàng hoá trên KV có liên kết 1 - N với hàng hoá trên sàn
+    [Documentation]    1: 1: Hàng A trên KV liên kết với 10 hàng trên sàn           2: Xóa hàng A trên KV
+                ...     Do TC auto có hạn chỉ check liên kết 1 -3
+                ...    1: Tự động ngắt kết nối giữa hàng A với tất cả các hàng trên sàn
+    #step 1 tạo sản phẩm dùng để xoá
+    [Setup]    Đăng nhập quản lý trên Kiotviet                           ${web_url}    ${account}    ${password}
+    Tạo hàng hoá KV trên trang Danh mục qua API     sp1vsnAutoShopee    Shopee sản phẩm này để xoá    auto_test    20000          10000           999
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
+    Kiểm tra đã tồn tại liên kết hàng hoá giữa Sp trên sàn và KV                ${ten_sp_X_tren_san_1}    ${ten_sp_A1_tren_san_2}    ${ten_sp_A2_tren_san_2}    ${ten_sp_A3_tren_san_2}
 
 *** Keywords ***
 Teardown đổi lại mã hàng hoá và xoá liên kết hàng hoá khi trùng SKU
     [Arguments]    ${ten_sp_tren_san}    ${ten_sp_tren_KV}         ${ma_Sku_sp_tren_san}
+    Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                      ${shopee_shop}
     Tắt tính năng tự động liên kết hàng trùng mã hàng - sku
@@ -138,10 +153,15 @@ Kiểm tra liên kết hàng hoá giữa sản phẩm trên sàn và KV
     should contains    ${ket_qua}    @{check_list}
 
 Kiểm tra đã tồn tại liên kết hàng hoá giữa Sp trên sàn và KV
-    [Arguments]     ${ten_sp_tren_san}     ${ten_sp_tren_KV}
-    ${ket_qua}    Lấy danh sách hàng trên Sàn TMDT
-    ${check}    run keyword and return status    should contain    ${ket_qua}    ${ten_sp_tren_KV}
-    run keyword if    '${check}'=='False'    Liên kết hàng hóa với sản phẩm trên kiotviet      ${ten_sp_tren_san}    ${ten_sp_tren_KV}
+    [Arguments]     ${ten_sp_tren_KV}    @{ten_sp_tren_san}
+    Chọn danh sách hàng liên kết theo tên shop    ${shopee_shop}
+    ${lenght}    get length    ${ten_sp_tren_san}
+    FOR    ${i}    IN RANGE    ${lenght}
+        run keywords    input text    ${textbox_tim_kiem_tren_san}     ${ten_sp_tren_san}[${i}]    AND    Press Keys     ${textbox_tim_kiem_tren_san}    ENTER
+        ${ket_qua}    Lấy danh sách hàng trên Sàn TMDT
+        ${check}    run keyword and return status    should contain     ${ket_qua}    ${ten_sp_tren_KV}
+        run keyword if     '${check}'=='False'    Liên kết hàng hóa với sản phẩm trên kiotviet      ${ten_sp_tren_san}    ${ten_sp_tren_KV}
+    END
     Đóng menu danh sách hàng liên kết
 
 Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV
@@ -152,6 +172,13 @@ Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV
         run keywords    input text    ${textbox_tim_kiem_tren_san}     ${list_ten_san_pham_tren_san}[${i}]    AND    Press Keys     ${textbox_tim_kiem_tren_san}    ENTER
         ${ket_qua}    Lấy danh sách hàng trên Sàn TMDT
         ${check}    run keyword and return status    should contain     ${ket_qua}    Chọn hàng liên kết
-        run keyword if     '${check}'=='False'    Xóa tất cả liên kết hàng hóa kiotviet đã liên kết
+#        run keyword if     '${check}'=='False'    Xóa tất cả liên kết hàng hóa kiotviet đã liên kết
     END
     Đóng menu danh sách hàng liên kết
+
+Kiểm tra thông tin liên kết kênh bán
+    [Arguments]    @{check_list}
+    ${table_lien_ket_kenh_ban}    replace string using regexp    ${table_lien_ket_kenh_ban}     {}    Shopee
+    sleep    2s
+    ${results}    wait element and get text    ${table_lien_ket_kenh_ban}
+    should contains    ${results}    @{check_list}
