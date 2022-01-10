@@ -51,7 +51,7 @@ Test Teardown      Close browser
     Kiểm tra đồng bộ giá trên Sendo thông qua API
 
 [Sendo] Thay đổi bảng giá đồng bộ trên sendo
-    [Tags]    sendo   system   live   dev   new
+    [Tags]    sendo   system   live   dev
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Sendo
     Mở menu cập nhật kết nối sàn giao dịch                                  ${sendo_shop}
@@ -70,7 +70,7 @@ Test Teardown      Close browser
     Kiểm tra đồng bộ giá theo thiết lập giá trên Sendo thông qua API
 
 [Sendo] Thêm hàng hóa vào bảng giá thiết lập
-    [Tags]    sendo   system   live   dev   new
+    [Tags]    sendo   system   live   dev
     Đi đến 'Thiết lập giá'
     Xóa bộ lọc bảng giá                                                     Bảng giá chung
     Thêm bộ lọc bảng giá                                                    AutoPricebook
@@ -122,7 +122,7 @@ Liên kết hàng hóa đầu tiên trên Sendo với hàng hóa trên kiotviet
     [Arguments]    ${hang_sendo}   ${hang_kv}
     Tìm kiếm hàng hóa trên sàn  ${hang_sendo}
     ${ten_hang_hoa}             Lấy tên hàng hóa đầu tiên
-    ${id_hang_hoa}              Lấy id hàng hóa đầu tiên
+    ${id_hang_hoa}              Lấy seller SKU hàng hóa đầu tiên
     ${seller_sku_hang_hoa}      Lấy seller SKU hàng hóa đầu tiên
     set test variable    ${ten_hang_hoa}          ${ten_hang_hoa}
     set test variable    ${id_hang_hoa}           ${id_hang_hoa}
@@ -134,7 +134,7 @@ Liên kết hàng hóa thứ 2 trên Sendo với hàng hóa trên kiotviet
     [Arguments]    ${hang_sendo}   ${hang_kv}
     Tìm kiếm hàng hóa trên sàn  ${hang_sendo}
     ${ten_hang_hoa}             Lấy tên hàng hóa đầu tiên
-    ${id_hang_hoa}              Lấy id hàng hóa đầu tiên
+    ${id_hang_hoa}              Lấy seller SKU hàng hóa đầu tiên
     ${seller_sku_hang_hoa}      Lấy seller SKU hàng hóa đầu tiên
     set test variable           ${ten_hang_hoa_2}   ${ten_hang_hoa}
     set test variable           ${id_hang_hoa_2}   ${id_hang_hoa}

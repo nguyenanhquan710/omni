@@ -1,16 +1,16 @@
 *** Settings ***
-Resource           ../../../../Resources/Environment_Data/Env_Product/${env}.robot
-Resource           ../../../../Web/KiotViet/dang_nhap.robot
-Resource           ../../../../Web/KiotViet/Giao_dich/dat_hang.robot
-Resource           ../../../../Api/api_hanghoa.robot
-Resource           ../../../../Api/api_shopee.robot
-Resource           ../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
-Resource           ../../../../Api/api_access.robot
-Resource           ../../../../Api/api_mhbh_dathang.robot
-Resource           ../../../../Common/Lib/common_keywords.robot
-Resource           ../../../../Web/KiotViet/Giao_dich/hoa_don.robot
-Resource           ../../../../Web/KiotViet/Thiet_Lap/lich_su_thao_tac.robot
-Resource           ../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
+Resource           ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
+Resource           ../../../../../Web/KiotViet/dang_nhap.robot
+Resource           ../../../../../Web/KiotViet/Giao_dich/dat_hang.robot
+Resource           ../../../../../Api/api_hanghoa.robot
+Resource           ../../../../../Api/api_shopee.robot
+Resource           ../../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
+Resource           ../../../../../Api/api_access.robot
+Resource           ../../../../../Api/api_mhbh_dathang.robot
+Resource           ../../../../../Common/Lib/common_keywords.robot
+Resource           ../../../../../Web/KiotViet/Giao_dich/hoa_don.robot
+Resource           ../../../../../Web/KiotViet/Thiet_Lap/lich_su_thao_tac.robot
+Resource           ../../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
 Suite Setup           Get BearerToken as suite variable    admin
 Suite Teardown        Close all browsers
 
@@ -80,7 +80,6 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
                                                                                 ...    ${list_don_gia_san_pham_Imei_error}    ${list_don_gia_san_pham_Imei_error}
     [Teardown]    run keywords     Xoá liên kết hàng hoá    ${ten_san_pham_tren_san_case_Imei_error}    AND    Delete order frm Order code    ${ma_dh_kv}
                                                                                             ...    AND    close browser
-
 [Shopee] Đồng bộ đơn đặt hàng lỗi khi chưa liên kết hàng hoá giữa sàn và KV của hàng Lodate
     [Documentation]    CASE hàng hóa trên sàn chưa liên kết với hàng hoá ở KV
     [Tags]     KOL-1675   oder_error_case_1   shopee  system    dev
@@ -470,7 +469,7 @@ Tạo đơn đặt hàng trên sàn shopee
 
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
-    Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}
+    Wait Until Keyword Succeeds    10x    15s    Assert order exist succeed    ${ma_dh_kv}
 
 Chuyển trạng thái đơn hàng
     [Arguments]    ${input_shop_shopee}    ${get_ma_dh_shopee}    ${input_order_status}   ${logistics_status}

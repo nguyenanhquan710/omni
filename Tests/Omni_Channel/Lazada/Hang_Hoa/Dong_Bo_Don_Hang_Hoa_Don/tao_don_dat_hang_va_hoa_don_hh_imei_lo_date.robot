@@ -1,16 +1,17 @@
 *** Settings ***
-Resource           ../../../../Resources/Environment_Data/Env_Product/${env}.robot
-Resource           ../../../../Web/KiotViet/dang_nhap.robot
-Resource           ../../../../Web/KiotViet/Giao_dich/dat_hang.robot
-Resource           ../../../../Api/api_lazada.robot
-Resource           ../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
-Resource           ../../../../Api/api_access.robot
-Resource           ../../../../Api/api_mhbh_dathang.robot
-Resource           ../../../../Web/KiotViet/Giao_dich/hoa_don.robot
-Resource           ../../../../Web/KiotViet/Thiet_Lap/lich_su_thao_tac.robot
-Resource           ../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
+Resource           ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
+Resource           ../../../../../Web/KiotViet/dang_nhap.robot
+Resource           ../../../../../Web/KiotViet/Giao_dich/dat_hang.robot
+Resource           ../../../../../Api/api_lazada.robot
+Resource           ../../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
+Resource           ../../../../../Api/api_access.robot
+Resource           ../../../../../Api/api_mhbh_dathang.robot
+Resource           ../../../../../Web/KiotViet/Giao_dich/hoa_don.robot
+Resource           ../../../../../Web/KiotViet/Thiet_Lap/lich_su_thao_tac.robot
+Resource           ../../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
 Suite Setup           Get BearerToken as suite variable    admin
 Suite Teardown        Close all browsers
+
 *** Variables ***
 #  => NOTE: nếu kiểm tra thấy đơn hàng về trong đơn hàng lỗi, kiểm tra số lượng tồn kho
 # => chạy sản phẩm mới tao, thêm mới SKU trên tool https://kvpos.com:55023/    (admin 123)
@@ -27,6 +28,7 @@ Suite Teardown        Close all browsers
 @{list_ten_san_pham_tren_kv_case_lodate}                        Auto Auto tạo hoá đơn với hàng Lô date
 @{list_so_luong_san_pham_lodate}                                1
 @{list_don_gia_san_pham_lodate}                                 20000
+
 *** Test Cases ***
 [Lazada] Tạo hoá đơn Imei ready_to_ship - shipped -shipped_back_success
     [Tags]     KOL-1715  lazada    create_invoice_lazada_case11     system    dev
@@ -198,7 +200,7 @@ Chuyển trạng thái đơn hàng
 
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
-    ${check}    run keyword and return status    Wait Until Keyword Succeeds    6x    30s    Assert order exist succeed    ${ma_dh_kv}
+    ${check}    run keyword and return status    Wait Until Keyword Succeeds    10x    15s    Assert order exist succeed    ${ma_dh_kv}
     run keyword if    '${check}'=='False'    fail   Không tạo đơn hàng thành công
 
 Kiểm tra thông tin hoá đơn trên Kiotviet

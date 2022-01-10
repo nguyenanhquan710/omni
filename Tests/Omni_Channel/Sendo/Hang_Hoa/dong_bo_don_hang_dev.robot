@@ -7,6 +7,7 @@ Resource           ../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
 Resource           ../../../../Api/api_access.robot
 Suite Setup           Get BearerToken as suite variable    admin
 Suite Teardown        Close all browsers
+
 *** Variables ***
 &{list_prs_num_case1}        KLCB004=1    #  => NOTE: nếu kiểm tra thấy đơn hàng về trong đơn hàng lỗi, kiểm tra số lượng tồn kho
 ${ten_san_pham_KV_case1}     auto create_oder_sendo_case1 KLCB004
@@ -47,7 +48,8 @@ Tạo đơn đặt hàng trên sàn Sendo đã có liên kết hàng hoá với 
     [Arguments]     ${input_sendo_shop}     ${list_product_num}       ${list_price}     ${discount}    ${ten_kh}     ${dia_chi}    ${phuong_xa}    ${dien_thoai}    ${get_id_kh}    ${gen_kh}=True
     ${get_ma_dh_sendo}    Create order Sendo    ${input_sendo_shop}     ${list_product_num}       ${list_price}     ${discount}    ${ten_kh}     ${dia_chi}    ${phuong_xa}    ${dien_thoai}
     ${ma_dh_kv}   Set Variable    DHSDO_${get_ma_dh_sendo}
-    Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}
+    skip if
+    Wait Until Keyword Succeeds    10x   15s    Assert order exist succeed    ${ma_dh_kv}
     [Return]    ${ma_dh_kv}
 
 Tìm đơn hàng vừa đặt trên trang Giao dịch đặt hàng
@@ -75,7 +77,7 @@ Tạo đơn đặt hàng trên sàn Sendo
     [Arguments]    ${input_sendo}  ${list_product_num}    ${list_price}     ${discount}    ${ten_kh}   ${dia_chi}     ${phuong_xa}   ${dien_thoai}
     ${get_ma_dh_sendo}    Create order Sendo     ${input_sendo}  ${list_product_num}    ${list_price}     ${discount}    ${ten_kh}   ${dia_chi}     ${phuong_xa}   ${dien_thoai}
      ${ma_dh_kv}   Set Variable    DHSDO_${get_ma_dh_sendo}
-     Wait Until Keyword Succeeds    10x    30s    Assert order exist succeed    ${ma_dh_kv}
+     Wait Until Keyword Succeeds    10x    15s    Assert order exist succeed    ${ma_dh_kv}
     [Return]    ${ma_dh_kv}    ${get_ma_dh_sendo}
 
 Chuyển trạng thái đơn hàng và tạo hoá đơn
@@ -85,7 +87,7 @@ Chuyển trạng thái đơn hàng và tạo hoá đơn
     FOR      ${item_trangthai_sendo}   IN ZIP     ${list_trangthai_sendo}
          Update status Sendo     ${get_ma_dh_sendo}    ${item_trangthai_sendo}
     END
-    Wait Until Keyword Succeeds    10x    30s    Assert invoice exist succeed    ${ma_hd_kv}
+    Wait Until Keyword Succeeds    10x    15s    Assert invoice exist succeed    ${ma_hd_kv}
     [Return]       ${ma_hd_kv}
 
 Kiểm tra kết quả tạo đơn hàng

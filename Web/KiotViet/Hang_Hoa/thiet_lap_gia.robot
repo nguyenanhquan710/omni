@@ -58,6 +58,7 @@ Thiết lập giá bán tăng theo bảng giá
     click element    ${input_bang_gia_thiet_lap}
     wait element and click    //ul[@aria-hidden='false']/li[text()='Giá vốn']
     click element    ${option_gia_ban_tang}
+    click element    ${option_gia_ban_vnd}
     input text    ${input_gia_ban_thay_doi}    ${so_tien_tang}
 
 Lưu thiết lập sửa bảng giá
