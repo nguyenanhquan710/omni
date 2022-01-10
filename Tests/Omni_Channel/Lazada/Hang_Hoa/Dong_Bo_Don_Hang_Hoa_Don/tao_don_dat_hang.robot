@@ -67,7 +67,7 @@ Suite Teardown        Close all browsers
     [Teardown]    run keywords    Delete order frm Order code               ${ma_dh_kv}     AND    close all browsers
 
 [Lazada] Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái canceled
-    [Tags]     KOL-1705    lazada    create_oder_lazada_case3     dev    system
+    [Tags]     KOL-1705    lazada    quick     dev    system
     [Setup]    Đăng nhập quản lý trên Kiotviet                              ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada

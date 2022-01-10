@@ -47,7 +47,7 @@ Tạo hàng hoá KV lần đầu chạy TC
 
 [Tiki] Đồng bộ đơn hàng qua danh sách lỗi chưa liên kết hàng hoá với KV
     [Documentation]    CASE: Chưa có liên kết hàng hoá giữa hàng trên sàn TIKI và KiotViet
-    [Tags]      tiki    create_orderInvc_Err_case1     smoke      dev
+    [Tags]      tiki    quick          smoke      dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Tiki
@@ -82,7 +82,7 @@ Tạo hàng hoá KV lần đầu chạy TC
 
 [Tiki] Đồng bộ đơn hàng thành công qua danh sách lỗi khi không đủ tồn
     [Documentation]
-    [Tags]     tiki    create_orderInvc_Err_case2     smoke      dev
+    [Tags]     tiki    quick          smoke      dev
     [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Tiki
@@ -131,7 +131,7 @@ Tạo hàng hoá KV lần đầu chạy TC
 
 [Tiki] Đồng bộ tất cả hoá đơn qua danh sách lỗi hàng lô date
     [Documentation]
-    [Tags]       tiki    create_orderInvc_Err_case3     smoke      dev
+    [Tags]       tiki    quick          smoke      dev
     [Setup]     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
      Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Tiki

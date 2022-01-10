@@ -66,7 +66,7 @@ Suite Teardown        Close all browsers
     [Teardown]    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
 
 [Lazada] Tạo hoá đơn trên KV với sản phẩm thường trạng thái ready_to_ship - shipped - delivered
-    [Tags]     KOL-1708    lazada    create_invoice_lazada_case3     system    dev
+    [Tags]     KOL-1708    lazada    quick      system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                              ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
@@ -97,7 +97,7 @@ Suite Teardown        Close all browsers
     [Teardown]    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
 
 [Lazada] Tạo hoá đơn ready_to_ship - shipped - shipped_back_success
-    [Tags]     KOL-1709    lazada    create_invoice_lazada_case4     system    dev
+    [Tags]     KOL-1709    lazada    quick      system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                              ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
@@ -128,7 +128,7 @@ Suite Teardown        Close all browsers
     [Teardown]    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
 
 [Lazada] Tạo hoá đơn ready_to_ship - shipped- failed_delivery
-    [Tags]     KOL-1710  lazada    create_invoice_lazada_case5     system    dev
+    [Tags]     KOL-1710  lazada    quick      system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                              ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
