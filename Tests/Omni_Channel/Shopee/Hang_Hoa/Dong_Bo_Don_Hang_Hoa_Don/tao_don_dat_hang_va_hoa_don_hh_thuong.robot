@@ -1,15 +1,15 @@
 *** Settings ***
-Resource           ../../../../Common/Lib/common_keywords.robot
-Resource           ../../../../Resources/Environment_Data/Env_Product/${env}.robot
-Resource           ../../../../Web/KiotViet/dang_nhap.robot
-Resource           ../../../../Web/KiotViet/Giao_dich/dat_hang.robot
-Resource           ../../../../Web/KiotViet/Giao_dich/hoa_don.robot
-Resource           ../../../../Web/KiotViet/Thiet_Lap/lich_su_thao_tac.robot
-Resource           ../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
-Resource           ../../../../Api/api_hanghoa.robot
-Resource           ../../../../Api/api_shopee.robot
-Resource           ../../../../Api/api_access.robot
-Resource           ../../../../Api/api_mhbh_dathang.robot
+Resource           ../../../../../Common/Lib/common_keywords.robot
+Resource           ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
+Resource           ../../../../../Web/KiotViet/dang_nhap.robot
+Resource           ../../../../../Web/KiotViet/Giao_dich/dat_hang.robot
+Resource           ../../../../../Web/KiotViet/Giao_dich/hoa_don.robot
+Resource           ../../../../../Web/KiotViet/Thiet_Lap/lich_su_thao_tac.robot
+Resource           ../../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
+Resource           ../../../../../Api/api_hanghoa.robot
+Resource           ../../../../../Api/api_shopee.robot
+Resource           ../../../../../Api/api_access.robot
+Resource           ../../../../../Api/api_mhbh_dathang.robot
 
 Suite Setup           Get BearerToken as suite variable    admin
 Suite Teardown        Close all browsers
@@ -38,7 +38,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
 
 *** Test Cases ***
 [Shopee] Tạo đơn đặt hàng cho hàng hóa thường
-    [Tags]   KOL-1646  shopee   smoke    dev     system
+    [Tags]   KOL-1646    shopee   smoke    dev     system
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
@@ -229,11 +229,11 @@ Kiểm tra thông tin hóa đơn trên Kiotviet
 
 Chờ đến khi hoá đơn được tạo thành công
     [Arguments]    ${ma_hd_kv}
-    Wait Until Keyword Succeeds    10x    30s    Assert invoice exist succeed    ${ma_hd_kv}
+    Wait Until Keyword Succeeds    10x    15s    Assert invoice exist succeed    ${ma_hd_kv}
 
 Chờ đến khi đơn hàng thay đổi trạng thái
     [Arguments]    ${ma_dh_kv}     ${trang_thai}=4
-    Wait Until Keyword Succeeds    10x    30s    Assert values by status    ${ma_dh_kv}     ${trang_thai}
+    Wait Until Keyword Succeeds    10x    15s    Assert values by status    ${ma_dh_kv}     ${trang_thai}
 
 Chờ đến khi hóa đơn thay đổi trạng thái
     [Arguments]    ${ma_hd_kv}     ${trang_thai}
@@ -267,11 +267,19 @@ Kiểm tra liên kết hàng hoá giữa sàn và KV
 
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
+<<<<<<< HEAD:Tests/Omni_Channel/Shopee/Hang_Hoa/tao_don_dat_hang_va_hoa_don_hh_thuong.robot
     Wait Until Keyword Succeeds    6x    30s    Assert order exist succeed    ${ma_dh_kv}
 
 Chờ đến khi đơn hàng hủy thành công
     [Arguments]    ${ma_dh_kv}     ${trang_thai}=4
     Wait Until Keyword Succeeds    6x    30s    Assert values by status    ${ma_dh_kv}     4
+=======
+    Wait Until Keyword Succeeds    10x    15s    Assert order exist succeed    ${ma_dh_kv}
+
+Chờ đến khi đơn hàng hủy thành công
+    [Arguments]    ${ma_dh_kv}     ${trang_thai}=4
+    Wait Until Keyword Succeeds    10x    15s    Assert values by status    ${ma_dh_kv}     4
+>>>>>>> develop:Tests/Omni_Channel/Shopee/Hang_Hoa/Dong_Bo_Don_Hang_Hoa_Don/tao_don_dat_hang_va_hoa_don_hh_thuong.robot
 
 Kiểm tra thông tin đơn hàng trên Kiotviet
     [Arguments]    ${trang_thai}=Phiếu tạm

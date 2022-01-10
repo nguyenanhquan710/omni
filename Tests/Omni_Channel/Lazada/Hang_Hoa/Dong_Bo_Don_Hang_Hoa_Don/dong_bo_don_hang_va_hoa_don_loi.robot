@@ -1,16 +1,16 @@
 *** Settings ***
-Resource           ../../../../Resources/Environment_Data/Env_Product/${env}.robot
-Resource           ../../../../Web/KiotViet/dang_nhap.robot
-Resource           ../../../../Web/KiotViet/Giao_dich/dat_hang.robot
-Resource           ../../../../Api/api_lazada.robot
-Resource           ../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
-Resource           ../../../../Api/api_access.robot
-Resource           ../../../../Api/api_mhbh_dathang.robot
-Resource           ../../../../Web/KiotViet/Giao_dich/hoa_don.robot
-Resource           ../../../../Web/KiotViet/Thiet_Lap/lich_su_thao_tac.robot
-Resource           ../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
-Resource           ../../../../Api/api_hanghoa.robot
-Resource           ../../../../Common/Lib/common_keywords.robot
+Resource           ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
+Resource           ../../../../../Web/KiotViet/dang_nhap.robot
+Resource           ../../../../../Web/KiotViet/Giao_dich/dat_hang.robot
+Resource           ../../../../../Api/api_lazada.robot
+Resource           ../../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
+Resource           ../../../../../Api/api_access.robot
+Resource           ../../../../../Api/api_mhbh_dathang.robot
+Resource           ../../../../../Web/KiotViet/Giao_dich/hoa_don.robot
+Resource           ../../../../../Web/KiotViet/Thiet_Lap/lich_su_thao_tac.robot
+Resource           ../../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
+Resource           ../../../../../Api/api_hanghoa.robot
+Resource           ../../../../../Common/Lib/common_keywords.robot
 
 Suite Setup           Get BearerToken as suite variable    admin
 Suite Teardown        Close all browsers
@@ -41,7 +41,7 @@ Suite Teardown        Close all browsers
 *** Test Cases ***
 [Lazada] Đồng bộ đơn hàng thành công qua danh sách lỗi khi chưa liên kết hh giữa sàn và KV
     [Documentation]    CASE: Chưa có liên kết hàng hoá giữa hàng trên sàn LAZADA và KiotViet
-    [Tags]     KOL-1651  lazada   smoke     dev
+    [Tags]     KOL-1651  lazada   system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}          ${account}          ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Lazada
@@ -157,7 +157,7 @@ Suite Teardown        Close all browsers
     [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv_1}
                             ...    AND    close all browsers
 
-[Lazada] Đồng bộ tất cả đơn đặt hàng khi không đủ tồn cho cho hàng hoá lô date
+[Lazada] Đồng bộ tất cả hoá đơn cho hàng hoá lô date
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
     [Tags]     KOL-1702    lazada    system    dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
@@ -287,7 +287,7 @@ Chuyển trạng thái đơn hàng
 
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
-    ${check}    run keyword and return status    Wait Until Keyword Succeeds    6x    30s    Assert order exist succeed    ${ma_dh_kv}
+    ${check}    run keyword and return status    Wait Until Keyword Succeeds    10x    15s    Assert order exist succeed    ${ma_dh_kv}
     run keyword if    '${check}'=='False'    fail   Không tạo đơn hàng thành công
 
 Kiểm tra thông tin trên phiếu đặt hàng
