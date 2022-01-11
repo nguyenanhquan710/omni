@@ -1,6 +1,10 @@
 *** Variables ***
 ${browser}                  chrome
 ${web_url}                  https://xteamtestauto01.kiotviet.vn/man/
+${retry}                    10x
+${retry_interval}           15s
+
+#KV
 ${account}                  admin
 ${password}                 123
 

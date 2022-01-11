@@ -1,6 +1,10 @@
 *** Variables ***
 ${browser}                  headlesschrome
 ${web_url}                  https://testautoxteamz28.kiotviet.vn/man/
+${retry}                    10x
+${retry_interval}           15s
+
+#KV
 ${account}                  admin
 ${password}                 123
 

@@ -1,18 +1,19 @@
 *** Settings ***
-Resource           ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
-Resource           ../../../../../Web/KiotViet/dang_nhap.robot
-Resource           ../../../../../Web/KiotViet/Giao_dich/dat_hang.robot
-Resource           ../../../../../Api/api_hanghoa.robot
-Resource           ../../../../../Api/api_shopee.robot
-Resource           ../../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
-Resource           ../../../../../Api/api_access.robot
-Resource           ../../../../../Api/api_mhbh_dathang.robot
-Resource           ../../../../../Common/Lib/common_keywords.robot
-Resource           ../../../../../Web/KiotViet/Giao_dich/hoa_don.robot
-Resource           ../../../../../Web/KiotViet/Thiet_Lap/lich_su_thao_tac.robot
-Resource           ../../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
+Resource              ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
+Resource              ../../../../../Web/KiotViet/dang_nhap.robot
+Resource              ../../../../../Web/KiotViet/Giao_dich/dat_hang.robot
+Resource              ../../../../../Api/api_hanghoa.robot
+Resource              ../../../../../Api/api_shopee.robot
+Resource              ../../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
+Resource              ../../../../../Api/api_access.robot
+Resource              ../../../../../Api/api_mhbh_dathang.robot
+Resource              ../../../../../Common/Lib/common_keywords.robot
+Resource              ../../../../../Web/KiotViet/Giao_dich/hoa_don.robot
+Resource              ../../../../../Web/KiotViet/Thiet_Lap/lich_su_thao_tac.robot
+Resource              ../../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
 Suite Setup           Get BearerToken as suite variable    admin
 Suite Teardown        Close all browsers
+Test Setup            Log skip test condition
 
 *** Variables ***
 #case đơn đặt hàng
@@ -52,8 +53,8 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
 *** Test Cases ***
 [Shopee] Đồng bộ đơn đặt hàng lỗi khi chưa liên kết hàng hoá giữa sàn và KV của hàng Imei
     [Documentation]    CASE hàng hóa trên sàn chưa liên kết với hàng hoá ở KV
-    [Tags]    KOL-1674    shopee    oder_error_case_1    system   dev
-    [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
+    [Tags]    KOL-1674   shopee   system   dev    important
+    Đăng nhập quản lý trên Kiotviet                                             ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                      ${shopee_shop}
@@ -78,12 +79,19 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
     Kiểm tra thông tin đơn hàng trên Kiotviet                                   ${list_ma_hang_tren_kv_case_Imei_error}    ${list_ten_san_pham_tren_kv_case_Imei_error}
                                                                                 ...    ${list_so_luong_san_pham_Imei_error}    ${list_don_gia_san_pham_Imei_error}    ${list_giam_gia_san_pham_case_Imei_error}
                                                                                 ...    ${list_don_gia_san_pham_Imei_error}    ${list_don_gia_san_pham_Imei_error}
-    [Teardown]    run keywords     Xoá liên kết hàng hoá    ${ten_san_pham_tren_san_case_Imei_error}    AND    Delete order frm Order code    ${ma_dh_kv}
-                                                                                            ...    AND    close browser
+    [Teardown]    Run keywords
+    ...     Log skip test condition
+    ...     AND
+    ...     Xoá liên kết hàng hoá    ${ten_san_pham_tren_san_case_Imei_error}
+    ...     AND
+    ...     Delete order frm Order code    ${ma_dh_kv}
+    ...     AND
+    ...     Close browser
+
 [Shopee] Đồng bộ đơn đặt hàng lỗi khi chưa liên kết hàng hoá giữa sàn và KV của hàng Lodate
     [Documentation]    CASE hàng hóa trên sàn chưa liên kết với hàng hoá ở KV
     [Tags]     KOL-1675   oder_error_case_1   shopee  system    dev
-    [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Đăng nhập quản lý trên Kiotviet                                                     ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                            Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                              ${shopee_shop}
@@ -108,13 +116,15 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
     Kiểm tra thông tin đơn hàng trên Kiotviet                                           ${list_ma_hang_tren_kv_lodate}    ${list_ten_san_pham_tren_KV_lodate}
                                                                                         ...    ${list_so_luong_san_pham_lodate}    ${list_don_gia_san_pham_lodate}    0
                                                                                         ...    ${list_don_gia_san_pham_lodate}    ${tong_tien_hang_lodate}
-    [Teardown]    run keywords    Xoá liên kết hàng hoá    ${list_ten_hang_hoa_tren_san_lodate}[0]    AND    Delete order frm Order code    ${ma_dh_kv}
-                                                                                            ...    AND    close browser
+    [Teardown]    Run keywords    Log skip test condition
+    ...     AND    Xoá liên kết hàng hoá    ${list_ten_hang_hoa_tren_san_lodate}[0]
+    ...     AND    Delete order frm Order code    ${ma_dh_kv}
+    ...     AND    Close browser
 
 [Shopee] Đồng bộ đơn đặt hàng lỗi khi không đủ tồn cho hàng hoá thường
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
-    [Tags]    KOL-1676    shopee_Synch_Case4    shopee   system    dev
-    [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}
+    [Tags]    KOL-1676   shopee   system   dev   important
+    Đăng nhập quản lý trên Kiotviet                                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                          ${shopee_shop}
@@ -143,12 +153,17 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
     Kiểm tra thông tin đơn hàng trên Kiotviet                                       ${list_ma_SKU_hang_hoa_tren_san}    ${list_ten_san_pham_tren_KV}
                                                                                     ...    ${list_so_luong_san_pham}    ${list_don_gia_san_pham}    0
                                                                                     ...    ${list_don_gia_san_pham}    ${tong_tien_hang}
-    [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
+    [Teardown]    Run keywords
+    ...     Log skip test condition
+    ...     AND
+    ...     Delete order frm Order code       ${ma_dh_kv}
+    ...     AND
+    ...     Close browser
 
 [Shopee] Đồng bộ tất cả đơn đặt hàng khi không đủ tồn cho cho hàng hoá thường
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
-    [Tags]    KOL-1677    quick         shopee   system    dev
-    [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}
+    [Tags]    KOL-1677    quick   shopee   system    dev
+    Đăng nhập quản lý trên Kiotviet                                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                          ${shopee_shop}
@@ -163,7 +178,7 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
                                                                                     ...    ${list_so_luong_san_pham}    ${list_don_gia_san_pham}    don_hang=ma_dh_kv_1
     Đi đến trang 'đặt hàng'
     Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng                                   ${ma_dh_kv_1}
-    kiểm tra messages lỗi trên popup sync đơn đặt hàng tiki, lazada, shopee, sendo     ${list_ten_san_pham_tren_KV}[0]: Đặt hàng quá số lượng cho phép
+    Kiểm tra messages lỗi trên popup sync đơn đặt hàng tiki, lazada, shopee, sendo     ${list_ten_san_pham_tren_KV}[0]: Đặt hàng quá số lượng cho phép
     Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
     Tạo đơn đặt hàng trên sàn shopee                                                ${shopee_shop}     ${list_ma_SKU_hang_hoa_tren_san}
                                                                                     ...    ${list_so_luong_san_pham_qua_muc_ton}    ${list_don_gia_san_pham}    don_hang=ma_dh_kv_2
@@ -176,7 +191,7 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
     Chọn cập nhật hàng hóa
     Thay đổi giá trị tồn kho                                                        ${so_luong}     #đơn 1 đặt 5, đơn 2 đặt 20, tồn kho 10 sẽ đồng bộ được đơn 1, đơn 2 lỗi
     Đi đến trang 'đặt hàng'
-    mở popup sync đơn hàng tiki, lazada, shopee, sendo
+    Mở popup sync đơn hàng tiki, lazada, shopee, sendo
     Tìm đơn đặt hàng lỗi theo tên hoặc mã hàng hoá                                  ${list_ma_SKU_hang_hoa_tren_san}[0]
     Click đồng bộ tất cả đơn hàng
     Đóng popup sync đơn hàng tiki, lazada, shopee, sendo
@@ -186,15 +201,19 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
     Kiểm tra tổng số lượng của đơn hàng                                             ${list_so_luong_san_pham}[0]
     #đơn 2 vẫn nằm trong danh sách lỗi vì không đủ tồn
     Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng                                   ${ma_dh_kv_2}
-    kiểm tra messages lỗi trên popup sync đơn đặt hàng tiki, lazada, shopee, sendo     ${list_ten_san_pham_tren_KV}[0]: Đặt hàng quá số lượng cho phép
+    Kiểm tra messages lỗi trên popup sync đơn đặt hàng tiki, lazada, shopee, sendo     ${list_ten_san_pham_tren_KV}[0]: Đặt hàng quá số lượng cho phép
     Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
-    [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv_1}
-                            ...    AND    close all browsers
+    [Teardown]    Run keywords
+    ...     Log skip test condition
+    ...     AND
+    ...     Delete order frm Order code       ${ma_dh_kv_1}
+    ...     AND
+    ...     Close browser
 
 [Shopee] Đồng bộ tất cả hoá đơn khi không đủ tồn cho cho hàng hoá lô date
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
-    [Tags]    KOL-1678    shopee   quick     system    dev
-    [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
+    [Tags]    KOL-1678    shopee   quick    system    dev   important
+    Đăng nhập quản lý trên Kiotviet                                             ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                      ${shopee_shop}
@@ -230,13 +249,17 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
     Tìm hoá đơn lỗi trên popup Sync hoá đơn                                     ${ma_dh_kv_loi_2}
     Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
     close browser
-    [Teardown]    run keywords    Delete order frm Order code                   ${ma_dh_kv_1}
-                            ...    AND    close all browsers
+    [Teardown]    Run keywords
+    ...     Log skip test condition
+    ...     AND
+    ...     Delete order frm Order code       ${ma_dh_kv_1}
+    ...     AND
+    ...     Close browser
 
 [Shopee] Không tự động xác nhận vân đơn đã chuyển hoàn
     [Documentation]    Không Tick chọn tự động xác nhận vận đơn đã chuyển hoàn
     [Tags]    KOL-1679    quick       shopee    system    dev
-    [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}
+    Đăng nhập quản lý trên Kiotviet                                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                          ${shopee_shop}
@@ -265,7 +288,10 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
     Kiểm tra thông tin hoá đơn trên Kiotviet                                        ${list_ma_hang_tren_kv_case_XNCH}    ${list_ten_san_pham_tren_KV_case_XNCH}
                                                                                     ...    ${list_so_luong_san_pham_case_XNCH}    ${list_don_gia_san_pham_case_XNCH}    0
                                                                                     ...    ${tong_tien_hang_case_XNCH}    ${tong_tien_hang_case_XNCH}
-    [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn                              ${ma_hd_kv}    ${ma_dh_kv}
+    [Teardown]    Run keywords
+    ...     Log skip test condition
+    ...     AND
+    ...     Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
 
 *** Keywords ***
 Liên kết tay sản phẩm trên sàn với sản phẩm KV

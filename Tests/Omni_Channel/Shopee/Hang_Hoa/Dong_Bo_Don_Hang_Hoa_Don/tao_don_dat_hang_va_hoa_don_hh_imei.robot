@@ -1,18 +1,19 @@
 *** Settings ***
-Resource           ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
-Resource           ../../../../../Web/KiotViet/dang_nhap.robot
-Resource           ../../../../../Web/KiotViet/Giao_dich/dat_hang.robot
-Resource           ../../../../../Api/api_hanghoa.robot
-Resource           ../../../../../Api/api_shopee.robot
-Resource           ../../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
-Resource           ../../../../../Api/api_access.robot
-Resource           ../../../../../Api/api_mhbh_dathang.robot
-Resource           ../../../../../Common/Lib/common_keywords.robot
-Resource           ../../../../../Web/KiotViet/Giao_dich/hoa_don.robot
-Resource           ../../../../../Web/KiotViet/Thiet_Lap/lich_su_thao_tac.robot
-Resource           ../../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
+Resource              ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
+Resource              ../../../../../Web/KiotViet/dang_nhap.robot
+Resource              ../../../../../Web/KiotViet/Giao_dich/dat_hang.robot
+Resource              ../../../../../Api/api_hanghoa.robot
+Resource              ../../../../../Api/api_shopee.robot
+Resource              ../../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
+Resource              ../../../../../Api/api_access.robot
+Resource              ../../../../../Api/api_mhbh_dathang.robot
+Resource              ../../../../../Common/Lib/common_keywords.robot
+Resource              ../../../../../Web/KiotViet/Giao_dich/hoa_don.robot
+Resource              ../../../../../Web/KiotViet/Thiet_Lap/lich_su_thao_tac.robot
+Resource              ../../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
 Suite Setup           Get BearerToken as suite variable    admin
 Suite Teardown        Close all browsers
+Test Setup            Log skip test condition
 
 *** Variables ***
 # case 2 tạo đơn đặt hàng imie
@@ -30,8 +31,8 @@ ${ten_san_pham_tren_san_case_Imei}                      tất chân cho bé nam
 *** Test Cases ***
 [Shopee] Tạo đơn đặt hàng trên sàn Shopee với hàng Imei
     [Documentation]    Tạo đơn đặt hàng trên sàn shopee với sản phẩm đã liên kết với hàng của KV
-    [Tags]    KOL-1680    shopee    shopee_Synch_Imei_Case1    system    dev
-    [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}
+    [Tags]    KOL-1680   shopee   system   dev   important
+    Đăng nhập quản lý trên Kiotviet                                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                          ${shopee_shop}
@@ -49,13 +50,19 @@ ${ten_san_pham_tren_san_case_Imei}                      tất chân cho bé nam
     Đi đến 'Lịch sử thao tác'
     Tìm kiếm nội dung trên 'Lịch sử thao tác'                                       ${ma_dh_kv}
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác                       admin    Đồng bộ Shopee
-    ...    Tạo đơn đặt hàng: ${ma_dh_kv} từ đơn đặt hàng ${ma_dh} trên Shopee    giá trị: 25,000    ${list_ma_hang_tren_kv_case_Imei}[0]
-    [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
+                                                                                    ...     Tạo đơn đặt hàng: ${ma_dh_kv} từ đơn đặt hàng ${ma_dh} trên Shopee
+                                                                                    ...     giá trị: 25,000    ${list_ma_hang_tren_kv_case_Imei}[0]
+    [Teardown]    Run keywords
+    ...     Log skip test condition
+    ...     AND
+    ...     Delete order frm Order code       ${ma_dh_kv}
+    ...     AND
+    ...     Close browser
 
 [Shopee] Huỷ đơn đặt hàng với hàng Imei
     [Documentation]
-    [Tags]    KOL-1681    shopee    oder_cancel_case_imei    system    dev
-    [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}
+    [Tags]    KOL-1681    shopee   system    dev
+    Đăng nhập quản lý trên Kiotviet                                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                          ${shopee_shop}
@@ -72,14 +79,19 @@ ${ten_san_pham_tren_san_case_Imei}                      tất chân cho bé nam
     Kiểm tra thông tin đơn hàng trên Kiotviet                                       ${list_ma_hang_tren_kv_case_Imei}    ${list_ten_san_pham_tren_kv_case_Imei}
                                                                                     ...    ${list_so_luong_san_pham_case_Imei}    ${list_don_gia_san_pham_case_Imei}    ${list_giam_gia_san_pham_case_Imei}
                                                                                     ...    ${list_gia_ban_san_pham_case_Imei}    ${list_thanh_tien_case_Imei}    trang_thai=Đã hủy
-    [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
+    [Teardown]    Run keywords
+    ...     Log skip test condition
+    ...     AND
+    ...     Delete order frm Order code       ${ma_dh_kv}
+    ...     AND
+    ...     Close browser
 
 [Shopee] Tạo Hoá đơn với hàng Imei có trạng thái Shipped -To confirm receive - Completed
     [Documentation]    TẠO ĐƠN ĐẶT HÀNG xong chuyển trạng thái  READY_TO_SHIP -> LOGISTICS_READY để tạo hoá đơn. Tuy nhiên hoá đơn vẫn nằm trong danh sách đơn lỗi
     ...    tại vì đối với hàng Imei cần phải chọn imei bằng tay thì mới có thể tạo được hoá đơn
     ...    Tạo đơn đặt hàng trên sàn shopee với sản phẩm đã liên kết với hàng của KV
-    [Tags]    KOL-1682    shopee    quick         system    dev
-    [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}
+    [Tags]    KOL-1682    shopee    quick    system   dev
+    Đăng nhập quản lý trên Kiotviet                                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                          ${shopee_shop}
@@ -113,16 +125,19 @@ ${ten_san_pham_tren_san_case_Imei}                      tất chân cho bé nam
     Đi đến 'Lịch sử thao tác'
     Tìm kiếm nội dung trên 'Lịch sử thao tác'                                       ${ma_dh_kv}
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác                       admin    Đồng bộ Shopee
-    ...    Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})     giá trị: 25,000    ${list_ma_hang_tren_kv_case_Imei}[0]
-    ...    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
-    [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
+                                                                                    ...    Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})     giá trị: 25,000    ${list_ma_hang_tren_kv_case_Imei}[0]
+                                                                                    ...    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
+    [Teardown]    Run keywords
+    ...     Log skip test condition
+    ...     AND
+    ...     Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
 
 [Shopee] Tạo Hoá đơn với hàng Imei có trạng thái Shipped -To confirm receive - Canceled
     [Documentation]    TẠO ĐƠN ĐẶT HÀNG xong chuyển trạng thái  READY_TO_SHIP -> LOGISTICS_READY để tạo hoá đơn. Tuy nhiên hoá đơn vẫn nằm trong danh sách đơn lỗi
     ...    tại vì đối với hàng Imei cần phải chọn imei bằng tay thì mới có thể tạo được hoá đơn
     ...    Tạo đơn đặt hàng trên sàn shopee với sản phẩm đã liên kết với hàng của KV
-    [Tags]    KOL-1683	 shopee    quick         system    dev
-    [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}
+    [Tags]    KOL-1683	 shopee   quick   system    dev
+    Đăng nhập quản lý trên Kiotviet                                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                          ${shopee_shop}
@@ -156,9 +171,12 @@ ${ten_san_pham_tren_san_case_Imei}                      tất chân cho bé nam
     Đi đến 'Lịch sử thao tác'
     Tìm kiếm nội dung trên 'Lịch sử thao tác'                                       ${ma_dh_kv}
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác                       admin    Đồng bộ Shopee
-    ...    Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})     giá trị: 25,000    ${list_ma_hang_tren_kv_case_Imei}[0]
-    ...    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
-    [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
+                                                                                    ...    Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})     giá trị: 25,000    ${list_ma_hang_tren_kv_case_Imei}[0]
+                                                                                    ...    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
+    [Teardown]    Run keywords
+    ...     Log skip test condition
+    ...     AND
+    ...     Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
 
 *** Keywords ***
 Chờ đến khi hóa đơn thay đổi trạng thái

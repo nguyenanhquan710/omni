@@ -1,9 +1,12 @@
 *** Variables ***
 ${browser}                  headlesschrome
 ${web_url}                  https://testz23h.kiotviet.vn/man/
+${retry}                    10x
+${retry_interval}           15s
+
+#KV
 ${account}                  admin
 ${password}                 123
-
 #Shopee Shop
 ${ban_hang_shopee}          https://banhang.shopee.vn/
 ${shopee_shop}              kiotviet_test2021

@@ -7,3 +7,13 @@ Should contains
     FOR    ${i}    IN   @{varargs}
         should contain     ${text_input}     ${i}
     END
+
+Log skip test condition
+    ${skip}   ${value}    Run Keyword And Ignore Error    run keywords
+    ...     should contain    ${TEST TAGS}   important
+    ...     AND
+    ...     should be equal   '${TEST STATUS}'    'FAIL'
+    set suite variable     ${skip}    ${skip}
+
+Check test run condition
+    Run Keyword And Ignore Error     run keyword if    '${skip}'=='PASS'    fail   SKIP TEST
