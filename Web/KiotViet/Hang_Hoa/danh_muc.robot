@@ -53,6 +53,14 @@ Click liên kết kênh bán
     wait until page finish loading
     wait element and click    ${tab_hh_lien_ket_kenh_ban}
 
+Click thông tin hàng hoá
+    wait element and click    ${lable_tab_thong_tin_hh}
+
+Click button xoá hàng hoá trên danh mục
+    Wait Element And Click    ${button_xoa_hh}
+    wait element and click    ${button_confirm_delete_hh}
+    #//div[@class="toast-message"][.='Xóa hàng hóa: PIB10007 thành công']
+
 Thông tin liên kết kênh bán trên trang danh mục hàng hoá
     [Documentation]    lấy thông tin trên Liên kết kênh bán tại trang Hàng hoá -> danh mục
     [Arguments]     ${ten_kenh_ban}
@@ -134,3 +142,6 @@ ${button_lo_date_dau_tien}              (//span[@class='serialNumb'])[1]
 ${table_the_kho_hang_lo_date}           //div[@kendo-window='myKendoWindow']//tbody[@role='rowgroup']
 ${button_close_the_kho}                 //div[preceding-sibling::span[text()='Thẻ kho']]/a/span[.='Close']
 ${table_KH_dat}                         (//td[@class='cell-total txtR onOrderReserved']/a)[last()]
+${lable_tab_thong_tin_hh}               //span[.='Thông tin']
+${button_xoa_hh}                        //a[@ng-click="DeleteProduct(dataItem)"]
+${button_confirm_delete_hh}             (//button[@ng-enter="onConfirm()"])[last()]

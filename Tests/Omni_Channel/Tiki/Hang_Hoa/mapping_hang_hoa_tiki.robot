@@ -8,10 +8,10 @@ Resource           ../../../../Api/api_access.robot
 Resource           ../../../../Api/api_danhmuc_hanghoa.robot
 
 *** Variables ***
-${ten_san_pham_tren_san_case1}     Máy bán hàng cầm tay KPOS Mobile – B06
-${ma_Sku_san_pham_tren_san_case1}     KPOS-B06
-${ten_san_pham_tren_KV_case1}    Auto mapping hh case cho Tiki
-${ma_san_pham_tren_KV_case1}    automaphhcase1TIKI
+${ten_san_pham_tren_san_case1}              Gấu bông Kiều mạch Goblin Hàn Quốc 28cm
+${ma_Sku_san_pham_tren_san_case1}           TIKIMAP3
+${ten_san_pham_tren_KV_case1}               Auto mapping hh case cho Tiki
+${ma_san_pham_tren_KV_case1}                automaphhcase1TIKI
 
 *** Test Cases ***
 [Tiki] Tự động mapping hàng hoá nếu trùng SKU
@@ -22,7 +22,7 @@ ${ma_san_pham_tren_KV_case1}    automaphhcase1TIKI
     Bật tự động liên kết hàng hoá khi trùng SKU                         Tiki    ${tiki_shop}
     Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV              ${ten_san_pham_tren_san_case1}
     Đi đến 'Danh mục'
-    #{lấy ra 1 sản phẩm trên KV, chưa liên kết với hàng hoá trên sàn}
+    #lấy ra 1 sản phẩm trên KV, chưa liên kết với hàng hoá trên sàn}
     Tìm kiếm hàng hoá trên KV                                           ${ten_san_pham_tren_KV_case1}
     #đổi mã hàng trùng với SKU
     Đổi mã hàng hoá KV                                                  ${ten_san_pham_tren_KV_case1}     ${ma_Sku_san_pham_tren_san_case1}
