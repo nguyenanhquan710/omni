@@ -13,7 +13,7 @@ Resource              ../../../../../Web/KiotViet/Thiet_Lap/lich_su_thao_tac.rob
 Resource              ../../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
 Suite Setup           Get BearerToken as suite variable    admin
 Suite Teardown        Close all browsers
-Test Setup            Log skip test condition
+Test Setup            Check test run condition
 
 *** Variables ***
 # case 2 tạo đơn đặt hàng imie

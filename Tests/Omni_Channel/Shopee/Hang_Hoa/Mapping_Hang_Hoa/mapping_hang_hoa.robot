@@ -8,7 +8,7 @@ Resource           ../../../../../Api/api_access.robot
 Resource           ../../../../../Api/api_danhmuc_hanghoa.robot
 
 Suite Setup        Get BearerToken as suite variable    admin
-Test Setup         Log skip test condition
+Test Setup         Check test run condition
 
 *** Variables ***
 ${ten_san_pham_tren_san_case1}     auto mapping hang hoa case 1 Sữa 887670

@@ -6,7 +6,7 @@ Test Setup         Run keywords
                    ...  Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
 Suite Teardown     Close all browsers
 Test Teardown      Run keywords
-                   ...  Log skip test condition
+                   ...  Check test run condition
                    ...  AND
                    ...  Close browser
 

@@ -13,7 +13,7 @@ Resource           ../../../../../Api/api_mhbh_dathang.robot
 
 Suite Setup        Get BearerToken as suite variable    admin
 Suite Teardown     Close all browsers
-Test Setup         Log skip test condition
+Test Setup         Check test run condition
 
 *** Variables ***
 #case 1 tạo đơn đặt hàng
