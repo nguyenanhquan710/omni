@@ -26,7 +26,7 @@ $html_report_file =  $report_file.Substring($index,$length)
 
 Invoke-Expression -Command "$env:UserName"
 
-${command1} = "pabot --processes 10 -d "+ $report+"/"+$jobName+"/"+$jobNumber+" -r "+$html_report_file+" --variable env:"+$env+$includeTags+" Tests/"
+${command1} = "pabot --processes 3 -d "+ $report+"/"+$jobName+"/"+$jobNumber+" -r "+$html_report_file+" --variable env:"+$env+$includeTags+" Tests/"
 Write-Host $command1
 Invoke-Expression -Command $command1
 
@@ -34,7 +34,7 @@ get-content -Raw -Encoding utf8 $report/$jobName/$jobNumber/output.xml | % {$_ -
 Remove-Item $report/$jobName/$jobNumber/output.xml
 Rename-Item -Path $report/$jobName/$jobNumber/output_new.xml -Newname $report/$jobName/$jobNumber/output.xml
 
-${command2} = "pabot --processes 10 -d " +$report+"/"+$jobName+"/"+$jobNumber+" --rerunfailed "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml --output rerun.xml --variable env:"+$env+" Tests/"
+${command2} = "pabot --processes 3 -d " +$report+"/"+$jobName+"/"+$jobNumber+" --rerunfailed "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml --output rerun.xml --variable env:"+$env+" Tests/"
 Write-Host $command2
 Invoke-Expression -Command $command2
 
