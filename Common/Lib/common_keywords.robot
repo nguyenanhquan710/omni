@@ -16,4 +16,6 @@ Log skip test condition
     set suite variable     ${skip}    ${skip}
 
 Check test run condition
-    Run Keyword And Ignore Error     run keyword if    '${skip}'=='PASS'    fail   SKIP TEST
+    ${status}   ${value}    Run Keyword And Ignore Error    variable should exist   ${skip}
+    run keyword if    '${status}'=='FAIL'                   set suite variable      ${skip}      FAIL
+    run keyword if    '${skip}'=='PASS'    fail   SKIP TEST
