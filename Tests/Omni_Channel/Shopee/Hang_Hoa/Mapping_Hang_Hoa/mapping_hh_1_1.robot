@@ -1,13 +1,14 @@
 *** Settings ***
-Resource           ../../../../Resources/Environment_Data/Env_Product/${env}.robot
-Resource           ../../../../Web/KiotViet/dang_nhap.robot
-Resource           ../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
-Resource           ../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
-Resource           ../../../../Common/Lib/common_keywords.robot
-Resource           ../../../../Api/api_access.robot
-Resource           ../../../../Api/api_danhmuc_hanghoa.robot
+Resource           ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
+Resource           ../../../../../Web/KiotViet/dang_nhap.robot
+Resource           ../../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
+Resource           ../../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
+Resource           ../../../../../Common/Lib/common_keywords.robot
+Resource           ../../../../../Api/api_access.robot
+Resource           ../../../../../Api/api_danhmuc_hanghoa.robot
 
-Suite Setup           Get BearerToken as suite variable    admin
+Suite Setup        Get BearerToken as suite variable    admin
+Test Setup         Check test run condition
 
 *** Variables ***
 #case sống chết
@@ -29,8 +30,8 @@ Tạo hàng hoá chạy lần đầu trên môi trường mới
 
 [Shopee] Tự động mapping hàng hoá nếu trùng SKU
     [Documentation]  -1 shop trên sàn có 1 Sp A trên sàn có SKU và 123 -SP B trên kv có mã hàng là 123  => TỰ ĐỘNG LIÊN KẾT SP A TRÊN SÀN A - B TRÊN KV
-    [Tags]    KOL-1622   shopee    smoke    live   dev    quick
-    [Setup]   Đăng nhập quản lý trên Kiotviet                           ${web_url}    ${account}    ${password}
+    [Tags]    KOL-1622   shopee    smoke    live   dev    quick    important
+    Đăng nhập quản lý trên Kiotviet                                     ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                            Shopee
     Mở menu cập nhật kết nối sàn giao dịch                              ${shopee_shop}
@@ -43,8 +44,9 @@ Tạo hàng hoá chạy lần đầu trên môi trường mới
     Đổi mã hàng hoá KV                                                  ${ten_san_pham_tren_KV_case1}     ${ma_Sku_san_pham_tren_san_case1}
     Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết     ${ten_san_pham_tren_san_case1}    ${ten_san_pham_tren_KV_case1}
     Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá       ${shopee_shop}    ${ten_san_pham_tren_san_case1}    ${ten_san_pham_tren_KV_case1}
-    [Teardown]    RUN KEYWORDS    Xoá liên kết hàng hoá và tắt tự động mapping hàng hoá      ${ten_san_pham_tren_san_case1}    ${ten_san_pham_tren_KV_case1}      ${ma_san_pham_tren_KV_case1}
-                  ...    AND    close all browsers
+    [Teardown]    RUN KEYWORDS    Log skip test condition
+    ...    AND    Xoá liên kết hàng hoá và tắt tự động mapping hàng hoá      ${ten_san_pham_tren_san_case1}    ${ten_san_pham_tren_KV_case1}      ${ma_san_pham_tren_KV_case1}
+    ...    AND    Close browser
 
 [Shopee] Mapping hàng hoá không trùng SKU tại tab liên kết kênh bán
     [Documentation]  -1 shop trên sàn có 1 Sp A trên sàn có SKU và 123 -SP B trên kv có mã hàng là 123  => TỰ ĐỘNG LIÊN KẾT SP A TRÊN SÀN A - B TRÊN KV

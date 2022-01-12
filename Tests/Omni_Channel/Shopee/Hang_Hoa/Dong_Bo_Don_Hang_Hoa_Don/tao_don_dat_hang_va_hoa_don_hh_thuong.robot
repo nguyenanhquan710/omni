@@ -11,8 +11,9 @@ Resource           ../../../../../Api/api_shopee.robot
 Resource           ../../../../../Api/api_access.robot
 Resource           ../../../../../Api/api_mhbh_dathang.robot
 
-Suite Setup           Get BearerToken as suite variable    admin
-Suite Teardown        Close all browsers
+Suite Setup        Get BearerToken as suite variable    admin
+Suite Teardown     Close all browsers
+Test Setup         Check test run condition
 
 *** Variables ***
 #case 1 tạo đơn đặt hàng
@@ -38,7 +39,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
 
 *** Test Cases ***
 [Shopee] Tạo đơn đặt hàng cho hàng hóa thường
-    [Tags]   KOL-1646    shopee   smoke    dev     system
+    [Tags]   KOL-1646   shopee   smoke   dev   system   important
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
@@ -51,10 +52,15 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     Đi đến trang 'đặt hàng'
     Tìm kiếm đơn hàng theo mã phiếu đặt                             ${ma_dh_kv}
     Kiểm tra thông tin đơn hàng trên Kiotviet
-    [Teardown]    run keywords    Delete order frm Order code       ${ma_dh_kv}    AND    close all browsers
+    [Teardown]    Run keywords
+    ...     Log skip test condition
+    ...     AND
+    ...     Delete order frm Order code       ${ma_dh_kv}
+    ...     AND
+    ...     Close browser
 
 [Shopee] Huỷ đơn đặt hàng cho hàng hóa thường
-    [Tags]    KOL-1670    shopee     system        dev    quick
+    [Tags]    KOL-1670   shopee    system    dev   quick   important
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
@@ -70,10 +76,15 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     Chọn filter 'Đã hủy'
     Tìm kiếm đơn hàng theo mã phiếu đặt                             ${ma_dh_kv}
     Kiểm tra thông tin đơn hàng trên Kiotviet                       Đã hủy
-    [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
+    [Teardown]    Run keywords
+    ...     Log skip test condition
+    ...     AND
+    ...     Delete order frm Order code       ${ma_dh_kv}
+    ...     AND
+    ...     Close browser
 
 [Shopee] Tạo hóa đơn cho hàng hóa thường có trạng thái COMPLETED - LOGISTICS_DELIVERY_DONE
-    [Tags]    KOL-1647    shopee     smoke     dev     system
+    [Tags]    KOL-1647   shopee   smoke   dev   system   new
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
@@ -98,10 +109,13 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     Đi đến 'Lịch sử thao tác'
     Tìm kiếm nội dung trên 'Lịch sử thao tác'                       ${ma_hd}
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác       Đồng bộ trạng thái hóa đơn (${ma_hd})   Vận đơn: Trạng thái: Đang giao hàng -> Giao thành công
-    [Teardown]    Close browser
+    [Teardown]    Run keywords
+    ...     Log skip test condition
+    ...     AND
+    ...     Close browser
 
 [Shopee] Tạo hóa đơn cho hàng hóa thường có trạng thái CANCELLED - LOGISTICS_DELIVERY_FAILED
-    [Tags]   KOL-1672    shopee    SPE03-02     system    quick
+    [Tags]   KOL-1672   shopee   system    quick
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
@@ -126,10 +140,13 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     Đi đến 'Lịch sử thao tác'
     Tìm kiếm nội dung trên 'Lịch sử thao tác'                       ${ma_hd}
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác       Đồng bộ trạng thái hóa đơn (${ma_hd})   Vận đơn: Trạng thái: Đang giao hàng -> Đang chuyển hoàn
-    [Teardown]    Close browser
+    [Teardown]    Run keywords
+    ...     Log skip test condition
+    ...     AND
+    ...     Close browser
 
 [Shopee] Tạo hóa đơn cho hàng hóa thường có trạng thái TO_CONFIRM_RECEIVE - LOGISTICS_DELIVERY_DONE
-    [Tags]    shopee    SPE03-03    system    quick
+    [Tags]    shopee   system    quick
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
@@ -151,13 +168,16 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     Đi đến 'Lịch sử thao tác'
     Tìm kiếm nội dung trên 'Lịch sử thao tác'                       ${ma_hd}
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác       Đồng bộ trạng thái hóa đơn (${ma_hd})   Vận đơn: Trạng thái: Đang giao hàng -> Giao thành công
-    [Teardown]    Close browser
+    [Teardown]    Run keywords
+    ...     Log skip test condition
+    ...     AND
+    ...     Close browser
 
 [Shopee] Đồng bộ đơn hàng thành công qua danh sách lỗi
     [Documentation]    case1: Hàng hóa chưa được liên kết     expect: 1: Đơn hiển thị trong DS đơn lỗi
     ...    case2: liên kết hàng hoá với hàng trên KV      expect: đơn được đồng bộ thành công qua danh sách lỗi
     [Tags]    KOL-1673     shopee      quick         song_chet_dev
-    [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     #case 1
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                            Shopee
@@ -182,8 +202,15 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     Tìm kiếm đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, Lazada, Shopee, Sendo     ${ma_dh_kv}    ${get_item_id}
     Click đồng bộ đơn hàng lỗi
     Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
-    Tìm kiếm đơn hàng theo mã phiếu đặt                                                   ${ma_dh_kv}
-    [Teardown]    run keywords    Xoá liên kết hàng hoá    ${ten_san_pham_tren_san_oder_erorr}    AND    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
+    Tìm kiếm đơn hàng theo mã phiếu đặt
+    [Teardown]    run keywords
+    ...     Log skip test condition
+    ...     AND
+    ...     Xoá liên kết hàng hoá    ${ten_san_pham_tren_san_oder_erorr}
+    ...     AND
+    ...     Delete order frm Order code    ${ma_dh_kv}
+    ...     AND
+    ...     Close browser
 
 *** Keywords ***
 Thay đổi trạng thái hóa đơn

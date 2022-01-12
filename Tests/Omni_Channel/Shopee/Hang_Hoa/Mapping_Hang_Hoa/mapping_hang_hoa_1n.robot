@@ -1,13 +1,14 @@
 *** Settings ***
-Resource           ../../../../Resources/Environment_Data/Env_Product/${env}.robot
-Resource           ../../../../Web/KiotViet/dang_nhap.robot
-Resource           ../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
-Resource           ../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
-Resource           ../../../../Common/Lib/common_keywords.robot
-Resource           ../../../../Api/api_access.robot
-Resource           ../../../../Api/api_danhmuc_hanghoa.robot
+Resource           ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
+Resource           ../../../../../Web/KiotViet/dang_nhap.robot
+Resource           ../../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
+Resource           ../../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
+Resource           ../../../../../Common/Lib/common_keywords.robot
+Resource           ../../../../../Api/api_access.robot
+Resource           ../../../../../Api/api_danhmuc_hanghoa.robot
 
-Suite Setup           Get BearerToken as suite variable    admin
+Suite Setup        Get BearerToken as suite variable    admin
+Test Setup         Log skip test condition
 
 *** Variables ***
 #case 1
@@ -26,6 +27,7 @@ ${ten_sp_B_tren_KV_2}                       Auto mapping hh 1 vs n shoppe case 1
 ${ma_sp_B_tren_KV_2}                        automaphhcase1vsN
 #${ten_san_pham_tren_KV_2}                   Auto mp 1 vs n shoppe 1 hàng khác sku
 #${ma_san_pham_tren_KV_2}                    automaphh1vsn4shy2d
+
 *** Test Cases ***
 [Shopee] Tạo sản phẩm trên KV khi chạy TC ở môi trường mới
     [Documentation]    note: CHỈ CHẠY 1 LẦN Ở shop mới chưa có sản phẩm, nếu đã có sản phẩm trên shop đó rồi TC sẽ fail vì không tạo đc hàng hoá

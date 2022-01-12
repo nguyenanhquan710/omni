@@ -1,18 +1,19 @@
 *** Settings ***
-Resource           ../../../../Resources/Environment_Data/Env_Product/${env}.robot
-Resource           ../../../../Web/KiotViet/dang_nhap.robot
-Resource           ../../../../Web/KiotViet/Giao_dich/dat_hang.robot
-Resource           ../../../../Api/api_hanghoa.robot
-Resource           ../../../../Api/api_shopee.robot
-Resource           ../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
-Resource           ../../../../Api/api_access.robot
-Resource           ../../../../Api/api_mhbh_dathang.robot
-Resource           ../../../../Common/Lib/common_keywords.robot
-Resource           ../../../../Web/KiotViet/Giao_dich/hoa_don.robot
-Resource           ../../../../Web/KiotViet/Thiet_Lap/lich_su_thao_tac.robot
-Resource           ../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
+Resource              ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
+Resource              ../../../../../Web/KiotViet/dang_nhap.robot
+Resource              ../../../../../Web/KiotViet/Giao_dich/dat_hang.robot
+Resource              ../../../../../Api/api_hanghoa.robot
+Resource              ../../../../../Api/api_shopee.robot
+Resource              ../../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
+Resource              ../../../../../Api/api_access.robot
+Resource              ../../../../../Api/api_mhbh_dathang.robot
+Resource              ../../../../../Common/Lib/common_keywords.robot
+Resource              ../../../../../Web/KiotViet/Giao_dich/hoa_don.robot
+Resource              ../../../../../Web/KiotViet/Thiet_Lap/lich_su_thao_tac.robot
+Resource              ../../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
 Suite Setup           Get BearerToken as suite variable    admin
 Suite Teardown        Close all browsers
+Test Setup            Check test run condition
 
 *** Variables ***
 #case 1 tạo đơn đặt hàng với hàng lodate
@@ -30,8 +31,8 @@ ${ten_san_pham_tren_san_case_lodate}                    Sữa rửa mặt 146887
 *** Test Cases ***
 [Shopee] Tạo đơn đặt hàng trên sàn Shopee với hàng lodate
     [Documentation]    TẠO ĐƠN ĐẶT HÀNG
-    [Tags]    	KOL-1684    shopee    shopee_Synch_Lodate_Case1    system    dev
-    [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}
+    [Tags]    KOL-1684    shopee    system    dev   important
+    Đăng nhập quản lý trên Kiotviet                                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                          ${shopee_shop}
@@ -49,11 +50,16 @@ ${ten_san_pham_tren_san_case_lodate}                    Sữa rửa mặt 146887
     Tìm kiếm nội dung trên 'Lịch sử thao tác'                                       ${ma_dh_kv}
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác                       admin    Đồng bộ Shopee
     ...    Tạo đơn đặt hàng: ${ma_dh_kv} từ đơn đặt hàng ${ma_dh} trên Shopee    giá trị: 30,000    ${list_ma_hang_tren_kv_case_lodate}[0]
-    [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
+    [Teardown]    Run keywords
+    ...     Log skip test condition
+    ...     AND
+    ...     Delete order frm Order code       ${ma_dh_kv}
+    ...     AND
+    ...     Close browser
 
 [Shopee] Huỷ đơn đặt hàng với hàng Lodate
-    [Tags]    	KOL-1685    shopee    oder_cancel_case_lodate    system    dev
-    [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}    ${account}    ${password}
+    [Tags]    KOL-1685   shopee   system   dev
+    Đăng nhập quản lý trên Kiotviet                                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                          ${shopee_shop}
@@ -73,13 +79,19 @@ ${ten_san_pham_tren_san_case_lodate}                    Sữa rửa mặt 146887
     Đi đến 'Lịch sử thao tác'
     Tìm kiếm nội dung trên 'Lịch sử thao tác'                                       ${ma_dh_kv}
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác                       admin    Đồng bộ Shopee
-    ...    Tạo đơn đặt hàng: ${ma_dh_kv} từ đơn đặt hàng ${ma_dh} trên Shopee    giá trị: 30,000    ${list_ma_hang_tren_kv_case_lodate}[0]
-    [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
+                                                                                    ...    Tạo đơn đặt hàng: ${ma_dh_kv} từ đơn đặt hàng ${ma_dh} trên Shopee
+                                                                                    ...    giá trị: 30,000    ${list_ma_hang_tren_kv_case_lodate}[0]
+    [Teardown]    Run keywords
+    ...     Log skip test condition
+    ...     AND
+    ...     Delete order frm Order code       ${ma_dh_kv}
+    ...     AND
+    ...     Close browser
 
 [Shopee] Tạo hoá đơn với hàng lodate trạng thái Shipped -To confirm receive - Complete
     [Documentation]    TẠO hoá đơn khi bật chức năng tự động chọn hàng lô date khi tạo hoá đơn, hoá đơn được tạo sẽ vào danh sách đơn thành công
-    [Tags]    KOL-1686    shopee    quick         system    dev
-    [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
+    [Tags]    KOL-1686   shopee   quick   system   dev
+    Đăng nhập quản lý trên Kiotviet                                             ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                      ${shopee_shop}
@@ -92,33 +104,38 @@ ${ten_san_pham_tren_san_case_lodate}                    Sữa rửa mặt 146887
     Chuyển trạng thái đơn hàng                                                  ${shopee_shop}    ${ma_dh}    READY_TO_SHIP    LOGISTICS_REQUEST_CREATED
     Đi đến trang 'hoá đơn'
     Tìm hoá đơn hàng lodate trên trang 'Hoá đơn'                                ${ma_hd_kv}
-    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                              Đang xử lý    Chờ xử lý
-    Thay đổi trạng thái hóa đơn                                                     ${shopee_shop}   ${ma_dh}   SHIPPED   LOGISTICS_READY
-    Chờ đến khi hóa đơn thay đổi trạng thái                                         ${ma_hd_kv}        Đang giao hàng
-    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                              Đang xử lý      Đang giao hàng
-    Thay đổi trạng thái hóa đơn                                                     ${shopee_shop}   ${ma_dh}       TO_CONFIRM_RECEIVE  LOGISTICS_READY
-    Chờ đến khi hóa đơn thay đổi trạng thái                                         ${ma_hd_kv}        Đang giao hàng
-    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                              Đang xử lý      Đang giao hàng
-    Thay đổi trạng thái hóa đơn                                                     ${shopee_shop}   ${ma_dh}       COMPLETED           LOGISTICS_DELIVERY_DONE
-    Chờ đến khi hóa đơn thay đổi trạng thái                                         ${ma_hd_kv}        Giao thành công
-    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                              Đang xử lý      Giao thành công
+    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                          Đang xử lý    Chờ xử lý
+    Thay đổi trạng thái hóa đơn                                                 ${shopee_shop}   ${ma_dh}   SHIPPED   LOGISTICS_READY
+    Chờ đến khi hóa đơn thay đổi trạng thái                                     ${ma_hd_kv}        Đang giao hàng
+    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                          Đang xử lý      Đang giao hàng
+    Thay đổi trạng thái hóa đơn                                                 ${shopee_shop}   ${ma_dh}       TO_CONFIRM_RECEIVE  LOGISTICS_READY
+    Chờ đến khi hóa đơn thay đổi trạng thái                                     ${ma_hd_kv}        Đang giao hàng
+    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                          Đang xử lý      Đang giao hàng
+    Thay đổi trạng thái hóa đơn                                                 ${shopee_shop}   ${ma_dh}       COMPLETED           LOGISTICS_DELIVERY_DONE
+    Chờ đến khi hóa đơn thay đổi trạng thái                                     ${ma_hd_kv}        Giao thành công
+    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                          Đang xử lý      Giao thành công
     Kiểm tra thông tin hoá đơn trên Kiotviet                                    ${list_ma_hang_tren_kv_case_lodate}    ${list_ten_san_pham_tren_kv_case_lodate}
                                                                                 ...    ${list_so_luong_san_pham_case_lodate}    ${list_don_gia_san_pham_case_lodate}    ${list_giam_gia_san_pham_case_lodate}
                                                                                 ...    ${list_gia_ban_san_pham_case_lodate}    ${list_thanh_tien_case_lodate}     	Đang xử lý
     Đi đến 'Danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                              ${list_ten_san_pham_tren_kv_case_lodate}[0]
     Click vào Lô - hạn sử dụng
-    Kiểm tra thông tin hoá đơn hàng lodate trên trang 'Danh mục'                 ${ma_hd_kv}           Bán hàng
+    Kiểm tra thông tin hoá đơn hàng lodate trên trang 'Danh mục'                ${ma_hd_kv}           Bán hàng
     Đi đến 'Lịch sử thao tác'
-    Tìm kiếm nội dung trên 'Lịch sử thao tác'                                       ${ma_dh_kv}
-    Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác                       admin    Đồng bộ Shopee
-    ...    Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})    giá trị: 30,000    ${list_ma_hang_tren_kv_case_lodate}[0]    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
-    [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
+    Tìm kiếm nội dung trên 'Lịch sử thao tác'                                   ${ma_dh_kv}
+    Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác                   admin    Đồng bộ Shopee
+                                                                                ...     Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})
+                                                                                ...     giá trị: 30,000    ${list_ma_hang_tren_kv_case_lodate}[0]
+                                                                                ...     trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
+    [Teardown]    run keywords
+    ...     Log skip test condition
+    ...     AND
+    ...     Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
 
 [Shopee] Tạo hoá đơn với hàng lodate trạng thái Shipped -To confirm receive - Canceled
     [Documentation]    TẠO hoá đơn khi bật chức năng tự động chọn hàng lô date khi tạo hoá đơn, hoá đơn được tạo sẽ vào danh sách đơn thành công
-    [Tags]    KOL-1687    shopee    quick         system    dev
-    [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
+    [Tags]    KOL-1687    shopee    quick   system    dev
+    Đăng nhập quản lý trên Kiotviet                                             ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                      ${shopee_shop}
@@ -131,33 +148,38 @@ ${ten_san_pham_tren_san_case_lodate}                    Sữa rửa mặt 146887
     Chuyển trạng thái đơn hàng                                                  ${shopee_shop}    ${ma_dh}    READY_TO_SHIP    LOGISTICS_REQUEST_CREATED
     Đi đến trang 'hoá đơn'
     Tìm hoá đơn hàng lodate trên trang 'Hoá đơn'                                ${ma_hd_kv}
-    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                              Đang xử lý    Chờ xử lý
-    Thay đổi trạng thái hóa đơn                                                     ${shopee_shop}   ${ma_dh}   SHIPPED   LOGISTICS_READY
-    Chờ đến khi hóa đơn thay đổi trạng thái                                         ${ma_hd_kv}        Đang giao hàng
-    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                              Đang xử lý      Đang giao hàng
-    Thay đổi trạng thái hóa đơn                                                     ${shopee_shop}   ${ma_dh}       TO_CONFIRM_RECEIVE  LOGISTICS_READY
-    Chờ đến khi hóa đơn thay đổi trạng thái                                         ${ma_hd_kv}        Đang giao hàng
-    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                              Đang xử lý      Đang giao hàng
-    Thay đổi trạng thái hóa đơn                                                     ${shopee_shop}   ${ma_dh}       CANCELLED    LOGISTICS_DELIVERY_FAILED
-    Chờ đến khi hóa đơn thay đổi trạng thái                                         ${ma_hd_kv}        Đang chuyển hoàn
-    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                              Đang xử lý      Đang chuyển hoàn
+    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                          Đang xử lý    Chờ xử lý
+    Thay đổi trạng thái hóa đơn                                                 ${shopee_shop}   ${ma_dh}   SHIPPED   LOGISTICS_READY
+    Chờ đến khi hóa đơn thay đổi trạng thái                                     ${ma_hd_kv}        Đang giao hàng
+    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                          Đang xử lý      Đang giao hàng
+    Thay đổi trạng thái hóa đơn                                                 ${shopee_shop}   ${ma_dh}       TO_CONFIRM_RECEIVE  LOGISTICS_READY
+    Chờ đến khi hóa đơn thay đổi trạng thái                                     ${ma_hd_kv}        Đang giao hàng
+    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                          Đang xử lý      Đang giao hàng
+    Thay đổi trạng thái hóa đơn                                                 ${shopee_shop}   ${ma_dh}       CANCELLED    LOGISTICS_DELIVERY_FAILED
+    Chờ đến khi hóa đơn thay đổi trạng thái                                     ${ma_hd_kv}        Đang chuyển hoàn
+    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                          Đang xử lý      Đang chuyển hoàn
     Kiểm tra thông tin hoá đơn trên Kiotviet                                    ${list_ma_hang_tren_kv_case_lodate}    ${list_ten_san_pham_tren_kv_case_lodate}
                                                                                 ...    ${list_so_luong_san_pham_case_lodate}    ${list_don_gia_san_pham_case_lodate}    ${list_giam_gia_san_pham_case_lodate}
                                                                                 ...    ${list_gia_ban_san_pham_case_lodate}    ${list_thanh_tien_case_lodate}     	Đang xử lý
     Đi đến 'Danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                              ${list_ten_san_pham_tren_kv_case_lodate}[0]
     Click vào Lô - hạn sử dụng
-    Kiểm tra thông tin hoá đơn hàng lodate trên trang 'Danh mục'                 ${ma_hd_kv}           Bán hàng
+    Kiểm tra thông tin hoá đơn hàng lodate trên trang 'Danh mục'                ${ma_hd_kv}           Bán hàng
     Đi đến 'Lịch sử thao tác'
-    Tìm kiếm nội dung trên 'Lịch sử thao tác'                                       ${ma_dh_kv}
-    Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác                       admin    Đồng bộ Shopee
-    ...    Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})    giá trị: 30,000    ${list_ma_hang_tren_kv_case_lodate}[0]    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
-    [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
+    Tìm kiếm nội dung trên 'Lịch sử thao tác'                                   ${ma_dh_kv}
+    Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác                   admin    Đồng bộ Shopee
+                                                                                ...     Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})
+                                                                                ...     giá trị: 30,000    ${list_ma_hang_tren_kv_case_lodate}[0]
+                                                                                ...     trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
+    [Teardown]    run keywords
+    ...     Log skip test condition
+    ...     AND
+    ...     Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
 
 [Shopee] Tạo hoá đơn với hàng lodate trạng thái Shipped -To confirm receive
     [Documentation]    TẠO hoá đơn khi bật chức năng tự động chọn hàng lô date khi tạo hoá đơn, hoá đơn được tạo sẽ vào danh sách đơn thành công
-    [Tags]    KOL-1688    shopee    shopee_Synch_Lodate_Case234    system    dev
-    [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
+    [Tags]    KOL-1688   shopee   system    dev
+    Đăng nhập quản lý trên Kiotviet                                             ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                      ${shopee_shop}
@@ -181,15 +203,20 @@ ${ten_san_pham_tren_san_case_lodate}                    Sữa rửa mặt 146887
                                                                                 ...    ${list_so_luong_san_pham_case_lodate}    ${list_don_gia_san_pham_case_lodate}    ${list_giam_gia_san_pham_case_lodate}
                                                                                 ...    ${list_gia_ban_san_pham_case_lodate}    ${list_thanh_tien_case_lodate}     	Đang xử lý
     Đi đến 'Lịch sử thao tác'
-    Tìm kiếm nội dung trên 'Lịch sử thao tác'                                       ${ma_dh_kv}
-    Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác                       admin    Đồng bộ Shopee
-    ...    Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})    giá trị: 30,000    ${list_ma_hang_tren_kv_case_lodate}[0]    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
-    [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
+    Tìm kiếm nội dung trên 'Lịch sử thao tác'                                   ${ma_dh_kv}
+    Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác                   admin    Đồng bộ Shopee
+                                                                                ...     Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})
+                                                                                ...     giá trị: 30,000    ${list_ma_hang_tren_kv_case_lodate}[0]
+                                                                                ...     trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
+    [Teardown]    Run keywords
+    ...     Log skip test condition
+    ...     AND
+    ...     Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
 
 [Shopee] Tạo hoá đơn với hàng lodate thành công khi bật chức năng tự động chọn hàng lô date
     [Documentation]    TẠO hoá đơn khi bật chức năng tự động chọn hàng lô date khi tạo hoá đơn, hoá đơn được tạo sẽ vào danh sách đơn thành công
-    [Tags]    KOL-1689    shopee    shopee_Synch_Lodate_Case2    system    dev
-    [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
+    [Tags]    KOL-1689   shopee   system    dev
+    Đăng nhập quản lý trên Kiotviet                                             ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                      ${shopee_shop}
@@ -208,17 +235,22 @@ ${ten_san_pham_tren_san_case_lodate}                    Sữa rửa mặt 146887
     Đi đến 'Danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                              ${list_ten_san_pham_tren_kv_case_lodate}[0]
     Click vào Lô - hạn sử dụng
-    Kiểm tra thông tin hoá đơn hàng lodate trên trang 'Danh mục'                 ${ma_hd_kv}           Bán hàng
+    Kiểm tra thông tin hoá đơn hàng lodate trên trang 'Danh mục'                ${ma_hd_kv}           Bán hàng
     Đi đến 'Lịch sử thao tác'
-    Tìm kiếm nội dung trên 'Lịch sử thao tác'                                       ${ma_dh_kv}
-    Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác                       admin    Đồng bộ Shopee
-    ...    Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})    giá trị: 30,000    ${list_ma_hang_tren_kv_case_lodate}[0]    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
-    [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
+    Tìm kiếm nội dung trên 'Lịch sử thao tác'                                   ${ma_dh_kv}
+    Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác                   admin    Đồng bộ Shopee
+                                                                                ...     Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})
+                                                                                ...     giá trị: 30,000    ${list_ma_hang_tren_kv_case_lodate}[0]
+                                                                                ...     trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
+    [Teardown]    Run keywords
+    ...     Log skip test condition
+    ...     AND
+    ...     Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
 
 [Shopee] Tạo hoá đơn với hàng lodate thành công khi tắt chức năng tự động chọn hàng lô date
     [Documentation]    TẠO hoá đơn khi TẮT chức năng tự động chọn hàng lô date khi tạo hoá đơn, hoá đơn được tạo sẽ vào dnah sách đơn lỗi
-    [Tags]    KOL-1690    shopee    shopee_Synch_Lodate_Case3    system    dev
-    [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
+    [Tags]    KOL-1690    shopee    system    dev
+    Đăng nhập quản lý trên Kiotviet                                             ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                      ${shopee_shop}
@@ -240,10 +272,15 @@ ${ten_san_pham_tren_san_case_lodate}                    Sữa rửa mặt 146887
                                                                                 ...    ${list_so_luong_san_pham_case_lodate}    ${list_don_gia_san_pham_case_lodate}    ${list_giam_gia_san_pham_case_lodate}
                                                                                 ...    ${list_gia_ban_san_pham_case_lodate}    ${list_thanh_tien_case_lodate}    	Đang xử lý
     Đi đến 'Lịch sử thao tác'
-    Tìm kiếm nội dung trên 'Lịch sử thao tác'                                       ${ma_dh_kv}
-    Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác                       admin    Đồng bộ Shopee
-    ...    Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})    giá trị: 30,000    ${list_ma_hang_tren_kv_case_lodate}[0]    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
-   [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
+    Tìm kiếm nội dung trên 'Lịch sử thao tác'                                   ${ma_dh_kv}
+    Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác                   admin    Đồng bộ Shopee
+                                                                                ...     Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})
+                                                                                ...     giá trị: 30,000    ${list_ma_hang_tren_kv_case_lodate}[0]
+                                                                                ...     trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
+    [Teardown]    Run keywords
+    ...     Log skip test condition
+    ...     AND
+    ...     Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
 
 *** Keywords ***
 Chờ đến khi hóa đơn thay đổi trạng thái
