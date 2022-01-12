@@ -12,7 +12,7 @@ Test Teardown      Run keywords
 
 *** Test Cases ***
 [Shopee] Đồng bộ tồn kho trên shopee
-    [Tags]    KOL-1623  shopee   smoke    live    dev    quick  important
+    [Tags]    KOL-1623  shopee   smoke   system    live   dev   quick  important
     fail
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
