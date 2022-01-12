@@ -9,11 +9,9 @@ Should contains
     END
 
 Log skip test condition
-    ${skip}   ${value}    Run Keyword And Ignore Error    run keywords
-    ...     should contain    ${TEST TAGS}   important
-    ...     AND
-    ...     should be equal   '${TEST STATUS}'    'FAIL'
-    set suite variable     ${skip}    ${skip}
+    ${skip}   ${value}    run keyword and ignore error     should be equal   '${TEST STATUS}'    'FAIL'
+    ${is_important}       run keyword and return status    should contain    ${TEST TAGS}        important
+    run keyword if    '${is_important}'=='True'     set suite variable     ${skip}    ${skip}
 
 Check test run condition
     ${status}   ${value}    Run Keyword And Ignore Error    variable should exist   ${skip}
