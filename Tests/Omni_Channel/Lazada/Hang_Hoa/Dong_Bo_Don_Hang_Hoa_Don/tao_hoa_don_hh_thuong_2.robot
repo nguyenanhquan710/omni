@@ -12,10 +12,11 @@ Resource           tao_hoa_don_hh_thuong_kw.robot
 
 Suite Setup           Get BearerToken as suite variable    admin
 Suite Teardown        Close all browsers
+Test Setup            Check test run condition
 
 *** Test Cases ***
 [Lazada] Tạo hoá đơn ready_to_ship - shipped- shipped_back
-    [Tags]     KOL-1711  lazada    create_invoice_lazada_case9     system    dev
+    [Tags]     KOL-1711  lazada    create_invoice_lazada_case9     system    dev    important
     [Setup]    Đăng nhập quản lý trên Kiotviet                              ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
@@ -43,7 +44,9 @@ Suite Teardown        Close all browsers
                                                                             ...    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
                                                                             ...    Vận đơn: Trạng thái: Chờ xử lý -> Đang giao hàng
                                                                             ...    Vận đơn: Trạng thái: Đang giao hàng -> Đang chuyển hoàn
-    [Teardown]    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
+    [Teardown]    Run keywords
+    ...     Log skip test condition
+    ...     AND    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
 
 [Lazada] Tạo hoá đơn ready_to_ship - shipped- package_scrapped
     [Tags]     KOL-1712    lazada    create_invoice_lazada_case6     system    dev
@@ -74,7 +77,9 @@ Suite Teardown        Close all browsers
                                                                             ...    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
                                                                             ...    Vận đơn: Trạng thái: Chờ xử lý -> Đang giao hàng
                                                                             ...    Vận đơn: Trạng thái: Đang giao hàng -> Đang chuyển hoàn
-    [Teardown]    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
+    [Teardown]    Run keywords
+    ...     Log skip test condition
+    ...     AND    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
 
 [Lazada] Tạo hoá đơn ready_to_ship - shipped- lost_by_3pl
     [Tags]     KOL-1713    lazada    create_invoice_lazada_case7     system    dev
@@ -105,7 +110,9 @@ Suite Teardown        Close all browsers
                                                                             ...    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
                                                                             ...    Vận đơn: Trạng thái: Chờ xử lý -> Đang giao hàng
                                                                             ...    Vận đơn: Trạng thái: Đang giao hàng -> Đang chuyển hoàn
-    [Teardown]    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
+    [Teardown]    Run keywords
+    ...     Log skip test condition
+    ...     AND    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
 
 [Lazada] Tạo hoá đơn ready_to_ship - shipped - damaged_by_3pl
     [Tags]     KOL-1714    lazada    create_invoice_lazada_case8     system    dev
@@ -136,4 +143,6 @@ Suite Teardown        Close all browsers
                                                                             ...    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
                                                                             ...    Vận đơn: Trạng thái: Chờ xử lý -> Đang giao hàng
                                                                             ...    Vận đơn: Trạng thái: Đang giao hàng -> Đang chuyển hoàn
-    [Teardown]    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
+    [Teardown]    Run keywords
+    ...     Log skip test condition
+    ...     AND    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}

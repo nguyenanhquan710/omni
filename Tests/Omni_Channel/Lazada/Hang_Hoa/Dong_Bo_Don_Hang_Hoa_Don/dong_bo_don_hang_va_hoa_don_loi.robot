@@ -14,6 +14,8 @@ Resource           ../../../../../Common/Lib/common_keywords.robot
 
 Suite Setup           Get BearerToken as suite variable    admin
 Suite Teardown        Close all browsers
+Test Setup            Check test run condition
+
 *** Variables ***
 #NOTE: check mã SKU trên https://kvpos.com:55023/ nếu mã SKU chưa tồn tại thì thêm SKU cho sản phẩm thì mới tạo được đơn hàng (chú ý giá sản phẩm)
 #case không đủ tồn
@@ -41,7 +43,7 @@ Suite Teardown        Close all browsers
 *** Test Cases ***
 [Lazada] Đồng bộ đơn hàng thành công qua danh sách lỗi khi chưa liên kết hh giữa sàn và KV
     [Documentation]    CASE: Chưa có liên kết hàng hoá giữa hàng trên sàn LAZADA và KiotViet
-    [Tags]     KOL-1651  lazada   quick     system    dev
+    [Tags]     KOL-1651  lazada   quick     system    dev   important
     [Setup]    Đăng nhập quản lý trên Kiotviet                                      ${web_url}          ${account}          ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Lazada
@@ -68,8 +70,10 @@ Suite Teardown        Close all browsers
     Kiểm tra thông tin trên phiếu đặt hàng                                          ${list_ma_hang_tren_kv_case_oder_erorr}             ${list_ten_san_pham_tren_kv_case_oder_erorr}    ${list_so_luong_san_pham_case_oder_erorr}
                                                                                     ...    ${list_don_gia_san_pham_case_oder_erorr}         ${list_don_gia_san_pham_case_oder_erorr}
                                                                                     ...    ${list_don_gia_san_pham_case_oder_erorr}
-    [Teardown]    run keywords    Xoá liên kết hàng hoá                             ${list_ten_san_pham_tren_san_case_oder_erorr}[0]
-                              ...    AND    Delete order frm Order code             ${ma_dh_kv}    AND    close all browsers
+    [Teardown]    run keywords
+    ...     Log skip test condition
+    ...     AND    Xoá liên kết hàng hoá                   ${list_ten_san_pham_tren_san_case_oder_erorr}[0]
+     ...    AND    Delete order frm Order code             ${ma_dh_kv}    AND    close browser
 
 [Lazada] Đồng bộ đơn hàng thành công qua danh sách lỗi khi không đủ tồn
     [Tags]     KOL-1700	    lazada    system    dev
@@ -108,7 +112,9 @@ Suite Teardown        Close all browsers
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác                       Tạo đơn đặt hàng: ${ma_dh_kv} từ đơn đặt hàng trên ${lazada_shop}
                                                                                     ...    Tạo đơn đặt hàng KHÔNG thành công: ${ma_dh_kv}
                                                                                     ...    ${ten_sp_tren_KV_1}[0]: Đặt hàng quá số lượng cho phép
-    [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
+    [Teardown]    run keywords
+    ...     Log skip test condition
+    ...     AND    Delete order frm Order code    ${ma_dh_kv}    AND    close browser
 
 [Lazada] Đồng bộ tất cả đơn đặt hàng khi không đủ tồn cho cho hàng hoá thường
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
@@ -154,8 +160,10 @@ Suite Teardown        Close all browsers
     Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng                                   ${ma_dh_kv_2}
     kiểm tra messages lỗi trên popup sync đơn đặt hàng tiki, lazada, shopee, sendo     ${ten_sp_tren_KV_1}[0]: Đặt hàng quá số lượng cho phép
     Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
-    [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv_1}
-                            ...    AND    close all browsers
+    [Teardown]    run keywords
+    ...     Log skip test condition
+    ...     AND    Delete order frm Order code    ${ma_dh_kv_1}
+    ...     AND    close all browsers
 
 [Lazada] Đồng bộ tất cả hoá đơn cho hàng hoá lô date
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
@@ -194,8 +202,10 @@ Suite Teardown        Close all browsers
     Tìm kiếm hoá đơn trên trang 'Hoá đơn'                                       ${ma_dh_kv_loi_1}
     Tìm hoá đơn lỗi trên popup Sync hoá đơn                                     ${ma_dh_kv_loi_2}
     Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
-    [Teardown]    run keywords    Delete order frm Order code                   ${ma_dh_kv_1}
-                            ...    AND    close all browsers
+    [Teardown]    run keywords
+    ...     Log skip test condition
+    ...     AND    Delete order frm Order code                   ${ma_dh_kv_1}
+     ...    AND    close all browsers
 
 *** Keywords ***
 Lấy tên mã đơn hàng (hoá đơn) thứ hai trong danh sách đơn lỗi
@@ -212,12 +222,12 @@ Tạo mã hoá đơn theo mã đơn hàng
 
 Tìm hoá đơn lỗi trên popup Sync hoá đơn
     [Arguments]    ${invoice_code}
-    FOR    ${i}    IN RANGE    5
+    FOR    ${i}    IN RANGE    ${retry}
         ${check}    run keyword and return status    Tìm hoá đơn lỗi theo mã hoá đơn    ${invoice_code}
         exit for loop if    ${check}
-        sleep    15s
-        run keyword if    '${i}'=='4'    FAIL    KHông tìm thấy hoá đơn lỗi trên popup sync hoá đơn
+        sleep    ${retry_interval}
     END
+    run keyword if    '${check}'=='False'   FAIL    KHông tìm thấy hoá đơn lỗi trên popup sync hoá đơn
 
 Kiểm tra thông tin hoá đơn trên Kiotviet
     [Arguments]    ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}     ${list_so_luong_san_pham}     ${list_don_gia_san_pham}    ${list_giam_gia_san_pham}
@@ -273,13 +283,13 @@ Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác
 
 Chờ đến khi đơn hàng thay đổi trạng thái
     [Arguments]    ${ma_hd_kv}     ${trang_thai}
-    FOR     ${i}    IN RANGE    6
+    FOR     ${i}    IN RANGE    ${retry}
         run keyword and ignore error    Tìm kiếm đơn hàng theo mã phiếu đặt    ${ma_hd_kv}
         ${status}    ${result}  run keyword and ignore error    Kiểm tra trạng thái đơn hàng     ${trang_thai}
         exit for loop if    '${status}'=='PASS'
-        run keyword if    ${i}==5   fail    ${result}
-        sleep   10s
+        sleep   ${retry_interval}
     END
+    run keyword if    '${check}'=='FAIL'   Fail    Đơn hàng không thay đổi trạng thái
 
 Chuyển trạng thái đơn hàng
     [Arguments]    ${list_sku}    ${list_price}    ${status}
@@ -355,12 +365,12 @@ Tạo đơn đặt hàng trên sàn Lazada
 
 Tìm đơn hàng vừa đặt trên trang Giao dịch đặt hàng
     [Arguments]    ${ma_phieu_dat_hang}
-    FOR    ${i}    IN RANGE    4
+    FOR    ${i}    IN RANGE    ${retry}
         ${check}    ${results}    run keyword and ignore error    Tìm kiếm đơn hàng theo mã phiếu đặt    ${ma_phieu_dat_hang}
         run keyword if    '${check}'=='PASS'    exit for loop
-        sleep    15s
-        run keyword if    '${i}'=='3'    fail   Không Tìm thấy đơn hàng nào trên trang đặt hàng
+        sleep    ${retry_interval}
     END
+    run keyword if    '${check}'=='FAIL'    fail   Không Tìm thấy đơn hàng nào trên trang đặt hàng
 
 Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV
     [Arguments]    ${list_san_pham_san}
@@ -374,12 +384,12 @@ Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV
 
 Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng
     [Arguments]    ${invoice_code}
-    FOR    ${i}    IN RANGE    5
+    FOR    ${i}    IN RANGE    ${retry}
         ${check}    run keyword and return status    tìm kiếm đơn đặt hàng lỗi theo mã đặt hàng   ${invoice_code}
         exit for loop if    ${check}
-        sleep    15s
-        run keyword if    '${i}'=='4'    fail    Không tìm thấy đơn đặt hàng lỗi trên popup sync đơn hàng
+        sleep    ${retry_interval}
     END
+    run keyword if     '${check}'=='False'    Không tìm thấy đơn đặt hàng lỗi trên popup sync đơn hàng
 
 Liên kết tay sản phẩm trên sàn với sản phẩm KV
     [Arguments]    ${ten_san_pham_kv}

@@ -1,16 +1,20 @@
 *** Settings ***
-Resource           ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
-Resource           ../../../../../Web/KiotViet/dang_nhap.robot
-Resource           ../../../../../Web/KiotViet/Giao_dich/dat_hang.robot
-Resource           ../../../../../Api/api_lazada.robot
-Resource           ../../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
-Resource           ../../../../../Api/api_access.robot
-Resource           ../../../../../Api/api_mhbh_dathang.robot
-Resource           ../../../../../Web/KiotViet/Giao_dich/hoa_don.robot
-Resource           ../../../../../Web/KiotViet/Thiet_Lap/lich_su_thao_tac.robot
-Resource           ../../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
+Resource              ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
+Resource              ../../../../../Web/KiotViet/dang_nhap.robot
+Resource              ../../../../../Web/KiotViet/Giao_dich/dat_hang.robot
+Resource              ../../../../../Api/api_lazada.robot
+Resource              ../../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
+Resource              ../../../../../Api/api_access.robot
+Resource              ../../../../../Api/api_mhbh_dathang.robot
+Resource              ../../../../../Web/KiotViet/Giao_dich/hoa_don.robot
+Resource              ../../../../../Web/KiotViet/Thiet_Lap/lich_su_thao_tac.robot
+Resource              ../../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
 Suite Setup           Get BearerToken as suite variable    admin
 Suite Teardown        Close all browsers
+Test Setup            Check test run condition
+Test Teardown         Run keywords
+                      ...     Log skip test condition
+                      ...     AND   Close browser
 
 *** Variables ***
 #  => NOTE: nếu kiểm tra thấy đơn hàng về trong đơn hàng lỗi, kiểm tra số lượng tồn kho
@@ -31,7 +35,7 @@ Suite Teardown        Close all browsers
 
 *** Test Cases ***
 [Lazada] Tạo hoá đơn Imei ready_to_ship - shipped -shipped_back_success
-    [Tags]     KOL-1715  lazada    quick      system    dev
+    [Tags]     KOL-1715  lazada    quick      system    dev     important
     [Documentation]    NOTE: hàng Imei lô date không xoá dc hoá đơn và đơn hàng nếu trạng thái cuối của hoá đơn là "Đã chuyển hoàn" vì hàng đã trả lại kho
     [Setup]    Đăng nhập quản lý trên Kiotviet                              ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
@@ -66,7 +70,6 @@ Suite Teardown        Close all browsers
                                                                             ...    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
                                                                             ...    Trạng thái: Chờ xử lý -> Đang giao hàng
                                                                             ...    Trạng thái: Đang giao hàng -> Đã chuyển hoàn
-    [Teardown]    close browser
 
 [Lazada] Tạo hoá đơn hàng Lô date ready_to_ship - shipped - shipped_back_success case tắt tự động chọn hàng lô date
     [Tags]     KOL-1716    lazada    quick      system    dev
@@ -107,7 +110,6 @@ Suite Teardown        Close all browsers
                                                                             ...    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
                                                                             ...    Trạng thái: Chờ xử lý -> Đang giao hàng
                                                                             ...    Trạng thái: Đang giao hàng -> Đã chuyển hoàn
-    [Teardown]    close browser
 
 [Lazada] Tạo hoá đơn hàng Lô date ready_to_ship - shipped - shipped_back_success case Bật tự động chọn hàng lô date
     [Tags]     KOL-1717   lazada    create_invoice_lazada_case12     system    dev
@@ -144,7 +146,6 @@ Suite Teardown        Close all browsers
                                                                             ...    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
                                                                             ...    Trạng thái: Chờ xử lý -> Đang giao hàng
                                                                             ...    Trạng thái: Đang giao hàng -> Đã chuyển hoàn
-    [Teardown]    close browser
 
 *** Keywords ***
 Kiểm tra thông tin hoá đơn hàng lodate trên trang 'Danh mục'
@@ -155,25 +156,25 @@ Kiểm tra thông tin hoá đơn hàng lodate trên trang 'Danh mục'
 
 Tìm hoá đơn lỗi trên popup Sync hoá đơn
     [Arguments]    ${invoice_code}
-    FOR    ${i}    IN RANGE    4
+    FOR    ${i}    IN RANGE    ${retry}
         ${check}    run keyword and return status    Tìm hoá đơn lỗi theo mã hoá đơn    ${invoice_code}
         exit for loop if    ${check}
-        sleep    15s
-        run keyword if    '${i}'=='3'    Fail    Không tìm được hoá đơn lỗi trên popup sync hoá đơn
+        sleep    ${retry_interval}
     END
+    run keyword if    '${check}'=='False'    Fail    Không tìm được hoá đơn lỗi trên popup sync hoá đơn
 
 Chờ đến khi hóa đơn thay đổi trạng thái
     [Arguments]    ${ma_hd_kv}     ${trang_thai}
-    FOR     ${i}    IN RANGE    6
+    FOR     ${i}    IN RANGE    ${retry}
         Đi đến trang 'hoá đơn'
         Filter hóa đơn có trạng thái không giao được
         Filter hóa đơn có trạng thái đã hủy
         run keyword and ignore error    Tìm kiếm hóa đơn theo mã hóa đơn    ${ma_hd_kv}
         ${status}    ${result}  run keyword and ignore error    Kiểm tra trạng thái giao trên hóa đơn     ${trang_thai}
         exit for loop if    '${status}'=='PASS'
-        run keyword if    ${i}==5   fail    ${result}
-        sleep   10s
+        sleep   ${retry_interval}
     END
+    run keyword if    '${status}'=='FAIL'    Fail    Hóa đơn không thay đổi trạng thái
 
 Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác
     [Arguments]     @{noi_dung_can_check}
@@ -182,12 +183,12 @@ Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác
 
 Tìm hoá đơn trên trang Hoá đơn
     [Arguments]    ${ma_hd_kv}
-    FOR     ${i}    IN RANGE    6
+    FOR     ${i}    IN RANGE    ${retry}
         ${check}    run keyword and return status    Tìm kiếm hóa đơn theo mã hóa đơn    ${ma_hd_kv}
         exit for loop if    '${check}'=='True'
-        run keyword if   '${i}'=='5'   Fail    Không tìm thấy mã hoá đơn
-        sleep   10s
+        sleep   ${retry_interval}
     END
+    run keyword if    '${check}'=='False'    Fail    Không tìm thấy mã hoá đơn
 
 Kiểm tra trạng thái đơn hàng và trạng thái vận đơn
     [Arguments]    ${trang_thai_don_hang}    ${trang_thai_van_don}
@@ -200,7 +201,7 @@ Chuyển trạng thái đơn hàng
 
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
-    ${check}    run keyword and return status    Wait Until Keyword Succeeds    10x    15s    Assert order exist succeed    ${ma_dh_kv}
+    ${check}    run keyword and return status    Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert order exist succeed    ${ma_dh_kv}
     run keyword if    '${check}'=='False'    fail   Không tạo đơn hàng thành công
 
 Kiểm tra thông tin hoá đơn trên Kiotviet

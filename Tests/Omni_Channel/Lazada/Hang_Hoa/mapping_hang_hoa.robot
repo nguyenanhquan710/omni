@@ -8,6 +8,7 @@ Resource           ../../../../Api/api_access.robot
 Resource           ../../../../Api/api_danhmuc_hanghoa.robot
 
 Suite Setup           Get BearerToken as suite variable    admin
+Test Setup            Check test run condition
 
 *** Variables ***
 ${ten_san_pham_tren_san_case1}     AUTO mapping hh case 1 bánh ngọt
@@ -18,8 +19,8 @@ ${ma_san_pham_tren_KV_case1}    automaphhcase1 songchet
 *** Test Cases ***
 [Lazada] Tự động mapping hàng hoá nếu trùng SKU
     [Documentation]  -1 shop trên sàn có 1 Sp A trên sàn có SKU và 123 -SP B trên kv có mã hàng là 123  => TỰ ĐỘNG LIÊN KẾT SP A TRÊN SÀN A - B TRÊN KV
-    [Tags]    KOL-1627  lazada    smoke    quick     live    dev
-    [Setup]   Đăng nhập quản lý trên Kiotviet                           ${web_url}    ${account}    ${password}
+    [Tags]    KOL-1627  lazada    smoke   system   quick     live    dev    important
+    Đăng nhập quản lý trên Kiotviet                           ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Bật tự động liên kết hàng hoá khi trùng SKU                         Lazada   ${lazada_shop}
     Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV              ${ten_san_pham_tren_san_case1}
@@ -29,7 +30,9 @@ ${ma_san_pham_tren_KV_case1}    automaphhcase1 songchet
     Đổi mã hàng hoá KV                                                  ${ten_san_pham_tren_KV_case1}     ${ma_Sku_san_pham_tren_san_case1}
     Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết     ${ten_san_pham_tren_san_case1}    ${ten_san_pham_tren_KV_case1}
     Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá       ${lazada_shop}    ${ten_san_pham_tren_san_case1}    ${ten_san_pham_tren_KV_case1}
-    [Teardown]    RUN KEYWORDS    Xoá liên kết hàng hoá và tắt tự động mapping hàng hoá      ${ten_san_pham_tren_san_case1}    ${ten_san_pham_tren_KV_case1}      ${ma_san_pham_tren_KV_case1}
+    [Teardown]    Run keywords
+                 ...     Log skip test condition
+                 ...     AND    Xoá liên kết hàng hoá và tắt tự động mapping hàng hoá      ${ten_san_pham_tren_san_case1}    ${ten_san_pham_tren_KV_case1}      ${ma_san_pham_tren_KV_case1}
                   ...    AND    close all browsers
 
 *** Keywords ***
@@ -66,13 +69,13 @@ Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá
 
 Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết
     [Arguments]    ${ten_san_pham_tren_san}    ${ten_san_pham_KV}
-    FOR   ${i}   IN RANGE    0    5
+    FOR   ${i}   IN RANGE    ${retry}
         Đi đến 'Thiết lập cửa hàng'
         ${results}    Tìm kiếm hàng hoá trên sàn TMDT    Lazada    ${lazada_shop}    ${ten_san_pham_tren_san}
         ${check}   run keyword and return status    should contains    ${results}     ${ten_san_pham_KV}
         Đóng menu danh sách hàng liên kết
         exit for loop if    '${check}'=='True'
-        sleep    15s
-        run keyword if    '${i}'=='4'   Fail     Hàng hoá trên sàn chưa liên kết với hh Kiotviet
+        sleep    ${retry_interval}
     END
+    run keyword if    '${check}'=='False'   Fail     Hàng hoá trên sàn chưa liên kết với hh Kiotviet
 

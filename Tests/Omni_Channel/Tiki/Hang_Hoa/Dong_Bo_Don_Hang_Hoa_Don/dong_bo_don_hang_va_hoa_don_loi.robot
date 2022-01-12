@@ -48,7 +48,7 @@ Tạo hàng hoá KV lần đầu chạy TC
 [Tiki] Đồng bộ đơn hàng qua danh sách lỗi chưa liên kết hàng hoá với KV
     [Documentation]    CASE: Chưa có liên kết hàng hoá giữa hàng trên sàn TIKI và KiotViet
     [Tags]      tiki    KOL-1824     smoke      dev    quick
-    [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Tiki
     Mở menu cập nhật kết nối sàn giao dịch                                          ${tiki_shop}
@@ -83,7 +83,7 @@ Tạo hàng hoá KV lần đầu chạy TC
 [Tiki] Đồng bộ đơn hàng thành công qua danh sách lỗi khi không đủ tồn
     [Documentation]
     [Tags]     tiki    KOL-1825     system      dev        quick
-    [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Tiki
     Mở menu cập nhật kết nối sàn giao dịch                                          ${tiki_shop}
@@ -132,7 +132,7 @@ Tạo hàng hoá KV lần đầu chạy TC
 [Tiki] Đồng bộ tất cả hoá đơn qua danh sách lỗi hàng lô date
     [Documentation]
     [Tags]       tiki    KOL-1826     system      dev        quick
-    [Setup]     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
+    Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
      Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Tiki
     Mở menu cập nhật kết nối sàn giao dịch                                      ${tiki_shop}
