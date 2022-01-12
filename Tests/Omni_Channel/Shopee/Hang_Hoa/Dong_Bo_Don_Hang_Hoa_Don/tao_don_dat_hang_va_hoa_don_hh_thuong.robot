@@ -256,24 +256,25 @@ Kiểm tra thông tin hóa đơn trên Kiotviet
 
 Chờ đến khi hoá đơn được tạo thành công
     [Arguments]    ${ma_hd_kv}
-    Wait Until Keyword Succeeds    10x    15s    Assert invoice exist succeed    ${ma_hd_kv}
+    Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert invoice exist succeed    ${ma_hd_kv}
 
 Chờ đến khi đơn hàng thay đổi trạng thái
     [Arguments]    ${ma_dh_kv}     ${trang_thai}=4
-    Wait Until Keyword Succeeds    10x    15s    Assert values by status    ${ma_dh_kv}     ${trang_thai}
+    Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert values by status    ${ma_dh_kv}     ${trang_thai}
 
 Chờ đến khi hóa đơn thay đổi trạng thái
     [Arguments]    ${ma_hd_kv}     ${trang_thai}
-    FOR     ${i}    IN RANGE    6
+    FOR     ${i}    IN RANGE    ${retry}
         Đi đến trang 'hoá đơn'
         Filter hóa đơn có trạng thái không giao được
         Filter hóa đơn có trạng thái đã hủy
         run keyword and ignore error    Tìm kiếm hóa đơn theo mã hóa đơn    ${ma_hd_kv}
         ${status}    ${result}  run keyword and ignore error    Kiểm tra trạng thái giao trên hóa đơn     ${trang_thai}
+        set test variable    ${result}     ${result}
         exit for loop if    '${status}'=='PASS'
-        run keyword if    ${i}==5   fail    ${result}
-        sleep   10s
+        sleep   ${retry_interval}
     END
+    fail    ${result}
 
 Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV
     [Arguments]    ${ten_san_pham_tren_san}
@@ -294,11 +295,11 @@ Kiểm tra liên kết hàng hoá giữa sàn và KV
 
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
-    Wait Until Keyword Succeeds    10x    15s    Assert order exist succeed    ${ma_dh_kv}
+    Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert order exist succeed    ${ma_dh_kv}
 
 Chờ đến khi đơn hàng hủy thành công
     [Arguments]    ${ma_dh_kv}     ${trang_thai}=4
-    Wait Until Keyword Succeeds    10x    15s    Assert values by status    ${ma_dh_kv}     4
+    Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert values by status    ${ma_dh_kv}     4
 
 Kiểm tra thông tin đơn hàng trên Kiotviet
     [Arguments]    ${trang_thai}=Phiếu tạm
@@ -365,15 +366,15 @@ Tạo đơn đặt hàng trên sàn shopee
 
 Tìm kiếm đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, Lazada, Shopee, Sendo
     [Arguments]    ${ma_dh_kv}    ${item_id}
-    FOR    ${i}    IN RANGE    4
+    FOR    ${i}    IN RANGE    ${retry}
         run keyword and ignore error    Tìm kiếm đơn đặt hàng lỗi theo mã đặt hàng    ${ma_dh_kv}
         ${chk}    run keyword and return status    wait until element is enabled     ${xpath_results_search}
         ${results}    run keyword if    '${chk}'=='True'     get text    ${xpath_results_search}
         ${check}    run keyword and return status    should contains      ${results}     Hàng hóa - Item variation name (${item_id}) chưa liên kết với hàng hóa nào trên KiotViet;    ${ma_dh_kv}
         exit for loop if   '${check}'=='True'
-        sleep    15s
-        run keyword if    '${i}'=='3'   Fail    Không tìm được đơn hàng trên danh sách đồng bộ đơn lỗi Tiki, Lazada, Shopee, Sendo
+        sleep    ${retry_interval}
     END
+    Fail    Không tìm được đơn hàng trên danh sách đồng bộ đơn lỗi Tiki, Lazada, Shopee, Sendo
 
 Xoá liên kết hàng hoá
     [Arguments]     ${ten_san_pham_tren_san}

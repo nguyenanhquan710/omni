@@ -135,14 +135,14 @@ Teardown đổi lại mã hàng hoá và xoá liên kết hàng hoá khi trùng 
 
 Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết
     [Arguments]    ${ten_san_pham_tren_san}    ${ten_san_pham_KV}
-    FOR   ${i}   IN RANGE    0    5
+    FOR   ${i}   IN RANGE    ${retry}
         ${results}    Tìm kiếm hàng hoá trên sàn TMDT    Shopee    ${shopee_shop}    ${ten_san_pham_tren_san}
         ${check}   run keyword and return status    should contains    ${results}     ${ten_san_pham_KV}
         Đóng menu danh sách hàng liên kết
         exit for loop if    '${check}'=='True'
-        sleep    15s
-        run keyword if    '${i}'=='4'   Fail    Hàng hoá trên sàn chưa liên kết với hàng hoá KiotViet
+        sleep    ${retry_interval}
     END
+    Fail    Hàng hoá trên sàn chưa liên kết với hàng hoá KiotViet
 
 Kiểm tra không tồn tại liên kết hàng hoá giữa sản phẩm trên sàn và KV
     [Arguments]     ${check_msg}
