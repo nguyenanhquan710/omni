@@ -26,7 +26,7 @@ $html_report_file =  $report_file.Substring($index,$length)
 
 Invoke-Expression -Command "$env:UserName"
 
-${command1} = "pabot --processes 10 -d "+ $report+"/"+$jobName+"/"+$jobNumber+" -r "+$html_report_file+" --variable env:"+$env+$includeTags+" --variable retry:10x --variable retry_interval:30s Tests/"
+${command1} = "pabot --processes 10 -d "+ $report+"/"+$jobName+"/"+$jobNumber+" -r "+$html_report_file+" --variable env:"+$env+$includeTags+" --variable retry:10 --variable retry_interval:15s Tests/"
 Write-Host $command1
 Invoke-Expression -Command $command1
 
@@ -34,7 +34,7 @@ get-content -Raw -Encoding utf8 $report/$jobName/$jobNumber/output.xml | % {$_ -
 Remove-Item $report/$jobName/$jobNumber/output.xml
 Rename-Item -Path $report/$jobName/$jobNumber/output_new.xml -Newname $report/$jobName/$jobNumber/output.xml
 
-${command2} = "pabot --processes 10 -d " +$report+"/"+$jobName+"/"+$jobNumber+" --rerunfailed "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml --output rerun.xml --variable env:"+$env+" --variable retry:10x --variable retry_interval:30s Tests/"
+${command2} = "pabot --processes 10 -d " +$report+"/"+$jobName+"/"+$jobNumber+" --rerunfailed "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml --output rerun.xml --variable env:"+$env+" --variable retry:15 --variable retry_interval:15s Tests/"
 Write-Host $command2
 Invoke-Expression -Command $command2
 
