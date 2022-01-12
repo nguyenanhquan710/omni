@@ -32,8 +32,8 @@ ${ma_sp_B_tren_KV_2}                        automaphhcase1vsN
     [Tags]    Prepare    dev    live
     [Template]    Tạo hàng hoá KV trên trang Danh mục qua API
 #   mã hh                           tên sp                                          nhóm         giá bán        giá vốn         tồn kho
-#    automaphhcase1vsN               Auto mapping hh 1 vs n shoppe case 1            auto_test    20000          10000           999          #shopee
-#    automaphh1vsn4shy2d             Auto mp 1 vs n shoppe 1 hàng khác sku           auto_test     10000         5000            145
+    automaphhcase1vsN               Auto mapping hh 1 vs n shoppe case 1            auto_test    20000          10000           999          #shopee
+    automaphh1vsn4shy2d             Auto mp 1 vs n shoppe 1 hàng khác sku           auto_test     10000         5000            145
     AUTOmphhtrung 3SKU              Auto mp trùng 3 SKU với KV 14agv                auto_test       20000        10000           451
 
 [Shopee] Liên kết sản phẩm Y tới sản phẩm X đã có liên kết hh với KV
@@ -41,7 +41,7 @@ ${ma_sp_B_tren_KV_2}                        automaphhcase1vsN
                 ...    2: Sản phẩm trên sàn"Y - sku 223" chưa có liên kết tới KV -> Thêm liên kết giữa Hàng Y tới sản phẩm Z trên sàn
                 ...    Expect: 1: Hệ thống xử lý tự động lưu lại liên kết
                 ...    2: Hiển thị thông tin gồm: Tên hàng - Thuộc tính (ĐVT), Mã hàng, Giá bán, Tồn, KH đặt, Đặt NCC.
-#    [Tags]    KOL-case1   shopee    live   dev    system
+    [Tags]    KOL-case1   shopee    live   dev    system
     [Setup]   Đăng nhập quản lý trên Kiotviet                           ${web_url}    ${account}    ${password}
     # case không tự động mapping
     Đi đến 'Thiết lập cửa hàng'
@@ -74,7 +74,7 @@ ${ma_sp_B_tren_KV_2}                        automaphhcase1vsN
     [Documentation]    1: 1: Tắt tự động mapping nếu trùng SKU, Trong ds hàng liên kết có 3 sp có SKU trùng với mã hàng trên KV
                 ...
                 ...    Expect: 1: 1: Hệ thống không tự động mapping những sản phẩm trên sàn có SKU trùng mã hàng trên KV .
-#    [Tags]    KOL-case2   shopee    live   dev    system
+    [Tags]    KOL-case2   shopee    live   dev    system
     [Setup]   Đăng nhập quản lý trên Kiotviet                           ${web_url}    ${account}    ${password}
     #case 1: tắt tự động liên kết k
     Đi đến 'Thiết lập cửa hàng'
@@ -107,11 +107,12 @@ ${ma_sp_B_tren_KV_2}                        automaphhcase1vsN
     [Documentation]    1: 1: Hàng A trên KV liên kết với 10 hàng trên sàn           2: Xóa hàng A trên KV
                 ...     Do TC auto có hạn chỉ check liên kết 1 -3
                 ...    1: Tự động ngắt kết nối giữa hàng A với tất cả các hàng trên sàn
-    #step 1 tạo sản phẩm dùng để xoá
-    [Setup]    Đăng nhập quản lý trên Kiotviet                           ${web_url}    ${account}    ${password}
+    [Tags]    KOL-case3   shopee    live   dev    system
+    [Setup]    Đăng nhập quản lý trên Kiotviet                                  ${web_url}    ${account}    ${password}
     Tạo sản phẩm trên KV để xoá hàng hoá
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
+    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV                      ${ma_sku_sp_san_trung_3}
     Kiểm tra đã tồn tại liên kết hàng hoá giữa Sp trên sàn và KV                ${ten_sp_KV_cho_tc_xoa_hh}    ${ten_sp_A1_tren_san_2}    ${ten_sp_A2_tren_san_2}    ${ten_sp_A3_tren_san_2}
     Đi đến 'Danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                              ${ten_sp_KV_cho_tc_xoa_hh}
@@ -121,8 +122,11 @@ ${ma_sp_B_tren_KV_2}                        automaphhcase1vsN
     Click button xoá hàng hoá trên danh mục
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
+    Chọn danh sách hàng liên kết theo tên shop                                  ${shopee_shop}
+    Tìm kiếm hàng hóa trên sàn                                                  ${ma_sku_sp_san_trung_3}
     Kiểm tra không tồn tại liên kết hàng hoá giữa sản phẩm trên sàn và KV       ${ten_sp_KV_cho_tc_xoa_hh}
-    [Teardown]    CLOSE ALL BROWSERS
+    [Teardown]    close all browsers
+
 *** Keywords ***
 Tạo sản phẩm trên KV để xoá hàng hoá
     Tạo hàng hoá KV trên trang Danh mục qua API     sp1vsnAutoShopee    Shopee sản phẩm này để xoá    auto_test    20000          10000           999

@@ -45,6 +45,7 @@ Chọn filter 'Tất cả'
 Lấy danh sách hàng trên Sàn TMDT
     Wait until page finish loading
     ${danh_sach_hang}    get text    ${table_danh_sach_hang}
+    log    ${danh_sach_hang}
     [Return]    ${danh_sach_hang}
 
 Mở menu cập nhật kết nối sàn giao dịch

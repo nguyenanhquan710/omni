@@ -10,12 +10,23 @@ Resource           ../../../../Api/api_danhmuc_hanghoa.robot
 Suite Setup           Get BearerToken as suite variable    admin
 
 *** Variables ***
-${ten_san_pham_tren_san_case1}     auto mapping hang hoa case 1 Sữa 887670
-${ma_Sku_san_pham_tren_san_case1}    SP00909887670
-${ten_san_pham_tren_KV_case1}    Auto mapping hh case cho shopee
-${ma_san_pham_tren_KV_case1}    automaphhcase1_shopee
-
+#case sống chết
+${ten_san_pham_tren_san_case1}              auto mapping hang hoa case 1 Sữa 887670
+${ma_Sku_san_pham_tren_san_case1}           SP00909887670
+${ten_san_pham_tren_KV_case1}               Auto mapping hh case cho shopee
+${ma_san_pham_tren_KV_case1}                automaphhcase1_shopee
+#case system
+${ten_sp_tren_san_2}                        SP Test 1 vs n Khăn ướt bb
+${SKU_sp_tren_san_2}                        shopee1vsn157
+${ten_sp_tren_KV_2}                         AUTO Systemshopee mapping hh case 2
+${ma_sp_tren_KV_2}                          Systemshopee478s4
 *** Test Cases ***
+Tạo hàng hoá chạy lần đầu trên môi trường mới
+    [Tags]    PRE
+    [Template]    Tạo hàng hoá KV trên trang Danh mục qua API
+    ${ma_san_pham_tren_KV_case1}    ${ten_san_pham_tren_KV_case1}     auto_test    20000    10000    999
+    ${ma_sp_tren_KV_2}              ${ten_sp_tren_KV_2}               auto_test    20000    10000    999
+
 [Shopee] Tự động mapping hàng hoá nếu trùng SKU
     [Documentation]  -1 shop trên sàn có 1 Sp A trên sàn có SKU và 123 -SP B trên kv có mã hàng là 123  => TỰ ĐỘNG LIÊN KẾT SP A TRÊN SÀN A - B TRÊN KV
     [Tags]    KOL-1622   shopee    smoke    live   dev    quick
@@ -35,6 +46,23 @@ ${ma_san_pham_tren_KV_case1}    automaphhcase1_shopee
     [Teardown]    RUN KEYWORDS    Xoá liên kết hàng hoá và tắt tự động mapping hàng hoá      ${ten_san_pham_tren_san_case1}    ${ten_san_pham_tren_KV_case1}      ${ma_san_pham_tren_KV_case1}
                   ...    AND    close all browsers
 
+[Shopee] Mapping hàng hoá không trùng SKU tại tab liên kết kênh bán
+    [Documentation]  -1 shop trên sàn có 1 Sp A trên sàn có SKU và 123 -SP B trên kv có mã hàng là 123  => TỰ ĐỘNG LIÊN KẾT SP A TRÊN SÀN A - B TRÊN KV
+    [Tags]    KOL-1622   shopee    smoke    live   dev    quick
+    [Setup]   Đăng nhập quản lý trên Kiotviet                           ${web_url}    ${account}    ${password}
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                            Shopee
+    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV              ${ten_sp_tren_san_2}
+    Đi đến 'Danh mục'
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                      ${ten_sp_tren_KV_2}
+    Click liên kết kênh bán
+    Mở popup liên kết hàng KV lên Tiki, Lazada, Shopee, Sendo           shopee
+    Lọc tên shop trên popup kết hàng KV lên Tiki, Lazada, Shopee, Sendo                 ${shopee_shop}
+    Input hàng trên sàn khi liên kết hàng KV lên sàn
+
+
+    [Teardown]    RUN KEYWORDS    Xoá liên kết hàng hoá và tắt tự động mapping hàng hoá      ${ten_san_pham_tren_san_case1}    ${ten_san_pham_tren_KV_case1}      ${ma_san_pham_tren_KV_case1}
+                  ...    AND    close all browsers
 *** Keywords ***
 Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV
     [Arguments]    ${ten_san_pham_tren_san}

@@ -56,6 +56,35 @@ Click liên kết kênh bán
 Click thông tin hàng hoá
     wait element and click    ${lable_tab_thong_tin_hh}
 
+Mở popup liên kết hàng KV lên Tiki, Lazada, Shopee, Sendo
+    [Arguments]     ${ten_kenh_ban}
+    ${ten_kenh_ban}    convert to lower case     ${ten_kenh_ban}
+    ${link_hang_tren_kenh_ban_new}    set variable if    "${ten_kenh_ban}"=="tiki"      ${link_hang_tren_kenh_ban}[1]
+                                                  ...    "${ten_kenh_ban}"=="lazada"    ${link_hang_tren_kenh_ban}[2]
+                                                  ...    "${ten_kenh_ban}"=="shopee"    ${link_hang_tren_kenh_ban}[3]
+                                                  ...    "${ten_kenh_ban}"=="sendo"     ${link_hang_tren_kenh_ban}[4]
+    wait element and click    ${link_hang_tren_kenh_ban_new}
+    wait until element is visible     productMappingGrid
+
+Lọc tên shop trên popup kết hàng KV lên Tiki, Lazada, Shopee, Sendo
+    [Arguments]    ${ten_shop}
+    [Documentation]     NOTE: CHỈ dùng được với case chọn duy nhất 1 shop trên popup liên kết hàng trên Tiki, Lazada, Shopee, Sendo
+    ${checkbox_kenh_ban_lien_ket_r}    replace string using regexp    ${checkbox_kenh_ban_lien_ket}    {}    ${ten_shop}
+    wait element and click    ${checkbox_kenh_ban_lien_ket_r}
+    wait until element is visible     //span[@class="icon-name item-between"][.=" ${ten_shop}"]
+
+Input hàng trên sàn khi liên kết hàng KV lên sàn
+    [Documentation]    có thể nhập tên hoặc mã sku, nên nhập tên vì sàm shopee có hh có nhiều SKU
+    [Arguments]     ${ten_hh_tren_san}
+    wait element and click          ${textbox_chon_hh_tren_san}
+    wait element and input text     ${textbox_input_hh_tren_san}     ${ten_hh_tren_san}
+    press keys                      ${textbox_input_hh_tren_san}     ENTER
+    wait until page finish loading
+
+Lấy danh sách hh ở popup liên kết hàng trên Tiki, Lazada, Shopee, Sendo
+    ${text}    wait element and get text    ${table_lien_ket_hh_kv_san}
+    [Return]    ${text}
+
 Click button xoá hàng hoá trên danh mục
     Wait Element And Click    ${button_xoa_hh}
     wait element and click    ${button_confirm_delete_hh}
@@ -145,3 +174,9 @@ ${table_KH_dat}                         (//td[@class='cell-total txtR onOrderRes
 ${lable_tab_thong_tin_hh}               //span[.='Thông tin']
 ${button_xoa_hh}                        //a[@ng-click="DeleteProduct(dataItem)"]
 ${button_confirm_delete_hh}             (//button[@ng-enter="onConfirm()"])[last()]
+# popup Liên kết hàng lên Tiki, Lazada, Shopee, Sendo
+${link_hang_tren_kenh_ban}              (//a[@ng-click="ShowSaleChanelLinksForm()"])
+${checkbox_kenh_ban_lien_ket}            //div[@class="checkbox ng-scope"]//span[.=" {}"]
+${textbox_chon_hh_tren_san}             //td[@class='tdProductName' and //span[text()=' AUTO Systemshopee mapping hh case 2']]/following-sibling::td[not (contains(@style,'display: none;'))]//span[.='Chọn hàng liên kết']
+${textbox_input_hh_tren_san}            //td[@class='tdProductName' and //span[text()=' AUTO Systemshopee mapping hh case 2']]/following-sibling::td[not (contains(@style,'display: none;'))]//input
+${table_lien_ket_hh_kv_san}                    //*[@id="productMappingGrid"]/div[2]//tr
