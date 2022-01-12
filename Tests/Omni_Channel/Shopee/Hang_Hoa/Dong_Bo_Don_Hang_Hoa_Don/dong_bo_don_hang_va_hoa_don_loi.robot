@@ -304,15 +304,15 @@ Liên kết tay sản phẩm trên sàn với sản phẩm KV
 
 Tìm kiếm đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, Lazada, Shopee, Sendo
     [Arguments]    ${ma_dh_kv}    ${item_id}
-    FOR    ${i}    IN RANGE    4
+    FOR    ${i}    IN RANGE    ${retry}
         run keyword and ignore error    Tìm kiếm đơn đặt hàng lỗi theo mã đặt hàng    ${ma_dh_kv}
         ${chk}    run keyword and return status    wait until element is enabled     ${xpath_results_search}
         ${results}    run keyword if    '${chk}'=='True'     get text    ${xpath_results_search}
         ${check}    run keyword and return status    should contains      ${results}     Hàng hóa (${item_id}) chưa liên kết với hàng hóa nào trên KiotViet;    ${ma_dh_kv}
         exit for loop if   '${check}'=='True'
-        sleep    15s
-        run keyword if    '${i}'=='3'   Fail    Không tìm thấy đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, Lazada, Shopee, Sendo
+        sleep    ${retry_interval}
     END
+    run keyword if    '${check}'=='False'    Fail    Không tìm thấy đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, Lazada, Shopee, Sendo
 
 Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV
     [Arguments]    ${ten_san_pham_tren_san}
@@ -335,16 +335,16 @@ Thay đổi trạng thái hóa đơn
 
 Chờ đến khi hóa đơn thay đổi trạng thái
     [Arguments]    ${ma_hd_kv}     ${trang_thai}
-    FOR     ${i}    IN RANGE    6
+    FOR     ${i}    IN RANGE    ${retry}
         Đi đến trang 'hoá đơn'
         Filter hóa đơn có trạng thái không giao được
         Filter hóa đơn có trạng thái đã hủy
         run keyword and ignore error    Tìm kiếm hóa đơn theo mã hóa đơn    ${ma_hd_kv}
         ${status}    ${result}  run keyword and ignore error    Kiểm tra trạng thái giao trên hóa đơn     ${trang_thai}
         exit for loop if    '${status}'=='PASS'
-        run keyword if    ${i}==5   fail    ${result}
-        sleep   10s
+        sleep   ${retry_interval}
     END
+    run keyword if    '${status}'=='FAIL'    fail    Hóa đơn không thay đổi trạng thái
 
 Lấy tên mã đơn hàng (hoá đơn) thứ hai trong danh sách đơn lỗi
     ${ma_dh_kv_loi_2}    wait element and get text    (${label_ma_don_hang_loi})[2]
@@ -362,12 +362,12 @@ Tạo mã hoá đơn theo mã đơn hàng
 Tìm hoá đơn lỗi trên popup Sync hoá đơn
     [Arguments]    ${invoice_code}
     wait until keyword succeeds    3x    2s    Mở popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
-    FOR    ${i}    IN RANGE    5
+    FOR    ${i}    IN RANGE    ${retry}
         ${check}    run keyword and return status    Tìm hoá đơn lỗi theo mã hoá đơn    ${invoice_code}
         exit for loop if    ${check}
-        sleep    15s
-        run keyword if    '${i}'=='4'    Fail    KHông tìm thấy hoá đơn lỗi trên popup sync hoá đơn
+        sleep    ${retry_interval}
     END
+    run keyword if    '${check}'=='False'    Fail    KHông tìm thấy hoá đơn lỗi trên popup sync hoá đơn
 
 Kiểm tra thông tin hoá đơn trên Kiotviet
     [Arguments]    ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}     ${list_so_luong_san_pham}     ${list_don_gia_san_pham}    ${list_giam_gia_san_pham}
@@ -447,13 +447,12 @@ Tính số lượng đặt hàng
 Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng
     [Arguments]    ${invoice_code}
     Mở popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
-    FOR    ${i}    IN RANGE    5
+    FOR    ${i}    IN RANGE    ${retry}
         ${check}    run keyword and return status    tìm kiếm đơn đặt hàng lỗi theo mã đặt hàng   ${invoice_code}
         exit for loop if    ${check}
-        sleep    15s
-        run keyword if    '${i}'=='4'    Fail    Không tìm thấy đơn đặt hàng lỗi trên popup sync đơn hàng
+        sleep    ${retry_interval}
     END
-    [Return]
+    run keyword if    '${check}'=='False'    Fail    Không tìm thấy đơn đặt hàng lỗi trên popup sync đơn hàng
 
 Thay đổi giá trị tồn kho
     [Arguments]    ${so_luong}
@@ -495,7 +494,7 @@ Tạo đơn đặt hàng trên sàn shopee
 
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
-    Wait Until Keyword Succeeds    10x    15s    Assert order exist succeed    ${ma_dh_kv}
+    Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert order exist succeed    ${ma_dh_kv}
 
 Chuyển trạng thái đơn hàng
     [Arguments]    ${input_shop_shopee}    ${get_ma_dh_shopee}    ${input_order_status}   ${logistics_status}

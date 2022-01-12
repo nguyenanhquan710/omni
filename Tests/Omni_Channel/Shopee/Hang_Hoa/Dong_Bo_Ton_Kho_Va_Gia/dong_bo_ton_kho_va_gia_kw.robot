@@ -65,7 +65,7 @@ Tính giá trị tồn kho không bao gồm hàng đẵ đặt
     set test variable   ${so_luong}     ${so_luong}
 
 Kiểm tra đồng bộ tồn kho trên Shopee thông qua API
-    wait until keyword succeeds    ${retry}     ${retry_interval}    Kiểm tra đồng bộ tồn kho trên Shopee
+    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ tồn kho trên Shopee
 
 Kiểm tra đồng bộ tồn kho trên Shopee
     ${none}    ${response}    run keyword and ignore error    Get item information via shopee api     ${id_hang_hoa}
@@ -74,7 +74,7 @@ Kiểm tra đồng bộ tồn kho trên Shopee
     should be equal as numbers    ${response.json()['item']['stock']}   ${so_luong}
 
 Kiểm tra đồng bộ giá trên Shopee thông qua API
-    wait until keyword succeeds    ${retry}     ${retry_interval}    Kiểm tra đồng bộ giá trên Shopee
+    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ giá trên Shopee
 
 Kiểm tra đồng bộ giá trên Shopee
     ${response}     Get item information via shopee api     ${id_hang_hoa}
@@ -95,7 +95,7 @@ Lấy giá bán mới
     set test variable                           ${gia_moi}     ${gia_moi}
 
 Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API
-    wait until keyword succeeds    ${retry}     ${retry_interval}    Kiểm tra đồng bộ giá theo thiết lập giá
+    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ giá theo thiết lập giá
 
 Kiểm tra đồng bộ giá theo thiết lập giá
     ${response}     Get item information via shopee api     ${id_hang_hoa}

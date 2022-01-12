@@ -1,7 +1,7 @@
 *** Variables ***
 ${browser}                  headlesschrome
 ${web_url}                  https://autotmdt59910.kvpos.com:59923/man/
-${retry}                    10x
+${retry}                    10
 ${retry_interval}           15s
 
 #KV

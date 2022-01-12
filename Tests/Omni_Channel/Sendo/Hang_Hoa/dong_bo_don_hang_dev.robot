@@ -93,9 +93,11 @@ Chuyển trạng thái đơn hàng và tạo hoá đơn
 Kiểm tra kết quả tạo đơn hàng
     [Arguments]    ${ma_dh_kv}    ${ma_kh}     ${result_tongcong}     ${discount}
     Assert values by order code until succeed    ${ma_dh_kv}    ${ma_kh}    3    ${result_tongcong}    0    ${discount}
+
 Kiểm tra thông tin hóa đơn
     [Arguments]     ${ma_hd_kv}    ${result_tongcong}    ${result_tongtienhang}    ${ma_kh}    0    ${discount}    ${list_trangthai_sendo}
     Assert values by invoice code until succeed    ${ma_hd_kv}    ${result_tongcong}    ${result_tongtienhang}    ${ma_kh}    0    ${discount}    ${list_trangthai_sendo}
+
 Kiểm tra thông tin khách hàng 2
     [Arguments]      ${ma_hd_kv}    ${ten_kh}    ${dien_thoai}    ${dia_chi}    Hồ Chí Minh - Quận 7     ${phuong_xa}
     Assert delivery info by invoice code until succeed    ${ma_hd_kv}    SENDO    ${ten_kh}    ${dien_thoai}    ${dia_chi}    Hồ Chí Minh - Quận 7     ${phuong_xa}    5    1

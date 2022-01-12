@@ -285,16 +285,16 @@ ${ten_san_pham_tren_san_case_lodate}                    Sữa rửa mặt 146887
 *** Keywords ***
 Chờ đến khi hóa đơn thay đổi trạng thái
     [Arguments]    ${ma_hd_kv}     ${trang_thai}
-    FOR     ${i}    IN RANGE    6
+    FOR     ${i}    IN RANGE    ${retry}
         Đi đến trang 'hoá đơn'
         Filter hóa đơn có trạng thái không giao được
         Filter hóa đơn có trạng thái đã hủy
         run keyword and ignore error    Tìm kiếm hóa đơn theo mã hóa đơn    ${ma_hd_kv}
         ${status}    ${result}  run keyword and ignore error    Kiểm tra trạng thái giao trên hóa đơn     ${trang_thai}
         exit for loop if    '${status}'=='PASS'
-        run keyword if    ${i}==5   fail    ${result}
-        sleep   10s
+        sleep   ${retry_interval}
     END
+    run keyword if    '${status}'=='FAIL'    fail    Hóa đơn không thay đổi trạng thái
 
 Kiểm tra trạng thái đơn hàng và trạng thái vận đơn
     [Arguments]    ${trang_thai_don_hang}    ${trang_thai_van_don}
@@ -318,7 +318,7 @@ Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác
 
 Chờ đến khi đơn hàng hủy thành công
     [Arguments]    ${ma_dh_kv}     ${trang_thai}=4
-    Wait Until Keyword Succeeds    10x    15s    Assert values by status    ${ma_dh_kv}     4
+    Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert values by status    ${ma_dh_kv}     4
 
 Kiểm tra thông tin hoá đơn trên Kiotviet
     [Arguments]    ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}     ${list_so_luong_san_pham}     ${list_don_gia_san_pham}    ${list_giam_gia_san_pham}
@@ -388,12 +388,12 @@ Kiểm tra thông tin đơn hàng trên Kiotviet
 
 Tìm hoá đơn hàng lodate trên trang 'Hoá đơn'
     [Arguments]    ${ma_hd_kv}
-    FOR    ${i}    IN RANGE    5
+    FOR    ${i}    IN RANGE    ${retry}
         ${check}    ${results}    run keyword and ignore error    Tìm kiếm hoá đơn trên trang 'Hoá đơn'    ${ma_hd_kv}
         run keyword if    '${check}'=='PASS'    exit for loop
-        RUN KEYWORD IF    '${i}'=='4'   Fail    Không tìm được hoá đơn cho hàng lodate trên trang Hoá đơn
-        sleep    15s
+        sleep    ${retry_interval}
     END
+    run keyword if    '${check}'=='FAIL'    Fail    Không tìm được hoá đơn cho hàng lodate trên trang Hoá đơn
 
 Teardown cho Tạo đơn hàng và Hoá đơn
     [Arguments]    ${ma_hd_kv}    ${ma_dh_kv}
@@ -404,12 +404,12 @@ Teardown cho Tạo đơn hàng và Hoá đơn
 Tìm hoá đơn lỗi trên popup Sync hoá đơn
     [Arguments]    ${invoice_code}
     Mở popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
-    FOR    ${i}    IN RANGE    4
+    FOR    ${i}    IN RANGE    ${retry}
         ${check}    run keyword and return status    Tìm hoá đơn lỗi theo mã hoá đơn    ${invoice_code}
         exit for loop if    ${check}
-        sleep    15s
-        run keyword if    '${i}'=='3'    Fail    Không tìm được hoá đơn lỗi trên popup sync hoá đơn
+        sleep    ${retry_interval}
     END
+    run keyword if    '${check}'=='False'    Fail    Không tìm được hoá đơn lỗi trên popup sync hoá đơn
 
 Chuyển trạng thái đơn hàng
     [Arguments]    ${input_shop_shopee}    ${get_ma_dh_shopee}    ${input_trang_thai_dh_1}    ${input_trang_thai_dh_2}
@@ -424,7 +424,7 @@ Kiểm tra liên kết hàng hoá giữa sàn và KV
 
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
-    Wait Until Keyword Succeeds    10x    15s    Assert order exist succeed    ${ma_dh_kv}
+    Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert order exist succeed    ${ma_dh_kv}
 
 Tạo đơn đặt hàng trên sàn shopee
     [Arguments]    ${input_shop_shopee}     ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}     ${giam_gia}=0
