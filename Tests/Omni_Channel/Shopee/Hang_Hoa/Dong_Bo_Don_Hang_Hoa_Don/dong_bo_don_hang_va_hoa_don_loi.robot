@@ -312,7 +312,7 @@ Tìm kiếm đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, L
         exit for loop if   '${check}'=='True'
         sleep    ${retry_interval}
     END
-    Fail    Không tìm thấy đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, Lazada, Shopee, Sendo
+    run keyword if    '${check}'=='False'    Fail    Không tìm thấy đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, Lazada, Shopee, Sendo
 
 Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV
     [Arguments]    ${ten_san_pham_tren_san}
@@ -341,11 +341,10 @@ Chờ đến khi hóa đơn thay đổi trạng thái
         Filter hóa đơn có trạng thái đã hủy
         run keyword and ignore error    Tìm kiếm hóa đơn theo mã hóa đơn    ${ma_hd_kv}
         ${status}    ${result}  run keyword and ignore error    Kiểm tra trạng thái giao trên hóa đơn     ${trang_thai}
-        set test variable    ${result}  ${result}
         exit for loop if    '${status}'=='PASS'
         sleep   ${retry_interval}
     END
-    fail    ${result}
+    run keyword if    '${status}'=='FAIL'    fail    Hóa đơn không thay đổi trạng thái
 
 Lấy tên mã đơn hàng (hoá đơn) thứ hai trong danh sách đơn lỗi
     ${ma_dh_kv_loi_2}    wait element and get text    (${label_ma_don_hang_loi})[2]
@@ -368,7 +367,7 @@ Tìm hoá đơn lỗi trên popup Sync hoá đơn
         exit for loop if    ${check}
         sleep    ${retry_interval}
     END
-    Fail    KHông tìm thấy hoá đơn lỗi trên popup sync hoá đơn
+    run keyword if    '${check}'=='False'    Fail    KHông tìm thấy hoá đơn lỗi trên popup sync hoá đơn
 
 Kiểm tra thông tin hoá đơn trên Kiotviet
     [Arguments]    ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}     ${list_so_luong_san_pham}     ${list_don_gia_san_pham}    ${list_giam_gia_san_pham}
@@ -453,7 +452,7 @@ Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng
         exit for loop if    ${check}
         sleep    ${retry_interval}
     END
-    Fail    Không tìm thấy đơn đặt hàng lỗi trên popup sync đơn hàng
+    run keyword if    '${check}'=='False'    Fail    Không tìm thấy đơn đặt hàng lỗi trên popup sync đơn hàng
 
 Thay đổi giá trị tồn kho
     [Arguments]    ${so_luong}

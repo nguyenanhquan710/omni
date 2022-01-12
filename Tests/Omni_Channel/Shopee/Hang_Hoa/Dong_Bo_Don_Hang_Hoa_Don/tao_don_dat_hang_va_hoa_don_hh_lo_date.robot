@@ -291,11 +291,10 @@ Chờ đến khi hóa đơn thay đổi trạng thái
         Filter hóa đơn có trạng thái đã hủy
         run keyword and ignore error    Tìm kiếm hóa đơn theo mã hóa đơn    ${ma_hd_kv}
         ${status}    ${result}  run keyword and ignore error    Kiểm tra trạng thái giao trên hóa đơn     ${trang_thai}
-        set test variable    ${result}      ${result}
         exit for loop if    '${status}'=='PASS'
         sleep   ${retry_interval}
     END
-    fail    ${result}
+    run keyword if    '${status}'=='FAIL'    fail    Hóa đơn không thay đổi trạng thái
 
 Kiểm tra trạng thái đơn hàng và trạng thái vận đơn
     [Arguments]    ${trang_thai_don_hang}    ${trang_thai_van_don}
@@ -394,7 +393,7 @@ Tìm hoá đơn hàng lodate trên trang 'Hoá đơn'
         run keyword if    '${check}'=='PASS'    exit for loop
         sleep    ${retry_interval}
     END
-    Fail    Không tìm được hoá đơn cho hàng lodate trên trang Hoá đơn
+    run keyword if    '${check}'=='FAIL'    Fail    Không tìm được hoá đơn cho hàng lodate trên trang Hoá đơn
 
 Teardown cho Tạo đơn hàng và Hoá đơn
     [Arguments]    ${ma_hd_kv}    ${ma_dh_kv}
@@ -410,7 +409,7 @@ Tìm hoá đơn lỗi trên popup Sync hoá đơn
         exit for loop if    ${check}
         sleep    ${retry_interval}
     END
-    Fail    Không tìm được hoá đơn lỗi trên popup sync hoá đơn
+    run keyword if    '${check}'=='False'    Fail    Không tìm được hoá đơn lỗi trên popup sync hoá đơn
 
 Chuyển trạng thái đơn hàng
     [Arguments]    ${input_shop_shopee}    ${get_ma_dh_shopee}    ${input_trang_thai_dh_1}    ${input_trang_thai_dh_2}

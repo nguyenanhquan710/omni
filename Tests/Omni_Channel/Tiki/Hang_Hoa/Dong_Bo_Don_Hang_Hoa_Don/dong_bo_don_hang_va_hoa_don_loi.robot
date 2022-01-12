@@ -275,12 +275,12 @@ Kiểm tra thông tin hoá đơn trên Kiotviet
 Tìm hoá đơn lỗi trên popup Sync hoá đơn
     [Arguments]    ${invoice_code}
     Mở popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
-    FOR    ${i}    IN RANGE    4
+    FOR    ${i}    IN RANGE    ${retry}
         ${check}    run keyword and return status    Tìm hoá đơn lỗi theo mã hoá đơn    ${invoice_code}
         exit for loop if    ${check}
-        sleep    15s
-        run keyword if    '${i}'=='3'    Fail    Không tìm được hoá đơn lỗi trên popup sync hoá đơn
+        sleep    ${retry_interval}
     END
+    run keyword if  '${check}'=='False'  Fail    Không tìm được hoá đơn lỗi trên popup sync hoá đơn
 
 Tạo sản phẩm Imie trên KV
     [Arguments]    ${ui_product_code}    ${ten_sp}    ${ten_nhom}    ${gia_ban}    ${gia}    ${serialnums}    ${total_nums}
@@ -297,12 +297,12 @@ Tạo sản phẩm Lô date trên KV
 
 Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng
     [Arguments]    ${invoice_code}
-    FOR    ${i}    IN RANGE    5
+    FOR    ${i}    IN RANGE    ${retry}
         ${check}    run keyword and return status    tìm kiếm đơn đặt hàng lỗi theo mã đặt hàng   ${invoice_code}
         exit for loop if    ${check}
-        sleep    15s
-        run keyword if    '${i}'=='4'    fail    Không tìm thấy đơn đặt hàng lỗi trên popup sync đơn hàng
+        sleep    ${retry_interval}
     END
+    run keyword if  '${check}'=='False'  Fail    Không tìm thấy đơn đặt hàng lỗi trên popup sync đơn hàng
 
 Teardown cho tạo hoá đơn
     [Arguments]    ${ma_dh_kv}    ${ma_hd_kv}
@@ -313,16 +313,16 @@ Teardown cho tạo hoá đơn
 
 Chờ đến khi hóa đơn thay đổi trạng thái
     [Arguments]    ${ma_hd_kv}     ${trang_thai}
-    FOR     ${i}    IN RANGE    6
+    FOR     ${i}    IN RANGE    ${retry}
         Đi đến trang 'hoá đơn'
         Filter hóa đơn có trạng thái không giao được
         Filter hóa đơn có trạng thái đã hủy
         run keyword and ignore error    Tìm kiếm hóa đơn theo mã hóa đơn    ${ma_hd_kv}
         ${status}    ${result}  run keyword and ignore error    Kiểm tra trạng thái giao trên hóa đơn     ${trang_thai}
         exit for loop if    '${status}'=='PASS'
-        run keyword if    ${i}==5   fail    ${result}
-        sleep   10s
+        sleep   ${retry_interval}
     END
+    run keyword if  '${status}'=='FAIL'  Fail    Hóa đơn không thay đổi trạng thái
 
 Kiểm tra trạng thái đơn hàng và trạng thái vận đơn
     [Arguments]    ${trang_thai_don_hang}    ${trang_thai_van_don}
@@ -331,12 +331,12 @@ Kiểm tra trạng thái đơn hàng và trạng thái vận đơn
 
 Tìm hoá đơn trên trang Hoá đơn
     [Arguments]    ${ma_hd_kv}
-    FOR     ${i}    IN RANGE    6
+    FOR     ${i}    IN RANGE    ${retry}
         ${check}    run keyword and return status    Tìm kiếm hóa đơn theo mã hóa đơn    ${ma_hd_kv}
         exit for loop if    '${check}'=='True'
-        run keyword if   '${i}'=='5'   Fail    Không tìm thấy mã hoá đơn
-        sleep   10s
+        sleep   ${retry_interval}
     END
+    run keyword if  '${check}'=='False'  Fail    Không tìm thấy mã hoá đơn
 
 Chuyển trạng thái đơn hàng
     [Arguments]    ${get_ma_dh_tiki}    ${input_trangthai_tiki}
@@ -383,7 +383,7 @@ Kiểm tra liên kết hàng hoá giữa sàn và KV
 
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
-    Wait Until Keyword Succeeds    10x    15s    Assert order exist succeed    ${ma_dh_kv}
+    Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert order exist succeed    ${ma_dh_kv}
 
 Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV
     [Arguments]    ${list_san_pham_san}
@@ -410,9 +410,9 @@ Xoá liên kết hàng hoá
     
 Tìm đơn hàng vừa đặt trên trang Giao dịch đặt hàng
     [Arguments]    ${ma_phieu_dat_hang}
-    FOR    ${i}    IN RANGE    4
+    FOR    ${i}    IN RANGE    ${retry}
         ${check}    ${results}    run keyword and ignore error    Tìm kiếm đơn hàng theo mã phiếu đặt    ${ma_phieu_dat_hang}
-        run keyword if    '${check}'=='PASS'    exit for loop
-        sleep    15s
-        run keyword if    '${i}'=='3'    fail    Không tìm thấy đơn hàng vừa tạo trên trang Giao dịch đặt hàng
+        run keyword if    '${check}'=='PASS'  exit for loop
+        sleep    ${retry_interval}
     END
+    run keyword if  '${check}'=='FAIL'    Fail    Không tìm thấy đơn hàng vừa tạo trên trang Giao dịch đặt hàng

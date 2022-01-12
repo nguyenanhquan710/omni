@@ -74,29 +74,29 @@ Teardown cho tạo hoá đơn
 
 Chờ đến khi hóa đơn thay đổi trạng thái
     [Arguments]    ${ma_hd_kv}     ${trang_thai}
-    FOR     ${i}    IN RANGE    6
+    FOR     ${i}    IN RANGE    ${retry}
         Đi đến trang 'hoá đơn'
         Filter hóa đơn có trạng thái không giao được
         Filter hóa đơn có trạng thái đã hủy
         run keyword and ignore error    Tìm kiếm hóa đơn theo mã hóa đơn    ${ma_hd_kv}
         ${status}    ${result}  run keyword and ignore error    Kiểm tra trạng thái giao trên hóa đơn     ${trang_thai}
         exit for loop if    '${status}'=='PASS'
-        run keyword if    ${i}==5   fail    ${result}
-        sleep   10s
+        sleep   ${retry_interval}
     END
+    run keyword if  '${status}'=='FAIL'  fail    ${result}
 
 Chờ đến khi hóa đơn thay đổi trạng thái hoàn thành
     [Arguments]    ${ma_hd_kv}     ${trang_thai}
-    FOR     ${i}    IN RANGE    6
+    FOR     ${i}    IN RANGE    ${retry}
         Đi đến trang 'hoá đơn'
         Filter hóa đơn có trạng thái không giao được
         Filter hóa đơn có trạng thái đã hủy
         run keyword and ignore error    Tìm kiếm hóa đơn theo mã hóa đơn    ${ma_hd_kv}
         ${status}    ${result}  run keyword and ignore error    Kiểm tra trạng thái đơn hàng     ${trang_thai}
         exit for loop if    '${status}'=='PASS'
-        run keyword if    ${i}==5   fail    ${result}
-        sleep   10s
+        sleep   ${retry_interval}
     END
+    run keyword if  '${status}'=='FAIL'  fail    Hóa đơn không thay đổi trạng thái
 
 Kiểm tra trạng thái đơn hàng và trạng thái vận đơn
     [Arguments]    ${trang_thai_don_hang}    ${trang_thai_van_don}
@@ -105,22 +105,22 @@ Kiểm tra trạng thái đơn hàng và trạng thái vận đơn
 
 Tìm hoá đơn trên trang Hoá đơn
     [Arguments]    ${ma_hd_kv}
-    FOR     ${i}    IN RANGE    6
+    FOR     ${i}    IN RANGE    ${retry}
         ${check}    run keyword and return status    Tìm kiếm hóa đơn theo mã hóa đơn    ${ma_hd_kv}
         exit for loop if    '${check}'=='True'
-        run keyword if   '${i}'=='5'   Fail    Không tìm thấy mã hoá đơn
-        sleep   10s
+        sleep   ${retry_interval}
     END
+    run keyword if  '${check}'=='False'  Fail    Không tìm thấy mã hoá đơn
 
 Chờ đến khi đơn hàng thay đổi trạng thái
     [Arguments]    ${ma_dh_kv}     ${trang_thai}
-    FOR     ${i}    IN RANGE    6
+    FOR     ${i}    IN RANGE    ${retry}
         run keyword and ignore error    Tìm kiếm đơn hàng theo mã phiếu đặt    ${ma_dh_kv}
         ${status}    ${result}  run keyword and ignore error    Kiểm tra trạng thái đơn hàng     ${trang_thai}
         exit for loop if    '${status}'=='PASS'
-        run keyword if    ${i}==5   fail    ${result}
-        sleep   10s
+        sleep   ${retry_interval}
     END
+    run keyword if  '${status}'=='FAIL'  Fail    Đơn hàng không thay đổi trạng thái
 
 Chuyển trạng thái đơn hàng
     [Arguments]    ${get_ma_dh_tiki}    ${input_trangthai_tiki}
@@ -199,13 +199,13 @@ Kiểm tra liên kết hàng hoá giữa sàn và KV
 
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
-    Wait Until Keyword Succeeds    10x    15s    Assert order exist succeed    ${ma_dh_kv}
+    Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert order exist succeed    ${ma_dh_kv}
 
 Tìm đơn hàng vừa đặt trên trang Giao dịch đặt hàng
     [Arguments]    ${ma_phieu_dat_hang}
-    FOR    ${i}    IN RANGE    4
+    FOR    ${i}    IN RANGE    ${retry}
         ${check}    ${results}    run keyword and ignore error    Tìm kiếm đơn hàng theo mã phiếu đặt    ${ma_phieu_dat_hang}
-        run keyword if    '${check}'=='PASS'    exit for loop
-        sleep    15s
-        run keyword if    '${i}'=='3'    fail    Không tìm thấy đơn hàng vừa tạo trên trang Giao dịch đặt hàng
+        exit for loop if    '${check}'=='PASS'
+        sleep    ${retry_interval}
     END
+    run keyword if  '${check}'=='FAIL'  Fail    Không tìm thấy đơn hàng vừa tạo trên trang Giao dịch đặt hàng

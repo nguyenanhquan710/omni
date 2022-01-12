@@ -79,5 +79,5 @@ Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết
         exit for loop if    '${check}'=='True'
         sleep    ${retry_interval}
     END
-    Fail    Hàng hoá trên sàn chưa liên kết với hàng hoá KiotViet
+    run keyword if    '${check}'=='False'    Fail    Hàng hoá trên sàn chưa liên kết với hàng hoá KiotViet
 
