@@ -101,7 +101,7 @@ ${ma_sp_tren_KV_2}                          Systemshopee478s4
     [Teardown]      run keywords     Xoá hàng hoá KV qua API      ${SKU_sp_tren_san_2}    AND    close browser
 
 Tạo hàng hoá chạy lần đầu trên môi trường mới
-    [Tags]    PRE
+    [Tags]    prepare
     [Template]    Tạo hàng hoá KV trên trang Danh mục qua API
     ${ma_san_pham_tren_KV_case1}    ${ten_san_pham_tren_KV_case1}     auto_test    20000    10000    999
     ${ma_sp_tren_KV_2}              ${ten_sp_tren_KV_2}               auto_test    20000    10000    999

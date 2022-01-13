@@ -122,7 +122,7 @@ ${ma_sp_B_tren_KV_2}                        automaphhcase1vsN
 
 [Shopee] Tạo sản phẩm trên KV khi chạy TC ở môi trường mới
     [Documentation]    note: CHỈ CHẠY 1 LẦN Ở shop mới chưa có sản phẩm, nếu đã có sản phẩm trên shop đó rồi TC sẽ fail vì không tạo đc hàng hoá
-    [Tags]    Prepare    dev    live
+    [Tags]    prepare    dev    live
     [Template]    Tạo hàng hoá KV trên trang Danh mục qua API
 #   mã hh                           tên sp                                          nhóm         giá bán        giá vốn         tồn kho
     automaphhcase1vsN               Auto mapping hh 1 vs n shoppe case 1            auto_test       20000         10000           999          #shopee
