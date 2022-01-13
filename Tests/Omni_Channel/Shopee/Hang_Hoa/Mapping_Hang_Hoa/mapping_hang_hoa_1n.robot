@@ -101,7 +101,6 @@ ${ma_sp_B_tren_KV_2}                        automaphhcase1vsN
                 ...     Do TC auto có hạn chỉ check liên kết 1 -3
                 ...    1: Tự động ngắt kết nối giữa hàng A với tất cả các hàng trên sàn
     [Tags]    KOL-case3   shopee    live   dev    system    new    important
-    [Setup]    run keyword and ignore error                                     Xoá hàng hoá KV qua API      sp1vsnAutoShopee
     Đăng nhập quản lý trên Kiotviet                                             ${web_url}    ${account}    ${password}
     Tạo sản phẩm trên KV để xoá hàng hoá
     Đi đến 'Thiết lập cửa hàng'

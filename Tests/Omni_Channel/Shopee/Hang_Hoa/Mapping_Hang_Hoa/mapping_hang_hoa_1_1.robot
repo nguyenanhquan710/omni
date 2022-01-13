@@ -48,7 +48,6 @@ ${ma_sp_tren_KV_2}                          Systemshopee478s4
 [Shopee] Xoá hàng hoá KV có liên kết với sàn TMĐT
     [Documentation]
     [Tags]    KOL-case4   shopee    system    live   dev    new
-    run keyword and ignore error                                        Xoá hàng hoá KV qua API                 ${SKU_sp_tren_san_2}
     Đăng nhập quản lý trên Kiotviet                                     ${web_url}                              ${account}          ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                            Shopee
@@ -85,7 +84,6 @@ ${ma_sp_tren_KV_2}                          Systemshopee478s4
 
 [Shopee] Thêm hàng hoá trên popup Danh sách hàng liên kết
     [Tags]    KOL-case3   shopee    system    live   dev    new    important
-    [Setup]    run keyword and ignore error                             Xoá hàng hoá KV qua API      ${SKU_sp_tren_san_2}
     Đăng nhập quản lý trên Kiotviet                                     ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV              ${ten_sp_tren_san_2}
@@ -98,7 +96,7 @@ ${ma_sp_tren_KV_2}                          Systemshopee478s4
     Đi đến 'Danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                      ${ten_sp_tren_san_2}_KV
     Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá       ${shopee_shop}    ${ten_sp_tren_san_2}
-    [Teardown]      run keywords     Xoá hàng hoá KV qua API      ${SKU_sp_tren_san_2}    AND    close browser
+    [Teardown]      run keywords     Xoá hàng hoá KV qua API            ${SKU_sp_tren_san_2}    AND    close browser
 
 Tạo hàng hoá chạy lần đầu trên môi trường mới
     [Tags]    prepare
