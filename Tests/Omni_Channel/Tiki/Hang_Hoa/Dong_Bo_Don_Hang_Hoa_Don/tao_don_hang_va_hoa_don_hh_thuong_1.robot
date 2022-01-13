@@ -44,7 +44,7 @@ Test Setup            Check test run condition
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác               Tạo đơn đặt hàng: ${ma_dh_kv} từ đơn đặt hàng ${get_ma_dh_tiki} trên Tiki
     [Teardown]    run keywords
     ...     Log skip test condition
-    ...     AND    Delete customer by Customer Code    ${ma_dh_kv}     AND    close all browsers
+    ...     AND    Delete order frm Order code    ${ma_dh_kv}     AND    close all browsers
 
 [Tiki] Tạo đơn đặt hàng trên KV trạng thái queueing
     [Documentation]     NOTE: yêu cầu sản phẩm trên sàn có liên kết với hàng hoá trên KV
@@ -69,7 +69,7 @@ Test Setup            Check test run condition
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác               Tạo đơn đặt hàng: ${ma_dh_kv} từ đơn đặt hàng ${get_ma_dh_tiki} trên Tiki
     [Teardown]    run keywords
     ...     Log skip test condition
-    ...     AND    Delete customer by Customer Code    ${ma_dh_kv}     AND    close all browsers
+    ...     AND    Delete order frm Order code    ${ma_dh_kv}     AND    close all browsers
 
 [Tiki] Huỷ đơn đặt hàng trên KV
     [Documentation]     NOTE: yêu cầu sản phẩm trên sàn có liên kết với hàng hoá trên KV. Đây là TC tạo đơn hàng với trạng thái canceled
@@ -98,7 +98,7 @@ Test Setup            Check test run condition
                                                                             ...    lý do: đơn đặt hàng đã hủy trên Tiki
     [Teardown]    run keywords
     ...     Log skip test condition
-    ...     AND    Delete customer by Customer Code    ${ma_dh_kv}     AND    close all browsers
+    ...     AND    close all browsers
 
 [Tiki] Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready_to_ship - shipping
     [Documentation]     NOTE: yêu cầu sản phẩm trên sàn có liên kết với hàng hoá trên KV. Đây là TC tạo đơn hàng với trạng thái canceled
