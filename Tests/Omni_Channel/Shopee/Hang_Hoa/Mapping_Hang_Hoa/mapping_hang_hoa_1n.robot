@@ -118,7 +118,7 @@ ${ma_sp_B_tren_KV_2}                        automaphhcase1vsN
     Chọn danh sách hàng liên kết theo tên shop                                  ${shopee_shop}
     Tìm kiếm hàng hóa trên sàn                                                  ${ma_sku_sp_san_trung_3}
     Kiểm tra không tồn tại liên kết hàng hoá giữa sản phẩm trên sàn và KV       ${ten_sp_KV_cho_tc_xoa_hh}
-    [Teardown]    run keywords     Xoá hàng hoá KV qua API      sp1vsnAutoShopee    AND    close all browsers
+    [Teardown]    close all browsers
 
 [Shopee] Tạo sản phẩm trên KV khi chạy TC ở môi trường mới
     [Documentation]    note: CHỈ CHẠY 1 LẦN Ở shop mới chưa có sản phẩm, nếu đã có sản phẩm trên shop đó rồi TC sẽ fail vì không tạo đc hàng hoá
@@ -192,13 +192,13 @@ Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV
         run keywords    input text    ${textbox_tim_kiem_tren_san}     ${list_ten_san_pham_tren_san}[${i}]    AND    Press Keys     ${textbox_tim_kiem_tren_san}    ENTER
         ${ket_qua}    Lấy danh sách hàng trên Sàn TMDT
         ${check}    run keyword and return status    should contain     ${ket_qua}    Chọn hàng liên kết
-#        run keyword if     '${check}'=='False'    Xóa tất cả liên kết hàng hóa kiotviet đã liên kết
+        run keyword if     '${check}'=='False'    Xóa tất cả liên kết hàng hóa kiotviet đã liên kết
     END
     Đóng menu danh sách hàng liên kết
 
 Kiểm tra thông tin liên kết kênh bán
     [Arguments]    @{check_list}
     ${table_lien_ket_kenh_ban}    replace string using regexp    ${table_lien_ket_kenh_ban}     {}    Shopee
-    sleep    1s
     ${results}    wait element and get text    ${table_lien_ket_kenh_ban}
+    log    ${results}
     should contains    ${results}    @{check_list}
