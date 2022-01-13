@@ -9,6 +9,7 @@ Resource           ../../../../../Api/api_danhmuc_hanghoa.robot
 
 Suite Setup           Get BearerToken as suite variable    admin
 Test Setup            Log skip test condition
+
 *** Variables ***
 #case sống chết
 ${ten_san_pham_tren_san_case1}              AUTO mapping hh case 1 bánh ngọt
@@ -20,6 +21,7 @@ ${ten_sp_tren_san_2}                        Đồ chơi 2
 ${SKU_sp_tren_san_2}                        1162509
 ${ten_sp_tren_KV_2}                         AUTO lazada mapping hh case 2
 ${ma_sp_tren_KV_2}                          Systemlazada478d4
+
 *** Test Cases ***
 [Lazada] Tự động mapping hàng hoá nếu trùng SKU
     [Documentation]  -1 shop trên sàn có 1 Sp A trên sàn có SKU và 123 -SP B trên kv có mã hàng là 123  => TỰ ĐỘNG LIÊN KẾT SP A TRÊN SÀN A - B TRÊN KV
