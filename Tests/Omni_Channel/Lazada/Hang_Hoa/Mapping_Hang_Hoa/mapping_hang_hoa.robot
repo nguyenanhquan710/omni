@@ -25,7 +25,7 @@ ${ma_sp_tren_KV_2}                          Systemlazada478d4
 *** Test Cases ***
 [Lazada] Tự động mapping hàng hoá nếu trùng SKU
     [Documentation]  -1 shop trên sàn có 1 Sp A trên sàn có SKU và 123 -SP B trên kv có mã hàng là 123  => TỰ ĐỘNG LIÊN KẾT SP A TRÊN SÀN A - B TRÊN KV
-    [Tags]    KOL-1627  lazada    smoke    quick     live    dev
+    [Tags]    KOL-1627  lazada    smoke    quick     live    dev    important
     Đăng nhập quản lý trên Kiotviet                           ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                            Lazada
@@ -45,8 +45,27 @@ ${ma_sp_tren_KV_2}                          Systemlazada478d4
                   ...    AND    Xoá liên kết hàng hoá và tắt tự động mapping hàng hoá      ${ten_san_pham_tren_san_case1}    ${ten_san_pham_tren_KV_case1}      ${ma_san_pham_tren_KV_case1}
                   ...    AND    close all browsers
 
+[Lazada] Xoá hàng hoá KV có liên kết với sàn TMĐT
+    [Documentation]
+    [Tags]    KOL-case4   lazada    system    live   dev    new
+    run keyword and ignore error                                        Xoá hàng hoá KV qua API                 ${SKU_sp_tren_san_2}
+    Đăng nhập quản lý trên Kiotviet                                     ${web_url}                              ${account}          ${password}
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                            Lazada
+    Mở menu cập nhật kết nối sàn giao dịch                              ${lazada_shop}
+    Bật tính năng tự động liên kết hàng hoá khi trùng SKU
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
+    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV              ${ten_sp_tren_san_2}
+    Tạo hàng hoá KV trên trang Danh mục qua API                         ${SKU_sp_tren_san_2}                    HH lazada này để xoá        auto_test    20000    10000    999
+    Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết     ${ten_sp_tren_san_2}                    HH lazada này để xoá
+    Đi đến 'Danh mục'
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                      ${SKU_sp_tren_san_2}
+    Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá       ${lazada_shop}                          ${ten_sp_tren_san_2}
+    [Teardown]    run keywords    Log skip test condition               AND    Xoá hàng hoá KV qua API          ${SKU_sp_tren_san_2}
+    ...    AND    Close browser
+
 [Lazada] Mapping hàng hoá không trùng SKU tại tab liên kết kênh bán
-    [Tags]    KOL-case2   lazada    system    live   dev    new
+    [Tags]    KOL-case2   lazada    system    live   dev    new    important
     [Setup]    Đăng nhập quản lý trên Kiotviet                             ${web_url}              ${account}          ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                               Lazada
@@ -65,7 +84,7 @@ ${ma_sp_tren_KV_2}                          Systemlazada478d4
                   ...    AND    close all browsers
 
 [Lazada] Thêm hàng hoá trên popup Danh sách hàng liên kết
-    [Tags]    KOL-case3   lazada    system    live   dev    new
+    [Tags]    KOL-case3   lazada    system    live   dev    new    important
     [Setup]    run keyword and ignore error                                 Xoá hàng hoá KV qua API     ${SKU_sp_tren_san_2}
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
@@ -80,25 +99,6 @@ ${ma_sp_tren_KV_2}                          Systemlazada478d4
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          ${ten_sp_tren_san_2}_KV
     Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá           ${lazada_shop}              ${ten_sp_tren_san_2}
     [Teardown]      run keywords     Xoá hàng hoá KV qua API                ${SKU_sp_tren_san_2}    AND    close browser
-
-[Lazada] Xoá hàng hoá KV có liên kết với sàn TMĐT
-    [Documentation]
-    [Tags]    KOL-case4   lazada    system    live   dev    new
-    run keyword and ignore error                             Xoá hàng hoá KV qua API                 ${SKU_sp_tren_san_2}
-    Đăng nhập quản lý trên Kiotviet                                     ${web_url}                              ${account}          ${password}
-    Đi đến 'Thiết lập cửa hàng'
-    Chọn tích hợp kênh bán theo tên sàn TMDT                            Lazada
-    Mở menu cập nhật kết nối sàn giao dịch                              ${lazada_shop}
-    Bật tính năng tự động liên kết hàng hoá khi trùng SKU
-    Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV              ${ten_sp_tren_san_2}
-    Tạo hàng hoá KV trên trang Danh mục qua API                         ${SKU_sp_tren_san_2}                    HH lazada này để xoá        auto_test    20000    10000    999
-    Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết     ${ten_sp_tren_san_2}                    HH lazada này để xoá
-    Đi đến 'Danh mục'
-    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                      ${SKU_sp_tren_san_2}
-    Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá       ${lazada_shop}                          ${ten_sp_tren_san_2}
-    [Teardown]    run keywords    Log skip test condition               AND    Xoá hàng hoá KV qua API          ${SKU_sp_tren_san_2}
-    ...    AND    Close browser
 
 Tạo hàng hoá trên KV chạy lần đầu trên môi trường mới
     [Tags]    PRE

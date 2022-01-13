@@ -23,7 +23,7 @@ ${ma_sp_tren_KV_2}                          SystemSendo 478d44sg
 *** Test Cases ***
 [Sendo] Tự động mapping hàng hoá nếu trùng SKU
     [Documentation]  -1 shop trên sàn có 1 Sp A trên sàn có SKU và 123 -SP B trên kv có mã hàng là 123  => TỰ ĐỘNG LIÊN KẾT SP A TRÊN SÀN A - B TRÊN KV
-    [Tags]   KOL-1630   sendo    smoke    quick     live    dev
+    [Tags]   KOL-1630   sendo    smoke    quick     live    dev    important
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}                        ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Sendo
@@ -43,42 +43,6 @@ ${ma_sp_tren_KV_2}                          SystemSendo 478d44sg
                   ...    AND    Xoá liên kết hàng hoá và tắt tự động mapping hàng hoá      ${ten_san_pham_tren_san_case1}    ${ten_san_pham_tren_KV_case1}      ${ma_san_pham_tren_KV_case1}
                   ...    AND    close all browsers
 
-[Sendo] Mapping hàng hoá không trùng SKU tại tab liên kết kênh bán
-    [Tags]    KOL-case2   sendo    system    live   dev    new
-    [Setup]    Đăng nhập quản lý trên Kiotviet                             ${web_url}              ${account}          ${password}
-    Đi đến 'Thiết lập cửa hàng'
-    Chọn tích hợp kênh bán theo tên sàn TMDT                               Sendo
-    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV                  ${ten_sp_tren_san_2}
-    Đi đến 'Danh mục'
-    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          ${ten_sp_tren_KV_2}
-    Click liên kết kênh bán
-    Mở popup liên kết hàng KV lên Tiki, Lazada, Shopee, Sendo               Sendo
-    Lọc tên shop trên popup kết hàng KV lên Tiki, Lazada, Shopee, Sendo                             ${sendo_shop}
-    Liên kết hàng KV lên sàn Tiki, Lazada, Shopee, Sendo                    ${ten_sp_tren_KV_2}     ${ten_sp_tren_san_2}
-    Kiểm tra kết quả liên kết hàng hoá từ hh KV lên sàn                     ${ten_sp_tren_san_2}    ${SKU_sp_tren_san_2}
-    Đi đến 'Thiết lập cửa hàng'
-    Chọn tích hợp kênh bán theo tên sàn TMDT                                Sendo
-    Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết         ${ten_sp_tren_san_2}    ${ten_sp_tren_KV_2}
-    [Teardown]    run keywords    Xoá hàng hoá liên kết trên sàn và KV      Sendo                   ${sendo_shop}      ${ten_sp_tren_san_2}
-                  ...    AND    close all browsers
-
-[Sendo] Thêm hàng hoá trên popup Danh sách hàng liên kết
-    [Tags]    KOL-case3   sendo    system    live   dev    new
-    [Setup]    run keyword and ignore error                                 Xoá hàng hoá KV qua API     ${SKU_sp_tren_san_2}
-    Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
-    Đi đến 'Thiết lập cửa hàng'
-    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV                  ${ten_sp_tren_san_2}
-    Chọn danh sách hàng liên kết theo tên shop                              ${sendo_shop}
-    Tìm kiếm hàng hóa trên sàn                                              ${ten_sp_tren_san_2}
-    Click button thêm hàng KV tại danh sách liên kết
-    Thêm hàng hoá KV mới tại danh sách liên kết                             ten_hh_KV=${ten_sp_tren_san_2}_KV
-    Kiểm tra liên kết hh trên Danh sách hàng liên kết                       ${ten_sp_tren_san_2}        ${ten_sp_tren_san_2}_KV
-    Đóng menu danh sách hàng liên kết
-    Đi đến 'Danh mục'
-    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          ${ten_sp_tren_san_2}_KV
-    Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá           ${sendo_shop}              ${ten_sp_tren_san_2}
-    [Teardown]      run keywords     Xoá hàng hoá KV qua API                ${SKU_sp_tren_san_2}    AND    close browser
-
 [Sendo] Xoá hàng hoá KV có liên kết với sàn TMĐT
     [Documentation]
     [Tags]    KOL-case4   sendo    system    live   dev    new
@@ -97,6 +61,42 @@ ${ma_sp_tren_KV_2}                          SystemSendo 478d44sg
     Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá       ${sendo_shop}                          ${ten_sp_tren_san_2}
     [Teardown]    run keywords    Log skip test condition               AND    Xoá hàng hoá KV qua API          ${SKU_sp_tren_san_2}
     ...    AND    Close browser
+
+[Sendo] Mapping hàng hoá không trùng SKU tại tab liên kết kênh bán
+    [Tags]    KOL-case2   sendo    system    live   dev    new    important
+    [Setup]    Đăng nhập quản lý trên Kiotviet                             ${web_url}              ${account}          ${password}
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                               Sendo
+    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV                  ${ten_sp_tren_san_2}
+    Đi đến 'Danh mục'
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          ${ten_sp_tren_KV_2}
+    Click liên kết kênh bán
+    Mở popup liên kết hàng KV lên Tiki, Lazada, Shopee, Sendo               Sendo
+    Lọc tên shop trên popup kết hàng KV lên Tiki, Lazada, Shopee, Sendo                             ${sendo_shop}
+    Liên kết hàng KV lên sàn Tiki, Lazada, Shopee, Sendo                    ${ten_sp_tren_KV_2}     ${ten_sp_tren_san_2}
+    Kiểm tra kết quả liên kết hàng hoá từ hh KV lên sàn                     ${ten_sp_tren_san_2}    ${SKU_sp_tren_san_2}
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                Sendo
+    Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết         ${ten_sp_tren_san_2}    ${ten_sp_tren_KV_2}
+    [Teardown]    run keywords    Xoá hàng hoá liên kết trên sàn và KV      Sendo                   ${sendo_shop}      ${ten_sp_tren_san_2}
+                  ...    AND    close all browsers
+
+[Sendo] Thêm hàng hoá trên popup Danh sách hàng liên kết
+    [Tags]    KOL-case3   sendo    system    live   dev    new    important
+    [Setup]    run keyword and ignore error                                 Xoá hàng hoá KV qua API     ${SKU_sp_tren_san_2}
+    Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
+    Đi đến 'Thiết lập cửa hàng'
+    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV                  ${ten_sp_tren_san_2}
+    Chọn danh sách hàng liên kết theo tên shop                              ${sendo_shop}
+    Tìm kiếm hàng hóa trên sàn                                              ${ten_sp_tren_san_2}
+    Click button thêm hàng KV tại danh sách liên kết
+    Thêm hàng hoá KV mới tại danh sách liên kết                             ten_hh_KV=${ten_sp_tren_san_2}_KV
+    Kiểm tra liên kết hh trên Danh sách hàng liên kết                       ${ten_sp_tren_san_2}        ${ten_sp_tren_san_2}_KV
+    Đóng menu danh sách hàng liên kết
+    Đi đến 'Danh mục'
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          ${ten_sp_tren_san_2}_KV
+    Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá           ${sendo_shop}              ${ten_sp_tren_san_2}
+    [Teardown]      run keywords     Xoá hàng hoá KV qua API                ${SKU_sp_tren_san_2}    AND    close browser
 
 Tạo hàng hoá trên KV chạy lần đầu trên môi trường mới
     [Tags]    PRE

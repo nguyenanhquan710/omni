@@ -34,8 +34,8 @@ ${ma_sp_B_tren_KV_2}                        automaphhcase1vsN
                 ...    2: Sản phẩm trên sàn"Y - sku 223" chưa có liên kết tới KV -> Thêm liên kết giữa Hàng Y tới sản phẩm Z trên sàn
                 ...    Expect: 1: Hệ thống xử lý tự động lưu lại liên kết
                 ...    2: Hiển thị thông tin gồm: Tên hàng - Thuộc tính (ĐVT), Mã hàng, Giá bán, Tồn, KH đặt, Đặt NCC.
-    [Tags]    KOL-case1   shopee    live   dev    system    new
-    [Setup]   Đăng nhập quản lý trên Kiotviet                           ${web_url}    ${account}    ${password}
+    [Tags]    KOL-case1   shopee    live   dev    system    new    important
+    Đăng nhập quản lý trên Kiotviet                                             ${web_url}    ${account}    ${password}
     # case không tự động mapping
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
@@ -67,8 +67,8 @@ ${ma_sp_B_tren_KV_2}                        automaphhcase1vsN
     [Documentation]    1: 1: Tắt tự động mapping nếu trùng SKU, Trong ds hàng liên kết có 3 sp có SKU trùng với mã hàng trên KV
                 ...
                 ...    Expect: 1: 1: Hệ thống không tự động mapping những sản phẩm trên sàn có SKU trùng mã hàng trên KV .
-    [Tags]    KOL-case2   shopee    live   dev    system    new
-    [Setup]   Đăng nhập quản lý trên Kiotviet                           ${web_url}    ${account}    ${password}
+    [Tags]    KOL-case2   shopee    live   dev    system    new    important
+    Đăng nhập quản lý trên Kiotviet                           ${web_url}    ${account}    ${password}
     #case 1: tắt tự động liên kết k
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
@@ -100,7 +100,7 @@ ${ma_sp_B_tren_KV_2}                        automaphhcase1vsN
     [Documentation]    1: 1: Hàng A trên KV liên kết với 10 hàng trên sàn           2: Xóa hàng A trên KV
                 ...     Do TC auto có hạn chỉ check liên kết 1 -3
                 ...    1: Tự động ngắt kết nối giữa hàng A với tất cả các hàng trên sàn
-    [Tags]    KOL-case3   shopee    live   dev    system    new
+    [Tags]    KOL-case3   shopee    live   dev    system    new    important
     [Setup]    run keyword and ignore error                                     Xoá hàng hoá KV qua API      sp1vsnAutoShopee
     Đăng nhập quản lý trên Kiotviet                                             ${web_url}    ${account}    ${password}
     Tạo sản phẩm trên KV để xoá hàng hoá
@@ -182,7 +182,6 @@ Kiểm tra đã tồn tại liên kết hàng hoá giữa Sp trên sàn và KV
         run keyword if     '${check}'=='False'    Liên kết hàng hóa với sản phẩm trên kiotviet      ${ten_sp_tren_san}    ${ten_sp_tren_KV}
         Đóng menu danh sách hàng liên kết
     END
-
 
 Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV
     [Arguments]    @{list_ten_san_pham_tren_san}
