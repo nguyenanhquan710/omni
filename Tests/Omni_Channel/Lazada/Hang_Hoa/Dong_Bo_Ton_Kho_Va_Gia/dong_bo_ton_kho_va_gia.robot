@@ -1,18 +1,32 @@
 *** Settings ***
+<<<<<<< HEAD:Tests/Omni_Channel/Lazada/Hang_Hoa/Dong_Bo_Ton_Kho_Va_Gia/dong_bo_ton_kho_va_gia.robot
 Resource           ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource           ../../../../../Web/KiotViet/dang_nhap.robot
 Resource           ../../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
 Resource           ../../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
 Resource           ../../../../../Web/KiotViet/Hang_Hoa/thiet_lap_gia.robot
 Resource           ../../../../../API/api_lazada.robot
+=======
+Resource           ../../../../Resources/Environment_Data/Env_Product/${env}.robot
+Resource           ../../../../Web/KiotViet/dang_nhap.robot
+Resource           ../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
+Resource           ../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
+Resource           ../../../../Web/KiotViet/Hang_Hoa/thiet_lap_gia.robot
+Resource           ../../../../API/api_lazada.robot
+Resource           ../../../../Common/Lib/common_keywords.robot
+>>>>>>> develop:Tests/Omni_Channel/Lazada/Hang_Hoa/dong_bo_ton_kho_va_gia.robot
 
-Test Setup         Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
 Suite Teardown     Close all browsers
-Test Teardown      Close browser
+Test Setup         Run keywords
+                   ...    Check test run condition
+                   ...    AND   Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+Test Teardown      Run keywords
+                   ...    Log skip test condition
+                   ...    AND   Close browser
 
 *** Test Cases ***
 [Lazada] Đồng bộ tồn kho trên Lazada
-    [Tags]   KOL-1625    lazada     quick     smoke     live    dev
+    [Tags]   KOL-1625    lazada     quick     smoke  system  live    dev    important
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
     Mở menu cập nhật kết nối sàn giao dịch                                  ${lazada_shop}
@@ -29,7 +43,7 @@ Test Teardown      Close browser
     Kiểm tra đồng bộ tồn kho trên Lazada thông qua API
 
 [Lazada] Đồng bộ giá bán trên Lazada
-    [Tags]   KOL-1626  lazada     smoke    quick     live      dev
+    [Tags]   KOL-1626  lazada    smoke   quick   system  live    dev   important
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
     Mở menu cập nhật kết nối sàn giao dịch                                  ${lazada_shop}
@@ -174,23 +188,23 @@ Tính giá trị tồn kho không bao gồm hàng đẵ đặt
     set test variable   ${so_luong}     ${so_luong}
 
 Kiểm tra đồng bộ tồn kho trên Lazada thông qua API
-    FOR     ${i}    IN RANGE    10
+    FOR     ${i}    IN RANGE    ${retry}
         ${response}     Get item information via Lazada api     ${id_hang_hoa}      ${seller_sku_hang_hoa}
         log    ${response.json()}
         ${result}    ${return}  run keyword and ignore error    should be equal as numbers     ${response.json()['data']['skus'][0]['quantity']}   ${so_luong}
         exit for loop if    '${result}'=='PASS'
-        run keyword if    ${i}==9   should be equal as numbers    ${response.json()['data']['skus'][0]['quantity']}   ${so_luong}
-        sleep   10s
+        sleep   ${retry_interval}
     END
+    run keyword if    '${result}'=='FAIL'   should be equal as numbers    ${response.json()['data']['skus'][0]['quantity']}   ${so_luong}
 
 Kiểm tra đồng bộ giá trên Lazada thông qua API
-    FOR     ${i}    IN RANGE    10
+    FOR     ${i}    IN RANGE    ${retry}
         ${response}     Get item information via lazada api     ${id_hang_hoa}      ${seller_sku_hang_hoa}
         ${result}    ${return}  run keyword and ignore error    should be equal as numbers     ${response.json()['data']['skus'][0]['price']}  ${gia_ban_tang}
         exit for loop if    '${result}'=='PASS'
-        run keyword if    ${i}==9   should be equal as numbers  ${response.json()['data']['skus'][0]['price']}  ${gia_ban_tang}
-        sleep   10s
+        sleep   ${retry_interval}
     END
+    run keyword if    '${result}'=='FAIL'   should be equal as numbers  ${response.json()['data']['skus'][0]['price']}  ${gia_ban_tang}
 #    FOR     ${i}    IN RANGE    10
 #        ${response2}     Get item information via Lazada api     ${id_hang_hoa_2}   ${seller_sku_hang_hoa_2}
 #        ${result2}  ${return}   run keyword and ignore error    should be equal as numbers     ${response2.json()['data']['skus'][0]['price']}  ${gia_ban_giam}
@@ -212,13 +226,14 @@ Lấy giá bán mới
     set test variable                           ${gia_moi}     ${gia_moi}
 
 Kiểm tra đồng bộ giá theo thiết lập giá trên Lazada thông qua API
-    FOR     ${i}    IN RANGE    10
+    FOR     ${i}    IN RANGE    ${retry}
         ${response}     Get item information via lazada api      ${id_hang_hoa}      ${seller_sku_hang_hoa}
         ${result}    ${return}  run keyword and ignore error    should be equal as numbers     ${response.json()['data']['skus'][0]['price']}  ${gia_moi}
         exit for loop if    '${result}'=='PASS'
         run keyword if    ${i}==9   should be equal as numbers   ${response.json()['data']['skus'][0]['price']}  ${gia_moi}
-        sleep   10s
+        sleep   ${retry_interval}
     END
+    run keyword if    '${result}'=='FAIL'   should be equal as numbers   ${response.json()['data']['skus'][0]['price']}  ${gia_moi}
 
 Lấy giá của hàng hóa trên sàn tmdt
     ${response}     Get item information via lazada api      ${id_hang_hoa}      ${seller_sku_hang_hoa}

@@ -9,13 +9,16 @@ Resource           ../../../../../Api/api_mhbh_dathang.robot
 Resource           ../../../../../Web/KiotViet/Thiet_Lap/lich_su_thao_tac.robot
 Resource           ../../../../../Web/KiotViet/Giao_dich/hoa_don.robot
 Resource           tao_don_hang_va_hoa_don_hh_thuong_kw.robot
+Resource           ../../../../../Common/Lib/common_keywords.robot
+
 Suite Setup           Get BearerToken as suite variable    admin
 Suite Teardown        Close all browsers
+Test Setup            Check test run condition
 
 *** Test Cases ***
 [Tiki] Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - handover to partner
-    [Tags]      tiki    create_oder_TIKI_case6     system      dev
-    [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    [Tags]      tiki    create_oder_TIKI_case6     system      dev     important
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
     Mở menu cập nhật kết nối sàn giao dịch                                  ${tiki_shop}
@@ -45,11 +48,13 @@ Suite Teardown        Close all browsers
                                                                             ...    trạng thái: Đang xử lý, trạng thái giao: Đang lấy hàng
                                                                             ...    Trạng thái: Đã lấy hàng -> Đang giao hàng
                                                                             ...    Trạng thái: Đang lấy hàng -> Đã lấy hàng
-    [Teardown]    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}                             ${ma_hd_kv}
+    [Teardown]    run keywords
+    ...     Log skip test condition
+    ...     AND    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}                             ${ma_hd_kv}
 
 [Tiki] Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - shipping - successful_delivery -complete
     [Tags]      tiki    quick          system      dev
-    [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
     Mở menu cập nhật kết nối sàn giao dịch                                  ${tiki_shop}
@@ -85,11 +90,13 @@ Suite Teardown        Close all browsers
                                                                             ...    trạng thái: Đang xử lý, trạng thái giao: Đang lấy hàng
                                                                             ...    Trạng thái: Đã lấy hàng -> Đang giao hàng
                                                                             ...    Trạng thái: Đang lấy hàng -> Đã lấy hàng
-    [Teardown]    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}                             ${ma_hd_kv}
+    [Teardown]    Run keywords
+    ...     Log skip test condition
+    ...     AND    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}                             ${ma_hd_kv}
 
 [Tiki] Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - shipping - returned
     [Tags]      tiki    quick          system      dev
-    [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
     Mở menu cập nhật kết nối sàn giao dịch                                  ${tiki_shop}
@@ -123,11 +130,13 @@ Suite Teardown        Close all browsers
                                                                             ...    Trạng thái: Đang lấy hàng -> Đã lấy hàng
                                                                             ...    Trạng thái: Đã lấy hàng -> Đang giao hàng
                                                                             ...    Trạng thái: Đang giao hàng -> Đang chuyển hoàn
-    [Teardown]    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}                              ${ma_hd_kv}
+    [Teardown]    run keywords
+    ...     Log skip test condition
+    ...     AND    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}                              ${ma_hd_kv}
 
 [Tiki] Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - handover to partner - returned
     [Tags]      tiki    create_oder_TIKI_case9     system      dev
-    [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
     Mở menu cập nhật kết nối sàn giao dịch                                  ${tiki_shop}
@@ -161,4 +170,6 @@ Suite Teardown        Close all browsers
                                                                             ...    Trạng thái: Đang lấy hàng -> Đã lấy hàng
                                                                             ...    Trạng thái: Đã lấy hàng -> Đang giao hàng
                                                                             ...    Trạng thái: Đang giao hàng -> Đang chuyển hoàn
-    [Teardown]    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}                              ${ma_hd_kv}
+    [Teardown]    run keywords
+    ...     Log skip test condition
+    ...     AND    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}                              ${ma_hd_kv}

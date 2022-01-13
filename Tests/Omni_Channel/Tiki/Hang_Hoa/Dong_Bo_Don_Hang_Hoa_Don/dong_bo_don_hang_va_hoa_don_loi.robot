@@ -9,9 +9,12 @@ Resource           ../../../../../Api/api_mhbh_dathang.robot
 Resource           ../../../../../Web/KiotViet/Thiet_Lap/lich_su_thao_tac.robot
 Resource           ../../../../../Web/KiotViet/Giao_dich/hoa_don.robot
 Resource           ../../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
+Resource           ../../../../../Common/Lib/common_keywords.robot
 
 Suite Setup           Get BearerToken as suite variable    admin
 Suite Teardown        Close all browsers
+Test Setup            Check test run condition
+
 *** Variables ***
 #case 1 tạo đơn đặt hàng Lô date
 @{list_SKU_sp_tren_san_1}                   KINH01
@@ -37,6 +40,7 @@ Suite Teardown        Close all browsers
 @{list_ten_sp_KV_3}                         Auto Tiki tạo đơn hàng ko đủ tồn 41sf
 @{list_ma_hang_KV_3}                        autoTiki234OderErr
 @{thanh_tien_3}                             40000
+
 *** Test Cases ***
 Tạo hàng hoá KV lần đầu chạy TC
     [Documentation]    note: CHỈ CHẠY 1 LẦN Ở shop mới chưa có sản phẩm, nếu đã có sản phẩm trên shop đó rồi TC sẽ fail vì không tạo đc hàng hoá
@@ -47,8 +51,8 @@ Tạo hàng hoá KV lần đầu chạy TC
 
 [Tiki] Đồng bộ đơn hàng qua danh sách lỗi chưa liên kết hàng hoá với KV
     [Documentation]    CASE: Chưa có liên kết hàng hoá giữa hàng trên sàn TIKI và KiotViet
-    [Tags]      tiki    KOL-1824     smoke      dev    quick
-    [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    [Tags]      tiki    KOL-1824     smoke    dev    quick    system   important
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Tiki
     Mở menu cập nhật kết nối sàn giao dịch                                          ${tiki_shop}
@@ -78,12 +82,15 @@ Tạo hàng hoá KV lần đầu chạy TC
     Tìm kiếm nội dung trên 'Lịch sử thao tác'                                       ${ma_dh_kv}
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác                       Tạo đơn đặt hàng KHÔNG thành công: ${ma_dh_kv}
                                                                                     ...    ${list_SKU_sp_tren_san_2}[0] (${get_item_id}): chưa xác định trên KiotViet
-    [Teardown]    run keywords    Xoá liên kết hàng hoá    ${list_ten_sp_tren_san_2}[0]   AND    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
+    [Teardown]    run keywords
+    ...     Log skip test condition
+    ...     AND    Xoá liên kết hàng hoá    ${list_ten_sp_tren_san_2}[0]
+    ...     AND    Delete order frm Order code    ${ma_dh_kv}    AND    close browser
 
 [Tiki] Đồng bộ đơn hàng thành công qua danh sách lỗi khi không đủ tồn
     [Documentation]
     [Tags]     tiki    KOL-1825     system      dev        quick
-    [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Tiki
     Mở menu cập nhật kết nối sàn giao dịch                                          ${tiki_shop}
@@ -126,13 +133,15 @@ Tạo hàng hoá KV lần đầu chạy TC
     Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng                                   ${ma_dh_kv_2}
     kiểm tra messages lỗi trên popup sync đơn đặt hàng tiki, lazada, shopee, sendo     ${list_ten_sp_KV_3}[0]: Đặt hàng quá số lượng cho phép
     Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
-    [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv_1}
-                            ...    AND    close all browsers
+    [Teardown]    run keywords
+    ...     Log skip test condition
+    ...     AND    Delete order frm Order code    ${ma_dh_kv_1}
+    ...     AND    close all browsers
 
 [Tiki] Đồng bộ tất cả hoá đơn qua danh sách lỗi hàng lô date
     [Documentation]
     [Tags]       tiki    KOL-1826     system      dev        quick
-    [Setup]     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
+    Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
      Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Tiki
     Mở menu cập nhật kết nối sàn giao dịch                                      ${tiki_shop}
@@ -172,7 +181,9 @@ Tạo hàng hoá KV lần đầu chạy TC
                                                                                     ...    ${list_gia_sp_1}                 ${list_gia_sp_1}                ${thanh_tien_1}
     Tìm hoá đơn lỗi trên popup Sync hoá đơn                                     ${ma_dh_kv_loi_2}
     Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
-    [Teardown]    run keywords     Teardown cho tạo hoá đơn     ${ma_dh_kv_2}    ${ma_dh_kv_loi_1}
+    [Teardown]    run keywords
+    ...     Log skip test condition
+    ...     AND    Teardown cho tạo hoá đơn     ${ma_dh_kv_2}    ${ma_dh_kv_loi_1}
 
 *** Keywords ***
 Lấy tên mã đơn hàng (hoá đơn) thứ hai trong danh sách đơn lỗi

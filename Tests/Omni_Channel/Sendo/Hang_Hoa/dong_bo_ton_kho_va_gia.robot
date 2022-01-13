@@ -5,14 +5,20 @@ Resource           ../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
 Resource           ../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
 Resource           ../../../../Web/KiotViet/Hang_Hoa/thiet_lap_gia.robot
 Resource           ../../../../API/api_sendo.robot
+Resource           ../../../../Common/Lib/common_keywords.robot
 
-Test Setup         Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
 Suite Teardown     Close all browsers
-Test Teardown      Close browser
+Test Setup         Run keywords
+                   ...     Check test run condition
+                   ...     AND
+                   ...     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+Test Teardown      Run keywords
+                   ...     Log skip test condition
+                   ...     AND    Close browser
 
 *** Test Cases ***
 [Sendo] Đồng bộ tồn kho trên Sendo
-    [Tags]   KOL-1628  sendo   quick     smoke   live
+    [Tags]   KOL-1628  sendo   quick  system  smoke   live  important
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Sendo
     Mở menu cập nhật kết nối sàn giao dịch                                  ${sendo_shop}
@@ -173,30 +179,30 @@ Tính giá trị tồn kho không bao gồm hàng đẵ đặt
     set test variable   ${so_luong}     ${so_luong}
 
 Kiểm tra đồng bộ tồn kho trên Sendo thông qua API
-    FOR     ${i}    IN RANGE    10
+    FOR     ${i}    IN RANGE    ${retry}
         ${response}     Get item information via Sendo api     ${id_hang_hoa}
         log    ${response.json()}
         ${result}    ${return}  run keyword and ignore error    should be equal as numbers     ${response.json()['result']['stock_quantity']}   ${so_luong}
         exit for loop if    '${result}'=='PASS'
-        run keyword if    ${i}==9   should be equal as numbers    ${response.json()['result']['stock_quantity']}   ${so_luong}
-        sleep   10s
+        sleep   ${retry_interval}
     END
+    run keyword if    '${result}'=='FAIL'   should be equal as numbers    ${response.json()['result']['stock_quantity']}   ${so_luong}
 
 Kiểm tra đồng bộ giá trên Sendo thông qua API
-    FOR     ${i}    IN RANGE    10
+    FOR     ${i}    IN RANGE    ${retry}
         ${response}     Get item information via sendo api     ${id_hang_hoa}
         ${result}    ${return}  run keyword and ignore error    should be equal as numbers     ${response.json()['result']['price']}  ${gia_ban_tang}
         exit for loop if    '${result}'=='PASS'
-        run keyword if    ${i}==9   should be equal as numbers  ${response.json()['result']['price']}  ${gia_ban_tang}
-        sleep   10s
+        sleep   ${retry_interval}
     END
-    FOR     ${i}    IN RANGE    10
+    run keyword if    '${result}'=='FAIL'   should be equal as numbers  ${response.json()['result']['price']}  ${gia_ban_tang}
+    FOR     ${i}    IN RANGE    ${retry}
         ${response2}     Get item information via Sendo api     ${id_hang_hoa_2}
         ${result2}  ${return}   run keyword and ignore error    should be equal as numbers     ${response2.json()['result']['price']}  ${gia_ban_giam}
         exit for loop if    '${result2}'=='PASS'
-        run keyword if    ${i}==9   should be equal as numbers   ${response2.json()['result']['price']}  ${gia_ban_giam}
-        sleep   10s
+        sleep   ${retry_interval}
     END
+    run keyword if    '${result2}'=='FAIL'   should be equal as numbers   ${response2.json()['result']['price']}  ${gia_ban_giam}
 
 Thay đổi giá bán thay đổi theo VND
     Mở tab thiết lập nâng cao
@@ -211,13 +217,13 @@ Lấy giá bán mới
     set test variable                           ${gia_moi}     ${gia_moi}
 
 Kiểm tra đồng bộ giá theo thiết lập giá trên Sendo thông qua API
-    FOR     ${i}    IN RANGE    10
+    FOR     ${i}    IN RANGE    ${retry}
         ${response}     Get item information via sendo api     ${id_hang_hoa}
         ${result}    ${return}  run keyword and ignore error    should be equal as numbers     ${response.json()['result']['price']}  ${gia_moi}
         exit for loop if    '${result}'=='PASS'
-        run keyword if    ${i}==9   should be equal as numbers   ${response.json()['result']['price']}  ${gia_moi}
-        sleep   10s
+        sleep   ${retry_interval}
     END
+    run keyword if    '${result}'=='FAIL'   should be equal as numbers   ${response.json()['result']['price']}  ${gia_moi}
 
 Lấy giá của hàng hóa trên sàn tmdt
     ${response}     Get item information via sendo api     ${id_hang_hoa}

@@ -8,8 +8,12 @@ Resource           ../../../../../Api/api_access.robot
 Resource           ../../../../../Api/api_mhbh_dathang.robot
 Resource           ../../../../../Web/KiotViet/Thiet_Lap/lich_su_thao_tac.robot
 Resource           ../../../../../Web/KiotViet/Giao_dich/hoa_don.robot
+Resource           ../../../../../Common/Lib/common_keywords.robot
+
 Suite Setup           Get BearerToken as suite variable    admin
 Suite Teardown        Close all browsers
+Test Setup            Check test run condition
+
 *** Variables ***
 #case 1 tạo đơn đặt hàng Lô date
 @{list_SKU_sp_tren_san_1}                   KINH01
@@ -37,8 +41,8 @@ Suite Teardown        Close all browsers
 
 [Tiki] Lô date Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - shipping - successful_delivery
     [Documentation]    NOTE: bật tự động chọn lô date khi tạo hoá đơn
-    [Tags]      tiki    KOL-1828     system      dev    quick
-    [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    [Tags]      tiki    KOL-1828     system      dev    quick   important
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
     Mở menu cập nhật kết nối sàn giao dịch                                  ${tiki_shop}
@@ -72,12 +76,14 @@ Suite Teardown        Close all browsers
                                                                             ...    trạng thái: Đang xử lý, trạng thái giao: Đang lấy hàng
                                                                             ...    Trạng thái: Đã lấy hàng -> Đang giao hàng
                                                                             ...    Trạng thái: Đang lấy hàng -> Đã lấy hàng
-    [Teardown]    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}                             ${ma_hd_kv}
+    [Teardown]    run keywords
+    ...     Log skip test condition
+    ...     AND    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}                             ${ma_hd_kv}
 
 [Tiki] Lô date Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - shipping - returned
     [Documentation]    NOTE: bật tự động chọn lô date khi tạo hoá đơn
     [Tags]      tiki    KOL-1829     system      dev    quick
-    [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
     Mở menu cập nhật kết nối sàn giao dịch                                  ${tiki_shop}
@@ -112,12 +118,14 @@ Suite Teardown        Close all browsers
                                                                             ...    Trạng thái: Đang lấy hàng -> Đã lấy hàng
                                                                             ...    Trạng thái: Đã lấy hàng -> Đang giao hàng
                                                                             ...    Trạng thái: Đang giao hàng -> Đang chuyển hoàn
-    [Teardown]    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}                              ${ma_hd_kv}
+    [Teardown]    run keywords
+    ...     Log skip test condition
+    ...     AND    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}                              ${ma_hd_kv}
 
 [Tiki] Lô date Tắt tự động chọn lodate khi tạo hoá đơn
     [Documentation]    NOTE: Tắt tự động chọn lô date khi tạo hoá đơn
     [Tags]      tiki    KOL-1830     system      dev    quick
-    [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
     Mở menu cập nhật kết nối sàn giao dịch                                  ${tiki_shop}
@@ -144,12 +152,14 @@ Suite Teardown        Close all browsers
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác               Tạo hóa đơn KHÔNG thành công: ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})
                                                                             ...    ${list_ma_hang_KV_1}[0]: là sản phẩm lô/hạn
                                                                             ...    Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})
-    [Teardown]    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}             ${ma_hd_kv}
+    [Teardown]    run keywords
+    ...     Log skip test condition
+    ...     AND    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}             ${ma_hd_kv}
 
 [Tiki] Imei Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - shipping - successful_delivery
     [Documentation]    NOTE: bật tự động chọn lô date khi tạo hoá đơn
     [Tags]      tiki    KOL-1831     system      dev    quick
-    [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
     Mở menu cập nhật kết nối sàn giao dịch                                  ${tiki_shop}
@@ -188,12 +198,14 @@ Suite Teardown        Close all browsers
                                                                             ...    ${list_ma_hang_KV_2}[0]: là sản phẩm serial/imei
                                                                             ...    Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})     trạng thái: Đang xử lý, trạng thái giao: Đang lấy hàng
                                                                             ...    Trạng thái: Đã lấy hàng -> Đang giao hàng    Trạng thái: Đang lấy hàng -> Đã lấy hàng
-    [Teardown]    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}                             ${ma_hd_kv}
+    [Teardown]    run keywords
+    ...     Log skip test condition
+    ...     AND    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}                             ${ma_hd_kv}
 
 [Tiki] Imei Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - shipping - returned
     [Documentation]    NOTE: bật tự động chọn lô date khi tạo hoá đơn
     [Tags]      tiki    KOL-1832     system      dev    quick
-    [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
     Mở menu cập nhật kết nối sàn giao dịch                                  ${tiki_shop}
@@ -233,7 +245,9 @@ Suite Teardown        Close all browsers
                                                                             ...    Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})
                                                                             ...    trạng thái: Đang xử lý, trạng thái giao: Đang lấy hàng     Trạng thái: Đang lấy hàng -> Đã lấy hàng
                                                                             ...    Trạng thái: Đã lấy hàng -> Đang giao hàng     Trạng thái: Đang giao hàng -> Đang chuyển hoàn
-    [Teardown]    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}                             ${ma_hd_kv}
+    [Teardown]    run keywords
+    ...     Log skip test condition
+    ...     AND    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}                             ${ma_hd_kv}
 
 *** Keywords ***
 Kiểm tra thông tin hoá đơn trên Kiotviet
