@@ -34,7 +34,7 @@ ${gia_ban}    30000
     Tìm đơn hàng vừa đặt trên trang Giao dịch đặt hàng    ${ma_dh_kv}    ${ten_san_pham_KV_case1}
     Kiểm tra thông tin số lượng đặt hàng, tiền hàng    ${ten_san_pham_KV_case1}    1    @{list_giaban_case1}    2000
     Kiểm tra thông tin khách hàng    ${ma_dh_kv}    Test kh sendo      1B Yết Kiêu     Phường Trần Hưng Đạo
-    [Teardown]    run keywords    Delete customer by Customer Code    ${ma_dh_kv}     AND    close all browsers
+    [Teardown]    run keywords    Delete order frm Order code    ${ma_dh_kv}     AND    close all browsers
 
 *** Keywords ***
 Kiểm tra liên kết hàng hoá giữa sàn và KV

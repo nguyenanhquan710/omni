@@ -390,7 +390,7 @@ Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng
         exit for loop if    ${check}
         sleep    ${retry_interval}
     END
-    run keyword if     '${check}'=='False'    Không tìm thấy đơn đặt hàng lỗi trên popup sync đơn hàng
+    run keyword if     '${check}'=='False'      Fail    Không tìm thấy đơn đặt hàng lỗi trên popup sync đơn hàng
 
 Liên kết tay sản phẩm trên sàn với sản phẩm KV
     [Arguments]    ${ten_san_pham_kv}

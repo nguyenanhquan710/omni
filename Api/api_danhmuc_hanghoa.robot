@@ -1492,6 +1492,29 @@ Tạo hàng hoá KV trên trang Danh mục qua API
     Should Be Equal As Strings    ${resp1.status_code}    200
     Log to Console    ${resp1.json()}
 
+Xoá hàng hoá KV qua API
+    [Documentation]    xoá 1 hoặc nhiều hàng hoá trên KV qua API
+    [Arguments]    @{list_product_codes}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${responseproductlist}    Get Request and return body    ${endpoint_pr}
+    ${list_product_id}         Create list
+    FOR       ${item_product_code}     IN ZIP     ${list_product_codes}
+         ${jsonpath_item_product_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${item_product_code}
+         ${product_id}     Get data from response json    ${responseproductlist}    ${jsonpath_item_product_id}
+         ${product_id}       Convert To String    ${product_id}
+         Append to List         ${list_product_id}     ${product_id}
+    END
+    Log     ${list_product_id}
+    ${string_list_product_id}         Convert List to String       ${list_product_id}
+    ${reqpayload}      StringFormat.Format String        {{"Ids":[{0}]}}        ${string_list_product_id}
+    ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
+    Create Session    lolo    ${API_URL}      cookies=${resp.cookies}
+    ${resp}=    Post Request    lolo    /products/deleteproductlist    data=${reqpayload}    headers=${headers1}
+    Log    ${resp.request.body}
+    Log    ${resp.json()}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200
+
 Delete product thr API
     [Arguments]    ${input_prd_code}
     [Timeout]    3 minutes
@@ -1504,20 +1527,6 @@ Delete product thr API
     Log    ${resp1.json()}
     log    ${resp1.status_code}
     Should Be Equal As Strings    ${resp1.status_code}    200
-
-Delete list product thr API
-    [Arguments]    ${list_product_code}
-    [Timeout]    3 minutes
-    ${list_product_id}    Get list product id thr API    ${list_product_code}
-    ${string_list_product_id}         Convert list of integers to String       ${list_product_id}
-    ${reqpayload}      StringFormat.Format String        {{"Ids":[{0}]}}        ${string_list_product_id}
-    ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}      cookies=${resp.cookies}
-    ${resp}=    Post Request    lolo    ${endpoint_delete_list_product}    data=${reqpayload}    headers=${headers1}
-    Log    ${resp.request.body}
-    Log    ${resp.json()}
-    log    ${resp.status_code}
-    Should Be Equal As Strings    ${resp.status_code}    200
 
 Assert data in case create product
     [Arguments]    ${input_mahang}    ${input_ten_sp}    ${input_nhomhang}    ${input_ton}    ${input_giavon}    ${input_giaban}
