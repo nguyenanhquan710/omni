@@ -22,7 +22,7 @@ ${ma_sp_tren_KV_2}                          Systemtiki478d4AUTo
 [Tiki] Tự động mapping hàng hoá nếu trùng SKU
     [Documentation]  -1 shop trên sàn có 1 Sp A trên sàn có SKU và 123 -SP B trên kv có mã hàng là 123  => TỰ ĐỘNG LIÊN KẾT SP A TRÊN SÀN A - B TRÊN KV
     [Tags]    KOL-1633   tiki   smoke    live    dev    quick
-    [Setup]   Đăng nhập quản lý trên Kiotviet                           ${web_url}    ${account}    ${password}
+    Đăng nhập quản lý trên Kiotviet                           ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                            Tiki
     Mở menu cập nhật kết nối sàn giao dịch                              ${tiki_shop}
@@ -37,11 +37,13 @@ ${ma_sp_tren_KV_2}                          Systemtiki478d4AUTo
     Đi đến 'Danh mục'
     tìm kiếm hàng hoá trên trang danh mục hàng hoá                      ${ten_san_pham_tren_san_case1}
     Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá       ${tiki_shop}    ${ten_san_pham_tren_san_case1}
-    [Teardown]    RUN KEYWORDS    Xoá liên kết hàng hoá và tắt tự động mapping hàng hoá      ${ten_san_pham_tren_san_case1}    ${ten_san_pham_tren_KV_case1}      ${ma_san_pham_tren_KV_case1}
-                  ...    AND    close all browsers
+    [Teardown]    RUN KEYWORDS     Log skip test condition
+    ...    AND    Xoá liên kết hàng hoá và tắt tự động mapping hàng hoá      ${ten_san_pham_tren_san_case1}    ${ten_san_pham_tren_KV_case1}      ${ma_san_pham_tren_KV_case1}
+    ...    AND    close all browsers
+
 [Tiki] Mapping hàng hoá không trùng SKU tại tab liên kết kênh bán
     [Tags]    KOL-case2   tiki    system    live   dev    quick
-    [Setup]   Đăng nhập quản lý trên Kiotviet                               ${web_url}              ${account}          ${password}
+    [Setup]     Đăng nhập quản lý trên Kiotviet                            ${web_url}              ${account}          ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                               Tiki
     Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV                 ${ten_sp_tren_san_2}
@@ -60,7 +62,7 @@ ${ma_sp_tren_KV_2}                          Systemtiki478d4AUTo
 
 [Tiki] Thêm hàng hoá trên popup Danh sách hàng liên kết
     [Tags]    KOL-case3   tiki    system    live   dev    quick
-    [Setup]    run keyword and ignore error                                 Xoá hàng hoá KV qua API     ${SKU_sp_tren_san_2}
+    [Setup]     run keyword and ignore error                                Xoá hàng hoá KV qua API     ${SKU_sp_tren_san_2}
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV                  ${ten_sp_tren_san_2}
@@ -75,10 +77,29 @@ ${ma_sp_tren_KV_2}                          Systemtiki478d4AUTo
     Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá           ${tiki_shop}              ${ten_sp_tren_san_2}
     [Teardown]      run keywords     Xoá hàng hoá KV qua API                ${SKU_sp_tren_san_2}    AND    close browser
 
+[Lazada] Xoá hàng hoá KV có liên kết với sàn TMĐT
+    [Documentation]
+    [Tags]    KOL-case4   lazada    system    live   dev    new
+    run keyword and ignore error                                        Xoá hàng hoá KV qua API                 ${SKU_sp_tren_san_2}
+    Đăng nhập quản lý trên Kiotviet                                     ${web_url}                              ${account}          ${password}
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                            Tiki
+    Mở menu cập nhật kết nối sàn giao dịch                              ${tiki_shop}
+    Bật tính năng tự động liên kết hàng hoá khi trùng SKU
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
+    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV              ${ten_sp_tren_san_2}
+    Tạo hàng hoá KV trên trang Danh mục qua API                         ${SKU_sp_tren_san_2}                    HH tiki này để xoá        auto_test    20000    10000    999
+    Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết     ${ten_sp_tren_san_2}                    HH tiki này để xoá
+    Đi đến 'Danh mục'
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                      ${SKU_sp_tren_san_2}
+    Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá       ${tiki_shop}                            ${ten_sp_tren_san_2}
+    [Teardown]    run keywords    Log skip test condition               AND    Xoá hàng hoá KV qua API          ${SKU_sp_tren_san_2}
+    ...    AND    Close browser
+
 Tạo hàng hoá trên KV chạy lần đầu trên môi trường mới
     [Tags]    PRE
     [Template]    Tạo hàng hoá KV trên trang Danh mục qua API
-#    ${ma_san_pham_tren_KV_case1}    ${ten_san_pham_tren_KV_case1}     auto_test    20000    10000    999
+    ${ma_san_pham_tren_KV_case1}    ${ten_san_pham_tren_KV_case1}     auto_test    20000    10000    999
     ${ma_sp_tren_KV_2}              ${ten_sp_tren_KV_2}               auto_test    20000    10000    999
 *** Keywords ***
 Kiểm tra liên kết hh trên Danh sách hàng liên kết
@@ -122,12 +143,12 @@ Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá
 
 Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết
     [Arguments]    ${ten_san_pham_tren_san}    ${ten_san_pham_KV}
-    FOR   ${i}   IN RANGE    0    5
+    FOR   ${i}   IN RANGE    ${retry}
+        Đi đến 'Thiết lập cửa hàng'
         ${results}    Tìm kiếm hàng hoá trên sàn TMDT    Tiki    ${tiki_shop}    ${ten_san_pham_tren_san}
         ${check}   run keyword and return status    should contains    ${results}     ${ten_san_pham_KV}
         Đóng menu danh sách hàng liên kết
         exit for loop if    '${check}'=='True'
-        sleep    15s
-        run keyword if    '${i}'=='4'    Fail    Hàng hoá trên sàn chưa liên kết với hh Kiotviet
+        sleep    ${retry_interval}
     END
-
+    run keyword if    '${check}'=='False'    Fail    Hàng hoá trên sàn chưa liên kết với hàng hoá KiotViet
