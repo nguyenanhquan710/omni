@@ -9,16 +9,16 @@ Resource           ../../../../Common/Lib/common_keywords.robot
 
 Suite Teardown     Close all browsers
 Test Setup         Run keywords
-                   ...  Check test run condition
-                   ...  AND
-                   ...  Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+                   ...     Check test run condition
+                   ...     AND
+                   ...     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
 Test Teardown      Run keywords
                    ...     Log skip test condition
                    ...     AND    Close browser
 
 *** Test Cases ***
 [Sendo] Đồng bộ tồn kho trên Sendo
-    [Tags]   KOL-1628  sendo   quick     smoke   live
+    [Tags]   KOL-1628  sendo   quick  system  smoke   live  important
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Sendo
     Mở menu cập nhật kết nối sàn giao dịch                                  ${sendo_shop}
