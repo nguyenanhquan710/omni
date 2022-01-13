@@ -5,14 +5,19 @@ Resource           ../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
 Resource           ../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
 Resource           ../../../../Web/KiotViet/Hang_Hoa/thiet_lap_gia.robot
 Resource           ../../../../API/api_tiki.robot
+Resource           ../../../../Common/Lib/common_keywords.robot
 
-Test Setup         Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
 Suite Teardown     Close all browsers
-Test Teardown      Close browser
+Test Setup         Run keywords
+                   ...    Check test run condition
+                   ...    AND   Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+Test Teardown      Run keywords
+                   ...     Log skip test condition
+                   ...     AND    Close browser
 
 *** Test Cases ***
 [Tiki] Đồng bộ tồn kho trên Tiki
-    [Tags]    KOL-1631    tiki    smoke    live    dev    quick
+    [Tags]    KOL-1631    tiki    smoke   system   live    dev    quick    important
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
     Mở menu cập nhật kết nối sàn giao dịch                                  ${tiki_shop}

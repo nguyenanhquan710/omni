@@ -6,6 +6,7 @@ Resource           ../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
 Resource           ../../../../Common/Lib/common_keywords.robot
 Resource           ../../../../Api/api_access.robot
 Resource           ../../../../Api/api_danhmuc_hanghoa.robot
+Resource           ../../../../Common/Lib/common_keywords.robot
 
 Suite Setup           Get BearerToken as suite variable    admin
 Test Setup            Check test run condition

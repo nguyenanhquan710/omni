@@ -8,9 +8,12 @@ Resource           ../../../../../Api/api_access.robot
 Resource           ../../../../../Api/api_mhbh_dathang.robot
 Resource           ../../../../../Web/KiotViet/Thiet_Lap/lich_su_thao_tac.robot
 Resource           ../../../../../Web/KiotViet/Giao_dich/hoa_don.robot
+Resource           ../../../../../Common/Lib/common_keywords.robot
 Resource           tao_don_hang_va_hoa_don_hh_thuong_kw.robot
+
 Suite Setup           Get BearerToken as suite variable    admin
 Suite Teardown        Close all browsers
+Test Setup            Check test run condition
 
 *** Test Cases ***
 [Tiki] Tạo sản phẩm Kv khi lần đầu chạy TC trên shop mới
@@ -21,8 +24,8 @@ Suite Teardown        Close all browsers
 
 [Tiki] Tạo đơn đặt hàng trên KV trạng thái processing
     [Documentation]     NOTE: yêu cầu sản phẩm trên sàn có liên kết với hàng hoá trên KV
-    [Tags]      tiki    create_oder_TIKI_case2     smoke      dev
-    [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    [Tags]      tiki    create_oder_TIKI_case2   system   smoke   dev   important
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
     Mở menu cập nhật kết nối sàn giao dịch                                  ${tiki_shop}
@@ -39,12 +42,14 @@ Suite Teardown        Close all browsers
     Đi đến 'Lịch sử thao tác'
     Tìm kiếm nội dung trên 'Lịch sử thao tác'                               ${ma_dh_kv}
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác               Tạo đơn đặt hàng: ${ma_dh_kv} từ đơn đặt hàng ${get_ma_dh_tiki} trên Tiki
-    [Teardown]    run keywords    Delete customer by Customer Code    ${ma_dh_kv}     AND    close all browsers
+    [Teardown]    run keywords
+    ...     Log skip test condition
+    ...     AND    Delete customer by Customer Code    ${ma_dh_kv}     AND    close all browsers
 
 [Tiki] Tạo đơn đặt hàng trên KV trạng thái queueing
     [Documentation]     NOTE: yêu cầu sản phẩm trên sàn có liên kết với hàng hoá trên KV
     [Tags]      tiki    create_oder_TIKI_case3     system      dev
-    [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
     Mở menu cập nhật kết nối sàn giao dịch                                  ${tiki_shop}
@@ -62,12 +67,14 @@ Suite Teardown        Close all browsers
     Đi đến 'Lịch sử thao tác'
     Tìm kiếm nội dung trên 'Lịch sử thao tác'                               ${ma_dh_kv}
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác               Tạo đơn đặt hàng: ${ma_dh_kv} từ đơn đặt hàng ${get_ma_dh_tiki} trên Tiki
-    [Teardown]    run keywords    Delete customer by Customer Code    ${ma_dh_kv}     AND    close all browsers
+    [Teardown]    run keywords
+    ...     Log skip test condition
+    ...     AND    Delete customer by Customer Code    ${ma_dh_kv}     AND    close all browsers
 
 [Tiki] Huỷ đơn đặt hàng trên KV
     [Documentation]     NOTE: yêu cầu sản phẩm trên sàn có liên kết với hàng hoá trên KV. Đây là TC tạo đơn hàng với trạng thái canceled
     [Tags]      tiki    create_oder_TIKI_case4     system      dev
-    [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
     Mở menu cập nhật kết nối sàn giao dịch                                  ${tiki_shop}
@@ -89,12 +96,14 @@ Suite Teardown        Close all browsers
     Tìm kiếm nội dung trên 'Lịch sử thao tác'                               ${ma_dh_kv}
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác               Tạo hóa đơn KHÔNG thành công: ${ma_hd_kv} (cho đơn đặt hàng: ${ma_dh_kv})
                                                                             ...    lý do: đơn đặt hàng đã hủy trên Tiki
-    [Teardown]    run keywords    Delete customer by Customer Code    ${ma_dh_kv}     AND    close all browsers
+    [Teardown]    run keywords
+    ...     Log skip test condition
+    ...     AND    Delete customer by Customer Code    ${ma_dh_kv}     AND    close all browsers
 
 [Tiki] Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready_to_ship - shipping
     [Documentation]     NOTE: yêu cầu sản phẩm trên sàn có liên kết với hàng hoá trên KV. Đây là TC tạo đơn hàng với trạng thái canceled
     [Tags]      tiki    quick          smoke      dev
-    [Setup]    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
     Mở menu cập nhật kết nối sàn giao dịch                                  ${tiki_shop}
@@ -124,4 +133,6 @@ Suite Teardown        Close all browsers
                                                                             ...    trạng thái: Đang xử lý, trạng thái giao: Đang lấy hàng
                                                                             ...    Trạng thái: Đã lấy hàng -> Đang giao hàng
                                                                             ...    Trạng thái: Đang lấy hàng -> Đã lấy hàng
-    [Teardown]    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}                              ${ma_hd_kv}
+    [Teardown]    run keywords
+    ...     Log skip test condition
+    ...     AND    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}                              ${ma_hd_kv}

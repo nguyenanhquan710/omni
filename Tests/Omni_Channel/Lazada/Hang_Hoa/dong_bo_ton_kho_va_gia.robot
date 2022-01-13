@@ -5,13 +5,15 @@ Resource           ../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
 Resource           ../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
 Resource           ../../../../Web/KiotViet/Hang_Hoa/thiet_lap_gia.robot
 Resource           ../../../../API/api_lazada.robot
+Resource           ../../../../Common/Lib/common_keywords.robot
 
-Test Setup         Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
 Suite Teardown     Close all browsers
+Test Setup         Run keywords
+                   ...    Check test run condition
+                   ...    AND   Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
 Test Teardown      Run keywords
-                   ...     Log skip test condition
-                   ...     AND    Close browser
-Test Setup         Check test run condition
+                   ...    Log skip test condition
+                   ...    AND   Close browser
 
 *** Test Cases ***
 [Lazada] Đồng bộ tồn kho trên Lazada
