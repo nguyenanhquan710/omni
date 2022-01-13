@@ -2,6 +2,9 @@ param (
 	[Parameter(Mandatory=$true)][string]$report,
 	[Parameter(Mandatory=$true)][string]$report_file,
 	[Parameter(Mandatory=$true)][string]$env,
+	[Parameter(Mandatory=$true)][string]$retry,
+	[Parameter(Mandatory=$true)][string]$retry_interval,
+	[Parameter(Mandatory=$true)][string]$thread_num,
 	[Parameter(Mandatory=$true)][string]$jobNumber,
     [Parameter(Mandatory=$true)][string[]]$tag,
 	[Parameter(Mandatory=$true)][string]$jobName,
@@ -26,7 +29,7 @@ $html_report_file =  $report_file.Substring($index,$length)
 
 Invoke-Expression -Command "$env:UserName"
 
-${command1} = "pabot --processes 10 -d "+ $report+"/"+$jobName+"/"+$jobNumber+" -r "+$html_report_file+" --variable env:"+$env+$includeTags+" --variable retry:10 --variable retry_interval:15s Tests/"
+${command1} = "pabot --processes "+$thread_num+" -d "+ $report+"/"+$jobName+"/"+$jobNumber+" -r "+$html_report_file+" --variable env:"+$env+$includeTags+" --variable retry:"+$retry+" --variable retry_interval:"+$retry_interval+" Tests/"
 Write-Host $command1
 Invoke-Expression -Command $command1
 
@@ -34,7 +37,7 @@ get-content -Raw -Encoding utf8 $report/$jobName/$jobNumber/output.xml | % {$_ -
 Remove-Item $report/$jobName/$jobNumber/output.xml
 Rename-Item -Path $report/$jobName/$jobNumber/output_new.xml -Newname $report/$jobName/$jobNumber/output.xml
 
-${command2} = "pabot --processes 10 -d " +$report+"/"+$jobName+"/"+$jobNumber+" --rerunfailed "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml --output rerun.xml --variable env:"+$env+" --variable retry:15 --variable retry_interval:15s Tests/"
+${command2} = "pabot --processes "+$thread_num+" -d " +$report+"/"+$jobName+"/"+$jobNumber+" --rerunfailed "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml --output rerun.xml --variable env:"+$env+" --variable retry:"+$retry+" --variable retry_interval:"+$retry_interval+" Tests/"
 Write-Host $command2
 Invoke-Expression -Command $command2
 
