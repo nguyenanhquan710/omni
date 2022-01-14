@@ -35,7 +35,7 @@ ${ma_sp_tren_KV_2}                          Systemtiki478d4AUTo
     Đi đến 'Thiết lập cửa hàng'
     Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết     ${ten_san_pham_tren_san_case1}    ${ten_san_pham_tren_KV_case1}
     Đi đến 'Danh mục'
-    tìm kiếm hàng hoá trên trang danh mục hàng hoá                      ${ten_san_pham_tren_san_case1}
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                      ${ten_san_pham_tren_KV_case1}
     Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá       ${tiki_shop}    ${ten_san_pham_tren_san_case1}
     [Teardown]    RUN KEYWORDS     Log skip test condition
     ...    AND    Xoá liên kết hàng hoá và tắt tự động mapping hàng hoá      ${ten_san_pham_tren_san_case1}    ${ten_san_pham_tren_KV_case1}      ${ma_san_pham_tren_KV_case1}
