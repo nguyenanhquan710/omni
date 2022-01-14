@@ -153,17 +153,17 @@ Test Setup            Check test run condition
     Click đồng bộ tất cả đơn hàng
     Đóng popup sync đơn hàng tiki, lazada, shopee, sendo
     #tìm kiếm đơn hàng thành công đơn 1
-    Tìm kiếm đơn hàng theo mã phiếu đặt                                             ${ma_dh_kv_1}
-    Kiểm tra giá trị mã đặt hàng                                                    ${ma_dh_kv_1}
+    Tìm kiếm đơn hàng theo mã phiếu đặt                                             ${ma_dh_kv_2}
+    Kiểm tra giá trị mã đặt hàng                                                    ${ma_dh_kv_2}
     Kiểm tra tổng số lượng của đơn hàng                                             ${so_luong_sp_1}[0]
     #đơn 2 vẫn nằm trong danh sách lỗi vì không đủ tồn
     Mở popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
-    Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng                                   ${ma_dh_kv_2}
+    Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng                                   ${ma_dh_kv_1}
     kiểm tra messages lỗi trên popup sync đơn đặt hàng tiki, lazada, shopee, sendo     ${ten_sp_tren_KV_1}[0]: Đặt hàng quá số lượng cho phép
     Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
     [Teardown]    run keywords
     ...     Log skip test condition
-    ...     AND    Delete order frm Order code    ${ma_dh_kv_1}
+    ...     AND    Delete order frm Order code    ${ma_dh_kv_2}
     ...     AND    close all browsers
 
 [Lazada] Đồng bộ tất cả hoá đơn cho hàng hoá lô date
