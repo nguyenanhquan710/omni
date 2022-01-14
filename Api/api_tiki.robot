@@ -267,7 +267,7 @@ Check status order and status delivery Tiki
 
 Get item information via tiki api
     [Arguments]      ${item_id}
-    ${path}          catenate    /integration/v1/products/${item_id}
+    ${path}          catenate    /integration/v2.1/products/${item_id}?includes=inventory
     Create Session    API    ${tiki_api_endpoint}   verify=True
     ${headers}   create dictionary
     ...     Authorization=Bearer ${tiki_bearer_token}
