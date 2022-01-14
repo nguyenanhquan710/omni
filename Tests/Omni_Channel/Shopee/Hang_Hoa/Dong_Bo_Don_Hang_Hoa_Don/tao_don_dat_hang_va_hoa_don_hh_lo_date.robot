@@ -399,6 +399,7 @@ Teardown cho Tạo đơn hàng và Hoá đơn
     [Arguments]    ${ma_hd_kv}    ${ma_dh_kv}
     Delete invoice by invoice code    ${ma_hd_kv}
     Delete order frm Order code    ${ma_dh_kv}
+    Delete customer by phone number thr API    ${dien_thoai}
     close all browsers
 
 Tìm hoá đơn lỗi trên popup Sync hoá đơn

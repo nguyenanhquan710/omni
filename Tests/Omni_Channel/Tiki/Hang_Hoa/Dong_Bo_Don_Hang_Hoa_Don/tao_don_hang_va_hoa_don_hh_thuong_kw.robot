@@ -69,6 +69,7 @@ Teardown cho tạo hoá đơn
     [Arguments]    ${ma_dh_kv}    ${ma_hd_kv}
     Delete invoice by invoice code    ${ma_hd_kv}
     Delete order frm Order code    ${ma_dh_kv}
+    Delete customer by phone number thr API    ${dien_thoai}
     close browser
 
 Chờ đến khi hóa đơn thay đổi trạng thái

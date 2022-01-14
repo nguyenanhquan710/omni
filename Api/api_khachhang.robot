@@ -13,6 +13,7 @@ Resource          api_dathang.robot
 Resource          api_trahang.robot
 
 *** Variables ***
+${endpoint_khachhang_new}    /customers?format=json&Includes=TotalInvoiced&Includes=Location&Includes=WardName&ForManageScreen=true&ForSummaryRow=true&UsingTotalApi=true&UsingStoreProcedure=false&SwitchToOrmLite=true&%24inlinecount=allpages&InvoicedLower=0&GroupId=0&DateFilterType=alltime&NewCustomerDateFilterType=alltime&NewCustomerLastTradingDateFilterType=alltime&CustomerBirthDateFilterType=alltime&FindString={}&IsActive=true&InvoiceCode=&Comments=&EmailKeyword=&%24top=15&%24filter=((substringof(%270997045251%27%2CCode)+or+endswith(ContactNumber%2C%270997045251%27)+or+substringof(%270997045251%27%2CContactNumber)+or+substringof(%270997045251%27%2CSearchNumber)+or+substringof(%270997045251%27%2CName)+or+substringof(%270997045251%27%2CTaxCode)+or+substringof(%270997045251%27%2COrganization))+and+IsActive+eq+true)
 ${endpoint_khachhang}    /customers?format=json&Includes=TotalInvoiced&Includes=Location&Includes=WardName&ForManageScreen=true&ForSummaryRow=true&UsingTotalApi=true&UsingStoreProcedure=false&SwitchToOrmLite=true&%24inlinecount=allpage
 #${endpoint_khachhang_info}    /customers?format=json&Includes=Location&Includes=WardName&ForManageScreen=true&%24top=15&%24filter=IsActive+eq+true
 ${endpoint_khachhang_info}    /customers?format=json&Includes=TotalInvoiced&Includes=Location&Includes=WardName&ForManageScreen=true&ForSummaryRow=true&UsingTotalApi=true&UsingStoreProcedure=false&SwitchToOrmLite=true&%24inlinecount=allpages
@@ -873,9 +874,10 @@ Update info customer
 Get customer id and code by number phone thr API
     [Arguments]    ${input_sdt_kh}
     [Timeout]    5 mins
-    ${jsonpath_id_kh}    StringFormat.Format String    $..Data[?(@.ContactNumber=='{0}')].Id    ${input_sdt_kh}
-    ${jsonpath_ma_kh}    StringFormat.Format String    $..Data[?(@.ContactNumber=='{0}')].Code    ${input_sdt_kh}
-    ${get_resp}   Get Request and return body    ${endpoint_khachhang}
+    ${endpoint_khachhang_raw}    Replace String Using Regexp    ${endpoint_khachhang_new}    {}    ${input_sdt_kh}
+    ${jsonpath_id_kh}    StringFormat.Format String    $..Data[?(@.ContactNumber== '{0}')].Id    ${input_sdt_kh}
+    ${jsonpath_ma_kh}    StringFormat.Format String    $..Data[?(@.ContactNumber== '{0}')].Code    ${input_sdt_kh}
+    ${get_resp}   Get Request and return body    ${endpoint_khachhang_raw}
     ${get_id_kh}    Get data from response json    ${get_resp}   ${jsonpath_id_kh}
     ${get_ma_kh}    Get data from response json    ${get_resp}    ${jsonpath_ma_kh}
     Return From Keyword    ${get_id_kh}   ${get_ma_kh}
@@ -941,13 +943,13 @@ Delete customer by phone number thr API
     ${get_id_kh}   ${get_ma_kh}    Get customer id and code by number phone thr API   ${dien_thoai}
     Run Keyword If    ${get_id_kh}!=0     Delete customer   ${get_id_kh}
 
-
 Get customer infor by customer code thr API
     [Arguments]    ${input_ma_kh}
     [Timeout]    5 mins
-    ${jsonpath_ten_kh}    StringFormat.Format String    $..Data[?(@.Code=='{0}')].Name    ${input_ma_kh}
-    ${jsonpath_sdt_kh}    StringFormat.Format String    $..Data[?(@.Code=='{0}')].ContactNumber    ${input_ma_kh}
-    ${get_resp}   Get Request and return body    ${endpoint_khachhang}
+    ${endpoint_khachhang_raw}    Replace String Using Regexp    ${endpoint_khachhang_new}    {}    ${input_ma_kh}
+    ${jsonpath_ten_kh}    StringFormat.Format String    $..Data[?(@.Code== '{0}')].Name    ${input_ma_kh}
+    ${jsonpath_sdt_kh}    StringFormat.Format String    $..Data[?(@.Code== '{0}')].ContactNumber    ${input_ma_kh}
+    ${get_resp}   Get Request and return body    ${endpoint_khachhang_raw}
     ${get_ten_kh}    Get data from response json    ${get_resp}   ${jsonpath_ten_kh}
     ${get_sdt_kh}    Get data from response json    ${get_resp}    ${jsonpath_sdt_kh}
     Return From Keyword    ${get_ten_kh}   ${get_sdt_kh}
