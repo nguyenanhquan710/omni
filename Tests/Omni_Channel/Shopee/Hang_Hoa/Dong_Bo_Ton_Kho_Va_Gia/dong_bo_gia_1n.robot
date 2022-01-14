@@ -101,3 +101,22 @@ Test Teardown      Run keywords
     Tùy chỉnh cấu hình đồng bộ giá bán                                      AutoPricebook
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API
+
+[Shopee] Đồng bộ tồn trên shopee với hàng hóa có liên kết với nhiều hàng hóa trên sàn
+    [Tags]    shopee   system   live   dev
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
+    Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
+    Bật tính năng đồng bộ giá bán
+    Tùy chỉnh cấu hình đồng bộ giá bán                                      Bảng giá chung
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
+    Chọn danh sách hàng liên kết theo tên shop                              ${shopee_shop}
+    Liên kết hàng hóa đầu tiên trên shopee với hàng hóa trên kiotviet       AUTOPriceSync1      AUTOPriceSync
+    Chọn danh sách hàng liên kết theo tên shop                              ${shopee_shop}
+    Liên kết hàng hóa thứ 2 trên shopee với hàng hóa trên kiotviet          AUTOPriceSync2      AUTOPriceSync
+    Đi đến 'Danh mục'
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOPriceSync
+    Chọn cập nhật hàng hóa
+    Thay đổi giá trị tồn kho
+    Tính giá trị tồn kho không bao gồm hàng đẵ đặt                          AUTOPriceSync
+    Kiểm tra đồng bộ tồn kho 1n trên Shopee thông qua API

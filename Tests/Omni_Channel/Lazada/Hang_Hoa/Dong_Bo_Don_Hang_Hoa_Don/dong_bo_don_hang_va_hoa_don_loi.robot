@@ -13,9 +13,9 @@ Resource           ../../../../../Api/api_hanghoa.robot
 Resource           ../../../../../Common/Lib/common_keywords.robot
 Resource
 
-Suite Setup           Get BearerToken as suite variable    admin
-Suite Teardown        Close all browsers
-Test Setup            Check test run condition
+Suite Setup        Get BearerToken as suite variable    admin
+Suite Teardown     Close all browsers
+Test Setup         Check test run condition
 
 *** Variables ***
 #NOTE: check mã SKU trên https://kvpos.com:55023/ nếu mã SKU chưa tồn tại thì thêm SKU cho sản phẩm thì mới tạo được đơn hàng (chú ý giá sản phẩm)

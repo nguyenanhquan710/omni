@@ -73,6 +73,19 @@ Kiểm tra đồng bộ tồn kho trên Shopee
     set test variable   ${response}    ${response}
     should be equal as numbers    ${response.json()['item']['stock']}   ${so_luong}
 
+Kiểm tra đồng bộ tồn kho 1n trên Shopee thông qua API
+    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ tồn kho 1n trên Shopee
+
+Kiểm tra đồng bộ tồn kho 1n trên Shopee
+    ${none}    ${response}    run keyword and ignore error    Get item information via shopee api     ${id_hang_hoa}
+    log    ${response.text}
+    ${ton_1}    set variable      ${response.json()['item']['stock']}
+    ${none}    ${response}    run keyword and ignore error    Get item information via shopee api     ${id_hang_hoa_2}
+    log    ${response.text}
+    ${ton_2}    set variable      ${response.json()['item']['stock']}
+    ${tong_ton}     evaluate      ${ton_1} + ${ton_2}
+    should be equal as numbers    ${tong_ton}    ${so_luong}
+
 Kiểm tra đồng bộ giá trên Shopee thông qua API
     wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ giá trên Shopee
 
