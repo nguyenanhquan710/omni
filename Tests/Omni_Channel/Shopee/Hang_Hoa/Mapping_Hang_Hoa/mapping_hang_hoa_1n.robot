@@ -34,7 +34,7 @@ ${ma_sp_B_tren_KV_2}                        automaphhcase1vsN
                 ...    2: Sản phẩm trên sàn"Y - sku 223" chưa có liên kết tới KV -> Thêm liên kết giữa Hàng Y tới sản phẩm Z trên sàn
                 ...    Expect: 1: Hệ thống xử lý tự động lưu lại liên kết
                 ...    2: Hiển thị thông tin gồm: Tên hàng - Thuộc tính (ĐVT), Mã hàng, Giá bán, Tồn, KH đặt, Đặt NCC.
-    [Tags]    KOL-case1   shopee    live   dev    system    new    important
+    [Tags]    KOL-2051   shopee    live   dev    system   important
     Đăng nhập quản lý trên Kiotviet                                             ${web_url}    ${account}    ${password}
     # case không tự động mapping
     Đi đến 'Thiết lập cửa hàng'
@@ -67,7 +67,7 @@ ${ma_sp_B_tren_KV_2}                        automaphhcase1vsN
     [Documentation]    1: 1: Tắt tự động mapping nếu trùng SKU, Trong ds hàng liên kết có 3 sp có SKU trùng với mã hàng trên KV
                 ...
                 ...    Expect: 1: 1: Hệ thống không tự động mapping những sản phẩm trên sàn có SKU trùng mã hàng trên KV .
-    [Tags]    KOL-case2   shopee    live   dev    system    new    important
+    [Tags]    KOL-2052   shopee    live   dev    system    important
     Đăng nhập quản lý trên Kiotviet                           ${web_url}    ${account}    ${password}
     #case 1: tắt tự động liên kết k
     Đi đến 'Thiết lập cửa hàng'
@@ -100,7 +100,7 @@ ${ma_sp_B_tren_KV_2}                        automaphhcase1vsN
     [Documentation]    1: 1: Hàng A trên KV liên kết với 10 hàng trên sàn           2: Xóa hàng A trên KV
                 ...     Do TC auto có hạn chỉ check liên kết 1 -3
                 ...    1: Tự động ngắt kết nối giữa hàng A với tất cả các hàng trên sàn
-    [Tags]    KOL-case3   shopee    live   dev    system    new    important
+    [Tags]    KOL-2053   shopee    live   dev    system    important
     Đăng nhập quản lý trên Kiotviet                                             ${web_url}    ${account}    ${password}
     Tạo sản phẩm trên KV để xoá hàng hoá
     Đi đến 'Thiết lập cửa hàng'

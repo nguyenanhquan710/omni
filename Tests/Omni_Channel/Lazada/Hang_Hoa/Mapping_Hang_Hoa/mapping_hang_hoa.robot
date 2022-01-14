@@ -47,7 +47,7 @@ ${ma_sp_tren_KV_2}                          Systemlazada478d4
 
 [Lazada] Xoá hàng hoá KV có liên kết với sàn TMĐT
     [Documentation]
-    [Tags]    KOL-case4   lazada    system    live   dev    new
+    [Tags]    KOL-2042   lazada    system    live   dev
     Đăng nhập quản lý trên Kiotviet                                     ${web_url}                              ${account}          ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                            Lazada
@@ -64,7 +64,7 @@ ${ma_sp_tren_KV_2}                          Systemlazada478d4
     ...    AND    Close browser
 
 [Lazada] Mapping hàng hoá không trùng SKU tại tab liên kết kênh bán
-    [Tags]    KOL-case2   lazada    system    live   dev    new    important
+    [Tags]    KOL-2043   lazada    system    live   dev    important
     [Setup]    Đăng nhập quản lý trên Kiotviet                             ${web_url}              ${account}          ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                               Lazada
@@ -83,7 +83,7 @@ ${ma_sp_tren_KV_2}                          Systemlazada478d4
                   ...    AND    close all browsers
 
 [Lazada] Thêm hàng hoá trên popup Danh sách hàng liên kết
-    [Tags]    KOL-case3   lazada    system    live   dev    new    important
+    [Tags]    KOL-2044   lazada    system    live   dev    important
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV                  ${ten_sp_tren_san_2}
