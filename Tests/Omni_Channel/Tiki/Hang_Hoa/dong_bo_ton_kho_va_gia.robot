@@ -34,7 +34,7 @@ Test Teardown      Run keywords
     Kiểm tra đồng bộ tồn kho trên Tiki thông qua API
 
 [Tiki] Đồng bộ giá bán trên Tiki
-    [Tags]   KOL-1632    tiki    smoke    live      dev    quick
+    [Tags]   KOL-1632    tiki    smoke    live      dev    quick     new
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
     Mở menu cập nhật kết nối sàn giao dịch                                  ${tiki_shop}
@@ -190,18 +190,18 @@ Kiểm tra đồng bộ tồn kho trên Tiki thông qua API
 Kiểm tra đồng bộ giá trên Tiki thông qua API
     FOR     ${i}    IN RANGE    ${retry}
         ${response}     Get item information via tiki api     ${id_hang_hoa}
-        ${result}    ${return}  run keyword and ignore error    should be equal as numbers     ${response.json()['market_price']}  ${gia_ban_tang}
+        ${result}    ${return}  run keyword and ignore error    should be equal as numbers     ${response.json()['price']}  ${gia_ban_tang}
         exit for loop if    '${result}'=='PASS'
         sleep   ${retry_interval}
     END
-    should be equal as numbers  ${response.json()['market_price']}  ${gia_ban_tang}
+    should be equal as numbers  ${response.json()['price']}  ${gia_ban_tang}
     FOR     ${i}    IN RANGE    ${retry}
         ${response2}     Get item information via Tiki api     ${id_hang_hoa_2}
-        ${result2}  ${return}   run keyword and ignore error    should be equal as numbers     ${response2.json()['market_price']}  ${gia_ban_giam}
+        ${result2}  ${return}   run keyword and ignore error    should be equal as numbers     ${response2.json()['price']}  ${gia_ban_giam}
         exit for loop if    '${result2}'=='PASS'
         sleep   ${retry_interval}
     END
-    should be equal as numbers   ${response2.json()['market_price']}  ${gia_ban_giam}
+    should be equal as numbers   ${response2.json()['price']}  ${gia_ban_giam}
 
 Thay đổi giá bán thay đổi theo VND
     Mở tab thiết lập nâng cao
@@ -218,17 +218,17 @@ Lấy giá bán mới
 Kiểm tra đồng bộ giá theo thiết lập giá trên Tiki thông qua API
     FOR     ${i}    IN RANGE    ${retry}
         ${response}     Get item information via tiki api     ${id_hang_hoa}
-        ${result}    ${return}  run keyword and ignore error    should be equal as numbers     ${response.json()['market_price']}  ${gia_moi}
+        ${result}    ${return}  run keyword and ignore error    should be equal as numbers     ${response.json()['price']}  ${gia_moi}
         exit for loop if    '${result}'=='PASS'
         sleep   ${retry_interval}
     END
-    should be equal as numbers   ${response.json()['market_price']}  ${gia_moi}
+    should be equal as numbers   ${response.json()['price']}  ${gia_moi}
 
 Lấy giá của hàng hóa trên sàn tmdt
     ${response}     Get item information via tiki api     ${id_hang_hoa}
-    set test variable    ${gia_cu}     ${response.json()['market_price']}
+    set test variable    ${gia_cu}     ${response.json()['price']}
 
 Kiểm tra giá của hàng hóa không đồng bộ lên sàn
     sleep    60s
     ${response}     Get item information via tiki api     ${id_hang_hoa}
-    should be equal      ${gia_cu}     ${response.json()['market_price']}
+    should be equal      ${gia_cu}     ${response.json()['price']}
