@@ -1,11 +1,11 @@
 *** Settings ***
-Resource           ../../../../Resources/Environment_Data/Env_Product/${env}.robot
-Resource           ../../../../Web/KiotViet/dang_nhap.robot
-Resource           ../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
-Resource           ../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
-Resource           ../../../../Web/KiotViet/Hang_Hoa/thiet_lap_gia.robot
-Resource           ../../../../API/api_lazada.robot
-Resource           ../../../../Common/Lib/common_keywords.robot
+Resource           ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
+Resource           ../../../../../Web/KiotViet/dang_nhap.robot
+Resource           ../../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
+Resource           ../../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
+Resource           ../../../../../Web/KiotViet/Hang_Hoa/thiet_lap_gia.robot
+Resource           ../../../../../API/api_lazada.robot
+Resource           ../../../../../Common/Lib/common_keywords.robot
 
 Suite Teardown     Close all browsers
 Test Setup         Run keywords

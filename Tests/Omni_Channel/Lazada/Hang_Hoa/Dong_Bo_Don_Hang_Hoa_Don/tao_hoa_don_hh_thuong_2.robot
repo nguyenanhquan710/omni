@@ -1,18 +1,15 @@
 *** Settings ***
 Resource           ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource           ../../../../../Web/KiotViet/dang_nhap.robot
-Resource           ../../../../../Web/KiotViet/Giao_dich/dat_hang.robot
-Resource           ../../../../../Api/api_lazada.robot
 Resource           ../../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
 Resource           ../../../../../Api/api_access.robot
-Resource           ../../../../../Api/api_mhbh_dathang.robot
 Resource           ../../../../../Web/KiotViet/Giao_dich/hoa_don.robot
 Resource           ../../../../../Web/KiotViet/Thiet_Lap/lich_su_thao_tac.robot
 Resource           tao_hoa_don_hh_thuong_kw.robot
 
-Suite Setup           Get BearerToken as suite variable    admin
-Suite Teardown        Close all browsers
-Test Setup            Check test run condition
+Suite Setup        Get BearerToken as suite variable    admin
+Suite Teardown     Close all browsers
+Test Setup         Check test run condition
 
 *** Test Cases ***
 [Lazada] Tạo hoá đơn ready_to_ship - shipped- shipped_back
@@ -82,7 +79,7 @@ Test Setup            Check test run condition
     ...     AND    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
 
 [Lazada] Tạo hoá đơn ready_to_ship - shipped- lost_by_3pl
-    [Tags]     KOL-1713    lazada    create_invoice_lazada_case7     system    dev
+    [Tags]     KOL-1713    lazada    create_invoice_lazada_case7     system    dev      important
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
