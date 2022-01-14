@@ -45,6 +45,7 @@ Chọn filter 'Tất cả'
 Lấy danh sách hàng trên Sàn TMDT
     Wait until page finish loading
     ${danh_sach_hang}    get text    ${table_danh_sach_hang}
+    log    ${danh_sach_hang}
     [Return]    ${danh_sach_hang}
 
 Mở menu cập nhật kết nối sàn giao dịch
@@ -332,7 +333,28 @@ Click bật chức năng 'Xác nhận vận đơn chuyển hoàn'
 Click tắt chức năng 'Xác nhận vận đơn chuyển hoàn'
     ${check}    run keyword and return status    element should be enabled   ${checkbox_auto_xn_van_don_chuyen_hoan_click}
     run keyword if    '${check}'=='True'    Click element using JS  ${checkbox_auto_xn_van_don_chuyen_hoan_click}
+
+Click button thêm hàng KV tại danh sách liên kết
+    wait element and click     ${button_them_hh_KV}
+    wait until page finish loading
+
+Thêm hàng hoá KV mới tại danh sách liên kết
+    [Arguments]     ${ma_hh_kv}=none    ${ten_hh_KV}=none    ${ten_nhom_hang}=auto_test
+    Wait Element And Click           ${dropdown_nhom_hang}
+    ${dropdown_chon_nhom_hang_r}     replace string using regexp                                    ${dropdown_chon_nhom_hang}    {}     ${ten_nhom_hang}
+    wait element and click           ${dropdown_chon_nhom_hang_r}
+    run keyword if                  '${ma_hh_kv}'!='none'    wait element and input text            ${textbox_mh_kv}        ${ma_hh_kv}
+    run keyword if                  '${ten_hh_KV}'!='none'   wait element and input text            ${textbox_ten_kv}        ${ten_hh_KV}
+    wait element and click           ${button_save_hh_kv}
+    wait until element is not visible       ${button_save_hh_kv}
+
 *** Variables ***
+${button_save_hh_kv}                                    //a[@ng-enter="SaveProduct()"]
+${textbox_ten_kv}                                       //input[@kv-valid-special-chars="Tên hàng"]
+${textbox_mh_kv}                                        //input[@placeholder="Mã hàng tự động"]
+${dropdown_chon_nhom_hang}                              (//div[@class="k-list-scroller"]//li[.='{}'])[last()]
+${dropdown_nhom_hang}                                   (//span[@class='k-input ng-scope' and text()=' ---Lựa chọn---'])[last()]
+${button_them_hh_KV}                                    //a[@ng-click="vm.QuickAddProduct(dataItem)" and @ title="Thêm hàng hóa mới"]
 ${checkbox_auto_xn_van_don_chuyen_hoan_not_click}       //input[following-sibling::span/a[contains(@data-original-title,'vận đơn chuyển hoàn')] and contains(@class,'ng-empty')]
 ${checkbox_auto_xn_van_don_chuyen_hoan_click}           //input[following-sibling::span/a[contains(@data-original-title,'vận đơn chuyển hoàn')] and contains(@class,'ng-not-empty')]
 ${checkbox_auto_select_lodate_active}                   //span[text()='Tự động chọn hàng lô date khi tạo hóa đơn ']/preceding-sibling::input[contains(@class,'ng-not-empty')]

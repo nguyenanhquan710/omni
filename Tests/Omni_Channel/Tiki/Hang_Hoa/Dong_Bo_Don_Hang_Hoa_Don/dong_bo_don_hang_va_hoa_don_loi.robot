@@ -142,7 +142,7 @@ Tạo hàng hoá KV lần đầu chạy TC
     [Documentation]
     [Tags]       tiki    KOL-1826     system      dev        quick
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
-     Đi đến 'Thiết lập cửa hàng'
+    Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Tiki
     Mở menu cập nhật kết nối sàn giao dịch                                      ${tiki_shop}
     Bật tính năng đồng bộ đơn hàng
@@ -261,8 +261,6 @@ Kiểm tra thông tin hoá đơn trên Kiotviet
         ${tong_tien_hang}   evaluate    ${tong_tien_hang}+${list_gia_ban_san_pham[${index}]}*${list_so_luong_san_pham[${index}]}
     END
     ${tong_cong}        evaluate    ${tong_tien_hang}-${giam_gia}
-    ${ma_kh}   Get customer code by ma dh frm API                ${ma_dh_kv}
-    Kiểm tra giá trị mã đặt hàng trên hóa đơn                    ${ma_dh_kv}
     Kiểm tra giá trị tên khách hàng trên hóa đơn                 ${ma_kh} - ${ten_kh}
     Kiểm tra giá trị người nhận trên hóa đơn                     ${ten_kh}
     Kiểm tra giá trị điện thoại trên hóa đơn                     ${dien_thoai}
@@ -319,7 +317,6 @@ Teardown cho tạo hoá đơn
     [Arguments]    ${ma_dh_kv}    ${ma_hd_kv}
     Delete invoice by invoice code    ${ma_hd_kv}
     Delete order frm Order code    ${ma_dh_kv}
-    Delete customer by Customer Code    ${ma_kh}
     close browser
 
 Chờ đến khi hóa đơn thay đổi trạng thái
