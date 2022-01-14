@@ -137,8 +137,7 @@ Teardown cho tạo hoá đơn
     [Arguments]    ${ma_hd_kv}    ${ma_dh_kv}
     Delete invoice by invoice code    ${ma_hd_kv}
     Delete order frm Order code    ${ma_dh_kv}
-    ${get_id_kh}   ${get_ma_kh}    Get customer id and code by number phone thr API   ${dien_thoai}
-    Delete customer   ${get_id_kh}
+    Delete customer by phone number thr API    ${dien_thoai}
     close browser
 
 Xoá liên kết hàng hoá

@@ -78,7 +78,6 @@ Get data from response json
     ${get_raw_data}    Get Value From Json    ${resp1.json}    ${json_path}
 #    ${result} =    Evaluate    ${get_raw_data}[0] if ${get_raw_data} else 0
     ${result}    set variable if    ${get_raw_data}   ${get_raw_data}[0]    0
-
 #    ${result} =    Evaluate    $result or 0
     Return From Keyword    ${result}
 
