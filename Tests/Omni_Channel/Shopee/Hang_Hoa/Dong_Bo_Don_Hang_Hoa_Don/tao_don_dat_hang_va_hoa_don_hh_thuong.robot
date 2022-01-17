@@ -84,7 +84,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     ...     Close browser
 
 [Shopee] Tạo hóa đơn cho hàng hóa thường có trạng thái COMPLETED - LOGISTICS_DELIVERY_DONE
-    [Tags]    KOL-1647   shopee   smoke   dev   system   new
+    [Tags]    KOL-1647   shopee   smoke   dev   system
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee

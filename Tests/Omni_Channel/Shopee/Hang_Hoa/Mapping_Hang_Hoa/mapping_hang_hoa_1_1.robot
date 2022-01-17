@@ -24,7 +24,7 @@ ${ma_sp_tren_KV_2}                          Systemshopee478s4
 *** Test Cases ***
 [Shopee] Tự động mapping hàng hoá nếu trùng SKU
     [Documentation]  -1 shop trên sàn có 1 Sp A trên sàn có SKU và 123 -SP B trên kv có mã hàng là 123  => TỰ ĐỘNG LIÊN KẾT SP A TRÊN SÀN A - B TRÊN KV
-    [Tags]    KOL-1622   shopee    smoke    live   dev    quick    important
+    [Tags]    KOL-1622   shopee    smoke    live    quick    important
     Đăng nhập quản lý trên Kiotviet                                     ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                            Shopee
@@ -47,7 +47,7 @@ ${ma_sp_tren_KV_2}                          Systemshopee478s4
 
 [Shopee] Xoá hàng hoá KV có liên kết với sàn TMĐT
     [Documentation]
-    [Tags]    KOL-case4   shopee    system    live   dev    new
+    [Tags]    KOL-2048   shopee    system    live   dev
     Đăng nhập quản lý trên Kiotviet                                     ${web_url}                              ${account}          ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                            Shopee
@@ -64,7 +64,7 @@ ${ma_sp_tren_KV_2}                          Systemshopee478s4
     ...    AND    Close browser
 
 [Shopee] Mapping hàng hoá không trùng SKU tại tab liên kết kênh bán
-    [Tags]    KOL-case2   shopee    system    live   dev    new    important
+    [Tags]    KOL-2049   shopee    system    live   dev    important
     [Setup]    Đăng nhập quản lý trên Kiotviet                               ${web_url}              ${account}          ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
@@ -83,7 +83,7 @@ ${ma_sp_tren_KV_2}                          Systemshopee478s4
     ...    AND    close all browsers
 
 [Shopee] Thêm hàng hoá trên popup Danh sách hàng liên kết
-    [Tags]    KOL-case3   shopee    system    live   dev    new    important
+    [Tags]    KOL-2050   shopee    system    live   dev    important
     Đăng nhập quản lý trên Kiotviet                                     ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV              ${ten_sp_tren_san_2}

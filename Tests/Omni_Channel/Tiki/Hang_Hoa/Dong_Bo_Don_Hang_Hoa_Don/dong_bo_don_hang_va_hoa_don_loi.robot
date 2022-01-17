@@ -111,7 +111,7 @@ Tạo hàng hoá KV lần đầu chạy TC
     Tạo đơn đặt hàng trên sàn Tiki                                                  ${tiki_shop}                            ${list_SKU_sp_tren_san_3}       ${list_ten_sp_tren_san_3}
                                                                                     ...    ${list_gia_sp_3}                 ${list_so_luong_sp_3}           don_hang=ma_dh_kv_2
     Mở popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
-    Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng                                   ${ma_dh_kv_1}
+    Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng                                   ${ma_dh_kv_2}
     kiểm tra messages lỗi trên popup sync đơn đặt hàng tiki, lazada, shopee, sendo     ${list_ten_sp_KV_3}[0]: Đặt hàng quá số lượng cho phép
     Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
     Đi đến 'Danh mục'
@@ -125,17 +125,17 @@ Tạo hàng hoá KV lần đầu chạy TC
     Click đồng bộ tất cả đơn hàng
     Đóng popup sync đơn hàng tiki, lazada, shopee, sendo
     #tìm kiếm đơn hàng thành công đơn 1
-    Tìm kiếm đơn hàng theo mã phiếu đặt                                             ${ma_dh_kv_1}
-    Kiểm tra giá trị mã đặt hàng                                                    ${ma_dh_kv_1}
+    Tìm kiếm đơn hàng theo mã phiếu đặt                                             ${ma_dh_kv_2}
+    Kiểm tra giá trị mã đặt hàng                                                    ${ma_dh_kv_2}
     Kiểm tra tổng số lượng của đơn hàng                                             ${list_so_luong_sp_3}[0]
     #đơn 2 vẫn nằm trong danh sách lỗi vì không đủ tồn
     Mở popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
-    Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng                                   ${ma_dh_kv_2}
+    Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng                                   ${ma_dh_kv_1}
     kiểm tra messages lỗi trên popup sync đơn đặt hàng tiki, lazada, shopee, sendo     ${list_ten_sp_KV_3}[0]: Đặt hàng quá số lượng cho phép
     Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
     [Teardown]    run keywords
     ...     Log skip test condition
-    ...     AND    Delete order frm Order code    ${ma_dh_kv_1}
+    ...     AND    Delete order frm Order code    ${ma_dh_kv_2}
     ...     AND    close all browsers
 
 [Tiki] Đồng bộ tất cả hoá đơn qua danh sách lỗi hàng lô date

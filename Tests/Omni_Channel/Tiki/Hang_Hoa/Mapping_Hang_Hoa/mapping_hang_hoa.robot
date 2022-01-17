@@ -41,9 +41,9 @@ ${ma_sp_tren_KV_2}                          Systemtiki478d4AUTo
     ...    AND    Xoá liên kết hàng hoá và tắt tự động mapping hàng hoá      ${ten_san_pham_tren_san_case1}    ${ten_san_pham_tren_KV_case1}      ${ma_san_pham_tren_KV_case1}
     ...    AND    close all browsers
 
-[Lazada] Xoá hàng hoá KV có liên kết với sàn TMĐT
+[Tiki] Xoá hàng hoá KV có liên kết với sàn TMĐT
     [Documentation]
-    [Tags]    KOL-case4   lazada    system    live   dev    new
+    [Tags]    KOL-2041   tiki    system    live   dev
     Đăng nhập quản lý trên Kiotviet                                     ${web_url}                              ${account}          ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                            Tiki
@@ -60,7 +60,7 @@ ${ma_sp_tren_KV_2}                          Systemtiki478d4AUTo
     ...    AND    Close browser
 
 [Tiki] Mapping hàng hoá không trùng SKU tại tab liên kết kênh bán
-    [Tags]    KOL-case2   tiki    system    live   dev    quick     important
+    [Tags]    KOL-2055   tiki    system    live   dev    quick     important
     [Setup]     Đăng nhập quản lý trên Kiotviet                            ${web_url}              ${account}          ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                               Tiki
@@ -79,7 +79,7 @@ ${ma_sp_tren_KV_2}                          Systemtiki478d4AUTo
                   ...    AND    close all browsers
 
 [Tiki] Thêm hàng hoá trên popup Danh sách hàng liên kết
-    [Tags]    KOL-case3   tiki    system    live   dev    quick    important
+    [Tags]    KOL-2054   tiki    system    live   dev    quick    important
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV                  ${ten_sp_tren_san_2}
