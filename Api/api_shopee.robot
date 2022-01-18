@@ -6,20 +6,35 @@ Library           StringFormat
 Library           ../Common/Lib/authorize.py
 
 *** Variables ***
-${endpoint_shopee_tool}     https://kvpos.com:57723
-${endpoint_shopee}       /shopees
-${endpoint_product_shopee}    /omnichannel/getproductbychannelid?ChannelId={0}&BranchId={1}&channelType=2
-${endpoint_product_shopee_sample}       /omnichannel/getproductbychannelid?ChannelId={{channel_id}}&BranchId={{breand_id}}&channelType=2
-${endpoint_add_product_shopee}    /omnichannel/addproductandmapping?kvuniqueparam=2020
-${endpoint_delete_mapping}    /omnichannel/deleteProductMapping?kvuniqueparam=2020
-${endpoint_mapping_shopee}      /omnichannel/mappingproducts?kvuniqueparam=2020
-${endpoint_shopee_create_order}     /api/v1/orders/create
-${endpoint_shopee_my_income}    /api/v1/orders/my_income/create
-${endpoint_shopee_update_order_status}    /api/v1/orders/update/status
-${endpoint_shopee_create_logistics}    /api/v1/logistics/tracking/create
-${endpoint_shopee_update_logistics}   /api/v1/logistics/update/status
+${endpoint_shopee_tool}                     https://kvpos.com:57723
+${endpoint_shopee}                          /shopees
+${endpoint_product_shopee}                  /omnichannel/getproductbychannelid?ChannelId={0}&BranchId={1}&channelType=2
+${endpoint_product_shopee_sample}           /omnichannel/getproductbychannelid?ChannelId={{channel_id}}&BranchId={{breand_id}}&channelType=2
+${endpoint_add_product_shopee}              /omnichannel/addproductandmapping?kvuniqueparam=2020
+${endpoint_delete_mapping}                  /omnichannel/deleteProductMapping?kvuniqueparam=2020
+${endpoint_mapping_shopee}                  /omnichannel/mappingproducts?kvuniqueparam=2020
+${endpoint_shopee_create_order}             /api/v1/orders/create
+${endpoint_shopee_my_income}                /api/v1/orders/my_income/create
+${endpoint_shopee_update_order_status}      /api/v1/orders/update/status
+${endpoint_shopee_create_logistics}         /api/v1/logistics/tracking/create
+${endpoint_shopee_update_logistics}         /api/v1/logistics/update/status
+${endpoint_shopee_fee}                      /api/v1/orders/income/create
+
 
 *** Keywords ***
+Tạo các loại phí trả đối tác giao hàng
+    [Arguments]    ${orderSn}   ${final_shipping_fee}       ${commission_fee}           ${service_fee}          ${seller_transaction_fee}
+                   ...          ${seller_coin_cash_back}    ${buyer_paid_shipping_fee}=0
+    ${data_fee}    Set Variable    { "order_income":{ "final_shipping_fee":${final_shipping_fee}, "commission_fee":${commission_fee}, "service_fee":${service_fee}, "seller_transaction_fee":${seller_transaction_fee}, "buyer_paid_shipping_fee":${buyer_paid_shipping_fee}, "seller_coin_cash_back":${seller_coin_cash_back} }, "orderSn": "${orderSn}" }
+    Log    ${data_fee}
+    ${headers}    Create Dictionary    Content-Type=application/json
+    Create Session    lolo1    ${endpoint_shopee_tool}
+    ${resp}=    Post Request    lolo1    ${endpoint_shopee_fee}    data=${data_fee}    headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.json()}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    201
+
 Get item id, parent item id and item sku in Shopee by Shopee Product Sku thr API
     [Arguments]     ${input_shopee}    ${input_product}
     Log    ${input_product}
@@ -34,43 +49,8 @@ Get item id, parent item id and item sku in Shopee by Shopee Product Sku thr API
     ${get_item_sku_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemSku=='${input_product}')].ItemSku
     Return From Keyword        ${get_item_id}    ${get_parent_item_id}    ${get_item_sku_id}
 
-Create order Shopee thr API using Shopee Product Sku
-    [Documentation]    dùng keyword này có thể sử dụng mã SKU của sản phẩm trên sàn để tạo đơn hàng, (thích hợp dùng cho case tạo đơn hàng lỗi)
-    ...    check đồng bộ đơn lỗi, vì sản phẩm đặt hàng trên sàn chưa liên kết với sản phẩm KV
-    [Arguments]    ${input_shopee}  ${list_product_num}      ${input_price}     ${giam_gia_dh}    ${ten_kh}       ${dia_chi}      ${phuong_xa}      ${dien_thoai}
-    [Timeout]    3 minute
-    Log    Tạo đơn shopee
-    ${list_product}   Get Dictionary Keys      ${list_product_num}
-    ${list_num}   Get Dictionary Values      ${list_product_num}
-    ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
-    ${get_item_id}   ${get_parent_item_id}     ${get_item_sku}    Get item id, parent item id and item sku in Shopee by Shopee Product Sku thr API    ${input_shopee}    ${list_product[0]}
-    ${status_thuoctinh}     Set Variable If    '${get_item_id}'=='${get_parent_item_id}'    False      True
-    ${data_str_ko_tt}    Set Variable   {"recipientAddress":{"name":"${ten_kh}","phone":"${dien_thoai}","city":"${dia_chi}","district":"${phuong_xa}","state":"${dia_chi}","fullAddress":"${dia_chi}"},"messageToSeller":"${phuong_xa}","note":"${phuong_xa}","orderItems":[{"itemId":${get_item_id},"itemSku":"${get_item_sku}","variationOriginalPrice":${input_price},"variationQuantityPurchased":${list_num[0]}}],"trackingNo":"trackingNo","buyerUsername":"${ten_kh}","shopId":${get_identitykey_id}}
-    ${data_str_tt}    Set Variable      {"recipientAddress":{"name":"${ten_kh}","phone":"${dien_thoai}","city":"${dia_chi}","district":"${phuong_xa}","state":"${dia_chi}","fullAddress":"${dia_chi}"},"messageToSeller":"${phuong_xa}","note":"${phuong_xa}","orderItems":[{"itemId":${get_parent_item_id},"itemSku":"${get_item_sku}","variationId":${get_item_id},"variationSku":"${get_item_sku}","variationOriginalPrice":${input_price},"variationQuantityPurchased": ${list_num[0]}}],"trackingNo":"trackingNo","buyerUsername":"${ten_kh}","shopId":${get_identitykey_id}}
-    ${data_str}    Set Variable If    '${status_thuoctinh}'==False      ${data_str_ko_tt}     ${data_str_tt}
-    Log    ${data_str}
-    ${headers}    Create Dictionary    Content-Type=application/json
-    Create Session    lolo    ${endpoint_shopee_tool}   verify=True
-    ${resp}=    Post Request    lolo    ${endpoint_shopee_create_order}   data=${data_str}    headers=${headers}
-    Log    ${resp.request.body}
-    Log    ${resp.json()}
-    log    ${resp.status_code}
-    Should Be Equal As Strings    ${resp.status_code}    201
-    ${get_ma_dh_shopee}      Get data from response json     ${resp.json()}      $..orderSn
-    Log    create my income
-    ${data_my_income}    Set Variable    {"order":{"orderSn": ${get_ma_dh_shopee},"shopId": ${get_identitykey_id},"incomeDetails":{"voucherSeller": ${giam_gia_dh}}}}
-    Log    ${data_my_income}
-    Create Session    lolo1    ${endpoint_shopee_tool}  verify=True
-    ${resp1}=    Post Request    lolo1    ${endpoint_shopee_my_income}   data=${data_my_income}    headers=${headers}
-    Log    ${resp1.request.body}
-    Log    ${resp1.json()}
-    log    ${resp1.status_code}
-    Should Be Equal As Strings    ${resp1.status_code}    201
-    Log    ${get_ma_dh_shopee}
-    [Return]    ${get_ma_dh_shopee}    ${get_item_id}
-
 Create order Shopee
-    [Arguments]    ${input_shopee}   ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${giam_gia_dh}=1000
+    [Arguments]    ${input_shopee}   ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${giam_gia_dh}=1000    ${tro_gia_shopee}=0
     ${rand_str}       generate random string    10
     ${rand_num}       generate random string    8    [NUMBERS]
     ${ten_kh}       catenate    AUTO_NAME_${rand_str}
@@ -100,7 +80,7 @@ Create order Shopee
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    201
     ${get_ma_dh_shopee}      Get data from response json     ${resp.json()}      $..orderSn
-    ${data_my_income}    Set Variable    {"order":{"orderSn": "${get_ma_dh_shopee}","shopId": ${get_identitykey_id},"incomeDetails":{"voucherSeller": ${giam_gia_dh}}}}
+    ${data_my_income}    Set Variable    {"order":{"orderSn": "${get_ma_dh_shopee}","shopId": ${get_identitykey_id},"incomeDetails":{"voucherSeller": ${giam_gia_dh}, "seller_rebate": ${tro_gia_shopee}}}}
     Log    ${data_my_income}
     Create Session    lolo1    ${endpoint_shopee_tool}
     ${resp1}=    Post Request    lolo1    ${endpoint_shopee_my_income}   data=${data_my_income}    headers=${headers}
@@ -206,40 +186,6 @@ Delete product mapping Shopee if mapping is visible thr API
     [Arguments]     ${input_shopee}     ${input_product}
     ${get_item_sku}   Get item sku shopee by kv product sku   ${input_shopee}     ${input_product}
     Run Keyword If    '${get_item_sku}'!='0'   Delete product mapping Shopee thr API    ${input_shopee}     ${input_product}
-
-Create order Shopee thr API
-    [Arguments]    ${input_shopee}  ${list_product_num}      ${input_price}     ${giam_gia_dh}    ${ten_kh}       ${dia_chi}      ${phuong_xa}      ${dien_thoai}
-    [Timeout]    3 minute
-    Log    Tạo đơn shopee
-    ${list_product}   Get Dictionary Keys      ${list_product_num}
-    ${list_num}   Get Dictionary Values      ${list_product_num}
-    ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
-    ${get_item_id}   ${get_parent_item_id}     ${get_item_sku}   Get item id, parent item id and item sku in Shopee by Kv Product Sku thr API    ${input_shopee}    ${list_product[0]}
-    ${status_thuoctinh}     Set Variable If    '${get_item_id}'=='${get_parent_item_id}'    False      True
-    ${data_str_ko_tt}    Set Variable   {"recipientAddress":{"name":"${ten_kh}","phone":"${dien_thoai}","city":"${dia_chi}","district":"${phuong_xa}","state":"${dia_chi}","fullAddress":"${dia_chi}"},"messageToSeller":"${phuong_xa}","note":"${phuong_xa}","orderItems":[{"itemId":${get_item_id},"itemSku":"${get_item_sku}","variationOriginalPrice":${input_price},"variationQuantityPurchased":${list_num[0]}}],"trackingNo":"trackingNo","buyerUsername":"${ten_kh}","shopId":${get_identitykey_id}}
-    ${data_str_tt}    Set Variable    {"recipientAddress":{"name":"${ten_kh}","phone":"${dien_thoai}","city":"${dia_chi}","district":"${phuong_xa}","state":"${dia_chi}","fullAddress":"${dia_chi}"},"messageToSeller":"${phuong_xa}","note":"${phuong_xa}","orderItems":[{"itemId":${get_parent_item_id},"itemSku":"${get_item_sku}","variationId":${get_item_id},"variationSku":"${get_item_sku}","variationOriginalPrice":${input_price},"variationQuantityPurchased": ${list_num[0]}}],"trackingNo":"trackingNo","buyerUsername":"${ten_kh}","shopId":${get_identitykey_id}}
-    ${data_str}    Set Variable If    '${status_thuoctinh}'==False      ${data_str_ko_tt}     ${data_str_tt}
-    Log    ${data_str}
-    ${headers}    Create Dictionary    Content-Type=application/json
-    Create Session    lolo    ${endpoint_shopee_tool}       verify=True
-    ${resp}=    Post Request    lolo    ${endpoint_shopee_create_order}   data=${data_str}    headers=${headers}
-    Log    ${resp.request.body}
-    Log    ${resp.json()}
-    log    ${resp.status_code}
-    Should Be Equal As Strings    ${resp.status_code}    201
-    ${get_ma_dh_shopee}      Get data from response json     ${resp.json()}      $..orderSn
-    #
-    Log    create my income
-    ${data_my_income}    Set Variable    {"order":{"orderSn": ${get_ma_dh_shopee},"shopId": ${get_identitykey_id},"incomeDetails":{"voucherSeller": ${giam_gia_dh}}}}
-    Log    ${data_my_income}
-    Create Session    lolo1    ${endpoint_shopee_tool}      verify=True
-    ${resp1}=    Post Request    lolo1    ${endpoint_shopee_my_income}   data=${data_my_income}    headers=${headers}
-    Log    ${resp1.request.body}
-    Log    ${resp1.json()}
-    log    ${resp1.status_code}
-    Should Be Equal As Strings    ${resp1.status_code}    201
-    Log    ${get_ma_dh_shopee}
-    Return From Keyword    ${get_ma_dh_shopee}
 
 Update order status thr API
     [Arguments]     ${input_shopee}     ${input_ma_dh}    ${input_order_status}

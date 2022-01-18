@@ -187,7 +187,13 @@ Kiểm tra messages lỗi trên popup Sync đơn đặt hàng Tiki, Lazada, Shop
     ${text}    wait element and get text    ${label_messages_loi_hoa_don}
     should contain    ${text}    ${msg_error}
 
+Kiểm tra thông tin trợ giá đơn hàng
+    [Arguments]    ${input_tro_gia}
+    ${input_tro_gia}    format vnd price     ${input_tro_gia}
+    ${tro_gia}    wait element and get text    ${table_tro_gia_shopee}
+    should be equal as strings     ${tro_gia}    ${input_tro_gia}
 *** Variables ***
+${table_tro_gia_shopee}                         //td[text()='Trợ giá Shopee:']/following-sibling::td[@class='txtB totalPrice ng-binding']
 ${url_giao_dich_dat_hang}                       ${web_url}/#/Orders
 ${textbox_tim_kiem_phieu_dat_hang}              //input[@placeholder='Theo mã phiếu đặt' and @ng-model='filterQuickSearch']
 ${table_ket_qua_tim_kiem}                       (//tbody[@role='rowgroup'])[2]    #//*[@id='tblsub']

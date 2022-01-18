@@ -59,6 +59,7 @@ ${ma_sp_B_tren_KV_2}                        automaphhcase1vsN
     Đi đến 'Thiết lập cửa hàng'
     Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết             ${ten_sp_Y_tren_san_1}      ${ten_sp_Z_tren_KV_1}
     Đi đến 'Danh mục'
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                              ${ten_sp_Z_tren_KV_1}
     Click liên kết kênh bán
     Kiểm tra thông tin liên kết kênh bán                                        ${ten_sp_Y_tren_san_1}      ${ten_sp_X_tren_san_1}
     [Teardown]    Teardown đổi lại mã hàng hoá và xoá liên kết hàng hoá khi trùng SKU    ${ten_sp_Y_tren_san_1}    ${ten_sp_Z_tren_KV_1}    ${ma_sp_Z_tren_KV_1}
