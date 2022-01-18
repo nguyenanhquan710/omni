@@ -92,8 +92,6 @@ Kiểm tra đồng bộ giá trên Shopee thông qua API
 Kiểm tra đồng bộ giá trên Shopee
     ${response}     Get item information via shopee api     ${id_hang_hoa}
     should be equal as numbers   ${response.json()['item']['price']}  ${gia_ban_tang}
-    ${response2}     Get item information via shopee api     ${id_hang_hoa_2}
-    should be equal as numbers   ${response2.json()['item']['price']}  ${gia_ban_giam}
 
 Thay đổi giá bán thay đổi theo VND
     Mở tab thiết lập nâng cao

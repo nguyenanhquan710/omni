@@ -38,16 +38,6 @@ Tìm đơn đặt hàng lỗi theo tên hoặc mã hàng hoá
 
 Tìm kiếm đơn hàng theo mã phiếu đặt
     [Arguments]    ${ma_phieu_dat_hang}
-    FOR    ${i}    IN RANGE    10
-        ${display}     run keyword and return status       wait until element is visible    (${button_huy_lien_ket_tren_thiet_lap})[1]
-        exit for loop if    '${display}'!='True'
-        run keyword if
-        ...     '${display}'=='True'
-        ...     run keywords
-        ...     click element    (${button_huy_lien_ket_tren_thiet_lap})[1]
-        ...     AND
-        ...     wait until page finish loading
-    END
     Wait Element And Input Text    ${textbox_tim_kiem_phieu_dat_hang}    ${ma_phieu_dat_hang}
     press keys    ${textbox_tim_kiem_phieu_dat_hang}    ENTER
     wait until element is visible    //strong[@class='ng-binding'][text()='${ma_phieu_dat_hang}']    timeout=10s
@@ -55,6 +45,13 @@ Tìm kiếm đơn hàng theo mã phiếu đặt
     wait until page finish loading
     log    ${results}
     [Return]    ${results}
+
+Kiểm tra đơn hàng không tồn tại
+    [Arguments]    ${ma_phieu_dat_hang}
+    Wait Element And Input Text    ${textbox_tim_kiem_phieu_dat_hang}    ${ma_phieu_dat_hang}
+    press keys    ${textbox_tim_kiem_phieu_dat_hang}    ENTER
+    ${visible}  run keyword and return status    wait until element is visible    //strong[@class='ng-binding'][text()='${ma_phieu_dat_hang}']    timeout=10s
+    run keyword if    '${visible}'=='True'     fail    đơn hàng đồng bộ lên kv
 
 Xoá đơn đặt hàng trên KV
     [Arguments]    ${ma_phieu_dat_hang}

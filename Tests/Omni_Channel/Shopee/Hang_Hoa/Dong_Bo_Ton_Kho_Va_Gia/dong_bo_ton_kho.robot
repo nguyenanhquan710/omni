@@ -1,0 +1,48 @@
+*** Settings ***
+Resource           dong_bo_ton_kho_va_gia_kw.robot
+Test Setup         Run keywords
+                   ...  Check test run condition
+                   ...  AND
+                   ...  Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+Suite Teardown     Close all browsers
+Test Teardown      Run keywords
+                   ...  Log skip test condition
+                   ...  AND
+                   ...  Close browser
+
+*** Test Cases ***
+[Shopee] Đồng bộ tồn kho trên shopee
+    [Tags]    KOL-1623  shopee   smoke   system    live   dev   quick   important
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
+    Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
+    Bật tính năng đồng bộ số lượng bán
+    Tùy chỉnh cấu hình đồng bộ số lượng bán                                 Tồn kho - Đặt hàng
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
+    Chọn danh sách hàng liên kết theo tên shop                              ${shopee_shop}
+    Liên kết hàng hóa đầu tiên trên shopee với hàng hóa trên kiotviet       AUTOinventoryCaseShopee     AUTOinventoryCase1
+    Đi đến 'Danh mục'
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOinventoryCase1
+    Chọn cập nhật hàng hóa
+    Thay đổi giá trị tồn kho
+    Tính giá trị tồn kho không bao gồm hàng đẵ đặt                          AUTOinventoryCase1
+    Kiểm tra đồng bộ tồn kho trên Shopee thông qua API
+
+[Shopee] Đồng bộ tồn trên shopee với hàng hóa có liên kết với nhiều hàng hóa trên sàn
+    [Tags]    shopee   system   live   dev
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
+    Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
+    Bật tính năng đồng bộ giá bán
+    Tùy chỉnh cấu hình đồng bộ giá bán                                      Bảng giá chung
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
+    Chọn danh sách hàng liên kết theo tên shop                              ${shopee_shop}
+    Liên kết hàng hóa đầu tiên trên shopee với hàng hóa trên kiotviet       AUTOPriceSync1      AUTOPriceSync
+    Chọn danh sách hàng liên kết theo tên shop                              ${shopee_shop}
+    Liên kết hàng hóa thứ 2 trên shopee với hàng hóa trên kiotviet          AUTOPriceSync2      AUTOPriceSync
+    Đi đến 'Danh mục'
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOPriceSync
+    Chọn cập nhật hàng hóa
+    Thay đổi giá trị tồn kho
+    Tính giá trị tồn kho không bao gồm hàng đẵ đặt                          AUTOPriceSync
+    Kiểm tra đồng bộ tồn kho 1n trên Shopee thông qua API
