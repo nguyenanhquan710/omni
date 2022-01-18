@@ -8,6 +8,9 @@ Resource        ../../../Resources/Environment_Data/Env_Product/${env}.robot
     go to   ${url_thiet_lap_cua_hang}
     wait until page finish loading
 
+Chọn Giao dịch
+    wait element and click     ${label_giao_dich}
+
 Chọn tích hợp kênh bán Shopee
     click element    ${label_kenh_shopee}
 
@@ -52,6 +55,16 @@ Mở menu cập nhật kết nối sàn giao dịch
     [Arguments]    ${ten_shop}
     wait element and click    //div[text()='${ten_shop}' and @class='ng-binding']
     wait until page finish loading
+
+Bật thu khác khi bán hàng
+    ${check}    run keyword and return status    wait until element is visible     ${button_ql_thu_khac_not_active}
+    run keyword if    '${check}'=='True'    click element    ${button_ql_thu_khac_not_active}
+    run keyword if    '${check}'=='True'    element should contain      ${toast_check_message}          Thiết lập đã được cập nhật thành công!
+
+Tắt thu khác khi bán hàng
+    ${check}    run keyword and return status    wait until element is visible     ${button_ql_thu_khac_active}
+    run keyword if    '${check}'=='True'    click element    ${button_ql_thu_khac_active}
+    run keyword if    '${check}'=='True'    element should contain      ${toast_check_message}          Thiết lập đã được cập nhật thành công!
 
 Bật tính năng đồng bộ số lượng bán
     ${display}     run keyword and return status       wait until element is visible    ${toogle_dong_bo_so_luong_ban_active}
@@ -349,6 +362,10 @@ Thêm hàng hoá KV mới tại danh sách liên kết
     wait until element is not visible       ${button_save_hh_kv}
 
 *** Variables ***
+${toast_check_message}                                  //div[@class="toast-message"]
+${button_ql_thu_khac_active}                            //h3[text()='Thu khác khi bán hàng']/parent::div/following-sibling::div/span[@class='toogle active']
+${button_ql_thu_khac_not_active}                        //h3[text()='Thu khác khi bán hàng']/parent::div/following-sibling::div/span[@class='toogle']
+${label_giao_dich}                                      //span[@class='k-span ng-binding' and text() = 'Giao dịch']
 ${button_save_hh_kv}                                    //a[@ng-enter="SaveProduct()"]
 ${textbox_ten_kv}                                       //input[@kv-valid-special-chars="Tên hàng"]
 ${textbox_mh_kv}                                        //input[@placeholder="Mã hàng tự động"]

@@ -1,6 +1,7 @@
 *** Settings ***
 Resource        ../../../Common/Lib/common_kiotviet_keywords.robot
 Resource        ../../../Common/Lib/common_web_keywords.robot
+Resource        ../../../Common/Lib/common_keywords.robot
 Resource        ../../../Resources/Environment_Data/Env_Product/${env}.robot
 Library         ../../../Common/Lib/number.py
 
@@ -194,6 +195,28 @@ Tìm hoá đơn lỗi theo tên hoặc mã hàng hoá
     wait element and input text      ${textbox_hd_tim_theo_ten_ma_hang_hoa}    ${ten_ma_hang_hoa}
     press keys    ${textbox_hd_tim_theo_ten_ma_hang_hoa}    ENTER
     wait until page finish loading
+
+Kiểm tra thông tin trợ giá hoá đơn
+    [Arguments]     ${input_tro_gia}
+    ${input_tro_gia}    format vnd price     ${input_tro_gia}
+    ${tro_gia}    wait element and get text    ${table_tro_gia_shopee}
+    should be equal as strings     ${tro_gia}    ${input_tro_gia}
+
+Kiểm tra thông tin các loại phí trả đối tác giao hàng
+    [Arguments]    @{check_list_msg}
+    ${lenght}    get length    ${check_list_msg}
+    @{check_list_msg_vnd}    create list
+    FOR    ${i}    IN RANGE    ${lenght}
+        ${price_list}    get regexp matches    ${check_list_msg}[${i}]    \\d+
+        ${price}    format vnd price     ${price_list}[0]
+        ${price_vnd}    replace string using regexp    ${check_list_msg}[${i}]    ${price_list}[0]    ${price}
+        append to list    ${check_list_msg_vnd}    ${price_vnd}
+    END
+    wait until element is visible    ${label_fee_dtgh}
+    mouse over   ${label_fee_dtgh}
+    ${text}    wait element and get text    ${inner_fee_dtgh_detai}
+    log    ${text}
+    should contains    ${text}      @{check_list_msg_vnd}
 *** Variables ***
 ${url_hoa_don}                                  ${URL}/#/Invoices
 ${textbox_tim_kiem_theo_ma_phieu_dat}           //input[@ng-model="filterQuickSearch" and @placeholder="Theo mã hóa đơn"]
@@ -233,3 +256,6 @@ ${label_lo_date_info}                           //li[@class="tag-item ng-binding
 ${label_messages_loi_hoa_don}                   //label[@class='warning-title txtRed ng-binding']
 ${textbox_hd_tim_theo_ten_ma_hang_hoa}          (//input[@placeholder='Theo mã, tên hàng hóa'])[last()]
 ${label_ma_tra_hang}                            //span[@ng-bind="dataItem.ReturnCode" and contains(text(),'CHHD')]
+${table_tro_gia_shopee}                         //td[text()='Trợ giá Shopee:']//following-sibling::td[@class='txtB ng-binding']
+${inner_fee_dtgh_detai}                          //div[@class='tooltip-inner']              # dtgh = đối tác giao hàng
+${label_fee_dtgh}                                (//div[@class='form-wrap channel-fee']/input[@data-placement='bottom'])[1]
