@@ -212,11 +212,19 @@ Kiểm tra thông tin các loại phí trả đối tác giao hàng
         ${price_vnd}    replace string using regexp    ${check_list_msg}[${i}]    ${price_list}[0]    ${price}
         append to list    ${check_list_msg_vnd}    ${price_vnd}
     END
+    log    ${check_list_msg_vnd}
     wait until element is visible    ${label_fee_dtgh}
     mouse over   ${label_fee_dtgh}
     ${text}    wait element and get text    ${inner_fee_dtgh_detai}
     log    ${text}
     should contains    ${text}      @{check_list_msg_vnd}
+
+Kiểm tra tiền cần trả đối tác giao hàng
+    [Arguments]     ${input_so_tien}
+    ${input_so_tien}    format vnd price     ${input_so_tien}
+    ${fee}    wait element and get text    ${label_tien_tra_dtgh}
+    should be equal as strings    ${fee}    ${input_so_tien}
+
 *** Variables ***
 ${url_hoa_don}                                  ${URL}/#/Invoices
 ${textbox_tim_kiem_theo_ma_phieu_dat}           //input[@ng-model="filterQuickSearch" and @placeholder="Theo mã hóa đơn"]
@@ -257,5 +265,6 @@ ${label_messages_loi_hoa_don}                   //label[@class='warning-title tx
 ${textbox_hd_tim_theo_ten_ma_hang_hoa}          (//input[@placeholder='Theo mã, tên hàng hóa'])[last()]
 ${label_ma_tra_hang}                            //span[@ng-bind="dataItem.ReturnCode" and contains(text(),'CHHD')]
 ${table_tro_gia_shopee}                         //td[text()='Trợ giá Shopee:']//following-sibling::td[@class='txtB ng-binding']
-${inner_fee_dtgh_detai}                          //div[@class='tooltip-inner']              # dtgh = đối tác giao hàng
-${label_fee_dtgh}                                (//div[@class='form-wrap channel-fee']/input[@data-placement='bottom'])[1]
+${inner_fee_dtgh_detai}                         //div[@class='tooltip-inner']              # dtgh = đối tác giao hàng
+${label_fee_dtgh}                               (//div[@class='form-wrap channel-fee']/input[@data-placement='bottom'])[1]
+${label_tien_tra_dtgh}                          (//label[text()='Còn cần trả ĐTGH:'])[2]/parent::div/div/span[@class='txtR ng-binding']
