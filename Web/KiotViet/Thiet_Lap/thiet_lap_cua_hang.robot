@@ -78,6 +78,16 @@ Bật tính năng đồng bộ đơn hàng
     ...     '${display}'=='False'
     ...     click element    ${toogle_dong_bo_don_hang_not_active}
 
+Tắt tính năng đồng bộ đơn hàng
+    ${display}     run keyword and return status       wait until element is visible    ${toogle_dong_bo_don_hang_active}
+    run keyword if
+    ...     '${display}'=='True'
+    ...     click element    ${toogle_dong_bo_don_hang_active}
+    ${confirm}     run keyword and return status       wait until element is visible    ${button_tat_dong_bo_don_hang_confirm}
+    run keyword if
+    ...     '${confirm}'=='True'
+    ...     click element    ${button_tat_dong_bo_don_hang_confirm}
+
 Bật tính năng đồng bộ giá bán
     ${display}     run keyword and return status       wait until element is visible    ${toogle_dong_bo_gia_ban_active}
     run keyword if
@@ -112,6 +122,56 @@ Tùy chỉnh cấu hình bảng giá khuyến mãi
 Lưu cấu hình cập nhật kết nối sàn giao dịch
     execute javascript click on element by xpath    ${button_luu_cau_hinh_ket_noi}
     wait until page finish loading
+    ${check}    get element count     ${button_confirm_da_hieu}
+    run keyword if    '${check}'!='0'    click element    ${button_confirm_da_hieu}
+    run keyword if    '${check}'!='0'    wait until page finish loading
+    wait until element is not visible    ${button_luu_cau_hinh_ket_noi}    timeout=10s
+
+Lưu cấu hình đồng bộ đơn hàng tạo kể từ hôm nay
+    execute javascript click on element by xpath    ${button_luu_cau_hinh_ket_noi}
+    wait until page finish loading
+    click element    ${select_dong_bo_don_hang_phuong_thuc}
+    click element using js    ${option_dong_bo_don_hang_tao}
+    click element    ${select_tuy_chinh_dong_bo_thoi_gian}
+    click element using js    ${option_thoi_gian_dong_bo_hom_nay}
+    ${check}    get element count     ${button_confirm_da_hieu}
+    run keyword if    '${check}'!='0'    click element    ${button_confirm_da_hieu}
+    run keyword if    '${check}'!='0'    wait until page finish loading
+    wait until element is not visible    ${button_luu_cau_hinh_ket_noi}    timeout=10s
+
+Lưu cấu hình đồng bộ đơn hàng tạo sau khi thiết lập
+    execute javascript click on element by xpath    ${button_luu_cau_hinh_ket_noi}
+    wait until page finish loading
+    click element    ${select_dong_bo_don_hang_phuong_thuc}
+    click element using js    ${option_dong_bo_don_hang_tao}
+    click element    ${select_tuy_chinh_dong_bo_thoi_gian}
+    click element using js    ${option_thoi_gian_dong_bo_sau_khi_thiet_lap}
+    ${check}    get element count     ${button_confirm_da_hieu}
+    run keyword if    '${check}'!='0'    click element    ${button_confirm_da_hieu}
+    run keyword if    '${check}'!='0'    wait until page finish loading
+    wait until element is not visible    ${button_luu_cau_hinh_ket_noi}    timeout=10s
+
+Lưu cấu hình đồng bộ đơn hàng tạo hoặc cập nhật kể từ hôm nay
+    execute javascript click on element by xpath    ${button_luu_cau_hinh_ket_noi}
+    wait until page finish loading
+    click element    ${select_dong_bo_don_hang_phuong_thuc}
+    click element using js    ${option_dong_bo_don_hang_tao_hoac_cap_nhat}
+    click element    ${select_tuy_chinh_dong_bo_thoi_gian}
+    click element using js    ${option_thoi_gian_dong_bo_hom_nay}
+    ${check}    get element count     ${button_confirm_da_hieu}
+    run keyword if    '${check}'!='0'    click element    ${button_confirm_da_hieu}
+    run keyword if    '${check}'!='0'    wait until page finish loading
+    wait until element is not visible    ${button_luu_cau_hinh_ket_noi}    timeout=10s
+
+Lưu cấu hình đồng bộ đơn hàng tạo hoặc cập nhật sau khi thiết lập
+    execute javascript click on element by xpath    ${button_luu_cau_hinh_ket_noi}
+    wait until page finish loading
+    click element    ${select_dong_bo_don_hang_phuong_thuc}
+    wait until page finish loading
+    click element using js    ${option_dong_bo_don_hang_tao_hoac_cap_nhat}
+    click element    ${select_tuy_chinh_dong_bo_thoi_gian}
+    wait until page finish loading
+    click element using js    ${option_thoi_gian_dong_bo_sau_khi_thiet_lap}
     ${check}    get element count     ${button_confirm_da_hieu}
     run keyword if    '${check}'!='0'    click element    ${button_confirm_da_hieu}
     run keyword if    '${check}'!='0'    wait until page finish loading
@@ -309,4 +369,11 @@ ${label_ten_hang_hoa_dau_tien}                          //tr[1]/td[@class='tdPro
 ${label_id_hang_hoa_dau_tien}                           //tr[1]/td[@class='tdProduct']//span[@class='txtEditChannel']//a
 ${label_ten_hang_hoa_thu_hai}                           //tr[2]/td[@class='tdProduct']//span[contains(@ng-show,'ItemName')]
 ${label_id_hang_hoa_thu_hai}                            //tr[2]/td[@class='tdProduct']//span[@class='txtEditChannel']//a
+${select_dong_bo_don_hang_phuong_thuc}                  //span[@aria-owns='dropdown-sync-order_listbox']
+${option_dong_bo_don_hang_tao}                          //ul[@id='dropdown-sync-order_listbox' and @aria-hidden='false']/li[text()='Tạo']
+${option_dong_bo_don_hang_tao_hoac_cap_nhat}            //ul[@id='dropdown-sync-order_listbox' and @aria-hidden='false']/li[text()='Tạo hoặc cập nhật']
+${select_tuy_chinh_dong_bo_thoi_gian}                   //span[preceding-sibling::span[text()='kể từ']]
+${option_thoi_gian_dong_bo_hom_nay}                     //ul[@data-role='staticlist' and @aria-hidden='false']/li[text()='Hôm nay']
+${option_thoi_gian_dong_bo_sau_khi_thiet_lap}           //ul[@data-role='staticlist' and @aria-hidden='false']/li[text()='Sau khi thiết lập']
+${button_tat_dong_bo_don_hang_confirm}                  (//button[@ng-enter='onConfirm()'])[last()]
 ${url_thiet_lap_cua_hang}                               ${web_url}/#/PosParameter#tab-product

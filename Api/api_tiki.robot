@@ -273,5 +273,6 @@ Get item information via tiki api
     ...     Authorization=Bearer ${tiki_bearer_token}
     ...     User-Agent=kiotviet
     ${response}=     get request    API   ${path}   headers=${headers}
+    log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}

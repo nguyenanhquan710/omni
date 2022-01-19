@@ -1,12 +1,8 @@
 *** Settings ***
 Resource           ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource           ../../../../../Web/KiotViet/dang_nhap.robot
-Resource           ../../../../../Web/KiotViet/Giao_dich/dat_hang.robot
-Resource           ../../../../../Api/api_lazada.robot
 Resource           ../../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
 Resource           ../../../../../Api/api_access.robot
-Resource           ../../../../../Api/api_mhbh_dathang.robot
-Resource           ../../../../../Web/KiotViet/Giao_dich/hoa_don.robot
 Resource           ../../../../../Web/KiotViet/Thiet_Lap/lich_su_thao_tac.robot
 Resource           tao_hoa_don_hh_thuong_kw.robot
 
