@@ -19,9 +19,22 @@ ${endpoint_shopee_update_order_status}      /api/v1/orders/update/status
 ${endpoint_shopee_create_logistics}         /api/v1/logistics/tracking/create
 ${endpoint_shopee_update_logistics}         /api/v1/logistics/update/status
 ${endpoint_shopee_fee}                      /api/v1/orders/income/create
-
+${endpaoint_shopee_update_fee}              /api/v1/orders/income/update
 
 *** Keywords ***
+Update các loại phí trả đối tác giao hàng
+    [Arguments]    ${orderSn}   ${final_shipping_fee}       ${commission_fee}           ${service_fee}          ${seller_transaction_fee}
+                   ...          ${seller_coin_cash_back}    ${buyer_paid_shipping_fee}=0
+    ${data_fee}    Set Variable    { "order_income":{ "final_shipping_fee":${final_shipping_fee}, "commission_fee":${commission_fee}, "service_fee":${service_fee}, "seller_transaction_fee":${seller_transaction_fee}, "buyer_paid_shipping_fee":${buyer_paid_shipping_fee}, "seller_coin_cash_back":${seller_coin_cash_back} }, "orderSn": "${orderSn}" }
+    Log    ${data_fee}
+    ${headers}    Create Dictionary    Content-Type=application/json
+    Create Session    lolo1    ${endpoint_shopee_tool}
+    ${resp}=    Post Request    lolo1    ${endpaoint_shopee_update_fee}    data=${data_fee}    headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.json()}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200
+
 Tạo các loại phí trả đối tác giao hàng
     [Arguments]    ${orderSn}   ${final_shipping_fee}       ${commission_fee}           ${service_fee}          ${seller_transaction_fee}
                    ...          ${seller_coin_cash_back}    ${buyer_paid_shipping_fee}=0

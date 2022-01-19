@@ -64,6 +64,7 @@ Mở popup liên kết hàng KV lên Tiki, Lazada, Shopee, Sendo
                                                   ...    "${ten_kenh_ban}"=="shopee"    (${link_hang_tren_kenh_ban})[3]
                                                   ...    "${ten_kenh_ban}"=="sendo"     (${link_hang_tren_kenh_ban})[4]
     wait element and click    ${link_hang_tren_kenh_ban_new}
+    wait until page finish loading
     wait until element is visible     productMappingGrid
 
 Lọc tên shop trên popup kết hàng KV lên Tiki, Lazada, Shopee, Sendo
@@ -153,10 +154,81 @@ Lấy số lượng hàng khách hàng đã đặt
     [Documentation]   dùng sau keyword tìm kiếm hàng hoá, chỉ pass khi số lượng hàng tìm được là 1
     ${so_luong_KH_dat}    wait element and get text    ${table_KH_dat}
     [Return]    ${so_luong_KH_dat}
-    
+
+Click button tạo sản phẩm lên sàn
+    wait element and click      ${button_tao_san_pham_tren_san}
+    wait until page finish loading
+
+Chọn ghành hàng sản phẩm trên sàn
+    [Documentation]     Văn Phòng Phẩm > Sổ & Giấy Các Loại > Giấy Mỹ Thuật    hoặc Văn Phòng Phẩm > Bút Các Loại > Bút Chì
+    [Arguments]    ${ten_ghanh_hang}
+    wait element and input text     ${text_box_tim_kiem_nghanh_hang}    ${ten_ghanh_hang}
+    wait until element is visible    ${label_hien_thi_ten_nghanh_hang}
+    press keys      ${text_box_tim_kiem_nghanh_hang}    ENTER
+
+Xác nhận nghành hàng
+    wait element and click     ${button_xac_nhan_nghành_hang}
+    wait until page finish loading
+
+Thêm mô tả hàng hoá trên sàn
+    [Arguments]    ${text}     # ĐOẠN text > 100 kí tự
+    wait element and input text     ${textarea_mo_ta_hh}     ${text}
+
+Chọn Brand cho hàng hoá
+    [Arguments]    ${brand_name}
+    wait element and click       ${listbox_brand}
+    wait element and click       //li[text()='${brand_name}']
+
+Nhập cân nặng sản phẩm
+    [Arguments]    ${weight}
+    wait element and input text    ${textbox_can_nang_sp}    ${weight}
+
+Nhập chiều dài sản phẩm
+    [Arguments]    ${length}
+    wait element and input text    ${textbox_chieu_dai_sp}    ${length}
+
+Nhập chiều rộng sản phẩm
+    [Arguments]    ${width}
+    wait element and input text    ${textbox_chieu_rong_sp}    ${width}
+
+Nhập chiều cao sản phẩm
+    [Arguments]    ${height}
+    wait element and input text    ${textbox_chieu_cao_sp}    ${height}
+
+upload ảnh sản phẩm
+    [Arguments]    ${input_dri_file}
+    wait until page finish loading
+    choose file      ${label_upload_image}      ${input_dri_file}
+
+Lưu và đăng bán sản phẩm
+    wait element and click    ${button_luu_va_dang_ban}
+    wait until page finish loading    30s
+    wait until element is not visible     ${button_luu_va_dang_ban}
+
+Kiểm tra message đăng bán hàng lên sàn thành công
+    [Arguments]    ${check_msg}
+    wait until page contains element     ${label_msg}
+    element should contain    ${label_msg}    ${check_msg}
+
+Sửa lại tên sản phẩm đăng lên sàn
+    [Arguments]   ${ten_san_pham}
+    wait element and input text    ${textbox_ten_hh_len_san}    ${ten_san_pham}
 *** Variables ***
+${textbox_ten_hh_len_san}               //input[@ng-model='vm.productPushChannel.name']
+${button_luu_va_dang_ban}               //a[@ng-enter='vm.saveAndPush()' and text()='Lưu và đăng bán']
+${label_upload_image}                   //*[@id='file-upload']
+${textbox_chieu_cao_sp}                 //input[@ng-model='vm.productPushChannel.height']
+${textbox_chieu_rong_sp}                //input[@ng-model='vm.productPushChannel.width']
+${textbox_chieu_dai_sp}                 //input[@ng-model='vm.productPushChannel.length']
+${textbox_can_nang_sp}                  //input[@ng-model='vm.productPushChannel.weight']
+${listbox_brand}                        //label[text()='Brand']/parent::div//span[@aria-owns='attributeDropDown_listbox']
+${textarea_mo_ta_hh}                    //textarea[@placeholder='Thêm mô tả hàng hóa.....']
+${button_xac_nhan_nghành_hang}          //a[.='Xác nhận']
+${label_hien_thi_ten_nghanh_hang}       (//span[@class='k-state-default ng-scope'])[1]
+${text_box_tim_kiem_nghanh_hang}        //*[@id='industry-autocomplete']
+${button_tao_san_pham_tren_san}         //span[@data-original-title='Tạo sản phẩm lên sàn']
 ${button_onConfirm}                     (//button[.='Đồng ý'])[last()]
-${label_msg}                            //div[@class='toast-message'][.='Cập nhật dữ liệu thành công']
+${label_msg}                            //div[@class='toast-message']
 ${button_cap_nhat_hh_luu}               //a[@ng-enter='SaveProduct()']
 ${button_cap_nhat_hh}                   //*[@id='tabstrip-1']/div[2]/a[.=' Cập nhật']
 ${textbox_sua_hh_ma_hang}               //input[@kv-valid-special-chars='Mã hàng']
