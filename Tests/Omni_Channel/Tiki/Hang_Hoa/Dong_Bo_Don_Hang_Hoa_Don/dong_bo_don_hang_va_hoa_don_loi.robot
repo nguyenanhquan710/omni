@@ -89,7 +89,7 @@ Tạo hàng hoá KV lần đầu chạy TC
 
 [Tiki] Đồng bộ đơn hàng thành công qua danh sách lỗi khi không đủ tồn
     [Documentation]
-    [Tags]     tiki    KOL-1825     system      dev        quick
+    [Tags]     tiki   KOL-1825   system   dev   quick
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Tiki
