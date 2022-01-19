@@ -25,6 +25,8 @@ Nhập 'Mật khẩu'
     Đăng nhập quản lý
     Wait until page finish loading
     wait until element is visible    ${label_tong_quan}
+    wait element and click     ${button_xem_ngay}
+    Wait until page finish loading
 
 *** Variables ***
 ${textbox_ten_dang_nhap}             //*[@id='UserName']
@@ -32,3 +34,4 @@ ${textbox_password}                  //*[@id='Password']
 ${button_quan_ly}                    //input[@type='submit' and @name='quan-ly']
 ${title_kiotviet}                    //img[@title='KiotViet']
 ${label_tong_quan}                   //a[text()='Tổng quan']
+${button_xem_ngay}                   //button[text()='Xem ngay']
