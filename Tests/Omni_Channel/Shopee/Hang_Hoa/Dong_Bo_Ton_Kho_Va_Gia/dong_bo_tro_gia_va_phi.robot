@@ -142,15 +142,17 @@ ${nghanh_hang_san_pham}                       Văn Phòng Phẩm > Bút Các Lo�
                                                                     ...         2000        2000            0
     Chuyển trạng thái đơn hàng                                      ${shopee_shop}    ${ma_dh}    READY_TO_SHIP  LOGISTICS_REQUEST_CREATED
     Đi đến trang 'hoá đơn'
-    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}             Chờ xử lý
+    Tìm hoá đơn lỗi trên popup Sync hoá đơn                         ${ma_hd_kv}
+    Chọn lô trên popup Sync Tiki, Lazada, Shopee, Sendo             2
+    Click đồng bộ hoá đơn lỗi
+    Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
+    Tìm hoá đơn lỗi theo mã hoá đơn                                 ${ma_hd_kv}
     Kiểm tra thông tin các loại phí trả đối tác giao hàng           Phí vận chuyển: 2000     Phí cố định: 2000     Phí dịch vụ: 2,000    Phí thanh toán: 2,000
     Kiểm tra tiền cần trả đối tác giao hàng                         8000
     Thay đổi trạng thái hóa đơn                                     ${shopee_shop}          ${ma_dh}   SHIPPED   LOGISTICS_DELIVERY_DONE
     Update các loại phí trả đối tác giao hàng                          ${ma_dh}    -2000        2000           2000
                                                                     ...         2000        2000           2000
-    Tìm hoá đơn lỗi trên popup Sync hoá đơn                         ${ma_hd_kv}
-    Chọn lô trên popup Sync Tiki, Lazada, Shopee, Sendo             2
-    Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
+
     Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}     Giao thành công
     Kiểm tra thông tin các loại phí trả đối tác giao hàng           Phí vận chuyển: 0     Phí cố định: 2000     Phí dịch vụ: 2,000    Phí thanh toán: 2,000
     Kiểm tra tiền cần trả đối tác giao hàng                         6000
