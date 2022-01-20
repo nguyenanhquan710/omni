@@ -30,12 +30,12 @@ ${tro_gia_shopee_1}                           5000
 @{list_ten_sp_KV_2}                           AUTO SHOPEE FEE kiểm tra phí dtgh lodate
 #Đăng bán sản phẩm 1 ghành hàng
 ${ten_sp_KV_3}                                Auto Đăng bán sản phẩm 1 nghành hàng
-${ma_hang_sp_KV_}
+${ma_hang_sp_KV_3}                             AUTOsHOPE74s8gq
 ${image_directpath}                           D:\\work_space01\\KOL-707\\KOL_AUTO\\Resources\\Environment_Data\\Image_data\\dang_ban_san_pham_mot_nghanh_hang_shopee.jpg
 ${nghanh_hang_san_pham}                       Văn Phòng Phẩm > Bút Các Loại > Bút Chì
 *** Test Cases ***
 [Shopee] Đồng bộ trợ giá shopee hoàn lại khi trả hàng
-    [Tags]   KOL-case1    shopee     new       system      live    dev    important
+    [Tags]   KOL-case1    shopee     new       system     dev    important
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn Giao dịch
@@ -73,7 +73,7 @@ ${nghanh_hang_san_pham}                       Văn Phòng Phẩm > Bút Các Lo�
             ...    "buyer_paid_shipping_fee": 0,"seller_coin_cash_back":2000 => Chuyển trạng thái       READY_TO_SHIP
             ...    Then trường phí trả DTGH tại đặt hàng và hóa đơn view như sau : phí vận chuyển = -2000, phí cố định = 2000,
             ...     phí dịch vụ = 2000,phí thanh toán = 2000 , tổng phí : 4000
-    [Tags]    KOL-case2    shopee     new       system      live    dev    important
+    [Tags]    KOL-case2    shopee     new       system     dev    important
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}                          ${account}                      ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
@@ -96,7 +96,7 @@ ${nghanh_hang_san_pham}                       Văn Phòng Phẩm > Bút Các Lo�
     ...    => Chuyển trạng thái       READY_TO_SHIP => SHIPPED => Update phí vận chuyển thực tế buyer_paid_shipping_fee"= 2000
     ...    Then trường phí trả DTGH tại đặt hàng và hóa đơn view như sau : phí vận chuyển = 0 , phí cố định = 2000,
     ...    phí dịch vụ = 2000,phí thanh toán = 2000 , tổng phí : 6000
-    [Tags]    KOL-case3    shopee     new       system      live    dev    important
+    [Tags]    KOL-case3    shopee     new       system     dev    important
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
@@ -127,7 +127,7 @@ ${nghanh_hang_san_pham}                       Văn Phòng Phẩm > Bút Các Lo�
 
     ...     Then trường phí trả DTGH tại đặt hàng và hóa đơn view như sau : phí vận chuyển = 0 , phí cố định = 2000,
     ...     phí dịch vụ = 2000,phí thanh toán = 2000 , tổng phí : 6000
-    [Tags]    KOL-case4    shopee     new       system      live    dev    important
+    [Tags]    KOL-case4    shopee     new       system     dev    important
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
@@ -186,14 +186,19 @@ ${nghanh_hang_san_pham}                       Văn Phòng Phẩm > Bút Các Lo�
     Nhập chiều rộng sản phẩm                                        10
     Nhập chiều cao sản phẩm                                         15
     Lưu và đăng bán sản phẩm
-    Kiểm tra message đăng bán hàng lên sàn thành công               Thêm mới sản phẩm lên Shopee thành công. Vui lòng chờ ít phút để Shopee phê duyệt và tự động liên kết đồng bộ.
     Đóng popup liên kết hàng kv lên tiki, lazada, shopee, sendo
+    Kiểm tra message đăng bán hàng lên sàn thành công               Thêm mới sản phẩm lên Shopee thành công. Vui lòng chờ ít phút để Shopee phê duyệt và tự động liên kết đồng bộ.
     Đi đến 'Thiết lập cửa hàng'
     Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết    ${ten_sp_KV_3}    ${ten_sp_KV_3}_ABC
-    [Teardown]    Log skip test condition
+    [Teardown]    Log skip test condition    AND    Xoá sản phẩm trên sàn Shopee    ${ma_hang_sp_KV_3}
 *** Keywords ***
+Xoá sản phẩm trên sàn Shopee
+    [Arguments]    ${sku_sp_tren_san}
+    run keyword and ignore error    Xoá sản phẩm trên sàn shopee Platform SANDBOX    ${shopee_shop}    ${sku_sp_tren_san}
+
 Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết
     [Arguments]    ${ten_san_pham_tren_san}    ${ten_san_pham_KV}
+    ${retry_interval}    set variable    30s
     FOR   ${i}   IN RANGE    ${retry}
         ${results}    Tìm kiếm hàng hoá trên sàn TMDT    Lazada    ${lazada_shop}    ${ten_san_pham_tren_san}
         ${check}   run keyword and return status    should contains    ${results}     ${ten_san_pham_KV}
@@ -204,6 +209,7 @@ Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết
     run keyword if    '${check}'=='False'    Fail    Hàng hoá trên sàn chưa liên kết với hàng hoá KiotViet
 
 Xoá liên kết hàng hóa KV và sàn
+    [Documentation]    Xoá liên kết hàng hóa KV và sàn NẾU CÓ, KHÔNG CÓ SẼ KHÔNG FAIL
     [Arguments]    ${ten_sp_tren_san}
     Chọn filter 'Đã liên kết'
     wait until page finish loading
