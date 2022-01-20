@@ -11,8 +11,7 @@ Resource           ../../../../../Api/api_shopee.robot
 Resource           ../../../../../Api/api_access.robot
 Resource           ../../../../../Api/api_mhbh_dathang.robot
 Resource           ../../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
-Resource           ../../../../../Resources/Environment_Data/Image_Data/image_direct_path.robot
-#
+
 Suite Setup        Get BearerToken as suite variable    admin
 Suite Teardown     Close all browsers
 Test Setup         Check test run condition
