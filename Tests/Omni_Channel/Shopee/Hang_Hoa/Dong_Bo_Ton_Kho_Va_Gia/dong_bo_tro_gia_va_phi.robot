@@ -57,16 +57,12 @@ ${ten_hinh_anh}                               dang_ban_san_pham_mot_nghanh_hang_
     Chuyển trạng thái đơn hàng                                      ${shopee_shop}   ${ma_dh}    READY_TO_SHIP  LOGISTICS_READY
     Đi đến trang 'hoá đơn'
     Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}        Chờ xử lý
-    Thay đổi trạng thái hóa đơn                                     ${shopee_shop}   ${ma_dh}    SHIPPED      LOGISTICS_READY
-    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}        Đang giao hàng
-    Thay đổi trạng thái hóa đơn                                     ${shopee_shop}   ${ma_dh}    TO_CONFIRM_RECEIVE     LOGISTICS_READY
-    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}        Đang giao hàng
-    Thay đổi trạng thái hóa đơn                                     ${shopee_shop}   ${ma_dh}    CANCELLED    LOGISTICS_DELIVERY_FAILED
-    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}        Đang chuyển hoàn
     Kiểm tra thông tin hoá đơn trên Kiotviet                        ${list_ma_hang_KV_1}    ${list_ten_sp_KV_1}     2    ${list_gia_san_pham_1}
                                                                     ...         0           ${list_gia_san_pham_1}       ${tong_tien_don_1}
     Kiểm tra thông tin trợ giá hoá đơn                              ${tro_gia_shopee_1}
-    [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn              ${ma_hd_kv}    ${ma_dh_kv}
+    [Teardown]    run keywords      Tắt tự động đưa thu khác vào hoá đơn
+                                    ...    AND    Tắt thu khác khi bán hàng cho đơn hàng
+                                    ...    AND    Teardown cho Tạo đơn hàng và Hoá đơn              ${ma_hd_kv}    ${ma_dh_kv}
 
 [Shopee] Tạo đơn hàng không có phí vận chuyển buyer_paid_shipping_fee
     [Documentation]    Given kiểm tra trường phí trả DTGH của đơn hàng shopee
@@ -194,6 +190,18 @@ ${ten_hinh_anh}                               dang_ban_san_pham_mot_nghanh_hang_
     Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết    ${ten_sp_KV_3}    ${ten_sp_KV_3}_ABC
     [Teardown]    run keywords    Log skip test condition    AND    Xoá sản phẩm trên sàn Shopee    ${ma_hang_sp_KV_3}
 *** Keywords ***
+Tắt tự động đưa thu khác vào hoá đơn
+    Đi đến 'Quản lý thu khác'
+    Click Cập nhật phiếu thu khác
+    Click tắt tự động đưa vào hoá đơn
+    Click tắt hoàn lại khi trả hàng
+    Lưu cập nhật thu khác
+
+Tắt thu khác khi bán hàng cho đơn hàng
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn Giao dịch
+    Tắt thu khác khi bán hàng
+
 Tạo directory path cho ảnh
     [Arguments]    ${ten_hinh_anh}
     ${image_dir_path}  normalize path    ${CURDIR}../../../../../../Resources/Environment_Data/Image_Data/${ten_hinh_anh}

@@ -264,7 +264,7 @@ ${label_lo_date_info}                           //li[@class="tag-item ng-binding
 ${label_messages_loi_hoa_don}                   //label[@class='warning-title txtRed ng-binding']
 ${textbox_hd_tim_theo_ten_ma_hang_hoa}          (//input[@placeholder='Theo mã, tên hàng hóa'])[last()]
 ${label_ma_tra_hang}                            //span[@ng-bind="dataItem.ReturnCode" and contains(text(),'CHHD')]
-${table_tro_gia_shopee}                         //td[text()='Trợ giá Shopee:']//following-sibling::td[@class='txtB ng-binding']
+${table_tro_gia_shopee}                         //td[text()='Trợ giá Shopee:']/following-sibling::td[@class='txtB ng-binding']
 ${inner_fee_dtgh_detai}                         //div[@class='tooltip-inner']              # dtgh = đối tác giao hàng
 ${label_fee_dtgh}                               (//div[@class='form-wrap channel-fee']/input[@data-placement='bottom'])[1]
 ${label_tien_tra_dtgh}                          (//label[text()='Còn cần trả ĐTGH:'])[2]/parent::div/div/span[@class='txtR ng-binding']
