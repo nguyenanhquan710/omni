@@ -190,7 +190,7 @@ ${nghanh_hang_san_pham}                       Văn Phòng Phẩm > Bút Các Lo�
     Kiểm tra message đăng bán hàng lên sàn thành công               Thêm mới sản phẩm lên Shopee thành công. Vui lòng chờ ít phút để Shopee phê duyệt và tự động liên kết đồng bộ.
     Đi đến 'Thiết lập cửa hàng'
     Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết    ${ten_sp_KV_3}    ${ten_sp_KV_3}_ABC
-    [Teardown]    Log skip test condition    AND    Xoá sản phẩm trên sàn Shopee    ${ma_hang_sp_KV_3}
+    [Teardown]    run keywords    Log skip test condition    AND    Xoá sản phẩm trên sàn Shopee    ${ma_hang_sp_KV_3}
 *** Keywords ***
 Xoá sản phẩm trên sàn Shopee
     [Arguments]    ${sku_sp_tren_san}
