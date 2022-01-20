@@ -12,8 +12,8 @@ ${password}                 123
 ${ban_hang_shopee}          https://banhang.test-stable.shopee.vn/
 ${shopee_shop}              Platform SANDBOX 3218 240f8e7da4611a92a8f6
 ${shopee_api_endpoint}      https://partner.test-stable.shopeemobile.com
-${shopee_api_partner_id}    100734
-${shopee_api_secret_key}    1e22f9756a2bc61b87ee3041be757e8c23bee112dae88be47dc00ad837530c55
+${shopee_api_partner_id}    1004710
+${shopee_api_secret_key}    c57f4ad73458d5b0ecf006c1847ecb714e4faf45c308602031f430e801c70e09
 ${shopee_api_shop_id}       2962
 
 #Lazada Shop

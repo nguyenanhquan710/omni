@@ -20,8 +20,27 @@ ${endpoint_shopee_create_logistics}         /api/v1/logistics/tracking/create
 ${endpoint_shopee_update_logistics}         /api/v1/logistics/update/status
 ${endpoint_shopee_fee}                      /api/v1/orders/income/create
 ${endpaoint_shopee_update_fee}              /api/v1/orders/income/update
+${endpoint_delete_item}                     /api/v1/item/delete
 
 *** Keywords ***
+Xoá sản phẩm trên sàn shopee Platform SANDBOX
+    [Arguments]    ${shopee_shop_name}      ${item_sku}
+    ${get_item_id}   ${get_parent_item_id}     ${get_item_sku}    Get item id, parent item id and item sku in Shopee by Shopee Product Sku thr API    ${shopee_shop_name}    ${item_sku}
+    run keyword if    '${get_item_id}'=='0' or '${get_parent_item_id}'=='0'    Fail    Sản phẩm có ${item_sku} không tồn tại trên ${shopee_shop_name}
+    ${item_id}    set variable if   '${get_item_id}'=='${get_parent_item_id}'     ${get_item_id}    ${get_parent_item_id}
+    ${timestamp}=    get timestamp
+    ${partner_key}  Catenate    ${shopee_api_secret_key}
+    ${data}        set variable   {"item_id":${item_id},"shopid":${shopee_api_shop_id},"partner_id":${shopee_api_partner_id},"timestamp":${timestamp}}
+    ${sign}=    get signature    ${shopee_api_endpoint}    ${endpoint_delete_item}    ${data}   ${partner_key}
+    ${headers}=    Create Dictionary    Authorization=${sign}   Content-Type=application/json
+    Create Session    API    ${shopee_api_endpoint}   verify=True
+    ${resp1}=    Post Request    API   ${endpoint_delete_item}   data=${data}    headers=${headers}
+    log    ${resp1.status_code}
+    Log    ${resp1.request.body}
+    Log    ${resp1.json()}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    list should contain value     ${resp1.json()}    Delete item success
+
 Update các loại phí trả đối tác giao hàng
     [Arguments]    ${orderSn}   ${final_shipping_fee}       ${commission_fee}           ${service_fee}          ${seller_transaction_fee}
                    ...          ${seller_coin_cash_back}    ${buyer_paid_shipping_fee}=0
