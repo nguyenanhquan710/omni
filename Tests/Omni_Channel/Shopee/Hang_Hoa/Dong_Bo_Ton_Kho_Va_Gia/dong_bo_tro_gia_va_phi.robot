@@ -21,7 +21,7 @@ Test Setup         Check test run condition
 @{list_so_luong_san_pham_1}                   2
 @{list_gia_san_pham_1}                        80000
 ${tro_gia_shopee_1}                           5000
-@{tong_tien_don_1}                            165000
+@{tong_tien_don_1}                            160000
 @{list_ma_hang_KV_1}                          AutoShopee4725dfr
 @{list_ten_sp_KV_1}                           auto trợ giá shopee andvj ahsbg gans
 #CASE Đồng bộ phí qua danh sách lỗi hàng lô date
@@ -267,7 +267,7 @@ Kiểm tra thông tin hoá đơn trên Kiotviet
         ${tong_so_luong}    evaluate    ${tong_so_luong}+${list_so_luong_san_pham[${index}]}
         ${tong_tien_hang}   evaluate    ${tong_tien_hang}+${list_gia_ban_san_pham[${index}]}*${list_so_luong_san_pham[${index}]}
     END
-    ${tong_cong}        evaluate    ${tong_tien_hang}-${giam_gia}
+    ${tong_cong}        evaluate    ${tong_tien_hang}-${giam_gia}+${tro_gia_shopee_1}
     Kiểm tra giá trị mã đặt hàng trên hóa đơn                    ${ma_dh_kv}
     Kiểm tra giá trị tên khách hàng trên hóa đơn                 ${ma_kh}
     Kiểm tra giá trị người nhận trên hóa đơn                     ${ten_kh}

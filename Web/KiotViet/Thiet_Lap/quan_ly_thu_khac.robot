@@ -29,7 +29,7 @@ Click tắt hoàn lại khi trả hàng
     run keyword if    '${check}'=='False'    click element    ${label_hoan_lai_khi_tra_hang_active}
 
 Lưu cập nhật thu khác
-    wait element and click     ${button_cap_nhat}
+    click element using js     ${button_cap_nhat}
 *** Variables ***
 ${url_quan_ly_thu_khac}                                     ${web_url}/#/Surcharge
 ${button_cap_nhat}                                          //a[@ng-click='editSurcharge(dataItem)'][text()=' Cập nhật']
