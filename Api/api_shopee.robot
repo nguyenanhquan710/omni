@@ -39,7 +39,8 @@ Xoá sản phẩm trên sàn shopee Platform SANDBOX
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
     Should Be Equal As Strings    ${resp1.status_code}    200
-    list should contain value     ${resp1.json()}    Delete item success
+    ${check_msg}    convert to string    ${resp1.json()}
+    should contain    ${check_msg}    Delete item success
 
 Update các loại phí trả đối tác giao hàng
     [Arguments]    ${orderSn}   ${final_shipping_fee}       ${commission_fee}           ${service_fee}          ${seller_transaction_fee}
