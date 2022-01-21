@@ -152,7 +152,7 @@ ${ten_hinh_anh}                               dang_ban_san_pham_mot_nghanh_hang_
     Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}     Giao thành công
     Kiểm tra thông tin các loại phí trả đối tác giao hàng           Phí vận chuyển: 0     Phí cố định: 2000     Phí dịch vụ: 2,000    Phí thanh toán: 2,000
     Kiểm tra tiền cần trả đối tác giao hàng                         6000
-#    [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn              ${ma_hd_kv}    ${ma_dh_kv}
+    [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn              ${ma_hd_kv}    ${ma_dh_kv}
 
 [Shopee] Đăng bán sản phẩm lên sàn 1 nghành hàng
     [Documentation]
