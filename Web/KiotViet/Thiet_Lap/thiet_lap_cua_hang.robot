@@ -59,11 +59,13 @@ Mở menu cập nhật kết nối sàn giao dịch
 Bật thu khác khi bán hàng
     ${check}    run keyword and return status    wait until element is visible     ${button_ql_thu_khac_not_active}
     run keyword if    '${check}'=='True'    click element    ${button_ql_thu_khac_not_active}
+    wait until page finish loading
     run keyword if    '${check}'=='True'    element should contain      ${toast_check_message}          Thiết lập đã được cập nhật thành công!
 
 Tắt thu khác khi bán hàng
     ${check}    run keyword and return status    wait until element is visible     ${button_ql_thu_khac_active}
     run keyword if    '${check}'=='True'    click element    ${button_ql_thu_khac_active}
+    wait until page finish loading
     run keyword if    '${check}'=='True'    element should contain      ${toast_check_message}          Thiết lập đã được cập nhật thành công!
 
 Bật tính năng đồng bộ số lượng bán
