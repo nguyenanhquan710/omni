@@ -24,7 +24,7 @@ ${tro_gia_shopee_1}                           5000
 @{list_ma_hang_KV_1}                          AutoShopee4725dfr
 @{list_ten_sp_KV_1}                           auto trợ giá shopee andvj ahsbg gans
 #CASE Đồng bộ phí qua danh sách lỗi hàng lô date
-@{list_sku_san_pham_2}                        SP002974    # tên sp trên sàn SP002974 SP002974 SP002974
+@{list_sku_san_pham_2}                        bbbbb    # tên sp trên sàn Bánh kẹo A
 @{list_so_luong_san_pham_2}                   2
 @{list_gia_san_pham_2}                        20000
 @{list_ten_sp_KV_2}                           AUTO SHOPEE FEE kiểm tra phí dtgh lodate
@@ -152,7 +152,7 @@ ${ten_hinh_anh}                               dang_ban_san_pham_mot_nghanh_hang_
     Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}     Giao thành công
     Kiểm tra thông tin các loại phí trả đối tác giao hàng           Phí vận chuyển: 0     Phí cố định: 2000     Phí dịch vụ: 2,000    Phí thanh toán: 2,000
     Kiểm tra tiền cần trả đối tác giao hàng                         6000
-    [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn              ${ma_hd_kv}    ${ma_dh_kv}
+#    [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn              ${ma_hd_kv}    ${ma_dh_kv}
 
 [Shopee] Đăng bán sản phẩm lên sàn 1 nghành hàng
     [Documentation]
