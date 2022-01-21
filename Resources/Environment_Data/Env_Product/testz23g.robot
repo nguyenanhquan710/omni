@@ -25,7 +25,7 @@ ${lazada_shop}              QUẦN ÁO BABY
 
 #Tiki Shop
 ${tiki_api_endpoint}        https://api.tiki.vn
-${tiki_bearer_token}        BGKK8B_RsWwbVVvDNQL6wip6VuVj8ERyEjVpbxHx2is.bpU8Hopm78BW6PSp2mQ-9ikHBid0DcD2T-Z9NswTCK0
+${tiki_bearer_token}        7uaPYmHOe5lKPqt0Ydn8r6MoXO1wygSAY5LPezvOLD0.sZ1li23GG369AMpWLkY0b4fg8uuoWe0YJXnLHSW9xzM
 ${tiki_shop}                KiotViet
 
 #Sendo Shop
