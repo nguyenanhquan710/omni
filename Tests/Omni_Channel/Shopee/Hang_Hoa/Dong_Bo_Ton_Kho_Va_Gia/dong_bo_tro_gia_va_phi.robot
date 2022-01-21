@@ -188,6 +188,7 @@ ${ten_hinh_anh}                               dang_ban_san_pham_mot_nghanh_hang_
     Đi đến 'Thiết lập cửa hàng'
     Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết    ${ten_sp_KV_3}    ${ten_sp_KV_3}_ABC
     [Teardown]    run keywords    Log skip test condition    AND    Xoá sản phẩm trên sàn Shopee    ${ma_hang_sp_KV_3}
+                                    ...     AND    close all browsers
 *** Keywords ***
 Tắt tự động đưa thu khác vào hoá đơn
     Đi đến 'Quản lý thu khác'
