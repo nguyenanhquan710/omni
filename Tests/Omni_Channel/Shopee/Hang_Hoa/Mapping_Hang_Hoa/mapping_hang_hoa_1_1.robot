@@ -6,6 +6,7 @@ Resource           ../../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
 Resource           ../../../../../Common/Lib/common_keywords.robot
 Resource           ../../../../../Api/api_access.robot
 Resource           ../../../../../Api/api_danhmuc_hanghoa.robot
+Resource           ../../../../../Api/api_shopee.robot
 
 Suite Setup        Get BearerToken as suite variable    admin
 Test Setup         Check test run condition
@@ -97,6 +98,20 @@ ${ma_sp_tren_KV_2}                          Systemshopee478s4
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                      ${ten_sp_tren_san_2}_KV
     Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá       ${shopee_shop}    ${ten_sp_tren_san_2}
     [Teardown]      run keywords     Xoá hàng hoá KV qua API            ${SKU_sp_tren_san_2}    AND    close browser
+
+[Shopee] Tạo sản phẩm trên sàn có SKU trùng với mã hàng KV
+    [Setup]    Đăng nhập quản lý trên Kiotviet                               ${web_url}              ${account}          ${password}
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
+    Mở menu cập nhật kết nối sàn giao dịch                              ${shopee_shop}
+    Bật tính năng tự động liên kết hàng hoá khi trùng SKU
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
+    Tạo sản phẩm trên sàn shopee Platform SANDBOX                       case 4 test trung sku shopee KV    ${ma_sp_tren_KV_2}     100000    5
+    Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết     case 4 test trung sku shopee KV    ${ten_sp_tren_KV_2}
+    Đi đến 'Danh mục'
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                      ${ten_sp_tren_KV_2}
+    Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá       ${shopee_shop}    case 4 test trung sku shopee KV
+    [Teardown]    Xoá sản phẩm trên sàn shopee Platform SANDBOX     ${shopee_shop}    ${ma_sp_tren_KV_2}
 
 Tạo hàng hoá chạy lần đầu trên môi trường mới
     [Tags]    prepare
