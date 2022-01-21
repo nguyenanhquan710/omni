@@ -73,6 +73,7 @@ Lọc tên shop trên popup kết hàng KV lên Tiki, Lazada, Shopee, Sendo
     ${checkbox_kenh_ban_lien_ket_r}    replace string using regexp    ${checkbox_kenh_ban_lien_ket}    {}    ${ten_shop}
     wait element and click    ${checkbox_kenh_ban_lien_ket_r}
     wait until element is visible     //span[@class="icon-name item-between"][.=" ${ten_shop}"]
+    wait until page finish loading
 
 Liên kết hàng KV lên sàn Tiki, Lazada, Shopee, Sendo
     [Documentation]    có thể nhập tên hoặc mã sku, nên nhập tên vì sàm shopee có hh có nhiều SKU
@@ -158,6 +159,11 @@ Lấy số lượng hàng khách hàng đã đặt
 Click button tạo sản phẩm lên sàn
     wait element and click      ${button_tao_san_pham_tren_san}
     wait until page finish loading
+    FOR    ${i}    IN RANGE    3
+        ${check}    run keyword and return status    wait until element is visible    ${text_box_tim_kiem_nghanh_hang}
+        run keyword if    '${check}'=='False'    click element     ${button_tao_san_pham_tren_san}
+        exit for loop if    ${check}
+    END
 
 Chọn ghành hàng sản phẩm trên sàn
     [Documentation]     Văn Phòng Phẩm > Sổ & Giấy Các Loại > Giấy Mỹ Thuật    hoặc Văn Phòng Phẩm > Bút Các Loại > Bút Chì

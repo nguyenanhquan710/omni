@@ -130,6 +130,7 @@ ${ma_sp_B_tren_KV_2}                        automaphhcase1vsN
     AUTOmphhtrung 3SKU              Auto mp trùng 3 SKU với KV 14agv                auto_test       20000         10000           451
 *** Keywords ***
 Tạo sản phẩm trên KV để xoá hàng hoá
+    run keyword and ignore error       Xoá hàng hoá KV qua API      sp1vsnAutoShopee
     Tạo hàng hoá KV trên trang Danh mục qua API     sp1vsnAutoShopee    Shopee sản phẩm này để xoá    auto_test    20000          10000           999
     set test variable     ${ten_sp_KV_cho_tc_xoa_hh}            Shopee sản phẩm này để xoá
     set test variable     ${ma_hang_sp_KV_cho_tc_xoa_hh}        sp1vsnAutoShopee

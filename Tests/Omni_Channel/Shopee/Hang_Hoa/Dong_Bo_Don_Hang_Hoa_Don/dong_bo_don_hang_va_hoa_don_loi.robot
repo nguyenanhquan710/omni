@@ -25,8 +25,8 @@ Test Setup            Check test run condition
 @{tong_tien_hang}                                               50000
 @{list_so_luong_san_pham_qua_muc_ton}                           20
 #case hoá đơn lỗi
-@{list_ma_SKU_hang_hoa_tren_san_lodate}                         SP000014
-@{list_ten_hang_hoa_tren_san_lodate}                            Chân váy xinh xinh
+@{list_ma_SKU_hang_hoa_tren_san_lodate}                         MK1101
+@{list_ten_hang_hoa_tren_san_lodate}                            hàng thêm mới sốp pi
 @{list_ten_san_pham_tren_KV_lodate}                             Auto lodate tạo hoá đơn lỗi 47891d
 @{list_ma_hang_tren_kv_lodate}                                  lodateInvoices47884a
 @{list_so_luong_san_pham_lodate}                                2

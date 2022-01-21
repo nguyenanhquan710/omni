@@ -20,8 +20,55 @@ ${endpoint_shopee_create_logistics}         /api/v1/logistics/tracking/create
 ${endpoint_shopee_update_logistics}         /api/v1/logistics/update/status
 ${endpoint_shopee_fee}                      /api/v1/orders/income/create
 ${endpaoint_shopee_update_fee}              /api/v1/orders/income/update
+${endpoint_delete_item}                     /api/v1/item/delete
+${endpoint_create_item}                     /api/v1/item/add
+${endpoint_update_item}                     /api/v1/item/update
 
 *** Keywords ***
+Tạo sản phẩm trên sàn shopee Platform SANDBOX
+    [Arguments]    ${input_ten_sp}    ${seller_item_sku}    ${gia_sp}    ${sl_ton_kho}    ${change_image}=no     ${mo_ta_sp}=no
+    [Documentation]    NOTE: Để tên sản phẩm, mô tả sản phẩm bằng tiếng anh, hoặc tiếng việt KHÔNG DẤU; vì để tiếng Việt sẽ lỗi "get signature"
+    ...    Chú ý: do category_id (mỗi nghành hàng sẽ có 1 category_id) đc fix cứng nên muốn đổi ghành hàng thì cần thay đổi category_id và validate riêng.
+    ...    khá phức tạp nên muốn thay đổi ghành hàng và nhóm hàng cần thay đổi tất cả các thông số đi kèm và logistics
+    ...
+    ${image_ulr}    set variable if    '${change_image}'=='no'    https://interactive-examples.mdn.mozilla.net/media/cc0-images/grapefruit-slice-332-332.jpg     ${change_image}
+    ${mo_ta_sp_text}     set variable if    '${mo_ta_sp}'=='no'     Day la san pham KiotViet test shopee tao san pham    ${mo_ta_sp}     #yêu cầu ${mo_ta_sp} > 100 kí tự
+    ${timestamp}=    get timestamp
+    ${partner_key}  Catenate    ${shopee_api_secret_key}
+    ${data}        set variable   {"category_id":102010,"name":"${input_ten_sp}","item_sku": "${seller_item_sku}","description":"${mo_ta_sp_text}, ${mo_ta_sp_text}, ${mo_ta_sp_text}","price":${gia_sp}.0,"stock":${sl_ton_kho},"attributes":[{"attributes_id":0,"value":"FOREVER"}],"images":[{"url":"${image_ulr}"}],"logistics":[{"logistic_id":50010,"size_id":1222,"enabled":true},{"logistic_id":50018,"size_id":1222,"enabled":true}],"weight":2.0,"package_width":5,"package_height":6,"package_length":4,"shopid":${shopee_api_shop_id},"partner_id":${shopee_api_partner_id},"timestamp":${timestamp}}
+    log    ${data}
+    ${sign}=    get signature    ${shopee_api_endpoint}    ${endpoint_create_item}    ${data}   ${partner_key}
+    ${headers}=    Create Dictionary    Authorization=${sign}   Content-Type=application/json
+    Create Session    API    ${shopee_api_endpoint}   verify=True
+    ${resp1}=    Post Request    API   ${endpoint_create_item}   data=${data}    headers=${headers}
+    log    ${resp1.status_code}
+    Log    ${resp1.request.body}
+    Log    ${resp1.json()}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    ${check_msg}    convert to string    ${resp1.json()}
+    should contain    ${check_msg}    Add item success
+    log to console     Add item "${input_ten_sp}" success
+
+Xoá sản phẩm trên sàn shopee Platform SANDBOX
+    [Arguments]    ${shopee_shop_name}      ${item_sku}
+    ${get_item_id}   ${get_parent_item_id}     ${get_item_sku}    Get item id, parent item id and item sku in Shopee by Shopee Product Sku thr API    ${shopee_shop_name}    ${item_sku}
+    run keyword if    '${get_item_id}'=='0' or '${get_parent_item_id}'=='0'    Fail    Sản phẩm có ${item_sku} không tồn tại trên ${shopee_shop_name}
+    ${item_id}    set variable if   '${get_item_id}'=='${get_parent_item_id}'     ${get_item_id}    ${get_parent_item_id}
+    ${timestamp}=    get timestamp
+    ${partner_key}  Catenate    ${shopee_api_secret_key}
+    ${data}        set variable   {"item_id":${item_id},"shopid":${shopee_api_shop_id},"partner_id":${shopee_api_partner_id},"timestamp":${timestamp}}
+    ${sign}=    get signature    ${shopee_api_endpoint}    ${endpoint_delete_item}    ${data}   ${partner_key}
+    ${headers}=    Create Dictionary    Authorization=${sign}   Content-Type=application/json
+    Create Session    API    ${shopee_api_endpoint}   verify=True
+    ${resp1}=    Post Request    API   ${endpoint_delete_item}   data=${data}    headers=${headers}
+    log    ${resp1.status_code}
+    Log    ${resp1.request.body}
+    Log    ${resp1.json()}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    ${check_msg}    convert to string    ${resp1.json()}
+    should contain    ${check_msg}    Delete item success
+    log to console    Delete item "${item_sku}" success
+
 Update các loại phí trả đối tác giao hàng
     [Arguments]    ${orderSn}   ${final_shipping_fee}       ${commission_fee}           ${service_fee}          ${seller_transaction_fee}
                    ...          ${seller_coin_cash_back}    ${buyer_paid_shipping_fee}=0
