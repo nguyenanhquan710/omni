@@ -29,10 +29,11 @@ ${ma_sp_B_tren_KV_2}                        automaphhcase1vsN
 #${ten_san_pham_tren_KV_2}                   Auto mp 1 vs n shoppe 1 hàng khác sku
 #${ma_san_pham_tren_KV_2}                    automaphh1vsn4shy2d
 #case liên kết 1-n
-${ten_sp_shopee_lk_1}                       spshopee1
-${ten_sp_shopee_lk_2}                       spshopee2
-${ten_sp_shopee_lk_3}                       spshopee3
-@{list_sp_shopee_lk}                           ${ten_sp_shopee_lk_1}       ${ten_sp_shopee_lk_2}           ${ten_sp_shopee_lk_3}
+${tab_lien_ket_kenh_ban}                    //span[text()="Liên kết kênh bán"]
+${ten_sp_shopee_lk_1}                       Test_lien_ket_1
+${ten_sp_shopee_lk_2}                       Test_lien_ket_2
+${ten_sp_shopee_lk_3}                       Test_lien_ket_3
+@{list_sp_shopee_lk}                        ${ten_sp_shopee_lk_1}          ${ten_sp_shopee_lk_2}           ${ten_sp_shopee_lk_3}
 *** Test Cases ***
 [Shopee] Liên kết sản phẩm Y tới sản phẩm X đã có liên kết hh với KV
     [Documentation]    1: Hàng X trên KV có mã hàng "123" đã liên kết tới sản phẩm "Z -SKU 345" trên sàn.
@@ -130,11 +131,12 @@ ${ten_sp_shopee_lk_3}                       spshopee3
     [Tags]             KOL-2055
     Đăng nhập quản lý trên Kiotviet                                             ${web_url}      ${account}       ${password}
     Tạo sản phẩm trên KV để liên kết 1-n với hh trên sàn
-    Tạo sản phẩm trên sàn Shopee để liên kết với hh trên KV
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
-    Chọn danh sách hàng liên kết theo tên shop                                  ${shopee_shop}
-    Liên kết 1 sản phẩm trên KV với nhiều sản phẩm trên sàn
+    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn shopee và KV
+    Liên kết 1 sản phẩm trên KV với nhiều sản phẩm trên sàn                     ${ten_sp_KV_de_lien_ket}
+    Đi đến 'Danh mục'
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                              ${ten_sp_KV_de_lien_ket}
 
     [Teardown]      close all browsers
 
@@ -153,28 +155,36 @@ Tạo sản phẩm trên KV để xoá hàng hoá
     set test variable     ${ten_sp_KV_cho_tc_xoa_hh}            Shopee sản phẩm này để xoá
     set test variable     ${ma_hang_sp_KV_cho_tc_xoa_hh}        sp1vsnAutoShopee
 
+Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn shopee và KV
+    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV                      ${ten_sp_shopee_lk_1}
+    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV                      ${ten_sp_shopee_lk_2}
+    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV                      ${ten_sp_shopee_lk_3}
+
 Tạo sản phẩm trên KV để liên kết 1-n với hh trên sàn
     ${rand_str}     generate random string    10
     ${rand_num}     generate random string    8         [NUMBERS]
     set test variable     ${ui_product_code}     ${rand_num}
     ${ten_sp}             catenate     AUTO_NAME_${rand_str}
     Tạo hàng hoá KV trên trang Danh mục qua API    ${ui_product_code}    ${ten_sp}    auto_test    10000    1000    10
-    set global variable        ${ten_sp_KV_de_lien_ket}       ${ten_sp}
+    set test variable          ${ten_sp_KV_de_lien_ket}       ${ten_sp}
+
+Verify liên kết 1-n trên tab Liên kết kênh bán
+    Wait Element And Click    ${tab_lien_ket_kenh_ban}
 
 
-Tạo sản phẩm trên sàn Shopee để liên kết với hh trên KV
-    ${length}      get length    ${list_sp_shopee_lk}
-    ${list_sp_lk_shopee}         Create List
-    FOR    ${i}    IN RANGE    ${length}
-        ${rand_str}     generate random string      10
-        ${rand_num}     generate random string      8       [NUMBERS]
-        ${input_ten_sp}     catenate        LK_AUTO_NAME_${rand_str}
-        ${seller_item_sku}  catenate    LK_AUTO_ITEM_SKU_${rand_num}
-        Tạo sản phẩm trên sàn shopee Platform SANDBOX       ${input_ten_sp}    ${seller_item_sku}    100000000    10
-        log     ${input_ten_sp}
-        append to list      ${list_sp_lk_shopee}     ${input_ten_sp}
-    END
-
+#Tạo sản phẩm trên sàn Shopee để liên kết với hh trên KV
+#    ${length}      get length    ${list_sp_shopee_lk}
+#    ${list_sp_lk_shopee}         Create List
+#    FOR    ${i}    IN RANGE    ${length}
+#        ${rand_str}     generate random string      10
+#        ${rand_num}     generate random string      8       [NUMBERS]
+#        ${input_ten_sp}     catenate        LK_AUTO_NAME_${rand_str}
+#        ${seller_item_sku}  catenate    LK_AUTO_ITEM_SKU_${rand_num}
+#        Tạo sản phẩm trên sàn shopee Platform SANDBOX       ${input_ten_sp}    ${seller_item_sku}    100000000    10
+#        log     ${input_ten_sp}
+#        append to list      ${list_sp_lk_shopee}     ${input_ten_sp}
+#    END
+#    set test variable    ${list_sp_lk_shopee}
 
 Liên kết tay sau khi tìm kiếm sản phẩm trên sàn với sản phẩm KV
     [Arguments]     ${ten_san_pham_kv}
@@ -185,9 +195,10 @@ Liên kết tay sau khi tìm kiếm sản phẩm trên sàn với sản phẩm K
     wait until page finish loading
 
 Liên kết 1 sản phẩm trên KV với nhiều sản phẩm trên sàn
-    FOR    ${i}     IN RANGE        ${list_sp_lk_shopee}
+    [Arguments]    ${ten_san_pham_KV}
+    FOR    ${i}     IN         @{list_sp_shopee_lk}
         Tìm kiếm hàng hóa trên sàn     ${i}
-        Liên kết tay sau khi tìm kiếm sản phẩm trên sàn với sản phẩm KV      ${ten_sp_KV_de_lien_ket}
+        Liên kết tay sau khi tìm kiếm sản phẩm trên sàn với sản phẩm KV         ${ten_san_pham_KV}
     END
 
 
