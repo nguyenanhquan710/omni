@@ -196,9 +196,11 @@ Liên kết tay sau khi tìm kiếm sản phẩm trên sàn với sản phẩm K
 
 Liên kết 1 sản phẩm trên KV với nhiều sản phẩm trên sàn
     [Arguments]    ${ten_san_pham_KV}
+    Chọn danh sách hàng liên kết theo tên shop                                  ${shopee_shop}
     FOR    ${i}     IN         @{list_sp_shopee_lk}
         Tìm kiếm hàng hóa trên sàn     ${i}
         Liên kết tay sau khi tìm kiếm sản phẩm trên sàn với sản phẩm KV         ${ten_san_pham_KV}
+        sleep       5s
     END
 
 
