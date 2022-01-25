@@ -219,7 +219,21 @@ Kiểm tra message đăng bán hàng lên sàn thành công
 Sửa lại tên sản phẩm đăng lên sàn
     [Arguments]   ${ten_san_pham}
     wait element and input text    ${textbox_ten_hh_len_san}    ${ten_san_pham}
+
+Chọn hàng hoá đầu tiên
+    wait element and click    ${checkbox_hh_dau_tien}
+
+Click thao tác
+    mouse over    ${button_thao_tac}
+    ${text}    wait element and get text    ${button_thao_tac}/parent::a/following-sibling::ul
+    [Return]    ${text}
+
+Chọn chức năng trên thao tác
+    [Arguments]      ${ten_thao_tac}
+    ${list_select_thao_tac_n}    replace string using regexp     ${list_select_thao_tac}    {}     ${ten_thao_tac}
+    wait element and click      ${list_select_thao_tac_n}
 *** Variables ***
+${url_hang_hoa_danh_muc}                ${web_url}/#/Products
 ${textbox_ten_hh_len_san}               //input[@ng-model='vm.productPushChannel.name']
 ${button_luu_va_dang_ban}               //a[@ng-enter='vm.saveAndPush()' and text()='Lưu và đăng bán']
 ${label_upload_image}                   //*[@id='file-upload']
@@ -242,7 +256,6 @@ ${textbox_tim_kiem_hang_hoa}            //input[@placeholder='Theo mã, tên hà
 ${radio_chon_lien_ket_kenh_ban}         //h3[@class='leftTitle cursor']/following-sibling::aside//label[.='{}']    #chọn loại hàng goá trên liên kết kênh bán
 ${menu_lien_ket_kenh_ban_box}           //article[@ng-show='channelTypes.length > 0']
 ${table_danh_sach_hang_hoa}             //*[@id='products']
-${url_hang_hoa_danh_muc}                ${web_url}/#/Products
 ${input_tim_kiem_hh}                    //input[@placeholder='Tìm kiếm tên hàng']
 ${label_input_gia_popup}                //label[@class='control-label ng-binding']
 ${textbox_cap_nhat_ten_hang_hoa}        //input[@kv-valid-special-chars='Tên hàng']
@@ -267,3 +280,6 @@ ${textbox_input_hh_tren_san}            //td[@class='tdProductName' and //span[t
 ${table_lien_ket_hh_kv_san}             //*[@id="productMappingGrid"]/div[2]//tr
 ${label_goi_y_hh}                       //p[@class="txtB ng-binding"]
 ${button_close_popup_hh_kv_san}         (//span[@role="presentation"])[last()]
+${checkbox_hh_dau_tien}                 //*[@id="products"]/div[2]//tr[2]/td[2]/label/div
+${button_thao_tac}                      //span[.='Thao tác']
+${list_select_thao_tac}                 //span[.='Thao tác']/parent::a/following-sibling::ul/li/a[contains(text(),' {}')]

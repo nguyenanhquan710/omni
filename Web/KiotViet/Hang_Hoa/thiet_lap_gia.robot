@@ -103,6 +103,40 @@ Xóa hàng hóa trong bảng giá
     ...     click element    ${button_dong_y_popup}
     wait until page finish loading
 
+Chọn bảng giá trong dropdown-list bảng giá
+    [Arguments]                     ${ten_bang_gia}
+    click element                   ${input_them_bo_loc_pricebook}
+    scroll element into view        //div[@class='k-list-scroller']//span[text()='${ten_bang_gia}']
+    click element                   //div[@class='k-list-scroller']//span[text()='${ten_bang_gia}']
+
+Check mặc định hiển thị bảng giá chung
+    Đi đến 'Thiết lập giá'
+    page should contain element     ${tag_bang_gia_chung}
+
+Check bảng giá còn hiệu lực
+    [Arguments]                     ${ten_bang_gia}
+    click element                   ${input_them_bo_loc_pricebook}
+    page should contain element     //span[@ng-class="{txtRed : false}"][text()='${ten_bang_gia}']
+
+Check dropdown-list sắp xếp theo thứ tự alpha beta
+    ${list_A}                       create list
+    ${list_B}                       create list
+    FOR    ${index}     IN RANGE        10
+            ${i}=       Evaluate        ${index} + 1
+            click element                   ${input_them_bo_loc_pricebook}
+            ${check}   run keyword and return status       page should contain element     //ul[@id='multiselectPriceBooks_listbox']//following-sibling::li[@data-offset-index='${i}']/span
+            exit for loop if    '${check}'=='False'
+            ${ten_bang_gia}    get text    //ul[@id='multiselectPriceBooks_listbox']//following-sibling::li[@data-offset-index='${i}']/span
+            append to list    ${list_A}         ${ten_bang_gia}
+    END
+    ${list_B}       copy list       ${list_A}
+    sort list                       ${list_B}
+    lists should be equal           ${list_A}       ${list_B}
+
+#Lấy xpath
+#    [arguments]    ${i}
+#    page should contain                               //ul[@id='multiselectPriceBooks_listbox']//following-sibling::li[@data-offset-index='${i}']
+
 *** Variables ***
 ${url_thiet_lap_gia}                ${web_url}/#/PriceBook
 ${input_tim_kiem_hh}                //input[@placeholder="Tìm kiếm tên hàng"]
@@ -124,3 +158,7 @@ ${input_tim_kiem_ten_hang}          //tr[not(@style='display: none;')]//input[@p
 ${icon_xoa_hang_hoa_dau_tien}       (//a[@title='Xóa']/i)[1]
 ${input_them_hang_hoa}              //input[@placeholder='Thêm hàng hóa vào bảng giá']
 ${input_suggestion}                 //li[@suggestion]
+${tag_bang_gia_chung}               //span[@unselectable='on'][text()='Bảng giá chung']
+
+
+
