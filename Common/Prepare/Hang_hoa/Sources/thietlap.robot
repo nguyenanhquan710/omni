@@ -290,7 +290,7 @@ Create new Other charge by percentage
     log    ${resp3.status_code}
     Should Be Equal As Strings    ${resp3.status_code}    200
 
-Create new user
+Tạo mới người dùng
     [Arguments]    ${ten_ng_dung}    ${ten_dang_nhap}    ${mat_khau}    ${sdt}      ${vai_tro}
     ${get_role_id}    Get role id by role name    ${vai_tro}
     ${data_str}    StringFormat.Format String    {{"User":{{"IsActive":true,"temploc":"","tempw":"","IsShowSumRow":true,"GivenName":"{0}","UserName":"{1}","PlainPassword":"{2}","RetypePassword":"{2}","MobilePhone":"{3}","LocationName":"","WardName":"","Permissions":[{{"RoleId":"{4}","BranchId":{5}}}]}}}}    ${ten_ng_dung}    ${ten_dang_nhap}    ${mat_khau}    ${sdt}
@@ -299,6 +299,18 @@ Create new user
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
     ${resp3}=    Post Request    lolo    /users    data=${data_str}    headers=${headers1}
+    Log    ${resp3.request.body}
+    Log    ${resp3.json()}
+    log    ${resp3.status_code}
+    Should Be Equal As Strings    ${resp3.status_code}    200
+
+Xoá người dùng
+    [Arguments]    ${input_username}
+    ${get_user_id}   Get User ID by UserName    ${input_username}
+    ${data}    set variable    {"CompareUserName":"${input_username}"}
+    ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    ${resp3}=    Delete Request    lolo    /users/${get_user_id}?CompareUserName=${input_username}    data=${data}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
     log    ${resp3.status_code}
