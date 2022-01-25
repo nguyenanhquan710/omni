@@ -34,6 +34,9 @@ ${ten_sp_shopee_lk_1}                       Test_lien_ket_1
 ${ten_sp_shopee_lk_2}                       Test_lien_ket_2
 ${ten_sp_shopee_lk_3}                       Test_lien_ket_3
 @{list_sp_shopee_lk}                        ${ten_sp_shopee_lk_1}          ${ten_sp_shopee_lk_2}           ${ten_sp_shopee_lk_3}
+${xpath_verify_test_lien_ket_1}             //td[contains(text(),'Test_lien_ket_1')]
+${xpath_verify_test_lien_ket_2}             //td[contains(text(),'Test_lien_ket_2')]
+${xpath_verify_test_lien_ket_3}             //td[contains(text(),'Test_lien_ket_3')]
 *** Test Cases ***
 [Shopee] Liên kết sản phẩm Y tới sản phẩm X đã có liên kết hh với KV
     [Documentation]    1: Hàng X trên KV có mã hàng "123" đã liên kết tới sản phẩm "Z -SKU 345" trên sàn.
@@ -137,7 +140,7 @@ ${ten_sp_shopee_lk_3}                       Test_lien_ket_3
     Liên kết 1 sản phẩm trên KV với nhiều sản phẩm trên sàn                     ${ten_sp_KV_de_lien_ket}
     Đi đến 'Danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                              ${ten_sp_KV_de_lien_ket}
-
+    Verify liên kết 1-n trên tab Liên kết kênh bán
     [Teardown]      close all browsers
 
 [Shopee] Tạo sản phẩm trên KV khi chạy TC ở môi trường mới
@@ -169,22 +172,11 @@ Tạo sản phẩm trên KV để liên kết 1-n với hh trên sàn
     set test variable          ${ten_sp_KV_de_lien_ket}       ${ten_sp}
 
 Verify liên kết 1-n trên tab Liên kết kênh bán
-    Wait Element And Click    ${tab_lien_ket_kenh_ban}
-
-
-#Tạo sản phẩm trên sàn Shopee để liên kết với hh trên KV
-#    ${length}      get length    ${list_sp_shopee_lk}
-#    ${list_sp_lk_shopee}         Create List
-#    FOR    ${i}    IN RANGE    ${length}
-#        ${rand_str}     generate random string      10
-#        ${rand_num}     generate random string      8       [NUMBERS]
-#        ${input_ten_sp}     catenate        LK_AUTO_NAME_${rand_str}
-#        ${seller_item_sku}  catenate    LK_AUTO_ITEM_SKU_${rand_num}
-#        Tạo sản phẩm trên sàn shopee Platform SANDBOX       ${input_ten_sp}    ${seller_item_sku}    100000000    10
-#        log     ${input_ten_sp}
-#        append to list      ${list_sp_lk_shopee}     ${input_ten_sp}
-#    END
-#    set test variable    ${list_sp_lk_shopee}
+    Wait Element And Click              ${tab_lien_ket_kenh_ban}
+    sleep    5s
+    page should contain element         ${xpath_verify_test_lien_ket_1}
+    page should contain element         ${xpath_verify_test_lien_ket_2}
+    page should contain element         ${xpath_verify_test_lien_ket_3}
 
 Liên kết tay sau khi tìm kiếm sản phẩm trên sàn với sản phẩm KV
     [Arguments]     ${ten_san_pham_kv}
@@ -196,13 +188,12 @@ Liên kết tay sau khi tìm kiếm sản phẩm trên sàn với sản phẩm K
 
 Liên kết 1 sản phẩm trên KV với nhiều sản phẩm trên sàn
     [Arguments]    ${ten_san_pham_KV}
-    Chọn danh sách hàng liên kết theo tên shop                                  ${shopee_shop}
     FOR    ${i}     IN         @{list_sp_shopee_lk}
+        Chọn danh sách hàng liên kết theo tên shop                                  ${shopee_shop}
         Tìm kiếm hàng hóa trên sàn     ${i}
         Liên kết tay sau khi tìm kiếm sản phẩm trên sàn với sản phẩm KV         ${ten_san_pham_KV}
-        sleep       5s
+        Đóng menu danh sách hàng liên kết
     END
-
 
 Teardown đổi lại mã hàng hoá và xoá liên kết hàng hoá khi trùng SKU
     [Arguments]    ${ten_sp_tren_san}    ${ten_sp_tren_KV}         ${ma_Sku_sp_tren_san}
