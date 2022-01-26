@@ -132,11 +132,6 @@ Check dropdown-list sắp xếp theo thứ tự alpha beta
     ${list_B}       copy list       ${list_A}
     sort list                       ${list_B}
     lists should be equal           ${list_A}       ${list_B}
-
-#Lấy xpath
-#    [arguments]    ${i}
-#    page should contain                               //ul[@id='multiselectPriceBooks_listbox']//following-sibling::li[@data-offset-index='${i}']
-
 *** Variables ***
 ${url_thiet_lap_gia}                ${web_url}/#/PriceBook
 ${input_tim_kiem_hh}                //input[@placeholder="Tìm kiếm tên hàng"]
