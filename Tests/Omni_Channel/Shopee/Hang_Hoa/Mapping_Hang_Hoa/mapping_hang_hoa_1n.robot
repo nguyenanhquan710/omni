@@ -6,6 +6,7 @@ Resource           ../../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
 Resource           ../../../../../Common/Lib/common_keywords.robot
 Resource           ../../../../../Api/api_access.robot
 Resource           ../../../../../Api/api_danhmuc_hanghoa.robot
+Resource           ../../../../../Api/api_shopee.robot
 
 Suite Setup        Get BearerToken as suite variable    admin
 Test Setup         Log skip test condition
@@ -27,7 +28,15 @@ ${ten_sp_B_tren_KV_2}                       Auto mapping hh 1 vs n shoppe case 1
 ${ma_sp_B_tren_KV_2}                        automaphhcase1vsN
 #${ten_san_pham_tren_KV_2}                   Auto mp 1 vs n shoppe 1 hàng khác sku
 #${ma_san_pham_tren_KV_2}                    automaphh1vsn4shy2d
-
+#case liên kết 1-n
+${tab_lien_ket_kenh_ban}                    //span[text()="Liên kết kênh bán"]
+${ten_sp_shopee_lk_1}                       Test_lien_ket_1
+${ten_sp_shopee_lk_2}                       Test_lien_ket_2
+${ten_sp_shopee_lk_3}                       Test_lien_ket_3
+@{list_sp_shopee_lk}                        ${ten_sp_shopee_lk_1}          ${ten_sp_shopee_lk_2}           ${ten_sp_shopee_lk_3}
+${xpath_verify_test_lien_ket_1}             //td[contains(text(),'Test_lien_ket_1')]
+${xpath_verify_test_lien_ket_2}             //td[contains(text(),'Test_lien_ket_2')]
+${xpath_verify_test_lien_ket_3}             //td[contains(text(),'Test_lien_ket_3')]
 *** Test Cases ***
 [Shopee] Liên kết sản phẩm Y tới sản phẩm X đã có liên kết hh với KV
     [Documentation]    1: Hàng X trên KV có mã hàng "123" đã liên kết tới sản phẩm "Z -SKU 345" trên sàn.
@@ -120,6 +129,20 @@ ${ma_sp_B_tren_KV_2}                        automaphhcase1vsN
     Kiểm tra không tồn tại liên kết hàng hoá giữa sản phẩm trên sàn và KV       ${ten_sp_KV_cho_tc_xoa_hh}
     [Teardown]    close all browsers
 
+[Shopee] Liên kết 1-n giữa sản phẩm trên KV và hàng hóa trên sàn
+    [Documentation]    Hàng A trên KV liên kết với 3 hàng hóa trên sàn
+    [Tags]             KOL-2055
+    Đăng nhập quản lý trên Kiotviet                                             ${web_url}      ${account}       ${password}
+    Tạo sản phẩm trên KV để liên kết 1-n với hh trên sàn
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
+    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn shopee và KV
+    Liên kết 1 sản phẩm trên KV với nhiều sản phẩm trên sàn                     ${ten_sp_KV_de_lien_ket}
+    Đi đến 'Danh mục'
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                              ${ten_sp_KV_de_lien_ket}
+    Verify liên kết 1-n trên tab Liên kết kênh bán
+    [Teardown]      close all browsers
+
 [Shopee] Tạo sản phẩm trên KV khi chạy TC ở môi trường mới
     [Documentation]    note: CHỈ CHẠY 1 LẦN Ở shop mới chưa có sản phẩm, nếu đã có sản phẩm trên shop đó rồi TC sẽ fail vì không tạo đc hàng hoá
     [Tags]    prepare    dev    live
@@ -134,6 +157,43 @@ Tạo sản phẩm trên KV để xoá hàng hoá
     Tạo hàng hoá KV trên trang Danh mục qua API     sp1vsnAutoShopee    Shopee sản phẩm này để xoá    auto_test    20000          10000           999
     set test variable     ${ten_sp_KV_cho_tc_xoa_hh}            Shopee sản phẩm này để xoá
     set test variable     ${ma_hang_sp_KV_cho_tc_xoa_hh}        sp1vsnAutoShopee
+
+Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn shopee và KV
+    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV                      ${ten_sp_shopee_lk_1}
+    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV                      ${ten_sp_shopee_lk_2}
+    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV                      ${ten_sp_shopee_lk_3}
+
+Tạo sản phẩm trên KV để liên kết 1-n với hh trên sàn
+    ${rand_str}     generate random string    10
+    ${rand_num}     generate random string    8         [NUMBERS]
+    set test variable     ${ui_product_code}     ${rand_num}
+    ${ten_sp}             catenate     AUTO_NAME_${rand_str}
+    Tạo hàng hoá KV trên trang Danh mục qua API    ${ui_product_code}    ${ten_sp}    auto_test    10000    1000    10
+    set test variable          ${ten_sp_KV_de_lien_ket}       ${ten_sp}
+
+Verify liên kết 1-n trên tab Liên kết kênh bán
+    Wait Element And Click              ${tab_lien_ket_kenh_ban}
+    sleep    5s
+    page should contain element         ${xpath_verify_test_lien_ket_1}
+    page should contain element         ${xpath_verify_test_lien_ket_2}
+    page should contain element         ${xpath_verify_test_lien_ket_3}
+
+Liên kết tay sau khi tìm kiếm sản phẩm trên sàn với sản phẩm KV
+    [Arguments]     ${ten_san_pham_kv}
+    Wait Element And Click    ${textbox_chon_hang_lien_ket}
+    wait element and input text    ${input_chon_hang_lien_ket}    ${ten_san_pham_kv}
+    wait until page finish loading
+    press keys    ${input_chon_hang_lien_ket}    ENTER
+    wait until page finish loading
+
+Liên kết 1 sản phẩm trên KV với nhiều sản phẩm trên sàn
+    [Arguments]    ${ten_san_pham_KV}
+    FOR    ${i}     IN         @{list_sp_shopee_lk}
+        Chọn danh sách hàng liên kết theo tên shop                                  ${shopee_shop}
+        Tìm kiếm hàng hóa trên sàn     ${i}
+        Liên kết tay sau khi tìm kiếm sản phẩm trên sàn với sản phẩm KV         ${ten_san_pham_KV}
+        Đóng menu danh sách hàng liên kết
+    END
 
 Teardown đổi lại mã hàng hoá và xoá liên kết hàng hoá khi trùng SKU
     [Arguments]    ${ten_sp_tren_san}    ${ten_sp_tren_KV}         ${ma_Sku_sp_tren_san}
@@ -202,3 +262,6 @@ Kiểm tra thông tin liên kết kênh bán
     ${results}    wait element and get text    ${table_lien_ket_kenh_ban}
     log    ${results}
     should contains    ${results}    @{check_list}
+
+
+
