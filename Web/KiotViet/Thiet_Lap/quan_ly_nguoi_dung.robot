@@ -2,7 +2,6 @@
 Resource        ../../../Common/Lib/common_web_keywords.robot
 Resource        ../../../Common/Lib/common_kiotviet_keywords.robot
 Resource        ../../../Resources/Environment_Data/Env_Product/${env}.robot
-Library        String.py
 
 *** Keywords ***
 Đi đến 'Quản lý người dùng'
@@ -87,6 +86,7 @@ Lưu cập nhật cho phân quyền
     wait element and click    ${button_cap_nhat_phan_quyen}
     Wait Element And Click    ${button_confirm_yes}
     wait until element is not visible    ${button_confirm_yes}
+    wait until element is visible    ${toast_message}
     element should contain      ${toast_message}            thành công
 
 *** Variables ***

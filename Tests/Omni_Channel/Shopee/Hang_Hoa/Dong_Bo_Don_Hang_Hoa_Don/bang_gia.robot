@@ -46,7 +46,7 @@ Suite Setup           Get BearerToken as suite variable    admin
     Chọn chức năng trên thao tác                                            Xuất file mẫu Shopee
     Kiểm tra popup xuất file theo bảng giá
     Chờ đến khi file đã tải xuống thành công                                ${file_name}
-    [Teardown]     run keywords    xoá người dùng    ${new_user}    AND    close browser
+    [Teardown]     run keywords    xoá người dùng    ${new_user}    AND    close browser    AND    remove file    C:\\Users\\sinhht\\Downloads\\${file_name}
 
 [Shopee] User có quyền xem bảng giá
     [Tags]    shopee    new    dev    live
@@ -71,8 +71,10 @@ Suite Setup           Get BearerToken as suite variable    admin
     Chọn bảng giá để xuất file                                      AutoPricebook
     Kiểm tra popup xuất file theo bảng giá
     Chờ đến khi file đã tải xuống thành công            ${file_name}
-    [Teardown]     run keywords    xoá người dùng    ${new_user}    AND    close browser
+    [Teardown]     run keywords    xoá người dùng    ${new_user}    AND    close browser    AND    remove file    C:\\Users\\sinhht\\Downloads\\${file_name}
 
+test123
+    remove file    C:\\Users\\sinhht\\Downloads\\${file_name}
 
 test
 #    Tạo người dùng mới                                                     Hoàng Thị Sinh          userTest6
@@ -83,7 +85,6 @@ test
     ${text}     get_sheet          Bản đăng tải
     close browser
 
-#    CLOSE BROWSER
 *** Keywords ***
 Kiểm tra người dùng không có quyền Xuất file mẫu Shopee
     ${text}    Click thao tác
