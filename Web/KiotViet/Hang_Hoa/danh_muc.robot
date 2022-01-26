@@ -235,8 +235,10 @@ Chọn chức năng trên thao tác
 
 Chọn bảng giá để xuất file
     [Arguments]    ${ten_bang_gia}
-    wait element and click     ${selectbox_bang_gia}
-    wait element and click    //li[.='${ten_bang_gia}']
+    mouse over    ${dropdown_list_bang_gia}
+    wait element and click    ${dropdown_list_bang_gia}
+    wait until element is visible    //li[@role='option' and .='${ten_bang_gia}']
+    click element using js     //li[@role='option' and .='${ten_bang_gia}']
     wait element and click      ${button_xac_nhan_bang_gia}
     wait until element is not visible     ${button_xac_nhan_bang_gia}
 
@@ -294,6 +296,6 @@ ${button_close_popup_hh_kv_san}         (//span[@role="presentation"])[last()]
 ${checkbox_hh_dau_tien}                //*[@id="products"]/div[2]//tr[2]/td[2]/label/div
 ${button_thao_tac}                      //span[.='Thao tác']
 ${list_select_thao_tac}                 //span[.='Thao tác']/parent::a/following-sibling::ul/li/a[contains(text(),' {}')]
-${selectbox_bang_gia}                   //label[.='Bảng giá']/parent::div//span[@class="k-dropdown-wrap k-state-default"]
-${button_xac_nhan_bang_gia}             //a[@ng-click="onExportProduct()" and text()='Xác nhận']
-${content_import_export}                (//*[@id="importExportContent"])[1]
+${dropdown_list_bang_gia}               //*[@id='export-multi-product-form']/div[1]//span[2]/span
+${button_xac_nhan_bang_gia}             //a[@ng-click='onExportProduct()' and text()='Xác nhận']
+${content_import_export}                (//*[@id='importExportContent'])[1]
