@@ -291,10 +291,11 @@ Create new Other charge by percentage
     Should Be Equal As Strings    ${resp3.status_code}    200
 
 Tạo mới người dùng
-    [Arguments]    ${ten_ng_dung}    ${ten_dang_nhap}    ${mat_khau}    ${sdt}      ${vai_tro}
+    [Arguments]    ${ten_ng_dung}    ${ten_dang_nhap}    ${mat_khau}    ${sdt}      ${vai_tro}    ${branch_name}=default
+    ${branch_id}    set variable if    '${branch_name}'!='default'    ${BRANCH_ID}    get branchid by branchname    ${branch_name}
     ${get_role_id}    Get role id by role name    ${vai_tro}
     ${data_str}    StringFormat.Format String    {{"User":{{"IsActive":true,"temploc":"","tempw":"","IsShowSumRow":true,"GivenName":"{0}","UserName":"{1}","PlainPassword":"{2}","RetypePassword":"{2}","MobilePhone":"{3}","LocationName":"","WardName":"","Permissions":[{{"RoleId":"{4}","BranchId":{5}}}]}}}}    ${ten_ng_dung}    ${ten_dang_nhap}    ${mat_khau}    ${sdt}
-    ...    ${get_role_id}    ${BRANCH_ID}
+    ...    ${get_role_id}    ${branch_id}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}

@@ -11,6 +11,11 @@ Library            ExcelLibrary
 Suite Setup           Get BearerToken as suite variable    admin
 *** Variables ***
 *** Test Cases ***
+Tạo thêm chi nhánh
+        ${get_id_branch}    Get BranchID by BranchName    ${input_ten_branch}
+        ${get_id_promo}     Get Id promotion    ${promotion_code}
+        Create new branch       Nhánh A       1B Yết Kiêu     Hà Nội - Quận Hoàn Kiếm       Phường Cửa Nam        0985632145
+
 [Shopee] User không có quyền xem bảng giá
     [Tags]     shopee    new    dev    live
     Tạo người dùng mới                                                     Hoàng Thị Sinh          userTestA
@@ -73,8 +78,23 @@ Suite Setup           Get BearerToken as suite variable    admin
     Chờ đến khi file đã tải xuống thành công            ${file_name}
     [Teardown]     run keywords    xoá người dùng    ${new_user}    AND    close browser    AND    remove file    C:\\Users\\sinhht\\Downloads\\${file_name}
 
-test123
-    remove file    C:\\Users\\sinhht\\Downloads\\${file_name}
+Check export hàng hoá khi chọn bảng giá của chi nhánh khác
+    Kiểm tra chi nhánh đã được tạo     Chi nhánh A
+    Kiểm tra chi nhánh đã được tạo     Chi nhánh B
+    Tạo bảng giá mới                    Bảng giá AT 1
+    Tạo người dùng mới                                                     Hoàng Thị Sinh          userTestC     Chi nhánh B
+    Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
+    Đi đến 'Quản lý người dùng'
+    Tìm kiếm tên đăng nhập hoặc người dùng                                  ${new_user}
+    Click Phân Quyền
+    Click phân quyền cho Hàng hoá - Danh mục sản phẩm
+    Tích chọn bật chức năng trong Hàng hoá - Danh mục sản phẩm              Xem DS      Xuất file
+    Click phân quyền cho Hàng hoá - Thiết lập giá
+    Tích chọn bật chức năng trong Hàng hoá - Thiết lập giá                  Xem DS      Xuất file
+
+
+Tạo bảng giá mới
+    Tạo bảng giá mới    bảng giá a
 
 test
 #    Tạo người dùng mới                                                     Hoàng Thị Sinh          userTest6
@@ -86,6 +106,18 @@ test
     close browser
 
 *** Keywords ***
+Tạo bảng giá mới
+    [Arguments]    ${ten_bang_gia}
+    ${branch_id}    Get ID của bảng giá qua API    ${ten_bang_gia}
+    run keyword if    ${branch_id}    skip    Bảng giá ${ten_bang_gia} đã tồn tại
+    ...    ELSE    Tạo bảng giá theo tên chi nhánh và discount %     ${ten_bang_gia}    Nhánh A    10
+
+Kiểm tra chi nhánh đã được tạo
+    [Arguments]     ${input_ten_branch}
+    ${check}    ${get_id_branch}    run keyword and ignore error    Get BranchID by BranchName    ${input_ten_branch}
+    run keyword if    '${get_id_branch}'=='0'
+    ...    Create new branch       ${input_ten_branch}       1B Yết Kiêu     Hà Nội - Quận Hoàn Kiếm       Phường Cửa Nam        0985632145
+
 Kiểm tra người dùng không có quyền Xuất file mẫu Shopee
     ${text}    Click thao tác
     should not contain    ${text}    Xuất file mẫu Shopee
@@ -106,10 +138,10 @@ Chờ đến khi file đã tải xuống thành công
     END
 
 Tạo người dùng mới
-    [Arguments]    ${ten_nguoi_dung}    ${ten_dang_nhap}
+    [Arguments]    ${ten_nguoi_dung}    ${ten_dang_nhap}    ${branch_name}=default
     ${sdt}   generate random string    7    [NUMBERS]
     run keyword and ignore error    xoá người dùng   ${ten_dang_nhap}
-    Tạo mới người dùng    ${ten_nguoi_dung}        ${ten_dang_nhap}              123         098${sdt}       Nhân viên thu ngân
+    Tạo mới người dùng    ${ten_nguoi_dung}        ${ten_dang_nhap}              123         098${sdt}       Nhân viên thu ngân    branch_name=${branch_name}
     set test variable    ${new_user}    ${ten_dang_nhap}
 
 Đăng nhập tài khoản mới
