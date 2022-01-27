@@ -92,7 +92,6 @@ Check export hàng hoá khi chọn bảng giá của chi nhánh khác
     Click phân quyền cho Hàng hoá - Thiết lập giá
     Tích chọn bật chức năng trong Hàng hoá - Thiết lập giá                  Xem DS      Xuất file
 
-
 Tạo bảng giá mới
     Tạo bảng giá mới    bảng giá a
 
@@ -109,7 +108,7 @@ test
 Tạo bảng giá mới
     [Arguments]    ${ten_bang_gia}
     ${branch_id}    Get ID của bảng giá qua API    ${ten_bang_gia}
-    run keyword if    ${branch_id}    skip    Bảng giá ${ten_bang_gia} đã tồn tại
+    run keyword if    ${branch_id}    LOG    Bảng giá ${ten_bang_gia} đã tồn tại
     ...    ELSE    Tạo bảng giá theo tên chi nhánh và discount %     ${ten_bang_gia}    Nhánh A    10
 
 Kiểm tra chi nhánh đã được tạo
