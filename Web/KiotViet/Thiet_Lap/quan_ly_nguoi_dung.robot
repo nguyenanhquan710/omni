@@ -53,14 +53,6 @@ Tích chọn bật chức năng trong Hàng hoá - Danh mục sản phẩm
         run keyword if    '${check}'=='True'    click element    ${checkbox_tinh_nang_not_click}
     END
 
-Tích chọn tắt chức năng trong Hàng hoá - Danh mục sản phẩm
-    [Arguments]  @{tinh_nang}
-    FOR    ${i}    IN   @{tinh_nang}
-        ${checkbox_tinh_nang_click}      replace string using regexp    ${checkbox_hh_danh_muc_sp_active}    {}    ${i}
-        ${check}    run keyword and return status    page should contain element    ${checkbox_tinh_nang_click}
-        run keyword if    '${check}'=='True'    click element    ${checkbox_tinh_nang_click}
-    END
-
 Click phân quyền cho Hàng hoá - Thiết lập giá
     ${check}    run keyword and return status    page should contain element    ${label_hh_thiet_lap_gia}/preceding-sibling::a[@class="k-minus"]
     run keyword if    '${check}'=='False'    wait element and click    ${label_hh_thiet_lap_gia}

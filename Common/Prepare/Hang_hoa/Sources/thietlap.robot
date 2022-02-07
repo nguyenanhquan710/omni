@@ -11,8 +11,6 @@ Resource          ../../../../Api/api_nha_cung_cap.robot
 Resource          ../../../../Api/api_doi_tac_giaohang.robot
 Resource          ../../../../Api/api_khachhang.robot
 Resource          ../../../../Api/api_thietlap.robot
-Resource          ../../../core/share/computation.robot
-Resource          ../../../core/share/list_dictionary.robot
 Library           DateTime
 Resource          hanghoa.robot
 
