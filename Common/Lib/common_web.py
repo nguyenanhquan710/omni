@@ -25,8 +25,6 @@ def start_chrome_browser(url):
     options.add_argument("--ignore-certificate-errors")
     prefs = {'download.default_directory': 'C:\\auto_download'}
     options.add_experimental_option('prefs', prefs)
-    options.add_experimental_option( 'prefs', { 'credentials_enable_service': False, 'profile': { 'password_manager_enabled': False } } )
-    options.add_experimental_option("excludeSwitches", ["enable-automation"])
     sl.create_webdriver('Chrome', options=options, executable_path=get_driver_path())
     sl.go_to(url)
 
