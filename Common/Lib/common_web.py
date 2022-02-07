@@ -23,8 +23,10 @@ def start_chrome_browser(url):
     options.add_experimental_option('excludeSwitches', ['enable-logging'])
     options.add_argument("--start-maximized")
     options.add_argument("--ignore-certificate-errors")
-    options.add_argument("--browser.download.folderList=2")
-    options.add_argument("--browser.download.dir=C:/auto_download")
+    prefs = {'download.default_directory': 'C:\\auto_download'}
+    options.add_experimental_option('prefs', prefs)
+    options.add_experimental_option( 'prefs', { 'credentials_enable_service': False, 'profile': { 'password_manager_enabled': False } } )
+    options.add_experimental_option("excludeSwitches", ["enable-automation"])
     sl.create_webdriver('Chrome', options=options, executable_path=get_driver_path())
     sl.go_to(url)
 
