@@ -23,6 +23,8 @@ def start_chrome_browser(url):
     options.add_experimental_option('excludeSwitches', ['enable-logging'])
     options.add_argument("--start-maximized")
     options.add_argument("--ignore-certificate-errors")
+    options.add_argument("--browser.download.folderList=2")
+    options.add_argument("--browser.download.dir=C:/auto_download")
     sl.create_webdriver('Chrome', options=options, executable_path=get_driver_path())
     sl.go_to(url)
 

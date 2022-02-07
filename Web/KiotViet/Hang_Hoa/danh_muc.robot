@@ -245,6 +245,7 @@ Chọn bảng giá để xuất file
 Popup Xử lý thiết lập, Import, xuất file, thanh toán
     ${text}    wait element and get text    ${content_import_export}
     [Return]    ${text}
+
 *** Variables ***
 ${url_hang_hoa_danh_muc}                ${web_url}/#/Products
 ${textbox_ten_hh_len_san}               //input[@ng-model='vm.productPushChannel.name']
@@ -299,3 +300,4 @@ ${list_select_thao_tac}                 //span[.='Thao tác']/parent::a/followin
 ${dropdown_list_bang_gia}               //*[@id='export-multi-product-form']/div[1]//span[2]/span
 ${button_xac_nhan_bang_gia}             //a[@ng-click='onExportProduct()' and text()='Xác nhận']
 ${content_import_export}                (//*[@id='importExportContent'])[1]
+

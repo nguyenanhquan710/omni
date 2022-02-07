@@ -10,6 +10,7 @@ Resource           ../../../../../Web/KiotViet/Thiet_Lap/quan_ly_nguoi_dung.robo
 Library            ExcelLibrary
 Suite Setup           Get BearerToken as suite variable    admin
 *** Variables ***
+${listbox_shopee_price_info}            (//ul[@aria-live="polite"])[last()]
 *** Test Cases ***
 Tạo thêm chi nhánh
         ${get_id_branch}    Get BranchID by BranchName    ${input_ten_branch}
@@ -79,10 +80,10 @@ Tạo thêm chi nhánh
     [Teardown]     run keywords    xoá người dùng    ${new_user}    AND    close browser    AND    remove file    C:\\Users\\sinhht\\Downloads\\${file_name}
 
 Check export hàng hoá khi chọn bảng giá của chi nhánh khác
-    Kiểm tra chi nhánh đã được tạo     Chi nhánh A
-    Kiểm tra chi nhánh đã được tạo     Chi nhánh B
-    Tạo bảng giá mới                    Bảng giá AT 1
-    Tạo người dùng mới                                                     Hoàng Thị Sinh          userTestC     Chi nhánh B
+    Kiểm tra chi nhánh đã được tạo                                          Chi nhánh A
+    Kiểm tra chi nhánh đã được tạo                                          Chi nhánh B
+    Tạo bảng giá mới                                                        Bảng giá AT 1
+    Tạo người dùng mới                                                      Hoàng Thị Sinh          userTestC     Chi nhánh B
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Quản lý người dùng'
     Tìm kiếm tên đăng nhập hoặc người dùng                                  ${new_user}
@@ -91,9 +92,18 @@ Check export hàng hoá khi chọn bảng giá của chi nhánh khác
     Tích chọn bật chức năng trong Hàng hoá - Danh mục sản phẩm              Xem DS      Xuất file
     Click phân quyền cho Hàng hoá - Thiết lập giá
     Tích chọn bật chức năng trong Hàng hoá - Thiết lập giá                  Xem DS      Xuất file
+    Lưu cập nhật cho phân quyền
+    Click đăng xuất tài khoản
+    Đăng nhập tài khoản mới                                         ${new_user}     ${password}
+    Đi đến 'Danh mục'
+    Chọn hàng hoá đầu tiên
+    Click thao tác
+    Chọn chức năng trên thao tác                                    Xuất file mẫu Shopee
+    Kiểm tra không có tên bảng giá trong Xuất file hh mẫu Shopee    Bảng giá AT 1
+    close browser
 
 Tạo bảng giá mới
-    Tạo bảng giá mới    bảng giá a
+    Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
 
 test
 #    Tạo người dùng mới                                                     Hoàng Thị Sinh          userTest6
@@ -105,6 +115,14 @@ test
     close browser
 
 *** Keywords ***
+Kiểm tra không có tên bảng giá trong Xuất file hh mẫu Shopee
+    [Arguments]    @{list_ten_bang_gia_shopee}
+    mouse over    ${dropdown_list_bang_gia}
+    wait element and click    ${dropdown_list_bang_gia}
+    wait until element is visible    //li[.='Bảng giá chung']
+    ${text}     wait element and get text    ${listbox_shopee_price_info}
+    should not contains    @{list_ten_bang_gia_shopee}
+
 Tạo bảng giá mới
     [Arguments]    ${ten_bang_gia}
     ${branch_id}    Get ID của bảng giá qua API    ${ten_bang_gia}
@@ -149,3 +167,5 @@ Tạo người dùng mới
     Nhập 'Mật khẩu'         ${mat_khau}
     Đăng nhập quản lý
     Wait until page finish loading
+    ${check}    ${none}    run keyword and ignore error    wait element and click     ${button_xem_ngay}
+    run keyword if    '${check}'=='PASS'    Wait until page finish loading
