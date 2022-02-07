@@ -12,11 +12,6 @@ Suite Setup           Get BearerToken as suite variable    admin
 *** Variables ***
 ${listbox_shopee_price_info}            (//ul[@aria-live="polite"])[last()]
 *** Test Cases ***
-Tạo thêm chi nhánh
-        ${get_id_branch}    Get BranchID by BranchName    ${input_ten_branch}
-        ${get_id_promo}     Get Id promotion    ${promotion_code}
-        Create new branch       Nhánh A       1B Yết Kiêu     Hà Nội - Quận Hoàn Kiếm       Phường Cửa Nam        0985632145
-
 [Shopee] User không có quyền xem bảng giá
     [Tags]     shopee    new    dev    live
     Tạo người dùng mới                                                     Hoàng Thị Sinh          userTestA
@@ -52,13 +47,13 @@ Tạo thêm chi nhánh
     Chọn chức năng trên thao tác                                            Xuất file mẫu Shopee
     Kiểm tra popup xuất file theo bảng giá
     Chờ đến khi file đã tải xuống thành công                                ${file_name}
-    [Teardown]     run keywords    xoá người dùng    ${new_user}    AND    close browser    AND    remove file    C:\\Users\\sinhht\\Downloads\\${file_name}
+    [Teardown]     run keywords    xoá người dùng    ${new_user}    AND    close browser    AND    remove file    C:\\auto_download\\${file_name}
 
 [Shopee] User có quyền xem bảng giá
     [Tags]    shopee    new    dev    live
     Tạo người dùng mới                                                     Hoàng Thị Sinh          userTestB
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
-    #case 1 user có quyền xem bản giá
+    ##case 1 user có quyền xem bản giá
     Đi đến 'Quản lý người dùng'
     Tìm kiếm tên đăng nhập hoặc người dùng                                  ${new_user}
     Click Phân Quyền
@@ -68,52 +63,69 @@ Tạo thêm chi nhánh
     Tích chọn bật chức năng trong Hàng hoá - Thiết lập giá                  Xem DS      Xuất file
     Lưu cập nhật cho phân quyền
     Click đăng xuất tài khoản
-    Đăng nhập tài khoản mới                                         ${new_user}     ${password}
+    Đăng nhập tài khoản mới                                                 ${new_user}     ${password}
     Đi đến 'Danh mục'
     Chọn hàng hoá đầu tiên
     Click thao tác
-    Chọn chức năng trên thao tác                                    Xuất file mẫu Shopee
+    Chọn chức năng trên thao tác                                            Xuất file mẫu Shopee
     #check hiển thị chọn Bảng giá
-    Chọn bảng giá để xuất file                                      AutoPricebook
+    Chọn bảng giá để xuất file                                          AutoPricebook
     Kiểm tra popup xuất file theo bảng giá
     Chờ đến khi file đã tải xuống thành công            ${file_name}
-    [Teardown]     run keywords    xoá người dùng    ${new_user}    AND    close browser    AND    remove file    C:\\Users\\sinhht\\Downloads\\${file_name}
+    [Teardown]     run keywords    xoá người dùng    ${new_user}    AND    close browser    AND    remove file    C:\\auto_download\\${file_name}
 
-Check export hàng hoá khi chọn bảng giá của chi nhánh khác
+[Shopee] Check export hàng hoá khi chọn bảng giá của chi nhánh khác và Sửa phạm vi bảng giá
+#    [Tags]    shopee    new    dev    live
     Kiểm tra chi nhánh đã được tạo                                          Chi nhánh A
     Kiểm tra chi nhánh đã được tạo                                          Chi nhánh B
-    Tạo bảng giá mới                                                        Bảng giá AT 1
-    Tạo người dùng mới                                                      Hoàng Thị Sinh          userTestC     Chi nhánh B
+    Tạo bảng giá mới                                                        Bảng giá AT 1       Chi nhánh A
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
+    ### đổi phạm vi bảng giá từ chi nhánh A -> B
+    Đi đến 'Thiết lập giá'
+    Xóa bộ lọc bảng giá                                                     Bảng giá chung
+    Chọn bảng giá trong dropdown-list bảng giá                              Bảng giá AT 1
+    click sửa bảng giá
+    Click phạm vi áp dụng
+    Xoá chi nhánh tại sửa bảng giá
+    Chọn chi nhánh tại sửa bảng giá                                         Chi nhánh B
+    Lưu thông tin sửa bảng giá
+    #CÀI ĐẶT người dùng có quyền ở chi nhánh A
+    Tạo người dùng mới                                                      Hoàng Thị Sinh          userTestC     Chi nhánh A
     Đi đến 'Quản lý người dùng'
     Tìm kiếm tên đăng nhập hoặc người dùng                                  ${new_user}
     Click Phân Quyền
+    Chọn phân quyền Chi nhánh                                               Chi nhánh A
     Click phân quyền cho Hàng hoá - Danh mục sản phẩm
     Tích chọn bật chức năng trong Hàng hoá - Danh mục sản phẩm              Xem DS      Xuất file
     Click phân quyền cho Hàng hoá - Thiết lập giá
     Tích chọn bật chức năng trong Hàng hoá - Thiết lập giá                  Xem DS      Xuất file
     Lưu cập nhật cho phân quyền
+    #Kiểm tra người dùng không xem được bảng giá 'Bảng giá AT 1' tại chi nhánh A
     Click đăng xuất tài khoản
-    Đăng nhập tài khoản mới                                         ${new_user}     ${password}
+    Đăng nhập tài khoản mới                                                 ${new_user}     ${password}
     Đi đến 'Danh mục'
     Chọn hàng hoá đầu tiên
     Click thao tác
-    Chọn chức năng trên thao tác                                    Xuất file mẫu Shopee
-    Kiểm tra không có tên bảng giá trong Xuất file hh mẫu Shopee    Bảng giá AT 1
-    close browser
+    Chọn chức năng trên thao tác                                            Xuất file mẫu Shopee
+    Kiểm tra không có tên bảng giá trong Xuất file hh mẫu Shopee            Bảng giá AT 1
+    #đăng nhập người dùng có quyền ở chi nhánh B, người dùng xem được bảng giá 'Bảng giá AT 1'
 
-Tạo bảng giá mới
+    [Teardown]    close browser
+
+Sửa phạm vi bảng giá
+
+    Tạo bảng giá mới                                                        Bảng giá AT 1     #MẶC ĐỊNH Ở CHI NHÁNH TT
+    Kiểm tra chi nhánh đã được tạo                                          Chi nhánh A
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
-
-test
-#    Tạo người dùng mới                                                     Hoàng Thị Sinh          userTest6
-    ${date}    Get Current Date
-    ${date}    convert date    ${date}    result_format=%d%m%Y
-    open excel document    C:\\Users\\sinhht\\Downloads\\Product_SaleChannel_KV26012022-151701-637.xlsx    doc1
-    ${a}    read_excel_cell    6    2    Bản đăng tải
-    ${text}     get_sheet          Bản đăng tải
-    close browser
-
+    Đi đến 'Thiết lập giá'
+    Xóa bộ lọc bảng giá                                                     Bảng giá chung
+    Chọn bảng giá trong dropdown-list bảng giá                              Bảng giá AT 1
+    click sửa bảng giá
+    Click phạm vi áp dụng
+    Xoá chi nhánh tại sửa bảng giá
+    Chọn chi nhánh tại sửa bảng giá                                         Chi nhánh A
+    Lưu thông tin sửa bảng giá
+    [Teardown]    CLOSE BROWSER
 *** Keywords ***
 Kiểm tra không có tên bảng giá trong Xuất file hh mẫu Shopee
     [Arguments]    @{list_ten_bang_gia_shopee}
@@ -124,10 +136,12 @@ Kiểm tra không có tên bảng giá trong Xuất file hh mẫu Shopee
     should not contains    @{list_ten_bang_gia_shopee}
 
 Tạo bảng giá mới
-    [Arguments]    ${ten_bang_gia}
+    [Arguments]    ${ten_bang_gia}     ${input_brand_name}=default
+    ${none}    ${get_br_name}    run keyword and ignore error    get current branch name
+    ${brand_name}    set variable if    '${input_brand_name}'!='default'    ${get_br_name}    ${input_brand_name}
     ${branch_id}    Get ID của bảng giá qua API    ${ten_bang_gia}
     run keyword if    ${branch_id}    LOG    Bảng giá ${ten_bang_gia} đã tồn tại
-    ...    ELSE    Tạo bảng giá theo tên chi nhánh và discount %     ${ten_bang_gia}    Nhánh A    10
+    ...    ELSE    Tạo bảng giá theo tên chi nhánh và discount %     ${ten_bang_gia}    ${brand_name}    10
 
 Kiểm tra chi nhánh đã được tạo
     [Arguments]     ${input_ten_branch}
@@ -148,10 +162,10 @@ Kiểm tra popup xuất file theo bảng giá
 Chờ đến khi file đã tải xuống thành công
     [Arguments]    ${file_name}
     FOR    ${i}    IN RANGE    3
-        ${check}    run keyword and return status    file should exist    C:\\Users\\sinhht\\Downloads\\${file_name}
+        ${check}    run keyword and return status    file should exist    C:\\auto_download\\${file_name}
         run keyword if    '${check}'=='False'    sleep    10s
         exit for loop if    ${check}
-        run keyword if    '${i}'==2    fail      "${file_name}" tải xuống không thành công
+        run keyword if    '${i}'=='2'    fail      "${file_name}" tải xuống không thành công
     END
 
 Tạo người dùng mới

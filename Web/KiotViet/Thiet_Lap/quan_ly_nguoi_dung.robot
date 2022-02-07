@@ -11,7 +11,7 @@ Resource        ../../../Resources/Environment_Data/Env_Product/${env}.robot
 Tìm kiếm tên đăng nhập hoặc người dùng
     [Arguments]     ${ten_nguoi_dung}
     wait element and input text    ${textbox_tim_ten_dang_nhap}     ${ten_nguoi_dung}
-    press keys    ${textbox_tim_ten_dang_nhap}    ENTER
+    press keys     ${textbox_tim_ten_dang_nhap}    ENTER
     Wait until page finish loading
     ${check}    run keyword and return status   wait until element is visible    //strong[.='${ten_nguoi_dung}']
     run keyword if    '${check}'=='False'     FAIL    Người dùng hoặc tên đăng nhập không tồn tại
@@ -81,6 +81,12 @@ Lưu cập nhật cho phân quyền
     wait until element is visible    ${toast_message}
     element should contain      ${toast_message}            thành công
 
+Chọn phân quyền Chi nhánh
+    [Arguments]    ${ten_chi_nhanh}
+    ${label_chon_chi_nhanh_r}    replace string using regexp    ${label_chon_chi_nhanh}    {}    ${ten_chi_nhanh}
+    wait element and click     ${label_chon_chi_nhanh_r}
+    wait until element is visible     ${textbox_check_phan_quyen}
+
 *** Variables ***
 ${url_quan_ly_nguoi_dung}                           ${web_url}/#/Users/
 ${textbox_tim_ten_dang_nhap}                        //input[@placeholder='Tên đăng nhập, người dùng']
@@ -97,3 +103,5 @@ ${checkbox_hh_danh_muc_sp_not_active}               //label[text()='Danh mục s
 ${label_hh_thiet_lap_gia}                           //h3[.='Hàng hóa']/parent::div//label[.='Thiết lập giá']
 ${checkbox_hh_thiet_lap_gia_active}                 //label[text()='Thiết lập giá']//following-sibling::*//input[contains(@class,'ng-not-empty')]/following-sibling::label[text()='{}']
 ${checkbox_hh_thiet_lap_gia_not_active}             //label[text()='Thiết lập giá']//following-sibling::*//input[contains(@class,'ng-empty')]/following-sibling::label[text()='{}']
+${label_chon_chi_nhanh}                             //li[@ng-repeat='b in branchs'][text()=' {} ']
+${textbox_check_phan_quyen}                         //div[text()='Không phân quyền cho chi nhánh này']|//h3[.='Giao dịch']/parent::div//label[.='Đặt hàng']

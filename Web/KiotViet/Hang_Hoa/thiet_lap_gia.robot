@@ -132,6 +132,28 @@ Check dropdown-list sắp xếp theo thứ tự alpha beta
     ${list_B}       copy list       ${list_A}
     sort list                       ${list_B}
     lists should be equal           ${list_A}       ${list_B}
+
+Click sửa bảng giá
+    wait element and click    ${button_edit_price_book}
+    wait until element is visible    ${tabbut_pham_vi_ap_dung}
+
+Click phạm vi áp dụng
+    wait element and click    ${tabbut_pham_vi_ap_dung}
+
+Xoá chi nhánh tại sửa bảng giá
+    wait element and click    ${button_close_branch_edit}
+
+Chọn chi nhánh tại sửa bảng giá
+    [Arguments]    ${ten_chi_nhanh}
+    wait element and click              ${listbox_edit_branch}
+    wait element and input text         ${listbox_edit_branch}/input    ${ten_chi_nhanh}
+    wait until element is visible       (//li[.='${ten_chi_nhanh}'])[last()]
+    press keys                          ${listbox_edit_branch}/input    ENTER
+
+Lưu thông tin sửa bảng giá
+    wait element and click    ${button_luu_bang_gia}
+    wait until element is not visible    ${button_luu_bang_gia}
+
 *** Variables ***
 ${url_thiet_lap_gia}                ${web_url}/#/PriceBook
 ${input_tim_kiem_hh}                //input[@placeholder="Tìm kiếm tên hàng"]
@@ -154,6 +176,11 @@ ${icon_xoa_hang_hoa_dau_tien}       (//a[@title='Xóa']/i)[1]
 ${input_them_hang_hoa}              //input[@placeholder='Thêm hàng hóa vào bảng giá']
 ${input_suggestion}                 //li[@suggestion]
 ${tag_bang_gia_chung}               //span[@unselectable='on'][text()='Bảng giá chung']
+${button_edit_price_book}           //a[@ng-click='EditPriceBook()']
+${tabbut_pham_vi_ap_dung}           //a[.='Phạm vi áp dụng']
+${button_close_branch_edit}         //label[text()='Chi nhánh']/ancestor::aside/following-sibling::div//span[@class="k-icon k-i-close"]
+${listbox_edit_branch}              //label[text()='Chi nhánh']/ancestor::aside/following-sibling::div//div[@class="k-multiselect-wrap k-floatwrap"]
+${button_luu_bang_gia}              //a[@ng-click="savePriceBook()"][text()='Lưu (F9)']
 
 
 

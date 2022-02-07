@@ -34,6 +34,10 @@ def start_chrome_headless_browser(url):
     # print cur_dir
     options = webdriver.ChromeOptions()
     options.add_experimental_option('excludeSwitches', ['enable-logging'])
+    prefs = {'download.default_directory': 'C:\\auto_download', 'credentials_enable_service': False,
+             'profile': {'password_manager_enabled': False}}
+    options.add_experimental_option('prefs', prefs)
+    options.add_experimental_option("excludeSwitches", ["enable-automation"])
     options.add_argument("--no-sandbox")
     options.add_argument("--headless")
     options.add_argument("--disable-dev-shm-usage")
@@ -41,10 +45,6 @@ def start_chrome_headless_browser(url):
     # options.add_argument("--start-maximized")
     options.add_argument("--ignore-certificate-errors")
     options.add_argument("--window-size=1920,1080")
-    prefs = {'download.default_directory': 'C:\\auto_download', 'credentials_enable_service': False,
-             'profile': {'password_manager_enabled': False}}
-    options.add_experimental_option('prefs', prefs)
-    options.add_experimental_option("excludeSwitches", ["enable-automation"])
     # sl.create_webdriver("Chrome", options=options, executable_path=get_driver_path())
     sl.create_webdriver("Remote", options=options, command_executor="http://192.168.59.58:9595/wd/hub")
     sl.go_to(url)
