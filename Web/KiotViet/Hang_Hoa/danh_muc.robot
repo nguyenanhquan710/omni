@@ -101,6 +101,12 @@ Click button xoá hàng hoá trên danh mục
     wait element and click    ${button_confirm_delete_hh}
     #//div[@class="toast-message"][.='Xóa hàng hóa: PIB10007 thành công']
 
+Xóa hàng hóa theo tên sản phẩm
+    [Arguments]    ${ten_san_pham}
+    Đi đến 'Danh mục'
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá    ${ten_san_pham}
+    Click button xoá hàng hoá trên danh mục
+
 Thông tin liên kết kênh bán trên trang danh mục hàng hoá
     [Documentation]    lấy thông tin trên Liên kết kênh bán tại trang Hàng hoá -> danh mục
     [Arguments]     ${ten_kenh_ban}

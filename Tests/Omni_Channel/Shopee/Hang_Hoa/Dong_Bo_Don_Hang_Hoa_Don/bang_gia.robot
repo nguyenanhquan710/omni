@@ -37,7 +37,7 @@ Check export hàng hóa không thuộc bảng giá đang được chọn
     Chọn hàng hóa theo tên hàng hóa                           Hàng này thuộc bảng giá b
     Xuất file mẫu Shopee                                      bảng giá a
     Lấy tên file excel tải về
-    Đọc file download                                         C:/Users/quan.na3/Downloads/${ten_file}.xlsx      Bản đăng tải
+    Đọc file download                                         C:\\auto_download\\${ten_file}.xlsx      Bản đăng tải
     Check export hàng hóa không thuộc bảng giá được chọn
 
 Check case xóa bảng giá trong combobox

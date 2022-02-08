@@ -54,11 +54,8 @@ Sửa giá trị bảng giá và verify update bảng giá
     [Arguments]     ${ten_bang_gia}
     Wait Element And Click    ${button_sua_bang_gia}
     Wait Element And Click    ${tab_thiet_lap_nang_cao}
-    Click element and wait    //span[text()='---Chọn bảng giá---']          ${option_gia_von}
-#    Wait Element And Click    //label[text()='Giá bán =']/following-sibling::div//span[text()='select']
-#    mouse over                ${option_gia_von}
-#    wait until element is visible    //ul[@id='ParrentPriceBook_listbox']
-#    select from list by index       //ul[@id='ParrentPriceBook_listbox']        1
+    Wait until page finish loading
+    Click element using JS    //span[text()='---Chọn bảng giá---']
     Wait Element And Click    ${option_gia_von}
     input text    ${input_gia_ban_thay_doi}      50
     Wait Element And Click    ${button_%}

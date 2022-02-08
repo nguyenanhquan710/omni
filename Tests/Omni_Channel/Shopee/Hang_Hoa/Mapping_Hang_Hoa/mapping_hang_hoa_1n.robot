@@ -148,6 +148,7 @@ ${button_them_lien_ket}                     //i[@class='fas fa-plus']
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                              ${ten_sp_KV_de_lien_ket}
     Liên kết 1 sản phẩm trên KV với nhiều sản phẩm trên sàn shopee
     Verify liên kết 1-n trên tab Liên kết kênh bán                              ${ten_sp_KV_de_lien_ket}
+    Xóa hàng hóa theo tên sản phẩm                                              ${ten_sp_KV_de_lien_ket}
     [Teardown]      close all browsers
 
 [Shopee] Tạo sản phẩm trên KV khi chạy TC ở môi trường mới
