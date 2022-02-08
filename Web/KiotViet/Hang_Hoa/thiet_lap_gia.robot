@@ -8,6 +8,66 @@ Resource        ../../../Resources/Environment_Data/Env_Product/${env}.robot
     go to    ${url_thiet_lap_gia}
     wait until page finish loading
 
+Thêm bảng giá
+    [Arguments]    ${ten_bang_gia}
+    Đi đến 'Thiết lập giá'
+    wait element and click    ${button_them_bang_gia}
+    input text    ${input_them_bang_gia}      ${ten_bang_gia}
+    click element      ${button_luu}
+
+Kiểm tra tồn tại tên bảng giá trong combobox
+    [Arguments]    ${ten_bang_gia}
+    click element                   ${input_combobox}
+    page should contain element    //ul[@id='multiselectPriceBooks_listbox']//span[text()='${ten_bang_gia}']
+
+Xóa bảng giá
+    [Arguments]    ${ten_bang_gia}
+    Đi đến 'Thiết lập giá'
+    wait element and click    ${button_xoa_bang_gia_duy_nhat}
+    wait element and click    ${input_combobox}
+    scroll element into view         //ul[@id='multiselectPriceBooks_listbox']//span[text()='${ten_bang_gia}']
+    wait element and click           //ul[@id='multiselectPriceBooks_listbox']//span[text()='${ten_bang_gia}']
+    Mở thiết lập sửa bảng giá
+    wait element and click    ${button_xoa_bang_gia}
+    wait element and click    ${button_dong_y_popup}
+
+Verify bảng giá đã được xóa
+    [Arguments]    ${ten_bang_gia}
+    click element    ${input_combobox}
+    page should not contain element    ${ten_bang_gia}
+
+Clear Text Field
+  [Arguments]  ${inputField}
+  press keys  ${inputField}  CTRL+a+BACKSPACE
+
+Sửa tên bảng giá và verify update bảng giá trong combobox
+    [Arguments]    ${ten_bang_gia}
+    Wait Element And Click    ${button_sua_bang_gia}
+    wait until element is visible    ${input_ten_bang_gia}
+    Clear Text Field    ${input_ten_bang_gia}
+    input text    ${input_ten_bang_gia}     ${ten_bang_gia}
+    Wait Element And Click      ${button_luu}
+    Wait Element And Click      ${input_combobox}
+    page should contain element    //ul[@id='multiselectPriceBooks_listbox']//span[text()='${ten_bang_gia}']
+
+Sửa giá trị bảng giá và verify update bảng giá
+    [Arguments]     ${ten_bang_gia}
+    Wait Element And Click    ${button_sua_bang_gia}
+    Wait Element And Click    ${tab_thiet_lap_nang_cao}
+    Click element and wait    //span[text()='---Chọn bảng giá---']          ${option_gia_von}
+#    Wait Element And Click    //label[text()='Giá bán =']/following-sibling::div//span[text()='select']
+#    mouse over                ${option_gia_von}
+#    wait until element is visible    //ul[@id='ParrentPriceBook_listbox']
+#    select from list by index       //ul[@id='ParrentPriceBook_listbox']        1
+    Wait Element And Click    ${option_gia_von}
+    input text    ${input_gia_ban_thay_doi}      50
+    Wait Element And Click    ${button_%}
+    Wait Element And Click    ${button_luu}
+    Wait Element And Click    ${button_sua_bang_gia}
+    Wait Element And Click    ${tab_thiet_lap_nang_cao}
+    page should contain element    //span[@class='k-input ng-scope' and text()='Giá vốn']
+    Wait Element And Click    ${button_bo_qua}
+
 Tìm kiếm hàng hóa
     [Arguments]    ${ten_hang_hoa}
     input text     ${input_tim_kiem_hh}       ${ten_hang_hoa}
@@ -35,6 +95,7 @@ Thêm bộ lọc bảng giá
 Mở thiết lập sửa bảng giá
     click element    ${button_sua_bang_gia}
     wait until page finish loading
+
 
 Mở tab thiết lập nâng cao
     click element    ${tab_thiet_lap_nang_cao}
@@ -121,21 +182,16 @@ Check bảng giá còn hiệu lực
 Check dropdown-list sắp xếp theo thứ tự alpha beta
     ${list_A}                       create list
     ${list_B}                       create list
-    FOR    ${index}     IN RANGE        10
-            ${i}=       Evaluate        ${index} + 1
+    FOR     ${i}     IN RANGE        10
             click element                   ${input_them_bo_loc_pricebook}
-            ${check}   run keyword and return status       page should contain element     //ul[@id='multiselectPriceBooks_listbox']//following-sibling::li[@data-offset-index='${i}']/span
+            ${check}   run keyword and return status       page should contain element     //ul[@id='multiselectPriceBooks_listbox']/child::li[@data-offset-index='${i}']/span
             exit for loop if    '${check}'=='False'
-            ${ten_bang_gia}    get text    //ul[@id='multiselectPriceBooks_listbox']//following-sibling::li[@data-offset-index='${i}']/span
+            ${ten_bang_gia}    get text     //ul[@id='multiselectPriceBooks_listbox']/child::li[@data-offset-index='${i}']/span
             append to list    ${list_A}         ${ten_bang_gia}
     END
     ${list_B}       copy list       ${list_A}
     sort list                       ${list_B}
     lists should be equal           ${list_A}       ${list_B}
-
-#Lấy xpath
-#    [arguments]    ${i}
-#    page should contain                               //ul[@id='multiselectPriceBooks_listbox']//following-sibling::li[@data-offset-index='${i}']
 
 *** Variables ***
 ${url_thiet_lap_gia}                ${web_url}/#/PriceBook
@@ -159,6 +215,14 @@ ${icon_xoa_hang_hoa_dau_tien}       (//a[@title='Xóa']/i)[1]
 ${input_them_hang_hoa}              //input[@placeholder='Thêm hàng hóa vào bảng giá']
 ${input_suggestion}                 //li[@suggestion]
 ${tag_bang_gia_chung}               //span[@unselectable='on'][text()='Bảng giá chung']
-
-
-
+${button_them_bang_gia}             //i[@class='far fa-plus-circle']
+${button_luu}                       //a[text()='Lưu (F9)']
+${input_them_bang_gia}              //input[@ng-model='pricebook.Name']
+${input_combobox}                   //div[@class='k-multiselect-wrap k-floatwrap']
+${button_xoa_bang_gia}              //a[text()='Xóa']
+${button_xoa_bang_gia_duy_nhat}     //li[@class='k-button ng-scope']//following-sibling::span
+${input_ten_bang_gia}               //div[@class='form-group ng-scope']/div[@class='form-wrap']/input
+${option_gia_von}                   //li[text()='---Chọn bảng giá---']//following-sibling::li[text()='Giá vốn']
+${button_%}                         //div[@class='form-wrap']//a[text()='%']
+${button_bo_qua}                    //div[@class='kv-window-footer']/a[text()='Bỏ qua']
+${icon_dropdownlist_gia_ban}        //label[text()='Giá bán =']/following-sibling::div//span[text()='select']
