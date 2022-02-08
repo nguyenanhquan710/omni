@@ -141,7 +141,7 @@ ${xpath_verify_test_lien_ket_3}             //td[contains(text(),'Test_lien_ket_
     Đi đến 'Danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                              ${ten_sp_KV_de_lien_ket}
     Verify liên kết 1-n trên tab Liên kết kênh bán
-    [Teardown]      close all browsers
+    [Teardown]      run keywords    close all browsers    AND   Xoá hàng hoá KV qua API    ${ui_product_code}
 
 [Shopee] Tạo sản phẩm trên KV khi chạy TC ở môi trường mới
     [Documentation]    note: CHỈ CHẠY 1 LẦN Ở shop mới chưa có sản phẩm, nếu đã có sản phẩm trên shop đó rồi TC sẽ fail vì không tạo đc hàng hoá
