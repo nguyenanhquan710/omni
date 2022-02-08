@@ -459,11 +459,45 @@ Reduced price for all product in pricebook thr API
     Log    ${resp1.request.body}
     Should Be Equal As Strings    ${resp1.status_code}    200
 
+Tạo bảng giá theo tên chi nhánh qua API
+    [Arguments]    ${input_ten_bangia}    ${ten_chi_nhanh}
+    ${get_branch_id}      Get BranchID by BranchName    ${ten_chi_nhanh}
+    ${request_payload}    set variable    {"PriceBook":{"Id":0,"Name":"${input_ten_bangia}","IsGlobal":false,"IsActive":true,"ForAllUser":true,"ForAllCusGroup":true,"StartDate":"2022-01-27T02:56:17.097Z","EndDate":"2028-01-27T02:56:17.097Z","price":0,"CommodityDisplayType":1,"discountTypes":{"money":"VND","percent":"%"},"CalcValueType":"%","CalcValue":0,"CalcZone":true,"CalcPriceType":-999999,"oparationTypes":{"plus":"+","sub":"-"},"oparation":"+","TotalPriceBookDetail":0,"UseAutoCreateProducts":false,"UseAutoRound":false,"UseAutoRoundValue":0,"selectedUser":[],"selectedBranch":[${get_branch_id}],"selectedCustomerGroup":[],"defaultCalcPriceType":-999999,"calcActive":1,"PriceBookCustomerGroups":[],"PriceBookUsers":[],"PriceBookBranches":[{"BranchId":${get_branch_id}}]},"IsUpdateProduct":false}
+    log    ${request_payload}
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1
+    ${resp1}=    Post Request    lolo    /pricebook    data=${request_payload}    headers=${headers}
+    Log    ${resp1.request.body}
+    Log    ${resp1.json()}
+    log    ${resp1.status_code}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    Log to Console    ${resp1.json()}
+
+Tạo bảng giá theo tên chi nhánh và discount %
+    [Arguments]    ${input_ten_banggia}    ${ten_chi_nhanh}    ${giamgia}
+    Tạo bảng giá theo tên chi nhánh qua API    ${input_ten_banggia}    ${ten_chi_nhanh}
+    Add all category into price book thr API    ${input_ten_banggia}
+    Reduced price for all product in pricebook thr API    ${input_ten_banggia}    ${giamgia}
+
 Add new price book and add all category - discount %
     [Arguments]    ${input_ten_banggia}    ${giamgia}
     Add new bang gia    ${input_ten_banggia}
     Add all category into price book thr API    ${input_ten_banggia}
     Reduced price for all product in pricebook thr API    ${input_ten_banggia}    ${giamgia}
+
+Get ID của bảng giá qua API
+    [Arguments]    ${ten_bang_gia}
+    ${uri}    set variable    api/pricebook/filter?includeAll=true&Includes=PriceBookBranches&Includes=PriceBookCustomerGroups&Includes=PriceBookUsers&Includes=PriceBookDependency&IncludeSortName=true&%24inlinecount=allpages
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1
+    ${resp1}=    Get Request    lolo    /${uri}
+    Log    ${resp1.request.body}
+    Log    ${resp1.json()}
+    log    ${resp1.status_code}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    Log to Console    ${resp1.json()}
+    ${get_price_book_id}      Get data from response json     ${resp1.json()}    $..Data[?(@.Name=='${ten_bang_gia}')].Id
+    log    ${get_price_book_id}
+    [Return]    ${get_price_book_id}
 
 Add product have genuine guarantees
     [Arguments]    ${ui_product_code}    ${ten_sp}    ${ten_nhom}    ${gia_ban}    ${giavon}    ${ton}    ${time_bh}    ${timetype_bh}

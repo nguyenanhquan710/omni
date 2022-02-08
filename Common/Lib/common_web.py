@@ -23,6 +23,9 @@ def start_chrome_browser(url):
     options.add_experimental_option('excludeSwitches', ['enable-logging'])
     options.add_argument("--start-maximized")
     options.add_argument("--ignore-certificate-errors")
+    prefs = {'download.default_directory': 'C:\\auto_download', 'credentials_enable_service': False, 'profile': { 'password_manager_enabled': False } }
+    options.add_experimental_option('prefs', prefs)
+    options.add_experimental_option("excludeSwitches", ["enable-automation"])
     sl.create_webdriver('Chrome', options=options, executable_path=get_driver_path())
     sl.go_to(url)
 
@@ -31,6 +34,10 @@ def start_chrome_headless_browser(url):
     # print cur_dir
     options = webdriver.ChromeOptions()
     options.add_experimental_option('excludeSwitches', ['enable-logging'])
+    prefs = {'download.default_directory': 'C:\\auto_download', 'credentials_enable_service': False,
+             'profile': {'password_manager_enabled': False}}
+    options.add_experimental_option('prefs', prefs)
+    options.add_experimental_option("excludeSwitches", ["enable-automation"])
     options.add_argument("--no-sandbox")
     options.add_argument("--headless")
     options.add_argument("--disable-dev-shm-usage")
