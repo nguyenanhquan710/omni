@@ -1,0 +1,108 @@
+*** Settings ***
+Resource          ../api_access.robot
+Resource          ../api_shopee.robot
+Library           DateTime
+Library           StringFormat
+Library           ../../Common/Lib/authorize.py
+*** Variables ***
+${endpoint_shopee_webhook_tool}                     https://kvpos.com:57923
+${endpoint_shopee_webhook_update_stt}               /webhook/shopeeOrderUpdateStatus
+*** Keywords ***
+Tạo đơn hàng sàn Shopee Pos Online
+    [Arguments]    ${input_shopee}    ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${order_Status}    ${tracking_No}=${EMPTY}
+    #Chuyển bị data 'thông tin người dùng'
+    ${rand_str}       generate random string    10
+    ${rand_num}       generate random string    8    [NUMBERS]
+    ${ten_kh}       catenate    AUTO_NAME_${rand_str}
+    ${dia_chi}      catenate    AUTO_ADDRESS_${rand_str}
+    ${phuong_xa}    catenate    AUTO_ADDRESS2_${rand_str}
+    ${dien_thoai}   catenate    09${rand_num}
+    # Tạo đơn đặt hàng mới
+    ${length}     Get Length    ${list_sku_san_pham}
+    ${data_item}      Create List
+    FOR    ${index}      IN RANGE    ${length}
+        ${get_item_id}   ${get_parent_item_id}     ${get_item_sku}    Get item id, parent item id and item sku in Shopee by Shopee Product Sku thr API    ${input_shopee}    ${list_sku_san_pham[${index}]}
+        ${item_name}    Get item name of shopee sandbox by SKU product    ${input_shopee}    ${get_item_sku}
+        IF     '${get_item_id}'=='${get_parent_item_id}'
+            Append To List     ${data_item}     { "itemId": ${get_item_id}, "itemSku": "${get_item_sku}", "itemName": "${item_name}", "variationOriginalPrice": ${list_gia_san_pham[${index}]}, "variationQuantityPurchased": ${list_gia_san_pham[${index}]} }
+        ELSE
+            Append To List     ${data_item}     {"itemId":${get_parent_item_id},"itemSku":"${get_item_sku}", "itemName": "${item_name}","variationId":${get_item_id}, "variationSku":"${get_item_sku}","variationOriginalPrice": ${list_gia_san_pham[${index}]},"variationQuantityPurchased": ${list_so_luong_san_pham[${index}]}}
+        END
+    END
+    Log     ${data_item}
+    ${data_item}    Convert List to String    ${data_item}
+    ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
+    ${data}         Catenate    { "recipientAddress": { "name": "${ten_kh}", "phone": "${dien_thoai}", "city": "${dia_chi}", "district": "${phuong_xa}", "state": "${dia_chi}", "fullAddress": "${dia_chi}" }, "messageToSeller": "${phuong_xa}", "note": "${phuong_xa}", "orderItems": [${data_item}], "trackingNo": "${trackingNo}", "buyerUsername": "${ten_kh}", "shopId": ${get_identitykey_id} }
+    Log    ${data}
+    ${headers}    Create Dictionary    Content-Type=application/json
+    Create Session    lolo    ${endpoint_shopee_tool}   verify=True
+    ${resp}=    Post Request    lolo    ${endpoint_shopee_create_order}   data=${data}    headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.json()}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    201
+    #lấy ra orderSn và Cập nhật trạng thái đơn hàng
+    ${get_ma_dh_shopee}      Get data from response json     ${resp.json()}      $..orderSn
+    Cập nhật trạng thái đơn hàng    ${get_ma_dh_shopee}     ${order_Status}
+    # bắn đơn hàng qua webhook
+    Post Webhook trạng thái đơn     ${input_shopee}    ${get_ma_dh_shopee}     ${order_Status}
+    ${info}    create dictionary
+    ...    ten_kh=${ten_kh}
+    ...    dia_chi=${dia_chi}
+    ...    phuong_xa=${phuong_xa}
+    ...    dien_thoai=${dien_thoai}
+    ...    ma_dh_shopee=${get_ma_dh_shopee}
+    ...    item_id=${get_item_id}
+    log to console    Đơn hàng có OrderSN '${get_ma_dh_shopee}' đã được tạo thành công
+    [Return]    ${info}
+
+Cập nhật trạng thái đơn hàng
+    [Documentation]     1. CHƯA XỬ LÝ: order_status = READY_TO_SHIP  tracking_no =rỗng
+    ...    2. ĐÃ XỬ LÝ : order_status = READY_TO_SHIP, và tracking_no =  khác rỗng
+    ...    3. ĐANG GIAO:  "SHIPPED" hoặc "TO_CONFIRM_RECEIVE"
+    ...    4. ĐÃ GIAO : order_status: = "COMPLETED", và
+    ...    LogisticsStatus = "LOGISTICS_DELIVERY_DONE"
+    ...    5. YÊU CẦU HỦY: order_status: = "IN_CANCEL"
+
+    [Arguments]    ${get_ma_dh_shopee}    ${order_Status}
+    ${headers}    Create Dictionary    Content-Type=application/json
+    ${data_update_stt}    Set Variable    { "orderSn": "${get_ma_dh_shopee}", "orderStatus": "${order_Status}" }
+    Log    ${data_update_stt}
+    Create Session    lolo1    ${endpoint_shopee_tool}
+    ${resp1}=    Post Request    lolo1    ${endpoint_shopee_update_order_status}   data=${data_update_stt}    headers=${headers}
+    Log    ${resp1.request.body}
+    Log    ${resp1.json()}
+    log    ${resp1.status_code}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+
+Post Webhook trạng thái đơn
+    [Documentation]     1. CHƯA XỬ LÝ: order_status = READY_TO_SHIP  tracking_no =rỗng
+    ...    2. ĐÃ XỬ LÝ : order_status = READY_TO_SHIP, và tracking_no =  khác rỗng
+    ...    3. ĐANG GIAO:  "SHIPPED" hoặc "TO_CONFIRM_RECEIVE"
+    ...    4. ĐÃ GIAO : order_status: = "COMPLETED", và
+    ...    LogisticsStatus = "LOGISTICS_DELIVERY_DONE"
+    ...    5. YÊU CẦU HỦY: order_status: = "IN_CANCEL"
+
+    [Arguments]    ${input_shopee}     ${order_sn}     ${order_Status}
+    ${headers}    Create Dictionary    Content-Type=application/json
+    ${timestamp}=    get timestamp
+    ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
+    ${data_webhook_update_stt}    Set Variable    { "shop_id": ${get_identitykey_id}, "code": 3, "data": { "ordersn": "${order_sn}", "status": "${order_Status}", "update_time" : ${timestamp} }, "timestamp": ${timestamp} }
+    Log    ${data_webhook_update_stt}
+    Create Session    lolo1    ${endpoint_shopee_webhook_tool}
+    ${resp1}=    Post Request    lolo1    ${endpoint_shopee_webhook_update_stt}   data=${data_webhook_update_stt}    headers=${headers}
+    Log    ${resp1.request.body}
+    Log    ${resp1.json()}
+    log    ${resp1.status_code}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+
+Get item name of shopee sandbox by SKU product
+    [Arguments]     ${shopee_name}    ${ItemSku}
+    ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${shopee_name}
+    ${get_shopee_channel_id}    catenate    ${get_shopee_channel_id}
+    ${BRANCH_ID}                catenate    ${BRANCH_ID}
+    ${endpoint_product_shopee}      replace string        ${endpoint_product_shopee}   {0}   ${get_shopee_channel_id}
+    ${endpoint_product_shopee}      replace string        ${endpoint_product_shopee}   {1}   ${BRANCH_ID}
+    ${get_resp}   Get Request and return body    ${endpoint_product_shopee}
+    ${get_name}      Get data from response json    ${get_resp}    $..Data[?(@.ItemSku=='${ItemSku}')].ItemName
+    [Return]    ${get_name}

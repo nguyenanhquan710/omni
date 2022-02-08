@@ -48,3 +48,6 @@ ${SALE_API_URL}             https://autotmdt01.kvpos.com:59923/api
 ${PROMO_API}                https://kvpos.com:3209/api
 ${WARRANTY_API}             https://kvpos.com:53310/api
 ${TIMESHEET_API}            https://kvpos.com:55010
+
+#POS Online
+${url_Pos_Ol}               https://autotmdt01.kvpos.com:59923/posonline/#/dashboard/analysis
