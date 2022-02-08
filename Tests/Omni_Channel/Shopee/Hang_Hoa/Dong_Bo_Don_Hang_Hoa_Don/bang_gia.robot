@@ -75,7 +75,7 @@ ${listbox_shopee_price_info}            (//ul[@aria-live="polite"])[last()]
     [Teardown]     run keywords    xoá người dùng    ${new_user}    AND    close browser    AND    remove file    C:\\auto_download\\${file_name}
 
 [Shopee] Check export hàng hoá khi chọn bảng giá của chi nhánh khác và Sửa phạm vi bảng giá
-#    [Tags]    shopee    new    dev    live
+    [Tags]    shopee    new    dev    live
     Kiểm tra chi nhánh đã được tạo                                          Chi nhánh A
     Kiểm tra chi nhánh đã được tạo                                          Chi nhánh B
     Tạo bảng giá mới                                                        Bảng giá AT 1       Chi nhánh A
@@ -89,44 +89,45 @@ ${listbox_shopee_price_info}            (//ul[@aria-live="polite"])[last()]
     Xoá chi nhánh tại sửa bảng giá
     Chọn chi nhánh tại sửa bảng giá                                         Chi nhánh B
     Lưu thông tin sửa bảng giá
-    #CÀI ĐẶT người dùng có quyền ở chi nhánh A
-    Tạo người dùng mới                                                      Hoàng Thị Sinh          userTestC     Chi nhánh A
-    Đi đến 'Quản lý người dùng'
-    Tìm kiếm tên đăng nhập hoặc người dùng                                  ${new_user}
-    Click Phân Quyền
-    Chọn phân quyền Chi nhánh                                               Chi nhánh A
-    Click phân quyền cho Hàng hoá - Danh mục sản phẩm
-    Tích chọn bật chức năng trong Hàng hoá - Danh mục sản phẩm              Xem DS      Xuất file
-    Click phân quyền cho Hàng hoá - Thiết lập giá
-    Tích chọn bật chức năng trong Hàng hoá - Thiết lập giá                  Xem DS      Xuất file
-    Lưu cập nhật cho phân quyền
+    #CÀI ĐẶT người dùng có quyền ở chi nhánh A, B (xem DS, xuất file hàng hoá, BẢNG GIÁ)
+    Cài đặt quyền người dùng ở chi nhánh                                    userTestA     Chi nhánh A
+    Cài đặt quyền người dùng ở chi nhánh                                    userTestB     Chi nhánh B
     #Kiểm tra người dùng không xem được bảng giá 'Bảng giá AT 1' tại chi nhánh A
     Click đăng xuất tài khoản
-    Đăng nhập tài khoản mới                                                 ${new_user}     ${password}
+    Đăng nhập tài khoản mới                                                 userTestA     ${password}
     Đi đến 'Danh mục'
     Chọn hàng hoá đầu tiên
     Click thao tác
     Chọn chức năng trên thao tác                                            Xuất file mẫu Shopee
     Kiểm tra không có tên bảng giá trong Xuất file hh mẫu Shopee            Bảng giá AT 1
+    Click đăng xuất tài khoản
     #đăng nhập người dùng có quyền ở chi nhánh B, người dùng xem được bảng giá 'Bảng giá AT 1'
+    Đăng nhập tài khoản mới                                                 userTestA     ${password}
+    Đi đến 'Danh mục'
+    Chọn hàng hoá đầu tiên
+    Click thao tác
+    Chọn chức năng trên thao tác                                            Xuất file mẫu Shopee
+    #check hiển thị chọn Bảng giá
+    Chọn bảng giá để xuất file                                              Bảng giá AT 1
+    Kiểm tra popup xuất file theo bảng giá
+    Chờ đến khi file đã tải xuống thành công                                ${file_name}
+    [Teardown]     run keywords    xoá người dùng    userTestA    AND    xoá người dùng    userTestB
+    ...     AND    close browser    AND    remove file    C:\\auto_download\\${file_name}
 
-    [Teardown]    close browser
-
-Sửa phạm vi bảng giá
-
-    Tạo bảng giá mới                                                        Bảng giá AT 1     #MẶC ĐỊNH Ở CHI NHÁNH TT
-    Kiểm tra chi nhánh đã được tạo                                          Chi nhánh A
-    Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
-    Đi đến 'Thiết lập giá'
-    Xóa bộ lọc bảng giá                                                     Bảng giá chung
-    Chọn bảng giá trong dropdown-list bảng giá                              Bảng giá AT 1
-    click sửa bảng giá
-    Click phạm vi áp dụng
-    Xoá chi nhánh tại sửa bảng giá
-    Chọn chi nhánh tại sửa bảng giá                                         Chi nhánh A
-    Lưu thông tin sửa bảng giá
-    [Teardown]    CLOSE BROWSER
 *** Keywords ***
+Cài đặt quyền người dùng ở chi nhánh
+    [Arguments]    ${ten_nguoi_dung}    ${ten_chi_nhanh}
+    Tạo người dùng mới                                                      Hoàng Thị Sinh          ${ten_nguoi_dung}     ${ten_chi_nhanh}
+    Đi đến 'Quản lý người dùng'
+    Tìm kiếm tên đăng nhập hoặc người dùng                                  ${ten_nguoi_dung}
+    Click Phân Quyền
+    Chọn phân quyền Chi nhánh                                               ${ten_chi_nhanh}
+    Click phân quyền cho Hàng hoá - Danh mục sản phẩm
+    Tích chọn bật chức năng trong Hàng hoá - Danh mục sản phẩm              Xem DS      Xuất file
+    Click phân quyền cho Hàng hoá - Thiết lập giá
+    Tích chọn bật chức năng trong Hàng hoá - Thiết lập giá                  Xem DS      Xuất file
+    Lưu cập nhật cho phân quyền
+
 Kiểm tra không có tên bảng giá trong Xuất file hh mẫu Shopee
     [Arguments]    @{list_ten_bang_gia_shopee}
     mouse over    ${dropdown_list_bang_gia}
@@ -134,6 +135,7 @@ Kiểm tra không có tên bảng giá trong Xuất file hh mẫu Shopee
     wait until element is visible    //li[.='Bảng giá chung']
     ${text}     wait element and get text    ${listbox_shopee_price_info}
     should not contains    @{list_ten_bang_gia_shopee}
+    Click đóng popup xuất file hàng hoá mẫu Shopee
 
 Tạo bảng giá mới
     [Arguments]    ${ten_bang_gia}     ${input_brand_name}=default
