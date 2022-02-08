@@ -1,7 +1,6 @@
 *** Settings ***
 Resource           ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource           ../../../../../Web/KiotViet/dang_nhap.robot
-Resource           ../../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
 Resource           ../../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
 Resource           ../../../../../Web/KiotViet/Hang_Hoa/thiet_lap_gia.robot
 Resource           ../../../../../Common/Prepare/Hang_hoa/Sources/thietlap.robot
@@ -113,7 +112,6 @@ ${listbox_shopee_price_info}            (//ul[@aria-live="polite"])[last()]
     Chờ đến khi file đã tải xuống thành công                                ${file_name}
     [Teardown]     run keywords    xoá người dùng    userTestA    AND    xoá người dùng    userTestB
     ...     AND    close browser    AND    remove file    C:\\auto_download\\${file_name}
-
 *** Keywords ***
 Cài đặt quyền người dùng ở chi nhánh
     [Arguments]    ${ten_nguoi_dung}    ${ten_chi_nhanh}
