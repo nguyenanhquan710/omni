@@ -101,7 +101,7 @@ ${listbox_shopee_price_info}            (//ul[@aria-live="polite"])[last()]
     Kiểm tra không có tên bảng giá trong Xuất file hh mẫu Shopee            Bảng giá AT 1
     Click đăng xuất tài khoản
     #đăng nhập người dùng có quyền ở chi nhánh B, người dùng xem được bảng giá 'Bảng giá AT 1'
-    Đăng nhập tài khoản mới                                                 userTestA     ${password}
+    Đăng nhập tài khoản mới                                                 userTestB     ${password}
     Đi đến 'Danh mục'
     Chọn hàng hoá đầu tiên
     Click thao tác
