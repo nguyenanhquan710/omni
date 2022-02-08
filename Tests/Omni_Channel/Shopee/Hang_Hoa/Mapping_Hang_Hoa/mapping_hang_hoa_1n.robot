@@ -173,7 +173,6 @@ Tạo sản phẩm trên KV để liên kết 1-n với hh trên sàn
 
 Verify liên kết 1-n trên tab Liên kết kênh bán
     Wait Element And Click              ${tab_lien_ket_kenh_ban}
-    sleep    5s
     page should contain element         ${xpath_verify_test_lien_ket_1}
     page should contain element         ${xpath_verify_test_lien_ket_2}
     page should contain element         ${xpath_verify_test_lien_ket_3}
