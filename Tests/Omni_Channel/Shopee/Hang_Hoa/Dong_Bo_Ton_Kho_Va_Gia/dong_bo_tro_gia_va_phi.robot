@@ -142,7 +142,7 @@ ${ten_hinh_anh}                               dang_ban_san_pham_mot_nghanh_hang_
     Chọn lô trên popup Sync Tiki, Lazada, Shopee, Sendo             2
     Click đồng bộ hoá đơn lỗi
     Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
-    Tìm hoá đơn lỗi theo mã hoá đơn                                 ${ma_hd_kv}
+    Tìm kiếm hoá đơn trên trang 'Hoá đơn'                                 ${ma_hd_kv}
     Kiểm tra thông tin các loại phí trả đối tác giao hàng           Phí vận chuyển: 2000     Phí cố định: 2000     Phí dịch vụ: 2,000    Phí thanh toán: 2,000
     Kiểm tra tiền cần trả đối tác giao hàng                         8000
     Thay đổi trạng thái hóa đơn                                     ${shopee_shop}          ${ma_dh}   SHIPPED   LOGISTICS_DELIVERY_DONE
