@@ -14,13 +14,14 @@ ${shopee_shop}                                      Platform SANDBOX 3218 240f8e
 ${endpoint_cancel_oder_raw}                             /orders/{}/cancel
 *** Keywords ***
 Huỷ đơn hàng sàn shopee qua API
-    [Arguments]     ${ordersn}     ${item_sku}    ${input_shopee}=${shopee_shop}    # ex: ordersn= KOL1644312720297
-    ${headers}    Create Dictionary    Content-Type=application/json
-    ${timestamp}=    get timestamp
+    [Documentation]     cancelReason = UNDELIVERABLE_AREA (Khu vực không thể giao hàng) hoặc cancelReason":"OUT_OF_STOCK" (hết hàng)
+    ...    mặc định để hết hàng. Huỷ đơn hàng sẽ xoá đơn hàng trên danh sách chưa xử lý
+    [Arguments]     ${ordersn}     ${item_sku}    ${input_shopee}=${shopee_shop}    ${cancelReason}=OUT_OF_STOCK    # ex: ordersn= KOL1644312720297
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
     ${endpoint_cancel_oder}     replace string using regexp    ${endpoint_cancel_oder_raw}    {}    ${ordersn}
     ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
     ${get_item_id}   ${get_parent_item_id}     ${get_item_sku}    Get item id, parent item id and item sku in Shopee by Shopee Product Sku thr API    ${input_shopee}    ${item_sku}
-    ${data_cancel_oder}    Set Variable    {"orderId":"${ordersn}","shopId":${get_identitykey_id},"platform":"ShopeeOrder","cancelReason":"OUT_OF_STOCK","itemId":9251244408,"variationId":0}
+    ${data_cancel_oder}    Set Variable    {"orderId":"${ordersn}","shopId":${get_identitykey_id},"platform":"ShopeeOrder","cancelReason":"${cancelReason}","itemId":${get_item_id},"variationId":0}
     Log    ${data_cancel_oder}
     Create Session    lolo1    ${endpoint_kvpos_oders}
     ${resp1}=    Post Request    lolo1    ${endpoint_cancel_oder}   data=${data_cancel_oder}    headers=${headers}
@@ -28,7 +29,9 @@ Huỷ đơn hàng sàn shopee qua API
     Log    ${resp1.json()}
     log    ${resp1.status_code}
     Should Be Equal As Strings    ${resp1.status_code}    200
+    log to console     Đơn hàng '${ordersn}' đã được huỷ thành công vì ${cancelReason}
     [Return]    ${resp1.json()}
+
 Tạo đơn hàng sàn Shopee Pos Online
     [Arguments]    ${input_shopee}    ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${order_Status}    ${tracking_No}=${EMPTY}
     #Chuyển bị data 'thông tin người dùng'
@@ -128,17 +131,4 @@ Get item name of shopee sandbox by SKU product
     ${get_name}      Get data from response json    ${get_resp}    $..Data[?(@.ItemSku=='${ItemSku}')].ItemName
     [Return]    ${get_name}
 
-Get thông tin đơn hàng trên KV Pos
-    [Arguments]     ${ordersn}     ${input_shopee}=${shopee_shop}    # ex: ordersn= KOL1644312720297
-    ${headers}    Create Dictionary    Content-Type=application/json
-    ${timestamp}=    get timestamp
-     ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
-    ${data_get_oders}    Set Variable    { "page": 1, "limit": 20, "search": "${ordersn}", "CreatedAtStart": ${timestamp}, "CreatedAtEnd": ${timestamp}, "BranchId": "${get_identitykey_id}", "tab": "unprocessed", "exact": true }
-    Log    ${data_get_oders}
-    Create Session    lolo1    ${endpoint_kvpos_oders}
-    ${resp1}=    Post Request    lolo1    ${endpoint_oders_get}   data=${data_get_oders}    headers=${headers}
-    Log    ${resp1.request.body}
-    Log    ${resp1.json()}
-    log    ${resp1.status_code}
-    Should Be Equal As Strings    ${resp1.status_code}    200
-    [Return]    ${resp1.json()}
+
