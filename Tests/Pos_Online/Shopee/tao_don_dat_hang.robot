@@ -21,11 +21,13 @@ ${ten_sp_tren_san_c1}           SP test don POS OL chua xu ly
     [Documentation]    Tạo Đơn hàng trên sàn có trạng thái " READ_TO_SHIP "  (Chưa có tracking_no )    EXPECT: Đơn hàng  0001MH  đồmh bộ về trong DS " chưa xử lý "
     [Tags]
     Tạo đơn đặt hàng sàn shopee trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
-    Chờ đến khi đơn hàng thành công     ${oder_sn}
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến trang 'Chưa xử lý' Pos Online
     Tìm kiếm đơn hàng       ${oder_sn}
 #    close browser
+    [Teardown]    Huỷ đơn hàng sàn shopee qua API    ${oder_sn}    ${SKU_sp_tren_san_c1}
+testnhdb
+    Huỷ đơn hàng sàn shopee qua API    KOL1644382110240    POL014sg3gj23
 *** Keywords ***
 Kiểm tra đơn hàng đã được đồng bộ về trong DS 'Chưa xử lý'
 

@@ -11,7 +11,7 @@ ${endpoint_shopee_webhook_update_stt}               /webhook/shopeeOrderUpdateSt
 ${endpoint_kvpos_oders}                             https://k8s.kvpos.com:53024
 ${endpoint_oders_get}                               /orders/get
 ${shopee_shop}                                      Platform SANDBOX 3218 240f8e7da4611a92a8f6
-${endpoint_cancel_oder_raw}                             /orders/{}/cancel
+${endpoint_cancel_oder_raw}                         /orders/{}/cancel
 *** Keywords ***
 Huỷ đơn hàng sàn shopee qua API
     [Documentation]     cancelReason = UNDELIVERABLE_AREA (Khu vực không thể giao hàng) hoặc cancelReason":"OUT_OF_STOCK" (hết hàng)
