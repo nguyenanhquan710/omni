@@ -9,7 +9,7 @@ Resource           ../../../Web/Pos_Online/Ban_hang_online/chua_xu_ly.robot
 Resource           ../../../Api/Pos_Online/api_shopee.robot
 Resource           ../../../Api/api_shopee.robot
 
-#Suite Setup        Get BearerToken as suite variable    admin
+Suite Setup        Get BearerToken as suite variable    admin
 #Test Setup         Log skip test condition
 *** Variables ***
 ${ten_sp_tren_san_c1}           SP test don POS OL chua xu ly
@@ -20,8 +20,30 @@ ${ten_sp_tren_san_c1}           SP test don POS OL chua xu ly
 [Shopee] Tạo đơn hàng Chưa xử lý
     [Documentation]    Tạo Đơn hàng trên sàn có trạng thái " READ_TO_SHIP "  (Chưa có tracking_no )    EXPECT: Đơn hàng  0001MH  đồmh bộ về trong DS " chưa xử lý "
     [Tags]
-#    Tạo đơn hàng sàn Shopee Pos Online      ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
+    Tạo đơn đặt hàng sàn shopee trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
+    Chờ đến khi đơn hàng thành công     ${oder_sn}
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến trang 'Chưa xử lý' Pos Online
-    close browser
+    Tìm kiếm đơn hàng       ${oder_sn}
+#    close browser
+*** Keywords ***
+Kiểm tra đơn hàng đã được đồng bộ về trong DS 'Chưa xử lý'
 
+Tạo đơn đặt hàng sàn shopee trên KV pos
+    [Arguments]    ${input_shopee}    ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${order_Status}
+    ${info}     Tạo đơn hàng sàn Shopee Pos Online      ${input_shopee}    ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${order_Status}    tracking_No=${EMPTY}
+    ${oder_sn}     get from dictionary    ${info}     ma_dh_shopee
+    set test variable    ${oder_sn}         ${oder_sn}
+#    [Return]
+
+Chờ đến khi đơn hàng thành công
+    [Arguments]    ${oder_sn}
+    FOR    ${i}    IN RANGE    4
+        ${text}    Get thông tin đơn hàng trên kv pos          ${oder_sn}
+        ${text}    convert to string    ${text}
+        ${check}    run keyword and return status    should contain       ${text}    ${oder_sn}
+        exit for loop if    ${check}
+        run keyword if    '${i}'=='3'       FAIL     Đơn hàng không được tạo thành công
+        sleep    5s
+    END
+    set test variable    ${text}    ${text}
