@@ -14,13 +14,14 @@ ${shopee_shop}                                      Platform SANDBOX 3218 240f8e
 ${endpoint_cancel_oder_raw}                             /orders/{}/cancel
 *** Keywords ***
 Huỷ đơn hàng sàn shopee qua API
-    [Arguments]     ${ordersn}     ${item_sku}    ${input_shopee}=${shopee_shop}    # ex: ordersn= KOL1644312720297
-    ${headers}    Create Dictionary    Content-Type=application/json
-    ${timestamp}=    get timestamp
+    [Documentation]     cancelReason = UNDELIVERABLE_AREA (Khu vực không thể giao hàng) hoặc cancelReason":"OUT_OF_STOCK" (hết hàng)
+    ...    mặc định để hết hàng. Huỷ đơn hàng sẽ xoá đơn hàng trên danh sách chưa xử lý
+    [Arguments]     ${ordersn}     ${item_sku}    ${input_shopee}=${shopee_shop}    ${cancelReason}=OUT_OF_STOCK    # ex: ordersn= KOL1644312720297
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
     ${endpoint_cancel_oder}     replace string using regexp    ${endpoint_cancel_oder_raw}    {}    ${ordersn}
     ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
     ${get_item_id}   ${get_parent_item_id}     ${get_item_sku}    Get item id, parent item id and item sku in Shopee by Shopee Product Sku thr API    ${input_shopee}    ${item_sku}
-    ${data_cancel_oder}    Set Variable    {"orderId":"${ordersn}","shopId":${get_identitykey_id},"platform":"ShopeeOrder","cancelReason":"OUT_OF_STOCK","itemId":9251244408,"variationId":0}
+    ${data_cancel_oder}    Set Variable    {"orderId":"${ordersn}","shopId":${get_identitykey_id},"platform":"ShopeeOrder","cancelReason":"${cancelReason}","itemId":${get_item_id},"variationId":0}
     Log    ${data_cancel_oder}
     Create Session    lolo1    ${endpoint_kvpos_oders}
     ${resp1}=    Post Request    lolo1    ${endpoint_cancel_oder}   data=${data_cancel_oder}    headers=${headers}
@@ -28,6 +29,7 @@ Huỷ đơn hàng sàn shopee qua API
     Log    ${resp1.json()}
     log    ${resp1.status_code}
     Should Be Equal As Strings    ${resp1.status_code}    200
+    log to console     Đơn hàng '${ordersn}' đã được huỷ thành công vì ${cancelReason}
     [Return]    ${resp1.json()}
 Tạo đơn hàng sàn Shopee Pos Online
     [Arguments]    ${input_shopee}    ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${order_Status}    ${tracking_No}=${EMPTY}
@@ -142,3 +144,37 @@ Get thông tin đơn hàng trên KV Pos
     log    ${resp1.status_code}
     Should Be Equal As Strings    ${resp1.status_code}    200
     [Return]    ${resp1.json()}
+
+Tạo đơn hàng có trạng thái UNPAID trên sàn Shopee Pos Online
+    [Arguments]    ${input_shopee}    ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${order_Status}    ${tracking_No}=${EMPTY}
+    #Chuyển bị data 'thông tin người dùng'
+    ${rand_str}       generate random string    10
+    ${rand_num}       generate random string    8    [NUMBERS]
+    ${ten_kh}       catenate    AUTO_NAME_${rand_str}
+    ${dia_chi}      catenate    AUTO_ADDRESS_${rand_str}
+    ${phuong_xa}    catenate    AUTO_ADDRESS2_${rand_str}
+    ${dien_thoai}   catenate    09${rand_num}
+    # Tạo đơn đặt hàng mới
+    ${length}     Get Length    ${list_sku_san_pham}
+    ${data_item}      Create List
+    FOR    ${index}      IN RANGE    ${length}
+        ${get_item_id}   ${get_parent_item_id}     ${get_item_sku}    Get item id, parent item id and item sku in Shopee by Shopee Product Sku thr API    ${input_shopee}    ${list_sku_san_pham[${index}]}
+        ${item_name}    Get item name of shopee sandbox by SKU product    ${input_shopee}    ${get_item_sku}
+        IF     '${get_item_id}'=='${get_parent_item_id}'
+            Append To List     ${data_item}     { "itemId": ${get_item_id}, "itemSku": "${get_item_sku}", "itemName": "${item_name}", "variationOriginalPrice": ${list_gia_san_pham[${index}]}, "variationQuantityPurchased": ${list_gia_san_pham[${index}]} }
+        ELSE
+            Append To List     ${data_item}     {"itemId":${get_parent_item_id},"itemSku":"${get_item_sku}", "itemName": "${item_name}","variationId":${get_item_id}, "variationSku":"${get_item_sku}","variationOriginalPrice": ${list_gia_san_pham[${index}]},"variationQuantityPurchased": ${list_so_luong_san_pham[${index}]}}
+        END
+    END
+    Log     ${data_item}
+    ${data_item}    Convert List to String    ${data_item}
+    ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
+    ${data}         Catenate    { "recipientAddress": { "name": "${ten_kh}", "phone": "${dien_thoai}", "city": "${dia_chi}", "district": "${phuong_xa}", "state": "${dia_chi}", "fullAddress": "${dia_chi}" }, "messageToSeller": "${phuong_xa}", "note": "${phuong_xa}", "orderItems": [${data_item}], "trackingNo": "${trackingNo}", "buyerUsername": "${ten_kh}", "shopId": ${get_identitykey_id} }
+    Log    ${data}
+    ${headers}    Create Dictionary    Content-Type=application/json
+    Create Session    lolo    ${endpoint_shopee_tool}   verify=True
+    ${resp}=    Post Request    lolo    ${endpoint_shopee_create_order}   data=${data}    headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.json()}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    201
