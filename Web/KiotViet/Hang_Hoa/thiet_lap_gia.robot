@@ -93,7 +93,6 @@ Mở thiết lập sửa bảng giá
     click element    ${button_sua_bang_gia}
     wait until page finish loading
 
-
 Mở tab thiết lập nâng cao
     click element    ${tab_thiet_lap_nang_cao}
     wait until page finish loading
@@ -190,6 +189,27 @@ Check dropdown-list sắp xếp theo thứ tự alpha beta
     sort list                       ${list_B}
     lists should be equal           ${list_A}       ${list_B}
 
+Click sửa bảng giá
+    wait element and click    ${button_edit_price_book}
+    wait until element is visible    ${tabbut_pham_vi_ap_dung}
+
+Click phạm vi áp dụng
+    wait element and click    ${tabbut_pham_vi_ap_dung}
+
+Xoá chi nhánh tại sửa bảng giá
+    wait element and click    ${button_close_branch_edit}
+
+Chọn chi nhánh tại sửa bảng giá
+    [Arguments]    ${ten_chi_nhanh}
+    wait element and click              ${listbox_edit_branch}
+    wait element and input text         ${listbox_edit_branch}/input    ${ten_chi_nhanh}
+    wait until element is visible       (//li[.='${ten_chi_nhanh}'])[last()]
+    press keys                          ${listbox_edit_branch}/input    ENTER
+
+Lưu thông tin sửa bảng giá
+    wait element and click    ${button_luu_bang_gia}
+    wait until element is not visible    ${button_luu_bang_gia}
+
 *** Variables ***
 ${url_thiet_lap_gia}                ${web_url}/#/PriceBook
 ${input_tim_kiem_hh}                //input[@placeholder="Tìm kiếm tên hàng"]
@@ -223,3 +243,8 @@ ${option_gia_von}                   //li[text()='---Chọn bảng giá---']//fol
 ${button_%}                         //div[@class='form-wrap']//a[text()='%']
 ${button_bo_qua}                    //div[@class='kv-window-footer']/a[text()='Bỏ qua']
 ${icon_dropdownlist_gia_ban}        //label[text()='Giá bán =']/following-sibling::div//span[text()='select']
+${button_edit_price_book}           //a[@ng-click='EditPriceBook()']
+${tabbut_pham_vi_ap_dung}           //a[.='Phạm vi áp dụng']
+${button_close_branch_edit}         //label[text()='Chi nhánh']/ancestor::aside/following-sibling::div//span[@class="k-icon k-i-close"]
+${listbox_edit_branch}              //label[text()='Chi nhánh']/ancestor::aside/following-sibling::div//div[@class="k-multiselect-wrap k-floatwrap"]
+${button_luu_bang_gia}              //a[@ng-click="savePriceBook()"][text()='Lưu (F9)']

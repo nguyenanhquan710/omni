@@ -2,8 +2,6 @@
 Resource        ../../../Common/Lib/common_kiotviet_keywords.robot
 Resource        ../../../Common/Lib/common_web_keywords.robot
 Resource        ../../../Resources/Environment_Data/Env_Product/${env}.robot
-Library           ExcelLibrary
-Library           ImageHorizonLibrary
 
 *** Keywords ***
 Đi đến 'Danh mục'
@@ -249,57 +247,14 @@ Chọn bảng giá để xuất file
     click element using js     //li[@role='option' and .='${ten_bang_gia}']
     wait element and click      ${button_xac_nhan_bang_gia}
     wait until element is not visible     ${button_xac_nhan_bang_gia}
-    sleep    10s
-#    wait until element is visible         ${text_da_tai_xuong}
 
+Popup Xử lý thiết lập, Import, xuất file, thanh toán
+    ${text}    wait element and get text    ${content_import_export}
+    [Return]    ${text}
 
-
-Chọn hàng hóa theo tên hàng hóa
-    [Arguments]    ${ten_hang_hoa}
-    Tìm kiếm hàng hoá trên trang danh mục hàng hoá      ${ten_hang_hoa}
-    wait element and click                              ${checkbox_chon_san_pham_sau_khi_search}
-    click element                                       ${button_X_xoa_tim_kiem}
-    press keys                                          ${textbox_tim_kiem_hang_hoa}    ENTER
-
-Xuất file mẫu Shopee
-    [Arguments]    ${ten_bang_gia}
-    Click thao tác
-    Chọn chức năng trên thao tác        Xuất file mẫu Shopee
-    Chọn bảng giá để xuất file          ${ten_bang_gia}
-
-Lấy tên file excel tải về
-    ${ten_file}     get text            ${ten_file.xlsx}
-    ${ten_file}=    Remove String       ${ten_file}        .xlsx
-    set test variable    ${ten_file}
-
-Đọc file download
-    [Arguments]     ${data_file}       ${sheet_name}
-    Open Excel Document    ${data_file}    ${sheet_name}
-    ${gia_hang_thuoc_bang_gia_b}       Read Excel Cell    6     11
-    ${gia_hang_thuoc_bang_gia_a}       Read Excel Cell    7     11
-    ${gia_hang_thuoc_bang_gia_a}=   convert to number    ${gia_hang_thuoc_bang_gia_a}
-    ${gia_hang_thuoc_bang_gia_b}=   convert to number    ${gia_hang_thuoc_bang_gia_b}
-    set test variable    ${gia_hang_thuoc_bang_gia_b}
-    set test variable    ${gia_hang_thuoc_bang_gia_a}
-
-Lấy giá bán của sản phẩm
-    [Arguments]    ${ten_san_pham_a}    ${ten_san_pham_b}
-    Tìm kiếm hàng hoá trên trang danh mục hàng hoá      ${ten_san_pham_a}
-    ${gia_sp_a}      get text        //td[text()='${ten_san_pham_a}']/following-sibling::td[@class='cell-total txtR ng-binding'][1]
-    ${gia_sp_a}      remove string    ${gia_sp_a}       ,
-    Tìm kiếm hàng hoá trên trang danh mục hàng hoá      ${ten_san_pham_b}
-    ${gia_sp_b}     get text           //td[text()='${ten_san_pham_b}']/following-sibling::td[@class='cell-total txtR ng-binding'][1]
-    ${gia_sp_b}     remove string       ${gia_sp_b}     ,
-    set test variable    ${gia_sp_a}
-    set test variable    ${gia_sp_b}
-
-Check export hàng hóa không thuộc bảng giá được chọn
-    ${gia_sp_a}=    convert to number    ${gia_sp_a}
-    ${gia_sp_b}=    convert to number    ${gia_sp_b}
-    ${gia_sp_a_theo_bang_gia_a}=    evaluate    ${gia_sp_a}/2
-    should be equal    ${gia_sp_a_theo_bang_gia_a}      ${gia_hang_thuoc_bang_gia_a}
-    should be equal    ${gia_hang_thuoc_bang_gia_b}     ${gia_sp_b}
-
+Click đóng popup xuất file hàng hoá mẫu Shopee
+    wait element and click    ${button_colse_export_shopee_file}
+    wait until element is not visible    ${button_colse_export_shopee_file}
 *** Variables ***
 ${url_hang_hoa_danh_muc}                ${web_url}/#/Products
 ${textbox_ten_hh_len_san}               //input[@ng-model='vm.productPushChannel.name']
@@ -348,13 +303,10 @@ ${textbox_input_hh_tren_san}            //td[@class='tdProductName' and //span[t
 ${table_lien_ket_hh_kv_san}             //*[@id="productMappingGrid"]/div[2]//tr
 ${label_goi_y_hh}                       //p[@class="txtB ng-binding"]
 ${button_close_popup_hh_kv_san}         (//span[@role="presentation"])[last()]
-${checkbox_hh_dau_tien}                 //*[@id="products"]/div[2]//tr[2]/td[2]/label/div
+${checkbox_hh_dau_tien}                //*[@id="products"]/div[2]//tr[2]/td[2]/label/div
 ${button_thao_tac}                      //span[.='Thao tác']
 ${list_select_thao_tac}                 //span[.='Thao tác']/parent::a/following-sibling::ul/li/a[contains(text(),' {}')]
-${button_xac_nhan_bang_gia}             //a[@ng-click='onExportProduct()' and text()='Xác nhận']
 ${dropdown_list_bang_gia}               //*[@id='export-multi-product-form']/div[1]//span[2]/span
+${button_xac_nhan_bang_gia}             //a[@ng-click='onExportProduct()' and text()='Xác nhận']
 ${content_import_export}                (//*[@id='importExportContent'])[1]
-${checkbox_chon_san_pham_sau_khi_search}               //tr[@class="k-alt k-master-row ng-scope k-master-state"]/td[@class="cell-check"]
-${button_X_xoa_tim_kiem}                //div[@class='input-group-append dropdown']//i[@class="fal fa-times"]
-${ten_file.xlsx}                //span[text()='Nhấn vào đây để tải xuống']/preceding-sibling::h5
-${text_da_tai_xuong}                    //a[text()='Nhấn vào đây để tải xuống']
+${button_colse_export_shopee_file}      //span[.='Xuất file hàng hóa mẫu Shopee']/following-sibling::div/a[.='Close']
