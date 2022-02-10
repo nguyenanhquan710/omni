@@ -24,7 +24,7 @@ Chọn đơn hàng đầu tiên trong danh sách
     Wait Element And Click      ${td_don_hang_dau_tien_not_click}
     ${ma_dh}    wait element and get text       ${label_ma_dh_dau_tien}
     wait until element is visible       ${td_don_hang_dau_tien_click}
-    ${ten_ma_dh}    get regexp matches    ${ma_dh}    KOL.*     #EX: ten_ma_dh = KOL1644458196601
+    ${ten_ma_dh}    should match regexp    ${ma_dh}    KOL.*     #EX: ten_ma_dh = KOL1644458196601
     [Return]    ${ten_ma_dh}
 
 Click 'Thao Tác'

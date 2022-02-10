@@ -19,18 +19,19 @@ ${ten_sp_tren_san_c1}           SP test don POS OL chua xu ly
     [Tags]
     set test variable    ${sku_sp}    POL014sg3gj23
     Tạo đơn đặt hàng sàn shopee trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
-#    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến trang 'Chưa xử lý' Pos Online
     Tìm kiếm đơn hàng       ${oder_sn}
-#    SLEEP    10s
+    SLEEP    10s
     Huỷ đơn hàng sàn shopee qua API    ${order_sn}    ${sku_sp}
+    [Teardown]    close browser
 
 Check chức năng sẵn sàng giao tab Đã xử lý
     [Documentation]
     [Tags]
-#    Tạo mã Tracking_no ngẫu nhiên
-#    Tạo đơn đặt hàng sàn shopee trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}
-#                    ...     ${list_gia_san_pham}    READY_TO_SHIP    ${tracking_no}
+    Tạo mã Tracking_no ngẫu nhiên
+    Tạo đơn đặt hàng sàn shopee trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}
+                    ...     ${list_gia_san_pham}    READY_TO_SHIP    ${tracking_no}
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến trang 'Đã xử lý' Pos Online
     Lọc theo trạng thái giao hàng       Chưa sẵn sàng giao
@@ -38,15 +39,18 @@ Check chức năng sẵn sàng giao tab Đã xử lý
     Click 'Thao Tác'
     Chọn chức năng trong 'Thao tác'     Sẵn sàng giao
     Kiểm tra đơn hàng nằm trong danh sách sẵn sàng giao     ${order_sn}
-    close browser
-testhfvj
+    [Teardown]    close browser
 
 *** Keywords ***
 Kiểm tra đơn hàng nằm trong danh sách sẵn sàng giao
     [Arguments]    ${order_sn}
-    ${results}    Lấy tất cả đơn hàng đã sẵn sàng giao trong DS Đã xử lý
-    ${results}    convert to string    ${results}
-    should contain    ${results}    ${order_sn}
+    FOR    ${i}    IN RANGE    3
+        ${results}    Lấy tất cả đơn hàng đã sẵn sàng giao trong DS Đã xử lý
+        ${check}    run keyword and return status    list should contain value    ${results}    ${order_sn}
+        exit for loop if    ${check}
+        run keyword if    '${i}'=='2'     FAIL    đơn hàng '${order_sn}' không nằm trong danh sách sẵn sàng giao
+        sleep    5s
+    END
 
 Chọn đơn hàng đầu tiên trong DS
     ${order_sn}    Chọn đơn hàng đầu tiên trong danh sách
