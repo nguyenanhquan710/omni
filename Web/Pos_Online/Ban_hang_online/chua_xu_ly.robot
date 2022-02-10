@@ -6,7 +6,7 @@ Resource        ../../../Resources/Environment_Data/Env_Product/${env}.robot
 Đi đến trang 'Chưa xử lý' Pos Online
     go to    ${url_chua_xu_ly}
     wait until page finish loading
-    Đóng popup thông báo mở facebook fanpage
+    chua_xu_ly.Đóng popup thông báo mở facebook fanpage
 
 Đóng popup thông báo mở facebook fanpage
     ${check}    run keyword and ignore error    wait element and click      ${button_close_facebook}

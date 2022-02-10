@@ -5,7 +5,7 @@ Resource           ../../../Web/Pos_Online/Ban_hang_online/ban_hang_online.robot
 Resource           ../../../Web/Pos_Online/Ban_hang_online/chua_xu_ly.robot
 Resource           ../../../Api/Pos_Online/api_shopee.robot
 Resource           ../../../Api/api_shopee.robot
-
+Resource           ../../../Web/Pos_Online/Ban_hang_online/da_xu_ly.robot
 Suite Setup        Get BearerToken as suite variable    admin
 #Test Setup         Log skip test condition
 *** Variables ***
@@ -20,20 +20,38 @@ ${ten_sp_tren_san_c1}           SP test don POS OL chua xu ly
     set test variable    ${sku_sp}    POL014sg3gj23
     Tạo đơn đặt hàng sàn shopee trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
 #    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
-#    Đi đến trang 'Chưa xử lý' Pos Online
-#    Tìm kiếm đơn hàng       ${oder_sn}
+    Đi đến trang 'Chưa xử lý' Pos Online
+    Tìm kiếm đơn hàng       ${oder_sn}
 #    SLEEP    10s
     Huỷ đơn hàng sàn shopee qua API    ${order_sn}    ${sku_sp}
-testnhdb
-    Huỷ đơn hàng sàn shopee qua API    KOL1644466136912    POL014sg3gj23
+
 Check chức năng sẵn sàng giao tab Đã xử lý
     [Documentation]
     [Tags]
-    Tạo mã Tracking_no ngẫu nhiên
-    Tạo đơn đặt hàng sàn shopee trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP    ${tracking_no}
+#    Tạo mã Tracking_no ngẫu nhiên
+#    Tạo đơn đặt hàng sàn shopee trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}
+#                    ...     ${list_gia_san_pham}    READY_TO_SHIP    ${tracking_no}
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Đi đến trang 'Đã xử lý' Pos Online
+    Lọc theo trạng thái giao hàng       Chưa sẵn sàng giao
+    Chọn đơn hàng đầu tiên trong DS
+    Click 'Thao Tác'
+    Chọn chức năng trong 'Thao tác'     Sẵn sàng giao
+    Kiểm tra đơn hàng nằm trong danh sách sẵn sàng giao     ${order_sn}
+    close browser
+testhfvj
 
 *** Keywords ***
+Kiểm tra đơn hàng nằm trong danh sách sẵn sàng giao
+    [Arguments]    ${order_sn}
+    ${results}    Lấy tất cả đơn hàng đã sẵn sàng giao trong DS Đã xử lý
+    ${results}    convert to string    ${results}
+    should contain    ${results}    ${order_sn}
+
+Chọn đơn hàng đầu tiên trong DS
+    ${order_sn}    Chọn đơn hàng đầu tiên trong danh sách
+    set test variable    ${order_sn}    ${order_sn}
+
 Tạo mã Tracking_no ngẫu nhiên
     ${tracking_no}    generate random string     6     [LETTERS][NUMBERS]
     set test variable     ${tracking_no}     ${tracking_no}
