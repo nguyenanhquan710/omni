@@ -36,7 +36,6 @@ Tạo đơn đặt hàng sàn shopee trên KV pos
     ${info}     Tạo đơn hàng sàn Shopee Pos Online      ${input_shopee}    ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${order_Status}    tracking_No=${EMPTY}
     ${oder_sn}     get from dictionary    ${info}     ma_dh_shopee
     set test variable    ${oder_sn}         ${oder_sn}
-#    [Return]
 
 Chờ đến khi đơn hàng thành công
     [Arguments]    ${oder_sn}
