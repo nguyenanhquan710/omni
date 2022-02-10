@@ -24,15 +24,14 @@ ${ten_sp_tren_san_c1}           SP test don POS OL chua xu ly
     Tạo đơn đặt hàng sàn shopee trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến trang 'Chưa xử lý' Pos Online
-    Tìm kiếm đơn hàng       ${oder_sn}
-#    close browser
+    Tìm kiếm đơn hàng       ${order_sn}
+    [Teardown]    close all browsers
 
 [Shopee] Đơn hàng có trạng thái UNPAID trên sàn không đồng bộ về DS "chưa xử lý"
     [Documentation]    Tạo đơn hàng trên sàn có trạng thái UNPAID (chưa cập nhật trạng thái)        EXPECT: Đơn hàng không đồng bộ về DS "chưa xử lý"
     [Tags]    POS-02
     Tạo đơn hàng có trạng thái UNPAID trên sàn Shopee Pos Online    ${shopee_shop}    ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
     Đăng nhập quản lý trên Kiotviet                 ${web_url}      ${account}      ${password}
-    Đi đến trang 'Chưa xử lý' Pos Online
     Kiểm tra đơn hàng không ở trong DS 'Chưa xử lý'    ${order_sn}
     [Teardown]    close all browsers
 
@@ -40,10 +39,10 @@ ${ten_sp_tren_san_c1}           SP test don POS OL chua xu ly
     [Documentation]    Đơn hàng trong DS 'Chưa xử lý' -> Hủy đơn hàng trên sàn -> Đơn hàng ra khỏi DS 'Chưa xử lý'
     [Tags]    POS-03
     Tạo đơn đặt hàng sàn shopee trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
-    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
-    Kiểm tra đơn hàng đã ở trong DS 'Chưa xử lý'     ${order_sn}
-    Huỷ đơn hàng sàn shopee qua API     ${order_sn}     ${SKU_sp_tren_san_c1}    ${input_shopee}=${shopee_shop}    ${cancelReason}=OUT_OF_STOCK
-    Kiểm tra đơn hàng không ở trong DS 'Chưa xử lý'    ${order_sn}
+#    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+#    Kiểm tra đơn hàng đã ở trong DS 'Chưa xử lý'     ${order_sn}
+    Huỷ đơn hàng sàn shopee qua API     ${order_sn}     POL014sg3gj23
+#    Kiểm tra đơn hàng không ở trong DS 'Chưa xử lý'    ${order_sn}
     [Teardown]    close all browsers
 
 [Shopee] Kiểm tra bộ lọc gian hàng và ngày đặt hàng
@@ -67,31 +66,19 @@ ${ten_sp_tren_san_c1}           SP test don POS OL chua xu ly
     Hủy đơn hàng
     Kiểm tra đơn hàng không ở trong DS 'Chưa xử lý'    ${order_sn}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 *** Keywords ***
 Kiểm tra đơn hàng đã ở trong DS 'Chưa xử lý'
     [Arguments]    ${order_sn}
     Đi đến trang 'Chưa xử lý' Pos Online
     Tìm kiếm đơn hàng       ${order_sn}
-    page should contain element        //span[contains(text(),'${order_sn')]
+    page should contain element        //span[contains(text(),'${order_sn}')]
 
 Kiểm tra đơn hàng không ở trong DS 'Chưa xử lý'
     [Arguments]    ${order_sn}
     Đi đến trang 'Chưa xử lý' Pos Online
-    Tìm kiếm đơn hàng       ${order_sn}
-    page should not contain element    //span[contains(text(),'${order_sn')]
+    Wait Element And Input Text    ${textbox_tim_kiem_dh}       ${order_sn}
+    wait until page finish loading
+    page should contain    Không tìm thấy đơn hàng nào phù hợp
 
 Kiểm tra đơn hàng ở trong DS 'Đã xử lý'
     [Arguments]    ${order_sn}
@@ -101,8 +88,8 @@ Kiểm tra đơn hàng ở trong DS 'Đã xử lý'
 Tạo đơn đặt hàng sàn shopee trên KV pos
     [Arguments]    ${input_shopee}    ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${order_Status}
     ${info}     Tạo đơn hàng sàn Shopee Pos Online      ${input_shopee}    ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${order_Status}    tracking_No=${EMPTY}
-    ${oder_sn}     get from dictionary    ${info}     ma_dh_shopee
-    set test variable    ${oder_sn}         ${oder_sn}
+    ${order_sn}     get from dictionary    ${info}     ma_dh_shopee
+    set test variable    ${order_sn}         ${order_sn}
 #    [Return]
 
 #Chờ đến khi đơn hàng thành công

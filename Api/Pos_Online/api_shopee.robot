@@ -4,6 +4,7 @@ Resource          ../api_shopee.robot
 Library           DateTime
 Library           StringFormat
 Library           ../../Common/Lib/authorize.py
+Resource           ../../Resources/Environment_Data/Env_Product/${env}.robot
 
 *** Variables ***
 ${endpoint_shopee_webhook_tool}                     https://kvpos.com:57923
@@ -17,11 +18,12 @@ Huỷ đơn hàng sàn shopee qua API
     [Documentation]     cancelReason = UNDELIVERABLE_AREA (Khu vực không thể giao hàng) hoặc cancelReason":"OUT_OF_STOCK" (hết hàng)
     ...    mặc định để hết hàng. Huỷ đơn hàng sẽ xoá đơn hàng trên danh sách chưa xử lý
     [Arguments]     ${ordersn}     ${item_sku}    ${input_shopee}=${shopee_shop}    ${cancelReason}=OUT_OF_STOCK    # ex: ordersn= KOL1644312720297
+    Get BearerToken as suite variable    admin
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
     ${endpoint_cancel_oder}     replace string using regexp    ${endpoint_cancel_oder_raw}    {}    ${ordersn}
     ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
     ${get_item_id}   ${get_parent_item_id}     ${get_item_sku}    Get item id, parent item id and item sku in Shopee by Shopee Product Sku thr API    ${input_shopee}    ${item_sku}
-    ${data_cancel_oder}    Set Variable    {"orderId":"${ordersn}","shopId":${get_identitykey_id},"platform":"ShopeeOrder","cancelReason":"${cancelReason}","itemId":${get_item_id},"variationId":0}
+    ${data_cancel_oder}    Set Variable    {"orderId":"${ordersn}","shopId":${get_identitykey_id},"platform":"ShopeeOrder","cancelReason":"${cancelReason}","itemId":${item_sku},"variationId":0}
     Log    ${data_cancel_oder}
     Create Session    lolo1    ${endpoint_kvpos_oders}
     ${resp1}=    Post Request    lolo1    ${endpoint_cancel_oder}   data=${data_cancel_oder}    headers=${headers}
@@ -178,3 +180,16 @@ Tạo đơn hàng có trạng thái UNPAID trên sàn Shopee Pos Online
     Log    ${resp.json()}
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    201
+    #lấy ra orderSn
+    ${get_ma_dh_shopee}      Get data from response json     ${resp.json()}      $..orderSn
+    ${info}    create dictionary
+    ...    ten_kh=${ten_kh}
+    ...    dia_chi=${dia_chi}
+    ...    phuong_xa=${phuong_xa}
+    ...    dien_thoai=${dien_thoai}
+    ...    ma_dh_shopee=${get_ma_dh_shopee}
+    ...    item_id=${get_item_id}
+    log to console    Đơn hàng có OrderSN '${get_ma_dh_shopee}' đã được tạo thành công
+    [Return]    ${info}
+    ${order_sn}     get from dictionary    ${info}      ma_dh_shopee
+    set test variable    ${order_sn}        ${order_sn}
