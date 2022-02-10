@@ -17,6 +17,7 @@ Huỷ đơn hàng sàn shopee qua API
     [Documentation]     cancelReason = UNDELIVERABLE_AREA (Khu vực không thể giao hàng) hoặc cancelReason":"OUT_OF_STOCK" (hết hàng)
     ...    mặc định để hết hàng. Huỷ đơn hàng sẽ xoá đơn hàng trên danh sách chưa xử lý
     [Arguments]     ${ordersn}     ${item_sku}    ${input_shopee}=${shopee_shop}    ${cancelReason}=OUT_OF_STOCK    # ex: ordersn= KOL1644312720297
+    Get BearerToken as suite variable    admin
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
     ${endpoint_cancel_oder}     replace string using regexp    ${endpoint_cancel_oder_raw}    {}    ${ordersn}
     ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
