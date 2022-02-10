@@ -22,7 +22,6 @@ ${ten_sp_tren_san_c1}           SP test don POS OL chua xu ly
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến trang 'Chưa xử lý' Pos Online
     Tìm kiếm đơn hàng       ${oder_sn}
-    SLEEP    10s
     Huỷ đơn hàng sàn shopee qua API    ${order_sn}    ${sku_sp}
     [Teardown]    close browser
 
