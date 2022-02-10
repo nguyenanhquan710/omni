@@ -132,4 +132,64 @@ Get item name of shopee sandbox by SKU product
     ${get_name}      Get data from response json    ${get_resp}    $..Data[?(@.ItemSku=='${ItemSku}')].ItemName
     [Return]    ${get_name}
 
+Get thông tin đơn hàng trên KV Pos
+    [Arguments]     ${ordersn}     ${input_shopee}=${shopee_shop}    # ex: ordersn= KOL1644312720297
+    ${headers}    Create Dictionary    Content-Type=application/json
+    ${timestamp}=    get timestamp
+     ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
+    ${data_get_oders}    Set Variable    { "page": 1, "limit": 20, "search": "${ordersn}", "CreatedAtStart": ${timestamp}, "CreatedAtEnd": ${timestamp}, "BranchId": "${get_identitykey_id}", "tab": "unprocessed", "exact": true }
+    Log    ${data_get_oders}
+    Create Session    lolo1    ${endpoint_kvpos_oders}
+    ${resp1}=    Post Request    lolo1    ${endpoint_oders_get}   data=${data_get_oders}    headers=${headers}
+    Log    ${resp1.request.body}
+    Log    ${resp1.json()}
+    log    ${resp1.status_code}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    [Return]    ${resp1.json()}
 
+Tạo đơn hàng có trạng thái UNPAID trên sàn Shopee Pos Online
+    [Arguments]    ${input_shopee}    ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${order_Status}    ${tracking_No}=${EMPTY}
+    #Chuyển bị data 'thông tin người dùng'
+    ${rand_str}       generate random string    10
+    ${rand_num}       generate random string    8    [NUMBERS]
+    ${ten_kh}       catenate    AUTO_NAME_${rand_str}
+    ${dia_chi}      catenate    AUTO_ADDRESS_${rand_str}
+    ${phuong_xa}    catenate    AUTO_ADDRESS2_${rand_str}
+    ${dien_thoai}   catenate    09${rand_num}
+    # Tạo đơn đặt hàng mới
+    ${length}     Get Length    ${list_sku_san_pham}
+    ${data_item}      Create List
+    FOR    ${index}      IN RANGE    ${length}
+        ${get_item_id}   ${get_parent_item_id}     ${get_item_sku}    Get item id, parent item id and item sku in Shopee by Shopee Product Sku thr API    ${input_shopee}    ${list_sku_san_pham[${index}]}
+        ${item_name}    Get item name of shopee sandbox by SKU product    ${input_shopee}    ${get_item_sku}
+        IF     '${get_item_id}'=='${get_parent_item_id}'
+            Append To List     ${data_item}     { "itemId": ${get_item_id}, "itemSku": "${get_item_sku}", "itemName": "${item_name}", "variationOriginalPrice": ${list_gia_san_pham[${index}]}, "variationQuantityPurchased": ${list_gia_san_pham[${index}]} }
+        ELSE
+            Append To List     ${data_item}     {"itemId":${get_parent_item_id},"itemSku":"${get_item_sku}", "itemName": "${item_name}","variationId":${get_item_id}, "variationSku":"${get_item_sku}","variationOriginalPrice": ${list_gia_san_pham[${index}]},"variationQuantityPurchased": ${list_so_luong_san_pham[${index}]}}
+        END
+    END
+    Log     ${data_item}
+    ${data_item}    Convert List to String    ${data_item}
+    ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
+    ${data}         Catenate    { "recipientAddress": { "name": "${ten_kh}", "phone": "${dien_thoai}", "city": "${dia_chi}", "district": "${phuong_xa}", "state": "${dia_chi}", "fullAddress": "${dia_chi}" }, "messageToSeller": "${phuong_xa}", "note": "${phuong_xa}", "orderItems": [${data_item}], "trackingNo": "${trackingNo}", "buyerUsername": "${ten_kh}", "shopId": ${get_identitykey_id} }
+    Log    ${data}
+    ${headers}    Create Dictionary    Content-Type=application/json
+    Create Session    lolo    ${endpoint_shopee_tool}   verify=True
+    ${resp}=    Post Request    lolo    ${endpoint_shopee_create_order}   data=${data}    headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.json()}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    201
+    #lấy ra orderSn
+    ${get_ma_dh_shopee}      Get data from response json     ${resp.json()}      $..orderSn
+    ${info}    create dictionary
+    ...    ten_kh=${ten_kh}
+    ...    dia_chi=${dia_chi}
+    ...    phuong_xa=${phuong_xa}
+    ...    dien_thoai=${dien_thoai}
+    ...    ma_dh_shopee=${get_ma_dh_shopee}
+    ...    item_id=${get_item_id}
+    log to console    Đơn hàng có OrderSN '${get_ma_dh_shopee}' đã được tạo thành công
+    [Return]    ${info}
+    ${order_sn}     get from dictionary    ${info}      ma_dh_shopee
+    set test variable    ${order_sn}        ${order_sn}

@@ -2,9 +2,10 @@
 Resource        ../../../Common/Lib/common_kiotviet_keywords.robot
 Resource        ../../../Common/Lib/common_web_keywords.robot
 Resource        ../../../Resources/Environment_Data/Env_Product/${env}.robot
+<<<<<<< HEAD
 *** Keywords ***
 Đi đến trang 'Đã xử lý' Pos Online
-    go to    ${url_chua_xu_ly}
+    go to    ${url_da_xu_ly}
     wait until page finish loading
     Đóng popup thông báo mở facebook fanpage
 
@@ -27,3 +28,8 @@ ${button_close_facebook}                //a[@role='button' and text()='Đóng']
 ${content_chua_xu_ly}                   //span[text()='Chưa xử lý']
 ${textbox_tim_kiem_dh}                  //input[@placeholder='Tìm kiếm đơn hàng']
 ${button_loc_tt_giao}                   (//span[@class="k-icon k-i-arrow-s"])[2]
+=======
+
+*** Variables ***
+${url_da_xu_ly}                 ${URL}/posonline/#/order/resolved
+

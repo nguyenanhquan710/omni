@@ -8,12 +8,24 @@ Resource        ../../../Resources/Environment_Data/Env_Product/${env}.robot
     ${check}    run keyword and ignore error    wait element and click      ${button_close_facebook}
     run keyword if    '${check}[0]'=='PASS'     wait until element is not visible    ${button_close_facebook}
 
-Click mục 'Chưa xử lý'
-    wait element and click    ${content_chua_xu_ly}
-    wait until element is visible    id=kt_content
-
 *** Variables ***
-${url_ban_hang_online}                  ${URL}/posonline/#/dashboard/analysis
-${button_close_facebook}                //a[@role='button' and text()='Đóng']
-${content_chua_xu_ly}                   //span[text()='Chưa xử lý']
+${url_ban_hang_online}              ${URL}/posonline/#/dashboard/analysis
+${button_close_facebook}            //a[@role='button' and text()='Đóng']
+${content_chua_xu_ly}               //span[text()='Chưa xử lý']
+${menu_dashboard}                   //i[@class='fal fa-home-lg-alt']
+${menu_don_hang}                    //i[@class='fas fa-box-check']
+${menu_chua_xu_ly}                  //div[text()=' Chưa xử lý ']
+${menu_da_xu_ly}                    //div[text()=' Đã xử lý ']
+${menu_dang_giao}                   //div[text()=' Đang giao ']
+${menu_da_giao}                     //div[text()=' Đã giao ']
+${menu_don_huy}                     //div[text()=' Đơn hủy ']
+${menu_tra_hang_hoan_tien}          //div[text()=' Trả hàng/Hoàn tiền ']
+${select_all_checkbox}              //input[@id='selectAllOrder']
+${dropdownlist_tat_ca_gian_hang}    //span[text()='Tất cả gian hàng']
+${date_filter}                      //span[@class='date-filter']
+${order_status_chua_xu_ly}          READY_TO_SHIP               #trackingNO = null
+${order_status_da_xu_ly}            READY_TO_SHIP               #trackingNo != null
+${order_status_dang_giao}           SHIPPED                     # hoặc bằng "TO_CONFIRM_RECEIVE"
+${order_status_da_giao}             COMPLETED                   # LogisticsStatus = "LOGISTICS_DELIVERY_DONE"
+${order_status_yeu_cau_huy}         IN_CANCEL
 
