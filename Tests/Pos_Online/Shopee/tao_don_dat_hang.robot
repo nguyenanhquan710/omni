@@ -4,6 +4,7 @@ Resource           ../../../Web/KiotViet/dang_nhap.robot
 Resource           ../../../Web/Pos_Online/Ban_hang_online/ban_hang_online.robot
 Resource           ../../../Web/Pos_Online/Ban_hang_online/chua_xu_ly.robot
 Resource           ../../../Web/Pos_Online/Ban_hang_online/da_xu_ly.robot
+Resource           ../../../Web/Pos_Online/Ban_hang_online/dang_giao.robot
 #Resource           Common/Lib/common_keywords.robot
 #Resource           Api/api_access.robot
 #Resource           ../../../../Api/api_danhmuc_hanghoa.robot
@@ -44,11 +45,21 @@ ${ten_sp_tren_san_c1}           SP test don POS OL chua xu ly
     [Documentation]    Đơn hàng trong DS 'Chưa xử lý' -> Hủy đơn hàng trên sàn -> Đơn hàng ra khỏi DS 'Chưa xử lý'
     [Tags]    POS-03
     Tạo đơn đặt hàng sàn shopee trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
-#    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
-#    Kiểm tra đơn hàng đã ở trong DS 'Chưa xử lý'     ${order_sn}
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Kiểm tra đơn hàng đã ở trong DS 'Chưa xử lý'     ${order_sn}
     Huỷ đơn hàng sàn shopee qua API     ${order_sn}     POL014sg3gj23
-#    Kiểm tra đơn hàng không ở trong DS 'Chưa xử lý'    ${order_sn}
+    Kiểm tra đơn hàng không ở trong DS 'Chưa xử lý'    ${order_sn}
     [Teardown]    close all browsers
+
+[Shopee] Thay đổi trạng thái đơn hàng bằng cách đổi trạng thái đơn hàng trên sàn shopee
+    [Documentation]    Đơn hàng trong DS 'chưa xử lý' -> chuẩn bị hàng trên sàn (đổi trạng thái đơn hàng) -> đơn hàng ra khỏi DS 'chưa xử lý'
+    [Tags]    POS-04
+    Tạo đơn đặt hàng sàn shopee trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Kiểm tra đơn hàng đã ở trong DS 'Chưa xử lý'     ${order_sn}
+    Thay đổi trạng thái đơn hàng trên sàn shopee     ${order_sn}      SHIPPED     ${shopee_shop}
+    Kiểm tra đơn hàng không ở trong DS 'Chưa xử lý'    ${order_sn}
+    [Teardown]     close all browsers
 
 [Shopee] Kiểm tra bộ lọc gian hàng và ngày đặt hàng
 
@@ -70,7 +81,8 @@ ${ten_sp_tren_san_c1}           SP test don POS OL chua xu ly
     Kiểm tra đơn hàng đã ở trong DS 'Chưa xử lý'     ${order_sn}
     Hủy đơn hàng
     Kiểm tra đơn hàng không ở trong DS 'Chưa xử lý'    ${order_sn}
-    [Teardown]    close all browsers
+    Kiểm tra đơn hàng đã được hủy trên sàn      ${order_sn}
+#    [Teardown]    close all browsers
 
 [Shopee] Tạo đơn hàng Đã xử lý
     [Documentation]    Tạo Đơn hàng trên sàn có trạng thái " READ_TO_SHIP "  + có tracking_no     EXPECT: Đơn hàng  0001MH  đồmh bộ về trong DS " đã xử lý "
@@ -93,18 +105,46 @@ ${ten_sp_tren_san_c1}           SP test don POS OL chua xu ly
     Kiểm tra giao diện hiển thị ra danh sách 2 hàng và button xem thêm
     [Teardown]    close all browsers
 
+[Shopee] Kiểm tra điều kiện đơn hàng ra khỏi danh sách "đã xử lý"
+    [Documentation]    Tạo đơn hàng có trạng thái "READ_TO_SHIP"  + có tracking_no -> chuẩn bị hàng trên sàn (SHIPPED) -> đơn hàng ra khỏi DS "Đã xử lý"
+    [Tags]    POS-10
+    Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Cập nhật trạng thái đơn hàng        ${order_sn}    SHIPPED
+    Kiểm tra đơn hàng không ở trong DS 'Đã xử lý'   ${order_sn}
+#    [Teardown]    close all browsers
+
+
+[Shopee] Kiểm tra số lượng của sản phẩm trong đơn hàng
+    [Documentation]    Tạo đơn hàng với số lượng 1 có trạng thái "READ_TO_SHIP"  + có tracking_no -> chuẩn bị hàng trên sàn (SHIPPED) -> hiển thị đúng số lượng như đơn trên sàn
+    [Tags]    POS-11
+    Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Cập nhật trạng thái đơn hàng        ${order_sn}    SHIPPED
+    Đi đến trang 'Đang giao' Pos Online
+    page should contain element             //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//div[contains(text(),'x1')]
+    [Teardown]     close all browsers
+
+[Shopee] Kiểm tra cột ngày đặt hàng của đơn hàng
+    [Documentation]    Tạo đơn hàng với số lượng 1 có trạng thái "READ_TO_SHIP"  + có tracking_no
+    [Tags]    POS-12
+    
 
 
 *** Keywords ***
 Kiểm tra đơn hàng đã ở trong DS 'Chưa xử lý'
     [Arguments]    ${order_sn}
     Đi đến trang 'Chưa xử lý' Pos Online
+    Reload Page
+    wait until page finish loading
     Tìm kiếm đơn hàng       ${order_sn}
     page should contain element        //span[contains(text(),'${order_sn}')]
 
 Kiểm tra đơn hàng không ở trong DS 'Chưa xử lý'
     [Arguments]    ${order_sn}
     Đi đến trang 'Chưa xử lý' Pos Online
+    Reload Page
+    wait until page finish loading
     Wait Element And Input Text    ${textbox_tim_kiem_dh}       ${order_sn}
     wait until page finish loading
     page should contain    Không tìm thấy đơn hàng nào phù hợp
@@ -112,7 +152,16 @@ Kiểm tra đơn hàng không ở trong DS 'Chưa xử lý'
 Kiểm tra đơn hàng ở trong DS 'Đã xử lý'
     [Arguments]    ${order_sn}
     Đi đến trang 'Đã xử lý' Pos Online
+    Reload Page
+    wait until page finish loading
     page should contain element    //span[contains(text(),'${order_sn}')]
+
+Kiểm tra đơn hàng không ở trong DS 'Đã xử lý'
+    [Arguments]    ${order_sn}
+    Đi đến trang 'Đã xử lý' Pos Online
+    reload page
+    wait until page finish loading
+    page should not contain element    //span[contains(text(),'${order_sn}')]
 
 Tạo đơn đặt hàng sàn shopee trên KV pos
     [Arguments]    ${input_shopee}    ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${order_Status}
@@ -137,6 +186,17 @@ Kiểm tra giao diện hiển thị ra danh sách 2 hàng và button xem thêm
     wait element and click         ${button_xem_them}
     element should be visible      ${button_thu_gon}
     page should contain element    //div[text()=' Nắp cốc silicon ']
+
+Thay đổi trạng thái đơn hàng trên sàn shopee
+    [Arguments]    ${order_sn}      ${order_Status}     ${shopee_shop}
+    Cập nhật trạng thái đơn hàng    ${order_sn}    ${order_Status}
+    Post Webhook trạng thái đơn     ${shopee_shop}     ${order_sn}     ${order_Status}
+
+Kiểm tra đơn hàng đã được hủy trên sàn
+    [Arguments]    ${order_sn}
+    Lấy chi tiết thông tin trạng thái đơn hàng      ${order_sn}
+    should be equal    ${get_order_status}          CANCELLED
+
 #Chờ đến khi đơn hàng thành công
 #    [Arguments]    ${oder_sn}
 #    FOR    ${i}    IN RANGE    4

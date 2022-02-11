@@ -19,12 +19,6 @@ Lọc trạng thái giao hàng
 Lấy đơn hàng đầu tiên trong danh sách
 
 *** Variables ***
-${url_chua_xu_ly}                       ${URL}/posonline/#/order/resolved
-${button_close_facebook}                //a[@role='button' and text()='Đóng']
-${content_chua_xu_ly}                   //span[text()='Chưa xử lý']
-${textbox_tim_kiem_dh}                  //input[@placeholder='Tìm kiếm đơn hàng']
 ${button_loc_tt_giao}                   (//span[@class="k-icon k-i-arrow-s"])[2]
-
-*** Variables ***
 ${url_da_xu_ly}                 ${URL}/posonline/#/order/resolved
 

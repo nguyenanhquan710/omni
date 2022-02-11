@@ -28,6 +28,7 @@ Hủy đơn hàng
     Wait Element And Click    ${button_huy_don}
     wait until page finish loading
     Wait Element And Click    ${dropdownlist_chon_ly_do_huy_don}
+    wait until page finish loading
     Wait Element And Click    ${option_het_hang}
     Wait Element And Click    ${button_xac_nhan}
     Wait for text to appear on page    Hủy đơn hàng ${order_sn} thành công!

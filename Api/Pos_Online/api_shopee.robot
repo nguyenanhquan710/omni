@@ -12,6 +12,7 @@ ${endpoint_kvpos_oders}                             https://k8s.kvpos.com:53024
 ${endpoint_oders_get}                               /orders/get
 ${shopee_shop}                                      Platform SANDBOX 3218 240f8e7da4611a92a8f6
 ${endpoint_cancel_oder_raw}                         /orders/{}/cancel
+${endpoint_get_order}                               api/v1/orders/detail
 *** Keywords ***
 Huỷ đơn hàng sàn shopee qua API
     [Documentation]     cancelReason = UNDELIVERABLE_AREA (Khu vực không thể giao hàng) hoặc cancelReason":"OUT_OF_STOCK" (hết hàng)
@@ -99,6 +100,21 @@ Cập nhật trạng thái đơn hàng
     Log    ${resp1.json()}
     log    ${resp1.status_code}
     Should Be Equal As Strings    ${resp1.status_code}    200
+
+Lấy chi tiết thông tin trạng thái đơn hàng
+    [Documentation]   1. HỦY ĐƠN HÀNG : CANCELLED
+    [Arguments]         ${order_sn}     ${shop_id}=2962
+    ${headers}      create dictionary    Content-Type=application/json
+    ${data}     set variable    {"shopid":"${shop_id}","ordersn_list":["${order_sn}"]}
+    log    ${data}
+    create session    lolo1     ${endpoint_shopee_tool}
+    ${resp1}=   post request    lolo1   ${endpoint_get_order}   data=${data}    headers=${headers}
+    log    ${resp1.request.body}
+    log    ${resp1.json()}
+    log    ${resp1.status_code}
+    should be equal as strings    ${resp1.status_code}      200
+    ${get_order_status}     Get data from response json     ${resp1.json()}      $..order_status
+    set test variable    ${get_order_status}    ${get_order_status}
 
 Post Webhook trạng thái đơn
     [Documentation]     1. CHƯA XỬ LÝ: order_status = READY_TO_SHIP  tracking_no =rỗng
