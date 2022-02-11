@@ -5,7 +5,7 @@ Resource        ../../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource        chua_xu_ly.robot
 *** Keywords ***
 Đi đến trang 'Đang giao' Pos Online
-    go to    ${url_da_xu_ly}
+    go to    ${url_dang_giao}
     wait until page finish loading
     Đóng popup thông báo mở facebook fanpage
 

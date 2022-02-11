@@ -82,7 +82,7 @@ ${ten_sp_tren_san_c1}           SP test don POS OL chua xu ly
     Hủy đơn hàng
     Kiểm tra đơn hàng không ở trong DS 'Chưa xử lý'    ${order_sn}
     Kiểm tra đơn hàng đã được hủy trên sàn      ${order_sn}
-#    [Teardown]    close all browsers
+    [Teardown]    close all browsers
 
 [Shopee] Tạo đơn hàng Đã xử lý
     [Documentation]    Tạo Đơn hàng trên sàn có trạng thái " READ_TO_SHIP "  + có tracking_no     EXPECT: Đơn hàng  0001MH  đồmh bộ về trong DS " đã xử lý "
@@ -112,7 +112,7 @@ ${ten_sp_tren_san_c1}           SP test don POS OL chua xu ly
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Cập nhật trạng thái đơn hàng        ${order_sn}    SHIPPED
     Kiểm tra đơn hàng không ở trong DS 'Đã xử lý'   ${order_sn}
-#    [Teardown]    close all browsers
+    [Teardown]    close all browsers
 
 
 [Shopee] Kiểm tra số lượng của sản phẩm trong đơn hàng
@@ -128,40 +128,51 @@ ${ten_sp_tren_san_c1}           SP test don POS OL chua xu ly
 [Shopee] Kiểm tra cột ngày đặt hàng của đơn hàng
     [Documentation]    Tạo đơn hàng với số lượng 1 có trạng thái "READ_TO_SHIP"  + có tracking_no
     [Tags]    POS-12
-    
+
+[Shopee] Kiểm tra cột tổng đơn hàng
+    [Documentation]    Tạo đơn hàng với số lượng 1 có trạng thái "READ_TO_SHIP"  + có tracking_no
+    ...                Check cột tổng đơn hàng : Hiển thị đúng số tiền (50k) và phương thức thanh toán của đơn hàng là thanh toán khi nhận hàng
+    [Tags]    POS-13
+    Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
+    Cập nhật trạng thái đơn hàng        ${order_sn}    SHIPPED
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Đi đến trang 'Đang giao' Pos Online
+    Kiểm tra cột tổng đơn hàng      ${order_sn}
+    [Teardown]    close all browsers
 
 
 *** Keywords ***
 Kiểm tra đơn hàng đã ở trong DS 'Chưa xử lý'
     [Arguments]    ${order_sn}
-    Đi đến trang 'Chưa xử lý' Pos Online
-    Reload Page
-    wait until page finish loading
-    Tìm kiếm đơn hàng       ${order_sn}
-    page should contain element        //span[contains(text(),'${order_sn}')]
+    FOR    ${i}     IN RANGE    3
+        Đi đến trang 'Chưa xử lý' Pos Online
+        Tìm kiếm đơn hàng       ${order_sn}
+        ${check}    run keyword and return status    page should contain element        //span[contains(text(),'${order_sn}')]
+        exit for loop if    '${check}'=='True'
+    END
 
 Kiểm tra đơn hàng không ở trong DS 'Chưa xử lý'
     [Arguments]    ${order_sn}
     Đi đến trang 'Chưa xử lý' Pos Online
-    Reload Page
-    wait until page finish loading
     Wait Element And Input Text    ${textbox_tim_kiem_dh}       ${order_sn}
     wait until page finish loading
     page should contain    Không tìm thấy đơn hàng nào phù hợp
 
 Kiểm tra đơn hàng ở trong DS 'Đã xử lý'
     [Arguments]    ${order_sn}
-    Đi đến trang 'Đã xử lý' Pos Online
-    Reload Page
-    wait until page finish loading
-    page should contain element    //span[contains(text(),'${order_sn}')]
+    FOR    ${i}     IN RANGE    3
+        Đi đến trang 'Đã xử lý' Pos Online
+        ${check}    run keyword and return status    page should contain element    //span[contains(text(),'${order_sn}')]
+        exit for loop if    '${check}'=='True'
+    END
 
 Kiểm tra đơn hàng không ở trong DS 'Đã xử lý'
     [Arguments]    ${order_sn}
-    Đi đến trang 'Đã xử lý' Pos Online
-    reload page
-    wait until page finish loading
-    page should not contain element    //span[contains(text(),'${order_sn}')]
+    FOR    ${i}     IN RANGE    3
+        Đi đến trang 'Đã xử lý' Pos Online
+        ${check}    run keyword and return status    page should not contain element    //span[contains(text(),'${order_sn}')]
+        run keyword if    '${check}'=='True'    exit for loop
+    END
 
 Tạo đơn đặt hàng sàn shopee trên KV pos
     [Arguments]    ${input_shopee}    ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${order_Status}
@@ -197,20 +208,14 @@ Kiểm tra đơn hàng đã được hủy trên sàn
     Lấy chi tiết thông tin trạng thái đơn hàng      ${order_sn}
     should be equal    ${get_order_status}          CANCELLED
 
-#Chờ đến khi đơn hàng thành công
-#    [Arguments]    ${oder_sn}
-#    FOR    ${i}    IN RANGE    4
-#        ${text}    Get thông tin đơn hàng trên kv pos          ${oder_sn}
-#        ${text}    convert to string    ${text}
-#        ${check}    run keyword and return status    should contain       ${text}    ${oder_sn}
-#        exit for loop if    ${check}
-#        run keyword if    '${i}'=='3'       FAIL     Đơn hàng không được tạo thành công
-#        sleep    5s
-#    END
-#    set test variable    ${text}    ${text}
+Kiểm tra cột tổng đơn hàng
+    [Arguments]    ${order_sn}
+    FOR     ${i}        IN RANGE    3
+        ${check}    run keyword and return status    page should contain element    //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//div[contains(text(),' đ 50,000 ')]
+        run keyword if    '${check}'=='Fasle'     reload page
+        wait until page finish loading
+        exit for loop if  '${check}'=='True'
+    END
+    page should contain element    //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//h5[contains(text(),'Thanh toán khi nhận hàng')]
 
-#Chờ đến khi đơn hàng thành công
-#    [Arguments]    ${order_sn}
-#    ${check}    run keyword and return status    wait until keyword succeeds    10x     15s     Assert order exist succeed      ${order_sn}
-#    run keyword if    '${check}'=='False'       fail    Tạo đơn hàng không thành công
 
