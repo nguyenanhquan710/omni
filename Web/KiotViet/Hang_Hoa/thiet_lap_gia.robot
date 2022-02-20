@@ -248,3 +248,11 @@ ${tabbut_pham_vi_ap_dung}           //a[.='Phạm vi áp dụng']
 ${button_close_branch_edit}         //label[text()='Chi nhánh']/ancestor::aside/following-sibling::div//span[@class="k-icon k-i-close"]
 ${listbox_edit_branch}              //label[text()='Chi nhánh']/ancestor::aside/following-sibling::div//div[@class="k-multiselect-wrap k-floatwrap"]
 ${button_luu_bang_gia}              //a[@ng-click="savePriceBook()"][text()='Lưu (F9)']
+${button_edit_price_book}           //a[@ng-click='EditPriceBook()']
+${tabbut_pham_vi_ap_dung}           //a[.='Phạm vi áp dụng']
+${button_close_branch_edit}         //label[text()='Chi nhánh']/ancestor::aside/following-sibling::div//span[@class="k-icon k-i-close"]
+${listbox_edit_branch}              //label[text()='Chi nhánh']/ancestor::aside/following-sibling::div//div[@class="k-multiselect-wrap k-floatwrap"]
+${button_luu_bang_gia}              //a[@ng-click="savePriceBook()"][text()='Lưu (F9)']
+
+
+

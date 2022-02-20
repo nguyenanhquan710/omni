@@ -10,9 +10,6 @@ Resource           ../../../../../Web/KiotViet/Giao_dich/hoa_don.robot
 Resource           ../../../../../Web/KiotViet/Thiet_Lap/lich_su_thao_tac.robot
 Resource           ../../../../../Common/Lib/common_keywords.robot
 
-Suite Setup           Get BearerToken as suite variable    admin
-Suite Teardown        Close all browsers
-
 *** Variables ***
 #  => NOTE: nếu kiểm tra thấy đơn hàng về trong đơn hàng lỗi, kiểm tra số lượng tồn kho
 @{ten_san_pham_tren_san_case1}                      auto LZD CREATE ODER Bộ mỹ phẩm 04

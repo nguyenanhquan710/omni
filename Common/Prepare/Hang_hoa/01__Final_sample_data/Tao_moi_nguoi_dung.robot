@@ -5,7 +5,7 @@ Resource          ../Sources/thietlap.robot
 *** Test Cases ***
 #Tên người dùng        Tên đăng nhập      Mật khẩu    SĐT              Vai trò
 SQ                    [Tags]            SQ
-                      [Template]        Create new user
+                      [Template]        Tạo mới người dùng
                       Đặng Văn Lê           le.dv              123         0354478512       Quản trị chi nhánh
                       Nguyễn Thị An         an.nt              123         0395545534       Quản trị chi nhánh
                       Đỗ Xuân Sơn           son.dx             123         0987545821       Quản trị chi nhánh
@@ -31,7 +31,7 @@ NBR                   [Tags]            NBR
                       Nhân viên thu ngân
 
 PQ                    [Tags]            PQ
-                      [Template]        Create new user
+                      [Template]        Tạo mới người dùng
                       Chu Thị Thủy          thuy.ct            123         0985654785       Nhân viên thu ngân
                       Dào Bích Ngọc         ngoc.db            123         0985475214       Nhân viên thu ngân
                       Nguyễn Thị Nhâm       nham.nt            123         0985657524       Nhân viên thu ngân
@@ -42,5 +42,5 @@ PQ                    [Tags]            PQ
                       Nông Đức Mạnh         manh.nd            123         0985321456       Nhân viên kho
 
 Nang cap chuyen hang                    [Tags]           NCCH
-                      [Template]        Create new user
+                      [Template]        Tạo mới người dùng
                       Hoàng Thị Mai        mai.ht              123         0985354545       Nhân viên thu ngân
