@@ -49,6 +49,7 @@ Check case sửa giá trị bảng giá
     Sửa tên bảng giá và verify update bảng giá trong combobox       Bảng giá này đã được sửa
     Sửa giá trị bảng giá và verify update bảng giá                  Bảng giá này đã được sửa
     Xóa bảng giá                                                    Bảng giá này đã được sửa
+
 [Shopee] User không có quyền xem bảng giá
     [Tags]     shopee    new    dev    live
     Tạo người dùng mới                                                     Hoàng Thị Sinh          userTestA
