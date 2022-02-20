@@ -10,6 +10,7 @@ Resource           ../../../Web/Pos_Online/Ban_hang_online/dang_giao.robot
 #Resource           ../../../../Api/api_danhmuc_hanghoa.robot
 Resource           ../../../Api/Pos_Online/api_shopee.robot
 Resource           ../../../Api/api_shopee.robot
+Library            DateTime
 
 Suite Setup        Get BearerToken as suite variable    admin
 #Test Setup         Log skip test condition
@@ -128,6 +129,15 @@ ${ten_sp_tren_san_c1}           SP test don POS OL chua xu ly
 [Shopee] Kiểm tra cột ngày đặt hàng của đơn hàng
     [Documentation]    Tạo đơn hàng với số lượng 1 có trạng thái "READ_TO_SHIP"  + có tracking_no
     [Tags]    POS-12
+    Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
+    Cập nhật trạng thái đơn hàng        ${order_sn}    SHIPPED
+    Lấy chi tiết thông tin trạng thái đơn hàng      ${order_sn}
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Đi đến trang 'Đang giao' Pos Online
+    Tìm kiếm đơn hàng    ${order_sn}
+    Verify hiển thị đúng ngày đặt hàng của đơn hàng trên sàn    ${get_created_at}
+    [Teardown]     close all browsers
+
 
 [Shopee] Kiểm tra cột tổng đơn hàng
     [Documentation]    Tạo đơn hàng với số lượng 1 có trạng thái "READ_TO_SHIP"  + có tracking_no
@@ -139,6 +149,19 @@ ${ten_sp_tren_san_c1}           SP test don POS OL chua xu ly
     Đi đến trang 'Đang giao' Pos Online
     Kiểm tra cột tổng đơn hàng      ${order_sn}
     [Teardown]    close all browsers
+
+[Shopee] Kiểm tra cột vận chuyển khi gian hàng có bật các đơn vị vận chuyển
+    [Documentation]     1: Tạo đơn hàng có id: 0001MH trên sàn có trackingno
+    ...                 2: Đơn vị vận chuyển là Shopee Express
+    [Tags]    POS-14
+    Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Đi đến trang 'Đã xử lý' Pos Online
+    Lấy chi tiết thông tin trạng thái đơn hàng  ${order_sn}
+    Veriry hiển thị đúng đơn vị vận chuyển và trackingNo    ${order_sn}
+    [Teardown]    close all browsers
+
+[Shopee] Kiểm tra phân quyền
 
 
 *** Keywords ***
@@ -218,4 +241,21 @@ Kiểm tra cột tổng đơn hàng
     END
     page should contain element    //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//h5[contains(text(),'Thanh toán khi nhận hàng')]
 
+Verify hiển thị đúng ngày đặt hàng của đơn hàng trên sàn
+    [Arguments]    ${get_created_at}
+    ${date}    Convert Date    ${get_created_at}      result_format=%Y-%m-%d %H:%M:%S.%f
+    ${time}    add time to date     ${date}     7 hours     result_format=%d/%m/%Y %I:%M %p
+    ${order_time}     get text    //div[@class='cell-order-date']
+    ${order_time}     convert date    ${order_time}     result_format=%d/%m/%Y %I:%M %p
+    should be equal    ${time}      ${order_time}
 
+Veriry hiển thị đúng đơn vị vận chuyển và trackingNo
+    [Arguments]    ${order_sn}
+    FOR    ${i}     IN RANGE    3
+        Đi đến trang 'Đã xử lý' Pos Online
+        ${check}    run keyword and return status    page should contain element    //span[contains(text(),'${order_sn}')]
+        run keyword if    '${check}'=='Fasle'     reload page
+        exit for loop if    '${check}'=='True'
+    END
+    page should contain element    //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//div[contains(text(),'${get_shipping_carrier}')]
+    page should contain element    //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//h5[contains(text(),'${get_tracking_no}')]

@@ -102,7 +102,7 @@ Cập nhật trạng thái đơn hàng
     Should Be Equal As Strings    ${resp1.status_code}    200
 
 Lấy chi tiết thông tin trạng thái đơn hàng
-    [Documentation]   1. HỦY ĐƠN HÀNG : CANCELLED
+    [Documentation]   Lấy thông tin trạng thái đơn hàng và created at
     [Arguments]         ${order_sn}     ${shop_id}=2962
     ${headers}      create dictionary    Content-Type=application/json
     ${data}     set variable    {"shopid":"${shop_id}","ordersn_list":["${order_sn}"]}
@@ -115,6 +115,12 @@ Lấy chi tiết thông tin trạng thái đơn hàng
     should be equal as strings    ${resp1.status_code}      200
     ${get_order_status}     Get data from response json     ${resp1.json()}      $..order_status
     set test variable    ${get_order_status}    ${get_order_status}
+    ${get_created_at}       Get data from response json     ${resp1.json()}      $..created_at
+    set test variable    ${get_created_at}      ${get_created_at}
+    ${get_shipping_carrier}     Get data from response json     ${resp1.json()}      $..shipping_carrier
+    set test variable    ${get_shipping_carrier}    ${get_shipping_carrier}
+    ${get_tracking_no}     Get data from response json     ${resp1.json()}      $..tracking_no
+    set test variable    ${get_tracking_no}    ${get_tracking_no}
 
 Post Webhook trạng thái đơn
     [Documentation]     1. CHƯA XỬ LÝ: order_status = READY_TO_SHIP  tracking_no =rỗng
