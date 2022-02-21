@@ -22,6 +22,7 @@ Nhập giá bán
 
 Nhập mã hàng hoá
     [Arguments]    ${ma_hh}
+    clear element text      ${textbox_ma_hang}
     wait element and input text      ${textbox_ma_hang}     ${ma_hh}
 
 Nhập tên hàng hoá
@@ -32,8 +33,15 @@ Tạo nhóm hàng hoá mới
     [Documentation]     tạo nhóm hh mới bằng UI
     [Arguments]     ${ten_nhom_hang}     ${ten_nhom_cha}=no
     wait element and click      ${button_them_nhom_hang}
-    wait element and input text      ${textbox_ten_nhom_hang_moi}
-    run keyword if     ${ten_nhom_cha}!=no     Chọn nhóm hàng cha cho nhóm hàng mới      ${ten_nhom_cha}
+    Điền tên nhóm hh mới     ${ten_nhom_hang}
+    run keyword if     '${ten_nhom_cha}'!='no'     Chọn nhóm hàng cha cho nhóm hàng mới      ${ten_nhom_cha}
+    wait element and click     ${button_luu_nhom_hang}
+
+Điền tên nhóm hh mới
+    [Arguments]     ${ten_nhom_hang}
+    wait element and input text      ${textbox_ten_nhom_hang_moi}      ${ten_nhom_hang}
+
+Lưu tên nhóm hàng mới
     wait element and click     ${button_luu_nhom_hang}
 
 Chọn nhóm hàng cha cho nhóm hàng mới
@@ -83,8 +91,8 @@ Tìm kiếm hàng hoá trên trang danh mục hàng hoá
     wait element and input text    ${textbox_tim_kiem_hang_hoa}     ${ten_san_pham}
     press keys    ${textbox_tim_kiem_hang_hoa}    ENTER
     wait until page finish loading
-    ${check}    run keyword and return status    wait until element is visible    //strong[@class='ng-binding'][.='${ten_san_pham}'] | //h3[@class='title ng-binding'][text()='${ten_san_pham}']    timeout=10s
-    run keyword if    '${check}'=='False'    wait element and click     //td/span[normalize-space(text())='${ten_san_pham}'] | //td[normalize-space(text())='${ten_san_pham}']
+#    ${check}    run keyword and return status    wait until element is visible    //strong[@class='ng-binding'][.='${ten_san_pham}'] | //h3[@class='title ng-binding'][text()='${ten_san_pham}']    timeout=10s
+#    run keyword if    '${check}'=='False'    wait element and click     //td/span[normalize-space(text())='${ten_san_pham}'] | //td[normalize-space(text())='${ten_san_pham}']
 
 Kiểm tra thông tin hàng hoá
     [Arguments]      ${ma_hh}     ${ten_hh}     ${nhom_hh}    ${thuong_hieu}    ${gia_ban}    ${gia_von}     ${ton_kho}     ${mo_ta}=no
@@ -109,6 +117,52 @@ Xoá hàng hoá vừa tạo
     wait element and click     ${button_confirm_yes}
     wait until element is not visible     ${button_confirm_yes}
     wait until page finish loading
+
+Đóng popup tạo hàng hoá
+    wait element and click    ${button_close_add_goods}
+    wait until element is not visible      ${button_close_add_goods}
+
+Click button Cập nhật hh
+    wait element and click     ${button_cap_nhat_hh}
+    wait until element is visible      ${textbox_ma_hang}
+
+Click thêm Thuộc tính
+    run keywords     wait until element is visible      ${unit_thuoc_tinh}    AND    mouse over    ${unit_thuoc_tinh}    AND    click element     ${unit_thuoc_tinh}
+    wait element and click     ${button_them_thuoc_tinh}
+
+Chọn Thuộc tính và nhập giá trị
+    [Arguments]     ${ten_thuoc_tinh}    @{ten_thuoc_tinh_con}
+    ${sl_tt}    get length     ${ten_thuoc_tinh_con}
+    run keywords     wait until element is visible    ${slecbox_chon_thuoc_tinh}    AND    mouse over     ${slecbox_chon_thuoc_tinh}    AND    click element     ${slecbox_chon_thuoc_tinh}
+    wait element and click     //li[.='${ten_thuoc_tinh}']
+    wait until element is visible     //span[text()='${ten_thuoc_tinh}']
+    FOR     ${i}    IN RANGE    ${sl_tt}
+        wait element and input text      ${textbox_inpput_thuoc_tinh}     ${ten_thuoc_tinh_con[${i}]}
+        press keys      ${textbox_inpput_thuoc_tinh}    ENTER
+        ${check}    run keyword and return status    wait until element is visible     //span[.='${ten_thuoc_tinh_con[${i}]}']
+        run keyword if    '${check}'=='False'    click element    //span[.='Thêm hàng hóa']
+        wait until element is visible      //td[text()='${ten_thuoc_tinh_con[${i}]}']
+    END
+
+Click thêm đơn vị tính
+    wait element and click     ${unit_don_vi_tinh}
+    wait until element is visible     ${textbox_don_vi_co_ban}
+
+Nhập đơn vị tính cơ bản
+    [Arguments]    ${don_vi_tinh}    # đơn vị của hàng hoá như: Hộp, Lốc, Thùng
+    wait element and input text      ${textbox_don_vi_co_ban}    ${don_vi_tinh}
+
+Thêm đơn vị tính
+    [Arguments]
+    wait element and input text      ${button_them_dv_tinh}
+
+Nhập tên đơn vị tính
+    [Arguments]     ${ten_don_vi_tinh}
+    wait element and input text     ${textbox_ten_dvt}     ${ten_don_vi_tinh}
+
+Nhập giá trị quy đổi
+    [Arguments]     ${ten_don_vi_tinh}
+    wait element and input text     ${textbox_ten_dvt}    ${ten_don_vi_tinh}
 *** Variables ***
 ${url_hang_hoa_danh_muc}                        ${web_url}/#/Products
 ${button_the_moi}                               //a[@ng-click="AddProduct(pTypeValue.Purchased)"]
@@ -117,7 +171,7 @@ ${input_ton_kho}                                //input[@ng-model='product.OnHan
 ${input_gia_ban}                                //input[@ng-model='product.BasePrice']
 ${textbox_ma_hang}                              //input[@kv-valid-special-chars='Mã hàng']
 ${textbox_ten_hang}                             //input[@kv-valid-special-chars='Tên hàng']
-${selectbox_nhom_hang}                          (//span[text()=' ---Lựa chọn---'])[last()]
+${selectbox_nhom_hang}                          (//span[@class="k-icon k-i-arrow-s"])[6]
 ${button_them_nhom_hang}                        //a[@title="Thêm nhóm hàng"]
 ${textbox_ten_nhom_hang_moi}                    //input[@id="idCategorySearchTerm"]
 ${slectbox_nh_cha}                              //span[.=' ---Lựa chọn---']
@@ -131,4 +185,18 @@ ${textbox_tim_kiem_hang_hoa}                    //input[@placeholder='Theo mã, 
 ${button_xoa_hh}                                //a[@ng-click="DeleteProduct(dataItem)"]
 ${button_confirm_yes}                           (//button[@ng-enter="onConfirm()"])[last()]
 ${check_msg_error}                              //div[@class="toast-message"]
-
+${button_close_add_goods}                       //span[.='Thêm hàng hóa']/following-sibling::div/a/span[.='Close']
+${button_cap_nhat_hh}                           (//a[@ng-click="UpdateProduct(dataItem)"])[1]
+${unit_thuoc_tinh}                              //h3[@ng-click="activeVariant()"]/a[.='Thuộc tính ']
+${button_them_thuoc_tinh}                       //button[text()='Thêm thuộc tính']
+${slecbox_chon_thuoc_tinh}                      //span[.='Chọn thuộc tính...']/following-sibling::span
+${textbox_inpput_thuoc_tinh}                    //input[@ng-model='newTag.text']
+${unit_don_vi_tinh}                             //a[.='Đơn vị tính ']
+${textbox_don_vi_co_ban}                        //label[.='Đơn vị cơ bản']/following-sibling::div//input
+${button_them_dv_tinh}                          //button[@ng-click="addMoreUnit()" and text()='Thêm đơn vị']
+${textbox_ten_dvt}                              //span[.='Tên đơn vị']/ancestor::tr/following-sibling::tr//input[@id='idSuggestProductNameSearchTerm']
+${textbox_gt_quy_doi}                           //span[.='Giá trị quy đổi']/ancestor::tr/following-sibling::tr//input[@ng-model='item.ConversionValue']
+${textbox_gia_ban_dvt}                          //span[.='Giá bán']/ancestor::tr/following-sibling::tr//input[@id='iptBasePrice_0']
+${button_tao_tt_moi}                            //li[.='+ Tạo thuộc tính mới']
+${textbox_ten_thuoc_tinh}                       //input[@ng-model="attribute.Name"]
+${buuton_luu_thuoc_tinh}                        (//a[@ng-click="save()"])[1]
