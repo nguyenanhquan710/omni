@@ -161,6 +161,19 @@ Tạo hàng hoá có thuộc tính
     Kiểm tra thông tin hàng hoá thuộc tính          ${nhom_hang}    ${thuong_hieu}    ${gia_ban}    ${gia_von}    202
     [Teardown]     close browser
 
+Tạo hàng hoá có đơn vị tính
+    [Tags]     auto_free     dev    new
+    Đăng nhập quản lý trên Kiotviet                                             ${web_url}    ${account}    ${password}
+    Đi đến 'Danh mục'
+    Click button Thêm mới
+    Tạo hàng hoá với from thêm hàng hoá thường
+    Click thêm đơn vị tính
+    Nhập tên đơn vị cơ bản     Cây
+    Thêm đơn vị
+    Nhập tên đơn vị         loại 1
+    Nhập giá trị quy đổi    5
+    Lưu hàng hoá vừa tạo
+
 Kiểm tra API hàng hoá
     Tạo hàng hoá thường KV qua API Free line    HUDVAG   ABCHD HF auto_test    1400    5000    12
 #    Tạo hàng hoá KV trên trang Danh mục qua API    1235f46    hshjdkbg hshfb    auto_test    1400    5000    12

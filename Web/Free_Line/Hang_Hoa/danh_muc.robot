@@ -148,15 +148,15 @@ Click thêm đơn vị tính
     wait element and click     ${unit_don_vi_tinh}
     wait until element is visible     ${textbox_don_vi_co_ban}
 
-Nhập đơn vị tính cơ bản
+Nhập tên đơn vị cơ bản
     [Arguments]    ${don_vi_tinh}    # đơn vị của hàng hoá như: Hộp, Lốc, Thùng
     wait element and input text      ${textbox_don_vi_co_ban}    ${don_vi_tinh}
 
-Thêm đơn vị tính
+Thêm đơn vị
     [Arguments]
     wait element and input text      ${button_them_dv_tinh}
 
-Nhập tên đơn vị tính
+Nhập tên đơn vị
     [Arguments]     ${ten_don_vi_tinh}
     wait element and input text     ${textbox_ten_dvt}     ${ten_don_vi_tinh}
 
