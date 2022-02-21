@@ -101,6 +101,18 @@ Cập nhật trạng thái đơn hàng
     log    ${resp1.status_code}
     Should Be Equal As Strings    ${resp1.status_code}    200
 
+Tạo thông tin giao hàng shopee logistics
+    [Arguments]    ${get_ma_dh_shopee}      ${logisticsStatus}      ${shop_id}=2962
+    ${headers}    Create Dictionary    Content-Type=application/json
+    ${data}    Set Variable    { "orderSn": "${get_ma_dh_shopee}", "logisticsStatus": "${logisticsStatus}" , "shopId": "${shop_id}"}
+    Log     ${data}
+    Create Session    lolo1    ${endpoint_shopee_tool}
+    ${resp1}=    Post Request    lolo1    ${endpoint_shopee_create_logistics}   data=${data}    headers=${headers}
+    Log    ${resp1.request.body}
+    Log    ${resp1.json()}
+    log    ${resp1.status_code}
+    Should Be Equal As Strings    ${resp1.status_code}    201
+
 Lấy chi tiết thông tin trạng thái đơn hàng
     [Documentation]   Lấy thông tin trạng thái đơn hàng và created at
     [Arguments]         ${order_sn}     ${shop_id}=2962
@@ -121,6 +133,11 @@ Lấy chi tiết thông tin trạng thái đơn hàng
     set test variable    ${get_shipping_carrier}    ${get_shipping_carrier}
     ${get_tracking_no}     Get data from response json     ${resp1.json()}      $..tracking_no
     set test variable    ${get_tracking_no}    ${get_tracking_no}
+    ${get_item_name}      Get data from response json     ${resp1.json()}      $..item_name
+    set test variable    ${get_item_name}       ${get_item_name}
+    ${get_total_amount}     Get data from response json     ${resp1.json()}      $..total_amount
+    set test variable    ${get_total_amount}      ${get_total_amount}
+
 
 Post Webhook trạng thái đơn
     [Documentation]     1. CHƯA XỬ LÝ: order_status = READY_TO_SHIP  tracking_no =rỗng

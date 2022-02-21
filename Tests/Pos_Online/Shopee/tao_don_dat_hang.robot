@@ -5,6 +5,7 @@ Resource           ../../../Web/Pos_Online/Ban_hang_online/ban_hang_online.robot
 Resource           ../../../Web/Pos_Online/Ban_hang_online/chua_xu_ly.robot
 Resource           ../../../Web/Pos_Online/Ban_hang_online/da_xu_ly.robot
 Resource           ../../../Web/Pos_Online/Ban_hang_online/dang_giao.robot
+Resource           ../../Omni_Channel/Shopee/Hang_Hoa/Dong_Bo_Don_Hang_Hoa_Don/bang_gia.robot
 #Resource           Common/Lib/common_keywords.robot
 #Resource           Api/api_access.robot
 #Resource           ../../../../Api/api_danhmuc_hanghoa.robot
@@ -161,8 +162,107 @@ ${ten_sp_tren_san_c1}           SP test don POS OL chua xu ly
     Veriry hiển thị đúng đơn vị vận chuyển và trackingNo    ${order_sn}
     [Teardown]    close all browsers
 
-[Shopee] Kiểm tra phân quyền
+[Shopee] Kiểm tra phân quyền cho User xem được đơn hàng của 2 kết nối shopee
+    [Documentation]     User được phân quyền tại chi nhánh
+    ...                 1: 2 kết nối shopee 1 và shopee 2 ; shopee 1 : chi nhánh 1 , Shopee2 : Chi  nhánh 2
+    ...                 2: User A có quyền xem hóa đơn tại chi nhánh 1 + chi nhánh 2
+    [Tags]     POS-15
+    Đăng nhập quản lý trên Kiotviet                                         ${web_url}      ${account}    ${password}
+    Tạo người dùng mới                                                     Nguyễn Anh Quân          userTestA
+    #case 1 user có quyền xem đơn hàng ở cả 2 chi nhánh autotmdt01 và chi nhánh A
 
+    Đi đến 'Quản lý người dùng'
+    Tìm kiếm tên đăng nhập hoặc người dùng                                  ${new_user}
+    Click Phân Quyền
+    Click phân quyền cho Giao dịch - Đặt hàng
+    Tích chọn bật chức năng trong Giao dịch - Đặt hàng             Xem DS
+    Lưu cập nhật cho phân quyền
+    Click đăng xuất tài khoản
+    Đăng nhập tài khoản mới                                                 ${new_user}     ${password}
+
+#    Đi đến 'Danh mục'
+
+[Shopee] Kiểm tra phân quyền cho User chỉ xem được đơn hàng của kết nối shopee 1
+    [Documentation]     User được phân quyền tại chi nhánh
+    ...                 1: 2 kết nối shopee 1 và shopee 2 ; shopee 1 : chi nhánh 1 , Shopee2 : Chi  nhánh 2
+    ...                 2: User A có quyền xem hóa đơn tại chi nhánh 1 + chi nhánh 2
+    [Tags]     POS-16
+
+
+[Shopee] Kiểm tra phân quyền cho User không xem được đơn hàng của 2 kết nối shopee
+    [Documentation]     User được phân quyền tại chi nhánh
+    ...                 1: 2 kết nối shopee 1 và shopee 2 ; shopee 1 : chi nhánh 1 , Shopee2 : Chi  nhánh 2
+    ...                 2: User A có quyền xem hóa đơn tại chi nhánh 1 + chi nhánh 2
+    [Tags]     POS-17
+
+[Shopee] Kiểm tra update phân quyền cho User xem được đơn hàng của 2 kết nối shopee
+    [Documentation]     User được phân quyền tại chi nhánh
+    ...                 1: 2 kết nối shopee 1 và shopee 2 ; shopee 1 : chi nhánh 1 , Shopee2 : Chi  nhánh 2
+    ...                 2: User A có quyền xem hóa đơn tại chi nhánh 1 + chi nhánh 2
+    [Tags]     POS-18
+
+[Shopee] Test đơn hàng có trạng thái SHIPPED
+    [Documentation]    Tạo 1 đơn hàng trạng thái READY_TO_SHIP -> Chuyển trạng thái "SHIPPED" -> Đơn hàng vào tab Đang giao
+    [Tags]    POS-19
+    Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
+    Cập nhật trạng thái đơn hàng        ${order_sn}    SHIPPED
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Đi đến trang 'Đang giao' Pos Online
+    Lấy chi tiết thông tin trạng thái đơn hàng  ${order_sn}
+    Verify thông tin đơn hàng ở tab Đang giao   ${order_sn}
+    [Teardown]    close all browsers
+
+[Shopee] Test đơn hàng có trạng thái SHIPPED
+    [Documentation]    Tạo 1 đơn hàng trạng thái READY_TO_SHIP -> Chuyển trạng thái "TO_CONFIRM" -> Đơn hàng vào tab Đang giao
+    [Tags]    POS-20
+    Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
+    Cập nhật trạng thái đơn hàng        ${order_sn}    TO_CONFIRM_RECEIVE
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Đi đến trang 'Đang giao' Pos Online
+    Lấy chi tiết thông tin trạng thái đơn hàng  ${order_sn}
+    Verify thông tin đơn hàng ở tab Đang giao   ${order_sn}
+    [Teardown]    close all browsers
+
+[Shopee] Kiểm tra đơn hàng có trạng thái COMPLETE + LOGISTIC DELIVERY DONE
+    [Documentation]    Tạo 1 đơn hàng trạng thái READY_TO_SHIP -> Chuyển trạng thái "SHIPPED" -> Chuyển trạng thái sang COMPLETE -> Đơn hàng ra khỏi tab Đang giao
+    [Tags]    POS-21
+    Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
+    Cập nhật trạng thái đơn hàng        ${order_sn}    SHIPPED
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Đi đến trang 'Đang giao' Pos Online
+    Tìm kiếm đơn hàng    ${order_sn}
+    Cập nhật trạng thái đơn hàng        ${order_sn}    COMPLETED
+    Tạo thông tin giao hàng shopee logistics    ${order_sn}     LOGISTICS_DELIVERY_DONE
+    Post Webhook trạng thái đơn     ${shopee_shop}     ${order_sn}     COMPLETED
+    Kiểm tra đơn hàng ở trong DS 'Đã giao'      ${order_sn}
+    [Teardown]    close all browsers
+
+[Shopee] Kiểm tra đơn hàng có trạng thái CANCELED + LOGISTIC DELIVERY FAILD
+    [Documentation]    Tạo 1 đơn hàng trạng thái READY_TO_SHIP -> Chuyển trạng thái "SHIPPED" -> Chuyển trạng thái sang CANCELED -> Đơn hàng ra khỏi tab Đang giao
+    [Tags]    POS-22
+    Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
+    Cập nhật trạng thái đơn hàng        ${order_sn}    SHIPPED
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Đi đến trang 'Đang giao' Pos Online
+    Tìm kiếm đơn hàng    ${order_sn}
+    Cập nhật trạng thái đơn hàng        ${order_sn}    IN_CANCEL
+    Tạo thông tin giao hàng shopee logistics    ${order_sn}     LOGISTICS_DELIVERY_FAILED
+    Kiểm tra đơn hàng ở trong DS 'Đơn hủy'      ${order_sn}
+    [Teardown]    close all browsers
+
+[Shopee] Kiểm tra nút thông tin vận chuyển tab 'Đang giao'
+    [Documentation]    Click vào thông tin vận chuyển -> Hiển thi ra thông tin vận chuyển trên sàn
+    [Tags]    POS-23
+    Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
+    Cập nhật trạng thái đơn hàng        ${order_sn}    SHIPPED
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Đi đến trang 'Đang giao' Pos Online
+    Lấy chi tiết thông tin trạng thái đơn hàng    ${order_sn}
+    Tìm kiếm đơn hàng    ${order_sn}
+    Wait Element And Click    ${button_thong_tin_van_chuyen}
+    wait until page finish loading
+    page should contain     Vận chuyển bởi ${get_shipping_carrier} - ${get_tracking_no}
+    [Teardown]    close all browsers
 
 *** Keywords ***
 Kiểm tra đơn hàng đã ở trong DS 'Chưa xử lý'
@@ -189,10 +289,26 @@ Kiểm tra đơn hàng ở trong DS 'Đã xử lý'
         exit for loop if    '${check}'=='True'
     END
 
+Kiểm tra đơn hàng ở trong DS 'Đã giao'
+    [Arguments]    ${order_sn}
+    FOR    ${i}     IN RANGE    3
+        Đi đến trang 'Đã giao' Pos Online
+        ${check}    run keyword and return status    page should not contain element    //span[contains(text(),'${order_sn}')]
+        run keyword if    '${check}'=='True'    exit for loop
+    END
+
 Kiểm tra đơn hàng không ở trong DS 'Đã xử lý'
     [Arguments]    ${order_sn}
     FOR    ${i}     IN RANGE    3
         Đi đến trang 'Đã xử lý' Pos Online
+        ${check}    run keyword and return status    page should not contain element    //span[contains(text(),'${order_sn}')]
+        run keyword if    '${check}'=='True'    exit for loop
+    END
+
+Kiểm tra đơn hàng ở trong DS 'Đơn hủy'
+    [Arguments]    ${order_sn}
+    FOR    ${i}     IN RANGE    3
+        Đi đến trang 'Đơn hủy' Pos Online
         ${check}    run keyword and return status    page should not contain element    //span[contains(text(),'${order_sn}')]
         run keyword if    '${check}'=='True'    exit for loop
     END
@@ -210,10 +326,6 @@ Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos
     set test variable    ${order_sn}         ${order_sn}
 
 Kiểm tra giao diện hiển thị ra danh sách 2 hàng và button xem thêm
-#    ${lenght}   get length    @{list_ten_sp_tren_san}
-#    FOR     ${i}    IN    @{list_ten_sp_tren_san}
-#        run keyword if    '${i}'<'2'   page should contain element    //div[text()=' ${i} ']
-#    END
     page should contain element    //div[text()=' Balo cho bé ']
     page should contain element    //div[text()=' Muối sấy Ngọc Yến ']
     page should contain element    ${button_xem_them}
@@ -259,3 +371,15 @@ Veriry hiển thị đúng đơn vị vận chuyển và trackingNo
     END
     page should contain element    //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//div[contains(text(),'${get_shipping_carrier}')]
     page should contain element    //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//h5[contains(text(),'${get_tracking_no}')]
+
+Verify thông tin đơn hàng ở tab Đang giao
+    [Arguments]    ${order_sn}
+    Đi đến trang 'Đang giao' Pos Online
+    Tìm kiếm đơn hàng    ${order_sn}
+    page should contain element    //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//div[contains(text(),'${get_shipping_carrier}')]
+    page should contain element    //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//div[contains(text(),'Đã giao cho ĐVVC')]
+    page should contain element    //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//h5[contains(text(),'${get_tracking_no}')]
+    page should contain element    //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//div[contains(text(),'${get_item_name}')]
+
+
+
