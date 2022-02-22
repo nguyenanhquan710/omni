@@ -294,7 +294,7 @@ ${ten_sp_tren_san_c1}           SP test don POS OL chua xu ly
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến trang 'Đơn hủy' Pos Online
     Wait Element And Click              //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//a[contains(text(),'Đồng ý')]
-    Wait Element And Click              ${button_xac_nhan_huy}
+    Wait Element And Click              ${button_popup_xac_nhan}
     page should contain         Đồng ý hủy đơn ${order_sn} thành công
     reload page
     wait until page finish loading
@@ -310,15 +310,45 @@ ${ten_sp_tren_san_c1}           SP test don POS OL chua xu ly
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến trang 'Đơn hủy' Pos Online
     Wait Element And Click              //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//a[contains(text(),'Đồng ý')]
-    Wait Element And Click              ${button_huy_bo}
+    Wait Element And Click              ${button_popup_huy}
     page should contain element    //span[contains(text(),'${order_sn}')]
     [Teardown]    close all browsers
 
-[Shopee] Test thao tác từ chối hủy đơn hàng trên POS Online
-    [Documentation]    Tạo đơn đặt hàng READY_TO_SHIP + ko có trackingno -> Hủy đơn hàng trên sàn -> từ chối hủy
+[Shopee] Test thao tác từ chối hủy đơn hàng không có trackingNo trên POS Online
+    [Documentation]    Tạo đơn đặt hàng READY_TO_SHIP + ko có trackingno -> Hủy đơn hàng trên sàn -> từ chối hủy -> đơn hàng chuyển sang tab Chưa xử lý
     [Tags]    POS-28
+    Tạo đơn đặt hàng sàn shopee trên KV pos     ${shopee_shop}      ${list_SKU_sp_tren_san}     ${list_so_luong_sp_tren_san}   ${list_gia_sp_tren_san}    READY_TO_SHIP
+    Cập nhật trạng thái đơn hàng    ${order_sn}     IN_CANCEL
+    Post Webhook trạng thái đơn     ${shopee_shop}     ${order_sn}     IN_CANCEL
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Đi đến trang 'Đơn hủy' Pos Online
+    Wait Element And Click      //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//a[contains(text(),'Từ chối')]
+    Wait Element And Click              ${button_popup_xac_nhan}
+    page should contain    Từ chối hủy đơn ${order_sn} thành công
+    reload page
+    wait until page finish loading
+    page should not contain element    //span[contains(text(),'${order_sn}')]
+    Kiểm tra đơn hàng đã ở trong DS 'Chưa xử lý'     ${order_sn}
+    page should contain element     //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//div[contains(text(),'Chờ lấy hàng')]
+    [Teardown]    close all browsers
 
-
+[Shopee] Test thao tác từ chối hủy đơn hàng có trackingNo trên POS Online
+    [Documentation]    Tạo đơn đặt hàng READY_TO_SHIP + có trackingno -> Hủy đơn hàng trên sàn -> từ chối hủy -> đơn hàng chuyển sang tab Chưa xử lý
+    [Tags]    POS-29
+    Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
+    Cập nhật trạng thái đơn hàng    ${order_sn}     IN_CANCEL
+    Post Webhook trạng thái đơn     ${shopee_shop}     ${order_sn}     IN_CANCEL
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Đi đến trang 'Đơn hủy' Pos Online
+    Wait Element And Click      //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//a[contains(text(),'Từ chối')]
+    Wait Element And Click              ${button_popup_xac_nhan}
+    page should contain    Từ chối hủy đơn ${order_sn} thành công
+    reload page
+    wait until page finish loading
+    page should not contain element    //span[contains(text(),'${order_sn}')]
+    Kiểm tra đơn hàng ở trong DS 'Đã xử lý'     ${order_sn}
+    page should contain element     //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//div[contains(text(),'Chờ lấy hàng')]
+    [Teardown]    close all browsers
 
 *** Keywords ***
 Kiểm tra đơn hàng đã ở trong DS 'Chưa xử lý'
