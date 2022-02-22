@@ -19,7 +19,7 @@ ${drop_menu_dvt}                     (//ul[@class="dropdown-menu"])[2]
 *** Test Cases ***
 Tạo hàng hóa thường với thông tin hợp lệ
     [Documentation]     1. Tạo được hàng hóa với thông tin hợp lệ
-    [Tags]     auto_free     dev    new
+    [Tags]          dev    new
     Đăng nhập quản lý trên Kiotviet                                             ${web_url}    ${account}    ${password}
     Đi đến 'Danh mục'
     Click button Thêm mới
@@ -33,7 +33,7 @@ Tạo hàng hóa thường với thông tin hợp lệ
 
 Tạo hàng hoá thường với mã hàng chứa kí tự đặc biệt
     [Documentation]     1. Tạo được hàng hóa với thông tin hợp lệ
-    [Tags]     auto_free     dev    new
+    [Tags]          dev    new
     Đăng nhập quản lý trên Kiotviet                                             ${web_url}    ${account}    ${password}
     Đi đến 'Danh mục'
     Click button Thêm mới
@@ -47,7 +47,7 @@ Tạo hàng hoá thường với mã hàng chứa kí tự đặc biệt
 
 Tạo hàng hoá thường với mã hàng đã tồn tại
     [Documentation]     1. Tạo được hàng hóa với thông tin hợp lệ
-    [Tags]     auto_free     dev    new
+    [Tags]          dev    new
     Kiểm tra mã hàng hoá đã tồn tại     SP000011
     Đăng nhập quản lý trên Kiotviet                                             ${web_url}    ${account}    ${password}
     Đi đến 'Danh mục'
@@ -58,8 +58,7 @@ Tạo hàng hoá thường với mã hàng đã tồn tại
     [Teardown]     close browser
 
 Kiểm tra các trường bắt buộc của hàng hoá
-    [Tags]     auto_free     dev    new
-    [Setup]     set selenium speed     0.2s
+    [Tags]          dev    new
     Đăng nhập quản lý trên Kiotviet                                             ${web_url}    ${account}    ${password}
     Đi đến 'Danh mục'
     Click button Thêm mới
@@ -94,8 +93,7 @@ Kiểm tra các trường bắt buộc của hàng hoá
     [Teardown]     close browser
 
 Cập nhật các trường không hợp lệ hàng hoá
-    [Tags]     auto_free     dev    new
-    [Setup]     set selenium speed     0.3s
+    [Tags]          dev    new
     Kiểm tra mã hàng hoá đã tồn tại                                             SP000005
     Đăng nhập quản lý trên Kiotviet                                             ${web_url}    ${account}    ${password}
     Đi đến 'Danh mục'
@@ -148,7 +146,7 @@ Kiểm tra tạo nhóm hàng mới
     [Teardown]     close browser
 
 Tạo hàng hoá có thuộc tính
-    [Tags]     auto_free     dev    new
+    [Tags]          dev    new
     Đăng nhập quản lý trên Kiotviet                                             ${web_url}    ${account}    ${password}
     Đi đến 'Danh mục'
     Click button Thêm mới
@@ -164,7 +162,7 @@ Tạo hàng hoá có thuộc tính
     [Teardown]     close browser
 
 Tạo hàng hoá có đơn vị tính
-    [Tags]     auto_free     dev    new
+    [Tags]         dev    new
     Đăng nhập quản lý trên Kiotviet                                    ${web_url}    ${account}    ${password}
     Đi đến 'Danh mục'
     Click button Thêm mới
