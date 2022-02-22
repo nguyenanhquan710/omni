@@ -49,3 +49,4 @@ Get category ID Free line
     ${result} =    Evaluate    ${get_raw_data}[0] if ${get_raw_data} else 0
     ${result} =    Evaluate    $result or 0
     run keyword if     '${result}'=='0'    fail     nhóm hàng '${category_name}' chưa được tạo
+    [Return]     ${result}
