@@ -447,9 +447,8 @@ Kiểm tra cột tổng đơn hàng
 Verify hiển thị đúng ngày đặt hàng của đơn hàng trên sàn
     [Arguments]    ${get_created_at}
     ${date}    Convert Date    ${get_created_at}      result_format=%Y-%m-%d %H:%M:%S.%f
-    ${time}    add time to date     ${date}     7 hours     result_format=%d/%m/%Y %I:%M %p
+    ${time}    add time to date     ${date}     7 hours     result_format=%d/%m/%Y %H:%M
     ${order_time}     get text    //div[@class='cell-order-date']
-    ${order_time}     convert date    ${order_time}     result_format=%d/%m/%Y %I:%M %p
     should be equal    ${time}      ${order_time}
 
 Veriry hiển thị đúng đơn vị vận chuyển và trackingNo
