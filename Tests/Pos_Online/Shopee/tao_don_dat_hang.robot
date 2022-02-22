@@ -5,6 +5,8 @@ Resource           ../../../Web/Pos_Online/Ban_hang_online/ban_hang_online.robot
 Resource           ../../../Web/Pos_Online/Ban_hang_online/chua_xu_ly.robot
 Resource           ../../../Web/Pos_Online/Ban_hang_online/da_xu_ly.robot
 Resource           ../../../Web/Pos_Online/Ban_hang_online/dang_giao.robot
+Resource           ../../../Web/Pos_Online/Ban_hang_online/da_giao.robot
+Resource           ../../../Web/Pos_Online/Ban_hang_online/don_huy.robot
 Resource           ../../Omni_Channel/Shopee/Hang_Hoa/Dong_Bo_Don_Hang_Hoa_Don/bang_gia.robot
 #Resource           Common/Lib/common_keywords.robot
 #Resource           Api/api_access.robot
@@ -170,7 +172,6 @@ ${ten_sp_tren_san_c1}           SP test don POS OL chua xu ly
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}      ${account}    ${password}
     Tạo người dùng mới                                                     Nguyễn Anh Quân          userTestA
     #case 1 user có quyền xem đơn hàng ở cả 2 chi nhánh autotmdt01 và chi nhánh A
-
     Đi đến 'Quản lý người dùng'
     Tìm kiếm tên đăng nhập hoặc người dùng                                  ${new_user}
     Click Phân Quyền
@@ -264,6 +265,61 @@ ${ten_sp_tren_san_c1}           SP test don POS OL chua xu ly
     page should contain     Vận chuyển bởi ${get_shipping_carrier} - ${get_tracking_no}
     [Teardown]    close all browsers
 
+[Shopee] Test điều kiện vào màn hình 'Đơn Hủy' với đơn hàng không có trackingNo
+    [Documentation]    Tạo đơn đặt hàng READY_TO_SHIP + không có trackingno -> Hủy đơn hàng trên sàn
+    [Tags]    POS-24
+    Tạo đơn đặt hàng sàn shopee trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
+    Cập nhật trạng thái đơn hàng    ${order_sn}     IN_CANCEL
+    Post Webhook trạng thái đơn     ${shopee_shop}     ${order_sn}     IN_CANCEL
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Kiểm tra đơn hàng ở trong DS 'Đơn hủy'      ${order_sn}
+    [Teardown]    close all browsers
+
+[Shopee] Test điều kiện vào màn hình 'Đơn Hủy' với đơn hàng không có trackingNo
+    [Documentation]    Tạo đơn đặt hàng READY_TO_SHIP + có trackingno -> Hủy đơn hàng trên sàn
+    [Tags]    POS-25
+    Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
+    Cập nhật trạng thái đơn hàng    ${order_sn}     IN_CANCEL
+    Post Webhook trạng thái đơn     ${shopee_shop}     ${order_sn}     IN_CANCEL
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Kiểm tra đơn hàng ở trong DS 'Đơn hủy'      ${order_sn}
+    [Teardown]    close all browsers
+
+[Shopee] Test thao tác " Đồng ý " hủy đơn hàng trên POS Online
+    [Documentation]    Tạo đơn đặt hàng READY_TO_SHIP + có trackingno -> Hủy đơn hàng trên sàn -> Đồng ý hủy
+    [Tags]    POS-26
+    Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
+    Cập nhật trạng thái đơn hàng    ${order_sn}     IN_CANCEL
+    Post Webhook trạng thái đơn     ${shopee_shop}     ${order_sn}     IN_CANCEL
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Đi đến trang 'Đơn hủy' Pos Online
+    Wait Element And Click              //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//a[contains(text(),'Đồng ý')]
+    Wait Element And Click              ${button_xac_nhan_huy}
+    page should contain         Đồng ý hủy đơn ${order_sn} thành công
+    reload page
+    wait until page finish loading
+    page should not contain element    //span[contains(text(),'${order_sn}')]
+    [Teardown]    close all browsers
+
+[Shopee] Test thao tác không đồng ý hủy đơn hàng trên POS Online
+    [Documentation]    Tạo đơn đặt hàng READY_TO_SHIP + có trackingno -> Hủy đơn hàng trên sàn -> không đồng ý hủy
+    [Tags]    POS-27
+    Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
+    Cập nhật trạng thái đơn hàng    ${order_sn}     IN_CANCEL
+    Post Webhook trạng thái đơn     ${shopee_shop}     ${order_sn}     IN_CANCEL
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Đi đến trang 'Đơn hủy' Pos Online
+    Wait Element And Click              //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//a[contains(text(),'Đồng ý')]
+    Wait Element And Click              ${button_huy_bo}
+    page should contain element    //span[contains(text(),'${order_sn}')]
+    [Teardown]    close all browsers
+
+[Shopee] Test thao tác từ chối hủy đơn hàng trên POS Online
+    [Documentation]    Tạo đơn đặt hàng READY_TO_SHIP + ko có trackingno -> Hủy đơn hàng trên sàn -> từ chối hủy
+    [Tags]    POS-28
+
+
+
 *** Keywords ***
 Kiểm tra đơn hàng đã ở trong DS 'Chưa xử lý'
     [Arguments]    ${order_sn}
@@ -273,6 +329,7 @@ Kiểm tra đơn hàng đã ở trong DS 'Chưa xử lý'
         ${check}    run keyword and return status    page should contain element        //span[contains(text(),'${order_sn}')]
         exit for loop if    '${check}'=='True'
     END
+    page should contain element        //span[contains(text(),'${order_sn}')]
 
 Kiểm tra đơn hàng không ở trong DS 'Chưa xử lý'
     [Arguments]    ${order_sn}
@@ -288,14 +345,16 @@ Kiểm tra đơn hàng ở trong DS 'Đã xử lý'
         ${check}    run keyword and return status    page should contain element    //span[contains(text(),'${order_sn}')]
         exit for loop if    '${check}'=='True'
     END
+    page should contain element    //span[contains(text(),'${order_sn}')]
 
 Kiểm tra đơn hàng ở trong DS 'Đã giao'
     [Arguments]    ${order_sn}
     FOR    ${i}     IN RANGE    3
         Đi đến trang 'Đã giao' Pos Online
-        ${check}    run keyword and return status    page should not contain element    //span[contains(text(),'${order_sn}')]
+        ${check}    run keyword and return status    page should contain element    //span[contains(text(),'${order_sn}')]
         run keyword if    '${check}'=='True'    exit for loop
     END
+    page should contain element    //span[contains(text(),'${order_sn}')]
 
 Kiểm tra đơn hàng không ở trong DS 'Đã xử lý'
     [Arguments]    ${order_sn}
@@ -304,14 +363,16 @@ Kiểm tra đơn hàng không ở trong DS 'Đã xử lý'
         ${check}    run keyword and return status    page should not contain element    //span[contains(text(),'${order_sn}')]
         run keyword if    '${check}'=='True'    exit for loop
     END
+    page should not contain element    //span[contains(text(),'${order_sn}')]
 
 Kiểm tra đơn hàng ở trong DS 'Đơn hủy'
     [Arguments]    ${order_sn}
     FOR    ${i}     IN RANGE    3
         Đi đến trang 'Đơn hủy' Pos Online
-        ${check}    run keyword and return status    page should not contain element    //span[contains(text(),'${order_sn}')]
+        ${check}    run keyword and return status    page should contain element    //span[contains(text(),'${order_sn}')]
         run keyword if    '${check}'=='True'    exit for loop
     END
+    page should contain element    //span[contains(text(),'${order_sn}')]
 
 Tạo đơn đặt hàng sàn shopee trên KV pos
     [Arguments]    ${input_shopee}    ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${order_Status}

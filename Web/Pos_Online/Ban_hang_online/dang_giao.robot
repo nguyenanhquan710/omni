@@ -9,16 +9,6 @@ Resource        chua_xu_ly.robot
     wait until page finish loading
     Đóng popup thông báo mở facebook fanpage
 
-Đi đến trang 'Đã giao' Pos Online
-    go to    ${url_da_giao}
-    wait until page finish loading
-    Đóng popup thông báo mở facebook fanpage
-
-Đi đến trang 'Đơn hủy' Pos Online
-    go to    ${url_don_huy}
-    wait until page finish loading
-    Đóng popup thông báo mở facebook fanpage
-
 *** Variables ***
 ${button_loc_tt_giao}                   (//span[@class="k-icon k-i-arrow-s"])[2]
 ${url_dang_giao}                 ${URL}/posonline/#/order/shipping
