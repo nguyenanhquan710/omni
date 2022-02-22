@@ -299,7 +299,6 @@ Tạo hàng hoá với from thêm hàng hoá thường
     set test variable      ${gia_ban}     10000
     set test variable      ${gia_von}     50000
     set test variable      ${ton_kho}     101
-    set selenium speed      0.1s
     Nhập mã hàng hoá     ${ma_hang}
     Nhập tên hàng hoá    ${ten_hang}
     Chọn nhóm hàng hoá    ${nhom_hang}
