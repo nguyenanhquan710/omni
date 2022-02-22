@@ -36,7 +36,7 @@ Tạo khách hàng mới với thông tin hợp lệ
     Click close popup thêm KH
     [Teardown]    close browser
 
-Tạo khách hàng với thông tin đặt biệt
+Tạo khách hàng với thông tin đặc biệt
     [Tags]    free_line    dev      khach_hang
     [Setup]     set selenium speed     0.3s
     Đăng nhập quản lý trên Kiotviet             ${web_url}      ${account}      ${password}

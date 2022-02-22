@@ -14,7 +14,8 @@ ${label_ten_hh}                     //h3[@class="title ng-binding"]
 ${textbox_search_nhom_hang}         (//input[@class="k-textbox"])[6]
 ${table_hh_thuoc_tinh}              //*[@id="tblAttribute"]/div[1]/table/tbody
 ${table_hang_tt}                    (//tbody)[2]//tr[contains(@class,'k-master-row ng-scope')]
-
+${ten_hinh_anh}                      hinh-anh-hoat-hinh.jpg
+${drop_menu_dvt}                     (//ul[@class="dropdown-menu"])[2]
 *** Test Cases ***
 Tạo hàng hóa thường với thông tin hợp lệ
     [Documentation]     1. Tạo được hàng hóa với thông tin hợp lệ
@@ -26,7 +27,7 @@ Tạo hàng hóa thường với thông tin hợp lệ
     Lưu hàng hoá vừa tạo
     Kiểm tra message thông báo thành công                                       Hàng hóa đã được tạo thành công
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                              ${ten_hang}
-    Kiểm tra thông tin hàng hoá    ${ma_hang}     ${ten_hang}    ${nhom_hang}    ${thuong_hieu}    ${gia_ban}    ${gia_von}    ${ton_kho}
+    Kiểm tra thông tin hàng hoá    ${ma_hang}     ${ten_hang}    ${nhom_hang}    ${thuong_hieu}    ${gia_ban}    ${gia_von}    ${ton_kho}    ${mo_ta}
     Xoá hàng hoá vừa tạo
     [Teardown]     close browser
 
@@ -40,7 +41,7 @@ Tạo hàng hoá thường với mã hàng chứa kí tự đặc biệt
     Lưu hàng hoá chứa kí tự đặc biệt
     Kiểm tra message thông báo thành công                                        Hàng hóa đã được tạo thành công
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                              ${ten_hang}
-    Kiểm tra thông tin hàng hoá    ${ma_hang}     ${ten_hang}    ${nhom_hang}    ${thuong_hieu}    ${gia_ban}    ${gia_von}    ${ton_kho}
+    Kiểm tra thông tin hàng hoá    ${ma_hang}     ${ten_hang}    ${nhom_hang}    ${thuong_hieu}    ${gia_ban}    ${gia_von}    ${ton_kho}     ${mo_ta}
     Xoá hàng hoá vừa tạo
     [Teardown]     close browser
 
@@ -121,27 +122,28 @@ Cập nhật các trường không hợp lệ hàng hoá
     [Teardown]     close browser
 
 Kiểm tra tạo nhóm hàng mới
+#    [Tags]     auto_free     dev    new
     Đăng nhập quản lý trên Kiotviet                                             ${web_url}    ${account}    ${password}
     Đi đến 'Danh mục'
     Click button Thêm mới
     #kiểm tra giá trị mã hh mặc định
-    nhập tên hàng hoá                           Auto test abc1
+    nhập tên hàng hoá                                   Auto test abc1
     #case để trống tên nhóm hàng
-    Tạo nhóm hàng hoá mới                   ${EMPTY}
-    Kiểm tra message thông báo lỗi                  Vui lòng nhập tên nhóm hàng trước khi lưu
+    Tạo nhóm hàng hoá mới                               ${EMPTY}
+    Kiểm tra message thông báo lỗi                      Vui lòng nhập tên nhóm hàng trước khi lưu
     #để tên toàn khoảng trắng
-    Điền tên nhóm hh mới      ${SPACE} ${SPACE} ${SPACE} ${SPACE}
+    Điền tên nhóm hh mới                                ${SPACE} ${SPACE} ${SPACE} ${SPACE}
     Lưu tên nhóm hàng mới
-    Kiểm tra message thông báo lỗi      Vui lòng nhập tên nhóm hàng trước khi lưu
-    Điền tên nhóm hh mới      auto_test
+    Kiểm tra message thông báo lỗi                      Vui lòng nhập tên nhóm hàng trước khi lưu
+    Điền tên nhóm hh mới                                auto_test
     Lưu tên nhóm hàng mới
-    Kiểm tra message thông báo lỗi      Nhóm hàng: auto_test đã tồn tại
+    Kiểm tra message thông báo lỗi                      Nhóm hàng: auto_test đã tồn tại
     Tạo tên nhóm hàng 260 kí tự
-    Điền tên nhóm hh mới       ${ten_nhom_260}
+    Điền tên nhóm hh mới                                ${ten_nhom_260}
     Lưu tên nhóm hàng mới
-    Kiểm tra message thông báo thành công      Cập nhật dữ liệu thành công
-    Tạo nhóm hàng hoá mới               !~@#$%^& AUTO 41
-    Kiểm tra message thông báo thành công      Cập nhật dữ liệu thành công
+    Kiểm tra message thông báo thành công                Cập nhật dữ liệu thành công
+    Tạo nhóm hàng hoá mới                                !~@#$%^& AUTO 41
+    Kiểm tra message thông báo thành công                Cập nhật dữ liệu thành công
     Đóng popup tạo hàng hoá
     [Teardown]     close browser
 
@@ -152,34 +154,63 @@ Tạo hàng hoá có thuộc tính
     Click button Thêm mới
     Tạo hàng hoá với from thêm hàng hoá thường
     Click thêm Thuộc tính
-    Chọn Thuộc tính và nhập giá trị                AUTO TT 1       Tím       Đỏ
+    Chọn Thuộc tính và nhập giá trị                                             AUTO TT 1       Tím       Đỏ
     Lưu hàng hoá vừa tạo
     Đồng ý lưu ảnh cho hh cùng loại
     Kiểm tra message thông báo thành công                                       Hàng hóa đã được tạo thành công
-    tìm kiếm hàng hoá trên trang danh mục hàng hoá      ${ten_hang}
-    Kiểm tra kết quả tìm kiếm hàng Thuộc tính       ${ten_hang} - Tím       ${ten_hang} - Đỏ
-    Kiểm tra thông tin hàng hoá thuộc tính          ${nhom_hang}    ${thuong_hieu}    ${gia_ban}    ${gia_von}    202
+    tìm kiếm hàng hoá trên trang danh mục hàng hoá                              ${ten_hang}
+    Kiểm tra kết quả tìm kiếm hàng Thuộc tính                                   ${ten_hang} - Tím       ${ten_hang} - Đỏ
+    Kiểm tra thông tin hàng hoá thuộc tính                                      ${nhom_hang}    ${thuong_hieu}    ${gia_ban}    ${gia_von}    202
     [Teardown]     close browser
 
 Tạo hàng hoá có đơn vị tính
     [Tags]     auto_free     dev    new
-    Đăng nhập quản lý trên Kiotviet                                             ${web_url}    ${account}    ${password}
+    Đăng nhập quản lý trên Kiotviet                                    ${web_url}    ${account}    ${password}
     Đi đến 'Danh mục'
     Click button Thêm mới
     Tạo hàng hoá với from thêm hàng hoá thường
     Click thêm đơn vị tính
-    Nhập tên đơn vị cơ bản     Cây
+    Nhập tên đơn vị cơ bản                                              Thùng
     Thêm đơn vị
-    Nhập tên đơn vị         loại 1
-    Nhập giá trị quy đổi    5
+    Nhập tên đơn vị                                                     Chai
+    Nhập giá trị quy đổi                                                8
     Lưu hàng hoá vừa tạo
+    Kiểm tra message thông báo thành công                                       Hàng hóa đã được tạo thành công
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá      ${ten_hang}
+    Kiểm tra thông tin hàng hoá    ${ma_hang}     ${ten_hang}    ${nhom_hang}    ${thuong_hieu}    ${gia_ban}    ${gia_von}    ${ton_kho}     ${mo_ta}
+    Kiểm tra thông tin đơn vị tính vừa tạo     Thùng    Chai
+    [Teardown]     close browser
+
+Kiểm tra tạo nhóm hàng tối đa
+#    [Tags]     auto_free     dev    new
+    Đăng nhập quản lý trên Kiotviet                                             ${web_url}    ${account}    ${password}
+    Đi đến 'Danh mục'
+    Click button Thêm mới
+    #kiểm tra giá trị mã hh mặc định
+    nhập tên hàng hoá                                   Auto test abc1
+    #case để trống tên nhóm hàng
+    Tạo nhóm hàng hoá mới                               Nhóm ông 1
+    Tạo nhóm hàng hoá mới       Nhóm cha 1   Nhóm ông 1
 
 Kiểm tra API hàng hoá
-    Tạo hàng hoá thường KV qua API Free line    HUDVAG   ABCHD HF auto_test    1400    5000    12
+    Tạo hàng hoá thường KV qua API Free line    HUDVAG   ABCHD HF    auto_test    1400    5000    12
 #    Tạo hàng hoá KV trên trang Danh mục qua API    1235f46    hshjdkbg hshfb    auto_test    1400    5000    12
 #    Tạo hh KV test
 
+test2563
+    Tạo directory path cho ảnh    ${ten_hinh_anh}
 *** Keywords ***
+Tạo directory path cho ảnh
+    [Arguments]    ${ten_hinh_anh}
+    ${image_dir_path}  normalize path    ${CURDIR}../../../../Resources/Environment_Data/Image_Data/${ten_hinh_anh}
+    set test variable     ${image_dir_path}     ${image_dir_path}
+
+Kiểm tra thông tin đơn vị tính vừa tạo
+    [Arguments]     ${dvt}    ${dv_co_ban}
+    wait element and click      //button[contains(text(),'${dvt}')]
+    ${check}    wait element and get text    ${drop_menu_dvt}
+    should contain     ${check}    ${dv_co_ban}
+
 Kiểm tra kết quả tìm kiếm hàng Thuộc tính
     [Arguments]     @{check_list}
     ${text_res}    wait element and get text    ${table_hh_thuoc_tinh}
@@ -277,10 +308,14 @@ Tạo hàng hoá với from thêm hàng hoá thường
     Nhập tên hàng hoá    ${ten_hang}
     Chọn nhóm hàng hoá    ${nhom_hang}
     Chọn thương hiệu     ${thuong_hieu}
-    upload ảnh hàng hoá      D:/dowload/Na_sinh.jpg
+    Tạo directory path cho ảnh     ${ten_hinh_anh}
+    upload ảnh hàng hoá      ${image_dir_path}
     Nhập giá vốn     10000
     nhập giá bán     ${gia_von}
     nhập giá trị tồn kho     ${ton_kho}
+    Click thêm mô tả chi tiết cho hh
+    set test variable      ${mo_ta}    Đây là mô tả cho hàng hoá ${ten_hang} có mã hàng là ${ma_hang}
+    Nhập nội dung mô tả         ${mo_ta}
 
 Lưu hàng hoá chứa kí tự đặc biệt
     Lưu hàng hoá vừa tạo

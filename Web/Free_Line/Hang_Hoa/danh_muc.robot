@@ -106,7 +106,8 @@ Kiểm tra thông tin hàng hoá
     page should contain element     //div[text()='${gia_ban}']
     page should contain element     //div[text()='${gia_von}']
     page should contain element     //td[text()='${ton_kho}']
-    run keyword if    '${mo_ta}'!='no'    page should contain element     //div[text()='${mo_ta}']
+    ${check_mota}    run keyword and return status    element should contain    ${label_mo_ta_hh}     ${mo_ta}
+    run keyword if    '${check_mota}'=='False' and '${mo_ta}'!='no'    Fail    Sai mô tả hàng hoá
 
 Xoá hàng hoá vừa tạo
     [Documentation]     Xoá = UI
@@ -153,8 +154,7 @@ Nhập tên đơn vị cơ bản
     wait element and input text      ${textbox_don_vi_co_ban}    ${don_vi_tinh}
 
 Thêm đơn vị
-    [Arguments]
-    wait element and input text      ${button_them_dv_tinh}
+    wait element and click     ${button_them_dv_tinh}
 
 Nhập tên đơn vị
     [Arguments]     ${ten_don_vi_tinh}
@@ -162,7 +162,19 @@ Nhập tên đơn vị
 
 Nhập giá trị quy đổi
     [Arguments]     ${ten_don_vi_tinh}
-    wait element and input text     ${textbox_ten_dvt}    ${ten_don_vi_tinh}
+    wait element and input text     ${textbox_gt_quy_doi}    ${ten_don_vi_tinh}
+
+Click thêm mô tả chi tiết cho hh
+    Wait Element And Click      ${label_mo_ta_chi_tiet}
+
+Nhập nội dung mô tả
+     [Arguments]     ${mo_ta}
+     wait until element is visible     ${textarea_mo_ta}
+     select frame    ${iframe_mo_ta}
+     press keys      ${textarea_mo_ta}    ${mo_ta}
+     unselect frame
+     click element     ${label_thong_tin}
+
 *** Variables ***
 ${url_hang_hoa_danh_muc}                        ${web_url}/#/Products
 ${button_the_moi}                               //a[@ng-click="AddProduct(pTypeValue.Purchased)"]
@@ -200,3 +212,8 @@ ${textbox_gia_ban_dvt}                          //span[.='Giá bán']/ancestor::
 ${button_tao_tt_moi}                            //li[.='+ Tạo thuộc tính mới']
 ${textbox_ten_thuoc_tinh}                       //input[@ng-model="attribute.Name"]
 ${buuton_luu_thuoc_tinh}                        (//a[@ng-click="save()"])[1]
+${label_mo_ta_chi_tiet}                         //a[text()='Mô tả chi tiết']
+${label_thong_tin}                              //a[text()='Thông tin']
+${textarea_mo_ta}                               //td[@class='k-editable-area']|//body[@autocorrect]
+${iframe_mo_ta}                                 //iframe[@title="Editable area. Press F10 for toolbar."]
+${label_mo_ta_hh}                               //div[@class="form-control-static"]/p
