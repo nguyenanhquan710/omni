@@ -25,10 +25,10 @@ Nhập 'Mật khẩu'
     Đăng nhập quản lý
     Wait until page finish loading
     wait until element is visible    ${label_tong_quan}
-#    ${check}    ${none}    run keyword and ignore error    wait element and click     ${button_xem_ngay}
-#    run keyword if    '${check}'=='PASS'    Wait until page finish loading
     ${check}    ${none}    run keyword and ignore error      wait element and click      ${popup_quang_cao}
     run keyword if    '${check}'=='PASS'    click element     ${button_close_qc}
+    run keyword and ignore error    wait element and click     ${button_xem_ngay}
+    Wait until page finish loading
 
 Click đăng xuất tài khoản
     Wait Element And Click      ${button_nguoi_dung}
