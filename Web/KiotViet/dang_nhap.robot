@@ -25,9 +25,11 @@ Nhập 'Mật khẩu'
     Đăng nhập quản lý
     Wait until page finish loading
     wait until element is visible    ${label_tong_quan}
-    ${check}    ${none}    run keyword and ignore error    wait element and click     ${button_xem_ngay}
-    run keyword if    '${check}'=='PASS'    Wait until page finish loading
-    
+#    ${check}    ${none}    run keyword and ignore error    wait element and click     ${button_xem_ngay}
+#    run keyword if    '${check}'=='PASS'    Wait until page finish loading
+    ${check}    ${none}    run keyword and ignore error      wait element and click      ${popup_quang_cao}
+    run keyword if    '${check}'=='PASS'    click element     ${button_close_qc}
+
 Click đăng xuất tài khoản
     Wait Element And Click      ${button_nguoi_dung}
     wait element and click      ${button_dang_xuat}
@@ -42,3 +44,5 @@ ${label_tong_quan}                   //a[text()='Tổng quan']
 ${button_xem_ngay}                   //button[text()='Xem ngay']
 ${button_nguoi_dung}                  //*[@id="mainHeader"]//a[@class="dpib userName"]
 ${button_dang_xuat}                  (//a[@ng-click="logout()"])[1]
+${popup_quang_cao}                  //label[ text()=' Không hiển thị lần sau']/input
+${button_close_qc}                  //span[@class="vodal-close"]

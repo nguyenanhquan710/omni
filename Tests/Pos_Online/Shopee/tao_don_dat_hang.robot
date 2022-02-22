@@ -16,29 +16,29 @@ ${ten_sp_tren_san_c1}           SP test don POS OL chua xu ly
 *** Test Cases ***
 [Shopee] Tạo đơn hàng Chưa xử lý
     [Documentation]    Tạo Đơn hàng trên sàn có trạng thái " READ_TO_SHIP "  (Chưa có tracking_no )    EXPECT: Đơn hàng  0001MH  đồmh bộ về trong DS " chưa xử lý "
-    [Tags]
-    set test variable    ${sku_sp}    POL014sg3gj23
-    Tạo đơn đặt hàng sàn shopee trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
-    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    [Tags]       new    shopee     dev
+    Tạo đơn đặt hàng sàn shopee trên KV pos                 ${shopee_shop}                  ${SKU_sp_tren_san_c1}
+                                                            ...    ${list_so_luong_sp_c1}   ${list_gia_san_pham}            READY_TO_SHIP
+    Đăng nhập quản lý trên Kiotviet                         ${web_url}                      ${account}                      ${password}
     Đi đến trang 'Chưa xử lý' Pos Online
-    Tìm kiếm đơn hàng       ${oder_sn}
-    Huỷ đơn hàng sàn shopee qua API    ${order_sn}    ${sku_sp}
+    Tìm kiếm đơn hàng                                       ${oder_sn}
+    Huỷ đơn hàng sàn shopee qua API                         ${order_sn}                     POL014sg3gj23
     [Teardown]    close browser
 
-Check chức năng sẵn sàng giao tab Đã xử lý
+[Shopee] Check chức năng sẵn sàng giao tab Đã xử lý
     [Documentation]
-    [Tags]
+    [Tags]        new    shopee     dev
     Tạo mã Tracking_no ngẫu nhiên
-    Tạo đơn đặt hàng sàn shopee trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}
-                    ...     ${list_gia_san_pham}    READY_TO_SHIP    ${tracking_no}
-    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Tạo đơn đặt hàng sàn shopee trên KV pos                 ${shopee_shop}                  ${SKU_sp_tren_san_c1}       ${list_so_luong_sp_c1}
+                                                            ...     ${list_gia_san_pham}    READY_TO_SHIP               ${tracking_no}
+    Đăng nhập quản lý trên Kiotviet                         ${web_url}                      ${account}                  ${password}
     Đi đến trang 'Đã xử lý' Pos Online
-    Lọc theo trạng thái giao hàng       Chưa sẵn sàng giao
+    Lọc theo trạng thái giao hàng                           Chưa sẵn sàng giao
     Chọn đơn hàng đầu tiên trong DS
     Click 'Thao Tác'
-    Chọn chức năng trong 'Thao tác'     Sẵn sàng giao
+    Chọn chức năng trong 'Thao tác'                         Sẵn sàng giao
     Kiểm tra đơn hàng nằm trong danh sách sẵn sàng giao     ${order_sn}
-    [Teardown]    close browser
+    [Teardown]    run keywords    close browser    AND    Huỷ đơn hàng sàn shopee qua API    ${order_sn}    POL014sg3gj23
 
 *** Keywords ***
 Kiểm tra đơn hàng nằm trong danh sách sẵn sàng giao
