@@ -37,6 +37,13 @@ ${ten_sp_shopee_lk_3}                       Test_lien_ket_3
 ${xpath_verify_test_lien_ket_1}             //td[contains(text(),'Test_lien_ket_1')]
 ${xpath_verify_test_lien_ket_2}             //td[contains(text(),'Test_lien_ket_2')]
 ${xpath_verify_test_lien_ket_3}             //td[contains(text(),'Test_lien_ket_3')]
+${checkbox_kenh_ban_lien_ket_shopee}        //label/span[text()=' Platform SANDBOX 3218 240f8e7da4611a92a8f6']
+${link_chua_lien_ket_hang_shopee}           //p[@class='kv-title-channelType kv-Shopee ng-scope']/following-sibling::div[@class='k-grid-content k-auto-scrollable ng-scope']//i[text()='Chưa liên kết hàng.']
+${chon_hang_lien_ket_shopee}                //span[@class='btn btn-create-new ng-scope']/preceding-sibling::span
+${input_chon_hang_lien_ket_shopee}          //input[@placeholder='Tìm hàng hóa theo ID, mã hàng hoặc tên hàng']
+${button_them_lien_ket}                     //i[@class='fas fa-plus']
+
+
 *** Test Cases ***
 [Shopee] Liên kết sản phẩm Y tới sản phẩm X đã có liên kết hh với KV
     [Documentation]    1: Hàng X trên KV có mã hàng "123" đã liên kết tới sản phẩm "Z -SKU 345" trên sàn.
@@ -137,11 +144,12 @@ ${xpath_verify_test_lien_ket_3}             //td[contains(text(),'Test_lien_ket_
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
     Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn shopee và KV
-    Liên kết 1 sản phẩm trên KV với nhiều sản phẩm trên sàn                     ${ten_sp_KV_de_lien_ket}
     Đi đến 'Danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                              ${ten_sp_KV_de_lien_ket}
-    Verify liên kết 1-n trên tab Liên kết kênh bán
-    [Teardown]      run keywords    close all browsers    AND   Xoá hàng hoá KV qua API    ${ui_product_code}
+    Liên kết 1 sản phẩm trên KV với nhiều sản phẩm trên sàn shopee
+    Verify liên kết 1-n trên tab Liên kết kênh bán                              ${ten_sp_KV_de_lien_ket}
+    Xóa hàng hóa theo tên sản phẩm                                              ${ten_sp_KV_de_lien_ket}
+    [Teardown]      close all browsers
 
 [Shopee] Tạo sản phẩm trên KV khi chạy TC ở môi trường mới
     [Documentation]    note: CHỈ CHẠY 1 LẦN Ở shop mới chưa có sản phẩm, nếu đã có sản phẩm trên shop đó rồi TC sẽ fail vì không tạo đc hàng hoá
@@ -151,7 +159,9 @@ ${xpath_verify_test_lien_ket_3}             //td[contains(text(),'Test_lien_ket_
     automaphhcase1vsN               Auto mapping hh 1 vs n shoppe case 1            auto_test       20000         10000           999          #shopee
     automaphh1vsn4shy2d             Auto mp 1 vs n shoppe 1 hàng khác sku           auto_test       10000         5000            145
     AUTOmphhtrung 3SKU              Auto mp trùng 3 SKU với KV 14agv                auto_test       20000         10000           451
+
 *** Keywords ***
+
 Tạo sản phẩm trên KV để xoá hàng hoá
     run keyword and ignore error       Xoá hàng hoá KV qua API      sp1vsnAutoShopee
     Tạo hàng hoá KV trên trang Danh mục qua API     sp1vsnAutoShopee    Shopee sản phẩm này để xoá    auto_test    20000          10000           999
@@ -172,6 +182,9 @@ Tạo sản phẩm trên KV để liên kết 1-n với hh trên sàn
     set test variable          ${ten_sp_KV_de_lien_ket}       ${ten_sp}
 
 Verify liên kết 1-n trên tab Liên kết kênh bán
+    [Arguments]    ${ten_hang_hoa}
+    Đi đến 'Danh mục'
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá          ${ten_hang_hoa}
     Wait Element And Click              ${tab_lien_ket_kenh_ban}
     page should contain element         ${xpath_verify_test_lien_ket_1}
     page should contain element         ${xpath_verify_test_lien_ket_2}
@@ -192,6 +205,19 @@ Liên kết 1 sản phẩm trên KV với nhiều sản phẩm trên sàn
         Tìm kiếm hàng hóa trên sàn     ${i}
         Liên kết tay sau khi tìm kiếm sản phẩm trên sàn với sản phẩm KV         ${ten_san_pham_KV}
         Đóng menu danh sách hàng liên kết
+    END
+
+Liên kết 1 sản phẩm trên KV với nhiều sản phẩm trên sàn shopee
+    Wait Element And Click    ${tab_lien_ket_kenh_ban}
+    Wait Element And Click    ${link_chua_lien_ket_hang_shopee}
+    Wait Element And Click    ${checkbox_kenh_ban_lien_ket_shopee}
+    FOR     ${i}     IN        @{list_sp_shopee_lk}
+        Wait Element And Click        ${chon_hang_lien_ket_shopee}
+        wait element and input text    ${input_chon_hang_lien_ket_shopee}     ${i}
+        wait until page finish loading
+        Press Keys     ${input_chon_hang_lien_ket_shopee}    ENTER
+        wait until page finish loading
+        Wait Element And Click    ${button_them_lien_ket}
     END
 
 Teardown đổi lại mã hàng hoá và xoá liên kết hàng hoá khi trùng SKU
