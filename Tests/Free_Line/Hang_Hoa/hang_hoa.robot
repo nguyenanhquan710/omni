@@ -195,8 +195,6 @@ Kiểm tra API hàng hoá
 #    Tạo hàng hoá KV trên trang Danh mục qua API    1235f46    hshjdkbg hshfb    auto_test    1400    5000    12
 #    Tạo hh KV test
 
-test2563
-    Tạo directory path cho ảnh    ${ten_hinh_anh}
 *** Keywords ***
 Tạo directory path cho ảnh
     [Arguments]    ${ten_hinh_anh}
