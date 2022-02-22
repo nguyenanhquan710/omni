@@ -38,7 +38,6 @@ Tạo khách hàng mới với thông tin hợp lệ
 
 Tạo khách hàng với thông tin đặc biệt
     [Tags]    dev    new
-    [Setup]     set selenium speed     0.3s
     Đăng nhập quản lý trên Kiotviet             ${web_url}      ${account}      ${password}
     Đi đến 'Khách hàng'
     Click thêm mới kh
