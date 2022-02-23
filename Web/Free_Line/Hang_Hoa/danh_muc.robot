@@ -186,7 +186,7 @@ ${textbox_ten_hang}                             //input[@kv-valid-special-chars=
 ${selectbox_nhom_hang}                          (//span[@class="k-icon k-i-arrow-s"])[6]
 ${button_them_nhom_hang}                        //a[@title="Thêm nhóm hàng"]
 ${textbox_ten_nhom_hang_moi}                    //input[@id="idCategorySearchTerm"]
-${slectbox_nh_cha}                              //span[.=' ---Lựa chọn---']
+${slectbox_nh_cha}                              //label[text()='Nhóm cha']/following-sibling::div//span[@class="k-select"]
 ${button_luu_nhom_hang}                         //a[@ng-click="saveCategory()"]
 ${button_upload_img}                            //input[@id="new-files"]
 ${selectbox_thuong_hieu}                        //span[.='---Chọn thương hiệu---']
