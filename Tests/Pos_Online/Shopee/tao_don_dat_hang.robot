@@ -7,7 +7,7 @@ Resource           ../../../Web/Pos_Online/Ban_hang_online/da_xu_ly.robot
 Resource           ../../../Web/Pos_Online/Ban_hang_online/dang_giao.robot
 Resource           ../../../Web/Pos_Online/Ban_hang_online/da_giao.robot
 Resource           ../../../Web/Pos_Online/Ban_hang_online/don_huy.robot
-Resource           ../../Omni_Channel/Shopee/Hang_Hoa/Dong_Bo_Don_Hang_Hoa_Don/bang_gia.robot
+Resource           ../../../Web/KiotViet/Thiet_Lap/quan_ly_nguoi_dung.robot
 #Resource           Common/Lib/common_keywords.robot
 #Resource           Api/api_access.robot
 #Resource           ../../../../Api/api_danhmuc_hanghoa.robot
@@ -26,7 +26,11 @@ ${ten_sp_tren_san_c1}           SP test don POS OL chua xu ly
 @{list_SKU_sp_tren_san}         BALO            MSNY1                       SP003035
 @{list_so_luong_sp_tren_san}    2               3                           4
 @{list_gia_sp_tren_san}         10000           100000                      150000
-
+${shopee_shop_chi_nhanh_A}      Platform SANDBOX 3218 156a2bd931afe97f20ba
+${ten_sp_chi_nhanh_A}           Áo Phông TK
+@{SKU_sp_chi_nhanh_A}           SP000044
+${button_ban_hang_online}       //a[text()='Bán hàng Online']
+${popup_giai_phap_ban_hang}     //div[@class='k-widget k-window kv-window popup-kol-center popup-online-trial']
 *** Test Cases ***
 [Shopee] Tạo đơn hàng Chưa xử lý
     [Documentation]    Tạo Đơn hàng trên sàn có trạng thái " READ_TO_SHIP "  (Chưa có tracking_no )    EXPECT: Đơn hàng  0001MH  đồmh bộ về trong DS " chưa xử lý "
@@ -169,38 +173,93 @@ ${ten_sp_tren_san_c1}           SP test don POS OL chua xu ly
     ...                 1: 2 kết nối shopee 1 và shopee 2 ; shopee 1 : chi nhánh 1 , Shopee2 : Chi  nhánh 2
     ...                 2: User A có quyền xem hóa đơn tại chi nhánh 1 + chi nhánh 2
     [Tags]     POS-15
-    Đăng nhập quản lý trên Kiotviet                                         ${web_url}      ${account}    ${password}
-    Tạo người dùng mới                                                     Nguyễn Anh Quân          userTestA
-    #case 1 user có quyền xem đơn hàng ở cả 2 chi nhánh autotmdt01 và chi nhánh A
-    Đi đến 'Quản lý người dùng'
-    Tìm kiếm tên đăng nhập hoặc người dùng                                  ${new_user}
-    Click Phân Quyền
-    Click phân quyền cho Giao dịch - Đặt hàng
-    Tích chọn bật chức năng trong Giao dịch - Đặt hàng             Xem DS
-    Lưu cập nhật cho phân quyền
-    Click đăng xuất tài khoản
-    Đăng nhập tài khoản mới                                                 ${new_user}     ${password}
-
-#    Đi đến 'Danh mục'
+    Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Đi đến trang 'Đã xử lý' Pos Online
+    Kiểm tra đơn hàng ở trong DS 'Đã xử lý'     ${order_sn}
+    Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop_chi_nhanh_A}     ${SKU_sp_chi_nhanh_A}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
+    Đi đến trang 'Đã xử lý' Pos Online
+    Kiểm tra đơn hàng ở trong DS 'Đã xử lý'     ${order_sn}
+    [Teardown]    close all browsers
 
 [Shopee] Kiểm tra phân quyền cho User chỉ xem được đơn hàng của kết nối shopee 1
     [Documentation]     User được phân quyền tại chi nhánh
     ...                 1: 2 kết nối shopee 1 và shopee 2 ; shopee 1 : chi nhánh 1 , Shopee2 : Chi  nhánh 2
-    ...                 2: User A có quyền xem hóa đơn tại chi nhánh 1 + chi nhánh 2
+    ...                 2: User A có quyền xem hóa đơn tại chi nhánh 1
     [Tags]     POS-16
-
+    Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
+    Đăng nhập quản lý trên Kiotviet                                         ${web_url}      ${account}    ${password}
+    Tạo người dùng mới                                          Nguyễn Anh Quân          userTestA
+    Đi đến 'Quản lý người dùng'
+    Tìm kiếm tên đăng nhập hoặc người dùng                                  ${new_user}
+    Click Phân Quyền
+    Click phân quyền cho Giao dịch - Hóa đơn
+    Tích chọn bật chức năng trong Giao dịch - Hóa đơn             Xem DS
+    Lưu cập nhật cho phân quyền
+    Click đăng xuất tài khoản
+    Đăng nhập tài khoản mới                                                 ${new_user}     ${password}
+    Đi đến trang 'Đã xử lý' Pos Online
+    Kiểm tra đơn hàng ở trong DS 'Đã xử lý'     ${order_sn}
+    Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop_chi_nhanh_A}     ${SKU_sp_chi_nhanh_A}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
+    Đi đến trang 'Đã xử lý' Pos Online
+    Kiểm tra đơn hàng không ở trong DS 'Đã xử lý'       ${order_sn}
+    [Teardown]    close all browsers
 
 [Shopee] Kiểm tra phân quyền cho User không xem được đơn hàng của 2 kết nối shopee
     [Documentation]     User được phân quyền tại chi nhánh
     ...                 1: 2 kết nối shopee 1 và shopee 2 ; shopee 1 : chi nhánh 1 , Shopee2 : Chi  nhánh 2
-    ...                 2: User A có quyền xem hóa đơn tại chi nhánh 1 + chi nhánh 2
+    ...                 2: User A ko có quyền xem hóa đơn
     [Tags]     POS-17
+    Đăng nhập quản lý trên Kiotviet                                         ${web_url}      ${account}    ${password}
+    Tạo người dùng mới                                                     Nguyễn Anh Quân          userTestA
+    Đi đến 'Quản lý người dùng'
+    Tìm kiếm tên đăng nhập hoặc người dùng                                  ${new_user}
+    Click Phân Quyền
+    Click phân quyền cho Giao dịch - Hóa đơn
+    Tich chọn tắt chức năng trong Giao dịch - Hóa đơn                      Xem DS
+    Click đăng xuất tài khoản
+    Đăng nhập tài khoản mới                                                 ${new_user}     ${password}
+    Wait Element And Click                                                  ${button_ban_hang_online}
+    page should contain element                                             ${popup_giai_phap_ban_hang}
+    [Teardown]    close all browsers
 
 [Shopee] Kiểm tra update phân quyền cho User xem được đơn hàng của 2 kết nối shopee
     [Documentation]     User được phân quyền tại chi nhánh
     ...                 1: 2 kết nối shopee 1 và shopee 2 ; shopee 1 : chi nhánh 1 , Shopee2 : Chi  nhánh 2
-    ...                 2: User A có quyền xem hóa đơn tại chi nhánh 1 + chi nhánh 2
+    ...                 2: User A có quyền xem hóa đơn tại chi nhánh 1
+    ...
     [Tags]     POS-18
+    Đăng nhập quản lý trên Kiotviet                                         ${web_url}      ${account}    ${password}
+    Tạo người dùng mới                                                      Nguyễn Anh Quân          userTestA
+    Đi đến 'Quản lý người dùng'
+    Tìm kiếm tên đăng nhập hoặc người dùng                                  ${new_user}
+    Click Phân Quyền
+    Click phân quyền cho Giao dịch - Hóa đơn
+    Tích chọn bật chức năng trong Giao dịch - Hóa đơn                       Xem DS
+    Click đăng xuất tài khoản
+    Đăng nhập tài khoản mới                                                 ${new_user}     ${password}
+    Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
+    Đi đến trang 'Đã xử lý' Pos Online
+    Kiểm tra đơn hàng ở trong DS 'Đã xử lý'                                 ${order_sn}
+    Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop_chi_nhanh_A}     ${SKU_sp_chi_nhanh_A}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
+    Đi đến trang 'Đã xử lý' Pos Online
+    Kiểm tra đơn hàng không ở trong DS 'Đã xử lý'                           ${order_sn}
+    close all browsers
+    Đăng nhập quản lý trên Kiotviet                                         ${web_url}      ${account}    ${password}
+    Đi đến 'Quản lý người dùng'
+    Tìm kiếm tên đăng nhập hoặc người dùng                                  ${new_user}
+    Click Phân Quyền
+    Wait Element And Click                                                  ${chi_nhanh_A}
+    Wait Element And Click                                                  ${dropdown_list_vai_tro}
+    wait until page finish loading
+    wait element and click                                                  ${option_nhan_vien_thu_ngan}
+    Click phân quyền cho Giao dịch - Hóa đơn
+    Tich chọn tắt chức năng trong Giao dịch - Hóa đơn                      Xem DS
+    Click đăng xuất tài khoản
+    Đăng nhập tài khoản mới                                                 ${new_user}     ${password}
+    Đi đến trang 'Đã xử lý' Pos Online
+    Kiểm tra đơn hàng ở trong DS 'Đã xử lý'                                 ${order_sn}
+    [Teardown]    close all browsers
 
 [Shopee] Test đơn hàng có trạng thái SHIPPED
     [Documentation]    Tạo 1 đơn hàng trạng thái READY_TO_SHIP -> Chuyển trạng thái "SHIPPED" -> Đơn hàng vào tab Đang giao
