@@ -7,10 +7,8 @@ Library           String
 Library           JSONLibrary
 Library           StringFormat
 Resource          ../../../../Api/api_access.robot
-Resource          inner_keywords.robot
 Resource          ../../../../Api/api_nha_cung_cap.robot
 Resource          ../../../../Api/api_doi_tac_giaohang.robot
-Resource          ../../../core/share/computation.robot
 Resource          ../../../../Api/api_khachhang.robot
 
 *** Keywords ***
