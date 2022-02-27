@@ -13,7 +13,7 @@ ${url_ban_hang_online}              ${URL}/posonline/#/dashboard/analysis
 ${button_close_facebook}            //a[@role='button' and text()='Đóng']
 ${content_chua_xu_ly}               //span[text()='Chưa xử lý']
 ${menu_dashboard}                   //i[@class='fal fa-home-lg-alt']
-${menu_don_hang}                    //i[@class='fas fa-box-check']
+${menu_don_hang}                    //i[@class='far fa-box-check']
 ${menu_chua_xu_ly}                  //div[text()=' Chưa xử lý ']
 ${menu_da_xu_ly}                    //div[text()=' Đã xử lý ']
 ${menu_dang_giao}                   //div[text()=' Đang giao ']

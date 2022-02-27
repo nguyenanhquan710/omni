@@ -15,4 +15,4 @@ ${url_don_huy}                  ${URL}/posonline/#/order/cancellation
 #${button_dong_y_huy}                //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//a[contains(text(),'Đồng ý')]
 #${button_tu_choi_huy}               //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//a[contains(text(),'Từ chối')]
 ${button_popup_xac_nhan}              //button[text()='Xác nhận ']
-${button_popup_huy}                    //button[text()='Hủy bỏ']
+${button_popup_huy}                    //button[text()=' Hủy bỏ ']

@@ -69,6 +69,27 @@ Tich chọn tắt chức năng trong Giao dịch - Hóa đơn
         run keyword if    '${check}'=='True'    click element    ${checkbox_tinh_nang_click}
     END
 
+Click phân quyền cho Giao dịch - Trả hàng
+    ${check}    run keyword and return status    page should contain element    ${label_giao_dich_tra_hang}/preceding-sibling::a[@class="k-minus"]
+    run keyword if    '${check}'=='False'    wait element and click    ${label_giao_dich_tra_hang}
+    wait until element is visible    ${label_giao_dich_tra_hang}/preceding-sibling::a[@class="k-minus"]
+
+Tích chọn bật chức năng trong Giao dịch - Trả hàng
+    [Arguments]  @{tinh_nang}
+    FOR    ${i}    IN   @{tinh_nang}
+        ${checkbox_tinh_nang_not_click}      replace string using regexp    ${checkbox_tinh_nang_tra_hang_not_active}    {}    ${i}
+        ${check}    run keyword and return status    page should contain element    ${checkbox_tinh_nang_not_click}
+        run keyword if    '${check}'=='True'    click element    ${checkbox_tinh_nang_not_click}
+    END
+
+Tich chọn tắt chức năng trong Giao dịch - Trả hàng
+    [Arguments]  @{tinh_nang}
+    FOR    ${i}    IN   @{tinh_nang}
+        ${checkbox_tinh_nang_click}          replace string using regexp    ${checkbox_tinh_nang_tra_hang_active}        {}    ${i}
+        ${check}    run keyword and return status    page should contain element    ${checkbox_tinh_nang_click}
+        run keyword if    '${check}'=='True'    click element    ${checkbox_tinh_nang_click}
+    END
+
 Click phân quyền cho Hàng hoá - Danh mục sản phẩm
     ${check}    run keyword and return status    page should contain element    ${label_hang_hoa_danh_muc_sp}/preceding-sibling::a[@class="k-minus"]
     run keyword if    '${check}'=='False'    wait element and click    ${label_hang_hoa_danh_muc_sp}
@@ -212,3 +233,6 @@ ${checkbox_tinh_nang_hoa_don_not_active}            //label[text()='Hóa đơn']
 ${dropdown_list_vai_tro}                            //span[text()='Không phân quyền']
 ${option_nhan_vien_thu_ngan}                        //div[text()='Không phân quyền']/following-sibling::div[@class='k-list-scroller']//li[text()='Nhân viên thu ngân']
 ${chi_nhanh_A}                                      //li[text()=' Chi nhánh A ']
+${label_giao_dich_tra_hang}                         //h3[.='Giao dịch']/parent::div//label[.='Trả hàng']
+${checkbox_tinh_nang_tra_hang_not_active}           //label[text()='Trả hàng']//following-sibling::*//input[contains(@class,'ng-empty')]/following-sibling::label[text()='{}']
+${checkbox_tinh_nang_tra_hang_active}               //label[text()='Trả hàng']//following-sibling::*//input[contains(@class,'ng-not-empty')]/following-sibling::label[text()='{}']

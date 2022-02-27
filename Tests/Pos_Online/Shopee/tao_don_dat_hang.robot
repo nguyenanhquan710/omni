@@ -7,6 +7,7 @@ Resource           ../../../Web/Pos_Online/Ban_hang_online/da_xu_ly.robot
 Resource           ../../../Web/Pos_Online/Ban_hang_online/dang_giao.robot
 Resource           ../../../Web/Pos_Online/Ban_hang_online/da_giao.robot
 Resource           ../../../Web/Pos_Online/Ban_hang_online/don_huy.robot
+Resource           ../../../Web/Pos_Online/Ban_hang_online/tra_hang_hoan_tien.robot
 Resource           ../../../Web/KiotViet/Thiet_Lap/quan_ly_nguoi_dung.robot
 #Resource           Common/Lib/common_keywords.robot
 #Resource           Api/api_access.robot
@@ -38,7 +39,7 @@ ${popup_giai_phap_ban_hang}     //div[@class='k-widget k-window kv-window popup-
     Tạo đơn đặt hàng sàn shopee trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến trang 'Chưa xử lý' Pos Online
-    Tìm kiếm đơn hàng       ${order_sn}
+    Kiểm tra đơn hàng đã ở trong DS 'Chưa xử lý'       ${order_sn}
     [Teardown]    close all browsers
 
 [Shopee] Đơn hàng có trạng thái UNPAID trên sàn không đồng bộ về DS "chưa xử lý"
@@ -69,8 +70,6 @@ ${popup_giai_phap_ban_hang}     //div[@class='k-widget k-window kv-window popup-
     Kiểm tra đơn hàng không ở trong DS 'Chưa xử lý'    ${order_sn}
     [Teardown]     close all browsers
 
-[Shopee] Kiểm tra bộ lọc gian hàng và ngày đặt hàng
-
 [Shopee] Kiểm tra nút 'Chuẩn bị hàng'
     [Documentation]    Chuẩn bị hàng -> đơn hàng chuyển từ tab 'chưa xử lý' sang tab 'đã xử lý'
     [Tags]    POS-06
@@ -78,7 +77,7 @@ ${popup_giai_phap_ban_hang}     //div[@class='k-widget k-window kv-window popup-
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Kiểm tra đơn hàng đã ở trong DS 'Chưa xử lý'     ${order_sn}
     Chuẩn bị hàng
-    Kiểm tra đơn hàng ở trong DS 'Đã xử lý'
+    Kiểm tra đơn hàng ở trong DS 'Đã xử lý'     ${order_sn}
     [Teardown]    close all browsers
 
 [Shopee] Kiểm tra nút 'Hủy đơn hàng'
@@ -98,7 +97,7 @@ ${popup_giai_phap_ban_hang}     //div[@class='k-widget k-window kv-window popup-
     Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến trang 'Đã xử lý' Pos Online
-    page should contain element    //span[contains(text(),'${order_sn}')]
+    Kiểm tra đơn hàng ở trong DS 'Đã xử lý'     ${order_sn}
     [Teardown]    close all browsers
 
 [Shopee] Tạo đơn hàng có 3 hàng hóa trên sàn
@@ -130,6 +129,7 @@ ${popup_giai_phap_ban_hang}     //div[@class='k-widget k-window kv-window popup-
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Cập nhật trạng thái đơn hàng        ${order_sn}    SHIPPED
     Đi đến trang 'Đang giao' Pos Online
+    Kiểm tra đơn hàng ở trong DS 'Đang giao'        ${order_sn}
     page should contain element             //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//div[contains(text(),'x1')]
     [Teardown]     close all browsers
 
@@ -217,17 +217,19 @@ ${popup_giai_phap_ban_hang}     //div[@class='k-widget k-window kv-window popup-
     Click Phân Quyền
     Click phân quyền cho Giao dịch - Hóa đơn
     Tich chọn tắt chức năng trong Giao dịch - Hóa đơn                      Xem DS
+    Lưu cập nhật cho phân quyền
     Click đăng xuất tài khoản
     Đăng nhập tài khoản mới                                                 ${new_user}     ${password}
     Wait Element And Click                                                  ${button_ban_hang_online}
-    page should contain element                                             ${popup_giai_phap_ban_hang}
+    Wait until page finish loading
+    Wait Until Element Is Visible                                           ${popup_giai_phap_ban_hang}     20s
     [Teardown]    close all browsers
 
 [Shopee] Kiểm tra update phân quyền cho User xem được đơn hàng của 2 kết nối shopee
     [Documentation]     User được phân quyền tại chi nhánh
     ...                 1: 2 kết nối shopee 1 và shopee 2 ; shopee 1 : chi nhánh 1 , Shopee2 : Chi  nhánh 2
     ...                 2: User A có quyền xem hóa đơn tại chi nhánh 1
-    ...
+    ...                 3. update quyền cho user A xem hóa đơn tại chi nhánh 2
     [Tags]     POS-18
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}      ${account}    ${password}
     Tạo người dùng mới                                                      Nguyễn Anh Quân          userTestA
@@ -236,6 +238,7 @@ ${popup_giai_phap_ban_hang}     //div[@class='k-widget k-window kv-window popup-
     Click Phân Quyền
     Click phân quyền cho Giao dịch - Hóa đơn
     Tích chọn bật chức năng trong Giao dịch - Hóa đơn                       Xem DS
+    Lưu cập nhật cho phân quyền
     Click đăng xuất tài khoản
     Đăng nhập tài khoản mới                                                 ${new_user}     ${password}
     Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
@@ -254,8 +257,10 @@ ${popup_giai_phap_ban_hang}     //div[@class='k-widget k-window kv-window popup-
     wait until page finish loading
     wait element and click                                                  ${option_nhan_vien_thu_ngan}
     Click phân quyền cho Giao dịch - Hóa đơn
-    Tich chọn tắt chức năng trong Giao dịch - Hóa đơn                      Xem DS
+    Tích chọn bật chức năng trong Giao dịch - Hóa đơn                       Xem DS
+    Lưu cập nhật cho phân quyền
     Click đăng xuất tài khoản
+    Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop_chi_nhanh_A}     ${SKU_sp_chi_nhanh_A}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
     Đăng nhập tài khoản mới                                                 ${new_user}     ${password}
     Đi đến trang 'Đã xử lý' Pos Online
     Kiểm tra đơn hàng ở trong DS 'Đã xử lý'                                 ${order_sn}
@@ -409,6 +414,83 @@ ${popup_giai_phap_ban_hang}     //div[@class='k-widget k-window kv-window popup-
     page should contain element     //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//div[contains(text(),'Chờ lấy hàng')]
     [Teardown]    close all browsers
 
+[Shopee] Check phân quyền user có quyền xem tab 'trả hàng hoàn tiền'
+    [Documentation]     đăng nhập user  có phân quyền Giao dịch > Trả hàng > Xem DS. => Hiên thị tab trả hàng / hoàn tiền
+    [Tags]    POS-30
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Wait Element And Click             //a[text()='Bán hàng Online']
+    wait until page finish loading
+    Đóng popup thông báo mở facebook fanpage
+    Wait Element And Click          ${menu_don_hang}
+    wait until page finish loading
+    page should contain element     ${tab_tra_hang_hoan_tien}
+    [Teardown]    close all browsers
+
+[Shopee] Check phân quyền user không có quyền xem tab 'trả hàng hoàn tiền'
+    [Documentation]     đăng nhập user không có phân quyền Giao dịch > Trả hàng > Xem DS. => Không hiên thị tab trả hàng / hoàn tiền
+    [Tags]    POS-31
+    Đăng nhập quản lý trên Kiotviet                                         ${web_url}      ${account}    ${password}
+    Tạo người dùng mới                                                      Nguyễn Anh Quân          userTestA
+    Đi đến 'Quản lý người dùng'
+    Tìm kiếm tên đăng nhập hoặc người dùng                                  ${new_user}
+    Click Phân Quyền
+    Click phân quyền cho Giao dịch - Trả hàng
+    Tich chọn tắt chức năng trong Giao dịch - Trả hàng                       Xem DS
+    Lưu cập nhật cho phân quyền
+    Click đăng xuất tài khoản
+    Đăng nhập tài khoản mới                                                 ${new_user}     ${password}
+    Wait Element And Click             //a[text()='Bán hàng Online']
+    wait until page finish loading
+    Đóng popup thông báo mở facebook fanpage
+    Wait Element And Click          ${menu_don_hang}
+    wait until page finish loading
+    page should not contain element     ${tab_tra_hang_hoan_tien}
+    [Teardown]    close all browsers
+
+[Shopee] Check điều kiện hiển thị button xác nhận tab 'trả hàng hoàn tiền'
+    [Documentation]     Đăng nhập user có quyền
+    ...                 Giao dịch > Trả hàng > xem danh sách
+    ...                 Giao dịch > Trả hàng > Thêm mới
+    [Tags]    POS-32
+    Đăng nhập quản lý trên Kiotviet                                         ${web_url}      ${account}    ${password}
+    Tạo người dùng mới                                                      Nguyễn Anh Quân          userTestA
+    Đi đến 'Quản lý người dùng'
+    Tìm kiếm tên đăng nhập hoặc người dùng                                  ${new_user}
+    Click Phân Quyền
+    Click phân quyền cho Giao dịch - Trả hàng
+    Tích chọn bật chức năng trong Giao dịch - Trả hàng                      Xem DS     Thêm mới
+    Lưu cập nhật cho phân quyền
+    Click đăng xuất tài khoản
+    Đăng nhập tài khoản mới                                                 ${new_user}     ${password}
+    Đi đến trang 'Trả hàng hoàn tiền' Pos Online
+    page should contain element                                             //a[text()='Xác nhận']
+    [Teardown]    close all browsers
+
+[Shopee] Check điều kiện ẩn button xác nhận tab 'trả hàng hoàn tiền'
+    [Documentation]     Đăng nhập user có quyền
+    ...                 Giao dịch > Trả hàng > xem danh sách
+    ...                 Đăng nhập user không có quyền
+    ...                 Giao dịch > Trả hàng > Thêm mới
+    [Tags]    POS-33
+    Đăng nhập quản lý trên Kiotviet                                         ${web_url}      ${account}    ${password}
+    Tạo người dùng mới                                                      Nguyễn Anh Quân          userTestA
+    Đi đến 'Quản lý người dùng'
+    Tìm kiếm tên đăng nhập hoặc người dùng                                  ${new_user}
+    Click Phân Quyền
+    Click phân quyền cho Giao dịch - Trả hàng
+    Tích chọn bật chức năng trong Giao dịch - Trả hàng                      Xem DS
+    Tich chọn tắt chức năng trong Giao dịch - Trả hàng                      Thêm mới
+    Lưu cập nhật cho phân quyền
+    Click đăng xuất tài khoản
+    Đăng nhập tài khoản mới                                                 ${new_user}     ${password}
+    Đi đến trang 'Trả hàng hoàn tiền' Pos Online
+    page should not contain element                                             //a[text()='Xác nhận']
+
+[shopee] Check thông tin sản phẩm trong chi tiết đơn tab 'trả hàng hoàn tiền'
+    [Tags]    POS-34
+    Tạo đơn hàng return sàn Shopee Pos Online       ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}     READY_TO_SHIP       ${shopee_api_partner_id}
+
+
 *** Keywords ***
 Kiểm tra đơn hàng đã ở trong DS 'Chưa xử lý'
     [Arguments]    ${order_sn}
@@ -433,6 +515,15 @@ Kiểm tra đơn hàng ở trong DS 'Đã xử lý'
         Đi đến trang 'Đã xử lý' Pos Online
         ${check}    run keyword and return status    page should contain element    //span[contains(text(),'${order_sn}')]
         exit for loop if    '${check}'=='True'
+    END
+    page should contain element    //span[contains(text(),'${order_sn}')]
+
+Kiểm tra đơn hàng ở trong DS 'Đang giao'
+    [Arguments]    ${order_sn}
+    FOR    ${i}     IN RANGE    3
+        Đi đến trang 'Đang giao' Pos Online
+        ${check}    run keyword and return status    page should contain element    //span[contains(text(),'${order_sn}')]
+        run keyword if    '${check}'=='True'    exit for loop
     END
     page should contain element    //span[contains(text(),'${order_sn}')]
 
