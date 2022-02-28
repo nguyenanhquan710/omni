@@ -255,6 +255,11 @@ Popup Xử lý thiết lập, Import, xuất file, thanh toán
 Click đóng popup xuất file hàng hoá mẫu Shopee
     wait element and click    ${button_colse_export_shopee_file}
     wait until element is not visible    ${button_colse_export_shopee_file}
+
+Click Ngừng kinh doanh
+    Wait Element And Click                  ${button_ngung_kinh_doanh}
+    wait element and click                  ${button_dong_y}
+    wait until element is not visible       ${button_dong_y}
 *** Variables ***
 ${url_hang_hoa_danh_muc}                ${web_url}/#/Products
 ${textbox_ten_hh_len_san}               //input[@ng-model='vm.productPushChannel.name']
@@ -310,3 +315,5 @@ ${dropdown_list_bang_gia}               //*[@id='export-multi-product-form']/div
 ${button_xac_nhan_bang_gia}             //a[@ng-click='onExportProduct()' and text()='Xác nhận']
 ${content_import_export}                (//*[@id='importExportContent'])[1]
 ${button_colse_export_shopee_file}      //span[.='Xuất file hàng hóa mẫu Shopee']/following-sibling::div/a[.='Close']
+${button_ngung_kinh_doanh}              //a[text()=' Ngừng kinh doanh']
+${button_dong_y}                        //a[@ng-click="onSave()"]

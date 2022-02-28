@@ -299,12 +299,15 @@ Create new invoice w customer
     Should Be Equal As Strings    ${resp3.status_code}    200
 
 Get product ID
-    [Arguments]    ${ma_hh}
+    [Arguments]    ${ma_hh}    ${ton_kho}=no
     ${endpoint_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
     ${resp}    Get Request and return body    ${endpoint_hh_co_dvt}
     ${jsonpath_id_sp}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${ma_hh}
+    ${ton_kho_sp}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].OnHand    ${ma_hh}
     ${get_prd_id}    Get data from response json    ${resp}    ${jsonpath_id_sp}
-    Return From Keyword    ${get_prd_id}
+    ${ton_kho_sp}    Get data from response json    ${resp}    ${ton_kho_sp}
+    run keyword if      '${ton_kho}'=='no'    Return From Keyword    ${get_prd_id}
+    ...    ELSE    Return From Keyword    ${get_prd_id}     ${ton_kho_sp}
 
 Get category ID
     [Arguments]    ${category_name}
