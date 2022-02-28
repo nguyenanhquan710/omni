@@ -32,8 +32,75 @@ ${endpoint_get_orders_by_customer_code}     /Orders?format=json&Includes=Branch&
 ${endpoint_lichsu_tichdiem}     /customers/{0}/point?format=json&GroupCode=true&%24inlinecount=allpages&%24top=10
 ${endpoint_search_kh_theo_3_so_cuoi_sdt}    /customers?format=json&Includes=TotalInvoiced&Includes=Location&Includes=WardName&ForManageScreen=true&ForSummaryRow=true&UsingTotalApi=true&UsingStoreProcedure=false&SwitchToOrmLite=true&%24inlinecount=allpages&InvoicedLower=0&GroupId=0&DateFilterType=alltime&NewCustomerDateFilterType=alltime&NewCustomerLastTradingDateFilterType=alltime&CustomerBirthDateFilterType=alltime&FindString={0}&IsActive=true
 ${endpoint_search_kh_theo_email}    /customers?format=json&Includes=TotalInvoiced&Includes=Location&Includes=WardName&ForManageScreen=true&ForSummaryRow=true&UsingTotalApi=true&UsingStoreProcedure=false&SwitchToOrmLite=true&%24inlinecount=allpages&InvoicedLower=0&GroupId=0&DateFilterType=alltime&NewCustomerDateFilterType=alltime&NewCustomerLastTradingDateFilterType=alltime&CustomerBirthDateFilterType=alltime&IsActive=true&EmailKeyword={0}
-
+${endpoint_search_nhom_kh}          /api/customers/group?IsFilter=true&%24inlinecount=allpages
 *** Keywords ***
+Tạo KH với nhóm KH qua API
+    [Documentation]      # THÊM địa chỉ tuỳ chỉnh, do phường xã và Khu vực đc set ID sẵn nên muốn thay đổi thì có thể get lại  LocationId và WardId
+    [Arguments]       ${ten_nhom}     ${so_dien_thoai}=no    ${dia_chi}= 1A Yết Kiêu       ${khu_vuc}=Hà Nội - Quận Hoàn Kiếm    ${phuong_xa}=Phường Trần Hưng Đạo
+    ${id_nhom_kh}    Lấy ID nhóm KH qua API     ${ten_nhom}
+    ${customer_name}        Generate Random String      5       [LETTERS]
+    ${customer_name}     set variable    AUTO CRE API ${customer_name}
+    ${mobile_number}       Generate Random String      8       [NUMBERS]
+    ${mobile_number}     set variable    08${mobile_number}
+    ${mobile_number}     set variable if      '${so_dien_thoai}'!='no'    ${so_dien_thoai}    ${mobile_number}
+    ${retailerid}    get retailerid
+    ${data_str}    set variable    {"Customer":{"BranchId":${BranchID},"IsActive":true,"Type":0,"temploc":"${khu_vuc}","tempw":"${phuong_xa}","Code":"","Name":"${customer_name}","Organization":"","ContactNumber":"${mobile_number}","Address":"${dia_chi}","LocationName":"${khu_vuc}","WardName":"${phuong_xa}","LocationId":243,"WardId":30,"Gender":1,"CustomerGroupDetails":[{"GroupId":${id_nhom_kh}}],"RetailerId":${retailerid},"Uuid":"c789a86e-cf9b-4d23-998a-4e44fbc70e37"},"isMergedSupplier":false,"isCreateNewSupplier":false,"MergedSupplierId":0,"SkipValidateEmail":false}
+    log    ${data_str}
+    ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    ${resp3}=    Post Request    lolo    /api/customers    data=${data_str}    headers=${headers1}
+    Log    ${resp3.request.body}
+    Log    ${resp3.json()}
+    log    ${resp3.status_code}
+    Should Be Equal As Strings    ${resp3.status_code}    200
+    set test variable      ${mobile_number}    ${mobile_number}
+    ${get_id_kh}   ${get_ma_kh}    Get customer id and code by number phone thr API    ${mobile_number}
+    @{inf_customer}    create list    ${customer_name}     ${mobile_number}    ${get_ma_kh}    ${get_id_kh}
+    [Return]     ${inf_customer}
+
+Lấy ID nhóm KH qua API
+    [Arguments]    ${ten_nhom_kh}
+    ${jsonpath_no}    StringFormat.Format String    $.Data[?(@.Name=="{0}")].Id    ${ten_nhom_kh}
+    ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    ${resp3}=    RequestsLibrary.get request    lolo    ${endpoint_search_nhom_kh}     headers=${headers1}
+    Log    ${resp3.request.body}
+    Log    ${resp3.json()}
+    log    ${resp3.status_code}
+    Should Be Equal As Strings    ${resp3.status_code}    200
+    ${get_id_nhom}    Get data from response json   ${resp3.json()}    ${jsonpath_no}
+    run keyword if    '${get_id_nhom}'=='0'    FAIL    Nhóm hàng '${ten_nhom_kh}' không tồn tại hoặc sai tên nhóm tìm kiếm
+    [Return]     ${get_id_nhom}
+
+Xoá nhóm KH qua API
+    [Arguments]    ${ten_nhom_kh}
+    ${retailer_id}    Get RetailerID
+    ${data_str}    set variable   "CompareName": ${ten_nhom_kh}
+    log    ${data_str}
+    ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    ${resp3}=    Delete Request    lolo    /api/customers/group/19?CompareName=${ten_nhom_kh}    data=${data_str}    headers=${headers1}
+    Log    ${resp3.request.body}
+    Log    ${resp3.json()}
+    log    ${resp3.status_code}
+    Should Be Equal As Strings    ${resp3.status_code}    200
+
+Tạo nhóm KH có khuyến mại qua API
+    [Arguments]    ${ten_nhom_kh}    ${loai_km}    ${DiscountValue}    ${mo_ta}=giảm giá cho nhom KH   # ${loai_km}    là % hay VND
+    ${retailer_id}    Get RetailerID
+    ${DiscountRatio}    set variable if      '${loai_km}'=='VND'    null     ${DiscountValue}
+    ${Discount}     set variable if      '${loai_km}'=='VND'     ${DiscountValue}    null
+    ${DiscountType}    set variable if     '${loai_km}'=='VND'    VND    %
+    ${data_str}    set variable    {"CustomerGroup":{"Id":0,"Name":"${ten_nhom_kh}","Description":"${mo_ta}","filters":[],"Discount":${Discount},"DiscountRatio":${DiscountRatio},"CompareName":"","CompareDiscount":null,"CompareDiscountRatio":null,"typeUpdateList":1,"isSystemAutoUpdate":0,"DiscountType":"${DiscountType}","DiscountValue":${DiscountValue},"Filter":"[]","TypeUpdate":1}}
+    log    ${data_str}
+    ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    ${resp3}=    Post Request    lolo    /api/customers/group    data=${data_str}    headers=${headers1}
+    Log    ${resp3.request.body}
+    Log    ${resp3.json()}
+    log    ${resp3.status_code}
+    Should Be Equal As Strings    ${resp3.status_code}    200
+
 Get Customer Debt from API
     [Arguments]    ${input_ma_kh}
     [Timeout]    5 mins

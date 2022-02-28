@@ -8,7 +8,13 @@ Resource          ../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
 Resource          ../../../Common/Prepare/Hang_hoa/Sources/doitac.robot
 Suite Setup        Get BearerToken as suite variable    admin
 *** Variables ***
-${popup_goi_y_tim_kiem}                        //div[@class="output-complete"]/ul
+${popup_goi_y_tim_kiem}                         //div[@class="output-complete"]/ul
+${label_giam_gia_sp_sau_giam_gia}               //span[@class="ng-star-inserted"]
+${lable_gia_sp_sau_giam_gia}                    //div[@ng-reflect-container-class="popover-discount popover-no-ar"]
+${label_tong_giam_gia_hd}                       //label[text()='Tổng giảm giá']/following-sibling::div
+${label_tong_tien_hang_hd}                      //div[contains(text(),' Tổng tiền hàng ')]/following-sibling::div
+${label_giam_gia_hd}                            //div[contains(text(),'Giảm giá ')]/following-sibling::div
+${label_kh_can_tra}                             //div[contains(text(),'Khách cần trả')]/following-sibling::div
 *** Test Cases ***
 Tìm sản phẩm
     [Documentation]      - Check Chi tiết sản phẩm trong Danh sách kết quả tìm kiếm
@@ -39,7 +45,7 @@ Tìm sản phẩm
                   ...    AND    run keyword and ignore error      Xoá hàng hoá KV qua API     ${ma_hh}
 
 Tìm khách hàng
-    [Tags]
+    [Tags]    dev    new
     Tạo KH qua API
     Đăng nhập quản lý trên Kiotviet                 ${web_url}          ${account}          ${password}
     Đi đến 'Bán hàng'
@@ -54,20 +60,170 @@ Tìm khách hàng
                   ...    AND    run keyword and ignore error      Xoá Kh đã tạo     ${sdt}
 
 Check giảm giá hàng hóa
-    [Tags]
+    [Tags]    dev    new
     Kiểm tra HH đã được tạo     hhMHBH789
     Đăng nhập quản lý trên Kiotviet                 ${web_url}          ${account}          ${password}
     Đi đến 'Bán hàng'
     Tìm mặt hàng trên MHBH      ${ten_hh}
-    #1. Tại popup giảm giá chọn giảm giá theo VNĐ, nhập giảm giá > Gía bán
-    Nhập giảm giá sản phẩm VND              80000    # giá bán = 66k
+    #1. Tại popup giảm giá chọn giảm giá theo VNĐ, nhập giảm giá > Gía bán        # giá bán = 66k
+    Click sửa giá sản phẩm
+    Check giảm giá hàng hoá VND                         80000
+    Kiểm tra hiển thị sau khi nhập giảm giá             -${gia_sp}    ${gia_ban}
+    Xoá sản phẩm vừa tìm
+    #2.    Giảm giá theo VNĐ, nhập giảm giá< giá bán
+    Tìm mặt hàng trên MHBH                              ${ten_hh}
+    Click sửa giá sản phẩm
+    Check giảm giá hàng hoá VND                         20000
+    Kiểm tra hiển thị sau khi nhập giảm giá             -20000    ${gia_ban}
+    Xoá sản phẩm vừa tìm
+    # Giảm giá theo %, nhập giảm giá> 100%
+    Tìm mặt hàng trên MHBH                              ${ten_hh}
+    Click sửa giá sản phẩm
+    Check giảm giá hàng hoá %       200
+    Kiểm tra hiển thị sau khi nhập giảm giá             -100    ${gia_ban}
+    xoá sản phẩm vừa tìm
+    #Giảm giá theo %, nhập giảm giá<100%
+    Tìm mặt hàng trên MHBH                              ${ten_hh}
+    Click sửa giá sản phẩm
+    Check giảm giá hàng hoá %       20
+    Kiểm tra hiển thị sau khi nhập giảm giá             -20    ${gia_ban}
+    xoá sản phẩm vừa tìm
+    [Teardown]     close browser
 
-test77e8
-    Tạo hàng hoá tìm kiếm trên MHBH
+Check giảm giá hoá đơn
+    [Tags]    dev    new
+    Đăng nhập quản lý trên Kiotviet                 ${web_url}          ${account}          ${password}
+    #case 1 Giảm giá theo VNĐ, nhập giảm giá < tổng tiền hàng
+    Đi đến 'Bán hàng'
+    Chọn hàng hoá trên MHBH      3
+    Click tuỳ chỉnh hoá đơn
+    Click giảm giá hoá đơn
+    Nhập giảm giá sản phẩm VND       10000
+    Check giảm giá hoá đơn VND       10000
+    #case 2: Giảm giá theo VNĐ, nhập giảm giá> tổng tiền hàng
+    Đi đến 'Bán hàng'
+    Chọn hàng hoá trên MHBH      4
+    Click tuỳ chỉnh hoá đơn
+    Click giảm giá hoá đơn
+    Nhập giảm giá sản phẩm VND       6000000
+    Check giảm giá hoá đơn VND       0
+    #case 3: Giảm giá đơn theo %, nhập giảm giá> 100%
+    Đi đến 'Bán hàng'
+    Chọn hàng hoá trên MHBH      2
+    Click tuỳ chỉnh hoá đơn
+    Click giảm giá hoá đơn
+    Nhập giảm giá sản phẩm %     400
+    Check giảm giá hoá đơn theo %    400
+    #case 4 Giảm giá đơn theo %, nhập giảm giá < 100%
+    Đi đến 'Bán hàng'
+    Chọn hàng hoá trên MHBH      2
+    Click tuỳ chỉnh hoá đơn
+    Click giảm giá hoá đơn
+    Nhập giảm giá sản phẩm %     66
+    Check giảm giá hoá đơn theo %    66
+    [Teardown]     close browser
+
+Check giảm giá theo nhóm khách hàng
+    [Tags]
+    Kiểm tra KH và nhóm KH giảm giá theo loại               %     AT nhóm 1     0891558450
+    Đăng nhập quản lý trên Kiotviet                 ${web_url}          ${account}          ${password}
+    #case 1 Giảm giá theo VNĐ, nhập giảm giá < tổng tiền hàng
+    Đi đến 'Bán hàng'
+    Chọn hàng hoá trên MHBH      2
+    Tìm Khách hàng     0891558450
+    Click tuỳ chỉnh hoá đơn
+    Click giảm giá hoá đơn
+    Check giảm giá hoá đơn theo %    10%
+
 *** Keywords ***
-Check giá bán của hh sau khi giảm giá
-    ${giam_gia}    wait element and get text      ${textbox_gia_ban}
+Kiểm tra KH và nhóm KH giảm giá theo loại
+    [Arguments]    ${loai_giam_gia}    ${ten_nhom_kh}    ${sdt_kh}        #loại giảm giá % hoặc VND
+    ${check}    run keyword and return status    Lấy ID nhóm KH qua API    ${ten_nhom_kh}
+    run keyword if     '${check}'=='False'    Tạo nhóm KH có khuyến mại qua API    ${ten_nhom_kh}    ${loai_giam_gia}    10
+    ${get_id_kh}   ${get_ma_kh}    Get customer id and code by number phone thr API    ${sdt_kh}
+    run keyword if     '${get_id_kh}'=='0'    Tạo KH với nhóm KH qua API    AT nhóm 1    ${sdt_kh}
+    set test variable      ${sdt_kh}    0891558450
+    set test variable      ${ma_kh}    ${get_ma_kh}
 
+Check giảm giá hoá đơn theo %
+    [Arguments]    ${phan_tram}
+    ${phan_tram}    set variable if    ${phan_tram}>100    100     ${phan_tram}
+    ${giam_gia}    evaluate     ((${phan_tram}/100)*${tong_tien_hh})
+    ${giam_gia}    lam_tron_so    ${giam_gia}    0
+    ${giam_gia}    convert to integer      ${giam_gia}
+    ${giam_gia_vnd}     format vnd price     ${giam_gia}
+    wait until keyword succeeds      3x    2s    element should contain    ${label_tong_giam_gia_hd}    ${giam_gia_vnd}
+    wait until keyword succeeds     3x    1s    element should contain      //div[contains(text(),'Giảm giá (${phan_tram}%)')]/following-sibling::div    ${giam_gia_vnd}
+    ${kh_can_tra_raw}    evaluate     ${tong_tien_hh}-${giam_gia}
+    ${kh_can_tra_raw}    format vnd price      ${kh_can_tra_raw}
+    ${kh_can_tra}    set variable if      '${giam_gia}'!='0'    ${kh_can_tra_raw}    0
+    element should contain     ${label_kh_can_tra}     ${kh_can_tra}
+
+Chọn hàng hoá trên MHBH
+    [Arguments]      ${so_luong_hh}
+    ${list_sp}    ${list_gia_ban}    Chọn hàng hoá trên màn hình bán hàng       ${so_luong_hh}
+    #Tính tổng tiền hàng
+    ${tong_tien}    set variable    0
+    FOR    ${i}    IN     @{list_gia_ban}
+        ${i}    remove string    ${i}    ,
+        ${tong_tien}    evaluate      ${tong_tien}+${i}
+    END
+    set test variable    ${tong_tien_hh}    ${tong_tien}
+
+Check giảm giá hoá đơn VND
+    [Arguments]      ${giam_gia}
+    ${giam_gia_vnd}    format vnd price      ${giam_gia}
+    ${tong_tien_hh_vnd}    format vnd price      ${tong_tien_hh}
+    ${giam_gia_vnd}     set variable if      '${giam_gia}'!='0'    ${giam_gia_vnd}    ${tong_tien_hh_vnd}
+    wait until keyword succeeds      3x    2s    element should contain     ${label_tong_giam_gia_hd}     ${giam_gia_vnd}
+    #KIỂM tra tổng tiền hàng
+    ${tong_tien_hang}    wait element and get text      ${label_tong_tien_hang_hd}
+    should be equal as strings      ${tong_tien_hh_vnd}    ${tong_tien_hang}
+    wait until keyword succeeds      3x    1s    element should contain     ${label_giam_gia_hd}     ${giam_gia_vnd}
+    ${kh_can_tra_raw}    evaluate     ${tong_tien_hh}-${giam_gia}
+    ${kh_can_tra_raw}    format vnd price      ${kh_can_tra_raw}
+    ${kh_can_tra}    set variable if      '${giam_gia}'!='0'    ${kh_can_tra_raw}    0
+    element should contain     ${label_kh_can_tra}     ${kh_can_tra}
+
+Check giảm giá hàng hoá %
+    [Arguments]      ${phan_tram}
+    Nhập giảm giá sản phẩm %      ${phan_tram}
+    ${gia_sp}    wait until keyword succeeds      3x    2s    get element attribute      ${textbox_don_gia_hh}    ng-reflect-model
+    ${result}    evaluate     ((${phan_tram}/100)*${gia_sp})-${gia_sp}
+    ${result1}    evaluate     ${gia_sp}-((${phan_tram}/100)*${gia_sp})
+    ${result}    convert to integer      ${result}
+    ${result1}     convert to integer     ${result1}
+    ${gia_ban}    set variable if    ${result}>0      0
+                ...    ${result}<0     ${result1}
+                ...     ${result}==0     0
+    wait until keyword succeeds      3x    2s    seleniumlibrary.element attribute value should be      ${textbox_gia_ban_hh}    ng-reflect-model    ${gia_ban}
+    set test variable      ${gia_ban}
+    set test variable      ${gia_sp}
+    ${da_giam_gia}    evaluate      ${gia_sp}-${gia_ban}
+    ${da_giam_gia}    set test variable     ${da_giam_gia}
+
+Check giảm giá hàng hoá VND
+    [Arguments]      ${giam_gia}
+    Nhập giảm giá sản phẩm VND    ${giam_gia}
+    ${gia_sp}    wait until keyword succeeds      3x    2s    get element attribute      ${textbox_don_gia_hh}    ng-reflect-model
+    ${result}    evaluate     ${giam_gia}-${gia_sp}
+    ${result1}    evaluate     ${gia_sp}-${giam_gia}
+    ${gia_ban}    set variable if    ${result}>0      0
+                ...    ${result}<0     ${result1}
+                ...     ${result}==0     0
+    wait until keyword succeeds      3x    2s    seleniumlibrary.element attribute value should be      ${textbox_gia_ban_hh}    ng-reflect-model    ${gia_ban}
+    set test variable      ${gia_ban}
+    set test variable      ${gia_sp}
+
+Kiểm tra hiển thị sau khi nhập giảm giá
+    [Arguments]    ${giam_gia}    ${gia_sp}
+    ${giam_gia}    format vnd price      ${giam_gia}
+    ${gia_sp}       format vnd price      ${gia_sp}
+    wait element and click      ${textbox_tim_mat_hang}
+    ${check_giam_gia}    wait element and get text      ${label_giam_gia_sp_sau_giam_gia}
+    ${check_gia_ban}        wait element and get text    ${lable_gia_sp_sau_giam_gia}
+    should be equal as strings      ${giam_gia}    ${check_giam_gia}
+    should be equal as strings      ${gia_sp}    ${check_gia_ban}
 
 Kiểm tra HH đã được tạo
     [Arguments]     ${ma_hh}
