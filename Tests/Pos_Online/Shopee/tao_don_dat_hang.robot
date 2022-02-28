@@ -485,11 +485,32 @@ ${popup_giai_phap_ban_hang}     //div[@class='k-widget k-window kv-window popup-
     Đăng nhập tài khoản mới                                                 ${new_user}     ${password}
     Đi đến trang 'Trả hàng hoàn tiền' Pos Online
     page should not contain element                                             //a[text()='Xác nhận']
+    [Teardown]    close all browsers
 
-[shopee] Check thông tin sản phẩm trong chi tiết đơn tab 'trả hàng hoàn tiền'
+[shopee] Check tính năng xác nhận trong chi tiết đơn tab 'trả hàng hoàn tiền'
     [Tags]    POS-34
     Tạo đơn hàng return sàn Shopee Pos Online       ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}     READY_TO_SHIP       ${shopee_api_partner_id}
+    Đăng nhập quản lý trên Kiotviet                 ${web_url}      ${account}    ${password}
+    Đi đến trang 'Trả hàng hoàn tiền' Pos Online
+    Kiểm tra đơn hàng ở trong DS 'Trả hàng hoàn tiền'   ${return_sn}
+    Wait Element And Click                          //span[contains(text(),'${return_sn}')]/ancestor::tr/following-sibling::tr[1]/td//a[text()='Xác nhận']
+    Wait Until Element Is Visible                   ${button_xac_nhan_yeu_cau}                             20s
+    page should contain element                     ${button_huy_bo_yeu_cau}
+    page should contain         Xác nhận yêu cầu trả hàng/hoàn tiền
+    page should contain         Việc xác nhận yêu cầu của người mua có thể sẽ gây ảnh hưởng đến chỉ số Hiệu Quả Hoạt Động của shop. Bạn có chắc chắn muốn xác nhận?
+    [Teardown]    close all browsers
 
+[shopee] Check tính năng xác nhận trong chi tiết đơn tab 'trả hàng hoàn tiền'
+    [Tags]    POS-35
+    Tạo đơn hàng return sàn Shopee Pos Online       ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}     READY_TO_SHIP       ${shopee_api_partner_id}
+    Đăng nhập quản lý trên Kiotviet                 ${web_url}      ${account}    ${password}
+    Đi đến trang 'Trả hàng hoàn tiền' Pos Online
+    Kiểm tra đơn hàng ở trong DS 'Trả hàng hoàn tiền'   ${return_sn}
+    Wait Element And Click                          //span[contains(text(),'${return_sn}')]/ancestor::tr/following-sibling::tr[1]/td//a[text()='Xác nhận']
+    Wait Until Element Is Visible                   ${button_huy_bo_yeu_cau}                             20s
+    Wait Element And Click                          ${button_huy_bo_yeu_cau}
+    page should contain element                     //span[contains(text(),'${return_sn}')]
+    [Teardown]    close all browsers
 
 *** Keywords ***
 Kiểm tra đơn hàng đã ở trong DS 'Chưa xử lý'
@@ -553,6 +574,15 @@ Kiểm tra đơn hàng ở trong DS 'Đơn hủy'
         run keyword if    '${check}'=='True'    exit for loop
     END
     page should contain element    //span[contains(text(),'${order_sn}')]
+
+Kiểm tra đơn hàng ở trong DS 'Trả hàng hoàn tiền'
+    [Arguments]    ${return_sn}
+    FOR    ${i}     IN RANGE    3
+        Đi đến trang 'Trả hàng hoàn tiền' Pos Online
+        ${check}    run keyword and return status    page should contain element    //span[contains(text(),'${return_sn}')]
+        run keyword if    '${check}'=='True'    exit for loop
+    END
+    page should contain element    //span[contains(text(),'${return_sn}')]
 
 Tạo đơn đặt hàng sàn shopee trên KV pos
     [Arguments]    ${input_shopee}    ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${order_Status}
