@@ -264,6 +264,20 @@ Get thông tin đơn hàng trên KV Pos
     log    ${resp1.status_code}
     Should Be Equal As Strings    ${resp1.status_code}    200
     [Return]    ${resp1.json()}
+Lấy tất cả đơn hàng đã sẵn sàng giao trong DS Đã xử lý
+    Get BearerToken as suite variable    admin
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
+    ${data_cancel_oder}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034","tab":"processed","exact":true,"OrderProcess":2}
+    Log    ${data_cancel_oder}
+    Create Session    lolo1    ${endpoint_kvpos_oders}
+    ${resp1}=    Post Request    lolo1    ${endpoint_oders_get}   data=${data_cancel_oder}    headers=${headers}
+    Log    ${resp1.request.body}
+    Log    ${resp1.json()}
+    log    ${resp1.status_code}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    ${get_oder_sn}     Get Value From Json    ${resp1.json()}    $..OrderId
+    log    ${get_oder_sn}
+    [Return]     ${get_oder_sn}
 
 Tạo đơn hàng có trạng thái UNPAID trên sàn Shopee Pos Online
     [Arguments]    ${input_shopee}    ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${order_Status}    ${tracking_No}=${EMPTY}
@@ -311,3 +325,17 @@ Tạo đơn hàng có trạng thái UNPAID trên sàn Shopee Pos Online
     [Return]    ${info}
     ${order_sn}     get from dictionary    ${info}      ma_dh_shopee
     set test variable    ${order_sn}        ${order_sn}
+Lấy tất cả đơn hàng chưa sẵn sàng giao trong DS Đã xử lý
+    Get BearerToken as suite variable    admin
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
+    ${data_cancel_oder}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034","tab":"processed","exact":true,"OrderProcess":1}
+    Log    ${data_cancel_oder}
+    Create Session    lolo1    ${endpoint_kvpos_oders}
+    ${resp1}=    Post Request    lolo1    ${endpoint_oders_get}   data=${data_cancel_oder}    headers=${headers}
+    Log    ${resp1.request.body}
+    Log    ${resp1.json()}
+    log    ${resp1.status_code}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    ${get_oder_sn}     Get Value From Json    ${resp1.json()}    $..OrderId
+    log    ${get_oder_sn}
+    [Return]     ${get_oder_sn}
