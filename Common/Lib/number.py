@@ -14,7 +14,7 @@ def format_vnd_price(number):
         s = s[:-3]
     return s + ','.join(reversed(groups))
 
-def lam_tron_so(number,ndigits):
+def round_number(number,ndigits):
     #ndigits số đằng sau dấu phẩy
     number = float(number)
     ndigits= int(ndigits)
