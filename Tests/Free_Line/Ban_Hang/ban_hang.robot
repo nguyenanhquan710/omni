@@ -15,5 +15,4 @@ Tìm sản phẩm
     Đi đến 'Bán hàng'
     Tìm mặt hàng
     [Teardown]    close browser
-
 *** Variables ***
