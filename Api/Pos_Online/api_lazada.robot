@@ -1,0 +1,72 @@
+*** Settings ***
+Resource          ../api_access.robot
+#Resource          ../api_lazada.robot
+Library           DateTime
+Library           StringFormat
+Library           ../../Common/Lib/authorize.py
+
+*** Variables ***
+${endpoint_lazada_tool}                     https://kvpos.com:57823
+${endpoint_lazada_create_order_info}        /mock/order/create-order-info
+
+*** Keywords ***
+Tạo đơn hàng sàn Lazada Pos Online
+    [Arguments]    ${shop_id}      ${order_status}    ${khu_vuc}=Việt Nam    ${ShippingFee}=0
+    ${rand_str}       generate random string    10
+    ${rand_num}       generate random string    8    [NUMBERS]
+    ${first_name}     catenate    FIRST_NAME_${rand_str}
+    ${last_name}      catenate    LAST_NAME_${rand_str}
+    ${dia_chi}      catenate    AUTO_ADDRESS_${rand_str}
+    ${phuong_xa}    catenate    AUTO_ADDRESS2_${rand_str}
+    ${dien_thoai}   catenate    09${rand_num}
+#    ${length}     Get Length    ${list_sku_san_pham}
+    ${order_number}     Generate Random String      8     [NUMBERS]
+#    ${data_item}      Create List
+#    FOR    ${index}      IN RANGE    ${length}
+#         Append To List     ${data_item}     {"OrderItemId":"","Sku":"${list_sku_san_pham[${index}]}","ShippingType":"dropshipping","Status":"${order_status}","ShipmentProvider":""}
+#    END
+#    Log     ${data_item}
+#    ${data_item}    Convert List to String    ${data_item}
+    ${data_order}       set variable    "voucher": "0.00", "warehouse_code": "dropshipping", "order_number": ${order_number}, "voucher_code": "3432", "gift_option": "0", "shipping_fee_discount_platform": "0.00", "customer_last_name": "${last_name}", "promised_shipping_times": "2017-03-24 16:09:22", "price": "99.00", "national_registration_number": "1123", "shipping_fee_original": "0.00", "payment_method": "COD", "customer_first_name": "${first_name}", "shipping_fee_discount_seller": "0.00", "shipping_fee": "0.00", "branch_number": "2222", "tax_code": "1234", "items_count": "1", "delivery_info": "1", "statuses": [ "delivered", "delivered" ]
+    Log    ${data_order}
+    ${data_address_billing}     set variable    "country": "Singapore", "address3": "address3", "address2": "address2", "city": "Singapore-Central", "phone": "${dien_thoai}", "address1": "${dia_chi}", "post_code": "239195", "phone2": "${dien_thoai}", "last_name": "${last_name}", "address5": "address5", "address4": "address4", "first_name": "${first_name}"
+    Log    ${data_address_billing}
+    ${data_address_shipping}    set variable    "country": "Singapore", "address3": "address3", "address2": "address2", "city": "Singapore-Central", "phone": "94236248", "address1": "${dia_chi}", "post_code": "247979", "phone2": "1******2", "last_name": "${last_name}", "address5": "1******2", "address4": "address4", "first_name": "${first_name}"
+    Log    ${data_address_shipping}
+    ${data_item_1}      set variable    { "pick_up_store_info": { "pick_up_store_address": "Ali Center, Shenzhen", "pick_up_store_name": "Alibaba", "pick_up_store_open_hour": [ "[\"Sunday 9:00-18:00\", \"Mondday,Tuesday,Wendnesday,Thursday,Friday 8:00-20:00\"]", "[\"Sunday 9:00-18:00\", \"Mondday,Tuesday,Wendnesday,Thursday,Friday 8:00-20:00\"]" ], "pick_up_store_code": "d4b04804-9192-4a8c-8ed1-5ebcd7d3c067" }, "tax_amount": "6.48", "reason": "reason", "sla_time_stamp": "2019-06-24T23:59:59+08:00", "voucher_seller": "0.00", "purchase_order_id": "3454", "voucher_code_seller": "X234", "voucher_code": "X3453", "package_id": "345", "buyer_id": "1001", "variation": "1", "product_id": "12345", "voucher_code_platform": "Y123", "purchase_order_number": "345345", "sku": "BRSD#02", "order_type": "Normal", "invoice_number": "1342", "cancel_return_initiator": "cancellation-customer", "shop_sku": "BE494HLAAUE3SGAMZ-39898", "is_reroute": "0", "stage_pay_status": "unpaid", "sku_id": "666", "tracking_code_pre": "", "order_item_id": "98108", "shop_id": "${shop_id}", "order_flag": "GUARANTEE", "is_fbl": "0", "name": "Bean Rester Dooby Red", "delivery_option_sof": "0", "order_id": "31202", "status": "${order_status}", "product_main_image": "http://th-live-02.slatic.net/p/3/jianyue-7699-09550735-ccd244666871f12a523c77d68cd76d74-catalog.jpg", "voucher_platform": "0.00", "paid_price": "99.00", "product_detail_url": "http://www.lazada.co.th/535590.html", "warehouse_code": "WH-01", "promised_shipping_time": "2014-10-15 19:12:15 +0800", "shipping_type": "Dropshipping", "voucher_seller_lpi": "0.00", "shipping_fee_discount_platform": "0.00", "wallet_credits": "0.00", "currency": "SGD", "shipping_provider_type": "STANDARD", "voucher_platform_lpi": "0.00", "shipping_fee_original": "0.00", "item_price": "99.00", "is_digital": "0", "shipping_service_cost": "0", "tracking_code": "", "shipping_fee_discount_seller": "0.00", "shipping_amount": "0.00", "reason_detail": "reason detail", "return_status": "1", "shipment_provider": "LEL", "voucher_amount": "0.00", "digital_delivery_info": "delivery", "extra_attributes": "null" }
+    Log     ${data_item_1}
+    ${data_item_2}      set variable    { "pick_up_store_info": { "pick_up_store_address": "Ali Center, Shenzhen", "pick_up_store_name": "Alibaba", "pick_up_store_open_hour": [ "[\"Sunday 9:00-18:00\", \"Mondday,Tuesday,Wendnesday,Thursday,Friday 8:00-20:00\"]", "[\"Sunday 9:00-18:00\", \"Mondday,Tuesday,Wendnesday,Thursday,Friday 8:00-20:00\"]" ], "pick_up_store_code": "d4b04804-9192-4a8c-8ed1-5ebcd7d3c067" }, "tax_amount": "6.48", "reason": "reason", "sla_time_stamp": "2019-06-24T23:59:59+08:00", "voucher_seller": "0.00", "purchase_order_id": "3454", "voucher_code_seller": "X234", "voucher_code": "X3453", "package_id": "345", "buyer_id": "1001", "variation": "1", "product_id": "12345", "voucher_code_platform": "Y123", "purchase_order_number": "345345", "sku": "BRSD#02", "order_type": "Normal", "invoice_number": "1342", "cancel_return_initiator": "cancellation-customer", "shop_sku": "BE494HLAAUE3SGAMZ-39898", "is_reroute": "0", "stage_pay_status": "unpaid", "sku_id": "666", "tracking_code_pre": "", "order_item_id": "98108", "shop_id": "dawen dp", "order_flag": "GUARANTEE", "is_fbl": "0", "name": "Bean Rester Dooby Red", "delivery_option_sof": "0", "order_id": "31202", "status": "${order_status}", "product_main_image": "http://th-live-02.slatic.net/p/3/jianyue-7699-09550735-ccd244666871f12a523c77d68cd76d74-catalog.jpg", "voucher_platform": "0.00", "paid_price": "99.00", "product_detail_url": "http://www.lazada.co.th/535590.html", "warehouse_code": "WH-01", "promised_shipping_time": "2014-10-15 19:12:15 +0800", "shipping_type": "Dropshipping", "voucher_seller_lpi": "0.00", "shipping_fee_discount_platform": "0.00", "wallet_credits": "0.00", "currency": "SGD", "shipping_provider_type": "STANDARD", "voucher_platform_lpi": "0.00", "shipping_fee_original": "0.00", "item_price": "99.00", "is_digital": "0", "shipping_service_cost": "0", "tracking_code": "", "shipping_fee_discount_seller": "0.00", "shipping_amount": "0.00", "reason_detail": "reason detail", "return_status": "1", "shipment_provider": "LEL", "voucher_amount": "0.00", "digital_delivery_info": "delivery", "extra_attributes": null }
+    Log     ${data_item_2}
+    ${data_str}    Catenate    {"shop_id": ${shop_id},"order": {${data_order},"address_billing": {${data_address_billing}},"extra_attributes": "{\"TaxInvoiceRequested\":\"true\"}", "order_id": ${order_number}, "gift_message": "Gift", "remarks": "remarks", "address_shipping":{${data_address_shipping}}}, "items": [ ${data_item_1},${data_item_2}]}
+    Log    ${data_str}
+    ${headers}    Create Dictionary    Content-Type=application/json
+    Create Session    lolo      ${endpoint_lazada_tool}        verify=True
+    FOR      ${time}     IN RANGE      5
+        ${resp}=    Post Request    lolo    ${endpoint_lazada_create_order_info}   data=${data_str}    headers=${headers}
+        Exit For Loop If    '${resp.status_code}'=='200'
+    END
+    Log    ${resp.request.body}
+    Log    ${resp.json()}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    ${info}    create dictionary
+    ...    ten_kh=${ten_kh}
+    ...    dia_chi=${dia_chi}
+    ...    phuong_xa=${phuong_xa}
+    ...    dien_thoai=${dien_thoai}
+    ...    ma_dh_lazada=${order_number}
+    [Return]    ${info}
+
+Create order
+    ${data_str}    Catenate    {"shop_id": 200165964007,"order": {"voucher": "0.00", "warehouse_code": "dropshipping", "order_number": 89854790, "voucher_code": "3432", "gift_option": "0", "shipping_fee_discount_platform": "0.00", "customer_last_name": "LAST_NAME_V8BX6iTQC2", "promised_shipping_times": "2017-03-24 16:09:22", "price": "99.00", "national_registration_number": "1123", "shipping_fee_original": "0.00", "payment_method": "COD", "customer_first_name": "FIRST_NAME_V8BX6iTQC2", "shipping_fee_discount_seller": "0.00", "shipping_fee": "0.00", "branch_number": "2222", "tax_code": "1234", "items_count": "1", "delivery_info": "1", "statuses": [ "delivered", "delivered" ],"address_billing": {"country": "Singapore", "address3": "address3", "address2": "address2", "city": "Singapore-Central", "phone": "0974643423", "address1": "AUTO_ADDRESS_V8BX6iTQC2", "post_code": "239195", "phone2": "0974643423", "last_name": "LAST_NAME_V8BX6iTQC2", "address5": "address5", "address4": "address4", "first_name": "FIRST_NAME_V8BX6iTQC2"},"extra_attributes": "{"TaxInvoiceRequested":"true"}", "order_id": 89854790, "gift_message": "Gift", "remarks": "remarks", "address_shipping":{"country": "Singapore", "address3": "address3", "address2": "address2", "city": "Singapore-Central", "phone": "94236248", "address1": "AUTO_ADDRESS_V8BX6iTQC2", "post_code": "247979", "phone2": "1******2", "last_name": "LAST_NAME_V8BX6iTQC2", "address5": "1******2", "address4": "address4", "first_name": "FIRST_NAME_V8BX6iTQC2"}}, "items": [ { "pick_up_store_info": { "pick_up_store_address": "Ali Center, Shenzhen", "pick_up_store_name": "Alibaba", "pick_up_store_open_hour": [ "["Sunday 9:00-18:00", "Mondday,Tuesday,Wendnesday,Thursday,Friday 8:00-20:00"]", "["Sunday 9:00-18:00", "Mondday,Tuesday,Wendnesday,Thursday,Friday 8:00-20:00"]" ], "pick_up_store_code": "d4b04804-9192-4a8c-8ed1-5ebcd7d3c067" }, "tax_amount": "6.48", "reason": "reason", "sla_time_stamp": "2019-06-24T23:59:59+08:00", "voucher_seller": "0.00", "purchase_order_id": "3454", "voucher_code_seller": "X234", "voucher_code": "X3453", "package_id": "345", "buyer_id": "1001", "variation": "1", "product_id": "12345", "voucher_code_platform": "Y123", "purchase_order_number": "345345", "sku": "BRSD#02", "order_type": "Normal", "invoice_number": "1342", "cancel_return_initiator": "cancellation-customer", "shop_sku": "BE494HLAAUE3SGAMZ-39898", "is_reroute": "0", "stage_pay_status": "unpaid", "sku_id": "666", "tracking_code_pre": "", "order_item_id": "98108", "shop_id": "200165964007", "order_flag": "GUARANTEE", "is_fbl": "0", "name": "Bean Rester Dooby Red", "delivery_option_sof": "0", "order_id": "31202", "status": "pending", "product_main_image": "http://th-live-02.slatic.net/p/3/jianyue-7699-09550735-ccd244666871f12a523c77d68cd76d74-catalog.jpg", "voucher_platform": "0.00", "paid_price": "99.00", "product_detail_url": "http://www.lazada.co.th/535590.html", "warehouse_code": "WH-01", "promised_shipping_time": "2014-10-15 19:12:15 +0800", "shipping_type": "Dropshipping", "voucher_seller_lpi": "0.00", "shipping_fee_discount_platform": "0.00", "wallet_credits": "0.00", "currency": "SGD", "shipping_provider_type": "STANDARD", "voucher_platform_lpi": "0.00", "shipping_fee_original": "0.00", "item_price": "99.00", "is_digital": "0", "shipping_service_cost": "0", "tracking_code": "", "shipping_fee_discount_seller": "0.00", "shipping_amount": "0.00", "reason_detail": "reason detail", "return_status": "1", "shipment_provider": "LEL", "voucher_amount": "0.00", "digital_delivery_info": "delivery", "extra_attributes": "null" },{ "pick_up_store_info": { "pick_up_store_address": "Ali Center, Shenzhen", "pick_up_store_name": "Alibaba", "pick_up_store_open_hour": [ "["Sunday 9:00-18:00", "Mondday,Tuesday,Wendnesday,Thursday,Friday 8:00-20:00"]", "["Sunday 9:00-18:00", "Mondday,Tuesday,Wendnesday,Thursday,Friday 8:00-20:00"]" ], "pick_up_store_code": "d4b04804-9192-4a8c-8ed1-5ebcd7d3c067" }, "tax_amount": "6.48", "reason": "reason", "sla_time_stamp": "2019-06-24T23:59:59+08:00", "voucher_seller": "0.00", "purchase_order_id": "3454", "voucher_code_seller": "X234", "voucher_code": "X3453", "package_id": "345", "buyer_id": "1001", "variation": "1", "product_id": "12345", "voucher_code_platform": "Y123", "purchase_order_number": "345345", "sku": "BRSD#02", "order_type": "Normal", "invoice_number": "1342", "cancel_return_initiator": "cancellation-customer", "shop_sku": "BE494HLAAUE3SGAMZ-39898", "is_reroute": "0", "stage_pay_status": "unpaid", "sku_id": "666", "tracking_code_pre": "", "order_item_id": "98108", "shop_id": "dawen dp", "order_flag": "GUARANTEE", "is_fbl": "0", "name": "Bean Rester Dooby Red", "delivery_option_sof": "0", "order_id": "31202", "status": "pending", "product_main_image": "http://th-live-02.slatic.net/p/3/jianyue-7699-09550735-ccd244666871f12a523c77d68cd76d74-catalog.jpg", "voucher_platform": "0.00", "paid_price": "99.00", "product_detail_url": "http://www.lazada.co.th/535590.html", "warehouse_code": "WH-01", "promised_shipping_time": "2014-10-15 19:12:15 +0800", "shipping_type": "Dropshipping", "voucher_seller_lpi": "0.00", "shipping_fee_discount_platform": "0.00", "wallet_credits": "0.00", "currency": "SGD", "shipping_provider_type": "STANDARD", "voucher_platform_lpi": "0.00", "shipping_fee_original": "0.00", "item_price": "99.00", "is_digital": "0", "shipping_service_cost": "0", "tracking_code": "", "shipping_fee_discount_seller": "0.00", "shipping_amount": "0.00", "reason_detail": "reason detail", "return_status": "1", "shipment_provider": "LEL", "voucher_amount": "0.00", "digital_delivery_info": "delivery", "extra_attributes": null }]}
+    Log    ${data_str}
+    ${headers}    Create Dictionary    Content-Type=application/json
+    Create Session    lolo      ${endpoint_lazada_tool}        verify=True
+    FOR      ${time}     IN RANGE      5
+        ${resp}=    Post Request    lolo    ${endpoint_lazada_create_order_info}   data=${data_str}    headers=${headers}
+        Exit For Loop If    '${resp.status_code}'=='200'
+    END
+    Log    ${resp.request.body}
+    Log    ${resp.json()}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200
