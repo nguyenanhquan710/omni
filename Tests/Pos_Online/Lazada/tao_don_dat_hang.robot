@@ -1,19 +1,12 @@
 *** Settings ***
 Resource           ../../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource           ../../../Web/KiotViet/dang_nhap.robot
-Resource           ../../../Web/Pos_Online/Ban_hang_online/ban_hang_online.robot
 Resource           ../../../Web/Pos_Online/Ban_hang_online/chua_xu_ly.robot
 Resource           ../../../Web/Pos_Online/Ban_hang_online/da_xu_ly.robot
 Resource           ../../../Web/Pos_Online/Ban_hang_online/dang_giao.robot
-Resource           ../../../Web/Pos_Online/Ban_hang_online/da_giao.robot
-Resource           ../../../Web/Pos_Online/Ban_hang_online/don_huy.robot
-Resource           ../../../Web/Pos_Online/Ban_hang_online/tra_hang_hoan_tien.robot
 Resource           ../../../Web/KiotViet/Thiet_Lap/quan_ly_nguoi_dung.robot
-#Resource           Common/Lib/common_keywords.robot
-#Resource           Api/api_access.robot
-#Resource           ../../../../Api/api_danhmuc_hanghoa.robot
 Resource           ../../../Api/Pos_Online/api_lazada.robot
-#Resource           ../../../Api/api_lazada.robot
+Resource           ../../../Api/api_access.robot
 Library            DateTime
 
 Suite Setup        Get BearerToken as suite variable    admin
@@ -33,58 +26,58 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
 ${button_ban_hang_online}       //a[text()='Bán hàng Online']
 ${popup_giai_phap_ban_hang}     //div[@class='k-widget k-window kv-window popup-kol-center popup-online-trial']
 *** Test Cases ***
-[Shopee] Tạo đơn hàng Chưa xử lý
+[Lazada] Tạo đơn hàng trạng thái pending về màn hình Chưa xử lý
     [Documentation]    Tạo Đơn hàng trên sàn có trạng thái "pending"/"repacked"     EXPECT: Đơn hàng đồng bộ về trong DS " chưa xử lý "
     [Tags]      POS-01
-    Create order
     Tạo đơn đặt hàng sàn lazada trên KV pos     ${lazada_api_shop_id}       pending
-#    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
-#    Đi đến trang 'Chưa xử lý' Pos Online
-#    Kiểm tra đơn hàng đã ở trong DS 'Chưa xử lý'       ${order_sn}
-    [Teardown]    close all browsers
-
-[Shopee] Đơn hàng có trạng thái UNPAID trên sàn không đồng bộ về DS "chưa xử lý"
-    [Documentation]    Tạo đơn hàng trên sàn có trạng thái UNPAID (chưa cập nhật trạng thái)        EXPECT: Đơn hàng không đồng bộ về DS "chưa xử lý"
-    [Tags]    POS-02
-    Tạo đơn hàng có trạng thái UNPAID trên sàn Shopee Pos Online    ${shopee_shop}    ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
-    Đăng nhập quản lý trên Kiotviet                 ${web_url}      ${account}      ${password}
-    Kiểm tra đơn hàng không ở trong DS 'Chưa xử lý'    ${order_sn}
-    [Teardown]    close all browsers
-
-[Shopee] Thay đổi trạng thái đơn hàng bằng cách hủy đơn hàng trên sàn shopee
-    [Documentation]    Đơn hàng trong DS 'Chưa xử lý' -> Hủy đơn hàng trên sàn -> Đơn hàng ra khỏi DS 'Chưa xử lý'
-    [Tags]    POS-03
-    Tạo đơn đặt hàng sàn shopee trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
-    Kiểm tra đơn hàng đã ở trong DS 'Chưa xử lý'     ${order_sn}
-    Huỷ đơn hàng sàn shopee qua API     ${order_sn}     POL014sg3gj23
-    Kiểm tra đơn hàng không ở trong DS 'Chưa xử lý'    ${order_sn}
+    Đi đến trang 'Chưa xử lý' Pos Online
+    Kiểm tra đơn hàng đã ở trong DS 'Chưa xử lý'       ${order_id}
     [Teardown]    close all browsers
+
+[Lazada] Tạo đơn hàng trạng thái repacked về màn hình Chưa xử lý
+    [Documentation]    Tạo Đơn hàng trên sàn có trạng thái "pending"/"repacked"     EXPECT: Đơn hàng đồng bộ về trong DS " chưa xử lý "
+    [Tags]    POS-02
+    Tạo đơn đặt hàng sàn lazada trên KV pos     ${lazada_api_shop_id}       repacked
+    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+    Đi đến trang 'Chưa xử lý' Pos Online
+    Kiểm tra đơn hàng đã ở trong DS 'Chưa xử lý'       ${order_id}
+    [Teardown]    close all browsers
+
+#[Shopee] Thay đổi trạng thái đơn hàng bằng cách hủy đơn hàng trên sàn shopee
+#    [Documentation]    Đơn hàng trong DS 'Chưa xử lý' -> Hủy đơn hàng trên sàn -> Đơn hàng ra khỏi DS 'Chưa xử lý'
+#    [Tags]    POS-03
+#    Tạo đơn đặt hàng sàn shopee trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
+#    Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
+#    Kiểm tra đơn hàng đã ở trong DS 'Chưa xử lý'     ${order_sn}
+#    Huỷ đơn hàng sàn shopee qua API     ${order_sn}     POL014sg3gj23
+#    Kiểm tra đơn hàng không ở trong DS 'Chưa xử lý'    ${order_sn}
+#    [Teardown]    close all browsers
 
 [Shopee] Thay đổi trạng thái đơn hàng bằng cách đổi trạng thái đơn hàng trên sàn shopee
     [Documentation]    Đơn hàng trong DS 'chưa xử lý' -> chuẩn bị hàng trên sàn (đổi trạng thái đơn hàng) -> đơn hàng ra khỏi DS 'chưa xử lý'
     [Tags]    POS-04
-    Tạo đơn đặt hàng sàn shopee trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
+    Tạo đơn đặt hàng sàn lazada trên KV pos     ${lazada_api_shop_id}       repacked
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
-    Kiểm tra đơn hàng đã ở trong DS 'Chưa xử lý'     ${order_sn}
-    Thay đổi trạng thái đơn hàng trên sàn shopee     ${order_sn}      SHIPPED     ${shopee_shop}
-    Kiểm tra đơn hàng không ở trong DS 'Chưa xử lý'    ${order_sn}
+    Kiểm tra đơn hàng đã ở trong DS 'Chưa xử lý'     ${order_id}
+    Cập nhật trạng thái đơn hàng lazada    ${lazada_api_shop_id}     ${order_id}      ready_to_ship
+    Kiểm tra đơn hàng không ở trong DS 'Chưa xử lý'    ${order_id}
     [Teardown]     close all browsers
 
 [Shopee] Kiểm tra nút 'Chuẩn bị hàng'
     [Documentation]    Chuẩn bị hàng -> đơn hàng chuyển từ tab 'chưa xử lý' sang tab 'đã xử lý'
     [Tags]    POS-06
-    Tạo đơn đặt hàng sàn shopee trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
+    Tạo đơn đặt hàng sàn lazada trên KV pos     ${lazada_api_shop_id}       repacked
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
-    Kiểm tra đơn hàng đã ở trong DS 'Chưa xử lý'     ${order_sn}
-    Chuẩn bị hàng
-    Kiểm tra đơn hàng ở trong DS 'Đã xử lý'     ${order_sn}
+    Kiểm tra đơn hàng đã ở trong DS 'Chưa xử lý'     ${order_id}
+    Chuẩn bị hàng lazada
+    Kiểm tra đơn hàng ở trong DS 'Đã xử lý'     ${order_id}
     [Teardown]    close all browsers
 
 [Shopee] Kiểm tra nút 'Hủy đơn hàng'
     [Documentation]    Hủy đơn hàng -> đơn hàng ra khỏi DS 'chưa xử lý'-> hiển thị trong tab 'đã hủy' trên sàn shopee
     [Tags]    POS-07
-    Tạo đơn đặt hàng sàn shopee trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
+    Tạo đơn đặt hàng sàn lazada trên KV pos     ${lazada_api_shop_id}       repacked
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Kiểm tra đơn hàng đã ở trong DS 'Chưa xử lý'     ${order_sn}
     Hủy đơn hàng

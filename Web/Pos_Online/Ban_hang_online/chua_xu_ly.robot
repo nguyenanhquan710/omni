@@ -33,7 +33,9 @@ Hủy đơn hàng
     Wait Element And Click    ${button_xac_nhan}
     Wait for text to appear on page    Hủy đơn hàng ${order_sn} thành công!
 
-
+Chuẩn bị hàng lazada
+    Wait Element And Click    ${button_chuan_bi_hang}
+    wait until page finish loading
 *** Variables ***
 ${url_chua_xu_ly}                       ${URL}/posonline/#/order/unresolved
 ${button_close_facebook}                //a[@role='button' and text()='Đóng']
