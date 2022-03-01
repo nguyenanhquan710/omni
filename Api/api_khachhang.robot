@@ -34,6 +34,20 @@ ${endpoint_search_kh_theo_3_so_cuoi_sdt}    /customers?format=json&Includes=Tota
 ${endpoint_search_kh_theo_email}    /customers?format=json&Includes=TotalInvoiced&Includes=Location&Includes=WardName&ForManageScreen=true&ForSummaryRow=true&UsingTotalApi=true&UsingStoreProcedure=false&SwitchToOrmLite=true&%24inlinecount=allpages&InvoicedLower=0&GroupId=0&DateFilterType=alltime&NewCustomerDateFilterType=alltime&NewCustomerLastTradingDateFilterType=alltime&CustomerBirthDateFilterType=alltime&IsActive=true&EmailKeyword={0}
 ${endpoint_search_nhom_kh}          /api/customers/group?IsFilter=true&%24inlinecount=allpages
 *** Keywords ***
+Ngừng hoạt động KH qua API
+    [Arguments]     ${sdt_kh}
+    ${retailer_id}    Get RetailerID
+    ${get_id_kh}   ${get_ma_kh}    Get customer id and code by number phone thr API    ${sdt_kh}
+    ${data_str}    set variable   {"customerId":${get_id_kh},"CompareCode":"${get_ma_kh}","CompareName":"","IsActive":false}
+    log    ${data_str}
+    ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    ${resp3}=    Post Request    lolo    /api/customers/${get_id_kh}/activecustomer    data=${data_str}    headers=${headers1}
+    Log    ${resp3.request.body}
+    Log    ${resp3.json()}
+    log    ${resp3.status_code}
+    Should Be Equal As Strings    ${resp3.status_code}    200
+
 Tạo KH thuộc nhiều nhóm Kh qua API
     [Arguments]     ${so_dien_thoai}=no    @{ten_nhom}
     ${dia_chi}=    set variable       1A Yết Kiêu

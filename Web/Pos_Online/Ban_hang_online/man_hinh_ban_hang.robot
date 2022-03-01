@@ -31,6 +31,7 @@ Tìm Khách hàng
     wait element and input text     ${textbox_tim_kh}     ${ten_kh_hang}
     wait until element is visible      //div[contains(text(),'${ten_kh_hang}')]
     press keys      ${textbox_tim_kh}    ENTER
+    run keyword and ignore error      wait until element is not visible    ${textbox_tim_kh}
 
 Nhập giảm giá sản phẩm VND
     [Arguments]      ${so_tien_giam}
@@ -78,7 +79,28 @@ Click tuỳ chỉnh hoá đơn
 Click giảm giá hoá đơn
     Wait Element And Click      ${textbox_giam_gia_hd}
 
+Click Thanh toán hoá đơn
+    wait element and click      ${button_thanh_toan}
+    run keyword and ignore error     wait until element is not visible    ${button_thanh_toan}
 
+Check nội dung mesage
+    [Arguments]      ${message}
+    wait until element is visible      (${label_message})[1]
+    element should contain      (${label_message})[1]    ${message}
+    run keyword and ignore error     wait until element is not visible      (${label_message})[1]    timeout=10s
+
+Nhập số lượng hàng hoá trên hoá đơn
+    [Documentation]     ${vi_tri}    số thứ tự hh tính từ trên xuống bắt đầu từ 0,
+    ...    ex: điền ${vi_tri}=0    NHẬP SỐ lượng cho hh đầu tiên trong danh sách hh trong hoá đơn, nhập ${vi_tri}=2 nhập số lượng cho hh thứ 3 trong danh sách hh trong hoá đơn
+    [Arguments]      ${so_luong}     ${vi_tri}=0
+
+    wait element and click     ${button_giam_sl_hh}
+    wait element and input text         //input[@id="quantity-input${vi_tri}"]     ${so_luong}
+    wait until keyword succeeds      3x    1s    element attribute value should be      //input[@id="quantity-input${vi_tri}"]    ng-reflect-model    ${so_luong}
+
+Nhập ghi chú đơn hàng
+    [Arguments]     ${ghi_chu}
+    wait element and input text      ${textarea_note_hoa_don}     ${ghi_chu}
 *** Variables ***
 ${url_mh_ban_hang}                                  ${URL}/posonline/#/sale    #https://autofreeline02.kvpos.com:59921/sale/#/
 ${textbox_tim_mat_hang}                             //input[@placeholder='Tìm hàng hóa']
@@ -99,3 +121,7 @@ ${button_xoa_sp}                                    //div[@class="cart-item-dele
 ${ngcontent_ten_hh_mhbh}                            //h5[@class='product-name font-normal']
 ${font_bold_hoa_don}                                //span[@class="btn-icon btn-icon-sm btn-circle btn-icon-gray ms-24"]
 ${textbox_giam_gia_hd}                              //div[contains(text(),'Giảm giá ')]/following-sibling::div/div
+${button_thanh_toan}                                //a[text()='Thanh Toán']
+${label_message}                                    //div[@id="toast-container"]/div
+${button_giam_sl_hh}                                //span/i[@class="fal fa-minus fs-icon-16"]
+${textarea_note_hoa_don}                            //*[@id="invoice-note"]

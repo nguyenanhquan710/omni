@@ -3,10 +3,13 @@ Resource           ../../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource           ../../../Web/KiotViet/dang_nhap.robot
 Resource           ../../../Web/Pos_Online/Ban_hang_online/man_hinh_ban_hang.robot
 Resource           ../../../Api/api_danhmuc_hanghoa.robot
-Resource          ../../../Common/Lib/common_keywords.robot
-Resource          ../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
-Resource          ../../../Common/Prepare/Hang_hoa/Sources/doitac.robot
+Resource           ../../../Common/Lib/common_keywords.robot
+Resource           ../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
+Resource           ../../../Common/Prepare/Hang_hoa/Sources/doitac.robot
+Resource           ../../../Web/KiotViet/Giao_Dich/hoa_don.robot
+Resource           ../../../Api/api_mhbh_dathang.robot
 Suite Setup        Get BearerToken as suite variable    admin
+
 *** Variables ***
 ${popup_goi_y_tim_kiem}                         //div[@class="output-complete"]/ul
 ${label_giam_gia_sp_sau_giam_gia}               //span[@class="ng-star-inserted"]
@@ -14,7 +17,8 @@ ${lable_gia_sp_sau_giam_gia}                    //div[@ng-reflect-container-clas
 ${label_tong_giam_gia_hd}                       //label[text()='Tổng giảm giá']/following-sibling::div
 ${label_tong_tien_hang_hd}                      //div[contains(text(),' Tổng tiền hàng ')]/following-sibling::div
 ${label_giam_gia_hd}                            //div[contains(text(),'Giảm giá ')]/following-sibling::div
-${label_kh_can_tra}                             //div[contains(text(),'Khách cần trả')]/following-sibling::div
+${label_kh_can_tra}                             //div[contains(text(),'Khách cần trả')]/following-sibling::div | //div[contains(text(),'Khách cần trả')]/following-sibling::h4
+
 *** Test Cases ***
 Tìm sản phẩm
     [Documentation]      - Check Chi tiết sản phẩm trong Danh sách kết quả tìm kiếm
@@ -34,13 +38,6 @@ Tìm sản phẩm
     Nhập tên hàng hoá cần tìm                                    ${ma_hh}
     Thông báo gợi ý tìm kiếm                  Không tìm thấy kết quả nào phù hợp
     Xoá hàng hoá KV qua API                         ${ma_hh}
-#    Tạo hàng hoá tìm kiếm trên MHBH
-#    Đi đến 'Bán hàng'
-#    Nhập tên hàng hoá cần tìm                        ${ten_hh}
-#    Kiểm tra DS HH trên popup gợi ý tìm kiếm     ${ten_hh}    ${ma_hh}
-#    Xoá hàng hoá KV qua API                         ${ma_hh}
-#    Nhập tên hàng hoá cần tìm                                   Auto MHBH
-#    Thông báo không gợi ý tìm kiếm                  Không tìm thấy kết quả nào phù hợp
     [Teardown]    run keywords     close browser
                   ...    AND    run keyword and ignore error      Xoá hàng hoá KV qua API     ${ma_hh}
 
@@ -55,16 +52,16 @@ Tìm khách hàng
     Xoá Kh đã tạo                                 ${sdt}
     Đi đến 'Bán hàng'
     Nhập tên KH vào ô tìm kiếm                      ${ma_kh}
-    Thông báo gợi ý tìm kiếm                  Không tìm thấy kết quả nào phù hợp
+    Thông báo gợi ý tìm kiếm                    Không tìm thấy kết quả nào phù hợp
     [Teardown]    run keywords     close browser
                   ...    AND    run keyword and ignore error      Xoá Kh đã tạo     ${sdt}
 
 Check giảm giá hàng hóa
     [Tags]    dev    new
     Kiểm tra HH đã được tạo     hhMHBH789
-    Đăng nhập quản lý trên Kiotviet                 ${web_url}          ${account}          ${password}
+    Đăng nhập quản lý trên Kiotviet                     ${web_url}          ${account}          ${password}
     Đi đến 'Bán hàng'
-    Tìm mặt hàng trên MHBH      ${ten_hh}
+    Tìm mặt hàng trên MHBH                              ${ten_hh}
     #1. Tại popup giảm giá chọn giảm giá theo VNĐ, nhập giảm giá > Gía bán        # giá bán = 66k
     Click sửa giá sản phẩm
     Check giảm giá hàng hoá VND                         80000
@@ -95,32 +92,32 @@ Check giảm giá hoá đơn
     Đăng nhập quản lý trên Kiotviet                 ${web_url}          ${account}          ${password}
     #case 1 Giảm giá theo VNĐ, nhập giảm giá < tổng tiền hàng
     Đi đến 'Bán hàng'
-    Chọn hàng hoá trên MHBH      3
+    Chọn hàng hoá trên MHBH                         3
     Click tuỳ chỉnh hoá đơn
     Click giảm giá hoá đơn
-    Nhập giảm giá sản phẩm VND       10000
-    Check giảm giá hoá đơn theo VND       10000
+    Nhập giảm giá sản phẩm VND                      10000
+    Check giảm giá hoá đơn theo VND                 10000
     #case 2: Giảm giá theo VNĐ, nhập giảm giá> tổng tiền hàng
     Đi đến 'Bán hàng'
-    Chọn hàng hoá trên MHBH      4
+    Chọn hàng hoá trên MHBH                         4
     Click tuỳ chỉnh hoá đơn
     Click giảm giá hoá đơn
-    Nhập giảm giá sản phẩm VND       6000000
-    Check giảm giá hoá đơn theo VND       0
+    Nhập giảm giá sản phẩm VND                      6000000
+    Check giảm giá hoá đơn theo VND                 0
     #case 3: Giảm giá đơn theo %, nhập giảm giá> 100%
     Đi đến 'Bán hàng'
-    Chọn hàng hoá trên MHBH      2
+    Chọn hàng hoá trên MHBH                         2
     Click tuỳ chỉnh hoá đơn
     Click giảm giá hoá đơn
-    Nhập giảm giá sản phẩm %     400
-    Check giảm giá hoá đơn theo %    400
+    Nhập giảm giá sản phẩm %                        400
+    Check giảm giá hoá đơn theo %                   400
     #case 4 Giảm giá đơn theo %, nhập giảm giá < 100%
     Đi đến 'Bán hàng'
-    Chọn hàng hoá trên MHBH      2
+    Chọn hàng hoá trên MHBH                         2
     Click tuỳ chỉnh hoá đơn
     Click giảm giá hoá đơn
-    Nhập giảm giá sản phẩm %     66
-    Check giảm giá hoá đơn theo %    66
+    Nhập giảm giá sản phẩm %                        66
+    Check giảm giá hoá đơn theo %                   66
     [Teardown]     close browser
 
 Check giảm giá theo nhóm khách hàng
@@ -130,43 +127,96 @@ Check giảm giá theo nhóm khách hàng
     Đăng nhập quản lý trên Kiotviet                         ${web_url}          ${account}          ${password}
     #case 1 "Check giảm giá theo nhóm KH Giam giá theo %"
     Đi đến 'Bán hàng'
-    Chọn hàng hoá trên MHBH             2
-    Tìm Khách hàng                      0891558450
+    Chọn hàng hoá trên MHBH                                 2
+    Tìm Khách hàng                                          0891558450
     Click tuỳ chỉnh hoá đơn
-    Check giảm giá hoá đơn theo %       10    giam_gia_khach_hang=yes
+    Check giảm giá hoá đơn theo %                           10    giam_gia_khach_hang=yes
     #Case 2 Check giảm giá theo nhóm KH, Giam giá theo VND
     Đi đến 'Bán hàng'
-    Chọn hàng hoá trên MHBH             4
-    Tìm Khách hàng                      0894514555
+    Chọn hàng hoá trên MHBH                                 4
+    Tìm Khách hàng                                          0894514555
     Click tuỳ chỉnh hoá đơn
-    Check giảm giá hoá đơn theo VND     20000    giam_gia_khach_hang=yes
+    Check giảm giá hoá đơn theo VND                         20000    giam_gia_khach_hang=yes
     # case 3 Khách thuộc nhiều nhóm KH được giảm giá
-    Kiểm tra KH thuộc nhiều nhóm KH     012354879    AT nhóm 10%     AT giam 20k
+    Kiểm tra KH thuộc nhiều nhóm KH                         012354879    AT nhóm 10%     AT giam 20k
     Đi đến 'Bán hàng'
-    Chọn hàng hoá trên MHBH             3
-    Tìm Khách hàng                      012354879
+    Chọn hàng hoá trên MHBH                                 3
+    Tìm Khách hàng                                          012354879
     Click tuỳ chỉnh hoá đơn
     #check tự động chọn nhóm 1 (AT nhóm 10%)
-    Check giảm giá hoá đơn theo %       10    giam_gia_khach_hang=yes
+    Check giảm giá hoá đơn theo %                           10    giam_gia_khach_hang=yes
     #check tuỳ chọn giảm giá theo nhóm
     Click giảm giá hoá đơn
-    Tuỳ chọn giảm giá theo nhóm KH    AT giam 20k
+    Tuỳ chọn giảm giá theo nhóm KH                          AT giam 20k
+    Check giảm giá hoá đơn theo VND                         20000    giam_gia_khach_hang=yes
     [Teardown]    close browser
 
-Check tạo đơn
-    [Tags]
+Check validate khách hàng khi tạo đơn
+    [Tags]    dev    new
     Đăng nhập quản lý trên Kiotviet                         ${web_url}          ${account}          ${password}
     #case 1 "Đơn hàng đang trống"
     Đi đến 'Bán hàng'
-    Chọn hàng hoá trên MHBH             2
-    Tìm Khách hàng                      0891558450
-    Click tuỳ chỉnh hoá đơn
-    Check giảm giá hoá đơn theo %       10    giam_gia_khach_hang=yes
+    Click Thanh toán hoá đơn
+    Check nội dung mesage                                   Phiếu hàng đang trống
+    #Case 2: hàng hoá trong đơn chưa nhập số lượng
+    Chọn hàng hoá trên MHBH                                 1
+    Nhập số lượng hàng hoá trên hoá đơn                     0
+    Click Thanh toán hoá đơn
+    Check nội dung mesage                                   Hàng hóa ${list_sp}[0] chưa nhập số lượng
+    # case 3 Khách hàng ngừng kinh doanh
+    nhập số lượng hàng hoá trên hoá đơn                     2
+    Tạo KH qua API
+    Tìm Khách hàng                                          ${sdt}
+    Ngừng hoạt động KH qua API                              ${sdt}
+    Click Thanh toán hoá đơn
+    Check nội dung mesage                                   Khách hàng MHBN KH ${ma_kh} đã bị ngừng kinh doanh
+    Xoá Kh đã tạo                                           ${sdt}
+    Xoá sản phẩm vừa tìm
+    #case 4 Khách hàng đã bị xóa
+    Đi đến 'Bán hàng'
+    Chọn hàng hoá trên MHBH                                 1
+    Tạo KH qua API
+    Tìm Khách hàng                                          ${sdt}
+    Xoá Kh đã tạo                                           ${sdt}
+    Click Thanh toán hoá đơn
+    Check nội dung mesage                                   Khách hàng MHBN KH ${ma_kh} đã bị xoá
+    Xoá sản phẩm vừa tìm
+    [Teardown]     close browser
 
-test478
-    Tạo KH thuộc nhiều nhóm Kh qua API    012354879    AT nhóm 10%     AT giam 20k
+Check Tạo đơn thành công
+    [Tags]    dev    new
+    Đăng nhập quản lý trên Kiotviet                         ${web_url}          ${account}          ${password}
+    #case 1 Tạo đơn không có khách hàng
+    Đi đến 'Bán hàng'
+    Chọn hàng hoá trên MHBH                                 1
+    Click Thanh toán hoá đơn
+    Đi đến trang 'hoá đơn'
+    Tìm hoá đơn đầu tiên trên MH hoá đơn
+    Kiểm tra giá trị tên khách hàng trên hóa đơn            Khách lẻ
+    Delete order frm Order code                             ${ma_hd}
+    #case 2 Tạo đơn có khách hàng, có giảm giá hàng hoá và giảm giá đơn hàng, ghi chú đơn hàng
+    Đi đến 'Bán hàng'
+    Chọn hàng hoá trên MHBH             1
+    Click sửa giá sản phẩm
+    Check giảm giá hàng hoá VND                             1000
+    Tìm Khách hàng                                          0891558450     # KH nằm trong nhóm giảm giá
+    Nhập ghi chú đơn hàng                                   đơn hàng automation check ghi chú
+    Lấy tổng tiền hàng
+    Click Thanh toán hoá đơn
+    Đi đến trang 'hoá đơn'
+    # kiểm tra thông tin
+    Tìm hoá đơn đầu tiên trên MH hoá đơn
+    Kiểm tra giá trị tên khách hàng trên hóa đơn            KH000006 - AUTO CRE API WhDin
+    Kiểm tra ghi chú trên hoá đơn                           đơn hàng automation check ghi chú
+    Kiểm tra tổng giá của đơn hàng trên hóa đơn             ${tien_hang}
+    Delete order frm Order code                             ${ma_hd}
+    [Teardown]     run keywords    close browser    AND    Delete order frm Order code      ${ma_hd}
 
 *** Keywords ***
+Lấy tổng tiền hàng
+    ${tien_hang}    Wait element and get text    ${label_kh_can_tra}
+    set test variable     ${tien_hang}    ${tien_hang}
+
 Tuỳ chọn giảm giá theo nhóm KH
     [Arguments]    ${ten_nhom_kh}
     Wait Element And Click    //span[contains(text(),'${ten_nhom_kh}')]
@@ -207,6 +257,7 @@ Chọn hàng hoá trên MHBH
         ${tong_tien}    evaluate      ${tong_tien}+${i}
     END
     set test variable    ${tong_tien_hh}    ${tong_tien}
+    set test variable    ${list_sp}    ${list_sp}
 
 Check giảm giá hoá đơn theo VND
     [Arguments]      ${giam_gia}    ${giam_gia_khach_hang}=no
@@ -305,7 +356,6 @@ Kiểm tra DS HH trên popup gợi ý tìm kiếm
     Log    ${res}
     ${lght}    get line count    ${res}
     should contains    ${res}    Tồn:    Đặt NCC:    KH đặt:    ${ten_hh}    ${ma_hh}
-
 
 Tạo hàng hoá tìm kiếm trên MHBH
     ${ma_hh}     generate random string      6      [LETTERS][NUMBERS]
