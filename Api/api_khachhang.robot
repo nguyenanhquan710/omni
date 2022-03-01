@@ -34,8 +34,41 @@ ${endpoint_search_kh_theo_3_so_cuoi_sdt}    /customers?format=json&Includes=Tota
 ${endpoint_search_kh_theo_email}    /customers?format=json&Includes=TotalInvoiced&Includes=Location&Includes=WardName&ForManageScreen=true&ForSummaryRow=true&UsingTotalApi=true&UsingStoreProcedure=false&SwitchToOrmLite=true&%24inlinecount=allpages&InvoicedLower=0&GroupId=0&DateFilterType=alltime&NewCustomerDateFilterType=alltime&NewCustomerLastTradingDateFilterType=alltime&CustomerBirthDateFilterType=alltime&IsActive=true&EmailKeyword={0}
 ${endpoint_search_nhom_kh}          /api/customers/group?IsFilter=true&%24inlinecount=allpages
 *** Keywords ***
+Tạo KH thuộc nhiều nhóm Kh qua API
+    [Arguments]     ${so_dien_thoai}=no    @{ten_nhom}
+    ${dia_chi}=    set variable       1A Yết Kiêu
+    ${khu_vuc}=    set variable      Hà Nội - Quận Hoàn Kiếm
+    ${phuong_xa}=    set variable     Phường Trần Hưng Đạo
+    ${customer_name}        Generate Random String      5       [LETTERS]
+    ${customer_name}     set variable    AUTO CRE API ${customer_name}
+    ${mobile_number}       Generate Random String      8       [NUMBERS]
+    ${mobile_number}     set variable    08${mobile_number}
+    ${mobile_number}     set variable if      '${so_dien_thoai}'!='no'    ${so_dien_thoai}    ${mobile_number}
+    ${retailerid}    get retailerid
+    @{GroupId_list}    create list
+    FOR     ${i}    IN    @{ten_nhom}
+        ${id_nhom_kh}    Lấy ID nhóm KH qua API     ${i}
+        #[{"GroupId":26},{"GroupId":27}]
+        ${group}    set variable    {"GroupId":${id_nhom_kh}}
+        append to list    ${GroupId_list}      ${group}
+    END
+    ${GroupId_list}    convert list to string    ${GroupId_list}
+    ${data_str}    set variable    {"Customer":{"BranchId":${BranchID},"IsActive":true,"Type":0,"temploc":"${khu_vuc}","tempw":"${phuong_xa}","Name":"${customer_name}","Organization":"","ContactNumber":"${mobile_number}","Address":"${dia_chi}","LocationName":"${khu_vuc}","WardName":"${phuong_xa}","LocationId":243,"WardId":29,"CustomerGroupDetails":[${GroupId_list}],"RetailerId":${retailerid},"Uuid":"dc5fff4f-f69d-4530-a2b0-2bdf7144b2a1"},"isMergedSupplier":false,"isCreateNewSupplier":false,"MergedSupplierId":0,"SkipValidateEmail":false}
+    log    ${data_str}
+    ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    ${resp3}=    Post Request    lolo    /api/customers    data=${data_str}    headers=${headers1}
+    Log    ${resp3.request.body}
+    Log    ${resp3.json()}
+    log    ${resp3.status_code}
+    Should Be Equal As Strings    ${resp3.status_code}    200
+    set test variable      ${mobile_number}    ${mobile_number}
+    ${get_id_kh}   ${get_ma_kh}    Get customer id and code by number phone thr API    ${mobile_number}
+    @{inf_customer}    create list    ${customer_name}     ${mobile_number}    ${get_ma_kh}    ${get_id_kh}
+    [Return]     ${inf_customer}
+
 Tạo KH với nhóm KH qua API
-    [Documentation]      # THÊM địa chỉ tuỳ chỉnh, do phường xã và Khu vực đc set ID sẵn nên muốn thay đổi thì có thể get lại  LocationId và WardId
+    [Documentation]       THÊM địa chỉ tuỳ chỉnh, do phường xã và Khu vực đc set ID sẵn nên muốn thay đổi thì có thể get lại  LocationId và WardId
     [Arguments]       ${ten_nhom}     ${so_dien_thoai}=no    ${dia_chi}= 1A Yết Kiêu       ${khu_vuc}=Hà Nội - Quận Hoàn Kiếm    ${phuong_xa}=Phường Trần Hưng Đạo
     ${id_nhom_kh}    Lấy ID nhóm KH qua API     ${ten_nhom}
     ${customer_name}        Generate Random String      5       [LETTERS]

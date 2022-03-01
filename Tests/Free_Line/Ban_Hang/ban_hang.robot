@@ -15,5 +15,6 @@ Tìm sản phẩm
     Đăng nhập quản lý trên Kiotviet                 ${web_url}          ${account}          ${password}
     Đi đến 'Bán hàng'
     Tìm mặt hàng
+    [Teardown]      close browser
 
 *** Variables ***

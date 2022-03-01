@@ -99,14 +99,14 @@ Check giảm giá hoá đơn
     Click tuỳ chỉnh hoá đơn
     Click giảm giá hoá đơn
     Nhập giảm giá sản phẩm VND       10000
-    Check giảm giá hoá đơn VND       10000
+    Check giảm giá hoá đơn theo VND       10000
     #case 2: Giảm giá theo VNĐ, nhập giảm giá> tổng tiền hàng
     Đi đến 'Bán hàng'
     Chọn hàng hoá trên MHBH      4
     Click tuỳ chỉnh hoá đơn
     Click giảm giá hoá đơn
     Nhập giảm giá sản phẩm VND       6000000
-    Check giảm giá hoá đơn VND       0
+    Check giảm giá hoá đơn theo VND       0
     #case 3: Giảm giá đơn theo %, nhập giảm giá> 100%
     Đi đến 'Bán hàng'
     Chọn hàng hoá trên MHBH      2
@@ -124,35 +124,73 @@ Check giảm giá hoá đơn
     [Teardown]     close browser
 
 Check giảm giá theo nhóm khách hàng
-    [Tags]
-    Kiểm tra KH và nhóm KH giảm giá theo loại               %     AT nhóm 1     0891558450
-    Đăng nhập quản lý trên Kiotviet                 ${web_url}          ${account}          ${password}
-    #case 1 Giảm giá theo VNĐ, nhập giảm giá < tổng tiền hàng
+    [Tags]    dev    new
+    Kiểm tra KH và nhóm KH giảm giá theo loại               %      AT nhóm 10%       10        0891558450
+    Kiểm tra KH và nhóm KH giảm giá theo loại               VND    AT giam 20k     20000    0894514555
+    Đăng nhập quản lý trên Kiotviet                         ${web_url}          ${account}          ${password}
+    #case 1 "Check giảm giá theo nhóm KH Giam giá theo %"
     Đi đến 'Bán hàng'
-    Chọn hàng hoá trên MHBH      2
-    Tìm Khách hàng     0891558450
+    Chọn hàng hoá trên MHBH             2
+    Tìm Khách hàng                      0891558450
     Click tuỳ chỉnh hoá đơn
+    Check giảm giá hoá đơn theo %       10    giam_gia_khach_hang=yes
+    #Case 2 Check giảm giá theo nhóm KH, Giam giá theo VND
+    Đi đến 'Bán hàng'
+    Chọn hàng hoá trên MHBH             4
+    Tìm Khách hàng                      0894514555
+    Click tuỳ chỉnh hoá đơn
+    Check giảm giá hoá đơn theo VND     20000    giam_gia_khach_hang=yes
+    # case 3 Khách thuộc nhiều nhóm KH được giảm giá
+    Kiểm tra KH thuộc nhiều nhóm KH     012354879    AT nhóm 10%     AT giam 20k
+    Đi đến 'Bán hàng'
+    Chọn hàng hoá trên MHBH             3
+    Tìm Khách hàng                      012354879
+    Click tuỳ chỉnh hoá đơn
+    #check tự động chọn nhóm 1 (AT nhóm 10%)
+    Check giảm giá hoá đơn theo %       10    giam_gia_khach_hang=yes
+    #check tuỳ chọn giảm giá theo nhóm
     Click giảm giá hoá đơn
-    Check giảm giá hoá đơn theo %    10%
+    Tuỳ chọn giảm giá theo nhóm KH    AT giam 20k
+    [Teardown]    close browser
+
+Check tạo đơn
+    [Tags]
+    Đăng nhập quản lý trên Kiotviet                         ${web_url}          ${account}          ${password}
+    #case 1 "Đơn hàng đang trống"
+    Đi đến 'Bán hàng'
+    Chọn hàng hoá trên MHBH             2
+    Tìm Khách hàng                      0891558450
+    Click tuỳ chỉnh hoá đơn
+    Check giảm giá hoá đơn theo %       10    giam_gia_khach_hang=yes
+
+test478
+    Tạo KH thuộc nhiều nhóm Kh qua API    012354879    AT nhóm 10%     AT giam 20k
 
 *** Keywords ***
-Kiểm tra KH và nhóm KH giảm giá theo loại
-    [Arguments]    ${loai_giam_gia}    ${ten_nhom_kh}    ${sdt_kh}        #loại giảm giá % hoặc VND
-    ${check}    run keyword and return status    Lấy ID nhóm KH qua API    ${ten_nhom_kh}
-    run keyword if     '${check}'=='False'    Tạo nhóm KH có khuyến mại qua API    ${ten_nhom_kh}    ${loai_giam_gia}    10
+Tuỳ chọn giảm giá theo nhóm KH
+    [Arguments]    ${ten_nhom_kh}
+    Wait Element And Click    //span[contains(text(),'${ten_nhom_kh}')]
+
+Kiểm tra KH thuộc nhiều nhóm KH
+    [Arguments]    ${sdt_kh}    @{ten_nhom_kh}
     ${get_id_kh}   ${get_ma_kh}    Get customer id and code by number phone thr API    ${sdt_kh}
-    run keyword if     '${get_id_kh}'=='0'    Tạo KH với nhóm KH qua API    AT nhóm 1    ${sdt_kh}
-    set test variable      ${sdt_kh}    0891558450
-    set test variable      ${ma_kh}    ${get_ma_kh}
+    run keyword if     '${get_id_kh}'=='0'    Tạo KH thuộc nhiều nhóm Kh qua API    ${sdt_kh}    @{ten_nhom_kh}
+
+Kiểm tra KH và nhóm KH giảm giá theo loại
+    [Arguments]    ${loai_giam_gia}    ${ten_nhom_kh}    ${nhap_giam_gia}    ${sdt_kh}        #loại giảm giá % hoặc VND, ${nhap_giam_gia} = 10000 VND hay 10 %
+    ${check}    run keyword and return status    Lấy ID nhóm KH qua API    ${ten_nhom_kh}
+    run keyword if     '${check}'=='False'    Tạo nhóm KH có khuyến mại qua API    ${ten_nhom_kh}    ${loai_giam_gia}     ${nhap_giam_gia}
+    ${get_id_kh}   ${get_ma_kh}    Get customer id and code by number phone thr API    ${sdt_kh}
+    run keyword if     '${get_id_kh}'=='0'    Tạo KH với nhóm KH qua API     ${ten_nhom_kh}    ${sdt_kh}
 
 Check giảm giá hoá đơn theo %
-    [Arguments]    ${phan_tram}
+    [Arguments]    ${phan_tram}    ${giam_gia_khach_hang}=no
     ${phan_tram}    set variable if    ${phan_tram}>100    100     ${phan_tram}
     ${giam_gia}    evaluate     ((${phan_tram}/100)*${tong_tien_hh})
     ${giam_gia}    lam_tron_so    ${giam_gia}    0
     ${giam_gia}    convert to integer      ${giam_gia}
     ${giam_gia_vnd}     format vnd price     ${giam_gia}
-    wait until keyword succeeds      3x    2s    element should contain    ${label_tong_giam_gia_hd}    ${giam_gia_vnd}
+    run keyword if    '${giam_gia_khach_hang}'=='no'    wait until keyword succeeds      3x    2s    element should contain    ${label_tong_giam_gia_hd}    ${giam_gia_vnd}
     wait until keyword succeeds     3x    1s    element should contain      //div[contains(text(),'Giảm giá (${phan_tram}%)')]/following-sibling::div    ${giam_gia_vnd}
     ${kh_can_tra_raw}    evaluate     ${tong_tien_hh}-${giam_gia}
     ${kh_can_tra_raw}    format vnd price      ${kh_can_tra_raw}
@@ -170,12 +208,12 @@ Chọn hàng hoá trên MHBH
     END
     set test variable    ${tong_tien_hh}    ${tong_tien}
 
-Check giảm giá hoá đơn VND
-    [Arguments]      ${giam_gia}
+Check giảm giá hoá đơn theo VND
+    [Arguments]      ${giam_gia}    ${giam_gia_khach_hang}=no
     ${giam_gia_vnd}    format vnd price      ${giam_gia}
     ${tong_tien_hh_vnd}    format vnd price      ${tong_tien_hh}
     ${giam_gia_vnd}     set variable if      '${giam_gia}'!='0'    ${giam_gia_vnd}    ${tong_tien_hh_vnd}
-    wait until keyword succeeds      3x    2s    element should contain     ${label_tong_giam_gia_hd}     ${giam_gia_vnd}
+    run keyword if    '${giam_gia_khach_hang}'=='no'    wait until keyword succeeds      3x    2s    element should contain     ${label_tong_giam_gia_hd}     ${giam_gia_vnd}
     #KIỂM tra tổng tiền hàng
     ${tong_tien_hang}    wait element and get text      ${label_tong_tien_hang_hd}
     should be equal as strings      ${tong_tien_hh_vnd}    ${tong_tien_hang}
