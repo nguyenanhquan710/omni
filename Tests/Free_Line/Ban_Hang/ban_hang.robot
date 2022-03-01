@@ -11,10 +11,8 @@ Tìm sản phẩm
     [Documentation]      - Check Chi tiết sản phẩm trong Danh sách kết quả tìm kiếm
                   ...    - Nhập tìm kiếm mã SP/ Tên SP đã bị xóa trên hệ thống
                   ...    - Nhập tìm kiếm mã SP/ Tên SP đã bị ngừng kinh doanh trên hệ thống
-    [Tags]    dev   new
     Đăng nhập quản lý trên Kiotviet                 ${web_url}          ${account}          ${password}
     Đi đến 'Bán hàng'
     Tìm mặt hàng
-    [Teardown]      close browser
-
+    [Teardown]    close browser
 *** Variables ***

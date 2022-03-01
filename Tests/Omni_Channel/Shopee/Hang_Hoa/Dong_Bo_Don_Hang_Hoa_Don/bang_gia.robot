@@ -8,7 +8,8 @@ Resource           ../../../../../Common/Prepare/Hang_hoa/Sources/thietlap.robot
 Resource           ../../../../../Common/Lib/common_keywords.robot
 Resource           ../../../../../Web/KiotViet/Thiet_Lap/quan_ly_nguoi_dung.robot
 Library            ExcelLibrary
-Suite Setup           Get BearerToken as suite variable    admin
+Suite Setup        Get BearerToken as suite variable    admin
+Suite Teardown     close all browsers
 
 *** Variables ***
 ${listbox_shopee_price_info}            (//ul[@aria-live="polite"])[last()]
@@ -33,6 +34,7 @@ Check export hàng hóa không thuộc bảng giá đang được chọn
     Lấy tên file excel tải về
     Đọc file download                                         C:\\auto_download\\${ten_file}.xlsx      Bản đăng tải
     Check export hàng hóa không thuộc bảng giá được chọn
+    [Teardown]    close browser
 
 Check case xóa bảng giá trong combobox
     [Tags]    KOL-931-18    smoke       dev    system
@@ -41,6 +43,7 @@ Check case xóa bảng giá trong combobox
     Kiểm tra tồn tại tên bảng giá trong combobox        Bảng giá này để xóa
     Xóa bảng giá                                        Bảng giá này để xóa
     Verify bảng giá đã được xóa                         Bảng giá này để xóa
+    [Teardown]    close browser
 
 Check case sửa giá trị bảng giá
     [Tags]    KOL-931-19    smoke       dev    system
@@ -50,6 +53,7 @@ Check case sửa giá trị bảng giá
     Sửa tên bảng giá và verify update bảng giá trong combobox       Bảng giá này đã được sửa
     Sửa giá trị bảng giá và verify update bảng giá                  Bảng giá này đã được sửa
     Xóa bảng giá                                                    Bảng giá này đã được sửa
+    [Teardown]    close browser
 
 [Shopee] User không có quyền xem bảng giá
     [Tags]     shopee    new    dev    live
@@ -152,6 +156,7 @@ Check case sửa giá trị bảng giá
     Chờ đến khi file đã tải xuống thành công                                ${file_name}
     [Teardown]     run keywords    xoá người dùng    userTestA    AND    xoá người dùng    userTestB
     ...     AND    close browser    AND    remove file    C:\\auto_download\\${file_name}
+
 *** Keywords ***
 Cài đặt quyền người dùng ở chi nhánh
     [Arguments]    ${ten_nguoi_dung}    ${ten_chi_nhanh}
