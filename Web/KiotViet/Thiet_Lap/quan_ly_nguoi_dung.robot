@@ -14,11 +14,13 @@ Resource           ../../../Common/Lib/common_keywords.robot
     wait until page finish loading
     ${check}    ${none}    run keyword and ignore error      wait element and click      ${popup_quang_cao}
     run keyword if    '${check}'=='PASS'    click element     ${button_close_qc}
-    wait until page finish loading
+    wait until element is visible    ${button_xem_ngay_qc_ban_online}   20s
 
 Tìm kiếm tên đăng nhập hoặc người dùng
     [Arguments]     ${ten_nguoi_dung}
     wait element and input text    ${textbox_tim_ten_dang_nhap}     ${ten_nguoi_dung}
+    Wait until page finish loading
+    press keys     ${textbox_tim_ten_dang_nhap}    ENTER
     press keys     ${textbox_tim_ten_dang_nhap}    ENTER
     Wait until page finish loading
     ${check}    run keyword and return status   wait until element is visible    //strong[.='${ten_nguoi_dung}']
@@ -236,3 +238,5 @@ ${chi_nhanh_A}                                      //li[text()=' Chi nhánh A '
 ${label_giao_dich_tra_hang}                         //h3[.='Giao dịch']/parent::div//label[.='Trả hàng']
 ${checkbox_tinh_nang_tra_hang_not_active}           //label[text()='Trả hàng']//following-sibling::*//input[contains(@class,'ng-empty')]/following-sibling::label[text()='{}']
 ${checkbox_tinh_nang_tra_hang_active}               //label[text()='Trả hàng']//following-sibling::*//input[contains(@class,'ng-not-empty')]/following-sibling::label[text()='{}']
+${button_khong_hien_thi_lan_sau}                    //label[text()=' Không hiển thị lần sau']
+${button_xem_ngay_qc_ban_online}                    //button[text()='Xem ngay']
