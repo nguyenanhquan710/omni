@@ -56,7 +56,7 @@ Check case sửa giá trị bảng giá
     [Teardown]    close browser
 
 [Shopee] User không có quyền xem bảng giá
-    [Tags]     shopee    new    dev    live
+    [Tags]     shopee    KOL-3744    dev    live
     Tạo người dùng mới                                                     Hoàng Thị Sinh          userTestA
     #case 1 user không có quyền xem bản giá và không có quyền xuất file
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}      ${account}    ${password}
@@ -93,7 +93,7 @@ Check case sửa giá trị bảng giá
     [Teardown]     run keywords    xoá người dùng    ${new_user}    AND    close browser    AND    remove file    C:\\auto_download\\${file_name}
 
 [Shopee] User có quyền xem bảng giá
-    [Tags]    shopee    new    dev    live
+    [Tags]    shopee    KOL-3745    dev    live
     Tạo người dùng mới                                                     Hoàng Thị Sinh          userTestB
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     ##case 1 user có quyền xem bản giá
@@ -118,7 +118,7 @@ Check case sửa giá trị bảng giá
     [Teardown]     run keywords    xoá người dùng    ${new_user}    AND    close browser    AND    remove file    C:\\auto_download\\${file_name}
 
 [Shopee] Check export hàng hoá khi chọn bảng giá của chi nhánh khác và Sửa phạm vi bảng giá
-    [Tags]    shopee    new    dev    live
+    [Tags]    shopee    KOL-3746    dev    live
     Kiểm tra chi nhánh đã được tạo                                          Chi nhánh A
     Kiểm tra chi nhánh đã được tạo                                          Chi nhánh B
     Tạo bảng giá mới                                                        Bảng giá AT 1       Chi nhánh A

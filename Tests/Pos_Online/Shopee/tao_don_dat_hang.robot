@@ -16,7 +16,7 @@ ${ten_sp_tren_san_c1}           SP test don POS OL chua xu ly
 *** Test Cases ***
 [Shopee] Tạo đơn hàng Chưa xử lý
     [Documentation]    Tạo Đơn hàng trên sàn có trạng thái " READ_TO_SHIP "  (Chưa có tracking_no )    EXPECT: Đơn hàng  0001MH  đồmh bộ về trong DS " chưa xử lý "
-    [Tags]       new    shopee     dev
+    [Tags]       KOL-3768    shopee     dev
     Tạo đơn đặt hàng sàn shopee trên KV pos                 ${shopee_shop}                  ${SKU_sp_tren_san_c1}
                                                             ...    ${list_so_luong_sp_c1}   ${list_gia_san_pham}            READY_TO_SHIP
     Đăng nhập quản lý trên Kiotviet                         ${web_url}                      ${account}                      ${password}
@@ -27,7 +27,7 @@ ${ten_sp_tren_san_c1}           SP test don POS OL chua xu ly
 
 [Shopee] Check chức năng sẵn sàng giao tab Đã xử lý
     [Documentation]
-    [Tags]        new    shopee     dev
+    [Tags]        KOL-3769    shopee     dev
     Tạo mã Tracking_no ngẫu nhiên
     Tạo đơn đặt hàng sàn shopee trên KV pos                 ${shopee_shop}                  ${SKU_sp_tren_san_c1}       ${list_so_luong_sp_c1}
                                                             ...     ${list_gia_san_pham}    READY_TO_SHIP               ${tracking_no}
