@@ -225,6 +225,15 @@ Kiểm tra tiền cần trả đối tác giao hàng
     ${fee}    wait element and get text    ${label_tien_tra_dtgh}
     should be equal as strings    ${fee}    ${input_so_tien}
 
+Tìm hoá đơn đầu tiên trên MH hoá đơn
+    ${ma_hd}    wait element and get text     ${label_ma_hoa_don_dau_tien}
+    Tìm kiếm hóa đơn theo mã hóa đơn      ${ma_hd}
+    set test variable      ${ma_hd}    ${ma_hd}
+
+Kiểm tra ghi chú trên hoá đơn
+    [Arguments]     ${msg_check}
+    ${text}    wait element and get text    ${textarea_ghi_chu_hd}
+    should contain    ${text}    ${msg_check}
 *** Variables ***
 ${url_hoa_don}                                  ${URL}/#/Invoices
 ${textbox_tim_kiem_theo_ma_phieu_dat}           //input[@ng-model="filterQuickSearch" and @placeholder="Theo mã hóa đơn"]
@@ -264,7 +273,9 @@ ${label_lo_date_info}                           //li[@class="tag-item ng-binding
 ${label_messages_loi_hoa_don}                   //label[@class='warning-title txtRed ng-binding']
 ${textbox_hd_tim_theo_ten_ma_hang_hoa}          (//input[@placeholder='Theo mã, tên hàng hóa'])[last()]
 ${label_ma_tra_hang}                            //span[@ng-bind="dataItem.ReturnCode" and contains(text(),'CHHD')]
-${table_tro_gia_shopee_hd}                         //td[text()='Trợ giá Shopee:']/following-sibling::td[@class='txtB ng-binding']
+${table_tro_gia_shopee_hd}                      //td[text()='Trợ giá Shopee:']/following-sibling::td[@class='txtB ng-binding']
 ${inner_fee_dtgh_detai}                         //div[@class='tooltip-inner']              # dtgh = đối tác giao hàng
 ${label_fee_dtgh}                               (//div[@class='form-wrap channel-fee']/input[@data-placement='bottom'])[1]
 ${label_tien_tra_dtgh}                          (//label[text()='Còn cần trả ĐTGH:'])[2]/parent::div/div/span[@class='txtR ng-binding']
+${label_ma_hoa_don_dau_tien}                    (//td[@class="cell-code"]/span[@class="ng-binding"])[4]
+${textarea_ghi_chu_hd}                           //div[@ng-modal="dataItem.Description"]
