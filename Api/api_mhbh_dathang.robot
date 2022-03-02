@@ -16,7 +16,8 @@ Resource          api_dathang.robot
 Resource          api_soquy.robot
 
 *** Variables ***
-${endpoint_delete_dh}    /orders/{0}?CompareCode={1}&IsVoidPayment=false    #id dat hang, ma dat hang
+${endpoint_delete_dh}               /orders/{0}?CompareCode={1}&IsVoidPayment=false    #id dat hang, ma dat hang
+${endpoint_get_id_don_hang_mhhd}            /api/invoices/list?format=json&Includes=BranchName&Includes=Branch&Includes=DeliveryInfoes&Includes=DeliveryPackages&Includes=Customer&Includes=Payments&Includes=SoldBy&Includes=User&Includes=InvoiceOrderSurcharges&Includes=Order&ForSummaryRow=true&Includes=SaleChannel&Includes=Returns&Includes=InvoiceMedicine&Includes=PriceBook&UsingTotalApi=true&UsingStoreProcedure=false&$inlinecount=allpages&CustomerKey=&UserNameKey=&CreateUserName=&SerialKey=&BatchExpireKey=&DescriptionProductKey=&DeliveryCode=&ExpectedDeliveryFilterType=alltime&OrderCode=&FiltersForOrm={"Code":"{}","Description":"","DescriptionProduct":"","BranchIds":[2911],"PriceBookIds":[],"FromDate":null,"ToDate":null,"TimeRange":"month","InvoiceStatus":["3","1"],"UsingCod":[],"TableIds":[],"SalechannelIds":[],"StartDeliveryDate":null,"EndDeliveryDate":null,"UsingPrescription":2,"Prescription":"","Patient":"","Diagnosis":""}&$top=10&$filter=(substringof('{}',Code)+and+PurchaseDate+eq+'month'+and+(Status+eq+3+or+Status+eq+1))
 
 *** Keywords ***
 Add new order frm API
@@ -549,6 +550,33 @@ Delete order frm Order code
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded
     ${resp}=    RequestsLibrary.Delete Request    lolo    ${endpoint_delete_dh}    headers=${headers}    allow_redirects=True
+    Log    ${resp.request.body}
+    Log    ${resp.json()}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200
+
+Lấy ID đơn hàng trên MH hoá đơn API
+    [Arguments]     ${input_ma_dh}
+    ${endpoint_get_id_don_hang_mhhd_1}     replace string using regexp      ${endpoint_get_id_don_hang_mhhd}    {}    ${input_ma_dh}
+    ${jsonpath_id_dh}    StringFormat.Format String    Data[?(@.Code=='${input_ma_dh}')].Id   ${input_ma_dh}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded
+    ${resp}=    RequestsLibrary.post request       lolo    ${endpoint_get_id_don_hang_mhhd_1}    headers=${headers}    allow_redirects=True
+    Log    ${resp.request.body}
+    Log    ${resp.json()}
+    log    ${resp.status_code}
+    ${get_raw_data}    Get Value From Json    ${resp.json()}    $..Data[?(@.Code=='${input_ma_dh}')].Id
+    Log     ${get_raw_data}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    [Return]      ${get_raw_data}[0]
+
+Xoá đơn hàng trên trang hoá đơn qua API
+    [Arguments]    ${input_ma_dh}
+    ${jsonpath_id_dh}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
+    ${get_id_dh}    Lấy ID đơn hàng trên MH hoá đơn API    ${input_ma_dh}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded
+    ${resp}=    RequestsLibrary.Delete Request    lolo    /api/invoices/${get_id_dh}?IsVoidPayment=false&CompareCode=${input_ma_dh}    headers=${headers}    allow_redirects=True
     Log    ${resp.request.body}
     Log    ${resp.json()}
     log    ${resp.status_code}

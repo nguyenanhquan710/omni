@@ -81,12 +81,12 @@ Click giảm giá hoá đơn
 
 Click Thanh toán hoá đơn
     wait element and click      ${button_thanh_toan}
-    run keyword and ignore error     wait until element is not visible    ${button_thanh_toan}
+    run keyword and ignore error     wait until element is not visible    ${button_thanh_toan}      timeout=1.5s
 
 Check nội dung mesage
     [Arguments]      ${message}
     wait until element is visible      (${label_message})[1]
-    element should contain      (${label_message})[1]    ${message}
+    wait until keyword succeeds      3x    2s    element should contain     (${label_message})[1]    ${message}
     run keyword and ignore error     wait until element is not visible      (${label_message})[1]    timeout=10s
 
 Nhập số lượng hàng hoá trên hoá đơn
@@ -106,7 +106,7 @@ ${url_mh_ban_hang}                                  ${URL}/posonline/#/sale    #
 ${textbox_tim_mat_hang}                             //input[@placeholder='Tìm hàng hóa']
 ${button_close_facebook}                            //a[@role='button' and text()='Đóng']
 ${content_chua_xu_ly}                               //span[text()='Chưa xử lý']
-${popup_not_found}                                  //div[@class='not-found']
+${popup_not_found}                                  //div[@class='not-found ng-star-inserted']
 ${textbox_tim_kh}                                   //input[@placeholder='Tìm khách hàng']
 ${popup_goi_y_ten_hh}                               //div[@class='product-name']
 ${bottom_sua_gia_sp}                                //div[@class='d-flex align-items-center cart-item-change-price']//div[@placement="bottom"]

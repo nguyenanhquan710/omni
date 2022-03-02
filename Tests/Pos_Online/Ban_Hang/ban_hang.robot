@@ -193,7 +193,7 @@ Check Tạo đơn thành công
     Đi đến trang 'hoá đơn'
     Tìm hoá đơn đầu tiên trên MH hoá đơn
     Kiểm tra giá trị tên khách hàng trên hóa đơn            Khách lẻ
-    Delete order frm Order code                             ${ma_hd}
+    Xoá đơn hàng trên trang hoá đơn qua API                             ${ma_hd}
     #case 2 Tạo đơn có khách hàng, có giảm giá hàng hoá và giảm giá đơn hàng, ghi chú đơn hàng
     Đi đến 'Bán hàng'
     Chọn hàng hoá trên MHBH             1
@@ -209,9 +209,7 @@ Check Tạo đơn thành công
     Kiểm tra giá trị tên khách hàng trên hóa đơn            KH000006 - AUTO CRE API WhDin
     Kiểm tra ghi chú trên hoá đơn                           đơn hàng automation check ghi chú
     Kiểm tra tổng giá của đơn hàng trên hóa đơn             ${tien_hang}
-    Delete order frm Order code                             ${ma_hd}
-    [Teardown]     run keywords    close browser    AND    Delete order frm Order code      ${ma_hd}
-
+    [Teardown]     run keywords    close browser    AND    Xoá đơn hàng trên trang hoá đơn qua API      ${ma_hd}
 *** Keywords ***
 Lấy tổng tiền hàng
     ${tien_hang}    Wait element and get text    ${label_kh_can_tra}
@@ -355,7 +353,7 @@ Kiểm tra DS HH trên popup gợi ý tìm kiếm
     ${res}    Wait Element And Get Text    ${popup_goi_y_tim_kiem}
     Log    ${res}
     ${lght}    get line count    ${res}
-    should contains    ${res}    Tồn:    Đặt NCC:    KH đặt:    ${ten_hh}    ${ma_hh}
+    should contains    ${res}    Tồn:     ${ten_hh}    ${ma_hh}    #Đặt NCC:    KH đặt:
 
 Tạo hàng hoá tìm kiếm trên MHBH
     ${ma_hh}     generate random string      6      [LETTERS][NUMBERS]

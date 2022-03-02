@@ -90,8 +90,14 @@ Kiểm tra giá trị mã đặt hàng trên hóa đơn
 
 Kiểm tra giá trị tên khách hàng trên hóa đơn
     [Arguments]    ${ten_kh}
-    ${text}     wait element and get text    ${label_ten_khach_hang_hoa_don}
-    should be equal as strings     ${text}      ${ten_kh}
+    wait until element is enabled     ${label_ten_khach_hang_hoa_don}
+    FOR    ${i}    IN RANGE      4
+        ${value}    Execute JavaScript Get Text    ${label_ten_khach_hang_hoa_don}
+        ${check}    run keyword and return status      should contain        ${value}    ${ten_kh}
+        exit for loop if    ${check}
+        sleep    1s
+        run keyword if     '${i}'=='2'    Fail     Sai giá trị tên KH hiển thị trên HD
+    END
 
 Kiểm tra giá trị người nhận trên hóa đơn
     [Arguments]    ${nguoi_nhan}
@@ -232,8 +238,13 @@ Tìm hoá đơn đầu tiên trên MH hoá đơn
 
 Kiểm tra ghi chú trên hoá đơn
     [Arguments]     ${msg_check}
-    ${text}    wait element and get text    ${textarea_ghi_chu_hd}
-    should contain    ${text}    ${msg_check}
+    FOR    ${i}    IN RANGE    3
+        ${value}    execute javascript      return document.evaluate("${textarea_ghi_chu_hd}", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.innerText    ${textarea_ghi_chu_hd}
+        ${check}    run keyword and return status     should contain      ${value}    ${msg_check}
+        exit for loop if     ${check}
+        run keyword if    '${check}'=='2'    fail      sai ghi chú
+        Sleep    1s
+    END
 *** Variables ***
 ${url_hoa_don}                                  ${URL}/#/Invoices
 ${textbox_tim_kiem_theo_ma_phieu_dat}           //input[@ng-model="filterQuickSearch" and @placeholder="Theo mã hóa đơn"]
@@ -278,4 +289,4 @@ ${inner_fee_dtgh_detai}                         //div[@class='tooltip-inner']   
 ${label_fee_dtgh}                               (//div[@class='form-wrap channel-fee']/input[@data-placement='bottom'])[1]
 ${label_tien_tra_dtgh}                          (//label[text()='Còn cần trả ĐTGH:'])[2]/parent::div/div/span[@class='txtR ng-binding']
 ${label_ma_hoa_don_dau_tien}                    (//td[@class="cell-code"]/span[@class="ng-binding"])[4]
-${textarea_ghi_chu_hd}                           //div[@ng-modal="dataItem.Description"]
+${textarea_ghi_chu_hd}                           //div[@ng-modal='dataItem.Description']
