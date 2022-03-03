@@ -1,6 +1,7 @@
 *** Settings ***
 Resource        ../../../Common/Lib/common_kiotviet_keywords.robot
 Resource        ../../../Common/Lib/common_web_keywords.robot
+Library         DateTime
 
 *** Keywords ***
 Đi đến trang 'Chưa xử lý' Pos Online
@@ -9,14 +10,14 @@ Resource        ../../../Common/Lib/common_web_keywords.robot
     Đóng popup thông báo mở facebook fanpage
 
 Đóng popup thông báo mở facebook fanpage
-    ${check}    run keyword and ignore error    wait element and click      ${button_close_facebook}
+    ${check}    run keyword and ignore error    wait element and click               ${button_close_facebook}
     run keyword if    '${check}[0]'=='PASS'     wait until element is not visible    ${button_close_facebook}
 
 Tìm kiếm đơn hàng
     [Arguments]    ${ma_dh_pos}
-    Wait Element And Input Text    ${textbox_tim_kiem_dh}       ${ma_dh_pos}
+    Wait Element And Input Text                   ${textbox_tim_kiem_dh}       ${ma_dh_pos}
     ${check}     run keyword and return status    wait until element is visible    //span[text()='Mã đơn hàng ${ma_dh_pos}']
-    run keyword if    '${check}'=='False'       fail    Không tìm thấy mã đơn hàng '${ma_dh_pos}'
+    run keyword if    '${check}'=='False'         fail    Không tìm thấy mã đơn hàng '${ma_dh_pos}'
 
 Chuẩn bị hàng
     Wait Element And Click    ${button_chuan_bi_hang}
@@ -25,6 +26,7 @@ Chuẩn bị hàng
     Wait for text to appear on page    Xác nhận giao đơn hàng thành công
 
 Hủy đơn hàng
+    [Arguments]    ${order_sn}
     Wait Element And Click    ${button_huy_don}
     wait until page finish loading
     Wait Element And Click    ${dropdownlist_chon_ly_do_huy_don}
@@ -36,6 +38,51 @@ Hủy đơn hàng
 Chuẩn bị hàng lazada
     Wait Element And Click    ${button_chuan_bi_hang}
     wait until page finish loading
+
+Kiểm tra đơn hàng đã ở trong DS 'Chưa xử lý'
+    [Arguments]    ${order_sn}
+    FOR    ${i}     IN RANGE    3
+        Đi đến trang 'Chưa xử lý' Pos Online
+        Tìm kiếm đơn hàng       ${order_sn}
+        ${check}    run keyword and return status    page should contain element        //span[contains(text(),'${order_sn}')]
+        exit for loop if    '${check}'=='True'
+    END
+    page should contain element        //span[contains(text(),'${order_sn}')]
+
+Kiểm tra đơn hàng không ở trong DS 'Chưa xử lý'
+    [Arguments]    ${order_sn}
+    Đi đến trang 'Chưa xử lý' Pos Online
+    Wait Element And Input Text    ${textbox_tim_kiem_dh}       ${order_sn}
+    wait until page finish loading
+    page should contain    Không tìm thấy đơn hàng nào phù hợp
+
+Kiểm tra giao diện hiển thị ra danh sách 2 hàng và button xem thêm
+    page should contain element    //div[text()=' Balo cho bé ']
+    page should contain element    //div[text()=' Muối sấy Ngọc Yến ']
+    page should contain element    ${button_xem_them}
+    wait element and click         ${button_xem_them}
+    element should be visible      ${button_thu_gon}
+    page should contain element    //div[text()=' Nắp cốc silicon ']
+
+Kiểm tra số lượng của sản phẩm trong đơn hàng lazada
+    [Arguments]    ${order_id}
+    page should contain element             //span[contains(text(),'${order_id}')]/ancestor::tr/following-sibling::tr[1]//div[contains(text(),'x2')]
+
+Verify hiển thị đúng ngày đặt hàng của đơn hàng trên sàn lazada
+    [Arguments]    ${get_created_at}
+    ${date}    Convert Date    ${get_created_at}      result_format=%d/%m/%Y %H:%M
+    ${order_time}     get text    //div[@class='cell-order-date']
+    should be equal    ${date}      ${order_time}
+
+Veriry hiển thị đúng đơn vị vận chuyển lazada
+    [Arguments]    ${order_sn}      ${get_shipping_carrier}
+    FOR    ${i}     IN RANGE    3
+        ${check}    run keyword and return status    page should contain element    //span[contains(text(),'${order_sn}')]
+        run keyword if    '${check}'=='Fasle'     reload page
+        exit for loop if    '${check}'=='True'
+    END
+    page should contain element    //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//div[contains(text(),'${get_shipping_carrier}')]
+
 *** Variables ***
 ${url_chua_xu_ly}                       ${URL}/posonline/#/order/unresolved
 ${button_close_facebook}                //a[@role='button' and text()='Đóng']

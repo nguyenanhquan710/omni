@@ -1,13 +1,22 @@
 *** Settings ***
 Resource        ../../../Common/Lib/common_kiotviet_keywords.robot
 Resource        ../../../Common/Lib/common_web_keywords.robot
-Resource        ../../../Resources/Environment_Data/Env_Product/${env}.robot
+
 *** Keywords ***
 Đi đến trang 'Dashboard Pos Online'
     go to   ${url_ban_hang_online}
-    ${check}    run keyword and ignore error    wait element and click      ${button_close_facebook}
+    ${check}    run keyword and ignore error    wait element and click               ${button_close_facebook}
     run keyword if    '${check}[0]'=='PASS'     wait until element is not visible    ${button_close_facebook}
 
+Kiểm tra phân quyền cho User không xem được đơn hàng của 2 kết nối shopee
+    Wait Element And Click                                                  ${button_ban_hang_online}
+    Wait until page finish loading
+    Wait Until Element Is Visible                                           ${popup_giai_phap_ban_hang}     20s
+
+Kiểm tra phân quyền cho User không xem được đơn hàng của 2 kết nối lazada
+    Wait Element And Click                                                  ${button_ban_hang_online}
+    Wait until page finish loading
+    page should contain element                                             ${button_tu_van_popup_qc}
 *** Variables ***
 ${url_ban_hang_online}              ${URL}/posonline/#/dashboard/analysis
 ${button_close_facebook}            //a[@role='button' and text()='Đóng']
@@ -28,4 +37,6 @@ ${order_status_da_xu_ly}            READY_TO_SHIP               #trackingNo != n
 ${order_status_dang_giao}           SHIPPED                     # hoặc bằng "TO_CONFIRM_RECEIVE"
 ${order_status_da_giao}             COMPLETED                   # LogisticsStatus = "LOGISTICS_DELIVERY_DONE"
 ${order_status_yeu_cau_huy}         IN_CANCEL
-
+${button_ban_hang_online}           //a[text()='Bán hàng Online']
+${popup_giai_phap_ban_hang}         //div[@class='k-widget k-window kv-window popup-kol-center popup-online-trial']
+${button_tu_van_popup_qc}           //button[text()='Tôi cần tư vấn thêm']

@@ -1,7 +1,5 @@
 *** Settings ***
 Resource        ../../../Common/Lib/common_kiotviet_keywords.robot
-Resource        ../../../Common/Lib/common_web_keywords.robot
-Resource        ../../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource        chua_xu_ly.robot
 *** Keywords ***
 
@@ -9,6 +7,15 @@ Resource        chua_xu_ly.robot
     go to    ${url_da_giao}
     wait until page finish loading
     Đóng popup thông báo mở facebook fanpage
+
+Kiểm tra đơn hàng ở trong DS 'Đã giao'
+    [Arguments]    ${order_sn}
+    FOR    ${i}     IN RANGE    3
+        Đi đến trang 'Đã giao' Pos Online
+        ${check}    run keyword and return status    page should contain element    //span[contains(text(),'${order_sn}')]
+        run keyword if    '${check}'=='True'    exit for loop
+    END
+    page should contain element    //span[contains(text(),'${order_sn}')]
 
 *** Variables ***
 ${url_da_giao}                      ${URL}/posonline/#/order/completed

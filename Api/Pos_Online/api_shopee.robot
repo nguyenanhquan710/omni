@@ -15,6 +15,7 @@ ${endpoint_cancel_oder_raw}                         /orders/{}/cancel
 ${endpoint_get_order}                               api/v1/orders/detail
 ${endpoint_make_return_order}                       /api/v1/returns/make-return-order
 ${endpoint_get_return_order}                        /api/v1/returns/get
+
 *** Keywords ***
 Huỷ đơn hàng sàn shopee qua API
     [Documentation]     cancelReason = UNDELIVERABLE_AREA (Khu vực không thể giao hàng) hoặc cancelReason":"OUT_OF_STOCK" (hết hàng)
@@ -264,6 +265,7 @@ Get thông tin đơn hàng trên KV Pos
     log    ${resp1.status_code}
     Should Be Equal As Strings    ${resp1.status_code}    200
     [Return]    ${resp1.json()}
+
 Lấy tất cả đơn hàng đã sẵn sàng giao trong DS Đã xử lý
     Get BearerToken as suite variable    admin
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
