@@ -1,17 +1,13 @@
 *** Settings ***
 Resource        ../../../Common/Lib/common_kiotviet_keywords.robot
 Resource        ../../../Common/Lib/common_web_keywords.robot
-Resource        ../../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource        chua_xu_ly.robot
+
 *** Keywords ***
 Đi đến trang 'Đã xử lý' Pos Online
     go to    ${url_da_xu_ly}
     wait until page finish loading
-    da_xu_ly.Đóng popup thông báo mở facebook fanpage
-
-Đóng popup thông báo mở facebook fanpage
-    ${check}    run keyword and ignore error    wait element and click      ${button_close_facebook}
-    run keyword if    '${check}[0]'=='PASS'     wait until element is not visible    ${button_close_facebook}
+    Đóng popup thông báo mở facebook fanpage
 
 Lọc theo trạng thái giao hàng
     [Documentation]    trạng thái: Chưa sẵn sàng giao' và 'đã sẵn sàng giao'

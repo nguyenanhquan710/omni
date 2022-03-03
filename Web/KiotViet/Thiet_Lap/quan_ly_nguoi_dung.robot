@@ -14,7 +14,6 @@ Resource           ../../../Common/Lib/common_keywords.robot
     wait until page finish loading
     ${check}    ${none}    run keyword and ignore error      wait element and click      ${popup_quang_cao}
     run keyword if    '${check}'=='PASS'    click element     ${button_close_qc}
-    wait until element is visible    ${button_xem_ngay_qc_ban_online}   20s
 
 Tìm kiếm tên đăng nhập hoặc người dùng
     [Arguments]     ${ten_nguoi_dung}

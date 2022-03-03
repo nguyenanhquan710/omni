@@ -1,8 +1,8 @@
 *** Settings ***
 Resource        ../../../Common/Lib/common_kiotviet_keywords.robot
 Resource        ../../../Common/Lib/common_web_keywords.robot
-Resource        ../../../Resources/Environment_Data/Env_Product/${env}.robot
 Library         ../../../Common/Lib/number.py
+Resource        chua_xu_ly.robot
 *** Keywords ***
 Đi đến 'Bán hàng'
     go to   ${url_mh_ban_hang}
@@ -16,10 +16,6 @@ Tìm mặt hàng trên MHBH
     run keyword and ignore error    element should contain      (${popup_goi_y_ten_hh})[1]    ${ten_hang_hoa}
     press keys      ${textbox_tim_mat_hang}    ENTER
     run keyword and ignore error     wait until element is visible    //div[text()='${ten_hang_hoa}']
-
-Đóng popup thông báo mở facebook fanpage
-    ${check}    run keyword and ignore error    wait element and click      ${button_close_facebook}
-    run keyword if    '${check}[0]'=='PASS'     wait until element is not visible    ${button_close_facebook}
 
 Thông báo gợi ý tìm kiếm
     [Arguments]     ${message}
