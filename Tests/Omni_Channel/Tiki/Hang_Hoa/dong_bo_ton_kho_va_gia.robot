@@ -34,7 +34,7 @@ Test Teardown      Run keywords
     Kiểm tra đồng bộ tồn kho trên Tiki thông qua API
 
 [Tiki] Đồng bộ giá bán trên Tiki
-    [Tags]   KOL-1632    tiki    smoke    live      dev    quick     new
+    [Tags]   KOL-1632    tiki    smoke    live      dev    quick
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
     Mở menu cập nhật kết nối sàn giao dịch                                  ${tiki_shop}

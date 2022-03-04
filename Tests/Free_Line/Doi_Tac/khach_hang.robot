@@ -15,7 +15,7 @@ ${label_phuong_xa}          //label[.='Phường xã:']/following-sibling::div
 ${label_ngay_tao}           //label[.='Ngày tạo:']/following-sibling::div
 *** Test Cases ***
 Tạo khách hàng mới với thông tin hợp lệ
-    [Tags]        dev      new
+    [Tags]        dev      KOL-3752
     Đăng nhập quản lý trên Kiotviet             ${web_url}          ${account}          ${password}
     Đi đến 'Khách hàng'
     Click thêm mới kh
@@ -37,7 +37,7 @@ Tạo khách hàng mới với thông tin hợp lệ
     [Teardown]    close browser
 
 Tạo khách hàng với thông tin đặc biệt
-    [Tags]    dev    new
+    [Tags]    dev    KOL-3752
     Đăng nhập quản lý trên Kiotviet             ${web_url}      ${account}      ${password}
     Đi đến 'Khách hàng'
     Click thêm mới kh
