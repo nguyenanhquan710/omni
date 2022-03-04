@@ -23,6 +23,7 @@ ${lazada_app_key}           101343
 ${lazada_sign_method}       sha256
 ${lazada_secret_key}        fq3PbbVkM8dGjPTUewuTBRCWAlO1yuql
 ${lazada_shop}              QUẦN ÁO BABY
+${lazada_api_shop_id}       200165964007
 
 #Tiki Shop
 ${tiki_api_endpoint}        https://api.tiki.vn

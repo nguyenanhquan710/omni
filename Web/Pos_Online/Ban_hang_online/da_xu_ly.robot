@@ -1,41 +1,66 @@
 *** Settings ***
 Resource        ../../../Common/Lib/common_kiotviet_keywords.robot
 Resource        ../../../Common/Lib/common_web_keywords.robot
-Resource        ../../../Resources/Environment_Data/Env_Product/${env}.robot
-#Library    String.py
+Resource        chua_xu_ly.robot
+
 *** Keywords ***
 Đi đến trang 'Đã xử lý' Pos Online
     go to    ${url_da_xu_ly}
     wait until page finish loading
-    da_xu_ly.Đóng popup thông báo mở facebook fanpage
-
-Đóng popup thông báo mở facebook fanpage
-    ${check}    run keyword and ignore error    wait element and click      ${button_close_facebook}
-    run keyword if    '${check}[0]'=='PASS'     wait until element is not visible    ${button_close_facebook}
+    Đóng popup thông báo mở facebook fanpage
 
 Lọc theo trạng thái giao hàng
     [Documentation]    trạng thái: Chưa sẵn sàng giao' và 'đã sẵn sàng giao'
     [Arguments]    ${trang_thai_giao}
-    mouse over      ${button_loc_tt_giao}
+    mouse over       ${button_loc_tt_giao}
     click element    ${button_loc_tt_giao}
     wait element and click    //li[text()='${trang_thai_giao}']
 
 Chọn đơn hàng đầu tiên trong danh sách
-    Wait Element And Click      ${td_don_hang_dau_tien_not_click}
+    Wait Element And Click                      ${td_don_hang_dau_tien_not_click}
     ${ma_dh}    wait element and get text       ${label_ma_dh_dau_tien}
-    wait until element is visible       ${td_don_hang_dau_tien_click}
-    ${ten_ma_dh}    should match regexp    ${ma_dh}    KOL.*     #EX: ten_ma_dh = KOL1644458196601
+    wait until element is visible               ${td_don_hang_dau_tien_click}
+    ${ten_ma_dh}    should match regexp         ${ma_dh}    KOL.*     #EX: ten_ma_dh = KOL1644458196601
     [Return]    ${ten_ma_dh}
 
 Click 'Thao Tác'
-    mouse over      ${button_thao_tac}
+    mouse over       ${button_thao_tac}
     click element    ${button_thao_tac}
 
 Chọn chức năng trong 'Thao tác'
     [Arguments]    ${ten_thao_tac}      #EX: Thao tác: 'In phiếu giao' và 'Sẵn sàng giao'
     ${ten_thao_tac_n}     replace string using regexp         ${dropdown_thao_tac}    {}    ${ten_thao_tac}
-    wait element and click    ${ten_thao_tac_n}
+    wait element and click                                    ${ten_thao_tac_n}
     Wait until page finish loading
+
+Kiểm tra đơn hàng ở trong DS 'Đã xử lý'
+    [Arguments]    ${order_sn}
+    FOR    ${i}     IN RANGE    3
+        Đi đến trang 'Đã xử lý' Pos Online
+        ${check}    run keyword and return status    page should contain element    //span[contains(text(),'${order_sn}')]
+        exit for loop if    '${check}'=='True'
+    END
+    page should contain element    //span[contains(text(),'${order_sn}')]
+
+Kiểm tra đơn hàng không ở trong DS 'Đã xử lý'
+    [Arguments]    ${order_sn}
+    FOR    ${i}     IN RANGE    3
+        Đi đến trang 'Đã xử lý' Pos Online
+        ${check}    run keyword and return status    page should not contain element    //span[contains(text(),'${order_sn}')]
+        run keyword if    '${check}'=='True'    exit for loop
+    END
+    page should not contain element    //span[contains(text(),'${order_sn}')]
+
+Veriry hiển thị đúng đơn vị vận chuyển và trackingNo
+    [Arguments]    ${order_sn}
+    FOR    ${i}     IN RANGE    3
+        Đi đến trang 'Đã xử lý' Pos Online
+        ${check}    run keyword and return status    page should contain element    //span[contains(text(),'${order_sn}')]
+        run keyword if    '${check}'=='Fasle'     reload page
+        exit for loop if    '${check}'=='True'
+    END
+    page should contain element    //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//div[contains(text(),'${get_shipping_carrier}')]
+    page should contain element    //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//h5[contains(text(),'${get_tracking_no}')]
 
 *** Variables ***
 ${url_da_xu_ly}                         ${URL}/posonline/#/order/resolved
@@ -48,3 +73,5 @@ ${td_don_hang_dau_tien_click}           (//td[@role='gridcell' and @aria-selecte
 ${button_thao_tac}                      //*[@id="button-animated"][.=' Thao tác ']
 ${dropdown_thao_tac}                    //li[.='{}']
 ${label_ma_dh_dau_tien}                 (//span[@class="order-header-title"])[1]
+
+
