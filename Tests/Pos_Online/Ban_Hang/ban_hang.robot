@@ -56,13 +56,13 @@ Tìm sản phẩm
     [Teardown]    run keywords     close browser
                   ...    AND    run keyword and ignore error      Xoá hàng hoá KV qua API     ${ma_hh}
 
-Tìm sản phẩm có thuộc tính và check các phương thức thanh toán
+Check các phương thức thanh toán
     [Tags]     dev    	KOL-4057
     Đăng nhập quản lý trên Kiotviet                 ${web_url}          ${account}          ${password}
     #check thanh toán Tiền mặt bằng số tiền cần TT
     Tạo hàng hoá tìm kiếm trên MHBH
      ### check Thanh toán Chuyển khoản
-    Đi đến 'Bán hàng'
+    Đi đến 'Bán hàng's
     Tìm mặt hàng trên MHBH                  ${ten_hh}
     click tuỳ chỉnh hoá đơn
     Chọn phương thức thanh toán      Chuyển khoản
