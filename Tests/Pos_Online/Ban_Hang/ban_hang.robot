@@ -26,27 +26,27 @@ Tìm sản phẩm sinh 1235
                   ...    - Nhập tìm kiếm mã SP/ Tên SP đã bị xóa trên hệ thống
                   ...    - Nhập tìm kiếm mã SP/ Tên SP đã bị ngừng kinh doanh trên hệ thống
     [Tags]    dev   KOL-3761
-#    Tạo hàng hoá tìm kiếm trên MHBH
+    Tạo hàng hoá tìm kiếm trên MHBH
     Đăng nhập quản lý trên Kiotviet                 ${web_url}          ${account}          ${password}
-#    Đi đến 'Bán hàng'
-#    Nhập tên hàng hoá cần tìm                                   Auto MHBH
-#    Kiểm tra DS HH trên popup gợi ý tìm kiếm        ${ten_hh}    ${ma_hh}
-    # tìm sản phẩm ngừng KD
-#    Đi đến 'Danh mục'
-#    Tìm kiếm hàng hoá trên trang danh mục hàng hoá      ${ten_hh}
-#    Click Ngừng kinh doanh
-#    Đi đến 'Bán hàng'
-#    Nhập tên hàng hoá cần tìm                                    ${ma_hh}
-#    Thông báo gợi ý tìm kiếm                        Không tìm thấy kết quả nào phù hợp
-#    Xoá hàng hoá KV qua API                         ${ma_hh}
+    Đi đến 'Bán hàng'
+    Nhập tên hàng hoá cần tìm                                   Auto MHBH
+    Kiểm tra DS HH trên popup gợi ý tìm kiếm        ${ten_hh}    ${ma_hh}
+     ###tìm sản phẩm ngừng KD
+    Đi đến 'Danh mục'
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá      ${ten_hh}
+    Click Ngừng kinh doanh
+    Đi đến 'Bán hàng'
+    Nhập tên hàng hoá cần tìm                                    ${ma_hh}
+    Thông báo gợi ý tìm kiếm                        Không tìm thấy kết quả nào phù hợp
+    Xoá hàng hoá KV qua API                         ${ma_hh}
     #Case 2 Tìm sản phẩm có đơn vị tính
-    Kiểm tra hh tồn tại                             auto14587agdtDVT    #hàng nhiều thuộc tính
+#    Kiểm tra hh tồn tại                             auto14587agdtDVT    #hàng nhiều thuộc tính
     Đi đến 'Bán hàng'
     Nhập tên hàng hoá cần tìm                           auto14587agdtDVT
     Kiểm tra DS HH trên popup gợi ý tìm kiếm            auto14587agdtDVT    Check HH đơn vị tính hộp   Check HH đơn vị tính cây    auto14587agdtDVT-1
     Tìm mặt hàng trên MHBH                              Check HH đơn vị tính
     Nhập số lượng hàng hoá trên hoá đơn                 2.25
-
+    Kiểm tra kết quả tiền hàng khi nhập hàng hoá theo đơn vị đặc biệt    2.25
     #case 3: tìm sản phẩm có thuộc tính
     Kiểm tra hh tồn tại                                         Autoacfrtt2344        # hàng đơn vị tính
     Đi đến 'Bán hàng'
@@ -54,7 +54,7 @@ Tìm sản phẩm sinh 1235
     Kiểm tra DS HH trên popup gợi ý tìm kiếm                    Autoacfrtt2344    Hàng thuộc tính auto 1 M    Hàng thuộc tính auto 1 L    Hàng thuộc tính auto 1 XL
 
     [Teardown]    run keywords     close browser
-                  ...    AND    run keyword and ignore error      #Xoá hàng hoá KV qua API     ${ma_hh}
+                  ...    AND    run keyword and ignore error      Xoá hàng hoá KV qua API     ${ma_hh}
 
 Tìm sản phẩm có thuộc tính và check các phương thức thanh toán
     [Tags]     dev    	KOL-4057
@@ -267,13 +267,12 @@ Check Tạo đơn thành công
 *** Keywords ***
 Kiểm tra kết quả tiền hàng khi nhập hàng hoá theo đơn vị đặc biệt
     [Arguments]     ${don_vi}
-    ${don_vi_vn}    replace string using regexp    ${don_vi}    .    ,
-    wait until element is visible    //span[@class="total-product" and text()='${don_vi_vn}']
     FOR    ${i}    IN RANGE     3
-        ${tien_hang}    Lấy tổng tiền hàng
-        ${gia_1_sp}    get value      (${lable_gia_sp_sau_giam_gia})[1]
+        Lấy tổng tiền hàng
+        ${gia_1_sp}    get text      (${lable_gia_sp_sau_giam_gia})[1]
         ${gia_1_sp}    remove string      ${gia_1_sp}    ,
         ${gia_sp}    evaluate    ${gia_1_sp}*${don_vi}
+        ${gia_sp}    convert to integer    ${gia_sp}
         ${gia_sp}    format price    ${gia_sp}
         should be equal as strings    ${tien_hang}    ${gia_sp}
     END
