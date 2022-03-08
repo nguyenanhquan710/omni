@@ -97,6 +97,17 @@ Nhập số lượng hàng hoá trên hoá đơn
 Nhập ghi chú đơn hàng
     [Arguments]     ${ghi_chu}
     wait element and input text      ${textarea_note_hoa_don}     ${ghi_chu}
+
+Chọn phương thức thanh toán
+    [Documentation]      chọ phương thức thanh toán là Tiền mặt, Chuyển khoản hoặc thẻ
+    [Arguments]     ${phuong_thuc_tt}
+    ${label_phuong_thuc_tt_r}    replace string using regexp     ${label_phuong_thuc_tt}    {}    ${phuong_thuc_tt}
+    Wait Element And Click     ${label_phuong_thuc_tt_r}
+
+Nhập số tiền Khách thanh toán
+    [Arguments]     ${so_tien}
+    wait element and input text     ${textbox_tien_khach_tt}    ${so_tien}
+
 *** Variables ***
 ${url_mh_ban_hang}                                  ${URL}/posonline/#/sale    #https://autofreeline02.kvpos.com:59921/sale/#/
 ${textbox_tim_mat_hang}                             //input[@placeholder='Tìm hàng hóa']
@@ -121,3 +132,6 @@ ${button_thanh_toan}                                //a[text()='Thanh Toán']
 ${label_message}                                    //div[@id="toast-container"]/div
 ${button_giam_sl_hh}                                //span/i[@class="fal fa-minus fs-icon-16"]
 ${textarea_note_hoa_don}                            //*[@id="invoice-note"]
+${label_phuong_thuc_tt}                             //label/span[text()='{}']
+${textbox_tien_khach_tt}                            //div[contains(text(),'Khách thanh toán')]/following-sibling::div/input
+${label_tien_thua_tra_kh}                           //div[contains(text(),'Tiền thừa trả khách')]/following-sibling::div/div
