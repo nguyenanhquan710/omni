@@ -21,7 +21,7 @@ ${label_giam_gia_hd}                            //div[contains(text(),'Giảm gi
 ${label_kh_can_tra}                             //div[contains(text(),'Khách cần trả')]/following-sibling::div | //div[contains(text(),'Khách cần trả')]/following-sibling::h4
 
 *** Test Cases ***
-Tìm sản phẩm
+Tìm sản phẩm sinh 1235
     [Documentation]      - Check Chi tiết sản phẩm trong Danh sách kết quả tìm kiếm
                   ...    - Nhập tìm kiếm mã SP/ Tên SP đã bị xóa trên hệ thống
                   ...    - Nhập tìm kiếm mã SP/ Tên SP đã bị ngừng kinh doanh trên hệ thống
@@ -31,7 +31,7 @@ Tìm sản phẩm
 #    Đi đến 'Bán hàng'
 #    Nhập tên hàng hoá cần tìm                                   Auto MHBH
 #    Kiểm tra DS HH trên popup gợi ý tìm kiếm        ${ten_hh}    ${ma_hh}
-#    # tìm sản phẩm ngừng KD
+    # tìm sản phẩm ngừng KD
 #    Đi đến 'Danh mục'
 #    Tìm kiếm hàng hoá trên trang danh mục hàng hoá      ${ten_hh}
 #    Click Ngừng kinh doanh
@@ -46,7 +46,7 @@ Tìm sản phẩm
     Kiểm tra DS HH trên popup gợi ý tìm kiếm            auto14587agdtDVT    Check HH đơn vị tính hộp   Check HH đơn vị tính cây    auto14587agdtDVT-1
     Tìm mặt hàng trên MHBH                              Check HH đơn vị tính
     Nhập số lượng hàng hoá trên hoá đơn                 2.25
-    Kiểm tra kết quả tiền hàng khi nhập hàng hoá theo đơn vị đặc biệt
+
     #case 3: tìm sản phẩm có thuộc tính
     Kiểm tra hh tồn tại                                         Autoacfrtt2344        # hàng đơn vị tính
     Đi đến 'Bán hàng'
@@ -54,7 +54,7 @@ Tìm sản phẩm
     Kiểm tra DS HH trên popup gợi ý tìm kiếm                    Autoacfrtt2344    Hàng thuộc tính auto 1 M    Hàng thuộc tính auto 1 L    Hàng thuộc tính auto 1 XL
 
     [Teardown]    run keywords     close browser
-                  ...    AND    run keyword and ignore error      Xoá hàng hoá KV qua API     ${ma_hh}
+                  ...    AND    run keyword and ignore error      #Xoá hàng hoá KV qua API     ${ma_hh}
 
 Tìm sản phẩm có thuộc tính và check các phương thức thanh toán
     [Tags]     dev    	KOL-4057
