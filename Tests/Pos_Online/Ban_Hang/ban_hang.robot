@@ -40,7 +40,7 @@ Tìm sản phẩm
     Thông báo gợi ý tìm kiếm                        Không tìm thấy kết quả nào phù hợp
     Xoá hàng hoá KV qua API                         ${ma_hh}
     #Case 2 Tìm sản phẩm có đơn vị tính
-#    Kiểm tra hh tồn tại                             auto14587agdtDVT    #hàng nhiều thuộc tính
+    Kiểm tra hh tồn tại                             auto14587agdtDVT    #hàng nhiều thuộc tính
     Đi đến 'Bán hàng'
     Nhập tên hàng hoá cần tìm                           auto14587agdtDVT
     Kiểm tra DS HH trên popup gợi ý tìm kiếm            auto14587agdtDVT    Check HH đơn vị tính hộp   Check HH đơn vị tính cây    auto14587agdtDVT-1
