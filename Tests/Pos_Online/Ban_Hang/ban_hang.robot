@@ -21,7 +21,7 @@ ${label_giam_gia_hd}                            //div[contains(text(),'Giảm gi
 ${label_kh_can_tra}                             //div[contains(text(),'Khách cần trả')]/following-sibling::div | //div[contains(text(),'Khách cần trả')]/following-sibling::h4
 
 *** Test Cases ***
-Tìm sản phẩm sinh 1235
+Tìm sản phẩm
     [Documentation]      - Check Chi tiết sản phẩm trong Danh sách kết quả tìm kiếm
                   ...    - Nhập tìm kiếm mã SP/ Tên SP đã bị xóa trên hệ thống
                   ...    - Nhập tìm kiếm mã SP/ Tên SP đã bị ngừng kinh doanh trên hệ thống
