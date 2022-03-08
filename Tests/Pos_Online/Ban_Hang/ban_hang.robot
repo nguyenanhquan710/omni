@@ -261,9 +261,6 @@ Check Tạo đơn thành công
     Kiểm tra tổng giá của đơn hàng trên hóa đơn             ${tien_hang}
     [Teardown]     run keywords    close browser    AND    Xoá đơn hàng trên trang hoá đơn qua API      ${ma_hd}
 
-Test478
-   Đăng nhập quản lý trên Kiotviet                 ${web_url}          ${account}          ${password}
-
 *** Keywords ***
 Tính số tiền thừa trả khách
     [Arguments]    ${khach_thanh_toan}=0
