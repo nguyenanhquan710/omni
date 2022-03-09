@@ -175,6 +175,10 @@ Nhập nội dung mô tả
      unselect frame
      click element     ${label_thong_tin}
 
+Click Ngừng kinh doanh
+    Wait Element And Click                  ${button_ngung_kinh_doanh}
+    wait element and click                  ${button_dong_y}
+    wait until element is not visible       ${button_dong_y}
 *** Variables ***
 ${url_hang_hoa_danh_muc}                        ${web_url}/#/Products
 ${button_the_moi}                               //a[@ng-click="AddProduct(pTypeValue.Purchased)"]
@@ -217,3 +221,5 @@ ${label_thong_tin}                              //a[text()='Thông tin']
 ${textarea_mo_ta}                               //td[@class='k-editable-area']|//body[@autocorrect]
 ${iframe_mo_ta}                                 //iframe[@title="Editable area. Press F10 for toolbar."]
 ${label_mo_ta_hh}                               //div[@class="form-control-static"]/p
+${button_ngung_kinh_doanh}                      //a[text()=' Ngừng kinh doanh']
+${button_dong_y}                                //a[@ng-click="onSave()"]

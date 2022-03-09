@@ -5,6 +5,7 @@ Resource           ../../../Web/Pos_Online/Ban_hang_online/man_hinh_ban_hang.rob
 Resource           ../../../Api/api_danhmuc_hanghoa.robot
 Resource           ../../../Common/Lib/common_keywords.robot
 Resource           ../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
+#Resource           ../../../Web/Free_Line/Hang_Hoa/danh_muc.robot
 Resource           ../../../Common/Prepare/Hang_hoa/Sources/doitac.robot
 Resource           ../../../Web/KiotViet/Giao_Dich/hoa_don.robot
 Resource           ../../../Api/api_mhbh_dathang.robot
@@ -29,17 +30,69 @@ Tìm sản phẩm
     Đăng nhập quản lý trên Kiotviet                 ${web_url}          ${account}          ${password}
     Đi đến 'Bán hàng'
     Nhập tên hàng hoá cần tìm                                   Auto MHBH
-    Kiểm tra DS HH trên popup gợi ý tìm kiếm     ${ten_hh}    ${ma_hh}
-    # tìm sản phẩm ngừng KD
+    Kiểm tra DS HH trên popup gợi ý tìm kiếm        ${ten_hh}    ${ma_hh}
+     ###tìm sản phẩm ngừng KD
     Đi đến 'Danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá      ${ten_hh}
     Click Ngừng kinh doanh
     Đi đến 'Bán hàng'
     Nhập tên hàng hoá cần tìm                                    ${ma_hh}
-    Thông báo gợi ý tìm kiếm                  Không tìm thấy kết quả nào phù hợp
+    Thông báo gợi ý tìm kiếm                        Không tìm thấy kết quả nào phù hợp
     Xoá hàng hoá KV qua API                         ${ma_hh}
+    #Case 2 Tìm sản phẩm có đơn vị tính
+    Kiểm tra hh tồn tại                             auto14587agdtDVT    #hàng nhiều thuộc tính
+    Đi đến 'Bán hàng'
+    Nhập tên hàng hoá cần tìm                           auto14587agdtDVT
+    Kiểm tra DS HH trên popup gợi ý tìm kiếm            auto14587agdtDVT    Check HH đơn vị tính hộp   Check HH đơn vị tính cây    auto14587agdtDVT-1
+    Tìm mặt hàng trên MHBH                              Check HH đơn vị tính
+    Nhập số lượng hàng hoá trên hoá đơn                 2.25
+    Kiểm tra kết quả tiền hàng khi nhập hàng hoá theo đơn vị đặc biệt    2.25
+    #case 3: tìm sản phẩm có thuộc tính
+    Kiểm tra hh tồn tại                                         Autoacfrtt2344        # hàng đơn vị tính
+    Đi đến 'Bán hàng'
+    Nhập tên hàng hoá cần tìm                                   Autoacfrtt2344
+    Kiểm tra DS HH trên popup gợi ý tìm kiếm                    Autoacfrtt2344    Hàng thuộc tính auto 1 M    Hàng thuộc tính auto 1 L    Hàng thuộc tính auto 1 XL
+
     [Teardown]    run keywords     close browser
                   ...    AND    run keyword and ignore error      Xoá hàng hoá KV qua API     ${ma_hh}
+
+Check các phương thức thanh toán
+    [Tags]     dev    	KOL-4057
+    Đăng nhập quản lý trên Kiotviet                 ${web_url}          ${account}          ${password}
+    #check thanh toán Tiền mặt bằng số tiền cần TT
+    Tạo hàng hoá tìm kiếm trên MHBH
+     ### check Thanh toán Chuyển khoản
+    Đi đến 'Bán hàng's
+    Tìm mặt hàng trên MHBH                  ${ten_hh}
+    click tuỳ chỉnh hoá đơn
+    Chọn phương thức thanh toán      Chuyển khoản
+    Tính số tiền thừa trả khách     0
+    ### check thanh toán Thẻ
+    Chọn phương thức thanh toán      Thẻ
+    Lấy tổng tiền hàng
+    Tính số tiền thừa trả khách     0
+    # thanh toán tiền mặt
+    Chọn phương thức thanh toán      Tiền mặt
+    Kiểm tra số tiền khách thanh toán
+    Click Thanh toán hoá đơn
+    Đi đến trang 'hoá đơn'
+    Tìm hoá đơn đầu tiên trên mh hoá đơn
+    Kiểm tra số tiền khách đã trả của đơn hàng trên hóa đơn      ${khach_thanh_toan}
+    # #check thanh toán Tiền mặt khách trả nhiều hơn
+    Đi đến 'Bán hàng'
+    Tìm mặt hàng trên MHBH      ${ten_hh}
+    click tuỳ chỉnh hoá đơn
+    Chọn phương thức thanh toán      Tiền mặt
+    Nhập số tiền Khách thanh toán       100000
+    Tính số tiền thừa trả khách         100000
+    # check KH thanh toán 1 phần
+    Nhập số tiền Khách thanh toán       20000
+    Tính số tiền thừa trả khách         20000
+    Click Thanh toán hoá đơn
+    Đi đến trang 'hoá đơn'
+    Tìm hoá đơn đầu tiên trên mh hoá đơn
+    Kiểm tra số tiền khách đã trả của đơn hàng trên hóa đơn      20000
+    [Teardown]    run keywords      Xoá hàng hoá KV qua API       ${ma_hh}    AND    Xoá đơn hàng trên trang hoá đơn qua API     ${ma_hd}    AND    close browser
 
 Tìm khách hàng
     [Tags]    dev    KOL-3762
@@ -210,7 +263,45 @@ Check Tạo đơn thành công
     Kiểm tra ghi chú trên hoá đơn                           đơn hàng automation check ghi chú
     Kiểm tra tổng giá của đơn hàng trên hóa đơn             ${tien_hang}
     [Teardown]     run keywords    close browser    AND    Xoá đơn hàng trên trang hoá đơn qua API      ${ma_hd}
+
 *** Keywords ***
+Kiểm tra kết quả tiền hàng khi nhập hàng hoá theo đơn vị đặc biệt
+    [Arguments]     ${don_vi}
+    FOR    ${i}    IN RANGE     3
+        Lấy tổng tiền hàng
+        ${gia_1_sp}    get text      (${lable_gia_sp_sau_giam_gia})[1]
+        ${gia_1_sp}    remove string      ${gia_1_sp}    ,
+        ${gia_sp}    evaluate    ${gia_1_sp}*${don_vi}
+        ${gia_sp}    convert to integer    ${gia_sp}
+        ${gia_sp}    format price    ${gia_sp}
+        should be equal as strings    ${tien_hang}    ${gia_sp}
+    END
+
+Tính số tiền thừa trả khách
+    [Arguments]    ${khach_thanh_toan}=0
+    ${tong_tien_hang}    Wait Element And Get Text     ${label_tong_tien_hang_hd}
+    ${tong_tien_hang}    remove string     ${tong_tien_hang}    ,
+    ${tien_thua}    evaluate      ${khach_thanh_toan}-${tong_tien_hang}
+    ${tien_thua}    format vnd price     ${tien_thua}
+    ${tien_thua_ui}    wait element and get text     ${label_tien_thua_tra_kh}
+    should be equal as strings     ${tien_thua}    ${tien_thua_ui}
+
+Kiểm tra số tiền khách thanh toán
+    FOR    ${i}    IN RANGE    3
+        ${khach_can_tra}    Wait Element And Get Text      ${label_kh_can_tra}
+        ${khach_thanh_toan}    get value    ${textbox_tien_khach_tt}
+        ${check}    run keyword and return status      should be equal as strings     ${khach_can_tra}    ${khach_thanh_toan}
+        exit for loop if    ${check}
+        sleep    2s
+        run keyword if    '${i}'=='2'  fail     Không lấy được số tiền khách thanh toán
+    END
+    set test variable      ${khach_thanh_toan}
+
+Kiểm tra hh tồn tại
+    [Arguments]      ${product_code}
+    ${pr_id}    Get product ID      ${product_code}
+    run keyword if      '${pr_id}'=='0'    fail      Hàng hoá '${product_code}' chưa được tạo
+
 Lấy tổng tiền hàng
     ${tien_hang}    Wait element and get text    ${label_kh_can_tra}
     set test variable     ${tien_hang}    ${tien_hang}
@@ -349,11 +440,11 @@ Nhập tên hàng hoá cần tìm
     wait element and input text     ${textbox_tim_mat_hang}    ${ten_hang_hoa}
 
 Kiểm tra DS HH trên popup gợi ý tìm kiếm
-    [Arguments]      ${ten_hh}    ${ma_hh}
+    [Arguments]      ${ten_hh}    ${ma_hh}    @{check_msg}
     ${res}    Wait Element And Get Text    ${popup_goi_y_tim_kiem}
     Log    ${res}
     ${lght}    get line count    ${res}
-    should contains    ${res}    Tồn:     ${ten_hh}    ${ma_hh}    #Đặt NCC:    KH đặt:
+    should contains    ${res}    Tồn:     ${ten_hh}    ${ma_hh}    @{check_msg}
 
 Tạo hàng hoá tìm kiếm trên MHBH
     ${ma_hh}     generate random string      6      [LETTERS][NUMBERS]
