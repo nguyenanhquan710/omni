@@ -1,6 +1,6 @@
 *** Variables ***
 ${browser}                  headlesschrome
-${web_url}                  https://autotmdt01.kvpos.com:59923/man/
+${web_url}                  https://autotmdt01.kvpos.com:59924/man/
 ${retry}                    10
 ${retry_interval}           15s
 
@@ -37,15 +37,15 @@ ${sendo_secret_key}         1d16c82e0ad94938ba5f31d2c49ae051
 ${sendo_shop}               KiotvietTest
 
 #Api
-${API_URL}                  https://autotmdt01.kvpos.com:59923/api
+${API_URL}                  https://autotmdt01.kvpos.com:59924/api
 ${BRANCH_ID}                2911
 ${LATESTBRANCH}             LatestBranch_384313_140323
-${URL}                      https://autotmdt01.kvpos.com:59923
+${URL}                      https://autotmdt01.kvpos.com:59924
 ${USER_ADMIN}               admin
 ${USER_ND}                  admin
 ${USER_PASSWORD}            123
 ${RETAILER_NAME}            autotmdt01
-${SALE_API_URL}             https://autotmdt01.kvpos.com:59923/api
+${SALE_API_URL}             https://autotmdt01.kvpos.com:59924/api
 ${PROMO_API}                https://kvpos.com:3209/api
 ${WARRANTY_API}             https://kvpos.com:53310/api
 ${TIMESHEET_API}            https://kvpos.com:55010
