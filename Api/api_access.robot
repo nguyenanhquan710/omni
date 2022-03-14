@@ -250,7 +250,7 @@ Get Request and return body from API by BranchID
      Should Be Equal As Strings    ${resp1.status_code}    200
      Return From Keyword    ${resp1.json()}
 
- Get Request and return body from API by BranchID and UserID
+Get Request and return body from API by BranchID and UserID
       [Arguments]    ${branchid_bybranch}    ${END_POINT}   ${input_username}
       [Timeout]    5 minutes
       FOR    ${time}    IN RANGE    5
