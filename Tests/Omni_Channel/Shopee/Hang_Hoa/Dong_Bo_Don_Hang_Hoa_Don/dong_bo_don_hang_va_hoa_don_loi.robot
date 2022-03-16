@@ -54,6 +54,7 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
 [Shopee] Đồng bộ đơn đặt hàng lỗi khi chưa liên kết hàng hoá giữa sàn và KV của hàng Imei
     [Documentation]    CASE hàng hóa trên sàn chưa liên kết với hàng hoá ở KV
     [Tags]    KOL-1674   shopee   system   dev    important
+    [Setup]      run keyword and ignore error    Tạo Imei ngẫu nhiên cho Hàng hoá Imei qua API      shopeeImeiErorr478     50
     Đăng nhập quản lý trên Kiotviet                                             ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee

@@ -16,6 +16,10 @@ Suite Teardown        Close all browsers
 Test Setup            Check test run condition
 
 *** Test Cases ***
+test4487
+     Tạo đơn đặt hàng trên sàn Tiki                                          ${tiki_shop}                            ${list_SKU_sp_tren_san_1}       ${list_ten_sp_tren_san_1}
+                                                                            ...    ${list_gia_sp_1}                 ${list_so_luong_sp_1}
+    Chờ đến khi đơn hàng tạo thành công                                     ${ma_dh_kv}
 [Tiki] Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - handover to partner
     [Tags]      tiki    create_oder_TIKI_case6     system      dev     important
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
