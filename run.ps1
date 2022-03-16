@@ -48,7 +48,7 @@ ${command3} = "rebot -d "+ $report+"/"+$jobName+"/"+$jobNumber+" -r "+$html_repo
 Write-Host $command3
 Invoke-Expression -Command $command3
 
-${command4} = "java -jar xteam_utilities.jar "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml "+$report+"/"+$jobName+"/"+$jobNumber+"/output.json"
+${command4} = "java -Dstore="+$store +" -Denvironment="+$env +" -Dreport=http://automation-xteam.kvpos.com/vm-test-x-team-win1-2012/X-TEAM/"+$jobName+"/"+$jobNumber+".html -jar xteam_utilities.jar "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml "+$report+"/"+$jobName+"/"+$jobNumber+"/output.json"
 Write-Host $command4
 Invoke-Expression -Command $command4
 
