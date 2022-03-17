@@ -25,7 +25,7 @@ Tìm sản phẩm
     [Documentation]      - Check Chi tiết sản phẩm trong Danh sách kết quả tìm kiếm
                   ...    - Nhập tìm kiếm mã SP/ Tên SP đã bị xóa trên hệ thống
                   ...    - Nhập tìm kiếm mã SP/ Tên SP đã bị ngừng kinh doanh trên hệ thống
-    [Tags]    dev   KOL-3761
+    [Tags]    dev   KOL-3761    pos
     Tạo hàng hoá tìm kiếm trên MHBH
     Đăng nhập quản lý trên Kiotviet                 ${web_url}          ${account}          ${password}
     Đi đến 'Bán hàng'
@@ -57,12 +57,12 @@ Tìm sản phẩm
                   ...    AND    run keyword and ignore error      Xoá hàng hoá KV qua API     ${ma_hh}
 
 Check các phương thức thanh toán
-    [Tags]     dev    	KOL-4057
+    [Tags]     dev    	KOL-4057    pos
     Đăng nhập quản lý trên Kiotviet                 ${web_url}          ${account}          ${password}
     #check thanh toán Tiền mặt bằng số tiền cần TT
     Tạo hàng hoá tìm kiếm trên MHBH
      ### check Thanh toán Chuyển khoản
-    Đi đến 'Bán hàng's
+    Đi đến 'Bán hàng'
     Tìm mặt hàng trên MHBH                  ${ten_hh}
     click tuỳ chỉnh hoá đơn
     Chọn phương thức thanh toán      Chuyển khoản
@@ -95,7 +95,7 @@ Check các phương thức thanh toán
     [Teardown]    run keywords      Xoá hàng hoá KV qua API       ${ma_hh}    AND    Xoá đơn hàng trên trang hoá đơn qua API     ${ma_hd}    AND    close browser
 
 Tìm khách hàng
-    [Tags]    dev    KOL-3762
+    [Tags]    dev    KOL-3762    pos
     Tạo KH qua API
     Đăng nhập quản lý trên Kiotviet                 ${web_url}          ${account}          ${password}
     Đi đến 'Bán hàng'
@@ -110,7 +110,7 @@ Tìm khách hàng
                   ...    AND    run keyword and ignore error      Xoá Kh đã tạo     ${sdt}
 
 Check giảm giá hàng hóa
-    [Tags]    dev    KOL-3763
+    [Tags]    dev    KOL-3763     pos
     Kiểm tra HH đã được tạo     hhMHBH789
     Đăng nhập quản lý trên Kiotviet                     ${web_url}          ${account}          ${password}
     Đi đến 'Bán hàng'
@@ -141,7 +141,7 @@ Check giảm giá hàng hóa
     [Teardown]     close browser
 
 Check giảm giá hoá đơn
-    [Tags]    dev    KOL-3764
+    [Tags]    dev    KOL-3764     pos
     Đăng nhập quản lý trên Kiotviet                 ${web_url}          ${account}          ${password}
     #case 1 Giảm giá theo VNĐ, nhập giảm giá < tổng tiền hàng
     Đi đến 'Bán hàng'
@@ -174,7 +174,7 @@ Check giảm giá hoá đơn
     [Teardown]     close browser
 
 Check giảm giá theo nhóm khách hàng
-    [Tags]    dev    KOL-3765
+    [Tags]    dev    KOL-3765    pos
     Kiểm tra KH và nhóm KH giảm giá theo loại               %      AT nhóm 10%       10        0891558450
     Kiểm tra KH và nhóm KH giảm giá theo loại               VND    AT giam 20k     20000    0894514555
     Đăng nhập quản lý trên Kiotviet                         ${web_url}          ${account}          ${password}
@@ -205,7 +205,7 @@ Check giảm giá theo nhóm khách hàng
     [Teardown]    close browser
 
 Check validate khách hàng khi tạo đơn
-    [Tags]    dev    KOL-3766
+    [Tags]    dev    KOL-3766       pos
     Đăng nhập quản lý trên Kiotviet                         ${web_url}          ${account}          ${password}
     #case 1 "Đơn hàng đang trống"
     Đi đến 'Bán hàng'
@@ -237,7 +237,7 @@ Check validate khách hàng khi tạo đơn
     [Teardown]     close browser
 
 Check Tạo đơn thành công
-    [Tags]    dev    KOL-3767
+    [Tags]    dev    KOL-3767    pos
     Đăng nhập quản lý trên Kiotviet                         ${web_url}          ${account}          ${password}
     #case 1 Tạo đơn không có khách hàng
     Đi đến 'Bán hàng'

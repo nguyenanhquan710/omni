@@ -21,7 +21,7 @@ ${button_tu_van_popup_qc}       //button[text()='Tôi cần tư vấn thêm']
 *** Test Cases ***
 [Lazada] Tạo đơn hàng trạng thái pending về màn hình Chưa xử lý
     [Documentation]    Tạo Đơn hàng trên sàn có trạng thái "pending"/"repacked"     EXPECT: Đơn hàng đồng bộ về trong DS " chưa xử lý "
-    [Tags]      KOL-3842    dev
+    [Tags]      KOL-3842    dev    pos
     Tạo đơn đặt hàng sàn lazada trên KV pos             ${lazada_api_shop_id}       pending
     Đăng nhập quản lý trên Kiotviet                     ${web_url}    ${account}    ${password}
     Đi đến trang 'Chưa xử lý' Pos Online
@@ -30,7 +30,7 @@ ${button_tu_van_popup_qc}       //button[text()='Tôi cần tư vấn thêm']
 
 [Lazada] Tạo đơn hàng trạng thái repacked về màn hình Chưa xử lý
     [Documentation]    Tạo Đơn hàng trên sàn có trạng thái "pending"/"repacked"     EXPECT: Đơn hàng đồng bộ về trong DS " chưa xử lý "
-    [Tags]    KOL-3843      dev
+    [Tags]    KOL-3843      dev    pos
     Tạo đơn đặt hàng sàn lazada trên KV pos             ${lazada_api_shop_id}       repacked
     Đăng nhập quản lý trên Kiotviet                     ${web_url}    ${account}    ${password}
     Đi đến trang 'Chưa xử lý' Pos Online
@@ -39,7 +39,7 @@ ${button_tu_van_popup_qc}       //button[text()='Tôi cần tư vấn thêm']
 
 [Lazada] Thay đổi trạng thái đơn hàng bằng cách đổi trạng thái đơn hàng trên sàn
     [Documentation]    Đơn hàng trong DS 'chưa xử lý' -> chuẩn bị hàng trên sàn (đổi trạng thái đơn hàng) -> đơn hàng ra khỏi DS 'chưa xử lý'
-    [Tags]    KOL-3844      dev
+    [Tags]    KOL-3844      dev    pos
     Tạo đơn đặt hàng sàn lazada trên KV pos          ${lazada_api_shop_id}       repacked
     Đăng nhập quản lý trên Kiotviet                  ${web_url}    ${account}    ${password}
     Kiểm tra đơn hàng đã ở trong DS 'Chưa xử lý'     ${order_id}
@@ -49,7 +49,7 @@ ${button_tu_van_popup_qc}       //button[text()='Tôi cần tư vấn thêm']
 
 [Lazada] Kiểm tra nút 'Chuẩn bị hàng'
     [Documentation]    Chuẩn bị hàng -> đơn hàng chuyển từ tab 'chưa xử lý' sang tab 'đã xử lý'
-    [Tags]    KOL-3845      dev
+    [Tags]    KOL-3845      dev    pos
     Tạo đơn đặt hàng sàn lazada trên KV pos          ${lazada_api_shop_id}       repacked
     Đăng nhập quản lý trên Kiotviet                  ${web_url}    ${account}    ${password}
     Kiểm tra đơn hàng đã ở trong DS 'Chưa xử lý'     ${order_id}
@@ -59,7 +59,7 @@ ${button_tu_van_popup_qc}       //button[text()='Tôi cần tư vấn thêm']
 
 [Lazada] Tạo đơn hàng Đã xử lý
     [Documentation]    Tạo Đơn hàng trên sàn có trạng thái packed/ready_to_ship     EXPECT: Đơn hàng  đồng bộ về trong DS " đã xử lý "
-    [Tags]      KOL-3846    dev
+    [Tags]      KOL-3846    dev    pos
     Tạo đơn đặt hàng sàn lazada trên KV pos     ${lazada_api_shop_id}       packed
     Đăng nhập quản lý trên Kiotviet             ${web_url}    ${account}    ${password}
     Đi đến trang 'Đã xử lý' Pos Online
@@ -68,7 +68,7 @@ ${button_tu_van_popup_qc}       //button[text()='Tôi cần tư vấn thêm']
 
 [Lazada] Kiểm tra điều kiện đơn hàng ra khỏi danh sách "đã xử lý"
     [Documentation]    Tạo đơn hàng có trạng thái "READ_TO_SHIP"   -> đổi trạng thái đơn hàng -> đơn hàng ra khỏi DS "Đã xử lý"
-    [Tags]    KOL-3847      dev
+    [Tags]    KOL-3847      dev    pos
     Tạo đơn đặt hàng sàn lazada trên KV pos         ${lazada_api_shop_id}       ready_to_ship
     Đăng nhập quản lý trên Kiotviet                 ${web_url}    ${account}    ${password}
     Kiểm tra đơn hàng ở trong DS 'Đã xử lý'         ${order_id}
@@ -79,7 +79,7 @@ ${button_tu_van_popup_qc}       //button[text()='Tôi cần tư vấn thêm']
 
 [Lazada] Kiểm tra số lượng của sản phẩm trong đơn hàng
     [Documentation]    Tạo đơn hàng với số lượng 2 có trạng thái "repacked"  -> hiển thị đúng số lượng như đơn trên sàn
-    [Tags]    KOL-3848      dev
+    [Tags]    KOL-3848      dev    pos
     Tạo đơn đặt hàng sàn lazada trên KV pos                 ${lazada_api_shop_id}       repacked
     Đăng nhập quản lý trên Kiotviet                         ${web_url}    ${account}    ${password}
     Đi đến trang 'Chưa xử lý' Pos Online
@@ -89,7 +89,7 @@ ${button_tu_van_popup_qc}       //button[text()='Tôi cần tư vấn thêm']
 
 [Lazada] Kiểm tra cột ngày đặt hàng của đơn hàng
     [Documentation]    Tạo đơn hàng có trạng thái "repacked" -> kiểm tra ngày đặt hàng hiển thị đúng với thời gian đặt hàng trên sàn
-    [Tags]    KOL-3849      dev
+    [Tags]    KOL-3849      dev    pos
     Tạo đơn đặt hàng sàn lazada trên KV pos     ${lazada_api_shop_id}       repacked
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến trang 'Chưa xử lý' Pos Online
@@ -100,7 +100,7 @@ ${button_tu_van_popup_qc}       //button[text()='Tôi cần tư vấn thêm']
 
 [Lazada] Kiểm tra cột tổng đơn hàng
     [Documentation]    Check cột tổng đơn hàng : Hiển thị đúng số tiền (99k) và phương thức thanh toán của đơn hàng là thanh toán khi nhận hàng
-    [Tags]    KOL-3850      dev
+    [Tags]    KOL-3850      dev    pos
     Tạo đơn đặt hàng sàn lazada trên KV pos             ${lazada_api_shop_id}       repacked
     Đăng nhập quản lý trên Kiotviet                     ${web_url}    ${account}    ${password}
     Đi đến trang 'Chưa xử lý' Pos Online
@@ -112,7 +112,7 @@ ${button_tu_van_popup_qc}       //button[text()='Tôi cần tư vấn thêm']
 [Lazada] Kiểm tra cột vận chuyển khi gian hàng có bật các đơn vị vận chuyển
     [Documentation]     1: Tạo đơn hàng trên sàn có trackingcode
     ...                 2: Đơn vị vận chuyển là dropshipping
-    [Tags]    KOL-3851      dev
+    [Tags]    KOL-3851      dev    pos
     Tạo đơn đặt hàng sàn lazada trên KV pos              ${lazada_api_shop_id}       repacked
     Đăng nhập quản lý trên Kiotviet                      ${web_url}    ${account}    ${password}
     Đi đến trang 'Chưa xử lý' Pos Online
@@ -124,7 +124,7 @@ ${button_tu_van_popup_qc}       //button[text()='Tôi cần tư vấn thêm']
     [Documentation]     User được phân quyền tại chi nhánh
     ...                 1: 2 kết nối shopee 1 và shopee 2 ; shopee 1 : chi nhánh 1 , Shopee2 : Chi  nhánh 2
     ...                 2: User A có quyền xem hóa đơn tại chi nhánh 1 + chi nhánh 2
-    [Tags]     KOL-3852     dev
+    [Tags]     KOL-3852     dev    pos
     Tạo đơn đặt hàng sàn lazada trên KV pos     ${lazada_api_shop_id_chi_nhanh_A}       ready_to_ship
     Đăng nhập quản lý trên Kiotviet             ${web_url}    ${account}    ${password}
     Đi đến trang 'Đã xử lý' Pos Online
@@ -138,7 +138,7 @@ ${button_tu_van_popup_qc}       //button[text()='Tôi cần tư vấn thêm']
     [Documentation]     User được phân quyền tại chi nhánh
     ...                 1: 2 kết nối shop 1 và shop 2 ; shop 1 : chi nhánh 1 , Shop2 : Chi  nhánh 2
     ...                 2: User A có quyền xem hóa đơn tại chi nhánh 1
-    [Tags]      KOL-3840        dev
+    [Tags]      KOL-3840        dev    pos
     Tạo đơn đặt hàng sàn lazada trên KV pos                     ${lazada_api_shop_id}       ready_to_ship
     Đăng nhập quản lý trên Kiotviet                             ${web_url}      ${account}    ${password}
     Tạo người dùng mới                                          Nguyễn Anh Quân          userTestA
@@ -161,7 +161,7 @@ ${button_tu_van_popup_qc}       //button[text()='Tôi cần tư vấn thêm']
     [Documentation]     User được phân quyền tại chi nhánh
     ...                 1: 2 kết nối shopee 1 và shopee 2 ; shopee 1 : chi nhánh 1 , Shopee2 : Chi  nhánh 2
     ...                 2: User A ko có quyền xem hóa đơn
-    [Tags]     KOL-3853     dev
+    [Tags]     KOL-3853     dev    pos
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}      ${account}    ${password}
     Tạo người dùng mới                                                      Nguyễn Anh Quân          userTestA
     Đi đến 'Quản lý người dùng'
@@ -180,7 +180,7 @@ ${button_tu_van_popup_qc}       //button[text()='Tôi cần tư vấn thêm']
     ...                 1: 2 kết nối shop 1 và shop 2 ; shop 1 : chi nhánh 1 , Shop2 : Chi  nhánh 2
     ...                 2: User A có quyền xem hóa đơn tại chi nhánh 1
     ...                 3. update quyền cho user A xem hóa đơn tại chi nhánh 2
-    [Tags]     KOL-3802     dev
+    [Tags]     KOL-3802     dev     pos
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}      ${account}    ${password}
     Tạo người dùng mới                                                      Nguyễn Anh Quân          userTestA
     Đi đến 'Quản lý người dùng'
