@@ -32,6 +32,7 @@ ${ten_san_pham_tren_san_case_Imei}                      tất chân cho bé nam
 [Shopee] Tạo đơn đặt hàng trên sàn Shopee với hàng Imei
     [Documentation]    Tạo đơn đặt hàng trên sàn shopee với sản phẩm đã liên kết với hàng của KV
     [Tags]    KOL-1680   shopee   system   dev   important
+    [Setup]     run keyword and ignore error    Tạo Imei ngẫu nhiên cho Hàng hoá Imei qua API    hangimei4788    10
     Đăng nhập quản lý trên Kiotviet                                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
@@ -55,7 +56,7 @@ ${ten_san_pham_tren_san_case_Imei}                      tất chân cho bé nam
     [Teardown]    Run keywords
     ...     Log skip test condition
     ...     AND
-    ...     Delete order frm Order code       ${ma_dh_kv}
+    ...     run keyword and ignore error    Xoá đơn hàng trên trang hoá đơn qua API       ${ma_dh_kv}
     ...     AND
     ...     Close browser
 

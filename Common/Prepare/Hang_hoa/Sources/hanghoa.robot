@@ -13,6 +13,35 @@ Resource          ../../../../Api/api_thietlapgia.robot
 Resource          ../../../../Api/api_danhmuc_thuoc.robot
 
 *** Keywords ***
+Tạo Imei ngẫu nhiên cho Hàng hoá Imei qua API
+    [Arguments]      ${ma_hh}    ${so_luong_imei}
+    ${product_id}    Get product ID     ${ma_hh}
+    ${productname}    ${baseprice}    get product name and price frm api     ${ma_hh}
+    ${bill_price}     evaluate      ${baseprice}*${so_luong_imei}
+    ${bill_price}    convert to integer     ${bill_price}
+    # tạo mã Imei ngẫu nhiên
+    @{list_imei}    create list
+    FOR    ${i}     IN RANGE      ${so_luong_imei}
+        ${imei}    generate random string     8    [LETTERS][NUMBERS]
+        ${imei}    convert to string     ${imei}
+        append to list     ${list_imei}    ${imei}
+    END
+    log     ${list_imei}
+    ${list_imei_str}    convert list to string      ${list_imei}
+    LOG     ${list_imei_str}
+    ${data}    set variable      { "PurchaseOrder": { "Uuid": "79e3bd84-73dc-45ba-ab96-ad8e9a41f382", "PurchaseOrderDetails": [ { "ProductId": ${product_id}, "ConversionValue": 1, "Product": { "Name": "${productname}", "Code": "${ma_hh}", "IsLotSerialControl": true, "IsBatchExpireControl": false, "ProductShelvesStr": "", "OnHand": 124, "Reserved": 0, "ActualReserved": 0 }, "ProductName": "${productname}", "ProductCode": "${ma_hh}", "Description": "", "BasePrice": ${baseprice}, "Price": ${baseprice}, "priceAfterDiscount": ${baseprice}, "Quantity": ${so_luong_imei}, "ShowUnit": false, "ListProductUnit": [ { "Id": ${product_id}, "Unit": "", "Code": "${ma_hh}", "Conversion": 0, "MasterUnitId": 0 } ], "Units": [ { "Id": ${product_id}, "Unit": "", "Code": "${ma_hh}", "Conversion": 0, "MasterUnitId": 0 } ], "Unit": "", "SelectedUnit": ${product_id}, "OnOrder": 0, "ProductBatchExpires": [], "ListProductSerialHavingTrans": [], "ListProductBatchExpireHavingTrans": [], "tabIndex": 100, "ViewIndex": 1, "TotalValue": null, "Discount": null, "SerialNumbers": "${list_imei_str}", "allSuggestSerial": [], "Allocation": 0, "AllocationSuppliers": 0, "AllocationThirdParty": 0, "OrderByNumber": 0 } ], "UserId": 20902, "CompareUserId": 20902, "User": { "id": 20902, "username": "admin", "givenName": "autotmdt01", "Id": 20902, "UserName": "admin", "GivenName": "autotmdt01", "IsAdmin": true, "IsLimitedByTrans": false, "IsShowSumRow": true, "Theme": null, "Language": null }, "Description": "", "CompareSupplierId": 0, "SubTotal": 180000, "Branch": { "id": 2911, "name": "autotmdt01", "Id": 2911, "Name": "autotmdt01", "Address": "2018_2019", "LocationName": "Hà Nội - Quận Hoàn Kiếm", "WardName": "Phường Trần Hưng Đạo", "ContactNumber": "0986789098", "SubContactNumber": null, "GmbStatus": 1 }, "Status": 1, "StatusValue": "Phiếu tạm", "CompareStatusValue": "Phiếu tạm", "Discount": 0, "CompareDiscount": 0, "DiscountRatio": 0, "Id": 0, "UpdatePurchaseId": 0, "Account": {}, "Total": ${bill_price}, "TotalQuantity": ${so_luong_imei}, "ExpensesOthersTitle": "", "ExpensesOthersRtpTitle": "", "PurchaseOrderExpensesOthers": [], "PurchaseOrderExpensesOthersRs": [], "PurchaseOrderExpensesOthersRtp": [], "PurchasePayments": [], "ExReturnSuppliers": 0, "ExReturnThirdParty": 0, "PaidAmount": 0, "PayingAmount": 0, "ChangeAmount": -${bill_price}, "paymentMethod": "", "BalanceDue": ${bill_price}, "DepositReturn": ${bill_price}, "OriginTotal": ${bill_price}, "PricebookDetail": [], "paymentMethodObj": null, "paymentReturnType": 0, "BranchId": ${BRANCH_ID} }, "PurchaseOrderLargeData": null, "Complete": true, "CopyFrom": 0, "PricebookDetail": [], "IsFinalizedOS": false }
+    log    ${data}
+    ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
+    Create Session    ali    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1
+    ${resp1}=    Post Request    ali    /api/purchaseOrders    data=${data}     headers=${headers1}
+    Log    ${resp1.request.body}
+    Log    ${resp1.json()}
+    log    ${resp1.status_code}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    ${ma_nhap_hang}    get value from json       ${resp1.json()}    CompareCode
+    Log to Console    ${resp1.json()}
+    [Return]     ${ma_nhap_hang}[0]
+
 Import product
     [Arguments]    ${ma_pn}    ${sp_id}    ${gia_nhap}    ${so_luong}    ${ui_ncc_code}
     ${jsonpath_ncc_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${ui_ncc_code}
