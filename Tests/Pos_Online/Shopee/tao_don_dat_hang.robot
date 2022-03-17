@@ -31,7 +31,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
 *** Test Cases ***
 [Shopee] Tạo đơn hàng Chưa xử lý
     [Documentation]    Tạo Đơn hàng trên sàn có trạng thái " READ_TO_SHIP "  (Chưa có tracking_no )    EXPECT: Đơn hàng  0001MH  đồmh bộ về trong DS " chưa xử lý "
-    [Tags]      KOL-3857        dev
+    [Tags]      KOL-3857        dev    pos
     Tạo đơn đặt hàng sàn shopee trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
     Đăng nhập quản lý trên Kiotviet             ${web_url}    ${account}    ${password}
     Đi đến trang 'Chưa xử lý' Pos Online
@@ -40,7 +40,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
 
 [Shopee] Đơn hàng có trạng thái UNPAID trên sàn không đồng bộ về DS "chưa xử lý"
     [Documentation]    Tạo đơn hàng trên sàn có trạng thái UNPAID (chưa cập nhật trạng thái)        EXPECT: Đơn hàng không đồng bộ về DS "chưa xử lý"
-    [Tags]    KOL-3858      dev
+    [Tags]    KOL-3858      dev    pos
     Tạo đơn hàng có trạng thái UNPAID trên sàn Shopee Pos Online    ${shopee_shop}    ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}      ${account}      ${password}
     Kiểm tra đơn hàng không ở trong DS 'Chưa xử lý'                 ${order_sn}
@@ -48,7 +48,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
 
 [Shopee] Thay đổi trạng thái đơn hàng bằng cách hủy đơn hàng trên sàn shopee
     [Documentation]    Đơn hàng trong DS 'Chưa xử lý' -> Hủy đơn hàng trên sàn -> Đơn hàng ra khỏi DS 'Chưa xử lý'
-    [Tags]    KOL-3859      dev
+    [Tags]    KOL-3859      dev    pos
     Tạo đơn đặt hàng sàn shopee trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
     Đăng nhập quản lý trên Kiotviet             ${web_url}    ${account}    ${password}
     Kiểm tra đơn hàng đã ở trong DS 'Chưa xử lý'      ${order_sn}
@@ -58,7 +58,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
 
 [Shopee] Thay đổi trạng thái đơn hàng bằng cách đổi trạng thái đơn hàng trên sàn shopee
     [Documentation]    Đơn hàng trong DS 'chưa xử lý' -> chuẩn bị hàng trên sàn (đổi trạng thái đơn hàng) -> đơn hàng ra khỏi DS 'chưa xử lý'
-    [Tags]    KOL-3860      dev
+    [Tags]    KOL-3860      dev    pos
     Tạo đơn đặt hàng sàn shopee trên KV pos          ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
     Đăng nhập quản lý trên Kiotviet                  ${web_url}    ${account}    ${password}
     Kiểm tra đơn hàng đã ở trong DS 'Chưa xử lý'     ${order_sn}
@@ -68,7 +68,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
 
 [Shopee] Kiểm tra nút 'Chuẩn bị hàng'
     [Documentation]    Chuẩn bị hàng -> đơn hàng chuyển từ tab 'chưa xử lý' sang tab 'đã xử lý'
-    [Tags]    KOL-3861      dev
+    [Tags]    KOL-3861      dev    pos
     Tạo đơn đặt hàng sàn shopee trên KV pos         ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
     Đăng nhập quản lý trên Kiotviet                 ${web_url}    ${account}    ${password}
     Kiểm tra đơn hàng đã ở trong DS 'Chưa xử lý'    ${order_sn}
@@ -78,7 +78,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
 
 [Shopee] Kiểm tra nút 'Hủy đơn hàng'
     [Documentation]    Hủy đơn hàng -> đơn hàng ra khỏi DS 'chưa xử lý'-> hiển thị trong tab 'đã hủy' trên sàn shopee
-    [Tags]    KOL-3862      dev
+    [Tags]    KOL-3862      dev    pos
     Tạo đơn đặt hàng sàn shopee trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
     Đăng nhập quản lý trên Kiotviet             ${web_url}    ${account}    ${password}
     Kiểm tra đơn hàng đã ở trong DS 'Chưa xử lý'     ${order_sn}
@@ -89,7 +89,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
 
 [Shopee] Tạo đơn hàng Đã xử lý
     [Documentation]    Tạo Đơn hàng trên sàn có trạng thái " READ_TO_SHIP "  + có tracking_no     EXPECT: Đơn hàng  0001MH  đồmh bộ về trong DS " đã xử lý "
-    [Tags]      KOL-3863        dev
+    [Tags]      KOL-3863        dev    pos
     Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
     Đăng nhập quản lý trên Kiotviet                           ${web_url}    ${account}    ${password}
     Đi đến trang 'Đã xử lý' Pos Online
@@ -100,7 +100,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
     [Documentation]    Tạo Đơn hàng có 3 hàng hóa trên sàn có trạng thái " READ_TO_SHIP "  + ko có tracking_no     EXPECT: Hiển thị ra danh sách 2 hàng và 'xem thêm' trong DS " chưa xử lý "
           ...          EXPECT: Hiển thị ra danh sách 2 hàng và 'xem thêm' trong DS " chưa xử lý "
           ...          Click vào xem thêm sẽ show ra hàng hóa còn lại
-    [Tags]      KOL-3864        dev
+    [Tags]      KOL-3864        dev    pos
     Tạo đơn đặt hàng sàn shopee trên KV pos     ${shopee_shop}      ${list_SKU_sp_tren_san}     ${list_so_luong_sp_tren_san}   ${list_gia_sp_tren_san}    READY_TO_SHIP
     Đăng nhập quản lý trên Kiotviet             ${web_url}    ${account}    ${password}
     Đi đến trang 'Chưa xử lý' Pos Online
@@ -110,7 +110,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
 
 [Shopee] Kiểm tra điều kiện đơn hàng ra khỏi danh sách "đã xử lý"
     [Documentation]    Tạo đơn hàng có trạng thái "READ_TO_SHIP"  + có tracking_no -> chuẩn bị hàng trên sàn (SHIPPED) -> đơn hàng ra khỏi DS "Đã xử lý"
-    [Tags]    KOL-3865      dev
+    [Tags]    KOL-3865      dev    pos
     Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
     Đăng nhập quản lý trên Kiotviet                           ${web_url}    ${account}    ${password}
     Cập nhật trạng thái đơn hàng                              ${order_sn}    SHIPPED
@@ -119,7 +119,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
 
 [Shopee] Kiểm tra số lượng của sản phẩm trong đơn hàng
     [Documentation]    Tạo đơn hàng với số lượng 1 có trạng thái "READ_TO_SHIP"  + có tracking_no -> chuẩn bị hàng trên sàn (SHIPPED) -> hiển thị đúng số lượng như đơn trên sàn
-    [Tags]    KOL-3866      dev
+    [Tags]    KOL-3866      dev    pos
     Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
     Đăng nhập quản lý trên Kiotviet                           ${web_url}    ${account}    ${password}
     Cập nhật trạng thái đơn hàng                              ${order_sn}    SHIPPED
@@ -130,7 +130,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
 
 [Shopee] Kiểm tra cột ngày đặt hàng của đơn hàng
     [Documentation]    Tạo đơn hàng với số lượng 1 có trạng thái "READ_TO_SHIP"  + có tracking_no
-    [Tags]    KOL-3867      dev
+    [Tags]    KOL-3867      dev    pos
     Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
     Cập nhật trạng thái đơn hàng                              ${order_sn}    SHIPPED
     Lấy chi tiết thông tin trạng thái đơn hàng                ${order_sn}
@@ -143,7 +143,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
 [Shopee] Kiểm tra cột tổng đơn hàng
     [Documentation]    Tạo đơn hàng với số lượng 1 có trạng thái "READ_TO_SHIP"  + có tracking_no
     ...                Check cột tổng đơn hàng : Hiển thị đúng số tiền (50k) và phương thức thanh toán của đơn hàng là thanh toán khi nhận hàng
-    [Tags]    KOL-3868      dev
+    [Tags]    KOL-3868      dev    pos
     Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
     Cập nhật trạng thái đơn hàng                              ${order_sn}    SHIPPED
     Đăng nhập quản lý trên Kiotviet                           ${web_url}    ${account}    ${password}
@@ -154,7 +154,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
 [Shopee] Kiểm tra cột vận chuyển khi gian hàng có bật các đơn vị vận chuyển
     [Documentation]     1: Tạo đơn hàng có id: 0001MH trên sàn có trackingno
     ...                 2: Đơn vị vận chuyển là Shopee Express
-    [Tags]    KOL-3869      dev
+    [Tags]    KOL-3869      dev    pos
     Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
     Đăng nhập quản lý trên Kiotviet                           ${web_url}    ${account}    ${password}
     Đi đến trang 'Đã xử lý' Pos Online
@@ -166,7 +166,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
     [Documentation]     User được phân quyền tại chi nhánh
     ...                 1: 2 kết nối shopee 1 và shopee 2 ; shopee 1 : chi nhánh 1 , Shopee2 : Chi  nhánh 2
     ...                 2: User A có quyền xem hóa đơn tại chi nhánh 1 + chi nhánh 2
-    [Tags]    KOL-3870      dev
+    [Tags]    KOL-3870      dev    pos
     Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
     Đăng nhập quản lý trên Kiotviet                           ${web_url}    ${account}    ${password}
     Đi đến trang 'Đã xử lý' Pos Online
@@ -180,7 +180,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
     [Documentation]     User được phân quyền tại chi nhánh
     ...                 1: 2 kết nối shopee 1 và shopee 2 ; shopee 1 : chi nhánh 1 , Shopee2 : Chi  nhánh 2
     ...                 2: User A có quyền xem hóa đơn tại chi nhánh 1
-    [Tags]     KOL-3871     dev
+    [Tags]     KOL-3871     dev    pos
     Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
     Đăng nhập quản lý trên Kiotviet                           ${web_url}      ${account}    ${password}
     Tạo người dùng mới                                        Nguyễn Anh Quân          userTestA
@@ -203,7 +203,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
     [Documentation]     User được phân quyền tại chi nhánh
     ...                 1: 2 kết nối shopee 1 và shopee 2 ; shopee 1 : chi nhánh 1 , Shopee2 : Chi  nhánh 2
     ...                 2: User A ko có quyền xem hóa đơn
-    [Tags]     KOL-3872     dev
+    [Tags]     KOL-3872     dev    pos
     Đăng nhập quản lý trên Kiotviet                                        ${web_url}      ${account}    ${password}
     Tạo người dùng mới                                                     Nguyễn Anh Quân          userTestA
     Đi đến 'Quản lý người dùng'
@@ -222,7 +222,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
     ...                 1: 2 kết nối shopee 1 và shopee 2 ; shopee 1 : chi nhánh 1 , Shopee2 : Chi  nhánh 2
     ...                 2: User A có quyền xem hóa đơn tại chi nhánh 1
     ...                 3. update quyền cho user A xem hóa đơn tại chi nhánh 2
-    [Tags]     KOL-3873     dev
+    [Tags]     KOL-3873     dev    pos
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}      ${account}    ${password}
     Tạo người dùng mới                                                      Nguyễn Anh Quân          userTestA
     Đi đến 'Quản lý người dùng'
@@ -260,7 +260,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
 
 [Shopee] Test đơn hàng có trạng thái SHIPPED
     [Documentation]    Tạo 1 đơn hàng trạng thái READY_TO_SHIP -> Chuyển trạng thái "SHIPPED" -> Đơn hàng vào tab Đang giao
-    [Tags]    KOL-3874      dev
+    [Tags]    KOL-3874      dev    pos
     Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
     Cập nhật trạng thái đơn hàng                              ${order_sn}    SHIPPED
     Đăng nhập quản lý trên Kiotviet                           ${web_url}    ${account}    ${password}
@@ -271,7 +271,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
 
 [Shopee] Test đơn hàng có trạng thái TO_CONFIRM
     [Documentation]    Tạo 1 đơn hàng trạng thái READY_TO_SHIP -> Chuyển trạng thái "TO_CONFIRM" -> Đơn hàng vào tab Đang giao
-    [Tags]    KOL-3890      dev
+    [Tags]    KOL-3890      dev    pos
     Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
     Cập nhật trạng thái đơn hàng                              ${order_sn}    TO_CONFIRM_RECEIVE
     Đăng nhập quản lý trên Kiotviet                           ${web_url}    ${account}    ${password}
@@ -282,7 +282,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
 
 [Shopee] Kiểm tra đơn hàng có trạng thái COMPLETE + LOGISTIC DELIVERY DONE
     [Documentation]    Tạo 1 đơn hàng trạng thái READY_TO_SHIP -> Chuyển trạng thái "SHIPPED" -> Chuyển trạng thái sang COMPLETE -> Đơn hàng ra khỏi tab Đang giao
-    [Tags]    KOL-3875      dev
+    [Tags]    KOL-3875      dev    pos
     Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
     Cập nhật trạng thái đơn hàng                              ${order_sn}    SHIPPED
     Đăng nhập quản lý trên Kiotviet                           ${web_url}    ${account}    ${password}
@@ -296,7 +296,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
 
 [Shopee] Kiểm tra đơn hàng có trạng thái CANCELED + LOGISTIC DELIVERY FAILD
     [Documentation]    Tạo 1 đơn hàng trạng thái READY_TO_SHIP -> Chuyển trạng thái "SHIPPED" -> Chuyển trạng thái sang CANCELED -> Đơn hàng ra khỏi tab Đang giao
-    [Tags]    KOL-3876      dev
+    [Tags]    KOL-3876      dev    pos
     Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
     Cập nhật trạng thái đơn hàng                              ${order_sn}    SHIPPED
     Đăng nhập quản lý trên Kiotviet                           ${web_url}    ${account}    ${password}
@@ -309,7 +309,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
 
 [Shopee] Kiểm tra nút thông tin vận chuyển tab 'Đang giao'
     [Documentation]    Click vào thông tin vận chuyển -> Hiển thi ra thông tin vận chuyển trên sàn
-    [Tags]    KOL-3877      dev
+    [Tags]    KOL-3877      dev    pos
     Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
     Cập nhật trạng thái đơn hàng                              ${order_sn}    SHIPPED
     Đăng nhập quản lý trên Kiotviet                           ${web_url}    ${account}    ${password}
@@ -320,7 +320,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
 
 [Shopee] Test điều kiện vào màn hình 'Đơn Hủy' với đơn hàng không có trackingNo
     [Documentation]    Tạo đơn đặt hàng READY_TO_SHIP + không có trackingno -> Hủy đơn hàng trên sàn
-    [Tags]    KOL-3878      dev
+    [Tags]    KOL-3878      dev    pos
     Tạo đơn đặt hàng sàn shopee trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
     Cập nhật trạng thái đơn hàng                ${order_sn}     IN_CANCEL
     Post Webhook trạng thái đơn                 ${shopee_shop}     ${order_sn}     IN_CANCEL
@@ -330,7 +330,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
 
 [Shopee] Test điều kiện vào màn hình 'Đơn Hủy' với đơn hàng có trackingNo
     [Documentation]    Tạo đơn đặt hàng READY_TO_SHIP + có trackingno -> Hủy đơn hàng trên sàn
-    [Tags]    KOL-3891      dev
+    [Tags]    KOL-3891      dev    pos
     Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
     Cập nhật trạng thái đơn hàng                              ${order_sn}     IN_CANCEL
     Post Webhook trạng thái đơn                               ${shopee_shop}     ${order_sn}     IN_CANCEL
@@ -340,7 +340,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
 
 [Shopee] Test thao tác " Đồng ý " hủy đơn hàng trên POS Online
     [Documentation]    Tạo đơn đặt hàng READY_TO_SHIP + có trackingno -> Hủy đơn hàng trên sàn -> Đồng ý hủy
-    [Tags]    KOL-3879      dev
+    [Tags]    KOL-3879      dev    pos
     Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
     Cập nhật trạng thái đơn hàng                              ${order_sn}     IN_CANCEL
     Post Webhook trạng thái đơn                               ${shopee_shop}     ${order_sn}     IN_CANCEL
@@ -350,7 +350,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
 
 [Shopee] Test thao tác không đồng ý hủy đơn hàng trên POS Online
     [Documentation]    Tạo đơn đặt hàng READY_TO_SHIP + có trackingno -> Hủy đơn hàng trên sàn -> không đồng ý hủy
-    [Tags]    KOL-3880      dev
+    [Tags]    KOL-3880      dev    pos
     Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
     Cập nhật trạng thái đơn hàng                              ${order_sn}     IN_CANCEL
     Post Webhook trạng thái đơn                               ${shopee_shop}     ${order_sn}     IN_CANCEL
@@ -360,7 +360,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
 
 [Shopee] Test thao tác từ chối hủy đơn hàng không có trackingNo trên POS Online
     [Documentation]    Tạo đơn đặt hàng READY_TO_SHIP + ko có trackingno -> Hủy đơn hàng trên sàn -> từ chối hủy -> đơn hàng chuyển sang tab Chưa xử lý
-    [Tags]    KOL-3881      dev
+    [Tags]    KOL-3881      dev    pos
     Tạo đơn đặt hàng sàn shopee trên KV pos     ${shopee_shop}      ${list_SKU_sp_tren_san}     ${list_so_luong_sp_tren_san}   ${list_gia_sp_tren_san}    READY_TO_SHIP
     Cập nhật trạng thái đơn hàng                ${order_sn}     IN_CANCEL
     Post Webhook trạng thái đơn                 ${shopee_shop}     ${order_sn}     IN_CANCEL
@@ -370,7 +370,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
 
 [Shopee] Test thao tác từ chối hủy đơn hàng có trackingNo trên POS Online
     [Documentation]    Tạo đơn đặt hàng READY_TO_SHIP + có trackingno -> Hủy đơn hàng trên sàn -> từ chối hủy -> đơn hàng chuyển sang tab Chưa xử lý
-    [Tags]    KOL-3882      dev
+    [Tags]    KOL-3882      dev    pos
     Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
     Cập nhật trạng thái đơn hàng                              ${order_sn}     IN_CANCEL
     Post Webhook trạng thái đơn                               ${shopee_shop}     ${order_sn}     IN_CANCEL
@@ -380,7 +380,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
 
 [Shopee] Check phân quyền user có quyền xem tab 'trả hàng hoàn tiền'
     [Documentation]     đăng nhập user  có phân quyền Giao dịch > Trả hàng > Xem DS. => Hiên thị tab trả hàng / hoàn tiền
-    [Tags]    KOL-3883      dev
+    [Tags]    KOL-3883      dev    pos
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến trang 'Dashboard Pos Online'
     wait until page finish loading
@@ -390,7 +390,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
 
 [Shopee] Check phân quyền user không có quyền xem tab 'trả hàng hoàn tiền'
     [Documentation]     đăng nhập user không có phân quyền Giao dịch > Trả hàng > Xem DS. => Không hiên thị tab trả hàng / hoàn tiền
-    [Tags]    KOL-3884      dev
+    [Tags]    KOL-3884      dev    pos
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}      ${account}    ${password}
     Tạo người dùng mới                                                      Nguyễn Anh Quân          userTestA
     Đi đến 'Quản lý người dùng'
@@ -408,7 +408,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
     [Documentation]     Đăng nhập user có quyền
     ...                 Giao dịch > Trả hàng > xem danh sách
     ...                 Giao dịch > Trả hàng > Thêm mới
-    [Tags]    KOL-3885      dev
+    [Tags]    KOL-3885      dev    pos
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}      ${account}    ${password}
     Tạo người dùng mới                                                      Nguyễn Anh Quân          userTestA
     Đi đến 'Quản lý người dùng'
@@ -427,7 +427,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
     ...                 Giao dịch > Trả hàng > xem danh sách
     ...                 Đăng nhập user không có quyền
     ...                 Giao dịch > Trả hàng > Thêm mới
-    [Tags]    KOL-3886          dev
+    [Tags]    KOL-3886          dev    pos
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}      ${account}    ${password}
     Tạo người dùng mới                                                      Nguyễn Anh Quân          userTestA
     Đi đến 'Quản lý người dùng'
@@ -448,7 +448,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
     ...     Title: Xác nhận yêu cầu trả hàng/hoàn tiền
     ...     Nội dung: Việc xác nhận yêu cầu của người mua có thể sẽ gây ảnh hưởng đến chỉ số Hiệu Quả Hoạt Động của shop. Bạn có chắc chắn muốn xác nhận?
     ...     Button : Hủy bỏ , xác nhận "
-    [Tags]    KOL-3887      dev
+    [Tags]    KOL-3887      dev    pos
     Tạo đơn hàng return sàn Shopee Pos Online                               ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}     READY_TO_SHIP       ${shopee_api_partner_id}
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}      ${account}    ${password}
     Đi đến trang 'Trả hàng hoàn tiền' Pos Online
@@ -460,7 +460,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
     [Documentation]    "1. click xác nhận
     ...                 2. click [Hủy bỏ] trong popup "
     ...                 Đóng pop-up, không xử lý gì thêm
-    [Tags]    KOL-3892      dev
+    [Tags]    KOL-3892      dev    pos
     Tạo đơn hàng return sàn Shopee Pos Online           ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}     READY_TO_SHIP       ${shopee_api_partner_id}
     Đăng nhập quản lý trên Kiotviet                     ${web_url}      ${account}    ${password}
     Đi đến trang 'Trả hàng hoàn tiền' Pos Online

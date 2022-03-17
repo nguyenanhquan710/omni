@@ -1,0 +1,51 @@
+*** Variables ***
+${browser}                  headlesschrome
+${web_url}                  https://autotmdt01.kvpos.com:59923/man/
+${retry}                    10
+${retry_interval}           15s
+
+#KV
+${account}                  admin
+${password}                 123
+
+#Shopee Shop
+${ban_hang_shopee}          https://banhang.test-stable.shopee.vn/
+${shopee_shop}              Platform SANDBOX 3218 240f8e7da4611a92a8f6
+${shopee_api_endpoint}      https://partner.test-stable.shopeemobile.com
+${shopee_api_partner_id}    1004710
+${shopee_api_secret_key}    c57f4ad73458d5b0ecf006c1847ecb714e4faf45c308602031f430e801c70e09
+${shopee_api_shop_id}       2962
+
+#Lazada Shop
+${lazada_api_endpoint}      https://api.lazada.vn/rest
+${lazada_access_token}      50000700f32Bk5nraaagYfowgSSi7ijUhKxVGoHOmvlq1eb940eezFlxODB3chy
+${lazada_app_key}           101343
+${lazada_sign_method}       sha256
+${lazada_secret_key}        fq3PbbVkM8dGjPTUewuTBRCWAlO1yuql
+${lazada_shop}              QUẦN ÁO BABY
+${lazada_api_shop_id}       200165964007
+
+#Tiki Shop
+${tiki_api_endpoint}        https://api.tiki.vn
+${tiki_bearer_token}        3D_nycPYB6LupErp0roGD_rJQdJYNIjYUBhj-j-afJA.YsPmGItYUfCCBkIBjIZ292ydjn2n98OhfgSAjVtS76Y
+${tiki_shop}                KiotViet
+
+#Sendo Shop
+${sendo_api_endpoint}       https://open.sendo.vn
+${sendo_shop_key}           4fae271f909940dcb81c570cdbc34f56
+${sendo_secret_key}         1d16c82e0ad94938ba5f31d2c49ae051
+${sendo_shop}               KiotvietTest
+
+#Api
+${API_URL}                  https://autotmdt01.kvpos.com:59923/api
+${BRANCH_ID}                2911
+${LATESTBRANCH}             LatestBranch_384313_140323
+${URL}                      https://autotmdt01.kvpos.com:59923
+${USER_ADMIN}               admin
+${USER_ND}                  admin
+${USER_PASSWORD}            123
+${RETAILER_NAME}            autotmdt01
+${SALE_API_URL}             https://autotmdt01.kvpos.com:59923/api
+${PROMO_API}                https://kvpos.com:3209/api
+${WARRANTY_API}             https://kvpos.com:53310/api
+${TIMESHEET_API}            https://kvpos.com:55010
