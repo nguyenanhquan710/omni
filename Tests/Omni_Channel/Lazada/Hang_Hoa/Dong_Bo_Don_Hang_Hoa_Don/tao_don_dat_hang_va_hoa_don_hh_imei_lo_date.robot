@@ -39,6 +39,7 @@ Test Teardown         Run keywords
 [Lazada] Tạo hoá đơn Imei ready_to_ship - shipped -shipped_back_success
     [Tags]     KOL-1715  lazada    quick      system    dev     important
     [Documentation]    NOTE: hàng Imei lô date không xoá dc hoá đơn và đơn hàng nếu trạng thái cuối của hoá đơn là "Đã chuyển hoàn" vì hàng đã trả lại kho
+    [Setup]      Tạo Imei ngẫu nhiên cho Hàng hoá Imei qua API      ImeiLZDcreatedInvoice14      10
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
