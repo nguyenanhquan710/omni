@@ -43,7 +43,7 @@ ${button_tu_van_popup_qc}       //button[text()='Tôi cần tư vấn thêm']
     Tạo đơn đặt hàng sàn lazada trên KV pos          ${lazada_api_shop_id}       repacked
     Đăng nhập quản lý trên Kiotviet                  ${web_url}    ${account}    ${password}
     Kiểm tra đơn hàng đã ở trong DS 'Chưa xử lý'     ${order_id}
-    Cập nhật trạng thái đơn hàng lazada              ${lazada_api_shop_id}     ${order_id}      ready_to_ship
+    Cập nhật trạng thái đơn hàng lazada              ${lazada_api_shop_id}     ${order_id}      packed
     Kiểm tra đơn hàng không ở trong DS 'Chưa xử lý'  ${order_id}
     [Teardown]     close all browsers
 
@@ -66,12 +66,14 @@ ${button_tu_van_popup_qc}       //button[text()='Tôi cần tư vấn thêm']
     Kiểm tra đơn hàng ở trong DS 'Đã xử lý'     ${order_id}
     [Teardown]    close all browsers
 
-[Lazada] Kiểm tra điều kiện đơn hàng ra khỏi danh sách "đã xử lý"
+[Lazada] Kiểm tra điều kiện đơn hàng ra khỏi danh sách Đã xử lý
     [Documentation]    Tạo đơn hàng có trạng thái "READ_TO_SHIP"   -> đổi trạng thái đơn hàng -> đơn hàng ra khỏi DS "Đã xử lý"
     [Tags]    KOL-3847      dev    pos
     Tạo đơn đặt hàng sàn lazada trên KV pos         ${lazada_api_shop_id}       ready_to_ship
     Đăng nhập quản lý trên Kiotviet                 ${web_url}    ${account}    ${password}
-    Kiểm tra đơn hàng ở trong DS 'Đã xử lý'         ${order_id}
+    Đi đến trang 'Đã xử lý' Pos Online
+    Lọc trạng thái giao hàng trên tab đã xủ lý      Đã sẵn sàng giao
+    Kiểm tra đơn hàng đã ở trên trang               ${order_id}
     Cập nhật trạng thái đơn hàng lazada             ${lazada_api_shop_id}       ${order_id}        pending
     Kiểm tra đơn hàng không ở trong DS 'Đã xử lý'   ${order_id}
     [Teardown]    close all browsers
@@ -128,10 +130,12 @@ ${button_tu_van_popup_qc}       //button[text()='Tôi cần tư vấn thêm']
     Tạo đơn đặt hàng sàn lazada trên KV pos     ${lazada_api_shop_id_chi_nhanh_A}       ready_to_ship
     Đăng nhập quản lý trên Kiotviet             ${web_url}    ${account}    ${password}
     Đi đến trang 'Đã xử lý' Pos Online
-    Kiểm tra đơn hàng ở trong DS 'Đã xử lý'     ${order_id}
+    Lọc trạng thái giao hàng trên tab đã xủ lý      Đã sẵn sàng giao
+    Kiểm tra đơn hàng đã ở trên trang               ${order_id}
     Tạo đơn đặt hàng sàn lazada trên KV pos     ${lazada_api_shop_id}       ready_to_ship
     Đi đến trang 'Đã xử lý' Pos Online
-    Kiểm tra đơn hàng ở trong DS 'Đã xử lý'     ${order_id}
+    Lọc trạng thái giao hàng trên tab đã xủ lý      Đã sẵn sàng giao
+    Kiểm tra đơn hàng đã ở trên trang               ${order_id}
     [Teardown]    close all browsers
 
 [Lazada] Kiểm tra phân quyền cho User chỉ xem được đơn hàng của kết nối lazada 1
@@ -151,10 +155,12 @@ ${button_tu_van_popup_qc}       //button[text()='Tôi cần tư vấn thêm']
     Click đăng xuất tài khoản
     Đăng nhập tài khoản mới                                     ${new_user}     ${password}
     Đi đến trang 'Đã xử lý' Pos Online
-    Kiểm tra đơn hàng ở trong DS 'Đã xử lý'                     ${order_id}
+    Lọc trạng thái giao hàng trên tab đã xủ lý                  Đã sẵn sàng giao
+    Kiểm tra đơn hàng đã ở trên trang                           ${order_id}
     Tạo đơn đặt hàng sàn lazada trên KV pos                     ${lazada_api_shop_id_chi_nhanh_A}       ready_to_ship
     Đi đến trang 'Đã xử lý' Pos Online
-    Kiểm tra đơn hàng không ở trong DS 'Đã xử lý'               ${order_id}
+    Lọc trạng thái giao hàng trên tab đã xủ lý                  Đã sẵn sàng giao
+    Kiểm tra đơn hàng đã ở trên trang                           ${order_id}
     [Teardown]    close all browsers
 
 [Lazada] Kiểm tra phân quyền cho User không xem được đơn hàng của 2 kết nối lazada
@@ -193,10 +199,12 @@ ${button_tu_van_popup_qc}       //button[text()='Tôi cần tư vấn thêm']
     Đăng nhập tài khoản mới                                                 ${new_user}     ${password}
     Tạo đơn đặt hàng sàn lazada trên KV pos                                 ${lazada_api_shop_id}       ready_to_ship
     Đi đến trang 'Đã xử lý' Pos Online
-    Kiểm tra đơn hàng ở trong DS 'Đã xử lý'                                 ${order_id}
+    Lọc trạng thái giao hàng trên tab đã xủ lý                              Đã sẵn sàng giao
+    Kiểm tra đơn hàng đã ở trên trang                                       ${order_id}
     Tạo đơn đặt hàng sàn lazada trên KV pos                                 ${lazada_api_shop_id_chi_nhanh_A}      ready_to_ship
     Đi đến trang 'Đã xử lý' Pos Online
-    Kiểm tra đơn hàng không ở trong DS 'Đã xử lý'                           ${order_id}
+    Lọc trạng thái giao hàng trên tab đã xủ lý                              Đã sẵn sàng giao
+    Kiểm tra đơn hàng đã ở trên trang                                       ${order_id}
     close all browsers
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}      ${account}    ${password}
     Đi đến 'Quản lý người dùng'
@@ -213,16 +221,26 @@ ${button_tu_van_popup_qc}       //button[text()='Tôi cần tư vấn thêm']
     Tạo đơn đặt hàng sàn lazada trên KV pos                                 ${lazada_api_shop_id_chi_nhanh_A}      ready_to_ship
     Đăng nhập tài khoản mới                                                 ${new_user}     ${password}
     Đi đến trang 'Đã xử lý' Pos Online
-    Kiểm tra đơn hàng ở trong DS 'Đã xử lý'                                 ${order_id}
+    Lọc trạng thái giao hàng trên tab đã xủ lý                              Đã sẵn sàng giao
+    Kiểm tra đơn hàng đã ở trên trang                                       ${order_id}
     [Teardown]    close all browsers
-
 *** Keywords ***
 Tạo đơn đặt hàng sàn lazada trên KV pos
     [Arguments]    ${shop_id}      ${order_status}
     ${info}     Tạo đơn hàng sàn Lazada Pos Online      ${shop_id}      ${order_status}
     ${order_id}     get from dictionary    ${info}     ma_dh_lazada
     set test variable    ${order_id}         ${order_id}
+    log to console      ${order_id}
 
+Kiểm tra đơn hàng đã ở trên trang
+    [Arguments]      ${ma_don_hang}
+    FOR     ${i}    IN RANGE      4
+        run keyword if      '${i}'!='0'    reload page
+        ${check}    run keyword and return status      page should not contain element      //span[contains(text(),'${ma_don_hang}')]
+        exit for loop if     ${check}
+        sleep      5s
+        run keyword if      '${i}'=='3'    FAIL      '${ma_don_hang}' chưa tồn tại trên trang
+    END
 
 
 
