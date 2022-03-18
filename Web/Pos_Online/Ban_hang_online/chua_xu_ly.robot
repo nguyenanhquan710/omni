@@ -43,18 +43,26 @@ Kiểm tra đơn hàng đã ở trong DS 'Chưa xử lý'
     [Arguments]    ${order_sn}
     FOR    ${i}     IN RANGE    3
         Đi đến trang 'Chưa xử lý' Pos Online
-        Tìm kiếm đơn hàng       ${order_sn}
-        ${check}    run keyword and return status    page should contain element        //span[contains(text(),'${order_sn}')]
-        exit for loop if    '${check}'=='True'
+        ${check}    run keyword and return status    Tìm kiếm đơn hàng       ${order_sn}
+        exit for loop if    ${check}
+        run keyword if      '${i}'=='2'    fail      Đơn hàng '${order_sn}' không nằm trong DS 'Chưa xử lý'
+        sleep      10s
     END
     page should contain element        //span[contains(text(),'${order_sn}')]
 
 Kiểm tra đơn hàng không ở trong DS 'Chưa xử lý'
     [Arguments]    ${order_sn}
     Đi đến trang 'Chưa xử lý' Pos Online
-    Wait Element And Input Text    ${textbox_tim_kiem_dh}       ${order_sn}
-    wait until page finish loading
-    page should contain    Không tìm thấy đơn hàng nào phù hợp
+    FOR     ${i}    IN RANGE      4
+        run keyword if      '${i}'!='0'    reload page
+        wait until page finish loading
+        Wait Element And Input Text    ${textbox_tim_kiem_dh}       ${order_sn}
+        wait until page finish loading
+        ${check}    run keyword and return status     page should contain    Không tìm thấy đơn hàng nào phù hợp
+        exit for loop if     ${check}
+        run keyword if      '${i}'=='3'    fail      Đơn hàng "${order_sn}" vẫn nằm trong danh sách 'Chưa xử lý
+        sleep      10s
+    END
 
 Kiểm tra giao diện hiển thị ra danh sách 2 hàng và button xem thêm
     page should contain element    //div[text()=' Balo cho bé ']

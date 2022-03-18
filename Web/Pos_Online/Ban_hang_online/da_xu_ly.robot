@@ -48,6 +48,7 @@ Kiểm tra đơn hàng không ở trong DS 'Đã xử lý'
         Đi đến trang 'Đã xử lý' Pos Online
         ${check}    run keyword and return status    page should not contain element    //span[contains(text(),'${order_sn}')]
         run keyword if    '${check}'=='True'    exit for loop
+        sleep      5s
     END
     page should not contain element    //span[contains(text(),'${order_sn}')]
 
@@ -62,6 +63,13 @@ Veriry hiển thị đúng đơn vị vận chuyển và trackingNo
     page should contain element    //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//div[contains(text(),'${get_shipping_carrier}')]
     page should contain element    //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//h5[contains(text(),'${get_tracking_no}')]
 
+Lọc trạng thái giao hàng trên tab đã xủ lý
+    [Arguments]    ${trang_thai_giao}    #Trạng thái giao
+    run keywords      wait until element is visible      ${dropdown_tt_giao_hang}     AND    mouse over    ${dropdown_tt_giao_hang}
+    ...      AND    click element     ${dropdown_tt_giao_hang}
+    wait element and click      //li[text()='${trang_thai_giao}']
+    wait until page finish loading
+
 *** Variables ***
 ${url_da_xu_ly}                         ${URL}/posonline/#/order/resolved
 ${button_close_facebook}                //a[@role='button' and text()='Đóng']
@@ -73,5 +81,6 @@ ${td_don_hang_dau_tien_click}           (//td[@role='gridcell' and @aria-selecte
 ${button_thao_tac}                      //*[@id="button-animated"][.=' Thao tác ']
 ${dropdown_thao_tac}                    //li[.='{}']
 ${label_ma_dh_dau_tien}                 (//span[@class="order-header-title"])[1]
+${dropdown_tt_giao_hang}                (//span[@class="k-input"])[2]
 
 

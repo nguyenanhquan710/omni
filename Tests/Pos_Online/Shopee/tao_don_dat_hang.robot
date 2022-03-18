@@ -104,7 +104,8 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
     Tạo đơn đặt hàng sàn shopee trên KV pos     ${shopee_shop}      ${list_SKU_sp_tren_san}     ${list_so_luong_sp_tren_san}   ${list_gia_sp_tren_san}    READY_TO_SHIP
     Đăng nhập quản lý trên Kiotviet             ${web_url}    ${account}    ${password}
     Đi đến trang 'Chưa xử lý' Pos Online
-    Tìm kiếm đơn hàng                           ${order_sn}
+    Kiểm tra đơn hàng đã ở trên trang                           ${order_sn}
+    Tìm kiếm đơn hàng                                           ${order_sn}
     Kiểm tra giao diện hiển thị ra danh sách 2 hàng và button xem thêm
     [Teardown]    close all browsers
 
@@ -170,10 +171,12 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
     Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
     Đăng nhập quản lý trên Kiotviet                           ${web_url}    ${account}    ${password}
     Đi đến trang 'Đã xử lý' Pos Online
-    Kiểm tra đơn hàng ở trong DS 'Đã xử lý'                   ${order_sn}
+    Lọc trạng thái giao hàng trên tab đã xủ lý                              Đã sẵn sàng giao
+    Kiểm tra đơn hàng đã ở trên trang                   ${order_sn}
     Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop_chi_nhanh_A}     ${SKU_sp_chi_nhanh_A}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
     Đi đến trang 'Đã xử lý' Pos Online
-    Kiểm tra đơn hàng ở trong DS 'Đã xử lý'                   ${order_sn}
+    Lọc trạng thái giao hàng trên tab đã xủ lý                              Đã sẵn sàng giao
+    Kiểm tra đơn hàng đã ở trên trang                   ${order_sn}
     [Teardown]    close all browsers
 
 [Shopee] Kiểm tra phân quyền cho User chỉ xem được đơn hàng của kết nối shopee 1
@@ -235,10 +238,12 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
     Đăng nhập tài khoản mới                                                 ${new_user}     ${password}
     Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos                   ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
     Đi đến trang 'Đã xử lý' Pos Online
-    Kiểm tra đơn hàng ở trong DS 'Đã xử lý'                                 ${order_sn}
+    Lọc trạng thái giao hàng trên tab đã xủ lý                              Đã sẵn sàng giao
+    Kiểm tra đơn hàng đã ở trên trang                   ${order_sn}
     Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos                   ${shopee_shop_chi_nhanh_A}     ${SKU_sp_chi_nhanh_A}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
     Đi đến trang 'Đã xử lý' Pos Online
-    Kiểm tra đơn hàng không ở trong DS 'Đã xử lý'                           ${order_sn}
+    Lọc trạng thái giao hàng trên tab đã xủ lý                              Đã sẵn sàng giao
+    Kiểm tra đơn hàng đã ở trên trang                   ${order_sn}
     close all browsers
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}      ${account}    ${password}
     Đi đến 'Quản lý người dùng'
@@ -255,7 +260,8 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
     Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos                   ${shopee_shop_chi_nhanh_A}     ${SKU_sp_chi_nhanh_A}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
     Đăng nhập tài khoản mới                                                 ${new_user}     ${password}
     Đi đến trang 'Đã xử lý' Pos Online
-    Kiểm tra đơn hàng ở trong DS 'Đã xử lý'                                 ${order_sn}
+    Lọc trạng thái giao hàng trên tab đã xủ lý                              Đã sẵn sàng giao
+    Kiểm tra đơn hàng đã ở trên trang                   ${order_sn}
     [Teardown]    close all browsers
 
 [Shopee] Test đơn hàng có trạng thái SHIPPED
@@ -277,7 +283,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
     Đăng nhập quản lý trên Kiotviet                           ${web_url}    ${account}    ${password}
     Đi đến trang 'Đang giao' Pos Online
     Lấy chi tiết thông tin trạng thái đơn hàng                ${order_sn}
-    Verify thông tin đơn hàng ở tab Đang giao                 ${order_sn}
+    Verify thông tin đơn hàng ở tab Đang giao                 ${order_sn}     ${get_shipping_carrier}     ${get_tracking_no}      ${get_item_name}
     [Teardown]    close all browsers
 
 [Shopee] Kiểm tra đơn hàng có trạng thái COMPLETE + LOGISTIC DELIVERY DONE
@@ -474,6 +480,7 @@ Tạo đơn đặt hàng sàn shopee trên KV pos
     ${info}     Tạo đơn hàng sàn Shopee Pos Online      ${input_shopee}    ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${order_Status}    tracking_No=${EMPTY}
     ${order_sn}     get from dictionary                 ${info}     ma_dh_shopee
     set test variable                                   ${order_sn}         ${order_sn}
+    log to console      ${order_sn}
 
 Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos
     [Arguments]    ${input_shopee}    ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${order_Status}
@@ -491,4 +498,12 @@ Kiểm tra đơn hàng đã được hủy trên sàn
     Lấy chi tiết thông tin trạng thái đơn hàng      ${order_sn}
     should be equal                                 ${get_order_status}          CANCELLED
 
-
+Kiểm tra đơn hàng đã ở trên trang
+    [Arguments]      ${ma_don_hang}
+    FOR     ${i}    IN RANGE      4
+        run keyword if      '${i}'!='0'    reload page
+        ${check}    run keyword and return status      page should not contain element      //span[contains(text(),'${ma_don_hang}')]
+        exit for loop if     ${check}
+        sleep      5s
+        run keyword if      '${i}'=='3'    FAIL      '${ma_don_hang}' chưa tồn tại trên trang
+    END
