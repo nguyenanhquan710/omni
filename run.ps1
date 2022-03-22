@@ -17,7 +17,7 @@ param (
 Write-Host "RUN TAG: "$tag
 Write-Host "----------------------------"
 
-Set-DisplayResolution -Width 1920 -Height 969 -Force
+$jenkinsJobName = $jobName.Replace("X-TEAM/","")
 
 $tags = [string]$tag
 $tags = $tags.Replace(",","AND")
@@ -48,7 +48,7 @@ ${command3} = "rebot -d "+ $report+"/"+$jobName+"/"+$jobNumber+" -r "+$html_repo
 Write-Host $command3
 Invoke-Expression -Command $command3
 
-${command4} = "java -Dstore="+$store +" -Denvironment="+$env +" -Dreport=http://automation-xteam.kvpos.com/vm-test-x-team-win1-2012/"+$jobName+"/"+$jobNumber+"/"+$html_report_file+".html -Djobname="+$jobName+" -jar xteam_utilities.jar "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml "+$report+"/"+$jobName+"/"+$jobNumber+"/output.json"
+${command4} = "java -Dstore="+$store +" -Denvironment="+$env +" -Dreport=http://automation-xteam.kvpos.com/vm-test-x-team-win1-2012/"+$jobName+"/"+$jobNumber+"/"+$html_report_file+".html -Djobname="+$jenkinsJobName+" -jar xteam_utilities.jar "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml "+$report+"/"+$jobName+"/"+$jobNumber+"/output.json"
 Write-Host $command4
 Invoke-Expression -Command $command4
 
