@@ -148,6 +148,7 @@ Create order Shopee
     Log    ${resp1.json()}
     log    ${resp1.status_code}
     Should Be Equal As Strings    ${resp1.status_code}    201
+    Tạo các loại phí trả đối tác giao hàng     ${get_ma_dh_shopee}
     ${info}    create dictionary
     ...    ten_kh=${ten_kh}
     ...    dia_chi=${dia_chi}
