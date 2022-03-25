@@ -83,8 +83,8 @@ Update các loại phí trả đối tác giao hàng
     Should Be Equal As Strings    ${resp.status_code}    200
 
 Tạo các loại phí trả đối tác giao hàng
-    [Arguments]    ${orderSn}   ${final_shipping_fee}=0       ${commission_fee}=0           ${service_fee}=0          ${seller_transaction_fee}=0
-                   ...          ${seller_coin_cash_back}=0    ${buyer_paid_shipping_fee}=0
+    [Arguments]    ${orderSn}   ${final_shipping_fee}       ${commission_fee}           ${service_fee}          ${seller_transaction_fee}
+                   ...          ${seller_coin_cash_back}    ${buyer_paid_shipping_fee}=0
     ${data_fee}    Set Variable    { "order_income":{ "final_shipping_fee":${final_shipping_fee}, "commission_fee":${commission_fee}, "service_fee":${service_fee}, "seller_transaction_fee":${seller_transaction_fee}, "buyer_paid_shipping_fee":${buyer_paid_shipping_fee}, "seller_coin_cash_back":${seller_coin_cash_back} }, "orderSn": "${orderSn}" }
     Log    ${data_fee}
     ${headers}    Create Dictionary    Content-Type=application/json
@@ -148,7 +148,6 @@ Create order Shopee
     Log    ${resp1.json()}
     log    ${resp1.status_code}
     Should Be Equal As Strings    ${resp1.status_code}    201
-    Tạo các loại phí trả đối tác giao hàng     ${get_ma_dh_shopee}
     ${info}    create dictionary
     ...    ten_kh=${ten_kh}
     ...    dia_chi=${dia_chi}
