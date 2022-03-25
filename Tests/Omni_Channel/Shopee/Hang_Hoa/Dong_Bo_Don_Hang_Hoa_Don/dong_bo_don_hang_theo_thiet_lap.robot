@@ -20,15 +20,15 @@ Test Setup         Check test run condition
 ${ten_san_pham_tren_san_case_oder_1}                Muối sấy Ngọc Yến
 ${sku_san_pham_tren_san_case_oder_1}                MSNY1
 ${ten_san_pham_tren_KV_case_oder1}                  auto create_oder_shopee_case1 son moi
-@{list_ten_san_pham_tren_san}                       Muối sấy Ngọc Yến   Nắp cốc silicon
-@{list_sku_san_pham}                                MSNY1  SP003035
-@{list_ma_hang_tren_kv}                             taoDonHangShopee147     TP142
-@{list_ten_san_pham_tren_kv}                        auto create_oder_shopee_case1 son moi   Bộ Kem Chống Nắng Không Gây Nhờn Rít La
-@{list_so_luong_san_pham}                           1  2
-@{list_don_gia_san_pham}                            100000  150000
-@{list_gia_ban_san_pham}                            100000  150000
-@{list_giam_gia_san_pham}                           0  0
-@{list_thanh_tien}                                  100000  300000
+@{list_ten_san_pham_tren_san}                       Muối sấy Ngọc Yến
+@{list_sku_san_pham}                                MSNY1
+@{list_ma_hang_tren_kv}                             taoDonHangShopee147
+@{list_ten_san_pham_tren_kv}                        auto create_oder_shopee_case1 son moi
+@{list_so_luong_san_pham}                           1
+@{list_don_gia_san_pham}                            100000
+@{list_gia_ban_san_pham}                            100000
+@{list_giam_gia_san_pham}                           0
+@{list_thanh_tien}                                  100000
 ${giam_gia}                                         0
 #case 3 đồng bộ đơn hàng qua danh sách đơn lỗi
 ${ten_san_pham_tren_san_oder_erorr}                 new product
