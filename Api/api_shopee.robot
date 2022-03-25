@@ -82,6 +82,19 @@ Update các loại phí trả đối tác giao hàng
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    200
 
+Tạo Logistics tracking cho đơn hàng shopee
+    [Arguments]    ${orderSn}       ${logisticsStatus}=LOGISTICS_REQUEST_CREATED
+    ${trackingNumber}    generate random string      6      [NUMBERS]
+    ${data_logistics}    set variable      { "trackingNumber": "GHN${trackingNumber}", "logisticsStatus": "${logisticsStatus}", "shopId": ${shopee_api_shop_id}, "orderSn": "${orderSn}" }
+    Log    ${data_logistics}
+    ${headers}    Create Dictionary    Content-Type=application/json
+    Create Session    ss1   ${endpoint_shopee_tool}
+    ${resp}=    Post Request    ss1    /api/v1/logistics/tracking/create    data=${data_logistics}    headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.json()}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    201
+
 Tạo các loại phí trả đối tác giao hàng
     [Arguments]    ${orderSn}   ${final_shipping_fee}=0       ${commission_fee}=0           ${service_fee}=0          ${seller_transaction_fee}=0
                    ...          ${seller_coin_cash_back}=0    ${buyer_paid_shipping_fee}=0
@@ -149,6 +162,7 @@ Create order Shopee
     log    ${resp1.status_code}
     Should Be Equal As Strings    ${resp1.status_code}    201
     Tạo các loại phí trả đối tác giao hàng     ${get_ma_dh_shopee}
+    Tạo Logistics tracking cho đơn hàng shopee    ${get_ma_dh_shopee}
     ${info}    create dictionary
     ...    ten_kh=${ten_kh}
     ...    dia_chi=${dia_chi}
