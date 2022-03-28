@@ -84,16 +84,35 @@ Update các loại phí trả đối tác giao hàng
 
 Tạo Logistics tracking cho đơn hàng shopee
     [Arguments]    ${orderSn}       ${logisticsStatus}=LOGISTICS_REQUEST_CREATED
-    ${trackingNumber}    generate random string      6      [NUMBERS]
-    ${data_logistics}    set variable      { "trackingNumber": "GHN${trackingNumber}", "logisticsStatus": "${logisticsStatus}", "shopId": ${shopee_api_shop_id}, "orderSn": "${orderSn}" }
-    Log    ${data_logistics}
-    ${headers}    Create Dictionary    Content-Type=application/json
-    Create Session    ss1   ${endpoint_shopee_tool}
-    ${resp}=    Post Request    ss1    /api/v1/logistics/tracking/create    data=${data_logistics}    headers=${headers}
-    Log    ${resp.request.body}
-    Log    ${resp.json()}
-    log    ${resp.status_code}
-    Should Be Equal As Strings    ${resp.status_code}    201
+    FOR    ${i}    IN RANGE     3
+        #tẠO Logistics
+        ${trackingNumber}    generate random string      6      [NUMBERS]
+        ${data_logistics}    set variable      { "trackingNumber": "GHN${trackingNumber}", "logisticsStatus": "${logisticsStatus}", "shopId": ${shopee_api_shop_id}, "orderSn": "${orderSn}" }
+        Log    ${data_logistics}
+        ${headers}    Create Dictionary    Content-Type=application/json
+        Create Session    ss1   ${endpoint_shopee_tool}
+        ${resp}=    Post Request    ss1    /api/v1/logistics/tracking/create    data=${data_logistics}    headers=${headers}
+        Log    ${resp.request.body}
+        Log    ${resp.json()}
+        log    ${resp.status_code}
+        Should Be Equal As Strings    ${resp.status_code}    201
+        # Kiểm tra logistics phải tạo thành công
+        ${timestamp}=    get timestamp
+        ${data_get_logistics}    set variable      { "ordersn": "${orderSn}", "shopid": ${shopee_api_shop_id}, "partner_id":${shopee_api_partner_id}, "timestamp": ${timestamp} }
+        Log    ${data_get_logistics}
+        ${headers}    Create Dictionary    Content-Type=application/json
+        Create Session    ss1   ${endpoint_shopee_tool}
+        ${resp}=    Post Request    ss1    /api/v1/logistics/tracking    data=${data_get_logistics}    headers=${headers}
+        Log    ${resp.request.body}
+        Log    ${resp.json()}
+        log    ${resp.status_code}
+        Should Be Equal As Strings    ${resp.status_code}    200
+        ${check_pass_msg}    convert to string      ${resp.json()}
+        log    ${check_pass_msg}
+        ${check_pass}    run keyword and return status     should contain     ${check_pass_msg}     ${orderSn}
+        exit for loop if    ${check_pass}
+        sleep    2s
+    END
 
 Tạo các loại phí trả đối tác giao hàng
     [Arguments]    ${orderSn}   ${final_shipping_fee}=0       ${commission_fee}=0           ${service_fee}=0          ${seller_transaction_fee}=0
@@ -316,17 +335,18 @@ Update order status Shopee thr API
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    200
     #
-    Log    create logistic
-    ${logistics_status}   Set Variable If    '${logistics_status}'=='none'    ${EMPTY}     ${logistics_status}
-    ${data_logistic}    Set Variable    {"trackingNumber": "GHN324242","logisticsStatus": "${logistics_status}","shopId": ${get_identitykey_id},"orderSn": "${input_ma_dh}"}
-    Log    ${data_logistic}
-    Create Session    lolo2    ${endpoint_shopee_tool}      verify=True
-    ${resp1}=    Post Request    lolo2    ${endpoint_shopee_create_logistics}   data=${data_logistic}    headers=${headers}
-    Log    ${resp1.request.body}
-    Log    ${resp1.json()}
-    log    ${resp1.status_code}
-#    Run Keyword If    '${logistics_status}'=='LOGISTICS_READY'   Should Be Equal As Strings    ${resp1.status_code}    201    ELSE    Should Be Equal As Strings    ${resp1.status_code}    400
-    Should Be Equal As Strings    ${resp1.status_code}    201
+#    Log    create logistic
+#    ${logistics_status}   Set Variable If    '${logistics_status}'=='none'    ${EMPTY}     ${logistics_status}
+#    ${trackingNumber}    generate random string      6      [NUMBERS]
+#    ${data_logistic}    Set Variable    {"trackingNumber": "GHN${trackingNumber}","logisticsStatus": "${logistics_status}","shopId": ${get_identitykey_id},"orderSn": "${input_ma_dh}"}
+#    Log    ${data_logistic}
+#    Create Session    lolo2    ${endpoint_shopee_tool}      verify=True
+#    ${resp1}=    Post Request    lolo2    ${endpoint_shopee_create_logistics}   data=${data_logistic}    headers=${headers}
+#    Log    ${resp1.request.body}
+#    Log    ${resp1.json()}
+#    log    ${resp1.status_code}
+##    Run Keyword If    '${logistics_status}'=='LOGISTICS_READY'   Should Be Equal As Strings    ${resp1.status_code}    201    ELSE    Should Be Equal As Strings    ${resp1.status_code}    400
+#    Should Be Equal As Strings    ${resp1.status_code}    201
     Log    create my income
     ${data_my_income}    Set Variable    {"order":{"orderSn": "${input_ma_dh}","shopId": ${get_identitykey_id},"incomeDetails":{"voucherSeller": 1000}}}
     Log    ${data_my_income}
