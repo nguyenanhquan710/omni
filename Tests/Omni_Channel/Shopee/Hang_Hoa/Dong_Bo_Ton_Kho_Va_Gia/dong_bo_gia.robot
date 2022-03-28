@@ -107,7 +107,7 @@ Test Teardown      Run keywords
     Thay đổi giá bán tăng
     Kiểm tra đồng bộ giá trên Shopee thông qua API
 
-[Shopee] Thêm hàng hóa vào bảng giá thiết lập với hàng hóa có liên kết với nhiều hàng hóa trên sàn
+[Shopee] Mở đồng bộ giá bán sau đó thêm hàng hóa vào bảng giá thiết lập với hàng hóa có liên kết với nhiều hàng hóa trên sàn
     [Tags]    shopee   system   live   dev
     Đi đến 'Thiết lập giá'
     Xóa bộ lọc bảng giá                                                     Bảng giá chung
@@ -153,7 +153,7 @@ Test Teardown      Run keywords
     Thay đổi giá bán thay đổi theo VND
     Kiểm tra giá của hàng hóa không đồng bộ lên sàn
 
-[Shopee] Thêm hàng hóa vào bảng giá thiết lập với hàng hóa có liên kết với nhiều hàng hóa trên sàn
+[Shopee] Thêm hàng hóa vào bảng giá thiết lập với hàng hóa có liên kết với nhiều hàng hóa trên sàn rồi mở đồng bộ giá bán
     [Tags]    shopee   system   live   dev
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
