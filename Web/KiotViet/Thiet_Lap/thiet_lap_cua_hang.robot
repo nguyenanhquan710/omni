@@ -223,7 +223,7 @@ Tìm kiếm hàng hoá trên sàn TMDT
     [Arguments]    ${ten_kenh_ban}    ${ten_shop}   ${ten_san_pham_tren_san}
     Chọn tích hợp kênh bán theo tên sàn TMDT    ${ten_kenh_ban}
     Chọn danh sách hàng liên kết theo tên shop    ${ten_shop}
-    run keywords    input text    ${textbox_tim_kiem_tren_san}     ${ten_san_pham_tren_san}    AND    Press Keys     ${textbox_tim_kiem_tren_san}    ENTER
+    run keywords    wait element and input text      ${textbox_tim_kiem_tren_san}     ${ten_san_pham_tren_san}    AND    Press Keys     ${textbox_tim_kiem_tren_san}    ENTER
     ${ket_qua}    Lấy danh sách hàng trên Sàn TMDT
     [Return]    ${ket_qua}
 

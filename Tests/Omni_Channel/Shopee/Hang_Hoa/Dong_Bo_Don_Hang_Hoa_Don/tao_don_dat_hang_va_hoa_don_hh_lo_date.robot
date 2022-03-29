@@ -37,6 +37,7 @@ ${ten_san_pham_tren_san_case_lodate}                    Sữa rửa mặt 146887
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                          ${shopee_shop}
     Bật tính năng đồng bộ đơn hàng
+    Click bật chức năng tự động chọn hàng lô date khi tạo hoá đơn
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Kiểm tra liên kết hàng hoá giữa sàn và KV                                       ${ten_san_pham_tren_san_case_lodate}    ${list_ten_san_pham_tren_kv_case_lodate}[0]
     Tạo đơn đặt hàng trên sàn shopee                                                ${shopee_shop}     ${list_sku_san_pham_tren_san_case_lodate}     ${list_so_luong_san_pham_case_lodate}    ${list_don_gia_san_pham_case_lodate}
@@ -64,6 +65,7 @@ ${ten_san_pham_tren_san_case_lodate}                    Sữa rửa mặt 146887
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                          ${shopee_shop}
     Bật tính năng đồng bộ đơn hàng
+    Click bật chức năng tự động chọn hàng lô date khi tạo hoá đơn
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Kiểm tra liên kết hàng hoá giữa sàn và KV                                       ${ten_san_pham_tren_san_case_lodate}    ${list_ten_san_pham_tren_kv_case_lodate}[0]
     Tạo đơn đặt hàng trên sàn shopee                                                ${shopee_shop}     ${list_sku_san_pham_tren_san_case_lodate}     ${list_so_luong_san_pham_case_lodate}    ${list_don_gia_san_pham_case_lodate}
