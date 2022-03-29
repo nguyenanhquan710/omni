@@ -81,7 +81,7 @@ ${button_them_lien_ket}                     //i[@class='fas fa-plus']
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                              ${ten_sp_Z_tren_KV_1}
     Click liên kết kênh bán
     Kiểm tra thông tin liên kết kênh bán                                        ${ten_sp_Y_tren_san_1}      ${ten_sp_X_tren_san_1}
-    [Teardown]    Teardown đổi lại mã hàng hoá và xoá liên kết hàng hoá khi trùng SKU    ${ten_sp_Y_tren_san_1}    ${ten_sp_Z_tren_KV_1}    ${ma_sp_Z_tren_KV_1}
+    [Teardown]    Teardown xoá liên kết hàng hoá khi trùng SKU    ${ten_sp_Y_tren_san_1}    ${ten_sp_Z_tren_KV_1}    ${ma_sp_Z_tren_KV_1}
 
 [Shopee] Liên kết 3 sản phẩm có SKU trùng với mã hàng KV
     [Documentation]    1: 1: Tắt tự động mapping nếu trùng SKU, Trong ds hàng liên kết có 3 sp có SKU trùng với mã hàng trên KV
@@ -90,6 +90,9 @@ ${button_them_lien_ket}                     //i[@class='fas fa-plus']
     [Tags]    KOL-2052   shopee    live   dev    system    important
     Đăng nhập quản lý trên Kiotviet                           ${web_url}    ${account}    ${password}
     #case 1: tắt tự động liên kết k
+    Đi đến 'Danh mục'
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                              ${ten_sp_B_tren_KV_2}
+    Đổi mã hàng hoá KV                                                          ${ten_sp_B_tren_KV_2}         ${ma_sp_B_tren_KV_2}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                      ${shopee_shop}
@@ -114,7 +117,7 @@ ${button_them_lien_ket}                     //i[@class='fas fa-plus']
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                              ${ten_sp_B_tren_KV_2}
     Click liên kết kênh bán
     Kiểm tra thông tin liên kết kênh bán                                        ${ma_sku_sp_san_trung_3}      ${ten_sp_A1_tren_san_2}    ${ten_sp_A2_tren_san_2}    ${ten_sp_A2_tren_san_2}
-    [Teardown]      Teardown đổi lại mã hàng hoá và xoá liên kết hàng hoá khi trùng SKU     ${ma_sku_sp_san_trung_3}        ${ten_sp_B_tren_KV_2}       ${ma_sp_B_tren_KV_2}
+    [Teardown]      Teardown xoá liên kết hàng hoá khi trùng SKU     ${ma_sku_sp_san_trung_3}        ${ten_sp_B_tren_KV_2}       ${ma_sp_B_tren_KV_2}
 
 [Shopee] Xoá hàng hoá trên KV có liên kết 1 - N với hàng hoá trên sàn
     [Documentation]    1: 1: Hàng A trên KV liên kết với 10 hàng trên sàn           2: Xóa hàng A trên KV
@@ -223,7 +226,7 @@ Liên kết 1 sản phẩm trên KV với nhiều sản phẩm trên sàn shopee
         Wait Element And Click    ${button_them_lien_ket}
     END
 
-Teardown đổi lại mã hàng hoá và xoá liên kết hàng hoá khi trùng SKU
+Teardown xoá liên kết hàng hoá khi trùng SKU
     [Arguments]    ${ten_sp_tren_san}    ${ten_sp_tren_KV}         ${ma_Sku_sp_tren_san}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
@@ -234,9 +237,6 @@ Teardown đổi lại mã hàng hoá và xoá liên kết hàng hoá khi trùng 
     Tìm kiếm hàng hóa trên sàn                                                  ${ten_sp_tren_san}
     run keyword and ignore error                                                Xóa tất cả liên kết hàng hóa kiotviet đã liên kết
     Đóng menu danh sách hàng liên kết
-    Đi đến 'Danh mục'
-    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                              ${ten_sp_tren_KV}
-    Đổi mã hàng hoá KV                                                          ${ten_sp_tren_KV}         ${ma_Sku_sp_tren_san}
     close browser
 
 Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết
