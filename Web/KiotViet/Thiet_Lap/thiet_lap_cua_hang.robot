@@ -29,9 +29,16 @@ Chọn tích hợp kênh bán theo tên sàn TMDT
 
 Chọn danh sách hàng liên kết theo tên shop
     [Arguments]      ${ten_shop}
-    wait until element is visible    //div[@class='ng-binding'][text()='${ten_shop}']/a
-    click element using JS    //div[@class='ng-binding'][text()='${ten_shop}']/a
-    wait until page finish loading
+    FOR    ${i}    IN RANGE     3
+        wait until element is visible    //div[@class='ng-binding'][text()='${ten_shop}']/a
+        click element using JS    //div[@class='ng-binding'][text()='${ten_shop}']/a
+        wait until page finish loading
+        ${check}    run keyword and return status      wait until element is visible      ${table_danh_sach_hang}
+        exit for loop if    '${check}'=='True'
+        run keyword if     '${check}'=='False'    reload page
+        run keyword if     '${check}'=='False'    wait until page finish loading
+        run keyword if      '${i}'=='2'    fail     Không mở được 'Danh sách hàng liên kết'
+    END
 
 Chọn filter 'Đã liên kết'
     wait element and click    ${radio_da_lien_ket}
@@ -54,9 +61,15 @@ Lấy danh sách hàng trên Sàn TMDT
 
 Mở menu cập nhật kết nối sàn giao dịch
     [Arguments]    ${ten_shop}
-    wait element and click    //div[text()='${ten_shop}' and @class='ng-binding']
-    wait until page finish loading
-    wait until element is visible     ${title_menu_cnkn}
+    FOR    ${i}    IN RANGE     3
+        wait element and click    //div[text()='${ten_shop}' and @class='ng-binding']
+        wait until page finish loading
+        ${check}    run keyword and return status    wait until element is visible     ${title_menu_cnkn}
+        exit for loop if    '${check}'=='True'
+        run keyword if     '${check}'=='False'    reload page
+        run keyword if     '${check}'=='False'    wait until page finish loading
+        run keyword if      '${i}'=='2'    fail     Không mở được 'Cập nhật kết nối sàn giao dịch'
+    END
 
 Bật thu khác khi bán hàng
     ${check}    run keyword and return status    wait until element is visible     ${button_ql_thu_khac_not_active}
@@ -216,7 +229,7 @@ Tìm kiếm hàng hoá trên sàn TMDT
     [Arguments]    ${ten_kenh_ban}    ${ten_shop}   ${ten_san_pham_tren_san}
     Chọn tích hợp kênh bán theo tên sàn TMDT    ${ten_kenh_ban}
     Chọn danh sách hàng liên kết theo tên shop    ${ten_shop}
-    run keywords    input text    ${textbox_tim_kiem_tren_san}     ${ten_san_pham_tren_san}    AND    Press Keys     ${textbox_tim_kiem_tren_san}    ENTER
+    run keywords    wait element and input text      ${textbox_tim_kiem_tren_san}     ${ten_san_pham_tren_san}    AND    Press Keys     ${textbox_tim_kiem_tren_san}    ENTER
     ${ket_qua}    Lấy danh sách hàng trên Sàn TMDT
     [Return]    ${ket_qua}
 
