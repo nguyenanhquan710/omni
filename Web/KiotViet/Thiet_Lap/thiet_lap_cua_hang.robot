@@ -58,14 +58,11 @@ Lấy danh sách hàng trên Sàn TMDT
 
 Mở menu cập nhật kết nối sàn giao dịch
     [Arguments]    ${ten_shop}
-    FOR    ${i}    IN RANGE     3
-        wait element and click    //div[text()='${ten_shop}' and @class='ng-binding']
+    FOR    ${i}    IN RANGE    3
+        wait element and click              //div[text()='${ten_shop}' and @class='ng-binding']
         wait until page finish loading
-        ${check}    run keyword and return status    wait until element is visible     ${title_menu_cnkn}
-        exit for loop if    '${check}'=='True'
-        run keyword if     '${check}'=='False'    reload page
-        run keyword if     '${check}'=='False'    wait until page finish loading
-        run keyword if      '${i}'=='2'    fail     Không mở được 'Cập nhật kết nối sàn giao dịch'
+        ${count}    get element count       ${title_menu_cnkn}
+        exit for loop if                    ${count}==1
     END
 
 Bật thu khác khi bán hàng
