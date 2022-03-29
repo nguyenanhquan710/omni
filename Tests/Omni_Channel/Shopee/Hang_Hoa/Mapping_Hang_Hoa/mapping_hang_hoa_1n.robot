@@ -53,6 +53,9 @@ ${button_them_lien_ket}                     //i[@class='fas fa-plus']
     [Tags]    KOL-2051   shopee    live   dev    system   important
     Đăng nhập quản lý trên Kiotviet                                             ${web_url}    ${account}    ${password}
     # case không tự động mapping
+    Đi đến 'Danh mục'
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                              ${ten_sp_Z_tren_KV_1}
+    Đổi mã hàng hoá KV                                                          ${ten_sp_Z_tren_KV_1}         ${ma_sp_Z_tren_KV_1}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
     Kiểm tra đã tồn tại liên kết hàng hoá giữa Sp trên sàn và KV                ${ten_sp_Z_tren_KV_1}    ${ten_sp_X_tren_san_1}
