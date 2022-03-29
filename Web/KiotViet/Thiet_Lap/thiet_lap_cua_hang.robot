@@ -58,9 +58,12 @@ Lấy danh sách hàng trên Sàn TMDT
 
 Mở menu cập nhật kết nối sàn giao dịch
     [Arguments]    ${ten_shop}
-    wait element and click    //div[text()='${ten_shop}' and @class='ng-binding']
-    wait until page finish loading
-    wait until element is visible     ${title_menu_cnkn}
+    FOR    ${i}    IN RANGE    3
+        wait element and click              //div[text()='${ten_shop}' and @class='ng-binding']
+        wait until page finish loading
+        ${count}    get element count       ${title_menu_cnkn}
+        exit for loop if                    ${count}==1
+    END
 
 Bật thu khác khi bán hàng
     ${check}    run keyword and return status    wait until element is visible     ${button_ql_thu_khac_not_active}
