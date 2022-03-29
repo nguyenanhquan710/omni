@@ -29,15 +29,12 @@ Chọn tích hợp kênh bán theo tên sàn TMDT
 
 Chọn danh sách hàng liên kết theo tên shop
     [Arguments]      ${ten_shop}
-    FOR    ${i}    IN RANGE     3
-        wait until element is visible    //div[@class='ng-binding'][text()='${ten_shop}']/a
-        click element using JS    //div[@class='ng-binding'][text()='${ten_shop}']/a
+    FOR    ${i}    IN RANGE    3
+        wait until element is visible       //div[@class='ng-binding'][text()='${ten_shop}']/a
+        click element using JS              //div[@class='ng-binding'][text()='${ten_shop}']/a
         wait until page finish loading
-        ${check}    run keyword and return status      wait until element is visible      ${table_danh_sach_hang}
-        exit for loop if    '${check}'=='True'
-        run keyword if     '${check}'=='False'    reload page
-        run keyword if     '${check}'=='False'    wait until page finish loading
-        run keyword if      '${i}'=='2'    fail     Không mở được 'Danh sách hàng liên kết'
+        ${count}    get element count       ${label_danh_sach_hang_lien_ket}
+        exit for loop if                    ${count}==1
     END
 
 Chọn filter 'Đã liên kết'
