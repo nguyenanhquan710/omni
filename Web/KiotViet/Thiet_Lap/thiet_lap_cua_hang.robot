@@ -29,9 +29,13 @@ Chọn tích hợp kênh bán theo tên sàn TMDT
 
 Chọn danh sách hàng liên kết theo tên shop
     [Arguments]      ${ten_shop}
-    wait until element is visible    //div[@class='ng-binding'][text()='${ten_shop}']/a
-    click element using JS    //div[@class='ng-binding'][text()='${ten_shop}']/a
-    wait until page finish loading
+    FOR    ${i}    IN RANGE    3
+        wait until element is visible       //div[@class='ng-binding'][text()='${ten_shop}']/a
+        click element using JS              //div[@class='ng-binding'][text()='${ten_shop}']/a
+        wait until page finish loading
+        ${count}    get element count       ${label_danh_sach_hang_lien_ket}
+        exit for loop if                    ${count}==1
+    END
 
 Chọn filter 'Đã liên kết'
     wait element and click    ${radio_da_lien_ket}
@@ -350,6 +354,7 @@ ${label_kenh_shopee}                                    //span[text()='Shopee']
 ${label_kenh_lazada}                                    //span[text()='Lazada']
 ${label_kenh_sendo}                                     //span[text()='Sendo']
 ${label_kenh_tiki}                                      //span[text()='Tiki']
+${label_danh_sach_hang_lien_ket}                        //span[text()='Danh sách hàng liên kết']
 ${radio_da_lien_ket}                                    //span[@class='ng-binding'][.='Đã liên kết']
 ${radio_chua_lien_ket}                                  //span[@class='ng-binding'][.='Chưa liên kết']
 ${radio_tat_ca}                                         //span[@class='ng-binding'][.='Tất cả']
