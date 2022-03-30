@@ -18,6 +18,6 @@ def round_number(number,ndigits):
     #ndigits số đằng sau dấu phẩy
     number = float(number)
     ndigits= int(ndigits)
-    new_num=float("{: .10f}".format(number))
+    new_num=float("{: .3f}".format(number))
     new_num = round(new_num,ndigits)
     return new_num

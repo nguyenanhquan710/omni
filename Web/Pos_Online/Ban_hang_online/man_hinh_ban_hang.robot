@@ -135,3 +135,4 @@ ${textarea_note_hoa_don}                            //*[@id="invoice-note"]
 ${label_phuong_thuc_tt}                             //label/span[text()='{}']
 ${textbox_tien_khach_tt}                            //div[contains(text(),'Khách thanh toán')]/following-sibling::div/input
 ${label_tien_thua_tra_kh}                           //div[contains(text(),'Tiền thừa trả khách')]/following-sibling::div/div
+${button_switch_page_right}                         //div[@class="product-page"]/following-sibling::div
