@@ -11,12 +11,14 @@ Resource        ../../../Common/Lib/common_web_keywords.robot
 Kiểm tra phân quyền cho User không xem được đơn hàng của 2 kết nối shopee
     Wait Element And Click                                                  ${button_ban_hang_online}
     Wait until page finish loading
+    run keyword and ignore error     wait element and click                 ${button_close_facebook}
     Wait Until Element Is Visible                                           ${popup_giai_phap_ban_hang}      20s
     element should contain                                                  ${popup_giai_phap_ban_hang}     Giải pháp quản lý bán hàng sàn TMĐT
 
 Kiểm tra phân quyền cho User không xem được đơn hàng của 2 kết nối lazada
     Wait Element And Click                                                  ${button_ban_hang_online}
     Wait until page finish loading
+    run keyword and ignore error     wait element and click                 ${button_close_facebook}
     page should contain element                                             ${button_tu_van_popup_qc}
 *** Variables ***
 ${url_ban_hang_online}              ${URL}/posonline/#/dashboard/analysis

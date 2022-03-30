@@ -155,7 +155,7 @@ Check giảm giá hoá đơn
     Chọn hàng hoá trên MHBH                         4
     Click tuỳ chỉnh hoá đơn
     Click giảm giá hoá đơn
-    Nhập giảm giá sản phẩm VND                      6000000
+    Nhập giảm giá sản phẩm VND                      60000000
     Check giảm giá hoá đơn theo VND                 0
     #case 3: Giảm giá đơn theo %, nhập giảm giá> 100%
     Đi đến 'Bán hàng'
@@ -326,7 +326,7 @@ Check giảm giá hoá đơn theo %
     [Arguments]    ${phan_tram}    ${giam_gia_khach_hang}=no
     ${phan_tram}    set variable if    ${phan_tram}>100    100     ${phan_tram}
     ${giam_gia}    evaluate     ((${phan_tram}/100)*${tong_tien_hh})
-    ${giam_gia}    Evaluate    "%.3f" % ${giam_gia}
+    ${giam_gia}    round_number    ${giam_gia}    3
     ${giam_gia}    convert to integer      ${giam_gia}
     ${giam_gia_vnd}     format vnd price     ${giam_gia}
     run keyword if    '${giam_gia_khach_hang}'=='no'    wait until keyword succeeds      3x    2s    element should contain    ${label_tong_giam_gia_hd}    ${giam_gia_vnd}
