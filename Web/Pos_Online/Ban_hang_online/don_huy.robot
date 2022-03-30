@@ -42,7 +42,7 @@ Test thao tác từ chối hủy đơn hàng không có trackingNo trên POS Onl
     wait until page finish loading
     page should not contain element    //span[contains(text(),'${order_sn}')]
     Kiểm tra đơn hàng đã ở trong DS 'Chưa xử lý'     ${order_sn}
-    page should contain element     //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//div[contains(text(),'Chờ lấy hàng')]
+    page should contain element     //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//div[contains(text(),'Chờ xác nhận')]
 
 Test thao tác không đồng ý hủy đơn hàng trên POS Online
     [Arguments]    ${order_sn}

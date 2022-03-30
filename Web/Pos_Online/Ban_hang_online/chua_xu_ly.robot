@@ -20,7 +20,7 @@ Tìm kiếm đơn hàng
     run keyword if    '${check}'=='False'         fail    Không tìm thấy mã đơn hàng '${ma_dh_pos}'
 
 Chuẩn bị hàng
-    Wait Element And Click    ${button_chuan_bi_hang}
+    Wait Element And Click    ${button_xac_nhan_don}
     wait until page finish loading
     Wait Element And Click    ${button_xac_nhan}
     Wait for text to appear on page    Xác nhận giao đơn hàng thành công
@@ -36,7 +36,7 @@ Hủy đơn hàng
     Wait for text to appear on page    Hủy đơn hàng ${order_sn} thành công!
 
 Chuẩn bị hàng lazada
-    Wait Element And Click    ${button_chuan_bi_hang}
+    Wait Element And Click    ${button_xac_nhan_don}
     wait until page finish loading
 
 Kiểm tra đơn hàng đã ở trong DS 'Chưa xử lý'
@@ -96,7 +96,7 @@ ${url_chua_xu_ly}                       ${URL}/posonline/#/order/unresolved
 ${button_close_facebook}                //a[@role='button' and text()='Đóng']
 ${content_chua_xu_ly}                   //span[text()='Chưa xử lý']
 ${textbox_tim_kiem_dh}                  //input[@placeholder='Tìm kiếm đơn hàng']
-${button_chuan_bi_hang}                 //a[text()=' Chuẩn bị hàng ']
+${button_xac_nhan_don}                 //a[text()=' Xác nhận đơn ']
 ${button_huy_don}                       //a[text()='Hủy đơn ']
 ${button_tim_kiem_filter_date}          //span[text()='Tìm kiếm']
 ${button_xac_nhan}                      //button[text()='Xác nhận ']

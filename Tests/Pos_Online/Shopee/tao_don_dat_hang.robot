@@ -66,7 +66,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
     Kiểm tra đơn hàng không ở trong DS 'Chưa xử lý'  ${order_sn}
     [Teardown]     close all browsers
 
-[Shopee] Kiểm tra nút 'Chuẩn bị hàng'
+[Shopee] Kiểm tra nút 'Xác nhận đơn'
     [Documentation]    Chuẩn bị hàng -> đơn hàng chuyển từ tab 'chưa xử lý' sang tab 'đã xử lý'
     [Tags]    KOL-3861      dev    pos
     Tạo đơn đặt hàng sàn shopee trên KV pos         ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
