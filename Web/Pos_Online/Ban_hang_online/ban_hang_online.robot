@@ -17,6 +17,7 @@ Kiểm tra phân quyền cho User không xem được đơn hàng của 2 kết 
 Kiểm tra phân quyền cho User không xem được đơn hàng của 2 kết nối lazada
     Wait Element And Click                                                  ${button_ban_hang_online}
     Wait until page finish loading
+    run keyword and ignore error     wait element and click                 ${button_close_facebook}
     page should contain element                                             ${button_tu_van_popup_qc}
 *** Variables ***
 ${url_ban_hang_online}              ${URL}/posonline/#/dashboard/analysis
