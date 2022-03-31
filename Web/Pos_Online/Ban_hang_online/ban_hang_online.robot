@@ -9,12 +9,17 @@ Resource        ../../../Common/Lib/common_web_keywords.robot
     run keyword if    '${check}[0]'=='PASS'     wait until element is not visible    ${button_close_facebook}
 
 Kiểm tra phân quyền cho User không xem được đơn hàng của 2 kết nối shopee
-     wait until page finish loading
-     page should not contain element                                               ${button_ban_hang_online}                                                ${popup_giai_phap_ban_hang}     Giải pháp quản lý bán hàng sàn TMĐT
+    Wait Element And Click                                                  ${button_ban_hang_online}
+    Wait until page finish loading
+    run keyword and ignore error     wait element and click                 ${button_close_facebook}
+    Wait Until Element Is Visible                                           ${popup_giai_phap_ban_hang}      20s
+    element should contain                                                  ${popup_giai_phap_ban_hang}     Giải pháp quản lý bán hàng sàn TMĐT
 
 Kiểm tra phân quyền cho User không xem được đơn hàng của 2 kết nối lazada
-     wait until page finish loading
-     page should not contain element                                               ${button_ban_hang_online}
+    Wait Element And Click                                                  ${button_ban_hang_online}
+    Wait until page finish loading
+    run keyword and ignore error     wait element and click                 ${button_close_facebook}
+    page should contain element                                             ${button_tu_van_popup_qc}
 *** Variables ***
 ${url_ban_hang_online}              ${URL}/posonline/#/dashboard/analysis
 ${button_close_facebook}            //a[@role='button' and text()='Đóng']
