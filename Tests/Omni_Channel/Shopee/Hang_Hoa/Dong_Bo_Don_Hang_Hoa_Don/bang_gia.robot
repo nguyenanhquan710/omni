@@ -12,19 +12,18 @@ Suite Setup        Get BearerToken as suite variable    admin
 Suite Teardown     close all browsers
 
 *** Variables ***
-${listbox_shopee_price_info}            (//ul[@aria-live="polite"])[last()]
+${listbox_shopee_price_info}                    (//ul[@aria-live="polite"])[last()]
 
 *** Test Cases ***
 Check bảng giá trong dropdown-list được sắp xếp theo thứ tự alpha beta
-    [Tags]    KOL-931-08    dev   system   important
+    [Tags]    KOL-5914    dev   system   important
     Đăng nhập quản lý trên Kiotviet           ${web_url}    ${account}    ${password}
     Check mặc định hiển thị bảng giá chung
-#    Check bảng giá còn hiệu lực                 bảng giá a
     Check dropdown-list sắp xếp theo thứ tự alpha beta
     [Teardown]    close all browsers
 
 Check export hàng hóa không thuộc bảng giá đang được chọn
-    [Tags]    KOL-931-09   dev    system       important
+    [Tags]    KOL-5915   dev    system       important
     Đăng nhập quản lý trên Kiotviet          ${web_url}    ${account}    ${password}
     Đi đến 'Danh mục'
     Lấy giá bán của sản phẩm                                  Hàng này thuộc bảng giá a         Hàng này thuộc bảng giá b
@@ -37,7 +36,7 @@ Check export hàng hóa không thuộc bảng giá đang được chọn
     [Teardown]    close browser
 
 Check case xóa bảng giá trong combobox
-    [Tags]    KOL-931-18    dev    system
+    [Tags]    KOL-5916    dev    system
     Đăng nhập quản lý trên Kiotviet          ${web_url}    ${account}    ${password}
     Thêm bảng giá                                       Bảng giá này để xóa
     Kiểm tra tồn tại tên bảng giá trong combobox        Bảng giá này để xóa
@@ -46,7 +45,7 @@ Check case xóa bảng giá trong combobox
     [Teardown]    close browser
 
 Check case sửa giá trị bảng giá
-    [Tags]    KOL-931-19    dev    system
+    [Tags]    KOL-5917    dev    system
     Đăng nhập quản lý trên Kiotviet         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập giá'
     Thêm bảng giá                           Bảng giá này để sửa
