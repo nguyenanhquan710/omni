@@ -21,11 +21,6 @@ ${label_giam_gia_hd}                            //div[contains(text(),'Giảm gi
 ${label_kh_can_tra}                             //div[contains(text(),'Khách cần trả')]/following-sibling::div | //div[contains(text(),'Khách cần trả')]/following-sibling::h4
 
 *** Test Cases ***
-checkew943
-    FOR    ${i}    IN RANGE     5
-        Tạo hàng hoá tìm kiếm trên MHBH
-    END
-
 Tìm sản phẩm
     [Documentation]      - Check Chi tiết sản phẩm trong Danh sách kết quả tìm kiếm
                   ...    - Nhập tìm kiếm mã SP/ Tên SP đã bị xóa trên hệ thống
