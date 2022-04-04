@@ -21,6 +21,11 @@ ${label_giam_gia_hd}                            //div[contains(text(),'Giảm gi
 ${label_kh_can_tra}                             //div[contains(text(),'Khách cần trả')]/following-sibling::div | //div[contains(text(),'Khách cần trả')]/following-sibling::h4
 
 *** Test Cases ***
+checkew943
+    FOR    ${i}    IN RANGE     5
+        Tạo hàng hoá tìm kiếm trên MHBH
+    END
+
 Tìm sản phẩm
     [Documentation]      - Check Chi tiết sản phẩm trong Danh sách kết quả tìm kiếm
                   ...    - Nhập tìm kiếm mã SP/ Tên SP đã bị xóa trên hệ thống
@@ -201,7 +206,7 @@ Check giảm giá theo nhóm khách hàng
     #check tuỳ chọn giảm giá theo nhóm
     Click giảm giá hoá đơn
     Tuỳ chọn giảm giá theo nhóm KH                          AT giam 20k
-    Check giảm giá hoá đơn theo VND                         20000    giam_gia_khach_hang=yes
+    Check giảm giá hoá đơn theo VND                         20000    #giam_gia_khach_hang=yes
     [Teardown]    close browser
 
 Check validate khách hàng khi tạo đơn
