@@ -457,4 +457,4 @@ Tạo hàng hoá tìm kiếm trên MHBH
     ${ten_hh}    generate random string      5      [LETTERS][NUMBERS]
     set test variable                               ${ma_hh}        auto${ma_hh}
     set test variable                               ${ten_hh}       Auto MHBH ${ten_hh}
-    Tạo hàng hoá KV trên trang Danh mục qua API     ${ma_hh}        ${ten_hh}    auto_test    55555    22222    111
+    Tạo hàng hoá KV trên trang Danh mục qua API     ${ma_hh}        ${ten_hh}    auto_test    90000    22222    111
