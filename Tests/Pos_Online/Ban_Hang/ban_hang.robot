@@ -350,7 +350,7 @@ Chọn hàng hoá trên MHBH
 
 Check giảm giá hoá đơn theo VND
     [Arguments]      ${giam_gia}    ${giam_gia_khach_hang}=no
-    ${giam_gia}    set variable if      ${giam_gia}>${tong_tien_hh} and '${giam_gia_khach_hang}'=='no'       ${tong_tien_hh}
+    ${giam_gia}    set variable if      ${giam_gia}>${tong_tien_hh} and '${giam_gia_khach_hang}'=='no'      ${tong_tien_hh}    ${giam_gia}
     ${giam_gia_vnd}    format vnd price      ${giam_gia}
     ${tong_tien_hh_vnd}    format vnd price      ${tong_tien_hh}
     ${giam_gia_vnd}     set variable if      '${giam_gia}'!='0'    ${giam_gia_vnd}    ${tong_tien_hh_vnd}
@@ -361,7 +361,7 @@ Check giảm giá hoá đơn theo VND
     wait until keyword succeeds      3x    1s    element should contain     ${label_giam_gia_hd}     ${giam_gia_vnd}
     ${kh_can_tra_raw}    evaluate     ${tong_tien_hh}-${giam_gia}
     ${kh_can_tra_raw}    format vnd price      ${kh_can_tra_raw}
-    ${kh_can_tra}    set variable if      '${giam_gia}'!='0'    ${kh_can_tra_raw}    0
+    ${kh_can_tra}    set variable if      '${giam_gia}'!='0' and '${giam_gia_khach_hang}'=='no'    ${kh_can_tra_raw}    0
     element should contain     ${label_kh_can_tra}     ${kh_can_tra}
 
 Check giảm giá hàng hoá %
