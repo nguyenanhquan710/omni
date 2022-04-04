@@ -31,7 +31,7 @@ ${tro_gia_shopee_1}                           5000
 #Đăng bán sản phẩm 1 ghành hàng
 ${ten_sp_KV_3}                                Auto Đăng bán sản phẩm 1 nghành hàng
 ${ma_hang_sp_KV_3}                            AUTOsHOPE74s8gq
-${nghanh_hang_san_pham}                       Văn Phòng Phẩm > Bút Các Loại > Bút Chì
+${nghanh_hang_san_pham}                       Văn Phòng Phẩm > Bút Các Loại
 ${ten_hinh_anh}                               dang_ban_san_pham_mot_nghanh_hang_shopee.jpg
 *** Test Cases ***
 [Shopee] Đồng bộ trợ giá shopee hoàn lại khi trả hàng
@@ -176,7 +176,7 @@ ${ten_hinh_anh}                               dang_ban_san_pham_mot_nghanh_hang_
     Sửa lại tên sản phẩm đăng lên sàn                               ${ten_sp_KV_3}_ABC
     Tạo directory path cho ảnh                                      ${ten_hinh_anh}
     upload ảnh sản phẩm                                             ${image_dir_path}
-    Thêm mô tả hàng hoá trên sàn                                    ${nghanh_hang_san_pham} ${nghanh_hang_san_pham} ${nghanh_hang_san_pham}
+    Thêm mô tả hàng hoá trên sàn                                    ${nghanh_hang_san_pham} ${nghanh_hang_san_pham} ${nghanh_hang_san_pham} ${nghanh_hang_san_pham} ${nghanh_hang_san_pham}
     Chọn Brand cho hàng hoá                                         Thiên Long
     Nhập cân nặng sản phẩm                                          500
     Nhập chiều dài sản phẩm                                         20
