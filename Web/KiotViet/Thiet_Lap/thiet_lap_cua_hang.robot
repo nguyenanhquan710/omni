@@ -137,6 +137,7 @@ Lưu cấu hình cập nhật kết nối sàn giao dịch
     run keyword if    '${check}'!='0'    click element    ${button_confirm_da_hieu}
     run keyword if    '${check}'!='0'    wait until page finish loading
     wait until element is not visible    ${button_luu_cau_hinh_ket_noi}    timeout=10s
+    sleep   120s
 
 Lưu cấu hình đồng bộ đơn hàng tạo kể từ hôm nay
     execute javascript click on element by xpath    ${button_luu_cau_hinh_ket_noi}
@@ -149,6 +150,7 @@ Lưu cấu hình đồng bộ đơn hàng tạo kể từ hôm nay
     run keyword if    '${check}'!='0'    click element    ${button_confirm_da_hieu}
     run keyword if    '${check}'!='0'    wait until page finish loading
     wait until element is not visible    ${button_luu_cau_hinh_ket_noi}    timeout=10s
+    sleep   120s
 
 Lưu cấu hình đồng bộ đơn hàng tạo sau khi thiết lập
     execute javascript click on element by xpath    ${button_luu_cau_hinh_ket_noi}
@@ -161,6 +163,7 @@ Lưu cấu hình đồng bộ đơn hàng tạo sau khi thiết lập
     run keyword if    '${check}'!='0'    click element    ${button_confirm_da_hieu}
     run keyword if    '${check}'!='0'    wait until page finish loading
     wait until element is not visible    ${button_luu_cau_hinh_ket_noi}    timeout=10s
+    sleep   120s
 
 Lưu cấu hình đồng bộ đơn hàng tạo hoặc cập nhật kể từ hôm nay
     execute javascript click on element by xpath    ${button_luu_cau_hinh_ket_noi}
@@ -173,6 +176,7 @@ Lưu cấu hình đồng bộ đơn hàng tạo hoặc cập nhật kể từ h�
     run keyword if    '${check}'!='0'    click element    ${button_confirm_da_hieu}
     run keyword if    '${check}'!='0'    wait until page finish loading
     wait until element is not visible    ${button_luu_cau_hinh_ket_noi}    timeout=10s
+    sleep   120s
 
 Lưu cấu hình đồng bộ đơn hàng tạo hoặc cập nhật sau khi thiết lập
     execute javascript click on element by xpath    ${button_luu_cau_hinh_ket_noi}
@@ -187,6 +191,7 @@ Lưu cấu hình đồng bộ đơn hàng tạo hoặc cập nhật sau khi thi�
     run keyword if    '${check}'!='0'    click element    ${button_confirm_da_hieu}
     run keyword if    '${check}'!='0'    wait until page finish loading
     wait until element is not visible    ${button_luu_cau_hinh_ket_noi}    timeout=10s
+    sleep   120s
 
 Xoá hàng hoá liên kết trên sàn và KV
     [Arguments]    ${ten_kenh_ban}    ${ten_shop}    ${ten_san_pham_tren_san}

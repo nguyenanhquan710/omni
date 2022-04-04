@@ -24,7 +24,7 @@ Nhập 'Mật khẩu'
     Nhập 'Mật khẩu'         ${password}
     Đăng nhập quản lý
     Wait until page finish loading
-    wait until element is visible    ${label_tong_quan}
+    wait until element is visible    ${label_tong_quan}        30s
     run keyword and ignore error    wait element and click     ${button_xem_ngay}
     Wait until page finish loading
     ${check}    ${none}    run keyword and ignore error      wait element and click      ${popup_quang_cao}
