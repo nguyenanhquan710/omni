@@ -156,7 +156,7 @@ Check giảm giá hoá đơn
     Click tuỳ chỉnh hoá đơn
     Click giảm giá hoá đơn
     Nhập giảm giá sản phẩm VND                      60000000
-    Check giảm giá hoá đơn theo VND                 0
+    Check giảm giá hoá đơn theo VND                 60000000
     #case 3: Giảm giá đơn theo %, nhập giảm giá> 100%
     Đi đến 'Bán hàng'
     Chọn hàng hoá trên MHBH                         2
@@ -201,7 +201,7 @@ Check giảm giá theo nhóm khách hàng
     #check tuỳ chọn giảm giá theo nhóm
     Click giảm giá hoá đơn
     Tuỳ chọn giảm giá theo nhóm KH                          AT giam 20k
-    Check giảm giá hoá đơn theo VND                         20000    giam_gia_khach_hang=yes
+    Check giảm giá hoá đơn theo VND                         20000    #giam_gia_khach_hang=yes
     [Teardown]    close browser
 
 Check validate khách hàng khi tạo đơn
@@ -350,6 +350,7 @@ Chọn hàng hoá trên MHBH
 
 Check giảm giá hoá đơn theo VND
     [Arguments]      ${giam_gia}    ${giam_gia_khach_hang}=no
+    ${giam_gia}    set variable if      ${giam_gia}>${tong_tien_hh} and '${giam_gia_khach_hang}'=='no'      ${tong_tien_hh}    ${giam_gia}
     ${giam_gia_vnd}    format vnd price      ${giam_gia}
     ${tong_tien_hh_vnd}    format vnd price      ${tong_tien_hh}
     ${giam_gia_vnd}     set variable if      '${giam_gia}'!='0'    ${giam_gia_vnd}    ${tong_tien_hh_vnd}
@@ -360,7 +361,7 @@ Check giảm giá hoá đơn theo VND
     wait until keyword succeeds      3x    1s    element should contain     ${label_giam_gia_hd}     ${giam_gia_vnd}
     ${kh_can_tra_raw}    evaluate     ${tong_tien_hh}-${giam_gia}
     ${kh_can_tra_raw}    format vnd price      ${kh_can_tra_raw}
-    ${kh_can_tra}    set variable if      '${giam_gia}'!='0'    ${kh_can_tra_raw}    0
+    ${kh_can_tra}    set variable if      '${giam_gia}'!='0' and '${giam_gia_khach_hang}'=='no'    ${kh_can_tra_raw}    0
     element should contain     ${label_kh_can_tra}     ${kh_can_tra}
 
 Check giảm giá hàng hoá %
@@ -451,4 +452,4 @@ Tạo hàng hoá tìm kiếm trên MHBH
     ${ten_hh}    generate random string      5      [LETTERS][NUMBERS]
     set test variable                               ${ma_hh}        auto${ma_hh}
     set test variable                               ${ten_hh}       Auto MHBH ${ten_hh}
-    Tạo hàng hoá KV trên trang Danh mục qua API     ${ma_hh}        ${ten_hh}    auto_test    55555    22222    111
+    Tạo hàng hoá KV trên trang Danh mục qua API     ${ma_hh}        ${ten_hh}    auto_test    90000    22222    111
