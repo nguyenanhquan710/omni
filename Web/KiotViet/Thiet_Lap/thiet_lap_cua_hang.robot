@@ -58,6 +58,7 @@ Lấy danh sách hàng trên Sàn TMDT
 
 Mở menu cập nhật kết nối sàn giao dịch
     [Arguments]    ${ten_shop}
+    set test variable    ${changed}         0
     FOR    ${i}    IN RANGE    3
         wait element and click              //div[text()='${ten_shop}' and @class='ng-binding']
         wait until page finish loading
@@ -81,63 +82,105 @@ Bật tính năng đồng bộ số lượng bán
     ${display}     run keyword and return status       wait until element is visible    ${toogle_dong_bo_so_luong_ban_active}
     run keyword if
     ...     '${display}'=='False'
-    ...     click element    ${toogle_dong_bo_so_luong_ban_not_active}
+    ...     run keywords    click element    ${toogle_dong_bo_so_luong_ban_not_active}
+    ...     AND
+    ...     set test variable    ${changed}     1
 
 Bật tính năng đồng bộ đơn hàng
     ${display}     run keyword and return status       wait until element is visible    ${toogle_dong_bo_don_hang_active}
     run keyword if
     ...     '${display}'=='False'
-    ...     click element    ${toogle_dong_bo_don_hang_not_active}
+    ...     run keywords    click element    ${toogle_dong_bo_don_hang_not_active}
+    ...     AND
+    ...     set test variable    ${changed}     1
 
 Tắt tính năng đồng bộ đơn hàng
     ${display}     run keyword and return status       wait until element is visible    ${toogle_dong_bo_don_hang_active}
     run keyword if
     ...     '${display}'=='True'
-    ...     click element    ${toogle_dong_bo_don_hang_active}
+    ...     run keywords    click element    ${toogle_dong_bo_don_hang_active}
+    ...     AND
+    ...     set test variable    ${changed}     1
     ${confirm}     run keyword and return status       wait until element is visible    ${button_tat_dong_bo_don_hang_confirm}
     run keyword if
     ...     '${confirm}'=='True'
     ...     click element    ${button_tat_dong_bo_don_hang_confirm}
 
+
 Bật tính năng đồng bộ giá bán
     ${display}     run keyword and return status       wait until element is visible    ${toogle_dong_bo_gia_ban_active}
     run keyword if
     ...     '${display}'=='False'
-    ...     click element    ${toogle_dong_bo_gia_ban_not_active}
+    ...     run keywords    click element    ${toogle_dong_bo_gia_ban_not_active}
+    ...     AND
+    ...     set test variable    ${changed}     1
 
 Bật tính năng tự động liên kết hàng hoá khi trùng SKU
     ${GET_auto_link_if_same_sku_ON}    run keyword and return status    wait until element is visible    ${toggle_tu_dong_lien_ket_trung_ma_hang_not_active}
-    run keyword if    '${GET_auto_link_if_same_sku_ON}'=='True'    click element    ${toggle_tu_dong_lien_ket_trung_ma_hang_not_active}
+    run keyword if
+    ...     '${GET_auto_link_if_same_sku_ON}'=='True'
+    ...     run keywords    click element    ${toggle_tu_dong_lien_ket_trung_ma_hang_not_active}
+    ...     AND
+    ...     set test variable    ${changed}     1
 
 Tắt tính năng tự động liên kết hàng trùng mã hàng - sku
     ${display}     run keyword and return status       wait until element is visible    ${toggle_tu_dong_lien_ket_trung_ma_hang_active}
     run keyword if
     ...     '${display}'=='True'
-    ...     click element    ${toggle_tu_dong_lien_ket_trung_ma_hang_active}
+    ...     run keywords    click element    ${toggle_tu_dong_lien_ket_trung_ma_hang_active}
+    ...     AND
+    ...     set test variable    ${changed}     1
 
 Tùy chỉnh cấu hình đồng bộ số lượng bán
     [Arguments]    ${tuy_chinh_so_luong_ban}
-    execute javascript click on element by xpath    ${select_so_luong_ban}
-    execute javascript click on element by xpath    //li[@role='option'][.='${tuy_chinh_so_luong_ban}']
+    ${option}      get text                         ${option_so_luong_ban}
+    run keyword if
+    ...     '${option}'!='${tuy_chinh_so_luong_ban}'
+    ...     run keywords
+    ...     execute javascript click on element by xpath    ${select_so_luong_ban}
+    ...     AND
+    ...     execute javascript click on element by xpath    //li[@role='option'][.='${tuy_chinh_so_luong_ban}']
+    ...     AND
+    ...     set test variable    ${changed}     1
 
 Tùy chỉnh cấu hình đồng bộ giá bán
     [Arguments]    ${tuy_chinh_gia_ban}
-    execute javascript click on element by xpath    ${select_bang_gia_ban}
-    execute javascript click on element by xpath    //ul[@aria-hidden='false']/li[@role='option' and text()='${tuy_chinh_gia_ban}']
+    ${option}      get text                         ${option_bang_gia_ban}
+    run keyword if
+    ...     '${option}'!='${tuy_chinh_gia_ban}'
+     ...    run keywords
+    ...     execute javascript click on element by xpath    ${select_bang_gia_ban}${select_so_luong_ban}
+    ...     AND
+    ...     execute javascript click on element by xpath    //ul[@aria-hidden='false']/li[@role='option' and text()='${tuy_chinh_gia_ban}']
+    ...     AND
+    ...     set test variable    ${changed}     1
 
 Tùy chỉnh cấu hình bảng giá khuyến mãi
     [Arguments]    ${tuy_chinh_gia_khuyen_mai}
-    execute javascript click on element by xpath    ${select_bang_gia_khuyen_mai}
-    execute javascript click on element by xpath    //ul[@aria-hidden='false']/li[@role='option' and text()='${tuy_chinh_gia_khuyen_mai}']
+    ${option}      get text                         ${option_bang_gia_khuyen_mai}
+    run keyword if
+    ...     '${option}'!='${tuy_chinh_gia_khuyen_mai}'
+    ...     run keywords
+    ...     execute javascript click on element by xpath    ${select_bang_gia_khuyen_mai}
+    ...     AND
+    ...     execute javascript click on element by xpath    //ul[@aria-hidden='false']/li[@role='option' and text()='${tuy_chinh_gia_khuyen_mai}']
+    ...     AND
+    ...     set test variable    ${changed}     1
 
 Lưu cấu hình cập nhật kết nối sàn giao dịch
+    run keyword if
+    ...     '${changed}'=='1'
+    ...     Lưu cấu hình cập nhật kết nối
+    ...     ELSE
+    ...     Đóng cửa sổ cập nhật kết nối sàn giao dịch
+
+Lưu cấu hình cập nhật kết nối
     execute javascript click on element by xpath    ${button_luu_cau_hinh_ket_noi}
     wait until page finish loading
     ${check}    get element count     ${button_confirm_da_hieu}
     run keyword if    '${check}'!='0'    click element    ${button_confirm_da_hieu}
     run keyword if    '${check}'!='0'    wait until page finish loading
     wait until element is not visible    ${button_luu_cau_hinh_ket_noi}    timeout=10s
-    sleep   120s
 
 Lưu cấu hình đồng bộ đơn hàng tạo kể từ hôm nay
     execute javascript click on element by xpath    ${button_luu_cau_hinh_ket_noi}
@@ -150,7 +193,6 @@ Lưu cấu hình đồng bộ đơn hàng tạo kể từ hôm nay
     run keyword if    '${check}'!='0'    click element    ${button_confirm_da_hieu}
     run keyword if    '${check}'!='0'    wait until page finish loading
     wait until element is not visible    ${button_luu_cau_hinh_ket_noi}    timeout=10s
-    sleep   120s
 
 Lưu cấu hình đồng bộ đơn hàng tạo sau khi thiết lập
     execute javascript click on element by xpath    ${button_luu_cau_hinh_ket_noi}
@@ -163,7 +205,6 @@ Lưu cấu hình đồng bộ đơn hàng tạo sau khi thiết lập
     run keyword if    '${check}'!='0'    click element    ${button_confirm_da_hieu}
     run keyword if    '${check}'!='0'    wait until page finish loading
     wait until element is not visible    ${button_luu_cau_hinh_ket_noi}    timeout=10s
-    sleep   120s
 
 Lưu cấu hình đồng bộ đơn hàng tạo hoặc cập nhật kể từ hôm nay
     execute javascript click on element by xpath    ${button_luu_cau_hinh_ket_noi}
@@ -176,7 +217,6 @@ Lưu cấu hình đồng bộ đơn hàng tạo hoặc cập nhật kể từ h�
     run keyword if    '${check}'!='0'    click element    ${button_confirm_da_hieu}
     run keyword if    '${check}'!='0'    wait until page finish loading
     wait until element is not visible    ${button_luu_cau_hinh_ket_noi}    timeout=10s
-    sleep   120s
 
 Lưu cấu hình đồng bộ đơn hàng tạo hoặc cập nhật sau khi thiết lập
     execute javascript click on element by xpath    ${button_luu_cau_hinh_ket_noi}
@@ -191,7 +231,6 @@ Lưu cấu hình đồng bộ đơn hàng tạo hoặc cập nhật sau khi thi�
     run keyword if    '${check}'!='0'    click element    ${button_confirm_da_hieu}
     run keyword if    '${check}'!='0'    wait until page finish loading
     wait until element is not visible    ${button_luu_cau_hinh_ket_noi}    timeout=10s
-    sleep   120s
 
 Xoá hàng hoá liên kết trên sàn và KV
     [Arguments]    ${ten_kenh_ban}    ${ten_shop}    ${ten_san_pham_tren_san}
@@ -339,11 +378,15 @@ Thêm hàng hoá KV mới tại danh sách liên kết
     wait element and click           ${button_save_hh_kv}
     wait until element is not visible       ${button_save_hh_kv}
 
+Đóng cửa sổ cập nhật kết nối sàn giao dịch
+    click element                    ${button_dong_cua_so_cau_hinh_ket_noi_san}
+
 *** Variables ***
 ${title_menu_cnkn}                                      //span[contains(text(),'Cập nhật kết nối sàn giao dịch')]
 ${toast_check_message}                                  //div[@class="toast-message"]
 ${button_ql_thu_khac_active}                            //h3[text()='Thu khác khi bán hàng']/parent::div/following-sibling::div/span[@class='toogle active']
 ${button_ql_thu_khac_not_active}                        //h3[text()='Thu khác khi bán hàng']/parent::div/following-sibling::div/span[@class='toogle']
+${button_dong_cua_so_cau_hinh_ket_noi_san}              //div[preceding-sibling::span[contains(text(),'Cập nhật kết nối sàn giao dịch')]]/a/span[@role='presentation']
 ${label_giao_dich}                                      //span[@class='k-span ng-binding' and text() = 'Giao dịch']
 ${button_save_hh_kv}                                    //a[@ng-enter="SaveProduct()"]
 ${textbox_ten_kv}                                       //input[@kv-valid-special-chars="Tên hàng"]
@@ -374,8 +417,11 @@ ${toogle_dong_bo_gia_ban_not_active}                    //div[preceding-sibling:
 ${toogle_dong_bo_gia_ban_active}                        //div[preceding-sibling::label[normalize-space(text())='Đồng bộ giá bán']]/span[@class='toogle active']
 ${toggle_tu_dong_lien_ket_trung_ma_hang_not_active}     //span[@class='toogle' and contains(@ng-click,'autoMappingSKU')]    #xpath hiển thị tự động mapping đang đc bật
 ${toggle_tu_dong_lien_ket_trung_ma_hang_active}         //span[@class='toogle active' and contains(@ng-click,'autoMappingSKU')]    #xpath hiển thị tự động mapping đang đc tắt
+${option_so_luong_ban}                                  //div[@ng-show='vm.IsSyncOnHand']//span[@class='k-input ng-scope']
 ${select_so_luong_ban}                                  //div[@ng-show='vm.IsSyncOnHand']//span[@class='k-select']
+${option_bang_gia_ban}                                  //div[preceding-sibling::label[text()='Bảng giá bán']]//span[@class='k-input ng-scope']
 ${select_bang_gia_ban}                                  //div[preceding-sibling::label[text()='Bảng giá bán']]//span[@class='k-select']
+${option_bang_gia_khuyen_mai}                           //div[preceding-sibling::label[text()='Bảng giá khuyến mại']]//span[@class='k-input ng-scope']
 ${select_bang_gia_khuyen_mai}                           //div[preceding-sibling::label[text()='Bảng giá khuyến mại']]//span[@class='k-select']
 ${button_luu_cau_hinh_ket_noi}                          //div[@kendo-window='myKendoWindow']//a[text()='Lưu']
 ${textbox_tim_kiem_tren_san}                            //input[@placeholder='Tìm kiếm theo item ID, mã SKU, tên hàng' or @placeholder='Tìm kiếm theo item ID, mã hàng, tên hàng']
