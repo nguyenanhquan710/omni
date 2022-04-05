@@ -149,7 +149,7 @@ Tùy chỉnh cấu hình đồng bộ giá bán
     run keyword if
     ...     '${option}'!='${tuy_chinh_gia_ban}'
      ...    run keywords
-    ...     execute javascript click on element by xpath    ${select_bang_gia_ban}${select_so_luong_ban}
+    ...     execute javascript click on element by xpath    ${select_bang_gia_ban}
     ...     AND
     ...     execute javascript click on element by xpath    //ul[@aria-hidden='false']/li[@role='option' and text()='${tuy_chinh_gia_ban}']
     ...     AND
