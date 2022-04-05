@@ -30,6 +30,7 @@ Xóa bảng giá
     Mở thiết lập sửa bảng giá
     wait element and click    ${button_xoa_bang_gia}
     wait element and click    ${button_dong_y_popup}
+    wait until page finish loading
 
 Verify bảng giá đã được xóa
     [Arguments]    ${ten_bang_gia}
@@ -60,6 +61,7 @@ Sửa giá trị bảng giá và verify update bảng giá
     input text    ${input_gia_ban_thay_doi}      50
     Wait Element And Click    ${button_%}
     Wait Element And Click    ${button_luu}
+    wait until page finish loading
     Wait Element And Click    ${button_sua_bang_gia}
     Wait Element And Click    ${tab_thiet_lap_nang_cao}
     page should contain element    //span[@class='k-input ng-scope' and text()='Giá vốn']

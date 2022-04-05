@@ -2,6 +2,8 @@
 Resource        ../../../Common/Lib/common_kiotviet_keywords.robot
 Resource        ../../../Common/Lib/common_web_keywords.robot
 Resource        ../../../Resources/Environment_Data/Env_Product/${env}.robot
+Library            ExcelLibrary
+
 
 *** Keywords ***
 Đi đến 'Danh mục'
@@ -260,7 +262,52 @@ Click Ngừng kinh doanh
     Wait Element And Click                  ${button_ngung_kinh_doanh}
     wait element and click                  ${button_dong_y}
     wait until element is not visible       ${button_dong_y}
+
+Lấy giá bán của sản phẩm
+    [Arguments]    ${san_pham}
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá         ${san_pham}
+    ${gia_ban}     get text    ${gia_ban_cua_san_pham}
+    [Return]    ${gia_ban}
+
+Chọn hàng hóa theo tên hàng hóa
+    [Arguments]    ${ten_hang_hoa}
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá          ${ten_hang_hoa}
+    wait element and click                                  ${select_box_chon_hang_hoa}
+
+Xuất file mẫu Shopee theo tên bảng giá
+    [Arguments]    ${ten_bang_gia}
+    wait element and click    ${button_thao_tac}
+    wait element and click    ${button_xuat_file_mau_shopee}
+    wait until page finish loading
+    wait element and click    ${button_select_bang_gia_xuat_file_mau}
+    Wait Element And Click    ${input_tim_kiem_bang_gia_xuat_file}
+    wait element and input text    ${input_tim_kiem_bang_gia_xuat_file}     ${ten_bang_gia}
+    Wait Element And Click    //li[.="${ten_bang_gia}"]
+    Wait Element And Click    ${button_xac_nhan_xuat_file}
+    wait until page contains element    //a[text()='Nhấn vào đây để tải xuống']         20s
+    sleep   3s
+    press keys    None       RETURN
+
+Lấy tên file excel tải về
+    ${ten_file}     get text    //h5[@class="ng-binding"]
+    set test variable    ${ten_file}        ${ten_file}
+
+Đọc file download
+    [Arguments]    ${data_file}     ${sheet_name}
+    open excel document    ${data_file}     ${sheet_name}
+    ${gia_sp_theo_bang_gia}     read excel cell              col_num=11    row_num=7
+    ${ten_sp}                   read excel cell              col_num=2    row_num=7
+    set test variable    ${gia_sp_theo_bang_gia}        ${gia_sp_theo_bang_gia}
+    set test variable    ${ten_sp}                      ${ten_sp}
+
+Check export hàng hóa không thuộc bảng giá được chọn
+    [Arguments]     ${gia_sp_theo_bang_gia}    ${ten_sp}
+    should be equal as strings    ${ten_sp}         Hàng này thuộc bảng giá a
+    should be equal as strings    ${gia_sp_theo_bang_gia}      50.0
+
 *** Variables ***
+${gia_ban_cua_san_pham}                 //label[text()='Giá bán:']/following-sibling::div
+${select_box_chon_hang_hoa}             //tr[@class="k-alt k-master-row ng-scope k-master-state"]//label[@class="quickaction_chk dpb has-pretty-child"]
 ${url_hang_hoa_danh_muc}                ${web_url}/#/Products
 ${textbox_ten_hh_len_san}               //input[@ng-model='vm.productPushChannel.name']
 ${button_luu_va_dang_ban}               //a[@ng-enter='vm.saveAndPush()' and text()='Lưu và đăng bán']
@@ -289,7 +336,6 @@ ${label_input_gia_popup}                //label[@class='control-label ng-binding
 ${textbox_cap_nhat_ten_hang_hoa}        //input[@kv-valid-special-chars='Tên hàng']
 ${input_ton_kho}                        //input[@ng-model='product.OnHand']
 ${input_gia_ban}                        //input[@ng-model='product.BasePrice']
-#tab liên kết kênh bán
 ${tab_hh_lien_ket_kenh_ban}             //span[@class='k-link'][text()='Liên kết kênh bán']
 ${table_lien_ket_kenh_ban}              //b[@class='ng-binding' and text()='{}']/ancestor::div[@ng-repeat='channelType in channelTypes']//tbody[@role="rowgroup"]
 ${label_lo_han_su_dung}                 //span[text()='Lô – hạn sử dụng']
@@ -317,3 +363,7 @@ ${content_import_export}                (//*[@id='importExportContent'])[1]
 ${button_colse_export_shopee_file}      //span[.='Xuất file hàng hóa mẫu Shopee']/following-sibling::div/a[.='Close']
 ${button_ngung_kinh_doanh}              //a[text()=' Ngừng kinh doanh']
 ${button_dong_y}                        //a[@ng-click="onSave()"]
+${button_xuat_file_mau_shopee}          //a[.=' Xuất file mẫu Shopee']
+${button_select_bang_gia_xuat_file_mau}     //label[.='Bảng giá']/following-sibling::div//span[text()='select']
+${input_tim_kiem_bang_gia_xuat_file}        //div[@class="k-animation-container"]//input
+${button_xac_nhan_xuat_file}            //a[.="Xác nhận"]
