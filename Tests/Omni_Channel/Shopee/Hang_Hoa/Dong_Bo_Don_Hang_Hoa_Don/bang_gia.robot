@@ -50,9 +50,7 @@ Check case sửa giá trị bảng giá
     Đăng nhập quản lý trên Kiotviet         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập giá'
     Thêm bảng giá
-    Sửa tên bảng giá và verify update bảng giá trong combobox
-    Sửa giá trị bảng giá và verify update bảng giá                  ${ten_bang_gia_da_sua}
-    Xóa bảng giá                                                    ${ten_bang_gia_da_sua}
+    Sửa tên bảng giá, verify update bảng giá và xóa bảng giá vừa tạo
     [Teardown]    close browser
 
 [Shopee] User không có quyền xem bảng giá
