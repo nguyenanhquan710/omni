@@ -25,10 +25,12 @@ Nhập 'Mật khẩu'
     Đăng nhập quản lý
     Wait until page finish loading
     wait until element is visible    ${label_tong_quan}        30s
+    Wait until page finish loading
     run keyword and ignore error    wait element and click     ${button_xem_ngay}
     Wait until page finish loading
     ${check}    ${none}    run keyword and ignore error      wait element and click      ${popup_quang_cao}
-    run keyword if      '${check}'=='PASS'    run keywords     wait until element is visible     ${button_close_qc}     AND    reload page
+    run keyword if      '${check}'=='PASS'    execute javascript click on element by xpath     ${button_close_qc}
+    Wait until page finish loading
 
 Click đăng xuất tài khoản
     Wait Element And Click      ${button_nguoi_dung}
@@ -45,4 +47,4 @@ ${button_xem_ngay}                   //button[text()='Xem ngay']
 ${button_nguoi_dung}                  //*[@id="mainHeader"]//a[@class="dpib userName"]
 ${button_dang_xuat}                  (//a[@ng-click="logout()"])[1]
 ${popup_quang_cao}                   //label[text()=' Không hiển thị lần sau']
-${button_close_qc}                   //span[text()='button close']/parent::span
+${button_close_qc}                   //span[@class='vodal-close']
