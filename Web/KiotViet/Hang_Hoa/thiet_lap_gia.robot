@@ -9,7 +9,7 @@ Resource        ../../../Resources/Environment_Data/Env_Product/${env}.robot
     wait until page finish loading
 
 Thêm bảng giá
-    [Arguments]    ${ten_bang_gia}
+    ${ten_bang_gia}        Generate Random String      8       [LETTERS]
     Đi đến 'Thiết lập giá'
     wait element and click    ${button_them_bang_gia}
     input text    ${input_them_bang_gia}      ${ten_bang_gia}
@@ -42,14 +42,15 @@ Clear Text Field
   press keys  ${inputField}  CTRL+a+BACKSPACE
 
 Sửa tên bảng giá và verify update bảng giá trong combobox
-    [Arguments]    ${ten_bang_gia}
+    ${ten_bang_gia_da_sua}      generate random string    8     [LETTERS]
     Wait Element And Click    ${button_sua_bang_gia}
     wait until element is visible    ${input_ten_bang_gia}
     Clear Text Field    ${input_ten_bang_gia}
-    input text    ${input_ten_bang_gia}     ${ten_bang_gia}
+    input text    ${input_ten_bang_gia}     ${ten_bang_gia_da_sua}
     Wait Element And Click      ${button_luu}
     Wait Element And Click      ${input_combobox}
-    page should contain element    //ul[@id='multiselectPriceBooks_listbox']//span[text()='${ten_bang_gia}']
+    page should contain element    //ul[@id='multiselectPriceBooks_listbox']//span[text()='${ten_bang_gia_da_sua}']
+    [Return]    ${ten_bang_gia_da_sua}
 
 Sửa giá trị bảng giá và verify update bảng giá
     [Arguments]     ${ten_bang_gia}
@@ -66,6 +67,11 @@ Sửa giá trị bảng giá và verify update bảng giá
     Wait Element And Click    ${tab_thiet_lap_nang_cao}
     page should contain element    //span[@class='k-input ng-scope' and text()='Giá vốn']
     Wait Element And Click    ${button_bo_qua}
+
+Sửa tên bảng giá, verify update bảng giá và xóa bảng giá vừa tạo
+    ${ten_bang_gia_da_sua}        Sửa tên bảng giá và verify update bảng giá trong combobox
+    Sửa giá trị bảng giá và verify update bảng giá      ${ten_bang_gia_da_sua}
+    Xóa bảng giá                                        ${ten_bang_gia_da_sua}
 
 Tìm kiếm hàng hóa
     [Arguments]    ${ten_hang_hoa}
