@@ -9,7 +9,8 @@ Resource        ../../../Resources/Environment_Data/Env_Product/${env}.robot
     wait until page finish loading
 
 Thêm bảng giá
-    [Arguments]    ${ten_bang_gia}
+    ${ten_bang_gia}        Generate Random String      8       [LETTERS]
+    set test variable       ${ten_bang_gia}     ${ten_bang_gia}
     Đi đến 'Thiết lập giá'
     wait element and click    ${button_them_bang_gia}
     input text    ${input_them_bang_gia}      ${ten_bang_gia}
@@ -42,14 +43,15 @@ Clear Text Field
   press keys  ${inputField}  CTRL+a+BACKSPACE
 
 Sửa tên bảng giá và verify update bảng giá trong combobox
-    [Arguments]    ${ten_bang_gia}
+    ${ten_bang_gia_da_sua}      generate random string    8     [LETTERS]
+    set test variable       ${ten_bang_gia_da_sua}      ${ten_bang_gia_da_sua}
     Wait Element And Click    ${button_sua_bang_gia}
     wait until element is visible    ${input_ten_bang_gia}
     Clear Text Field    ${input_ten_bang_gia}
-    input text    ${input_ten_bang_gia}     ${ten_bang_gia}
+    input text    ${input_ten_bang_gia}     ${ten_bang_gia_da_sua}
     Wait Element And Click      ${button_luu}
     Wait Element And Click      ${input_combobox}
-    page should contain element    //ul[@id='multiselectPriceBooks_listbox']//span[text()='${ten_bang_gia}']
+    page should contain element    //ul[@id='multiselectPriceBooks_listbox']//span[text()='${ten_bang_gia_da_sua}']
 
 Sửa giá trị bảng giá và verify update bảng giá
     [Arguments]     ${ten_bang_gia}
