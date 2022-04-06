@@ -49,10 +49,8 @@ Check case sửa giá trị bảng giá
     [Tags]    KOL-5917    dev    system
     Đăng nhập quản lý trên Kiotviet         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập giá'
-    Thêm bảng giá                           Bảng giá này để sửa
-    Sửa tên bảng giá và verify update bảng giá trong combobox       Bảng giá này đã được sửa
-    Sửa giá trị bảng giá và verify update bảng giá                  Bảng giá này đã được sửa
-    Xóa bảng giá                                                    Bảng giá này đã được sửa
+    Thêm bảng giá
+    Sửa tên bảng giá, verify update bảng giá và xóa bảng giá vừa tạo
     [Teardown]    close browser
 
 [Shopee] User không có quyền xem bảng giá
