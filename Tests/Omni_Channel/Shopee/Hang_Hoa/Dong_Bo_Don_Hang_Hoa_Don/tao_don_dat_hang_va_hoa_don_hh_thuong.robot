@@ -35,10 +35,6 @@ ${ten_san_pham_tren_san_oder_erorr}                 ÁO THUN BÉ ÁO HẠNH PHÚ
 ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước hoa
 
 *** Test Cases ***
-tevfhfj
-    Get Hoá đơn id theo mã đơn hàng    KOL1649310648905
-    Kiểm tra hoá đơn tạo thành công    KOL1649310648905
-
 [Shopee] Tạo đơn đặt hàng cho hàng hóa thường
     [Tags]   KOL-1646   shopee   smoke   dev   system   important
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
@@ -204,14 +200,14 @@ tevfhfj
     Click đồng bộ đơn hàng lỗi
     Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
     Tìm kiếm đơn hàng theo mã phiếu đặt
-#    [Teardown]    run keywords
-#    ...     Log skip test condition
-#    ...     AND
-#    ...     Xoá liên kết hàng hoá    ${ten_san_pham_tren_san_oder_erorr}
-#    ...     AND
-#    ...     Delete order frm Order code    ${ma_dh_kv}
-#    ...     AND
-#    ...     Close browser
+    [Teardown]    run keywords
+    ...     Log skip test condition
+    ...     AND
+    ...     Xoá liên kết hàng hoá    ${ten_san_pham_tren_san_oder_erorr}
+    ...     AND
+    ...     Delete order frm Order code    ${ma_dh_kv}
+    ...     AND
+    ...     Close browser
 
 *** Keywords ***
 Thay đổi trạng thái hóa đơn
