@@ -741,9 +741,10 @@ Get Hoá đơn id theo mã đơn hàng
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
     log    ${resp1.status_code}
-    ${invoce_id}    get value from json      ${resp1.json()}    $..Data..Invoices..Id
-    ${invoce_id}    set variable if    ${invoce_id}    ${invoce_id}[0]    0
-    run keyword if    '${invoce_id}'=='0'    Mã hoá dơn "${invoice_code}" chưa được tạo
+    ${invoice_id}    get value from json      ${resp1.json()}    $..Data..Invoices..Id
+    ${invoice_id}    set variable if    ${invoice_id}    ${invoice_id}[0]    0
+    run keyword if    '${invoice_id}'=='0'    Mã hoá dơn "${invoice_code}" chưa được tạo
+    [Return]      ${invoice_id}
 
 Get invoice id
     [Arguments]    ${invoice_code}
