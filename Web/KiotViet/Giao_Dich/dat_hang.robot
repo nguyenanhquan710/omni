@@ -176,6 +176,10 @@ Click đồng bộ đơn hàng lỗi
     Click Element    (${button_dong_bo_lai})[1]
     wait until page finish loading
 
+Chọn filter kênh bán liên kết trong danh sách lỗi
+    [Arguments]    ${ten_shop}
+    wait element and click    //kv-tab-pane[@kvtitle='vm.l.attribute_Order']//aside//span[contains(text(),'${ten_shop}')]
+
 Click đồng bộ tất cả đơn hàng
     [Documentation]      DÙNG Được cho cả case đơn hàng và case hoá đơn
     Click Element    ${button_omni_dongbo_tat_ca}

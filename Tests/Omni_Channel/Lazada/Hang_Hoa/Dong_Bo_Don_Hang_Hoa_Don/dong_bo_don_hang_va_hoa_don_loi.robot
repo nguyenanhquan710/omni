@@ -65,6 +65,7 @@ Test Setup         Check test run condition
     Đi đến trang 'đặt hàng'
     Mở popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
     Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng                                   ${ma_dh_kv}
+    Chọn filter kênh bán liên kết trong danh sách lỗi                               ${lazada_shop}
     Click đồng bộ đơn hàng lỗi
     Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
     Tìm kiếm đơn hàng theo mã phiếu đặt                                             ${ma_dh_kv}
