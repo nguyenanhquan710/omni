@@ -34,6 +34,7 @@ ${endpoint_invoice_omni}      /omnichannel/getChannelInvoiceSyncError?kvuniquepa
 #
 ${endpoint_list_invoice}      /invoices/list?format=json&Includes=BranchName&Includes=Branch&Includes=DeliveryInfoes&Includes=DeliveryPackages&Includes=Customer&Includes=Payments&Includes=SoldBy&Includes=User&Includes=InvoiceOrderSurcharges&Includes=Order&ForSummaryRow=true&Includes=SaleChannel&Includes=Returns&Includes=InvoiceMedicine&Includes=PriceBook&UsingTotalApi=true&UsingStoreProcedure=false
 
+${endpoint_hd_sreach}    /Orders?format=json&Includes=Branch&Includes=Customer&Includes=Payments&Includes=Seller&Includes=User&Includes=InvoiceOrderSurcharges&Includes=DeliveryInfoes&Includes=DeliveryPackages&ForSummaryRow=true&ForManageScreen=true&Includes=SaleChannel&Includes=Invoices&Includes=OrderPromotions&Includes=InvoiceWarranties&%24inlinecount=allpages&CodeKey={}&DescriptionKey=&DescriptionProductKey=&ProductCodeKey=&ProductNameKey=&CustomerKey=&UserNameKey=&UserNameCreatedKey=&InvoiceCode=&DeliveryCode=&ExpectedDeliveryFilterType=alltime&ListStatus=%5B1%2C5%2C2%2C3%5D&%24top=15&%24filter=(BranchId+eq+${BRANCH_ID}+and+PurchaseDate+eq+%27month%27+and+PurchaseDate+eq+%27month%27)
 *** Keywords ***
 Get Endpoint Invoice incl product info
     [Arguments]    ${id}
@@ -733,9 +734,23 @@ Get list quantity and gia tri quy doi frm additional invoice code
     END
     Return From Keyword    ${list_soluong_in_hd}    ${list_giatriquydoi_in_hd}
 
+Get invoice id theo mã đơn hàng
+    [Arguments]    ${invoice_code}    # ex: KOL1649310648905
+    ${BRANCH_ID}    catenate    ${BRANCH_ID}
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8    Retailer=autotmdt01
+    create session      alias1    https://kvpos.com:59924/api
+    ${endpoint_hd_sreach}    replace string using regexp    ${endpoint_hd_sreach}    {}    ${invoice_code}
+    ${resp1}    get request    alias1    ${endpoint_hd_sreach}     headers=${headers}
+    Log    ${resp1.request.body}
+    Log    ${resp1.json()}
+    log    ${resp1.status_code}
+    ${invoce_id}    get value from json      ${resp1.json()}    $..Data..Invoices..Id
+    ${invoce_id}    set variable if    ${invoce_id}    ${invoce_id}[0]    0
+    run keyword if    '${invoce_id}'=='0'    Mã hoá dơn "${invoice_code}" chưa được tạo
+
 Get invoice id
     [Arguments]    ${invoice_code}
-    ${jsonpath_id_hd}    catenate    $..Data[?(@.Code == ' ${invoice_code}')].Id
+    ${jsonpath_id_hd}    catenate    $..Data[?(@.Code == '${invoice_code}')].Id
     ${BRANCH_ID}    catenate    ${BRANCH_ID}
     ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    {0}   ${BRANCH_ID}
     ${get_id_hd}    Get data from API    ${endpoint_hoadon_by_branch}    ${jsonpath_id_hd}
