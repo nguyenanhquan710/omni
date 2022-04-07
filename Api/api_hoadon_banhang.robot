@@ -29,11 +29,8 @@ ${endpoint_list_invoice_currentdate}    /invoices?format=json&%24filter=(BranchI
 ${endpoint_summary_inv_currentdate}   /invoices/dashboard?$filter=(BranchId+eq+{0}+and+(Status+eq+1+or+Status+eq+3)+and+(PurchaseDate+ge+datetime%27{1}T00:00:00%27))   #branch id - current date
 ${endpoint_hoadon_nhathuoc}       /invoices?format=json&Includes=BranchName&Includes=Branch&Includes=DeliveryInfoes&Includes=DeliveryPackages&Includes=Customer&Includes=Payments&Includes=SoldBy&Includes=User&Includes=InvoiceOrderSurcharges&Includes=Order&ForSummaryRow=true&Includes=SaleChannel&Includes=Returns&Includes=InvoiceMedicine&Includes=PriceBook&UsingTotalApi=true&UsingStoreProcedure=false&%24inlinecount=allpages&ExpectedDeliveryFilterType=alltime
 ${endpoint_shipping}    /v1/get-order?ORDER_NUMBER={0}&client_code={1}    #0 ma van don - 1 ma DTGH
-#
 ${endpoint_invoice_omni}      /omnichannel/getChannelInvoiceSyncError?kvuniqueparam=2020
-#
 ${endpoint_list_invoice}      /invoices/list?format=json&Includes=BranchName&Includes=Branch&Includes=DeliveryInfoes&Includes=DeliveryPackages&Includes=Customer&Includes=Payments&Includes=SoldBy&Includes=User&Includes=InvoiceOrderSurcharges&Includes=Order&ForSummaryRow=true&Includes=SaleChannel&Includes=Returns&Includes=InvoiceMedicine&Includes=PriceBook&UsingTotalApi=true&UsingStoreProcedure=false
-
 ${endpoint_hd_sreach}    /Orders?format=json&Includes=Branch&Includes=Customer&Includes=Payments&Includes=Seller&Includes=User&Includes=InvoiceOrderSurcharges&Includes=DeliveryInfoes&Includes=DeliveryPackages&ForSummaryRow=true&ForManageScreen=true&Includes=SaleChannel&Includes=Invoices&Includes=OrderPromotions&Includes=InvoiceWarranties&%24inlinecount=allpages&CodeKey={}&DescriptionKey=&DescriptionProductKey=&ProductCodeKey=&ProductNameKey=&CustomerKey=&UserNameKey=&UserNameCreatedKey=&InvoiceCode=&DeliveryCode=&ExpectedDeliveryFilterType=alltime&ListStatus=%5B1%2C5%2C2%2C3%5D&%24top=15&%24filter=(BranchId+eq+${BRANCH_ID}+and+PurchaseDate+eq+%27month%27+and+PurchaseDate+eq+%27month%27)
 *** Keywords ***
 Get Endpoint Invoice incl product info
