@@ -16,8 +16,8 @@ Test Setup            Check test run condition
 
 *** Variables ***
 #case 1 tạo đơn đặt hàng Lô date
-@{list_SKU_sp_tren_san_1}                   KINH01
-@{list_ten_sp_tren_san_1}                   Kính Ngố Giả Cận Siêu Hot KM01 - Đen
+@{list_SKU_sp_tren_san_1}                   TEST01
+@{list_ten_sp_tren_san_1}                   Gấu bông Pokemon Gấu Trúc Nekkoala
 @{list_gia_sp_1}                            10000
 @{list_so_luong_sp_1}                       2
 @{list_ten_sp_KV_1}                         Auto Tiki Tạo đơn hàng và hoá đơn hàng lô date
