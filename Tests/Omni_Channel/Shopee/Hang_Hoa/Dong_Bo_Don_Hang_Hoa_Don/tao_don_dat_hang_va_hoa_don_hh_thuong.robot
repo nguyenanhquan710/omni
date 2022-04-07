@@ -28,13 +28,17 @@ Test Setup         Check test run condition
 @{list_thanh_tien}                                  100000
 ${giam_gia}                                         0
 #case 3 đồng bộ đơn hàng qua danh sách đơn lỗi
-${ten_san_pham_tren_san_oder_erorr}                 new product
-@{list_ma_SKU_sna_pham_tren_san_case_oder_error}    SPT002
+${ten_san_pham_tren_san_oder_erorr}                 ÁO THUN BÉ ÁO HẠNH PHÚC CHERRY
+@{list_ma_SKU_sna_pham_tren_san_case_oder_error}    SP9796146894429
 @{list_so_luong_san_pham_case_oder_erorr}           2
 @{list_gia_san_pham_case_oder_erorr}                100000
 ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước hoa
 
 *** Test Cases ***
+tevfhfj
+    Get Hoá đơn id theo mã đơn hàng    KOL1649310648905
+    Kiểm tra hoá đơn tạo thành công    KOL1649310648905
+
 [Shopee] Tạo đơn đặt hàng cho hàng hóa thường
     [Tags]   KOL-1646   shopee   smoke   dev   system   important
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
@@ -200,14 +204,14 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     Click đồng bộ đơn hàng lỗi
     Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
     Tìm kiếm đơn hàng theo mã phiếu đặt
-    [Teardown]    run keywords
-    ...     Log skip test condition
-    ...     AND
-    ...     Xoá liên kết hàng hoá    ${ten_san_pham_tren_san_oder_erorr}
-    ...     AND
-    ...     Delete order frm Order code    ${ma_dh_kv}
-    ...     AND
-    ...     Close browser
+#    [Teardown]    run keywords
+#    ...     Log skip test condition
+#    ...     AND
+#    ...     Xoá liên kết hàng hoá    ${ten_san_pham_tren_san_oder_erorr}
+#    ...     AND
+#    ...     Delete order frm Order code    ${ma_dh_kv}
+#    ...     AND
+#    ...     Close browser
 
 *** Keywords ***
 Thay đổi trạng thái hóa đơn
@@ -253,7 +257,7 @@ Kiểm tra thông tin hóa đơn trên Kiotviet
 
 Chờ đến khi hoá đơn được tạo thành công
     [Arguments]    ${ma_hd_kv}
-    Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert invoice exist succeed    ${ma_hd_kv}
+    Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Kiểm tra hoá đơn tạo thành công    ${ma_hd_kv}
 
 Chờ đến khi đơn hàng thay đổi trạng thái
     [Arguments]    ${ma_dh_kv}     ${trang_thai}=4
@@ -289,6 +293,7 @@ Kiểm tra liên kết hàng hoá giữa sàn và KV
         Đóng menu danh sách hàng liên kết
     END
 
+    wait until page contains element
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
     Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert order exist succeed    ${ma_dh_kv}
