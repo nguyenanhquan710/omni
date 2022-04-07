@@ -350,19 +350,34 @@ Lấy seller SKU hàng hóa thứ hai
 
 Click bật chức năng tự động chọn hàng lô date khi tạo hoá đơn
     ${check}    run keyword and return status    page should contain element    ${checkbox_auto_select_lodate_not_active}
-    run keyword if    '${check}'=='True'    Click element using JS   ${checkbox_auto_select_lodate_not_active}
+    run keyword if
+    ...     '${check}'=='True'
+    ...     run keywords    Click element using JS   ${checkbox_auto_select_lodate_not_active}
+    ...     AND
+    ...     set test variable    ${changed}     1
 
 Click tắt chức năng tự động chọn hàng lô date khi tạo hoá đơn
     ${check}    run keyword and return status    page should contain element    ${checkbox_auto_select_lodate_active}
-    run keyword if    '${check}'=='True'    Click element using JS   ${checkbox_auto_select_lodate_active}
+    run keyword if
+    ...     '${check}'=='True'
+    ...     run keywords    Click element using JS   ${checkbox_auto_select_lodate_active}
+    ...     AND
+    ...     set test variable    ${changed}     1
 
 Click bật chức năng 'Xác nhận vận đơn chuyển hoàn'
     ${check}    run keyword and return status    element should be enabled    ${checkbox_auto_xn_van_don_chuyen_hoan_not_click}
-    run keyword if    '${check}'=='True'    Click element using JS   ${checkbox_auto_xn_van_don_chuyen_hoan_not_click}
+    run keyword if
+    ...     '${check}'=='True'
+    ...     run keywords    Click element using JS   ${checkbox_auto_xn_van_don_chuyen_hoan_not_click}
+    ...     AND
+    ...     set test variable    ${changed}     1
 
 Click tắt chức năng 'Xác nhận vận đơn chuyển hoàn'
     ${check}    run keyword and return status    element should be enabled   ${checkbox_auto_xn_van_don_chuyen_hoan_click}
-    run keyword if    '${check}'=='True'    Click element using JS  ${checkbox_auto_xn_van_don_chuyen_hoan_click}
+    run keyword if    '${check}'=='True'
+    ...     run keywords    Click element using JS  ${checkbox_auto_xn_van_don_chuyen_hoan_click}
+    ...     AND
+    ...     set test variable    ${changed}     1
 
 Click button thêm hàng KV tại danh sách liên kết
     wait element and click     ${button_them_hh_KV}
