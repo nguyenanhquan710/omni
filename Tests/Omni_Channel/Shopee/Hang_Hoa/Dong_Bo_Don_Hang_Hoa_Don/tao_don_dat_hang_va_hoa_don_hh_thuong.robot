@@ -289,7 +289,6 @@ Kiểm tra liên kết hàng hoá giữa sàn và KV
         Đóng menu danh sách hàng liên kết
     END
 
-    wait until page contains element
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
     Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert order exist succeed    ${ma_dh_kv}
