@@ -87,7 +87,7 @@ Chuyển trạng thái đơn hàng và tạo hoá đơn
     FOR      ${item_trangthai_sendo}   IN ZIP     ${list_trangthai_sendo}
          Update status Sendo     ${get_ma_dh_sendo}    ${item_trangthai_sendo}
     END
-    Wait Until Keyword Succeeds    10x    15s    Assert invoice exist succeed    ${ma_hd_kv}
+    Wait Until Keyword Succeeds    10x    15s    Kiểm tra hoá đơn tạo thành công    ${ma_hd_kv}
     [Return]       ${ma_hd_kv}
 
 Kiểm tra kết quả tạo đơn hàng

@@ -731,19 +731,20 @@ Get list quantity and gia tri quy doi frm additional invoice code
     END
     Return From Keyword    ${list_soluong_in_hd}    ${list_giatriquydoi_in_hd}
 
-Get invoice id theo mã đơn hàng
+Get Hoá đơn id theo mã đơn hàng
     [Arguments]    ${invoice_code}    # ex: KOL1649310648905
     ${BRANCH_ID}    catenate    ${BRANCH_ID}
-    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8    Retailer=autotmdt01
-    create session      alias1    https://kvpos.com:59924/api
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8    Retailer=${RETAILER_NAME}
+    create session      alias1    ${API_URL}
     ${endpoint_hd_sreach}    replace string using regexp    ${endpoint_hd_sreach}    {}    ${invoice_code}
     ${resp1}    get request    alias1    ${endpoint_hd_sreach}     headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
     log    ${resp1.status_code}
-    ${invoce_id}    get value from json      ${resp1.json()}    $..Data..Invoices..Id
-    ${invoce_id}    set variable if    ${invoce_id}    ${invoce_id}[0]    0
-    run keyword if    '${invoce_id}'=='0'    Mã hoá dơn "${invoice_code}" chưa được tạo
+    ${invoice_id}    get value from json      ${resp1.json()}    $..Data..Invoices..Id
+    ${invoice_id}    set variable if    ${invoice_id}    ${invoice_id}[0]    0
+    run keyword if    '${invoice_id}'=='0'    Mã hoá dơn "${invoice_code}" chưa được tạo
+    [Return]      ${invoice_id}
 
 Get invoice id
     [Arguments]    ${invoice_code}
@@ -1021,9 +1022,9 @@ Assert infor invoice incase combine invoice
     Should Be Equal As Strings    ${get_trangthai_hd_1}    Đã hủy
     Should Be Equal As Strings    ${get_ghi_chu}    ${message}
 
-Assert invoice exist succeed
-    [Arguments]    ${invoice_code}
-    ${get_id_hd}    Get invoice id    ${invoice_code}
+Kiểm tra hoá đơn tạo thành công
+    [Arguments]    ${invoice_code}    #ex mã đơn hàng = KOL1649310648905
+    ${get_id_hd}    Get Hoá đơn id theo mã đơn hàng    ${invoice_code}
     Should Not Be Equal As Numbers    ${get_id_hd}     0
 
 Get invoice omni id

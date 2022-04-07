@@ -170,7 +170,7 @@ Kiểm tra thông tin hóa đơn trên Kiotviet
 
 Chờ đến khi hoá đơn được tạo thành công
     [Arguments]    ${ma_hd_kv}
-    Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert invoice exist succeed    ${ma_hd_kv}
+    Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Kiểm tra hoá đơn tạo thành công    ${ma_hd_kv}
 
 Chờ đến khi đơn hàng thay đổi trạng thái
     [Arguments]    ${ma_dh_kv}     ${trang_thai}=4

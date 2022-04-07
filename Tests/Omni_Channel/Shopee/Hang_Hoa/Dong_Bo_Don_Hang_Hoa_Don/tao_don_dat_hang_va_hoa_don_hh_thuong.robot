@@ -28,8 +28,8 @@ Test Setup         Check test run condition
 @{list_thanh_tien}                                  100000
 ${giam_gia}                                         0
 #case 3 đồng bộ đơn hàng qua danh sách đơn lỗi
-${ten_san_pham_tren_san_oder_erorr}                 new product
-@{list_ma_SKU_sna_pham_tren_san_case_oder_error}    SPT002
+${ten_san_pham_tren_san_oder_erorr}                 ÁO THUN BÉ ÁO HẠNH PHÚC CHERRY
+@{list_ma_SKU_sna_pham_tren_san_case_oder_error}    SP9796146894429
 @{list_so_luong_san_pham_case_oder_erorr}           2
 @{list_gia_san_pham_case_oder_erorr}                100000
 ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước hoa
@@ -253,7 +253,7 @@ Kiểm tra thông tin hóa đơn trên Kiotviet
 
 Chờ đến khi hoá đơn được tạo thành công
     [Arguments]    ${ma_hd_kv}
-    Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert invoice exist succeed    ${ma_hd_kv}
+    Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Kiểm tra hoá đơn tạo thành công    ${ma_hd_kv}
 
 Chờ đến khi đơn hàng thay đổi trạng thái
     [Arguments]    ${ma_dh_kv}     ${trang_thai}=4
