@@ -39,7 +39,7 @@ ${xpath_verify_test_lien_ket_2}             //td[contains(text(),'Test_lien_ket_
 ${xpath_verify_test_lien_ket_3}             //td[contains(text(),'Test_lien_ket_3')]
 ${checkbox_kenh_ban_lien_ket_shopee}        //label/span[text()=' Platform SANDBOX 3218 240f8e7da4611a92a8f6']
 ${link_chua_lien_ket_hang_shopee}           //p[@class='kv-title-channelType kv-Shopee ng-scope']/following-sibling::div[@class='k-grid-content k-auto-scrollable ng-scope']//i[text()='Chưa liên kết hàng.']
-${chon_hang_lien_ket_shopee}                //span[@class='btn btn-create-new ng-scope']/preceding-sibling::span
+${chon_hang_lien_ket_shopee}                (//span[@class='btn btn-create-new ng-scope']/preceding-sibling::span)[last()]
 ${input_chon_hang_lien_ket_shopee}          //input[@placeholder='Tìm hàng hóa theo ID, mã hàng hoặc tên hàng']
 ${button_them_lien_ket}                     //i[@class='fas fa-plus']
 
