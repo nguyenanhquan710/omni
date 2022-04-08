@@ -17,14 +17,15 @@ ${listbox_shopee_price_info}                    (//ul[@aria-live="polite"])[last
 
 *** Test Cases ***
 Check bảng giá trong dropdown-list được sắp xếp theo thứ tự alpha beta
-    [Tags]    KOL-5914    dev   system   important
+    [Documentation]    skip do chưa làm được phần sort với unicode tren robot
+    [Tags]    KOL-5914    skip   important
     Đăng nhập quản lý trên Kiotviet           ${web_url}    ${account}    ${password}
     Check mặc định hiển thị bảng giá chung
     Check dropdown-list sắp xếp theo thứ tự alpha beta
     [Teardown]    close all browsers
 
 Check export hàng hóa không thuộc bảng giá đang được chọn
-    [Tags]    KOL-5915   dev    system       important
+    [Tags]    KOL-5915   dev    system    important
     Đăng nhập quản lý trên Kiotviet          ${web_url}    ${account}    ${password}
     Đi đến 'Danh mục'
     Lấy giá bán của sản phẩm                                  Hàng này thuộc bảng giá a
@@ -49,7 +50,7 @@ Check case sửa giá trị bảng giá
     [Tags]    KOL-5917    dev    system
     Đăng nhập quản lý trên Kiotviet         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập giá'
-    Thêm bảng giá
+    Thêm bảng giá                                       Bảng giá này để xóa
     Sửa tên bảng giá, verify update bảng giá và xóa bảng giá vừa tạo
     [Teardown]    close browser
 

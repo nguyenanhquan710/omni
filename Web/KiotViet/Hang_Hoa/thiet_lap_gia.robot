@@ -9,7 +9,8 @@ Resource        ../../../Resources/Environment_Data/Env_Product/${env}.robot
     wait until page finish loading
 
 Thêm bảng giá
-    ${ten_bang_gia}        Generate Random String      8       [LETTERS]
+    [Arguments]     ${ten_bang_gia}
+#    ${ten_bang_gia}        Generate Random String      8       [LETTERS]
     Đi đến 'Thiết lập giá'
     wait element and click    ${button_them_bang_gia}
     input text    ${input_them_bang_gia}      ${ten_bang_gia}
