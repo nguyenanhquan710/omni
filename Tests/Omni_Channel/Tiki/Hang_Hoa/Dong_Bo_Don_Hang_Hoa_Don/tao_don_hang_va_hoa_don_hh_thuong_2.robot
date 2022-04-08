@@ -16,12 +16,8 @@ Suite Teardown        Close all browsers
 Test Setup            Check test run condition
 
 *** Test Cases ***
-test4487
-     Tạo đơn đặt hàng trên sàn Tiki                                          ${tiki_shop}                            ${list_SKU_sp_tren_san_1}       ${list_ten_sp_tren_san_1}
-                                                                            ...    ${list_gia_sp_1}                 ${list_so_luong_sp_1}
-    Chờ đến khi đơn hàng tạo thành công                                     ${ma_dh_kv}
 [Tiki] Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - handover to partner
-    [Tags]      tiki    create_oder_TIKI_case6     system      dev     important
+    [Tags]      tiki    KOL-1820     system      dev     important
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
@@ -57,7 +53,7 @@ test4487
     ...     AND    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}                             ${ma_hd_kv}
 
 [Tiki] Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - shipping - successful_delivery -complete
-    [Tags]      tiki    quick          system      dev
+    [Tags]      tiki    quick     KOL-1821     system      dev
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
@@ -84,8 +80,8 @@ test4487
     Chờ đến khi hóa đơn thay đổi trạng thái                                 ${ma_hd_kv}                              Giao thành công
     Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                      Đang xử lý                               Giao thành công
     Chuyển trạng thái đơn hàng                                              ${get_ma_dh_tiki}                        complete
-    Chờ đến khi hóa đơn thay đổi trạng thái hoàn thành                      ${ma_hd_kv}                              Hoàn thành
-    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                      Hoàn thành                               Giao thành công
+    Chờ đến khi hóa đơn thay đổi trạng thái                                 ${ma_hd_kv}                              Giao thành công
+    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                      Đang xử lý                               Giao thành công
     Kiểm tra thông tin hoá đơn trên Kiotviet                                ${list_ma_hang_KV_1}                    ${list_ten_sp_KV_1}             ${list_so_luong_sp_1}
                                                                             ...    ${list_gia_sp_1}                 ${list_gia_sp_1}                ${thanh_tien_1}
     Đi đến 'Lịch sử thao tác'
@@ -99,7 +95,7 @@ test4487
     ...     AND    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}                             ${ma_hd_kv}
 
 [Tiki] Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - shipping - returned
-    [Tags]      tiki    quick          system      dev
+    [Tags]      tiki    quick     KOL-1822     system      dev
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
@@ -139,7 +135,7 @@ test4487
     ...     AND    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}                              ${ma_hd_kv}
 
 [Tiki] Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - handover to partner - returned
-    [Tags]      tiki    create_oder_TIKI_case9     system      dev
+    [Tags]      tiki    KOL-1823     system      dev
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki

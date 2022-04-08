@@ -8,8 +8,6 @@ Resource           ../../../../../Api/api_access.robot
 Resource           ../../../../../Api/api_mhbh_dathang.robot
 Resource           ../../../../../Web/KiotViet/Thiet_Lap/lich_su_thao_tac.robot
 Resource           ../../../../../Web/KiotViet/Giao_dich/hoa_don.robot
-Suite Setup           Get BearerToken as suite variable    admin
-Suite Teardown        Close all browsers
 
 *** Variables ***
 #case 1 tạo đơn đặt hàng
