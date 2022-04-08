@@ -88,8 +88,8 @@ Tạo hàng hoá KV lần đầu chạy TC
     ...     AND    Delete order frm Order code    ${ma_dh_kv}    AND    close browser
 
 [Tiki] Đồng bộ đơn hàng thành công qua danh sách lỗi khi không đủ tồn
-    [Documentation]
-    [Tags]     tiki   KOL-1825   system   dev   quick
+    [Documentation]     TC bugs nên skip
+    [Tags]     tiki   KOL-1825   skip   quick
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Tiki
