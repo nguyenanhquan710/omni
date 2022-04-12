@@ -128,7 +128,7 @@ Test Setup            Check test run condition
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác               Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})
                                                                             ...    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
                                                                             ...    Trạng thái: Chờ xử lý -> Đang giao hàng
-                                                                            ...    Trạng thái: Đang giao hàng -> Đã chuyển hoàn
+                                                                            ...    Trạng thái: Đang giao hàng -> Đang chuyển hoàn
     [Teardown]    Run keywords
     ...     Log skip test condition
     ...     AND    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
