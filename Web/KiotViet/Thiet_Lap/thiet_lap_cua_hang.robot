@@ -62,8 +62,9 @@ Mở menu cập nhật kết nối sàn giao dịch
     FOR    ${i}    IN RANGE    3
         wait element and click              //div[text()='${ten_shop}' and @class='ng-binding']
         wait until page finish loading
-        ${count}    get element count       ${title_menu_cnkn}
-        exit for loop if                    ${count}==1
+        ${count}    run keyword and ignore error     wait until element is visible     ${title_menu_cnkn}
+#        ${count}    get element count       ${title_menu_cnkn}
+        exit for loop if                    '${count}[0]'=='PASS'
     END
 
 Bật thu khác khi bán hàng
