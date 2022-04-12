@@ -59,7 +59,7 @@ Test thao tác " Đồng ý " hủy đơn hàng trên POS Online
     page should contain         Đồng ý hủy đơn ${order_sn} thành công
     reload page
     wait until page finish loading
-    page should not contain element    //span[contains(text(),'${order_sn}')]
+    wait until keyword succeeds    3x    1s    page should not contain element    //span[contains(text(),'${order_sn}')]
 
 *** Variables ***
 ${url_don_huy}                  ${URL}/posonline/#/order/cancellation

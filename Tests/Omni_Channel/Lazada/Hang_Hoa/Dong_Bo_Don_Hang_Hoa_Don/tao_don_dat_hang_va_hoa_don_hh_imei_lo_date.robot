@@ -45,6 +45,7 @@ Test Teardown         Run keywords
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
     Mở menu cập nhật kết nối sàn giao dịch                                  ${lazada_shop}
     Bật tính năng đồng bộ đơn hàng
+    Click tắt chức năng 'Xác nhận vận đơn chuyển hoàn'
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Kiểm tra liên kết hàng hoá giữa sàn và KV                               ${ten_san_pham_tren_san_case_Imei}          ${list_ten_san_pham_tren_kv_case_Imei}
     Tạo đơn đặt hàng trên sàn Lazada                                        ${ma_SKU_san_pham_tren_san_case_Imei}       pending
@@ -82,6 +83,7 @@ Test Teardown         Run keywords
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
     Mở menu cập nhật kết nối sàn giao dịch                                  ${lazada_shop}
     Bật tính năng đồng bộ đơn hàng
+    Click tắt chức năng 'xác nhận vận đơn chuyển hoàn'
     Click tắt chức năng tự động chọn hàng lô date khi tạo hoá đơn
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Kiểm tra liên kết hàng hoá giữa sàn và KV                               ${ten_san_pham_tren_san_case_loadte}          ${list_ten_san_pham_tren_kv_case_lodate}

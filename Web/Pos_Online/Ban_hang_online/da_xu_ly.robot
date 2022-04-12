@@ -82,6 +82,6 @@ ${td_don_hang_dau_tien_click}           (//td[@role='gridcell' and @aria-selecte
 ${button_thao_tac}                      //*[@id="button-animated"][.=' Thao tác ']
 ${dropdown_thao_tac}                    //li[.='{}']
 ${label_ma_dh_dau_tien}                 (//span[@class="order-header-title"])[1]
-${dropdown_tt_giao_hang}                (//span[@class="k-input"])[2]
+${dropdown_tt_giao_hang}                (//span[@class="k-input"])[3]
 
 
