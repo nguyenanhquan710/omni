@@ -302,8 +302,8 @@ Lấy tên file excel tải về
 
 Check export hàng hóa không thuộc bảng giá được chọn
     [Arguments]     ${gia_sp_theo_bang_gia}    ${ten_sp}
-    should be equal as strings    ${ten_sp}         Hàng này thuộc bảng giá a
-    should be equal as strings    ${gia_sp_theo_bang_gia}      50.0
+    should be equal as strings        ${ten_sp}                    Hàng này thuộc bảng giá b
+    should be equal as strings        ${gia_sp_theo_bang_gia}      50.0
 
 *** Variables ***
 ${gia_ban_cua_san_pham}                 //label[text()='Giá bán:']/following-sibling::div
