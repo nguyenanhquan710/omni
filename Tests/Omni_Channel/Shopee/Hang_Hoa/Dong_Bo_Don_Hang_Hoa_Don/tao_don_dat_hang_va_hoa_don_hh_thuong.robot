@@ -36,7 +36,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
 
 *** Test Cases ***
 [Shopee] Tạo đơn đặt hàng cho hàng hóa thường
-    [Tags]   KOL-1646   shopee   smoke   dev   system   important
+    [Tags]   KOL-1646   shopee   smoke   dev   system
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
@@ -57,7 +57,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     ...     Close browser
 
 [Shopee] Huỷ đơn đặt hàng cho hàng hóa thường
-    [Tags]    KOL-1670   shopee    system    dev   quick   important
+    [Tags]    KOL-1670   shopee    system    dev   quick
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee

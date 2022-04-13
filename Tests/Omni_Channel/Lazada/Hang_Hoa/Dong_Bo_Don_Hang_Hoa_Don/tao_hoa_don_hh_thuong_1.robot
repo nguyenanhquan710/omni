@@ -41,7 +41,7 @@ Test Setup            Check test run condition
     ...     AND    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
 
 [Lazada] Tạo hoá đơn trên KV với sản phẩm thường trạng thái ready_to_ship_pending
-    [Tags]     KOL-1707    lazada    create_invoice_lazada_case2     system    dev    important
+    [Tags]     KOL-1707    lazada    create_invoice_lazada_case2     system    dev
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada

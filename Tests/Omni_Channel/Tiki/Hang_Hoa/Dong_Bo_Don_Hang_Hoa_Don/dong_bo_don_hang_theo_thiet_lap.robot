@@ -17,7 +17,7 @@ Test Setup         Check test run condition
 
 *** Test Cases ***
 [Tiki] Đồng bộ đơn hàng theo option tạo hôm nay
-    [Tags]   tiki   system    dev    important
+    [Tags]   tiki   system    dev
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki

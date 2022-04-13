@@ -41,7 +41,7 @@ Test Setup            Check test run condition
 
 [Tiki] Lô date Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - shipping - successful_delivery
     [Documentation]    NOTE: bật tự động chọn lô date khi tạo hoá đơn
-    [Tags]      tiki    KOL-1828     system      dev    quick   important
+    [Tags]      tiki    KOL-1828     system      dev    quick
     [Setup]      run keyword and ignore error    Tạo Imei ngẫu nhiên cho Hàng hoá Imei qua API      AutoTikiTaoImeiInvoce145       10
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'

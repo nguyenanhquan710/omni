@@ -13,7 +13,7 @@ Test Setup         Check test run condition
 
 *** Test Cases ***
 [Lazada] Tạo hoá đơn ready_to_ship - shipped- shipped_back
-    [Tags]     KOL-1711  lazada    create_invoice_lazada_case9     system    dev    important
+    [Tags]     KOL-1711  lazada    create_invoice_lazada_case9     system    dev
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
@@ -79,7 +79,7 @@ Test Setup         Check test run condition
     ...     AND    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
 
 [Lazada] Tạo hoá đơn ready_to_ship - shipped- lost_by_3pl
-    [Tags]     KOL-1713    lazada    create_invoice_lazada_case7     system    dev      important
+    [Tags]     KOL-1713    lazada    create_invoice_lazada_case7     system    dev
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada

@@ -12,7 +12,7 @@ Test Setup            Check test run condition
 
 *** Test Cases ***
 [Lazada] Đồng bộ đơn hàng theo option tạo hôm nay
-    [Tags]    lazada   system   dev   important
+    [Tags]    lazada   system   dev
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
