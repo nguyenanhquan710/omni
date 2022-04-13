@@ -213,7 +213,6 @@ Xoá sản phẩm trên sàn Shopee
 
 Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết
     [Arguments]    ${ten_san_pham_tren_san}    ${ten_san_pham_KV}
-    ${retry_interval}    set variable    30s
     FOR   ${i}   IN RANGE    ${retry}
         ${results}    Tìm kiếm hàng hoá trên sàn TMDT    Shopee    ${shopee_shop}    ${ten_san_pham_tren_san}
         ${check}   run keyword and return status    should contains    ${results}     ${ten_san_pham_KV}

@@ -180,20 +180,20 @@ Tính giá trị tồn kho không bao gồm hàng đẵ đặt
 
 Kiểm tra đồng bộ tồn kho trên Lazada thông qua API
     FOR     ${i}    IN RANGE    ${retry}
+        sleep   ${retry_interval}
         ${response}     Get item information via Lazada api     ${id_hang_hoa}      ${seller_sku_hang_hoa}
         log    ${response.json()}
         ${result}    ${return}  run keyword and ignore error    should be equal as numbers     ${response.json()['data']['skus'][0]['quantity']}   ${so_luong}
         exit for loop if    '${result}'=='PASS'
-        sleep   ${retry_interval}
     END
     run keyword if    '${result}'=='FAIL'   should be equal as numbers    ${response.json()['data']['skus'][0]['quantity']}   ${so_luong}
 
 Kiểm tra đồng bộ giá trên Lazada thông qua API
     FOR     ${i}    IN RANGE    ${retry}
+        sleep   ${retry_interval}
         ${response}     Get item information via lazada api     ${id_hang_hoa}      ${seller_sku_hang_hoa}
         ${result}    ${return}  run keyword and ignore error    should be equal as numbers     ${response.json()['data']['skus'][0]['price']}  ${gia_ban_tang}
         exit for loop if    '${result}'=='PASS'
-        sleep   ${retry_interval}
     END
     run keyword if    '${result}'=='FAIL'   should be equal as numbers  ${response.json()['data']['skus'][0]['price']}  ${gia_ban_tang}
 #    FOR     ${i}    IN RANGE    10
@@ -218,11 +218,11 @@ Lấy giá bán mới
 
 Kiểm tra đồng bộ giá theo thiết lập giá trên Lazada thông qua API
     FOR     ${i}    IN RANGE    ${retry}
+        sleep   ${retry_interval}
         ${response}     Get item information via lazada api      ${id_hang_hoa}      ${seller_sku_hang_hoa}
         ${result}    ${return}  run keyword and ignore error    should be equal as numbers     ${response.json()['data']['skus'][0]['price']}  ${gia_moi}
         exit for loop if    '${result}'=='PASS'
         run keyword if    ${i}==9   should be equal as numbers   ${response.json()['data']['skus'][0]['price']}  ${gia_moi}
-        sleep   ${retry_interval}
     END
     run keyword if    '${result}'=='FAIL'   should be equal as numbers   ${response.json()['data']['skus'][0]['price']}  ${gia_moi}
 

@@ -308,12 +308,13 @@ Liên kết tay sản phẩm trên sàn với sản phẩm KV
 Tìm kiếm đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, Lazada, Shopee, Sendo
     [Arguments]    ${ma_dh_kv}    ${item_id}
     FOR    ${i}    IN RANGE    ${retry}
+        sleep    ${retry_interval}
         run keyword and ignore error    Tìm kiếm đơn đặt hàng lỗi theo mã đặt hàng    ${ma_dh_kv}
         ${chk}    run keyword and return status    wait until element is enabled     ${xpath_results_search}
         ${results}    run keyword if    '${chk}'=='True'     get text    ${xpath_results_search}
         ${check}    run keyword and return status    should contains      ${results}     Hàng hóa (${item_id}) chưa liên kết với hàng hóa nào trên KiotViet;    ${ma_dh_kv}
         exit for loop if   '${check}'=='True'
-        sleep    ${retry_interval}
+
     END
     run keyword if    '${check}'=='False'    Fail    Không tìm thấy đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, Lazada, Shopee, Sendo
 
@@ -339,13 +340,13 @@ Thay đổi trạng thái hóa đơn
 Chờ đến khi hóa đơn thay đổi trạng thái
     [Arguments]    ${ma_hd_kv}     ${trang_thai}
     FOR     ${i}    IN RANGE    ${retry}
+        sleep   ${retry_interval}
         Đi đến trang 'hoá đơn'
         Filter hóa đơn có trạng thái không giao được
         Filter hóa đơn có trạng thái đã hủy
         run keyword and ignore error    Tìm kiếm hóa đơn theo mã hóa đơn    ${ma_hd_kv}
         ${status}    ${result}  run keyword and ignore error    Kiểm tra trạng thái giao trên hóa đơn     ${trang_thai}
         exit for loop if    '${status}'=='PASS'
-        sleep   ${retry_interval}
     END
     run keyword if    '${status}'=='FAIL'    fail    Hóa đơn không thay đổi trạng thái
 
@@ -366,9 +367,9 @@ Tìm hoá đơn lỗi trên popup Sync hoá đơn
     [Arguments]    ${invoice_code}
     wait until keyword succeeds    3x    2s    Mở popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
     FOR    ${i}    IN RANGE    ${retry}
+        sleep    ${retry_interval}
         ${check}    run keyword and return status    Tìm hoá đơn lỗi theo mã hoá đơn    ${invoice_code}
         exit for loop if    ${check}
-        sleep    ${retry_interval}
     END
     run keyword if    '${check}'=='False'    Fail    KHông tìm thấy hoá đơn lỗi trên popup sync hoá đơn
 
@@ -451,9 +452,9 @@ Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng
     [Arguments]    ${invoice_code}
     Mở popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
     FOR    ${i}    IN RANGE    ${retry}
+        sleep    ${retry_interval}
         ${check}    run keyword and return status    tìm kiếm đơn đặt hàng lỗi theo mã đặt hàng   ${invoice_code}
         exit for loop if    ${check}
-        sleep    ${retry_interval}
     END
     run keyword if    '${check}'=='False'    Fail    Không tìm thấy đơn đặt hàng lỗi trên popup sync đơn hàng
 

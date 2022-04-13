@@ -183,13 +183,13 @@ ${ten_san_pham_tren_san_case_Imei}                      tất chân cho bé nam
 Chờ đến khi hóa đơn thay đổi trạng thái
     [Arguments]    ${ma_hd_kv}     ${trang_thai}
     FOR     ${i}    IN RANGE    ${retry}
+        sleep   ${retry_interval}
         Đi đến trang 'hoá đơn'
         Filter hóa đơn có trạng thái không giao được
         Filter hóa đơn có trạng thái đã hủy
         run keyword and ignore error    Tìm kiếm hóa đơn theo mã hóa đơn    ${ma_hd_kv}
         ${status}    ${result}  run keyword and ignore error    Kiểm tra trạng thái giao trên hóa đơn     ${trang_thai}
         exit for loop if    '${status}'=='PASS'
-        sleep   ${retry_interval}
     END
     run keyword if    '${status}'=='FAIL'    fail    Hóa đơn không thay đổi trạng thái
 
@@ -293,9 +293,9 @@ Tìm hoá đơn lỗi trên popup Sync hoá đơn
     [Arguments]    ${invoice_code}
     Mở popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
     FOR    ${i}    IN RANGE    ${retry}
+        sleep    ${retry_interval}
         ${check}    run keyword and return status    Tìm hoá đơn lỗi theo mã hoá đơn    ${invoice_code}
         exit for loop if    ${check}
-        sleep    ${retry_interval}
     END
     run keyword if    '${check}'=='False'    Fail    Không tìm được hoá đơn lỗi trên popup sync hoá đơn
 

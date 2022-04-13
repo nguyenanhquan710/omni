@@ -224,9 +224,9 @@ Tạo mã hoá đơn theo mã đơn hàng
 Tìm hoá đơn lỗi trên popup Sync hoá đơn
     [Arguments]    ${invoice_code}
     FOR    ${i}    IN RANGE    ${retry}
+        sleep    ${retry_interval}
         ${check}    run keyword and return status    Tìm hoá đơn lỗi theo mã hoá đơn    ${invoice_code}
         exit for loop if    ${check}
-        sleep    ${retry_interval}
     END
     run keyword if    '${check}'=='False'   FAIL    KHông tìm thấy hoá đơn lỗi trên popup sync hoá đơn
 
@@ -285,10 +285,10 @@ Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác
 Chờ đến khi đơn hàng thay đổi trạng thái
     [Arguments]    ${ma_hd_kv}     ${trang_thai}
     FOR     ${i}    IN RANGE    ${retry}
+        sleep   ${retry_interval}
         run keyword and ignore error    Tìm kiếm đơn hàng theo mã phiếu đặt    ${ma_hd_kv}
         ${status}    ${result}  run keyword and ignore error    Kiểm tra trạng thái đơn hàng     ${trang_thai}
         exit for loop if    '${status}'=='PASS'
-        sleep   ${retry_interval}
     END
     run keyword if    '${check}'=='FAIL'   Fail    Đơn hàng không thay đổi trạng thái
 
@@ -367,9 +367,9 @@ Tạo đơn đặt hàng trên sàn Lazada
 Tìm đơn hàng vừa đặt trên trang Giao dịch đặt hàng
     [Arguments]    ${ma_phieu_dat_hang}
     FOR    ${i}    IN RANGE    ${retry}
+        sleep    ${retry_interval}
         ${check}    ${results}    run keyword and ignore error    Tìm kiếm đơn hàng theo mã phiếu đặt    ${ma_phieu_dat_hang}
         run keyword if    '${check}'=='PASS'    exit for loop
-        sleep    ${retry_interval}
     END
     run keyword if    '${check}'=='FAIL'    fail   Không Tìm thấy đơn hàng nào trên trang đặt hàng
 
