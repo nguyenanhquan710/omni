@@ -1,7 +1,7 @@
 *** Variables ***
 ${browser}                  headlesschrome
 ${web_url}                  https://autofreeline02.kvpos.com:59921/fp/
-${retry}                    10
+${retry}                    5
 ${retry_interval}           15s
 
 #KV
