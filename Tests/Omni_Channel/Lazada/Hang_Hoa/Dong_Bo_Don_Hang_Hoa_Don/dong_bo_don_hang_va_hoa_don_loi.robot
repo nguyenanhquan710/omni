@@ -44,7 +44,7 @@ Test Setup         Check test run condition
 *** Test Cases ***
 [Lazada] Đồng bộ đơn hàng thành công qua danh sách lỗi khi chưa liên kết hh giữa sàn và KV
     [Documentation]    CASE: Chưa có liên kết hàng hoá giữa hàng trên sàn LAZADA và KiotViet
-    [Tags]     KOL-1651  lazada   quick     system    dev   important
+    [Tags]     KOL-1651  lazada   quick     system    dev
     Đăng nhập quản lý trên Kiotviet                                                 ${web_url}          ${account}          ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Lazada
@@ -65,7 +65,6 @@ Test Setup         Check test run condition
     Đi đến trang 'đặt hàng'
     Mở popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
     Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng                                   ${ma_dh_kv}
-    Chọn filter kênh bán liên kết trong danh sách lỗi                               ${lazada_shop}
     Click đồng bộ đơn hàng lỗi
     Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
     Tìm kiếm đơn hàng theo mã phiếu đặt                                             ${ma_dh_kv}

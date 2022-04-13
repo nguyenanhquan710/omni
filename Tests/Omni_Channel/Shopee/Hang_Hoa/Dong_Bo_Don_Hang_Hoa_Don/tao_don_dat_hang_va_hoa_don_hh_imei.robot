@@ -31,7 +31,7 @@ ${ten_san_pham_tren_san_case_Imei}                      tất chân cho bé nam
 *** Test Cases ***
 [Shopee] Tạo đơn đặt hàng trên sàn Shopee với hàng Imei
     [Documentation]    Tạo đơn đặt hàng trên sàn shopee với sản phẩm đã liên kết với hàng của KV
-    [Tags]    KOL-1680   shopee   system   dev   important
+    [Tags]    KOL-1680   shopee   system   dev
     [Setup]     run keyword and ignore error    Tạo Imei ngẫu nhiên cho Hàng hoá Imei qua API    hangimei4788    10
     Đăng nhập quản lý trên Kiotviet                                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'

@@ -31,7 +31,7 @@ ${ten_san_pham_tren_san_case_lodate}                    Sữa rửa mặt 146887
 *** Test Cases ***
 [Shopee] Tạo đơn đặt hàng trên sàn Shopee với hàng lodate
     [Documentation]    TẠO ĐƠN ĐẶT HÀNG
-    [Tags]    KOL-1684    shopee    system    dev   important
+    [Tags]    KOL-1684    shopee    system    dev
     Đăng nhập quản lý trên Kiotviet                                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee

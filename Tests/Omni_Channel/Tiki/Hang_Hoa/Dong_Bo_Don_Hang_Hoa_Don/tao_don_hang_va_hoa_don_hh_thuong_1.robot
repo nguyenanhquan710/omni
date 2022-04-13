@@ -24,7 +24,7 @@ Test Setup            Check test run condition
 
 [Tiki] Tạo đơn đặt hàng trên KV trạng thái processing
     [Documentation]     NOTE: yêu cầu sản phẩm trên sàn có liên kết với hàng hoá trên KV
-    [Tags]      tiki    create_oder_TIKI_case2   system   smoke   dev   important
+    [Tags]      tiki    create_oder_TIKI_case2   system   smoke   dev
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki

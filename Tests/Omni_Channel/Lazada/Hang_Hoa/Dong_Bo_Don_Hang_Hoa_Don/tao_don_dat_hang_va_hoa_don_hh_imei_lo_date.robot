@@ -45,6 +45,7 @@ Test Teardown         Run keywords
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
     Mở menu cập nhật kết nối sàn giao dịch                                  ${lazada_shop}
     Bật tính năng đồng bộ đơn hàng
+    Click tắt chức năng 'Xác nhận vận đơn chuyển hoàn'
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Kiểm tra liên kết hàng hoá giữa sàn và KV                               ${ten_san_pham_tren_san_case_Imei}          ${list_ten_san_pham_tren_kv_case_Imei}
     Tạo đơn đặt hàng trên sàn Lazada                                        ${ma_SKU_san_pham_tren_san_case_Imei}       pending
@@ -75,13 +76,14 @@ Test Teardown         Run keywords
                                                                             ...    Trạng thái: Đang giao hàng -> Đã chuyển hoàn
 
 [Lazada] Tạo hoá đơn hàng Lô date ready_to_ship - shipped - shipped_back_success case tắt tự động chọn hàng lô date
-    [Tags]     KOL-1716    lazada    quick      system    dev
+    [Tags]     KOL-1716    lazada    quick      system    dev    important
     ...    NOTE: hàng Imei lô date không xoá dc hoá đơn và đơn hàng nếu trạng thái cuối của hoá đơn là "Đã chuyển hoàn" vì hàng đã trả lại kho
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
     Mở menu cập nhật kết nối sàn giao dịch                                  ${lazada_shop}
     Bật tính năng đồng bộ đơn hàng
+    Click tắt chức năng 'xác nhận vận đơn chuyển hoàn'
     Click tắt chức năng tự động chọn hàng lô date khi tạo hoá đơn
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Kiểm tra liên kết hàng hoá giữa sàn và KV                               ${ten_san_pham_tren_san_case_loadte}          ${list_ten_san_pham_tren_kv_case_lodate}
@@ -115,7 +117,7 @@ Test Teardown         Run keywords
                                                                             ...    Trạng thái: Đang giao hàng -> Đã chuyển hoàn
 
 [Lazada] Tạo hoá đơn hàng Lô date ready_to_ship - shipped - shipped_back_success case Bật tự động chọn hàng lô date
-    [Tags]     KOL-1717   lazada    create_invoice_lazada_case12     system    dev
+    [Tags]     KOL-1717   lazada    create_invoice_lazada_case12     system    dev    important
     ...    NOTE: hàng Imei lô date không xoá dc hoá đơn và đơn hàng nếu trạng thái cuối của hoá đơn là "Đã chuyển hoàn" vì hàng đã trả lại kho
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'

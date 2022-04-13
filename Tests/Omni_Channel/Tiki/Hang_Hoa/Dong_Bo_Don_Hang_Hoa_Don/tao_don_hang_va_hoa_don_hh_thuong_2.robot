@@ -17,7 +17,7 @@ Test Setup            Check test run condition
 
 *** Test Cases ***
 [Tiki] Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - handover to partner
-    [Tags]      tiki    KOL-1820     system      dev     important
+    [Tags]      tiki    KOL-1820     system      dev
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki

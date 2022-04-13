@@ -39,7 +39,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
 
 *** Test Cases ***
 [Shopee] Đồng bộ đơn hàng theo option tạo hôm nay
-    [Tags]   shopee   smoke   dev   system   important
+    [Tags]   shopee   smoke   dev   system
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
