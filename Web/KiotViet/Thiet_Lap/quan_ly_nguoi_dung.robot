@@ -231,7 +231,7 @@ ${textbox_check_phan_quyen}                         //div[text()='Không phân q
 ${listbox_shopee_price_info}                        (//ul[@aria-live="polite"])[last()]
 ${checkbox_tinh_nang_hoa_don_active}                //label[text()='Hóa đơn']//following-sibling::*//input[contains(@class,'ng-not-empty')]/following-sibling::label[text()='{}']
 ${checkbox_tinh_nang_hoa_don_not_active}            //label[text()='Hóa đơn']//following-sibling::*//input[contains(@class,'ng-empty')]/following-sibling::label[text()='{}']
-${dropdown_list_vai_tro}                            //span[text()='Không phân quyền']
+${dropdown_list_vai_tro}                            //span[@class="k-widget k-dropdown k-header form-control"]
 ${option_nhan_vien_thu_ngan}                        //div[text()='Không phân quyền']/following-sibling::div[@class='k-list-scroller']//li[text()='Nhân viên thu ngân']
 ${chi_nhanh_A}                                      //li[text()=' Chi nhánh A ']
 ${label_giao_dich_tra_hang}                         //h3[.='Giao dịch']/parent::div//label[.='Trả hàng']

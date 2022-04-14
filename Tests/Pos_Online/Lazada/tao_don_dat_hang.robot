@@ -187,6 +187,7 @@ ${button_tu_van_popup_qc}       //button[text()='Tôi cần tư vấn thêm']
     ...                 2: User A có quyền xem hóa đơn tại chi nhánh 1
     ...                 3. update quyền cho user A xem hóa đơn tại chi nhánh 2
     [Tags]     KOL-3802     dev     pos
+    Tạo đơn hàng lazada và chờ đến khi đơn hàng tạo thành công              ${lazada_api_shop_id}       ready_to_ship
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}      ${account}    ${password}
     Tạo người dùng mới                                                      Nguyễn Anh Quân          userTestA
     Đi đến 'Quản lý người dùng'
@@ -197,11 +198,10 @@ ${button_tu_van_popup_qc}       //button[text()='Tôi cần tư vấn thêm']
     Lưu cập nhật cho phân quyền
     Click đăng xuất tài khoản
     Đăng nhập tài khoản mới                                                 ${new_user}     ${password}
-    Tạo đơn đặt hàng sàn lazada trên KV pos                                 ${lazada_api_shop_id}       ready_to_ship
     Đi đến trang 'Đã xử lý' Pos Online
     Lọc trạng thái giao hàng trên tab đã xủ lý                              Đã sẵn sàng giao
     Kiểm tra đơn hàng đã ở trên trang                                       ${order_id}
-    Tạo đơn đặt hàng sàn lazada trên KV pos                                 ${lazada_api_shop_id_chi_nhanh_A}      ready_to_ship
+    Tạo đơn hàng lazada và chờ đến khi đơn hàng tạo thành công              ${lazada_api_shop_id_chi_nhanh_A}      ready_to_ship
     Đi đến trang 'Đã xử lý' Pos Online
     Lọc trạng thái giao hàng trên tab đã xủ lý                              Đã sẵn sàng giao
     Kiểm tra đơn hàng đã ở trên trang                                       ${order_id}
@@ -218,7 +218,7 @@ ${button_tu_van_popup_qc}       //button[text()='Tôi cần tư vấn thêm']
     Tích chọn bật chức năng trong Giao dịch - Hóa đơn                       Xem DS
     Lưu cập nhật cho phân quyền
     Click đăng xuất tài khoản
-    Tạo đơn đặt hàng sàn lazada trên KV pos                                 ${lazada_api_shop_id_chi_nhanh_A}      ready_to_ship
+    Tạo đơn hàng lazada và chờ đến khi đơn hàng tạo thành công              ${lazada_api_shop_id_chi_nhanh_A}      ready_to_ship
     Đăng nhập tài khoản mới                                                 ${new_user}     ${password}
     Đi đến trang 'Đã xử lý' Pos Online
     Lọc trạng thái giao hàng trên tab đã xủ lý                              Đã sẵn sàng giao
@@ -231,6 +231,11 @@ Tạo đơn đặt hàng sàn lazada trên KV pos
     ${order_id}     get from dictionary    ${info}     ma_dh_lazada
     set test variable    ${order_id}         ${order_id}
     log to console      ${order_id}
+
+Tạo đơn hàng lazada và chờ đến khi đơn hàng tạo thành công
+    [Arguments]    ${shop_id}       ${order_status}
+    ${check}    run keyword and return status    wait until keyword succeeds    ${retry}x       ${retry_interval}       Tạo đơn đặt hàng sàn lazada trên KV pos     ${shop_id}      ${order_status}
+    run keyword if    '${check}'=='Fasle'       Fail    Không tạo đơn hàng thành công
 
 Kiểm tra đơn hàng đã ở trên trang
     [Arguments]      ${ma_don_hang}
