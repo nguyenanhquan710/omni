@@ -84,8 +84,9 @@ Tạo hàng hoá KV lần đầu chạy TC
                                                                                     ...    ${list_SKU_sp_tren_san_2}[0] (${get_item_id}): chưa xác định trên KiotViet
     [Teardown]    run keywords
     ...     Log skip test condition
-    ...     AND    Xoá liên kết hàng hoá    ${list_ten_sp_tren_san_2}[0]
-    ...     AND    Delete order frm Order code    ${ma_dh_kv}    AND    close browser
+#    ...     AND    Xoá liên kết hàng hoá    ${list_ten_sp_tren_san_2}[0]
+#    ...     AND    Delete order frm Order code    ${ma_dh_kv}
+    ...     AND    close browser
 
 [Tiki] Đồng bộ đơn hàng thành công qua danh sách lỗi khi không đủ tồn
     [Documentation]     TC bugs nên skip
@@ -135,8 +136,8 @@ Tạo hàng hoá KV lần đầu chạy TC
     Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
     [Teardown]    run keywords
     ...     Log skip test condition
-    ...     AND    Delete order frm Order code    ${ma_dh_kv_2}
-    ...     AND    close all browsers
+#    ...     AND    Delete order frm Order code    ${ma_dh_kv_2}
+    ...     AND    close browser
 
 [Tiki] Đồng bộ tất cả hoá đơn qua danh sách lỗi hàng lô date
     [Documentation]
@@ -183,7 +184,8 @@ Tạo hàng hoá KV lần đầu chạy TC
     Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
     [Teardown]    run keywords
     ...     Log skip test condition
-    ...     AND    Teardown cho tạo hoá đơn     ${ma_dh_kv_2}    ${ma_dh_kv_loi_1}
+#    ...     AND    Teardown cho tạo hoá đơn     ${ma_dh_kv_2}    ${ma_dh_kv_loi_1}
+    ...     AND     close browser
 
 *** Keywords ***
 Lấy tên mã đơn hàng (hoá đơn) thứ hai trong danh sách đơn lỗi
@@ -391,6 +393,7 @@ Kiểm tra liên kết hàng hoá giữa sàn và KV
 
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
+    ${retry}    evaluate    ${retry}+1
     Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert order exist succeed    ${ma_dh_kv}
 
 Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV

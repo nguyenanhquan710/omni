@@ -116,6 +116,7 @@ Chuyển trạng thái đơn hàng
 
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
+    ${retry}    evaluate    ${retry}+1
     ${check}    run keyword and return status    Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert order exist succeed    ${ma_dh_kv}
     run keyword if    '${check}'=='False'    Fail     Không tạo đơn hàng thành công
 

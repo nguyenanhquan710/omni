@@ -40,17 +40,17 @@ Check export hàng hóa không thuộc bảng giá đang được chọn
 Check case xóa bảng giá trong combobox
     [Tags]    KOL-5916    dev    system
     Đăng nhập quản lý trên Kiotviet          ${web_url}    ${account}    ${password}
-    Thêm bảng giá                                       Bảng giá này để xóa
-    Kiểm tra tồn tại tên bảng giá trong combobox        Bảng giá này để xóa
-    Xóa bảng giá                                        Bảng giá này để xóa
-    Verify bảng giá đã được xóa                         Bảng giá này để xóa
+    ${ten_bang_gia}     Thêm bảng giá
+    Kiểm tra tồn tại tên bảng giá trong combobox        ${ten_bang_gia}
+    Xóa bảng giá                                        ${ten_bang_gia}
+    Verify bảng giá đã được xóa                         ${ten_bang_gia}
     [Teardown]    close browser
 
 Check case sửa giá trị bảng giá
     [Tags]    KOL-5917    dev    system
     Đăng nhập quản lý trên Kiotviet         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập giá'
-    Thêm bảng giá                                       Bảng giá này để xóa
+    Thêm bảng giá
     Sửa tên bảng giá, verify update bảng giá và xóa bảng giá vừa tạo
     [Teardown]    close browser
 

@@ -320,6 +320,7 @@ Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác
 
 Chờ đến khi đơn hàng hủy thành công
     [Arguments]    ${ma_dh_kv}     ${trang_thai}=4
+    ${retry}    evaluate    ${retry}+1
     Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert values by status    ${ma_dh_kv}     4
 
 Kiểm tra thông tin hoá đơn trên Kiotviet
@@ -427,6 +428,7 @@ Kiểm tra liên kết hàng hoá giữa sàn và KV
 
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
+    ${retry}    evaluate    ${retry}+1
     Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert order exist succeed    ${ma_dh_kv}
 
 Tạo đơn đặt hàng trên sàn shopee

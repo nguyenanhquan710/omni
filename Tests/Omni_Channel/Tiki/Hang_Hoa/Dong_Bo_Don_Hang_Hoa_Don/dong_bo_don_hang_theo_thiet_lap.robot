@@ -17,7 +17,7 @@ Test Setup         Check test run condition
 
 *** Test Cases ***
 [Tiki] Đồng bộ đơn hàng theo option tạo hôm nay
-    [Tags]   tiki   system    dev
+    [Tags]   tiki   #system    dev
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
@@ -37,7 +37,7 @@ Test Setup         Check test run condition
     ...     AND    Delete order frm Order code    ${ma_dh_kv}     AND    close browser
 
 [Tiki] Đồng bộ đơn hàng theo option tạo sau khi thiết lập
-    [Tags]   tiki   system    dev
+    [Tags]   tiki   #system    dev
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
@@ -58,7 +58,7 @@ Test Setup         Check test run condition
     ...     AND    close browser
 
 [Tiki] Đồng bộ đơn hàng theo option tạo hoặc cập nhật kể từ hôm nay
-    [Tags]   tiki   system    dev
+    [Tags]   tiki   #system    dev
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
@@ -79,7 +79,7 @@ Test Setup         Check test run condition
     ...     AND    Delete order frm Order code    ${ma_dh_kv}     AND    close browser
 
 [Tiki] Đồng bộ đơn hàng theo option tạo hoặc cập nhật sau khi thiết lập
-    [Tags]   tiki   system    dev
+    [Tags]   tiki   #system    dev
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki

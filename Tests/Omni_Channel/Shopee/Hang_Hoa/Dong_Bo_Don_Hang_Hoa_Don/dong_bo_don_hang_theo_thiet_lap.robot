@@ -39,7 +39,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
 
 *** Test Cases ***
 [Shopee] Đồng bộ đơn hàng theo option tạo hôm nay
-    [Tags]   shopee   smoke   dev   system
+    [Tags]   shopee   smoke   dev   system  13131
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
@@ -57,8 +57,6 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     Kiểm tra thông tin đơn hàng trên Kiotviet
     [Teardown]    Run keywords
     ...     Log skip test condition
-    ...     AND
-    ...     Delete order frm Order code       ${ma_dh_kv}
     ...     AND
     ...     Close browser
 
@@ -101,8 +99,6 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     Kiểm tra thông tin đơn hàng trên Kiotviet
     [Teardown]    Run keywords
     ...     Log skip test condition
-    ...     AND
-    ...     Delete order frm Order code       ${ma_dh_kv}
     ...     AND
     ...     Close browser
 
@@ -170,10 +166,12 @@ Kiểm tra thông tin hóa đơn trên Kiotviet
 
 Chờ đến khi hoá đơn được tạo thành công
     [Arguments]    ${ma_hd_kv}
+    ${retry}    evaluate    ${retry}+1
     Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Kiểm tra hoá đơn tạo thành công    ${ma_hd_kv}
 
 Chờ đến khi đơn hàng thay đổi trạng thái
     [Arguments]    ${ma_dh_kv}     ${trang_thai}=4
+    ${retry}    evaluate    ${retry}+1
     Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert values by status    ${ma_dh_kv}     ${trang_thai}
 
 Chờ đến khi hóa đơn thay đổi trạng thái
@@ -208,10 +206,12 @@ Kiểm tra liên kết hàng hoá giữa sàn và KV
 
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
+    ${retry}    evaluate    ${retry}+1
     Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert order exist succeed    ${ma_dh_kv}
 
 Chờ đến khi đơn hàng hủy thành công
     [Arguments]    ${ma_dh_kv}     ${trang_thai}=4
+    ${retry}    evaluate    ${retry}+1
     Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert values by status    ${ma_dh_kv}     4
 
 Kiểm tra thông tin đơn hàng trên Kiotviet

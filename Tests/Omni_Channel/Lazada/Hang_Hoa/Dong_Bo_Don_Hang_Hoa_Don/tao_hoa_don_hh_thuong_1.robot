@@ -64,7 +64,7 @@ Test Setup            Check test run condition
                                                                             ...    trạng thái: Đang xử lý, trạng thái giao: Chờ xử lý
     [Teardown]    Run keywords
     ...     Log skip test condition
-    ...     AND    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
+    ...     AND    close browser
 
 [Lazada] Tạo hoá đơn trên KV với sản phẩm thường trạng thái ready_to_ship - shipped - delivered
     [Tags]     KOL-1708    lazada    quick      system    dev
@@ -97,7 +97,7 @@ Test Setup            Check test run condition
                                                                             ...    Vận đơn: Trạng thái: Đang giao hàng -> Giao thành công
     [Teardown]    Run keywords
     ...     Log skip test condition
-    ...     AND    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
+    ...     AND    close browser
 
 [Lazada] Tạo hoá đơn ready_to_ship - shipped - shipped_back_success
     [Tags]     KOL-1709    lazada    quick      system    dev
@@ -131,7 +131,7 @@ Test Setup            Check test run condition
                                                                             ...    Trạng thái: Đang giao hàng -> Đang chuyển hoàn
     [Teardown]    Run keywords
     ...     Log skip test condition
-    ...     AND    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
+    ...     AND    close browser
 
 [Lazada] Tạo hoá đơn ready_to_ship - shipped- failed_delivery
     [Tags]     KOL-1710  lazada    quick      system    dev
@@ -164,4 +164,4 @@ Test Setup            Check test run condition
                                                                             ...    Vận đơn: Trạng thái: Đang giao hàng -> Đang chuyển hoàn
     [Teardown]    Run keywords
     ...     Log skip test condition
-    ...     AND    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
+    ...     AND    close browser

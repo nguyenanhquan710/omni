@@ -9,12 +9,12 @@ Resource        ../../../Resources/Environment_Data/Env_Product/${env}.robot
     wait until page finish loading
 
 Thêm bảng giá
-    [Arguments]     ${ten_bang_gia}
-#    ${ten_bang_gia}        Generate Random String      8       [LETTERS]
+    ${ten_bang_gia}        Generate Random String      8       [LETTERS]
     Đi đến 'Thiết lập giá'
     wait element and click    ${button_them_bang_gia}
     input text    ${input_them_bang_gia}      ${ten_bang_gia}
     click element      ${button_luu}
+    [Return]    ${ten_bang_gia}
 
 Kiểm tra tồn tại tên bảng giá trong combobox
     [Arguments]    ${ten_bang_gia}
@@ -73,6 +73,7 @@ Sửa tên bảng giá, verify update bảng giá và xóa bảng giá vừa t�
     ${ten_bang_gia_da_sua}        Sửa tên bảng giá và verify update bảng giá trong combobox
     Sửa giá trị bảng giá và verify update bảng giá      ${ten_bang_gia_da_sua}
     Xóa bảng giá                                        ${ten_bang_gia_da_sua}
+    [Return]    ${ten_bang_gia_da_sua}
 
 Tìm kiếm hàng hóa
     [Arguments]    ${ten_hang_hoa}

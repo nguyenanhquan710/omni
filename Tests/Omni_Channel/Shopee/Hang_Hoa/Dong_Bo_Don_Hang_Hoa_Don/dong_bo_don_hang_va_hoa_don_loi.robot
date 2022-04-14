@@ -83,10 +83,10 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
     [Teardown]    Run keywords
     ...     Log skip test condition
     ...     AND
-    ...     Xoá liên kết hàng hoá    ${ten_san_pham_tren_san_case_Imei_error}
-    ...     AND
-    ...     Delete order frm Order code    ${ma_dh_kv}
-    ...     AND
+#    ...     Xoá liên kết hàng hoá    ${ten_san_pham_tren_san_case_Imei_error}
+#    ...     AND
+#    ...     Delete order frm Order code    ${ma_dh_kv}
+#    ...     AND
     ...     Close browser
 
 [Shopee] Đồng bộ đơn đặt hàng lỗi khi chưa liên kết hàng hoá giữa sàn và KV của hàng Lodate
@@ -118,8 +118,8 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
                                                                                         ...    ${list_so_luong_san_pham_lodate}    ${list_don_gia_san_pham_lodate}    0
                                                                                         ...    ${list_don_gia_san_pham_lodate}    ${tong_tien_hang_lodate}
     [Teardown]    Run keywords    Log skip test condition
-    ...     AND    Xoá liên kết hàng hoá    ${list_ten_hang_hoa_tren_san_lodate}[0]
-    ...     AND    Delete order frm Order code    ${ma_dh_kv}
+#    ...     AND    Xoá liên kết hàng hoá    ${list_ten_hang_hoa_tren_san_lodate}[0]
+#    ...     AND    Delete order frm Order code    ${ma_dh_kv}
     ...     AND    Close browser
 
 [Shopee] Đồng bộ đơn đặt hàng lỗi khi không đủ tồn cho hàng hoá thường
@@ -157,8 +157,8 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
                                                                                     ...    ${list_don_gia_san_pham}    ${tong_tien_hang}
     [Teardown]    Run keywords
     ...     Log skip test condition
-    ...     AND
-    ...     Delete order frm Order code       ${ma_dh_kv}
+#    ...     AND
+#    ...     Delete order frm Order code       ${ma_dh_kv}
     ...     AND
     ...     Close browser
 
@@ -208,8 +208,8 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
     Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
     [Teardown]    Run keywords
     ...     Log skip test condition
-    ...     AND
-    ...     Delete order frm Order code       ${ma_dh_kv_1}
+#    ...     AND
+#    ...     Delete order frm Order code       ${ma_dh_kv_1}
     ...     AND
     ...     Close browser
 
@@ -254,8 +254,8 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
     close browser
     [Teardown]    Run keywords
     ...     Log skip test condition
-    ...     AND
-    ...     Delete order frm Order code       ${ma_dh_kv_1}
+#    ...     AND
+#    ...     Delete order frm Order code       ${ma_dh_kv_1}
     ...     AND
     ...     Close browser
 
@@ -294,7 +294,8 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
     [Teardown]    Run keywords
     ...     Log skip test condition
     ...     AND
-    ...     Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
+#    ...     Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
+    ...     close browser
 
 *** Keywords ***
 Liên kết tay sản phẩm trên sàn với sản phẩm KV
@@ -498,6 +499,7 @@ Tạo đơn đặt hàng trên sàn shopee
 
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
+    ${retry}    evaluate    ${retry}+1
     Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert order exist succeed    ${ma_dh_kv}
 
 Chuyển trạng thái đơn hàng
