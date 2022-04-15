@@ -28,8 +28,7 @@ $index = $report_file.LastIndexOf("/") + 1
 $length = $report_file.Length-$index
 $html_report_file =  $report_file.Substring($index,$length)
 
-# ${command1} = "pabot --processes "+$thread_num+" -d "+ $report+"/"+$jobName+"/"+$jobNumber+" -r "+$html_report_file+" --variable env:"+$store+$includeTags+" --variable retry:"+$retry+" --variable retry_interval:"+$retry_interval+" Tests/"
-${command1} = "robot -d "+ $report+"/"+$jobName+"/"+$jobNumber+" -r "+$html_report_file+" --variable env:"+$store+$includeTags+" --variable retry:"+$retry+" --variable retry_interval:"+$retry_interval+" Tests/"
+${command1} = "pabot --processes "+$thread_num+" -d "+ $report+"/"+$jobName+"/"+$jobNumber+" -r "+$html_report_file+" --variable env:"+$store+$includeTags+" --variable retry:"+$retry+" --variable retry_interval:"+$retry_interval+" Tests/"
 Write-Host $command1
 Invoke-Expression -Command $command1
 
@@ -38,7 +37,6 @@ Remove-Item $report/$jobName/$jobNumber/output.xml
 Rename-Item -Path $report/$jobName/$jobNumber/output_new.xml -Newname $report/$jobName/$jobNumber/output.xml
 
 ${command2} = "pabot --processes "+$thread_num+" -d " +$report+"/"+$jobName+"/"+$jobNumber+" --rerunfailed "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml --output rerun.xml --variable env:"+$store+" --variable retry:"+$retry+" --variable retry_interval:"+$retry_interval+" Tests/"
-${command2} = "robot -d " +$report+"/"+$jobName+"/"+$jobNumber+" --rerunfailed "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml --output rerun.xml --variable env:"+$store+" --variable retry:"+$retry+" --variable retry_interval:"+$retry_interval+" Tests/"
 Write-Host $command2
 Invoke-Expression -Command $command2
 
