@@ -60,7 +60,6 @@ Click thông tin hàng hoá
 
 Mở popup liên kết hàng KV lên Tiki, Lazada, Shopee, Sendo
     [Arguments]     ${ten_shop}
-    ${ten_shop}    convert to lower case     ${ten_shop}
     ${link_hang_tren_kenh_ban_new}    set variable   //td[text()='${ten_shop}']/following-sibling::td/a/i
     wait element and click    ${link_hang_tren_kenh_ban_new}
     wait until page finish loading
