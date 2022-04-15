@@ -72,7 +72,7 @@ ${ma_sp_tren_KV_2}                          Systemlazada478d4
     Đi đến 'Danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          ${ten_sp_tren_KV_2}
     Click liên kết kênh bán
-    Mở popup liên kết hàng KV lên Tiki, Lazada, Shopee, Sendo               Lazada
+    Mở popup liên kết hàng KV lên Tiki, Lazada, Shopee, Sendo               ${lazada_shop}
     Lọc tên shop trên popup kết hàng KV lên Tiki, Lazada, Shopee, Sendo                             ${lazada_shop}
     Liên kết hàng KV lên sàn Tiki, Lazada, Shopee, Sendo                    ${ten_sp_tren_KV_2}     ${ten_sp_tren_san_2}
     Kiểm tra kết quả liên kết hàng hoá từ hh KV lên sàn                     ${ten_sp_tren_san_2}    ${SKU_sp_tren_san_2}
