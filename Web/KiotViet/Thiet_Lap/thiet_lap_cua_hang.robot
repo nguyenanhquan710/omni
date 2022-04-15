@@ -30,8 +30,8 @@ Chọn tích hợp kênh bán theo tên sàn TMDT
 Chọn danh sách hàng liên kết theo tên shop
     [Arguments]      ${ten_shop}
     FOR    ${i}    IN RANGE    3
-        wait until element is visible       //div[@class='ng-binding'][text()='${ten_shop}']/a
-        click element using JS              //div[@class='ng-binding'][text()='${ten_shop}']/a
+        wait until element is visible       //div[@class='ng-binding'][contains(text(),'${ten_shop}')]/a
+        click element using JS              //div[@class='ng-binding'][contains(text(),'${ten_shop}')]/a
         wait until page finish loading
         ${count}    get element count       ${label_danh_sach_hang_lien_ket}
         exit for loop if                    ${count}==1
@@ -60,7 +60,7 @@ Mở menu cập nhật kết nối sàn giao dịch
     [Arguments]    ${ten_shop}
     set test variable    ${changed}         0
     FOR    ${i}    IN RANGE    3
-        wait element and click              //div[text()='${ten_shop}' and @class='ng-binding']
+        wait element and click              //div[contains(text(),'${ten_shop}') and @class='ng-binding']
         wait until page finish loading
         ${count}    run keyword and ignore error     wait until element is visible     ${title_menu_cnkn}
 #        ${count}    get element count       ${title_menu_cnkn}

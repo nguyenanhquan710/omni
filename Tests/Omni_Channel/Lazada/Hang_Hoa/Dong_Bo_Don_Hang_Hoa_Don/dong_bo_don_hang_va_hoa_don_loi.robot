@@ -34,8 +34,8 @@ Test Setup         Check test run condition
 @{list_so_luong_san_pham_case_oder_erorr}           1
 @{list_don_gia_san_pham_case_oder_erorr}            20000
 #case hoá đơn lỗi
-@{ten_sp_tren_san_lodate}        Quần áo baby
-@{ma_SKU_sp_tren_san_lodate}     278484
+@{ten_sp_tren_san_lodate}        Kem nền 5
+@{ma_SKU_sp_tren_san_lodate}     0011010088    #278484
 @{ten_sp_tren_KV_lodate}         Auto đồng bộ hoá đơn lỗi hàng loạt xgbdgw
 @{ma_sp_KV_lodate}               AutoInvocedError45772
 @{so_luong_sp_lodate}            1
@@ -190,17 +190,19 @@ Test Setup         Check test run condition
     Chuyển trạng thái đơn hàng                                                  ${ma_SKU_sp_tren_san_lodate}       ${so_tien_lodate}     ready_to_ship
     Đi đến trang 'hoá đơn'
     Tạo mã hoá đơn theo mã đơn hàng                                             ma_hd_kv_2
+    Mở popup sync đơn hàng tiki, lazada, shopee, sendo
     Tìm hoá đơn lỗi trên popup Sync hoá đơn                                     ${ma_hd_kv_2}
     Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
     Mở popup sync đơn hàng tiki, lazada, shopee, sendo
     Tìm hoá đơn lỗi theo tên hoặc mã hàng hoá                                   ${ma_SKU_sp_tren_san_lodate}[0]
     Lấy tên mã đơn hàng (hoá đơn) đầu tiên trong danh sách đơn lỗi
     Lấy tên mã đơn hàng (hoá đơn) thứ hai trong danh sách đơn lỗi
-    Chọn lô trên popup Sync Tiki, Lazada, Shopee, Sendo                         2
+    Chọn lô trên popup Sync Tiki, Lazada, Shopee, Sendo                         1
     click đồng bộ tất cả đơn hàng
     Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
     #đơn đầu tiên đã chọn lô sẽ đồng bộ thành công, đơn 2 vẫn nằm trong danh sách lỗi
     Tìm kiếm hoá đơn trên trang 'Hoá đơn'                                       ${ma_dh_kv_loi_1}
+    Mở popup sync đơn hàng tiki, lazada, shopee, sendo
     Tìm hoá đơn lỗi trên popup Sync hoá đơn                                     ${ma_dh_kv_loi_2}
     Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
     [Teardown]    run keywords
