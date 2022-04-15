@@ -34,7 +34,7 @@ Test Setup         Check test run condition
     Tìm đơn hàng vừa đặt trên trang Giao dịch đặt hàng                      ${ma_dh_kv}
     [Teardown]    run keywords
     ...     Log skip test condition
-    ...     AND    Delete order frm Order code    ${ma_dh_kv}     AND    close browser
+    ...     AND    close browser
 
 [Tiki] Đồng bộ đơn hàng theo option tạo sau khi thiết lập
     [Tags]   tiki   #system    dev
@@ -76,7 +76,7 @@ Test Setup         Check test run condition
     Tìm đơn hàng vừa đặt trên trang Giao dịch đặt hàng                      ${ma_dh_kv}
     [Teardown]    run keywords
     ...     Log skip test condition
-    ...     AND    Delete order frm Order code    ${ma_dh_kv}     AND    close browser
+    ...     AND    close browser
 
 [Tiki] Đồng bộ đơn hàng theo option tạo hoặc cập nhật sau khi thiết lập
     [Tags]   tiki   #system    dev
