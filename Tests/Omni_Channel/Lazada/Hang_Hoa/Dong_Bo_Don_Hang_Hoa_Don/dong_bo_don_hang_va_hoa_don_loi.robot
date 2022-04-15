@@ -34,8 +34,8 @@ Test Setup         Check test run condition
 @{list_so_luong_san_pham_case_oder_erorr}           1
 @{list_don_gia_san_pham_case_oder_erorr}            20000
 #case hoá đơn lỗi
-@{ten_sp_tren_san_lodate}        Quần áo baby
-@{ma_SKU_sp_tren_san_lodate}     278484
+@{ten_sp_tren_san_lodate}        Kem nền 5
+@{ma_SKU_sp_tren_san_lodate}     0011010088    #278484
 @{ten_sp_tren_KV_lodate}         Auto đồng bộ hoá đơn lỗi hàng loạt xgbdgw
 @{ma_sp_KV_lodate}               AutoInvocedError45772
 @{so_luong_sp_lodate}            1
@@ -163,6 +163,49 @@ Test Setup         Check test run condition
     [Teardown]    run keywords
     ...     Log skip test condition
     ...     AND    close all browsers
+
+[Lazada] Đồng bộ tất cả hoá đơn cho hàng hoá lô date
+    [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
+    [Tags]     KOL-1702    lazada    quick     system    dev
+    Đăng nhập quản lý trên Kiotviet                                             ${web_url}    ${account}    ${password}
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                    Lazada
+    Mở menu cập nhật kết nối sàn giao dịch                                      ${lazada_shop}
+    Bật tính năng đồng bộ đơn hàng
+    Click tắt chức năng tự động chọn hàng lô date khi tạo hoá đơn
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
+    Kiểm tra liên kết hàng hoá giữa sàn và KV                                   ${ten_sp_tren_san_lodate}    ${ten_sp_tren_KV_lodate}
+    Tạo đơn đặt hàng trên sàn Lazada                                            ${ma_SKU_sp_tren_san_lodate}       pending    don_hang=ma_dh_kv_1
+    Chờ đến khi đơn hàng tạo thành công                                         ${ma_dh_kv_1}
+    Chuyển trạng thái đơn hàng                                                  ${ma_SKU_sp_tren_san_lodate}       ${so_tien_lodate}     ready_to_ship
+    Tạo mã hoá đơn theo mã đơn hàng                                             ma_hd_kv_1
+    Đi đến trang 'hoá đơn'
+    Mở popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
+    Tìm hoá đơn lỗi trên popup Sync hoá đơn                                     ${ma_hd_kv_1}
+    Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
+    Tạo đơn đặt hàng trên sàn Lazada                                            ${ma_SKU_sp_tren_san_lodate}       pending    don_hang=ma_dh_kv_2
+    Chờ đến khi đơn hàng tạo thành công                                         ${ma_dh_kv_2}
+    Chuyển trạng thái đơn hàng                                                  ${ma_SKU_sp_tren_san_lodate}       ${so_tien_lodate}     ready_to_ship
+    Đi đến trang 'hoá đơn'
+    Tạo mã hoá đơn theo mã đơn hàng                                             ma_hd_kv_2
+    Mở popup sync đơn hàng tiki, lazada, shopee, sendo
+    Tìm hoá đơn lỗi trên popup Sync hoá đơn                                     ${ma_hd_kv_2}
+    Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
+    Mở popup sync đơn hàng tiki, lazada, shopee, sendo
+    Tìm hoá đơn lỗi theo tên hoặc mã hàng hoá                                   ${ma_SKU_sp_tren_san_lodate}[0]
+    Lấy tên mã đơn hàng (hoá đơn) đầu tiên trong danh sách đơn lỗi
+    Lấy tên mã đơn hàng (hoá đơn) thứ hai trong danh sách đơn lỗi
+    Chọn lô trên popup Sync Tiki, Lazada, Shopee, Sendo                         1
+    click đồng bộ tất cả đơn hàng
+    Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
+    #đơn đầu tiên đã chọn lô sẽ đồng bộ thành công, đơn 2 vẫn nằm trong danh sách lỗi
+    Tìm kiếm hoá đơn trên trang 'Hoá đơn'                                       ${ma_dh_kv_loi_1}
+    Mở popup sync đơn hàng tiki, lazada, shopee, sendo
+    Tìm hoá đơn lỗi trên popup Sync hoá đơn                                     ${ma_dh_kv_loi_2}
+    Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
+    [Teardown]    run keywords
+    ...     Log skip test condition
+     ...    AND    close all browsers
 
 *** Keywords ***
 Lấy tên mã đơn hàng (hoá đơn) thứ hai trong danh sách đơn lỗi

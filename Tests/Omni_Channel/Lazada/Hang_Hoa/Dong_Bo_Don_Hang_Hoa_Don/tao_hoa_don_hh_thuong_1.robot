@@ -100,7 +100,7 @@ Test Setup            Check test run condition
     ...     AND    close browser
 
 [Lazada] Tạo hoá đơn ready_to_ship - shipped - shipped_back_success
-    [Tags]     KOL-1709    lazada    quick      system    dev
+    [Tags]     KOL-1709    lazada    quick     # system    dev
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
