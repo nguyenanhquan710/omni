@@ -47,7 +47,7 @@ Test Setup         Check test run condition
     Đi đến 'Lịch sử thao tác'
     Tìm kiếm nội dung trên 'Lịch sử thao tác'                               ${ma_dh_kv}
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác               Tạo đơn đặt hàng: ${ma_dh_kv} từ đơn đặt hàng ${ma_dh} trên Lazada
-    [Teardown]    run keywords    Delete order frm Order code               ${ma_dh_kv}     AND    close all browsers
+    [Teardown]    close all browsers
 
 [Lazada] Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái packed
     [Tags]     	KOL-1704    lazada    create_oder_lazada_case2     dev    system
@@ -68,7 +68,7 @@ Test Setup         Check test run condition
     Đi đến 'Lịch sử thao tác'
     Tìm kiếm nội dung trên 'Lịch sử thao tác'                               ${ma_dh_kv}
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác               Tạo đơn đặt hàng: ${ma_dh_kv} từ đơn đặt hàng ${ma_dh} trên Lazada
-    [Teardown]    run keywords    Delete order frm Order code               ${ma_dh_kv}     AND    close all browsers
+    [Teardown]    close all browsers
 
 [Lazada] Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái canceled
     [Tags]     KOL-1705    lazada    quick     dev    system
@@ -92,7 +92,7 @@ Test Setup         Check test run condition
     Tìm kiếm nội dung trên 'Lịch sử thao tác'                               ${ma_dh_kv}
     Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác               Tạo hóa đơn KHÔNG thành công: HDLZD_${ma_dh} (cho đơn đặt hàng: ${ma_dh_kv})
                                                                             ...    lý do: đơn đặt hàng đã hủy trên Lazada
-    [Teardown]    run keywords    Delete order frm Order code               ${ma_dh_kv}     AND    close all browsers
+    [Teardown]    close all browsers
 
 *** Keywords ***
 Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác
@@ -103,10 +103,10 @@ Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác
 Chờ đến khi đơn hàng thay đổi trạng thái
     [Arguments]    ${ma_hd_kv}     ${trang_thai}
     FOR     ${i}    IN RANGE    ${retry}
+        sleep   ${retry_interval}
         run keyword and ignore error    Tìm kiếm đơn hàng theo mã phiếu đặt    ${ma_hd_kv}
         ${status}    ${result}  run keyword and ignore error    Kiểm tra trạng thái đơn hàng     ${trang_thai}
         exit for loop if    '${status}'=='PASS'
-        sleep   ${retry_interval}
     END
     run keyword if    '${status}'=='FAIL'   Fail    Đơn hàng không thay đổi trạng thái
 
@@ -116,6 +116,7 @@ Chuyển trạng thái đơn hàng
 
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
+    ${retry}    evaluate    ${retry}+1
     ${check}    run keyword and return status    Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert order exist succeed    ${ma_dh_kv}
     run keyword if    '${check}'=='False'    Fail     Không tạo đơn hàng thành công
 
@@ -185,8 +186,8 @@ Tạo đơn đặt hàng trên sàn Lazada
 Tìm đơn hàng vừa đặt trên trang Giao dịch đặt hàng
     [Arguments]    ${ma_phieu_dat_hang}
     FOR    ${i}    IN RANGE    ${retry}
+        sleep    ${retry_interval}
         ${check}    ${results}    run keyword and ignore error    Tìm kiếm đơn hàng theo mã phiếu đặt    ${ma_phieu_dat_hang}
         run keyword if    '${check}'=='PASS'    exit for loop
-        sleep    ${retry_interval}
     END
     run keyword if    '${check}'=='FAIL'    Fail    Không Tìm thấy đơn hàng nào trên trang đặt hàng

@@ -113,10 +113,10 @@ Tìm hoá đơn trên trang Hoá đơn
 Chờ đến khi đơn hàng thay đổi trạng thái
     [Arguments]    ${ma_dh_kv}     ${trang_thai}
     FOR     ${i}    IN RANGE    ${retry}
+        sleep   ${retry_interval}
         run keyword and ignore error    Tìm kiếm đơn hàng theo mã phiếu đặt    ${ma_dh_kv}
         ${status}    ${result}  run keyword and ignore error    Kiểm tra trạng thái đơn hàng     ${trang_thai}
         exit for loop if    '${status}'=='PASS'
-        sleep   ${retry_interval}
     END
     run keyword if  '${status}'=='FAIL'  Fail    Đơn hàng không thay đổi trạng thái
 
@@ -197,6 +197,7 @@ Kiểm tra liên kết hàng hoá giữa sàn và KV
 
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
+    ${retry}    evaluate    ${retry}+1
     Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert order exist succeed    ${ma_dh_kv}
 
 Tìm đơn hàng vừa đặt trên trang Giao dịch đặt hàng

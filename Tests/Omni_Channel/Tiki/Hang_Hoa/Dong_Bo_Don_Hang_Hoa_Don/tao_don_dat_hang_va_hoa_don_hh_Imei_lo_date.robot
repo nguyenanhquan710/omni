@@ -121,7 +121,7 @@ Test Setup            Check test run condition
                                                                             ...    Trạng thái: Đang lấy hàng -> Đã lấy hàng
     [Teardown]    run keywords
     ...     Log skip test condition
-    ...     AND    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}                             ${ma_hd_kv}
+    ...     AND     close browser
 
 [Tiki] Lô date Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - shipping - returned
     [Documentation]    NOTE: bật tự động chọn lô date khi tạo hoá đơn
@@ -163,7 +163,7 @@ Test Setup            Check test run condition
                                                                             ...    Trạng thái: Đang giao hàng -> Đang chuyển hoàn
     [Teardown]    run keywords
     ...     Log skip test condition
-    ...     AND    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}                              ${ma_hd_kv}
+    ...     AND     close browser
 
 [Tiki] Lô date Tắt tự động chọn lodate khi tạo hoá đơn
     [Documentation]    NOTE: Tắt tự động chọn lô date khi tạo hoá đơn
@@ -197,7 +197,7 @@ Test Setup            Check test run condition
                                                                             ...    Tạo hóa đơn ${ma_hd_kv} (cho đơn đặt hàng ${ma_dh_kv})
     [Teardown]    run keywords
     ...     Log skip test condition
-    ...     AND    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}             ${ma_hd_kv}
+    ...     AND     close browser
 
 [Tiki] Imei Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - shipping - successful_delivery
     [Documentation]    NOTE: bật tự động chọn lô date khi tạo hoá đơn
@@ -243,7 +243,7 @@ Test Setup            Check test run condition
                                                                             ...    Trạng thái: Đã lấy hàng -> Đang giao hàng    Trạng thái: Đang lấy hàng -> Đã lấy hàng
     [Teardown]    run keywords
     ...     Log skip test condition
-    ...     AND    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}                             ${ma_hd_kv}
+    ...     AND     close browser
 
 [Tiki] Imei Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - shipping - returned
     [Documentation]    NOTE: bật tự động chọn lô date khi tạo hoá đơn
@@ -290,7 +290,7 @@ Test Setup            Check test run condition
                                                                             ...    Trạng thái: Đã lấy hàng -> Đang giao hàng     Trạng thái: Đang giao hàng -> Đang chuyển hoàn
     [Teardown]    run keywords
     ...     Log skip test condition
-    ...     AND    Teardown cho tạo hoá đơn                                  ${ma_dh_kv}                             ${ma_hd_kv}
+    ...     AND     close browser
 
 *** Keywords ***
 Kiểm tra thông tin hoá đơn trên Kiotviet lodate
@@ -481,4 +481,5 @@ Kiểm tra liên kết hàng hoá giữa sàn và KV
 
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
+    ${retry}    evaluate    ${retry}+1
     Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert order exist succeed    ${ma_dh_kv}

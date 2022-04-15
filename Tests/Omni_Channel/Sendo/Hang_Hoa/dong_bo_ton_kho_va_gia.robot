@@ -180,27 +180,27 @@ Tính giá trị tồn kho không bao gồm hàng đẵ đặt
 
 Kiểm tra đồng bộ tồn kho trên Sendo thông qua API
     FOR     ${i}    IN RANGE    ${retry}
+        sleep   ${retry_interval}
         ${response}     Get item information via Sendo api     ${id_hang_hoa}
         log    ${response.json()}
         ${result}    ${return}  run keyword and ignore error    should be equal as numbers     ${response.json()['result']['stock_quantity']}   ${so_luong}
         exit for loop if    '${result}'=='PASS'
-        sleep   ${retry_interval}
     END
     run keyword if    '${result}'=='FAIL'   should be equal as numbers    ${response.json()['result']['stock_quantity']}   ${so_luong}
 
 Kiểm tra đồng bộ giá trên Sendo thông qua API
     FOR     ${i}    IN RANGE    ${retry}
+        sleep   ${retry_interval}
         ${response}     Get item information via sendo api     ${id_hang_hoa}
         ${result}    ${return}  run keyword and ignore error    should be equal as numbers     ${response.json()['result']['price']}  ${gia_ban_tang}
         exit for loop if    '${result}'=='PASS'
-        sleep   ${retry_interval}
     END
     run keyword if    '${result}'=='FAIL'   should be equal as numbers  ${response.json()['result']['price']}  ${gia_ban_tang}
     FOR     ${i}    IN RANGE    ${retry}
+        sleep   ${retry_interval}
         ${response2}     Get item information via Sendo api     ${id_hang_hoa_2}
         ${result2}  ${return}   run keyword and ignore error    should be equal as numbers     ${response2.json()['result']['price']}  ${gia_ban_giam}
         exit for loop if    '${result2}'=='PASS'
-        sleep   ${retry_interval}
     END
     run keyword if    '${result2}'=='FAIL'   should be equal as numbers   ${response2.json()['result']['price']}  ${gia_ban_giam}
 
@@ -218,10 +218,10 @@ Lấy giá bán mới
 
 Kiểm tra đồng bộ giá theo thiết lập giá trên Sendo thông qua API
     FOR     ${i}    IN RANGE    ${retry}
+        sleep   ${retry_interval}
         ${response}     Get item information via sendo api     ${id_hang_hoa}
         ${result}    ${return}  run keyword and ignore error    should be equal as numbers     ${response.json()['result']['price']}  ${gia_moi}
         exit for loop if    '${result}'=='PASS'
-        sleep   ${retry_interval}
     END
     run keyword if    '${result}'=='FAIL'   should be equal as numbers   ${response.json()['result']['price']}  ${gia_moi}
 

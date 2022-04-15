@@ -145,11 +145,11 @@ Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá
 Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết
     [Arguments]    ${ten_san_pham_tren_san}    ${ten_san_pham_KV}
     FOR   ${i}   IN RANGE    ${retry}
+        sleep    ${retry_interval}
         Đi đến 'Thiết lập cửa hàng'
         ${results}    Tìm kiếm hàng hoá trên sàn TMDT    Sendo    ${sendo_shop}    ${ten_san_pham_tren_san}
         ${check}   run keyword and return status    should contains    ${results}     ${ten_san_pham_KV}
         Đóng menu danh sách hàng liên kết
         exit for loop if    '${check}'=='True'
-        sleep    ${retry_interval}
     END
     run keyword if    '${check}'=='False'    Fail    Hàng hoá trên sàn chưa liên kết với hàng hoá KiotViet

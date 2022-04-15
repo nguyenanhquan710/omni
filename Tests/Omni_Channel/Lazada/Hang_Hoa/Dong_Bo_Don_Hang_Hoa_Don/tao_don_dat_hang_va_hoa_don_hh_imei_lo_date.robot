@@ -34,10 +34,17 @@ Test Teardown         Run keywords
 @{list_ten_san_pham_tren_kv_case_lodate}                        Auto Auto tạo hoá đơn với hàng Lô date
 @{list_so_luong_san_pham_lodate}                                1
 @{list_don_gia_san_pham_lodate}                                 20000
+#case hoá đơn lỗi
+@{ten_sp_tren_san_lodate}        Kem nền 5
+@{ma_SKU_sp_tren_san_lodate}     0011010088    #278484
+@{ten_sp_tren_KV_lodate}         Auto đồng bộ hoá đơn lỗi hàng loạt xgbdgw
+@{ma_sp_KV_lodate}               AutoInvocedError45772
+@{so_luong_sp_lodate}            1
+@{so_tien_lodate}                20000
 
 *** Test Cases ***
 [Lazada] Tạo hoá đơn Imei ready_to_ship - shipped -shipped_back_success
-    [Tags]     KOL-1715  lazada    quick      system    dev     important
+    [Tags]     KOL-1715  lazada    quick     # system    dev     important
     [Documentation]    NOTE: hàng Imei lô date không xoá dc hoá đơn và đơn hàng nếu trạng thái cuối của hoá đơn là "Đã chuyển hoàn" vì hàng đã trả lại kho
     [Setup]      Tạo Imei ngẫu nhiên cho Hàng hoá Imei qua API      ImeiLZDcreatedInvoice14      10
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
@@ -76,7 +83,7 @@ Test Teardown         Run keywords
                                                                             ...    Trạng thái: Đang giao hàng -> Đã chuyển hoàn
 
 [Lazada] Tạo hoá đơn hàng Lô date ready_to_ship - shipped - shipped_back_success case tắt tự động chọn hàng lô date
-    [Tags]     KOL-1716    lazada    quick      system    dev    important
+    [Tags]     KOL-1716    lazada    quick      #system    dev    important
     ...    NOTE: hàng Imei lô date không xoá dc hoá đơn và đơn hàng nếu trạng thái cuối của hoá đơn là "Đã chuyển hoàn" vì hàng đã trả lại kho
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
@@ -117,7 +124,7 @@ Test Teardown         Run keywords
                                                                             ...    Trạng thái: Đang giao hàng -> Đã chuyển hoàn
 
 [Lazada] Tạo hoá đơn hàng Lô date ready_to_ship - shipped - shipped_back_success case Bật tự động chọn hàng lô date
-    [Tags]     KOL-1717   lazada    create_invoice_lazada_case12     system    dev    important
+    [Tags]     KOL-1717   lazada    create_invoice_lazada_case12     #system    dev    important
     ...    NOTE: hàng Imei lô date không xoá dc hoá đơn và đơn hàng nếu trạng thái cuối của hoá đơn là "Đã chuyển hoàn" vì hàng đã trả lại kho
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
@@ -153,7 +160,59 @@ Test Teardown         Run keywords
                                                                             ...    Trạng thái: Chờ xử lý -> Đang giao hàng
                                                                             ...    Trạng thái: Đang giao hàng -> Đã chuyển hoàn
 
+[Lazada] Đồng bộ tất cả hoá đơn cho hàng hoá lô date
+    [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
+    [Tags]     KOL-1702    lazada    quick     system    dev
+    Đăng nhập quản lý trên Kiotviet                                             ${web_url}    ${account}    ${password}
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                    Lazada
+    Mở menu cập nhật kết nối sàn giao dịch                                      ${lazada_shop}
+    Bật tính năng đồng bộ đơn hàng
+    Click tắt chức năng tự động chọn hàng lô date khi tạo hoá đơn
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
+    Kiểm tra liên kết hàng hoá giữa sàn và KV                                   ${ten_sp_tren_san_lodate}    ${ten_sp_tren_KV_lodate}
+    Tạo đơn đặt hàng trên sàn Lazada                                            ${ma_SKU_sp_tren_san_lodate}       pending    don_hang=ma_dh_kv_1
+    Chờ đến khi đơn hàng tạo thành công                                         ${ma_dh_kv_1}
+    Chuyển trạng thái đơn hàng                                                  ${ma_SKU_sp_tren_san_lodate}       ${so_tien_lodate}     ready_to_ship
+    Tạo mã hoá đơn theo mã đơn hàng                                             ma_hd_kv_1
+    Đi đến trang 'hoá đơn'
+    Mở popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
+    Tìm hoá đơn lỗi trên popup Sync hoá đơn                                     ${ma_hd_kv_1}
+    Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
+    Tạo đơn đặt hàng trên sàn Lazada                                            ${ma_SKU_sp_tren_san_lodate}       pending    don_hang=ma_dh_kv_2
+    Chờ đến khi đơn hàng tạo thành công                                         ${ma_dh_kv_2}
+    Chuyển trạng thái đơn hàng                                                  ${ma_SKU_sp_tren_san_lodate}       ${so_tien_lodate}     ready_to_ship
+    Đi đến trang 'hoá đơn'
+    Tạo mã hoá đơn theo mã đơn hàng                                             ma_hd_kv_2
+    Mở popup sync đơn hàng tiki, lazada, shopee, sendo
+    Tìm hoá đơn lỗi trên popup Sync hoá đơn                                     ${ma_hd_kv_2}
+    Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
+    Mở popup sync đơn hàng tiki, lazada, shopee, sendo
+    Tìm hoá đơn lỗi theo tên hoặc mã hàng hoá                                   ${ma_SKU_sp_tren_san_lodate}[0]
+    Lấy tên mã đơn hàng (hoá đơn) đầu tiên trong danh sách đơn lỗi
+    Lấy tên mã đơn hàng (hoá đơn) thứ hai trong danh sách đơn lỗi
+    Chọn lô trên popup Sync Tiki, Lazada, Shopee, Sendo                         1
+    click đồng bộ tất cả đơn hàng
+    Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
+    #đơn đầu tiên đã chọn lô sẽ đồng bộ thành công, đơn 2 vẫn nằm trong danh sách lỗi
+    Tìm kiếm hoá đơn trên trang 'Hoá đơn'                                       ${ma_dh_kv_loi_1}
+    Mở popup sync đơn hàng tiki, lazada, shopee, sendo
+    Tìm hoá đơn lỗi trên popup Sync hoá đơn                                     ${ma_dh_kv_loi_2}
+    Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
+
 *** Keywords ***
+Lấy tên mã đơn hàng (hoá đơn) thứ hai trong danh sách đơn lỗi
+    ${ma_dh_kv_loi_2}    wait element and get text    (${label_ma_don_hang_loi})[2]
+    set test variable    ${ma_dh_kv_loi_2}    ${ma_dh_kv_loi_2}
+
+Lấy tên mã đơn hàng (hoá đơn) đầu tiên trong danh sách đơn lỗi
+    ${ma_dh_kv_loi_1}    wait element and get text    (${label_ma_don_hang_loi})[1]
+    set test variable    ${ma_dh_kv_loi_1}    ${ma_dh_kv_loi_1}
+
+Tạo mã hoá đơn theo mã đơn hàng
+    [Arguments]     ${hoa_don}=hoa_don
+    set test variable   ${${hoa_don}}      ${ma_hd_kv}
+
 Kiểm tra thông tin hoá đơn hàng lodate trên trang 'Danh mục'
     [Arguments]     @{thong_tin_can_kiem_tra}
     ${check}    Lấy thông tin thẻ kho của lô hàng đầu tiên trong danh sách
@@ -163,22 +222,23 @@ Kiểm tra thông tin hoá đơn hàng lodate trên trang 'Danh mục'
 Tìm hoá đơn lỗi trên popup Sync hoá đơn
     [Arguments]    ${invoice_code}
     FOR    ${i}    IN RANGE    ${retry}
+        sleep    ${retry_interval}
         ${check}    run keyword and return status    Tìm hoá đơn lỗi theo mã hoá đơn    ${invoice_code}
         exit for loop if    ${check}
-        sleep    ${retry_interval}
+
     END
     run keyword if    '${check}'=='False'    Fail    Không tìm được hoá đơn lỗi trên popup sync hoá đơn
 
 Chờ đến khi hóa đơn thay đổi trạng thái
     [Arguments]    ${ma_hd_kv}     ${trang_thai}
     FOR     ${i}    IN RANGE    ${retry}
+        sleep   ${retry_interval}
         Đi đến trang 'hoá đơn'
         Filter hóa đơn có trạng thái không giao được
         Filter hóa đơn có trạng thái đã hủy
         run keyword and ignore error    Tìm kiếm hóa đơn theo mã hóa đơn    ${ma_hd_kv}
         ${status}    ${result}  run keyword and ignore error    Kiểm tra trạng thái giao trên hóa đơn     ${trang_thai}
         exit for loop if    '${status}'=='PASS'
-        sleep   ${retry_interval}
     END
     run keyword if    '${status}'=='FAIL'    Fail    Hóa đơn không thay đổi trạng thái
 
@@ -190,9 +250,9 @@ Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác
 Tìm hoá đơn trên trang Hoá đơn
     [Arguments]    ${ma_hd_kv}
     FOR     ${i}    IN RANGE    ${retry}
+        sleep   ${retry_interval}
         ${check}    run keyword and return status    Tìm kiếm hóa đơn theo mã hóa đơn    ${ma_hd_kv}
         exit for loop if    '${check}'=='True'
-        sleep   ${retry_interval}
     END
     run keyword if    '${check}'=='False'    Fail    Không tìm thấy mã hoá đơn
 
@@ -207,6 +267,7 @@ Chuyển trạng thái đơn hàng
 
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
+    ${retry}    evaluate    ${retry}+1
     ${check}    run keyword and return status    Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert order exist succeed    ${ma_dh_kv}
     run keyword if    '${check}'=='False'    fail   Không tạo đơn hàng thành công
 
@@ -255,7 +316,7 @@ Kiểm tra liên kết hàng hoá giữa sàn và KV
     END
 
 Tạo đơn đặt hàng trên sàn Lazada
-    [Arguments]    ${list_sku_san_pham}    ${oder_status}
+    [Arguments]    ${list_sku_san_pham}    ${oder_status}    ${don_hang}=ma_dh_kv
     ${info}     Tạo đơn đặt hàng Lazada qua API     ${list_sku_san_pham}    ${oder_status}
     ${order_number}     get from dictionary    ${info}     ma_dh_lazada
     ${ten_kh}               get from dictionary    ${info}     ten_kh
@@ -265,15 +326,15 @@ Tạo đơn đặt hàng trên sàn Lazada
     ${get_oder_id}    Get order id by order number thr API    ${order_number}
     ${ma_dh_kv}   Set Variable    DHLZD_${get_oder_id}
     ${ma_hoa_don_kv}   Set Variable    HDLZD_${get_oder_id}.1
-    set test variable    ${ma_dh_kv}     ${ma_dh_kv}
-    set test variable    ${dien_thoai}   ${dien_thoai}
-    set test variable    ${dia_chi}      ${dia_chi}
-    set test variable    ${phuong_xa}    ${phuong_xa}
-    set test variable    ${ma_hd_kv}     ${ma_hoa_don_kv}
-    set test variable    ${ten_kh}       ${ten_kh}
-    set test variable    ${order_number}    ${order_number}
-    set test variable    ${ma_dh}         ${get_oder_id}
-    log to console       check mã đơn hàng ${ma_dh_kv}
+    set test variable       ${${don_hang}}      ${ma_dh_kv}
+    set test variable       ${dien_thoai}       ${dien_thoai}
+    set test variable       ${dia_chi}          ${dia_chi}
+    set test variable       ${phuong_xa}        ${phuong_xa}
+    set test variable       ${ma_hd_kv}         ${ma_hoa_don_kv}
+    set test variable       ${ten_kh}           ${ten_kh}
+    set test variable       ${order_number}     ${order_number}
+    set test variable       ${ma_dh}            ${get_oder_id}
+    log to console          check mã đơn hàng ${ma_dh_kv}
 
 Xoá liên kết hàng hoá
     [Arguments]     ${ten_san_pham_tren_san}

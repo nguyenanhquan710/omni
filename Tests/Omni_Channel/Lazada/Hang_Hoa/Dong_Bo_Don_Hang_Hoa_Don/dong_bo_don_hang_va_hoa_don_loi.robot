@@ -73,8 +73,7 @@ Test Setup         Check test run condition
                                                                                     ...    ${list_don_gia_san_pham_case_oder_erorr}
     [Teardown]    run keywords
     ...     Log skip test condition
-    ...     AND    Xoá liên kết hàng hoá                   ${list_ten_san_pham_tren_san_case_oder_erorr}[0]
-     ...    AND    Delete order frm Order code             ${ma_dh_kv}    AND    close browser
+     ...    AND    close browser
 
 [Lazada] Đồng bộ đơn hàng thành công qua danh sách lỗi khi không đủ tồn
     [Tags]     KOL-1700	    lazada    system    dev
@@ -115,11 +114,11 @@ Test Setup         Check test run condition
                                                                                     ...    ${ten_sp_tren_KV_1}[0]: Đặt hàng quá số lượng cho phép
     [Teardown]    run keywords
     ...     Log skip test condition
-    ...     AND    Delete order frm Order code    ${ma_dh_kv}    AND    close browser
+    ...     AND    close browser
 
 [Lazada] Đồng bộ tất cả đơn đặt hàng khi không đủ tồn cho cho hàng hoá thường
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
-    [Tags]     KOL-1701    lazada    quick     system    dev
+    [Tags]     KOL-1701    lazada    quick    skip  #system    dev
     Đăng nhập quản lý trên Kiotviet                                                 ${web_url}                          ${account}                      ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Lazada
@@ -163,7 +162,6 @@ Test Setup         Check test run condition
     Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
     [Teardown]    run keywords
     ...     Log skip test condition
-    ...     AND    Delete order frm Order code    ${ma_dh_kv_2}
     ...     AND    close all browsers
 
 [Lazada] Đồng bộ tất cả hoá đơn cho hàng hoá lô date
@@ -207,7 +205,6 @@ Test Setup         Check test run condition
     Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
     [Teardown]    run keywords
     ...     Log skip test condition
-    ...     AND    Delete order frm Order code                   ${ma_dh_kv_1}
      ...    AND    close all browsers
 
 *** Keywords ***
@@ -226,9 +223,9 @@ Tạo mã hoá đơn theo mã đơn hàng
 Tìm hoá đơn lỗi trên popup Sync hoá đơn
     [Arguments]    ${invoice_code}
     FOR    ${i}    IN RANGE    ${retry}
+        sleep    ${retry_interval}
         ${check}    run keyword and return status    Tìm hoá đơn lỗi theo mã hoá đơn    ${invoice_code}
         exit for loop if    ${check}
-        sleep    ${retry_interval}
     END
     run keyword if    '${check}'=='False'   FAIL    KHông tìm thấy hoá đơn lỗi trên popup sync hoá đơn
 
@@ -287,10 +284,10 @@ Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác
 Chờ đến khi đơn hàng thay đổi trạng thái
     [Arguments]    ${ma_hd_kv}     ${trang_thai}
     FOR     ${i}    IN RANGE    ${retry}
+        sleep   ${retry_interval}
         run keyword and ignore error    Tìm kiếm đơn hàng theo mã phiếu đặt    ${ma_hd_kv}
         ${status}    ${result}  run keyword and ignore error    Kiểm tra trạng thái đơn hàng     ${trang_thai}
         exit for loop if    '${status}'=='PASS'
-        sleep   ${retry_interval}
     END
     run keyword if    '${check}'=='FAIL'   Fail    Đơn hàng không thay đổi trạng thái
 
@@ -369,9 +366,9 @@ Tạo đơn đặt hàng trên sàn Lazada
 Tìm đơn hàng vừa đặt trên trang Giao dịch đặt hàng
     [Arguments]    ${ma_phieu_dat_hang}
     FOR    ${i}    IN RANGE    ${retry}
+        sleep    ${retry_interval}
         ${check}    ${results}    run keyword and ignore error    Tìm kiếm đơn hàng theo mã phiếu đặt    ${ma_phieu_dat_hang}
         run keyword if    '${check}'=='PASS'    exit for loop
-        sleep    ${retry_interval}
     END
     run keyword if    '${check}'=='FAIL'    fail   Không Tìm thấy đơn hàng nào trên trang đặt hàng
 
@@ -388,9 +385,9 @@ Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV
 Tìm đơn đặt hàng lỗi trên popup Sync đơn hàng
     [Arguments]    ${invoice_code}
     FOR    ${i}    IN RANGE    ${retry}
+        sleep    ${retry_interval}
         ${check}    run keyword and return status    tìm kiếm đơn đặt hàng lỗi theo mã đặt hàng   ${invoice_code}
         exit for loop if    ${check}
-        sleep    ${retry_interval}
     END
     run keyword if     '${check}'=='False'      Fail    Không tìm thấy đơn đặt hàng lỗi trên popup sync đơn hàng
 

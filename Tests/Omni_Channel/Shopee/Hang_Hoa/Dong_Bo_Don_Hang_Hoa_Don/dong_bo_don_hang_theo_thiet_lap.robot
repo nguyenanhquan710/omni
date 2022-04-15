@@ -39,7 +39,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
 
 *** Test Cases ***
 [Shopee] Đồng bộ đơn hàng theo option tạo hôm nay
-    [Tags]   shopee   smoke   dev   system
+    [Tags]   shopee   smoke   dev   system  13131
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
@@ -57,8 +57,6 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     Kiểm tra thông tin đơn hàng trên Kiotviet
     [Teardown]    Run keywords
     ...     Log skip test condition
-    ...     AND
-    ...     Delete order frm Order code       ${ma_dh_kv}
     ...     AND
     ...     Close browser
 
@@ -101,8 +99,6 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     Kiểm tra thông tin đơn hàng trên Kiotviet
     [Teardown]    Run keywords
     ...     Log skip test condition
-    ...     AND
-    ...     Delete order frm Order code       ${ma_dh_kv}
     ...     AND
     ...     Close browser
 
@@ -170,22 +166,24 @@ Kiểm tra thông tin hóa đơn trên Kiotviet
 
 Chờ đến khi hoá đơn được tạo thành công
     [Arguments]    ${ma_hd_kv}
+    ${retry}    evaluate    ${retry}+1
     Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Kiểm tra hoá đơn tạo thành công    ${ma_hd_kv}
 
 Chờ đến khi đơn hàng thay đổi trạng thái
     [Arguments]    ${ma_dh_kv}     ${trang_thai}=4
+    ${retry}    evaluate    ${retry}+1
     Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert values by status    ${ma_dh_kv}     ${trang_thai}
 
 Chờ đến khi hóa đơn thay đổi trạng thái
     [Arguments]    ${ma_hd_kv}     ${trang_thai}
     FOR     ${i}    IN RANGE    ${retry}
+        sleep   ${retry_interval}
         Đi đến trang 'hoá đơn'
         Filter hóa đơn có trạng thái không giao được
         Filter hóa đơn có trạng thái đã hủy
         run keyword and ignore error    Tìm kiếm hóa đơn theo mã hóa đơn    ${ma_hd_kv}
         ${status}    ${result}  run keyword and ignore error    Kiểm tra trạng thái giao trên hóa đơn     ${trang_thai}
         exit for loop if    '${status}'=='PASS'
-        sleep   ${retry_interval}
     END
     run keyword if    '${status}'=='FAIL'    fail    Hóa đơn không thay đổi trạng thái
 
@@ -208,10 +206,12 @@ Kiểm tra liên kết hàng hoá giữa sàn và KV
 
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
+    ${retry}    evaluate    ${retry}+1
     Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert order exist succeed    ${ma_dh_kv}
 
 Chờ đến khi đơn hàng hủy thành công
     [Arguments]    ${ma_dh_kv}     ${trang_thai}=4
+    ${retry}    evaluate    ${retry}+1
     Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert values by status    ${ma_dh_kv}     4
 
 Kiểm tra thông tin đơn hàng trên Kiotviet
@@ -280,12 +280,12 @@ Tạo đơn đặt hàng trên sàn shopee
 Tìm kiếm đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, Lazada, Shopee, Sendo
     [Arguments]    ${ma_dh_kv}    ${item_id}
     FOR    ${i}    IN RANGE    ${retry}
+        sleep    ${retry_interval}
         run keyword and ignore error    Tìm kiếm đơn đặt hàng lỗi theo mã đặt hàng    ${ma_dh_kv}
         ${chk}    run keyword and return status    wait until element is enabled     ${xpath_results_search}
         ${results}    run keyword if    '${chk}'=='True'     get text    ${xpath_results_search}
         ${check}    run keyword and return status    should contains      ${results}     Hàng hóa - Item variation name (${item_id}) chưa liên kết với hàng hóa nào trên KiotViet;    ${ma_dh_kv}
         exit for loop if   '${check}'=='True'
-        sleep    ${retry_interval}
     END
     run keyword if    '${check}'=='False'    Fail    Không tìm được đơn hàng trên danh sách đồng bộ đơn lỗi Tiki, Lazada, Shopee, Sendo
 

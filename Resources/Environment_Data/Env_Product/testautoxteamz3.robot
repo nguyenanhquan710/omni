@@ -1,8 +1,8 @@
 *** Variables ***
 ${browser}                  headlesschrome
 ${web_url}                  https://testautoxteamz3.kiotviet.vn/man/
-${retry}                    5
-${retry_interval}           15s
+${retry}                    4
+${retry_interval}           25s
 
 #KV
 ${account}                  admin
@@ -26,7 +26,7 @@ ${lazada_shop}              QUẦN ÁO BABY
 
 #Tiki Shop
 ${tiki_api_endpoint}        https://api.tiki.vn
-${tiki_bearer_token}        N6Y5bt8dzZNF21_z28Z0v_4WO3CAeTZklNwzFNpe0yU.gAqyEwxkO3YjGWRp4XaLO03jqDTqQ1bRNDHe9YNsl3E
+${tiki_bearer_token}        0MEFt6cLrZDfs1m7IYaqZBmDEVTnvzkTc5eBqXw4yy0.OgY6Hly87EYtKAh1O0yf92zqF7PO7nC550p53CHUNlo
 ${tiki_shop}                KiotViet
 
 #Sendo Shop

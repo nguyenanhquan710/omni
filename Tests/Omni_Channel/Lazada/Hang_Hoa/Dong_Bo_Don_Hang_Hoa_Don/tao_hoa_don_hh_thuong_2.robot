@@ -43,7 +43,7 @@ Test Setup         Check test run condition
                                                                             ...    Vận đơn: Trạng thái: Đang giao hàng -> Đang chuyển hoàn
     [Teardown]    Run keywords
     ...     Log skip test condition
-    ...     AND    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
+    ...     AND     close browser
 
 [Lazada] Tạo hoá đơn ready_to_ship - shipped- package_scrapped
     [Tags]     KOL-1712    lazada    create_invoice_lazada_case6     system    dev
@@ -76,7 +76,7 @@ Test Setup         Check test run condition
                                                                             ...    Vận đơn: Trạng thái: Đang giao hàng -> Đang chuyển hoàn
     [Teardown]    Run keywords
     ...     Log skip test condition
-    ...     AND    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
+    ...     AND     close browser
 
 [Lazada] Tạo hoá đơn ready_to_ship - shipped- lost_by_3pl
     [Tags]     KOL-1713    lazada    create_invoice_lazada_case7     system    dev
@@ -109,7 +109,7 @@ Test Setup         Check test run condition
                                                                             ...    Vận đơn: Trạng thái: Đang giao hàng -> Đang chuyển hoàn
     [Teardown]    Run keywords
     ...     Log skip test condition
-    ...     AND    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
+    ...     AND     close browser
 
 [Lazada] Tạo hoá đơn ready_to_ship - shipped - damaged_by_3pl
     [Tags]     KOL-1714    lazada    create_invoice_lazada_case8     system    dev
@@ -142,4 +142,4 @@ Test Setup         Check test run condition
                                                                             ...    Vận đơn: Trạng thái: Đang giao hàng -> Đang chuyển hoàn
     [Teardown]    Run keywords
     ...     Log skip test condition
-    ...     AND    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
+    ...     AND     close browser
