@@ -116,7 +116,7 @@ Kiểm tra kết quả liên kết hàng hoá từ hh KV lên sàn
 
 Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV
     [Arguments]    ${ten_san_pham_tren_san}
-    ${check_text}    Tìm kiếm hàng hoá trên sàn TMDT     Sendo     ${sendo_shop}    ${ten_san_pham_tren_san_case1}
+    ${check_text}    Tìm kiếm hàng hoá trên sàn TMDT     Sendo     ${sendo_shop}    ${ten_san_pham_tren_san}
     ${check}    run keyword and return status    should contain     ${check_text}    Chọn hàng liên kết
     run keyword if     '${check}'=='False'    Xóa tất cả liên kết hàng hóa kiotviet đã liên kết
     Đóng menu danh sách hàng liên kết
