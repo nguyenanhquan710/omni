@@ -59,12 +59,8 @@ Click thông tin hàng hoá
     wait element and click    ${lable_tab_thong_tin_hh}
 
 Mở popup liên kết hàng KV lên Tiki, Lazada, Shopee, Sendo
-    [Arguments]     ${ten_kenh_ban}
-    ${ten_kenh_ban}    convert to lower case     ${ten_kenh_ban}
-    ${link_hang_tren_kenh_ban_new}    set variable if    "${ten_kenh_ban}"=="tiki"      (${link_hang_tren_kenh_ban})[1]
-                                                  ...    "${ten_kenh_ban}"=="lazada"    (${link_hang_tren_kenh_ban})[2]
-                                                  ...    "${ten_kenh_ban}"=="shopee"    (${link_hang_tren_kenh_ban})[3]
-                                                  ...    "${ten_kenh_ban}"=="sendo"     (${link_hang_tren_kenh_ban})[4]
+    [Arguments]     ${ten_shop}
+    ${link_hang_tren_kenh_ban_new}    set variable   //td[text()='${ten_shop}']/following-sibling::td/a/i
     wait element and click    ${link_hang_tren_kenh_ban_new}
     wait until page finish loading
     wait until element is visible     productMappingGrid

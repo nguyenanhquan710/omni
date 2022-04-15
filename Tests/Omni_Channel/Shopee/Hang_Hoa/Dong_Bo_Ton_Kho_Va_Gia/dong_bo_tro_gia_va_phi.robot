@@ -168,7 +168,7 @@ ${ten_hinh_anh}                               dang_ban_san_pham_mot_nghanh_hang_
     Đi đến 'Danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                  ${ten_sp_KV_3}
     Click liên kết kênh bán
-    Mở popup liên kết hàng KV lên Tiki, Lazada, Shopee, Sendo       Shopee
+    Mở popup liên kết hàng KV lên Tiki, Lazada, Shopee, Sendo       ${shopee_shop}
     Lọc tên shop trên popup kết hàng KV lên Tiki, Lazada, Shopee, Sendo     ${shopee_shop}
     Click button tạo sản phẩm lên sàn
     Chọn ghành hàng sản phẩm trên sàn                               ${nghanh_hang_san_pham}
