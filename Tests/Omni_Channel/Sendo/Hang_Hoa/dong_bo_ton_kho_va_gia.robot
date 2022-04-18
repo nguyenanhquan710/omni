@@ -18,7 +18,7 @@ Test Teardown      Run keywords
 
 *** Test Cases ***
 [Sendo] Đồng bộ tồn kho trên Sendo
-    [Tags]   KOL-1628  sendo   quick  system  smoke   live  important
+    [Tags]   KOL-1628  sendo   quick  system  smoke   live
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Sendo
     Mở menu cập nhật kết nối sàn giao dịch                                  ${sendo_shop}

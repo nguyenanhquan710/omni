@@ -25,7 +25,7 @@ ${ma_sp_tren_KV_2}                          Systemlazada478d4
 *** Test Cases ***
 [Lazada] Tự động mapping hàng hoá nếu trùng SKU
     [Documentation]  -1 shop trên sàn có 1 Sp A trên sàn có SKU và 123 -SP B trên kv có mã hàng là 123  => TỰ ĐỘNG LIÊN KẾT SP A TRÊN SÀN A - B TRÊN KV
-    [Tags]    KOL-1627  lazada    smoke    quick     live    dev    important
+    [Tags]    KOL-1627  lazada    smoke    quick     live    dev
     Đăng nhập quản lý trên Kiotviet                           ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                            Lazada
@@ -64,7 +64,7 @@ ${ma_sp_tren_KV_2}                          Systemlazada478d4
     ...    AND    Close browser
 
 [Lazada] Mapping hàng hoá không trùng SKU tại tab liên kết kênh bán
-    [Tags]    KOL-2043   lazada    system    live   dev    important
+    [Tags]    KOL-2043   lazada    system    live   dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                             ${web_url}              ${account}          ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                               Lazada
@@ -83,7 +83,7 @@ ${ma_sp_tren_KV_2}                          Systemlazada478d4
                   ...    AND    close all browsers
 
 [Lazada] Thêm hàng hoá trên popup Danh sách hàng liên kết
-    [Tags]    KOL-2044   lazada    system    live   dev    important
+    [Tags]    KOL-2044   lazada    system    live   dev
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV                  ${ten_sp_tren_san_2}

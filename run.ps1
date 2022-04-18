@@ -20,9 +20,9 @@ Write-Host "----------------------------"
 $jenkinsJobName = $jobName.Replace("X-TEAM/","")
 
 $tags = [string]$tag
-$tags = $tags.Replace(",","AND")
-$tags = $tags.Replace(" ","AND")
-$includeTags += " --include " + $tags
+$tags = $tags.Replace("::"," -i ")
+# $tags = $tags.Replace(" ","AND")
+# $includeTags += " --include " + $tags
 
 $index = $report_file.LastIndexOf("/") + 1
 $length = $report_file.Length-$index

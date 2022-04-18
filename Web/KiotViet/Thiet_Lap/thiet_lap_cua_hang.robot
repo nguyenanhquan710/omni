@@ -395,8 +395,12 @@ Thêm hàng hoá KV mới tại danh sách liên kết
     wait until element is not visible       ${button_save_hh_kv}
 
 Đóng cửa sổ cập nhật kết nối sàn giao dịch
-   wait until page contains element       ${button_dong_cua_so_cau_hinh_ket_noi_san}
-   click element using js                 ${button_dong_cua_so_cau_hinh_ket_noi_san}
+   FOR    ${i}    IN RANGE    4
+        run keyword and ignore error     click element using js           ${button_dong_cua_so_cau_hinh_ket_noi_san}
+        wait until page finish loading
+        ${count}    get element count    ${button_dong_cua_so_cau_hinh_ket_noi_san}
+        exit for loop if                 '${count}'=='0'
+   END
 
 *** Variables ***
 ${title_menu_cnkn}                                      //span[contains(text(),'Cập nhật kết nối sàn giao dịch')]

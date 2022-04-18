@@ -17,7 +17,7 @@ Test Teardown      Run keywords
 
 *** Test Cases ***
 [Tiki] Đồng bộ tồn kho trên Tiki
-    [Tags]    KOL-1631    tiki    smoke   system   live    dev    quick    important
+    [Tags]    KOL-1631    tiki    smoke   system   live    dev    quick
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
     Mở menu cập nhật kết nối sàn giao dịch                                  ${tiki_shop}
