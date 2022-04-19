@@ -25,7 +25,7 @@ ${ma_sp_tren_KV_2}                          Systemshopee478s4
 *** Test Cases ***
 [Shopee] Tự động mapping hàng hoá nếu trùng SKU
     [Documentation]  -1 shop trên sàn có 1 Sp A trên sàn có SKU và 123 -SP B trên kv có mã hàng là 123  => TỰ ĐỘNG LIÊN KẾT SP A TRÊN SÀN A - B TRÊN KV
-    [Tags]    KOL-1622   shopee    smoke    live   dev   quick    important
+    [Tags]    KOL-1622   shopee    smoke    live   dev   quick    #important
     Đăng nhập quản lý trên Kiotviet                                     ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                            Shopee
@@ -44,7 +44,7 @@ ${ma_sp_tren_KV_2}                          Systemshopee478s4
     Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá       ${shopee_shop}    ${ten_san_pham_tren_san_case1}
     [Teardown]    run keywords    Log skip test condition
     ...    AND    Xoá liên kết hàng hoá và tắt tự động mapping hàng hoá      ${ten_san_pham_tren_san_case1}    ${ten_san_pham_tren_KV_case1}      ${ma_san_pham_tren_KV_case1}
-    ...    AND    Close browser
+    ...    AND    close all browsers
 
 [Shopee] Xoá hàng hoá KV có liên kết với sàn TMĐT
     [Documentation]
@@ -62,10 +62,10 @@ ${ma_sp_tren_KV_2}                          Systemshopee478s4
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                      ${SKU_sp_tren_san_2}
     Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá       ${shopee_shop}                          ${ten_sp_tren_san_2}
     [Teardown]    run keywords    Log skip test condition               AND    Xoá hàng hoá KV qua API          ${SKU_sp_tren_san_2}
-    ...    AND    Close browser
+    ...    AND    close all browsers
 
 [Shopee] Mapping hàng hoá không trùng SKU tại tab liên kết kênh bán
-    [Tags]    KOL-2049   shopee    system    live   dev    important
+    [Tags]    KOL-2049   shopee    system    live   dev    #important
     [Setup]    Đăng nhập quản lý trên Kiotviet                               ${web_url}              ${account}          ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
@@ -84,7 +84,7 @@ ${ma_sp_tren_KV_2}                          Systemshopee478s4
     ...    AND    close all browsers
 
 [Shopee] Thêm hàng hoá trên popup Danh sách hàng liên kết
-    [Tags]    KOL-2050   shopee    system    live   dev    important
+    [Tags]    KOL-2050   shopee    system    live   dev    #important
     Đăng nhập quản lý trên Kiotviet                                     ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV              ${ten_sp_tren_san_2}
@@ -97,10 +97,10 @@ ${ma_sp_tren_KV_2}                          Systemshopee478s4
     Đi đến 'Danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                      ${ten_sp_tren_san_2}_KV
     Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá       ${shopee_shop}    ${ten_sp_tren_san_2}
-    [Teardown]      run keywords     Xoá hàng hoá KV qua API            ${SKU_sp_tren_san_2}    AND    close browser
+    [Teardown]      run keywords     Xoá hàng hoá KV qua API            ${SKU_sp_tren_san_2}    AND    close all browsers
 
 [Shopee] Tạo sản phẩm trên sàn có SKU trùng với mã hàng KV
-    [Tags]    KOL-xsa   shopee    system    dev    important
+    [Tags]    KOL-xsa   shopee    system    dev    #important
     [Setup]    Đăng nhập quản lý trên Kiotviet                          ${web_url}              ${account}          ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                            Shopee
@@ -113,7 +113,7 @@ ${ma_sp_tren_KV_2}                          Systemshopee478s4
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                      ${ten_sp_tren_KV_2}
     Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá       ${shopee_shop}    case 4 test trung sku shopee KV
     [Teardown]    run keywords    Xoá sản phẩm trên sàn shopee Platform SANDBOX         ${shopee_shop}    ${ma_sp_tren_KV_2}
-                    ...    AND    close browser
+                    ...    AND    close all browsers
 
 Tạo hàng hoá chạy lần đầu trên môi trường mới
     [Tags]    prepare

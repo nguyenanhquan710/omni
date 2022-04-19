@@ -58,7 +58,7 @@ ${ten_san_pham_tren_san_case_Imei}                      tất chân cho bé nam
     ...     AND
     ...     run keyword and ignore error    Xoá đơn hàng trên trang hoá đơn qua API       ${ma_dh_kv}
     ...     AND
-    ...     Close browser
+    ...     close all browsers
 
 [Shopee] Huỷ đơn đặt hàng với hàng Imei
     [Documentation]
@@ -85,7 +85,7 @@ ${ten_san_pham_tren_san_case_Imei}                      tất chân cho bé nam
     ...     AND
     ...     Delete order frm Order code       ${ma_dh_kv}
     ...     AND
-    ...     Close browser
+    ...     close all browsers
 
 [Shopee] Tạo Hoá đơn với hàng Imei có trạng thái Shipped -To confirm receive - Completed
     [Documentation]    TẠO ĐƠN ĐẶT HÀNG xong chuyển trạng thái  READY_TO_SHIP -> LOGISTICS_READY để tạo hoá đơn. Tuy nhiên hoá đơn vẫn nằm trong danh sách đơn lỗi

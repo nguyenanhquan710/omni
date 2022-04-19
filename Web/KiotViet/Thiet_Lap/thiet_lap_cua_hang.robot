@@ -60,7 +60,7 @@ Mở menu cập nhật kết nối sàn giao dịch
     [Arguments]    ${ten_shop}
     set test variable    ${changed}         0
     FOR    ${i}    IN RANGE    3
-        wait element and click              //div[contains(text(),'${ten_shop}') and @class='ng-binding']
+        run keyword and ignore error        click element      //div[contains(text(),'${ten_shop}') and @class='ng-binding']
         wait until page finish loading
         ${count}    run keyword and ignore error     wait until element is visible     ${title_menu_cnkn}
 #        ${count}    get element count       ${title_menu_cnkn}

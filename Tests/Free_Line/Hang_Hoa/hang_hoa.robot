@@ -29,7 +29,7 @@ Tạo hàng hóa thường với thông tin hợp lệ
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                              ${ten_hang}
     Kiểm tra thông tin hàng hoá    ${ma_hang}     ${ten_hang}    ${nhom_hang}    ${thuong_hieu}    ${gia_ban}    ${gia_von}    ${ton_kho}    ${mo_ta}
     Xoá hàng hoá vừa tạo
-    [Teardown]     close browser
+    [Teardown]     close all browsers
 
 Tạo hàng hoá thường với mã hàng chứa kí tự đặc biệt
     [Documentation]     1. Tạo được hàng hóa với thông tin hợp lệ
@@ -43,7 +43,7 @@ Tạo hàng hoá thường với mã hàng chứa kí tự đặc biệt
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                              ${ten_hang}
     Kiểm tra thông tin hàng hoá    ${ma_hang}     ${ten_hang}    ${nhom_hang}    ${thuong_hieu}    ${gia_ban}    ${gia_von}    ${ton_kho}     ${mo_ta}
     Xoá hàng hoá vừa tạo
-    [Teardown]     close browser
+    [Teardown]     close all browsers
 
 Tạo hàng hoá thường với mã hàng đã tồn tại
     [Documentation]     1. Tạo được hàng hóa với thông tin hợp lệ
@@ -55,7 +55,7 @@ Tạo hàng hoá thường với mã hàng đã tồn tại
     Tạo hàng hoá với from thêm hàng hoá thường                                  SP000011
     Lưu hàng hoá vừa tạo
     Kiểm tra message thông báo lỗi                                              ${ma_hang} đã tồn tại
-    [Teardown]     close browser
+    [Teardown]     close all browsers
 
 Kiểm tra các trường bắt buộc của hàng hoá
     [Tags]          dev    KOL-3757
@@ -90,7 +90,7 @@ Kiểm tra các trường bắt buộc của hàng hoá
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                              ${ma_hh}
     Kiểm tra thông tin hàng hoá với các trường đặc biệt                         ${ma_hh}    ${ten_hh}    ${gia_ban}    ${gia_von}    ${ton_kho}     #giá bán, giá vốn, tồn kho hiển thị đủ 13 số, tên hh đủ 255 kí tự
     Xoá hàng hoá vừa tạo
-    [Teardown]     close browser
+    [Teardown]     close all browsers
 
 Cập nhật các trường không hợp lệ hàng hoá
     [Tags]          dev    KOL-3758
@@ -117,7 +117,7 @@ Cập nhật các trường không hợp lệ hàng hoá
     nhập giá trị tồn kho                                                        0
     Lưu hàng hoá vừa tạo
     Kiểm tra message thông báo thành công                                       Cập nhật dữ liệu thành công
-    [Teardown]     close browser
+    [Teardown]     close all browsers
 
 Kiểm tra tạo nhóm hàng mới
 #    [Tags]     auto_free     dev    new
@@ -143,7 +143,7 @@ Kiểm tra tạo nhóm hàng mới
     Tạo nhóm hàng hoá mới                                !~@#$%^& AUTO 41
     Kiểm tra message thông báo thành công                Cập nhật dữ liệu thành công
     Đóng popup tạo hàng hoá
-    [Teardown]     close browser
+    [Teardown]     close all browsers
 
 Tạo hàng hoá có thuộc tính
     [Tags]          dev    KOL-3759
@@ -159,7 +159,7 @@ Tạo hàng hoá có thuộc tính
     tìm kiếm hàng hoá trên trang danh mục hàng hoá                              ${ten_hang}
     Kiểm tra kết quả tìm kiếm hàng Thuộc tính                                   ${ten_hang} - Tím       ${ten_hang} - Đỏ
     Kiểm tra thông tin hàng hoá thuộc tính                                      ${nhom_hang}    ${thuong_hieu}    ${gia_ban}    ${gia_von}    202
-    [Teardown]     close browser
+    [Teardown]     close all browsers
 
 Tạo hàng hoá có đơn vị tính
     [Tags]         dev    KOL-3760
@@ -177,7 +177,7 @@ Tạo hàng hoá có đơn vị tính
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá      ${ten_hang}
     Kiểm tra thông tin hàng hoá    ${ma_hang}     ${ten_hang}    ${nhom_hang}    ${thuong_hieu}    ${gia_ban}    ${gia_von}    ${ton_kho}     ${mo_ta}
     Kiểm tra thông tin đơn vị tính vừa tạo     Thùng    Chai
-    [Teardown]     close browser
+    [Teardown]     close all browsers
 
 Kiểm tra tạo nhóm hàng tối đa
 #    [Tags]     auto_free     dev    new

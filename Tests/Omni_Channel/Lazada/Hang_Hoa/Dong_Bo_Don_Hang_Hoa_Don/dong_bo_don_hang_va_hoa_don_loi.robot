@@ -73,7 +73,7 @@ Test Setup         Check test run condition
                                                                                     ...    ${list_don_gia_san_pham_case_oder_erorr}
     [Teardown]    run keywords
     ...     Log skip test condition
-     ...    AND    close browser
+     ...    AND    close all browsers
 
 [Lazada] Đồng bộ đơn hàng thành công qua danh sách lỗi khi không đủ tồn
     [Tags]     KOL-1700	    lazada    system    dev
@@ -114,7 +114,7 @@ Test Setup         Check test run condition
                                                                                     ...    ${ten_sp_tren_KV_1}[0]: Đặt hàng quá số lượng cho phép
     [Teardown]    run keywords
     ...     Log skip test condition
-    ...     AND    close browser
+    ...     AND    close all browsers
 
 [Lazada] Đồng bộ tất cả đơn đặt hàng khi không đủ tồn cho cho hàng hoá thường
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công

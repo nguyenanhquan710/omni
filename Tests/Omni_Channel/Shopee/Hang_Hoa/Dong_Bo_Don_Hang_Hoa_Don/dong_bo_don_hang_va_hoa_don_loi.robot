@@ -87,7 +87,7 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
 #    ...     AND
 #    ...     Delete order frm Order code    ${ma_dh_kv}
 #    ...     AND
-    ...     Close browser
+    ...     close all browsers
 
 [Shopee] Đồng bộ đơn đặt hàng lỗi khi chưa liên kết hàng hoá giữa sàn và KV của hàng Lodate
     [Documentation]    CASE hàng hóa trên sàn chưa liên kết với hàng hoá ở KV
@@ -120,7 +120,7 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
     [Teardown]    Run keywords    Log skip test condition
 #    ...     AND    Xoá liên kết hàng hoá    ${list_ten_hang_hoa_tren_san_lodate}[0]
 #    ...     AND    Delete order frm Order code    ${ma_dh_kv}
-    ...     AND    Close browser
+    ...     AND    close all browsers
 
 [Shopee] Đồng bộ đơn đặt hàng lỗi khi không đủ tồn cho hàng hoá thường
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
@@ -160,7 +160,7 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
 #    ...     AND
 #    ...     Delete order frm Order code       ${ma_dh_kv}
     ...     AND
-    ...     Close browser
+    ...     close all browsers
 
 [Shopee] Đồng bộ tất cả đơn đặt hàng khi không đủ tồn cho cho hàng hoá thường
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
@@ -211,7 +211,7 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
 #    ...     AND
 #    ...     Delete order frm Order code       ${ma_dh_kv_1}
     ...     AND
-    ...     Close browser
+    ...     close all browsers
 
 [Shopee] Đồng bộ tất cả hoá đơn khi không đủ tồn cho cho hàng hoá lô date
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
@@ -251,13 +251,13 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
     Tìm kiếm hoá đơn trên trang 'Hoá đơn'                                       ${ma_dh_kv_loi_1}
     Tìm hoá đơn lỗi trên popup Sync hoá đơn                                     ${ma_dh_kv_loi_2}
     Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
-    close browser
+    close all browsers
     [Teardown]    Run keywords
     ...     Log skip test condition
 #    ...     AND
 #    ...     Delete order frm Order code       ${ma_dh_kv_1}
     ...     AND
-    ...     Close browser
+    ...     close all browsers
 
 [Shopee] Không tự động xác nhận vân đơn đã chuyển hoàn
     [Documentation]    Không Tick chọn tự động xác nhận vận đơn đã chuyển hoàn
@@ -295,7 +295,7 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
     ...     Log skip test condition
     ...     AND
 #    ...     Teardown cho Tạo đơn hàng và Hoá đơn    ${ma_hd_kv}    ${ma_dh_kv}
-    ...     close browser
+    ...     close all browsers
 
 *** Keywords ***
 Liên kết tay sản phẩm trên sàn với sản phẩm KV

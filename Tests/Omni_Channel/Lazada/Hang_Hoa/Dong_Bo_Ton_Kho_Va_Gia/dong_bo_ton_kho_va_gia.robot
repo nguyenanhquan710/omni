@@ -13,7 +13,7 @@ Test Setup         Run keywords
                    ...    AND   Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
 Test Teardown      Run keywords
                    ...    Log skip test condition
-                   ...    AND   Close browser
+                   ...    AND   close all browsers
 
 *** Test Cases ***
 [Lazada] Đồng bộ tồn kho trên Lazada

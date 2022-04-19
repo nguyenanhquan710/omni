@@ -16,7 +16,7 @@ Suite Teardown        Close all browsers
 Test Setup            Check test run condition
 Test Teardown         Run keywords
                       ...     Log skip test condition
-                      ...     AND   Close browser
+                      ...     AND   close all browsers
 
 *** Variables ***
 #  => NOTE: nếu kiểm tra thấy đơn hàng về trong đơn hàng lỗi, kiểm tra số lượng tồn kho
@@ -44,7 +44,7 @@ Test Teardown         Run keywords
 
 *** Test Cases ***
 [Lazada] Tạo hoá đơn Imei ready_to_ship - shipped -shipped_back_success
-    [Tags]     KOL-1715  lazada    quick     # system    dev     important
+    [Tags]     KOL-1715  lazada    quick     # system    dev     #important
     [Documentation]    NOTE: hàng Imei lô date không xoá dc hoá đơn và đơn hàng nếu trạng thái cuối của hoá đơn là "Đã chuyển hoàn" vì hàng đã trả lại kho
     [Setup]      Tạo Imei ngẫu nhiên cho Hàng hoá Imei qua API      ImeiLZDcreatedInvoice14      10
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
@@ -83,7 +83,7 @@ Test Teardown         Run keywords
                                                                             ...    Trạng thái: Đang giao hàng -> Đã chuyển hoàn
 
 [Lazada] Tạo hoá đơn hàng Lô date ready_to_ship - shipped - shipped_back_success case tắt tự động chọn hàng lô date
-    [Tags]     KOL-1716    lazada    quick      #system    dev    important
+    [Tags]     KOL-1716    lazada    quick      #system    dev    #important
     ...    NOTE: hàng Imei lô date không xoá dc hoá đơn và đơn hàng nếu trạng thái cuối của hoá đơn là "Đã chuyển hoàn" vì hàng đã trả lại kho
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
@@ -124,7 +124,7 @@ Test Teardown         Run keywords
                                                                             ...    Trạng thái: Đang giao hàng -> Đã chuyển hoàn
 
 [Lazada] Tạo hoá đơn hàng Lô date ready_to_ship - shipped - shipped_back_success case Bật tự động chọn hàng lô date
-    [Tags]     KOL-1717   lazada    create_invoice_lazada_case12     #system    dev    important
+    [Tags]     KOL-1717   lazada    create_invoice_lazada_case12     #system    dev    #important
     ...    NOTE: hàng Imei lô date không xoá dc hoá đơn và đơn hàng nếu trạng thái cuối của hoá đơn là "Đã chuyển hoàn" vì hàng đã trả lại kho
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'

@@ -57,7 +57,7 @@ ${ma_sp_tren_KV_2}                          Systemtiki478d4AUTo
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                      ${SKU_sp_tren_san_2}
     Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá       ${tiki_shop}                            ${ten_sp_tren_san_2}
     [Teardown]    run keywords    Log skip test condition               AND    Xoá hàng hoá KV qua API          ${SKU_sp_tren_san_2}
-    ...    AND    Close browser
+    ...    AND    close all browsers
 
 [Tiki] Mapping hàng hoá không trùng SKU tại tab liên kết kênh bán
     [Tags]    KOL-2055   tiki    system    live   dev    quick
@@ -92,7 +92,7 @@ ${ma_sp_tren_KV_2}                          Systemtiki478d4AUTo
     Đi đến 'Danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          ${ten_sp_tren_san_2}_KV
     Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá           ${tiki_shop}              ${ten_sp_tren_san_2}
-    [Teardown]      run keywords     Xoá hàng hoá KV qua API                ${SKU_sp_tren_san_2}    AND    close browser
+    [Teardown]      run keywords     Xoá hàng hoá KV qua API                ${SKU_sp_tren_san_2}    AND    close all browsers
 
 Tạo hàng hoá trên KV chạy lần đầu trên môi trường mới
     [Tags]    prepare

@@ -50,7 +50,7 @@ Test Setup            Check test run condition
                                                                             ...    Trạng thái: Đang lấy hàng -> Đã lấy hàng
     [Teardown]    run keywords
     ...     Log skip test condition
-    ...     AND     close browser
+    ...     AND     close all browsers
 
 [Tiki] Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - shipping - successful_delivery -complete
     [Tags]      tiki    quick     KOL-1821     system      dev
@@ -92,7 +92,7 @@ Test Setup            Check test run condition
                                                                             ...    Trạng thái: Đang lấy hàng -> Đã lấy hàng
     [Teardown]    Run keywords
     ...     Log skip test condition
-    ...     AND     close browser
+    ...     AND     close all browsers
 
 [Tiki] Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - shipping - returned
     [Tags]      tiki    quick     KOL-1822     system      dev
@@ -132,7 +132,7 @@ Test Setup            Check test run condition
                                                                             ...    Trạng thái: Đang giao hàng -> Đang chuyển hoàn
     [Teardown]    run keywords
     ...     Log skip test condition
-    ...     AND     close browser
+    ...     AND     close all browsers
 
 [Tiki] Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - handover to partner - returned
     [Tags]      tiki    KOL-1823     system      dev
@@ -172,4 +172,4 @@ Test Setup            Check test run condition
                                                                             ...    Trạng thái: Đang giao hàng -> Đang chuyển hoàn
     [Teardown]    run keywords
     ...     Log skip test condition
-    ...     AND     close browser
+    ...     AND     close all browsers

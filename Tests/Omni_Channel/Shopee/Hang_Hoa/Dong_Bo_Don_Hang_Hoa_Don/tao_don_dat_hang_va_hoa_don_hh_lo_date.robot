@@ -56,7 +56,7 @@ ${ten_san_pham_tren_san_case_lodate}                    Sữa rửa mặt 146887
     ...     AND
     ...     Delete order frm Order code       ${ma_dh_kv}
     ...     AND
-    ...     Close browser
+    ...     close all browsers
 
 [Shopee] Huỷ đơn đặt hàng với hàng Lodate
     [Tags]    KOL-1685   shopee   system   dev
@@ -88,7 +88,7 @@ ${ten_san_pham_tren_san_case_lodate}                    Sữa rửa mặt 146887
     ...     AND
     ...     Delete order frm Order code       ${ma_dh_kv}
     ...     AND
-    ...     Close browser
+    ...     close all browsers
 
 [Shopee] Tạo hoá đơn với hàng lodate trạng thái Shipped -To confirm receive - Complete
     [Documentation]    TẠO hoá đơn khi bật chức năng tự động chọn hàng lô date khi tạo hoá đơn, hoá đơn được tạo sẽ vào danh sách đơn thành công

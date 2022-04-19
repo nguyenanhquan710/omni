@@ -58,7 +58,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     [Teardown]    Run keywords
     ...     Log skip test condition
     ...     AND
-    ...     Close browser
+    ...     close all browsers
 
 [Shopee] Đồng bộ đơn hàng theo option tạo sau khi thiết lập
     [Tags]   shopee   smoke   dev   system
@@ -78,7 +78,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     [Teardown]    Run keywords
     ...     Log skip test condition
     ...     AND
-    ...     Close browser
+    ...     close all browsers
 
 [Shopee] Đồng bộ đơn hàng theo option tạo hoặc cập nhật hôm nay
     [Tags]   shopee   smoke   dev   system
@@ -100,7 +100,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     [Teardown]    Run keywords
     ...     Log skip test condition
     ...     AND
-    ...     Close browser
+    ...     close all browsers
 
 [Shopee] Đồng bộ đơn hàng theo option tạo hoặc cập nhật sau khi thiết lập
     [Tags]   shopee   smoke   dev   system
@@ -120,7 +120,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     [Teardown]    Run keywords
     ...     Log skip test condition
     ...     AND
-    ...     Close browser
+    ...     close all browsers
 
 *** Keywords ***
 Thay đổi trạng thái hóa đơn

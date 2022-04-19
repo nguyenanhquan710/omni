@@ -70,7 +70,7 @@ Test Setup            Check test run condition
     [Teardown]    run keywords
     ...     Log skip test condition
     ...     AND    Xoá liên kết hàng hoá    ${list_ten_sp_tren_san_2}[0]
-    ...     AND    Delete order frm Order code    ${ma_dh_kv}    AND    close browser
+    ...     AND    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
 [Tiki] Đồng bộ đơn hàng thành công qua danh sách lỗi khi không đủ tồn
     [Documentation]     TC bugs nên skip
@@ -210,7 +210,7 @@ Teardown cho tạo hoá đơn
     [Arguments]    ${ma_dh_kv}    ${ma_hd_kv}
     Delete invoice by invoice code    ${ma_hd_kv}
     Delete order frm Order code    ${ma_dh_kv}
-    close browser
+    close all browsers
 
 Chờ đến khi hóa đơn thay đổi trạng thái
     [Arguments]    ${ma_hd_kv}     ${trang_thai}

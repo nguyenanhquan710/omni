@@ -27,7 +27,7 @@ Test Setup            Check test run condition
     Chờ đến khi đơn hàng tạo thành công                                     ${ma_dh_kv}
     [Teardown]    Run keywords
     ...     Log skip test condition
-    ...     AND    close browser
+    ...     AND    close all browsers
 
 [Lazada] Đồng bộ đơn hàng theo option tạo sau khi thiết lập
     [Tags]    lazada   #system   dev
@@ -46,7 +46,7 @@ Test Setup            Check test run condition
     Kiểm tra đơn hàng không tồn tại                                         ${ma_dh_kv}
     [Teardown]    Run keywords
     ...     Log skip test condition
-    ...     AND    close browser
+    ...     AND    close all browsers
 
 [Lazada] Đồng bộ đơn hàng theo option tạo hoặc cập nhật từ hôm nay
     [Tags]    lazada   #system   dev
@@ -64,7 +64,7 @@ Test Setup            Check test run condition
     Chờ đến khi đơn hàng tạo thành công                                     ${ma_dh_kv}
     [Teardown]    Run keywords
     ...     Log skip test condition
-    ...     AND    close browser
+    ...     AND    close all browsers
 
 [Lazada] Đồng bộ đơn hàng theo option tạo hoặc cập nhật sau khi thiết lập
     [Tags]    lazada   #system   dev
@@ -83,4 +83,4 @@ Test Setup            Check test run condition
     Kiểm tra đơn hàng không tồn tại                                         ${ma_dh_kv}
     [Teardown]    Run keywords
     ...     Log skip test condition
-    ...     AND    close browser
+    ...     AND    close all browsers

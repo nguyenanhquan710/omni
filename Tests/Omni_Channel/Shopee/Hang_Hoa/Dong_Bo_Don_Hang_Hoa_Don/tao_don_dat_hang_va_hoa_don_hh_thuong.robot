@@ -52,7 +52,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     [Teardown]    Run keywords
     ...     Log skip test condition
     ...     AND
-    ...     Close browser
+    ...     close all browsers
 
 [Shopee] Huỷ đơn đặt hàng cho hàng hóa thường
     [Tags]    KOL-1670   shopee    system    dev   quick
@@ -74,7 +74,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     [Teardown]    Run keywords
     ...     Log skip test condition
     ...     AND
-    ...     Close browser
+    ...     close all browsers
 
 [Shopee] Tạo hóa đơn cho hàng hóa thường có trạng thái COMPLETED - LOGISTICS_DELIVERY_DONE
     [Tags]    KOL-1647   shopee   smoke   dev   system
@@ -105,7 +105,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     [Teardown]    Run keywords
     ...     Log skip test condition
     ...     AND
-    ...     Close browser
+    ...     close all browsers
 
 [Shopee] Tạo hóa đơn cho hàng hóa thường có trạng thái CANCELLED - LOGISTICS_DELIVERY_FAILED
     [Tags]   KOL-1672   shopee   system    quick
@@ -136,7 +136,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     [Teardown]    Run keywords
     ...     Log skip test condition
     ...     AND
-    ...     Close browser
+    ...     close all browsers
 
 [Shopee] Tạo hóa đơn cho hàng hóa thường có trạng thái TO_CONFIRM_RECEIVE - LOGISTICS_DELIVERY_DONE
     [Tags]    shopee   system    quick
@@ -164,7 +164,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     [Teardown]    Run keywords
     ...     Log skip test condition
     ...     AND
-    ...     Close browser
+    ...     close all browsers
 
 [Shopee] Đồng bộ đơn hàng thành công qua danh sách lỗi
     [Documentation]    case1: Hàng hóa chưa được liên kết     expect: 1: Đơn hiển thị trong DS đơn lỗi
@@ -199,7 +199,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     [Teardown]    run keywords
     ...     Log skip test condition
     ...     AND
-    ...     Close browser
+    ...     close all browsers
 
 *** Keywords ***
 Thay đổi trạng thái hóa đơn

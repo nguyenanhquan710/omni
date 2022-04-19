@@ -59,7 +59,7 @@ ${ma_sp_tren_KV_2}                          SystemSendo 478d44sg
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                      ${SKU_sp_tren_san_2}
     Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá       ${sendo_shop}                          ${ten_sp_tren_san_2}
     [Teardown]    run keywords    Log skip test condition               AND    Xoá hàng hoá KV qua API          ${SKU_sp_tren_san_2}
-    ...    AND    Close browser
+    ...    AND    close all browsers
 
 [Sendo] Mapping hàng hoá không trùng SKU tại tab liên kết kênh bán
     [Tags]    KOL-2046   sendo    system    live   dev
@@ -94,7 +94,7 @@ ${ma_sp_tren_KV_2}                          SystemSendo 478d44sg
     Đi đến 'Danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          ${ten_sp_tren_san_2}_KV
     Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá           ${sendo_shop}              ${ten_sp_tren_san_2}
-    [Teardown]      run keywords     Xoá hàng hoá KV qua API                ${SKU_sp_tren_san_2}    AND    close browser
+    [Teardown]      run keywords     Xoá hàng hoá KV qua API                ${SKU_sp_tren_san_2}    AND    close all browsers
 
 Tạo hàng hoá trên KV chạy lần đầu trên môi trường mới
     [Tags]    prepare

@@ -18,14 +18,14 @@ ${listbox_shopee_price_info}                    (//ul[@aria-live="polite"])[last
 *** Test Cases ***
 Check bảng giá trong dropdown-list được sắp xếp theo thứ tự alpha beta
     [Documentation]    skip do chưa làm được phần sort với unicode tren robot
-    [Tags]    KOL-5914    skip   important
+    [Tags]    KOL-5914    skip   #important
     Đăng nhập quản lý trên Kiotviet           ${web_url}    ${account}    ${password}
     Check mặc định hiển thị bảng giá chung
     Check dropdown-list sắp xếp theo thứ tự alpha beta
     [Teardown]    close all browsers
 
 Check export hàng hóa không thuộc bảng giá đang được chọn
-    [Tags]    KOL-5915   dev    system    important
+    [Tags]    KOL-5915   dev    system    #important
     Đăng nhập quản lý trên Kiotviet          ${web_url}    ${account}    ${password}
     Đi đến 'Danh mục'
     Lấy giá bán của sản phẩm                                  Hàng này thuộc bảng giá a
@@ -35,7 +35,7 @@ Check export hàng hóa không thuộc bảng giá đang được chọn
     Lấy tên file excel tải về
     Đọc file download                                         C:\\auto_download\\${ten_file}      Bản đăng tải
     Check export hàng hóa không thuộc bảng giá được chọn      ${gia_sp_theo_bang_gia}    ${ten_sp}
-    [Teardown]    close browser
+    [Teardown]    close all browsers
 
 Check case xóa bảng giá trong combobox
     [Tags]    KOL-5916    dev    system
@@ -44,7 +44,7 @@ Check case xóa bảng giá trong combobox
     Kiểm tra tồn tại tên bảng giá trong combobox        ${ten_bang_gia}
     Xóa bảng giá                                        ${ten_bang_gia}
     Verify bảng giá đã được xóa                         ${ten_bang_gia}
-    [Teardown]    close browser
+    [Teardown]    close all browsers
 
 Check case sửa giá trị bảng giá
     [Tags]    KOL-5917    dev    system
@@ -52,7 +52,7 @@ Check case sửa giá trị bảng giá
     Đi đến 'Thiết lập giá'
     Thêm bảng giá
     Sửa tên bảng giá, verify update bảng giá và xóa bảng giá vừa tạo
-    [Teardown]    close browser
+    [Teardown]    close all browsers
 
 [Shopee] User không có quyền xem bảng giá
     [Tags]     shopee    KOL-3744    dev    live
@@ -89,7 +89,7 @@ Check case sửa giá trị bảng giá
     Chọn chức năng trên thao tác                                            Xuất file mẫu Shopee
     Kiểm tra popup xuất file theo bảng giá
     Chờ đến khi file đã tải xuống thành công                                ${file_name}
-    [Teardown]     run keywords    xoá người dùng    ${new_user}    AND    close browser    AND    remove file    C:\\auto_download\\${file_name}
+    [Teardown]     run keywords    xoá người dùng    ${new_user}    AND    close all browsers    AND    remove file    C:\\auto_download\\${file_name}
 
 [Shopee] User có quyền xem bảng giá
     [Tags]    shopee    KOL-3745    dev    live
@@ -114,7 +114,7 @@ Check case sửa giá trị bảng giá
     Chọn bảng giá để xuất file                                          AutoPricebook
     Kiểm tra popup xuất file theo bảng giá
     Chờ đến khi file đã tải xuống thành công            ${file_name}
-    [Teardown]     run keywords    xoá người dùng    ${new_user}    AND    close browser    AND    remove file    C:\\auto_download\\${file_name}
+    [Teardown]     run keywords    xoá người dùng    ${new_user}    AND    close all browsers    AND    remove file    C:\\auto_download\\${file_name}
 
 [Shopee] Check export hàng hoá khi chọn bảng giá của chi nhánh khác và Sửa phạm vi bảng giá
     [Tags]    shopee    KOL-3746    dev    live
@@ -154,7 +154,7 @@ Check case sửa giá trị bảng giá
     Kiểm tra popup xuất file theo bảng giá
     Chờ đến khi file đã tải xuống thành công                                ${file_name}
     [Teardown]     run keywords    xoá người dùng    userTestA    AND    xoá người dùng    userTestB
-    ...     AND    close browser    AND    remove file    C:\\auto_download\\${file_name}
+    ...     AND    close all browsers    AND    remove file    C:\\auto_download\\${file_name}
 
 *** Keywords ***
 Cài đặt quyền người dùng ở chi nhánh

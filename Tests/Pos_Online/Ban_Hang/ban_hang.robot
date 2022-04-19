@@ -53,7 +53,7 @@ Tìm sản phẩm
     Nhập tên hàng hoá cần tìm                                   Autoacfrtt2344
     Kiểm tra DS HH trên popup gợi ý tìm kiếm                    Autoacfrtt2344    Hàng thuộc tính auto 1 M    Hàng thuộc tính auto 1 L    Hàng thuộc tính auto 1 XL
 
-    [Teardown]    run keywords     close browser
+    [Teardown]    run keywords     close all browsers
                   ...    AND    run keyword and ignore error      Xoá hàng hoá KV qua API     ${ma_hh}
 
 Check các phương thức thanh toán
@@ -92,7 +92,7 @@ Check các phương thức thanh toán
     Đi đến trang 'hoá đơn'
     Tìm hoá đơn đầu tiên trên mh hoá đơn
     Kiểm tra số tiền khách đã trả của đơn hàng trên hóa đơn      20000
-    [Teardown]    run keywords      Xoá hàng hoá KV qua API       ${ma_hh}    AND    Xoá đơn hàng trên trang hoá đơn qua API     ${ma_hd}    AND    close browser
+    [Teardown]    run keywords      Xoá hàng hoá KV qua API       ${ma_hh}    AND    Xoá đơn hàng trên trang hoá đơn qua API     ${ma_hd}    AND    close all browsers
 
 Tìm khách hàng
     [Tags]    dev    KOL-3762    pos
@@ -106,7 +106,7 @@ Tìm khách hàng
     Đi đến 'Bán hàng'
     Nhập tên KH vào ô tìm kiếm                      ${ma_kh}
     Thông báo gợi ý tìm kiếm                    Không tìm thấy kết quả nào phù hợp
-    [Teardown]    run keywords     close browser
+    [Teardown]    run keywords     close all browsers
                   ...    AND    run keyword and ignore error      Xoá Kh đã tạo     ${sdt}
 
 Check giảm giá hàng hóa
@@ -138,7 +138,7 @@ Check giảm giá hàng hóa
     Check giảm giá hàng hoá %       20
     Kiểm tra hiển thị sau khi nhập giảm giá             -20    ${gia_ban}
     xoá sản phẩm vừa tìm
-    [Teardown]     close browser
+    [Teardown]     close all browsers
 
 Check giảm giá hoá đơn
     [Tags]    dev    KOL-3764     pos
@@ -171,7 +171,7 @@ Check giảm giá hoá đơn
     Click giảm giá hoá đơn
     Nhập giảm giá sản phẩm %                        66
     Check giảm giá hoá đơn theo %                   66
-    [Teardown]     close browser
+    [Teardown]     close all browsers
 
 Check giảm giá theo nhóm khách hàng
     [Tags]    dev    KOL-3765    pos
@@ -202,7 +202,7 @@ Check giảm giá theo nhóm khách hàng
     Click giảm giá hoá đơn
     Tuỳ chọn giảm giá theo nhóm KH                          AT giam 20k
     Check giảm giá hoá đơn theo VND                         20000    #giam_gia_khach_hang=yes
-    [Teardown]    close browser
+    [Teardown]    close all browsers
 
 Check validate khách hàng khi tạo đơn
     [Tags]    dev    KOL-3766       pos
@@ -234,7 +234,7 @@ Check validate khách hàng khi tạo đơn
     Click Thanh toán hoá đơn
     Check nội dung mesage                                   Khách hàng MHBN KH ${ma_kh} đã bị xoá
     Xoá sản phẩm vừa tìm
-    [Teardown]     close browser
+    [Teardown]     close all browsers
 
 Check Tạo đơn thành công
     [Tags]    dev    KOL-3767    pos
@@ -262,7 +262,7 @@ Check Tạo đơn thành công
     Kiểm tra giá trị tên khách hàng trên hóa đơn            KH000006 - AUTO CRE API WhDin
     Kiểm tra ghi chú trên hoá đơn                           đơn hàng automation check ghi chú
     Kiểm tra tổng giá của đơn hàng trên hóa đơn             ${tien_hang}
-    [Teardown]     run keywords    close browser    AND    Xoá đơn hàng trên trang hoá đơn qua API      ${ma_hd}
+    [Teardown]     run keywords    close all browsers    AND    Xoá đơn hàng trên trang hoá đơn qua API      ${ma_hd}
 
 *** Keywords ***
 Kiểm tra kết quả tiền hàng khi nhập hàng hoá theo đơn vị đặc biệt

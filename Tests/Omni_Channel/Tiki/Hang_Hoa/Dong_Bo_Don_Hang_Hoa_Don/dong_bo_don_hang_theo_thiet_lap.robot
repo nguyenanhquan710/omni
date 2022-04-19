@@ -34,7 +34,7 @@ Test Setup         Check test run condition
     Tìm đơn hàng vừa đặt trên trang Giao dịch đặt hàng                      ${ma_dh_kv}
     [Teardown]    run keywords
     ...     Log skip test condition
-    ...     AND    close browser
+    ...     AND    close all browsers
 
 [Tiki] Đồng bộ đơn hàng theo option tạo sau khi thiết lập
     [Tags]   tiki   #system    dev
@@ -55,7 +55,7 @@ Test Setup         Check test run condition
     Kiểm tra đơn hàng không tồn tại                                         ${ma_dh_kv}
     [Teardown]    run keywords
     ...     Log skip test condition
-    ...     AND    close browser
+    ...     AND    close all browsers
 
 [Tiki] Đồng bộ đơn hàng theo option tạo hoặc cập nhật kể từ hôm nay
     [Tags]   tiki   #system    dev
@@ -76,7 +76,7 @@ Test Setup         Check test run condition
     Tìm đơn hàng vừa đặt trên trang Giao dịch đặt hàng                      ${ma_dh_kv}
     [Teardown]    run keywords
     ...     Log skip test condition
-    ...     AND    close browser
+    ...     AND    close all browsers
 
 [Tiki] Đồng bộ đơn hàng theo option tạo hoặc cập nhật sau khi thiết lập
     [Tags]   tiki   #system    dev
@@ -97,4 +97,4 @@ Test Setup         Check test run condition
     Kiểm tra đơn hàng không tồn tại                                         ${ma_dh_kv}
     [Teardown]    run keywords
     ...     Log skip test condition
-    ...     AND    close browser
+    ...     AND    close all browsers

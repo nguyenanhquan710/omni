@@ -50,7 +50,7 @@ ${button_them_lien_ket}                     //i[@class='fas fa-plus']
                 ...    2: Sản phẩm trên sàn"Y - sku 223" chưa có liên kết tới KV -> Thêm liên kết giữa Hàng Y tới sản phẩm Z trên sàn
                 ...    Expect: 1: Hệ thống xử lý tự động lưu lại liên kết
                 ...    2: Hiển thị thông tin gồm: Tên hàng - Thuộc tính (ĐVT), Mã hàng, Giá bán, Tồn, KH đặt, Đặt NCC.
-    [Tags]    KOL-2051   shopee    live   dev    system   important
+    [Tags]    KOL-2051   shopee    live   dev    system   #important
     Đăng nhập quản lý trên Kiotviet                                             ${web_url}    ${account}    ${password}
     # case không tự động mapping
     Đi đến 'Danh mục'
@@ -87,7 +87,7 @@ ${button_them_lien_ket}                     //i[@class='fas fa-plus']
     [Documentation]    1: 1: Tắt tự động mapping nếu trùng SKU, Trong ds hàng liên kết có 3 sp có SKU trùng với mã hàng trên KV
                 ...
                 ...    Expect: 1: 1: Hệ thống không tự động mapping những sản phẩm trên sàn có SKU trùng mã hàng trên KV .
-    [Tags]    KOL-2052   shopee    live   dev    system    important
+    [Tags]    KOL-2052   shopee    live   dev    system    #important
     Đăng nhập quản lý trên Kiotviet                           ${web_url}    ${account}    ${password}
     #case 1: tắt tự động liên kết k
     Đi đến 'Danh mục'
@@ -123,7 +123,7 @@ ${button_them_lien_ket}                     //i[@class='fas fa-plus']
     [Documentation]    1: 1: Hàng A trên KV liên kết với 10 hàng trên sàn           2: Xóa hàng A trên KV
                 ...     Do TC auto có hạn chỉ check liên kết 1 -3
                 ...    1: Tự động ngắt kết nối giữa hàng A với tất cả các hàng trên sàn
-    [Tags]    KOL-2053   shopee    live   dev    system    important
+    [Tags]    KOL-2053   shopee    live   dev    system    #important
     Đăng nhập quản lý trên Kiotviet                                             ${web_url}    ${account}    ${password}
     Tạo sản phẩm trên KV để xoá hàng hoá
     Đi đến 'Thiết lập cửa hàng'
@@ -237,7 +237,7 @@ Teardown xoá liên kết hàng hoá khi trùng SKU
     Tìm kiếm hàng hóa trên sàn                                                  ${ten_sp_tren_san}
     run keyword and ignore error                                                Xóa tất cả liên kết hàng hóa kiotviet đã liên kết
     Đóng menu danh sách hàng liên kết
-    close browser
+    close all browsers
 
 Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết
     [Arguments]    ${ten_san_pham_tren_san}    ${ten_san_pham_KV}

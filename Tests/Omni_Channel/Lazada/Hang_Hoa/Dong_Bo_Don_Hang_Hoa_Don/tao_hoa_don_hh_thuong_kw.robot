@@ -136,7 +136,7 @@ Teardown cho tạo hoá đơn
     Delete invoice by invoice code    ${ma_hd_kv}
     Delete order frm Order code    ${ma_dh_kv}
     Delete customer by phone number thr API    ${dien_thoai}
-    close browser
+    close all browsers
 
 Xoá liên kết hàng hoá
     [Arguments]     ${ten_san_pham_tren_san}

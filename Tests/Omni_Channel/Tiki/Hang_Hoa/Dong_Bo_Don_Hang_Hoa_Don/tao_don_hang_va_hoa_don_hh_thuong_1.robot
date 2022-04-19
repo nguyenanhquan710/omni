@@ -135,4 +135,4 @@ Test Setup            Check test run condition
                                                                             ...    Trạng thái: Đang lấy hàng -> Đã lấy hàng
     [Teardown]    run keywords
     ...     Log skip test condition
-    ...     AND    close browser
+    ...     AND    close all browsers
