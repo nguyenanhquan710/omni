@@ -215,7 +215,7 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
 
 [Shopee] Đồng bộ tất cả hoá đơn khi không đủ tồn cho cho hàng hoá lô date
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
-    [Tags]    KOL-1678    shopee   quick    system    dev
+    [Tags]    KOL-1678    shopee   quick    #system    dev
     Đăng nhập quản lý trên Kiotviet                                             ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee

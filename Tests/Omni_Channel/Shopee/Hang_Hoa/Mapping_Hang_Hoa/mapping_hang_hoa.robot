@@ -42,7 +42,16 @@ ${link_chua_lien_ket_hang_shopee}           //p[@class='kv-title-channelType kv-
 ${chon_hang_lien_ket_shopee}                (//span[@class='btn btn-create-new ng-scope']/preceding-sibling::span)[last()]
 ${input_chon_hang_lien_ket_shopee}          //input[@placeholder='Tìm hàng hóa theo ID, mã hàng hoặc tên hàng']
 ${button_them_lien_ket}                     //i[@class='fas fa-plus']
-
+#case sống chết
+${ten_san_pham_tren_san_case1}              auto mapping hang hoa case 1 Sữa 887670
+${ma_Sku_san_pham_tren_san_case1}           SP00909887670
+${ten_san_pham_tren_KV_case1}               Auto mapping hh case cho shopee
+${ma_san_pham_tren_KV_case1}                automaphhcase1_shopee
+#case system
+${ten_sp_tren_san_2}                        SP Test 1 vs n Khăn ướt bb
+${SKU_sp_tren_san_2}                        shopee1vsn157
+${ten_sp_tren_KV_2}                         AUTO Systemshopee mapping hh case 2
+${ma_sp_tren_KV_2}                          Systemshopee478s4
 
 *** Test Cases ***
 [Shopee] Liên kết sản phẩm Y tới sản phẩm X đã có liên kết hh với KV
@@ -157,6 +166,104 @@ ${button_them_lien_ket}                     //i[@class='fas fa-plus']
     Xóa hàng hóa theo tên sản phẩm                                              ${ten_sp_KV_de_lien_ket}
     [Teardown]      close all browsers
 
+[Shopee] Tự động mapping hàng hoá nếu trùng SKU
+    [Documentation]  -1 shop trên sàn có 1 Sp A trên sàn có SKU và 123 -SP B trên kv có mã hàng là 123  => TỰ ĐỘNG LIÊN KẾT SP A TRÊN SÀN A - B TRÊN KV
+    [Tags]    KOL-1622   shopee    smoke    live   dev   quick    #important
+    Đăng nhập quản lý trên Kiotviet                                     ${web_url}    ${account}    ${password}
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                            Shopee
+    Mở menu cập nhật kết nối sàn giao dịch                              ${shopee_shop}
+    Bật tính năng tự động liên kết hàng hoá khi trùng SKU
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
+    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV              ${ten_san_pham_tren_san_case1}
+    Đi đến 'Danh mục'
+    Tìm kiếm hàng hoá trên KV                                           ${ten_san_pham_tren_KV_case1}
+    #đổi mã hàng trùng với SKU
+    Đổi mã hàng hoá KV                                                  ${ten_san_pham_tren_KV_case1}     ${ma_Sku_san_pham_tren_san_case1}
+    Đi đến 'Thiết lập cửa hàng'
+    Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết     ${ten_san_pham_tren_san_case1}    ${ten_san_pham_tren_KV_case1}
+    Đi đến 'Danh mục'
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                      ${ten_san_pham_tren_KV_case1}
+    Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá       ${shopee_shop}    ${ten_san_pham_tren_san_case1}
+    [Teardown]    run keywords    Log skip test condition
+    ...    AND    Xoá liên kết hàng hoá và tắt tự động mapping hàng hoá      ${ten_san_pham_tren_san_case1}    ${ten_san_pham_tren_KV_case1}      ${ma_san_pham_tren_KV_case1}
+    ...    AND    close all browsers
+
+[Shopee] Xoá hàng hoá KV có liên kết với sàn TMĐT
+    [Documentation]
+    [Tags]    KOL-2048   shopee    system    live   dev
+    Đăng nhập quản lý trên Kiotviet                                     ${web_url}                              ${account}          ${password}
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                            Shopee
+    Mở menu cập nhật kết nối sàn giao dịch                              ${shopee_shop}
+    Bật tính năng tự động liên kết hàng hoá khi trùng SKU
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
+    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV              ${ten_sp_tren_san_2}
+    Tạo hàng hoá KV trên trang Danh mục qua API                         ${SKU_sp_tren_san_2}                    HH shopee này để xoá        auto_test    20000    10000    999
+    Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết     ${ten_sp_tren_san_2}                    HH shopee này để xoá
+    Đi đến 'Danh mục'
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                      ${SKU_sp_tren_san_2}
+    Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá       ${shopee_shop}                          ${ten_sp_tren_san_2}
+    [Teardown]    run keywords    Log skip test condition               AND    Xoá hàng hoá KV qua API          ${SKU_sp_tren_san_2}
+    ...    AND    close all browsers
+
+[Shopee] Mapping hàng hoá không trùng SKU tại tab liên kết kênh bán
+    [Tags]    KOL-2049   shopee    system    live   dev    #important
+    [Setup]    Đăng nhập quản lý trên Kiotviet                               ${web_url}              ${account}          ${password}
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
+    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV                  ${ten_sp_tren_san_2}
+    Đi đến 'Danh mục'
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          ${ten_sp_tren_KV_2}
+    Click liên kết kênh bán
+    Mở popup liên kết hàng KV lên Tiki, Lazada, Shopee, Sendo               ${shopee_shop}
+    Lọc tên shop trên popup kết hàng KV lên Tiki, Lazada, Shopee, Sendo                             ${shopee_shop}
+    Liên kết hàng KV lên sàn Tiki, Lazada, Shopee, Sendo                    ${ten_sp_tren_KV_2}     ${ten_sp_tren_san_2}
+    Kiểm tra kết quả liên kết hàng hoá từ hh KV lên sàn                     ${ten_sp_tren_san_2}    ${SKU_sp_tren_san_2}
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
+    Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết         ${ten_sp_tren_san_2}    ${ten_sp_tren_KV_2}
+    [Teardown]    run keywords    Xoá hàng hoá liên kết trên sàn và KV      Shopee                  ${shopee_shop}      ${ten_sp_tren_san_2}
+    ...    AND    close all browsers
+
+[Shopee] Thêm hàng hoá trên popup Danh sách hàng liên kết
+    [Tags]    KOL-2050   shopee    system    live   dev    #important
+    Đăng nhập quản lý trên Kiotviet                                     ${web_url}    ${account}    ${password}
+    Đi đến 'Thiết lập cửa hàng'
+    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV              ${ten_sp_tren_san_2}
+    Chọn danh sách hàng liên kết theo tên shop                          ${shopee_shop}
+    Tìm kiếm hàng hóa trên sàn                                          ${ten_sp_tren_san_2}
+    Click button thêm hàng KV tại danh sách liên kết
+    Thêm hàng hoá KV mới tại danh sách liên kết                         ten_hh_KV=${ten_sp_tren_san_2}_KV
+    Kiểm tra liên kết hh trên Danh sách hàng liên kết                   ${ten_sp_tren_san_2}     ${ten_sp_tren_san_2}_KV
+    Đóng menu danh sách hàng liên kết
+    Đi đến 'Danh mục'
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                      ${ten_sp_tren_san_2}_KV
+    Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá       ${shopee_shop}    ${ten_sp_tren_san_2}
+    [Teardown]      run keywords     Xoá hàng hoá KV qua API            ${SKU_sp_tren_san_2}    AND    close all browsers
+
+[Shopee] Tạo sản phẩm trên sàn có SKU trùng với mã hàng KV
+    [Tags]    KOL-xsa   shopee    #system    dev    #important  skip
+    [Setup]    Đăng nhập quản lý trên Kiotviet                          ${web_url}              ${account}          ${password}
+    Đi đến 'Thiết lập cửa hàng'
+    Chọn tích hợp kênh bán theo tên sàn TMDT                            Shopee
+    Mở menu cập nhật kết nối sàn giao dịch                              ${shopee_shop}
+    Bật tính năng tự động liên kết hàng hoá khi trùng SKU
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
+    Tạo sản phẩm trên sàn shopee Platform SANDBOX                       case 4 test trung sku shopee KV    ${ma_sp_tren_KV_2}     100000    5
+    Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết     case 4 test trung sku shopee KV    ${ten_sp_tren_KV_2}
+    Đi đến 'Danh mục'
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                      ${ten_sp_tren_KV_2}
+    Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá       ${shopee_shop}    case 4 test trung sku shopee KV
+    [Teardown]    run keywords    Xoá sản phẩm trên sàn shopee Platform SANDBOX         ${shopee_shop}    ${ma_sp_tren_KV_2}
+                    ...    AND    close all browsers
+
+Tạo hàng hoá chạy lần đầu trên môi trường mới
+    [Tags]    prepare
+    [Template]    Tạo hàng hoá KV trên trang Danh mục qua API
+    ${ma_san_pham_tren_KV_case1}    ${ten_san_pham_tren_KV_case1}     auto_test    20000    10000    999
+    ${ma_sp_tren_KV_2}              ${ten_sp_tren_KV_2}               auto_test    20000    10000    999
+
 [Shopee] Tạo sản phẩm trên KV khi chạy TC ở môi trường mới
     [Documentation]    note: CHỈ CHẠY 1 LẦN Ở shop mới chưa có sản phẩm, nếu đã có sản phẩm trên shop đó rồi TC sẽ fail vì không tạo đc hàng hoá
     [Tags]    prepare    dev    live
@@ -167,7 +274,6 @@ ${button_them_lien_ket}                     //i[@class='fas fa-plus']
     AUTOmphhtrung 3SKU              Auto mp trùng 3 SKU với KV 14agv                auto_test       20000         10000           451
 
 *** Keywords ***
-
 Tạo sản phẩm trên KV để xoá hàng hoá
     run keyword and ignore error       Xoá hàng hoá KV qua API      sp1vsnAutoShopee
     Tạo hàng hoá KV trên trang Danh mục qua API     sp1vsnAutoShopee    Shopee sản phẩm này để xoá    auto_test    20000          10000           999
@@ -291,5 +397,13 @@ Kiểm tra thông tin liên kết kênh bán
     log    ${results}
     should contains    ${results}    @{check_list}
 
+Tìm kiếm hàng hoá trên KV
+    [Arguments]    ${ten_san_pham_tren_san}
+    ${check}   run keyword and return status    Tìm kiếm hàng hoá trên trang danh mục hàng hoá     ${ten_san_pham_tren_san}
+    run keyword if    '${check}'=='False'    Tạo hàng hoá KV trên trang Danh mục qua API     ${ma_san_pham_tren_KV_case1}    ${ten_san_pham_tren_KV_case1}     auto_test    20000    10000    999
+    run keyword if    '${check}'=='False'    run keywords     reload page     AND    Tìm kiếm hàng hoá trên trang danh mục hàng hoá     ${ten_san_pham_tren_san}
 
-
+Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá
+    [Arguments]    ${ten_shop}    ${ten_san_pham_tren_san}
+    ${sp_lien_ket}    thông tin liên kết kênh bán trên trang danh mục hàng hoá    Shopee
+    should contains    ${sp_lien_ket}    ${ten_shop}    ${ten_san_pham_tren_san}

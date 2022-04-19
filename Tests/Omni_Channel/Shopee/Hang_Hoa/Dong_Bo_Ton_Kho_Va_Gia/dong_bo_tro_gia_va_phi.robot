@@ -59,9 +59,7 @@ ${ten_hinh_anh}                               dang_ban_san_pham_mot_nghanh_hang_
     Kiểm tra thông tin hoá đơn trên Kiotviet                        ${list_ma_hang_KV_1}    ${list_ten_sp_KV_1}     2    ${list_gia_san_pham_1}
                                                                     ...         0           ${list_gia_san_pham_1}       ${tong_tien_don_1}
     Kiểm tra thông tin trợ giá hoá đơn                              ${tro_gia_shopee_1}
-    [Teardown]    run keywords      Tắt tự động đưa thu khác vào hoá đơn
-                                    ...    AND    Tắt thu khác khi bán hàng cho đơn hàng
-                                    ...    AND    Teardown cho Tạo đơn hàng và Hoá đơn              ${ma_hd_kv}    ${ma_dh_kv}
+    [Teardown]    close all browsers
 
 [Shopee] Tạo đơn hàng không có phí vận chuyển buyer_paid_shipping_fee
     [Documentation]    Given kiểm tra trường phí trả DTGH của đơn hàng shopee
@@ -84,7 +82,7 @@ ${ten_hinh_anh}                               dang_ban_san_pham_mot_nghanh_hang_
     Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}    Chờ xử lý
     Kiểm tra thông tin các loại phí trả đối tác giao hàng           Phí vận chuyển: -2000     Phí cố định: 2000     Phí dịch vụ: 2,000    Phí thanh toán: 2,000
     Kiểm tra tiền cần trả đối tác giao hàng                         4000
-    [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn              ${ma_hd_kv}    ${ma_dh_kv}
+    [Teardown]    close all browsers
 
 [Shopee] Tạo đơn hàng có phí vận chuyển buyer_paid_shipping_fee
     [Documentation]    When tạo đơn hàng  có "final_shipping_fee":2000,"commission_fee":2000,"service_fee":2000,
@@ -156,7 +154,7 @@ ${ten_hinh_anh}                               dang_ban_san_pham_mot_nghanh_hang_
 
 [Shopee] Đăng bán sản phẩm lên sàn 1 nghành hàng
     [Documentation]
-    [Tags]    KOL-3751    shopee    system     dev    #important
+    [Tags]    KOL-3751    shopee    #system     dev    #important
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee

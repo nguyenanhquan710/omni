@@ -170,8 +170,7 @@ Click element till it disappear
         run keyword and ignore error    click element using js    ${xpath}
         ${result}    ${value}    run keyword and ignore error    wait until page does not contain element    ${xpath}
         Exit For Loop If    '${result}' == 'PASS'
-        ${myHtml}    Get Source
-        Log     ${myHtml}
+        sleep   5s
     END
 
 Try to click on element until expected item appears
