@@ -296,7 +296,7 @@ Update order status thr API
     Should Be Equal As Strings    ${resp.status_code}    200
 
 Update order status cancelled Shopee thr API
-    [Arguments]     ${input_shopee}     ${input_ma_dh}    ${input_order_status}   ${logistics_status}
+    [Arguments]     ${input_shopee}     ${input_ma_dh}    ${input_order_status}   #${logistics_status}
     Log    update order
     ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
     ${data_str}    Set Variable    {"orderSn": "${input_ma_dh}", "orderStatus": "${input_order_status}"}
@@ -309,16 +309,16 @@ Update order status cancelled Shopee thr API
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    200
     #
-    Log    create logistic
-    ${logistics_status}   Set Variable If    '${logistics_status}'=='none'    ${EMPTY}     ${logistics_status}
-    ${data_logistic}    Set Variable    {"trackingNumber": "GHN324242","logisticsStatus": "${logistics_status}","shopId": ${get_identitykey_id},"orderSn": "${input_ma_dh}"}
-    Log    ${data_logistic}
-    Create Session    lolo2    ${endpoint_shopee_tool}      verify=True
-    ${resp1}=    Post Request    lolo2    ${endpoint_shopee_create_logistics}   data=${data_logistic}    headers=${headers}
-    Log    ${resp1.request.body}
-    Log    ${resp1.json()}
-    log    ${resp1.status_code}
-    Should Be Equal As Strings    ${resp1.status_code}    201
+#    Log    create logistic
+#    ${logistics_status}   Set Variable If    '${logistics_status}'=='none'    ${EMPTY}     ${logistics_status}
+#    ${data_logistic}    Set Variable    {"trackingNumber": "GHN324242","logisticsStatus": "${logistics_status}","shopId": ${get_identitykey_id},"orderSn": "${input_ma_dh}"}
+#    Log    ${data_logistic}
+#    Create Session    lolo2    ${endpoint_shopee_tool}      verify=True
+#    ${resp1}=    Post Request    lolo2    ${endpoint_shopee_create_logistics}   data=${data_logistic}    headers=${headers}
+#    Log    ${resp1.request.body}
+#    Log    ${resp1.json()}
+#    log    ${resp1.status_code}
+#    Should Be Equal As Strings    ${resp1.status_code}    201
 #    Run Keyword If    '${logistics_status}'=='LOGISTICS_READY'   Should Be Equal As Strings    ${resp1.status_code}    201    ELSE    Should Be Equal As Strings    ${resp1.status_code}    400
 
 Update order status Shopee thr API
