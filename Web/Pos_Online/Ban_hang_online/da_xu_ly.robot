@@ -48,7 +48,7 @@ Kiểm tra đơn hàng không ở trong DS 'Đã xử lý'
     FOR    ${i}     IN RANGE    3
         Đi đến trang 'Đã xử lý' Pos Online
         Lọc trạng thái giao hàng trên tab đã xủ lý                              Tất cả
-        ${check}    run keyword and return status    wait until page contains element    //span[contains(text(),'${order_sn}')]
+        ${check}    run keyword and return status    wait until page does not contain element    //span[contains(text(),'${order_sn}')]
         run keyword if    '${check}'=='True'    exit for loop
         sleep      ${retry_interval}
     END
