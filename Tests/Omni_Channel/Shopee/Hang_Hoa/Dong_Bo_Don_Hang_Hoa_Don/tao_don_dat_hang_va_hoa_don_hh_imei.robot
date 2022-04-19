@@ -143,6 +143,7 @@ ${ten_san_pham_tren_san_case_Imei}                      tất chân cho bé nam
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                          ${shopee_shop}
     Bật tính năng đồng bộ đơn hàng
+    Click bật chức năng 'xác nhận vận đơn chuyển hoàn'
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Kiểm tra liên kết hàng hoá giữa sàn và KV                                       ${ten_san_pham_tren_san_case_imei}    ${list_ten_san_pham_tren_kv_case_Imei}[0]
     Tạo đơn đặt hàng trên sàn shopee                                                ${shopee_shop}     ${list_sku_san_pham_tren_san_case_imei}
