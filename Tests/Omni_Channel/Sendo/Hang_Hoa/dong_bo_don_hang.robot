@@ -9,14 +9,15 @@ Suite Setup           Get BearerToken as suite variable    admin
 Suite Teardown        Close all browsers
 
 *** Variables ***
-&{list_prs_num_case1}        KLCB004=1    #  => NOTE: nếu kiểm tra thấy đơn hàng về trong đơn hàng lỗi, kiểm tra số lượng tồn kho
-${ten_san_pham_KV_case1}     auto create_oder_sendo_case1 KLCB004
-${ma_san_pham_tren_san_case1}     SKU31020
-@{list_giaban_case1}        75000
+&{list_prs_num_case1}               KLCB004=1    #  => NOTE: nếu kiểm tra thấy đơn hàng về trong đơn hàng lỗi, kiểm tra số lượng tồn kho
+${ten_san_pham_KV_case1}            auto create_oder_sendo_case1 KLCB004
+${ma_san_pham_tren_san_case1}       SKU31020
+${ten_san_pham_tren_san_case1}      AUTOordercaseSendo
+@{list_giaban_case1}                75000
 #create_INVOCE_sendo_case1
-@{list_trang_thai_van_don}    6     7       8
-&{list_sanpham_case_hoa_don}    KLCB004=2
-${gia_ban}    30000
+@{list_trang_thai_van_don}          6     7       8
+&{list_sanpham_case_hoa_don}        KLCB004=2
+${gia_ban}                          30000
 
 *** Test Cases ***
 [Sendo] Tạo đơn đặt hàng trên KV
@@ -27,7 +28,7 @@ ${gia_ban}    30000
     Mở menu cập nhật kết nối sàn giao dịch                                  ${sendo_shop}
     Bật tính năng đồng bộ đơn hàng
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Kiểm tra liên kết hàng hoá giữa sàn và KV    ${ma_san_pham_tren_san_case1}    ${ten_san_pham_KV_case1}
+    Kiểm tra liên kết hàng hoá giữa sàn và KV    ${ten_san_pham_tren_san_case1}    ${ten_san_pham_KV_case1}
     ${ma_dh_kv}    Tạo đơn đặt hàng trên sàn Sendo đã có liên kết hàng hoá với hàng KV    ${sendo_shop}
     ...    ${list_prs_num_case1}    ${list_giaban_case1}    2000    Test kh sendo      1B Yết Kiêu     Phường Trần Hưng Đạo     0856936         True
     Đi đến trang 'đặt hàng'
@@ -41,7 +42,7 @@ Kiểm tra liên kết hàng hoá giữa sàn và KV
     [Arguments]     ${hang_tren_san}    ${ten_hang_KV}
     ${check_text}    Tìm kiếm hàng hoá trên sàn TMDT     Sendo     ${sendo_shop}    ${hang_tren_san}
     ${check}    run keyword and return status    should contain     ${check_text}    ${ten_hang_KV}
-    run keyword if     '${check}'=='False'    Liên kết hàng hóa với sản phẩm trên kiotviet     ${ten_hang_KV}     ${ten_hang_KV}
+    run keyword if     '${check}'=='False'    Liên kết hàng hóa với sản phẩm trên kiotviet     ${hang_tren_san}     ${ten_hang_KV}
     Đóng menu danh sách hàng liên kết
 
 Tạo đơn đặt hàng trên sàn Sendo đã có liên kết hàng hoá với hàng KV
