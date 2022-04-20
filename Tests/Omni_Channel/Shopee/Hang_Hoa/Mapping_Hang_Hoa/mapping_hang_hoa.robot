@@ -107,7 +107,7 @@ ${ma_sp_tren_KV_2}                          Systemshopee478s4
     Mở menu cập nhật kết nối sàn giao dịch                                      ${shopee_shop}
     Tắt tính năng tự động liên kết hàng trùng mã hàng - sku
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV                      ${ma_sku_sp_san_trung_3}
+    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV                      ${ten_sp_A1_tren_san_2}    ${ten_sp_A2_tren_san_2}    ${ten_sp_A2_tren_san_2}
     Đi đến 'danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                              ${ten_sp_B_tren_KV_2}
     Đổi mã hàng hoá KV                                                          ${ten_sp_B_tren_KV_2}       ${ma_sku_sp_san_trung_3}
