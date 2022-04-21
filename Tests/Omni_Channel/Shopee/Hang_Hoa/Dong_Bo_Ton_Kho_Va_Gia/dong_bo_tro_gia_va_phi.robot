@@ -132,7 +132,7 @@ ${ten_hinh_anh}                               dang_ban_san_pham_mot_nghanh_hang_
     Đi đến trang 'đặt hàng'
     Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}    ${list_sku_san_pham_2}    ${list_so_luong_san_pham_2}
                                                                     ...    ${list_gia_san_pham_2}
-    Tạo các loại phí trả đối tác giao hàng                          ${ma_dh}    -2000        2000           2000
+    Update các loại phí trả đối tác giao hàng                          ${ma_dh}    -2000        2000           2000
                                                                     ...         2000        2000            0
     Chuyển trạng thái đơn hàng                                      ${shopee_shop}    ${ma_dh}    READY_TO_SHIP  LOGISTICS_REQUEST_CREATED
     Đi đến trang 'hoá đơn'
