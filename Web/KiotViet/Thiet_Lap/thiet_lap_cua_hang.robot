@@ -187,7 +187,7 @@ Lưu cấu hình cập nhật kết nối
     execute javascript click on element by xpath    ${button_luu_cau_hinh_ket_noi}
     wait until page finish loading
     ${check}    get element count     ${button_confirm_da_hieu}
-    run keyword if    '${check}'!='0'    execute javascript click on element by xpath    ${button_confirm_da_hieu}
+    run keyword if    '${check}'!='0'    click element    ${button_confirm_da_hieu}
     run keyword if    '${check}'!='0'    wait until page finish loading
     wait until element is not visible    ${button_luu_cau_hinh_ket_noi}    timeout=30s
 
