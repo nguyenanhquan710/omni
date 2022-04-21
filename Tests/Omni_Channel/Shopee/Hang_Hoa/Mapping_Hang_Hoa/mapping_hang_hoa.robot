@@ -137,6 +137,9 @@ ${ma_sp_tren_KV_2}                          Systemshopee478s4
     Tạo sản phẩm trên KV để xoá hàng hoá
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
+    Mở menu cập nhật kết nối sàn giao dịch                                      ${shopee_shop}
+    Tắt tính năng tự động liên kết hàng trùng mã hàng - sku
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
     Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV                      ${ma_sku_sp_san_trung_3}
     Kiểm tra đã tồn tại liên kết hàng hoá giữa Sp trên sàn và KV                ${ten_sp_KV_cho_tc_xoa_hh}    ${ten_sp_A1_tren_san_2}    ${ten_sp_A2_tren_san_2}    ${ten_sp_A3_tren_san_2}
     Đi đến 'Danh mục'
