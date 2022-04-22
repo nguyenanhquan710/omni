@@ -121,7 +121,7 @@ ${ma_sp_tren_KV_2}                          Systemshopee478s4
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết             ${ten_sp_A1_tren_san_2}     ${ten_sp_B_tren_KV_2}
     Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết             ${ten_sp_A2_tren_san_2}     ${ten_sp_B_tren_KV_2}
-    Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết             ${ten_sp_A2_tren_san_2}     ${ten_sp_B_tren_KV_2}
+    Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết             ${ten_sp_A3_tren_san_2}     ${ten_sp_B_tren_KV_2}
     Đi đến 'Danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                              ${ten_sp_B_tren_KV_2}
     Click liên kết kênh bán
@@ -145,7 +145,7 @@ ${ma_sp_tren_KV_2}                          Systemshopee478s4
     Đi đến 'Danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                              ${ten_sp_KV_cho_tc_xoa_hh}
     Click liên kết kênh bán
-    Kiểm tra thông tin liên kết kênh bán                                        ${ma_sku_sp_san_trung_3}      ${ten_sp_A1_tren_san_2}    ${ten_sp_A2_tren_san_2}    ${ten_sp_A2_tren_san_2}
+    Kiểm tra thông tin liên kết kênh bán                                        ${ma_sku_sp_san_trung_3}      ${ten_sp_A1_tren_san_2}    ${ten_sp_A2_tren_san_2}    ${ten_sp_A3_tren_san_2}
     Xoá hàng hoá KV qua API                                                     ${ma_hang_sp_KV_cho_tc_xoa_hh}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
