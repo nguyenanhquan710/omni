@@ -113,7 +113,7 @@ Suite Setup        Get BearerToken as suite variable    admin
 [Tiki] Kiểm tra ngày đặt đơn Tiki
     [Documentation]     Tạo Đơn hàng dropship trên sàn TIKI có trạng thái "Statuses = queueing "
     ...                 EXPECT: Kiểm tra ngày đặt hàng hiển thị đúng với thời gian đặt hàng trên sàn
-    [Tags]              antest3      dev      pos
+    [Tags]              KOL-6854      dev      pos
     Tạo đơn hàng tiki trên posonline             ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
     ...    ${so_luong_sp_tiki}     dropship      queueing
     Đăng nhập quản lý trên Kiotviet                        ${web_url}    ${account}    ${password}
@@ -121,8 +121,7 @@ Suite Setup        Get BearerToken as suite variable    admin
     Tìm kiếm đơn hàng                                              ${order_sn}
     Get thông tin đơn hàng Posonline Tiki qua API                  ${Tiki_shop}       ${order_sn}
     Verify hiển thị đúng ngày đặt hàng của đơn hàng Tiki trên sàn       ${get_created_at}
-
-
+    [Teardown]    close all browsers
 
 *** Keywords ***
 Tạo đơn hàng tiki trên posonline

@@ -122,10 +122,9 @@ Kiểm tra phương thức vận chuyển mô hình cross_border trong đơn Tik
 
 Verify hiển thị đúng ngày đặt hàng của đơn hàng Tiki trên sàn
     [Arguments]    ${get_created_at}
-    ${date}    Convert Date    ${get_created_at}
-    ${time}    add time to date     ${date}     7 hours     result_format=%d/%m/%Y %H:%M
-    ${order_time}     get text    //div[@class='cell-order-date']
-    should be equal    ${time}      ${order_time}
+    ${date}    Convert Date      ${get_created_at}     result_format=%d/%m/%Y %H:%M
+    ${order_time}     get text    ${xpath_ngay_dat}
+    should be equal   ${date}      ${order_time}
 
 
 *** Variables ***
@@ -142,3 +141,4 @@ ${dropdownlist_chon_ly_do_huy_don}      //span[text()='Chọn lý do hủy đơn
 ${option_het_hang}                      //li[text()='Hết hàng']
 ${button_xem_them}                      //h5[text()=' Xem thêm ']
 ${button_thu_gon}                       //h5[text()=' Thu gọn ']
+${xpath_ngay_dat}                       //div[@class='cell-order-date']
