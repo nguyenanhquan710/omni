@@ -74,8 +74,8 @@ ${button_tu_van_popup_qc}       //button[text()='Tôi cần tư vấn thêm']
     Đi đến trang 'Đã xử lý' Pos Online
     Lọc trạng thái giao hàng trên tab đã xủ lý      Đã sẵn sàng giao
     Kiểm tra đơn hàng đã ở trên trang               ${order_id}
-    Cập nhật trạng thái đơn hàng lazada             ${lazada_api_shop_id}       ${order_id}        pending
-    Kiểm tra đơn hàng không ở trong DS 'Đã xử lý'   ${order_id}
+#    Cập nhật trạng thái đơn hàng lazada             ${lazada_api_shop_id}       ${order_id}        pending
+#    Kiểm tra đơn hàng không ở trong DS 'Đã xử lý'   ${order_id}
     [Teardown]    close all browsers
 
 
