@@ -17,6 +17,13 @@ Get tiki channel id thr API
     ${get_channel_tiki_id}    Get data from API    ${endpoint_tiki}    ${jsonpath_id_tiki}
     Return From Keyword    ${get_channel_tiki_id}
 
+Get tiki identitykey id thr API
+    [Arguments]     ${input_shop_tiki}
+    ${get_resp}     Get Request and return body    ${endpoint_tiki}
+    ${jsonpath_identityke_id}    Catenate    $..Data[?(@.Name=='${input_shop_tiki}')].IdentityKey
+    ${get_identitykey_id}    Get data from response json     ${get_resp}   ${jsonpath_identityke_id}
+    Return From Keyword      ${get_identitykey_id}
+
 Get id and item id in Tiki by item sku thr API
     [Arguments]     ${input_shop_tiki}    ${input_ma_hh_tiki}
     ${get_channel_tiki_id}   Get tiki channel id thr API    ${input_shop_tiki}
