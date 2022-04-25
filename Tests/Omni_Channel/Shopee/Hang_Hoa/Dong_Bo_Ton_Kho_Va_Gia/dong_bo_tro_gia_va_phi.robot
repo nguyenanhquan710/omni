@@ -111,7 +111,7 @@ ${ten_hinh_anh}                               dang_ban_san_pham_mot_nghanh_hang_
     Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}     Giao thành công
     Kiểm tra thông tin các loại phí trả đối tác giao hàng           Phí vận chuyển: 0     Phí cố định: 2000     Phí dịch vụ: 2,000    Phí thanh toán: 2,000
     Kiểm tra tiền cần trả đối tác giao hàng                         6000
-    [Teardown]    Teardown cho Tạo đơn hàng và Hoá đơn              ${ma_hd_kv}    ${ma_dh_kv}
+    [Teardown]    Close all browsers
 
 [Shopee] Kiểm tra trường phí trả ĐTGH khi đồng bộ hoá đơn qua danh sách lỗi
     [Documentation]    When tạo đơn hàng  có "final_shipping_fee":2000,"commission_fee":2000,"service_fee":2000,"seller_transaction_fee":2000,
@@ -132,7 +132,7 @@ ${ten_hinh_anh}                               dang_ban_san_pham_mot_nghanh_hang_
     Đi đến trang 'đặt hàng'
     Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}    ${list_sku_san_pham_2}    ${list_so_luong_san_pham_2}
                                                                     ...    ${list_gia_san_pham_2}
-    Tạo các loại phí trả đối tác giao hàng                          ${ma_dh}    -2000        2000           2000
+    Update các loại phí trả đối tác giao hàng                       ${ma_dh}    -2000        2000           2000
                                                                     ...         2000        2000            0
     Chuyển trạng thái đơn hàng                                      ${shopee_shop}    ${ma_dh}    READY_TO_SHIP  LOGISTICS_REQUEST_CREATED
     Đi đến trang 'hoá đơn'
@@ -146,7 +146,6 @@ ${ten_hinh_anh}                               dang_ban_san_pham_mot_nghanh_hang_
     Thay đổi trạng thái hóa đơn                                     ${shopee_shop}          ${ma_dh}   SHIPPED   LOGISTICS_DELIVERY_DONE
     Update các loại phí trả đối tác giao hàng                          ${ma_dh}    -2000        2000           2000
                                                                     ...         2000        2000           2000
-
     Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}     Giao thành công
     Kiểm tra thông tin các loại phí trả đối tác giao hàng           Phí vận chuyển: 0     Phí cố định: 2000     Phí dịch vụ: 2,000    Phí thanh toán: 2,000
     Kiểm tra tiền cần trả đối tác giao hàng                         6000

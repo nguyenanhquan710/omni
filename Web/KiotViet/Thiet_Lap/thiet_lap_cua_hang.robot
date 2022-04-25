@@ -60,6 +60,7 @@ Mở menu cập nhật kết nối sàn giao dịch
     [Arguments]    ${ten_shop}
     set test variable    ${changed}         0
     FOR    ${i}    IN RANGE    3
+        wait until page finish loading
         run keyword and ignore error        click element      //div[contains(text(),'${ten_shop}') and @class='ng-binding']
         wait until page finish loading
         ${count}    run keyword and ignore error     wait until element is visible     ${title_menu_cnkn}
@@ -186,7 +187,7 @@ Lưu cấu hình cập nhật kết nối
     execute javascript click on element by xpath    ${button_luu_cau_hinh_ket_noi}
     wait until page finish loading
     ${check}    get element count     ${button_confirm_da_hieu}
-    run keyword if    '${check}'!='0'    execute javascript click on element by xpath    ${button_confirm_da_hieu}
+    run keyword if    '${check}'!='0'    click element    ${button_confirm_da_hieu}
     run keyword if    '${check}'!='0'    wait until page finish loading
     wait until element is not visible    ${button_luu_cau_hinh_ket_noi}    timeout=30s
 
