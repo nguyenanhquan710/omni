@@ -91,6 +91,43 @@ Veriry hiển thị đúng đơn vị vận chuyển lazada
     END
     page should contain element    //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//div[contains(text(),'${get_shipping_carrier}')]
 
+Kiểm tra cột tổng đơn hàng Tiki
+   [Arguments]     ${order_sn}
+    FOR    ${i}    IN RANGE     3
+        ${check}    run keyword and return status    page should contain element    //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//div[contains(text(),' đ 100,000 ')]
+        run keyword if     '${check}'=='Fasle'     reload page
+        exit for loop if   '${check}'=='True'
+    END
+    page should contain element     //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//h5[contains(text(),'Thanh toán tiền mặt khi nhận hàng ')]
+
+Kiểm tra số lượng sản phẩm trong đơn Tiki
+    [Arguments]     ${order_sn}
+    page should contain element    //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//div[contains(text(),'x1')]
+
+Kiểm tra phương thức vận chuyển mô hình dropship trong đơn Tiki
+    [Arguments]     ${order_sn}
+    page should contain element    //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//div[contains(text(),'Giao từ nhà bán')]
+
+Kiểm tra phương thức vận chuyển mô hình seller_delivery trong đơn Tiki
+    [Arguments]     ${order_sn}
+    page should contain element    //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//div[contains(text(),'Nhà bán vận hành')]
+
+Kiểm tra phương thức vận chuyển mô hình tiki_delivery trong đơn Tiki
+    [Arguments]     ${order_sn}
+    page should contain element    //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//div[contains(text(),'Tiki giao hàng')]
+
+Kiểm tra phương thức vận chuyển mô hình cross_border trong đơn Tiki
+    [Arguments]     ${order_sn}
+    page should contain element    //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//div[contains(text(),'Giao từ nước ngoài')]
+
+Verify hiển thị đúng ngày đặt hàng của đơn hàng Tiki trên sàn
+    [Arguments]    ${get_created_at}
+    ${date}    Convert Date    ${get_created_at}
+    ${time}    add time to date     ${date}     7 hours     result_format=%d/%m/%Y %H:%M
+    ${order_time}     get text    //div[@class='cell-order-date']
+    should be equal    ${time}      ${order_time}
+
+
 *** Variables ***
 ${url_chua_xu_ly}                       ${URL}/posonline/#/order/unresolved
 ${button_close_facebook}                //a[@role='button' and text()='Đóng']

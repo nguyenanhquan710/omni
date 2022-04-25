@@ -5,8 +5,10 @@ Library           DateTime
 Library           StringFormat
 Library           ../../Common/Lib/authorize.py
 *** Variables ***
-${endpoint_tiki_tool}             https://kvpos.com:53030
-${Tiki_shop}                      Tiki Marketplace Test 3
+${endpoint_tiki_tool}                   https://kvpos.com:53030
+${Tiki_shop}                            Tiki Marketplace Test 3
+${endpoit_create_order_tiki}            /mock/orders
+
 *** Keywords ***
 Tạo đơn hàng Tiki qua API POS OL
     [Arguments]    ${input_shop_tiki}      ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
@@ -33,7 +35,7 @@ Tạo đơn hàng Tiki qua API POS OL
     log    ${data_str}
     ${headers}    Create Dictionary     Content-Type=application/json       kv-shop-id=${get_identitykey_id}
     Create Session    lolo     ${endpoint_tiki_tool}       verify=True
-    ${resp}=    Post Request    lolo    /mock/orders     data=${data_str}     headers=${headers}
+    ${resp}=    Post Request    lolo    ${endpoit_create_order_tiki}       data=${data_str}     headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
     log    ${resp.status_code}
@@ -51,3 +53,17 @@ Tạo đơn hàng Tiki qua API POS OL
     ...    item_id=${get_item_id}
     log to console    Đơn hàng có OrderSN '${get_ma_dh_tiki}' đã được tạo thành công
     [Return]    ${info}
+
+Get thông tin đơn hàng Posonline Tiki qua API
+    [Arguments]      ${input_shop_tiki}       ${order_sn}
+    ${get_identitykey_id}     Get tiki identitykey id thr API          ${input_shop_tiki}
+    ${headers}     Create dictionary        kv-shop-id=${get_identitykey_id}      Authorization=123
+    Create session       lolo       ${endpoint_tiki_tool}      headers=${headers}
+    ${resp}     get request     lolo       /rest/integration/v2/orders/${order_sn}
+    log    ${resp.request.body}
+    log    ${resp.json()}
+    log    ${resp.status_code}
+    should be equal as strings     ${resp.status_code}      200
+    ${get_created_at}    get value from json       ${resp.json()}       $..created_at
+    set test variable      ${get_created_at}       ${get_created_at}
+
