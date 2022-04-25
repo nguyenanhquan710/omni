@@ -41,7 +41,7 @@ Suite Setup        Get BearerToken as suite variable    admin
     [Documentation]    Tạo Đơn hàng có 3 hàng hóa trên sàn TIKI có trạng thái "Statuses = queueing "
           ...          EXPECT: Hiển thị ra danh sách 2 hàng và 'xem thêm' trong DS " chưa xử lý "
           ...          Click vào xem thêm sẽ show ra hàng hóa còn lại
-    [Tags]             dev    pos     antest2
+    [Tags]             dev    pos     KOL-6805
     Tạo đơn hàng tiki trên posonline             ${tiki_shop}     ${List_SKU_sp_tren_san_tiki}    ${list_ten_sp_tren_san_tiki}    ${list_gia_san_pham}
     ...    ${list_so_luong_sp_tiki}     dropship      queueing
     Đăng nhập quản lý trên Kiotviet              ${web_url}    ${account}    ${password}
