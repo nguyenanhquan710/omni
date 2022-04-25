@@ -26,7 +26,7 @@ Nhập 'Mật khẩu'
     Wait until page finish loading
     wait until element is visible    ${label_tong_quan}        30s
     Wait until page finish loading
-    run keyword if    '${env}'!='autotmdt01'    Tắt quảng cáo
+    Tắt quảng cáo
 
 Tắt quảng cáo
     run keyword and ignore error    wait element and click     ${button_xem_ngay}
