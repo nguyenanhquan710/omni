@@ -241,12 +241,11 @@ Kiểm tra đơn hàng đã ở trên trang
     [Arguments]      ${ma_don_hang}
     FOR     ${i}    IN RANGE      4
         run keyword if      '${i}'!='0'    reload page
-        ${check}    run keyword and return status      page should not contain element      //span[contains(text(),'${ma_don_hang}')]
+        ${check}    run keyword and return status      page should contain element      //span[contains(text(),'${ma_don_hang}')]
         exit for loop if     ${check}
         sleep      5s
         run keyword if      '${i}'=='3'    FAIL      '${ma_don_hang}' chưa tồn tại trên trang
     END
-
 
 
 
