@@ -1,15 +1,18 @@
 *** Settings ***
 Resource          ../api_access.robot
-Resource          ../api_shopee.robot
+Resource          ../api_tiki.robot
 Library           DateTime
 Library           StringFormat
 Library           ../../Common/Lib/authorize.py
 *** Variables ***
+${endpoint_tiki_tool}                   https://kvpos.com:53030
+${Tiki_shop}                            Tiki Marketplace Test 3
+${endpoit_create_order_tiki}            /mock/orders
+
 *** Keywords ***
-Tạo đơn đặt hàng Tiki qua API POS OL
-    [Arguments]
-    [Arguments]    ${input_shop_tiki}    ${list_sku_hh}    ${produc_name}     ${list_price}    ${list_so_luong_dat_hang}
-    ...    ${list_discount}=0    ${list_discount_point}=0
+Tạo đơn hàng Tiki qua API POS OL
+    [Arguments]    ${input_shop_tiki}      ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
+    ...    ${so_luong_dat_hang}      ${fulfillment_type}       ${order_Status}
     ${rand_str}       generate random string    10
     ${rand_num}       generate random string    8    [NUMBERS]
     ${ten_kh}       catenate    AUTO_NAME_${rand_str}
@@ -18,24 +21,29 @@ Tạo đơn đặt hàng Tiki qua API POS OL
     ${khu_vuc}      catenate    AUTO_lOC_${rand_str}
     ${phuong_xa}    catenate    AUTO_ADDRESS2_${rand_str}
     ${dien_thoai}   catenate    03${rand_num}
-    ${length}     Get Length    ${list_sku_hh}
+    ${length}     Get Length    ${SKU_sp_tren_san_tiki}
+    ${current_date}     get current date
+    ${date}     Convert Date      ${current_date}         result_format=%Y-%m-%d %H:%M:%S
+    ${time}    add time to date     ${date}     2 days
     ${data_item}      Create List
     FOR    ${index}      IN RANGE    ${length}
-        ${get_item_id}      ${get_map_id}    Get id and item id in Tiki by item sku thr API     ${input_shop_tiki}     ${list_sku_hh[${index}]}
-        Append To List     ${data_item}    {"id": 1,"product": {"id": ${get_item_id},"type": "simple","super_id": 0,"master_id": ${get_item_id},"sku": " ${list_sku_hh[${index}]}","name": "${produc_name[${index}]}","catalog_group_name": null,"inventory_type": "backorder","imeis": [],"serial_numbers": [],"thumbnail": "https://salt.tikicdn.com/cache/280x280/ts/product/9d/df/0e/20272d014757fb8d94eabb8a630b088b.jpg","seller_product_code": "9780008141783","seller_supply_method": null},"invoice": {"price": ${list_price[${index}]},"quantity": ${list_so_luong_dat_hang[${index}]},"subtotal": 0,"row_total": 0,"discount_amount": ${list_discount[${index}]},"discount_tikixu": ${list_discount_point[${index}]},"discount_promotion": 0,"discount_percent": 2000,"discount_coupon": 0,"discount_other": 0,"discount_tikier": 0,"discount_tiki_first": 0,"is_seller_discount_coupon": false,"is_taxable": false,"fob_price": 0,"seller_fee": 0,"seller_income": 0},"seller": {"id": 14626,"name": "Experal"},"confirmation": {"status": "confirmed"},"inventory_requisition": {"id": 15030509,"code": "SGN/BOP/20/08/350345","seller_inventory_id": 13175,"status": "done","is_printed": false,"pickup_method": "cross_border","warehouse_code": "sgn","error": null,"created_at": "2020-08-14 08:42:33"},"inventory_withdrawals": []}
+        ${get_item_id}        Get id and item id in Tiki by item sku thr API     ${input_shop_tiki}     ${SKU_sp_tren_san_tiki[${index}]}
+        Append To List     ${data_item}       { "product": { "id": "${get_item_id}", "type": "simple", "sku": "${SKU_sp_tren_san_tiki[${index}]}", "name": "${ten_sp_tren_san_tiki[${index}]}", "catalog_group_name": "Làm đẹp - Sức khỏe", "inventory_type": "backorder", "imeis": [], "serial_numbers": [], "thumbnail": "https://salt.tikicdn.com/cache/280x280/ts/product/91/4c/f8/89ea620cfe70b2d4726af29b1c0438db.jpg", "seller_product_code": "MSP0002", "seller_supply_method": null }, "seller": { "id": 135844, "name": "Tiki Marketplace Test 3" }, "confirmation": { "status": "waiting", "confirmed_at": null, "available_confirm_sla": "${time}", "pickup_confirm_sla": null, "histories": [] }, "parent_item_id": 0, "price": ${gia_san_pham[${index}]}, "qty": ${so_luong_dat_hang[${index}]}, "fulfilled_at": null, "is_virtual": false, "is_ebook": false, "is_bookcare": false, "is_free_gift": false, "is_fulfilled": false, "backend_id": 0, "applied_rule_ids": [], "invoice": { "price": ${gia_san_pham[${index}]}, "quantity": ${so_luong_dat_hang[${index}]}, "subtotal": 0, "row_total": 0, "discount_amount": 0, "discount_tikixu": 0, "discount_promotion": 0, "discount_percent": 0, "discount_coupon": 0, "discount_other": 0, "discount_tikier": 0, "discount_tiki_first": 0, "discount_data": {}, "is_seller_discount_coupon": false, "is_taxable": false, "fob_price": 0, "seller_fee": 0, "seller_income": 0, "fees": [] }, "inventory_requisition": null, "inventory_withdrawals": [], "seller_inventory_id": null, "seller_inventory_name": null, "seller_income_detail": { "item_price": ${gia_san_pham[${index}]}, "item_qty": ${so_luong_dat_hang[${index}]}, "shipping_fee": 0, "seller_fees": [ { "id": 348978408, "fee_type_key": "percent_per_item_sales_value", "fee_type_name": "Chiết khấu", "status": 1, "quantity": ${so_luong_dat_hang[${index}]}, "base_amount": 5, "total_amount": 0, "discount_amount": 0, "final_amount": 0 } ], "sub_total": 50000, "seller_income": 50000, "discount": { "discount_shipping_fee": { "sellerDiscount": 0, "fee_amount": 0, "qty": 0, "apply_discount": [], "seller_subsidy": 0, "tiki_subsidy": 0 }, "discount_coupon": { "seller_discount": 0, "platform_discount": 0, "total_discount": 0 }, "discount_tikixu": { "amount": 0 } } } }
     END
     Log     ${data_item}
     ${data_item}    Convert List to String    ${data_item}
     Log    ${data_item}
-    ${data_str}    Set Variable    {"Order":{"code":"","relation_code":"","fulfillment_type":"cross_border","status":"queueing","is_rma":false,"is_vat_exporting":false,"has_backorder_items":true,"created_at":"2020-08-13 22:53:18","updated_at":"2020-08-15 11:10:02","invoice":{"items_count":0,"items_quantity":0,"subtotal":0,"grand_total":0,"collectible_amount":0,"discount_amount":0,"discount_tikixu":0,"discount_promotion":0,"discount_percent":0,"discount_coupon":0,"discount_other":0,"gift_card_amount":0,"gift_card_code":null,"coupon_code":null,"shipping_amount_after_discount":0,"shipping_discount_amount":0,"handling_fee":0,"other_fee":0,"total_seller_fee":-1,"total_seller_income":0,"purchased_at":"2020-08-13 22:53:18","tax_info":null},"tiki_warehouse":{"id":4,"name":"Sài Gòn","code":"sgn"},"customer":{"id":1921399,"full_name":"${ten_kh}"},"shipping":{"partner_id":"1","partner_name":"Tiki Team","tracking_code":null,"status":"New","plan":{"id":1,"name":"Giao hàng tiêu chuẩn","is_free_shipping":false,"promised_delivery_date":"2020-08-28 23:59:59","description":"Giao vào Thứ sáu, 28/08"},"address":{"full_name":"${ten_kh}","street":"${dia_chi}","ward":"${phuong_xa}","ward_tiki_code":"VN039013011","district":"${khu_vuc}","district_tiki_code":"VN039013","region":"${thanh_pho}","region_tiki_code":"VN039","country":"Việt Nam","country_id":"VN","email":"0908765135@gmail.com","phone":"${dien_thoai}"}},"payment":{"method":"cod","is_prepaid":false,"status":"success","description":"Thanh toán tiền mặt khi nhận hàng"},"delivery":{"delivery_confirmed":false,"delivery_confirmed_at":null,"delivery_confirmed_by_customer":false,"delivery_confirmed_by_customer_at":null,"delivery_note":null},"installment_info":null,"cancel_info":null,"rma_info":null,"items":[${data_item}],"status_histories":[]}}
-    ${headers}    Create Dictionary    Content-Type=application/json
-    Create Session    lolo    ${mockapi_tiki}       verify=True
-    ${resp}=    Post Request    lolo    tiki/create-order   data=${data_str}    headers=${headers}
+    ${get_identitykey_id}     Get tiki identitykey id thr API      ${input_shop_tiki}
+    ${data_str}    Set Variable     { "fulfillment_type": "${fulfillment_type}", "status": "${order_Status}", "items": [${data_item}], "status_histories": [], "is_virtual": false, "siblings": [], "tikixu_point_earning": 0, "is_flower_gift": false, "dropship_already": false, "shipment_status_histories": [], "billing_address": { "full_name": "${ten_kh}", "street": "${dia_chi}", "ward": "${phuong_xa}", "ward_tiki_code": "VN034024017", "district": "${khu_vuc}", "district_tiki_code": "VN034024", "region": "${thanh_pho}", "region_tiki_code": "VN034", "country": "Việt Nam", "country_id": "VN" }, "main_substate_text_en": "Order verified", "type": "simple", "state_histories": [], "inventory_status": "backorder", "platform": "mobile-ios", "seller_warehouse": { "id": 244007, "name": "Ha Noi 4 ", "code": "WH000244007", "street": "132/3 Lien Road", "owner": "seller", "warehouse_type": "pickup", "region_code": "VN025", "region_id": 291, "region_name": "Đà Nẵng", "district_code": "VN025004", "district_id": 375, "district_name": "Quận Liên Chiểu", "ward_code": "VN025004004", "ward_id": 1890, "ward_name": "Phường Hòa Khánh Nam", "country_code": "vn", "longitude": 108.15036, "latitude": 16.05089, "active": true }, "linked_code": "", "has_backorder_items": true, "multiseller_confirmation": { "seller_id": 135844, "need_other_sellers_confirm": false }, "original_code": "", "shipping": { "partner_id": null, "partner_name": null, "tracking_code": null, "status": null, "pickup_shipping_code": null, "pickup_partner_code": null, "return_shipping_code": null, "return_partner_code": null, "delivery_shipping_code": null, "delivery_partner_code": null, "plan": { "id": 1, "name": "TikiFAST Giao Tiết Kiệm", "is_free_shipping": false, "promised_delivery_date": "2022-03-28 23:59:59", "description": "Giao vào Thứ hai, 28/03" }, "address": { "full_name": "${ten_kh}", "street": "${dia_chi}", "ward": "${phuong_xa}", "ward_tiki_code": "VN034024017", "district": "${khu_vuc}", "district_tiki_code": "VN034024", "region": " ${thanh_pho}", "region_tiki_code": "VN034", "country": "Việt Nam", "country_id": "VN", "email": null, "phone": "" }, "shipping_detail": null }, "children": [], "shipment_mappings": [], "backend_id": 0, "main_substate": "order_verified", "payment": { "method": "cod", "is_prepaid": false, "status": "success", "description": "Thanh toán tiền mặt khi nhận hàng" }, "is_bookcare": false, "relation_code": "", "is_rma": false, "delivery": { "delivery_confirmed": false, "delivery_confirmed_at": null, "delivery_confirmed_by_customer": false, "delivery_confirmed_by_customer_at": null, "delivery_note": null, "delivery_confirmation": [] }, "main_state": "awaiting_confirmation", "tiki_warehouse": { "id": 17, "name": "Ha Noi 5", "code": "hn4" }, "labels": [], "applied_rule_ids": [], "is_vat_exporting": false, "main_state_text": "Chờ xác nhận", "main_substate_text": "Tiki đã tiếp nhận đơn hàng", "invoice": { "items_count": 1, "items_quantity": ${so_luong_dat_hang[${index}]}, "subtotal": 50000, "grand_total": 100000, "collectible_amount": 0, "discount_amount": 0, "discount_tikixu": 0, "discount_promotion": 0, "discount_percent": 0, "discount_coupon": 0, "discount_other": 0, "gift_card_amount": 0, "gift_card_code": null, "coupon_code": null, "shipping_amount_after_discount": 0, "shipping_discount_amount": 0, "handling_fee": 0, "other_fee": 0, "total_seller_fee": 0, "total_seller_income": 50000, "purchased_at": "2022-04-22 18:05:02", "tax_info": null }, "main_state_text_en": "Awaiting Confirmation", "customer": { "id": 21095932, "full_name": "${ten_kh}" } }
+    log    ${data_str}
+    ${headers}    Create Dictionary     Content-Type=application/json       kv-shop-id=${get_identitykey_id}
+    Create Session    lolo     ${endpoint_tiki_tool}       verify=True
+    ${resp}=    Post Request    lolo    ${endpoit_create_order_tiki}       data=${data_str}     headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    200
-    ${get_ma_dh_tiki}      Get data from response json     ${resp.json()}      $..code
+    ${get_ma_dh_tiki}      Get data from response json     ${resp.json()}       $..data.code
     ${info}    create dictionary
     ...    item_id=${get_item_id}
     ...    ten_kh=${ten_kh}
@@ -46,4 +54,21 @@ Tạo đơn đặt hàng Tiki qua API POS OL
     ...    dien_thoai=${dien_thoai}
     ...    ma_dh_tiki=${get_ma_dh_tiki}
     ...    item_id=${get_item_id}
+    log to console    Đơn hàng có OrderSN '${get_ma_dh_tiki}' đã được tạo thành công
     [Return]    ${info}
+
+Get thông tin đơn hàng Posonline Tiki qua API
+    [Arguments]      ${input_shop_tiki}       ${order_sn}
+    ${get_identitykey_id}     Get tiki identitykey id thr API          ${input_shop_tiki}
+    ${headers}     Create dictionary        kv-shop-id=${get_identitykey_id}      Authorization=123
+    Create session       lolo       ${endpoint_tiki_tool}      headers=${headers}
+    ${resp}     get request     lolo       /rest/integration/v2/orders/${order_sn}
+    log    ${resp.request.body}
+    log    ${resp.json()}
+    log    ${resp.status_code}
+    should be equal as strings     ${resp.status_code}      200
+    ${get_created_at}    get value from json       ${resp.json()}       $..created_at
+    ${get_created_at}=   Evaluate     "".join([str(char) for char in ${get_created_at}])
+    set test variable      ${get_created_at}       ${get_created_at}
+
+

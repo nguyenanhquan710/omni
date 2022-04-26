@@ -91,6 +91,66 @@ Veriry hiển thị đúng đơn vị vận chuyển lazada
     END
     page should contain element    //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//div[contains(text(),'${get_shipping_carrier}')]
 
+Kiểm tra cột tổng đơn hàng Tiki
+   [Arguments]     ${order_sn}
+    FOR    ${i}    IN RANGE     3
+        ${check}    run keyword and return status    page should contain element    //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//div[contains(text(),' đ 100,000 ')]
+        run keyword if     '${check}'=='Fasle'     reload page
+        exit for loop if   '${check}'=='True'
+    END
+    page should contain element     //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//h5[contains(text(),'Thanh toán tiền mặt khi nhận hàng ')]
+
+Kiểm tra số lượng sản phẩm trong đơn Tiki
+    [Arguments]     ${order_sn}
+    page should contain element    //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//div[contains(text(),'x1')]
+
+Kiểm tra phương thức vận chuyển mô hình dropship trong đơn Tiki
+    [Arguments]     ${order_sn}
+    page should contain element    //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//div[contains(text(),'Giao từ nhà bán')]
+
+Kiểm tra phương thức vận chuyển mô hình seller_delivery trong đơn Tiki
+    [Arguments]     ${order_sn}
+    page should contain element    //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//div[contains(text(),'Nhà bán vận hành')]
+
+Kiểm tra phương thức vận chuyển mô hình tiki_delivery trong đơn Tiki
+    [Arguments]     ${order_sn}
+    page should contain element    //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//div[contains(text(),'Tiki giao hàng')]
+
+Kiểm tra phương thức vận chuyển mô hình cross_border trong đơn Tiki
+    [Arguments]     ${order_sn}
+    page should contain element    //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//div[contains(text(),'Giao từ nước ngoài')]
+
+Verify hiển thị đúng ngày đặt hàng của đơn hàng Tiki trên sàn
+    [Arguments]    ${get_created_at}
+    ${date}    Convert Date      ${get_created_at}     result_format=%d/%m/%Y %H:%M
+    ${order_time}     get text    ${xpath_ngay_dat}
+    should be equal   ${date}      ${order_time}
+
+Xác nhận còn hàng đơn Tiki
+    Wait Element And Click    ${button_xac_nhan_don}
+    wait until page finish loading
+    Wait Element And Click    ${button_xac_nhan}
+    Wait for text to appear on page    Xác nhận đơn hàng thành công
+
+Xác nhận hết hàng đơn Tiki
+    Wait Element And Click    ${button_xac_nhan_don}
+    wait until page finish loading
+    wait element and click    ${radio_button_het_hang_tiki}
+    Wait Element And Click    ${button_xac_nhan}
+    Wait for text to appear on page    Xác nhận đơn hàng thành công
+
+Nhận đơn hàng loạt
+    Wait Element And Click     ${button_nhan_don}
+    wait until page finish loading
+    Wait Element And Click    ${button_xac_nhan}
+
+Check chọn đơn hàng
+    [Arguments]    ${danh_sach_don_hang}
+    ${length}     Get Length    ${danh_sach_don_hang}
+     FOR     ${i}    IN RANGE     ${length}
+        Wait Element And Click     //span[contains(text(),'${danh_sach_don_hang}[${i}]')]/../../../..//input[@class="k-checkbox"]
+     END
+
 *** Variables ***
 ${url_chua_xu_ly}                       ${URL}/posonline/#/order/unresolved
 ${button_close_facebook}                //a[@role='button' and text()='Đóng']
@@ -105,3 +165,7 @@ ${dropdownlist_chon_ly_do_huy_don}      //span[text()='Chọn lý do hủy đơn
 ${option_het_hang}                      //li[text()='Hết hàng']
 ${button_xem_them}                      //h5[text()=' Xem thêm ']
 ${button_thu_gon}                       //h5[text()=' Thu gọn ']
+${xpath_ngay_dat}                       //div[@class='cell-order-date']
+${radio_button_het_hang_tiki}           //span[contains(text(),'Hết hàng')]
+${button_nhan_don}                      //a[contains(text(),'Nhận đơn')]
+
