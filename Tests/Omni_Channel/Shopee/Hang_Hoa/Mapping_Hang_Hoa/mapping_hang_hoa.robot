@@ -140,7 +140,7 @@ ${ma_sp_tren_KV_2}                          Systemshopee478s4
     Mở menu cập nhật kết nối sàn giao dịch                                      ${shopee_shop}
     Tắt tính năng tự động liên kết hàng trùng mã hàng - sku
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV                      ${ma_sku_sp_san_trung_3}
+    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV                      ${ten_sp_A1_tren_san_2}    ${ten_sp_A2_tren_san_2}    ${ten_sp_A3_tren_san_2}
     Kiểm tra đã tồn tại liên kết hàng hoá giữa Sp trên sàn và KV                ${ten_sp_KV_cho_tc_xoa_hh}    ${ten_sp_A1_tren_san_2}    ${ten_sp_A2_tren_san_2}    ${ten_sp_A3_tren_san_2}
     Đi đến 'Danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                              ${ten_sp_KV_cho_tc_xoa_hh}
@@ -389,6 +389,7 @@ Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV
         ${ket_qua}    Lấy danh sách hàng trên Sàn TMDT
         ${check}    run keyword and return status    should contain     ${ket_qua}    Chọn hàng liên kết
         run keyword if     '${check}'=='False'    click element    ${button_huy_lien_ket_tren_thiet_lap}
+        wait until page finish loading
         Đóng menu danh sách hàng liên kết
     END
 
