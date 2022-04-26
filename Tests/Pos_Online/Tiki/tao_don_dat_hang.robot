@@ -87,9 +87,10 @@ Suite Setup        Get BearerToken as suite variable    admin
     Kiểm tra giao diện hiển thị ra danh sách 2 hàng và button xem thêm
     [Teardown]    close all browsers
 
-[Tiki] Kiểm tra cột tổng đơn hàng
+[Tiki] Kiểm tra thông tin chi tiết đơn hàng
     [Documentation]    Tạo Đơn hàng dropship trên sàn TIKI có trạng thái "Statuses = queueing "
     ...                EXPECT: Kiểm tra cột tổng đơn hàng : Hiển thị sô tiền = 100k (= grand_total truyền vào) , phương thức thanh toán = Thanh toán tiền mặt khi nhận hàng
+    ...                số lương hàng hóa trong đơn = x1, ngày đặt hàng hiển thị đúng với thời gian đặt hàng trên sàn.
     [Tags]             KOL-6848      dev      pos
      Tạo đơn hàng tiki trên posonline             ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
     ...    ${so_luong_sp_tiki}     dropship      queueing
@@ -97,34 +98,78 @@ Suite Setup        Get BearerToken as suite variable    admin
     Đi đến trang 'Chưa xử lý' Pos Online
     Tìm kiếm đơn hàng                                      ${order_sn}
     Kiểm tra cột tổng đơn hàng Tiki                        ${order_sn}
-    [Teardown]    close all browsers
-
-[Tiki] Kiểm tra số lượng hàng trong đơn
-    [Documentation]    Tạo Đơn hàng dropship trên sàn TIKI có trạng thái "Statuses = queueing "
-    ...                EXPECT: Kiểm tra số lương hàng hóa trong đơn (= x1)
-    [Tags]             KOL-6849     dev      pos
-    Tạo đơn hàng tiki trên posonline             ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
-    ...    ${so_luong_sp_tiki}      dropship      queueing
-    Đăng nhập quản lý trên Kiotviet                        ${web_url}    ${account}    ${password}
-    Đi đến trang 'Chưa xử lý' Pos Online
-    Tìm kiếm đơn hàng                                      ${order_sn}
     Kiểm tra số lượng sản phẩm trong đơn Tiki              ${order_sn}
-
-[Tiki] Kiểm tra ngày đặt đơn Tiki
-    [Documentation]     Tạo Đơn hàng dropship trên sàn TIKI có trạng thái "Statuses = queueing "
-    ...                 EXPECT: Kiểm tra ngày đặt hàng hiển thị đúng với thời gian đặt hàng trên sàn
-    [Tags]              KOL-6854      dev      pos
-    Tạo đơn hàng tiki trên posonline             ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
-    ...    ${so_luong_sp_tiki}     dropship      queueing
-    Đăng nhập quản lý trên Kiotviet                        ${web_url}    ${account}    ${password}
-    Đi đến trang 'Chưa xử lý' Pos Online
-    Tìm kiếm đơn hàng                                              ${order_sn}
     Get thông tin đơn hàng Posonline Tiki qua API                  ${Tiki_shop}       ${order_sn}
     Verify hiển thị đúng ngày đặt hàng của đơn hàng Tiki trên sàn       ${get_created_at}
     [Teardown]    close all browsers
 
+[Tiki] Xác nhận còn hàng đơn dropship Tiki
+    [Documentation]     Tạo Đơn hàng dropship trên sàn TIKI có trạng thái "Statuses = queueing ". click "Xác nhận đơn" chọn còn hàng
+    ...                 EXPECT: Xác nhận còn hàng thành công đơn hàng chuyển từ tab "chưa xử lý" sang tab "đã xử lý"
+    [Tags]           KOL-6875    dev      pos
+    Tạo đơn hàng tiki trên posonline             ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
+    ...    ${so_luong_sp_tiki}     dropship      queueing
+    Đăng nhập quản lý trên Kiotviet                        ${web_url}    ${account}    ${password}
+    Đi đến trang 'Chưa xử lý' Pos Online
+    Tìm kiếm đơn hàng                                      ${order_sn}
+    Xác nhận còn hàng đơn Tiki
+    Kiểm tra đơn hàng ở trong DS 'Đã xử lý'                ${order_sn}
+    [Teardown]    close all browsers
+
+[Tiki] Xác nhận hết hàng đơn dropship Tiki
+    [Documentation]     Tạo Đơn hàng dropship trên sàn TIKI có trạng thái "Statuses = queueing ". click "Xác nhận đơn" chọn hết hàng
+    ...                 EXPECT: Xác nhận hết hàng thành công đơn hàng chuyển từ tab "chưa xử lý" sang tab "đã hủy"
+    [Tags]           	KOL-6876    dev      pos
+    Tạo đơn hàng tiki trên posonline             ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
+    ...    ${so_luong_sp_tiki}     dropship      queueing
+    Đăng nhập quản lý trên Kiotviet                        ${web_url}    ${account}    ${password}
+    Đi đến trang 'Chưa xử lý' Pos Online
+    Tìm kiếm đơn hàng                                      ${order_sn}
+    Xác nhận hết hàng đơn Tiki
+    Kiểm tra đơn hàng không ở trong DS 'Chưa xử lý'        ${order_sn}
+  # Kiểm tra đơn hàng ở trong DS 'Đơn hủy'                 ${order_sn}     #chưa làm đồng bộ tiki về tab đã hủy
+    [Teardown]    close all browsers
+
+[Tiki] Xác nhận còn hàng đơn seller_delivery Tiki
+    [Documentation]     Tạo Đơn hàng seller_delivery trên sàn TIKI có trạng thái "Statuses = queueing ". click "Xác nhận đơn" chọn còn hàng
+    ...                 EXPECT: Xác nhận còn hàng thành công đơn hàng chuyển từ tab "chưa xử lý" sang tab "đang giao"
+    [Tags]              KOL-6914     dev      pos
+    Tạo đơn hàng tiki trên posonline             ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
+    ...    ${so_luong_sp_tiki}     seller_delivery      queueing
+    Đăng nhập quản lý trên Kiotviet                        ${web_url}    ${account}    ${password}
+    Đi đến trang 'Chưa xử lý' Pos Online
+    Tìm kiếm đơn hàng                                      ${order_sn}
+    Xác nhận còn hàng đơn Tiki
+    Kiểm tra đơn hàng ở trong DS 'Đang giao'               ${order_sn}
+    [Teardown]    close all browsers
+
+[Tiki] Xác nhận hết hàng đơn seller_delivery Tiki
+    [Documentation]     Tạo Đơn hàng seller_delivery trên sàn TIKI có trạng thái "Statuses = queueing ". click "Xác nhận đơn" chọn hết hàng
+    ...                 EXPECT: Xác nhận hết hàng thành công đơn hàng chuyển từ tab "chưa xử lý" sang tab "đã hủy"
+    [Tags]              KOL-6919     dev      pos
+    Tạo đơn hàng tiki trên posonline             ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
+    ...    ${so_luong_sp_tiki}     seller_delivery      queueing
+    Đăng nhập quản lý trên Kiotviet                        ${web_url}    ${account}    ${password}
+    Đi đến trang 'Chưa xử lý' Pos Online
+    Tìm kiếm đơn hàng                                      ${order_sn}
+    Xác nhận hết hàng đơn Tiki
+    Kiểm tra đơn hàng không ở trong DS 'Chưa xử lý'        ${order_sn}
+    [Teardown]    close all browsers
+
+[Tiki] xác nhận hàng loạt đơn dropship Tiki
+    [Documentation]     Tạo 2 Đơn hàng seller_delivery trên sàn TIKI có trạng thái "Statuses = queueing ". Check chọn 2 đơn hàng click "nhận đơn" hàng loạt
+    ...                 EXPECT: Xác nhận hết hàng thành công các đơn hàng chuyển từ tab "chưa xử lý" sang tab "đã xử lý"
+    [Tags]              antest3        dev      pos
+     Tạo đơn hàng tiki và lấy danh sách mã đơn hàng     ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
+     ...    ${so_luong_sp_tiki}     dropship      queueing
+     Đăng nhập quản lý trên Kiotviet                        ${web_url}    ${account}    ${password}
+     Đi đến trang 'Chưa xử lý' Pos Online
+     Check chọn đơn hàng       ${danh_sach_don_hang}
+     Nhận đơn hàng loạt
+
 *** Keywords ***
-Tạo đơn hàng tiki trên posonline
+Tạo đơn hàng tiki trên posonline              ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
+    ...    ${so_luong_sp_tiki}      ${fulfillment_type}       ${order_Status}
     [Arguments]    ${input_shop_tiki}      ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
     ...    ${so_luong_dat_hang}      ${fulfillment_type}       ${order_Status}
     ${info}     Tạo đơn hàng Tiki qua API POS OL         ${input_shop_tiki}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}     ${gia_san_pham}
@@ -132,4 +177,22 @@ Tạo đơn hàng tiki trên posonline
     ${order_sn}      get from dictionary                 ${info}       ma_dh_tiki
     set test variable                                    ${order_sn}         ${order_sn}
     log to console      ${order_sn}
+
+Tạo đơn hàng tiki và lấy danh sách mã đơn hàng
+     [Arguments]     ${input_shop_tiki}      ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
+    ...    ${so_luong_dat_hang}      ${fulfillment_type}       ${order_Status}
+     @{danh_sach_don_hang}      Create list
+     FOR    ${i}    IN RANGE    2
+     ${info}     Tạo đơn hàng Tiki qua API POS OL         ${input_shop_tiki}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}     ${gia_san_pham}
+     ...    ${so_luong_dat_hang}       ${fulfillment_type}       ${order_Status}
+     ${order_sn}      get from dictionary                 ${info}       ma_dh_tiki
+     append to list     ${danh_sach_don_hang}      ${order_sn}
+     END
+     Log      ${danh_sach_don_hang}
+     set test variable                             ${danh_sach_don_hang}         ${danh_sach_don_hang}
+
+
+
+
+
 

@@ -126,6 +126,30 @@ Verify hiển thị đúng ngày đặt hàng của đơn hàng Tiki trên sàn
     ${order_time}     get text    ${xpath_ngay_dat}
     should be equal   ${date}      ${order_time}
 
+Xác nhận còn hàng đơn Tiki
+    Wait Element And Click    ${button_xac_nhan_don}
+    wait until page finish loading
+    Wait Element And Click    ${button_xac_nhan}
+    Wait for text to appear on page    Xác nhận đơn hàng thành công
+
+Xác nhận hết hàng đơn Tiki
+    Wait Element And Click    ${button_xac_nhan_don}
+    wait until page finish loading
+    wait element and click    ${radio_button_het_hang_tiki}
+    Wait Element And Click    ${button_xac_nhan}
+    Wait for text to appear on page    Xác nhận đơn hàng thành công
+
+Nhận đơn hàng loạt
+    Wait Element And Click     ${button_nhan_don}
+    wait until page finish loading
+    Wait Element And Click    ${button_xac_nhan}
+
+Check chọn đơn hàng
+    [Arguments]    ${danh_sach_don_hang}
+    ${length}     Get Length    ${danh_sach_don_hang}
+     FOR     ${i}    IN RANGE     ${length}
+        Wait Element And Click     //span[contains(text(),'${danh_sach_don_hang}[${i}]')]/../../../..//input[@class="k-checkbox"]
+     END
 
 *** Variables ***
 ${url_chua_xu_ly}                       ${URL}/posonline/#/order/unresolved
@@ -142,3 +166,6 @@ ${option_het_hang}                      //li[text()='Hết hàng']
 ${button_xem_them}                      //h5[text()=' Xem thêm ']
 ${button_thu_gon}                       //h5[text()=' Thu gọn ']
 ${xpath_ngay_dat}                       //div[@class='cell-order-date']
+${radio_button_het_hang_tiki}           //span[contains(text(),'Hết hàng')]
+${button_nhan_don}                      //a[contains(text(),'Nhận đơn')]
+
