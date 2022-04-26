@@ -37,7 +37,7 @@ ${ten_sp_shopee_lk_3}                       Test_lien_ket_3
 ${xpath_verify_test_lien_ket_1}             //td[contains(text(),'Test_lien_ket_1')]
 ${xpath_verify_test_lien_ket_2}             //td[contains(text(),'Test_lien_ket_2')]
 ${xpath_verify_test_lien_ket_3}             //td[contains(text(),'Test_lien_ket_3')]
-${checkbox_kenh_ban_lien_ket_shopee}        //label/span[text()=' Platform SANDBOX 3218 240f8e7da4611a92a8f6']
+${checkbox_kenh_ban_lien_ket_shopee}        //label/span[text()=' ${shopee_shop}']
 ${link_chua_lien_ket_hang_shopee}           //p[@class='kv-title-channelType kv-Shopee ng-scope']/following-sibling::div[@class='k-grid-content k-auto-scrollable ng-scope']//i[text()='Chưa liên kết hàng.']
 ${chon_hang_lien_ket_shopee}                (//span[@class='btn btn-create-new ng-scope']/preceding-sibling::span)[last()]
 ${input_chon_hang_lien_ket_shopee}          //input[@placeholder='Tìm hàng hóa theo ID, mã hàng hoặc tên hàng']
@@ -121,7 +121,7 @@ ${ma_sp_tren_KV_2}                          Systemshopee478s4
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết             ${ten_sp_A1_tren_san_2}     ${ten_sp_B_tren_KV_2}
     Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết             ${ten_sp_A2_tren_san_2}     ${ten_sp_B_tren_KV_2}
-    Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết             ${ten_sp_A2_tren_san_2}     ${ten_sp_B_tren_KV_2}
+    Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết             ${ten_sp_A3_tren_san_2}     ${ten_sp_B_tren_KV_2}
     Đi đến 'Danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                              ${ten_sp_B_tren_KV_2}
     Click liên kết kênh bán
@@ -137,12 +137,15 @@ ${ma_sp_tren_KV_2}                          Systemshopee478s4
     Tạo sản phẩm trên KV để xoá hàng hoá
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
-    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV                      ${ma_sku_sp_san_trung_3}
+    Mở menu cập nhật kết nối sàn giao dịch                                      ${shopee_shop}
+    Tắt tính năng tự động liên kết hàng trùng mã hàng - sku
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
+    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV                      ${ten_sp_A1_tren_san_2}    ${ten_sp_A2_tren_san_2}    ${ten_sp_A3_tren_san_2}
     Kiểm tra đã tồn tại liên kết hàng hoá giữa Sp trên sàn và KV                ${ten_sp_KV_cho_tc_xoa_hh}    ${ten_sp_A1_tren_san_2}    ${ten_sp_A2_tren_san_2}    ${ten_sp_A3_tren_san_2}
     Đi đến 'Danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                              ${ten_sp_KV_cho_tc_xoa_hh}
     Click liên kết kênh bán
-    Kiểm tra thông tin liên kết kênh bán                                        ${ma_sku_sp_san_trung_3}      ${ten_sp_A1_tren_san_2}    ${ten_sp_A2_tren_san_2}    ${ten_sp_A2_tren_san_2}
+    Kiểm tra thông tin liên kết kênh bán                                        ${ma_sku_sp_san_trung_3}      ${ten_sp_A1_tren_san_2}    ${ten_sp_A2_tren_san_2}    ${ten_sp_A3_tren_san_2}
     Xoá hàng hoá KV qua API                                                     ${ma_hang_sp_KV_cho_tc_xoa_hh}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
@@ -378,15 +381,18 @@ Kiểm tra đã tồn tại liên kết hàng hoá giữa Sp trên sàn và KV
 
 Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV
     [Arguments]    @{list_ten_san_pham_tren_san}
-    Chọn danh sách hàng liên kết theo tên shop    ${shopee_shop}
     ${lenght}    get length    ${list_ten_san_pham_tren_san}
     FOR    ${i}    IN RANGE    ${lenght}
+        Chọn danh sách hàng liên kết theo tên shop    ${shopee_shop}
         run keywords    input text    ${textbox_tim_kiem_tren_san}     ${list_ten_san_pham_tren_san}[${i}]    AND    Press Keys     ${textbox_tim_kiem_tren_san}    ENTER
+        wait until element is visible    (//span[text()='${list_ten_san_pham_tren_san}[${i}]'])[1]
         ${ket_qua}    Lấy danh sách hàng trên Sàn TMDT
         ${check}    run keyword and return status    should contain     ${ket_qua}    Chọn hàng liên kết
-        run keyword if     '${check}'=='False'    Xóa tất cả liên kết hàng hóa kiotviet đã liên kết
+        run keyword if     '${check}'=='False'    click element    ${button_huy_lien_ket_tren_thiet_lap}
+        wait until page finish loading
+        Đóng menu danh sách hàng liên kết
     END
-    Đóng menu danh sách hàng liên kết
+
 
 Kiểm tra thông tin liên kết kênh bán
     [Arguments]    @{check_list}
