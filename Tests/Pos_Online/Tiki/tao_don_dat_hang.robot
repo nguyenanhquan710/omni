@@ -159,13 +159,13 @@ Suite Setup        Get BearerToken as suite variable    admin
 [Tiki] xác nhận hàng loạt đơn dropship Tiki
     [Documentation]     Tạo 2 Đơn hàng seller_delivery trên sàn TIKI có trạng thái "Statuses = queueing ". Check chọn 2 đơn hàng click "nhận đơn" hàng loạt
     ...                 EXPECT: Xác nhận hết hàng thành công các đơn hàng chuyển từ tab "chưa xử lý" sang tab "đã xử lý"
-    [Tags]              antest3        dev      pos
-     Tạo đơn hàng tiki và lấy danh sách mã đơn hàng     ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
-     ...    ${so_luong_sp_tiki}     dropship      queueing
-     Đăng nhập quản lý trên Kiotviet                        ${web_url}    ${account}    ${password}
-     Đi đến trang 'Chưa xử lý' Pos Online
-     Check chọn đơn hàng       ${danh_sach_don_hang}
-     Nhận đơn hàng loạt
+    [Tags]              antest3        #dev      pos
+    Tạo đơn hàng tiki và lấy danh sách mã đơn hàng     ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
+    ...    ${so_luong_sp_tiki}     dropship      queueing
+    Đăng nhập quản lý trên Kiotviet                        ${web_url}    ${account}    ${password}
+    Đi đến trang 'Chưa xử lý' Pos Online
+    Check chọn đơn hàng       ${danh_sach_don_hang}
+    Nhận đơn hàng loạt
 
 *** Keywords ***
 Tạo đơn hàng tiki trên posonline              ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
