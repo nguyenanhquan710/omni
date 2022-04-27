@@ -276,6 +276,7 @@ Tạo đơn đặt hàng trên sàn shopee
     set test variable   ${dia_chi}      ${dia_chi}
     set test variable   ${phuong_xa}    ${phuong_xa}
     log to console     Check mã đơn hàng ${ma_dh_kv}
+    Call shopee webhook create order    ${get_ma_dh_shopee}    READY_TO_SHIP
 
 Tìm kiếm đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, Lazada, Shopee, Sendo
     [Arguments]    ${ma_dh_kv}    ${item_id}
