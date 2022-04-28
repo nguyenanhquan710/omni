@@ -231,11 +231,6 @@ Suite Setup        Get BearerToken as suite variable    admin
     Kiểm tra trạng thái đơn là chưa sẵn sàng giao             ${order_sn}
     [Teardown]    close all browsers
 
-#[Tiki] Tạo đơn hàng Tiki trạng thái ready_to_ship đồng bộ về tab đã xử lý
-#    [Documentation]    Tạo Đơn hàng mô hình dropship trên sàn TIKI có trạng thái "Statuses = ready_to_ship "
-#    ...               EXPECT: Đơn hàng  đồng bộ về trong DS " đã xử lý " và trạng thái đơn đã sẵn sàng giao
-
-
 *** Keywords ***
 Tạo đơn hàng tiki trên posonline
     [Arguments]    ${input_shop_tiki}      ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
