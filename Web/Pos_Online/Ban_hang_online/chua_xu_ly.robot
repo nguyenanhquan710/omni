@@ -79,7 +79,7 @@ Kiểm tra số lượng của sản phẩm trong đơn hàng lazada
 Verify hiển thị đúng ngày đặt hàng của đơn hàng trên sàn lazada
     [Arguments]    ${get_created_at}
     ${date}    Convert Date    ${get_created_at}      result_format=%d/%m/%Y %H:%M
-    ${order_time}     get text    //div[@class='cell-order-date']
+    ${order_time}     get text      ${xpath_ngay_dat}
     should be equal    ${date}      ${order_time}
 
 Veriry hiển thị đúng đơn vị vận chuyển lazada
