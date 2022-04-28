@@ -19,7 +19,7 @@ ${shopee_webhook_url}       https://kvpos.com:53922
 
 #Lazada Shop
 ${lazada_api_endpoint}      https://api.lazada.vn/rest
-${lazada_access_token}      50000701a22kxxspeXFFwAmtYDnHuoZIQu1e8b4290lh3FxpCytXTtmaXKDyjtYw
+${lazada_access_token}      50000700f32Bk5nraaagYfowgSSi7ijUhKxVGoHOmvlq1eb940eezFlxODB3chy
 ${lazada_app_key}           101343
 ${lazada_sign_method}       sha256
 ${lazada_secret_key}        fq3PbbVkM8dGjPTUewuTBRCWAlO1yuql
