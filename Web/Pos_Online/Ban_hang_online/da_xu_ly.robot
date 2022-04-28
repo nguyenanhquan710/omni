@@ -96,6 +96,28 @@ Kiểm tra trạng thái đơn là đã sẵn sàng giao
     [Arguments]    ${order_sn}
     page should contain element    //span[contains(text(),'${order_sn}')]/..//span[contains(text(),' Sẵn sàng giao')]
 
+Thao tác sẵn sàng giao
+     [Arguments]    ${order_sn}
+     Wait element and click       //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//a[contains(text(),'Sẵn sàng giao')]
+
+Thao tác click in phiếu giao
+     [Arguments]    ${order_sn}
+     Wait element and click      //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//a[contains(text(),'In phiếu giao')]
+
+Check thao tác in phiếu danh sách sản phẩm và in nhãn vận chuyển
+    Wait for text to appear on page      In phiếu giao hàng
+    Wait Element And Click               ${button_xac_nhan_in}
+
+Check thao tác in phiếu danh sách sản phẩm
+    Wait for text to appear on page      In phiếu giao hàng
+    Wait Element And Click               ${option_nhan_van_chuyen}
+    Wait Element And Click               ${button_xac_nhan_in}
+
+Check thao tác in nhãn vận chuyển
+    Wait for text to appear on page      In phiếu giao hàng
+    Wait Element And Click               ${option_phieu_danh_sach_san_pham}
+    Wait Element And Click               ${button_xac_nhan_in}
+
 *** Variables ***
 ${url_da_xu_ly}                         ${URL}/posonline/#/order/resolved
 ${button_close_facebook}                //a[@role='button' and text()='Đóng']
@@ -108,5 +130,8 @@ ${button_thao_tac}                      //*[@id="button-animated"][.=' Thao tác
 ${dropdown_thao_tac}                    //li[.='{}']
 ${label_ma_dh_dau_tien}                 (//span[@class="order-header-title"])[1]
 ${dropdown_tt_giao_hang}                (//span[@class="k-input"])[3]
-
+${option_nhan_van_chuyen}               //span[contains(text(),'Nhãn vận chuyển')]
+${option_phieu_danh_sach_san_pham}      //span[contains(text(),'Phiếu danh sách sản phẩm')]
+${button_xac_nhan_in}                   //button[contains(text(),'Xác nhận')]
+${button_huy_bo_in}                     //button[contains(text(),'Huỷ bỏ')]
 
