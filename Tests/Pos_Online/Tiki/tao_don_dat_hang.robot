@@ -156,20 +156,82 @@ Suite Setup        Get BearerToken as suite variable    admin
     Kiểm tra đơn hàng không ở trong DS 'Chưa xử lý'        ${order_sn}
     [Teardown]    close all browsers
 
-[Tiki] xác nhận hàng loạt đơn dropship Tiki
-    [Documentation]     Tạo 2 Đơn hàng seller_delivery trên sàn TIKI có trạng thái "Statuses = queueing ". Check chọn 2 đơn hàng click "nhận đơn" hàng loạt
-    ...                 EXPECT: Xác nhận hết hàng thành công các đơn hàng chuyển từ tab "chưa xử lý" sang tab "đã xử lý"
-    [Tags]              antest3        #dev      pos
-    Tạo đơn hàng tiki và lấy danh sách mã đơn hàng     ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
+[Tiki] Xác nhận còn hàng hàng loạt đơn dropship Tiki
+    [Documentation]     Tạo 2 Đơn hàng dropship trên sàn TIKI có trạng thái "Statuses = queueing ". Check chọn 2 đơn hàng click "nhận đơn" hàng loạt, chọn còn hàng
+    ...                 EXPECT: Xác nhận còn hàng thành công các đơn hàng chuyển từ tab "chưa xử lý" sang tab "đã xử lý"
+    [Tags]              KOL-6976        dev      pos
+    ${danh_sach_order_sn}      Tạo đơn hàng tiki và lấy danh sách mã đơn hàng     ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
     ...    ${so_luong_sp_tiki}     dropship      queueing
     Đăng nhập quản lý trên Kiotviet                        ${web_url}    ${account}    ${password}
     Đi đến trang 'Chưa xử lý' Pos Online
-    Check chọn đơn hàng       ${danh_sach_don_hang}
-    Nhận đơn hàng loạt
+    Check chọn đơn hàng       ${danh_sach_order_sn}
+    Xác nhận còn hàng hàng loạt đơn tiki        ${danh_sach_order_sn}
+    Kiểm tra danh sách đơn hàng ở trong tab đã xử lý      ${danh_sach_order_sn}
+    [Teardown]    close all browsers
 
+[Tiki] Xác nhận hết hàng hàng loạt đơn dropship Tiki
+    [Documentation]     Tạo 2 Đơn hàng dropship trên sàn TIKI có trạng thái "Statuses = queueing ". Check chọn 2 đơn hàng click "nhận đơn" hàng loạt, chọn hết hàng
+    ...                 EXPECT: Xác nhận hết hàng thành công các đơn hàng chuyển từ tab "chưa xử lý" sang tab "đã hủy"
+    [Tags]              KOL-7006        dev      pos
+    ${danh_sach_order_sn}      Tạo đơn hàng tiki và lấy danh sách mã đơn hàng     ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
+    ...    ${so_luong_sp_tiki}     dropship      queueing
+    Đăng nhập quản lý trên Kiotviet                        ${web_url}    ${account}    ${password}
+    Đi đến trang 'Chưa xử lý' Pos Online
+    Check chọn đơn hàng       ${danh_sach_order_sn}
+    Xác nhận hết hàng hàng loạt đơn tiki      ${danh_sach_order_sn}
+    # Kiểm tra danh sách đơn hàng ở trong tab 'Đơn hủy'     #posonline chưa làm đồng bộ đơn hủy tiki
+    [Teardown]    close all browsers
+
+[Tiki] Xác nhận còn hàng hàng loạt đơn seller_delivery Tiki
+     [Documentation]     Tạo 2 Đơn hàng seller_delivery trên sàn TIKI có trạng thái "Statuses = queueing ". Check chọn 2 đơn hàng click "nhận đơn" hàng loạt, chọn còn hàng
+    ...                  EXPECT: Xác nhận còn hàng thành công các đơn hàng chuyển từ tab "chưa xử lý" sang tab "đang giao"
+    [Tags]               KOL-7003        dev      pos
+      ${danh_sach_order_sn}      Tạo đơn hàng tiki và lấy danh sách mã đơn hàng     ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
+    ...    ${so_luong_sp_tiki}     seller_delivery      queueing
+    Đăng nhập quản lý trên Kiotviet                        ${web_url}    ${account}    ${password}
+    Đi đến trang 'Chưa xử lý' Pos Online
+    Check chọn đơn hàng       ${danh_sach_order_sn}
+    Xác nhận còn hàng hàng loạt đơn tiki        ${danh_sach_order_sn}
+    Kiểm tra danh sách đơn hàng ở trong tab đang giao      ${danh_sach_order_sn}
+    [Teardown]    close all browsers
+
+[Tiki] Tạo đơn hàng Tiki trạng thái picking đồng bộ về tab đã xử lý
+    [Documentation]    Tạo Đơn hàng mô hình dropship trên sàn TIKI có trạng thái "Statuses = picking "
+    ...                EXPECT: Đơn hàng  đồng bộ về trong DS " đã xử lý " và trạng thái đơn chưa sẵn sàng giao
+    [Tags]             KOL-7014       dev      pos
+    Tạo đơn hàng tiki trên posonline              ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
+    ...    ${so_luong_sp_tiki}      dropship       picking
+    Đăng nhập quản lý trên Kiotviet                        ${web_url}    ${account}    ${password}
+    Đi đến trang 'Đã xử lý' Pos Online
+    Kiểm tra đơn hàng ở trong DS 'Đã xử lý'                   ${order_sn}
+    Kiểm tra trạng thái đơn là chưa sẵn sàng giao             ${order_sn}
+    [Teardown]    close all browsers
+
+[Tiki] Tạo đơn hàng Tiki trạng thái packaging đồng bộ về tab đã xử lý
+    [Documentation]    Tạo Đơn hàng mô hình dropship trên sàn TIKI có trạng thái "Statuses = packaging "
+    ...               EXPECT: Đơn hàng  đồng bộ về trong DS " đã xử lý " và trạng thái đơn chưa sẵn sàng giao
+    [Tags]             KOL-7015       dev      pos
+    Tạo đơn hàng tiki trên posonline              ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
+    ...    ${so_luong_sp_tiki}      dropship       packaging
+    Đăng nhập quản lý trên Kiotviet                        ${web_url}    ${account}    ${password}
+    Đi đến trang 'Đã xử lý' Pos Online
+    Kiểm tra đơn hàng ở trong DS 'Đã xử lý'                   ${order_sn}
+    Kiểm tra trạng thái đơn là chưa sẵn sàng giao             ${order_sn}
+    [Teardown]    close all browsers
+
+[Tiki] Tạo đơn hàng Tiki trạng thái finished_packing đồng bộ về tab đã xử lý
+    [Documentation]    Tạo Đơn hàng mô hình dropship trên sàn TIKI có trạng thái "Statuses = finished_packing "
+    ...               EXPECT: Đơn hàng  đồng bộ về trong DS " đã xử lý " và trạng thái đơn chưa sẵn sàng giao
+    [Tags]             KOL-7016       dev      pos
+    Tạo đơn hàng tiki trên posonline              ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
+    ...    ${so_luong_sp_tiki}      dropship       finished_packing
+    Đăng nhập quản lý trên Kiotviet                        ${web_url}    ${account}    ${password}
+    Đi đến trang 'Đã xử lý' Pos Online
+    Kiểm tra đơn hàng ở trong DS 'Đã xử lý'                   ${order_sn}
+    Kiểm tra trạng thái đơn là chưa sẵn sàng giao             ${order_sn}
+    [Teardown]    close all browsers
 *** Keywords ***
-Tạo đơn hàng tiki trên posonline              ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
-    ...    ${so_luong_sp_tiki}      ${fulfillment_type}       ${order_Status}
+Tạo đơn hàng tiki trên posonline
     [Arguments]    ${input_shop_tiki}      ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
     ...    ${so_luong_dat_hang}      ${fulfillment_type}       ${order_Status}
     ${info}     Tạo đơn hàng Tiki qua API POS OL         ${input_shop_tiki}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}     ${gia_san_pham}
@@ -181,15 +243,15 @@ Tạo đơn hàng tiki trên posonline              ${tiki_shop}     ${SKU_sp_tr
 Tạo đơn hàng tiki và lấy danh sách mã đơn hàng
      [Arguments]     ${input_shop_tiki}      ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
     ...    ${so_luong_dat_hang}      ${fulfillment_type}       ${order_Status}
-     @{danh_sach_don_hang}      Create list
+     @{danh_sach_order_sn}      Create list
      FOR    ${i}    IN RANGE    2
      ${info}     Tạo đơn hàng Tiki qua API POS OL         ${input_shop_tiki}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}     ${gia_san_pham}
      ...    ${so_luong_dat_hang}       ${fulfillment_type}       ${order_Status}
      ${order_sn}      get from dictionary                 ${info}       ma_dh_tiki
-     append to list     ${danh_sach_don_hang}      ${order_sn}
+     append to list     ${danh_sach_order_sn}       ${order_sn}
      END
-     Log      ${danh_sach_don_hang}
-     set test variable                             ${danh_sach_don_hang}         ${danh_sach_don_hang}
+     log to console      ${danh_sach_order_sn}
+     [Return]            ${danh_sach_order_sn}
 
 
 
