@@ -5,8 +5,6 @@ Resource           ../../../Web/Pos_Online/Ban_hang_online/chua_xu_ly.robot
 Resource           ../../../Web/Pos_Online/Ban_hang_online/da_xu_ly.robot
 Resource           ../../../Web/Pos_Online/Ban_hang_online/dang_giao.robot
 Resource           ../../../Web/Pos_Online/Ban_hang_online/don_huy.robot
-Resource           ../../../Web/Pos_Online/Ban_hang_online/tra_hang_hoan_tien.robot
-Resource           ../../../Web/KiotViet/Thiet_Lap/quan_ly_nguoi_dung.robot
 Resource           ../../../Api/Pos_Online/api_tiki.robot
 Resource           ../../../Api/api_tiki.robot
 Library            DateTime
