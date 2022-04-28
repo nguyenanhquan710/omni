@@ -14,7 +14,7 @@ Kiểm tra đơn hàng ở trong DS 'Trả hàng hoàn tiền'
     [Arguments]    ${return_sn}
     FOR    ${i}     IN RANGE    3
         Đi đến trang 'Trả hàng hoàn tiền' Pos Online
-        ${check}    run keyword and return status      page should contain element    //span[contains(text(),'${return_sn}')]
+        ${check}    run keyword and return status    page should contain element    //span[contains(text(),'${return_sn}')]
         run keyword if    '${check}'=='True'    exit for loop
         sleep    ${retry_interval}
     END

@@ -15,7 +15,7 @@ Kiểm tra đơn hàng ở trong DS 'Đơn hủy'
     [Arguments]    ${order_sn}
     FOR    ${i}     IN RANGE    3
         Đi đến trang 'Đơn hủy' Pos Online
-        ${check}    run keyword and return status   page should contain element    //span[contains(text(),'${order_sn}')]
+        ${check}    run keyword and return status    page should contain element    //span[contains(text(),'${order_sn}')]
         run keyword if    '${check}'=='True'    exit for loop
         sleep    ${retry_interval}
     END
