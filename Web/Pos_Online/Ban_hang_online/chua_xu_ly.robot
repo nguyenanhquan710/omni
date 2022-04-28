@@ -139,16 +139,28 @@ Xác nhận hết hàng đơn Tiki
     Wait Element And Click    ${button_xac_nhan}
     Wait for text to appear on page    Xác nhận đơn hàng thành công
 
-Nhận đơn hàng loạt
-    Wait Element And Click     ${button_nhan_don}
-    wait until page finish loading
-    Wait Element And Click    ${button_xac_nhan}
+Xác nhận còn hàng hàng loạt đơn tiki
+    [Arguments]    ${danh_sach_order_sn}
+    ${length}     Get Length     ${danh_sach_order_sn}
+    Wait Element And Click       ${button_nhan_don}
+    Wait for element to appear on page     ${popup_xac_nhan_giao_hang_loat}
+    Wait Element And Click      ${button_xac_nhan}
+    Wait for text to appear on page    Xác nhận đơn ${length} đơn hàng thành công.
+
+Xác nhận hết hàng hàng loạt đơn tiki
+    [Arguments]    ${danh_sach_order_sn}
+    ${length}     Get Length     ${danh_sach_order_sn}
+    Wait Element And Click       ${button_nhan_don}
+    Wait for element to appear on page     ${popup_xac_nhan_giao_hang_loat}
+    wait element and click       ${radio_button_het_hang_tiki}
+    Wait Element And Click       ${button_xac_nhan}
+    Wait for text to appear on page    Xác nhận đơn ${length} đơn hàng thành công.
 
 Check chọn đơn hàng
-    [Arguments]    ${danh_sach_don_hang}
-    ${length}     Get Length    ${danh_sach_don_hang}
+    [Arguments]    ${danh_sach_order_sn}
+    ${length}     Get Length     ${danh_sach_order_sn}
      FOR     ${i}    IN RANGE     ${length}
-        Wait Element And Click     //span[contains(text(),'${danh_sach_don_hang}[${i}]')]/../../../..//input[@class="k-checkbox"]
+        Wait Element And Click    //span[contains(text(),'${danh_sach_order_sn}[${i}]')]/../../../..//input[@class="k-checkbox"]
      END
 
 *** Variables ***
@@ -168,4 +180,4 @@ ${button_thu_gon}                       //h5[text()=' Thu gọn ']
 ${xpath_ngay_dat}                       //div[@class='cell-order-date']
 ${radio_button_het_hang_tiki}           //span[contains(text(),'Hết hàng')]
 ${button_nhan_don}                      //a[contains(text(),'Nhận đơn')]
-
+${popup_xac_nhan_giao_hang_loat}        //h3[contains(text(),'Giao hàng loạt')]
