@@ -23,7 +23,7 @@ Suite Setup        Get BearerToken as suite variable    admin
 [Tiki] Tạo đơn hàng Tiki trạng thái ready_to_ship đồng bộ về tab đã xử lý
     [Documentation]    Tạo Đơn hàng mô hình dropship trên sàn TIKI có trạng thái "Statuses = ready_to_ship "
     ...                EXPECT: Đơn hàng  đồng bộ về trong DS " đã xử lý " và trạng thái đơn đã sẵn sàng giao
-    [Tags]             KOL-7073     dev      pos     Tiki
+    [Tags]             KOL-7073     dev      pos     tiki
     Tạo đơn hàng tiki trên posonline              ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
     ...    ${so_luong_sp_tiki}      dropship       ready_to_ship
     Đăng nhập quản lý trên Kiotviet                        ${web_url}    ${account}    ${password}
@@ -36,7 +36,7 @@ Suite Setup        Get BearerToken as suite variable    admin
 [Tiki] Sẵn sàng giao đơn hàng Tiki
     [Documentation]    Tạo Đơn hàng mô hình dropship trên sàn TIKI có trạng thái "Statuses = packaging " .Thao tác sẵn sàng giao đơn hàng
     ...                EXPECT: Đơn hàng chuyển sang trạng thái đã sẵn sàng giao
-    [Tags]             KOL-7089     dev      pos     Tiki
+    [Tags]             KOL-7089     dev      pos     tiki
     Tạo đơn hàng tiki trên posonline              ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
     ...    ${so_luong_sp_tiki}      dropship       packaging
     Đăng nhập quản lý trên Kiotviet                        ${web_url}    ${account}    ${password}
@@ -59,8 +59,6 @@ Suite Setup        Get BearerToken as suite variable    admin
     Thao tác click in phiếu giao                  ${order_sn}
     Check thao tác in phiếu danh sách sản phẩm
     [Teardown]     close all browsers
-
-
 
 *** Keywords ***
 Tạo đơn hàng tiki trên posonline
