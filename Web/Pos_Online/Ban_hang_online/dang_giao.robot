@@ -53,6 +53,16 @@ Kiểm tra nút thông tin vận chuyển tab 'Đang giao'
 Verify hiển thị đúng số lượng của sản phẩm trong đơn hàng
     page should contain element             //span[contains(text(),'')]/ancestor::tr/following-sibling::tr[1]//div[contains(text(),'x1')]
 
+Kiểm tra danh sách đơn hàng ở trong tab đang giao
+    [Arguments]    ${danh_sach_order_sn}
+    ${leght}     get length      ${danh_sach_order_sn}
+    FOR    ${i}    IN RANGE      ${leght}
+         Đi đến trang 'Đang giao' Pos Online
+         Wait Element And Input Text                   ${textbox_tim_kiem_dh}        ${danh_sach_order_sn}[${i}]
+         ${check}    run keyword and return status      wait until element is visible    //span[text()='Mã đơn hàng ${danh_sach_order_sn}[${i}]']
+         run keyword if    '${check}'=='False'          fail    Không tìm thấy mã đơn hàng '${danh_sach_order_sn}[${i}]'
+    END
+
 *** Variables ***
 ${button_loc_tt_giao}                   (//span[@class="k-icon k-i-arrow-s"])[2]
 ${url_dang_giao}                        ${URL}/posonline/#/order/shipping
