@@ -271,6 +271,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
     Cập nhật trạng thái đơn hàng                              ${order_sn}    SHIPPED
     Đăng nhập quản lý trên Kiotviet                           ${web_url}    ${account}    ${password}
     Đi đến trang 'Đang giao' Pos Online
+    Kiểm tra đơn hàng ở trong DS 'Đang giao'                  ${order_sn}
     Lấy chi tiết thông tin trạng thái đơn hàng                ${order_sn}
     Verify thông tin đơn hàng ở tab Đang giao                 ${order_sn}      ${get_shipping_carrier}     ${get_tracking_no}      ${get_item_name}
     [Teardown]    close all browsers
@@ -282,6 +283,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
     Cập nhật trạng thái đơn hàng                              ${order_sn}    TO_CONFIRM_RECEIVE
     Đăng nhập quản lý trên Kiotviet                           ${web_url}    ${account}    ${password}
     Đi đến trang 'Đang giao' Pos Online
+    Kiểm tra đơn hàng ở trong DS 'Đang giao'                  ${order_sn}
     Lấy chi tiết thông tin trạng thái đơn hàng                ${order_sn}
     Verify thông tin đơn hàng ở tab Đang giao                 ${order_sn}     ${get_shipping_carrier}     ${get_tracking_no}      ${get_item_name}
     [Teardown]    close all browsers
