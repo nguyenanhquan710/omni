@@ -4,7 +4,6 @@ Resource        ../../../Common/Lib/common_web_keywords.robot
 Resource        ../../../Resources/Environment_Data/Env_Product/${env}.robot
 Library         ExcelLibrary
 
-
 *** Keywords ***
 Đi đến 'Danh mục'
     go to   ${url_hang_hoa_danh_muc}
