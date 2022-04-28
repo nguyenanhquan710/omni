@@ -72,7 +72,7 @@ ${ten_san_pham_tren_san_case_Imei}                      tất chân cho bé nam
     Kiểm tra liên kết hàng hoá giữa sàn và KV                                       ${ten_san_pham_tren_san_case_imei}    ${list_ten_san_pham_tren_kv_case_Imei}[0]
     Tạo đơn đặt hàng trên sàn shopee                                                ${shopee_shop}     ${list_sku_san_pham_tren_san_case_imei}     ${list_so_luong_san_pham_case_Imei}    ${list_don_gia_san_pham_case_Imei}
     Chờ đến khi đơn hàng tạo thành công                                             ${ma_dh_kv}
-    Update order status cancelled Shopee thr API                                    ${shopee_shop}   ${ma_dh}    CANCELLED  #LOGISTICS_READY
+    Hủy đơn đặt hàng trên shopee
     Chờ đến khi đơn hàng hủy thành công                                             ${ma_dh_kv}
     Đi đến trang 'đặt hàng'
     Chọn filter 'Đã hủy'
@@ -338,3 +338,7 @@ Tạo đơn đặt hàng trên sàn shopee
     set test variable   ${phuong_xa}    ${phuong_xa}
     set test variable   ${ma_hd_kv}     HDSPE_${get_ma_dh_shopee}
     log to console     Check mã đơn hàng ${ma_dh_kv}
+    Call shopee webhook create order    ${get_ma_dh_shopee}    READY_TO_SHIP
+
+Hủy đơn đặt hàng trên shopee
+    Call shopee webhook create order    ${ma_dh}    CANCELLED

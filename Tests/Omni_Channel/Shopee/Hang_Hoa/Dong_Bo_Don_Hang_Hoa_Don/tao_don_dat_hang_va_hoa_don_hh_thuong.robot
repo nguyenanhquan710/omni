@@ -65,7 +65,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     Kiểm tra liên kết hàng hoá giữa sàn và KV                       ${list_ten_san_pham_tren_san}    ${list_ten_san_pham_tren_kv}
     Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}   ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_ban_san_pham}
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
-    Update order status cancelled Shopee thr API                    ${shopee_shop}   ${ma_dh}    CANCELLED  #LOGISTICS_DELIVERY_FAILED
+    Hủy đơn đặt hàng trên shopee
     Chờ đến khi đơn hàng hủy thành công                             ${ma_dh_kv}
     Đi đến trang 'đặt hàng'
     Chọn filter 'Đã hủy'
@@ -355,6 +355,10 @@ Tạo đơn đặt hàng trên sàn shopee
     set test variable   ${dia_chi}      ${dia_chi}
     set test variable   ${phuong_xa}    ${phuong_xa}
     log to console     Check mã đơn hàng ${ma_dh_kv}
+    Call shopee webhook create order    ${get_ma_dh_shopee}    READY_TO_SHIP
+
+Hủy đơn đặt hàng trên shopee
+    Call shopee webhook create order    ${ma_dh}    CANCELLED
 
 Tìm kiếm đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, Lazada, Shopee, Sendo
     [Arguments]    ${ma_dh_kv}    ${item_id}

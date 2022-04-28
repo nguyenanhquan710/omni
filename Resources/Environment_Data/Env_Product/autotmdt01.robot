@@ -15,6 +15,7 @@ ${shopee_api_endpoint}      https://partner.test-stable.shopeemobile.com
 ${shopee_api_partner_id}    1004710
 ${shopee_api_secret_key}    c57f4ad73458d5b0ecf006c1847ecb714e4faf45c308602031f430e801c70e09
 ${shopee_api_shop_id}       2962
+${shopee_webhook_url}       https://kvpos.com:53922
 
 #Lazada Shop
 ${lazada_api_endpoint}      https://api.lazada.vn/rest

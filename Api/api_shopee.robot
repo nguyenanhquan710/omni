@@ -23,6 +23,7 @@ ${endpaoint_shopee_update_fee}              /api/v1/orders/income/update
 ${endpoint_delete_item}                     /api/v1/item/delete
 ${endpoint_create_item}                     /api/v1/item/add
 ${endpoint_update_item}                     /api/v1/item/update
+${endpoint_shopee_webhook}                  /api/webhookshopee
 
 *** Keywords ***
 Tạo sản phẩm trên sàn shopee Platform SANDBOX
@@ -190,6 +191,15 @@ Create order Shopee
     ...    ma_dh_shopee=${get_ma_dh_shopee}
     ...    item_id=${get_item_id}
     [Return]    ${info}
+
+Call shopee webhook create order
+    [Arguments]    ${ma_dh}    ${status}    ${shop_id}=${shopee_api_shop_id}   ${code}=3
+    ${timestamp}    get timestamp
+    ${body}    set variable     {"shop_id":${shopid},"code":${code},"data":{"ordersn":"${ma_dh}","status":"${status}","update_time":"${timestamp}"}}
+    ${headers}    Create Dictionary    Content-Type=application/json
+    Create Session    webhook    ${shopee_webhook_url}    verify=True
+    ${resp}=    Post Request    webhook    ${endpoint_shopee_webhook}   data=${body}    headers=${headers}
+    Should Be Equal As Strings    ${resp.status_code}    200
 
 Get shopee channel id and identitykey id thr API
     [Arguments]     ${input_shopee}
