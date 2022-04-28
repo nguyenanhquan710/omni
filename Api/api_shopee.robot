@@ -23,6 +23,7 @@ ${endpaoint_shopee_update_fee}              /api/v1/orders/income/update
 ${endpoint_delete_item}                     /api/v1/item/delete
 ${endpoint_create_item}                     /api/v1/item/add
 ${endpoint_update_item}                     /api/v1/item/update
+${endpoint_shopee_webhook}                  /api/webhookshopee
 
 *** Keywords ***
 Tạo sản phẩm trên sàn shopee Platform SANDBOX
@@ -191,6 +192,15 @@ Create order Shopee
     ...    item_id=${get_item_id}
     [Return]    ${info}
 
+Call shopee webhook create order
+    [Arguments]    ${ma_dh}    ${status}    ${shop_id}=${shopee_api_shop_id}   ${code}=3
+    ${timestamp}    get timestamp
+    ${body}    set variable     {"shop_id":${shopid},"code":${code},"data":{"ordersn":"${ma_dh}","status":"${status}","update_time":"${timestamp}"}}
+    ${headers}    Create Dictionary    Content-Type=application/json
+    Create Session    webhook    ${shopee_webhook_url}    verify=True
+    ${resp}=    Post Request    webhook    ${endpoint_shopee_webhook}   data=${body}    headers=${headers}
+    Should Be Equal As Strings    ${resp.status_code}    200
+
 Get shopee channel id and identitykey id thr API
     [Arguments]     ${input_shopee}
     ${get_resp}     Get Request and return body    ${endpoint_shopee}
@@ -296,7 +306,7 @@ Update order status thr API
     Should Be Equal As Strings    ${resp.status_code}    200
 
 Update order status cancelled Shopee thr API
-    [Arguments]     ${input_shopee}     ${input_ma_dh}    ${input_order_status}   ${logistics_status}
+    [Arguments]     ${input_shopee}     ${input_ma_dh}    ${input_order_status}   #${logistics_status}
     Log    update order
     ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
     ${data_str}    Set Variable    {"orderSn": "${input_ma_dh}", "orderStatus": "${input_order_status}"}
@@ -309,16 +319,16 @@ Update order status cancelled Shopee thr API
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    200
     #
-    Log    create logistic
-    ${logistics_status}   Set Variable If    '${logistics_status}'=='none'    ${EMPTY}     ${logistics_status}
-    ${data_logistic}    Set Variable    {"trackingNumber": "GHN324242","logisticsStatus": "${logistics_status}","shopId": ${get_identitykey_id},"orderSn": "${input_ma_dh}"}
-    Log    ${data_logistic}
-    Create Session    lolo2    ${endpoint_shopee_tool}      verify=True
-    ${resp1}=    Post Request    lolo2    ${endpoint_shopee_create_logistics}   data=${data_logistic}    headers=${headers}
-    Log    ${resp1.request.body}
-    Log    ${resp1.json()}
-    log    ${resp1.status_code}
-    Should Be Equal As Strings    ${resp1.status_code}    201
+#    Log    create logistic
+#    ${logistics_status}   Set Variable If    '${logistics_status}'=='none'    ${EMPTY}     ${logistics_status}
+#    ${data_logistic}    Set Variable    {"trackingNumber": "GHN324242","logisticsStatus": "${logistics_status}","shopId": ${get_identitykey_id},"orderSn": "${input_ma_dh}"}
+#    Log    ${data_logistic}
+#    Create Session    lolo2    ${endpoint_shopee_tool}      verify=True
+#    ${resp1}=    Post Request    lolo2    ${endpoint_shopee_create_logistics}   data=${data_logistic}    headers=${headers}
+#    Log    ${resp1.request.body}
+#    Log    ${resp1.json()}
+#    log    ${resp1.status_code}
+#    Should Be Equal As Strings    ${resp1.status_code}    201
 #    Run Keyword If    '${logistics_status}'=='LOGISTICS_READY'   Should Be Equal As Strings    ${resp1.status_code}    201    ELSE    Should Be Equal As Strings    ${resp1.status_code}    400
 
 Update order status Shopee thr API

@@ -47,7 +47,8 @@ Kiểm tra đơn hàng không ở trong DS 'Đã xử lý'
     [Arguments]    ${order_sn}
     FOR    ${i}     IN RANGE    3
         Đi đến trang 'Đã xử lý' Pos Online
-        ${check}    run keyword and return status    page should not contain element    //span[contains(text(),'${order_sn}')]
+        Lọc trạng thái giao hàng trên tab đã xủ lý                              Tất cả
+        ${check}    run keyword and return status    wait until page does not contain element    //span[contains(text(),'${order_sn}')]
         run keyword if    '${check}'=='True'    exit for loop
         sleep      ${retry_interval}
     END
@@ -70,6 +71,30 @@ Lọc trạng thái giao hàng trên tab đã xủ lý
     ...      AND    click element     ${dropdown_tt_giao_hang}
     wait element and click      //li[text()='${trang_thai_giao}']
     wait until page finish loading
+
+Kiểm tra danh sách đơn hàng ở trong tab đã xử lý
+    [Arguments]    ${danh_sach_order_sn}
+    ${leght}     get length      ${danh_sach_order_sn}
+    FOR    ${i}    IN RANGE      ${leght}
+         Đi đến trang 'Đã xử lý' Pos Online
+         Wait Element And Input Text                   ${textbox_tim_kiem_dh}        ${danh_sach_order_sn}[${i}]
+         ${check}    run keyword and return status      wait until element is visible    //span[text()='Mã đơn hàng ${danh_sach_order_sn}[${i}]']
+         run keyword if    '${check}'=='False'          fail    Không tìm thấy mã đơn hàng '${danh_sach_order_sn}[${i}]'
+    END
+
+Tìm kiếm đơn hàng tab đã xử lý
+    [Arguments]    ${order_sn}
+    Wait Element And Input Text                   ${textbox_tim_kiem_dh}       ${order_sn}
+    ${check}     run keyword and return status    wait until element is visible    //span[text()='Mã đơn hàng ${order_sn}']
+    run keyword if    '${check}'=='False'         fail    Không tìm thấy mã đơn hàng '${order_sn}'
+
+Kiểm tra trạng thái đơn là chưa sẵn sàng giao
+    [Arguments]    ${order_sn}
+    page should contain element    //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//a[contains(text(),'Sẵn sàng giao')]
+
+Kiểm tra trạng thái đơn là đã sẵn sàng giao
+    [Arguments]    ${order_sn}
+    page should contain element    //span[contains(text(),'${order_sn}')]/..//span[contains(text(),' Sẵn sàng giao')]
 
 *** Variables ***
 ${url_da_xu_ly}                         ${URL}/posonline/#/order/resolved

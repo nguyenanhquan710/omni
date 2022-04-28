@@ -34,7 +34,7 @@ Tạo khách hàng mới với thông tin hợp lệ
     Lưu thông tin KH
     kiểm tra message      Số điện thoại ${sdt} đã tồn tại trong hệ thống.
     Click close popup thêm KH
-    [Teardown]    close browser
+    [Teardown]    close all browsers
 
 Tạo khách hàng với thông tin đặc biệt
     [Tags]    dev    KOL-3752
@@ -67,7 +67,7 @@ Tạo khách hàng với thông tin đặc biệt
     Lưu thông tin KH
     Kiểm tra message                    Phường xã không hợp lệ
     Click close popup thêm KH
-    [Teardown]      close browser
+    [Teardown]      close all browsers
 
 Tạo KH qua API và kiểm tra thông tin
     Tạo KH mới qua API bằng số điện thoại free line

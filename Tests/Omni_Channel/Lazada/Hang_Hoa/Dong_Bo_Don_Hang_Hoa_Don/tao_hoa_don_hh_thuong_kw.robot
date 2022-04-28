@@ -58,6 +58,7 @@ Chuyển trạng thái đơn hàng
 
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
+    ${retry}    evaluate    ${retry}+1
     ${check}    run keyword and return status    Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert order exist succeed    ${ma_dh_kv}
     run keyword if    '${check}'=='False'    Fail    Không tạo đơn hàng thành công
 
@@ -135,7 +136,7 @@ Teardown cho tạo hoá đơn
     Delete invoice by invoice code    ${ma_hd_kv}
     Delete order frm Order code    ${ma_dh_kv}
     Delete customer by phone number thr API    ${dien_thoai}
-    close browser
+    close all browsers
 
 Xoá liên kết hàng hoá
     [Arguments]     ${ten_san_pham_tren_san}

@@ -23,7 +23,7 @@ ${ma_sp_tren_KV_2}                          SystemSendo 478d44sg
 *** Test Cases ***
 [Sendo] Tự động mapping hàng hoá nếu trùng SKU
     [Documentation]  -1 shop trên sàn có 1 Sp A trên sàn có SKU và 123 -SP B trên kv có mã hàng là 123  => TỰ ĐỘNG LIÊN KẾT SP A TRÊN SÀN A - B TRÊN KV
-    [Tags]   KOL-1630   sendo    smoke    quick     live    dev    important
+    [Tags]   KOL-1630   sendo    smoke    quick     live    dev
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}                        ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Sendo
@@ -59,10 +59,10 @@ ${ma_sp_tren_KV_2}                          SystemSendo 478d44sg
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                      ${SKU_sp_tren_san_2}
     Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá       ${sendo_shop}                          ${ten_sp_tren_san_2}
     [Teardown]    run keywords    Log skip test condition               AND    Xoá hàng hoá KV qua API          ${SKU_sp_tren_san_2}
-    ...    AND    Close browser
+    ...    AND    close all browsers
 
 [Sendo] Mapping hàng hoá không trùng SKU tại tab liên kết kênh bán
-    [Tags]    KOL-2046   sendo    system    live   dev    important
+    [Tags]    KOL-2046   sendo    system    live   dev
     [Setup]    Đăng nhập quản lý trên Kiotviet                             ${web_url}              ${account}          ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                               Sendo
@@ -70,7 +70,7 @@ ${ma_sp_tren_KV_2}                          SystemSendo 478d44sg
     Đi đến 'Danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          ${ten_sp_tren_KV_2}
     Click liên kết kênh bán
-    Mở popup liên kết hàng KV lên Tiki, Lazada, Shopee, Sendo               Sendo
+    Mở popup liên kết hàng KV lên Tiki, Lazada, Shopee, Sendo               ${sendo_shop}
     Lọc tên shop trên popup kết hàng KV lên Tiki, Lazada, Shopee, Sendo                             ${sendo_shop}
     Liên kết hàng KV lên sàn Tiki, Lazada, Shopee, Sendo                    ${ten_sp_tren_KV_2}     ${ten_sp_tren_san_2}
     Kiểm tra kết quả liên kết hàng hoá từ hh KV lên sàn                     ${ten_sp_tren_san_2}    ${SKU_sp_tren_san_2}
@@ -81,7 +81,7 @@ ${ma_sp_tren_KV_2}                          SystemSendo 478d44sg
                   ...    AND    close all browsers
 
 [Sendo] Thêm hàng hoá trên popup Danh sách hàng liên kết
-    [Tags]    KOL-2047   sendo    system    live   dev    important
+    [Tags]    KOL-2047   sendo    system    live   dev
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV                  ${ten_sp_tren_san_2}
@@ -94,7 +94,7 @@ ${ma_sp_tren_KV_2}                          SystemSendo 478d44sg
     Đi đến 'Danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          ${ten_sp_tren_san_2}_KV
     Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá           ${sendo_shop}              ${ten_sp_tren_san_2}
-    [Teardown]      run keywords     Xoá hàng hoá KV qua API                ${SKU_sp_tren_san_2}    AND    close browser
+    [Teardown]      run keywords     Xoá hàng hoá KV qua API                ${SKU_sp_tren_san_2}    AND    close all browsers
 
 Tạo hàng hoá trên KV chạy lần đầu trên môi trường mới
     [Tags]    prepare
@@ -116,7 +116,7 @@ Kiểm tra kết quả liên kết hàng hoá từ hh KV lên sàn
 
 Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV
     [Arguments]    ${ten_san_pham_tren_san}
-    ${check_text}    Tìm kiếm hàng hoá trên sàn TMDT     Sendo     ${sendo_shop}    ${ten_san_pham_tren_san_case1}
+    ${check_text}    Tìm kiếm hàng hoá trên sàn TMDT     Sendo     ${sendo_shop}    ${ten_san_pham_tren_san}
     ${check}    run keyword and return status    should contain     ${check_text}    Chọn hàng liên kết
     run keyword if     '${check}'=='False'    Xóa tất cả liên kết hàng hóa kiotviet đã liên kết
     Đóng menu danh sách hàng liên kết

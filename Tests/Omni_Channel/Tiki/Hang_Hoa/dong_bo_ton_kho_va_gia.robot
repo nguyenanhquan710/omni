@@ -13,11 +13,11 @@ Test Setup         Run keywords
                    ...    AND   Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
 Test Teardown      Run keywords
                    ...     Log skip test condition
-                   ...     AND    Close browser
+                   ...     AND    close all browsers
 
 *** Test Cases ***
 [Tiki] Đồng bộ tồn kho trên Tiki
-    [Tags]    KOL-1631    tiki    smoke   system   live    dev    quick    important
+    [Tags]    KOL-1631    tiki    smoke   system   live    dev    quick
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
     Mở menu cập nhật kết nối sàn giao dịch                                  ${tiki_shop}

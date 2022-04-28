@@ -8,11 +8,11 @@ Suite Teardown     Close all browsers
 Test Teardown      Run keywords
                    ...  Log skip test condition
                    ...  AND
-                   ...  Close browser
+                   ...  close all browsers
 
 *** Test Cases ***
 [Shopee] Đồng bộ giá bán trên shopee
-    [Tags]   KOL-1624  shopee   smoke   system   live    dev    quick   important
+    [Tags]   KOL-1624  shopee   smoke   system   live    dev    quick   #important
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
@@ -90,7 +90,7 @@ Test Teardown      Run keywords
     Kiểm tra giá của hàng hóa không đồng bộ lên sàn
 
 [Shopee] Đồng bộ giá bán trên shopee với hàng hóa có liên kết với nhiều hàng hóa trên sàn
-    [Tags]    shopee   system   live   dev  important
+    [Tags]    shopee   system   live   dev  #important
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}

@@ -30,8 +30,8 @@ Chọn tích hợp kênh bán theo tên sàn TMDT
 Chọn danh sách hàng liên kết theo tên shop
     [Arguments]      ${ten_shop}
     FOR    ${i}    IN RANGE    3
-        wait until element is visible       //div[@class='ng-binding'][text()='${ten_shop}']/a
-        click element using JS              //div[@class='ng-binding'][text()='${ten_shop}']/a
+        wait until element is visible       //div[@class='ng-binding'][contains(text(),'${ten_shop}')]/a
+        click element using JS              //div[@class='ng-binding'][contains(text(),'${ten_shop}')]/a
         wait until page finish loading
         ${count}    get element count       ${label_danh_sach_hang_lien_ket}
         exit for loop if                    ${count}==1
@@ -60,11 +60,13 @@ Mở menu cập nhật kết nối sàn giao dịch
     [Arguments]    ${ten_shop}
     set test variable    ${changed}         0
     FOR    ${i}    IN RANGE    3
-        wait element and click              //div[text()='${ten_shop}' and @class='ng-binding']
+        wait until page finish loading
+        run keyword and ignore error        click element      //div[contains(text(),'${ten_shop}') and @class='ng-binding']
         wait until page finish loading
         ${count}    run keyword and ignore error     wait until element is visible     ${title_menu_cnkn}
 #        ${count}    get element count       ${title_menu_cnkn}
         exit for loop if                    '${count}[0]'=='PASS'
+        reload page
     END
 
 Bật thu khác khi bán hàng
@@ -83,7 +85,7 @@ Bật tính năng đồng bộ số lượng bán
     ${display}     run keyword and return status       wait until element is visible    ${toogle_dong_bo_so_luong_ban_active}
     run keyword if
     ...     '${display}'=='False'
-    ...     run keywords    click element    ${toogle_dong_bo_so_luong_ban_not_active}
+    ...     run keywords    execute javascript click on element by xpath    ${toogle_dong_bo_so_luong_ban_not_active}
     ...     AND
     ...     set test variable    ${changed}     1
 
@@ -149,12 +151,18 @@ Tùy chỉnh cấu hình đồng bộ giá bán
     ${option}      get text                         ${option_bang_gia_ban}
     run keyword if
     ...     '${option}'!='${tuy_chinh_gia_ban}'
-     ...    run keywords
-    ...     execute javascript click on element by xpath    ${select_bang_gia_ban}
-    ...     AND
-    ...     execute javascript click on element by xpath    //ul[@aria-hidden='false']/li[@role='option' and text()='${tuy_chinh_gia_ban}']
+    ...     run keywords
+    ...     Lựa chọn bảng giá bán   ${tuy_chinh_gia_ban}
     ...     AND
     ...     set test variable    ${changed}     1
+
+Lựa chọn bảng giá bán
+    [Arguments]    ${bang_gia_ban}
+    FOR     ${i}    IN RANGE    ${retry}
+        run keyword and ignore error    execute javascript click on element by xpath    ${select_bang_gia_ban}
+        ${status}   ${return}   run keyword and ignore error    execute javascript click on element by xpath    //ul[@aria-hidden='false']/li[@role='option' and text()='${bang_gia_ban}']
+        exit for loop if    '${status}'=='PASS'
+    END
 
 Tùy chỉnh cấu hình bảng giá khuyến mãi
     [Arguments]    ${tuy_chinh_gia_khuyen_mai}
@@ -181,7 +189,7 @@ Lưu cấu hình cập nhật kết nối
     ${check}    get element count     ${button_confirm_da_hieu}
     run keyword if    '${check}'!='0'    click element    ${button_confirm_da_hieu}
     run keyword if    '${check}'!='0'    wait until page finish loading
-    wait until element is not visible    ${button_luu_cau_hinh_ket_noi}    timeout=10s
+    wait until element is not visible    ${button_luu_cau_hinh_ket_noi}    timeout=30s
 
 Lưu cấu hình đồng bộ đơn hàng tạo kể từ hôm nay
     execute javascript click on element by xpath    ${button_luu_cau_hinh_ket_noi}
@@ -193,7 +201,7 @@ Lưu cấu hình đồng bộ đơn hàng tạo kể từ hôm nay
     ${check}    get element count     ${button_confirm_da_hieu}
     run keyword if    '${check}'!='0'    click element    ${button_confirm_da_hieu}
     run keyword if    '${check}'!='0'    wait until page finish loading
-    wait until element is not visible    ${button_luu_cau_hinh_ket_noi}    timeout=10s
+    wait until element is not visible    ${button_luu_cau_hinh_ket_noi}    timeout=30s
 
 Lưu cấu hình đồng bộ đơn hàng tạo sau khi thiết lập
     execute javascript click on element by xpath    ${button_luu_cau_hinh_ket_noi}
@@ -205,7 +213,7 @@ Lưu cấu hình đồng bộ đơn hàng tạo sau khi thiết lập
     ${check}    get element count     ${button_confirm_da_hieu}
     run keyword if    '${check}'!='0'    click element    ${button_confirm_da_hieu}
     run keyword if    '${check}'!='0'    wait until page finish loading
-    wait until element is not visible    ${button_luu_cau_hinh_ket_noi}    timeout=10s
+    wait until element is not visible    ${button_luu_cau_hinh_ket_noi}    timeout=30s
 
 Lưu cấu hình đồng bộ đơn hàng tạo hoặc cập nhật kể từ hôm nay
     execute javascript click on element by xpath    ${button_luu_cau_hinh_ket_noi}
@@ -217,7 +225,7 @@ Lưu cấu hình đồng bộ đơn hàng tạo hoặc cập nhật kể từ h�
     ${check}    get element count     ${button_confirm_da_hieu}
     run keyword if    '${check}'!='0'    click element    ${button_confirm_da_hieu}
     run keyword if    '${check}'!='0'    wait until page finish loading
-    wait until element is not visible    ${button_luu_cau_hinh_ket_noi}    timeout=10s
+    wait until element is not visible    ${button_luu_cau_hinh_ket_noi}    timeout=30s
 
 Lưu cấu hình đồng bộ đơn hàng tạo hoặc cập nhật sau khi thiết lập
     execute javascript click on element by xpath    ${button_luu_cau_hinh_ket_noi}
@@ -231,7 +239,7 @@ Lưu cấu hình đồng bộ đơn hàng tạo hoặc cập nhật sau khi thi�
     ${check}    get element count     ${button_confirm_da_hieu}
     run keyword if    '${check}'!='0'    click element    ${button_confirm_da_hieu}
     run keyword if    '${check}'!='0'    wait until page finish loading
-    wait until element is not visible    ${button_luu_cau_hinh_ket_noi}    timeout=10s
+    wait until element is not visible    ${button_luu_cau_hinh_ket_noi}    timeout=30s
 
 Xoá hàng hoá liên kết trên sàn và KV
     [Arguments]    ${ten_kenh_ban}    ${ten_shop}    ${ten_san_pham_tren_san}
@@ -395,7 +403,12 @@ Thêm hàng hoá KV mới tại danh sách liên kết
     wait until element is not visible       ${button_save_hh_kv}
 
 Đóng cửa sổ cập nhật kết nối sàn giao dịch
-    click element                    ${button_dong_cua_so_cau_hinh_ket_noi_san}
+   FOR    ${i}    IN RANGE    4
+        run keyword and ignore error     click element using js           ${button_dong_cua_so_cau_hinh_ket_noi_san}
+        wait until page finish loading
+        ${count}    get element count    ${button_dong_cua_so_cau_hinh_ket_noi_san}
+        exit for loop if                 '${count}'=='0'
+   END
 
 *** Variables ***
 ${title_menu_cnkn}                                      //span[contains(text(),'Cập nhật kết nối sàn giao dịch')]

@@ -58,7 +58,7 @@ ${ten_san_pham_tren_san_case_Imei}                      tất chân cho bé nam
     ...     AND
     ...     run keyword and ignore error    Xoá đơn hàng trên trang hoá đơn qua API       ${ma_dh_kv}
     ...     AND
-    ...     Close browser
+    ...     close all browsers
 
 [Shopee] Huỷ đơn đặt hàng với hàng Imei
     [Documentation]
@@ -72,7 +72,7 @@ ${ten_san_pham_tren_san_case_Imei}                      tất chân cho bé nam
     Kiểm tra liên kết hàng hoá giữa sàn và KV                                       ${ten_san_pham_tren_san_case_imei}    ${list_ten_san_pham_tren_kv_case_Imei}[0]
     Tạo đơn đặt hàng trên sàn shopee                                                ${shopee_shop}     ${list_sku_san_pham_tren_san_case_imei}     ${list_so_luong_san_pham_case_Imei}    ${list_don_gia_san_pham_case_Imei}
     Chờ đến khi đơn hàng tạo thành công                                             ${ma_dh_kv}
-    Update order status cancelled Shopee thr API                                    ${shopee_shop}   ${ma_dh}    CANCELLED  LOGISTICS_READY
+    Hủy đơn đặt hàng trên shopee
     Chờ đến khi đơn hàng hủy thành công                                             ${ma_dh_kv}
     Đi đến trang 'đặt hàng'
     Chọn filter 'Đã hủy'
@@ -85,7 +85,7 @@ ${ten_san_pham_tren_san_case_Imei}                      tất chân cho bé nam
     ...     AND
     ...     Delete order frm Order code       ${ma_dh_kv}
     ...     AND
-    ...     Close browser
+    ...     close all browsers
 
 [Shopee] Tạo Hoá đơn với hàng Imei có trạng thái Shipped -To confirm receive - Completed
     [Documentation]    TẠO ĐƠN ĐẶT HÀNG xong chuyển trạng thái  READY_TO_SHIP -> LOGISTICS_READY để tạo hoá đơn. Tuy nhiên hoá đơn vẫn nằm trong danh sách đơn lỗi
@@ -143,6 +143,7 @@ ${ten_san_pham_tren_san_case_Imei}                      tất chân cho bé nam
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                          ${shopee_shop}
     Bật tính năng đồng bộ đơn hàng
+    Click bật chức năng 'xác nhận vận đơn chuyển hoàn'
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Kiểm tra liên kết hàng hoá giữa sàn và KV                                       ${ten_san_pham_tren_san_case_imei}    ${list_ten_san_pham_tren_kv_case_Imei}[0]
     Tạo đơn đặt hàng trên sàn shopee                                                ${shopee_shop}     ${list_sku_san_pham_tren_san_case_imei}
@@ -215,6 +216,7 @@ Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác
 
 Chờ đến khi đơn hàng hủy thành công
     [Arguments]    ${ma_dh_kv}     ${trang_thai}=4
+    ${retry}    evaluate    ${retry}+1
     Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert values by status    ${ma_dh_kv}     4
 
 Kiểm tra thông tin hoá đơn trên Kiotviet
@@ -312,6 +314,7 @@ Kiểm tra liên kết hàng hoá giữa sàn và KV
 
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
+    ${retry}    evaluate    ${retry}+1
     Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert order exist succeed    ${ma_dh_kv}
 
 Tạo đơn đặt hàng trên sàn shopee
@@ -335,3 +338,7 @@ Tạo đơn đặt hàng trên sàn shopee
     set test variable   ${phuong_xa}    ${phuong_xa}
     set test variable   ${ma_hd_kv}     HDSPE_${get_ma_dh_shopee}
     log to console     Check mã đơn hàng ${ma_dh_kv}
+    Call shopee webhook create order    ${get_ma_dh_shopee}    READY_TO_SHIP
+
+Hủy đơn đặt hàng trên shopee
+    Call shopee webhook create order    ${ma_dh}    CANCELLED

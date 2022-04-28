@@ -14,11 +14,11 @@ Test Setup         Run keywords
                    ...     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
 Test Teardown      Run keywords
                    ...     Log skip test condition
-                   ...     AND    Close browser
+                   ...     AND    close all browsers
 
 *** Test Cases ***
 [Sendo] Đồng bộ tồn kho trên Sendo
-    [Tags]   KOL-1628  sendo   quick  system  smoke   live  important
+    [Tags]   KOL-1628  sendo   quick  system  smoke   live
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Sendo
     Mở menu cập nhật kết nối sàn giao dịch                                  ${sendo_shop}
@@ -35,7 +35,7 @@ Test Teardown      Run keywords
     Kiểm tra đồng bộ tồn kho trên Sendo thông qua API
 
 [Sendo] Đồng bộ giá bán trên Sendo
-    [Tags]   KOL-1629   sendo     quick     smoke    live
+    [Tags]   KOL-1629   sendo     quick   system   smoke    live
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Sendo
     Mở menu cập nhật kết nối sàn giao dịch                                  ${sendo_shop}

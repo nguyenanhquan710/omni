@@ -16,14 +16,6 @@ Suite Teardown        Close all browsers
 Test Setup            Check test run condition
 
 *** Variables ***
-#case 1 tạo đơn đặt hàng Lô date
-@{list_SKU_sp_tren_san_1}                   TMDT02
-@{list_ten_sp_tren_san_1}                   Gấu bông sư tử nằm nhồi bông size 70cm
-@{list_gia_sp_1}                            10000
-@{list_so_luong_sp_1}                       2
-@{list_ten_sp_KV_1}                         Auto Tiki Tạo đơn hàng và hoá đơn hàng lô date
-@{list_ma_hang_KV_1}                        AutoLodateTikiInvoice2134
-@{thanh_tien_1}                             20000
 #case 3 Đồng bộ đơn hàng thành công qua danh sách đơn lỗi case chưa liên kết hàng hoá
 @{list_SKU_sp_tren_san_2}                   TIKI1102
 @{list_ten_sp_tren_san_2}                   GẤU BÔNG set 3 ANH EM NHÀ GẤU
@@ -42,13 +34,6 @@ Test Setup            Check test run condition
 @{thanh_tien_3}                             40000
 
 *** Test Cases ***
-Tạo hàng hoá KV lần đầu chạy TC
-    [Documentation]    note: CHỈ CHẠY 1 LẦN Ở shop mới chưa có sản phẩm, nếu đã có sản phẩm trên shop đó rồi TC sẽ fail vì không tạo đc hàng hoá
-    [Tags]    Prepare    dev    live
-#   mã hh                               tên sp                                          nhóm         giá bán        giá vốn         tồn kho
-    Tạo hàng hoá KV trên trang Danh mục qua API
-    ...    autoTiki234OderErr               Auto Tiki tạo đơn hàng ko đủ tồn 41sf                 auto_test    20000          10000           999          #Tiki
-
 [Tiki] Đồng bộ đơn hàng qua danh sách lỗi chưa liên kết hàng hoá với KV
     [Documentation]    CASE: Chưa có liên kết hàng hoá giữa hàng trên sàn TIKI và KiotViet
     [Tags]      tiki    KOL-1824     smoke    dev    quick    system
@@ -85,7 +70,7 @@ Tạo hàng hoá KV lần đầu chạy TC
     [Teardown]    run keywords
     ...     Log skip test condition
     ...     AND    Xoá liên kết hàng hoá    ${list_ten_sp_tren_san_2}[0]
-    ...     AND    Delete order frm Order code    ${ma_dh_kv}    AND    close browser
+    ...     AND    Delete order frm Order code    ${ma_dh_kv}    AND    close all browsers
 
 [Tiki] Đồng bộ đơn hàng thành công qua danh sách lỗi khi không đủ tồn
     [Documentation]     TC bugs nên skip
@@ -137,67 +122,7 @@ Tạo hàng hoá KV lần đầu chạy TC
     ...     Log skip test condition
     ...     AND    Delete order frm Order code    ${ma_dh_kv_2}
     ...     AND    close all browsers
-
-[Tiki] Đồng bộ tất cả hoá đơn qua danh sách lỗi hàng lô date
-    [Documentation]
-    [Tags]       tiki    KOL-1826     system      dev        quick
-    Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
-    Đi đến 'Thiết lập cửa hàng'
-    Chọn tích hợp kênh bán theo tên sàn TMDT                                    Tiki
-    Mở menu cập nhật kết nối sàn giao dịch                                      ${tiki_shop}
-    Bật tính năng đồng bộ đơn hàng
-    Click tắt chức năng tự động chọn hàng lô date khi tạo hoá đơn
-    Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Kiểm tra liên kết hàng hoá giữa sàn và KV                                   ${list_SKU_sp_tren_san_1}    ${list_ten_sp_KV_1}
-    Tạo đơn đặt hàng trên sàn Tiki                                                  ${tiki_shop}                            ${list_SKU_sp_tren_san_1}       ${list_ten_sp_tren_san_1}
-                                                                                 ...    ${list_gia_sp_1}                 ${list_so_luong_sp_1}           don_hang=ma_dh_kv_1
-    Chờ đến khi đơn hàng tạo thành công                                         ${ma_dh_kv_1}
-    Chuyển trạng thái đơn hàng                                                  ${get_ma_dh_tiki}                        ready_to_ship
-    Tạo mã hoá đơn theo mã đơn hàng                                             ma_hd_kv_1
-    Đi đến trang 'hoá đơn'
-    Mở popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
-    Tìm hoá đơn lỗi trên popup Sync hoá đơn                                     ${ma_hd_kv_1}
-    Kiểm tra messages lỗi trên popup sync hoá đơn tiki, lazada, shopee, sendo               ${list_ma_hang_KV_1}[0]: chưa xác định Lô/date để tạo hóa đơn;
-    Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
-    Tạo đơn đặt hàng trên sàn Tiki                                                  ${tiki_shop}                            ${list_SKU_sp_tren_san_1}       ${list_ten_sp_tren_san_1}
-                                                                                    ...    ${list_gia_sp_1}                 ${list_so_luong_sp_1}           don_hang=ma_dh_kv_2
-    Chờ đến khi đơn hàng tạo thành công                                         ${ma_dh_kv_2}
-    Chuyển trạng thái đơn hàng                                                  ${get_ma_dh_tiki}                        ready_to_ship
-    Đi đến trang 'hoá đơn'
-    Tạo mã hoá đơn theo mã đơn hàng                                             ma_hd_kv_2
-    Tìm hoá đơn lỗi trên popup Sync hoá đơn                                     ${ma_hd_kv_2}
-    Kiểm tra messages lỗi trên popup sync hoá đơn tiki, lazada, shopee, sendo               ${list_ma_hang_KV_1}[0]: chưa xác định Lô/date để tạo hóa đơn;
-    Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
-    Mở popup sync đơn hàng tiki, lazada, shopee, sendo
-    Tìm hoá đơn lỗi theo tên hoặc mã hàng hoá                                   ${list_SKU_sp_tren_san_1}[0]
-    Lấy tên mã đơn hàng (hoá đơn) đầu tiên trong danh sách đơn lỗi
-    Lấy tên mã đơn hàng (hoá đơn) thứ hai trong danh sách đơn lỗi
-    Chọn lô trên popup Sync Tiki, Lazada, Shopee, Sendo                         2
-    click đồng bộ tất cả đơn hàng
-    Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
-    #đơn đầu tiên đã chọn lô sẽ đồng bộ thành công, đơn 2 vẫn nằm trong danh sách lỗi
-    Tìm kiếm hoá đơn trên trang 'Hoá đơn'                                       ${ma_dh_kv_loi_1}
-    Kiểm tra thông tin hoá đơn trên Kiotviet                                    ${list_ma_hang_KV_1}                    ${list_ten_sp_KV_1}             ${list_so_luong_sp_1}
-                                                                                    ...    ${list_gia_sp_1}                 ${list_gia_sp_1}                ${thanh_tien_1}
-    Tìm hoá đơn lỗi trên popup Sync hoá đơn                                     ${ma_dh_kv_loi_2}
-    Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
-    [Teardown]    run keywords
-    ...     Log skip test condition
-    ...     AND    Teardown cho tạo hoá đơn     ${ma_dh_kv_2}    ${ma_dh_kv_loi_1}
-
 *** Keywords ***
-Lấy tên mã đơn hàng (hoá đơn) thứ hai trong danh sách đơn lỗi
-    ${ma_dh_kv_loi_2}    wait element and get text    (${label_ma_don_hang_loi})[2]
-    set test variable    ${ma_dh_kv_loi_2}    ${ma_dh_kv_loi_2}
-
-Lấy tên mã đơn hàng (hoá đơn) đầu tiên trong danh sách đơn lỗi
-    ${ma_dh_kv_loi_1}    wait element and get text    (${label_ma_don_hang_loi})[1]
-    set test variable    ${ma_dh_kv_loi_1}    ${ma_dh_kv_loi_1}
-
-Tạo mã hoá đơn theo mã đơn hàng
-    [Arguments]     ${hoa_don}=hoa_don
-    set test variable   ${${hoa_don}}      ${ma_hd_kv}
-
 Kiểm tra tổng số lượng của đơn hàng
     [Arguments]    ${tong_so_luong}
     ${text}     wait element and get text    ${label_tong_so_luong}
@@ -249,38 +174,6 @@ Thay đổi giá trị tồn kho
     Nhập giá trị tồn kho    ${so_luong}
     Lưu thay đổi hàng hóa
 
-Kiểm tra thông tin hoá đơn trên Kiotviet
-    [Arguments]    ${list_ma_hang_tren_kv}    ${list_ten_san_pham_tren_kv}     ${list_so_luong_san_pham}     ${list_don_gia_san_pham}
-    ...     ${list_gia_ban_san_pham}     ${list_thanh_tien}        ${list_giam_gia_san_pham}=0
-    ${giam_gia}    evaluate    0
-    ${tong_so_luong}    evaluate    0
-    ${tong_tien_hang}   evaluate    0
-    ${length}   get length    ${list_so_luong_san_pham}
-    FOR    ${index}    IN RANGE    ${length}
-        ${tong_so_luong}    evaluate    ${tong_so_luong}+${list_so_luong_san_pham[${index}]}
-        ${tong_tien_hang}   evaluate    ${tong_tien_hang}+${list_gia_ban_san_pham[${index}]}*${list_so_luong_san_pham[${index}]}
-    END
-    ${tong_cong}        evaluate    ${tong_tien_hang}-${giam_gia}
-    Kiểm tra giá trị tên khách hàng trên hóa đơn                 ${ma_kh} - ${ten_kh}
-    Kiểm tra giá trị người nhận trên hóa đơn                     ${ten_kh}
-    Kiểm tra giá trị điện thoại trên hóa đơn                     ${dien_thoai}
-    Kiểm tra giá trị địa chỉ trên hóa đơn                        ${dia_chi}
-    Kiểm tra giá trị khu vực trên hóa đơn                        ${thanh_pho} - ${khu_vuc}
-    Kiểm tra giá trị phường xã trên hóa đơn                      ${phuong_xa}
-    Kiểm tra danh sách hàng hóa trong đơn hàng trên hóa đơn
-    ...     ${list_ma_hang_tren_kv}
-    ...     ${list_ten_san_pham_tren_kv}
-    ...     ${list_so_luong_san_pham}
-    ...     ${list_don_gia_san_pham}
-    ...     ${list_giam_gia_san_pham}
-    ...     ${list_gia_ban_san_pham}
-    ...     ${list_thanh_tien}
-    Kiểm tra tổng số lượng của đơn hàng trên hóa đơn             ${tong_so_luong}
-    Kiểm tra tổng tiền hàng của đơn hàng trên hóa đơn            ${tong_tien_hang}
-    Kiểm tra giảm giá của đơn hàng trên hóa đơn                  ${giam_gia}
-    Kiểm tra tổng giá của đơn hàng trên hóa đơn                  ${tong_cong}
-    Kiểm tra số tiền khách đã trả của đơn hàng trên hóa đơn      0
-
 Tìm hoá đơn lỗi trên popup Sync hoá đơn
     [Arguments]    ${invoice_code}
     Mở popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
@@ -317,7 +210,7 @@ Teardown cho tạo hoá đơn
     [Arguments]    ${ma_dh_kv}    ${ma_hd_kv}
     Delete invoice by invoice code    ${ma_hd_kv}
     Delete order frm Order code    ${ma_dh_kv}
-    close browser
+    close all browsers
 
 Chờ đến khi hóa đơn thay đổi trạng thái
     [Arguments]    ${ma_hd_kv}     ${trang_thai}
@@ -391,6 +284,7 @@ Kiểm tra liên kết hàng hoá giữa sàn và KV
 
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
+    ${retry}    evaluate    ${retry}+1
     Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert order exist succeed    ${ma_dh_kv}
 
 Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV

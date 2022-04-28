@@ -52,9 +52,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     [Teardown]    Run keywords
     ...     Log skip test condition
     ...     AND
-    ...     Delete order frm Order code       ${ma_dh_kv}
-    ...     AND
-    ...     Close browser
+    ...     close all browsers
 
 [Shopee] Huỷ đơn đặt hàng cho hàng hóa thường
     [Tags]    KOL-1670   shopee    system    dev   quick
@@ -67,7 +65,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     Kiểm tra liên kết hàng hoá giữa sàn và KV                       ${list_ten_san_pham_tren_san}    ${list_ten_san_pham_tren_kv}
     Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}   ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_ban_san_pham}
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
-    Update order status cancelled Shopee thr API                    ${shopee_shop}   ${ma_dh}    CANCELLED  LOGISTICS_READY
+    Hủy đơn đặt hàng trên shopee
     Chờ đến khi đơn hàng hủy thành công                             ${ma_dh_kv}
     Đi đến trang 'đặt hàng'
     Chọn filter 'Đã hủy'
@@ -76,9 +74,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     [Teardown]    Run keywords
     ...     Log skip test condition
     ...     AND
-    ...     Delete order frm Order code       ${ma_dh_kv}
-    ...     AND
-    ...     Close browser
+    ...     close all browsers
 
 [Shopee] Tạo hóa đơn cho hàng hóa thường có trạng thái COMPLETED - LOGISTICS_DELIVERY_DONE
     [Tags]    KOL-1647   shopee   smoke   dev   system
@@ -109,7 +105,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     [Teardown]    Run keywords
     ...     Log skip test condition
     ...     AND
-    ...     Close browser
+    ...     close all browsers
 
 [Shopee] Tạo hóa đơn cho hàng hóa thường có trạng thái CANCELLED - LOGISTICS_DELIVERY_FAILED
     [Tags]   KOL-1672   shopee   system    quick
@@ -140,7 +136,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     [Teardown]    Run keywords
     ...     Log skip test condition
     ...     AND
-    ...     Close browser
+    ...     close all browsers
 
 [Shopee] Tạo hóa đơn cho hàng hóa thường có trạng thái TO_CONFIRM_RECEIVE - LOGISTICS_DELIVERY_DONE
     [Tags]    shopee   system    quick
@@ -168,12 +164,12 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     [Teardown]    Run keywords
     ...     Log skip test condition
     ...     AND
-    ...     Close browser
+    ...     close all browsers
 
 [Shopee] Đồng bộ đơn hàng thành công qua danh sách lỗi
     [Documentation]    case1: Hàng hóa chưa được liên kết     expect: 1: Đơn hiển thị trong DS đơn lỗi
     ...    case2: liên kết hàng hoá với hàng trên KV      expect: đơn được đồng bộ thành công qua danh sách lỗi
-    [Tags]    KOL-1673     shopee      quick         song_chet_dev
+    [Tags]    KOL-1673     shopee      quick    smoke
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     #case 1
     Đi đến 'Thiết lập cửa hàng'
@@ -203,11 +199,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     [Teardown]    run keywords
     ...     Log skip test condition
     ...     AND
-    ...     Xoá liên kết hàng hoá    ${ten_san_pham_tren_san_oder_erorr}
-    ...     AND
-    ...     Delete order frm Order code    ${ma_dh_kv}
-    ...     AND
-    ...     Close browser
+    ...     close all browsers
 
 *** Keywords ***
 Thay đổi trạng thái hóa đơn
@@ -253,10 +245,12 @@ Kiểm tra thông tin hóa đơn trên Kiotviet
 
 Chờ đến khi hoá đơn được tạo thành công
     [Arguments]    ${ma_hd_kv}
+    ${retry}    evaluate    ${retry}+1
     Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Kiểm tra hoá đơn tạo thành công    ${ma_hd_kv}
 
 Chờ đến khi đơn hàng thay đổi trạng thái
     [Arguments]    ${ma_dh_kv}     ${trang_thai}=4
+    ${retry}    evaluate    ${retry}+1
     Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert values by status    ${ma_dh_kv}     ${trang_thai}
 
 Chờ đến khi hóa đơn thay đổi trạng thái
@@ -291,10 +285,12 @@ Kiểm tra liên kết hàng hoá giữa sàn và KV
 
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
+    ${retry}    evaluate    ${retry}+1
     Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert order exist succeed    ${ma_dh_kv}
 
 Chờ đến khi đơn hàng hủy thành công
     [Arguments]    ${ma_dh_kv}     ${trang_thai}=4
+    ${retry}    evaluate    ${retry}+1
     Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert values by status    ${ma_dh_kv}     4
 
 Kiểm tra thông tin đơn hàng trên Kiotviet
@@ -359,6 +355,10 @@ Tạo đơn đặt hàng trên sàn shopee
     set test variable   ${dia_chi}      ${dia_chi}
     set test variable   ${phuong_xa}    ${phuong_xa}
     log to console     Check mã đơn hàng ${ma_dh_kv}
+    Call shopee webhook create order    ${get_ma_dh_shopee}    READY_TO_SHIP
+
+Hủy đơn đặt hàng trên shopee
+    Call shopee webhook create order    ${ma_dh}    CANCELLED
 
 Tìm kiếm đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, Lazada, Shopee, Sendo
     [Arguments]    ${ma_dh_kv}    ${item_id}

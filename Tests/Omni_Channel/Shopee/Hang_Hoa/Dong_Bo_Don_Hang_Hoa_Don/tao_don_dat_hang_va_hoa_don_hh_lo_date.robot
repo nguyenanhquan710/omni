@@ -56,7 +56,7 @@ ${ten_san_pham_tren_san_case_lodate}                    Sữa rửa mặt 146887
     ...     AND
     ...     Delete order frm Order code       ${ma_dh_kv}
     ...     AND
-    ...     Close browser
+    ...     close all browsers
 
 [Shopee] Huỷ đơn đặt hàng với hàng Lodate
     [Tags]    KOL-1685   shopee   system   dev
@@ -70,7 +70,7 @@ ${ten_san_pham_tren_san_case_lodate}                    Sữa rửa mặt 146887
     Kiểm tra liên kết hàng hoá giữa sàn và KV                                       ${ten_san_pham_tren_san_case_lodate}    ${list_ten_san_pham_tren_kv_case_lodate}[0]
     Tạo đơn đặt hàng trên sàn shopee                                                ${shopee_shop}     ${list_sku_san_pham_tren_san_case_lodate}     ${list_so_luong_san_pham_case_lodate}    ${list_don_gia_san_pham_case_lodate}
     Chờ đến khi đơn hàng tạo thành công                                             ${ma_dh_kv}
-    Update order status cancelled Shopee thr API                                    ${shopee_shop}   ${ma_dh}    CANCELLED  LOGISTICS_READY
+    Hủy đơn đặt hàng trên shopee
     Chờ đến khi đơn hàng hủy thành công                                             ${ma_dh_kv}
     Đi đến trang 'đặt hàng'
     Chọn filter 'Đã hủy'
@@ -88,7 +88,7 @@ ${ten_san_pham_tren_san_case_lodate}                    Sữa rửa mặt 146887
     ...     AND
     ...     Delete order frm Order code       ${ma_dh_kv}
     ...     AND
-    ...     Close browser
+    ...     close all browsers
 
 [Shopee] Tạo hoá đơn với hàng lodate trạng thái Shipped -To confirm receive - Complete
     [Documentation]    TẠO hoá đơn khi bật chức năng tự động chọn hàng lô date khi tạo hoá đơn, hoá đơn được tạo sẽ vào danh sách đơn thành công
@@ -142,6 +142,7 @@ ${ten_san_pham_tren_san_case_lodate}                    Sữa rửa mặt 146887
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                      ${shopee_shop}
     Bật tính năng đồng bộ đơn hàng
+    Click bật chức năng 'xác nhận vận đơn chuyển hoàn'
     Click bật chức năng tự động chọn hàng lô date khi tạo hoá đơn
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Kiểm tra liên kết hàng hoá giữa sàn và KV                                   ${ten_san_pham_tren_san_case_lodate}    ${list_ten_san_pham_tren_kv_case_lodate}[0]
@@ -320,6 +321,7 @@ Kiểm tra nội dung thông tin tạo đơn trên lịch sử thao tác
 
 Chờ đến khi đơn hàng hủy thành công
     [Arguments]    ${ma_dh_kv}     ${trang_thai}=4
+    ${retry}    evaluate    ${retry}+1
     Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert values by status    ${ma_dh_kv}     4
 
 Kiểm tra thông tin hoá đơn trên Kiotviet
@@ -427,6 +429,7 @@ Kiểm tra liên kết hàng hoá giữa sàn và KV
 
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
+    ${retry}    evaluate    ${retry}+1
     Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert order exist succeed    ${ma_dh_kv}
 
 Tạo đơn đặt hàng trên sàn shopee
@@ -450,3 +453,7 @@ Tạo đơn đặt hàng trên sàn shopee
     set test variable   ${phuong_xa}    ${phuong_xa}
     set test variable   ${ma_hd_kv}     HDSPE_${get_ma_dh_shopee}
     log to console     Check mã đơn hàng ${ma_dh_kv}
+    Call shopee webhook create order    ${get_ma_dh_shopee}    READY_TO_SHIP
+
+Hủy đơn đặt hàng trên shopee
+    Call shopee webhook create order    ${ma_dh}    CANCELLED

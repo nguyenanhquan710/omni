@@ -26,11 +26,14 @@ Nhập 'Mật khẩu'
     Wait until page finish loading
     wait until element is visible    ${label_tong_quan}        30s
     Wait until page finish loading
+    Tắt quảng cáo
+
+Tắt quảng cáo
     run keyword and ignore error    wait element and click     ${button_xem_ngay}
     Wait until page finish loading
-#    ${check}    ${none}    run keyword and ignore error      wait element and click      ${popup_quang_cao}
-#    run keyword if      '${check}'=='PASS'    execute javascript click on element by xpath     ${button_close_qc}
-#    Wait until page finish loading
+    ${check}    ${none}    run keyword and ignore error      wait element and click      ${popup_quang_cao}
+    run keyword if      '${check}'=='PASS'    execute javascript click on element by xpath     ${button_close_qc}
+    Wait until page finish loading
 
 Click đăng xuất tài khoản
     Wait Element And Click      ${button_nguoi_dung}
