@@ -65,7 +65,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     Kiểm tra liên kết hàng hoá giữa sàn và KV                       ${list_ten_san_pham_tren_san}    ${list_ten_san_pham_tren_kv}
     Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}   ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_ban_san_pham}
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
-    Hủy đơn đặt hàng trên shopee
+    Update order status cancelled Shopee thr API                    ${shopee_shop}   ${ma_dh}    CANCELLED
     Chờ đến khi đơn hàng hủy thành công                             ${ma_dh_kv}
     Đi đến trang 'đặt hàng'
     Chọn filter 'Đã hủy'
