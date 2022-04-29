@@ -28,7 +28,7 @@ ${lazada_api_shop_id}       200165964007
 
 #Tiki Shop
 ${tiki_api_endpoint}        https://api.tiki.vn
-${tiki_bearer_token}        0MEFt6cLrZDfs1m7IYaqZBmDEVTnvzkTc5eBqXw4yy0.OgY6Hly87EYtKAh1O0yf92zqF7PO7nC550p53CHUNlo
+${tiki_bearer_token}        gTqHekuxGc-huj71uIRmjx13yjKWIFsxePhWOyGWoCM.lzkGCvI0yXMkwOA9TpMKB_1JhpHbMWuTBjI_VkCERD0
 ${tiki_shop}                KiotViet
 
 #Sendo Shop
@@ -38,6 +38,7 @@ ${sendo_secret_key}         1d16c82e0ad94938ba5f31d2c49ae051
 ${sendo_shop}               KiotvietTest
 
 #Api
+${KV_API_URL}               https://kvpos.com:59924
 ${API_URL}                  https://autotmdt01.kvpos.com:59924/api
 ${BRANCH_ID}                2911
 ${LATESTBRANCH}             LatestBranch_384313_140323
