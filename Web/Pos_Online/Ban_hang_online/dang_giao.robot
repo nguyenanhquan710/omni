@@ -14,6 +14,7 @@ Kiểm tra đơn hàng ở trong DS 'Đang giao'
         Đi đến trang 'Đang giao' Pos Online
         ${check}    run keyword and return status    page should contain element    //span[contains(text(),'${order_sn}')]
         run keyword if    '${check}'=='True'    exit for loop
+        sleep    ${retry_interval}
     END
     page should contain element    //span[contains(text(),'${order_sn}')]
 
