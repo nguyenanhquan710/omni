@@ -7,6 +7,7 @@ Resource           ../../../Web/Pos_Online/Ban_hang_online/dang_giao.robot
 Resource           ../../../Web/Pos_Online/Ban_hang_online/don_huy.robot
 Resource           ../../../Api/Pos_Online/api_tiki.robot
 Resource           ../../../Api/api_tiki.robot
+Resource           ../../../Web/KiotViet/Thiet_Lap/quan_ly_nguoi_dung.robot
 Library            DateTime
 
 Suite Setup        Get BearerToken as suite variable    admin
@@ -125,6 +126,27 @@ Suite Setup        Get BearerToken as suite variable    admin
     Xác nhận hết hàng đơn Tiki
     Kiểm tra đơn hàng không ở trong DS 'Chưa xử lý'        ${order_sn}
   # Kiểm tra đơn hàng ở trong DS 'Đơn hủy'                 ${order_sn}     #chưa làm đồng bộ tiki về tab đã hủy
+    [Teardown]    close all browsers
+
+[Tiki] Check user không có quyền xác nhận hết hàng đơn Tiki
+    [Documentation]     Tạo Đơn hàng dropship trên sàn TIKI có trạng thái "Statuses = queueing ". Đăng nhập user không có quyền Giao dịch > Hóa đơn > Xóa
+     ...                EXPECT: click "Xác nhận đơn" ẩn button "hết hàng"
+    [Tags]           	KOL-7257    dev      pos        tiki
+    Tạo đơn hàng tiki trên posonline             ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
+    ...    ${so_luong_sp_tiki}     dropship      queueing
+    Đăng nhập quản lý trên Kiotviet                        ${web_url}    ${account}    ${password}
+    Tạo người dùng mới         Nguyễn Thị An       Annt
+    Đi đến 'Quản lý người dùng'
+    Tìm kiếm tên đăng nhập hoặc người dùng         ${new_user}
+    Click Phân Quyền
+    Click phân quyền cho Giao dịch - Hóa đơn
+    Tich chọn tắt chức năng trong Giao dịch - Hóa đơn       Xóa
+    Lưu cập nhật cho phân quyền
+    Click đăng xuất tài khoản
+    Đăng nhập tài khoản mới            ${new_user}       ${password}
+    Đi đến trang 'Chưa xử lý' Pos Online
+    Tìm kiếm đơn hàng                                      ${order_sn}
+    Check user không có quyền xác nhận hết hàng tiki
     [Teardown]    close all browsers
 
 [Tiki] Xác nhận còn hàng đơn seller_delivery Tiki

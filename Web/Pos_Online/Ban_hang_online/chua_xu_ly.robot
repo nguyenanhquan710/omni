@@ -132,6 +132,10 @@ Kiểm tra cột trạng thái đơn
     ${date}    Convert Date       ${get_available_confirm_sla}    result_format=%d/%m/%Y %H:%M:%S
     page should contain element    //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//h5[contains(text(),'Xác nhận/giao hàng trước ${date}')]
 
+Check user không có quyền xác nhận hết hàng tiki
+    Wait Element And Click     ${button_xac_nhan_don}
+    wait until page finish loading
+    page should not contain element     ${radio_button_het_hang_tiki}
 
 Xác nhận còn hàng đơn Tiki
     Wait Element And Click    ${button_xac_nhan_don}
