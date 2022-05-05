@@ -26,7 +26,7 @@ Suite Setup        Get BearerToken as suite variable    admin
     [Documentation]   Tạo Đơn hàng mô hình dropship trên sàn TIKI có trạng thái "Statuses = queueing "
     ...               EXPECT: Đơn hàng  đồng bộ về trong DS " chưa xử lý " và phương thức vận chuyển = Giao từ nhà bán
     [Tags]            	KOL-6812     dev    pos     tiki
-    Tạo đơn hàng tiki trên posonline             ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
+    Tạo đơn hàng tiki trên posonline             ${tiki_shop}      ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
     ...    ${so_luong_sp_tiki}     dropship      queueing
     Đăng nhập quản lý trên Kiotviet              ${web_url}    ${account}    ${password}
     Đi đến trang 'Chưa xử lý' Pos Online
@@ -97,6 +97,7 @@ Suite Setup        Get BearerToken as suite variable    admin
     Kiểm tra số lượng sản phẩm trong đơn Tiki              ${order_sn}
     Get thông tin đơn hàng Posonline Tiki qua API                  ${Tiki_shop}       ${order_sn}
     Verify hiển thị đúng ngày đặt hàng của đơn hàng Tiki trên sàn       ${get_created_at}
+    Kiểm tra cột trạng thái đơn                            ${order_sn}     ${get_available_confirm_sla}
     [Teardown]    close all browsers
 
 [Tiki] Xác nhận còn hàng đơn dropship Tiki
@@ -195,7 +196,7 @@ Suite Setup        Get BearerToken as suite variable    admin
     [Documentation]    Tạo Đơn hàng mô hình dropship trên sàn TIKI có trạng thái "Statuses = picking "
     ...                EXPECT: Đơn hàng  đồng bộ về trong DS " đã xử lý " và trạng thái đơn chưa sẵn sàng giao
     [Tags]             KOL-7014       dev      pos      tiki
-    Tạo đơn hàng tiki trên posonline              ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
+    Tạo đơn hàng tiki trên posonline               ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
     ...    ${so_luong_sp_tiki}      dropship       picking
     Đăng nhập quản lý trên Kiotviet                        ${web_url}    ${account}    ${password}
     Đi đến trang 'Đã xử lý' Pos Online

@@ -126,6 +126,13 @@ Verify hiển thị đúng ngày đặt hàng của đơn hàng Tiki trên sàn
     ${order_time}     get text    ${xpath_ngay_dat}
     should be equal   ${date}      ${order_time}
 
+Kiểm tra cột trạng thái đơn
+    [Arguments]     ${order_sn}     ${get_available_confirm_sla}
+    page should contain element    //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//div[contains(text(),'Chờ xác nhận')]
+    ${date}    Convert Date       ${get_available_confirm_sla}    result_format=%d/%m/%Y %H:%M:%S
+    page should contain element    //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//h5[contains(text(),'Xác nhận/giao hàng trước ${date}')]
+
+
 Xác nhận còn hàng đơn Tiki
     Wait Element And Click    ${button_xac_nhan_don}
     wait until page finish loading
@@ -146,6 +153,7 @@ Xác nhận còn hàng hàng loạt đơn tiki
     Wait for element to appear on page     ${popup_xac_nhan_giao_hang_loat}
     Wait Element And Click      ${button_xac_nhan}
     Wait for text to appear on page    Xác nhận đơn ${length} đơn hàng thành công.
+    Wait Element And Click      ${button_dong_popup}
 
 Xác nhận hết hàng hàng loạt đơn tiki
     [Arguments]    ${danh_sach_order_sn}
@@ -155,6 +163,7 @@ Xác nhận hết hàng hàng loạt đơn tiki
     wait element and click       ${radio_button_het_hang_tiki}
     Wait Element And Click       ${button_xac_nhan}
     Wait for text to appear on page    Xác nhận đơn ${length} đơn hàng thành công.
+    Wait Element And Click      ${button_dong_popup}
 
 Check chọn đơn hàng
     [Arguments]    ${danh_sach_order_sn}
@@ -178,6 +187,8 @@ ${option_het_hang}                      //li[text()='Hết hàng']
 ${button_xem_them}                      //h5[text()=' Xem thêm ']
 ${button_thu_gon}                       //h5[text()=' Thu gọn ']
 ${xpath_ngay_dat}                       //div[@class='cell-order-date']
+${xpath_ngay_xac_nhan_giao}
 ${radio_button_het_hang_tiki}           //span[contains(text(),'Hết hàng')]
 ${button_nhan_don}                      //a[contains(text(),'Nhận đơn')]
 ${popup_xac_nhan_giao_hang_loat}        //h3[contains(text(),'Giao hàng loạt')]
+${button_dong_popup}                    //button[contains(text(),'Đóng')]

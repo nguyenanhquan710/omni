@@ -6,7 +6,6 @@ Library           StringFormat
 Library           ../../Common/Lib/authorize.py
 *** Variables ***
 ${endpoint_tiki_tool}                   https://kvpos.com:53030
-${Tiki_shop}                            Tiki Marketplace Test 3
 ${endpoit_create_order_tiki}            /mock/orders
 
 *** Keywords ***
@@ -70,5 +69,6 @@ Get thông tin đơn hàng Posonline Tiki qua API
     ${get_created_at}    get value from json       ${resp.json()}       $..created_at
     ${get_created_at}=   Evaluate     "".join([str(char) for char in ${get_created_at}])
     set test variable      ${get_created_at}       ${get_created_at}
-
+    ${get_available_confirm_sla}    Get data from response json    ${resp.json()}       $..available_confirm_sla
+    set test variable      ${get_available_confirm_sla}     ${get_available_confirm_sla}
 
