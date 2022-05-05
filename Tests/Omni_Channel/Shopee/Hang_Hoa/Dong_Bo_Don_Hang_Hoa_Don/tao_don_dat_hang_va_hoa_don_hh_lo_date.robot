@@ -70,7 +70,7 @@ ${ten_san_pham_tren_san_case_lodate}                    Sữa rửa mặt 146887
     Kiểm tra liên kết hàng hoá giữa sàn và KV                                       ${ten_san_pham_tren_san_case_lodate}    ${list_ten_san_pham_tren_kv_case_lodate}[0]
     Tạo đơn đặt hàng trên sàn shopee                                                ${shopee_shop}     ${list_sku_san_pham_tren_san_case_lodate}     ${list_so_luong_san_pham_case_lodate}    ${list_don_gia_san_pham_case_lodate}
     Chờ đến khi đơn hàng tạo thành công                                             ${ma_dh_kv}
-    Hủy đơn đặt hàng trên shopee
+    Update order status cancelled Shopee thr API                                    ${shopee_shop}   ${ma_dh}    CANCELLED
     Chờ đến khi đơn hàng hủy thành công                                             ${ma_dh_kv}
     Đi đến trang 'đặt hàng'
     Chọn filter 'Đã hủy'
