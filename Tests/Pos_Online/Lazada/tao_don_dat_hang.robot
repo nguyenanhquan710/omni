@@ -160,7 +160,7 @@ ${button_tu_van_popup_qc}       //button[text()='Tôi cần tư vấn thêm']
     Tạo đơn đặt hàng sàn lazada trên KV pos                     ${lazada_api_shop_id_chi_nhanh_A}       ready_to_ship
     Đi đến trang 'Đã xử lý' Pos Online
     Lọc trạng thái giao hàng trên tab đã xủ lý                  Đã sẵn sàng giao
-    Kiểm tra đơn hàng đã ở trên trang                           ${order_id}
+    Kiểm tra đơn hàng không ở trên trang                        ${order_id}
     [Teardown]    close all browsers
 
 [Lazada] Kiểm tra phân quyền cho User không xem được đơn hàng của 2 kết nối lazada
@@ -204,7 +204,7 @@ ${button_tu_van_popup_qc}       //button[text()='Tôi cần tư vấn thêm']
     Tạo đơn hàng lazada và chờ đến khi đơn hàng tạo thành công              ${lazada_api_shop_id_chi_nhanh_A}      ready_to_ship
     Đi đến trang 'Đã xử lý' Pos Online
     Lọc trạng thái giao hàng trên tab đã xủ lý                              Đã sẵn sàng giao
-    Kiểm tra đơn hàng đã ở trên trang                                       ${order_id}
+    Kiểm tra đơn hàng không ở trên trang                                    ${order_id}
     close all browsers
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}      ${account}    ${password}
     Đi đến 'Quản lý người dùng'
@@ -243,11 +243,13 @@ Kiểm tra đơn hàng đã ở trên trang
         run keyword if      '${i}'!='0'    reload page
         ${check}    run keyword and return status      page should contain element      //span[contains(text(),'${ma_don_hang}')]
         exit for loop if     ${check}
-        sleep      5s
+        sleep      ${retry_interval}
         run keyword if      '${i}'=='3'    FAIL      '${ma_don_hang}' chưa tồn tại trên trang
     END
 
-
+Kiểm tra đơn hàng không ở trên trang
+    [Arguments]    ${ma_don_hang}
+    page should not contain element      //span[contains(text(),'${ma_don_hang}')]
 
 
 
