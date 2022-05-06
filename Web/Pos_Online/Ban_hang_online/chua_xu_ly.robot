@@ -91,6 +91,10 @@ Veriry hiển thị đúng đơn vị vận chuyển lazada
     END
     page should contain element    //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//div[contains(text(),'${get_shipping_carrier}')]
 
+Kiểm tra thông tin khách hàng trong đơn
+    [Arguments]      ${order_sn}      ${get_ten_KH}
+    page should contain element     //span[contains(text(),'${order_sn}')]/../..//div[contains(text(),'${get_ten_KH}')]
+
 Kiểm tra cột tổng đơn hàng Tiki
    [Arguments]     ${order_sn}
     FOR    ${i}    IN RANGE     3

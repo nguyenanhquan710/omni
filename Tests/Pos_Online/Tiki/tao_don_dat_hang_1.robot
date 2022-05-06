@@ -96,7 +96,7 @@ Suite Setup        Get BearerToken as suite variable    admin
     Tìm kiếm đơn hàng                                      ${order_sn}
     Kiểm tra cột tổng đơn hàng Tiki                        ${order_sn}
     Kiểm tra số lượng sản phẩm trong đơn Tiki              ${order_sn}
-    Get thông tin đơn hàng Posonline Tiki qua API                  ${Tiki_shop}       ${order_sn}
+    Get thông tin đơn hàng Posonline Tiki qua API                 ${Tiki_shop}       ${order_sn}
     Verify hiển thị đúng ngày đặt hàng của đơn hàng Tiki trên sàn       ${get_created_at}
     Kiểm tra cột trạng thái đơn                            ${order_sn}     ${get_available_confirm_sla}
     [Teardown]    close all browsers
