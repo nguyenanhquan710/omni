@@ -8,13 +8,20 @@ Resource        chua_xu_ly.robot
     wait until page finish loading
     Đóng popup thông báo mở facebook fanpage
 
+Tìm kiếm đơn hàng trong tab 'Đang giao'
+    [Arguments]      ${order_sn}
+    Wait Element And Input Text     ${textbox_tim_kiem_dh}      ${order_sn}
+    ${check}    run keyword and return status      wait until element is visible     //span[text()='Mã đơn hàng ${order_sn}']
+    run keyword if     '${check}'=='False'      fail      Không tìm thấy mã đơn hàng '${order_sn}'
+
 Kiểm tra đơn hàng ở trong DS 'Đang giao'
     [Arguments]    ${order_sn}
     FOR    ${i}     IN RANGE    3
         Đi đến trang 'Đang giao' Pos Online
-        ${check}    run keyword and return status    page should contain element    //span[contains(text(),'${order_sn}')]
-        run keyword if    '${check}'=='True'    exit for loop
-        sleep    ${retry_interval}
+        ${check}    run keyword and return status    Tìm kiếm đơn hàng trong tab 'Đang giao'      ${order_sn}
+        exit for loop if    ${check}
+        run keyword if     '${check}'=='fail'     fail       Đơn hàng '${order_sn}' không nằm trong DS 'đang giao'
+        sleep      ${retry_interval}
     END
     page should contain element    //span[contains(text(),'${order_sn}')]
 
@@ -70,3 +77,4 @@ ${url_dang_giao}                        ${URL}/posonline/#/order/shipping
 ${button_thong_tin_van_chuyen}          //a[contains(text(),'Thông tin vận chuyển')]
 ${url_da_giao}                          ${URL}/posonline/#/order/completed
 ${url_don_huy}                          ${URL}/posonline/#/order/cancellation
+${textbox_tim_kiem_dh}                  //input[@placeholder='Tìm kiếm đơn hàng']

@@ -16,6 +16,13 @@ Lọc theo trạng thái giao hàng
     click element    ${button_loc_tt_giao}
     wait element and click    //li[text()='${trang_thai_giao}']
 
+Lọc theo trạng thái in phiếu giao
+    [Documentation]    trạng thái: Chưa in phiếu giao và Đã in phiếu giao
+    [Arguments]    ${trang_thai_in}
+    wait element and click     ${dropdown_loc_tt_in}
+    wait element and click     //li[text()='${trang_thai_in}']
+    wait until page finish loading
+
 Chọn đơn hàng đầu tiên trong danh sách
     Wait Element And Click                      ${td_don_hang_dau_tien_not_click}
     ${ma_dh}    wait element and get text       ${label_ma_dh_dau_tien}
@@ -37,8 +44,9 @@ Kiểm tra đơn hàng ở trong DS 'Đã xử lý'
     [Arguments]    ${order_sn}
     FOR    ${i}     IN RANGE    3
         Đi đến trang 'Đã xử lý' Pos Online
-        ${check}    run keyword and return status    page should contain element    //span[contains(text(),'${order_sn}')]
-        exit for loop if    '${check}'=='True'
+        ${check}    run keyword and return status    Tìm kiếm đơn hàng tab đã xử lý    ${order_sn}
+        exit for loop if     ${check}
+        run keyword if      '${i}'=='2'    fail      Đơn hàng '${order_sn}' không nằm trong DS 'đã xử lý'
         sleep      ${retry_interval}
     END
     page should contain element    //span[contains(text(),'${order_sn}')]
@@ -103,20 +111,44 @@ Thao tác sẵn sàng giao
 Thao tác click in phiếu giao
      [Arguments]    ${order_sn}
      Wait element and click      //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//a[contains(text(),'In phiếu giao')]
+     Wait until page finish loading
 
 Check thao tác in phiếu danh sách sản phẩm và in nhãn vận chuyển
     Wait for text to appear on page      In phiếu giao hàng
     Wait Element And Click               ${button_xac_nhan_in}
+    Wait until page finish loading
 
 Check thao tác in phiếu danh sách sản phẩm
-    Wait for text to appear on page      In phiếu giao hàng
-    Wait Element And Click               ${option_nhan_van_chuyen}
-    Wait Element And Click               ${button_xac_nhan_in}
+    Wait for text to appear on page        In phiếu giao hàng
+    Wait Element And Click                 ${option_nhan_van_chuyen}
+    Wait Element And Click                 ${button_xac_nhan_in}
+    Wait until page finish loading
 
 Check thao tác in nhãn vận chuyển
     Wait for text to appear on page      In phiếu giao hàng
     Wait Element And Click               ${option_phieu_danh_sach_san_pham}
     Wait Element And Click               ${button_xac_nhan_in}
+    Wait until page finish loading
+
+Kiểm tra kết quả in phiếu giao TIKI
+     @{windows}       get window handles
+     log     ${windows}
+     ${numwindows}    get length     ${windows}
+     should be true     ${numwindows} > 1
+     FOR    ${i}     IN RANGE     1    ${numwindows}
+         switch window       ${windows}[${i}]
+         ${URL}     get location
+         should be equal as strings    ${URL}   https://salt.tikicdn.com/ts/print/2d/b8/23/d6883947bcd1acb9ae5c78927ce373e3.pdf
+#         Wait for location to apper on page     https://salt.tikicdn.com/ts/print/2d/b8/23/d6883947bcd1acb9ae5c78927ce373e3.pdf
+     END
+
+Kiểm tra trạng thái in là Đã in phiếu giao
+    [Arguments]      ${trang_thai_in}     ${order_sn}
+    @{windows}       get window handles
+    switch window       ${windows}[0]
+    Lọc theo trạng thái in phiếu giao      ${trang_thai_in}
+    Tìm kiếm đơn hàng tab đã xử lý         ${order_sn}
+    page should contain element            //span[contains(text(),'${order_sn}')]
 
 *** Variables ***
 ${url_da_xu_ly}                         ${URL}/posonline/#/order/resolved
@@ -134,4 +166,4 @@ ${option_nhan_van_chuyen}               //span[contains(text(),'Nhãn vận chuy
 ${option_phieu_danh_sach_san_pham}      //span[contains(text(),'Phiếu danh sách sản phẩm')]
 ${button_xac_nhan_in}                   //button[contains(text(),'Xác nhận')]
 ${button_huy_bo_in}                     //button[contains(text(),'Huỷ bỏ')]
-
+${dropdown_loc_tt_in}                   (//span[@class="k-input"])[2]

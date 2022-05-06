@@ -250,6 +250,10 @@ Wait for text not to appear on page
     [Documentation]     Try to wait for selected text not to appear with the total timeout of ${timeout}
     wait until page does not contain        ${text}    ${timeout}
 
+Wait for location to apper on page
+    [Arguments]    ${URL}    ${timeout}=30
+    wait until location contains           ${URL}      ${timeout}
+
 Input text into textbox
     [Arguments]    ${textbox_loc}    ${text}
     [Documentation]    Input text then save the text to use later

@@ -9,6 +9,7 @@ Resource           ../../../Web/Pos_Online/Ban_hang_online/don_huy.robot
 Resource           ../../../Web/Pos_Online/Ban_hang_online/tra_hang_hoan_tien.robot
 Resource           ../../../Api/Pos_Online/api_tiki.robot
 Resource           ../../../Api/api_tiki.robot
+Resource           tao_don_dat_hang_1.robot
 Library            DateTime
 
 Suite Setup        Get BearerToken as suite variable    admin
@@ -47,10 +48,25 @@ Suite Setup        Get BearerToken as suite variable    admin
     Kiểm tra trạng thái đơn là đã sẵn sàng giao               ${order_sn}
     [Teardown]     close all browsers
 
-[Tiki] In phiếu giao hàng đơn dropship
-    [Documentation]    Tạo Đơn hàng mô hình dropship trên sàn TIKI có trạng thái "Statuses = "packaging" .Thao tác in phiếu giao hàng
-    ...                EXPECT: Hiển thị popup chọn thông tin in :in nhãn vận chuyển hoặc phiếu danh sách sản phẩm ,in thành công đơn hàng chuyển sang trạng thái đã in phiếu giao
-   # [Tags]             antest3     dev      pos     Tiki
+[Tiki] In phiếu danh sách sản phẩm và nhãn vận chuyển đơn dropship
+    [Documentation]    Tạo Đơn hàng mô hình dropship trên sàn TIKI có trạng thái "Statuses = "packaging" .Thao tác in phiếu giao hàng, chọn in phiếu danh sách sản phẩm và nhãn vận chuyển
+    ...                EXPECT:   in thành công đơn hàng chuyển sang trạng thái đã in phiếu giao
+    [Tags]             KOL-7139     dev      pos     tiki
+    Tạo đơn hàng tiki trên posonline              ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
+    ...    ${so_luong_sp_tiki}      dropship       packaging
+    Đăng nhập quản lý trên Kiotviet                        ${web_url}    ${account}    ${password}
+    Đi đến trang 'Đã xử lý' Pos Online
+    Tìm kiếm đơn hàng tab đã xử lý                ${order_sn}
+    Thao tác click in phiếu giao                  ${order_sn}
+    Check thao tác in phiếu danh sách sản phẩm và in nhãn vận chuyển
+    Kiểm tra kết quả in phiếu giao TIKI
+    Kiểm tra trạng thái in là Đã in phiếu giao     Đã in phiếu giao      ${order_sn}
+    [Teardown]     close all browsers
+
+[Tiki] In phiếu danh sách sản phẩm đơn dropship
+    [Documentation]    Tạo Đơn hàng mô hình dropship trên sàn TIKI có trạng thái "Statuses = "packaging" .Thao tác in phiếu giao hàng, chọn in danh sách sản phẩm
+    ...                EXPECT: in thành công đơn hàng chuyển sang trạng thái đã in phiếu giao
+    [Tags]             KOL-7137     dev      pos     tiki
     Tạo đơn hàng tiki trên posonline              ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
     ...    ${so_luong_sp_tiki}      dropship       packaging
     Đăng nhập quản lý trên Kiotviet                        ${web_url}    ${account}    ${password}
@@ -58,6 +74,81 @@ Suite Setup        Get BearerToken as suite variable    admin
     Tìm kiếm đơn hàng tab đã xử lý                ${order_sn}
     Thao tác click in phiếu giao                  ${order_sn}
     Check thao tác in phiếu danh sách sản phẩm
+    Kiểm tra kết quả in phiếu giao TIKI
+    Kiểm tra trạng thái in là Đã in phiếu giao     Đã in phiếu giao      ${order_sn}
+    [Teardown]     close all browsers
+
+[Tiki] In nhãn vận chuyển đơn dropship
+    [Documentation]    Tạo Đơn hàng mô hình dropship trên sàn TIKI có trạng thái "Statuses = "packaging" .Thao tác in phiếu giao hàng, chọn in nhãn vận chuyển
+    ...                EXPECT:   in thành công đơn hàng chuyển sang trạng thái đã in phiếu giao
+    [Tags]             	KOL-7138     dev      pos     tiki
+    Tạo đơn hàng tiki trên posonline              ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
+    ...    ${so_luong_sp_tiki}      dropship       packaging
+    Đăng nhập quản lý trên Kiotviet                        ${web_url}    ${account}    ${password}
+    Đi đến trang 'Đã xử lý' Pos Online
+    Tìm kiếm đơn hàng tab đã xử lý                ${order_sn}
+    Thao tác click in phiếu giao                  ${order_sn}
+    Check thao tác in nhãn vận chuyển
+    Kiểm tra kết quả in phiếu giao TIKI
+    Kiểm tra trạng thái in là Đã in phiếu giao     Đã in phiếu giao      ${order_sn}
+    [Teardown]     close all browsers
+
+[Tiki] In phiếu giao hàng đơn seller_delivery
+    [Documentation]    Tạo Đơn hàng mô hình seller_delivery trên sàn TIKI có trạng thái "Statuses = "packaging" .Thao tác in phiếu giao
+    ...                EXPECT:   in thành công đơn hàng chuyển sang trạng thái đã in phiếu giao
+    [Tags]             KOL-7140     dev      pos     tiki
+    Tạo đơn hàng tiki trên posonline              ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
+    ...    ${so_luong_sp_tiki}      seller_delivery       packaging
+    Đăng nhập quản lý trên Kiotviet                        ${web_url}    ${account}    ${password}
+    Đi đến trang 'Đã xử lý' Pos Online
+    Tìm kiếm đơn hàng tab đã xử lý                 ${order_sn}
+    Thao tác click in phiếu giao                   ${order_sn}
+    Kiểm tra kết quả in phiếu giao TIKI
+    Kiểm tra trạng thái in là Đã in phiếu giao     Đã in phiếu giao      ${order_sn}
+    [Teardown]     close all browsers
+
+[Tiki] Tạo đơn hàng trạng thái shipping đồng bộ về tab đang giao Tiki
+    [Documentation]   Tạo Đơn hàng mô hình seller_delivery trên sàn TIKI có trạng thái "Statuses = shipping  "
+    ...               EXPECT: Đơn hàng  đồng bộ về trong DS " Đang giao "
+    [Tags]            KOL-7145    dev     pos      tiki
+     Tạo đơn hàng tiki trên posonline              ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
+    ...    ${so_luong_sp_tiki}      seller_delivery       shipping
+    Đăng nhập quản lý trên Kiotviet                        ${web_url}    ${account}    ${password}
+    Đi đến trang 'Đang giao' Pos Online
+    Kiểm tra đơn hàng ở trong DS 'Đang giao'       ${order_sn}
+    [Teardown]     close all browsers
+
+[Tiki] Tạo đơn hàng trạng thái handover_to_partner đồng bộ về tab đang giao Tiki
+    [Documentation]   Tạo Đơn hàng mô hình dropship trên sàn TIKI có trạng thái "Statuses = handover_to_partner  "
+    ...               EXPECT: Đơn hàng  đồng bộ về trong DS " Đang giao "
+    [Tags]            KOL-7146    dev    pos      tiki
+     Tạo đơn hàng tiki trên posonline              ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
+    ...    ${so_luong_sp_tiki}      dropship       handover_to_partner
+    Đăng nhập quản lý trên Kiotviet                        ${web_url}    ${account}    ${password}
+    Đi đến trang 'Đang giao' Pos Online
+    Kiểm tra đơn hàng ở trong DS 'Đang giao'       ${order_sn}
+    [Teardown]     close all browsers
+
+[Tiki] Tạo đơn hàng trạng thái delivered đồng bộ về tab đã giao Tiki
+    [Documentation]   Tạo Đơn hàng mô hình seller_delivery trên sàn TIKI có trạng thái "Statuses = delivered  "
+    ...               EXPECT: Đơn hàng  đồng bộ về trong DS " Đã giao
+    [Tags]            KOL-7143    dev    pos   tiki
+     Tạo đơn hàng tiki trên posonline              ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
+    ...    ${so_luong_sp_tiki}      seller_delivery       delivered
+    Đăng nhập quản lý trên Kiotviet                        ${web_url}    ${account}    ${password}
+    Đi đến trang 'Đã giao' Pos Online
+    Kiểm tra đơn hàng ở trong DS 'Đã giao'        ${order_sn}
+    [Teardown]     close all browsers
+
+[Tiki] Tạo đơn hàng trạng thái complete đồng bộ về tab đã giao Tiki
+    [Documentation]   Tạo Đơn hàng mô hình dropship trên sàn TIKI có trạng thái "Statuses = complete  "
+    ...               EXPECT: Đơn hàng  đồng bộ về trong DS " Đã giao
+    [Tags]            KOL-7144    dev    pos     tiki
+     Tạo đơn hàng tiki trên posonline              ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
+    ...    ${so_luong_sp_tiki}      dropship        complete
+    Đăng nhập quản lý trên Kiotviet                        ${web_url}    ${account}    ${password}
+    Đi đến trang 'Đã giao' Pos Online
+    Kiểm tra đơn hàng ở trong DS 'Đã giao'        ${order_sn}
     [Teardown]     close all browsers
 
 *** Keywords ***
