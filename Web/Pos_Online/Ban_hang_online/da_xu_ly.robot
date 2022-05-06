@@ -137,7 +137,9 @@ Kiểm tra kết quả in phiếu giao TIKI
      should be true     ${numwindows} > 1
      FOR    ${i}     IN RANGE     1    ${numwindows}
          switch window       ${windows}[${i}]
-         Wait for location to apper on page     https://salt.tikicdn.com/ts/print/2d/b8/23/d6883947bcd1acb9ae5c78927ce373e3.pdf
+         ${URL}     get location
+         should be equal as strings    ${URL}   https://salt.tikicdn.com/ts/print/2d/b8/23/d6883947bcd1acb9ae5c78927ce373e3.pdf
+#         Wait for location to apper on page     https://salt.tikicdn.com/ts/print/2d/b8/23/d6883947bcd1acb9ae5c78927ce373e3.pdf
      END
 
 Kiểm tra trạng thái in là Đã in phiếu giao
