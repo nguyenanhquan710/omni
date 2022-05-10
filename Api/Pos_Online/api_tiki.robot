@@ -66,9 +66,9 @@ Get thông tin đơn hàng Posonline Tiki qua API
     log    ${resp.json()}
     log    ${resp.status_code}
     should be equal as strings     ${resp.status_code}      200
-    ${get_created_at}    get value from json       ${resp.json()}       $..created_at
-    ${get_created_at}=   Evaluate     "".join([str(char) for char in ${get_created_at}])
+    ${get_created_at}    Get data from response json       ${resp.json()}       $..created_at
     set test variable      ${get_created_at}       ${get_created_at}
     ${get_available_confirm_sla}    Get data from response json    ${resp.json()}       $..available_confirm_sla
     set test variable      ${get_available_confirm_sla}     ${get_available_confirm_sla}
-
+    ${get_ten_KH}                   Get data from response json     ${resp.json()}       $..full_name
+    set test variable      ${get_ten_KH}       ${get_ten_KH}

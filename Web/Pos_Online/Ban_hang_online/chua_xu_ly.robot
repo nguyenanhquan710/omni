@@ -91,6 +91,10 @@ Veriry hiển thị đúng đơn vị vận chuyển lazada
     END
     page should contain element    //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//div[contains(text(),'${get_shipping_carrier}')]
 
+Kiểm tra thông tin khách hàng trong đơn
+    [Arguments]      ${order_sn}      ${get_ten_KH}
+    page should contain element     //span[contains(text(),'${order_sn}')]/../..//div[contains(text(),'${get_ten_KH}')]
+
 Kiểm tra cột tổng đơn hàng Tiki
    [Arguments]     ${order_sn}
     FOR    ${i}    IN RANGE     3
@@ -132,6 +136,10 @@ Kiểm tra cột trạng thái đơn
     ${date}    Convert Date       ${get_available_confirm_sla}    result_format=%d/%m/%Y %H:%M:%S
     page should contain element    //span[contains(text(),'${order_sn}')]/ancestor::tr/following-sibling::tr[1]//h5[contains(text(),'Xác nhận/giao hàng trước ${date}')]
 
+Check user không có quyền xác nhận hết hàng tiki
+    Wait Element And Click     ${button_xac_nhan_don}
+    wait until page finish loading
+    page should not contain element     ${radio_button_het_hang_tiki}
 
 Xác nhận còn hàng đơn Tiki
     Wait Element And Click    ${button_xac_nhan_don}
