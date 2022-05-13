@@ -29,7 +29,7 @@ Test Teardown      Run keywords
     Kiểm tra đồng bộ tồn kho trên Shopee thông qua API
 
 [Shopee] Đồng bộ tồn trên shopee với hàng hóa có liên kết với nhiều hàng hóa trên sàn
-    [Tags]    omni        shopee   system   live   dev
+    [Tags]    omni        KOL-7693     shopee   system   live   dev
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
