@@ -12,7 +12,7 @@ Test Teardown      Run keywords
 
 *** Test Cases ***
 [Shopee] Đồng bộ giá bán trên shopee
-    [Tags]   KOL-1624  shopee   smoke   system   live    dev    quick   #important
+    [Tags]    omni       KOL-1624  shopee   smoke   system   live    dev    quick   #important
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
@@ -29,7 +29,7 @@ Test Teardown      Run keywords
     Kiểm tra đồng bộ giá trên Shopee thông qua API
 
 [Shopee] Thay đổi bảng giá đồng bộ trên shopee
-    [Tags]    shopee   system   live   dev
+    [Tags]    omni        shopee   system   live   dev
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
@@ -48,7 +48,7 @@ Test Teardown      Run keywords
     Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API
 
 [Shopee] Thêm hàng hóa vào bảng giá thiết lập
-    [Tags]    shopee   system   live   dev
+    [Tags]    omni        shopee   system   live   dev
     Đi đến 'Thiết lập giá'
     Xóa bộ lọc bảng giá                                                     Bảng giá chung
     Thêm bộ lọc bảng giá                                                    AutoPricebook
@@ -71,7 +71,7 @@ Test Teardown      Run keywords
     Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API
 
 [Shopee] Xóa hàng hóa khỏi bảng giá thiết lập
-    [Tags]    shopee   system   live   dev
+    [Tags]    omni        shopee   system   live   dev
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
@@ -90,7 +90,7 @@ Test Teardown      Run keywords
     Kiểm tra giá của hàng hóa không đồng bộ lên sàn
 
 [Shopee] Đồng bộ giá bán trên shopee với hàng hóa có liên kết với nhiều hàng hóa trên sàn
-    [Tags]    shopee   system   live   dev  #important
+    [Tags]    omni        shopee   system   live   dev  #important
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
@@ -108,7 +108,7 @@ Test Teardown      Run keywords
     Kiểm tra đồng bộ giá trên Shopee thông qua API
 
 [Shopee] Mở đồng bộ giá bán sau đó thêm hàng hóa vào bảng giá thiết lập với hàng hóa có liên kết với nhiều hàng hóa trên sàn
-    [Tags]    shopee   system   live   dev
+    [Tags]    omni        shopee   system   live   dev
     Đi đến 'Thiết lập giá'
     Xóa bộ lọc bảng giá                                                     Bảng giá chung
     Thêm bộ lọc bảng giá                                                    AutoPricebook
@@ -133,7 +133,7 @@ Test Teardown      Run keywords
     Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API
 
 [Shopee] Xóa hàng hóa khỏi bảng giá thiết lập với hàng hóa có liên kết với nhiều hàng hóa trên sàn
-    [Tags]    shopee   system   live   dev
+    [Tags]    omni        shopee   system   live   dev
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
@@ -154,7 +154,7 @@ Test Teardown      Run keywords
     Kiểm tra giá của hàng hóa không đồng bộ lên sàn
 
 [Shopee] Thêm hàng hóa vào bảng giá thiết lập với hàng hóa có liên kết với nhiều hàng hóa trên sàn rồi mở đồng bộ giá bán
-    [Tags]    shopee   system   live   dev
+    [Tags]    omni        shopee   system   live   dev
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}

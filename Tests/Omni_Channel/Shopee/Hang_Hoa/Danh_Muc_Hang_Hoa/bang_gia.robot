@@ -18,14 +18,14 @@ ${listbox_shopee_price_info}                    (//ul[@aria-live="polite"])[last
 *** Test Cases ***
 Check bảng giá trong dropdown-list được sắp xếp theo thứ tự alpha beta
     [Documentation]    skip do chưa làm được phần sort với unicode tren robot
-    [Tags]    KOL-5914    skip   #important
+    [Tags]    omni        KOL-5914    skip   #important
     Đăng nhập quản lý trên Kiotviet           ${web_url}    ${account}    ${password}
     Check mặc định hiển thị bảng giá chung
     Check dropdown-list sắp xếp theo thứ tự alpha beta
     [Teardown]    close all browsers
 
 Check export hàng hóa không thuộc bảng giá đang được chọn
-    [Tags]    KOL-5915   dev    system    #important
+    [Tags]    omni        KOL-5915   dev    system    #important
     Đăng nhập quản lý trên Kiotviet          ${web_url}    ${account}    ${password}
     Đi đến 'Danh mục'
     Lấy giá bán của sản phẩm                                  Hàng này thuộc bảng giá a
@@ -38,7 +38,7 @@ Check export hàng hóa không thuộc bảng giá đang được chọn
     [Teardown]    close all browsers
 
 Check case xóa bảng giá trong combobox
-    [Tags]    KOL-5916    dev    system
+    [Tags]    omni        KOL-5916    dev    system
     Đăng nhập quản lý trên Kiotviet          ${web_url}    ${account}    ${password}
     ${ten_bang_gia}     Thêm bảng giá
     Kiểm tra tồn tại tên bảng giá trong combobox        ${ten_bang_gia}
@@ -47,7 +47,7 @@ Check case xóa bảng giá trong combobox
     [Teardown]    close all browsers
 
 Check case sửa giá trị bảng giá
-    [Tags]    KOL-5917    dev    system
+    [Tags]    omni        KOL-5917    dev    system
     Đăng nhập quản lý trên Kiotviet         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập giá'
     Thêm bảng giá
@@ -55,7 +55,7 @@ Check case sửa giá trị bảng giá
     [Teardown]    close all browsers
 
 [Shopee] User không có quyền xem bảng giá
-    [Tags]     shopee    KOL-3744    dev    live
+    [Tags]    omni         shopee    KOL-3744    dev    live
     Tạo người dùng mới                                                     Hoàng Thị Sinh          userTestA
     #case 1 user không có quyền xem bản giá và không có quyền xuất file
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}      ${account}    ${password}
@@ -92,7 +92,7 @@ Check case sửa giá trị bảng giá
     [Teardown]     run keywords    xoá người dùng    ${new_user}    AND    close all browsers    AND    remove file    C:\\auto_download\\${file_name}
 
 [Shopee] User có quyền xem bảng giá
-    [Tags]    shopee    KOL-3745    dev    live
+    [Tags]    omni        shopee    KOL-3745    dev    live
     Tạo người dùng mới                                                     Hoàng Thị Sinh          userTestB
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     ##case 1 user có quyền xem bản giá
@@ -117,7 +117,7 @@ Check case sửa giá trị bảng giá
     [Teardown]     run keywords    xoá người dùng    ${new_user}    AND    close all browsers    AND    remove file    C:\\auto_download\\${file_name}
 
 [Shopee] Check export hàng hoá khi chọn bảng giá của chi nhánh khác và Sửa phạm vi bảng giá
-    [Tags]    shopee    KOL-3746    dev    live
+    [Tags]    omni        shopee    KOL-3746    dev    live
     Kiểm tra chi nhánh đã được tạo                                          Chi nhánh A
     Kiểm tra chi nhánh đã được tạo                                          Chi nhánh B
     Tạo bảng giá mới                                                        Bảng giá AT 1       Chi nhánh A
