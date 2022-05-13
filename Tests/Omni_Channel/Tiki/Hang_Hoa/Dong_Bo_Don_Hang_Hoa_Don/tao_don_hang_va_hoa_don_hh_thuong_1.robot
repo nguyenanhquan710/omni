@@ -24,7 +24,7 @@ Test Setup            Check test run condition
 
 [Tiki] Tạo đơn đặt hàng trên KV trạng thái processing
     [Documentation]     NOTE: yêu cầu sản phẩm trên sàn có liên kết với hàng hoá trên KV
-    [Tags]    omni          tiki    create_oder_TIKI_case2   system   smoke   dev
+    [Tags]    omni     	KOL-7750     tiki    create_oder_TIKI_case2   system   smoke   dev
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
@@ -48,7 +48,7 @@ Test Setup            Check test run condition
 
 [Tiki] Tạo đơn đặt hàng trên KV trạng thái queueing
     [Documentation]     NOTE: yêu cầu sản phẩm trên sàn có liên kết với hàng hoá trên KV
-    [Tags]    omni          tiki    create_oder_TIKI_case3     system      dev
+    [Tags]    omni     	KOL-7751     tiki    create_oder_TIKI_case3     system      dev
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
@@ -73,7 +73,7 @@ Test Setup            Check test run condition
 
 [Tiki] Huỷ đơn đặt hàng trên KV
     [Documentation]     NOTE: yêu cầu sản phẩm trên sàn có liên kết với hàng hoá trên KV. Đây là TC tạo đơn hàng với trạng thái canceled
-    [Tags]    omni          tiki    create_oder_TIKI_case4     system      dev
+    [Tags]    omni     	KOL-7752     tiki    create_oder_TIKI_case4     system      dev
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
@@ -102,7 +102,7 @@ Test Setup            Check test run condition
 
 [Tiki] Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready_to_ship - shipping
     [Documentation]     NOTE: yêu cầu sản phẩm trên sàn có liên kết với hàng hoá trên KV. Đây là TC tạo đơn hàng với trạng thái canceled
-    [Tags]    omni          tiki    quick          smoke      dev
+    [Tags]    omni     	KOL-7753     tiki    quick          smoke      dev
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
