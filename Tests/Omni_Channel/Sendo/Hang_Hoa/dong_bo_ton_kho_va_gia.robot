@@ -57,11 +57,7 @@ Test Teardown      Run keywords
     Kiểm tra đồng bộ giá trên Sendo thông qua API
 
 [Sendo] Thay đổi bảng giá đồng bộ trên sendo
-<<<<<<< HEAD
-    [Tags]    KOL-7634    sendo   system   live   dev
-=======
-    [Tags]    omni        sendo   system   live   dev
->>>>>>> develop
+    [Tags]    omni    KOL-7634    sendo   system   live   dev
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Sendo
     Mở menu cập nhật kết nối sàn giao dịch                                  ${sendo_shop}
@@ -80,11 +76,7 @@ Test Teardown      Run keywords
     Kiểm tra đồng bộ giá theo thiết lập giá trên Sendo thông qua API
 
 [Sendo] Thêm hàng hóa vào bảng giá thiết lập
-<<<<<<< HEAD
-    [Tags]    KOL-7635    sendo   system   live   dev
-=======
-    [Tags]    omni        sendo   system   live   dev
->>>>>>> develop
+    [Tags]    omni    KOL-7635    sendo   system   live   dev
     Đi đến 'Thiết lập giá'
     Xóa bộ lọc bảng giá                                                     Bảng giá chung
     Thêm bộ lọc bảng giá                                                    AutoPricebook
@@ -107,11 +99,7 @@ Test Teardown      Run keywords
     Kiểm tra đồng bộ giá theo thiết lập giá trên Sendo thông qua API
 
 [Sendo] Xóa hàng hóa khỏi bảng giá thiết lập
-<<<<<<< HEAD
-    [Tags]    KOL-7637    sendo   system   live   dev
-=======
-    [Tags]    omni        sendo   system   live   dev
->>>>>>> develop
+    [Tags]    omni    KOL-7637    sendo   system   live   dev
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Sendo
     Mở menu cập nhật kết nối sàn giao dịch                                  ${sendo_shop}

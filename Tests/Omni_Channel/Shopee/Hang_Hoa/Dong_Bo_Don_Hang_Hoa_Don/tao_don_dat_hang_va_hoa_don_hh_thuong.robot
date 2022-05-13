@@ -110,11 +110,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     ...     close all browsers
 
 [Shopee] Tạo hóa đơn cho hàng hóa thường có trạng thái CANCELLED - LOGISTICS_DELIVERY_FAILED
-<<<<<<< HEAD
-    [Tags]   KOL-1671   shopee   system    quick
-=======
     [Tags]    omni       KOL-1672   shopee   system    quick
->>>>>>> develop
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
@@ -145,11 +141,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     ...     close all browsers
 
 [Shopee] Tạo hóa đơn cho hàng hóa thường có trạng thái TO_CONFIRM_RECEIVE - LOGISTICS_DELIVERY_DONE
-<<<<<<< HEAD
-    [Tags]    KOL-1672    shopee   system    quick
-=======
-    [Tags]    omni        shopee   system    quick
->>>>>>> develop
+    [Tags]    omni    KOL-1672    shopee   system    quick
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
