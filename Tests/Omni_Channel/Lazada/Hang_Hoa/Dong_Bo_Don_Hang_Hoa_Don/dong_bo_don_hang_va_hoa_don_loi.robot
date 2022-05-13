@@ -44,7 +44,7 @@ Test Setup         Check test run condition
 *** Test Cases ***
 [Lazada] Đồng bộ đơn hàng thành công qua danh sách lỗi khi chưa liên kết hh giữa sàn và KV
     [Documentation]    CASE: Chưa có liên kết hàng hoá giữa hàng trên sàn LAZADA và KiotViet
-    [Tags]     KOL-1651  lazada   quick     system    dev
+    [Tags]    omni         KOL-1651  lazada   quick     system    dev
     Đăng nhập quản lý trên Kiotviet                                                 ${web_url}          ${account}          ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Lazada
@@ -76,7 +76,7 @@ Test Setup         Check test run condition
      ...    AND    close all browsers
 
 [Lazada] Đồng bộ đơn hàng thành công qua danh sách lỗi khi không đủ tồn
-    [Tags]     KOL-1700	    lazada    system    dev
+    [Tags]    omni         KOL-1700	    lazada    system    dev
     Đăng nhập quản lý trên Kiotviet                                                 ${web_url}                          ${account}                      ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Lazada
@@ -118,7 +118,7 @@ Test Setup         Check test run condition
 
 [Lazada] Đồng bộ tất cả đơn đặt hàng khi không đủ tồn cho cho hàng hoá thường
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
-    [Tags]     KOL-1701    lazada    quick    skip  #system    dev
+    [Tags]    omni         KOL-1701    lazada    quick    skip  #system    dev
     Đăng nhập quản lý trên Kiotviet                                                 ${web_url}                          ${account}                      ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Lazada
@@ -166,7 +166,7 @@ Test Setup         Check test run condition
 
 [Lazada] Đồng bộ tất cả hoá đơn cho hàng hoá lô date
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
-    [Tags]     KOL-1702    lazada    quick     system    dev
+    [Tags]    omni         KOL-1702    lazada    quick     system    dev
     Đăng nhập quản lý trên Kiotviet                                             ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Lazada

@@ -12,7 +12,7 @@ Test Teardown      Run keywords
 
 *** Test Cases ***
 [Shopee] Đồng bộ tồn kho trên shopee
-    [Tags]    KOL-1623  shopee   smoke   system    live   dev   quick   #important
+    [Tags]    omni        KOL-1623  shopee   smoke   system    live   dev   quick   #important
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
@@ -29,7 +29,7 @@ Test Teardown      Run keywords
     Kiểm tra đồng bộ tồn kho trên Shopee thông qua API
 
 [Shopee] Đồng bộ tồn trên shopee với hàng hóa có liên kết với nhiều hàng hóa trên sàn
-    [Tags]    shopee   system   live   dev
+    [Tags]    omni        shopee   system   live   dev
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}

@@ -36,7 +36,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
 
 *** Test Cases ***
 [Shopee] Tạo đơn đặt hàng cho hàng hóa thường
-    [Tags]   KOL-1646   shopee   smoke   dev   system
+    [Tags]    omni       KOL-1646   shopee   smoke   dev   system
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
@@ -55,7 +55,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     ...     close all browsers
 
 [Shopee] Huỷ đơn đặt hàng cho hàng hóa thường
-    [Tags]    KOL-1670   shopee    system    dev   quick
+    [Tags]    omni        KOL-1670   shopee    system    dev   quick
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
@@ -77,7 +77,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     ...     close all browsers
 
 [Shopee] Tạo hóa đơn cho hàng hóa thường có trạng thái COMPLETED - LOGISTICS_DELIVERY_DONE
-    [Tags]    KOL-1647   shopee   smoke   dev   system
+    [Tags]    omni        KOL-1647   shopee   smoke   dev   system
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
@@ -98,6 +98,8 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     Kiểm tra thông tin hóa đơn trên Kiotviet                        Đang xử lý      Đang giao hàng
     Thay đổi trạng thái hóa đơn                                     ${shopee_shop}   ${ma_dh}       COMPLETED           LOGISTICS_DELIVERY_DONE
     Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd}        Giao thành công
+    ${response}    Lấy thông tin hóa đơn    ${ma_hd}
+    ${get_trang_thai}   get value from json      ${response.json()}     $..DeliveryDetail.Status
     Kiểm tra thông tin hóa đơn trên Kiotviet                        Đang xử lý      Giao thành công
     Đi đến 'Lịch sử thao tác'
     Tìm kiếm nội dung trên 'Lịch sử thao tác'                       ${ma_hd}
@@ -108,7 +110,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     ...     close all browsers
 
 [Shopee] Tạo hóa đơn cho hàng hóa thường có trạng thái CANCELLED - LOGISTICS_DELIVERY_FAILED
-    [Tags]   KOL-1672   shopee   system    quick
+    [Tags]    omni       KOL-1672   shopee   system    quick
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
@@ -139,7 +141,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     ...     close all browsers
 
 [Shopee] Tạo hóa đơn cho hàng hóa thường có trạng thái TO_CONFIRM_RECEIVE - LOGISTICS_DELIVERY_DONE
-    [Tags]    shopee   system    quick
+    [Tags]    omni        shopee   system    quick
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
@@ -169,7 +171,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
 [Shopee] Đồng bộ đơn hàng thành công qua danh sách lỗi
     [Documentation]    case1: Hàng hóa chưa được liên kết     expect: 1: Đơn hiển thị trong DS đơn lỗi
     ...    case2: liên kết hàng hoá với hàng trên KV      expect: đơn được đồng bộ thành công qua danh sách lỗi
-    [Tags]    KOL-1673     shopee      quick    smoke
+    [Tags]    omni        KOL-1673     shopee      quick    smoke
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     #case 1
     Đi đến 'Thiết lập cửa hàng'
