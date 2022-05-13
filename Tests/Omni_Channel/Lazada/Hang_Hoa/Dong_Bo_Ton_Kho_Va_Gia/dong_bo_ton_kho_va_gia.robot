@@ -57,7 +57,7 @@ Test Teardown      Run keywords
     Kiểm tra đồng bộ giá trên Lazada thông qua API
 
 [Lazada] Thay đổi bảng giá đồng bộ trên lazada
-    [Tags]    omni        lazada   system   live   dev
+    [Tags]    omni        KOL-7683    lazada   system   live   dev
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
     Mở menu cập nhật kết nối sàn giao dịch                                  ${lazada_shop}
@@ -76,7 +76,7 @@ Test Teardown      Run keywords
     Kiểm tra đồng bộ giá theo thiết lập giá trên Lazada thông qua API
 
 [Lazada] Thêm hàng hóa vào bảng giá thiết lập
-    [Tags]    omni        lazada   system   live   dev
+    [Tags]    omni        KOL-7684    lazada   system   live   dev
     Đi đến 'Thiết lập giá'
     Xóa bộ lọc bảng giá                                                     Bảng giá chung
     Thêm bộ lọc bảng giá                                                    AutoPricebook
@@ -99,7 +99,7 @@ Test Teardown      Run keywords
     Kiểm tra đồng bộ giá theo thiết lập giá trên Lazada thông qua API
 
 [Lazada] Xóa hàng hóa khỏi bảng giá thiết lập
-    [Tags]    omni        lazada   system   live   dev
+    [Tags]    omni        KOL-7685    lazada   system   live   dev
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
     Mở menu cập nhật kết nối sàn giao dịch                                  ${lazada_shop}

@@ -141,7 +141,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     ...     close all browsers
 
 [Shopee] Tạo hóa đơn cho hàng hóa thường có trạng thái TO_CONFIRM_RECEIVE - LOGISTICS_DELIVERY_DONE
-    [Tags]    omni        shopee   system    quick
+    [Tags]    omni    KOL-1672    shopee   system    quick
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
