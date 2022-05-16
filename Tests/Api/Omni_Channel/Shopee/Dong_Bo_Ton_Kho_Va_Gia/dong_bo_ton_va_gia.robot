@@ -1,0 +1,61 @@
+*** Settings ***
+Resource    ../../../../../Api/import.robot
+Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
+Suite Setup        Login qua API
+*** Variables ***
+${ma_sku_shopee}     100013044
+${ma_sp_kv}          SP3534596
+
+*** Test Cases ***
+[Shopee] Đồng bộ giá bán trên shopee
+    [Tags]    KOL-1624  shopee   smoke   system   live    dev    quick  api
+    Lấy thông tin cấu hình thiết lập            shopee
+    Bật đồng bộ giá                             shopee
+    Mapping hàng hóa trên sàn                   ${ma_sku_shopee}  ${ma_sp_kv}
+    Thay đổi giá của sản phẩm                   ${ma_sp_kv}
+    Kiểm tra đồng bộ giá trên Shopee thông qua API
+
+[Shopee] Đồng bộ tồn kho trên shopee
+    [Tags]    KOL-1623  shopee   smoke   system    live   dev   quick   api
+    Lấy thông tin cấu hình thiết lập            shopee
+    Bật đồng bộ tồn                             shopee
+    Mapping hàng hóa trên sàn                   ${ma_sku_shopee}  ${ma_sp_kv}
+    Thay đổi tồn của sản phẩm                   ${ma_sp_kv}
+    Kiểm tra đồng bộ tồn kho trên Shopee thông qua API
+
+*** Keywords ***
+Login qua API
+    Get BearerToken as suite variable    admin
+    ${channel_id}    ${identitykey_id}  Get shopee channel id and identitykey id thr API    ${shopee_shop}
+    set suite variable    ${channel_id}     ${channel_id}
+
+Mapping hàng hóa trên sàn
+    [Arguments]    ${ma_sku_shopee}      ${ma_sp_kv}
+    Run keyword and ignore error        Delete product mapping shopee thr API            ${shopee_shop}   ${ma_sp_kv}
+    Mapping product with shopee thr API              ${shopee_shop}   ${ma_sku_shopee}  ${ma_sp_kv}
+
+Thay đổi giá của sản phẩm
+    [Arguments]    ${ma_sp_kv}
+    ${gia_moi}                  generate random string      6   [NUMBERS]
+    set test variable           ${gia_moi}     ${gia_moi}
+    Update product thr API      none  ${ma_sp_kv}  none  ${gia_moi}  none
+
+Thay đổi tồn của sản phẩm
+    [Arguments]    ${ma_sp_kv}
+    ${ton_moi}                  generate random string      3   [NUMBERS]
+    set test variable           ${ton_moi}     ${ton_moi}
+    Update product thr API      none  ${ma_sp_kv}  none  none   ${ton_moi}
+
+Kiểm tra đồng bộ giá trên Shopee thông qua API
+    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ giá trên Shopee
+
+Kiểm tra đồng bộ giá trên Shopee
+    ${response}     Get item information via shopee api     ${ma_sku_shopee}
+    should be equal as numbers   ${response.json()['item']['price']}  ${gia_moi}
+
+Kiểm tra đồng bộ tồn kho trên Shopee thông qua API
+    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ tồn kho trên Shopee
+
+Kiểm tra đồng bộ tồn kho trên Shopee
+    ${response}     Get item information via shopee api     ${ma_sku_shopee}
+    should be equal as numbers    ${response.json()['item']['stock']}   ${ton_moi}

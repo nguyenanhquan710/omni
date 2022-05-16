@@ -125,7 +125,7 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
 [Shopee] Đồng bộ đơn đặt hàng lỗi khi không đủ tồn cho hàng hoá thường
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
     ...     Skip do lỗi đồng bộ k đủ tồn
-    [Tags]    omni        KOL-1676   shopee      skip
+    [Tags]    omni    KOL-1676   shopee      skip
     Đăng nhập quản lý trên Kiotviet                                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
@@ -251,7 +251,6 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
     Tìm kiếm hoá đơn trên trang 'Hoá đơn'                                       ${ma_dh_kv_loi_1}
     Tìm hoá đơn lỗi trên popup Sync hoá đơn                                     ${ma_dh_kv_loi_2}
     Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
-    close all browsers
     [Teardown]    Run keywords
     ...     Log skip test condition
 #    ...     AND
