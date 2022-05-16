@@ -12,7 +12,7 @@ Suite Setup           Get BearerToken as suite variable    admin
 ${ten_san_pham_tren_san_case1}              Gấu bông Kiều mạch Goblin Hàn Quốc 28cm
 ${ma_Sku_san_pham_tren_san_case1}           TIKIMAP3
 ${ten_san_pham_tren_KV_case1}               Auto mapping hh case cho Tiki
-${ma_san_pham_tren_KV_case1}                automaphhcase1TIKI
+${ma_san_pham_tren_KV_case1}                TIKIMAP3
 #case system
 ${ten_sp_tren_san_2}                        Gấu bông Pokemon Dơi Zubat dạng Fit
 ${SKU_sp_tren_san_2}                        667567

@@ -5,7 +5,6 @@ Library           DateTime
 Library           ../Common/Lib/authorize.py
 
 *** Variables ***
-${mockapi_tiki}   https://tikimockapi.kvpos.com:9016
 ${endpoint_lazada}      /lazadas
 ${endpoint_mapping_lazada}      /omnichannel/addproductandmapping?kvuniqueparam=2020
 ${endpoint_product_lazada}    /omnichannel/getproductbychannelid?ChannelId={0}&BranchId={1}&channelType=1
@@ -40,13 +39,23 @@ Get id and item id in Lazada by item sku thr API
     ${get_map_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemSku=='${input_ma_hh_lzd}')].Id
     Return From Keyword   ${get_item_id}      ${get_map_id}
 
+Get id and item id in Lazada by item name kv thr API
+    [Arguments]     ${input_shop_lzd}    ${input_ten_hh_lzd}
+    ${get_channel_id}   Get lazada channel id thr API      ${input_shop_lzd}
+    ${endpoint_product_lazada}      StringFormat.Format String     ${endpoint_product_lazada}    ${get_channel_id}   ${BRANCH_ID}
+    ${get_resp}   Get Request and return body    ${endpoint_product_lazada}
+    ${get_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemName=='${input_ten_hh_lzd}')].ItemId
+    ${get_map_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemName=='${input_ten_hh_lzd}')].Id
+    Return From Keyword   ${get_item_id}      ${get_map_id}
+
+
 Mapping product with Lazada thr API
-    [Arguments]   ${input_shop_lzd}    ${input_ma_hh_lzd}   ${input_product}
-    ${get_item_id}  ${get_map_id}   Get id and item id in Lazada by item sku thr API      ${input_shop_lzd}    ${input_ma_hh_lzd}
+    [Arguments]   ${input_shop_lzd}    ${input_ma_hh_lzd}   ${input_product}   ${item_sku}  ${input_product_name}=default
+    ${get_item_id}  ${get_map_id}   Get id and item id in Lazada by item name kv thr API      ${input_shop_lzd}    ${input_ma_hh_lzd}
     ${get_channel_id}   Get lazada channel id thr API      ${input_shop_lzd}
     ${get_product_id}   Get product id thr API    ${input_product}
     ${get_retailer_id}    Get RetailerID
-    ${data_str}    Set Variable     {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"","Id":"${get_map_id}","ItemId":${get_item_id},"ItemName":"Khay đựng tiền Apos 1404 (edit)","ItemSku":"${input_ma_hh_lzd}","ItemImages":[],"ParentItemId":250060016,"ChannelType":1,"Type":1,"RetailerId":${get_retailer_id},"RetailerCode":"${RETAILER_NAME}","BranchId":${BRANCH_ID},"ChannelId":${get_channel_id},"IsConnected":false,"CreatedDate":"","ModifiedDate":"","KvProductId":${get_product_id},"KvProductSku":"${input_product}","ErrorMessage":"","Status":"inactive","isSearch":true,"productSearchParam":"${input_product}","KvProductFullName":"Nước Hoa The Face Shop Suzy Eau De Parfum vial"}}
+    ${data_str}    Set Variable     {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"","Id":"${get_map_id}","ItemId":"${get_item_id}","ItemName":"${input_product_name}","ItemSku":"${item_sku}","ItemImages":[],"ParentItemId":250060016,"ChannelType":1,"Type":1,"RetailerId":${get_retailer_id},"RetailerCode":"${RETAILER_NAME}","BranchId":${BRANCH_ID},"ChannelId":${get_channel_id},"IsConnected":false,"CreatedDate":"","ModifiedDate":"","KvProductId":${get_product_id},"KvProductSku":"${input_product}","ErrorMessage":"","Status":"active","isSearch":true,"productSearchParam":"${input_product}","KvProductFullName":"${input_product_name}"}}
     Log    ${data_str}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
@@ -289,6 +298,16 @@ Get item id and parent item id in Lazada by kv product sku
     ${get_parent_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.KvProductSku=='${input_ma_hh}')].ParentItemId
     Return From Keyword       ${get_item_id}      ${get_parent_item_id}
 
+Get item id and parent item id in Lazada by kv product name
+    [Arguments]     ${input_shop_lazada}    ${input_ten_hh}
+    ${get_channel_id}      Get lazada channel id thr API        ${input_shop_lazada}
+    ${endpoint_product_lzd}      StringFormat.Format String     ${endpoint_product_lazada}    ${get_channel_id}   ${BRANCH_ID}
+    ${get_resp}                 Get Request and return body    ${endpoint_product_lzd}
+    ${get_item_id}              Get data from response json    ${get_resp}    $..Data[?(@.ItemName=='${input_ten_hh}')].ItemId
+    ${get_parent_item_id}       Get data from response json    ${get_resp}    $..Data[?(@.ItemName=='${input_ten_hh}')].ParentItemId
+    ${get_item_sku}             Get data from response json    ${get_resp}    $..Data[?(@.ItemName=='${input_ten_hh}')].ItemSku
+    Return From Keyword       ${get_item_id}      ${get_parent_item_id}     ${get_item_sku}
+
 Assert get item id by kv product sku succeed
     [Arguments]     ${input_shop_lazada}      ${ma_hh}
     ${get_item_id}      ${get_parent_item_id}      Get item id and parent item id in Lazada by kv product sku      ${input_shop_lazada}      ${ma_hh}
@@ -305,10 +324,24 @@ Create list audit trail for map product Lazada
 
 Delete product mapping Lazada thr API
     [Arguments]     ${input_shop_lazada}     ${input_product}
-    ${get_item_id}      Get item sku lazada by kv product sku      ${input_shop_lazada}    ${input_product}
+    ${get_item_id}      Get item id in Lazada by product SKU code thr API      ${input_shop_lazada}    ${input_product}
     ${get_channel_id}       Get lazada channel id thr API    ${input_shop_lazada}
     ${get_product_id}   Get product id thr API    ${input_product}
     ${data_str}    Set Variable     {"ChannelId":${get_channel_id},"KvProductId":${get_product_id},"ChannelProductId":${get_item_id}}
+    Log    ${data_str}
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
+    ${resp}=    Post Request    lolo    ${endpoint_delete_mapping}   data=${data_str}    headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.json()}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200
+
+Delete product mapping Lazada
+    [Arguments]     ${input_shop_lazada}     ${input_product}    ${item_id}
+    ${get_channel_id}       Get lazada channel id thr API    ${input_shop_lazada}
+    ${get_product_id}   Get product id thr API    ${input_product}
+    ${data_str}    Set Variable     {"ChannelId":${get_channel_id},"KvProductId":${get_product_id},"ChannelProductId":${item_id}}
     Log    ${data_str}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True

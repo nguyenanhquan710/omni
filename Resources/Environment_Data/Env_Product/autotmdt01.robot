@@ -16,6 +16,7 @@ ${shopee_api_partner_id}    1004710
 ${shopee_api_secret_key}    c57f4ad73458d5b0ecf006c1847ecb714e4faf45c308602031f430e801c70e09
 ${shopee_api_shop_id}       2962
 ${shopee_webhook_url}       https://kvpos.com:53922
+${shopee_auth_id}           829
 
 #Lazada Shop
 ${lazada_api_endpoint}      https://api.lazada.vn/rest
@@ -25,17 +26,20 @@ ${lazada_sign_method}       sha256
 ${lazada_secret_key}        fq3PbbVkM8dGjPTUewuTBRCWAlO1yuql
 ${lazada_shop}              QUẦN ÁO BABY
 ${lazada_api_shop_id}       200165964007
+${lazada_auth_id}           830
 
 #Tiki Shop
 ${tiki_api_endpoint}        https://api.tiki.vn
-${tiki_bearer_token}        gTqHekuxGc-huj71uIRmjx13yjKWIFsxePhWOyGWoCM.lzkGCvI0yXMkwOA9TpMKB_1JhpHbMWuTBjI_VkCERD0
+${tiki_bearer_token}        5FAr4GHFAZx1npxLWvMu9fOL67wz06Z9eaVUvTNPWdE.TRXIjbjtJL8TGwQbeTn8cQzM_000oTXkWeIzm1aArkE
 ${tiki_shop}                KiotViet
+${tiki_auth_id}             828
 
 #Sendo Shop
 ${sendo_api_endpoint}       https://open.sendo.vn
 ${sendo_shop_key}           4fae271f909940dcb81c570cdbc34f56
 ${sendo_secret_key}         1d16c82e0ad94938ba5f31d2c49ae051
 ${sendo_shop}               KiotvietTest
+${sendo_auth_id}            802
 
 #Api
 ${KV_API_URL}               https://kvpos.com:59924

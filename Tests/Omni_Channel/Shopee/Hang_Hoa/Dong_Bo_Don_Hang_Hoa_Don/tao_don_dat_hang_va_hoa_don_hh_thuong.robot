@@ -98,8 +98,6 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     Kiểm tra thông tin hóa đơn trên Kiotviet                        Đang xử lý      Đang giao hàng
     Thay đổi trạng thái hóa đơn                                     ${shopee_shop}   ${ma_dh}       COMPLETED           LOGISTICS_DELIVERY_DONE
     Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd}        Giao thành công
-    ${response}    Lấy thông tin hóa đơn    ${ma_hd}
-    ${get_trang_thai}   get value from json      ${response.json()}     $..DeliveryDetail.Status
     Kiểm tra thông tin hóa đơn trên Kiotviet                        Đang xử lý      Giao thành công
     Đi đến 'Lịch sử thao tác'
     Tìm kiếm nội dung trên 'Lịch sử thao tác'                       ${ma_hd}

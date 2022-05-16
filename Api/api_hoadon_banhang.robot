@@ -59,6 +59,7 @@ Get invoice info
     ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
     ${jsonpath_invoice_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")]..Id    ${invoice_code}
     ${get_invoice_id}    Get data from API    ${endpoint_hoadon_by_branch}    ${jsonpath_invoice_id}
+    should not be equal as numbers    ${get_invoice_id}     0
     ${endpoint_invoice_by_id}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
     ${get_thoigian_hd}    Get data from API    ${endpoint_invoice_by_id}    $.PurchaseDate
     ${get_ma_kh}    Get data from API    ${endpoint_invoice_by_id}    $.CustomerCode
@@ -73,6 +74,16 @@ Get invoice info
     ${get_ten_kenh_bh}    Get data from API    ${endpoint_kenhbanhang}    $..Data..Name
     Return From Keyword    ${get_thoigian_hd}    ${get_ma_kh}    ${get_banggia_by_hd}    ${get_ma_dh_in_hd}    ${get_trangthai}    ${get_branch}
     ...    ${get_nguoi_ban_in_hd}    ${get_nguoi_tao_in_hd}    ${get_ten_kenh_bh}
+
+Lấy thông tin hóa đơn
+    [Arguments]    ${ma_hd}
+    ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
+    ${jsonpath_invoice_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")]..Id    ${ma_hd}
+    ${get_invoice_id}    Get data from API    ${endpoint_hoadon_by_branch}    ${jsonpath_invoice_id}
+    should not be equal as numbers    ${get_invoice_id}     0
+    ${endpoint_invoice_by_id}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
+    ${response}    Get Request and return Response    ${endpoint_invoice_by_id}
+    [Return]    ${response}
 
 Get every single product sale in detail in invoice
     [Arguments]    ${invoice_code}    ${input_ma_sp}

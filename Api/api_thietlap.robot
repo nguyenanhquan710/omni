@@ -1443,3 +1443,126 @@ Assert get branch id succeed
     ${get_branch_id}      Get BranchID by BranchName    ${branch_name}
     Should Not Be Equal As Numbers    ${get_branch_id}    0
     Return From Keyword    ${get_branch_id}
+
+Lấy thông tin cấu hình thiết lập
+    [Arguments]      ${san_tmdt}
+    ${headers}   create dictionary
+    ...     Authorization=${bearertoken}
+    ...     branchid=${BRANCH_ID}
+    ...     retailer=${RETAILER_NAME}
+    create session    API   ${API_URL}  verify=True
+    ${response}=    get request     API     /${san_tmdt}/${channel_id}    headers=${headers}
+    log     ${response.text}
+    set test variable    ${response}    ${response}
+#    ${json}=             evaluate        json.loads('''${response.text}''')    json
+#    ${isSyncPrice}  get from dictionary   ${json}   IsSyncPrice
+#    ${new_json}    create dictionary
+#    ...     SendoApp=${json}
+#    ...     IsSyncPrice=${isSyncPrice}
+#    log     ${new_json}
+
+Bật đồng bộ giá
+    [Arguments]    ${san_tmdt}    ${bang_gia}=0
+    ${json}=                evaluate        json.loads('''${response.text}''')    json
+    ${isSyncOrder}          get from dictionary   ${json}   IsSyncOrder
+    ${isSyncOnHand}         get from dictionary   ${json}   IsSyncOnHand
+    ${isSyncPrice}          get from dictionary   ${json}   IsSyncPrice
+    set to dictionary       ${json}     BasePriceBookId     0
+    run Keyword If    ${isSyncPrice}==${False}    run keywords
+    ...     set to dictionary       ${json}     IsSyncPrice         ${True}
+    ...     AND
+    ...     set to dictionary       ${json}     BasePriceBookId     0
+    ${new_json}    create dictionary
+    ...     ${san_tmdt}App=${json}
+    ...     IsSyncPrice=${True}
+    ...     IsSyncOnHand=${isSyncOnHand}
+    ...     IsSyncOrder=${isSyncOrder}
+    ...     AuthId=${${san_tmdt}_auth_id}
+    ${headers}   create dictionary
+    ...     Authorization=${bearertoken}
+    ...     branchid=${BRANCH_ID}
+    ...     retailer=${RETAILER_NAME}
+    ...     Content-Type=application/json
+    ${new_json}=      evaluate        json.dumps(${new_json})                 json
+    log     ${new_json}
+    create session    API   ${API_URL}  verify=True
+    ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
+    log     ${response}
+
+Bật đồng bộ tồn
+    [Arguments]    ${san_tmdt}    ${so_luong_ban}=1
+    ${json}=                evaluate        json.loads('''${response.text}''')    json
+    ${isSyncOrder}          get from dictionary   ${json}   IsSyncOrder
+    ${isSyncOnHand}         get from dictionary   ${json}   IsSyncOnHand
+    ${isSyncPrice}          get from dictionary   ${json}   IsSyncPrice
+    set to dictionary       ${json}     SyncOnHandFormula    ${so_luong_ban}
+    set to dictionary       ${json}     IsSyncOnHand         ${True}
+    ${new_json}    create dictionary
+    ...     ${san_tmdt}App=${json}
+    ...     IsSyncPrice=${isSyncOnHand}
+    ...     IsSyncOnHand=${True}
+    ...     IsSyncOrder=${isSyncOrder}
+    ...     AuthId=${${san_tmdt}_auth_id}
+    ${headers}   create dictionary
+    ...     Authorization=${bearertoken}
+    ...     branchid=${BRANCH_ID}
+    ...     retailer=${RETAILER_NAME}
+    ...     Content-Type=application/json
+    ${new_json}=      evaluate        json.dumps(${new_json})                 json
+    log     ${new_json}
+    create session    API   ${API_URL}  verify=True
+    ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
+    log     ${response}
+
+Bật đồng đơn hàng
+    [Arguments]    ${san_tmdt}    ${auto_sync_batch_expire}=${False}    ${apply_all_batch_expire}=${False}    ${confirm_returning}=${False}    ${sync_order_formula}=0
+    ${json}=                evaluate        json.loads('''${response.text}''')    json
+    ${isSyncOrder}          get from dictionary   ${json}   IsSyncOrder
+    ${isSyncOnHand}         get from dictionary   ${json}   IsSyncOnHand
+    ${isSyncPrice}          get from dictionary   ${json}   IsSyncPrice
+    set to dictionary       ${json}     SyncOrderFormula    ${sync_order_formula}
+    set to dictionary       ${json}     IsSyncOrder         ${True}
+    set to dictionary       ${json["OmniChannelSettings"]}     IsAutoSyncBatchExpire    ${auto_sync_batch_expire}
+    set to dictionary       ${json["OmniChannelSettings"]}     IsApplyAllBatchExpire    ${apply_all_batch_expire}
+    set to dictionary       ${json["OmniChannelSettings"]}     IsConfirmReturning       ${confirm_returning}
+    ${new_json}    create dictionary
+    ...     ${san_tmdt}App=${json}
+    ...     IsSyncPrice=${isSyncOnHand}
+    ...     IsSyncOnHand=${isSyncOnHand}
+    ...     IsSyncOrder=${True}
+    ...     AuthId=${${san_tmdt}_auth_id}
+    ${headers}   create dictionary
+    ...     Authorization=${bearertoken}
+    ...     branchid=${BRANCH_ID}
+    ...     retailer=${RETAILER_NAME}
+    ...     Content-Type=application/json
+    ${new_json}=      evaluate        json.dumps(${new_json})                 json
+    log     ${new_json}
+    create session    API   ${API_URL}  verify=True
+    ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
+    log     ${response}
+
+Tùy chỉnh đồng bộ mapping hàng hóa
+    [Arguments]    ${san_tmdt}    ${auto_mapping_product}=${True}
+    ${json}=                evaluate        json.loads('''${response.text}''')    json
+    ${isSyncOrder}          get from dictionary   ${json}   IsSyncOrder
+    ${isSyncOnHand}         get from dictionary   ${json}   IsSyncOnHand
+    ${isSyncPrice}          get from dictionary   ${json}   IsSyncPrice
+    set to dictionary       ${json}     IsAutoMappingProduct    ${auto_mapping_product}
+    ${new_json}    create dictionary
+    ...     ${san_tmdt}App=${json}
+    ...     IsSyncPrice=${isSyncOnHand}
+    ...     IsSyncOnHand=${isSyncOnHand}
+    ...     IsSyncOrder=${isSyncOrder}
+    ...     AuthId=${${san_tmdt}_auth_id}
+    ${headers}   create dictionary
+    ...     Authorization=${bearertoken}
+    ...     branchid=${BRANCH_ID}
+    ...     retailer=${RETAILER_NAME}
+    ...     Content-Type=application/json
+    ${new_json}=      evaluate        json.dumps(${new_json})                 json
+    log     ${new_json}
+    create session    API   ${API_URL}  verify=True
+    ${san_tmdt}     convert to lower case     ${san_tmdt}
+    ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
+    log     ${response}
