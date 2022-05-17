@@ -3,6 +3,7 @@ param (
 	[Parameter(Mandatory=$true)][string]$report_file,
 	[Parameter(Mandatory=$true)][string]$env,
 	[Parameter(Mandatory=$true)][string]$store,
+	[Parameter(Mandatory=$true)][string]$rerun,
 	[Parameter(Mandatory=$true)][string]$retry,
 	[Parameter(Mandatory=$true)][string]$retry_interval,
 	[Parameter(Mandatory=$true)][string]$thread_num,
@@ -36,17 +37,19 @@ get-content -Raw -Encoding utf8 $report/$jobName/$jobNumber/output.xml | % {$_ -
 Remove-Item $report/$jobName/$jobNumber/output.xml
 Rename-Item -Path $report/$jobName/$jobNumber/output_new.xml -Newname $report/$jobName/$jobNumber/output.xml
 
-${command2} = "pabot --processes "+$thread_num+" -d " +$report+"/"+$jobName+"/"+$jobNumber+" --rerunfailed "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml --output rerun.xml --variable env:"+$store+" --variable retry:"+$retry+" --variable retry_interval:"+$retry_interval+" Tests/"
-Write-Host $command2
-Invoke-Expression -Command $command2
+if($rerun -eq "true"){
+    ${command2} = "pabot --processes "+$thread_num+" -d " +$report+"/"+$jobName+"/"+$jobNumber+" --rerunfailed "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml --output rerun.xml --variable env:"+$store+" --variable retry:"+$retry+" --variable retry_interval:"+$retry_interval+" Tests/"
+    Write-Host $command2
+    Invoke-Expression -Command $command2
 
-get-content -Raw -Encoding utf8 $report/$jobName/$jobNumber/rerun.xml | % {$_ -replace "\<errors((.|\n)*)errors\>",""} |  Out-File $report/$jobName/$jobNumber/rerun_new.xml -Encoding utf8
-Remove-Item $report/$jobName/$jobNumber/rerun.xml
-Rename-Item -Path $report/$jobName/$jobNumber/rerun_new.xml -Newname $report/$jobName/$jobNumber/rerun.xml
+    get-content -Raw -Encoding utf8 $report/$jobName/$jobNumber/rerun.xml | % {$_ -replace "\<errors((.|\n)*)errors\>",""} |  Out-File $report/$jobName/$jobNumber/rerun_new.xml -Encoding utf8
+    Remove-Item $report/$jobName/$jobNumber/rerun.xml
+    Rename-Item -Path $report/$jobName/$jobNumber/rerun_new.xml -Newname $report/$jobName/$jobNumber/rerun.xml
 
-${command3} = "rebot -d "+ $report+"/"+$jobName+"/"+$jobNumber+" -r "+$html_report_file+" --output output.xml --merge "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml "+$report+"/"+$jobName+"/"+$jobNumber+"/rerun.xml"
-Write-Host $command3
-Invoke-Expression -Command $command3
+    ${command3} = "rebot -d "+ $report+"/"+$jobName+"/"+$jobNumber+" -r "+$html_report_file+" --output output.xml --merge "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml "+$report+"/"+$jobName+"/"+$jobNumber+"/rerun.xml"
+    Write-Host $command3
+    Invoke-Expression -Command $command3
+}
 
 ${command4} = "java -Dstore="+$store +" -Denvironment="+$env +" -Dreport=http://automation-xteam.kvpos.com/vm-test-x-team-win1-2012/"+$jobName+"/"+$jobNumber+"/"+$html_report_file+".html -Djobname="+$jenkinsJobName+" -jar xteam_utilities.jar "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml "+$report+"/"+$jobName+"/"+$jobNumber+"/output.json"
 Write-Host $command4
