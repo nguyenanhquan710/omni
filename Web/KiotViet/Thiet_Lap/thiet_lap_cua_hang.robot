@@ -410,6 +410,30 @@ Thêm hàng hoá KV mới tại danh sách liên kết
         exit for loop if                 '${count}'=='0'
    END
 
+Xóa liên kết gian hàng tmdt
+    [Arguments]    ${ten_shop}
+    click element    //td[following-sibling::td[@class='tdShopName']/div[contains(text(),'${ten_shop}')]]//a[@class='icon del dele']
+    click element    ${button_dong_y_xoa_lien_ket_shop}
+    wait until page finish loading
+
+Thêm kết nối gian hàng tmdt
+    click element    //div[contains(@style,'display')]//button[contains(text(),'Thêm kết nối')]
+    wait element and click    //a[contains(text(),' Chọn tài khoản Shopee kết nối')]
+    sleep   5s
+    @{windows}       get window handles
+    switch window    ${windows}[1]
+    click element    //div[@class='shopee-input__suffix']
+    wait element and click    //ul/li/div[text()='Vietnam']
+    input text       //input[@placeholder='Email / Phone / Username']       SANDBOX.156a2bd931afe97f20ba
+    input text       //input[@placeholder='Password']                       67bfbb831ce58bc3
+    click element using js    //button[span[text()='Log In']]
+    wait element and click    //button[span/span[text()='Confirm Authorization']]
+    switch window    ${windows}[0]
+    wait until element is not visible    //a[contains(text(),' Chọn tài khoản Shopee kết nối')]     20s
+    click element               //span[contains(text(),'Chọn chi nhánh')]
+    click element               //ul[@aria-hidden='false']/li[text()='autotmdt01']
+    Lưu cấu hình đồng bộ đơn hàng tạo kể từ hôm nay
+
 *** Variables ***
 ${title_menu_cnkn}                                      //span[contains(text(),'Cập nhật kết nối sàn giao dịch')]
 ${toast_check_message}                                  //div[@class="toast-message"]
@@ -469,4 +493,6 @@ ${select_tuy_chinh_dong_bo_thoi_gian}                   //span[preceding-sibling
 ${option_thoi_gian_dong_bo_hom_nay}                     //ul[@data-role='staticlist' and @aria-hidden='false']/li[text()='Hôm nay']
 ${option_thoi_gian_dong_bo_sau_khi_thiet_lap}           //ul[@data-role='staticlist' and @aria-hidden='false']/li[text()='Sau khi thiết lập']
 ${button_tat_dong_bo_don_hang_confirm}                  (//button[@ng-enter='onConfirm()'])[last()]
+${button_dong_y_xoa_lien_ket_shop}                      //div[@style='']//button[text()='Đồng ý']
+${button_them_ket_noi}                                  //div[contains(@style,'display')]//button[contains(text(),'Thêm kết nối')]
 ${url_thiet_lap_cua_hang}                               ${web_url}/#/PosParameter#tab-product
