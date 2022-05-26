@@ -8,7 +8,7 @@ ${ma_sp_kv}          SP3534596
 
 *** Test Cases ***
 [Shopee] Đồng bộ giá bán trên shopee
-    [Tags]    KOL-1624  shopee   smoke   system   live    dev    quick  api
+    [Tags]    KOL-1624  shopee   smoke   system   live    dev    quick  api    price
     Lấy thông tin cấu hình thiết lập            shopee
     Bật đồng bộ giá                             shopee
     Mapping hàng hóa trên sàn                   ${ma_sku_shopee}  ${ma_sp_kv}
@@ -16,7 +16,7 @@ ${ma_sp_kv}          SP3534596
     Kiểm tra đồng bộ giá trên Shopee thông qua API
 
 [Shopee] Đồng bộ tồn kho trên shopee
-    [Tags]    KOL-1623  shopee   smoke   system    live   dev   quick   api
+    [Tags]    KOL-1623  shopee   smoke   system    live   dev   quick   api    inventory
     Lấy thông tin cấu hình thiết lập            shopee
     Bật đồng bộ tồn                             shopee
     Mapping hàng hóa trên sàn                   ${ma_sku_shopee}  ${ma_sp_kv}

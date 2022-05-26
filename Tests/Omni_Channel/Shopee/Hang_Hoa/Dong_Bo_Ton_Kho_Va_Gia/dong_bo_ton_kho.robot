@@ -12,7 +12,7 @@ Test Teardown      Run keywords
 
 *** Test Cases ***
 [Shopee] Đồng bộ tồn kho trên shopee
-    [Tags]    omni    KOL-1623  shopee   smoke   system    live   dev   quick   #important
+    [Tags]    omni    KOL-1623  shopee   smoke   system    live   dev   quick   inventory
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
@@ -29,7 +29,7 @@ Test Teardown      Run keywords
     Kiểm tra đồng bộ tồn kho trên Shopee thông qua API
 
 [Shopee] Đồng bộ tồn trên shopee với hàng hóa có liên kết với nhiều hàng hóa trên sàn
-    [Tags]    omni        KOL-7693     shopee   system   live   dev
+    [Tags]    omni        KOL-7693     shopee   system   live   dev    inventory
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
@@ -48,7 +48,7 @@ Test Teardown      Run keywords
     Kiểm tra đồng bộ tồn kho 1n trên Shopee thông qua API
 
 [Shopee] Đồng bộ tồn và giá sau khi xóa và thêm mới kết nối gian hàng
-    [Tags]    omni  shopee   system
+    [Tags]    omni  shopee   system    inventory
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
     Xóa liên kết sàn                                                        Platform SANDBOX 3218 156a2bd931afe97f20ba

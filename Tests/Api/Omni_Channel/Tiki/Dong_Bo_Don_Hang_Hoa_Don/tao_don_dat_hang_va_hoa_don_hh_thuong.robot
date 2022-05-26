@@ -16,7 +16,7 @@ Suite Setup        Login qua API
 *** Test Cases ***
 [Tiki] Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready_to_ship - shipping
     [Documentation]     NOTE: yêu cầu sản phẩm trên sàn có liên kết với hàng hoá trên KV. Đây là TC tạo đơn hàng với trạng thái canceled
-    [Tags]      tiki    quick       smoke      dev   api
+    [Tags]      tiki    quick    smoke    dev   api   order
     Lấy thông tin cấu hình thiết lập                                tiki
     Bật đồng đơn hàng                                               tiki
     Lấy item id của sản phẩm                                        ${list_ma_hang_KV_1[0]}

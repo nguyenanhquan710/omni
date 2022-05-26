@@ -12,11 +12,11 @@ Test Setup            Check test run condition
 
 *** Test Cases ***
 [Lazada] Tạo hàng hoá trên KV cho testcase chạy lần đầu tại môi trường mới
-    [Tags]    omni        lazada    SET_PREPARE
+    [Tags]    omni   order    lazada    SET_PREPARE
     Tạo hàng hoá KV trên trang Danh mục qua API     GHDCB002    auto LZD CREATE ODER Bộ mỹ phẩm 0423       auto_test    90000    70000    9999
 
 [Lazada] Tạo hoá đơn trên KV với sản phẩm thường trạng thái ready_to_ship
-    [Tags]    omni         	KOL-1653  lazada     smoke     dev
+    [Tags]    omni   order   	KOL-1653  lazada     smoke     dev
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
@@ -41,7 +41,7 @@ Test Setup            Check test run condition
     ...     AND    Teardown cho tạo hoá đơn     ${ma_hd_kv}    ${ma_dh_kv}
 
 [Lazada] Tạo hoá đơn trên KV với sản phẩm thường trạng thái ready_to_ship_pending
-    [Tags]    omni         KOL-1707    lazada    create_invoice_lazada_case2     system    dev
+    [Tags]    omni   order   KOL-1707    lazada    create_invoice_lazada_case2     system    dev
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
@@ -67,7 +67,7 @@ Test Setup            Check test run condition
     ...     AND    close all browsers
 
 [Lazada] Tạo hoá đơn trên KV với sản phẩm thường trạng thái ready_to_ship - shipped - delivered
-    [Tags]    omni         KOL-1708    lazada    quick      system    dev
+    [Tags]    omni   order   KOL-1708    lazada    quick      system    dev
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
@@ -100,7 +100,7 @@ Test Setup            Check test run condition
     ...     AND    close all browsers
 
 [Lazada] Tạo hoá đơn ready_to_ship - shipped - shipped_back_success
-    [Tags]    omni         KOL-1709    lazada    quick     # system    dev
+    [Tags]    omni   order   KOL-1709    lazada    quick     # system    dev
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
@@ -134,7 +134,7 @@ Test Setup            Check test run condition
     ...     AND    close all browsers
 
 [Lazada] Tạo hoá đơn ready_to_ship - shipped- failed_delivery
-    [Tags]    omni         KOL-1710  lazada    quick      system    dev
+    [Tags]    omni   order   KOL-1710  lazada    quick      system    dev
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada

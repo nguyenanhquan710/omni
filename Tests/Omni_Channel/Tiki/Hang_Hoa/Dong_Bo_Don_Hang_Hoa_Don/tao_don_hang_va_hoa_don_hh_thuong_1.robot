@@ -17,14 +17,14 @@ Test Setup            Check test run condition
 
 *** Test Cases ***
 [Tiki] Tạo sản phẩm Kv khi lần đầu chạy TC trên shop mới
-    [Tags]    omni       tiki    Prepare
+    [Tags]    omni   order   tiki    Prepare
     [Template]    Tạo hàng hoá KV trên trang Danh mục qua API
     ATtikicreateODERcase1               Auto create oder Tiki Bút bi                auto_test    6000          1000           9999
     ATtikicreateODERError123            Auto tạo đơn đặt hàng lỗi Tiki son môi      auto_test    14000         10000           55465
 
 [Tiki] Tạo đơn đặt hàng trên KV trạng thái processing
     [Documentation]     NOTE: yêu cầu sản phẩm trên sàn có liên kết với hàng hoá trên KV
-    [Tags]    omni     	KOL-7750     tiki    create_oder_TIKI_case2   system   smoke   dev
+    [Tags]    omni   order   	KOL-7750     tiki    create_oder_TIKI_case2   system   smoke   dev
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
@@ -48,7 +48,7 @@ Test Setup            Check test run condition
 
 [Tiki] Tạo đơn đặt hàng trên KV trạng thái queueing
     [Documentation]     NOTE: yêu cầu sản phẩm trên sàn có liên kết với hàng hoá trên KV
-    [Tags]    omni     	KOL-7751     tiki    create_oder_TIKI_case3     system      dev
+    [Tags]    omni   order   	KOL-7751     tiki    create_oder_TIKI_case3     system      dev
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
@@ -73,7 +73,7 @@ Test Setup            Check test run condition
 
 [Tiki] Huỷ đơn đặt hàng trên KV
     [Documentation]     NOTE: yêu cầu sản phẩm trên sàn có liên kết với hàng hoá trên KV. Đây là TC tạo đơn hàng với trạng thái canceled
-    [Tags]    omni     	KOL-7752     tiki    create_oder_TIKI_case4     system      dev
+    [Tags]    omni   order   	KOL-7752     tiki    create_oder_TIKI_case4     system      dev
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
@@ -102,7 +102,7 @@ Test Setup            Check test run condition
 
 [Tiki] Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready_to_ship - shipping
     [Documentation]     NOTE: yêu cầu sản phẩm trên sàn có liên kết với hàng hoá trên KV. Đây là TC tạo đơn hàng với trạng thái canceled
-    [Tags]    omni     	KOL-7753     tiki    quick          smoke      dev
+    [Tags]    omni   order   	KOL-7753     tiki    quick          smoke      dev
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki

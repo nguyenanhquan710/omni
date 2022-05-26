@@ -8,7 +8,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
 
 *** Test Cases ***
 [Shopee] Đồng bộ giá bán trên Sendo
-    [Tags]   KOL-1629  shopee   smoke   system   live    dev   api
+    [Tags]   KOL-1629  shopee   smoke   system   live    dev   api    price
     Lấy thông tin cấu hình thiết lập            sendo
     Bật đồng bộ giá                             sendo
     Delete product mapping Sendo thr API        ${sendo_shop}   ${ma_sp_kv_dong_bo_gia}
@@ -18,7 +18,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Kiểm tra đồng bộ giá trên Sendo thông qua API
 
 [Sendo] Đồng bộ tồn kho trên Sendo
-    [Tags]   KOL-1628  sendo   quick  system  smoke   live   api
+    [Tags]   KOL-1628  sendo   quick  system  smoke   live   api    inventory
     Lấy thông tin cấu hình thiết lập            sendo
     Bật đồng bộ tồn                             sendo
     Delete product mapping Sendo thr API        ${sendo_shop}   ${ma_sp_kv_dong_bo_gia}

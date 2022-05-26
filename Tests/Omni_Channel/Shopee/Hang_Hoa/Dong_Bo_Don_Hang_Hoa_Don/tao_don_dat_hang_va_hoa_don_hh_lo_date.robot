@@ -31,7 +31,7 @@ ${ten_san_pham_tren_san_case_lodate}                    Sữa rửa mặt 146887
 *** Test Cases ***
 [Shopee] Tạo đơn đặt hàng trên sàn Shopee với hàng lodate
     [Documentation]    TẠO ĐƠN ĐẶT HÀNG
-    [Tags]    omni        KOL-1684    shopee    system    dev
+    [Tags]    omni  order     KOL-1684    shopee    system    dev
     Đăng nhập quản lý trên Kiotviet                                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
@@ -59,7 +59,7 @@ ${ten_san_pham_tren_san_case_lodate}                    Sữa rửa mặt 146887
     ...     close all browsers
 
 [Shopee] Huỷ đơn đặt hàng với hàng Lodate
-    [Tags]    omni        KOL-1685   shopee   system   dev
+    [Tags]    omni  order     KOL-1685   shopee   system   dev
     Đăng nhập quản lý trên Kiotviet                                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
@@ -92,7 +92,7 @@ ${ten_san_pham_tren_san_case_lodate}                    Sữa rửa mặt 146887
 
 [Shopee] Tạo hoá đơn với hàng lodate trạng thái Shipped -To confirm receive - Complete
     [Documentation]    TẠO hoá đơn khi bật chức năng tự động chọn hàng lô date khi tạo hoá đơn, hoá đơn được tạo sẽ vào danh sách đơn thành công
-    [Tags]    omni        KOL-1686   shopee   quick   system   dev
+    [Tags]    omni  order     KOL-1686   shopee   quick   system   dev
     Đăng nhập quản lý trên Kiotviet                                             ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
@@ -136,7 +136,7 @@ ${ten_san_pham_tren_san_case_lodate}                    Sữa rửa mặt 146887
 
 [Shopee] Tạo hoá đơn với hàng lodate trạng thái Shipped -To confirm receive - Canceled
     [Documentation]    TẠO hoá đơn khi bật chức năng tự động chọn hàng lô date khi tạo hoá đơn, hoá đơn được tạo sẽ vào danh sách đơn thành công
-    [Tags]    omni        KOL-1687    shopee    quick   system    dev
+    [Tags]    omni  order     KOL-1687    shopee    quick   system    dev
     Đăng nhập quản lý trên Kiotviet                                             ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
@@ -181,7 +181,7 @@ ${ten_san_pham_tren_san_case_lodate}                    Sữa rửa mặt 146887
 
 [Shopee] Tạo hoá đơn với hàng lodate trạng thái Shipped -To confirm receive
     [Documentation]    TẠO hoá đơn khi bật chức năng tự động chọn hàng lô date khi tạo hoá đơn, hoá đơn được tạo sẽ vào danh sách đơn thành công
-    [Tags]    omni        KOL-1688   shopee   system    dev
+    [Tags]    omni  order     KOL-1688   shopee   system    dev
     Đăng nhập quản lý trên Kiotviet                                             ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
@@ -218,7 +218,7 @@ ${ten_san_pham_tren_san_case_lodate}                    Sữa rửa mặt 146887
 
 [Shopee] Tạo hoá đơn với hàng lodate thành công khi bật chức năng tự động chọn hàng lô date
     [Documentation]    TẠO hoá đơn khi bật chức năng tự động chọn hàng lô date khi tạo hoá đơn, hoá đơn được tạo sẽ vào danh sách đơn thành công
-    [Tags]    omni        KOL-1689   shopee   system    dev
+    [Tags]    omni  order     KOL-1689   shopee   system    dev
     Đăng nhập quản lý trên Kiotviet                                             ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
@@ -252,7 +252,7 @@ ${ten_san_pham_tren_san_case_lodate}                    Sữa rửa mặt 146887
 
 [Shopee] Tạo hoá đơn với hàng lodate thành công khi tắt chức năng tự động chọn hàng lô date
     [Documentation]    TẠO hoá đơn khi TẮT chức năng tự động chọn hàng lô date khi tạo hoá đơn, hoá đơn được tạo sẽ vào dnah sách đơn lỗi
-    [Tags]    omni        KOL-1690    shopee    system    dev
+    [Tags]    omni  order     KOL-1690    shopee    system    dev
     Đăng nhập quản lý trên Kiotviet                                             ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee

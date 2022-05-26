@@ -17,7 +17,7 @@ Test Teardown      Run keywords
 
 *** Test Cases ***
 [Tiki] Đồng bộ tồn kho trên Tiki
-    [Tags]    omni        KOL-1631    tiki    smoke   system   live    dev    quick
+    [Tags]    omni    KOL-1631    tiki    smoke   system   live    dev    quick    inventory
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
     Mở menu cập nhật kết nối sàn giao dịch                                  ${tiki_shop}
@@ -34,7 +34,7 @@ Test Teardown      Run keywords
     Kiểm tra đồng bộ tồn kho trên Tiki thông qua API
 
 [Tiki] Đồng bộ giá bán trên Tiki
-    [Tags]    omni       KOL-1632    tiki    smoke    live      dev    quick
+    [Tags]    omni   KOL-1632    tiki    smoke    live      dev    quick    price
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
     Mở menu cập nhật kết nối sàn giao dịch                                  ${tiki_shop}
@@ -56,7 +56,7 @@ Test Teardown      Run keywords
     Kiểm tra đồng bộ giá trên Tiki thông qua API
 
 [Tiki] Thay đổi bảng giá đồng bộ trên tiki
-    [Tags]    omni        KOL-7694    tiki   system   live   dev
+    [Tags]    omni    KOL-7694    tiki   system   live   dev    price
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
     Mở menu cập nhật kết nối sàn giao dịch                                  ${tiki_shop}
@@ -75,7 +75,7 @@ Test Teardown      Run keywords
     Kiểm tra đồng bộ giá theo thiết lập giá trên Tiki thông qua API
 
 [Tiki] Thêm hàng hóa vào bảng giá thiết lập
-    [Tags]    omni       KOL-7695	 tiki   system   live   dev
+    [Tags]    omni   KOL-7695	 tiki   system   live   dev     price
     Đi đến 'Thiết lập giá'
     Xóa bộ lọc bảng giá                                                     Bảng giá chung
     Thêm bộ lọc bảng giá                                                    AutoPricebook
@@ -98,7 +98,7 @@ Test Teardown      Run keywords
     Kiểm tra đồng bộ giá theo thiết lập giá trên Tiki thông qua API
 
 [Tiki] Xóa hàng hóa khỏi bảng giá thiết lập
-    [Tags]    omni        KOL-7696	    tiki   system   live   dev
+    [Tags]    omni    KOL-7696	  tiki   system   live   dev  price
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
     Mở menu cập nhật kết nối sàn giao dịch                                  ${tiki_shop}

@@ -35,7 +35,7 @@ ${nghanh_hang_san_pham}                       Văn Phòng Phẩm > Bút Các Lo�
 ${ten_hinh_anh}                               dang_ban_san_pham_mot_nghanh_hang_shopee.jpg
 *** Test Cases ***
 [Shopee] Đồng bộ trợ giá shopee hoàn lại khi trả hàng
-    [Tags]    omni       KOL-3747    shopee    system    dev    #important
+    [Tags]    omni       KOL-3747    shopee    system    dev   price
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn Giao dịch
@@ -67,7 +67,7 @@ ${ten_hinh_anh}                               dang_ban_san_pham_mot_nghanh_hang_
             ...    "buyer_paid_shipping_fee": 0,"seller_coin_cash_back":2000 => Chuyển trạng thái       READY_TO_SHIP
             ...    Then trường phí trả DTGH tại đặt hàng và hóa đơn view như sau : phí vận chuyển = -2000, phí cố định = 2000,
             ...     phí dịch vụ = 2000,phí thanh toán = 2000 , tổng phí : 4000
-    [Tags]    omni        KOL-3748    shopee        system     dev    #important
+    [Tags]    omni        KOL-3748    shopee        system     dev   price
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}                          ${account}                      ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
@@ -90,7 +90,7 @@ ${ten_hinh_anh}                               dang_ban_san_pham_mot_nghanh_hang_
     ...    => Chuyển trạng thái       READY_TO_SHIP => SHIPPED => Update phí vận chuyển thực tế buyer_paid_shipping_fee"= 2000
     ...    Then trường phí trả DTGH tại đặt hàng và hóa đơn view như sau : phí vận chuyển = 0 , phí cố định = 2000,
     ...    phí dịch vụ = 2000,phí thanh toán = 2000 , tổng phí : 6000
-    [Tags]    omni        KOL-3749    shopee   system     dev
+    [Tags]    omni        KOL-3749    shopee   system     dev   price
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
@@ -121,7 +121,7 @@ ${ten_hinh_anh}                               dang_ban_san_pham_mot_nghanh_hang_
 
     ...     Then trường phí trả DTGH tại đặt hàng và hóa đơn view như sau : phí vận chuyển = 0 , phí cố định = 2000,
     ...     phí dịch vụ = 2000,phí thanh toán = 2000 , tổng phí : 6000
-    [Tags]    omni        KOL-3750    shopee     #system     dev
+    [Tags]    omni        KOL-3750    shopee     price
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
@@ -153,7 +153,7 @@ ${ten_hinh_anh}                               dang_ban_san_pham_mot_nghanh_hang_
 
 [Shopee] Đăng bán sản phẩm lên sàn 1 nghành hàng
     [Documentation]
-    [Tags]    omni        KOL-3751    shopee    #system     dev    #important
+    [Tags]    omni        KOL-3751    shopee    price
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee

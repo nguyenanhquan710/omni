@@ -10,7 +10,7 @@ ${ma_sp_kv}           TIKIMAP3
 *** Test Cases ***
 [Tiki] Tự động mapping hàng hoá nếu trùng SKU
     [Documentation]  -1 shop trên sàn có 1 Sp A trên sàn có SKU và 123 -SP B trên kv có mã hàng là 123  => TỰ ĐỘNG LIÊN KẾT SP A TRÊN SÀN A - B TRÊN KV
-    [Tags]    KOL-1633   tiki   smoke    live    dev    quick   api
+    [Tags]    KOL-1633   tiki   smoke    live    dev    quick   api    mapping
     Lấy thông tin cấu hình thiết lập                                tiki
     Tùy chỉnh đồng bộ mapping hàng hóa                              tiki              auto_mapping_product=${False}
     Xóa liên kết mapping hàng hóa                                   ${ma_sp_kv}

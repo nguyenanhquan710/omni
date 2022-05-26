@@ -13,7 +13,7 @@ Suite Setup        Login qua API
 
 *** Test Cases ***
 [Shopee] Tạo hóa đơn cho hàng hóa thường có trạng thái COMPLETED - LOGISTICS_DELIVERY_DONE
-    [Tags]    KOL-16472   shopee   smoke   dev   system   api
+    [Tags]    KOL-16472   shopee   smoke   dev   system   api   order
     Lấy thông tin cấu hình thiết lập                                shopee
     Bật đồng đơn hàng                                               shopee
     Mapping hàng hóa trên sàn                                       ${item_id[0]}  ${ma_hang_tren_kv[0]}

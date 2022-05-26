@@ -39,7 +39,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
 
 *** Test Cases ***
 [Shopee] Đồng bộ đơn hàng theo option tạo hôm nay
-    [Tags]    omni       KOL-7687    shopee   smoke   #dev   system
+    [Tags]    omni  order  KOL-7687   shopee   smoke   #dev   system
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
@@ -61,7 +61,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     ...     close all browsers
 
 [Shopee] Đồng bộ đơn hàng theo option tạo sau khi thiết lập
-    [Tags]    omni       KOL-7688    shopee   smoke   #dev   system
+    [Tags]    omni    order   KOL-7688    shopee   smoke   #dev   system
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
@@ -81,7 +81,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     ...     close all browsers
 
 [Shopee] Đồng bộ đơn hàng theo option tạo hoặc cập nhật hôm nay
-    [Tags]    omni      KOL-7689    shopee   smoke   #dev   system
+    [Tags]    omni  order   KOL-7689    shopee   smoke   #dev   system
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee
@@ -103,7 +103,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     ...     close all browsers
 
 [Shopee] Đồng bộ đơn hàng theo option tạo hoặc cập nhật sau khi thiết lập
-    [Tags]    omni       KOL-7690    shopee   smoke   #dev   system
+    [Tags]    omni  order    KOL-7690    shopee   smoke   #dev   system
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                        Shopee

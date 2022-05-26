@@ -10,7 +10,7 @@ ${ma_sp_kv}          SP909887673
 
 *** Test Cases ***
 [Tiki] Đồng bộ tồn kho trên Tiki
-    [Tags]    KOL-1631    tiki    smoke   system   live    dev    quick   api
+    [Tags]    KOL-1631    tiki    smoke   system   live    dev    quick   api    inventory
     Lấy thông tin cấu hình thiết lập            tiki
     Bật đồng bộ tồn                             tiki
     Lấy item id của sản phẩm                    ${tiki_shop}   ${ma_sp_kv}
@@ -19,7 +19,7 @@ ${ma_sp_kv}          SP909887673
     Kiểm tra đồng bộ tồn kho trên Tiki thông qua API
 
 [Tiki] Đồng bộ giá bán trên Tiki
-    [Tags]   KOL-1632    tiki    smoke    live      dev    quick   api
+    [Tags]   KOL-1632    tiki    smoke    live      dev    quick   api    price
     Lấy thông tin cấu hình thiết lập            tiki
     Bật đồng bộ giá                             tiki
     Lấy item id của sản phẩm                    ${tiki_shop}   ${ma_sp_kv}

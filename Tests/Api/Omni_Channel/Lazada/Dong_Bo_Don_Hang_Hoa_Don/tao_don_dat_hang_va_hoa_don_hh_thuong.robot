@@ -14,7 +14,7 @@ Suite Setup        Login qua API
 
 *** Test Cases ***
 [Lazada] Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái pending
-    [Tags]     KOL-1652    lazada    smoke     dev   api
+    [Tags]     KOL-1652    lazada    smoke     dev   api    order
     Lấy thông tin cấu hình thiết lập                                lazada
     Bật đồng đơn hàng                                               lazada
     Lấy item id của sản phẩm                                        ${ten_san_pham_tren_san_case1[0]}
@@ -23,7 +23,7 @@ Suite Setup        Login qua API
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
 
 [Lazada] Tạo hoá đơn trên KV với sản phẩm thường trạng thái ready_to_ship
-    [Tags]     	KOL-1653  lazada     smoke     dev   api
+    [Tags]     	KOL-1653  lazada     smoke     dev   api    order
     Lấy thông tin cấu hình thiết lập                                lazada
     Bật đồng đơn hàng                                               lazada
     Lấy item id của sản phẩm                                        ${ten_san_pham_tren_san_case1[0]}
