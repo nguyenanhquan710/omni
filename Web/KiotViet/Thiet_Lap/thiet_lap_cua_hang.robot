@@ -435,11 +435,11 @@ Thêm kết nối gian hàng tmdt
     Lưu cấu hình đồng bộ đơn hàng tạo kể từ hôm nay
 
 *** Variables ***
-${title_menu_cnkn}                                      //span[contains(text(),'Cập nhật kết nối sàn giao dịch')]
+${title_menu_cnkn}                                      (//span[contains(text(),'Cập nhật kết nối sàn giao dịch')]|//span[contains(text(),'Cập nhật kết nối')])[1]
 ${toast_check_message}                                  //div[@class="toast-message"]
 ${button_ql_thu_khac_active}                            //h3[text()='Thu khác khi bán hàng']/parent::div/following-sibling::div/span[@class='toogle active']
 ${button_ql_thu_khac_not_active}                        //h3[text()='Thu khác khi bán hàng']/parent::div/following-sibling::div/span[@class='toogle']
-${button_dong_cua_so_cau_hinh_ket_noi_san}              //div[preceding-sibling::span[contains(text(),'Cập nhật kết nối sàn giao dịch')]]/a/span[@role='presentation']
+${button_dong_cua_so_cau_hinh_ket_noi_san}              (//div[preceding-sibling::span[contains(text(),'Cập nhật kết nối sàn giao dịch')]]/a/span[@role='presentation']| //div[preceding-sibling::span[contains(text(),'Cập nhật kết nối ')]]/a/span[@role='presentation'])[1]
 ${label_giao_dich}                                      //span[@class='k-span ng-binding' and text() = 'Giao dịch']
 ${button_save_hh_kv}                                    //a[@ng-enter="SaveProduct()"]
 ${textbox_ten_kv}                                       //input[@kv-valid-special-chars="Tên hàng"]
