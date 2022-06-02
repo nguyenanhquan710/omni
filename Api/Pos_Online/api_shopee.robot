@@ -8,7 +8,7 @@ Library           ../../Common/Lib/authorize.py
 *** Variables ***
 ${endpoint_shopee_webhook_tool}                     https://kvpos.com:57923
 ${endpoint_shopee_webhook_update_stt}               /webhook/shopeeOrderUpdateStatus
-${endpoint_kvpos_oders}                             https://k8s.kvpos.com:53024
+${endpoint_kvpos_oders}                             https://k8s.kvpos.com:53025
 ${endpoint_oders_get}                               /orders/get
 ${shopee_shop}                                      Platform SANDBOX 3218 240f8e7da4611a92a8f6
 ${endpoint_cancel_oder_raw}                         /orders/{}/cancel
@@ -172,7 +172,7 @@ Cập nhật trạng thái đơn hàng
 
     [Arguments]    ${get_ma_dh_shopee}    ${order_Status}
     ${headers}    Create Dictionary    Content-Type=application/json
-    ${data_update_stt}    Set Variable    { "orderSn": "${get_ma_dh_shopee}", "orderStatus": "${order_Status}" }
+    ${data_update_stt}    Set Variable    { "orderSn": "${get_ma_dh_shopee}", "orderStatus": "${order_Status}", "tracking_no":"123" }
     Log    ${data_update_stt}
     Create Session    lolo1    ${endpoint_shopee_tool}
     ${resp1}=    Post Request    lolo1    ${endpoint_shopee_update_order_status}   data=${data_update_stt}    headers=${headers}
@@ -199,7 +199,7 @@ Lấy chi tiết thông tin trạng thái đơn hàng
     ${headers}      create dictionary    Content-Type=application/json
     ${data}     set variable    {"shopid":"${shop_id}","ordersn_list":["${order_sn}"]}
     log    ${data}
-    create session    lolo1     ${endpoint_shopee_tool}
+    create session    lolo1     ${endpoint_shopee_tool}    verify=True
     ${resp1}=   post request    lolo1   ${endpoint_get_order}   data=${data}    headers=${headers}
     log    ${resp1.request.body}
     log    ${resp1.json()}
@@ -217,7 +217,7 @@ Lấy chi tiết thông tin trạng thái đơn hàng
     set test variable    ${get_item_name}       ${get_item_name}
     ${get_total_amount}     Get data from response json     ${resp1.json()}      $..total_amount
     set test variable    ${get_total_amount}      ${get_total_amount}
-
+    [Return]    ${resp1}
 
 Post Webhook trạng thái đơn
     [Documentation]     1. CHƯA XỬ LÝ: order_status = READY_TO_SHIP  tracking_no =rỗng
@@ -266,21 +266,6 @@ Get thông tin đơn hàng trên KV Pos
     Should Be Equal As Strings    ${resp1.status_code}    200
     [Return]    ${resp1.json()}
 
-Lấy tất cả đơn hàng đã sẵn sàng giao trong DS Đã xử lý
-    Get BearerToken as suite variable    admin
-    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
-    ${data_cancel_oder}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034","tab":"processed","exact":true,"OrderProcess":2}
-    Log    ${data_cancel_oder}
-    Create Session    lolo1    ${endpoint_kvpos_oders}
-    ${resp1}=    Post Request    lolo1    ${endpoint_oders_get}   data=${data_cancel_oder}    headers=${headers}
-    Log    ${resp1.request.body}
-    Log    ${resp1.json()}
-    log    ${resp1.status_code}
-    Should Be Equal As Strings    ${resp1.status_code}    200
-    ${get_oder_sn}     Get Value From Json    ${resp1.json()}    $..OrderId
-    log    ${get_oder_sn}
-    [Return]     ${get_oder_sn}
-
 Tạo đơn hàng có trạng thái UNPAID trên sàn Shopee Pos Online
     [Arguments]    ${input_shopee}    ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${order_Status}    ${tracking_No}=${EMPTY}
     #Chuyển bị data 'thông tin người dùng'
@@ -327,6 +312,7 @@ Tạo đơn hàng có trạng thái UNPAID trên sàn Shopee Pos Online
     [Return]    ${info}
     ${order_sn}     get from dictionary    ${info}      ma_dh_shopee
     set test variable    ${order_sn}        ${order_sn}
+
 Lấy tất cả đơn hàng chưa sẵn sàng giao trong DS Đã xử lý
     Get BearerToken as suite variable    admin
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
