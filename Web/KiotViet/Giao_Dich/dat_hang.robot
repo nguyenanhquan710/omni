@@ -209,7 +209,7 @@ ${check_box_da_huy}                             //label[text()='Đã hủy']
 ${button_kvopenSyncSalesChannel}                //a[@class='btn btn-success kvopenSyncSalesChannel']
 ${text_box_tim_kiem_theo_ma_dat_hang}           //input[@placeholder='Theo mã đặt hàng']
 ${xpath_results_search}                         //div[@ng-if="vm.itemType == 'order'"]
-${button_close_oder_errors}                     //span[@class='k-window-title'][.='Đồng bộ Tiki, Lazada, Shopee, Sendo']/following-sibling::div//a[@role='button']
+${button_close_oder_errors}                     //span[@class='k-window-title'][.='Đồng bộ Tiki, Lazada, Shopee, Sendo']/following-sibling::div//a[@role='button']|//span[@class='k-window-title'][.='Đồng bộ Tiktok Shop, Tiki, Lazada, Shopee, Sendo']/following-sibling::div//a[@role='button']
 ${button_dong_bo_lai}                           //a[@title='Đồng bộ lại']
 #thông tin đơn hàng trên đơn đặt hàng
 ${xpath_thong_tin_don_hang}                     (//tbody[@role="rowgroup"]/tr)[4]
