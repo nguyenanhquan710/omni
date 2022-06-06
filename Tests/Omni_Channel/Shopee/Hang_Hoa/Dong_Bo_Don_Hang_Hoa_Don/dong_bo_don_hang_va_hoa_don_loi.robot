@@ -42,8 +42,8 @@ Test Setup            Check test run condition
 @{list_don_gia_san_pham_case_XNCH}                              10000
 @{tong_tien_hang_case_XNCH}                                     10000
 # case tạo đơn đặt hàng imie
-${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩy sp
-@{list_sku_san_pham_tren_san_case_Imei_error}                   abc
+${ten_san_pham_tren_san_case_Imei_error}                        SP000042
+@{list_sku_san_pham_tren_san_case_Imei_error}                   SP000042
 @{list_ten_san_pham_tren_kv_case_Imei_error}                    shopee tạo đơn đặt hàng lỗi với hàng Imei
 @{list_ma_hang_tren_kv_case_Imei_error}                         shopeeImeiErorr478
 @{list_so_luong_san_pham_Imei_error}                            1

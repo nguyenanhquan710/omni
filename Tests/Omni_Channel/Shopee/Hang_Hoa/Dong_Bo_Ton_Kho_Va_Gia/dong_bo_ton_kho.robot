@@ -48,7 +48,7 @@ Test Teardown      Run keywords
     Kiểm tra đồng bộ tồn kho 1n trên Shopee thông qua API
 
 [Shopee] Đồng bộ tồn và giá sau khi xóa và thêm mới kết nối gian hàng
-    [Tags]    omni  shopee   system    inventory
+    [Tags]    omni  shopee   system    inventory    KOL-8628
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
     Xóa liên kết sàn                                                        Platform SANDBOX 3218 156a2bd931afe97f20ba
@@ -60,7 +60,7 @@ Test Teardown      Run keywords
     Tùy chỉnh cấu hình đồng bộ giá bán                                      Bảng giá chung
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Chọn danh sách hàng liên kết theo tên shop                              Platform SANDBOX 3218 156a2bd931afe97f20ba
-    Liên kết hàng hóa đầu tiên trên shopee với hàng hóa trên kiotviet       AUTOinventoryCaseShopee     AUTOinventoryCase1
+    Liên kết hàng hóa đầu tiên trên shopee với hàng hóa trên kiotviet       áo ba lỗ họa tiết 214260     AUTOinventoryCase1
     Đi đến 'Danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOinventoryCase1
     Chọn cập nhật hàng hóa
