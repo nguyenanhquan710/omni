@@ -72,3 +72,4 @@ Get thông tin đơn hàng Posonline Tiki qua API
     set test variable      ${get_available_confirm_sla}     ${get_available_confirm_sla}
     ${get_ten_KH}                   Get data from response json     ${resp.json()}       $..full_name
     set test variable      ${get_ten_KH}       ${get_ten_KH}
+    [Return]    ${resp}

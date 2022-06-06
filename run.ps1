@@ -12,6 +12,7 @@ param (
 	[Parameter(Mandatory=$true)][string]$jobName,
 	[Parameter(Mandatory=$true)][string]$xray_importer,
 	[Parameter(Mandatory=$true)][string]$execution_id,
+	[Parameter(Mandatory=$true)][string]$testplan_id,
 	[Parameter(Mandatory=$true)][string]$project_key
 )
 
@@ -19,6 +20,9 @@ Write-Host "RUN TAG: "$tag
 Write-Host "----------------------------"
 
 $jenkinsJobName = $jobName.Replace("X-TEAM/","")
+if($testplan_id -ne ""){
+    $testPlanParam = " -DtestPlanKey="+$testplan_id
+}
 
 $tags = [string]$tag
 # $tags = $tags.Replace("::"," -i ")
@@ -57,11 +61,11 @@ Invoke-Expression -Command $command4
 
 if($xray_importer -eq "true"){
     if($execution_id -eq "new"){
-        ${command5} = "java -DprojectKey="+$project_key+" -Dfile="+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml -jar xray_importer.jar"
+        ${command5} = "java -DprojectKey="+$project_key + $testPlanParam +" -Dfile="+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml -jar xray_importer.jar"
         Write-Host $command5
         Invoke-Expression -Command $command5
     }else{
-        ${command5} = "java -DprojectKey="+$project_key+ " -DtestExecKey="+$execution_id+" -Dfile="+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml -jar xray_importer.jar"
+        ${command5} = "java -DprojectKey="+$project_key + $testPlanParam +" -DtestExecKey="+$execution_id+" -Dfile="+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml -jar xray_importer.jar"
         Write-Host $command5
         Invoke-Expression -Command $command5
     }
