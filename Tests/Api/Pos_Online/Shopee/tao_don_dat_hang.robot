@@ -69,7 +69,6 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
     Cập nhật trạng thái đơn hàng                              ${order_sn}    SHIPPED
     Cập nhật trạng thái đơn hàng                              ${order_sn}    IN_CANCEL
     Tạo thông tin giao hàng shopee logistics                  ${order_sn}    LOGISTICS_DELIVERY_FAILED
-#    Post Webhook trạng thái đơn                               ${shopee_shop}     ${order_sn}     IN_CANCEL
     Kiểm tra đơn hàng trong DS Đơn hủy                        ${order_sn}
 
 [Shopee] Test đơn hàng có trạng thái TO_CONFIRM

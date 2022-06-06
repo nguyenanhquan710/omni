@@ -36,7 +36,7 @@ Lấy tất cả đơn hàng trong DS Đang giao
 
 Lấy tất cả đơn hàng trong DS Đơn hủy
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
-    ${get_order}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034","tab":"to-cancel","exact":true}
+    ${get_order}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034","tab":"to-cancel","exact":true, "canceledTabFilter": "all"}
     Log    ${get_order}
     Create Session    lolo1    ${endpoint_kvpos_oders}
     ${resp1}=    Post Request    lolo1    ${endpoint_oders_get}   data=${get_order}    headers=${headers}
