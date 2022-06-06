@@ -195,7 +195,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
     Tìm kiếm đơn đặt hàng trên danh sách đồng bộ đơn lỗi Tiki, Lazada, Shopee, Sendo     ${ma_dh_kv}    ${get_item_id}
     Click đồng bộ đơn hàng lỗi
     Đóng popup Sync đơn hàng Tiki, Lazada, Shopee, Sendo
-    Tìm kiếm đơn hàng theo mã phiếu đặt
+    Tìm kiếm đơn hàng theo mã phiếu đặt                                                  ${ma_dh_kv}
     [Teardown]    run keywords
     ...     Log skip test condition
     ...     AND
