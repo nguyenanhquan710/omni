@@ -236,6 +236,13 @@ Chọn chức năng trên thao tác
     ${list_select_thao_tac_n}    replace string using regexp     ${list_select_thao_tac}    {}     ${ten_thao_tac}
     wait element and click      ${list_select_thao_tac_n}
 
+Chọn tên shop shopee để xuất file
+    [Arguments]    ${shopee_shop}
+    mouse over    ${dropdown_list_gian_hang}
+    wait element and click    ${dropdown_list_gian_hang}
+    wait until element is visible    //li[@role='option' and .='${shopee_shop}']
+    click element using js     //li[@role='option' and .='${shopee_shop}']
+
 Chọn bảng giá để xuất file
     [Arguments]    ${ten_bang_gia}
     mouse over    ${dropdown_list_bang_gia}
@@ -279,8 +286,7 @@ Xuất file mẫu Shopee theo tên bảng giá
     wait element and input text    ${input_tim_kiem_bang_gia_xuat_file}     ${ten_bang_gia}
     Wait Element And Click    //li[.="${ten_bang_gia}"]
     Wait Element And Click    ${button_xac_nhan_xuat_file}
-    wait until page contains element    //a[text()='Nhấn vào đây để tải xuống']         20s
-    sleep   3s
+#    wait until page contains element    //a[text()='Nhấn vào đây để tải xuống']         20s
     press keys    None       RETURN
 
 Lấy tên file excel tải về
@@ -352,8 +358,9 @@ ${button_close_popup_hh_kv_san}         (//span[@role="presentation"])[last()]
 ${checkbox_hh_dau_tien}                //*[@id="products"]/div[2]//tr[2]/td[2]/label/div
 ${button_thao_tac}                      //span[.='Thao tác']
 ${list_select_thao_tac}                 //span[.='Thao tác']/parent::a/following-sibling::ul/li/a[contains(text(),' {}')]
-${dropdown_list_bang_gia}               //*[@id='export-multi-product-form']/div[1]//span[2]/span
-${button_xac_nhan_bang_gia}             //a[@ng-click='onExportProduct()' and text()='Xác nhận']
+${dropdown_list_bang_gia}               //*[@id='export-multi-product-form']/div[2]//span[2]/span
+${dropdown_list_gian_hang}               //*[@id='export-multi-product-form']/div[1]//span[2]/span
+${button_xac_nhan_bang_gia}             //a[@ng-click='vm.onExportProduct()' and text()='Xác nhận']
 ${content_import_export}                (//*[@id='importExportContent'])[1]
 ${button_colse_export_shopee_file}      //span[.='Xuất file hàng hóa mẫu Shopee']/following-sibling::div/a[.='Close']
 ${button_ngung_kinh_doanh}              //a[text()=' Ngừng kinh doanh']

@@ -13,7 +13,7 @@ Suite Setup        Get BearerToken as suite variable    admin
 Suite Teardown     close all browsers
 
 *** Variables ***
-${listbox_shopee_price_info}                    (//ul[@aria-live="polite"])[last()]
+${listbox_shopee_price_info}                    (//ul[@aria-live="polite"])[7]
 
 *** Test Cases ***
 Check bảng giá trong dropdown-list được sắp xếp theo thứ tự alpha beta
@@ -32,7 +32,8 @@ Check export hàng hóa không thuộc bảng giá đang được chọn
     Chọn hàng hóa theo tên hàng hóa                           Hàng này thuộc bảng giá a
     Chọn hàng hóa theo tên hàng hóa                           Hàng này thuộc bảng giá b
     Xuất file mẫu Shopee theo tên bảng giá                    bảng giá a
-    Lấy tên file excel tải về
+    Kiểm tra popup xuất file theo bảng giá
+    Chờ đến khi file đã tải xuống thành công                                ${file_name}
     Đọc file download                                         C:\\auto_download\\${ten_file}      Bản đăng tải
     Check export hàng hóa không thuộc bảng giá được chọn      ${gia_sp_theo_bang_gia}    ${ten_sp}
     [Teardown]    close all browsers
@@ -111,6 +112,7 @@ Check case sửa giá trị bảng giá
     Click thao tác
     Chọn chức năng trên thao tác                                            Xuất file mẫu Shopee
     #check hiển thị chọn Bảng giá
+    Chọn tên shop shopee để xuất file                                   ${shopee_shop}
     Chọn bảng giá để xuất file                                          AutoPricebook
     Kiểm tra popup xuất file theo bảng giá
     Chờ đến khi file đã tải xuống thành công            ${file_name}
@@ -141,6 +143,7 @@ Check case sửa giá trị bảng giá
     Chọn hàng hoá đầu tiên
     Click thao tác
     Chọn chức năng trên thao tác                                            Xuất file mẫu Shopee
+    Chọn tên shop shopee để xuất file                                      ${shopee_shop}
     Kiểm tra không có tên bảng giá trong Xuất file hh mẫu Shopee            Bảng giá AT 1
     Click đăng xuất tài khoản
     #đăng nhập người dùng có quyền ở chi nhánh B, người dùng xem được bảng giá 'Bảng giá AT 1'

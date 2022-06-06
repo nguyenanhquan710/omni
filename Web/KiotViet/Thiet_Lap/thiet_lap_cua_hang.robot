@@ -89,6 +89,14 @@ Bật tính năng đồng bộ số lượng bán
     ...     AND
     ...     set test variable    ${changed}     1
 
+Tắt tính năng đồng bộ số lượng bán
+    ${display}     run keyword and return status       wait until element is visible    ${toogle_dong_bo_so_luong_ban_active}
+    run keyword if
+    ...     '${display}'=='True'
+    ...     run keywords    execute javascript click on element by xpath    ${toogle_dong_bo_so_luong_ban_active}
+    ...     AND
+    ...     set test variable    ${changed}     1
+
 Bật tính năng đồng bộ đơn hàng
     ${display}     run keyword and return status       wait until element is visible    ${toogle_dong_bo_don_hang_active}
     run keyword if

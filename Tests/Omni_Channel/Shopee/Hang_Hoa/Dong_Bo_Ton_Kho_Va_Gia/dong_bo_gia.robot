@@ -20,7 +20,7 @@ Test Teardown      Run keywords
     Tùy chỉnh cấu hình đồng bộ giá bán                                      Bảng giá chung
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Chọn danh sách hàng liên kết theo tên shop                              ${shopee_shop}
-    Liên kết hàng hóa đầu tiên trên shopee với hàng hóa trên kiotviet       AUTOTLGBcaseShopee      AUTOTLGBcase1
+    Liên kết hàng hóa đầu tiên trên shopee với hàng hóa trên kiotviet       SP000007      AUTOTLGBcase1
     Đi đến 'Danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOTLGBcase1
     Chọn cập nhật hàng hóa
