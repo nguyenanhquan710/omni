@@ -21,7 +21,7 @@ ${button_tu_van_popup_qc}       //button[text()='Tôi cần tư vấn thêm']
 *** Test Cases ***
 [Lazada] Tạo đơn hàng trạng thái pending về màn hình Chưa xử lý
     [Documentation]    Tạo Đơn hàng trên sàn có trạng thái "pending"/"repacked"     EXPECT: Đơn hàng đồng bộ về trong DS " chưa xử lý "
-    [Tags]      KOL-3842    dev    pos
+    [Tags]      KOL-3842    dev    pos    system
     Tạo đơn đặt hàng sàn lazada trên KV pos             ${lazada_api_shop_id}       pending
     Đăng nhập quản lý trên Kiotviet                     ${web_url}    ${account}    ${password}
     Đi đến trang 'Chưa xử lý' Pos Online
@@ -30,7 +30,7 @@ ${button_tu_van_popup_qc}       //button[text()='Tôi cần tư vấn thêm']
 
 [Lazada] Tạo đơn hàng trạng thái repacked về màn hình Chưa xử lý
     [Documentation]    Tạo Đơn hàng trên sàn có trạng thái "pending"/"repacked"     EXPECT: Đơn hàng đồng bộ về trong DS " chưa xử lý "
-    [Tags]    KOL-3843      dev    pos
+    [Tags]    KOL-3843      dev    pos     system
     Tạo đơn đặt hàng sàn lazada trên KV pos             ${lazada_api_shop_id}       repacked
     Đăng nhập quản lý trên Kiotviet                     ${web_url}    ${account}    ${password}
     Đi đến trang 'Chưa xử lý' Pos Online
@@ -39,7 +39,7 @@ ${button_tu_van_popup_qc}       //button[text()='Tôi cần tư vấn thêm']
 
 [Lazada] Thay đổi trạng thái đơn hàng bằng cách đổi trạng thái đơn hàng trên sàn
     [Documentation]    Đơn hàng trong DS 'chưa xử lý' -> chuẩn bị hàng trên sàn (đổi trạng thái đơn hàng) -> đơn hàng ra khỏi DS 'chưa xử lý'
-    [Tags]    KOL-3844      dev    pos
+    [Tags]    KOL-3844      dev    pos     system
     Tạo đơn đặt hàng sàn lazada trên KV pos          ${lazada_api_shop_id}       repacked
     Đăng nhập quản lý trên Kiotviet                  ${web_url}    ${account}    ${password}
     Kiểm tra đơn hàng đã ở trong DS 'Chưa xử lý'     ${order_id}
@@ -49,7 +49,7 @@ ${button_tu_van_popup_qc}       //button[text()='Tôi cần tư vấn thêm']
 
 [Lazada] Kiểm tra nút 'Chuẩn bị hàng'
     [Documentation]    Chuẩn bị hàng -> đơn hàng chuyển từ tab 'chưa xử lý' sang tab 'đã xử lý'
-    [Tags]    KOL-3845      dev    pos
+    [Tags]    KOL-3845      dev    pos      system
     Tạo đơn đặt hàng sàn lazada trên KV pos          ${lazada_api_shop_id}       repacked
     Đăng nhập quản lý trên Kiotviet                  ${web_url}    ${account}    ${password}
     Kiểm tra đơn hàng đã ở trong DS 'Chưa xử lý'     ${order_id}
@@ -59,7 +59,7 @@ ${button_tu_van_popup_qc}       //button[text()='Tôi cần tư vấn thêm']
 
 [Lazada] Tạo đơn hàng Đã xử lý
     [Documentation]    Tạo Đơn hàng trên sàn có trạng thái packed/ready_to_ship     EXPECT: Đơn hàng  đồng bộ về trong DS " đã xử lý "
-    [Tags]      KOL-3846    dev    pos
+    [Tags]      KOL-3846    dev    pos     system
     Tạo đơn đặt hàng sàn lazada trên KV pos     ${lazada_api_shop_id}       packed
     Đăng nhập quản lý trên Kiotviet             ${web_url}    ${account}    ${password}
     Đi đến trang 'Đã xử lý' Pos Online
@@ -68,7 +68,7 @@ ${button_tu_van_popup_qc}       //button[text()='Tôi cần tư vấn thêm']
 
 [Lazada] Kiểm tra điều kiện đơn hàng ra khỏi danh sách Đã xử lý
     [Documentation]    Tạo đơn hàng có trạng thái "READ_TO_SHIP"   -> đổi trạng thái đơn hàng -> đơn hàng ra khỏi DS "Đã xử lý"
-    [Tags]    KOL-3847      dev    pos
+    [Tags]    KOL-3847      dev    pos     system
     Tạo đơn đặt hàng sàn lazada trên KV pos         ${lazada_api_shop_id}       ready_to_ship
     Đăng nhập quản lý trên Kiotviet                 ${web_url}    ${account}    ${password}
     Đi đến trang 'Đã xử lý' Pos Online
