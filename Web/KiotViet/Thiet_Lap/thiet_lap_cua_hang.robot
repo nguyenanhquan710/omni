@@ -432,21 +432,22 @@ Xóa liên kết gian hàng tmdt
     wait until page finish loading
 
 Thêm kết nối gian hàng tmdt
-    click element    //div[contains(@style,'display')]//button[contains(text(),'Thêm kết nối')]
-    wait element and click    //a[contains(text(),' Chọn tài khoản Shopee kết nối')]
+    [Arguments]    ${user}=SANDBOX.156a2bd931afe97f20ba      ${password}=67bfbb831ce58bc3       ${chi_nhanh}=autotmdt01
+    click element                           ${button_them_ket_noi}
+    wait element and click                  ${button_chon_tai_khoan_ket_noi}
     sleep   5s
-    @{windows}       get window handles
-    switch window    ${windows}[1]
-    click element    //div[@class='shopee-input__suffix']
-    wait element and click    //ul/li/div[text()='Vietnam']
-    input text       //input[@placeholder='Email / Phone / Username']       SANDBOX.156a2bd931afe97f20ba
-    input text       //input[@placeholder='Password']                       67bfbb831ce58bc3
-    click element using js    //button[span[text()='Log In']]
-    wait element and click    //button[span/span[text()='Confirm Authorization']]
-    switch window    ${windows}[0]
-    wait until element is not visible    //a[contains(text(),' Chọn tài khoản Shopee kết nối')]     20s
-    click element               //span[contains(text(),'Chọn chi nhánh')]
-    click element               //ul[@aria-hidden='false']/li[text()='autotmdt01']
+    @{windows}                              get window handles
+    switch window                           ${windows}[1]
+    click element                           ${button_chon_dang_nhap_tk_shopee}
+    wait element and click                  ${option_chon_viet_nam}
+    input text                              ${input_tai_khoan_shopee}       SANDBOX.156a2bd931afe97f20ba
+    input text                              ${input_mat_khau_shopee}        67bfbb831ce58bc3
+    click element using js                  ${button_login_shopee}
+    wait element and click                  ${button_confirm_login_shopee}
+    switch window                           ${windows}[0]
+    wait until element is not visible       ${button_chon_tai_khoan_ket_noi}     20s
+    click element                           ${button_chon_chi_nhanh}
+    click element                           //ul[@aria-hidden='false']/li[text()='${chi_nhanh}']
     Lưu cấu hình đồng bộ đơn hàng tạo kể từ hôm nay
 
 *** Variables ***
@@ -512,4 +513,12 @@ ${option_thoi_gian_dong_bo_sau_khi_thiet_lap}           //ul[@data-role='staticl
 ${button_tat_dong_bo_don_hang_confirm}                  (//button[@ng-enter='onConfirm()'])[last()]
 ${button_dong_y_xoa_lien_ket_shop}                      //div[@style='']//button[text()='Đồng ý']
 ${button_them_ket_noi}                                  //div[contains(@style,'display')]//button[contains(text(),'Thêm kết nối')]
+${button_chon_tai_khoan_ket_noi}                        //a[contains(text(),' Chọn tài khoản Shopee kết nối')]
+${button_chon_dang_nhap_tk_shopee}                      //div[@class='shopee-input__suffix']
+${option_chon_viet_nam}                                 //ul/li/div[text()='Vietnam']
+${input_tai_khoan_shopee}                               //input[@placeholder='Email / Phone / Username']
+${input_mat_khau_shopee}                                //input[@placeholder='Password']
+${button_login_shopee}                                  //button[span[text()='Log In']]
+${button_confirm_login_shopee}                          //button[span/span[text()='Confirm Authorization']]
+${button_chon_chi_nhanh}                                //span[contains(text(),'Chọn chi nhánh')]
 ${url_thiet_lap_cua_hang}                               ${web_url}/#/PosParameter#tab-product
