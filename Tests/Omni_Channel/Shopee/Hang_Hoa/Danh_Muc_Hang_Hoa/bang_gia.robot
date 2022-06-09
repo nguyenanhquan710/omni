@@ -10,7 +10,7 @@ Resource           ../../../../../Web/KiotViet/Thiet_Lap/quan_ly_nguoi_dung.robo
 Resource           ../../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
 Library            ExcelLibrary
 Suite Setup        Get BearerToken as suite variable    admin
-Suite Teardown     close all browsers
+#Suite Teardown     close all browsers
 
 *** Variables ***
 ${listbox_shopee_price_info}                    (//ul[@aria-live="polite"])[7]
@@ -156,8 +156,8 @@ Check case sửa giá trị bảng giá
     Chọn bảng giá để xuất file                                              Bảng giá AT 1
     Kiểm tra popup xuất file theo bảng giá
     Chờ đến khi file đã tải xuống thành công                                ${file_name}
-    [Teardown]     run keywords    xoá người dùng    userTestA    AND    xoá người dùng    userTestB
-    ...     AND    close all browsers    AND    remove file    C:\\auto_download\\${file_name}
+#    [Teardown]     run keywords    xoá người dùng    userTestA    AND    xoá người dùng    userTestB
+#    ...     AND    close all browsers    AND    remove file    C:\\auto_download\\${file_name}
 
 *** Keywords ***
 Cài đặt quyền người dùng ở chi nhánh
@@ -212,6 +212,7 @@ Chờ đến khi file đã tải xuống thành công
     FOR    ${i}    IN RANGE    3
         ${check}    run keyword and return status    file should exist    C:\\auto_download\\${file_name}
         run keyword if    '${check}'=='False'    sleep    10s
+        capture page screenshot     selenium-screenshot-1.png
         exit for loop if    ${check}
         run keyword if    '${i}'=='2'    fail      "${file_name}" tải xuống không thành công
     END
