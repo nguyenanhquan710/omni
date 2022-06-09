@@ -104,9 +104,9 @@ Suite Setup        Get BearerToken as suite variable    admin
 [Tiki] Xác nhận còn hàng đơn dropship Tiki
     [Documentation]     Tạo Đơn hàng dropship trên sàn TIKI có trạng thái "Statuses = queueing ". click "Xác nhận đơn" chọn còn hàng
     ...                 EXPECT: Xác nhận còn hàng thành công đơn hàng chuyển từ tab "chưa xử lý" sang tab "đã xử lý"
-    [Tags]           KOL-6875    dev      pos     tiki
+    [Tags]           KOL-6875    dev      pos     tiki    system
     Tạo đơn hàng tiki trên posonline             ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
-    ...    ${so_luong_sp_tiki}     dropship      queueing     system
+    ...    ${so_luong_sp_tiki}     dropship      queueing     
     Đăng nhập quản lý trên Kiotviet                        ${web_url}    ${account}    ${password}
     Đi đến trang 'Chưa xử lý' Pos Online
     Tìm kiếm đơn hàng                                      ${order_sn}
