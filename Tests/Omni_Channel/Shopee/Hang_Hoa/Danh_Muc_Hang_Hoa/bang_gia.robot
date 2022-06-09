@@ -34,7 +34,7 @@ Check export hàng hóa không thuộc bảng giá đang được chọn
     Xuất file mẫu Shopee theo tên bảng giá                    bảng giá a
     Kiểm tra popup xuất file theo bảng giá
     Chờ đến khi file đã tải xuống thành công                                ${file_name}
-    Đọc file download                                         C:\\auto_download\\${ten_file}      Bản đăng tải
+    Đọc file download                                         C:\\auto_download\\${file_name}      Bản đăng tải
     Check export hàng hóa không thuộc bảng giá được chọn      ${gia_sp_theo_bang_gia}    ${ten_sp}
     [Teardown]    close all browsers
 
@@ -208,9 +208,11 @@ Kiểm tra popup xuất file theo bảng giá
 
 Chờ đến khi file đã tải xuống thành công
     [Arguments]    ${file_name}
+    run keyword and ignore error      press keys    None    ENTER
     FOR    ${i}    IN RANGE    3
         ${check}    run keyword and return status    file should exist    C:\\auto_download\\${file_name}
         run keyword if    '${check}'=='False'    sleep    10s
+        capture page screenshot     selenium-screenshot-1.png
         exit for loop if    ${check}
         run keyword if    '${i}'=='2'    fail      "${file_name}" tải xuống không thành công
     END
