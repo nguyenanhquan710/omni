@@ -1,6 +1,7 @@
 *** Settings ***
 Resource        ../../../Common/Lib/common_web_keywords.robot
 Resource        ../../../Common/Lib/common_kiotviet_keywords.robot
+Resource        ../../../Common/Lib/common_keywords.robot
 Resource        ../../../Resources/Environment_Data/Env_Product/${env}.robot
 
 *** Keywords ***
@@ -96,6 +97,12 @@ Tắt tính năng đồng bộ số lượng bán
     ...     run keywords    execute javascript click on element by xpath    ${toogle_dong_bo_so_luong_ban_active}
     ...     AND
     ...     set test variable    ${changed}     1
+
+Click button đồng ý Tắt đồng bộ số lượng bán
+    run keyword and warn on failure    should contains      ${popup_confirm_msg}     Nếu TẮT tính năng Đồng bộ số lượng bán, các hàng hóa đã đồng bộ lỗi này sẽ không còn trong danh sách được đồng bộ lại nữa.
+    ...     Bạn có chắc chắn muốn TẮT tính năng đồng bộ số lượng bán hàng hóa?
+    run keyword and ignore error      wait element and click    ${button_dong_y}
+    wait until page finish loading
 
 Bật tính năng đồng bộ đơn hàng
     ${display}     run keyword and return status       wait until element is visible    ${toogle_dong_bo_don_hang_active}
@@ -443,6 +450,8 @@ Thêm kết nối gian hàng tmdt
     Lưu cấu hình đồng bộ đơn hàng tạo kể từ hôm nay
 
 *** Variables ***
+${button_dong_y}                                        //button[@class="btn-confirm btn btn-success" and text()='Đồng ý']
+${popup_confirm_msg}                                    //p[@class="confirm-message"]
 ${title_menu_cnkn}                                      (//span[contains(text(),'Cập nhật kết nối sàn giao dịch')]|//span[contains(text(),'Cập nhật kết nối')])[1]
 ${toast_check_message}                                  //div[@class="toast-message"]
 ${button_ql_thu_khac_active}                            //h3[text()='Thu khác khi bán hàng']/parent::div/following-sibling::div/span[@class='toogle active']
