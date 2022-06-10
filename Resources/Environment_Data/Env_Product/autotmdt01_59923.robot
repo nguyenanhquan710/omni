@@ -28,7 +28,7 @@ ${lazada_api_shop_id}       200165964007
 
 #Tiki Shop
 ${tiki_api_endpoint}        https://api.tiki.vn
-${tiki_bearer_token}        3D_nycPYB6LupErp0roGD_rJQdJYNIjYUBhj-j-afJA.YsPmGItYUfCCBkIBjIZ292ydjn2n98OhfgSAjVtS76Y
+${tiki_bearer_token}        6ZUFUVMsDoLu2fVNxt9rhhEJ-W4naiJnvSlyl77vFCs.skt5ugqLmZNvyueFGboYTF-WMw9Yvs2qdRtuK_hbhm0
 ${tiki_shop}                KiotViet
 
 #Sendo Shop

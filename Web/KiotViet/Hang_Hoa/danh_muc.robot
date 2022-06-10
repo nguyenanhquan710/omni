@@ -240,7 +240,7 @@ Chọn tên shop shopee để xuất file
     [Arguments]    ${shopee_shop}
     mouse over    ${dropdown_list_gian_hang}
     wait element and click    ${dropdown_list_gian_hang}
-    wait until element is visible    //li[@role='option' and .='${shopee_shop}']
+    run keyword and ignore error      wait until element is visible    //li[@role='option' and .='${shopee_shop}']
     click element using js     //li[@role='option' and .='${shopee_shop}']
 
 Chọn bảng giá để xuất file
