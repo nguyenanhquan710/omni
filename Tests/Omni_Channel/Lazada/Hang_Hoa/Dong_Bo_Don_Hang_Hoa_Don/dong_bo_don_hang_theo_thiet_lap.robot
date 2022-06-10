@@ -12,7 +12,7 @@ Test Setup            Check test run condition
 
 *** Test Cases ***
 [Lazada] Đồng bộ đơn hàng theo option tạo hôm nay
-    [Tags]    lazada   #system   dev
+    [Tags]    omni   order    KOL-7679    lazada   #system   dev
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
@@ -30,7 +30,7 @@ Test Setup            Check test run condition
     ...     AND    close all browsers
 
 [Lazada] Đồng bộ đơn hàng theo option tạo sau khi thiết lập
-    [Tags]    lazada   #system   dev
+    [Tags]    omni   order    lazada    KOL-7680    #system   dev
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
@@ -49,7 +49,7 @@ Test Setup            Check test run condition
     ...     AND    close all browsers
 
 [Lazada] Đồng bộ đơn hàng theo option tạo hoặc cập nhật từ hôm nay
-    [Tags]    lazada   #system   dev
+    [Tags]    omni   order    lazada     KOL-7681    #system   dev
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
@@ -67,7 +67,7 @@ Test Setup            Check test run condition
     ...     AND    close all browsers
 
 [Lazada] Đồng bộ đơn hàng theo option tạo hoặc cập nhật sau khi thiết lập
-    [Tags]    lazada   #system   dev
+    [Tags]    omni   order    lazada     KOL-7682    #system   dev
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada

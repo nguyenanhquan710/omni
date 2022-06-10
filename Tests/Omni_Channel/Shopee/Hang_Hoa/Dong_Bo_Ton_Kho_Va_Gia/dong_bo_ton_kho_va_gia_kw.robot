@@ -124,3 +124,7 @@ Kiểm tra giá của hàng hóa không đồng bộ lên sàn
     sleep    60s
     ${response}     Get item information via shopee api     ${id_hang_hoa}
     should be equal      ${gia_cu}     ${response.json()['item']['price']}
+
+Xóa liên kết sàn
+    [Arguments]    ${ten_shop}
+    run keyword and ignore error    Xóa liên kết gian hàng tmdt             ${ten_shop}

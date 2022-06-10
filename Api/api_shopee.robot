@@ -221,6 +221,18 @@ Get map id, item id, parent item id in Shopee by item sku thr API
     ${get_parent_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemSku=='${input_ma_hh_shopee}')].ParentItemId
     Return From Keyword       ${get_map_id}   ${get_item_id}    ${get_parent_item_id}
 
+Get map id, item id, parent item id in Shopee by item id thr API
+    [Arguments]     ${input_shopee}    ${input_ma_hh_shopee}
+    ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
+    ${endpoint_product_shopee}      StringFormat.Format String     ${endpoint_product_shopee}    ${get_shopee_channel_id}   ${BRANCH_ID}
+    ${get_resp}   Get Request and return body    ${endpoint_product_shopee}
+    ${jsonpath_item_id}     StringFormat.Format String     $..Data[?(@.ItemId=='{0}')].ItemId    ${input_ma_hh_shopee}
+    ${get_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemId=='${input_ma_hh_shopee}')].ItemId
+    ${get_map_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemId=='${input_ma_hh_shopee}')].Id
+    ${get_parent_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemId=='${input_ma_hh_shopee}')].ParentItemId
+    ${get_item_sku}      Get data from response json    ${get_resp}    $..Data[?(@.ItemId=='${input_ma_hh_shopee}')].ItemSku
+    Return From Keyword       ${get_map_id}   ${get_item_id}    ${get_parent_item_id}   ${get_item_sku}
+
 Get item id, parent item id and item sku in Shopee by Kv Product Sku thr API
     [Arguments]     ${input_shopee}    ${input_product}
     Log    ${input_product}
@@ -257,11 +269,11 @@ Get list item id by list product code in Shopee thr API
 
 Mapping product with shopee thr API
     [Arguments]   ${input_shopee}    ${input_ma_hh_shopee}   ${input_product}
-    ${get_map_id}  ${get_item_id}   ${get_parent_item_id}     Get map id, item id, parent item id in Shopee by item sku thr API     ${input_shopee}    ${input_ma_hh_shopee}
+    ${get_map_id}  ${get_item_id}   ${get_parent_item_id}   ${get_item_sku}     Get map id, item id, parent item id in Shopee by item id thr API     ${input_shopee}    ${input_ma_hh_shopee}
     ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
     ${get_product_id}   Get product id thr API    ${input_product}
     ${get_retailer_id}    Get RetailerID
-    ${data_str}    Set Variable     {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://banhang.test-stable.vn/portal/product/${get_item_id}","Id":"${get_map_id}","ItemId":${get_item_id},"ItemSku":"${input_ma_hh_shopee}","ParentItemId":${get_parent_item_id},"ChannelType":2,"Type":1,"RetailerId":${get_retailer_id},"RetailerCode":"${RETAILER_NAME}","BranchId":${BRANCH_ID},"ChannelId":${get_shopee_channel_id},"IsConnected":false,"CreatedDate":"","ModifiedDate":"","KvProductId":${get_product_id},"KvProductSku":"${input_product}","ErrorMessage":"","isSearch":true,"Status": "NORMAL","productSearchParam":"","KvProductFullName":"Dầu gội số 5"}}
+    ${data_str}    Set Variable     {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://banhang.test-stable.vn/portal/product/${get_item_id}","Id":"${get_map_id}","ItemId":${get_item_id},"ItemSku":"${get_item_sku}","ParentItemId":${get_parent_item_id},"ChannelType":2,"Type":1,"RetailerId":${get_retailer_id},"RetailerCode":"${RETAILER_NAME}","BranchId":${BRANCH_ID},"ChannelId":${get_shopee_channel_id},"IsConnected":false,"CreatedDate":"","ModifiedDate":"","KvProductId":${get_product_id},"KvProductSku":"${input_product}","ErrorMessage":"","isSearch":true,"Status": "NORMAL","productSearchParam":"","KvProductFullName":"Dầu gội số 5"}}
     Log    ${data_str}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True

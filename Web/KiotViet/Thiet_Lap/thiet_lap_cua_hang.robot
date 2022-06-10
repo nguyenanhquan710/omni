@@ -1,6 +1,7 @@
 *** Settings ***
 Resource        ../../../Common/Lib/common_web_keywords.robot
 Resource        ../../../Common/Lib/common_kiotviet_keywords.robot
+Resource        ../../../Common/Lib/common_keywords.robot
 Resource        ../../../Resources/Environment_Data/Env_Product/${env}.robot
 
 *** Keywords ***
@@ -88,6 +89,20 @@ Bật tính năng đồng bộ số lượng bán
     ...     run keywords    execute javascript click on element by xpath    ${toogle_dong_bo_so_luong_ban_not_active}
     ...     AND
     ...     set test variable    ${changed}     1
+
+Tắt tính năng đồng bộ số lượng bán
+    ${display}     run keyword and return status       wait until element is visible    ${toogle_dong_bo_so_luong_ban_active}
+    run keyword if
+    ...     '${display}'=='True'
+    ...     run keywords    execute javascript click on element by xpath    ${toogle_dong_bo_so_luong_ban_active}
+    ...     AND
+    ...     set test variable    ${changed}     1
+
+Click button đồng ý Tắt đồng bộ số lượng bán
+    run keyword and warn on failure    should contains      ${popup_confirm_msg}     Nếu TẮT tính năng Đồng bộ số lượng bán, các hàng hóa đã đồng bộ lỗi này sẽ không còn trong danh sách được đồng bộ lại nữa.
+    ...     Bạn có chắc chắn muốn TẮT tính năng đồng bộ số lượng bán hàng hóa?
+    run keyword and ignore error      wait element and click    ${button_dong_y}
+    wait until page finish loading
 
 Bật tính năng đồng bộ đơn hàng
     ${display}     run keyword and return status       wait until element is visible    ${toogle_dong_bo_don_hang_active}
@@ -410,12 +425,39 @@ Thêm hàng hoá KV mới tại danh sách liên kết
         exit for loop if                 '${count}'=='0'
    END
 
+Xóa liên kết gian hàng tmdt
+    [Arguments]    ${ten_shop}
+    click element    //td[following-sibling::td[@class='tdShopName']/div[contains(text(),'${ten_shop}')]]//a[@class='icon del dele']
+    click element    ${button_dong_y_xoa_lien_ket_shop}
+    wait until page finish loading
+
+Thêm kết nối gian hàng tmdt
+    [Arguments]    ${user}=SANDBOX.156a2bd931afe97f20ba      ${password}=67bfbb831ce58bc3       ${chi_nhanh}=autotmdt01
+    click element                           ${button_them_ket_noi}
+    wait element and click                  ${button_chon_tai_khoan_ket_noi}
+    sleep   5s
+    @{windows}                              get window handles
+    switch window                           ${windows}[1]
+    click element                           ${button_chon_dang_nhap_tk_shopee}
+    wait element and click                  ${option_chon_viet_nam}
+    input text                              ${input_tai_khoan_shopee}       SANDBOX.156a2bd931afe97f20ba
+    input text                              ${input_mat_khau_shopee}        67bfbb831ce58bc3
+    click element using js                  ${button_login_shopee}
+    wait element and click                  ${button_confirm_login_shopee}
+    switch window                           ${windows}[0]
+    wait until element is not visible       ${button_chon_tai_khoan_ket_noi}     20s
+    click element                           ${button_chon_chi_nhanh}
+    click element                           //ul[@aria-hidden='false']/li[text()='${chi_nhanh}']
+    Lưu cấu hình đồng bộ đơn hàng tạo kể từ hôm nay
+
 *** Variables ***
-${title_menu_cnkn}                                      //span[contains(text(),'Cập nhật kết nối sàn giao dịch')]
+${button_dong_y}                                        //button[@class="btn-confirm btn btn-success" and text()='Đồng ý']
+${popup_confirm_msg}                                    //p[@class="confirm-message"]
+${title_menu_cnkn}                                      (//span[contains(text(),'Cập nhật kết nối sàn giao dịch')]|//span[contains(text(),'Cập nhật kết nối')])[1]
 ${toast_check_message}                                  //div[@class="toast-message"]
 ${button_ql_thu_khac_active}                            //h3[text()='Thu khác khi bán hàng']/parent::div/following-sibling::div/span[@class='toogle active']
 ${button_ql_thu_khac_not_active}                        //h3[text()='Thu khác khi bán hàng']/parent::div/following-sibling::div/span[@class='toogle']
-${button_dong_cua_so_cau_hinh_ket_noi_san}              //div[preceding-sibling::span[contains(text(),'Cập nhật kết nối sàn giao dịch')]]/a/span[@role='presentation']
+${button_dong_cua_so_cau_hinh_ket_noi_san}              (//div[preceding-sibling::span[contains(text(),'Cập nhật kết nối sàn giao dịch')]]/a/span[@role='presentation']| //div[preceding-sibling::span[contains(text(),'Cập nhật kết nối ')]]/a/span[@role='presentation'])[1]
 ${label_giao_dich}                                      //span[@class='k-span ng-binding' and text() = 'Giao dịch']
 ${button_save_hh_kv}                                    //a[@ng-enter="SaveProduct()"]
 ${textbox_ten_kv}                                       //input[@kv-valid-special-chars="Tên hàng"]
@@ -469,4 +511,14 @@ ${select_tuy_chinh_dong_bo_thoi_gian}                   //span[preceding-sibling
 ${option_thoi_gian_dong_bo_hom_nay}                     //ul[@data-role='staticlist' and @aria-hidden='false']/li[text()='Hôm nay']
 ${option_thoi_gian_dong_bo_sau_khi_thiet_lap}           //ul[@data-role='staticlist' and @aria-hidden='false']/li[text()='Sau khi thiết lập']
 ${button_tat_dong_bo_don_hang_confirm}                  (//button[@ng-enter='onConfirm()'])[last()]
+${button_dong_y_xoa_lien_ket_shop}                      //div[@style='']//button[text()='Đồng ý']
+${button_them_ket_noi}                                  //div[contains(@style,'display')]//button[contains(text(),'Thêm kết nối')]
+${button_chon_tai_khoan_ket_noi}                        //a[contains(text(),' Chọn tài khoản Shopee kết nối')]
+${button_chon_dang_nhap_tk_shopee}                      //div[@class='shopee-input__suffix']
+${option_chon_viet_nam}                                 //ul/li/div[text()='Vietnam']
+${input_tai_khoan_shopee}                               //input[@placeholder='Email / Phone / Username']
+${input_mat_khau_shopee}                                //input[@placeholder='Password']
+${button_login_shopee}                                  //button[span[text()='Log In']]
+${button_confirm_login_shopee}                          //button[span/span[text()='Confirm Authorization']]
+${button_chon_chi_nhanh}                                //span[contains(text(),'Chọn chi nhánh')]
 ${url_thiet_lap_cua_hang}                               ${web_url}/#/PosParameter#tab-product

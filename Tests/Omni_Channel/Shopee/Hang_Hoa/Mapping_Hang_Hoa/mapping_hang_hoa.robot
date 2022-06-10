@@ -59,7 +59,7 @@ ${ma_sp_tren_KV_2}                          Systemshopee478s4
                 ...    2: Sản phẩm trên sàn"Y - sku 223" chưa có liên kết tới KV -> Thêm liên kết giữa Hàng Y tới sản phẩm Z trên sàn
                 ...    Expect: 1: Hệ thống xử lý tự động lưu lại liên kết
                 ...    2: Hiển thị thông tin gồm: Tên hàng - Thuộc tính (ĐVT), Mã hàng, Giá bán, Tồn, KH đặt, Đặt NCC.
-    [Tags]    KOL-2051   shopee    live   dev    system   #important
+    [Tags]    omni        KOL-2051   shopee    live   dev    system   mapping
     Đăng nhập quản lý trên Kiotviet                                             ${web_url}    ${account}    ${password}
     # case không tự động mapping
     Đi đến 'Danh mục'
@@ -96,7 +96,7 @@ ${ma_sp_tren_KV_2}                          Systemshopee478s4
     [Documentation]    1: 1: Tắt tự động mapping nếu trùng SKU, Trong ds hàng liên kết có 3 sp có SKU trùng với mã hàng trên KV
                 ...
                 ...    Expect: 1: 1: Hệ thống không tự động mapping những sản phẩm trên sàn có SKU trùng mã hàng trên KV .
-    [Tags]    KOL-2052   shopee    live   dev    system    #important
+    [Tags]    omni        KOL-2052   shopee    live   dev    system    mapping
     Đăng nhập quản lý trên Kiotviet                           ${web_url}    ${account}    ${password}
     #case 1: tắt tự động liên kết k
     Đi đến 'Danh mục'
@@ -132,7 +132,7 @@ ${ma_sp_tren_KV_2}                          Systemshopee478s4
     [Documentation]    1: 1: Hàng A trên KV liên kết với 10 hàng trên sàn           2: Xóa hàng A trên KV
                 ...     Do TC auto có hạn chỉ check liên kết 1 -3
                 ...    1: Tự động ngắt kết nối giữa hàng A với tất cả các hàng trên sàn
-    [Tags]    KOL-2053   shopee    live   dev    system    #important
+    [Tags]    omni        KOL-2053   shopee    live   dev    system    mapping
     Đăng nhập quản lý trên Kiotviet                                             ${web_url}    ${account}    ${password}
     Tạo sản phẩm trên KV để xoá hàng hoá
     Đi đến 'Thiết lập cửa hàng'
@@ -156,7 +156,7 @@ ${ma_sp_tren_KV_2}                          Systemshopee478s4
 
 [Shopee] Liên kết 1-n giữa sản phẩm trên KV và hàng hóa trên sàn
     [Documentation]    Hàng A trên KV liên kết với 3 hàng hóa trên sàn
-    [Tags]             shopee        live   dev    KOL-2055
+    [Tags]    omni     mapping    shopee     live   dev    KOL-2055
     Đăng nhập quản lý trên Kiotviet                                             ${web_url}      ${account}       ${password}
     Tạo sản phẩm trên KV để liên kết 1-n với hh trên sàn
     Đi đến 'Thiết lập cửa hàng'
@@ -171,7 +171,7 @@ ${ma_sp_tren_KV_2}                          Systemshopee478s4
 
 [Shopee] Tự động mapping hàng hoá nếu trùng SKU
     [Documentation]  -1 shop trên sàn có 1 Sp A trên sàn có SKU và 123 -SP B trên kv có mã hàng là 123  => TỰ ĐỘNG LIÊN KẾT SP A TRÊN SÀN A - B TRÊN KV
-    [Tags]    KOL-1622   shopee    smoke    live   dev   quick    #important
+    [Tags]    omni        KOL-1622   shopee    smoke    live   dev   quick    mapping
     Đăng nhập quản lý trên Kiotviet                                     ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                            Shopee
@@ -195,7 +195,7 @@ ${ma_sp_tren_KV_2}                          Systemshopee478s4
 
 [Shopee] Xoá hàng hoá KV có liên kết với sàn TMĐT
     [Documentation]
-    [Tags]    KOL-2048   shopee    system    live   dev
+    [Tags]    omni   KOL-2048   shopee    system    live   dev  mapping
     Đăng nhập quản lý trên Kiotviet                                     ${web_url}                              ${account}          ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                            Shopee
@@ -212,7 +212,7 @@ ${ma_sp_tren_KV_2}                          Systemshopee478s4
     ...    AND    close all browsers
 
 [Shopee] Mapping hàng hoá không trùng SKU tại tab liên kết kênh bán
-    [Tags]    KOL-2049   shopee    system    live   dev    #important
+    [Tags]    omni    KOL-2049   shopee    system    live   dev    mapping
     [Setup]    Đăng nhập quản lý trên Kiotviet                               ${web_url}              ${account}          ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
@@ -231,7 +231,7 @@ ${ma_sp_tren_KV_2}                          Systemshopee478s4
     ...    AND    close all browsers
 
 [Shopee] Thêm hàng hoá trên popup Danh sách hàng liên kết
-    [Tags]    KOL-2050   shopee    system    live   dev    #important
+    [Tags]    omni    KOL-2050   shopee    system    live   dev    mapping
     Đăng nhập quản lý trên Kiotviet                                     ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
@@ -249,7 +249,7 @@ ${ma_sp_tren_KV_2}                          Systemshopee478s4
 
 [Shopee] Tạo sản phẩm trên sàn có SKU trùng với mã hàng KV
     [Documentation]      Tạo sản phẩm trên sàn shopee Platform SANDBOX    => Fail chưa fix được, Fix khó
-    [Tags]    KOL-xsa   #shopee    #system    dev    #important  skip
+    [Tags]    omni    KOL-xsa   #shopee    #system    dev    #important  skip
     [Setup]    Đăng nhập quản lý trên Kiotviet                          ${web_url}              ${account}          ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                            Shopee

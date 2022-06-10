@@ -61,6 +61,17 @@ Get Request and return body
     Log    ${resp1.json()}
     Return From Keyword    ${resp1.json()}
 
+Get Request and return Response
+    [Arguments]    ${END_POINT}
+    [Timeout]    5 minutes
+    FOR    ${time}    IN RANGE    5
+        ${resp1}    ${resp1.status_code}    Get Request and validate status code    ${END_POINT}
+        Exit For Loop If    '${resp1.status_code}'=='200'
+    END
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    Log    ${resp1.json()}
+    Return From Keyword    ${resp1}
+
 Get Request and return Json
     [Arguments]    ${END_POINT}    ${json_path}
     [Timeout]    5 minutes
@@ -130,7 +141,7 @@ Get BearerToken from API
 
 Get BearerToken as suite variable
     [Arguments]    ${account}
-    ${token_value}    ${resp.cookies}    Get BearerToken from API   ${account}
+    ${token_value}    ${resp.cookies}    wait until keyword succeeds    ${retry}x   1s    Get BearerToken from API   ${account}
     Set Suite Variable    \${bearertoken}    ${token_value}
     Set Suite Variable    \${resp.cookies}    ${resp.cookies}
 

@@ -15,6 +15,7 @@ ${shopee_api_endpoint}      https://partner.test-stable.shopeemobile.com
 ${shopee_api_partner_id}    1004710
 ${shopee_api_secret_key}    c57f4ad73458d5b0ecf006c1847ecb714e4faf45c308602031f430e801c70e09
 ${shopee_api_shop_id}       2962
+${shopee_webhook_url}       https://kvpos.com:53922
 
 #Lazada Shop
 ${lazada_api_endpoint}      https://api.lazada.vn/rest
@@ -35,6 +36,7 @@ ${sendo_api_endpoint}       https://open.sendo.vn
 ${sendo_shop_key}           4fae271f909940dcb81c570cdbc34f56
 ${sendo_secret_key}         1d16c82e0ad94938ba5f31d2c49ae051
 ${sendo_shop}               KiotvietTest
+${sendo_auth_id}            923
 
 #Api
 ${API_URL}                  https://autotmdt01.kvpos.com:59923/api

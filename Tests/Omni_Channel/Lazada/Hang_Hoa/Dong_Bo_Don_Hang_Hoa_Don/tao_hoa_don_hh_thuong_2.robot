@@ -13,7 +13,7 @@ Test Setup         Check test run condition
 
 *** Test Cases ***
 [Lazada] Tạo hoá đơn ready_to_ship - shipped- shipped_back
-    [Tags]     KOL-1711  lazada    create_invoice_lazada_case9     system    dev
+    [Tags]    omni   order   KOL-1711  lazada    create_invoice_lazada_case9     system    dev
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
@@ -46,7 +46,7 @@ Test Setup         Check test run condition
     ...     AND     close all browsers
 
 [Lazada] Tạo hoá đơn ready_to_ship - shipped- package_scrapped
-    [Tags]     KOL-1712    lazada    create_invoice_lazada_case6     system    dev
+    [Tags]    omni   order   KOL-1712    lazada    create_invoice_lazada_case6     system    dev
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
@@ -79,7 +79,7 @@ Test Setup         Check test run condition
     ...     AND     close all browsers
 
 [Lazada] Tạo hoá đơn ready_to_ship - shipped- lost_by_3pl
-    [Tags]     KOL-1713    lazada    create_invoice_lazada_case7     system    dev
+    [Tags]    omni   order   KOL-1713    lazada    create_invoice_lazada_case7     system    dev
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
@@ -112,7 +112,7 @@ Test Setup         Check test run condition
     ...     AND     close all browsers
 
 [Lazada] Tạo hoá đơn ready_to_ship - shipped - damaged_by_3pl
-    [Tags]     KOL-1714    lazada    create_invoice_lazada_case8     system    dev
+    [Tags]    omni   order   KOL-1714    lazada    create_invoice_lazada_case8     system    dev
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada

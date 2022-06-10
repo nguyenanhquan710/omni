@@ -1,0 +1,95 @@
+*** Settings ***
+Resource    ../../../../../Api/import.robot
+Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
+Suite Setup        Login qua API
+
+*** Variables ***
+&{trang_thai_dic}  1=Chờ xử lý  2=Đang giao hàng  3=Giao thành công
+@{ten_san_pham_tren_san_case1}                      auto LZD CREATE ODER Bộ mỹ phẩm 04
+@{ma_SKU_san_pham_tren_san_case1}                   BSH
+@{list_ma_hang_tren_kv}                             GHDCB002
+@{list_ten_san_pham_tren_kv}                        auto LZD CREATE ODER Bộ mỹ phẩm 0423
+@{list_so_luong_san_pham}                           1
+@{list_don_gia_san_pham}                            90000
+
+*** Test Cases ***
+[Lazada] Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái pending
+    [Tags]     KOL-1652    lazada    smoke     dev   api    order
+    Lấy thông tin cấu hình thiết lập                                lazada
+    Bật đồng đơn hàng                                               lazada
+    Lấy item id của sản phẩm                                        ${ten_san_pham_tren_san_case1[0]}
+    Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san_case1[0]}  ${list_ma_hang_tren_kv[0]}
+    Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case1}    pending
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
+
+[Lazada] Tạo hoá đơn trên KV với sản phẩm thường trạng thái ready_to_ship
+    [Tags]     	KOL-1653  lazada     smoke     dev   api    order
+    Lấy thông tin cấu hình thiết lập                                lazada
+    Bật đồng đơn hàng                                               lazada
+    Lấy item id của sản phẩm                                        ${ten_san_pham_tren_san_case1[0]}
+    Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san_case1[0]}  ${list_ma_hang_tren_kv[0]}
+    Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case1}    pending
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
+    Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case1}    ${list_don_gia_san_pham}     ready_to_ship
+    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}        Chờ xử lý
+
+*** Keywords ***
+Login qua API
+    Get BearerToken as suite variable    admin
+    ${channel_id}     Get lazada channel id thr API    ${lazada_shop}
+    set suite variable    ${channel_id}     ${channel_id}
+
+Mapping hàng hóa trên sàn
+    [Arguments]    ${ma_sku_lazada}      ${ma_sp_kv}
+    run keyword and ignore error          Delete product mapping Lazada                    ${lazada_shop}   ${ma_sp_kv}       ${item_id}
+    Mapping product with Lazada thr API              ${lazada_shop}   ${ma_sku_lazada}  ${ma_sp_kv}   ${item_sku}  ${list_ten_san_pham_tren_kv[0]}
+
+Lấy item id của sản phẩm
+    [Arguments]    ${ma_sp_kv}
+    ${item_id}  ${parent_item_id}  ${item_sku}  Get item id and parent item id in Lazada by kv product name     ${lazada_shop}   ${ma_sp_kv}
+    set test variable    ${item_id}             ${item_id}
+    set test variable    ${parent_item_id}      ${parent_item_id}
+    set test variable    ${item_sku}            ${item_sku}
+
+Tạo đơn đặt hàng trên sàn Lazada
+    [Arguments]    ${list_sku_san_pham}    ${oder_status}
+    ${info}     Tạo đơn đặt hàng Lazada qua API     ${list_sku_san_pham}    ${oder_status}
+    ${order_number}     get from dictionary    ${info}     ma_dh_lazada
+    ${ten_kh}               get from dictionary    ${info}     ten_kh
+    ${dien_thoai}           get from dictionary    ${info}     dien_thoai
+    ${dia_chi}              get from dictionary    ${info}     dia_chi
+    ${phuong_xa}            get from dictionary    ${info}     phuong_xa
+    ${get_oder_id}    Get order id by order number thr API    ${order_number}
+    ${ma_dh_kv}   Set Variable    DHLZD_${get_oder_id}
+    ${ma_hoa_don_kv}   Set Variable    HDLZD_${get_oder_id}.1
+    set test variable    ${ma_dh_kv}     ${ma_dh_kv}
+    set test variable    ${dien_thoai}   ${dien_thoai}
+    set test variable    ${dia_chi}      ${dia_chi}
+    set test variable    ${phuong_xa}    ${phuong_xa}
+    set test variable    ${ma_hd_kv}     ${ma_hoa_don_kv}
+    set test variable    ${ten_kh}       ${ten_kh}
+    set test variable    ${order_number}    ${order_number}
+    set test variable    ${ma_dh}         ${get_oder_id}
+    log to console       check mã đơn hàng ${ma_dh_kv}
+
+Chờ đến khi đơn hàng tạo thành công
+    [Arguments]    ${ma_dh_kv}
+    ${retry}    evaluate    ${retry}+1
+    ${check}    run keyword and return status    Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert order exist succeed    ${ma_dh_kv}
+    run keyword if    '${check}'=='False'    Fail    Không tạo đơn hàng thành công
+
+Chuyển trạng thái đơn hàng
+    [Arguments]    ${list_sku}    ${list_price}    ${status}
+    wait until keyword succeeds    ${retry}     1s     Update status order Lazada    ${order_number}      ${list_sku}    ${list_price}     ${ten_kh}   ${dien_thoai}    ${dia_chi}    ${phuong_xa}   ${status}
+
+Chờ đến khi hóa đơn thay đổi trạng thái
+    [Arguments]    ${ma_hd_kv}     ${trang_thai}
+    Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Kiểm tra trạng thái hóa đơn    ${ma_hd_kv}     ${trang_thai}
+
+Kiểm tra trạng thái hóa đơn
+    [Arguments]    ${ma_hd_kv}     ${trang_thai}
+    ${response}    Lấy thông tin hóa đơn    ${ma_hd_kv}
+    ${get_trang_thai}   get value from json      ${response.json()}     $..DeliveryDetail.Status
+    ${get_trang_thai}   convert to string    ${get_trang_thai[0]}
+    ${get_trang_thai}   get from dictionary      ${trang_thai_dic}      ${get_trang_thai}
+    should be equal as strings    ${get_trangthai}     ${trang_thai}

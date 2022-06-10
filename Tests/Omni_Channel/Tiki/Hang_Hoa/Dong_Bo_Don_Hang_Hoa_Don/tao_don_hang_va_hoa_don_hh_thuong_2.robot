@@ -17,7 +17,7 @@ Test Setup            Check test run condition
 
 *** Test Cases ***
 [Tiki] Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - handover to partner
-    [Tags]      tiki    KOL-1820     system      dev
+    [Tags]    omni   order    tiki    KOL-1820     system      dev
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
@@ -53,7 +53,7 @@ Test Setup            Check test run condition
     ...     AND     close all browsers
 
 [Tiki] Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - shipping - successful_delivery -complete
-    [Tags]      tiki    quick     KOL-1821     system      dev
+    [Tags]    omni   order    tiki    quick     KOL-1821     system      dev
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
@@ -95,7 +95,7 @@ Test Setup            Check test run condition
     ...     AND     close all browsers
 
 [Tiki] Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - shipping - returned
-    [Tags]      tiki    quick     KOL-1822     system      dev
+    [Tags]    omni   order    tiki    quick     KOL-1822     system      dev
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
@@ -135,7 +135,7 @@ Test Setup            Check test run condition
     ...     AND     close all browsers
 
 [Tiki] Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - handover to partner - returned
-    [Tags]      tiki    KOL-1823     system      dev
+    [Tags]    omni   order    tiki    KOL-1823     system      dev
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki

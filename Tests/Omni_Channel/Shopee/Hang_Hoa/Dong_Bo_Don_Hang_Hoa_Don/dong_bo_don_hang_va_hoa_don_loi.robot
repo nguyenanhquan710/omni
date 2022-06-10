@@ -42,8 +42,8 @@ Test Setup            Check test run condition
 @{list_don_gia_san_pham_case_XNCH}                              10000
 @{tong_tien_hang_case_XNCH}                                     10000
 # case tạo đơn đặt hàng imie
-${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩy sp
-@{list_sku_san_pham_tren_san_case_Imei_error}                   abc
+${ten_san_pham_tren_san_case_Imei_error}                        SP000042
+@{list_sku_san_pham_tren_san_case_Imei_error}                   SP000042
 @{list_ten_san_pham_tren_kv_case_Imei_error}                    shopee tạo đơn đặt hàng lỗi với hàng Imei
 @{list_ma_hang_tren_kv_case_Imei_error}                         shopeeImeiErorr478
 @{list_so_luong_san_pham_Imei_error}                            1
@@ -53,7 +53,7 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
 *** Test Cases ***
 [Shopee] Đồng bộ đơn đặt hàng lỗi khi chưa liên kết hàng hoá giữa sàn và KV của hàng Imei
     [Documentation]    CASE hàng hóa trên sàn chưa liên kết với hàng hoá ở KV
-    [Tags]    KOL-1674   shopee   system   dev
+    [Tags]    omni  order     KOL-1674   shopee   system   dev
     [Setup]      run keyword and ignore error    Tạo Imei ngẫu nhiên cho Hàng hoá Imei qua API      shopeeImeiErorr478     50
     Đăng nhập quản lý trên Kiotviet                                             ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
@@ -91,7 +91,7 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
 
 [Shopee] Đồng bộ đơn đặt hàng lỗi khi chưa liên kết hàng hoá giữa sàn và KV của hàng Lodate
     [Documentation]    CASE hàng hóa trên sàn chưa liên kết với hàng hoá ở KV
-    [Tags]     KOL-1675   oder_error_case_1   shopee  system    dev
+    [Tags]    omni  order      KOL-1675   oder_error_case_1   shopee  system    dev
     Đăng nhập quản lý trên Kiotviet                                                     ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                            Shopee
@@ -125,7 +125,7 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
 [Shopee] Đồng bộ đơn đặt hàng lỗi khi không đủ tồn cho hàng hoá thường
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
     ...     Skip do lỗi đồng bộ k đủ tồn
-    [Tags]    KOL-1676   shopee      skip
+    [Tags]    omni  order   KOL-1676   shopee      skip
     Đăng nhập quản lý trên Kiotviet                                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
@@ -165,7 +165,7 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
 [Shopee] Đồng bộ tất cả đơn đặt hàng khi không đủ tồn cho cho hàng hoá thường
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
     ...     Skip do lỗi đồng bộ k đủ tồn
-    [Tags]    KOL-1677    quick   shopee   skip
+    [Tags]    omni  order     KOL-1677    quick   shopee   skip
     Đăng nhập quản lý trên Kiotviet                                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee
@@ -215,7 +215,7 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
 
 [Shopee] Đồng bộ tất cả hoá đơn khi không đủ tồn cho cho hàng hoá lô date
     [Documentation]    Đồng bộ lại từng đơn (đồng bộ  pass). Trường hợp không đủ tồn kho, tăng tồn kho và đồng bộ thành công
-    [Tags]    KOL-1678    shopee   quick    #system    dev
+    [Tags]    omni  order     KOL-1678    shopee   quick    #system    dev
     Đăng nhập quản lý trên Kiotviet                                             ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
@@ -251,7 +251,6 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
     Tìm kiếm hoá đơn trên trang 'Hoá đơn'                                       ${ma_dh_kv_loi_1}
     Tìm hoá đơn lỗi trên popup Sync hoá đơn                                     ${ma_dh_kv_loi_2}
     Đóng popup Sync hoá đơn Tiki, Lazada, Shopee, Sendo
-    close all browsers
     [Teardown]    Run keywords
     ...     Log skip test condition
 #    ...     AND
@@ -261,7 +260,7 @@ ${ten_san_pham_tren_san_case_Imei_error}                        Hàng test đẩ
 
 [Shopee] Không tự động xác nhận vân đơn đã chuyển hoàn
     [Documentation]    Không Tick chọn tự động xác nhận vận đơn đã chuyển hoàn
-    [Tags]    KOL-1679    quick       shopee    system    dev
+    [Tags]    omni  order     KOL-1679    quick       shopee    system    dev
     Đăng nhập quản lý trên Kiotviet                                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Shopee

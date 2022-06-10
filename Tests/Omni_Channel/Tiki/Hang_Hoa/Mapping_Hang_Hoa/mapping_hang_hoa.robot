@@ -12,7 +12,7 @@ Suite Setup           Get BearerToken as suite variable    admin
 ${ten_san_pham_tren_san_case1}              Gấu bông Kiều mạch Goblin Hàn Quốc 28cm
 ${ma_Sku_san_pham_tren_san_case1}           TIKIMAP3
 ${ten_san_pham_tren_KV_case1}               Auto mapping hh case cho Tiki
-${ma_san_pham_tren_KV_case1}                automaphhcase1TIKI
+${ma_san_pham_tren_KV_case1}                TIKIMAP3
 #case system
 ${ten_sp_tren_san_2}                        Gấu bông Pokemon Dơi Zubat dạng Fit
 ${SKU_sp_tren_san_2}                        667567
@@ -21,7 +21,7 @@ ${ma_sp_tren_KV_2}                          Systemtiki478d4AUTo
 *** Test Cases ***
 [Tiki] Tự động mapping hàng hoá nếu trùng SKU
     [Documentation]  -1 shop trên sàn có 1 Sp A trên sàn có SKU và 123 -SP B trên kv có mã hàng là 123  => TỰ ĐỘNG LIÊN KẾT SP A TRÊN SÀN A - B TRÊN KV
-    [Tags]    KOL-1633   tiki   smoke    live    dev    quick
+    [Tags]    omni   mapping   KOL-1633   tiki   smoke    live    dev    quick
     Đăng nhập quản lý trên Kiotviet                           ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                            Tiki
@@ -38,12 +38,11 @@ ${ma_sp_tren_KV_2}                          Systemtiki478d4AUTo
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                      ${ten_san_pham_tren_KV_case1}
     Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá       ${tiki_shop}    ${ten_san_pham_tren_san_case1}
     [Teardown]    RUN KEYWORDS     Log skip test condition
-    ...    AND    Xoá liên kết hàng hoá và tắt tự động mapping hàng hoá      ${ten_san_pham_tren_san_case1}    ${ten_san_pham_tren_KV_case1}      ${ma_san_pham_tren_KV_case1}
     ...    AND    close all browsers
 
 [Tiki] Xoá hàng hoá KV có liên kết với sàn TMĐT
     [Documentation]
-    [Tags]    KOL-2041   tiki    system    live   dev
+    [Tags]    omni   mapping   KOL-2041   tiki    system    live   dev
     Đăng nhập quản lý trên Kiotviet                                     ${web_url}                              ${account}          ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                            Tiki
@@ -60,7 +59,7 @@ ${ma_sp_tren_KV_2}                          Systemtiki478d4AUTo
     ...    AND    close all browsers
 
 [Tiki] Mapping hàng hoá không trùng SKU tại tab liên kết kênh bán
-    [Tags]    KOL-2055   tiki    system    live   dev    quick
+    [Tags]    omni   mapping   KOL-2055   tiki    system    live   dev    quick
     [Setup]     Đăng nhập quản lý trên Kiotviet                            ${web_url}              ${account}          ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                               Tiki
@@ -79,7 +78,7 @@ ${ma_sp_tren_KV_2}                          Systemtiki478d4AUTo
                   ...    AND    close all browsers
 
 [Tiki] Thêm hàng hoá trên popup Danh sách hàng liên kết
-    [Tags]    KOL-2054   tiki    system    live   dev    quick
+    [Tags]    omni   mapping   KOL-2054   tiki    system    live   dev    quick
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV                  ${ten_sp_tren_san_2}
@@ -95,7 +94,7 @@ ${ma_sp_tren_KV_2}                          Systemtiki478d4AUTo
     [Teardown]      run keywords     Xoá hàng hoá KV qua API                ${SKU_sp_tren_san_2}    AND    close all browsers
 
 Tạo hàng hoá trên KV chạy lần đầu trên môi trường mới
-    [Tags]    prepare
+    [Tags]    omni   mapping   prepare
     [Template]    Tạo hàng hoá KV trên trang Danh mục qua API
     ${ma_san_pham_tren_KV_case1}    ${ten_san_pham_tren_KV_case1}     auto_test    20000    10000    999
     ${ma_sp_tren_KV_2}              ${ten_sp_tren_KV_2}               auto_test    20000    10000    999

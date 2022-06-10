@@ -17,7 +17,7 @@ Test Setup         Check test run condition
 
 *** Test Cases ***
 [Tiki] Đồng bộ đơn hàng theo option tạo hôm nay
-    [Tags]   tiki   #system    dev
+    [Tags]    omni   order   tiki     KOL-7698    #system    dev
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
@@ -37,7 +37,7 @@ Test Setup         Check test run condition
     ...     AND    close all browsers
 
 [Tiki] Đồng bộ đơn hàng theo option tạo sau khi thiết lập
-    [Tags]   tiki   #system    dev
+    [Tags]    omni   order   tiki   KOL-7699    #system    dev
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
@@ -58,7 +58,7 @@ Test Setup         Check test run condition
     ...     AND    close all browsers
 
 [Tiki] Đồng bộ đơn hàng theo option tạo hoặc cập nhật kể từ hôm nay
-    [Tags]   tiki   #system    dev
+    [Tags]    omni   order   tiki   KOL-7700    #system    dev
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
@@ -79,7 +79,7 @@ Test Setup         Check test run condition
     ...     AND    close all browsers
 
 [Tiki] Đồng bộ đơn hàng theo option tạo hoặc cập nhật sau khi thiết lập
-    [Tags]   tiki   #system    dev
+    [Tags]    omni   order   tiki   KOL-7701    #system    dev
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
