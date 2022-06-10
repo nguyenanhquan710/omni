@@ -26,7 +26,7 @@ Suite Setup        Get BearerToken as suite variable    admin
 [Tiki] Tạo đơn hàng dropship trên sàn tiki đồng bộ về tab Chưa xử lý
     [Documentation]   Tạo Đơn hàng mô hình dropship trên sàn TIKI có trạng thái "Statuses = queueing "
     ...               EXPECT: Đơn hàng  đồng bộ về trong DS " chưa xử lý " và phương thức vận chuyển = Giao từ nhà bán
-    [Tags]            	KOL-6812     dev    pos     tiki
+    [Tags]            	KOL-6812     dev    pos     tiki    system
     Tạo đơn hàng tiki trên posonline             ${tiki_shop}      ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
     ...    ${so_luong_sp_tiki}     dropship      queueing
     Đăng nhập quản lý trên Kiotviet              ${web_url}    ${account}    ${password}
@@ -38,7 +38,7 @@ Suite Setup        Get BearerToken as suite variable    admin
 [Tiki] Tạo đơn hàng seller_delivery trên sàn tiki đồng bộ về tab Chưa xử lý
     [Documentation]   Tạo Đơn hàng mô hình seller_delivery trên sàn TIKI có trạng thái "Statuses = queueing "
     ...               EXPECT: Đơn hàng  đồng bộ về trong DS " chưa xử lý " và phương thức vận chuyển = Nhà bán vận hành
-    [Tags]            	KOL-6844     dev    pos     tiki
+    [Tags]            	KOL-6844     dev    pos     tiki    system
     Tạo đơn hàng tiki trên posonline             ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
     ...    ${so_luong_sp_tiki}      seller_delivery      queueing
     Đăng nhập quản lý trên Kiotviet              ${web_url}    ${account}    ${password}
@@ -50,7 +50,7 @@ Suite Setup        Get BearerToken as suite variable    admin
 [Tiki] Tạo đơn hàng tiki_delivery trên sàn tiki đồng bộ về tab Chưa xử lý
     [Documentation]   Tạo Đơn hàng mô hình tiki_delivery trên sàn TIKI có trạng thái "Statuses = queueing "
     ...               EXPECT: Đơn hàng  đồng bộ về trong DS " chưa xử lý " và phương thức vận chuyển = Tiki giao hàng
-    [Tags]            	  KOL-6846    dev    pos        tiki
+    [Tags]            	  KOL-6846    dev    pos        tiki     system
     Tạo đơn hàng tiki trên posonline             ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
     ...    ${so_luong_sp_tiki}     tiki_delivery      queueing
     Đăng nhập quản lý trên Kiotviet              ${web_url}    ${account}    ${password}
@@ -62,7 +62,7 @@ Suite Setup        Get BearerToken as suite variable    admin
 [Tiki] Tạo đơn hàng mô hình cross_border trên sàn tiki đồng bộ về tab Chưa xử lý
     [Documentation]   Tạo Đơn hàng mô hình cross_border trên sàn TIKI có trạng thái "Statuses = queueing "
     ...               EXPECT: Đơn hàng  đồng bộ về trong DS " chưa xử lý "
-    [Tags]            	   KOL-6847    dev    pos       tiki
+    [Tags]            	   KOL-6847    dev    pos       tiki    system
     Tạo đơn hàng tiki trên posonline             ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
     ...    ${so_luong_sp_tiki}     cross_border      queueing
     Đăng nhập quản lý trên Kiotviet              ${web_url}    ${account}    ${password}
@@ -88,7 +88,7 @@ Suite Setup        Get BearerToken as suite variable    admin
     [Documentation]    Tạo Đơn hàng dropship trên sàn TIKI có trạng thái "Statuses = queueing "
     ...                EXPECT: Kiểm tra cột tổng đơn hàng : Hiển thị sô tiền = 100k (= grand_total truyền vào) , phương thức thanh toán = Thanh toán tiền mặt khi nhận hàng
     ...                số lương hàng hóa trong đơn = x1, ngày đặt hàng hiển thị đúng với thời gian đặt hàng trên sàn.
-    [Tags]             KOL-6848      dev      pos     tiki
+    [Tags]             KOL-6848      dev      pos     tiki    system
      Tạo đơn hàng tiki trên posonline             ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
     ...    ${so_luong_sp_tiki}     dropship      queueing
     Đăng nhập quản lý trên Kiotviet                        ${web_url}    ${account}    ${password}
@@ -104,9 +104,9 @@ Suite Setup        Get BearerToken as suite variable    admin
 [Tiki] Xác nhận còn hàng đơn dropship Tiki
     [Documentation]     Tạo Đơn hàng dropship trên sàn TIKI có trạng thái "Statuses = queueing ". click "Xác nhận đơn" chọn còn hàng
     ...                 EXPECT: Xác nhận còn hàng thành công đơn hàng chuyển từ tab "chưa xử lý" sang tab "đã xử lý"
-    [Tags]           KOL-6875    dev      pos     tiki
+    [Tags]           KOL-6875    dev      pos     tiki    system
     Tạo đơn hàng tiki trên posonline             ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
-    ...    ${so_luong_sp_tiki}     dropship      queueing
+    ...    ${so_luong_sp_tiki}     dropship      queueing     
     Đăng nhập quản lý trên Kiotviet                        ${web_url}    ${account}    ${password}
     Đi đến trang 'Chưa xử lý' Pos Online
     Tìm kiếm đơn hàng                                      ${order_sn}
@@ -117,7 +117,7 @@ Suite Setup        Get BearerToken as suite variable    admin
 [Tiki] Xác nhận hết hàng đơn dropship Tiki
     [Documentation]     Tạo Đơn hàng dropship trên sàn TIKI có trạng thái "Statuses = queueing ". click "Xác nhận đơn" chọn hết hàng
     ...                 EXPECT: Xác nhận hết hàng thành công đơn hàng chuyển từ tab "chưa xử lý" sang tab "đã hủy"
-    [Tags]           	KOL-6876    dev      pos        tiki
+    [Tags]           	KOL-6876    dev      pos        tiki      system
     Tạo đơn hàng tiki trên posonline             ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
     ...    ${so_luong_sp_tiki}     dropship      queueing
     Đăng nhập quản lý trên Kiotviet                        ${web_url}    ${account}    ${password}
@@ -152,7 +152,7 @@ Suite Setup        Get BearerToken as suite variable    admin
 [Tiki] Xác nhận còn hàng đơn seller_delivery Tiki
     [Documentation]     Tạo Đơn hàng seller_delivery trên sàn TIKI có trạng thái "Statuses = queueing ". click "Xác nhận đơn" chọn còn hàng
     ...                 EXPECT: Xác nhận còn hàng thành công đơn hàng chuyển từ tab "chưa xử lý" sang tab "đang giao"
-    [Tags]              KOL-6914     dev      pos     tiki
+    [Tags]              KOL-6914     dev      pos     tiki      system
     Tạo đơn hàng tiki trên posonline             ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
     ...    ${so_luong_sp_tiki}     seller_delivery      queueing
     Đăng nhập quản lý trên Kiotviet                        ${web_url}    ${account}    ${password}
@@ -165,7 +165,7 @@ Suite Setup        Get BearerToken as suite variable    admin
 [Tiki] Xác nhận hết hàng đơn seller_delivery Tiki
     [Documentation]     Tạo Đơn hàng seller_delivery trên sàn TIKI có trạng thái "Statuses = queueing ". click "Xác nhận đơn" chọn hết hàng
     ...                 EXPECT: Xác nhận hết hàng thành công đơn hàng chuyển từ tab "chưa xử lý" sang tab "đã hủy"
-    [Tags]              KOL-6919     dev      pos      tiki
+    [Tags]              KOL-6919     dev      pos      tiki    system
     Tạo đơn hàng tiki trên posonline             ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
     ...    ${so_luong_sp_tiki}     seller_delivery      queueing
     Đăng nhập quản lý trên Kiotviet                        ${web_url}    ${account}    ${password}
@@ -178,7 +178,7 @@ Suite Setup        Get BearerToken as suite variable    admin
 [Tiki] Xác nhận còn hàng hàng loạt đơn dropship Tiki
     [Documentation]     Tạo 2 Đơn hàng dropship trên sàn TIKI có trạng thái "Statuses = queueing ". Check chọn 2 đơn hàng click "nhận đơn" hàng loạt, chọn còn hàng
     ...                 EXPECT: Xác nhận còn hàng thành công các đơn hàng chuyển từ tab "chưa xử lý" sang tab "đã xử lý"
-    [Tags]              KOL-6976        dev      pos      tiki
+    [Tags]              KOL-6976        dev      pos      tiki     system
     ${danh_sach_order_sn}      Tạo đơn hàng tiki và lấy danh sách mã đơn hàng     ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
     ...    ${so_luong_sp_tiki}     dropship      queueing
     Đăng nhập quản lý trên Kiotviet                        ${web_url}    ${account}    ${password}
@@ -191,7 +191,7 @@ Suite Setup        Get BearerToken as suite variable    admin
 [Tiki] Xác nhận hết hàng hàng loạt đơn dropship Tiki
     [Documentation]     Tạo 2 Đơn hàng dropship trên sàn TIKI có trạng thái "Statuses = queueing ". Check chọn 2 đơn hàng click "nhận đơn" hàng loạt, chọn hết hàng
     ...                 EXPECT: Xác nhận hết hàng thành công các đơn hàng chuyển từ tab "chưa xử lý" sang tab "đã hủy"
-    [Tags]              KOL-7006        dev      pos     tiki
+    [Tags]              KOL-7006        dev      pos     tiki     system
     ${danh_sach_order_sn}      Tạo đơn hàng tiki và lấy danh sách mã đơn hàng     ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
     ...    ${so_luong_sp_tiki}     dropship      queueing
     Đăng nhập quản lý trên Kiotviet                        ${web_url}    ${account}    ${password}
@@ -204,7 +204,7 @@ Suite Setup        Get BearerToken as suite variable    admin
 [Tiki] Xác nhận còn hàng hàng loạt đơn seller_delivery Tiki
      [Documentation]     Tạo 2 Đơn hàng seller_delivery trên sàn TIKI có trạng thái "Statuses = queueing ". Check chọn 2 đơn hàng click "nhận đơn" hàng loạt, chọn còn hàng
     ...                  EXPECT: Xác nhận còn hàng thành công các đơn hàng chuyển từ tab "chưa xử lý" sang tab "đang giao"
-    [Tags]               KOL-7003        dev      pos     tiki
+    [Tags]               KOL-7003        dev      pos     tiki    system
       ${danh_sach_order_sn}      Tạo đơn hàng tiki và lấy danh sách mã đơn hàng     ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
     ...    ${so_luong_sp_tiki}     seller_delivery      queueing
     Đăng nhập quản lý trên Kiotviet                        ${web_url}    ${account}    ${password}
@@ -217,7 +217,7 @@ Suite Setup        Get BearerToken as suite variable    admin
 [Tiki] Tạo đơn hàng Tiki trạng thái picking đồng bộ về tab đã xử lý
     [Documentation]    Tạo Đơn hàng mô hình dropship trên sàn TIKI có trạng thái "Statuses = picking "
     ...                EXPECT: Đơn hàng  đồng bộ về trong DS " đã xử lý " và trạng thái đơn chưa sẵn sàng giao
-    [Tags]             KOL-7014       dev      pos      tiki
+    [Tags]             KOL-7014       dev      pos      tiki      system
     Tạo đơn hàng tiki trên posonline               ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
     ...    ${so_luong_sp_tiki}      dropship       picking
     Đăng nhập quản lý trên Kiotviet                        ${web_url}    ${account}    ${password}
@@ -229,7 +229,7 @@ Suite Setup        Get BearerToken as suite variable    admin
 [Tiki] Tạo đơn hàng Tiki trạng thái packaging đồng bộ về tab đã xử lý
     [Documentation]    Tạo Đơn hàng mô hình dropship trên sàn TIKI có trạng thái "Statuses = packaging "
     ...               EXPECT: Đơn hàng  đồng bộ về trong DS " đã xử lý " và trạng thái đơn chưa sẵn sàng giao
-    [Tags]             KOL-7015       dev      pos     tiki
+    [Tags]             KOL-7015       dev      pos     tiki     system
     Tạo đơn hàng tiki trên posonline              ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
     ...    ${so_luong_sp_tiki}      dropship       packaging
     Đăng nhập quản lý trên Kiotviet                        ${web_url}    ${account}    ${password}
@@ -241,7 +241,7 @@ Suite Setup        Get BearerToken as suite variable    admin
 [Tiki] Tạo đơn hàng Tiki trạng thái finished_packing đồng bộ về tab đã xử lý
     [Documentation]    Tạo Đơn hàng mô hình dropship trên sàn TIKI có trạng thái "Statuses = finished_packing "
     ...               EXPECT: Đơn hàng  đồng bộ về trong DS " đã xử lý " và trạng thái đơn chưa sẵn sàng giao
-    [Tags]             KOL-7016       dev      pos     tiki
+    [Tags]             KOL-7016       dev      pos     tiki     system
     Tạo đơn hàng tiki trên posonline              ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
     ...    ${so_luong_sp_tiki}      dropship       finished_packing
     Đăng nhập quản lý trên Kiotviet                        ${web_url}    ${account}    ${password}
