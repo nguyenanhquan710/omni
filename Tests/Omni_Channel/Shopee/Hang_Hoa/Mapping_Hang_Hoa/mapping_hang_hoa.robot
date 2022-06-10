@@ -73,7 +73,7 @@ ${ma_sp_tren_KV_2}                          Systemshopee478s4
     Tìm kiếm hàng hóa trên sàn                                                  ${ten_sp_Y_tren_san_1}
     Liên kết hàng hóa với sản phẩm trên kiotviet                                ${ten_sp_Y_tren_san_1}    ${ten_sp_Z_tren_KV_1}
     Kiểm tra liên kết hàng hoá giữa sản phẩm trên sàn và KV                     ${ten_sp_Z_tren_KV_1}     ${ma_sp_Z_tren_KV_1}
-                                                                                ...    Giá: 20,000 - Tồn: 999 - KH đặt: 0 - Đặt NCC: 0
+                                                                                ...    Giá: 20,000 - Tồn: 999
     Xóa tất cả liên kết hàng hóa kiotviet đã liên kết
     Đóng menu danh sách hàng liên kết
     #case 2: tự động mapping
