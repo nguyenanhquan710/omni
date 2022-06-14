@@ -129,6 +129,7 @@ Liên kết hàng hóa đầu tiên trên Sendo với hàng hóa trên kiotviet
     Tìm kiếm hàng hóa trên sàn  ${hang_sendo}
     ${ten_hang_hoa}             Lấy tên hàng hóa đầu tiên
     ${id_hang_hoa}              Lấy seller SKU hàng hóa đầu tiên
+    ${id_hang_hoa}              remove string using regexp    ${id_hang_hoa}    ID.\\s
     ${seller_sku_hang_hoa}      Lấy seller SKU hàng hóa đầu tiên
     set test variable    ${ten_hang_hoa}          ${ten_hang_hoa}
     set test variable    ${id_hang_hoa}           ${id_hang_hoa}
