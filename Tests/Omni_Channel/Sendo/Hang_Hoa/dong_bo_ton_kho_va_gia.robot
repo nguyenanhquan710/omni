@@ -143,6 +143,7 @@ Liên kết hàng hóa thứ 2 trên Sendo với hàng hóa trên kiotviet
     ${ten_hang_hoa}             Lấy tên hàng hóa đầu tiên
     ${id_hang_hoa}              Lấy seller SKU hàng hóa đầu tiên
     ${seller_sku_hang_hoa}      Lấy seller SKU hàng hóa đầu tiên
+    ${id_hang_hoa}              remove string using regexp    ${id_hang_hoa}    ID.\\s
     set test variable           ${ten_hang_hoa_2}   ${ten_hang_hoa}
     set test variable           ${id_hang_hoa_2}   ${id_hang_hoa}
     set test variable           ${seller_sku_hang_hoa_2}   ${seller_sku_hang_hoa}
