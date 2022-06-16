@@ -180,7 +180,7 @@ Click Ngừng kinh doanh
     wait element and click                  ${button_dong_y}
     wait until element is not visible       ${button_dong_y}
 *** Variables ***
-${url_hang_hoa_danh_muc}                        ${web_url}/#/Products
+${url_hang_hoa_danh_muc}                        ${web_url}Products
 ${button_the_moi}                               //a[@ng-click="AddProduct(pTypeValue.Purchased)"]
 ${textbox_ma_hang}                              //input[@kv-valid-special-chars="Mã hàng"]
 ${input_ton_kho}                                //input[@ng-model='product.OnHand']
