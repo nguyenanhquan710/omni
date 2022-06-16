@@ -309,7 +309,7 @@ Check export hàng hóa không thuộc bảng giá được chọn
 *** Variables ***
 ${gia_ban_cua_san_pham}                 //label[text()='Giá bán:']/following-sibling::div
 ${select_box_chon_hang_hoa}             //tr[@class="k-alt k-master-row ng-scope k-master-state"]//label[@class="quickaction_chk dpb has-pretty-child"]
-${url_hang_hoa_danh_muc}                ${web_url}/#/Products
+${url_hang_hoa_danh_muc}                ${web_url}Products
 ${textbox_ten_hh_len_san}               //input[@ng-model='vm.productPushChannel.name']
 ${button_luu_va_dang_ban}               //a[@ng-enter='vm.saveAndPush()' and text()='Lưu và đăng bán']
 ${label_upload_image}                   //*[@id='file-upload']

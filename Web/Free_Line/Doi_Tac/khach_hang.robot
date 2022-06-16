@@ -71,7 +71,7 @@ Click Cập nhật
     wait element and click      ${button_cap_nhat}
     wait until element is not visible     ${textbox_ten_kh}
 *** Variables ***
-${url_khach_hang}                           ${web_url}/#/Customers
+${url_khach_hang}                           ${web_url}Customers
 ${button_them_khach_hang}                   //span[text()='Khách hàng']
 ${textbox_ten_kh}                           //input[@ng-change='changeOrganizationFromName()']
 ${textarea_dia_chi}                         //textarea[@ng-model="customer.Address"]
