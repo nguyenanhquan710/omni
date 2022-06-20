@@ -31,7 +31,7 @@ Click tắt hoàn lại khi trả hàng
 Lưu cập nhật thu khác
     click element using js     ${button_cap_nhat}
 *** Variables ***
-${url_quan_ly_thu_khac}                                     ${web_url}/#/Surcharge
+${url_quan_ly_thu_khac}                                     ${web_url}Surcharge
 ${button_cap_nhat}                                          //a[@ng-click='editSurcharge(dataItem)'][text()=' Cập nhật']
 ${button_save_cap_nhat}                                     //a[@ng-click='saveSurcharge()'][.='Lưu (F9)']
 ${label_tu_dong_dua_vao_hd_active}                          //label[.='Tự động đưa vào hóa đơn' and @class='checked']

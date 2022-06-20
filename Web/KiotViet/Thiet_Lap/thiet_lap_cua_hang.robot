@@ -521,4 +521,4 @@ ${input_mat_khau_shopee}                                //input[@placeholder='Pa
 ${button_login_shopee}                                  //button[span[text()='Log In']]
 ${button_confirm_login_shopee}                          //button[span/span[text()='Confirm Authorization']]
 ${button_chon_chi_nhanh}                                //span[contains(text(),'Chọn chi nhánh')]
-${url_thiet_lap_cua_hang}                               ${web_url}/#/PosParameter#tab-product
+${url_thiet_lap_cua_hang}                               ${web_url}PosParameter#tab-product

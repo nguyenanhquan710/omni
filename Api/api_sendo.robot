@@ -315,5 +315,6 @@ Get item information via sendo api
     ${headers}   create dictionary
     ...     Authorization=Bearer ${bearer_token}
     ${response}=     get request    API   ${path}   params=${params}    headers=${headers}
+    log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
