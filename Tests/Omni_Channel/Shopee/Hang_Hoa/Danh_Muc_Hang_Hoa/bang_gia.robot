@@ -13,7 +13,7 @@ Suite Setup        Get BearerToken as suite variable    admin
 Suite Teardown     close all browsers
 
 *** Variables ***
-${listbox_shopee_price_info}                    (//ul[@aria-live="polite"])[7]
+${listbox_shopee_price_info}                    (//ul[@aria-live="polite"])[last()]
 
 *** Test Cases ***
 Check bảng giá trong dropdown-list được sắp xếp theo thứ tự alpha beta
