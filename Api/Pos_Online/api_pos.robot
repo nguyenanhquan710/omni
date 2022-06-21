@@ -84,10 +84,9 @@ Lấy đơn hàng chưa sẵn sàng giao trong DS Đã xử lý
     [Return]     ${resp1}
 
 Lấy tất cả đơn hàng trong DS Chưa xử lý
-    ${headers}    Create Dictionary    Content-Type=application/json
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
     ${timestamp}=    get timestamp
-    ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
-    ${data_get_oders}    Set Variable    { "page": 1, "limit": 20, "BranchId": "${get_identitykey_id}", "tab": "unprocessed", "exact": true }
+    ${data_get_oders}    Set Variable    { "page": 1, "limit": 20, "BranchId":"2911,3035,3036,3034", "tab": "unprocessed", "exact": true }
     Log    ${data_get_oders}
     Create Session    lolo1    ${endpoint_kvpos_oders}
     ${resp1}=    Post Request    lolo1    ${endpoint_oders_get}   data=${data_get_oders}    headers=${headers}
