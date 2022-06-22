@@ -6,7 +6,7 @@ Library         DateTime
 *** Keywords ***
 Đi đến trang 'Chưa xử lý' Pos Online
     go to    ${url_chua_xu_ly}
-    wait until page finish loading
+#    wait until page finish loading
     Đóng popup thông báo mở facebook fanpage
 
 Đóng popup thông báo mở facebook fanpage

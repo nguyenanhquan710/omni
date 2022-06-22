@@ -15,8 +15,8 @@ ${ma_Sku_san_pham_tren_san_case1}           22327085874
 ${ten_san_pham_tren_KV_case1}               Auto mapping hh case cho sendo
 ${ma_san_pham_tren_KV_case1}                automaphhcase1_songchet_sendo
 #case system
-${ten_sp_tren_san_2}                        Khủng long xanh - Nhỏ
-${SKU_sp_tren_san_2}                        SP35346487
+${ten_sp_tren_san_2}                        Hộp bút thỏ bông
+${SKU_sp_tren_san_2}                        37918327
 ${ten_sp_tren_KV_2}                         AUTO Sendo mapping hh case 2
 ${ma_sp_tren_KV_2}                          SystemSendo 478d44sg
 
@@ -63,9 +63,9 @@ ${ma_sp_tren_KV_2}                          SystemSendo 478d44sg
 
 [Sendo] Mapping hàng hoá không trùng SKU tại tab liên kết kênh bán
     [Tags]    omni   mapping    KOL-2046   sendo    system    live   dev
-    [Setup]    Đăng nhập quản lý trên Kiotviet                             ${web_url}              ${account}          ${password}
+    [Setup]    Đăng nhập quản lý trên Kiotviet                              ${web_url}              ${account}          ${password}
     Đi đến 'Thiết lập cửa hàng'
-    Chọn tích hợp kênh bán theo tên sàn TMDT                               Sendo
+    Chọn tích hợp kênh bán theo tên sàn TMDT                                Sendo
     Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV                  ${ten_sp_tren_san_2}
     Đi đến 'Danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          ${ten_sp_tren_KV_2}
