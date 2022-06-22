@@ -29,16 +29,16 @@ Nhập 'Mật khẩu'
     Tắt quảng cáo
 
 Tắt quảng cáo
-    run keyword and ignore error    wait element and click     ${button_xem_ngay}
+#    run keyword and ignore error    wait element and click     ${button_xem_ngay}
     Wait until page finish loading
     ${check}    ${none}    run keyword and ignore error      wait element and click      ${popup_quang_cao}     20s
     run keyword if      '${check}'=='PASS'    execute javascript click on element by xpath     ${button_close_qc}
     Wait until page finish loading
 
 Click đăng xuất tài khoản
-    Wait Element And Click      ${button_nguoi_dung}
-    wait element and click      ${button_dang_xuat}
-    wait until element is visible    ${textbox_ten_dang_nhap}
+    Wait Element And Click              ${button_nguoi_dung}
+    wait element and click              ${button_dang_xuat}
+    wait until element is visible       ${textbox_ten_dang_nhap}
 
 *** Variables ***
 ${textbox_ten_dang_nhap}             //*[@id='UserName']
@@ -47,7 +47,7 @@ ${button_quan_ly}                    //input[@type='submit' and @name='quan-ly']
 ${title_kiotviet}                    //img[@title='KiotViet']
 ${label_tong_quan}                   //a[text()='Tổng quan']
 ${button_xem_ngay}                   //button[text()='Xem ngay']
-${button_nguoi_dung}                  //*[@id="mainHeader"]//a[@class="dpib userName"]
+${button_nguoi_dung}                 //*[@id="mainHeader"]//a[@class="dpib userName"]
 ${button_dang_xuat}                  (//a[@ng-click="logout()"])[1]
 ${popup_quang_cao}                   //label[text()=' Không hiển thị lần sau']
 ${button_close_qc}                   //span[@class='vodal-close']

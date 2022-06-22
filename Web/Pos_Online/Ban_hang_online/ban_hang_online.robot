@@ -17,8 +17,9 @@ Kiểm tra phân quyền cho User không xem được đơn hàng của 2 kết 
     Wait until page finish loading
     ${check}    run keyword and ignore error     wait until element is visible      ${button_ban_hang_online}
     should be true      '${check}[0]'=='FAIL'
+
 *** Variables ***
-${url_ban_hang_online}              ${URL}/posonline/#/dashboard/analysis
+${url_ban_hang_online}              ${URL}/saleonlinev2/#
 ${button_close_facebook}            //a[@role='button' and text()='Đóng']
 ${content_chua_xu_ly}               //span[text()='Chưa xử lý']
 ${menu_dashboard}                   //i[@class='fal fa-home-lg-alt']

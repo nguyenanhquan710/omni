@@ -415,7 +415,7 @@ Thêm hàng hoá KV mới tại danh sách liên kết
     run keyword if                  '${ma_hh_kv}'!='none'    wait element and input text            ${textbox_mh_kv}        ${ma_hh_kv}
     run keyword if                  '${ten_hh_KV}'!='none'   wait element and input text            ${textbox_ten_kv}        ${ten_hh_KV}
     wait element and click           ${button_save_hh_kv}
-    wait until element is not visible       ${button_save_hh_kv}
+    wait until element is not visible       ${button_save_hh_kv}        15s
 
 Đóng cửa sổ cập nhật kết nối sàn giao dịch
    FOR    ${i}    IN RANGE    4

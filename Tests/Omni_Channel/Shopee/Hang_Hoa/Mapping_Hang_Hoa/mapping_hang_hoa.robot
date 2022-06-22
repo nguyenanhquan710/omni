@@ -55,8 +55,8 @@ ${ma_sp_tren_KV_2}                          Systemshopee478s4
 
 *** Test Cases ***
 [Shopee] Liên kết sản phẩm Y tới sản phẩm X đã có liên kết hh với KV
-    [Documentation]    1: Hàng X trên KV có mã hàng "123" đã liên kết tới sản phẩm "Z -SKU 345" trên sàn.
-                ...    2: Sản phẩm trên sàn"Y - sku 223" chưa có liên kết tới KV -> Thêm liên kết giữa Hàng Y tới sản phẩm Z trên sàn
+    [Documentation]    1: Hàng X trên sàn có mã hàng "123" đã liên kết tới sản phẩm "Z -SKU 345" trên kv.
+                ...    2: Sản phẩm trên sàn"Y - sku 223" chưa có liên kết tới KV -> Thêm liên kết giữa Hàng Y tới sản phẩm Z trên kv
                 ...    Expect: 1: Hệ thống xử lý tự động lưu lại liên kết
                 ...    2: Hiển thị thông tin gồm: Tên hàng - Thuộc tính (ĐVT), Mã hàng, Giá bán, Tồn, KH đặt, Đặt NCC.
     [Tags]    omni        KOL-2051   shopee    live   dev    system   mapping
@@ -67,6 +67,9 @@ ${ma_sp_tren_KV_2}                          Systemshopee478s4
     Đổi mã hàng hoá KV                                                          ${ten_sp_Z_tren_KV_1}         ${ma_sp_Z_tren_KV_1}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Shopee
+    Mở menu cập nhật kết nối sàn giao dịch                                      ${shopee_shop}
+    Tắt tính năng tự động liên kết hàng trùng mã hàng - sku
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
     Kiểm tra đã tồn tại liên kết hàng hoá giữa Sp trên sàn và KV                ${ten_sp_Z_tren_KV_1}    ${ten_sp_X_tren_san_1}
     Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV                      ${ten_sp_Y_tren_san_1}
     Chọn danh sách hàng liên kết theo tên shop                                  ${shopee_shop}
