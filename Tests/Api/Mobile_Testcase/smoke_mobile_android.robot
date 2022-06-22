@@ -1,7 +1,7 @@
 *** Settings ***
 Library        String
 Resource        ../../../../Resources/Environment_Data/Env_Product/xteamauto01_app.robot
-Resource      ../../../../Api/Mobile/Android_api/api_hang_hoa.robot
+Resource      ../../../../Api/Mobile/api/api_hang_hoa.robot
 *** Test Cases ***
 Tạo hàng hóa khi chọn nhập validate tên hàng hóa và nhóm hàng
     [Tags]    KOL-5517
