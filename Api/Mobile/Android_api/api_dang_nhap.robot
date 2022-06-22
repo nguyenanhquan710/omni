@@ -16,5 +16,6 @@ Get Bearer token from app
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200
     ${BearerToken}    get value from json      ${response.json()}    $.BearerToken
-    ${BearerToken}    set variable      Bearer ${BearerToken}
+    ${BearerToken}    set variable      Bearer ${BearerToken}[0]
+    log    ${BearerToken}
     [Return]     ${BearerToken}
