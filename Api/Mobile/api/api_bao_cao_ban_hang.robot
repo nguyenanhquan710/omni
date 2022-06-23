@@ -4,7 +4,7 @@ Library           RequestsLibrary
 Library           String
 Library           StringFormat
 Library           BuiltIn
-Resource          ../../../Resources/Environment_Data/Env_Product/xteamauto01_app.robot
+Resource          ../../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource          api_dang_nhap.robot
 *** Variables ***
 ${Endpoint_mobile}                            https://api-mobileprem.kiotonline.com

@@ -4,7 +4,7 @@ Library           RequestsLibrary
 Library           String
 Library           StringFormat
 Library           BuiltIn
-Resource          ../../../Resources/Environment_Data/Env_Product/xteamauto01_app.robot
+Resource          ../../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource          api_dang_nhap.robot
 *** Variables ***
 ${Endpoint_mobile}                            https://api-mobileprem.kiotonline.com
@@ -37,8 +37,9 @@ Tạo hàng hóa trên app
     ${id_hh}    get value from json      ${response.json()}    $.Id
     ${ma_hh}    get value from json      ${response.json()}    $.Code
     ${id_hh}    set variable      ${id_hh}[0]
+    ${ma_hh}    set variable      ${ma_hh}[0]
     log to console     Tạo hàng hóa "${ten_hh}" có id "${id_hh}" thành công
-    [Return]    ${id_hh}
+    [Return]    ${id_hh}    ${ma_hh}    ${gia_ban}
 
 Xóa hàng hóa trên app
     [Documentation]    TRÊN APP chưa có api get id hàng hóa, nên key này chỉ dùng đc sau khi tạo hh
