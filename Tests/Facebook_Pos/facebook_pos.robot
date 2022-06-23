@@ -8,7 +8,7 @@ Resource           ../../Api/api_shopee.robot
 Library            DateTime
 
 Suite Setup        Get BearerToken as suite variable    admin
-#Suite Teardown     Close all browsers
+Suite Teardown     Close all browsers
 
 *** Variables ***
 ${email_fb}         an.nt1@citigo.com.vn
@@ -33,7 +33,7 @@ Check chuyển đổi page
     Lấy tổng số hội thoại page 2
     Kiểm tra page lấy thông tin riêng
 
-Check chuyển đổi page
+Check gộp page
     [Tags]    KOL-8437      fb-pos
     Đăng nhập quản lý trên Kiotviet                 ${web_url}    ${account}    ${password}
     Đăng nhập Facebook Pos                          ${email_fb}   ${pass_fb}

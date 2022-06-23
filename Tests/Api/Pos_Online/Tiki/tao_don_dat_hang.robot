@@ -1,15 +1,7 @@
 *** Settings ***
 Resource           ../../../../Resources/Environment_Data/Env_Product/${env}.robot
-Resource           ../../../../Web/KiotViet/dang_nhap.robot
-Resource           ../../../../Web/Pos_Online/Ban_hang_online/chua_xu_ly.robot
-Resource           ../../../../Web/Pos_Online/Ban_hang_online/da_xu_ly.robot
-Resource           ../../../../Web/Pos_Online/Ban_hang_online/dang_giao.robot
-Resource           ../../../../Web/Pos_Online/Ban_hang_online/don_huy.robot
 Resource           ../../../../Api/Pos_Online/api_tiki.robot
-Resource           ../../../../Api/Pos_Online/api_shopee.robot
-Resource           ../../../../Api/api_tiki.robot
 Resource           ../../../../Api/Pos_Online/api_pos.robot
-Resource           ../../../../Web/KiotViet/Thiet_Lap/quan_ly_nguoi_dung.robot
 Library            DateTime
 
 Suite Setup        Get BearerToken as suite variable    admin
