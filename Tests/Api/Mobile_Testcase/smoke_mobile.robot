@@ -16,6 +16,7 @@ Tạo hàng hóa khi chọn nhập validate tên hàng hóa và nhóm hàng
 
 Kiểm tra màn hình Thực thu - gian hàng có active shopee
     [Tags]      KOL-9163
+    Tạo đơn hàng khách lẻ thanh toán đã giao
     Kiểm tra hiển thị bảng báo cáo thực thu list theo các ngày trong tháng
 
 Kiểm tra chức năng thêm mới khách hàng thành công
