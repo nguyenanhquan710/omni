@@ -17,11 +17,14 @@ Tạo khách hàng mới
     ${random_number}       generate random string    10    [NUMBERS]
     ${random_name}         generate random string    10
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
-    ${data}    set variable    {'BranchId': '${BranchId}', 'ContactNumber': '${random_number}', 'Id': '-1', 'Name': '${random_name}', 'RetailerId': ' ${RetailerId} '}
+#    ${data}    set variable    {'BranchId': '${BranchId}', 'ContactNumber': '${random_number}', 'Id': '-1', 'Name': '${random_name}', 'RetailerId': ' ${RetailerId} '}
+    ${cust}     set variable    Cust
+    ${data}    create dictionary    BranchId = ${BranchId}   ContactNumber = ${random_number}    Id = -1    Name = ${random_name}       RetailerId = ${RetailerId}
+    ${form-data}        create dictionary    Cust=${data}
 #    ${data}     convert string to json    ${data}
-    ${form-data}   evaluate    {'Cust=':${data}}
+#    ${form-data}   evaluate    {'Cust=':${data}}
     log     ${form-data}
-    ${headers}    Create Dictionary    Content-Type=application/json/form-data    Retailer=${Retailer}        Authorization=${bearer}     Content-Disposition=form-data
+    ${headers}    Create Dictionary    Content-Type=application/form-data      Retailer=${Retailer}        Authorization=${bearer}
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True
     ${response}    post request    session1    ${endpoint_create_customer}    data=${form-data}     headers=${headers}
     log    ${response.json()}
