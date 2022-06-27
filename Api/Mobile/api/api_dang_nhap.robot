@@ -5,7 +5,6 @@ Library           String
 Library           StringFormat
 Library           BuiltIn
 *** Variables ***
-${Endpoint_mobile}                            https://api-mobileprem.kiotonline.com
 *** Keywords ***
 Get Bearer token from app
     [Arguments]     ${Retailer}    ${UserName}    ${pass_word}
