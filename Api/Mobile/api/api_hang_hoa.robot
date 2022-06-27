@@ -7,7 +7,6 @@ Library           BuiltIn
 Resource          ../../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource          api_dang_nhap.robot
 *** Variables ***
-${Endpoint_mobile}                            https://api-mobileprem.kiotonline.com
 *** Keywords ***
 Get ID nhóm hàng theo tên
     [Arguments]     ${ten_nhom_hang}

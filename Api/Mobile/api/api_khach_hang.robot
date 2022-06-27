@@ -9,7 +9,6 @@ Resource          ../../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource          api_dang_nhap.robot
 
 *** Variables ***
-${Endpoint_mobile}                              https://api-mobileprem.kiotonline.com
 ${endpoint_create_customer}                     /fp/customers?Offline=false&Force=false
 ${endpoint_get_cus_by_phone}                    /fp/customers?Isactive=true&skip=0&top=25&Orderby=-Id&FindString={}&Includes=TotalInvoiced
 *** Keywords ***

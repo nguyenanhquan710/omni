@@ -8,7 +8,6 @@ Resource          ../../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource          api_dang_nhap.robot
 Resource          api_khach_hang.robot
 *** Variables ***
-${Endpoint_mobile}                              https://api-mobileprem.kiotonline.com
 ${endpoint_create_order}                        /fp/invoices?v=1
 #${endpoint_delete_order}                      /fp/invoices/${id_don_hang}?IsVoidPayment=1
 ${endpoint_tab_da_giao}                         /orders?tab=shipped&page=1&limit=25&platform=ShopeeOrder%2CKvOrder&sortBy=UpdatedAt&sortDirection=desc&search=&canceledTabFilter=to-cancel

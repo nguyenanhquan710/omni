@@ -8,3 +8,4 @@ ${ProductCode}                  SP000047
 ${ProductId}                    1003323972
 ${price}                        11
 ${CustomerId}                   1002142849
+${Endpoint_mobile}              https://api-mobileprem.kiotonline.com

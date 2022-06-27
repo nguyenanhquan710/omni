@@ -7,7 +7,6 @@ Library           DateTime
 Resource          ../../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource          api_dang_nhap.robot
 *** Variables ***
-${Endpoint_mobile}                            https://api-mobileprem.kiotonline.com
 #${endpoint_saleByTime}                        /fp/reports/saleByTime?EndDate=${current_date}T23%3A59%3A59&StartDate=${current_month}-01T00%3A00%3A00
 *** Keywords ***
 Get báo cáo saleByTime
