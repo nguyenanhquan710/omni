@@ -69,7 +69,7 @@ Kiểm tra giao diện hiển thị ra danh sách 2 hàng và button xem thêm
     page should contain element    //div[text()=' Muối sấy Ngọc Yến ']
     page should contain element    ${button_xem_them}
     wait element and click         ${button_xem_them}
-    element should be visible      ${button_thu_gon}
+    wait until element is visible      ${button_thu_gon}
     page should contain element    //div[text()=' Nắp cốc silicon ']
 
 Kiểm tra số lượng của sản phẩm trong đơn hàng lazada
