@@ -12,7 +12,7 @@ Tạo hàng hóa khi chọn nhập validate tên hàng hóa và nhóm hàng
     [Tags]    KOL-5517      KOL-9201
     ${ten_hh}    generate random string      4    [NUMBERS]abcdef
     ${id_hh}    Tạo hàng hóa trên app      auto create hh ${ten_hh}    auto_test
-    [Teardown]    run keyword and ignore error      xóa hàng hóa trên app     ${x}
+    [Teardown]    run keyword and ignore error      xóa hàng hóa trên app     ${id_hh}
 
 Kiểm tra màn hình Thực thu - gian hàng có active shopee
     [Tags]      KOL-9163
@@ -44,7 +44,27 @@ Kiểm tra chức năng tạo đơn hàng từ icon giỏ hàng - thêm mới h�
     ${id_hh}    ${ma_hh}    ${gia_ban}    Tạo hàng hóa trên app      auto create hh ${ten_hh}    auto_test
     Tạo đơn hàng khách lẻ với sản phẩm vừa tạo     ${id_hh}    ${ma_hh}    ${gia_ban}
 
+Kiểm tra update đơn đặt hàng và xử lý đơn
+    [Tags]    KOL-9147
+    ${ma_don_hang}    ${id_don_hang}    Tạo đơn hàng với KH xác định tại tab chưa xử lý    326295959
+    ${ma_hoa_don}    ${id_hoa_don}    Update lại số lượng sản phẩm, tắt giao hàng và click Hoàn thành đơn tại tab chưa xử lý    326295959    ${ma_don_hang}    ${id_don_hang}
+    Kiểm tra đơn hàng đã có tại tab đã giao    ${ma_hoa_don}
+    ${ma_don_hang}    ${id_don_hang}    Tạo đơn hàng với KH xác định tại tab chưa xử lý    326295959
+    ${ma_hoa_don}    ${id_hoa_don}    Update lại số lượng sản phẩm, Bật giao hàng và click Hoàn thành đơn tại tab chưa xử lý    326295959    ${ma_don_hang}    ${id_don_hang}
+    Kiểm tra đơn hàng đã có tại tab đang giao    ${ma_hoa_don}
+
+
 *** Keywords ***
+Kiểm tra đơn hàng đã có tại tab đang giao
+    [Arguments]    ${ma_hoa_don}
+    ${list_hd}    Lấy Danh sách đơn hàng tại tab đang giao
+    should contain    ${list_hd}    ${ma_hoa_don}
+
+Kiểm tra đơn hàng đã có tại tab đã giao
+    [Arguments]      ${ma_hoa_don}
+    ${list_hd}    Lấy Danh sách đơn hàng tại tab đã giao
+    should contain    ${list_hd}    ${ma_hoa_don}
+
 Kiểm tra hiển thị bảng báo cáo thực thu list theo các ngày trong tháng
     ${today}    Get báo cáo saleByTime
     ${current_date}     Get Current Date
