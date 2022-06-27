@@ -7,6 +7,8 @@ Resource      ../../../Api/Mobile/api/api_dang_nhap.robot
 Resource      ../../../Api/Mobile/api/api_bao_cao_ban_hang.robot
 Resource      ../../../Api/Mobile/api/api_khach_hang.robot
 Resource      ../../../Api/Mobile/api/api_don_hang.robot
+Resource      ../../../Api/Mobile/api/api_thu_chi.robot
+
 *** Test Cases ***
 Tạo hàng hóa khi chọn nhập validate tên hàng hóa và nhóm hàng
     [Tags]    KOL-5517      KOL-9201
@@ -43,6 +45,16 @@ Kiểm tra chức năng tạo đơn hàng từ icon giỏ hàng - thêm mới h�
     ${ten_hh}    generate random string      4    [NUMBERS]abcdef
     ${id_hh}    ${ma_hh}    ${gia_ban}    Tạo hàng hóa trên app      auto create hh ${ten_hh}    auto_test
     Tạo đơn hàng khách lẻ với sản phẩm vừa tạo     ${id_hh}    ${ma_hh}    ${gia_ban}
+
+Automation tạo phiếu thu tiền mặt và hủy phiếu thu đã tạo
+    [Tags]    KOL-8856
+    Tạo phiếu thu tiền mặt
+    Tạo phiếu chi qua ngân hàng
+
+Thanh toán hết công nợ
+    [Tags]    KOL-8224
+    ${InvoiceId}  Tạo đơn hàng chưa thanh toán với khách hàng KV test công nợ
+    Thanh toán công nợ      ${id_khach_hang_test_cong_no}        ${InvoiceId}
 
 *** Keywords ***
 Kiểm tra hiển thị bảng báo cáo thực thu list theo các ngày trong tháng
