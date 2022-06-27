@@ -29,7 +29,7 @@ Nhập 'Mật khẩu'
     Tắt quảng cáo
 
 Tắt quảng cáo
-#    run keyword and ignore error    wait element and click     ${button_xem_ngay}
+    run keyword and ignore error    wait element and click     ${button_xem_ngay}
     Wait until page finish loading
     ${check}    ${none}    run keyword and ignore error      wait element and click      ${popup_quang_cao}     20s
     run keyword if      '${check}'=='PASS'    execute javascript click on element by xpath     ${button_close_qc}
