@@ -107,8 +107,8 @@ Automation Chỉnh sửa hàng hóa với các trường bắt buộc và không
 *** Keywords ***
 Chỉnh sửa hàng hóa và kiểm tra thông tin đã sửa
     [Arguments]    ${id_hh}    ${ten_hh}    ${ma_hh}    ${gia_ban}=0    ${gia_von}=0    ${ton_kho}=0    ${Description}=mô tả HH
-    ${respone}    Chỉnh sửa lại HH đã tạo    ${id_hh}   ${ten_hh}    ${ma_hh}    ${gia_ban}    ${gia_von}    ${ton_kho}
-    should contains    ${respone}    ${id_hh}    ${ten_hh}    ${ma_hh}    ${gia_ban}    ${gia_von}    ${ton_kho}
+    ${respone}    Chỉnh sửa lại HH đã tạo    ${id_hh}   ${ten_hh}    ${ma_hh}    ${gia_ban}    ${gia_von}    ${ton_kho}    ${Description}
+    should contains    ${respone}    ${id_hh}    ${ten_hh}    ${ma_hh}    ${gia_ban}    ${Description}
 
 Kiểm tra đơn hàng đã có tại tab chưa xử lý
     [Arguments]    ${ma_hoa_don}
