@@ -101,11 +101,12 @@ Automation Chỉnh sửa hàng hóa với các trường bắt buộc và không
     [Tags]     KOL-7478
     ${ten_hh}    generate random string      4    [NUMBERS]abcdef
     ${id_hh}    ${ma_hh}    ${gia_ban}    Tạo hàng hóa trên app      auto hh tc 7478 ${ten_hh}    auto_test
-    Chỉnh sửa hàng hóa và kiểm tra thông tin đã sửa    ${id_hh}    hh chỉnh sửa 7777777777    ${ma_hh}    2222    1111    3333
+    Chỉnh sửa hàng hóa và kiểm tra thông tin đã sửa    ${id_hh}    hh chỉnh sửa 7777777777    ${ma_hh}    2222    1111    3333    Chỉnh sửa mô tả lần 1
+    [Teardown]     run keyword and ignore error     xóa hàng hóa trên app     ${id_hh}
 
 *** Keywords ***
 Chỉnh sửa hàng hóa và kiểm tra thông tin đã sửa
-    [Arguments]    ${id_hh}    ${ten_hh}    ${ma_hh}    ${gia_ban}=0    ${gia_von}=0    ${ton_kho}=0
+    [Arguments]    ${id_hh}    ${ten_hh}    ${ma_hh}    ${gia_ban}=0    ${gia_von}=0    ${ton_kho}=0    ${Description}=mô tả HH
     ${respone}    Chỉnh sửa lại HH đã tạo    ${id_hh}   ${ten_hh}    ${ma_hh}    ${gia_ban}    ${gia_von}    ${ton_kho}
     should contains    ${respone}    ${id_hh}    ${ten_hh}    ${ma_hh}    ${gia_ban}    ${gia_von}    ${ton_kho}
 

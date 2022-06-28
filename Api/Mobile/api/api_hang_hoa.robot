@@ -85,12 +85,12 @@ Liên kết hàng hóa
     Should Be Equal As Strings    ${response.status_code}    200
 
 Chỉnh sửa lại HH đã tạo
-    [Arguments]    ${id_hh}    ${ten_hh}    ${ma_hh}    ${gia_ban}=0    ${gia_von}=0    ${ton_kho}=0    ${nhom_hh}=auto_test
+    [Arguments]    ${id_hh}    ${ten_hh}    ${ma_hh}    ${gia_ban}=0    ${gia_von}=0    ${ton_kho}=0    ${Description}= Đây là mô tả HH khi chỉnh sửa    ${nhom_hh}=auto_test
     [Documentation]     Chú ý nhóm hàng hóa nếu chưa có thì sẽ fail, nếu không điền thông tin thay đổi => thì thông tin sẽ bị đổi thành 0 (Trừ nhóm hàng)
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
 #    ${ma_hh}    run keyword if     '${ma_hh}'=='auto'     generate random string     12    [LETTERS][NUMBERS]
     ${CategoryId}    Get ID nhóm hàng theo tên     ${nhom_hh}
-    ${body}    set variable    {"Product":{"AllowsSale":true,"BasePrice":${gia_ban}.0,"CategoryId":${CategoryId},"Code":"${ma_hh}","Cost":${gia_von}.0,"Description":"","HasVariants":false,"Id":${id_hh},"IsBatchExpireControl":false,"IsLotSerialControl":false,"IsMedicineProduct":false,"IsRewardPoint":true,"IsTimeType":false,"IsTopping":false,"MaxQuantity":9.99999999E8,"MinQuantity":0.0,"Name":"${ten_hh}","OnHand":${ton_kho}.0,"ProductAttributes":[],"ProductType":2,"RewardPoint":0,"TradeMarkName":"","Weight":0.0}}
+    ${body}    set variable    {"Product":{"AllowsSale":true,"BasePrice":${gia_ban}.0,"CategoryId":${CategoryId},"Code":"${ma_hh}","Cost":${gia_von}.0,"Description":"${Description}","HasVariants":false,"Id":${id_hh},"IsBatchExpireControl":false,"IsLotSerialControl":false,"IsMedicineProduct":false,"IsRewardPoint":true,"IsTimeType":false,"IsTopping":false,"MaxQuantity":9.99999999E8,"MinQuantity":0.0,"Name":"${ten_hh}","OnHand":${ton_kho}.0,"ProductAttributes":[],"ProductType":2,"RewardPoint":0,"TradeMarkName":"","Weight":0.0}}
     log    ${body}
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    content-type=application/json; charset=utf-8
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True
