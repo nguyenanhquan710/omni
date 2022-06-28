@@ -56,6 +56,14 @@ Thanh toán hết công nợ
     ${InvoiceId}  Tạo đơn hàng chưa thanh toán với khách hàng KV test công nợ
     Thanh toán công nợ      ${id_khach_hang_test_cong_no}        ${InvoiceId}
 
+Kiểm tra thêm liên kết hàng thành công
+    [Tags]    KOL-7353
+    ${ten_hh}    generate random string      4    [NUMBERS]abcdef
+    ${id_hh}    ${ma_hh}    ${gia_ban}    Tạo hàng hóa trên app      auto create hh ${ten_hh}    auto_test
+    Chọn hàng hóa trên sàn TMDT để liên kết hàng hóa KV   ${ten_hh}    ${id_hh}    ${ma_hh}
+    Liên kết hàng hóa                                     ${id_hh}
+    [Teardown]    run keyword and ignore error      xóa hàng hóa trên app     ${x}
+
 *** Keywords ***
 Kiểm tra hiển thị bảng báo cáo thực thu list theo các ngày trong tháng
     ${today}    Get báo cáo saleByTime

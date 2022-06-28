@@ -13,7 +13,6 @@ ${Endpoint_mobile}                            https://api-mobileprem.kiotonline.
 ${endpoint_create_customer}                   /fp/customers?Offline=false&Force=false
 *** Keywords ***
 Tạo khách hàng mới
-    [Arguments]
     ${random_number}       generate random string    10    [NUMBERS]
     ${random_name}         generate random string    10
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}

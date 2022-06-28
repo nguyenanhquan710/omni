@@ -11,7 +11,6 @@ ${Endpoint_mobile}                            https://api-mobileprem.kiotonline.
 #${endpoint_saleByTime}                        /fp/reports/saleByTime?EndDate=${current_date}T23%3A59%3A59&StartDate=${current_month}-01T00%3A00%3A00
 *** Keywords ***
 Get báo cáo saleByTime
-    [Arguments]
     ${current_date}     Get Current Date
     ${current_date}     convert date    ${current_date}         result_format=['%Y/%m/%d']
     ${current_month}    convert date    ${current_date}         result_format=['%Y/%m']
