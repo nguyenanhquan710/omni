@@ -10,6 +10,7 @@ Resource      ../../../Api/Mobile/api/api_don_hang.robot
 Resource      ../../../Api/Mobile/api/man_hinh_tong_quan.robot
 Resource      ../../../Api/Mobile/api/thiet_lap_gian_hang.robot
 Resource      ../../../Api/Mobile/api/api_thu_chi.robot
+Resource      ../../../Common/Lib/common_keywords.robot
 
 *** Test Cases ***
 Tạo hàng hóa khi chọn nhập validate tên hàng hóa và nhóm hàng
@@ -94,13 +95,24 @@ Kiểm tra thêm liên kết hàng thành công
     ${id_hh}    ${ma_hh}    ${gia_ban}    Tạo hàng hóa trên app      auto create hh ${ten_hh}    auto_test
     Chọn hàng hóa trên sàn TMDT để liên kết hàng hóa KV   ${ten_hh}    ${id_hh}    ${ma_hh}
     Liên kết hàng hóa                                     ${id_hh}
-    [Teardown]    run keyword and ignore error      xóa hàng hóa trên app     ${x}
+    [Teardown]    run keyword and ignore error      xóa hàng hóa trên app     ${id_hh}
+
+Automation Chỉnh sửa hàng hóa với các trường bắt buộc và không bắt buộc
+    [Tags]     KOL-7478
+    ${ten_hh}    generate random string      4    [NUMBERS]abcdef
+    ${id_hh}    ${ma_hh}    ${gia_ban}    Tạo hàng hóa trên app      auto hh tc 7478 ${ten_hh}    auto_test
+    Chỉnh sửa hàng hóa và kiểm tra thông tin đã sửa    ${id_hh}    hh chỉnh sửa 7777777777    ${ma_hh}    2222    1111    3333
 
 *** Keywords ***
+Chỉnh sửa hàng hóa và kiểm tra thông tin đã sửa
+    [Arguments]    ${id_hh}    ${ten_hh}    ${ma_hh}    ${gia_ban}=0    ${gia_von}=0    ${ton_kho}=0
+    ${respone}    Chỉnh sửa lại HH đã tạo    ${id_hh}   ${ten_hh}    ${ma_hh}    ${gia_ban}    ${gia_von}    ${ton_kho}
+    should contains    ${respone}    ${id_hh}    ${ten_hh}    ${ma_hh}    ${gia_ban}    ${gia_von}    ${ton_kho}
+
 Kiểm tra đơn hàng đã có tại tab chưa xử lý
     [Arguments]    ${ma_hoa_don}
     ${list_hd}    Lấy Danh sách đơn hàng tại tab chưa xử lý
-    should contain    ${list_hd}    ${ma_hoa_don}
+    should contains    ${list_hd}    ${ma_hoa_don}
 
 Kiểm tra đơn hàng đã có tại tab đã xử lý
     [Arguments]    ${ma_hoa_don}
