@@ -9,6 +9,8 @@ Resource      ../../../Api/Mobile/api/api_khach_hang.robot
 Resource      ../../../Api/Mobile/api/api_don_hang.robot
 Resource      ../../../Api/Mobile/api/man_hinh_tong_quan.robot
 Resource      ../../../Api/Mobile/api/thiet_lap_gian_hang.robot
+Resource      ../../../Api/Mobile/api/api_thu_chi.robot
+
 *** Test Cases ***
 Tạo hàng hóa khi chọn nhập validate tên hàng hóa và nhóm hàng
     [Tags]    KOL-5517      KOL-9201
@@ -75,6 +77,24 @@ Kiểm tra chức năng đặt hàng từ icon giỏ hàng - chọn hàng hóa t
 Thiết lập gian hàng check thông tin gian hàng
     [Tags]    KOL-7653
     Chỉnh sửa nội dung thông tin gian hàng qua API
+
+Automation tạo phiếu thu tiền mặt và hủy phiếu thu đã tạo
+    [Tags]    KOL-8856
+    Tạo phiếu thu tiền mặt
+    Tạo phiếu chi qua ngân hàng
+
+Thanh toán hết công nợ
+    [Tags]    KOL-8224
+    ${InvoiceId}  Tạo đơn hàng chưa thanh toán với khách hàng KV test công nợ
+    Thanh toán công nợ      ${id_khach_hang_test_cong_no}        ${InvoiceId}
+
+Kiểm tra thêm liên kết hàng thành công
+    [Tags]    KOL-7353
+    ${ten_hh}    generate random string      4    [NUMBERS]abcdef
+    ${id_hh}    ${ma_hh}    ${gia_ban}    Tạo hàng hóa trên app      auto create hh ${ten_hh}    auto_test
+    Chọn hàng hóa trên sàn TMDT để liên kết hàng hóa KV   ${ten_hh}    ${id_hh}    ${ma_hh}
+    Liên kết hàng hóa                                     ${id_hh}
+    [Teardown]    run keyword and ignore error      xóa hàng hóa trên app     ${x}
 
 *** Keywords ***
 Kiểm tra đơn hàng đã có tại tab chưa xử lý

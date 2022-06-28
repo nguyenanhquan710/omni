@@ -44,7 +44,6 @@ Get thông tin KH theo số điện thoại
     [Return]     ${cus_inf}
 
 Tạo khách hàng mới
-    [Arguments]
     ${random_number}       generate random string    10    [NUMBERS]
     ${random_name}         generate random string    10
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}

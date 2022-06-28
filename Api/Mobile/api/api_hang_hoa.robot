@@ -7,6 +7,10 @@ Library           BuiltIn
 Resource          ../../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource          api_dang_nhap.robot
 *** Variables ***
+${Endpoint_mobile}                            https://api-mobileprem.kiotonline.com
+${endpoint_addproductmapping}                 /fp/omnichannel/addproductmapping
+${endpoint_mappingproducts}                   /fp/omnichannel/mappingproducts
+
 *** Keywords ***
 Get ID nhóm hàng theo tên
     [Arguments]     ${ten_nhom_hang}
@@ -37,6 +41,8 @@ Tạo hàng hóa trên app
     ${ma_hh}    get value from json      ${response.json()}    $.Code
     ${id_hh}    set variable      ${id_hh}[0]
     ${ma_hh}    set variable      ${ma_hh}[0]
+    ${id_hh}    set variable      ${id_hh}
+    ${ma_hh}    set variable      ${ma_hh}
     log to console     Tạo hàng hóa "${ten_hh}" có id "${id_hh}" thành công
     [Return]    ${id_hh}    ${ma_hh}    ${gia_ban}
 
@@ -52,3 +58,26 @@ Xóa hàng hóa trên app
     ${response}    convert to string    ${response.json()}
     should contain     ${response}     Xóa dữ liệu thành công
     log to console     Xóa dữ liệu thành công
+
+Chọn hàng hóa trên sàn TMDT để liên kết hàng hóa KV
+    [Documentation]    phải kết nối sàn TMĐT trước, nếu ko api này sẽ fail (TK shopee 0374656378  KiotViet@2021 ) - addproductmapping
+    [Arguments]    ${ten_hh}      ${id_hh}    ${ma_hh}
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${body}    Catenate    {"ProductMapping": {"ChannelId": 399649, "ParentProductChannelId": "14234788610", "ProductChannelId": "14234788610", "ProductChannelName": "AUTOPriceSync1", "ProductChannelSku": "", "ProductChannelType": 2, "ProductKvFullName": "auto create hh ${ten_hh}", "ProductKvId": ${id_hh}, "ProductKvSku": "${ma_hh}", "RetailerCode": "${Retailer}", "RetailerId": ${RetailerId}}}
+    log     ${body}
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True
+    ${response}    POST REQUEST    session1    ${endpoint_addproductmapping}        data=${body}
+    log    ${response.json()}
+    Should Be Equal As Strings    ${response.status_code}    200
+
+Liên kết hàng hóa
+    [Documentation]    phải kết nối sàn TMĐT trước, nếu ko api này sẽ fail (TK shopee 0374656378  KiotViet@2021 ) - mappingproducts
+    [Arguments]       ${id_hh}
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${body}    Catenate    {"productIds":[${id_hh}]}
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True
+    ${response}    POST REQUEST    session1    ${endpoint_mappingproducts}      data=${body}
+    log    ${response.json()}
+    Should Be Equal As Strings    ${response.status_code}    200
