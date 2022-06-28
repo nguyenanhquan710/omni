@@ -5,6 +5,7 @@ Should contains
     [Arguments]      ${text_input}     @{varargs}
     ${text_input}    convert to string     ${text_input}
     FOR    ${i}    IN   @{varargs}
+        ${i}    convert to string    ${i}
         should contain     ${text_input}     ${i}
     END
 

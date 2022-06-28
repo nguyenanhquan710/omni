@@ -9,3 +9,4 @@ ${ProductId}                    1003323972
 ${price}                        11
 ${CustomerId}                   1002142849
 ${Endpoint_mobile}              https://api-mobileprem.kiotonline.com
+${id_khach_hang_test_cong_no}   1002148347
