@@ -12,6 +12,8 @@ ${endpoint_create_order}                        /fp/invoices?v=1
 #${endpoint_delete_order}                      /fp/invoices/${id_don_hang}?IsVoidPayment=1
 ${endpoint_tab_da_giao}                         /orders?tab=shipped&page=1&limit=25&platform=ShopeeOrder%2CKvOrder&sortBy=UpdatedAt&sortDirection=desc&search=&canceledTabFilter=to-cancel
 ${endpoint_tab_dang_giao}                       /orders?tab=shipped&page=1&limit=25&platform=ShopeeOrder%2CKvOrder&sortBy=UpdatedAt&sortDirection=desc&search=&canceledTabFilter=to-cancel
+${endpoint_tab_da_xu_ly}                        /orders?tab=processed&page=1&limit=25&platform=ShopeeOrder%2CKvOrder&sortBy=UpdatedAt&sortDirection=desc&search=&canceledTabFilter=to-cancel
+${endpoint_tab_chua_xu_ly}                      /orders?tab=unprocessed&page=1&limit=25&platform=ShopeeOrder%2CKvOrder&sortBy=UpdatedAt&sortDirection=desc&search=&canceledTabFilter=to-cancel
 
 *** Keywords ***
 Update lại số lượng sản phẩm, Bật giao hàng và click Hoàn thành đơn tại tab chưa xử lý
@@ -106,7 +108,6 @@ Tạo đơn hàng khách lẻ thanh toán đã giao
     set test variable       ${id_don_hang}     ${id_don_hang}
     [Return]    ${id_don_hang}
 
-
 Hủy đơn hàng vừa tạo
     [Arguments]     ${id_don_hang}
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
@@ -173,3 +174,61 @@ Lấy Danh sách đơn hàng tại tab đang giao
     ${DS_hoa_don}    get regexp matches      ${response}    HD\\d+
     log    ${DS_hoa_don}
     [Return]    ${DS_hoa_don}
+
+Lấy Danh sách đơn hàng tại tab đã xử lý
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}
+    Create Session    session1    https://kol.kiotapi.com    headers=${headers}
+    ${response}    get request    session1    ${endpoint_tab_da_xu_ly}    headers=${headers}
+    log    ${response.json()}
+    Should Be Equal As Strings    ${response.status_code}    200
+    ${response}    convert to string    ${response.json()}
+    ${DS_hoa_don}    get regexp matches      ${response}    HD\\d+
+    log    ${DS_hoa_don}
+    [Return]    ${DS_hoa_don}
+
+Lấy Danh sách đơn hàng tại tab chưa xử lý
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}
+    Create Session    session1    https://kol.kiotapi.com    headers=${headers}
+    ${response}    get request    session1    ${endpoint_tab_chua_xu_ly}    headers=${headers}
+    log    ${response.json()}
+    Should Be Equal As Strings    ${response.status_code}    200
+    ${response}    convert to string    ${response.json()}
+    ${DS_don_hang}    get regexp matches      ${response}    DH\\d+
+    log    ${DS_don_hang}
+    [Return]    ${DS_don_hang}
+
+Tạo đơn đặt hàng với Khách lẻ, tắt giao hàng
+    [Documentation]
+    [Arguments]     ${id_hh}    ${ma_hh}    ${ten_hh}    ${gia_ban}
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${ui_id}    generate random string      8    [LETTERS][NUMBERS]
+    ${body}    set variable     {"Amount":0.0,"Complete":false,"MakeInvoice":false,"Order":{"BranchId":${BranchId},"BranchName":"","Code":"","Complete":false,"CreatedBy":1001325154,"CreatedDate":"","Description":"","Discount":0.0,"Extra":"{\\"Amount\\":0.0,\\"Method\\":{\\"Id\\":\\"Cash\\",\\"Label\\":\\"Tiền mặt\\"},\\"PriceBookId\\":{\\"ForAllCusGroup\\":false,\\"ForAllUser\\":false,\\"Id\\":-1,\\"IsActive\\":false,\\"isDeleted\\":false,\\"IsGlobal\\":false,\\"Name\\":\\"\\"}}","FromFbPos":false,"Id":-1,"InvoiceOrderSurcharges":[],"IsOffline":false,"OrderDetails":[{"BasePrice":${gia_ban}.0,"CoConditionGiftPoint":false,"Discount":0.0,"Id":-1,"Note":"","OrderId":-1,"Price":${gia_ban}.0,"ProductCode":"${ma_hh}","ProductId":${id_hh},"ProductName":"${ten_hh}","Quantity":1.0,"RetailerId":-1,"Uuid":""}],"PaidAmount":0.0,"PayingAmount":${gia_ban}.0,"Payments":[{"AccountId":1001111367,"Amount":${gia_ban}.0,"Id":-1,"Method":"Transfer"}],"Point":-1,"PurchaseDate":"","RetailerId":${RetailerId},"SaleChannelId":0,"SoldById":1001325154,"Status":0,"Statusvalue":"","SubTotal":0.0,"Surcharge":0.0,"Total":${gia_ban}.0,"TotalBeforeDiscount":${gia_ban}.0,"TotalPayment":0.0,"TotalQuantity":0.0,"Uuid":"AndroidFBPOS8${ui_id}858-d668-85b"}}
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    content-type=application/json;
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True
+    ${response}    post request    session1    /fp/orders      data=${body}
+    log    ${response.json()}
+    Should Be Equal As Strings    ${response.status_code}    200
+    ${StatusValue}    get value from json      ${response.json()}    $.StatusValue
+    Should Be Equal As Strings    ${StatusValue}    ['Phiếu tạm']
+    ${ma_hoa_don}    get value from json      ${response.json()}    $.Code
+    ${id_hoa_don}    get value from json      ${response.json()}    $.Id
+    ${ma_hoa_don}    set variable    ${ma_hoa_don}[0]
+    ${id_hoa_don}    set variable    ${id_hoa_don}[0]
+    [Return]    ${ma_hoa_don}    ${id_hoa_don}
+
+Hủy đơn hàng tại tab chưa xử lý
+    [Arguments]     ${id_don_hang}
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${ui_id}    generate random string      8    [LETTERS][NUMBERS]
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    content-type=application/json;
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True
+    ${response}    delete request    session1    /fp/orders/${id_don_hang}?IsVoidPayment=true
+    log    ${response.json()}
+    Should Be Equal As Strings    ${response.status_code}    200
+    ${response}    convert to string     ${response.json()}
+    should contain    ${response}    Xóa dữ liệu thành công
+    log to console      Xóa dữ liệu ${id_don_hang} thành công
+
+

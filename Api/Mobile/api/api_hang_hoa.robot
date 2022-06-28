@@ -49,5 +49,6 @@ Xóa hàng hóa trên app
     ${response}    DELETE REQUEST    session1    /fp/products/${id_hh}
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200
-    should contain     ${response.json()}     Xóa dữ liệu thành công
+    ${response}    convert to string    ${response.json()}
+    should contain     ${response}     Xóa dữ liệu thành công
     log to console     Xóa dữ liệu thành công
