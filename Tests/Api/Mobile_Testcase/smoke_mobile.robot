@@ -14,45 +14,45 @@ Resource      ../../../Common/Lib/common_keywords.robot
 
 *** Test Cases ***
 Tạo hàng hóa khi chọn nhập validate tên hàng hóa và nhóm hàng
-    [Tags]    KOL-5517      KOL-9201
+    [Tags]    KOL-5517      KOL-9201    smoke    mobile
     ${ten_hh}    generate random string      4    [NUMBERS]abcdef
     ${id_hh}    Tạo hàng hóa trên app      auto create hh ${ten_hh}    auto_test
     [Teardown]    run keyword and ignore error      xóa hàng hóa trên app     ${id_hh}[0]
 
 Kiểm tra màn hình Thực thu - gian hàng có active shopee
-    [Tags]      KOL-9163
+    [Tags]      KOL-9163    smoke    mobile
     Tạo đơn hàng khách lẻ thanh toán đã giao
     Kiểm tra hiển thị bảng báo cáo thực thu list theo các ngày trong tháng
 
 Kiểm tra chức năng thêm mới khách hàng thành công
-    [Tags]    KOL-9156
+    [Tags]    KOL-9156        smoke    mobile
     Tạo khách hàng mới
 
 Kiểm tra hủy đơn, thu tiền tại tab đã giao
-    [Tags]    KOL-9157
+    [Tags]    KOL-9157        smoke    mobile
     ${id_don_hang}  Tạo đơn hàng khách lẻ thanh toán đã giao
     Hủy đơn hàng vừa tạo    ${id_don_hang}
 
 Kiểm tra chức năng tạo đơn hàng từ icon giỏ hàng - thêm mới hàng hóa chưa có trong danh sách + khách lẻ
-    [Tags]    KOL-9155
+    [Tags]    KOL-9155        smoke    mobile
     ${ten_hh}    generate random string      4    [NUMBERS]abcdef
     ${id_hh}    ${ma_hh}    ${gia_ban}    Tạo hàng hóa trên app      auto create hh ${ten_hh}    auto_test
     Tạo đơn hàng khách lẻ với sản phẩm vừa tạo     ${id_hh}    ${ma_hh}    ${gia_ban}
     [Teardown]    run keyword and ignore error      xóa hàng hóa trên app     ${id_hh}
 
 Kiểm tra chức năng đặt hàng từ icon giỏ hàng - chọn hàng hóa theo danh sách đã có + khách lẻ
-    [Tags]    KOL-9154
+    [Tags]    KOL-9154    smoke    mobile
     Tạo đơn hàng khách lẻ thanh toán đã giao
 
 Kiểm tra chức năng tạo đơn hàng từ icon giỏ hàng - thêm mới hàng hóa chưa có trong danh sách + khách KV
-    [Tags]    KOL-9148
+    [Tags]    KOL-9148    smoke    mobile
     ${ten_hh}    generate random string      4    [NUMBERS]abcdef
     ${id_hh}    ${ma_hh}    ${gia_ban}    Tạo hàng hóa trên app      auto create hh ${ten_hh}    auto_test
     Tạo đơn hàng khách KV với sản phẩm vừa tạo      ${id_hh}    ${ma_hh}    ${gia_ban}
     [Teardown]    run keyword and ignore error      xóa hàng hóa trên app     ${id_hh}
 
 Kiểm tra update đơn đặt hàng và xử lý đơn
-    [Tags]    KOL-9147    KOL-9143
+    [Tags]    KOL-9147    KOL-9143        smoke    mobile
     [Documentation]        Case 9147 đã cover đủ 9143 (case 9143 bỏ qua bước tạo Hóa đơn C Thanh comment tại https://citigo.atlassian.net/browse/KOL-9143 )
     ${ma_don_hang}    ${id_don_hang}    Tạo đơn hàng với KH xác định tại tab chưa xử lý    326295959
     Kiểm tra đơn hàng đã có tại tab chưa xử lý          ${ma_don_hang}
@@ -63,14 +63,14 @@ Kiểm tra update đơn đặt hàng và xử lý đơn
     Kiểm tra đơn hàng đã có tại tab đã xử lý    ${ma_hoa_don}
 
 Kiểm tra các action màn hình tổng quan
-    [Tags]    KOL-9142
+    [Tags]    KOL-9142        smoke    mobile
     Lấy thông tin dashboards analysis todo-work
     Lấy thông tin dashboards summary    Hôm nay
     Lấy thông tin dashboards product    Hôm nay
     Lấy thông tin analysis user-statistic
 
 Kiểm tra chức năng đặt hàng từ icon giỏ hàng - chọn hàng hóa theo danh sách đã có + khách lẻ
-    [Tags]    KOL-9141
+    [Tags]    KOL-9141        smoke    mobile
     [Documentation]     đặt hàng từ icon giỏ hàng - chọn hàng hóa theo danh sách đã có + khách lẻ
     ${id_hh}    ${ma_hh}    ${gia_ban}    Tạo hàng hóa trên app      auto create tc 9141    auto_test
     ${ma_hoa_don}    ${id_hoa_don}    Tạo đơn đặt hàng với Khách lẻ, tắt giao hàng    ${id_hh}    ${ma_hh}    auto create tc 9141    ${gia_ban}
@@ -78,21 +78,21 @@ Kiểm tra chức năng đặt hàng từ icon giỏ hàng - chọn hàng hóa t
     [Teardown]    run keyword and ignore error    run keywords      Xóa hàng hóa trên app    ${id_hh}    AND    Hủy đơn hàng tại tab chưa xử lý    ${id_hoa_don}
 
 Thiết lập gian hàng check thông tin gian hàng
-    [Tags]    KOL-7653
+    [Tags]    KOL-7653    smoke    mobile
     Chỉnh sửa nội dung thông tin gian hàng qua API
 
 Automation tạo phiếu thu tiền mặt và hủy phiếu thu đã tạo
-    [Tags]    KOL-8856
+    [Tags]    KOL-8856    smoke    mobile
     Tạo phiếu thu tiền mặt
     Tạo phiếu chi qua ngân hàng
 
 Thanh toán hết công nợ
-    [Tags]    KOL-8224
+    [Tags]    KOL-8224    smoke    mobile
     ${InvoiceId}  Tạo đơn hàng chưa thanh toán với khách hàng KV test công nợ
     Thanh toán công nợ      ${id_khach_hang_test_cong_no}        ${InvoiceId}
 
 Kiểm tra thêm liên kết hàng thành công
-    [Tags]    KOL-7353
+    [Tags]    KOL-7353    smoke    mobile
     ${ten_hh}    generate random string      4    [NUMBERS]abcdef
     ${id_hh}    ${ma_hh}    ${gia_ban}    Tạo hàng hóa trên app      auto create hh ${ten_hh}    auto_test
     Chọn hàng hóa trên sàn TMDT để liên kết hàng hóa KV   ${ten_hh}    ${id_hh}    ${ma_hh}
@@ -100,14 +100,14 @@ Kiểm tra thêm liên kết hàng thành công
     [Teardown]    run keyword and ignore error      xóa hàng hóa trên app     ${id_hh}
 
 Automation Chỉnh sửa hàng hóa với các trường bắt buộc và không bắt buộc
-    [Tags]     KOL-7478
+    [Tags]     KOL-7478    smoke    mobile
     ${ten_hh}    generate random string      4    [NUMBERS]abcdef
     ${id_hh}    ${ma_hh}    ${gia_ban}    Tạo hàng hóa trên app      auto hh tc 7478 ${ten_hh}    auto_test
     Chỉnh sửa hàng hóa và kiểm tra thông tin đã sửa    ${id_hh}    hh chỉnh sửa 7777777777    ${ma_hh}    2222    1111    3333    Chỉnh sửa mô tả lần 1
     [Teardown]     run keyword and ignore error     xóa hàng hóa trên app     ${id_hh}
 
 Kiểm tra button Hoàn thành với đơn chưa thu tiền tại Tab Đang giao với KH xác định
-    [Tags]     KOL-6550    KOL-6652
+    [Tags]     KOL-6550    KOL-6652    smoke    mobile
     [Documentation]    CHỈ CHẠY TRÊN MÔI TRƯỜNG xteamauto01 vì chưa giải quyết đc ID hàng hóa
     Lấy thông tin hh đặt hàng
     ${ma_don_hang}    ${id_don_hang}    Tạo đơn hàng chưa thanh toán có chọn khách hàng và bật giao hàng    0345213569    ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}
@@ -118,7 +118,7 @@ Kiểm tra button Hoàn thành với đơn chưa thu tiền tại Tab Đang giao
     Kiểm tra đơn hàng đã có tại tab đã giao     ${ma_hoa_don}
 
 Kiểm tra Hiển thị với đơn đã thu tiền tại Tab Đang giao với KH xác định
-    [Tags]      KOL-6551
+    [Tags]      KOL-6551    smoke    mobile
     Lấy thông tin hh đặt hàng
     ${ma_don_hang}    ${id_don_hang}    Tạo đơn hàng đã thanh toán có giao hàng và KH xác định    0345213569    ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}
     Kiểm tra đơn hàng đã có tại tab chưa xử lý     ${ma_don_hang}
@@ -128,14 +128,14 @@ Kiểm tra Hiển thị với đơn đã thu tiền tại Tab Đang giao với K
     Kiểm tra đơn hàng đã có tại tab đã giao     ${ma_hoa_don}
 
 Kiểm tra hiển thị đơn hàng Tab đã giao
-    [Tags]    KOL-6712
+    [Tags]    KOL-6712    smoke    mobile
     ${InvoiceId}    ${Code}     Tạo đơn hàng khách lẻ chưa thu tiền ở trạng thái đang giao
     Click button hoàn thành để chuyển đơn hàng sang tab Đã giao với trạng thái 'giao thành công'    ${InvoiceId}
     ${orderId}    ${orderStatus}    ${TotalPrice}    Get thông tin đơn hàng đầu tiên trong tab Đã giao
     Kiểm tra hiển thị đơn hàng đầu tiên trong tab Đã giao   ${orderId}       ${Code}     ${orderStatus}      ${TotalPrice}     ${price}
 
 Automation Kiểm tra Hiển thị thông tin hoá đơn (KH xác định)
-    [Tags]    KOL-7178
+    [Tags]    KOL-7178    smoke    mobile
     ${ten_hh}    generate random string      4    [NUMBERS]abcdef
     ${id_hh}    ${ma_hh}    ${gia_ban}    Tạo hàng hóa trên app      auto create hh ${ten_hh}    auto_test
     ${id_don_hang}      Tạo đơn hàng khách KV có trạng thái 'đang giao' với sản phẩm vừa tạo    ${id_hh}    ${ma_hh}    ${gia_ban}      ${ten_hh}
@@ -147,6 +147,7 @@ Automation Kiểm tra Hiển thị thông tin hoá đơn (KH xác định)
 Kiểm tra Hiển thị thông tin hoá đơn với KH xác định
     [Tags]     KOL-7178
     Lấy thông tin hh đặt hàng
+
 
 *** Keywords ***
 Lấy thông tin hh đặt hàng
@@ -201,3 +202,4 @@ Kiểm tra hiển thị đúng thông tin đơn hàng trong hóa đơn
     ${current_date}     get current date
     ${current_date}    Convert Date    ${current_date}      result_format=%Y-%m-%d
     should contain      ${CreatedDate}      ${current_date}
+
