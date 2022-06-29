@@ -5,6 +5,7 @@ Resource           ../../Web/Pos_Online/Ban_hang_online/ban_hang_online.robot
 Resource           ../../Web/Pos_Online/Ban_hang_online/chua_xu_ly.robot
 Resource           ../../Web/Pos_Online/Ban_hang_online/sale_online.robot
 Resource           ../../Api/api_shopee.robot
+Resource           ../../Api/Pos_Online/api_facebook_pos.robot
 Library            DateTime
 
 Suite Setup        Get BearerToken as suite variable    admin

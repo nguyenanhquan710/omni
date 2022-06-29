@@ -58,9 +58,13 @@ Mở facebook messenger trên tab khác
 
 Nhắn tin vào page
     [Arguments]    ${ten_page}
-    wait element and input text         ${input_search_user_fb_mess}      ${ten_page}
-    wait element and click              //a[@role='presentation']//span[text()='${ten_page}']
-    wait until element is visible       //h1/span/span[text()='${ten_page}']
+#    wait until element is visible       ${input_search_user_fb_mess}
+#    press keys                          ${input_search_user_fb_mess}      ${ten_page}
+#    click element                       //span[text()='Search messages for "${ten_page}"']
+#    wait element and click              //a[@role='presentation']//span[text()='${ten_page}']   30s
+#    wait until element is visible       //h1/span/span[text()='${ten_page}']
+    wait until element is visible       //a[@aria-current="page"]//span[text()="${ten_page}"]       10s
+    click element                       //a[@aria-current="page"]//span[text()="${ten_page}"]
     ${random_str}                       generate random string      5     [LETTERS]
     set test variable                   ${tin_nhan}                 ${random_str}
     sleep   1s
@@ -245,6 +249,11 @@ Tạo hóa đơn từ đơn hàng
     ${ma_hd_kv}                         wait element and get text    ${label_ma_dh}
     switch window                       ${windows}[0]
     [Return]    ${ma_hd_kv}
+
+Lấy tổng số hội thoại
+    wait until element is visible       ${label_tong_so_hoi_thoai}      10s
+    ${tong}     get text                ${label_tong_so_hoi_thoai}
+    [Return]    ${tong}
 
 *** Variables ***
 ${url_sale_online}                      https://autotmdt01.kvpos.com:59923/saleonlinev2/

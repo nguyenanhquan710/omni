@@ -116,15 +116,15 @@ Test Setup            Check test run condition
     Chuyển trạng thái đơn hàng                                              ${get_ma_dh_tiki}                       picking
     Đi đến trang 'hoá đơn'
     Tìm hoá đơn trên trang Hoá đơn                                          ${ma_hd_kv}
-    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                      Đang xử lý                               Đang lấy hàng
-    Chuyển trạng thái đơn hàng                                              ${get_ma_dh_tiki}                        packaging
-    Chuyển trạng thái đơn hàng                                              ${get_ma_dh_tiki}                        finished_packing
-    Chuyển trạng thái đơn hàng                                              ${get_ma_dh_tiki}                        ready_to_ship
-    Chờ đến khi hóa đơn thay đổi trạng thái                                 ${ma_hd_kv}                              Đã lấy hàng
-    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                      Đang xử lý                               Đã lấy hàng
-    Chuyển trạng thái đơn hàng                                              ${get_ma_dh_tiki}                        shipping
-    Chờ đến khi hóa đơn thay đổi trạng thái                                 ${ma_hd_kv}                              Đang giao hàng
-    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                      Đang xử lý                               Đang giao hàng
+    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                      Đang xử lý                              Đang lấy hàng
+    Chuyển trạng thái đơn hàng                                              ${get_ma_dh_tiki}                       packaging
+    Chuyển trạng thái đơn hàng                                              ${get_ma_dh_tiki}                       finished_packing
+    Chuyển trạng thái đơn hàng                                              ${get_ma_dh_tiki}                       ready_to_ship
+    Chờ đến khi hóa đơn thay đổi trạng thái                                 ${ma_hd_kv}                             Đã lấy hàng
+    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                      Đang xử lý                              Đã lấy hàng
+    Chuyển trạng thái đơn hàng                                              ${get_ma_dh_tiki}                       shipping
+    Chờ đến khi hóa đơn thay đổi trạng thái                                 ${ma_hd_kv}                             Đang giao hàng
+    Kiểm tra trạng thái đơn hàng và trạng thái vận đơn                      Đang xử lý                              Đang giao hàng
     Kiểm tra thông tin hoá đơn trên Kiotviet                                ${list_ma_hang_KV_1}                    ${list_ten_sp_KV_1}             ${list_so_luong_sp_1}
                                                                             ...    ${list_gia_sp_1}                 ${list_gia_sp_1}                ${thanh_tien_1}
     Đi đến 'Lịch sử thao tác'
