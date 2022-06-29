@@ -125,6 +125,10 @@ Kiểm tra Hiển thị với đơn đã thu tiền tại Tab Đang giao với K
     Click hoàn thành với đơn đã trả tiền tại tab Đã xử lý    ${id_hoa_don}
     Kiểm tra đơn hàng đã có tại tab đã giao     ${ma_hoa_don}
 
+Kiểm tra Hiển thị thông tin hoá đơn với KH xác định
+    [Tags]     KOL-7178
+    Lấy thông tin hh đặt hàng
+
 *** Keywords ***
 Lấy thông tin hh đặt hàng
     @{hh_inf}    Get thông tin hàng hóa bán chạy nhất theo số thứ tự    0
