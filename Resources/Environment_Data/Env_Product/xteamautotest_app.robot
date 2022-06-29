@@ -6,6 +6,12 @@ ${BranchId}                     1001211712
 ${RetailerId}                   1318294
 ${ProductCode}                  SP000047
 ${ProductId}                    1003323972
+${Product_name}                 ten hang hoa
 ${price}                        11
 ${CustomerId}                   1002142849
+${CustomerName}                 Quang ND
+${Customer_address}             fjsdal, Xã Bình Thạnh, An Giang - Huyện Châu Thành
+${Customer_phone}               0325245256
 ${id_khach_hang_test_cong_no}   1002148347
+${SoldById}                     1001324898
+${SenderMobile}                 +84902197710
