@@ -104,7 +104,36 @@ Automation Chỉnh sửa hàng hóa với các trường bắt buộc và không
     Chỉnh sửa hàng hóa và kiểm tra thông tin đã sửa    ${id_hh}    hh chỉnh sửa 7777777777    ${ma_hh}    2222    1111    3333    Chỉnh sửa mô tả lần 1
     [Teardown]     run keyword and ignore error     xóa hàng hóa trên app     ${id_hh}
 
+Kiểm tra button Hoàn thành với đơn chưa thu tiền tại Tab Đang giao với KH xác định
+    [Tags]     KOL-6550    KOL-6652
+    [Documentation]    CHỈ CHẠY TRÊN MÔI TRƯỜNG xteamauto01 vì chưa giải quyết đc ID hàng hóa
+    Lấy thông tin hh đặt hàng
+    ${ma_don_hang}    ${id_don_hang}    Tạo đơn hàng chưa thanh toán có chọn khách hàng và bật giao hàng    0345213569    ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}
+    Kiểm tra đơn hàng đã có tại tab chưa xử lý     ${ma_don_hang}
+    ${ma_hoa_don}    ${id_hoa_don}    Xử lý đơn tại tab chưa xử lý click hoàn thành thanh toán đơn chưa trả tiền    0345213569    ${ma_don_hang}    ${id_don_hang}    ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}
+    Kiểm tra đơn hàng đã có tại tab đã xử lý      ${ma_hoa_don}
+    Click hoàn thành và thu tiền hóa đơn tại tab đã xử lý    0345213569    ${id_hoa_don}    ${gia_ban}
+    Kiểm tra đơn hàng đã có tại tab đã giao     ${ma_hoa_don}
+
+Kiểm tra Hiển thị với đơn đã thu tiền tại Tab Đang giao với KH xác định
+    [Tags]      KOL-6551
+    Lấy thông tin hh đặt hàng
+    ${ma_don_hang}    ${id_don_hang}    Tạo đơn hàng đã thanh toán có giao hàng và KH xác định    0345213569    ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}
+    Kiểm tra đơn hàng đã có tại tab chưa xử lý     ${ma_don_hang}
+    ${ma_hoa_don}    ${id_hoa_don}    Xử lý đơn tại tab chưa xử lý click hoàn thành thanh toán đơn đã trả tiền    0345213569    ${ma_don_hang}    ${id_don_hang}    ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}
+    Kiểm tra đơn hàng đã có tại tab đã xử lý      ${ma_hoa_don}
+    Click hoàn thành với đơn đã trả tiền tại tab Đã xử lý    ${id_hoa_don}
+    Kiểm tra đơn hàng đã có tại tab đã giao     ${ma_hoa_don}
+
 *** Keywords ***
+Lấy thông tin hh đặt hàng
+    @{hh_inf}    Get thông tin hàng hóa bán chạy nhất theo số thứ tự    0
+    set test variable    ${id_hh}    ${hh_inf}[0]
+#    ${id_nhom_hh}    set test variable    ${hh_inf}[1]
+    set test variable    ${ten_hh}    ${hh_inf}[2]
+    set test variable    ${ma_hh}    ${hh_inf}[3]
+    set test variable    ${gia_ban}    ${hh_inf}[4]
+
 Chỉnh sửa hàng hóa và kiểm tra thông tin đã sửa
     [Arguments]    ${id_hh}    ${ten_hh}    ${ma_hh}    ${gia_ban}=0    ${gia_von}=0    ${ton_kho}=0    ${Description}=mô tả HH
     ${respone}    Chỉnh sửa lại HH đã tạo    ${id_hh}   ${ten_hh}    ${ma_hh}    ${gia_ban}    ${gia_von}    ${ton_kho}    ${Description}

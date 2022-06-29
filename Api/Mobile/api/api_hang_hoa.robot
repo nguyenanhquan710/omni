@@ -3,6 +3,7 @@ Library           JSONLibrary
 Library           RequestsLibrary
 Library           String
 Library           StringFormat
+Library           Collections
 Library           BuiltIn
 Resource          ../../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource          api_dang_nhap.robot
@@ -12,6 +13,29 @@ ${endpoint_addproductmapping}                 /fp/omnichannel/addproductmapping
 ${endpoint_mappingproducts}                   /fp/omnichannel/mappingproducts
 
 *** Keywords ***
+Get thông tin hàng hóa bán chạy nhất theo số thứ tự
+    [Arguments]     ${stt_cua_hh}
+    [Documentation]     ${stt_cua_hh} Là số thue tự HH mà b muốn lấy thông tin, key word sẽ trả về kết quả theo thứ tự: id hh, id nhóm hh, tên hh, mã hh, giá bán
+    ${i}    set variable     ${stt_cua_hh}
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${headers}     Create Dictionary    Content-Type=application/json    Retailer=${Retailer}    Authorization=${bearer}
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True
+    ${response}    get request    session1    /fp/products/sync
+    log    ${response.json()}
+    Should Be Equal As Strings    ${response.status_code}    200
+    ${id_hh}    get value from json    ${response.json()}    $.Data..Id
+    log    ${id_hh}    #ID HÀNG HÓA
+    ${CategoryId}    get value from json    ${response.json()}    $.Data..CategoryId
+    log    ${CategoryId}    # id nhóm hàng hóa
+    ${FullName}    get value from json    ${response.json()}    $.Data..FullName
+    log    ${FullName}    # tên hh
+    ${Code}    get value from json    ${response.json()}    $.Data..Code
+    log    ${Code}    # mã hh
+    ${gia_ban}    get value from json    ${response.json()}    $.Data..BasePrice
+    log    ${gia_ban}    # giá bán
+    @{list_inf_hh}    create list    ${id_hh}[${i}]    ${CategoryId}[${i}]    ${FullName}[${i}]    ${Code}[${i}]    ${gia_ban}[${i}]
+    [Return]    ${list_inf_hh}
+
 Get ID nhóm hàng theo tên
     [Arguments]     ${ten_nhom_hang}
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
