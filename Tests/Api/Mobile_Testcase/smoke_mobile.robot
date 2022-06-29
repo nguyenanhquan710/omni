@@ -38,6 +38,7 @@ Kiểm tra chức năng tạo đơn hàng từ icon giỏ hàng - thêm mới h�
     ${ten_hh}    generate random string      4    [NUMBERS]abcdef
     ${id_hh}    ${ma_hh}    ${gia_ban}    Tạo hàng hóa trên app      auto create hh ${ten_hh}    auto_test
     Tạo đơn hàng khách lẻ với sản phẩm vừa tạo     ${id_hh}    ${ma_hh}    ${gia_ban}
+    [Teardown]    run keyword and ignore error      xóa hàng hóa trên app     ${id_hh}
 
 Kiểm tra chức năng đặt hàng từ icon giỏ hàng - chọn hàng hóa theo danh sách đã có + khách lẻ
     [Tags]    KOL-9154
@@ -47,7 +48,8 @@ Kiểm tra chức năng tạo đơn hàng từ icon giỏ hàng - thêm mới h�
     [Tags]    KOL-9148
     ${ten_hh}    generate random string      4    [NUMBERS]abcdef
     ${id_hh}    ${ma_hh}    ${gia_ban}    Tạo hàng hóa trên app      auto create hh ${ten_hh}    auto_test
-    Tạo đơn hàng khách lẻ với sản phẩm vừa tạo     ${id_hh}    ${ma_hh}    ${gia_ban}
+    Tạo đơn hàng khách KV với sản phẩm vừa tạo      ${id_hh}    ${ma_hh}    ${gia_ban}
+    [Teardown]    run keyword and ignore error      xóa hàng hóa trên app     ${id_hh}
 
 Kiểm tra update đơn đặt hàng và xử lý đơn
     [Tags]    KOL-9147    KOL-9143
@@ -125,6 +127,23 @@ Kiểm tra Hiển thị với đơn đã thu tiền tại Tab Đang giao với K
     Click hoàn thành với đơn đã trả tiền tại tab Đã xử lý    ${id_hoa_don}
     Kiểm tra đơn hàng đã có tại tab đã giao     ${ma_hoa_don}
 
+Kiểm tra hiển thị đơn hàng Tab đã giao
+    [Tags]    KOL-6712
+    ${InvoiceId}    ${Code}     Tạo đơn hàng khách lẻ chưa thu tiền ở trạng thái đang giao
+    Click button hoàn thành để chuyển đơn hàng sang tab Đã giao với trạng thái 'giao thành công'    ${InvoiceId}
+    ${orderId}    ${orderStatus}    ${TotalPrice}    Get thông tin đơn hàng đầu tiên trong tab Đã giao
+    Kiểm tra hiển thị đơn hàng đầu tiên trong tab Đã giao   ${orderId}       ${Code}     ${orderStatus}      ${TotalPrice}     ${price}
+
+Automation Kiểm tra Hiển thị thông tin hoá đơn (KH xác định)
+    [Tags]    KOL-7178
+    ${ten_hh}    generate random string      4    [NUMBERS]abcdef
+    ${id_hh}    ${ma_hh}    ${gia_ban}    Tạo hàng hóa trên app      auto create hh ${ten_hh}    auto_test
+    ${id_don_hang}      Tạo đơn hàng khách KV có trạng thái 'đang giao' với sản phẩm vừa tạo    ${id_hh}    ${ma_hh}    ${gia_ban}      ${ten_hh}
+    ${Delivery}   ${TotalPrice}   ${Discount}    ${khach_can_tra}    ${khach_da_tra}    ${CreatedDate}      Get thông tin hóa đơn theo mã đơn hàng      ${id_don_hang}
+    Kiểm tra hiển thị đúng thông tin đơn hàng trong hóa đơn     ${gia_ban}    ${Delivery}   ${TotalPrice}   ${Discount}    ${khach_can_tra}    ${khach_da_tra}    ${CreatedDate}
+    Hủy hóa đơn theo mã đơn hàng    ${id_don_hang}
+    [Teardown]    run keyword and ignore error      xóa hàng hóa trên app     ${id_hh}
+
 Kiểm tra Hiển thị thông tin hoá đơn với KH xác định
     [Tags]     KOL-7178
     Lấy thông tin hh đặt hàng
@@ -163,3 +182,22 @@ Kiểm tra hiển thị bảng báo cáo thực thu list theo các ngày trong t
     ${current_date}     Get Current Date
     ${date}     convert date    ${current_date}         result_format=['%d/%m/%Y']
     Should Be Equal As Strings      ${today}    ${date}
+
+Kiểm tra hiển thị đơn hàng đầu tiên trong tab Đã giao
+    [Arguments]    ${orderId}       ${Code}     ${orderStatus}      ${TotalPrice}       ${price}
+    should be equal as strings    ${orderId}       ${Code}
+    should be equal as strings    ${orderStatus}        COMPLETED
+    should be equal as strings    ${TotalPrice}     ${price}
+
+Kiểm tra hiển thị đúng thông tin đơn hàng trong hóa đơn
+    [Arguments]   ${gia_ban}    ${Delivery}   ${TotalPrice}   ${Discount}    ${khach_can_tra}    ${khach_da_tra}    ${CreatedDate}
+    should be equal as strings      ${Delivery}     Giao thường
+    ${TotalPrice}      convert to string       ${TotalPrice}
+    should contain       ${TotalPrice}      ${gia_ban}
+    ${Discount}     convert to string    ${Discount}
+    should contain       ${Discount}        0
+    should be equal as strings      ${khach_can_tra}     ${TotalPrice}
+    should be equal as strings      ${khach_da_tra}      0
+    ${current_date}     get current date
+    ${current_date}    Convert Date    ${current_date}      result_format=%Y-%m-%d
+    should contain      ${CreatedDate}      ${current_date}
