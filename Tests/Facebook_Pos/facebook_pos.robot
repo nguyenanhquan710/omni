@@ -5,9 +5,11 @@ Resource           ../../Web/Pos_Online/Ban_hang_online/ban_hang_online.robot
 Resource           ../../Web/Pos_Online/Ban_hang_online/chua_xu_ly.robot
 Resource           ../../Web/Pos_Online/Ban_hang_online/sale_online.robot
 Resource           ../../Api/api_shopee.robot
+Resource           ../../Api/Pos_Online/api_facebook_pos.robot
 Library            DateTime
 
 Suite Setup        Get BearerToken as suite variable    admin
+Test Teardown      Close browser
 Suite Teardown     Close all browsers
 
 *** Variables ***
@@ -20,8 +22,7 @@ ${page_fb_2}        U là trời.
 Thêm kết nối facebook tại MHQL
     [Tags]    KOL-8435      fb-pos
     Đăng nhập quản lý trên Kiotviet             ${web_url}    ${account}    ${password}
-    Đi đến trang 'Chưa xử lý' Pos Online
-    Thêm kết nối facebook                       ${email_fb}   ${pass_fb}
+    Đăng nhập Facebook Pos                      ${email_fb}   ${pass_fb}
 
 Check chuyển đổi page
     [Tags]    KOL-8436      fb-pos
@@ -39,74 +40,6 @@ Check gộp page
     Đăng nhập Facebook Pos                          ${email_fb}   ${pass_fb}
     Gộp page                                        ${page_fb_1}    ${page_fb_2}
     Kiểm tra gộp fanpage thành công
-
-Check tin nhắn mới
-    [Tags]    KOL-8438      fb-pos
-    Đăng nhập quản lý trên Kiotviet                 ${web_url}    ${account}    ${password}
-    Đăng nhập Facebook Pos                          ${email_fb}   ${pass_fb}
-    Mở facebook messenger trên tab khác
-    Nhắn tin vào page                               ${page_fb_1}
-    Kiểm tra tin nhắn mới                           ${tin_nhan}
-
-Check bình luận mới
-    [Tags]    KOL-8439      fb-pos
-    Đăng nhập quản lý trên Kiotviet                 ${web_url}    ${account}    ${password}
-    Đăng nhập Facebook Pos                          ${email_fb}   ${pass_fb}
-    Mở facebook messenger trên tab khác
-    Bình luận vào page
-    Kiểm tra bình luận mới                          ${binh_luan}
-
-Check chi tiết tin nhắn
-    [Tags]    KOL-8440      fb-pos
-    Đăng nhập quản lý trên Kiotviet                 ${web_url}    ${account}    ${password}
-    Đăng nhập Facebook Pos                          ${email_fb}   ${pass_fb}
-    Mở facebook messenger trên tab khác
-    Nhắn tin vào page                               ${page_fb_1}
-    Kiểm tra chi tiết tin nhắn                      ${tin_nhan}
-
-Chi tiết hội thoại bình luân
-    [Tags]    KOL-8441      fb-pos
-    Đăng nhập quản lý trên Kiotviet                 ${web_url}    ${account}    ${password}
-    Đăng nhập Facebook Pos                          ${email_fb}   ${pass_fb}
-    Mở facebook messenger trên tab khác
-    Bình luận vào page
-    Kiểm tra chi tiết bình luận                     ${binh_luan}
-
-Check page trả lời tin nhắn
-    [Tags]    KOL-8442      fb-pos
-    Đăng nhập quản lý trên Kiotviet                 ${web_url}    ${account}    ${password}
-    Đăng nhập Facebook Pos                          ${email_fb}   ${pass_fb}
-    Mở facebook messenger trên tab khác
-    Nhắn tin vào page                               ${page_fb_1}
-    Trả lời tin nhắn/bình luận từ facebook pos
-    Kiểm tra chi tiết tin nhắn                      ${tin_nhan}
-
-Check page trả lời bình luận
-    [Tags]    KOL-8443      fb-pos
-    Đăng nhập quản lý trên Kiotviet                 ${web_url}    ${account}    ${password}
-    Đăng nhập Facebook Pos                          ${email_fb}   ${pass_fb}
-    Mở facebook messenger trên tab khác
-    Bình luận vào page
-    Trả lời tin nhắn/bình luận từ facebook pos
-    Kiểm tra chi tiết bình luận                     ${binh_luan}
-
-Check gửi tin nhắn từ bình luận
-    [Tags]    KOL-8444      fb-pos
-    Đăng nhập quản lý trên Kiotviet                 ${web_url}    ${account}    ${password}
-    Đăng nhập Facebook Pos                          ${email_fb}   ${pass_fb}
-    Mở facebook messenger trên tab khác
-    Bình luận vào page
-    Chờ tin nhắn/bình luận cập nhật vào fb pos      ${binh_luan}
-    Gửi tin nhắn từ bình luận facebook pos
-    Kiểm tra nội dung tin nhắn gửi tới messenger
-
-Xóa bình luận
-    [Tags]    KOL-8445      fb-pos
-    Đăng nhập quản lý trên Kiotviet                 ${web_url}    ${account}    ${password}
-    Đăng nhập Facebook Pos                          ${email_fb}   ${pass_fb}
-    Mở facebook messenger trên tab khác
-    Bình luận vào page
-    Xóa bình luận                                   ${binh_luan}
 
 Thêm mới bài viết
     [Tags]    KOL-8448      fb-pos

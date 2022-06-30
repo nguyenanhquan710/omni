@@ -36,7 +36,7 @@ ${sendo_secret_key}         1d16c82e0ad94938ba5f31d2c49ae051
 ${sendo_shop}               KiotvietTest
 
 #Api
-${API_URL}                  https://xteamtestauto01.kiotviet.vn/api
+${API_URL}                  https://api-man.kiotviet.vn/api
 ${BRANCH_ID}                1306000
 ${LATESTBRANCH}             LatestBranch_1139555_1310980
 ${URL}                      https://xteamtestauto01.kiotviet.vn
@@ -48,3 +48,7 @@ ${SALE_API_URL}             https://sale.kiotapi.com/api
 ${PROMO_API}                https://kvpos.com:3209/api
 ${WARRANTY_API}             https://kvpos.com:53310/api
 ${TIMESHEET_API}            https://kvpos.com:55010
+
+${fb_pos_bearertoken}       Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6IndYYSJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxMzEwOTgwLCJpYXQiOjE2NTQxNTQxNDcsImV4cCI6MTY1NjU3MzM0NywicHJlZmVycmVkX3VzZXJuYW1lIjoiYWRtaW4iLCJyb2xlcyI6WyJVc2VyIl0sImt2c2VzIjoiZDQ3MmM0OWY1MDkzNDFlZmJhOTYyMTRlNjQ4ODlhNzEiLCJrdnVpZCI6MTMxMDk4MCwia3Z1dHlwZSI6MCwia3Z1bGltaXQiOiJGYWxzZSIsImt2dWFkbWluIjoiVHJ1ZSIsImt2dWFjdCI6IlRydWUiLCJrdnVsaW1pdHRyYW5zIjoiRmFsc2UiLCJrdnVzaG93c3VtIjoiVHJ1ZSIsImt2YmlkIjoxMzA2MDAwLCJrdnJpbmRpZCI6OSwia3ZyY29kZSI6Inh0ZWFtdGVzdGF1dG8wMSIsImt2cmlkIjoxMTM5NTU1LCJrdnVyaWQiOjExMzk1NTUsImt2cmdpZCI6MzYsInBlcm1zIjoiIn0.wR9Vcu3E1rDW321IC3iQpmfiY8qDwPcaLi97ON2TfhAc0FOovPkImaQP9FX-07w6XfmGzDpYDZxDCQUjloCIl0tvPpTHgocnLfyTVFuRMb_LTm_XjS4lZlU5CgIHWhrJQYblkDR7D2goVQ-5Xi1qLBymb2-j2UAw5vG5aGc3F4tkenhjAIdbQbFCP5vwFXJDfYGFGoYDvKrLLrW86h7XzGR1WvhqaV1aMaV-0OChuwazDupnMCg7mZKCNkuE0OfKmqjU8m_MT9cmVBgifqxOXgF4ddMYfUfZoo57JWywT5fi6MPk3fX69bZhdEvdzx5mZNR_s5R-gK-lcN9Exx6dag
+${fb_pos_retailer_id}       1139555
+${fb_pos_api_endpoint}      https://fbc.kiotapi.com

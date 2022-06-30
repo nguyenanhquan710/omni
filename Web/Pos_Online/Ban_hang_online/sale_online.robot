@@ -10,7 +10,7 @@ Resource        ../../../Common/Lib/common_web_keywords.robot
     wait element and input text             ${input_email_fb}       ${email}
     input text                              ${input_password_fb}    ${pass}
     click element                           ${button_login_fb}
-    wait element and click                  ${button_tiep_tuc_duoi_tk_fb}
+    wait until keyword succeeds             3x   10s     wait element and click     ${button_tiep_tuc_duoi_tk_fb}
     wait until element is visible           ${view_chatbox}
     wait until element is not visible       ${icon_loading}         15s
     run keyword and ignore error            wait element and click    ${button_tat_qc_fbpos}
@@ -58,9 +58,8 @@ Mở facebook messenger trên tab khác
 
 Nhắn tin vào page
     [Arguments]    ${ten_page}
-    wait element and input text         ${input_search_user_fb_mess}      ${ten_page}
-    wait element and click              //a[@role='presentation']//span[text()='${ten_page}']
-    wait until element is visible       //h1/span/span[text()='${ten_page}']
+    wait until element is visible       //div[@role="gridcell"]//span[text()="${ten_page}"]      10s
+    click element                       //div[@role="gridcell"]//span[text()="${ten_page}"]
     ${random_str}                       generate random string      5     [LETTERS]
     set test variable                   ${tin_nhan}                 ${random_str}
     sleep   1s
@@ -84,29 +83,27 @@ Bình luận vào page
 
 Kiểm tra tin nhắn mới
     [Arguments]    ${tin_nhan}
-    wait until element is visible       //span[@class='conversation-description' and text()='${tin_nhan}']     10s
+    wait until element is visible       //span[@class='conversation-description' and text()='${tin_nhan}']     15s
 
 Kiểm tra bình luận mới
     [Arguments]    ${binh_luan}
-    reload page
-    wait until element is visible       ${label_loading_item}
-    wait until element is visible       //span[@class='conversation-description' and text()='${binh_luan}']     10s
+    wait until element is visible       //span[@class='conversation-description' and text()='${binh_luan}']     15s
 
 Kiểm tra chi tiết tin nhắn
     [Arguments]    ${tin_nhan}
-    wait until element is visible       //span[@class='conversation-description' and contains(text(),'${tin_nhan}')]     10s
+    wait until element is visible       //span[@class='conversation-description' and contains(text(),'${tin_nhan}')]     15s
     wait element and click              //span[@class='conversation-description' and contains(text(),'${tin_nhan}')]
     wait until element is visible       //div[@class='message-box']//span[text()='${tin_nhan}']
 
 Kiểm tra chi tiết bình luận
     [Arguments]    ${binh_luan}
-    wait until element is visible       //span[@class='conversation-description' and contains(text(),'${binh_luan}')]     10s
+    wait until element is visible       //span[@class='conversation-description' and contains(text(),'${binh_luan}')]     15s
     wait element and click              //span[@class='conversation-description' and contains(text(),'${binh_luan}')]
     wait until element is visible       //div[@class='message-box']//span[text()='${binh_luan}']
 
 Trả lời tin nhắn/bình luận từ facebook pos
     reload page
-    wait until element is visible       ${label_loading_item}       15s
+    run keyword and ignore error        wait until element is visible       ${label_loading_item}       15s
     wait element and click              ${item_danh_sach_chat_1st}
     run keyword and ignore error        wait element and click      ${popup_tao_kh_map_voi_dia_chi}
     ${random_str}                       generate random string      5     [LETTERS]
@@ -120,7 +117,7 @@ Trả lời tin nhắn/bình luận từ facebook pos
 Xóa bình luận
     [Arguments]    ${binh_luan}
     reload page
-    wait until element is visible       ${label_loading_item}
+    run keyword and ignore error        wait until element is visible       ${label_loading_item}
     wait element and click              ${item_danh_sach_chat_1st}
     wait element and click              //div[preceding-sibling::div[@class='comment-content-primary' and div//span[text()='${binh_luan}']] and @class='comment-actions']//a[text()='Xóa']
     wait element and click              ${button_dong_y}
@@ -128,7 +125,7 @@ Xóa bình luận
 
 Chờ tin nhắn/bình luận cập nhật vào fb pos
     [Arguments]    ${text}
-    wait until element is visible       //div[@class='conversation-info-chat']/span[text()='${text}']   15s
+    wait until element is visible       //div[@class='conversation-info-chat']/span[text()='${text}']   30s
 
 Gửi tin nhắn từ bình luận facebook pos
     wait element and click              ${item_danh_sach_chat_1st}
@@ -246,6 +243,12 @@ Tạo hóa đơn từ đơn hàng
     switch window                       ${windows}[0]
     [Return]    ${ma_hd_kv}
 
+Lấy tổng số hội thoại
+    sleep    5s
+    wait until element is visible       ${label_tong_so_hoi_thoai}      10s
+    ${tong}     get text                ${label_tong_so_hoi_thoai}
+    [Return]    ${tong}
+
 *** Variables ***
 ${url_sale_online}                      https://autotmdt01.kvpos.com:59923/saleonlinev2/
 ${button_fbpos}                         //kv-ol-fbpos-button
@@ -266,7 +269,7 @@ ${button_gui_tin_nhan}                  //div[@aria-label='Nhấn Enter để g�
 ${icon_badge_mess}                      (//div[contains(@class,'chat-list-item')])[1]//div[@class='badge']
 ${input_nhap_binh_luan}                 //div[@aria-label='Viết bình luận']/p
 ${label_loading_item}                   //div[@class='loading-items']
-${item_danh_sach_chat_1st}              (//div[@class='chat-list-item'])[1]
+${item_danh_sach_chat_1st}              (//div[contains(@class,'chat-list-item')])[1]
 ${textarea_tra_loi_tin_nhan}            //textarea[@id='chatReplyTextArea']
 ${button_gui_tin_nhan_fbpos}            //a[@title='Gửi']
 ${button_dong_y}                        //button[text()=' Đồng ý ']
