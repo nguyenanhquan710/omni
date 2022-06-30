@@ -43,13 +43,13 @@ Lấy tổng số hội thoại gộp facebook page
     ${count}    catenate    ${resp.text}
     [Return]    ${count}
 
-Kiểm tra chi tiết tin nhắn
+Kiểm tra chi tiết tin nhắn fbpos
     [Arguments]    ${ten_page}
     ${page_id}          Lấy pageId trong danh sách facebook page    ${ten_page}
     ${conversation_id}  Lấy id tin nhắn đầu tiên                    ${page_id}
     Lấy nội dung chat trong cuộc hội thoại                          ${page_id}  ${conversation_id}
 
-Kiểm tra chi tiết bình luận
+Kiểm tra chi tiết bình luận fbpos
     [Arguments]    ${ten_page}
     ${page_id}          Lấy pageId trong danh sách facebook page    ${ten_page}
     ${conversation_id}  Lấy id bình luận đầu tiên                   ${page_id}

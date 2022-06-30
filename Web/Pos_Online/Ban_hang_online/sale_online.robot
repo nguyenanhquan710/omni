@@ -63,8 +63,8 @@ Nhắn tin vào page
 #    click element                       //span[text()='Search messages for "${ten_page}"']
 #    wait element and click              //a[@role='presentation']//span[text()='${ten_page}']   30s
 #    wait until element is visible       //h1/span/span[text()='${ten_page}']
-    wait until element is visible       //a[@aria-current="page"]//span[text()="${ten_page}"]       10s
-    click element                       //a[@aria-current="page"]//span[text()="${ten_page}"]
+    wait until element is visible       //div[@role="gridcell"]//span[text()="${ten_page}"]      10s
+    click element                       //div[@role="gridcell"]//span[text()="${ten_page}"]
     ${random_str}                       generate random string      5     [LETTERS]
     set test variable                   ${tin_nhan}                 ${random_str}
     sleep   1s
@@ -275,7 +275,7 @@ ${button_gui_tin_nhan}                  //div[@aria-label='Nhấn Enter để g�
 ${icon_badge_mess}                      (//div[contains(@class,'chat-list-item')])[1]//div[@class='badge']
 ${input_nhap_binh_luan}                 //div[@aria-label='Viết bình luận']/p
 ${label_loading_item}                   //div[@class='loading-items']
-${item_danh_sach_chat_1st}              (//div[@class='chat-list-item'])[1]
+${item_danh_sach_chat_1st}              (//div[contains(@class,'chat-list-item')])[1]
 ${textarea_tra_loi_tin_nhan}            //textarea[@id='chatReplyTextArea']
 ${button_gui_tin_nhan_fbpos}            //a[@title='Gửi']
 ${button_dong_y}                        //button[text()=' Đồng ý ']

@@ -27,11 +27,11 @@ Check gộp page
 
 Check chi tiết tin nhắn
     [Tags]    KOL-8440      fb-pos-api
-    Kiểm tra chi tiết tin nhắn                                   ${page_fb_1}
+    Kiểm tra chi tiết tin nhắn fbpos                             ${page_fb_1}
 
 Chi tiết hội thoại bình luận
     [Tags]    KOL-8441      fb-pos-api
-    Kiểm tra chi tiết bình luận                                  ${page_fb_1}
+    Kiểm tra chi tiết bình luận fbpos                            ${page_fb_1}
 
 Thêm mới KH gắn với hội thoại facebook
     [Tags]    KOL-8449      fb-pos-api
