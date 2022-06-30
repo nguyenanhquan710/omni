@@ -151,7 +151,7 @@ Automation Kiểm tra Hiển thị thông tin hoá đơn (KH xác định)
     [Teardown]    run keyword and ignore error      xóa hàng hóa trên app     ${id_hh}
 
 Kiểm tra Hiển thị thông tin hoá đơn với KH xác định
-    [Tags]     KOL-7265
+    [Tags]     KOL-7265    smoke    mobile
     Lấy thông tin hh đặt hàng
     Lấy thông tin hh đặt hàng với hh thứ 2
     Chọn khách hàng phù hợp môi trường
