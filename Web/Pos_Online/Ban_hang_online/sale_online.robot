@@ -106,6 +106,7 @@ Trả lời tin nhắn/bình luận từ facebook pos
     run keyword and ignore error        wait until element is visible       ${label_loading_item}       15s
     wait element and click              ${item_danh_sach_chat_1st}
     run keyword and ignore error        wait element and click      ${popup_tao_kh_map_voi_dia_chi}
+    run keyword and ignore error        wait element and click      ${label_ten_fanpage}
     ${random_str}                       generate random string      5     [LETTERS]
     set test variable                   ${tin_nhan}                         ${random_str}
     set test variable                   ${binh_luan}                        ${random_str}
@@ -130,13 +131,13 @@ Chờ tin nhắn/bình luận cập nhật vào fb pos
 Gửi tin nhắn từ bình luận facebook pos
     wait element and click              ${item_danh_sach_chat_1st}
     run keyword and ignore error        wait element and click      ${popup_tao_kh_map_voi_dia_chi}
+    run keyword and ignore error        wait element and click      ${label_ten_fanpage}
     wait element and click              ${icon_gui_tin_nhan}
     ${random_str}                       generate random string      5     [LETTERS]
     set test variable                   ${tin_nhan_reply}                 ${random_str}
     sleep   1s
     click element at coordinates        ${textarea_tin_nhan_reply}        0       0
     press keys                          ${textarea_tin_nhan_reply}        ${random_str}
-#    sleep    10s
     click element                       ${icon_gui_tin_nhan_reply}
 
 Kiểm tra nội dung tin nhắn gửi tới messenger
@@ -169,6 +170,7 @@ Chuyển sang tab tin nhắn
 Xem thông tin khách hàng đầu tiên
     wait element and click              ${item_danh_sach_chat_1st}
     run keyword and ignore error        wait element and click      ${popup_tao_kh_map_voi_dia_chi}
+    run keyword and ignore error        wait element and click      ${label_ten_fanpage}
 
 Xóa thông tin khách hàng
     wait element and click              ${button_sua_thong_tin_kh}
