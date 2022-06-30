@@ -15,7 +15,7 @@ ${endpoint_cashflows}                         /fp/cashflows
 *** Keywords ***
 Tạo phiếu thu tiền mặt
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
-    ${time}      get current date
+    ${time}      get current date    result_format=%Y-%m-%d %H:%M
     ${body}    set variable    { "CashFlowGruopId": "1001212043", "PartnerType": "0", "PaymentDate": "${time}", "PaymentMethod": "Cash", "UsedForFinancialReporting": true, "Value": 11000 }
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    content-type=application/json; charset=utf-8
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True
@@ -25,7 +25,7 @@ Tạo phiếu thu tiền mặt
 
 Tạo phiếu chi qua ngân hàng
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
-    ${time}      get current date
+    ${time}      get current date    result_format=%Y-%m-%d %H:%M
     ${body}    set variable    { "CashFlowGruopId": "1001212044", "PartnerType": "0", "PaymentDate": "${time}", "PaymentMethod": "Transfer", "UsedForFinancialReporting": true, "Value": -1000 }
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    content-type=application/json; charset=utf-8
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True
