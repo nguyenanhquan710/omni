@@ -54,12 +54,16 @@ Kiểm tra chức năng tạo đơn hàng từ icon giỏ hàng - thêm mới h�
 Kiểm tra update đơn đặt hàng và xử lý đơn
     [Tags]    KOL-9147    KOL-9143        smoke    mobile
     [Documentation]        Case 9147 đã cover đủ 9143 (case 9143 bỏ qua bước tạo Hóa đơn C Thanh comment tại https://citigo.atlassian.net/browse/KOL-9143 )
-    ${ma_don_hang}    ${id_don_hang}    Tạo đơn hàng với KH xác định tại tab chưa xử lý    326295959
+    Chọn khách hàng phù hợp môi trường
+    Lấy thông tin hh đặt hàng
+    ${ma_don_hang}    ${id_don_hang}    Tạo đơn hàng với KH xác định tại tab chưa xử lý    ${khach_hang}    ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}
     Kiểm tra đơn hàng đã có tại tab chưa xử lý          ${ma_don_hang}
-    ${ma_hoa_don}    ${id_hoa_don}    Update lại số lượng sản phẩm, tắt giao hàng và click Hoàn thành đơn tại tab chưa xử lý    326295959    ${ma_don_hang}    ${id_don_hang}
+    ${ma_hoa_don}    ${id_hoa_don}    Update lại số lượng sản phẩm, tắt giao hàng và click Hoàn thành đơn tại tab chưa xử lý    ${khach_hang}    ${ma_don_hang}    ${id_don_hang}
+    ...      ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}     3
     Kiểm tra đơn hàng đã có tại tab đã giao    ${ma_hoa_don}
-    ${ma_don_hang}    ${id_don_hang}    Tạo đơn hàng với KH xác định tại tab chưa xử lý    326295959
-    ${ma_hoa_don}    ${id_hoa_don}    Update lại số lượng sản phẩm, Bật giao hàng và click Hoàn thành đơn tại tab chưa xử lý    326295959    ${ma_don_hang}    ${id_don_hang}
+    ${ma_don_hang}    ${id_don_hang}    Tạo đơn hàng với KH xác định tại tab chưa xử lý    ${khach_hang}    ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}
+    ${ma_hoa_don}    ${id_hoa_don}    Update lại số lượng sản phẩm, Bật giao hàng và click Hoàn thành đơn tại tab chưa xử lý    ${khach_hang}    ${ma_don_hang}    ${id_don_hang}
+    ...      ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}     3
     Kiểm tra đơn hàng đã có tại tab đã xử lý    ${ma_hoa_don}
 
 Kiểm tra các action màn hình tổng quan
@@ -110,19 +114,21 @@ Kiểm tra button Hoàn thành với đơn chưa thu tiền tại Tab Đang giao
     [Tags]     KOL-6550    KOL-6652    smoke    mobile
     [Documentation]    CHỈ CHẠY TRÊN MÔI TRƯỜNG xteamauto01 vì chưa giải quyết đc ID hàng hóa
     Lấy thông tin hh đặt hàng
-    ${ma_don_hang}    ${id_don_hang}    Tạo đơn hàng chưa thanh toán có chọn khách hàng và bật giao hàng    0345213569    ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}
+    Chọn khách hàng phù hợp môi trường
+    ${ma_don_hang}    ${id_don_hang}    Tạo đơn hàng chưa thanh toán có chọn khách hàng và bật giao hàng    ${khach_hang}    ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}
     Kiểm tra đơn hàng đã có tại tab chưa xử lý     ${ma_don_hang}
-    ${ma_hoa_don}    ${id_hoa_don}    Xử lý đơn tại tab chưa xử lý click hoàn thành thanh toán đơn chưa trả tiền    0345213569    ${ma_don_hang}    ${id_don_hang}    ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}
+    ${ma_hoa_don}    ${id_hoa_don}    Xử lý đơn tại tab chưa xử lý click hoàn thành thanh toán đơn chưa trả tiền    ${khach_hang}    ${ma_don_hang}    ${id_don_hang}    ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}
     Kiểm tra đơn hàng đã có tại tab đã xử lý      ${ma_hoa_don}
-    Click hoàn thành và thu tiền hóa đơn tại tab đã xử lý    0345213569    ${id_hoa_don}    ${gia_ban}
+    Click hoàn thành và thu tiền hóa đơn tại tab đã xử lý    ${khach_hang}    ${id_hoa_don}    ${gia_ban}
     Kiểm tra đơn hàng đã có tại tab đã giao     ${ma_hoa_don}
 
 Kiểm tra Hiển thị với đơn đã thu tiền tại Tab Đang giao với KH xác định
     [Tags]      KOL-6551    smoke    mobile
     Lấy thông tin hh đặt hàng
-    ${ma_don_hang}    ${id_don_hang}    Tạo đơn hàng đã thanh toán có giao hàng và KH xác định    0345213569    ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}
+    Chọn khách hàng phù hợp môi trường
+    ${ma_don_hang}    ${id_don_hang}    Tạo đơn hàng đã thanh toán có giao hàng và KH xác định    ${khach_hang}    ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}
     Kiểm tra đơn hàng đã có tại tab chưa xử lý     ${ma_don_hang}
-    ${ma_hoa_don}    ${id_hoa_don}    Xử lý đơn tại tab chưa xử lý click hoàn thành thanh toán đơn đã trả tiền    0345213569    ${ma_don_hang}    ${id_don_hang}    ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}
+    ${ma_hoa_don}    ${id_hoa_don}    Xử lý đơn tại tab chưa xử lý click hoàn thành thanh toán đơn đã trả tiền    ${khach_hang}    ${ma_don_hang}    ${id_don_hang}    ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}
     Kiểm tra đơn hàng đã có tại tab đã xử lý      ${ma_hoa_don}
     Click hoàn thành với đơn đã trả tiền tại tab Đã xử lý    ${id_hoa_don}
     Kiểm tra đơn hàng đã có tại tab đã giao     ${ma_hoa_don}
@@ -145,11 +151,31 @@ Automation Kiểm tra Hiển thị thông tin hoá đơn (KH xác định)
     [Teardown]    run keyword and ignore error      xóa hàng hóa trên app     ${id_hh}
 
 Kiểm tra Hiển thị thông tin hoá đơn với KH xác định
-    [Tags]     KOL-7178
+    [Tags]     KOL-7265
     Lấy thông tin hh đặt hàng
+    Lấy thông tin hh đặt hàng với hh thứ 2
+    ${ma_don_hang}    ${InvoiceId}    Tạo hóa đơn thường với hai hàng hóa Kv có KH và bật giao hàng          0325245256    ${id_hh}    ${ma_hh}    ${gia_ban}      ${ten_hh}
+    ...     ${id_hh_2}    ${ma_hh_2}    ${gia_ban_2}      ${ten_hh_2}
+    Kiểm tra đơn hàng đã có tại tab đã xử lý     ${ma_don_hang}
+    ${Delivery}   ${TotalPrice}   ${Discount}    ${khach_can_tra}    ${khach_da_tra}    ${CreatedDate}      Get thông tin hóa đơn theo mã đơn hàng      ${InvoiceId}
+    ${gia_ban}    evaluate     ${gia_ban_2}+${gia_ban}
+    Kiểm tra hiển thị đúng thông tin đơn hàng trong hóa đơn     ${gia_ban}    ${Delivery}   ${TotalPrice}   ${Discount}    ${khach_can_tra}    ${khach_da_tra}    ${CreatedDate}
+    Hủy hóa đơn theo mã đơn hàng    ${InvoiceId}
+
 
 
 *** Keywords ***
+Chọn khách hàng phù hợp môi trường
+    ${khach_hang}    set variable if     '${env}'=='xteamautotest_app'    0325245256    0345213569
+    set test variable    ${khach_hang}    ${khach_hang}
+
+Lấy thông tin hh đặt hàng với hh thứ 2
+    @{hh_inf}    Get thông tin hàng hóa bán chạy nhất theo số thứ tự    1
+    set test variable    ${id_hh_2}    ${hh_inf}[0]
+    set test variable    ${ten_hh_2}    ${hh_inf}[2]
+    set test variable    ${ma_hh_2}    ${hh_inf}[3]
+    set test variable    ${gia_ban_2}    ${hh_inf}[4]
+
 Lấy thông tin hh đặt hàng
     @{hh_inf}    Get thông tin hàng hóa bán chạy nhất theo số thứ tự    0
     set test variable    ${id_hh}    ${hh_inf}[0]

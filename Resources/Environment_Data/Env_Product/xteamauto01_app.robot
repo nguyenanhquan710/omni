@@ -5,4 +5,5 @@ ${Retailer}                     xteamauto01
 ${BranchId}                     1001211968
 ${CustomerId}                   1002147108
 ${RetailerId}                   1329460
+${SoldById}                     1001325154
 ${Endpoint_mobile}              https://api-mobileprem.kiotonline.com
