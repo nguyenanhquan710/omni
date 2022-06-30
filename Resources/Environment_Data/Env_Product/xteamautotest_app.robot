@@ -17,3 +17,4 @@ ${Customer_phone}               0325245256
 ${id_khach_hang_test_cong_no}   1002148347
 ${SoldById}                     1001324898
 ${SenderMobile}                 +84902197710
+${DeliveryBy}                   1001518731

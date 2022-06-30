@@ -6,4 +6,5 @@ ${BranchId}                     1001211968
 ${CustomerId}                   1002147108
 ${RetailerId}                   1329460
 ${SoldById}                     1001325154
+${DeliveryBy}                   1001518991
 ${Endpoint_mobile}              https://api-mobileprem.kiotonline.com

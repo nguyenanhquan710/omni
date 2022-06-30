@@ -154,7 +154,8 @@ Kiểm tra Hiển thị thông tin hoá đơn với KH xác định
     [Tags]     KOL-7265
     Lấy thông tin hh đặt hàng
     Lấy thông tin hh đặt hàng với hh thứ 2
-    ${ma_don_hang}    ${InvoiceId}    Tạo hóa đơn thường với hai hàng hóa Kv có KH và bật giao hàng          0325245256    ${id_hh}    ${ma_hh}    ${gia_ban}      ${ten_hh}
+    Chọn khách hàng phù hợp môi trường
+    ${ma_don_hang}    ${InvoiceId}    Tạo hóa đơn thường với hai hàng hóa Kv có KH và bật giao hàng          ${khach_hang}    ${id_hh}    ${ma_hh}    ${gia_ban}      ${ten_hh}
     ...     ${id_hh_2}    ${ma_hh_2}    ${gia_ban_2}      ${ten_hh_2}
     Kiểm tra đơn hàng đã có tại tab đã xử lý     ${ma_don_hang}
     ${Delivery}   ${TotalPrice}   ${Discount}    ${khach_can_tra}    ${khach_da_tra}    ${CreatedDate}      Get thông tin hóa đơn theo mã đơn hàng      ${InvoiceId}
@@ -162,19 +163,17 @@ Kiểm tra Hiển thị thông tin hoá đơn với KH xác định
     Kiểm tra hiển thị đúng thông tin đơn hàng trong hóa đơn     ${gia_ban}    ${Delivery}   ${TotalPrice}   ${Discount}    ${khach_can_tra}    ${khach_da_tra}    ${CreatedDate}
     Hủy hóa đơn theo mã đơn hàng    ${InvoiceId}
 
-
-
 *** Keywords ***
 Chọn khách hàng phù hợp môi trường
     ${khach_hang}    set variable if     '${env}'=='xteamautotest_app'    0325245256    0345213569
     set test variable    ${khach_hang}    ${khach_hang}
 
 Lấy thông tin hh đặt hàng với hh thứ 2
-    @{hh_inf}    Get thông tin hàng hóa bán chạy nhất theo số thứ tự    1
-    set test variable    ${id_hh_2}    ${hh_inf}[0]
-    set test variable    ${ten_hh_2}    ${hh_inf}[2]
-    set test variable    ${ma_hh_2}    ${hh_inf}[3]
-    set test variable    ${gia_ban_2}    ${hh_inf}[4]
+    @{hh_inf_2}    Get thông tin hàng hóa bán chạy nhất theo số thứ tự    4
+    set test variable    ${id_hh_2}    ${hh_inf_2}[0]
+    set test variable    ${ten_hh_2}    ${hh_inf_2}[2]
+    set test variable    ${ma_hh_2}    ${hh_inf_2}[3]
+    set test variable    ${gia_ban_2}    ${hh_inf_2}[4]
 
 Lấy thông tin hh đặt hàng
     @{hh_inf}    Get thông tin hàng hóa bán chạy nhất theo số thứ tự    0

@@ -20,7 +20,7 @@ Get thông tin hàng hóa bán chạy nhất theo số thứ tự
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
     ${headers}     Create Dictionary    Content-Type=application/json    Retailer=${Retailer}    Authorization=${bearer}
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True
-    ${response}    get request    session1    /fp/products/sync
+    ${response}    get request    session1    /fp/products/sync?BranchId=${BranchId}
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200
     ${id_hh}    get value from json    ${response.json()}    $.Data..Id
