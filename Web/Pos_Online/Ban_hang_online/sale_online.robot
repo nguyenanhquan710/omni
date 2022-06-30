@@ -93,7 +93,7 @@ Kiểm tra tin nhắn mới
 Kiểm tra bình luận mới
     [Arguments]    ${binh_luan}
     reload page
-    wait until element is visible       ${label_loading_item}
+    wait until element is visible       ${label_loading_item}       10s
     wait until element is visible       //span[@class='conversation-description' and text()='${binh_luan}']     10s
 
 Kiểm tra chi tiết tin nhắn
@@ -132,7 +132,7 @@ Xóa bình luận
 
 Chờ tin nhắn/bình luận cập nhật vào fb pos
     [Arguments]    ${text}
-    wait until element is visible       //div[@class='conversation-info-chat']/span[text()='${text}']   15s
+    wait until element is visible       //div[@class='conversation-info-chat']/span[text()='${text}']   30s
 
 Gửi tin nhắn từ bình luận facebook pos
     wait element and click              ${item_danh_sach_chat_1st}

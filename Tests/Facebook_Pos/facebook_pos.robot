@@ -22,8 +22,7 @@ ${page_fb_2}        U là trời.
 Thêm kết nối facebook tại MHQL
     [Tags]    KOL-8435      fb-pos
     Đăng nhập quản lý trên Kiotviet             ${web_url}    ${account}    ${password}
-    Đi đến trang 'Chưa xử lý' Pos Online
-    Thêm kết nối facebook                       ${email_fb}   ${pass_fb}
+    Đăng nhập Facebook Pos                      ${email_fb}   ${pass_fb}
 
 Check chuyển đổi page
     [Tags]    KOL-8436      fb-pos
