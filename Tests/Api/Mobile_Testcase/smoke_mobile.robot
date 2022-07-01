@@ -26,7 +26,8 @@ Kiểm tra màn hình Thực thu - gian hàng có active shopee
 
 Kiểm tra chức năng thêm mới khách hàng thành công
     [Tags]    KOL-9156        smoke    mobile
-    Tạo khách hàng mới
+    ${cus_inf}    Tạo khách hàng
+    [Teardown]    run keyword and ignore error     Xóa Khách hàng theo ID    ${cus_inf}[0]
 
 Kiểm tra hủy đơn, thu tiền tại tab đã giao
     [Tags]    KOL-9157        smoke    mobile
@@ -83,7 +84,9 @@ Kiểm tra chức năng đặt hàng từ icon giỏ hàng - chọn hàng hóa t
 
 Thiết lập gian hàng check thông tin gian hàng
     [Tags]    KOL-7653    smoke    mobile
-    Chỉnh sửa nội dung thông tin gian hàng qua API
+    ${rand}    generate random string     4    [NUMBER]
+    ${sdt}    generate random string     7    [NUMBER]
+    Chỉnh sửa nội dung thông tin gian hàng qua API    xteamauto_${rand}     ${sdt}    1A Yết Kiêu, p Trần Hưng Đạo, q Hoàn Kiếm, Hà Nội
 
 Automation tạo phiếu thu tiền mặt và hủy phiếu thu đã tạo
     [Tags]    KOL-8856    smoke    mobile
@@ -159,11 +162,15 @@ Kiểm tra Hiển thị thông tin hoá đơn với KH xác định
     ...     ${id_hh_2}    ${ma_hh_2}    ${gia_ban_2}      ${ten_hh_2}
     Kiểm tra đơn hàng đã có tại tab đã xử lý     ${ma_don_hang}
     ${Delivery}   ${TotalPrice}   ${Discount}    ${khach_can_tra}    ${khach_da_tra}    ${CreatedDate}      Get thông tin hóa đơn theo mã đơn hàng      ${InvoiceId}
-    ${gia_ban}    evaluate     ${gia_ban_2}+${gia_ban}
-    Kiểm tra hiển thị đúng thông tin đơn hàng trong hóa đơn     ${gia_ban}    ${Delivery}   ${TotalPrice}   ${Discount}    ${khach_can_tra}    ${khach_da_tra}    ${CreatedDate}
-    Hủy hóa đơn theo mã đơn hàng    ${InvoiceId}
-
+    Tính tiền hàng KOL-7265
+    Kiểm tra hiển thị đúng thông tin đơn hàng trong hóa đơn     ${tong_gia_ban}    ${Delivery}   ${TotalPrice}   ${Discount}    ${khach_can_tra}    ${khach_da_tra}    ${CreatedDate}
+    [Teardown]    Hủy hóa đơn theo mã đơn hàng    ${InvoiceId}
 *** Keywords ***
+Tính tiền hàng KOL-7265
+    ${gia_ban}    evaluate     ${gia_ban_2}+${gia_ban}
+    ${gia_ban}    convert to string    ${gia_ban}
+    set test variable     ${tong_gia_ban}     ${gia_ban}
+
 Chọn khách hàng phù hợp môi trường
     ${khach_hang}    set variable if     '${env}'=='xteamautotest_app'    0325245256    0345213569
     set test variable    ${khach_hang}    ${khach_hang}
