@@ -9,12 +9,10 @@ Resource          api_dang_nhap.robot
 Resource          api_khach_hang.robot
 *** Variables ***
 ${endpoint_create_order}                        /fp/invoices?v=1
-#${endpoint_delete_order}                       /fp/invoices/${id_don_hang}?IsVoidPayment=1
 ${endpoint_tab_da_giao}                         /orders?tab=shipped&page=1&limit=25&platform=ShopeeOrder%2CKvOrder&sortBy=UpdatedAt&sortDirection=desc&search=&canceledTabFilter=to-cancel
 ${endpoint_tab_dang_giao}                       /orders?tab=shipped&page=1&limit=25&platform=ShopeeOrder%2CKvOrder&sortBy=UpdatedAt&sortDirection=desc&search=&canceledTabFilter=to-cancel
 ${endpoint_tab_da_xu_ly}                        /orders?tab=processed&page=1&limit=25&platform=ShopeeOrder%2CKvOrder&sortBy=UpdatedAt&sortDirection=desc&search=&canceledTabFilter=to-cancel
 ${endpoint_tab_chua_xu_ly}                      /orders?tab=unprocessed&page=1&limit=25&platform=ShopeeOrder%2CKvOrder&sortBy=UpdatedAt&sortDirection=desc&search=&canceledTabFilter=to-cancel
-#${endpoint_delete_order}                       /fp/invoices/${id_don_hang}?IsVoidPayment=1
 ${Endpoint_kiotapi}                             https://kol.kiotapi.com
 ${endpoint_create_order}                        /fp/invoices?v=1
 ${endpoint_payments}                            /fp/payments
@@ -349,7 +347,7 @@ Click hoàn thành và thu tiền hóa đơn tại tab đã xử lý
     ${body}     catenate    {"branchId":${BranchId},"CustomerId":${cus_inf}[0],"Method":"Cash","Payments":[{"Amount":${gia_ban},"InvoiceId":${InvoiceId},"UnPaid":${gia_ban}}]}
     log    ${body}
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    content-type=application/json
-    Create Session    session1    https://api-mobileprem.kiotonline.com    headers=${headers}    verify=True
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True
     ${response}    post request    session1    /fp/payments      data=${body}
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200

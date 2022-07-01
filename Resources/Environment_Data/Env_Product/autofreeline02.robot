@@ -48,3 +48,24 @@ ${SALE_API_URL}             https://autofreeline02.kvpos.com:59921
 ${PROMO_API}                https://kvpos.com:59921/api
 ${WARRANTY_API}             https://kvpos.com:59921/api
 ${TIMESHEET_API}            https://kvpos.com:59921
+
+#Mobile
+${User_Name}                    admin
+${pass_word}                    123
+${Retailer}                     autofreeline02
+${BranchId}                     3040
+${RetailerId}                   667336
+#${ProductCode}                  SP000047
+#${ProductId}                    1003323972
+#${Product_name}                 ten hang hoa
+#${price}                        11
+#${CustomerId}                   1002142849
+${Endpoint_mobile}              https://kvpos.com:59121
+#${id_khach_hang_test_cong_no}   1002148347
+#${CustomerName}                 Quang ND
+#${Customer_address}             fjsdal, Xã Bình Thạnh, An Giang - Huyện Châu Thành
+#${Customer_phone}               0325245256
+#${id_khach_hang_test_cong_no}   1002148347
+${SoldById}                     21108
+${SenderMobile}                 0988777888
+${DeliveryBy}                   30111

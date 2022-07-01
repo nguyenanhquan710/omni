@@ -15,7 +15,7 @@ Chỉnh sửa nội dung thông tin gian hàng qua API
     ${body}    catenate    { "Address": "${dia_chi}", "Location": "", "Phone": "${dien_thoai}", "IsDeleteLogo": false, "Name": "${ten_gian_hang}" }
     log    ${body}
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    Content-Type=multipart/form-data
-    Create Session    session1    https://api-mobileprem.kiotonline.com    headers=${headers}     verify=True
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=True
     ${response}    requestslibrary.post request     session1    /fp/settings/retail    data=${body}
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200

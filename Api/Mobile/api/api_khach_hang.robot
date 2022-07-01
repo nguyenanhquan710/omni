@@ -54,7 +54,7 @@ Tạo khách hàng
     ${body}    catenate    {"Cust": "{\\"Address\\":\\"${dia_chi}\\",\\"BranchId\\":${BranchId},\\"Comments\\":\\"\\",\\"ContactNumber\\":\\"${dien_thoai}\\",\\"Facebook\\":\\"\\",\\"Id\\":-1,\\"LocationId\\":243,\\"LocationName\\":\\"Hà Nội - Quận Hoàn Kiếm\\",\\"Name\\":\\"${ten_kh}\\",\\"RetailerId\\":${RetailerId},\\"WardName\\":\\"Phường Trần Hưng Đạo\\"}"}
     log    ${body}
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    Content-Type=application/json; charset=UTF-8    #Content-Type=multipart/form-data
-    Create Session    session1    https://api-mobileprem.kiotonline.com    headers=${headers}     verify=True
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=True
     ${response}    requestslibrary.post request     session1    /fp/customers?Offline=false&Force=false    data=${body}
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -70,7 +70,7 @@ Xóa Khách hàng theo ID
     [Arguments]    ${id_kh}
     ${bearer}    get bearer token from app     ${Retailer}     ${User_Name}     ${pass_word}
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    Content-Type=application/json; charset=UTF-8    #Content-Type=multipart/form-data
-    Create Session    session1    https://api-mobileprem.kiotonline.com    headers=${headers}     verify=True
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=True
     ${response}    delete request     session1    /fp/customers/${id_kh}
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200

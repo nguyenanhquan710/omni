@@ -165,7 +165,7 @@ Kiểm tra Hiển thị thông tin hoá đơn với KH xác định
     Tính tiền hàng KOL-7265
     Kiểm tra hiển thị đúng thông tin đơn hàng trong hóa đơn     ${tong_gia_ban}    ${Delivery}   ${TotalPrice}   ${Discount}    ${khach_can_tra}    ${khach_da_tra}    ${CreatedDate}
     [Teardown]    Hủy hóa đơn theo mã đơn hàng    ${InvoiceId}
-    
+
 *** Keywords ***
 Tính tiền hàng KOL-7265
     ${gia_ban}    evaluate     ${gia_ban_2}+${gia_ban}
@@ -173,7 +173,9 @@ Tính tiền hàng KOL-7265
     set test variable     ${tong_gia_ban}     ${gia_ban}
 
 Chọn khách hàng phù hợp môi trường
-    ${khach_hang}    set variable if     '${env}'=='xteamautotest_app'    0325245256    0345213569
+    ${khach_hang}    set variable if     '${env}'=='xteamautotest_app'      0325245256
+    ...                                  '${env}'=='xteamauto01_app'        0345213569
+    ...                                  '${env}'=='autofreeline02'        0994591252
     set test variable    ${khach_hang}    ${khach_hang}
 
 Lấy thông tin hh đặt hàng với hh thứ 2
