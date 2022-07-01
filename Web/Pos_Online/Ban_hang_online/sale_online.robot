@@ -105,7 +105,8 @@ Trả lời tin nhắn/bình luận từ facebook pos
     reload page
     run keyword and ignore error        wait until element is visible       ${label_loading_item}       15s
     wait element and click              ${item_danh_sach_chat_1st}
-    run keyword and ignore error        wait element and click      ${popup_tao_kh_map_voi_dia_chi}
+    run keyword and ignore error        wait element and click              ${popup_tao_kh_map_voi_dia_chi}
+    run keyword and ignore error        click element at coordinates        ${label_ten_fanpage}      0    0
     ${random_str}                       generate random string      5     [LETTERS]
     set test variable                   ${tin_nhan}                         ${random_str}
     set test variable                   ${binh_luan}                        ${random_str}
@@ -119,6 +120,8 @@ Xóa bình luận
     reload page
     run keyword and ignore error        wait until element is visible       ${label_loading_item}
     wait element and click              ${item_danh_sach_chat_1st}
+    run keyword and ignore error        wait element and click              ${popup_tao_kh_map_voi_dia_chi}
+    run keyword and ignore error        click element at coordinates        ${label_ten_fanpage}      0    0
     wait element and click              //div[preceding-sibling::div[@class='comment-content-primary' and div//span[text()='${binh_luan}']] and @class='comment-actions']//a[text()='Xóa']
     wait element and click              ${button_dong_y}
     wait until element is visible       ${popup_xoa_binh_luan_thanh_cong}
@@ -129,14 +132,14 @@ Chờ tin nhắn/bình luận cập nhật vào fb pos
 
 Gửi tin nhắn từ bình luận facebook pos
     wait element and click              ${item_danh_sach_chat_1st}
-    run keyword and ignore error        wait element and click      ${popup_tao_kh_map_voi_dia_chi}
+    run keyword and ignore error        wait element and click              ${popup_tao_kh_map_voi_dia_chi}
+    run keyword and ignore error        click element at coordinates        ${label_ten_fanpage}      0    0
     wait element and click              ${icon_gui_tin_nhan}
     ${random_str}                       generate random string      5     [LETTERS]
     set test variable                   ${tin_nhan_reply}                 ${random_str}
     sleep   1s
     click element at coordinates        ${textarea_tin_nhan_reply}        0       0
     press keys                          ${textarea_tin_nhan_reply}        ${random_str}
-#    sleep    10s
     click element                       ${icon_gui_tin_nhan_reply}
 
 Kiểm tra nội dung tin nhắn gửi tới messenger
@@ -168,7 +171,8 @@ Chuyển sang tab tin nhắn
 
 Xem thông tin khách hàng đầu tiên
     wait element and click              ${item_danh_sach_chat_1st}
-    run keyword and ignore error        wait element and click      ${popup_tao_kh_map_voi_dia_chi}
+    run keyword and ignore error        wait element and click              ${popup_tao_kh_map_voi_dia_chi}
+    run keyword and ignore error        click element at coordinates        ${label_ten_fanpage}      0    0
 
 Xóa thông tin khách hàng
     wait element and click              ${button_sua_thong_tin_kh}
