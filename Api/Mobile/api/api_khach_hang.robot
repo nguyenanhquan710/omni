@@ -69,11 +69,11 @@ Tạo khách hàng
 Xóa Khách hàng theo ID
     [Arguments]    ${id_kh}
     ${bearer}    get bearer token from app     ${Retailer}     ${User_Name}     ${pass_word}
-    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    Content-Type=application/json; charset=UTF-8    #Content-Type=multipart/form-data
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=True
     ${response}    delete request     session1    /fp/customers/${id_kh}
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200
     should contain    ${response.text}    Xóa khách hàng
     should contain    ${response.text}    thành công
-    log to console      Xóa khách hàng ${id_kh} thành công
+    log to console      ${response.text}

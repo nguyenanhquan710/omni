@@ -14,7 +14,7 @@ Lấy thông tin dashboards analysis todo-work
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}
     ${body}    set variable    {"branchId":"${BranchId}","CreatedAtEnd":1656435599,"CreatedAtStart":1651165200,"platform":"ShopeeOrder,KvOrder"}
-    Create Session    session1    https://kol.kiotapi.com    headers=${headers}
+    Create Session    session1    ${Endpoint_kiotapi}    headers=${headers}
     ${response}    POST request    session1    /analysis/todo-work    headers=${headers}    data=${body}
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -73,7 +73,7 @@ Lấy thông tin dashboards product
 Lấy thông tin analysis user-statistic
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}
-    Create Session    session1    https://kol.kiotapi.com    headers=${headers}
+    Create Session    session1    ${Endpoint_kiotapi}    headers=${headers}
     ${response}    get request    session1    /analysis/user-statistic    headers=${headers}
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200

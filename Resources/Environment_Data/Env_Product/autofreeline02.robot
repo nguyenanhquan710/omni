@@ -69,3 +69,4 @@ ${Endpoint_mobile}              https://kvpos.com:59121
 ${SoldById}                     21108
 ${SenderMobile}                 0988777888
 ${DeliveryBy}                   30111
+${Endpoint_kiotapi}             https://k8s.kvpos.com:53025

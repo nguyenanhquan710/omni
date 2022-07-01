@@ -13,7 +13,6 @@ ${endpoint_tab_da_giao}                         /orders?tab=shipped&page=1&limit
 ${endpoint_tab_dang_giao}                       /orders?tab=shipped&page=1&limit=25&platform=ShopeeOrder%2CKvOrder&sortBy=UpdatedAt&sortDirection=desc&search=&canceledTabFilter=to-cancel
 ${endpoint_tab_da_xu_ly}                        /orders?tab=processed&page=1&limit=25&platform=ShopeeOrder%2CKvOrder&sortBy=UpdatedAt&sortDirection=desc&search=&canceledTabFilter=to-cancel
 ${endpoint_tab_chua_xu_ly}                      /orders?tab=unprocessed&page=1&limit=25&platform=ShopeeOrder%2CKvOrder&sortBy=UpdatedAt&sortDirection=desc&search=&canceledTabFilter=to-cancel
-${Endpoint_kiotapi}                             https://kol.kiotapi.com
 ${endpoint_create_order}                        /fp/invoices?v=1
 ${endpoint_payments}                            /fp/payments
 ${endpoint_kiotapi_orders_tabdagiao}            /orders?canceledTabFilter=to-cancel&limit=20&page=1&platform=KvOrder%2CShopeeOrder&sortBy=UpdatedAt&sortDirection=desc&tab=shipped
@@ -157,7 +156,7 @@ Tạo đơn hàng khách KV với sản phẩm vừa tạo
 Lấy Danh sách đơn hàng tại tab đã giao
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}
-    Create Session    session1    https://kol.kiotapi.com    headers=${headers}
+    Create Session    session1    ${Endpoint_kiotapi}    headers=${headers}
     ${response}    get request    session1    ${endpoint_tab_da_giao}    headers=${headers}
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -169,7 +168,7 @@ Lấy Danh sách đơn hàng tại tab đã giao
 Lấy Danh sách đơn hàng tại tab đang giao
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}
-    Create Session    session1    https://kol.kiotapi.com    headers=${headers}
+    Create Session    session1    ${Endpoint_kiotapi}    headers=${headers}
     ${response}    get request    session1    ${endpoint_tab_dang_giao}    headers=${headers}
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -181,7 +180,7 @@ Lấy Danh sách đơn hàng tại tab đang giao
 Lấy Danh sách đơn hàng tại tab đã xử lý
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}
-    Create Session    session1    https://kol.kiotapi.com    headers=${headers}
+    Create Session    session1    ${Endpoint_kiotapi}    headers=${headers}
     ${response}    get request    session1    ${endpoint_tab_da_xu_ly}    headers=${headers}
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -193,7 +192,7 @@ Lấy Danh sách đơn hàng tại tab đã xử lý
 Lấy Danh sách đơn hàng tại tab chưa xử lý
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}
-    Create Session    session1    https://kol.kiotapi.com    headers=${headers}
+    Create Session    session1    ${Endpoint_kiotapi}    headers=${headers}
     ${response}    get request    session1    ${endpoint_tab_chua_xu_ly}    headers=${headers}
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200
