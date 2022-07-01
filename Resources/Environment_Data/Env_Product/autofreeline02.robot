@@ -55,16 +55,16 @@ ${pass_word}                    123
 ${Retailer}                     autofreeline02
 ${BranchId}                     3040
 ${RetailerId}                   667336
-#${ProductCode}                  SP000047
-#${ProductId}                    1003323972
-#${Product_name}                 ten hang hoa
-#${price}                        11
-#${CustomerId}                   1002142849
+${ProductCode}                  SP3534711
+${ProductId}                    63744
+${Product_name}                 HH Test auto 111
+${price}                        45000
+${CustomerId}                   90389
 ${Endpoint_mobile}              https://kvpos.com:59121
 #${id_khach_hang_test_cong_no}   1002148347
-#${CustomerName}                 Quang ND
-#${Customer_address}             fjsdal, Xã Bình Thạnh, An Giang - Huyện Châu Thành
-#${Customer_phone}               0325245256
+${CustomerName}                 KH tao auto N3fH
+${Customer_address}             1A Yết Kiêu, Phường Trần Hưng Đạo, Hà Nội - Quận Hoàn Kiếm
+${Customer_phone}               0994591252
 #${id_khach_hang_test_cong_no}   1002148347
 ${SoldById}                     21108
 ${SenderMobile}                 0988777888
