@@ -165,6 +165,7 @@ Kiểm tra Hiển thị thông tin hoá đơn với KH xác định
     Tính tiền hàng KOL-7265
     Kiểm tra hiển thị đúng thông tin đơn hàng trong hóa đơn     ${tong_gia_ban}    ${Delivery}   ${TotalPrice}   ${Discount}    ${khach_can_tra}    ${khach_da_tra}    ${CreatedDate}
     [Teardown]    Hủy hóa đơn theo mã đơn hàng    ${InvoiceId}
+    
 *** Keywords ***
 Tính tiền hàng KOL-7265
     ${gia_ban}    evaluate     ${gia_ban_2}+${gia_ban}
