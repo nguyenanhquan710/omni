@@ -8,7 +8,6 @@ Library           BuiltIn
 Resource          ../../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource          api_dang_nhap.robot
 *** Variables ***
-${Endpoint_mobile}                            https://api-mobileprem.kiotonline.com
 ${endpoint_addproductmapping}                 /fp/omnichannel/addproductmapping
 ${endpoint_mappingproducts}                   /fp/omnichannel/mappingproducts
 

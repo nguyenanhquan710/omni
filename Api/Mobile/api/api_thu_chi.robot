@@ -10,7 +10,6 @@ Resource          ../../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource          api_dang_nhap.robot
 
 *** Variables ***
-${Endpoint_mobile}                            https://api-mobileprem.kiotonline.com
 ${endpoint_cashflows}                         /fp/cashflows
 *** Keywords ***
 Tạo phiếu thu tiền mặt
