@@ -2,14 +2,14 @@
 Library       String
 Library       DateTime
 Resource      ../../../Resources/Environment_Data/Env_Product/${env}.robot
-Resource      ../../../Api/Mobile/api/api_hang_hoa.robot
-Resource      ../../../Api/Mobile/api/api_dang_nhap.robot
-Resource      ../../../Api/Mobile/api/api_bao_cao_ban_hang.robot
-Resource      ../../../Api/Mobile/api/api_khach_hang.robot
-Resource      ../../../Api/Mobile/api/api_don_hang.robot
-Resource      ../../../Api/Mobile/api/man_hinh_tong_quan.robot
-Resource      ../../../Api/Mobile/api/thiet_lap_gian_hang.robot
-Resource      ../../../Api/Mobile/api/api_thu_chi.robot
+Resource      ../../../Api/Mobile/api_hang_hoa.robot
+Resource      ../../../Api/Mobile/api_dang_nhap.robot
+Resource      ../../../Api/Mobile/api_bao_cao_ban_hang.robot
+Resource      ../../../Api/Mobile/api_khach_hang.robot
+Resource      ../../../Api/Mobile/api_don_hang.robot
+Resource      ../../../Api/Mobile/man_hinh_tong_quan.robot
+Resource      ../../../Api/Mobile/thiet_lap_gian_hang.robot
+Resource      ../../../Api/Mobile/api_thu_chi.robot
 Resource      ../../../Common/Lib/common_keywords.robot
 
 *** Test Cases ***
@@ -41,7 +41,7 @@ Kiểm tra chức năng tạo đơn hàng từ icon giỏ hàng - thêm mới h�
     Tạo đơn hàng khách lẻ với sản phẩm vừa tạo     ${id_hh}    ${ma_hh}    ${gia_ban}
     [Teardown]    run keyword and ignore error      xóa hàng hóa trên app     ${id_hh}
 
-Kiểm tra chức năng đặt hàng từ icon giỏ hàng - chọn hàng hóa theo danh sách đã có + khách lẻ
+Kiểm tra chức năng đặt hàng từ icon giỏ hàng - chọn hàng hóa theo danh sách đã có
     [Tags]    KOL-9154    smoke    mobile
     Tạo đơn hàng khách lẻ thanh toán đã giao
 
@@ -165,6 +165,11 @@ Kiểm tra Hiển thị thông tin hoá đơn với KH xác định
     Tính tiền hàng KOL-7265
     Kiểm tra hiển thị đúng thông tin đơn hàng trong hóa đơn     ${tong_gia_ban}    ${Delivery}   ${TotalPrice}   ${Discount}    ${khach_can_tra}    ${khach_da_tra}    ${CreatedDate}
     [Teardown]    Hủy hóa đơn theo mã đơn hàng    ${InvoiceId}
+
+Automation Tạo KH mơi, sửa thông tin KH, xóa KH vừa tạo
+    [Tags]    KOL-7458      smoke       mobile
+    ${cus_inf}      Tạo khách hàng
+
 
 *** Keywords ***
 Tính tiền hàng KOL-7265

@@ -4,7 +4,7 @@ Library           RequestsLibrary
 Library           String
 Library           StringFormat
 Library           BuiltIn
-Resource          ../../../Resources/Environment_Data/Env_Product/${env}.robot
+Resource          ../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource          api_dang_nhap.robot
 Resource          api_khach_hang.robot
 *** Variables ***
@@ -205,8 +205,7 @@ Tạo đơn đặt hàng với Khách lẻ, tắt giao hàng
     [Documentation]
     [Arguments]     ${id_hh}    ${ma_hh}    ${ten_hh}    ${gia_ban}
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
-    ${ui_id}    generate random string      8    [LETTERS][NUMBERS]
-    ${body}    set variable     {"Amount":0.0,"Complete":false,"MakeInvoice":false,"Order":{"BranchId":${BranchId},"BranchName":"","Code":"","Complete":false,"CreatedBy":1001325154,"CreatedDate":"","Description":"","Discount":0.0,"Extra":"{\\"Amount\\":0.0,\\"Method\\":{\\"Id\\":\\"Cash\\",\\"Label\\":\\"Tiền mặt\\"},\\"PriceBookId\\":{\\"ForAllCusGroup\\":false,\\"ForAllUser\\":false,\\"Id\\":-1,\\"IsActive\\":false,\\"isDeleted\\":false,\\"IsGlobal\\":false,\\"Name\\":\\"\\"}}","FromFbPos":false,"Id":-1,"InvoiceOrderSurcharges":[],"IsOffline":false,"OrderDetails":[{"BasePrice":${gia_ban},"CoConditionGiftPoint":false,"Discount":0.0,"Id":-1,"Note":"","OrderId":-1,"Price":${gia_ban},"ProductCode":"${ma_hh}","ProductId":${id_hh},"ProductName":"${ten_hh}","Quantity":1.0,"RetailerId":-1,"Uuid":""}],"PaidAmount":0.0,"PayingAmount":${gia_ban},"Payments":[{"AccountId":1001111367,"Amount":${gia_ban},"Id":-1,"Method":"Transfer"}],"Point":-1,"PurchaseDate":"","RetailerId":${RetailerId},"SaleChannelId":0,"SoldById":1001325154,"Status":0,"Statusvalue":"","SubTotal":0.0,"Surcharge":0.0,"Total":${gia_ban},"TotalBeforeDiscount":${gia_ban},"TotalPayment":0.0,"TotalQuantity":0.0,"Uuid":"AndroidFBPOS8${ui_id}858-d668-85b"}}
+    ${body}    set variable     { "Invoice": { "BranchId": ${BranchId}, "Discount": 0, "FromFbPos": false, "InvoiceDetails": [ { "Discount": 0, "OrderDetailId": 0, "Price": ${gia_ban}, "ProductCode": "${ma_hh}", "ProductId": ${id_hh}, "Quantity": 1} ], "Payments": [ { "Amount": ${gia_ban}, "Id": -1, "Method": "Transfer" } ], "PaymingAmount": ${gia_ban}, "PriceBookId": 0, "SaleChannelId": 0, "SoldById": ${SoldById}, "Total": ${gia_ban}, "TotalInvoice": ${gia_ban}, "TotalPaymentInvoice": ${gia_ban}, "UsingCod": 0} }
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    content-type=application/json;
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True
     ${response}    post request    session1    /fp/orders      data=${body}
