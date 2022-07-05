@@ -37,7 +37,7 @@ ${sendo_secret_key}         1d16c82e0ad94938ba5f31d2c49ae051
 ${sendo_shop}               KiotvietTest
 
 #Api
-${API_URL}                  https://api-man.kiotviet.vn/api
+${API_URL}                  https://xteamtestauto01.kiotviet.vn/api     #https://api-man.kiotviet.vn/api
 ${BRANCH_ID}                1306000
 ${LATESTBRANCH}             LatestBranch_1139555_1310980
 ${URL}                      https://xteamtestauto01.kiotviet.vn
