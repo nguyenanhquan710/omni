@@ -169,7 +169,8 @@ Kiểm tra Hiển thị thông tin hoá đơn với KH xác định
 Automation Tạo KH mơi, sửa thông tin KH, xóa KH vừa tạo
     [Tags]    KOL-7458      smoke       mobile
     ${cus_inf}      Tạo khách hàng
-
+    Sửa thông tin khách hàng theo ID    ${cus_inf}[0]    ${cus_inf}[1]   ${cus_inf}[2]
+    Xóa Khách hàng theo ID      ${cus_inf}[0]
 
 *** Keywords ***
 Tính tiền hàng KOL-7265

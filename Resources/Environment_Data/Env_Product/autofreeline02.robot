@@ -64,7 +64,7 @@ ${Endpoint_mobile}              https://kvpos.com:59121
 ${CustomerName}                 KH tao auto N3fH
 ${Customer_address}             1A Yết Kiêu, Phường Trần Hưng Đạo, Hà Nội - Quận Hoàn Kiếm
 ${Customer_phone}               0994591252
-${id_khach_hang_test_cong_no}   90418
+${id_khach_hang_test_cong_no}       90418
 ${SoldById}                     21108
 ${SenderMobile}                 0988777888
 ${DeliveryBy}                   30111
