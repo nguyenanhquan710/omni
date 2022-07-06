@@ -23,10 +23,11 @@ ${lazada_app_key}           101343
 ${lazada_sign_method}       sha256
 ${lazada_secret_key}        fq3PbbVkM8dGjPTUewuTBRCWAlO1yuql
 ${lazada_shop}              QUẦN ÁO BABY
+${lazada_auth_id}           830
 
 #Tiki Shop
 ${tiki_api_endpoint}        https://api.tiki.vn
-${tiki_bearer_token}        6ZUFUVMsDoLu2fVNxt9rhhEJ-W4naiJnvSlyl77vFCs.skt5ugqLmZNvyueFGboYTF-WMw9Yvs2qdRtuK_hbhm0
+${tiki_bearer_token}        dL38BMO9gwLFxwkHXHpMWSxLvlgyAzKUeRKYJovJzM0.aTvW_aWypWo7PS0WIxlPruR2GAJmeRSSL73y3jhZ_EU
 ${tiki_shop}                KiotViet
 
 #Sendo Shop
@@ -36,7 +37,7 @@ ${sendo_secret_key}         1d16c82e0ad94938ba5f31d2c49ae051
 ${sendo_shop}               KiotvietTest
 
 #Api
-${API_URL}                  https://api-man.kiotviet.vn/api
+${API_URL}                  https://xteamtestauto01.kiotviet.vn/api     #https://api-man.kiotviet.vn/api
 ${BRANCH_ID}                1306000
 ${LATESTBRANCH}             LatestBranch_1139555_1310980
 ${URL}                      https://xteamtestauto01.kiotviet.vn
