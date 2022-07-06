@@ -2,19 +2,25 @@
 Library       String
 Library       DateTime
 Resource      ../../../Resources/Environment_Data/Env_Product/${env}.robot
-Resource      ../../../Api/Mobile/api/api_hang_hoa.robot
-Resource      ../../../Api/Mobile/api/api_dang_nhap.robot
-Resource      ../../../Api/Mobile/api/api_bao_cao_ban_hang.robot
-Resource      ../../../Api/Mobile/api/api_khach_hang.robot
-Resource      ../../../Api/Mobile/api/api_don_hang.robot
-Resource      ../../../Api/Mobile/api/man_hinh_tong_quan.robot
-Resource      ../../../Api/Mobile/api/thiet_lap_gian_hang.robot
-Resource      ../../../Api/Mobile/api/api_thu_chi.robot
+Resource      ../../../Api/Mobile/api_hang_hoa.robot
+Resource      ../../../Api/Mobile/api_dang_nhap.robot
+Resource      ../../../Api/Mobile/api_bao_cao_ban_hang.robot
+Resource      ../../../Api/Mobile/api_khach_hang.robot
+Resource      ../../../Api/Mobile/api_don_hang.robot
+Resource      ../../../Api/Mobile/man_hinh_tong_quan.robot
+Resource      ../../../Api/Mobile/thiet_lap_gian_hang.robot
+Resource      ../../../Api/Mobile/api_thu_chi.robot
 Resource      ../../../Common/Lib/common_keywords.robot
 
 *** Test Cases ***
 Tạo hàng hóa khi chọn nhập validate tên hàng hóa và nhóm hàng
-    [Tags]    KOL-5517      KOL-9201    smoke    mobile
+    [Tags]    KOL-5517      smoke    mobile
+    ${ten_hh}    generate random string      4    [NUMBERS]abcdef
+    ${id_hh}    Tạo hàng hóa trên app      auto create hh ${ten_hh}    auto_test
+    [Teardown]    run keyword and ignore error      xóa hàng hóa trên app     ${id_hh}[0]
+
+Kiểm tra thêm mới hàng hóa không sử dụng chức năng gợi ý tên hàng từ màn hình danh sách hàng hóa
+    [Tags]    KOL-9201       smoke    mobile
     ${ten_hh}    generate random string      4    [NUMBERS]abcdef
     ${id_hh}    Tạo hàng hóa trên app      auto create hh ${ten_hh}    auto_test
     [Teardown]    run keyword and ignore error      xóa hàng hóa trên app     ${id_hh}[0]
@@ -41,7 +47,7 @@ Kiểm tra chức năng tạo đơn hàng từ icon giỏ hàng - thêm mới h�
     Tạo đơn hàng khách lẻ với sản phẩm vừa tạo     ${id_hh}    ${ma_hh}    ${gia_ban}
     [Teardown]    run keyword and ignore error      xóa hàng hóa trên app     ${id_hh}
 
-Kiểm tra chức năng đặt hàng từ icon giỏ hàng - chọn hàng hóa theo danh sách đã có + khách lẻ
+Kiểm tra chức năng đặt hàng từ icon giỏ hàng - chọn hàng hóa theo danh sách đã có
     [Tags]    KOL-9154    smoke    mobile
     Tạo đơn hàng khách lẻ thanh toán đã giao
 
@@ -53,7 +59,22 @@ Kiểm tra chức năng tạo đơn hàng từ icon giỏ hàng - thêm mới h�
     [Teardown]    run keyword and ignore error      xóa hàng hóa trên app     ${id_hh}
 
 Kiểm tra update đơn đặt hàng và xử lý đơn
-    [Tags]    KOL-9147    KOL-9143        smoke    mobile
+    [Tags]    KOL-9147       smoke    mobile
+    [Documentation]        Case 9147 đã cover đủ 9143 (case 9143 bỏ qua bước tạo Hóa đơn C Thanh comment tại https://citigo.atlassian.net/browse/KOL-9143 )
+    Chọn khách hàng phù hợp môi trường
+    Lấy thông tin hh đặt hàng
+    ${ma_don_hang}    ${id_don_hang}    Tạo đơn hàng với KH xác định tại tab chưa xử lý    ${khach_hang}    ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}
+    Kiểm tra đơn hàng đã có tại tab chưa xử lý          ${ma_don_hang}
+    ${ma_hoa_don}    ${id_hoa_don}    Update lại số lượng sản phẩm, tắt giao hàng và click Hoàn thành đơn tại tab chưa xử lý    ${khach_hang}    ${ma_don_hang}    ${id_don_hang}
+    ...      ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}     3
+    Kiểm tra đơn hàng đã có tại tab đã giao    ${ma_hoa_don}
+    ${ma_don_hang}    ${id_don_hang}    Tạo đơn hàng với KH xác định tại tab chưa xử lý    ${khach_hang}    ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}
+    ${ma_hoa_don}    ${id_hoa_don}    Update lại số lượng sản phẩm, Bật giao hàng và click Hoàn thành đơn tại tab chưa xử lý    ${khach_hang}    ${ma_don_hang}    ${id_don_hang}
+    ...      ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}     3
+    Kiểm tra đơn hàng đã có tại tab đã xử lý    ${ma_hoa_don}
+
+Kiểm tra update đơn đặt hàng và xử lý đơn
+    [Tags]     KOL-9143        smoke    mobile
     [Documentation]        Case 9147 đã cover đủ 9143 (case 9143 bỏ qua bước tạo Hóa đơn C Thanh comment tại https://citigo.atlassian.net/browse/KOL-9143 )
     Chọn khách hàng phù hợp môi trường
     Lấy thông tin hh đặt hàng
@@ -114,7 +135,19 @@ Automation Chỉnh sửa hàng hóa với các trường bắt buộc và không
     [Teardown]     run keyword and ignore error     xóa hàng hóa trên app     ${id_hh}
 
 Kiểm tra button Hoàn thành với đơn chưa thu tiền tại Tab Đang giao với KH xác định
-    [Tags]     KOL-6550    KOL-6652    smoke    mobile
+    [Tags]     KOL-6550    smoke    mobile
+    [Documentation]    CHỈ CHẠY TRÊN MÔI TRƯỜNG xteamauto01 vì chưa giải quyết đc ID hàng hóa
+    Lấy thông tin hh đặt hàng
+    Chọn khách hàng phù hợp môi trường
+    ${ma_don_hang}    ${id_don_hang}    Tạo đơn hàng chưa thanh toán có chọn khách hàng và bật giao hàng    ${khach_hang}    ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}
+    Kiểm tra đơn hàng đã có tại tab chưa xử lý     ${ma_don_hang}
+    ${ma_hoa_don}    ${id_hoa_don}    Xử lý đơn tại tab chưa xử lý click hoàn thành thanh toán đơn chưa trả tiền    ${khach_hang}    ${ma_don_hang}    ${id_don_hang}    ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}
+    Kiểm tra đơn hàng đã có tại tab đã xử lý      ${ma_hoa_don}
+    Click hoàn thành và thu tiền hóa đơn tại tab đã xử lý    ${khach_hang}    ${id_hoa_don}    ${gia_ban}
+    Kiểm tra đơn hàng đã có tại tab đã giao     ${ma_hoa_don}
+
+Check chức năng button Hoàn thành Đơn hàng CHƯA thu tiền tại taB Đã xử lý
+    [Tags]     KOL-6652    smoke    mobile
     [Documentation]    CHỈ CHẠY TRÊN MÔI TRƯỜNG xteamauto01 vì chưa giải quyết đc ID hàng hóa
     Lấy thông tin hh đặt hàng
     Chọn khách hàng phù hợp môi trường
@@ -165,6 +198,12 @@ Kiểm tra Hiển thị thông tin hoá đơn với KH xác định
     Tính tiền hàng KOL-7265
     Kiểm tra hiển thị đúng thông tin đơn hàng trong hóa đơn     ${tong_gia_ban}    ${Delivery}   ${TotalPrice}   ${Discount}    ${khach_can_tra}    ${khach_da_tra}    ${CreatedDate}
     [Teardown]    Hủy hóa đơn theo mã đơn hàng    ${InvoiceId}
+
+Automation Tạo KH mơi, sửa thông tin KH, xóa KH vừa tạo
+    [Tags]    KOL-7458      smoke       mobile
+    ${cus_inf}      Tạo khách hàng
+    Sửa thông tin khách hàng theo ID    ${cus_inf}[0]    ${cus_inf}[1]   ${cus_inf}[2]
+    Xóa Khách hàng theo ID      ${cus_inf}[0]
 
 *** Keywords ***
 Tính tiền hàng KOL-7265
