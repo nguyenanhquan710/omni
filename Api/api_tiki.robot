@@ -295,7 +295,7 @@ Get item information via tiki api
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
 
-API Mapping hàng hóa tại tab liên kết kênh bán
+API Mapping hàng hóa tại tab liên kết kênh bán Tiki
     [Arguments]     ${ma_hh_KV}    ${item_sku_tiki}
     ${get_item_id}    ${get_map_id}    Get id and item id in Tiki by item sku thr API    ${tiki_shop}    ${item_sku_tiki}
     ${tiki_pr_inf}    Get item information via tiki api    ${get_item_id}
@@ -313,6 +313,7 @@ API Mapping hàng hóa tại tab liên kết kênh bán
     ${response}    post request    session1    /omnichannel/addproductmapping    data=${body}
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200
+    should contain     ${response.text}     "ProductKvSku":"${ma_hh_KV}"
 
 Xóa mapping HH Tiki bằng sản phẩm trên sàn
     [Arguments]     ${input_shop_tiki}     ${tiki_pr_sku}
@@ -320,7 +321,6 @@ Xóa mapping HH Tiki bằng sản phẩm trên sàn
     ${get_channel_id}   Get tiki channel id thr API      ${input_shop_tiki}
     ${resp}    Get thông tin danh sách hàng liên kết bằng sp trên sàn    ${input_shop_tiki}    ${tiki_pr_sku}
     ${get_product_kv_id}    get value from json     ${resp}    $.Data..KvProductId
-#    ${get_product_id}   Get product id thr API    ${input_product}
     ${data_str}    Set Variable     {"ChannelId":${get_channel_id},"KvProductId":${get_product_kv_id}[0],"ChannelProductId":${get_item_id}}
     Log    ${data_str}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
@@ -344,3 +344,6 @@ Get thông tin danh sách hàng liên kết bằng sp trên sàn
     Should Be Equal As Strings    ${resp.status_code}    200
     should contain     ${resp.text}    ${tiki_pr_sku}
     [Return]      ${resp.json()}
+
+Thêm hàng hóa liên kết tại Danh sách liên kết
+
