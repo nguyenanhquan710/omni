@@ -5,8 +5,8 @@ Library           String
 Library           StringFormat
 Library           BuiltIn
 Library           DateTime
-Resource          ../../../Resources/Environment_Data/Env_Product/${env}.robot
-Library          ../../../Common/Lib/url_encode.py
+Resource          ../../Resources/Environment_Data/Env_Product/${env}.robot
+Library           ../../Common/Lib/url_encode.py
 Resource          api_dang_nhap.robot
 *** Variables ***
 *** Keywords ***

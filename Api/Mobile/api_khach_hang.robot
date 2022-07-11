@@ -5,7 +5,7 @@ Library           String
 Library           StringFormat
 Library           BuiltIn
 Library           JSONLibrary
-Resource          ../../../Resources/Environment_Data/Env_Product/${env}.robot
+Resource          ../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource          api_dang_nhap.robot
 
 *** Variables ***
@@ -77,3 +77,24 @@ Xóa Khách hàng theo ID
     should contain    ${response.text}    Xóa khách hàng
     should contain    ${response.text}    thành công
     log to console      ${response.text}
+
+Sửa thông tin khách hàng theo ID
+    [Documentation]     Địa chỉ có đầy đủ khu vực + phường xã liên quan đến LocationId nên cần keyword get LocationId nên key này tạo KH với địa chỉ cố định không thay đổi được
+    [Arguments]     ${id_kh}     ${cus_code}      ${cus_Name}      ${dien_thoai}=random
+    ${random_number}         generate random string    8    [NUMBERS]
+    ${dien_thoai}    set variable if    '${dien_thoai}'=='random'    09${random_number}    ${dien_thoai}
+    ${bearer}    get bearer token from app     ${Retailer}     ${User_Name}     ${pass_word}
+    ${body}    catenate    {"Cust": "{\\"Address\\":\\"1A Yết Kiêu\\",\\"BranchId\\":${BranchId},\\"Code\\":\\"${cus_code}\\",\\"Comments\\":\\"\\",\\"ContactNumber\\":\\"${dien_thoai}\\",\\"Facebook\\":\\"\\",\\"Id\\":${id_kh},\\"LocationId\\":243,\\"LocationName\\":\\"Hà Nội - Quận Hoàn Kiếm\\",\\"Name\\":\\"${cus_Name}\\",\\"RetailerId\\":${RetailerId},\\"WardName\\":\\"Phường Trần Hưng Đạo\\"}"}
+    log    ${body}
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    Content-Type=application/json; charset=UTF-8    #Content-Type=multipart/form-data
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=True
+    ${response}    requestslibrary.post request     session1    /fp/customers?Offline=false&Force=false    data=${body}
+    log    ${response.json()}
+    Should Be Equal As Strings    ${response.status_code}    200
+    should contain    ${response.text}    Thông tin khách hàng được cập nhật thành công
+    ${cus_id}    get value from json    ${response.json()}    $.Id
+    ${cus_code}    get value from json    ${response.json()}    $.Code
+    ${cus_Name}    get value from json    ${response.json()}    $.Name
+    ${cus_inf}    create list      ${cus_id}[0]    ${cus_code}[0]    ${cus_Name}[0]
+    log to console    Thông tin khách hàng được cập nhật thành công
+    [Return]     ${cus_inf}

@@ -61,11 +61,10 @@ ${Product_name}                 HH Test auto 111
 ${price}                        45000
 ${CustomerId}                   90389
 ${Endpoint_mobile}              https://kvpos.com:59121
-#${id_khach_hang_test_cong_no}   1002148347
 ${CustomerName}                 KH tao auto N3fH
 ${Customer_address}             1A Yết Kiêu, Phường Trần Hưng Đạo, Hà Nội - Quận Hoàn Kiếm
 ${Customer_phone}               0994591252
-#${id_khach_hang_test_cong_no}   1002148347
+${id_khach_hang_test_cong_no}       90418
 ${SoldById}                     21108
 ${SenderMobile}                 0988777888
 ${DeliveryBy}                   30111
