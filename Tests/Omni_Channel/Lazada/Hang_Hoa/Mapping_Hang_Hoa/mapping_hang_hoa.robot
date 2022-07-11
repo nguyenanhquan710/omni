@@ -107,7 +107,6 @@ Tạo hàng hoá trên KV chạy lần đầu trên môi trường mới
     [Template]    Tạo hàng hoá KV trên trang Danh mục qua API
     ${ma_san_pham_tren_KV_case1}    ${ten_san_pham_tren_KV_case1}     auto_test    20000    10000    999
     ${ma_sp_tren_KV_2}              ${ten_sp_tren_KV_2}               auto_test    20000    10000    999
-
 *** Keywords ***
 Kiểm tra liên kết hh trên Danh sách hàng liên kết
     [Arguments]     @{check_list}
