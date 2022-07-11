@@ -43,6 +43,15 @@ Get item id in Tiki by product code thr API
     ${get_item_id}      Get data from response json    ${get_resp}    ${jsonpath_item_id}
     Return From Keyword   ${get_item_id}
 
+Get item id in Tiki by product SKU in tiki shop thr API
+    [Arguments]     ${input_shop_tiki}    ${tiki_pr_sku}
+    ${get_channel_tiki_id}   Get tiki channel id thr API    ${input_shop_tiki}
+    ${endpoint_product_tiki}      StringFormat.Format String     ${endpoint_product_tiki}    ${get_channel_tiki_id}   ${BRANCH_ID}
+    ${get_resp}   Get Request and return body    ${endpoint_product_tiki}
+    ${jsonpath_item_id}   Set Variable    $..Data[?(@.ItemSku=='${tiki_pr_sku}')].ItemId
+    ${get_item_id}      Get data from response json    ${get_resp}    ${jsonpath_item_id}
+    Return From Keyword   ${get_item_id}
+
 Get list item id by list product code in Tiki thr API
     [Arguments]     ${input_shop_tiki}    ${list_product}
     ${get_channel_tiki_id}   Get tiki channel id thr API    ${input_shop_tiki}
@@ -285,3 +294,56 @@ Get item information via tiki api
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
+
+API Mapping hàng hóa tại tab liên kết kênh bán Tiki
+    [Arguments]     ${ma_hh_KV}    ${item_sku_tiki}
+    ${get_item_id}    ${get_map_id}    Get id and item id in Tiki by item sku thr API    ${tiki_shop}    ${item_sku_tiki}
+    ${tiki_pr_inf}    Get item information via tiki api    ${get_item_id}
+    ${tiki_pr_name}    get value from json     ${tiki_pr_inf.json()}    $.name
+    ${tiki_pr_master_id}    get value from json     ${tiki_pr_inf.json()}    $.master_id
+    ${tiki_pr_name}    set variable     ${tiki_pr_name}[0]
+    ${ProductKvId}    Get product ID     ${ma_hh_KV}
+    ${product_inf}    get product name and price frm api    ${ma_hh_KV}
+    ${retailerID}    get retailerid
+    ${get_channel_tiki_id}   Get tiki channel id thr API    ${tiki_shop}
+    ${body}    set variable    {"ProductMapping":{"Id":"${get_map_id}","ProductKvId":${ProductKvId},"ProductKvSku":"${ma_hh_KV}","ProductKvFullName":"${product_inf}[0]","RetailerId":${retailerID},"RetailerCode":"${RETAILER_NAME}","ProductChannelId":"${get_item_id}","ParentProductChannelId":"${tiki_pr_master_id}","ProductChannelSku":"${item_sku_tiki}","ChannelId":${get_channel_tiki_id},"ProductChannelName":"${tiki_pr_name}","ProductChannelType":1}}
+    log    ${body}
+    ${headers}    Create Dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json; charset=utf-8
+    Create Session    session1    ${API_URL}    headers=${headers}    verify=True
+    ${response}    post request    session1    /omnichannel/addproductmapping    data=${body}
+    log    ${response.json()}
+    Should Be Equal As Strings    ${response.status_code}    200
+    should contain     ${response.text}     "ProductKvSku":"${ma_hh_KV}"
+
+Xóa mapping HH Tiki bằng sản phẩm trên sàn
+    [Arguments]     ${input_shop_tiki}     ${tiki_pr_sku}
+    ${get_item_id}      Get item id in Tiki by product SKU in tiki shop thr API      ${input_shop_tiki}    ${tiki_pr_sku}
+    ${get_channel_id}   Get tiki channel id thr API      ${input_shop_tiki}
+    ${resp}    Get thông tin danh sách hàng liên kết bằng sp trên sàn    ${input_shop_tiki}    ${tiki_pr_sku}
+    ${get_product_kv_id}    get value from json     ${resp}    $.Data..KvProductId
+    ${data_str}    Set Variable     {"ChannelId":${get_channel_id},"KvProductId":${get_product_kv_id}[0],"ChannelProductId":${get_item_id}}
+    Log    ${data_str}
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
+    ${resp}=    Post Request    lolo     /omnichannel/deleteProductMapping   data=${data_str}    headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.json()}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200
+
+Get thông tin danh sách hàng liên kết bằng sp trên sàn
+    [Arguments]     ${input_shop_tiki}     ${tiki_pr_sku}
+    ${get_channel_id}   Get tiki channel id thr API      ${input_shop_tiki}
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
+    ${endpoint_get_inf}    set variable     /omnichannel/getproductbychannelid?ChannelId=${get_channel_id}&BranchId=${BRANCH_ID}&channelType=3&%24top=20&%24skip=0&ItemSku=${tiki_pr_sku}
+    ${resp}=    get Request    lolo     ${endpoint_get_inf}    headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.json()}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    should contain     ${resp.text}    ${tiki_pr_sku}
+    [Return]      ${resp.json()}
+
+Thêm hàng hóa liên kết tại Danh sách liên kết
+
