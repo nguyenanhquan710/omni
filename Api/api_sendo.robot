@@ -11,6 +11,33 @@ ${endpoint_add_product_sendo}       /omnichannel/addproductandmapping?kvuniquepa
 ${endpoint_delete_mapping}    /omnichannel/deleteProductMapping?kvuniqueparam=2020
 
 *** Keywords ***
+API GET thông tin hàng hóa trên sàn Sendo
+    [Arguments]     ${sendo_shop}     ${sku_sp_san}      # có thể truyền tên HH hoặc mã ID sản phẩm
+    ${ChannelId}     get sendo channel id thr api         ${sendo_shop}
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
+    ${path}          catenate    /omnichannel/getproductbychannelid?ChannelId=${ChannelId}&BranchId=${BRANCH_ID}&channelType=1&%24top=20&%24skip=0&ItemSku=${sku_sp_san}
+    Create Session    API    ${API_URL}    headers=${headers}    verify=True
+    ${response}=     get Request    API    ${path}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
+Xóa mapping HH Sendo bằng sản phẩm trên sàn
+    [Arguments]     ${input_shop_sendo}     ${ma_Sku_sp_san}
+    ${get_item_id}      ${none}    Get item id and parent item id in Sendo by product code thr API    ${input_shop_sendo}    ${ma_Sku_sp_san}
+    ${get_channel_id}   get sendo channel id thr api     ${input_shop_sendo}
+    ${resp}    API GET thông tin hàng hóa trên sàn Sendo    ${input_shop_sendo}    ${ma_Sku_sp_san}
+    ${get_product_kv_id}    get value from json     ${resp.json()}    $.Data..KvProductId
+    ${data_str}    Set Variable     {"ChannelId":${get_channel_id},"KvProductId":${get_product_kv_id}[0],"ChannelProductId":${get_item_id}}
+    Log    ${data_str}
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
+    ${resp}=    Post Request    lolo     /omnichannel/deleteProductMapping   data=${data_str}    headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.json()}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200
+
 Get Sendo channel id thr API
     [Arguments]     ${input_sendo}
     ${get_resp}     Get Request and return body    ${endpoint_sendo}

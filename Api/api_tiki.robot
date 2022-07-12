@@ -343,7 +343,7 @@ Get thông tin danh sách hàng liên kết bằng sp trên sàn
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    200
     should contain     ${resp.text}    ${tiki_pr_sku}
-    [Return]      ${resp.json()}
+    [Return]      ${resp}
 
 Thêm hàng hóa liên kết tại Danh sách liên kết
 

@@ -35,6 +35,7 @@ ${sendo_api_endpoint}       https://open.sendo.vn
 ${sendo_shop_key}           4fae271f909940dcb81c570cdbc34f56
 ${sendo_secret_key}         1d16c82e0ad94938ba5f31d2c49ae051
 ${sendo_shop}               KiotvietTest
+${sendo_auth_id}            802
 
 #Api
 ${API_URL}                  https://xteamtestauto01.kiotviet.vn/api

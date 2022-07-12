@@ -393,11 +393,11 @@ API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada
     [Arguments]     ${ma_Sku_sp_san}      ${ma_hh_KV}
     ${ChannelId}     get lazada channel id thr api     ${lazada_shop}
     ${get_item_id}    ${get_map_id}    Get id and item id in Lazada by item sku thr API    ${lazada_shop}    ${ma_Sku_sp_san}
-    ${response}    API GET thông tin hàng hóa trên sàn Lazada      ${ma_Sku_sp_san}
+    ${response}    API GET thông tin hàng hóa trên sàn Lazada      ${lazada_shop}    ${ma_Sku_sp_san}
     ${ten_sp_tren_san}    get value from json      ${response.json()}    $.Data..ItemName
     ${ItemId}    get value from json      ${response.json()}    $.Data..ItemId
     ${ten_sp_tren_san}    set variable     ${ten_sp_tren_san}[0]
-    ${ItemId}    set variable if    ${ItemId}    set variable     ${ItemId}[0]     0
+    ${ItemId}    set variable if     ${ItemId}      ${ItemId}[0]     0
     run keyword if       '${ItemId}'=='0'    Fail    Hàng hóa trên sàn có '${ma_Sku_sp_san}' không tồn tại
     ${retailerID}    get retailerid
     ${kv_pr_id}    get product id     ${ma_hh_KV}
@@ -416,7 +416,7 @@ Xóa mapping HH Lazada bằng sản phẩm trên sàn
     ${get_item_id}      Get id and item id in Lazada by item sku thr API    ${input_shop_lzd}    ${ma_Sku_sp_san}
     ${get_channel_id}   get lazada channel id thr api      ${input_shop_lzd}
     ${resp}    API GET thông tin hàng hóa trên sàn Lazada    ${input_shop_lzd}    ${ma_Sku_sp_san}
-    ${get_product_kv_id}    get value from json     ${resp}    $.Data..KvProductId
+    ${get_product_kv_id}    get value from json     ${resp.json()}    $.Data..KvProductId
     ${data_str}    Set Variable     {"ChannelId":${get_channel_id},"KvProductId":${get_product_kv_id}[0],"ChannelProductId":${get_item_id}}
     Log    ${data_str}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;

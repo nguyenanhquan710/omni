@@ -528,3 +528,54 @@ Get item information via shopee api
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
+
+API GET thông tin hàng hóa trên sàn Shopee
+    [Arguments]     ${shopee_shop}     ${sku_sp_san}      # có thể truyền tên HH hoặc mã ID sản phẩm
+    ${ChannelId}     get shopee channel id and identitykey id thr api     ${shopee_shop}
+    ${ChannelId}    set variable     ${ChannelId}[0]
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
+    ${path}          catenate    /omnichannel/getproductbychannelid?ChannelId=${ChannelId}&BranchId=${BRANCH_ID}&channelType=1&%24top=20&%24skip=0&ItemSku=${sku_sp_san}
+    Create Session    API    ${API_URL}    headers=${headers}    verify=True
+    ${response}=     get Request    API    ${path}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
+API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee
+    [Arguments]     ${ma_Sku_sp_san}      ${ma_hh_KV}
+    ${ChannelId}     get shopee channel id and identitykey id thr api     ${shopee_shop}
+    ${ChannelId}    set variable     ${ChannelId}[0]
+    ${get_map_id}   ${get_item_id}    ${get_parent_item_id}   ${get_item_sku}    get map id, item id, parent item id in shopee by item id thr api    ${shopee_shop}    ${ma_Sku_sp_san}
+    ${response}    API GET thông tin hàng hóa trên sàn Shopee      ${shopee_shop}    ${ma_Sku_sp_san}
+    ${ten_sp_tren_san}    get value from json      ${response.json()}    $.Data..ItemName
+    ${ItemId}    get value from json      ${response.json()}    $.Data..ItemId
+    ${ten_sp_tren_san}    set variable     ${ten_sp_tren_san}[0]
+    ${ItemId}      set variable if     ${ItemId}    ${ItemId}[0]     0
+    run keyword if       '${ItemId}'=='0'    Fail    Hàng hóa trên sàn có '${ma_Sku_sp_san}' không tồn tại
+    ${retailerID}    get retailerid
+    ${kv_pr_id}    get product id     ${ma_hh_KV}
+    ${ten_hh_kv}    ${none}    get product name and price frm api     ${ma_hh_KV}
+    ${body}    catenate    {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://banhang.test-stable.shopee.vn/portal/product/${get_item_id}","Id":"${get_map_id}","ItemId":"${get_item_id}","ItemName":"Hàng đăng bán lên sàn omni","ItemSku":"${ma_Sku_sp_san}","ParentItemId":"${get_item_id}","ChannelType":2,"Type":1,"RetailerId":${retailerID},"RetailerCode":"${RETAILER_NAME}","BranchId":${branch_id},"ChannelId":${ChannelId},"IsConnected":false,"KvProductId":${kv_pr_id},"KvProductSku":"${ma_hh_KV}","ErrorMessage":"","Status":"NORMAL","isSearch":true,"productSearchParam":"${ma_hh_KV}","KvProductFullName":"${ten_hh_kv}"}}
+    log    ${body}
+    ${headers}    Create Dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json; charset=utf-8
+    Create Session    session1    ${API_URL}    headers=${headers}    verify=True
+    ${response}    post request    session1    /omnichannel/addproductandmapping    data=${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    should be equal as strings     ${response.text}    true
+
+Xóa mapping HH Shopee bằng sản phẩm trên sàn
+    [Arguments]     ${shopee_shop}     ${ma_Sku_sp_san}
+    ${ChannelId}     get shopee channel id and identitykey id thr api     ${shopee_shop}
+    ${ChannelId}    set variable     ${ChannelId}[0]
+    ${get_map_id}   ${get_item_id}    ${get_parent_item_id}   ${get_item_sku}    get map id, item id, parent item id in shopee by item id thr api    ${shopee_shop}    ${ma_Sku_sp_san}
+    ${get_product_kv_id}    get value from json     ${resp.json()}    $.Data..KvProductId
+    ${data_str}    Set Variable     {"ChannelId":${ChannelId},"KvProductId":${get_product_kv_id}[0],"ChannelProductId":${get_item_id}}
+    Log    ${data_str}
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
+    ${resp}=    Post Request    lolo     /omnichannel/deleteProductMapping   data=${data_str}    headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.json()}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200

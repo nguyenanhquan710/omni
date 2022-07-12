@@ -47,15 +47,16 @@ ${ten_hh_Kv_2055}            HH Auto mapping api 011
 Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết
     [Documentation]     Cho phép check case trùng SKU và ko trùng SKU
     [Arguments]    ${sku_sp_san}    ${ma_hh_KV}
-    ${res}    Get thông tin danh sách hàng liên kết bằng sp trên sàn            ${tiki_shop}        ${sku_sp_san}
-    ${check}    run keyword and return status      should contain               ${res.text}         KvProductSku":"${ma_hh_kv}"
-    run keyword if    '${check}'=='false'     Xóa mapping HH Tiki bằng sản phẩm trên sàn     ${tiki_shop}    ${sku_sp_san}
+    ${resp}    Get thông tin danh sách hàng liên kết bằng sp trên sàn            ${tiki_shop}        ${sku_sp_san}
+    ${check}    run keyword and return status      should contain              ${resp.text}         KvProductSku":"${ma_hh_kv}"
+    run keyword if    '${check}'=='False'     Xóa mapping HH Tiki bằng sản phẩm trên sàn     ${tiki_shop}    ${sku_sp_san}
 
 Kiểm tra chưa có liên kết hh đối với sp trên sàn
     [Arguments]    ${sku_sp_san}
-    ${res}    Get thông tin danh sách hàng liên kết bằng sp trên sàn            ${tiki_shop}        ${sku_sp_san}
-    ${check}    run keyword and return status      should contain               ${res.text}         KvProductSku":""
-    run keyword if    '${check}'=='false'     Xóa mapping HH Tiki bằng sản phẩm trên sàn     ${tiki_shop}    ${sku_sp_san}
+    ${resp}    Get thông tin danh sách hàng liên kết bằng sp trên sàn            ${tiki_shop}        ${sku_sp_san}
+    log    ${resp}
+    ${check}    run keyword and return status      should contain            ${resp.text}        "KvProductSku":""
+    run keyword if    '${check}'=='False'     Xóa mapping HH Tiki bằng sản phẩm trên sàn     ${tiki_shop}    ${sku_sp_san}
 
 Kiểm tra HH KV đã được tạo
     [Arguments]     ${ma_hh}    ${ten_hh}
