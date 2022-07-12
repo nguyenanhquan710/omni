@@ -226,11 +226,11 @@ Get map id, item id, parent item id in Shopee by item id thr API
     ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
     ${endpoint_product_shopee}      StringFormat.Format String     ${endpoint_product_shopee}    ${get_shopee_channel_id}   ${BRANCH_ID}
     ${get_resp}   Get Request and return body    ${endpoint_product_shopee}
-    ${jsonpath_item_id}     StringFormat.Format String     $..Data[?(@.ItemId=='{0}')].ItemId    ${input_ma_hh_shopee}
-    ${get_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemId=='${input_ma_hh_shopee}')].ItemId
-    ${get_map_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemId=='${input_ma_hh_shopee}')].Id
-    ${get_parent_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemId=='${input_ma_hh_shopee}')].ParentItemId
-    ${get_item_sku}      Get data from response json    ${get_resp}    $..Data[?(@.ItemId=='${input_ma_hh_shopee}')].ItemSku
+    ${jsonpath_item_id}     StringFormat.Format String     $..Data[?(@.ItemSku=='{0}')].ItemId    ${input_ma_hh_shopee}
+    ${get_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemSku=='${input_ma_hh_shopee}')].ItemId
+    ${get_map_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemSku=='${input_ma_hh_shopee}')].Id
+    ${get_parent_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemSku=='${input_ma_hh_shopee}')].ParentItemId
+    ${get_item_sku}      Get data from response json    ${get_resp}    $..Data[?(@.ItemSku=='${input_ma_hh_shopee}')].ItemSku
     Return From Keyword       ${get_map_id}   ${get_item_id}    ${get_parent_item_id}   ${get_item_sku}
 
 Get item id, parent item id and item sku in Shopee by Kv Product Sku thr API

@@ -16,7 +16,7 @@ ${ten_san_pham_tren_KV_case1}               Auto mapping hh case cho sendo
 ${ma_san_pham_tren_KV_case1}                automaphhcase1_songchet_sendo
 #case system
 ${ten_sp_tren_san_2}                        Hộp bút thỏ bông
-${SKU_sp_tren_san_2}                        37918327
+${SKU_sp_tren_san_2}                        SKU001
 ${ten_sp_tren_KV_2}                         AUTO Sendo mapping hh case 2
 ${ma_sp_tren_KV_2}                          SystemSendo 478d44sg
 
