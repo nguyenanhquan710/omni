@@ -6,7 +6,7 @@ Suite Setup        Login qua API
 *** Variables ***
 ${ma_sku_lazada}     AUTOinventoryCaseLazada
 ${ten_sp_kv}         AUTOinventoryCaseLazada
-${ma_sp_kv}          AUTOinventoryCaseLzd
+${ma_sp_kv}          AUTOinventoryCaseLazada
 
 *** Test Cases ***
 [Lazada] Đồng bộ giá bán trên Lazada

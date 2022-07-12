@@ -8,7 +8,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
 
 *** Test Cases ***
 [Shopee] Đồng bộ giá bán trên Sendo
-    [Tags]   KOL-1629  shopee   smoke   system   live    dev   api    price
+    [Tags]   KOL-1629  sendo   smoke   system   live    dev   api    price
     Lấy thông tin cấu hình thiết lập            sendo
     Bật đồng bộ giá                             sendo
     Delete product mapping Sendo thr API        ${sendo_shop}   ${ma_sp_kv_dong_bo_gia}

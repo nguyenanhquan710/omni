@@ -16,7 +16,7 @@ ${endpoint_delete_mapping}    /omnichannel/deleteProductMapping?kvuniqueparam=20
 *** Keywords ***
 Get lazada channel id thr API
     [Arguments]     ${input_shop_lazada}
-    ${jsonpath_id_lzd}    StringFormat.Format String    $..Data[?(@.Name=='{0}')].Id    ${input_shop_lazada}
+    ${jsonpath_id_lzd}    StringFormat.Format String    $..Data[?(@.Name=~'{0}')].Id    ${input_shop_lazada}
     ${get_channel_lzd_id}    Get data from API    ${endpoint_lazada}    ${jsonpath_id_lzd}
     Return From Keyword    ${get_channel_lzd_id}
 
