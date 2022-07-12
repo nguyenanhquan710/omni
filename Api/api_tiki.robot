@@ -320,7 +320,7 @@ Xóa mapping HH Tiki bằng sản phẩm trên sàn
     ${get_item_id}      Get item id in Tiki by product SKU in tiki shop thr API      ${input_shop_tiki}    ${tiki_pr_sku}
     ${get_channel_id}   Get tiki channel id thr API      ${input_shop_tiki}
     ${resp}    Get thông tin danh sách hàng liên kết bằng sp trên sàn    ${input_shop_tiki}    ${tiki_pr_sku}
-    ${get_product_kv_id}    get value from json     ${resp}    $.Data..KvProductId
+    ${get_product_kv_id}    get value from json     ${resp.json()}    $.Data..KvProductId
     ${data_str}    Set Variable     {"ChannelId":${get_channel_id},"KvProductId":${get_product_kv_id}[0],"ChannelProductId":${get_item_id}}
     Log    ${data_str}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
