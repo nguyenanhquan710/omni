@@ -9,13 +9,22 @@ ${account}                  admin
 ${password}                 123
 
 #Shopee Shop
-${ban_hang_shopee}          https://banhang.test-stable.shopee.vn/
-${shopee_shop}              Platform SANDBOX 3218 240f8e7da4611a92a8f6
-${shopee_api_endpoint}      https://partner.test-stable.shopeemobile.com
-${shopee_api_partner_id}    1004710
-${shopee_api_secret_key}    c57f4ad73458d5b0ecf006c1847ecb714e4faf45c308602031f430e801c70e09
-${shopee_api_shop_id}       2962
-${shopee_webhook_url}       https://kvpos.com:53922
+#${ban_hang_shopee}          https://banhang.test-stable.shopee.vn/
+#${shopee_shop}              Platform SANDBOX 3218 240f8e7da4611a92a8f6
+#${shopee_api_endpoint}      https://partner.test-stable.shopeemobile.com
+#${shopee_api_partner_id}    1004710
+#${shopee_api_secret_key}    c57f4ad73458d5b0ecf006c1847ecb714e4faf45c308602031f430e801c70e09
+#${shopee_api_shop_id}       2962
+#${shopee_webhook_url}       https://kvpos.com:53922
+${shopee_auth_id}           829
+
+${ban_hang_shopee}          https://banhang.shopee.vn/
+${shopee_shop}              kiotviet_test2021
+${shopee_api_endpoint}      https://partner.shopeemobile.com
+${shopee_api_partner_id}    841312
+${shopee_api_secret_key}    bd0008a4a86d7d076480ce55ab4a9319493ffb141f150dac5b5b16081d4a5d62
+${shopee_api_shop_id}       39732564
+
 
 #Lazada Shop
 ${lazada_api_endpoint}      https://api.lazada.vn/rest
@@ -28,9 +37,9 @@ ${lazada_api_shop_id}       200165964007
 
 #Tiki Shop
 ${tiki_api_endpoint}        https://api.tiki.vn
-${tiki_bearer_token}        dL38BMO9gwLFxwkHXHpMWSxLvlgyAzKUeRKYJovJzM0.aTvW_aWypWo7PS0WIxlPruR2GAJmeRSSL73y3jhZ_EU
+${tiki_bearer_token}        FSk09vdCyWP7S98ezvpMUALZ7lhYEXI6d0krhTLDFCo.3f6RMa2pnbQhjABZOmypFW1n7qiIdZzn-Rt22acD6Qs
 ${tiki_shop}                KiotViet
-
+${tiki_auth_id}             828
 #Sendo Shop
 ${sendo_api_endpoint}       https://open.sendo.vn
 ${sendo_shop_key}           4fae271f909940dcb81c570cdbc34f56

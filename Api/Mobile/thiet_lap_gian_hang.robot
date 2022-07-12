@@ -5,7 +5,7 @@ Library           String
 Library           StringFormat
 Library           BuiltIn
 Library           DateTime
-Resource          ../../../Resources/Environment_Data/Env_Product/${env}.robot
+Resource          ../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource          api_dang_nhap.robot
 *** Variables ***
 *** Keywords ***

@@ -26,7 +26,7 @@ ${lazada_shop}              QUẦN ÁO BABY
 
 #Tiki Shop
 ${tiki_api_endpoint}        https://api.tiki.vn
-${tiki_bearer_token}        dL38BMO9gwLFxwkHXHpMWSxLvlgyAzKUeRKYJovJzM0.aTvW_aWypWo7PS0WIxlPruR2GAJmeRSSL73y3jhZ_EU
+${tiki_bearer_token}        FSk09vdCyWP7S98ezvpMUALZ7lhYEXI6d0krhTLDFCo.3f6RMa2pnbQhjABZOmypFW1n7qiIdZzn-Rt22acD6Qs
 ${tiki_shop}                KiotViet
 
 #Sendo Shop
@@ -61,11 +61,10 @@ ${Product_name}                 HH Test auto 111
 ${price}                        45000
 ${CustomerId}                   90389
 ${Endpoint_mobile}              https://kvpos.com:59121
-#${id_khach_hang_test_cong_no}   1002148347
 ${CustomerName}                 KH tao auto N3fH
 ${Customer_address}             1A Yết Kiêu, Phường Trần Hưng Đạo, Hà Nội - Quận Hoàn Kiếm
 ${Customer_phone}               0994591252
-#${id_khach_hang_test_cong_no}   1002148347
+${id_khach_hang_test_cong_no}       90418
 ${SoldById}                     21108
 ${SenderMobile}                 0988777888
 ${DeliveryBy}                   30111
