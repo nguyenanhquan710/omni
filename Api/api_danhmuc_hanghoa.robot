@@ -1522,7 +1522,7 @@ Delete product thr API
     ${jsonpath_product_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_prd_code}
     ${get_product_id}    Get data from API    ${endpoint_pr}    ${jsonpath_product_id}
     ${endpoint_delete_prd}    StringFormat.Format String    ${endpoint_delete_product}    ${get_product_id}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
     ${resp1}=    Delete Request    lolo    ${endpoint_delete_prd}
     Log    ${resp1.json()}
     log    ${resp1.status_code}
@@ -2405,3 +2405,6 @@ Get list master product from product code
         Append To List    ${list_code}    ${get_master_code}
     END
     Return From Keyword    ${list_code}
+
+Tạo hàng hóa KV mapping với hàng hóa trên sàn tại danh sách hàng liên kết
+    [Arguments]

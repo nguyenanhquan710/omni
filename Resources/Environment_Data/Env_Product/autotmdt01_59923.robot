@@ -1,6 +1,6 @@
 *** Variables ***
 ${browser}                  headlesschrome
-${web_url}                  https://autotmdt01.kvpos.com:59923/man/
+${web_url}                  https://autotmdt01.kvpos.com:59923/man/#/
 ${retry}                    4
 ${retry_interval}           25s
 
@@ -9,13 +9,22 @@ ${account}                  admin
 ${password}                 123
 
 #Shopee Shop
-${ban_hang_shopee}          https://banhang.test-stable.shopee.vn/
-${shopee_shop}              Platform SANDBOX 3218 240f8e7da4611a92a8f6
-${shopee_api_endpoint}      https://partner.test-stable.shopeemobile.com
-${shopee_api_partner_id}    1004710
-${shopee_api_secret_key}    c57f4ad73458d5b0ecf006c1847ecb714e4faf45c308602031f430e801c70e09
-${shopee_api_shop_id}       2962
-${shopee_webhook_url}       https://kvpos.com:53922
+#${ban_hang_shopee}          https://banhang.test-stable.shopee.vn/
+#${shopee_shop}              Platform SANDBOX 3218 240f8e7da4611a92a8f6
+#${shopee_api_endpoint}      https://partner.test-stable.shopeemobile.com
+#${shopee_api_partner_id}    1004710
+#${shopee_api_secret_key}    c57f4ad73458d5b0ecf006c1847ecb714e4faf45c308602031f430e801c70e09
+#${shopee_api_shop_id}       2962
+#${shopee_webhook_url}       https://kvpos.com:53922
+${shopee_auth_id}           829
+
+${ban_hang_shopee}          https://banhang.shopee.vn/
+${shopee_shop}              kiotviet_test2021
+${shopee_api_endpoint}      https://partner.shopeemobile.com
+${shopee_api_partner_id}    841312
+${shopee_api_secret_key}    bd0008a4a86d7d076480ce55ab4a9319493ffb141f150dac5b5b16081d4a5d62
+${shopee_api_shop_id}       39732564
+
 
 #Lazada Shop
 ${lazada_api_endpoint}      https://api.lazada.vn/rest
@@ -28,9 +37,9 @@ ${lazada_api_shop_id}       200165964007
 
 #Tiki Shop
 ${tiki_api_endpoint}        https://api.tiki.vn
-${tiki_bearer_token}        3D_nycPYB6LupErp0roGD_rJQdJYNIjYUBhj-j-afJA.YsPmGItYUfCCBkIBjIZ292ydjn2n98OhfgSAjVtS76Y
+${tiki_bearer_token}        FSk09vdCyWP7S98ezvpMUALZ7lhYEXI6d0krhTLDFCo.3f6RMa2pnbQhjABZOmypFW1n7qiIdZzn-Rt22acD6Qs
 ${tiki_shop}                KiotViet
-
+${tiki_auth_id}             828
 #Sendo Shop
 ${sendo_api_endpoint}       https://open.sendo.vn
 ${sendo_shop_key}           4fae271f909940dcb81c570cdbc34f56
@@ -51,3 +60,8 @@ ${SALE_API_URL}             https://autotmdt01.kvpos.com:59923/api
 ${PROMO_API}                https://kvpos.com:3209/api
 ${WARRANTY_API}             https://kvpos.com:53310/api
 ${TIMESHEET_API}            https://kvpos.com:55010
+
+#Facebook Pos
+${fb_pos_bearertoken}       Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6IjJYViJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoyMDkwMiwiaWF0IjoxNjU2NDA0NTUzLCJleHAiOjE2NTg5OTY1NTMsInByZWZlcnJlZF91c2VybmFtZSI6ImFkbWluIiwicm9sZXMiOlsiVXNlciJdLCJrdnNlcyI6ImFlOTEwZjI0MzQ0YTQxMDk5ZjVkYTliMDZkMzVkNTVmIiwia3Z1aWQiOjIwOTAyLCJrdnV0eXBlIjowLCJrdnVsaW1pdCI6IkZhbHNlIiwia3Z1YWRtaW4iOiJUcnVlIiwia3Z1YWN0IjoiVHJ1ZSIsImt2dWxpbWl0dHJhbnMiOiJGYWxzZSIsImt2dXNob3dzdW0iOiJUcnVlIiwia3ZiaWQiOjI5MTEsImt2cmluZGlkIjo5LCJrdnJjb2RlIjoiYXV0b3RtZHQwMSIsImt2cmlkIjo2NjcxOTgsImt2dXJpZCI6NjY3MTk4LCJrdnJnaWQiOjEsInBlcm1zIjoiIn0.qmxob4WvuSxVfJ1O0nbanyjShoRwxsgOtPKQh6P3VOM
+${fb_pos_retailer_id}       667198
+${fb_pos_api_endpoint}      https://fb2.kvpos.com:53123

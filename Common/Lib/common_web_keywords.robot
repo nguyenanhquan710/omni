@@ -56,8 +56,8 @@ Scroll down on page
     Execute Javascript    window.scrollTo(0,document.body.scrollHeight);
 
 Wait Element And Click
-    [Arguments]    ${locator}
-    wait until element is visible    ${locator}    timeout=10s
+    [Arguments]    ${locator}   ${timeout}=10s
+    wait until element is visible    ${locator}    ${timeout}
     click element    ${locator}
 
 Wait Element And Input Text
@@ -102,7 +102,7 @@ Click element using JS
     [Documentation]    Execute JavaScript Click On Element By Xpath
     Execute JavaScript    document.evaluate("${locator}", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.click()
 
-Clear text sing JS
+Clear text using JS
     [Arguments]    ${locator}
     [Documentation]    Execute JavaScript input text On Element By Xpath
     Execute JavaScript    document.evaluate("${locator}", document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue.value=''

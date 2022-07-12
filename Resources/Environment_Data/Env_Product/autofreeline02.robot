@@ -26,7 +26,7 @@ ${lazada_shop}              QUẦN ÁO BABY
 
 #Tiki Shop
 ${tiki_api_endpoint}        https://api.tiki.vn
-${tiki_bearer_token}        e5Xawm6NCyBkeYSdt6oparxE5MjJBV1PDmlDXjCxZVQ.lo6S46JukRch3ZmPLlZTO_8H_3_ouA8YCZc16gaxg6w
+${tiki_bearer_token}        FSk09vdCyWP7S98ezvpMUALZ7lhYEXI6d0krhTLDFCo.3f6RMa2pnbQhjABZOmypFW1n7qiIdZzn-Rt22acD6Qs
 ${tiki_shop}                KiotViet
 
 #Sendo Shop
@@ -48,3 +48,24 @@ ${SALE_API_URL}             https://autofreeline02.kvpos.com:59921
 ${PROMO_API}                https://kvpos.com:59921/api
 ${WARRANTY_API}             https://kvpos.com:59921/api
 ${TIMESHEET_API}            https://kvpos.com:59921
+
+#Mobile
+${User_Name}                    admin
+${pass_word}                    123
+${Retailer}                     autofreeline02
+${BranchId}                     3040
+${RetailerId}                   667336
+${ProductCode}                  SP3534711
+${ProductId}                    63744
+${Product_name}                 HH Test auto 111
+${price}                        45000
+${CustomerId}                   90389
+${Endpoint_mobile}              https://kvpos.com:59121
+${CustomerName}                 KH tao auto N3fH
+${Customer_address}             1A Yết Kiêu, Phường Trần Hưng Đạo, Hà Nội - Quận Hoàn Kiếm
+${Customer_phone}               0994591252
+${id_khach_hang_test_cong_no}       90418
+${SoldById}                     21108
+${SenderMobile}                 0988777888
+${DeliveryBy}                   30111
+${Endpoint_kiotapi}             https://k8s.kvpos.com:53025

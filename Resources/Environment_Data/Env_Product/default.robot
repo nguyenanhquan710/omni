@@ -1,6 +1,6 @@
 *** Variables ***
 ${browser}                  chrome
-${web_url}                  https://xteamtestauto01.kiotviet.vn/man/
+${web_url}                  https://xteamtestauto01.kiotviet.vn/man/#/
 ${retry}                    4
 ${retry_interval}           25s
 
@@ -23,10 +23,11 @@ ${lazada_app_key}           101343
 ${lazada_sign_method}       sha256
 ${lazada_secret_key}        fq3PbbVkM8dGjPTUewuTBRCWAlO1yuql
 ${lazada_shop}              QUẦN ÁO BABY
+${lazada_auth_id}           830
 
 #Tiki Shop
 ${tiki_api_endpoint}        https://api.tiki.vn
-${tiki_bearer_token}        e5Xawm6NCyBkeYSdt6oparxE5MjJBV1PDmlDXjCxZVQ.lo6S46JukRch3ZmPLlZTO_8H_3_ouA8YCZc16gaxg6w
+${tiki_bearer_token}        FSk09vdCyWP7S98ezvpMUALZ7lhYEXI6d0krhTLDFCo.3f6RMa2pnbQhjABZOmypFW1n7qiIdZzn-Rt22acD6Qs
 ${tiki_shop}                KiotViet
 
 #Sendo Shop

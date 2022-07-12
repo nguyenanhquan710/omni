@@ -1,6 +1,6 @@
 *** Variables ***
 ${browser}                  headlesschrome
-${web_url}                  https://xteamtestauto01.kiotviet.vn/man/
+${web_url}                  https://xteamtestauto01.kiotviet.vn/man/#/
 ${retry}                    4
 ${retry_interval}           25s
 
@@ -23,10 +23,11 @@ ${lazada_app_key}           101343
 ${lazada_sign_method}       sha256
 ${lazada_secret_key}        fq3PbbVkM8dGjPTUewuTBRCWAlO1yuql
 ${lazada_shop}              QUẦN ÁO BABY
+${lazada_auth_id}           830
 
 #Tiki Shop
 ${tiki_api_endpoint}        https://api.tiki.vn
-${tiki_bearer_token}        e5Xawm6NCyBkeYSdt6oparxE5MjJBV1PDmlDXjCxZVQ.lo6S46JukRch3ZmPLlZTO_8H_3_ouA8YCZc16gaxg6w
+${tiki_bearer_token}        FSk09vdCyWP7S98ezvpMUALZ7lhYEXI6d0krhTLDFCo.3f6RMa2pnbQhjABZOmypFW1n7qiIdZzn-Rt22acD6Qs
 ${tiki_shop}                KiotViet
 
 #Sendo Shop
@@ -36,7 +37,7 @@ ${sendo_secret_key}         1d16c82e0ad94938ba5f31d2c49ae051
 ${sendo_shop}               KiotvietTest
 
 #Api
-${API_URL}                  https://xteamtestauto01.kiotviet.vn/api
+${API_URL}                  https://xteamtestauto01.kiotviet.vn/api     #https://api-man.kiotviet.vn/api
 ${BRANCH_ID}                1306000
 ${LATESTBRANCH}             LatestBranch_1139555_1310980
 ${URL}                      https://xteamtestauto01.kiotviet.vn
@@ -48,3 +49,7 @@ ${SALE_API_URL}             https://sale.kiotapi.com/api
 ${PROMO_API}                https://kvpos.com:3209/api
 ${WARRANTY_API}             https://kvpos.com:53310/api
 ${TIMESHEET_API}            https://kvpos.com:55010
+
+${fb_pos_bearertoken}       Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6IndYYSJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxMzEwOTgwLCJpYXQiOjE2NTY2NDE3NjQsImV4cCI6MTY1OTA2MDk2NCwicHJlZmVycmVkX3VzZXJuYW1lIjoiYWRtaW4iLCJyb2xlcyI6WyJVc2VyIl0sImt2c2VzIjoiZmE4OGUwMzBlNzM4NDViOWJmYzk2MzgyNmE2ODgyOWQiLCJrdnVpZCI6MTMxMDk4MCwia3Z1dHlwZSI6MCwia3Z1bGltaXQiOiJGYWxzZSIsImt2dWFkbWluIjoiVHJ1ZSIsImt2dWFjdCI6IlRydWUiLCJrdnVsaW1pdHRyYW5zIjoiRmFsc2UiLCJrdnVzaG93c3VtIjoiVHJ1ZSIsImt2YmlkIjoxMzA2MDAwLCJrdnJpbmRpZCI6OSwia3ZyY29kZSI6Inh0ZWFtdGVzdGF1dG8wMSIsImt2cmlkIjoxMTM5NTU1LCJrdnVyaWQiOjExMzk1NTUsImt2cmdpZCI6MzYsInBlcm1zIjoiIn0.ZnniOWlYZCORnaKlMa065D80qlQ9oLQ9baxbhoUNywtNA0UGPHYOuDPqp0MHt_wzxUPaCSNVAtDy2LhQU34HZOUYCQ2kcC8QNoHoFn577rdrWtAadx_cmjQSzrYryx26RGBcu9k-DktgH5nWE4bmR5D-dsLxWaEcBJibf37eqOdKWSvuxwczQow5kB7l4aAT2U8HtnXKkGoO8A7YocbuJ0x2tAtMOjvY4XSBgt7kf0ytecZX93cwaYsn3JZanHSalyDmNSFmxBXhQq2SiJZfEdOAL2tsyzlGwMYP10aFXycoQux2FuA5NOtpOHkiJFabzERMLoXGO1Mtm_EmgRv1Jw
+${fb_pos_retailer_id}       1139555
+${fb_pos_api_endpoint}      https://fbc.kiotapi.com

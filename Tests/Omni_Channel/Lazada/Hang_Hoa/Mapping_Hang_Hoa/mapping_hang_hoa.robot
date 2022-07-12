@@ -6,6 +6,8 @@ Resource           ../../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
 Resource           ../../../../../Common/Lib/common_keywords.robot
 Resource           ../../../../../Api/api_access.robot
 Resource           ../../../../../Api/api_danhmuc_hanghoa.robot
+Resource           ../../../../../Api/api_thietlap.robot
+Resource           ../../../../../Api/import.robot
 
 Suite Setup           Get BearerToken as suite variable    admin
 Test Setup            Check test run condition
@@ -83,6 +85,9 @@ ${ma_sp_tren_KV_2}                          Systemlazada478d4
 
 [Lazada] Thêm hàng hoá trên popup Danh sách hàng liên kết
     [Tags]    omni   mapping   KOL-2044   lazada    system    live   dev
+    Login qua API
+    Lấy thông tin cấu hình thiết lập                                        lazada
+    Tùy chỉnh đồng bộ mapping hàng hóa                                      lazada              auto_mapping_product=${False}
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV                  ${ten_sp_tren_san_2}
@@ -102,7 +107,6 @@ Tạo hàng hoá trên KV chạy lần đầu trên môi trường mới
     [Template]    Tạo hàng hoá KV trên trang Danh mục qua API
     ${ma_san_pham_tren_KV_case1}    ${ten_san_pham_tren_KV_case1}     auto_test    20000    10000    999
     ${ma_sp_tren_KV_2}              ${ten_sp_tren_KV_2}               auto_test    20000    10000    999
-
 *** Keywords ***
 Kiểm tra liên kết hh trên Danh sách hàng liên kết
     [Arguments]     @{check_list}
@@ -154,3 +158,8 @@ Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết
         exit for loop if    '${check}'=='True'
     END
     run keyword if    '${check}'=='False'    Fail    Hàng hoá trên sàn chưa liên kết với hàng hoá KiotViet
+
+Login qua API
+    Get BearerToken as suite variable    admin
+    ${channel_id}     Get lazada channel id thr API    ${lazada_shop}
+    set suite variable    ${channel_id}     ${channel_id}

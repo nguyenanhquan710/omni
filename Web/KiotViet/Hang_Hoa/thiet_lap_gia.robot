@@ -221,7 +221,7 @@ Lưu thông tin sửa bảng giá
     wait until element is not visible    ${button_luu_bang_gia}
 
 *** Variables ***
-${url_thiet_lap_gia}                ${web_url}/#/PriceBook
+${url_thiet_lap_gia}                ${web_url}PriceBook
 ${input_tim_kiem_hh}                //input[@placeholder="Tìm kiếm tên hàng"]
 ${label_input_gia_popup}            //label[@class="control-label ng-binding"]
 ${input_them_bo_loc_pricebook}      //input[contains(@aria-owns,'multiselectPriceBooks')]

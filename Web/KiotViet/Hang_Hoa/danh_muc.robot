@@ -31,7 +31,7 @@ Tìm kiếm hàng hoá trên trang danh mục hàng hoá
     [Documentation]   tìm theo tên hàng hoá hoặc mã hàng hoá, NOTE: nên tìm bằng mã sản phẩm để cho 1 kết quả duy nhất
     [Arguments]    ${ten_san_pham}
     wait until page finish loading
-    wait element and input text    ${textbox_tim_kiem_hang_hoa}     ${ten_san_pham}
+    press keys    ${textbox_tim_kiem_hang_hoa}     ${ten_san_pham}
     press keys    ${textbox_tim_kiem_hang_hoa}    ENTER
     wait until page finish loading
     ${check}    run keyword and return status    wait until element is visible    //strong[@class='ng-binding'][.='${ten_san_pham}'] | //h3[@class='title ng-binding'][text()='${ten_san_pham}']    timeout=10s
@@ -240,7 +240,7 @@ Chọn tên shop shopee để xuất file
     [Arguments]    ${shopee_shop}
     mouse over    ${dropdown_list_gian_hang}
     wait element and click    ${dropdown_list_gian_hang}
-    wait until element is visible    //li[@role='option' and .='${shopee_shop}']
+    run keyword and ignore error      wait until element is visible    //li[@role='option' and .='${shopee_shop}']
     click element using js     //li[@role='option' and .='${shopee_shop}']
 
 Chọn bảng giá để xuất file
@@ -309,7 +309,7 @@ Check export hàng hóa không thuộc bảng giá được chọn
 *** Variables ***
 ${gia_ban_cua_san_pham}                 //label[text()='Giá bán:']/following-sibling::div
 ${select_box_chon_hang_hoa}             //tr[@class="k-alt k-master-row ng-scope k-master-state"]//label[@class="quickaction_chk dpb has-pretty-child"]
-${url_hang_hoa_danh_muc}                ${web_url}/#/Products
+${url_hang_hoa_danh_muc}                ${web_url}Products
 ${textbox_ten_hh_len_san}               //input[@ng-model='vm.productPushChannel.name']
 ${button_luu_va_dang_ban}               //a[@ng-enter='vm.saveAndPush()' and text()='Lưu và đăng bán']
 ${label_upload_image}                   //*[@id='file-upload']
@@ -328,7 +328,7 @@ ${label_msg}                            //div[@class='toast-message']
 ${button_cap_nhat_hh_luu}               //a[@ng-enter='SaveProduct()']
 ${button_cap_nhat_hh}                   //*[@id='tabstrip-1']/div[2]/a[.=' Cập nhật']
 ${textbox_sua_hh_ma_hang}               //input[@kv-valid-special-chars='Mã hàng']
-${textbox_tim_kiem_hang_hoa}            //input[@placeholder='Theo mã, tên hàng' and @ng-model='filterQuickSearch'] | //input[@placeholder='Tìm kiếm theo item ID, mã hàng, tên hàng']
+${textbox_tim_kiem_hang_hoa}            //div[input[@placeholder='Theo mã, tên hàng' and @ng-model='filterQuickSearch']] | //input[@placeholder='Tìm kiếm theo item ID, mã hàng, tên hàng']
 ${radio_chon_lien_ket_kenh_ban}         //h3[@class='leftTitle cursor']/following-sibling::aside//label[.='{}']    #chọn loại hàng goá trên liên kết kênh bán
 ${menu_lien_ket_kenh_ban_box}           //article[@ng-show='channelTypes.length > 0']
 ${table_danh_sach_hang_hoa}             //*[@id='products']
