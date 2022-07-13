@@ -34,7 +34,26 @@ ${sku_sp_san_2048}                     shopee10003l1
     Tạo hàng hoá KV trên trang Danh mục qua API                         AT2050themHH02shopee      HH KV shopee 2050 thêm HH trên pp DSLK    auto_test   66000    50000    9000
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee            SP9555559057         AT2050themHH02shopee
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết      SP9555559057         AT2050themHH02shopee
+
+[Shopee] Liên kết sản phẩm Y tới sản phẩm X đã có liên kết hh với KV
+    [Documentation]    Sản phẩm X (trên sàn) đã có kết nối với 1 sản phẩm Z (trên KV)
+                    ...      Kết nối thêm sản phẩm Y (trên KV) tới sản phẩm X (trên sàn)
+                    ...     EXPECT: Kết nối được sản phẩm X -> Y, sản phẩm X có 2 kết nối với sản phẩm KV
+
+    [Tags]       KOL-2051       shopee   system    live    dev    quick   api    mapping
+    Kiểm tra HH KV đã được tạo                           AT20511vsNshopee     HH KV Shopee 2051 LK 1 vs N 4784 lần 1
+    Kiểm tra HH KV đã được tạo                           AT20511vsNlan2222     HH KV Shopee 2051 LK 1 vs N 4784 AT20511vsNlan2222
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee            SP9555561119         AT20511vsNshopee
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee            SP9555561119         AT20511vsNlan2222
+    Check liên kết 1 - N giữa SP sàn và KV                              SP9555561119        AT20511vsNlan2222       AT20511vsNshopee
 *** Keywords ***
+Check liên kết 1 - N giữa SP sàn và KV
+    [Arguments]     ${sku_sp_san}    @{list_check}
+    ${resp}    API GET thông tin hàng hóa trên sàn Shopee           ${shopee_shop}        ${sku_sp_san}
+    FOR    ${i}    IN    @{list_check}
+        should contain              ${resp.text}         KvProductSku":"${i}"
+    END
+
 Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết
     [Documentation]     Cho phép check case trùng SKU và ko trùng SKU
     [Arguments]    ${sku_sp_san}    ${ma_hh_KV}

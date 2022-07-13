@@ -26,7 +26,7 @@ ${ten_hh_Kv_2055}            HH Auto mapping api 011
     [Setup]     Kiểm tra HH KV đã được tạo                              ${ma_hh_kv_2055}        ${ten_hh_Kv_2055}
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                    ${sku_sp_san_2055}
     API Mapping hàng hóa tại tab liên kết kênh bán Tiki                      ${ma_hh_kv_2055}        ${sku_sp_san_2055}
-    Get thông tin danh sách hàng liên kết bằng sp trên sàn              ${tiki_shop}            ${sku_sp_san_2055}
+    API GET thông tin hàng hóa trên sàn Tiki              ${tiki_shop}            ${sku_sp_san_2055}
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết      ${sku_sp_san_2055}      ${ma_hh_kv_2055}
     [Teardown]     Xóa mapping HH Tiki bằng sản phẩm trên sàn           ${tiki_shop}            ${sku_sp_san_2055}
 
@@ -38,21 +38,24 @@ ${ten_hh_Kv_2055}            HH Auto mapping api 011
     Kiểm tra chưa có liên kết hh đối với sp trên sàn            ${sku_sp_san_2055}
 
 [Tiki] Thêm hàng hoá trên popup Danh sách hàng liên kết
-#    [Tags]      KOL-2054
-    Kiểm tra chưa có liên kết hh đối với sp trên sàn                    ${sku_sp_san_2055}
-    ######## đang lỗi
-
+    [Tags]       KOL-2054       tiki   system    live    dev    quick   api    mapping
+    [Setup]    run keyword and ignore error             Delete product thr API              AT2054themHH334TIKI
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                                        TMDT02
+    Tạo hàng hoá KV trên trang Danh mục qua API                         AT2054themHH334TIKI      HH KV TIKI 2054 thêm HH trên pp DSLK    auto_test   66000    50000    9000
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Tiki            TMDT02         AT2054themHH334TIKI
+    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết      TMDT02         AT2054themHH334TIKI
+    [Teardown]     run keyword and ignore error             Delete product thr API              AT2054themHH334TIKI
 
 *** Keywords ***
 Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết
     [Documentation]     Cho phép check case trùng SKU và ko trùng SKU
     [Arguments]    ${sku_sp_san}    ${ma_hh_KV}
-    ${resp}    Get thông tin danh sách hàng liên kết bằng sp trên sàn            ${tiki_shop}        ${sku_sp_san}
+    ${resp}    API GET thông tin hàng hóa trên sàn Tiki            ${tiki_shop}        ${sku_sp_san}
     ${check}    run keyword and return status      should contain              ${resp.text}         KvProductSku":"${ma_hh_kv}"
 
 Kiểm tra chưa có liên kết hh đối với sp trên sàn
     [Arguments]    ${sku_sp_san}
-    ${resp}    Get thông tin danh sách hàng liên kết bằng sp trên sàn            ${tiki_shop}        ${sku_sp_san}
+    ${resp}    API GET thông tin hàng hóa trên sàn Tiki            ${tiki_shop}        ${sku_sp_san}
     log    ${resp}
     ${check}    run keyword and return status      should contain            ${resp.text}        "KvProductSku":""
     run keyword if    '${check}'=='False'     Xóa mapping HH Tiki bằng sản phẩm trên sàn     ${tiki_shop}    ${sku_sp_san}

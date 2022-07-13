@@ -542,6 +542,7 @@ API GET thông tin hàng hóa trên sàn Shopee
     [Return]    ${response}
 
 API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee
+    [Documentation]    ADD mapping hàng hóa tại danh sách hàng liên kết
     [Arguments]     ${ma_Sku_sp_san}      ${ma_hh_KV}
     ${ChannelId}     get shopee channel id and identitykey id thr api     ${shopee_shop}
     ${ChannelId}    set variable     ${ChannelId}[0]
