@@ -22,6 +22,7 @@ def start_chrome_browser(url):
     options = webdriver.ChromeOptions()
     options.add_experimental_option('excludeSwitches', ['enable-logging'])
     options.add_argument("--start-maximized")
+    options.add_argument('--disable-site-isolation-trials')
     options.add_argument("--ignore-certificate-errors")
     prefs = {'download.default_directory': 'C:\\auto_download', 'credentials_enable_service': False,
              'profile': {'password_manager_enabled': False}, "profile.default_content_setting_values.notifications": 2}
