@@ -231,7 +231,7 @@ Get map id, item id, parent item id in Shopee by item id thr API
     ${get_map_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemId=='${input_ma_hh_shopee}')].Id
     ${get_parent_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemId=='${input_ma_hh_shopee}')].ParentItemId
     ${get_item_sku}      Get data from response json    ${get_resp}    $..Data[?(@.ItemId=='${input_ma_hh_shopee}')].ItemSku
-    Return From Keyword       ${get_map_id}   ${get_item_id}    ${get_parent_item_id}   ${get_item_sku}
+    [Return]      ${get_map_id}   ${get_item_id}    ${get_parent_item_id}   ${get_item_sku}
 
 Get item id, parent item id and item sku in Shopee by Kv Product Sku thr API
     [Arguments]     ${input_shopee}    ${input_product}
@@ -557,7 +557,7 @@ API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee
     ${ten_hh_kv}    ${none}    get product name and price frm api     ${ma_hh_KV}
     ${body}    catenate    {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://banhang.test-stable.shopee.vn/portal/product/${get_item_id}","Id":"${get_map_id}","ItemId":"${get_item_id}","ItemName":"Hàng đăng bán lên sàn omni","ItemSku":"${ma_Sku_sp_san}","ParentItemId":"${get_item_id}","ChannelType":2,"Type":1,"RetailerId":${retailerID},"RetailerCode":"${RETAILER_NAME}","BranchId":${branch_id},"ChannelId":${ChannelId},"IsConnected":false,"KvProductId":${kv_pr_id},"KvProductSku":"${ma_hh_KV}","ErrorMessage":"","Status":"NORMAL","isSearch":true,"productSearchParam":"${ma_hh_KV}","KvProductFullName":"${ten_hh_kv}"}}
     log    ${body}
-    ${headers}    Create Dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json; charset=utf-8
+    ${headers}    Create Dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json
     Create Session    session1    ${API_URL}    headers=${headers}    verify=True
     ${response}    post request    session1    /omnichannel/addproductandmapping    data=${body}
     log    ${response.text}

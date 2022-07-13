@@ -390,6 +390,7 @@ API GET thông tin hàng hóa trên sàn Lazada
     [Return]    ${response}
 
 API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada
+    [Documentation]     Mapping hàng hóa trên popup danh sách hàng liên kết
     [Arguments]     ${ma_Sku_sp_san}      ${ma_hh_KV}
     ${ChannelId}     get lazada channel id thr api     ${lazada_shop}
     ${get_item_id}    ${get_map_id}    Get id and item id in Lazada by item sku thr API    ${lazada_shop}    ${ma_Sku_sp_san}
@@ -417,7 +418,7 @@ Xóa mapping HH Lazada bằng sản phẩm trên sàn
     ${get_channel_id}   get lazada channel id thr api      ${input_shop_lzd}
     ${resp}    API GET thông tin hàng hóa trên sàn Lazada    ${input_shop_lzd}    ${ma_Sku_sp_san}
     ${get_product_kv_id}    get value from json     ${resp.json()}    $.Data..KvProductId
-    ${data_str}    Set Variable     {"ChannelId":${get_channel_id},"KvProductId":${get_product_kv_id}[0],"ChannelProductId":${get_item_id}}
+    ${data_str}    Set Variable     {"ChannelId":${get_channel_id},"KvProductId":${get_product_kv_id}[0],"ChannelProductId":${get_item_id}[0]}
     Log    ${data_str}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
