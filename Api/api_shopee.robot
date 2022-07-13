@@ -222,15 +222,15 @@ Get map id, item id, parent item id in Shopee by item sku thr API
     Return From Keyword       ${get_map_id}   ${get_item_id}    ${get_parent_item_id}
 
 Get map id, item id, parent item id in Shopee by item id thr API
-    [Arguments]     ${input_shopee}    ${input_ma_hh_shopee}
+    [Arguments]     ${input_shopee}    ${item_id}
     ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
     ${endpoint_product_shopee}      StringFormat.Format String     ${endpoint_product_shopee}    ${get_shopee_channel_id}   ${BRANCH_ID}
     ${get_resp}   Get Request and return body    ${endpoint_product_shopee}
-    ${jsonpath_item_id}     StringFormat.Format String     $..Data[?(@.ItemId=='{0}')].ItemId    ${input_ma_hh_shopee}
-    ${get_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemId=='${input_ma_hh_shopee}')].ItemId
-    ${get_map_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemId=='${input_ma_hh_shopee}')].Id
-    ${get_parent_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemId=='${input_ma_hh_shopee}')].ParentItemId
-    ${get_item_sku}      Get data from response json    ${get_resp}    $..Data[?(@.ItemId=='${input_ma_hh_shopee}')].ItemSku
+    ${jsonpath_item_id}     StringFormat.Format String     $..Data[?(@.ItemId=='{0}')].ItemId    ${item_id}
+    ${get_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemId=='${item_id}')].ItemId
+    ${get_map_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemId=='${item_id}')].Id
+    ${get_parent_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemId=='${item_id}')].ParentItemId
+    ${get_item_sku}      Get data from response json    ${get_resp}    $..Data[?(@.ItemId=='${item_id}')].ItemSku
     [Return]      ${get_map_id}   ${get_item_id}    ${get_parent_item_id}   ${get_item_sku}
 
 Get item id, parent item id and item sku in Shopee by Kv Product Sku thr API
@@ -545,7 +545,7 @@ API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee
     [Arguments]     ${ma_Sku_sp_san}      ${ma_hh_KV}
     ${ChannelId}     get shopee channel id and identitykey id thr api     ${shopee_shop}
     ${ChannelId}    set variable     ${ChannelId}[0]
-    ${get_map_id}   ${get_item_id}    ${get_parent_item_id}   ${get_item_sku}    get map id, item id, parent item id in shopee by item id thr api    ${shopee_shop}    ${ma_Sku_sp_san}
+    ${get_map_id}   ${get_item_id}    ${get_parent_item_id}    Get map id, item id, parent item id in Shopee by item sku thr API    ${shopee_shop}    ${ma_Sku_sp_san}
     ${response}    API GET thông tin hàng hóa trên sàn Shopee      ${shopee_shop}    ${ma_Sku_sp_san}
     ${ten_sp_tren_san}    get value from json      ${response.json()}    $.Data..ItemName
     ${ItemId}    get value from json      ${response.json()}    $.Data..ItemId
