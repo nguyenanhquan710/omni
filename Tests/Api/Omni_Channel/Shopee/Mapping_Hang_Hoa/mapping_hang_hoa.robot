@@ -74,6 +74,7 @@ ${ma_sp_B_tren_KV_2}                   automaphhcase1vsNSKU1234
                 ...
                 ...    Expect: 1: 1: Hệ thống không tự động mapping những sản phẩm trên sàn có SKU trùng mã hàng trên KV .
     [Tags]    omni    KOL-2052   shopee    live   dev   api    system    mapping
+    [Setup]     run keyword and ignore error     Delete product thr API      shopee1vsnSKU1234
     Lấy thông tin cấu hình thiết lập                                shopee
     Tùy chỉnh đồng bộ mapping hàng hóa                              Shopee              auto_mapping_product=${False}
     Tạo hàng hoá KV trên trang Danh mục qua API     shopee1vsnSKU1234    sản phẩm test trùng sku    auto_test   66000    50000    9000
