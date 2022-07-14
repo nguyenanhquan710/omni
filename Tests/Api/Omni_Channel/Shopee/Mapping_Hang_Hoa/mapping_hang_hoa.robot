@@ -40,7 +40,7 @@ ${sku_sp_san_2048}                     shopee10003l1
                     ...      Kết nối thêm sản phẩm Y (trên KV) tới sản phẩm X (trên sàn)
                     ...     EXPECT: Kết nối được sản phẩm X -> Y, sản phẩm X có 2 kết nối với sản phẩm KV
 
-    [Tags]       KOL-2051       shopee   system    live    dev    quick   api    mapping
+#    [Tags]       KOL-2051       shopee   system    live    dev    quick   api    mapping
     Kiểm tra HH KV đã được tạo                           AT20511vsNshopee     HH KV Shopee 2051 LK 1 vs N 4784 lần 1
     Kiểm tra HH KV đã được tạo                           AT20511vsNlan2222     HH KV Shopee 2051 LK 1 vs N 4784 AT20511vsNlan2222
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee            SP9555561119         AT20511vsNshopee

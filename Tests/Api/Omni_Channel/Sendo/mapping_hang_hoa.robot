@@ -7,6 +7,7 @@ Suite Setup        Login qua API
 [Sendo] Xoá hàng hoá KV có liên kết với sàn TMĐT
     [Tags]     KOL-2045  sendo    system    live    dev    quick   api    mapping
     [Setup]    Kiểm tra HH KV đã được tạo                               auto2045APIsendo                HH KV Sendo 2045 Xóa hh KV có lk sàn
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                    SKJSOIR
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Sendo             SKJSOIR                         auto2045APIsendo
     delete product thr api                                              auto2045APIsendo
     Kiểm tra hh KV đã bị xóa với hàng trên sàn tại danh sách hàng liên kết              SKJSOIR         auto2045APIsendo

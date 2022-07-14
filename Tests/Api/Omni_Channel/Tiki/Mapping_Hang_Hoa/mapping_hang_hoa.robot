@@ -33,6 +33,7 @@ ${ten_hh_Kv_2055}            HH Auto mapping api 011
 [tiki] Xoá hàng hoá KV có liên kết với sàn TMĐT
     [Tags]     KOL-2041     tiki   system    live    dev    quick   api    mapping
     [Setup]    Kiểm tra HH KV đã được tạo                    auto2041APITIKI     HH KV tIKI 2041 Xóa hh KV có lk sàn
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                    ${sku_sp_san_2055}
     API Mapping hàng hóa tại tab liên kết kênh bán Tiki      auto2041APITIKI    ${sku_sp_san_2055}
     delete product thr api                                   auto2041APITIKI
     Kiểm tra chưa có liên kết hh đối với sp trên sàn            ${sku_sp_san_2055}

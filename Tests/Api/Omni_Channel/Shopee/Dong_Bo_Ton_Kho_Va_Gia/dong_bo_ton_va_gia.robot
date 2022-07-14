@@ -23,6 +23,9 @@ ${ma_sp_kv}          SP3534596
     Thay đổi tồn của sản phẩm                   ${ma_sp_kv}
     Kiểm tra đồng bộ tồn kho trên Shopee thông qua API
 
+[Shopee] Đồng bộ tồn và giá sau khi xóa và thêm mới kết nối gian hàng
+    [Tags]      KOL-8628    shopee    system    live   dev   quick   api    inventory
+
 *** Keywords ***
 Login qua API
     Get BearerToken as suite variable    admin

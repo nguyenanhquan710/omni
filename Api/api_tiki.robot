@@ -2,6 +2,7 @@
 Resource          api_access.robot
 Resource          api_danhmuc_hanghoa.robot
 Library           DateTime
+Resource          ../Api/api_thietlap.robot
 
 *** Variables ***
 ${mockapi_tiki}   https://kvpos.com:55023
@@ -316,7 +317,10 @@ API Mapping hàng hóa tại tab liên kết kênh bán Tiki
     should contain     ${response.text}     "ProductKvSku":"${ma_hh_KV}"
 
 Xóa mapping HH Tiki bằng sản phẩm trên sàn
+    [Documentation]     CHÚ Ý SAU kyeword này sẽ tắt tự động mapping hh, vì không tắt mapping hh không xóa được mapping hh nếu trừng SKU
     [Arguments]     ${input_shop_tiki}     ${tiki_pr_sku}
+    Lấy thông tin cấu hình thiết lập                                tiki
+    Tùy chỉnh đồng bộ mapping hàng hóa                              tiki              auto_mapping_product=${False}
     ${get_item_id}      Get item id in Tiki by product SKU in tiki shop thr API      ${input_shop_tiki}    ${tiki_pr_sku}
     ${get_channel_id}   Get tiki channel id thr API      ${input_shop_tiki}
     ${resp}    API GET thông tin hàng hóa trên sàn Tiki    ${input_shop_tiki}    ${tiki_pr_sku}

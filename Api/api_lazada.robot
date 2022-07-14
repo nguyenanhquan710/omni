@@ -3,6 +3,7 @@ Resource          api_access.robot
 Resource          api_danhmuc_hanghoa.robot
 Library           DateTime
 Library           ../Common/Lib/authorize.py
+Resource          ../Api/api_thietlap.robot
 
 *** Variables ***
 ${endpoint_lazada}      /lazadas
@@ -413,7 +414,10 @@ API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada
     should be equal as strings     ${response.text}    true
 
 Xóa mapping HH Lazada bằng sản phẩm trên sàn
+    [Documentation]     CHÚ Ý SAU kyeword này sẽ tắt tự động mapping hh, vì không tắt mapping hh không xóa được mapping hh nếu trừng SKU
     [Arguments]     ${input_shop_lzd}     ${ma_Sku_sp_san}
+    Lấy thông tin cấu hình thiết lập                                lazada
+    Tùy chỉnh đồng bộ mapping hàng hóa                              lazada              auto_mapping_product=${False}
     ${get_item_id}      Get id and item id in Lazada by item sku thr API    ${input_shop_lzd}    ${ma_Sku_sp_san}
     ${get_channel_id}   get lazada channel id thr api      ${input_shop_lzd}
     ${resp}    API GET thông tin hàng hóa trên sàn Lazada    ${input_shop_lzd}    ${ma_Sku_sp_san}

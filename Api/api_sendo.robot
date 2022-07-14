@@ -2,6 +2,7 @@
 Resource          api_access.robot
 Resource          api_danhmuc_hanghoa.robot
 Library           DateTime
+Resource          ../Api/api_thietlap.robot
 
 *** Variables ***
 ${endpoint_sendo}     /sendos
@@ -47,7 +48,10 @@ API GET thông tin hàng hóa trên sàn Sendo
     [Return]    ${response}
 
 Xóa mapping HH Sendo bằng sản phẩm trên sàn
+    [Documentation]     CHÚ Ý SAU kyeword này sẽ tắt tự động mapping hh, vì không tắt mapping hh không xóa được mapping hh nếu trừng SKU
     [Arguments]     ${input_shop_sendo}     ${ma_Sku_sp_san}
+    Lấy thông tin cấu hình thiết lập                                sendo
+    Tùy chỉnh đồng bộ mapping hàng hóa                              sendo              auto_mapping_product=${False}
     ${get_item_id}      ${none}    Get item id and parent item id in Sendo by product code thr API    ${input_shop_sendo}    ${ma_Sku_sp_san}
     ${get_channel_id}   get sendo channel id thr api     ${input_shop_sendo}
     ${resp}    API GET thông tin hàng hóa trên sàn Sendo    ${input_shop_sendo}    ${ma_Sku_sp_san}
