@@ -1,0 +1,39 @@
+*** Settings ***
+Resource    ../../../../../Api/import.robot
+Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
+
+Suite Setup        Login qua API
+
+*** Variables ***
+${ma_sp_kv}           TIKTOKMAP
+${ten_sp_kv}          AUTO mapping TIKTOK
+${ten_nhom}           auto_test
+
+*** Test Cases ***
+[Tiktok] Tạo hàng hóa mới trên KV và Tự động mapping hàng hoá nếu trùng SKU
+    [Documentation]   Thêm mới hàng hóa A ở KV trùng SKU SP B trên sàn tiktok  => TỰ ĐỘNG LIÊN KẾT SP B TRÊN SÀN VỚI SP A TRÊN KV
+    [Tags]      KOL-7929
+    Lấy thông tin cấu hình thiết lập                                tiktok
+    Tùy chỉnh đồng bộ mapping hàng hóa                              tiktok             auto_mapping_product=${True}
+    Xoá hàng hoá KV qua API                              ${ma_sp_kv}
+    Tạo hàng hoá KV trên trang Danh mục qua API          ${ma_sp_kv}     ${ten_sp_kv}    ${ten_nhom}     10000      5000      10
+    Kiểm tra hàng hóa đã mapping qua API                 ${ma_sp_kv}
+
+*** Keywords ***
+Login qua API
+    Get BearerToken as suite variable    admin
+    ${channel_id}     Get tiktok channel id thr API      ${tiktok_shop}
+    set suite variable    ${channel_id}     ${channel_id}
+
+Xóa liên kết mapping hàng hóa
+    [Arguments]    ${ma_sp_kv}
+    run keyword and ignore error         Delete product mapping Tiktok thr API         ${tiktok_shop}     ${ma_sp_kv}
+
+Kiểm tra hàng hóa đã đồng bộ
+    [Arguments]     ${ma_sp_kv}
+    ${ma_sku_tiktok}   Get item sku tiki by kv product sku     ${tiktok_shop}        ${ma_sp_kv}
+    should be equal as strings    ${ma_sku_tiktok}     ${ma_sp_kv}
+
+Kiểm tra hàng hóa đã mapping qua API
+    [Arguments]    ${ma_sp_kv}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra hàng hóa đã đồng bộ     ${ma_sp_kv}
