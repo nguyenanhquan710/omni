@@ -106,7 +106,7 @@ Suite Setup        Get BearerToken as suite variable    admin
     ...                 EXPECT: Xác nhận còn hàng thành công đơn hàng chuyển từ tab "chưa xử lý" sang tab "đã xử lý"
     [Tags]           KOL-6875    dev      pos     tiki    system
     Tạo đơn hàng tiki trên posonline             ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}
-    ...    ${so_luong_sp_tiki}     dropship      queueing     
+    ...    ${so_luong_sp_tiki}     dropship      queueing
     Đăng nhập quản lý trên Kiotviet                        ${web_url}    ${account}    ${password}
     Đi đến trang 'Chưa xử lý' Pos Online
     Tìm kiếm đơn hàng                                      ${order_sn}
