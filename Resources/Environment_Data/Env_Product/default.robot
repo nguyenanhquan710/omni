@@ -23,7 +23,7 @@ ${lazada_access_token}      50000700f32Bk5nraaagYfowgSSi7ijUhKxVGoHOmvlq1eb940ee
 ${lazada_app_key}           101343
 ${lazada_sign_method}       sha256
 ${lazada_secret_key}        fq3PbbVkM8dGjPTUewuTBRCWAlO1yuql
-${lazada_shop}              QUẦN ÁO BABY 1612600626
+${lazada_shop}              QUẦN ÁO BABY
 ${lazada_auth_id}           830
 
 #Tiki Shop
