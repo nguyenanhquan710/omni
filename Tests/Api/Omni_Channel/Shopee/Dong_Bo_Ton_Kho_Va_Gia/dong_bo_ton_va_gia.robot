@@ -5,6 +5,7 @@ Suite Setup        Login qua API
 *** Variables ***
 ${ma_sku_shopee}     100013044
 ${ma_sp_kv}          SP3534596
+######### KOL_8628 ####
 
 *** Test Cases ***
 [Shopee] Đồng bộ giá bán trên shopee
@@ -25,6 +26,7 @@ ${ma_sp_kv}          SP3534596
 
 [Shopee] Đồng bộ tồn và giá sau khi xóa và thêm mới kết nối gian hàng
     [Tags]      KOL-8628    shopee    system    live   dev   quick   api    inventory
+
 
 *** Keywords ***
 Login qua API
