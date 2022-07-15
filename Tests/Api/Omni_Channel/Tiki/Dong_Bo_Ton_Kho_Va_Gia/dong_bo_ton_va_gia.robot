@@ -6,15 +6,15 @@ Suite Setup        Login qua API
 *** Variables ***
 ${ma_sku_tiki}       TIKI002
 ${ten_sp_kv}         AUTOinventoryCaseTiki
-${ma_sp_kv}          SP909887673
+${ma_sp_kv}          AUTOinventoryCaseTiki
 
 *** Test Cases ***
 [Tiki] Đồng bộ tồn kho trên Tiki
     [Tags]    KOL-1631    tiki    smoke   system   live    dev    quick   api    inventory
     Lấy thông tin cấu hình thiết lập            tiki
     Bật đồng bộ tồn                             tiki
-    Lấy item id của sản phẩm                    ${tiki_shop}   ${ma_sp_kv}
     Mapping hàng hóa trên sàn                   ${ma_sku_tiki}  ${ma_sp_kv}
+    Lấy item id của sản phẩm                    ${tiki_shop}   ${ma_sp_kv}
     Thay đổi tồn của sản phẩm                   ${ma_sp_kv}
     Kiểm tra đồng bộ tồn kho trên Tiki thông qua API
 

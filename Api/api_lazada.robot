@@ -17,7 +17,7 @@ ${endpoint_delete_mapping}    /omnichannel/deleteProductMapping?kvuniqueparam=20
 *** Keywords ***
 Get lazada channel id thr API
     [Arguments]     ${input_shop_lazada}
-    ${jsonpath_id_lzd}    StringFormat.Format String    $..Data[?(@.Name=='{0}')].Id    ${input_shop_lazada}
+    ${jsonpath_id_lzd}    StringFormat.Format String    $..Data[?(@.Name=~'{0}')].Id    ${input_shop_lazada}
     ${get_channel_lzd_id}    Get data from API    ${endpoint_lazada}    ${jsonpath_id_lzd}
     Return From Keyword    ${get_channel_lzd_id}
 
@@ -47,15 +47,16 @@ Get id and item id in Lazada by item name kv thr API
     ${get_resp}   Get Request and return body    ${endpoint_product_lazada}
     ${get_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemName=='${input_ten_hh_lzd}')].ItemId
     ${get_map_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemName=='${input_ten_hh_lzd}')].Id
-    Return From Keyword   ${get_item_id}      ${get_map_id}
+    ${get_parent_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemName=='${input_ten_hh_lzd}')].ParentItemId
+    Return From Keyword   ${get_item_id}      ${get_map_id}     ${get_parent_id}
 
 Mapping product with Lazada thr API
     [Arguments]   ${input_shop_lzd}    ${input_ma_hh_lzd}   ${input_product}   ${item_sku}  ${input_product_name}=default
-    ${get_item_id}  ${get_map_id}   Get id and item id in Lazada by item name kv thr API      ${input_shop_lzd}    ${input_ma_hh_lzd}
+    ${get_item_id}  ${get_map_id}   ${get_parent_id}      Get id and item id in Lazada by item name kv thr API      ${input_shop_lzd}    ${input_ma_hh_lzd}
     ${get_channel_id}   Get lazada channel id thr API      ${input_shop_lzd}
     ${get_product_id}   Get product id thr API    ${input_product}
     ${get_retailer_id}    Get RetailerID
-    ${data_str}    Set Variable     {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"","Id":"${get_map_id}","ItemId":"${get_item_id}","ItemName":"${input_product_name}","ItemSku":"${item_sku}","ItemImages":[],"ParentItemId":250060016,"ChannelType":1,"Type":1,"RetailerId":${get_retailer_id},"RetailerCode":"${RETAILER_NAME}","BranchId":${BRANCH_ID},"ChannelId":${get_channel_id},"IsConnected":false,"CreatedDate":"","ModifiedDate":"","KvProductId":${get_product_id},"KvProductSku":"${input_product}","ErrorMessage":"","Status":"active","isSearch":true,"productSearchParam":"${input_product}","KvProductFullName":"${input_product_name}"}}
+    ${data_str}    Set Variable     {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https:\/\/sellercenter.lazada.vn\/product\/publish\/edit\/${get_parent_id}","Id":"${get_map_id}","ItemId":"${get_item_id}","ItemName":"${input_product_name}","ItemSku":"${item_sku}","ItemImages":[],"ParentItemId":"${get_parent_id}","ChannelType":1,"Type":1,"RetailerId":${get_retailer_id},"RetailerCode":"${RETAILER_NAME}","BranchId":${BRANCH_ID},"ChannelId":${get_channel_id},"IsConnected":false,"CreatedDate":"","ModifiedDate":"","KvProductId":${get_product_id},"KvProductSku":"${input_product}","ErrorMessage":"","Status":"active","isSearch":true,"productSearchParam":"${input_product}","KvProductFullName":"${input_product_name}"}}
     Log    ${data_str}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True

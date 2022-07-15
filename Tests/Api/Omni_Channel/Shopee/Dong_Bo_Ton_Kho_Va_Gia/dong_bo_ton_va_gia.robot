@@ -6,6 +6,7 @@ Suite Setup        Login qua API
 ${ma_sku_shopee}     100013044
 ${ma_sp_kv}          SP3534596
 ######### KOL_8628 ####
+${ma_sp_kv}          AUTOinventoryCase1
 
 *** Test Cases ***
 [Shopee] Đồng bộ giá bán trên shopee
@@ -55,12 +56,14 @@ Kiểm tra đồng bộ giá trên Shopee thông qua API
     wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ giá trên Shopee
 
 Kiểm tra đồng bộ giá trên Shopee
-    ${response}     Get item information via shopee api     ${ma_sku_shopee}
+    ${get_map_id}  ${get_item_id}   ${get_parent_item_id}   ${get_item_sku}     Get map id, item id, parent item id in Shopee by item id thr API     ${shopee_shop}    ${ma_sku_shopee}
+    ${response}     Get item information via shopee api     ${get_item_id}
     should be equal as numbers   ${response.json()['item']['price']}  ${gia_moi}
 
 Kiểm tra đồng bộ tồn kho trên Shopee thông qua API
     wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ tồn kho trên Shopee
 
 Kiểm tra đồng bộ tồn kho trên Shopee
-    ${response}     Get item information via shopee api     ${ma_sku_shopee}
+    ${get_map_id}  ${get_item_id}   ${get_parent_item_id}   ${get_item_sku}     Get map id, item id, parent item id in Shopee by item id thr API     ${shopee_shop}    ${ma_sku_shopee}
+    ${response}     Get item information via shopee api     ${get_item_id}
     should be equal as numbers    ${response.json()['item']['stock']}   ${ton_moi}

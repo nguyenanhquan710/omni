@@ -59,7 +59,7 @@ Click thông tin hàng hoá
 
 Mở popup liên kết hàng KV lên Tiki, Lazada, Shopee, Sendo
     [Arguments]     ${ten_shop}
-    ${link_hang_tren_kenh_ban_new}    set variable   //td[text()='${ten_shop}']/following-sibling::td/a/i
+    ${link_hang_tren_kenh_ban_new}    set variable   //td[contains(text(),'${ten_shop}')]/following-sibling::td/a/i
     wait element and click    ${link_hang_tren_kenh_ban_new}
     wait until page finish loading
     wait until element is visible     productMappingGrid
@@ -69,7 +69,7 @@ Lọc tên shop trên popup kết hàng KV lên Tiki, Lazada, Shopee, Sendo
     [Documentation]     NOTE: CHỈ dùng được với case chọn duy nhất 1 shop trên popup liên kết hàng trên Tiki, Lazada, Shopee, Sendo
     ${checkbox_kenh_ban_lien_ket_r}    replace string using regexp    ${checkbox_kenh_ban_lien_ket}    {}    ${ten_shop}
     wait element and click    ${checkbox_kenh_ban_lien_ket_r}
-    wait until element is visible     //span[@class="icon-name item-between"][.=" ${ten_shop}"]
+    wait until element is visible     //span[@class="icon-name item-between"][contains(text(),"${ten_shop}")]
     wait until page finish loading
 
 Liên kết hàng KV lên sàn Tiki, Lazada, Shopee, Sendo
@@ -349,20 +349,20 @@ ${button_xoa_hh}                        //a[@ng-click="DeleteProduct(dataItem)"]
 ${button_confirm_delete_hh}             (//button[@ng-enter="onConfirm()"])[last()]
 # popup Liên kết hàng lên Tiki, Lazada, Shopee, Sendo
 ${link_hang_tren_kenh_ban}              //a[@ng-click="ShowSaleChanelLinksForm()"]
-${checkbox_kenh_ban_lien_ket}            //div[@class="checkbox ng-scope"]//span[.=" {}"]
+${checkbox_kenh_ban_lien_ket}            //div[@class="checkbox ng-scope"]//span[contains(text(),"{}")]
 ${textbox_chon_hh_tren_san}             //td[@class='tdProductName' and //span[text()=' {}']]/following-sibling::td[not(contains(@style,'none'))]//span[.='Chọn hàng liên kết']
 ${textbox_input_hh_tren_san}            //td[@class='tdProductName' and //span[text()=' {}']]/following-sibling::td[not(contains(@style,'none'))]//input
 ${table_lien_ket_hh_kv_san}             //*[@id="productMappingGrid"]/div[2]//tr
 ${label_goi_y_hh}                       //p[@class="txtB ng-binding"]
 ${button_close_popup_hh_kv_san}         (//span[@role="presentation"])[last()]
-${checkbox_hh_dau_tien}                //*[@id="products"]/div[2]//tr[2]/td[2]/label/div
+${checkbox_hh_dau_tien}                 //*[@id="products"]/div[2]//tr[2]/td[2]/label/div
 ${button_thao_tac}                      //span[.='Thao tác']
 ${list_select_thao_tac}                 //span[.='Thao tác']/parent::a/following-sibling::ul/li/a[contains(text(),' {}')]
-${dropdown_list_bang_gia}               //*[@id='export-multi-product-form']/div[2]//span[2]/span
-${dropdown_list_gian_hang}               //*[@id='export-multi-product-form']/div[1]//span[2]/span
+${dropdown_list_bang_gia}               //*[@id='export-multi-product-form']//div[preceding-sibling::label[text()='Bảng giá']]//span[@class='k-select']
+${dropdown_list_gian_hang}              //*[@id='export-multi-product-form']//div[preceding-sibling::label[text()='Gian hàng']]//span[@class='k-select']
 ${button_xac_nhan_bang_gia}             //a[@ng-click='vm.onExportProduct()' and text()='Xác nhận']
 ${content_import_export}                (//*[@id='importExportContent'])[1]
-${button_colse_export_shopee_file}      //span[.='Xuất file hàng hóa mẫu Shopee']/following-sibling::div/a[.='Close']
+${button_colse_export_shopee_file}      //span[contains(text(),'Xuất file hàng hóa mẫu')]/following-sibling::div/a[.='Close']
 ${button_ngung_kinh_doanh}              //a[text()=' Ngừng kinh doanh']
 ${button_dong_y}                        //a[@ng-click="onSave()"]
 ${button_xuat_file_mau_shopee}          //a[.=' Xuất file mẫu Shopee']

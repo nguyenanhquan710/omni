@@ -49,7 +49,7 @@ ${ten_san_pham_tren_KV_case1}               Auto mapping hh case cho shopee
 ${ma_san_pham_tren_KV_case1}                automaphhcase1_shopee
 #case system
 ${ten_sp_tren_san_2}                        SP Test 1 vs n Khăn ướt bb
-${SKU_sp_tren_san_2}                        shopee1vsn157
+${SKU_sp_tren_san_2}                        AUTOShopeeMapping
 ${ten_sp_tren_KV_2}                         AUTO Systemshopee mapping hh case 2
 ${ma_sp_tren_KV_2}                          Systemshopee478s4
 
