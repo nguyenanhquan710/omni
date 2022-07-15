@@ -1,6 +1,7 @@
 *** Settings ***
 Resource    ../../../../../Api/import.robot
 Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
+Resource    ../../../../Omni_Channel/Shopee/Hang_Hoa/Dong_Bo_Ton_Kho_Va_Gia/dong_bo_ton_kho_va_gia_kw.robot
 Suite Setup        Login qua API
 *** Variables ***
 ${ma_sku_shopee}     100013044
@@ -22,6 +23,19 @@ ${ma_sp_kv}          SP3534596
     Mapping hàng hóa trên sàn                   ${ma_sku_shopee}  ${ma_sp_kv}
     Thay đổi tồn của sản phẩm                   ${ma_sp_kv}
     Kiểm tra đồng bộ tồn kho trên Shopee thông qua API
+
+[Shopee] Thêm hàng hóa vào bảng giá thiết lập với hàng hóa có liên kết với nhiều hàng hóa trên sàn rồi mở đồng bộ giá bán
+    [Tags]    KOL-7708    shopee     system    live   dev   quick   api
+    Lấy thông tin cấu hình thiết lập            shopee
+    Bật đồng bộ giá                             shopee
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee        AUTOPriceSync1        AUTOPriceSync
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee        AUTOPriceSync2        AUTOPriceSync
+    Thay đổi giá bán theo VND trong bảng giá qua API      AutoPricebook      5000
+    Xóa hàng hóa khỏi bảng giá qua API          ${id_bang_gia_AutoPricebook}      ${id_hang_hoa_AUTOPriceSync}
+    Thêm mới hàng hóa vào bảng giá qua API      ${id_bang_gia_AutoPricebook}      ${id_hang_hoa_AUTOPriceSync}
+    Lấy thông tin cấu hình thiết lập            shopee
+    Bật đồng bộ giá                             shopee      ${id_bang_gia_AutoPricebook}
+    Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API
 
 *** Keywords ***
 Login qua API
@@ -59,3 +73,33 @@ Kiểm tra đồng bộ tồn kho trên Shopee thông qua API
 Kiểm tra đồng bộ tồn kho trên Shopee
     ${response}     Get item information via shopee api     ${ma_sku_shopee}
     should be equal as numbers    ${response.json()['item']['stock']}   ${ton_moi}
+
+Thay đổi giá bán theo VND trong bảng giá qua API
+    [Arguments]    ${ten_bang_gia}      ${gia_cong_them}     ${id_bang_gia}=${id_bang_gia_AutoPricebook}
+    ${body}     set variable    { "PriceBook": { "IdOld": 0, "CompareName": "${ten_bang_gia}", "CompareIsActive": true, "CompareStartDate": "2022-01-04T15:00:23.1470000+07:00", "CompareEndDate": "2025-01-04T15:00:00.0000000+07:00", "CompareCommodityDisplayType": 1, "TotalPriceBookDetail": 3, "Id": ${id_bang_gia}, "Name": "${ten_bang_gia}", "IsActive": true, "IsGlobal": true, "CreatedDate": "2022-01-04T15:00:28.3370000+07:00", "CreatedBy": 1310980, "ModifiedDate": "2022-07-14T15:20:42.2300000+07:00", "ModifiedBy": 1310980, "RetailerId": ${fb_pos_retailer_id}, "StartDate": "2022-01-04T15:00:23.1470000+07:00", "EndDate": "2025-01-04T15:00:00.0000000+07:00", "ForAllUser": true, "ForAllCusGroup": true, "CommodityDisplayType": 1, "PriceBookBranches": [], "PriceBookDetails": [], "PriceBookCustomerGroups": [], "PriceBookUsers": [], "Invoices": [], "AdrApplications": [], "PriceBookDependency": { "PriceBookId": ${id_bang_gia_AutoPricebook}, "RetailerId": ${fb_pos_retailer_id}, "ParentId": -2, "IsAuto": false, "Value": 5000, "IsPlusSign": true }, "Returns": [], "discountTypes": { "money": "VND", "percent": "%" }, "CalcValueType": "VND", "CalcValue": ${gia_cong_them}, "CalcZone": false, "CalcPriceType": -2, "oparationTypes": { "plus": "+", "sub": "-" }, "oparation": "+", "UseAutoCreateProducts": false, "UseAutoRound": false, "UseAutoRoundValue": 0, "selectedUser": [], "selectedBranch": [], "selectedCustomerGroup": [], "defaultCalcPriceType": -999999, "PriceBookDependencyDto": { "ParentId": -2, "Value": ${gia_cong_them}, "ValueRatio": null, "IsAuto": false, "UseAutoRoundValue": null, "IsPlusSign": true, "UseAutoCreateProducts": null } }, "IsUpdateProduct": true }
+    ${headers}     Create Dictionary    branchid=${BRANCH_ID}   retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json
+    Create Session    API    ${API_REQUEST_URL}   verify=True
+    ${response}=    Post Request    API   /pricebook   data=${body}    headers=${headers}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
+Thêm mới hàng hóa vào bảng giá qua API
+    [Arguments]    ${id_bang_gia}      ${id_hang_hoa}
+    ${body}     set variable    { "ProductId": ${id_hang_hoa}, "PriceBookIds": [ ${id_bang_gia} ] }
+    ${headers}     Create Dictionary    branchid=${BRANCH_ID}   retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json
+    Create Session    API    ${API_REQUEST_URL}   verify=True
+    ${response}=    Post Request    API   /pricebook/addItemsIntoPricebookDetails   data=${body}    headers=${headers}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
+Xóa hàng hóa khỏi bảng giá qua API
+    [Arguments]    ${id_bang_gia}      ${id_hang_hoa}
+    ${body}     set variable    { "ProductId": ${id_hang_hoa}, "PriceBookIds": [ ${id_bang_gia} ] }
+    ${headers}     Create Dictionary    branchid=${BRANCH_ID}   retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json
+    Create Session    API    ${API_REQUEST_URL}   verify=True
+    ${response}=    Delete Request    API   /pricebook/pricebookdeleteitems?ProductIds=${id_hang_hoa}&PriceBookIds=${id_bang_gia}   data=${body}    headers=${headers}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}

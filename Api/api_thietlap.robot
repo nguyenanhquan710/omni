@@ -1467,11 +1467,11 @@ Bật đồng bộ giá
     ${isSyncOrder}          get from dictionary   ${json}   IsSyncOrder
     ${isSyncOnHand}         get from dictionary   ${json}   IsSyncOnHand
     ${isSyncPrice}          get from dictionary   ${json}   IsSyncPrice
-    set to dictionary       ${json}     BasePriceBookId     0
+    set to dictionary       ${json}     BasePriceBookId     ${bang_gia}
     run Keyword If    ${isSyncPrice}==${False}    run keywords
     ...     set to dictionary       ${json}     IsSyncPrice         ${True}
     ...     AND
-    ...     set to dictionary       ${json}     BasePriceBookId     0
+    ...     set to dictionary       ${json}     BasePriceBookId     ${bang_gia}
     ${new_json}    create dictionary
     ...     ${san_tmdt}App=${json}
     ...     IsSyncPrice=${True}
