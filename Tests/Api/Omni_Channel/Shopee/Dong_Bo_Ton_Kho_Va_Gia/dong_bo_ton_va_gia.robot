@@ -4,6 +4,8 @@ Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Suite Setup        Login qua API
 *** Variables ***
 ${ma_sku_shopee}     100013044
+${ma_sp_kv}          SP3534596
+######### KOL_8628 ####
 ${ma_sp_kv}          AUTOinventoryCase1
 
 *** Test Cases ***
@@ -22,6 +24,10 @@ ${ma_sp_kv}          AUTOinventoryCase1
     Mapping hàng hóa trên sàn                   ${ma_sku_shopee}  ${ma_sp_kv}
     Thay đổi tồn của sản phẩm                   ${ma_sp_kv}
     Kiểm tra đồng bộ tồn kho trên Shopee thông qua API
+
+[Shopee] Đồng bộ tồn và giá sau khi xóa và thêm mới kết nối gian hàng
+    [Tags]      KOL-8628    shopee    system    live   dev   quick   api    inventory
+
 
 *** Keywords ***
 Login qua API
