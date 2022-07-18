@@ -5,10 +5,10 @@ Test Setup         Run keywords
                    ...  AND
                    ...  Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
 Suite Teardown     Close all browsers
-Test Teardown      Run keywords
-                   ...  Log skip test condition
-                   ...  AND
-                   ...  close all browsers
+#Test Teardown      Run keywords
+#                   ...  Log skip test condition
+#                   ...  AND
+#                   ...  close all browsers
 
 *** Test Cases ***
 [Shopee] Đồng bộ giá bán trên shopee

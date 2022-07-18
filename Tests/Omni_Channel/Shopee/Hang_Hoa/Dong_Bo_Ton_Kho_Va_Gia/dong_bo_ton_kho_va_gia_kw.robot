@@ -109,10 +109,12 @@ Lấy giá bán mới
     set test variable                           ${gia_moi}     ${gia_moi}
 
 Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API
+    [Arguments]     ${id_hang_hoa}=${id_hang_hoa}
     ${retry}    evaluate    ${retry}+1
-    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ giá theo thiết lập giá
+    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ giá theo thiết lập giá       ${id_hang_hoa}
 
 Kiểm tra đồng bộ giá theo thiết lập giá
+    [Arguments]     ${id_hang_hoa}=${id_hang_hoa}
     ${response}     Get item information via shopee api     ${id_hang_hoa}
     should be equal as numbers   ${response.json()['item']['price']}  ${gia_moi}
 

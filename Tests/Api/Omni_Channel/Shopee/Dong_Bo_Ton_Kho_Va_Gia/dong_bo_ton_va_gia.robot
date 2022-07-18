@@ -35,7 +35,8 @@ ${ma_sp_kv}          SP3534596
     Thêm mới hàng hóa vào bảng giá qua API      ${id_bang_gia_AutoPricebook}      ${id_hang_hoa_AUTOPriceSync}
     Lấy thông tin cấu hình thiết lập            shopee
     Bật đồng bộ giá                             shopee      ${id_bang_gia_AutoPricebook}
-    Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API
+    ${gia_moi}     Get thông tin bảng giá qua API           ${id_bang_gia_AutoPricebook}        AUTOPriceSync
+    Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API       14234788610
 
 *** Keywords ***
 Login qua API
@@ -103,3 +104,15 @@ Xóa hàng hóa khỏi bảng giá qua API
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
+
+Get thông tin bảng giá qua API
+    [Arguments]    ${id_bang_gia}       ${ten_bang_gia}
+    ${headers}     Create Dictionary    branchid=${BRANCH_ID}   retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json
+    Create Session    API    ${API_REQUEST_URL}   verify=True
+    ${response}=    Get Request    API   /pricebook/getlistitems?PriceBookIds=${id_bang_gia}&%24inlinecount=allpages&%24top=10    headers=${headers}
+    log    ${response.json()}
+    Should Be Equal As Strings    ${response.status_code}    200
+    ${gia_moi}      get value from json    ${response.json()}       $.Data[?(@.Name=='${ten_bang_gia}')].Pb1
+    ${gia_moi}      set variable    ${gia_moi}[0]
+    set test variable    ${gia_moi}     ${gia_moi}
+    [Return]    ${gia_moi}
