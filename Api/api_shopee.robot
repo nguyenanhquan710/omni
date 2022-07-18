@@ -4,6 +4,7 @@ Resource          api_danhmuc_hanghoa.robot
 Library           DateTime
 Library           StringFormat
 Library           ../Common/Lib/authorize.py
+Resource          ../Api/api_thietlap.robot
 
 *** Variables ***
 ${endpoint_shopee_tool}                     https://kvpos.com:57723
@@ -542,6 +543,7 @@ API GET thông tin hàng hóa trên sàn Shopee
     [Return]    ${response}
 
 API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee
+    [Documentation]    ADD mapping hàng hóa tại danh sách hàng liên kết
     [Arguments]     ${ma_Sku_sp_san}      ${ma_hh_KV}
     ${ChannelId}     get shopee channel id and identitykey id thr api     ${shopee_shop}
     ${ChannelId}    set variable     ${ChannelId}[0]
@@ -565,10 +567,14 @@ API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee
     should be equal as strings     ${response.text}    true
 
 Xóa mapping HH Shopee bằng sản phẩm trên sàn
+    [Documentation]     CHÚ Ý SAU kyeword này sẽ tắt tự động mapping hh, vì không tắt mapping hh không xóa được mapping hh nếu trừng SKU
     [Arguments]     ${shopee_shop}     ${ma_Sku_sp_san}
+    Lấy thông tin cấu hình thiết lập                                shopee
+    Tùy chỉnh đồng bộ mapping hàng hóa                              shopee              auto_mapping_product=${False}
     ${ChannelId}     get shopee channel id and identitykey id thr api     ${shopee_shop}
     ${ChannelId}    set variable     ${ChannelId}[0]
-    ${get_map_id}   ${get_item_id}    ${get_parent_item_id}   ${get_item_sku}    get map id, item id, parent item id in shopee by item id thr api    ${shopee_shop}    ${ma_Sku_sp_san}
+    ${get_map_id}   ${get_item_id}    ${get_parent_item_id}    Get map id, item id, parent item id in Shopee by item sku thr API    ${shopee_shop}    ${ma_Sku_sp_san}
+    ${resp}    API GET thông tin hàng hóa trên sàn Shopee     ${shopee_shop}    ${ma_Sku_sp_san}
     ${get_product_kv_id}    get value from json     ${resp.json()}    $.Data..KvProductId
     ${data_str}    Set Variable     {"ChannelId":${ChannelId},"KvProductId":${get_product_kv_id}[0],"ChannelProductId":${get_item_id}}
     Log    ${data_str}

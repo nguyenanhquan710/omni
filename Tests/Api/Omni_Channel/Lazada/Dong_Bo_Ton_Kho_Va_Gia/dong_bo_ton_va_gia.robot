@@ -6,7 +6,7 @@ Suite Setup        Login qua API
 *** Variables ***
 ${ma_sku_lazada}     AUTOinventoryCaseLazada
 ${ten_sp_kv}         AUTOinventoryCaseLazada
-${ma_sp_kv}          AUTOinventoryCaseLzd
+${ma_sp_kv}          AUTOinventoryCaseLazada
 
 *** Test Cases ***
 [Lazada] Đồng bộ giá bán trên Lazada
@@ -40,7 +40,9 @@ Mapping hàng hóa trên sàn
 
 Thay đổi giá của sản phẩm
     [Arguments]    ${ma_sp_kv}
-    ${gia_moi}                  generate random string      6   [NUMBERS]
+    ${response}     Get item information via lazada api     ${parent_item_id}   ${item_id}
+    ${gia_cu}      catenate     ${response.json()['data']['skus'][0]['price']}
+    ${gia_moi}     evaluate     ${gia_cu}+1000
     set test variable           ${gia_moi}     ${gia_moi}
     Update product thr API      none  ${ma_sp_kv}  none  ${gia_moi}  none
 

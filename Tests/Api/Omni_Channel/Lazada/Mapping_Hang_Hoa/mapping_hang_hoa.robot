@@ -22,6 +22,7 @@ ${ma_sp_kv}           automapcase11458796
 [Lazada] Xoá hàng hoá KV có liên kết với sàn TMĐT
     [Tags]     KOL-2042     lazada   system    live    dev    quick   api    mapping
     [Setup]    Kiểm tra HH KV đã được tạo                           auto2042APIlazada           HH KV LZD 2042 Xóa hh KV có lk sàn
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                mm01
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada        mm01                        auto2042APIlazada
     delete product thr api                                          auto2042APIlazada
     Kiểm tra hh KV đã bị xóa với hàng trên sàn tại danh sách hàng liên kết                      mm01                    auto2042APIlazada
