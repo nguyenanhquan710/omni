@@ -61,21 +61,18 @@ ${sku_sp_02_san_10181}             kolShopee1VN10181
     [Documentation]    1: Hàng hóa có mã SP01 có tồn kho = 4 đang liên kết với 4 hàng hóa trên sàn lầnlượt là: SP01, SP02,SP03,SP04
                 ...     2: DS liên kết => Xóa liên kết hàng hóa SP01 với hàng hóa SP04 trên sàn3: Kiểm tra đồng bộ tồn kho hàng hóa
                 ...     EXPECT: Chia lại tồn kho, Lịch sử thao tác đồng bộ
-    [Tags]    KOL-10180    shopee    system    live   dev     api    inventory
+#    [Tags]    KOL-10180    shopee    system    live   dev     api    inventory
     #do độ phức tạp khi liên kết 1 -n nên chỉ mapping và tính đồng bộ tồn với 2 hh trên sàn - 1 hh KV
     Kiểm tra HH KV đã được tạo      shopee10180inven147    đồng bộ tồn shopee bằng xóa HH 78    88
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết     inventory10180as    shopee10180inven147
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết     iven47863shopee10180    shopee10180inven147
     Tính số lượng tồn khi liên kết 1 hh KV và 2 hh sàn    shopee10180inven147
     #đảm bảo tồn đã chia đều cho 2 hh liên kết với KV
-    Kiểm tra đồng bộ Tồn trên Shopee với liên kết 1 vs N khi mapping trùng SKU    iven47863shopee10180
-    Kiểm tra đồng bộ Tồn trên Shopee với liên kết 1 vs N khi mapping trùng SKU    inventory10180as
+    Kiểm tra đồng bộ Tồn trên Shopee với liên kết 1 vs N khi mapping trùng SKU    iven47863shopee10180    44
+    Kiểm tra đồng bộ Tồn trên Shopee với liên kết 1 vs N khi mapping trùng SKU    inventory10180as        44
+    Xóa mapping HH Shopee bằng sản phẩm trên sàn      inventory10180as
+    Kiểm tra đồng bộ Tồn trên Shopee với liên kết 1 vs N khi mapping trùng SKU    inventory10180as        88
 
-
-
-checkkf
-    Kiểm tra HH KV đã được tạo                                      ${sku_sp_01_san_10181}       Kiểm tra đồng bộ tồn kho Shopee 1-n 789
-    Lấy thông tin tồn kho hh KV    ${sku_sp_01_san_10181}
 *** Keywords ***
 Lấy thông tin tồn kho hh KV
     [Arguments]     ${ma_hh_kv}
@@ -123,17 +120,18 @@ Tính số lượng tồn khi liên kết 1 hh KV và 3 hh sàn
     set test variable    @{sl_ton}    @{sl_ton}
 
 Kiểm tra đồng bộ Tồn trên Shopee với liên kết 1 vs N khi mapping trùng SKU
-    [Arguments]      ${ma_sku_shopee}
+    [Arguments]      ${ma_sku_shopee}    ${ton_kho}=no
+    ${sl_ton}    set variable if     '${ton_kho}'!='no'        ${ton_kho}    ${sl_ton}
     ${resp}    API GET thông tin hàng hóa trên sàn Shopee     ${shopee_shop}    ${ma_sku_shopee}
     @{item_id}    get value from json     ${resp.json()}    $.Data..ItemId
     FOR    ${item}    IN     @{item_id}
-        FOR    ${i}    IN RANGE     ${retry}
+        FOR    ${i}    IN RANGE     10    #${retry}
             ${response}     Get item information via shopee api     ${item}
             log     ${response.json()['item']['stock']}
             ${check}    run keyword and return status     list should contain value    ${sl_ton}    ${response.json()['item']['stock']}
-            run keyword if    '${check}'=='False'    sleep      ${retry_interval}
+            run keyword if    '${check}'=='False'    sleep      15    #${retry_interval}
             exit for loop if     ${check}
-            run keyword if     '${i}'=='3'    fail    chưa đồng bộ tồn
+            run keyword if     '${i}'=='9'    fail    chưa đồng bộ tồn "${sl_ton} not contain ${response.json()['item']['stock']}"
         END
     END
 
