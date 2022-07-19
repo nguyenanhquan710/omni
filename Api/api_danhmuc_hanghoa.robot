@@ -1510,7 +1510,7 @@ Xoá hàng hoá KV qua API
     ${string_list_product_id}         Convert List to String       ${list_product_id}
     ${reqpayload}      StringFormat.Format String        {{"Ids":[{0}]}}        ${string_list_product_id}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}      cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}      cookies=${resp.cookies}    verify=True
     ${resp}=    Post Request    lolo    /products/deleteproductlist    data=${reqpayload}    headers=${headers1}
     Log    ${resp.request.body}
     Log    ${resp.json()}

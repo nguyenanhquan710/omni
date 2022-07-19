@@ -27,7 +27,7 @@ ${ma_sp_B_tren_KV_2}                   automaphhcase1vsNSKU1234
 
 [Shopee] Xoá hàng hoá KV có liên kết với sàn TMĐT
     [Tags]    KOL-2048     shopee   system    live    dev    quick   api    mapping
-    [Setup]    Kiểm tra HH KV đã được tạo                           auto2048APISHOPEE     HH KV Shopee 2048 Xóa hh KV có lk sàn
+    [Setup]    Kiểm tra hàng hóa KV đã được tạo                           auto2048APISHOPEE     HH KV Shopee 2048 Xóa hh KV có lk sàn
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                ${sku_sp_san_2048}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee        ${sku_sp_san_2048}    auto2048APISHOPEE
     delete product thr api                                          auto2048APISHOPEE
@@ -48,8 +48,8 @@ ${ma_sp_B_tren_KV_2}                   automaphhcase1vsNSKU1234
                     ...     EXPECT: Kết nối được sản phẩm X -> Y, sản phẩm X có 2 kết nối với sản phẩm KV
 
 #    [Tags]       KOL-2051       shopee   system    live    dev    quick   api    mapping
-    Kiểm tra HH KV đã được tạo                           AT20511vsNshopee     HH KV Shopee 2051 LK 1 vs N 4784 lần 1
-    Kiểm tra HH KV đã được tạo                           AT20511vsNlan2222     HH KV Shopee 2051 LK 1 vs N 4784 AT20511vsNlan2222
+    Kiểm tra hàng hóa KV đã được tạo                           AT20511vsNshopee     HH KV Shopee 2051 LK 1 vs N 4784 lần 1
+    Kiểm tra hàng hóa KV đã được tạo                           AT20511vsNlan2222     HH KV Shopee 2051 LK 1 vs N 4784 AT20511vsNlan2222
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee            SP9555561119         AT20511vsNshopee
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee            SP9555561119         AT20511vsNlan2222
     Check liên kết 1 - N giữa SP sàn và KV                              SP9555561119        AT20511vsNlan2222       AT20511vsNshopee
@@ -62,6 +62,9 @@ ${ma_sp_B_tren_KV_2}                   automaphhcase1vsNSKU1234
     Tạo sản phẩm trên KV để xoá hàng hoá qua API
     Lấy thông tin cấu hình thiết lập                                shopee
     Tùy chỉnh đồng bộ mapping hàng hóa                              Shopee              auto_mapping_product=${False}
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                ${sku_sp_san_A1}
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                ${sku_sp_san_A2}
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                ${sku_sp_san_A3}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee        ${sku_sp_san_A1}        sp1vsnAutoShopee
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee        ${sku_sp_san_A2}        sp1vsnAutoShopee
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee        ${sku_sp_san_A3}        sp1vsnAutoShopee
@@ -105,7 +108,7 @@ Kiểm tra hh KV đã bị xóa với hàng trên sàn tại danh sách hàng li
     should not contain    ${res.text}     "KvProductSku":"${ma_hh_kv}"
     should contain    ${res.text}     "KvProductSku":""
 
-Kiểm tra HH KV đã được tạo
+Kiểm tra hàng hóa KV đã được tạo
     [Arguments]     ${ma_hh}    ${ten_hh}
     ${get_pr_id_1}    Get product ID    ${ma_hh}
     run keyword if    '${get_pr_id_1}'=='0'    Tạo hàng hoá KV trên trang Danh mục qua API     ${ma_hh}     ${ten_hh}    auto_test   66000    50000    9000
