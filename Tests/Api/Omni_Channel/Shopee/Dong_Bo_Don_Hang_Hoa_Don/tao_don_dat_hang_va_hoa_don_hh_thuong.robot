@@ -13,7 +13,7 @@ Suite Setup        Login qua API
 
 *** Test Cases ***
 [Shopee] Tạo hóa đơn cho hàng hóa thường có trạng thái COMPLETED - LOGISTICS_DELIVERY_DONE
-    [Tags]    KOL-16472   shopee   smoke   dev   system   api   order
+    [Tags]    KOL-1647   shopee   smoke   dev   system   api   order
     Lấy thông tin cấu hình thiết lập                                shopee
     Bật đồng đơn hàng                                               shopee
     Mapping hàng hóa trên sàn                                       ${item_id[0]}  ${ma_hang_tren_kv[0]}
@@ -35,9 +35,9 @@ Login qua API
     set suite variable    ${channel_id}     ${channel_id}
 
 Mapping hàng hóa trên sàn
-    [Arguments]    ${ma_sku_shopee}      ${ma_sp_kv}
-    Run keyword and ignore error    Delete product mapping shopee thr API            ${shopee_shop}   ${ma_sp_kv}
-    Mapping product with shopee thr API              ${shopee_shop}   ${ma_sku_shopee}  ${ma_sp_kv}
+    [Arguments]    ${ma_sku_shopee}      ${shopee_product_sku}   ${kv_product_sku}
+    Run keyword and ignore error    Delete product mapping shopee thr API            ${shopee_shop}   ${shopee_product_sku}
+    Mapping product with shopee thr API              ${shopee_shop}   ${shopee_product_sku}  ${kv_product_sku}
 
 Tạo đơn đặt hàng trên sàn shopee
     [Arguments]    ${input_shop_shopee}     ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}     ${giam_gia}=0

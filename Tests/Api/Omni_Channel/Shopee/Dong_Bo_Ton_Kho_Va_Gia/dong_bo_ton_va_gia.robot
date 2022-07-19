@@ -6,20 +6,22 @@ Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Suite Setup        Login qua API
 *** Variables ***
 ${ma_sku_shopee}     100013044
-${ma_sp_kv}          SP3534596
+${ma_sp_kv}          AUTOinventoryCase1
 ######### KOL_7693 ####
 ${sku_sp_san_kv_7693}           kol7693SHOPEEinve478
 ${ten_sp_KV_7693}              hh đồng bộ tồn shopee 1vsn 988
 ###### KOL-10181 ###
 ${sku_sp_01_san_10181}             10181shopeelhdiqio783
 ${sku_sp_02_san_10181}             kolShopee1VN10181
+
 *** Test Cases ***
 [Shopee] Đồng bộ giá bán trên shopee
     [Tags]    KOL-1624  shopee   smoke   system   live    dev    quick  api    price
-    Lấy thông tin cấu hình thiết lập            shopee
-    Bật đồng bộ giá                             shopee
-    Mapping hàng hóa trên sàn                   ${ma_sku_shopee}  ${ma_sp_kv}
-    Thay đổi giá của sản phẩm                   ${ma_sp_kv}
+    [Setup]    Kiểm tra hàng hóa KV đã được tạo             ${ma_sp_kv}         ${ma_sp_kv}
+    Lấy thông tin cấu hình thiết lập                        shopee
+    Bật đồng bộ giá                                         shopee
+    Mapping hàng hóa trên sàn                               ${ma_sku_shopee}  ${ma_sp_kv}
+    Thay đổi giá của sản phẩm                               ${ma_sp_kv}
     Kiểm tra đồng bộ giá trên Shopee thông qua API
 
 [Shopee] Đồng bộ tồn kho trên shopee
@@ -33,7 +35,7 @@ ${sku_sp_02_san_10181}             kolShopee1VN10181
 [Shopee] Đồng bộ tồn trên shopee với hàng hóa có liên kết với nhiều hàng hóa trên sàn
     [Documentation]     Mapping hh 1n, với 1 hhkv với 3hh trên sàn
     [Tags]      KOL-7693    shopee    system    live   dev     api    inventory
-    Kiểm tra HH KV đã được tạo                                      ${sku_sp_san_kv_7693}        ${ten_sp_KV_7693}
+    Kiểm tra hàng hóa KV đã được tạo                                      ${sku_sp_san_kv_7693}        ${ten_sp_KV_7693}
     Lấy thông tin cấu hình thiết lập                                shopee
     Bật đồng bộ tồn                                                 shopee
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee        ${sku_sp_san_kv_7693}        ${sku_sp_san_kv_7693}
@@ -48,7 +50,7 @@ ${sku_sp_02_san_10181}             kolShopee1VN10181
             ...         2: DS liên kết =>  Thêm mới liên kết hàng hóa  SP01 với hàng hóa SP02 trên sàn,    3: Kiểm tra đồng bộ tồn kho lên sàn
             ...         EXPECT: Chia tồn theo thứ tự từ trên xuống dưới trong DS liên kết, Đồng bộ tồn kho lên sàn cho các hàng hóa : SP01:2, SP02:2-Lịch sử thao tác đồng bộ
     [Tags]     KOL-10181    shopee    system    live   dev     api    inventory
-    Kiểm tra HH KV đã được tạo                                              ${sku_sp_01_san_10181}       Kiểm tra đồng bộ tồn kho Shopee 1-n 789
+    Kiểm tra hàng hóa KV đã được tạo                                              ${sku_sp_01_san_10181}       Kiểm tra đồng bộ tồn kho Shopee 1-n 789
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết          ${sku_sp_01_san_10181}       ${sku_sp_01_san_10181}
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                        ${sku_sp_02_san_10181}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee                ${sku_sp_02_san_10181}       ${sku_sp_01_san_10181}
@@ -62,18 +64,24 @@ ${sku_sp_02_san_10181}             kolShopee1VN10181
     [Documentation]    1: Hàng hóa có mã SP01 có tồn kho = 4 đang liên kết với 4 hàng hóa trên sàn lầnlượt là: SP01, SP02,SP03,SP04
                 ...     2: DS liên kết => Xóa liên kết hàng hóa SP01 với hàng hóa SP04 trên sàn3: Kiểm tra đồng bộ tồn kho hàng hóa
                 ...     EXPECT: Chia lại tồn kho, Lịch sử thao tác đồng bộ
-#    [Tags]    KOL-10180    shopee    system    live   dev     api    inventory
+    [Tags]    KOL-10180    shopee    system    live   dev     api    inventory
     #do độ phức tạp khi liên kết 1 -n nên chỉ mapping và tính đồng bộ tồn với 2 hh trên sàn - 1 hh KV
-    Kiểm tra HH KV đã được tạo      shopee10180inven147    đồng bộ tồn shopee bằng xóa HH 78    88
-    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết     inventory10180as    shopee10180inven147
-    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết     iven47863shopee10180    shopee10180inven147
-    Lấy thông tin tồn kho hh KV                             shopee10180inven147
-    Tính số lượng tồn khi liên kết 1 hh KV và 2 hh sàn    ${ton_kho}
+    Kiểm tra hàng hóa KV đã được tạo                                        shopee10180inven147             đồng bộ tồn shopee bằng xóa HH 78           ton=88
+    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết          inventory10180as                shopee10180inven147
+    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết          iven47863shopee10180            shopee10180inven147
+    Lấy thông tin tồn kho hh KV                                             shopee10180inven147
+    Tính số lượng tồn khi liên kết 1 hh KV và 2 hh sàn                      ${ton_kho}
     #đảm bảo tồn đã chia đều cho 2 hh liên kết với KV
-    Kiểm tra đồng bộ Tồn trên Shopee với liên kết 1 vs N khi mapping trùng SKU    iven47863shopee10180    44
-    Kiểm tra đồng bộ Tồn trên Shopee với liên kết 1 vs N khi mapping trùng SKU    inventory10180as        44
-    Xóa mapping HH Shopee bằng sản phẩm trên sàn                                  inventory10180as
-    Kiểm tra đồng bộ Tồn trên Shopee với liên kết 1 vs N khi mapping trùng SKU    inventory10180as        88
+    Kiểm tra đồng bộ Tồn trên Shopee với liên kết 1 vs N khi mapping trùng SKU                              inventory10180as
+    Kiểm tra đồng bộ Tồn trên Shopee với liên kết 1 vs N khi mapping trùng SKU                              iven47863shopee10180
+    Xóa mapping HH Shopee bằng sản phẩm trên sàn                                    ${shopee_shop}          inventory10180as
+    Kiểm tra đồng bộ tồn kho trên Shopee                                            iven47863shopee10180      88
+
+[Shopee] Kiểm tra đồng bộ tồn kho khi tắt tính năng đồng bộ tồn
+#    [Tags]    KOL-10178    shopee    system    live   dev     api    inventory
+    [Documentation]     1: Hàng hóa A là hàng ở KV đã mapping với hàng hóa A trên sàn, 2: Thiết lập => Cập nhật kết nối Shopee => Tắt đồng bộ tồn kho
+        ...             3: Danh mục hàng hóa => Cập nhật tồn kho hàng hóa = 104: Kiểm tra đồng bộ tồn lên sàn
+        ...             Expected Result: Không đồng bộ tồn kho lên sàn
 
 *** Keywords ***
 Lấy thông tin tồn kho hh KV
@@ -95,6 +103,7 @@ Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết
     [Arguments]    ${sku_sp_san}    ${ma_hh_KV}
     ${resp}    API GET thông tin hàng hóa trên sàn Shopee           ${shopee_shop}        ${sku_sp_san}
     ${check}    run keyword and return status      should contain              ${resp.text}         KvProductSku":"${ma_hh_kv}"
+    run keyword if     	'${check}' == 'False'     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee      ${sku_sp_san}    ${ma_hh_KV}
 
 Kiểm tra lịch sử thao tác đã đồng bộ tồn
     [Arguments]     ${ma_sp_kv}
@@ -125,8 +134,8 @@ Tính số lượng tồn khi liên kết 1 hh KV và 3 hh sàn
     set test variable    @{sl_ton}    @{sl_ton}
 
 Kiểm tra đồng bộ Tồn trên Shopee với liên kết 1 vs N khi mapping trùng SKU
-    [Arguments]      ${ma_sku_shopee}    ${ton_kho}=no
-    ${sl_ton}    set variable if     '${ton_kho}'!='no'        ${ton_kho}    ${sl_ton}
+    [Arguments]      ${ma_sku_shopee}    #@{ton_kho}=no
+#    ${sl_ton}    set variable if     '${ton_kho}'!='no'        ${ton_kho}    ${sl_ton}
     ${resp}    API GET thông tin hàng hóa trên sàn Shopee     ${shopee_shop}    ${ma_sku_shopee}
     @{item_id}    get value from json     ${resp.json()}    $.Data..ItemId
     FOR    ${item}    IN     @{item_id}
@@ -140,11 +149,6 @@ Kiểm tra đồng bộ Tồn trên Shopee với liên kết 1 vs N khi mapping 
         END
     END
 
-Kiểm tra HH KV đã được tạo
-    [Arguments]     ${ma_hh}    ${ten_hh}     ${ton_kho}=88
-    ${get_pr_id_1}    Get product ID    ${ma_hh}
-    run keyword if    '${get_pr_id_1}'=='0'    Tạo hàng hoá KV trên trang Danh mục qua API     ${ma_hh}     ${ten_hh}    auto_test   66000    50000    ${ton_kho}
-
 Login qua API
     Get BearerToken as suite variable    admin
     ${channel_id}    ${identitykey_id}  Get shopee channel id and identitykey id thr API    ${shopee_shop}
@@ -152,8 +156,8 @@ Login qua API
 
 Mapping hàng hóa trên sàn
     [Arguments]    ${ma_sku_shopee}      ${ma_sp_kv}
-    Run keyword and ignore error        Delete product mapping shopee thr API            ${shopee_shop}   ${ma_sp_kv}
-    Mapping product with shopee thr API              ${shopee_shop}   ${ma_sku_shopee}  ${ma_sp_kv}
+    Run keyword and ignore error            Delete product mapping shopee thr API            ${shopee_shop}   ${ma_sku_shopee}
+    Mapping product with shopee thr API     ${shopee_shop}   ${ma_sku_shopee}  ${ma_sp_kv}
 
 Thay đổi giá của sản phẩm
     [Arguments]    ${ma_sp_kv}
@@ -172,7 +176,7 @@ Kiểm tra đồng bộ giá trên Shopee thông qua API
 
 Kiểm tra đồng bộ giá trên Shopee
     [Arguments]     ${item_id}=${ma_sku_shopee}
-    ${get_map_id}  ${get_item_id}   ${get_parent_item_id}   ${get_item_sku}     Get map id, item id, parent item id in Shopee by item id thr API     ${shopee_shop}    ${item_id}
+    ${get_map_id}   ${get_item_id}   ${get_parent_item_id}     Get map id, item id, parent item id in Shopee by item sku thr API     ${shopee_shop}    ${item_id}
     ${response}     Get item information via shopee api     ${get_item_id}
     should be equal as numbers   ${response.json()['item']['price']}  ${gia_moi}
 
@@ -180,7 +184,8 @@ Kiểm tra đồng bộ tồn kho trên Shopee thông qua API
     wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ tồn kho trên Shopee
 
 Kiểm tra đồng bộ tồn kho trên Shopee
-    [Arguments]     ${item_id}=${ma_sku_shopee}
-    ${get_map_id}  ${get_item_id}   ${get_parent_item_id}   ${get_item_sku}     Get map id, item id, parent item id in Shopee by item id thr API     ${shopee_shop}    ${item_id}
+    [Arguments]     ${item_id}=${ma_sku_shopee}    ${ton}=${ton_moi}
+    ${get_map_id}   ${get_item_id}   ${get_parent_item_id}     Get map id, item id, parent item id in Shopee by item sku thr API     ${shopee_shop}    ${item_id}
     ${response}     Get item information via shopee api     ${get_item_id}
-    should be equal as numbers    ${response.json()['item']['stock']}   ${ton_moi}
+    Log    ${response.json()['item']['stock']}
+    should be equal as numbers    ${response.json()['item']['stock']}   ${ton}

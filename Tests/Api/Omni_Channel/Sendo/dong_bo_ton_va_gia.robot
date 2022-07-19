@@ -9,20 +9,19 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
 *** Test Cases ***
 [Sendo] Đồng bộ giá bán trên Sendo
     [Tags]   KOL-1629  sendo   smoke   system   live    dev   api    price
-    Lấy thông tin cấu hình thiết lập            sendo
-    Bật đồng bộ giá                             sendo
-    Delete product mapping Sendo thr API        ${sendo_shop}   ${ma_sp_kv_dong_bo_gia}
-    Mapping product with sendo thr API          ${sendo_shop}   ${ma_sku_sendo_dong_bo_gia}  ${ma_sp_kv_dong_bo_gia}
-    Lấy item id của sản phẩm                    ${sendo_shop}   ${ma_sp_kv_dong_bo_gia}
-    Thay đổi giá của sản phẩm                   ${ma_sp_kv_dong_bo_gia}
+    [Setup]    Kiểm tra hàng hóa KV đã được tạo             ${ma_sp_kv_dong_bo_gia}         ${ma_sp_kv_dong_bo_gia}
+    Lấy thông tin cấu hình thiết lập                        sendo
+    Bật đồng bộ giá                                         sendo
+    Mapping hàng hóa trên sàn                               ${ma_sku_sendo_dong_bo_gia}  ${ma_sp_kv_dong_bo_gia}
+    Lấy item id của sản phẩm                                ${sendo_shop}   ${ma_sp_kv_dong_bo_gia}
+    Thay đổi giá của sản phẩm                               ${ma_sp_kv_dong_bo_gia}
     Kiểm tra đồng bộ giá trên Sendo thông qua API
 
 [Sendo] Đồng bộ tồn kho trên Sendo
     [Tags]   KOL-1628  sendo   quick  system  smoke   live   api    inventory
     Lấy thông tin cấu hình thiết lập            sendo
     Bật đồng bộ tồn                             sendo
-    Delete product mapping Sendo thr API        ${sendo_shop}   ${ma_sp_kv_dong_bo_gia}
-    Mapping product with sendo thr API          ${sendo_shop}   ${ma_sku_sendo_dong_bo_gia}  ${ma_sp_kv_dong_bo_gia}
+    Mapping hàng hóa trên sàn                               ${ma_sku_sendo_dong_bo_gia}  ${ma_sp_kv_dong_bo_gia}
     Lấy item id của sản phẩm                    ${sendo_shop}   ${ma_sp_kv_dong_bo_gia}
     Thay đổi tồn của sản phẩm                   ${ma_sp_kv_dong_bo_gia}
     Kiểm tra đồng bộ tồn kho trên Sendo thông qua API
@@ -68,3 +67,8 @@ Kiểm tra đồng bộ tồn kho trên Sendo thông qua API
         exit for loop if    '${result}'=='PASS'
     END
     run keyword if    '${result}'=='FAIL'   should be equal as numbers    ${response.json()['result']['stock_quantity']}   ${ton_moi}
+
+Mapping hàng hóa trên sàn
+    [Arguments]    ${ma_sku_sendo}      ${ma_sp_kv}
+    Run keyword and ignore error            Delete product mapping Sendo thr API            ${sendo_shop}   ${ma_sku_sendo}
+    Mapping product with sendo thr API     ${sendo_shop}   ${ma_sku_sendo}  ${ma_sp_kv}

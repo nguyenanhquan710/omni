@@ -11,7 +11,8 @@ ${ma_sp_kv}           automapcase11458796
 *** Test Cases ***
 [Lazada] Tự động mapping hàng hoá nếu trùng SKU
     [Documentation]  -1 shop trên sàn có 1 Sp A trên sàn có SKU và 123 -SP B trên kv có mã hàng là 123  => TỰ ĐỘNG LIÊN KẾT SP A TRÊN SÀN A - B TRÊN KV
-    [Tags]    KOL-16271  lazada    smoke    quick     live    dev   api    mapping
+    [Tags]    KOL-1627  lazada    smoke    quick     live    dev   api    mapping
+    [Setup]    Kiểm tra hàng hóa KV đã được tạo                     ${ma_sp_kv}         ${ten_sp_kv}
     Lấy thông tin cấu hình thiết lập                                lazada
     Tùy chỉnh đồng bộ mapping hàng hóa                              lazada              auto_mapping_product=${False}
     Lấy item id của sản phẩm                                        ${lazada_shop}      ${ten_sp_kv}
@@ -21,7 +22,7 @@ ${ma_sp_kv}           automapcase11458796
 
 [Lazada] Xoá hàng hoá KV có liên kết với sàn TMĐT
     [Tags]     KOL-2042     lazada   system    live    dev    quick   api    mapping
-    [Setup]    Kiểm tra HH KV đã được tạo                           auto2042APIlazada           HH KV LZD 2042 Xóa hh KV có lk sàn
+    [Setup]    Kiểm tra hàng hóa KV đã được tạo                           auto2042APIlazada           HH KV LZD 2042 Xóa hh KV có lk sàn
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                mm01
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada        mm01                        auto2042APIlazada
     delete product thr api                                          auto2042APIlazada
@@ -46,14 +47,6 @@ Kiểm tra hh KV đã bị xóa với hàng trên sàn tại danh sách hàng li
     ${res}    API GET thông tin hàng hóa trên sàn Lazada     ${lazada_shop}    ${ma_sku_hh_san}
     should not contain    ${res.text}     "KvProductSku":"${ma_hh_kv}"
     should contain    ${res.text}     "KvProductSku":""
-
-Kiểm tra HH KV đã được tạo
-    [Arguments]     ${ma_hh}    ${ten_hh}
-    ${get_pr_id_1}    Get product ID    ${ma_hh}
-    run keyword if    '${get_pr_id_1}'=='0'    Tạo hàng hoá KV trên trang Danh mục qua API     ${ma_hh}     ${ten_hh}    auto_test   66000    50000    9000
-    set test variable      ${ma_hh}         ${ma_hh}
-    set test variable      ${ten_hh}        ${ten_hh}
-    set test variable      ${gia_ban}       66000
 
 Kiểm tra chưa có liên kết hh đối với sp trên sàn
     [Arguments]    ${sku_sp_san}

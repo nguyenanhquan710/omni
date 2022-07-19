@@ -142,12 +142,20 @@ Mapping product with Sendo thr API
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    200
 
+Get kv product id, item id by sendo sku thr API
+    [Arguments]     ${input_sendo}    ${sendo_sku_id}
+    ${get_sendo_channel_id}      ${get_identitykey_id}     Get sendo channel id and identitykey id thr API    ${input_sendo}
+    ${endpoint_product_sendo}      StringFormat.Format String     ${endpoint_product_sendo}    ${get_sendo_channel_id}   ${BRANCH_ID}
+    ${get_resp}   Get Request and return body    ${endpoint_product_sendo}
+    ${get_kv_product_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemSku=='${sendo_sku_id}')].KvProductId
+    ${get_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemSku=='${sendo_sku_id}')].ItemId
+    [Return]      ${get_kv_product_id}      ${get_item_id}
+
 Delete product mapping Sendo thr API
-    [Arguments]     ${input_sendo}     ${input_product}
-    ${get_item_id}      Get item id in Sendo by product code thr API      ${input_sendo}    ${input_product}
+    [Arguments]     ${input_sendo}     ${sendo_product_sku}
+    ${get_kv_product_id}         ${get_item_id}            Get kv product id, item id by sendo sku thr API     ${input_sendo}    ${sendo_product_sku}
     ${get_sendo_channel_id}      ${get_identitykey_id}     Get Sendo channel id and identitykey id thr API    ${input_sendo}
-    ${get_product_id}   Get product id thr API    ${input_product}
-    ${data_str}    Set Variable     {"ChannelId":${get_sendo_channel_id},"KvProductId":${get_product_id},"ChannelProductId":"${get_item_id}"}
+    ${data_str}    Set Variable     {"ChannelId":${get_sendo_channel_id},"KvProductId":${get_kv_product_id},"ChannelProductId":"${get_item_id}"}
     Log    ${data_str}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
