@@ -41,6 +41,7 @@ ${sku_sp_02_san_10181}             kolShopee1VN10181
     Tính số lượng tồn khi liên kết 1 hh KV và 3 hh sàn              ${ton_moi}
     Kiểm tra lịch sử thao tác đã đồng bộ tồn                        ${sku_sp_san_kv_7693}
     Kiểm tra đồng bộ Tồn trên Shopee với liên kết 1 vs N khi mapping trùng SKU                   ${sku_sp_san_kv_7693}
+#    Kiểm tra lịch sử thao tác đã đồng bộ tồn                        ${sku_sp_san_kv_7693}
 
 [Shopee] Kiểm tra đồng bộ tồn kho Shopee 1-n bằng cách thêm liên kết hàng hóa
     [Documentation]     1: Hàng hóa SP01 có tồn kho = 4 ở KV đang liên kết với hàng hóa trùng mã bên Shopee
@@ -66,11 +67,12 @@ ${sku_sp_02_san_10181}             kolShopee1VN10181
     Kiểm tra HH KV đã được tạo      shopee10180inven147    đồng bộ tồn shopee bằng xóa HH 78    88
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết     inventory10180as    shopee10180inven147
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết     iven47863shopee10180    shopee10180inven147
-    Tính số lượng tồn khi liên kết 1 hh KV và 2 hh sàn    shopee10180inven147
+    Lấy thông tin tồn kho hh KV                             shopee10180inven147
+    Tính số lượng tồn khi liên kết 1 hh KV và 2 hh sàn    ${ton_kho}
     #đảm bảo tồn đã chia đều cho 2 hh liên kết với KV
     Kiểm tra đồng bộ Tồn trên Shopee với liên kết 1 vs N khi mapping trùng SKU    iven47863shopee10180    44
     Kiểm tra đồng bộ Tồn trên Shopee với liên kết 1 vs N khi mapping trùng SKU    inventory10180as        44
-    Xóa mapping HH Shopee bằng sản phẩm trên sàn      inventory10180as
+    Xóa mapping HH Shopee bằng sản phẩm trên sàn                                  inventory10180as
     Kiểm tra đồng bộ Tồn trên Shopee với liên kết 1 vs N khi mapping trùng SKU    inventory10180as        88
 
 *** Keywords ***
@@ -96,10 +98,13 @@ Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết
 
 Kiểm tra lịch sử thao tác đã đồng bộ tồn
     [Arguments]     ${ma_sp_kv}
-    FOR    ${i}    IN RANGE    5
+    FOR    ${i}    IN RANGE    ${retry}
         ${resp}    Lấy nội dung Lịch sử thao tác trang 1 qua API
-        ${check}    run keyword and return status     should contains     ${resp.text}    ${ma_sp_kv} thành công: SL sẵn bán: ${sl_ton}[0]
-        run keyword if    '${check}'=='False'    sleep      15
+        FOR    ${j}    IN    @{sl_ton}
+            ${check}    run keyword and return status     should contains     ${resp.text}    ${ma_sp_kv} thành công: SL sẵn bán: ${j}
+            exit for loop if     ${check}
+        END
+        run keyword if    '${check}'=='False'        sleep     ${retry_interval}
         exit for loop if     ${check}
         run keyword if     '${i}'=='4'    fail    chưa đồng bộ tồn
     END

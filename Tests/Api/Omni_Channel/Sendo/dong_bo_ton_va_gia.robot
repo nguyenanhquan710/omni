@@ -7,7 +7,7 @@ ${ma_sku_sendo_dong_bo_gia}     1481_46722643
 ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
 
 *** Test Cases ***
-[Shopee] Đồng bộ giá bán trên Sendo
+[Sendo] Đồng bộ giá bán trên Sendo
     [Tags]   KOL-1629  sendo   smoke   system   live    dev   api    price
     Lấy thông tin cấu hình thiết lập            sendo
     Bật đồng bộ giá                             sendo

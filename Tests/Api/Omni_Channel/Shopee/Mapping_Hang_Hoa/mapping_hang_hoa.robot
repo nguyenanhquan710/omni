@@ -61,6 +61,9 @@ ${ma_sp_B_tren_KV_2}                   automaphhcase1vsNSKU1234
     Tạo sản phẩm trên KV để xoá hàng hoá qua API
     Lấy thông tin cấu hình thiết lập                                shopee
     Tùy chỉnh đồng bộ mapping hàng hóa                              Shopee              auto_mapping_product=${False}
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                ${sku_sp_san_A1}
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                ${sku_sp_san_A2}
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                ${sku_sp_san_A3}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee        ${sku_sp_san_A1}        sp1vsnAutoShopee
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee        ${sku_sp_san_A2}        sp1vsnAutoShopee
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee        ${sku_sp_san_A3}        sp1vsnAutoShopee
