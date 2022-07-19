@@ -11,6 +11,7 @@ ${ma_sp_kv}          AUTOinventoryCaseLazada
 *** Test Cases ***
 [Lazada] Đồng bộ giá bán trên Lazada
     [Tags]   KOL-1626  lazada    smoke   quick   system  live    dev   api    price
+    [Setup]    Kiểm tra hàng hóa KV đã được tạo           ${ma_sp_kv}         ${ten_sp_kv}
     Lấy thông tin cấu hình thiết lập            lazada
     Bật đồng bộ giá                             lazada
     Lấy item id của sản phẩm                    ${lazada_shop}   ${ten_sp_kv}
@@ -20,6 +21,7 @@ ${ma_sp_kv}          AUTOinventoryCaseLazada
 
 [Lazada] Đồng bộ tồn kho trên Lazada
     [Tags]   KOL-1625    lazada     quick     smoke  system  live    dev   api    inventory
+    [Setup]    Kiểm tra hàng hóa KV đã được tạo           ${ma_sp_kv}         ${ten_sp_kv}
     Lấy thông tin cấu hình thiết lập            lazada
     Bật đồng bộ tồn                             lazada
     Lấy item id của sản phẩm                    ${lazada_shop}   ${ten_sp_kv}

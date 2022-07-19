@@ -11,6 +11,7 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
 *** Test Cases ***
 [Tiki] Đồng bộ tồn kho trên Tiki
     [Tags]    KOL-1631    tiki    smoke   system   live    dev    quick   api    inventory
+    [Setup]    Kiểm tra hàng hóa KV đã được tạo                     ${ma_sp_kv}         ${ten_sp_kv}
     Lấy thông tin cấu hình thiết lập            tiki
     Bật đồng bộ tồn                             tiki
     Mapping hàng hóa trên sàn                   ${ma_sku_tiki}  ${ma_sp_kv}
@@ -20,6 +21,7 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
 
 [Tiki] Đồng bộ giá bán trên Tiki
     [Tags]   KOL-1632    tiki    smoke    live      dev    quick   api    price
+    [Setup]    Kiểm tra hàng hóa KV đã được tạo                     ${ma_sp_kv}         ${ten_sp_kv}
     Lấy thông tin cấu hình thiết lập            tiki
     Bật đồng bộ giá                             tiki
     Lấy item id của sản phẩm                    ${tiki_shop}   ${ma_sp_kv}

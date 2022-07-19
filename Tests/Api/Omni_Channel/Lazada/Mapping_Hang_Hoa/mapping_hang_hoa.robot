@@ -11,7 +11,8 @@ ${ma_sp_kv}           automapcase11458796
 *** Test Cases ***
 [Lazada] Tự động mapping hàng hoá nếu trùng SKU
     [Documentation]  -1 shop trên sàn có 1 Sp A trên sàn có SKU và 123 -SP B trên kv có mã hàng là 123  => TỰ ĐỘNG LIÊN KẾT SP A TRÊN SÀN A - B TRÊN KV
-    [Tags]    KOL-16271  lazada    smoke    quick     live    dev   api    mapping
+    [Tags]    KOL-1627  lazada    smoke    quick     live    dev   api    mapping
+    [Setup]    Kiểm tra hàng hóa KV đã được tạo                     ${ma_sp_kv}         ${ten_sp_kv}
     Lấy thông tin cấu hình thiết lập                                lazada
     Tùy chỉnh đồng bộ mapping hàng hóa                              lazada              auto_mapping_product=${False}
     Lấy item id của sản phẩm                                        ${lazada_shop}      ${ten_sp_kv}

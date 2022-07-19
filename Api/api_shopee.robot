@@ -234,6 +234,15 @@ Get map id, item id, parent item id in Shopee by item id thr API
     ${get_item_sku}      Get data from response json    ${get_resp}    $..Data[?(@.ItemId=='${item_id}')].ItemSku
     [Return]      ${get_map_id}   ${get_item_id}    ${get_parent_item_id}   ${get_item_sku}
 
+Get kv product id, item id by shopee sku thr API
+    [Arguments]     ${input_shopee}    ${shopee_sku_id}
+    ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
+    ${endpoint_product_shopee}      StringFormat.Format String     ${endpoint_product_shopee}    ${get_shopee_channel_id}   ${BRANCH_ID}
+    ${get_resp}   Get Request and return body    ${endpoint_product_shopee}
+    ${get_kv_product_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemSku=='${shopee_sku_id}')].KvProductId
+    ${get_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemSku=='${shopee_sku_id}')].ItemId
+    [Return]      ${get_kv_product_id}      ${get_item_id}
+
 Get item id, parent item id and item sku in Shopee by Kv Product Sku thr API
     [Arguments]     ${input_shopee}    ${input_product}
     Log    ${input_product}
@@ -270,11 +279,11 @@ Get list item id by list product code in Shopee thr API
 
 Mapping product with shopee thr API
     [Arguments]   ${input_shopee}    ${input_ma_hh_shopee}   ${input_product}
-    ${get_map_id}  ${get_item_id}   ${get_parent_item_id}   ${get_item_sku}     Get map id, item id, parent item id in Shopee by item id thr API     ${input_shopee}    ${input_ma_hh_shopee}
+    ${get_map_id}  ${get_item_id}   ${get_parent_item_id}    Get map id, item id, parent item id in Shopee by item sku thr API     ${input_shopee}    ${input_ma_hh_shopee}
     ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
     ${get_product_id}   Get product id thr API    ${input_product}
     ${get_retailer_id}    Get RetailerID
-    ${data_str}    Set Variable     {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://banhang.test-stable.vn/portal/product/${get_item_id}","Id":"${get_map_id}","ItemId":${get_item_id},"ItemSku":"${get_item_sku}","ParentItemId":${get_parent_item_id},"ChannelType":2,"Type":1,"RetailerId":${get_retailer_id},"RetailerCode":"${RETAILER_NAME}","BranchId":${BRANCH_ID},"ChannelId":${get_shopee_channel_id},"IsConnected":false,"CreatedDate":"","ModifiedDate":"","KvProductId":${get_product_id},"KvProductSku":"${input_product}","ErrorMessage":"","isSearch":true,"Status": "NORMAL","productSearchParam":"","KvProductFullName":"Dầu gội số 5"}}
+    ${data_str}    Set Variable     {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://banhang.test-stable.vn/portal/product/${get_item_id}","Id":"${get_map_id}","ItemId":${get_item_id},"ItemSku":"${input_ma_hh_shopee}","ParentItemId":${get_parent_item_id},"ChannelType":2,"Type":1,"RetailerId":${get_retailer_id},"RetailerCode":"${RETAILER_NAME}","BranchId":${BRANCH_ID},"ChannelId":${get_shopee_channel_id},"IsConnected":false,"CreatedDate":"","ModifiedDate":"","KvProductId":${get_product_id},"KvProductSku":"${input_product}","ErrorMessage":"","isSearch":true,"Status": "NORMAL","productSearchParam":"","KvProductFullName":"Dầu gội số 5"}}
     Log    ${data_str}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
@@ -285,11 +294,10 @@ Mapping product with shopee thr API
     Should Be Equal As Strings    ${resp.status_code}    200
 
 Delete product mapping Shopee thr API
-    [Arguments]     ${input_shopee}     ${input_product}
-    ${get_item_id}      Get item id in Shopee by product code thr API      ${input_shopee}    ${input_product}
-    ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
-    ${get_product_id}   Get product id thr API    ${input_product}
-    ${data_str}    Set Variable     {"ChannelId":${get_shopee_channel_id},"KvProductId":${get_product_id},"ChannelProductId":${get_item_id}}
+    [Arguments]     ${input_shopee}     ${shopee_product_sku}
+    ${get_kv_product_id}          ${get_item_id}     Get kv product id, item id by shopee sku thr API     ${input_shopee}    ${shopee_product_sku}
+    ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API            ${input_shopee}
+    ${data_str}    Set Variable     {"ChannelId":${get_shopee_channel_id},"KvProductId":${get_kv_product_id},"ChannelProductId":${get_item_id}}
     Log    ${data_str}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
@@ -300,9 +308,8 @@ Delete product mapping Shopee thr API
     Should Be Equal As Strings    ${resp.status_code}    200
 
 Delete product mapping Shopee if mapping is visible thr API
-    [Arguments]     ${input_shopee}     ${input_product}
-    ${get_item_sku}   Get item sku shopee by kv product sku   ${input_shopee}     ${input_product}
-    Run Keyword If    '${get_item_sku}'!='0'   Delete product mapping Shopee thr API    ${input_shopee}     ${input_product}
+    [Arguments]     ${input_shopee}     ${shopee_product_sku}
+    Delete product mapping Shopee thr API    ${input_shopee}     ${shopee_product_sku}
 
 Update order status thr API
     [Arguments]     ${input_shopee}     ${input_ma_dh}    ${input_order_status}

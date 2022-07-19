@@ -17,7 +17,8 @@ ${ma_sp_B_tren_KV_2}                   automaphhcase1vsNSKU1234
 *** Test Cases ***
 [Shopee] Tự động mapping hàng hoá nếu trùng SKU
     [Documentation]  -1 shop trên sàn có 1 Sp A trên sàn có SKU và 123 -SP B trên kv có mã hàng là 123  => TỰ ĐỘNG LIÊN KẾT SP A TRÊN SÀN A - B TRÊN KV
-    [Tags]    KOL-16221   shopee    smoke    live   dev   quick   api   mapping
+    [Tags]    KOL-1622   shopee    smoke    live   dev   quick   api   mapping
+    [Setup]    Kiểm tra hàng hóa KV đã được tạo                     ${ma_sp_kv_mapping_hang_hoa}         ${ma_sp_kv_mapping_hang_hoa}
     Lấy thông tin cấu hình thiết lập                                shopee
     Tùy chỉnh đồng bộ mapping hàng hóa                              Shopee              auto_mapping_product=${False}
     Xóa mapping hàng hóa

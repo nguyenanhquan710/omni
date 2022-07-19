@@ -4,17 +4,16 @@ Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Suite Setup        Login qua API
 *** Variables ***
 ${ma_sku_shopee}     100013044
-${ma_sp_kv}          SP3534596
-######### KOL_8628 ####
 ${ma_sp_kv}          AUTOinventoryCase1
 
 *** Test Cases ***
 [Shopee] Đồng bộ giá bán trên shopee
     [Tags]    KOL-1624  shopee   smoke   system   live    dev    quick  api    price
-    Lấy thông tin cấu hình thiết lập            shopee
-    Bật đồng bộ giá                             shopee
-    Mapping hàng hóa trên sàn                   ${ma_sku_shopee}  ${ma_sp_kv}
-    Thay đổi giá của sản phẩm                   ${ma_sp_kv}
+    [Setup]    Kiểm tra hàng hóa KV đã được tạo             ${ma_sp_kv}         ${ma_sp_kv}
+    Lấy thông tin cấu hình thiết lập                        shopee
+    Bật đồng bộ giá                                         shopee
+    Mapping hàng hóa trên sàn                               ${ma_sku_shopee}  ${ma_sp_kv}
+    Thay đổi giá của sản phẩm                               ${ma_sp_kv}
     Kiểm tra đồng bộ giá trên Shopee thông qua API
 
 [Shopee] Đồng bộ tồn kho trên shopee
@@ -37,8 +36,8 @@ Login qua API
 
 Mapping hàng hóa trên sàn
     [Arguments]    ${ma_sku_shopee}      ${ma_sp_kv}
-    Run keyword and ignore error        Delete product mapping shopee thr API            ${shopee_shop}   ${ma_sp_kv}
-    Mapping product with shopee thr API              ${shopee_shop}   ${ma_sku_shopee}  ${ma_sp_kv}
+    Run keyword and ignore error            Delete product mapping shopee thr API            ${shopee_shop}   ${ma_sku_shopee}
+    Mapping product with shopee thr API     ${shopee_shop}   ${ma_sku_shopee}  ${ma_sp_kv}
 
 Thay đổi giá của sản phẩm
     [Arguments]    ${ma_sp_kv}
@@ -56,7 +55,7 @@ Kiểm tra đồng bộ giá trên Shopee thông qua API
     wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ giá trên Shopee
 
 Kiểm tra đồng bộ giá trên Shopee
-    ${get_map_id}  ${get_item_id}   ${get_parent_item_id}   ${get_item_sku}     Get map id, item id, parent item id in Shopee by item id thr API     ${shopee_shop}    ${ma_sku_shopee}
+    ${get_map_id}   ${get_item_id}   ${get_parent_item_id}     Get map id, item id, parent item id in Shopee by item sku thr API     ${shopee_shop}    ${ma_sku_shopee}
     ${response}     Get item information via shopee api     ${get_item_id}
     should be equal as numbers   ${response.json()['item']['price']}  ${gia_moi}
 
@@ -64,6 +63,6 @@ Kiểm tra đồng bộ tồn kho trên Shopee thông qua API
     wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ tồn kho trên Shopee
 
 Kiểm tra đồng bộ tồn kho trên Shopee
-    ${get_map_id}  ${get_item_id}   ${get_parent_item_id}   ${get_item_sku}     Get map id, item id, parent item id in Shopee by item id thr API     ${shopee_shop}    ${ma_sku_shopee}
+    ${get_map_id}   ${get_item_id}   ${get_parent_item_id}     Get map id, item id, parent item id in Shopee by item sku thr API     ${shopee_shop}    ${ma_sku_shopee}
     ${response}     Get item information via shopee api     ${get_item_id}
     should be equal as numbers    ${response.json()['item']['stock']}   ${ton_moi}
