@@ -49,9 +49,12 @@ Get item id in Tiktok by product code thr API
     ${get_channel_id}   Get tiktok channel id thr API     ${input_tiktok}
     ${endpoint_product_tiktok}      StringFormat.Format String     ${endpoint_product_tiktok}    ${get_channel_id}    ${BRANCH_ID}
     ${get_resp}   Get Request and return body    ${endpoint_product_tiktok}
-    ${jsonpath_item_id}   Set Variable    $..Data[?(@.KvProductSku=='${input_product}')].ItemId
-    ${get_item_id}      Get data from response json    ${get_resp}    ${jsonpath_item_id}
-    Return From Keyword   ${get_item_id}
+    ${get_item_sku}     Get data from response json    ${get_resp}   $..Data[?(@.KvProductSku=='${input_product}')].ItemSku
+    Return From Keyword   ${get_item_sku}
+
+
+
+
 
 
 

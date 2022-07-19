@@ -42,7 +42,7 @@ Xóa liên kết mapping hàng hóa
 
 Kiểm tra hàng hóa đã đồng bộ
     [Arguments]     ${ma_sp_kv}
-    ${ma_sku_tiktok}   Get item sku tiki by kv product sku     ${tiktok_shop}        ${ma_sp_kv}
+    ${ma_sku_tiktok}    Get item id in Tiktok by product code thr API     ${tiktok_shop}        ${ma_sp_kv}
     should be equal as strings    ${ma_sku_tiktok}     ${ma_sp_kv}
 
 Kiểm tra hàng hóa đã mapping qua API
