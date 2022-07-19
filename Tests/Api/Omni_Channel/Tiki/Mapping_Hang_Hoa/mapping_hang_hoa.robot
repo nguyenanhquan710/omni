@@ -66,9 +66,6 @@ Kiểm tra HH KV đã được tạo
     [Arguments]     ${ma_hh}    ${ten_hh}
     ${get_pr_id_1}    Get product ID    ${ma_hh}
     run keyword if    '${get_pr_id_1}'=='0'    Tạo hàng hoá KV trên trang Danh mục qua API     ${ma_hh}     ${ten_hh}    auto_test   66000    50000    9000
-    set test variable      ${ma_hh}         ${ma_hh}
-    set test variable      ${ten_hh}        ${ten_hh}
-    set test variable      ${gia_ban}       66000
 
 Login qua API
     Get BearerToken as suite variable    admin

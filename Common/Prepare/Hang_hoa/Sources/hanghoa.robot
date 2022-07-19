@@ -12,6 +12,9 @@ Resource          ../../../Lib/computation.robot
 Resource          ../../../../Api/api_thietlapgia.robot
 Resource          ../../../../Api/api_danhmuc_thuoc.robot
 
+*** Variables ***
+${uri_tim_hh}                        /branchs/${BRANCH_ID}/masterproducts?format=json&Includes=ProductAttributes&ForSummaryRow=true&CategoryId=0&AttributeFilter=[]&ProductKey={}&ProductTypes=&IsImei=2&IsFormulas=2&IsActive=true&AllowSale=&IsBatchExpireControl=2&ShelvesIds=&TrademarkIds=&StockoutDate=alltime&supplierIds=&take=15&skip=0&page=1&pageSize=15&filter[logic]=and
+
 *** Keywords ***
 Tạo Imei ngẫu nhiên cho Hàng hoá Imei qua API
     [Arguments]      ${ma_hh}    ${so_luong_imei}
@@ -337,6 +340,17 @@ Get product ID
     ${ton_kho_sp}    Get data from response json    ${resp}    ${ton_kho_sp}
     run keyword if      '${ton_kho}'=='no'    Return From Keyword    ${get_prd_id}
     ...    ELSE    Return From Keyword    ${get_prd_id}     ${ton_kho_sp}
+
+Get product kv Info thr API
+    [Arguments]    ${ma_hh}
+    ${header}    create dictionary     Authorization=${bearertoken}    Retailer=${RETAILER_NAME}
+    create session      alias1    ${API_URL}    cookies=${resp.cookies}    verify=True
+    ${uri_tim_hh}    replace string using regexp     ${uri_tim_hh}    {}    ${ma_hh}
+    ${resp1}    get request      alias1    ${uri_tim_hh}     headers=${header}
+    Log    ${resp1.request.body}
+    Log    ${resp1.json()}
+    log    ${resp1.status_code}
+    [Return]     ${resp1}
 
 Get category ID
     [Arguments]    ${category_name}
