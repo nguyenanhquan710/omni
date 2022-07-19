@@ -116,13 +116,16 @@ Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API
 Kiểm tra đồng bộ giá theo thiết lập giá
     [Arguments]     ${id_hang_hoa}=${id_hang_hoa}
     ${response}     Get item information via shopee api     ${id_hang_hoa}
+    log     ${response.json()['item']['price']}
     should be equal as numbers   ${response.json()['item']['price']}  ${gia_moi}
 
 Lấy giá của hàng hóa trên sàn tmdt
+    [Arguments]     ${id_hang_hoa}=${id_hang_hoa}
     ${response}     Get item information via shopee api     ${id_hang_hoa}
     set test variable    ${gia_cu}     ${response.json()['item']['price']}
 
 Kiểm tra giá của hàng hóa không đồng bộ lên sàn
+    [Arguments]    ${id_hang_hoa}=${id_hang_hoa}
     sleep    60s
     ${response}     Get item information via shopee api     ${id_hang_hoa}
     should be equal      ${gia_cu}     ${response.json()['item']['price']}

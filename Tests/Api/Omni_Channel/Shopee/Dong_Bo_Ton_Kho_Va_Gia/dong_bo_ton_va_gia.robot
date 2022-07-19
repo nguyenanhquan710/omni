@@ -8,6 +8,7 @@ ${ma_sku_shopee}     100013044
 ${ma_sp_kv}          SP3534596
 ######### KOL_8628 ####
 ${ma_sp_kv}          AUTOinventoryCase1
+${id_bang_gia_chung}    0
 
 *** Test Cases ***
 [Shopee] Đồng bộ giá bán trên shopee
@@ -39,6 +40,58 @@ ${ma_sp_kv}          AUTOinventoryCase1
     Bật đồng bộ giá                             shopee      ${id_bang_gia_AutoPricebook}
     ${gia_moi}     Get thông tin bảng giá qua API           ${id_bang_gia_AutoPricebook}        AUTOPriceSync
     Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API       14234788610
+
+[Shopee] Xóa hàng hóa khỏi bảng giá thiết lập với hàng hóa có liên kết với nhiều hàng hóa trên sàn
+    [Tags]    KOL-7707    shopee     system    live   dev   quick   api
+    Lấy thông tin cấu hình thiết lập            shopee
+    Bật đồng bộ giá                             shopee      ${id_bang_gia_AutoPricebook}
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee        AUTOPriceSync1        AUTOPriceSync
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee        AUTOPriceSync2        AUTOPriceSync
+    Lấy giá của hàng hóa trên sàn tmdt          14234788610
+    Xóa hàng hóa khỏi bảng giá qua API          ${id_bang_gia_AutoPricebook}        ${id_hang_hoa_AUTOPriceSync}
+    Thay đổi giá bán theo VND trong bảng giá qua API      AutoPricebook      20000
+    Kiểm tra giá của hàng hóa không đồng bộ lên sàn       14234788610
+
+[Shopee] Mở đồng bộ giá bán sau đó thêm hàng hóa vào bảng giá thiết lập với hàng hóa có liên kết với nhiều hàng hóa trên sàn
+    [Tags]    KOL-7706    shopee     system    live   dev   quick   api
+    Xóa hàng hóa khỏi bảng giá qua API          ${id_bang_gia_AutoPricebook}        ${id_hang_hoa_AUTOPriceSync}
+    Lấy thông tin cấu hình thiết lập            shopee
+    Bật đồng bộ giá                             shopee      ${id_bang_gia_AutoPricebook}
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee        AUTOPriceSync1        AUTOPriceSync
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee        AUTOPriceSync2        AUTOPriceSync
+    Thay đổi giá bán theo VND trong bảng giá qua API      AutoPricebook      10000
+    Thêm mới hàng hóa vào bảng giá qua API      ${id_bang_gia_AutoPricebook}      ${id_hang_hoa_AUTOPriceSync}
+    ${gia_moi}     Get thông tin bảng giá qua API           ${id_bang_gia_AutoPricebook}        AUTOPriceSync
+    Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API       14234788610
+
+[Shopee] Đồng bộ giá bán trên shopee với hàng hóa có liên kết với nhiều hàng hóa trên sàn
+    [Tags]    KOL-7705    shopee     system    live   dev   quick   api
+    Lấy thông tin cấu hình thiết lập            shopee
+    Bật đồng bộ giá                             shopee      ${id_bang_gia_chung}
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee        AUTOPriceSync1        AUTOPriceSync
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee        AUTOPriceSync2        AUTOPriceSync
+    Thay đổi giá của sản phẩm       AUTOPriceSync
+    Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API       14234788610
+
+[Shopee] Xóa hàng hóa khỏi bảng giá thiết lập
+    [Tags]    KOL-7704    shopee     system    live   dev   quick   api
+    Lấy thông tin cấu hình thiết lập            shopee
+    Bật đồng bộ giá                             shopee      ${id_bang_gia_AutoPricebook}
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee        AUTOPriceSync1        AUTOPriceSync
+    Lấy giá của hàng hóa trên sàn tmdt          14234788610
+    Xóa hàng hóa khỏi bảng giá qua API          ${id_bang_gia_AutoPricebook}        ${id_hang_hoa_AUTOPriceSync}
+    Thay đổi giá bán theo VND trong bảng giá qua API      AutoPricebook      20000
+    Kiểm tra giá của hàng hóa không đồng bộ lên sàn       14234788610
+
+[Shopee] Thêm hàng hóa vào bảng giá thiết lập
+    [Tags]    KOL-7703    shopee     system    live   dev   quick   api
+    Xóa hàng hóa khỏi bảng giá qua API          ${id_bang_gia_AutoPricebook}        ${id_hang_hoa_AUTOPriceSync}
+    Lấy thông tin cấu hình thiết lập            shopee
+    Bật đồng bộ giá                             shopee      ${id_bang_gia_AutoPricebook}
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee        AUTOPriceSync1        AUTOPriceSync
+    Thêm mới hàng hóa vào bảng giá qua API      ${id_bang_gia_AutoPricebook}      ${id_hang_hoa_AUTOPriceSync}
+
+
 
 *** Keywords ***
 Login qua API
