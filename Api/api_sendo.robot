@@ -2,6 +2,7 @@
 Resource          api_access.robot
 Resource          api_danhmuc_hanghoa.robot
 Library           DateTime
+Resource          ../Api/api_thietlap.robot
 
 *** Variables ***
 ${endpoint_sendo}     /sendos
@@ -11,6 +12,60 @@ ${endpoint_add_product_sendo}       /omnichannel/addproductandmapping?kvuniquepa
 ${endpoint_delete_mapping}    /omnichannel/deleteProductMapping?kvuniqueparam=2020
 
 *** Keywords ***
+API Mapping hàng hóa trên sàn với sản phẩm KV sàn Sendo
+    [Documentation]     Mapping hàng hóa trên popup danh sách hàng liên kết
+    [Arguments]     ${ma_Sku_sp_san}      ${ma_hh_KV}
+    ${ChannelId}     get sendo channel id thr api     ${sendo_shop}
+    ${get_map_id}   ${get_item_id}    ${get_parent_item_id}    Get map id, item id, parent item id in Sendo by item sku thr API    ${sendo_shop}    ${ma_Sku_sp_san}
+    ${response}    API GET thông tin hàng hóa trên sàn Sendo      ${sendo_shop}    ${ma_Sku_sp_san}
+    ${ten_sp_tren_san}    get value from json      ${response.json()}    $.Data..ItemName
+    ${ItemId}    get value from json      ${response.json()}    $.Data..ItemId
+    ${ten_sp_tren_san}    set variable     ${ten_sp_tren_san}[0]
+    ${ItemId}    set variable if     ${ItemId}      ${ItemId}[0]     0
+    run keyword if       '${ItemId}'=='0'    Fail    Hàng hóa trên sàn có '${ma_Sku_sp_san}' không tồn tại
+    ${retailerID}    get retailerid
+    ${kv_pr_id}    get product id     ${ma_hh_KV}
+    ${ten_hh_kv}    ${none}    get product name and price frm api     ${ma_hh_KV}
+    ${body}    catenate    {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://sellercenter.lazada.vn/product/publish/edit/${get_item_id}","Id":"${get_map_id}","ItemId":"${get_item_id}","ItemName":"${ten_sp_tren_san}","ItemSku":"${ma_Sku_sp_san}","ItemImages":[],"ParentItemId":"${get_item_id}","ChannelType":1,"Type":1,"RetailerId":${retailerID},"RetailerCode":"${RETAILER_NAME}","BranchId":${branch_id},"ChannelId":${ChannelId},"IsConnected":false,"KvProductId":${kv_pr_id},"KvProductSku":"${ma_hh_KV}","ErrorMessage":"","Status":"active","isSearch":true,"productSearchParam":"${ma_hh_KV}","KvProductFullName":"${ten_hh_kv}"}}
+    log    ${body}
+    ${headers}    Create Dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json; charset=utf-8
+    Create Session    session1    ${API_URL}    headers=${headers}    verify=True
+    ${response}    post request    session1    /omnichannel/addproductandmapping    data=${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    should be equal as strings     ${response.text}    true
+
+
+API GET thông tin hàng hóa trên sàn Sendo
+    [Arguments]     ${sendo_shop}     ${sku_sp_san}      # có thể truyền tên HH hoặc mã ID sản phẩm
+    ${ChannelId}     get sendo channel id thr api         ${sendo_shop}
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
+    ${path}          catenate    /omnichannel/getproductbychannelid?ChannelId=${ChannelId}&BranchId=${BRANCH_ID}&channelType=1&%24top=20&%24skip=0&ItemSku=${sku_sp_san}
+    Create Session    API    ${API_URL}    headers=${headers}    verify=True
+    ${response}=     get Request    API    ${path}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
+Xóa mapping HH Sendo bằng sản phẩm trên sàn
+    [Documentation]     CHÚ Ý SAU kyeword này sẽ tắt tự động mapping hh, vì không tắt mapping hh không xóa được mapping hh nếu trừng SKU
+    [Arguments]     ${input_shop_sendo}     ${ma_Sku_sp_san}
+    Lấy thông tin cấu hình thiết lập                                sendo
+    Tùy chỉnh đồng bộ mapping hàng hóa                              sendo              auto_mapping_product=${False}
+    ${get_item_id}      ${none}    Get item id and parent item id in Sendo by product code thr API    ${input_shop_sendo}    ${ma_Sku_sp_san}
+    ${get_channel_id}   get sendo channel id thr api     ${input_shop_sendo}
+    ${resp}    API GET thông tin hàng hóa trên sàn Sendo    ${input_shop_sendo}    ${ma_Sku_sp_san}
+    ${get_product_kv_id}    get value from json     ${resp.json()}    $.Data..KvProductId
+    ${data_str}    Set Variable     {"ChannelId":${get_channel_id},"KvProductId":${get_product_kv_id}[0],"ChannelProductId":${get_item_id}}
+    Log    ${data_str}
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
+    ${resp}=    Post Request    lolo     /omnichannel/deleteProductMapping   data=${data_str}    headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.json()}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200
+
 Get Sendo channel id thr API
     [Arguments]     ${input_sendo}
     ${get_resp}     Get Request and return body    ${endpoint_sendo}
@@ -87,12 +142,20 @@ Mapping product with Sendo thr API
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    200
 
+Get kv product id, item id by sendo sku thr API
+    [Arguments]     ${input_sendo}    ${sendo_sku_id}
+    ${get_sendo_channel_id}      ${get_identitykey_id}     Get sendo channel id and identitykey id thr API    ${input_sendo}
+    ${endpoint_product_sendo}      StringFormat.Format String     ${endpoint_product_sendo}    ${get_sendo_channel_id}   ${BRANCH_ID}
+    ${get_resp}   Get Request and return body    ${endpoint_product_sendo}
+    ${get_kv_product_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemSku=='${sendo_sku_id}')].KvProductId
+    ${get_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemSku=='${sendo_sku_id}')].ItemId
+    [Return]      ${get_kv_product_id}      ${get_item_id}
+
 Delete product mapping Sendo thr API
-    [Arguments]     ${input_sendo}     ${input_product}
-    ${get_item_id}      Get item id in Sendo by product code thr API      ${input_sendo}    ${input_product}
+    [Arguments]     ${input_sendo}     ${sendo_product_sku}
+    ${get_kv_product_id}         ${get_item_id}            Get kv product id, item id by sendo sku thr API     ${input_sendo}    ${sendo_product_sku}
     ${get_sendo_channel_id}      ${get_identitykey_id}     Get Sendo channel id and identitykey id thr API    ${input_sendo}
-    ${get_product_id}   Get product id thr API    ${input_product}
-    ${data_str}    Set Variable     {"ChannelId":${get_sendo_channel_id},"KvProductId":${get_product_id},"ChannelProductId":"${get_item_id}"}
+    ${data_str}    Set Variable     {"ChannelId":${get_sendo_channel_id},"KvProductId":${get_kv_product_id},"ChannelProductId":"${get_item_id}"}
     Log    ${data_str}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True

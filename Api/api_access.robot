@@ -329,6 +329,7 @@ Get Request and validate status code
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
     ${resp1}=    RequestsLibrary.Get Request    lolo    ${END_POINT}    params=${params}    headers=${header}
     Log    ${resp1.request.body}
+    Log    ${resp1.text}
     Log    ${resp1.json()}
     log    ${resp1.status_code}
     Return From Keyword    ${resp1}    ${resp1.status_code}

@@ -10,7 +10,8 @@ ${endpoint_material}    /formula?format=json&Includes=Material&%24inlinecount=al
 ${endpoint_master_product}    /branchs/{0}/products?format=json&Includes=ProductAttributes&IsTabVariants=true&%24inlinecount=allpages
 ${enpoint_unit_detail}    /products/{0}/initialdata?Includes=ProductAttributes&ProductType=2
 ${endpoint_unit_info}       /branchs/{0}/products?format=json&Includes=ProductAttributes&IsTabVariants=true&%24inlinecount=allpages&%24filter=(MasterProductId+eq+{1}+or+MasterProductId+eq+-999999+or+Id+eq+-999999+or+Id+eq+{1})
-${endpoint_danhmuc_hh_co_dvt}    /branchs/{0}/products?format=json&Includes=ProductAttributes&IsTabVariants=true&%24inlinecount=allpages    # branchid
+#${endpoint_danhmuc_hh_co_dvt}    /branchs/{0}/products?format=json&Includes=ProductAttributes&IsTabVariants=true&%24inlinecount=allpages    # branchid
+${endpoint_danhmuc_hh_co_dvt}    /branchs/{0}/masterproducts?format=json&Includes=ProductAttributes&IsTabVariants=true&%24inlinecount=allpages    # branchid
 ${endpoint_imei_tab}    /products/{0}/serials?format=json&%24inlinecount=allpages&%24filter=Status+eq+1    # 0 is product id
 ${endpoint_single_product}    /products/{0}    # 0 is Id
 ${endpoint_batchexpire_dvt}    /products/{0}/{1}/-1/batchexpire?format=json&%24inlinecount=allpages    # 0: id sp, 1: giá trị quy đổi
@@ -1487,6 +1488,7 @@ Tạo hàng hoá KV trên trang Danh mục qua API
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1
     ${resp1}=    Post Request    lolo    /products/addmany    files=${payload}
     Log    ${resp1.request.body}
+    Log    ${resp1.text}
     Log    ${resp1.json()}
     log    ${resp1.status_code}
     Should Be Equal As Strings    ${resp1.status_code}    200
@@ -2456,6 +2458,11 @@ Asssert value on order in Stock Card
     ${get_on_order}    Get data from response json    ${get_resp}    ${jsonpath_on_order}
     ${get_sl_on_order}    Convert To Number    ${get_on_order}
     Return From Keyword    ${get_sl_on_order}
+
+Kiểm tra hàng hóa KV đã được tạo
+    [Arguments]     ${ma_hh}    ${ten_hh}   ${nhom_hh}=auto_test    ${gia_ban}=66000    ${giavon}=50000    ${ton}=1000
+    ${get_pr_id_1}    Get product ID    ${ma_hh}
+    run keyword if    '${get_pr_id_1}'=='0'    Tạo hàng hoá KV trên trang Danh mục qua API     ${ma_hh}     ${ten_hh}    ${nhom_hh}   ${gia_ban}    ${giavon}    ${ton}
 
 Get list master product from product code
     [Arguments]   ${list_pr}

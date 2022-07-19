@@ -2,6 +2,7 @@
 Resource          api_access.robot
 Resource          api_danhmuc_hanghoa.robot
 Library           DateTime
+Resource          ../Api/api_thietlap.robot
 
 *** Variables ***
 ${mockapi_tiki}   https://kvpos.com:55023
@@ -316,11 +317,14 @@ API Mapping hàng hóa tại tab liên kết kênh bán Tiki
     should contain     ${response.text}     "ProductKvSku":"${ma_hh_KV}"
 
 Xóa mapping HH Tiki bằng sản phẩm trên sàn
+    [Documentation]     CHÚ Ý SAU kyeword này sẽ tắt tự động mapping hh, vì không tắt mapping hh không xóa được mapping hh nếu trừng SKU
     [Arguments]     ${input_shop_tiki}     ${tiki_pr_sku}
+    Lấy thông tin cấu hình thiết lập                                tiki
+    Tùy chỉnh đồng bộ mapping hàng hóa                              tiki              auto_mapping_product=${False}
     ${get_item_id}      Get item id in Tiki by product SKU in tiki shop thr API      ${input_shop_tiki}    ${tiki_pr_sku}
     ${get_channel_id}   Get tiki channel id thr API      ${input_shop_tiki}
-    ${resp}    Get thông tin danh sách hàng liên kết bằng sp trên sàn    ${input_shop_tiki}    ${tiki_pr_sku}
-    ${get_product_kv_id}    get value from json     ${resp}    $.Data..KvProductId
+    ${resp}    API GET thông tin hàng hóa trên sàn Tiki    ${input_shop_tiki}    ${tiki_pr_sku}
+    ${get_product_kv_id}    get value from json     ${resp.json()}    $.Data..KvProductId
     ${data_str}    Set Variable     {"ChannelId":${get_channel_id},"KvProductId":${get_product_kv_id}[0],"ChannelProductId":${get_item_id}}
     Log    ${data_str}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
@@ -331,7 +335,7 @@ Xóa mapping HH Tiki bằng sản phẩm trên sàn
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    200
 
-Get thông tin danh sách hàng liên kết bằng sp trên sàn
+API GET thông tin hàng hóa trên sàn Tiki
     [Arguments]     ${input_shop_tiki}     ${tiki_pr_sku}
     ${get_channel_id}   Get tiki channel id thr API      ${input_shop_tiki}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
@@ -343,7 +347,28 @@ Get thông tin danh sách hàng liên kết bằng sp trên sàn
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    200
     should contain     ${resp.text}    ${tiki_pr_sku}
-    [Return]      ${resp.json()}
+    [Return]      ${resp}
 
-Thêm hàng hóa liên kết tại Danh sách liên kết
+API Mapping hàng hóa trên sàn với sản phẩm KV sàn Tiki
+    [Documentation]     Mapping hàng hóa trên popup danh sách hàng liên kết
+    [Arguments]     ${ma_Sku_sp_san}      ${ma_hh_KV}
+    ${ChannelId}     get tiki channel id thr api     ${tiki_shop}
+    ${get_item_id}    ${get_map_id}    Get id and item id in Tiki by item sku thr API      ${tiki_shop}    ${ma_Sku_sp_san}
+    ${response}    API GET thông tin hàng hóa trên sàn Tiki      ${tiki_shop}    ${ma_Sku_sp_san}
+    ${ten_sp_tren_san}    get value from json      ${response.json()}    $.Data..ItemName
+    ${ItemId}    get value from json      ${response.json()}    $.Data..ItemId
+    ${ten_sp_tren_san}    set variable     ${ten_sp_tren_san}[0]
+    ${ItemId}    set variable if     ${ItemId}      ${ItemId}[0]     0
+    run keyword if       '${ItemId}'=='0'    Fail    Hàng hóa trên sàn có '${ma_Sku_sp_san}' không tồn tại
+    ${retailerID}    get retailerid
+    ${kv_pr_id}    get product id     ${ma_hh_KV}
+    ${ten_hh_kv}    ${none}    get product name and price frm api     ${ma_hh_KV}
+    ${body}    catenate    {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://sellercenter.lazada.vn/product/publish/edit/${get_item_id}","Id":"${get_map_id}","ItemId":"${get_item_id}","ItemName":"${ten_sp_tren_san}","ItemSku":"${ma_Sku_sp_san}","ItemImages":[],"ParentItemId":"${get_item_id}","ChannelType":1,"Type":1,"RetailerId":${retailerID},"RetailerCode":"${RETAILER_NAME}","BranchId":${branch_id},"ChannelId":${ChannelId},"IsConnected":false,"KvProductId":${kv_pr_id},"KvProductSku":"${ma_hh_KV}","ErrorMessage":"","Status":"active","isSearch":true,"productSearchParam":"${ma_hh_KV}","KvProductFullName":"${ten_hh_kv}"}}
+    log    ${body}
+    ${headers}    Create Dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json; charset=utf-8
+    Create Session    session1    ${API_URL}    headers=${headers}    verify=True
+    ${response}    post request    session1    /omnichannel/addproductandmapping    data=${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    should be equal as strings     ${response.text}    true
 
