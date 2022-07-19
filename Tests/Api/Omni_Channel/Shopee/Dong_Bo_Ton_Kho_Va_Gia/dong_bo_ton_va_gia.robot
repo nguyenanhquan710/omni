@@ -12,7 +12,7 @@ ${id_bang_gia_chung}    0
 
 *** Test Cases ***
 [Shopee] Đồng bộ giá bán trên shopee
-    [Tags]    KOL-1624  shopee   smoke   system   live    dev    quick  api    price
+    [Tags]    KOL-1624  KOL-1553   shopee   smoke   system   live    dev    quick  api    price
     Lấy thông tin cấu hình thiết lập            shopee
     Bật đồng bộ giá                             shopee
     Mapping hàng hóa trên sàn                   ${ma_sku_shopee}  ${ma_sp_kv}
@@ -89,9 +89,21 @@ ${id_bang_gia_chung}    0
     Lấy thông tin cấu hình thiết lập            shopee
     Bật đồng bộ giá                             shopee      ${id_bang_gia_AutoPricebook}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee        AUTOPriceSync1        AUTOPriceSync
+    Thay đổi giá bán theo VND trong bảng giá qua API      AutoPricebook      20000
     Thêm mới hàng hóa vào bảng giá qua API      ${id_bang_gia_AutoPricebook}      ${id_hang_hoa_AUTOPriceSync}
+    ${gia_moi}     Get thông tin bảng giá qua API           ${id_bang_gia_AutoPricebook}        AUTOPriceSync
+    Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API       14234788610
 
-
+[Shopee] Thay đổi bảng giá đồng bộ trên shopee
+    [Tags]    KOL-7702    shopee     system    live   dev   quick   api
+    Xóa hàng hóa khỏi bảng giá qua API          ${id_bang_gia_AutoPricebook}        ${id_hang_hoa_AUTOPriceSync}
+    Lấy thông tin cấu hình thiết lập            shopee
+    Bật đồng bộ giá                             shopee      ${id_bang_gia_AutoPricebook}
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee        AUTOPriceSync1        AUTOPriceSync
+    Thêm mới hàng hóa vào bảng giá qua API      ${id_bang_gia_AutoPricebook}      ${id_hang_hoa_AUTOPriceSync}
+    Thay đổi giá bán theo VND trong bảng giá qua API      AutoPricebook      20000
+    ${gia_moi}     Get thông tin bảng giá qua API           ${id_bang_gia_AutoPricebook}        AUTOPriceSync
+    Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API       14234788610
 
 *** Keywords ***
 Login qua API
