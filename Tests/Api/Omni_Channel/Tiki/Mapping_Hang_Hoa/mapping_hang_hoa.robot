@@ -24,7 +24,7 @@ ${ten_hh_Kv_2055}            HH Auto mapping api 011
 
 [Tiki] Mapping hàng hóa không trùng SKU tại tab liên kết kênh bán
     [Tags]     KOL-2055     tiki   system    live    dev    quick   api    mapping
-    [Setup]     Kiểm tra HH KV đã được tạo                              ${ma_hh_kv_2055}        ${ten_hh_Kv_2055}
+    [Setup]     Kiểm tra hàng hóa KV đã được tạo                              ${ma_hh_kv_2055}        ${ten_hh_Kv_2055}
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                    ${sku_sp_san_2055}
     API Mapping hàng hóa tại tab liên kết kênh bán Tiki                      ${ma_hh_kv_2055}        ${sku_sp_san_2055}
     API GET thông tin hàng hóa trên sàn Tiki              ${tiki_shop}            ${sku_sp_san_2055}
@@ -33,7 +33,7 @@ ${ten_hh_Kv_2055}            HH Auto mapping api 011
 
 [tiki] Xoá hàng hoá KV có liên kết với sàn TMĐT
     [Tags]     KOL-2041     tiki   system    live    dev    quick   api    mapping
-    [Setup]    Kiểm tra HH KV đã được tạo                    auto2041APITIKI     HH KV tIKI 2041 Xóa hh KV có lk sàn
+    [Setup]    Kiểm tra hàng hóa KV đã được tạo                    auto2041APITIKI     HH KV tIKI 2041 Xóa hh KV có lk sàn
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                    ${sku_sp_san_2055}
     API Mapping hàng hóa tại tab liên kết kênh bán Tiki      auto2041APITIKI    ${sku_sp_san_2055}
     delete product thr api                                   auto2041APITIKI
@@ -54,6 +54,7 @@ Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết
     [Arguments]    ${sku_sp_san}    ${ma_hh_KV}
     ${resp}    API GET thông tin hàng hóa trên sàn Tiki            ${tiki_shop}        ${sku_sp_san}
     ${check}    run keyword and return status      should contain              ${resp.text}         KvProductSku":"${ma_hh_kv}"
+    run keyword if    ${sku_sp_san}    ${ma_hh_KV}
 
 Kiểm tra chưa có liên kết hh đối với sp trên sàn
     [Arguments]    ${sku_sp_san}
@@ -61,11 +62,6 @@ Kiểm tra chưa có liên kết hh đối với sp trên sàn
     log    ${resp}
     ${check}    run keyword and return status      should contain            ${resp.text}        "KvProductSku":""
     run keyword if    '${check}'=='False'     Xóa mapping HH Tiki bằng sản phẩm trên sàn     ${tiki_shop}    ${sku_sp_san}
-
-Kiểm tra HH KV đã được tạo
-    [Arguments]     ${ma_hh}    ${ten_hh}
-    ${get_pr_id_1}    Get product ID    ${ma_hh}
-    run keyword if    '${get_pr_id_1}'=='0'    Tạo hàng hoá KV trên trang Danh mục qua API     ${ma_hh}     ${ten_hh}    auto_test   66000    50000    9000
 
 Login qua API
     Get BearerToken as suite variable    admin

@@ -22,7 +22,7 @@ ${ma_sp_kv}           automapcase11458796
 
 [Lazada] Xoá hàng hoá KV có liên kết với sàn TMĐT
     [Tags]     KOL-2042     lazada   system    live    dev    quick   api    mapping
-    [Setup]    Kiểm tra HH KV đã được tạo                           auto2042APIlazada           HH KV LZD 2042 Xóa hh KV có lk sàn
+    [Setup]    Kiểm tra hàng hóa KV đã được tạo                           auto2042APIlazada           HH KV LZD 2042 Xóa hh KV có lk sàn
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                mm01
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada        mm01                        auto2042APIlazada
     delete product thr api                                          auto2042APIlazada
@@ -47,14 +47,6 @@ Kiểm tra hh KV đã bị xóa với hàng trên sàn tại danh sách hàng li
     ${res}    API GET thông tin hàng hóa trên sàn Lazada     ${lazada_shop}    ${ma_sku_hh_san}
     should not contain    ${res.text}     "KvProductSku":"${ma_hh_kv}"
     should contain    ${res.text}     "KvProductSku":""
-
-Kiểm tra HH KV đã được tạo
-    [Arguments]     ${ma_hh}    ${ten_hh}
-    ${get_pr_id_1}    Get product ID    ${ma_hh}
-    run keyword if    '${get_pr_id_1}'=='0'    Tạo hàng hoá KV trên trang Danh mục qua API     ${ma_hh}     ${ten_hh}    auto_test   66000    50000    9000
-    set test variable      ${ma_hh}         ${ma_hh}
-    set test variable      ${ten_hh}        ${ten_hh}
-    set test variable      ${gia_ban}       66000
 
 Kiểm tra chưa có liên kết hh đối với sp trên sàn
     [Arguments]    ${sku_sp_san}
