@@ -1,23 +1,17 @@
 *** Settings ***
 Resource    ../../../../../Api/import.robot
 Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
+Resource    ../../../../Omni_Channel/Lazada/Hang_Hoa/Dong_Bo_Ton_Kho_Va_Gia/dong_bo_ton_kho_va_gia.robot
 Suite Setup        Login qua API
 
 *** Variables ***
 ${ma_sku_lazada}     AUTOinventoryCaseLazada
 ${ten_sp_kv}         AUTOinventoryCaseLazada
+#${ten_sp_lazada}     AUTOinventoryCaseLazada
 ${ma_sp_kv}          AUTOinventoryCaseLazada
+${seller_sku_hang_hoa}      6426291808
 
 *** Test Cases ***
-[Lazada] Đồng bộ giá bán trên Lazada
-    [Tags]   KOL-1626  lazada    smoke   quick   system  live    dev   api    price
-    Lấy thông tin cấu hình thiết lập            lazada
-    Bật đồng bộ giá                             lazada
-    Lấy item id của sản phẩm                    ${lazada_shop}   ${ten_sp_kv}
-    Mapping hàng hóa trên sàn                   ${ma_sku_lazada}  ${ma_sp_kv}
-    Thay đổi giá của sản phẩm                   ${ma_sp_kv}
-    Kiểm tra đồng bộ giá trên Lazada thông qua API
-
 [Lazada] Đồng bộ tồn kho trên Lazada
     [Tags]   KOL-1625    lazada     quick     smoke  system  live    dev   api    inventory
     Lấy thông tin cấu hình thiết lập            lazada
@@ -34,7 +28,7 @@ Login qua API
     set suite variable    ${channel_id}     ${channel_id}
 
 Mapping hàng hóa trên sàn
-    [Arguments]    ${ma_sku_lazada}      ${ma_sp_kv}
+    [Arguments]    ${lazada_shop}   ${ma_sku_lazada}      ${ma_sp_kv}       ${item_sku}     ${item_id}
     run keyword and ignore error          Delete product mapping Lazada                    ${lazada_shop}   ${ma_sp_kv}       ${item_id}
     Mapping product with Lazada thr API              ${lazada_shop}   ${ma_sku_lazada}  ${ma_sp_kv}   ${item_sku}  ${ten_sp_kv}
 
@@ -58,6 +52,7 @@ Lấy item id của sản phẩm
     set test variable    ${item_id}             ${item_id}
     set test variable    ${parent_item_id}      ${parent_item_id}
     set test variable    ${item_sku}            ${item_sku}
+    [Return]    ${item_id}     ${item_sku}
 
 Kiểm tra đồng bộ tồn kho trên Lazada thông qua API
     wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ tồn kho trên Lazada
