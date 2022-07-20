@@ -75,10 +75,10 @@ ${sku_sp_02_san_10181}             kolShopee1VN10181
     Kiểm tra đồng bộ Tồn trên Shopee với liên kết 1 vs N khi mapping trùng SKU                              inventory10180as
     Kiểm tra đồng bộ Tồn trên Shopee với liên kết 1 vs N khi mapping trùng SKU                              iven47863shopee10180
     Xóa mapping HH Shopee bằng sản phẩm trên sàn                                    ${shopee_shop}          inventory10180as
-    Kiểm tra đồng bộ tồn kho trên Shopee                                            iven47863shopee10180      88
+    Kiểm tra đồng bộ tồn kho trên Shopee thông qua API                                            iven47863shopee10180      88
 
 [Shopee] Kiểm tra đồng bộ tồn kho khi tắt tính năng đồng bộ tồn
-#    [Tags]    KOL-10178    shopee    system    live   dev     api    inventory
+    [Tags]    KOL-10178    shopee    system    live   dev     api    inventory
     [Documentation]     1: Hàng hóa A là hàng ở KV đã mapping với hàng hóa A trên sàn, 2: Thiết lập => Cập nhật kết nối Shopee => Tắt đồng bộ tồn kho
         ...             3: Danh mục hàng hóa => Cập nhật tồn kho hàng hóa = 104: Kiểm tra đồng bộ tồn lên sàn
         ...             Expected Result: Không đồng bộ tồn kho lên sàn
@@ -181,7 +181,8 @@ Kiểm tra đồng bộ giá trên Shopee
     should be equal as numbers   ${response.json()['item']['price']}  ${gia_moi}
 
 Kiểm tra đồng bộ tồn kho trên Shopee thông qua API
-    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ tồn kho trên Shopee
+    [Arguments]     ${item_id}=${ma_sku_shopee}    ${ton}=${ton_moi}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ tồn kho trên Shopee    ${item_id}    ${ton}
 
 Kiểm tra đồng bộ tồn kho trên Shopee
     [Arguments]     ${item_id}=${ma_sku_shopee}    ${ton}=${ton_moi}
