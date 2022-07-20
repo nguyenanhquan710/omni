@@ -48,6 +48,10 @@ ${sendo_secret_key}         1d16c82e0ad94938ba5f31d2c49ae051
 ${sendo_shop}               KiotvietTest
 ${sendo_auth_id}            923
 
+#Tiktok Shop
+${tiktok_shop}              An95 Store
+${tiktok_auth_id}           831
+
 #Api
 ${API_URL}                  https://autotmdt01.kvpos.com:59923/api
 ${BRANCH_ID}                2911
