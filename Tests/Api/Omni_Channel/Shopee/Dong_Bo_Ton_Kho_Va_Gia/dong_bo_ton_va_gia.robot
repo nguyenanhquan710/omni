@@ -82,8 +82,34 @@ ${sku_sp_02_san_10181}             kolShopee1VN10181
     [Documentation]     1: Hàng hóa A là hàng ở KV đã mapping với hàng hóa A trên sàn, 2: Thiết lập => Cập nhật kết nối Shopee => Tắt đồng bộ tồn kho
         ...             3: Danh mục hàng hóa => Cập nhật tồn kho hàng hóa = 104: Kiểm tra đồng bộ tồn lên sàn
         ...             Expected Result: Không đồng bộ tồn kho lên sàn
+    Kiểm tra hàng hóa KV đã được tạo                                        shopee10180inven147             đồng bộ tồn shopee bằng xóa HH 78           ton=88
+    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết          inventory10180as                shopee10180inven147
+    Lấy thông tin tồn kho hh KV                                             shopee10180inven147
+    should be equal as strings      ${ton_kho}      88
+    Lấy thông tin cấu hình thiết lập                        shopee
+    Tắt đồng bộ tồn                                         shopee
+    Thay đổi tồn của sản phẩm                               shopee10180inven147
+    Kiểm tra không đồng bộ tồn KV lên sàn                   shopee10180inven147      inventory10180as
+    [Teardown]     run keywords     Thay đổi tồn của sản phẩm     shopee10180inven147    88    AND    Bật đồng bộ tồn     shopee
 
+[Shopee] Kiểm tra đồng bộ tồn kho với hàng combo
+    [Tags]
+    [Documentation]
+    API thêm hàng hóa Combo với 2 hàng thành phần       combo00001     hàng test tồn combo    auto_test    macomboTP1    macomboTP2
 *** Keywords ***
+Kiểm tra không đồng bộ tồn KV lên sàn
+    [Documentation]     thời gian kiểm tra khoảng 75s
+    [Arguments]         ${ma_hh_kv}      ${sku_sp_san}
+    FOR    ${i}    IN RANGE     ${retry}
+        ${ton_sp_san}    Lấy thông tin tồn kho của sp trên sàn     ${sku_sp_san}
+        Lấy thông tin tồn kho hh KV    ${ma_hh_kv}
+        ${check}    run keyword and return status    should not be equal as strings     ${ton_kho}    ${ton_sp_san}
+        run keyword if     '${check}'=='False'    fail    vẫn đồng bộ tồn lên sàn ${ton_kho}=${ton_sp_san}
+        run keyword if     '${check}'=='True'       Sleep    ${retry_interval}
+        exit for loop if      '${i}'=='3'
+    END
+
+
 Lấy thông tin tồn kho hh KV
     [Arguments]     ${ma_hh_kv}
     ${resp}    Get product kv Info thr API     ${ma_hh_kv}
@@ -166,8 +192,9 @@ Thay đổi giá của sản phẩm
     Update product thr API      none  ${ma_sp_kv}  none  ${gia_moi}  none
 
 Thay đổi tồn của sản phẩm
-    [Arguments]    ${ma_sp_kv}
-    ${ton_moi}                  generate random string      3   [NUMBERS]
+    [Arguments]    ${ma_sp_kv}     ${ton}=random
+    ${tinh_ton}                  generate random string      3   [NUMBERS]
+    ${ton_moi}    set variable if     '${ton}'!='random'     ${ton}    ${tinh_ton}
     set test variable           ${ton_moi}     ${ton_moi}
     Update product thr API      none  ${ma_sp_kv}  none  none   ${ton_moi}
 

@@ -2412,6 +2412,3 @@ Get list master product from product code
         Append To List    ${list_code}    ${get_master_code}
     END
     Return From Keyword    ${list_code}
-
-Tạo hàng hóa KV mapping với hàng hóa trên sàn tại danh sách hàng liên kết
-    [Arguments]
