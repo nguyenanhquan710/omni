@@ -14,7 +14,7 @@ Suite Teardown     Close all browsers
 
 *** Variables ***
 ${email_fb}         an.nt1@citigo.com.vn
-${pass_fb}          kiotonline@12
+${pass_fb}          kiotonline@21
 ${page_fb_1}        Page này Hồng tạo để đi comment dạo
 ${page_fb_2}        U là trời.
 
