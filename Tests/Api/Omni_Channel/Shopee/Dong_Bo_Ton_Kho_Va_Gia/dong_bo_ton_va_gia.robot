@@ -5,7 +5,7 @@ Resource    ../../../../../Common/Lib/common_keywords.robot
 Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Suite Setup        Login qua API
 *** Variables ***
-${ma_sku_shopee}     100013044
+${ma_sku_shopee}     AUTOinventoryCaseShopee
 ${ma_sp_kv}          AUTOinventoryCase1
 ######### KOL_7693 ####
 ${sku_sp_san_kv_7693}           kol7693SHOPEEinve478
