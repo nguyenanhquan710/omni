@@ -13,17 +13,9 @@ ${ten_sp_KV_7693}              hh đồng bộ tồn shopee 1vsn 988
 ###### KOL-10181 ###
 ${sku_sp_01_san_10181}             10181shopeelhdiqio783
 ${sku_sp_02_san_10181}             kolShopee1VN10181
-
+#####kol-10176#####
+${SKU_ma_hh_san_KV}                     butbi10176combo            # tc check mapping trùng sku
 *** Test Cases ***
-[Shopee] Đồng bộ giá bán trên shopee
-    [Tags]    KOL-1624  shopee   smoke   system   live    dev    quick  api    price
-    [Setup]    Kiểm tra hàng hóa KV đã được tạo             ${ma_sp_kv}         ${ma_sp_kv}
-    Lấy thông tin cấu hình thiết lập                        shopee
-    Bật đồng bộ giá                                         shopee
-    Mapping hàng hóa trên sàn                               ${ma_sku_shopee}  ${ma_sp_kv}
-    Thay đổi giá của sản phẩm                               ${ma_sp_kv}
-    Kiểm tra đồng bộ giá trên Shopee thông qua API
-
 [Shopee] Đồng bộ tồn kho trên shopee
     [Tags]    KOL-1623  shopee   smoke   system    live   dev   quick   api    inventory
     Lấy thông tin cấu hình thiết lập            shopee
@@ -93,10 +85,32 @@ ${sku_sp_02_san_10181}             kolShopee1VN10181
     [Teardown]     run keywords     Thay đổi tồn của sản phẩm     shopee10180inven147    88    AND    Bật đồng bộ tồn     shopee
 
 [Shopee] Kiểm tra đồng bộ tồn kho với hàng combo
-    [Tags]
-    [Documentation]
-    API thêm hàng hóa Combo với 2 hàng thành phần       combo00001     hàng test tồn combo    auto_test    macomboTP1    macomboTP2
+    [Tags]    KOL-10176    shopee    system    live   dev     api    inventory
+    [Documentation]    1: Hàng hóa mã A1 là hàng combo trên KV       2: Liên kết hàng hóa với hàng trùng mã trên sàn        3: Kiểm tra đồng bộ tồn kho hàng hóa
+    ...         EXPECT:    -không đồng bộ tồn kho lên sàn với hàng combo-Không có lịch sử thao tác đồng bộ
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                        ${SKU_ma_hh_san_KV}
+    Lấy thông tin cấu hình thiết lập            shopee
+    Kiểm tra hàng combo đã được tạo                                         ${SKU_ma_hh_san_KV}      KT Đồng bộ tồn kho shopee 10176    TP01macombo10176      TP02macombo10176
+    Tùy chỉnh đồng bộ mapping hàng hóa                              Shopee              auto_mapping_product=${True}
+    Kiểm tra hàng hóa đã đồng bộ qua API                            butbi10176combo
+    Thay đổi tồn của sản phẩm                               ${SKU_ma_hh_san_KV}
+    Kiểm tra không đồng bộ tồn KV lên sàn                   ${SKU_ma_hh_san_KV}      ${SKU_ma_hh_san_KV}
+
 *** Keywords ***
+Kiểm tra hàng hóa đã đồng bộ
+    [Arguments]    ${ma_sku_kv}
+    ${get_item_id}    ${get_parent_item_id}    ${ma_sku_shopee}    Get item id, parent item id and item sku in Shopee by Kv Product Sku thr API   ${shopee_shop}      ${ma_sku_kv}
+    should be equal as strings    ${ma_sku_shopee}      ${ma_sku_kv}
+
+Kiểm tra hàng hóa đã đồng bộ qua API
+    [Arguments]    ${ma_sku_kv}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra hàng hóa đã đồng bộ  ${ma_sku_kv}
+
+Kiểm tra hàng combo đã được tạo
+    [Arguments]     ${ma_hh_combo}    ${ten_hh_combo}     ${ma_hh_combo1}    ${ma_hh_combo2}    ${nhom_hh}=auto_test
+    ${get_pr_id_1}    Get product ID    ${ma_hh_combo}
+    run keyword if    '${get_pr_id_1}'=='0'    API thêm hàng hóa Combo với 2 hàng thành phần     ${ma_hh_combo}     ${ten_hh_combo}    ${nhom_hh}   ${ma_hh_combo1}    ${ma_hh_combo2}
+
 Kiểm tra không đồng bộ tồn KV lên sàn
     [Documentation]     thời gian kiểm tra khoảng 75s
     [Arguments]         ${ma_hh_kv}      ${sku_sp_san}
