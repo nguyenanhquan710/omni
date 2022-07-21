@@ -29,6 +29,18 @@ ${ma_sp_kv}          AUTOinventoryCaseLazada
     Thay đổi tồn của sản phẩm                   ${ma_sp_kv}
     Kiểm tra đồng bộ tồn kho trên Lazada thông qua API
 
+[Lazada] Kiểm tra đồng bộ tồn kho hàng hóa = cách thay đổi công thức đồng bộ số lượng bán
+   [Tags]   KOL-10267    lazada     quick     smoke  system  live    dev   api    inventory
+   Lấy thông tin cấu hình thiết lập            lazada
+   Bật đồng bộ tồn                             lazada       2
+   Lấy item id của sản phẩm                    ${lazada_shop}   ${ten_sp_kv}
+   Mapping hàng hóa trên sàn                   ${ma_sku_lazada}  ${ma_sp_kv}
+   Lấy thông tin tồn kho hh KV                 ${ma_sp_kv}
+   Lấy thông tin khách hàng đặt qua API        ${ma_sp_kv}
+   Kiểm tra đồng bộ tồn kho trên Lazada theo công thức tồn kho trừ đặt hàng
+
+
+
 *** Keywords ***
 Login qua API
     Get BearerToken as suite variable    admin
@@ -37,7 +49,7 @@ Login qua API
 
 Mapping hàng hóa trên sàn
     [Arguments]    ${ma_sku_lazada}      ${ma_sp_kv}
-    run keyword and ignore error          Delete product mapping Lazada                    ${lazada_shop}   ${ma_sp_kv}       ${item_id}
+    run keyword and ignore error          Delete product mapping Lazada                    ${lazada_shop}    ${ma_sp_kv}       ${item_id}
     Mapping product with Lazada thr API              ${lazada_shop}   ${ma_sku_lazada}  ${ma_sp_kv}   ${item_sku}  ${ten_sp_kv}
 
 Thay đổi giá của sản phẩm
@@ -77,3 +89,11 @@ Kiểm tra đồng bộ giá trên Lazada
     ${response}     Get item information via lazada api     ${parent_item_id}   ${item_id}
     log    ${response.json()}
     should be equal as numbers     ${response.json()['data']['skus'][0]['price']}  ${gia_moi}
+
+Kiểm tra đồng bộ tồn kho trên Lazada theo công thức tồn kho trừ đặt hàng
+   [Arguments]       ${item_id}=${ma_sku_lazada}
+    ${ton_tru_dat}   evaluate  ${ton_kho}-${KH_dat}
+    ${item_id}  ${parent_item_id}  ${item_sku}  Get item id and parent item id in Lazada by kv product name     ${lazada_shop}   ${ma_sp_kv}
+    ${response}     Get item information via Lazada api     ${parent_item_id}   ${item_id}
+    Log    ${response.json()['data']['skus'][0]['quantity']}
+    should be equal as numbers     ${response.json()['data']['skus'][0]['quantity']}   ${ton_tru_dat}

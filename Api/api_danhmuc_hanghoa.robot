@@ -2476,5 +2476,17 @@ Get list master product from product code
     END
     Return From Keyword    ${list_code}
 
-Tạo hàng hóa KV mapping với hàng hóa trên sàn tại danh sách hàng liên kết
-    [Arguments]
+Lấy thông tin tồn kho hh KV
+    [Arguments]     ${ma_hh_kv}
+    ${resp}    Get product kv Info thr API     ${ma_hh_kv}
+    ${ton_kho}    get value from json    ${resp.json()}     $..Data[?(@.Code=="${ma_hh_kv}")].OnHand
+    ${ton_kho}    set variable if    ${ton_kho}    ${ton_kho}[0]    0
+    run keyword if    '${ton_kho}'=='0'    Fail    Hàng hóa có tồn bằng 0
+    set test variable     ${ton_kho}    ${ton_kho}
+
+Lấy thông tin khách hàng đặt qua API
+    [Arguments]    ${ma_hh_kv}
+    ${resp}    Get product kv Info thr API     ${ma_hh_kv}
+    ${KH_dat}    get value from json    ${resp.json()}     $..Data[?(@.Code=="${ma_hh_kv}")].Reserved
+    ${KH_dat}    set variable if    ${KH_dat}    ${KH_dat}[0]    0
+    set test variable     ${KH_dat}    ${KH_dat}
