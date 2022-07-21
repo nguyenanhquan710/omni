@@ -58,7 +58,7 @@ ${ma_sp_B_tren_KV_2}                   automaphhcase1vsNSKU1234
     [Documentation]    1: 1: Hàng A trên KV liên kết với 10 hàng trên sàn           2: Xóa hàng A trên KV
                 ...     Do TC auto có hạn chỉ check liên kết 1 -3
                 ...    1: Tự động ngắt kết nối giữa hàng A với tất cả các hàng trên sàn
-    [Tags]    omni    KOL-2051     KOL-2053     shopee    live   dev   api    system    mapping
+    [Tags]    omni    KOL-2053     shopee    live   dev   api    system    mapping
     Tạo sản phẩm trên KV để xoá hàng hoá qua API
     Lấy thông tin cấu hình thiết lập                                shopee
     Tùy chỉnh đồng bộ mapping hàng hóa                              Shopee              auto_mapping_product=${False}

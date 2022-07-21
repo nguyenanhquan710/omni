@@ -27,6 +27,14 @@ ${endpoint_update_item}                     /api/v1/item/update
 ${endpoint_shopee_webhook}                  /api/webhookshopee
 
 *** Keywords ***
+Lấy thông tin tồn kho của sp trên sàn
+    [Arguments]    ${item_sku}
+    ${get_map_id}   ${get_item_id}   ${get_parent_item_id}     Get map id, item id, parent item id in Shopee by item sku thr API     ${shopee_shop}    ${item_sku}
+    ${response}     Get item information via shopee api     ${get_item_id}
+    Log    ${response.json()['item']['stock']}
+    ${ton_sp_san}     set variable    ${response.json()['item']['stock']}
+    [Return]     ${ton_sp_san}
+
 Tạo sản phẩm trên sàn shopee Platform SANDBOX
     [Arguments]    ${input_ten_sp}    ${seller_item_sku}    ${gia_sp}    ${sl_ton_kho}    ${change_image}=no     ${mo_ta_sp}=no
     [Documentation]    NOTE: Để tên sản phẩm, mô tả sản phẩm bằng tiếng anh, hoặc tiếng việt KHÔNG DẤU; vì để tiếng Việt sẽ lỗi "get signature"

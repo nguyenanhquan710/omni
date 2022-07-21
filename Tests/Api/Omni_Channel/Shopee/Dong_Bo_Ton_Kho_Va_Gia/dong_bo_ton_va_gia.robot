@@ -5,7 +5,7 @@ Resource    ../../../../../Common/Lib/common_keywords.robot
 Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Suite Setup        Login qua API
 *** Variables ***
-${ma_sku_shopee}     100013044
+${ma_sku_shopee}     AUTOinventoryCaseShopee
 ${ma_sp_kv}          AUTOinventoryCase1
 ######### KOL_7693 ####
 ${sku_sp_san_kv_7693}           kol7693SHOPEEinve478
@@ -75,13 +75,22 @@ ${sku_sp_02_san_10181}             kolShopee1VN10181
     Kiểm tra đồng bộ Tồn trên Shopee với liên kết 1 vs N khi mapping trùng SKU                              inventory10180as
     Kiểm tra đồng bộ Tồn trên Shopee với liên kết 1 vs N khi mapping trùng SKU                              iven47863shopee10180
     Xóa mapping HH Shopee bằng sản phẩm trên sàn                                    ${shopee_shop}          inventory10180as
-    Kiểm tra đồng bộ tồn kho trên Shopee                                            iven47863shopee10180      88
+    Kiểm tra đồng bộ tồn kho trên Shopee thông qua API                                            iven47863shopee10180      88
 
 [Shopee] Kiểm tra đồng bộ tồn kho khi tắt tính năng đồng bộ tồn
-#    [Tags]    KOL-10178    shopee    system    live   dev     api    inventory
+    [Tags]    KOL-10178    shopee    system    live   dev     api    inventory
     [Documentation]     1: Hàng hóa A là hàng ở KV đã mapping với hàng hóa A trên sàn, 2: Thiết lập => Cập nhật kết nối Shopee => Tắt đồng bộ tồn kho
         ...             3: Danh mục hàng hóa => Cập nhật tồn kho hàng hóa = 104: Kiểm tra đồng bộ tồn lên sàn
         ...             Expected Result: Không đồng bộ tồn kho lên sàn
+    Kiểm tra hàng hóa KV đã được tạo                                        shopee10180inven147             đồng bộ tồn shopee bằng xóa HH 78           ton=88
+    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết          inventory10180as                shopee10180inven147
+    Lấy thông tin tồn kho hh KV                                             shopee10180inven147
+    should be equal as strings      ${ton_kho}      88
+    Lấy thông tin cấu hình thiết lập                        shopee
+    Tắt đồng bộ tồn                                         shopee
+    Thay đổi tồn của sản phẩm                               shopee10180inven147
+    Kiểm tra không đồng bộ tồn KV lên sàn                   shopee10180inven147      inventory10180as
+    [Teardown]     run keywords     Thay đổi tồn của sản phẩm     shopee10180inven147    88    AND    Bật đồng bộ tồn     shopee
 
 [Shopee] Kiểm tra đồng bộ tồn kho hàng hóa = cách thay đổi công thức đồng bộ số lượng bán
     [Tags]     KOL-10173    shopee    system    live   dev     api    inventory
@@ -97,6 +106,31 @@ ${sku_sp_02_san_10181}             kolShopee1VN10181
 
 *** Keywords ***
 
+[Shopee] Kiểm tra đồng bộ tồn kho với hàng combo
+    [Tags]
+    [Documentation]
+    API thêm hàng hóa Combo với 2 hàng thành phần       combo00001     hàng test tồn combo    auto_test    macomboTP1    macomboTP2
+*** Keywords ***
+Kiểm tra không đồng bộ tồn KV lên sàn
+    [Documentation]     thời gian kiểm tra khoảng 75s
+    [Arguments]         ${ma_hh_kv}      ${sku_sp_san}
+    FOR    ${i}    IN RANGE     ${retry}
+        ${ton_sp_san}    Lấy thông tin tồn kho của sp trên sàn     ${sku_sp_san}
+        Lấy thông tin tồn kho hh KV    ${ma_hh_kv}
+        ${check}    run keyword and return status    should not be equal as strings     ${ton_kho}    ${ton_sp_san}
+        run keyword if     '${check}'=='False'    fail    vẫn đồng bộ tồn lên sàn ${ton_kho}=${ton_sp_san}
+        run keyword if     '${check}'=='True'       Sleep    ${retry_interval}
+        exit for loop if      '${i}'=='3'
+    END
+
+
+Lấy thông tin tồn kho hh KV
+    [Arguments]     ${ma_hh_kv}
+    ${resp}    Get product kv Info thr API     ${ma_hh_kv}
+    ${ton_kho}    get value from json    ${resp.json()}    $.Data..OnHand
+    ${ton_kho}    set variable if    ${ton_kho}    ${ton_kho}[0]    0
+    run keyword if    '${ton_kho}'=='0'    Fail    Hàng hóa có tồn bằng 0
+    set test variable     ${ton_kho}    ${ton_kho}
 
 Kiểm tra chưa có liên kết hh đối với sp trên sàn
     [Arguments]    ${sku_sp_san}
@@ -172,8 +206,9 @@ Thay đổi giá của sản phẩm
     Update product thr API      none  ${ma_sp_kv}  none  ${gia_moi}  none
 
 Thay đổi tồn của sản phẩm
-    [Arguments]    ${ma_sp_kv}
-    ${ton_moi}                  generate random string      3   [NUMBERS]
+    [Arguments]    ${ma_sp_kv}     ${ton}=random
+    ${tinh_ton}                  generate random string      3   [NUMBERS]
+    ${ton_moi}    set variable if     '${ton}'!='random'     ${ton}    ${tinh_ton}
     set test variable           ${ton_moi}     ${ton_moi}
     Update product thr API      none  ${ma_sp_kv}  none  none   ${ton_moi}
 
@@ -187,7 +222,8 @@ Kiểm tra đồng bộ giá trên Shopee
     should be equal as numbers   ${response.json()['item']['price']}  ${gia_moi}
 
 Kiểm tra đồng bộ tồn kho trên Shopee thông qua API
-    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ tồn kho trên Shopee
+    [Arguments]     ${item_id}=${ma_sku_shopee}    ${ton}=${ton_moi}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ tồn kho trên Shopee    ${item_id}    ${ton}
 
 Kiểm tra đồng bộ tồn kho trên Shopee
     [Arguments]     ${item_id}=${ma_sku_shopee}    ${ton}=${ton_moi}
