@@ -120,7 +120,24 @@ ${SKU_ma_hh_san_KV}                     butbi10176combo            # tc check ma
     Thay đổi tồn của sản phẩm                               ${SKU_ma_hh_san_KV}
     Kiểm tra không đồng bộ tồn KV lên sàn                   ${SKU_ma_hh_san_KV}      ${SKU_ma_hh_san_KV}
 
+
+[Shopee] Kiểm tra đồng bộ tồn kho hàng hóa = cách thay đổi công thức đồng bộ số lượng bán
+    [Tags]     KOL-10173    shopee    system    live   dev     api    inventory
+    [Documentation]    Cập nhật kết nối => Thay đổi công thức đồng bộ số lượng bán = tồn kho - đặt hàng
+        ...            Expected Result: Đồng bộ tồn kho đúng theo công thức = tồn kho - đặt hàng lên sàn
+    Lấy thông tin cấu hình thiết lập            shopee
+    Bật đồng bộ tồn                             shopee        2
+    Mapping hàng hóa trên sàn                   ${ma_sku_shopee}  ${ma_sp_kv}
+    Lấy thông tin tồn kho hh KV                 ${ma_sp_kv}
+    Lấy thông tin khách hàng đặt qua API        ${ma_sp_kv}
+    Kiểm tra đồng bộ tồn kho trên Shopee theo công thức tồn kho trừ đặt hàng thông qua API
+
 *** Keywords ***
+[Shopee] Kiểm tra đồng bộ tồn kho với hàng combo
+    [Tags]
+    [Documentation]
+    API thêm hàng hóa Combo với 2 hàng thành phần       combo00001     hàng test tồn combo    auto_test    macomboTP1    macomboTP2
+
 Kiểm tra HH dịch vụ đã được tạo
     [Arguments]     ${ma_hh_service}    ${ten_hh_service}         ${nhom_hh}=auto_test
     ${get_pr_id_1}    Get product ID    ${ma_hh_combo}
@@ -156,15 +173,6 @@ Kiểm tra không đồng bộ tồn KV lên sàn
         run keyword if     '${check}'=='True'       Sleep    ${retry_interval}
         exit for loop if      '${i}'=='3'
     END
-
-
-Lấy thông tin tồn kho hh KV
-    [Arguments]     ${ma_hh_kv}
-    ${resp}    Get product kv Info thr API     ${ma_hh_kv}
-    ${ton_kho}    get value from json    ${resp.json()}    $.Data..OnHand
-    ${ton_kho}    set variable if    ${ton_kho}    ${ton_kho}[0]    0
-    run keyword if    '${ton_kho}'=='0'    Fail    Hàng hóa có tồn bằng 0
-    set test variable     ${ton_kho}    ${ton_kho}
 
 Kiểm tra chưa có liên kết hh đối với sp trên sàn
     [Arguments]    ${sku_sp_san}
@@ -264,3 +272,14 @@ Kiểm tra đồng bộ tồn kho trên Shopee
     ${response}     Get item information via shopee api     ${get_item_id}
     Log    ${response.json()['item']['stock']}
     should be equal as numbers    ${response.json()['item']['stock']}   ${ton}
+
+Kiểm tra đồng bộ tồn kho trên Shopee theo công thức tồn kho trừ đặt hàng thông qua API
+    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ tồn kho trên Shopee theo công thức tồn kho trừ đặt hàng
+
+Kiểm tra đồng bộ tồn kho trên Shopee theo công thức tồn kho trừ đặt hàng
+    [Arguments]     ${item_id}=${ma_sku_shopee}
+    ${ton_tru_dat}   evaluate  ${ton_kho}-${KH_dat}
+    ${get_map_id}   ${get_item_id}   ${get_parent_item_id}     Get map id, item id, parent item id in Shopee by item sku thr API     ${shopee_shop}    ${item_id}
+    ${response}     Get item information via shopee api     ${get_item_id}
+    Log    ${response.json()['item']['stock']}
+    should be equal as numbers    ${response.json()['item']['stock']}   ${ton_tru_dat}
