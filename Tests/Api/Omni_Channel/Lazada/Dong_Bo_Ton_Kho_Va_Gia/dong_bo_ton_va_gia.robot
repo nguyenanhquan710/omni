@@ -47,8 +47,8 @@ Login qua API
 
 Mapping hàng hóa trên sàn
     [Arguments]    ${ma_sku_lazada}      ${ma_sp_kv}
-    run keyword and ignore error          Delete product mapping Lazada                    ${lazada_shop}    ${ma_sp_kv}       ${item_id}
-    Mapping product with Lazada thr API              ${lazada_shop}   ${ma_sku_lazada}  ${ma_sp_kv}   ${item_sku}  ${ten_sp_kv}
+    run keyword and ignore error          Xóa mapping HH Lazada bằng sản phẩm trên sàn                   ${lazada_shop}        ${item_id}
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada           ${ma_sku_lazada}  ${ma_sp_kv}
 
 Thay đổi giá của sản phẩm
     [Arguments]    ${ma_sp_kv}
