@@ -39,8 +39,6 @@ ${ma_sp_kv}          AUTOinventoryCaseLazada
    Lấy thông tin khách hàng đặt qua API        ${ma_sp_kv}
    Kiểm tra đồng bộ tồn kho trên Lazada theo công thức tồn kho trừ đặt hàng
 
-
-
 *** Keywords ***
 Login qua API
     Get BearerToken as suite variable    admin
