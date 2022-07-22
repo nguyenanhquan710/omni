@@ -123,15 +123,6 @@ Kiểm tra không đồng bộ tồn KV lên sàn
         exit for loop if      '${i}'=='3'
     END
 
-
-Lấy thông tin tồn kho hh KV
-    [Arguments]     ${ma_hh_kv}
-    ${resp}    Get product kv Info thr API     ${ma_hh_kv}
-    ${ton_kho}    get value from json    ${resp.json()}    $.Data..OnHand
-    ${ton_kho}    set variable if    ${ton_kho}    ${ton_kho}[0]    0
-    run keyword if    '${ton_kho}'=='0'    Fail    Hàng hóa có tồn bằng 0
-    set test variable     ${ton_kho}    ${ton_kho}
-
 Kiểm tra chưa có liên kết hh đối với sp trên sàn
     [Arguments]    ${sku_sp_san}
     ${res}    API GET thông tin hàng hóa trên sàn Shopee           ${shopee_shop}       ${sku_sp_san}
