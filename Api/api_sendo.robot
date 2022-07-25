@@ -26,7 +26,7 @@ API Mapping hàng hóa trên sàn với sản phẩm KV sàn Sendo
     ${retailerID}    get retailerid
     ${kv_pr_id}    get product id     ${ma_hh_KV}
     ${ten_hh_kv}    ${none}    get product name and price frm api     ${ma_hh_KV}
-    ${body}    catenate    {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://sellercenter.lazada.vn/product/publish/edit/${get_item_id}","Id":"${get_map_id}","ItemId":"${get_item_id}","ItemName":"${ten_sp_tren_san}","ItemSku":"${ma_Sku_sp_san}","ItemImages":[],"ParentItemId":"${get_item_id}","ChannelType":1,"Type":1,"RetailerId":${retailerID},"RetailerCode":"${RETAILER_NAME}","BranchId":${branch_id},"ChannelId":${ChannelId},"IsConnected":false,"KvProductId":${kv_pr_id},"KvProductSku":"${ma_hh_KV}","ErrorMessage":"","Status":"active","isSearch":true,"productSearchParam":"${ma_hh_KV}","KvProductFullName":"${ten_hh_kv}"}}
+    ${body}    catenate    {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://ban.sendo.vn/san-pham/${get_item_id}","Id":"${get_map_id}","ItemId":"${get_item_id}","ItemName":"${ten_sp_tren_san}","ItemSku":"${ma_Sku_sp_san}","ItemImages":[],"ParentItemId":"${get_item_id}","ChannelType":4,"Type":1,"RetailerId":${retailerID},"RetailerCode":"${RETAILER_NAME}","BranchId":${branch_id},"ChannelId":${ChannelId},"IsConnected":false,"KvProductId":${kv_pr_id},"KvProductSku":"${ma_hh_KV}","ErrorMessage":"","Status":"active","isSearch":true,"productSearchParam":"${ma_hh_KV}","KvProductFullName":"${ten_hh_kv}"}}
     log    ${body}
     ${headers}    Create Dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json; charset=utf-8
     Create Session    session1    ${API_URL}    headers=${headers}    verify=True
@@ -52,7 +52,7 @@ Xóa mapping HH Sendo bằng sản phẩm trên sàn
     [Arguments]     ${input_shop_sendo}     ${ma_Sku_sp_san}
     Lấy thông tin cấu hình thiết lập                                sendo
     Tùy chỉnh đồng bộ mapping hàng hóa                              sendo              auto_mapping_product=${False}
-    ${get_item_id}      ${none}    Get item id and parent item id in Sendo by product code thr API    ${input_shop_sendo}    ${ma_Sku_sp_san}
+    ${get_map_id}   ${get_item_id}    ${get_parent_item_id}    Get map id, item id, parent item id in Sendo by item sku thr API    ${input_shop_sendo}    ${ma_Sku_sp_san}
     ${get_channel_id}   get sendo channel id thr api     ${input_shop_sendo}
     ${resp}    API GET thông tin hàng hóa trên sàn Sendo    ${input_shop_sendo}    ${ma_Sku_sp_san}
     ${get_product_kv_id}    get value from json     ${resp.json()}    $.Data..KvProductId

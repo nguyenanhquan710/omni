@@ -1,23 +1,24 @@
 *** Settings ***
 Resource    ../../../../Api/import.robot
 Resource    ../../../../Resources/Environment_Data/Env_Product/${env}.robot
-Suite Setup        Login qua API
+
+Suite Setup         Login qua API
 *** Variables ***
 *** Test Cases ***
 [Sendo] Xoá hàng hoá KV có liên kết với sàn TMĐT
     [Tags]     KOL-2045  sendo    system    live    dev    quick   api    mapping
-    [Setup]    Kiểm tra hàng hóa KV đã được tạo                               auto2045APIsendo                HH KV Sendo 2045 Xóa hh KV có lk sàn
+    [Setup]    Kiểm tra hàng hóa KV đã được tạo                               auto2046APIsendo478                HH KV Sendo 2045 Xóa hh KV có lk sàn
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                    SD0508005
-    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Sendo             SD0508005                         auto2045APIsendo
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Sendo             SD0508005                         auto2046APIsendo478
     delete product thr api                                              auto2045APIsendo
-    Kiểm tra hh KV đã bị xóa với hàng trên sàn tại danh sách hàng liên kết              SD0508005         auto2045APIsendo
+    Kiểm tra hh KV đã bị xóa với hàng trên sàn tại danh sách hàng liên kết              SD0508005         auto2046APIsendo478
 
 [Sendo] Mapping hàng hoá không trùng SKU tại tab liên kết kênh bán
     [Tags]     KOL-2046  sendo    system    live    dev    quick   api    mapping
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                SD0508005
     Kiểm tra hàng hóa KV đã được tạo                                      auto2046APIsendo478          HH KV Sendo 2046 lkhh khac SKU
-    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Sendo         SD0508005                   auto2046APIsendo
-    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                            SD0508005                   auto2046APIsendo
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Sendo         SD0508005                   auto2046APIsendo478
+    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                            SD0508005                   auto2046APIsendo478
 
 [Sendo] Thêm hàng hoá trên popup Danh sách hàng liên kết
     [Tags]     KOL-2047  sendo    system    live    dev    quick   api    mapping
@@ -32,7 +33,7 @@ Kiểm tra chưa có liên kết hh đối với sp trên sàn
     [Arguments]    ${sku_sp_san}
     ${res}    API GET thông tin hàng hóa trên sàn Sendo          ${sendo_shop}       ${sku_sp_san}
     ${check}    run keyword and return status      should contain               ${res.text}         KvProductSku":""
-    run keyword if    '${check}'=='False'     Xóa mapping HH sendo bằng sản phẩm trên sàn     ${sendo_shop}    ${sku_sp_san}
+    run keyword if    '${check}'=='False'     Delete product mapping Sendo thr API     ${sendo_shop}    ${sku_sp_san}
 
 Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết
     [Documentation]     Cho phép check case trùng SKU và ko trùng SKU
@@ -48,5 +49,5 @@ Kiểm tra hh KV đã bị xóa với hàng trên sàn tại danh sách hàng li
 
 Login qua API
     Get BearerToken as suite variable    admin
-    ${channel_id}   ${identity_id}    Get shopee channel id and identitykey id thr API      ${sendo_shop}
+    ${channel_id}   ${identity_id}    Get Sendo channel id and identitykey id thr API         ${sendo_shop}
     set suite variable    ${channel_id}     ${channel_id}

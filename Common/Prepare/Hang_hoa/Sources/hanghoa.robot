@@ -16,37 +16,6 @@ Resource          ../../../../Api/api_danhmuc_thuoc.robot
 ${uri_tim_hh}                        /branchs/${BRANCH_ID}/masterproducts?format=json&Includes=ProductAttributes&ForSummaryRow=true&CategoryId=0&AttributeFilter=[]&ProductKey={}&ProductTypes=&IsImei=2&IsFormulas=2&IsActive=true&AllowSale=&IsBatchExpireControl=2&ShelvesIds=&TrademarkIds=&StockoutDate=alltime&supplierIds=&take=15&skip=0&page=1&pageSize=15&filter[logic]=and
 
 *** Keywords ***
-API thêm hàng hóa Combo với 2 hàng thành phần
-    [Documentation]     Là hàng hóa có nhiều hàng thành phần, vào Danh mục -> HH click thêm HH Combo -> đặt tên và thêm hàng thành phần
-    ...     ${ten_hh_tp1}= tên hh combo 1, ${ten_hh_tp2} = tên hh combo 2
-    [Arguments]    ${ui_combo_code}    ${ten_sp_combo}    ${ten_nhom}    ${ma_hh_tp1}    ${ma_hh_tp2}        ${giaban}=100        ${soluong1}=20    ${soluong2}=20
-    Kiểm tra hàng hóa KV đã được tạo      ${ma_hh_tp1}     hàng thành phần 01 ${ui_combo_code}
-    Kiểm tra hàng hóa KV đã được tạo      ${ma_hh_tp2}     hàng thành phần 02 ${ui_combo_code}
-    ${nhom_id}    Hanghoa.Get category ID    ${ten_nhom}
-    ${id_pr1}    get product id thr api     ${ma_hh_tp1}
-    ${id_pr2}    get product id thr api     ${ma_hh_tp2}
-    ${resp}    get product kv info thr api     ${ma_hh_tp1}
-    ${ten_hh_tp1}    get value from json     ${resp.json()}    $.Data..Name
-    ${BasePrice1}    get value from json     ${resp.json()}    $.Data..BasePrice
-    ${Cost1}    get value from json     ${resp.json()}    $.Data..Cost
-    ${resp}    get product kv info thr api     ${ma_hh_tp2}
-    ${ten_hh_tp2}    get value from json     ${resp.json()}    $.Data..Name
-    ${BasePrice2}    get value from json     ${resp.json()}    $.Data..BasePrice
-    ${Cost2}    get value from json     ${resp.json()}    $.Data..Cost
-    ${format_data}     catenate    [{"Id":0,"ProductType":1,"CategoryId":${nhom_id},"CategoryName":"${ten_nhom}","isActive":false,"VariantCount":0,"AllowsSale":true,"isDeleted":false,"Code":"${ui_combo_code}","BasePrice":${giaban},"Cost":0,"LatestPurchasePrice":0,"OnHand":0,"OnOrder":0,"OnHandCompareMin":0,"OnHandCompareMax":0,"CompareOnHand":0,"CompareCost":0,"CompareBasePrice":0,"CompareCode":"","CompareBarcode":"","CompareUnit":"","Reserved":0,"ActualReserved":0,"MinQuantity":0,"MaxQuantity":999999999,"CustomId":0,"CustomValue":0,"MasterProductId":0,"Unit":"","ConversionValue":1,"OrderTemplate":"","IsLotSerialControl":false,"IsRewardPoint":false,"FormulaCount":0,"Barcode":"","oldBaseUnit":"","Description":"","GenuineGuarantees":[],"StoreGuarantees":[],"RepeatGuarantee":{"Uuid":-1,"TimeType":2,"ProductId":0,"RetailerId":${RETAILER_NAME},"Description":"Toàn bộ sản phẩm"},"ProductFormulas":[{"MaterialId":${id_pr1},"MaterialName":"${ten_hh_tp1}[0]","MaterialCode":"${ma_hh_tp1}[0]","Quantity":1,"Cost":${Cost1}[0],"BasePrice":${BasePrice1}[0],"$$hashKey":"object:930"},{"MaterialId":${id_pr2},"MaterialName":"${ten_hh_tp2}[0]","MaterialCode":"${ma_hh_tp2}[0]","Quantity":1,"Cost":${Cost2}[0],"BasePrice":${BasePrice2}[0],"$$hashKey":"object:939"}],"Name":"${ten_sp_combo}","ProductFormulasOld":[{"MaterialId":${id_pr1},"MaterialName":"${ten_hh_tp1}[0]","MaterialCode":"${ma_hh_tp1}[0]","Quantity":1,"Cost":${Cost1}[0],"BasePrice":${BasePrice1}[0],"$$hashKey":"object:930"},{"MaterialId":${id_pr2},"MaterialName":"${ten_hh_tp2}[0]","MaterialCode":"${ma_hh_tp2}[0]","Quantity":1,"Cost":${Cost2}[0],"BasePrice":${BasePrice2}[0],"$$hashKey":"object:939"}],"ProductImages":[]
-    log    ${format_data}
-    ${data}    Evaluate    (None, '[{${format_data}}]')
-    ${branch_pr_cost}   Set Variable    "Id":${BRANCH_ID},"Name":"Chi nhánh trung tâm"
-    ${branch_pr_cost}     Evaluate    (None, '[{${branch_pr_cost }}]')
-    ${payload}    Create Dictionary    ListProducts=${data}     BranchForProductCosts=${branch_pr_cost}
-    Log    ${payload}
-    ${headers1}=    Create Dictionary    Retailer=${RETAILER_NAME}     Branchid=${BRANCH_ID}    Authorization=${bearertoken}    Content-Type=application/json;
-    Create Session    ss1    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1
-    ${resp}    Post request     ss1    /products/addmany    ${payload}    headers=${headers1}
-    log    ${resp.json()}
-    should not contain     ${resp.text}    Thêm mới hàng hóa không thành công
-    log    ${resp.status_code}
-
 API thêm hàng hóa dịch vụ
      [Arguments]    ${ui_product_code}    ${ten_sp}    ${ten_nhom}    ${gia_ban}    ${gia_von}
     ${cat_id}    Hanghoa.Get category ID    ${ten_nhom}
@@ -174,6 +143,7 @@ Add combo products
     log    ${resp1.status_code}
     Should Be Equal As Strings    ${resp1.status_code}    200
     Log to Console    ${resp1.json()}
+    [Return]    ${resp1}
 
 Deactive product
     [Arguments]    ${ui_product_code}
