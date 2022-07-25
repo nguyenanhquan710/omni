@@ -31,6 +31,8 @@ ${ma_sp_kv}          AUTOinventoryCaseLazada
 
 [Lazada] Kiểm tra đồng bộ tồn kho hàng hóa = cách thay đổi công thức đồng bộ số lượng bán
    [Tags]   KOL-10267    lazada     quick     smoke  system  live    dev   api    inventory
+   [Documentation]    Cập nhật kết nối => Thay đổi công thức đồng bộ số lượng bán = tồn kho - đặt hàng
+        ...            Expected Result: Đồng bộ tồn kho đúng theo công thức = tồn kho - đặt hàng lên sàn
    Lấy thông tin cấu hình thiết lập            lazada
    Bật đồng bộ tồn                             lazada       2
    Lấy item id của sản phẩm                    ${lazada_shop}   ${ten_sp_kv}
@@ -89,7 +91,7 @@ Kiểm tra đồng bộ giá trên Lazada
     should be equal as numbers     ${response.json()['data']['skus'][0]['price']}  ${gia_moi}
 
 Kiểm tra đồng bộ tồn kho trên Lazada theo công thức tồn kho trừ đặt hàng
-   [Arguments]       ${item_id}=${ma_sku_lazada}
+  # [Arguments]       ${item_id}=${ma_sku_lazada}
     ${ton_tru_dat}   evaluate  ${ton_kho}-${KH_dat}
     ${item_id}  ${parent_item_id}  ${item_sku}  Get item id and parent item id in Lazada by kv product name     ${lazada_shop}   ${ma_sp_kv}
     ${response}     Get item information via Lazada api     ${parent_item_id}   ${item_id}

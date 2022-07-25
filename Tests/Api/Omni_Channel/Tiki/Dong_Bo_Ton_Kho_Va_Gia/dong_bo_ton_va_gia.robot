@@ -29,6 +29,19 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
     Thay đổi giá của sản phẩm                   ${ma_sp_kv}
     Kiểm tra đồng bộ giá trên Tiki thông qua API
 
+[Tiki] Kiểm tra đồng bộ tồn kho hàng hóa = cách thay đổi công thức đồng bộ số lượng bán
+   [Tags]   KOL-10284    tiki     quick     smoke   system    live    dev   api    inventory
+   [Documentation]    Cập nhật kết nối => Thay đổi công thức đồng bộ số lượng bán = tồn kho - đặt hàng
+        ...            Expected Result: Đồng bộ tồn kho đúng theo công thức = tồn kho - đặt hàng lên sàn
+    Lấy thông tin cấu hình thiết lập            tiki
+    Bật đồng bộ tồn                             tiki    2
+    Lấy item id của sản phẩm                    ${tiki_shop}   ${ma_sp_kv}
+    Mapping hàng hóa trên sàn                   ${ma_sku_tiki}  ${ma_sp_kv}
+    Lấy thông tin tồn kho hh KV                 ${ma_sp_kv}
+    Lấy thông tin khách hàng đặt qua API        ${ma_sp_kv}
+    Kiểm tra đồng bộ tồn kho trên tiki theo công thức tồn kho trừ đặt hàng
+
+
 *** Keywords ***
 Login qua API
     Get BearerToken as suite variable    admin
@@ -71,3 +84,10 @@ Kiểm tra đồng bộ tồn kho trên Tiki
 Kiểm tra đồng bộ giá trên Tiki
     ${response}     Get item information via tiki api     ${item_id}
     should be equal as numbers     ${response.json()['price']}  ${gia_moi}
+
+Kiểm tra đồng bộ tồn kho trên tiki theo công thức tồn kho trừ đặt hàng
+   ${ton_tru_dat}   evaluate  ${ton_kho}-${KH_dat}
+   ${item_id}  Get item id in Tiki by product code thr API     ${tiki_shop}   ${ma_sp_kv}
+   ${response}     Get item information via tiki api     ${item_id}
+   log  ${response.json()['inventory']['warehouse_stocks'][0]['quantity_available']}
+   should be equal as numbers    ${response.json()['inventory']['warehouse_stocks'][0]['quantity_available']}     ${ton_tru_dat}
