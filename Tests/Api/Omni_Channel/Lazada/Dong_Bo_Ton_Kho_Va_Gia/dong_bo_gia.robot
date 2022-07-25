@@ -17,9 +17,10 @@ ${id_bang_gia_chung}    0
     [Tags]    KOL-1624  KOL-1553   lazada   smoke   system   live    dev    quick  api    price
     Lấy thông tin cấu hình thiết lập            lazada
     Bật đồng bộ giá                             lazada
-    ${item_id}     ${item_sku}      Lấy item id của sản phẩm     ${lazada_shop}        ${ma_sp_kv}
-    Mapping hàng hóa trên sàn                   ${lazada_shop}   ${ma_sku_lazada}      ${ma_sp_kv}       ${item_sku}     ${item_id}
+#    Xóa mapping HH Lazada bằng sản phẩm trên sàn    ${lazada_shop}      ${ma_sku_lazada}
+#    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada     ${ma_sku_lazada}      ${ma_sp_kv}
     Thay đổi giá của sản phẩm                   ${ma_sp_kv}
+    Lấy item id của sản phẩm                    ${lazada_shop}   ${ma_sp_kv}
     Kiểm tra đồng bộ giá trên Lazada thông qua API
 
 [Lazada] Thêm hàng hóa vào bảng giá thiết lập với hàng hóa có liên kết với nhiều hàng hóa trên sàn rồi mở đồng bộ giá bán
@@ -113,7 +114,7 @@ Mapping hàng hóa trên sàn
 
 Thay đổi giá của sản phẩm
     [Arguments]    ${ma_sp_kv}
-    ${gia_moi}                  generate random string      6   [NUMBERS]
+    ${gia_moi}                  generate random string      6   123456789
     set test variable           ${gia_moi}     ${gia_moi}
     Update product thr API      none  ${ma_sp_kv}  none  ${gia_moi}  none
 
