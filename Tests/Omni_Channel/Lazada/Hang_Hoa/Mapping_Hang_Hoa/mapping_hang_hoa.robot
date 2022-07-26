@@ -17,7 +17,7 @@ Test Setup            Check test run condition
 ${ten_san_pham_tren_san_case1}              AUTO mapping hh case 1 bánh ngọt
 ${ma_Sku_san_pham_tren_san_case1}           automapcase11458796
 ${ten_san_pham_tren_KV_case1}               Auto mapping hh bánh ngọt xinh xinh đẹp
-${ma_san_pham_tren_KV_case1}                automaphhcase1 songchet
+${ma_san_pham_tren_KV_case1}                automapcase11458796
 #case system
 ${ten_sp_tren_san_2}                        Đồ chơi 2
 ${SKU_sp_tren_san_2}                        1162509
@@ -32,12 +32,15 @@ ${ma_sp_tren_KV_2}                          Systemlazada478d4
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                            Lazada
     Mở menu cập nhật kết nối sàn giao dịch                              ${lazada_shop}
-    Bật tính năng tự động liên kết hàng hoá khi trùng SKU
+    Tắt tính năng tự động liên kết hàng trùng mã hàng - sku
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV              ${ten_san_pham_tren_san_case1}
-    Đi đến 'Danh mục'
-    Tìm kiếm hàng hoá trên KV                                           ${ten_san_pham_tren_KV_case1}
-    Đổi mã hàng hoá KV                                                  ${ten_san_pham_tren_KV_case1}     ${ma_Sku_san_pham_tren_san_case1}
+    Mở menu cập nhật kết nối sàn giao dịch                              ${lazada_shop}
+    Bật tính năng tự động liên kết hàng hoá khi trùng SKU
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
+#    Đi đến 'Danh mục'
+#    Tìm kiếm hàng hoá trên KV                                           ${ten_san_pham_tren_KV_case1}
+#    Đổi mã hàng hoá KV                                                  ${ten_san_pham_tren_KV_case1}     ${ma_Sku_san_pham_tren_san_case1}
     Đi đến 'Thiết lập cửa hàng'
     Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết     ${ten_san_pham_tren_san_case1}    ${ten_san_pham_tren_KV_case1}
     Đi đến 'Danh mục'
@@ -150,12 +153,12 @@ Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá
 Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết
     [Arguments]    ${ten_san_pham_tren_san}    ${ten_san_pham_KV}
     FOR   ${i}   IN RANGE    ${retry}
-        sleep    ${retry_interval}
         Đi đến 'Thiết lập cửa hàng'
         ${results}    Tìm kiếm hàng hoá trên sàn TMDT    Lazada    ${lazada_shop}    ${ten_san_pham_tren_san}
         ${check}   run keyword and return status    should contains    ${results}     ${ten_san_pham_KV}
         Đóng menu danh sách hàng liên kết
         exit for loop if    '${check}'=='True'
+        sleep    ${retry_interval}
     END
     run keyword if    '${check}'=='False'    Fail    Hàng hoá trên sàn chưa liên kết với hàng hoá KiotViet
 

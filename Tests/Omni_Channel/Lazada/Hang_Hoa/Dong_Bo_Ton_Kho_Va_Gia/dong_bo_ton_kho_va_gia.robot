@@ -133,7 +133,8 @@ Liên kết hàng hóa đầu tiên trên Lazada với hàng hóa trên kiotviet
     set test variable    ${ten_hang_hoa}          ${ten_hang_hoa}
     set test variable    ${id_hang_hoa}           ${id_hang_hoa}
     set test variable    ${seller_sku_hang_hoa}   ${seller_sku_hang_hoa}
-    Liên kết hàng hóa với sản phẩm trên kiotviet     ${ten_hang_hoa}     ${hang_kv}
+    ${is_mapped}  Kiểm tra hàng hóa đã mapping    ${hang_lazada}   ${hang_kv}
+    run keyword if    ${is_mapped}==${false}      'Liên kết hàng hóa với sản phẩm trên kiotviet     ${ten_hang_hoa}     ${hang_kv}
     Đóng menu danh sách hàng liên kết
 
 Liên kết hàng hóa thứ 2 trên Lazada với hàng hóa trên kiotviet
@@ -145,7 +146,8 @@ Liên kết hàng hóa thứ 2 trên Lazada với hàng hóa trên kiotviet
     set test variable           ${ten_hang_hoa_2}   ${ten_hang_hoa}
     set test variable           ${id_hang_hoa_2}   ${id_hang_hoa}
     set test variable           ${seller_sku_hang_hoa_2}   ${seller_sku_hang_hoa}
-    Liên kết hàng hóa với sản phẩm trên kiotviet     ${ten_hang_hoa_2}     ${hang_kv}
+    ${is_mapped}  Kiểm tra hàng hóa đã mapping    ${hang_lazada}   ${hang_kv}
+    run keyword if    ${is_mapped}==${false}      Liên kết hàng hóa với sản phẩm trên kiotviet     ${ten_hang_hoa_2}     ${hang_kv}
     Đóng menu danh sách hàng liên kết
 
 Thay đổi giá trị tồn kho
