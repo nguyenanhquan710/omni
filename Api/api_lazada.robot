@@ -407,7 +407,7 @@ API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada
     ${ten_hh_kv}    ${none}    get product name and price frm api     ${ma_hh_KV}
     ${body}    catenate    {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://sellercenter.lazada.vn/product/publish/edit/${get_item_id}","Id":"${get_map_id}","ItemId":"${get_item_id}","ItemName":"${ten_sp_tren_san}","ItemSku":"${ma_Sku_sp_san}","ItemImages":[],"ParentItemId":"${get_item_id}","ChannelType":1,"Type":1,"RetailerId":${retailerID},"RetailerCode":"${RETAILER_NAME}","BranchId":${branch_id},"ChannelId":${ChannelId},"IsConnected":false,"KvProductId":${kv_pr_id},"KvProductSku":"${ma_hh_KV}","ErrorMessage":"","Status":"active","isSearch":true,"productSearchParam":"${ma_hh_KV}","KvProductFullName":"${ten_hh_kv}"}}
     log    ${body}
-    ${headers}    Create Dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json; charset=utf-8
+    ${headers}    Create Dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}[0]    content-type=application/json; charset=utf-8
     Create Session    session1    ${API_URL}    headers=${headers}    verify=True
     ${response}    post request    session1    /omnichannel/addproductandmapping    data=${body}
     log    ${response.text}
@@ -419,13 +419,13 @@ Xóa mapping HH Lazada bằng sản phẩm trên sàn
     [Arguments]     ${input_shop_lzd}     ${ma_Sku_sp_san}
     Lấy thông tin cấu hình thiết lập                                lazada
     Tùy chỉnh đồng bộ mapping hàng hóa                              lazada              auto_mapping_product=${False}
-    ${get_item_id}      Get id and item id in Lazada by item sku thr API    ${input_shop_lzd}    ${ma_Sku_sp_san}
     ${get_channel_id}   get lazada channel id thr api      ${input_shop_lzd}
     ${resp}    API GET thông tin hàng hóa trên sàn Lazada    ${input_shop_lzd}    ${ma_Sku_sp_san}
     ${get_product_kv_id}    get value from json     ${resp.json()}    $.Data..KvProductId
-    ${data_str}    Set Variable     {"ChannelId":${get_channel_id},"KvProductId":${get_product_kv_id}[0],"ChannelProductId":${get_item_id}[0]}
+    ${get_item_id}    get value from json     ${resp.json()}    $.Data..ItemId
+    ${data_str}    Set Variable     {"ChannelId":${get_channel_id},"KvProductId":${get_product_kv_id}[0],"ChannelProductId":${get_item_id}}
     Log    ${data_str}
-    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}[0]    Content-Type=application/json;
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
     ${resp}=    Post Request    lolo     /omnichannel/deleteProductMapping   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
