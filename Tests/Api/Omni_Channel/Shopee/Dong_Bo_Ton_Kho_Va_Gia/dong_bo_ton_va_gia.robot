@@ -15,6 +15,13 @@ ${sku_sp_01_san_10181}             10181shopeelhdiqio783
 ${sku_sp_02_san_10181}             kolShopee1VN10181
 #####kol-10176#####
 ${SKU_ma_hh_san_KV}                     butbi10176combo            # tc check mapping trùng sku
+
+####KOL-10175###
+${ma_sp_kv_10175}           AUTOShopeeMapping
+${ma_sp_kv1_10175}          inventory10180as
+${ten_sp_kv}          AUTO mapping shopee
+${ten_nhom}           auto_test
+
 *** Test Cases ***
 [Shopee] Đồng bộ tồn kho trên shopee
     [Tags]    KOL-1623  shopee   smoke   system    live   dev   quick   api    inventory
@@ -120,7 +127,6 @@ ${SKU_ma_hh_san_KV}                     butbi10176combo            # tc check ma
     Thay đổi tồn của sản phẩm                               ${SKU_ma_hh_san_KV}
     Kiểm tra không đồng bộ tồn KV lên sàn                   ${SKU_ma_hh_san_KV}      ${SKU_ma_hh_san_KV}
 
-
 [Shopee] Kiểm tra đồng bộ tồn kho hàng hóa = cách thay đổi công thức đồng bộ số lượng bán
     [Tags]     KOL-10173    shopee    system    live   dev     api    inventory
     [Documentation]    Cập nhật kết nối => Thay đổi công thức đồng bộ số lượng bán = tồn kho - đặt hàng
@@ -131,6 +137,25 @@ ${SKU_ma_hh_san_KV}                     butbi10176combo            # tc check ma
     Lấy thông tin tồn kho hh KV                 ${ma_sp_kv}
     Lấy thông tin khách hàng đặt qua API        ${ma_sp_kv}
     Kiểm tra đồng bộ tồn kho trên Shopee theo công thức tồn kho trừ đặt hàng thông qua API
+
+[Shopee] Kiểm tra đồng bộ tồn kho hàng hóa khi tự động xóa liên kết khi hàng hóa thay đổi
+    [Tags]     KOL-10175    shopee    system    live   dev     api    inventory
+    [Documentation]    Bật tự động xóa liên kết khi mã hàng thay đổi. Hàng hóa A1 đang liên kết với hàng hóa A1 trên sàn
+       ...             Update mã hàng A1 thành B1 cũng trùng với hàng hóa trên sàn shopee
+       ...            Expected Result: Tự động xóa mapping hàng hóa A1 với hàng A1 và mapping với hàng A2 . Đồng bộ tồn kho lên sàn
+    Lấy thông tin cấu hình thiết lập            shopee
+    Bật đồng bộ tồn                             shopee      1
+    Tùy chỉnh đồng bộ mapping hàng hóa                   Shopee             auto_mapping_product=${True}
+    Xoá hàng hoá KV qua API                              ${ma_sp_kv_10175}
+    Tạo hàng hoá KV trên trang Danh mục qua API          ${ma_sp_kv_10175}      ${ten_sp_kv}    ${ten_nhom}     10000      5000      10
+    Kiểm tra hàng hóa đã mapping qua API                 ${ma_sp_kv_10175}      ${ma_sp_kv_10175}
+    Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi    Shopee         auto_delete_mapping_product=${True}
+    Xoá hàng hoá KV qua API                             ${ma_sp_kv1_10175}
+    Cập nhật mã hàng hóa qua API      ${ma_sp_kv_10175}     pro     ${ma_sp_kv1_10175}
+    Kiểm tra hàng hóa đã mapping qua API                ${ma_sp_kv1_10175}      ${ma_sp_kv1_10175}
+    Lấy thông tin tồn kho hh KV                 ${ma_sp_kv1_10175}
+    Kiểm tra đồng bộ tồn kho trên Shopee thông qua API      ${ma_sp_kv1_10175}        ${ton_kho}
+    Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi    Shopee         auto_delete_mapping_product=${False}
 
 *** Keywords ***
 [Shopee] Kiểm tra đồng bộ tồn kho với hàng combo
