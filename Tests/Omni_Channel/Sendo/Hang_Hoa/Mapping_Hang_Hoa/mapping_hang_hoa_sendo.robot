@@ -119,7 +119,7 @@ Kiểm tra chưa có liên kết hh đối với sp trên sàn
     [Arguments]    ${sku_sp_san}
     ${res}    API GET thông tin hàng hóa trên sàn Sendo         ${sendo_shop}       ${sku_sp_san}
     ${check}    run keyword and return status      should contain               ${res.text}         KvProductSku":""
-    run keyword if    '${check}'=='False'     wait until keyword succeeds    3    5s    Xóa mapping HH Sendo bằng sản phẩm trên sàn     ${sendo_shop}    ${sku_sp_san}
+    run keyword if    '${check}'=='False'     wait until keyword succeeds    3x    5s    Xóa mapping HH Sendo bằng sản phẩm trên sàn     ${sendo_shop}    ${sku_sp_san}
 
 Kiểm tra liên kết hh trên Danh sách hàng liên kết
     [Arguments]     @{check_list}

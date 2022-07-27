@@ -37,7 +37,7 @@ Login qua API
 
 Mapping hàng hóa trên sàn
     [Arguments]    ${ma_sku_lazada}      ${ma_sp_kv}
-    run keyword and ignore error                   Delete product mapping Tiki thr API         ${tiki_shop}    ${ma_sp_kv}
+    run keyword and ignore error                   wait until keyword succeeds    2x    5s      Delete product mapping Tiki thr API         ${tiki_shop}    ${ma_sp_kv}
     Mapping product with tiki thr API              ${tiki_shop}        ${ma_sku_tiki}          ${ma_sp_kv}
 
 Thay đổi giá của sản phẩm

@@ -50,10 +50,6 @@ Test Teardown      Run keywords
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOTLGBcaseLazada
     Chọn cập nhật hàng hóa
     Thay đổi giá bán tăng
-#    Đi đến 'Danh mục'
-#    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOinventoryCaseLazada
-#    Chọn cập nhật hàng hóa
-#    Thay đổi giá bán giảm
     Kiểm tra đồng bộ giá trên Lazada thông qua API
 
 [Lazada] Thay đổi bảng giá đồng bộ trên lazada

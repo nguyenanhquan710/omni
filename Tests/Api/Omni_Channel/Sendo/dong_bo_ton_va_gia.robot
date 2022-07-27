@@ -70,5 +70,5 @@ Kiểm tra đồng bộ tồn kho trên Sendo thông qua API
 
 Mapping hàng hóa trên sàn
     [Arguments]    ${ma_sku_sendo}      ${ma_sp_kv}
-    Run keyword and ignore error            Delete product mapping Sendo thr API            ${sendo_shop}   ${ma_sku_sendo}
+    Run keyword and ignore error           wait until keyword succeeds    2x    5s      Delete product mapping Sendo thr API            ${sendo_shop}   ${ma_sku_sendo}
     Mapping product with sendo thr API     ${sendo_shop}   ${ma_sku_sendo}  ${ma_sp_kv}
