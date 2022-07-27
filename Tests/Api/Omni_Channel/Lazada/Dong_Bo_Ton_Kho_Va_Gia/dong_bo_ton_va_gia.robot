@@ -17,7 +17,7 @@ ${seller_sku_hang_hoa}      6426291808
     Lấy thông tin cấu hình thiết lập            lazada
     Bật đồng bộ tồn                             lazada
     Lấy item id của sản phẩm                    ${lazada_shop}   ${ten_sp_kv}
-    Mapping hàng hóa trên sàn                   ${ma_sku_lazada}  ${ma_sp_kv}
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada                   ${ma_sku_lazada}  ${ma_sp_kv}
     Thay đổi tồn của sản phẩm                   ${ma_sp_kv}
     Kiểm tra đồng bộ tồn kho trên Lazada thông qua API
 
@@ -28,9 +28,9 @@ Login qua API
     set suite variable    ${channel_id}     ${channel_id}
 
 Mapping hàng hóa trên sàn
-    [Arguments]    ${lazada_shop}   ${ma_sku_lazada}      ${ma_sp_kv}       ${item_sku}     ${item_id}
-    run keyword and ignore error          Delete product mapping Lazada                    ${lazada_shop}   ${ma_sp_kv}       ${item_id}
-    Mapping product with Lazada thr API              ${lazada_shop}   ${ma_sku_lazada}  ${ma_sp_kv}   ${item_sku}  ${ten_sp_kv}
+    [Arguments]    ${ma_sku_lazada}      ${ma_sp_kv}
+    run keyword and ignore error          Xóa mapping HH Lazada bằng sản phẩm trên sàn                   ${lazada_shop}        ${item_id}
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada           ${ma_sku_lazada}  ${ma_sp_kv}
 
 Thay đổi giá của sản phẩm
     [Arguments]    ${ma_sp_kv}
