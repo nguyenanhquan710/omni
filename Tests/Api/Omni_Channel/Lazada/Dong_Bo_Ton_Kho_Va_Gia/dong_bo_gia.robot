@@ -29,79 +29,80 @@ ${id_bang_gia_chung}          0
     [Tags]    KOL-7708    lazada     system    live   dev   quick   api
     Lấy thông tin cấu hình thiết lập            lazada
     Bật đồng bộ giá                             lazada
-    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee        AUTOPriceSync1        AUTOPriceSync
-    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee        AUTOPriceSync2        AUTOPriceSync
+    Mapping hàng hóa trên sàn Lazada với sản phẩm KV     ${ma_sku_lazada}      ${ma_sp_kv}
     Thay đổi giá bán theo VND trong bảng giá qua API      AutoPricebook      5000
-    Xóa hàng hóa khỏi bảng giá qua API          ${id_bang_gia_AutoPricebook}      ${id_hang_hoa_AUTOPriceSync}
-    Thêm mới hàng hóa vào bảng giá qua API      ${id_bang_gia_AutoPricebook}      ${id_hang_hoa_AUTOPriceSync}
+    Xóa hàng hóa khỏi bảng giá qua API          ${id_bang_gia_AutoPricebook}      ${id_sp_kv}
+    Thêm mới hàng hóa vào bảng giá qua API      ${id_bang_gia_AutoPricebook}      ${id_sp_kv}
     Lấy thông tin cấu hình thiết lập            shopee
     Bật đồng bộ giá                             shopee      ${id_bang_gia_AutoPricebook}
     ${gia_moi}     Get thông tin bảng giá qua API           ${id_bang_gia_AutoPricebook}        AUTOPriceSync
-    Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API       14234788610
+    Lấy item id của sản phẩm                    ${lazada_shop}   ${ma_sp_kv}
+    Kiểm tra đồng bộ giá trên Lazada thông qua API
 
 [Lazada] Xóa hàng hóa khỏi bảng giá thiết lập với hàng hóa có liên kết với nhiều hàng hóa trên sàn
     [Tags]    KOL-7707    lazada     system    live   dev   quick   api
     Lấy thông tin cấu hình thiết lập            lazada
     Bật đồng bộ giá                             lazada      ${id_bang_gia_AutoPricebook}
-    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee        AUTOPriceSync1        AUTOPriceSync
-    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee        AUTOPriceSync2        AUTOPriceSync
+    Mapping hàng hóa trên sàn Lazada với sản phẩm KV     ${ma_sku_lazada}      ${ma_sp_kv}
     Lấy giá của hàng hóa trên sàn tmdt          14234788610
-    Xóa hàng hóa khỏi bảng giá qua API          ${id_bang_gia_AutoPricebook}        ${id_hang_hoa_AUTOPriceSync}
+    Xóa hàng hóa khỏi bảng giá qua API          ${id_bang_gia_AutoPricebook}        ${id_sp_kv}
     Thay đổi giá bán theo VND trong bảng giá qua API      AutoPricebook      20000
-    Kiểm tra giá của hàng hóa không đồng bộ lên sàn       14234788610
+    Lấy item id của sản phẩm                    ${lazada_shop}   ${ma_sp_kv}
+    Kiểm tra đồng bộ giá trên Lazada thông qua API
 
 [Lazada] Mở đồng bộ giá bán sau đó thêm hàng hóa vào bảng giá thiết lập với hàng hóa có liên kết với nhiều hàng hóa trên sàn
     [Tags]    KOL-7706    lazada     system    live   dev   quick   api
-    Xóa hàng hóa khỏi bảng giá qua API          ${id_bang_gia_AutoPricebook}        ${id_hang_hoa_AUTOPriceSync}
+    Xóa hàng hóa khỏi bảng giá qua API          ${id_bang_gia_AutoPricebook}        ${id_sp_kv}
     Lấy thông tin cấu hình thiết lập            lazada
     Bật đồng bộ giá                             lazada      ${id_bang_gia_AutoPricebook}
-    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee        AUTOPriceSync1        AUTOPriceSync
-    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee        AUTOPriceSync2        AUTOPriceSync
+    Mapping hàng hóa trên sàn Lazada với sản phẩm KV     ${ma_sku_lazada}      ${ma_sp_kv}
     Thay đổi giá bán theo VND trong bảng giá qua API      AutoPricebook      10000
-    Thêm mới hàng hóa vào bảng giá qua API      ${id_bang_gia_AutoPricebook}      ${id_hang_hoa_AUTOPriceSync}
+    Thêm mới hàng hóa vào bảng giá qua API      ${id_bang_gia_AutoPricebook}      ${id_sp_kv}
     ${gia_moi}     Get thông tin bảng giá qua API           ${id_bang_gia_AutoPricebook}        AUTOPriceSync
-    Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API       14234788610
+    Lấy item id của sản phẩm                    ${lazada_shop}   ${ma_sp_kv}
+    Kiểm tra đồng bộ giá trên Lazada thông qua API
 
 [Lazada] Đồng bộ giá bán trên shopee với hàng hóa có liên kết với nhiều hàng hóa trên sàn
     [Tags]    KOL-7705    lazada     system    live   dev   quick   api
     Lấy thông tin cấu hình thiết lập            lazada
     Bật đồng bộ giá                             lazada      ${id_bang_gia_chung}
-    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee        AUTOPriceSync1        AUTOPriceSync
-    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee        AUTOPriceSync2        AUTOPriceSync
+    Mapping hàng hóa trên sàn Lazada với sản phẩm KV     ${ma_sku_lazada}      ${ma_sp_kv}
     Thay đổi giá của sản phẩm       AUTOPriceSync
-    Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API       14234788610
+    Lấy item id của sản phẩm                    ${lazada_shop}   ${ma_sp_kv}
+    Kiểm tra đồng bộ giá trên Lazada thông qua API
 
 [Lazada] Xóa hàng hóa khỏi bảng giá thiết lập
     [Tags]    KOL-7704    lazada     system    live   dev   quick   api
     Lấy thông tin cấu hình thiết lập            lazada
     Bật đồng bộ giá                             lazada      ${id_bang_gia_AutoPricebook}
-    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee        AUTOPriceSync1        AUTOPriceSync
-    Lấy giá của hàng hóa trên sàn tmdt          14234788610
-    Xóa hàng hóa khỏi bảng giá qua API          ${id_bang_gia_AutoPricebook}        ${id_hang_hoa_AUTOPriceSync}
+    Lấy item id của sản phẩm                    ${lazada_shop}   ${ma_sp_kv}
+    Mapping hàng hóa trên sàn Lazada với sản phẩm KV     ${ma_sku_lazada}      ${ma_sp_kv}
+    Lấy giá của hàng hóa trên sàn tmdt lazada   ${lazada_shop}     ${ma_sku_lazada}
+    Xóa hàng hóa khỏi bảng giá qua API          ${id_bang_gia_AutoPricebook}        ${id_sp_kv}
     Thay đổi giá bán theo VND trong bảng giá qua API      AutoPricebook      20000
-    Kiểm tra giá của hàng hóa không đồng bộ lên sàn       14234788610
+    Kiểm tra giá của hàng hóa không đồng bộ lên sàn lazada      ${lazada_shop}     ${ma_sku_lazada}
 
 [Lazada] Thêm hàng hóa vào bảng giá thiết lập
     [Tags]    KOL-7703    lazada     system    live   dev   quick   api
-    Xóa hàng hóa khỏi bảng giá qua API          ${id_bang_gia_AutoPricebook}        ${id_hang_hoa_AUTOPriceSync}
+    Xóa hàng hóa khỏi bảng giá qua API          ${id_bang_gia_AutoPricebook}        ${id_sp_kv}
     Lấy thông tin cấu hình thiết lập            lazada
-    Bật đồng bộ giá                             lazada      ${id_bang_gia_AutoPricebook}
-    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee        AUTOPriceSync1        AUTOPriceSync
+    Bật đồng bộ giá                             lazada      ${id_bang_gia_AutoPricebook}        ${id_bang_gia_AutoPricebook}
+    Mapping hàng hóa trên sàn Lazada với sản phẩm KV     ${ma_sku_lazada}      ${ma_sp_kv}
     Thay đổi giá bán theo VND trong bảng giá qua API      AutoPricebook      20000
-    Thêm mới hàng hóa vào bảng giá qua API      ${id_bang_gia_AutoPricebook}      ${id_hang_hoa_AUTOPriceSync}
-    ${gia_moi}     Get thông tin bảng giá qua API           ${id_bang_gia_AutoPricebook}        AUTOPriceSync
-    Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API       14234788610
+    Thêm mới hàng hóa vào bảng giá qua API      ${id_bang_gia_AutoPricebook}      ${id_sp_kv}
+    ${gia_moi}     Get thông tin bảng giá qua API           ${id_bang_gia_AutoPricebook}        ${ten_sp_kv}
+    Lấy item id của sản phẩm                    ${lazada_shop}   ${ma_sp_kv}
+    Kiểm tra đồng bộ giá trên Lazada thông qua API
 
-[Lazada] Thay đổi bảng giá đồng bộ trên shopee
+[Lazada] Thay đổi bảng giá đồng bộ trên lazada
     [Tags]    KOL-7702    lazada     system    live   dev   quick   api
+    Xóa hàng hóa khỏi bảng giá qua API          ${id_bang_gia_AutoPricebook}      ${id_sp_kv}
     Lấy thông tin cấu hình thiết lập            lazada
     Bật đồng bộ giá                             lazada      ${id_bang_gia_AutoPricebook}
-    Xóa mapping HH Lazada bằng sản phẩm trên sàn                 ${lazada_shop}        ${ma_sp_kv}
-    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada     ${ma_sku_lazada}      ${ma_sp_kv}
-    Xóa hàng hóa khỏi bảng giá qua API          ${id_bang_gia_AutoPricebook}      ${id_sp_kv}
+    Mapping hàng hóa trên sàn Lazada với sản phẩm KV     ${ma_sku_lazada}      ${ma_sp_kv}
     Thêm mới hàng hóa vào bảng giá qua API      ${id_bang_gia_AutoPricebook}      ${id_sp_kv}
     Thay đổi giá bán theo VND trong bảng giá qua API      AutoPricebook      20000
-    ${gia_moi}     Get thông tin bảng giá qua API           ${id_bang_gia_AutoPricebook}        AutoPricebook
+    ${gia_moi}     Get thông tin bảng giá qua API           ${id_bang_gia_AutoPricebook}        ${ten_sp_kv}
     Lấy item id của sản phẩm                    ${lazada_shop}   ${ma_sp_kv}
     Kiểm tra đồng bộ giá trên Lazada thông qua API
 
@@ -160,10 +161,6 @@ Kiểm tra chưa có liên kết hh đối với sp trên sàn
     ${check}    run keyword and return status      should contain               ${res.text}         KvProductSku":""
     run keyword if    '${check}'=='False'     Xóa mapping HH Lazada bằng sản phẩm trên sàn     ${lazada_shop}    ${sku_sp_san}
 
-#Xóa mapping hàng hóa trên kiotviet
-#    [Arguments]    ${lzd_shop}       ${ma_sp_kv}    ${item_id}
-#    run keyword and ignore error    Delete product mapping Lazada             ${lazada_shop}   ${ma_sp_kv}    ${item_id}
-
 Mapping hàng hóa trên sàn Lazada với sản phẩm KV
     [Arguments]    ${ma_Sku_sp_san}      ${ma_hh_KV}
     ${retry}    evaluate    ${retry}+1
@@ -175,3 +172,13 @@ Xóa mapping hàng hóa bằng sản phẩm trên sàn Lazada
     ${retry}    evaluate    ${retry}+1
     ${check}    run keyword and return status    Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Xóa mapping HH Lazada bằng sản phẩm trên sàn      ${input_shop_lzd}     ${ma_Sku_sp_san}
     run keyword if    '${check}'=='False'    Fail    Không mapping thành công
+
+Lấy giá của hàng hóa trên sàn tmdt lazada
+    [Arguments]     ${lazada_shop}     ${sku_sp_san}
+    ${response}     API GET thông tin hàng hóa trên sàn Lazada     ${lazada_shop}     ${sku_sp_san}      # có thể truyền tên HH hoặc mã ID sản phẩm
+    set test variable    ${gia_cu}     ${response.json()['Data'][0]['Price']}
+
+Kiểm tra giá của hàng hóa không đồng bộ lên sàn lazada
+    [Arguments]     ${lazada_shop}     ${sku_sp_san}
+    ${response}     API GET thông tin hàng hóa trên sàn Lazada     ${lazada_shop}     ${sku_sp_san}      # có thể truyền tên HH hoặc mã ID sản phẩm
+    should be equal    ${gia_cu}     ${response.json()['Data'][0]['Price']}

@@ -21,6 +21,7 @@ ${seller_sku_hang_hoa}      6426291808
     Thay đổi tồn của sản phẩm                   ${ma_sp_kv}
     Kiểm tra đồng bộ tồn kho trên Lazada thông qua API
 
+
 *** Keywords ***
 Login qua API
     Get BearerToken as suite variable    admin
