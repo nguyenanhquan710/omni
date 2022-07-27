@@ -576,7 +576,7 @@ API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee
     log    ${body}
     ${headers}    Create Dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json
     Create Session    session1    ${API_URL}    headers=${headers}    verify=True
-    ${response}    post request    session1    /omnichannel/addproductandmapping    data=${body}
+    ${response}    post request    session1    /omnichannel/addproductandmapping?kvuniqueparam=2020    data=${body}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     should be equal as strings     ${response.text}    true
@@ -595,7 +595,7 @@ Xóa mapping HH Shopee bằng sản phẩm trên sàn
     Log    ${data_str}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
-    ${resp}=    Post Request    lolo     /omnichannel/deleteProductMapping   data=${data_str}    headers=${headers}
+    ${resp}=    Post Request    lolo     /omnichannel/deleteProductMapping?kvuniqueparam=2020   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
     log    ${resp.status_code}

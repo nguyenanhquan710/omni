@@ -21,7 +21,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     [Tags]   KOL-1628  sendo   quick  system  smoke   live   api    inventory
     Lấy thông tin cấu hình thiết lập            sendo
     Bật đồng bộ tồn                             sendo
-    Mapping hàng hóa trên sàn                               ${ma_sku_sendo_dong_bo_gia}  ${ma_sp_kv_dong_bo_gia}
+    Mapping hàng hóa trên sàn                   ${ma_sku_sendo_dong_bo_gia}  ${ma_sp_kv_dong_bo_gia}
     Lấy item id của sản phẩm                    ${sendo_shop}   ${ma_sp_kv_dong_bo_gia}
     Thay đổi tồn của sản phẩm                   ${ma_sp_kv_dong_bo_gia}
     Kiểm tra đồng bộ tồn kho trên Sendo thông qua API
