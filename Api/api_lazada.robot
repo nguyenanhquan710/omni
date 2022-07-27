@@ -399,17 +399,22 @@ API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada
     ${response}    API GET thông tin hàng hóa trên sàn Lazada      ${lazada_shop}    ${ma_Sku_sp_san}
     ${ten_sp_tren_san}    get value from json      ${response.json()}    $.Data..ItemName
     ${ItemId}    get value from json      ${response.json()}    $.Data..ItemId
+    ${get_item_id}    get value from json      ${response.json()}    $.Data..ParentItemId
+    ${get_item_id}  set variable if    ${get_item_id}   ${get_item_id}[0]   0
     ${ten_sp_tren_san}    set variable     ${ten_sp_tren_san}[0]
     ${ItemId}    set variable if     ${ItemId}      ${ItemId}[0]     0
     run keyword if       '${ItemId}'=='0'    Fail    Hàng hóa trên sàn có '${ma_Sku_sp_san}' không tồn tại
     ${retailerID}    get retailerid
     ${kv_pr_id}    get product id     ${ma_hh_KV}
     ${ten_hh_kv}    ${none}    get product name and price frm api     ${ma_hh_KV}
-    ${body}    catenate    {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://sellercenter.lazada.vn/product/publish/edit/${get_item_id}","Id":"${get_map_id}","ItemId":"${get_item_id}","ItemName":"${ten_sp_tren_san}","ItemSku":"${ma_Sku_sp_san}","ItemImages":[],"ParentItemId":"${get_item_id}","ChannelType":1,"Type":1,"RetailerId":${retailerID},"RetailerCode":"${RETAILER_NAME}","BranchId":${branch_id},"ChannelId":${ChannelId},"IsConnected":false,"KvProductId":${kv_pr_id},"KvProductSku":"${ma_hh_KV}","ErrorMessage":"","Status":"active","isSearch":true,"productSearchParam":"${ma_hh_KV}","KvProductFullName":"${ten_hh_kv}"}}
+    ${body}    catenate    {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://sellercenter.lazada.vn/product/publish/edit/${get_item_id}","Id":"${get_map_id}","ItemId":"${ItemId}","ItemName":"${ten_sp_tren_san}","ItemSku":"${ma_Sku_sp_san}","ItemImages":[],"ParentItemId":"${get_item_id}","ChannelType":1,"Type":1,"RetailerId":${retailerID},"RetailerCode":"${RETAILER_NAME}","BranchId":${branch_id},"ChannelId":${ChannelId},"IsConnected":false,"KvProductId":${kv_pr_id},"KvProductSku":"${ma_hh_KV}","ErrorMessage":"","Status":"active","isSearch":true,"productSearchParam":"${ma_hh_KV}","KvProductFullName":"${ten_hh_kv}"}}
     log    ${body}
     ${headers}    Create Dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json; charset=utf-8
     Create Session    session1    ${API_URL}    headers=${headers}    verify=True
     ${response}    post request    session1    /omnichannel/addproductandmapping?kvuniqueparam=2020    data=${body}
+    ${headers}    Create Dictionary    branchid=${BRANCH_ID}       x-retailer-code=${RETAILER_NAME}      Retailer=${RETAILER_NAME}         Authorization=${bearertoken}    content-type=application/json; charset=utf-8
+    Create Session    session1    ${API_REQUEST_URL}    headers=${headers}    verify=True
+    ${response}    post request    session1    /omnichannel/addproductandmapping    data=${body}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     should be equal as strings     ${response.text}    true
@@ -419,14 +424,16 @@ Xóa mapping HH Lazada bằng sản phẩm trên sàn
     [Arguments]     ${input_shop_lzd}     ${ma_Sku_sp_san}
     Lấy thông tin cấu hình thiết lập                                lazada
     Tùy chỉnh đồng bộ mapping hàng hóa                              lazada              auto_mapping_product=${False}
-    ${get_item_id}      Get id and item id in Lazada by item sku thr API    ${input_shop_lzd}    ${ma_Sku_sp_san}
     ${get_channel_id}   get lazada channel id thr api      ${input_shop_lzd}
     ${resp}    API GET thông tin hàng hóa trên sàn Lazada    ${input_shop_lzd}    ${ma_Sku_sp_san}
     ${get_product_kv_id}    get value from json     ${resp.json()}    $.Data..KvProductId
-    ${data_str}    Set Variable     {"ChannelId":${get_channel_id},"KvProductId":${get_product_kv_id}[0],"ChannelProductId":${get_item_id}[0]}
+    ${get_item_id}    get value from json     ${resp.json()}    $.Data..ItemId
+    ${data_str}    Set Variable     {"ChannelId":"${get_channel_id}","KvProductId":"${get_product_kv_id}[0]","ChannelProductId":"${get_item_id}[0]"}
     Log    ${data_str}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
+    ${headers}=    Create Dictionary    branchid=${BRANCH_ID}       x-retailer-code=${RETAILER_NAME}      Retailer=${RETAILER_NAME}     Authorization=${bearertoken}    Content-Type=application/json;
+    Create Session    lolo    ${API_REQUEST_URL}    cookies=${resp.cookies}     verify=True
     ${resp}=    Post Request    lolo     /omnichannel/deleteProductMapping?kvuniqueparam=2020   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
