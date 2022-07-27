@@ -26,12 +26,13 @@ ${ma_sp_tren_KV_2}                          Systemtiki478d4AUTo
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                            Tiki
     Mở menu cập nhật kết nối sàn giao dịch                              ${tiki_shop}
-    Bật tính năng tự động liên kết hàng hoá khi trùng SKU
+    Tắt tính năng tự động liên kết hàng trùng mã hàng - sku
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV              ${ten_san_pham_tren_san_case1}
+    Mở menu cập nhật kết nối sàn giao dịch                              ${tiki_shop}
+    Bật tính năng tự động liên kết hàng hoá khi trùng SKU
+    Lưu cấu hình cập nhật kết nối sàn giao dịch
     Đi đến 'Danh mục'
-    Tìm kiếm hàng hoá trên KV                                           ${ten_san_pham_tren_KV_case1}
-    Đổi mã hàng hoá KV                                                  ${ten_san_pham_tren_KV_case1}     ${ma_Sku_san_pham_tren_san_case1}
     Đi đến 'Thiết lập cửa hàng'
     Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết     ${ten_san_pham_tren_san_case1}    ${ten_san_pham_tren_KV_case1}
     Đi đến 'Danh mục'

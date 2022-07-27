@@ -50,10 +50,6 @@ Test Teardown      Run keywords
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOTLGBcaseLazada
     Chọn cập nhật hàng hóa
     Thay đổi giá bán tăng
-#    Đi đến 'Danh mục'
-#    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOinventoryCaseLazada
-#    Chọn cập nhật hàng hóa
-#    Thay đổi giá bán giảm
     Kiểm tra đồng bộ giá trên Lazada thông qua API
 
 [Lazada] Thay đổi bảng giá đồng bộ trên lazada
@@ -134,7 +130,7 @@ Liên kết hàng hóa đầu tiên trên Lazada với hàng hóa trên kiotviet
     set test variable    ${id_hang_hoa}           ${id_hang_hoa}
     set test variable    ${seller_sku_hang_hoa}   ${seller_sku_hang_hoa}
     ${is_mapped}  Kiểm tra hàng hóa đã mapping    ${hang_lazada}   ${hang_kv}
-    run keyword if    ${is_mapped}==${false}      'Liên kết hàng hóa với sản phẩm trên kiotviet     ${ten_hang_hoa}     ${hang_kv}
+    run keyword if    ${is_mapped}==${false}      Liên kết hàng hóa với sản phẩm trên kiotviet     ${ten_hang_hoa}     ${hang_kv}
     Đóng menu danh sách hàng liên kết
 
 Liên kết hàng hóa thứ 2 trên Lazada với hàng hóa trên kiotviet
