@@ -1,12 +1,15 @@
 *** Settings ***
 Resource    ../../../../../Api/import.robot
 Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
+Resource    ../../../../Omni_Channel/Lazada/Hang_Hoa/Dong_Bo_Ton_Kho_Va_Gia/dong_bo_ton_kho_va_gia.robot
 Suite Setup        Login qua API
 
 *** Variables ***
 ${ma_sku_lazada}     AUTOinventoryCaseLazada
 ${ten_sp_kv}         AUTOinventoryCaseLazada
+#${ten_sp_lazada}     AUTOinventoryCaseLazada
 ${ma_sp_kv}          AUTOinventoryCaseLazada
+<<<<<<< HEAD
 ###KOL-10269####
 ${ma_sp_kv_10269}           AUTOLazadaMapping
 ${ma_sp_kv1_10269}          AUTOLazadaMapping1
@@ -25,13 +28,18 @@ ${ten_nhom}           auto_test
     Thay đổi giá của sản phẩm                   ${ma_sp_kv}
     Kiểm tra đồng bộ giá trên Lazada thông qua API
 
+=======
+${seller_sku_hang_hoa}      6426291808
+
+*** Test Cases ***
+>>>>>>> KOL-6002
 [Lazada] Đồng bộ tồn kho trên Lazada
     [Tags]   KOL-1625    lazada     quick     smoke  system  live    dev   api    inventory
     [Setup]    Kiểm tra hàng hóa KV đã được tạo           ${ma_sp_kv}         ${ten_sp_kv}
     Lấy thông tin cấu hình thiết lập            lazada
     Bật đồng bộ tồn                             lazada
     Lấy item id của sản phẩm                    ${lazada_shop}   ${ten_sp_kv}
-    Mapping hàng hóa trên sàn                   ${ma_sku_lazada}  ${ma_sp_kv}
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada                   ${ma_sku_lazada}  ${ma_sp_kv}
     Thay đổi tồn của sản phẩm                   ${ma_sp_kv}
     Kiểm tra đồng bộ tồn kho trên Lazada thông qua API
 
@@ -75,7 +83,11 @@ Login qua API
 
 Mapping hàng hóa trên sàn
     [Arguments]    ${ma_sku_lazada}      ${ma_sp_kv}
+<<<<<<< HEAD
     run keyword and ignore error          wait until keyword succeeds    2x    5s   Xóa mapping HH Lazada bằng sản phẩm trên sàn        ${lazada_shop}       ${item_id}
+=======
+    run keyword and ignore error          Xóa mapping HH Lazada bằng sản phẩm trên sàn                   ${lazada_shop}        ${item_id}
+>>>>>>> KOL-6002
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada           ${ma_sku_lazada}  ${ma_sp_kv}
 
 Thay đổi giá của sản phẩm
@@ -98,6 +110,7 @@ Lấy item id của sản phẩm
     set test variable    ${item_id}             ${item_id}
     set test variable    ${parent_item_id}      ${parent_item_id}
     set test variable    ${item_sku}            ${item_sku}
+    [Return]    ${item_id}     ${item_sku}
 
 Kiểm tra đồng bộ tồn kho trên Lazada thông qua API
     [Arguments]     ${item_id}    ${ton}
