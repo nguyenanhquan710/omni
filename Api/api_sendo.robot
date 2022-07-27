@@ -30,7 +30,7 @@ API Mapping hàng hóa trên sàn với sản phẩm KV sàn Sendo
     log    ${body}
     ${headers}    Create Dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json; charset=utf-8
     Create Session    session1    ${API_URL}    headers=${headers}    verify=True
-    ${response}    post request    session1    /omnichannel/addproductandmapping    data=${body}
+    ${response}    post request    session1    /omnichannel/addproductandmapping?kvuniqueparam=2020    data=${body}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     should be equal as strings     ${response.text}    true

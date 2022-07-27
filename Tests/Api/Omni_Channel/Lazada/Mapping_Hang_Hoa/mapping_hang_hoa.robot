@@ -23,8 +23,7 @@ ${ma_sp_kv}           automapcase11458796
 [Lazada] Xoá hàng hoá KV có liên kết với sàn TMĐT
     [Tags]     KOL-2042     lazada   system    live    dev    quick   api    mapping
     [Setup]    Kiểm tra hàng hóa KV đã được tạo                           auto2042APIlazada           HH KV LZD 2042 Xóa hh KV có lk sàn
-    Kiểm tra chưa có liên kết hh đối với sp trên sàn                mm01
-    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada        mm01                        auto2042APIlazada
+    Mapping hàng hóa trên sàn                                       mm01                        auto2042APIlazada
     delete product thr api                                          auto2042APIlazada
     Kiểm tra hh KV đã bị xóa với hàng trên sàn tại danh sách hàng liên kết                      mm01                    auto2042APIlazada
 
@@ -52,7 +51,7 @@ Kiểm tra chưa có liên kết hh đối với sp trên sàn
     [Arguments]    ${sku_sp_san}
     ${res}    API GET thông tin hàng hóa trên sàn Lazada           ${lazada_shop}       ${sku_sp_san}
     ${check}    run keyword and return status      should contain               ${res.text}         KvProductSku":""
-    run keyword if    '${check}'=='False'     Xóa mapping HH Lazada bằng sản phẩm trên sàn     ${lazada_shop}    ${sku_sp_san}
+    run keyword if    '${check}'=='False'     wait until keyword succeeds    3x     5s      Xóa mapping HH Lazada bằng sản phẩm trên sàn     ${lazada_shop}    ${sku_sp_san}
 
 Login qua API
     Get BearerToken as suite variable    admin
@@ -77,3 +76,8 @@ Kiểm tra hàng hóa đã đồng bộ
 Kiểm tra hàng hóa đã đồng bộ qua API
     [Arguments]
     wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra hàng hóa đã đồng bộ
+
+Mapping hàng hóa trên sàn
+    [Arguments]    ${ma_sku_sendo}      ${ma_sp_kv}
+    Run keyword and ignore error           wait until keyword succeeds    2x    5s      Delete product mapping Sendo thr API            ${sendo_shop}   ${ma_sku_sendo}
+    Mapping product with sendo thr API     ${sendo_shop}   ${ma_sku_sendo}  ${ma_sp_kv}

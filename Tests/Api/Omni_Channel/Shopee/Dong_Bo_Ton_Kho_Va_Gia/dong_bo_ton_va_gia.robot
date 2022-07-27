@@ -47,7 +47,7 @@ ${ten_nhom}           auto_test
     Kiểm tra hàng hóa KV đã được tạo                                      ${sku_sp_san_kv_7693}        ${ten_sp_KV_7693}
     Lấy thông tin cấu hình thiết lập                                shopee
     Bật đồng bộ tồn                                                 shopee
-    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee        ${sku_sp_san_kv_7693}        ${sku_sp_san_kv_7693}
+    Mapping hàng hóa trên sàn                                       ${sku_sp_san_kv_7693}        ${sku_sp_san_kv_7693}
     Thay đổi tồn của sản phẩm                                       ${sku_sp_san_kv_7693}
     Tính số lượng tồn khi liên kết 1 hh KV và 3 hh sàn              ${ton_moi}
     Kiểm tra lịch sử thao tác đã đồng bộ tồn                        ${sku_sp_san_kv_7693}
@@ -62,7 +62,7 @@ ${ten_nhom}           auto_test
     Kiểm tra hàng hóa KV đã được tạo                                              ${sku_sp_01_san_10181}       Kiểm tra đồng bộ tồn kho Shopee 1-n 789
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết          ${sku_sp_01_san_10181}       ${sku_sp_01_san_10181}
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                        ${sku_sp_02_san_10181}
-    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee                ${sku_sp_02_san_10181}       ${sku_sp_01_san_10181}
+    Mapping hàng hóa trên sàn                                               ${sku_sp_02_san_10181}       ${sku_sp_01_san_10181}
     Lấy thông tin tồn kho hh KV                                             ${sku_sp_01_san_10181}
     Tính số lượng tồn khi liên kết 1 hh KV và 2 hh sàn                      ${ton_kho}
     Kiểm tra đồng bộ Tồn trên Shopee với liên kết 1 vs N khi mapping trùng SKU    ${sku_sp_02_san_10181}
@@ -262,7 +262,7 @@ Login qua API
 
 Mapping hàng hóa trên sàn
     [Arguments]    ${ma_sku_shopee}      ${ma_sp_kv}
-    Run keyword and ignore error            Delete product mapping shopee thr API            ${shopee_shop}   ${ma_sku_shopee}
+    Run keyword and ignore error            wait until keyword succeeds    3x   5s  Delete product mapping shopee thr API            ${shopee_shop}   ${ma_sku_shopee}
     Mapping product with shopee thr API     ${shopee_shop}   ${ma_sku_shopee}  ${ma_sp_kv}
 
 Thay đổi giá của sản phẩm
