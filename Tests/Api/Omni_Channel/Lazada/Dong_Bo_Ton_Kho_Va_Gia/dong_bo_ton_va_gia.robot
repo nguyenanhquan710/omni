@@ -100,12 +100,15 @@ Lấy item id của sản phẩm
     set test variable    ${item_sku}            ${item_sku}
 
 Kiểm tra đồng bộ tồn kho trên Lazada thông qua API
-    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ tồn kho trên Lazada
+    [Arguments]     ${item_id}    ${ton}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ tồn kho trên Lazada     ${item_id}    ${ton}
 
 Kiểm tra đồng bộ tồn kho trên Lazada
+    [Arguments]     ${item_id}    ${ton}
+    ${item_id}  ${parent_item_id}  ${item_sku}  Get item id and parent item id in Lazada by kv product name     ${lazada_shop}   ${ma_sp_kv}
     ${response}     Get item information via Lazada api     ${parent_item_id}   ${item_id}
-    log    ${response.json()}
-    should be equal as numbers     ${response.json()['data']['skus'][0]['quantity']}   ${ton_moi}
+    log    ${response.json()['data']['skus'][0]['quantity']}
+    should be equal as numbers     ${response.json()['data']['skus'][0]['quantity']}    ${ton}
 
 Kiểm tra đồng bộ giá trên Lazada thông qua API
     ${retry}    evaluate    ${retry}+1
