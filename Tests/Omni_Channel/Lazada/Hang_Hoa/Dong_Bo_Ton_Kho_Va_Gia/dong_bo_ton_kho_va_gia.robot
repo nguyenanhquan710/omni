@@ -215,6 +215,7 @@ Lấy giá bán mới
     set test variable                           ${gia_moi}     ${gia_moi}
 
 Kiểm tra đồng bộ giá theo thiết lập giá trên Lazada thông qua API
+    [Arguments]    ${id_hang_hoa}=${id_hang_hoa}        ${seller_sku_hang_hoa}=${seller_sku_hang_hoa}
     FOR     ${i}    IN RANGE    ${retry}
         sleep   ${retry_interval}
         ${response}     Get item information via lazada api      ${id_hang_hoa}      ${seller_sku_hang_hoa}
