@@ -412,11 +412,9 @@ API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada
     ${headers}    Create Dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json; charset=utf-8
     Create Session    session1    ${API_URL}    headers=${headers}    verify=True
     ${response}    post request    session1    /omnichannel/addproductandmapping?kvuniqueparam=2020    data=${body}
-=======
     ${headers}    Create Dictionary    branchid=${BRANCH_ID}       x-retailer-code=${RETAILER_NAME}      Retailer=${RETAILER_NAME}         Authorization=${bearertoken}    content-type=application/json; charset=utf-8
     Create Session    session1    ${API_REQUEST_URL}    headers=${headers}    verify=True
     ${response}    post request    session1    /omnichannel/addproductandmapping    data=${body}
->>>>>>> KOL-6002
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     should be equal as strings     ${response.text}    true
@@ -432,13 +430,10 @@ Xóa mapping HH Lazada bằng sản phẩm trên sàn
     ${get_item_id}    get value from json     ${resp.json()}    $.Data..ItemId
     ${data_str}    Set Variable     {"ChannelId":"${get_channel_id}","KvProductId":"${get_product_kv_id}[0]","ChannelProductId":"${get_item_id}[0]"}
     Log    ${data_str}
-<<<<<<< HEAD
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
-=======
     ${headers}=    Create Dictionary    branchid=${BRANCH_ID}       x-retailer-code=${RETAILER_NAME}      Retailer=${RETAILER_NAME}     Authorization=${bearertoken}    Content-Type=application/json;
     Create Session    lolo    ${API_REQUEST_URL}    cookies=${resp.cookies}     verify=True
->>>>>>> KOL-6002
     ${resp}=    Post Request    lolo     /omnichannel/deleteProductMapping?kvuniqueparam=2020   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
