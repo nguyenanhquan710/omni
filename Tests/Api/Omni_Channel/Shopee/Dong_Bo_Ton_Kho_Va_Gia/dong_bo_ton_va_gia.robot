@@ -25,7 +25,6 @@ ${ten_sp_kv}          AUTO mapping shopee
 ${ten_nhom}           auto_test
 
 *** Test Cases ***
-=======
 ${id_bang_gia_chung}    0
 
 *** Test Cases ***

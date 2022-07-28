@@ -135,4 +135,5 @@ Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết
     [Arguments]    ${sku_sp_san}    ${ma_hh_KV}
     ${resp}    API GET thông tin hàng hóa trên sàn Lazada            ${lazada_shop}        ${sku_sp_san}
     ${check}    run keyword and return status      should contain              ${resp.text}         KvProductSku":"${ma_hh_kv}"
+    wait until keyword succeeds    ${retry}x     ${retry_interval}         should contain              ${resp.text}         KvProductSku":"${ma_hh_kv}"
 
