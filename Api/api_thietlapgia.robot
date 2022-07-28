@@ -271,3 +271,45 @@ Remove product from pricebook thr API
     Log    ${resp1.json()}
     log    ${resp1.status_code}
     Should Be Equal As Strings    ${resp1.status_code}    200
+
+Thay đổi giá bán theo VND trong bảng giá qua API
+    [Arguments]    ${ten_bang_gia}      ${gia_cong_them}     ${id_bang_gia}=${id_bang_gia_AutoPricebook}
+    ${body}     set variable    { "PriceBook": { "IdOld": 0, "CompareName": "${ten_bang_gia}", "CompareIsActive": true, "CompareStartDate": "2022-01-04T15:00:23.1470000+07:00", "CompareEndDate": "2025-01-04T15:00:00.0000000+07:00", "CompareCommodityDisplayType": 1, "TotalPriceBookDetail": 3, "Id": ${id_bang_gia}, "Name": "${ten_bang_gia}", "IsActive": true, "IsGlobal": true, "CreatedDate": "2022-01-04T15:00:28.3370000+07:00", "CreatedBy": 1310980, "ModifiedDate": "2022-07-14T15:20:42.2300000+07:00", "ModifiedBy": 1310980, "RetailerId": ${fb_pos_retailer_id}, "StartDate": "2022-01-04T15:00:23.1470000+07:00", "EndDate": "2025-01-04T15:00:00.0000000+07:00", "ForAllUser": true, "ForAllCusGroup": true, "CommodityDisplayType": 1, "PriceBookBranches": [], "PriceBookDetails": [], "PriceBookCustomerGroups": [], "PriceBookUsers": [], "Invoices": [], "AdrApplications": [], "PriceBookDependency": { "PriceBookId": ${id_bang_gia_AutoPricebook}, "RetailerId": ${fb_pos_retailer_id}, "ParentId": -2, "IsAuto": false, "Value": 5000, "IsPlusSign": true }, "Returns": [], "discountTypes": { "money": "VND", "percent": "%" }, "CalcValueType": "VND", "CalcValue": ${gia_cong_them}, "CalcZone": false, "CalcPriceType": -2, "oparationTypes": { "plus": "+", "sub": "-" }, "oparation": "+", "UseAutoCreateProducts": false, "UseAutoRound": false, "UseAutoRoundValue": 0, "selectedUser": [], "selectedBranch": [], "selectedCustomerGroup": [], "defaultCalcPriceType": -999999, "PriceBookDependencyDto": { "ParentId": -2, "Value": ${gia_cong_them}, "ValueRatio": null, "IsAuto": false, "UseAutoRoundValue": null, "IsPlusSign": true, "UseAutoCreateProducts": null } }, "IsUpdateProduct": true }
+    ${headers}     Create Dictionary    branchid=${BRANCH_ID}   retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json
+    Create Session    API    ${API_REQUEST_URL}   verify=True
+    ${response}=    Post Request    API   /pricebook   data=${body}    headers=${headers}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
+Thêm mới hàng hóa vào bảng giá qua API
+    [Arguments]    ${id_bang_gia}      ${id_hang_hoa}
+    ${body}     set variable    { "ProductId": ${id_hang_hoa}, "PriceBookIds": [ ${id_bang_gia} ] }
+    ${headers}     Create Dictionary    branchid=${BRANCH_ID}   retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json
+    Create Session    API    ${API_REQUEST_URL}   verify=True
+    ${response}=    Post Request    API   /pricebook/addItemsIntoPricebookDetails   data=${body}    headers=${headers}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
+Xóa hàng hóa khỏi bảng giá qua API
+    [Arguments]    ${id_bang_gia}      ${id_hang_hoa}
+    ${body}     set variable    { "ProductId": ${id_hang_hoa}, "PriceBookIds": [ ${id_bang_gia} ] }
+    ${headers}     Create Dictionary    branchid=${BRANCH_ID}   retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json
+    Create Session    API    ${API_REQUEST_URL}   verify=True
+    ${response}=    Delete Request    API   /pricebook/pricebookdeleteitems?ProductIds=${id_hang_hoa}&PriceBookIds=${id_bang_gia}   data=${body}    headers=${headers}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
+Get thông tin bảng giá qua API
+    [Arguments]    ${id_bang_gia}       ${ten_bang_gia}
+    ${headers}     Create Dictionary    branchid=${BRANCH_ID}   retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json
+    Create Session    API    ${API_REQUEST_URL}   verify=True
+    ${response}=    Get Request    API   /pricebook/getlistitems?PriceBookIds=${id_bang_gia}&%24inlinecount=allpages&%24top=10    headers=${headers}
+    log    ${response.json()}
+    Should Be Equal As Strings    ${response.status_code}    200
+    ${gia_moi}      get value from json    ${response.json()}       $.Data[?(@.Name=='${ten_bang_gia}')].Pb1
+    ${gia_moi}      set variable    ${gia_moi}[0]
+    set test variable    ${gia_moi}     ${gia_moi}
+    [Return]    ${gia_moi}
