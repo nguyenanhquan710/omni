@@ -394,8 +394,8 @@ API GET thông tin hàng hóa trên sàn Lazada
 API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada
     [Documentation]     Mapping hàng hóa trên popup danh sách hàng liên kết
     [Arguments]     ${ma_Sku_sp_san}      ${ma_hh_KV}
-    ${bearertoken}    get bearertoken from api    admin
-    ${bearertoken}    set variable     ${bearertoken}[0]
+#    ${bearertoken}    get bearertoken from api    admin
+#    ${bearertoken}    set variable     ${bearertoken}[0]
     ${ChannelId}     get lazada channel id thr api     ${lazada_shop}
     ${get_item_id}    ${get_map_id}    Get id and item id in Lazada by item sku thr API    ${lazada_shop}    ${ma_Sku_sp_san}
     ${response}    API GET thông tin hàng hóa trên sàn Lazada      ${lazada_shop}    ${ma_Sku_sp_san}
@@ -419,8 +419,8 @@ API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada
 Xóa mapping HH Lazada bằng sản phẩm trên sàn
     [Documentation]     CHÚ Ý SAU kyeword này sẽ tắt tự động mapping hh, vì không tắt mapping hh không xóa được mapping hh nếu trừng SKU
     [Arguments]     ${input_shop_lzd}     ${ma_Sku_sp_san}
-    ${bearertoken}    get bearertoken from api    admin
-    ${bearertoken}    set variable     ${bearertoken}[0]
+#    ${bearertoken}    get bearertoken from api    admin
+#    ${bearertoken}    set variable     ${bearertoken}[0]
     Lấy thông tin cấu hình thiết lập                                lazada
     Tùy chỉnh đồng bộ mapping hàng hóa                              lazada              auto_mapping_product=${False}
     ${get_channel_id}   get lazada channel id thr api      ${input_shop_lzd}
