@@ -1,7 +1,7 @@
 *** Settings ***
 Resource    ../../../../../Api/import.robot
 Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
-Resource    ../../../../Omni_Channel/Lazada/Hang_Hoa/Dong_Bo_Ton_Kho_Va_Gia/dong_bo_ton_kho_va_gia.robot
+#Resource    ../../../../Omni_Channel/Lazada/Hang_Hoa/Dong_Bo_Ton_Kho_Va_Gia/dong_bo_ton_kho_va_gia.robot
 Suite Setup        Login qua API
 
 *** Variables ***
@@ -32,9 +32,9 @@ ${ten_nhom}           auto_test
     Lấy thông tin cấu hình thiết lập            lazada
     Bật đồng bộ tồn                             lazada
     Lấy item id của sản phẩm                    ${lazada_shop}   ${ten_sp_kv}
-    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada                   ${ma_sku_lazada}  ${ma_sp_kv}
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada                    ${ma_sku_lazada}  ${ma_sp_kv}
     Thay đổi tồn của sản phẩm                   ${ma_sp_kv}
-    Kiểm tra đồng bộ tồn kho trên Lazada thông qua API
+    Kiểm tra đồng bộ tồn kho trên Lazada thông qua API        AUTOinventoryCaseLazada     ${ton_moi}
 
 [Lazada] Kiểm tra đồng bộ tồn kho hàng hóa = cách thay đổi công thức đồng bộ số lượng bán
    [Tags]   KOL-10267    lazada     quick     system  live    dev   api    inventory

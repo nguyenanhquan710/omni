@@ -8,6 +8,7 @@ ${retry_interval}           25s
 ${account}                  admin
 ${password}                 123
 
+${sendo_auth_id}            923
 #Shopee Shop
 ${ban_hang_shopee}          https://banhang.shopee.vn/
 ${shopee_shop}              kiotviet_test2021
@@ -15,6 +16,7 @@ ${shopee_api_endpoint}      https://partner.shopeemobile.com
 ${shopee_api_partner_id}    841312
 ${shopee_api_secret_key}    bd0008a4a86d7d076480ce55ab4a9319493ffb141f150dac5b5b16081d4a5d62
 ${shopee_api_shop_id}       39732564
+${shopee_auth_id}           474990
 
 #Lazada Shop
 ${lazada_api_endpoint}      https://api.lazada.vn/rest
@@ -23,11 +25,13 @@ ${lazada_app_key}           101343
 ${lazada_sign_method}       sha256
 ${lazada_secret_key}        fq3PbbVkM8dGjPTUewuTBRCWAlO1yuql
 ${lazada_shop}              QUẦN ÁO BABY
+${lazada_auth_id}           830
 
 #Tiki Shop
 ${tiki_api_endpoint}        https://api.tiki.vn
 ${tiki_bearer_token}        ASlnCby2eo9pPs8ZfVnrtLWeIBlbZucEp3xz-IFTVJw.522BZroOlJa3JFK6on59xEPzyXF7xACIuNnI1qQ7JWI
 ${tiki_shop}                KiotViet
+${tiki_auth_id}             828
 
 #Sendo Shop
 ${sendo_api_endpoint}       https://open.sendo.vn

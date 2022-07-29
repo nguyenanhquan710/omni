@@ -194,13 +194,6 @@ Kiểm tra đồng bộ giá trên Lazada thông qua API
         exit for loop if    '${result}'=='PASS'
     END
     run keyword if    '${result}'=='FAIL'   should be equal as numbers  ${response.json()['data']['skus'][0]['price']}  ${gia_ban_tang}
-#    FOR     ${i}    IN RANGE    10
-#        ${response2}     Get item information via Lazada api     ${id_hang_hoa_2}   ${seller_sku_hang_hoa_2}
-#        ${result2}  ${return}   run keyword and ignore error    should be equal as numbers     ${response2.json()['data']['skus'][0]['price']}  ${gia_ban_giam}
-#        exit for loop if    '${result2}'=='PASS'
-#        run keyword if    ${i}==9   should be equal as numbers   ${response2.json()['data']['skus'][0]['price']}  ${gia_ban_giam}
-#        sleep   10s
-#    END
 
 Thay đổi giá bán thay đổi theo VND
     Mở tab thiết lập nâng cao
