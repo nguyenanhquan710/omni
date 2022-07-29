@@ -22,7 +22,7 @@ ${ten_nhom}           auto_test
     Mapping hàng hóa trên sàn                   ${ma_sku_tiki}  ${ma_sp_kv}
     Lấy item id của sản phẩm                    ${tiki_shop}   ${ma_sp_kv}
     Thay đổi tồn của sản phẩm                   ${ma_sp_kv}
-    Kiểm tra đồng bộ tồn kho trên Tiki thông qua API
+    Kiểm tra đồng bộ tồn kho trên Tiki thông qua API     ${item_id}     ${ton_moi}
 
 [Tiki] Đồng bộ giá bán trên Tiki
     [Tags]   KOL-1632    tiki    smoke    live      dev    quick   api    price
@@ -74,8 +74,8 @@ Login qua API
 
 Mapping hàng hóa trên sàn
     [Arguments]    ${ma_sku_lazada}      ${ma_sp_kv}
-    run keyword and ignore error                   wait until keyword succeeds    2x    5s      Delete product mapping Tiki thr API         ${tiki_shop}    ${ma_sp_kv}
-    Mapping product with tiki thr API              ${tiki_shop}        ${ma_sku_tiki}          ${ma_sp_kv}
+    run keyword and ignore error                   wait until keyword succeeds    2x    5s      Xóa mapping HH Tiki bằng sản phẩm trên sàn         ${tiki_shop}    ${ma_sp_kv}
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Tiki                  ${ma_sku_tiki}          ${ma_sp_kv}
 
 Thay đổi giá của sản phẩm
     [Arguments]    ${ma_sp_kv}
@@ -96,7 +96,7 @@ Lấy item id của sản phẩm
 
 Kiểm tra đồng bộ tồn kho trên Tiki thông qua API
     [Arguments]     ${item_id}     ${ton}
-    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ tồn kho trên Tiki
+    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ tồn kho trên Tiki     ${item_id}     ${ton}
 
 Kiểm tra đồng bộ giá trên Tiki thông qua API
     wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ giá trên Tiki
