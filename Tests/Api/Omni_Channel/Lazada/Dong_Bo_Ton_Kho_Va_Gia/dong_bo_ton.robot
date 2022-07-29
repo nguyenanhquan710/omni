@@ -36,6 +36,16 @@ ${ten_nhom}           auto_test
     Thay đổi tồn của sản phẩm                   ${ma_sp_kv}
     Kiểm tra đồng bộ tồn kho trên Lazada thông qua API        AUTOinventoryCaseLazada     ${ton_moi}
 
+Kiểm tra đồng bộ tồn kho LZD sau khi thực hiện liên kết hàng hóa
+    [Tags]   KOL-10265    lazada     quick      system  live    dev   api    inventory
+    [Setup]    Kiểm tra hàng hóa KV đã được tạo                  ${ma_sp_kv}         ${ten_sp_kv}
+    Lấy thông tin cấu hình thiết lập                             lazada
+    Bật đồng bộ tồn                                              lazada
+    Lấy item id của sản phẩm                                     ${lazada_shop}   ${ten_sp_kv}
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada     ${ma_sku_lazada}  ${ma_sp_kv}
+    Lấy thông tin tồn kho hh KV                                  ${ma_sp_kv}
+    Kiểm tra đồng bộ tồn kho trên Lazada thông qua API           ${ma_sku_lazada}    ${ton_kho}
+
 [Lazada] Kiểm tra đồng bộ tồn kho hàng hóa = cách thay đổi công thức đồng bộ số lượng bán
    [Tags]   KOL-10267    lazada     quick     system  live    dev   api    inventory
    [Documentation]    Cập nhật kết nối => Thay đổi công thức đồng bộ số lượng bán = tồn kho - đặt hàng
