@@ -16,13 +16,13 @@ ${ten_nhom}           auto_test
 *** Test Cases ***
 [Tiki] Đồng bộ tồn kho trên Tiki
     [Tags]    KOL-1631    tiki    smoke   system   live    dev    quick   api    inventory
-    [Setup]    Kiểm tra hàng hóa KV đã được tạo                     ${ma_sp_kv}      ${ten_sp_kv}
-    Lấy thông tin cấu hình thiết lập                                tiki
-    Bật đồng bộ tồn                                                 tiki
-    Mapping hàng hóa trên sàn                                       ${ma_sku_tiki}   ${ma_sp_kv}
-    Lấy item id của sản phẩm                                        ${tiki_shop}     ${ma_sp_kv}
-    Thay đổi tồn của sản phẩm                                       ${ma_sp_kv}
-    Kiểm tra đồng bộ tồn kho trên Tiki thông qua API
+    [Setup]    Kiểm tra hàng hóa KV đã được tạo                     ${ma_sp_kv}         ${ten_sp_kv}
+    Lấy thông tin cấu hình thiết lập            tiki
+    Bật đồng bộ tồn                             tiki
+    Mapping hàng hóa trên sàn                   ${ma_sku_tiki}  ${ma_sp_kv}
+    Lấy item id của sản phẩm                    ${tiki_shop}   ${ma_sp_kv}
+    Thay đổi tồn của sản phẩm                   ${ma_sp_kv}
+    Kiểm tra đồng bộ tồn kho trên Tiki thông qua API     ${item_id}     ${ton_moi}
 
 [Tiki] Đồng bộ giá bán trên Tiki
     [Tags]   KOL-1632    tiki    smoke    live      dev    quick   api    price
@@ -35,17 +35,17 @@ ${ten_nhom}           auto_test
     Kiểm tra đồng bộ giá trên Tiki thông qua API
 
 [Tiki] Kiểm tra đồng bộ tồn kho Tiki sau khi thực hiện liên kết hàng hóa
-     [Tags]    KOL-10282   tiki      system   live    dev    quick   api    inventory
-     Lấy thông tin cấu hình thiết lập                                tiki
-     Bật đồng bộ tồn                                                 tiki
-     Mapping hàng hóa trên sàn                                       ${ma_sku_tiki}   ${ma_sp_kv}
-     Lấy item id của sản phẩm                                        ${tiki_shop}     ${ma_sp_kv}
-     Lấy thông tin tồn kho hh KV                                     ${ma_sp_kv}
-     Kiểm tra đồng bộ tồn kho trên Tiki thông qua API                ${ma_sku_tiki}   ${ton_kho}
+    [Tags]    KOL-10282   tiki      system   live    dev    quick   api    inventory
+    Lấy thông tin cấu hình thiết lập                                tiki
+    Bật đồng bộ tồn                                                 tiki
+    Mapping hàng hóa trên sàn                                       ${ma_sku_tiki}   ${ma_sp_kv}
+    Lấy item id của sản phẩm                                        ${tiki_shop}     ${ma_sp_kv}
+    Lấy thông tin tồn kho hh KV                                     ${ma_sp_kv}
+    Kiểm tra đồng bộ tồn kho trên Tiki thông qua API                ${ma_sku_tiki}   ${ton_kho}
 
 [Tiki] Kiểm tra đồng bộ tồn kho hàng hóa = cách thay đổi công thức đồng bộ số lượng bán
-   [Tags]   KOL-10284    tiki     quick        system    live    dev   api    inventory
-   [Documentation]    Cập nhật kết nối => Thay đổi công thức đồng bộ số lượng bán = tồn kho - đặt hàng
+    [Tags]   KOL-10284    tiki     quick        system    live    dev   api    inventory
+    [Documentation]    Cập nhật kết nối => Thay đổi công thức đồng bộ số lượng bán = tồn kho - đặt hàng
         ...            Expected Result: Đồng bộ tồn kho đúng theo công thức = tồn kho - đặt hàng lên sàn
     Lấy thông tin cấu hình thiết lập            tiki
     Bật đồng bộ tồn                             tiki
@@ -56,8 +56,8 @@ ${ten_nhom}           auto_test
     Kiểm tra đồng bộ tồn kho trên tiki theo công thức tồn kho trừ đặt hàng
 
 [Tiki] Kiểm tra đồng bộ tồn kho hàng hóa khi tự động xóa liên kết khi hàng hóa thay đổi
-   [Tags]   KOL-10286   tiki     quick        system    live    dev   api    inventory
-   [Documentation]     Bật tự động xóa liên kết khi mã hàng thay đổi. Hàng hóa A1 đang liên kết với hàng hóa A1 trên sàn
+    [Tags]   KOL-10286   tiki     quick        system    live    dev   api    inventory
+    [Documentation]     Bật tự động xóa liên kết khi mã hàng thay đổi. Hàng hóa A1 đang liên kết với hàng hóa A1 trên sàn
        ...             Update mã hàng A1 thành B1 cũng trùng với hàng hóa trên sàn TIKI
        ...             Expected Result: Tự động xóa mapping hàng hóa A1 với hàng A1 và mapping với hàng A2 . Đồng bộ tồn kho lên sàn
     Lấy thông tin cấu hình thiết lập            tiki
@@ -83,8 +83,8 @@ Login qua API
 
 Mapping hàng hóa trên sàn
     [Arguments]    ${ma_sku_lazada}      ${ma_sp_kv}
-    run keyword and ignore error                   wait until keyword succeeds    2x    5s      Delete product mapping Tiki thr API         ${tiki_shop}    ${ma_sp_kv}
-    Mapping product with tiki thr API              ${tiki_shop}        ${ma_sku_tiki}          ${ma_sp_kv}
+    run keyword and ignore error                   wait until keyword succeeds    2x    5s      Xóa mapping HH Tiki bằng sản phẩm trên sàn         ${tiki_shop}    ${ma_sp_kv}
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Tiki                  ${ma_sku_tiki}          ${ma_sp_kv}
 
 Thay đổi giá của sản phẩm
     [Arguments]    ${ma_sp_kv}
