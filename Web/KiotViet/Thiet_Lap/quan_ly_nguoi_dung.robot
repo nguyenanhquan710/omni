@@ -136,7 +136,7 @@ Chọn phân quyền Chi nhánh
     [Arguments]    ${ten_chi_nhanh}
     ${label_chon_chi_nhanh_r}    replace string using regexp    ${label_chon_chi_nhanh}    {}    ${ten_chi_nhanh}
     wait element and click     ${label_chon_chi_nhanh_r}
-    wait until element is visible     ${textbox_check_phan_quyen}
+    wait until element is visible     (${textbox_check_phan_quyen})[1]
 
 Cài đặt quyền người dùng ở chi nhánh
     [Arguments]    ${ten_nguoi_dung}    ${ten_chi_nhanh}

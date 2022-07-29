@@ -64,7 +64,6 @@ ${ten_nhom}           auto_test
     Lấy thông tin tồn kho hh KV                 ${ma_sp_kv1_10286}
     Kiểm tra đồng bộ tồn kho trên Tiki thông qua API       ${ma_sp_kv1_10286}      ${ton_kho}
     Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi    tiki         auto_delete_mapping_product=${False}
-
 *** Keywords ***
 Login qua API
     Get BearerToken as suite variable    admin

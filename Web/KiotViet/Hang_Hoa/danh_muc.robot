@@ -235,6 +235,7 @@ Chọn chức năng trên thao tác
     [Arguments]      ${ten_thao_tac}
     ${list_select_thao_tac_n}    replace string using regexp     ${list_select_thao_tac}    {}     ${ten_thao_tac}
     wait element and click      ${list_select_thao_tac_n}
+    wait element and click       ${button_xac_nhan_xuat_file}
 
 Chọn tên shop shopee để xuất file
     [Arguments]    ${shopee_shop}
