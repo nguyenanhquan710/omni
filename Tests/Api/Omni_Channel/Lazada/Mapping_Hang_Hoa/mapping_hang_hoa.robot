@@ -1,6 +1,6 @@
 *** Settings ***
 Resource    ../../../../../Api/import.robot
-Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robo
+Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 
 *** Variables ***
 ${ten_sp_kv}          AUTO mapping hh case 1 bánh ngọt
