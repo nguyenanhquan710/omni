@@ -19,6 +19,7 @@ Get lazada channel id thr API
     [Arguments]     ${input_shop_lazada}
     ${jsonpath_id_lzd}    StringFormat.Format String    $..Data[?(@.Name=~'{0}')].Id    ${input_shop_lazada}
     ${get_channel_lzd_id}    Get data from API    ${endpoint_lazada}    ${jsonpath_id_lzd}
+    run keyword if     '${get_channel_lzd_id}'=='0'    FAIL    Kiểm tra lại kết nối shop
     Return From Keyword    ${get_channel_lzd_id}
 
 Delete lazada integration thr API
@@ -409,11 +410,8 @@ API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada
     ${ten_hh_kv}    ${none}    get product name and price frm api     ${ma_hh_KV}
     ${body}    catenate    {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://sellercenter.lazada.vn/product/publish/edit/${get_item_id}","Id":"${get_map_id}","ItemId":"${ItemId}","ItemName":"${ten_sp_tren_san}","ItemSku":"${ma_Sku_sp_san}","ItemImages":[],"ParentItemId":"${get_item_id}","ChannelType":1,"Type":1,"RetailerId":${retailerID},"RetailerCode":"${RETAILER_NAME}","BranchId":${branch_id},"ChannelId":${ChannelId},"IsConnected":false,"KvProductId":${kv_pr_id},"KvProductSku":"${ma_hh_KV}","ErrorMessage":"","Status":"active","isSearch":true,"productSearchParam":"${ma_hh_KV}","KvProductFullName":"${ten_hh_kv}"}}
     log    ${body}
-    ${headers}    Create Dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json; charset=utf-8
-    Create Session    session1    ${API_URL}    headers=${headers}    verify=True
-    ${response}    post request    session1    /omnichannel/addproductandmapping?kvuniqueparam=2020    data=${body}
     ${headers}    Create Dictionary    branchid=${BRANCH_ID}       x-retailer-code=${RETAILER_NAME}      Retailer=${RETAILER_NAME}         Authorization=${bearertoken}    content-type=application/json; charset=utf-8
-    Create Session    session1    ${API_REQUEST_URL}    headers=${headers}    verify=True
+    Create Session    session1    ${API_URL}    headers=${headers}    verify=True
     ${response}    post request    session1    /omnichannel/addproductandmapping    data=${body}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -430,10 +428,8 @@ Xóa mapping HH Lazada bằng sản phẩm trên sàn
     ${get_item_id}    get value from json     ${resp.json()}    $.Data..ItemId
     ${data_str}    Set Variable     {"ChannelId":"${get_channel_id}","KvProductId":"${get_product_kv_id}[0]","ChannelProductId":"${get_item_id}[0]"}
     Log    ${data_str}
-    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
     ${headers}=    Create Dictionary    branchid=${BRANCH_ID}       x-retailer-code=${RETAILER_NAME}      Retailer=${RETAILER_NAME}     Authorization=${bearertoken}    Content-Type=application/json;
-    Create Session    lolo    ${API_REQUEST_URL}    cookies=${resp.cookies}     verify=True
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
     ${resp}=    Post Request    lolo     /omnichannel/deleteProductMapping?kvuniqueparam=2020   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
