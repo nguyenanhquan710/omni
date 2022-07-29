@@ -3,7 +3,7 @@ Resource    ../../../../../Api/import.robot
 Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource    ../../../../Omni_Channel/Shopee/Hang_Hoa/Dong_Bo_Ton_Kho_Va_Gia/dong_bo_ton_kho_va_gia_kw.robot
 
-Suite Setup        Login qua API
+Suite Setup       Login qua API
 *** Variables ***
 ${ma_sku_lazada}              AUTOinventoryCaseLazada
 ${ten_sp_kv}                  AUTOinventoryCaseLazada
@@ -20,7 +20,7 @@ ${id_bang_gia_chung}          0
     [Tags]    KOL-1624  KOL-1553   lazada   smoke   system   live    dev    quick  api    price
     Lấy thông tin cấu hình thiết lập            lazada
     Bật đồng bộ giá                             lazada
-#    Mapping hàng hóa trên sàn Lazada với sản phẩm KV          ${ma_sku_lazada}      ${ma_sp_kv}
+    Mapping hàng hóa trên sàn Lazada với sản phẩm KV          ${ma_sku_lazada}      ${ma_sp_kv}
     Thay đổi giá của sản phẩm                   ${ma_sp_kv}
     Lấy item id của sản phẩm                    ${ma_sku_lazada}
     Kiểm tra đồng bộ giá trên Lazada thông qua API
@@ -145,12 +145,13 @@ Kiểm tra đồng bộ tồn kho trên Lazada
     should be equal as numbers     ${response.json()['data']['skus'][0]['quantity']}   ${ton_moi}
 
 Kiểm tra đồng bộ giá trên Lazada thông qua API
-    ${retry}    evaluate    ${retry}+1
-    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ giá trên Lazada
+#    ${retry}    evaluate    ${retry}+1
+#    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ giá trên Lazada
+    Kiểm tra đồng bộ giá trên Lazada
 
 Kiểm tra đồng bộ giá trên Lazada
     [Arguments]    ${item_sku}=${ma_sku_lazada}
-    ${response}     Get item information via lazada api     ${item_id}     ${item_id}
+    ${response}     Get item information via lazada api     ${item_id}     ${item_sku}
     log    ${response.json()}
     should be equal as numbers     ${response.json()['data']['skus'][0]['price']}  ${gia_moi}
 

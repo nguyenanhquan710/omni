@@ -8,7 +8,6 @@ Suite Setup        Login qua API
 *** Variables ***
 ${ma_sku_shopee}     AUTOinventoryCaseShopee
 ${ma_sp_kv}          AUTOinventoryCase1
-<<<<<<< HEAD
 ######### KOL_7693 ####
 ${sku_sp_san_kv_7693}           kol7693SHOPEEinve478
 ${ten_sp_KV_7693}              hh đồng bộ tồn shopee 1vsn 988
@@ -24,18 +23,8 @@ ${ma_sp_kv1_10175}          inventory10180as
 ${ten_sp_kv}          AUTO mapping shopee
 ${ten_nhom}           auto_test
 
+${id_bang_gia_chung}            0
 *** Test Cases ***
-${id_bang_gia_chung}    0
-
-*** Test Cases ***
-[Shopee] Đồng bộ giá bán trên shopee
-    [Tags]    KOL-1624  KOL-1553   shopee   smoke   system   live    dev    quick  api    price
-    Lấy thông tin cấu hình thiết lập            shopee
-    Bật đồng bộ giá                             shopee
-    Mapping hàng hóa trên sàn                   ${ma_sku_shopee}  ${ma_sp_kv}
-    Thay đổi giá của sản phẩm                   ${ma_sp_kv}
-    Kiểm tra đồng bộ giá trên Shopee thông qua API
-
 [Shopee] Đồng bộ tồn kho trên shopee
     [Tags]    KOL-1623       shopee   smoke   system    live   dev   quick   api    inventory
     [Setup]     Kiểm tra hàng hóa KV đã được tạo            ${ma_sp_kv}          ${ma_sp_kv}
@@ -363,8 +352,8 @@ Login qua API
 
 Mapping hàng hóa trên sàn
     [Arguments]    ${ma_sku_shopee}      ${ma_sp_kv}
-    Run keyword and ignore error            wait until keyword succeeds    3x   5s  Delete product mapping shopee thr API            ${shopee_shop}   ${ma_sku_shopee}
-    Mapping product with shopee thr API     ${shopee_shop}   ${ma_sku_shopee}  ${ma_sp_kv}
+    Run keyword and ignore error            wait until keyword succeeds    3x   5s  Xóa mapping HH Shopee bằng sản phẩm trên sàn            ${shopee_shop}   ${ma_sku_shopee}
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee          ${ma_sku_shopee}     ${ma_sp_kv}
 
 Thay đổi giá của sản phẩm
     [Arguments]    ${ma_sp_kv}

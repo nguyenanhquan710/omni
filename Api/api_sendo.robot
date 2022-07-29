@@ -35,7 +35,6 @@ API Mapping hàng hóa trên sàn với sản phẩm KV sàn Sendo
     Should Be Equal As Strings    ${response.status_code}    200
     should be equal as strings     ${response.text}    true
 
-
 API GET thông tin hàng hóa trên sàn Sendo
     [Arguments]     ${sendo_shop}     ${sku_sp_san}      # có thể truyền tên HH hoặc mã ID sản phẩm
     ${ChannelId}     get sendo channel id thr api         ${sendo_shop}
