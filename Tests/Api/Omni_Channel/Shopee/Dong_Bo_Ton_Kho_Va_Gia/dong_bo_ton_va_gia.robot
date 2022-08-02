@@ -239,11 +239,6 @@ ${id_bang_gia_chung}            0
     Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API       14234788610
 
 *** Keywords ***
-[Shopee] Kiểm tra đồng bộ tồn kho với hàng combo
-    [Tags]
-    [Documentation]
-    API thêm hàng hóa Combo với 2 hàng thành phần       combo00001     hàng test tồn combo    auto_test    macomboTP1    macomboTP2
-
 Kiểm tra HH dịch vụ đã được tạo
     [Arguments]     ${ma_hh_service}    ${ten_hh_service}         ${nhom_hh}=auto_test
     ${get_pr_id_1}    Get product ID    ${ma_hh_combo}

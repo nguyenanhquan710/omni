@@ -1583,15 +1583,14 @@ Cập nhật mã hàng hóa qua API
 Delete product thr API
     [Arguments]    ${input_prd_code}
     [Timeout]    3 minutes
-    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
-    ${jsonpath_product_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_prd_code}
-    ${get_product_id}    Get data from API    ${endpoint_pr}    ${jsonpath_product_id}
-    ${endpoint_delete_prd}    StringFormat.Format String    ${endpoint_delete_product}    ${get_product_id}
+    ${product_id}    get product id     ${input_prd_code}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
-    ${resp1}=    Delete Request    lolo    ${endpoint_delete_prd}
+    ${resp1}=    Delete Request    lolo    /products/${product_id}
     Log    ${resp1.json()}
     log    ${resp1.status_code}
+    should contain     ${resp1.text}       Xóa dữ liệu thành công
     Should Be Equal As Strings    ${resp1.status_code}    200
+    log to console     Xóa dữ liệu thành công "${input_prd_code}"
 
 Assert data in case create product
     [Arguments]    ${input_mahang}    ${input_ten_sp}    ${input_nhomhang}    ${input_ton}    ${input_giavon}    ${input_giaban}

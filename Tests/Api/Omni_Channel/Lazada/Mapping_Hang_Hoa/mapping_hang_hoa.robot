@@ -1,6 +1,6 @@
 *** Settings ***
 Resource    ../../../../../Api/import.robot
-Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robo
+Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 
 *** Variables ***
 ${ten_sp_kv}          AUTO mapping hh case 1 bánh ngọt
@@ -27,11 +27,11 @@ ${ma_sp_kv}           automapcase11458796
 
 [Lazada] Thêm hàng hoá trên popup Danh sách hàng liên kết
     [Tags]       KOL-2044       lazada   system    live    dev    quick   api    mapping
-    [Setup]    run keywords      Login qua API     AND    run keyword and ignore error             Delete product thr API              AT2044themHH02
-    Kiểm tra chưa có liên kết hh đối với sp trên sàn                                        SPKNPLTN123
-    Tạo hàng hoá KV trên trang Danh mục qua API                         AT2044themHH02      HH KV LZD 2044 Kiểm tra thêm HH trên pp    auto_test   66000    50000    9000
-    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada            SPKNPLTN123         AT2044themHH02
-    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết      SPKNPLTN123         AT2044themHH02
+    [Setup]    run keywords      Login qua API     AND    run keyword and ignore error             Delete product thr API              AT2044themHH022222
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                                        nhung00
+    Tạo hàng hoá KV trên trang Danh mục qua API                         AT2044themHH022222      HH KV LZD 2044 Kiểm tra thêm HH trên pp    auto_test   66000    50000    9000
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada            nhung00         AT2044themHH022222
+    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết      nhung00         AT2044themHH022222
 *** Keywords ***
 Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết
     [Documentation]     Cho phép check case trùng SKU và ko trùng SKU
