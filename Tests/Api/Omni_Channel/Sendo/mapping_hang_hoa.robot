@@ -18,7 +18,7 @@ Suite Setup         Login qua API
     [Setup]    Kiểm tra hàng hóa KV đã được tạo                               auto2046APIsendo478                HH KV Sendo 2045 Xóa hh KV có lk sàn
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                    SD0508005
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Sendo             SD0508005                         auto2046APIsendo478
-    delete product thr api                                              auto2045APIsendo
+    delete product thr api                                              auto2046APIsendo478
     Kiểm tra hh KV đã bị xóa với hàng trên sàn tại danh sách hàng liên kết              SD0508005         auto2046APIsendo478
 
 [Sendo] Mapping hàng hoá không trùng SKU tại tab liên kết kênh bán
