@@ -34,9 +34,18 @@ ${ten_nhom}           auto_test
     Thay đổi giá của sản phẩm                   ${ma_sp_kv}
     Kiểm tra đồng bộ giá trên Tiki thông qua API
 
+[Tiki] Kiểm tra đồng bộ tồn kho Tiki sau khi thực hiện liên kết hàng hóa
+    [Tags]    KOL-10282   tiki      system   live    dev    quick   api    inventory
+    Lấy thông tin cấu hình thiết lập                                tiki
+    Bật đồng bộ tồn                                                 tiki
+    Mapping hàng hóa trên sàn                                       ${ma_sku_tiki}   ${ma_sp_kv}
+    Lấy item id của sản phẩm                                        ${tiki_shop}     ${ma_sp_kv}
+    Lấy thông tin tồn kho hh KV                                     ${ma_sp_kv}
+    Kiểm tra đồng bộ tồn kho trên Tiki thông qua API                ${ma_sku_tiki}   ${ton_kho}
+
 [Tiki] Kiểm tra đồng bộ tồn kho hàng hóa = cách thay đổi công thức đồng bộ số lượng bán
-   [Tags]   KOL-10284    tiki     quick        system    live    dev   api    inventory
-   [Documentation]    Cập nhật kết nối => Thay đổi công thức đồng bộ số lượng bán = tồn kho - đặt hàng
+    [Tags]   KOL-10284    tiki     quick        system    live    dev   api    inventory
+    [Documentation]    Cập nhật kết nối => Thay đổi công thức đồng bộ số lượng bán = tồn kho - đặt hàng
         ...            Expected Result: Đồng bộ tồn kho đúng theo công thức = tồn kho - đặt hàng lên sàn
     Lấy thông tin cấu hình thiết lập            tiki
     Bật đồng bộ tồn                             tiki
@@ -47,8 +56,8 @@ ${ten_nhom}           auto_test
     Kiểm tra đồng bộ tồn kho trên tiki theo công thức tồn kho trừ đặt hàng
 
 [Tiki] Kiểm tra đồng bộ tồn kho hàng hóa khi tự động xóa liên kết khi hàng hóa thay đổi
-   [Tags]   KOL-10286   tiki     quick        system    live    dev   api    inventory
-   [Documentation]     Bật tự động xóa liên kết khi mã hàng thay đổi. Hàng hóa A1 đang liên kết với hàng hóa A1 trên sàn
+    [Tags]   KOL-10286   tiki     quick        system    live    dev   api    inventory
+    [Documentation]     Bật tự động xóa liên kết khi mã hàng thay đổi. Hàng hóa A1 đang liên kết với hàng hóa A1 trên sàn
        ...             Update mã hàng A1 thành B1 cũng trùng với hàng hóa trên sàn TIKI
        ...             Expected Result: Tự động xóa mapping hàng hóa A1 với hàng A1 và mapping với hàng A2 . Đồng bộ tồn kho lên sàn
     Lấy thông tin cấu hình thiết lập            tiki
@@ -95,17 +104,18 @@ Lấy item id của sản phẩm
     set test variable    ${item_id}             ${item_id}
 
 Kiểm tra đồng bộ tồn kho trên Tiki thông qua API
-    [Arguments]     ${item_id}     ${ton}
-    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ tồn kho trên Tiki     ${item_id}     ${ton}
+    [Arguments]     ${item_id}    ${ton}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ tồn kho trên Tiki       ${item_id}    ${ton}
 
 Kiểm tra đồng bộ giá trên Tiki thông qua API
     wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ giá trên Tiki
 
 Kiểm tra đồng bộ tồn kho trên Tiki
-    [Arguments]     ${item_id}    ${ton}
-    ${response}     Get item information via Tiki api     ${item_id}
+    [Arguments]     ${item_id}     ${ton}
+    ${item_id}  Get item id in Tiki by product code thr API     ${tiki_shop}   ${ma_sp_kv}
+    ${response}     Get item information via Tiki api           ${item_id}
     log    ${response.json()}
-    should be equal as numbers     ${response.json()['inventory']['warehouse_stocks'][0]['quantity_available']}   ${ton_moi}
+    should be equal as numbers     ${response.json()['inventory']['warehouse_stocks'][0]['quantity_available']}   ${ton}
 
 Kiểm tra đồng bộ giá trên Tiki
     ${response}     Get item information via tiki api     ${item_id}
@@ -123,4 +133,4 @@ Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết
     [Arguments]    ${sku_sp_san}    ${ma_hh_KV}
     ${resp}    API GET thông tin hàng hóa trên sàn Tiki                        ${tiki_shop}       ${sku_sp_san}
     ${check}    run keyword and return status      should contain              ${resp.text}         KvProductSku":"${ma_hh_kv}"
-    wait until keyword succeeds    10x   25S         should contain              ${resp.text}         KvProductSku":"${ma_hh_kv}"
+    wait until keyword succeeds    10x   25S         should contain            ${resp.text}         KvProductSku":"${ma_hh_kv}"

@@ -26,13 +26,22 @@ ${ten_nhom}           auto_test
 ${id_bang_gia_chung}            0
 *** Test Cases ***
 [Shopee] Đồng bộ tồn kho trên shopee
-    [Tags]    KOL-1623    KOL-10171   shopee   smoke   system    live   dev   quick   api    inventory
-    [Setup]     Kiểm tra hàng hóa KV đã được tạo             ${ma_sp_kv}          ${ma_sp_kv}
+    [Tags]    KOL-1623       shopee   smoke   system    live   dev   quick   api    inventory
+    [Setup]     Kiểm tra hàng hóa KV đã được tạo            ${ma_sp_kv}          ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập                        shopee
     Bật đồng bộ tồn                                         shopee
     Mapping hàng hóa trên sàn                               ${ma_sku_shopee}      ${ma_sp_kv}
     Thay đổi tồn của sản phẩm                               ${ma_sp_kv}
     Kiểm tra đồng bộ tồn kho trên Shopee thông qua API      ${ma_sku_shopee}      ${ton_moi}
+
+[Shopee] Kiểm tra đồng bộ tồn kho Shopee sau khi thực hiện liên kết hàng hóa
+    [Tags]    KOL-10171   shopee   smoke   system    live   dev   quick   api    inventory
+    [Setup]     Kiểm tra hàng hóa KV đã được tạo            ${ma_sp_kv}          ${ma_sp_kv}
+    Lấy thông tin cấu hình thiết lập                        shopee
+    Bật đồng bộ tồn                                         shopee
+    Mapping hàng hóa trên sàn                               ${ma_sku_shopee}      ${ma_sp_kv}
+    Lấy thông tin tồn kho hh KV                             ${ma_sp_kv}
+    Kiểm tra đồng bộ tồn kho trên Shopee thông qua API      ${ma_sku_shopee}      ${ton_kho}
 
 [Shopee] Đồng bộ giá bán trên shopee
     [Tags]    KOL-1624  shopee   smoke   system   live    dev    quick  api    price
