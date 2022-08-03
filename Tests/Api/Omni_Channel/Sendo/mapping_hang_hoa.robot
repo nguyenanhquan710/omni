@@ -31,12 +31,11 @@ Suite Setup         Login qua API
 [Sendo] Thêm hàng hoá trên popup Danh sách hàng liên kết
     [Tags]     KOL-2047  sendo    system    live    dev    quick   api    mapping
     [Setup]    run keyword and ignore error             Delete product thr API              AT2047themHH02
-    Kiểm tra chưa có liên kết hh đối với sp trên sàn                                        SD0191104
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                                         SD0000001
     Tạo hàng hoá KV trên trang Danh mục qua API                         AT2047themHH02      HH KV AT2047themHH02 SENDO Kiểm tra thêm HH trên pp    auto_test   66000    50000    9000
-    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Sendo             SD0191104           AT2047themHH02
-    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết      SD0191104           AT2047themHH02
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Sendo             SD0000001           AT2047themHH02
+    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết      SD0000001           AT2047themHH02
     [Teardown]      run keyword and ignore error             Delete product thr API              AT2047themHH02
-
 *** Keywords ***
 Kiểm tra chưa có liên kết hh đối với sp trên sàn
     [Arguments]    ${sku_sp_san}
