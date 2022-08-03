@@ -375,10 +375,11 @@ Get product kv Info thr API
 Get category ID
     [Arguments]    ${category_name}
     # post to get bearer token
-    ${header}    Create Dictionary    Authorization=${bearertoken}
+    ${header}    Create Dictionary    Authorization=${bearertoken}  retailer=${RETAILER_NAME}   branchid=${BRANCH_ID}
     ${params}    Create Dictionary    format=json
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
     ${resp1}=    RequestsLibrary.Get Request    lolo    /categories    params=${params}    headers=${header}
+    Log   ${resp1.text}
     Should Be Equal As Strings    ${resp1.status_code}    200
     Log   ${resp1.json()}
     ${json_path}    StringFormat.Format String    $..Data[?(@.Name=="{0}")].{1}    ${category_name}    Id
