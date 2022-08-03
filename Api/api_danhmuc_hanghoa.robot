@@ -1585,7 +1585,7 @@ Delete product thr API
     [Timeout]    3 minutes
     ${product_id}    get product id     ${input_prd_code}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
-    ${resp1}=    Delete Request    lolo    /products/${product_id}
+    ${resp1}=    run keyword if    '${product_id}'!='0'     Delete Request    lolo    /products/${product_id}
     Log    ${resp1.json()}
     log    ${resp1.status_code}
     should contain     ${resp1.text}       Xóa dữ liệu thành công
@@ -2480,7 +2480,7 @@ Lấy thông tin tồn kho hh KV
     ${resp}    Get product kv Info thr API     ${ma_hh_kv}
     ${ton_kho}    get value from json    ${resp.json()}     $..Data[?(@.Code=="${ma_hh_kv}")].OnHand
     ${ton_kho}    set variable if    ${ton_kho}    ${ton_kho}[0]    0
-    run keyword if    '${ton_kho}'=='0'    Fail    Hàng hóa có tồn bằng 0
+#    run keyword if    '${ton_kho}'=='0'    run keyword and warn on failure     Hàng hóa có tồn bằng 0
     set test variable     ${ton_kho}    ${ton_kho}
 
 Lấy thông tin khách hàng đặt qua API

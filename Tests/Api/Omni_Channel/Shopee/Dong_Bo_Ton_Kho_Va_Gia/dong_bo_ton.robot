@@ -107,6 +107,7 @@ ${id_bang_gia_chung}            0
     [Tags]    KOL-10176    shopee    system    live   dev     api    inventory
     [Documentation]    1: Hàng hóa mã A1 là hàng combo trên KV       2: Liên kết hàng hóa với hàng trùng mã trên sàn        3: Kiểm tra đồng bộ tồn kho hàng hóa
     ...         EXPECT:    -không đồng bộ tồn kho lên sàn với hàng combo-Không có lịch sử thao tác đồng bộ
+    ...         NOTE: Hàng combo không có tồn
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                        ${SKU_ma_hh_san_KV}
     Kiểm tra hàng hóa KV đã được tạo                TP01macombo10176        hàng thành phần 01 ${SKU_ma_hh_san_KV}      ton=88
     Kiểm tra hàng hóa KV đã được tạo                TP02macombo10176        hàng thành phần 02 ${SKU_ma_hh_san_KV}      ton=98
@@ -114,7 +115,6 @@ ${id_bang_gia_chung}            0
     Kiểm tra hàng combo đã được tạo                                         butbi10176combo      KT Đồng bộ tồn kho shopee 10176    TP01macombo10176      TP02macombo10176
     Tùy chỉnh đồng bộ mapping hàng hóa                              Shopee              auto_mapping_product=${True}
     Kiểm tra hàng hóa đã mapping qua API                            ${SKU_ma_hh_san_KV}    ${SKU_ma_hh_san_KV}
-    Thay đổi tồn của sản phẩm                               ${SKU_ma_hh_san_KV}
     Kiểm tra không đồng bộ tồn KV lên sàn                   ${SKU_ma_hh_san_KV}      ${SKU_ma_hh_san_KV}
     Kiểm tra lịch sử thao tác không có nội dung đồng bộ    Đồng bộ thông tin số lượng hàng hóa sẵn bán: Shopee shop: kiotviet_test2021
      ...    Số lượng sẵn bán: = Tồn kho - ${SKU_ma_hh_san_KV} thành công
@@ -188,12 +188,14 @@ Kiểm tra hàng combo đã được tạo
 Kiểm tra không đồng bộ tồn KV lên sàn
     [Documentation]     thời gian kiểm tra khoảng 75s
     [Arguments]         ${ma_hh_kv}      ${sku_sp_san}
+    ${inven_0}    Lấy thông tin tồn kho của sp trên sàn     ${sku_sp_san}
     FOR    ${i}    IN RANGE     ${retry}
         ${ton_sp_san}    Lấy thông tin tồn kho của sp trên sàn     ${sku_sp_san}
         Lấy thông tin tồn kho hh KV    ${ma_hh_kv}
         ${check}    run keyword and return status    should not be equal as strings     ${ton_kho}    ${ton_sp_san}
         run keyword if     '${check}'=='False'    fail    vẫn đồng bộ tồn lên sàn ${ton_kho}=${ton_sp_san}
         run keyword if     '${check}'=='True'       Sleep    ${retry_interval}
+        should be equal as strings      ${inven_0}    ${ton_sp_san}
         exit for loop if      '${i}'=='3'
     END
 
