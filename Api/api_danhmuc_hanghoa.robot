@@ -1485,8 +1485,9 @@ Tạo hàng hoá KV trên trang Danh mục qua API
     ${branch_pr_cost}     Evaluate    (None, '[{${branch_pr_cost}}]')
     ${payload}    Create Dictionary    ListProducts=${data}     BranchForProductCosts=${branch_pr_cost}
     Log    ${payload}
+    ${header}    Create Dictionary    Authorization=${bearertoken}  retailer=${RETAILER_NAME}   branchid=${BRANCH_ID}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1
-    ${resp1}=    Post Request    lolo    /products/addmany    files=${payload}
+    ${resp1}=    Post Request    lolo    /products/addmany    files=${payload}  headers=${header}
     Log    ${resp1.request.body}
     Log    ${resp1.text}
     Log    ${resp1.json()}

@@ -338,7 +338,7 @@ Xóa mapping HH Tiki bằng sản phẩm trên sàn
 API GET thông tin hàng hóa trên sàn Tiki
     [Arguments]     ${input_shop_tiki}     ${tiki_pr_sku}
     ${get_channel_id}   Get tiki channel id thr API      ${input_shop_tiki}
-    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;   retailer=${RETAILER_NAME}   branchid=${BRANCH_ID}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
     ${endpoint_get_inf}    set variable     /omnichannel/getproductbychannelid?ChannelId=${get_channel_id}&BranchId=${BRANCH_ID}&channelType=3&%24top=20&%24skip=0&ItemSku=${tiki_pr_sku}
     ${resp}=    get Request    lolo     ${endpoint_get_inf}    headers=${headers}

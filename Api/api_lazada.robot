@@ -384,7 +384,7 @@ Get item information via lazada api
 API GET thông tin hàng hóa trên sàn Lazada
     [Arguments]     ${lazada_shop}     ${sku_sp_san}      # có thể truyền tên HH hoặc mã ID sản phẩm
     ${ChannelId}     get lazada channel id thr api     ${lazada_shop}
-    ${headers}     Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;      retailer=${RETAILER_NAME}   branchid=${BRANCH_ID}
     ${path}          catenate    /omnichannel/getproductbychannelid?ChannelId=${ChannelId}&BranchId=${BRANCH_ID}&channelType=1&%24top=20&%24skip=0&ItemSku=${sku_sp_san}
     Create Session    API    ${API_URL}    headers=${headers}    verify=True
     ${response}=     get Request    API    ${path}

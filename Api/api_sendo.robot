@@ -38,7 +38,7 @@ API Mapping hàng hóa trên sàn với sản phẩm KV sàn Sendo
 API GET thông tin hàng hóa trên sàn Sendo
     [Arguments]     ${sendo_shop}     ${sku_sp_san}      # có thể truyền tên HH hoặc mã ID sản phẩm
     ${ChannelId}     get sendo channel id thr api         ${sendo_shop}
-    ${headers}     Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;       retailer=${RETAILER_NAME}   branchid=${BRANCH_ID}
     ${path}          catenate    /omnichannel/getproductbychannelid?ChannelId=${ChannelId}&BranchId=${BRANCH_ID}&channelType=1&%24top=20&%24skip=0&ItemSku=${sku_sp_san}
     Create Session    API    ${API_URL}    headers=${headers}    verify=True
     ${response}=     get Request    API    ${path}
@@ -133,7 +133,8 @@ Mapping product with Sendo thr API
     ${get_retailer_id}    Get RetailerID
     ${data_str}    Set Variable        {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://ban.sendo.vn/shop#product/detail/${get_parent_item_id}","Id":"${get_map_id}","ItemId":"${get_item_id}","ItemName":"","ItemSku":"${input_ma_hh_sendo}","ParentItemId":"${get_parent_item_id}","ChannelType":4,"Type":1,"RetailerId":${get_retailer_id},"RetailerCode":"${RETAILER_NAME}","BranchId":${BRANCH_ID},"ChannelId":${get_sendo_channel_id},"IsConnected":false,"CreatedDate":"","ModifiedDate":"","KvProductId":${get_product_id},"KvProductSku":"${input_product}","ErrorMessage":"","Status":"active","isSearch":true,"productSearchParam":"${input_product}","KvProductFullName":""}}
     Log    ${data_str}
-    ${headers}=    Create Dictionary      Content-Type=application/json;charset=UTF-8
+    sleep    10s
+    ${headers}=    Create Dictionary      Content-Type=application/json;charset=UTF-8       Authorization=${bearertoken}    retailer=${RETAILER_NAME}   branchid=${BRANCH_ID}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
     ${resp}=    Post Request    lolo    ${endpoint_add_product_sendo}   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}

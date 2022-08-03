@@ -166,7 +166,8 @@ Update product thr API
     ${data1}    Evaluate    (None, '[]')
     ${payload}    Create Dictionary    Product=${data}    ListUnitPriceBookDetail=${data1}
     Log    ${payload}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1
+    ${header}    Create Dictionary    Authorization=${bearertoken}  retailer=${RETAILER_NAME}   branchid=${BRANCH_ID}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   headers=${header}
     ${resp1}=    Post Request    lolo    /products/photo?kvuniqueparam=2020    files=${payload}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
