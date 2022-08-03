@@ -7,16 +7,6 @@ ${ma_sku_sendo_dong_bo_gia}     1481_46722643
 ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
 
 *** Test Cases ***
-[Sendo] Đồng bộ giá bán trên Sendo
-    [Tags]   KOL-1629  sendo   smoke   system   live    dev   api    price
-    [Setup]    Kiểm tra hàng hóa KV đã được tạo             ${ma_sp_kv_dong_bo_gia}         ${ma_sp_kv_dong_bo_gia}
-    Lấy thông tin cấu hình thiết lập                        sendo
-    Bật đồng bộ giá                                         sendo
-    Mapping hàng hóa trên sàn                               ${ma_sku_sendo_dong_bo_gia}  ${ma_sp_kv_dong_bo_gia}
-    Lấy item id của sản phẩm                                ${sendo_shop}   ${ma_sp_kv_dong_bo_gia}
-    Thay đổi giá của sản phẩm                               ${ma_sp_kv_dong_bo_gia}
-    Kiểm tra đồng bộ giá trên Sendo thông qua API
-
 [Sendo] Đồng bộ tồn kho trên Sendo
     [Tags]   KOL-1628  sendo   quick  system  smoke   live   api    inventory
     Lấy thông tin cấu hình thiết lập            sendo
@@ -35,19 +25,11 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
    Lấy thông tin tồn kho hh KV                 ${ma_sp_kv_dong_bo_gia}
    Lấy thông tin khách hàng đặt qua API        ${ma_sp_kv_dong_bo_gia}
    Kiểm tra đồng bộ tồn kho trên Sendo theo công thức tồn kho trừ đặt hàng
-
-
 *** Keywords ***
 Login qua API
     Get BearerToken as suite variable    admin
     ${channel_id}   Get Sendo channel id thr API    ${sendo_shop}
     set suite variable    ${channel_id}     ${channel_id}
-
-Thay đổi giá của sản phẩm
-    [Arguments]    ${ma_sp_kv}
-    ${gia_moi}                  generate random string      6   [NUMBERS]
-    set test variable           ${gia_moi}     ${gia_moi}
-    Update product thr API      none  ${ma_sp_kv}  none  ${gia_moi}  none
 
 Thay đổi tồn của sản phẩm
     [Arguments]    ${ma_sp_kv}
@@ -59,15 +41,6 @@ Lấy item id của sản phẩm
     [Arguments]    ${sendo_shop}   ${ma_sp_kv}
     ${item_id}  Get item id in Sendo by product code thr API    ${sendo_shop}   ${ma_sp_kv}
     set test variable    ${item_id}     ${item_id}
-
-Kiểm tra đồng bộ giá trên Sendo thông qua API
-    FOR     ${i}    IN RANGE    ${retry}
-        sleep   ${retry_interval}
-        ${response}     Get item information via sendo api     ${item_id}
-        ${result}    ${return}  run keyword and ignore error    should be equal as numbers     ${response.json()['result']['price']}  ${gia_moi}
-        exit for loop if    '${result}'=='PASS'
-    END
-    run keyword if    '${result}'=='FAIL'   should be equal as numbers  ${response.json()['result']['price']}  ${gia_moi}
 
 Kiểm tra đồng bộ tồn kho trên Sendo thông qua API
     FOR     ${i}    IN RANGE    ${retry}
