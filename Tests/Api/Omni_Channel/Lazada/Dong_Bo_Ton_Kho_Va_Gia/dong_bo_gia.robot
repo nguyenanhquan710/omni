@@ -163,8 +163,10 @@ Kiểm tra chưa có liên kết hh đối với sp trên sàn
 
 Mapping hàng hóa trên sàn Lazada với sản phẩm KV
     [Arguments]    ${ma_Sku_sp_san}      ${ma_hh_KV}
-    ${check}    run keyword and return status     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada   ${ma_Sku_sp_san}      ${ma_hh_KV}
-    run keyword if    '${check}'=='False'    Fail    Không mapping thành công
+    ${check}    Api get thông tin hàng hóa trên sàn lazada     ${lazada_shop}    ${ma_Sku_sp_san}
+    ${check}    run keyword and return status     should contain     ${check.text}    KvProductSku":"${ma_hh_KV}"
+    run keyword if    '${check}'=='False'    Xóa mapping HH Lazada bằng sản phẩm trên sàn     ${ma_Sku_sp_san}
+    run keyword if    '${check}'=='False'    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada   ${ma_Sku_sp_san}      ${ma_hh_KV}
 
 Xóa mapping hàng hóa bằng sản phẩm trên sàn Lazada
     [Arguments]    ${input_shop_lzd}     ${ma_Sku_sp_san}
