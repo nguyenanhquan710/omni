@@ -24,16 +24,6 @@ ${ten_nhom}           auto_test
     Thay đổi tồn của sản phẩm                   ${ma_sp_kv}
     Kiểm tra đồng bộ tồn kho trên Tiki thông qua API     ${item_id}     ${ton_moi}
 
-[Tiki] Đồng bộ giá bán trên Tiki
-    [Tags]   KOL-1632    tiki    smoke    live      dev    quick   api    price
-    [Setup]    Kiểm tra hàng hóa KV đã được tạo                     ${ma_sp_kv}         ${ten_sp_kv}
-    Lấy thông tin cấu hình thiết lập            tiki
-    Bật đồng bộ giá                             tiki
-    Lấy item id của sản phẩm                    ${tiki_shop}   ${ma_sp_kv}
-    Mapping hàng hóa trên sàn                   ${ma_sku_tiki}  ${ma_sp_kv}
-    Thay đổi giá của sản phẩm                   ${ma_sp_kv}
-    Kiểm tra đồng bộ giá trên Tiki thông qua API
-
 [Tiki] Kiểm tra đồng bộ tồn kho Tiki sau khi thực hiện liên kết hàng hóa
     [Tags]    KOL-10282   tiki      system   live    dev    quick   api    inventory
     Lấy thông tin cấu hình thiết lập                                tiki
@@ -107,19 +97,12 @@ Kiểm tra đồng bộ tồn kho trên Tiki thông qua API
     [Arguments]     ${item_id}    ${ton}
     wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ tồn kho trên Tiki       ${item_id}    ${ton}
 
-Kiểm tra đồng bộ giá trên Tiki thông qua API
-    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ giá trên Tiki
-
 Kiểm tra đồng bộ tồn kho trên Tiki
     [Arguments]     ${item_id}     ${ton}
     ${item_id}  Get item id in Tiki by product code thr API     ${tiki_shop}   ${ma_sp_kv}
     ${response}     Get item information via Tiki api           ${item_id}
     log    ${response.json()}
     should be equal as numbers     ${response.json()['inventory']['warehouse_stocks'][0]['quantity_available']}   ${ton}
-
-Kiểm tra đồng bộ giá trên Tiki
-    ${response}     Get item information via tiki api     ${item_id}
-    should be equal as numbers     ${response.json()['price']}  ${gia_moi}
 
 Kiểm tra đồng bộ tồn kho trên tiki theo công thức tồn kho trừ đặt hàng
    ${ton_tru_dat}   evaluate  ${ton_kho}-${KH_dat}
