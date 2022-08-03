@@ -104,12 +104,12 @@ Test Teardown      Run keywords
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Chọn danh sách hàng liên kết theo tên shop                              ${lazada_shop}
     Liên kết hàng hóa đầu tiên trên lazada với hàng hóa trên kiotviet       AutoSyncPricebookLazada     AutoSyncPricebookLazada
-    Lấy giá của hàng hóa trên sàn tmdt
     Đi đến 'Thiết lập giá'
     Xóa bộ lọc bảng giá                                                     Bảng giá chung
     Thêm bộ lọc bảng giá                                                    AutoPricebook
     Xóa hàng hóa trong bảng giá                                             AutoSyncPricebookLazada
     Mở thiết lập sửa bảng giá
+    Lấy giá của hàng hóa trên sàn tmdt
     Thay đổi giá bán thay đổi theo VND
     Kiểm tra giá của hàng hóa không đồng bộ lên sàn
 

@@ -17,7 +17,7 @@ ${id_bang_gia_chung}          0
 
 *** Test Cases ***
 [Lazada] Đồng bộ giá bán trên lazada
-    [Tags]    KOL-1624  KOL-1553   lazada   smoke   system   live    dev    quick  api    price
+    [Tags]    KOL-1624  lazada   smoke   system   live    dev    quick  api    price
     Lấy thông tin cấu hình thiết lập            lazada
     Bật đồng bộ giá                             lazada
     Mapping hàng hóa trên sàn Lazada với sản phẩm KV          ${ma_sku_lazada}      ${ma_sp_kv}

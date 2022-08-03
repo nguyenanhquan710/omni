@@ -45,7 +45,7 @@ ${id_bang_gia_chung}            0
 
 [Shopee] Đồng bộ tồn trên shopee với hàng hóa có liên kết với nhiều hàng hóa trên sàn
     [Documentation]     Mapping hh 1n, với 1 hhkv với 3hh trên sàn
-    [Tags]      KOL-7693    shopee    system    live   dev     api    inventory
+    [Tags]    KOL-7693    shopee    system    live   dev     api    inventory
     Kiểm tra hàng hóa KV đã được tạo                                      ${sku_sp_san_kv_7693}        ${ten_sp_KV_7693}
     Lấy thông tin cấu hình thiết lập                                shopee
     Bật đồng bộ tồn                                                 shopee

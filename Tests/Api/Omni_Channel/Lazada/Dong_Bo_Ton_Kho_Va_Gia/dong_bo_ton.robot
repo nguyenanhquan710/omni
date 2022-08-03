@@ -67,7 +67,7 @@ Kiểm tra đồng bộ tồn kho LZD sau khi thực hiện liên kết hàng h�
     Bật đồng bộ tồn                            lazada
     Tùy chỉnh đồng bộ mapping hàng hóa         Lazada           auto_mapping_product=${True}
     Xoá hàng hoá KV qua API                    ${ma_sp_kv_10269}
-    Tạo hàng hoá KV trên trang Danh mục qua API                 ${ma_sp_kv_10269}      ${ten_sp_kv}    ${ten_nhom}     10000      5000      10
+    Tạo hàng hoá KV trên trang Danh mục qua API                 ${ma_sp_kv_10269}      ${ma_sp_kv_10269}    ${ten_nhom}     10000      5000      10
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết             ${ma_sp_kv_10269}      ${ma_sp_kv_10269}
     Lấy thông tin cấu hình thiết lập           lazada
     Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi    lazada         auto_delete_mapping_product=${True}
@@ -87,7 +87,6 @@ Login qua API
 Mapping hàng hóa trên sàn
     [Arguments]    ${ma_sku_lazada}      ${ma_sp_kv}
     run keyword and ignore error          wait until keyword succeeds    2x    5s   Xóa mapping HH Lazada bằng sản phẩm trên sàn        ${lazada_shop}       ${item_id}
-    run keyword and ignore error          Xóa mapping HH Lazada bằng sản phẩm trên sàn                   ${lazada_shop}        ${item_id}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada           ${ma_sku_lazada}  ${ma_sp_kv}
 
 Thay đổi giá của sản phẩm
