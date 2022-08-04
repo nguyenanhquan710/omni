@@ -19,8 +19,8 @@ ${ten_nhom}           auto_test
     [Setup]    Kiểm tra hàng hóa KV đã được tạo                     ${ma_sp_kv}         ${ten_sp_kv}
     Lấy thông tin cấu hình thiết lập            tiki
     Bật đồng bộ giá                             tiki
-    Lấy item id của sản phẩm                    ${tiki_shop}   ${ma_sp_kv}
     Mapping hàng hóa trên sàn                   ${ma_sku_tiki}  ${ma_sp_kv}
+    Lấy item id của sản phẩm                    ${tiki_shop}   ${ma_sp_kv}
     Thay đổi giá của sản phẩm                   ${ma_sp_kv}
     Kiểm tra đồng bộ giá trên Tiki thông qua API
 

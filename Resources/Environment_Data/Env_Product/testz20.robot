@@ -50,7 +50,7 @@ ${tiktok_auth_id}           831
 ${API_URL}                  https://testz20.kiotviet.vn/api
 ${BRANCH_ID}                165853
 ${LATESTBRANCH}             LatestBranch_1139555_1310980
-${URL}                      https://testz201.kiotviet.vn
+${URL}                      https://testz21.kiotviet.vn
 ${USER_ADMIN}               admin
 ${USER_ND}                  admin
 ${USER_PASSWORD}            123456
@@ -59,9 +59,7 @@ ${SALE_API_URL}             https://sale.kiotapi.com/api
 ${PROMO_API}                https://kvpos.com:3209/api
 ${WARRANTY_API}             https://kvpos.com:53310/api
 ${TIMESHEET_API}            https://kvpos.com:55010
-${id_bang_gia_AutoPricebook}    1306498
-${id_hang_hoa_AUTOPriceSync}    1012065838
-${API_REQUEST_URL}          https://api-man.kiotviet.vn/api
+${API_REQUEST_URL}          https://api-man2.kiotviet.vn
 
 ${fb_pos_bearertoken}       Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6IndYYSJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxMzEwOTgwLCJpYXQiOjE2NTY2NDE3NjQsImV4cCI6MTY1OTA2MDk2NCwicHJlZmVycmVkX3VzZXJuYW1lIjoiYWRtaW4iLCJyb2xlcyI6WyJVc2VyIl0sImt2c2VzIjoiZmE4OGUwMzBlNzM4NDViOWJmYzk2MzgyNmE2ODgyOWQiLCJrdnVpZCI6MTMxMDk4MCwia3Z1dHlwZSI6MCwia3Z1bGltaXQiOiJGYWxzZSIsImt2dWFkbWluIjoiVHJ1ZSIsImt2dWFjdCI6IlRydWUiLCJrdnVsaW1pdHRyYW5zIjoiRmFsc2UiLCJrdnVzaG93c3VtIjoiVHJ1ZSIsImt2YmlkIjoxMzA2MDAwLCJrdnJpbmRpZCI6OSwia3ZyY29kZSI6Inh0ZWFtdGVzdGF1dG8wMSIsImt2cmlkIjoxMTM5NTU1LCJrdnVyaWQiOjExMzk1NTUsImt2cmdpZCI6MzYsInBlcm1zIjoiIn0.ZnniOWlYZCORnaKlMa065D80qlQ9oLQ9baxbhoUNywtNA0UGPHYOuDPqp0MHt_wzxUPaCSNVAtDy2LhQU34HZOUYCQ2kcC8QNoHoFn577rdrWtAadx_cmjQSzrYryx26RGBcu9k-DktgH5nWE4bmR5D-dsLxWaEcBJibf37eqOdKWSvuxwczQow5kB7l4aAT2U8HtnXKkGoO8A7YocbuJ0x2tAtMOjvY4XSBgt7kf0ytecZX93cwaYsn3JZanHSalyDmNSFmxBXhQq2SiJZfEdOAL2tsyzlGwMYP10aFXycoQux2FuA5NOtpOHkiJFabzERMLoXGO1Mtm_EmgRv1Jw
 ${fb_pos_retailer_id}       1139555
