@@ -36,7 +36,7 @@ ${ten_nhom}           auto_test
     Thay đổi tồn của sản phẩm                   ${ma_sp_kv}
     Kiểm tra đồng bộ tồn kho trên Lazada thông qua API        AUTOinventoryCaseLazada     ${ton_moi}
 
-Kiểm tra đồng bộ tồn kho LZD sau khi thực hiện liên kết hàng hóa
+[Lazada] Kiểm tra đồng bộ tồn kho LZD sau khi thực hiện liên kết hàng hóa
     [Tags]   KOL-10265    lazada     quick      system  live    dev   api    inventory
     [Setup]    Kiểm tra hàng hóa KV đã được tạo                  ${ma_sp_kv}         ${ten_sp_kv}
     Lấy thông tin cấu hình thiết lập                             lazada
@@ -78,7 +78,49 @@ Kiểm tra đồng bộ tồn kho LZD sau khi thực hiện liên kết hàng h�
     Kiểm tra đồng bộ tồn kho trên Lazada thông qua API          ${ma_sp_kv1_10269}      ${ton_kho}
     Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi    lazada         auto_delete_mapping_product=${False}
 
+[Lazada] Kiểm tra đồng bộ tồn kho với hàng dịch vụ
+    [Documentation]     1: Hàng hóa mã B1 là hàng dịch vụ  trên KV
+    ...                 2: Liên kết hàng hóa với hàng trùng mã trên sàn             3: Kiểm tra đồng bộ tồn kho hàng hóa
+    ...                 -không đồng bộ tồn kho lên sàn với hàng dịch vụ             -Không có lịch sử thao tác đồng bộ
+    [Tags]     KOL-10271    lazada     quick      system  live    dev   api    inventory
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                        1039720
+    Kiểm tra HH dịch vụ đã được tạo                                     10177SHOPEEaddService     shopee đồng bộ tồn kho với hàng dịch vụ 10177
+    Lấy thông tin cấu hình thiết lập                                shopee
+    Tùy chỉnh đồng bộ mapping hàng hóa                              Shopee              auto_mapping_product=${True}
+    Kiểm tra hàng hóa đã mapping                                    10177SHOPEEaddService    10177SHOPEEaddService
+    Kiểm tra không đồng bộ tồn KV lên sàn                           10177SHOPEEaddService       10177SHOPEEaddService
+
 *** Keywords ***
+Kiểm tra không đồng bộ tồn KV lên sàn
+    [Documentation]     thời gian kiểm tra khoảng 75s
+    [Arguments]         ${ma_hh_kv}      ${sku_sp_san}
+    ${inven_0}    Lấy thông tin tồn kho của sp trên sàn     ${sku_sp_san}
+    FOR    ${i}    IN RANGE     ${retry}
+        ${ton_sp_san}    Lấy thông tin tồn kho của sp trên sàn     ${sku_sp_san}
+        Lấy thông tin tồn kho hh KV    ${ma_hh_kv}
+        ${check}    run keyword and return status    should not be equal as strings     ${ton_kho}    ${ton_sp_san}
+        run keyword if     '${check}'=='False'    fail    vẫn đồng bộ tồn lên sàn ${ton_kho}=${ton_sp_san}
+        run keyword if     '${check}'=='True'       Sleep    ${retry_interval}
+        should be equal as strings      ${inven_0}    ${ton_sp_san}
+        exit for loop if      '${i}'=='3'
+    END
+
+Kiểm tra hàng hóa đã mapping
+    [Arguments]    ${sku_sp_san}    ${ma_hh_kv}
+    ${resp}    API GET thông tin hàng hóa trên sàn Shopee           ${lazada_shop}        ${sku_sp_san}
+    ${check}    run keyword and return status      should contain              ${resp.text}         KvProductSku":"${ma_hh_kv}"
+
+Kiểm tra HH dịch vụ đã được tạo
+    [Arguments]     ${ma_hh_service}    ${ten_hh_service}         ${nhom_hh}=auto_test
+    ${get_pr_id_1}    Get product ID    ${ma_hh_service}
+    run keyword if    '${get_pr_id_1}'=='0'    add service     ${ma_hh_service}    ${ten_hh_service}    ${ten_nhom}    100000    50000
+
+Kiểm tra chưa có liên kết hh đối với sp trên sàn
+    [Arguments]    ${sku_sp_san}
+    ${res}    API GET thông tin hàng hóa trên sàn Shopee           ${lazada_shop}       ${sku_sp_san}
+    ${check}    run keyword and return status      should contain               ${res.text}         KvProductSku":""
+    run keyword if    '${check}'=='False'     Xóa mapping HH shopee bằng sản phẩm trên sàn     ${lazada_shop}    ${sku_sp_san}
+
 Login qua API
     Get BearerToken as suite variable    admin
     ${channel_id}     Get lazada channel id thr API    ${lazada_shop}
