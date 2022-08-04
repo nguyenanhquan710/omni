@@ -5,28 +5,12 @@ Resource    ../../../../../Common/Lib/common_keywords.robot
 Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource    ../../../../Omni_Channel/Shopee/Hang_Hoa/Dong_Bo_Ton_Kho_Va_Gia/dong_bo_ton_kho_va_gia_kw.robot
 Suite Setup        Login qua API
+
 *** Variables ***
 ${ma_sku_shopee}     AUTOinventoryCaseShopee
-${id_hh_shopee}      14306650110
-######### KOL_8628 ####
-${ma_sku_shopee}     AUTOinventoryCaseShopee
 ${ma_sp_kv}          AUTOinventoryCase1
-######### KOL_7693 ####
-${sku_sp_san_kv_7693}           kol7693SHOPEEinve478
-${ten_sp_KV_7693}              hh đồng bộ tồn shopee 1vsn 988
-###### KOL-10181 ###
-${sku_sp_01_san_10181}             10181shopeelhdiqio783
-${sku_sp_02_san_10181}             kolShopee1VN10181
-#####kol-10176#####
-${SKU_ma_hh_san_KV}                     butbi10176combo            # tc check mapping trùng sku
-
-####KOL-10175###
-${ma_sp_kv_10175}           AUTOShopeeMapping
-${ma_sp_kv1_10175}          inventory10180as
-${ten_sp_kv}          AUTO mapping shopee
-${ten_nhom}           auto_test
-
 ${id_bang_gia_chung}            0
+
 *** Test Cases ***
 [Shopee] Đồng bộ giá bán trên shopee
     [Tags]    KOL-1624  shopee   smoke   system   live    dev    quick  api    price
@@ -38,7 +22,7 @@ ${id_bang_gia_chung}            0
     Kiểm tra đồng bộ giá trên Shopee thông qua API
 
 [Shopee] Thêm hàng hóa vào bảng giá thiết lập với hàng hóa có liên kết với nhiều hàng hóa trên sàn rồi mở đồng bộ giá bán
-    [Tags]    KOL-7708    shopee     system    live   dev   quick   api     price
+#    [Tags]    KOL-7708    shopee     system    live   dev   quick   api     price
     Lấy thông tin cấu hình thiết lập            shopee
     Bật đồng bộ giá                             shopee
     Mapping hàng hóa trên sàn                                       AUTOPriceSync1        AUTOPriceSync
@@ -52,7 +36,7 @@ ${id_bang_gia_chung}            0
     Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API       ${id_hh_AUTOPriceSync1_shopee}
 
 [Shopee] Xóa hàng hóa khỏi bảng giá thiết lập với hàng hóa có liên kết với nhiều hàng hóa trên sàn
-    [Tags]    KOL-7707    shopee     system    live   dev   quick   api     price
+#    [Tags]    KOL-7707    shopee     system    live   dev   quick   api     price
     Lấy thông tin cấu hình thiết lập            shopee
     Bật đồng bộ giá                             shopee      ${id_bang_gia_AutoPricebook}
     Mapping hàng hóa trên sàn        AUTOPriceSync1        AUTOPriceSync
@@ -63,7 +47,7 @@ ${id_bang_gia_chung}            0
     Kiểm tra giá của hàng hóa không đồng bộ lên sàn       ${id_hh_AUTOPriceSync1_shopee}
 
 [Shopee] Mở đồng bộ giá bán sau đó thêm hàng hóa vào bảng giá thiết lập với hàng hóa có liên kết với nhiều hàng hóa trên sàn
-    [Tags]    KOL-7706    shopee     system    live   dev   quick   api     price
+#    [Tags]    KOL-7706    shopee     system    live   dev   quick   api     price
     Xóa hàng hóa khỏi bảng giá qua API          ${id_bang_gia_AutoPricebook}        ${id_hang_hoa_AUTOPriceSync}
     Lấy thông tin cấu hình thiết lập            shopee
     Bật đồng bộ giá                             shopee      ${id_bang_gia_AutoPricebook}
@@ -75,7 +59,7 @@ ${id_bang_gia_chung}            0
     Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API       ${id_hh_AUTOPriceSync1_shopee}
 
 [Shopee] Đồng bộ giá bán trên shopee với hàng hóa có liên kết với nhiều hàng hóa trên sàn
-    [Tags]    KOL-7705    shopee     system    live   dev   quick   api     price
+#    [Tags]    KOL-7705    shopee     system    live   dev   quick   api     price
     Lấy thông tin cấu hình thiết lập            shopee
     Bật đồng bộ giá                             shopee      ${id_bang_gia_chung}
     Mapping hàng hóa trên sàn        AUTOPriceSync1        AUTOPriceSync
@@ -84,7 +68,7 @@ ${id_bang_gia_chung}            0
     Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API       ${id_hh_AUTOPriceSync1_shopee}
 
 [Shopee] Xóa hàng hóa khỏi bảng giá thiết lập
-    [Tags]    KOL-7704    shopee     system    live   dev   quick   api     price
+#    [Tags]    KOL-7704    shopee     system    live   dev   quick   api     price
     Lấy thông tin cấu hình thiết lập            shopee
     Bật đồng bộ giá                             shopee      ${id_bang_gia_AutoPricebook}
     Mapping hàng hóa trên sàn        AUTOPriceSync1        AUTOPriceSync
@@ -94,7 +78,7 @@ ${id_bang_gia_chung}            0
     Kiểm tra giá của hàng hóa không đồng bộ lên sàn       ${id_hh_AUTOPriceSync1_shopee}
 
 [Shopee] Thêm hàng hóa vào bảng giá thiết lập
-    [Tags]    KOL-7703    shopee     system    live   dev   quick   api     price
+#    [Tags]    KOL-7703    shopee     system    live   dev   quick   api     price
     Xóa hàng hóa khỏi bảng giá qua API          ${id_bang_gia_AutoPricebook}        ${id_hang_hoa_AUTOPriceSync}
     Lấy thông tin cấu hình thiết lập            shopee
     Bật đồng bộ giá                             shopee      ${id_bang_gia_AutoPricebook}
@@ -105,7 +89,7 @@ ${id_bang_gia_chung}            0
     Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API       ${id_hh_AUTOPriceSync1_shopee}
 
 [Shopee] Thay đổi bảng giá đồng bộ trên shopee
-    [Tags]    KOL-7702    shopee     system    live   dev   quick   api     price
+#    [Tags]    KOL-7702    shopee     system    live   dev   quick   api     price
     Xóa hàng hóa khỏi bảng giá qua API          ${id_bang_gia_AutoPricebook}        ${id_hang_hoa_AUTOPriceSync}
     Lấy thông tin cấu hình thiết lập            shopee
     Bật đồng bộ giá                             shopee      ${id_bang_gia_AutoPricebook}
