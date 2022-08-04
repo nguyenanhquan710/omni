@@ -9,7 +9,6 @@ Suite Setup        Login qua API
 ${ma_sku_shopee}     AUTOinventoryCaseShopee
 ${id_hh_shopee}      14306650110
 ######### KOL_8628 ####
-${ma_sku_shopee}     AUTOinventoryCaseShopee
 ${ma_sp_kv}          AUTOinventoryCase1
 ######### KOL_7693 ####
 ${sku_sp_san_kv_7693}           kol7693SHOPEEinve478
