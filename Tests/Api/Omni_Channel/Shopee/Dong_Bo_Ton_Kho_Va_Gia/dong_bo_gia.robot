@@ -132,7 +132,6 @@ Login qua API
 Mapping hàng hóa trên sàn
     [Arguments]    ${ma_sku_shopee}      ${ma_sp_kv}
     Run keyword and ignore error        Delete product mapping shopee thr API            ${shopee_shop}   ${ma_sp_kv}
-    ${retry}    evaluate    ${retry}+1
     ${check}    run keyword and return status    Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}      API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee    ${ma_sku_shopee}  ${ma_sp_kv}
     run keyword if      '${check}'=='False'     fail       Không mapping thành công
 
