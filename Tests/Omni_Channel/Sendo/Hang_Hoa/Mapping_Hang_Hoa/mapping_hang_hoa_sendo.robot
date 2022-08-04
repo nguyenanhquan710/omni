@@ -11,11 +11,11 @@ Resource              ../../../../../Api/api_thietlap.robot
 
 Suite Setup           Get BearerToken as suite variable    admin
 Test Setup            Log skip test condition
+
 *** Variables ***
 ${ten_san_pham_tren_san_case1}              Gối lợn hồng - Size 90 cm
 ${ma_Sku_san_pham_tren_san_case1}           22327085874
 ${ten_san_pham_tren_KV_case1}               Auto mapping hh case cho sendo
-${ma_san_pham_tren_KV_case1}                automaphhcase1_songchet_sendo
 #case system
 ${ten_sp_tren_san_2}                        Hộp bút thỏ bông
 ${SKU_sp_tren_san_2}                        SKU001
@@ -27,8 +27,8 @@ ${ma_sp_tren_KV_2}                          SystemSendo 478d44sg
     [Documentation]  -1 shop trên sàn có 1 Sp A trên sàn có SKU và 123 -SP B trên kv có mã hàng là 123  => TỰ ĐỘNG LIÊN KẾT SP A TRÊN SÀN A - B TRÊN KV
     [Tags]    omni   mapping   KOL-1630   sendo    smoke    quick     live    dev
     Login qua API
-    Lấy thông tin cấu hình thiết lập                                sendo
-    Tùy chỉnh đồng bộ mapping hàng hóa                              sendo              auto_mapping_product=${False}
+    Lấy thông tin cấu hình thiết lập                                        sendo
+    Tùy chỉnh đồng bộ mapping hàng hóa                                      sendo              auto_mapping_product=${False}
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                        ${ma_Sku_san_pham_tren_san_case1}
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}                        ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
@@ -37,15 +37,12 @@ ${ma_sp_tren_KV_2}                          SystemSendo 478d44sg
     Bật tính năng tự động liên kết hàng hoá khi trùng SKU
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Đi đến 'Danh mục'
-    Tìm kiếm hàng hoá trên KV                                               ${ten_san_pham_tren_KV_case1}
-    Đổi mã hàng hoá KV                                                      ${ten_san_pham_tren_KV_case1}     ${ma_Sku_san_pham_tren_san_case1}
     Đi đến 'Thiết lập cửa hàng'
-    Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết         ${ten_san_pham_tren_san_case1}    ${ten_san_pham_tren_KV_case1}
+    Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết         ${ten_san_pham_tren_san_case1}     ${ten_san_pham_tren_KV_case1}
     Đi đến 'Danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          ${ten_san_pham_tren_KV_case1}
     Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá           ${sendo_shop}                      ${ten_san_pham_tren_san_case1}
-    [Teardown]    RUN KEYWORDS    RUN KEYWORDS    Log skip test condition
-                  ...    AND    Setup cho TC      ${ma_Sku_san_pham_tren_san_case1}
+    [Teardown]    RUN KEYWORDS    Log skip test condition
                   ...    AND    close all browsers
 
 [Sendo] Xoá hàng hoá KV có liên kết với sàn TMĐT
@@ -103,7 +100,6 @@ ${ma_sp_tren_KV_2}                          SystemSendo 478d44sg
 Tạo hàng hoá trên KV chạy lần đầu trên môi trường mới
     [Tags]    omni   mapping        prepare
     [Template]    Tạo hàng hoá KV trên trang Danh mục qua API
-    ${ma_san_pham_tren_KV_case1}    ${ten_san_pham_tren_KV_case1}     auto_test    20000    10000    999
     ${ma_sp_tren_KV_2}              ${ten_sp_tren_KV_2}               auto_test    20000    10000    999
 
 *** Keywords ***
@@ -123,7 +119,7 @@ Kiểm tra chưa có liên kết hh đối với sp trên sàn
     [Arguments]    ${sku_sp_san}
     ${res}    API GET thông tin hàng hóa trên sàn Sendo         ${sendo_shop}       ${sku_sp_san}
     ${check}    run keyword and return status      should contain               ${res.text}         KvProductSku":""
-    run keyword if    '${check}'=='False'     Xóa mapping HH Sendo bằng sản phẩm trên sàn     ${sendo_shop}    ${sku_sp_san}
+    run keyword if    '${check}'=='False'     wait until keyword succeeds    3x    5s    Xóa mapping HH Sendo bằng sản phẩm trên sàn     ${sendo_shop}    ${sku_sp_san}
 
 Kiểm tra liên kết hh trên Danh sách hàng liên kết
     [Arguments]     @{check_list}
@@ -142,12 +138,6 @@ Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV
     ${check}    run keyword and return status    should contain     ${check_text}    Chọn hàng liên kết
     run keyword if     '${check}'=='False'    Xóa tất cả liên kết hàng hóa kiotviet đã liên kết
     Đóng menu danh sách hàng liên kết
-
-Tìm kiếm hàng hoá trên KV
-    [Arguments]    ${ten_san_pham_tren_san}
-    ${check}   run keyword and return status    Tìm kiếm hàng hoá trên trang danh mục hàng hoá     ${ten_san_pham_tren_san}
-    run keyword if    '${check}'=='False'    Tạo hàng hoá KV trên trang Danh mục qua API     ${ma_san_pham_tren_KV_case1}    ${ten_san_pham_tren_KV_case1}     auto_test    20000    10000    999
-    run keyword if    '${check}'=='False'    run keywords     reload page     AND    Tìm kiếm hàng hoá trên trang danh mục hàng hoá     ${ten_san_pham_tren_san}
 
 xoá liên kết hàng hoá và tắt tự động mapping hàng hoá
     [Arguments]     ${ten_san_pham_tren_san}     ${ten_san_pham_tren_KV}    ${ma_hang_hoa_KV}

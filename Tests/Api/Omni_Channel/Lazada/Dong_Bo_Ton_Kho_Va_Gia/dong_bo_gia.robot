@@ -3,7 +3,7 @@ Resource    ../../../../../Api/import.robot
 Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource    ../../../../Omni_Channel/Shopee/Hang_Hoa/Dong_Bo_Ton_Kho_Va_Gia/dong_bo_ton_kho_va_gia_kw.robot
 
-Suite Setup        Login qua API
+Suite Setup       Login qua API
 *** Variables ***
 ${ma_sku_lazada}              AUTOinventoryCaseLazada
 ${ten_sp_kv}                  AUTOinventoryCaseLazada
@@ -18,7 +18,6 @@ ${id_bang_gia_chung}          0
 ${ma_sku_lazada_2}            AUTOTLGBcaseLazada
 ${ten_sp_kv_2}                AUTOTLGBcaseLazada
 ${ma_sp_kv_2}                 AUTOTLGBcaseLazada
-
 
 *** Test Cases ***
 [Lazada] Đồng bộ giá bán trên lazada
@@ -69,7 +68,6 @@ Login qua API
     Get BearerToken as suite variable    admin
     ${channel_id}     Get lazada channel id thr API    ${lazada_shop}
     set suite variable    ${channel_id}     ${channel_id}
-    sleep    10s
 
 Mapping hàng hóa trên sàn
     [Arguments]    ${lazada_shop}   ${ma_sku_lazada}      ${ma_sp_kv}       ${item_sku}     ${item_id}

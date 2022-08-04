@@ -320,6 +320,13 @@ Xóa tất cả liên kết hàng hóa kiotviet đã liên kết
         ...     wait until page finish loading
     END
 
+Kiểm tra hàng hóa đã mapping
+    [Arguments]    ${ten_hang_hoa_tmdt}    ${ten_hang_hoa_kv}
+    ${is_mapped}    set variable     ${false}
+    ${count}    get element count    //td[preceding-sibling::td//span[text()='${ten_hang_hoa_tmdt}']]/div//span[contains(text(),'${ten_hang_hoa_kv}')]
+    Run Keyword If    ${count}!=0    return from keyword   ${true}
+    [Return]    ${is_mapped}
+
 Liên kết hàng hóa với sản phẩm trên kiotviet
     [Arguments]    ${ten_hang_hoa_tmdt}    ${ten_hang_hoa_kv}
     ${display}     run keyword and return status       wait until element is visible    //td[preceding-sibling::td//span[text()='${ten_hang_hoa_tmdt}']]/div[not(@class='ng-hide')]//a[@title='Hủy liên kết']

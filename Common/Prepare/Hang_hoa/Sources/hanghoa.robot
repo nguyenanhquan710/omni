@@ -12,7 +12,29 @@ Resource          ../../../Lib/computation.robot
 Resource          ../../../../Api/api_thietlapgia.robot
 Resource          ../../../../Api/api_danhmuc_thuoc.robot
 
+*** Variables ***
+${uri_tim_hh}                        /branchs/${BRANCH_ID}/masterproducts?format=json&Includes=ProductAttributes&ForSummaryRow=true&CategoryId=0&AttributeFilter=[]&ProductKey={}&ProductTypes=&IsImei=2&IsFormulas=2&IsActive=true&AllowSale=&IsBatchExpireControl=2&ShelvesIds=&TrademarkIds=&StockoutDate=alltime&supplierIds=&take=15&skip=0&page=1&pageSize=15&filter[logic]=and
+
 *** Keywords ***
+API thêm hàng hóa dịch vụ
+     [Arguments]    ${ui_product_code}    ${ten_sp}    ${ten_nhom}    ${gia_ban}    ${gia_von}
+    ${cat_id}    Hanghoa.Get category ID    ${ten_nhom}
+    log    ${cat_id}
+    ${format_data}    Format String    "Id":0,"ProductType":3,"CategoryId":{0},"CategoryName":"","isActive":false,"VariantCount":0,"AllowsSale":true,"isDeleted":false,"Code":"{1}","BasePrice":{2},"Cost":{3},"LatestPurchasePrice":0,"OnHand":0,"OnHandCompareMin":0,"OnHandCompareMax":0,"CompareOnHand":0,"CompareCost":0,"CompareBasePrice":0,"CompareCode":"","CompareUnit":"","Reserved":0,"MinQuantity":0,"MaxQuantity":999999999,"CustomId":0,"CustomValue":0,"MasterProductId":0,"Unit":"","ConversionValue":1,"OrderTemplate":"","IsLotSerialControl":false,"IsRewardPoint":false,"ProductFormulas":[],"Name":"{4}","ListPriceBookDetail":[],"ProductImages":[]    ${cat_id}    ${ui_product_code}    ${gia_ban}    ${gia_von}
+    ...    ${ten_sp}
+    log    ${format_data}
+    ${data}    Evaluate    (None, '[{${format_data}}]')
+    ${branch_pr_cost}   Set Variable    "Id":${BRANCH_ID},"Name":"Chi nhánh trung tâm"
+    ${branch_pr_cost}     Evaluate    (None, '[{${branch_pr_cost}}]')
+    ${payload}    Create Dictionary    ListProducts=${data}     BranchForProductCosts=${branch_pr_cost}
+    Log    ${payload}
+    ${resp}    Post request     /products/addmany    ${payload}
+    log    ${resp.json()}
+    log    ${resp.status_code}
+    ${jsonpath_product_id}    Format String    $..Data[?(@.Code=="{0}")].ProductId    ${ui_product_code}
+    ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${get_product_id}    Get data from API    ${endpoint_danhmuc_hh_co_dvt}    ${jsonpath_product_id}
+
 Tạo Imei ngẫu nhiên cho Hàng hoá Imei qua API
     [Arguments]      ${ma_hh}    ${so_luong_imei}
     ${product_id}    Get product ID     ${ma_hh}
@@ -121,6 +143,7 @@ Add combo products
     log    ${resp1.status_code}
     Should Be Equal As Strings    ${resp1.status_code}    200
     Log to Console    ${resp1.json()}
+    [Return]    ${resp1}
 
 Deactive product
     [Arguments]    ${ui_product_code}
@@ -338,13 +361,25 @@ Get product ID
     run keyword if      '${ton_kho}'=='no'    Return From Keyword    ${get_prd_id}
     ...    ELSE    Return From Keyword    ${get_prd_id}     ${ton_kho_sp}
 
+Get product kv Info thr API
+    [Arguments]    ${ma_hh}
+    ${header}    create dictionary     Authorization=${bearertoken}    Retailer=${RETAILER_NAME}
+    create session      alias1    ${API_URL}    cookies=${resp.cookies}    verify=True
+    ${uri_tim_hh}    replace string using regexp     ${uri_tim_hh}    {}    ${ma_hh}
+    ${resp1}    get request      alias1    ${uri_tim_hh}     headers=${header}
+    Log    ${resp1.request.body}
+    Log    ${resp1.json()}
+    log    ${resp1.status_code}
+    [Return]     ${resp1}
+
 Get category ID
     [Arguments]    ${category_name}
     # post to get bearer token
-    ${header}    Create Dictionary    Authorization=${bearertoken}
+    ${header}    Create Dictionary    Authorization=${bearertoken}  retailer=${RETAILER_NAME}   branchid=${BRANCH_ID}
     ${params}    Create Dictionary    format=json
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
     ${resp1}=    RequestsLibrary.Get Request    lolo    /categories    params=${params}    headers=${header}
+    Log   ${resp1.text}
     Should Be Equal As Strings    ${resp1.status_code}    200
     Log   ${resp1.json()}
     ${json_path}    StringFormat.Format String    $..Data[?(@.Name=="{0}")].{1}    ${category_name}    Id

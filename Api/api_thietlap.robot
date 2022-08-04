@@ -1516,6 +1516,31 @@ Bật đồng bộ tồn
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response}
 
+Tắt đồng bộ tồn
+    [Arguments]    ${san_tmdt}    ${so_luong_ban}=1
+    ${json}=                evaluate        json.loads('''${response.text}''')    json
+    ${isSyncOrder}          get from dictionary   ${json}   IsSyncOrder
+    ${isSyncOnHand}         get from dictionary   ${json}   IsSyncOnHand
+    ${isSyncPrice}          get from dictionary   ${json}   IsSyncPrice
+    set to dictionary       ${json}     SyncOnHandFormula    ${so_luong_ban}
+    set to dictionary       ${json}     IsSyncOnHand         ${False}
+    ${new_json}    create dictionary
+    ...     ${san_tmdt}App=${json}
+    ...     IsSyncPrice=${isSyncOnHand}
+    ...     IsSyncOnHand=${False}
+    ...     IsSyncOrder=${isSyncOrder}
+    ...     AuthId=${${san_tmdt}_auth_id}
+    ${headers}   create dictionary
+    ...     Authorization=${bearertoken}
+    ...     branchid=${BRANCH_ID}
+    ...     retailer=${RETAILER_NAME}
+    ...     Content-Type=application/json
+    ${new_json}=      evaluate        json.dumps(${new_json})                 json
+    log     ${new_json}
+    create session    API   ${API_URL}  verify=True
+    ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
+    log     ${response}
+
 Bật đồng đơn hàng
     [Arguments]    ${san_tmdt}    ${auto_sync_batch_expire}=${False}    ${apply_all_batch_expire}=${False}    ${confirm_returning}=${False}    ${sync_order_formula}=0
     ${json}=                evaluate        json.loads('''${response.text}''')    json
@@ -1568,3 +1593,27 @@ Tùy chỉnh đồng bộ mapping hàng hóa
     ${san_tmdt}     convert to lower case     ${san_tmdt}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response}
+
+Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi
+   [Arguments]    ${san_tmdt}    ${auto_delete_mapping_product}=${True}
+    ${json}=                evaluate        json.loads('''${response.text}''')    json
+    ${isSyncOrder}          get from dictionary   ${json}   IsSyncOrder
+    ${isSyncOnHand}         get from dictionary   ${json}   IsSyncOnHand
+    ${isSyncPrice}          get from dictionary   ${json}   IsSyncPrice
+    set to dictionary       ${json}     IsAutoDeleteMapping    ${auto_delete_mapping_product}
+    ${new_json}    create dictionary
+    ...     ${san_tmdt}App=${json}
+    ...     IsSyncPrice=${isSyncOnHand}
+    ...     IsSyncOnHand=${isSyncOnHand}
+    ...     IsSyncOrder=${isSyncOrder}
+    ...     AuthId=${${san_tmdt}_auth_id}
+    ${headers}   create dictionary
+    ...     Authorization=${bearertoken}
+    ...     branchid=${BRANCH_ID}
+    ...     retailer=${RETAILER_NAME}
+    ...     Content-Type=application/json
+    ${new_json}=      evaluate        json.dumps(${new_json})                 json
+    log     ${new_json}
+    create session    API   ${API_URL}  verify=True
+    ${san_tmdt}     convert to lower case     ${san_tmdt}
+    ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}

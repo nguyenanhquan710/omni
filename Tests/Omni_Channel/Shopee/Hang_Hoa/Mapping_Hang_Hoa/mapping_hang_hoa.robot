@@ -100,6 +100,7 @@ ${ma_sp_tren_KV_2}                          Systemshopee478s4
                 ...
                 ...    Expect: 1: 1: Hệ thống không tự động mapping những sản phẩm trên sàn có SKU trùng mã hàng trên KV .
     [Tags]    omni        KOL-2052   shopee    live   dev    system    mapping
+    Kiểm tra hàng hóa KV đã được tạo                ${ma_sp_B_tren_KV_2}    ${ten_sp_B_tren_KV_2}
     Đăng nhập quản lý trên Kiotviet                           ${web_url}    ${account}    ${password}
     #case 1: tắt tự động liên kết k
     Đi đến 'Danh mục'

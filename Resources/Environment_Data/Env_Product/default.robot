@@ -28,7 +28,7 @@ ${lazada_auth_id}           830
 
 #Tiki Shop
 ${tiki_api_endpoint}        https://api.tiki.vn
-${tiki_bearer_token}        FSk09vdCyWP7S98ezvpMUALZ7lhYEXI6d0krhTLDFCo.3f6RMa2pnbQhjABZOmypFW1n7qiIdZzn-Rt22acD6Qs
+${tiki_bearer_token}        CtOl2ORBiKrh8SNU_lLfZ9ulRev0N1KeJhuaazbnL08._vbKbLiU3dVxbR5EEVIqBoS6JuDMvbhv7MJGTgDuck4
 ${tiki_shop}                KiotViet
 ${tiki_auth_id}             828
 

@@ -34,10 +34,11 @@ ${lazada_sign_method}       sha256
 ${lazada_secret_key}        fq3PbbVkM8dGjPTUewuTBRCWAlO1yuql
 ${lazada_shop}              QUẦN ÁO BABY
 ${lazada_api_shop_id}       200165964007
+${lazada_auth_id}           830
 
 #Tiki Shop
 ${tiki_api_endpoint}        https://api.tiki.vn
-${tiki_bearer_token}        FSk09vdCyWP7S98ezvpMUALZ7lhYEXI6d0krhTLDFCo.3f6RMa2pnbQhjABZOmypFW1n7qiIdZzn-Rt22acD6Qs
+${tiki_bearer_token}        CtOl2ORBiKrh8SNU_lLfZ9ulRev0N1KeJhuaazbnL08._vbKbLiU3dVxbR5EEVIqBoS6JuDMvbhv7MJGTgDuck4
 ${tiki_shop}                KiotViet
 ${tiki_auth_id}             828
 #Sendo Shop
@@ -46,6 +47,10 @@ ${sendo_shop_key}           4fae271f909940dcb81c570cdbc34f56
 ${sendo_secret_key}         1d16c82e0ad94938ba5f31d2c49ae051
 ${sendo_shop}               KiotvietTest
 ${sendo_auth_id}            923
+
+#Tiktok Shop
+${tiktok_shop}              An95 Store
+${tiktok_auth_id}           831
 
 #Api
 ${API_URL}                  https://autotmdt01.kvpos.com:59923/api

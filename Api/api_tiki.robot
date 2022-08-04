@@ -329,7 +329,7 @@ Xóa mapping HH Tiki bằng sản phẩm trên sàn
     Log    ${data_str}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
-    ${resp}=    Post Request    lolo     /omnichannel/deleteProductMapping   data=${data_str}    headers=${headers}
+    ${resp}=    Post Request    lolo     /omnichannel/deleteProductMapping?kvuniqueparam=2020   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
     log    ${resp.status_code}
@@ -338,7 +338,7 @@ Xóa mapping HH Tiki bằng sản phẩm trên sàn
 API GET thông tin hàng hóa trên sàn Tiki
     [Arguments]     ${input_shop_tiki}     ${tiki_pr_sku}
     ${get_channel_id}   Get tiki channel id thr API      ${input_shop_tiki}
-    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;   retailer=${RETAILER_NAME}   branchid=${BRANCH_ID}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
     ${endpoint_get_inf}    set variable     /omnichannel/getproductbychannelid?ChannelId=${get_channel_id}&BranchId=${BRANCH_ID}&channelType=3&%24top=20&%24skip=0&ItemSku=${tiki_pr_sku}
     ${resp}=    get Request    lolo     ${endpoint_get_inf}    headers=${headers}
@@ -367,7 +367,7 @@ API Mapping hàng hóa trên sàn với sản phẩm KV sàn Tiki
     log    ${body}
     ${headers}    Create Dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json; charset=utf-8
     Create Session    session1    ${API_URL}    headers=${headers}    verify=True
-    ${response}    post request    session1    /omnichannel/addproductandmapping    data=${body}
+    ${response}    post request    session1    /omnichannel/addproductandmapping?kvuniqueparam=2020    data=${body}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     should be equal as strings     ${response.text}    true

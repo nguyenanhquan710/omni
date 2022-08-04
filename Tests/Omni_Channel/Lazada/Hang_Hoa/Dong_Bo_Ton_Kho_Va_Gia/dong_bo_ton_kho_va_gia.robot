@@ -50,10 +50,6 @@ Test Teardown      Run keywords
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOTLGBcaseLazada
     Chọn cập nhật hàng hóa
     Thay đổi giá bán tăng
-#    Đi đến 'Danh mục'
-#    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOinventoryCaseLazada
-#    Chọn cập nhật hàng hóa
-#    Thay đổi giá bán giảm
     Kiểm tra đồng bộ giá trên Lazada thông qua API
 
 [Lazada] Thay đổi bảng giá đồng bộ trên lazada
@@ -108,12 +104,12 @@ Test Teardown      Run keywords
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Chọn danh sách hàng liên kết theo tên shop                              ${lazada_shop}
     Liên kết hàng hóa đầu tiên trên lazada với hàng hóa trên kiotviet       AutoSyncPricebookLazada     AutoSyncPricebookLazada
-    Lấy giá của hàng hóa trên sàn tmdt
     Đi đến 'Thiết lập giá'
     Xóa bộ lọc bảng giá                                                     Bảng giá chung
     Thêm bộ lọc bảng giá                                                    AutoPricebook
     Xóa hàng hóa trong bảng giá                                             AutoSyncPricebookLazada
     Mở thiết lập sửa bảng giá
+    Lấy giá của hàng hóa trên sàn tmdt
     Thay đổi giá bán thay đổi theo VND
     Kiểm tra giá của hàng hóa không đồng bộ lên sàn
 
@@ -133,7 +129,8 @@ Liên kết hàng hóa đầu tiên trên Lazada với hàng hóa trên kiotviet
     set test variable    ${ten_hang_hoa}          ${ten_hang_hoa}
     set test variable    ${id_hang_hoa}           ${id_hang_hoa}
     set test variable    ${seller_sku_hang_hoa}   ${seller_sku_hang_hoa}
-    Liên kết hàng hóa với sản phẩm trên kiotviet     ${ten_hang_hoa}     ${hang_kv}
+    ${is_mapped}  Kiểm tra hàng hóa đã mapping    ${hang_lazada}   ${hang_kv}
+    run keyword if    ${is_mapped}==${false}      Liên kết hàng hóa với sản phẩm trên kiotviet     ${ten_hang_hoa}     ${hang_kv}
     Đóng menu danh sách hàng liên kết
 
 Liên kết hàng hóa thứ 2 trên Lazada với hàng hóa trên kiotviet
@@ -145,7 +142,8 @@ Liên kết hàng hóa thứ 2 trên Lazada với hàng hóa trên kiotviet
     set test variable           ${ten_hang_hoa_2}   ${ten_hang_hoa}
     set test variable           ${id_hang_hoa_2}   ${id_hang_hoa}
     set test variable           ${seller_sku_hang_hoa_2}   ${seller_sku_hang_hoa}
-    Liên kết hàng hóa với sản phẩm trên kiotviet     ${ten_hang_hoa_2}     ${hang_kv}
+    ${is_mapped}  Kiểm tra hàng hóa đã mapping    ${hang_lazada}   ${hang_kv}
+    run keyword if    ${is_mapped}==${false}      Liên kết hàng hóa với sản phẩm trên kiotviet     ${ten_hang_hoa_2}     ${hang_kv}
     Đóng menu danh sách hàng liên kết
 
 Thay đổi giá trị tồn kho
@@ -196,13 +194,6 @@ Kiểm tra đồng bộ giá trên Lazada thông qua API
         exit for loop if    '${result}'=='PASS'
     END
     run keyword if    '${result}'=='FAIL'   should be equal as numbers  ${response.json()['data']['skus'][0]['price']}  ${gia_ban_tang}
-#    FOR     ${i}    IN RANGE    10
-#        ${response2}     Get item information via Lazada api     ${id_hang_hoa_2}   ${seller_sku_hang_hoa_2}
-#        ${result2}  ${return}   run keyword and ignore error    should be equal as numbers     ${response2.json()['data']['skus'][0]['price']}  ${gia_ban_giam}
-#        exit for loop if    '${result2}'=='PASS'
-#        run keyword if    ${i}==9   should be equal as numbers   ${response2.json()['data']['skus'][0]['price']}  ${gia_ban_giam}
-#        sleep   10s
-#    END
 
 Thay đổi giá bán thay đổi theo VND
     Mở tab thiết lập nâng cao

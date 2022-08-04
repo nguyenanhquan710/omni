@@ -10,7 +10,8 @@ ${endpoint_material}    /formula?format=json&Includes=Material&%24inlinecount=al
 ${endpoint_master_product}    /branchs/{0}/products?format=json&Includes=ProductAttributes&IsTabVariants=true&%24inlinecount=allpages
 ${enpoint_unit_detail}    /products/{0}/initialdata?Includes=ProductAttributes&ProductType=2
 ${endpoint_unit_info}       /branchs/{0}/products?format=json&Includes=ProductAttributes&IsTabVariants=true&%24inlinecount=allpages&%24filter=(MasterProductId+eq+{1}+or+MasterProductId+eq+-999999+or+Id+eq+-999999+or+Id+eq+{1})
-${endpoint_danhmuc_hh_co_dvt}    /branchs/{0}/products?format=json&Includes=ProductAttributes&IsTabVariants=true&%24inlinecount=allpages    # branchid
+#${endpoint_danhmuc_hh_co_dvt}    /branchs/{0}/products?format=json&Includes=ProductAttributes&IsTabVariants=true&%24inlinecount=allpages    # branchid
+${endpoint_danhmuc_hh_co_dvt}    /branchs/{0}/masterproducts?format=json&Includes=ProductAttributes&IsTabVariants=true&%24inlinecount=allpages    # branchid
 ${endpoint_imei_tab}    /products/{0}/serials?format=json&%24inlinecount=allpages&%24filter=Status+eq+1    # 0 is product id
 ${endpoint_single_product}    /products/{0}    # 0 is Id
 ${endpoint_batchexpire_dvt}    /products/{0}/{1}/-1/batchexpire?format=json&%24inlinecount=allpages    # 0: id sp, 1: giá trị quy đổi
@@ -1484,9 +1485,11 @@ Tạo hàng hoá KV trên trang Danh mục qua API
     ${branch_pr_cost}     Evaluate    (None, '[{${branch_pr_cost}}]')
     ${payload}    Create Dictionary    ListProducts=${data}     BranchForProductCosts=${branch_pr_cost}
     Log    ${payload}
+    ${header}    Create Dictionary    Authorization=${bearertoken}  retailer=${RETAILER_NAME}   branchid=${BRANCH_ID}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1
-    ${resp1}=    Post Request    lolo    /products/addmany    files=${payload}
+    ${resp1}=    Post Request    lolo    /products/addmany    files=${payload}  headers=${header}
     Log    ${resp1.request.body}
+    Log    ${resp1.text}
     Log    ${resp1.json()}
     log    ${resp1.status_code}
     Should Be Equal As Strings    ${resp1.status_code}    200
@@ -1508,25 +1511,87 @@ Xoá hàng hoá KV qua API
     ${string_list_product_id}         Convert List to String       ${list_product_id}
     ${reqpayload}      StringFormat.Format String        {{"Ids":[{0}]}}        ${string_list_product_id}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}      cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}      cookies=${resp.cookies}    verify=True
     ${resp}=    Post Request    lolo    /products/deleteproductlist    data=${reqpayload}    headers=${headers1}
     Log    ${resp.request.body}
     Log    ${resp.json()}
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    200
 
-Delete product thr API
-    [Arguments]    ${input_prd_code}
+Cập nhật mã hàng hóa qua API
+    [Arguments]    ${ma_sp}    ${pr_type}    ${ma_sp_update}
     [Timeout]    3 minutes
+    ${get_prd_id}    Get product ID    ${ma_sp}
     ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
-    ${jsonpath_product_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_prd_code}
-    ${get_product_id}    Get data from API    ${endpoint_pr}    ${jsonpath_product_id}
-    ${endpoint_delete_prd}    StringFormat.Format String    ${endpoint_delete_product}    ${get_product_id}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
-    ${resp1}=    Delete Request    lolo    ${endpoint_delete_prd}
+    ${get_resp}    Get Request and return body    ${endpoint_pr}
+    ${jsonpath_ton}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].OnHand    ${ma_sp}
+    ${jsonpath_price}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${ma_sp}
+    ${jsonpath_cost}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Cost    ${ma_sp}
+    ${jsonpath_name}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Name    ${ma_sp}
+    ${jsonpath_group}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].CategoryName    ${ma_sp}
+    ${jsonpath_lastestpurchase}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].LatestPurchasePrice    ${ma_sp}
+    ${jsonpath_group}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].CategoryName    ${ma_sp}
+    ${jsonpath_unit}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Unit    ${ma_sp}
+    ${code}    Get data from response json    ${get_resp}    ${jsonpath_cost}
+    ${ten}    Get data from response json    ${get_resp}    ${jsonpath_name}
+    ${nhomhang}    Get data from response json    ${get_resp}    ${jsonpath_group}
+    ${giaban_bf}    Get data from response json    ${get_resp}    ${jsonpath_price}
+    ${giavon}    Get data from response json    ${get_resp}    ${jsonpath_cost}
+    ${ton}    Get data from response json    ${get_resp}    ${jsonpath_ton}
+    ${group}    Get data from response json    ${get_resp}    ${jsonpath_group}
+    ${lastestprice}    Get data from response json    ${get_resp}    ${jsonpath_lastestpurchase}
+    ${unit}    Get data from response json    ${get_resp}    ${jsonpath_unit}
+    ${get_list_material_code}    ${get_list_quantity}    Get material product code and quantity lists of combo    ${ma_sp}
+    ${get_list_material_id}    Run Keyword If    '${pr_type}'=='com'    Get list product id thr API    ${get_list_material_code}
+    ...    ELSE    Set Variable    none
+    ${get_material_id_1}    Run Keyword If    '${pr_type}'=='com'    Get From List    ${get_list_material_id}    0
+    ...    ELSE    Set Variable    none
+    ${get_material_id_2}    Run Keyword If    '${pr_type}'=='com'    Get From List    ${get_list_material_id}    1
+    ...    ELSE    Set Variable    none
+    ${get_quantity_1}    Run Keyword If    '${pr_type}'=='com'    Get From List    ${get_list_quantity}    0
+    ...    ELSE    Set Variable    none
+    ${get_quantity_2}    Run Keyword If    '${pr_type}'=='com'    Get From List    ${get_list_quantity}    1
+    ...    ELSE    Set Variable    none
+    ${get_cat_id}    Get category ID    ${nhomhang}
+    ${get_retailer_id}    Get RetailerID
+    ${format_data}    Run Keyword If    '${pr_type}'=='pro'    StringFormat.Format String    "Id":{0},"ProductType":2,"CategoryId":{1},"CategoryName":"","isActive":true,"HasVariants":false,"VariantCount":0,"AllowsSale":true,"isDeleted":false,"Name":"{8}","FullName":"{8}","Code":"{2}","BasePrice":{3},"Cost":{4},"LatestPurchasePrice":{5},"OnHand":{6},"OnOrder":0,"OnHandCompareMin":0,"OnHandCompareMax":0,"CompareOnHand":0,"CompareCost":{4},"CompareBasePrice":{7},"CompareCode":"{2}","CompareName":"{8}","CompareUnit":"","CompareProductShelves":[],"Reserved":0,"MinQuantity":0,"MaxQuantity":999999999,"CustomId":0,"CustomValue":0,"Unit":"","ConversionValue":1,"OrderTemplate":"","ProductAttributes":[],"ProductShelves":[],"ProductUnits":[],"IsLotSerialControl":false,"IsRewardPoint":false,"IsBatchExpireControl":false,"FormulaCount":0,"TradeMarkName":"","MasterCode":"SPC002324","GenuineGuarantees":[],"StoreGuarantees":[],"RepeatGuarantee":{{"Uuid":-1,"TimeType":2,"ProductId":{0},"RetailerId":{9},"Description":"Toàn bộ sản phẩm"}},"GuaranteesToDelete":[],"ProductFormulas":[],"ProductFormulasOld":[],"ProductImages":[],"ListPriceBookDetail":[]    ${get_prd_id}    ${get_cat_id}
+    ...   ${ma_sp_update}    ${giaban_bf}    ${giavon}    ${lastestprice}    ${ton}    ${giaban_bf}
+    ...    ${ten}    ${get_retailer_id}
+    ...    ELSE IF    '${pr_type}'=='ser'    StringFormat.Format String    "Id":{0},"ProductType":3,"CategoryId":{1},"CategoryName":"","isActive":true,"HasVariants":false,"VariantCount":0,"AllowsSale":true,"isDeleted":false,"Name":"{8}","FullName":"{8}","Code":"{2}","BasePrice":{3},"Cost":{4},"LatestPurchasePrice":{5},"OnHand":{6},"OnOrder":0,"OnHandCompareMin":0,"OnHandCompareMax":0,"CompareOnHand":0,"CompareCost":{4},"CompareBasePrice":{7},"CompareCode":"KLDV020","CompareName":"{8}","CompareUnit":"","CompareProductShelves":[],"Reserved":0,"MinQuantity":0,"MaxQuantity":0,"CustomId":0,"CustomValue":0,"Unit":"","ConversionValue":1,"OrderTemplate":"","ProductAttributes":[],"ProductShelves":[],"ProductUnits":[],"IsLotSerialControl":false,"IsRewardPoint":false,"IsBatchExpireControl":false,"FormulaCount":0,"TradeMarkName":"","MasterCode":"SPC002360","GenuineGuarantees":[],"StoreGuarantees":[],"RepeatGuarantee":{{"Uuid":-1,"TimeType":2,"ProductId":{0},"RetailerId":{9},"Description":"Toàn bộ sản phẩm"}},"GuaranteesToDelete":[],"ProductFormulas":[],"ProductFormulasOld":[],"ProductImages":[],"ListPriceBookDetail":[]    ${get_prd_id}    ${get_cat_id}
+    ...    ${ma_sp_update}    ${giaban_bf}    ${giavon}    ${lastestprice}    ${ton}    ${giaban_bf}
+    ...    ${ten}    ${get_retailer_id}
+    ...    ELSE IF    '${pr_type}'=='imei'    StringFormat.Format String    "Id":{0},"ProductType":2,"CategoryId":{1},"CategoryName":"","isActive":true,"HasVariants":false,"VariantCount":0,"AllowsSale":true,"isDeleted":false,"Name":"{8}","FullName":"{8}","Code":"{2}","BasePrice":{3},"Cost":{4},"LatestPurchasePrice":{5},"OnHand":{6},"OnOrder":0,"OnHandCompareMin":0,"OnHandCompareMax":0,"CompareOnHand":0,"CompareCost":{4},"CompareBasePrice":{7},"CompareCode":"{2}","CompareName":"{8}","CompareUnit":"","CompareProductShelves":[],"Reserved":0,"MinQuantity":0,"MaxQuantity":999999999,"CustomId":0,"CustomValue":0,"Unit":"","ConversionValue":1,"OrderTemplate":"","ProductAttributes":[],"ProductShelves":[],"ProductUnits":[],"IsLotSerialControl":true,"IsRewardPoint":false,"IsBatchExpireControl":false,"FormulaCount":0,"TradeMarkName":"","MasterCode":"SPC002324","GenuineGuarantees":[],"StoreGuarantees":[],"RepeatGuarantee":{{"Uuid":-1,"TimeType":2,"ProductId":{0},"RetailerId":{9},"Description":"Toàn bộ sản phẩm"}},"GuaranteesToDelete":[],"ProductFormulas":[],"ProductFormulasOld":[],"ProductImages":[],"ListPriceBookDetail":[]    ${get_prd_id}    ${get_cat_id}
+    ...    ${ma_sp_update}    ${giaban_bf}    ${giavon}    ${lastestprice}    ${ton}    ${giaban_bf}
+    ...    ${ten}    ${get_retailer_id}
+    ...    ELSE IF    '${pr_type}'=='unit'    StringFormat.Format String    "Id":{0},"ProductType":2,"CategoryId":{1},"CategoryName":"","isActive":true,"HasVariants":false,"VariantCount":0,"AllowsSale":true,"isDeleted":false,"Name":"{8}","FullName":"{8}","Code":"{2}","BasePrice":{3},"Cost":{4},"LatestPurchasePrice":{5},"OnHand":{6},"OnOrder":0,"OnHandCompareMin":0,"OnHandCompareMax":0,"CompareOnHand":150,"CompareCost":{4},"CompareBasePrice":{7},"CompareCode":"{2}","CompareName":"{8}","CompareUnit":"{9}","CompareProductShelves":[],"Reserved":0,"MinQuantity":0,"MaxQuantity":999999999,"CustomId":0,"CustomValue":0,"Unit":"{9}","ConversionValue":1,"OrderTemplate":"","ProductAttributes":[],"ProductShelves":[],"ProductUnits":[],"IsLotSerialControl":false,"IsRewardPoint":false,"IsBatchExpireControl":false,"FormulaCount":0,"TradeMarkName":"","MasterCode":"SPC002317","GenuineGuarantees":[],"StoreGuarantees":[],"RepeatGuarantee":{{"Uuid":-1,"TimeType":2,"ProductId":{0},"RetailerId":{10},"Description":"Toàn bộ sản phẩm"}},"GuaranteesToDelete":[],"ProductFormulas":[],"ProductFormulasOld":[],"ProductImages":[],"ListPriceBookDetail":[]    ${get_prd_id}    ${get_cat_id}
+    ...    ${ma_sp_update}    ${giaban_bf}    ${giavon}    ${lastestprice}    ${ton}    ${giaban_bf}
+    ...    ${ten}    ${unit}    ${get_retailer_id}
+    ...    ELSE    StringFormat.Format String    "Id":{0},"ProductType":1,"CategoryId":{1},"CategoryName":"","isActive":true,"HasVariants":false,"VariantCount":0,"AllowsSale":true,"isDeleted":false,"Name":"{2}","FullName":"{2}","Code":"{3}","BasePrice":{4},"Cost":{5},"LatestPurchasePrice":0,"OnHand":{6},"OnOrder":0,"OnHandCompareMin":0,"OnHandCompareMax":0,"CompareOnHand":0,"CompareCost":{5},"CompareBasePrice":{7},"CompareCode":"{3}","CompareName":"{2}","CompareUnit":"","CompareProductShelves":[],"Reserved":0,"MinQuantity":0,"MaxQuantity":0,"CustomId":0,"CustomValue":0,"Unit":"","ConversionValue":1,"OrderTemplate":"","ProductAttributes":[],"ProductShelves":[],"ProductFormulas":[{{"MaterialId":{8},"MaterialCode":"RPT0011","MaterialName":"Ô mai chanh đào Hồng Lam","Quantity":{9},"Cost":30000,"BasePrice":60000,"$$hashKey":"object:12313"}},{{"MaterialId":{10},"MaterialCode":"RPT0015","MaterialName":"Kem whipping cream Anchor","Quantity":{11},"Cost":35000,"BasePrice":20025.46,"$$hashKey":"object:12314"}}],"ProductUnits":[],"IsLotSerialControl":false,"IsRewardPoint":false,"IsBatchExpireControl":false,"FormulaCount":0,"TradeMarkName":"","MasterCode":"SPC002377","GenuineGuarantees":[],"StoreGuarantees":[],"RepeatGuarantee":{{"Uuid":-1,"TimeType":2,"ProductId":{0},"RetailerId":{12},"Description":"Toàn bộ sản phẩm"}},"GuaranteesToDelete":[],"ProductFormulasOld":[{{"MaterialId":{8},"MaterialCode":"RPT0011","MaterialName":"Ô mai chanh đào Hồng Lam","Quantity":{9},"Cost":30000,"BasePrice":60000,"$$hashKey":"object:12313"}},{{"MaterialId":{10},"MaterialCode":"RPT0015","MaterialName":"Kem whipping cream Anchor","Quantity":{11},"Cost":35000,"BasePrice":20025.46,"$$hashKey":"object:12314"}}],"ProductImages":[],"ListPriceBookDetail":[]    ${get_prd_id}    ${get_cat_id}    ${ten}
+    ...    ${ma_sp_update}    ${giaban_bf}     ${giavon}    ${ton}    ${giaban_bf}    ${get_material_id_1}
+    ...    ${get_quantity_1}    ${get_material_id_2}    ${get_quantity_2}    ${get_retailer_id}
+    log    ${format_data}
+    ${data}    Evaluate    (None, '{${format_data}}')
+    ${data1}    Evaluate    (None, '[]')
+    ${payload}    Create Dictionary    Product=${data}    ListUnitPriceBookDetail=${data1}
+    Log    ${payload}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1
+    ${resp1}=    Post Request    lolo    /products/photo    files=${payload}
+    Log    ${resp1.request.body}
     Log    ${resp1.json()}
     log    ${resp1.status_code}
     Should Be Equal As Strings    ${resp1.status_code}    200
+
+Delete product thr API
+    [Arguments]    ${input_prd_code}
+    [Timeout]    3 minutes
+    ${product_id}    get product id     ${input_prd_code}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
+    ${resp1}=    run keyword if    '${product_id}'!='0'     Delete Request    lolo    /products/${product_id}
+    Log    ${resp1.json()}
+    log    ${resp1.status_code}
+    should contain     ${resp1.text}       Xóa dữ liệu thành công
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    log to console     Xóa dữ liệu thành công "${input_prd_code}"
 
 Assert data in case create product
     [Arguments]    ${input_mahang}    ${input_ten_sp}    ${input_nhomhang}    ${input_ton}    ${input_giavon}    ${input_giaban}
@@ -2394,6 +2459,11 @@ Asssert value on order in Stock Card
     ${get_sl_on_order}    Convert To Number    ${get_on_order}
     Return From Keyword    ${get_sl_on_order}
 
+Kiểm tra hàng hóa KV đã được tạo
+    [Arguments]     ${ma_hh}    ${ten_hh}   ${nhom_hh}=auto_test    ${gia_ban}=66000    ${giavon}=50000    ${ton}=1000
+    ${get_pr_id_1}    Get product ID    ${ma_hh}
+    run keyword if    '${get_pr_id_1}'=='0'    Tạo hàng hoá KV trên trang Danh mục qua API     ${ma_hh}     ${ten_hh}    ${nhom_hh}   ${gia_ban}    ${giavon}    ${ton}
+
 Get list master product from product code
     [Arguments]   ${list_pr}
     ${list_code}    Create List
@@ -2406,5 +2476,17 @@ Get list master product from product code
     END
     Return From Keyword    ${list_code}
 
-Tạo hàng hóa KV mapping với hàng hóa trên sàn tại danh sách hàng liên kết
-    [Arguments]
+Lấy thông tin tồn kho hh KV
+    [Arguments]     ${ma_hh_kv}
+    ${resp}    Get product kv Info thr API     ${ma_hh_kv}
+    ${ton_kho}    get value from json    ${resp.json()}     $..Data[?(@.Code=="${ma_hh_kv}")].OnHand
+    ${ton_kho}    set variable if    ${ton_kho}    ${ton_kho}[0]    0
+#    run keyword if    '${ton_kho}'=='0'    run keyword and warn on failure     Hàng hóa có tồn bằng 0
+    set test variable     ${ton_kho}    ${ton_kho}
+
+Lấy thông tin khách hàng đặt qua API
+    [Arguments]    ${ma_hh_kv}
+    ${resp}    Get product kv Info thr API     ${ma_hh_kv}
+    ${KH_dat}    get value from json    ${resp.json()}     $..Data[?(@.Code=="${ma_hh_kv}")].Reserved
+    ${KH_dat}    set variable if    ${KH_dat}    ${KH_dat}[0]    0
+    set test variable     ${KH_dat}    ${KH_dat}
