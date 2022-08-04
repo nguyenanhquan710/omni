@@ -1462,16 +1462,18 @@ Lấy thông tin cấu hình thiết lập
 #    log     ${new_json}
 
 Bật đồng bộ giá
-    [Arguments]    ${san_tmdt}    ${bang_gia}=0
+    [Arguments]    ${san_tmdt}    ${bang_gia}=0      ${bang_gia_khuyen_mai}=0
     ${json}=                evaluate        json.loads('''${response.text}''')    json
     ${isSyncOrder}          get from dictionary   ${json}   IsSyncOrder
     ${isSyncOnHand}         get from dictionary   ${json}   IsSyncOnHand
     ${isSyncPrice}          get from dictionary   ${json}   IsSyncPrice
     set to dictionary       ${json}     BasePriceBookId     ${bang_gia}
-    run Keyword If    ${isSyncPrice}==${False}    run keywords
+    run Keyword If    ${isSyncPrice}==${False}
     ...     set to dictionary       ${json}     IsSyncPrice         ${True}
-    ...     AND
+    run Keyword If    ${bang_gia}!=0
     ...     set to dictionary       ${json}     BasePriceBookId     ${bang_gia}
+    run Keyword If    ${bang_gia_khuyen_mai}!=0
+    ...     set to dictionary       ${json}     PriceBookId     ${bang_gia_khuyen_mai}
     ${new_json}    create dictionary
     ...     ${san_tmdt}App=${json}
     ...     IsSyncPrice=${True}
