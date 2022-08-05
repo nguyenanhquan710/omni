@@ -22,9 +22,9 @@ ${ten_nhom}           auto_test
     Lấy thông tin cấu hình thiết lập            lazada
     Bật đồng bộ tồn                             lazada
     Lấy item id của sản phẩm                    ${lazada_shop}   ${ten_sp_kv}
-    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada                    ${ma_sku_lazada}  ${ma_sp_kv}
+    Mapping hàng hóa trên sàn                   ${ma_sku_lazada}  ${ma_sp_kv}
     Thay đổi tồn của sản phẩm                   ${ma_sp_kv}
-    Kiểm tra đồng bộ tồn kho trên Lazada thông qua API        AUTOinventoryCaseLazada     ${ton_moi}
+    Kiểm tra đồng bộ tồn kho trên Lazada thông qua API        ${ma_sku_lazada}     ${ton_moi}
 
 [Lazada] Kiểm tra đồng bộ tồn kho LZD sau khi thực hiện liên kết hàng hóa
     [Tags]   KOL-10265    lazada     quick      system  live    dev   api    inventory
@@ -32,7 +32,7 @@ ${ten_nhom}           auto_test
     Lấy thông tin cấu hình thiết lập                             lazada
     Bật đồng bộ tồn                                              lazada
     Lấy item id của sản phẩm                                     ${lazada_shop}   ${ten_sp_kv}
-    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada     ${ma_sku_lazada}  ${ma_sp_kv}
+    Mapping hàng hóa trên sàn                                    ${ma_sku_lazada}  ${ma_sp_kv}
     Lấy thông tin tồn kho hh KV                                  ${ma_sp_kv}
     Kiểm tra đồng bộ tồn kho trên Lazada thông qua API           ${ma_sku_lazada}    ${ton_kho}
 

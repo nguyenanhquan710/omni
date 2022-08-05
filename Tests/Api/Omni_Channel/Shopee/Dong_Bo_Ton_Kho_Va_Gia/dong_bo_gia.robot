@@ -123,7 +123,7 @@ Mapping hàng hóa trên sàn
 
 Thay đổi giá của sản phẩm
     [Arguments]    ${ma_sp_kv}
-    ${gia_moi}                  generate random string      6   [NUMBERS]
+    ${gia_moi}                  generate random string      6   5[NUMBERS]
     set test variable           ${gia_moi}     ${gia_moi}
     Update product thr API      none  ${ma_sp_kv}  none  ${gia_moi}  none
 
