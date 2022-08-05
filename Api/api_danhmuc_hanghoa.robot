@@ -12,6 +12,7 @@ ${enpoint_unit_detail}    /products/{0}/initialdata?Includes=ProductAttributes&P
 ${endpoint_unit_info}       /branchs/{0}/products?format=json&Includes=ProductAttributes&IsTabVariants=true&%24inlinecount=allpages&%24filter=(MasterProductId+eq+{1}+or+MasterProductId+eq+-999999+or+Id+eq+-999999+or+Id+eq+{1})
 #${endpoint_danhmuc_hh_co_dvt}    /branchs/{0}/products?format=json&Includes=ProductAttributes&IsTabVariants=true&%24inlinecount=allpages    # branchid
 ${endpoint_danhmuc_hh_co_dvt}    /branchs/{0}/masterproducts?format=json&Includes=ProductAttributes&IsTabVariants=true&%24inlinecount=allpages    # branchid
+${endpoint_danhmuc_hh_search_product_key}    /branchs/{0}/masterproducts?format=json&Includes=ProductAttributes&IsTabVariants=true&%24inlinecount=allpages&ProductKey={1}
 ${endpoint_imei_tab}    /products/{0}/serials?format=json&%24inlinecount=allpages&%24filter=Status+eq+1    # 0 is product id
 ${endpoint_single_product}    /products/{0}    # 0 is Id
 ${endpoint_batchexpire_dvt}    /products/{0}/{1}/-1/batchexpire?format=json&%24inlinecount=allpages    # 0: id sp, 1: giá trị quy đổi
