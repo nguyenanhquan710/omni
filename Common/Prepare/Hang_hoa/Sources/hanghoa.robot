@@ -352,7 +352,7 @@ Create new invoice w customer
 
 Get product ID
     [Arguments]    ${ma_hh}    ${ton_kho}=no
-    ${endpoint_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}    ${ma_hh}
     ${resp}    Get Request and return body    ${endpoint_hh_co_dvt}
     ${jsonpath_id_sp}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${ma_hh}
     ${ton_kho_sp}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].OnHand    ${ma_hh}
