@@ -303,11 +303,13 @@ Mapping product with shopee thr API
 
 Delete product mapping Shopee thr API
     [Arguments]     ${input_shopee}     ${shopee_product_sku}
+    Lấy thông tin cấu hình thiết lập                                shopee
+    Tùy chỉnh đồng bộ mapping hàng hóa                              shopee              auto_mapping_product=${False}
     ${get_kv_product_id}          ${get_item_id}     Get kv product id, item id by shopee sku thr API     ${input_shopee}    ${shopee_product_sku}
     ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API            ${input_shopee}
     ${data_str}    Set Variable     {"ChannelId":${get_shopee_channel_id},"KvProductId":${get_kv_product_id},"ChannelProductId":${get_item_id}}
     Log    ${data_str}
-    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;  branchid=${BRANCH_ID}     retailer=${RETAILER_NAME}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
     ${resp}=    Post Request    lolo    ${endpoint_delete_mapping}   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
@@ -550,7 +552,7 @@ API GET thông tin hàng hóa trên sàn Shopee
     ${ChannelId}     get shopee channel id and identitykey id thr api     ${shopee_shop}
     ${ChannelId}    set variable     ${ChannelId}[0]
     ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
-    ${path}          catenate    /omnichannel/getproductbychannelid?ChannelId=${ChannelId}&BranchId=${BRANCH_ID}&channelType=1&%24top=20&%24skip=0&ItemSku=${sku_sp_san}
+    ${path}          catenate    /omnichannel/getproductbychannelid?ChannelId=${ChannelId}&BranchId=${BRANCH_ID}&channelType=2&%24top=100&%24skip=0
     Create Session    API    ${API_URL}    headers=${headers}    verify=True
     ${response}=     get Request    API    ${path}
     log    ${response.text}
@@ -572,9 +574,9 @@ API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee
     ${retailerID}    get retailerid
     ${kv_pr_id}    get product id     ${ma_hh_KV}
     ${ten_hh_kv}    ${none}    get product name and price frm api     ${ma_hh_KV}
-    ${body}    catenate    {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://banhang.test-stable.shopee.vn/portal/product/${get_item_id}","Id":"${get_map_id}","ItemId":"${get_item_id}","ItemName":"${ten_sp_tren_san}":"${ma_Sku_sp_san}","ParentItemId":"${get_item_id}","ChannelType":2,"Type":1,"RetailerId":${retailerID},"RetailerCode":"${RETAILER_NAME}","BranchId":${branch_id},"ChannelId":${ChannelId},"IsConnected":false,"KvProductId":${kv_pr_id},"KvProductSku":"${ma_hh_KV}","ErrorMessage":"","Status":"NORMAL","isSearch":true,"productSearchParam":"${ma_hh_KV}","KvProductFullName":"${ten_hh_kv}"}}
+    ${body}    catenate    {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://banhang.shopee.vn/portal/product/${get_item_id}","Id":"${get_map_id}","ItemId":"${get_item_id}","ItemName":"${ten_sp_tren_san}","ItemSku":"${ma_Sku_sp_san}","ParentItemId":"${get_item_id}","ChannelType":2,"Type":1,"RetailerId":${retailerID},"RetailerCode":"${RETAILER_NAME}","BranchId":${branch_id},"ChannelId":${ChannelId},"IsConnected":false,"KvProductId":${kv_pr_id},"KvProductSku":"${ma_hh_KV}","ErrorMessage":"","Status":"UNLIST","isSearch":true,"productSearchParam":"${ma_hh_KV}","KvProductFullName":"${ten_hh_kv}"}}
     log    ${body}
-    ${headers}    Create Dictionary    retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8
+    ${headers}    Create Dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     branchid=${BRANCH_ID}
     Create Session    session1    ${API_URL}    headers=${headers}    verify=True
     ${response}    post request    session1    /omnichannel/addproductandmapping?kvuniqueparam=2020    data=${body}
     log    ${response.text}
@@ -593,7 +595,7 @@ Xóa mapping HH Shopee bằng sản phẩm trên sàn
     ${get_product_kv_id}    get value from json     ${resp.json()}    $.Data..KvProductId
     ${data_str}    Set Variable     {"ChannelId":${ChannelId},"KvProductId":${get_product_kv_id}[0],"ChannelProductId":${get_item_id}}
     Log    ${data_str}
-    ${headers}=    Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     branchid=${BRANCH_ID}     retailer=${RETAILER_NAME}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
     ${resp}=    Post Request    lolo     /omnichannel/deleteProductMapping?kvuniqueparam=2020   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}

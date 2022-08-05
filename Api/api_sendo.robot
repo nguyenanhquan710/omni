@@ -153,11 +153,13 @@ Get kv product id, item id by sendo sku thr API
 
 Delete product mapping Sendo thr API
     [Arguments]     ${input_sendo}     ${sendo_product_sku}
+    Lấy thông tin cấu hình thiết lập                                sendo
+    Tùy chỉnh đồng bộ mapping hàng hóa                              sendo              auto_mapping_product=${False}
     ${get_kv_product_id}         ${get_item_id}            Get kv product id, item id by sendo sku thr API     ${input_sendo}    ${sendo_product_sku}
     ${get_sendo_channel_id}      ${get_identitykey_id}     Get Sendo channel id and identitykey id thr API    ${input_sendo}
     ${data_str}    Set Variable     {"ChannelId":${get_sendo_channel_id},"KvProductId":${get_kv_product_id},"ChannelProductId":"${get_item_id}"}
     Log    ${data_str}
-    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;  retailer=${RETAILER_NAME}   BranchId=${BRANCH_ID}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
     ${resp}=    Post Request    lolo    ${endpoint_delete_mapping}   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}

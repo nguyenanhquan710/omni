@@ -26,6 +26,7 @@ ${ten_nhom}           auto_test
     Lấy thông tin cấu hình thiết lập                                tiktok
     Tùy chỉnh đồng bộ mapping hàng hóa                              tiktok             auto_mapping_product=${True}
     Xoá hàng hoá KV qua API                              ${ma_sp_kv}
+    Xoá hàng hoá KV qua API                              ${ma_sp_kv1}
     Tạo hàng hoá KV trên trang Danh mục qua API          ${ma_sp_kv1}    ${ten_sp_kv}    ${ten_nhom}     10000      5000      10
     Cập nhật mã hàng hóa qua API      ${ma_sp_kv1}    pro     ${ma_sp_kv}
     Kiểm tra hàng hóa đã mapping qua API                 ${ma_sp_kv}

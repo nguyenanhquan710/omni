@@ -145,6 +145,21 @@ Get BearerToken as suite variable
     Set Suite Variable    \${bearertoken}    ${token_value}
     Set Suite Variable    \${resp.cookies}    ${resp.cookies}
 
+Lấy bearer token khi login
+    ${data}         Catenate    {"model":{"UserName":"${USER_ADMIN}","Password":"${USER_PASSWORD}","LatestBranchId":${BRANCH_ID}},"IsManageSide":true,"FingerPrintKey":"c703ff02ce837f9352ad02c321c14f3a_Chrome_Desktop_Máy "}
+    ${headers}      Create Dictionary    content-type=application/json;charset=utf-8   retailer=${RETAILER_NAME}   BranchId=${BRANCH_ID}
+    Create Session    api  ${API_REQUEST_URL}  verify=True
+    ${response}     Post Request   api  /api/account/login?quan-ly=true    data=${data}     headers=${headers}
+    Log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    ${bearertoken}    Catenate    Bearer    ${response.json()['token']}
+    Return From Keyword    ${bearertoken}    ${response.cookies}
+
+Login màn hình quản lý
+    ${token_value}    ${resp.cookies}    wait until keyword succeeds    ${retry}x   1s    Lấy bearer token khi login
+    Set Suite Variable    ${bearertoken}     ${token_value}
+    Set Suite Variable    ${resp.cookies}    ${resp.cookies}
+
 Get BearerToken by URS and account from API
     [Timeout]    5 minutes
     [Arguments]     ${input_tengianhang}    ${input_url}    ${input_username}     ${input_password}
@@ -330,7 +345,6 @@ Get Request and validate status code
     ${resp1}=    RequestsLibrary.Get Request    lolo    ${END_POINT}    params=${params}    headers=${header}
     Log    ${resp1.request.body}
     Log    ${resp1.text}
-    Log    ${resp1.json()}
     log    ${resp1.status_code}
     Return From Keyword    ${resp1}    ${resp1.status_code}
 
@@ -369,7 +383,7 @@ Get Request from API by BranchID and validate status code
     Create Session    lolo    ${API_URL}    cookies=${cookies_by_br}        verify=True
     ${resp1}=    RequestsLibrary.Get Request    lolo    ${END_POINT}    params=${params}
     Log    ${resp1.request.body}
-    Log    ${resp1.json()}
+    Log    ${resp1.text}
     log    ${resp1.status_code}
     Return From Keyword    ${resp1}    ${resp1.status_code}
 
@@ -390,7 +404,7 @@ Get Request and validate status code By other url and branchid
     Create Session    lala    ${API_SEC_URL}    cookies=${resp.cookies}     verify=True
     ${resp1}=    RequestsLibrary.Get Request    lala    ${END_POINT}    params=${params}    headers=${header}
     Log    ${resp1.request.body}
-    Log    ${resp1.json()}
+    Log    ${resp1.text}
     log    ${resp1.status_code}
     Return From Keyword    ${resp1}    ${resp1.status_code}
 
