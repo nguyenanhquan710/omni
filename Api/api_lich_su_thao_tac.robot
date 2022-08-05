@@ -1,5 +1,5 @@
 *** Settings ***
-Resource          Common/Lib/common_keywords.robot
+Resource          ../Common/Lib/common_keywords.robot
 Resource          api_access.robot
 Library           StringFormat
 Library           DateTime
@@ -7,7 +7,7 @@ Library           DateTime
 *** Variables ***
 *** Keywords ***
 Kiểm tra nội dung lịch sử thao tác
-    [Arguments]     ${ma_sp_kv}    @{message}
+    [Arguments]     @{message}
     ${resp}    Lấy nội dung Lịch sử thao tác trang 1 qua API
     should contains     ${resp.text}    @{message}
 

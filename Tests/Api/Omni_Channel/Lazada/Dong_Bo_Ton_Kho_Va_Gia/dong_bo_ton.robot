@@ -80,11 +80,32 @@ ${ten_nhom}           auto_test
     Lấy thông tin cấu hình thiết lập                                lazada
     Tùy chỉnh đồng bộ mapping hàng hóa                              lazada              auto_mapping_product=${True}
     Kiểm tra hàng hóa đã mapping                                    1039720    1039720
-    Kiểm tra nội dung lịch sử thao tác                             5d5554gg
+    Kiểm tra nội dung lịch sử thao tác 1                             Không đồng bộ - 1039720 thành công: Giá bán: 100,000
     Kiểm tra không đồng bộ tồn KV lên sàn                           1039720       1039720
 
+[Lazada] Kiểm tra đồng bộ tồn kho với hàng Combo
+    [Documentation]     1: 1: Hàng hóa mã A1 là hàng combo trên KV
+    ...                 2: Liên kết hàng hóa với hàng trùng mã trên sàn             3: Kiểm tra đồng bộ tồn kho hàng hóa
+    ...                 -không đồng bộ tồn kho lên sàn với hàng combo            -Không có lịch sử thao tác đồng bộ
+    [Tags]     KOL-10270    lazada     quick      system  live    dev   api    inventory
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                        combo10270
+    Kiểm tra hàng hóa KV đã được tạo                TP01macombo10270        hàng thành phần 01 combo10270      ton=88
+    Kiểm tra hàng hóa KV đã được tạo                TP02macombo10270        hàng thành phần 02 combo10270      ton=98
+    Lấy thông tin cấu hình thiết lập                lazada
+    Kiểm tra hàng combo đã được tạo                                         combo10270      KT Đồng bộ tồn kho lzd combo10270     TP01macombo10270      TP02macombo10270
+    Tùy chỉnh đồng bộ mapping hàng hóa                              lazada              auto_mapping_product=${True}
+    Kiểm tra hàng hóa đã mapping                          combo10270    combo10270
+    Kiểm tra không đồng bộ tồn KV lên sàn                   combo10270      combo10270
+#    Kiểm tra lịch sử thao tác không có nội dung đồng bộ    Đồng bộ thông tin số lượng hàng hóa sẵn bán: Shopee shop: ${shopee_shop}
+#     ...    Số lượng sẵn bán: = Tồn kho - ${SKU_ma_hh_san_KV} thành công
+
 *** Keywords ***
-Kiểm tra nội dung lịch sử thao tác
+Kiểm tra hàng combo đã được tạo
+    [Arguments]     ${ma_hh_combo}    ${ten_hh_combo}     ${ma_hh_combo1}    ${ma_hh_combo2}    ${nhom_hh}=auto_test
+    ${get_pr_id_1}    Get product ID    ${ma_hh_combo}
+    run keyword if    '${get_pr_id_1}'=='0'    Add combo    ${ma_hh_combo}     ${ten_hh_combo}    ${nhom_hh}    100000    ${ma_hh_combo1}    50    ${ma_hh_combo2}    30
+
+Kiểm tra nội dung lịch sử thao tác 1
     [Arguments]    @{noi_dung}
     FOR     ${i}    IN RANGE     ${retry}
         ${check}    run keyword and return status     Kiểm tra nội dung lịch sử thao tác     @{noi_dung}
