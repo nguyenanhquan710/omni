@@ -2490,3 +2490,8 @@ Lấy thông tin khách hàng đặt qua API
     ${KH_dat}    get value from json    ${resp.json()}     $..Data[?(@.Code=="${ma_hh_kv}")].Reserved
     ${KH_dat}    set variable if    ${KH_dat}    ${KH_dat}[0]    0
     set test variable     ${KH_dat}    ${KH_dat}
+
+Lấy id hàng hóa trên KV
+    [Arguments]    ${input_product}
+    ${get_prd_id}   Get product id thr API      ${input_product}
+    [Return]    ${get_prd_id}
