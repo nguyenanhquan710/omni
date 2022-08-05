@@ -32,6 +32,9 @@ ${tiki_bearer_token}        CtOl2ORBiKrh8SNU_lLfZ9ulRev0N1KeJhuaazbnL08._vbKbLiU
 ${tiki_shop}                KiotViet
 ${tiki_auth_id}             828
 
+#tiktok shop
+${tiktok_shop}              An95 Store
+${tiktok_auth_id}           831
 
 #Sendo Shop
 ${sendo_api_endpoint}       https://open.sendo.vn
