@@ -262,7 +262,7 @@ Login qua API
 
 Mapping hàng hóa trên sàn
     [Arguments]    ${ma_sku_shopee}      ${ma_sp_kv}
-    Run keyword and ignore error            wait until keyword succeeds    3x   5s  Xóa mapping HH Shopee bằng sản phẩm trên sàn            ${shopee_shop}   ${ma_sku_shopee}
+    Run keyword and ignore error            wait until keyword succeeds    3x   2s  Delete product mapping Shopee thr API    ${shopee_shop}   ${ma_sku_shopee}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee          ${ma_sku_shopee}     ${ma_sp_kv}
 
 Thay đổi giá của sản phẩm

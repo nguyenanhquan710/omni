@@ -1574,8 +1574,9 @@ Cập nhật mã hàng hóa qua API
     ${data1}    Evaluate    (None, '[]')
     ${payload}    Create Dictionary    Product=${data}    ListUnitPriceBookDetail=${data1}
     Log    ${payload}
+    ${headers}     Create Dictionary    Authorization=${bearertoken}      retailer=${RETAILER_NAME}   branchid=${BRANCH_ID}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1
-    ${resp1}=    Post Request    lolo    /products/photo    files=${payload}
+    ${resp1}=    Post Request    lolo    /products/photo    files=${payload}    headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
     log    ${resp1.status_code}
