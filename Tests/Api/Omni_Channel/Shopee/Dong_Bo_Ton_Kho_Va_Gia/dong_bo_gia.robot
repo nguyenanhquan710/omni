@@ -22,19 +22,19 @@ ${id_bang_gia_chung}            0
 
 [Shopee] Thêm hàng hóa vào bảng giá thiết lập với hàng hóa có liên kết với nhiều hàng hóa trên sàn rồi mở đồng bộ giá bán
     [Tags]    KOL-7708    shopee     system    live   dev   quick   api     price
-    Lấy thông tin cấu hình thiết lập            shopee
-    Bật đồng bộ giá                             shopee
-    Mapping hàng hóa trên sàn                                       ${sp_shopee_1}        ${ma_sp_kv}
-    Mapping hàng hóa trên sàn                                       ${sp_shopee_2}        ${ma_sp_kv}
-    ${pricebook_id}    Get price book id            AutoPricebook
-    Thay đổi giá bán theo VND trong bảng giá qua API      AutoPricebook      5000       ${pricebook_id}
-    ${id_sp_KV}       Lấy id hàng hóa trên KV   ${ma_sp_kv}
-    Xóa hàng hóa khỏi bảng giá qua API          ${pricebook_id}      ${id_sp_KV}
-    Thêm mới hàng hóa vào bảng giá qua API      ${pricebook_id}      ${id_sp_KV}
-    Lấy thông tin cấu hình thiết lập            shopee
-    Bật đồng bộ giá                             shopee      ${pricebook_id}
-    ${gia_moi}     Get thông tin bảng giá qua API           ${pricebook_id}        ${ma_sp_kv}
-    ${id_sp_shopee}     Get id hàng hóa trên shopee       ${sp_shopee_1}
+    Lấy thông tin cấu hình thiết lập                                        shopee
+    Bật đồng bộ giá                                                         shopee
+    Mapping hàng hóa trên sàn                                               ${sp_shopee_1}       ${ma_sp_kv}
+    Mapping hàng hóa trên sàn                                               ${sp_shopee_2}       ${ma_sp_kv}
+    ${pricebook_id}    Get price book id                                    AutoPricebook
+    Thay đổi giá bán theo VND trong bảng giá qua API                        AutoPricebook        5000       ${pricebook_id}
+    ${id_sp_KV}       Lấy id hàng hóa trên KV                               ${ma_sp_kv}
+    Xóa hàng hóa khỏi bảng giá qua API                                      ${pricebook_id}      ${id_sp_KV}
+    Thêm mới hàng hóa vào bảng giá qua API                                  ${pricebook_id}      ${id_sp_KV}
+    Lấy thông tin cấu hình thiết lập                                        shopee
+    Bật đồng bộ giá                                                         shopee               ${pricebook_id}
+    ${gia_moi}     Get thông tin bảng giá qua API                           ${pricebook_id}      ${ma_sp_kv}
+    ${id_sp_shopee}     Get id hàng hóa trên shopee                         ${sp_shopee_1}
     Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API       ${id_sp_shopee}
 
 [Shopee] Xóa hàng hóa khỏi bảng giá thiết lập với hàng hóa có liên kết với nhiều hàng hóa trên sàn
@@ -68,6 +68,9 @@ ${id_bang_gia_chung}            0
 
 [Shopee] Đồng bộ giá bán trên shopee với hàng hóa có liên kết với nhiều hàng hóa trên sàn
     [Tags]    KOL-7705    shopee     system    live   dev   quick   api     price
+    ${pricebook_id}    Get price book id        AutoPricebook
+    ${id_sp_KV}       Lấy id hàng hóa trên KV   ${ma_sp_kv}
+    Xóa hàng hóa khỏi bảng giá qua API          ${pricebook_id}        ${id_sp_KV}
     Lấy thông tin cấu hình thiết lập            shopee
     Bật đồng bộ giá                             shopee      ${id_bang_gia_chung}
     Mapping hàng hóa trên sàn        ${sp_shopee_1}        ${ma_sp_kv}
