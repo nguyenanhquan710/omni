@@ -12,6 +12,7 @@ ${enpoint_unit_detail}    /products/{0}/initialdata?Includes=ProductAttributes&P
 ${endpoint_unit_info}       /branchs/{0}/products?format=json&Includes=ProductAttributes&IsTabVariants=true&%24inlinecount=allpages&%24filter=(MasterProductId+eq+{1}+or+MasterProductId+eq+-999999+or+Id+eq+-999999+or+Id+eq+{1})
 #${endpoint_danhmuc_hh_co_dvt}    /branchs/{0}/products?format=json&Includes=ProductAttributes&IsTabVariants=true&%24inlinecount=allpages    # branchid
 ${endpoint_danhmuc_hh_co_dvt}    /branchs/{0}/masterproducts?format=json&Includes=ProductAttributes&IsTabVariants=true&%24inlinecount=allpages    # branchid
+${endpoint_danhmuc_hh_search_product_key}    /branchs/{0}/masterproducts?format=json&Includes=ProductAttributes&IsTabVariants=true&%24inlinecount=allpages&ProductKey={1}
 ${endpoint_imei_tab}    /products/{0}/serials?format=json&%24inlinecount=allpages&%24filter=Status+eq+1    # 0 is product id
 ${endpoint_single_product}    /products/{0}    # 0 is Id
 ${endpoint_batchexpire_dvt}    /products/{0}/{1}/-1/batchexpire?format=json&%24inlinecount=allpages    # 0: id sp, 1: giá trị quy đổi
@@ -1510,7 +1511,7 @@ Xoá hàng hoá KV qua API
     Log     ${list_product_id}
     ${string_list_product_id}         Convert List to String       ${list_product_id}
     ${reqpayload}      StringFormat.Format String        {{"Ids":[{0}]}}        ${string_list_product_id}
-    ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
+    ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8    retailer=${RETAILER_NAME}   BranchId=${BRANCH_ID}
     Create Session    lolo    ${API_URL}      cookies=${resp.cookies}    verify=True
     ${resp}=    Post Request    lolo    /products/deleteproductlist    data=${reqpayload}    headers=${headers1}
     Log    ${resp.request.body}
@@ -1574,8 +1575,9 @@ Cập nhật mã hàng hóa qua API
     ${data1}    Evaluate    (None, '[]')
     ${payload}    Create Dictionary    Product=${data}    ListUnitPriceBookDetail=${data1}
     Log    ${payload}
+    ${headers}     Create Dictionary    Authorization=${bearertoken}      retailer=${RETAILER_NAME}   branchid=${BRANCH_ID}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1
-    ${resp1}=    Post Request    lolo    /products/photo    files=${payload}
+    ${resp1}=    Post Request    lolo    /products/photo    files=${payload}    headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
     log    ${resp1.status_code}

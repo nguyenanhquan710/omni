@@ -170,7 +170,7 @@ Update product thr API
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   headers=${header}
     ${resp1}=    Post Request    lolo    /products/photo?kvuniqueparam=2020    files=${payload}
     Log    ${resp1.request.body}
-    Log    ${resp1.json()}
+    Log    ${resp1.text}
     log    ${resp1.status_code}
     Should Be Equal As Strings    ${resp1.status_code}    200
     Log to Console    ${resp1.json()}

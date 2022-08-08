@@ -17,8 +17,8 @@ ${id_sp_kv}                   1727020
     Lấy thông tin cấu hình thiết lập            lazada
     Bật đồng bộ giá                             lazada
     Mapping hàng hóa trên sàn Lazada với sản phẩm KV          ${ma_sku_lazada}      ${ma_sp_kv}
-    Thay đổi giá của sản phẩm                                 ${ma_sp_kv}
     Lấy item id của sản phẩm                                  ${lazada_shop}        ${ma_sp_kv}
+    Thay đổi giá của sản phẩm                                 ${ma_sp_kv}
     Kiểm tra đồng bộ giá trên Lazada thông qua API
 
 [Lazada] Thay đổi bảng giá đồng bộ trên lazada
@@ -71,7 +71,8 @@ Mapping hàng hóa trên sàn
 
 Thay đổi giá của sản phẩm
     [Arguments]    ${ma_sp_kv}
-    ${gia_moi}                  generate random string      6   123456789
+    ${response}     Get item information via lazada api     ${parent_item_id}   ${item_id}
+    ${gia_moi}      evaluate           ${response.json()['data']['skus'][0]['price']}+1000
     set test variable           ${gia_moi}     ${gia_moi}
     Update product thr API      none  ${ma_sp_kv}  none  ${gia_moi}  none
 
@@ -98,7 +99,6 @@ Kiểm tra đồng bộ tồn kho trên Lazada
     should be equal as numbers     ${response.json()['data']['skus'][0]['quantity']}   ${ton_moi}
 
 Kiểm tra đồng bộ giá trên Lazada thông qua API
-    ${retry}    evaluate    ${retry}+1
     wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ giá trên Lazada
 
 Kiểm tra đồng bộ giá trên Lazada

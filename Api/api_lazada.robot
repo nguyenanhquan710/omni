@@ -435,3 +435,13 @@ Xóa mapping HH Lazada bằng sản phẩm trên sàn
     Log    ${resp.json()}
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    200
+
+Lấy thông tin tồn kho của sp trên sàn lazada
+    [Arguments]    ${item_sku}
+    ${resp1}    API GET thông tin hàng hóa trên sàn Lazada              ${lazada_shop}    ${item_sku}
+    ${parent_item_id}    get value from json     ${resp1.json()}    $.Data..ParentItemId
+    ${item_id}     get value from json     ${resp1.json()}     $.Data..ItemId
+    ${response}     Get item information via Lazada api     ${parent_item_id}[0]   ${item_id}[0]
+    log    ${response.json()['data']['skus'][0]['quantity']}
+    ${ton_sp_san}    set variable     ${response.json()['data']['skus'][0]['quantity']}
+    [Return]     ${ton_sp_san}
