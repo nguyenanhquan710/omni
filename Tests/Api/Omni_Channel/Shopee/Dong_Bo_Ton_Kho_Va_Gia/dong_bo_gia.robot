@@ -14,89 +14,89 @@ ${id_bang_gia_chung}            0
 *** Test Cases ***
 [Shopee] Đồng bộ giá bán trên shopee
     [Tags]    KOL-1624  shopee   smoke   system   live    dev    quick  api    price
-    [Setup]    Kiểm tra hàng hóa KV đã được tạo             ${ma_sp_kv}        ${ma_sp_kv}
-    Lấy thông tin cấu hình thiết lập                        shopee
-    Bật đồng bộ giá                                         shopee
-    Mapping hàng hóa trên sàn                               ${ma_sku_shopee}  ${ma_sp_kv}
-    Thay đổi giá của sản phẩm                               ${ma_sp_kv}
+    [Setup]    Kiểm tra hàng hóa KV đã được tạo                             ${ma_sp_kv}        ${ma_sp_kv}
+    Lấy thông tin cấu hình thiết lập                                        shopee
+    Bật đồng bộ giá                                                         shopee
+    Mapping hàng hóa trên sàn                                               ${ma_sku_shopee}  ${ma_sp_kv}
+    Thay đổi giá của sản phẩm                                               ${ma_sp_kv}
     Kiểm tra đồng bộ giá trên Shopee thông qua API
 
 [Shopee] Thêm hàng hóa vào bảng giá thiết lập với hàng hóa có liên kết với nhiều hàng hóa trên sàn rồi mở đồng bộ giá bán
 #    [Tags]    KOL-7708    shopee     system    live   dev   quick   api     price
-    Lấy thông tin cấu hình thiết lập            shopee
-    Bật đồng bộ giá                             shopee
-    Mapping hàng hóa trên sàn                                       AUTOPriceSync1        AUTOPriceSync
-    Mapping hàng hóa trên sàn                                       AUTOPriceSync2        AUTOPriceSync
-    Thay đổi giá bán theo VND trong bảng giá qua API      AutoPricebook      5000
-    Xóa hàng hóa khỏi bảng giá qua API          ${id_bang_gia_AutoPricebook}      ${id_hang_hoa_AUTOPriceSync}
-    Thêm mới hàng hóa vào bảng giá qua API      ${id_bang_gia_AutoPricebook}      ${id_hang_hoa_AUTOPriceSync}
-    Lấy thông tin cấu hình thiết lập            shopee
-    Bật đồng bộ giá                             shopee      ${id_bang_gia_AutoPricebook}
-    ${gia_moi}     Get thông tin bảng giá qua API           ${id_bang_gia_AutoPricebook}        AUTOPriceSync
+    Lấy thông tin cấu hình thiết lập                                        shopee
+    Bật đồng bộ giá                                                         shopee
+    Mapping hàng hóa trên sàn                                               AUTOPriceSync1        AUTOPriceSync
+    Mapping hàng hóa trên sàn                                               AUTOPriceSync2        AUTOPriceSync
+    Thay đổi giá bán theo VND trong bảng giá qua API                        AutoPricebook      5000
+    Xóa hàng hóa khỏi bảng giá qua API                                      ${id_bang_gia_AutoPricebook}      ${id_hang_hoa_AUTOPriceSync}
+    Thêm mới hàng hóa vào bảng giá qua API                                  ${id_bang_gia_AutoPricebook}      ${id_hang_hoa_AUTOPriceSync}
+    Lấy thông tin cấu hình thiết lập                                        shopee
+    Bật đồng bộ giá                                                         shopee      ${id_bang_gia_AutoPricebook}
+    ${gia_moi}     Get thông tin bảng giá qua API                           ${id_bang_gia_AutoPricebook}        AUTOPriceSync
     Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API       ${id_hh_AUTOPriceSync1_shopee}
 
 [Shopee] Xóa hàng hóa khỏi bảng giá thiết lập với hàng hóa có liên kết với nhiều hàng hóa trên sàn
 #    [Tags]    KOL-7707    shopee     system    live   dev   quick   api     price
-    Lấy thông tin cấu hình thiết lập            shopee
-    Bật đồng bộ giá                             shopee      ${id_bang_gia_AutoPricebook}
-    Mapping hàng hóa trên sàn        AUTOPriceSync1        AUTOPriceSync
-    Mapping hàng hóa trên sàn        AUTOPriceSync2        AUTOPriceSync
-    Lấy giá của hàng hóa trên sàn tmdt          ${id_hh_AUTOPriceSync1_shopee}
-    Xóa hàng hóa khỏi bảng giá qua API          ${id_bang_gia_AutoPricebook}        ${id_hang_hoa_AUTOPriceSync}
-    Thay đổi giá bán theo VND trong bảng giá qua API      AutoPricebook      20000
-    Kiểm tra giá của hàng hóa không đồng bộ lên sàn       ${id_hh_AUTOPriceSync1_shopee}
+    Lấy thông tin cấu hình thiết lập                                        shopee
+    Bật đồng bộ giá                                                         shopee      ${id_bang_gia_AutoPricebook}
+    Mapping hàng hóa trên sàn                                               AUTOPriceSync1        AUTOPriceSync
+    Mapping hàng hóa trên sàn                                               AUTOPriceSync2        AUTOPriceSync
+    Lấy giá của hàng hóa trên sàn tmdt                                      ${id_hh_AUTOPriceSync1_shopee}
+    Xóa hàng hóa khỏi bảng giá qua API                                      ${id_bang_gia_AutoPricebook}        ${id_hang_hoa_AUTOPriceSync}
+    Thay đổi giá bán theo VND trong bảng giá qua API                        AutoPricebook      20000
+    Kiểm tra giá của hàng hóa không đồng bộ lên sàn                         ${id_hh_AUTOPriceSync1_shopee}
 
 [Shopee] Mở đồng bộ giá bán sau đó thêm hàng hóa vào bảng giá thiết lập với hàng hóa có liên kết với nhiều hàng hóa trên sàn
 #    [Tags]    KOL-7706    shopee     system    live   dev   quick   api     price
-    Xóa hàng hóa khỏi bảng giá qua API          ${id_bang_gia_AutoPricebook}        ${id_hang_hoa_AUTOPriceSync}
-    Lấy thông tin cấu hình thiết lập            shopee
-    Bật đồng bộ giá                             shopee      ${id_bang_gia_AutoPricebook}
-    Mapping hàng hóa trên sàn        AUTOPriceSync1        AUTOPriceSync
-    Mapping hàng hóa trên sàn        AUTOPriceSync2        AUTOPriceSync
-    Thay đổi giá bán theo VND trong bảng giá qua API      AutoPricebook      10000
-    Thêm mới hàng hóa vào bảng giá qua API      ${id_bang_gia_AutoPricebook}      ${id_hang_hoa_AUTOPriceSync}
-    ${gia_moi}     Get thông tin bảng giá qua API           ${id_bang_gia_AutoPricebook}        AUTOPriceSync
+    Xóa hàng hóa khỏi bảng giá qua API                                      ${id_bang_gia_AutoPricebook}        ${id_hang_hoa_AUTOPriceSync}
+    Lấy thông tin cấu hình thiết lập                                        shopee
+    Bật đồng bộ giá                                                         shopee      ${id_bang_gia_AutoPricebook}
+    Mapping hàng hóa trên sàn                                               AUTOPriceSync1        AUTOPriceSync
+    Mapping hàng hóa trên sàn                                               AUTOPriceSync2        AUTOPriceSync
+    Thay đổi giá bán theo VND trong bảng giá qua API                        AutoPricebook      10000
+    Thêm mới hàng hóa vào bảng giá qua API                                  ${id_bang_gia_AutoPricebook}      ${id_hang_hoa_AUTOPriceSync}
+    ${gia_moi}     Get thông tin bảng giá qua API                           ${id_bang_gia_AutoPricebook}        AUTOPriceSync
     Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API       ${id_hh_AUTOPriceSync1_shopee}
 
 [Shopee] Đồng bộ giá bán trên shopee với hàng hóa có liên kết với nhiều hàng hóa trên sàn
 #    [Tags]    KOL-7705    shopee     system    live   dev   quick   api     price
-    Lấy thông tin cấu hình thiết lập            shopee
-    Bật đồng bộ giá                             shopee      ${id_bang_gia_chung}
-    Mapping hàng hóa trên sàn        AUTOPriceSync1        AUTOPriceSync
-    Mapping hàng hóa trên sàn        AUTOPriceSync2        AUTOPriceSync
-    Thay đổi giá của sản phẩm        AUTOPriceSync
+    Lấy thông tin cấu hình thiết lập                                        shopee
+    Bật đồng bộ giá                                                         shopee      ${id_bang_gia_chung}
+    Mapping hàng hóa trên sàn                                               AUTOPriceSync1        AUTOPriceSync
+    Mapping hàng hóa trên sàn                                               AUTOPriceSync2        AUTOPriceSync
+    Thay đổi giá của sản phẩm                                               AUTOPriceSync
     Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API       ${id_hh_AUTOPriceSync1_shopee}
 
 [Shopee] Xóa hàng hóa khỏi bảng giá thiết lập
 #    [Tags]    KOL-7704    shopee     system    live   dev   quick   api     price
-    Lấy thông tin cấu hình thiết lập            shopee
-    Bật đồng bộ giá                             shopee      ${id_bang_gia_AutoPricebook}
-    Mapping hàng hóa trên sàn        AUTOPriceSync1        AUTOPriceSync
-    Lấy giá của hàng hóa trên sàn tmdt          ${id_hh_AUTOPriceSync1_shopee}
-    Xóa hàng hóa khỏi bảng giá qua API          ${id_bang_gia_AutoPricebook}        ${id_hang_hoa_AUTOPriceSync}
-    Thay đổi giá bán theo VND trong bảng giá qua API      AutoPricebook      20000
-    Kiểm tra giá của hàng hóa không đồng bộ lên sàn       ${id_hh_AUTOPriceSync1_shopee}
+    Lấy thông tin cấu hình thiết lập                                        shopee
+    Bật đồng bộ giá                                                         shopee      ${id_bang_gia_AutoPricebook}
+    Mapping hàng hóa trên sàn                                               AUTOPriceSync1        AUTOPriceSync
+    Lấy giá của hàng hóa trên sàn tmdt                                      ${id_hh_AUTOPriceSync1_shopee}
+    Xóa hàng hóa khỏi bảng giá qua API                                      ${id_bang_gia_AutoPricebook}        ${id_hang_hoa_AUTOPriceSync}
+    Thay đổi giá bán theo VND trong bảng giá qua API                        AutoPricebook      20000
+    Kiểm tra giá của hàng hóa không đồng bộ lên sàn                         ${id_hh_AUTOPriceSync1_shopee}
 
 [Shopee] Thêm hàng hóa vào bảng giá thiết lập
 #    [Tags]    KOL-7703    shopee     system    live   dev   quick   api     price
-    Xóa hàng hóa khỏi bảng giá qua API          ${id_bang_gia_AutoPricebook}        ${id_hang_hoa_AUTOPriceSync}
-    Lấy thông tin cấu hình thiết lập            shopee
-    Bật đồng bộ giá                             shopee      ${id_bang_gia_AutoPricebook}
-    Mapping hàng hóa trên sàn        AUTOPriceSync1        AUTOPriceSync
-    Thay đổi giá bán theo VND trong bảng giá qua API      AutoPricebook      20000
-    Thêm mới hàng hóa vào bảng giá qua API      ${id_bang_gia_AutoPricebook}      ${id_hang_hoa_AUTOPriceSync}
-    ${gia_moi}     Get thông tin bảng giá qua API           ${id_bang_gia_AutoPricebook}        AUTOPriceSync
+    Xóa hàng hóa khỏi bảng giá qua API                                      ${id_bang_gia_AutoPricebook}        ${id_hang_hoa_AUTOPriceSync}
+    Lấy thông tin cấu hình thiết lập                                        shopee
+    Bật đồng bộ giá                                                         shopee      ${id_bang_gia_AutoPricebook}
+    Mapping hàng hóa trên sàn                                               AUTOPriceSync1        AUTOPriceSync
+    Thay đổi giá bán theo VND trong bảng giá qua API                        AutoPricebook      20000
+    Thêm mới hàng hóa vào bảng giá qua API                                  ${id_bang_gia_AutoPricebook}      ${id_hang_hoa_AUTOPriceSync}
+    ${gia_moi}     Get thông tin bảng giá qua API                           ${id_bang_gia_AutoPricebook}        AUTOPriceSync
     Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API       ${id_hh_AUTOPriceSync1_shopee}
 
 [Shopee] Thay đổi bảng giá đồng bộ trên shopee
 #    [Tags]    KOL-7702    shopee     system    live   dev   quick   api     price
-    Xóa hàng hóa khỏi bảng giá qua API          ${id_bang_gia_AutoPricebook}        ${id_hang_hoa_AUTOPriceSync}
-    Lấy thông tin cấu hình thiết lập            shopee
-    Bật đồng bộ giá                             shopee      ${id_bang_gia_AutoPricebook}
-    Mapping hàng hóa trên sàn        AUTOPriceSync1        AUTOPriceSync
-    Thêm mới hàng hóa vào bảng giá qua API      ${id_bang_gia_AutoPricebook}      ${id_hang_hoa_AUTOPriceSync}
-    Thay đổi giá bán theo VND trong bảng giá qua API      AutoPricebook      20000
-    ${gia_moi}     Get thông tin bảng giá qua API           ${id_bang_gia_AutoPricebook}        AUTOPriceSync
+    Xóa hàng hóa khỏi bảng giá qua API                                      ${id_bang_gia_AutoPricebook}        ${id_hang_hoa_AUTOPriceSync}
+    Lấy thông tin cấu hình thiết lập                                        shopee
+    Bật đồng bộ giá                                                         shopee      ${id_bang_gia_AutoPricebook}
+    Mapping hàng hóa trên sàn                                               AUTOPriceSync1        AUTOPriceSync
+    Thêm mới hàng hóa vào bảng giá qua API                                  ${id_bang_gia_AutoPricebook}      ${id_hang_hoa_AUTOPriceSync}
+    Thay đổi giá bán theo VND trong bảng giá qua API                        AutoPricebook      20000
+    ${gia_moi}     Get thông tin bảng giá qua API                           ${id_bang_gia_AutoPricebook}        AUTOPriceSync
     Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API       ${id_hh_AUTOPriceSync1_shopee}
 
 *** Keywords ***

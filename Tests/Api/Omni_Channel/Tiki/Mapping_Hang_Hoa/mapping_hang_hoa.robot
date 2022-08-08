@@ -24,29 +24,29 @@ ${ten_hh_Kv_2055}            HH Auto mapping api 011
 
 [Tiki] Mapping hàng hóa không trùng SKU tại tab liên kết kênh bán
     [Tags]     KOL-2055     tiki   system    live    dev    quick   api    mapping
-    [Setup]     Kiểm tra hàng hóa KV đã được tạo                              ${ma_hh_kv_2055}        ${ten_hh_Kv_2055}
+    [Setup]     Kiểm tra hàng hóa KV đã được tạo                        ${ma_hh_kv_2055}        ${ten_hh_Kv_2055}
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                    ${sku_sp_san_2055}
-    API Mapping hàng hóa tại tab liên kết kênh bán Tiki                      ${ma_hh_kv_2055}        ${sku_sp_san_2055}
-    API GET thông tin hàng hóa trên sàn Tiki              ${tiki_shop}            ${sku_sp_san_2055}
+    API Mapping hàng hóa tại tab liên kết kênh bán Tiki                 ${ma_hh_kv_2055}        ${sku_sp_san_2055}
+    API GET thông tin hàng hóa trên sàn Tiki                            ${tiki_shop}            ${sku_sp_san_2055}
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết      ${sku_sp_san_2055}      ${ma_hh_kv_2055}
     [Teardown]     Xóa mapping HH Tiki bằng sản phẩm trên sàn           ${tiki_shop}            ${sku_sp_san_2055}
 
 [tiki] Xoá hàng hoá KV có liên kết với sàn TMĐT
     [Tags]     KOL-2041     tiki   system    live    dev    quick   api    mapping
-    [Setup]    Kiểm tra hàng hóa KV đã được tạo                    auto2041APITIKI     HH KV tIKI 2041 Xóa hh KV có lk sàn
+    [Setup]    Kiểm tra hàng hóa KV đã được tạo                         auto2041APITIKI     HH KV tIKI 2041 Xóa hh KV có lk sàn
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                    ${sku_sp_san_2055}
-    API Mapping hàng hóa tại tab liên kết kênh bán Tiki      auto2041APITIKI    ${sku_sp_san_2055}
-    delete product thr api                                   auto2041APITIKI
-    Kiểm tra chưa có liên kết hh đối với sp trên sàn            ${sku_sp_san_2055}
+    API Mapping hàng hóa tại tab liên kết kênh bán Tiki                 auto2041APITIKI    ${sku_sp_san_2055}
+    delete product thr api                                              auto2041APITIKI
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                    ${sku_sp_san_2055}
 
 [Tiki] Thêm hàng hoá trên popup Danh sách hàng liên kết
     [Tags]       KOL-2054       tiki   system    live    dev    quick   api    mapping
-    [Setup]    run keyword and ignore error             Delete product thr API              AT2054themHH334TIKI
-    Kiểm tra chưa có liên kết hh đối với sp trên sàn                                        TMDT02
-    Tạo hàng hoá KV trên trang Danh mục qua API                         AT2054themHH334TIKI      HH KV TIKI 2054 thêm HH trên pp DSLK    auto_test   66000    50000    9000
-    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Tiki            TMDT02         AT2054themHH334TIKI
-    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết      TMDT02         AT2054themHH334TIKI
-    [Teardown]     run keyword and ignore error             Delete product thr API              AT2054themHH334TIKI
+    [Setup]    run keyword and ignore error        Delete product thr API       AT2054themHH334TIKI
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                            TMDT02
+    Tạo hàng hoá KV trên trang Danh mục qua API                                 AT2054themHH334TIKI      HH KV TIKI 2054 thêm HH trên pp DSLK    auto_test   66000    50000    9000
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Tiki                      TMDT02         AT2054themHH334TIKI
+    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết              TMDT02         AT2054themHH334TIKI
+    [Teardown]     run keyword and ignore error    Delete product thr API       AT2054themHH334TIKI
 
 *** Keywords ***
 Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết
