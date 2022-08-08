@@ -1,6 +1,6 @@
 *** Variables ***
 ${browser}                  headlesschrome
-${web_url}                  https://xteamtestauto01.kiotviet.vn/man/#/
+${web_url}                  https://testz29.kiotviet.vn/man/#/
 ${retry}                    4
 ${retry_interval}           25s
 

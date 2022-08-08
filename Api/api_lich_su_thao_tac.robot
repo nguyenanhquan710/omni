@@ -1,10 +1,16 @@
 *** Settings ***
+Resource          ../Common/Lib/common_keywords.robot
 Resource          api_access.robot
 Library           StringFormat
 Library           DateTime
 
 *** Variables ***
 *** Keywords ***
+Kiểm tra nội dung lịch sử thao tác
+    [Arguments]     @{message}
+    ${resp}    Lấy nội dung Lịch sử thao tác trang 1 qua API
+    should contains     ${resp.text}    @{message}
+
 Lấy nội dung Lịch sử thao tác trang 1 qua API
 #    [Arguments]
     ${today}    get current date    result_format=%Y-%m-%d

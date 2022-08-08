@@ -116,18 +116,18 @@ ${id_bang_gia_chung}            0
     Tùy chỉnh đồng bộ mapping hàng hóa                              Shopee              auto_mapping_product=${True}
     Kiểm tra hàng hóa đã mapping qua API                            ${SKU_ma_hh_san_KV}    ${SKU_ma_hh_san_KV}
     Kiểm tra không đồng bộ tồn KV lên sàn                   ${SKU_ma_hh_san_KV}      ${SKU_ma_hh_san_KV}
-    Kiểm tra lịch sử thao tác không có nội dung đồng bộ    Đồng bộ thông tin số lượng hàng hóa sẵn bán: Shopee shop: kiotviet_test2021
+    Kiểm tra lịch sử thao tác không có nội dung đồng bộ    Đồng bộ thông tin số lượng hàng hóa sẵn bán: Shopee shop: ${shopee_shop}
      ...    Số lượng sẵn bán: = Tồn kho - ${SKU_ma_hh_san_KV} thành công
 
 [Shopee] Kiểm tra Không đồng bộ tồn kho với hàng dịch vụ
     [Documentation]     1: Hàng hóa mã B1 là hàng dịch vụ  trên KV2: Liên kết hàng hóa với hàng trùng mã trên sàn3: Kiểm tra đồng bộ tồn kho hàng hóa
-#    [Tags]     KOL-10177 shopee    system    live   dev     api    inventory
+    [Tags]     KOL-10177 shopee    system    live   dev     api    inventory
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                        10177SHOPEEaddService
     Kiểm tra HH dịch vụ đã được tạo                                     10177SHOPEEaddService     shopee đồng bộ tồn kho với hàng dịch vụ 10177
+    Lấy thông tin cấu hình thiết lập                               shopee
     Tùy chỉnh đồng bộ mapping hàng hóa                              Shopee              auto_mapping_product=${True}
-    Kiểm tra hàng hóa đã mapping qua API                            ${SKU_ma_hh_san_KV}    ${SKU_ma_hh_san_KV}
-    Thay đổi tồn của sản phẩm                               ${SKU_ma_hh_san_KV}
-    Kiểm tra không đồng bộ tồn KV lên sàn                   ${SKU_ma_hh_san_KV}      ${SKU_ma_hh_san_KV}
+    Kiểm tra hàng hóa đã mapping qua API                            10177SHOPEEaddService    10177SHOPEEaddService
+    Kiểm tra không đồng bộ tồn KV lên sàn                           10177SHOPEEaddService       10177SHOPEEaddService
 
 [Shopee] Kiểm tra đồng bộ tồn kho hàng hóa = cách thay đổi công thức đồng bộ số lượng bán
     [Tags]     KOL-10173    shopee    system    live   dev     api    inventory
@@ -160,10 +160,17 @@ ${id_bang_gia_chung}            0
     Kiểm tra đồng bộ tồn kho trên Shopee thông qua API      ${ma_sp_kv1_10175}        ${ton_kho}
     Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi    Shopee         auto_delete_mapping_product=${False}
 
+[Shopee] Kiểm tra đồng bộ tồn kho hàng hóa bằng cách import hàng hóa
+    [Documentation]    1: Chuẩn bị 1 file hàng hóa có các mã hàng trùng với sku trên sàn Shopee
+    ...     2: Bật tính năng tự động map trùng sku ->    3:Danh mục hàng hóa =>  Import hàng hóa vào KV + cập nhật tồn kho " Có "
+    ...     EXPECT: Đồng bộ đúng tồn kho lên sàn - Lịch sử thao tác đồng bộ
+    [Tags]     KOL-101754   shopee    system    live   dev     api    inventory
+#    Kiểm tra chưa có liên kết hh đối với sp trên sàn                        SP9555559057
+
 *** Keywords ***
 Kiểm tra HH dịch vụ đã được tạo
     [Arguments]     ${ma_hh_service}    ${ten_hh_service}         ${nhom_hh}=auto_test
-    ${get_pr_id_1}    Get product ID    ${ma_hh_combo}
+    ${get_pr_id_1}    Get product ID    ${ma_hh_service}
     run keyword if    '${get_pr_id_1}'=='0'    add service     ${ma_hh_service}    ${ten_hh_service}    ${ten_nhom}    100000    50000
 
 Kiểm tra lịch sử thao tác không có nội dung đồng bộ
