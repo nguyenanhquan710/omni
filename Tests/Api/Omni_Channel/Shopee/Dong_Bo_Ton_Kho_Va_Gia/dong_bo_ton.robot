@@ -160,14 +160,29 @@ ${id_bang_gia_chung}            0
     Kiểm tra đồng bộ tồn kho trên Shopee thông qua API      ${ma_sp_kv1_10175}        ${ton_kho}
     Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi    Shopee         auto_delete_mapping_product=${False}
 
-[Shopee] Kiểm tra đồng bộ tồn kho hàng hóa bằng cách import hàng hóa
-    [Documentation]    1: Chuẩn bị 1 file hàng hóa có các mã hàng trùng với sku trên sàn Shopee
-    ...     2: Bật tính năng tự động map trùng sku ->    3:Danh mục hàng hóa =>  Import hàng hóa vào KV + cập nhật tồn kho " Có "
-    ...     EXPECT: Đồng bộ đúng tồn kho lên sàn - Lịch sử thao tác đồng bộ
-    [Tags]     KOL-101754   shopee    system    live   dev     api    inventory
+[Shopee] Kiểm tra đồng bộ tồn kho và giá bán khi update hàng hóa tại chi nhánh khác chi nhánh chọn đồng bộ
+    [Documentation]    1: Chọn bảng giá đồng bộ : Bảng giá Shopee áp dụng trên toàn chi nhánh  , chi nhánh đồng bộ là : cn1
+    ...      2: Hàng hóa A có tồn 10, giá 10k thuộc bảng giá Shopee đang liên kết với hàng hóa trên sàn
+    ...     3: Tại CN2 => Update tồn kho = 11 và giá bán = 12k          4: Kiểm tra đồng bộ tồn, giá lên sàn
+    ...    EXPECT:  -Không đồng bộ tồn kho = 11 lên sàn + không có LSTT đồng bộ tồn kho
+     ...            -Đồng bộ giá bán = 12k lên sàn  và có LSTT đồng bộ thành công
+    [Tags]     KOL-10182   shopee    system    live   dev     api    inventory
 #    Kiểm tra chưa có liên kết hh đối với sp trên sàn                        SP9555559057
-
+    ${ten_chi_nhanh}     set variable if     '${RETAILER_NAME}'=='autotmdt01'      autotmdt01     Chi nhánh trung tâm
+    Kiểm tra bảng giá đã tạo theo chi nhánh       AutoPricebook      ${ten_chi_nhanh}
+    Lấy thông tin cấu hình thiết lập            shopee
+    Bật đồng bộ giá                             shopee      ${id_bang_gia_AutoPricebook}
+    Bật đồng bộ tồn                             shopee
 *** Keywords ***
+Kiểm tra bảng giá đã tạo theo chi nhánh
+    [Arguments]     ${ten_bang_gia}     ${branch_name}
+    ${brch_name_1}    get current branch name
+    ${brch_id}      Get BranchID by BranchName    ${branch_name}
+    run keyword if     '${brch_id}'=='0'     create new branch     ${branch_name}    1A - Yết Kiêu
+    ...     Quận Hoàn Kiếm     phường Trần Hưng Đạo      0145789635
+    ${check_id}     hanghoa.get id của bảng giá qua api      ${ten_bang_gia}
+    run keyword if     '${check_id}'=='0'    Tạo bảng giá theo tên chi nhánh qua API     ${ten_bang_gia}     ${branch_name}
+
 Kiểm tra HH dịch vụ đã được tạo
     [Arguments]     ${ma_hh_service}    ${ten_hh_service}         ${nhom_hh}=auto_test
     ${get_pr_id_1}    Get product ID    ${ma_hh_service}
