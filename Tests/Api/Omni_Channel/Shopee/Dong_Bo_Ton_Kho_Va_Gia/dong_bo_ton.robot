@@ -151,13 +151,13 @@ ${id_bang_gia_chung}            0
     Xoá hàng hoá KV qua API                              ${ma_sp_kv_10175}
     Tạo hàng hoá KV trên trang Danh mục qua API          ${ma_sp_kv_10175}      ${ten_sp_kv}    ${ten_nhom}     10000      5000      10
     Kiểm tra hàng hóa đã mapping qua API                 ${ma_sp_kv_10175}      ${ma_sp_kv_10175}
-    Lấy thông tin cấu hình thiết lập            shopee
+    Lấy thông tin cấu hình thiết lập                     shopee
     Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi    Shopee         auto_delete_mapping_product=${True}
-    Xoá hàng hoá KV qua API                             ${ma_sp_kv1_10175}
-    Cập nhật mã hàng hóa qua API      ${ma_sp_kv_10175}     pro     ${ma_sp_kv1_10175}
-    Kiểm tra hàng hóa đã mapping qua API                ${ma_sp_kv1_10175}      ${ma_sp_kv1_10175}
-    Lấy thông tin tồn kho hh KV                 ${ma_sp_kv1_10175}
-    Kiểm tra đồng bộ tồn kho trên Shopee thông qua API      ${ma_sp_kv1_10175}        ${ton_kho}
+    Xoá hàng hoá KV qua API                              ${ma_sp_kv1_10175}
+    Cập nhật mã hàng hóa qua API                         ${ma_sp_kv_10175}     pro     ${ma_sp_kv1_10175}
+    Kiểm tra hàng hóa đã mapping qua API                 ${ma_sp_kv1_10175}            ${ma_sp_kv1_10175}
+    Lấy thông tin tồn kho hh KV                         ${ma_sp_kv1_10175}
+    Kiểm tra đồng bộ tồn kho trên Shopee thông qua API      ${ma_sp_kv1_10175}         ${ton_kho}
     Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi    Shopee         auto_delete_mapping_product=${False}
 
 [Shopee] Kiểm tra đồng bộ tồn kho và giá bán khi update hàng hóa tại chi nhánh khác chi nhánh chọn đồng bộ
@@ -167,11 +167,10 @@ ${id_bang_gia_chung}            0
     ...    EXPECT:  -Không đồng bộ tồn kho = 11 lên sàn + không có LSTT đồng bộ tồn kho
      ...            -Đồng bộ giá bán = 12k lên sàn  và có LSTT đồng bộ thành công
     [Tags]     KOL-10182   shopee    system    live   dev     api    inventory
-#    Kiểm tra chưa có liên kết hh đối với sp trên sàn                        SP9555559057
     ${ten_chi_nhanh}     set variable if     '${RETAILER_NAME}'=='autotmdt01'      autotmdt01     Chi nhánh trung tâm
     Kiểm tra bảng giá đã tạo theo chi nhánh       AutoPricebook      ${ten_chi_nhanh}
     Lấy thông tin cấu hình thiết lập            shopee
-    Bật đồng bộ giá                             shopee      ${id_bang_gia_AutoPricebook}
+    Bật đồng bộ giá                             shopee      0
     Bật đồng bộ tồn                             shopee
 *** Keywords ***
 Kiểm tra bảng giá đã tạo theo chi nhánh
