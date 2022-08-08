@@ -77,16 +77,17 @@ ${id_bang_gia_chung}            0
                 ...     EXPECT: Chia lại tồn kho, Lịch sử thao tác đồng bộ
     [Tags]    KOL-10180    shopee    system    live   dev     api    inventory
     #do độ phức tạp khi liên kết 1 -n nên chỉ mapping và tính đồng bộ tồn với 2 hh trên sàn - 1 hh KV
-    Kiểm tra hàng hóa KV đã được tạo                                        shopee10180inven147             đồng bộ tồn shopee bằng xóa HH 78           ton=88
-    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết          inventory10180as                shopee10180inven147
-    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết          iven47863shopee10180            shopee10180inven147
-    Lấy thông tin tồn kho hh KV                                             shopee10180inven147
-    Tính số lượng tồn khi liên kết 1 hh KV và 2 hh sàn                      ${ton_kho}
+    Kiểm tra hàng hóa KV đã được tạo                                                    shopee10180inven147             đồng bộ tồn shopee bằng xóa HH 78
+    Thay đổi tồn của sản phẩm                                                           shopee10180inven147             88
+    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                      inventory10180as                shopee10180inven147
+    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                      iven47863shopee10180            shopee10180inven147
+    Lấy thông tin tồn kho hh KV                                                         shopee10180inven147
+    Tính số lượng tồn khi liên kết 1 hh KV và 2 hh sàn                                  ${ton_kho}
     #đảm bảo tồn đã chia đều cho 2 hh liên kết với KV
-    Kiểm tra đồng bộ Tồn trên Shopee với liên kết 1 vs N khi mapping trùng SKU                              inventory10180as
-    Kiểm tra đồng bộ Tồn trên Shopee với liên kết 1 vs N khi mapping trùng SKU                              iven47863shopee10180
-    Xóa mapping HH Shopee bằng sản phẩm trên sàn                                    ${shopee_shop}          inventory10180as
-    Kiểm tra đồng bộ tồn kho trên Shopee thông qua API                                            iven47863shopee10180      88
+    Kiểm tra đồng bộ Tồn trên Shopee với liên kết 1 vs N khi mapping trùng SKU          inventory10180as
+    Kiểm tra đồng bộ Tồn trên Shopee với liên kết 1 vs N khi mapping trùng SKU          iven47863shopee10180
+    Xóa mapping HH Shopee bằng sản phẩm trên sàn                                        ${shopee_shop}                  inventory10180as
+    Kiểm tra đồng bộ tồn kho trên Shopee thông qua API                                  iven47863shopee10180            88
 
 [Shopee] Kiểm tra đồng bộ tồn kho khi tắt tính năng đồng bộ tồn
     [Tags]    KOL-10178    shopee    system    live   dev     api    inventory
@@ -265,14 +266,15 @@ Kiểm tra đồng bộ Tồn trên Shopee với liên kết 1 vs N khi mapping 
     [Arguments]      ${ma_sku_shopee}
     ${resp}    API GET thông tin hàng hóa trên sàn Shopee     ${shopee_shop}    ${ma_sku_shopee}
     @{item_id}    get value from json     ${resp.json()}    $.Data..ItemId
+    ${fail_retry}   evaluate    ${retry}-1
     FOR    ${item}    IN     @{item_id}
-        FOR    ${i}    IN RANGE     10    #${retry}
+        FOR    ${i}    IN RANGE     ${retry}
             ${response}     Get item information via shopee api     ${item}
             log     ${response.json()['item']['stock']}
             ${check}    run keyword and return status     list should contain value    ${sl_ton}    ${response.json()['item']['stock']}
-            run keyword if    '${check}'=='False'    sleep      15    #${retry_interval}
+            run keyword if    '${check}'=='False'    sleep       ${retry_interval}
             exit for loop if     ${check}
-            run keyword if     '${i}'=='9'    fail    chưa đồng bộ tồn "${sl_ton} not contain ${response.json()['item']['stock']}"
+            run keyword if     '${i}'=='${fail_retry}'    fail    chưa đồng bộ tồn "${sl_ton} not contain ${response.json()['item']['stock']}"
         END
     END
 
