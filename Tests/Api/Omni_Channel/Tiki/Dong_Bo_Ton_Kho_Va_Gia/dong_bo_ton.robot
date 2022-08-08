@@ -22,7 +22,7 @@ ${ten_nhom}                 auto_test
     Mapping hàng hóa trên sàn                                       ${ma_sku_tiki}  ${ma_sp_kv}
     Lấy item id của sản phẩm                                        ${tiki_shop}   ${ma_sp_kv}
     Thay đổi tồn của sản phẩm                                       ${ma_sp_kv}
-    Kiểm tra đồng bộ tồn kho trên Tiki thông qua API                ${item_id}     ${ton_moi}
+    Kiểm tra đồng bộ tồn kho trên Tiki thông qua API                ${ma_sku_tiki}     ${ton_moi}
 
 [Tiki] Kiểm tra đồng bộ tồn kho Tiki sau khi thực hiện liên kết hàng hóa
     [Tags]    KOL-10282   tiki      system   live    dev    quick   api    inventory
@@ -102,7 +102,7 @@ Kiểm tra đồng bộ tồn kho trên Tiki thông qua API
 
 Kiểm tra đồng bộ tồn kho trên Tiki
     [Arguments]     ${ma_sku_tiki}     ${ton}
-    ${item_id}  Get item id in Tiki by product code thr API     ${tiki_shop}   ${ma_sku_tiki}
+    ${item_id}  Get item id in Tiki by product SKU in tiki shop thr API     ${tiki_shop}   ${ma_sku_tiki}
     ${response}     Get item information via Tiki api           ${item_id}
     log    ${response.json()}
     should be equal as numbers     ${response.json()['inventory']['warehouse_stocks'][0]['quantity_available']}   ${ton}

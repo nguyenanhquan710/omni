@@ -165,7 +165,7 @@ ${id_bang_gia_chung}            0
     [Documentation]    1: Chuẩn bị 1 file hàng hóa có các mã hàng trùng với sku trên sàn Shopee
     ...     2: Bật tính năng tự động map trùng sku ->    3:Danh mục hàng hóa =>  Import hàng hóa vào KV + cập nhật tồn kho " Có "
     ...     EXPECT: Đồng bộ đúng tồn kho lên sàn - Lịch sử thao tác đồng bộ
-    [Tags]     KOL-101754   shopee    system    live   dev     api    inventory
+#    [Tags]     KOL-101754   shopee    system    live   dev     api    inventory
 #    Kiểm tra chưa có liên kết hh đối với sp trên sàn                        SP9555559057
 
 *** Keywords ***
