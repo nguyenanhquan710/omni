@@ -2495,5 +2495,5 @@ Lấy thông tin khách hàng đặt qua API
 
 Lấy id hàng hóa trên KV
     [Arguments]    ${input_product}
-    ${get_prd_id}   Get product id thr API      ${input_product}
-    [Return]    ${get_prd_id}
+    ${id_sp_KV}   Get product id thr API      ${input_product}
+    set test variable    ${id_sp_KV}    ${id_sp_KV}
