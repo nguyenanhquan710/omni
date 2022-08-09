@@ -6,8 +6,12 @@ Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource    ../../../../Omni_Channel/Shopee/Hang_Hoa/Dong_Bo_Ton_Kho_Va_Gia/dong_bo_ton_kho_va_gia_kw.robot
 Suite Setup        Login qua API
 Test Setup         Kiểm tra bảng giá đã được tạo     AutoPricebook
+
 *** Variables ***
 ${id_bang_gia_chung}            0
+${ma_sp_kv}                 AUTOPriceSync
+${sp_shopee_1}              AUTOPriceSync1
+${sp_shopee_2}              AUTOPriceSync2
 
 *** Test Cases ***
 [Shopee] Đồng bộ giá bán trên shopee
@@ -118,6 +122,7 @@ ${id_bang_gia_chung}            0
     Thay đổi giá bán theo VND trong bảng giá qua API                        AutoPricebook         20000      ${pricebook_id}
     ${gia_moi}     Get thông tin bảng giá qua API                           ${pricebook_id}       ${ma_sp_kv}
     ${id_sp_shopee}     Get id hàng hóa trên shopee                         ${sp_shopee_1}
+#    Kiểm tra Lịch sử đồng bộ                                                Kiểm tra nội dung đồng bộ trên lịch sử thao tác thành công
     Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API       ${id_sp_shopee}
 
 *** Keywords ***
@@ -163,3 +168,16 @@ Get id hàng hóa trên shopee
     ${res}     api_shopee.api get thông tin hàng hóa trên sàn shopee    ${shopee_shop}     ${sku_sp_san}
     ${get_item_id}      get value from json    ${res.json()}    $.Data..ItemId
     [Return]    ${get_item_id}[0]
+
+Kiểm tra Lịch sử đồng bộ
+    [Arguments]     @{noi_dung}
+    run keyword and warn on failure     Kiểm tra nội dung đồng bộ trên lịch sử thao tác    @{noi_dung}
+
+Kiểm tra nội dung đồng bộ trên lịch sử thao tác
+    [Arguments]    @{noi_dung}
+    FOR     ${i}    IN RANGE     ${retry}
+        ${check}    run keyword and return status     Kiểm tra nội dung lịch sử thao tác     @{noi_dung}
+        exit for loop if     ${check}
+        run keyword if     '${check}'=='False'    sleep     ${retry_interval}
+        run keyword if          '${i}'=='3'    FAIL     ${TEST_TAGS} Lịch sử thao tác không có nội dung ${noi_dung}
+    END

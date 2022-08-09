@@ -2,6 +2,7 @@
 Resource    ../../../../../Api/import.robot
 Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Suite Setup        Login qua API
+Test Setup         Kiểm tra bảng giá đã được tạo     AutoPricebook
 
 *** Variables ***
 ${ma_sku_tiki}       TIKI002
@@ -15,14 +16,26 @@ ${ten_nhom}           auto_test
 
 *** Test Cases ***
 [Tiki] Đồng bộ giá bán trên Tiki
-    [Tags]   KOL-1632    tiki    smoke    live      dev    quick   api    price
+    [Tags]   KOL-1632   omni     tiki    smoke    live      dev    quick   api    price
     [Setup]    Kiểm tra hàng hóa KV đã được tạo                     ${ma_sp_kv}         ${ten_sp_kv}
-    Lấy thông tin cấu hình thiết lập            tiki
-    Bật đồng bộ giá                             tiki
-    Mapping hàng hóa trên sàn                   ${ma_sku_tiki}  ${ma_sp_kv}
-    Lấy item id của sản phẩm                    ${tiki_shop}   ${ma_sp_kv}
-    Thay đổi giá của sản phẩm                   ${ma_sp_kv}
+    Lấy thông tin cấu hình thiết lập                        tiki
+    Bật đồng bộ giá                                         tiki
+    Mapping hàng hóa trên sàn                               ${ma_sku_tiki}  ${ma_sp_kv}
+    ${id_sp_tiki}    Lấy item id của sản phẩm trên tiki     ${tiki_shop}    ${ma_sp_kv}
+    Thay đổi giá của sản phẩm                               ${ma_sp_kv}
     Kiểm tra đồng bộ giá trên Tiki thông qua API
+
+[Tiki] Xóa hàng hóa khỏi bảng giá thiết lập
+    [Tags]   KOL-7696   omni     tiki    smoke    live      dev    quick   api    price
+    ${pricebook_id}    Get price book id                    AutoPricebook
+    Lấy thông tin cấu hình thiết lập                        tiki
+    Bật đồng bộ giá                                         tiki            ${pricebook_id}
+    Mapping hàng hóa trên sàn                               ${ma_sku_tiki}  ${ma_sp_kv}
+    ${id_sp_tiki}    Lấy item id của sản phẩm trên tiki     ${tiki_shop}    ${ma_sp_kv}
+    Lấy giá của hàng hóa trên sàn tmdt                      ${id_sp_tiki}
+
+
+
 
 *** Keywords ***
 Login qua API
@@ -41,10 +54,10 @@ Thay đổi giá của sản phẩm
     set test variable           ${gia_moi}     ${gia_moi}
     Update product thr API      none  ${ma_sp_kv}  none  ${gia_moi}  none
 
-Lấy item id của sản phẩm
+Lấy item id của sản phẩm trên tiki
     [Arguments]    ${tiki_shop}   ${ma_sp_kv}
     ${item_id}  Get item id in Tiki by product code thr API     ${tiki_shop}   ${ma_sp_kv}
-    set test variable    ${item_id}             ${item_id}
+    [Return]    ${item_id}
 
 Kiểm tra đồng bộ giá trên Tiki thông qua API
     wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ giá trên Tiki
@@ -59,3 +72,8 @@ Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết
     ${resp}    API GET thông tin hàng hóa trên sàn Tiki                        ${tiki_shop}       ${sku_sp_san}
     ${check}    run keyword and return status      should contain              ${resp.text}         KvProductSku":"${ma_hh_kv}"
     wait until keyword succeeds    10x   25S         should contain            ${resp.text}         KvProductSku":"${ma_hh_kv}"
+
+Lấy giá của hàng hóa trên sàn tmdt
+    [Arguments]     ${id_hang_hoa}
+    ${response}     Get item information via tiki api     ${id_hang_hoa}
+    set test variable    ${gia_cu}     ${response.json()['price']}
