@@ -146,20 +146,35 @@ ${id_bang_gia_chung}            0
     [Documentation]    Bật tự động xóa liên kết khi mã hàng thay đổi. Hàng hóa A1 đang liên kết với hàng hóa A1 trên sàn
        ...             Update mã hàng A1 thành B1 cũng trùng với hàng hóa trên sàn shopee
        ...            Expected Result: Tự động xóa mapping hàng hóa A1 với hàng A1 và mapping với hàng A2 . Đồng bộ tồn kho lên sàn
-    Lấy thông tin cấu hình thiết lập                                        shopee
-    Bật đồng bộ tồn                                                         shopee      1
-    Tùy chỉnh đồng bộ mapping hàng hóa                                      Shopee             auto_mapping_product=${True}
-    Xoá hàng hoá KV qua API                                                 ${ma_sp_kv_10175}
-    Tạo hàng hoá KV trên trang Danh mục qua API                             ${ma_sp_kv_10175}      ${ten_sp_kv}    ${ten_nhom}     10000      5000      10
-    Kiểm tra hàng hóa đã mapping qua API                                    ${ma_sp_kv_10175}      ${ma_sp_kv_10175}
-    Lấy thông tin cấu hình thiết lập                                        shopee
-    Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi                Shopee         auto_delete_mapping_product=${True}
-    Xoá hàng hoá KV qua API                                                 ${ma_sp_kv1_10175}
-    Cập nhật mã hàng hóa qua API                                            ${ma_sp_kv_10175}     pro     ${ma_sp_kv1_10175}
-    Kiểm tra hàng hóa đã mapping qua API                                    ${ma_sp_kv1_10175}      ${ma_sp_kv1_10175}
-    Lấy thông tin tồn kho hh KV                                             ${ma_sp_kv1_10175}
-    Kiểm tra đồng bộ tồn kho trên Shopee thông qua API                      ${ma_sp_kv1_10175}        ${ton_kho}
-    Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi                Shopee         auto_delete_mapping_product=${False}
+    Lấy thông tin cấu hình thiết lập            shopee
+    Bật đồng bộ tồn                             shopee      1
+    Tùy chỉnh đồng bộ mapping hàng hóa                   Shopee             auto_mapping_product=${True}
+    Xoá hàng hoá KV qua API                              ${ma_sp_kv_10175}
+    Tạo hàng hoá KV trên trang Danh mục qua API          ${ma_sp_kv_10175}      ${ten_sp_kv}    ${ten_nhom}     10000      5000      10
+    Kiểm tra hàng hóa đã mapping qua API                 ${ma_sp_kv_10175}      ${ma_sp_kv_10175}
+    Lấy thông tin cấu hình thiết lập                     shopee
+    Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi    Shopee         auto_delete_mapping_product=${True}
+    Xoá hàng hoá KV qua API                              ${ma_sp_kv1_10175}
+    Cập nhật mã hàng hóa qua API                         ${ma_sp_kv_10175}     pro     ${ma_sp_kv1_10175}
+    Kiểm tra hàng hóa đã mapping qua API                 ${ma_sp_kv1_10175}            ${ma_sp_kv1_10175}
+    Lấy thông tin tồn kho hh KV                         ${ma_sp_kv1_10175}
+    Kiểm tra đồng bộ tồn kho trên Shopee thông qua API      ${ma_sp_kv1_10175}         ${ton_kho}
+    Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi    Shopee         auto_delete_mapping_product=${False}
+
+[Shopee] Kiểm tra đồng bộ tồn kho và giá bán khi update hàng hóa tại chi nhánh khác chi nhánh chọn đồng bộ
+    [Documentation]    1: Chọn bảng giá đồng bộ : Bảng giá Shopee áp dụng trên toàn chi nhánh  , chi nhánh đồng bộ là : cn1
+    ...      2: Hàng hóa A có tồn 10, giá 10k thuộc bảng giá Shopee đang liên kết với hàng hóa trên sàn
+    ...     3: Tại CN2 => Update tồn kho = 11 và giá bán = 12k          4: Kiểm tra đồng bộ tồn, giá lên sàn
+    ...    EXPECT:  -Không đồng bộ tồn kho = 11 lên sàn + không có LSTT đồng bộ tồn kho
+     ...            -Đồng bộ giá bán = 12k lên sàn  và có LSTT đồng bộ thành công
+#    [Tags]     KOL-10182   shopee    system    live   dev     api    inventory
+    ${ten_chi_nhanh}     set variable if     '${RETAILER_NAME}'=='autotmdt01'      autotmdt01     Chi nhánh A
+    ${brch_id}      Get BranchID by BranchName    ${ten_chi_nhanh}
+    ${id_bang_gia}    get id của bảng giá qua api      AutoPricebook
+    Kiểm tra bảng giá đã tạo theo chi nhánh       AutoPricebook      ${ten_chi_nhanh}
+    Lấy thông tin cấu hình thiết lập            shopee      branch=${brch_id}
+    Bật đồng bộ giá                             shopee      ${id_bang_gia}     branch=${brch_id}
+#    Bật đồng bộ tồn                             shopee      branch=${brch_id}
 
 [Shopee] Kiểm tra đồng bộ tồn kho hàng hóa bằng cách import hàng hóa
     [Documentation]    1: Chuẩn bị 1 file hàng hóa có các mã hàng trùng với sku trên sàn Shopee
@@ -169,6 +184,15 @@ ${id_bang_gia_chung}            0
 #    Kiểm tra chưa có liên kết hh đối với sp trên sàn                        SP9555559057
 
 *** Keywords ***
+Kiểm tra bảng giá đã tạo theo chi nhánh
+    [Arguments]     ${ten_bang_gia}     ${branch_name}
+    ${brch_name_1}    get current branch name
+    ${brch_id}      Get BranchID by BranchName    ${branch_name}
+    run keyword if     '${brch_id}'=='0'     create new branch     ${branch_name}    1A - Yết Kiêu
+    ...     Quận Hoàn Kiếm     phường Trần Hưng Đạo      0145789635
+    ${check_id}     hanghoa.get id của bảng giá qua api      ${ten_bang_gia}
+    run keyword if     '${check_id}'=='0'    Tạo bảng giá theo tên chi nhánh qua API     ${ten_bang_gia}     ${branch_name}
+
 Kiểm tra HH dịch vụ đã được tạo
     [Arguments]     ${ma_hh_service}    ${ten_hh_service}         ${nhom_hh}=auto_test
     ${get_pr_id_1}    Get product ID    ${ma_hh_service}
