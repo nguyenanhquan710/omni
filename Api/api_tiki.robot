@@ -18,8 +18,8 @@ Lấy thông tin tồn kho của sp trên sàn Tiki
     ${parent_item_id}    get value from json     ${resp1.json()}    $.Data..ParentItemId
     ${item_id}     get value from json     ${resp1.json()}     $.Data..ItemId
     ${response}     Get item information via tiki api      ${item_id}[0]
-    log    ${response.json()['data']['skus'][0]['quantity']}
-    ${ton_sp_san}    set variable     ${response.json()['data']['skus'][0]['quantity']}
+    log    ${response.json()['inventory']['warehouse_stocks'][0]['quantity_available']}
+    ${ton_sp_san}    set variable     ${response.json()['inventory']['warehouse_stocks'][0]['quantity_available']}
     [Return]     ${ton_sp_san}
 
 Get tiki channel id thr API

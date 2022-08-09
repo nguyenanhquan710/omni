@@ -83,6 +83,21 @@ ${ten_nhom}                 auto_test
     ...                                                                         Bảng giá bán - MATCAMBIEN thành công: Giá bán: 100,000
     Kiểm tra không đồng bộ tồn KV lên sàn                                       MATCAMBIEN       MATCAMBIEN
 
+[Tiki] Kiểm tra đồng bộ tồn kho với hàng Combo
+    [Documentation]     1: 1: Hàng hóa mã A1 là hàng combo trên KV
+    ...                 2: Liên kết hàng hóa với hàng trùng mã trên sàn             3: Kiểm tra đồng bộ tồn kho hàng hóa
+    ...                 -không đồng bộ tồn kho lên sàn với hàng combo            -Không có lịch sử thao tác đồng bộ
+#    [Tags]     KOL-10287    tiki     quick        system    live    dev   api    inventory
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                        combo10287
+    Kiểm tra hàng hóa KV đã được tạo                                        TP01macombo10287                hàng thành phần 01 combo10287
+    Kiểm tra hàng hóa KV đã được tạo                                        TP02macombo10287                hàng thành phần 02 combo10287
+    Lấy thông tin cấu hình thiết lập                                        tiki
+    Kiểm tra hàng combo đã được tạo                                         combo10270                      KT Đồng bộ tồn kho tiki combo10287       TP01macombo10287        TP02macombo10287
+    Tùy chỉnh đồng bộ mapping hàng hóa                                      tiki              auto_mapping_product=${True}
+    Kiểm tra hàng hóa đã mapping                                            combo10287         combo10287
+    Kiểm tra Lịch sử đồng bộ                         #Đồng bộ thông tin giá bán hàng hóa: Lazada shop: huyenbeory@gmail.com, Bảng giá bán:
+    ...                                                                     Bảng giá bán - 10287 thành công: Giá bán: 100,000
+    Kiểm tra không đồng bộ tồn KV lên sàn                                   combo10287                     combo10287
 *** Keywords ***
 Kiểm tra Lịch sử đồng bộ
     [Arguments]     @{noi_dung}
@@ -174,7 +189,7 @@ Kiểm tra đồng bộ tồn kho trên tiki theo công thức tồn kho trừ �
    ${ton_tru_dat}   evaluate  ${ton_kho}-${KH_dat}
    ${item_id}  Get item id in Tiki by product code thr API     ${tiki_shop}   ${ma_sp_kv}
    ${response}     Get item information via tiki api           ${item_id}
-   log  ${response.json()['inventory']['warehouse_stocks'][0]['quantity_available']}
+   log     ${response.json()['inventory']['warehouse_stocks'][0]['quantity_available']}
    should be equal as numbers    ${response.json()['inventory']['warehouse_stocks'][0]['quantity_available']}     ${ton_tru_dat}
 
 Kiểm tra hh KV đã liên kết với sàn
