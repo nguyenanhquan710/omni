@@ -167,12 +167,15 @@ ${id_bang_gia_chung}            0
     ...     3: Tại CN2 => Update tồn kho = 11 và giá bán = 12k          4: Kiểm tra đồng bộ tồn, giá lên sàn
     ...    EXPECT:  -Không đồng bộ tồn kho = 11 lên sàn + không có LSTT đồng bộ tồn kho
      ...            -Đồng bộ giá bán = 12k lên sàn  và có LSTT đồng bộ thành công
-    [Tags]     KOL-10182   shopee    system    live   dev     api    inventory
-    ${ten_chi_nhanh}     set variable if     '${RETAILER_NAME}'=='autotmdt01'      autotmdt01     Chi nhánh trung tâm
+#    [Tags]     KOL-10182   shopee    system    live   dev     api    inventory
+    ${ten_chi_nhanh}     set variable if     '${RETAILER_NAME}'=='autotmdt01'      autotmdt01     Chi nhánh A
+    ${brch_id}      Get BranchID by BranchName    ${ten_chi_nhanh}
+    ${id_bang_gia}    get id của bảng giá qua api      AutoPricebook
     Kiểm tra bảng giá đã tạo theo chi nhánh       AutoPricebook      ${ten_chi_nhanh}
-    Lấy thông tin cấu hình thiết lập            shopee
-    Bật đồng bộ giá                             shopee      0
-    Bật đồng bộ tồn                             shopee
+    Lấy thông tin cấu hình thiết lập            shopee      branch=${brch_id}
+    Bật đồng bộ giá                             shopee      ${id_bang_gia}     branch=${brch_id}
+#    Bật đồng bộ tồn                             shopee      branch=${brch_id}
+
 *** Keywords ***
 Kiểm tra bảng giá đã tạo theo chi nhánh
     [Arguments]     ${ten_bang_gia}     ${branch_name}
