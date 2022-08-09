@@ -16,7 +16,7 @@ ${ten_nhom}           auto_test
 
 *** Test Cases ***
 [Tiki] Đồng bộ giá bán trên Tiki
-    [Tags]   KOL-1632   omni     tiki    smoke    live      dev    quick   api    price
+    [Tags]   KOL-1632    tiki    smoke    live      dev    quick   api    price
     [Setup]    Kiểm tra hàng hóa KV đã được tạo                     ${ma_sp_kv}         ${ten_sp_kv}
     Lấy thông tin cấu hình thiết lập                        tiki
     Bật đồng bộ giá                                         tiki
@@ -26,7 +26,7 @@ ${ten_nhom}           auto_test
     Kiểm tra đồng bộ giá trên Tiki thông qua API
 
 [Tiki] Xóa hàng hóa khỏi bảng giá thiết lập
-    [Tags]   KOL-7696   omni     tiki    smoke    live      dev    quick   api    price
+    [Tags]   KOL-7696   tiki    smoke    live      dev    quick   api    price
     ${pricebook_id}    Get price book id                    AutoPricebook
     Lấy thông tin cấu hình thiết lập                        tiki
     Bật đồng bộ giá                                         tiki            ${pricebook_id}
