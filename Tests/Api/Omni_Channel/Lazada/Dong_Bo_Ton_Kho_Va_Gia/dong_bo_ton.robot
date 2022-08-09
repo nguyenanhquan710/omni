@@ -19,23 +19,27 @@ ${ten_nhom}           auto_test
 
 *** Test Cases ***
 [Lazada] Đồng bộ tồn kho trên Lazada
-    [Tags]   KOL-1625    lazada     quick     smoke  system  live    dev   api    inventory
+    [Tags]   KOL-1625    lazada     quick     smoke    system    live    dev   api    inventory
     [Setup]    Kiểm tra hàng hóa KV đã được tạo           ${ma_sp_kv}         ${ten_sp_kv}
     Lấy thông tin cấu hình thiết lập            lazada
     Bật đồng bộ tồn                             lazada
     Lấy item id của sản phẩm                    ${lazada_shop}   ${ten_sp_kv}
     Mapping hàng hóa trên sàn                   ${ma_sku_lazada}  ${ma_sp_kv}
     Thay đổi tồn của sản phẩm                   ${ma_sp_kv}
+    Kiểm tra Lịch sử đồng bộ                    Số lượng sẵn bán: = Tồn kho - ${ma_sp_kv} thành công: SL sẵn bán: ${ton_moi}
     Kiểm tra đồng bộ tồn kho trên Lazada thông qua API        ${ma_sku_lazada}     ${ton_moi}
 
 [Lazada] Kiểm tra đồng bộ tồn kho LZD sau khi thực hiện liên kết hàng hóa
     [Tags]   KOL-10265    lazada     quick      system  live    dev   api    inventory
     [Setup]    Kiểm tra hàng hóa KV đã được tạo                  ${ma_sp_kv}         ${ten_sp_kv}
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn             ${ma_sp_kv}
+    Thay đổi tồn của sản phẩm                                     ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập                             lazada
     Bật đồng bộ tồn                                              lazada
-    Lấy item id của sản phẩm                                     ${lazada_shop}   ${ten_sp_kv}
-    Mapping hàng hóa trên sàn                                    ${ma_sku_lazada}  ${ma_sp_kv}
+    Lấy item id của sản phẩm                                     ${lazada_shop}       ${ten_sp_kv}
+    Mapping hàng hóa trên sàn                                    ${ma_sku_lazada}     ${ma_sp_kv}
     Lấy thông tin tồn kho hh KV                                  ${ma_sp_kv}
+    Kiểm tra Lịch sử đồng bộ     Đồng bộ thông tin số lượng hàng hóa sẵn bán: Lazada shop: huyenbeory@gmail.com, Số lượng sẵn bán: = Tồn kho - ${ma_sp_kv} thành công: SL sẵn bán: ${ton_moi}
     Kiểm tra đồng bộ tồn kho trên Lazada thông qua API           ${ma_sku_lazada}    ${ton_kho}
 
 [Lazada] Kiểm tra đồng bộ tồn kho hàng hóa = cách thay đổi công thức đồng bộ số lượng bán
@@ -80,7 +84,7 @@ ${ten_nhom}           auto_test
     Lấy thông tin cấu hình thiết lập                                            lazada
     Tùy chỉnh đồng bộ mapping hàng hóa                                          lazada              auto_mapping_product=${True}
     Kiểm tra hàng hóa đã mapping                                                1039720                 1039720
-    Kiểm tra nội dung đồng bộ trên lịch sử thao tác                             Đồng bộ thông tin giá bán hàng hóa: Lazada shop: huyenbeory@gmail.com, Bảng giá bán:
+    Kiểm tra Lịch sử đồng bộ                             Đồng bộ thông tin giá bán hàng hóa: Lazada shop: huyenbeory@gmail.com, Bảng giá bán:
     ...                                                                         Bảng giá khuyến mãi: Bảng giá chung - 1039720 thành công: Giá bán: 100,000
     Kiểm tra không đồng bộ tồn KV lên sàn                                       1039720       1039720
 
@@ -96,14 +100,13 @@ ${ten_nhom}           auto_test
     Kiểm tra hàng combo đã được tạo                                         combo10270                      KT Đồng bộ tồn kho lzd combo10270       TP01macombo10270        TP02macombo10270
     Tùy chỉnh đồng bộ mapping hàng hóa                                      lazada              auto_mapping_product=${True}
     Kiểm tra hàng hóa đã mapping                                            combo10270          combo10270
-    Kiểm tra nội dung đồng bộ trên lịch sử thao tác                         Đồng bộ thông tin giá bán hàng hóa: Lazada shop: huyenbeory@gmail.com, Bảng giá bán:
+    Kiểm tra Lịch sử đồng bộ                         Đồng bộ thông tin giá bán hàng hóa: Lazada shop: huyenbeory@gmail.com, Bảng giá bán:
     ...                                                                     Bảng giá khuyến mãi: Bảng giá chung - combo10270 thành công: Giá bán: 100,000
     Kiểm tra không đồng bộ tồn KV lên sàn                                   combo10270                      combo10270
 *** Keywords ***
-Kiểm tra hàng combo đã được tạo
-    [Arguments]     ${ma_hh_combo}    ${ten_hh_combo}     ${ma_hh_combo1}    ${ma_hh_combo2}    ${nhom_hh}=auto_test
-    ${get_pr_id_1}    Get product ID    ${ma_hh_combo}
-    run keyword if    '${get_pr_id_1}'=='0'    Add combo    ${ma_hh_combo}     ${ten_hh_combo}    ${nhom_hh}    100000    ${ma_hh_combo1}    50    ${ma_hh_combo2}    30
+Kiểm tra Lịch sử đồng bộ
+    [Arguments]     @{noi_dung}
+    run keyword and warn on failure     Kiểm tra nội dung đồng bộ trên lịch sử thao tác    @{noi_dung}
 
 Kiểm tra nội dung đồng bộ trên lịch sử thao tác
     [Arguments]    @{noi_dung}
@@ -111,8 +114,13 @@ Kiểm tra nội dung đồng bộ trên lịch sử thao tác
         ${check}    run keyword and return status     Kiểm tra nội dung lịch sử thao tác     @{noi_dung}
         exit for loop if     ${check}
         run keyword if     '${check}'=='False'    sleep     ${retry_interval}
-        run keyword if          '${i}'=='3'    FAIL     Lịch sử thao tác không có nội dung
+        run keyword if          '${i}'=='3'    FAIL     ${TEST_TAGS} Lịch sử thao tác không có nội dung ${noi_dung}
     END
+
+Kiểm tra hàng combo đã được tạo
+    [Arguments]     ${ma_hh_combo}    ${ten_hh_combo}     ${ma_hh_combo1}    ${ma_hh_combo2}    ${nhom_hh}=auto_test
+    ${get_pr_id_1}    Get product ID    ${ma_hh_combo}
+    run keyword if    '${get_pr_id_1}'=='0'    Add combo    ${ma_hh_combo}     ${ten_hh_combo}    ${nhom_hh}    100000    ${ma_hh_combo1}    50    ${ma_hh_combo2}    30
 
 Kiểm tra không đồng bộ tồn KV lên sàn
     [Documentation]     thời gian kiểm tra khoảng 75s

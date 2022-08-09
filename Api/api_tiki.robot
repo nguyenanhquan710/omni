@@ -12,6 +12,16 @@ ${endpoint_mapping_tiki}      /omnichannel/addproductandmapping?kvuniqueparam=20
 ${endpoint_delete_mapping}    /omnichannel/deleteProductMapping?kvuniqueparam=2020
 
 *** Keywords ***
+Lấy thông tin tồn kho của sp trên sàn Tiki
+    [Arguments]    ${item_sku}
+    ${resp1}    API GET thông tin hàng hóa trên sàn Tiki            ${tiki_shop}    ${item_sku}
+    ${parent_item_id}    get value from json     ${resp1.json()}    $.Data..ParentItemId
+    ${item_id}     get value from json     ${resp1.json()}     $.Data..ItemId
+    ${response}     Get item information via tiki api      ${item_id}[0]
+    log    ${response.json()['data']['skus'][0]['quantity']}
+    ${ton_sp_san}    set variable     ${response.json()['data']['skus'][0]['quantity']}
+    [Return]     ${ton_sp_san}
+
 Get tiki channel id thr API
     [Arguments]     ${input_shop_tiki}
     ${jsonpath_id_tiki}    StringFormat.Format String    $..Data[?(@.Name=='{0}')].Id    ${input_shop_tiki}
@@ -327,7 +337,7 @@ Xóa mapping HH Tiki bằng sản phẩm trên sàn
     ${get_product_kv_id}    get value from json     ${resp.json()}    $.Data..KvProductId
     ${data_str}    Set Variable     {"ChannelId":${get_channel_id},"KvProductId":${get_product_kv_id}[0],"ChannelProductId":${get_item_id}}
     Log    ${data_str}
-    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;    retailer=${RETAILER_NAME}   branchid=${BRANCH_ID}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
     ${resp}=    Post Request    lolo     /omnichannel/deleteProductMapping?kvuniqueparam=2020   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
@@ -336,11 +346,12 @@ Xóa mapping HH Tiki bằng sản phẩm trên sàn
     Should Be Equal As Strings    ${resp.status_code}    200
 
 API GET thông tin hàng hóa trên sàn Tiki
+    [Documentation]     ${channel_id} lấy tại suite setup qua keyword Login qua API
     [Arguments]     ${input_shop_tiki}     ${tiki_pr_sku}
-    ${get_channel_id}   Get tiki channel id thr API      ${input_shop_tiki}
+#    ${get_channel_id}   Get tiki channel id thr API      ${input_shop_tiki}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;   retailer=${RETAILER_NAME}   branchid=${BRANCH_ID}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
-    ${endpoint_get_inf}    set variable     /omnichannel/getproductbychannelid?ChannelId=${get_channel_id}&BranchId=${BRANCH_ID}&channelType=3&%24top=20&%24skip=0&ItemSku=${tiki_pr_sku}
+    ${endpoint_get_inf}    set variable     /omnichannel/getproductbychannelid?ChannelId=${channel_id}&BranchId=${BRANCH_ID}&channelType=3&%24top=20&%24skip=0&ItemSku=${tiki_pr_sku}
     ${resp}=    get Request    lolo     ${endpoint_get_inf}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}

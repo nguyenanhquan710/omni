@@ -32,6 +32,7 @@ ${id_bang_gia_chung}            0
     Bật đồng bộ tồn                                         shopee
     Mapping hàng hóa trên sàn                               ${ma_sku_shopee}      ${ma_sp_kv}
     Thay đổi tồn của sản phẩm                               ${ma_sp_kv}
+    Kiểm tra Lịch sử đồng bộ                                Số lượng sẵn bán: = Tồn kho - ${ma_sp_kv} thành công: SL sẵn bán: ${ton_moi}
     Kiểm tra đồng bộ tồn kho trên Shopee thông qua API      ${ma_sku_shopee}      ${ton_moi}
 
 [Shopee] Kiểm tra đồng bộ tồn kho Shopee sau khi thực hiện liên kết hàng hóa
@@ -184,6 +185,19 @@ ${id_bang_gia_chung}            0
 #    Kiểm tra chưa có liên kết hh đối với sp trên sàn                        SP9555559057
 
 *** Keywords ***
+Kiểm tra Lịch sử đồng bộ
+    [Arguments]     @{noi_dung}
+    run keyword and warn on failure     Kiểm tra nội dung đồng bộ trên lịch sử thao tác    @{noi_dung}
+
+Kiểm tra nội dung đồng bộ trên lịch sử thao tác
+    [Arguments]    @{noi_dung}
+    FOR     ${i}    IN RANGE     ${retry}
+        ${check}    run keyword and return status     Kiểm tra nội dung lịch sử thao tác     @{noi_dung}
+        exit for loop if     ${check}
+        run keyword if     '${check}'=='False'    sleep     ${retry_interval}
+        run keyword if          '${i}'=='3'    FAIL     ${TEST_TAGS} Lịch sử thao tác không có nội dung ${noi_dung}
+    END
+
 Kiểm tra bảng giá đã tạo theo chi nhánh
     [Arguments]     ${ten_bang_gia}     ${branch_name}
     ${brch_name_1}    get current branch name
