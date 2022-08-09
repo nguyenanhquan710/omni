@@ -318,3 +318,8 @@ Kiểm tra bảng giá đã được tạo
     [Arguments]    ${name}      ${input_ten_bangia}=${name}     ${ten_chi_nhanh}=Chi nhánh trung tâm
     ${get_pricet_id}    Get price book id   ${name}
     run keyword if    '${get_pricet_id}'=='0'       Tạo bảng giá theo tên chi nhánh qua API     ${input_ten_bangia}    ${ten_chi_nhanh}
+
+Lấy id bảng giá
+    [Arguments]    ${ten_bang_gia}
+    ${pricebook_id}    Get price book id      ${ten_bang_gia}
+    set test variable    ${pricebook_id}      ${pricebook_id}
