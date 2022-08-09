@@ -75,13 +75,14 @@ ${ten_nhom}           auto_test
     ...                 2: Liên kết hàng hóa với hàng trùng mã trên sàn             3: Kiểm tra đồng bộ tồn kho hàng hóa
     ...                 -không đồng bộ tồn kho lên sàn với hàng dịch vụ             -Không có lịch sử thao tác đồng bộ
     [Tags]     KOL-10271    lazada     quick      system  live    dev   api    inventory
-    Kiểm tra chưa có liên kết hh đối với sp trên sàn                        1039720
-    Kiểm tra HH dịch vụ đã được tạo                                     1039720     LAZADA đồng bộ tồn kho với hàng dịch vụ 10271
-    Lấy thông tin cấu hình thiết lập                                lazada
-    Tùy chỉnh đồng bộ mapping hàng hóa                              lazada              auto_mapping_product=${True}
-    Kiểm tra hàng hóa đã mapping                                    1039720    1039720
-    Kiểm tra nội dung đồng bộ trên lịch sử thao tác                             Không đồng bộ - 1039720 thành công: Giá bán: 100,000
-    Kiểm tra không đồng bộ tồn KV lên sàn                           1039720       1039720
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                            1039720
+    Kiểm tra HH dịch vụ đã được tạo                                             1039720         LAZADA đồng bộ tồn kho với hàng dịch vụ 10271
+    Lấy thông tin cấu hình thiết lập                                            lazada
+    Tùy chỉnh đồng bộ mapping hàng hóa                                          lazada              auto_mapping_product=${True}
+    Kiểm tra hàng hóa đã mapping                                                1039720                 1039720
+    Kiểm tra nội dung đồng bộ trên lịch sử thao tác                             Đồng bộ thông tin giá bán hàng hóa: Lazada shop: huyenbeory@gmail.com, Bảng giá bán:
+    ...                                                                         Bảng giá khuyến mãi: Bảng giá chung - 1039720 thành công: Giá bán: 100,000
+    Kiểm tra không đồng bộ tồn KV lên sàn                                       1039720       1039720
 
 [Lazada] Kiểm tra đồng bộ tồn kho với hàng Combo
     [Documentation]     1: 1: Hàng hóa mã A1 là hàng combo trên KV
@@ -89,14 +90,15 @@ ${ten_nhom}           auto_test
     ...                 -không đồng bộ tồn kho lên sàn với hàng combo            -Không có lịch sử thao tác đồng bộ
     [Tags]     KOL-10270    lazada     quick      system  live    dev   api    inventory
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                        combo10270
-    Kiểm tra hàng hóa KV đã được tạo                TP01macombo10270        hàng thành phần 01 combo10270      ton=88
-    Kiểm tra hàng hóa KV đã được tạo                TP02macombo10270        hàng thành phần 02 combo10270      ton=98
-    Lấy thông tin cấu hình thiết lập                lazada
-    Kiểm tra hàng combo đã được tạo                                         combo10270      KT Đồng bộ tồn kho lzd combo10270     TP01macombo10270      TP02macombo10270
-    Tùy chỉnh đồng bộ mapping hàng hóa                              lazada              auto_mapping_product=${True}
-    Kiểm tra hàng hóa đã mapping                          combo10270    combo10270
-    Kiểm tra nội dung đồng bộ trên lịch sử thao tác                              đồng bộ - combo10270 thành công: Giá bán: 100,000
-    Kiểm tra không đồng bộ tồn KV lên sàn                   combo10270      combo10270
+    Kiểm tra hàng hóa KV đã được tạo                                        TP01macombo10270                hàng thành phần 01 combo10270
+    Kiểm tra hàng hóa KV đã được tạo                                        TP02macombo10270                hàng thành phần 02 combo10270
+    Lấy thông tin cấu hình thiết lập                                        lazada
+    Kiểm tra hàng combo đã được tạo                                         combo10270                      KT Đồng bộ tồn kho lzd combo10270       TP01macombo10270        TP02macombo10270
+    Tùy chỉnh đồng bộ mapping hàng hóa                                      lazada              auto_mapping_product=${True}
+    Kiểm tra hàng hóa đã mapping                                            combo10270          combo10270
+    Kiểm tra nội dung đồng bộ trên lịch sử thao tác                         Đồng bộ thông tin giá bán hàng hóa: Lazada shop: huyenbeory@gmail.com, Bảng giá bán:
+    ...                                                                     Bảng giá khuyến mãi: Bảng giá chung - combo10270 thành công: Giá bán: 100,000
+    Kiểm tra không đồng bộ tồn KV lên sàn                                   combo10270                      combo10270
 *** Keywords ***
 Kiểm tra hàng combo đã được tạo
     [Arguments]     ${ma_hh_combo}    ${ten_hh_combo}     ${ma_hh_combo1}    ${ma_hh_combo2}    ${nhom_hh}=auto_test
