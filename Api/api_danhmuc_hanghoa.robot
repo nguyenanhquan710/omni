@@ -2479,8 +2479,8 @@ Get list master product from product code
     Return From Keyword    ${list_code}
 
 Lấy thông tin tồn kho hh KV
-    [Arguments]     ${ma_hh_kv}
-    ${resp}    Get product kv Info thr API     ${ma_hh_kv}
+    [Arguments]     ${ma_hh_kv}     ${branch_name}=default
+    ${resp}    Get product kv Info thr API     ${ma_hh_kv}    ${branch_name}
     ${ton_kho}    get value from json    ${resp.json()}     $..Data[?(@.Code=="${ma_hh_kv}")].OnHand
     ${ton_kho}    set variable if    ${ton_kho}    ${ton_kho}[0]    0
 #    run keyword if    '${ton_kho}'=='0'    run keyword and warn on failure     Hàng hóa có tồn bằng 0
