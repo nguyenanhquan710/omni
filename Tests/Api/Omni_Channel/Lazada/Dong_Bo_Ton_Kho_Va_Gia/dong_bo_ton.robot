@@ -19,23 +19,27 @@ ${ten_nhom}           auto_test
 
 *** Test Cases ***
 [Lazada] Đồng bộ tồn kho trên Lazada
-    [Tags]   KOL-1556    lazada     quick     smoke  system  live    dev   api    inventory
+    [Tags]   KOL-1625    lazada     quick     smoke    system    live    dev   api    inventory
     [Setup]    Kiểm tra hàng hóa KV đã được tạo           ${ma_sp_kv}         ${ten_sp_kv}
     Lấy thông tin cấu hình thiết lập            lazada
     Bật đồng bộ tồn                             lazada
     Lấy item id của sản phẩm                    ${lazada_shop}   ${ten_sp_kv}
     Mapping hàng hóa trên sàn                   ${ma_sku_lazada}  ${ma_sp_kv}
     Thay đổi tồn của sản phẩm                   ${ma_sp_kv}
+    Kiểm tra Lịch sử đồng bộ                    Số lượng sẵn bán: = Tồn kho - ${ma_sp_kv} thành công: SL sẵn bán: ${ton_moi}
     Kiểm tra đồng bộ tồn kho trên Lazada thông qua API        ${ma_sku_lazada}     ${ton_moi}
 
 [Lazada] Kiểm tra đồng bộ tồn kho LZD sau khi thực hiện liên kết hàng hóa
     [Tags]   KOL-10265    lazada     quick      system  live    dev   api    inventory
     [Setup]    Kiểm tra hàng hóa KV đã được tạo                  ${ma_sp_kv}         ${ten_sp_kv}
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn             ${ma_sp_kv}
+    Thay đổi tồn của sản phẩm                                     ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập                             lazada
     Bật đồng bộ tồn                                              lazada
-    Lấy item id của sản phẩm                                     ${lazada_shop}   ${ten_sp_kv}
-    Mapping hàng hóa trên sàn                                    ${ma_sku_lazada}  ${ma_sp_kv}
+    Lấy item id của sản phẩm                                     ${lazada_shop}       ${ten_sp_kv}
+    Mapping hàng hóa trên sàn                                    ${ma_sku_lazada}     ${ma_sp_kv}
     Lấy thông tin tồn kho hh KV                                  ${ma_sp_kv}
+    Kiểm tra Lịch sử đồng bộ     Đồng bộ thông tin số lượng hàng hóa sẵn bán: Lazada shop: huyenbeory@gmail.com, Số lượng sẵn bán: = Tồn kho - ${ma_sp_kv} thành công: SL sẵn bán: ${ton_moi}
     Kiểm tra đồng bộ tồn kho trên Lazada thông qua API           ${ma_sku_lazada}    ${ton_kho}
 
 [Lazada] Kiểm tra đồng bộ tồn kho hàng hóa = cách thay đổi công thức đồng bộ số lượng bán
@@ -55,33 +59,34 @@ ${ten_nhom}           auto_test
     [Documentation]    Bật tự động xóa liên kết khi mã hàng thay đổi. Hàng hóa A1 đang liên kết với hàng hóa A1 trên sàn
        ...             Update mã hàng A1 thành B1 cũng trùng với hàng hóa trên sàn LZD
        ...            Expected Result: Tự động xóa mapping hàng hóa A1 với hàng A1 và mapping với hàng A2 . Đồng bộ tồn kho lên sàn
-    Lấy thông tin cấu hình thiết lập           lazada
-    Bật đồng bộ tồn                            lazada
-    Tùy chỉnh đồng bộ mapping hàng hóa         Lazada           auto_mapping_product=${True}
-    Xoá hàng hoá KV qua API                    ${ma_sp_kv_10269}
-    Tạo hàng hoá KV trên trang Danh mục qua API                 ${ma_sp_kv_10269}      ${ma_sp_kv_10269}    ${ten_nhom}     10000      5000      10
-    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết             ${ma_sp_kv_10269}      ${ma_sp_kv_10269}
-    Lấy thông tin cấu hình thiết lập           lazada
-    Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi    lazada         auto_delete_mapping_product=${True}
-    Xoá hàng hoá KV qua API                    ${ma_sp_kv1_10269}
-    Cập nhật mã hàng hóa qua API               ${ma_sp_kv_10269}     pro      ${ma_sp_kv1_10269}
-    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết             ${ma_sp_kv1_10269}      ${ma_sp_kv1_10269}
-    Lấy thông tin tồn kho hh KV                ${ma_sp_kv1_10269}
-    Kiểm tra đồng bộ tồn kho trên Lazada thông qua API          ${ma_sp_kv1_10269}      ${ton_kho}
-    Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi    lazada         auto_delete_mapping_product=${False}
+    Lấy thông tin cấu hình thiết lập                                            lazada
+    Bật đồng bộ tồn                                                             lazada
+    Tùy chỉnh đồng bộ mapping hàng hóa                                          Lazada           auto_mapping_product=${True}
+    Xoá hàng hoá KV qua API                                                     ${ma_sp_kv_10269}
+    Tạo hàng hoá KV trên trang Danh mục qua API                                 ${ma_sp_kv_10269}      ${ma_sp_kv_10269}    ${ten_nhom}     10000      5000      10
+    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết              ${ma_sp_kv_10269}      ${ma_sp_kv_10269}
+    Lấy thông tin cấu hình thiết lập                                            lazada
+    Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi                    lazada         auto_delete_mapping_product=${True}
+    Xoá hàng hoá KV qua API                                                     ${ma_sp_kv1_10269}
+    Cập nhật mã hàng hóa qua API                                                ${ma_sp_kv_10269}     pro      ${ma_sp_kv1_10269}
+    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết              ${ma_sp_kv1_10269}      ${ma_sp_kv1_10269}
+    Lấy thông tin tồn kho hh KV                                                 ${ma_sp_kv1_10269}
+    Kiểm tra đồng bộ tồn kho trên Lazada thông qua API                          ${ma_sp_kv1_10269}      ${ton_kho}
+    Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi                    lazada         auto_delete_mapping_product=${False}
 
 [Lazada] Kiểm tra đồng bộ tồn kho với hàng dịch vụ
     [Documentation]     1: Hàng hóa mã B1 là hàng dịch vụ  trên KV
     ...                 2: Liên kết hàng hóa với hàng trùng mã trên sàn             3: Kiểm tra đồng bộ tồn kho hàng hóa
     ...                 -không đồng bộ tồn kho lên sàn với hàng dịch vụ             -Không có lịch sử thao tác đồng bộ
     [Tags]     KOL-10271    lazada     quick      system  live    dev   api    inventory
-    Kiểm tra chưa có liên kết hh đối với sp trên sàn                        1039720
-    Kiểm tra HH dịch vụ đã được tạo                                     1039720     LAZADA đồng bộ tồn kho với hàng dịch vụ 10271
-    Lấy thông tin cấu hình thiết lập                                lazada
-    Tùy chỉnh đồng bộ mapping hàng hóa                              lazada              auto_mapping_product=${True}
-    Kiểm tra hàng hóa đã mapping                                    1039720    1039720
-    Kiểm tra nội dung lịch sử thao tác 1                             Không đồng bộ - 1039720 thành công: Giá bán: 100,000
-    Kiểm tra không đồng bộ tồn KV lên sàn                           1039720       1039720
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                            1039720
+    Kiểm tra HH dịch vụ đã được tạo                                             1039720         LAZADA đồng bộ tồn kho với hàng dịch vụ 10271
+    Lấy thông tin cấu hình thiết lập                                            lazada
+    Tùy chỉnh đồng bộ mapping hàng hóa                                          lazada              auto_mapping_product=${True}
+    Kiểm tra hàng hóa đã mapping                                                1039720                 1039720
+    Kiểm tra Lịch sử đồng bộ                             Đồng bộ thông tin giá bán hàng hóa: Lazada shop: huyenbeory@gmail.com, Bảng giá bán:
+    ...                                                                         Bảng giá khuyến mãi: Bảng giá chung - 1039720 thành công: Giá bán: 100,000
+    Kiểm tra không đồng bộ tồn KV lên sàn                                       1039720       1039720
 
 [Lazada] Kiểm tra đồng bộ tồn kho với hàng Combo
     [Documentation]     1: 1: Hàng hóa mã A1 là hàng combo trên KV
@@ -89,30 +94,33 @@ ${ten_nhom}           auto_test
     ...                 -không đồng bộ tồn kho lên sàn với hàng combo            -Không có lịch sử thao tác đồng bộ
     [Tags]     KOL-10270    lazada     quick      system  live    dev   api    inventory
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                        combo10270
-    Kiểm tra hàng hóa KV đã được tạo                TP01macombo10270        hàng thành phần 01 combo10270      ton=88
-    Kiểm tra hàng hóa KV đã được tạo                TP02macombo10270        hàng thành phần 02 combo10270      ton=98
-    Lấy thông tin cấu hình thiết lập                lazada
-    Kiểm tra hàng combo đã được tạo                                         combo10270      KT Đồng bộ tồn kho lzd combo10270     TP01macombo10270      TP02macombo10270
-    Tùy chỉnh đồng bộ mapping hàng hóa                              lazada              auto_mapping_product=${True}
-    Kiểm tra hàng hóa đã mapping                          combo10270    combo10270
-    Kiểm tra không đồng bộ tồn KV lên sàn                   combo10270      combo10270
-#    Kiểm tra lịch sử thao tác không có nội dung đồng bộ    Đồng bộ thông tin số lượng hàng hóa sẵn bán: Shopee shop: ${shopee_shop}
-#     ...    Số lượng sẵn bán: = Tồn kho - ${SKU_ma_hh_san_KV} thành công
-
+    Kiểm tra hàng hóa KV đã được tạo                                        TP01macombo10270                hàng thành phần 01 combo10270
+    Kiểm tra hàng hóa KV đã được tạo                                        TP02macombo10270                hàng thành phần 02 combo10270
+    Lấy thông tin cấu hình thiết lập                                        lazada
+    Kiểm tra hàng combo đã được tạo                                         combo10270                      KT Đồng bộ tồn kho lzd combo10270       TP01macombo10270        TP02macombo10270
+    Tùy chỉnh đồng bộ mapping hàng hóa                                      lazada              auto_mapping_product=${True}
+    Kiểm tra hàng hóa đã mapping                                            combo10270          combo10270
+    Kiểm tra Lịch sử đồng bộ                         Đồng bộ thông tin giá bán hàng hóa: Lazada shop: huyenbeory@gmail.com, Bảng giá bán:
+    ...                                                                     Bảng giá khuyến mãi: Bảng giá chung - combo10270 thành công: Giá bán: 100,000
+    Kiểm tra không đồng bộ tồn KV lên sàn                                   combo10270                      combo10270
 *** Keywords ***
-Kiểm tra hàng combo đã được tạo
-    [Arguments]     ${ma_hh_combo}    ${ten_hh_combo}     ${ma_hh_combo1}    ${ma_hh_combo2}    ${nhom_hh}=auto_test
-    ${get_pr_id_1}    Get product ID    ${ma_hh_combo}
-    run keyword if    '${get_pr_id_1}'=='0'    Add combo    ${ma_hh_combo}     ${ten_hh_combo}    ${nhom_hh}    100000    ${ma_hh_combo1}    50    ${ma_hh_combo2}    30
+Kiểm tra Lịch sử đồng bộ
+    [Arguments]     @{noi_dung}
+    run keyword and warn on failure     Kiểm tra nội dung đồng bộ trên lịch sử thao tác    @{noi_dung}
 
-Kiểm tra nội dung lịch sử thao tác 1
+Kiểm tra nội dung đồng bộ trên lịch sử thao tác
     [Arguments]    @{noi_dung}
     FOR     ${i}    IN RANGE     ${retry}
         ${check}    run keyword and return status     Kiểm tra nội dung lịch sử thao tác     @{noi_dung}
         exit for loop if     ${check}
         run keyword if     '${check}'=='False'    sleep     ${retry_interval}
-        run keyword if          '${i}'=='3'    FAIL     Lịch sử thao tác không có nội dung
+        run keyword if          '${i}'=='3'    FAIL     ${TEST_TAGS} Lịch sử thao tác không có nội dung ${noi_dung}
     END
+
+Kiểm tra hàng combo đã được tạo
+    [Arguments]     ${ma_hh_combo}    ${ten_hh_combo}     ${ma_hh_combo1}    ${ma_hh_combo2}    ${nhom_hh}=auto_test
+    ${get_pr_id_1}    Get product ID    ${ma_hh_combo}
+    run keyword if    '${get_pr_id_1}'=='0'    Add combo    ${ma_hh_combo}     ${ten_hh_combo}    ${nhom_hh}    100000    ${ma_hh_combo1}    50    ${ma_hh_combo2}    30
 
 Kiểm tra không đồng bộ tồn KV lên sàn
     [Documentation]     thời gian kiểm tra khoảng 75s
@@ -207,7 +215,9 @@ Kiểm tra đồng bộ tồn kho trên Lazada theo công thức tồn kho trừ
 Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết
     [Documentation]     Cho phép check case trùng SKU và ko trùng SKU
     [Arguments]    ${sku_sp_san}    ${ma_hh_KV}
-    ${resp}    API GET thông tin hàng hóa trên sàn Lazada            ${lazada_shop}        ${sku_sp_san}
-    ${check}    run keyword and return status      should contain              ${resp.text}         KvProductSku":"${ma_hh_kv}"
-    wait until keyword succeeds    ${retry}x     ${retry_interval}         should contain              ${resp.text}         KvProductSku":"${ma_hh_kv}"
+    wait until keyword succeeds    ${retry}x     ${retry_interval}         Kiểm tra hh KV đã liên kết với sàn          ${sku_sp_san}    ${ma_hh_KV}
 
+Kiểm tra hh KV đã liên kết với sàn
+    [Arguments]    ${sku_sp_san}    ${ma_hh_KV}
+    ${resp}    API GET thông tin hàng hóa trên sàn Lazada            ${lazada_shop}        ${sku_sp_san}
+    should contain              ${resp.text}         KvProductSku":"${ma_hh_kv}"

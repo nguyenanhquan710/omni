@@ -254,7 +254,8 @@ Chọn bảng giá để xuất file
     wait until element is not visible     ${button_xac_nhan_bang_gia}
 
 Popup Xử lý thiết lập, Import, xuất file, thanh toán
-    ${text}    wait element and get text    ${content_import_export}
+    wait until element is not visible      ${loading_import_export}
+    ${text}     get text    ${content_import_export}
     [Return]    ${text}
 
 Click đóng popup xuất file hàng hoá mẫu Shopee
@@ -362,7 +363,8 @@ ${list_select_thao_tac}                 //span[.='Thao tác']/parent::a/followin
 ${dropdown_list_bang_gia}               //*[@id='export-multi-product-form']//div[preceding-sibling::label[text()='Bảng giá']]//span[@class='k-select']
 ${dropdown_list_gian_hang}              //*[@id='export-multi-product-form']//div[preceding-sibling::label[text()='Gian hàng']]//span[@class='k-select']
 ${button_xac_nhan_bang_gia}             //a[@ng-click='vm.onExportProduct()' and text()='Xác nhận']
-${content_import_export}                (//*[@id='importExportContent'])[1]
+${content_import_export}                //*[@id='importExportContent']//h5[text()]
+${loading_import_export}                //*[@id='importExportContent']//span[text()='Đang xử lý xuất file']
 ${button_colse_export_shopee_file}      //span[contains(text(),'Xuất file hàng hóa mẫu')]/following-sibling::div/a[.='Close']
 ${button_ngung_kinh_doanh}              //a[text()=' Ngừng kinh doanh']
 ${button_dong_y}                        //a[@ng-click="onSave()"]

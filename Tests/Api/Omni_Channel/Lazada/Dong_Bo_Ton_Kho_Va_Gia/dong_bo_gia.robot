@@ -12,7 +12,7 @@ ${ma_sp_kv}                   AUTOinventoryCaseLazada
 ${id_sp_kv}                   1727020
 
 *** Test Cases ***
-[Lazada] Đồng bộ giá bán trên lazada
+[Lazada] Đồng bộ giá bán trên lazada theo bảng giá chung
 #    [Tags]    KOL-1626    lazada   smoke   system   live    dev    quick  api    price
     Lấy thông tin cấu hình thiết lập            lazada
     Bật đồng bộ giá                             lazada

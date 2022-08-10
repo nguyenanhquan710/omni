@@ -1492,6 +1492,7 @@ Bật đồng bộ giá
     log     ${response}
 
 Bật đồng bộ tồn
+    [Documentation]     ${so_luong_ban} = 1 là đồng bộ theo tồn kho . ${so_luong_ban} = 2 là đồng bộ theo tồn kho - đặt hàng
     [Arguments]    ${san_tmdt}    ${so_luong_ban}=1
     ${json}=                evaluate        json.loads('''${response.text}''')    json
     ${isSyncOrder}          get from dictionary   ${json}   IsSyncOrder

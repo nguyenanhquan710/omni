@@ -16,7 +16,7 @@ Test Setup            Check test run condition
 #case sống chết
 ${ten_san_pham_tren_san_case1}              AUTO mapping hh case 1 bánh ngọt
 ${ma_Sku_san_pham_tren_san_case1}           automapcase11458796
-${ten_san_pham_tren_KV_case1}               Auto mapping hh bánh ngọt xinh xinh đẹp
+${ten_san_pham_tren_KV_case1}               AUTO mapping hh case 1 bánh ngọt
 ${ma_san_pham_tren_KV_case1}                automapcase11458796
 #case system
 ${ten_sp_tren_san_2}                        Đồ chơi 2

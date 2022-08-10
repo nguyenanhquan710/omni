@@ -12,7 +12,6 @@ Kiểm tra nội dung lịch sử thao tác
     should contains     ${resp.text}    @{message}
 
 Lấy nội dung Lịch sử thao tác trang 1 qua API
-#    [Arguments]
     ${today}    get current date    result_format=%Y-%m-%d
     ${time}     get current date     result_format=%H
     ${yesterday}    subtract time from date     ${today}    1d    result_format=%Y-%m-%d

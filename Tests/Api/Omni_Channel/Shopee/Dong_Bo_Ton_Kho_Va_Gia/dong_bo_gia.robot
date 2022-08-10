@@ -14,7 +14,7 @@ ${sp_shopee_1}              AUTOPriceSync1
 ${sp_shopee_2}              AUTOPriceSync2
 
 *** Test Cases ***
-[Shopee] Đồng bộ giá bán trên shopee
+[Shopee] Đồng bộ giá bán trên shopee theo bảng giá chung
     [Tags]    KOL-1624  shopee   smoke   system   live    dev    quick  api    price
     [Setup]    Kiểm tra hàng hóa KV đã được tạo                                ${ma_sp_kv}        ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập                                           shopee
