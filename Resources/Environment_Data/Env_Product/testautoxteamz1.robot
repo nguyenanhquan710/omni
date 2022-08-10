@@ -28,13 +28,16 @@ ${lazada_auth_id}           830
 
 #Tiki Shop
 ${tiki_api_endpoint}        https://api.tiki.vn
-${tiki_bearer_token}        CtOl2ORBiKrh8SNU_lLfZ9ulRev0N1KeJhuaazbnL08._vbKbLiU3dVxbR5EEVIqBoS6JuDMvbhv7MJGTgDuck4
+${tiki_bearer_token}        ROW_gHXpIAAAAABStHkgIse9WUFEUs1cF4T716fMd4Z-BsOZVT_atK6DrUQu6utIGVhuiS1X4hZHAPMaswvK0ukdrYCn6jVn6a69
 ${tiki_shop}                KiotViet
 ${tiki_auth_id}             828
 
 #tiktok shop
 ${tiktok_shop}              An95 Store
 ${tiktok_auth_id}           831
+${tiktok_bearer_token}      ROW_gHXpIAAAAABStHkgIse9WUFEUs1cF4T716fMd4Z-BsOZVT_atK6DrUQu6utIGVhuiS1X4hZHAPMaswvK0ukdrYCn6jVn6a69
+${sign}                     7AF5D0F4B2AA9FD9D8B2CD20CB002AE9100B8639A9AADDC3A59FAC6618742FAE
+${app_key}                  4i6kpg
 
 #Sendo Shop
 ${sendo_api_endpoint}       https://open.sendo.vn

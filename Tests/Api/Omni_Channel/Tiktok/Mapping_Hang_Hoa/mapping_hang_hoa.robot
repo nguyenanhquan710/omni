@@ -25,8 +25,7 @@ ${ten_nhom}           auto_test
     [Tags]      KOL-7925    tiktok    smoke   live    dev       api     mapping
     Lấy thông tin cấu hình thiết lập                                tiktok
     Tùy chỉnh đồng bộ mapping hàng hóa                              tiktok             auto_mapping_product=${True}
-    Xoá hàng hoá KV qua API                              ${ma_sp_kv}
-    Xoá hàng hoá KV qua API                              ${ma_sp_kv1}
+    Xoá hàng hoá KV qua API                              ${ma_sp_kv}     ${ma_sp_kv1}
     Tạo hàng hoá KV trên trang Danh mục qua API          ${ma_sp_kv1}    ${ten_sp_kv}    ${ten_nhom}     10000      5000      10
     Cập nhật mã hàng hóa qua API      ${ma_sp_kv1}    pro     ${ma_sp_kv}
     Kiểm tra hàng hóa đã mapping qua API                 ${ma_sp_kv}
@@ -43,7 +42,7 @@ Xóa liên kết mapping hàng hóa
 
 Kiểm tra hàng hóa đã đồng bộ
     [Arguments]     ${ma_sp_kv}
-    ${ma_sku_tiktok}    Get item id in Tiktok by product code thr API     ${tiktok_shop}        ${ma_sp_kv}
+    ${ma_sku_tiktok}    Get item sku tiktok by kv product sku     ${tiktok_shop}        ${ma_sp_kv}
     should be equal as strings    ${ma_sku_tiktok}     ${ma_sp_kv}
 
 Kiểm tra hàng hóa đã mapping qua API
