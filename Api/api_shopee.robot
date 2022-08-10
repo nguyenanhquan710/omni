@@ -552,7 +552,7 @@ API GET thông tin hàng hóa trên sàn Shopee
     ${ChannelId}     get shopee channel id and identitykey id thr api     ${shopee_shop}
     ${ChannelId}    set variable     ${ChannelId}[0]
     ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
-    ${path}          catenate    /omnichannel/getproductbychannelid?ChannelId=${ChannelId}&BranchId=${BRANCH_ID}&channelType=2&%24top=100&%24skip=0
+    ${path}          catenate    /omnichannel/getproductbychannelid?ChannelId=${ChannelId}&BranchId=${BRANCH_ID}&channelType=1&%24top=20&%24skip=0&ItemSku=${sku_sp_san}
     Create Session    API    ${API_URL}    headers=${headers}    verify=True
     ${response}=     get Request    API    ${path}
     log    ${response.text}
@@ -602,3 +602,16 @@ Xóa mapping HH Shopee bằng sản phẩm trên sàn
     Log    ${resp.json()}
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    200
+
+
+Chọn bảng giá đồng bộ theo chi nhánh shopee
+    [Documentation]
+    [Arguments]     ${shopee_shop}    ${ten_chi_nhanh}     ${ten_bang_gia}
+    ${ChannelId}     get shopee channel id and identitykey id thr api     ${shopee_shop}
+    ${branch_id}    get branchid by branchname    ${ten_chi_nhanh}
+    ${}
+    ${data_str}    set variable     {"ShopeeApp":{"Id":353581,"Name":"kiotviet_test2021","Type":2,"BranchId":1365812,"BranchName":"Chi nhánh trung tâm","RetailerId":1139555,"IsActive":true,"BasePriceBookId":1306871,"IsSyncOrder":true,"IsSyncOnHand":true,"IsSyncPrice":true,"IsAutoMappingSKU":false,"IsAutoDeleteMapping":false,"SyncOnHandFormula":1,"IsAutoMappingProduct":true,"IsApplyAllFormula":false,"OmniChannelAuth":{"Id":478230},"OmniChannelSchedules":[{"Id":833401,"NextRun":"2022-08-05T15:38:46.9166667+07:00","IsRunning":false,"Type":4},{"Id":833402,"NextRun":"2022-08-08T14:04:11.6633333+07:00","LastSync":"2022-08-08T07:01:11.5466667+07:00","IsRunning":false,"Type":5},{"Id":833404,"NextRun":"2022-08-05T15:33:46.9166667+07:00","IsRunning":false,"Type":2},{"Id":833405,"NextRun":"2022-08-08T14:26:29.2130000+07:00","LastSync":"2022-08-08T08:59:26.5660000+07:00","IsRunning":false,"Type":1},{"Id":834824,"NextRun":"2022-08-08T10:26:15.9533333+07:00","IsRunning":false,"Type":3}],"OmniChannelSettings":{"IsConfirmReturning":true,"IsAutoSyncBatchExpire":false,"IsApplyAllBatchExpire":false,"SyncOrderFormulaType":2,"SyncOrderFormulaDateTime":"2022-08-04T23:59:59+07:00"},"TotalProductConnected":0,"PlatformId":1,"IdentityKey":"39732564","SyncOrderFormula":0,"IsExpireWarning":false,"RegisterDate":"2022-08-08T15:13:48.5766667+07:00"},"IsSyncOrder":true,"IsSyncOnHand":true,"IsSyncPrice":true,"AuthId":478230}
+
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     branchid=${BRANCH_ID}     retailer=${RETAILER_NAME}
+    Create Session    SS1    ${API_URL}    cookies=${resp.cookies}     verify=True
+    ${resp}=    Post Request    SS1     /shopee   data=${data_str}    headers=${headers}

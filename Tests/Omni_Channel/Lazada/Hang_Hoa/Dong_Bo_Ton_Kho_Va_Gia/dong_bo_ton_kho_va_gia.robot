@@ -33,7 +33,7 @@ Test Teardown      Run keywords
     Tính giá trị tồn kho không bao gồm hàng đẵ đặt                          AUTOinventoryCaseLazada
     Kiểm tra đồng bộ tồn kho trên Lazada thông qua API
 
-[Lazada] Đồng bộ giá bán trên Lazada
+[Lazada] Đồng bộ giá bán trên Lazada theo bảng giá chung
     [Tags]    omni    KOL-1626  lazada    smoke   quick   system  live    dev   price
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada

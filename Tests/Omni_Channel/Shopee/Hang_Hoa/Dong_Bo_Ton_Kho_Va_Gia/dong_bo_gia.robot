@@ -11,7 +11,7 @@ Test Teardown      Run keywords
                    ...  close all browsers
 
 *** Test Cases ***
-[Shopee] Đồng bộ giá bán trên shopee
+[Shopee] Đồng bộ giá bán trên shopee theo bảng giá chung
     [Tags]    omni    KOL-1624  shopee   smoke   system   live    dev    quick   price
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee

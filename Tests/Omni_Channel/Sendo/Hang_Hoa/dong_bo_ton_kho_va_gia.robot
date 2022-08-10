@@ -34,7 +34,7 @@ Test Teardown      Run keywords
     Tính giá trị tồn kho không bao gồm hàng đẵ đặt                          AUTOinventoryCaseSendo
     Kiểm tra đồng bộ tồn kho trên Sendo thông qua API
 
-[Sendo] Đồng bộ giá bán trên Sendo
+[Sendo] Đồng bộ giá bán trên Sendo theo bảng giá chung
     [Tags]    omni  KOL-1629   sendo     quick   system   smoke    live    price
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Sendo
