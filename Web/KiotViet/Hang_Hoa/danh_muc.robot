@@ -368,7 +368,7 @@ ${loading_import_export}                //*[@id='importExportContent']//span[tex
 ${button_colse_export_shopee_file}      //span[contains(text(),'Xuất file hàng hóa mẫu')]/following-sibling::div/a[.='Close']
 ${button_ngung_kinh_doanh}              //a[text()=' Ngừng kinh doanh']
 ${button_dong_y}                        //a[@ng-click="onSave()"]
-${button_xuat_file_mau_shopee}          //a[.=' Xuất file mẫu Shopee']
+${button_xuat_file_mau_shopee}          //a[.=' Xuất file mẫu Shopee, Tiktok Shop']
 ${button_select_bang_gia_xuat_file_mau}     //label[.='Bảng giá']/following-sibling::div//span[text()='select']
 ${input_tim_kiem_bang_gia_xuat_file}        //div[@class="k-animation-container"]//input
 ${button_xac_nhan_xuat_file}            //a[.="Xác nhận"]
