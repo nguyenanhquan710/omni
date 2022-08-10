@@ -33,7 +33,7 @@ Test Teardown      Run keywords
     Tính giá trị tồn kho không bao gồm hàng đẵ đặt                          AUTOinventoryCaseTiki
     Kiểm tra đồng bộ tồn kho trên Tiki thông qua API
 
-[Tiki] Đồng bộ giá bán trên Tiki
+[Tiki] Đồng bộ giá bán trên Tiki theo bảng giá chung
     [Tags]    omni   KOL-1632    tiki    smoke    live      dev    quick    price
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
