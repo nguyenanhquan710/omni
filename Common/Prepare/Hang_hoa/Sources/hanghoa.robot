@@ -365,9 +365,9 @@ Get product ID
 
 Get product kv Info thr API
     [Arguments]    ${ma_hh}    ${branch_name}=default
-    ${branchid}     run keyword if     '${branch_name}'!='default'    get branchid by branchname     ${branch_name}
-    run keyword if     '${branchid}'=='0'    fail     Chi nhánh '${branch_name}' chưa được tạo trên gian hàng ${RETAILER_NAME}
-    ${branchid_new}    set variable if      '${branchid}'!='${BRANCH_ID}'    ${branchid}     ${BRANCH_ID}
+    ${branchid_new}     run keyword if     '${branch_name}'!='default'    get branchid by branchname     ${branch_name}
+    run keyword if     '${branchid_new}'=='0'    fail     Chi nhánh '${branch_name}' chưa được tạo trên gian hàng ${RETAILER_NAME}
+    ${branchid_new}    set variable if      '${branchid_new}'!='None'    ${branchid_new}     ${BRANCH_ID}
     ${header}    create dictionary     Authorization=${bearertoken}    Retailer=${RETAILER_NAME}    retailer=${RETAILER_NAME}   branchid=${branchid_new}
     create session      alias1    ${API_URL}    cookies=${resp.cookies}    verify=True
     ${uri_tim_hh}    replace string using regexp     ${uri_tim_hh}    {}    ${ma_hh}

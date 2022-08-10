@@ -153,9 +153,9 @@ Get list product infor thr API
 
 Update product thr API
     [Arguments]     ${loai_hh}   ${ma_hh}  ${ma_hh_up}   ${gia_ban}      ${ton_kho}    ${branch_name}=default
-    ${branchid}     run keyword if     '${branch_name}'!='default'    get branchid by branchname     ${branch_name}
-    run keyword if     '${branchid}'=='0'    fail     Chi nhánh '${branch_name}' chưa được tạo trên gian hàng ${RETAILER_NAME}
-    ${branchid}    set variable if      '${branchid}'!='${BRANCH_ID}'    ${branchid}     ${BRANCH_ID}
+    ${branchid_new}     run keyword if     '${branch_name}'!='default'     get branchid by branchname     ${branch_name}
+    run keyword if     '${branchid_new}'=='0'    fail     Chi nhánh '${branch_name}' chưa được tạo trên gian hàng ${RETAILER_NAME}
+    ${branchid}    set variable if      '${branchid_new}'!='None'    ${branchid_new}     ${BRANCH_ID}
     ${list_product_infor}     Get list product infor thr API      ${ma_hh}
     ${ma_hh_up}     Set Variable If    '${ma_hh_up}'=='none'    ${ma_hh}      ${ma_hh_up}
     ${gia_ban}     Set Variable If    '${gia_ban}'=='none'     ${list_product_infor[3]}     ${gia_ban}

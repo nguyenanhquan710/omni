@@ -1,6 +1,7 @@
 *** Settings ***
 Resource    ../../../../../Api/import.robot
 Resource    ../../../../../Api/api_lich_su_thao_tac.robot
+Library     ../../../../../Common/Lib/number.py
 Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Suite Setup        Login qua API
 
@@ -97,8 +98,7 @@ ${ten_nhom}                 auto_test
     Kiểm tra hàng combo đã được tạo                                         667567                      KT Đồng bộ tồn kho tiki combo10287       TP01macombo10287        TP02macombo10287
     Tùy chỉnh đồng bộ mapping hàng hóa                                      tiki              auto_mapping_product=${True}
     Kiểm tra hàng hóa đã mapping                                            667567         combo10287
-    Kiểm tra Lịch sử đồng bộ                         #Đồng bộ thông tin giá bán hàng hóa: Lazada shop: huyenbeory@gmail.com, Bảng giá bán:
-    ...                                                                     Tiki shop: ${tiki_shop}, Bảng giá bán: - 667567 thành công: Giá bán: 100,000
+    Kiểm tra Lịch sử đồng bộ                                                Tiki shop: ${tiki_shop}, Bảng giá bán: - 667567 thành công: Giá bán: 100,000
     Kiểm tra không đồng bộ tồn KV lên sàn                                   combo10287              667567
 
 [Tiki] Kiểm tra đồng bộ tồn kho và giá bán khi update hàng hóa tại chi nhánh khác chi nhánh chọn đồng bộ
@@ -108,24 +108,52 @@ ${ten_nhom}                 auto_test
         ...        expect: -Không đồng bộ tồn kho = 11 lên sàn + không có LSTT đồng bộtồn kho- Đồng bộ giá bán = 12k lên sàn  và có LSTT đồng bộ thành công
 
     [Tags]     KOL-10289    tiki     quick        system    live    dev   api    inventory
-    Tạo biến hàng hóa sàn và KV                         shopee10006l2               KOL10182chinhanhA           Hàng hóa KOL-10182 đồng bộ tồn khác chi nhánh
+    Tạo biến hàng hóa sàn và KV                         12111841               TikiKOL10289chinhanhA           Hàng hóa KOL-10289 Tiki đồng bộ tồn khác chi nhánh
     Kiểm tra hàng hóa KV đã được tạo                    ${ma_hh_KV}                 ${ten_hh_KV}
     Kiểm chi nhánh đã được tạo                          Chi nhánh A
-    Lấy thông tin cấu hình thiết lập                    shopee
-    Bật đồng bộ giá                                     shopee      0
-    Bật đồng bộ tồn                                     shopee
-    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee                        ${sku_hh_san}               ${ma_hh_KV}
+    Lấy thông tin cấu hình thiết lập                    tiki
+    Bật đồng bộ giá                                     tiki      0
+    Bật đồng bộ tồn                                     tiki
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Tiki                       ${sku_hh_san}               ${ma_hh_KV}
     Kiểm tra hàng hóa đã mapping                        ${sku_hh_san}               ${ma_hh_KV}
     Tạo giá bán ngẫu nhiên
     Update product thr API                              none  	${ma_hh_KV}     none          ${gia_moi}   444      branch_name=Chi nhánh A
-    Kiểm tra Lịch sử đồng bộ        Đồng bộ thông tin giá bán hàng hóa: Shopee shop: ${shopee_shop}, Bảng giá bán: - ${ma_hh_KV} thành công: Giá bán: ${gia_moi_kv}
-    Kiểm tra đồng bộ giá trên Shopee thông qua API                                  ${sku_hh_san}       ${gia_moi}
+    Kiểm tra Lịch sử đồng bộ                          Đồng bộ thông tin giá bán hàng hóa: Tiki shop: ${tiki_shop}, Bảng giá bán: - ${ma_hh_KV} thành công: Giá bán: ${gia_moi_kv}
+    Lấy item id của sản phẩm trên tiki                ${tiki_shop}   ${ma_sp_kv}
+    Kiểm tra đồng bộ giá trên Tiki thông qua API                             ${id_sp_tiki}       ${gia_moi}
     Kiểm tra không đồng bộ tồn KV lên sàn                   ${ma_hh_KV}             ${sku_hh_san}    branch_name=Chi nhánh A
 *** Keywords ***
+Lấy item id của sản phẩm trên tiki
+    [Arguments]    ${tiki_shop}   ${ma_sp_kv}
+    ${id_sp_tiki}  Get item id in Tiki by product code thr API     ${tiki_shop}   ${ma_sp_kv}
+    set test variable    ${id_sp_tiki}      ${id_sp_tiki}
+
+Kiểm tra đồng bộ giá trên Tiki thông qua API
+    [Arguments]   ${sku_hh_san}       ${gia_moi}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ giá trên Tiki      ${sku_hh_san}       ${gia_moi}
+
+Kiểm tra đồng bộ giá trên Tiki
+    [Arguments]     ${sku_hh_san}       ${gia_moi}
+    ${response}     Get item information via tiki api     ${sku_hh_san}
+    should be equal as numbers     ${response.json()['price']}    ${gia_moi}
+
+Tạo giá bán ngẫu nhiên
+    ${gia_moi}                  generate random string      6   [NUMBERS]123456789
+    set test variable           ${gia_moi}     ${gia_moi}
+    ${gia_moi_kv}    format_vnd_price    ${gia_moi}
+    set test variable           ${gia_moi_kv}     ${gia_moi_kv}
+
+Kiểm chi nhánh đã được tạo
+    [Documentation]     Những gian hàng bình thường chỉ có thể tạo tối đa 2 chi nhánh, keyword này sẽ Fail nếu gian hàng đã tồn tại 2 chi nhánh trước đó rồi
+    [Arguments]     ${branch_name}
+    ${brch_id}      Get BranchID by BranchName    ${branch_name}
+    run keyword if     '${brch_id}'=='0'     create new branch     ${branch_name}    1A - Yết Kiêu
+    ...     Quận Hoàn Kiếm     phường Trần Hưng Đạo      0145789635
+
 Tạo biến hàng hóa sàn và KV
     [Arguments]     ${sku_hh_san}    ${ma_hh_KV}    ${ten_hh_KV}
     set test variable     ${sku_hh_san}    ${sku_hh_san}
-    ${resp}    API GET thông tin hàng hóa trên sàn Shopee     ${shopee_shop}    ${sku_hh_san}
+    ${resp}    API GET thông tin hàng hóa trên sàn Tiki     ${tiki_shop}    ${sku_hh_san}
     ${ten_hh_san}    get value from json     ${resp.json()}     $.Data..ItemName
     set test variable     ${ten_hh_san}     ${ten_hh_san}[0]
     set test variable     ${ma_hh_KV}    ${ma_hh_KV}
@@ -151,11 +179,11 @@ Kiểm tra hàng combo đã được tạo
 
 Kiểm tra không đồng bộ tồn KV lên sàn
     [Documentation]     thời gian kiểm tra khoảng 75s
-    [Arguments]         ${ma_hh_kv}      ${sku_sp_san}
+    [Arguments]         ${ma_hh_kv}      ${sku_sp_san}    ${branch_name}=default
     ${inven_0}    Lấy thông tin tồn kho của sp trên sàn Tiki     ${sku_sp_san}
     FOR    ${i}    IN RANGE     ${retry}
         ${ton_sp_san}     Lấy thông tin tồn kho của sp trên sàn Tiki     ${sku_sp_san}
-        Lấy thông tin tồn kho hh KV    ${ma_hh_kv}
+        Lấy thông tin tồn kho hh KV    ${ma_hh_kv}    ${branch_name}
         ${check}    run keyword and return status    should not be equal as strings     ${ton_kho}    ${ton_sp_san}
         run keyword if     '${check}'=='False'    fail    vẫn đồng bộ tồn lên sàn ${ton_kho}=${ton_sp_san}
         run keyword if     '${check}'=='True'       Sleep    ${retry_interval}
@@ -185,7 +213,7 @@ Login qua API
     set suite variable    ${channel_id}     ${channel_id}
 
 Mapping hàng hóa trên sàn
-    [Arguments]    ${ma_sku_lazada}      ${ma_sp_kv}
+    [Arguments]    ${ma_sku_tiki}      ${ma_sp_kv}
     run keyword and ignore error                   wait until keyword succeeds    2x    5s      Xóa mapping HH Tiki bằng sản phẩm trên sàn         ${tiki_shop}    ${ma_sp_kv}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Tiki                  ${ma_sku_tiki}          ${ma_sp_kv}
 
