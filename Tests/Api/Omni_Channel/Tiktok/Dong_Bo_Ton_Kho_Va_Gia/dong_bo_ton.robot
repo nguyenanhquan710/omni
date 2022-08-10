@@ -3,6 +3,7 @@ Resource    ../../../../../Api/import.robot
 Resource    ../../../../../Api/api_lich_su_thao_tac.robot
 Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource    ../Tests/Api/Omni_Channel/Tiktok/Mapping_Hang_Hoa/mapping_hang_hoa.robot
+Resource    ../../../../../Api/api_dathangnhap.robot
 
 Suite Setup           Login qua API
 *** Variables ***
@@ -35,7 +36,7 @@ ${ma_Sku_sp_san}      AUTOinventoryCase
     Bật đồng bộ tồn                           tiktok       3
     kiểm tra hàng hóa kv đã được tạo          ${ma_sp_kv}              ${ten_sp_kv}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok           ${tiktok_shop}     ${ma_Sku_sp_san}    ${ma_sp_kv}
-
+    Add new purchase order Da xac nhan NCC have payment thr API
 
 *** Keywords ***
 Login qua API
@@ -59,19 +60,6 @@ Thay đổi tồn của sản phẩm
     set test variable           ${ton_moi}     ${ton_moi}
     Update product thr API      none  ${ma_sp_kv}  none  none   ${ton_moi}
 
-Kiểm tra lịch sử thao tác đã đồng bộ tồn
-    [Arguments]     ${ma_sp_kv}
-    FOR    ${i}    IN RANGE    ${retry}
-        ${resp}    Lấy nội dung Lịch sử thao tác trang 1 qua API
-        FOR    ${j}    IN    @{sl_ton}
-            ${check}    run keyword and return status     should contains     ${resp.text}    ${ma_sp_kv} thành công: SL sẵn bán: ${j}
-            exit for loop if     ${check}
-        END
-        run keyword if    '${check}'=='False'        sleep     ${retry_interval}
-        exit for loop if     ${check}
-        run keyword if     '${i}'=='4'    fail    chưa đồng bộ tồn
-    END
-
 Kiểm tra Lịch sử đồng bộ
     [Arguments]     @{noi_dung}
     run keyword and warn on failure     Kiểm tra nội dung đồng bộ trên lịch sử thao tác    @{noi_dung}
@@ -84,3 +72,6 @@ Kiểm tra nội dung đồng bộ trên lịch sử thao tác
         run keyword if      '${check}'=='False'    sleep     ${retry_interval}
         run keyword if      '${i}'=='3'    FAIL      Chưa có LSTT đồng bộ tồn
     END
+
+Tạo đơn đặt hàng nhập qua API
+    Add new purchase order Da xac nhan NCC have payment thr API      ${input_supplier_code}    ${dict_product_num}   none    none    none    none    none
