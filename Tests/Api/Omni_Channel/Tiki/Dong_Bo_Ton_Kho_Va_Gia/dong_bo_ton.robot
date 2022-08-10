@@ -23,6 +23,8 @@ ${ten_nhom}                 auto_test
     Mapping hàng hóa trên sàn                                       ${ma_sku_tiki}  ${ma_sp_kv}
     Lấy item id của sản phẩm                                        ${tiki_shop}   ${ma_sp_kv}
     Thay đổi tồn của sản phẩm                                       ${ma_sp_kv}
+    Kiểm tra Lịch sử đồng bộ                                                    Đồng bộ thông tin số lượng hàng hóa sẵn bán: Tiki shop: ${tiki_shop}
+    ...                                                                         Số lượng sẵn bán: = Tồn kho - ${ma_sp_kv} thành công: SL sẵn bán: ${ton_moi}
     Kiểm tra đồng bộ tồn kho trên Tiki thông qua API                ${ma_sku_tiki}     ${ton_moi}
 
 [Tiki] Kiểm tra đồng bộ tồn kho Tiki sau khi thực hiện liên kết hàng hóa
@@ -87,18 +89,48 @@ ${ten_nhom}                 auto_test
     [Documentation]     1: 1: Hàng hóa mã A1 là hàng combo trên KV
     ...                 2: Liên kết hàng hóa với hàng trùng mã trên sàn             3: Kiểm tra đồng bộ tồn kho hàng hóa
     ...                 -không đồng bộ tồn kho lên sàn với hàng combo            -Không có lịch sử thao tác đồng bộ
-#    [Tags]     KOL-10287    tiki     quick        system    live    dev   api    inventory
-    Kiểm tra chưa có liên kết hh đối với sp trên sàn                        combo10287
+    [Tags]     KOL-10287    tiki     quick        system    live    dev   api    inventory
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                        667567
     Kiểm tra hàng hóa KV đã được tạo                                        TP01macombo10287                hàng thành phần 01 combo10287
     Kiểm tra hàng hóa KV đã được tạo                                        TP02macombo10287                hàng thành phần 02 combo10287
     Lấy thông tin cấu hình thiết lập                                        tiki
-    Kiểm tra hàng combo đã được tạo                                         combo10270                      KT Đồng bộ tồn kho tiki combo10287       TP01macombo10287        TP02macombo10287
+    Kiểm tra hàng combo đã được tạo                                         667567                      KT Đồng bộ tồn kho tiki combo10287       TP01macombo10287        TP02macombo10287
     Tùy chỉnh đồng bộ mapping hàng hóa                                      tiki              auto_mapping_product=${True}
-    Kiểm tra hàng hóa đã mapping                                            combo10287         combo10287
+    Kiểm tra hàng hóa đã mapping                                            667567         combo10287
     Kiểm tra Lịch sử đồng bộ                         #Đồng bộ thông tin giá bán hàng hóa: Lazada shop: huyenbeory@gmail.com, Bảng giá bán:
-    ...                                                                     Bảng giá bán - 10287 thành công: Giá bán: 100,000
-    Kiểm tra không đồng bộ tồn KV lên sàn                                   combo10287                     combo10287
+    ...                                                                     Tiki shop: ${tiki_shop}, Bảng giá bán: - 667567 thành công: Giá bán: 100,000
+    Kiểm tra không đồng bộ tồn KV lên sàn                                   combo10287              667567
+
+[Tiki] Kiểm tra đồng bộ tồn kho và giá bán khi update hàng hóa tại chi nhánh khác chi nhánh chọn đồng bộ
+    [Documentation]     1: Chọn bảng giá đồng bộ : Bảng giá  Tiki  áp  dụng trên toàn chi nhánh  , chi nhánh đồng bộ là : cn1
+        ...             2: Hàng hóa A có tồn 10, giá 10k thuộc bảng giá  Tiki đang liên kết với hàng hóa trên sàn
+        ...             3: Tại CN2 => Update tồn kho = 11 và giá bán = 12k4: Kiểm tra đồng bộ tồn, giá lên sàn
+        ...        expect: -Không đồng bộ tồn kho = 11 lên sàn + không có LSTT đồng bộtồn kho- Đồng bộ giá bán = 12k lên sàn  và có LSTT đồng bộ thành công
+
+    [Tags]     KOL-10289    tiki     quick        system    live    dev   api    inventory
+    Tạo biến hàng hóa sàn và KV                         shopee10006l2               KOL10182chinhanhA           Hàng hóa KOL-10182 đồng bộ tồn khác chi nhánh
+    Kiểm tra hàng hóa KV đã được tạo                    ${ma_hh_KV}                 ${ten_hh_KV}
+    Kiểm chi nhánh đã được tạo                          Chi nhánh A
+    Lấy thông tin cấu hình thiết lập                    shopee
+    Bật đồng bộ giá                                     shopee      0
+    Bật đồng bộ tồn                                     shopee
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee                        ${sku_hh_san}               ${ma_hh_KV}
+    Kiểm tra hàng hóa đã mapping                        ${sku_hh_san}               ${ma_hh_KV}
+    Tạo giá bán ngẫu nhiên
+    Update product thr API                              none  	${ma_hh_KV}     none          ${gia_moi}   444      branch_name=Chi nhánh A
+    Kiểm tra Lịch sử đồng bộ        Đồng bộ thông tin giá bán hàng hóa: Shopee shop: ${shopee_shop}, Bảng giá bán: - ${ma_hh_KV} thành công: Giá bán: ${gia_moi_kv}
+    Kiểm tra đồng bộ giá trên Shopee thông qua API                                  ${sku_hh_san}       ${gia_moi}
+    Kiểm tra không đồng bộ tồn KV lên sàn                   ${ma_hh_KV}             ${sku_hh_san}    branch_name=Chi nhánh A
 *** Keywords ***
+Tạo biến hàng hóa sàn và KV
+    [Arguments]     ${sku_hh_san}    ${ma_hh_KV}    ${ten_hh_KV}
+    set test variable     ${sku_hh_san}    ${sku_hh_san}
+    ${resp}    API GET thông tin hàng hóa trên sàn Shopee     ${shopee_shop}    ${sku_hh_san}
+    ${ten_hh_san}    get value from json     ${resp.json()}     $.Data..ItemName
+    set test variable     ${ten_hh_san}     ${ten_hh_san}[0]
+    set test variable     ${ma_hh_KV}    ${ma_hh_KV}
+    set test variable     ${ten_hh_KV}    ${ten_hh_KV}
+
 Kiểm tra Lịch sử đồng bộ
     [Arguments]     @{noi_dung}
     run keyword and warn on failure     Kiểm tra nội dung đồng bộ trên lịch sử thao tác    @{noi_dung}
