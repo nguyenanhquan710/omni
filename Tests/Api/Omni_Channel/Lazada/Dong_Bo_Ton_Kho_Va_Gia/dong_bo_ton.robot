@@ -122,16 +122,11 @@ ${ten_nhom}           auto_test
     Tạo giá bán ngẫu nhiên
     Update product thr API                              none  	${ma_hh_KV}     none          ${gia_moi}   444      branch_name=Chi nhánh A
     Kiểm tra Lịch sử đồng bộ                          Đồng bộ thông tin giá bán hàng hóa: Lazada shop: ${lazada_shop}, Bảng giá bán: - ${ma_hh_KV} thành công: Giá bán: ${gia_moi_kv}
-    Lấy item id của sản phẩm trên lazada                ${lazada_shop}   ${ma_sp_kv}
-    Kiểm tra đồng bộ giá trên Lazada thông qua API                          ${id_sp_lzd}       ${gia_moi}
+    Lấy item id của sản phẩm                         ${lazada_shop}   ${ma_sp_kv}
+    Kiểm tra đồng bộ giá trên Lazada thông qua API                          ${item_id}       ${gia_moi}
     Kiểm tra không đồng bộ tồn KV lên sàn                   ${ma_hh_KV}             ${sku_hh_san}    branch_name=Chi nhánh A
 
 *** Keywords ***
-Lấy item id của sản phẩm trên lazada
-    [Arguments]    ${lazada_shop}   ${ma_sp_kv}
-    ${id_sp_lzd}  Get id and item id in Lazada by item sku thr API       ${lazada_shop}   ${ma_sp_kv}
-    set test variable    ${id_sp_lzd}      ${id_sp_lzd}[0]
-
 Tạo giá bán ngẫu nhiên
     ${gia_moi}                  generate random string      6   [NUMBERS]123456789
     set test variable           ${gia_moi}     ${gia_moi}
@@ -248,7 +243,7 @@ Kiểm tra đồng bộ tồn kho trên Lazada
 Kiểm tra đồng bộ giá trên Lazada thông qua API
     [Arguments]     ${item_id}    ${gia_moi}
     ${retry}    evaluate    ${retry}+1
-    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ giá trên Lazada
+    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ giá trên Lazada    ${item_id}    ${gia_moi}
 
 Kiểm tra đồng bộ giá trên Lazada
     [Arguments]     ${item_id}     ${gia_moi}
