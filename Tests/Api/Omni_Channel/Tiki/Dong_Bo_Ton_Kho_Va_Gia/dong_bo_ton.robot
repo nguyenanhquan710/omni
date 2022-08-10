@@ -5,7 +5,7 @@ Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Suite Setup        Login qua API
 
 *** Variables ***
-${ma_sku_tiki}              TIKI002
+${ma_sku_tiki}              AUTOinventoryCaseTiki
 ${ten_sp_kv}                AUTOinventoryCaseTiki
 ${ma_sp_kv}                 AUTOinventoryCaseTiki
 ###KOL-10286###
