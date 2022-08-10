@@ -43,7 +43,7 @@ ${id_sp_kv}                   1727020
     Mapping hàng hóa trên sàn Lazada với sản phẩm KV        ${ma_sku_lazada}      ${ma_sp_kv}
     Thay đổi giá bán theo VND trong bảng giá qua API        AutoPricebook         5000
     Thêm mới hàng hóa vào bảng giá qua API                  ${pricebook_id}       ${id_sp_kv}
-    Get thông tin bảng giá qua API                          ${pricebook_id}      ${ma_sp_kv}
+    Get thông tin bảng giá qua API                          ${pricebook_id}       ${ma_sp_kv}
     Lấy item id của sản phẩm                                ${lazada_shop}        ${ma_sp_kv}
     Kiểm tra đồng bộ giá trên Lazada thông qua API
 

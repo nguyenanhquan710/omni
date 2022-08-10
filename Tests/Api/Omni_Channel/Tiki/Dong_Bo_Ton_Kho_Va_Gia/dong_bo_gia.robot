@@ -5,7 +5,7 @@ Suite Setup        Login qua API
 Test Setup         Kiểm tra bảng giá đã được tạo     AutoPricebook
 
 *** Variables ***
-${ma_sku_tiki}       TIKI002
+${ma_sku_tiki}       AUTOinventoryCaseTiki
 ${ten_sp_kv}         AUTOinventoryCaseTiki
 ${ma_sp_kv}          AUTOinventoryCaseTiki
 ###KOL-10286###
@@ -66,14 +66,27 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
     Kiểm tra giá của hàng hóa không đồng bộ lên sàn         ${id_sp_tiki}
 
 [Tiki] Đồng bộ giá bán bằng cách update hàng hóa tại danh mục hàng hóa
-#    [Tags]   KOL-10297   tiki    system    live      dev    quick   api    price
-#    Lấy id bảng giá                                         AutoPricebook
-#    Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sp_kv}
-#    Lấy id hàng hóa trên KV                                 ${ma_sp_kv}
-#    Lấy thông tin cấu hình thiết lập                        tiki
-#    Bật đồng bộ giá                                         tiki
-#    Tùy chỉnh đồng bộ mapping hàng hóa                      Tiki
+    [Tags]   KOL-10297   tiki    system    live      dev    quick   api    price
+    Lấy id bảng giá                                         AutoPricebook
+    Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sp_kv}
+    Lấy id hàng hóa trên KV                                 ${ma_sp_kv}
+    Lấy thông tin cấu hình thiết lập                        tiki
+    Bật đồng bộ giá                                         tiki
+    Tùy chỉnh đồng bộ mapping hàng hóa                      Tiki
+    Thay đổi giá của sản phẩm                               ${ma_sp_kv}
+    Kiểm tra đồng bộ giá trên Tiki thông qua API            ${id_sp_tiki}
 
+[Tiki] Kiểm tra đồng bộ giá bán khi liên kết hàng hóa
+    [Tags]   KOL-10290   tiki    system    live      dev    quick   api    price
+    Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sp_kv}
+    Lấy id hàng hóa trên KV                                 ${ma_sp_kv}
+    Lấy thông tin cấu hình thiết lập                        tiki
+    Bật đồng bộ giá                                         tiki
+    Tùy chỉnh đồng bộ mapping hàng hóa                      Tiki
+    Kiểm tra đồng bộ giá khi vừa liên kết hàng hóa          ${id_sp_tiki}      ${ma_sp_kv}
+
+[Tiki] Kiểm tra đồng bộ giá bán khi thay đổi bảng giá đồng bộ
+#    [Tags]   KOL-10291   tiki    system    live      dev    quick   api    price
 
 
 *** Keywords ***
@@ -124,3 +137,9 @@ Kiểm tra giá của hàng hóa không đồng bộ lên sàn
     sleep    60s
     ${response}     Get item information via tiki api     ${id_hang_hoa}
     should be equal      ${gia_cu}     ${response.json()['price']}
+
+Kiểm tra đồng bộ giá khi vừa liên kết hàng hóa
+    [Arguments]    ${id_sp_tiki}      ${ma_sp_kv}
+    Lấy giá của hàng hóa trên sàn tmdt                      ${id_sp_tiki}
+    Lấy giá hàng hóa trên KV                                ${ma_sp_kv}
+    should be equal as numbers        ${gia_cu}             ${gia_sp_kv}
