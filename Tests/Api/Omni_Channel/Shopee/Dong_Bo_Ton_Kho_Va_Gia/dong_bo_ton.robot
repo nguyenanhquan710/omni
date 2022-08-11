@@ -351,7 +351,7 @@ Thay đổi giá của sản phẩm
 
 Thay đổi tồn của sản phẩm
     [Arguments]    ${ma_sp_kv}     ${ton}=random
-    ${tinh_ton}                  generate random string      3   [NUMBERS]123456789
+    ${tinh_ton}                  generate random string      3   123456789
     ${ton_moi}    set variable if     '${ton}'!='random'     ${ton}    ${tinh_ton}
     set test variable           ${ton_moi}     ${ton_moi}
     Update product thr API      none  ${ma_sp_kv}  none  none   ${ton_moi}

@@ -2497,3 +2497,9 @@ Lấy id hàng hóa trên KV
     [Arguments]    ${input_product}
     ${id_sp_KV}   Get product id thr API      ${input_product}
     set test variable    ${id_sp_KV}    ${id_sp_KV}
+
+Lấy giá hàng hóa trên KV
+    [Arguments]     ${ma_hh_kv}
+    ${resp}    Get product kv Info thr API     ${ma_hh_kv}
+    ${gia_sp_kv}    get value from json    ${resp.json()}     $..Data[?(@.Code=="${ma_hh_kv}")].BasePrice
+    set test variable    ${gia_sp_kv}   ${gia_sp_kv}[0]

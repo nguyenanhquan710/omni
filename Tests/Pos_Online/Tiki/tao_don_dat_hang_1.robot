@@ -18,7 +18,7 @@ Suite Setup        Get BearerToken as suite variable    admin
 @{so_luong_sp_tiki}                 1
 @{gia_san_pham}                     50000
 @{list_ten_sp_tren_san_tiki}        Balo cho bé     Muối sấy Ngọc Yến           Nắp cốc silicon
-@{List_SKU_sp_tren_san_tiki}        TIKI001     TIKI002      TIKI003
+@{List_SKU_sp_tren_san_tiki}        TIKI001     AUTOinventoryCaseTiki      TIKI003
 @{list_so_luong_sp_tiki}            1           2            3
 @{list_gia_san_pham}                50000       30000        20000
 *** Test Cases ***

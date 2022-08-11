@@ -21,7 +21,7 @@ ${sp_shopee_2}              AUTOPriceSync2
     Bật đồng bộ giá                                                            shopee
     Mapping hàng hóa trên sàn                                                  ${sp_shopee_1}     ${ma_sp_kv}
     Thay đổi giá của sản phẩm                                                  ${ma_sp_kv}
-    Get id hàng hóa trên shopee                                             ${sp_shopee_1}
+    Get id hàng hóa trên shopee                                                ${sp_shopee_1}
     Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API          ${id_sp_shopee}
 
 [Shopee] Thêm hàng hóa vào bảng giá thiết lập với hàng hóa có liên kết với nhiều hàng hóa trên sàn rồi mở đồng bộ giá bán
@@ -149,7 +149,7 @@ Mapping hàng hóa trên sàn
 
 Thay đổi giá của sản phẩm
     [Arguments]    ${ma_sp_kv}
-    ${gia_moi}                  generate random string      6   5[NUMBERS]
+    ${gia_moi}                  generate random string      6   123456789
     set test variable           ${gia_moi}     ${gia_moi}
     Update product thr API      none  ${ma_sp_kv}  none  ${gia_moi}  none
 
