@@ -41,13 +41,15 @@ ${ten_nhom}                 auto_test
     [Tags]   KOL-10284    tiki     quick        system    live    dev   api    inventory
     [Documentation]    Cập nhật kết nối => Thay đổi công thức đồng bộ số lượng bán = tồn kho - đặt hàng
         ...            Expected Result: Đồng bộ tồn kho đúng theo công thức = tồn kho - đặt hàng lên sàn
+    Tạo đơn đặt hàng MHBH                                           ${ma_sp_kv}         3
     Lấy thông tin cấu hình thiết lập                                tiki
-    Bật đồng bộ tồn                                                 tiki
-    Lấy item id của sản phẩm                                        ${tiki_shop}   ${ma_sp_kv}
-    Mapping hàng hóa trên sàn                                       ${ma_sku_tiki}  ${ma_sp_kv}
+    Bật đồng bộ tồn                                                 tiki                2
+    Lấy item id của sản phẩm                                        ${tiki_shop}        ${ma_sp_kv}
+    Mapping hàng hóa trên sàn                                       ${ma_sku_tiki}      ${ma_sp_kv}
     Lấy thông tin tồn kho hh KV                                     ${ma_sp_kv}
     Lấy thông tin khách hàng đặt qua API                            ${ma_sp_kv}
     Kiểm tra đồng bộ tồn kho trên tiki theo công thức tồn kho trừ đặt hàng
+    [Teardown]     run keyword and ignore error     Delete order frm Order code     ${order_code}
 
 [Tiki] Kiểm tra đồng bộ tồn kho hàng hóa khi tự động xóa liên kết khi hàng hóa thay đổi
     [Tags]   KOL-10286   tiki     quick        system    live    dev   api    inventory
@@ -76,7 +78,7 @@ ${ten_nhom}                 auto_test
     [Documentation]     1: Hàng hóa mã B1 là hàng dịch vụ  trên KV
     ...                 2: Liên kết hàng hóa với hàng trùng mã trên sàn             3: Kiểm tra đồng bộ tồn kho hàng hóa
     ...                 -không đồng bộ tồn kho lên sàn với hàng dịch vụ             -Không có lịch sử thao tác đồng bộ
-    [Tags]     10288    tiki     quick        system    live    dev   api    inventory
+    [Tags]     KOL-10288    tiki     quick        system    live    dev   api    inventory
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                            MATCAMBIEN
     Kiểm tra HH dịch vụ đã được tạo                                             MATCAMBIEN         Tiki đồng bộ tồn kho với hàng dịch vụ 10288
     Lấy thông tin cấu hình thiết lập                                            tiki
@@ -97,9 +99,9 @@ ${ten_nhom}                 auto_test
     Lấy thông tin cấu hình thiết lập                                        tiki
     Kiểm tra hàng combo đã được tạo                                         667567                      KT Đồng bộ tồn kho tiki combo10287       TP01macombo10287        TP02macombo10287
     Tùy chỉnh đồng bộ mapping hàng hóa                                      tiki              auto_mapping_product=${True}
-    Kiểm tra hàng hóa đã mapping                                            667567         combo10287
+    Kiểm tra hàng hóa đã mapping                                            667567         667567
     Kiểm tra Lịch sử đồng bộ                                                Tiki shop: ${tiki_shop}, Bảng giá bán: - 667567 thành công: Giá bán: 100,000
-    Kiểm tra không đồng bộ tồn KV lên sàn                                   combo10287              667567
+    Kiểm tra không đồng bộ tồn KV lên sàn                                   667567              667567
 
 [Tiki] Kiểm tra đồng bộ tồn kho và giá bán khi update hàng hóa tại chi nhánh khác chi nhánh chọn đồng bộ
     [Documentation]     1: Chọn bảng giá đồng bộ : Bảng giá  Tiki  áp  dụng trên toàn chi nhánh  , chi nhánh đồng bộ là : cn1
@@ -123,6 +125,11 @@ ${ten_nhom}                 auto_test
     Kiểm tra đồng bộ giá trên Tiki thông qua API                             ${id_sp_tiki}       ${gia_moi}
     Kiểm tra không đồng bộ tồn KV lên sàn                   ${ma_hh_KV}             ${sku_hh_san}    branch_name=Chi nhánh A
 *** Keywords ***
+Tạo đơn đặt hàng MHBH
+    [Arguments]      ${ma_hh_kv}    ${so_luong}
+    ${order_code}    API tạo đơn đặt hàng tại màn hình bán hàng live    0145789545    ${ma_hh_kv}    ${so_luong}
+    set test variable     ${order_code}     ${order_code}
+
 Lấy item id của sản phẩm trên tiki
     [Arguments]    ${tiki_shop}   ${ma_sp_kv}
     ${id_sp_tiki}  Get item id in Tiki by product code thr API     ${tiki_shop}   ${ma_sp_kv}
@@ -199,7 +206,7 @@ Kiểm tra hàng hóa đã mapping
 Kiểm tra HH dịch vụ đã được tạo
     [Arguments]     ${ma_hh_service}    ${ten_hh_service}         ${nhom_hh}=auto_test
     ${get_pr_id_1}    Get product ID    ${ma_hh_service}
-    run keyword if    '${get_pr_id_1}'=='0'    add service     ${ma_hh_service}    ${ten_hh_service}    ${ten_nhom}    100000    50000
+    run keyword if    '${get_pr_id_1}'=='0'    add service     ${ma_hh_service}    ${ten_hh_service}    ${nhom_hh}    100000    50000
 
 Kiểm tra chưa có liên kết hh đối với sp trên sàn
     [Arguments]    ${sku_sp_san}
