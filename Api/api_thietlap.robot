@@ -1491,6 +1491,31 @@ Bật đồng bộ giá
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response}
 
+Tắt đồng bộ giá
+    [Arguments]    ${san_tmdt}
+    ${json}=                evaluate        json.loads('''${response.text}''')    json
+    ${isSyncOrder}          get from dictionary   ${json}   IsSyncOrder
+    ${isSyncOnHand}         get from dictionary   ${json}   IsSyncOnHand
+    ${isSyncPrice}          get from dictionary   ${json}   IsSyncPrice
+    run Keyword If    ${isSyncPrice}==${True}
+    ...     set to dictionary       ${json}     IsSyncPrice         ${False}
+    ${new_json}    create dictionary
+    ...     ${san_tmdt}App=${json}
+    ...     IsSyncPrice=${False}
+    ...     IsSyncOnHand=${isSyncOnHand}
+    ...     IsSyncOrder=${isSyncOrder}
+    ...     AuthId=${${san_tmdt}_auth_id}
+    ${headers}   create dictionary
+    ...     Authorization=${bearertoken}
+    ...     branchid=${BRANCH_ID}
+    ...     retailer=${RETAILER_NAME}
+    ...     Content-Type=application/json
+    ${new_json}=      evaluate        json.dumps(${new_json})                 json
+    log     ${new_json}
+    create session    API   ${API_URL}  verify=True
+    ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
+    log     ${response.text}
+
 Bật đồng bộ tồn
     [Documentation]     ${so_luong_ban} = 1 là đồng bộ theo tồn kho . ${so_luong_ban} = 2 là đồng bộ theo tồn kho - đặt hàng
     [Arguments]    ${san_tmdt}    ${so_luong_ban}=1

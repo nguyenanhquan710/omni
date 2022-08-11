@@ -532,7 +532,7 @@ Tạo bảng giá theo tên chi nhánh qua API
     ${get_branch_id}      Get BranchID by BranchName    ${ten_chi_nhanh}
     ${request_payload}    set variable    {"PriceBook":{"Id":0,"Name":"${input_ten_bangia}","IsGlobal":false,"IsActive":true,"ForAllUser":true,"ForAllCusGroup":true,"StartDate":"2022-01-27T02:56:17.097Z","EndDate":"2028-01-27T02:56:17.097Z","price":0,"CommodityDisplayType":1,"discountTypes":{"money":"VND","percent":"%"},"CalcValueType":"%","CalcValue":0,"CalcZone":true,"CalcPriceType":-999999,"oparationTypes":{"plus":"+","sub":"-"},"oparation":"+","TotalPriceBookDetail":0,"UseAutoCreateProducts":false,"UseAutoRound":false,"UseAutoRoundValue":0,"selectedUser":[],"selectedBranch":[${get_branch_id}],"selectedCustomerGroup":[],"defaultCalcPriceType":-999999,"calcActive":1,"PriceBookCustomerGroups":[],"PriceBookUsers":[],"PriceBookBranches":[{"BranchId":${get_branch_id}}]},"IsUpdateProduct":false}
     log    ${request_payload}
-    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;      Retailer=${RETAILER_NAME}       BranchId=${BRANCH_ID}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1
     ${resp1}=    Post Request    lolo    /pricebook    data=${request_payload}    headers=${headers}
     Log    ${resp1.request.body}

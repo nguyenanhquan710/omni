@@ -8,11 +8,6 @@ Test Setup         Kiểm tra bảng giá đã được tạo     AutoPricebook
 ${ma_sku_tiki}       AUTOinventoryCaseTiki
 ${ten_sp_kv}         AUTOinventoryCaseTiki
 ${ma_sp_kv}          AUTOinventoryCaseTiki
-###KOL-10286###
-#${ma_sp_kv_10286}           AUTOTIKIMapping
-#${ma_sp_kv1_10286}          AUTOTIKIMappingUpdate
-#${ten_sp_kv}          AUTO mapping TIKI
-#${ten_nhom}           auto_test
 
 *** Test Cases ***
 [Tiki] Đồng bộ giá bán trên Tiki theo bảng giá chung
@@ -65,17 +60,6 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
     Thay đổi giá bán theo VND trong bảng giá qua API        AutoPricebook         20000                 ${pricebook_id}
     Kiểm tra giá của hàng hóa không đồng bộ lên sàn         ${id_sp_tiki}
 
-[Tiki] Đồng bộ giá bán bằng cách update hàng hóa tại danh mục hàng hóa
-    [Tags]   KOL-10297   tiki    system    live      dev    quick   api    price
-    Lấy id bảng giá                                         AutoPricebook
-    Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sp_kv}
-    Lấy id hàng hóa trên KV                                 ${ma_sp_kv}
-    Lấy thông tin cấu hình thiết lập                        tiki
-    Bật đồng bộ giá                                         tiki
-    Tùy chỉnh đồng bộ mapping hàng hóa                      Tiki
-    Thay đổi giá của sản phẩm                               ${ma_sp_kv}
-    Kiểm tra đồng bộ giá trên Tiki thông qua API            ${id_sp_tiki}
-
 [Tiki] Kiểm tra đồng bộ giá bán khi liên kết hàng hóa
     [Tags]   KOL-10290   tiki    system    live      dev    quick   api    price
     Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sp_kv}
@@ -86,8 +70,90 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
     Kiểm tra đồng bộ giá khi vừa liên kết hàng hóa          ${id_sp_tiki}      ${ma_sp_kv}
 
 [Tiki] Kiểm tra đồng bộ giá bán khi thay đổi bảng giá đồng bộ
-#    [Tags]   KOL-10291   tiki    system    live      dev    quick   api    price
+    [Tags]   KOL-10291   tiki    system    live      dev    quick   api    price
+    Lấy thông tin cấu hình thiết lập                        tiki
+    Bật đồng bộ giá                                         tiki
+    Lấy id bảng giá                                         AutoPricebook
+    Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sp_kv}
+    Lấy id hàng hóa trên KV                                 ${ma_sp_kv}
+    Mapping hàng hóa trên sàn                               ${ma_sku_tiki}        ${ma_sp_kv}
+    Thêm mới hàng hóa vào bảng giá qua API                  ${pricebook_id}       ${id_sp_KV}
+    Lấy thông tin cấu hình thiết lập                        tiki
+    Bật đồng bộ giá                                         tiki                  ${pricebook_id}
+    Thay đổi giá bán theo VND trong bảng giá qua API        AutoPricebook         5000            ${pricebook_id}
+    Get thông tin bảng giá qua API                          ${pricebook_id}       ${ma_sp_kv}
+    Kiểm tra đồng bộ giá trên Tiki thông qua API            ${id_sp_tiki}
 
+[Tiki] Kiểm tra đồng bộ giá bán khi import hàng hóa
+#    [Tags]   KOL-10292   tiki    system    live      dev    quick   api    price
+
+[Tiki] Kiểm tra đồng bộ giá khi ngừng hoạt động bảng giá
+    [Tags]   KOL-10293   tiki    system    live      dev    quick   api    price
+    Kiểm tra bảng giá đã được tạo                           tiki
+    Lấy id bảng giá                                         tiki
+    Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sp_kv}
+    Lấy id hàng hóa trên KV                                 ${ma_sp_kv}
+    Thêm mới hàng hóa vào bảng giá qua API                  ${pricebook_id}       ${id_sp_KV}
+    Mapping hàng hóa trên sàn                               ${ma_sku_tiki}        ${ma_sp_kv}
+    Lấy thông tin cấu hình thiết lập                        tiki
+    Bật đồng bộ giá                                         tiki                  ${pricebook_id}
+    Lấy giá của hàng hóa trên sàn tmdt                      ${id_sp_tiki}
+    Ngừng hoạt động bảng giá                                tiki
+    Thay đổi giá của sản phẩm                               ${ma_sp_kv}
+    Kiểm tra giá của hàng hóa không đồng bộ lên sàn         ${id_sp_tiki}
+    [Teardown]   run keyword   Active hoạt động bảng giá     tiki
+
+[Tiki] Kiểm tra đồng bộ giá khi update giá tại "Thiết lập giá"
+    [Tags]   KOL-10294   tiki    system    live      dev    quick   api    price
+    Lấy id bảng giá                                         AutoPricebook
+    Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sp_kv}
+    Lấy id hàng hóa trên KV                                 ${ma_sp_kv}
+    Thêm mới hàng hóa vào bảng giá qua API                  ${pricebook_id}       ${id_sp_KV}
+    Mapping hàng hóa trên sàn                               ${ma_sku_tiki}        ${ma_sp_kv}
+    Thay đổi giá bán của hàng hóa trong bảng giá            AutoPricebook         ${ma_sp_kv}
+    Lấy thông tin cấu hình thiết lập                        tiki
+    Bật đồng bộ giá                                         tiki                  ${pricebook_id}
+    Lấy giá của hàng hóa trên sàn tmdt                      ${id_sp_tiki}
+    Kiểm tra đồng bộ giá trên Tiki thông qua API            ${id_sp_tiki}
+
+[Tiki] Kiểm tra đồng bộ giá khi tắt tính năng đồng bộ giá
+    [Tags]   KOL-10295   tiki    system    live      dev    quick   api    price
+    Lấy id bảng giá                                         AutoPricebook
+    Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sp_kv}
+    Lấy id hàng hóa trên KV                                 ${ma_sp_kv}
+    Thêm mới hàng hóa vào bảng giá qua API                  ${pricebook_id}       ${id_sp_KV}
+    Mapping hàng hóa trên sàn                               ${ma_sku_tiki}        ${ma_sp_kv}
+    Lấy thông tin cấu hình thiết lập                        tiki
+    Tắt đồng bộ giá                                         tiki
+    Lấy giá của hàng hóa trên sàn tmdt                      ${id_sp_tiki}
+    Thay đổi giá của sản phẩm                               ${ma_sp_kv}
+    Kiểm tra giá của hàng hóa không đồng bộ lên sàn         ${id_sp_tiki}
+
+[Tiki] Kiểm tra đồng bộ giá bán khi bảng giá bị xóa
+    [Tags]   KOL-10296   tiki    system    live      dev    quick   api    price
+    Kiểm tra bảng giá đã được tạo                           tiki
+    Lấy id bảng giá                                         tiki
+    Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sp_kv}
+    Lấy id hàng hóa trên KV                                 ${ma_sp_kv}
+    Thêm mới hàng hóa vào bảng giá qua API                  ${pricebook_id}       ${id_sp_KV}
+    Mapping hàng hóa trên sàn                               ${ma_sku_tiki}        ${ma_sp_kv}
+    Lấy thông tin cấu hình thiết lập                        tiki
+    Bật đồng bộ giá                                         tiki                  ${pricebook_id}
+    Xóa bảng giá                                            tiki
+    Lấy giá của hàng hóa trên sàn tmdt                      ${id_sp_tiki}
+    Thay đổi giá của sản phẩm                               ${ma_sp_kv}
+    Kiểm tra giá của hàng hóa không đồng bộ lên sàn         ${id_sp_tiki}
+
+[Tiki] Đồng bộ giá bán bằng cách update hàng hóa tại danh mục hàng hóa
+    [Tags]   KOL-10297   tiki    system    live      dev    quick   api    price
+    Lấy id bảng giá                                         AutoPricebook
+    Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sp_kv}
+    Lấy id hàng hóa trên KV                                 ${ma_sp_kv}
+    Lấy thông tin cấu hình thiết lập                        tiki
+    Bật đồng bộ giá                                         tiki
+    Tùy chỉnh đồng bộ mapping hàng hóa                      Tiki
+    Thay đổi giá của sản phẩm                               ${ma_sp_kv}
+    Kiểm tra đồng bộ giá trên Tiki thông qua API            ${id_sp_tiki}
 
 *** Keywords ***
 Login qua API
