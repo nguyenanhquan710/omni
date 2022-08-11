@@ -27,7 +27,7 @@ API tạo đơn đặt hàng tại màn hình bán hàng live
     [Arguments]    ${sdt_kh}    ${ma_hh_kv}    ${so_luong}
     ${get_id_kh}   ${ma_kh}    Get customer id and code by number phone thr api      ${sdt_kh}
     run keyword if     '${get_id_kh}'=='0'    create new customer with mobile number     ${sdt_kh}
-    ${get_id_kh}   ${ma_kh}    Get customer id and code by number phone thr api      ${sdt_kh}
+    ${get_id_kh}   ${ma_kh}    run keyword if     '${get_id_kh}'=='0'    Get customer id and code by number phone thr api      ${sdt_kh}
     ${ten_kh}    get customer name frm api    ${ma_kh}
     ${RETAILER_ID}    get retailerid
     ${Uuid}      Generate Random String    4    [NUMBERS][NUMBERS]
