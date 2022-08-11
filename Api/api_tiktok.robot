@@ -5,12 +5,14 @@ Library           DateTime
 Library           StringFormat
 Library           ../Common/Lib/authorize.py
 Resource          ../Api/api_thietlap.robot
+
 *** Variables ***
-${endpoint_tiktok}                          /tiktoks
-${endpoint_product_tiktok}    /omnichannel/getproductbychannelid?ChannelId={0}&BranchId={1}&channelType=5
-${endpoint_mapping_tiki}      /omnichannel/addproductandmapping?kvuniqueparam=2020
-${endpoint_delete_mapping}    /omnichannel/deleteProductMapping?kvuniqueparam=2020
-${tiktok_api_endpoint}        https://open-api.tiktokglobalshop.com
+${tiktok_host}                                      https://open-api.tiktokglobalshop.com
+${endpoint_tiktok_get_product_detail}               /api/products/details
+${endpoint_tiktok}                                  /tiktoks
+${endpoint_product_tiktok}                          /omnichannel/getproductbychannelid?ChannelId={0}&BranchId={1}&channelType=5
+${endpoint_mapping_tiki}                            /omnichannel/addproductandmapping?kvuniqueparam=2020
+${endpoint_delete_mapping}                          /omnichannel/deleteProductMapping?kvuniqueparam=2020
 
 *** Keywords ***
 Get tiktok channel id thr API
@@ -116,10 +118,17 @@ API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok
     Should Be Equal As Strings    ${response.status_code}    200
     should be equal as strings    ${response.text}           true
 
-
-
-
-
+Get item information via tiktok api
+    [Arguments]      ${product_id}
+    ${timestamp}     Get Timestamp
+    ${path}          Catenate    ${endpoint_tiktok_get_product_detail}?app_key=${tiktok_app_key}&product_id=${product_id}&shop_id=${tiktok_shop_id}&timestamp=${timestamp}
+    ${sign}          Get Signature Tiktok    ${path}    ${tiktok_app_secret}
+    ${path}          Catenate    ${path}&sign=${sign}&access_token=${tiktok_bearer_token}
+    Create Session   API    ${tiktok_host}   verify=True
+    ${response}=     Get Request    API   ${path}
+    Log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
 
 
 
