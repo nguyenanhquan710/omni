@@ -187,7 +187,7 @@ Changing price in price book thr API
     ${get_prd_id}    Get product ID    ${ma_sp}
     ${payload}    StringFormat.Format String    {{"PricebookId":{0},"ItemCalc":{{"PricebookId":{0},"ProductId":{1},"PriceDirect":{2}}}}}    ${get_pb_id}    ${get_prd_id}    ${gia_moi}
     Log    ${payload}
-    ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
+    ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8    Retailer=${RETAILER_NAME}       BranchId=${BRANCH_ID}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
     ${resp1}=    Post Request    lolo    /pricebook/calcPriceForAllItems    data=${payload}    headers=${headers1}
     Log    ${resp1.request.body}
@@ -284,6 +284,7 @@ Thay đổi giá bán theo VND trong bảng giá qua API
 
 Thêm mới hàng hóa vào bảng giá qua API
     [Arguments]    ${id_bang_gia}      ${id_hang_hoa}
+    run keyword and ignore error       wait until keyword succeeds    2x    5s      Xóa hàng hóa khỏi bảng giá qua API         ${id_bang_gia}      ${id_hang_hoa}
     ${body}     set variable    { "ProductId": ${id_hang_hoa}, "PriceBookIds": [ ${id_bang_gia} ] }
     ${headers}     Create Dictionary    branchid=${BRANCH_ID}   retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json
     Create Session    API    ${API_REQUEST_URL}   verify=True
@@ -315,11 +316,56 @@ Get thông tin bảng giá qua API
     [Return]    ${gia_moi}
 
 Kiểm tra bảng giá đã được tạo
-    [Arguments]    ${name}      ${input_ten_bangia}=${name}     ${ten_chi_nhanh}=Chi nhánh trung tâm
+    [Arguments]    ${name}      ${input_ten_banggia}=${name}     ${ten_chi_nhanh}=Chi nhánh trung tâm
     ${get_pricet_id}    Get price book id   ${name}
-    run keyword if    '${get_pricet_id}'=='0'       Tạo bảng giá theo tên chi nhánh qua API     ${input_ten_bangia}    ${ten_chi_nhanh}
+    run keyword if    '${get_pricet_id}'=='0'       Tạo bảng giá theo tên chi nhánh qua API     ${input_ten_banggia}    ${ten_chi_nhanh}
 
 Lấy id bảng giá
     [Arguments]    ${ten_bang_gia}
     ${pricebook_id}    Get price book id      ${ten_bang_gia}
     set test variable    ${pricebook_id}      ${pricebook_id}
+    [Return]    ${pricebook_id}
+
+Ngừng hoạt động bảng giá
+    [Arguments]    ${ten_bang_gia}      ${ten_chi_nhanh}=Chi nhánh trung tâm
+    ${get_branch_id}      Get BranchID by BranchName    ${ten_chi_nhanh}
+    ${get_id_banggia}     Lấy id bảng giá               ${ten_bang_gia}
+    ${get_retailer_id}    Get RetailerID
+    ${get_user_id}      Get User ID
+    ${request_payload}    set variable    { "PriceBook": { "IdOld": 0, "CompareName": "${ten_bang_gia}", "CompareIsActive": true, "CompareStartDate": "2022-01-27T09:56:17.0970000+07:00", "CompareEndDate": "2028-01-27T09:56:17.0970000+07:00", "CompareCommodityDisplayType": 1, "TotalPriceBookDetail": 0, "Id": ${get_id_banggia}, "Name": "${ten_bang_gia}", "IsActive": false, "IsGlobal": false, "CreatedDate": "2022-08-11T10:25:53.0200000+07:00", "CreatedBy": ${get_user_id}, "RetailerId": ${get_retailer_id}, "StartDate": "2022-01-27T09:56:17.0970000+07:00", "EndDate": "2028-01-27T09:56:17.0970000+07:00", "ForAllUser": true, "ForAllCusGroup": true, "CommodityDisplayType": 1, "PriceBookBranches": [ { "BranchId": ${get_branch_id} } ], "PriceBookDetails": [], "PriceBookCustomerGroups": [], "PriceBookUsers": [], "Invoices": [], "AdrApplications": [], "Returns": [], "discountTypes": { "money": "VND", "percent": "%" }, "CalcValueType": "%", "CalcValue": 0, "CalcZone": true, "CalcPriceType": -999999, "oparationTypes": { "plus": "+", "sub": "-" }, "oparation": "+", "UseAutoCreateProducts": false, "UseAutoRound": false, "UseAutoRoundValue": 0, "selectedUser": [], "selectedBranch": [ ${get_branch_id} ], "selectedCustomerGroup": [], "defaultCalcPriceType": -999999, "calcActive": 1 }, "IsUpdateProduct": false }
+    log    ${request_payload}
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;      Retailer=${RETAILER_NAME}       BranchId=${BRANCH_ID}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1
+    ${resp1}=    Post Request    lolo    /pricebook    data=${request_payload}    headers=${headers}
+    Log    ${resp1.request.body}
+    Log    ${resp1.json()}
+    log    ${resp1.status_code}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    Log to Console    ${resp1.json()}
+
+Active hoạt động bảng giá
+    [Arguments]    ${ten_bang_gia}      ${ten_chi_nhanh}=Chi nhánh trung tâm
+    ${get_branch_id}      Get BranchID by BranchName    ${ten_chi_nhanh}
+    ${get_id_banggia}     Lấy id bảng giá               ${ten_bang_gia}
+    ${get_retailer_id}    Get RetailerID
+    ${get_user_id}      Get User ID
+    ${request_payload}  set variable    { "PriceBook": { "IdOld": 0, "CompareName": "${ten_bang_gia}", "CompareIsActive": false, "CompareStartDate": "2022-01-27T09:56:17.0970000+07:00", "CompareEndDate": "2028-01-27T09:56:17.0970000+07:00", "CompareCommodityDisplayType": 1, "TotalPriceBookDetail": 0, "Id": ${get_id_banggia}, "Name": "${ten_bang_gia}", "IsActive": true, "IsGlobal": false, "CreatedDate": "2022-08-11T10:25:53.0200000+07:00", "CreatedBy": ${get_user_id}, "ModifiedDate": "2022-08-11T11:02:30.1900000+07:00", "ModifiedBy": ${get_user_id}, "RetailerId": ${get_retailer_id}, "StartDate": "2022-01-27T09:56:17.0970000+07:00", "EndDate": "2028-01-27T09:56:17.0970000+07:00", "ForAllUser": true, "ForAllCusGroup": true, "CommodityDisplayType": 1, "PriceBookBranches": [ { "BranchId": ${get_branch_id} } ], "PriceBookDetails": [], "PriceBookCustomerGroups": [], "PriceBookUsers": [], "Invoices": [], "AdrApplications": [], "Returns": [], "discountTypes": { "money": "VND", "percent": "%" }, "CalcValueType": "%", "CalcValue": 0, "CalcZone": true, "CalcPriceType": -999999, "oparationTypes": { "plus": "+", "sub": "-" }, "oparation": "+", "UseAutoCreateProducts": false, "UseAutoRound": false, "UseAutoRoundValue": 0, "selectedUser": [], "selectedBranch": [ ${get_branch_id} ], "selectedCustomerGroup": [], "defaultCalcPriceType": -999999, "calcActive": 1 }, "IsUpdateProduct": false }
+    log    ${request_payload}
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;      Retailer=${RETAILER_NAME}       BranchId=${BRANCH_ID}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1
+    ${resp1}=    Post Request    lolo    /pricebook    data=${request_payload}    headers=${headers}
+    Log    ${resp1.request.body}
+    Log    ${resp1.json()}
+    log    ${resp1.status_code}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    Log to Console    ${resp1.json()}
+
+Thay đổi giá bán của hàng hóa trong bảng giá
+    [Arguments]    ${ten_bang_gia}    ${ma_sp}
+    ${gia_moi}                  generate random string      6   [NUMBERS]
+    set test variable           ${gia_moi}     ${gia_moi}
+    Changing price in price book thr API    ${ten_bang_gia}    ${ma_sp}    ${gia_moi}
+
+Xóa bảng giá
+    [Arguments]    ${name}
+    Delete price book thr API   ${name}
