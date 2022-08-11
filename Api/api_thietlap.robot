@@ -1467,12 +1467,6 @@ Lấy thông tin cấu hình thiết lập
     ${response}=    get request     API     /${san_tmdt}/${channel_id}    headers=${headers}
     log     ${response.text}
     set test variable    ${response}    ${response}
-#    ${json}=             evaluate        json.loads('''${response.text}''')    json
-#    ${isSyncPrice}  get from dictionary   ${json}   IsSyncPrice
-#    ${new_json}    create dictionary
-#    ...     SendoApp=${json}
-#    ...     IsSyncPrice=${isSyncPrice}
-#    log     ${new_json}
 
 Bật đồng bộ giá
     [Arguments]    ${san_tmdt}    ${bang_gia}=0      ${bang_gia_khuyen_mai}=0
