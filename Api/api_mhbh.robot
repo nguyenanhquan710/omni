@@ -23,14 +23,14 @@ ${endpoint_phanbo_mhbh}    /customers/{0}/surplusallocation?24inlinecount=allpag
 *** Keywords ***
 API tạo đơn đặt hàng tại màn hình bán hàng live
     [Documentation]     Tạo đơn đặt hàng với lựa chọn bán thường và phương thức thanh toán là tiền mặt => mục đích để test TC đồng bộ tồn không cần đơn trên sàn
-    ...     keyword này chỉ tạo đơn hàng với 1 mặt hàng KV
+    ...     keyword này chỉ tạo đơn hàng với 1 mặt hàng KV. Do màn hình bán hàng trên Dev vẫn còn là phiên bản cũ nên API này không chạy được
     [Arguments]    ${sdt_kh}    ${ma_hh_kv}    ${so_luong}
     ${get_id_kh}   ${ma_kh}    Get customer id and code by number phone thr api      ${sdt_kh}
     run keyword if     '${get_id_kh}'=='0'    create new customer with mobile number     ${sdt_kh}
     ${get_id_kh}   ${ma_kh}    run keyword if     '${get_id_kh}'=='0'    Get customer id and code by number phone thr api      ${sdt_kh}
     ${ten_kh}    get customer name frm api    ${ma_kh}
     ${RETAILER_ID}    get retailerid
-    ${Uuid}      Generate Random String    4    [NUMBERS][NUMBERS]
+    ${Uuid}      Generate Random String    8    [NUMBERS][NUMBERS]
     ${Uuid_code}      Catenate      SEPARATOR=      WA     ${Uuid}
     ${get_id_sp}    get product id thr api     ${ma_hh_kv}
     ${ten_hh_kv}    ${get_gia_ban}     get product name and price frm api    ${ma_hh_kv}
