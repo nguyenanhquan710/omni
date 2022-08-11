@@ -152,7 +152,10 @@ Get list product infor thr API
     Return From Keyword    ${list_product_infor}
 
 Update product thr API
-    [Arguments]     ${loai_hh}   ${ma_hh}  ${ma_hh_up}   ${gia_ban}      ${ton_kho}
+    [Arguments]     ${loai_hh}   ${ma_hh}  ${ma_hh_up}   ${gia_ban}      ${ton_kho}    ${branch_name}=default
+    ${branchid_new}     run keyword if     '${branch_name}'!='default'     get branchid by branchname     ${branch_name}
+    run keyword if     '${branchid_new}'=='0'    fail     Chi nhánh '${branch_name}' chưa được tạo trên gian hàng ${RETAILER_NAME}
+    ${branchid}    set variable if      '${branchid_new}'!='None'    ${branchid_new}     ${BRANCH_ID}
     ${list_product_infor}     Get list product infor thr API      ${ma_hh}
     ${ma_hh_up}     Set Variable If    '${ma_hh_up}'=='none'    ${ma_hh}      ${ma_hh_up}
     ${gia_ban}     Set Variable If    '${gia_ban}'=='none'     ${list_product_infor[3]}     ${gia_ban}
@@ -166,7 +169,7 @@ Update product thr API
     ${data1}    Evaluate    (None, '[]')
     ${payload}    Create Dictionary    Product=${data}    ListUnitPriceBookDetail=${data1}
     Log    ${payload}
-    ${header}    Create Dictionary    Authorization=${bearertoken}  retailer=${RETAILER_NAME}   branchid=${BRANCH_ID}
+    ${header}    Create Dictionary    Authorization=${bearertoken}     retailer=${RETAILER_NAME}   branchid=${branchid}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   headers=${header}
     ${resp1}=    Post Request    lolo    /products/photo?kvuniqueparam=2020    files=${payload}
     Log    ${resp1.request.body}

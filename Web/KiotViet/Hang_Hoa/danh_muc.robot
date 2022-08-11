@@ -246,10 +246,10 @@ Chọn tên shop shopee để xuất file
 
 Chọn bảng giá để xuất file
     [Arguments]    ${ten_bang_gia}
-    mouse over    ${dropdown_list_bang_gia}
-    wait element and click    ${dropdown_list_bang_gia}
-    wait until element is visible    //li[@role='option' and .='${ten_bang_gia}']
-    click element using js     //li[@role='option' and .='${ten_bang_gia}']
+    run keyword and ignore error      mouse over    ${dropdown_list_bang_gia}
+    run keyword and ignore error      wait element and click    ${dropdown_list_bang_gia}
+    run keyword and ignore error      wait until element is visible    //li[@role='option' and .='${ten_bang_gia}']
+    run keyword and ignore error      click element using js     //li[@role='option' and .='${ten_bang_gia}']
     wait element and click      ${button_xac_nhan_bang_gia}
     wait until element is not visible     ${button_xac_nhan_bang_gia}
 
@@ -368,7 +368,7 @@ ${loading_import_export}                //*[@id='importExportContent']//span[tex
 ${button_colse_export_shopee_file}      //span[contains(text(),'Xuất file hàng hóa mẫu')]/following-sibling::div/a[.='Close']
 ${button_ngung_kinh_doanh}              //a[text()=' Ngừng kinh doanh']
 ${button_dong_y}                        //a[@ng-click="onSave()"]
-${button_xuat_file_mau_shopee}          //a[.=' Xuất file mẫu Shopee']
+${button_xuat_file_mau_shopee}          //a[.=' Xuất file mẫu Shopee, Tiktok Shop']
 ${button_select_bang_gia_xuat_file_mau}     //label[.='Bảng giá']/following-sibling::div//span[text()='select']
 ${input_tim_kiem_bang_gia_xuat_file}        //div[@class="k-animation-container"]//input
 ${button_xac_nhan_xuat_file}            //a[.="Xác nhận"]

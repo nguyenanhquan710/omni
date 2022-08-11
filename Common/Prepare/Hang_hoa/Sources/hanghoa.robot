@@ -13,7 +13,7 @@ Resource          ../../../../Api/api_thietlapgia.robot
 Resource          ../../../../Api/api_danhmuc_thuoc.robot
 
 *** Variables ***
-${uri_tim_hh}                        /branchs/${BRANCH_ID}/masterproducts?format=json&Includes=ProductAttributes&ForSummaryRow=true&CategoryId=0&AttributeFilter=[]&ProductKey={}&ProductTypes=&IsImei=2&IsFormulas=2&IsActive=true&AllowSale=&IsBatchExpireControl=2&ShelvesIds=&TrademarkIds=&StockoutDate=alltime&supplierIds=&take=15&skip=0&page=1&pageSize=15&filter[logic]=and
+${uri_tim_hh}                        /branchs/{0}/masterproducts?format=json&Includes=ProductAttributes&ForSummaryRow=true&CategoryId=0&AttributeFilter=[]&ProductKey={}&ProductTypes=&IsImei=2&IsFormulas=2&IsActive=true&AllowSale=&IsBatchExpireControl=2&ShelvesIds=&TrademarkIds=&StockoutDate=alltime&supplierIds=&take=15&skip=0&page=1&pageSize=15&filter[logic]=and
 
 *** Keywords ***
 API thêm hàng hóa dịch vụ
@@ -137,7 +137,8 @@ Add combo products
     ${branch_pr_cost}     Evaluate    (None, '[{${branch_pr_cost}}]')
     ${payload}    Create Dictionary    ListProducts=${data}     BranchForProductCosts=${branch_pr_cost}
     Log    ${payload}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1
+    ${headers}    create dictionary     retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    Authorization=${bearertoken}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1    headers=${headers}
     ${resp1}=    Post Request    lolo    /products/addmany    files=${payload}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -363,10 +364,14 @@ Get product ID
     ...    ELSE    Return From Keyword    ${get_prd_id}     ${ton_kho_sp}
 
 Get product kv Info thr API
-    [Arguments]    ${ma_hh}
-    ${header}    create dictionary     Authorization=${bearertoken}    Retailer=${RETAILER_NAME}
+    [Arguments]    ${ma_hh}    ${branch_name}=default
+    ${branchid_new}     run keyword if     '${branch_name}'!='default'    get branchid by branchname     ${branch_name}
+    run keyword if     '${branchid_new}'=='0'    fail     Chi nhánh '${branch_name}' chưa được tạo trên gian hàng ${RETAILER_NAME}
+    ${branchid_new}    set variable if      '${branchid_new}'!='None'    ${branchid_new}     ${BRANCH_ID}
+    ${header}    create dictionary     Authorization=${bearertoken}    Retailer=${RETAILER_NAME}    retailer=${RETAILER_NAME}   branchid=${branchid_new}
     create session      alias1    ${API_URL}    cookies=${resp.cookies}    verify=True
     ${uri_tim_hh}    replace string using regexp     ${uri_tim_hh}    {}    ${ma_hh}
+    ${uri_tim_hh}     replace string     ${uri_tim_hh}    {0}    ${branchid_new}
     ${resp1}    get request      alias1    ${uri_tim_hh}     headers=${header}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
