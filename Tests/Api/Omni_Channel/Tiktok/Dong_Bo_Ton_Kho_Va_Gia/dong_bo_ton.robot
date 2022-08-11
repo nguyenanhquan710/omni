@@ -36,7 +36,7 @@ ${ma_Sku_sp_san}      AUTOinventoryCase
     Bật đồng bộ tồn                           tiktok       3
     kiểm tra hàng hóa kv đã được tạo          ${ma_sp_kv}              ${ten_sp_kv}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok           ${tiktok_shop}     ${ma_Sku_sp_san}    ${ma_sp_kv}
-    Add new purchase order Da xac nhan NCC have payment thr API
+    #Tạo đơn đặt hàng nhập qua API             ${ma_sp_kv}    1   none    none    none    none    none    10000
 
 *** Keywords ***
 Login qua API
@@ -74,4 +74,7 @@ Kiểm tra nội dung đồng bộ trên lịch sử thao tác
     END
 
 Tạo đơn đặt hàng nhập qua API
-    Add new purchase order Da xac nhan NCC have payment thr API      ${input_supplier_code}    ${dict_product_num}   none    none    none    none    none
+    [Arguments]    ${input_product}    ${dict_product_num}    ${dict_newprice}    ${dict_discount}    ${dict_discount1_type}    ${input_discount}
+    ...    ${input_tientrancc}
+    Lấy id hàng hóa trên KV     ${input_product}
+    Add new purchase order Da xac nhan NCC have payment thr API      ${id_sp_KV}    ${dict_product_num}    ${dict_newprice}    ${dict_discount}    ${dict_discount1_type}    ${input_discount}  ${input_tientrancc}

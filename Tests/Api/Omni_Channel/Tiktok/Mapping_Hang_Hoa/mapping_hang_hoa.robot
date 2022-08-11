@@ -15,10 +15,11 @@ ${ten_nhom}           auto_test
     [Documentation]   Thêm mới hàng hóa A ở KV trùng SKU SP B trên sàn tiktok  => TỰ ĐỘNG LIÊN KẾT SP B TRÊN SÀN VỚI SP A TRÊN KV
     [Tags]      KOL-7929    tiktok    smoke   live    dev       api     mapping
     Lấy thông tin cấu hình thiết lập                                tiktok
+    Tùy chỉnh đồng bộ mapping hàng hóa                              tiktok             auto_mapping_product=${False}
+    Xoá hàng hoá KV qua API                                         ${ma_sp_kv}
+    Tạo hàng hoá KV trên trang Danh mục qua API                     ${ma_sp_kv}     ${ten_sp_kv}    ${ten_nhom}     10000      5000      10
     Tùy chỉnh đồng bộ mapping hàng hóa                              tiktok             auto_mapping_product=${True}
-    Xoá hàng hoá KV qua API                              ${ma_sp_kv}
-    Tạo hàng hoá KV trên trang Danh mục qua API          ${ma_sp_kv}     ${ten_sp_kv}    ${ten_nhom}     10000      5000      10
-    Kiểm tra hàng hóa đã mapping qua API                 ${ma_sp_kv}
+    Kiểm tra hàng hóa đã mapping qua API                            ${ma_sp_kv}
 
 [Tiktok] Update mã hàng hóa trên KV và Tự động mapping hàng hoá nếu trùng SKU
     [Documentation]   Update hàng hóa A ở KV trùng SKU SP B trên sàn tiktok  => TỰ ĐỘNG LIÊN KẾT SP B TRÊN SÀN VỚI SP A TRÊN KV
@@ -29,6 +30,11 @@ ${ten_nhom}           auto_test
     Tạo hàng hoá KV trên trang Danh mục qua API          ${ma_sp_kv1}    ${ten_sp_kv}    ${ten_nhom}     10000      5000      10
     Cập nhật mã hàng hóa qua API      ${ma_sp_kv1}    pro     ${ma_sp_kv}
     Kiểm tra hàng hóa đã mapping qua API                 ${ma_sp_kv}
+    Xoá hàng hoá KV qua API                                         ${ma_sp_kv}
+    Xoá hàng hoá KV qua API                                         ${ma_sp_kv1}
+    Tạo hàng hoá KV trên trang Danh mục qua API                     ${ma_sp_kv1}    ${ten_sp_kv}    ${ten_nhom}     10000      5000      10
+    Cập nhật mã hàng hóa qua API                                    ${ma_sp_kv1}    pro     ${ma_sp_kv}
+    Kiểm tra hàng hóa đã mapping qua API                            ${ma_sp_kv}
 
 *** Keywords ***
 Login qua API
