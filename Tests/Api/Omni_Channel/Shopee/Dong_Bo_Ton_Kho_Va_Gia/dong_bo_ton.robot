@@ -137,12 +137,14 @@ ${id_bang_gia_chung}            0
     [Tags]     KOL-10173    shopee    system    live   dev     api    inventory
     [Documentation]    Cập nhật kết nối => Thay đổi công thức đồng bộ số lượng bán = tồn kho - đặt hàng
         ...            Expected Result: Đồng bộ tồn kho đúng theo công thức = tồn kho - đặt hàng lên sàn
+    Tạo đơn đặt hàng MHBH                                                   ${ma_sp_kv}     2
     Lấy thông tin cấu hình thiết lập                                        shopee
-    Bật đồng bộ tồn                                                         shopee        2
+    Bật đồng bộ tồn                                                         shopee          2
     Mapping hàng hóa trên sàn                                               ${ma_sku_shopee}  ${ma_sp_kv}
     Lấy thông tin tồn kho hh KV                                             ${ma_sp_kv}
     Lấy thông tin khách hàng đặt qua API                                    ${ma_sp_kv}
     Kiểm tra đồng bộ tồn kho trên Shopee theo công thức tồn kho trừ đặt hàng thông qua API
+    [Teardown]    run keyword and ignore error     Delete order frm Order code     ${order_code}
 
 [Shopee] Kiểm tra đồng bộ tồn kho hàng hóa khi tự động xóa liên kết khi hàng hóa thay đổi
     [Tags]     KOL-10175    shopee    system    live   dev     api    inventory
@@ -191,8 +193,12 @@ ${id_bang_gia_chung}            0
     ...     EXPECT: Đồng bộ đúng tồn kho lên sàn - Lịch sử thao tác đồng bộ
 #    [Tags]     KOL-101754   shopee    system    live   dev     api    inventory
 #    Kiểm tra chưa có liên kết hh đối với sp trên sàn                        SP9555559057
-
 *** Keywords ***
+Tạo đơn đặt hàng MHBH
+    [Arguments]      ${ma_hh_kv}    ${so_luong}
+    ${order_code}    API tạo đơn đặt hàng tại màn hình bán hàng live    0145789545    ${ma_hh_kv}    ${so_luong}
+    set test variable     ${order_code}     ${order_code}
+
 Tạo giá bán ngẫu nhiên
     ${gia_moi}                  generate random string      6   5[NUMBERS]
     set test variable           ${gia_moi}     ${gia_moi}

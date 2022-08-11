@@ -41,13 +41,15 @@ ${ten_nhom}                 auto_test
     [Tags]   KOL-10284    tiki     quick        system    live    dev   api    inventory
     [Documentation]    Cập nhật kết nối => Thay đổi công thức đồng bộ số lượng bán = tồn kho - đặt hàng
         ...            Expected Result: Đồng bộ tồn kho đúng theo công thức = tồn kho - đặt hàng lên sàn
+    Tạo đơn đặt hàng MHBH                                           ${ma_sp_kv}         3
     Lấy thông tin cấu hình thiết lập                                tiki
-    Bật đồng bộ tồn                                                 tiki
-    Lấy item id của sản phẩm                                        ${tiki_shop}   ${ma_sp_kv}
-    Mapping hàng hóa trên sàn                                       ${ma_sku_tiki}  ${ma_sp_kv}
+    Bật đồng bộ tồn                                                 tiki                2
+    Lấy item id của sản phẩm                                        ${tiki_shop}        ${ma_sp_kv}
+    Mapping hàng hóa trên sàn                                       ${ma_sku_tiki}      ${ma_sp_kv}
     Lấy thông tin tồn kho hh KV                                     ${ma_sp_kv}
     Lấy thông tin khách hàng đặt qua API                            ${ma_sp_kv}
     Kiểm tra đồng bộ tồn kho trên tiki theo công thức tồn kho trừ đặt hàng
+    [Teardown]     run keyword and ignore error     Delete order frm Order code     ${order_code}
 
 [Tiki] Kiểm tra đồng bộ tồn kho hàng hóa khi tự động xóa liên kết khi hàng hóa thay đổi
     [Tags]   KOL-10286   tiki     quick        system    live    dev   api    inventory
@@ -123,6 +125,11 @@ ${ten_nhom}                 auto_test
     Kiểm tra đồng bộ giá trên Tiki thông qua API                             ${id_sp_tiki}       ${gia_moi}
     Kiểm tra không đồng bộ tồn KV lên sàn                   ${ma_hh_KV}             ${sku_hh_san}    branch_name=Chi nhánh A
 *** Keywords ***
+Tạo đơn đặt hàng MHBH
+    [Arguments]      ${ma_hh_kv}    ${so_luong}
+    ${order_code}    API tạo đơn đặt hàng tại màn hình bán hàng live    0145789545    ${ma_hh_kv}    ${so_luong}
+    set test variable     ${order_code}     ${order_code}
+
 Lấy item id của sản phẩm trên tiki
     [Arguments]    ${tiki_shop}   ${ma_sp_kv}
     ${id_sp_tiki}  Get item id in Tiki by product code thr API     ${tiki_shop}   ${ma_sp_kv}

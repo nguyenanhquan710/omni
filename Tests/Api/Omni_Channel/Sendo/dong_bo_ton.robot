@@ -13,20 +13,22 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     [Tags]   KOL-1628  sendo   quick  system  smoke   live   api    inventory
     Lấy thông tin cấu hình thiết lập                                            sendo
     Bật đồng bộ tồn                                                             sendo
-    Mapping hàng hóa trên sàn                                                   ${ma_sku_sendo_dong_bo_gia}  ${ma_sp_kv_dong_bo_gia}
-    Lấy item id của sản phẩm                                                    ${sendo_shop}   ${ma_sp_kv_dong_bo_gia}
+    Mapping hàng hóa trên sàn                                                   ${ma_sku_sendo_dong_bo_gia}     ${ma_sp_kv_dong_bo_gia}
+    Lấy item id của sản phẩm                                                    ${sendo_shop}                   ${ma_sp_kv_dong_bo_gia}
     Thay đổi tồn của sản phẩm                                                   ${ma_sp_kv_dong_bo_gia}
     Kiểm tra đồng bộ tồn kho trên Sendo thông qua API
 
 [Sendo] Kiểm tra đồng bộ tồn kho hàng hóa = cách thay đổi công thức đồng bộ số lượng bán
    [Tags]   KOL-10317  sendo   quick  system  smoke   live   api    inventory
-   Lấy thông tin cấu hình thiết lập                                             sendo
-   Bật đồng bộ tồn                                                              sendo     2
-   Mapping hàng hóa trên sàn                                                    ${ma_sku_sendo_dong_bo_gia}  ${ma_sp_kv_dong_bo_gia}
-   Lấy item id của sản phẩm                                                     ${sendo_shop}   ${ma_sp_kv_dong_bo_gia}
-   Lấy thông tin tồn kho hh KV                                                  ${ma_sp_kv_dong_bo_gia}
-   Lấy thông tin khách hàng đặt qua API                                         ${ma_sp_kv_dong_bo_gia}
-   Kiểm tra đồng bộ tồn kho trên Sendo theo công thức tồn kho trừ đặt hàng
+    Tạo đơn đặt hàng MHBH                                                        ${ma_sp_kv_dong_bo_gia}     3
+    Lấy thông tin cấu hình thiết lập                                             sendo
+    Bật đồng bộ tồn                                                              sendo     2
+    Mapping hàng hóa trên sàn                                                    ${ma_sku_sendo_dong_bo_gia}  ${ma_sp_kv_dong_bo_gia}
+    Lấy item id của sản phẩm                                                     ${sendo_shop}   ${ma_sp_kv_dong_bo_gia}
+    Lấy thông tin tồn kho hh KV                                                  ${ma_sp_kv_dong_bo_gia}
+    Lấy thông tin khách hàng đặt qua API                                         ${ma_sp_kv_dong_bo_gia}
+    Kiểm tra đồng bộ tồn kho trên Sendo theo công thức tồn kho trừ đặt hàng
+    [Teardown]     run keyword and ignore error     Delete order frm Order code     ${order_code}
 
 [Sendo] Kiểm tra đồng bộ tồn kho và giá bán khi update hàng hóa tại chi nhánh khác chi nhánh chọn đồng bộ
     [Documentation]     1: Chọn bảng giá đồng bộ : Bảng giá  sendo  áp  dụng trên toàn chi nhánh  , chi nhánh đồng bộ là : cn1
@@ -83,7 +85,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Kiểm tra không đồng bộ tồn KV lên sàn                                   ${ma_hh_KV}              ${sku_hh_san}
 
 [Sendo] Kiểm tra đồng bộ tồn kho hàng hóa khi tự động xóa liên kết khi hàng hóa thay đổi
-    [Tags]   KOL-10319   sendo        system    live    dev   api    inventory
+#    [Tags]   KOL-10319   sendo        system    live    dev   api    inventory
     [Documentation]    Bật tự động xóa liên kết khi mã hàng thay đổi. Hàng hóa A1 đang liên kết với hàng hóa A1 trên sàn
        ...             Update mã hàng A1 thành B1 cũng trùng với hàng hóa trên sàn TIKI
        ...             Expected Result: Tự động xóa mapping hàng hóa A1 với hàng A1 và mapping với hàng A2 . Đồng bộ tồn kho lên sàn
@@ -105,7 +107,13 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Lấy thông tin tồn kho hh KV                                         ${ma_sp_kv1_10286}
     Kiểm tra đồng bộ tồn kho trên Tiki thông qua API                    ${ma_sp_kv1_10286}      ${ton_kho}
     Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi            tiki                    auto_delete_mapping_product=${False}
+
 *** Keywords ***
+Tạo đơn đặt hàng MHBH
+    [Arguments]      ${ma_hh_kv}    ${so_luong}
+    ${order_code}    API tạo đơn đặt hàng tại màn hình bán hàng live    0145789545    ${ma_hh_kv}    ${so_luong}
+    set test variable     ${order_code}     ${order_code}
+
 Kiểm tra hàng combo đã được tạo
     [Arguments]     ${ma_hh_combo}    ${ten_hh_combo}     ${ma_hh_combo1}    ${ma_hh_combo2}    ${nhom_hh}=auto_test
     ${get_pr_id_1}    Get product ID    ${ma_hh_combo}
