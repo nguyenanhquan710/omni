@@ -2493,6 +2493,13 @@ Lấy thông tin khách hàng đặt qua API
     ${KH_dat}    set variable if    ${KH_dat}    ${KH_dat}[0]    0
     set test variable     ${KH_dat}    ${KH_dat}
 
+Lấy thông tin đặt hàng nhập qua API
+    [Arguments]    ${ma_hh_kv}
+    ${resp}    Get product kv Info thr API     ${ma_hh_kv}
+    ${dat_hang_nhap}    get value from json    ${resp.json()}     $..Data[?(@.Code=="${ma_hh_kv}")].OnOrder
+    ${dat_hang_nhap}     set variable if       ${dat_hang_nhap}     ${dat_hang_nhap}[0]    0
+    set test variable     ${dat_hang_nhap}     ${dat_hang_nhap}
+
 Lấy id hàng hóa trên KV
     [Arguments]    ${input_product}
     ${id_sp_KV}   Get product id thr API      ${input_product}

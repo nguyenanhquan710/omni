@@ -36,7 +36,9 @@ ${ma_Sku_sp_san}      AUTOinventoryCase
     Bật đồng bộ tồn                           tiktok       3
     kiểm tra hàng hóa kv đã được tạo          ${ma_sp_kv}              ${ten_sp_kv}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok           ${tiktok_shop}     ${ma_Sku_sp_san}    ${ma_sp_kv}
-    #Tạo đơn đặt hàng nhập qua API             ${ma_sp_kv}    1   none    none    none    none    none    10000
+    Tạo đơn đặt hàng nhập trên KV qua API     ${ma_sp_kv}
+    Lấy thông tin đặt hàng nhập qua API       ${ma_sp_kv}
+    Kiểm tra Lịch sử đồng bộ                  ${ma_sp_kv} thành công: SL sẵn bán:${ton_cong_dathangnhap}
 
 *** Keywords ***
 Login qua API
@@ -73,8 +75,15 @@ Kiểm tra nội dung đồng bộ trên lịch sử thao tác
         run keyword if      '${i}'=='3'    FAIL      Chưa có LSTT đồng bộ tồn
     END
 
-Tạo đơn đặt hàng nhập qua API
-    [Arguments]    ${input_product}    ${dict_product_num}    ${dict_newprice}    ${dict_discount}    ${dict_discount1_type}    ${input_discount}
-    ...    ${input_tientrancc}
+Tạo đơn đặt hàng nhập trên KV qua API
+    [Arguments]     ${input_product}
     Lấy id hàng hóa trên KV     ${input_product}
-    Add new purchase order Da xac nhan NCC have payment thr API      ${id_sp_KV}    ${dict_product_num}    ${dict_newprice}    ${dict_discount}    ${dict_discount1_type}    ${input_discount}  ${input_tientrancc}
+    Tạo đơn đặt hàng nhập qua API
+
+Kiểm tra đồng bộ tồn kho trên tiktok theo công thức tồn kho công đặt hàng nhập thông qua API
+    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ tồn kho trên tiktok theo công thức tồn kho công đặt hàng nhập
+
+Kiểm tra đồng bộ tồn kho trên tiktok theo công thức tồn kho công đặt hàng nhập
+    [Arguments]     ${item_id}=${ma_Sku_sp_san}
+    ${ton_cong_dathangnhap}   evaluate   ${ton_kho}+${dat_hang_nhap}
+    set test variable     ${ton_cong_dathangnhap}     ${ton_cong_dathangnhap}

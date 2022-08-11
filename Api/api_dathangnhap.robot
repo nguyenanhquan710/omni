@@ -809,3 +809,18 @@ Update order supplier frm existing order supplier
     Log    ${resp.json()}
     Log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    200
+
+Tạo đơn đặt hàng nhập qua API
+    [Timeout]    3 minutes
+    ${get_id_nguoitao}    Get RetailerID
+    ${get_id_nguoiban}    Get User ID
+    ${body}    catenate    { "OrderSupplier": { "ImportDate": null, "OrderSupplierDetails": [ { "ProductId": ${id_sp_KV}, "Product": { "Name": "AUTOinventoryCaseTIKTOK", "Code": "AUTOinventoryCaseTIKTOK", "IsLotSerialControl": false }, "ProductName": "AUTOinventoryCaseTIKTOK", "ProductCode": "AUTOinventoryCaseTIKTOK", "Description": "", "BasePrice": 66000, "Price": 50000, "priceAfterDiscount": 50000, "Quantity": 1, "ShowUnit": false, "ListProductUnit": [ { "Id": ${id_sp_KV}, "Unit": "", "Code": "AUTOinventoryCaseTIKTOK", "Conversion": 0, "MasterUnitId": 0 } ], "Units": [ { "Id": ${id_sp_KV}, "Unit": "", "Code": "AUTOinventoryCaseTIKTOK", "Conversion": 0, "MasterUnitId": 0 } ], "Unit": "", "SelectedUnit": ${id_sp_KV}, "OnHand": 682, "OnOrder": 1, "Reserved": 0, "ActualReserved": 0, "tabIndex": 100, "ViewIndex": 1, "rowNumber": 0, "TotalValue": 50000, "Discount": null, "Allocation": 0, "AllocationSuppliers": 0, "AllocationThirdParty": 0, "OrderByNumber": 0 } ], "UserId": ${get_id_nguoiban}, "CompareUserId": ${get_id_nguoiban}, "User": { "id": ${get_id_nguoiban}, "username": "admin", "givenName": "Trương Văn Hòa", "Id": ${get_id_nguoiban}, "UserName": "admin", "GivenName": "Trương Văn Hòa", "IsAdmin": true, "IsLimitedByTrans": false, "IsShowSumRow": true, "Theme": null, "Language": null }, "Description": "", "CompareSupplierId": 0, "SubTotal": 50000, "Branch": { "id": ${BRANCH_ID}, "name": "Chi nhánh trung tâm", "Id": ${BRANCH_ID}, "Name": "Chi nhánh trung tâm", "Address": "1A Nguyễn Ảnh Thủ, Hiệp Thành, Quận 12, Tp. Hồ Chí Minh", "LocationName": null, "WardName": null, "ContactNumber": "(08) 6265 3999", "SubContactNumber": null, "GmbStatus": 1, "PharmacySyncStatus": null }, "Status": 1, "StatusValue": "Đã xác nhận NCC", "CompareStatusValue": "Phiếu tạm", "Discount": 0, "CompareDiscount": 0, "DiscountRatio": 0, "Id": 0, "Account": {}, "Total": 50000, "TotalQuantity": 1, "ExpensesOthersTitle": "", "ExpensesOthersRtpTitle": "", "OrderSupplierExpensesOthers": [], "OrderSupplierExpensesOthersRs": [], "OrderSupplierExpensesOthersRtp": [], "ExReturnSuppliers": 0, "ExReturnThirdParty": 0, "PaidAmount": 0, "PayingAmount": 0, "ChangeAmount": -50000, "paymentMethod": "", "BalanceDue": 50000, "paymentReturnType": 0, "OriginTotal": 50000, "paymentMethodObj": null, "PurchaseOrderExpenssaveDataesOthers": [], "PurchasePayments": [], "BranchId": ${BRANCH_ID} }, "Complete": true, "CopyFrom": 0 }
+    Log   ${body}
+    ${ma_phieu}    Generate code automatically    PDN
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=UTF-8    Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    Zone=${env}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1
+    ${resp}=    Post Request    lolo    /ordersuppliers    data=${body}    headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.json()}
+    Log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200
