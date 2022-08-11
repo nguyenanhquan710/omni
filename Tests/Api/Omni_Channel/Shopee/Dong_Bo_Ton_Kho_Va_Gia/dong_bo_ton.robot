@@ -241,7 +241,7 @@ Kiểm chi nhánh đã được tạo
 Kiểm tra HH dịch vụ đã được tạo
     [Arguments]     ${ma_hh_service}    ${ten_hh_service}         ${nhom_hh}=auto_test
     ${get_pr_id_1}    Get product ID    ${ma_hh_service}
-    run keyword if    '${get_pr_id_1}'=='0'    add service     ${ma_hh_service}    ${ten_hh_service}    ${ten_nhom}    100000    50000
+    run keyword if    '${get_pr_id_1}'=='0'    add service     ${ma_hh_service}    ${ten_hh_service}    ${nhom_hh}    100000    50000
 
 Kiểm tra lịch sử thao tác không có nội dung đồng bộ
     [Arguments]    @{message}
