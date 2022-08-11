@@ -26,3 +26,12 @@ def get_signature_lazada(path, params, secret_key):
     data_bytes = bytes(base_string, 'latin-1')
     sign = hmac.new(key_bytes, data_bytes, hashlib.sha256).hexdigest().upper()
     return sign
+
+
+def get_signature_tiktok(query, app_secret):
+    base_string = query.replace("&", "").replace("?", "").replace("=", "")
+    base_string = app_secret+base_string+app_secret
+    key_bytes = bytes(app_secret, 'latin-1')
+    data_bytes = bytes(base_string, 'latin-1')
+    sign = hmac.new(key_bytes, data_bytes, hashlib.sha256).hexdigest()
+    return sign
