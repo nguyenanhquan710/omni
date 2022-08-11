@@ -53,6 +53,19 @@ ${endpoint_vouchercode}    /voucher?%24inlinecount=allpages&CampaignId={0}&%24to
 ${endpoint_delete_voucher}    /voucherCampaign/{0}?kvuniqueparam=2020
 
 *** Keywords ***
+API Đổi chi nhánh
+    [Arguments]    ${branch_name}
+    ${branch_id}     get branchid by branchname     ${branch_name}
+    run keyword if     '${branch_id}'=='0'    FAIL     chi nhánh "${branch_name}" chưa được tạo trên gian hàng ${RETAILER_NAME}
+    ${data_str}    set variable     {"branchId":"${branch_id}"}
+    ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8    retailer=xteamtestauto01    branchid=${BRANCH_ID}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
+    ${resp3}=    Post Request    lolo    /branchs/changebranch    data=${data_str}    headers=${headers1}
+    Log    ${resp3.request.body}
+    Log    ${resp3.json()}
+    log    ${resp3.status_code}
+    Should Be Equal As Strings    ${resp3.status_code}    200
+
 Toggle surcharge percentage
     [Arguments]    ${surchage_code}    ${status}
     [Timeout]    5 minute
