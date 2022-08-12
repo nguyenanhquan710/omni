@@ -54,6 +54,7 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
     Bật đồng bộ giá                                         tiki                  ${pricebook_id}
     Mapping hàng hóa trên sàn                               ${ma_sku_tiki}        ${ma_sp_kv}
     Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sp_kv}
+    Kiểm tra hàng hóa đã đồng bộ                            ${ma_sp_kv}
     Lấy giá của hàng hóa trên sàn tmdt                      ${id_sp_tiki}
     Lấy id hàng hóa trên KV                                 ${ma_sp_kv}
     Xóa hàng hóa khỏi bảng giá qua API                      ${pricebook_id}       ${id_sp_KV}
@@ -200,7 +201,7 @@ Lấy giá của hàng hóa trên sàn tmdt
 
 Kiểm tra giá của hàng hóa không đồng bộ lên sàn
     [Arguments]    ${id_hang_hoa}
-    sleep    60s
+    sleep    40s
     ${response}     Get item information via tiki api     ${id_hang_hoa}
     should be equal      ${gia_cu}     ${response.json()['price']}
 
@@ -209,3 +210,13 @@ Kiểm tra đồng bộ giá khi vừa liên kết hàng hóa
     Lấy giá của hàng hóa trên sàn tmdt                      ${id_sp_tiki}
     Lấy giá hàng hóa trên KV                                ${ma_sp_kv}
     should be equal as numbers        ${gia_cu}             ${gia_sp_kv}
+
+Kiểm tra hàng hóa đã đồng bộ
+    [Arguments]    ${ma_sp_kv}
+    ${product_info}     Get list product infor thr API          ${ma_sp_kv}
+    wait until keyword succeeds    ${retry}x    ${retry_interval}       Kiểm tra hàng hóa mapping đã đồng bộ giá   ${product_info[3]}
+
+Kiểm tra hàng hóa mapping đã đồng bộ giá
+    [Arguments]    ${gia_sp_kv}
+    ${response}         Get item information via tiki api     ${id_sp_tiki}
+    should be equal as numbers   ${response.json()['price']}    ${gia_sp_kv}
