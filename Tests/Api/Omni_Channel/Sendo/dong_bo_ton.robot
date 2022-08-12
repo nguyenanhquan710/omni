@@ -108,8 +108,8 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     # Update mã hàng ${ma_hh_KV} thành ${sku_sp_2} trùng với hàng hóa trên sàn Sendo
     Cập nhật mã hàng hóa qua API                                        ${ma_hh_KV}       pro     ${sku_sp_2}     # SAU key này mã hh bị đổi từ  ${ma_hh_KV} -> ${sku_sp_2}
     # Tự động xóa mapping hàng hóa A1 với hàng C1, và mapping A1 với C1
-    Kiểm tra hàng hóa đã tự động xóa mapping                            ${sku_sp_1}         ${ma_hh_KV}
-    Kiểm tra hàng hóa đã tự động mapping qua API                               ${sku_sp_1}         ${ma_hh_KV}
+    Kiểm tra hàng hóa đã tự động xóa mapping                            ${sku_sp_1}         ${sku_sp_2}
+    Kiểm tra hàng hóa đã tự động mapping qua API                               ${sku_sp_2}         ${sku_sp_2}
     #  Đồng bộ tồn kho lên sàn
     Lấy thông tin tồn kho hh KV                                         ${sku_sp_2}
     Lấy item id của sản phẩm                                            ${sendo_shop}       ${sku_sp_2}
@@ -199,7 +199,7 @@ Kiểm tra hàng hóa đã tự động mapping qua API
 Kiểm tra hàng hóa đã mapping
     [Arguments]    ${sku_sp_san}    ${ma_hh_kv}
     ${resp}    API GET thông tin hàng hóa trên sàn Sendo           ${sendo_shop}        ${sku_sp_san}
-    ${check}    run keyword and return status      should contain              ${resp.text}         KvProductSku":"${ma_hh_kv}"
+    should contain              ${resp.text}         KvProductSku":"${ma_hh_kv}"
 
 Tạo giá bán ngẫu nhiên
     ${gia_moi}                  generate random string      6   [NUMBERS]123456789

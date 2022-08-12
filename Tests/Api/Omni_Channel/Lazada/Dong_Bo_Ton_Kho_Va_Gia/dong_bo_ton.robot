@@ -59,23 +59,36 @@ ${ten_nhom}           auto_test
 
 [Lazada] Kiểm tra đồng bộ tồn kho hàng hóa khi tự động xóa liên kết khi hàng hóa thay đổi
     [Tags]     KOL-10269    lazada      system  live    dev   api    inventory
-    [Documentation]    Bật tự động xóa liên kết khi mã hàng thay đổi. Hàng hóa A1 đang liên kết với hàng hóa A1 trên sàn
-       ...             Update mã hàng A1 thành B1 cũng trùng với hàng hóa trên sàn LZD
-       ...            Expected Result: Tự động xóa mapping hàng hóa A1 với hàng A1 và mapping với hàng A2 . Đồng bộ tồn kho lên sàn
-    Lấy thông tin cấu hình thiết lập                                            lazada
-    Bật đồng bộ tồn                                                             lazada
-    Tùy chỉnh đồng bộ mapping hàng hóa                                          Lazada           auto_mapping_product=${True}
-    Xoá hàng hoá KV qua API                                                     ${ma_sp_kv_10269}
-    Tạo hàng hoá KV trên trang Danh mục qua API                                 ${ma_sp_kv_10269}      ${ma_sp_kv_10269}    ${ten_nhom}     10000      5000      10
-    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết              ${ma_sp_kv_10269}      ${ma_sp_kv_10269}
-    Lấy thông tin cấu hình thiết lập                                            lazada
-    Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi                    lazada         auto_delete_mapping_product=${True}
-    Xoá hàng hoá KV qua API                                                     ${ma_sp_kv1_10269}
-    Cập nhật mã hàng hóa qua API                                                ${ma_sp_kv_10269}     pro      ${ma_sp_kv1_10269}
-    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết              ${ma_sp_kv1_10269}      ${ma_sp_kv1_10269}
-    Lấy thông tin tồn kho hh KV                                                 ${ma_sp_kv1_10269}
-    Kiểm tra đồng bộ tồn kho trên Lazada thông qua API                          ${ma_sp_kv1_10269}      ${ton_kho}
-    Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi                    lazada         auto_delete_mapping_product=${False}
+    [Documentation]    Bật tự động xóa liên kết khi mã hàng thay đổi. Hàng hóa B1 KV đang liên kết với hàng hóa A1 trên sàn
+       ...             Update mã hàng B1 thành B2 (hàng B2 là hàng trên lazada) cũng trùng với hàng hóa trên sàn lazada
+       ...             Expected Result: Tự động xóa mapping hàng hóa A1 với hàng B1 và mapping B1 với hàng A2 . Đồng bộ tồn kho lên sàn
+    Tạo biến hàng hóa sàn và KV                                         222222222            lazadaKOL10269xlkhh    KOL-10269 lazada đồng bộ tồn khi thay đổi sku
+                                                                        ...                     ten_bien_sku=sku_sp_1     ten_sp_san=ten_hh_san_1
+    Tạo biến hàng hóa sàn và KV                                         AUTOLazadaMapping            lazadaKOL10269xlkhh     KOL-10269 lazada đồng bộ tồn khi thay đổi sku
+                                                                        ...                      ten_bien_sku=sku_sp_2     ten_sp_san=ten_hh_san_2
+    Kiểm tra hàng hóa KV đã được tạo                                    ${ma_hh_KV}         ${ten_hh_KV}
+    Lấy thông tin cấu hình thiết lập                                    lazada
+    Bật đồng bộ tồn                                                     lazada
+    Lấy thông tin cấu hình thiết lập                                    lazada
+    Tùy chỉnh đồng bộ mapping hàng hóa                                  lazada                    auto_mapping_product=${True}
+    #Bật tự động xóa liên kết khi mã hàng thay đổi
+    Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi            lazada                    auto_delete_mapping_product=${True}
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                    ${sku_sp_1}
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                    ${sku_sp_2}
+    # st1: Hàng hóa KV 5901761958836  đang liên kết với hàng hóa 5907609330789 trên sàn
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada             ${sku_sp_1}             ${ma_hh_KV}
+    Kiểm tra hàng hóa đã tự động mapping qua API                                        ${sku_sp_1}             ${ma_hh_KV}
+    # Update mã hàng ${ma_hh_KV} thành ${sku_sp_2} trùng với hàng hóa trên sàn lazada
+    Cập nhật mã hàng hóa qua API                                        ${ma_hh_KV}       pro     ${sku_sp_2}     # SAU key này mã hh bị đổi từ  ${ma_hh_KV} -> ${sku_sp_2}
+    # Tự động xóa mapping hàng hóa A1 với hàng C1, và mapping A1 với C1
+    Kiểm tra hàng hóa đã tự động xóa mapping                            ${sku_sp_1}         ${sku_sp_2}
+    Kiểm tra hàng hóa đã tự động mapping qua API                               ${sku_sp_2}         ${sku_sp_2}
+    #  Đồng bộ tồn kho lên sàn
+    Lấy thông tin tồn kho hh KV                                         ${sku_sp_2}
+    Lấy item id của sản phẩm                                            ${lazada_shop}       ${sku_sp_2}
+    Kiểm tra đồng bộ tồn kho trên Lazada thông qua API                     ${item_id}      ${ton_kho}
+    Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi            lazada                    auto_delete_mapping_product=${False}
+    [Teardown]     Cập nhật mã hàng hóa qua API                         ${sku_sp_2}       pro     ${ma_hh_KV}    # đổi lại mã hh
 
 [Lazada] Kiểm tra đồng bộ tồn kho với hàng dịch vụ
     [Documentation]     1: Hàng hóa mã B1 là hàng dịch vụ  trên KV
@@ -86,7 +99,7 @@ ${ten_nhom}           auto_test
     Kiểm tra HH dịch vụ đã được tạo                                             1039720         LAZADA đồng bộ tồn kho với hàng dịch vụ 10271
     Lấy thông tin cấu hình thiết lập                                            lazada
     Tùy chỉnh đồng bộ mapping hàng hóa                                          lazada              auto_mapping_product=${True}
-    Kiểm tra hàng hóa đã mapping                                                1039720                 1039720
+    Kiểm tra hàng hóa đã tự động mapping qua API                                                 1039720                 1039720
     Kiểm tra Lịch sử đồng bộ                             Đồng bộ thông tin giá bán hàng hóa: Lazada shop: huyenbeory@gmail.com, Bảng giá bán:
     ...                                                                         Bảng giá khuyến mãi: Bảng giá chung - 1039720 thành công: Giá bán: 100,000
     Kiểm tra không đồng bộ tồn KV lên sàn                                       1039720       1039720
@@ -102,7 +115,7 @@ ${ten_nhom}           auto_test
     Lấy thông tin cấu hình thiết lập                                        lazada
     Kiểm tra hàng combo đã được tạo                                         combo10270                      KT Đồng bộ tồn kho lzd combo10270       TP01macombo10270        TP02macombo10270
     Tùy chỉnh đồng bộ mapping hàng hóa                                      lazada              auto_mapping_product=${True}
-    Kiểm tra hàng hóa đã mapping                                            combo10270          combo10270
+    Kiểm tra hàng hóa đã tự động mapping qua API                                             combo10270          combo10270
     Kiểm tra Lịch sử đồng bộ                         Đồng bộ thông tin giá bán hàng hóa: Lazada shop: huyenbeory@gmail.com, Bảng giá bán:
     ...                                                                     Bảng giá khuyến mãi: Bảng giá chung - combo10270 thành công: Giá bán: 100,000
     Kiểm tra không đồng bộ tồn KV lên sàn                                   combo10270                      combo10270
@@ -129,6 +142,21 @@ ${ten_nhom}           auto_test
     Kiểm tra không đồng bộ tồn KV lên sàn                   ${ma_hh_KV}             ${sku_hh_san}    branch_name=Chi nhánh A
 
 *** Keywords ***
+Kiểm tra hàng hóa đã tự động mapping qua API
+    [Arguments]    ${sku_sp_san}     ${ma_hh_kv}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra hàng hóa đã mapping    ${sku_sp_san}    ${ma_hh_kv}
+
+Kiểm tra hàng hóa đã tự động xóa mapping
+    [Arguments]    ${sku_sp_san}    ${ma_hh_kv}
+    FOR    ${i}    IN RANGE     ${retry}
+        ${retry_1}         evaluate     ${retry}-1
+        ${resp}    API GET thông tin hàng hóa trên sàn Lazada           ${lazada_shop}        ${sku_sp_san}
+        ${check}    run keyword and return status      should contain              ${resp.text}         KvProductSku":""
+        exit for loop if    ${check}
+        run keyword if     '${check}'=='False'    sleep   ${retry_interval}
+        run keyword if     '${i}'=='${retry_1}'    FAIL    Hàng hóa chưa ${sku_sp_san} tự động xóa mapping với ${ma_hh_kv}
+    END
+
 Tạo đơn đặt hàng MHBH
     [Arguments]      ${ma_hh_kv}    ${so_luong}
     ${order_code}    API tạo đơn đặt hàng tại màn hình bán hàng live    0145789545    ${ma_hh_kv}    ${so_luong}
@@ -148,11 +176,11 @@ Kiểm chi nhánh đã được tạo
     ...     Quận Hoàn Kiếm     phường Trần Hưng Đạo      0145789635
 
 Tạo biến hàng hóa sàn và KV
-    [Arguments]     ${sku_hh_san}    ${ma_hh_KV}    ${ten_hh_KV}
-    set test variable     ${sku_hh_san}    ${sku_hh_san}
-    ${resp}    API GET thông tin hàng hóa trên sàn Lazada    ${lazada_shop}    ${sku_hh_san}
+    [Arguments]     ${sku_hh_san}    ${ma_hh_KV}    ${ten_hh_KV}    ${ten_bien_sku}=sku_hh_san    ${ten_sp_san}=ten_hh_san
+    set test variable     ${${ten_bien_sku}}    ${sku_hh_san}
+    ${resp}    API GET thông tin hàng hóa trên sàn Lazada     ${lazada_shop}    ${sku_hh_san}
     ${ten_hh_san}    get value from json     ${resp.json()}     $.Data..ItemName
-    set test variable     ${ten_hh_san}     ${ten_hh_san}[0]
+    set test variable     ${${ten_hh_san}}     ${ten_hh_san}[0]
     set test variable     ${ma_hh_KV}    ${ma_hh_KV}
     set test variable     ${ten_hh_KV}    ${ten_hh_KV}
 
@@ -191,7 +219,7 @@ Kiểm tra không đồng bộ tồn KV lên sàn
 Kiểm tra hàng hóa đã mapping
     [Arguments]    ${sku_sp_san}    ${ma_hh_kv}
     ${resp}    API GET thông tin hàng hóa trên sàn Lazada          ${lazada_shop}        ${sku_sp_san}
-    ${check}    run keyword and return status      should contain              ${resp.text}         KvProductSku":"${ma_hh_kv}"
+    should contain              ${resp.text}         KvProductSku":"${ma_hh_kv}"
 
 Kiểm tra HH dịch vụ đã được tạo
     [Arguments]     ${ma_hh_service}    ${ten_hh_service}         ${nhom_hh}=auto_test
