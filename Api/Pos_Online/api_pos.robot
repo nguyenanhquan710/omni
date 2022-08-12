@@ -14,7 +14,7 @@ Lấy tất cả đơn hàng trong DS Đã giao
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
     ${get_order}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034","tab":"shipped","exact":true}
     Log    ${get_order}
-    Create Session    lolo1    ${endpoint_kvpos_oders}
+    Create Session    lolo1    ${endpoint_kvpos_oders}   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo1    ${endpoint_oders_get}   data=${get_order}    headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -26,7 +26,7 @@ Lấy tất cả đơn hàng trong DS Đang giao
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
     ${get_order}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034","tab":"shipping","exact":true}
     Log    ${get_order}
-    Create Session    lolo1    ${endpoint_kvpos_oders}
+    Create Session    lolo1    ${endpoint_kvpos_oders}   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo1    ${endpoint_oders_get}   data=${get_order}    headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -38,7 +38,7 @@ Lấy tất cả đơn hàng trong DS Đơn hủy
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
     ${get_order}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034","tab":"to-cancel","exact":true, "canceledTabFilter": "all"}
     Log    ${get_order}
-    Create Session    lolo1    ${endpoint_kvpos_oders}
+    Create Session    lolo1    ${endpoint_kvpos_oders}   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo1    ${endpoint_oders_get}   data=${get_order}    headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -51,7 +51,7 @@ Lấy tất cả đơn hàng đã sẵn sàng giao trong DS Đã xử lý
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
     ${data_cancel_oder}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034","tab":"processed","exact":true,"OrderProcess":2}
     Log    ${data_cancel_oder}
-    Create Session    lolo1    ${endpoint_kvpos_oders}
+    Create Session    lolo1    ${endpoint_kvpos_oders}   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo1    ${endpoint_oders_get}   data=${data_cancel_oder}    headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -65,7 +65,7 @@ Lấy tất cả đơn hàng sẵn sàng giao trong DS Đã xử lý
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
     ${data_cancel_oder}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034","tab":"processed","exact":true,"OrderProcess":2}
     Log    ${data_cancel_oder}
-    Create Session    lolo1    ${endpoint_kvpos_oders}
+    Create Session    lolo1    ${endpoint_kvpos_oders}   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo1    ${endpoint_oders_get}   data=${data_cancel_oder}    headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -76,7 +76,7 @@ Lấy đơn hàng chưa sẵn sàng giao trong DS Đã xử lý
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
     ${data_cancel_oder}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034","tab":"processed","exact":true,"OrderProcess":1}
     Log    ${data_cancel_oder}
-    Create Session    lolo1    ${endpoint_kvpos_oders}
+    Create Session    lolo1    ${endpoint_kvpos_oders}   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo1    ${endpoint_oders_get}   data=${data_cancel_oder}    headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -88,7 +88,7 @@ Lấy tất cả đơn hàng trong DS Chưa xử lý
     ${timestamp}=    get timestamp
     ${data_get_oders}    Set Variable    { "page": 1, "limit": 20, "BranchId":"2911,3035,3036,3034", "tab": "unprocessed", "exact": true }
     Log    ${data_get_oders}
-    Create Session    lolo1    ${endpoint_kvpos_oders}
+    Create Session    lolo1    ${endpoint_kvpos_oders}   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo1    ${endpoint_oders_get}   data=${data_get_oders}    headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}

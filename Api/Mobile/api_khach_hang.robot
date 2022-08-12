@@ -14,7 +14,7 @@ ${endpoint_get_cus_by_phone}                    /fp/customers?Isactive=true&skip
 *** Keywords ***
 Get ID Khách hàng theo số điện thoại Kh
     [Arguments]     ${sdt}
-    create session    ss1    ${Endpoint_mobile}
+    create session    ss1    ${Endpoint_mobile}   timeout=${timeout}     max_retries=${max_retries}
     ${endpoint_get_cus_by_phone}    replace string using regexp     ${endpoint_get_cus_by_phone}    {}    ${sdt}
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
     ${headers}    Create Dictionary      Retailer=${Retailer}        Authorization=${bearer}
@@ -27,7 +27,7 @@ Get ID Khách hàng theo số điện thoại Kh
 
 Get thông tin KH theo số điện thoại
     [Arguments]     ${sdt}
-    create session    ss1    ${Endpoint_mobile}
+    create session    ss1    ${Endpoint_mobile}   timeout=${timeout}     max_retries=${max_retries}
     ${endpoint_get_cus_by_phone}    replace string using regexp     ${endpoint_get_cus_by_phone}    {}    ${sdt}
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
     ${headers}    Create Dictionary      Retailer=${Retailer}        Authorization=${bearer}    verify=True
@@ -54,7 +54,7 @@ Tạo khách hàng
     ${body}    catenate    {"Cust": "{\\"Address\\":\\"${dia_chi}\\",\\"BranchId\\":${BranchId},\\"Comments\\":\\"\\",\\"ContactNumber\\":\\"${dien_thoai}\\",\\"Facebook\\":\\"\\",\\"Id\\":-1,\\"LocationId\\":243,\\"LocationName\\":\\"Hà Nội - Quận Hoàn Kiếm\\",\\"Name\\":\\"${ten_kh}\\",\\"RetailerId\\":${RetailerId},\\"WardName\\":\\"Phường Trần Hưng Đạo\\"}"}
     log    ${body}
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    Content-Type=application/json; charset=UTF-8    #Content-Type=multipart/form-data
-    Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=True
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    requestslibrary.post request     session1    /fp/customers?Offline=false&Force=false    data=${body}
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -70,7 +70,7 @@ Xóa Khách hàng theo ID
     [Arguments]    ${id_kh}
     ${bearer}    get bearer token from app     ${Retailer}     ${User_Name}     ${pass_word}
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}
-    Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=True
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    delete request     session1    /fp/customers/${id_kh}
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -87,7 +87,7 @@ Sửa thông tin khách hàng theo ID
     ${body}    catenate    {"Cust": "{\\"Address\\":\\"1A Yết Kiêu\\",\\"BranchId\\":${BranchId},\\"Code\\":\\"${cus_code}\\",\\"Comments\\":\\"\\",\\"ContactNumber\\":\\"${dien_thoai}\\",\\"Facebook\\":\\"\\",\\"Id\\":${id_kh},\\"LocationId\\":243,\\"LocationName\\":\\"Hà Nội - Quận Hoàn Kiếm\\",\\"Name\\":\\"${cus_Name}\\",\\"RetailerId\\":${RetailerId},\\"WardName\\":\\"Phường Trần Hưng Đạo\\"}"}
     log    ${body}
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    Content-Type=application/json; charset=UTF-8    #Content-Type=multipart/form-data
-    Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=True
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    requestslibrary.post request     session1    /fp/customers?Offline=false&Force=false    data=${body}
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200

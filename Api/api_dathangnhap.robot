@@ -32,7 +32,7 @@ Delete purchase order code
     ${ednpoint_dhn}    StringFormat.Format String    ${endpoint_phieu_dat_hang_nhap}    ${BRANCH_ID}
     ${get_pur_oder_id}    Get data from API    ${ednpoint_dhn}    ${jsonpath_pur_order_id}
     ${endpoint_delete_dhn}    StringFormat.Format String    ${endpoint_delete_phieu_dhn}    ${get_pur_oder_id}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded
     ${resp}=    RequestsLibrary.Delete Request    lolo    ${endpoint_delete_dhn}    headers=${headers}    allow_redirects=True
     Log    ${resp.request.body}
@@ -118,7 +118,7 @@ Post request to create purchase order and get resp
     [Arguments]    ${request_payload}
     [Timeout]    3 minutes
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=UTF-8    Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
-    Create Session    lolo    ${API_URL}    verify=True    debug=1
+    Create Session    lolo    ${API_URL}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    /ordersuppliers    data=${request_payload}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -482,9 +482,9 @@ Execute finish purchase order
     ${get_id_phieu}     Get purchase order id frm API    ${ma_phieu}
     ${data_payload}    StringFormat.Format String   {{"Id":{0},"IsFinalized":true}}    ${get_id_phieu}
     log    ${data_payload}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    ${endpoint_ketthuc_phieudhn}    data=${data_payload}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -586,7 +586,7 @@ Add new purchase order from order suppliers
     ...    ${ma_phieu_nhap}    ${ma_phieu_dhn}    ${get_id_pdhn}    ${get_id_nguoiban}    ${input_supplier_code}    ${ten_ncc}    ${get_id_ncc}    ${get_id_nguoitao}    ${BRANCH_ID}    ${liststring_prs_order_detail}
     Log    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=UTF-8    Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    Zone=${env}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    /purchaseOrders    data=${request_payload}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -766,7 +766,7 @@ Coppy order supplier frm existing order supplier
     ...    ${ma_phieu_dhn}    ${liststring_prs_order_detail}    ${get_id_nguoiban}    ${get_id_nguoitao}    ${input_supplier_code}    ${ten_ncc}    ${get_id_ncc}    ${BRANCH_ID}    ${get_id_pdhn}    ${str_time}
     Log    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=UTF-8    Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    Zone=${env}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    /ordersuppliers    data=${request_payload}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -803,7 +803,7 @@ Update order supplier frm existing order supplier
     ...    ${get_id_pdhn}    ${ma_phieu_dhn}    ${get_id_ncc}    ${BRANCH_ID}    ${get_id_nguoitao}    ${get_id_nguoiban}    ${input_supplier_code}    ${liststring_prs_order_detail}    ${ten_ncc}    ${str_time}
     Log    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=UTF-8    Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    Zone=${env}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    /ordersuppliers    data=${request_payload}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}

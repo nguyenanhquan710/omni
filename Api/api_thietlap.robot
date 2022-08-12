@@ -59,7 +59,7 @@ API Đổi chi nhánh
     run keyword if     '${branch_id}'=='0'    FAIL     chi nhánh "${branch_name}" chưa được tạo trên gian hàng ${RETAILER_NAME}
     ${data_str}    set variable     {"branchId":"${branch_id}"}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8    retailer=xteamtestauto01    branchid=${BRANCH_ID}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /branchs/changebranch    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -90,7 +90,7 @@ Toggle surcharge percentage
     ...    ${surcharge_name}    ${ratio}    ${autogen}    ${return_autogen}    ${status}    ${order}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /surcharge    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -121,7 +121,7 @@ Toggle surcharge VND
     ...    ${surcharge_name}    ${value}    ${autogen}    ${return_autogen}    ${status}    ${order}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /surcharge    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -175,7 +175,7 @@ Toggle status of promotion
     Log    ${json_payload}
     ${bearertoken1}    ${resp.cookies1}     Get BearerToken by Admin from API
     ${headers1}=    Create Dictionary    Authorization=${bearertoken1}    Content-Type=application/json;charset=utf-8    Retailer=${retailer_name}
-    Create Session    mai    ${PROMO_API}       verify=True
+    Create Session    mai    ${PROMO_API}       verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    mai    /campaigns    data=${json_payload}    headers=${headers1}
     Should Be Equal As Strings    ${resp3.status_code}    401
 
@@ -330,7 +330,7 @@ Add new voucher code
     ${data_str}    StringFormat.Format String    {{"Vouchers":["{1}"],"CampaignId":{0}}}    ${voucher_issue_id}    ${list_voucher_code_tosend}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /voucher/save    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Return From Keyword    ${list_voucher_code}
@@ -351,7 +351,7 @@ Add new voucher and publish by API
     ${data_str}    StringFormat.Format String    {{"Vouchers":["{1}"],"CampaignId":{0}}}    ${voucher_issue_id}    ${list_voucher_code_tosend}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /voucher/save    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     #publish
@@ -383,7 +383,7 @@ Get voucher issue info and create new voucher code
     ${data_str}    StringFormat.Format String    {{"Vouchers":["{1}"],"CampaignId":{0}}}    ${voucher_issue_id}    ${list_voucher_code_tosend}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /voucher/save    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Return From Keyword    ${list_voucher_code}    ${voucher_value}    ${voucher_minimum_invoicetotal}
@@ -409,7 +409,7 @@ Toggle supplier's charge VND
     ...    ${status}    ${autogen}    ${user_id}    ${return_autogen}    ${retailer_id}
     Log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /expensesOther    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -437,7 +437,7 @@ Toggle supplier's charge %
     ...    ${status}    ${autogen}    ${user_id}    ${return_autogen}    ${retailer_id}
     Log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /expensesOther    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -465,7 +465,7 @@ Toggle other charge VND
     ...    ${status}    ${autogen}    ${user_id}    ${retailer_id}
     Log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /expensesOther    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -492,7 +492,7 @@ Toggle other charge %
     ...    ${status}    ${autogen}    ${user_id}    ${retailer_id}
     Log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /expensesOther    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -617,7 +617,7 @@ Get name of user
 Delete user
     [Arguments]    ${get_user_id}
     ${endpoint_delete_user}    StringFormat.Format String    ${endpoint_delete_user}    ${get_user_id}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}
     ${resp}=    RequestsLibrary.Delete Request    lolo    ${endpoint_delete_user}    headers=${headers}    allow_redirects=True
     Log    ${resp.request.body}
@@ -663,7 +663,7 @@ Get branch info and validate
 Delete Branch
     [Arguments]    ${get_id_branch}
     ${endpoint_delete_branch}    StringFormat.Format String    ${endpoint_delete_branch}    ${get_id_branch}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}
     ${resp}=    RequestsLibrary.Delete Request    lolo    ${endpoint_delete_branch}    headers=${headers}    allow_redirects=True
     Log    ${resp.request.body}
@@ -713,7 +713,7 @@ Get surcharge id frm API
 Delete Surcharge
     [Arguments]    ${get_id_surcharge}
     ${endpoint_delete_surcharge}    StringFormat.Format String    ${endpoint_delete_surcharge}    ${get_id_surcharge}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}
     ${resp}=    RequestsLibrary.Delete Request    lolo    ${endpoint_delete_surcharge}    headers=${headers}    allow_redirects=True
     Log    ${resp.request.body}
@@ -800,7 +800,7 @@ Get promo info and invoice - product validate
 Delete promo
     [Arguments]    ${get_id_promo}
     ${endpoint_delete_promo}    StringFormat.Format String    ${endpoint_delete_promo}    ${get_id_promo}
-    Create Session    lolo    ${PROMO_API}    cookies=${resp.cookies}
+    Create Session    lolo    ${PROMO_API}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}
     ${resp}=    RequestsLibrary.Delete Request    lolo    ${endpoint_delete_promo}    headers=${headers}    allow_redirects=True
     Log    ${resp.request.body}
@@ -911,7 +911,7 @@ Turn off value in shop config by api
     ${request_payload}      Set Variable    {"Key":"UseElectronicScales","Settings":{"ManagerCustomerByBranch":false,"TimeSheet":true,"UseLazadaIntergate":false,"RewardPoint":true,"BookClosing":false,"UseCod":true,"UseShopeeIntergate":false,"IsBatchExpireIndustry":false,"SellAllowDeposit":false,"ShowPaymentMethod":false,"AllowSellWhenOutStock":true,"IsLimitUserDeviceAccess":false,"IsOffTwoFa":false,"SellDefaultChange":true,"LimitTimeReturn":false,"SellAllowOrder":true,"AllowOrderWhenOutStock":true,"UseTokenApi":false,"PurchaseDefaultChange":false,"AllowUsedDebtorCustomer":false,"LimitDebtorValue":false,"AllowUsedDebtorSupplier":false,"UseAvgCost":true,"UseVariants":true,"UseMultiUnit":true,"UseAutoSuggestProduct":true,"UseImei":false,"UseBatchExpire":false,"UseBarcode":true,"UseCodBranchReceiverReturnConfirm":false,"AutoCheckCod":false,"UsePriceCod":true,"UseCodByKvCarrier":false,"UseSurcharge":true,"HideKVInfo":false,"UseCustomLogo":false,"HideKVAd":false,"UseTotalQuantity":true,"PrintPreview":true,"SMSEmailMarketing":true,"UsePromotion":true,"UseSaleOnline":true,"UsePromotionCombine":false,"UsePromotionForOrder":true,"UseAutoPromotionForInvoice":false,"ExpensesOther":true,"UseVoucher":true,"UseVoucherCombinePromotion":false,"AllowReturnInvoiceHasVoucher":false,"UseElectronicScales":false,"ElectronicScalesCodePad":6,"ChecksumCodePad":0,"AutoSyncKitchen":true,"AllowSellWhenOrderOutStock":true,"UseManufacturing":false,"UseLazadaIntergate":true,"UseShopeeIntergate":true,"UseTikiIntergate":true,"UseSendoIntergate":true,"UseOmniChannelIntergate":true,"NotAllowModifyPurchaseDate":false,"UseExportReportEod":false,"NotAllowModifyOrderDate":true,"NotAllowModifyInvoiceDate":true,"NotAllowModifyReturnDate":true,"NotAllowModifyOrderSupplierDate":false,"NotAllowModifyPurchaseOrderDate":false,"NotAllowModifyPurchaseReturnDate":false,"NotAllowModifyTransferDate":false,"NotAllowModifyDemageItemsDate":false,"NotAllowModifyCashFlowDate":false,"NotAllowModifyStockTakeDate":false,"NotAllowModifyManufacturingDate":false,"RewardPoint_MoneyPerPoint":0,"RewardPoint_IsPointToMoney":false,"RewardPoint_PointToMoney":0,"RewardPoint_MoneyToPoint":0,"RewardPoint_ForDiscountProduct":false,"RewardPoint_ForDiscountInvoice":false,"RewardPoint_ForInvoiceUsingRewardPoint":false,"RewardPoint_ForInvoiceUsingVoucher":false,"RewardPoint_ForAllCustomer":false,"RewardPoint_InvoiceCount":0,"RewardPoint_Type":0,"RewardPoint_Product_IsMoneyPerPoint":true,"RewardPoint_Product_MoneyPerPoint":10000,"RewardPoint_Product_IsPointToMoney":false,"RewardPoint_Product_PointToMoney":0,"RewardPoint_Product_MoneyToPoint":0,"RewardPoint_Product_ForDiscountProduct":false,"RewardPoint_Product_ForDiscountInvoice":false,"RewardPoint_Product_ForInvoiceUsingRewardPoint":false,"RewardPoint_Product_ForInvoiceUsingVoucher":false,"RewardPoint_Product_ForAllCustomer":false,"RewardPoint_Product_InvoiceCount":0,"UseLimitTimeToReturn":false,"ManagerSupplierByBranch":false,"IsWarningReturn":true,"NumberDayToReturn":null,"UseMyKiot":false,"UseOrderSupplier":true,"Warranty":true,"Warranty_RemindOutOfWarrantyDate":false,"WarrantyNotifyDefault":true,"Warranty_RemindOutOfWarrantyDate_BeforeNumDays":0,"Warranty_RemindRepeatWarrantyDate":false,"MaintenanceNotifyDefault":true,"Warranty_RemindRepeatWarrantyDate_BeforeNumDays":0,"Warranty_RemindReturningWarrantyProduct":false,"Warranty_RemindReturningWarrantyProduct_BeforeNumDays":0,"Warranty_DefaultDeliveryDateWarrantyProduct_AfterNumDays":0,"CodePad":6,"IsConnectVG":false,"VgAppToken":"","MailServiceType":0,"GoogleMailAccount":"","GoogleMailPassword":"","YahooMailAccount":"","YahooMailPassword":"","SmtpServer":"","RetailerEmail":"","RetailerEmailAccount":"","RetailerEmailPassword":"","ReplyEmail":"","BccEmail":"","Port":0,"IsUseSSL":false,"CountKiotMailInMonth":0,"LastestSentKiotMail":23,"IsConnectedZalo":false,"ZaloBranchName":"","ZaloBranchId":-1,"ZaloName":"","IsUseZaloSmsHappyBirthday":true,"IsUseZaloSmsConfirmOrder":true,"IsUseZaloSmsConfirmInvoice":true,"ZaloSmsHappyBirthday":"{Ten_Cua_Hang} trân trọng chúc quý khách {Khach_Hang} những lời chúc tốt đẹp nhất nhân dịp sinh nhật. Kính chúc quý khách một sinh nhật nhiều niềm vui và hạnh phúc.","ZaloSmsConfirmOrder":"{Ten_Cua_Hang} cảm ơn quý khách đã đặt hàng tại cửa hàng. Đơn hàng {Ma_Don_Hang} gồm hàng hóa {Ten_Hang_Hoa} với tổng số tiền {Tong_Cong}.","ZaloSmsConfirmInvoice":"{Ten_Cua_Hang} shop cảm ơn quý khách đã mua hàng tại cửa hàng. Đơn hàng mã {Ma_Don_Hang} gồm hàng hóa {Ten_Hang_Hoa} với tổng số tiền {Tong_Cong}.","CodEmailReceiver":"","CodEmailNotification":"","CodContactNumberReceiver":256378913,"CodAccountId":7152,"IsConnectedClientDelivery":true,"IsConnectedPublicApi":false,"UsingMomoPayment":false,"MomoAccountId":0,"MomoEmailReceiver":"","MomoPhoneReceiver":"","MomoPaymentBranchId":0,"RetrictGmbFeature":false,"MomoToken":"","UseFileExportSecurity":false},"UpdateKeys":["ElectronicScalesCodePad","ChecksumCodePad","UseElectronicScales"]}
     Log    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json
-    Create Session    kiotvietapi    ${API_URL}    cookies=${resp.cookies}
+    Create Session    kiotvietapi    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    kiotvietapi    ${endpoint_shop_config_list}    data=${request_payload}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -923,7 +923,7 @@ Turn on - off allow sell when out stock in shop config thr API
     ${request_payload}      StringFormat.Format String    {{"Key":"AllowSellWhenOutStock","Settings":{{"UseCod":true,"RewardPoint":true,"ManagerCustomerByBranch":false,"SellAllowDeposit":false,"ShowPaymentMethod":false,"AllowSellWhenOutStock":{0},"IsLimitUserDeviceAccess":false,"IsOffTwoFa":false,"SellDefaultChange":true,"LimitTimeReturn":false,"SellAllowOrder":true,"AllowOrderWhenOutStock":true,"UseTokenApi":false,"PurchaseDefaultChange":false,"AllowUsedDebtorCustomer":false,"LimitDebtorValue":false,"AllowUsedDebtorSupplier":false,"UseAvgCost":true,"UseVariants":true,"UseMultiUnit":true,"UseImei":true,"UseBatchExpire":false,"UseBarcode":true,"UseCodBranchReceiverReturnConfirm":false,"AutoCheckCod":false,"UsePriceCod":true,"UseCodByKvCarrier":false,"UseSurcharge":true,"HideKVInfo":false,"UseCustomLogo":false,"HideKVAd":false,"UseTotalQuantity":true,"PrintPreview":true,"SMSEmailMarketing":true,"UsePromotion":true,"UseSaleOnline":true,"UsePromotionCombine":false,"UsePromotionForOrder":true,"UseAutoPromotionForInvoice":false,"ExpensesOther":true,"UseVoucher":true,"UseVoucherCombinePromotion":false,"AllowReturnInvoiceHasVoucher":false,"UseElectronicScales":false,"ElectronicScalesCodePad":6,"ChecksumCodePad":0,"AutoSyncKitchen":true,"AllowSellWhenOrderOutStock":true,"UseManufacturing":false,"UseLazadaIntergate":true,"UseShopeeIntergate":true,"UseTikiIntergate":true,"UseSendoIntergate":true,"UseOmniChannelIntergate":true,"NotAllowModifyPurchaseDate":false,"UseExportReportEod":false,"NotAllowModifyOrderDate":true,"NotAllowModifyInvoiceDate":true,"NotAllowModifyReturnDate":true,"NotAllowModifyOrderSupplierDate":false,"NotAllowModifyPurchaseOrderDate":false,"NotAllowModifyPurchaseReturnDate":false,"NotAllowModifyTransferDate":false,"NotAllowModifyDemageItemsDate":false,"NotAllowModifyCashFlowDate":false,"NotAllowModifyStockTakeDate":false,"NotAllowModifyManufacturingDate":false,"RewardPoint_MoneyPerPoint":10000,"RewardPoint_IsPointToMoney":true,"RewardPoint_PointToMoney":1,"RewardPoint_MoneyToPoint":1000,"RewardPoint_ForDiscountProduct":false,"RewardPoint_ForDiscountInvoice":false,"RewardPoint_ForInvoiceUsingRewardPoint":false,"RewardPoint_ForInvoiceUsingVoucher":false,"RewardPoint_ForAllCustomer":true,"RewardPoint_InvoiceCount":0,"RewardPoint_Type":0,"RewardPoint_Product_IsMoneyPerPoint":true,"RewardPoint_Product_MoneyPerPoint":10000,"RewardPoint_Product_IsPointToMoney":false,"RewardPoint_Product_PointToMoney":0,"RewardPoint_Product_MoneyToPoint":0,"RewardPoint_Product_ForDiscountProduct":false,"RewardPoint_Product_ForDiscountInvoice":false,"RewardPoint_Product_ForInvoiceUsingRewardPoint":false,"RewardPoint_Product_ForInvoiceUsingVoucher":false,"RewardPoint_Product_ForAllCustomer":false,"RewardPoint_Product_InvoiceCount":0,"UseLimitTimeToReturn":false,"BookClosing":false,"ManagerSupplierByBranch":false,"IsWarningReturn":true,"NumberDayToReturn":null,"UseMyKiot":false,"UseOrderSupplier":true,"Warranty":true,"TimeSheet":true,"Warranty_RemindOutOfWarrantyDate":false,"WarrantyNotifyDefault":true,"Warranty_RemindOutOfWarrantyDate_BeforeNumDays":0,"Warranty_RemindRepeatWarrantyDate":false,"MaintenanceNotifyDefault":true,"Warranty_RemindRepeatWarrantyDate_BeforeNumDays":0,"Warranty_RemindReturningWarrantyProduct":false,"Warranty_RemindReturningWarrantyProduct_BeforeNumDays":0,"Warranty_DefaultDeliveryDateWarrantyProduct_AfterNumDays":0,"CodePad":6,"IsConnectVG":false,"VgAppToken":"","MailServiceType":0,"GoogleMailAccount":"","GoogleMailPassword":"","YahooMailAccount":"","YahooMailPassword":"","SmtpServer":"","RetailerEmail":"","RetailerEmailAccount":"","RetailerEmailPassword":"","ReplyEmail":"","BccEmail":"","Port":0,"IsUseSSL":false,"CountKiotMailInMonth":0,"LastestSentKiotMail":29,"IsConnectedZalo":false,"ZaloBranchName":"","ZaloBranchId":-1,"ZaloName":"","IsUseZaloSmsHappyBirthday":true,"IsUseZaloSmsConfirmOrder":true,"IsUseZaloSmsConfirmInvoice":true,"ZaloSmsHappyBirthday":"{{Ten_Cua_Hang}} trân trọng chúc quý khách {{Khach_Hang}} những lời chúc tốt đẹp nhất nhân dịp sinh nhật. Kính chúc quý khách một sinh nhật nhiều niềm vui và hạnh phúc.","ZaloSmsConfirmOrder":"{{Ten_Cua_Hang}} cảm ơn quý khách đã đặt hàng tại cửa hàng. Đơn hàng {{Ma_Don_Hang}} gồm hàng hóa {{Ten_Hang_Hoa}} với tổng số tiền {{Tong_Cong}}.","ZaloSmsConfirmInvoice":"{{Ten_Cua_Hang}} shop cảm ơn quý khách đã mua hàng tại cửa hàng. Đơn hàng mã {{Ma_Don_Hang}} gồm hàng hóa {{Ten_Hang_Hoa}} với tổng số tiền {{Tong_Cong}}.","CodEmailReceiver":"","CodEmailNotification":"","CodContactNumberReceiver":"#retailer_phone_default","CodAccountId":0,"IsConnectedClientDelivery":false}},"UpdateKeys":["AllowSellWhenOutStock"]}}    ${status}
     Log    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json
-    Create Session    kiotvietapi    ${API_URL}    cookies=${resp.cookies}
+    Create Session    kiotvietapi    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    kiotvietapi    ${endpoint_shop_config_list}    data=${request_payload}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -934,7 +934,7 @@ Turn on allow use auto promotion invoice in shop config
     ${request_payload}    Set Variable    {"Key":"UsePromotion","Settings":{"SellAllowDeposit":false,"ShowPaymentMethod":false,"AllowSellWhenOutStock":true,"IsLimitUserDeviceAccess":false,"IsOffTwoFa":false,"SellDefaultChange":true,"LimitTimeReturn":false,"SellAllowOrder":true,"AllowOrderWhenOutStock":true,"UseTokenApi":false,"PurchaseDefaultChange":false,"AllowUsedDebtorCustomer":false,"LimitDebtorValue":false,"AllowUsedDebtorSupplier":false,"UseAvgCost":true,"UseVariants":true,"UseMultiUnit":true,"UseImei":true,"UseBatchExpire":false,"UseBarcode":true,"UseCod":true,"UseCodBranchReceiverReturnConfirm":false,"AutoCheckCod":false,"UsePriceCod":true,"UseCodByKvCarrier":false,"UseSurcharge":true,"HideKVInfo":false,"UseCustomLogo":false,"HideKVAd":false,"UseTotalQuantity":true,"PrintPreview":true,"SMSEmailMarketing":true,"UsePromotion":true,"UseSaleOnline":true,"UsePromotionCombine":false,"UsePromotionForOrder":true,"UseAutoPromotionForInvoice":true,"ExpensesOther":true,"UseVoucher":true,"UseVoucherCombinePromotion":false,"AllowReturnInvoiceHasVoucher":false,"UseElectronicScales":false,"ElectronicScalesCodePad":6,"ChecksumCodePad":0,"AutoSyncKitchen":true,"AllowSellWhenOrderOutStock":true,"UseManufacturing":false,"UseLazadaIntergate":true,"UseShopeeIntergate":true,"UseTikiIntergate":true,"UseSendoIntergate":true,"UseOmniChannelIntergate":true,"NotAllowModifyPurchaseDate":false,"UseExportReportEod":false,"NotAllowModifyOrderDate":true,"NotAllowModifyInvoiceDate":true,"NotAllowModifyReturnDate":true,"NotAllowModifyOrderSupplierDate":false,"NotAllowModifyPurchaseOrderDate":false,"NotAllowModifyPurchaseReturnDate":false,"NotAllowModifyTransferDate":false,"NotAllowModifyDemageItemsDate":false,"NotAllowModifyCashFlowDate":false,"NotAllowModifyStockTakeDate":false,"NotAllowModifyManufacturingDate":false,"RewardPoint":true,"RewardPoint_MoneyPerPoint":10000,"RewardPoint_IsPointToMoney":true,"RewardPoint_PointToMoney":1,"RewardPoint_MoneyToPoint":1000,"RewardPoint_ForDiscountProduct":false,"RewardPoint_ForDiscountInvoice":false,"RewardPoint_ForInvoiceUsingRewardPoint":false,"RewardPoint_ForInvoiceUsingVoucher":false,"RewardPoint_ForAllCustomer":true,"RewardPoint_InvoiceCount":0,"RewardPoint_Type":0,"RewardPoint_Product_IsMoneyPerPoint":true,"RewardPoint_Product_MoneyPerPoint":10000,"RewardPoint_Product_IsPointToMoney":false,"RewardPoint_Product_PointToMoney":0,"RewardPoint_Product_MoneyToPoint":0,"RewardPoint_Product_ForDiscountProduct":false,"RewardPoint_Product_ForDiscountInvoice":false,"RewardPoint_Product_ForInvoiceUsingRewardPoint":false,"RewardPoint_Product_ForInvoiceUsingVoucher":false,"RewardPoint_Product_ForAllCustomer":false,"RewardPoint_Product_InvoiceCount":0,"UseLimitTimeToReturn":false,"BookClosing":false,"ManagerCustomerByBranch":false,"ManagerSupplierByBranch":false,"IsWarningReturn":true,"NumberDayToReturn":null,"UseMyKiot":false,"UseOrderSupplier":true,"Warranty":true,"TimeSheet":true,"Warranty_RemindOutOfWarrantyDate":false,"WarrantyNotifyDefault":true,"Warranty_RemindOutOfWarrantyDate_BeforeNumDays":0,"Warranty_RemindRepeatWarrantyDate":false,"MaintenanceNotifyDefault":true,"Warranty_RemindRepeatWarrantyDate_BeforeNumDays":0,"Warranty_RemindReturningWarrantyProduct":false,"Warranty_RemindReturningWarrantyProduct_BeforeNumDays":0,"Warranty_DefaultDeliveryDateWarrantyProduct_AfterNumDays":0,"CodePad":6,"IsConnectVG":false,"VgAppToken":"","MailServiceType":0,"GoogleMailAccount":"","GoogleMailPassword":"","YahooMailAccount":"","YahooMailPassword":"","SmtpServer":"","RetailerEmail":"","RetailerEmailAccount":"","RetailerEmailPassword":"","ReplyEmail":"","BccEmail":"","Port":0,"IsUseSSL":false,"CountKiotMailInMonth":0,"LastestSentKiotMail":29,"IsConnectedZalo":false,"ZaloBranchName":"","ZaloBranchId":-1,"ZaloName":"","IsUseZaloSmsHappyBirthday":true,"IsUseZaloSmsConfirmOrder":true,"IsUseZaloSmsConfirmInvoice":true,"ZaloSmsHappyBirthday":"{{Ten_Cua_Hang}} trân trọng chúc quý khách {{Khach_Hang}} những lời chúc tốt đẹp nhất nhân dịp sinh nhật. Kính chúc quý khách một sinh nhật nhiều niềm vui và hạnh phúc.","ZaloSmsConfirmOrder":"{{Ten_Cua_Hang}} cảm ơn quý khách đã đặt hàng tại cửa hàng. Đơn hàng {{Ma_Don_Hang}} gồm hàng hóa {{Ten_Hang_Hoa}} với tổng số tiền {{Tong_Cong}}.","ZaloSmsConfirmInvoice":"{{Ten_Cua_Hang}} shop cảm ơn quý khách đã mua hàng tại cửa hàng. Đơn hàng mã {{Ma_Don_Hang}} gồm hàng hóa {{Ten_Hang_Hoa}} với tổng số tiền {{Tong_Cong}}.","CodEmailReceiver":"","CodEmailNotification":"","CodContactNumberReceiver":"#retailer_phone_default","CodAccountId":0,"IsConnectedClientDelivery":false},"UpdateKeys":["UsePromotionCombine","UsePromotionForOrder","UseAutoPromotionForInvoice"]}
     Log    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json
-    Create Session    kiotvietapi    ${API_URL}    cookies=${resp.cookies}
+    Create Session    kiotvietapi    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    kiotvietapi    ${endpoint_shop_config_list}    data=${request_payload}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -945,7 +945,7 @@ Turn off allow use auto promotion invoice in shop config
     ${request_payload}    Set Variable    {"Key":"UsePromotion","Settings":{"SellAllowDeposit":false,"ShowPaymentMethod":false,"AllowSellWhenOutStock":true,"IsLimitUserDeviceAccess":false,"IsOffTwoFa":false,"SellDefaultChange":true,"LimitTimeReturn":false,"SellAllowOrder":true,"AllowOrderWhenOutStock":true,"UseTokenApi":false,"PurchaseDefaultChange":false,"AllowUsedDebtorCustomer":false,"LimitDebtorValue":false,"AllowUsedDebtorSupplier":false,"UseAvgCost":true,"UseVariants":true,"UseMultiUnit":true,"UseImei":true,"UseBatchExpire":false,"UseBarcode":true,"UseCod":true,"UseCodBranchReceiverReturnConfirm":false,"AutoCheckCod":false,"UsePriceCod":true,"UseCodByKvCarrier":false,"UseSurcharge":true,"HideKVInfo":false,"UseCustomLogo":false,"HideKVAd":false,"UseTotalQuantity":true,"PrintPreview":true,"SMSEmailMarketing":true,"UsePromotion":true,"UseSaleOnline":true,"UsePromotionCombine":false,"UsePromotionForOrder":true,"UseAutoPromotionForInvoice":false,"ExpensesOther":true,"UseVoucher":true,"UseVoucherCombinePromotion":false,"AllowReturnInvoiceHasVoucher":false,"UseElectronicScales":false,"ElectronicScalesCodePad":6,"ChecksumCodePad":0,"AutoSyncKitchen":true,"AllowSellWhenOrderOutStock":true,"UseManufacturing":false,"UseLazadaIntergate":true,"UseShopeeIntergate":true,"UseTikiIntergate":true,"UseSendoIntergate":true,"UseOmniChannelIntergate":true,"NotAllowModifyPurchaseDate":false,"UseExportReportEod":false,"NotAllowModifyOrderDate":true,"NotAllowModifyInvoiceDate":true,"NotAllowModifyReturnDate":true,"NotAllowModifyOrderSupplierDate":false,"NotAllowModifyPurchaseOrderDate":false,"NotAllowModifyPurchaseReturnDate":false,"NotAllowModifyTransferDate":false,"NotAllowModifyDemageItemsDate":false,"NotAllowModifyCashFlowDate":false,"NotAllowModifyStockTakeDate":false,"NotAllowModifyManufacturingDate":false,"RewardPoint":true,"RewardPoint_MoneyPerPoint":10000,"RewardPoint_IsPointToMoney":true,"RewardPoint_PointToMoney":1,"RewardPoint_MoneyToPoint":1000,"RewardPoint_ForDiscountProduct":false,"RewardPoint_ForDiscountInvoice":false,"RewardPoint_ForInvoiceUsingRewardPoint":false,"RewardPoint_ForInvoiceUsingVoucher":false,"RewardPoint_ForAllCustomer":true,"RewardPoint_InvoiceCount":0,"RewardPoint_Type":0,"RewardPoint_Product_IsMoneyPerPoint":true,"RewardPoint_Product_MoneyPerPoint":10000,"RewardPoint_Product_IsPointToMoney":false,"RewardPoint_Product_PointToMoney":0,"RewardPoint_Product_MoneyToPoint":0,"RewardPoint_Product_ForDiscountProduct":false,"RewardPoint_Product_ForDiscountInvoice":false,"RewardPoint_Product_ForInvoiceUsingRewardPoint":false,"RewardPoint_Product_ForInvoiceUsingVoucher":false,"RewardPoint_Product_ForAllCustomer":false,"RewardPoint_Product_InvoiceCount":0,"UseLimitTimeToReturn":false,"BookClosing":false,"ManagerCustomerByBranch":false,"ManagerSupplierByBranch":false,"IsWarningReturn":true,"NumberDayToReturn":null,"UseMyKiot":false,"UseOrderSupplier":true,"Warranty":true,"TimeSheet":true,"Warranty_RemindOutOfWarrantyDate":false,"WarrantyNotifyDefault":true,"Warranty_RemindOutOfWarrantyDate_BeforeNumDays":0,"Warranty_RemindRepeatWarrantyDate":false,"MaintenanceNotifyDefault":true,"Warranty_RemindRepeatWarrantyDate_BeforeNumDays":0,"Warranty_RemindReturningWarrantyProduct":false,"Warranty_RemindReturningWarrantyProduct_BeforeNumDays":0,"Warranty_DefaultDeliveryDateWarrantyProduct_AfterNumDays":0,"CodePad":6,"IsConnectVG":false,"VgAppToken":"","MailServiceType":0,"GoogleMailAccount":"","GoogleMailPassword":"","YahooMailAccount":"","YahooMailPassword":"","SmtpServer":"","RetailerEmail":"","RetailerEmailAccount":"","RetailerEmailPassword":"","ReplyEmail":"","BccEmail":"","Port":0,"IsUseSSL":false,"CountKiotMailInMonth":0,"LastestSentKiotMail":29,"IsConnectedZalo":false,"ZaloBranchName":"","ZaloBranchId":-1,"ZaloName":"","IsUseZaloSmsHappyBirthday":true,"IsUseZaloSmsConfirmOrder":true,"IsUseZaloSmsConfirmInvoice":true,"ZaloSmsHappyBirthday":"{{Ten_Cua_Hang}} trân trọng chúc quý khách {{Khach_Hang}} những lời chúc tốt đẹp nhất nhân dịp sinh nhật. Kính chúc quý khách một sinh nhật nhiều niềm vui và hạnh phúc.","ZaloSmsConfirmOrder":"{{Ten_Cua_Hang}} cảm ơn quý khách đã đặt hàng tại cửa hàng. Đơn hàng {{Ma_Don_Hang}} gồm hàng hóa {{Ten_Hang_Hoa}} với tổng số tiền {{Tong_Cong}}.","ZaloSmsConfirmInvoice":"{{Ten_Cua_Hang}} shop cảm ơn quý khách đã mua hàng tại cửa hàng. Đơn hàng mã {{Ma_Don_Hang}} gồm hàng hóa {{Ten_Hang_Hoa}} với tổng số tiền {{Tong_Cong}}.","CodEmailReceiver":"","CodEmailNotification":"","CodContactNumberReceiver":"#retailer_phone_default","CodAccountId":0,"IsConnectedClientDelivery":false},"UpdateKeys":["UsePromotionCombine","UsePromotionForOrder","UseAutoPromotionForInvoice"]}
     Log    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json
-    Create Session    kiotvietapi    ${API_URL}    cookies=${resp.cookies}
+    Create Session    kiotvietapi    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    kiotvietapi    ${endpoint_shop_config_list}    data=${request_payload}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -956,7 +956,7 @@ Turn on allow use promotion combine in shop config
     ${request_payload}    Set Variable    {"Key":"UsePromotion","Settings":{"SellAllowDeposit":false,"ShowPaymentMethod":false,"AllowSellWhenOutStock":true,"IsLimitUserDeviceAccess":false,"IsOffTwoFa":false,"SellDefaultChange":true,"LimitTimeReturn":false,"SellAllowOrder":true,"AllowOrderWhenOutStock":true,"UseTokenApi":false,"PurchaseDefaultChange":false,"AllowUsedDebtorCustomer":false,"LimitDebtorValue":false,"AllowUsedDebtorSupplier":false,"UseAvgCost":true,"UseVariants":true,"UseMultiUnit":true,"UseImei":true,"UseBatchExpire":false,"UseBarcode":true,"UseCod":true,"UseCodBranchReceiverReturnConfirm":false,"AutoCheckCod":false,"UsePriceCod":true,"UseCodByKvCarrier":false,"UseSurcharge":true,"HideKVInfo":false,"UseCustomLogo":false,"HideKVAd":false,"UseTotalQuantity":true,"PrintPreview":true,"SMSEmailMarketing":true,"UsePromotion":true,"UseSaleOnline":true,"UsePromotionCombine":true,"UsePromotionForOrder":true,"UseAutoPromotionForInvoice":false,"ExpensesOther":true,"UseVoucher":true,"UseVoucherCombinePromotion":false,"AllowReturnInvoiceHasVoucher":false,"UseElectronicScales":false,"ElectronicScalesCodePad":6,"ChecksumCodePad":0,"AutoSyncKitchen":true,"AllowSellWhenOrderOutStock":true,"UseManufacturing":false,"UseLazadaIntergate":true,"UseShopeeIntergate":true,"UseTikiIntergate":true,"UseSendoIntergate":true,"UseOmniChannelIntergate":true,"NotAllowModifyPurchaseDate":false,"UseExportReportEod":false,"NotAllowModifyOrderDate":true,"NotAllowModifyInvoiceDate":true,"NotAllowModifyReturnDate":true,"NotAllowModifyOrderSupplierDate":false,"NotAllowModifyPurchaseOrderDate":false,"NotAllowModifyPurchaseReturnDate":false,"NotAllowModifyTransferDate":false,"NotAllowModifyDemageItemsDate":false,"NotAllowModifyCashFlowDate":false,"NotAllowModifyStockTakeDate":false,"NotAllowModifyManufacturingDate":false,"RewardPoint":true,"RewardPoint_MoneyPerPoint":10000,"RewardPoint_IsPointToMoney":true,"RewardPoint_PointToMoney":1,"RewardPoint_MoneyToPoint":1000,"RewardPoint_ForDiscountProduct":false,"RewardPoint_ForDiscountInvoice":false,"RewardPoint_ForInvoiceUsingRewardPoint":false,"RewardPoint_ForInvoiceUsingVoucher":false,"RewardPoint_ForAllCustomer":true,"RewardPoint_InvoiceCount":0,"RewardPoint_Type":0,"RewardPoint_Product_IsMoneyPerPoint":true,"RewardPoint_Product_MoneyPerPoint":10000,"RewardPoint_Product_IsPointToMoney":false,"RewardPoint_Product_PointToMoney":0,"RewardPoint_Product_MoneyToPoint":0,"RewardPoint_Product_ForDiscountProduct":false,"RewardPoint_Product_ForDiscountInvoice":false,"RewardPoint_Product_ForInvoiceUsingRewardPoint":false,"RewardPoint_Product_ForInvoiceUsingVoucher":false,"RewardPoint_Product_ForAllCustomer":false,"RewardPoint_Product_InvoiceCount":0,"UseLimitTimeToReturn":false,"BookClosing":false,"ManagerCustomerByBranch":false,"ManagerSupplierByBranch":false,"IsWarningReturn":true,"NumberDayToReturn":null,"UseMyKiot":false,"UseOrderSupplier":true,"Warranty":true,"TimeSheet":true,"Warranty_RemindOutOfWarrantyDate":false,"WarrantyNotifyDefault":true,"Warranty_RemindOutOfWarrantyDate_BeforeNumDays":0,"Warranty_RemindRepeatWarrantyDate":false,"MaintenanceNotifyDefault":true,"Warranty_RemindRepeatWarrantyDate_BeforeNumDays":0,"Warranty_RemindReturningWarrantyProduct":false,"Warranty_RemindReturningWarrantyProduct_BeforeNumDays":0,"Warranty_DefaultDeliveryDateWarrantyProduct_AfterNumDays":0,"CodePad":6,"IsConnectVG":false,"VgAppToken":"","MailServiceType":0,"GoogleMailAccount":"","GoogleMailPassword":"","YahooMailAccount":"","YahooMailPassword":"","SmtpServer":"","RetailerEmail":"","RetailerEmailAccount":"","RetailerEmailPassword":"","ReplyEmail":"","BccEmail":"","Port":0,"IsUseSSL":false,"CountKiotMailInMonth":0,"LastestSentKiotMail":29,"IsConnectedZalo":false,"ZaloBranchName":"","ZaloBranchId":-1,"ZaloName":"","IsUseZaloSmsHappyBirthday":true,"IsUseZaloSmsConfirmOrder":true,"IsUseZaloSmsConfirmInvoice":true,"ZaloSmsHappyBirthday":"{{Ten_Cua_Hang}} trân trọng chúc quý khách {{Khach_Hang}} những lời chúc tốt đẹp nhất nhân dịp sinh nhật. Kính chúc quý khách một sinh nhật nhiều niềm vui và hạnh phúc.","ZaloSmsConfirmOrder":"{{Ten_Cua_Hang}} cảm ơn quý khách đã đặt hàng tại cửa hàng. Đơn hàng {{Ma_Don_Hang}} gồm hàng hóa {{Ten_Hang_Hoa}} với tổng số tiền {{Tong_Cong}}.","ZaloSmsConfirmInvoice":"{{Ten_Cua_Hang}} shop cảm ơn quý khách đã mua hàng tại cửa hàng. Đơn hàng mã {{Ma_Don_Hang}} gồm hàng hóa {{Ten_Hang_Hoa}} với tổng số tiền {{Tong_Cong}}.","CodEmailReceiver":"","CodEmailNotification":"","CodContactNumberReceiver":"#retailer_phone_default","CodAccountId":0,"IsConnectedClientDelivery":false},"UpdateKeys":["UsePromotionCombine","UsePromotionForOrder","UseAutoPromotionForInvoice"]}
     Log    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json
-    Create Session    kiotvietapi    ${API_URL}    cookies=${resp.cookies}
+    Create Session    kiotvietapi    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    kiotvietapi    ${endpoint_shop_config_list}    data=${request_payload}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -967,7 +967,7 @@ Turn off allow use promotion combine in shop config
     ${request_payload}    Set Variable    {"Key":"UsePromotion","Settings":{"SellAllowDeposit":false,"ShowPaymentMethod":false,"AllowSellWhenOutStock":true,"IsLimitUserDeviceAccess":false,"IsOffTwoFa":false,"SellDefaultChange":true,"LimitTimeReturn":false,"SellAllowOrder":true,"AllowOrderWhenOutStock":true,"UseTokenApi":false,"PurchaseDefaultChange":false,"AllowUsedDebtorCustomer":false,"LimitDebtorValue":false,"AllowUsedDebtorSupplier":false,"UseAvgCost":true,"UseVariants":true,"UseMultiUnit":true,"UseImei":true,"UseBatchExpire":false,"UseBarcode":true,"UseCod":true,"UseCodBranchReceiverReturnConfirm":false,"AutoCheckCod":false,"UsePriceCod":true,"UseCodByKvCarrier":false,"UseSurcharge":true,"HideKVInfo":false,"UseCustomLogo":false,"HideKVAd":false,"UseTotalQuantity":true,"PrintPreview":true,"SMSEmailMarketing":true,"UsePromotion":true,"UseSaleOnline":true,"UsePromotionCombine":false,"UsePromotionForOrder":true,"UseAutoPromotionForInvoice":false,"ExpensesOther":true,"UseVoucher":true,"UseVoucherCombinePromotion":false,"AllowReturnInvoiceHasVoucher":false,"UseElectronicScales":false,"ElectronicScalesCodePad":6,"ChecksumCodePad":0,"AutoSyncKitchen":true,"AllowSellWhenOrderOutStock":true,"UseManufacturing":false,"UseLazadaIntergate":true,"UseShopeeIntergate":true,"UseTikiIntergate":true,"UseSendoIntergate":true,"UseOmniChannelIntergate":true,"NotAllowModifyPurchaseDate":false,"UseExportReportEod":false,"NotAllowModifyOrderDate":true,"NotAllowModifyInvoiceDate":true,"NotAllowModifyReturnDate":true,"NotAllowModifyOrderSupplierDate":false,"NotAllowModifyPurchaseOrderDate":false,"NotAllowModifyPurchaseReturnDate":false,"NotAllowModifyTransferDate":false,"NotAllowModifyDemageItemsDate":false,"NotAllowModifyCashFlowDate":false,"NotAllowModifyStockTakeDate":false,"NotAllowModifyManufacturingDate":false,"RewardPoint":true,"RewardPoint_MoneyPerPoint":10000,"RewardPoint_IsPointToMoney":true,"RewardPoint_PointToMoney":1,"RewardPoint_MoneyToPoint":1000,"RewardPoint_ForDiscountProduct":false,"RewardPoint_ForDiscountInvoice":false,"RewardPoint_ForInvoiceUsingRewardPoint":false,"RewardPoint_ForInvoiceUsingVoucher":false,"RewardPoint_ForAllCustomer":true,"RewardPoint_InvoiceCount":0,"RewardPoint_Type":0,"RewardPoint_Product_IsMoneyPerPoint":true,"RewardPoint_Product_MoneyPerPoint":10000,"RewardPoint_Product_IsPointToMoney":false,"RewardPoint_Product_PointToMoney":0,"RewardPoint_Product_MoneyToPoint":0,"RewardPoint_Product_ForDiscountProduct":false,"RewardPoint_Product_ForDiscountInvoice":false,"RewardPoint_Product_ForInvoiceUsingRewardPoint":false,"RewardPoint_Product_ForInvoiceUsingVoucher":false,"RewardPoint_Product_ForAllCustomer":false,"RewardPoint_Product_InvoiceCount":0,"UseLimitTimeToReturn":false,"BookClosing":false,"ManagerCustomerByBranch":false,"ManagerSupplierByBranch":false,"IsWarningReturn":true,"NumberDayToReturn":null,"UseMyKiot":false,"UseOrderSupplier":true,"Warranty":true,"TimeSheet":true,"Warranty_RemindOutOfWarrantyDate":false,"WarrantyNotifyDefault":true,"Warranty_RemindOutOfWarrantyDate_BeforeNumDays":0,"Warranty_RemindRepeatWarrantyDate":false,"MaintenanceNotifyDefault":true,"Warranty_RemindRepeatWarrantyDate_BeforeNumDays":0,"Warranty_RemindReturningWarrantyProduct":false,"Warranty_RemindReturningWarrantyProduct_BeforeNumDays":0,"Warranty_DefaultDeliveryDateWarrantyProduct_AfterNumDays":0,"CodePad":6,"IsConnectVG":false,"VgAppToken":"","MailServiceType":0,"GoogleMailAccount":"","GoogleMailPassword":"","YahooMailAccount":"","YahooMailPassword":"","SmtpServer":"","RetailerEmail":"","RetailerEmailAccount":"","RetailerEmailPassword":"","ReplyEmail":"","BccEmail":"","Port":0,"IsUseSSL":false,"CountKiotMailInMonth":0,"LastestSentKiotMail":29,"IsConnectedZalo":false,"ZaloBranchName":"","ZaloBranchId":-1,"ZaloName":"","IsUseZaloSmsHappyBirthday":true,"IsUseZaloSmsConfirmOrder":true,"IsUseZaloSmsConfirmInvoice":true,"ZaloSmsHappyBirthday":"{{Ten_Cua_Hang}} trân trọng chúc quý khách {{Khach_Hang}} những lời chúc tốt đẹp nhất nhân dịp sinh nhật. Kính chúc quý khách một sinh nhật nhiều niềm vui và hạnh phúc.","ZaloSmsConfirmOrder":"{{Ten_Cua_Hang}} cảm ơn quý khách đã đặt hàng tại cửa hàng. Đơn hàng {{Ma_Don_Hang}} gồm hàng hóa {{Ten_Hang_Hoa}} với tổng số tiền {{Tong_Cong}}.","ZaloSmsConfirmInvoice":"{{Ten_Cua_Hang}} shop cảm ơn quý khách đã mua hàng tại cửa hàng. Đơn hàng mã {{Ma_Don_Hang}} gồm hàng hóa {{Ten_Hang_Hoa}} với tổng số tiền {{Tong_Cong}}.","CodEmailReceiver":"","CodEmailNotification":"","CodContactNumberReceiver":"#retailer_phone_default","CodAccountId":0,"IsConnectedClientDelivery":false},"UpdateKeys":["UsePromotionCombine","UsePromotionForOrder","UseAutoPromotionForInvoice"]}
     Log    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json
-    Create Session    kiotvietapi    ${API_URL}    cookies=${resp.cookies}
+    Create Session    kiotvietapi    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    kiotvietapi    ${endpoint_shop_config_list}    data=${request_payload}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -1015,7 +1015,7 @@ Create new branch
     ...   ${input_tenchinhanh}      ${input_sdt}      ${input_diachi}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /branchs    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -1072,7 +1072,7 @@ Get expenses id frm api
 Delete expense other
     [Arguments]    ${get_expense_id}
     ${endpoint_del_expense}    StringFormat.Format String    ${endpoint_del_chiphi_nhaphang}    ${get_expense_id}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}
     ${resp}=    RequestsLibrary.Delete Request    lolo    ${endpoint_del_expense}    headers=${headers}    allow_redirects=True
     Log    ${resp.request.body}
@@ -1093,7 +1093,7 @@ Toggle status of promotion and not for all branch
     ${request_payload}    StringFormat.Format String    {{"Campaign":{{"Id":{0},"Name":"Khuyến mại giảm giá Hóa đơn VNĐ theo chi nhanh","IsActive":"{6}","ApplyMonths":"{1}","ApplyDates":"{2}","Weekday":null,"Hour":null,"IsGlobal":false,"ForAllUser":true,"ForAllCusGroup":true,"Type":0,"PromotionType":1,"SalePromotions":[{{"Id":{3},"Type":0,"InvoiceValue":5000000,"PromotionType":1,"Discount":200000,"RetailerId":{4},"CampaignId":{0},"PrereqApplySameKind":false,"ReceivedApplySameKind":false,"GiftIsBuyProduct":false,"DiscountType":"VND","ProductDiscountType":"VND","Uuid":""}}],"StartDate":null,"EndDate":null,"BirthdayTimeType":1,"_events":{{"change":[null]}},"_handlers":{{"CampaignBranches":{{}},"CampainCustomerGroups":{{}},"SalePromotions":{{}},"CampaignUsers":{{}}}},"Code":"{7}","CreatedDate":"2020-02-01T11:21:44.7830000","CreatedBy":438680,"ModifiedDate":"2020-02-01T11:24:53.9630000","ModifiedBy":438680,"RetailerId":{4},"CampaignBranches":[{{"BranchId":{5},"BranchName":"Nhánh A"}}],"CampainCustomerGroups":[],"CampaignUsers":[],"InvoiceValue":438680,"HasTransactions":false,"uid":"980c5287-959e-4e0e-b213-3e20700708ad","view_ApplyMonths":"Tháng 2","view_ApplyDates":"Ngày 1","view_Weekday":"","view_Hour":"","view_BirthdayTimeType":"ngày","InvoiceValueType":1,"selectedBranch":[{5}],"selectedBranchObj":[{{"Id":{5},"Name":"Nhánh A","Type":0,"Address":"129 Phố Và","Province":"Bắc Ninh","District":"Thành phố Bắc Ninh","ContactNumber":"0987878877","IsActive":true,"RetailerId":{4},"CreatedBy":438680,"LimitAccess":false,"LocationName":"Bắc Ninh - Thành phố Bắc Ninh","WardName":"Phường Hạp Lĩnh","isAcceptBookClosing":false,"GmbStatus":1,"Orders":[],"Transfers1":[],"DamageItems":[],"SurchargeBranches":[],"AdrApplications":[],"Customers":[],"Suppliers":[],"ExpensesOtherBranches":[],"OrderSuppliers":[],"WarrantyBranchGroups":[],"BranchTakingAddresses":[],"Patients":[],"Clinics":[],"Doctors":[],"DoctorQualifications":[],"DoctorSpecialities":[],"Prescriptions":[],"PayslipPayments":[],"PayslipPaymentAllocations":[],"IdOld":0,"TotalUser":1,"CompareBranchName":"Nhánh A","StatusGmbValue":"Chưa đăng ký","IsTimeSheetException":false}}],"selectedUser":[],"selectedUserObj":[],"selectedCustomerGroup":[],"selectedCustomerGroupObj":[]}}}}       ${get_id_promo}    ${month}    ${date}   ${get_id_sale_promo}    ${retailer_id}    ${get_id_branch}    ${status}   ${promotion_code}
     ${bearertoken1}    ${resp.cookies1}     Get BearerToken by Admin from API
     ${headers1}=    Create Dictionary    Authorization=${bearertoken1}    Content-Type=application/json;charset=utf-8    Retailer=${retailer_name}
-    Create Session    mai    ${PROMO_API}
+    Create Session    mai    ${PROMO_API}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    mai    /campaigns    data=${request_payload}    headers=${headers1}
     Should Be Equal As Strings    ${resp3.status_code}    401
 
@@ -1111,7 +1111,7 @@ Toggle status of promotion and not for all user
     ${request_payload}    StringFormat.Format String    {{"Campaign":{{"Id":{0},"Name":"KM theo HH hình thức giá bán theo SL mua theo user","IsActive":"{1}","ApplyMonths":"{2}","ApplyDates":"{3}","Weekday":null,"Hour":null,"IsGlobal":true,"ForAllUser":false,"ForAllCusGroup":true,"Type":1,"PromotionType":8,"SalePromotions":[{{"PrereqProductId":null,"PrereqProductIds":null,"PrereqCategoryId":{7},"PrereqCategoryIds":"{7}","PrereqEntity":{{"__type":"KiotViet.Web.Api.ProductAndGroup, KiotViet.Web.Api","Id":{7},"Name":"Nhóm:KM hàng","Code":"","Type":4,"LongName":"KM hàng","SubCategoryIds":[{7}],"IsRewardPoint":true,"HasVariants":false,"ProductIds":"","HasRelated":true,"MasterProductIds":[null],"ProductCodes":"","ApplySameKind":false,"CategoryIds":"{7}","Uuid":""}},"Type":1,"PromotionType":8,"InvoiceValue":0,"PrereqQuantity":3,"PrereqApplySameKind":false,"ProductPrice":50000,"ProductDiscount":null,"ProductDiscountRatio":null,"RetailerId":{4},"CampaignId":{0}}}],"StartDate":null,"EndDate":null,"BirthdayTimeType":1,"_events":{{"change":[null]}},"_handlers":{{"CampaignBranches":{{}},"CampainCustomerGroups":{{}},"SalePromotions":{{}},"CampaignUsers":{{}}}},"Code":"{6}","CreatedDate":"2020-01-31T10:33:03.1700000","CreatedBy":438680,"ModifiedDate":"2020-01-31T15:21:57.8430000","ModifiedBy":438680,"RetailerId":{4},"CampaignBranches":[],"CampainCustomerGroups":[],"CampaignUsers":[{{"UserId":{5},"GivenName":"tester"}}],"InvoiceValue":438680,"HasTransactions":false,"uid":"","view_ApplyMonths":"Tháng 1","view_ApplyDates":"Ngày 31","view_Weekday":"","view_Hour":"","view_BirthdayTimeType":"ngày","InvoiceValueType":1,"selectedBranch":[],"selectedBranchObj":[],"selectedUser":[{5}],"selectedUserObj":[{{"IdOld":0,"CompareGivenName":"tester","CompareIsLimitedByTrans":false,"CompareIsShowSumRow":true,"IsTimeSheetException":false,"Id":{5},"GivenName":"tester","CreatedDate":"2020-01-13T10:50:17.3700000+07:00","IsActive":true,"IsAdmin":false,"RetailerId":{4},"Type":0,"CreatedBy":438680,"CanAccessAnySite":false,"IsShowSumRow":true,"isDeleted":false,"Permissions":[],"Apps":[],"Invoices":[],"Transfers1":[],"PriceBookUsers":[],"CashFlows":[],"Invoices1":[],"Orders":[],"Returns1":[],"Manufacturings":[],"DamageItems":[],"TokenApis":[],"SmsEmailTemplates":[],"BalanceAdjustments1":[],"PointAdjustments":[],"PointAdjustmentsCreatedBy":[],"NotificationSettings":[],"DamageItems1":[],"PurchaseOrders1":[],"PurchaseReturns1":[],"CostAdjustments":[],"Devices":[],"OrderSuppliers":[],"OrderSuppliers1":[],"UserDevices":[],"PayslipPayments":[],"PayslipPaymentAllocations":[]}}],"selectedCustomerGroup":[],"selectedCustomerGroupObj":[]}}}}       ${get_id_promo}    ${status}    ${month}    ${date}    ${retailer_id}    ${get_id_user}   ${promotion_code}    ${get_id_cat}
     ${bearertoken1}    ${resp.cookies1}     Get BearerToken by Admin from API
     ${headers1}=    Create Dictionary    Authorization=${bearertoken1}    Content-Type=application/json;charset=utf-8    Retailer=${retailer_name}
-    Create Session    mai    ${PROMO_API}
+    Create Session    mai    ${PROMO_API}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    mai    /campaigns    data=${request_payload}    headers=${headers1}
     Should Be Equal As Strings    ${resp3.status_code}    401
 
@@ -1130,7 +1130,7 @@ Toggle status of promotion and not for all customer
     ${request_payload}    StringFormat.Format String     {{"Campaign":{{"Id":{0},"Name":"KM theo HH và HĐ hình thức tặng hàng theo nhóm KH","IsActive":"{1}","ApplyMonths":"{2}","ApplyDates":"{3}","Weekday":null,"Hour":null,"IsGlobal":true,"ForAllUser":true,"ForAllCusGroup":false,"Type":2,"PromotionType":16,"SalePromotions":[{{"Id":{4},"Type":2,"InvoiceValue":5000000,"PrereqCategoryId":{8},"PromotionType":16,"ReceivedCategoryId":{9},"PrereqQuantity":2,"ReceivedQuantity":1,"RetailerId":{5},"CampaignId":{0},"PrereqApplySameKind":false,"ReceivedApplySameKind":false,"ReceivedCategoryIds":"{9}","PrereqCategoryIds":"{8}","DiscountType":"VND","ProductDiscountType":"VND","Uuid":"","PrereqHirenchyCategoryStr":"Dịch vụ","PrereqProductId":null,"PrereqProductIds":null,"PrereqEntity":{{"__type":"KiotViet.Web.Api.ProductAndGroup, KiotViet.Web.Api","Id":{8},"Name":"Nhóm:Dịch vụ","Code":"","Type":4,"LongName":"Dịch vụ","SubCategoryIds":[{8}],"IsRewardPoint":true,"HasVariants":false,"ProductIds":"","HasRelated":true,"MasterProductIds":[null],"ProductCodes":"","ApplySameKind":false,"CategoryIds":"{8}","Uuid":""}},"PrereqProductCodes":null,"MasterProductIds":null,"CategoryIds":null,"ReceivedHirenchyCategoryStr":"Bánh nhập KM","ReceivedProductId":null,"ReceivedProductIds":null,"ReceivedEntity":{{"__type":"KiotViet.Web.Api.ProductAndGroup, KiotViet.Web.Api","Id":{9},"Name":"Nhóm:Bánh nhập KM","Code":"","Type":4,"LongName":"Bánh nhập KM","SubCategoryIds":[{9}],"IsRewardPoint":true,"HasVariants":false,"ProductIds":"","HasRelated":true,"MasterProductIds":[null],"ProductCodes":"","ApplySameKind":false,"CategoryIds":"{9}","Uuid":""}},"ReceivedProductCodes":null}}],"StartDate":null,"EndDate":null,"BirthdayTimeType":1,"_events":{{"change":[null]}},"_handlers":{{"CampaignBranches":{{}},"CampainCustomerGroups":{{}},"SalePromotions":{{}},"CampaignUsers":{{}}}},"Code":"{6}","CreatedDate":"2020-01-31T15:25:15.8170000","CreatedBy":438680,"RetailerId":{5},"CampaignBranches":[],"CampainCustomerGroups":[{{"CustomerGroupId":{7},"CustomerGroupName":"Nhóm khách VIP"}}],"CampaignUsers":[],"InvoiceValue":438680,"HasTransactions":false,"uid":"","view_ApplyMonths":"Tháng 1","view_ApplyDates":"Ngày 31","view_Weekday":"","view_Hour":"","view_BirthdayTimeType":"ngày","InvoiceValueType":1,"selectedBranch":[],"selectedBranchObj":[],"selectedUser":[],"selectedUserObj":[],"selectedCustomerGroup":[{7}],"selectedCustomerGroupObj":[{{"Id":{7},"Name":"Nhóm khách VIP","Description":"","CreatedDate":"2020-01-31T11:01:06.7800000+07:00","CreatedBy":438680,"RetailerId":{5},"Filter":"[{{\\"FieldName\\":\\"TotalRevenue\\",\\"Operator\\":0,\\"Value\\":500000,\\"DataType\\":\\"number\\",\\"$$hashKey\\":\\"object:5622\\"}}]","DiscountRatio":15,"TypeUpdate":5,"CustomerGroupDetails":[],"PriceBookCustomerGroups":[],"RewardPointCustomerGroups":[],"VoucherCustomerGroups":[],"CompareName":"Nhóm khách VIP","IdOld":0}}]}}}}       ${get_id_promo}    ${status}    ${month}    ${date}   ${get_id_sale_promo}    ${retailer_id}   ${promotion_code}    ${get_cus_group_id}    ${category_id_sale}    ${category_id_giveaway}
     ${bearertoken1}    ${resp.cookies1}     Get BearerToken by Admin from API
     ${headers1}=    Create Dictionary    Authorization=${bearertoken1}    Content-Type=application/json;charset=utf-8    Retailer=${retailer_name}
-    Create Session    mai    ${PROMO_API}
+    Create Session    mai    ${PROMO_API}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    mai    /campaigns    data=${request_payload}    headers=${headers1}
     Should Be Equal As Strings    ${resp3.status_code}    401
 
@@ -1151,7 +1151,7 @@ Toggle status of promotion and not for all filter
     ${request_payload}    StringFormat.Format String    {{"Campaign":{{"Id":{0},"Name":"KM theo HH và HĐ hình thức GG hàng VND và không áp dụng all filter","IsActive":"{1}","ApplyMonths":"{2}","ApplyDates":"{3}","Weekday":null,"Hour":null,"IsGlobal":false,"ForAllUser":false,"ForAllCusGroup":false,"Type":2,"PromotionType":17,"SalePromotions":[{{"Id":{4},"Type":2,"InvoiceValue":5000000,"PrereqCategoryId":{10},"PromotionType":17,"ReceivedCategoryId":{11},"ProductDiscount":60000,"PrereqQuantity":3,"ReceivedQuantity":1,"RetailerId":{5},"CampaignId":{0},"PrereqApplySameKind":false,"ReceivedApplySameKind":false,"ReceivedCategoryIds":"{11}","PrereqCategoryIds":"{10}","DiscountType":"VND","ProductDiscountType":"VND","Uuid":"","PrereqHirenchyCategoryStr":"KM Hàng mua","PrereqProductId":null,"PrereqProductIds":null,"PrereqEntity":{{"__type":"KiotViet.Web.Api.ProductAndGroup, KiotViet.Web.Api","Id":{10},"Name":"Nhóm:KM Hàng mua","Code":"","Type":4,"LongName":"KM Hàng mua","SubCategoryIds":[{10}],"IsRewardPoint":true,"HasVariants":false,"ProductIds":"","HasRelated":true,"MasterProductIds":[null],"ProductCodes":"","ApplySameKind":false,"CategoryIds":"{10}","Uuid":""}},"PrereqProductCodes":null,"MasterProductIds":null,"CategoryIds":null,"ReceivedHirenchyCategoryStr":"KM Hàng tặng","ReceivedProductId":null,"ReceivedProductIds":null,"ReceivedEntity":{{"__type":"KiotViet.Web.Api.ProductAndGroup, KiotViet.Web.Api","Id":{11},"Name":"Nhóm:KM Hàng tặng","Code":"","Type":4,"LongName":"KM Hàng tặng","SubCategoryIds":[{11}],"IsRewardPoint":true,"HasVariants":false,"ProductIds":"","HasRelated":true,"MasterProductIds":[null],"ProductCodes":"","ApplySameKind":false,"CategoryIds":"{11}","Uuid":""}},"ReceivedProductCodes":null}}],"StartDate":null,"EndDate":null,"BirthdayTimeType":1,"_events":{{"change":[null]}},"_handlers":{{"CampaignBranches":{{}},"CampainCustomerGroups":{{}},"SalePromotions":{{}},"CampaignUsers":{{}}}},"Code":"{9}","CreatedDate":"2020-01-31T16:46:26.6670000","CreatedBy":438680,"RetailerId":{5},"CampaignBranches":[{{"BranchId":{6},"BranchName":"Nhánh A"}}],"CampainCustomerGroups":[{{"CustomerGroupId":{7},"CustomerGroupName":"Nhóm khách VIP"}}],"CampaignUsers":[{{"UserId":{8},"GivenName":"tester"}}],"InvoiceValue":438680,"HasTransactions":false,"uid":"","view_ApplyMonths":"Tháng 1","view_ApplyDates":"Ngày 31","view_Weekday":"","view_Hour":"","view_BirthdayTimeType":"ngày","InvoiceValueType":1,"selectedBranch":[{6}],"selectedBranchObj":[{{"Id":{6},"Name":"Nhánh A","Type":0,"Address":"129 Phố Và","Province":"Bắc Ninh","District":"Thành phố Bắc Ninh","ContactNumber":"0987878877","IsActive":true,"RetailerId":{5},"CreatedBy":438680,"LimitAccess":false,"LocationName":"Bắc Ninh - Thành phố Bắc Ninh","WardName":"Phường Hạp Lĩnh","isAcceptBookClosing":false,"GmbStatus":1,"Orders":[],"Transfers1":[],"DamageItems":[],"SurchargeBranches":[],"AdrApplications":[],"Customers":[],"Suppliers":[],"ExpensesOtherBranches":[],"OrderSuppliers":[],"WarrantyBranchGroups":[],"BranchTakingAddresses":[],"Patients":[],"Clinics":[],"Doctors":[],"DoctorQualifications":[],"DoctorSpecialities":[],"Prescriptions":[],"PayslipPayments":[],"PayslipPaymentAllocations":[],"IdOld":0,"TotalUser":1,"CompareBranchName":"Nhánh A","StatusGmbValue":"Chưa đăng ký","IsTimeSheetException":false}}],"selectedUser":[{8}],"selectedUserObj":[{{"IdOld":0,"CompareGivenName":"tester","CompareIsLimitedByTrans":false,"CompareIsShowSumRow":true,"IsTimeSheetException":false,"Id":{8},"GivenName":"tester","CreatedDate":"2020-01-13T10:50:17.3700000+07:00","IsActive":true,"IsAdmin":false,"RetailerId":{5},"Type":0,"CreatedBy":438680,"CanAccessAnySite":false,"IsShowSumRow":true,"isDeleted":false,"Permissions":[],"Apps":[],"Invoices":[],"Transfers1":[],"PriceBookUsers":[],"CashFlows":[],"Invoices1":[],"Orders":[],"Returns1":[],"Manufacturings":[],"DamageItems":[],"TokenApis":[],"SmsEmailTemplates":[],"BalanceAdjustments1":[],"PointAdjustments":[],"PointAdjustmentsCreatedBy":[],"NotificationSettings":[],"DamageItems1":[],"PurchaseOrders1":[],"PurchaseReturns1":[],"CostAdjustments":[],"Devices":[],"OrderSuppliers":[],"OrderSuppliers1":[],"UserDevices":[],"PayslipPayments":[],"PayslipPaymentAllocations":[]}}],"selectedCustomerGroup":[{7}],"selectedCustomerGroupObj":[{{"Id":{7},"Name":"Nhóm khách VIP","Description":"","CreatedDate":"2020-01-31T11:01:06.7800000+07:00","CreatedBy":438680,"RetailerId":{5},"Filter":"[{{\\"FieldName\\":\\"TotalRevenue\\",\\"Operator\\":0,\\"Value\\":500000,\\"DataType\\":\\"number\\",\\"$$hashKey\\":\\"object:5622\\"}}]","DiscountRatio":15,"TypeUpdate":5,"CustomerGroupDetails":[],"PriceBookCustomerGroups":[],"RewardPointCustomerGroups":[],"VoucherCustomerGroups":[],"CompareName":"Nhóm khách VIP","IdOld":0}}]}}}}       ${get_id_promo}    ${status}    ${month}    ${date}   ${get_id_sale_promo}    ${retailer_id}    ${get_id_branch}    ${get_cus_group_id}    ${get_id_user}   ${promotion_code}    ${category_id_sale}    ${category_id_giveaway}
     ${bearertoken1}    ${resp.cookies1}     Get BearerToken by Admin from API
     ${headers1}=    Create Dictionary    Authorization=${bearertoken1}    Content-Type=application/json;charset=utf-8    Retailer=${retailer_name}
-    Create Session    mai    ${PROMO_API}
+    Create Session    mai    ${PROMO_API}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    mai    /campaigns    data=${request_payload}    headers=${headers1}
     Should Be Equal As Strings    ${resp3.status_code}    401
 
@@ -1161,7 +1161,7 @@ Update full time acesss thr API
     ${get_retaier_id}    Get RetailerID
     ${payload}        StringFormat.Format String    {{"UserId":{0},"IsLimitTime":false,"TimeAccess":[{{"IsChild":false,"NumberOrder":0,"UserId":{0},"DayOfWeek":"Monday","Name":"Thứ hai","IsActive":false,"RetailerId":{1}}},{{"IsChild":false,"NumberOrder":1,"UserId":{0},"DayOfWeek":"Tuesday","Name":"Thứ ba","IsActive":false,"RetailerId":{1}}},{{"IsChild":false,"NumberOrder":2,"UserId":{0},"DayOfWeek":"Wednesday","Name":"Thứ tư","IsActive":false,"RetailerId":{1}}},{{"IsChild":false,"NumberOrder":3,"UserId":{0},"DayOfWeek":"Thursday","Name":"Thứ năm","IsActive":false,"RetailerId":{1}}},{{"IsChild":false,"NumberOrder":4,"UserId":{0},"DayOfWeek":"Friday","Name":"Thứ sáu","IsActive":false,"RetailerId":{1}}},{{"IsChild":false,"NumberOrder":{1},"UserId":{0},"DayOfWeek":"Saturday","Name":"Thứ bảy","IsActive":false,"RetailerId":{1}}},{{"IsChild":false,"NumberOrder":6,"UserId":{0},"DayOfWeek":"Sunday","Name":"Chủ nhật","IsActive":false,"RetailerId":{1}}}]}}     ${get_user_id}     ${get_retaier_id}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /users/timeaccess      data=${payload}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -1182,7 +1182,7 @@ Update only accessible by time frame thr API
     ${payload1}        StringFormat.Format String    {{"UserId":{0},"IsLimitTime":true,"TimeAccess":[{1}]}}    ${get_user_id}    ${list_str_day}
     Log    ${payload1}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /users/timeaccess      data=${payload1}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -1191,7 +1191,7 @@ Update only accessible by time frame thr API
 
 Delete Zalo connection
     [Timeout]       1 min
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}
     ${resp}=    RequestsLibrary.Delete Request    lolo    ${endpoint_zalo_linking}    headers=${headers}    allow_redirects=True
     Log    ${resp.request.body}
@@ -1235,7 +1235,7 @@ Update working day for branch
     ...   ${input_branch_id}    ${input_branch}        ${get_retailer_id}   ${working_days}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /branchs    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -1255,7 +1255,7 @@ Delete sms email template
     [Timeout]    2 minute
     ${get_sms_id}     Get sms email template id frm api    ${input_tieude}
     ${endpoint_del_sms}    StringFormat.Format String    ${endpoint_del_sms}    ${get_sms_id}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}
     ${resp}=    Delete Request    lolo    ${endpoint_del_sms}    headers=${headers}    allow_redirects=True
     Log    ${resp.request.body}
@@ -1269,7 +1269,7 @@ Add sms email template thr API
     ${data_str}    StringFormat.Format String    {{"Template":{{"Type":1,"Title":"{0}","Content":"{1}"}}}}    ${input_tieude}    ${input_noidung}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    ${endpoint_sms_email}    data=${data_str}    headers=${headers1}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -1288,7 +1288,7 @@ Delete voucher campaign
     [Arguments]    ${voucher_name}
     ${get_id_voucher}    Get voucher campaign id    ${voucher_name}
     ${endpoint_voucher}    StringFormat.Format String    ${endpoint_delete_voucher}    ${get_id_voucher}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}
     ${resp}=    RequestsLibrary.Delete Request    lolo    ${endpoint_voucher}    headers=${headers}    allow_redirects=True
     Log    ${resp.request.body}
@@ -1330,7 +1330,7 @@ Return voucher code by API
     ${data_str}    StringFormat.Format String    {{"CampaignId":{0},"Vouchers":[{{"Id":{1},"Code":"{2}","Status":1,"Price":0}}],"ReturnDate":"{3}","Price":0,"Cashflow":{{"PartnerType":"O","Value":0,"PaymentMethod":"Cash","AccountId":null}},"KeepTime":true,"ComparePartnerName":null}}    ${get_voucher_campaign_id}    ${get_voucherId}    ${voucher_name}    ${return_date}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /voucher/return?kvuniqueparam=2020    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -1463,7 +1463,7 @@ Lấy thông tin cấu hình thiết lập
     ...     Authorization=${bearertoken}
     ...     branchid=${BRANCH_ID}
     ...     retailer=${RETAILER_NAME}
-    create session    API   ${API_URL}  verify=True
+    create session    API   ${API_URL}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    get request     API     /${san_tmdt}/${channel_id}    headers=${headers}
     log     ${response.text}
     set test variable    ${response}    ${response}
@@ -1494,7 +1494,7 @@ Bật đồng bộ giá
     ...     Content-Type=application/json
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
     log     ${new_json}
-    create session    API   ${API_URL}  verify=True
+    create session    API   ${API_URL}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response}
 
@@ -1519,7 +1519,7 @@ Tắt đồng bộ giá
     ...     Content-Type=application/json
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
     log     ${new_json}
-    create session    API   ${API_URL}  verify=True
+    create session    API   ${API_URL}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response.text}
 
@@ -1545,7 +1545,7 @@ Bật đồng bộ tồn
     ...     Content-Type=application/json
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
     log     ${new_json}
-    create session    API   ${API_URL}  verify=True
+    create session    API   ${API_URL}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response}
 
@@ -1570,7 +1570,7 @@ Tắt đồng bộ tồn
     ...     Content-Type=application/json
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
     log     ${new_json}
-    create session    API   ${API_URL}  verify=True
+    create session    API   ${API_URL}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response}
 
@@ -1598,7 +1598,7 @@ Bật đồng đơn hàng
     ...     Content-Type=application/json
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
     log     ${new_json}
-    create session    API   ${API_URL}  verify=True
+    create session    API   ${API_URL}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response}
 
@@ -1622,7 +1622,7 @@ Tùy chỉnh đồng bộ mapping hàng hóa
     ...     Content-Type=application/json
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
     log     ${new_json}
-    create session    API   ${API_URL}  verify=True
+    create session    API   ${API_URL}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${san_tmdt}     convert to lower case     ${san_tmdt}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response}
@@ -1647,6 +1647,6 @@ Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi
     ...     Content-Type=application/json
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
     log     ${new_json}
-    create session    API   ${API_URL}  verify=True
+    create session    API   ${API_URL}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${san_tmdt}     convert to lower case     ${san_tmdt}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}

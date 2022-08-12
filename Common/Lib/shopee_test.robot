@@ -20,7 +20,7 @@ Shopee test
     ${data}        StringFormat.Format String   {{"item_id":{0},"shopid":{1},"partner_id":{2},"timestamp":{3}}}   992850  2962    ${partner_id}  ${timestamp}
     ${sign}=    get signature    ${host}    ${path}    ${data}   ${partner_key}
     ${headers}=    Create Dictionary    Authorization=${sign}   Content-Type=application/json
-    Create Session    API    ${host}   verify=True
+    Create Session    API    ${host}   verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    API   ${path}   data=${data}    headers=${headers}
     log    ${resp1.status_code}
     Log    ${resp1.request.body}
@@ -49,7 +49,7 @@ lazada test
     ...     sign=${sign}
     log    ${sign}
     ${headers}=    Create Dictionary      Content-Type=application/json
-    Create Session    API    ${host}   verify=True
+    Create Session    API    ${host}   verify=True   timeout=${timeout}     max_retries=${max_retries}
     log    ${path}
     ${resp1}=    Get Request    API   ${path}   params=${param}     headers=${headers}
     log    ${resp1.status_code}
