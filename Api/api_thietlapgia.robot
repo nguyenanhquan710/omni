@@ -297,7 +297,7 @@ Xóa hàng hóa khỏi bảng giá qua API
     [Arguments]    ${id_bang_gia}      ${id_hang_hoa}
     ${body}     set variable    { "ProductId": ${id_hang_hoa}, "PriceBookIds": [ ${id_bang_gia} ] }
     ${headers}     Create Dictionary    branchid=${BRANCH_ID}   retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json
-    Create Session    API    ${API_REQUEST_URL}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    API    ${API_URL}   verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    Delete Request    API   /pricebook/pricebookdeleteitems?ProductIds=${id_hang_hoa}&PriceBookIds=${id_bang_gia}   data=${body}    headers=${headers}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200

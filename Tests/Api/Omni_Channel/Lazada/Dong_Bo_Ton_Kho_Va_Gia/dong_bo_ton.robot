@@ -149,8 +149,8 @@ Kiểm tra hàng hóa đã tự động mapping qua API
 
 Kiểm tra hàng hóa đã tự động xóa mapping
     [Arguments]    ${sku_sp_san}    ${ma_hh_kv}
+    ${retry_1}         evaluate     ${retry}-1
     FOR    ${i}    IN RANGE     ${retry}
-        ${retry_1}         evaluate     ${retry}-1
         ${resp}    API GET thông tin hàng hóa trên sàn Lazada           ${lazada_shop}        ${sku_sp_san}
         ${check}    run keyword and return status      should contain              ${resp.text}         KvProductSku":""
         exit for loop if    ${check}

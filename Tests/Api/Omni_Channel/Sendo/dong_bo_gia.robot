@@ -17,7 +17,43 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Thay đổi giá của sản phẩm                               ${ma_sp_kv_dong_bo_gia}
     Kiểm tra đồng bộ giá trên Sendo thông qua API
 
+[Shopee] Xóa hàng hóa khỏi bảng giá thiết lập
+    [Tags]     KOL-7637    sendo     system    live   dev   quick   api     price
+    Tạo biến hàng hóa sàn và KV                                             SKU45410         sendoKOL7637DLTprice      KOL-7637 Xóa hh khỏi bảng giá thiết lập SENDO
+    Kiểm tra hàng hóa KV đã được tạo                                        ${ma_hh_KV}         ${ten_hh_KV}
+    Lấy id bảng giá                                                         AutoPricebook
+    Lấy thông tin cấu hình thiết lập                                        sendo
+    Bật đồng bộ giá                                                         sendo                ${pricebook_id}
+    Mapping hàng hóa trên sàn                                               ${sku_hh_san}        ${ma_hh_KV}
+    Lấy item id của sản phẩm                                                ${sendo_shop}        ${ma_hh_KV}
+    Lấy thông tin tồn kho của sp trên sàn Sendo                             ${sku_hh_san}
+    Lấy id hàng hóa trên KV                                                 ${ma_hh_KV}
+    Xóa hàng hóa khỏi bảng giá qua API                                      ${pricebook_id}       ${id_sp_KV}
+    Thay đổi giá bán theo VND trong bảng giá qua API                        AutoPricebook         20000      ${pricebook_id}
+    Kiểm tra giá của hàng hóa không đồng bộ lên sàn                         ${item_id}
+
 *** Keywords ***
+Kiểm tra giá của hàng hóa không đồng bộ lên sàn
+    [Arguments]    ${id_hang_hoa}=${id_hang_hoa}
+    ${retry_1}    evaluate     ${retry}
+    FOR    ${i}    IN RANGE     ${retry}
+        ${response}     Get item information via shopee api     ${id_hang_hoa}
+        ${check}    run keyword and return status      should be equal      ${gia_cu}     ${response.json()['item']['price']}
+        exit for loop if     ${check}
+        run keyword if     '${check}'=='False'    sleep      ${retry_interval}
+        run keyword if     '${i}'=='${retry_1}'    FAIL     hàng hóa ${id_hang_hoa} vẫn đồng bộ giá
+    END
+
+
+Tạo biến hàng hóa sàn và KV
+    [Arguments]     ${sku_hh_san}    ${ma_hh_KV}    ${ten_hh_KV}    ${ten_bien_sku}=sku_hh_san    ${ten_sp_san}=ten_hh_san
+    set test variable     ${${ten_bien_sku}}    ${sku_hh_san}
+    ${resp}    API GET thông tin hàng hóa trên sàn Sendo     ${sendo_shop}    ${sku_hh_san}
+    ${ten_hh_san}    get value from json     ${resp.json()}     $.Data..ItemName
+    set test variable     ${${ten_hh_san}}     ${ten_hh_san}[0]
+    set test variable     ${ma_hh_KV}    ${ma_hh_KV}
+    set test variable     ${ten_hh_KV}    ${ten_hh_KV}
+
 Login qua API
     Get BearerToken as suite variable    admin
     ${channel_id}   Get Sendo channel id thr API    ${sendo_shop}
