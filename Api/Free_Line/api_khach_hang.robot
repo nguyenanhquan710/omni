@@ -15,7 +15,7 @@ Get customer id thr API by number phone free line
     log     ${endpoint_khachhang}
     ${header}    Create Dictionary    Authorization=${bearertoken}    Retailer=${RETAILER_NAME}    Branchid=${BRANCH_ID}
     ${params}    Create Dictionary    format=json
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    RequestsLibrary.Get Request    lolo    ${endpoint_khachhang}    params=${params}    headers=${header}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -32,7 +32,7 @@ Get thông tin KH qua API bằng sdt free line
     log     ${endpoint_khachhang}
     ${header}    Create Dictionary    Authorization=${bearertoken}    Retailer=${RETAILER_NAME}    Branchid=${BRANCH_ID}
     ${params}    Create Dictionary    format=json
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    RequestsLibrary.Get Request    lolo    ${endpoint_khachhang}    params=${params}    headers=${header}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -66,7 +66,7 @@ Tạo KH mới qua API bằng số điện thoại free line
     ${data_str}    set variable    {"Customer":{"BranchId":${BRANCH_ID},"IsActive":true,"Type":0,"temploc":"${khu_vuc}","tempw":"${phuong_xa}","Name":"${customer_name}","Organization":"","Address":"${dia_chi}","LocationName":"${khu_vuc}","LocationId":243,"WardId":30,"WardName":"${phuong_xa}","ContactNumber":"${mobile_number}","Facebook":"${mobile_number}","Comments":"Tài khoản KH tạo bằng API","CustomerGroupDetails":[],"RetailerId":667336,"Uuid":"c074d205-e6de-41ee-bf12-ee5b145c0f7d"},"isMergedSupplier":false,"isCreateNewSupplier":false,"MergedSupplierId":0,"SkipValidateEmail":false}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    ${endpoint_create_cust}    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}

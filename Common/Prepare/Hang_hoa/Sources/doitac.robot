@@ -19,7 +19,7 @@ Add customers
     ...    ${diachi}    ${retailer_id}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /customers    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -34,7 +34,7 @@ Add customers with customer group
     ${data_str}    StringFormat.Format String    {{"Customer":{{"BranchId":{0},"IsActive":true,"Type":0,"temploc":"","tempw":"","Code":"{1}","Name":"{2}","Organization":"","ContactNumber":"","LocationName":"","WardName":"","CustomerGroupDetails":[{{"GroupId":{3}}}],"RetailerId":{4},"Uuid":""}}}}    ${BRANCH_ID}    ${makh}    ${tenkh}     ${get_nhom_kh_id}    ${retailer_id}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /customers    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -48,7 +48,7 @@ Add customer with address
     ...    ${input_ten_kh}    ${input_sdt}    ${input_ngaysinh}    ${input_diachi}    ${input_gioitinh}
     log    ${request_payload}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /customers    data=${request_payload}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -61,7 +61,7 @@ Add customer with birthday
     ...    ${input_ten_kh}    ${input_ngaysinh}
     log    ${request_payload}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /customers    data=${request_payload}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -73,7 +73,7 @@ Add partner delivery
     ${data_payload}    StringFormat.Format String    {{"PartnerDelivery":{{"Type":0,"temploc":"","tempw":"","Code":"{0}","Name":"{1}","ContactNumber":"{2}","PartnerDeliveryGroupDetails":[],"RetailerId":307027,"LocationName":"","WardName":""}}}}    ${input_ma_dtgh}    ${input_ten_dtgh}    ${input_sdt}
     log    ${data_payload}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /partnerdelivery    data=${data_payload}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -86,7 +86,7 @@ Delete partner delivery
     ${get_id_dtgh}    Get data from API    ${endpoint_dtgh}    ${jsonpath_id_dtgh}
     ${endpoint_delete_partners}    StringFormat.Format String    ${endpoint_delete_partner}    ${get_id_dtgh}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    RequestsLibrary.Delete Request    lolo    ${endpoint_delete_partners}    headers=${headers}    allow_redirects=True
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -97,9 +97,9 @@ Add supplier
     [Arguments]    ${input_ma_ncc}    ${input_ten_ncc}    ${input_sdt}
     ${data_payload}    StringFormat.Format String    {{"Supplier":{{"Type":0,"temploc":"","tempw":"","Code":"{0}","Name":"{1}","Phone":"{2}","RetailerId":307027,"LocationName":"","WardName":"","SupplierGroupDetails":[]}}}}    ${input_ma_ncc}    ${input_ten_ncc}    ${input_sdt}
     log    ${data_payload}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /suppliers    data=${data_payload}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -111,7 +111,7 @@ Delete suplier
     ${jsonpath_id_ncc}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_ncc}
     ${get_id_ncc}    Get data from API    ${endpoint_ncc}    ${jsonpath_id_ncc}
     ${endpoint_delete_ncc}    StringFormat.Format String    ${endpoint_delete_suppliers}    ${get_id_ncc}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded
     ${resp}=    RequestsLibrary.Delete Request    lolo    ${endpoint_delete_ncc}    headers=${headers}    allow_redirects=True
     Log    ${resp.request.body}
@@ -131,7 +131,7 @@ Add customers group and filter total sale
     ${data_str}    StringFormat.Format String    {{"CustomerGroup":{{"Id":0,"Name":"{0}","Description":"","filters":[{{"FieldName":"TotalRevenue","Operator":0,"Value":{1},"DataType":"number"}}],"Discount":{2},"DiscountRatio":{3},"CompareName":"","CompareDiscount":null,"CompareDiscountRatio":null,"typeUpdateList":"1","isSystemAutoUpdate":true,"DiscountType":"{4}","DiscountValue":{5},"Filter":"[{{\\"FieldName\\":\\"TotalRevenue\\",\\"Operator\\":0,\\"Value\\":{1},\\"DataType\\":\\"number\\",\\"$$hashKey\\":\\"object:5622\\"}}]","TypeUpdate":5}}}}    ${input_ten_group}   ${input_giatri_tongtien}    ${input_discount_vnd}    ${input_discount_%}    ${input_discoun_type}    ${result_discountvalue}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp2}=    Post Request    lolo    /customers/group    data=${data_str}    headers=${headers1}
     Log    ${resp2.request.body}
     Log    ${resp2.json()}
@@ -142,7 +142,7 @@ Add customers group
     ${data_str}    StringFormat.Format String    {{"CustomerGroup":{{"Id":0,"Name":"{0}","Description":"","filters":[],"Discount":null,"DiscountRatio":null,"CompareName":"","CompareDiscount":null,"CompareDiscountRatio":null,"typeUpdateList":1,"isSystemAutoUpdate":0,"DiscountType":"VND","Filter":"[]","TypeUpdate":1}}}}    ${input_ten_group}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp2}=    Post Request    lolo    /customers/group    data=${data_str}    headers=${headers1}
     Log    ${resp2.request.body}
     Log    ${resp2.json()}

@@ -224,7 +224,7 @@ Post request to create return and get resp
     [Arguments]    ${request_payload}
     [Timeout]    3 minutes
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=UTF-8    Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    Zone=${env}
-    Create Session    kiotvietapi    ${SALE_API_URL}    cookies=${resp.cookies}    verify=True    debug=1
+    Create Session    kiotvietapi    ${SALE_API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    kiotvietapi    /returns    data=${request_payload}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -245,7 +245,7 @@ Delete return thr API
     [Timeout]    3 minutes
     ${get_return_id}    Get return id    ${return_code}
     ${endpoint_delete_phieutra}    StringFormat.Format String    ${endpoint_delete_return}    ${get_return_id}    ${return_code}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded
     ${resp}=    RequestsLibrary.Delete Request    lolo    ${endpoint_delete_phieutra}    headers=${headers}    allow_redirects=True
     Log    ${resp.request.body}
@@ -380,7 +380,7 @@ Post request to create exchange and get resp
     [Arguments]    ${request_payload}
     [Timeout]    3 minutes
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=UTF-8    Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    Zone=${env}
-    Create Session    kiotvietapi    ${SALE_API_URL}    cookies=${resp.cookies}    verify=True    debug=1
+    Create Session    kiotvietapi    ${SALE_API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    kiotvietapi    /returns/saveExchange    data=${request_payload}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
