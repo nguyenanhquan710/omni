@@ -43,7 +43,7 @@ Delete product mapping Tiktok thr API
     ${data_str}    Set Variable     {"ChannelId":${get_channel_id},"KvProductId":${get_product_id},"ChannelProductId":${get_item_id}}
     Log    ${data_str}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    ${endpoint_delete_mapping}   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -64,7 +64,7 @@ Get item information via tiktok api
     ${path}          Catenate    ${endpoint_tiktok_get_product_detail}?app_key=${tiktok_app_key}&product_id=${product_id}&shop_id=${tiktok_shop_id}&timestamp=${timestamp}
     ${sign}          Get Signature Tiktok    ${path}    ${tiktok_app_secret}
     ${path}          Catenate    ${path}&sign=${sign}&access_token=${tiktok_bearer_token}
-    Create Session   API    ${tiktok_host}   verify=True
+    Create Session   API    ${tiktok_host}   verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=     Get Request    API   ${path}
     Log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200

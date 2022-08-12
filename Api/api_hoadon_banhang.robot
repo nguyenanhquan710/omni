@@ -442,7 +442,7 @@ Delete invoice by invoice code
     ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
     ${get_id_hd}    Get data from API    ${endpoint_hoadon_by_branch}    ${jsonpath_id_hd}
     ${endpoint_delete_hd}    StringFormat.Format String    ${endpoint_delete_hd}    ${get_id_hd}    ${invoice_code}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded
     ${resp}=    RequestsLibrary.Delete Request    lolo    ${endpoint_delete_hd}    headers=${headers}    allow_redirects=True
     Log    ${resp.request.body}
@@ -467,7 +467,7 @@ Delete invoice by invoice code and other branch
     ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    ${get_branch_id}
     ${get_id_hd}    Get data from API    ${endpoint_hoadon_by_branch}    ${jsonpath_id_hd}
     ${endpoint_delete_hd}    StringFormat.Format String    ${endpoint_delete_hd}    ${get_id_hd}    ${invoice_code}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded
     ${resp}=    RequestsLibrary.Delete Request    lolo    ${endpoint_delete_hd}    headers=${headers}    allow_redirects=True
     Log    ${resp.request.body}
@@ -746,7 +746,7 @@ Get Hoá đơn id theo mã đơn hàng
     [Arguments]    ${invoice_code}    # ex: KOL1649310648905
     ${BRANCH_ID}    catenate    ${BRANCH_ID}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8    Retailer=${RETAILER_NAME}
-    create session      alias1    ${API_URL}
+    create session      alias1    ${API_URL}   timeout=${timeout}     max_retries=${max_retries}
     ${endpoint_hd_sreach}    replace string using regexp    ${endpoint_hd_sreach}    {}    ${invoice_code}
     ${resp1}    get request    alias1    ${endpoint_hd_sreach}     headers=${headers}
     Log    ${resp1.request.body}
@@ -1116,9 +1116,9 @@ Post list invoice by invoice code thr API
     ${filter}   Set Variable      (substringof('${invoice_code}',Code) and BranchId eq ${BRANCH_ID} and PurchaseDate eq 'month' and (Status eq 3 or Status eq 1))
     ${payload}    Create Dictionary     $top=10         FiltersForOrm=${filter_for_orm}     $filter=${filter}
     Log    ${payload}
-    Create Session    ali    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1
+    Create Session    ali    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}      cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}      cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    ${endpoint_list_invoice}    data=${payload}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}

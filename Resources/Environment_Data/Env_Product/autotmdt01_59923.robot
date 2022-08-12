@@ -3,6 +3,8 @@ ${browser}                  headlesschrome
 ${web_url}                  https://autotmdt01.kvpos.com:59923/man/#/
 ${retry}                    4
 ${retry_interval}           25s
+${timeout}                  10
+${max_retries}              10
 
 #KV
 ${account}                  admin

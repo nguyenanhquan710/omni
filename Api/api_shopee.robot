@@ -49,7 +49,7 @@ Tạo sản phẩm trên sàn shopee Platform SANDBOX
     log    ${data}
     ${sign}=    get signature    ${shopee_api_endpoint}    ${endpoint_create_item}    ${data}   ${partner_key}
     ${headers}=    Create Dictionary    Authorization=${sign}   Content-Type=application/json
-    Create Session    API    ${shopee_api_endpoint}   verify=True
+    Create Session    API    ${shopee_api_endpoint}   verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    API   ${endpoint_create_item}   data=${data}    headers=${headers}
     log    ${resp1.status_code}
     Log    ${resp1.request.body}
@@ -69,7 +69,7 @@ Xoá sản phẩm trên sàn shopee Platform SANDBOX
     ${data}        set variable   {"item_id":${item_id},"shopid":${shopee_api_shop_id},"partner_id":${shopee_api_partner_id},"timestamp":${timestamp}}
     ${sign}=    get signature    ${shopee_api_endpoint}    ${endpoint_delete_item}    ${data}   ${partner_key}
     ${headers}=    Create Dictionary    Authorization=${sign}   Content-Type=application/json
-    Create Session    API    ${shopee_api_endpoint}   verify=True
+    Create Session    API    ${shopee_api_endpoint}   verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    API   ${endpoint_delete_item}   data=${data}    headers=${headers}
     log    ${resp1.status_code}
     Log    ${resp1.request.body}
@@ -85,7 +85,7 @@ Update các loại phí trả đối tác giao hàng
     ${data_fee}    Set Variable    { "order_income":{ "final_shipping_fee":${final_shipping_fee}, "commission_fee":${commission_fee}, "service_fee":${service_fee}, "seller_transaction_fee":${seller_transaction_fee}, "buyer_paid_shipping_fee":${buyer_paid_shipping_fee}, "seller_coin_cash_back":${seller_coin_cash_back} }, "orderSn": "${orderSn}" }
     Log    ${data_fee}
     ${headers}    Create Dictionary    Content-Type=application/json
-    Create Session    lolo1    ${endpoint_shopee_tool}
+    Create Session    lolo1    ${endpoint_shopee_tool}   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo1    ${endpaoint_shopee_update_fee}    data=${data_fee}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -100,7 +100,7 @@ Tạo Logistics tracking cho đơn hàng shopee
         ${data_logistics}    set variable      { "trackingNumber": "GHN${trackingNumber}", "logisticsStatus": "${logisticsStatus}", "shopId": ${shopee_api_shop_id}, "orderSn": "${orderSn}" }
         Log    ${data_logistics}
         ${headers}    Create Dictionary    Content-Type=application/json
-        Create Session    ss1   ${endpoint_shopee_tool}
+        Create Session    ss1   ${endpoint_shopee_tool}   timeout=${timeout}     max_retries=${max_retries}
         ${resp}=    Post Request    ss1    /api/v1/logistics/tracking/create    data=${data_logistics}    headers=${headers}
         Log    ${resp.request.body}
         Log    ${resp.json()}
@@ -111,7 +111,7 @@ Tạo Logistics tracking cho đơn hàng shopee
         ${data_get_logistics}    set variable      { "ordersn": "${orderSn}", "shopid": ${shopee_api_shop_id}, "partner_id":${shopee_api_partner_id}, "timestamp": ${timestamp} }
         Log    ${data_get_logistics}
         ${headers}    Create Dictionary    Content-Type=application/json
-        Create Session    ss1   ${endpoint_shopee_tool}
+        Create Session    ss1   ${endpoint_shopee_tool}   timeout=${timeout}     max_retries=${max_retries}
         ${resp}=    Post Request    ss1    /api/v1/logistics/tracking    data=${data_get_logistics}    headers=${headers}
         Log    ${resp.request.body}
         Log    ${resp.json()}
@@ -130,7 +130,7 @@ Tạo các loại phí trả đối tác giao hàng
     ${data_fee}    Set Variable    { "order_income":{ "final_shipping_fee":${final_shipping_fee}, "commission_fee":${commission_fee}, "service_fee":${service_fee}, "seller_transaction_fee":${seller_transaction_fee}, "buyer_paid_shipping_fee":${buyer_paid_shipping_fee}, "seller_coin_cash_back":${seller_coin_cash_back} }, "orderSn": "${orderSn}" }
     Log    ${data_fee}
     ${headers}    Create Dictionary    Content-Type=application/json
-    Create Session    lolo1    ${endpoint_shopee_tool}
+    Create Session    lolo1    ${endpoint_shopee_tool}   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo1    ${endpoint_shopee_fee}    data=${data_fee}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -175,7 +175,7 @@ Create order Shopee
     ${data}         Catenate    {"recipientAddress":{"name":"${ten_kh}","phone":"${dien_thoai}","city":"${dia_chi}","district":"${phuong_xa}","state":"${dia_chi}","fullAddress":"${dia_chi}"},"messageToSeller":"${phuong_xa}","note":"${phuong_xa}","orderItems":[${data_item}],"trackingNo":"trackingNo","buyerUsername":"${ten_kh}","shopId":${get_identitykey_id}}
     Log    ${data}
     ${headers}    Create Dictionary    Content-Type=application/json
-    Create Session    lolo    ${endpoint_shopee_tool}   verify=True
+    Create Session    lolo    ${endpoint_shopee_tool}   verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    ${endpoint_shopee_create_order}   data=${data}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -184,7 +184,7 @@ Create order Shopee
     ${get_ma_dh_shopee}      Get data from response json     ${resp.json()}      $..orderSn
     ${data_my_income}    Set Variable    {"order":{"orderSn": "${get_ma_dh_shopee}","shopId": ${get_identitykey_id},"incomeDetails":{"voucherSeller": ${giam_gia_dh}, "seller_rebate": ${tro_gia_shopee}}}}
     Log    ${data_my_income}
-    Create Session    lolo1    ${endpoint_shopee_tool}
+    Create Session    lolo1    ${endpoint_shopee_tool}   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo1    ${endpoint_shopee_my_income}   data=${data_my_income}    headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -206,7 +206,7 @@ Call shopee webhook create order
     ${timestamp}    get timestamp
     ${body}    set variable     {"shop_id":${shopid},"code":${code},"data":{"ordersn":"${ma_dh}","status":"${status}","update_time":"${timestamp}"}}
     ${headers}    Create Dictionary    Content-Type=application/json
-    Create Session    webhook    ${shopee_webhook_url}    verify=True
+    Create Session    webhook    ${shopee_webhook_url}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    webhook    ${endpoint_shopee_webhook}   data=${body}    headers=${headers}
     Should Be Equal As Strings    ${resp.status_code}    200
 
@@ -294,7 +294,7 @@ Mapping product with shopee thr API
     ${data_str}    Set Variable     {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://banhang.test-stable.vn/portal/product/${get_item_id}","Id":"${get_map_id}","ItemId":${get_item_id},"ItemSku":"${input_ma_hh_shopee}","ParentItemId":${get_parent_item_id},"ChannelType":2,"Type":1,"RetailerId":${get_retailer_id},"RetailerCode":"${RETAILER_NAME}","BranchId":${BRANCH_ID},"ChannelId":${get_shopee_channel_id},"IsConnected":false,"CreatedDate":"","ModifiedDate":"","KvProductId":${get_product_id},"KvProductSku":"${input_product}","ErrorMessage":"","isSearch":true,"Status": "NORMAL","productSearchParam":"","KvProductFullName":"Dầu gội số 5"}}
     Log    ${data_str}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    ${endpoint_add_product_shopee}   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -310,7 +310,7 @@ Delete product mapping Shopee thr API
     ${data_str}    Set Variable     {"ChannelId":${get_shopee_channel_id},"KvProductId":${get_kv_product_id},"ChannelProductId":${get_item_id}}
     Log    ${data_str}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;  branchid=${BRANCH_ID}     retailer=${RETAILER_NAME}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    ${endpoint_delete_mapping}   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -328,7 +328,7 @@ Update order status thr API
     ${data_str}    Set Variable    {"orderSn": "${input_ma_dh}", "orderStatus": "${input_order_status}"}
     Log    ${data_str}
     ${headers}    Create Dictionary    Content-Type=application/json
-    Create Session    lolo    ${endpoint_shopee_tool}       verify=True
+    Create Session    lolo    ${endpoint_shopee_tool}       verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    ${endpoint_shopee_update_order_status}   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -342,7 +342,7 @@ Update order status cancelled Shopee thr API
     ${data_str}    Set Variable    {"orderSn": "${input_ma_dh}", "orderStatus": "${input_order_status}"}
     Log    ${data_str}
     ${headers}    Create Dictionary    Content-Type=application/json
-    Create Session    lolo    ${endpoint_shopee_tool}       verify=True
+    Create Session    lolo    ${endpoint_shopee_tool}       verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    ${endpoint_shopee_update_order_status}   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -353,7 +353,7 @@ Update order status cancelled Shopee thr API
 #    ${logistics_status}   Set Variable If    '${logistics_status}'=='none'    ${EMPTY}     ${logistics_status}
 #    ${data_logistic}    Set Variable    {"trackingNumber": "GHN324242","logisticsStatus": "${logistics_status}","shopId": ${get_identitykey_id},"orderSn": "${input_ma_dh}"}
 #    Log    ${data_logistic}
-#    Create Session    lolo2    ${endpoint_shopee_tool}      verify=True
+#    Create Session    lolo2    ${endpoint_shopee_tool}      verify=True   timeout=${timeout}     max_retries=${max_retries}
 #    ${resp1}=    Post Request    lolo2    ${endpoint_shopee_create_logistics}   data=${data_logistic}    headers=${headers}
 #    Log    ${resp1.request.body}
 #    Log    ${resp1.json()}
@@ -368,7 +368,7 @@ Update order status Shopee thr API
     ${data_str}    Set Variable    {"orderSn": "${input_ma_dh}", "orderStatus": "${input_order_status}"}
     Log    ${data_str}
     ${headers}    Create Dictionary    Content-Type=application/json
-    Create Session    lolo    ${endpoint_shopee_tool}       verify=True
+    Create Session    lolo    ${endpoint_shopee_tool}       verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    ${endpoint_shopee_update_order_status}   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -380,7 +380,7 @@ Update order status Shopee thr API
 #    ${trackingNumber}    generate random string      6      [NUMBERS]
 #    ${data_logistic}    Set Variable    {"trackingNumber": "GHN${trackingNumber}","logisticsStatus": "${logistics_status}","shopId": ${get_identitykey_id},"orderSn": "${input_ma_dh}"}
 #    Log    ${data_logistic}
-#    Create Session    lolo2    ${endpoint_shopee_tool}      verify=True
+#    Create Session    lolo2    ${endpoint_shopee_tool}      verify=True   timeout=${timeout}     max_retries=${max_retries}
 #    ${resp1}=    Post Request    lolo2    ${endpoint_shopee_create_logistics}   data=${data_logistic}    headers=${headers}
 #    Log    ${resp1.request.body}
 #    Log    ${resp1.json()}
@@ -390,7 +390,7 @@ Update order status Shopee thr API
     Log    create my income
     ${data_my_income}    Set Variable    {"order":{"orderSn": "${input_ma_dh}","shopId": ${get_identitykey_id},"incomeDetails":{"voucherSeller": 1000}}}
     Log    ${data_my_income}
-    Create Session    lolo2    ${endpoint_shopee_tool}      verify=True
+    Create Session    lolo2    ${endpoint_shopee_tool}      verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp2}=    Post Request    lolo2    ${endpoint_shopee_my_income}   data=${data_my_income}    headers=${headers}
     Log    ${resp2.request.body}
     Log    ${resp2.json()}
@@ -403,7 +403,7 @@ Update logistics status Shopee thr API
     ${data_str}    Set Variable    {"orderSn": "${input_ma_dh}", "orderStatus": "${input_order_status}"}
     Log    ${data_str}
     ${headers}    Create Dictionary    Content-Type=application/json
-    Create Session    lolo    ${endpoint_shopee_tool}       verify=True
+    Create Session    lolo    ${endpoint_shopee_tool}       verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    ${endpoint_shopee_update_order_status}   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -413,7 +413,7 @@ Update logistics status Shopee thr API
     Log    update logistic
     ${data_logistic}    Set Variable    {"orderSn": "${input_ma_dh}", "logisticsStatus":"${logistics_status}"}
     Log    ${data_logistic}
-    Create Session    lolo2    ${endpoint_shopee_tool}      verify=True
+    Create Session    lolo2    ${endpoint_shopee_tool}      verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp2}=    Post Request    lolo2    ${endpoint_shopee_update_logistics}   data=${data_logistic}    headers=${headers}
     Log    ${resp2.request.body}
     Log    ${resp2.json()}
@@ -423,7 +423,7 @@ Update logistics status Shopee thr API
 Delete shoppee integration thr API
     [Arguments]   ${input_shopee}
     ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Delete Request    lolo    /shopee/${get_shopee_channel_id}?kvuniqueparam=2020
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -436,7 +436,7 @@ Clone all product from KV
     ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
     ${data}    Set Variable   {"retailerId":${get_retailer_id} ,"shopId":${get_identitykey_id}}
     Log    ${data}
-    Create Session    lolo1    ${endpoint_shopee_tool}      verify=True
+    Create Session    lolo1    ${endpoint_shopee_tool}      verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${headers}    Create Dictionary    Content-Type=application/json
     ${resp1}=    Post Request    lolo1    /api/products/cloneFromKv   data=${data}    headers=${headers}
     Log    ${resp1.request.body}
@@ -449,7 +449,7 @@ Remove all items by shop
     ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
     ${data}    Set Variable   {"shopid":${get_identitykey_id}}
     Log    ${data}
-    Create Session    lolo1    ${endpoint_shopee_tool}      verify=True
+    Create Session    lolo1    ${endpoint_shopee_tool}      verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${headers}    Create Dictionary    Content-Type=application/json
     ${resp1}=    Post Request    lolo1    /api/v1/items/remove_all   data=${data}    headers=${headers}
     Log    ${resp1.request.body}
@@ -462,7 +462,7 @@ Create product normal
     ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
     ${data}    Set Variable   {"shopId":${get_identitykey_id},"itemSku":"${item_sku}","name":"${ten_sp}","price":${gia_ban},"stock":${ton},"status":"NORMAL","hasVariation":false}
     Log    ${data}
-    Create Session    lolo1    ${endpoint_shopee_tool}      verify=True
+    Create Session    lolo1    ${endpoint_shopee_tool}      verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${headers}    Create Dictionary    Content-Type=application/json
     ${resp1}=    Post Request    lolo1    /api/products   data=${data}    headers=${headers}
     Log    ${resp1.request.body}
@@ -476,7 +476,7 @@ Create product variation
     ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
     ${data}    Set Variable   {"shopId":${get_identitykey_id},"itemSku":"${item_sku}","name":"${ten_item},"price":${gia_ban},"stock":${ton}"retailerId":${get_retailer_id},"hasVariation":true,"status":"NORMAL","variations":[{"variationSku":"${var_sku1}","name":"${ten_var1}","price":${gia_ban_Var1},"stock":${ton_var1}},{"variationSku":"${var_sku2}","name":"${ten_var2}","price":${gia_ban_Var2},"stock":${ton_var2}}]}
     Log    ${data}
-    Create Session    lolo1    ${endpoint_shopee_tool}      verify=True
+    Create Session    lolo1    ${endpoint_shopee_tool}      verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${headers}    Create Dictionary    Content-Type=application/json
     ${resp1}=    Post Request    lolo1    /api/products   data=${data}    headers=${headers}
     Log    ${resp1.request.body}
@@ -498,7 +498,7 @@ Remove normal product
     ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
     ${data}    Set Variable   {"shopid":${get_identitykey_id},"item_id":${get_item_id}}
     Log    ${data}
-    Create Session    lolo1    ${endpoint_shopee_tool}      verify=True
+    Create Session    lolo1    ${endpoint_shopee_tool}      verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${headers}    Create Dictionary    Content-Type=application/json
     ${resp1}=    Post Request    lolo1    /api/products   data=${data}    headers=${headers}
     Log    ${resp1.request.body}
@@ -541,7 +541,7 @@ Get item information via shopee api
     ...     ${timestamp}
     ${sign}=    get signature    ${shopee_api_endpoint}    /api/v1/item/get    ${data}   ${shopee_api_secret_key}
     ${headers}=    Create Dictionary    Authorization=${sign}   Content-Type=application/json
-    Create Session    API    ${shopee_api_endpoint}   verify=True
+    Create Session    API    ${shopee_api_endpoint}   verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    Post Request    API   /api/v1/item/get   data=${data}    headers=${headers}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -553,7 +553,7 @@ API GET thông tin hàng hóa trên sàn Shopee
     ${ChannelId}    set variable     ${ChannelId}[0]
     ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
     ${path}          catenate    /omnichannel/getproductbychannelid?ChannelId=${ChannelId}&BranchId=${BRANCH_ID}&channelType=1&%24top=20&%24skip=0&ItemSku=${sku_sp_san}
-    Create Session    API    ${API_URL}    headers=${headers}    verify=True
+    Create Session    API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=     get Request    API    ${path}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -577,7 +577,7 @@ API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee
     ${body}    catenate    {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://banhang.shopee.vn/portal/product/${get_item_id}","Id":"${get_map_id}","ItemId":"${get_item_id}","ItemName":"${ten_sp_tren_san}","ItemSku":"${ma_Sku_sp_san}","ParentItemId":"${get_item_id}","ChannelType":2,"Type":1,"RetailerId":${retailerID},"RetailerCode":"${RETAILER_NAME}","BranchId":${branch_id},"ChannelId":${ChannelId},"IsConnected":false,"KvProductId":${kv_pr_id},"KvProductSku":"${ma_hh_KV}","ErrorMessage":"","Status":"UNLIST","isSearch":true,"productSearchParam":"${ma_hh_KV}","KvProductFullName":"${ten_hh_kv}"}}
     log    ${body}
     ${headers}    Create Dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     branchid=${BRANCH_ID}
-    Create Session    session1    ${API_URL}    headers=${headers}    verify=True
+    Create Session    session1    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    post request    session1    /omnichannel/addproductandmapping?kvuniqueparam=2020    data=${body}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -596,7 +596,7 @@ Xóa mapping HH Shopee bằng sản phẩm trên sàn
     ${data_str}    Set Variable     {"ChannelId":${ChannelId},"KvProductId":${get_product_kv_id}[0],"ChannelProductId":${get_item_id}}
     Log    ${data_str}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     branchid=${BRANCH_ID}     retailer=${RETAILER_NAME}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo     /omnichannel/deleteProductMapping?kvuniqueparam=2020   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -613,5 +613,5 @@ Chọn bảng giá đồng bộ theo chi nhánh shopee
     ${data_str}    set variable     {"ShopeeApp":{"Id":353581,"Name":"kiotviet_test2021","Type":2,"BranchId":1365812,"BranchName":"Chi nhánh trung tâm","RetailerId":1139555,"IsActive":true,"BasePriceBookId":1306871,"IsSyncOrder":true,"IsSyncOnHand":true,"IsSyncPrice":true,"IsAutoMappingSKU":false,"IsAutoDeleteMapping":false,"SyncOnHandFormula":1,"IsAutoMappingProduct":true,"IsApplyAllFormula":false,"OmniChannelAuth":{"Id":478230},"OmniChannelSchedules":[{"Id":833401,"NextRun":"2022-08-05T15:38:46.9166667+07:00","IsRunning":false,"Type":4},{"Id":833402,"NextRun":"2022-08-08T14:04:11.6633333+07:00","LastSync":"2022-08-08T07:01:11.5466667+07:00","IsRunning":false,"Type":5},{"Id":833404,"NextRun":"2022-08-05T15:33:46.9166667+07:00","IsRunning":false,"Type":2},{"Id":833405,"NextRun":"2022-08-08T14:26:29.2130000+07:00","LastSync":"2022-08-08T08:59:26.5660000+07:00","IsRunning":false,"Type":1},{"Id":834824,"NextRun":"2022-08-08T10:26:15.9533333+07:00","IsRunning":false,"Type":3}],"OmniChannelSettings":{"IsConfirmReturning":true,"IsAutoSyncBatchExpire":false,"IsApplyAllBatchExpire":false,"SyncOrderFormulaType":2,"SyncOrderFormulaDateTime":"2022-08-04T23:59:59+07:00"},"TotalProductConnected":0,"PlatformId":1,"IdentityKey":"39732564","SyncOrderFormula":0,"IsExpireWarning":false,"RegisterDate":"2022-08-08T15:13:48.5766667+07:00"},"IsSyncOrder":true,"IsSyncOnHand":true,"IsSyncPrice":true,"AuthId":478230}
 
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     branchid=${BRANCH_ID}     retailer=${RETAILER_NAME}
-    Create Session    SS1    ${API_URL}    cookies=${resp.cookies}     verify=True
+    Create Session    SS1    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    SS1     /shopee   data=${data_str}    headers=${headers}

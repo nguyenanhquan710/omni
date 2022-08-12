@@ -1,4 +1,6 @@
 *** Variables ***
+${timeout}                      10
+${max_retries}                  10
 ${User_Name}                    0374656378
 ${pass_word}                    123
 ${Retailer}                     xteamauto01

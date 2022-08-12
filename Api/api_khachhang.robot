@@ -41,7 +41,7 @@ Ngừng hoạt động KH qua API
     ${data_str}    set variable   {"customerId":${get_id_kh},"CompareCode":"${get_ma_kh}","CompareName":"","IsActive":false}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /api/customers/${get_id_kh}/activecustomer    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -70,7 +70,7 @@ Tạo KH thuộc nhiều nhóm Kh qua API
     ${data_str}    set variable    {"Customer":{"BranchId":${BranchID},"IsActive":true,"Type":0,"temploc":"${khu_vuc}","tempw":"${phuong_xa}","Name":"${customer_name}","Organization":"","ContactNumber":"${mobile_number}","Address":"${dia_chi}","LocationName":"${khu_vuc}","WardName":"${phuong_xa}","LocationId":243,"WardId":29,"CustomerGroupDetails":[${GroupId_list}],"RetailerId":${retailerid},"Uuid":"dc5fff4f-f69d-4530-a2b0-2bdf7144b2a1"},"isMergedSupplier":false,"isCreateNewSupplier":false,"MergedSupplierId":0,"SkipValidateEmail":false}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /api/customers    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -94,7 +94,7 @@ Tạo KH với nhóm KH qua API
     ${data_str}    set variable    {"Customer":{"BranchId":${BranchID},"IsActive":true,"Type":0,"temploc":"${khu_vuc}","tempw":"${phuong_xa}","Code":"","Name":"${customer_name}","Organization":"","ContactNumber":"${mobile_number}","Address":"${dia_chi}","LocationName":"${khu_vuc}","WardName":"${phuong_xa}","LocationId":243,"WardId":30,"Gender":1,"CustomerGroupDetails":[{"GroupId":${id_nhom_kh}}],"RetailerId":${retailerid},"Uuid":"c789a86e-cf9b-4d23-998a-4e44fbc70e37"},"isMergedSupplier":false,"isCreateNewSupplier":false,"MergedSupplierId":0,"SkipValidateEmail":false}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /api/customers    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -109,7 +109,7 @@ Lấy ID nhóm KH qua API
     [Arguments]    ${ten_nhom_kh}
     ${jsonpath_no}    StringFormat.Format String    $.Data[?(@.Name=="{0}")].Id    ${ten_nhom_kh}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    RequestsLibrary.get request    lolo    ${endpoint_search_nhom_kh}     headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -125,7 +125,7 @@ Xoá nhóm KH qua API
     ${data_str}    set variable   "CompareName": ${ten_nhom_kh}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Delete Request    lolo    /api/customers/group/19?CompareName=${ten_nhom_kh}    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -141,7 +141,7 @@ Tạo nhóm KH có khuyến mại qua API
     ${data_str}    set variable    {"CustomerGroup":{"Id":0,"Name":"${ten_nhom_kh}","Description":"${mo_ta}","filters":[],"Discount":${Discount},"DiscountRatio":${DiscountRatio},"CompareName":"","CompareDiscount":null,"CompareDiscountRatio":null,"typeUpdateList":1,"isSystemAutoUpdate":0,"DiscountType":"${DiscountType}","DiscountValue":${DiscountValue},"Filter":"[]","TypeUpdate":1}}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /api/customers/group    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -776,7 +776,7 @@ Delete customer
     ${data_str}    StringFormat.Format String    {{"Ids":[{0}]}}    ${customer_id}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    ${endpoint_delete_customer}    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -791,7 +791,7 @@ Delete customer by Customer Code
         ${data_str}    StringFormat.Format String    {{"Ids":[{0}]}}    ${customer_id}
         log    ${data_str}
         ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-        Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
+        Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
         ${resp3}=    Post Request    lolo    ${endpoint_delete_customer}    data=${data_str}    headers=${headers1}
         Log    ${resp3.request.body}
         Log    ${resp3.json()}
@@ -821,7 +821,7 @@ Delete balance adjustment thr API
     ${get_retailer_id}      Get RetailerID
     ${data_str}   StringFormat.Format String    {{"Adjustment":{{"Id":{0},"Code":"{1}","PartnerId":{2},"PartnerType":0,"CreatedDate":"2019-11-01T17:03:10.4330000+07:00","CreatedBy":20447,"Description":"abc","RetailerId":437336,"Balance":170000,"AdjustmentDate":"2019-11-01T17:03:01.7170000+07:00","User":{{"CompareGivenName":"admin","CompareIsLimitedByTrans":false,"CompareIsShowSumRow":true,"CompareUserName":"admin","Id":20447,"Email":"","GivenName":"admin","CreatedDate":"2019-04-23T17:22:08.9100000+07:00","IsActive":true,"IsAdmin":true,"RetailerId":{3},"UserName":"admin","Type":0,"CreatedBy":0,"CanAccessAnySite":false,"Language":"vi-VN","LocationName":"","WardName":"","isDeleted":false,"Permissions":[],"Apps":[],"Invoices":[],"Transfers1":[],"PriceBookUsers":[],"CashFlows":[],"Invoices1":[],"Orders":[],"Returns1":[],"Manufacturings":[],"DamageItems":[],"TokenApis":[],"SmsEmailTemplates":[],"BalanceAdjustments1":[],"PointAdjustments":[],"PointAdjustmentsCreatedBy":[],"NotificationSettings":[],"DamageItems1":[],"PurchaseOrders1":[],"PurchaseReturns1":[],"CostAdjustments":[],"Devices":[],"OrderSuppliers":[],"OrderSuppliers1":[]}}}},"customerId":{2},"CompareCode":"CRPKH018","CompareName":"A lâm 01689946055"}}        ${get_id_phieu}     ${ma_phieu}   ${get_id_kh}    ${get_retailer_id}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    ${endpoint_delete_phieu}    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -836,7 +836,7 @@ Create new Customer by generated info automatically
     ${data_str}    StringFormat.Format String    {{"Customer":{{"BranchId":{0},"IsActive":true,"Type":0,"temploc":"","tempw":"","Code":"{1}","Name":"{2}","ContactNumber":"{3}","Address":"{4}","LocationName":"","WardName":"","CustomerGroupDetails":[],"RetailerId":{5},"Uuid":""}}}}    ${BRANCH_ID}    ${customer_code}    ${customer_name}    ${customer_mobile}   ${customer_address}    ${retailer_id}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /customers    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -853,7 +853,7 @@ Create new Customer with Mobile Number
     ${data_str}    StringFormat.Format String    {{"Customer":{{"BranchId":{0},"IsActive":true,"Type":0,"temploc":"","tempw":"","Code":"{1}","Name":"{2}","ContactNumber":"{3}","Address":"{4}","LocationName":"","WardName":"","CustomerGroupDetails":[],"RetailerId":{5},"Uuid":""}}}}    ${BRANCH_ID}    ${customer_code}    ${customer_name}    ${mobile_number}   ${customer_address}    ${retailer_id}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /customers    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -869,7 +869,7 @@ Adapt Customer Dept
     ${data_str}    StringFormat.Format String    {{"Adjustment":{{"Balance":{0},"AdjustmentDate":"","Value":-52000}},"customerId":{1},"CompareCode":"{2}","CompareName":"abc","CompareBalance":75000}}    ${adjusted_amount}     ${customer_id}    ${customer_code}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${endpoint_adjust_debt_by_customerid}        StringFormat.Format String        ${endpoint_tao_phieu_dieu_chinh}        ${customer_id}
     ${resp3}=    Post Request    lolo    ${endpoint_adjust_debt_by_customerid}    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
@@ -893,7 +893,7 @@ Put unpaid value for invoice
     ${data_str}    StringFormat.Format String    {{"Payments":[{{"DocumentCode":"HD000012","Amount":{3},"Method":"Cash","InvoiceId":{2},"CustomerId":{1},"CustomerName":"Nâu nâu","AccountId":0,"IsUsePriceCod":false,"CodNeedPayment":0,"IsCompleteInvoice":false,"AutoAllocation":1,"Uuid":""}}],"BranchId":{0}}}    ${BRANCH_ID}       ${customer_id}     ${get_first_inv_id}     ${get_value_first_unpaid_inv}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    ${endpoint_payment_cus}    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -977,7 +977,7 @@ Update info customer
     ...    ${get_cus_id}    ${ma_kh}    ${sdt}    ${get_id_nguoitao}    ${date_time}    ${get_id_nguoiban}    ${BRANCH_ID}    ${ten_kh}    ${mail_address}    ${customer_address}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /customers?kvuniqueparam=2020    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -1020,7 +1020,7 @@ Create new Customer with customer code
     ...    ${customer_address}    ${retailer_id}    ${email}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /customers    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}

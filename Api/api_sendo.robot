@@ -39,7 +39,7 @@ API Mapping hàng hóa trên sàn với sản phẩm KV sàn Sendo
     ${body}    catenate    {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://ban.sendo.vn/san-pham/${get_item_id}","Id":"${get_map_id}","ItemId":"${get_item_id}","ItemName":"${ten_sp_tren_san}","ItemSku":"${ma_Sku_sp_san}","ItemImages":[],"ParentItemId":"${get_item_id}","ChannelType":4,"Type":1,"RetailerId":${retailerID},"RetailerCode":"${RETAILER_NAME}","BranchId":${branch_id},"ChannelId":${ChannelId},"IsConnected":false,"KvProductId":${kv_pr_id},"KvProductSku":"${ma_hh_KV}","ErrorMessage":"","Status":"active","isSearch":true,"productSearchParam":"${ma_hh_KV}","KvProductFullName":"${ten_hh_kv}"}}
     log    ${body}
     ${headers}    Create Dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json; charset=utf-8
-    Create Session    session1    ${API_URL}    headers=${headers}    verify=True
+    Create Session    session1    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    post request    session1    /omnichannel/addproductandmapping?kvuniqueparam=2020    data=${body}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -50,7 +50,7 @@ API GET thông tin hàng hóa trên sàn Sendo
     ${ChannelId}     get sendo channel id thr api         ${sendo_shop}
     ${headers}     Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;       retailer=${RETAILER_NAME}   branchid=${BRANCH_ID}
     ${path}          catenate    /omnichannel/getproductbychannelid?ChannelId=${ChannelId}&BranchId=${BRANCH_ID}&channelType=1&%24top=20&%24skip=0&ItemSku=${sku_sp_san}
-    Create Session    API    ${API_URL}    headers=${headers}    verify=True
+    Create Session    API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=     get Request    API    ${path}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -68,7 +68,7 @@ Xóa mapping HH Sendo bằng sản phẩm trên sàn
     ${data_str}    Set Variable     {"ChannelId":"${get_channel_id}","KvProductId":"${get_product_kv_id}[0]","ChannelProductId":"${get_item_id}"}
     Log    ${data_str}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;     retailer=${RETAILER_NAME}    branchid=${BRANCH_ID}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo     /omnichannel/deleteProductMapping?kvuniqueparam=2020   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -144,7 +144,7 @@ Mapping product with Sendo thr API
     ${data_str}    Set Variable        {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://ban.sendo.vn/shop#product/detail/${get_parent_item_id}","Id":"${get_map_id}","ItemId":"${get_item_id}","ItemName":"","ItemSku":"${input_ma_hh_sendo}","ParentItemId":"${get_parent_item_id}","ChannelType":4,"Type":1,"RetailerId":${get_retailer_id},"RetailerCode":"${RETAILER_NAME}","BranchId":${BRANCH_ID},"ChannelId":${get_sendo_channel_id},"IsConnected":false,"CreatedDate":"","ModifiedDate":"","KvProductId":${get_product_id},"KvProductSku":"${input_product}","ErrorMessage":"","Status":"active","isSearch":true,"productSearchParam":"${input_product}","KvProductFullName":""}}
     Log    ${data_str}
     ${headers}=    Create Dictionary      Content-Type=application/json;charset=UTF-8       Authorization=${bearertoken}    retailer=${RETAILER_NAME}   branchid=${BRANCH_ID}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    ${endpoint_add_product_sendo}   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -169,7 +169,7 @@ Delete product mapping Sendo thr API
     ${data_str}    Set Variable     {"ChannelId":${get_sendo_channel_id},"KvProductId":${get_kv_product_id},"ChannelProductId":"${get_item_id}"}
     Log    ${data_str}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;  retailer=${RETAILER_NAME}   BranchId=${BRANCH_ID}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    ${endpoint_delete_mapping}   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -184,7 +184,7 @@ Delete product mapping Sendo if mapping is visible thr API
 Delete Sendo integration thr API
     [Arguments]   ${input_sendo}
     ${get_sendo_channel_id}      ${get_identitykey_id}     Get Sendo channel id and identitykey id thr API    ${input_sendo}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Delete Request    lolo    /sendo/${get_sendo_channel_id}?kvuniqueparam=2020
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -266,7 +266,7 @@ Create order Sendo by Sendo product SKU
     ${data_str}    Set Variable      {"store_id":"${get_identitykey_id}","sales_order":{"order_number":"1607511339","order_status":2,"delivery_status":0,"payment_status":1,"tracking_number":"","carrier_name":"Chuyển phát tiêu chuẩn","carrier_code":"ecom_shipping_dispatch_cptc_sc","carrier_phone":"","sort_code":"","buyer_phone":"${dien_thoai}","buyer_address":"Tòa nhà FPT Tân Thuận, Lô L29B-31B—33B, đường số 8, KCX Tân Thuận","buyer_region_id":1,"buyer_district_id":7,"buyer_region":"","buyer_district":"","buyer_ward":"","sales_order_merges":"","is_shop_voucher":false,"is_delivery_failed":null,"warning_status":null,"is_merge":false,"mobile_discount_amount":0,"allow_check":false,"is_self_shipping":false,"bank_name":"","is_installment":false,"is_first_order":null,"installment_fee":0,"sendo_support_fee_to_buyer":2000,"reason_cancel_code":"CBS","voucher_value":0,"region_name":"Tòa nhà FPT Tân Thuận, Lô L29B-31B—33B, đường số 8, KCX Tân Thuận, Phường Tân Thuận Đông, Quận 7, Hồ Chí Minh","seller_shipping_fee":10000,"senpay_free_shipping":0,"sendo_support_fee":0,"parent_order_number":"","child_order_number":"","transferred_amount":0,"affiliate_from_source":"","affiliate_name":"","affiliate_total_amount":0,"receiver_address":"","receiver_ward":"","receiver_district":"","receiver_region":"","bank_code":"","installment_bank_fee":0,"payment_period":"","percent_installment":0,"transportation_type":"","receiver_email":"buunguyenvn@yahoo.com","tracking_link":"","payment_status_name":"Chưa nhận tiền","senpay_fee":0,"store_picking_address":"123 Nguyễn Đình Chiểu, Phường 12, Quận 10, Hồ Chí Minh","is_declare_value":null,"declare_value_fee":0,"cod_fee":0,"is_post_office":null,"post_offices_fee":0,"sales_order_type":1,"types_of_sales_promotion":6,"is_printed":false,"sales_product_type":1,"payment_type":null,"ship_from_region_id":1,"ship_from_country_code":"","receiver_name":"${ten_kh}","ship_to_address":"${dia_chi}","ship_to_ward":"${phuong_xa}","ship_from_district_id":10,"ship_to_district_id":7,"ship_to_country_code":"VN","ship_to_zipcode":"700000","shipping_contact_phone":"${dien_thoai}","ship_to_region_id":1,"ship_from_ward":"Phường 12","shipping_type":1,"shipping_fee":12000,"ship_from_address":"123 Nguyễn Đình Chiểu","total_amount":311000,"weight":260,"actual_weight":260,"payment_method":1,"note":"Đơn hàng Test QC","reason_delay":"","reason_cancel":"Người bán quá hạn xác nhận tình trạng hàng","canceled_by":"scheduler","refund_to_buyer_amount":0,"transfer_to_seller_amount":0,"refund_trans":null,"is_disputing":false,"sub_total":376000,"stage":1,"process_refund_amount":0,"can_action":true,"order_date_time_stamp":1607511339,"ticket_use_date_time_stamp":0,"payment_status_date_time_stamp":1595930389,"delay_date_time_stamp":null,"delay_to_date_time_stamp":null,"submit_date_time_stamp":null,"pod_date_time_stamp":null,"canceled_date_time_stamp":1596103411,"created_date_time_stamp":1607511339,"updated_date_time_stamp":1607522155,"expected_delivery_date_time_stamp":null,"order_status_date_time_stamp":1607522155,"delivery_status_date_time_stamp":null,"total_amount_buyer":376000,"payment_type1":0,"payment_status1":0,"payment_type1_amount":0,"payment_type2":0,"payment_status2":0,"payment_type2_amount":0,"fds_expired_time":0,"shop_program_name":"ShopPlus","shop_program_amount":5000,"shipping_voucher_amount":10000,"seller_pay_later_fee":50000,"shop_voucher_amount":${discount},"sendo_voucher_amount":0},"sku_details":[${sku_details}]}
     Log    ${data_str}
     ${headers}    Create Dictionary    Content-Type=application/json
-    Create Session    lolo    ${sendo_mock_api}     verify=True
+    Create Session    lolo    ${sendo_mock_api}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    /partner/salesorder/create   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -297,7 +297,7 @@ Create order Sendo
     ${data_str}    Set Variable      {"store_id":"${get_identitykey_id}","sales_order":{"order_number":"1607511339","order_status":2,"delivery_status":0,"payment_status":1,"tracking_number":"","carrier_name":"Chuyển phát tiêu chuẩn","carrier_code":"ecom_shipping_dispatch_cptc_sc","carrier_phone":"","sort_code":"","buyer_phone":"${dien_thoai}","buyer_address":"Tòa nhà FPT Tân Thuận, Lô L29B-31B—33B, đường số 8, KCX Tân Thuận","buyer_region_id":1,"buyer_district_id":7,"buyer_region":"","buyer_district":"","buyer_ward":"","sales_order_merges":"","is_shop_voucher":false,"is_delivery_failed":null,"warning_status":null,"is_merge":false,"mobile_discount_amount":0,"allow_check":false,"is_self_shipping":false,"bank_name":"","is_installment":false,"is_first_order":null,"installment_fee":0,"sendo_support_fee_to_buyer":2000,"reason_cancel_code":"CBS","voucher_value":0,"region_name":"Tòa nhà FPT Tân Thuận, Lô L29B-31B—33B, đường số 8, KCX Tân Thuận, Phường Tân Thuận Đông, Quận 7, Hồ Chí Minh","seller_shipping_fee":10000,"senpay_free_shipping":0,"sendo_support_fee":0,"parent_order_number":"","child_order_number":"","transferred_amount":0,"affiliate_from_source":"","affiliate_name":"","affiliate_total_amount":0,"receiver_address":"","receiver_ward":"","receiver_district":"","receiver_region":"","bank_code":"","installment_bank_fee":0,"payment_period":"","percent_installment":0,"transportation_type":"","receiver_email":"buunguyenvn@yahoo.com","tracking_link":"","payment_status_name":"Chưa nhận tiền","senpay_fee":0,"store_picking_address":"123 Nguyễn Đình Chiểu, Phường 12, Quận 10, Hồ Chí Minh","is_declare_value":null,"declare_value_fee":0,"cod_fee":0,"is_post_office":null,"post_offices_fee":0,"sales_order_type":1,"types_of_sales_promotion":6,"is_printed":false,"sales_product_type":1,"payment_type":null,"ship_from_region_id":1,"ship_from_country_code":"","receiver_name":"${ten_kh}","ship_to_address":"${dia_chi}","ship_to_ward":"${phuong_xa}","ship_from_district_id":10,"ship_to_district_id":7,"ship_to_country_code":"VN","ship_to_zipcode":"700000","shipping_contact_phone":"${dien_thoai}","ship_to_region_id":1,"ship_from_ward":"Phường 12","shipping_type":1,"shipping_fee":12000,"ship_from_address":"123 Nguyễn Đình Chiểu","total_amount":311000,"weight":260,"actual_weight":260,"payment_method":1,"note":"Đơn hàng Test QC","reason_delay":"","reason_cancel":"Người bán quá hạn xác nhận tình trạng hàng","canceled_by":"scheduler","refund_to_buyer_amount":0,"transfer_to_seller_amount":0,"refund_trans":null,"is_disputing":false,"sub_total":376000,"stage":1,"process_refund_amount":0,"can_action":true,"order_date_time_stamp":1607511339,"ticket_use_date_time_stamp":0,"payment_status_date_time_stamp":1595930389,"delay_date_time_stamp":null,"delay_to_date_time_stamp":null,"submit_date_time_stamp":null,"pod_date_time_stamp":null,"canceled_date_time_stamp":1596103411,"created_date_time_stamp":1607511339,"updated_date_time_stamp":1607522155,"expected_delivery_date_time_stamp":null,"order_status_date_time_stamp":1607522155,"delivery_status_date_time_stamp":null,"total_amount_buyer":376000,"payment_type1":0,"payment_status1":0,"payment_type1_amount":0,"payment_type2":0,"payment_status2":0,"payment_type2_amount":0,"fds_expired_time":0,"shop_program_name":"ShopPlus","shop_program_amount":5000,"shipping_voucher_amount":10000,"seller_pay_later_fee":50000,"shop_voucher_amount":${discount},"sendo_voucher_amount":0},"sku_details":[${sku_details}]}
     Log    ${data_str}
     ${headers}    Create Dictionary    Content-Type=application/json
-    Create Session    lolo    ${sendo_mock_api}     verify=True
+    Create Session    lolo    ${sendo_mock_api}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    /partner/salesorder/create   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -310,7 +310,7 @@ Update status Sendo
     [Arguments]     ${input_ma_dh_sendo}    ${input_status}
     ${data_str}    Set Variable      {"order_status":${input_status}}
     ${headers}    Create Dictionary    Content-Type=application/json
-    Create Session    lolo    ${sendo_mock_api}
+    Create Session    lolo    ${sendo_mock_api}   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Put Request    lolo    /partner/salesorder/updateStatus/${input_ma_dh_sendo}   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -331,7 +331,7 @@ Get token sendo thr API
     [Arguments]        ${taikhoan}     ${matkhau}
     ${data_str}   Set Variable    {"username":"${taikhoan}","password":"${matkhau}","source":3,"g-recaptcha-response":"","g-recaptcha-type":"invisible"}
     ${headers}    Create Dictionary    Content-Type=application/json
-    Create Session    lolo    https://oauth.sendo.vn
+    Create Session    lolo    https://oauth.sendo.vn   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    /login/sendoid   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -345,7 +345,7 @@ Get token sendo id thr API
     ${get_token}    Get token sendo thr API    ${taikhoan}     ${matkhau}
     ${access_token}   Set Variable    access_token=${get_token}
     ${headers}    Create Dictionary   Cookie=${access_token}     Content-Length=0
-    Create Session    lolo    https://seller-api.sendo.vn/api
+    Create Session    lolo    https://seller-api.sendo.vn/api   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    /token/web/tokensendoid     headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -358,7 +358,7 @@ Get secret key and shop key Sendo thr API
     [Arguments]     ${taikhoan}     ${matkhau}
     ${get_token_id}     Get token sendo id thr API      ${taikhoan}     ${matkhau}
     ${headers}    Create Dictionary   Authorization=${get_token_id}     content-type=application/json
-    Create Session    lolo    https://seller-api.sendo.vn/api
+    Create Session    lolo    https://seller-api.sendo.vn/api   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Get Request    lolo    /web/StoreConfigPartner     headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -370,7 +370,7 @@ Get secret key and shop key Sendo thr API
 
 Get bearer token via sendo api
     ${path}          catenate    /login
-    Create Session    API    ${sendo_api_endpoint}   verify=True
+    Create Session    API    ${sendo_api_endpoint}   verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${headers}   create dictionary
     ...     Content-type=application/json
     ${body}          catenate    {"shop_key":"${sendo_shop_key}","secret_key":"${sendo_secret_key}"}
@@ -382,7 +382,7 @@ Get bearer token via sendo api
 Get item information via sendo api
     [Arguments]      ${item_id}
     ${path}          catenate    /api/partner/product
-    Create Session    API    ${sendo_api_endpoint}   verify=True
+    Create Session    API    ${sendo_api_endpoint}   verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${params}    create dictionary
     ...     id=${item_id}
     ${bearer_token}   Get bearer token via sendo api
