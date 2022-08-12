@@ -27,7 +27,7 @@ API Mapping hàng hóa trên sàn với sản phẩm KV sàn Sendo
     [Arguments]     ${ma_Sku_sp_san}      ${ma_hh_KV}
     ${ChannelId}     get sendo channel id thr api     ${sendo_shop}
     ${get_map_id}   ${get_item_id}    ${get_parent_item_id}    Get map id, item id, parent item id in Sendo by item sku thr API    ${sendo_shop}    ${ma_Sku_sp_san}
-    run keyword if     '${get_item_id}'    FAIL     check lại ${ma_Sku_sp_san}, có thể mã kiểm tra không tồn tại
+    run keyword if     '${get_item_id}'=='0'    FAIL     check lại ${ma_Sku_sp_san}, có thể mã kiểm tra không tồn tại
     ${response}    API GET thông tin hàng hóa trên sàn Sendo      ${sendo_shop}    ${ma_Sku_sp_san}
     ${ten_sp_tren_san}    get value from json      ${response.json()}    $.Data..ItemName
     ${ItemId}    get value from json      ${response.json()}    $.Data..ItemId
