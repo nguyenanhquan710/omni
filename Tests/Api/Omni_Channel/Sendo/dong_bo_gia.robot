@@ -42,8 +42,8 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Lấy id bảng giá                                                         AutoPricebook
     Lấy id hàng hóa trên KV                                                 ${ma_hh_KV}
     Xóa hàng hóa khỏi bảng giá qua API                                      ${pricebook_id}        ${id_sp_KV}
-    Lấy thông tin cấu hình thiết lập                                        shopee
-    Bật đồng bộ giá                                                         shopee                 ${pricebook_id}
+    Lấy thông tin cấu hình thiết lập                                        sendo
+    Bật đồng bộ giá                                                         sendo                 ${pricebook_id}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Sendo                 ${sku_hh_san}         ${ma_hh_KV}
     Thay đổi giá bán theo VND trong bảng giá qua API                        AutoPricebook          20000      ${pricebook_id}
     Thêm mới hàng hóa vào bảng giá qua API                                  ${pricebook_id}        ${id_sp_KV}
@@ -61,7 +61,7 @@ Kiểm tra giá của hàng hóa không đồng bộ lên sàn
     [Arguments]    ${id_hang_hoa}=${id_hang_hoa}
     ${retry_1}    evaluate     ${retry}
     FOR    ${i}    IN RANGE     ${retry}
-        ${response}     Get item information via shopee api     ${id_hang_hoa}
+        ${response}     Get item information via sendo api         ${id_hang_hoa}
         ${check}    run keyword and return status      should be equal      ${gia_cu}     ${response.json()['item']['price']}
         exit for loop if     ${check}
         run keyword if     '${check}'=='False'    sleep      ${retry_interval}
