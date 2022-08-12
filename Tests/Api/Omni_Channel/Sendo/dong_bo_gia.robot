@@ -17,7 +17,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Thay đổi giá của sản phẩm                               ${ma_sp_kv_dong_bo_gia}
     Kiểm tra đồng bộ giá trên Sendo thông qua API
 
-[Shopee] Xóa hàng hóa khỏi bảng giá thiết lập
+[Sendo] Xóa hàng hóa khỏi bảng giá thiết lập
     [Tags]     KOL-7637    sendo     system    live   dev   quick   api     price
     Tạo biến hàng hóa sàn và KV                                             SKU45410         sendoKOL7637DLTprice      KOL-7637 Xóa hh khỏi bảng giá thiết lập SENDO
     Kiểm tra hàng hóa KV đã được tạo                                        ${ma_hh_KV}         ${ten_hh_KV}
