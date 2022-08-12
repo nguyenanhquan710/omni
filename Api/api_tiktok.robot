@@ -18,8 +18,8 @@ ${endpoint_delete_mapping}                          /omnichannel/deleteProductMa
 Get tiktok channel id thr API
     [Arguments]     ${input_tiktok}
     ${get_resp}     Get Request and return body                   ${endpoint_tiktok}
-    ${jsonpath_shopee_id}    Catenate                             $..Data[?(@.Name=='${input_tiktok}')].Id
-    ${get_tiktok_channel_id}    Get data from response json       ${get_resp}   ${jsonpath_shopee_id}
+    ${jsonpath_tiktok_id}    Catenate                             $..Data[?(@.Name=='${input_tiktok}')].Id
+    ${get_tiktok_channel_id}    Get data from response json       ${get_resp}   ${jsonpath_tiktok_id}
     Return From Keyword                                           ${get_tiktok_channel_id}
 
 Get tiktok identitykey id thr API
@@ -80,19 +80,6 @@ API GET thông tin hàng hóa trên sàn tiktok
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
 
-API GET thông tin chi tiết hàng hóa sàn tiktok
-     [Arguments]        ${input_tiktok}    ${input_product}
-     ${get_shop_id}     Get tiktok identitykey id thr API       ${input_tiktok}
-     ${get_parent_item_id}    Get ParentItemId in Tiktok by product code thr API       ${input_tiktok}     ${input_product}
-     ${timestamp}       get timestamp
-     ${headers}         create dictionary        content-type=application/json;charset=UTF-8
-     ${path}            catenate  /api/products/details?app_key=${app_key}&timestamp=${timestamp}&sign=${sign}&access_token=${tiktok_bearer_token}&shop_id=${get_shop_id}&product_id=${get_parent_item_id}
-     create session     API       ${tiktok_api_endpoint}      headers=${headers}
-     ${response}        get request   API       ${path}
-     log         ${response.text}
-     Should Be Equal As Strings    ${response.status_code}    200
-     [Return]    ${response}
-
 API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok
     [Documentation]    ADD mapping hàng hóa tại danh sách hàng liên kết
     [Arguments]         ${input_tiktok}     ${ma_Sku_sp_san}     ${ma_hh_KV}
@@ -119,13 +106,15 @@ API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok
     should be equal as strings    ${response.text}           true
 
 Get item information via tiktok api
-    [Arguments]      ${product_id}
+    [Arguments]      ${input_tiktok}     ${input_product}
     ${timestamp}     Get Timestamp
-    ${path}          Catenate    ${endpoint_tiktok_get_product_detail}?app_key=${tiktok_app_key}&product_id=${product_id}&shop_id=${tiktok_shop_id}&timestamp=${timestamp}
+    ${tiktok_shop_id}        Get tiktok identitykey id thr API        ${input_tiktok}
+    ${get_parent_item_id}    Get ParentItemId in Tiktok by product code thr API       ${input_tiktok}     ${input_product}
+    ${path}          Catenate    ${endpoint_tiktok_get_product_detail}?app_key=${tiktok_app_key}&product_id=${get_parent_item_id}&shop_id=${tiktok_shop_id}&timestamp=${timestamp}
     ${sign}          Get Signature Tiktok    ${path}    ${tiktok_app_secret}
     ${path}          Catenate    ${path}&sign=${sign}&access_token=${tiktok_bearer_token}
     Create Session   API    ${tiktok_host}   verify=True
-    ${response}=     Get Request    API   ${path}
+    ${response}=     Get Request    API      ${path}
     Log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}

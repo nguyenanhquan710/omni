@@ -44,6 +44,10 @@ ${sendo_auth_id}            802
 #Tiktok Shop
 ${tiktok_shop}              An95 Store
 ${tiktok_auth_id}           831
+${tiktok_app_key}           4i6kpg
+${tiktok_app_secret}        491abd465c7fcbd353af8e077a5810db764662fd
+${tiktok_bearer_token}      ROW_gHXpIAAAAABStHkgIse9WUFEUs1cF4T716fMd4Z-BsOZVT_atK6DrUQu6utIGVhuiS1X4hZHAPMaswvK0ukdrYCn6jVn6a69
+${tiktok_shop_id}           7494627850020292845
 
 #Api
 ${KV_API_URL}               https://kvpos.com:59924
