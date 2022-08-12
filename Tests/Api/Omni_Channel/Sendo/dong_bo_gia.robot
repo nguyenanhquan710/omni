@@ -26,7 +26,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Lấy id bảng giá                                                         AutoPricebook
     Lấy thông tin cấu hình thiết lập                                        sendo
     Bật đồng bộ giá                                                         sendo                ${pricebook_id}
-    Mapping hàng hóa trên sàn                                               ${sku_hh_san}        ${ma_hh_KV}
+    API GET thông tin hàng hóa trên sàn Sendo                               ${sku_hh_san}        ${ma_hh_KV}
     Lấy item id của sản phẩm                                                ${sendo_shop}        ${ma_hh_KV}
     Lấy thông tin tồn kho của sp trên sàn Sendo                             ${sku_hh_san}
     Lấy id hàng hóa trên KV                                                 ${ma_hh_KV}
@@ -44,7 +44,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Xóa hàng hóa khỏi bảng giá qua API                                      ${pricebook_id}        ${id_sp_KV}
     Lấy thông tin cấu hình thiết lập                                        shopee
     Bật đồng bộ giá                                                         shopee                 ${pricebook_id}
-    Mapping hàng hóa trên sàn                                               ${sku_hh_san}         ${ma_hh_KV}
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Sendo                 ${sku_hh_san}         ${ma_hh_KV}
     Thay đổi giá bán theo VND trong bảng giá qua API                        AutoPricebook          20000      ${pricebook_id}
     Thêm mới hàng hóa vào bảng giá qua API                                  ${pricebook_id}        ${id_sp_KV}
     Get thông tin bảng giá qua API                                          ${pricebook_id}        AUTOPriceSync
