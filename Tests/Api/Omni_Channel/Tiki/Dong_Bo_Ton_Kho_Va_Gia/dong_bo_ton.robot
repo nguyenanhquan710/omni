@@ -83,7 +83,7 @@ ${ten_nhom}                 auto_test
     Kiểm tra HH dịch vụ đã được tạo                                             MATCAMBIEN         Tiki đồng bộ tồn kho với hàng dịch vụ 10288
     Lấy thông tin cấu hình thiết lập                                            tiki
     Tùy chỉnh đồng bộ mapping hàng hóa                                          tiki              auto_mapping_product=${True}
-    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                                               MATCAMBIEN                 MATCAMBIEN
+    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết              MATCAMBIEN                 MATCAMBIEN
     Kiểm tra Lịch sử đồng bộ                                                    Đồng bộ thông tin giá bán hàng hóa: Tiki shop: ${tiki_shop}
     ...                                                                         Bảng giá bán - MATCAMBIEN thành công: Giá bán: 100,000
     Kiểm tra không đồng bộ tồn KV lên sàn                                       MATCAMBIEN       MATCAMBIEN
@@ -99,7 +99,7 @@ ${ten_nhom}                 auto_test
     Lấy thông tin cấu hình thiết lập                                        tiki
     Kiểm tra hàng combo đã được tạo                                         667567                      KT Đồng bộ tồn kho tiki combo10287       TP01macombo10287        TP02macombo10287
     Tùy chỉnh đồng bộ mapping hàng hóa                                      tiki              auto_mapping_product=${True}
-    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                                           667567         667567
+    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết          667567         667567
     Kiểm tra Lịch sử đồng bộ                                                Tiki shop: ${tiki_shop}, Bảng giá bán: - 667567 thành công: Giá bán: 100,000
     Kiểm tra không đồng bộ tồn KV lên sàn                                   667567              667567
 
@@ -120,10 +120,10 @@ ${ten_nhom}                 auto_test
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                        ${sku_hh_san}               ${ma_hh_KV}
     Tạo giá bán ngẫu nhiên
     Update product thr API                              none  	${ma_hh_KV}     none          ${gia_moi}   444      branch_name=Chi nhánh A
-    Kiểm tra Lịch sử đồng bộ                          Đồng bộ thông tin giá bán hàng hóa: Tiki shop: ${tiki_shop}, Bảng giá bán: - ${ma_hh_KV} thành công: Giá bán: ${gia_moi_kv}
-    Lấy item id của sản phẩm trên tiki                ${tiki_shop}   ${ma_sp_kv}
-    Kiểm tra đồng bộ giá trên Tiki thông qua API                             ${id_sp_tiki}       ${gia_moi}
-    Kiểm tra không đồng bộ tồn KV lên sàn                   ${ma_hh_KV}             ${sku_hh_san}    branch_name=Chi nhánh A
+    Kiểm tra Lịch sử đồng bộ                            Đồng bộ thông tin giá bán hàng hóa: Tiki shop: ${tiki_shop}, Bảng giá bán: - ${ma_hh_KV} thành công: Giá bán: ${gia_moi_kv}
+    Lấy item id của sản phẩm trên tiki                  ${tiki_shop}   ${ma_sp_kv}
+    Kiểm tra đồng bộ giá trên Tiki thông qua API        ${id_sp_tiki}       ${gia_moi}
+    Kiểm tra không đồng bộ tồn KV lên sàn               ${ma_hh_KV}             ${sku_hh_san}    branch_name=Chi nhánh A
 *** Keywords ***
 Tạo đơn đặt hàng MHBH
     [Arguments]      ${ma_hh_kv}    ${so_luong}
