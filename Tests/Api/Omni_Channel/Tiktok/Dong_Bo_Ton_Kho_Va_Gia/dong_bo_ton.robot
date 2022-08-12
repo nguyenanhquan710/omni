@@ -101,7 +101,7 @@ Tạo đơn đặt hàng nhập trên KV qua API
 
 Kiểm tra đồng bộ tồn kho trên tiktok thông qua API
     [Arguments]     ${input_tiktok}     ${input_product}=${ma_Sku_sp_san}
-    wait until keyword succeeds    8x     ${retry_interval}    Kiểm tra đồng bộ tồn kho trên tiktok   ${input_tiktok}     ${input_product}
+    wait until keyword succeeds    10x     ${retry_interval}    Kiểm tra đồng bộ tồn kho trên tiktok   ${input_tiktok}     ${input_product}
 
 Kiểm tra đồng bộ tồn kho trên tiktok
     [Arguments]     ${input_tiktok}     ${input_product}=${ma_Sku_sp_san}
@@ -111,7 +111,7 @@ Kiểm tra đồng bộ tồn kho trên tiktok
 
 Kiểm tra đồng bộ tồn kho trên tiktok theo công thức tồn kho công đặt hàng nhập thông qua API
     [Arguments]     ${input_tiktok}     ${input_product}=${ma_Sku_sp_san}
-    wait until keyword succeeds     8x     ${retry_interval}    Kiểm tra đồng bộ tồn kho trên tiktok theo công thức tồn kho công đặt hàng nhập   ${input_tiktok}     ${input_product}
+    wait until keyword succeeds     10x     ${retry_interval}    Kiểm tra đồng bộ tồn kho trên tiktok theo công thức tồn kho công đặt hàng nhập   ${input_tiktok}     ${input_product}
 
 Kiểm tra đồng bộ tồn kho trên tiktok theo công thức tồn kho công đặt hàng nhập
     [Arguments]     ${input_tiktok}     ${input_product}=${ma_Sku_sp_san}
@@ -123,7 +123,7 @@ Kiểm tra đồng bộ tồn kho trên tiktok theo công thức tồn kho công
 
 Kiểm tra đồng bộ tồn kho trên tiktok theo công thức tồn kho trừ đặt hàng thông qua API
     [Arguments]     ${input_tiktok}     ${input_product}=${ma_Sku_sp_san}
-    wait until keyword succeeds    8x     ${retry_interval}   Kiểm tra đồng bộ tồn kho trên tiktok theo công thức tồn kho trừ đặt hàng   ${input_tiktok}     ${input_product}
+    wait until keyword succeeds    10x     ${retry_interval}   Kiểm tra đồng bộ tồn kho trên tiktok theo công thức tồn kho trừ đặt hàng   ${input_tiktok}     ${input_product}
 
 Kiểm tra đồng bộ tồn kho trên tiktok theo công thức tồn kho trừ đặt hàng
     [Arguments]     ${input_tiktok}     ${input_product}=${ma_Sku_sp_san}
