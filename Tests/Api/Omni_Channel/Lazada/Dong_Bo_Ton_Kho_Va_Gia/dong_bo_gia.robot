@@ -1,7 +1,6 @@
 *** Settings ***
 Resource    ../../../../../Api/import.robot
 Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
-Resource    ../../../../Omni_Channel/Shopee/Hang_Hoa/Dong_Bo_Ton_Kho_Va_Gia/dong_bo_ton_kho_va_gia_kw.robot
 
 Suite Setup       Login qua API
 Test Setup        Kiểm tra bảng giá đã được tạo     AutoPricebook
