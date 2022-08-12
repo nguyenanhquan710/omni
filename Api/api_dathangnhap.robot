@@ -32,7 +32,7 @@ Delete purchase order code
     ${ednpoint_dhn}    StringFormat.Format String    ${endpoint_phieu_dat_hang_nhap}    ${BRANCH_ID}
     ${get_pur_oder_id}    Get data from API    ${ednpoint_dhn}    ${jsonpath_pur_order_id}
     ${endpoint_delete_dhn}    StringFormat.Format String    ${endpoint_delete_phieu_dhn}    ${get_pur_oder_id}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded
     ${resp}=    RequestsLibrary.Delete Request    lolo    ${endpoint_delete_dhn}    headers=${headers}    allow_redirects=True
     Log    ${resp.request.body}
@@ -118,7 +118,7 @@ Post request to create purchase order and get resp
     [Arguments]    ${request_payload}
     [Timeout]    3 minutes
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=UTF-8    Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
-    Create Session    lolo    ${API_URL}    verify=True    debug=1
+    Create Session    lolo    ${API_URL}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    /ordersuppliers    data=${request_payload}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -482,9 +482,9 @@ Execute finish purchase order
     ${get_id_phieu}     Get purchase order id frm API    ${ma_phieu}
     ${data_payload}    StringFormat.Format String   {{"Id":{0},"IsFinalized":true}}    ${get_id_phieu}
     log    ${data_payload}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    ${endpoint_ketthuc_phieudhn}    data=${data_payload}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -586,7 +586,7 @@ Add new purchase order from order suppliers
     ...    ${ma_phieu_nhap}    ${ma_phieu_dhn}    ${get_id_pdhn}    ${get_id_nguoiban}    ${input_supplier_code}    ${ten_ncc}    ${get_id_ncc}    ${get_id_nguoitao}    ${BRANCH_ID}    ${liststring_prs_order_detail}
     Log    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=UTF-8    Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    Zone=${env}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    /purchaseOrders    data=${request_payload}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -766,7 +766,7 @@ Coppy order supplier frm existing order supplier
     ...    ${ma_phieu_dhn}    ${liststring_prs_order_detail}    ${get_id_nguoiban}    ${get_id_nguoitao}    ${input_supplier_code}    ${ten_ncc}    ${get_id_ncc}    ${BRANCH_ID}    ${get_id_pdhn}    ${str_time}
     Log    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=UTF-8    Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    Zone=${env}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    /ordersuppliers    data=${request_payload}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -803,8 +803,23 @@ Update order supplier frm existing order supplier
     ...    ${get_id_pdhn}    ${ma_phieu_dhn}    ${get_id_ncc}    ${BRANCH_ID}    ${get_id_nguoitao}    ${get_id_nguoiban}    ${input_supplier_code}    ${liststring_prs_order_detail}    ${ten_ncc}    ${str_time}
     Log    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=UTF-8    Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    Zone=${env}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    /ordersuppliers    data=${request_payload}    headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.json()}
+    Log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200
+
+Tạo đơn đặt hàng nhập qua API
+    [Timeout]    3 minutes
+    ${get_id_nguoitao}    Get RetailerID
+    ${get_id_nguoiban}    Get User ID
+    ${body}    catenate    { "OrderSupplier": { "ImportDate": null, "OrderSupplierDetails": [ { "ProductId": ${id_sp_KV}, "Product": { "Name": "AUTOinventoryCaseTIKTOK", "Code": "AUTOinventoryCaseTIKTOK", "IsLotSerialControl": false }, "ProductName": "AUTOinventoryCaseTIKTOK", "ProductCode": "AUTOinventoryCaseTIKTOK", "Description": "", "BasePrice": 66000, "Price": 50000, "priceAfterDiscount": 50000, "Quantity": 1, "ShowUnit": false, "ListProductUnit": [ { "Id": ${id_sp_KV}, "Unit": "", "Code": "AUTOinventoryCaseTIKTOK", "Conversion": 0, "MasterUnitId": 0 } ], "Units": [ { "Id": ${id_sp_KV}, "Unit": "", "Code": "AUTOinventoryCaseTIKTOK", "Conversion": 0, "MasterUnitId": 0 } ], "Unit": "", "SelectedUnit": ${id_sp_KV}, "OnHand": 682, "OnOrder": 1, "Reserved": 0, "ActualReserved": 0, "tabIndex": 100, "ViewIndex": 1, "rowNumber": 0, "TotalValue": 50000, "Discount": null, "Allocation": 0, "AllocationSuppliers": 0, "AllocationThirdParty": 0, "OrderByNumber": 0 } ], "UserId": ${get_id_nguoiban}, "CompareUserId": ${get_id_nguoiban}, "User": { "id": ${get_id_nguoiban}, "username": "admin", "givenName": "Trương Văn Hòa", "Id": ${get_id_nguoiban}, "UserName": "admin", "GivenName": "Trương Văn Hòa", "IsAdmin": true, "IsLimitedByTrans": false, "IsShowSumRow": true, "Theme": null, "Language": null }, "Description": "", "CompareSupplierId": 0, "SubTotal": 50000, "Branch": { "id": ${BRANCH_ID}, "name": "Chi nhánh trung tâm", "Id": ${BRANCH_ID}, "Name": "Chi nhánh trung tâm", "Address": "1A Nguyễn Ảnh Thủ, Hiệp Thành, Quận 12, Tp. Hồ Chí Minh", "LocationName": null, "WardName": null, "ContactNumber": "(08) 6265 3999", "SubContactNumber": null, "GmbStatus": 1, "PharmacySyncStatus": null }, "Status": 1, "StatusValue": "Đã xác nhận NCC", "CompareStatusValue": "Phiếu tạm", "Discount": 0, "CompareDiscount": 0, "DiscountRatio": 0, "Id": 0, "Account": {}, "Total": 50000, "TotalQuantity": 1, "ExpensesOthersTitle": "", "ExpensesOthersRtpTitle": "", "OrderSupplierExpensesOthers": [], "OrderSupplierExpensesOthersRs": [], "OrderSupplierExpensesOthersRtp": [], "ExReturnSuppliers": 0, "ExReturnThirdParty": 0, "PaidAmount": 0, "PayingAmount": 0, "ChangeAmount": -50000, "paymentMethod": "", "BalanceDue": 50000, "paymentReturnType": 0, "OriginTotal": 50000, "paymentMethodObj": null, "PurchaseOrderExpenssaveDataesOthers": [], "PurchasePayments": [], "BranchId": ${BRANCH_ID} }, "Complete": true, "CopyFrom": 0 }
+    Log   ${body}
+    ${ma_phieu}    Generate code automatically    PDN
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=UTF-8    Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    Zone=${env}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1
+    ${resp}=    Post Request    lolo    /ordersuppliers    data=${body}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
     Log    ${resp.status_code}

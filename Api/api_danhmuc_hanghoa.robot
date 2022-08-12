@@ -1487,7 +1487,7 @@ Tạo hàng hoá KV trên trang Danh mục qua API
     ${payload}    Create Dictionary    ListProducts=${data}     BranchForProductCosts=${branch_pr_cost}
     Log    ${payload}
     ${header}    Create Dictionary    Authorization=${bearertoken}  retailer=${RETAILER_NAME}   branchid=${BRANCH_ID}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /products/addmany    files=${payload}  headers=${header}
     Log    ${resp1.request.body}
     Log    ${resp1.text}
@@ -1512,7 +1512,7 @@ Xoá hàng hoá KV qua API
     ${string_list_product_id}         Convert List to String       ${list_product_id}
     ${reqpayload}      StringFormat.Format String        {{"Ids":[{0}]}}        ${string_list_product_id}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8    retailer=${RETAILER_NAME}   BranchId=${BRANCH_ID}
-    Create Session    lolo    ${API_URL}      cookies=${resp.cookies}    verify=True
+    Create Session    lolo    ${API_URL}      cookies=${resp.cookies}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    /products/deleteproductlist    data=${reqpayload}    headers=${headers1}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -1576,7 +1576,7 @@ Cập nhật mã hàng hóa qua API
     ${payload}    Create Dictionary    Product=${data}    ListUnitPriceBookDetail=${data1}
     Log    ${payload}
     ${headers}     Create Dictionary    Authorization=${bearertoken}      retailer=${RETAILER_NAME}   branchid=${BRANCH_ID}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /products/photo    files=${payload}    headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -1587,7 +1587,7 @@ Delete product thr API
     [Arguments]    ${input_prd_code}
     [Timeout]    3 minutes
     ${product_id}    get product id     ${input_prd_code}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    run keyword if    '${product_id}'!='0'     Delete Request    lolo    /products/${product_id}
     Log    ${resp1.json()}
     log    ${resp1.status_code}
@@ -1649,7 +1649,7 @@ Delete category thr API
     [Timeout]    3 minutes
     ${cat_id}    Get category ID    ${ten_nhom}
     ${endpoint_delete_cat}    StringFormat.Format String    ${endpoint_delete_category}    ${cat_id}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Delete Request    lolo    ${endpoint_delete_cat}
     Log   ${resp1.status_code}
     Log   ${resp1.json()}
@@ -2018,7 +2018,7 @@ Update price product thr API
     ${data1}    Evaluate    (None, '[]')
     ${payload}    Create Dictionary    Product=${data}    ListUnitPriceBookDetail=${data1}
     Log    ${payload}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /products/photo    files=${payload}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -2327,7 +2327,7 @@ Set inactive for poduct thr API
     ${endpoint_ngung_kd}      StringFormat.Format String    ${endpoint_ngung_kd}    ${get_pr_id}
     log    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo     ${endpoint_ngung_kd}    data=${request_payload}    headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -2492,6 +2492,13 @@ Lấy thông tin khách hàng đặt qua API
     ${KH_dat}    get value from json    ${resp.json()}     $..Data[?(@.Code=="${ma_hh_kv}")].Reserved
     ${KH_dat}    set variable if    ${KH_dat}    ${KH_dat}[0]    0
     set test variable     ${KH_dat}    ${KH_dat}
+
+Lấy thông tin đặt hàng nhập qua API
+    [Arguments]    ${ma_hh_kv}
+    ${resp}    Get product kv Info thr API     ${ma_hh_kv}
+    ${dat_hang_nhap}    get value from json    ${resp.json()}     $..Data[?(@.Code=="${ma_hh_kv}")].OnOrder
+    ${dat_hang_nhap}     set variable if       ${dat_hang_nhap}     ${dat_hang_nhap}[0]    0
+    set test variable     ${dat_hang_nhap}     ${dat_hang_nhap}
 
 Lấy id hàng hóa trên KV
     [Arguments]    ${input_product}

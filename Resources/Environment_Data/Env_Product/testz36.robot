@@ -34,6 +34,8 @@ ${tiki_api_endpoint}        https://api.tiki.vn
 ${tiki_bearer_token}        CtOl2ORBiKrh8SNU_lLfZ9ulRev0N1KeJhuaazbnL08._vbKbLiU3dVxbR5EEVIqBoS6JuDMvbhv7MJGTgDuck4
 ${tiki_shop}                KiotViet
 ${tiki_auth_id}             828
+${timeout}                  10
+${max_retries}              10
 
 #Sendo Shop
 ${sendo_api_endpoint}       https://open.sendo.vn
@@ -42,9 +44,13 @@ ${sendo_secret_key}         1d16c82e0ad94938ba5f31d2c49ae051
 ${sendo_shop}               KiotvietTest
 ${sendo_auth_id}            923
 
-#Tiktok Shop
+#tiktok Shop
 ${tiktok_shop}              An95 Store
 ${tiktok_auth_id}           831
+${tiktok_app_key}           4i6kpg
+${tiktok_app_secret}        491abd465c7fcbd353af8e077a5810db764662fd
+${tiktok_bearer_token}      ROW_gHXpIAAAAABStHkgIse9WUFEUs1cF4T716fMd4Z-BsOZVT_atK6DrUQu6utIGVhuiS1X4hZHAPMaswvK0ukdrYCn6jVn6a69
+${tiktok_shop_id}           7494627850020292845
 
 #Api
 ${API_URL}                  https://testz36.kiotviet.vn/api

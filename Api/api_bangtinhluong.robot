@@ -27,7 +27,7 @@ Delete pay sheet thr API
     Log    ${payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=UTF-8    accept=application/json, text/plain, */*     branchid=${input_branch_id}     retailer=${RETAILER_NAME}
     Log     ${headers}
-    Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=True    debug=1
+    Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Put Request    lolo    ${endpoint_cancel_paysheet}   data=${payload}    headers=${headers}
     log    ${resp1.status_code}
     Log    ${resp1.request.body}

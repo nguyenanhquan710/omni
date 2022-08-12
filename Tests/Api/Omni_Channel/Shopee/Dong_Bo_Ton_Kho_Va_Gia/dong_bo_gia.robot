@@ -89,7 +89,7 @@ ${sp_shopee_2}              AUTOPriceSync2
     Lấy thông tin cấu hình thiết lập                                        shopee
     Bật đồng bộ giá                                                         shopee                ${pricebook_id}
     Mapping hàng hóa trên sàn                                               ${sp_shopee_1}        ${ma_sp_kv}
-    Get id hàng hóa trên shopee                                             ${sp_shopee_1}
+    Kiểm tra hàng hóa đã đồng bộ                                            ${ma_sp_kv}           ${sp_shopee_1}
     Lấy giá của hàng hóa trên sàn tmdt                                      ${id_sp_shopee}
     Lấy id hàng hóa trên KV                                                 ${ma_sp_kv}
     Xóa hàng hóa khỏi bảng giá qua API                                      ${pricebook_id}       ${id_sp_KV}
@@ -169,6 +169,7 @@ Get id hàng hóa trên shopee
     ${get_item_id}      get value from json    ${res.json()}    $.Data..ItemId
     ${id_sp_shopee}     set variable    ${get_item_id}[0]
     set test variable   ${id_sp_shopee}     ${id_sp_shopee}
+    [Return]    ${id_sp_shopee}
 
 Kiểm tra Lịch sử đồng bộ
     [Arguments]     @{noi_dung}
@@ -182,3 +183,14 @@ Kiểm tra nội dung đồng bộ trên lịch sử thao tác
         run keyword if     '${check}'=='False'    sleep     ${retry_interval}
         run keyword if          '${i}'=='3'    FAIL     ${TEST_TAGS} Lịch sử thao tác không có nội dung ${noi_dung}
     END
+
+Kiểm tra hàng hóa đã đồng bộ
+    [Arguments]    ${ma_sp_kv}      ${ma_sku_sp_san}
+    ${item_id}          Get id hàng hóa trên shopee             ${ma_sku_sp_san}
+    ${product_info}     Get list product infor thr API          ${ma_sp_kv}
+    wait until keyword succeeds    ${retry}x    ${retry_interval}       Kiểm tra hàng hóa mapping đã đồng bộ giá   ${item_id}     ${product_info[3]}
+
+Kiểm tra hàng hóa mapping đã đồng bộ giá
+    [Arguments]    ${item_id}       ${gia_sp_kv}
+    ${response}         Get item information via shopee api     ${item_id}
+    should be equal as numbers   ${response.json()['item']['price']}  ${gia_sp_kv}

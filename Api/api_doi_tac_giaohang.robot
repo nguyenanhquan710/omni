@@ -193,7 +193,7 @@ Delete DeliveryPartner
       ${data_str}    StringFormat.Format String    {{"Ids":[{0}]}}      ${delivery_id}
       log    ${data_str}
       ${endpoint_delete_delivery_byid}       StringFormat.Format String    ${endpoint_delete_partner}    ${delivery_id}
-      Create Session    lolo    ${API_URL}    cookies=${resp.cookies}       verify=True
+      Create Session    lolo    ${API_URL}    cookies=${resp.cookies}       verify=True   timeout=${timeout}     max_retries=${max_retries}
       ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded
       ${resp}=    RequestsLibrary.Delete Request    lolo    ${endpoint_delete_delivery_byid}    headers=${headers}    allow_redirects=True
       Log    ${resp.request.body}
@@ -207,7 +207,7 @@ Adapt Delivery Partner Dept
     ${data_str}    StringFormat.Format String    {{"Adjustment":{{"Balance":{0},"Value":null,"AdjustmentDate":""}},"partnerdeliveryId":{1},"CompareCode":"{2}","CompareName":"abc"}}    ${adjusted_amount}     ${get_id_dtgh}    ${deliverypartner_code}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${endpoint_adjust_debt}        StringFormat.Format String        ${endpoint_tao_phieu_dieu_chinh_dtgh}        ${get_id_dtgh}
     ${resp3}=    Post Request    lolo    ${endpoint_adjust_debt}    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}

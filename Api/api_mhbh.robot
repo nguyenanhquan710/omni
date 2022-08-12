@@ -21,6 +21,34 @@ ${endpoint_delete_dh}    /orders/{0}?CompareCode={1}&IsVoidPayment=false    #id 
 ${endpoint_phanbo_mhbh}    /customers/{0}/surplusallocation?24inlinecount=allpages&%24top=300    #id khách hàng
 
 *** Keywords ***
+API tạo đơn đặt hàng tại màn hình bán hàng live
+    [Documentation]     Tạo đơn đặt hàng với lựa chọn bán thường và phương thức thanh toán là tiền mặt => mục đích để test TC đồng bộ tồn không cần đơn trên sàn
+    ...     keyword này chỉ tạo đơn hàng với 1 mặt hàng KV. Do màn hình bán hàng trên Dev vẫn còn là phiên bản cũ nên API này không chạy được
+    [Arguments]    ${sdt_kh}    ${ma_hh_kv}    ${so_luong}
+    ${get_id_kh}   ${ma_kh}    Get customer id and code by number phone thr api      ${sdt_kh}
+    run keyword if     '${get_id_kh}'=='0'    create new customer with mobile number     ${sdt_kh}
+    ${get_id_kh}   ${ma_kh}    run keyword if     '${get_id_kh}'=='0'    Get customer id and code by number phone thr api      ${sdt_kh}
+    ${ten_kh}    get customer name frm api    ${ma_kh}
+    ${RETAILER_ID}    get retailerid
+    ${Uuid}      Generate Random String    8    [NUMBERS][NUMBERS]
+    ${Uuid_code}      Catenate      SEPARATOR=      WA     ${Uuid}
+    ${get_id_sp}    get product id thr api     ${ma_hh_kv}
+    ${ten_hh_kv}    ${get_gia_ban}     get product name and price frm api    ${ma_hh_kv}
+    ${tong_tien}    evaluate     ${so_luong}*${get_gia_ban}
+    ${get_id_nguoiban}    Get User ID
+    ${data}    set variable     {"Order":{"BranchId":${BRANCH_ID},"RetailerId":${RETAILER_ID},"SoldById":${get_id_nguoiban},"SoldBy":{"CreatedBy":0,"CreatedDate":"2021-10-14T10:48:47.010Z","Email":"","GivenName":"admin","Id":${get_id_nguoiban},"IsActive":true,"IsAdmin":true,"MobilePhone":"","Type":0,"UserName":"admin","isDeleted":false},"SaleChannelId":0,"SaleChannel":null,"Seller":{"CreatedBy":0,"CreatedDate":"2021-10-14T10:48:47.010Z","Email":"","GivenName":"","Id":${get_id_nguoiban},"IsActive":true,"IsAdmin":true,"MobilePhone":"","Type":0,"UserName":"admin","isDeleted":false},"Code":"Đặt hàng 1","OrderDetails":[{"BasePrice":${get_gia_ban},"IsBatchExpireControl":false,"IsLotSerialControl":false,"IsRewardPoint":false,"Note":"","Price":${get_gia_ban},"ProductCode":"${ma_hh_kv}","ProductId":${get_id_sp},"ProductName":"${ten_hh_kv}","Quantity":${so_luong},"Uuid":"${Uuid_code}","OriginPrice":${get_gia_ban},"ProductBatchExpireId":null,"Formulas":null}],"InvoiceOrderSurcharges":[{"Code":"${ma_kh}","Name":"${ten_kh}","Price":50000,"RetailerId":${RETAILER_ID},"SurValue":50000,"SurchargeId":302486,"UsageFlag":true,"Value":50000,"isAuto":true}],"Payments":[],"UsingCod":0,"Status":1,"Total":${tong_tien},"Extra":"{\\"Amount\\":0,\\"Method\\":{\\"Id\\":\\"Cash\\",\\"Label\\":\\"Tiền mặt\\"},\\"ResetPromotion\\":false}","Surcharge":50000,"Type":2,"Uuid":"${Uuid_code}","addToAccount":"0","PayingAmount":0,"TotalBeforeDiscount":${tong_tien},"ProductDiscount":0,"CreatedBy":${get_id_nguoiban},"InvoiceWarranties":[]}}
+    log    ${data}
+    ${header}    Create Dictionary    Authorization=${bearertoken}     retailer=${RETAILER_NAME}   branchid=${BRANCH_ID}    Content-Type=application/json;charset=utf-8
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   headers=${header}   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Post Request    lolo    /orders   data=${data}
+    Log    ${resp1.request.body}
+    Log    ${resp1.text}
+    log    ${resp1.status_code}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    ${ma_dh}    get regexp matches     ${resp1.text}    DH\\d+
+    Log to Console    mã "${ma_dh[0]}" tạo thành công
+    [Return]     ${ma_dh}[0]
+
 Add new invoice no payment frm API
     [Arguments]    ${input_ma_kh}    ${dic_product_num}
     ${Uuid}      Generate Random String    4    [NUMBERS][NUMBERS]
@@ -448,7 +476,7 @@ Add new invoice incase newprice with multi product - multi surcharge - get invoi
 Post request to create invoice
     [Arguments]    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=aplication/json    Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
-    Create Session    kiotvietapi    ${SALE_API_URL}    verify=True    debug=1
+    Create Session    kiotvietapi    ${SALE_API_URL}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    kiotvietapi    /invoices/save    data=${request_payload}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -459,7 +487,7 @@ Post request to create invoice
 Post request to create invoice and get resp
     [Arguments]    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=UTF-8    Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    Zone=${env}
-    Create Session    kiotvietapi    ${SALE_API_URL}    cookies=${resp.cookies}    verify=True    debug=1
+    Create Session    kiotvietapi    ${SALE_API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    kiotvietapi    /invoices/save    data=${request_payload}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}

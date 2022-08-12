@@ -20,7 +20,7 @@ Create basic product thr API
     ${data}    Evaluate    (None, '[{${format_data}}]')
     ${payload}    Create Dictionary    ListProducts=${data}
     Log    ${payload}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    ${endpoint_addproduct}    files=${payload}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -84,7 +84,7 @@ Delete product by prodcut id thr API
     [Arguments]    ${product_id}
     [Timeout]    3 minutes
     ${endpoint_delete_prd}    StringFormat.Format String    ${endpoint_delete_product}    ${product_id}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Delete Request    lolo    ${endpoint_delete_prd}
     Log    ${resp1.json()}
     log    ${resp1.status_code}
@@ -118,7 +118,7 @@ Add manufacture product thr API
     ${branch_pr_cost}     Evaluate    (None, '[{${branch_pr_cost}}]')
     ${payload}    Create Dictionary    ListProducts=${data}     BranchForProductCosts=${branch_pr_cost}
     Log    ${payload}
-    Create Session    ali    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1
+    Create Session    ali    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}    Post Request    ali    /products/addmany    files=${payload}
     Log    ${resp1}
     Log    ${resp1.request.body}
@@ -141,12 +141,8 @@ Add product by product type thr API
 Get list product infor thr API
     [Arguments]    ${input_mahang}
     [Timeout]    3 minutes
-    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}    ${input_mahang}
     ${get_resp_danhmuc_hh}    Get Request and return body    ${endpoint_danhmuc_hh_co_dvt}
-    #${jsonpath_productname}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].FullName    ${input_mahang}
-    #${jsonpath_baseprice}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${input_mahang}
-    #${productname}    Get data from response json    ${get_resp_danhmuc_hh}    ${jsonpath_productname}
-    #${baseprice}    Get data from response json    ${get_resp_danhmuc_hh}    ${jsonpath_baseprice}
     ${list_product_infor}     Get value from json     ${get_resp_danhmuc_hh}       $..Data[?(@.Code=="${input_mahang}")].Id,FullName,CategoryId,BasePrice,Cost,OnHand
     ${list_product_infor}     Convert list to be inputed data     ${list_product_infor}
     Return From Keyword    ${list_product_infor}
@@ -157,6 +153,7 @@ Update product thr API
     run keyword if     '${branchid_new}'=='0'    fail     Chi nhánh '${branch_name}' chưa được tạo trên gian hàng ${RETAILER_NAME}
     ${branchid}    set variable if      '${branchid_new}'!='None'    ${branchid_new}     ${BRANCH_ID}
     ${list_product_infor}     Get list product infor thr API      ${ma_hh}
+    log    ${list_product_infor}
     ${ma_hh_up}     Set Variable If    '${ma_hh_up}'=='none'    ${ma_hh}      ${ma_hh_up}
     ${gia_ban}     Set Variable If    '${gia_ban}'=='none'     ${list_product_infor[3]}     ${gia_ban}
     ${ton_kho}     Set Variable If    '${ton_kho}'=='none'     ${list_product_infor[5]}     ${ton_kho}
@@ -170,7 +167,7 @@ Update product thr API
     ${payload}    Create Dictionary    Product=${data}    ListUnitPriceBookDetail=${data1}
     Log    ${payload}
     ${header}    Create Dictionary    Authorization=${bearertoken}     retailer=${RETAILER_NAME}   branchid=${branchid}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   headers=${header}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   headers=${header}   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /products/photo?kvuniqueparam=2020    files=${payload}
     Log    ${resp1.request.body}
     Log    ${resp1.text}

@@ -19,7 +19,7 @@ Get product mapping info
     [Arguments]    ${product_id}
     ${data}    Set Variable    {"take":20,"skip":0,"page":1,"pageSize":20,"productIds":[${product_id}],"$skip":0,"$top":20}
     ${headers}    Create Dictionary    Authorization=${bearertoken}     Content-Type=application/json   retailer=${RETAILER_NAME}   BranchId=${BRANCH_ID}
-    Create Session    request    ${API_URL}     verify=True
+    Create Session    request    ${API_URL}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    request    omnichannel/mappingproducts    data=${data}    headers=${headers}
     Log    ${resp.text}
     Log    ${resp.status_code}

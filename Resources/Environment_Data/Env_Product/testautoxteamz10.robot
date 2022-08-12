@@ -3,6 +3,8 @@ ${browser}                  headlesschrome
 ${web_url}                  https://testautoxteamz10.kiotviet.vn/man/#/
 ${retry}                    4
 ${retry_interval}           25s
+${timeout}                  10
+${max_retries}              10
 
 #KV
 ${account}                  admin
@@ -31,6 +33,14 @@ ${tiki_api_endpoint}        https://api.tiki.vn
 ${tiki_bearer_token}        CtOl2ORBiKrh8SNU_lLfZ9ulRev0N1KeJhuaazbnL08._vbKbLiU3dVxbR5EEVIqBoS6JuDMvbhv7MJGTgDuck4
 ${tiki_shop}                KiotViet
 ${tiki_auth_id}             828
+
+#tiktok Shop
+${tiktok_shop}              An95 Store
+${tiktok_auth_id}           831
+${tiktok_app_key}           4i6kpg
+${tiktok_app_secret}        491abd465c7fcbd353af8e077a5810db764662fd
+${tiktok_bearer_token}      ROW_gHXpIAAAAABStHkgIse9WUFEUs1cF4T716fMd4Z-BsOZVT_atK6DrUQu6utIGVhuiS1X4hZHAPMaswvK0ukdrYCn6jVn6a69
+${tiktok_shop_id}           7494627850020292845
 
 #Sendo Shop
 ${sendo_api_endpoint}       https://open.sendo.vn
