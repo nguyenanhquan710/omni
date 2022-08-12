@@ -38,10 +38,10 @@ Get item sku tiktok by kv product sku
     Return From Keyword                                            ${get_item_sku}
 
 Delete product mapping Tiktok thr API
-   [Arguments]     ${input_tiktok}     ${input_product}
-    ${get_map_id}     ${get_item_id}      Get map id, item id in Tiktok by product code thr API     ${input_tiktok}    ${input_product}
+   [Arguments]     ${input_tiktok}     ${ma_Sku_sp_san}    ${ma_sp_KV}
+    ${get_item_id}     ${get_map_id}       Get map id, item id in Tiktok by product code thr API     ${input_tiktok}    ${ma_Sku_sp_san}
     ${get_channel_id}   Get tiktok channel id thr API                     ${input_tiktok}
-    ${get_product_id}   Get product id thr API                            ${input_product}
+    ${get_product_id}   Get product id thr API                            ${ma_sp_KV}
     ${data_str}    Set Variable     {"ChannelId":${get_channel_id},"KvProductId":${get_product_id},"ChannelProductId":${get_item_id}}
     Log    ${data_str}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}      Content-Type=application/json;
