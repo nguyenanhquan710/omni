@@ -19,7 +19,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Kiểm tra đồng bộ tồn kho trên Sendo thông qua API
 
 [Sendo] Kiểm tra đồng bộ tồn kho hàng hóa = cách thay đổi công thức đồng bộ số lượng bán
-   [Tags]   KOL-10317  sendo   quick  system  smoke   live   api    inventory
+   [Tags]   KOL-10317  sendo   quick  system     live   api    inventory
     Tạo đơn đặt hàng MHBH                                                        ${ma_sp_kv_dong_bo_gia}     3
     Lấy thông tin cấu hình thiết lập                                             sendo
     Bật đồng bộ tồn                                                              sendo     2
