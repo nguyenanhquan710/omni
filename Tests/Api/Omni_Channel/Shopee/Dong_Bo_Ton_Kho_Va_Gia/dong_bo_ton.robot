@@ -257,7 +257,7 @@ Kiểm tra lịch sử thao tác không có nội dung đồng bộ
 Kiểm tra hàng hóa đã mapping
     [Arguments]    ${sku_sp_san}    ${ma_hh_kv}
     ${resp}    API GET thông tin hàng hóa trên sàn Shopee           ${shopee_shop}        ${sku_sp_san}
-    ${check}    run keyword and return status      should contain              ${resp.text}         KvProductSku":"${ma_hh_kv}"
+    should contain              ${resp.text}         KvProductSku":"${ma_hh_kv}"
 
 Kiểm tra hàng hóa đã mapping qua API
     [Arguments]    ${sku_sp_san}     ${ma_hh_kv}
