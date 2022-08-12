@@ -89,7 +89,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     [Documentation]    Bật tự động xóa liên kết khi mã hàng thay đổi. Hàng hóa B1 KV đang liên kết với hàng hóa A1 trên sàn
        ...             Update mã hàng B1 thành B2 (hàng B2 là hàng trên sendo) cũng trùng với hàng hóa trên sàn Sendo
        ...             Expected Result: Tự động xóa mapping hàng hóa A1 với hàng B1 và mapping B1 với hàng A2 . Đồng bộ tồn kho lên sàn
-    Tạo biến hàng hóa sàn và KV                                         907609330789            KOL10319xlkhh    KOL-10319 sendo đồng bộ tồn khi thay đổi sku
+    Tạo biến hàng hóa sàn và KV                                         5907609330789            KOL10319xlkhh    KOL-10319 sendo đồng bộ tồn khi thay đổi sku
                                                                         ...                     ten_bien_sku=sku_sp_1     ten_sp_san=ten_hh_san_1
     Tạo biến hàng hóa sàn và KV                                         5901761958836            KOL10319xlkhh     KOL-10319 sendo đồng bộ tồn khi thay đổi sku
                                                                         ...                      ten_bien_sku=sku_sp_2     ten_sp_san=ten_hh_san_2
@@ -104,7 +104,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                    ${sku_sp_2}
     # st1: Hàng hóa KV 5901761958836  đang liên kết với hàng hóa 5907609330789 trên sàn
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Sendo             ${sku_sp_1}             ${ma_hh_KV}
-    Kiểm tra hàng hóa đã tự động mapping qua API                                        ${sku_sp_1}             ${ma_hh_KV}
+    Kiểm tra hàng hóa đã mapping                                        ${sku_sp_1}             ${ma_hh_KV}
     # Update mã hàng ${ma_hh_KV} thành ${sku_sp_2} trùng với hàng hóa trên sàn Sendo
     Cập nhật mã hàng hóa qua API                                        ${ma_hh_KV}       pro     ${sku_sp_2}     # SAU key này mã hh bị đổi từ  ${ma_hh_KV} -> ${sku_sp_2}
     # Tự động xóa mapping hàng hóa A1 với hàng C1, và mapping A1 với C1

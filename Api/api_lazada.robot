@@ -397,6 +397,7 @@ API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada
     [Arguments]     ${ma_Sku_sp_san}      ${ma_hh_KV}
     ${ChannelId}     get lazada channel id thr api     ${lazada_shop}
     ${get_item_id}    ${get_map_id}    Get id and item id in Lazada by item sku thr API    ${lazada_shop}    ${ma_Sku_sp_san}
+    run keyword if     '${get_item_id}'    FAIL     check lại ${ma_Sku_sp_san}, có thể mã kiểm tra không tồn tại
     ${response}    API GET thông tin hàng hóa trên sàn Lazada      ${lazada_shop}    ${ma_Sku_sp_san}
     ${ten_sp_tren_san}    get value from json      ${response.json()}    $.Data..ItemName
     ${ItemId}    get value from json      ${response.json()}    $.Data..ItemId

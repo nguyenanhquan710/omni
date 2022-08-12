@@ -75,7 +75,7 @@ ${ten_nhom}           auto_test
     Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi            lazada                    auto_delete_mapping_product=${True}
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                    ${sku_sp_1}
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                    ${sku_sp_2}
-    # st1: Hàng hóa KV 5901761958836  đang liên kết với hàng hóa 5907609330789 trên sàn
+    # st1: Hàng hóa KV B1  đang liên kết với hàng hóa A1 trên sàn
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada             ${sku_sp_1}             ${ma_hh_KV}
     Kiểm tra hàng hóa đã tự động mapping qua API                                        ${sku_sp_1}             ${ma_hh_KV}
     # Update mã hàng ${ma_hh_KV} thành ${sku_sp_2} trùng với hàng hóa trên sàn lazada
