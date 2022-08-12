@@ -43,14 +43,14 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Lấy thông tin cấu hình thiết lập                    sendo
     Bật đồng bộ giá                                     sendo      0
     Bật đồng bộ tồn                                     sendo
-    API Mapping hàng hóa trên sàn với sản phẩm KV sàn sendo                       ${sku_hh_san}               ${ma_hh_KV}
-    Kiểm tra hàng hóa đã tự động mapping qua API                       ${sku_hh_san}               ${ma_hh_KV}
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn sendo                         ${sku_hh_san}               ${ma_hh_KV}
+    Kiểm tra hàng hóa đã tự động mapping qua API        ${sku_hh_san}               ${ma_hh_KV}
     Tạo giá bán ngẫu nhiên
     Update product thr API                              none  	${ma_hh_KV}     none          ${gia_moi}   444      branch_name=Chi nhánh A
     Kiểm tra Lịch sử đồng bộ                            Đồng bộ thông tin giá bán hàng hóa: Sendo shop: ${sendo_shop}, Bảng giá bán: - ${ma_hh_KV} thành công: Giá bán: ${gia_moi_kv}
-    Lấy item id của sản phẩm                            ${sendo_shop}   ${sku_hh_san}
-    Kiểm tra đồng bộ giá trên Sendo thông qua API                          ${item_id}       ${gia_moi}
-    Kiểm tra không đồng bộ tồn KV lên sàn               ${ma_hh_KV}             ${sku_hh_san}    branch_name=Chi nhánh A
+    Lấy item id của sản phẩm                            ${sendo_shop}               ${sku_hh_san}
+    Kiểm tra đồng bộ giá trên Sendo thông qua API       ${item_id}                  ${gia_moi}
+    Kiểm tra không đồng bộ tồn KV lên sàn               ${ma_hh_KV}                 ${sku_hh_san}       branch_name=Chi nhánh A
 
 [Sendo] Kiểm tra đồng bộ tồn kho với hàng dịch vụ
     [Documentation]     1: Hàng hóa mã B1 là hàng dịch vụ  trên KV
@@ -62,7 +62,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Kiểm tra HH dịch vụ đã được tạo                                             ${ma_hh_KV}         ${ten_hh_KV}
     Lấy thông tin cấu hình thiết lập                                            sendo
     Tùy chỉnh đồng bộ mapping hàng hóa                                          sendo              auto_mapping_product=${True}
-    Kiểm tra hàng hóa đã tự động mapping qua API                                                ${sku_hh_san}                 ${ma_hh_KV}
+    Kiểm tra hàng hóa đã tự động mapping qua API                                ${sku_hh_san}                 ${ma_hh_KV}
     Kiểm tra Lịch sử đồng bộ                                                    Đồng bộ thông tin giá bán hàng hóa: Sendo shop: ${sendo_shop}
     ...                                                                         Bảng giá khuyến mãi: Không đồng bộ - ${ma_hh_KV} thành công: Giá bán: 100,000
     Kiểm tra không đồng bộ tồn KV lên sàn                                       ${ma_hh_KV}       ${sku_hh_san}
@@ -109,11 +109,11 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Cập nhật mã hàng hóa qua API                                        ${ma_hh_KV}       pro     ${sku_sp_2}     # SAU key này mã hh bị đổi từ  ${ma_hh_KV} -> ${sku_sp_2}
     # Tự động xóa mapping hàng hóa A1 với hàng C1, và mapping A1 với C1
     Kiểm tra hàng hóa đã tự động xóa mapping                            ${sku_sp_1}         ${sku_sp_2}
-    Kiểm tra hàng hóa đã tự động mapping qua API                               ${sku_sp_2}         ${sku_sp_2}
+    Kiểm tra hàng hóa đã tự động mapping qua API                        ${sku_sp_2}         ${sku_sp_2}
     #  Đồng bộ tồn kho lên sàn
     Lấy thông tin tồn kho hh KV                                         ${sku_sp_2}
     Lấy item id của sản phẩm                                            ${sendo_shop}       ${sku_sp_2}
-    Kiểm tra đồng bộ tồn kho trên Sendo thông qua API                   ${item_id}      ${ton_kho}
+    Kiểm tra đồng bộ tồn kho trên Sendo thông qua API                   ${item_id}          ${ton_kho}
     Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi            sendo                    auto_delete_mapping_product=${False}
     [Teardown]     Cập nhật mã hàng hóa qua API                         ${sku_sp_2}       pro     ${ma_hh_KV}    # đổi lại mã hh
 *** Keywords ***
