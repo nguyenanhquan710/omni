@@ -47,6 +47,7 @@ ${ten_nhom}           auto_test
    [Tags]   KOL-10267    lazada          system  live    dev   api    inventory
    [Documentation]    Cập nhật kết nối => Thay đổi công thức đồng bộ số lượng bán = tồn kho - đặt hàng
         ...            Expected Result: Đồng bộ tồn kho đúng theo công thức = tồn kho - đặt hàng lên sàn
+   Tạo đơn đặt hàng MHBH                        ${ma_sp_kv}     3
    Lấy thông tin cấu hình thiết lập            lazada
    Bật đồng bộ tồn                             lazada       2
    Lấy item id của sản phẩm                    ${lazada_shop}   ${ten_sp_kv}
@@ -54,6 +55,7 @@ ${ten_nhom}           auto_test
    Lấy thông tin tồn kho hh KV                 ${ma_sp_kv}
    Lấy thông tin khách hàng đặt qua API        ${ma_sp_kv}
    Kiểm tra đồng bộ tồn kho trên Lazada theo công thức tồn kho trừ đặt hàng
+   [Teardown]      run keyword and ignore error     Delete order frm Order code     ${order_code}
 
 [Lazada] Kiểm tra đồng bộ tồn kho hàng hóa khi tự động xóa liên kết khi hàng hóa thay đổi
     [Tags]     KOL-10269    lazada      system  live    dev   api    inventory
@@ -127,6 +129,11 @@ ${ten_nhom}           auto_test
     Kiểm tra không đồng bộ tồn KV lên sàn                   ${ma_hh_KV}             ${sku_hh_san}    branch_name=Chi nhánh A
 
 *** Keywords ***
+Tạo đơn đặt hàng MHBH
+    [Arguments]      ${ma_hh_kv}    ${so_luong}
+    ${order_code}    API tạo đơn đặt hàng tại màn hình bán hàng live    0145789545    ${ma_hh_kv}    ${so_luong}
+    set test variable     ${order_code}     ${order_code}
+
 Tạo giá bán ngẫu nhiên
     ${gia_moi}                  generate random string      6   [NUMBERS]123456789
     set test variable           ${gia_moi}     ${gia_moi}
@@ -189,7 +196,7 @@ Kiểm tra hàng hóa đã mapping
 Kiểm tra HH dịch vụ đã được tạo
     [Arguments]     ${ma_hh_service}    ${ten_hh_service}         ${nhom_hh}=auto_test
     ${get_pr_id_1}    Get product ID    ${ma_hh_service}
-    run keyword if    '${get_pr_id_1}'=='0'    add service     ${ma_hh_service}    ${ten_hh_service}    ${ten_nhom}    100000    50000
+    run keyword if    '${get_pr_id_1}'=='0'    add service     ${ma_hh_service}    ${ten_hh_service}    ${nhom_hh}    100000    50000
 
 Kiểm tra chưa có liên kết hh đối với sp trên sàn
     [Arguments]    ${sku_sp_san}

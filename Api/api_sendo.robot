@@ -12,6 +12,16 @@ ${endpoint_add_product_sendo}       /omnichannel/addproductandmapping?kvuniquepa
 ${endpoint_delete_mapping}    /omnichannel/deleteProductMapping?kvuniqueparam=2020
 
 *** Keywords ***
+Lấy thông tin tồn kho của sp trên sàn Sendo
+    [Arguments]     ${item_sku}
+    ${resp1}    API GET thông tin hàng hóa trên sàn Sendo           ${sendo_shop}    ${item_sku}
+    ${parent_item_id}    get value from json     ${resp1.json()}    $.Data..ParentItemId
+    ${item_id}     get value from json     ${resp1.json()}     $.Data..ItemId
+    ${response}     Get item information via sendo api      ${item_id}[0]
+    log    ${response.json()['result']['stock_quantity']}
+    ${ton_sp_san}    set variable     ${response.json()['result']['stock_quantity']}
+    [Return]     ${ton_sp_san}
+
 API Mapping hàng hóa trên sàn với sản phẩm KV sàn Sendo
     [Documentation]     Mapping hàng hóa trên popup danh sách hàng liên kết
     [Arguments]     ${ma_Sku_sp_san}      ${ma_hh_KV}
@@ -57,7 +67,7 @@ Xóa mapping HH Sendo bằng sản phẩm trên sàn
     ${get_product_kv_id}    get value from json     ${resp.json()}    $.Data..KvProductId
     ${data_str}    Set Variable     {"ChannelId":"${get_channel_id}","KvProductId":"${get_product_kv_id}[0]","ChannelProductId":"${get_item_id}"}
     Log    ${data_str}
-    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;     retailer=${RETAILER_NAME}    branchid=${BRANCH_ID}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True
     ${resp}=    Post Request    lolo     /omnichannel/deleteProductMapping?kvuniqueparam=2020   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
