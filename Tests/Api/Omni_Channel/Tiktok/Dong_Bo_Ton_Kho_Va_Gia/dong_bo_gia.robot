@@ -25,7 +25,7 @@ ${ma_Sku_sp_san}      AUTOinventoryCase
     Kiểm tra Lịch sử đồng bộ                  ${ma_sp_kv} thành công: Giá bán:${gia_sp_kv}
 
 [Tiktok] Kiểm tra đồng bộ giá bán khi thay đổi bảng giá đồng bộ
-    [Tags]      KOL-11406    tiktok      system   live    dev    quick  api    price
+    #[Tags]      KOL-11406    tiktok      system   live    dev    quick  api    price
     [Arguments]   1.Chọn bảng giá đồng bộ là bảng giá chug
      ...          2:Liên kết hàng hóa A với hàng hóa B trên sàn
      ...          3. hay đổi bảng giá đồng bộ thành bảng giá "tiktok
