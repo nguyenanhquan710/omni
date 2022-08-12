@@ -139,7 +139,7 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
     Mapping hàng hóa trên sàn                               ${ma_sku_tiki}        ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập                        tiki
     Bật đồng bộ giá                                         tiki                  ${pricebook_id}
-    Xóa bảng giá                                            tiki
+    Xóa bảng giá qua API                                    tiki
     Lấy giá của hàng hóa trên sàn tmdt                      ${id_sp_tiki}
     Thay đổi giá của sản phẩm                               ${ma_sp_kv}
     Kiểm tra giá của hàng hóa không đồng bộ lên sàn         ${id_sp_tiki}

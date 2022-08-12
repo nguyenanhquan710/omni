@@ -366,6 +366,6 @@ Thay đổi giá bán của hàng hóa trong bảng giá
     set test variable           ${gia_moi}     ${gia_moi}
     Changing price in price book thr API    ${ten_bang_gia}    ${ma_sp}    ${gia_moi}
 
-Xóa bảng giá
+Xóa bảng giá qua API
     [Arguments]    ${name}
     Delete price book thr API   ${name}
