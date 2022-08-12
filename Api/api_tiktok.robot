@@ -113,13 +113,8 @@ Get item information via tiktok api
     ${path}          Catenate    ${endpoint_tiktok_get_product_detail}?app_key=${tiktok_app_key}&product_id=${get_parent_item_id}&shop_id=${tiktok_shop_id}&timestamp=${timestamp}
     ${sign}          Get Signature Tiktok    ${path}    ${tiktok_app_secret}
     ${path}          Catenate    ${path}&sign=${sign}&access_token=${tiktok_bearer_token}
-<<<<<<< HEAD
-    Create Session   API    ${tiktok_host}   verify=True
-    ${response}=     Get Request    API      ${path}
-=======
     Create Session   API    ${tiktok_host}   verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=     Get Request    API   ${path}
->>>>>>> develop
     Log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}

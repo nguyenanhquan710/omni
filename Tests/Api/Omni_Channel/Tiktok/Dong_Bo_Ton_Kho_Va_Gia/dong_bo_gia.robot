@@ -13,7 +13,7 @@ ${ma_Sku_sp_san}      AUTOinventoryCase
 *** Test Cases ***
 [Tiktok] Kiểm tra đồng bộ giá bán khi liên kết hàng hóa
     [Tags]      KOL-11405    tiktok   smoke   system   live    dev    quick  api    price
-    [Arguments]   1.Chọn bảng giá đồng bộ là bảng giá chug
+    [Documentation]      1.Chọn bảng giá đồng bộ là bảng giá chug
      ...          2:Liên kết hàng hóa A với hàng hóa B trên sàn
      ...          EXPECT: Đồng bộ Đồng bộ giá bán lên sàn , ghi nhận lịch sử thao tác đồng bộ
     Lấy thông tin cấu hình thiết lập          tiktok
@@ -26,7 +26,7 @@ ${ma_Sku_sp_san}      AUTOinventoryCase
 
 [Tiktok] Kiểm tra đồng bộ giá bán khi thay đổi bảng giá đồng bộ
     #[Tags]      KOL-11406    tiktok      system   live    dev    quick  api    price
-    [Arguments]   1.Chọn bảng giá đồng bộ là bảng giá chug
+    [Documentation]   1.Chọn bảng giá đồng bộ là bảng giá chug
      ...          2:Liên kết hàng hóa A với hàng hóa B trên sàn
      ...          3. hay đổi bảng giá đồng bộ thành bảng giá "tiktok
      ...          EXPECT: Đồng bộ Đồng bộ giá bán lên sàn theo bảng giá tiktok , ghi nhận lịch sử thao tác đồng bộ
