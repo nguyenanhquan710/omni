@@ -19,7 +19,9 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
 
 [Sendo] Xóa hàng hóa khỏi bảng giá thiết lập
     [Tags]     KOL-7637    sendo     system    live   dev   quick   api     price
+    Kiểm tra bảng giá đã được tạo                                           AutoPricebook
     Tạo biến hàng hóa sàn và KV                                             SKU45410         sendoKOL7637DLTprice      KOL-7637 Xóa hh khỏi bảng giá thiết lập SENDO
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                        ${sku_hh_san}
     Kiểm tra hàng hóa KV đã được tạo                                        ${ma_hh_KV}         ${ten_hh_KV}
     Lấy id bảng giá                                                         AutoPricebook
     Lấy thông tin cấu hình thiết lập                                        sendo
@@ -32,7 +34,29 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Thay đổi giá bán theo VND trong bảng giá qua API                        AutoPricebook         20000      ${pricebook_id}
     Kiểm tra giá của hàng hóa không đồng bộ lên sàn                         ${item_id}
 
+[Sendo] Thêm hàng hóa vào bảng giá thiết lập
+    [Tags]     KOL-7635    sendo     system    live   dev   quick   api     price
+    Kiểm tra bảng giá đã được tạo                                           AutoPricebook
+    Tạo biến hàng hóa sàn và KV                                             SKU45410         sendoKOL7635ADDprice      KOL-7635 thêm hh vào bảng giá thiết lập SENDO
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                        ${sku_hh_san}
+    Lấy id bảng giá                                                         AutoPricebook
+    Lấy id hàng hóa trên KV                                                 ${ma_hh_KV}
+    Xóa hàng hóa khỏi bảng giá qua API                                      ${pricebook_id}        ${id_sp_KV}
+    Lấy thông tin cấu hình thiết lập                                        shopee
+    Bật đồng bộ giá                                                         shopee                 ${pricebook_id}
+    Mapping hàng hóa trên sàn                                               ${sku_hh_san}         ${ma_hh_KV}
+    Thay đổi giá bán theo VND trong bảng giá qua API                        AutoPricebook          20000      ${pricebook_id}
+    Thêm mới hàng hóa vào bảng giá qua API                                  ${pricebook_id}        ${id_sp_KV}
+    Get thông tin bảng giá qua API                                          ${pricebook_id}        AUTOPriceSync
+    Lấy item id của sản phẩm                                                ${sendo_shop}        ${ma_hh_KV}
+    Kiểm tra đồng bộ giá trên Sendo thông qua API                           ${item_id}
 *** Keywords ***
+Kiểm tra chưa có liên kết hh đối với sp trên sàn
+    [Arguments]    ${sku_sp_san}
+    ${res}    API GET thông tin hàng hóa trên sàn Sendo           ${sendo_shop}       ${sku_sp_san}
+    ${check}    run keyword and return status      should contain               ${res.text}         KvProductSku":""
+    run keyword if    '${check}'=='False'     Xóa mapping HH Sendo bằng sản phẩm trên sàn       ${sendo_shop}    ${sku_sp_san}
+
 Kiểm tra giá của hàng hóa không đồng bộ lên sàn
     [Arguments]    ${id_hang_hoa}=${id_hang_hoa}
     ${retry_1}    evaluate     ${retry}
@@ -71,13 +95,14 @@ Lấy item id của sản phẩm
     set test variable    ${item_id}     ${item_id}
 
 Kiểm tra đồng bộ giá trên Sendo thông qua API
+    [Arguments]     ${item_id}=${item_id}     ${gia}=${gia_moi}
     FOR     ${i}    IN RANGE    ${retry}
         sleep   ${retry_interval}
         ${response}     Get item information via sendo api     ${item_id}
-        ${result}    ${return}  run keyword and ignore error    should be equal as numbers     ${response.json()['result']['price']}  ${gia_moi}
+        ${result}    ${return}  run keyword and ignore error    should be equal as numbers     ${response.json()['result']['price']}  ${gia}
         exit for loop if    '${result}'=='PASS'
     END
-    run keyword if    '${result}'=='FAIL'   should be equal as numbers  ${response.json()['result']['price']}  ${gia_moi}
+    run keyword if    '${result}'=='FAIL'   should be equal as numbers  ${response.json()['result']['price']}  ${gia}
 
 Mapping hàng hóa trên sàn
     [Arguments]    ${ma_sku_sendo}      ${ma_sp_kv}
