@@ -120,7 +120,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Tắt đồng bộ giá                                                         sendo
     Lấy giá của hàng hóa trên sàn tmdt                                      ${item_id}
     Thay đổi giá của sản phẩm                                               ${ma_hh_KV}
-    Kiểm tra giá của hàng hóa không đồng bộ lên sàn                         ${item_id}
+    Kiểm tra đồng bộ giá trên Sendo thông qua API                           ${item_id}
 
 [Sendo] Kiểm tra đồng bộ giá khi update giá tại "Thiết lập giá"
     [Tags]   KOL-10311   sendo    system    live      dev       api    price
@@ -137,7 +137,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Lấy thông tin cấu hình thiết lập                                        sendo
     Bật đồng bộ giá                                                         sendo                  ${pricebook_id}
     Lấy giá của hàng hóa trên sàn tmdt                                      ${item_id}
-    Kiểm tra giá của hàng hóa không đồng bộ lên sàn                         ${item_id}
+    Kiểm tra đồng bộ giá trên Sendo thông qua API                           ${item_id}
 
 [Sendo] Kiểm tra đồng bộ giá khi ngừng hoạt động bảng giá
     [Tags]   KOL-10310    sendo    system    live      dev       api    price
@@ -174,24 +174,33 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Bật đồng bộ giá                                                         sendo                  ${pricebook_id}
     Thay đổi giá bán theo VND trong bảng giá qua API                        AutoPricebook         5000            ${pricebook_id}
     Get thông tin bảng giá qua API                                          ${pricebook_id}       ${ten_hh_KV}
-    Kiểm tra giá của hàng hóa không đồng bộ lên sàn                         ${item_id}
+    Kiểm tra đồng bộ giá trên Sendo thông qua API                           ${item_id}
 
 [Sendo] Kiểm tra đồng bộ giá bán khi liên kết hàng hóa
     [Tags]   KOL-10307   sendo    system    live      dev      api    price
-    Tạo biến hàng hóa sàn và KV                                             SKU45410         sendoKOL10307price7g41r     KOL-10307 liên kết hàng hóa SENDO
-    Kiểm tra hàng hóa KV đã được tạo                                        ${ma_hh_KV}          ${ten_hh_KV}
-    Kiểm tra chưa có liên kết hh đối với sp trên sàn                        ${sku_hh_san}
-    Lấy item id của sản phẩm                                                ${sendo_shop}        ${ma_hh_KV}
-    Lấy id hàng hóa trên KV                                                 ${ma_hh_KV}
-    Lấy thông tin cấu hình thiết lập                                        sendo
-    Bật đồng bộ giá                                                         sendo
-    Tùy chỉnh đồng bộ mapping hàng hóa                                      sendo
-    Kiểm tra đồng bộ giá khi vừa liên kết hàng hóa                          ${item_id}            ${ma_hh_KV}
+    Tạo biến hàng hóa sàn và KV                                                 SKU10030         SKU10030           KOL-10308 thay đổi bảng giá đồng bộ SENDO
+    Kiểm tra hàng hóa KV đã được tạo                                            ${ma_hh_KV}          ${ten_hh_KV}
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                            ${sku_hh_san}
+    Lấy thông tin cấu hình thiết lập                                            sendo
+    Bật đồng bộ giá                                                             sendo
+    Tùy chỉnh đồng bộ mapping hàng hóa                                          sendo              auto_mapping_product=${True}
+    Kiểm tra hàng hóa đã tự động mapping qua API                                ${ma_hh_KV}          ${sku_hh_san}
+    Lấy item id của sản phẩm                                                    ${sendo_shop}        ${ma_hh_KV}
+    Kiểm tra đồng bộ giá khi vừa liên kết hàng hóa                              ${item_id}          ${ma_hh_KV}
 
 *** Keywords ***
+Kiểm tra hàng hóa đã tự động mapping qua API
+    [Arguments]    ${sku_sp_san}     ${ma_hh_kv}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra hàng hóa đã mapping    ${sku_sp_san}    ${ma_hh_kv}
+
+Kiểm tra hàng hóa đã mapping
+    [Arguments]    ${sku_sp_san}    ${ma_hh_kv}
+    ${resp}    API GET thông tin hàng hóa trên sàn Sendo           ${sendo_shop}        ${sku_sp_san}
+    should contain              ${resp.text}         KvProductSku":"${ma_hh_kv}"
+
 Kiểm tra đồng bộ giá khi vừa liên kết hàng hóa
-    [Arguments]    ${id_sp_tiki}      ${ma_sp_kv}
-    Lấy giá của hàng hóa trên sàn tmdt                      ${id_sp_tiki}
+    [Arguments]    ${item_id}      ${ma_sp_kv}
+    Lấy giá của hàng hóa trên sàn tmdt                      ${item_id}
     Lấy giá hàng hóa trên KV                                ${ma_sp_kv}
     should be equal as numbers        ${gia_cu}             ${gia_sp_kv}
 
