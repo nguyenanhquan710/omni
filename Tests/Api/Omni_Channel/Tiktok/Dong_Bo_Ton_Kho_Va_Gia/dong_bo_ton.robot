@@ -59,6 +59,7 @@ ${ma_Sku_sp_san}      AUTOinventoryCase
     Kiểm tra đồng bộ tồn kho trên tiktok theo công thức tồn kho trừ đặt hàng thông qua API       ${tiktok_shop}     ${ma_Sku_sp_san}
     Kiểm tra Lịch sử đồng bộ                  ${ma_sp_kv} thành công: SL sẵn bán: ${ton_tru_dat}
 
+
 *** Keywords ***
 Login qua API
     Get BearerToken as suite variable    admin
