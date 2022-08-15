@@ -77,6 +77,6 @@ Kiểm tra hàng hóa đã đồng bộ qua API
     wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra hàng hóa đã đồng bộ
 
 Mapping hàng hóa trên sàn
-    [Arguments]    ${ma_sku_sendo}      ${ma_sp_kv}
-    Run keyword and ignore error           wait until keyword succeeds    2x    5s      Delete product mapping Sendo thr API            ${sendo_shop}   ${ma_sku_sendo}
-    Mapping product with sendo thr API     ${sendo_shop}   ${ma_sku_sendo}  ${ma_sp_kv}
+    [Arguments]    ${ma_sku_lazada}      ${ma_sp_kv}
+    Run keyword and ignore error           wait until keyword succeeds    2x    5s      Delete product mapping Lazada thr API            ${sendo_shop}   ${ma_sku_lazada}
+    Mapping product with sendo thr API     ${sendo_shop}   ${ma_sku_lazada}  ${ma_sp_kv}
