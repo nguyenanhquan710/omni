@@ -39,6 +39,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Kiểm tra bảng giá đã được tạo                                           AutoPricebook
     Tạo biến hàng hóa sàn và KV                                             SKU45410         sendoKOL7635ADDprice      KOL-7635 thêm hh vào bảng giá thiết lập SENDO
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                        ${sku_hh_san}
+    Kiểm tra hàng hóa KV đã được tạo                                        ${ma_hh_KV}         ${ten_hh_KV}
     Lấy id bảng giá                                                         AutoPricebook
     Lấy id hàng hóa trên KV                                                 ${ma_hh_KV}
     Xóa hàng hóa khỏi bảng giá qua API                                      ${pricebook_id}        ${id_sp_KV}
@@ -50,6 +51,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Get thông tin bảng giá qua API                                          ${pricebook_id}        AUTOPriceSync
     Lấy item id của sản phẩm                                                ${sendo_shop}        ${ma_hh_KV}
     Kiểm tra đồng bộ giá trên Sendo thông qua API                           ${item_id}
+
 *** Keywords ***
 Kiểm tra chưa có liên kết hh đối với sp trên sàn
     [Arguments]    ${sku_sp_san}
