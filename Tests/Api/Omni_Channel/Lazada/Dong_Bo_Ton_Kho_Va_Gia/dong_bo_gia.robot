@@ -85,19 +85,22 @@ ${ma_sp_kv}                   AUTOinventoryCaseLazada
 #    [Tags]    KOL-10276    lazada     system    live   dev  api     price
 
 [Lazada] Kiểm tra đồng bộ giá khi ngừng hoạt động bảng giá
-    [Tags]    KOL-10277    lazada     system    live   dev  api     price
-    Kiểm tra bảng giá đã được tạo                               lazada
-    Lấy id hàng hóa trên KV                                     ${ma_sp_kv}
-    Lấy id bảng giá                                             lazada
-    Thêm mới hàng hóa vào bảng giá qua API                      ${pricebook_id}       ${id_sp_kv}
-    Mapping hàng hóa trên sàn Lazada với sản phẩm KV            ${ma_sku_lazada}      ${ma_sp_kv}
-    Lấy thông tin cấu hình thiết lập                            lazada
-    Bật đồng bộ giá                                             lazada                ${pricebook_id}        ${pricebook_id}
-    Ngừng hoạt động bảng giá                                    lazada
-    Lấy item id của sản phẩm                                    ${lazada_shop}        ${ma_sp_kv}
-    Thay đổi giá của sản phẩm                                   ${ma_sp_kv}
-    Kiểm tra đồng bộ giá trên Lazada thông qua API
-    [Teardown]   run keyword   Active hoạt động bảng giá        lazada
+    [Documentation]    TC manual sai, chờ confirm lại
+#    [Tags]    KOL-10277    lazada     system    live   dev   quick   api     price
+#    Kiểm tra bảng giá đã được tạo                               lazada
+#    Lấy id hàng hóa trên KV                                     ${ma_sp_kv}
+#    Lấy id bảng giá                                             lazada
+#    Thêm mới hàng hóa vào bảng giá qua API                      ${pricebook_id}       ${id_sp_kv}
+#    Mapping hàng hóa trên sàn Lazada với sản phẩm KV            ${ma_sku_lazada}      ${ma_sp_kv}
+#    Lấy thông tin cấu hình thiết lập                            lazada
+#    Bật đồng bộ giá                                             lazada                ${pricebook_id}        ${pricebook_id}
+#    Ngừng hoạt động bảng giá                                    lazada
+#    sleep    10s
+#    Lấy item id của sản phẩm                                    ${lazada_shop}        ${ma_sp_kv}
+#    Lấy giá của hàng hóa trên sàn tmdt lazada                   ${lazada_shop}        ${ten_sp_lazada}
+#    Thay đổi giá của sản phẩm                                   ${ma_sp_kv}
+#    Kiểm tra đồng bộ giá trên Lazada thông qua API
+#    [Teardown]   run keyword   Active hoạt động bảng giá        lazada
 
 [Lazada] Kiểm tra đồng bộ giá khi update giá tại "Thiết lập giá"
     [Tags]    KOL-10278    lazada     system    live   dev  api     price
@@ -221,3 +224,9 @@ Kiểm tra đồng bộ giá khi vừa liên kết hàng hóa
     Lấy giá của hàng hóa trên sàn tmdt lazada               ${lazada_shop}     ${ten_sp_lazada}
     Lấy giá hàng hóa trên KV                                ${ma_sp_kv}
     should be equal as numbers        ${gia_cu}             ${gia_sp_kv}
+
+Thay đổi giá bán của hàng hóa trong bảng giá
+    [Arguments]    ${ten_bang_gia}    ${ma_sp}
+    ${gia_moi}                  generate random string      6   [NUMBERS]
+    set test variable           ${gia_moi}     ${gia_moi}
+    Changing price in price book thr API    ${ten_bang_gia}    ${ma_sp}    ${gia_moi}

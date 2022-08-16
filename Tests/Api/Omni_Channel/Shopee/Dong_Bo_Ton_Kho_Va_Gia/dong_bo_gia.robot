@@ -106,7 +106,7 @@ ${sp_shopee_2}              AUTOPriceSync2
     Mapping hàng hóa trên sàn                                               ${sp_shopee_1}         ${ma_sp_kv}
     Thay đổi giá bán theo VND trong bảng giá qua API                        AutoPricebook          20000      ${pricebook_id}
     Thêm mới hàng hóa vào bảng giá qua API                                  ${pricebook_id}        ${id_sp_KV}
-    Get thông tin bảng giá qua API                                          ${pricebook_id}        AUTOPriceSync
+    Get thông tin bảng giá qua API                                          ${pricebook_id}        ${ma_sp_kv}
     Get id hàng hóa trên shopee                                             ${sp_shopee_1}
     Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API       ${id_sp_shopee}
 
