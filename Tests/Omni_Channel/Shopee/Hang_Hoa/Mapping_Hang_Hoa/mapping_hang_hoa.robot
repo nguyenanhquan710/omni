@@ -45,7 +45,7 @@ ${button_them_lien_ket}                     //i[@class='fas fa-plus']
 #case sống chết
 ${ten_san_pham_tren_san_case1}              auto mapping hang hoa case 1 Sữa 887670
 ${ma_Sku_san_pham_tren_san_case1}           SP00909887670
-${ten_san_pham_tren_KV_case1}               Auto mapping hh case cho shopee
+${ten_san_pham_tren_KV_case1}               SP00909887670
 ${ma_san_pham_tren_KV_case1}                automaphhcase1_shopee
 #case system
 ${ten_sp_tren_san_2}                        SP Test 1 vs n Khăn ướt bb
@@ -175,7 +175,7 @@ ${ma_sp_tren_KV_2}                          Systemshopee478s4
 
 [Shopee] Tự động mapping hàng hoá nếu trùng SKU
     [Documentation]  -1 shop trên sàn có 1 Sp A trên sàn có SKU và 123 -SP B trên kv có mã hàng là 123  => TỰ ĐỘNG LIÊN KẾT SP A TRÊN SÀN A - B TRÊN KV
-    [Tags]    omni        KOL-1622   shopee    smoke    live   dev   quick    mapping
+    [Tags]    omni        KOL-1622   shopee    smoke    live   dev   mapping
     Đăng nhập quản lý trên Kiotviet                                     ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                            Shopee

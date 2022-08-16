@@ -10,7 +10,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
 
 *** Test Cases ***
 [Sendo] Đồng bộ tồn kho trên Sendo
-    [Tags]   KOL-1628  sendo   quick  system  smoke   live   api    inventory
+    [Tags]   KOL-1628  sendo system  smoke   live   api    inventory
     Lấy thông tin cấu hình thiết lập                                            sendo
     Bật đồng bộ tồn                                                             sendo
     Mapping hàng hóa trên sàn                                                   ${ma_sku_sendo_dong_bo_gia}     ${ma_sp_kv_dong_bo_gia}
@@ -19,7 +19,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Kiểm tra đồng bộ tồn kho trên Sendo thông qua API
 
 [Sendo] Kiểm tra đồng bộ tồn kho hàng hóa = cách thay đổi công thức đồng bộ số lượng bán
-   [Tags]   KOL-10317  sendo   quick  system     live   api    inventory
+   [Tags]   KOL-10317  sendo system     live   api    inventory
     Tạo đơn đặt hàng MHBH                                                        ${ma_sp_kv_dong_bo_gia}     3
     Lấy thông tin cấu hình thiết lập                                             sendo
     Bật đồng bộ tồn                                                              sendo     2
@@ -71,7 +71,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     [Documentation]     1: 1: Hàng hóa mã A1 là hàng combo trên KV
     ...                 2: Liên kết hàng hóa với hàng trùng mã trên sàn             3: Kiểm tra đồng bộ tồn kho hàng hóa
     ...                 -không đồng bộ tồn kho lên sàn với hàng combo            -Không có lịch sử thao tác đồng bộ
-    [Tags]     KOL-10320    sendo     quick        system    live    dev   api    inventory
+    [Tags]     KOL-10320    sendo         system    live    dev   api    inventory
     Tạo biến hàng hóa sàn và KV                                             SD0000001242           SD0000001242        KOL-10320 Sendo đồng bộ tồn kho với hàng combo
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                        ${sku_hh_san}
     Kiểm tra hàng hóa KV đã được tạo                                        TP01macombo10320                hàng thành phần sendo 01 combo10320
@@ -85,7 +85,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Kiểm tra không đồng bộ tồn KV lên sàn                                   ${ma_hh_KV}              ${sku_hh_san}
 
 [Sendo] Kiểm tra đồng bộ tồn kho hàng hóa khi tự động xóa liên kết khi hàng hóa thay đổi
-    [Tags]   KOL-10319   sendo        system    live    dev   api    inventory
+    [Tags]   KOL-10319   sendo    system    live    dev   api    inventory
     [Documentation]    Bật tự động xóa liên kết khi mã hàng thay đổi. Hàng hóa B1 KV đang liên kết với hàng hóa A1 trên sàn
        ...             Update mã hàng B1 thành B2 (hàng B2 là hàng trên sendo) cũng trùng với hàng hóa trên sàn Sendo
        ...             Expected Result: Tự động xóa mapping hàng hóa A1 với hàng B1 và mapping B1 với hàng A2 . Đồng bộ tồn kho lên sàn
@@ -106,7 +106,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Sendo             ${sku_sp_1}             ${ma_hh_KV}
     Kiểm tra hàng hóa đã mapping                                        ${sku_sp_1}             ${ma_hh_KV}
     # Update mã hàng ${ma_hh_KV} thành ${sku_sp_2} trùng với hàng hóa trên sàn Sendo
-    Cập nhật mã hàng hóa qua API                                        ${ma_hh_KV}       pro     ${sku_sp_2}     # SAU key này mã hh bị đổi từ  ${ma_hh_KV} -> ${sku_sp_2}
+    Cập nhật mã hàng hóa qua API                                        ${ma_hh_KV}         pro     ${sku_sp_2}     # SAU key này mã hh bị đổi từ  ${ma_hh_KV} -> ${sku_sp_2}
     # Tự động xóa mapping hàng hóa A1 với hàng C1, và mapping A1 với C1
     Kiểm tra hàng hóa đã tự động xóa mapping                            ${sku_sp_1}         ${sku_sp_2}
     Kiểm tra hàng hóa đã tự động mapping qua API                        ${sku_sp_2}         ${sku_sp_2}
@@ -116,6 +116,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Kiểm tra đồng bộ tồn kho trên Sendo thông qua API                   ${item_id}          ${ton_kho}
     Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi            sendo                    auto_delete_mapping_product=${False}
     [Teardown]     Cập nhật mã hàng hóa qua API                         ${sku_sp_2}       pro     ${ma_hh_KV}    # đổi lại mã hh
+
 *** Keywords ***
 Kiểm tra hàng hóa đã tự động xóa mapping
     [Arguments]    ${sku_sp_san}    ${ma_hh_kv}

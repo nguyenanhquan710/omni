@@ -169,7 +169,7 @@ ${ten_san_pham_KV_case_invoice}                     Auto oder erorr case nước
 [Shopee] Đồng bộ đơn hàng thành công qua danh sách lỗi
     [Documentation]    case1: Hàng hóa chưa được liên kết     expect: 1: Đơn hiển thị trong DS đơn lỗi
     ...    case2: liên kết hàng hoá với hàng trên KV      expect: đơn được đồng bộ thành công qua danh sách lỗi
-    [Tags]    omni  order     KOL-1673     shopee      quick    smoke
+    [Tags]    omni  order     KOL-1673     shopee      smoke
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     #case 1
     Đi đến 'Thiết lập cửa hàng'

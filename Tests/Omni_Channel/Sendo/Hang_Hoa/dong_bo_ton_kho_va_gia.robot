@@ -18,7 +18,7 @@ Test Teardown      Run keywords
 
 *** Test Cases ***
 [Sendo] Đồng bộ tồn kho trên Sendo
-    [Tags]    omni  KOL-1628  sendo   quick  system  smoke   live  inventory
+    [Tags]    omni  KOL-1628  sendo system  smoke   live  inventory
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Sendo
     Mở menu cập nhật kết nối sàn giao dịch                                  ${sendo_shop}
@@ -35,7 +35,7 @@ Test Teardown      Run keywords
     Kiểm tra đồng bộ tồn kho trên Sendo thông qua API
 
 [Sendo] Đồng bộ giá bán trên Sendo theo bảng giá chung
-    [Tags]    omni  KOL-1629   sendo     quick   system   smoke    live    price
+    [Tags]    omni  KOL-1629   sendo    system   smoke    live    price
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Sendo
     Mở menu cập nhật kết nối sàn giao dịch                                  ${sendo_shop}

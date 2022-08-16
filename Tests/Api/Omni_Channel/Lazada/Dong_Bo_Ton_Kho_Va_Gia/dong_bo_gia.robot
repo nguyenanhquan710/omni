@@ -11,7 +11,7 @@ ${ma_sp_kv}                   AUTOinventoryCaseLazada
 
 *** Test Cases ***
 [Lazada] Đồng bộ giá bán trên lazada theo bảng giá chung
-    [Tags]    KOL-1626    lazada   smoke   system   live    dev    quick  api    price
+    [Tags]    KOL-1626    lazada   smoke   system   live    dev  api    price
     Lấy thông tin cấu hình thiết lập            lazada
     Bật đồng bộ giá                             lazada
     Mapping hàng hóa trên sàn Lazada với sản phẩm KV          ${ma_sku_lazada}      ${ma_sp_kv}
@@ -20,7 +20,7 @@ ${ma_sp_kv}                   AUTOinventoryCaseLazada
     Kiểm tra đồng bộ giá trên Lazada thông qua API
 
 [Lazada] Thay đổi bảng giá đồng bộ trên lazada
-    [Tags]    KOL-7683     lazada     system    live   dev   quick   api    price
+    [Tags]    KOL-7683     lazada     system    live   dev  api    price
     Lấy id hàng hóa trên KV                                 ${ma_sp_kv}
     Lấy id bảng giá                                         AutoPricebook
     Xóa hàng hóa khỏi bảng giá qua API                      ${pricebook_id}      ${id_sp_kv}
@@ -34,7 +34,7 @@ ${ma_sp_kv}                   AUTOinventoryCaseLazada
     Kiểm tra đồng bộ giá trên Lazada thông qua API
 
 [Lazada] Thêm hàng hóa vào bảng giá thiết lập
-    [Tags]    KOL-7684    lazada     system    live   dev   quick   api     price
+    [Tags]    KOL-7684    lazada     system    live   dev  api     price
     Lấy id hàng hóa trên KV                                 ${ma_sp_kv}
     Lấy id bảng giá                                         AutoPricebook
     Xóa hàng hóa khỏi bảng giá qua API                      ${pricebook_id}       ${id_sp_kv}
@@ -48,7 +48,7 @@ ${ma_sp_kv}                   AUTOinventoryCaseLazada
     Kiểm tra đồng bộ giá trên Lazada thông qua API
 
 [Lazada] Xóa hàng hóa khỏi bảng giá thiết lập
-    [Tags]    KOL-7685    lazada     system    live   dev   quick   api     price
+    [Tags]    KOL-7685    lazada     system    live   dev  api     price
     Lấy id hàng hóa trên KV                                     ${ma_sp_kv}
     Lấy id bảng giá                                             AutoPricebook
     Lấy thông tin cấu hình thiết lập                            lazada
@@ -60,7 +60,7 @@ ${ma_sp_kv}                   AUTOinventoryCaseLazada
     Kiểm tra giá của hàng hóa không đồng bộ lên sàn lazada      ${lazada_shop}     ${ma_sku_lazada}
 
 [Lazada] Kiểm tra đồng bộ giá bán khi liên kết hàng hóa
-    [Tags]    KOL-10274    lazada     system    live   dev   quick   api     price
+    [Tags]    KOL-10274    lazada     system    live   dev  api     price
     Lấy id hàng hóa trên KV                                     ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập                            lazada
     Bật đồng bộ giá                                             lazada
@@ -68,7 +68,7 @@ ${ma_sp_kv}                   AUTOinventoryCaseLazada
     Kiểm tra đồng bộ giá khi vừa liên kết hàng hóa              ${lazada_shop}     ${ten_sp_lazada}      ${ma_sp_kv}
 
 [Lazada] Kiểm tra đồng bộ giá bán khi thay đổi bảng giá đồng bộ
-    [Tags]    KOL-10275    lazada     system    live   dev   quick   api     price
+    [Tags]    KOL-10275    lazada     system    live   dev  api     price
     Lấy id hàng hóa trên KV                                     ${ma_sp_kv}
     Lấy id bảng giá                                             AutoPricebook
     Thêm mới hàng hóa vào bảng giá qua API                      ${pricebook_id}       ${id_sp_kv}
@@ -82,10 +82,10 @@ ${ma_sp_kv}                   AUTOinventoryCaseLazada
     Kiểm tra đồng bộ giá trên Lazada thông qua API
 
 [Lazada] Kiểm tra đồng bộ giá bán khi import hàng hóa
-#    [Tags]    KOL-10276    lazada     system    live   dev   quick   api     price
+#    [Tags]    KOL-10276    lazada     system    live   dev  api     price
 
 [Lazada] Kiểm tra đồng bộ giá khi ngừng hoạt động bảng giá
-    [Tags]    KOL-10277    lazada     system    live   dev   quick   api     price
+    [Tags]    KOL-10277    lazada     system    live   dev  api     price
     Kiểm tra bảng giá đã được tạo                               lazada
     Lấy id hàng hóa trên KV                                     ${ma_sp_kv}
     Lấy id bảng giá                                             lazada
@@ -100,7 +100,7 @@ ${ma_sp_kv}                   AUTOinventoryCaseLazada
     [Teardown]   run keyword   Active hoạt động bảng giá        lazada
 
 [Lazada] Kiểm tra đồng bộ giá khi update giá tại "Thiết lập giá"
-    [Tags]    KOL-10278    lazada     system    live   dev   quick   api     price
+    [Tags]    KOL-10278    lazada     system    live   dev  api     price
     Lấy id hàng hóa trên KV                                     ${ma_sp_kv}
     Lấy id bảng giá                                             AutoPricebook
     Thêm mới hàng hóa vào bảng giá qua API                      ${pricebook_id}       ${id_sp_kv}
@@ -112,7 +112,7 @@ ${ma_sp_kv}                   AUTOinventoryCaseLazada
     Kiểm tra đồng bộ giá trên Lazada thông qua API
 
 [Lazada] Kiểm tra đồng bộ giá khi tắt tính năng đồng bộ giá
-    [Tags]    KOL-10279    lazada     system    live   dev   quick   api     price
+    [Tags]    KOL-10279    lazada     system    live   dev  api     price
     Lấy id hàng hóa trên KV                                     ${ma_sp_kv}
     Lấy id bảng giá                                             AutoPricebook
     Thêm mới hàng hóa vào bảng giá qua API                      ${pricebook_id}       ${id_sp_kv}
@@ -125,7 +125,7 @@ ${ma_sp_kv}                   AUTOinventoryCaseLazada
     Kiểm tra giá của hàng hóa không đồng bộ lên sàn lazada      ${lazada_shop}        ${ma_sku_lazada}
 
 [Lazada] Kiểm tra đồng bộ giá bán khi bảng giá bị xóa
-    [Tags]    KOL-10280    lazada     system    live   dev   quick   api     price
+    [Tags]    KOL-10280    lazada     system    live   dev  api     price
     Kiểm tra bảng giá đã được tạo                               lazada
     Lấy id hàng hóa trên KV                                     ${ma_sp_kv}
     Lấy id bảng giá                                             lazada
