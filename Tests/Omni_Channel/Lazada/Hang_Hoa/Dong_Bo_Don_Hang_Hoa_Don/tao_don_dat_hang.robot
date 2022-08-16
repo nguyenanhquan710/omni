@@ -71,7 +71,7 @@ Test Setup         Check test run condition
     [Teardown]    close all browsers
 
 [Lazada] Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái canceled
-    [Tags]    omni   order   KOL-1705    lazada    quick     dev    system
+    [Tags]    omni   order   KOL-1705    lazada     dev    system
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada

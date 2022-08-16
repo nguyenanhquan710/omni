@@ -17,16 +17,15 @@ ${ma_sp_B_tren_KV_2}                   automaphhcase1vsNSKU1234
 *** Test Cases ***
 [Shopee] Tự động mapping hàng hoá nếu trùng SKU
     [Documentation]  -1 shop trên sàn có 1 Sp A trên sàn có SKU và 123 -SP B trên kv có mã hàng là 123  => TỰ ĐỘNG LIÊN KẾT SP A TRÊN SÀN A - B TRÊN KV
-    [Tags]    KOL-1622   shopee    smoke    live   dev   quick   api   mapping
-    [Setup]    Kiểm tra hàng hóa KV đã được tạo                     ${ma_sp_kv_mapping_hang_hoa}         ${ma_sp_kv_mapping_hang_hoa}
+    [Tags]    KOL-1622   shopee    smoke    live   dev  api   mapping
     Lấy thông tin cấu hình thiết lập                                shopee
-    Tùy chỉnh đồng bộ mapping hàng hóa                              Shopee              auto_mapping_product=${False}
-    Xóa mapping hàng hóa
+    Xoá hàng hoá KV qua API                                         ${ma_sp_kv_mapping_hang_hoa}
+    Tạo hàng hoá KV trên trang Danh mục qua API                     ${ma_sp_kv_mapping_hang_hoa}     ${ma_sp_kv_mapping_hang_hoa}    auto_test     10000      5000      10
     Tùy chỉnh đồng bộ mapping hàng hóa                              Shopee              auto_mapping_product=${True}
     Kiểm tra hàng hóa đã đồng bộ qua API                            ${ma_sp_kv_mapping_hang_hoa}
 
 [Shopee] Xoá hàng hoá KV có liên kết với sàn TMĐT
-    [Tags]    KOL-2048     shopee   system    live    dev    quick   api    mapping
+    [Tags]    KOL-2048     shopee   system    live    dev   api    mapping
     [Setup]    Kiểm tra hàng hóa KV đã được tạo          auto2048APISHOPEE     HH KV Shopee 2048 Xóa hh KV có lk sàn
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                                        ${sku_sp_san_2048}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee                                ${sku_sp_san_2048}    auto2048APISHOPEE
@@ -35,7 +34,7 @@ ${ma_sp_B_tren_KV_2}                   automaphhcase1vsNSKU1234
     [Teardown]     run keyword and ignore error    delete product thr api                   auto2048APISHOPEE
 
 [Shopee] Thêm hàng hoá trên popup Danh sách hàng liên kết
-    [Tags]       KOL-2050       shopee   system    live    dev    quick   api    mapping
+    [Tags]       KOL-2050       shopee   system    live    dev   api    mapping
     [Setup]    run keyword and ignore error             Delete product thr API              AT2050themHH02shopee
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                                        SP9555559057
     Tạo hàng hoá KV trên trang Danh mục qua API                                             AT2050themHH02shopee      HH KV shopee 2050 thêm HH trên pp DSLK    auto_test   66000    50000    9000
@@ -47,7 +46,7 @@ ${ma_sp_B_tren_KV_2}                   automaphhcase1vsNSKU1234
                     ...      Kết nối thêm sản phẩm Y (trên KV) tới sản phẩm X (trên sàn)
                     ...     EXPECT: Kết nối được sản phẩm X -> Y, sản phẩm X có 2 kết nối với sản phẩm KV
 
-#    [Tags]       KOL-2051       shopee   system    live    dev    quick   api    mapping
+#    [Tags]       KOL-2051       shopee   system    live    dev   api    mapping
     Kiểm tra hàng hóa KV đã được tạo                                    AT20511vsNshopee     HH KV Shopee 2051 LK 1 vs N 4784 lần 1
     Kiểm tra hàng hóa KV đã được tạo                                    AT20511vsNlan2222     HH KV Shopee 2051 LK 1 vs N 4784 AT20511vsNlan2222
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee            SP9555561119         AT20511vsNshopee
@@ -58,10 +57,9 @@ ${ma_sp_B_tren_KV_2}                   automaphhcase1vsNSKU1234
     [Documentation]    1: 1: Hàng A trên KV liên kết với 10 hàng trên sàn           2: Xóa hàng A trên KV
                 ...     Do TC auto có hạn chỉ check liên kết 1 -3
                 ...    1: Tự động ngắt kết nối giữa hàng A với tất cả các hàng trên sàn
-    [Tags]    omni    KOL-2053     shopee    live   dev   api    system    mapping
+    [Tags]    KOL-2053     shopee    live   dev   api    system    mapping
     Tạo sản phẩm trên KV để xoá hàng hoá qua API
     Lấy thông tin cấu hình thiết lập                                            shopee
-    Tùy chỉnh đồng bộ mapping hàng hóa                                          Shopee              auto_mapping_product=${False}
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                            ${sku_sp_san_A1}
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                            ${sku_sp_san_A2}
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                            ${sku_sp_san_A3}
@@ -77,16 +75,13 @@ ${ma_sp_B_tren_KV_2}                   automaphhcase1vsNSKU1234
     [Documentation]    1: 1: Tắt tự động mapping nếu trùng SKU, Trong ds hàng liên kết có 3 sp có SKU trùng với mã hàng trên KV
                 ...
                 ...    Expect: 1: 1: Hệ thống không tự động mapping những sản phẩm trên sàn có SKU trùng mã hàng trên KV .
-    [Tags]    omni    KOL-2052   shopee    live   dev   api    system    mapping
+    [Tags]      KOL-2052   shopee    live   dev   api    system    mapping
     [Setup]     run keyword and ignore error     Delete product thr API      shopee1vsnSKU1234
     Lấy thông tin cấu hình thiết lập                                            shopee
-    Tùy chỉnh đồng bộ mapping hàng hóa                                          Shopee              auto_mapping_product=${False}
     Tạo hàng hoá KV trên trang Danh mục qua API                                 shopee1vsnSKU1234    sản phẩm test trùng sku    auto_test   66000    50000    9000
-    Kiểm tra hh KV đã bị xóa với hàng trên sàn tại danh sách hàng liên kết      shopee1vsnSKU1234       shopee1vsnSKU1234
     Lấy thông tin cấu hình thiết lập                                            shopee
     Tùy chỉnh đồng bộ mapping hàng hóa                                          Shopee              auto_mapping_product=${True}
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết              shopee1vsnSKU1234       shopee1vsnSKU1234
-    Xoá hàng hoá KV qua API                                                     shopee1vsnSKU1234
 
 *** Keywords ***
 Check liên kết 1 - N giữa SP sàn và KV

@@ -53,7 +53,7 @@ Test Setup            Check test run condition
     ...     AND     close all browsers
 
 [Tiki] Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - shipping - successful_delivery -complete
-    [Tags]    omni   order    tiki    quick     KOL-1821     system      dev
+    [Tags]    omni   order    tiki     KOL-1821     system      dev
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
@@ -95,7 +95,7 @@ Test Setup            Check test run condition
     ...     AND     close all browsers
 
 [Tiki] Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - shipping - returned
-    [Tags]    omni   order    tiki    quick     KOL-1822     system      dev
+    [Tags]    omni   order    tiki     KOL-1822     system      dev
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
