@@ -148,7 +148,7 @@ Get BearerToken as suite variable
 Lấy bearer token khi login
     ${data}         Catenate    {"model":{"UserName":"${USER_ADMIN}","Password":"${USER_PASSWORD}","LatestBranchId":${BRANCH_ID}},"IsManageSide":true,"FingerPrintKey":"c703ff02ce837f9352ad02c321c14f3a_Chrome_Desktop_Máy "}
     ${headers}      Create Dictionary    content-type=application/json;charset=utf-8   retailer=${RETAILER_NAME}   BranchId=${BRANCH_ID}
-    Create Session    api  ${API_REQUEST_URL}  verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    api  ${API_URL}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}     Post Request   api  /api/account/login?quan-ly=true    data=${data}     headers=${headers}
     Log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
