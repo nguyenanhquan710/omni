@@ -123,8 +123,6 @@ ${ma_Sku_sp_san}      AUTOinventoryCase
     Kiểm tra không đồng bộ giá lên sàn tiktok qua API              ${tiktok_shop}       ${ma_Sku_sp_san}
     Kiểm tra Lịch sử thao tác đồng bộ         Đồng bộ thông tin giá bán hàng hóa KHÔNG thành công: Tiktok shop: ${tiktok_shop}, Bảng giá bán không hợp lệ
 
-
-
 *** Keywords ***
 Login qua API
     Get BearerToken as suite variable    admin
