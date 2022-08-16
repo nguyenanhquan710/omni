@@ -2502,7 +2502,10 @@ Lấy thông tin đặt hàng nhập qua API
 
 Lấy id hàng hóa trên KV
     [Arguments]    ${input_product}
-    ${id_sp_KV}   Get product id thr API      ${input_product}
+    ${resp1}   Get product kv Info thr API    ${input_product}
+    ${id_sp_KV}        Get Value From Json    ${resp1.json()}   $..Data[?(@.Code=="${input_product}")].Id
+    ${id_sp_KV}    set variable if      ${id_sp_KV}      ${id_sp_KV}[0]     0
+    run keyword if     '${id_sp_KV}'=='0'    fail    Không có ID sản phẩm
     set test variable    ${id_sp_KV}    ${id_sp_KV}
 
 Lấy giá hàng hóa trên KV
