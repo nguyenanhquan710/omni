@@ -88,8 +88,8 @@ ${ten_nhom}           auto_test
     Lấy thông tin tồn kho hh KV                                         ${sku_sp_2}
     Lấy item id của sản phẩm                                            ${lazada_shop}       ${sku_sp_2}
     Kiểm tra đồng bộ tồn kho trên Lazada thông qua API                  ${item_id}      ${ton_kho}
-    Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi            lazada                    auto_delete_mapping_product=${False}
-    [Teardown]     Cập nhật mã hàng hóa qua API                         ${sku_sp_2}       pro     ${ma_hh_KV}    # đổi lại mã hh
+    [Teardown]     run keywords      Cập nhật mã hàng hóa qua API       ${sku_sp_2}       pro     ${ma_hh_KV}    # đổi lại mã hh
+    ...     AND    Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi             lazada                    auto_delete_mapping_product=${False}
 
 [Lazada] Kiểm tra đồng bộ tồn kho với hàng dịch vụ
     [Documentation]     1: Hàng hóa mã B1 là hàng dịch vụ  trên KV
@@ -139,8 +139,8 @@ ${ten_nhom}           auto_test
     Update product thr API                              none  	${ma_hh_KV}     none          ${gia_moi}   444      branch_name=Chi nhánh A
     Kiểm tra Lịch sử đồng bộ                            Đồng bộ thông tin giá bán hàng hóa: Lazada shop: ${lazada_shop}, Bảng giá bán: - ${ma_hh_KV} thành công: Giá bán: ${gia_moi_kv}
     Lấy item id của sản phẩm                            ${lazada_shop}          ${ma_sp_kv}
-    Kiểm tra đồng bộ giá trên Lazada thông qua API                              ${item_id}          ${gia_moi}
     Kiểm tra không đồng bộ tồn KV lên sàn               ${ma_hh_KV}             ${sku_hh_san}    branch_name=Chi nhánh A
+    Kiểm tra đồng bộ giá trên Lazada thông qua API                              ${item_id}          ${gia_moi}
 
 *** Keywords ***
 Kiểm tra hàng hóa đã tự động mapping qua API
