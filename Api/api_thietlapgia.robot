@@ -361,12 +361,6 @@ Active hoạt động bảng giá
     Should Be Equal As Strings    ${resp1.status_code}    200
     Log to Console    ${resp1.json()}
 
-Thay đổi giá bán của hàng hóa trong bảng giá
-    [Arguments]    ${ten_bang_gia}    ${ma_sp}
-    ${gia_moi}                  generate random string      6   [NUMBERS]
-    set test variable           ${gia_moi}     ${gia_moi}
-    Changing price in price book thr API    ${ten_bang_gia}    ${ma_sp}    ${gia_moi}
-
 Xóa bảng giá qua API
     [Arguments]    ${name}
     Delete price book thr API   ${name}
