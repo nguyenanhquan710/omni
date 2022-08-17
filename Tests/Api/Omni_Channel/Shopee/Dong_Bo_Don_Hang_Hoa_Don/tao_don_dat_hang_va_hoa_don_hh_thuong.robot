@@ -13,7 +13,7 @@ Suite Setup        Login qua API
 
 *** Test Cases ***
 [Shopee] Tạo hóa đơn cho hàng hóa thường có trạng thái COMPLETED - LOGISTICS_DELIVERY_DONE
-    [Tags]    KOL-1647   shopee   smoke   dev   system   api   order
+#    [Tags]    KOL-1647   shopee   smoke   dev   system   api   order
     Lấy thông tin cấu hình thiết lập                                shopee
     Bật đồng đơn hàng                                               shopee
     Mapping hàng hóa trên sàn                                       ${item_id[0]}  ${ma_hang_tren_kv[0]}
@@ -28,7 +28,44 @@ Suite Setup        Login qua API
     Thay đổi trạng thái hóa đơn                                     ${shopee_shop}   ${ma_dh}       COMPLETED           LOGISTICS_DELIVERY_DONE
     Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd}        Giao thành công
 
+[Shopee] Tạo đơn đặt hàng cho hàng hóa thường
+    [Tags]      KOL-1646   shopee   smoke   dev   system   api   order
+    Lấy thông tin cấu hình thiết lập                                shopee
+    Bật đồng đơn hàng                                               shopee
+    Tạo biến hàng hóa sàn và KV                                     SP003563                    KOL1646OrderShopee     KOL-1646 Tạo đơn đặt hàng thường shopee
+    Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
+    Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
+    Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           98000
+    Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}                 ${ten_hh_KV}
+    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                              ${sku_hh_san}    ${ma_hh_KV}
+    Tạo đơn đặt hàng trên sàn shopee                                     ${shopee_shop}     ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}
+    Tạo thông tin giao hàng        ${shopee_shop}     ${ma_dh}
+    Call shopee webhook create order        ${ma_dh}    READY_TO_SHIP
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
 *** Keywords ***
+Tạo list biến đầu vào cho đơn hàng
+    [Documentation]     Key này sẽ tạo cho ta 1 list gồm các giá trị truyền vào: ví dụ list1 = {1, 4, 8, d, f} để tạo biến cho toàn TC
+    [Arguments]     ${ten_list}    @{gia_tri}
+    ${list1}     create list     @{gia_tri}
+    set test variable    ${${ten_list}}     ${list1}
+
+Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết
+    [Documentation]     Cho phép check case trùng SKU và ko trùng SKU
+    [Arguments]    ${sku_sp_san}    ${ma_hh_KV}
+    ${resp}    API GET thông tin hàng hóa trên sàn Shopee           ${shopee_shop}        ${sku_sp_san}
+    ${check}    run keyword and return status      should contain              ${resp.text}         KvProductSku":"${ma_hh_kv}"
+    run keyword if     	'${check}' == 'False'     run keyword and ignore error     Xóa mapping HH Shopee bằng sản phẩm trên sàn      ${shopee_shop}    ${sku_sp_san}
+    run keyword if     	'${check}' == 'False'     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee      ${sku_sp_san}    ${ma_hh_KV}
+
+Tạo biến hàng hóa sàn và KV
+    [Arguments]     ${sku_hh_san}    ${ma_hh_KV}    ${ten_hh_KV}    ${ten_bien_sku}=sku_hh_san    ${ten_sp_san}=ten_hh_san
+    set test variable     ${${ten_bien_sku}}    ${sku_hh_san}
+    ${resp}    API GET thông tin hàng hóa trên sàn Shopee     ${shopee_shop}    ${sku_hh_san}
+    ${ten_hh_san}    get value from json     ${resp.json()}     $.Data..ItemName
+    set test variable     ${${ten_hh_san}}     ${ten_hh_san}[0]
+    set test variable     ${ma_hh_KV}    ${ma_hh_KV}
+    set test variable     ${ten_hh_KV}    ${ten_hh_KV}
+
 Login qua API
     Get BearerToken as suite variable    admin
     ${channel_id}   ${identity_id}    Get shopee channel id and identitykey id thr API      ${shopee_shop}
@@ -61,7 +98,6 @@ Tạo đơn đặt hàng trên sàn shopee
     set test variable   ${dia_chi}      ${dia_chi}
     set test variable   ${phuong_xa}    ${phuong_xa}
     log to console     Check mã đơn hàng ${ma_dh_kv}
-    Call shopee webhook create order    ${get_ma_dh_shopee}    READY_TO_SHIP
 
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
