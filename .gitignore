@@ -1,0 +1,6 @@
+.idea/
+*.pyc
+Results/
+.pabotsuitenames
+Results1/
+Common/Lib/Drivers/Windows/chromedriver
