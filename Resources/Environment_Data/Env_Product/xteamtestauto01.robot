@@ -3,8 +3,8 @@ ${browser}                  headlesschrome
 ${web_url}                  https://xteamtestauto01.kiotviet.vn/man/#/
 ${retry}                    5
 ${retry_interval}           25s
-${timeout}                  12
-${max_retries}              6
+${timeout}                  20
+${max_retries}              3
 
 #KV
 ${account}                  admin
