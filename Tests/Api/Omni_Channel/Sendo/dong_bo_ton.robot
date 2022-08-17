@@ -89,6 +89,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     [Documentation]    Bật tự động xóa liên kết khi mã hàng thay đổi. Hàng hóa B1 KV đang liên kết với hàng hóa A1 trên sàn
        ...             Update mã hàng B1 thành B2 (hàng B2 là hàng trên sendo) cũng trùng với hàng hóa trên sàn Sendo
        ...             Expected Result: Tự động xóa mapping hàng hóa A1 với hàng B1 và mapping B1 với hàng A2 . Đồng bộ tồn kho lên sàn
+    [Setup]     run keyword and ignore error      Cập nhật mã hàng hóa qua API                         5901761958836       pro     KOL10319xlkhh
     Tạo biến hàng hóa sàn và KV                                         5907609330789            KOL10319xlkhh    KOL-10319 sendo đồng bộ tồn khi thay đổi sku
                                                                         ...                     ten_bien_sku=sku_sp_1     ten_sp_san=ten_hh_san_1
     Tạo biến hàng hóa sàn và KV                                         5901761958836            KOL10319xlkhh     KOL-10319 sendo đồng bộ tồn khi thay đổi sku
@@ -114,8 +115,8 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Lấy thông tin tồn kho hh KV                                         ${sku_sp_2}
     Lấy item id của sản phẩm                                            ${sendo_shop}       ${sku_sp_2}
     Kiểm tra đồng bộ tồn kho trên Sendo thông qua API                   ${item_id}          ${ton_kho}
-    [Teardown]     run keywords     Cập nhật mã hàng hóa qua API                         ${sku_sp_2}       pro     ${ma_hh_KV}    # đổi lại mã hh
-    ...            AND    Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi            sendo                    auto_delete_mapping_product=${False}
+    [Teardown]     run keywords     Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi            sendo                    auto_delete_mapping_product=${False}
+        ...            AND    Cập nhật mã hàng hóa qua API                         ${sku_sp_2}       pro     ${ma_hh_KV}    # đổi lại mã hh
 
 *** Keywords ***
 Kiểm tra hàng hóa đã tự động xóa mapping
