@@ -67,7 +67,7 @@ Test Setup            Check test run condition
     ...     AND    close all browsers
 
 [Lazada] Tạo hoá đơn trên KV với sản phẩm thường trạng thái ready_to_ship - shipped - delivered
-    [Tags]    omni   order   KOL-1708    lazada    quick      system    dev
+    [Tags]    omni   order   KOL-1708    lazada      system    dev
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
@@ -100,7 +100,7 @@ Test Setup            Check test run condition
     ...     AND    close all browsers
 
 [Lazada] Tạo hoá đơn ready_to_ship - shipped - shipped_back_success
-    [Tags]    omni   order   KOL-1709    lazada    quick     # system    dev
+    [Tags]    omni   order   KOL-1709    lazada     # system    dev
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
@@ -134,7 +134,7 @@ Test Setup            Check test run condition
     ...     AND    close all browsers
 
 [Lazada] Tạo hoá đơn ready_to_ship - shipped- failed_delivery
-    [Tags]    omni   order   KOL-1710  lazada    quick      system    dev
+    [Tags]    omni   order   KOL-1710  lazada      system    dev
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada

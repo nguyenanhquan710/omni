@@ -25,7 +25,7 @@ ${ma_sp_tren_KV_2}                          SystemSendo 478d44sg
 *** Test Cases ***
 [Sendo] Tự động mapping hàng hoá nếu trùng SKU
     [Documentation]  -1 shop trên sàn có 1 Sp A trên sàn có SKU và 123 -SP B trên kv có mã hàng là 123  => TỰ ĐỘNG LIÊN KẾT SP A TRÊN SÀN A - B TRÊN KV
-    [Tags]    omni   mapping   KOL-1630   sendo    smoke    quick     live    dev
+    [Tags]    omni   mapping   KOL-1630   sendo    smoke     live    dev
     Login qua API
     Lấy thông tin cấu hình thiết lập                                        sendo
     Tùy chỉnh đồng bộ mapping hàng hóa                                      sendo              auto_mapping_product=${False}

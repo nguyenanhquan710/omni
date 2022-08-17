@@ -17,7 +17,7 @@ Test Teardown      Run keywords
 
 *** Test Cases ***
 [Lazada] Đồng bộ tồn kho trên Lazada
-    [Tags]    omni    KOL-1625    lazada     quick     smoke  system  live    dev   inventory
+    [Tags]    omni    KOL-1625    lazada      smoke  system  live    dev   inventory
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
     Mở menu cập nhật kết nối sàn giao dịch                                  ${lazada_shop}
@@ -34,7 +34,7 @@ Test Teardown      Run keywords
     Kiểm tra đồng bộ tồn kho trên Lazada thông qua API
 
 [Lazada] Đồng bộ giá bán trên Lazada theo bảng giá chung
-    [Tags]    omni    KOL-1626  lazada    smoke   quick   system  live    dev   price
+    [Tags]    omni    KOL-1626  lazada    smoke  system  live    dev   price
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Lazada
     Mở menu cập nhật kết nối sàn giao dịch                                  ${lazada_shop}

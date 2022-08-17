@@ -20,7 +20,7 @@ ${ten_nhom}           auto_test
 
 *** Test Cases ***
 [Lazada] Đồng bộ tồn kho trên Lazada
-    [Tags]   KOL-1625    lazada     quick     smoke    system    live    dev   api    inventory
+    [Tags]   KOL-1625    lazada      smoke    system    live    dev   api    inventory
     [Setup]    Kiểm tra hàng hóa KV đã được tạo           ${ma_sp_kv}         ${ten_sp_kv}
     Lấy thông tin cấu hình thiết lập            lazada
     Bật đồng bộ tồn                             lazada
@@ -63,23 +63,25 @@ ${ten_nhom}           auto_test
     [Documentation]    Bật tự động xóa liên kết khi mã hàng thay đổi. Hàng hóa B1 KV đang liên kết với hàng hóa A1 trên sàn
        ...             Update mã hàng B1 thành B2 (hàng B2 là hàng trên lazada) cũng trùng với hàng hóa trên sàn lazada
        ...             Expected Result: Tự động xóa mapping hàng hóa A1 với hàng B1 và mapping B1 với hàng A2 . Đồng bộ tồn kho lên sàn
+    [Setup]      run keyword and ignore error                           Cập nhật mã hàng hóa qua API       GHDT0011       pro     lazadaKOL10269xlkhh
     Tạo biến hàng hóa sàn và KV                                         222222222            lazadaKOL10269xlkhh    KOL-10269 lazada đồng bộ tồn khi thay đổi sku
                                                                         ...                     ten_bien_sku=sku_sp_1     ten_sp_san=ten_hh_san_1
-    Tạo biến hàng hóa sàn và KV                                         AUTOLazadaMapping            lazadaKOL10269xlkhh     KOL-10269 lazada đồng bộ tồn khi thay đổi sku
+    Tạo biến hàng hóa sàn và KV                                         GHDT0011            lazadaKOL10269xlkhh     KOL-10269 lazada đồng bộ tồn khi thay đổi sku
                                                                         ...                      ten_bien_sku=sku_sp_2     ten_sp_san=ten_hh_san_2
     Kiểm tra hàng hóa KV đã được tạo                                    ${ma_hh_KV}         ${ten_hh_KV}
     Lấy thông tin cấu hình thiết lập                                    lazada
     Bật đồng bộ tồn                                                     lazada
     Lấy thông tin cấu hình thiết lập                                    lazada
-    Tùy chỉnh đồng bộ mapping hàng hóa                                  lazada                    auto_mapping_product=${True}
     #Bật tự động xóa liên kết khi mã hàng thay đổi
     Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi            lazada                    auto_delete_mapping_product=${True}
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                    ${sku_sp_1}
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                    ${sku_sp_2}
     # st1: Hàng hóa KV B1  đang liên kết với hàng hóa A1 trên sàn
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada            ${sku_sp_1}             ${ma_hh_KV}
-    Kiểm tra hàng hóa đã tự động mapping qua API                                        ${sku_sp_1}             ${ma_hh_KV}
+    Kiểm tra hàng hóa đã tự động mapping qua API                        ${sku_sp_1}             ${ma_hh_KV}
     # Update mã hàng ${ma_hh_KV} thành ${sku_sp_2} trùng với hàng hóa trên sàn lazada
+    Lấy thông tin cấu hình thiết lập                                    lazada
+    Tùy chỉnh đồng bộ mapping hàng hóa                                  lazada                    auto_mapping_product=${True}
     Cập nhật mã hàng hóa qua API                                        ${ma_hh_KV}       pro     ${sku_sp_2}     # SAU key này mã hh bị đổi từ  ${ma_hh_KV} -> ${sku_sp_2}
     # Tự động xóa mapping hàng hóa A1 với hàng C1, và mapping A1 với C1
     Kiểm tra hàng hóa đã tự động xóa mapping                            ${sku_sp_1}         ${sku_sp_2}
@@ -87,9 +89,9 @@ ${ten_nhom}           auto_test
     #  Đồng bộ tồn kho lên sàn
     Lấy thông tin tồn kho hh KV                                         ${sku_sp_2}
     Lấy item id của sản phẩm                                            ${lazada_shop}       ${sku_sp_2}
-    Kiểm tra đồng bộ tồn kho trên Lazada thông qua API                  ${item_id}      ${ton_kho}
-    [Teardown]     run keywords      Cập nhật mã hàng hóa qua API       ${sku_sp_2}       pro     ${ma_hh_KV}    # đổi lại mã hh
-    ...     AND    Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi             lazada                    auto_delete_mapping_product=${False}
+    Kiểm tra đồng bộ tồn kho trên Lazada thông qua API                  GHDT0011      ${ton_kho}
+    [Teardown]     run keywords      Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi             lazada                    auto_delete_mapping_product=${False}
+    ...     AND    Cập nhật mã hàng hóa qua API       ${sku_sp_2}       pro     ${ma_hh_KV}    # đổi lại mã hh
 
 [Lazada] Kiểm tra đồng bộ tồn kho với hàng dịch vụ
     [Documentation]     1: Hàng hóa mã B1 là hàng dịch vụ  trên KV
@@ -140,8 +142,7 @@ ${ten_nhom}           auto_test
     Kiểm tra Lịch sử đồng bộ                            Đồng bộ thông tin giá bán hàng hóa: Lazada shop: ${lazada_shop}, Bảng giá bán: - ${ma_hh_KV} thành công: Giá bán: ${gia_moi_kv}
     Lấy item id của sản phẩm                            ${lazada_shop}          ${ma_sp_kv}
     Kiểm tra không đồng bộ tồn KV lên sàn               ${ma_hh_KV}             ${sku_hh_san}    branch_name=Chi nhánh A
-    Kiểm tra đồng bộ giá trên Lazada thông qua API                              ${item_id}          ${gia_moi}
-
+    Kiểm tra đồng bộ giá trên Lazada thông qua API                              ${sku_hh_san}          ${gia_moi}
 *** Keywords ***
 Kiểm tra hàng hóa đã tự động mapping qua API
     [Arguments]    ${sku_sp_san}     ${ma_hh_kv}
@@ -259,31 +260,35 @@ Thay đổi tồn của sản phẩm
 
 Lấy item id của sản phẩm
     [Arguments]    ${lazada_shop}   ${ma_sp_kv}
-    ${item_id}  ${parent_item_id}  ${item_sku}  Get item id and parent item id in Lazada by kv product name     ${lazada_shop}   ${ma_sp_kv}
+    ${item_id}      ${parent_item_id}         Get item id and parent item id in Lazada by kv product sku     ${lazada_shop}   ${ma_sp_kv}
     set test variable    ${item_id}             ${item_id}
     set test variable    ${parent_item_id}      ${parent_item_id}
-    set test variable    ${item_sku}            ${item_sku}
-    [Return]    ${item_id}     ${item_sku}
+    [Return]    ${item_id}
 
 Kiểm tra đồng bộ tồn kho trên Lazada thông qua API
-    [Arguments]     ${item_id}    ${ton}
-    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ tồn kho trên Lazada     ${item_id}    ${ton}
+    [Arguments]     ${ma_sku_san}    ${ton}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ tồn kho trên Lazada     ${ma_sku_san}    ${ton}
 
 Kiểm tra đồng bộ tồn kho trên Lazada
-    [Arguments]     ${item_id}    ${ton}
-    ${item_id}  ${parent_item_id}   Get item id and parent item id in Lazada by kv product sku     ${lazada_shop}    ${item_id}
-    ${response}     Get item information via Lazada api     ${parent_item_id}   ${item_id}
+    [Arguments]     ${ma_sku_san}    ${ton}
+    ${res}     api_lazada.API GET thông tin hàng hóa trên sàn Lazada      ${lazada_shop}    ${ma_sku_san}
+    ${item_id}      get value from json     ${res.json()}     $.Data..ItemId
+    ${parent_item_id}    get value from json     ${res.json()}    $.Data..ParentItemId
+    ${response}     Get item information via Lazada api     ${parent_item_id}[0]   ${item_id}[0]
     log    ${response.json()['data']['skus'][0]['quantity']}
     should be equal as numbers     ${response.json()['data']['skus'][0]['quantity']}    ${ton}
 
 Kiểm tra đồng bộ giá trên Lazada thông qua API
-    [Arguments]     ${item_id}    ${gia_moi}
+    [Arguments]     ${ma_sku_san}    ${gia_moi}
     ${retry}    evaluate    ${retry}+1
-    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ giá trên Lazada    ${item_id}    ${gia_moi}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ giá trên Lazada    ${ma_sku_san}    ${gia_moi}
 
 Kiểm tra đồng bộ giá trên Lazada
-    [Arguments]     ${item_id}     ${gia_moi}
-    ${response}     Get item information via lazada api     ${parent_item_id}   ${item_id}
+    [Arguments]     ${ma_sku_san}     ${gia_moi}
+    ${res}     api_lazada.API GET thông tin hàng hóa trên sàn Lazada      ${lazada_shop}    ${ma_sku_san}
+    ${item_id}      get value from json     ${res.json()}     $.Data..ItemId
+    ${parent_item_id}    get value from json     ${res.json()}    $.Data..ParentItemId
+    ${response}     Get item information via lazada api     ${parent_item_id}[0]   ${item_id}[0]
     log    ${response.json()}
     should be equal as numbers     ${response.json()['data']['skus'][0]['price']}  ${gia_moi}
 

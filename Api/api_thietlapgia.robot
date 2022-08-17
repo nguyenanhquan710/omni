@@ -288,7 +288,7 @@ Thêm mới hàng hóa vào bảng giá qua API
     run keyword and ignore error       wait until keyword succeeds    2x    5s      Xóa hàng hóa khỏi bảng giá qua API         ${id_bang_gia}      ${id_hang_hoa}
     ${body}     set variable    { "ProductId": ${id_hang_hoa}, "PriceBookIds": [ ${id_bang_gia} ] }
     ${headers}     Create Dictionary    branchid=${BRANCH_ID}   retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json
-    Create Session    API    ${API_REQUEST_URL}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    API    ${API_URL}   verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    Post Request    API   /pricebook/addItemsIntoPricebookDetails   data=${body}    headers=${headers}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -307,7 +307,7 @@ Xóa hàng hóa khỏi bảng giá qua API
 Get thông tin bảng giá qua API
     [Arguments]    ${id_bang_gia}       ${ten_hang_hoa}
     ${headers}     Create Dictionary    branchid=${BRANCH_ID}   retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json
-    Create Session    API    ${API_REQUEST_URL}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    API    ${API_URL}   verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    Get Request    API   /pricebook/getlistitems?PriceBookIds=${id_bang_gia}&%24inlinecount=allpages&%24top=10    headers=${headers}
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200
