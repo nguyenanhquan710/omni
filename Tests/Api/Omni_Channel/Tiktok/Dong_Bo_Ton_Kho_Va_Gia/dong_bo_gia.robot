@@ -25,11 +25,7 @@ ${ma_Sku_sp_san}      AUTOinventoryCase
     Kiểm tra đồng bộ giá trên tiktok thông qua API                 ${tiktok_shop}      ${gia_sp_kv}    ${ma_Sku_sp_san}
 
 [Tiktok] Kiểm tra đồng bộ giá bán khi thay đổi bảng giá đồng bộ
-<<<<<<< HEAD
     [Tags]      KOL-11406    tiktok      system   live    dev    quick  api    price
-=======
-    #[Tags]      KOL-11406    tiktok      system   live    dev  api    price
->>>>>>> develop
     [Documentation]   1.Chọn bảng giá đồng bộ là bảng giá chug
      ...          2:Liên kết hàng hóa A với hàng hóa B trên sàn
      ...          3.Thay đổi bảng giá đồng bộ thành bảng giá "tiktok
