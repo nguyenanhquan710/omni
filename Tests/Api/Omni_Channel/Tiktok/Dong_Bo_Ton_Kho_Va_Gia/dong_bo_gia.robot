@@ -92,9 +92,9 @@ ${ma_Sku_sp_san}      AUTOinventoryCase
     Kiểm tra bảng giá đã được tạo             AutoPricebook
     Lấy id bảng giá                           AutoPricebook
     Lấy id hàng hóa trên KV                   ${ma_sp_kv}
-    Thêm mới hàng hóa vào bảng giá qua API    ${pricebook_id}      ${id_sp_KV}
     Lấy thông tin cấu hình thiết lập          tiktok
     Bật đồng bộ giá                           tiktok               ${pricebook_id}
+    Thêm mới hàng hóa vào bảng giá qua API    ${pricebook_id}      ${id_sp_KV}
     Ngừng hoạt động bảng giá                  AutoPricebook
     Lấy giá hàng hóa trên sàn                 ${tiktok_shop}       ${ma_Sku_sp_san}
     Cập nhật giá hàng hóa API                 ${ma_sp_kv}        pro      50000
