@@ -136,7 +136,7 @@ Mapping hàng hóa trên sàn
 
 Kiểm tra đồng bộ giá trên tiktok thông qua API
     [Arguments]     ${input_tiktok}      ${gia}               ${input_product}=${ma_Sku_sp_san}
-    wait until keyword succeeds    8x    ${retry_interval}    Kiểm tra đồng bộ giá trên tiktok   ${input_tiktok}     ${gia}     ${input_product}
+    wait until keyword succeeds    ${retry}x    ${retry_interval}    Kiểm tra đồng bộ giá trên tiktok   ${input_tiktok}     ${gia}     ${input_product}
 
 Kiểm tra đồng bộ giá trên tiktok
     [Arguments]      ${input_tiktok}     ${gia}    ${input_product}=${ma_Sku_sp_san}
@@ -154,7 +154,7 @@ Kiểm tra không đồng bộ giá lên sàn tiktok qua API
     [Arguments]      ${input_tiktok}        ${input_product}=${ma_Sku_sp_san}
     ${response}      Get item information via tiktok api   ${input_tiktok}        ${input_product}
     ${gia_tiktok}        Get data from response json           ${response.json()}     $..original_price
-    wait until keyword succeeds    8x    ${retry_interval}      should be equal as numbers           ${gia_tiktok}         ${gia_cu}
+    wait until keyword succeeds    ${retry}x    ${retry_interval}      should be equal as numbers           ${gia_tiktok}         ${gia_cu}
 
 
 Kiểm tra Lịch sử thao tác đồng bộ
