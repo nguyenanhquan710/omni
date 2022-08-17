@@ -20,7 +20,7 @@ ${ten_nhom}           auto_test
 
 *** Test Cases ***
 [Lazada] Đồng bộ tồn kho trên Lazada
-    [Tags]   KOL-1625    lazada     quick     smoke    system    live    dev   api    inventory
+    [Tags]   KOL-1625    lazada      smoke    system    live    dev   api    inventory
     [Setup]    Kiểm tra hàng hóa KV đã được tạo           ${ma_sp_kv}         ${ten_sp_kv}
     Lấy thông tin cấu hình thiết lập            lazada
     Bật đồng bộ tồn                             lazada

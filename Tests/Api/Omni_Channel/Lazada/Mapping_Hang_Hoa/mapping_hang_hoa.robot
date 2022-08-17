@@ -9,24 +9,23 @@ ${ma_sp_kv}           automapcase11458796
 *** Test Cases ***
 [Lazada] Tự động mapping hàng hoá nếu trùng SKU
     [Documentation]  -1 shop trên sàn có 1 Sp A trên sàn có SKU và 123 -SP B trên kv có mã hàng là 123  => TỰ ĐỘNG LIÊN KẾT SP A TRÊN SÀN A - B TRÊN KV
-    [Tags]    KOL-1627  lazada    smoke    quick     live    dev   api    mapping
-    [Setup]    run keywords      Login qua API     AND    Kiểm tra hàng hóa KV đã được tạo                     ${ma_sp_kv}         ${ten_sp_kv}
+    [Tags]    KOL-1627  lazada    smoke     live    dev   api    mapping
+    [Setup]    Login qua API
     Lấy thông tin cấu hình thiết lập                                lazada
-    Tùy chỉnh đồng bộ mapping hàng hóa                              lazada              auto_mapping_product=${False}
-    Lấy item id của sản phẩm                                        ${lazada_shop}      ${ten_sp_kv}
-    Xóa mapping hàng hóa trên kiotviet                              ${lazada_shop}      ${ma_sp_kv}
+    Xoá hàng hoá KV qua API                                         ${ma_sp_kv}
+    Tạo hàng hoá KV trên trang Danh mục qua API                     ${ma_sp_kv}     ${ten_sp_kv}    auto_test     10000      5000      10
     Tùy chỉnh đồng bộ mapping hàng hóa                              lazada              auto_mapping_product=${True}
     Kiểm tra hàng hóa đã đồng bộ qua API
 
 [Lazada] Xoá hàng hoá KV có liên kết với sàn TMĐT
-    [Tags]     KOL-2042     lazada   system    live    dev    quick   api    mapping
+    [Tags]     KOL-2042     lazada   system    live    dev   api    mapping
     [Setup]    run keywords      Login qua API     AND    Kiểm tra hàng hóa KV đã được tạo                           auto2042APIlazada           HH KV LZD 2042 Xóa hh KV có lk sàn
     Mapping hàng hóa trên sàn                                       mm01                        auto2042APIlazada
     delete product thr api                                          auto2042APIlazada
     Kiểm tra hh KV đã bị xóa với hàng trên sàn tại danh sách hàng liên kết                      mm01                    auto2042APIlazada
 
 [Lazada] Thêm hàng hoá trên popup Danh sách hàng liên kết
-    [Tags]       KOL-2044       lazada   system    live    dev    quick   api    mapping
+    [Tags]       KOL-2044       lazada   system    live    dev   api    mapping
     [Setup]    run keywords      Login qua API     AND    run keyword and ignore error             Delete product thr API              AT2044themHH022222
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                                        0011010088
     Tạo hàng hoá KV trên trang Danh mục qua API                         AT2044themHH022222      HH KV LZD 2044 Kiểm tra thêm HH trên pp    auto_test   66000    50000    9000

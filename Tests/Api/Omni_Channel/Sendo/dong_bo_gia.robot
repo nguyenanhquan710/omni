@@ -18,7 +18,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Kiểm tra đồng bộ giá trên Sendo thông qua API
 
 [Sendo] Xóa hàng hóa khỏi bảng giá thiết lập
-    [Tags]     KOL-7637    sendo     system    live   dev   quick   api     price
+    [Tags]     KOL-7637    sendo     system    live   dev  api     price
     Kiểm tra bảng giá đã được tạo                                           AutoPricebook
     Tạo biến hàng hóa sàn và KV                                             SKU45410         sendoKOL7637DLTprice      KOL-7637 Xóa hh khỏi bảng giá thiết lập SENDO
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                        ${sku_hh_san}
@@ -36,7 +36,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Kiểm tra giá của hàng hóa không đồng bộ lên sàn                         ${item_id}
 
 [Sendo] Thêm hàng hóa vào bảng giá thiết lập
-    [Tags]     KOL-7635    sendo     system    live   dev   quick   api     price
+    [Tags]     KOL-7635    sendo     system    live   dev  api     price
     Kiểm tra bảng giá đã được tạo                                           AutoPricebook
     Tạo biến hàng hóa sàn và KV                                             SKU45410         sendoKOL7635ADDprice      KOL-7635 thêm hh vào bảng giá thiết lập SENDO
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                        ${sku_hh_san}
@@ -265,3 +265,9 @@ Mapping hàng hóa trên sàn
     [Arguments]    ${ma_sku_sendo}      ${ma_sp_kv}
     Run keyword and ignore error           wait until keyword succeeds    2x    5s      Delete product mapping Sendo thr API            ${sendo_shop}   ${ma_sku_sendo}
     Mapping product with sendo thr API     ${sendo_shop}   ${ma_sku_sendo}  ${ma_sp_kv}
+
+Thay đổi giá bán của hàng hóa trong bảng giá
+    [Arguments]    ${ten_bang_gia}    ${ma_sp}
+    ${gia_moi}                  generate random string      6   [NUMBERS]
+    set test variable           ${gia_moi}     ${gia_moi}
+    Changing price in price book thr API    ${ten_bang_gia}    ${ma_sp}    ${gia_moi}

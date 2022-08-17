@@ -13,7 +13,7 @@ ${ma_Sku_sp_san}      AUTOinventoryCase
 
 *** Test Cases ***
 [Tiktok] Check đồng bộ tồn khi bật đồng bộ tồn chọn slb=Tồn kho trong case giảm tồn kv
-    [Tags]      KOL-8319     tiktok      smoke    system   live    dev    quick   api    inventory
+    [Tags]      KOL-8319     tiktok      smoke    system   live    dev   api    inventory
     [Documentation]    1.  Bật đồng bộ tồn theo công thức số lượng bán = Tồn kho
        ...             2.  Hàng hóa A là hàng ở KV đã mapping với hàng hóa A trên sàn
        ...             3: Danh mục hàng hóa => Cập nhật tồn kho hàng hóa A
@@ -28,7 +28,7 @@ ${ma_Sku_sp_san}      AUTOinventoryCase
 
 
 [Tiktok] Thiết lập SL bán = Tồn kho + Đặt nhà cung cấp
-    [Tags]     KOL-8321     tiktok      system   live    dev    quick   api    inventory
+    [Tags]     KOL-8321     tiktok      system   live    dev   api    inventory
     [Documentation]    1.  Bật đồng bộ tồn theo công thức số lượng bán = Tồn kho + Đặt nhà cung cấp
        ...             2.  Hàng hóa A là hàng ở KV đã mapping với hàng hóa A trên sàn
        ...             3:  Đặt hàng nhà cung cấp
@@ -44,7 +44,7 @@ ${ma_Sku_sp_san}      AUTOinventoryCase
     Kiểm tra Lịch sử đồng bộ                  ${ma_sp_kv} thành công: SL sẵn bán: ${ton_cong_dathangnhap}
 
 [Tiktok] Check đồng bộ tồn khi bật đồng bộ tồn chọn slb=Tồn kho - Khách đặt
-    [Tags]     KOL-8320     tiktok      system   live    dev    quick   api    inventory
+    [Tags]     KOL-8320     tiktok      system   live    dev   api    inventory
     [Documentation]    1.  Bật đồng bộ tồn theo công thức số lượng bán = Tồn kho - KH đặt
        ...             2.  Hàng hóa A là hàng ở KV đã mapping với hàng hóa A trên sàn
        ...             3:  Đặt hàng trên KV
