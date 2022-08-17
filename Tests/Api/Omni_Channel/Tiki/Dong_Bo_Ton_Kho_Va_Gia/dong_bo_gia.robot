@@ -226,4 +226,4 @@ Thay đổi giá bán của hàng hóa trong bảng giá
     [Arguments]    ${ten_bang_gia}    ${ma_sp}
     ${gia_moi}                  generate random string      6   [NUMBERS]
     set test variable           ${gia_moi}     ${gia_moi}
-    Changing price in price book thr API    ${ten_bang_gia}    ${ma_sp}    ${gia_moi}
+    wait until keyword succeeds    3x    1s   Changing price in price book thr API    ${ten_bang_gia}    ${ma_sp}    ${gia_moi}
