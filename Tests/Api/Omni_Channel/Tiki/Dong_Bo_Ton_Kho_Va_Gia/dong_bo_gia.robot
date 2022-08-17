@@ -56,8 +56,8 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
     Lấy thông tin cấu hình thiết lập                        tiki
     Bật đồng bộ giá                                         tiki                  ${pricebook_id}
     Mapping hàng hóa trên sàn                               ${ma_sku_tiki}        ${ma_sp_kv}
-    Kiểm tra hàng hóa đã đồng bộ                            ${ma_sp_kv}           ${pricebook_id}
     Xóa hàng hóa khỏi bảng giá qua API                      ${pricebook_id}       ${id_sp_KV}
+    Kiểm tra hàng hóa đã đồng bộ                            ${ma_sp_kv}
     Lấy giá của hàng hóa trên sàn tmdt                      ${id_sp_tiki}
     Thay đổi giá bán theo VND trong bảng giá qua API        AutoPricebook         20000                 ${pricebook_id}
     Kiểm tra giá của hàng hóa không đồng bộ lên sàn         ${id_sp_tiki}
@@ -153,6 +153,7 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
     Lấy id hàng hóa trên KV                                 ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập                        tiki
     Bật đồng bộ giá                                         tiki
+    Lấy thông tin cấu hình thiết lập                        tiki
     Tùy chỉnh đồng bộ mapping hàng hóa                      Tiki
     Thay đổi giá của sản phẩm                               ${ma_sp_kv}
     Kiểm tra đồng bộ giá trên Tiki thông qua API            ${id_sp_tiki}
@@ -170,7 +171,7 @@ Mapping hàng hóa trên sàn
 
 Thay đổi giá của sản phẩm
     [Arguments]    ${ma_sp_kv}
-    ${gia_moi}                  generate random string      6   [NUMBERS]
+    ${gia_moi}                  generate random string      6   123456789
     set test variable           ${gia_moi}     ${gia_moi}
     Update product thr API      none  ${ma_sp_kv}  none  ${gia_moi}  none
 
@@ -213,9 +214,9 @@ Kiểm tra đồng bộ giá khi vừa liên kết hàng hóa
     should be equal as numbers        ${gia_cu}             ${gia_sp_kv}
 
 Kiểm tra hàng hóa đã đồng bộ
-    [Arguments]    ${ma_sp_kv}      ${pricebook_id}
-    ${pricebook_price}     Get thông tin bảng giá qua API                          ${pricebook_id}       ${ma_sp_kv}
-    wait until keyword succeeds    ${retry}x    ${retry_interval}       Kiểm tra hàng hóa mapping đã đồng bộ giá   ${pricebook_price}
+    [Arguments]    ${ma_sp_kv}
+    ${product_info}     Get list product infor thr API          ${ma_sp_kv}
+    wait until keyword succeeds    ${retry}x    ${retry_interval}       Kiểm tra hàng hóa mapping đã đồng bộ giá   ${product_info[3]}
 
 Kiểm tra hàng hóa mapping đã đồng bộ giá
     [Arguments]    ${gia_sp_kv}

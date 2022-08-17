@@ -71,7 +71,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     [Documentation]     1: 1: Hàng hóa mã A1 là hàng combo trên KV
     ...                 2: Liên kết hàng hóa với hàng trùng mã trên sàn             3: Kiểm tra đồng bộ tồn kho hàng hóa
     ...                 -không đồng bộ tồn kho lên sàn với hàng combo            -Không có lịch sử thao tác đồng bộ
-    [Tags]     KOL-10320    sendo         system    live    dev   api    inventory
+    [Tags]     KOL-10320    sendo    system    live    dev   api    inventory
     Tạo biến hàng hóa sàn và KV                                             SD0000001242           SD0000001242        KOL-10320 Sendo đồng bộ tồn kho với hàng combo
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                        ${sku_hh_san}
     Kiểm tra hàng hóa KV đã được tạo                                        TP01macombo10320                hàng thành phần sendo 01 combo10320
