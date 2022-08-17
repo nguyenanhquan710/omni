@@ -121,6 +121,8 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
 
 [Tiki] Kiểm tra đồng bộ giá khi tắt tính năng đồng bộ giá
     [Tags]   KOL-10295   tiki    system    live      dev   api    price
+    Lấy id bảng giá                                         AutoPricebook
+    Lấy thông tin cấu hình thiết lập                        tiki
     Bật đồng bộ giá                                         tiki                  ${pricebook_id}
     Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sp_kv}
     Lấy id hàng hóa trên KV                                 ${ma_sp_kv}
