@@ -72,7 +72,6 @@ ${ten_nhom}           auto_test
     Lấy thông tin cấu hình thiết lập                                    lazada
     Bật đồng bộ tồn                                                     lazada
     Lấy thông tin cấu hình thiết lập                                    lazada
-    Tùy chỉnh đồng bộ mapping hàng hóa                                  lazada                    auto_mapping_product=${True}
     #Bật tự động xóa liên kết khi mã hàng thay đổi
     Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi            lazada                    auto_delete_mapping_product=${True}
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                    ${sku_sp_1}
@@ -81,6 +80,8 @@ ${ten_nhom}           auto_test
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada            ${sku_sp_1}             ${ma_hh_KV}
     Kiểm tra hàng hóa đã tự động mapping qua API                                        ${sku_sp_1}             ${ma_hh_KV}
     # Update mã hàng ${ma_hh_KV} thành ${sku_sp_2} trùng với hàng hóa trên sàn lazada
+    Lấy thông tin cấu hình thiết lập                                    lazada
+    Tùy chỉnh đồng bộ mapping hàng hóa                                  lazada                    auto_mapping_product=${True}
     Cập nhật mã hàng hóa qua API                                        ${ma_hh_KV}       pro     ${sku_sp_2}     # SAU key này mã hh bị đổi từ  ${ma_hh_KV} -> ${sku_sp_2}
     # Tự động xóa mapping hàng hóa A1 với hàng C1, và mapping A1 với C1
     Kiểm tra hàng hóa đã tự động xóa mapping                            ${sku_sp_1}         ${sku_sp_2}
