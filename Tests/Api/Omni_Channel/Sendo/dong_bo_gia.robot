@@ -120,7 +120,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Tắt đồng bộ giá                                                         sendo
     Lấy giá của hàng hóa trên sàn tmdt                                      ${item_id}
     Thay đổi giá của sản phẩm                                               ${ma_hh_KV}
-    Kiểm tra đồng bộ giá trên Sendo thông qua API                           ${item_id}
+    Kiểm tra giá của hàng hóa không đồng bộ lên sàn                         ${item_id}
 
 [Sendo] Kiểm tra đồng bộ giá khi update giá tại "Thiết lập giá"
     [Tags]   KOL-10311   sendo    system    live      dev       api    price
