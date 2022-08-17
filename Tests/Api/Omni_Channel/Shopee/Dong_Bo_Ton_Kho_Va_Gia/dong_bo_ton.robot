@@ -151,20 +151,34 @@ ${id_bang_gia_chung}            0
     [Documentation]    Bật tự động xóa liên kết khi mã hàng thay đổi. Hàng hóa A1 đang liên kết với hàng hóa A1 trên sàn
        ...             Update mã hàng A1 thành B1 cũng trùng với hàng hóa trên sàn shopee
        ...            Expected Result: Tự động xóa mapping hàng hóa A1 với hàng A1 và mapping với hàng A2 . Đồng bộ tồn kho lên sàn
-    Lấy thông tin cấu hình thiết lập            shopee
-    Bật đồng bộ tồn                             shopee      1
-    Tùy chỉnh đồng bộ mapping hàng hóa                   Shopee             auto_mapping_product=${True}
-    Xoá hàng hoá KV qua API                              ${ma_sp_kv_10175}
-    Tạo hàng hoá KV trên trang Danh mục qua API          ${ma_sp_kv_10175}      ${ten_sp_kv}    ${ten_nhom}     10000      5000      10
-    Kiểm tra hàng hóa đã mapping qua API                 ${ma_sp_kv_10175}      ${ma_sp_kv_10175}
-    Lấy thông tin cấu hình thiết lập                     shopee
-    Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi    Shopee         auto_delete_mapping_product=${True}
-    Xoá hàng hoá KV qua API                              ${ma_sp_kv1_10175}
-    Cập nhật mã hàng hóa qua API                         ${ma_sp_kv_10175}     pro     ${ma_sp_kv1_10175}
-    Kiểm tra hàng hóa đã mapping qua API                 ${ma_sp_kv1_10175}            ${ma_sp_kv1_10175}
-    Lấy thông tin tồn kho hh KV                         ${ma_sp_kv1_10175}
-    Kiểm tra đồng bộ tồn kho trên Shopee thông qua API      ${ma_sp_kv1_10175}         ${ton_kho}
-    [Teardown]      Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi    Shopee         auto_delete_mapping_product=${False}
+        [Setup]     run keyword and ignore error      Cập nhật mã hàng hóa qua API                         5901761958836       pro     KOL10319xlkhh
+    Tạo biến hàng hóa sàn và KV                                         shopee10008l2            KOL10175xlkhh    KOL-10175 sshopee đồng bộ tồn khi thay đổi sku
+                                                                        ...                     ten_bien_sku=sku_sp_1     ten_sp_san=ten_hh_san_1
+    Tạo biến hàng hóa sàn và KV                                         100013044            KOL10175xlkhh    KOL-10175 sshopee đồng bộ tồn khi thay đổi sku
+                                                                        ...                      ten_bien_sku=sku_sp_2     ten_sp_san=ten_hh_san_2
+    Kiểm tra hàng hóa KV đã được tạo                                    ${ma_hh_KV}         ${ten_hh_KV}
+    Lấy thông tin cấu hình thiết lập                                    shopee
+    Bật đồng bộ tồn                                                     shopee
+    Lấy thông tin cấu hình thiết lập                                    shopee
+    #Bật tự động xóa liên kết khi mã hàng thay đổi
+    Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi            shopee                    auto_delete_mapping_product=${True}
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                    ${sku_sp_1}
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                    ${sku_sp_2}
+    # st1: Hàng hóa KV 5901761958836  đang liên kết với hàng hóa 5907609330789 trên sàn
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee            ${sku_sp_1}             ${ma_hh_KV}
+    Kiểm tra hàng hóa đã mapping                                        ${sku_sp_1}             ${ma_hh_KV}
+    # Update mã hàng ${ma_hh_KV} thành ${sku_sp_2} trùng với hàng hóa trên sàn Sendo
+    Lấy thông tin cấu hình thiết lập                                    shopee
+    Tùy chỉnh đồng bộ mapping hàng hóa                                  shopee                    auto_mapping_product=${True}
+    Cập nhật mã hàng hóa qua API                                        ${ma_hh_KV}         pro     ${sku_sp_2}     # SAU key này mã hh bị đổi từ  ${ma_hh_KV} -> ${sku_sp_2}
+    # Tự động xóa mapping hàng hóa A1 với hàng C1, và mapping A1 với C1
+    Kiểm tra hàng hóa đã tự động xóa mapping                            ${sku_sp_1}         ${sku_sp_2}
+    Kiểm tra hàng hóa đã tự động mapping qua API                        ${sku_sp_2}         ${sku_sp_2}
+    #  Đồng bộ tồn kho lên sàn
+    Lấy thông tin tồn kho hh KV                                         ${sku_sp_2}
+    Kiểm tra đồng bộ tồn kho trên Shopee thông qua API                  ${sku_sp_2}          ${ton_kho}
+    [Teardown]     run keywords     Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi            shopee                    auto_delete_mapping_product=${False}
+        ...            AND    Cập nhật mã hàng hóa qua API                         ${sku_sp_2}       pro     ${ma_hh_KV}
 
 [Shopee] Kiểm tra đồng bộ tồn kho và giá bán khi update hàng hóa tại chi nhánh khác chi nhánh chọn đồng bộ
     [Documentation]    1: Chọn bảng giá đồng bộ : Bảng giá Shopee áp dụng trên toàn chi nhánh  , chi nhánh đồng bộ là : cn1
@@ -187,13 +201,22 @@ ${id_bang_gia_chung}            0
     Kiểm tra không đồng bộ tồn KV lên sàn                   ${ma_hh_KV}             ${sku_hh_san}    branch_name=Chi nhánh A
     Kiểm tra đồng bộ giá trên Shopee thông qua API                                  ${sku_hh_san}       ${gia_moi}
 
-[Shopee] Kiểm tra đồng bộ tồn kho hàng hóa bằng cách import hàng hóa
-    [Documentation]    1: Chuẩn bị 1 file hàng hóa có các mã hàng trùng với sku trên sàn Shopee
-    ...     2: Bật tính năng tự động map trùng sku ->    3:Danh mục hàng hóa =>  Import hàng hóa vào KV + cập nhật tồn kho " Có "
-    ...     EXPECT: Đồng bộ đúng tồn kho lên sàn - Lịch sử thao tác đồng bộ
-#    [Tags]     KOL-101754   shopee    system    live   dev     api    inventory
-#    Kiểm tra chưa có liên kết hh đối với sp trên sàn                        SP9555559057
 *** Keywords ***
+Kiểm tra hàng hóa đã tự động mapping qua API
+    [Arguments]    ${sku_sp_san}     ${ma_hh_kv}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra hàng hóa đã mapping    ${sku_sp_san}    ${ma_hh_kv}
+
+Kiểm tra hàng hóa đã tự động xóa mapping
+    [Arguments]    ${sku_sp_san}    ${ma_hh_kv}
+    ${retry_1}         evaluate     ${retry}-1
+    FOR    ${i}    IN RANGE     ${retry}
+        ${resp}    API GET thông tin hàng hóa trên sàn Shopee          ${shopee_shop}        ${sku_sp_san}
+        ${check}    run keyword and return status      should contain              ${resp.text}         KvProductSku":""
+        exit for loop if    ${check}
+        run keyword if     '${check}'=='False'    sleep   ${retry_interval}
+        run keyword if     '${i}'=='${retry_1}'    FAIL    Hàng hóa chưa ${sku_sp_san} tự động xóa mapping với ${ma_hh_kv}
+    END
+
 Tạo đơn đặt hàng MHBH
     [Arguments]      ${ma_hh_kv}    ${so_luong}
     ${order_code}    API tạo đơn đặt hàng tại màn hình bán hàng live    0145789545    ${ma_hh_kv}    ${so_luong}
@@ -216,11 +239,11 @@ Kiểm tra đồng bộ giá trên Shopee
     should be equal as numbers   ${response.json()['item']['price']}  ${gia_moi}
 
 Tạo biến hàng hóa sàn và KV
-    [Arguments]     ${sku_hh_san}    ${ma_hh_KV}    ${ten_hh_KV}
-    set test variable     ${sku_hh_san}    ${sku_hh_san}
+    [Arguments]     ${sku_hh_san}    ${ma_hh_KV}    ${ten_hh_KV}    ${ten_bien_sku}=sku_hh_san    ${ten_sp_san}=ten_hh_san
+    set test variable     ${${ten_bien_sku}}    ${sku_hh_san}
     ${resp}    API GET thông tin hàng hóa trên sàn Shopee     ${shopee_shop}    ${sku_hh_san}
     ${ten_hh_san}    get value from json     ${resp.json()}     $.Data..ItemName
-    set test variable     ${ten_hh_san}     ${ten_hh_san}[0]
+    set test variable     ${${ten_hh_san}}     ${ten_hh_san}[0]
     set test variable     ${ma_hh_KV}    ${ma_hh_KV}
     set test variable     ${ten_hh_KV}    ${ten_hh_KV}
 
