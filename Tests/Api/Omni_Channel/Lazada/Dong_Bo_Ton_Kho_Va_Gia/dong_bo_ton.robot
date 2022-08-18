@@ -129,7 +129,7 @@ ${ten_nhom}           auto_test
         ...            4: Kiểm tra đồng bộ tồn, giá lên sàn
         ...            EXPECT: -Không đồng bộ tồn kho = 11 lên sàn + không có LSTT đồng bộtồn kho        -Đồng bộ giá bán = 12k lên sàn  và có LSTT đồng bộ thành công
     [Tags]     KOL-10272    lazada     system  live    dev   api    inventory
-    Tạo biến hàng hóa sàn và KV                         1841747               LazadaKOL10272chinhanhA           Hàng hóa KOL-10272 Lazada đồng bộ tồn khác chi nhánh
+    Tạo biến hàng hóa sàn và KV                         208514               LazadaKOL10272chinhanhA           Hàng hóa KOL-10272 Lazada đồng bộ tồn khác chi nhánh
     Kiểm tra hàng hóa KV đã được tạo                    ${ma_hh_KV}                 ${ten_hh_KV}
     Kiểm chi nhánh đã được tạo                          Chi nhánh A
     Lấy thông tin cấu hình thiết lập                    lazada

@@ -167,7 +167,7 @@ ${id_bang_gia_chung}            0
     # st1: Hàng hóa KV 5901761958836  đang liên kết với hàng hóa 5907609330789 trên sàn
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee            ${sku_sp_1}             ${ma_hh_KV}
     Kiểm tra hàng hóa đã mapping                                        ${sku_sp_1}             ${ma_hh_KV}
-    # Update mã hàng ${ma_hh_KV} thành ${sku_sp_2} trùng với hàng hóa trên sàn Sendo
+    # Update mã hàng ${ma_hh_KV} thành ${sku_sp_2} trùng với hàng hóa trên sàn
     Lấy thông tin cấu hình thiết lập                                    shopee
     Tùy chỉnh đồng bộ mapping hàng hóa                                  shopee                    auto_mapping_product=${True}
     Cập nhật mã hàng hóa qua API                                        ${ma_hh_KV}         pro     ${sku_sp_2}     # SAU key này mã hh bị đổi từ  ${ma_hh_KV} -> ${sku_sp_2}
