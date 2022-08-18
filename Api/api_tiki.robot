@@ -47,12 +47,11 @@ Get id and item id in Tiki by item sku thr API
 
 Get item id in Tiki by product code thr API
     [Arguments]     ${input_shop_tiki}    ${input_product}
-    ${get_channel_tiki_id}   Get tiki channel id thr API    ${input_shop_tiki}
-    ${endpoint_product_tiki}      StringFormat.Format String     ${endpoint_product_tiki}    ${get_channel_tiki_id}   ${BRANCH_ID}
-    ${get_resp}   Get Request and return body    ${endpoint_product_tiki}
-    ${jsonpath_item_id}   Set Variable    $..Data[?(@.KvProductSku=='${input_product}')].ItemId
-    ${get_item_id}      Get data from response json    ${get_resp}    ${jsonpath_item_id}
-    Return From Keyword   ${get_item_id}
+    ${resp}    api get thông tin hàng hóa trên sàn tiki      ${input_shop_tiki}    ${input_product}
+    ${get_item_id}      Get Value From Json    ${resp.json()}    $..Data[?(@.KvProductSku=='${input_product}')].ItemId
+    ${get_item_id}     set variable if     ${get_item_id}     ${get_item_id}[0]     0
+    run keyword if     '${get_item_id}'=='0'    Không tìm được item id bằng mã hh KV ${input_product}, Kiểm tra lại kết nối hàng hóa ${input_product}
+    [Return]    ${get_item_id}
 
 Get item id in Tiki by product SKU in tiki shop thr API
     [Arguments]     ${input_shop_tiki}    ${tiki_pr_sku}

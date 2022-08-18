@@ -9,12 +9,6 @@ Suite Setup        Login qua API
 ${ma_sku_tiki}              AUTOinventoryCaseTiki
 ${ten_sp_kv}                AUTOinventoryCaseTiki
 ${ma_sp_kv}                 AUTOinventoryCaseTiki
-###KOL-10286###
-${ma_sp_kv_10286}           AUTOTIKIMapping
-${ma_sp_kv1_10286}          AUTOTIKIMappingUpdate
-${ten_sp_kv}                AUTO mapping TIKI
-${ten_nhom}                 auto_test
-
 *** Test Cases ***
 [Tiki] Đồng bộ tồn kho trên Tiki
     [Tags]    KOL-1631    tiki    smoke   system   live    dev   api    inventory
@@ -56,20 +50,35 @@ ${ten_nhom}                 auto_test
     [Documentation]    Bật tự động xóa liên kết khi mã hàng thay đổi. Hàng hóa A1 đang liên kết với hàng hóa A1 trên sàn
        ...             Update mã hàng A1 thành B1 cũng trùng với hàng hóa trên sàn TIKI
        ...             Expected Result: Tự động xóa mapping hàng hóa A1 với hàng A1 và mapping với hàng A2 . Đồng bộ tồn kho lên sàn
+    [Setup]     run keyword and ignore error      Cập nhật mã hàng hóa qua API                         TIKI1101       pro     KOL10286xlkhhTIKI
+    Tạo biến hàng hóa sàn và KV                                         SPKV020                 KOL10286xlkhhTIKI         KOL-110286 tiki đồng bộ tồn khi thay đổi sku
+                                                                        ...                     ten_bien_sku=sku_sp_1     ten_sp_san=ten_hh_san_1
+    Tạo biến hàng hóa sàn và KV                                         TIKI1101                KOL10286xlkhhTIKI           KOL-110286 tiki đồng bộ tồn khi thay đổi sku
+                                                                        ...                     ten_bien_sku=sku_sp_2     ten_sp_san=ten_hh_san_2
+    Kiểm tra hàng hóa KV đã được tạo                                    ${ma_hh_KV}         ${ten_hh_KV}
     Lấy thông tin cấu hình thiết lập                                    tiki
     Bật đồng bộ tồn                                                     tiki
     Lấy thông tin cấu hình thiết lập                                    tiki
-    Tùy chỉnh đồng bộ mapping hàng hóa                                  tiki                    auto_mapping_product=${True}
-    Xoá hàng hoá KV qua API                                             ${ma_sp_kv_10286}       ${ma_sp_kv1_10286}
-    Tạo hàng hoá KV trên trang Danh mục qua API                         ${ma_sp_kv_10286}       ${ma_sp_kv_10286}    ${ten_nhom}     10000      5000      10
-    Lấy thông tin cấu hình thiết lập                                    tiki
+    #Bật tự động xóa liên kết khi mã hàng thay đổi
     Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi            tiki                    auto_delete_mapping_product=${True}
-    Cập nhật mã hàng hóa qua API                                        ${ma_sp_kv_10286}       pro     ${ma_sp_kv1_10286}
-    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết      ${ma_sp_kv1_10286}      ${ma_sp_kv1_10286}
-    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết      ${ma_sp_kv_10286}       ${EMPTY}
-    Lấy thông tin tồn kho hh KV                                         ${ma_sp_kv1_10286}
-    Kiểm tra đồng bộ tồn kho trên Tiki thông qua API                    ${ma_sp_kv1_10286}      ${ton_kho}
-    [Teardown]      run keyword and ignore error      Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi            tiki                    auto_delete_mapping_product=${False}
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                    ${sku_sp_1}
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                    ${sku_sp_2}
+    # st1: Hàng hóa KV   đang liên kết với hàng hóa  trên sàn
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Tiki              ${sku_sp_1}             ${ma_hh_KV}
+    Kiểm tra hàng hóa đã mapping                                        ${sku_sp_1}             ${ma_hh_KV}
+    # Update mã hàng ${ma_hh_KV} thành ${sku_sp_2} trùng với hàng hóa trên sàn tiki
+    Lấy thông tin cấu hình thiết lập                                    tiki
+    Tùy chỉnh đồng bộ mapping hàng hóa                                  tiki                    auto_mapping_product=${True}
+    Cập nhật mã hàng hóa qua API                                        ${ma_hh_KV}         pro     ${sku_sp_2}     # SAU key này mã hh bị đổi từ  ${ma_hh_KV} -> ${sku_sp_2}
+    # Tự động xóa mapping hàng hóa A1 với hàng C1, và mapping A1 với C1
+    Kiểm tra hàng hóa đã tự động xóa mapping                            ${sku_sp_1}         ${sku_sp_2}
+    Kiểm tra hàng hóa đã tự động mapping qua API                        ${sku_sp_2}         ${sku_sp_2}
+    #  Đồng bộ tồn kho lên sàn
+    Lấy thông tin tồn kho hh KV                                         ${sku_sp_2}
+    Lấy item id của sản phẩm                                            ${tiki_shop}       ${sku_sp_2}
+    Kiểm tra đồng bộ tồn kho trên Tiki thông qua API                    ${sku_sp_2}          ${ton_kho}
+    [Teardown]     run keywords     Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi            tiki                    auto_delete_mapping_product=${False}
+        ...            AND    Cập nhật mã hàng hóa qua API                         ${sku_sp_2}       pro     ${ma_hh_KV}    # đổi lại mã hh
 
 [Tiki] Kiểm tra đồng bộ tồn kho với hàng dịch vụ
     [Documentation]     1: Hàng hóa mã B1 là hàng dịch vụ  trên KV
@@ -123,6 +132,26 @@ ${ten_nhom}                 auto_test
     Kiểm tra đồng bộ giá trên Tiki thông qua API        ${id_sp_tiki}       ${gia_moi}
 
 *** Keywords ***
+Kiểm tra hàng hóa đã tự động mapping qua API
+    [Arguments]    ${sku_sp_san}     ${ma_hh_kv}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra hàng hóa đã mapping    ${sku_sp_san}    ${ma_hh_kv}
+
+Kiểm tra hàng hóa đã mapping
+    [Arguments]    ${sku_sp_san}    ${ma_hh_kv}
+    ${resp}    API GET thông tin hàng hóa trên sàn Tiki           ${tiki_shop}        ${sku_sp_san}
+    should contain              ${resp.text}         KvProductSku":"${ma_hh_kv}"
+
+Kiểm tra hàng hóa đã tự động xóa mapping
+    [Arguments]    ${sku_sp_san}    ${ma_hh_kv}
+    ${retry_1}         evaluate     ${retry}-1
+    FOR    ${i}    IN RANGE     ${retry}
+        ${resp}    API GET thông tin hàng hóa trên sàn Tiki          ${tiki_shop}        ${sku_sp_san}
+        ${check}    run keyword and return status      should contain              ${resp.text}         KvProductSku":""
+        exit for loop if    ${check}
+        run keyword if     '${check}'=='False'    sleep   ${retry_interval}
+        run keyword if     '${i}'=='${retry_1}'    FAIL    Hàng hóa chưa ${sku_sp_san} tự động xóa mapping với ${ma_hh_kv}
+    END
+
 Tạo đơn đặt hàng MHBH
     [Arguments]      ${ma_hh_kv}    ${so_luong}
     ${order_code}    API tạo đơn đặt hàng tại màn hình bán hàng live    0145789545    ${ma_hh_kv}    ${so_luong}
@@ -134,8 +163,8 @@ Lấy item id của sản phẩm trên tiki
     set test variable    ${id_sp_tiki}      ${id_sp_tiki}
 
 Kiểm tra đồng bộ giá trên Tiki thông qua API
-    [Arguments]   ${sku_hh_san}       ${gia_moi}
-    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ giá trên Tiki      ${sku_hh_san}       ${gia_moi}
+    [Arguments]   ${item_id}       ${gia_moi}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ giá trên Tiki      ${item_id}       ${gia_moi}
 
 Kiểm tra đồng bộ giá trên Tiki
     [Arguments]     ${sku_hh_san}       ${gia_moi}
@@ -156,11 +185,11 @@ Kiểm chi nhánh đã được tạo
     ...     Quận Hoàn Kiếm     phường Trần Hưng Đạo      0145789635
 
 Tạo biến hàng hóa sàn và KV
-    [Arguments]     ${sku_hh_san}    ${ma_hh_KV}    ${ten_hh_KV}
-    set test variable     ${sku_hh_san}    ${sku_hh_san}
-    ${resp}    API GET thông tin hàng hóa trên sàn Tiki     ${tiki_shop}    ${sku_hh_san}
+    [Arguments]     ${sku_hh_san}    ${ma_hh_KV}    ${ten_hh_KV}    ${ten_bien_sku}=sku_hh_san    ${ten_sp_san}=ten_hh_san
+    set test variable     ${${ten_bien_sku}}    ${sku_hh_san}
+    ${resp}    API GET thông tin hàng hóa trên sàn Tiki    ${tiki_shop}    ${sku_hh_san}
     ${ten_hh_san}    get value from json     ${resp.json()}     $.Data..ItemName
-    set test variable     ${ten_hh_san}     ${ten_hh_san}[0]
+    set test variable     ${${ten_hh_san}}     ${ten_hh_san}[0]
     set test variable     ${ma_hh_KV}    ${ma_hh_KV}
     set test variable     ${ten_hh_KV}    ${ten_hh_KV}
 
@@ -240,7 +269,10 @@ Kiểm tra đồng bộ tồn kho trên Tiki thông qua API
 
 Kiểm tra đồng bộ tồn kho trên Tiki
     [Arguments]     ${ma_sku_tiki}     ${ton}
-    ${item_id}  Get item id in Tiki by product SKU in tiki shop thr API     ${tiki_shop}   ${ma_sku_tiki}
+    ${resp}    api get thông tin hàng hóa trên sàn tiki      ${tiki_shop}    ${ma_sku_tiki}
+    ${item_id}      Get Value From Json    ${resp.json()}    $..Data[?(@.ItemSku=='${ma_sku_tiki}')].ItemId
+    ${item_id}     set variable if     ${item_id}     ${item_id}[0]     0
+    run keyword if     '${item_id}'=='0'    Không tìm được item id bằng mã hh KV ${ma_sku_tiki}, Kiểm tra lại kết nối hàng hóa ${ma_sku_tiki}
     ${response}     Get item information via Tiki api           ${item_id}
     log    ${response.json()}
     should be equal as numbers     ${response.json()['inventory']['warehouse_stocks'][0]['quantity_available']}   ${ton}
