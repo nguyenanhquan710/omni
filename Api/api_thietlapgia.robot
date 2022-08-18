@@ -185,7 +185,7 @@ Changing price in price book thr API
     [Timeout]    3 minutes
     ${get_pb_id}    Get price book id    ${ten_bang_gia}
     ${get_prd_id}    Get product ID    ${ma_sp}
-    ${payload}    StringFormat.Format String    {{"PricebookId":{0},"ItemCalc":{{"PricebookId":{0},"ProductId":{1},"PriceDirect":{2}}}}}    ${get_pb_id}    ${get_prd_id}    ${gia_moi}
+    ${payload}    StringFormat.Format String    {{"PricebookId":"{0}","ItemCalc":{{"PricebookId":"{0}","ProductId":"{1}","PriceDirect":"{2}"}}}}    ${get_pb_id}    ${get_prd_id}    ${gia_moi}
     Log    ${payload}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8    Retailer=${RETAILER_NAME}       BranchId=${BRANCH_ID}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}

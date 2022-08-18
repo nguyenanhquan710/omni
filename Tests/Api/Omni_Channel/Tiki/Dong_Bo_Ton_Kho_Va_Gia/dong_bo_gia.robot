@@ -12,10 +12,10 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
 *** Test Cases ***
 [Tiki] Đồng bộ giá bán trên Tiki theo bảng giá chung
     [Tags]   KOL-1632    tiki    smoke    live      dev   api    price
-    [Setup]    Kiểm tra hàng hóa KV đã được tạo             ${ma_sp_kv}         ${ten_sp_kv}
+    [Setup]    Kiểm tra hàng hóa KV đã được tạo             ${ma_sp_kv}           ${ten_sp_kv}
     Lấy thông tin cấu hình thiết lập                        tiki
     Bật đồng bộ giá                                         tiki
-    Mapping hàng hóa trên sàn                               ${ma_sku_tiki}  ${ma_sp_kv}
+    Mapping hàng hóa trên sàn                               ${ma_sku_tiki}        ${ma_sp_kv}
     Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sp_kv}
     Thay đổi giá của sản phẩm                               ${ma_sp_kv}
     Kiểm tra đồng bộ giá trên Tiki thông qua API            ${id_sp_tiki}
@@ -93,14 +93,15 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
     [Tags]   KOL-10293   tiki    system    live      dev   api    price
     Kiểm tra bảng giá đã được tạo                           tiki
     Lấy id bảng giá                                         tiki
+    Lấy thông tin cấu hình thiết lập                        tiki
+    Bật đồng bộ giá                                         tiki                  ${pricebook_id}
     Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sp_kv}
     Lấy id hàng hóa trên KV                                 ${ma_sp_kv}
     Thêm mới hàng hóa vào bảng giá qua API                  ${pricebook_id}       ${id_sp_KV}
     Mapping hàng hóa trên sàn                               ${ma_sku_tiki}        ${ma_sp_kv}
-    Lấy thông tin cấu hình thiết lập                        tiki
-    Bật đồng bộ giá                                         tiki                  ${pricebook_id}
-    Lấy giá của hàng hóa trên sàn tmdt                      ${id_sp_tiki}
     Ngừng hoạt động bảng giá                                tiki
+    Kiểm tra hàng hóa đã đồng bộ                            ${ma_sp_kv}
+    Lấy giá của hàng hóa trên sàn tmdt                      ${id_sp_tiki}
     Thay đổi giá của sản phẩm                               ${ma_sp_kv}
     Kiểm tra giá của hàng hóa không đồng bộ lên sàn         ${id_sp_tiki}
     [Teardown]   run keyword   Active hoạt động bảng giá     tiki
@@ -121,6 +122,8 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
 [Tiki] Kiểm tra đồng bộ giá khi tắt tính năng đồng bộ giá
     [Tags]   KOL-10295   tiki    system    live      dev   api    price
     Lấy id bảng giá                                         AutoPricebook
+    Lấy thông tin cấu hình thiết lập                        tiki
+    Bật đồng bộ giá                                         tiki                  ${pricebook_id}
     Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sp_kv}
     Lấy id hàng hóa trên KV                                 ${ma_sp_kv}
     Thêm mới hàng hóa vào bảng giá qua API                  ${pricebook_id}       ${id_sp_KV}
@@ -142,6 +145,7 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
     Lấy thông tin cấu hình thiết lập                        tiki
     Bật đồng bộ giá                                         tiki                  ${pricebook_id}
     Xóa bảng giá qua API                                    tiki
+    Kiểm tra hàng hóa đã đồng bộ                            ${ma_sp_kv}
     Lấy giá của hàng hóa trên sàn tmdt                      ${id_sp_tiki}
     Thay đổi giá của sản phẩm                               ${ma_sp_kv}
     Kiểm tra giá của hàng hóa không đồng bộ lên sàn         ${id_sp_tiki}
@@ -227,4 +231,4 @@ Thay đổi giá bán của hàng hóa trong bảng giá
     [Arguments]    ${ten_bang_gia}    ${ma_sp}
     ${gia_moi}                  generate random string      6   [NUMBERS]
     set test variable           ${gia_moi}     ${gia_moi}
-    Changing price in price book thr API    ${ten_bang_gia}    ${ma_sp}    ${gia_moi}
+    wait until keyword succeeds    3x    1s   Changing price in price book thr API    ${ten_bang_gia}    ${ma_sp}    ${gia_moi}
