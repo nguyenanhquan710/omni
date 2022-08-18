@@ -50,6 +50,7 @@ ${sp_shopee_2}              AUTOPriceSync2
     Mapping hàng hóa trên sàn                                               ${sp_shopee_2}        ${ma_sp_kv}
     Lấy id hàng hóa trên KV                                                 ${ma_sp_kv}
     Get id hàng hóa trên shopee                                             ${sp_shopee_1}
+    Kiểm tra hàng hóa đã đồng bộ                                            ${ma_sp_kv}           ${sp_shopee_1}
     Lấy giá của hàng hóa trên sàn tmdt                                      ${id_sp_shopee}
     Xóa hàng hóa khỏi bảng giá qua API                                      ${pricebook_id}       ${id_sp_KV}
     Thay đổi giá bán theo VND trong bảng giá qua API                        AutoPricebook         20000         ${pricebook_id}
