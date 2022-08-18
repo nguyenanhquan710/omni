@@ -1574,7 +1574,7 @@ Tắt đồng bộ tồn
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response}
 
-Bật đồng đơn hàng
+Bật đồng bộ đơn hàng
     [Arguments]    ${san_tmdt}    ${auto_sync_batch_expire}=${False}    ${apply_all_batch_expire}=${False}    ${confirm_returning}=${False}    ${sync_order_formula}=0
     ${json}=                evaluate        json.loads('''${response.text}''')    json
     ${isSyncOrder}          get from dictionary   ${json}   IsSyncOrder

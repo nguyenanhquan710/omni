@@ -18,7 +18,7 @@ Suite Setup        Login qua API
     [Documentation]     NOTE: yêu cầu sản phẩm trên sàn có liên kết với hàng hoá trên KV. Đây là TC tạo đơn hàng với trạng thái canceled
     [Tags]      tiki    smoke    dev   api   order
     Lấy thông tin cấu hình thiết lập                                tiki
-    Bật đồng đơn hàng                                               tiki
+    Bật đồng bộ đơn hàng                                            tiki
     Lấy item id của sản phẩm                                        ${list_ma_hang_KV_1[0]}
     Mapping hàng hóa trên sàn                                       ${list_SKU_sp_tren_san_1[0]}  ${list_ma_hang_KV_1[0]}
     Tạo đơn đặt hàng trên sàn tiki                                  ${tiki_shop}       ${list_SKU_sp_tren_san_1}       ${list_ten_sp_tren_san_1}
