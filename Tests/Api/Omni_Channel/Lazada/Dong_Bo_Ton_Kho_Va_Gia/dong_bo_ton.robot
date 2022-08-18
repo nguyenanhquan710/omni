@@ -139,7 +139,7 @@ ${ten_nhom}           auto_test
     Kiểm tra hàng hóa đã mapping                        ${sku_hh_san}               ${ma_hh_KV}
     Tạo giá bán ngẫu nhiên
     Update product thr API                              none  	${ma_hh_KV}     none          ${gia_moi}   444      branch_name=Chi nhánh A
-    Kiểm tra Lịch sử đồng bộ                            Đồng bộ thông tin giá bán hàng hóa: Lazada shop: ${lazada_shop}, Bảng giá bán: - ${ma_hh_KV} thành công: Giá bán: ${gia_moi_kv}
+#    Kiểm tra Lịch sử đồng bộ                            Đồng bộ thông tin giá bán hàng hóa: Lazada shop: ${lazada_shop}, Bảng giá bán: - ${ma_hh_KV} thành công: Giá bán: ${gia_moi_kv}
     Lấy item id của sản phẩm                            ${lazada_shop}          ${ma_sp_kv}
     Kiểm tra không đồng bộ tồn KV lên sàn               ${ma_hh_KV}             ${sku_hh_san}    branch_name=Chi nhánh A
     Kiểm tra đồng bộ giá trên Lazada thông qua API                              ${sku_hh_san}          ${gia_moi}
