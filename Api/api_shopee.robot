@@ -157,6 +157,8 @@ Create order Shopee
     ${dia_chi}      catenate    AUTO_ADDRESS_${rand_str}
     ${phuong_xa}    catenate    AUTO_ADDRESS2_${rand_str}
     ${dien_thoai}   catenate    09${rand_num}
+#    ${check_cus}    get customer id and code by number phone thr api      ${dien_thoai}
+#    run keyword if     '${check_cus}[0]'=='0'    create new customer with mobile number      ${dien_thoai}
     ${length}     Get Length    ${list_sku_san_pham}
     ${data_item}      Create List
     FOR    ${index}      IN RANGE    ${length}
