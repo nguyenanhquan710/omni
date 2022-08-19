@@ -34,14 +34,15 @@ Suite Setup        Login qua API
     Bật đồng đơn hàng                                               shopee
     Tạo biến hàng hóa sàn và KV                                     SP003563                    KOL1646OrderShopee     KOL-1646 Tạo đơn đặt hàng thường shopee
     Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
-    Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
+    Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      4
     Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           98000
     Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}                 ${ten_hh_KV}
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                              ${sku_hh_san}    ${ma_hh_KV}
-    Tạo đơn đặt hàng trên sàn shopee                                     ${shopee_shop}     ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}
-    Tạo thông tin giao hàng        ${shopee_shop}     ${ma_dh}
-    Call shopee webhook create order        ${ma_dh}    READY_TO_SHIP
+    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}     ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}
+    Tạo thông tin giao hàng                                         ${shopee_shop}     ${ma_dh}
+    Call shopee webhook create order                                ${ma_dh}    READY_TO_SHIP
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
+
 *** Keywords ***
 Tạo list biến đầu vào cho đơn hàng
     [Documentation]     Key này sẽ tạo cho ta 1 list gồm các giá trị truyền vào: ví dụ list1 = {1, 4, 8, d, f} để tạo biến cho toàn TC
