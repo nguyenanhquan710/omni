@@ -43,9 +43,6 @@ Suite Setup        Login qua API
     Call shopee webhook create order                                ${ma_dh}    READY_TO_SHIP
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
 
-
-cfghh
-    Assert order exist succeed    DHSPE_KOL1660806592017
 *** Keywords ***
 Tạo list biến đầu vào cho đơn hàng
     [Documentation]     Key này sẽ tạo cho ta 1 list gồm các giá trị truyền vào: ví dụ list1 = {1, 4, 8, d, f} để tạo biến cho toàn TC
