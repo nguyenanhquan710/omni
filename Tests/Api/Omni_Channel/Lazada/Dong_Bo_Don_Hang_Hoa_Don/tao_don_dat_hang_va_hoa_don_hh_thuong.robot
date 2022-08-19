@@ -39,10 +39,10 @@ Suite Setup        Login qua API
     Bật đồng bộ đơn hàng                                            lazada
     Lấy item id của sản phẩm                                        ${ten_san_pham_tren_san_case1[0]}
     Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san_case1[0]}  ${list_ma_hang_tren_kv[0]}
-    Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case1}    pending
+    Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case1}    packed
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
-    Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case1}    ${list_don_gia_san_pham}     package
-    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}        Phiếu tạm
+
+
 
 *** Keywords ***
 Login qua API
