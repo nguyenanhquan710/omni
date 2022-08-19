@@ -200,6 +200,7 @@ ${id_bang_gia_chung}            0
     Kiểm tra Lịch sử đồng bộ        Đồng bộ thông tin giá bán hàng hóa: Shopee shop: ${shopee_shop}, Bảng giá bán: - ${ma_hh_KV} thành công: Giá bán: ${gia_moi_kv}
     Kiểm tra không đồng bộ tồn KV lên sàn                   ${ma_hh_KV}             ${sku_hh_san}    branch_name=Chi nhánh A
     Kiểm tra đồng bộ giá trên Shopee thông qua API                                  ${sku_hh_san}       ${gia_moi}
+    
 *** Keywords ***
 Kiểm tra hàng hóa đã tự động mapping qua API
     [Arguments]    ${sku_sp_san}     ${ma_hh_kv}
