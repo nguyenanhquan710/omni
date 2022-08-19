@@ -1638,8 +1638,9 @@ Cập nhật giá hàng hóa API
     ${data1}    Evaluate    (None, '[]')
     ${payload}    Create Dictionary    Product=${data}    ListUnitPriceBookDetail=${data1}
     Log    ${payload}
+    ${headers}=     create dictionary      Authorization=${bearertoken}     retailer=${RETAILER_NAME}      branchid=${BRANCH_ID}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
-    ${resp1}=    Post Request    lolo    /products/photo    files=${payload}
+    ${resp1}=    Post Request    lolo    /products/photo    files=${payload}     headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
     log    ${resp1.status_code}
@@ -1649,7 +1650,8 @@ Delete product thr API
     [Arguments]    ${input_prd_code}
     [Timeout]    3 minutes
     ${product_id}    get product id     ${input_prd_code}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${headers}=     create dictionary      Authorization=${bearertoken}     retailer=${RETAILER_NAME}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     headers=${headers}      verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    run keyword if    '${product_id}'!='0'     Delete Request    lolo    /products/${product_id}
     Log    ${resp1.json()}
     log    ${resp1.status_code}

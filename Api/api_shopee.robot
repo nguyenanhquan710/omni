@@ -157,10 +157,9 @@ Create order Shopee
     ${dia_chi}      catenate    AUTO_ADDRESS_${rand_str}
     ${phuong_xa}    catenate    AUTO_ADDRESS2_${rand_str}
     ${dien_thoai}   catenate    09${rand_num}
-#    ${check_cus}    get customer id and code by number phone thr api      ${dien_thoai}
-#    run keyword if     '${check_cus}[0]'=='0'    create new customer with mobile number      ${dien_thoai}
     ${length}     Get Length    ${list_sku_san_pham}
     ${data_item}      Create List
+    ${data_item_Escrow}    create list
     FOR    ${index}      IN RANGE    ${length}
         ${get_item_id}     ${get_parent_item_id}     ${get_item_sku}    Get item id, parent item id and item sku in Shopee by Shopee Product Sku thr API    ${input_shopee}    ${list_sku_san_pham[${index}]}
         ${resp}    API GET thông tin hàng hóa trên sàn Shopee     ${input_shopee}     ${list_sku_san_pham[${index}]}
@@ -168,8 +167,10 @@ Create order Shopee
         ${get_item_name}    set variable     ${get_item_name}[0]
         IF     '${get_item_id}'=='${get_parent_item_id}'
             Append To List     ${data_item}     { "itemId": "${get_item_id}", "itemSku": "${get_item_sku}", "itemName": "${get_item_name}", "variationOriginalPrice": ${list_gia_san_pham[${index}]}, "variationQuantityPurchased": ${list_so_luong_san_pham[${index}]} }
+            Append To List     ${data_item_Escrow}     { "item_id": ${get_item_id }, "item_name": "${get_item_name}", "item_sku": "${get_item_sku}", "model_id": 0, "model_name": "", "model_sku": "", "original_price": ${list_gia_san_pham}[${index}], "discounted_price": 50000, "discount_from_coin": 0, "discount_from_voucher_shopee": 0, "discount_from_voucher_seller": 0, "activity_type": "", "is_main_item": false, "activity_id": 0, "quantity_purchased": ${list_so_luong_san_pham}[${index}] }
         ELSE
             Append To List     ${data_item}     {"itemId":${get_parent_item_id},"itemSku":"${get_item_sku}","variationId":${get_item_id},"variationSku":"${get_item_sku}","variationOriginalPrice": ${list_gia_san_pham[${index}]},"variationQuantityPurchased": ${list_so_luong_san_pham[${index}]}}
+            Append To List     ${data_item_Escrow}     { "item_id": ${get_parent_item_id }, "item_name": "${get_item_name}", "item_sku": "${get_item_sku}", "model_id": 0, "model_name": "", "model_sku": "", "original_price": ${list_gia_san_pham}[${index}], "discounted_price": 50000, "discount_from_coin": 0, "discount_from_voucher_shopee": 0, "discount_from_voucher_seller": 0, "activity_type": "", "is_main_item": false, "activity_id": 0, "quantity_purchased": ${list_so_luong_san_pham}[${index}] }
         END
     END
     Log     ${data_item}
@@ -186,18 +187,6 @@ Create order Shopee
     Should Be Equal As Strings    ${resp.status_code}    201
     ${get_ma_dh_shopee}      Get data from response json     ${resp.json()}      $..orderSn
     ####### Tạo Escrow detail
-    ${data_item_Escrow}    create list
-     FOR    ${index}      IN RANGE    ${length}
-        ${get_item_id}     ${get_parent_item_id}     ${get_item_sku}    Get item id, parent item id and item sku in Shopee by Shopee Product Sku thr API    ${input_shopee}    ${list_sku_san_pham[${index}]}
-        ${resp}    API GET thông tin hàng hóa trên sàn Shopee     ${input_shopee}     ${list_sku_san_pham[${index}]}
-        ${get_item_name}      get value from json     ${resp.json()}    $..Data[?(@.ItemSku=='${get_item_sku}')].ItemName
-        ${get_item_name}    set variable     ${get_item_name}[0]
-        IF     '${get_item_id}'=='${get_parent_item_id}'
-            Append To List     ${data_item_Escrow}     { "item_id": ${get_item_id }, "item_name": "${get_item_name}", "item_sku": "${get_item_sku}", "model_id": 0, "model_name": "", "model_sku": "", "original_price": 3000, "discounted_price": 3000, "discount_from_coin": 0, "discount_from_voucher_shopee": 0, "discount_from_voucher_seller": 0, "activity_type": "", "is_main_item": false, "activity_id": 0, "quantity_purchased": 1 }
-        ELSE
-            Append To List     ${data_item_Escrow}     { "item_id": ${get_parent_item_id }, "item_name": "${get_item_name}", "item_sku": "${get_item_sku}", "model_id": 0, "model_name": "", "model_sku": "", "original_price": 3000, "discounted_price": 3000, "discount_from_coin": 0, "discount_from_voucher_shopee": 0, "discount_from_voucher_seller": 0, "activity_type": "", "is_main_item": false, "activity_id": 0, "quantity_purchased": 1 }
-        END
-    END
     ${data_item_Escrow}    Convert List to String     ${data_item_Escrow}
     ${data_escrow_detail}    Set Variable    { "order_sn": "${get_ma_dh_shopee} ", "shop_id": ${get_identitykey_id}, "buyer_user_name": "${ten_kh}", "return_order_sn_list": [], "order_income": { "escrow_amount": 0, "buyer_total_amount": 0, "original_price": 0, "seller_discount": 0, "shopee_discount": 0, "voucher_from_seller": 0, "voucher_from_shopee": 0, "coins": 0, "buyer_paid_shipping_fee": 0, "buyer_transaction_fee": 0, "cross_border_tax": 0, "payment_promotion": 0, "commission_fee": 0, "service_fee": 0, "seller_transaction_fee": 0, "seller_lost_compensation": 0, "seller_coin_cash_back": 0, "escrow_tax": 0, "final_shipping_fee": 0, "actual_shipping_fee": 0, "shopee_shipping_rebate": 0, "shipping_fee_discount_from_3pl": 0, "seller_shipping_discount": 0, "estimated_shipping_fee": 3.99, "seller_voucher_code": [], "drc_adjustable_refund": 0, "cost_of_goods_sold": 0, "original_cost_of_goods_sold": 3000, "original_shopee_discount": 0, "seller_return_refund": 2988.99, "reverse_shipping_fee": 0,"items": [${data_item_Escrow}] } }
     Log    ${data_escrow_detail}
