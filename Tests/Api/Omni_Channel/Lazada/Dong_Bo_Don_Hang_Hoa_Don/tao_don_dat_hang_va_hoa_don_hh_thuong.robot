@@ -4,7 +4,7 @@ Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Suite Setup        Login qua API
 
 *** Variables ***
-&{trang_thai_dic}  1=Chờ xử lý  2=Đang giao hàng  3=Giao thành công
+&{trang_thai_dic}                                   1=Chờ xử lý  2=Đang giao hàng  3=Giao thành công
 @{ten_san_pham_tren_san_case1}                      auto LZD CREATE ODER Bộ mỹ phẩm 04
 @{ma_SKU_san_pham_tren_san_case1}                   BSH
 @{list_ma_hang_tren_kv}                             GHDCB002
