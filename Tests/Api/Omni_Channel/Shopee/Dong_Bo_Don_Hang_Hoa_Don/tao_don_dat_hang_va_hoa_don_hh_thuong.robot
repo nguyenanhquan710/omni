@@ -16,17 +16,17 @@ Suite Setup        Login qua API
 #    [Tags]    KOL-1647   shopee   smoke   dev   system   api   order
     Lấy thông tin cấu hình thiết lập                                shopee
     Bật đồng đơn hàng                                               shopee
-    Mapping hàng hóa trên sàn                                       ${item_id[0]}  ${ma_hang_tren_kv[0]}
-    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}   ${sku_san_pham}   ${so_luong_san_pham}   ${gia_ban_san_pham}
+    Mapping hàng hóa trên sàn                                       ${item_id[0]}       ${ma_hang_tren_kv[0]}
+    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}      ${sku_san_pham}   ${so_luong_san_pham}   ${gia_ban_san_pham}
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
-    Chuyển trạng thái hóa đơn                                       ${shopee_shop}   ${ma_dh}       READY_TO_SHIP       LOGISTICS_REQUEST_CREATED
-    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd}        Chờ xử lý
-    Thay đổi trạng thái hóa đơn                                     ${shopee_shop}   ${ma_dh}       SHIPPED             LOGISTICS_READY
-    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd}        Đang giao hàng
-    Thay đổi trạng thái hóa đơn                                     ${shopee_shop}   ${ma_dh}       TO_CONFIRM_RECEIVE  LOGISTICS_READY
-    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd}        Đang giao hàng
-    Thay đổi trạng thái hóa đơn                                     ${shopee_shop}   ${ma_dh}       COMPLETED           LOGISTICS_DELIVERY_DONE
-    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd}        Giao thành công
+    Chuyển trạng thái hóa đơn                                       ${shopee_shop}      ${ma_dh}       READY_TO_SHIP       LOGISTICS_REQUEST_CREATED
+    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd}            Chờ xử lý
+    Thay đổi trạng thái hóa đơn                                     ${shopee_shop}      ${ma_dh}       SHIPPED             LOGISTICS_READY
+    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd}            Đang giao hàng
+    Thay đổi trạng thái hóa đơn                                     ${shopee_shop}      ${ma_dh}       TO_CONFIRM_RECEIVE  LOGISTICS_READY
+    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd}            Đang giao hàng
+    Thay đổi trạng thái hóa đơn                                     ${shopee_shop}      ${ma_dh}       COMPLETED           LOGISTICS_DELIVERY_DONE
+    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd}            Giao thành công
 
 [Shopee] Tạo đơn đặt hàng cho hàng hóa thường
     [Tags]      KOL-1646   shopee   smoke   dev   system   api   order
@@ -38,9 +38,9 @@ Suite Setup        Login qua API
     Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           98000
     Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}                 ${ten_hh_KV}
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                              ${sku_hh_san}    ${ma_hh_KV}
-    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}     ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}
+    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}     ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}     2000
     Tạo thông tin giao hàng                                         ${shopee_shop}     ${ma_dh}
-    Call shopee webhook create order                                ${ma_dh}    READY_TO_SHIP
+    Call shopee webhook create order                                ${ma_dh}           READY_TO_SHIP
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
 
 *** Keywords ***
