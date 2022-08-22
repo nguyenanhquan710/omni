@@ -562,7 +562,8 @@ Get ID của bảng giá qua API
     [Arguments]    ${ten_bang_gia}
     ${uri}    set variable    api/pricebook/filter?includeAll=true&Includes=PriceBookBranches&Includes=PriceBookCustomerGroups&Includes=PriceBookUsers&Includes=PriceBookDependency&IncludeSortName=true&%24inlinecount=allpages
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
-    ${resp1}=    Get Request    lolo    /${uri}
+    ${headers}    create dictionary      retailer=${RETAILER_NAME}        Authorization=${bearertoken}
+    ${resp1}=    Get Request    lolo    /${uri}     headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
     log    ${resp1.status_code}
