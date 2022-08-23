@@ -15,11 +15,12 @@ Suite Setup        Login qua API
 *** Test Cases ***
 [Lazada] Đồng bộ đơn hàng thành công qua danh sách lỗi khi chưa liên kết hh giữa sàn và KV
     [Tags]     KOL-1651    lazada    smoke    system   dev   api    order
+    Lấy thông tin cấu hình thiết lập quản lý giao dịch
+    Tùy chọn cho phép đặt hàng khi hết tồn kho                      false
     Lấy thông tin cấu hình thiết lập                                lazada
     Bật đồng bộ đơn hàng                                            lazada
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                ${ma_SKU_san_pham_tren_san_case1}[0]
     Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case1}     pending
-
 
 [Lazada] Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái pending
     [Tags]     KOL-1652    lazada    smoke     dev   api    order
