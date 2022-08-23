@@ -38,12 +38,49 @@ Suite Setup        Login qua API
     Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           98000
     Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}                 ${ten_hh_KV}
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                              ${sku_hh_san}    ${ma_hh_KV}
-    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}     ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}     2000
+    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}     ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
     Tạo thông tin giao hàng                                         ${shopee_shop}     ${ma_dh}
     Call shopee webhook create order                                ${ma_dh}           READY_TO_SHIP
-    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
+    Kiểm tra thông tin đơn hàng                                     ${ma_dh}        người mua AUTO_NAME_LWMUMbUlsL    ${ten_kh}
+#    Kiểm tra Lịch sử đồng bộ
 
+[Shopee] Huỷ đơn đặt hàng cho hàng hóa thường
+    [Tags]      KOL-1670   shopee   system   dev   system   api   order
+    Lấy thông tin cấu hình thiết lập                                shopee
+    Bật đồng đơn hàng                                               shopee
+    Tạo biến hàng hóa sàn và KV                                     SP003563                    KOL1646OrderShopee     KOL-1646 Tạo đơn đặt hàng thường shopee
+    Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
+    Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      4
+    Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           98000
+    Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}                 ${ten_hh_KV}
+    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                              ${sku_hh_san}    ${ma_hh_KV}
+    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}     ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
+    Tạo thông tin giao hàng                                         ${shopee_shop}     ${ma_dh}
+    Call shopee webhook create order                                ${ma_dh}           READY_TO_SHIP
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
+    Update order status cancelled Shopee thr API                    ${shopee_shop}   ${ma_dh}    CANCELLED
+    Call shopee webhook create order                                ${ma_dh}           CANCELLED
+
+dhjfkjfk
+    Assert values by status    KOL1661160153358     4
+#    ${resp}    Lấy thông tin đơn đặt hàng    KOL1661138557742
+#    ${a}    get value from json     ${resp.json()}     $..Customer.Name
+#    ${a}    get value from json     ${resp.json()}     $..InvoiceDeliveries
+#    log to console    ${a}
+#    Kiểm tra thông tin đơn hàng    KOL1661138557742
+4fs5f65
+    API GET thông tin hàng hóa trên sàn Lazada      ${lazada_shop}     BSH
 *** Keywords ***
+Kiểm tra Lịch sử đồng bộ
+    [Arguments]     @{noi_dung}
+    run keyword and warn on failure     Kiểm tra nội dung đồng bộ trên lịch sử thao tác    @{noi_dung}
+
+Kiểm tra thông tin đơn hàng
+    [Arguments]     ${ma_dh}     @{msg}
+    ${resp}    Lấy thông tin đơn đặt hàng    ${ma_dh}
+    should contains     ${resp.text}     @{msg}
+
 Tạo list biến đầu vào cho đơn hàng
     [Documentation]     Key này sẽ tạo cho ta 1 list gồm các giá trị truyền vào: ví dụ list1 = {1, 4, 8, d, f} để tạo biến cho toàn TC
     [Arguments]     ${ten_list}    @{gia_tri}
@@ -78,8 +115,8 @@ Mapping hàng hóa trên sàn
     Mapping product with shopee thr API              ${shopee_shop}   ${shopee_product_sku}  ${kv_product_sku}
 
 Tạo đơn đặt hàng trên sàn shopee
-    [Arguments]    ${input_shop_shopee}     ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}     ${giam_gia}=0
-    ${info}    create order Shopee     ${input_shop_shopee}  ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${giam_gia}
+    [Arguments]    ${input_shop_shopee}     ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}     #${giam_gia}=0
+    ${info}    create order Shopee     ${input_shop_shopee}  ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}     # ${giam_gia}
     ${get_ma_dh_shopee}     get from dictionary    ${info}     ma_dh_shopee
     ${item_id}              get from dictionary    ${info}     item_id
     ${ten_kh}               get from dictionary    ${info}     ten_kh
