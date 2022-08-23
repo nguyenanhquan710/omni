@@ -121,6 +121,7 @@ ${ma_sp_kv}                 AUTOinventoryCaseTiki
     Kiểm chi nhánh đã được tạo                          Chi nhánh A
     Lấy thông tin cấu hình thiết lập                    tiki
     Bật đồng bộ giá                                     tiki      0
+    Lấy thông tin cấu hình thiết lập                    tiki
     Bật đồng bộ tồn                                     tiki
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Tiki                       ${sku_hh_san}               ${ma_hh_KV}
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                        ${sku_hh_san}               ${ma_hh_KV}
