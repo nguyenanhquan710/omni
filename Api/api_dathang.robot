@@ -515,7 +515,6 @@ Get list invoice code frm Order api
     ${get_list_id_hd}    Get raw data from response json    ${get_resp}    $.Invoices..Code
     Return From Keyword    ${get_list_id_hd}
 
-
 Get list product frm list invoice frm Order api
     [Arguments]    ${get_id_hd}    ${list_hh_in_hd}
     [Timeout]    3 minutes
@@ -1438,12 +1437,17 @@ Lấy thông tin đơn đặt hàng
 Kiểm tra đơn hàng ở tab đã hủy
     [Arguments]     ${input_ma_dh}      # mã đơn hàng chỉ nhập phần sau dấu _ ex: KOL1661138557742     không nhập DHSPE_KOL1661138557742
     ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
-    ${path}          catenate       /orders/${get_id_order}?Includes=TotalQuantity%2CSeller%2CCashier%2CUser%2CCustomer%2CInvoices%2COrderPromotions
+    ${path}          catenate       orders?format=json&Includes=Branch&Includes=Customer&Includes=Payments&Includes=Seller&Includes=User&Includes=InvoiceOrderSurcharges&Includes=DeliveryInfoes&Includes=DeliveryPackages&ForSummaryRow=true&ForManageScreen=true&Includes=SaleChannel&Includes=Invoices&Includes=OrderPromotions&Includes=InvoiceWarranties&UsingTotalApi=false&%24inlinecount=allpages&CodeKey={}&DescriptionKey=&DescriptionProductKey=&ProductCodeKey=&ProductNameKey=&CustomerKey=&UserNameKey=&UserNameCreatedKey=&InvoiceCode=&DeliveryCode=&ExpectedDeliveryFilterType=alltime&ListStatus=%5B4%5D&%24top=15&%24filter=(BranchId+eq+${BRANCH_ID}+and+PurchaseDate+eq+%27month%27+and+PurchaseDate+eq+%27month%27+and+Status+eq+4)
+    ${path}     replace string using regexp     ${path}    {}    ${input_ma_dh}
     log    ${path}
     Create Session    API     https://kvpos.com:59923/api     headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=     get Request    API    ${path}
     log    ${response.text}
+    should contain      ${response.text}     "StatusValue":"Đã hủy"
     Should Be Equal As Strings    ${response.status_code}    200
+    ${get_id_order}    Get Value From Json    ${response.json()}     $..Data[?(@.Code =~ '${input_ma_dh}')].Id
+    ${get_id_order}    set variable if      ${get_id_order}     ${get_id_order[0]}    ${get_id_order}[0]    0
+    run keyword if      '${get_id_order}'=='0'    FAIL     mã đơn hàng ${input_ma_dh} không ở Tab Đã hủy
     [Return]      ${response}
 
 Assert values by status

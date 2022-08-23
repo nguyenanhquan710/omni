@@ -28,7 +28,7 @@ Suite Setup        Login qua API
     Thay đổi trạng thái hóa đơn                                     ${shopee_shop}      ${ma_dh}       COMPLETED           LOGISTICS_DELIVERY_DONE
     Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd}            Giao thành công
 
-[Shopee] Tạo đơn đặt hàng cho hàng hóa thường
+[Shopee] Tạo đơn đặt hàng và Hủy đơn cho hàng hóa thường
     [Tags]      KOL-1646   shopee   smoke   dev   system   api   order
     Lấy thông tin cấu hình thiết lập                                shopee
     Bật đồng đơn hàng                                               shopee
@@ -42,11 +42,22 @@ Suite Setup        Login qua API
     Tạo thông tin giao hàng                                         ${shopee_shop}     ${ma_dh}
     Call shopee webhook create order                                ${ma_dh}           READY_TO_SHIP
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
-    Kiểm tra thông tin đơn hàng                                     ${ma_dh}        người mua AUTO_NAME_LWMUMbUlsL    ${ten_kh}
+#    Kiểm tra thông tin đơn hàng                                     ${ma_dh}        người mua AUTO_NAME_LWMUMbUlsL    ${ten_kh}
 #    Kiểm tra Lịch sử đồng bộ
+    #TC 2 Hủy đơn đặt hàng
+    Update order status cancelled Shopee thr API                    ${shopee_shop}   ${ma_dh}    CANCELLED
+    Call shopee webhook create order                                ${ma_dh}           CANCELLED
+    Kiểm tra đơn hàng shopee ở tab đã hủy                           ${ma_dh}
 
-[Shopee] Huỷ đơn đặt hàng cho hàng hóa thường
-    [Tags]      KOL-1670   shopee   system   dev   system   api   order
+[Shopee] Tạo hóa đơn cho hàng hóa thường có trạng thái CANCELLED
+    [Documentation]     Status trạng thái giao hàng
+                    ...     Key: 1, Value: "Chờ xử lý"                           Key: 6, Value: "Đã hủy"
+                    ...    Key: 7, Value: "Đang lấy hàng",                      Key: 3, Value: "Giao thành công"
+                    ...    Key: 8, Value: "Chờ lấy lại"                         Key: 11, Value: "Chờ chuyển hoàn"
+                    ...    Key: 9, Value: "Đã lấy hàng"                         Key: 4, Value: "Đang chuyển hoàn"
+                    ...    Key: 2, Value: "Đang giao hàng"                      Key: 12, Value: "Chờ chuyển hoàn lại"
+                    ...    Key: 10, Value: "Chờ giao lại"                       Key: 5, Value: "Đã chuyển hoàn"
+    [Tags]      KOL-1672   shopee   smoke   dev   system   api   order
     Lấy thông tin cấu hình thiết lập                                shopee
     Bật đồng đơn hàng                                               shopee
     Tạo biến hàng hóa sàn và KV                                     SP003563                    KOL1646OrderShopee     KOL-1646 Tạo đơn đặt hàng thường shopee
@@ -59,19 +70,31 @@ Suite Setup        Login qua API
     Tạo thông tin giao hàng                                         ${shopee_shop}     ${ma_dh}
     Call shopee webhook create order                                ${ma_dh}           READY_TO_SHIP
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
+#    Kiểm tra thông tin đơn hàng                                     ${ma_dh}        người mua AUTO_NAME_LWMUMbUlsL    ${ten_kh}
+#    Kiểm tra Lịch sử đồng bộ
+    #TC 2 Hủy đơn đặt hàng
+    Update order status thr API                                     ${shopee_shop}   ${ma_dh}    READY_TO_SHIP
+    Call shopee webhook create order                                ${ma_dh}           READY_TO_SHIP
+    Chờ đến khi hóa đơn tạo thành công                              ${ma_dh}
+    Kiêm tra thông tin hóa đơn                                      ${ma_dh}     "StatusValue":"Đang xử lý"
+    Kiểm tra thông tin giao hàng                                    ${ma_dh}        1
     Update order status cancelled Shopee thr API                    ${shopee_shop}   ${ma_dh}    CANCELLED
     Call shopee webhook create order                                ${ma_dh}           CANCELLED
 
-dhjfkjfk
-    Assert values by status    KOL1661160153358     4
-#    ${resp}    Lấy thông tin đơn đặt hàng    KOL1661138557742
-#    ${a}    get value from json     ${resp.json()}     $..Customer.Name
-#    ${a}    get value from json     ${resp.json()}     $..InvoiceDeliveries
-#    log to console    ${a}
-#    Kiểm tra thông tin đơn hàng    KOL1661138557742
-4fs5f65
-    API GET thông tin hàng hóa trên sàn Lazada      ${lazada_shop}     BSH
 *** Keywords ***
+Kiêm tra thông tin hóa đơn
+    [Arguments]     ${ma_dh}     @{msg}
+    ${resp}    Lấy thông tin hóa đơn   ${ma_dh}
+    should contains     ${resp.text}     @{msg}
+
+Chờ đến khi hóa đơn tạo thành công
+    [Arguments]     ${ma_dh}
+    wait until keyword succeeds     3x     5s    Get invoice id   ${ma_dh}
+
+Kiểm tra đơn hàng shopee ở tab đã hủy
+    [Arguments]     ${ma_dh}
+    wait until keyword succeeds     3x     5s    Kiểm tra đơn hàng ở tab đã hủy    ${ma_dh}
+
 Kiểm tra Lịch sử đồng bộ
     [Arguments]     @{noi_dung}
     run keyword and warn on failure     Kiểm tra nội dung đồng bộ trên lịch sử thao tác    @{noi_dung}
@@ -135,7 +158,7 @@ Tạo đơn đặt hàng trên sàn shopee
     set test variable   ${dien_thoai}   ${dien_thoai}
     set test variable   ${dia_chi}      ${dia_chi}
     set test variable   ${phuong_xa}    ${phuong_xa}
-    log to console     Check mã đơn hàng ${ma_dh_kv}
+    log to console     Check mã đơn hàng ${ma_dh}
 
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
