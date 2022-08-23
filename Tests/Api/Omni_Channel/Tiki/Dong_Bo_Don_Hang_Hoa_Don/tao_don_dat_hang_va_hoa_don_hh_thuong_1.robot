@@ -1,0 +1,53 @@
+*** Settings ***
+Resource    dong_bo_don_hang_hoa_don_kw.robot
+Suite Setup        Login qua API
+
+*** Test Cases ***
+[Tiki] Tạo đơn đặt hàng trên KV trạng thái processing
+    [Documentation]     NOTE: yêu cầu sản phẩm trên sàn có liên kết với hàng hoá trên KV
+    [Tags]     KOL-7750    order    tiki    api   system   smoke   dev
+    Lấy thông tin cấu hình thiết lập                                tiki
+    Bật/Tắt đồng đơn hàng                                           tiki
+    Lấy item id của sản phẩm                                        ${list_SKU_sp_tren_san_1[0]}
+    Mapping hàng hóa trên sàn                                       ${list_SKU_sp_tren_san_1[0]}  ${list_ma_hang_KV_1[0]}
+    Tạo đơn đặt hàng trên sàn tiki                                  ${tiki_shop}       ${list_SKU_sp_tren_san_1}       ${list_ten_sp_tren_san_1}
+                                                                    ...    ${list_gia_sp_1}                 ${list_so_luong_sp_1}
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
+    Chuyển trạng thái đơn hàng                                      ${get_ma_dh_tiki}     processing
+    Kiểm tra trạng thái đơn hàng                                    ${ma_dh_kv}           Phiếu tạm
+
+[Tiki] Tạo đơn đặt hàng trên KV trạng thái queueing
+    [Documentation]     NOTE: yêu cầu sản phẩm trên sàn có liên kết với hàng hoá trên KV
+    [Tags]    KOL-7751   order    tiki    system    api   dev
+    Lấy thông tin cấu hình thiết lập                                tiki
+    Bật/Tắt đồng đơn hàng                                           tiki
+    Lấy item id của sản phẩm                                        ${list_SKU_sp_tren_san_1[0]}
+    Mapping hàng hóa trên sàn                                       ${list_SKU_sp_tren_san_1[0]}  ${list_ma_hang_KV_1[0]}
+    Tạo đơn đặt hàng trên sàn tiki                                  ${tiki_shop}       ${list_SKU_sp_tren_san_1}       ${list_ten_sp_tren_san_1}
+                                                                    ...    ${list_gia_sp_1}                 ${list_so_luong_sp_1}
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
+    Chuyển trạng thái đơn hàng                                      ${get_ma_dh_tiki}     queueing
+    Kiểm tra trạng thái đơn hàng                                    ${ma_dh_kv}           Phiếu tạm
+
+[Tiki] Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready_to_ship - shipping - successful_delivery -complete
+    [Documentation]     NOTE: yêu cầu sản phẩm trên sàn có liên kết với hàng hoá trên KV. Đây là TC tạo đơn hàng với trạng thái canceled
+    [Tags]     KOL-7753    tiki    smoke    dev   api   order
+    Lấy thông tin cấu hình thiết lập                                tiki
+    Bật/Tắt đồng đơn hàng                                           tiki
+    Lấy item id của sản phẩm                                        ${list_SKU_sp_tren_san_1[0]}
+    Mapping hàng hóa trên sàn                                       ${list_SKU_sp_tren_san_1[0]}  ${list_ma_hang_KV_1[0]}
+    Tạo đơn đặt hàng trên sàn tiki                                  ${tiki_shop}       ${list_SKU_sp_tren_san_1}       ${list_ten_sp_tren_san_1}
+                                                                    ...    ${list_gia_sp_1}                 ${list_so_luong_sp_1}
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
+    Chuyển trạng thái đơn hàng                                      ${get_ma_dh_tiki}                     picking
+    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                           Đang lấy hàng
+    Chuyển trạng thái đơn hàng                                      ${get_ma_dh_tiki}                     packaging
+    Chuyển trạng thái đơn hàng                                      ${get_ma_dh_tiki}                     finished_packing
+    Chuyển trạng thái đơn hàng                                      ${get_ma_dh_tiki}                     ready_to_ship
+    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                           Đã lấy hàng
+    Chuyển trạng thái đơn hàng                                      ${get_ma_dh_tiki}                     shipping
+    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                           Đang giao hàng
+    Chuyển trạng thái đơn hàng                                      ${get_ma_dh_tiki}                     successful_delivery
+    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                           Giao thành công
+    Chuyển trạng thái đơn hàng                                      ${get_ma_dh_tiki}                     complete
+    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                           Giao thành công
