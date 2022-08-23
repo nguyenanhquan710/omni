@@ -1408,7 +1408,7 @@ Assert order exist succeed
     ${id_don_hang}    Lấy ID đơn đặt hàng    ${input_ma_dh}
 
 Lấy ID đơn đặt hàng
-    [Arguments]     ${input_ma_dh}
+    [Arguments]     ${input_ma_dh}      # mã đơn hàng chỉ nhập phần sau dấu _ ex: KOL1661138557742     không nhập DHSPE_KOL1661138557742
     ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
     ${path}          catenate      /orders?format=json&Includes=Branch&Includes=Customer&Includes=Payments&Includes=Seller&Includes=User&Includes=InvoiceOrderSurcharges&Includes=DeliveryInfoes&Includes=DeliveryPackages&ForSummaryRow=true&ForManageScreen=true&Includes=SaleChannel&Includes=Invoices&Includes=OrderPromotions&Includes=InvoiceWarranties&UsingTotalApi=false&%24inlinecount=allpages&CodeKey={}&DescriptionKey=&DescriptionProductKey=&ProductCodeKey=&ProductNameKey=&CustomerKey=&UserNameKey=&UserNameCreatedKey=&InvoiceCode=&DeliveryCode=&ExpectedDeliveryFilterType=alltime&ListStatus=%5B1%2C5%2C2%2C3%5D&%24top=15&%24filter=(BranchId+eq+${BRANCH_ID}+and+PurchaseDate+eq+%27month%27+and+PurchaseDate+eq+%27month%27)
     ${path}    replace string using regexp        ${path}     {}     ${input_ma_dh}
@@ -1417,10 +1417,34 @@ Lấy ID đơn đặt hàng
     ${response}=     get Request    API    ${path}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
-    ${get_id_order}    Get Value From Json    ${response.json()}     $..Data[?(@.Code == '${input_ma_dh}')].Id
+    ${get_id_order}    Get Value From Json    ${response.json()}     $..Data[?(@.Code =~ '${input_ma_dh}')].Id
     ${get_id_order}    set variable if      ${get_id_order}     ${get_id_order[0]}    ${get_id_order}[0]    0
     run keyword if      '${get_id_order}'=='0'    FAIL     mã đơn hàng ${input_ma_dh} chưa tạo thành công
     [Return]      ${get_id_order}
+
+Lấy thông tin đơn đặt hàng
+    [Arguments]     ${input_ma_dh}      # mã đơn hàng chỉ nhập phần sau dấu _ ex: KOL1661138557742     không nhập DHSPE_KOL1661138557742
+    ####thông tin hàng hóa đặt hàng
+    ${get_id_order}     Lấy ID đơn đặt hàng      ${input_ma_dh}
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    ${path}          catenate       /orders/${get_id_order}?Includes=TotalQuantity%2CSeller%2CCashier%2CUser%2CCustomer%2CInvoices%2COrderPromotions
+    log    ${path}
+    Create Session    API     https://kvpos.com:59923/api     headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     get Request    API    ${path}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]      ${response}
+
+Kiểm tra đơn hàng ở tab đã hủy
+    [Arguments]     ${input_ma_dh}      # mã đơn hàng chỉ nhập phần sau dấu _ ex: KOL1661138557742     không nhập DHSPE_KOL1661138557742
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    ${path}          catenate       /orders/${get_id_order}?Includes=TotalQuantity%2CSeller%2CCashier%2CUser%2CCustomer%2CInvoices%2COrderPromotions
+    log    ${path}
+    Create Session    API     https://kvpos.com:59923/api     headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     get Request    API    ${path}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]      ${response}
 
 Assert values by status
     [Documentation]    #1 : Phiếu tạm, 2: Đang giao hàng, 3: Hoàn thành, 4: Đã hủy

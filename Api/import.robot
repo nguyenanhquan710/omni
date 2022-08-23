@@ -36,3 +36,4 @@ Resource    api_xuathuy.robot
 Resource    api_yeucau_suachua.robot
 Resource    audit_trail.robot
 Resource    api_tiktok.robot
+Resource    ../Common/Lib/common_keywords.robot

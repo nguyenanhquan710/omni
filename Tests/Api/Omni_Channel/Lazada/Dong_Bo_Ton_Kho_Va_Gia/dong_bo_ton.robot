@@ -48,13 +48,15 @@ ${ten_nhom}           auto_test
    [Tags]   KOL-10267    lazada          system  live    dev   api    inventory
    [Documentation]    Cập nhật kết nối => Thay đổi công thức đồng bộ số lượng bán = tồn kho - đặt hàng
         ...            Expected Result: Đồng bộ tồn kho đúng theo công thức = tồn kho - đặt hàng lên sàn
-   Tạo đơn đặt hàng MHBH                        ${ma_sp_kv}     3
+   Tạo biến hàng hóa sàn và KV                 BSXAuto1234           10267dSpmoiLazada    Lazada đồng bộ tồn 10267 LZD
+   Kiểm tra hàng hóa KV đã được tạo            ${ma_hh_KV}           ${ten_hh_KV}
+   Tạo đơn đặt hàng MHBH                       ${ma_hh_KV}     3
    Lấy thông tin cấu hình thiết lập            lazada
    Bật đồng bộ tồn                             lazada       2
-   Lấy item id của sản phẩm                    ${lazada_shop}   ${ten_sp_kv}
-   Mapping hàng hóa trên sàn                   ${ma_sku_lazada}  ${ma_sp_kv}
-   Lấy thông tin tồn kho hh KV                 ${ma_sp_kv}
-   Lấy thông tin khách hàng đặt qua API        ${ma_sp_kv}
+   Lấy item id của sản phẩm                    ${lazada_shop}   ${ma_hh_KV}
+   Mapping hàng hóa trên sàn                   ${sku_hh_san}      ${ma_hh_kv}
+   Lấy thông tin tồn kho hh KV                 ${ma_hh_kv}
+   Lấy thông tin khách hàng đặt qua API        ${ma_hh_kv}
    Kiểm tra đồng bộ tồn kho trên Lazada theo công thức tồn kho trừ đặt hàng
    [Teardown]      run keyword and ignore error     Delete order frm Order code     ${order_code}
 
