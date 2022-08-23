@@ -1014,7 +1014,7 @@ Get product info and new price frm list product
 Get product name and price frm API
     [Arguments]    ${input_mahang}
     [Timeout]    3 minutes
-    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}    ${input_mahang}
     ${get_resp_danhmuc_hh}    Get Request and return body    ${endpoint_danhmuc_hh_co_dvt}
     ${jsonpath_productname}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].FullName    ${input_mahang}
     ${jsonpath_baseprice}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${input_mahang}
@@ -1523,7 +1523,7 @@ Cập nhật mã hàng hóa qua API
     [Arguments]    ${ma_sp}    ${pr_type}    ${ma_sp_update}
     [Timeout]    3 minutes
     ${get_prd_id}    Get product ID    ${ma_sp}
-    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}   ${ma_sp}
     ${get_resp}    Get Request and return body    ${endpoint_pr}
     ${jsonpath_ton}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].OnHand    ${ma_sp}
     ${jsonpath_price}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${ma_sp}
@@ -1802,7 +1802,7 @@ Get list product id thr API
 Get product id thr API
     [Arguments]    ${input_product}
     ${list_id_sp}    Create List
-    ${endpoint_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}     ${input_product}
     ${resp}    Get Request and return body    ${endpoint_hh_co_dvt}
     ${jsonpath_id_sp}    StringFormat.Format String     $..Data[?(@.Code == '{0}')].Id    ${input_product}
     ${get_prd_id}    Get data from response json    ${resp}    ${jsonpath_id_sp}

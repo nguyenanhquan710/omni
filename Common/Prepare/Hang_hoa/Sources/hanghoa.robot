@@ -314,11 +314,12 @@ Add categories thr API
 Add combo
     [Arguments]    ${ui_combo_code}    ${ten_sp}    ${nhom}    ${giaban}    ${ui_code_pr1}    ${soluong1}
     ...    ${ui_code_pr2}    ${soluong2}
-    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr_1}    StringFormat.Format String    ${${endpoint_danhmuc_hh_search_product_key}}    ${BRANCH_ID}   ${ui_code_pr1}
+    ${endpoint_pr_2}    StringFormat.Format String    ${${endpoint_danhmuc_hh_search_product_key}}    ${BRANCH_ID}   ${ui_code_pr2}
     ${jsonpath_product_id1}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${ui_code_pr1}
     ${jsonpath_product_id2}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${ui_code_pr2}
-    ${get_product_id1}    Get data from API    ${endpoint_pr}    ${jsonpath_product_id1}
-    ${get_product_id2}    Get data from API    ${endpoint_pr}    ${jsonpath_product_id2}
+    ${get_product_id1}    Get data from API    ${endpoint_pr_1}    ${jsonpath_product_id1}
+    ${get_product_id2}    Get data from API    ${endpoint_pr_2}    ${jsonpath_product_id2}
     ${cat_id}    Hanghoa.Get category ID    ${nhom}
     Add combo products    ${ui_combo_code}    ${ten_sp}    ${cat_id}    ${giaban}    ${get_product_id1}    ${soluong1}
     ...    ${get_product_id2}    ${soluong2}
