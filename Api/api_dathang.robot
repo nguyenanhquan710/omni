@@ -1517,3 +1517,12 @@ Assert order summary values after excute
 Assert order summary values until succeed
     [Arguments]     ${order_code}      ${input_ma_kh}     ${input_khachcantra}    ${input_khachdatra}   ${input_trangthai_dh}
     Wait Until Keyword Succeeds    3x    3x    Assert order summary values after excute    ${order_code}      ${input_ma_kh}       ${input_khachcantra}    ${input_khachdatra}   ${input_trangthai_dh}
+
+Get trạng thái đơn đặt hàng
+    [Arguments]    ${input_ma_dh}
+    [Timeout]    5 minutes
+    ${jsonpath_id_order}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
+    ${get_id_order}    Get data from API    ${endpoint_order}    ${jsonpath_id_order}
+    ${endpoint_order_detail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_order}
+    ${get_trangthai_in_order}    Get data from API    ${endpoint_order_detail}    $.StatusValue
+    Return From Keyword    ${get_trangthai_in_order}
