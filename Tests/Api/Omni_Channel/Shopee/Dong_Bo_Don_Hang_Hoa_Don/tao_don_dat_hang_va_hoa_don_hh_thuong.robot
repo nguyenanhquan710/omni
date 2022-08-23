@@ -62,15 +62,6 @@ Suite Setup        Login qua API
     Update order status cancelled Shopee thr API                    ${shopee_shop}   ${ma_dh}    CANCELLED
     Call shopee webhook create order                                ${ma_dh}           CANCELLED
 
-dhjfkjfk
-    Assert values by status    KOL1661160153358     4
-#    ${resp}    Lấy thông tin đơn đặt hàng    KOL1661138557742
-#    ${a}    get value from json     ${resp.json()}     $..Customer.Name
-#    ${a}    get value from json     ${resp.json()}     $..InvoiceDeliveries
-#    log to console    ${a}
-#    Kiểm tra thông tin đơn hàng    KOL1661138557742
-4fs5f65
-    API GET thông tin hàng hóa trên sàn Lazada      ${lazada_shop}     BSH
 *** Keywords ***
 Kiểm tra Lịch sử đồng bộ
     [Arguments]     @{noi_dung}

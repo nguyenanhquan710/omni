@@ -124,12 +124,12 @@ ${ma_sp_kv}                 AUTOinventoryCaseTiki
     Lấy thông tin cấu hình thiết lập                    tiki
     Bật đồng bộ tồn                                     tiki
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Tiki                       ${sku_hh_san}               ${ma_hh_KV}
-    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                        ${sku_hh_san}               ${ma_hh_KV}
+    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết               ${sku_hh_san}               ${ma_hh_KV}
     Tạo giá bán ngẫu nhiên
-    Update product thr API                              none  	${ma_hh_KV}     none          ${gia_moi}   444      branch_name=Chi nhánh A
+    Update product thr API                              none  	${ma_hh_KV}     none      ${gia_moi}   444      branch_name=Chi nhánh A
     Kiểm tra Lịch sử đồng bộ                            Đồng bộ thông tin giá bán hàng hóa: Tiki shop: ${tiki_shop}, Bảng giá bán: - ${ma_hh_KV} thành công: Giá bán: ${gia_moi_kv}
     Lấy item id của sản phẩm trên tiki                  ${tiki_shop}        ${ma_sp_kv}
-    Kiểm tra không đồng bộ tồn KV lên sàn               ${ma_hh_KV}             ${sku_hh_san}    branch_name=Chi nhánh A
+    Kiểm tra không đồng bộ tồn KV lên sàn               ${ma_hh_KV}         ${sku_hh_san}    branch_name=Chi nhánh A
     Kiểm tra đồng bộ giá trên Tiki thông qua API        ${id_sp_tiki}       ${gia_moi}
 
 *** Keywords ***
