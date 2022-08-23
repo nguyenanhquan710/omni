@@ -42,6 +42,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Kiểm chi nhánh đã được tạo                          Chi nhánh A
     Lấy thông tin cấu hình thiết lập                    sendo
     Bật đồng bộ giá                                     sendo      0
+    Lấy thông tin cấu hình thiết lập                    sendo
     Bật đồng bộ tồn                                     sendo
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn sendo                         ${sku_hh_san}               ${ma_hh_KV}
     Kiểm tra hàng hóa đã tự động mapping qua API        ${sku_hh_san}               ${ma_hh_KV}

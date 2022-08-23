@@ -1587,7 +1587,7 @@ Cập nhật giá hàng hóa API
     [Arguments]    ${ma_sp}    ${pr_type}    ${gia_ban}
     [Timeout]    3 minutes
     ${get_prd_id}    Get product ID    ${ma_sp}
-    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}   ${ma_sp}
     ${get_resp}    Get Request and return body    ${endpoint_pr}
     ${jsonpath_ton}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].OnHand    ${ma_sp}
     ${jsonpath_price}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${ma_sp}
