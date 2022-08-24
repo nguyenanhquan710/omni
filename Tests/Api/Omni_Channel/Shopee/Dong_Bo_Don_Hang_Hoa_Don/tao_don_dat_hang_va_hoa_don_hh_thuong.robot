@@ -15,7 +15,7 @@ Suite Setup        Login qua API
 [Shopee] Tạo hóa đơn cho hàng hóa thường có trạng thái COMPLETED - LOGISTICS_DELIVERY_DONE
 #    [Tags]    KOL-1647   shopee   smoke   dev   system   api   order
     Lấy thông tin cấu hình thiết lập                                shopee
-    Bật đồng đơn hàng                                               shopee
+    Bật/Tắt đồng đơn hàng                                               shopee
     Mapping hàng hóa trên sàn                                       ${item_id[0]}       ${ma_hang_tren_kv[0]}
     Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}      ${sku_san_pham}   ${so_luong_san_pham}   ${gia_ban_san_pham}
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
@@ -28,22 +28,82 @@ Suite Setup        Login qua API
     Thay đổi trạng thái hóa đơn                                     ${shopee_shop}      ${ma_dh}       COMPLETED           LOGISTICS_DELIVERY_DONE
     Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd}            Giao thành công
 
-[Shopee] Tạo đơn đặt hàng cho hàng hóa thường
+[Shopee] Tạo đơn đặt hàng và Hủy đơn cho hàng hóa thường
     [Tags]      KOL-1646   shopee   smoke   dev   system   api   order
     Lấy thông tin cấu hình thiết lập                                shopee
-    Bật đồng đơn hàng                                               shopee
+    Bật/Tắt đồng đơn hàng                                               shopee
     Tạo biến hàng hóa sàn và KV                                     SP003563                    KOL1646OrderShopee     KOL-1646 Tạo đơn đặt hàng thường shopee
     Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
     Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      4
     Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           98000
     Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}                 ${ten_hh_KV}
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                              ${sku_hh_san}    ${ma_hh_KV}
-    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}     ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}     2000
+    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}     ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
     Tạo thông tin giao hàng                                         ${shopee_shop}     ${ma_dh}
     Call shopee webhook create order                                ${ma_dh}           READY_TO_SHIP
-    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
+#    Kiểm tra thông tin đơn hàng                                     ${ma_dh}        người mua AUTO_NAME_LWMUMbUlsL    ${ten_kh}
+#    Kiểm tra Lịch sử đồng bộ
+    #TC 2 Hủy đơn đặt hàng
+    Update order status cancelled Shopee thr API                    ${shopee_shop}   ${ma_dh}    CANCELLED
+    Call shopee webhook create order                                ${ma_dh}           CANCELLED
+    Kiểm tra đơn hàng shopee ở tab đã hủy                           ${ma_dh}
+
+[Shopee] Tạo hóa đơn cho hàng hóa thường có trạng thái CANCELLED
+    [Documentation]     Status trạng thái giao hàng
+                    ...     Key: 1, Value: "Chờ xử lý"                           Key: 6, Value: "Đã hủy"
+                    ...    Key: 7, Value: "Đang lấy hàng",                      Key: 3, Value: "Giao thành công"
+                    ...    Key: 8, Value: "Chờ lấy lại"                         Key: 11, Value: "Chờ chuyển hoàn"
+                    ...    Key: 9, Value: "Đã lấy hàng"                         Key: 4, Value: "Đang chuyển hoàn"
+                    ...    Key: 2, Value: "Đang giao hàng"                      Key: 12, Value: "Chờ chuyển hoàn lại"
+                    ...    Key: 10, Value: "Chờ giao lại"                       Key: 5, Value: "Đã chuyển hoàn"
+    [Tags]      KOL-1672   shopee   smoke   dev   system   api   order
+    Lấy thông tin cấu hình thiết lập                                shopee
+    Bật/Tắt đồng đơn hàng                                               shopee
+    Tạo biến hàng hóa sàn và KV                                     SP003563                    KOL1646OrderShopee     KOL-1646 Tạo đơn đặt hàng thường shopee
+    Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
+    Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      4
+    Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           98000
+    Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}                 ${ten_hh_KV}
+    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                              ${sku_hh_san}    ${ma_hh_KV}
+    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}     ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
+    Tạo thông tin giao hàng                                         ${shopee_shop}     ${ma_dh}
+    Call shopee webhook create order                                ${ma_dh}           READY_TO_SHIP
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
+#    Kiểm tra thông tin đơn hàng                                     ${ma_dh}        người mua AUTO_NAME_LWMUMbUlsL    ${ten_kh}
+#    Kiểm tra Lịch sử đồng bộ
+    #TC 2 Hủy đơn đặt hàng
+    Update order status thr API                                     ${shopee_shop}   ${ma_dh}    READY_TO_SHIP
+    Call shopee webhook create order                                ${ma_dh}           READY_TO_SHIP
+    Chờ đến khi hóa đơn tạo thành công                              ${ma_dh}
+    Kiêm tra thông tin hóa đơn                                      ${ma_dh}     "StatusValue":"Đang xử lý"
+    Kiểm tra thông tin giao hàng                                    ${ma_dh}        1
+    Update order status cancelled Shopee thr API                    ${shopee_shop}   ${ma_dh}    CANCELLED
+    Call shopee webhook create order                                ${ma_dh}           CANCELLED
 
 *** Keywords ***
+Kiêm tra thông tin hóa đơn
+    [Arguments]     ${ma_dh}     @{msg}
+    ${resp}    Lấy thông tin hóa đơn   ${ma_dh}
+    should contains     ${resp.text}     @{msg}
+
+Chờ đến khi hóa đơn tạo thành công
+    [Arguments]     ${ma_dh}
+    wait until keyword succeeds     3x     5s    Get invoice id   ${ma_dh}
+
+Kiểm tra đơn hàng shopee ở tab đã hủy
+    [Arguments]     ${ma_dh}
+    wait until keyword succeeds     3x     5s    Kiểm tra đơn hàng ở tab đã hủy    ${ma_dh}
+
+Kiểm tra Lịch sử đồng bộ
+    [Arguments]     @{noi_dung}
+    run keyword and warn on failure     Kiểm tra nội dung đồng bộ trên lịch sử thao tác    @{noi_dung}
+
+Kiểm tra thông tin đơn hàng
+    [Arguments]     ${ma_dh}     @{msg}
+    ${resp}    Lấy thông tin đơn đặt hàng    ${ma_dh}
+    should contains     ${resp.text}     @{msg}
+
 Tạo list biến đầu vào cho đơn hàng
     [Documentation]     Key này sẽ tạo cho ta 1 list gồm các giá trị truyền vào: ví dụ list1 = {1, 4, 8, d, f} để tạo biến cho toàn TC
     [Arguments]     ${ten_list}    @{gia_tri}
@@ -78,8 +138,8 @@ Mapping hàng hóa trên sàn
     Mapping product with shopee thr API              ${shopee_shop}   ${shopee_product_sku}  ${kv_product_sku}
 
 Tạo đơn đặt hàng trên sàn shopee
-    [Arguments]    ${input_shop_shopee}     ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}     ${giam_gia}=0
-    ${info}    create order Shopee     ${input_shop_shopee}  ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${giam_gia}
+    [Arguments]    ${input_shop_shopee}     ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}     #${giam_gia}=0
+    ${info}    create order Shopee     ${input_shop_shopee}  ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}     # ${giam_gia}
     ${get_ma_dh_shopee}     get from dictionary    ${info}     ma_dh_shopee
     ${item_id}              get from dictionary    ${info}     item_id
     ${ten_kh}               get from dictionary    ${info}     ten_kh
@@ -98,7 +158,7 @@ Tạo đơn đặt hàng trên sàn shopee
     set test variable   ${dien_thoai}   ${dien_thoai}
     set test variable   ${dia_chi}      ${dia_chi}
     set test variable   ${phuong_xa}    ${phuong_xa}
-    log to console     Check mã đơn hàng ${ma_dh_kv}
+    log to console     Check mã đơn hàng ${ma_dh}
 
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}

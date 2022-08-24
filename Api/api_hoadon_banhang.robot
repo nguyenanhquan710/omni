@@ -13,6 +13,7 @@ Resource          api_danhmuc_hanghoa.robot
 Resource          api_mhbh.robot
 Resource          ../Common/Lib/comparasion.robot
 Resource          api_khachhang.robot
+Resource          ../Common/Lib/common_keywords.robot
 
 *** Variables ***
 ${endpoint_invoice_detail}    /invoices/{0}?Includes=TotalQuantity&Includes=Order&Includes=User&Includes=SoldBy&Includes=Return&Includes=Payments&Includes=Customer&Includes=PriceBook&Includes=InvoicePromotions&Includes=InvoiceOrderSurcharges    # 0 la ID hoa don
@@ -74,16 +75,6 @@ Get invoice info
     ${get_ten_kenh_bh}    Get data from API    ${endpoint_kenhbanhang}    $..Data..Name
     Return From Keyword    ${get_thoigian_hd}    ${get_ma_kh}    ${get_banggia_by_hd}    ${get_ma_dh_in_hd}    ${get_trangthai}    ${get_branch}
     ...    ${get_nguoi_ban_in_hd}    ${get_nguoi_tao_in_hd}    ${get_ten_kenh_bh}
-
-Lấy thông tin hóa đơn
-    [Arguments]    ${ma_hd}
-    ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
-    ${jsonpath_invoice_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")]..Id    ${ma_hd}
-    ${get_invoice_id}    Get data from API    ${endpoint_hoadon_by_branch}    ${jsonpath_invoice_id}
-    should not be equal as numbers    ${get_invoice_id}     0
-    ${endpoint_invoice_by_id}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
-    ${response}    Get Request and return Response    ${endpoint_invoice_by_id}
-    [Return]    ${response}
 
 Get every single product sale in detail in invoice
     [Arguments]    ${invoice_code}    ${input_ma_sp}
@@ -759,11 +750,44 @@ Get Hoá đơn id theo mã đơn hàng
 
 Get invoice id
     [Arguments]    ${invoice_code}
-    ${jsonpath_id_hd}    catenate    $..Data[?(@.Code == '${invoice_code}')].Id
-    ${BRANCH_ID}    catenate    ${BRANCH_ID}
-    ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    {0}   ${BRANCH_ID}
-    ${get_id_hd}    Get data from API    ${endpoint_hoadon_by_branch}    ${jsonpath_id_hd}
-    Return From Keyword    ${get_id_hd}
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    ${path}          catenate      /invoices/list?format=json&Includes=BranchName&Includes=Branch&Includes=DeliveryInfoes&Includes=DeliveryPackages&Includes=Customer&Includes=Payments&Includes=SoldBy&Includes=User&Includes=InvoiceOrderSurcharges&Includes=Order&ForSummaryRow=true&Includes=SaleChannel&Includes=Returns&Includes=InvoiceMedicine&Includes=PriceBook&UsingTotalApi=true&UsingStoreProcedure=false&%24inlinecount=allpages&CustomerKey=&UserNameKey=&CreateUserName=&SerialKey=&BatchExpireKey=&DescriptionProductKey=&DeliveryCode=&ExpectedDeliveryFilterType=alltime&OrderCode=&FiltersForOrm=%7B%22Code%22%3A%22{}%22%2C%22Description%22%3A%22%22%2C%22DescriptionProduct%22%3A%22%22%2C%22BranchIds%22%3A%5B${BRANCH_ID}%5D%2C%22PriceBookIds%22%3A%5B%5D%2C%22FromDate%22%3Anull%2C%22ToDate%22%3Anull%2C%22TimeRange%22%3A%22month%22%2C%22InvoiceStatus%22%3A%5B%223%22%2C%221%22%5D%2C%22UsingCod%22%3A%5B%5D%2C%22TableIds%22%3A%5B%5D%2C%22SalechannelIds%22%3A%5B%5D%2C%22StartDeliveryDate%22%3Anull%2C%22EndDeliveryDate%22%3Anull%2C%22UsingPrescription%22%3A2%2C%22Prescription%22%3A%22%22%2C%22Patient%22%3A%22%22%2C%22Diagnosis%22%3A%22%22%7D&%24top=15&%24filter=(substringof(%27{}%27%2CCode)+and+PurchaseDate+eq+%27month%27+and+(Status+eq+3+or+Status+eq+1))
+    ${path}    replace string using regexp        ${path}     {}     ${invoice_code}
+    log    ${path}
+    Create Session    API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     Post Request    API    ${path}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    ${get_id_invoice}    Get Value From Json    ${response.json()}     $..Data[?(@.Code =~ '${invoice_code}')].Id
+    ${get_id_invoice}    set variable if      ${get_id_invoice}     ${get_id_invoice[0]}    ${get_id_invoice}[0]    0
+    run keyword if      '${get_id_invoice}'=='0'    FAIL     mã hóa đơn ${input_ma_dh} chưa tạo thành công
+    [Return]      ${get_id_invoice}
+
+Lấy thông tin hóa đơn
+    [Arguments]     ${ma_hd}
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    ${id_hd}    Get invoice id     ${ma_hd}
+    ${path}          catenate      /invoices/${id_hd}?Includes=TotalQuantity%2COrder%2CUser%2CSoldBy%2CReturn%2CPayments%2CCustomer%2CPriceBook%2CInvoicePromotions%2CInvoiceOrderSurcharges%2CInvoiceWarranties%2CDeliveryPayments
+    log    ${path}
+    Create Session    API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     Get Request    API    ${path}
+    log    ${response.text}
+    [Return]     ${response}
+
+Kiểm tra thông tin giao hàng
+    [Documentation]        Key: 1, Value: "Chờ xử lý"                           Key: 6, Value: "Đã hủy"
+                    ...    Key: 7, Value: "Đang lấy hàng",                      Key: 3, Value: "Giao thành công"
+                    ...    Key: 8, Value: "Chờ lấy lại"                         Key: 11, Value: "Chờ chuyển hoàn"
+                    ...    Key: 9, Value: "Đã lấy hàng"                         Key: 4, Value: "Đang chuyển hoàn"
+                    ...    Key: 2, Value: "Đang giao hàng"                      Key: 12, Value: "Chờ chuyển hoàn lại"
+                    ...    Key: 10, Value: "Chờ giao lại"                       Key: 5, Value: "Đã chuyển hoàn"
+    [Arguments]     ${ma_dh}     ${expect_key}     @{check_msg}
+    ${res}    Lấy thông tin hóa đơn    ${ma_dh}
+    ${res1}    catenate     ${res.json()['DeliveryInfo']}
+    ${status}   catenate    ${res.json()['DeliveryInfo']['Status']}
+    log      ${status}
+    should be equal as strings    ${status}[0]     ${expect_key}
+    should contains     ${res1}     @{check_msg}
 
 Get invoice detail id
     [Arguments]    ${invoice_code}
