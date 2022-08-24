@@ -1014,7 +1014,7 @@ Get product info and new price frm list product
 Get product name and price frm API
     [Arguments]    ${input_mahang}
     [Timeout]    3 minutes
-    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}    ${input_mahang}
     ${get_resp_danhmuc_hh}    Get Request and return body    ${endpoint_danhmuc_hh_co_dvt}
     ${jsonpath_productname}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].FullName    ${input_mahang}
     ${jsonpath_baseprice}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${input_mahang}
@@ -1523,7 +1523,7 @@ Cập nhật mã hàng hóa qua API
     [Arguments]    ${ma_sp}    ${pr_type}    ${ma_sp_update}
     [Timeout]    3 minutes
     ${get_prd_id}    Get product ID    ${ma_sp}
-    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}   ${ma_sp}
     ${get_resp}    Get Request and return body    ${endpoint_pr}
     ${jsonpath_ton}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].OnHand    ${ma_sp}
     ${jsonpath_price}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${ma_sp}
@@ -1587,7 +1587,7 @@ Cập nhật giá hàng hóa API
     [Arguments]    ${ma_sp}    ${pr_type}    ${gia_ban}
     [Timeout]    3 minutes
     ${get_prd_id}    Get product ID    ${ma_sp}
-    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}   ${ma_sp}
     ${get_resp}    Get Request and return body    ${endpoint_pr}
     ${jsonpath_ton}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].OnHand    ${ma_sp}
     ${jsonpath_price}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].BasePrice    ${ma_sp}
@@ -1638,8 +1638,9 @@ Cập nhật giá hàng hóa API
     ${data1}    Evaluate    (None, '[]')
     ${payload}    Create Dictionary    Product=${data}    ListUnitPriceBookDetail=${data1}
     Log    ${payload}
+    ${headers}=     create dictionary      Authorization=${bearertoken}     retailer=${RETAILER_NAME}      branchid=${BRANCH_ID}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
-    ${resp1}=    Post Request    lolo    /products/photo    files=${payload}
+    ${resp1}=    Post Request    lolo    /products/photo    files=${payload}     headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
     log    ${resp1.status_code}
@@ -1649,7 +1650,8 @@ Delete product thr API
     [Arguments]    ${input_prd_code}
     [Timeout]    3 minutes
     ${product_id}    get product id     ${input_prd_code}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${headers}=     create dictionary      Authorization=${bearertoken}     retailer=${RETAILER_NAME}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     headers=${headers}      verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    run keyword if    '${product_id}'!='0'     Delete Request    lolo    /products/${product_id}
     Log    ${resp1.json()}
     log    ${resp1.status_code}
@@ -1800,7 +1802,7 @@ Get list product id thr API
 Get product id thr API
     [Arguments]    ${input_product}
     ${list_id_sp}    Create List
-    ${endpoint_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}     ${input_product}
     ${resp}    Get Request and return body    ${endpoint_hh_co_dvt}
     ${jsonpath_id_sp}    StringFormat.Format String     $..Data[?(@.Code == '{0}')].Id    ${input_product}
     ${get_prd_id}    Get data from response json    ${resp}    ${jsonpath_id_sp}

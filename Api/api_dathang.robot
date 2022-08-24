@@ -515,7 +515,6 @@ Get list invoice code frm Order api
     ${get_list_id_hd}    Get raw data from response json    ${get_resp}    $.Invoices..Code
     Return From Keyword    ${get_list_id_hd}
 
-
 Get list product frm list invoice frm Order api
     [Arguments]    ${get_id_hd}    ${list_hh_in_hd}
     [Timeout]    3 minutes
@@ -1405,9 +1404,51 @@ Get info and validate order combine - orders have promotion
 
 Assert order exist succeed
     [Arguments]    ${input_ma_dh}
-    ${jsonpath_id_order}    catenate    $..Data[?(@.Code == '${input_ma_dh}')].Id
-    ${get_id_order}    Get data from API    ${endpoint_order}    ${jsonpath_id_order}
-    Should Not Be Equal As Numbers    ${get_id_order}     0
+    ${id_don_hang}    Lấy ID đơn đặt hàng    ${input_ma_dh}
+
+Lấy ID đơn đặt hàng
+    [Arguments]     ${input_ma_dh}      # mã đơn hàng chỉ nhập phần sau dấu _ ex: KOL1661138557742     không nhập DHSPE_KOL1661138557742
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    ${path}          catenate      /orders?format=json&Includes=Branch&Includes=Customer&Includes=Payments&Includes=Seller&Includes=User&Includes=InvoiceOrderSurcharges&Includes=DeliveryInfoes&Includes=DeliveryPackages&ForSummaryRow=true&ForManageScreen=true&Includes=SaleChannel&Includes=Invoices&Includes=OrderPromotions&Includes=InvoiceWarranties&UsingTotalApi=false&%24inlinecount=allpages&CodeKey={}&DescriptionKey=&DescriptionProductKey=&ProductCodeKey=&ProductNameKey=&CustomerKey=&UserNameKey=&UserNameCreatedKey=&InvoiceCode=&DeliveryCode=&ExpectedDeliveryFilterType=alltime&ListStatus=%5B1%2C5%2C2%2C3%5D&%24top=15&%24filter=(BranchId+eq+${BRANCH_ID}+and+PurchaseDate+eq+%27month%27+and+PurchaseDate+eq+%27month%27)
+    ${path}    replace string using regexp        ${path}     {}     ${input_ma_dh}
+    log    ${path}
+    Create Session    API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     get Request    API    ${path}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    ${get_id_order}    Get Value From Json    ${response.json()}     $..Data[?(@.Code =~ '${input_ma_dh}')].Id
+    ${get_id_order}    set variable if      ${get_id_order}     ${get_id_order[0]}    ${get_id_order}[0]    0
+    run keyword if      '${get_id_order}'=='0'    FAIL     mã đơn hàng ${input_ma_dh} chưa tạo thành công
+    [Return]      ${get_id_order}
+
+Lấy thông tin đơn đặt hàng
+    [Arguments]     ${input_ma_dh}      # mã đơn hàng chỉ nhập phần sau dấu _ ex: KOL1661138557742     không nhập DHSPE_KOL1661138557742
+    ####thông tin hàng hóa đặt hàng
+    ${get_id_order}     Lấy ID đơn đặt hàng      ${input_ma_dh}
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    ${path}          catenate       /orders/${get_id_order}?Includes=TotalQuantity%2CSeller%2CCashier%2CUser%2CCustomer%2CInvoices%2COrderPromotions
+    log    ${path}
+    Create Session    API     https://kvpos.com:59923/api     headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     get Request    API    ${path}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]      ${response}
+
+Kiểm tra đơn hàng ở tab đã hủy
+    [Arguments]     ${input_ma_dh}      # mã đơn hàng chỉ nhập phần sau dấu _ ex: KOL1661138557742     không nhập DHSPE_KOL1661138557742
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    ${path}          catenate       orders?format=json&Includes=Branch&Includes=Customer&Includes=Payments&Includes=Seller&Includes=User&Includes=InvoiceOrderSurcharges&Includes=DeliveryInfoes&Includes=DeliveryPackages&ForSummaryRow=true&ForManageScreen=true&Includes=SaleChannel&Includes=Invoices&Includes=OrderPromotions&Includes=InvoiceWarranties&UsingTotalApi=false&%24inlinecount=allpages&CodeKey={}&DescriptionKey=&DescriptionProductKey=&ProductCodeKey=&ProductNameKey=&CustomerKey=&UserNameKey=&UserNameCreatedKey=&InvoiceCode=&DeliveryCode=&ExpectedDeliveryFilterType=alltime&ListStatus=%5B4%5D&%24top=15&%24filter=(BranchId+eq+${BRANCH_ID}+and+PurchaseDate+eq+%27month%27+and+PurchaseDate+eq+%27month%27+and+Status+eq+4)
+    ${path}     replace string using regexp     ${path}    {}    ${input_ma_dh}
+    log    ${path}
+    Create Session    API     https://kvpos.com:59923/api     headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     get Request    API    ${path}
+    log    ${response.text}
+    should contain      ${response.text}     "StatusValue":"Đã hủy"
+    Should Be Equal As Strings    ${response.status_code}    200
+    ${get_id_order}    Get Value From Json    ${response.json()}     $..Data[?(@.Code =~ '${input_ma_dh}')].Id
+    ${get_id_order}    set variable if      ${get_id_order}     ${get_id_order[0]}    ${get_id_order}[0]    0
+    run keyword if      '${get_id_order}'=='0'    FAIL     mã đơn hàng ${input_ma_dh} không ở Tab Đã hủy
+    [Return]      ${response}
 
 Assert values by status
     [Documentation]    #1 : Phiếu tạm, 2: Đang giao hàng, 3: Hoàn thành, 4: Đã hủy
@@ -1509,15 +1550,16 @@ Get order summary infor by order code thr API
 Assert order summary values after excute
     [Arguments]     ${order_code}      ${input_ma_kh}       ${input_khachcantra}    ${input_khachdatra}   ${input_trangthai_dh}
     ${get_ma_kh}    ${get_khachcantra}    ${get_khachdatra}      ${get_trangthai_hd}     Get order summary infor by order code thr API    ${order_code}
-    Should Be Equal As Strings    ${input_ma_kh}    ${get_ma_kh}
-    Should Be Equal As Numbers    ${input_khachcantra}    ${get_khachcantra}
-    Should Be Equal As Numbers    ${input_khachdatra}    ${get_khachdatra}
-    Should Be Equal As Strings    ${input_trangthai_dh}    ${get_trangthai_hd}
+    Should Be Equal As Strings    ${input_ma_kh}            ${get_ma_kh}
+    Should Be Equal As Numbers    ${input_khachcantra}      ${get_khachcantra}
+    Should Be Equal As Numbers    ${input_khachdatra}       ${get_khachdatra}
+    Should Be Equal As Strings    ${input_trangthai_dh}     ${get_trangthai_hd}
 
 Assert order summary values until succeed
     [Arguments]     ${order_code}      ${input_ma_kh}     ${input_khachcantra}    ${input_khachdatra}   ${input_trangthai_dh}
     Wait Until Keyword Succeeds    3x    3x    Assert order summary values after excute    ${order_code}      ${input_ma_kh}       ${input_khachcantra}    ${input_khachdatra}   ${input_trangthai_dh}
 
+<<<<<<< HEAD
 Get trạng thái đơn đặt hàng
     [Arguments]    ${input_ma_dh}
     [Timeout]    5 minutes
@@ -1526,3 +1568,11 @@ Get trạng thái đơn đặt hàng
     ${endpoint_order_detail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_order}
     ${get_trangthai_in_order}    Get data from API    ${endpoint_order_detail}    $.StatusValue
     Return From Keyword    ${get_trangthai_in_order}
+=======
+Lấy danh sách đơn hàng lỗi
+    ${headers}     Create Dictionary    Authorization=${bearertoken}     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    Create Session    API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     Get Request    API    /omnichannel/getChannelOrderSyncError?skip=0&top=5&channelType=3
+    log    ${response.text}
+    [Return]    ${response}
+>>>>>>> develop

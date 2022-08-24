@@ -42,6 +42,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Kiểm chi nhánh đã được tạo                          Chi nhánh A
     Lấy thông tin cấu hình thiết lập                    sendo
     Bật đồng bộ giá                                     sendo      0
+    Lấy thông tin cấu hình thiết lập                    sendo
     Bật đồng bộ tồn                                     sendo
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn sendo                         ${sku_hh_san}               ${ma_hh_KV}
     Kiểm tra hàng hóa đã tự động mapping qua API        ${sku_hh_san}               ${ma_hh_KV}
@@ -106,8 +107,8 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Sendo             ${sku_sp_1}             ${ma_hh_KV}
     Kiểm tra hàng hóa đã mapping                                        ${sku_sp_1}             ${ma_hh_KV}
     # Update mã hàng ${ma_hh_KV} thành ${sku_sp_2} trùng với hàng hóa trên sàn Sendo
-    Lấy thông tin cấu hình thiết lập                                    lazada
-    Tùy chỉnh đồng bộ mapping hàng hóa                                  lazada                    auto_mapping_product=${True}
+    Lấy thông tin cấu hình thiết lập                                    sendo
+    Tùy chỉnh đồng bộ mapping hàng hóa                                  sendo                    auto_mapping_product=${True}
     Cập nhật mã hàng hóa qua API                                        ${ma_hh_KV}         pro     ${sku_sp_2}     # SAU key này mã hh bị đổi từ  ${ma_hh_KV} -> ${sku_sp_2}
     # Tự động xóa mapping hàng hóa A1 với hàng C1, và mapping A1 với C1
     Kiểm tra hàng hóa đã tự động xóa mapping                            ${sku_sp_1}         ${sku_sp_2}

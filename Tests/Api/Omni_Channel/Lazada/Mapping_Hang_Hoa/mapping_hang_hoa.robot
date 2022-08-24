@@ -19,10 +19,10 @@ ${ma_sp_kv}           automapcase11458796
 
 [Lazada] Xoá hàng hoá KV có liên kết với sàn TMĐT
     [Tags]     KOL-2042     lazada   system    live    dev   api    mapping
-    [Setup]    run keywords      Login qua API     AND    Kiểm tra hàng hóa KV đã được tạo                           auto2042APIlazada           HH KV LZD 2042 Xóa hh KV có lk sàn
-    Mapping hàng hóa trên sàn                                       mm01                        auto2042APIlazada
-    delete product thr api                                          auto2042APIlazada
-    Kiểm tra hh KV đã bị xóa với hàng trên sàn tại danh sách hàng liên kết                      mm01                    auto2042APIlazada
+    [Setup]    run keywords      Login qua API     AND    Kiểm tra hàng hóa KV đã được tạo                          auto2042APIlazada           HH KV LZD 2042 Xóa hh KV có lk sàn
+    Mapping hàng hóa trên sàn Lazada với sản phẩm KV                                        mm01                    auto2042APIlazada
+    Delete product thr api                                                                  auto2042APIlazada
+    Kiểm tra hh KV đã bị xóa với hàng trên sàn tại danh sách hàng liên kết                  mm01                    auto2042APIlazada
 
 [Lazada] Thêm hàng hoá trên popup Danh sách hàng liên kết
     [Tags]       KOL-2044       lazada   system    live    dev   api    mapping
@@ -75,7 +75,9 @@ Kiểm tra hàng hóa đã đồng bộ qua API
     [Arguments]
     wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra hàng hóa đã đồng bộ
 
-Mapping hàng hóa trên sàn
-    [Arguments]    ${ma_sku_lazada}      ${ma_sp_kv}
-    Run keyword and ignore error           wait until keyword succeeds    2x    5s      Delete product mapping Lazada thr API            ${sendo_shop}   ${ma_sku_lazada}
-    Mapping product with sendo thr API     ${sendo_shop}   ${ma_sku_lazada}  ${ma_sp_kv}
+Mapping hàng hóa trên sàn Lazada với sản phẩm KV
+    [Arguments]    ${ma_Sku_sp_san}      ${ma_hh_KV}
+    run keyword and ignore error    Xóa mapping HH Lazada bằng sản phẩm trên sàn      ${lazada_shop}     ${ma_Sku_sp_san}
+    ${retry}    evaluate    ${retry}+1
+    ${check}    run keyword and return status    Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada   ${ma_Sku_sp_san}      ${ma_hh_KV}
+    run keyword if    '${check}'=='False'    Fail    Không mapping thành công

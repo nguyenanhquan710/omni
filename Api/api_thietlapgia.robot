@@ -16,8 +16,9 @@ Delete price book thr API
     [Timeout]    3 minute
     ${get_pricet_id}    Get price book id    ${name}
     ${endpoint_dl_price}    StringFormat.Format String    ${endpoint_delete_price_book}    ${get_pricet_id}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
-    ${resp1}=    Delete Request    lolo    ${endpoint_dl_price}
+    ${headers}    create dictionary       Authorization=${bearertoken}     retailer=${RETAILER_NAME}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True       timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Delete Request    lolo    ${endpoint_dl_price}      headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
     log    ${resp1.status_code}

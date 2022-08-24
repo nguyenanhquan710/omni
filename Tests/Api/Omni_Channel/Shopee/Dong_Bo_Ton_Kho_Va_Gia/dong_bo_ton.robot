@@ -167,7 +167,7 @@ ${id_bang_gia_chung}            0
     # st1: Hàng hóa KV 5901761958836  đang liên kết với hàng hóa 5907609330789 trên sàn
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee            ${sku_sp_1}             ${ma_hh_KV}
     Kiểm tra hàng hóa đã mapping                                        ${sku_sp_1}             ${ma_hh_KV}
-    # Update mã hàng ${ma_hh_KV} thành ${sku_sp_2} trùng với hàng hóa trên sàn Sendo
+    # Update mã hàng ${ma_hh_KV} thành ${sku_sp_2} trùng với hàng hóa trên sàn
     Lấy thông tin cấu hình thiết lập                                    shopee
     Tùy chỉnh đồng bộ mapping hàng hóa                                  shopee                    auto_mapping_product=${True}
     Cập nhật mã hàng hóa qua API                                        ${ma_hh_KV}         pro     ${sku_sp_2}     # SAU key này mã hh bị đổi từ  ${ma_hh_KV} -> ${sku_sp_2}
@@ -192,6 +192,7 @@ ${id_bang_gia_chung}            0
     Kiểm chi nhánh đã được tạo                          Chi nhánh A
     Lấy thông tin cấu hình thiết lập                    shopee
     Bật đồng bộ giá                                     shopee      0
+    Lấy thông tin cấu hình thiết lập                    shopee
     Bật đồng bộ tồn                                     shopee
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee                        ${sku_hh_san}               ${ma_hh_KV}
     Kiểm tra hàng hóa đã mapping                        ${sku_hh_san}               ${ma_hh_KV}
@@ -200,7 +201,7 @@ ${id_bang_gia_chung}            0
     Kiểm tra Lịch sử đồng bộ        Đồng bộ thông tin giá bán hàng hóa: Shopee shop: ${shopee_shop}, Bảng giá bán: - ${ma_hh_KV} thành công: Giá bán: ${gia_moi_kv}
     Kiểm tra không đồng bộ tồn KV lên sàn                   ${ma_hh_KV}             ${sku_hh_san}    branch_name=Chi nhánh A
     Kiểm tra đồng bộ giá trên Shopee thông qua API                                  ${sku_hh_san}       ${gia_moi}
-
+    
 *** Keywords ***
 Kiểm tra hàng hóa đã tự động mapping qua API
     [Arguments]    ${sku_sp_san}     ${ma_hh_kv}
