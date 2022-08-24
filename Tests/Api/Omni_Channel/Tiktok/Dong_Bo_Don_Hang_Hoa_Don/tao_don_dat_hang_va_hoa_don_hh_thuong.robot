@@ -10,13 +10,13 @@ ${ma_Sku_sp_san}      AUTOinventoryCase
 
 *** Test Cases ***
 [Tiktok] Check đồng bộ đặt hàng với trạng thái AWAITING_SHIPMENT = 111 = Đang giao - Đang chờ vận chuyển
-     [Tags]  KOL-7712  tikotk   smoke   dev   system   api   order
+     #[Tags]  KOL-7712  tikotk   smoke   dev   system   api   order
      Lấy thông tin cấu hình thiết lập          tiktok
      Bật đồng đơn hàng                         tiktok
      Kiểm tra hàng hóa KV đã được tạo          ${ma_sp_kv}          ${ten_sp_kv}
      Mapping hàng hóa trên sàn                 ${tiktok_shop}       ${ma_Sku_sp_san}    ${ma_sp_kv}
      Tạo đơn đặt hàng tiktok                   ${ma_Sku_sp_san}     ${tiktok_shop}      ${ma_sp_kv}
-
+     
 
 *** Keywords ***
 Login qua API
