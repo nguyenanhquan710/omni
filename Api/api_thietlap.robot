@@ -1574,7 +1574,7 @@ Tắt đồng bộ tồn
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response}
 
-Bật/Tắt đồng đơn hàng
+Bật/Tắt đồng bộ đơn hàng
     [Documentation]    Note:    sync_order_formula:         0=Hôm nay    -1=Sau khi thiết lập    7=7 ngày qua
     ...                         sync_order_formula_type:    1=Tạo   2=Tạo hoặc cập nhật
     [Arguments]    ${san_tmdt}    ${is_sync_order}=${True}   ${auto_sync_batch_expire}=${False}    ${apply_all_batch_expire}=${False}    ${confirm_returning}=${False}  ${sync_order_formula_type}=2  ${sync_order_formula}=0
