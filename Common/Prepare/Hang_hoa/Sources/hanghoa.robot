@@ -314,8 +314,8 @@ Add categories thr API
 Add combo
     [Arguments]    ${ui_combo_code}    ${ten_sp}    ${nhom}    ${giaban}    ${ui_code_pr1}    ${soluong1}
     ...    ${ui_code_pr2}    ${soluong2}
-    ${endpoint_pr_1}    StringFormat.Format String    ${${endpoint_danhmuc_hh_search_product_key}}    ${BRANCH_ID}   ${ui_code_pr1}
-    ${endpoint_pr_2}    StringFormat.Format String    ${${endpoint_danhmuc_hh_search_product_key}}    ${BRANCH_ID}   ${ui_code_pr2}
+    ${endpoint_pr_1}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}   ${ui_code_pr1}
+    ${endpoint_pr_2}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}   ${ui_code_pr2}
     ${jsonpath_product_id1}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${ui_code_pr1}
     ${jsonpath_product_id2}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${ui_code_pr2}
     ${get_product_id1}    Get data from API    ${endpoint_pr_1}    ${jsonpath_product_id1}

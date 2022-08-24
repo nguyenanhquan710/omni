@@ -3,8 +3,8 @@ ${browser}                  headlesschrome
 ${web_url}                  https://autotmdt01.kvpos.com:59923/man/#/
 ${retry}                    4
 ${retry_interval}           25s
-${timeout}                  10
-${max_retries}              10
+${timeout}                  30
+${max_retries}              3
 
 #KV
 ${account}                  admin
@@ -55,7 +55,7 @@ ${tiktok_shop}              An95 Store
 ${tiktok_auth_id}           831
 ${tiktok_app_key}           4i6kpg
 ${tiktok_app_secret}        491abd465c7fcbd353af8e077a5810db764662fd
-${tiktok_bearer_token}      ROW_Lhir1QAAAABStHkgIse9WUFEUs1cF4T7sK86V9aqRU-4iTvFtqD90xzXr-HBVhDoPVZdhNCbYURAT4Ua4oOPdHOqBeqnzROb
+${tiktok_bearer_token}      ROW_FgynXgAAAABStHkgIse9WUFEUs1cF4T7d7kyu-80TuDVI8IEUcsznSJN4tsGCHNt0iLfCWeQFPIW63JLCDu9iJstKugWwxgV
 ${tiktok_shop_id}           7494627850020292845
 
 #Api
