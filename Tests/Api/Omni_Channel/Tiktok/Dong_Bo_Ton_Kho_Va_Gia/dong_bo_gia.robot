@@ -102,7 +102,7 @@ ${ma_Sku_sp_san}      AUTOinventoryCase
     Cập nhật giá hàng hóa API                 ${ma_sp_kv}        pro      50000
     Kiểm tra không đồng bộ giá lên sàn tiktok qua API              ${tiktok_shop}       ${ma_Sku_sp_san}
     Kiểm tra Lịch sử thao tác đồng bộ         Đồng bộ thông tin giá bán hàng hóa KHÔNG thành công: Tiktok shop: ${tiktok_shop}, Bảng giá bán không hợp lệ : Bảng giá bán AutoPricebook không được bật
-    Active hoạt động bảng giá                 AutoPricebook
+    [Teardown]    Active hoạt động bảng giá                 AutoPricebook
 
 [Tiktok] Kiểm tra đồng bộ giá bán khi bảng giá bị xóa
     [Tags]       KOL-11413   tiktok      system   live    dev    quick  api    price
