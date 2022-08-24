@@ -44,7 +44,16 @@ Suite Setup        Login qua API
 
 [Lazada] Đồng bộ đơn hàng thành công qua danh sách lỗi khi không đủ tồn
     [Tags]     	KOL-1700  lazada     system     dev   api    order
-
+    Lấy thông tin cấu hình thiết lập                                lazada
+    Bật đồng bộ tồn                                                 lazada
+    Lấy thông tin cấu hình thiết lập                                lazada
+    Bật đồng bộ đơn hàng                                            lazada
+    Lấy thông tin cấu hình thiết lập quản lý giao dịch
+    Tùy chọn cho phép đặt hàng khi hết tồn kho                      false
+    Lấy item id của sản phẩm                                        ${ten_san_pham_tren_san_case1[0]}
+    Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san_case1[0]}  ${list_ma_hang_tren_kv[0]}
+    Thay đổi số lượng tồn kho của sản phẩm                          ${list_ma_hang_tren_kv[0]}            0
+    Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case1}     pending
 
 
 [Lazada] Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái packed
@@ -57,6 +66,30 @@ Suite Setup        Login qua API
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
     Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case1}       ${list_don_gia_san_pham}     packed
     Chờ đến khi đơn đặt hàng thay đổi trạng thái                    ${ma_dh_kv}                             Phiếu tạm
+
+[Lazada] Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái canceled
+    [Tags]     	KOL-1705  lazada     system     dev   api    order
+    Lấy thông tin cấu hình thiết lập                                lazada
+    Bật đồng bộ đơn hàng                                            lazada
+    Lấy item id của sản phẩm                                        ${ten_san_pham_tren_san_case1[0]}
+    Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san_case1[0]}    ${list_ma_hang_tren_kv[0]}
+    Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case1}       pending
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
+    Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case1}       ${list_don_gia_san_pham}     cancelled
+    Chờ đến khi đơn đặt hàng thay đổi trạng thái                    ${ma_dh_kv}                             Đã hủy
+
+[Lazada] Tạo hoá đơn trên KV với sản phẩm thường trạng thái ready_to_ship_pending
+    [Tags]     	KOL-1707  lazada     system     dev   api    order
+    Lấy thông tin cấu hình thiết lập                                lazada
+    Bật đồng bộ đơn hàng                                            lazada
+    Lấy item id của sản phẩm                                        ${ten_san_pham_tren_san_case1[0]}
+    Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san_case1[0]}    ${list_ma_hang_tren_kv[0]}
+    Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case1}       pending
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
+    Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case1}       ${list_don_gia_san_pham}     packed
+    Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case1}       ${list_don_gia_san_pham}     ready_to_ship_pending
+    Chờ đến khi đơn đặt hàng thay đổi trạng thái                    ${ma_dh_kv}                             Đang xử lý
+
 
 *** Keywords ***
 Login qua API
@@ -133,3 +166,9 @@ Kiểm tra chưa có liên kết hh đối với sp trên sàn
     ${res}    API GET thông tin hàng hóa trên sàn Lazada           ${lazada_shop}       ${sku_sp_san}
     ${check}    run keyword and return status      should contain               ${res.text}         KvProductSku":""
     run keyword if    '${check}'=='False'     Xóa mapping HH Lazada bằng sản phẩm trên sàn     ${lazada_shop}    ${sku_sp_san}
+
+Thay đổi số lượng tồn kho của sản phẩm
+    [Arguments]    ${ma_sp_kv}      ${ton_moi}
+    ${ton_moi}                  set variable        ${ton_moi}
+    set test variable           ${ton_moi}     ${ton_moi}
+    Update product thr API      none  ${ma_sp_kv}  none  none   ${ton_moi}
