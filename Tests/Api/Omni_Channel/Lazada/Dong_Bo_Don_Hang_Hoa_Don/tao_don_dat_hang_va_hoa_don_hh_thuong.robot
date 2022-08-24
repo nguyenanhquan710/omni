@@ -25,11 +25,7 @@ Suite Setup        Login qua API
 [Lazada] Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái pending
     [Tags]     KOL-1652    lazada    smoke     dev   api    order
     Lấy thông tin cấu hình thiết lập                                lazada
-<<<<<<< HEAD
-    Bật đồng bộ đơn hàng                                            lazada
-=======
-    Bật/Tắt đồng đơn hàng                                               lazada
->>>>>>> develop
+    Bật/Tắt đồng đơn hàng                                           lazada
     Lấy item id của sản phẩm                                        ${ten_san_pham_tren_san_case1[0]}
     Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san_case1[0]}  ${list_ma_hang_tren_kv[0]}
     Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case1}     pending
@@ -38,11 +34,7 @@ Suite Setup        Login qua API
 [Lazada] Tạo hoá đơn trên KV với sản phẩm thường trạng thái ready_to_ship
     [Tags]     	KOL-1653  lazada     smoke     dev   api    order
     Lấy thông tin cấu hình thiết lập                                lazada
-<<<<<<< HEAD
-    Bật đồng bộ đơn hàng                                            lazada
-=======
-    Bật/Tắt đồng đơn hàng                                               lazada
->>>>>>> develop
+    Bật/Tắt đồng đơn hàng                                           lazada
     Lấy item id của sản phẩm                                        ${ten_san_pham_tren_san_case1[0]}
     Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san_case1[0]}  ${list_ma_hang_tren_kv[0]}
     Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case1}     pending
