@@ -31,7 +31,7 @@ Suite Setup        Login qua API
 [Shopee] Tạo đơn đặt hàng và Hủy đơn cho hàng hóa thường
     [Tags]      KOL-1646   shopee   smoke   dev   system   api   order
     Lấy thông tin cấu hình thiết lập                                shopee
-    Bật/Tắt đồng đơn hàng                                               shopee
+    Bật/Tắt đồng đơn hàng                                           shopee
     Tạo biến hàng hóa sàn và KV                                     SP003563                    KOL1646OrderShopee     KOL-1646 Tạo đơn đặt hàng thường shopee
     Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
     Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      4
