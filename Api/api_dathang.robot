@@ -1550,11 +1550,18 @@ Get order summary infor by order code thr API
 Assert order summary values after excute
     [Arguments]     ${order_code}      ${input_ma_kh}       ${input_khachcantra}    ${input_khachdatra}   ${input_trangthai_dh}
     ${get_ma_kh}    ${get_khachcantra}    ${get_khachdatra}      ${get_trangthai_hd}     Get order summary infor by order code thr API    ${order_code}
-    Should Be Equal As Strings    ${input_ma_kh}    ${get_ma_kh}
-    Should Be Equal As Numbers    ${input_khachcantra}    ${get_khachcantra}
-    Should Be Equal As Numbers    ${input_khachdatra}    ${get_khachdatra}
-    Should Be Equal As Strings    ${input_trangthai_dh}    ${get_trangthai_hd}
+    Should Be Equal As Strings    ${input_ma_kh}            ${get_ma_kh}
+    Should Be Equal As Numbers    ${input_khachcantra}      ${get_khachcantra}
+    Should Be Equal As Numbers    ${input_khachdatra}       ${get_khachdatra}
+    Should Be Equal As Strings    ${input_trangthai_dh}     ${get_trangthai_hd}
 
 Assert order summary values until succeed
     [Arguments]     ${order_code}      ${input_ma_kh}     ${input_khachcantra}    ${input_khachdatra}   ${input_trangthai_dh}
     Wait Until Keyword Succeeds    3x    3x    Assert order summary values after excute    ${order_code}      ${input_ma_kh}       ${input_khachcantra}    ${input_khachdatra}   ${input_trangthai_dh}
+
+Lấy danh sách đơn hàng lỗi
+    ${headers}     Create Dictionary    Authorization=${bearertoken}     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    Create Session    API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     Get Request    API    /omnichannel/getChannelOrderSyncError?skip=0&top=5&channelType=3
+    log    ${response.text}
+    [Return]    ${response}
