@@ -39,7 +39,7 @@ ${tiktok_shop}              An95 Store
 ${tiktok_auth_id}           831
 ${tiktok_app_key}           4i6kpg
 ${tiktok_app_secret}        491abd465c7fcbd353af8e077a5810db764662fd
-${tiktok_bearer_token}      ROW_Lhir1QAAAABStHkgIse9WUFEUs1cF4T7sK86V9aqRU-4iTvFtqD90xzXr-HBVhDoPVZdhNCbYURAT4Ua4oOPdHOqBeqnzROb
+${tiktok_bearer_token}      ROW_oL2FhAAAAAAOhKgosz3pWqyeUcX899fR2Ch_1iqZ92YQO1RSZLSKc3uG99VySYYKtnK1Yk3vzVhRoo6nnuqfk4yqVmQlRZeb
 ${tiktok_shop_id}           7494627850020292845
 
 #Sendo Shop
