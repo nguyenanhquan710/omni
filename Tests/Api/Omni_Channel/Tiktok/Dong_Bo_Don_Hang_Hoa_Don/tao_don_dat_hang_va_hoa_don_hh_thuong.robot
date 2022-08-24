@@ -4,19 +4,19 @@ Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 
 Suite Setup  Login qua API
 *** Variables ***
-${ma_sp_kv}           AUTOinventoryCaseTIKTOK
-${ten_sp_kv}          AUTOinventoryCaseTIKTOK
-${ma_Sku_sp_san}      AUTOinventoryCase
+@{ma_sp_kv}           AUTOinventoryCaseTIKTOK
+@{ten_sp_kv}          AUTOinventoryCaseTIKTOK
+@{ma_Sku_sp_san}      AUTOinventoryCase
 
 *** Test Cases ***
 [Tiktok] Check đồng bộ đặt hàng với trạng thái AWAITING_SHIPMENT = 111 = Đang giao - Đang chờ vận chuyển
      #[Tags]  KOL-7712  tikotk   smoke   dev   system   api   order
      Lấy thông tin cấu hình thiết lập          tiktok
-     Bật đồng đơn hàng                         tiktok
-     Kiểm tra hàng hóa KV đã được tạo          ${ma_sp_kv}          ${ten_sp_kv}
-     Mapping hàng hóa trên sàn                 ${tiktok_shop}       ${ma_Sku_sp_san}    ${ma_sp_kv}
-     Tạo đơn đặt hàng tiktok                   ${ma_Sku_sp_san}     ${tiktok_shop}      ${ma_sp_kv}
-     
+     Bật/Tắt đồng đơn hàng                     tiktok
+     Kiểm tra hàng hóa KV đã được tạo          ${ma_sp_kv[0]}          ${ten_sp_kv[0]}
+     Mapping hàng hóa trên sàn                 ${tiktok_shop}       ${ma_Sku_sp_san[0]}    ${ma_sp_kv[0]}
+     Tạo đơn đặt hàng tiktok                   ${ma_Sku_sp_san}     ${tiktok_shop}
+
 
 *** Keywords ***
 Login qua API
@@ -30,6 +30,6 @@ Mapping hàng hóa trên sàn
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok       ${input_tiktok}     ${ma_Sku_sp_san}     ${ma_hh_KV}
 
 Tạo đơn đặt hàng tiktok
-    [Arguments]     ${list_sku_san_pham}      ${input_tiktok}    ${input_product}
-    ${get_order_id}         Create order tiktok      ${list_sku_san_pham}      ${input_tiktok}    ${input_product}
+    [Arguments]     ${list_sku_san_pham}      ${input_tiktok}
+    ${get_order_id}         Create order tiktok      ${list_sku_san_pham}      ${input_tiktok}
     Call webhook tiktok     ${get_order_id}          ${input_tiktok}

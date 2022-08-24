@@ -55,7 +55,7 @@ Delete product mapping Tiktok thr API
     Should Be Equal As Strings    ${resp.status_code}    200
 
 Get map id, item id in Tiktok by product code thr API
-    [Arguments]     ${input_tiktok}    ${input_product}
+    [Arguments]     ${input_tiktok}    ${input_product}       #${input_product}= mã sp sàn
     ${get_channel_id}   Get tiktok channel id thr API              ${input_tiktok}
     ${endpoint_product_tiktok}      StringFormat.Format String     ${endpoint_product_tiktok}    ${get_channel_id}    ${BRANCH_ID}
     ${get_resp}   Get Request and return body                      ${endpoint_product_tiktok}
@@ -63,7 +63,7 @@ Get map id, item id in Tiktok by product code thr API
     ${get_map_id}      Get data from response json                ${get_resp}    $..Data[?(@.ItemSku=='${input_product}')].Id
     Return From Keyword                                           ${get_item_id}     ${get_map_id}
 
-Get ParentItemId in Tiktok by product code thr API
+Get ParentItemId in Tiktok by product code thr API           #${input_product}= mã sp sàn
     [Arguments]     ${input_tiktok}    ${input_product}
     ${get_channel_id}   Get tiktok channel id thr API              ${input_tiktok}
     ${endpoint_product_tiktok}      StringFormat.Format String     ${endpoint_product_tiktok}    ${get_channel_id}    ${BRANCH_ID}
@@ -122,7 +122,7 @@ Get item information via tiktok api
     [Return]    ${response}
 
 Create order tiktok
-    [Arguments]     ${list_sku_san_pham}      ${input_tiktok}    ${input_product}
+    [Arguments]     ${list_sku_san_pham}      ${input_tiktok}
     ${rand_str}     generate random string      10
     ${rand_num}     generate random string      8     [NUMBERS]
     ${ten_kh}       catenate        AUTO_NAME_${rand_str}
@@ -134,8 +134,8 @@ Create order tiktok
     ${length}       get length      ${list_sku_san_pham}
     ${data_item}        Create List
     FOR     ${index}    IN RANGE    ${length}
-            ${get_item_id}     ${get_map_id}     Get map id, item id in Tiktok by product code thr API        ${input_tiktok}    ${input_product}
-            ${get_parent_item_id}                Get ParentItemId in Tiktok by product code thr API           ${input_tiktok}    ${input_product}
+            ${get_item_id}     ${get_map_id}     Get map id, item id in Tiktok by product code thr API        ${input_tiktok}    ${list_sku_san_pham[${index}]}
+            ${get_parent_item_id}                Get ParentItemId in Tiktok by product code thr API           ${input_tiktok}    ${list_sku_san_pham[${index}]}
             append to list    ${data_item}    {"product_id": "${get_parent_item_id}", "product_name": "váy công sở", "quantity": 1, "seller_sku": "", "sku_display_status": 111, "sku_ext_status": 0, "sku_id": "${get_item_id}", "sku_image": "https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/27c0818bb43940e5b4a07f0e90486714~tplv-o3syd03w52-origin-jpeg.jpeg?", "sku_name": "SP0001", "sku_original_price": 10000, "sku_platform_discount": 0, "sku_sale_price": 10000, "sku_seller_discount": 0, "sku_type": 3}], "order_line_list": [ { "order_line_id": "576515151586167461", "sku_id": "${get_item_id}" }
     END
     log     ${data_item}
@@ -154,12 +154,13 @@ Create order tiktok
     Return From Keyword    ${get_order_id}
 
 Call webhook tiktok
-    [Arguments]      ${order_id}         ${input_tiktok}
+    [Arguments]      ${get_order_id}     ${input_tiktok}
     ${timestamp}     get timestamp
     ${get_tiktok_identitykey_id}         Get tiktok identitykey id thr API       ${input_tiktok}
     #${headers}       create directory       Content-Type=application/json
     create session      lolo      https://kvpos.com:53923          verify=True
-    ${resp}=    post request      lolo     /api/webhooktiktok      data={ "type": 1, "shop_id": "${get_tiktok_identitykey_id}", "timestamp": ${timestamp}, "data": {"order_id": "${order_id}", "order_status": "111", "update_time":${timestamp}}}
+    ${resp}=    post request      lolo     /api/webhooktiktok      data={ "type": 1, "shop_id": "${get_tiktok_identitykey_id}", "timestamp": ${timestamp}, "data": {"order_id": "${get_order_id}", "order_status": "111", "update_time":${timestamp}}}
     log    ${resp.status_code}
+    Log    ${resp.request.body}
     should be equal as strings    ${resp.status_code}     200
 
