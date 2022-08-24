@@ -13,28 +13,6 @@ Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 @{list_ma_hang_KV_1}                        ATtikicreateODERcase1
 @{thanh_tien_1}                             12000
 
-<<<<<<< HEAD:Tests/Api/Omni_Channel/Tiki/Dong_Bo_Don_Hang_Hoa_Don/tao_don_dat_hang_va_hoa_don_hh_thuong.robot
-*** Test Cases ***
-[Tiki] Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready_to_ship - shipping
-    [Documentation]     NOTE: yêu cầu sản phẩm trên sàn có liên kết với hàng hoá trên KV. Đây là TC tạo đơn hàng với trạng thái canceled
-    [Tags]      tiki    smoke    dev   api   order
-    Lấy thông tin cấu hình thiết lập                                tiki
-    Bật đồng bộ đơn hàng                                            tiki
-    Lấy item id của sản phẩm                                        ${list_ma_hang_KV_1[0]}
-    Mapping hàng hóa trên sàn                                       ${list_SKU_sp_tren_san_1[0]}  ${list_ma_hang_KV_1[0]}
-    Tạo đơn đặt hàng trên sàn tiki                                  ${tiki_shop}       ${list_SKU_sp_tren_san_1}       ${list_ten_sp_tren_san_1}
-                                                                    ...    ${list_gia_sp_1}                 ${list_so_luong_sp_1}
-    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
-    Chuyển trạng thái đơn hàng                                      ${get_ma_dh_tiki}                     picking
-    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                           Đang lấy hàng
-    Chuyển trạng thái đơn hàng                                      ${get_ma_dh_tiki}                     packaging
-    Chuyển trạng thái đơn hàng                                      ${get_ma_dh_tiki}                     finished_packing
-    Chuyển trạng thái đơn hàng                                      ${get_ma_dh_tiki}                     ready_to_ship
-    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                           Đã lấy hàng
-    Chuyển trạng thái đơn hàng                                      ${get_ma_dh_tiki}                     shipping
-    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                           Đang giao hàng
-=======
->>>>>>> develop:Tests/Api/Omni_Channel/Tiki/Dong_Bo_Don_Hang_Hoa_Don/dong_bo_don_hang_hoa_don_kw.robot
 *** Keywords ***
 Login qua API
     Get BearerToken as suite variable    admin

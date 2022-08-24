@@ -55,7 +55,6 @@ Suite Setup        Login qua API
     Thay đổi số lượng tồn kho của sản phẩm                          ${list_ma_hang_tren_kv[0]}            0
     Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case1}     pending
 
-
 [Lazada] Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái packed
     [Tags]     	KOL-1704  lazada     system     dev   api    order
     Lấy thông tin cấu hình thiết lập                                lazada
