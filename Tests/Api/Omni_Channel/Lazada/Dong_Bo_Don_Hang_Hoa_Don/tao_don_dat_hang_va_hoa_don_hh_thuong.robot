@@ -14,7 +14,7 @@ Suite Setup        Login qua API
 
 *** Test Cases ***
 [Lazada] Đồng bộ đơn hàng thành công qua danh sách lỗi khi chưa liên kết hh giữa sàn và KV
-    [Tags]     KOL-1651    lazada    smoke    system   dev   api    order
+#    [Tags]     KOL-1651    lazada    smoke    system   dev   api    order
     Lấy thông tin cấu hình thiết lập quản lý giao dịch
     Tùy chọn cho phép đặt hàng khi hết tồn kho                      false
     Lấy thông tin cấu hình thiết lập                                lazada
@@ -43,7 +43,7 @@ Suite Setup        Login qua API
     Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                           Chờ xử lý
 
 [Lazada] Đồng bộ đơn hàng thành công qua danh sách lỗi khi không đủ tồn
-    [Tags]     	KOL-1700  lazada     system     dev   api    order
+#    [Tags]     	KOL-1700  lazada     system     dev   api    order
     Lấy thông tin cấu hình thiết lập                                lazada
     Bật đồng bộ tồn                                                 lazada
     Lấy thông tin cấu hình thiết lập                                lazada
@@ -78,7 +78,7 @@ Suite Setup        Login qua API
     Chờ đến khi đơn đặt hàng thay đổi trạng thái                    ${ma_dh_kv}                             Đã hủy
 
 [Lazada] Tạo hoá đơn trên KV với sản phẩm thường trạng thái ready_to_ship_pending
-    [Tags]     	KOL-1707  lazada     system     dev   api    order
+#    [Tags]     	KOL-1707  lazada     system     dev   api    order
     Lấy thông tin cấu hình thiết lập                                lazada
     Bật/Tắt đồng đơn hàng                                           lazada
     Lấy item id của sản phẩm                                        ${ten_san_pham_tren_san_case1[0]}
@@ -88,7 +88,6 @@ Suite Setup        Login qua API
     Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case1}       ${list_don_gia_san_pham}     packed
     Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case1}       ${list_don_gia_san_pham}     ready_to_ship_pending
     Chờ đến khi đơn đặt hàng thay đổi trạng thái                    ${ma_dh_kv}                             Đang xử lý
-
 
 *** Keywords ***
 Login qua API
