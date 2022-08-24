@@ -16,14 +16,14 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
     Lấy thông tin cấu hình thiết lập                        tiki
     Bật đồng bộ giá                                         tiki
     Mapping hàng hóa trên sàn                               ${ma_sku_tiki}        ${ma_sp_kv}
-    Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sp_kv}
+    Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sku_tiki}
     Thay đổi giá của sản phẩm                               ${ma_sp_kv}
     Kiểm tra đồng bộ giá trên Tiki thông qua API            ${id_sp_tiki}
 
 [Tiki] Thay đổi bảng giá đồng bộ trên tiki
     [Tags]   KOL-7694   tiki    system    live      dev   api    price
     Lấy id bảng giá                                         AutoPricebook
-    Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sp_kv}
+    Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sku_tiki}
     Lấy id hàng hóa trên KV                                 ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập                        tiki
     Bật đồng bộ giá                                         tiki                  ${pricebook_id}
@@ -36,7 +36,7 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
 [Tiki] Thêm hàng hóa vào bảng giá thiết lập
     [Tags]   KOL-7695   tiki    system    live      dev   api    price
     Lấy id bảng giá                                         AutoPricebook
-    Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sp_kv}
+    Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sku_tiki}
     Lấy id hàng hóa trên KV                                 ${ma_sp_kv}
     Xóa hàng hóa khỏi bảng giá qua API                      ${pricebook_id}       ${id_sp_KV}
     Lấy thông tin cấu hình thiết lập                        tiki
@@ -51,7 +51,7 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
     [Tags]   KOL-7696   tiki    system    live      dev   api    price
     Lấy id bảng giá                                         AutoPricebook
     Lấy id hàng hóa trên KV                                 ${ma_sp_kv}
-    Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sp_kv}
+    Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sku_tiki}
     Thêm mới hàng hóa vào bảng giá qua API                  ${pricebook_id}       ${id_sp_KV}
     Lấy thông tin cấu hình thiết lập                        tiki
     Bật đồng bộ giá                                         tiki                  ${pricebook_id}
@@ -64,7 +64,7 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
 
 [Tiki] Kiểm tra đồng bộ giá bán khi liên kết hàng hóa
     [Tags]   KOL-10290   tiki    system    live      dev   api    price
-    Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sp_kv}
+    Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sku_tiki}
     Lấy id hàng hóa trên KV                                 ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập                        tiki
     Bật đồng bộ giá                                         tiki
@@ -76,7 +76,7 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
     Lấy thông tin cấu hình thiết lập                        tiki
     Bật đồng bộ giá                                         tiki
     Lấy id bảng giá                                         AutoPricebook
-    Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sp_kv}
+    Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sku_tiki}
     Lấy id hàng hóa trên KV                                 ${ma_sp_kv}
     Mapping hàng hóa trên sàn                               ${ma_sku_tiki}        ${ma_sp_kv}
     Thêm mới hàng hóa vào bảng giá qua API                  ${pricebook_id}       ${id_sp_KV}
@@ -95,7 +95,7 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
     Lấy id bảng giá                                         tiki
     Lấy thông tin cấu hình thiết lập                        tiki
     Bật đồng bộ giá                                         tiki                  ${pricebook_id}
-    Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sp_kv}
+    Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sku_tiki}
     Lấy id hàng hóa trên KV                                 ${ma_sp_kv}
     Thêm mới hàng hóa vào bảng giá qua API                  ${pricebook_id}       ${id_sp_KV}
     Mapping hàng hóa trên sàn                               ${ma_sku_tiki}        ${ma_sp_kv}
@@ -109,7 +109,7 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
 [Tiki] Kiểm tra đồng bộ giá khi update giá tại "Thiết lập giá"
     [Tags]   KOL-10294   tiki    system    live      dev   api    price
     Lấy id bảng giá                                         AutoPricebook
-    Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sp_kv}
+    Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sku_tiki}
     Lấy id hàng hóa trên KV                                 ${ma_sp_kv}
     Thêm mới hàng hóa vào bảng giá qua API                  ${pricebook_id}       ${id_sp_KV}
     Mapping hàng hóa trên sàn                               ${ma_sku_tiki}        ${ma_sp_kv}
@@ -124,7 +124,7 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
     Lấy id bảng giá                                         AutoPricebook
     Lấy thông tin cấu hình thiết lập                        tiki
     Bật đồng bộ giá                                         tiki                  ${pricebook_id}
-    Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sp_kv}
+    Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sku_tiki}
     Lấy id hàng hóa trên KV                                 ${ma_sp_kv}
     Thêm mới hàng hóa vào bảng giá qua API                  ${pricebook_id}       ${id_sp_KV}
     Mapping hàng hóa trên sàn                               ${ma_sku_tiki}        ${ma_sp_kv}
@@ -138,7 +138,7 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
     [Tags]   KOL-10296   tiki    system    live      dev   api    price
     Kiểm tra bảng giá đã được tạo                           tiki
     Lấy id bảng giá                                         tiki
-    Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sp_kv}
+    Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sku_tiki}
     Lấy id hàng hóa trên KV                                 ${ma_sp_kv}
     Thêm mới hàng hóa vào bảng giá qua API                  ${pricebook_id}       ${id_sp_KV}
     Mapping hàng hóa trên sàn                               ${ma_sku_tiki}        ${ma_sp_kv}
@@ -153,7 +153,7 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
 [Tiki] Đồng bộ giá bán bằng cách update hàng hóa tại danh mục hàng hóa
     [Tags]   KOL-10297   tiki    system    live      dev   api    price
     Lấy id bảng giá                                         AutoPricebook
-    Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sp_kv}
+    Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sku_tiki}
     Lấy id hàng hóa trên KV                                 ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập                        tiki
     Bật đồng bộ giá                                         tiki
@@ -180,8 +180,8 @@ Thay đổi giá của sản phẩm
     Update product thr API      none  ${ma_sp_kv}  none  ${gia_moi}  none
 
 Lấy item id của sản phẩm trên tiki
-    [Arguments]    ${tiki_shop}   ${ma_sp_kv}
-    ${id_sp_tiki}  Get item id in Tiki by product code thr API     ${tiki_shop}   ${ma_sp_kv}
+    [Arguments]    ${tiki_shop}   ${ma_sku_tiki}
+    ${id_sp_tiki}  Get item id in Tiki by product code thr API     ${tiki_shop}   ${ma_sku_tiki}
     set test variable    ${id_sp_tiki}      ${id_sp_tiki}
 
 Kiểm tra đồng bộ giá trên Tiki thông qua API
