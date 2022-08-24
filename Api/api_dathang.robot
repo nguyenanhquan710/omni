@@ -1559,9 +1559,20 @@ Assert order summary values until succeed
     [Arguments]     ${order_code}      ${input_ma_kh}     ${input_khachcantra}    ${input_khachdatra}   ${input_trangthai_dh}
     Wait Until Keyword Succeeds    3x    3x    Assert order summary values after excute    ${order_code}      ${input_ma_kh}       ${input_khachcantra}    ${input_khachdatra}   ${input_trangthai_dh}
 
+
+Get trạng thái đơn đặt hàng
+    [Arguments]    ${input_ma_dh}
+    [Timeout]    5 minutes
+    ${jsonpath_id_order}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
+    ${get_id_order}    Get data from API    ${endpoint_order}    ${jsonpath_id_order}
+    ${endpoint_order_detail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_order}
+    ${get_trangthai_in_order}    Get data from API    ${endpoint_order_detail}    $.StatusValue
+    Return From Keyword    ${get_trangthai_in_order}
+
 Lấy danh sách đơn hàng lỗi
     ${headers}     Create Dictionary    Authorization=${bearertoken}     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
     Create Session    API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=     Get Request    API    /omnichannel/getChannelOrderSyncError?skip=0&top=5&channelType=3
     log    ${response.text}
     [Return]    ${response}
+

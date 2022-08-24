@@ -12,7 +12,7 @@ Suite Setup  Login qua API
 [Tiktok] Check đồng bộ đặt hàng với trạng thái AWAITING_SHIPMENT = 111 = Đang giao - Đang chờ vận chuyển
      #[Tags]  KOL-7712  tikotk   smoke   dev   system   api   order
      Lấy thông tin cấu hình thiết lập          tiktok
-     Bật/Tắt đồng đơn hàng                     tiktok
+     Bật/Tắt đồng bộ đơn hàng                  tiktok
      Kiểm tra hàng hóa KV đã được tạo          ${ma_sp_kv[0]}          ${ten_sp_kv[0]}
      Mapping hàng hóa trên sàn                 ${tiktok_shop}       ${ma_Sku_sp_san[0]}    ${ma_sp_kv[0]}
      Tạo đơn đặt hàng tiktok                   ${ma_Sku_sp_san}     ${tiktok_shop}
