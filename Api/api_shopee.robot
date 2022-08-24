@@ -185,7 +185,7 @@ Create order Shopee
     ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
     ${data}         Catenate    { "recipientAddress": { "name": "${ten_kh}", "phone": "${dien_thoai}", "city": "${dia_chi}", "district": "${phuong_xa}", "state": "${phuong_xa}", "fullAddress": "${dia_chi}_${phuong_xa}" }, "messageToSeller": "gửi hàng phải đúng phân loại, k thì không nhận hàng", "note": "đơn đặt hàng Auto", "orderItems":[${data_item}], "trackingNo": "9000", "buyerUsername": "${ten_kh}", "shopId": "${get_identitykey_id}" }
     Log    ${data}
-    ${headers}    Create Dictionary    Content-Type=application/json    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    ${headers}    Create Dictionary      Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
     Create Session    lolo    ${endpoint_shopee_tool}   verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    ${endpoint_shopee_create_order}   data=${data}    headers=${headers}
     Log    ${resp.request.body}
