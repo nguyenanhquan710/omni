@@ -154,7 +154,7 @@ Tạo đơn đặt hàng tiktok qua API    #order_status = 111
     Return From Keyword    ${get_order_id}
 
 Cập nhật đơn đặt hàng tiktok qua API      #order_status = 112
-    [Arguments]     ${list_sku_san_pham}      ${input_tiktok}
+    [Arguments]     ${list_sku_san_pham}      ${input_tiktok}       ${order_id}
     ${rand_str}     generate random string      10
     ${rand_num}     generate random string      8     [NUMBERS]
     ${ten_kh}       catenate        AUTO_NAME_${rand_str}
@@ -172,7 +172,7 @@ Cập nhật đơn đặt hàng tiktok qua API      #order_status = 112
     END
     log     ${data_item}
     ${data_item}    Convert List to String    ${data_item}
-    ${data_str}     set variable     {"order_id": "${get_order_id}","order_status": 112, "buyer_message": "", "buyer_uid": "7494476762061441701", "cancel_order_sla": 1653709017, "delivery_option": "STANDARD", "ext_status": 0, "fulfillment_type": 0, "item_list": [${data_item}],"package_list": [ { "package_id": "1152951557126326949" } ], "payment_info": { "currency": "VND", "original_shipping_fee": 0, "original_total_product_price": 100000, "platform_discount": 0, "seller_discount": 0, "shipping_fee": 0, "shipping_fee_platform_discount": 0, "shipping_fee_seller_discount": 0, "sub_total": 1, "taxes": 0, "total_amount": 100000 }, "payment_method": "CASH_ON_DELIVERY", "receiver_address_updated": 0, "recipient_address": { "address_detail": "${dia_chi}", "address_line_list": [], "city": "${khu_vuc}", "district": "${phuong_xa}", "full_address": "${dia_chi}", "name": "${ten_kh}", "phone": "${dien_thoai}", "region": "VN", "region_code": "VN", "state": "${thanh_pho}", "town": "", "zipcode": "" }, "rts_sla": 1652672217, "shipping_provider": "TT Virtual JNT express", "shipping_provider_id": "6617675021119438849", "tracking_number": "111", "tts_sla": 1652845017 }
+    ${data_str}     set variable     {"order_id": "${order_id}","order_status": 112, "buyer_message": "", "buyer_uid": "7494476762061441701", "cancel_order_sla": 1653709017, "delivery_option": "STANDARD", "ext_status": 0, "fulfillment_type": 0, "item_list": [${data_item}],"package_list": [ { "package_id": "1152951557126326949" } ], "payment_info": { "currency": "VND", "original_shipping_fee": 0, "original_total_product_price": 100000, "platform_discount": 0, "seller_discount": 0, "shipping_fee": 0, "shipping_fee_platform_discount": 0, "shipping_fee_seller_discount": 0, "sub_total": 1, "taxes": 0, "total_amount": 100000 }, "payment_method": "CASH_ON_DELIVERY", "receiver_address_updated": 0, "recipient_address": { "address_detail": "${dia_chi}", "address_line_list": [], "city": "${khu_vuc}", "district": "${phuong_xa}", "full_address": "${dia_chi}", "name": "${ten_kh}", "phone": "${dien_thoai}", "region": "VN", "region_code": "VN", "state": "${thanh_pho}", "town": "", "zipcode": "" }, "rts_sla": 1652672217, "shipping_provider": "TT Virtual JNT express", "shipping_provider_id": "6617675021119438849", "tracking_number": "111", "tts_sla": 1652845017 }
     log     ${data_str}
     ${get_tiktok_identitykey_id}         Get tiktok identitykey id thr API       ${input_tiktok}
     ${headers}     Create dictionary     kv-shop-id=${get_tiktok_identitykey_id}         Authorization=${bearertoken}    content-type=application/json;charset=UTF-8
@@ -182,8 +182,6 @@ Cập nhật đơn đặt hàng tiktok qua API      #order_status = 112
     Log    ${resp.json()}
     log    ${resp.status_code}
     Should Be Equal As Strings     ${resp.status_code}     200
-    ${get_order_id}        Get data from response json     ${resp.json()}      $..order_id
-    Return From Keyword    ${get_order_id}
 
 Call webhook tiktok
     [Arguments]      ${get_order_id}     ${input_tiktok}
