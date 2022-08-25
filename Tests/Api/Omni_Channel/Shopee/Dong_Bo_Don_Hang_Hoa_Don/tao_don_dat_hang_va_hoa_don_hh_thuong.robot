@@ -27,9 +27,7 @@ Suite Setup        Login qua API
     Kiểm tra thông tin đơn hàng                                     ${ma_dh}
     #########Kiểm tra Lịch sử đồng bộ
 #    ###TC 2 Hủy đơn đặt hàng
-    Update order status cancelled Shopee thr API                    ${shopee_shop}      ${ma_dh}    CANCELLED
-    Call shopee webhook create order                                ${ma_dh}            CANCELLED
-    Kiểm tra đơn hàng shopee ở tab đã hủy                           ${ma_dh}
+    Hủy đơn đặt hàng trên sàn shopee                                ${ma_dh}
 
 [Shopee] Tạo hóa đơn cho hàng hóa thường có trạng thái CANCELLED
     [Documentation]     Status trạng thái giao hàng
@@ -67,11 +65,12 @@ Suite Setup        Login qua API
     Kiêm tra Status Value hóa đơn                                   ${ma_dh}     "StatusValue":"Đã hủy"
     Kiểm tra thông tin giao hàng                                    ${ma_dh}        6
     Kiểm tra thông tin hóa đơn                                      ${ma_dh}
+    [Teardown]      Hủy đơn đặt hàng trên sàn shopee
 
 [Shopee] Tạo hóa đơn cho hàng hóa thường có trạng thái COMPLETED - LOGISTICS_DELIVERY_DONE
     [Tags]    KOL-1647   shopee   smoke   dev   system   api   order
     Lấy thông tin cấu hình thiết lập                                shopee
-    Bật đồng đơn hàng                                               shopee
+    Bật/Tắt đồng bộ đơn hàng                                        shopee
     Tạo biến hàng hóa sàn và KV                                     SP003563                    KOL1646OrderShopee     KOL-1646 Tạo đơn đặt hàng thường shopee
     Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
     Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
@@ -94,8 +93,9 @@ Suite Setup        Login qua API
     Kiểm tra thông tin giao hàng                                    ${ma_dh}        2
     #
     Update trạng thái hóa đơn                                       ${ma_dh}           TO_CONFIRM_RECEIVE
-    Chờ đến khi hóa đơn tạo thành công                              ${ma_dh}
-    Kiêm tra Status Value hóa đơn                                   ${ma_dh}     "StatusValue":"Đang giao hàng"
+    Tạo thông tin giao hàng                                         ${shopee_shop}     ${ma_dh}     logistics_status=LOGISTICS_PICKUP_DONE
+    Cập nhật trạng thái logistic                                    ${ma_dh}     LOGISTICS_PICKUP_DONE
+    Kiêm tra Status Value hóa đơn                                   ${ma_dh}     "StatusValue":"Đang xử lý"
     Kiểm tra thông tin giao hàng                                    ${ma_dh}        2
     #
     Update trạng thái hóa đơn                                       ${ma_dh}           COMPLETED
@@ -107,6 +107,12 @@ jdhdh
     Chờ đến khi đơn hàng tạo thành công     KOL1661334325908
 
 *** Keywords ***
+Hủy đơn đặt hàng trên sàn shopee
+    [Arguments]      ${ma_dh}
+    Update order status cancelled Shopee thr API                    ${shopee_shop}      ${ma_dh}    CANCELLED
+    Call shopee webhook create order                                ${ma_dh}            CANCELLED
+    Kiểm tra đơn hàng shopee ở tab đã hủy                           ${ma_dh}
+
 Kiểm tra thông tin hóa đơn
     [Documentation]     Keyword đi kèm tạo đơn đặt hàng, phải tạo các biến kiểm tra cho toàn TC trước khi sử dụng key
     [Arguments]     ${ma_hoa_don}
@@ -138,7 +144,7 @@ Update trạng thái hóa đơn
 
 Kiêm tra Status Value hóa đơn
     [Arguments]     ${ma_hoa_don}     @{msg}
-    FOR     ${i}    IN RANGE    5
+    FOR     ${i}    IN RANGE     ${retry}
         ${resp}    Lấy thông tin hóa đơn   ${ma_hoa_don}
          ${check}    run keyword and return status      should contains     ${resp.text}     @{msg}
         exit for loop if     ${check}
@@ -148,7 +154,7 @@ Kiêm tra Status Value hóa đơn
 
 Chờ đến khi hóa đơn tạo thành công
     [Arguments]     ${ma_hoa_don}
-    FOR     ${i}    IN RANGE    5
+    FOR     ${i}    IN RANGE     ${retry}
         ${check}    run keyword and return status     Get invoice id   ${ma_hoa_don}
         exit for loop if     ${check}
         run keyword if     '${check}'=='False'    sleep     ${retry_interval}

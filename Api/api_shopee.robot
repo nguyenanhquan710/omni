@@ -228,6 +228,15 @@ Tạo thông tin giao hàng
     log    ${resp.text}
     Should Be Equal As Strings    ${resp.status_code}    201
 
+Cập nhật trạng thái logistic
+    [Arguments]     ${order_sn}    ${logistic_status}
+    ${body}    set variable     { "orderSn": "${order_sn}", "logisticsStatus": "${logistic_status}" }
+    ${headers}    Create Dictionary    Content-Type=application/json    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    Create Session    ss1     ${endpoint_shopee_tool}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    Post Request    ss1    /api/v1/logistics/update/status   data=${body}    headers=${headers}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    should be equal as strings      ${resp.text}     true
+
 
 Call shopee webhook create order
     [Arguments]    ${ma_dh}    ${status}    ${shop_id}=${shopee_api_shop_id}   ${code}=3

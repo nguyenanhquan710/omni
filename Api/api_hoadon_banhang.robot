@@ -758,8 +758,8 @@ Get invoice id
     ${response}=     Post Request    API    ${path}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
-    ${get_id_invoice}    Get Value From Json    ${response.json()}     $..Data[?(@.Code =~ '${invoice_code}')].Id
-    ${get_id_invoice}    set variable if      ${get_id_invoice}     ${get_id_invoice[0]}    ${get_id_invoice}[0]    0
+    log    ${response.json()['Data'][1]['Id']}
+    ${get_id_invoice}    set variable if     ${response.json()['Data'][1]['Id']}     ${response.json()['Data'][1]['Id']}        0
     run keyword if      '${get_id_invoice}'=='0'    FAIL     mã hóa đơn ${input_ma_dh} chưa tạo thành công
     [Return]      ${get_id_invoice}
 
