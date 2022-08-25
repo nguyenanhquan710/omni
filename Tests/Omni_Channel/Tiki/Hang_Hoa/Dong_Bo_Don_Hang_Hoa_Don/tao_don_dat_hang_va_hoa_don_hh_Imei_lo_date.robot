@@ -31,12 +31,11 @@ Test Setup            Check test run condition
 @{list_ten_sp_KV_2}                         Auto Tạo đơn hàng hoá đơn Imei Tiki
 @{list_ma_hang_KV_2}                        AutoTikiTaoImeiInvoce145
 @{thanh_tien_2}                             10000
-#case 3 Đồng bộ đơn hàng thành công qau danh sách đơn lỗi
 
 *** Test Cases ***
 [Tiki] Đồng bộ tất cả hoá đơn qua danh sách lỗi hàng lô date
     [Documentation]
-    [Tags]    omni   order     tiki    KOL-1826     system      dev        quick
+    [Tags]    omni   order   tiki    KOL-1826   system    dev
     Đăng nhập quản lý trên Kiotviet                                 ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                    Tiki
@@ -45,8 +44,8 @@ Test Setup            Check test run condition
     Click tắt chức năng tự động chọn hàng lô date khi tạo hoá đơn
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Kiểm tra liên kết hàng hoá giữa sàn và KV                                   ${list_SKU_sp_tren_san_1}    ${list_ten_sp_KV_1}
-    Tạo đơn đặt hàng trên sàn Tiki                                                  ${tiki_shop}                            ${list_SKU_sp_tren_san_1}       ${list_ten_sp_tren_san_1}
-                                                                                 ...    ${list_gia_sp_1}                 ${list_so_luong_sp_1}           don_hang=ma_dh_kv_1
+    Tạo đơn đặt hàng trên sàn Tiki                                              ${tiki_shop}                            ${list_SKU_sp_tren_san_1}       ${list_ten_sp_tren_san_1}
+                                                                                ...    ${list_gia_sp_1}                 ${list_so_luong_sp_1}           don_hang=ma_dh_kv_1
     Chờ đến khi đơn hàng tạo thành công                                         ${ma_dh_kv_1}
     Chuyển trạng thái đơn hàng                                                  ${get_ma_dh_tiki}                        ready_to_ship
     Tạo mã hoá đơn theo mã đơn hàng                                             ma_hd_kv_1
@@ -83,7 +82,7 @@ Test Setup            Check test run condition
 
 [Tiki] Lô date Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - shipping - successful_delivery
     [Documentation]    NOTE: bật tự động chọn lô date khi tạo hoá đơn
-    [Tags]    omni   order    tiki    KOL-1828     system      dev    quick
+    [Tags]    omni   order   tiki   KOL-1828   system   dev
     [Setup]      run keyword and ignore error    Tạo Imei ngẫu nhiên cho Hàng hoá Imei qua API      AutoTikiTaoImeiInvoce145       10
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
@@ -125,7 +124,7 @@ Test Setup            Check test run condition
 
 [Tiki] Lô date Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - shipping - returned
     [Documentation]    NOTE: bật tự động chọn lô date khi tạo hoá đơn
-    [Tags]    omni   order    tiki    KOL-1829     system      dev    quick
+    [Tags]    omni   order    tiki    KOL-1829   system   dev
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
@@ -167,7 +166,7 @@ Test Setup            Check test run condition
 
 [Tiki] Lô date Tắt tự động chọn lodate khi tạo hoá đơn
     [Documentation]    NOTE: Tắt tự động chọn lô date khi tạo hoá đơn
-    [Tags]    omni   order    tiki    KOL-1830     system      dev    quick
+    [Tags]    omni   order    tiki    KOL-1830   system   dev
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
@@ -201,7 +200,7 @@ Test Setup            Check test run condition
 
 [Tiki] Imei Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - shipping - successful_delivery
     [Documentation]    NOTE: bật tự động chọn lô date khi tạo hoá đơn
-    [Tags]    omni   order    tiki    KOL-1831     system      dev    quick
+    [Tags]    omni   order    tiki   KOL-1831   system   dev
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
@@ -247,7 +246,7 @@ Test Setup            Check test run condition
 
 [Tiki] Imei Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready to ship - shipping - returned
     [Documentation]    NOTE: bật tự động chọn lô date khi tạo hoá đơn
-    [Tags]    omni   order    tiki    KOL-1832     system      dev    quick
+    [Tags]    omni   order    tiki    KOL-1832    system   dev
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki

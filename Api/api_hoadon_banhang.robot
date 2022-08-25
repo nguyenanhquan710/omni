@@ -751,15 +751,15 @@ Get Hoá đơn id theo mã đơn hàng
 Get invoice id
     [Arguments]    ${invoice_code}
     ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
-    ${path}          catenate      /invoices/list?format=json&Includes=BranchName&Includes=Branch&Includes=DeliveryInfoes&Includes=DeliveryPackages&Includes=Customer&Includes=Payments&Includes=SoldBy&Includes=User&Includes=InvoiceOrderSurcharges&Includes=Order&ForSummaryRow=true&Includes=SaleChannel&Includes=Returns&Includes=InvoiceMedicine&Includes=PriceBook&UsingTotalApi=true&UsingStoreProcedure=false&%24inlinecount=allpages&CustomerKey=&UserNameKey=&CreateUserName=&SerialKey=&BatchExpireKey=&DescriptionProductKey=&DeliveryCode=&ExpectedDeliveryFilterType=alltime&OrderCode=&FiltersForOrm=%7B%22Code%22%3A%22{}%22%2C%22Description%22%3A%22%22%2C%22DescriptionProduct%22%3A%22%22%2C%22BranchIds%22%3A%5B${BRANCH_ID}%5D%2C%22PriceBookIds%22%3A%5B%5D%2C%22FromDate%22%3Anull%2C%22ToDate%22%3Anull%2C%22TimeRange%22%3A%22month%22%2C%22InvoiceStatus%22%3A%5B%223%22%2C%221%22%5D%2C%22UsingCod%22%3A%5B%5D%2C%22TableIds%22%3A%5B%5D%2C%22SalechannelIds%22%3A%5B%5D%2C%22StartDeliveryDate%22%3Anull%2C%22EndDeliveryDate%22%3Anull%2C%22UsingPrescription%22%3A2%2C%22Prescription%22%3A%22%22%2C%22Patient%22%3A%22%22%2C%22Diagnosis%22%3A%22%22%7D&%24top=15&%24filter=(substringof(%27{}%27%2CCode)+and+PurchaseDate+eq+%27month%27+and+(Status+eq+3+or+Status+eq+1))
+    ${path}          catenate      /invoices/list?format=json&Includes=BranchName&Includes=Branch&Includes=DeliveryInfoes&Includes=DeliveryPackages&Includes=Customer&Includes=Payments&Includes=SoldBy&Includes=User&Includes=InvoiceOrderSurcharges&Includes=Order&ForSummaryRow=true&Includes=SaleChannel&Includes=Returns&Includes=InvoiceMedicine&Includes=PriceBook&UsingTotalApi=true&UsingStoreProcedure=false&%24inlinecount=allpages&CustomerKey=&UserNameKey=&CreateUserName=&SerialKey=&BatchExpireKey=&DescriptionProductKey=&DeliveryCode=&ExpectedDeliveryFilterType=alltime&OrderCode=&FiltersForOrm=%7B%22Code%22%3A%22{}%22%2C%22Description%22%3A%22%22%2C%22DescriptionProduct%22%3A%22%22%2C%22BranchIds%22%3A%5B${BRANCH_ID}%5D%2C%22PriceBookIds%22%3A%5B%5D%2C%22FromDate%22%3Anull%2C%22ToDate%22%3Anull%2C%22TimeRange%22%3A%22month%22%2C%22InvoiceStatus%22%3A%5B%223%22%2C%221%22%2C%225%22%2C%222%22%5D%2C%22UsingCod%22%3A%5B%5D%2C%22TableIds%22%3A%5B%5D%2C%22SalechannelIds%22%3A%5B%5D%2C%22StartDeliveryDate%22%3Anull%2C%22EndDeliveryDate%22%3Anull%2C%22UsingPrescription%22%3A2%2C%22Prescription%22%3A%22%22%2C%22Patient%22%3A%22%22%2C%22Diagnosis%22%3A%22%22%7D&%24top=15&%24filter=(substringof(%27{}%27%2CCode)+and+PurchaseDate+eq+%27month%27+and+(Status+eq+3+or+Status+eq+1+or+Status+eq+5+or+Status+eq+2))
     ${path}    replace string using regexp        ${path}     {}     ${invoice_code}
     log    ${path}
     Create Session    API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=     Post Request    API    ${path}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
-    ${get_id_invoice}    Get Value From Json    ${response.json()}     $..Data[?(@.Code =~ '${invoice_code}')].Id
-    ${get_id_invoice}    set variable if      ${get_id_invoice}     ${get_id_invoice[0]}    ${get_id_invoice}[0]    0
+    log    ${response.json()['Data'][1]['Id']}
+    ${get_id_invoice}    set variable if     ${response.json()['Data'][1]['Id']}     ${response.json()['Data'][1]['Id']}        0
     run keyword if      '${get_id_invoice}'=='0'    FAIL     mã hóa đơn ${input_ma_dh} chưa tạo thành công
     [Return]      ${get_id_invoice}
 
@@ -774,7 +774,7 @@ Lấy thông tin hóa đơn
     log    ${response.text}
     [Return]     ${response}
 
-Kiểm tra thông tin giao hàng
+Kiểm tra trạng thái giao trong thông tin giao hàng
     [Documentation]        Key: 1, Value: "Chờ xử lý"                           Key: 6, Value: "Đã hủy"
                     ...    Key: 7, Value: "Đang lấy hàng",                      Key: 3, Value: "Giao thành công"
                     ...    Key: 8, Value: "Chờ lấy lại"                         Key: 11, Value: "Chờ chuyển hoàn"
@@ -784,6 +784,7 @@ Kiểm tra thông tin giao hàng
     [Arguments]     ${ma_dh}     ${expect_key}     @{check_msg}
     ${res}    Lấy thông tin hóa đơn    ${ma_dh}
     ${res1}    catenate     ${res.json()['DeliveryInfo']}
+    LOG    ${res1}
     ${status}   catenate    ${res.json()['DeliveryInfo']['Status']}
     log      ${status}
     should be equal as strings    ${status}[0]     ${expect_key}
@@ -1174,3 +1175,49 @@ Assert invoice summary values after excute
 Assert invoice summary values until succeed
     [Arguments]     ${invoice_code}      ${input_ma_kh}    ${input_tongtienhang}   ${input_giamgia_hd}     ${input_khachcantra}    ${input_khachdatra}   ${input_trangthai_hd}
     Wait Until Keyword Succeeds    3x    3x    Assert invoice summary values after excute    ${invoice_code}      ${input_ma_kh}    ${input_tongtienhang}   ${input_giamgia_hd}     ${input_khachcantra}    ${input_khachdatra}   ${input_trangthai_hd}
+
+Lấy danh sách hóa đơn lỗi
+    [Arguments]    ${ma_hd_kv}=${EMPTY}
+    ${invoice_filter}     set variable if    '${ma_hd_kv}'!='${EMPTY}'    &invoiceCode=${ma_hd_kv}      ${EMPTY}
+    ${headers}          Create Dictionary    Authorization=${bearertoken}     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    Create Session      API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=        Get Request    API    /omnichannel/getChannelInvoiceSyncError?skip=0&top=5&channelType=3${order_filter}
+    Log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
+Đồng bộ lại hóa đơn lỗi
+    [Arguments]    ${ma_hd_kv}
+    ${response}    Lấy danh sách hóa đơn lỗi    ${ma_hd_kv}
+    ${new_json}    create dictionary
+    ...     channelId=${channel_id}
+    ...     Order=${response.json()['Data'][0]}
+    ${new_json}    evaluate        json.dumps(${new_json})         json
+    ${headers}     Create Dictionary    Authorization=${bearertoken}   Content-type=application/json  Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    Create Session    API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     Post Request    API    /omnichannel/reSyncOrderChannelError    data=${new_json}    headers=${headers}
+    Log    ${response.request.body}
+    Log    ${response.text}
+    log    ${response.status_code}
+    Should Be Equal As Strings    ${response.status_code}    200
+
+Đồng bộ lại danh sách đơn hàng lỗi
+    [Arguments]    ${list_ma_dh_kv}
+    ${count}        get length   ${list_ma_dh_kv}
+    ${order_list}   create list
+    FOR    ${index}      IN RANGE    ${count}
+        ${response}    Lấy danh sách đơn hàng lỗi    ${list_ma_dh_kv[${index}]}
+        append to list    ${order_list}     ${response.json()['Data'][0]}
+    END
+    ${new_json}    create dictionary
+    ...     Type=1
+    ...     Orders=${order_list}
+    ${new_json}    evaluate        json.dumps(${new_json})         json
+    log    ${new_json}
+    ${headers}     Create Dictionary    Authorization=${bearertoken}   Content-type=application/json  Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    Create Session    API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     Post Request    API    /omnichannel/reSyncChannelError    data=${new_json}    headers=${headers}
+    Log    ${response.request.body}
+    Log    ${response.text}
+    log    ${response.status_code}
+    Should Be Equal As Strings    ${response.status_code}    200

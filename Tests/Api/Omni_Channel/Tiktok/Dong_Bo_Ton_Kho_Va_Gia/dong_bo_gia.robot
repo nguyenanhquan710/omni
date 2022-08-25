@@ -25,7 +25,7 @@ ${ma_Sku_sp_san}      AUTOinventoryCase
     Kiểm tra đồng bộ giá trên tiktok thông qua API                 ${tiktok_shop}      ${gia_sp_kv}    ${ma_Sku_sp_san}
 
 [Tiktok] Kiểm tra đồng bộ giá bán khi thay đổi bảng giá đồng bộ
-    [Tags]      KOL-11406    tiktok      system   live    dev    quick  api    price
+    [Tags]      KOL-11406    tiktok    system   live    dev   api    price
     [Documentation]   1.Chọn bảng giá đồng bộ là bảng giá chug
      ...          2:Liên kết hàng hóa A với hàng hóa B trên sàn
      ...          3.Thay đổi bảng giá đồng bộ thành bảng giá "tiktok
@@ -45,7 +45,7 @@ ${ma_Sku_sp_san}      AUTOinventoryCase
     Kiểm tra đồng bộ giá trên tiktok thông qua API                 ${tiktok_shop}       ${gia_moi}    ${ma_Sku_sp_san}
 
 [Tiktok] Kiểm tra đồng bộ giá khi update giá tại " Thiết lập giá "
-    [Tags]       KOL-11410    tiktok      system   live    dev    quick  api    price
+    [Tags]       KOL-11410    tiktok    system   live    dev    api    price
     [Documentation]   1.Chọn bảng giá đồng bộ là bảng giá "tiktok"
      ...          2:Liên kết hàng hóa A với hàng hóa B trên sàn
      ...          3. Update giá bán của hàng hóa A trong bảng giá tiktok
@@ -63,7 +63,7 @@ ${ma_Sku_sp_san}      AUTOinventoryCase
      Kiểm tra đồng bộ giá trên tiktok thông qua API                 ${tiktok_shop}       ${gia_moi}    ${ma_Sku_sp_san}
 
 [Tiktok] Kiểm tra đồng bộ giá khi tắt tính năng đồng bộ giá
-    [Tags]       KOL-11411   tiktok      system   live    dev    quick  api    price
+    [Tags]       KOL-11411   tiktok   system   live    dev   api    price
     [Documentation]   1.Chọn bảng giá đồng bộ là bảng giá tiktok
      ...          2. Liên kết hàng hóa A với hàng hóa B trên sàn
      ...          3. Update giá bán của hàng hóa A
@@ -81,7 +81,7 @@ ${ma_Sku_sp_san}      AUTOinventoryCase
     Kiểm tra không đồng bộ giá lên sàn tiktok qua API              ${tiktok_shop}       ${ma_Sku_sp_san}
 
 [Tiktok] Kiểm tra đồng bộ giá khi ngừng hoạt động bảng giá
-    [Tags]       KOL-11407   tiktok      system   live    dev    quick  api    price
+    [Tags]       KOL-11407   tiktok    system   live    dev   api    price
     [Documentation]   1.Chọn bảng giá đồng bộ là bảng giá tiktok
      ...          2. Liên kết hàng hóa A với hàng hóa B trên sàn
      ...          3. Thiết lập giá => bảng giá tiktok=> Ngừng hoạt động bảng giá
@@ -105,7 +105,7 @@ ${ma_Sku_sp_san}      AUTOinventoryCase
     [Teardown]    Active hoạt động bảng giá                 AutoPricebook
 
 [Tiktok] Kiểm tra đồng bộ giá bán khi bảng giá bị xóa
-    [Tags]       KOL-11413   tiktok      system   live    dev    quick  api    price
+    [Tags]       KOL-11413   tiktok      system   live    dev    api    price
     [Documentation]   1.Chọn bảng giá đồng bộ là bảng giá tiktok
      ...          2. Liên kết hàng hóa A với hàng hóa B trên sàn
      ...          3. Thiết lập giá => bảng giá tiktok=> Xóa bảng giá tiktok

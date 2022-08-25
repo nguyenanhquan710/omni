@@ -5,13 +5,6 @@ Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 *** Variables ***
 &{trang_thai_hd_dic}                        1=Chờ xử lý  2=Đang giao hàng  3=Giao thành công  4=Đang chuyển hoàn  5=Đã chuyển hoàn  6=Đã hủy  7=Đang lấy hàng  9=Đã lấy hàng
 &{trang_thai_dh_dic}                        Phiếu tạm=1  Đang giao hàng=2  Hoàn thành=3  Đã hủy=4
-@{list_SKU_sp_tren_san_1}                   12111841
-@{list_ten_sp_tren_san_1}                   Gấu Bông Gối Ôm Hình Hải Cẩu Dễ Thương Vải 3D Siêu Mịn 50cm Quà Tặng Độc Lạ
-@{list_gia_sp_1}                            6000
-@{list_so_luong_sp_1}                       2
-@{list_ten_sp_KV_1}                         Auto create oder Tiki Bút bi
-@{list_ma_hang_KV_1}                        ATtikicreateODERcase1
-@{thanh_tien_1}                             12000
 
 *** Keywords ***
 Login qua API
@@ -91,3 +84,18 @@ Kiểm tra danh sách đơn lỗi
     [Arguments]    ${ma_dh_kv}
     ${response}     Lấy danh sách đơn hàng lỗi
     should contain    ${response.text}      ${ma_dh_kv}
+
+Tăng tồn của sản phẩm so với đặt hàng
+    [Arguments]    ${ma_sp_kv}    ${ton_tang}
+    ${list_product_infor}   Get list product infor thr API      ${ma_sp_kv}
+    ${ton_moi}     evaluate    ${list_product_infor[6]}+${ton_tang}
+    Update product thr API      none  ${ma_sp_kv}  none  none   ${ton_moi}
+
+Log mã đơn hàng
+    [Arguments]    ${log_ten_ma_dh_kv}    ${ma_dh_kv}
+    set test variable    ${${log_ten_ma_dh_kv}}     ${ma_dh_kv}
+
+Tạo danh sách đơn lỗi
+    [Arguments]    ${ma_dh_1}   ${ma_dh_2}
+    ${list_ma_dh_loi}  create list    ${ma_dh_1}   ${ma_dh_2}
+    set test variable   ${list_ma_dh_loi}   ${list_ma_dh_loi}
