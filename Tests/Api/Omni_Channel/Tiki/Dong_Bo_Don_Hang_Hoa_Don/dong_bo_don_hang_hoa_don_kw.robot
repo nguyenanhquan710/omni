@@ -24,6 +24,10 @@ Mapping hàng hóa trên sàn
     run keyword and ignore error                   Delete product mapping Tiki thr API         ${tiki_shop}    ${ma_sp_kv}
     Mapping product with tiki thr API              ${tiki_shop}        ${ma_sku_tiki}          ${ma_sp_kv}
 
+Xóa mapping hàng hóa trên sàn
+    [Arguments]    ${ma_sku_tiki}
+    run keyword and ignore error                   Delete product mapping Tiki thr API         ${tiki_shop}    ${ma_sku_tiki}
+
 Lấy item id của sản phẩm
     [Arguments]    ${ma_sp_kv}
     ${item_id}  Get item id in Tiki by product code thr API     ${tiki_shop}   ${ma_sp_kv}
@@ -77,4 +81,13 @@ Kiểm tra trạng thái hóa đơn
 
 Chuyển trạng thái đơn hàng
     [Arguments]    ${get_ma_dh_tiki}    ${input_trangthai_tiki}
-    wait until keyword succeeds    ${retry}     1s     Update status delivery in Tiki order        ${get_ma_dh_tiki}    ${input_trangthai_tiki}
+    wait until keyword succeeds    ${retry}x     1s     Update status delivery in Tiki order        ${get_ma_dh_tiki}    ${input_trangthai_tiki}
+
+Kiểm tra đơn hàng trong danh sách lỗi
+    [Arguments]    ${ma_dh_kv}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}     Kiểm tra danh sách đơn lỗi   ${ma_dh_kv}
+
+Kiểm tra danh sách đơn lỗi
+    [Arguments]    ${ma_dh_kv}
+    ${response}     Lấy danh sách đơn hàng lỗi
+    should contain    ${response.text}      ${ma_dh_kv}

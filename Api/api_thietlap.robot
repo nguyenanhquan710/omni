@@ -1574,7 +1574,7 @@ Tắt đồng bộ tồn
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response}
 
-Bật/Tắt đồng đơn hàng
+Bật/Tắt đồng bộ đơn hàng
     [Documentation]    Note:    sync_order_formula:         0=Hôm nay    -1=Sau khi thiết lập    7=7 ngày qua
     ...                         sync_order_formula_type:    1=Tạo   2=Tạo hoặc cập nhật
     [Arguments]    ${san_tmdt}    ${is_sync_order}=${True}   ${auto_sync_batch_expire}=${False}    ${apply_all_batch_expire}=${False}    ${confirm_returning}=${False}  ${sync_order_formula_type}=2  ${sync_order_formula}=0
@@ -1653,3 +1653,38 @@ Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi
     create session    API   ${API_URL}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${san_tmdt}     convert to lower case     ${san_tmdt}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
+
+Lấy thông tin cấu hình thiết lập quản lý giao dịch
+    ${headers}   create dictionary
+    ...     Authorization=${bearertoken}
+    ...     branchid=${BRANCH_ID}
+    ...     retailer=${RETAILER_NAME}
+    create session    API   ${API_URL}  verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=    get request     API     /retailers/retailsession    headers=${headers}
+    log     ${response.text}
+    ${response}    Get Value From Json    ${response.json()}    $.kvSettings
+    ${response}    convert to string    ${response}
+    ${response}    remove string     ${response}     \\r\\n       ['        ']
+    log     ${response}
+    set test variable    ${response}    ${response}
+
+Tùy chọn cho phép đặt hàng khi hết tồn kho
+    [Documentation]    false=tắt chọn cho phép đặt hàng khi hết tồn kho, true=tích chọn cho phép đặt hàng khi hết tồn kho
+    [Arguments]    ${AllowOrderWhenOutStock}=${True}
+    ${json}=                evaluate        json.loads('''${response}''')    json
+    set to dictionary       ${json}     AllowOrderWhenOutStock    ${AllowOrderWhenOutStock}
+    @{UpdateKeys}    create list
+    append to list      ${UpdateKeys}      AllowOrderWhenOutStock       AllowSellWhenOrderOutStock      SellAllowOrder
+    ${new_json}    create dictionary
+    ...     Key=SellAllowOrder
+    ...     Settings=${json}
+    ...     UpdateKeys=${UpdateKeys}
+    ${headers}   create dictionary
+    ...     Authorization=${bearertoken}
+    ...     branchid=${BRANCH_ID}
+    ...     retailer=${RETAILER_NAME}
+    ...     Content-Type=application/json
+    ${new_json}=      evaluate        json.dumps(${new_json})                 json
+    log     ${new_json}
+    create session    API   ${API_URL}  verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=    post request     API     /setting/pos   data=${new_json}  headers=${headers}
