@@ -1409,15 +1409,15 @@ Assert order exist succeed
 Lấy ID đơn đặt hàng
     [Arguments]     ${input_ma_dh}      # mã đơn hàng chỉ nhập phần sau dấu _ ex: KOL1661138557742     không nhập DHSPE_KOL1661138557742
     ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
-    ${path}          catenate      /orders?format=json&Includes=Branch&Includes=Customer&Includes=Payments&Includes=Seller&Includes=User&Includes=InvoiceOrderSurcharges&Includes=DeliveryInfoes&Includes=DeliveryPackages&ForSummaryRow=true&ForManageScreen=true&Includes=SaleChannel&Includes=Invoices&Includes=OrderPromotions&Includes=InvoiceWarranties&UsingTotalApi=false&%24inlinecount=allpages&CodeKey={}&DescriptionKey=&DescriptionProductKey=&ProductCodeKey=&ProductNameKey=&CustomerKey=&UserNameKey=&UserNameCreatedKey=&InvoiceCode=&DeliveryCode=&ExpectedDeliveryFilterType=alltime&ListStatus=%5B1%2C5%2C2%2C3%5D&%24top=15&%24filter=(BranchId+eq+${BRANCH_ID}+and+PurchaseDate+eq+%27month%27+and+PurchaseDate+eq+%27month%27)
+    ${path}          catenate      /orders?format=json&Includes=Branch&Includes=Customer&Includes=Payments&Includes=Seller&Includes=User&Includes=InvoiceOrderSurcharges&Includes=DeliveryInfoes&Includes=DeliveryPackages&ForSummaryRow=true&ForManageScreen=true&Includes=SaleChannel&Includes=Invoices&Includes=OrderPromotions&Includes=InvoiceWarranties&UsingTotalApi=false&%24inlinecount=allpages&CodeKey={}&DescriptionKey=&DescriptionProductKey=&ProductCodeKey=&ProductNameKey=&CustomerKey=&UserNameKey=&UserNameCreatedKey=&InvoiceCode=&DeliveryCode=&ExpectedDeliveryFilterType=alltime&ListStatus=%5B1%2C5%2C2%2C3%2C4%5D&%24top=15&%24filter=(BranchId+eq+${BRANCH_ID}+and+PurchaseDate+eq+%27month%27+and+PurchaseDate+eq+%27month%27+and+(Status+eq+1+or+Status+eq+5+or+Status+eq+2+or+Status+eq+3+or+Status+eq+4))
     ${path}    replace string using regexp        ${path}     {}     ${input_ma_dh}
     log    ${path}
     Create Session    API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=     get Request    API    ${path}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
-    ${get_id_order}    Get Value From Json    ${response.json()}     $..Data[?(@.Code =~ '${input_ma_dh}')].Id
-    ${get_id_order}    set variable if      ${get_id_order}     ${get_id_order[0]}    ${get_id_order}[0]    0
+    log     ${response.json()['Data'][1]['Id']}
+    ${get_id_order}    set variable if      ${response.json()['Data'][1]['Id']}     ${response.json()['Data'][1]['Id']}      0
     run keyword if      '${get_id_order}'=='0'    FAIL     mã đơn hàng ${input_ma_dh} chưa tạo thành công
     [Return]      ${get_id_order}
 
@@ -1446,7 +1446,7 @@ Kiểm tra đơn hàng ở tab đã hủy
     should contain      ${response.text}     "StatusValue":"Đã hủy"
     Should Be Equal As Strings    ${response.status_code}    200
     ${get_id_order}    Get Value From Json    ${response.json()}     $..Data[?(@.Code =~ '${input_ma_dh}')].Id
-    ${get_id_order}    set variable if      ${get_id_order}     ${get_id_order[0]}    ${get_id_order}[0]    0
+    ${get_id_order}    set variable if      ${get_id_order}     ${get_id_order[0]}        0
     run keyword if      '${get_id_order}'=='0'    FAIL     mã đơn hàng ${input_ma_dh} không ở Tab Đã hủy
     [Return]      ${response}
 
