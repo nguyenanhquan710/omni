@@ -1174,3 +1174,49 @@ Assert invoice summary values after excute
 Assert invoice summary values until succeed
     [Arguments]     ${invoice_code}      ${input_ma_kh}    ${input_tongtienhang}   ${input_giamgia_hd}     ${input_khachcantra}    ${input_khachdatra}   ${input_trangthai_hd}
     Wait Until Keyword Succeeds    3x    3x    Assert invoice summary values after excute    ${invoice_code}      ${input_ma_kh}    ${input_tongtienhang}   ${input_giamgia_hd}     ${input_khachcantra}    ${input_khachdatra}   ${input_trangthai_hd}
+
+Lấy danh sách hóa đơn lỗi
+    [Arguments]    ${ma_hd_kv}=${EMPTY}
+    ${invoice_filter}     set variable if    '${ma_hd_kv}'!='${EMPTY}'    &invoiceCode=${ma_hd_kv}      ${EMPTY}
+    ${headers}          Create Dictionary    Authorization=${bearertoken}     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    Create Session      API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=        Get Request    API    /omnichannel/getChannelInvoiceSyncError?skip=0&top=5&channelType=3${order_filter}
+    Log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
+Đồng bộ lại hóa đơn lỗi
+    [Arguments]    ${ma_hd_kv}
+    ${response}    Lấy danh sách hóa đơn lỗi    ${ma_hd_kv}
+    ${new_json}    create dictionary
+    ...     channelId=${channel_id}
+    ...     Order=${response.json()['Data'][0]}
+    ${new_json}    evaluate        json.dumps(${new_json})         json
+    ${headers}     Create Dictionary    Authorization=${bearertoken}   Content-type=application/json  Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    Create Session    API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     Post Request    API    /omnichannel/reSyncOrderChannelError    data=${new_json}    headers=${headers}
+    Log    ${response.request.body}
+    Log    ${response.text}
+    log    ${response.status_code}
+    Should Be Equal As Strings    ${response.status_code}    200
+
+Đồng bộ lại danh sách đơn hàng lỗi
+    [Arguments]    ${list_ma_dh_kv}
+    ${count}        get length   ${list_ma_dh_kv}
+    ${order_list}   create list
+    FOR    ${index}      IN RANGE    ${count}
+        ${response}    Lấy danh sách đơn hàng lỗi    ${list_ma_dh_kv[${index}]}
+        append to list    ${order_list}     ${response.json()['Data'][0]}
+    END
+    ${new_json}    create dictionary
+    ...     Type=1
+    ...     Orders=${order_list}
+    ${new_json}    evaluate        json.dumps(${new_json})         json
+    log    ${new_json}
+    ${headers}     Create Dictionary    Authorization=${bearertoken}   Content-type=application/json  Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    Create Session    API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     Post Request    API    /omnichannel/reSyncChannelError    data=${new_json}    headers=${headers}
+    Log    ${response.request.body}
+    Log    ${response.text}
+    log    ${response.status_code}
+    Should Be Equal As Strings    ${response.status_code}    200

@@ -74,7 +74,7 @@ Test Setup            Check test run condition
 
 [Tiki] Đồng bộ đơn hàng thành công qua danh sách lỗi khi không đủ tồn
     [Documentation]     TC bugs nên skip
-    [Tags]    omni   order   tiki   KOL-1825   skip   quick
+    [Tags]    omni   order   tiki   KOL-1825   skip
     Đăng nhập quản lý trên Kiotviet    ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                        Tiki
@@ -122,6 +122,7 @@ Test Setup            Check test run condition
     ...     Log skip test condition
     ...     AND    Delete order frm Order code    ${ma_dh_kv_2}
     ...     AND    close all browsers
+
 *** Keywords ***
 Kiểm tra tổng số lượng của đơn hàng
     [Arguments]    ${tong_so_luong}

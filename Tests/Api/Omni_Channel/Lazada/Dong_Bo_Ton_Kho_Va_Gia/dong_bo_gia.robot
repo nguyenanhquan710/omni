@@ -86,7 +86,7 @@ ${ma_sp_kv}                   AUTOinventoryCaseLazada
 
 [Lazada] Kiểm tra đồng bộ giá khi ngừng hoạt động bảng giá
     [Documentation]    TC manual sai, chờ confirm lại
-#    [Tags]    KOL-10277    lazada     system    live   dev   quick   api     price
+#    [Tags]    KOL-10277    lazada     system    live   dev    api     price
 #    Kiểm tra bảng giá đã được tạo                               lazada
 #    Lấy id hàng hóa trên KV                                     ${ma_sp_kv}
 #    Lấy id bảng giá                                             lazada
