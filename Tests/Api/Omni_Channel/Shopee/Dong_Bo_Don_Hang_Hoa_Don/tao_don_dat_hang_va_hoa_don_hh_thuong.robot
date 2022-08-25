@@ -129,7 +129,7 @@ Kiểm tra thông tin hóa đơn
 
 Kiểm tra thông tin giao hàng
     [Arguments]      ${ma_dh}     ${expect_key}    @{msg_check}
-    wait until keyword succeeds     5x    5s    Kiểm tra trạng thái giao trong thông tin giao hàng    ${ma_dh}     ${expect_key}     @{msg_check}
+    wait until keyword succeeds     ${retry}x    ${retry_interval}    Kiểm tra trạng thái giao trong thông tin giao hàng    ${ma_dh}     ${expect_key}     @{msg_check}
 
 Update trạng thái hóa đơn
     [Arguments]      ${ma_dh}    ${status}
@@ -142,7 +142,7 @@ Kiêm tra Status Value hóa đơn
         ${resp}    Lấy thông tin hóa đơn   ${ma_hoa_don}
          ${check}    run keyword and return status      should contains     ${resp.text}     @{msg}
         exit for loop if     ${check}
-        run keyword if     '${check}'=='False'    sleep      5s
+        run keyword if     '${check}'=='False'    sleep     ${retry_interval}
         run keyword if     '${i}'=='4'    FAIL     sai Status Value
    END
 
@@ -151,13 +151,13 @@ Chờ đến khi hóa đơn tạo thành công
     FOR     ${i}    IN RANGE    5
         ${check}    run keyword and return status     Get invoice id   ${ma_hoa_don}
         exit for loop if     ${check}
-        run keyword if     '${check}'=='False'    sleep      5s
+        run keyword if     '${check}'=='False'    sleep     ${retry_interval}
         run keyword if     '${i}'=='4'    FAIL    Không tạo được đơn '${ma_hoa_don}'
    END
 
 Kiểm tra đơn hàng shopee ở tab đã hủy
     [Arguments]     ${ma_dh}
-    wait until keyword succeeds     5x     5s    Kiểm tra đơn hàng ở tab đã hủy    ${ma_dh}
+    wait until keyword succeeds     ${retry}x    ${retry_interval}    Kiểm tra đơn hàng ở tab đã hủy    ${ma_dh}
 
 Kiểm tra Lịch sử đồng bộ
     [Arguments]     @{noi_dung}
@@ -250,15 +250,3 @@ Chuyển trạng thái hóa đơn
 Thay đổi trạng thái hóa đơn
     [Arguments]     ${shopee_shop}  ${input_ma_dh}  ${input_order_status}  ${logistics_status}
     Update logistics status Shopee thr API          ${input_ma_dh}    ${input_order_status}  ${logistics_status}
-
-Chờ đến khi hóa đơn thay đổi trạng thái
-    [Arguments]    ${ma_hd_kv}     ${trang_thai}
-    Wait Until Keyword Succeeds    5x    5s    Kiểm tra trạng thái hóa đơn    ${ma_hd_kv}     ${trang_thai}
-
-Kiểm tra trạng thái hóa đơn
-    [Arguments]    ${ma_hd_kv}     ${trang_thai}
-    ${response}    Lấy thông tin hóa đơn    ${ma_hd_kv}
-    ${get_trang_thai}   get value from json      ${response.json()}     $..DeliveryDetail.Status
-    ${get_trang_thai}   convert to string    ${get_trang_thai[0]}
-    ${get_trang_thai}   get from dictionary      ${trang_thai_dic}      ${get_trang_thai}
-    should be equal as strings    ${get_trangthai}     ${trang_thai}
