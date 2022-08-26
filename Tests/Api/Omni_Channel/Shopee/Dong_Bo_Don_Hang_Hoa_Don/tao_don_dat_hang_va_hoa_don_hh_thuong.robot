@@ -264,21 +264,23 @@ Update trạng thái hóa đơn
 
 Kiêm tra Status Value hóa đơn
     [Arguments]     ${ma_hoa_don}     @{msg}
+    ${retry_1}    evaluate     ${retry}-1
     FOR     ${i}    IN RANGE     ${retry}
         ${resp}    Lấy thông tin hóa đơn   ${ma_hoa_don}
          ${check}    run keyword and return status      should contains     ${resp.text}     @{msg}
         exit for loop if     ${check}
         run keyword if     '${check}'=='False'    sleep     ${retry_interval}
-        run keyword if     '${i}'=='4'    FAIL     sai Status Value
+        run keyword if     '${i}'=='${retry_1}'    FAIL     sai Status Value
    END
 
 Chờ đến khi hóa đơn tạo thành công
     [Arguments]     ${ma_hoa_don}
+    ${retry_1}    evaluate     ${retry}-1
     FOR     ${i}    IN RANGE     ${retry}
         ${check}    run keyword and return status     Get invoice id   ${ma_hoa_don}
         exit for loop if     ${check}
         run keyword if     '${check}'=='False'    sleep     ${retry_interval}
-        run keyword if     '${i}'=='4'    FAIL    Không tạo được đơn '${ma_hoa_don}'
+        run keyword if     '${i}'=='${retry_1}'    FAIL    Không tạo được đơn '${ma_hoa_don}'
    END
 
 Kiểm tra đơn hàng shopee ở tab đã hủy
