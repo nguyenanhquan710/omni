@@ -185,7 +185,7 @@ Create order Shopee
     ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
     ${data}         Catenate    { "recipientAddress": { "name": "${ten_kh}", "phone": "${dien_thoai}", "city": "${dia_chi}", "district": "${phuong_xa}", "state": "${phuong_xa}", "fullAddress": "${dia_chi}_${phuong_xa}" }, "messageToSeller": "gửi hàng phải đúng phân loại, k thì không nhận hàng", "note": "đơn đặt hàng Auto", "orderItems":[${data_item}], "trackingNo": "9000", "buyerUsername": "${ten_kh}", "shopId": "${get_identitykey_id}" }
     Log    ${data}
-    ${headers}    Create Dictionary    Content-Type=application/json    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    ${headers}    Create Dictionary      Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
     Create Session    lolo    ${endpoint_shopee_tool}   verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    ${endpoint_shopee_create_order}   data=${data}    headers=${headers}
     Log    ${resp.request.body}
@@ -227,6 +227,15 @@ Tạo thông tin giao hàng
     ${resp}=    Post Request    ss1    /api/v1/logistics/tracking/create   data=${body}    headers=${headers}
     log    ${resp.text}
     Should Be Equal As Strings    ${resp.status_code}    201
+
+Cập nhật trạng thái logistic
+    [Arguments]     ${order_sn}    ${logistic_status}
+    ${body}    set variable     { "orderSn": "${order_sn}", "logisticsStatus": "${logistic_status}" }
+    ${headers}    Create Dictionary    Content-Type=application/json    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    Create Session    ss1     ${endpoint_shopee_tool}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    Post Request    ss1    /api/v1/logistics/update/status   data=${body}    headers=${headers}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    should be equal as strings      ${resp.text}     true
 
 
 Call shopee webhook create order
