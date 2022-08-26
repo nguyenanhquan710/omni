@@ -15,7 +15,7 @@ Resource          api_trahang.robot
 *** Variables ***
 ${endpoint_khachhang_new}    /customers?format=json&Includes=TotalInvoiced&Includes=Location&Includes=WardName&ForManageScreen=true&ForSummaryRow=true&UsingTotalApi=true&UsingStoreProcedure=false&SwitchToOrmLite=true&%24inlinecount=allpages&InvoicedLower=0&GroupId=0&DateFilterType=alltime&NewCustomerDateFilterType=alltime&NewCustomerLastTradingDateFilterType=alltime&CustomerBirthDateFilterType=alltime&FindString={}&IsActive=true&InvoiceCode=&Comments=&EmailKeyword=&%24top=15&%24filter=((substringof(%270997045251%27%2CCode)+or+endswith(ContactNumber%2C%270997045251%27)+or+substringof(%270997045251%27%2CContactNumber)+or+substringof(%270997045251%27%2CSearchNumber)+or+substringof(%270997045251%27%2CName)+or+substringof(%270997045251%27%2CTaxCode)+or+substringof(%270997045251%27%2COrganization))+and+IsActive+eq+true)
 ${endpoint_khachhang}    /customers?format=json&Includes=TotalInvoiced&Includes=Location&Includes=WardName&ForManageScreen=true&ForSummaryRow=true&UsingTotalApi=true&UsingStoreProcedure=false&SwitchToOrmLite=true&%24inlinecount=allpage
-#${endpoint_khachhang_info}    /customers?format=json&Includes=Location&Includes=WardName&ForManageScreen=true&%24top=15&%24filter=IsActive+eq+true
+${endpoint_khachhang_info_input_ma_kh}    /customers?format=json&Includes=Location&Includes=WardName&ForManageScreen=true&%24top=15&%24filter=IsActive+eq+true&%24FindString={0}
 ${endpoint_khachhang_info}    /customers?format=json&Includes=TotalInvoiced&Includes=Location&Includes=WardName&ForManageScreen=true&ForSummaryRow=true&UsingTotalApi=true&UsingStoreProcedure=false&SwitchToOrmLite=true&%24inlinecount=allpages
 ${endpoint_tab_nocanthu}    /customers/{0}/debt?format=json&GroupCode=true&%24inlinecount=allpages&%24top=5    # 0: khach hang id
 ${endpoint_tab_lichsu_bantrahang}    /customers/{0}/transactionhistory?format=json&%24inlinecount=allpages&%24top=5    #id khách hàng
@@ -702,8 +702,9 @@ Validate customer history and debt if return is paid
 Get customer name frm API
     [Arguments]    ${input_ma_kh}
     [Timeout]    5 mins
+    ${endpoint_khachhang_info_input_ma_kh}   StringFormat.Format String   ${endpoint_khachhang_info_input_ma_kh}    ${input_ma_kh}
     ${jsonpath_ten_kh}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Name    ${input_ma_kh}
-    ${get_ten_khachhang}    Get data from API    ${endpoint_khachhang}    ${jsonpath_ten_kh}
+    ${get_ten_khachhang}    Get data from API    ${endpoint_khachhang_info_input_ma_kh}    ${jsonpath_ten_kh}
     Return From Keyword    ${get_ten_khachhang}
 
 Get customer debt after cash flow

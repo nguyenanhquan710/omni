@@ -78,12 +78,21 @@ Chuyển trạng thái đơn hàng
 
 Kiểm tra đơn hàng trong danh sách lỗi
     [Arguments]    ${ma_dh_kv}
-    wait until keyword succeeds    ${retry}x     ${retry_interval}     Kiểm tra danh sách đơn lỗi   ${ma_dh_kv}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}     Kiểm tra danh sách đơn hàng lỗi   ${ma_dh_kv}
 
-Kiểm tra danh sách đơn lỗi
+Kiểm tra danh sách đơn hàng lỗi
     [Arguments]    ${ma_dh_kv}
-    ${response}     Lấy danh sách đơn hàng lỗi
+    ${response}     Lấy danh sách đơn hàng lỗi    ${ma_dh_kv}
     should contain    ${response.text}      ${ma_dh_kv}
+
+Kiểm tra hóa đơn trong danh sách lỗi
+    [Arguments]    ${ma_hd_kv}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}     Kiểm tra danh sách hóa đơn lỗi   ${ma_hd_kv}
+
+Kiểm tra danh sách hóa đơn lỗi
+    [Arguments]    ${ma_hd_kv}
+    ${response}     Lấy danh sách hóa đơn lỗi   ${ma_hd_kv}
+    should contain    ${response.text}      ${ma_hd_kv}
 
 Tăng tồn của sản phẩm so với đặt hàng
     [Arguments]    ${ma_sp_kv}    ${ton_tang}
@@ -94,6 +103,10 @@ Tăng tồn của sản phẩm so với đặt hàng
 Log mã đơn hàng
     [Arguments]    ${log_ten_ma_dh_kv}    ${ma_dh_kv}
     set test variable    ${${log_ten_ma_dh_kv}}     ${ma_dh_kv}
+
+Log mã hóa đơn
+    [Arguments]    ${log_ten_ma_hd_kv}    ${ma_hd_kv}
+    set test variable    ${${log_ten_ma_hd_kv}}     ${ma_hd_kv}
 
 Tạo danh sách đơn lỗi
     [Arguments]    ${ma_dh_1}   ${ma_dh_2}

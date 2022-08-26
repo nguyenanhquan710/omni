@@ -1182,7 +1182,7 @@ Lấy danh sách hóa đơn lỗi
     ${invoice_filter}     set variable if    '${ma_hd_kv}'!='${EMPTY}'    &invoiceCode=${ma_hd_kv}      ${EMPTY}
     ${headers}          Create Dictionary    Authorization=${bearertoken}     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
     Create Session      API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
-    ${response}=        Get Request    API    /omnichannel/getChannelInvoiceSyncError?skip=0&top=5&channelType=3${order_filter}
+    ${response}=        Get Request    API    /omnichannel/getChannelInvoiceSyncError?skip=0&top=5&channelType=3${invoice_filter}
     Log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
