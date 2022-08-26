@@ -21,6 +21,9 @@ Suite Setup        Login qua API
     Bật/Tắt đồng đơn hàng                                           lazada
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                ${ma_SKU_san_pham_tren_san_case1}[0]
     Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case1}     pending
+    Kiểm tra đơn hàng trong danh sách lỗi                           ${ma_dh_kv}
+    Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san_case1[0]}  ${list_ma_hang_tren_kv[0]}
+
 
 [Lazada] Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái pending
     [Tags]     KOL-1652    lazada    smoke     dev   api    order
@@ -81,14 +84,16 @@ Suite Setup        Login qua API
     [Tags]     	KOL-1707  lazada     system     dev   api    order
     Lấy thông tin cấu hình thiết lập                                lazada
     Bật/Tắt đồng đơn hàng                                           lazada
+    Lấy thông tin cấu hình thiết lập quản lý giao dịch
+    Tùy chọn cho phép đặt hàng khi hết tồn kho                      true
     Lấy item id của sản phẩm                                        ${ten_san_pham_tren_san_case1[0]}
     Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san_case1[0]}    ${list_ma_hang_tren_kv[0]}
     Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case1}       pending
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
     Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case1}       ${list_don_gia_san_pham}     packed
     Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case1}       ${list_don_gia_san_pham}     ready_to_ship_pending
-    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_dh_kv}                             Đang xử lý
-    Chờ đến khi vận đơn thay đổi trạng thái                         ${ma_dh_kv}                             Chờ xử lý
+    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                             Đang xử lý
+    Chờ đến khi vận đơn thay đổi trạng thái                         ${ma_hd_kv}                             Chờ xử lý
 
 *** Keywords ***
 Login qua API
@@ -146,9 +151,11 @@ Chờ đến khi hóa đơn thay đổi trạng thái
 Kiểm tra trạng thái hóa đơn
     [Arguments]    ${ma_hd_kv}     ${trang_thai}
     ${response}    Lấy thông tin hóa đơn    ${ma_hd_kv}
-    ${get_trang_thai}   get value from json      ${response.json()}     $..DeliveryDetail.Status
+#    ${get_trang_thai}   get value from json      ${response.json()}     $..DeliveryDetail.Status
+#    ${get_trang_thai}   convert to string    ${get_trang_thai[0]}
+#    ${get_trang_thai}   get from dictionary      ${trang_thai_dic}      ${get_trang_thai}
+    ${get_trang_thai}   get value from json    ${response.json()}       $.StatusValue
     ${get_trang_thai}   convert to string    ${get_trang_thai[0]}
-    ${get_trang_thai}   get from dictionary      ${trang_thai_dic}      ${get_trang_thai}
     should be equal as strings    ${get_trangthai}     ${trang_thai}
 
 Kiểm tra trạng thái đơn hàng
@@ -183,4 +190,15 @@ Kiểm tra trạng thái vận đơn
     ${endpoint_invoice_by_id}    StringFormat.Format String    ${endpoint_invoice_detail}    ${get_invoice_id}
     ${get_resp_hd}    Get Request and return body    ${endpoint_invoice_by_id}
     ${get_trang_thai_van_don}    Get data from response json    ${get_resp_hd}    $.InvoiceDelivery..Status
+    ${get_trang_thai_van_don}   convert to string    ${get_trang_thai_van_don}
+    ${get_trang_thai_van_don}   get from dictionary      ${trang_thai_dic}      ${get_trang_thai_van_don}
     should be equal as strings      ${get_trang_thai_van_don}      ${trang_thai}
+
+Kiểm tra đơn hàng trong danh sách lỗi
+    [Arguments]    ${ma_dh_kv}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}     Kiểm tra danh sách đơn lỗi   ${ma_dh_kv}
+
+Kiểm tra danh sách đơn lỗi
+    [Arguments]    ${ma_dh_kv}
+    ${response}     Lấy danh sách đơn hàng lỗi
+    should contain    ${response.text}      ${ma_dh_kv}

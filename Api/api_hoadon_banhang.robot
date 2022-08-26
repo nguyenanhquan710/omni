@@ -750,6 +750,7 @@ Get Hoá đơn id theo mã đơn hàng
 
 Get invoice id
     [Arguments]    ${invoice_code}
+    log    ${invoice_code}
     ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
     ${path}          catenate      /invoices/list?format=json&Includes=BranchName&Includes=Branch&Includes=DeliveryInfoes&Includes=DeliveryPackages&Includes=Customer&Includes=Payments&Includes=SoldBy&Includes=User&Includes=InvoiceOrderSurcharges&Includes=Order&ForSummaryRow=true&Includes=SaleChannel&Includes=Returns&Includes=InvoiceMedicine&Includes=PriceBook&UsingTotalApi=true&UsingStoreProcedure=false&%24inlinecount=allpages&CustomerKey=&UserNameKey=&CreateUserName=&SerialKey=&BatchExpireKey=&DescriptionProductKey=&DeliveryCode=&ExpectedDeliveryFilterType=alltime&OrderCode=&FiltersForOrm=%7B%22Code%22%3A%22{}%22%2C%22Description%22%3A%22%22%2C%22DescriptionProduct%22%3A%22%22%2C%22BranchIds%22%3A%5B${BRANCH_ID}%5D%2C%22PriceBookIds%22%3A%5B%5D%2C%22FromDate%22%3Anull%2C%22ToDate%22%3Anull%2C%22TimeRange%22%3A%22month%22%2C%22InvoiceStatus%22%3A%5B%223%22%2C%221%22%5D%2C%22UsingCod%22%3A%5B%5D%2C%22TableIds%22%3A%5B%5D%2C%22SalechannelIds%22%3A%5B%5D%2C%22StartDeliveryDate%22%3Anull%2C%22EndDeliveryDate%22%3Anull%2C%22UsingPrescription%22%3A2%2C%22Prescription%22%3A%22%22%2C%22Patient%22%3A%22%22%2C%22Diagnosis%22%3A%22%22%7D&%24top=15&%24filter=(substringof(%27{}%27%2CCode)+and+PurchaseDate+eq+%27month%27+and+(Status+eq+3+or+Status+eq+1))
     ${path}    replace string using regexp        ${path}     {}     ${invoice_code}
@@ -758,8 +759,8 @@ Get invoice id
     ${response}=     Post Request    API    ${path}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
-    ${get_id_invoice}    Get Value From Json    ${response.json()}     $..Data[?(@.Code =~ '${invoice_code}')].Id
-    ${get_id_invoice}    set variable if      ${get_id_invoice}     ${get_id_invoice[0]}    ${get_id_invoice}[0]    0
+    log    ${response.json()['Data'][1]['Id']}
+    ${get_id_invoice}    set variable if     ${response.json()['Data'][1]['Id']}     ${response.json()['Data'][1]['Id']}        0
     run keyword if      '${get_id_invoice}'=='0'    FAIL     mã hóa đơn ${input_ma_dh} chưa tạo thành công
     [Return]      ${get_id_invoice}
 
