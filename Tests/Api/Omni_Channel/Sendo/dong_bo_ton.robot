@@ -26,7 +26,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Mapping hàng hóa trên sàn                                                    ${ma_sku_sendo_dong_bo_gia}  ${ma_sp_kv_dong_bo_gia}
     Lấy item id của sản phẩm                                                     ${sendo_shop}   ${ma_sp_kv_dong_bo_gia}
     Lấy thông tin tồn kho hh KV                                                  ${ma_sp_kv_dong_bo_gia}
-    Lấy thông tin khách hàng đặt qua API                                         ${ma_sp_kv_dong_bo_gia}
+    Lấy thông tin khách hàng đặt hh KV                                           ${ma_sp_kv_dong_bo_gia}
     Kiểm tra đồng bộ tồn kho trên Sendo theo công thức tồn kho trừ đặt hàng
     [Teardown]     run keyword and ignore error     Delete order frm Order code     ${order_code}
 
@@ -260,3 +260,13 @@ Kiểm tra đồng bộ tồn kho trên Sendo theo công thức tồn kho trừ 
     ${response}     Get item information via sendo api     ${item_id}
     log    ${response.json()['result']['stock_quantity']}
     should be equal as numbers         ${response.json()['result']['stock_quantity']}     ${ton_tru_dat}
+
+Lấy thông tin tồn kho hh KV
+     [Arguments]     ${ma_hh_kv}
+     ${ton_kho}            Lấy thông tin tồn kho hh KV qua API       ${ma_hh_kv}
+     set test variable     ${ton_kho}       ${ton_kho}
+
+Lấy thông tin khách hàng đặt hh KV
+     [Arguments]     ${ma_hh_kv}
+     ${KH_dat}             Lấy thông tin khách hàng đặt qua API     ${ma_hh_kv}
+     set test variable     ${KH_dat}        ${KH_dat}

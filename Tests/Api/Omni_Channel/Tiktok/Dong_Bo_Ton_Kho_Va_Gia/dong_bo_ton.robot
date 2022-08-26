@@ -39,7 +39,7 @@ ${ma_Sku_sp_san}      AUTOinventoryCase
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok           ${tiktok_shop}     ${ma_Sku_sp_san}    ${ma_sp_kv}
     Tạo đơn đặt hàng nhập trên KV qua API     ${ma_sp_kv}
     Lấy thông tin tồn kho hh KV               ${ma_sp_kv}
-    Lấy thông tin đặt hàng nhập qua API       ${ma_sp_kv}
+    Lấy thông tin đặt hàng nhập hh KV         ${ma_sp_kv}
     Kiểm tra đồng bộ tồn kho trên tiktok theo công thức tồn kho công đặt hàng nhập thông qua API     ${tiktok_shop}     ${ma_Sku_sp_san}
     Kiểm tra Lịch sử đồng bộ                  ${ma_sp_kv} thành công: SL sẵn bán: ${ton_cong_dathangnhap}
 
@@ -55,7 +55,7 @@ ${ma_Sku_sp_san}      AUTOinventoryCase
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok           ${tiktok_shop}     ${ma_Sku_sp_san}    ${ma_sp_kv}
     Tạo đơn đặt hàng qua API                  ${ma_sp_kv}
     Lấy thông tin tồn kho hh KV               ${ma_sp_kv}
-    Lấy thông tin khách hàng đặt qua API      ${ma_sp_kv}
+    Lấy thông tin khách hàng đặt hh KV        ${ma_sp_kv}
     Kiểm tra đồng bộ tồn kho trên tiktok theo công thức tồn kho trừ đặt hàng thông qua API       ${tiktok_shop}     ${ma_Sku_sp_san}
     Kiểm tra Lịch sử đồng bộ                  ${ma_sp_kv} thành công: SL sẵn bán: ${ton_tru_dat}
 
@@ -138,4 +138,17 @@ Tạo đơn đặt hàng qua API
    [Arguments]              ${input_ma_hang}
    Add new order frm API     none      ${input_ma_hang}         1             0
 
+Lấy thông tin tồn kho hh KV
+     [Arguments]     ${ma_hh_kv}
+     ${ton_kho}            Lấy thông tin tồn kho hh KV qua API       ${ma_hh_kv}
+     set test variable     ${ton_kho}       ${ton_kho}
 
+Lấy thông tin khách hàng đặt hh KV
+     [Arguments]     ${ma_hh_kv}
+     ${KH_dat}             Lấy thông tin khách hàng đặt qua API     ${ma_hh_kv}
+     set test variable     ${KH_dat}        ${KH_dat}
+
+Lấy thông tin đặt hàng nhập hh KV
+     [Arguments]      ${ma_hh_kv}
+     ${dat_hang_nhap}       Lấy thông tin đặt hàng nhập qua API       ${ma_hh_kv}
+     set test variable      ${dat_hang_nhap}      ${dat_hang_nhap}
