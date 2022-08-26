@@ -204,7 +204,7 @@ create hh lodate incl 1 unit
     ${get_product_id}    Add lodate product incl 1 unit thr API    ${masp}    ${tensp}    ${tennhom}    ${giaban}    ${dvcb}
     ${get_user_id}    Get User ID
     ${date}=    Get Current Date
-    ${hsd}=    Add Time To Date    ${date}    30 days
+    ${hsd}=    Add Time To Date    ${date}    300 days
     import Lot for prd    ${get_product_id}    ${sum_soluong}    ${tenlo}    ${hsd}    ${gianhap}    ${get_user_id}
 
 create hh lodate incl 2 unit

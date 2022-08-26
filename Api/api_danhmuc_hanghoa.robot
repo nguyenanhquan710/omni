@@ -1499,11 +1499,10 @@ Tạo hàng hoá KV trên trang Danh mục qua API
 Xoá hàng hoá KV qua API
     [Documentation]    xoá 1 hoặc nhiều hàng hoá trên KV qua API
     [Arguments]    @{list_product_codes}
-    #fix code
-    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}   ${list_product_codes[0]}
-    ${responseproductlist}    Get Request and return body    ${endpoint_pr}
     ${list_product_id}         Create list
     FOR       ${item_product_code}     IN ZIP     ${list_product_codes}
+         ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}   ${item_product_code}
+         ${responseproductlist}    Get Request and return body    ${endpoint_pr}
          ${jsonpath_item_product_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${item_product_code}
          ${product_id}     Get data from response json    ${responseproductlist}    ${jsonpath_item_product_id}
          ${product_id}       Convert To String    ${product_id}
@@ -2532,7 +2531,7 @@ Kiểm tra hàng hóa KV đã được tạo
     run keyword if    '${get_pr_id_1}'=='0'    Tạo hàng hoá KV trên trang Danh mục qua API     ${ma_hh}     ${ten_hh}    ${nhom_hh}   ${gia_ban}    ${giavon}    ${ton}
 
 Kiểm tra hàng hóa lodate KV đã được tạo
-    [Arguments]     ${ma_hh}    ${ten_hh}   ${nhom_hh}=auto_test    ${gia_ban}=66000    ${dv_co_ban}=cái   ${ten_lo}=ABC    ${sum_soluong}=1000    ${gianhap}=1000
+    [Arguments]     ${ma_hh}    ${ten_hh}   ${nhom_hh}=auto_test    ${gia_ban}=66000    ${dv_co_ban}=cái   ${ten_lo}=ABC    ${sum_soluong}=100000    ${gianhap}=1000
     ${get_pr_id_1}    Get product ID    ${ma_hh}
     run keyword if    '${get_pr_id_1}'=='0'    create hh lodate incl 1 unit    ${ma_hh}    ${ten_hh}     ${nhom_hh}     ${gia_ban}      ${dv_co_ban}       ${ten_lo}       ${sum_soluong}      ${gianhap}
 
