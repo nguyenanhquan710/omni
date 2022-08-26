@@ -2553,14 +2553,14 @@ Lấy thông tin tồn kho hh KV
     ${ton_kho}    get value from json    ${resp.json()}     $..Data[?(@.Code=="${ma_hh_kv}")].OnHand
     ${ton_kho}    set variable if    ${ton_kho}    ${ton_kho}[0]    0
 #    run keyword if    '${ton_kho}'=='0'    run keyword and warn on failure     Hàng hóa có tồn bằng 0
-    set test variable     ${ton_kho}    ${ton_kho}
+    [Return]    ${ton_kho}
 
 Lấy thông tin khách hàng đặt qua API
     [Arguments]    ${ma_hh_kv}
     ${resp}    Get product kv Info thr API     ${ma_hh_kv}
     ${KH_dat}    get value from json    ${resp.json()}     $..Data[?(@.Code=="${ma_hh_kv}")].Reserved
     ${KH_dat}    set variable if    ${KH_dat}    ${KH_dat}[0]    0
-    set test variable     ${KH_dat}    ${KH_dat}
+    [Return]     ${KH_dat}
 
 Lấy thông tin đặt hàng nhập qua API
     [Arguments]    ${ma_hh_kv}

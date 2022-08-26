@@ -4,13 +4,12 @@ Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Suite Setup        Login qua API
 
 *** Variables ***
-&{trang_thai_dic}  1=Chờ xử lý  2=Đang giao hàng  3=Giao thành công
-@{sku_san_pham}                                MSNY1
-@{ma_hang_tren_kv}                             taoDonHangShopee147
-@{so_luong_san_pham}                           1
-@{gia_ban_san_pham}                            100000
-@{item_id}                                     100013117
-
+${SUITE_DOCUMENTATION}    ...     Key: 1, Value: "Chờ xử lý"                           Key: 6, Value: "Đã hủy"
+                    ...    Key: 7, Value: "Đang lấy hàng",                      Key: 3, Value: "Giao thành công"
+                    ...    Key: 8, Value: "Chờ lấy lại"                         Key: 11, Value: "Chờ chuyển hoàn"
+                    ...    Key: 9, Value: "Đã lấy hàng"                         Key: 4, Value: "Đang chuyển hoàn"
+                    ...    Key: 2, Value: "Đang giao hàng"                      Key: 12, Value: "Chờ chuyển hoàn lại"
+                    ...    Key: 10, Value: "Chờ giao lại"                       Key: 5, Value: "Đã chuyển hoàn"
 *** Test Cases ***
 [Shopee] Tạo đơn đặt hàng và Hủy đơn cho hàng hóa thường
     [Tags]      KOL-1646   shopee   smoke   dev   system   api   order
@@ -37,7 +36,7 @@ Suite Setup        Login qua API
                     ...    Key: 9, Value: "Đã lấy hàng"                         Key: 4, Value: "Đang chuyển hoàn"
                     ...    Key: 2, Value: "Đang giao hàng"                      Key: 12, Value: "Chờ chuyển hoàn lại"
                     ...    Key: 10, Value: "Chờ giao lại"                       Key: 5, Value: "Đã chuyển hoàn"
-    [Tags]      KOL-1647   shopee   smoke   dev   system   api   order
+    [Tags]      KOL-11980  shopee   smoke   dev   system   api   order
     Lấy thông tin cấu hình thiết lập                                shopee
     Bật/Tắt đồng bộ đơn hàng                                        shopee
     Tạo biến hàng hóa sàn và KV                                     SP003563                    KOL1646OrderShopee     KOL-1646 Tạo đơn đặt hàng thường shopee
@@ -65,7 +64,6 @@ Suite Setup        Login qua API
     Kiêm tra Status Value hóa đơn                                   ${ma_dh}     "StatusValue":"Đã hủy"
     Kiểm tra thông tin giao hàng                                    ${ma_dh}        6
     Kiểm tra thông tin hóa đơn                                      ${ma_dh}
-    [Teardown]      Hủy đơn đặt hàng trên sàn shopee
 
 [Shopee] Tạo hóa đơn cho hàng hóa thường có trạng thái COMPLETED - LOGISTICS_DELIVERY_DONE
     [Tags]    KOL-1647   shopee   smoke   dev   system   api   order
@@ -97,14 +95,16 @@ Suite Setup        Login qua API
     Kiêm tra Status Value hóa đơn                                   ${ma_dh}     "StatusValue":"Đang xử lý"
     Kiểm tra thông tin giao hàng                                    ${ma_dh}        2
     #
-    Update trạng thái hóa đơn                                       ${ma_dh}           COMPLETED
+    Update order status thr API                                     ${shopee_shop}      ${ma_dh}           COMPLETED
     Cập nhật trạng thái logistic                                    ${ma_dh}     LOGISTICS_DELIVERY_DONE
+    Call shopee webhook create order                                ${ma_dh}           COMPLETED
     Kiêm tra Status Value hóa đơn                                   ${ma_dh}     "StatusValue":"Đang xử lý"
     Kiểm tra thông tin giao hàng                                    ${ma_dh}        3
     Kiểm tra thông tin hóa đơn                                      ${ma_dh}
     #    Kiểm tra Lịch sử đồng bộ
-[Shopee] Tạo hóa đơn cho hàng hóa thường có trạng thái TO_CONFIRM_RECEIVE - LOGISTICS_DELIVERY_DONE
-    [Tags]    KOL-1670  shopee     dev   system   api   order
+
+[Shopee] Tạo hóa đơn cho hàng hóa thường có trạng thái SHIPPED - LOGISTICS_DELIVERY_FAILED
+    [Tags]         KOL-11981  shopee     dev   system   api   order
     Lấy thông tin cấu hình thiết lập                                shopee
     comment                                                         confirm_returning=${False}    Tắt xác nhận vận đơn chuyển hoàn
     Bật/Tắt đồng bộ đơn hàng                                        shopee        confirm_returning=${False}
@@ -123,11 +123,11 @@ Suite Setup        Login qua API
     Kiêm tra Status Value hóa đơn                                   ${ma_dh}     "StatusValue":"Đang xử lý"
     Kiểm tra thông tin giao hàng                                    ${ma_dh}        1
     #
-    Update order status thr API                                     ${shopee_shop}   ${ma_dh}    TO_CONFIRM_RECEIVE
-    Cập nhật trạng thái logistic                                    ${ma_dh}     LOGISTICS_READY
-    Call shopee webhook create order                                ${ma_dh}           TO_CONFIRM_RECEIVE
+    Update order status thr API                                     ${shopee_shop}   ${ma_dh}    SHIPPED
+    Cập nhật trạng thái logistic                                    ${ma_dh}     LOGISTICS_DELIVERY_FAILED
+    Call shopee webhook create order                                ${ma_dh}           SHIPPED
     Kiêm tra Status Value hóa đơn                                   ${ma_dh}     "StatusValue":"Đang xử lý"
-    Kiểm tra thông tin giao hàng                                    ${ma_dh}        2
+    Kiểm tra thông tin giao hàng                                    ${ma_dh}        5     #Key: 5, Value: "Đã chuyển hoàn"
 
 [Shopee] Tạo đơn khi Tắt tự động xác nhận vân đơn đã chuyển hoàn (trạng thái CANCELLED - LOGISTICS_DELIVERY_FAILED)
     [Tags]     KOL-1679  shopee     dev   system   api   order
@@ -155,11 +155,42 @@ Suite Setup        Login qua API
     Kiêm tra Status Value hóa đơn                                   ${ma_dh}     "StatusValue":"Đang xử lý"
     Kiểm tra thông tin giao hàng                                    ${ma_dh}        2
     #
-    Update trạng thái hóa đơn                                       ${ma_dh}           CANCELLED
+    Update order status thr API                                     ${shopee_shop}     ${ma_dh}           CANCELLED
     Cập nhật trạng thái logistic                                    ${ma_dh}     LOGISTICS_DELIVERY_FAILED
+    Call shopee webhook create order                                ${ma_dh}        CANCELLED
     Kiêm tra Status Value hóa đơn                                   ${ma_dh}     "StatusValue":"Hoàn thành"
     Kiểm tra thông tin giao hàng                                    ${ma_dh}        5     #Đã chuyển hoàn
     Kiểm tra thông tin hóa đơn                                      ${ma_dh}
+
+[Shopee] Tạo hóa đơn cho hàng hóa thường có trạng thái TO_CONFIRM_RECEIVE - LOGISTICS_DELIVERY_DONE
+    [Tags]    KOL-11983  shopee   system   dev   system   api   order
+    Lấy thông tin cấu hình thiết lập                                shopee
+    Bật/Tắt đồng bộ đơn hàng                                        shopee
+    Tạo biến hàng hóa sàn và KV                                     SP003563                    KOL1646OrderShopee     KOL-1646 Tạo đơn đặt hàng thường shopee
+    Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
+    Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
+    Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           100000
+    Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}                 ${ten_hh_KV}
+    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                              ${sku_hh_san}    ${ma_hh_KV}
+    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}     ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
+    Kiểm tra thông tin đơn hàng                                     ${ma_dh}
+    #
+    Update trạng thái hóa đơn                                       ${ma_dh}           READY_TO_SHIP
+    Chờ đến khi hóa đơn tạo thành công                              ${ma_dh}
+    Kiêm tra Status Value hóa đơn                                   ${ma_dh}     "StatusValue":"Đang xử lý"
+    Kiểm tra thông tin giao hàng                                    ${ma_dh}        1
+    #
+    Update trạng thái hóa đơn                                       ${ma_dh}           SHIPPED
+    Chờ đến khi hóa đơn tạo thành công                              ${ma_dh}
+    Kiêm tra Status Value hóa đơn                                   ${ma_dh}     "StatusValue":"Đang xử lý"
+    Kiểm tra thông tin giao hàng                                    ${ma_dh}        2
+    #
+    Update order status thr API                                     ${shopee_shop}   ${ma_dh}    TO_CONFIRM_RECEIVE
+    Cập nhật trạng thái logistic                                    ${ma_dh}     LOGISTICS_DELIVERY_DONE
+    Call shopee webhook create order                                ${ma_dh}           TO_CONFIRM_RECEIVE
+    Kiêm tra Status Value hóa đơn                                   ${ma_dh}     "StatusValue":"Đang xử lý"
+    Kiểm tra thông tin giao hàng                                    ${ma_dh}        3
 
 [Shopee] Tạo đơn khi bật xác nhận vân đơn đã chuyển hoàn (trạng thái CANCELLED - LOGISTICS_DELIVERY_FAILED)
     [Tags]       KOL-1672    shopee     dev   system   api   order
@@ -187,8 +218,9 @@ Suite Setup        Login qua API
     Kiêm tra Status Value hóa đơn                                   ${ma_dh}     "StatusValue":"Đang xử lý"
     Kiểm tra thông tin giao hàng                                    ${ma_dh}        2
     #
-    Update trạng thái hóa đơn                                       ${ma_dh}           CANCELLED
+    Update order status thr API                                     ${shopee_shop}      ${ma_dh}           CANCELLED
     Cập nhật trạng thái logistic                                    ${ma_dh}     LOGISTICS_DELIVERY_FAILED
+    Call shopee webhook create order                                ${ma_dh}     CANCELLED
     Kiêm tra Status Value hóa đơn                                   ${ma_dh}     "StatusValue":"Đang xử lý"
     Kiểm tra thông tin giao hàng                                    ${ma_dh}        4     #Đang chuyển hoàn
     Kiểm tra thông tin hóa đơn                                      ${ma_dh}
@@ -232,21 +264,23 @@ Update trạng thái hóa đơn
 
 Kiêm tra Status Value hóa đơn
     [Arguments]     ${ma_hoa_don}     @{msg}
+    ${retry_1}    evaluate     ${retry}-1
     FOR     ${i}    IN RANGE     ${retry}
         ${resp}    Lấy thông tin hóa đơn   ${ma_hoa_don}
          ${check}    run keyword and return status      should contains     ${resp.text}     @{msg}
         exit for loop if     ${check}
         run keyword if     '${check}'=='False'    sleep     ${retry_interval}
-        run keyword if     '${i}'=='4'    FAIL     sai Status Value
+        run keyword if     '${i}'=='${retry_1}'    FAIL     sai Status Value
    END
 
 Chờ đến khi hóa đơn tạo thành công
     [Arguments]     ${ma_hoa_don}
+    ${retry_1}    evaluate     ${retry}-1
     FOR     ${i}    IN RANGE     ${retry}
         ${check}    run keyword and return status     Get invoice id   ${ma_hoa_don}
         exit for loop if     ${check}
         run keyword if     '${check}'=='False'    sleep     ${retry_interval}
-        run keyword if     '${i}'=='4'    FAIL    Không tạo được đơn '${ma_hoa_don}'
+        run keyword if     '${i}'=='${retry_1}'    FAIL    Không tạo được đơn '${ma_hoa_don}'
    END
 
 Kiểm tra đơn hàng shopee ở tab đã hủy
@@ -294,7 +328,7 @@ Tạo biến hàng hóa sàn và KV
     set test variable     ${${ten_bien_sku}}    ${sku_hh_san}
     ${resp}    API GET thông tin hàng hóa trên sàn Shopee     ${shopee_shop}    ${sku_hh_san}
     ${ten_hh_san}    get value from json     ${resp.json()}     $.Data..ItemName
-    set test variable     ${${ten_hh_san}}     ${ten_hh_san}[0]
+    set test variable     ${${ten_sp_san}}     ${ten_hh_san}[0]
     set test variable     ${ma_hh_KV}    ${ma_hh_KV}
     set test variable     ${ten_hh_KV}    ${ten_hh_KV}
 
