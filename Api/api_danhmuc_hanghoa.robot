@@ -1499,7 +1499,8 @@ Tạo hàng hoá KV trên trang Danh mục qua API
 Xoá hàng hoá KV qua API
     [Documentation]    xoá 1 hoặc nhiều hàng hoá trên KV qua API
     [Arguments]    @{list_product_codes}
-    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    #fix code
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}   ${list_product_codes[0]}
     ${responseproductlist}    Get Request and return body    ${endpoint_pr}
     ${list_product_id}         Create list
     FOR       ${item_product_code}     IN ZIP     ${list_product_codes}
