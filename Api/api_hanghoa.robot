@@ -143,7 +143,7 @@ Get list product infor thr API
     [Timeout]    3 minutes
     ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}    ${input_mahang}
     ${get_resp_danhmuc_hh}    Get Request and return body    ${endpoint_danhmuc_hh_co_dvt}
-    ${list_product_infor}     Get value from json     ${get_resp_danhmuc_hh}       $..Data[?(@.Code=="${input_mahang}")].Id,FullName,CategoryId,BasePrice,Cost,OnHand
+    ${list_product_infor}     Get value from json     ${get_resp_danhmuc_hh}       $..Data[?(@.Code=="${input_mahang}")].Id,FullName,CategoryId,BasePrice,Cost,OnHand,Reserved
     ${list_product_infor}     Convert list to be inputed data     ${list_product_infor}
     Return From Keyword    ${list_product_infor}
 
@@ -197,3 +197,22 @@ Get list of total sale in case of changing product price
         Append to list    ${list_result_totalsale}    ${result_totalsale}
     END
     Return From Keyword    ${list_result_totalsale}
+
+create hh lodate incl 1 unit
+    [Arguments]    ${masp}    ${tensp}    ${tennhom}    ${giaban}    ${dvcb}    ${tenlo}
+    ...    ${sum_soluong}    ${gianhap}
+    ${get_product_id}    Add lodate product incl 1 unit thr API    ${masp}    ${tensp}    ${tennhom}    ${giaban}    ${dvcb}
+    ${get_user_id}    Get User ID
+    ${date}=    Get Current Date
+    ${hsd}=    Add Time To Date    ${date}    30 days
+    import Lot for prd    ${get_product_id}    ${sum_soluong}    ${tenlo}    ${hsd}    ${gianhap}    ${get_user_id}
+
+create hh lodate incl 2 unit
+    [Arguments]    ${masp}    ${tensp}    ${tennhom}    ${giaban}    ${dvcb}    ${masp2}
+    ...    ${giaban2}    ${dvqd}    ${giatriqd}    ${tenlo}    ${sum_soluong}    ${gianhap}
+    ${get_product_id}    Add lodate product incl 2 unit thr API    ${masp}    ${tensp}    ${tennhom}    ${giaban}    ${dvcb}
+    ...    ${masp2}    ${giaban2}    ${dvqd}    ${giatriqd}
+    ${get_user_id}    Get User ID
+    ${date}=    Get Current Date
+    ${hsd}=    Add Time To Date    ${date}    30 days
+    import Lot for prd    ${get_product_id}    ${sum_soluong}    ${tenlo}    ${hsd}    ${gianhap}    ${get_user_id}

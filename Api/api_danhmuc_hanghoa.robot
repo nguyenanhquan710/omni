@@ -2530,6 +2530,11 @@ Kiểm tra hàng hóa KV đã được tạo
     ${get_pr_id_1}    Get product ID    ${ma_hh}
     run keyword if    '${get_pr_id_1}'=='0'    Tạo hàng hoá KV trên trang Danh mục qua API     ${ma_hh}     ${ten_hh}    ${nhom_hh}   ${gia_ban}    ${giavon}    ${ton}
 
+Kiểm tra hàng hóa lodate KV đã được tạo
+    [Arguments]     ${ma_hh}    ${ten_hh}   ${nhom_hh}=auto_test    ${gia_ban}=66000    ${dv_co_ban}=cái   ${ten_lo}=ABC    ${sum_soluong}=1000    ${gianhap}=1000
+    ${get_pr_id_1}    Get product ID    ${ma_hh}
+    run keyword if    '${get_pr_id_1}'=='0'    create hh lodate incl 1 unit    ${ma_hh}    ${ten_hh}     ${nhom_hh}     ${gia_ban}      ${dv_co_ban}       ${ten_lo}       ${sum_soluong}      ${gianhap}
+
 Get list master product from product code
     [Arguments]   ${list_pr}
     ${list_code}    Create List

@@ -102,6 +102,7 @@ ${SUITE_DOCUMENTATION}    ...     Key: 1, Value: "Chờ xử lý"               
     Kiểm tra thông tin giao hàng                                    ${ma_dh}        3
     Kiểm tra thông tin hóa đơn                                      ${ma_dh}
     #    Kiểm tra Lịch sử đồng bộ
+
 [Shopee] Tạo hóa đơn cho hàng hóa thường có trạng thái SHIPPED - LOGISTICS_DELIVERY_FAILED
     [Tags]         KOL-11981  shopee     dev   system   api   order
     Lấy thông tin cấu hình thiết lập                                shopee

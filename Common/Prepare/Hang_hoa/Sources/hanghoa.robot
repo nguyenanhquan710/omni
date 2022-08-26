@@ -436,10 +436,8 @@ Add lodate product incl 1 unit thr API
     [Arguments]    ${masp}    ${tensp}    ${tennhom}    ${giaban}    ${dvcb}
     ${cat_id}    Get category ID    ${tennhom}
     Log    ${cat_id}
-    ${format_data}    StringFormat.Format String    "Id":0,"ProductType":2,"CategoryId":{0},"CategoryName":"","isActive":false,"VariantCount":0,"AllowsSale":true,"isDeleted":false,"Code":"{1}","BasePrice":{2},"Cost":0,"LatestPurchasePrice":0,"OnHand":0,"OnOrder":0,"OnHandCompareMin":0,"OnHandCompareMax":0,"CompareOnHand":0,"CompareCost":0,"CompareBasePrice":0,"CompareCode":"","CompareUnit":"","Reserved":0,"MinQuantity":0,"MaxQuantity":999999999,"CustomId":0,"CustomValue":0,"MasterProductId":0,"Unit":"{3}","ConversionValue":1,"OrderTemplate":"","IsLotSerialControl":false,"IsRewardPoint":false,"IsBatchExpireControl":true,"GenuineGuarantees":[],"StoreGuarantees":[],"RepeatGuarantee":{{"Uuid":-1,"TimeType":2,"ProductId":0,"RetailerId":437950,"Description":"Toàn bộ sản phẩm"}},"ProductFormulas":[],"Name":"{4}","ListPriceBookDetail":[],"FullName":"","MasterCode":"","ListUnitPriceBookDetail":null,"ProductFormulasOld":[],"ProductImages":[]    ${cat_id}    ${masp}    ${giaban}    ${dvcb}
-    ...    ${tensp}
-    Log    ${format_data}    #    0    1    2    3
-    ...    # 4
+    ${format_data}    StringFormat.Format String    "Id":0,"ProductType":2,"CategoryId":{0},"CategoryName":"","isActive":false,"VariantCount":0,"AllowsSale":true,"isDeleted":false,"Code":"{1}","BasePrice":{2},"Cost":0,"LatestPurchasePrice":0,"OnHand":0,"OnOrder":0,"OnHandCompareMin":0,"OnHandCompareMax":0,"CompareOnHand":0,"CompareCost":0,"CompareBasePrice":0,"CompareCode":"","CompareUnit":"","Reserved":0,"MinQuantity":0,"MaxQuantity":999999999,"CustomId":0,"CustomValue":0,"MasterProductId":0,"Unit":"{3}","ConversionValue":1,"OrderTemplate":"","IsLotSerialControl":false,"IsRewardPoint":false,"IsBatchExpireControl":true,"GenuineGuarantees":[],"StoreGuarantees":[],"RepeatGuarantee":{{"Uuid":-1,"TimeType":2,"ProductId":0,"RetailerId":437950,"Description":"Toàn bộ sản phẩm"}},"ProductFormulas":[],"Name":"{4}","ListPriceBookDetail":[],"FullName":"","MasterCode":"","ListUnitPriceBookDetail":null,"ProductFormulasOld":[],"ProductImages":[]    ${cat_id}    ${masp}    ${giaban}    ${dvcb}    ${tensp}
+    Log    ${format_data}
     ${data}    Evaluate    (None,'[{${format_data}}]')
     ${branch_pr_cost}   Set Variable    "Id":${BRANCH_ID},"Name":"Chi nhánh trung tâm"
     ${branch_pr_cost}     Evaluate    (None, '[{${branch_pr_cost}}]')
