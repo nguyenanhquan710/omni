@@ -417,6 +417,8 @@ API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     should be equal as strings     ${response.text}    true
+    ${check}    API GET thông tin hàng hóa trên sàn Lazada      ${lazada_shop}    ${ma_Sku_sp_san}
+    should contain     ${check.text}    "KvProductSku":"${ma_hh_kv}"
 
 Xóa mapping HH Lazada bằng sản phẩm trên sàn
     [Documentation]     CHÚ Ý SAU kyeword này sẽ tắt tự động mapping hh, vì không tắt mapping hh không xóa được mapping hh nếu trừng SKU
