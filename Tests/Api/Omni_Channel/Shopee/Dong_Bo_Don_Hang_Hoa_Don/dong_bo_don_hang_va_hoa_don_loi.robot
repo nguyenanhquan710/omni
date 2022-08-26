@@ -4,21 +4,75 @@ Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Suite Setup        Login qua API
 
 *** Variables ***
-&{trang_thai_dic}  1=Chờ xử lý  2=Đang giao hàng  3=Giao thành công
-@{sku_san_pham}                                MSNY1
-@{ma_hang_tren_kv}                             taoDonHangShopee147
-@{so_luong_san_pham}                           1
-@{gia_ban_san_pham}                            100000
-@{item_id}                                     100013117
-
 *** Test Cases ***
 [Shopee] Đồng bộ đơn hàng thành công qua danh sách lỗi
     [Documentation]    case1: Hàng hóa chưa được liên kết     expect: 1: Đơn hiển thị trong DS đơn lỗi
     ...    case2: liên kết hàng hoá với hàng trên KV      expect: đơn được đồng bộ thành công qua danh sách lỗi
-    [Tags]    omni  order     KOL-1673     shopee      smoke    api
+    [Tags]    omni  order     KOL-1673     shopee      smoke    api    dev
+    Tạo biến hàng hóa sàn và KV                                     shopee10002xc     1673oderERRORshopee     1673oderERRORshopee Đồng bộ đơn hàng lỗi
+    Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}     ${ten_hh_KV}
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                ${sku_hh_san}
+    Lấy thông tin cấu hình thiết lập                                shopee
+    Bật/Tắt đồng bộ đơn hàng                                        shopee
+    Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
+    Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
+    Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           100000
+    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}     ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
+    Kiểm tra đơn hàng trong danh sách lỗi                           ${ma_dh_kv}
+                                  ...                               Hàng hóa ${ten_hh_san} - Item variation name (${sku_hh_san}) chưa liên kết với hàng hóa nào trên KiotViet;
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee        ${sku_hh_san}     ${ma_hh_KV}
+    Đồng bộ lại đơn hàng lỗi                                        ${ma_dh_kv}
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
+    Kiểm tra thông tin đơn hàng                                     ${ma_dh_kv}
+    [Teardown]     run keywords      Kiểm tra chưa có liên kết hh đối với sp trên sàn                ${sku_hh_san}
+                    ...    AND      Hủy đơn đặt hàng trên sàn shopee     ${ma_dh}
 
+[Shopee] Đồng bộ đơn đặt hàng lỗi khi không đủ tồn cho hàng hoá thường
+    [Tags]    omni  order     KOL-1676     shopee      system    api    dev
+    Tạo biến hàng hóa sàn và KV                                     shopee10002xc     1676inevgfhERRORshopee     1676 shopee Đồng bộ không đủ tồn
+    Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}     ${ten_hh_KV}    ton=0
+    Update product thr API                                          pro    ${ma_hh_KV}    none    none     0
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                ${sku_hh_san}
+    Lấy thông tin cấu hình thiết lập                                shopee
+    Bật/Tắt đồng bộ đơn hàng                                        shopee
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee        ${sku_hh_san}               ${ma_hh_KV}
+    Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
+    Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
+    Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           100000
+    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}     ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
+    Kiểm tra đơn hàng trong danh sách lỗi                           ${ma_dh_kv}
+    ...                                                             "ErrorMessage":"${ten_hh_KV}: Đặt hàng quá số lượng cho phép"
+    Tính số lượng tồn mới                                           ${ma_hh_KV}
+    Update product thr API                                          pro    ${ma_hh_KV}    none    none     ${ton_moi}
+    Đồng bộ lại đơn hàng lỗi                                        ${ma_dh_kv}
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
+    Kiểm tra thông tin đơn hàng                                     ${ma_dh_kv}
+    [Teardown]     run keywords      Kiểm tra chưa có liên kết hh đối với sp trên sàn                ${sku_hh_san}
+                         ...    AND      Hủy đơn đặt hàng trên sàn shopee     ${ma_dh}
 
 *** Keywords ***
+Tính số lượng tồn mới
+    [Arguments]     ${ma_sp_kv}
+    ${ton_kho}    Lấy thông tin tồn kho hh KV    ${ma_sp_kv}
+    ${dat_hang}    Lấy thông tin khách hàng đặt qua API    ${ma_sp_kv}
+    ${ton_moi}     evaluate     ${ton_kho}+${dat_hang}+2
+    ${ton_moi}    set test variable     ${ton_moi}
+
+Kiểm tra đơn hàng trong danh sách lỗi
+    [Arguments]    ${ma_dh_kv}     @{check_msg}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}     Kiểm tra danh sách đơn lỗi   ${ma_dh_kv}      ${response.text}      @{check_msg}
+
+Kiểm tra danh sách đơn lỗi
+    [Arguments]    ${ma_dh_kv}     @{check_msg}
+    ${response}     Lấy danh sách đơn hàng lỗi
+    should contain      ${response.text}      ${ma_dh_kv}      @{check_msg}
+
+Kiểm tra chưa có liên kết hh đối với sp trên sàn
+    [Arguments]    ${sku_sp_san}
+    ${res}    API GET thông tin hàng hóa trên sàn Shopee           ${shopee_shop}       ${sku_sp_san}
+    ${check}    run keyword and return status      should contain               ${res.text}         KvProductSku":""
+    run keyword if    '${check}'=='False'     Xóa mapping HH shopee bằng sản phẩm trên sàn     ${shopee_shop}    ${sku_sp_san}
+
 Hủy đơn đặt hàng trên sàn shopee
     [Arguments]      ${ma_dh}
     Update order status cancelled Shopee thr API                    ${shopee_shop}      ${ma_dh}    CANCELLED
@@ -118,7 +172,7 @@ Tạo biến hàng hóa sàn và KV
     set test variable     ${${ten_bien_sku}}    ${sku_hh_san}
     ${resp}    API GET thông tin hàng hóa trên sàn Shopee     ${shopee_shop}    ${sku_hh_san}
     ${ten_hh_san}    get value from json     ${resp.json()}     $.Data..ItemName
-    set test variable     ${${ten_hh_san}}     ${ten_hh_san}[0]
+    set test variable     ${${ten_sp_san}}     ${ten_hh_san}[0]
     set test variable     ${ma_hh_KV}    ${ma_hh_KV}
     set test variable     ${ten_hh_KV}    ${ten_hh_KV}
 
