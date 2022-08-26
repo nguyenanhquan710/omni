@@ -104,7 +104,7 @@ Suite Setup        Login qua API
     Kiểm tra thông tin hóa đơn                                      ${ma_dh}
     #    Kiểm tra Lịch sử đồng bộ
 [Shopee] Tạo hóa đơn cho hàng hóa thường có trạng thái TO_CONFIRM_RECEIVE - LOGISTICS_DELIVERY_DONE
-    [Arguments]      KOL-1670  shopee     dev   system   api   order
+    [Tags]    KOL-1670  shopee     dev   system   api   order
     Lấy thông tin cấu hình thiết lập                                shopee
     comment                                                         confirm_returning=${False}    Tắt xác nhận vận đơn chuyển hoàn
     Bật/Tắt đồng bộ đơn hàng                                        shopee        confirm_returning=${False}
