@@ -64,7 +64,6 @@ ${SUITE_DOCUMENTATION}    ...     Key: 1, Value: "Chờ xử lý"               
     Kiêm tra Status Value hóa đơn                                   ${ma_dh}     "StatusValue":"Đã hủy"
     Kiểm tra thông tin giao hàng                                    ${ma_dh}        6
     Kiểm tra thông tin hóa đơn                                      ${ma_dh}
-    [Teardown]      Hủy đơn đặt hàng trên sàn shopee
 
 [Shopee] Tạo hóa đơn cho hàng hóa thường có trạng thái COMPLETED - LOGISTICS_DELIVERY_DONE
     [Tags]    KOL-1647   shopee   smoke   dev   system   api   order
@@ -98,6 +97,7 @@ ${SUITE_DOCUMENTATION}    ...     Key: 1, Value: "Chờ xử lý"               
     #
     Update order status thr API                                     ${shopee_shop}      ${ma_dh}           COMPLETED
     Cập nhật trạng thái logistic                                    ${ma_dh}     LOGISTICS_DELIVERY_DONE
+    Call shopee webhook create order                                ${ma_dh}           COMPLETED
     Kiêm tra Status Value hóa đơn                                   ${ma_dh}     "StatusValue":"Đang xử lý"
     Kiểm tra thông tin giao hàng                                    ${ma_dh}        3
     Kiểm tra thông tin hóa đơn                                      ${ma_dh}
@@ -157,6 +157,7 @@ ${SUITE_DOCUMENTATION}    ...     Key: 1, Value: "Chờ xử lý"               
     #
     Update order status thr API                                     ${shopee_shop}     ${ma_dh}           CANCELLED
     Cập nhật trạng thái logistic                                    ${ma_dh}     LOGISTICS_DELIVERY_FAILED
+    Call shopee webhook create order                                ${ma_dh}        CANCELLED
     Kiêm tra Status Value hóa đơn                                   ${ma_dh}     "StatusValue":"Hoàn thành"
     Kiểm tra thông tin giao hàng                                    ${ma_dh}        5     #Đã chuyển hoàn
     Kiểm tra thông tin hóa đơn                                      ${ma_dh}
@@ -188,7 +189,7 @@ ${SUITE_DOCUMENTATION}    ...     Key: 1, Value: "Chờ xử lý"               
     Update order status thr API                                     ${shopee_shop}   ${ma_dh}    TO_CONFIRM_RECEIVE
     Cập nhật trạng thái logistic                                    ${ma_dh}     LOGISTICS_DELIVERY_DONE
     Call shopee webhook create order                                ${ma_dh}           TO_CONFIRM_RECEIVE
-    Kiêm tra Status Value hóa đơn                                   ${ma_dh}     "StatusValue":"Hoàn thành"
+    Kiêm tra Status Value hóa đơn                                   ${ma_dh}     "StatusValue":"Đang xử lý"
     Kiểm tra thông tin giao hàng                                    ${ma_dh}        3
 
 [Shopee] Tạo đơn khi bật xác nhận vân đơn đã chuyển hoàn (trạng thái CANCELLED - LOGISTICS_DELIVERY_FAILED)
@@ -219,6 +220,7 @@ ${SUITE_DOCUMENTATION}    ...     Key: 1, Value: "Chờ xử lý"               
     #
     Update order status thr API                                     ${shopee_shop}      ${ma_dh}           CANCELLED
     Cập nhật trạng thái logistic                                    ${ma_dh}     LOGISTICS_DELIVERY_FAILED
+    Call shopee webhook create order                                ${ma_dh}     CANCELLED
     Kiêm tra Status Value hóa đơn                                   ${ma_dh}     "StatusValue":"Đang xử lý"
     Kiểm tra thông tin giao hàng                                    ${ma_dh}        4     #Đang chuyển hoàn
     Kiểm tra thông tin hóa đơn                                      ${ma_dh}
