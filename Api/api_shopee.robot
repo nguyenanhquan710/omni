@@ -27,6 +27,80 @@ ${endpoint_update_item}                     /api/v1/item/update
 ${endpoint_shopee_webhook}                  /api/webhookshopee
 
 *** Keywords ***
+Cập nhật thông tin trợ giá shopee
+    [Documentation]     thêm loại thu khác, TC thêm trợ giá shopee
+    ...     Cần bật Thu khác khi bán hàng tại thiết lập của hàng để vào  quản lý thu khác. Note mã thu khác đang được tạo tự động đối với keyword này
+    [Arguments]    ${ma_thu_khac}        ${gia_tri}     ${Discount_Type}=VND    ${is_Active}=true     #${gia_tri} = số tiền thu khác
+    ${retailer_id}    get retailerid
+    ${resp1}    Lấy thông tin tên loại thu khác shopee    ${ma_thu_khac}
+    ${id_thu_khac}      set variable     ${resp1.json()['Data'][0]['Id']}
+    ${ten_loai_thu_khac}     set variable     ${resp1.json()['Data'][0]['Name']}
+    ${id_nguoi_dung}    get user id
+    ${body}    set variable     {"Surcharge":{"__type":"KiotViet.Persistence.Surcharge, KiotViet.Persistence","IdOld":0,"Id":${id_thu_khac},"Code":"${ma_thu_khac}","Name":"${ten_loai_thu_khac}","ForAllBranch":true,"Value":${gia_tri},"isActive":${is_Active},"isAuto":true,"RetailerId":667198,"CreatedDate":"2022-01-18T16:42:03.5330000+07:00","CreatedBy":${id_nguoi_dung},"ModifiedDate":"2022-03-29T18:06:13.2700000+07:00","ModifiedBy":${id_nguoi_dung},"isReturnAuto":false,"SurchargeBranches":[],"InvoiceOrderSurcharges":[],"Status":"Đang thu","IdForExpandRow":${id_thu_khac},"selectedBranch":[],"DiscountType":"${Discount_Type}"}}
+    log    ${body}
+    ${headers}    Create Dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8
+    Create Session    API    ${API_URL}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Post Request    API   /surcharge  data=${body}    headers=${headers}
+    log    ${resp1.status_code}
+    Log    ${resp1.request.body}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    should contain     ${resp1.text}     Thông tin đối tác giao hàng được cập nhật thành công
+    Log     ${resp1.json()['Id']}
+    Log     ${resp1.json()['Code']}
+    [Return]    ${resp1.json()['Id']}     ${resp1.json()['Code']}
+
+Thêm loại thu khác
+    [Documentation]     thêm loại thu khác, TC thêm trợ giá shopee
+    ...     Cần bật Thu khác khi bán hàng tại thiết lập của hàng để vào  quản lý thu khác. Note mã thu khác đang được tạo tự động đối với keyword này
+    [Arguments]    ${ma_thu_khac}     ${ten_loai_thu_khac}    ${gia_tri}     ${Discount_Type}=VND    ${is_Active}=true     #${gia_tri} = số tiền thu khác
+    ${retailer_id}    get retailerid
+    ${body}    set variable     {"Surcharge":{"ForAllBranch":true,"isAuto":true,"isActive":${is_Active},"DiscountType":"${Discount_Type}","Code":"${ma_thu_khac}","Name":"${ten_loai_thu_khac}","Value":${gia_tri},"RetailerId":${retailer_id},"SurchargeBranches":[]}}
+    log    ${body}
+    ${headers}    Create Dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8
+    Create Session    API    ${API_URL}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Post Request    API   /surcharge  data=${body}    headers=${headers}
+    log    ${resp1.status_code}
+    Log    ${resp1.request.body}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    should contain     ${resp1.text}     Thông tin đối tác giao hàng được cập nhật thành công
+    Log     ${resp1.json()['Id']}
+    Log     ${resp1.json()['Code']}
+    [Return]    ${resp1.json()['Id']}     ${resp1.json()['Code']}
+
+Lấy thông tin tên loại thu khác shopee
+    [Arguments]    ${ma_thu_khac}    # chỉ tìm được bằng mã
+    ${retailer_id}    get retailerid
+    ${path_search}    set variable     /surcharge?format=json&ForManage=true&Includes=SurchargeBranches&%24inlinecount=allpages&BranchIds=%5B${BRANCH_ID}%5D&%24filter=substringof(%27${ma_thu_khac}%27%2CCode)
+    log    ${path_search}
+    ${headers}    Create Dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8
+    Create Session    API    ${API_URL}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Get Request    API     ${path_search}     headers=${headers}
+    log    ${resp1.status_code}
+    Log    ${resp1.request.body}
+    Log    ${resp1.json()}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    ${check}    run keyword and return status     Log     ${resp1.json()['Data'][0]['Id']}
+    run keyword if     '${check}'=='False'    fail    '${ma_thu_khac}' chưa được tạo
+    [Return]     ${resp1}
+
+Xoá bảng giá thu khác
+    [Documentation]     NOTE: Chỉ xóa được khi chưa có hóa đơn nào được xử dụng với tên thu khác được tạo
+    [Arguments]     ${ma_thu_khac}
+    ${resp1}    Lấy thông tin tên loại thu khác shopee    ${ma_thu_khac}
+    ${id_thu_khac}      set variable     ${resp1.json()['Data'][0]['Id']}
+    ${path_delete}    set variable    /surcharge/${id_thu_khac}?CompareCode=${ma_thu_khac}
+    log    ${path_delete}
+    ${headers}    Create Dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8
+    Create Session    API    ${API_URL}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Delete Request    API     ${path_delete}     headers=${headers}
+    log    ${resp1.status_code}
+    Log    ${resp1.request.body}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    should contain     ${resp1.text}    Xóa dữ liệu thành công
+
 Lấy thông tin tồn kho của sp trên sàn
     [Arguments]    ${item_sku}
     ${get_map_id}   ${get_item_id}   ${get_parent_item_id}     Get map id, item id, parent item id in Shopee by item sku thr API     ${shopee_shop}    ${item_sku}
@@ -236,7 +310,6 @@ Cập nhật trạng thái logistic
     ${resp}=    Post Request    ss1    /api/v1/logistics/update/status   data=${body}    headers=${headers}
     Should Be Equal As Strings    ${resp.status_code}    200
     should be equal as strings      ${resp.text}     true
-
 
 Call shopee webhook create order
     [Arguments]    ${ma_dh}    ${status}    ${shop_id}=${shopee_api_shop_id}   ${code}=3

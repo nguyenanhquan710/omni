@@ -66,9 +66,8 @@ Suite Setup        Login qua API
     Kiểm tra thông tin đơn hàng                                     ${ma_dh}
 #    #########Kiểm tra Lịch sử đồng bộ
     Update trạng thái hóa đơn                                       ${ma_dh}           READY_TO_SHIP
-
-
-#    Chờ đến khi hóa đơn tạo thành công                              ${ma_dh}
+    Đồng bộ lại hóa đơn lodate lỗi
+    Chờ đến khi hóa đơn tạo thành công                              ${ma_dh}
     Kiêm tra Status Value hóa đơn                                   ${ma_dh}     "StatusValue":"Đang xử lý"
     Kiểm tra thông tin giao hàng                                    ${ma_dh}        1
     #
