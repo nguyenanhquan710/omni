@@ -66,9 +66,10 @@ ${SUITE_DOCUMENTATION}    ...     Key: 1, Value: "Chờ xử lý"               
     Kiểm tra thông tin đơn hàng                                     ${ma_dh}
 #    #########Kiểm tra Lịch sử đồng bộ
     Update trạng thái hóa đơn                                       ${ma_dh}           READY_TO_SHIP
-    Kiểm tra đơn hàng trong danh sách lỗi                           ${ma_dh_kv}
-    ...                                                             ${ma_hh_KV}: chưa xác định Lô/date để tạo hóa đơn;
-    Chờ đến khi hóa đơn tạo thành công                              ${ma_dh}
+    Kiểm tra hóa đơn trong danh sách lỗi                            ${ma_dh}
+    ...                                                             ${ma_hd}: chưa xác định Lô/date để tạo hóa đơn;
+    Đồng bộ lại hóa đơn lodate lỗi                                  ${ma_hd}     2
+    Chờ đến khi hóa đơn tạo thành công                              ${ma_hd}
     Kiêm tra Status Value hóa đơn                                   ${ma_dh}     "StatusValue":"Đang xử lý"
     Kiểm tra thông tin giao hàng                                    ${ma_dh}        1
     #
@@ -90,6 +91,15 @@ ${SUITE_DOCUMENTATION}    ...     Key: 1, Value: "Chờ xử lý"               
     Kiểm tra thông tin giao hàng                                    ${ma_dh}        3
     Kiểm tra thông tin hóa đơn                                      ${ma_dh}
 *** Keywords ***
+Kiểm tra hóa đơn trong danh sách lỗi
+    [Arguments]    ${ma_hd_kv}    @{check_msg}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}     Kiểm tra danh sách hóa đơn lỗi   ${ma_hd_kv}    @{check_msg}
+
+Kiểm tra danh sách hóa đơn lỗi
+    [Arguments]    ${ma_hd_kv}    @{check_msg}
+    ${response}     Lấy danh sách hóa đơn lỗi   ${ma_hd_kv}
+    should contain    ${response.text}      ${ma_hd_kv}    @{check_msg}
+
 Kiểm tra đơn hàng trong danh sách lỗi
     [Arguments]    ${ma_dh_kv}     @{check_msg}
     wait until keyword succeeds    ${retry}x     ${retry_interval}     Kiểm tra danh sách đơn lỗi   ${ma_dh_kv}      ${response.text}      @{check_msg}
