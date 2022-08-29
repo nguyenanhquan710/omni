@@ -27,6 +27,57 @@ ${endpoint_update_item}                     /api/v1/item/update
 ${endpoint_shopee_webhook}                  /api/webhookshopee
 
 *** Keywords ***
+Thêm loại thu khác
+    [Documentation]     thêm loại thu khác, TC thêm trợ giá shopee
+    ...     Cần bật Thu khác khi bán hàng tại thiết lập của hàng để vào  quản lý thu khác. Note mã thu khác đang được tạo tự động đối với keyword này
+    [Arguments]    ${ten_loai_thu_khac}    ${gia_tri}    ${Discount_Type}=VND    ${is_Active}=true     #${gia_tri} = số tiền thu khác
+    ${retailer_id}    get retailerid
+    ${body}    set variable     {"Surcharge":{"ForAllBranch":true,"isAuto":true,"isActive":${is_Active},"DiscountType":"${Discount_Type}","Name":"${ten_loai_thu_khac}","Value":${gia_tri},"RetailerId":${retailer_id},"SurchargeBranches":[]}}
+    log    ${body}
+    ${headers}    Create Dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8
+    Create Session    API    ${API_URL}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Post Request    API   /surcharge  data=${body}    headers=${headers}
+    log    ${resp1.status_code}
+    Log    ${resp1.request.body}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    should contain     ${resp1.text}     Thông tin đối tác giao hàng được cập nhật thành công
+    Log     ${resp1.json()['Id']}
+    Log     ${resp1.json()['Code']}
+    [Return]    ${resp1.json()['Id']}     ${resp1.json()['Code']}
+
+Lấy thông tin tên loại thu khác shopee
+    [Arguments]    ${ten_loai_thu_khac}    # hoặc mã thu khác
+    ${retailer_id}    get retailerid
+    ${path_search}    set variable     /surcharge?format=json&ForManage=true&Includes=SurchargeBranches&%24inlinecount=allpages&BranchIds=%5B${BRANCH_ID}%5D&%24filter=substringof(%27${ten_loai_thu_khac}%27%2CCode)
+    log    ${path_search}
+    ${headers}    Create Dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8
+    Create Session    API    ${API_URL}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Get Request    API     ${path_search}     headers=${headers}
+    log    ${resp1.status_code}
+    Log    ${resp1.request.body}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    ${check}    run keyword and return status     Log     ${resp1.json()['Data'][Id]}
+    run keyword if     '${check}'=='False'    fail    '${ten_loai_thu_khac}' chưa được tạo
+    [Return]     ${resp1}
+
+Xoá bảng giá thu khác
+    [Documentation]     NOTE: Chỉ xóa được khi chưa có hóa đơn nào được xử dụng với tên thu khác được tạo
+    [Arguments]     ${ten_loai_thu_khac}
+    ${resp1}    Lấy thông tin tên loại thu khác shopee    ${ten_loai_thu_khac}
+    ${id_thu_khac}      set variable     ${resp1.json()['Data'][Id]}
+    ${path_delete}    set variable    /surcharge/1088?CompareCode=THK000001
+    log    ${path_delete}
+    ${headers}    Create Dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8
+    Create Session    API    ${API_URL}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Delete Request    API     ${path_delete}     headers=${headers}
+    log    ${resp1.status_code}
+    Log    ${resp1.request.body}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    should contain     ${resp1.text}    Xóa dữ liệu thành công
+
 Lấy thông tin tồn kho của sp trên sàn
     [Arguments]    ${item_sku}
     ${get_map_id}   ${get_item_id}   ${get_parent_item_id}     Get map id, item id, parent item id in Shopee by item sku thr API     ${shopee_shop}    ${item_sku}
