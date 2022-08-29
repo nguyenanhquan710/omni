@@ -4,25 +4,25 @@ Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 
 Suite Setup  Login qua API
 *** Variables ***
-&{trang_thai_dh_dic}                        Phiếu tạm=1  Đang giao hàng=2  Hoàn thành=3  Đã hủy=4
-&{trang_thai_giao_dic}                      1=Chờ xử lý  2=Đang giao hàng  3=Giao thành công  4=Đang chuyển hoàn  5=Đã chuyển hoàn  6=Đã hủy  7=Đang lấy hàng  9=Đã lấy hàng
+&{trang_thai_dh_dic}            1=Phiếu tạm  2=Đang giao hàng  3=Hoàn thành  4=Đã hủy
+&{trang_thai_giao_dic}          1=Chờ xử lý  2=Đang giao hàng  3=Giao thành công  4=Đang chuyển hoàn  5=Đã chuyển hoàn  6=Đã hủy  7=Đang lấy hàng  9=Đã lấy hàng
 @{ma_sp_kv}           AUTOinventoryCaseTIKTOK
 @{ten_sp_kv}          AUTOinventoryCaseTIKTOK
 @{ma_Sku_sp_san}      AUTOinventoryCase
 
 *** Test Cases ***
 [Tiktok] Check đồng bộ đặt hàng với trạng thái AWAITING_SHIPMENT = 111 = Đang giao - Đang chờ vận chuyển
-     [Tags]  KOL-7712  tikotk   smoke   dev   system   api   order
+     [Tags]    KOL-7712    tiktok   smoke   dev   system   api   order
      Lấy thông tin cấu hình thiết lập          tiktok
      Bật/Tắt đồng bộ đơn hàng                  tiktok
-     Kiểm tra hàng hóa KV đã được tạo          ${ma_sp_kv[0]}          ${ten_sp_kv[0]}
+     Kiểm tra hàng hóa KV đã được tạo          ${ma_sp_kv[0]}       ${ten_sp_kv[0]}
      Mapping hàng hóa trên sàn                 ${tiktok_shop}       ${ma_Sku_sp_san[0]}    ${ma_sp_kv[0]}
      Tạo đơn đặt hàng tiktok                   ${ma_Sku_sp_san}     ${tiktok_shop}
      Chờ đến khi đơn hàng tạo thành công       ${ma_dh_kv}
      Kiểm tra trạng thái đơn hàng              ${ma_dh_kv}          Phiếu tạm
 
 [Tiktok] Check đồng bộ hóa đơn -vận đơn với trạng thái AWAITING_COLLECTION = 112 = Đang giao - Đang chờ lấy hàng
-     [Tags]  KOL-7715  tikotk   smoke   dev   system   api   order
+     [Tags]    KOL-7715    tiktok   smoke   dev   system   api   order
      Lấy thông tin cấu hình thiết lập          tiktok
      Bật/Tắt đồng bộ đơn hàng                  tiktok
      Kiểm tra hàng hóa KV đã được tạo          ${ma_sp_kv[0]}          ${ten_sp_kv[0]}

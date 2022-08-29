@@ -112,3 +112,11 @@ Tạo danh sách đơn lỗi
     [Arguments]    ${ma_dh_1}   ${ma_dh_2}
     ${list_ma_dh_loi}  create list    ${ma_dh_1}   ${ma_dh_2}
     set test variable   ${list_ma_dh_loi}   ${list_ma_dh_loi}
+
+Đồng bộ tất cả 2 hóa đơn bao gồm 1 đơn đã thêm lodate
+    [Arguments]    ${ma_hd_kv_1}   ${so_luong_lo_hd_1}   ${ma_hd_kv_2}
+    ${json_hd_kv_1}     Chọn số lượng lô cho hóa đơn    ${ma_hd_kv_1}   ${so_luong_lo_hd_1}
+    ${response}         Lấy danh sách hóa đơn lỗi       ${ma_hd_kv_2}
+    ${json_hd_kv_2}   evaluate        json.dumps(${response.json()['Data'][0]})         json
+    ${sync_hd_json}     catenate    [${json_hd_kv_2},${json_hd_kv_1}]
+    Đồng bộ lại danh sách hóa đơn lỗi   ${sync_hd_json}
