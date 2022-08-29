@@ -1202,18 +1202,9 @@ Lấy danh sách hóa đơn lỗi
     log    ${response.status_code}
     Should Be Equal As Strings    ${response.status_code}    200
 
-Đồng bộ lại danh sách đơn hàng lỗi
-    [Arguments]    ${list_ma_dh_kv}
-    ${count}        get length   ${list_ma_dh_kv}
-    ${order_list}   create list
-    FOR    ${index}      IN RANGE    ${count}
-        ${response}    Lấy danh sách đơn hàng lỗi    ${list_ma_dh_kv[${index}]}
-        append to list    ${order_list}     ${response.json()['Data'][0]}
-    END
-    ${new_json}    create dictionary
-    ...     Type=1
-    ...     Orders=${order_list}
-    ${new_json}    evaluate        json.dumps(${new_json})         json
+Đồng bộ lại danh sách hóa đơn lỗi
+    [Arguments]     ${sync_hd_json}
+    ${new_json}    catenate    {"Type": "2","Invoices":${sync_hd_json}}
     log    ${new_json}
     ${headers}     Create Dictionary    Authorization=${bearertoken}   Content-type=application/json  Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
     Create Session    API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
@@ -1222,3 +1213,20 @@ Lấy danh sách hóa đơn lỗi
     Log    ${response.text}
     log    ${response.status_code}
     Should Be Equal As Strings    ${response.status_code}    200
+
+Chọn số lượng lô cho hóa đơn
+    [Arguments]     ${ma_hd_kv}     ${so_luong}
+    ${response}     Lấy danh sách hóa đơn lỗi   ${ma_hd_kv}
+    ${json}=      evaluate        json.loads('''${response.text}''')    json
+    ${batch}    create dictionary
+    ...     Checked=${True}
+    ...     Quantity=${so_luong}
+    add object to json      ${json}     $..Data[?(@.Code=='${ma_hd_kv}')].InvoiceDetails[0].ProductBatchExpires[0]    ${batch}
+    ${product_batch_expired_id}   catenate    ${response.json()['Data'][0]['InvoiceDetails'][0]['ProductBatchExpires'][0]['Id']}
+    ${invoice_detail_extra}    create dictionary
+    ...     ProductBatchExpireId=${product_batch_expired_id}
+    add object to json      ${json}     $..Data[?(@.Code=='${ma_hd_kv}')].InvoiceDetails[0]    ${invoice_detail_extra}
+    ${new_json}   get value from json     ${json}     $..Data[?(@.Code=='${ma_hd_kv}')]
+    ${new_json}   evaluate        json.dumps(${new_json[0]})         json
+    log     ${new_json}
+    [Return]    ${new_json}

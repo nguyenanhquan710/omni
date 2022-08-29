@@ -30,5 +30,8 @@ Suite Setup        Login qua API
                                                                     ...    ${list_gia_sp_1}                 ${list_so_luong_sp_1}
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
     Chuyển trạng thái đơn hàng                                      ${get_ma_dh_tiki}     ready_to_ship
-    Log mã hóa đơn                                                  ma_hd_kv_2     ${ma_hd_kv}
+    Log mã hóa đơn                                                  ma_hd_kv_2      ${ma_hd_kv}
+    Kiểm tra hóa đơn trong danh sách lỗi                            ${ma_hd_kv_2}
+    Đồng bộ tất cả 2 hóa đơn bao gồm 1 đơn đã thêm lodate           ${ma_hd_kv_1}   ${list_so_luong_sp_1[0]}   ${ma_hd_kv_2}
+    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv_1}   Đã lấy hàng
     Kiểm tra hóa đơn trong danh sách lỗi                            ${ma_hd_kv_2}
