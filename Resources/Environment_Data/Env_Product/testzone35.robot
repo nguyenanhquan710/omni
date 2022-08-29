@@ -47,7 +47,7 @@ ${tiktok_shop}              An95 Store
 ${tiktok_auth_id}           831
 ${tiktok_app_key}           4i6kpg
 ${tiktok_app_secret}        491abd465c7fcbd353af8e077a5810db764662fd
-${tiktok_bearer_token}      ROW_FgynXgAAAABStHkgIse9WUFEUs1cF4T7d7kyu-80TuDVI8IEUcsznSJN4tsGCHNt0iLfCWeQFPIW63JLCDu9iJstKugWwxgV
+${tiktok_bearer_token}      ROW_8kF8JwAAAABStHkgIse9WUFEUs1cF4T7nqlsVNj2uAuHtBeNwVqo5RxpGHquuO8PvXLhxeehDF84nTtlA6fK4L7vMPIvTqYH
 ${tiktok_shop_id}           7494627850020292845
 
 #Api
