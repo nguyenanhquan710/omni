@@ -1,5 +1,4 @@
 *** Settings ***
-Resource    ../../../../../Api/import.robot
 Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource    tao_hoa_don_hh_thuong_kw.robot
 
