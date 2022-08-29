@@ -4,7 +4,7 @@ Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Suite Setup        Login qua API
 Test Setup         Kiểm tra hàng hóa KV đã được tạo           ${list_ma_hang_tren_kv[0]}         ${list_ten_san_pham_tren_kv[0]}
 *** Variables ***
-&{trang_thai_dic}                                   1=Chờ xử lý  2=Đang giao hàng  3=Giao thành công    5=Đã chuyển hoàn
+&{trang_thai_dic}                                   1=Chờ xử lý  2=Đang giao hàng  3=Giao thành công    4=Đang chuyển hoàn    5=Đã chuyển hoàn
 @{ten_san_pham_tren_san_case1}                      auto LZD CREATE ODER Bộ mỹ phẩm 04
 @{ma_SKU_san_pham_tren_san_case1}                   BSH
 @{list_ma_hang_tren_kv}                             GHDCB002
@@ -13,130 +13,8 @@ Test Setup         Kiểm tra hàng hóa KV đã được tạo           ${list
 @{list_don_gia_san_pham}                            90000
 
 *** Test Cases ***
-[Lazada] Đồng bộ đơn hàng thành công qua danh sách lỗi khi chưa liên kết hh giữa sàn và KV
-    [Tags]     KOL-1651    lazada    smoke    system   dev   api    order
-    Lấy thông tin cấu hình thiết lập quản lý giao dịch
-    Tùy chọn cho phép đặt hàng khi hết tồn kho                      true
-    Lấy thông tin cấu hình thiết lập                                lazada
-    Bật/Tắt đồng bộ đơn hàng                                        lazada
-    Lấy item id của sản phẩm                                        ${ten_san_pham_tren_san_case1[0]}
-    Kiểm tra chưa có liên kết hh đối với sp trên sàn                ${ma_SKU_san_pham_tren_san_case1}[0]
-    Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case1}     pending
-    Kiểm tra đơn hàng trong danh sách lỗi                           ${ma_dh_kv}
-    Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san_case1[0]}  ${list_ma_hang_tren_kv[0]}
-    Đồng bộ lại đơn hàng lỗi                                        ${ma_dh_kv}
-    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
-
-[Lazada] Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái pending
-    [Tags]     KOL-1652    lazada    smoke     dev   api    order
-    Lấy thông tin cấu hình thiết lập                                lazada
-    Bật/Tắt đồng bộ đơn hàng                                        lazada
-    Lấy item id của sản phẩm                                        ${ten_san_pham_tren_san_case1[0]}
-    Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san_case1[0]}  ${list_ma_hang_tren_kv[0]}
-    Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case1}     pending
-    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
-
-[Lazada] Tạo hoá đơn trên KV với sản phẩm thường trạng thái ready_to_ship
-    [Tags]     	KOL-1653  lazada     smoke     dev   api    order
-    Lấy thông tin cấu hình thiết lập                                lazada
-    Bật/Tắt đồng bộ đơn hàng                                        lazada
-    Lấy item id của sản phẩm                                        ${ten_san_pham_tren_san_case1[0]}
-    Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san_case1[0]}  ${list_ma_hang_tren_kv[0]}
-    Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case1}     pending
-    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
-    Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case1}     ${list_don_gia_san_pham}     ready_to_ship
-    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                           Chờ xử lý
-
-[Lazada] Đồng bộ đơn hàng thành công qua danh sách lỗi khi không đủ tồn
-    [Tags]     	KOL-1700  lazada     system     dev   api    order
-    Lấy thông tin cấu hình thiết lập                                lazada
-    Bật đồng bộ tồn                                                 lazada
-    Lấy thông tin cấu hình thiết lập                                lazada
-    Bật/Tắt đồng bộ đơn hàng                                        lazada
-    Lấy thông tin cấu hình thiết lập quản lý giao dịch
-    Tùy chọn cho phép đặt hàng khi hết tồn kho                      false
-    Lấy item id của sản phẩm                                        ${ten_san_pham_tren_san_case1[0]}
-    Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san_case1[0]}        ${list_ma_hang_tren_kv[0]}
-    Thay đổi số lượng tồn kho của sản phẩm                          ${list_ma_hang_tren_kv[0]}                  0
-    Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case1}           pending
-    Kiểm tra đơn hàng trong danh sách lỗi                           ${ma_dh_kv}
-    Thay đổi số lượng tồn kho của sản phẩm                          ${list_ma_hang_tren_kv[0]}                  99999
-    Đồng bộ lại đơn hàng lỗi                                        ${ma_dh_kv}
-    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
-
-[Lazada] Đồng bộ tất cả đơn đặt hàng khi không đủ tồn cho cho hàng hoá thường
-    [Tags]     	KOL-1701  lazada     system     dev   api    order
-    Lấy thông tin cấu hình thiết lập                                lazada
-    Bật đồng bộ tồn                                                 lazada
-    Lấy thông tin cấu hình thiết lập                                lazada
-    Bật/Tắt đồng bộ đơn hàng                                        lazada
-    Lấy thông tin cấu hình thiết lập quản lý giao dịch
-    Tùy chọn cho phép đặt hàng khi hết tồn kho                      false
-    Lấy item id của sản phẩm                                        ${ten_san_pham_tren_san_case1[0]}
-    Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san_case1[0]}        ${list_ma_hang_tren_kv[0]}
-    Thay đổi số lượng tồn kho của sản phẩm                          ${list_ma_hang_tren_kv[0]}                  0
-    Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case1}           pending
-    Kiểm tra đơn hàng trong danh sách lỗi                           ${ma_dh_kv}
-    Thay đổi số lượng tồn kho của sản phẩm                          ${list_ma_hang_tren_kv[0]}                  99999
-    Đồng bộ lại đơn hàng lỗi                                        ${ma_dh_kv}
-    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
-    Thay đổi số lượng tồn kho của sản phẩm                          ${list_ma_hang_tren_kv[0]}                  1
-    Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case1}           pending
-    Kiểm tra đơn hàng trong danh sách lỗi                           ${ma_dh_kv}
-    Đồng bộ lại đơn hàng lỗi                                        ${ma_dh_kv}
-    Kiểm tra không đồng bộ thành công đơn hàng lỗi                  ${ma_dh_kv}
-
-[Lazada] Tạo hàng hoá trên KV cho testcase chạy lần đầu tại môi trường mới
-    [Tags]     	KOL-1703  lazada     dev   api      set_prepare
-    Kiểm tra hàng hóa KV đã được tạo           ${list_ma_hang_tren_kv[0]}         ${list_ten_san_pham_tren_kv[0]}
-
-[Lazada] Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái packed
-    [Tags]     	KOL-1704  lazada     system     dev   api    order
-    Lấy thông tin cấu hình thiết lập quản lý giao dịch
-    Tùy chọn cho phép đặt hàng khi hết tồn kho                      true
-    Lấy thông tin cấu hình thiết lập                                lazada
-    Bật/Tắt đồng bộ đơn hàng                                        lazada
-    Lấy item id của sản phẩm                                        ${ten_san_pham_tren_san_case1[0]}
-    Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san_case1[0]}    ${list_ma_hang_tren_kv[0]}
-    Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case1}       pending
-    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
-    Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case1}       ${list_don_gia_san_pham}     packed
-    Chờ đến khi đơn đặt hàng thay đổi trạng thái                    ${ma_dh_kv}                             Phiếu tạm
-
-[Lazada] Tạo đơn đặt hàng trên KV với sản phẩm thường trạng thái canceled
-    [Tags]     	KOL-1705  lazada     system     dev   api    order
-    Lấy thông tin cấu hình thiết lập quản lý giao dịch
-    Tùy chọn cho phép đặt hàng khi hết tồn kho                      true
-    Lấy thông tin cấu hình thiết lập                                lazada
-    Bật/Tắt đồng bộ đơn hàng                                        lazada
-    Lấy item id của sản phẩm                                        ${ten_san_pham_tren_san_case1[0]}
-    Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san_case1[0]}    ${list_ma_hang_tren_kv[0]}
-    Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case1}       pending
-    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
-    Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case1}       ${list_don_gia_san_pham}     cancelled
-    Chờ đến khi đơn đặt hàng thay đổi trạng thái                    ${ma_dh_kv}                             Đã hủy
-
-[Lazada] Tạo hàng hoá trên KV cho testcase chạy lần đầu tại môi trường mới
-    [Tags]     	KOL-1706  lazada     dev   api      set_prepare
-    Kiểm tra hàng hóa KV đã được tạo           ${list_ma_hang_tren_kv[0]}         ${list_ten_san_pham_tren_kv[0]}
-
-[Lazada] Tạo hoá đơn trên KV với sản phẩm thường trạng thái ready_to_ship_pending
-    [Tags]     	KOL-1707  lazada     system     dev   api    order
-    Lấy thông tin cấu hình thiết lập                                lazada
-    Bật/Tắt đồng bộ đơn hàng                                        lazada
-    Lấy thông tin cấu hình thiết lập quản lý giao dịch
-    Tùy chọn cho phép đặt hàng khi hết tồn kho                      true
-    Lấy item id của sản phẩm                                        ${ten_san_pham_tren_san_case1[0]}
-    Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san_case1[0]}    ${list_ma_hang_tren_kv[0]}
-    Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case1}       pending
-    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
-    Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case1}       ${list_don_gia_san_pham}     packed
-    Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case1}       ${list_don_gia_san_pham}     ready_to_ship_pending
-    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                             Đang xử lý
-    Chờ đến khi vận đơn thay đổi trạng thái                         ${ma_hd_kv}                             Chờ xử lý
-
-[Lazada] Tạo hoá đơn trên KV với sản phẩm thường trạng thái ready_to_ship - shipped - delivered
-    [Tags]     	KOL-1708  lazada     system     dev   api    order
+[Lazada] Tạo hoá đơn ready_to_ship - shipped- shipped_back
+    [Tags]     	KOL-1711  lazada     system     dev   api    order
     Lấy thông tin cấu hình thiết lập                                lazada
     Bật/Tắt đồng bộ đơn hàng                                        lazada
     Lấy thông tin cấu hình thiết lập quản lý giao dịch
@@ -151,12 +29,12 @@ Test Setup         Kiểm tra hàng hóa KV đã được tạo           ${list
     Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case1}       ${list_don_gia_san_pham}     shipped
     Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                             Đang xử lý
     Chờ đến khi vận đơn thay đổi trạng thái                         ${ma_hd_kv}                             Đang giao hàng
-    Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case1}       ${list_don_gia_san_pham}     delivered
+    Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case1}       ${list_don_gia_san_pham}     shipped_back
     Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                             Đang xử lý
-    Chờ đến khi vận đơn thay đổi trạng thái                         ${ma_hd_kv}                             Giao thành công
+    Chờ đến khi vận đơn thay đổi trạng thái                         ${ma_hd_kv}                             Đang chuyển hoàn
 
-[Lazada] Tạo hoá đơn ready_to_ship - shipped - shipped_back_success
-    [Tags]     	KOL-1709  lazada     system     dev   api    order
+[Lazada] Tạo hoá đơn ready_to_ship - shipped- package_scrapped
+    [Tags]     	KOL-1712  lazada     system     dev   api    order
     Lấy thông tin cấu hình thiết lập                                lazada
     Bật/Tắt đồng bộ đơn hàng                                        lazada
     Lấy thông tin cấu hình thiết lập quản lý giao dịch
@@ -171,9 +49,49 @@ Test Setup         Kiểm tra hàng hóa KV đã được tạo           ${list
     Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case1}       ${list_don_gia_san_pham}     shipped
     Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                             Đang xử lý
     Chờ đến khi vận đơn thay đổi trạng thái                         ${ma_hd_kv}                             Đang giao hàng
-    Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case1}       ${list_don_gia_san_pham}     shipped_back_success
-    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                             Hoàn thành
-    Chờ đến khi vận đơn thay đổi trạng thái                         ${ma_hd_kv}                             Đã chuyển hoàn
+    Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case1}       ${list_don_gia_san_pham}     package_scrapped
+    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                             Đang xử lý
+    Chờ đến khi vận đơn thay đổi trạng thái                         ${ma_hd_kv}                             Đang chuyển hoàn
+
+[Lazada] Tạo hoá đơn ready_to_ship - shipped- lost_by_3pl
+    [Tags]     	KOL-1713  lazada     system     dev   api    order
+    Lấy thông tin cấu hình thiết lập                                lazada
+    Bật/Tắt đồng bộ đơn hàng                                        lazada
+    Lấy thông tin cấu hình thiết lập quản lý giao dịch
+    Tùy chọn cho phép đặt hàng khi hết tồn kho                      true
+    Lấy item id của sản phẩm                                        ${ten_san_pham_tren_san_case1[0]}
+    Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san_case1[0]}    ${list_ma_hang_tren_kv[0]}
+    Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case1}       pending
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
+    Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case1}       ${list_don_gia_san_pham}     ready_to_ship
+    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                             Đang xử lý
+    Chờ đến khi vận đơn thay đổi trạng thái                         ${ma_hd_kv}                             Chờ xử lý
+    Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case1}       ${list_don_gia_san_pham}     shipped
+    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                             Đang xử lý
+    Chờ đến khi vận đơn thay đổi trạng thái                         ${ma_hd_kv}                             Đang giao hàng
+    Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case1}       ${list_don_gia_san_pham}     lost_by_3pl
+    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                             Đang xử lý
+    Chờ đến khi vận đơn thay đổi trạng thái                         ${ma_hd_kv}                             Đang chuyển hoàn
+
+[Lazada] Tạo hoá đơn ready_to_ship - shipped - damaged_by_3pl
+    [Tags]     	KOL-1714  lazada     system     dev   api    order
+    Lấy thông tin cấu hình thiết lập                                lazada
+    Bật/Tắt đồng bộ đơn hàng                                        lazada
+    Lấy thông tin cấu hình thiết lập quản lý giao dịch
+    Tùy chọn cho phép đặt hàng khi hết tồn kho                      true
+    Lấy item id của sản phẩm                                        ${ten_san_pham_tren_san_case1[0]}
+    Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san_case1[0]}    ${list_ma_hang_tren_kv[0]}
+    Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case1}       pending
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
+    Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case1}       ${list_don_gia_san_pham}     ready_to_ship
+    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                             Đang xử lý
+    Chờ đến khi vận đơn thay đổi trạng thái                         ${ma_hd_kv}                             Chờ xử lý
+    Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case1}       ${list_don_gia_san_pham}     shipped
+    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                             Đang xử lý
+    Chờ đến khi vận đơn thay đổi trạng thái                         ${ma_hd_kv}                             Đang giao hàng
+    Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case1}       ${list_don_gia_san_pham}     damaged_by_3pl
+    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                             Đang xử lý
+    Chờ đến khi vận đơn thay đổi trạng thái                         ${ma_hd_kv}                             Đang chuyển hoàn
 
 *** Keywords ***
 Login qua API
