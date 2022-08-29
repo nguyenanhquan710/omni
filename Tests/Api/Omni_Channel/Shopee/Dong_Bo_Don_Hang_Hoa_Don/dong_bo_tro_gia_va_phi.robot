@@ -36,6 +36,8 @@ ${ten_hinh_anh}                               dang_ban_san_pham_mot_nghanh_hang_
 *** Test Cases ***
 [Shopee] Đồng bộ trợ giá shopee hoàn lại khi trả hàng
     [Tags]    omni       KOL-3747    shopee    system    dev   price
+    Kiểm tra thu khác đã được tạo                                   THSPE_60589      Trợ giá Shopee
+    Cập nhật thông tin trợ giá shopee                               THSPE_60589     5000
     Lấy thông tin cấu hình thiết lập                                shopee
     comment    Bật tự động chọn lodate khi tạo hóa đơn đối với hàng lodate    auto_sync_batch_expire=${False}
     Bật/Tắt đồng bộ đơn hàng                                        shopee       auto_sync_batch_expire=${False}
@@ -204,8 +206,14 @@ ${ten_hinh_anh}                               dang_ban_san_pham_mot_nghanh_hang_
                                     ...     AND    close all browsers
 
 jdhdj
-    Lấy thông tin tên loại thu khác shopee    trợ giá sp 1
+    Cập nhật thông tin trợ giá shopee     THSPE_60589     3000
 *** Keywords ***
+Kiểm tra thu khác đã được tạo
+    [Arguments]      ${ma_thu_khac}    ${ten_loai_thu_khac}
+    ${resp1}    Lấy thông tin tên loại thu khác shopee    ${ma_thu_khac}
+    ${check}    run keyword and return status     Log     ${resp1.json()['Data'][0]['Id']}
+    run keyword if     '${check}'=='False'     Thêm loại thu khác     ${ma_thu_khac}     ${ten_loai_thu_khac}
+
 Tính số lượng tồn mới
     [Arguments]     ${ma_sp_kv}
     ${ton_kho}    Lấy thông tin tồn kho hh KV    ${ma_sp_kv}
