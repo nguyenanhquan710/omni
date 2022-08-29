@@ -1,6 +1,8 @@
 *** Settings ***
 Resource    ../../../../../Api/import.robot
 Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
+Resource    tao_hoa_don_hh_thuong_kw.robot
+
 Suite Setup        Login qua API
 Test Setup         Kiểm tra hàng hóa KV đã được tạo           ${list_ma_hang_tren_kv[0]}         ${list_ten_san_pham_tren_kv[0]}
 *** Variables ***
@@ -68,6 +70,13 @@ Test Setup         Kiểm tra hàng hóa KV đã được tạo           ${list
 
 [Lazada] Đồng bộ tất cả hoá đơn cho hàng hoá lô date
     [Tags]     	KOL-1702  lazada     system     dev   api    order
+    Lấy thông tin cấu hình thiết lập                                lazada
+    Bật đồng bộ tồn                                                 lazada
+    Lấy thông tin cấu hình thiết lập                                lazada
+    Bật/Tắt đồng bộ đơn hàng                                        lazada
+
+
+
 
 *** Keywords ***
 Login qua API
