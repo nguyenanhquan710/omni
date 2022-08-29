@@ -1670,6 +1670,7 @@ Lấy thông tin cấu hình thiết lập quản lý giao dịch
 
 Tùy chọn cho phép đặt hàng khi hết tồn kho
     [Documentation]    false=tắt chọn cho phép đặt hàng khi hết tồn kho, true=tích chọn cho phép đặt hàng khi hết tồn kho
+    ...                để dùng keyword này phải gọi keyword "Lấy thông tin cấu hình thiết lập quản lý giao dịch" trước
     [Arguments]    ${AllowOrderWhenOutStock}=${True}
     ${json}=                evaluate        json.loads('''${response}''')    json
     set to dictionary       ${json}     AllowOrderWhenOutStock    ${AllowOrderWhenOutStock}

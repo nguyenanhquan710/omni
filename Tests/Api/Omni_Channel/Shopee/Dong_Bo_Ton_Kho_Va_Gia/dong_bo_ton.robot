@@ -142,7 +142,7 @@ ${id_bang_gia_chung}            0
     Bật đồng bộ tồn                                                         shopee          2
     Mapping hàng hóa trên sàn                                               ${ma_sku_shopee}  ${ma_sp_kv}
     Lấy thông tin tồn kho hh KV                                             ${ma_sp_kv}
-    Lấy thông tin khách hàng đặt qua API                                    ${ma_sp_kv}
+    Lấy thông tin khách hàng đặt hh KV                                    ${ma_sp_kv}
     Kiểm tra đồng bộ tồn kho trên Shopee theo công thức tồn kho trừ đặt hàng thông qua API
     [Teardown]    run keyword and ignore error     Delete order frm Order code     ${order_code}
 
@@ -244,7 +244,7 @@ Tạo biến hàng hóa sàn và KV
     set test variable     ${${ten_bien_sku}}    ${sku_hh_san}
     ${resp}    API GET thông tin hàng hóa trên sàn Shopee     ${shopee_shop}    ${sku_hh_san}
     ${ten_hh_san}    get value from json     ${resp.json()}     $.Data..ItemName
-    set test variable     ${${ten_hh_san}}     ${ten_hh_san}[0]
+    set test variable     ${${ten_sp_san}}     ${ten_hh_san}[0]
     set test variable     ${ma_hh_KV}    ${ma_hh_KV}
     set test variable     ${ten_hh_KV}    ${ten_hh_KV}
 
@@ -407,3 +407,18 @@ Kiểm tra đồng bộ tồn kho trên Shopee theo công thức tồn kho trừ
     ${response}     Get item information via shopee api     ${get_item_id}
     Log    ${response.json()['item']['stock']}
     should be equal as numbers    ${response.json()['item']['stock']}   ${ton_tru_dat}
+
+Lấy thông tin tồn kho hh KV
+     [Arguments]     ${ma_hh_kv}      ${branch_name}=default
+     ${ton_kho}            Lấy thông tin tồn kho hh KV qua API       ${ma_hh_kv}
+     set test variable     ${ton_kho}       ${ton_kho}
+
+Lấy thông tin khách hàng đặt hh KV
+     [Arguments]     ${ma_hh_kv}
+     ${KH_dat}             Lấy thông tin khách hàng đặt qua API     ${ma_hh_kv}
+     set test variable     ${KH_dat}        ${KH_dat}
+
+Lấy thông tin đặt hàng nhập hh KV
+     [Arguments]      ${ma_hh_kv}
+     ${dat_hang_nhap}       Lấy thông tin đặt hàng nhập qua API       ${ma_hh_kv}
+     set test variable      ${dat_hang_nhap}      ${dat_hang_nhap}

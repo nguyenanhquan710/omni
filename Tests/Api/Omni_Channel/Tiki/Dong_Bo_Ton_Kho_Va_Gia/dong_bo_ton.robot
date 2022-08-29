@@ -41,7 +41,7 @@ ${ma_sp_kv}                 AUTOinventoryCaseTiki
     Lấy item id của sản phẩm                                        ${tiki_shop}        ${ma_sp_kv}
     Mapping hàng hóa trên sàn                                       ${ma_sku_tiki}      ${ma_sp_kv}
     Lấy thông tin tồn kho hh KV                                     ${ma_sp_kv}
-    Lấy thông tin khách hàng đặt qua API                            ${ma_sp_kv}
+    Lấy thông tin khách hàng đặt hh KV                              ${ma_sp_kv}
     Kiểm tra đồng bộ tồn kho trên tiki theo công thức tồn kho trừ đặt hàng
     [Teardown]     run keyword and ignore error     Delete order frm Order code     ${order_code}
 
@@ -190,7 +190,7 @@ Tạo biến hàng hóa sàn và KV
     set test variable     ${${ten_bien_sku}}    ${sku_hh_san}
     ${resp}    API GET thông tin hàng hóa trên sàn Tiki    ${tiki_shop}    ${sku_hh_san}
     ${ten_hh_san}    get value from json     ${resp.json()}     $.Data..ItemName
-    set test variable     ${${ten_hh_san}}     ${ten_hh_san}[0]
+    set test variable     ${${ten_sp_san}}     ${ten_hh_san}[0]
     set test variable     ${ma_hh_KV}    ${ma_hh_KV}
     set test variable     ${ten_hh_KV}    ${ten_hh_KV}
 
@@ -297,3 +297,13 @@ Kiểm tra hh KV đã liên kết với sàn
 Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết
     [Arguments]    ${sku_sp_san}    ${ma_hh_KV}
     wait until keyword succeeds    ${retry}x   ${retry_interval}        Kiểm tra hh KV đã liên kết với sàn      ${sku_sp_san}    ${ma_hh_KV}
+
+Lấy thông tin tồn kho hh KV
+     [Arguments]     ${ma_hh_kv}      ${branch_name}=default
+     ${ton_kho}            Lấy thông tin tồn kho hh KV qua API       ${ma_hh_kv}
+     set test variable     ${ton_kho}       ${ton_kho}
+
+Lấy thông tin khách hàng đặt hh KV
+     [Arguments]     ${ma_hh_kv}
+     ${KH_dat}             Lấy thông tin khách hàng đặt qua API     ${ma_hh_kv}
+     set test variable     ${KH_dat}        ${KH_dat}
