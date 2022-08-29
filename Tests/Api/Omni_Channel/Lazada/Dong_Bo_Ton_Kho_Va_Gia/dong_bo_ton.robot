@@ -56,7 +56,7 @@ ${ten_nhom}           auto_test
    Lấy item id của sản phẩm                                      ${lazada_shop}     ${ma_hh_KV}
    Mapping hàng hóa trên sàn                                     ${sku_hh_san}      ${ma_hh_kv}
    Lấy thông tin tồn kho hh KV                                   ${ma_hh_kv}
-   Lấy thông tin khách hàng đặt qua API                          ${ma_hh_kv}
+   Lấy thông tin khách hàng đặt hh KV                            ${ma_hh_kv}
    Kiểm tra đồng bộ tồn kho trên Lazada theo công thức tồn kho trừ đặt hàng         ${ma_hh_kv}
    [Teardown]      run keyword and ignore error     Delete order frm Order code     ${order_code}
 
@@ -316,3 +316,13 @@ Kiểm tra hh KV đã liên kết với sàn
     [Arguments]    ${sku_sp_san}    ${ma_hh_KV}
     ${resp}    API GET thông tin hàng hóa trên sàn Lazada            ${lazada_shop}        ${sku_sp_san}
     should contain              ${resp.text}         KvProductSku":"${ma_hh_kv}"
+
+Lấy thông tin tồn kho hh KV
+     [Arguments]     ${ma_hh_kv}       ${branch_name}=default
+     ${ton_kho}            Lấy thông tin tồn kho hh KV qua API       ${ma_hh_kv}
+     set test variable     ${ton_kho}       ${ton_kho}
+
+Lấy thông tin khách hàng đặt hh KV
+     [Arguments]     ${ma_hh_kv}
+     ${KH_dat}             Lấy thông tin khách hàng đặt qua API     ${ma_hh_kv}
+     set test variable     ${KH_dat}        ${KH_dat}
