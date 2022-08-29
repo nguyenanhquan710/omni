@@ -124,3 +124,24 @@ Kiểm tra không đồng bộ thành công đơn hàng lỗi
     ${retry}    evaluate    ${retry}+1
     ${check}    run keyword and return status    Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Kiểm tra đơn hàng trong danh sách lỗi    ${ma_dh_kv}
     run keyword if    '${check}'=='False'    Fail    Đơn hàng không nằm trong danh sách đơn lỗi
+
+Log mã hóa đơn
+    [Arguments]    ${log_ten_ma_hd_kv}    ${ma_hd_kv}
+    set test variable    ${${log_ten_ma_hd_kv}}     ${ma_hd_kv}
+
+Kiểm tra hóa đơn trong danh sách lỗi
+    [Arguments]    ${ma_hd_kv}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}     Kiểm tra danh sách hóa đơn lỗi   ${ma_hd_kv}
+
+Kiểm tra danh sách hóa đơn lỗi
+    [Arguments]    ${ma_hd_kv}
+    ${response}     Lấy danh sách hóa đơn lỗi   ${ma_hd_kv}
+    should contain    ${response.text}      ${ma_hd_kv}
+
+Đồng bộ tất cả 2 hóa đơn bao gồm 1 đơn đã thêm lodate
+    [Arguments]    ${ma_hd_kv_1}   ${so_luong_lo_hd_1}   ${ma_hd_kv_2}
+    ${json_hd_kv_1}     Chọn số lượng lô cho hóa đơn    ${ma_hd_kv_1}   ${so_luong_lo_hd_1}
+    ${response}         Lấy danh sách hóa đơn lỗi       ${ma_hd_kv_2}
+    ${json_hd_kv_2}   evaluate        json.dumps(${response.json()['Data'][0]})         json
+    ${sync_hd_json}     catenate    [${json_hd_kv_2},${json_hd_kv_1}]
+    Đồng bộ lại danh sách hóa đơn lỗi   ${sync_hd_json}
