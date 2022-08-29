@@ -1187,19 +1187,16 @@ Lấy danh sách hóa đơn lỗi
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
 
-Đồng bộ lại hóa đơn lỗi
-    [Arguments]    ${ma_hd_kv}
-    ${response}    Lấy danh sách hóa đơn lỗi    ${ma_hd_kv}
-    ${new_json}    create dictionary
-    ...     channelId=${channel_id}
-    ...     Order=${response.json()['Data'][0]}
-    ${new_json}    evaluate        json.dumps(${new_json})         json
+Đồng bộ lại hóa đơn lodate lỗi
+    [Arguments]    ${ma_hd_kv}    ${so_luong}
+    ${invoice_json}    Chọn số lượng lô cho hóa đơn   ${ma_hd_kv}  ${so_luong}
+    ${new_json}    Catenate    {"channelId":"${channel_id}","Invoice":${invoice_json}}
     ${headers}     Create Dictionary    Authorization=${bearertoken}   Content-type=application/json  Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
     Create Session    API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
-    ${response}=     Post Request    API    /omnichannel/reSyncOrderChannelError    data=${new_json}    headers=${headers}
+    ${response}=     Post Request    API    /omnichannel/reSyncInvoiceChannelError    data=${new_json}    headers=${headers}
     Log    ${response.request.body}
     Log    ${response.text}
-    log    ${response.status_code}
+    Log    ${response.status_code}
     Should Be Equal As Strings    ${response.status_code}    200
 
 Đồng bộ lại danh sách hóa đơn lỗi
