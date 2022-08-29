@@ -214,5 +214,5 @@ create hh lodate incl 2 unit
     ...    ${masp2}    ${giaban2}    ${dvqd}    ${giatriqd}
     ${get_user_id}    Get User ID
     ${date}=    Get Current Date
-    ${hsd}=    Add Time To Date    ${date}    30 days
+    ${hsd}=    Add Time To Date    ${date}    300 days
     import Lot for prd    ${get_product_id}    ${sum_soluong}    ${tenlo}    ${hsd}    ${gianhap}    ${get_user_id}
