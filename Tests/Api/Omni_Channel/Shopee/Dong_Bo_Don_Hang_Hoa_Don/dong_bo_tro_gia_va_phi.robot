@@ -1,38 +1,15 @@
 *** Settings ***
-Resource           ../../../../../Common/Lib/common_keywords.robot
-Resource           ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
-Resource           ../../../../../Web/KiotViet/dang_nhap.robot
-Resource           ../../../../../Web/KiotViet/Giao_dich/dat_hang.robot
-Resource           ../../../../../Web/KiotViet/Giao_dich/hoa_don.robot
-Resource           ../../../../../Web/KiotViet/Thiet_Lap/quan_ly_thu_khac.robot
-Resource           ../../../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
-Resource           ../../../../../Api/api_hanghoa.robot
-Resource           ../../../../../Api/api_shopee.robot
-Resource           ../../../../../Api/api_access.robot
-Resource           ../../../../../Api/api_mhbh_dathang.robot
-Resource           ../../../../../Web/KiotViet/Hang_Hoa/danh_muc.robot
+Resource    ../../../../../Api/import.robot
+Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
+Suite Setup        Login qua API
 
-Suite Setup        Get BearerToken as suite variable    admin
-Suite Teardown     Close all browsers
-Test Setup         Check test run condition
 *** Variables ***
-@{list_sku_san_pham_1}                        SP00909291365    # tên sp trên sàn Sữa rửa mặt 291365
-@{list_so_luong_san_pham_1}                   2
-@{list_gia_san_pham_1}                        80000
-${tro_gia_shopee_1}                           5000
-@{tong_tien_don_1}                            160000
-@{list_ma_hang_KV_1}                          AutoShopee4725dfr
-@{list_ten_sp_KV_1}                           auto trợ giá shopee andvj ahsbg gans
-#CASE Đồng bộ phí qua danh sách lỗi hàng lô date
-@{list_sku_san_pham_2}                        bbbbb    # tên sp trên sàn Bánh kẹo A
-@{list_so_luong_san_pham_2}                   2
-@{list_gia_san_pham_2}                        20000
-@{list_ten_sp_KV_2}                           AUTO SHOPEE FEE kiểm tra phí dtgh lodate
-#Đăng bán sản phẩm 1 ghành hàng
-${ten_sp_KV_3}                                Auto Đăng bán sản phẩm 1 nghành hàng
-${ma_hang_sp_KV_3}                            AUTOsHOPE74s8gq
-${nghanh_hang_san_pham}                       Văn Phòng Phẩm > Bút Các Loại
-${ten_hinh_anh}                               dang_ban_san_pham_mot_nghanh_hang_shopee.jpg
+${SUITE_DOCUMENTATION}    ...     Key: 1, Value: "Chờ xử lý"                           Key: 6, Value: "Đã hủy"
+                    ...    Key: 7, Value: "Đang lấy hàng",                      Key: 3, Value: "Giao thành công"
+                    ...    Key: 8, Value: "Chờ lấy lại"                         Key: 11, Value: "Chờ chuyển hoàn"
+                    ...    Key: 9, Value: "Đã lấy hàng"                         Key: 4, Value: "Đang chuyển hoàn"
+                    ...    Key: 2, Value: "Đang giao hàng"                      Key: 12, Value: "Chờ chuyển hoàn lại"
+                    ...    Key: 10, Value: "Chờ giao lại"                       Key: 5, Value: "Đã chuyển hoàn"
 *** Test Cases ***
 [Shopee] Đồng bộ trợ giá shopee hoàn lại khi trả hàng
 #    [Tags]    omni       KOL-3747    shopee    system    dev   price
@@ -52,6 +29,7 @@ ${ten_hinh_anh}                               dang_ban_san_pham_mot_nghanh_hang_
     Kiểm tra thông tin đơn hàng                                     ${ma_dh}
 #    #########Kiểm tra Lịch sử đồng bộ
     Update trạng thái hóa đơn                                       ${ma_dh}           READY_TO_SHIP
+
 *** Keywords ***
 Kiểm tra thu khác đã được tạo
     [Arguments]      ${ma_thu_khac}    ${ten_loai_thu_khac}
@@ -61,10 +39,19 @@ Kiểm tra thu khác đã được tạo
 
 Tính số lượng tồn mới
     [Arguments]     ${ma_sp_kv}
-    ${ton_kho}    Lấy thông tin tồn kho hh KV    ${ma_sp_kv}
+    ${ton_kho}    Lấy thông tin tồn kho hh KV qua API    ${ma_sp_kv}
     ${dat_hang}    Lấy thông tin khách hàng đặt qua API    ${ma_sp_kv}
     ${ton_moi}     evaluate     ${ton_kho}+${dat_hang}+2
     ${ton_moi}    set test variable     ${ton_moi}
+
+Kiểm tra hóa đơn trong danh sách lỗi
+    [Arguments]    ${ma_hd_kv}    @{check_msg}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}     Kiểm tra danh sách hóa đơn lỗi   ${ma_hd_kv}    @{check_msg}
+
+Kiểm tra danh sách hóa đơn lỗi
+    [Arguments]    ${ma_hd_kv}    @{check_msg}
+    ${response}     Lấy danh sách hóa đơn lỗi   ${ma_hd_kv}
+    should contain    ${response.text}      ${ma_hd_kv}    @{check_msg}
 
 Kiểm tra đơn hàng trong danh sách lỗi
     [Arguments]    ${ma_dh_kv}     @{check_msg}
@@ -74,12 +61,6 @@ Kiểm tra danh sách đơn lỗi
     [Arguments]    ${ma_dh_kv}     @{check_msg}
     ${response}     Lấy danh sách đơn hàng lỗi
     should contain      ${response.text}      ${ma_dh_kv}      @{check_msg}
-
-Kiểm tra chưa có liên kết hh đối với sp trên sàn
-    [Arguments]    ${sku_sp_san}
-    ${res}    API GET thông tin hàng hóa trên sàn Shopee           ${shopee_shop}       ${sku_sp_san}
-    ${check}    run keyword and return status      should contain               ${res.text}         KvProductSku":""
-    run keyword if    '${check}'=='False'     Xóa mapping HH shopee bằng sản phẩm trên sàn     ${shopee_shop}    ${sku_sp_san}
 
 Hủy đơn đặt hàng trên sàn shopee
     [Arguments]      ${ma_dh}
@@ -99,7 +80,7 @@ Kiểm tra thông tin hóa đơn
     should be equal as strings      ${resp.json()['InvoiceDetails'][0]['Quantity']}                      ${list_so_luong_san_pham}[0]
     should be equal as numbers      ${resp.json()['InvoiceDetails'][0]['Price']}                         ${list_gia_san_pham}[0]
     should be equal as strings      ${resp.json()['InvoiceDetails'][0]['ProductCode']}                   ${ma_hh_KV}
-    should be equal as strings      ${resp.json()['InvoiceDetails'][0]['ProductName']}                   ${ten_hh_KV}
+    should contain      ${resp.json()['InvoiceDetails'][0]['ProductName']}                   ${ten_hh_KV}
     ${SubTotal}    evaluate         ${list_gia_san_pham}[0]*${list_so_luong_san_pham}[0]
     should be equal as numbers      ${resp.json()['InvoiceDetails'][0]['SubTotal']}                         ${SubTotal}
     #check DeliveryDetail
@@ -157,7 +138,7 @@ Kiểm tra thông tin đơn hàng
     should be equal as strings      ${resp.json()['OrderDetails'][0]['Quantity']}                      ${list_so_luong_san_pham}[0]
     should be equal as numbers      ${resp.json()['OrderDetails'][0]['Price']}                         ${list_gia_san_pham}[0]
     should be equal as strings      ${resp.json()['OrderDetails'][0]['ProductCode']}                   ${ma_hh_KV}
-    should be equal as strings      ${resp.json()['OrderDetails'][0]['ProductName']}                   ${ten_hh_KV}
+    should contain      ${resp.json()['OrderDetails'][0]['ProductName']}                   ${ten_hh_KV}
     #check DeliveryDetail
     should be equal as strings      ${resp.json()['DeliveryDetail']['Receiver']}                    ${ten_kh}
     should be equal as strings      ${resp.json()['DeliveryDetail']['Address']}                     ${dia_chi}_${phuong_xa}

@@ -1214,8 +1214,8 @@ Lấy danh sách hóa đơn lỗi
 Chọn số lượng lô cho hóa đơn
     [Arguments]     ${ma_hd_kv}     ${so_luong}
     ${response}     Lấy danh sách hóa đơn lỗi   ${ma_hd_kv}
-    ${json}=	Delete Object From Json	    ${response.json()}	$..FeeJson
-#    ${json}=      evaluate        json.loads('''${response.text}''')    json
+#    ${json}=	Delete Object From Json	    ${response.json()}	$..FeeJson
+    ${json}=      evaluate        json.loads('''${response.text}''')    json
     log    ${json}
     ${batch}    create dictionary
     ...     Checked=${True}
