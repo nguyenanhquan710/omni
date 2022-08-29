@@ -2555,8 +2555,6 @@ Lấy thông tin tồn kho hh KV qua API
 #   run keyword if    '${ton_kho}'=='0'    run keyword and warn on failure     Hàng hóa có tồn bằng 0
     Return From Keyword     ${ton_kho}
 
-
-
 Lấy thông tin khách hàng đặt qua API
     [Arguments]    ${ma_hh_kv}
     ${resp}    Get product kv Info thr API     ${ma_hh_kv}

@@ -262,7 +262,7 @@ Kiểm tra đồng bộ tồn kho trên Sendo theo công thức tồn kho trừ 
     should be equal as numbers         ${response.json()['result']['stock_quantity']}     ${ton_tru_dat}
 
 Lấy thông tin tồn kho hh KV
-     [Arguments]     ${ma_hh_kv}
+     [Arguments]     ${ma_hh_kv}      ${branch_name}=default
      ${ton_kho}            Lấy thông tin tồn kho hh KV qua API       ${ma_hh_kv}
      set test variable     ${ton_kho}       ${ton_kho}
 

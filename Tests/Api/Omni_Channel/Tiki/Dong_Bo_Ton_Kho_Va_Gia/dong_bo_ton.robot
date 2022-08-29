@@ -299,7 +299,7 @@ Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết
     wait until keyword succeeds    ${retry}x   ${retry_interval}        Kiểm tra hh KV đã liên kết với sàn      ${sku_sp_san}    ${ma_hh_KV}
 
 Lấy thông tin tồn kho hh KV
-     [Arguments]     ${ma_hh_kv}
+     [Arguments]     ${ma_hh_kv}      ${branch_name}=default
      ${ton_kho}            Lấy thông tin tồn kho hh KV qua API       ${ma_hh_kv}
      set test variable     ${ton_kho}       ${ton_kho}
 

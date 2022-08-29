@@ -318,7 +318,7 @@ Kiểm tra hh KV đã liên kết với sàn
     should contain              ${resp.text}         KvProductSku":"${ma_hh_kv}"
 
 Lấy thông tin tồn kho hh KV
-     [Arguments]     ${ma_hh_kv}
+     [Arguments]     ${ma_hh_kv}       ${branch_name}=default
      ${ton_kho}            Lấy thông tin tồn kho hh KV qua API       ${ma_hh_kv}
      set test variable     ${ton_kho}       ${ton_kho}
 
