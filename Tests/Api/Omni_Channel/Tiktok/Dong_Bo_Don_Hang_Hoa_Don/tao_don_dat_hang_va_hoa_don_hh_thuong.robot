@@ -19,7 +19,7 @@ Suite Setup  Login qua API
      Mapping hàng hóa trên sàn                 ${tiktok_shop}       ${ma_Sku_sp_san[0]}    ${ma_sp_kv[0]}
      Tạo đơn đặt hàng tiktok                   ${ma_Sku_sp_san}     ${tiktok_shop}
      Chờ đến khi đơn hàng tạo thành công       ${ma_dh_kv}
-     Kiểm tra trạng thái đơn hàng              ${ma_dh_kv}          Phiếu tạm
+     Kiểm tra trạng thái đơn hàng              ${ma_dh_kv}          1
 
 [Tiktok] Check đồng bộ hóa đơn -vận đơn với trạng thái AWAITING_COLLECTION = 112 = Đang giao - Đang chờ lấy hàng
      [Tags]    KOL-7715    tiktok   smoke   dev   system   api   order
@@ -30,7 +30,7 @@ Suite Setup  Login qua API
      Tạo đơn đặt hàng tiktok                   ${ma_Sku_sp_san}     ${tiktok_shop}
      Cập nhật đơn hàng thành hóa đơn           ${ma_Sku_sp_san}     ${tiktok_shop}         ${get_order_id}
      Chờ đến khi hóa đơn tạo thành công        ${ma_hd_kv}
-     Kiểm tra trạng thái đơn hàng              ${ma_dh_kv}          Hoàn thành
+     Kiểm tra trạng thái đơn hàng              ${ma_dh_kv}          3
      Kiểm tra trạng thái hóa đơn               ${ma_hd_kv}          Chờ xử lý
 
 *** Keywords ***
@@ -69,8 +69,8 @@ Chờ đến khi hóa đơn tạo thành công
 
 Kiểm tra trạng thái đơn hàng
     [Arguments]     ${ma_dh_kv}      ${trang_thai}
-    ${get_trang_thai}   get from dictionary     ${trang_thai_dh_dic}      ${trang_thai}
-    Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}     Assert values by status    ${ma_dh_kv}     ${get_trang_thai}
+#    ${get_trang_thai}   get from dictionary     ${trang_thai_dh_dic}      ${trang_thai}
+    Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}     Assert values by status    ${ma_dh_kv}     ${trang_thai}
 
 Chờ đến khi hóa đơn thay đổi trạng thái
     [Arguments]    ${ma_hd_kv}     ${trang_thai}

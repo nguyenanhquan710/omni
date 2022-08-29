@@ -90,6 +90,7 @@ ${SUITE_DOCUMENTATION}    ...     Key: 1, Value: "Chờ xử lý"               
     Kiêm tra Status Value hóa đơn                                   ${ma_dh}     "StatusValue":"Đang xử lý"
     Kiểm tra thông tin giao hàng                                    ${ma_dh}        3
     Kiểm tra thông tin hóa đơn                                      ${ma_dh}
+
 *** Keywords ***
 Kiểm tra hóa đơn trong danh sách lỗi
     [Arguments]    ${ma_hd_kv}    @{check_msg}
