@@ -56,7 +56,6 @@ ${id_bang_gia_chung}            0
     Tính số lượng tồn khi liên kết 1 hh KV và 3 hh sàn                              ${ton_moi}
     Kiểm tra lịch sử thao tác đã đồng bộ tồn                                        ${sku_sp_san_kv_7693}
     Kiểm tra đồng bộ Tồn trên Shopee với liên kết 1 vs N khi mapping trùng SKU      ${sku_sp_san_kv_7693}
-#    Kiểm tra lịch sử thao tác đã đồng bộ tồn                        ${sku_sp_san_kv_7693}
 
 [Shopee] Kiểm tra đồng bộ tồn kho Shopee 1-n bằng cách thêm liên kết hàng hóa
     [Documentation]     1: Hàng hóa SP01 có tồn kho = 4 ở KV đang liên kết với hàng hóa trùng mã bên Shopee
@@ -134,7 +133,7 @@ ${id_bang_gia_chung}            0
     Kiểm tra không đồng bộ tồn KV lên sàn                                   ${ma_hh_KV}       ${sku_hh_san}
 
 [Shopee] Kiểm tra đồng bộ tồn kho hàng hóa = cách thay đổi công thức đồng bộ số lượng bán
-    [Tags]     KOL-10173    shopee    system    live   dev     api    inventory
+    [Tags]     KOL-10173    shopee    system    live   api    inventory   #dev
     [Documentation]    Cập nhật kết nối => Thay đổi công thức đồng bộ số lượng bán = tồn kho - đặt hàng
         ...            Expected Result: Đồng bộ tồn kho đúng theo công thức = tồn kho - đặt hàng lên sàn
     Tạo đơn đặt hàng MHBH                                                   ${ma_sp_kv}     2

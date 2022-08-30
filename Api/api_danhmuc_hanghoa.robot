@@ -2535,6 +2535,11 @@ Kiểm tra hàng hóa lodate KV đã được tạo
     ${get_pr_id_1}    Get product ID    ${ma_hh}
     run keyword if    '${get_pr_id_1}'=='0'    create hh lodate incl 1 unit    ${ma_hh}    ${ten_hh}     ${nhom_hh}     ${gia_ban}      ${dv_co_ban}       ${ten_lo}       ${sum_soluong}      ${gianhap}
 
+Kiểm tra hàng hóa imei KV đã được tạo
+    [Arguments]     ${ma_hh}    ${ten_hh}   ${nhom_hh}=auto_test    ${gia_ban}=66000
+    ${get_pr_id}    Get product ID    ${ma_hh}
+    run keyword if    '${get_pr_id}'=='0'    Add imei product thr API    ${ma_hh}    ${ten_hh}    ${nhom_hh}    ${gia_ban}
+
 Get list master product from product code
     [Arguments]   ${list_pr}
     ${list_code}    Create List
@@ -2561,7 +2566,6 @@ Lấy thông tin khách hàng đặt qua API
     ${KH_dat}    get value from json    ${resp.json()}     $..Data[?(@.Code=="${ma_hh_kv}")].Reserved
     ${KH_dat}    set variable if    ${KH_dat}    ${KH_dat}[0]    0
     Return From Keyword      ${KH_dat}
-
 
 Lấy thông tin đặt hàng nhập qua API
     [Arguments]    ${ma_hh_kv}

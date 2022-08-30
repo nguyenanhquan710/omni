@@ -31,7 +31,7 @@ ${ten_nhom}           auto_test
     Kiểm tra đồng bộ tồn kho trên Lazada thông qua API        ${ma_sku_lazada}     ${ton_moi}
 
 [Lazada] Kiểm tra đồng bộ tồn kho LZD sau khi thực hiện liên kết hàng hóa
-    [Tags]   KOL-10265    lazada      system  live    dev   api    inventory
+    [Tags]   KOL-10265    lazada   system  live    dev   api    inventory
     [Setup]    Kiểm tra hàng hóa KV đã được tạo                  ${ma_sp_kv}         ${ten_sp_kv}
     Kiểm tra chưa có liên kết hh đối với sp trên sàn             ${ma_sp_kv}
     Thay đổi tồn của sản phẩm                                    ${ma_sp_kv}
@@ -45,7 +45,7 @@ ${ten_nhom}           auto_test
     Kiểm tra đồng bộ tồn kho trên Lazada thông qua API           ${ma_sku_lazada}    ${ton_kho}
 
 [Lazada] Kiểm tra đồng bộ tồn kho hàng hóa = cách thay đổi công thức đồng bộ số lượng bán
-   [Tags]   KOL-10267    lazada          system  live    dev   api    inventory
+   [Tags]   KOL-10267    lazada     system    live   api    inventory    #dev
    [Documentation]    Cập nhật kết nối => Thay đổi công thức đồng bộ số lượng bán = tồn kho - đặt hàng
         ...            Expected Result: Đồng bộ tồn kho đúng theo công thức = tồn kho - đặt hàng lên sàn
    Tạo biến hàng hóa sàn và KV                                   BSXAuto1234        10267dSpmoiLazada    Lazada đồng bộ tồn 10267 LZD

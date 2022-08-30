@@ -6,7 +6,7 @@ Suite Setup       Login qua API
 Test Setup        Kiểm tra bảng giá đã được tạo     AutoPricebook
 *** Variables ***
 ${ma_sku_lazada}              AUTOinventoryCaseLazada
-${ten_sp_lazada}              AUTOinventoryCaseLazada
+${ten_sp_lazada}              1
 ${ma_sp_kv}                   AUTOinventoryCaseLazada
 
 *** Test Cases ***
