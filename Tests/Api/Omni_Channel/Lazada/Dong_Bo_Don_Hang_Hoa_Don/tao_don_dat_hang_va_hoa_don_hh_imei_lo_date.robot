@@ -3,7 +3,7 @@ Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource    tao_hoa_don_hh_thuong_kw.robot
 
 Suite Setup        run keywords     Login qua API
-...                AND              Kiểm tra hàng hóa KV đã được tạo           ${list_ma_hang_tren_kv[0]}         ${list_ten_san_pham_tren_kv[0]}
+...                AND              Kiểm tra hàng hóa KV đã được tạo           ${list_ma_hang_tren_kv_case_Imei[0]}         ${list_ten_san_pham_tren_kv_case_Imei[0]}
 ...                AND              Kiểm tra hàng hóa KV đã được tạo           ${ma_sp_KV_lodate[0]}              ${ten_sp_tren_KV_lodate[0]}
 
 *** Variables ***
@@ -34,8 +34,15 @@ Suite Setup        run keywords     Login qua API
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
     Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case_Imei}            ${list_don_gia_san_pham}            ready_to_ship
     Kiểm tra hóa đơn trong danh sách lỗi                            ${ma_hd_kv}
-
-
+    Đồng bộ lại hóa đơn imei lỗi                                    ${ma_hd_kv}
+    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                             Đang xử lý
+    Chờ đến khi vận đơn thay đổi trạng thái                         ${ma_hd_kv}                             Chờ xử lý
+    Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case_Imei}            ${list_don_gia_san_pham}            shipped
+    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                             Đang xử lý
+    Chờ đến khi vận đơn thay đổi trạng thái                         ${ma_hd_kv}                             Đang giao hàng
+    Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case_Imei}            ${list_don_gia_san_pham}            shipped_back_success
+    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                             Hoàn thành
+    Chờ đến khi vận đơn thay đổi trạng thái                         ${ma_hd_kv}                             Đã chuyển hoàn
 
 [Lazada] Tạo hoá đơn hàng Lô date ready_to_ship - shipped - shipped_back_success case tắt tự động chọn hàng lô date
     [Tags]     KOL-1716    lazada     system   dev   api    order
