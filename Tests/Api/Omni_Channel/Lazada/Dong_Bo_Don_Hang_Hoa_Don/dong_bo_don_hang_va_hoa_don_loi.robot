@@ -75,7 +75,7 @@ Suite Setup        run keywords     Login qua API
     Kiểm tra không đồng bộ thành công đơn hàng lỗi                  ${ma_dh_kv}
 
 [Lazada] Đồng bộ tất cả hoá đơn cho hàng hoá lô date
-#    [Tags]     	KOL-1702  lazada     system     dev   api    order
+    [Tags]     	KOL-1702  lazada     system     dev   api    order
     Lấy thông tin cấu hình thiết lập                                lazada
     Bật/Tắt đồng bộ đơn hàng                                        lazada                                 auto_sync_batch_expire=${False}
     Lấy item id của sản phẩm                                        ${ma_SKU_sp_tren_san_lodate[0]}
@@ -91,7 +91,7 @@ Suite Setup        run keywords     Login qua API
     Log mã hóa đơn                                                  ma_hd_kv_2                             ${ma_hd_kv}
     Kiểm tra hóa đơn trong danh sách lỗi                            ${ma_hd_kv_2}
     Đồng bộ tất cả 2 hóa đơn bao gồm 1 đơn đã thêm lodate           ${ma_hd_kv_1}                          ${so_luong_sp_lodate[0]}     ${ma_hd_kv_2}
-    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv_1}                          Đã lấy hàng
+    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv_1}                          Đang xử lý
     Kiểm tra hóa đơn trong danh sách lỗi                            ${ma_hd_kv_2}
     [Teardown]   run keywords   Lấy thông tin cấu hình thiết lập    lazada
     ...                         AND
