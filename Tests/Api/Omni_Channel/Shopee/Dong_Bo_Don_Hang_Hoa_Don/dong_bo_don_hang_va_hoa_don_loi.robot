@@ -66,7 +66,7 @@ Suite Setup        Login qua API
     Kiểm tra thông tin đơn hàng                                     ${ma_dh}
 #    #########Kiểm tra Lịch sử đồng bộ
     Update trạng thái hóa đơn                                       ${ma_dh}           READY_TO_SHIP
-    Đồng bộ lại hóa đơn lodate lỗi
+    Đồng bộ lại hóa đơn lodate lỗi                                  ${ma_dh}
     Chờ đến khi hóa đơn tạo thành công                              ${ma_dh}
     Kiêm tra Status Value hóa đơn                                   ${ma_dh}     "StatusValue":"Đang xử lý"
     Kiểm tra thông tin giao hàng                                    ${ma_dh}        1
@@ -91,7 +91,7 @@ Suite Setup        Login qua API
 *** Keywords ***
 Tính số lượng tồn mới
     [Arguments]     ${ma_sp_kv}
-    ${ton_kho}    Lấy thông tin tồn kho hh KV    ${ma_sp_kv}
+    ${ton_kho}    Lấy thông tin tồn kho hh KV qua API    ${ma_sp_kv}
     ${dat_hang}    Lấy thông tin khách hàng đặt qua API    ${ma_sp_kv}
     ${ton_moi}     evaluate     ${ton_kho}+${dat_hang}+2
     ${ton_moi}    set test variable     ${ton_moi}
@@ -187,7 +187,7 @@ Kiểm tra thông tin đơn hàng
     should be equal as strings      ${resp.json()['OrderDetails'][0]['Quantity']}                      ${list_so_luong_san_pham}[0]
     should be equal as numbers      ${resp.json()['OrderDetails'][0]['Price']}                         ${list_gia_san_pham}[0]
     should be equal as strings      ${resp.json()['OrderDetails'][0]['ProductCode']}                   ${ma_hh_KV}
-    should be equal as strings      ${resp.json()['OrderDetails'][0]['ProductName']}                   ${ten_hh_KV}
+    should contain                  ${resp.json()['OrderDetails'][0]['ProductName']}                   ${ten_hh_KV}
     #check DeliveryDetail
     should be equal as strings      ${resp.json()['DeliveryDetail']['Receiver']}                    ${ten_kh}
     should be equal as strings      ${resp.json()['DeliveryDetail']['Address']}                     ${dia_chi}_${phuong_xa}
