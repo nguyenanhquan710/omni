@@ -138,7 +138,8 @@ ${ten_nhom}           auto_test
     Bật đồng bộ giá                                     lazada      0
     Lấy thông tin cấu hình thiết lập                    lazada
     Bật đồng bộ tồn                                     lazada
-    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada                          ${sku_hh_san}               ${ma_hh_KV}
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                                ${sku_hh_san}
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada                        ${sku_hh_san}               ${ma_hh_KV}
     Kiểm tra hàng hóa đã mapping                        ${sku_hh_san}               ${ma_hh_KV}
     Tạo giá bán ngẫu nhiên
     Update product thr API                              none  	${ma_hh_KV}     none          ${gia_moi}   444      branch_name=Chi nhánh A

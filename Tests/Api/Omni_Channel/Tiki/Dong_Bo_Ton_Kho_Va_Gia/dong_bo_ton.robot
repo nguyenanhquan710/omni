@@ -118,6 +118,7 @@ ${ma_sp_kv}                 AUTOinventoryCaseTiki
     [Tags]     KOL-10289    tiki         system    live    dev   api    inventory
     Tạo biến hàng hóa sàn và KV                         12111841               TikiKOL10289chinhanhA           Hàng hóa KOL-10289 Tiki đồng bộ tồn khác chi nhánh
     Kiểm tra hàng hóa KV đã được tạo                    ${ma_hh_KV}                 ${ten_hh_KV}
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn    ${sku_hh_san}
     Kiểm chi nhánh đã được tạo                          Chi nhánh A
     Lấy thông tin cấu hình thiết lập                    tiki
     Bật đồng bộ giá                                     tiki      0
