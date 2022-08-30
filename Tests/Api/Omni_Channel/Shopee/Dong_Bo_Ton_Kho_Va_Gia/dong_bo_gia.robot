@@ -187,11 +187,11 @@ Kiểm tra nội dung đồng bộ trên lịch sử thao tác
 
 Kiểm tra hàng hóa đã đồng bộ
     [Arguments]    ${ma_sp_kv}      ${ma_sku_sp_san}
-    ${item_id}          Get id hàng hóa trên shopee             ${ma_sku_sp_san}
-    ${product_info}     Get list product infor thr API          ${ma_sp_kv}
-    wait until keyword succeeds    ${retry}x    ${retry_interval}       Kiểm tra hàng hóa mapping đã đồng bộ giá   ${item_id}     ${product_info[3]}
+    wait until keyword succeeds    ${retry}x    ${retry_interval}       Kiểm tra hàng hóa mapping đã đồng bộ giá   ${ma_sp_kv}      ${ma_sku_sp_san}
 
 Kiểm tra hàng hóa mapping đã đồng bộ giá
-    [Arguments]    ${item_id}       ${gia_sp_kv}
+    [Arguments]    ${ma_sp_kv}      ${ma_sku_sp_san}
+    ${item_id}          Get id hàng hóa trên shopee             ${ma_sku_sp_san}
+    ${product_info}     Get list product infor thr API          ${ma_sp_kv}
     ${response}         Get item information via shopee api     ${item_id}
-    should be equal as numbers   ${response.json()['item']['price']}  ${gia_sp_kv}
+    should be equal as numbers   ${response.json()['item']['price']}  ${product_info[3]}

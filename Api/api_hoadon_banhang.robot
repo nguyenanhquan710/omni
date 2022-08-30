@@ -1227,3 +1227,30 @@ Chọn số lượng lô cho hóa đơn
     ${new_json}   evaluate        json.dumps(${new_json[0]})         json
     log     ${new_json}
     [Return]    ${new_json}
+
+Đồng bộ lại hóa đơn imei lỗi
+    [Arguments]    ${ma_hd_kv}
+    ${invoice_json}    Chọn 1 imei cho hóa đơn   ${ma_hd_kv}
+    ${new_json}    Catenate    {"channelId":"${channel_id}","Invoice":${invoice_json}}
+    ${headers}     Create Dictionary    Authorization=${bearertoken}   Content-type=application/json  Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    Create Session    API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     Post Request    API    /omnichannel/reSyncInvoiceChannelError    data=${new_json}    headers=${headers}
+    Log    ${response.request.body}
+    Log    ${response.text}
+    Log    ${response.status_code}
+    Should Be Equal As Strings    ${response.status_code}    200
+
+Chọn 1 imei cho hóa đơn
+    [Arguments]     ${ma_hd_kv}
+    ${response}     Lấy danh sách hóa đơn lỗi   ${ma_hd_kv}
+    ${json}         evaluate        json.loads('''${response.text}''')    json
+    ${imei}         catenate        ${response.json()['Data'][0]['InvoiceDetails'][0]['ProductSerials'][0]}
+    ${imei_list}    create list     ${imei}
+    ${imei_info}    create dictionary
+    ...     SerialNumbers=${imei}
+    ...     SelectSerial=${imei_list}
+    add object to json      ${json}     $..Data[?(@.Code=='${ma_hd_kv}')].InvoiceDetails[0]   ${imei_info}
+    ${new_json}   get value from json     ${json}     $..Data[?(@.Code=='${ma_hd_kv}')]
+    ${new_json}   evaluate        json.dumps(${new_json[0]})         json
+    log     ${new_json}
+    [Return]    ${new_json}
