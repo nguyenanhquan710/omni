@@ -98,4 +98,3 @@ Suite Setup        Login qua API
     Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                 Đang giao hàng
     Chuyển trạng thái đơn hàng                                      ${get_ma_dh_tiki}           returned
     Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                 Đang chuyển hoàn
-
