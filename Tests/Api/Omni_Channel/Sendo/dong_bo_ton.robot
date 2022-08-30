@@ -263,7 +263,7 @@ Kiểm tra đồng bộ tồn kho trên Sendo theo công thức tồn kho trừ 
 
 Lấy thông tin tồn kho hh KV
      [Arguments]     ${ma_hh_kv}      ${branch_name}=default
-     ${ton_kho}            Lấy thông tin tồn kho hh KV qua API       ${ma_hh_kv}
+     ${ton_kho}            Lấy thông tin tồn kho hh KV qua API       ${ma_hh_kv}    branch_name=${branch_name}
      set test variable     ${ton_kho}       ${ton_kho}
 
 Lấy thông tin khách hàng đặt hh KV
