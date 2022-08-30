@@ -169,6 +169,7 @@ Tạo đơn đặt hàng Lazada qua API
     END
     Log    ${resp.request.body}
     log    ${resp.status_code}
+    log    ${resp.text}
     Should Be Equal As Strings    ${resp.status_code}    204
     ${info}    create dictionary
     ...    ten_kh=${ten_kh}
