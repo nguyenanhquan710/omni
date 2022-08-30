@@ -91,7 +91,7 @@ Suite Setup        Login qua API
 *** Keywords ***
 Tính số lượng tồn mới
     [Arguments]     ${ma_sp_kv}
-    ${ton_kho}    Lấy thông tin tồn kho hh KV    ${ma_sp_kv}
+    ${ton_kho}    Lấy thông tin tồn kho hh KV qua API    ${ma_sp_kv}
     ${dat_hang}    Lấy thông tin khách hàng đặt qua API    ${ma_sp_kv}
     ${ton_moi}     evaluate     ${ton_kho}+${dat_hang}+2
     ${ton_moi}    set test variable     ${ton_moi}
