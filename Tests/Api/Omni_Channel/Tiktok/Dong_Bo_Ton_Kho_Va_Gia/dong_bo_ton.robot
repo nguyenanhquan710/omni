@@ -28,7 +28,7 @@ ${ma_Sku_sp_san}      AUTOinventoryCase
 
 
 [Tiktok] Thiết lập SL bán = Tồn kho + Đặt nhà cung cấp
-    [Tags]     KOL-8321     tiktok      system   live    dev   api    inventory
+    [Tags]     KOL-8321    tiktok    system   live   api   inventory   #dev
     [Documentation]    1.  Bật đồng bộ tồn theo công thức số lượng bán = Tồn kho + Đặt nhà cung cấp
        ...             2.  Hàng hóa A là hàng ở KV đã mapping với hàng hóa A trên sàn
        ...             3:  Đặt hàng nhà cung cấp

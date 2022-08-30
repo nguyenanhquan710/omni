@@ -32,7 +32,7 @@ ${ma_sp_kv}                 AUTOinventoryCaseTiki
     Kiểm tra đồng bộ tồn kho trên Tiki thông qua API                ${ma_sku_tiki}   ${ton_kho}
 
 [Tiki] Kiểm tra đồng bộ tồn kho hàng hóa = cách thay đổi công thức đồng bộ số lượng bán
-    [Tags]   KOL-10284    tiki    system    live    dev   api    inventory
+    [Tags]   KOL-10284    tiki    system    live   api    inventory    #dev
     [Documentation]    Cập nhật kết nối => Thay đổi công thức đồng bộ số lượng bán = tồn kho - đặt hàng
         ...            Expected Result: Đồng bộ tồn kho đúng theo công thức = tồn kho - đặt hàng lên sàn
     Tạo đơn đặt hàng MHBH                                           ${ma_sp_kv}         3
