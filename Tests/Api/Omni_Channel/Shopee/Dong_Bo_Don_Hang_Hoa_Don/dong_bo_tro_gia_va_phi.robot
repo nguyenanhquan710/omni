@@ -33,13 +33,6 @@ ${SUITE_DOCUMENTATION}    ...     Key: 1, Value: "Chờ xử lý"               
     Kiêm tra Status Value hóa đơn                                   ${ma_dh}     "StatusValue":"Đang xử lý"
     Kiểm tra thông tin giao hàng                                    ${ma_dh}        1
 
-gsshsjk
-    ${ma_dh}    set variable     KOL1661831737854
-    Update trạng thái hóa đơn                                       ${ma_dh}           READY_TO_SHIP
-    Call shopee webhook create order                                ${ma_dh}           READY_TO_SHIP
-    Chờ đến khi hóa đơn tạo thành công                              ${ma_dh}
-    Kiêm tra Status Value hóa đơn                                   ${ma_dh}     "StatusValue":"Đang xử lý"
-    Kiểm tra thông tin giao hàng                                    ${ma_dh}        1
 *** Keywords ***
 Kiểm tra thu khác đã được tạo
     [Arguments]      ${ma_thu_khac}    ${ten_loai_thu_khac}

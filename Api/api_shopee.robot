@@ -223,7 +223,7 @@ Get item id, parent item id and item sku in Shopee by Shopee Product Sku thr API
     [Return]       ${get_item_id}    ${get_parent_item_id}[0]    ${get_item_sku_id}[0]
 
 Create order Shopee
-    [Arguments]    ${input_shopee}   ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}     ${tro_gia_shopee}=0     ${giam_gia_dh}=0
+    [Arguments]    ${input_shopee}   ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}      ${giam_gia_dh}=0      ${tro_gia_shopee}=0
     ######### Tạo đơn hàng mới ##########
     ${rand_str}       generate random string    10
     ${rand_num}       generate random string    8    [NUMBERS]
