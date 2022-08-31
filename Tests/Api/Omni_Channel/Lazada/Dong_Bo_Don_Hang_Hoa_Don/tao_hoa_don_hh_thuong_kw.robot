@@ -67,9 +67,6 @@ Chờ đến khi hóa đơn thay đổi trạng thái
 Kiểm tra trạng thái hóa đơn
     [Arguments]    ${ma_hd_kv}     ${trang_thai}
     ${response}    Lấy thông tin hóa đơn    ${ma_hd_kv}
-#    ${get_trang_thai}   get value from json      ${response.json()}     $..DeliveryDetail.Status
-#    ${get_trang_thai}   convert to string    ${get_trang_thai[0]}
-#    ${get_trang_thai}   get from dictionary      ${trang_thai_dic}      ${get_trang_thai}
     ${get_trang_thai}   get value from json    ${response.json()}       $.StatusValue
     ${get_trang_thai}   convert to string    ${get_trang_thai[0]}
     should be equal as strings    ${get_trangthai}     ${trang_thai}
@@ -145,3 +142,10 @@ Kiểm tra danh sách hóa đơn lỗi
     ${json_hd_kv_2}   evaluate        json.dumps(${response.json()['Data'][0]})         json
     ${sync_hd_json}     catenate    [${json_hd_kv_2},${json_hd_kv_1}]
     Đồng bộ lại danh sách hóa đơn lỗi   ${sync_hd_json}
+
+Kiểm tra đơn hàng không tồn tại trong danh sách đặt hàng
+    [Arguments]     ${ma_dh_kv}
+    sleep  60s
+    ${response}    Tìm kiếm đơn hàng trong danh sách đặt hàng      ${ma_dh_kv}
+    ${get_total_value}    Get Value From Json    ${response.json()}    $.Total
+    should be equal as strings    ${get_total_value}[0]     0
