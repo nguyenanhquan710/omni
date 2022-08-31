@@ -123,7 +123,7 @@ ${id_bang_gia_chung}            0
 
 [Shopee] Kiểm tra Không đồng bộ tồn kho với hàng dịch vụ
     [Documentation]     1: Hàng hóa mã B1 là hàng dịch vụ  trên KV2: Liên kết hàng hóa với hàng trùng mã trên sàn3: Kiểm tra đồng bộ tồn kho hàng hóa
-    [Tags]     KOL-10177 shopee    system    live   dev     api    inventory
+    [Tags]     KOL-10177   shopee    system    live   dev     api    inventory
     Tạo biến hàng hóa sàn và KV                                         10177SHOPEEaddService        10177SHOPEEaddService     shopee đồng bộ tồn kho với hàng dịch vụ 10177
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                        ${sku_hh_san}     #${sku_hh_san}    ${ma_hh_KV}    ${ten_hh_KV}
     Kiểm tra HH dịch vụ đã được tạo                                         ${ma_hh_KV}     shopee đồng bộ tồn kho với hàng dịch vụ 10177
