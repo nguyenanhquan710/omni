@@ -16,22 +16,22 @@ Suite Setup        run keywords     Login qua API
 
 *** Test Cases ***
 [Lazada] Đồng bộ đơn hàng theo option tạo hôm nay
-#    [Tags]     KOL-7679    lazada     api
-#    Lấy thông tin cấu hình thiết lập                                lazada
-#    Bật/Tắt đồng bộ đơn hàng                                        lazada    is_sync_order=${False}
-#    Lấy item id của sản phẩm                                        ${ma_SKU_san_pham_tren_san_case1[0]}
-#    Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san_case1[0]}         ${list_ma_hang_tren_kv[0]}
-#    Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case1}            pending
-#    Bật/Tắt đồng bộ đơn hàng                                        lazada    is_sync_order=${True}              sync_order_formula_type=1    sync_order_formula=0
-#    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
+    [Tags]     KOL-7679    lazada     api
+    Lấy thông tin cấu hình thiết lập                                lazada
+    Bật/Tắt đồng bộ đơn hàng                                        lazada    is_sync_order=${False}
+    Lấy item id của sản phẩm                                        ${ma_SKU_san_pham_tren_san_case1[0]}
+    Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san_case1[0]}         ${list_ma_hang_tren_kv[0]}
+    Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case1}            pending
+    Bật/Tắt đồng bộ đơn hàng                                        lazada    is_sync_order=${True}              sync_order_formula_type=1    sync_order_formula=0
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
 
 [Lazada] Đồng bộ đơn hàng theo option tạo sau khi thiết lập
-#    [Tags]     KOL-7680    lazada     api
-#    Lấy thông tin cấu hình thiết lập                                lazada
-#    Bật/Tắt đồng bộ đơn hàng                                        lazada    is_sync_order=${False}
-#    Lấy item id của sản phẩm                                        ${ma_SKU_san_pham_tren_san_case1[0]}
-#    Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san_case1[0]}         ${list_ma_hang_tren_kv[0]}
-#    Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case1}            pending
-#    Bật/Tắt đồng bộ đơn hàng                                        lazada    is_sync_order=${True}              sync_order_formula_type=1     sync_order_formula=-1
-#    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
+    [Tags]     KOL-7680    lazada     api
+    Lấy thông tin cấu hình thiết lập                                lazada
+    Bật/Tắt đồng bộ đơn hàng                                        lazada    is_sync_order=${False}
+    Lấy item id của sản phẩm                                        ${ma_SKU_san_pham_tren_san_case1[0]}
+    Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san_case1[0]}         ${list_ma_hang_tren_kv[0]}
+    Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case1}            pending
+    Bật/Tắt đồng bộ đơn hàng                                        lazada    is_sync_order=${True}              sync_order_formula=-1
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
 
