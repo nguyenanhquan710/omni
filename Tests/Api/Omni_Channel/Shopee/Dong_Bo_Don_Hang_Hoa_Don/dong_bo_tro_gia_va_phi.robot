@@ -16,19 +16,22 @@ ${SUITE_DOCUMENTATION}    ...     Key: 1, Value: "Chờ xử lý"               
     Kiểm tra thu khác đã được tạo                                   THSPE_60589      Trợ giá Shopee
     Cập nhật thông tin trợ giá shopee                               THSPE_60589     5000
     Lấy thông tin cấu hình thiết lập                                shopee
-    comment    Bật tự động chọn lodate khi tạo hóa đơn đối với hàng lodate    auto_sync_batch_expire=${False}
-    Bật/Tắt đồng bộ đơn hàng                                        shopee       auto_sync_batch_expire=${False}
-    Tạo biến hàng hóa sàn và KV                                     lodateCreateOder457                    KOL1689dhhrlwleuufshopee    KOL-1689 Tạo đơn đặt hàng lodate shopee
+    Bật/Tắt đồng bộ đơn hàng                                        shopee
+    Tạo biến hàng hóa sàn và KV                                     SP00909146887hsyk                    3747Shopee33trogia    KOL-3747 Đồng bộ trợ giá shopee sinh
     Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
-    Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      2
+    Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      3
     Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           87000
-    Kiểm tra hàng hóa lodate KV đã được tạo                         ${ma_hh_KV}                 ${ten_hh_KV}
+    Kiểm tra hàng hóa KV đã được tạo                         ${ma_hh_KV}                 ${ten_hh_KV}
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                              ${sku_hh_san}    ${ma_hh_KV}
-    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}     ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
+    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}     ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}    tro_gia_shopee=8000
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
-    Kiểm tra thông tin đơn hàng                                     ${ma_dh}
+    Kiểm tra thông tin đơn hàng                                     ${ma_dh}            "SurValue":8000     "Price":8000
 #    #########Kiểm tra Lịch sử đồng bộ
     Update trạng thái hóa đơn                                       ${ma_dh}           READY_TO_SHIP
+#    Call shopee webhook create order                                ${ma_dh}           READY_TO_SHIP
+    Chờ đến khi hóa đơn tạo thành công                              ${ma_dh}
+    Kiêm tra Status Value hóa đơn                                   ${ma_dh}     "StatusValue":"Đang xử lý"
+    Kiểm tra thông tin giao hàng                                    ${ma_dh}        1
 
 *** Keywords ***
 Kiểm tra thu khác đã được tạo
@@ -70,8 +73,9 @@ Hủy đơn đặt hàng trên sàn shopee
 
 Kiểm tra thông tin hóa đơn
     [Documentation]     Keyword đi kèm tạo đơn đặt hàng, phải tạo các biến kiểm tra cho toàn TC trước khi sử dụng key
-    [Arguments]     ${ma_hoa_don}
+    [Arguments]     ${ma_hoa_don}    @{check_msg}
     ${resp}    Lấy thông tin hóa đơn    ${ma_hoa_don}
+    should contain                  ${resp.text}                 @{check_msg}
     #check thông tin kh
     should be equal as strings      ${resp.json()['Customer']['Name']}                              ${ten_kh}
     should be equal as strings      ${resp.json()['Customer']['ContactNumber']}                     ${dien_thoai}
@@ -128,8 +132,9 @@ Kiểm tra Lịch sử đồng bộ
 
 Kiểm tra thông tin đơn hàng
     [Documentation]     Keyword đi kèm tạo đơn đặt hàng, phải tạo các biến kiểm tra cho toàn TC trước khi sử dụng key
-    [Arguments]     ${ma_dh}
+    [Arguments]     ${ma_dh}            @{check_msg}
     ${resp}    Lấy thông tin đơn đặt hàng    ${ma_dh}
+    should contain                  ${resp.text}                 @{check_msg}
     #check thông tin kh
     should be equal as strings      ${resp.json()['Customer']['Name']}                              ${ten_kh}
     should be equal as strings      ${resp.json()['Customer']['ContactNumber']}                     ${dien_thoai}
@@ -178,8 +183,8 @@ Mapping hàng hóa trên sàn
     Mapping product with shopee thr API              ${shopee_shop}   ${shopee_product_sku}  ${kv_product_sku}
 
 Tạo đơn đặt hàng trên sàn shopee
-    [Arguments]    ${input_shop_shopee}     ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}     #${giam_gia}=0
-    ${info}    create order Shopee     ${input_shop_shopee}  ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}     # ${giam_gia}
+    [Arguments]    ${input_shop_shopee}     ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}     ${tro_gia_shopee}=0
+    ${info}    create order Shopee     ${input_shop_shopee}  ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}     tro_gia_shopee=${tro_gia_shopee}
     ${get_ma_dh_shopee}     get from dictionary    ${info}     ma_dh_shopee
     ${item_id}              get from dictionary    ${info}     item_id
     ${ten_kh}               get from dictionary    ${info}     ten_kh
