@@ -1588,7 +1588,7 @@ Bật/Tắt đồng bộ đơn hàng
     set to dictionary       ${json["OmniChannelSettings"]}     IsConfirmReturning       ${confirm_returning}
     set to dictionary       ${json["OmniChannelSettings"]}     SyncOrderFormulaType     ${sync_order_formula_type}
     ${sync_order_schedule}  create dictionary                  IsRunning=${is_sync_order}
-    ${json}                 Add Object To Json      ${json}    $..OmniChannelSchedules[?(@.Type==4)]       ${sync_order_schedule}
+    run keyword and ignore error    add object to json         ${json}    $..OmniChannelSchedules[?(@.Type==4)]       ${sync_order_schedule}
     ${new_json}    create dictionary
     ...     ${san_tmdt}App=${json}
     ...     IsSyncPrice=${isSyncPrice}
