@@ -120,3 +120,16 @@ Tạo danh sách đơn lỗi
     ${json_hd_kv_2}   evaluate        json.dumps(${response.json()['Data'][0]})         json
     ${sync_hd_json}     catenate    [${json_hd_kv_2},${json_hd_kv_1}]
     Đồng bộ lại danh sách hóa đơn lỗi   ${sync_hd_json}
+
+Kiểm tra thông tin đơn hàng
+    [Documentation]     Keyword đi kèm tạo đơn đặt hàng, phải tạo các biến kiểm tra cho toàn TC trước khi sử dụng key
+    [Arguments]     ${ma_dh}
+    ${resp}    Lấy thông tin đơn đặt hàng    ${ma_dh}
+    #check thông tin kh
+    should be equal as strings      ${resp.json()['Customer']['Name']}                              ${ten_kh}
+    should be equal as strings      ${resp.json()['Customer']['ContactNumber']}                     ${dien_thoai}
+    should be equal as strings      ${resp.json()['Customer']['Address']}                           ${dia_chi}
+    #check DeliveryDetail
+    should be equal as strings      ${resp.json()['DeliveryDetail']['Receiver']}                    ${ten_kh}
+    should be equal as strings      ${resp.json()['DeliveryDetail']['Address']}                     ${dia_chi}
+    should be equal as strings      ${resp.json()['DeliveryDetail']['ContactNumber']}               ${dien_thoai}

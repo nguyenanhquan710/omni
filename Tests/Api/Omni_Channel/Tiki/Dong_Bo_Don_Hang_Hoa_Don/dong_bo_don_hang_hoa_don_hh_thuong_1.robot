@@ -47,8 +47,9 @@ Suite Setup        Login qua API
     Lấy item id của sản phẩm                                        ${list_SKU_sp_tren_san_1[0]}
     Mapping hàng hóa trên sàn                                       ${list_SKU_sp_tren_san_1[0]}  ${list_ma_hang_KV_1[0]}
     Tạo đơn đặt hàng trên sàn tiki                                  ${tiki_shop}       ${list_SKU_sp_tren_san_1}       ${list_ten_sp_tren_san_1}
-                                                                    ...    ${list_gia_sp_1}                 ${list_so_luong_sp_1}
+                                                                    ...    ${list_gia_sp_1}       ${list_so_luong_sp_1}
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
+    Kiểm tra thông tin đơn hàng                                     ${get_ma_dh_tiki}
     Chuyển trạng thái đơn hàng                                      ${get_ma_dh_tiki}                     picking
     Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                           Đang lấy hàng
     Chuyển trạng thái đơn hàng                                      ${get_ma_dh_tiki}                     packaging
