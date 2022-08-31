@@ -328,7 +328,7 @@ Kiểm tra lịch sử thao tác đã đồng bộ tồn
         END
         run keyword if    '${check}'=='False'        sleep     ${retry_interval}
         exit for loop if     ${check}
-        run keyword if     '${i}'=='4'    fail    chưa đồng bộ tồn
+        run keyword if     '${i}'=='4'    run keyword and warn on failure    chưa đồng bộ tồn
     END
 
 Tính số lượng tồn khi liên kết 1 hh KV và 2 hh sàn
