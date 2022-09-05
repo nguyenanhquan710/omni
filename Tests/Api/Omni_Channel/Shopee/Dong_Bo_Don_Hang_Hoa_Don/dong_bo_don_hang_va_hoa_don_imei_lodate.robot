@@ -91,13 +91,52 @@ ${SUITE_DOCUMENTATION}    ...     Key: 1, Value: "Chờ xử lý"               
     Kiểm tra thông tin giao hàng                                    ${ma_dh}                    3
     Kiểm tra thông tin hóa đơn                                      ${ma_dh}
 
+[Shopee] LODATE Tạo đơn khi Tắt tự động xác nhận vân đơn đã chuyển hoàn (trạng thái CANCELLED - LOGISTICS_DELIVERY_FAILED)
+    [Tags]     KOL-KOL-1681  shopee     dev   system   api   order
+    Lấy thông tin cấu hình thiết lập                                shopee
+    comment                                                         confirm_returning=${False}    Tắt xác nhận vận đơn chuyển hoàn
+    Bật/Tắt đồng bộ đơn hàng                                        shopee        confirm_returning=${False}
+    Lấy thông tin cấu hình thiết lập                                shopee
+    comment    Bật tự động chọn lodate khi tạo hóa đơn đối với hàng lodate    auto_sync_batch_expire=${False}
+    Bật/Tắt đồng bộ đơn hàng                                        shopee       auto_sync_batch_expire=${False}
+    Tạo biến hàng hóa sàn và KV                                     lodateCreateOder457                    KOL1689dhhrlwleuufshopee    KOL-1689 Tạo đơn đặt hàng lodate shopee
+    Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
+    Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
+    Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           110000
+    Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}                 ${ten_hh_KV}
+    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                              ${sku_hh_san}    ${ma_hh_KV}
+    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}     ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
+    Kiểm tra thông tin đơn hàng                                     ${ma_dh}
+    #
+    Update trạng thái hóa đơn                                       ${ma_dh}           READY_TO_SHIP
+    Kiểm tra hóa đơn trong danh sách lỗi                            ${ma_dh}
+    ...                                                             ${ma_hh_KV}: chưa xác định Lô/date để tạo hóa đơn;
+    Đồng bộ lại hóa đơn lodate lỗi                                  ${ma_hd}            1
+    Chờ đến khi hóa đơn tạo thành công                              ${ma_dh}
+    Kiêm tra Status Value hóa đơn                                   ${ma_dh}            "StatusValue":"Đang xử lý"
+    Kiểm tra thông tin giao hàng                                    ${ma_dh}            1
+    #
+    Update order status thr API                                     ${shopee_shop}      ${ma_dh}    TO_CONFIRM_RECEIVE
+    Cập nhật trạng thái logistic                                    ${ma_dh}            LOGISTICS_READY
+    Call shopee webhook create order                                ${ma_dh}            TO_CONFIRM_RECEIVE
+    Kiêm tra Status Value hóa đơn                                   ${ma_dh}            "StatusValue":"Đang xử lý"
+    Kiểm tra thông tin giao hàng                                    ${ma_dh}            2
+    #
+    Update order status thr API                                     ${shopee_shop}      ${ma_dh}           CANCELLED
+    Cập nhật trạng thái logistic                                    ${ma_dh}            LOGISTICS_DELIVERY_FAILED
+    Call shopee webhook create order                                ${ma_dh}            CANCELLED
+    Kiêm tra Status Value hóa đơn                                   ${ma_dh}            "StatusValue":"Hoàn thành"
+    Kiểm tra thông tin giao hàng                                    ${ma_dh}            5     #Đã chuyển hoàn
+    Kiểm tra thông tin hóa đơn                                      ${ma_dh}
+
 [Shopee] Tạo đơn đặt hàng và hóa đơn trên sàn Shopee với hàng Imei
     [Tags]     KOL-1680    shopee   smoke   dev   system   api   order
     Lấy thông tin cấu hình thiết lập                                shopee
     Bật/Tắt đồng bộ đơn hàng                                        shopee
     Tạo biến hàng hóa sàn và KV                                     SP9555559057                    KOL1680SHOPEEiMEI    KOL-1680 Tạo đơn đặt hàng IMEI shopee 47sfe
     Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
-    Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      2
+    Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
     Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           90000
     Kiểm tra hàng hóa imei KV đã được tạo                        ${ma_hh_KV}                 ${ten_hh_KV}
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                              ${sku_hh_san}    ${ma_hh_KV}
@@ -131,6 +170,41 @@ ${SUITE_DOCUMENTATION}    ...     Key: 1, Value: "Chờ xử lý"               
     Kiểm tra thông tin giao hàng                                    ${ma_dh}                    3
     Kiểm tra thông tin hóa đơn                                      ${ma_dh}
 
+[Shopee] IMEI Tạo đơn khi Tắt tự động xác nhận vân đơn đã chuyển hoàn (trạng thái CANCELLED - LOGISTICS_DELIVERY_FAILED)
+    [Tags]     KOL-KOL-1685  shopee     dev   system   api   order
+    Lấy thông tin cấu hình thiết lập                                shopee
+    comment                                                         confirm_returning=${False}    Tắt xác nhận vận đơn chuyển hoàn
+    Bật/Tắt đồng bộ đơn hàng                                        shopee        confirm_returning=${False}
+    Tạo biến hàng hóa sàn và KV                                     SP9555559057                    KOL1680SHOPEEiMEI    KOL-1680 Tạo đơn đặt hàng IMEI shopee 47sfe
+    Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
+    Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
+    Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           110000
+    Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}                 ${ten_hh_KV}
+    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                              ${sku_hh_san}    ${ma_hh_KV}
+    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}     ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
+    Kiểm tra thông tin đơn hàng                                     ${ma_dh}
+    #
+    Update trạng thái hóa đơn                                       ${ma_dh}                    READY_TO_SHIP
+     Kiểm tra hóa đơn trong danh sách lỗi                            ${ma_dh}
+    ...                                                             ${ma_hh_KV}: chưa được chọn Serial/IMEI để tạo hóa đơn;
+    Đồng bộ lại hóa đơn lodate lỗi                                  ${ma_hd}                    1
+    Chờ đến khi hóa đơn tạo thành công                              ${ma_dh}
+    Kiêm tra Status Value hóa đơn                                   ${ma_dh}                    "StatusValue":"Đang xử lý"
+    Kiểm tra thông tin giao hàng                                    ${ma_dh}                    1
+    #
+    Update order status thr API                                     ${shopee_shop}              ${ma_dh}    TO_CONFIRM_RECEIVE
+    Cập nhật trạng thái logistic                                    ${ma_dh}                    LOGISTICS_READY
+    Call shopee webhook create order                                ${ma_dh}                    TO_CONFIRM_RECEIVE
+    Kiêm tra Status Value hóa đơn                                   ${ma_dh}                    "StatusValue":"Đang xử lý"
+    Kiểm tra thông tin giao hàng                                    ${ma_dh}                    2
+    #
+    Update order status thr API                                     ${shopee_shop}              ${ma_dh}           CANCELLED
+    Cập nhật trạng thái logistic                                    ${ma_dh}                    LOGISTICS_DELIVERY_FAILED
+    Call shopee webhook create order                                ${ma_dh}                    CANCELLED
+    Kiêm tra Status Value hóa đơn                                   ${ma_dh}                    "StatusValue":"Hoàn thành"
+    Kiểm tra thông tin giao hàng                                    ${ma_dh}                    5     #Đã chuyển hoàn
+    Kiểm tra thông tin hóa đơn                                      ${ma_dh}
 *** Keywords ***
 Kiểm tra hàng hóa imei KV đã được tạo
     [Arguments]     ${ma_hh}    ${ten_hh}   ${nhom_hh}=auto_test    ${gia_ban}=66000
