@@ -1215,7 +1215,7 @@ Chọn số lượng lô cho hóa đơn
     [Arguments]     ${ma_hd_kv}     ${so_luong}
     ${response}     Lấy danh sách hóa đơn lỗi   ${ma_hd_kv}
     ${feejson_stt}    run keyword and return status     should contain      ${response.text}    "FeeJson":"{\\"FeeList\\":
-    ${response}    run keyword if      '${feejson_stt}'=='True'     Fix object FeeJson với đơn hàng shopee lỗi    ${response}
+#    ${response}    run keyword if      '${feejson_stt}'=='True'     Fix object FeeJson với đơn hàng shopee lỗi    ${response}
     log    ${response}
     ${json}=      evaluate        json.loads('''${response.text}''')    json
     log    ${json}
