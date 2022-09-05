@@ -1613,3 +1613,12 @@ Lấy danh sách đơn hàng lỗi
     Log    ${response.text}
     log    ${response.status_code}
     Should Be Equal As Strings    ${response.status_code}    200
+
+Tìm kiếm đơn hàng trong danh sách đặt hàng
+    [Arguments]    ${ma_dh_kv}
+    ${headers}          Create Dictionary    Authorization=${bearertoken}     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    Create Session      API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=        Get Request    API    /orders?format=json&Includes=Branch&Includes=Customer&Includes=Payments&Includes=Seller&Includes=User&Includes=InvoiceOrderSurcharges&Includes=DeliveryInfoes&Includes=DeliveryPackages&ForSummaryRow=true&ForManageScreen=true&Includes=SaleChannel&Includes=Invoices&Includes=OrderPromotions&Includes=InvoiceWarranties&UsingTotalApi=false&%24inlinecount=allpages&CodeKey=${ma_dh_kv}&DescriptionKey=&DescriptionProductKey=&ProductCodeKey=&ProductNameKey=&CustomerKey=&UserNameKey=&UserNameCreatedKey=&InvoiceCode=&DeliveryCode=&ExpectedDeliveryFilterType=alltime&ListStatus=%5B1%2C5%2C2%2C3%5D&%24top=10&%24filter=(BranchId+eq+2911+and+PurchaseDate+eq+%27month%27+and+PurchaseDate+eq+%27month%27)
+    Log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
