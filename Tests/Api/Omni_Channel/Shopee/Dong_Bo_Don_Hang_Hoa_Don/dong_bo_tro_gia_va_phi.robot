@@ -4,12 +4,12 @@ Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Suite Setup        Login qua API
 
 *** Variables ***
-${SUITE_DOCUMENTATION}    ...     Key: 1, Value: "Chờ xử lý"                           Key: 6, Value: "Đã hủy"
-                    ...    Key: 7, Value: "Đang lấy hàng",                      Key: 3, Value: "Giao thành công"
-                    ...    Key: 8, Value: "Chờ lấy lại"                         Key: 11, Value: "Chờ chuyển hoàn"
-                    ...    Key: 9, Value: "Đã lấy hàng"                         Key: 4, Value: "Đang chuyển hoàn"
-                    ...    Key: 2, Value: "Đang giao hàng"                      Key: 12, Value: "Chờ chuyển hoàn lại"
-                    ...    Key: 10, Value: "Chờ giao lại"                       Key: 5, Value: "Đã chuyển hoàn"
+${SUITE_DOCUMENTATION}      ...    Key: 1, Value: "Chờ xử lý"                           Key: 6, Value: "Đã hủy"
+                            ...    Key: 7, Value: "Đang lấy hàng",                      Key: 3, Value: "Giao thành công"
+                            ...    Key: 8, Value: "Chờ lấy lại"                         Key: 11, Value: "Chờ chuyển hoàn"
+                            ...    Key: 9, Value: "Đã lấy hàng"                         Key: 4, Value: "Đang chuyển hoàn"
+                            ...    Key: 2, Value: "Đang giao hàng"                      Key: 12, Value: "Chờ chuyển hoàn lại"
+                            ...    Key: 10, Value: "Chờ giao lại"                       Key: 5, Value: "Đã chuyển hoàn"
 *** Test Cases ***
 [Shopee] Đồng bộ trợ giá shopee hoàn lại khi trả hàng
 #    [Tags]    omni       KOL-3747    shopee    system    dev   price

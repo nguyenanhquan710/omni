@@ -1213,12 +1213,10 @@ Lấy danh sách hóa đơn lỗi
 
 Chọn số lượng lô cho hóa đơn
     [Arguments]     ${ma_hd_kv}     ${so_luong}
-    ${response}     Lấy danh sách hóa đơn lỗi   ${ma_hd_kv}
-    ${feejson_stt}    run keyword and return status     should contain      ${response.text}    "FeeJson":"{\\"FeeList\\":
-#    ${response}    run keyword if      '${feejson_stt}'=='True'     Fix object FeeJson với đơn hàng shopee lỗi    ${response}
-    log    ${response}
-    ${json}=      evaluate        json.loads('''${response.text}''')    json
-    log    ${json}
+    ${response}         Lấy danh sách hóa đơn lỗi   ${ma_hd_kv}
+    ${feejson_stt}      run keyword and return status     should contain      ${response.text}    "FeeJson":"{\\"FeeList\\":
+    ${json}             run keyword if      '${feejson_stt}'=='True'     Sửa feejson trong hóa đơn lỗi    ${response}
+    ...                 ELSE                evaluate        json.loads('''${response.text}''')    json
     ${batch}    create dictionary
     ...     Checked=${True}
     ...     Quantity=${so_luong}
@@ -1232,17 +1230,16 @@ Chọn số lượng lô cho hóa đơn
     log     ${new_json}
     [Return]    ${new_json}
 
-Fix object FeeJson với đơn hàng shopee lỗi
+Sửa feejson trong hóa đơn lỗi
     [Arguments]     ${json_resp}
     ${json}   Delete Object From Json      ${json_resp.json()}	    $..FeeJson
-    ${fee_json}    catenate       ${json_resp.json()['Data'][0]['DeliveryDetail']['FeeJson']}
-    log     ${fee_json}
+    ${json}   Convert JSON To String       ${json}
+    ${json}   replace string       ${json}   \\n     ${SPACE}
+    ${json}   Evaluate        json.loads('''${json}''')    json
+    ${fee_json}    catenate    ${json_resp.json()['Data'][0]['DeliveryDetail']['FeeJson']}
     ${batch}    create dictionary
     ...     FeeJson=${fee_json}
-    log    ${batch}
-    add object to json      ${json}     $..DeliveryDetail    ${batch}
-    ${json}     evaluate    json.dumps(${json})    json
-    log     ${json}
+    ${json}     add object to json      ${json}     $..DeliveryDetail    ${batch}
     [Return]     ${json}
 
 Đồng bộ lại hóa đơn imei lỗi
