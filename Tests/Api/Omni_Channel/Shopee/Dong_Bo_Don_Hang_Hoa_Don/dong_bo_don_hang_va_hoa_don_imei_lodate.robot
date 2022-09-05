@@ -92,7 +92,7 @@ ${SUITE_DOCUMENTATION}    ...     Key: 1, Value: "Chờ xử lý"               
     Kiểm tra thông tin hóa đơn                                      ${ma_dh}
 
 [Shopee] LODATE Tạo đơn khi Tắt tự động xác nhận vân đơn đã chuyển hoàn (trạng thái CANCELLED - LOGISTICS_DELIVERY_FAILED)
-    [Tags]     KOL-KOL-1681  shopee     dev   system   api   order
+    [Tags]     KOL-KOL-1685  shopee     dev   system   api   order
     Lấy thông tin cấu hình thiết lập                                shopee
     comment                                                         confirm_returning=${False}    Tắt xác nhận vận đơn chuyển hoàn
     Bật/Tắt đồng bộ đơn hàng                                        shopee        confirm_returning=${False}
@@ -171,7 +171,7 @@ ${SUITE_DOCUMENTATION}    ...     Key: 1, Value: "Chờ xử lý"               
     Kiểm tra thông tin hóa đơn                                      ${ma_dh}
 
 [Shopee] IMEI Tạo đơn khi Tắt tự động xác nhận vân đơn đã chuyển hoàn (trạng thái CANCELLED - LOGISTICS_DELIVERY_FAILED)
-    [Tags]     KOL-KOL-1685  shopee     dev   system   api   order
+    [Tags]     KOL-KOL-1681  shopee     dev   system   api   order
     Lấy thông tin cấu hình thiết lập                                shopee
     comment                                                         confirm_returning=${False}    Tắt xác nhận vận đơn chuyển hoàn
     Bật/Tắt đồng bộ đơn hàng                                        shopee        confirm_returning=${False}
