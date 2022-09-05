@@ -84,6 +84,7 @@ Test Setup            Check test run condition
     Tạo đơn đặt hàng trên sàn Tiki                                          ${tiki_shop}                            ${list_SKU_sp_tren_san_1}       ${list_ten_sp_tren_san_1}
                                                                             ...    ${list_gia_sp_1}                 ${list_so_luong_sp_1}
     Chờ đến khi đơn hàng tạo thành công                                     ${ma_dh_kv}
+    Kiểm tra thông tin đơn hàng                                             ${ma_dh}
     Chuyển trạng thái đơn hàng                                              ${get_ma_dh_tiki}                       queueing
     Chuyển trạng thái đơn hàng                                              ${get_ma_dh_tiki}                       canceled
     Đi đến trang 'đặt hàng'

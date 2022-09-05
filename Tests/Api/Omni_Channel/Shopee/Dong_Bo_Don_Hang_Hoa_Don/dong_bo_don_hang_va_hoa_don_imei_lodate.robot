@@ -92,7 +92,7 @@ ${SUITE_DOCUMENTATION}    ...     Key: 1, Value: "Chờ xử lý"               
     Kiểm tra thông tin hóa đơn                                      ${ma_dh}
 
 [Shopee] Tạo đơn đặt hàng và hóa đơn trên sàn Shopee với hàng Imei
-    [Arguments]     KOL-1680    shopee   smoke   dev   system   api   order
+    [Tags]     KOL-1680    shopee   smoke   dev   system   api   order
     Lấy thông tin cấu hình thiết lập                                shopee
     Bật/Tắt đồng bộ đơn hàng                                        shopee
     Tạo biến hàng hóa sàn và KV                                     SP9555559057                    KOL1680SHOPEEiMEI    KOL-1680 Tạo đơn đặt hàng IMEI shopee 47sfe
