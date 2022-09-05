@@ -714,7 +714,6 @@ Xóa mapping HH Shopee bằng sản phẩm trên sàn
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    200
 
-
 Chọn bảng giá đồng bộ theo chi nhánh shopee
     [Documentation]
     [Arguments]     ${shopee_shop}    ${ten_chi_nhanh}     ${ten_bang_gia}

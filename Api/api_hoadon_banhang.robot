@@ -1214,7 +1214,9 @@ Lấy danh sách hóa đơn lỗi
 Chọn số lượng lô cho hóa đơn
     [Arguments]     ${ma_hd_kv}     ${so_luong}
     ${response}     Lấy danh sách hóa đơn lỗi   ${ma_hd_kv}
-#    ${json}=	Delete Object From Json	    ${response.json()}	$..FeeJson
+    ${feejson_stt}    run keyword and return status     should contain      ${response.text}    "FeeJson":"{\\"FeeList\\":
+#    ${response}    run keyword if      '${feejson_stt}'=='True'     Fix object FeeJson với đơn hàng shopee lỗi    ${response}
+    log    ${response}
     ${json}=      evaluate        json.loads('''${response.text}''')    json
     log    ${json}
     ${batch}    create dictionary
@@ -1229,6 +1231,19 @@ Chọn số lượng lô cho hóa đơn
     ${new_json}   evaluate        json.dumps(${new_json[0]})         json
     log     ${new_json}
     [Return]    ${new_json}
+
+Fix object FeeJson với đơn hàng shopee lỗi
+    [Arguments]     ${json_resp}
+    ${json}   Delete Object From Json      ${json_resp.json()}	    $..FeeJson
+    ${fee_json}    catenate       ${json_resp.json()['Data'][0]['DeliveryDetail']['FeeJson']}
+    log     ${fee_json}
+    ${batch}    create dictionary
+    ...     FeeJson=${fee_json}
+    log    ${batch}
+    add object to json      ${json}     $..DeliveryDetail    ${batch}
+    ${json}     evaluate    json.dumps(${json})    json
+    log     ${json}
+    [Return]     ${json}
 
 Đồng bộ lại hóa đơn imei lỗi
     [Arguments]    ${ma_hd_kv}
