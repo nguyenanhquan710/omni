@@ -92,12 +92,12 @@ ${SUITE_DOCUMENTATION}    ...     Key: 1, Value: "Chờ xử lý"               
     Kiểm tra thông tin hóa đơn                                      ${ma_dh}
 
 [Shopee] LODATE Tạo đơn khi Tắt tự động xác nhận vân đơn đã chuyển hoàn (trạng thái CANCELLED - LOGISTICS_DELIVERY_FAILED)
-    [Tags]     KOL-KOL-1685  shopee     dev   system   api   order
+    [Tags]     KOL-1685  shopee     dev   system   api   order
     Lấy thông tin cấu hình thiết lập                                shopee
-    comment                                                         confirm_returning=${False}    Tắt xác nhận vận đơn chuyển hoàn
+    # confirm_returning=${False}    Tắt xác nhận vận đơn chuyển hoàn
     Bật/Tắt đồng bộ đơn hàng                                        shopee        confirm_returning=${False}
     Lấy thông tin cấu hình thiết lập                                shopee
-    comment    Bật tự động chọn lodate khi tạo hóa đơn đối với hàng lodate    auto_sync_batch_expire=${False}
+    # Bật tự động chọn lodate khi tạo hóa đơn đối với hàng lodate    auto_sync_batch_expire=${False}
     Bật/Tắt đồng bộ đơn hàng                                        shopee       auto_sync_batch_expire=${False}
     Tạo biến hàng hóa sàn và KV                                     lodateCreateOder457                    KOL1689dhhrlwleuufshopee    KOL-1689 Tạo đơn đặt hàng lodate shopee
     Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
