@@ -14,7 +14,7 @@ ${SUITE_DOCUMENTATION}    ...     Key: 1, Value: "Chờ xử lý"               
 [Shopee] Tạo hoá đơn với hàng lodate thành công khi bật chức năng tự động chọn hàng lô date
     [Tags]      KOL-1689   shopee   smoke   dev   system   api   order
     Lấy thông tin cấu hình thiết lập                                shopee
-    comment    Bật tự động chọn lodate khi tạo hóa đơn đối với hàng lodate    auto_sync_batch_expire=${True}
+    # Bật tự động chọn lodate khi tạo hóa đơn đối với hàng lodate    auto_sync_batch_expire=${True}
     Bật/Tắt đồng bộ đơn hàng                                        shopee                      auto_sync_batch_expire=${True}
     Tạo biến hàng hóa sàn và KV                                     lodateCreateOder457         KOL1689dhhrlwleuufshopee    KOL-1689 Tạo đơn đặt hàng lodate shopee
     Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
@@ -53,7 +53,7 @@ ${SUITE_DOCUMENTATION}    ...     Key: 1, Value: "Chờ xử lý"               
     [Documentation]     Dùng được chung sản phẩm với TC KOL-1689
     [Tags]      KOL-1689   shopee   smoke   dev   system   api   order
     Lấy thông tin cấu hình thiết lập                                shopee
-    comment    Bật tự động chọn lodate khi tạo hóa đơn đối với hàng lodate    auto_sync_batch_expire=${False}
+    # Bật tự động chọn lodate khi tạo hóa đơn đối với hàng lodate    auto_sync_batch_expire=${False}
     Bật/Tắt đồng bộ đơn hàng                                        shopee       auto_sync_batch_expire=${False}
     Tạo biến hàng hóa sàn và KV                                     lodateCreateOder457                    KOL1689dhhrlwleuufshopee    KOL-1689 Tạo đơn đặt hàng lodate shopee
     Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
@@ -171,9 +171,9 @@ ${SUITE_DOCUMENTATION}    ...     Key: 1, Value: "Chờ xử lý"               
     Kiểm tra thông tin hóa đơn                                      ${ma_dh}
 
 [Shopee] IMEI Tạo đơn khi Tắt tự động xác nhận vân đơn đã chuyển hoàn (trạng thái CANCELLED - LOGISTICS_DELIVERY_FAILED)
-    [Tags]     KOL-KOL-1681  shopee     dev   system   api   order
+    [Tags]     KOL-1681  shopee     dev   system   api   order
     Lấy thông tin cấu hình thiết lập                                shopee
-    comment                                                         confirm_returning=${False}    Tắt xác nhận vận đơn chuyển hoàn
+    # confirm_returning=${False}    Tắt xác nhận vận đơn chuyển hoàn
     Bật/Tắt đồng bộ đơn hàng                                        shopee        confirm_returning=${False}
     Tạo biến hàng hóa sàn và KV                                     SP9555559057                    KOL1680SHOPEEiMEI    KOL-1680 Tạo đơn đặt hàng IMEI shopee 47sfe
     Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}

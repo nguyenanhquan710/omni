@@ -65,21 +65,6 @@ Suite Setup        Login qua API
     Bật/Tắt đồng bộ đơn hàng                                        shopee    is_sync_order=${True}    sync_order_formula_type=1     sync_order_formula=-1
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
 *** Keywords ***
-Tính số lượng tồn mới
-    [Arguments]     ${ma_sp_kv}
-    ${ton_kho}    Lấy thông tin tồn kho hh KV qua API    ${ma_sp_kv}
-    ${dat_hang}    Lấy thông tin khách hàng đặt qua API    ${ma_sp_kv}
-    ${ton_moi}     evaluate     ${ton_kho}+${dat_hang}+2
-    ${ton_moi}    set test variable     ${ton_moi}
-
-Kiểm tra đơn hàng trong danh sách lỗi
-    [Arguments]    ${ma_dh_kv}     @{check_msg}
-    wait until keyword succeeds    ${retry}x     ${retry_interval}     Kiểm tra danh sách đơn lỗi   ${ma_dh_kv}      ${response.text}      @{check_msg}
-
-Kiểm tra danh sách đơn lỗi
-    [Arguments]    ${ma_dh_kv}     @{check_msg}
-    ${response}     Lấy danh sách đơn hàng lỗi
-    should contain      ${response.text}      ${ma_dh_kv}      @{check_msg}
 
 Kiểm tra chưa có liên kết hh đối với sp trên sàn
     [Arguments]    ${sku_sp_san}
@@ -116,22 +101,6 @@ Kiểm tra thông tin hóa đơn
 Kiểm tra thông tin giao hàng
     [Arguments]      ${ma_dh}     ${expect_key}    @{msg_check}
     wait until keyword succeeds     ${retry}x    ${retry_interval}    Kiểm tra trạng thái giao trong thông tin giao hàng    ${ma_dh}     ${expect_key}     @{msg_check}
-
-Update trạng thái hóa đơn
-    [Arguments]      ${ma_dh}    ${status}
-    Update order status thr API                                     ${shopee_shop}   ${ma_dh}    ${status}
-    Call shopee webhook create order                                ${ma_dh}           ${status}
-
-Kiêm tra Status Value hóa đơn
-    [Arguments]     ${ma_hoa_don}     @{msg}
-    ${retry_1}    evaluate     ${retry}-1
-    FOR     ${i}    IN RANGE     ${retry}
-        ${resp}    Lấy thông tin hóa đơn   ${ma_hoa_don}
-         ${check}    run keyword and return status      should contains     ${resp.text}     @{msg}
-        exit for loop if     ${check}
-        run keyword if     '${check}'=='False'    sleep     ${retry_interval}
-        run keyword if     '${i}'=='${retry_1}'    FAIL     sai Status Value
-   END
 
 Chờ đến khi hóa đơn tạo thành công
     [Arguments]     ${ma_hoa_don}
