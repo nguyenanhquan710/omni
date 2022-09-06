@@ -2,7 +2,6 @@
 Resource    ../../../../../Api/import.robot
 Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Suite Setup        Login qua API
-Test Teardown      Teardown cho tạo hóa đơn    ${ma_hd}     ${ma_dh}
 
 *** Variables ***
 ${SUITE_DOCUMENTATION}      ...    Key: 1, Value: "Chờ xử lý"                           Key: 6, Value: "Đã hủy"
@@ -92,11 +91,6 @@ ${SUITE_DOCUMENTATION}      ...    Key: 1, Value: "Chờ xử lý"              
                                                                     ...      "ServiceFee\\",\\"Value\\":2000      "SellerTransactionFee\\",\\"Value\\":2000
                                                                     ...      "TotalPrice":0
 *** Keywords ***
-Teardown cho tạo hóa đơn
-    [Arguments]     ${ma_hd}     ${ma_dh}
-    run keyword and ignore error     delete invoice by invoice code      ${ma_hd}
-    run keyword and ignore error    Hủy đơn đặt hàng trên sàn shopee     ${ma_dh}
-
 Tạo đơn đặt hàng có phí sàn thu shopee
     [Arguments]    ${input_shop_shopee}     ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}     ${service_fee}=0    ${seller_transaction_fee}=0
     ...     ${commission_fee}=0     ${final_shipping_fee}=0    ${buyer_paid_shipping_fee}=0

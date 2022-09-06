@@ -2,7 +2,7 @@
 Resource    ../../../../../Api/import.robot
 Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Suite Setup        Login qua API
-Test Teardown      run keyword and ignore error     Hủy đơn đặt hàng trên sàn shopee     ${ma_dh}
+
 *** Variables ***
 *** Test Cases ***
 [Shopee] Đồng bộ đơn hàng theo option tạo hôm nay
@@ -70,16 +70,6 @@ Test Teardown      run keyword and ignore error     Hủy đơn đặt hàng tr�
     Kiểm tra thông tin đơn hàng                                     ${ma_dh}
 
 *** Keywords ***
-Hủy đơn đặt hàng trên sàn shopee
-    [Arguments]      ${ma_dh}
-    Update order status cancelled Shopee thr API                    ${shopee_shop}      ${ma_dh}    CANCELLED
-    Call shopee webhook create order                                ${ma_dh}            CANCELLED
-    Kiểm tra đơn hàng shopee ở tab đã hủy                           ${ma_dh}
-
-Kiểm tra đơn hàng shopee ở tab đã hủy
-    [Arguments]     ${ma_dh}
-    wait until keyword succeeds     ${retry}x    ${retry_interval}    Kiểm tra đơn hàng ở tab đã hủy    ${ma_dh}
-
 Kiểm tra thông tin đơn hàng
     [Documentation]     Keyword đi kèm tạo đơn đặt hàng, phải tạo các biến kiểm tra cho toàn TC trước khi sử dụng key
     [Arguments]     ${ma_dh}
