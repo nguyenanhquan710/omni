@@ -12,7 +12,7 @@ ${SUITE_DOCUMENTATION}    ...     Key: 1, Value: "Chờ xử lý"               
                     ...    Key: 10, Value: "Chờ giao lại"                       Key: 5, Value: "Đã chuyển hoàn"
 *** Test Cases ***
 [Shopee] Tạo hoá đơn với hàng lodate thành công khi bật chức năng tự động chọn hàng lô date
-    [Tags]      KOL-1689   shopee   smoke   dev   system   api   order
+    [Tags]      KOL-1689   shopee   system   dev   system   api   order
     Lấy thông tin cấu hình thiết lập                                shopee
     # Bật tự động chọn lodate khi tạo hóa đơn đối với hàng lodate    auto_sync_batch_expire=${True}
     Bật/Tắt đồng bộ đơn hàng                                        shopee                      auto_sync_batch_expire=${True}
@@ -51,13 +51,13 @@ ${SUITE_DOCUMENTATION}    ...     Key: 1, Value: "Chờ xử lý"               
 
 [Shopee] Tạo hoá đơn với hàng lodate thành công khi Tắt chức năng tự động chọn hàng lô date
     [Documentation]     Dùng được chung sản phẩm với TC KOL-1689
-    [Tags]      KOL-1689   shopee   smoke   dev   system   api   order
+    [Tags]      KOL-1688  shopee   system   dev   system   api   order
     Lấy thông tin cấu hình thiết lập                                shopee
     # Bật tự động chọn lodate khi tạo hóa đơn đối với hàng lodate    auto_sync_batch_expire=${False}
     Bật/Tắt đồng bộ đơn hàng                                        shopee       auto_sync_batch_expire=${False}
     Tạo biến hàng hóa sàn và KV                                     lodateCreateOder457                    KOL1689dhhrlwleuufshopee    KOL-1689 Tạo đơn đặt hàng lodate shopee
     Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
-    Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      2
+    Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
     Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           87000
     Kiểm tra hàng hóa lodate KV đã được tạo                         ${ma_hh_KV}                 ${ten_hh_KV}
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                              ${sku_hh_san}    ${ma_hh_KV}
