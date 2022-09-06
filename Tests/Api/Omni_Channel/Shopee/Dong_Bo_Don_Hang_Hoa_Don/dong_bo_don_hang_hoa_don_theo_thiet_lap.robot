@@ -2,28 +2,29 @@
 Resource    ../../../../../Api/import.robot
 Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Suite Setup        Login qua API
-
+Test Teardown      run keyword and ignore error     Hủy đơn đặt hàng trên sàn shopee     ${ma_dh}
 *** Variables ***
 *** Test Cases ***
 [Shopee] Đồng bộ đơn hàng theo option tạo hôm nay
     [Tags]    KOL-7687   order   shopee   api   system    dev
-    Tạo biến hàng hóa sàn và KV                                     shopee10004l1     7690ithietERRORshopee     7690 shopee Đồng bộ cập nhật sau khi thiết lập
-    Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}     ${ten_hh_KV}
+    Tạo biến hàng hóa sàn và KV                                     shopee10004l1               7690ithietERRORshopee           7690 shopee Đồng bộ cập nhật sau khi thiết lập
+    Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}                 ${ten_hh_KV}
     Lấy thông tin cấu hình thiết lập                                shopee
-    Bật/Tắt đồng bộ đơn hàng                                        shopee    is_sync_order=${False}
+    Bật/Tắt đồng bộ đơn hàng                                        shopee                      is_sync_order=${False}
     Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
     Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
     Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           100000
     Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}                 ${ten_hh_KV}
-    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                              ${sku_hh_san}    ${ma_hh_KV}
-    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}     ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
-    Bật/Tắt đồng bộ đơn hàng                                        shopee    is_sync_order=${True}    sync_order_formula_type=1    sync_order_formula=0
+    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                              ${sku_hh_san}                   ${ma_hh_KV}
+    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}              ${list_sku_san_pham}            ${list_so_luong_san_pham}     ${list_gia_san_pham}
+    Bật/Tắt đồng bộ đơn hàng                                        shopee                      is_sync_order=${True}           sync_order_formula_type=1    sync_order_formula=0
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
+    Kiểm tra thông tin đơn hàng                                     ${ma_dh}
 
 [Shopee] Đồng bộ đơn hàng theo option tạo hoặc cập nhật kể từ hôm nay
     [Tags]    KOL-7689   order   shopee   api   system    dev
-    Tạo biến hàng hóa sàn và KV                                     shopee10004l1     7690ithietERRORshopee     7690 shopee Đồng bộ cập nhật sau khi thiết lập
-    Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}     ${ten_hh_KV}
+    Tạo biến hàng hóa sàn và KV                                     shopee10004l1               7690ithietERRORshopee       7690 shopee Đồng bộ cập nhật sau khi thiết lập
+    Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}                 ${ten_hh_KV}
     Lấy thông tin cấu hình thiết lập                                shopee
     Bật/Tắt đồng bộ đơn hàng                                        shopee    is_sync_order=${False}
     Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
@@ -31,94 +32,53 @@ Suite Setup        Login qua API
     Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           100000
     Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}                 ${ten_hh_KV}
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                              ${sku_hh_san}    ${ma_hh_KV}
-    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}     ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
-    Bật/Tắt đồng bộ đơn hàng                                        shopee    is_sync_order=${True}    sync_order_formula_type=2    sync_order_formula=0
+    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}              ${list_sku_san_pham}        ${list_so_luong_san_pham}       ${list_gia_san_pham}
+    Bật/Tắt đồng bộ đơn hàng                                        shopee                      is_sync_order=${True}       sync_order_formula_type=2       sync_order_formula=0
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
+    Kiểm tra thông tin đơn hàng                                     ${ma_dh}
 
 [Shopee] Đồng bộ đơn hàng theo option tạo hoặc cập nhật sau khi thiết lập
     [Tags]    KOL-7690   order   shopee   api   system    dev
-    Tạo biến hàng hóa sàn và KV                                     shopee10004l1     7690ithietERRORshopee     7690 shopee Đồng bộ cập nhật sau khi thiết lập
-    Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}     ${ten_hh_KV}
+    Tạo biến hàng hóa sàn và KV                                     shopee10004l1               7690ithietERRORshopee       7690 shopee Đồng bộ cập nhật sau khi thiết lập
+    Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}                 ${ten_hh_KV}
     Lấy thông tin cấu hình thiết lập                                shopee
-    Bật/Tắt đồng bộ đơn hàng                                        shopee    is_sync_order=${False}
+    Bật/Tắt đồng bộ đơn hàng                                        shopee                      is_sync_order=${False}
     Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
     Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
     Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           100000
     Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}                 ${ten_hh_KV}
-    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                              ${sku_hh_san}    ${ma_hh_KV}
-    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}     ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
-    Bật/Tắt đồng bộ đơn hàng                                        shopee    is_sync_order=${True}    sync_order_formula_type=2     sync_order_formula=-1
+    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                              ${sku_hh_san}               ${ma_hh_KV}
+    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}              ${list_sku_san_pham}        ${list_so_luong_san_pham}     ${list_gia_san_pham}
+    Bật/Tắt đồng bộ đơn hàng                                        shopee                      is_sync_order=${True}       sync_order_formula_type=2     sync_order_formula=-1
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
+    Kiểm tra thông tin đơn hàng                                     ${ma_dh}
 
 [Shopee] Đồng bộ đơn hàng theo option tạo sau khi thiết lập
     [Tags]    KOL-7688   order   shopee   api   system    dev
-    Tạo biến hàng hóa sàn và KV                                     shopee10004l1     7690ithietERRORshopee     7690 shopee Đồng bộ cập nhật sau khi thiết lập
-    Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}     ${ten_hh_KV}
+    Tạo biến hàng hóa sàn và KV                                     shopee10004l1       7690ithietERRORshopee       7690 shopee Đồng bộ cập nhật sau khi thiết lập
+    Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}         ${ten_hh_KV}
     Lấy thông tin cấu hình thiết lập                                shopee
-    Bật/Tắt đồng bộ đơn hàng                                        shopee    is_sync_order=${False}
+    Bật/Tắt đồng bộ đơn hàng                                        shopee              is_sync_order=${False}
     Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
     Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
     Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           100000
     Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}                 ${ten_hh_KV}
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                              ${sku_hh_san}    ${ma_hh_KV}
-    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}     ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
-    Bật/Tắt đồng bộ đơn hàng                                        shopee    is_sync_order=${True}    sync_order_formula_type=1     sync_order_formula=-1
+    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}              ${list_sku_san_pham}            ${list_so_luong_san_pham}     ${list_gia_san_pham}
+    Bật/Tắt đồng bộ đơn hàng                                        shopee                      is_sync_order=${True}           sync_order_formula_type=1     sync_order_formula=-1
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
+    Kiểm tra thông tin đơn hàng                                     ${ma_dh}
+
 *** Keywords ***
-
-Kiểm tra chưa có liên kết hh đối với sp trên sàn
-    [Arguments]    ${sku_sp_san}
-    ${res}    API GET thông tin hàng hóa trên sàn Shopee           ${shopee_shop}       ${sku_sp_san}
-    ${check}    run keyword and return status      should contain               ${res.text}         KvProductSku":""
-    run keyword if    '${check}'=='False'     Xóa mapping HH shopee bằng sản phẩm trên sàn     ${shopee_shop}    ${sku_sp_san}
-
 Hủy đơn đặt hàng trên sàn shopee
     [Arguments]      ${ma_dh}
     Update order status cancelled Shopee thr API                    ${shopee_shop}      ${ma_dh}    CANCELLED
     Call shopee webhook create order                                ${ma_dh}            CANCELLED
     Kiểm tra đơn hàng shopee ở tab đã hủy                           ${ma_dh}
 
-Kiểm tra thông tin hóa đơn
-    [Documentation]     Keyword đi kèm tạo đơn đặt hàng, phải tạo các biến kiểm tra cho toàn TC trước khi sử dụng key
-    [Arguments]     ${ma_hoa_don}
-    ${resp}    Lấy thông tin hóa đơn    ${ma_hoa_don}
-    #check thông tin kh
-    should be equal as strings      ${resp.json()['Customer']['Name']}                              ${ten_kh}
-    should be equal as strings      ${resp.json()['Customer']['ContactNumber']}                     ${dien_thoai}
-    should be equal as strings      ${resp.json()['Customer']['Address']}                           ${dia_chi}_${phuong_xa}
-    # check OrderDetails
-    should be equal as strings      ${resp.json()['InvoiceDetails'][0]['Quantity']}                      ${list_so_luong_san_pham}[0]
-    should be equal as numbers      ${resp.json()['InvoiceDetails'][0]['Price']}                         ${list_gia_san_pham}[0]
-    should be equal as strings      ${resp.json()['InvoiceDetails'][0]['ProductCode']}                   ${ma_hh_KV}
-    should be equal as strings      ${resp.json()['InvoiceDetails'][0]['ProductName']}                   ${ten_hh_KV}
-    ${SubTotal}    evaluate         ${list_gia_san_pham}[0]*${list_so_luong_san_pham}[0]
-    should be equal as numbers      ${resp.json()['InvoiceDetails'][0]['SubTotal']}                         ${SubTotal}
-    #check DeliveryDetail
-    should be equal as strings      ${resp.json()['InvoiceDelivery']['Receiver']}                    ${ten_kh}
-    should be equal as strings      ${resp.json()['InvoiceDelivery']['Address']}                     ${dia_chi}_${phuong_xa}
-    should be equal as strings      ${resp.json()['InvoiceDelivery']['ContactNumber']}               ${dien_thoai}
-
-Kiểm tra thông tin giao hàng
-    [Arguments]      ${ma_dh}     ${expect_key}    @{msg_check}
-    wait until keyword succeeds     ${retry}x    ${retry_interval}    Kiểm tra trạng thái giao trong thông tin giao hàng    ${ma_dh}     ${expect_key}     @{msg_check}
-
-Chờ đến khi hóa đơn tạo thành công
-    [Arguments]     ${ma_hoa_don}
-    ${retry_1}    evaluate     ${retry}-1
-    FOR     ${i}    IN RANGE     ${retry}
-        ${check}    run keyword and return status     Get invoice id   ${ma_hoa_don}
-        exit for loop if     ${check}
-        run keyword if     '${check}'=='False'    sleep     ${retry_interval}
-        run keyword if     '${i}'=='${retry_1}'    FAIL    Không tạo được đơn '${ma_hoa_don}'
-   END
-
 Kiểm tra đơn hàng shopee ở tab đã hủy
     [Arguments]     ${ma_dh}
     wait until keyword succeeds     ${retry}x    ${retry_interval}    Kiểm tra đơn hàng ở tab đã hủy    ${ma_dh}
-
-Kiểm tra Lịch sử đồng bộ
-    [Arguments]     @{noi_dung}
-    run keyword and warn on failure     Kiểm tra nội dung đồng bộ trên lịch sử thao tác    @{noi_dung}
 
 Kiểm tra thông tin đơn hàng
     [Documentation]     Keyword đi kèm tạo đơn đặt hàng, phải tạo các biến kiểm tra cho toàn TC trước khi sử dụng key
@@ -199,11 +159,3 @@ Tạo đơn đặt hàng trên sàn shopee
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
     Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert order exist succeed    ${ma_dh_kv}
-
-Chuyển trạng thái hóa đơn
-    [Arguments]    ${shopee_shop}  ${input_ma_dh}  ${input_order_status}    ${logistics_status}
-    Update order status Shopee thr API              ${shopee_shop}   ${input_ma_dh}    ${input_order_status}   ${logistics_status}
-
-Thay đổi trạng thái hóa đơn
-    [Arguments]     ${shopee_shop}  ${input_ma_dh}  ${input_order_status}  ${logistics_status}
-    Update logistics status Shopee thr API          ${input_ma_dh}    ${input_order_status}  ${logistics_status}

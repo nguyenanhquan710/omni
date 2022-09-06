@@ -230,12 +230,6 @@ Kiểm tra danh sách đơn lỗi
     ${response}     Lấy danh sách đơn hàng lỗi
     should contain      ${response.text}      ${ma_dh_kv}      @{check_msg}
 
-Hủy đơn đặt hàng trên sàn shopee
-    [Arguments]      ${ma_dh}
-    Update order status cancelled Shopee thr API                    ${shopee_shop}      ${ma_dh}    CANCELLED
-    Call shopee webhook create order                                ${ma_dh}            CANCELLED
-    Kiểm tra đơn hàng shopee ở tab đã hủy                           ${ma_dh}
-
 Kiểm tra thông tin hóa đơn
     [Documentation]     Keyword đi kèm tạo đơn đặt hàng, phải tạo các biến kiểm tra cho toàn TC trước khi sử dụng key
     [Arguments]     ${ma_hoa_don}
@@ -285,14 +279,6 @@ Chờ đến khi hóa đơn tạo thành công
         run keyword if     '${check}'=='False'    sleep     ${retry_interval}
         run keyword if     '${i}'=='${retry_1}'    FAIL    Không tạo được đơn '${ma_hoa_don}'
    END
-
-Kiểm tra đơn hàng shopee ở tab đã hủy
-    [Arguments]     ${ma_dh}
-    wait until keyword succeeds     ${retry}x    ${retry_interval}    Kiểm tra đơn hàng ở tab đã hủy    ${ma_dh}
-
-Kiểm tra Lịch sử đồng bộ
-    [Arguments]     @{noi_dung}
-    run keyword and warn on failure     Kiểm tra nội dung đồng bộ trên lịch sử thao tác    @{noi_dung}
 
 Kiểm tra thông tin đơn hàng
     [Documentation]     Keyword đi kèm tạo đơn đặt hàng, phải tạo các biến kiểm tra cho toàn TC trước khi sử dụng key
@@ -373,11 +359,3 @@ Tạo đơn đặt hàng trên sàn shopee
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
     Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert order exist succeed    ${ma_dh_kv}
-
-Chuyển trạng thái hóa đơn
-    [Arguments]    ${shopee_shop}  ${input_ma_dh}  ${input_order_status}    ${logistics_status}
-    Update order status Shopee thr API              ${shopee_shop}   ${input_ma_dh}    ${input_order_status}   ${logistics_status}
-
-Thay đổi trạng thái hóa đơn
-    [Arguments]     ${shopee_shop}  ${input_ma_dh}  ${input_order_status}  ${logistics_status}
-    Update logistics status Shopee thr API          ${input_ma_dh}    ${input_order_status}  ${logistics_status}
