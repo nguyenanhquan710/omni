@@ -513,8 +513,9 @@ Post request and return body frm shipping api
 
 Lấy access token của sàn
     [Arguments]    ${ten_san_tmdt}
+    ${retailer_id}    Get RetailerID
     ${header}    Create Dictionary    email=nhat.dh@citigo.com.vn
-    ${params}    Create Dictionary    shopId=${${ten_san_tmdt}_api_shop_id}
+    ${params}    Create Dictionary    shopId=${${ten_san_tmdt}_api_shop_id}     retailerId=${retailer_id}
     Create Session    lolo    ${XTEAM_TOOL_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    RequestsLibrary.Get Request    lolo    /access-token    params=${params}    headers=${header}
     Log    ${resp1.text}

@@ -1257,7 +1257,9 @@ Sửa feejson trong hóa đơn lỗi
 Chọn 1 imei cho hóa đơn
     [Arguments]     ${ma_hd_kv}
     ${response}     Lấy danh sách hóa đơn lỗi   ${ma_hd_kv}
-    ${json}         evaluate        json.loads('''${response.text}''')    json
+    ${feejson_stt}      run keyword and return status     should contain      ${response.text}    "FeeJson":"{\\"FeeList\\":
+    ${json}             run keyword if      '${feejson_stt}'=='True'     Sửa feejson trong hóa đơn lỗi    ${response}
+    ...                 ELSE                evaluate        json.loads('''${response.text}''')    json
     ${imei}         catenate        ${response.json()['Data'][0]['InvoiceDetails'][0]['ProductSerials'][0]}
     ${imei_list}    create list     ${imei}
     ${imei_info}    create dictionary
