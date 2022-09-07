@@ -240,7 +240,7 @@ Kiểm tra chưa có liên kết hh đối với sp trên sàn
 
 Login qua API
     Get BearerToken as suite variable    admin
-    Lấy access token của sàn    tiki
+    run keyword and ignore error    Lấy access token của sàn    tiki
     ${channel_id}     Get tiki channel id thr API    ${tiki_shop}
     set suite variable    ${channel_id}     ${channel_id}
 
