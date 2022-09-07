@@ -51,24 +51,24 @@ ${ma_sp_kv}                 AUTOinventoryCaseTiki
        ...             Update mã hàng A1 thành B1 cũng trùng với hàng hóa trên sàn TIKI
        ...             Expected Result: Tự động xóa mapping hàng hóa A1 với hàng A1 và mapping với hàng A2 . Đồng bộ tồn kho lên sàn
     [Setup]     run keyword and ignore error      Cập nhật mã hàng hóa qua API                         TIKI1101       pro     KOL10286xlkhhTIKI
-    Tạo biến hàng hóa sàn và KV                                         SPKV020                 KOL10286xlkhhTIKI         KOL-110286 tiki đồng bộ tồn khi thay đổi sku
-                                                                        ...                     ten_bien_sku=sku_sp_1     ten_sp_san=ten_hh_san_1
-    Tạo biến hàng hóa sàn và KV                                         TIKI1101                KOL10286xlkhhTIKI           KOL-110286 tiki đồng bộ tồn khi thay đổi sku
-                                                                        ...                     ten_bien_sku=sku_sp_2     ten_sp_san=ten_hh_san_2
+    Tạo biến hàng hóa sàn và KV                                         SPKV020             KOL10286xlkhhTIKI         KOL-110286 tiki đồng bộ tồn khi thay đổi sku
+                                                                        ...                 ten_bien_sku=sku_sp_1     ten_sp_san=ten_hh_san_1
+    Tạo biến hàng hóa sàn và KV                                         TIKI1101            KOL10286xlkhhTIKI         KOL-110286 tiki đồng bộ tồn khi thay đổi sku
+                                                                        ...                 ten_bien_sku=sku_sp_2     ten_sp_san=ten_hh_san_2
     Kiểm tra hàng hóa KV đã được tạo                                    ${ma_hh_KV}         ${ten_hh_KV}
     Lấy thông tin cấu hình thiết lập                                    tiki
     Bật đồng bộ tồn                                                     tiki
     Lấy thông tin cấu hình thiết lập                                    tiki
     #Bật tự động xóa liên kết khi mã hàng thay đổi
-    Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi            tiki                    auto_delete_mapping_product=${True}
+    Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi            tiki                auto_delete_mapping_product=${True}
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                    ${sku_sp_1}
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                    ${sku_sp_2}
     # st1: Hàng hóa KV   đang liên kết với hàng hóa  trên sàn
-    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Tiki              ${sku_sp_1}             ${ma_hh_KV}
-    Kiểm tra hàng hóa đã mapping                                        ${sku_sp_1}             ${ma_hh_KV}
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Tiki              ${sku_sp_1}        ${ma_hh_KV}
+    Kiểm tra hàng hóa đã mapping                                        ${sku_sp_1}        ${ma_hh_KV}
     # Update mã hàng ${ma_hh_KV} thành ${sku_sp_2} trùng với hàng hóa trên sàn tiki
     Lấy thông tin cấu hình thiết lập                                    tiki
-    Tùy chỉnh đồng bộ mapping hàng hóa                                  tiki                    auto_mapping_product=${True}
+    Tùy chỉnh đồng bộ mapping hàng hóa                                  tiki                auto_mapping_product=${True}
     Cập nhật mã hàng hóa qua API                                        ${ma_hh_KV}         pro     ${sku_sp_2}     # SAU key này mã hh bị đổi từ  ${ma_hh_KV} -> ${sku_sp_2}
     # Tự động xóa mapping hàng hóa A1 với hàng C1, và mapping A1 với C1
     Kiểm tra hàng hóa đã tự động xóa mapping                            ${sku_sp_1}         ${sku_sp_2}
