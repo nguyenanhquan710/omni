@@ -52,45 +52,52 @@ Suite Setup        Login qua API
     [Teardown]     run keywords      Kiểm tra chưa có liên kết hh đối với sp trên sàn                ${sku_hh_san}
                          ...    AND      Hủy đơn đặt hàng trên sàn shopee     ${ma_dh}
 
-[Shopee] Tạo hoá đơn với hàng lodate thành công khi bật chức năng tự động chọn hàng lô date
-#    [Tags]      KOL-1690  shopee   smoke   dev   system   api   order
+[Shopee] Đồng bộ tất cả nhiều hóa đơn lỗi với hàng lodate
+    [Tags]      KOL-1690  shopee   smoke   dev   system   api   order
     Lấy thông tin cấu hình thiết lập                                shopee
     comment    Bật tự động chọn lodate khi tạo hóa đơn đối với hàng lodate    auto_sync_batch_expire=${False}
     Bật/Tắt đồng bộ đơn hàng                                        shopee       auto_sync_batch_expire=${False}
     Tạo biến hàng hóa sàn và KV                                     lodateCreateOder457                    KOL1689dhhrlwleuufshopee    KOL-1689 Tạo đơn đặt hàng lodate shopee
     Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
-    Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      2
+    Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
     Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           87000
     Kiểm tra hàng hóa lodate KV đã được tạo                         ${ma_hh_KV}                 ${ten_hh_KV}
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                              ${sku_hh_san}    ${ma_hh_KV}
-    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}     ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
+    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}              ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
     Kiểm tra thông tin đơn hàng                                     ${ma_dh}
-#    #########Kiểm tra Lịch sử đồng bộ
-    Update trạng thái hóa đơn                                       ${ma_dh}           READY_TO_SHIP
-    Đồng bộ lại hóa đơn lodate lỗi                                  ${ma_dh}
-    Chờ đến khi hóa đơn tạo thành công                              ${ma_dh}
-    Kiêm tra Status Value hóa đơn                                   ${ma_dh}     "StatusValue":"Đang xử lý"
-    Kiểm tra thông tin giao hàng                                    ${ma_dh}        1
-    #
-    Update trạng thái hóa đơn                                       ${ma_dh}           SHIPPED
-    Chờ đến khi hóa đơn tạo thành công                              ${ma_dh}
-    Kiêm tra Status Value hóa đơn                                   ${ma_dh}     "StatusValue":"Đang xử lý"
-    Kiểm tra thông tin giao hàng                                    ${ma_dh}        2
-    #
-    Update order status thr API                                     ${shopee_shop}   ${ma_dh}    TO_CONFIRM_RECEIVE
-    Cập nhật trạng thái logistic                                    ${ma_dh}     LOGISTICS_READY
-    Call shopee webhook create order                                ${ma_dh}           TO_CONFIRM_RECEIVE
-    Kiêm tra Status Value hóa đơn                                   ${ma_dh}     "StatusValue":"Đang xử lý"
-    Kiểm tra thông tin giao hàng                                    ${ma_dh}        2
-    #
-    Update order status thr API                                     ${shopee_shop}      ${ma_dh}           COMPLETED
-    Cập nhật trạng thái logistic                                    ${ma_dh}     LOGISTICS_DELIVERY_DONE
-    Call shopee webhook create order                                ${ma_dh}           COMPLETED
-    Kiêm tra Status Value hóa đơn                                   ${ma_dh}     "StatusValue":"Đang xử lý"
-    Kiểm tra thông tin giao hàng                                    ${ma_dh}        3
-    Kiểm tra thông tin hóa đơn                                      ${ma_dh
+#    tạo hóa đơn 1
+    Update trạng thái hóa đơn                                       ${ma_dh}                    READY_TO_SHIP
+    Kiểm tra hóa đơn trong danh sách lỗi                            ${ma_dh}
+    ...                                                             ${ma_hh_KV}: chưa xác định Lô/date để tạo hóa đơn;
+    Tạo mã hoá đơn theo mã đơn hàng                                 ${ma_dh}                    hoa_don_1
+    # Tạo hóa đơn 2
+    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}              ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
+    Kiểm tra thông tin đơn hàng                                     ${ma_dh}
+    Update trạng thái hóa đơn                                       ${ma_dh}                    READY_TO_SHIP
+    Kiểm tra hóa đơn trong danh sách lỗi                            ${ma_dh}
+    ...                                                             ${ma_hh_KV}: chưa xác định Lô/date để tạo hóa đơn;
+    Tạo mã hoá đơn theo mã đơn hàng                                 ${ma_dh}                    hoa_don_2
+    Đồng bộ lại hóa đơn lodate lỗi                                  ${hoa_don_1}                    1
+    Đồng bộ lại hóa đơn lodate lỗi                                  ${hoa_don_2}                    1
+    Chờ đến khi hóa đơn tạo thành công                              ${hoa_don_1}
+    Chờ đến khi hóa đơn tạo thành công                              ${hoa_don_2}
+
 *** Keywords ***
+Kiểm tra danh sách hóa đơn lỗi
+    [Arguments]    ${ma_hd_kv}    @{check_msg}
+    ${response}     Lấy danh sách hóa đơn lỗi   ${ma_hd_kv}
+    should contain    ${response.text}      ${ma_hd_kv}    @{check_msg}
+
+Kiểm tra hóa đơn trong danh sách lỗi
+    [Arguments]    ${ma_hd_kv}    @{check_msg}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}     Kiểm tra danh sách hóa đơn lỗi   ${ma_hd_kv}    @{check_msg}
+
+Tạo mã hoá đơn theo mã đơn hàng
+    [Arguments]    ${ma_dh_kv}    ${hoa_don}=hoa_don
+    set test variable   ${${hoa_don}}      HDSPE_${ma_dh_kv}
+
 Tính số lượng tồn mới
     [Arguments]     ${ma_sp_kv}
     ${ton_kho}    Lấy thông tin tồn kho hh KV qua API    ${ma_sp_kv}
