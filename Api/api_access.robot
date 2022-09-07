@@ -510,3 +510,13 @@ Post request and return body frm shipping api
     ${cam_json}    Evaluate    json.loads('''${cam}''')    json
     Log    ${cam}
     Return From Keyword    ${get_resp}
+
+Lấy access token của sàn
+    [Arguments]    ${ten_san_tmdt}
+    ${header}    Create Dictionary    email=nhat.dh@citigo.com.vn
+    ${params}    Create Dictionary    shopId=${${ten_san_tmdt}_api_shop_id}
+    Create Session    lolo    ${XTEAM_TOOL_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    RequestsLibrary.Get Request    lolo    /access-token    params=${params}    headers=${header}
+    Log    ${resp1.text}
+    log    ${resp1.status_code}
+    set suite variable    ${${ten_san_tmdt}_bearer_token}   ${resp1.json()['data']['OmniChannelAuth']['AccessToken']}

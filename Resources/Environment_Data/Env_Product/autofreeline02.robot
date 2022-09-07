@@ -38,6 +38,7 @@ ${sendo_secret_key}         1d16c82e0ad94938ba5f31d2c49ae051
 ${sendo_shop}               KiotvietTest
 
 #Api
+${XTEAM_TOOL_URL}           https://xteam-internal-tools.kiotonline.com
 ${API_URL}                  https://autofreeline02.kvpos.com:59921/api
 ${BRANCH_ID}                3040
 ${LATESTBRANCH}             LatestBranch_667336_21108

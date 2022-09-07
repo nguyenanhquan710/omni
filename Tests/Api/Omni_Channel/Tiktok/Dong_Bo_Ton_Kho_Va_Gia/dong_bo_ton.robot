@@ -62,6 +62,7 @@ ${ma_Sku_sp_san}      AUTOinventoryCase
 *** Keywords ***
 Login qua API
     Get BearerToken as suite variable    admin
+    Lấy access token của sàn    tiktok
     ${channel_id}     Get tiktok channel id thr API      ${tiktok_shop}
     set suite variable    ${channel_id}     ${channel_id}
 

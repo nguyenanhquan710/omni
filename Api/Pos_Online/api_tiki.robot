@@ -60,7 +60,7 @@ Get thông tin đơn hàng Posonline Tiki qua API
     [Arguments]      ${input_shop_tiki}       ${order_sn}
     ${get_identitykey_id}     Get tiki identitykey id thr API          ${input_shop_tiki}
     ${headers}     Create dictionary        kv-shop-id=${get_identitykey_id}      Authorization=123
-    Create session       lolo       ${endpoint_tiki_tool}      headers=${headers}   timeout=${timeout}     max_retries=${max_retries}
+    Create session       lolo       ${endpoint_tiki_tool}      headers=${headers}   verify=True     timeout=${timeout}     max_retries=${max_retries}
     ${resp}     get request     lolo       /rest/integration/v2/orders/${order_sn}
     log    ${resp.request.body}
     log    ${resp.json()}

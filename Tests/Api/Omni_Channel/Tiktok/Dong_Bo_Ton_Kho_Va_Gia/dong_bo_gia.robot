@@ -19,7 +19,7 @@ ${ma_Sku_sp_san}      AUTOinventoryCase
      ...          EXPECT: Đồng bộ Đồng bộ giá bán lên sàn
     Lấy thông tin cấu hình thiết lập          tiktok
     Bật đồng bộ giá                           tiktok
-    Kiểm tra hàng hóa KV đã được tạo         ${ma_sp_kv}          ${ten_sp_kv}
+    Kiểm tra hàng hóa KV đã được tạo          ${ma_sp_kv}          ${ten_sp_kv}
     Mapping hàng hóa trên sàn                 ${tiktok_shop}       ${ma_Sku_sp_san}    ${ma_sp_kv}
     Lấy giá hàng hóa trên KV                  ${ma_sp_kv}
     Kiểm tra đồng bộ giá trên tiktok thông qua API                 ${tiktok_shop}      ${gia_sp_kv}    ${ma_Sku_sp_san}
@@ -128,6 +128,7 @@ ${ma_Sku_sp_san}      AUTOinventoryCase
 *** Keywords ***
 Login qua API
     Get BearerToken as suite variable    admin
+#    Lấy access token của sàn    tiktok
     ${channel_id}     Get tiktok channel id thr API      ${tiktok_shop}
     set suite variable    ${channel_id}     ${channel_id}
 

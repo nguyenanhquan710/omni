@@ -37,7 +37,7 @@ ${tiktok_auth_id}           831
 ${tiktok_app_key}           4i6kpg
 ${tiktok_app_secret}        491abd465c7fcbd353af8e077a5810db764662fd
 ${tiktok_bearer_token}      ROW_8kF8JwAAAABStHkgIse9WUFEUs1cF4T7nqlsVNj2uAuHtBeNwVqo5RxpGHquuO8PvXLhxeehDF84nTtlA6fK4L7vMPIvTqYH
-${tiktok_shop_id}           7494627850020292845
+${tiktok_api_shop_id}       7494627850020292845
 
 #Sendo Shop
 ${sendo_api_endpoint}       https://open.sendo.vn
@@ -46,6 +46,7 @@ ${sendo_secret_key}         1d16c82e0ad94938ba5f31d2c49ae051
 ${sendo_shop}               KiotvietTest
 
 #Api
+${XTEAM_TOOL_URL}           https://xteam-internal-tools.kiotonline.com
 ${API_URL}                  https://autotmdt59910.kvpos.com:59924/api
 ${BRANCH_ID}                14
 ${LATESTBRANCH}             LatestBranch_384313_140323
