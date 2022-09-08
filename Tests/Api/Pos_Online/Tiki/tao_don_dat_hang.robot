@@ -55,7 +55,7 @@ ${SUITE_DOCUMENTATION}              seller_delivery = Nhà bán vận hành
     [Documentation]    Tạo Đơn hàng dropship trên sàn TIKI có trạng thái "Statuses = queueing "
     ...                EXPECT: Kiểm tra cột tổng đơn hàng : Hiển thị sô tiền = 100k (= grand_total truyền vào) , phương thức thanh toán = Thanh toán tiền mặt khi nhận hàng
     ...                số lương hàng hóa trong đơn = x1, ngày đặt hàng hiển thị đúng với thời gian đặt hàng trên sàn.
-    [Tags]             KOL-6848    dev    pos-api    smoke     tiki
+    [Tags]             KOL-6848    dev    pos-api    smoke    system  tiki
     Tạo đơn hàng tiki trên posonline                    ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}   ${gia_san_pham}   ${so_luong_sp_tiki}   dropship   queueing
     Lấy thông tin đơn hàng pos online tiki              ${order_sn}
     Kiểm tra trạng thái đơn hàng                        queueing
@@ -67,12 +67,12 @@ ${SUITE_DOCUMENTATION}              seller_delivery = Nhà bán vận hành
     ...                 EXPECT: Xác nhận còn hàng thành công đơn hàng chuyển từ tab "chưa xử lý" sang tab "đã xử lý"
     [Tags]           KOL-6875   dev   pos-api   tiki    system
     Tạo đơn hàng tiki trên posonline                    ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}   ${gia_san_pham}   ${so_luong_sp_tiki}   dropship   queueing
-    
+
 
 [Tiki] Tạo đơn hàng Tiki trạng thái picking đồng bộ về tab đã xử lý
     [Documentation]    Tạo Đơn hàng mô hình dropship trên sàn TIKI có trạng thái "Statuses = picking "
     ...                EXPECT: Đơn hàng  đồng bộ về trong DS " đã xử lý " và trạng thái đơn chưa sẵn sàng giao
-    [Tags]             KOL-7014       dev      pos-api    smoke      tiki
+    [Tags]             KOL-7014    dev      pos-api    smoke    system   tiki
     Tạo đơn hàng tiki trên posonline                         ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}     ${so_luong_sp_tiki}      dropship       picking
     Lấy thông tin đơn hàng pos online tiki                   ${order_sn}
     Kiểm tra trạng thái đơn hàng                             picking
