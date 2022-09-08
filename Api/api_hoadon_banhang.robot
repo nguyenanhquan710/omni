@@ -1213,10 +1213,10 @@ Lấy danh sách hóa đơn lỗi
 
 Chọn số lượng lô cho hóa đơn
     [Arguments]     ${ma_hd_kv}     ${so_luong}
-    ${response}     Lấy danh sách hóa đơn lỗi   ${ma_hd_kv}
-#    ${json}=	Delete Object From Json	    ${response.json()}	$..FeeJson
-    ${json}=      evaluate        json.loads('''${response.text}''')    json
-    log    ${json}
+    ${response}         Lấy danh sách hóa đơn lỗi   ${ma_hd_kv}
+    ${feejson_stt}      run keyword and return status     should contain      ${response.text}    "FeeJson":"{\\"FeeList\\":
+    ${json}             run keyword if      '${feejson_stt}'=='True'     Sửa feejson trong hóa đơn lỗi    ${response}
+    ...                 ELSE                evaluate        json.loads('''${response.text}''')    json
     ${batch}    create dictionary
     ...     Checked=${True}
     ...     Quantity=${so_luong}
@@ -1229,6 +1229,18 @@ Chọn số lượng lô cho hóa đơn
     ${new_json}   evaluate        json.dumps(${new_json[0]})         json
     log     ${new_json}
     [Return]    ${new_json}
+
+Sửa feejson trong hóa đơn lỗi
+    [Arguments]     ${json_resp}
+    ${json}   Delete Object From Json      ${json_resp.json()}	    $..FeeJson
+    ${json}   Convert JSON To String       ${json}
+    ${json}   replace string       ${json}   \\n     ${SPACE}
+    ${json}   Evaluate        json.loads('''${json}''')    json
+    ${fee_json}    catenate    ${json_resp.json()['Data'][0]['DeliveryDetail']['FeeJson']}
+    ${batch}    create dictionary
+    ...     FeeJson=${fee_json}
+    ${json}     add object to json      ${json}     $..DeliveryDetail    ${batch}
+    [Return]     ${json}
 
 Đồng bộ lại hóa đơn imei lỗi
     [Arguments]    ${ma_hd_kv}
@@ -1245,7 +1257,9 @@ Chọn số lượng lô cho hóa đơn
 Chọn 1 imei cho hóa đơn
     [Arguments]     ${ma_hd_kv}
     ${response}     Lấy danh sách hóa đơn lỗi   ${ma_hd_kv}
-    ${json}         evaluate        json.loads('''${response.text}''')    json
+    ${feejson_stt}      run keyword and return status     should contain      ${response.text}    "FeeJson":"{\\"FeeList\\":
+    ${json}             run keyword if      '${feejson_stt}'=='True'     Sửa feejson trong hóa đơn lỗi    ${response}
+    ...                 ELSE                evaluate        json.loads('''${response.text}''')    json
     ${imei}         catenate        ${response.json()['Data'][0]['InvoiceDetails'][0]['ProductSerials'][0]}
     ${imei_list}    create list     ${imei}
     ${imei_info}    create dictionary

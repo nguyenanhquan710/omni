@@ -222,6 +222,79 @@ Get item id, parent item id and item sku in Shopee by Shopee Product Sku thr API
     ${get_item_sku_id}      get value from json      ${get_resp.json()}    $..Data[?(@.ItemSku=='${input_product}')].ItemSku
     [Return]       ${get_item_id}    ${get_parent_item_id}[0]    ${get_item_sku_id}[0]
 
+Tạo đơn đặt hàng shopee có các phí sàn thu
+    [Documentation]    Công thức tính: Tổng các phí sàn thu
+        ...    Trường hợp đơn hàng hoàn thành tổng phí sàn thu bằng tổng các phí
+        ...    Phí dịch vụ: service_fee
+        ...    Phí thanh toán: seller_transaction_fee
+        ...    Phí cố định: commission_fee
+        ...    Phí vận chuyển (Không tính trợ giá) = - (phí vận chuyển thực tế (final_shipping_fee) + phí vận chuyển ng mua trả (buyer_paid_shipping_fee ))
+        ...    Trường hợp đơn hàng chuyển hoàn(Hủy do giao hàng thất bại) tổng phí sàn thu = 0
+    [Arguments]    ${input_shopee}    ${list_sku_san_pham}    ${list_so_luong_san_pham}    ${list_gia_san_pham}     ${service_fee}=0    ${seller_transaction_fee}=0
+    ...     ${commission_fee}=0     ${final_shipping_fee}=0    ${buyer_paid_shipping_fee}=0    ${giam_gia_dh}=0
+    ######### Tạo đơn hàng mới ##########
+    ${rand_str}       generate random string    10
+    ${rand_num}       generate random string    8    [NUMBERS]
+    ${ten_kh}       catenate    AUTO_NAME_${rand_str}
+    ${dia_chi}      catenate    AUTO_ADDRESS_${rand_str}
+    ${phuong_xa}    catenate    AUTO_ADDRESS2_${rand_str}
+    ${dien_thoai}   catenate    09${rand_num}
+    ${length}     Get Length    ${list_sku_san_pham}
+    ${data_item}      Create List
+    ${data_item_Escrow}    create list
+    ${tong_tien_hang}    set variable    0
+    FOR      ${i}    IN RANGE     ${length}
+        ${tien_sp}    evaluate    ${list_so_luong_san_pham[${i}]}*${list_gia_san_pham[${i}]}
+        ${tong_tien_hang}    evaluate    ${tong_tien_hang}+${tien_sp}
+    END
+    log     ${tong_tien_hang}
+    ${tien_hang_sau_giam_gia}    evaluate     ${tong_tien_hang}-${giam_gia_dh}
+    FOR    ${index}      IN RANGE    ${length}
+        ${get_item_id}     ${get_parent_item_id}     ${get_item_sku}    Get item id, parent item id and item sku in Shopee by Shopee Product Sku thr API    ${input_shopee}    ${list_sku_san_pham[${index}]}
+        ${resp}    API GET thông tin hàng hóa trên sàn Shopee     ${input_shopee}     ${list_sku_san_pham[${index}]}
+        ${get_item_name}      get value from json     ${resp.json()}    $..Data[?(@.ItemSku=='${get_item_sku}')].ItemName
+        ${get_item_name}    set variable     ${get_item_name}[0]
+        IF     '${get_item_id}'=='${get_parent_item_id}'
+            Append To List     ${data_item}     { "itemId": "${get_item_id}", "itemSku": "${get_item_sku}", "itemName": "${get_item_name}", "variationOriginalPrice": ${list_gia_san_pham[${index}]}, "variationQuantityPurchased": ${list_so_luong_san_pham[${index}]} }
+            Append To List     ${data_item_Escrow}     { "item_id": ${get_item_id }, "item_name": "${get_item_name}", "item_sku": "${get_item_sku}", "model_id": 0, "model_name": "", "model_sku": "", "original_price": ${tong_tien_hang}, "discounted_price": ${tien_hang_sau_giam_gia}, "discount_from_coin": 0, "discount_from_voucher_shopee": 0, "discount_from_voucher_seller": 0, "activity_type": "", "is_main_item": false, "activity_id": 0, "quantity_purchased": ${list_so_luong_san_pham}[${index}] }
+        ELSE
+            Append To List     ${data_item}     {"itemId":${get_parent_item_id},"itemSku":"${get_item_sku}","variationId":${get_item_id},"variationSku":"${get_item_sku}","variationOriginalPrice": ${list_gia_san_pham[${index}]},"variationQuantityPurchased": ${list_so_luong_san_pham[${index}]}}
+            Append To List     ${data_item_Escrow}     { "item_id": ${get_parent_item_id }, "item_name": "${get_item_name}", "item_sku": "${get_item_sku}", "model_id": 0, "model_name": "", "model_sku": "", "original_price": ${tong_tien_hang}, "discounted_price": ${tien_hang_sau_giam_gia}, "discount_from_coin": 0, "discount_from_voucher_shopee": 0, "discount_from_voucher_seller": 0, "activity_type": "", "is_main_item": false, "activity_id": 0, "quantity_purchased": ${list_so_luong_san_pham}[${index}] }
+        END
+    END
+    Log     ${data_item}
+    ${data_item}    Convert List to String    ${data_item}
+    ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
+    ${data}         Catenate    { "recipientAddress": { "name": "${ten_kh}", "phone": "${dien_thoai}", "city": "${dia_chi}", "district": "${phuong_xa}", "state": "${phuong_xa}", "fullAddress": "${dia_chi}_${phuong_xa}" }, "messageToSeller": "gửi hàng phải đúng phân loại, k thì không nhận hàng", "note": "đơn đặt hàng Auto", "orderItems":[${data_item}], "trackingNo": "9000", "buyerUsername": "${ten_kh}", "shopId": "${get_identitykey_id}" }
+    Log    ${data}
+    ${headers}    Create Dictionary      Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    Create Session    lolo    ${endpoint_shopee_tool}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    Post Request    lolo    ${endpoint_shopee_create_order}   data=${data}    headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.text}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    201
+    ${get_ma_dh_shopee}      Get data from response json     ${resp.json()}      $..orderSn
+    ####### Tạo Escrow detail
+    ${data_item_Escrow}    Convert List to String     ${data_item_Escrow}
+    ${data_escrow_detail}    Set Variable    { "order_sn": "${get_ma_dh_shopee} ", "shop_id": ${get_identitykey_id}, "buyer_user_name": "${ten_kh}", "return_order_sn_list": [], "order_income": { "escrow_amount": 0, "buyer_total_amount": 0, "original_price": 0, "seller_discount": 0, "shopee_discount": 0, "voucher_from_seller": 0, "voucher_from_shopee": 0, "coins": 0, "buyer_paid_shipping_fee": ${buyer_paid_shipping_fee}, "buyer_transaction_fee": 0, "cross_border_tax": 0, "payment_promotion": 0, "commission_fee": ${commission_fee}, "service_fee": ${service_fee}, "seller_transaction_fee": ${seller_transaction_fee}, "seller_lost_compensation": 0, "seller_coin_cash_back": 0, "escrow_tax": 0, "final_shipping_fee": ${final_shipping_fee}, "actual_shipping_fee": 0, "shopee_shipping_rebate": 0, "shipping_fee_discount_from_3pl": 0, "seller_shipping_discount": 0, "estimated_shipping_fee": 3.99, "seller_voucher_code": [], "drc_adjustable_refund": 0, "cost_of_goods_sold": 0, "original_cost_of_goods_sold": 3000, "original_shopee_discount": 0, "seller_return_refund": 2988.99, "reverse_shipping_fee": 0,"items": [${data_item_Escrow}] } }
+    Log    ${data_escrow_detail}
+    Create Session    lolo1    ${endpoint_shopee_tool}   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Post Request    lolo1    /api/v2/payment/escrow_detail   data=${data_escrow_detail}    headers=${headers}
+    Log    ${resp1.request.body}
+    Log    ${resp1.text}
+    log    ${resp1.status_code}
+    Should Be Equal As Strings    ${resp1.status_code}    201
+    ########## Tạo thông tin giao hàng
+    ${info}    create dictionary
+    ...    ten_kh=${ten_kh}
+    ...    dia_chi=${dia_chi}
+    ...    phuong_xa=${phuong_xa}
+    ...    dien_thoai=${dien_thoai}
+    ...    ma_dh_shopee=${get_ma_dh_shopee}
+    ...    item_id=${get_item_id}
+    [Return]    ${info}
+
 Create order Shopee
     [Arguments]    ${input_shopee}   ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}      ${giam_gia_dh}=0      ${tro_gia_shopee}=0
     ######### Tạo đơn hàng mới ##########
@@ -713,7 +786,6 @@ Xóa mapping HH Shopee bằng sản phẩm trên sàn
     Log    ${resp.json()}
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    200
-
 
 Chọn bảng giá đồng bộ theo chi nhánh shopee
     [Documentation]

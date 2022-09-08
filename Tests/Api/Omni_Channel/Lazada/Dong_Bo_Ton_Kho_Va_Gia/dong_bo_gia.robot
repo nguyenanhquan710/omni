@@ -147,6 +147,7 @@ ${ma_sp_kv}                   AUTOinventoryCaseLazada
 *** Keywords ***
 Login qua API
     Get BearerToken as suite variable    admin
+    Lấy access token của sàn    lazada
     ${channel_id}     Get lazada channel id thr API    ${lazada_shop}
     set suite variable    ${channel_id}     ${channel_id}
 

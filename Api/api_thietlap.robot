@@ -1607,7 +1607,7 @@ Bật/Tắt đồng bộ đơn hàng
     log     ${response}
 
 Tùy chỉnh đồng bộ mapping hàng hóa
-    [Arguments]    ${san_tmdt}    ${auto_mapping_product}=${True}
+    [Arguments]    ${san_tmdt}    ${auto_mapping_product}=${False}
     ${json}=                evaluate        json.loads('''${response.text}''')    json
     ${isSyncOrder}          get from dictionary   ${json}   IsSyncOrder
     ${isSyncOnHand}         get from dictionary   ${json}   IsSyncOnHand

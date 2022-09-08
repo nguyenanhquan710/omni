@@ -33,9 +33,10 @@ ${lazada_auth_id}           830
 
 #Tiki Shop
 ${tiki_api_endpoint}        https://api.tiki.vn
-${tiki_bearer_token}        4W5dl13c2O2ixYjWtBLGaYI5hB3obmy-6mzJqeuU104.rVdN35YhqZkazzJq8JwVvYNobAwCeSPAoOFPjGSglYc
+${tiki_bearer_token}        mcVDVLNKi3SkQBisgtM7rrFE8m0L22AOJ3_LXyMolDA.Bmwf9ipB7ak3F376xqkxjATgR08lQoywWQvNo1LlIK4
 ${tiki_shop}                KiotViet
 ${tiki_auth_id}             828
+${tiki_api_shop_id}         3D4E0576F1EA180F6C781B035248F2FFCA02176A
 
 #Sendo Shop
 ${sendo_api_endpoint}       https://open.sendo.vn
@@ -43,16 +44,18 @@ ${sendo_shop_key}           4fae271f909940dcb81c570cdbc34f56
 ${sendo_secret_key}         1d16c82e0ad94938ba5f31d2c49ae051
 ${sendo_shop}               KiotvietTest
 ${sendo_auth_id}            923
+${sendo_api_shop_id}        852139
 
 #tiktok Shop
 ${tiktok_shop}              An95 Store
 ${tiktok_auth_id}           831
 ${tiktok_app_key}           4i6kpg
 ${tiktok_app_secret}        491abd465c7fcbd353af8e077a5810db764662fd
-${tiktok_bearer_token}      ROW_8kF8JwAAAABStHkgIse9WUFEUs1cF4T7nqlsVNj2uAuHtBeNwVqo5RxpGHquuO8PvXLhxeehDF84nTtlA6fK4L7vMPIvTqYH
-${tiktok_shop_id}           7494627850020292845
+${tiktok_bearer_token}      ROW_5zLfPAAAAAD-FkkvC3Jr9hXMshgcbe_I-IRAl5Ycw6BH-rFKn_dTHWGPWi6iIVRHI08SzD_PwbRrLdk8LAvgE1CaBBCWWMiH5zKCrxzbm2RLbLCfc-bOWA
+${tiktok_api_shop_id}       7494627850020292845
 
 #Api
+${XTEAM_TOOL_URL}           https://xteam-internal-tools.kiotonline.com
 ${API_URL}                  https://testz26.kiotviet.vn/api
 ${BRANCH_ID}                26
 ${LATESTBRANCH}             LatestBranch_1139555_1310980

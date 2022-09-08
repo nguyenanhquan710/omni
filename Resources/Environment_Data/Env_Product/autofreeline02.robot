@@ -28,7 +28,7 @@ ${lazada_shop}              QUẦN ÁO BABY
 
 #Tiki Shop
 ${tiki_api_endpoint}        https://api.tiki.vn
-${tiki_bearer_token}        4W5dl13c2O2ixYjWtBLGaYI5hB3obmy-6mzJqeuU104.rVdN35YhqZkazzJq8JwVvYNobAwCeSPAoOFPjGSglYc
+${tiki_bearer_token}        mcVDVLNKi3SkQBisgtM7rrFE8m0L22AOJ3_LXyMolDA.Bmwf9ipB7ak3F376xqkxjATgR08lQoywWQvNo1LlIK4
 ${tiki_shop}                KiotViet
 
 #Sendo Shop
@@ -38,6 +38,7 @@ ${sendo_secret_key}         1d16c82e0ad94938ba5f31d2c49ae051
 ${sendo_shop}               KiotvietTest
 
 #Api
+${XTEAM_TOOL_URL}           https://xteam-internal-tools.kiotonline.com
 ${API_URL}                  https://autofreeline02.kvpos.com:59921/api
 ${BRANCH_ID}                3040
 ${LATESTBRANCH}             LatestBranch_667336_21108

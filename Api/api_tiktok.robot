@@ -88,10 +88,10 @@ API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok
     ${get_item_id}     ${get_map_id}     Get map id, item id in Tiktok by product code thr API     ${input_tiktok}    ${ma_Sku_sp_san}
     ${get_channel_id}   Get tiktok channel id thr API                     ${input_tiktok}
     ${response}         API GET thông tin hàng hóa trên sàn tiktok        ${input_tiktok}
-    ${ten_sp_tren_san}    get value from json      ${response.json()}    $..Data[?(@.ItemSku=='${ma_Sku_sp_san}')].ItemName
+    #${ten_sp_tren_san}    get value from json      ${response.json()}    $..Data[?(@.ItemSku=='${ma_Sku_sp_san}')].ItemName
     ${ItemId}       get value from json            ${response.json()}    $..Data[?(@.ItemSku=='${ma_Sku_sp_san}')].ItemId
     ${ParentItemId}       get value from json      ${response.json()}    $..Data[?(@.ItemSku=='${ma_Sku_sp_san}')].ParentItemId
-    ${ten_sp_tren_san}    set variable             ${ten_sp_tren_san}[0]
+    ${ten_sp_tren_san}    set variable             ${ItemId}[0]
     ${ParentItemId}       set variable             ${ParentItemId}[0]
     ${ItemId}      set variable if     ${ItemId}    ${ItemId}[0]     0
     run keyword if       '${ItemId}'=='0'    Fail    Hàng hóa trên sàn có '${ma_Sku_sp_san}' không tồn tại

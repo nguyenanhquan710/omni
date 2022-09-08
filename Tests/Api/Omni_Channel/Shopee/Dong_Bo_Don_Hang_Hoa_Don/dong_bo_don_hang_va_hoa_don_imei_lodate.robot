@@ -11,10 +11,85 @@ ${SUITE_DOCUMENTATION}    ...     Key: 1, Value: "Chờ xử lý"               
                     ...    Key: 2, Value: "Đang giao hàng"                      Key: 12, Value: "Chờ chuyển hoàn lại"
                     ...    Key: 10, Value: "Chờ giao lại"                       Key: 5, Value: "Đã chuyển hoàn"
 *** Test Cases ***
-[Shopee] Tạo hoá đơn với hàng lodate thành công khi bật chức năng tự động chọn hàng lô date
-    [Tags]      KOL-1689   shopee   smoke   dev   system   api   order
+[Shopee] IMEI Tạo đơn khi Tắt tự động xác nhận vân đơn đã chuyển hoàn (trạng thái CANCELLED - LOGISTICS_DELIVERY_FAILED)
+    [Tags]     KOL-1681  shopee     dev   system   api   order
     Lấy thông tin cấu hình thiết lập                                shopee
-    comment    Bật tự động chọn lodate khi tạo hóa đơn đối với hàng lodate    auto_sync_batch_expire=${True}
+    # confirm_returning=${False}    Tắt xác nhận vận đơn chuyển hoàn
+    Bật/Tắt đồng bộ đơn hàng                                        shopee        confirm_returning=${False}
+    Tạo biến hàng hóa sàn và KV                                     SP9555559057                    KOL1680SHOPEEiMEI    KOL-1680 Tạo đơn đặt hàng IMEI shopee 47sfe
+    Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
+    Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
+    Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           110000
+    Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}                 ${ten_hh_KV}
+    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                              ${sku_hh_san}    ${ma_hh_KV}
+    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}     ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
+    Kiểm tra thông tin đơn hàng                                     ${ma_dh}
+    #
+    Update trạng thái hóa đơn                                       ${ma_dh}                    READY_TO_SHIP
+    Kiểm tra hóa đơn trong danh sách lỗi                            ${ma_dh}
+    ...                                                             ${ma_hh_KV}: chưa được chọn Serial/IMEI để tạo hóa đơn;
+    Đồng bộ lại hóa đơn lodate lỗi                                  ${ma_hd}                    1
+    Chờ đến khi hóa đơn tạo thành công                              ${ma_dh}
+    Kiêm tra Status Value hóa đơn                                   ${ma_dh}                    "StatusValue":"Đang xử lý"
+    Kiểm tra thông tin giao hàng                                    ${ma_dh}                    1
+    #
+    Update order status thr API                                     ${shopee_shop}              ${ma_dh}    TO_CONFIRM_RECEIVE
+    Cập nhật trạng thái logistic                                    ${ma_dh}                    LOGISTICS_READY
+    Call shopee webhook create order                                ${ma_dh}                    TO_CONFIRM_RECEIVE
+    Kiêm tra Status Value hóa đơn                                   ${ma_dh}                    "StatusValue":"Đang xử lý"
+    Kiểm tra thông tin giao hàng                                    ${ma_dh}                    2
+    #
+    Update order status thr API                                     ${shopee_shop}              ${ma_dh}           CANCELLED
+    Cập nhật trạng thái logistic                                    ${ma_dh}                    LOGISTICS_DELIVERY_FAILED
+    Call shopee webhook create order                                ${ma_dh}                    CANCELLED
+    Kiêm tra Status Value hóa đơn                                   ${ma_dh}                    "StatusValue":"Hoàn thành"
+    Kiểm tra thông tin giao hàng                                    ${ma_dh}                    5     #Đã chuyển hoàn
+    Kiểm tra thông tin hóa đơn                                      ${ma_dh}
+
+[Shopee] LODATE Tạo đơn khi Tắt tự động xác nhận vân đơn đã chuyển hoàn (trạng thái CANCELLED - LOGISTICS_DELIVERY_FAILED)
+    [Tags]     KOL-1685  shopee     dev   system   api   order
+    Lấy thông tin cấu hình thiết lập                                shopee
+    # confirm_returning=${False}    Tắt xác nhận vận đơn chuyển hoàn
+    Bật/Tắt đồng bộ đơn hàng                                        shopee        confirm_returning=${False}
+    Lấy thông tin cấu hình thiết lập                                shopee
+    # Bật tự động chọn lodate khi tạo hóa đơn đối với hàng lodate    auto_sync_batch_expire=${False}
+    Bật/Tắt đồng bộ đơn hàng                                        shopee       auto_sync_batch_expire=${False}
+    Tạo biến hàng hóa sàn và KV                                     lodateCreateOder457                    KOL1689dhhrlwleuufshopee    KOL-1689 Tạo đơn đặt hàng lodate shopee
+    Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
+    Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
+    Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           110000
+    Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}                 ${ten_hh_KV}
+    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                              ${sku_hh_san}    ${ma_hh_KV}
+    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}     ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
+    Kiểm tra thông tin đơn hàng                                     ${ma_dh}
+    #
+    Update trạng thái hóa đơn                                       ${ma_dh}           READY_TO_SHIP
+    Kiểm tra hóa đơn trong danh sách lỗi                            ${ma_dh}
+    ...                                                             ${ma_hh_KV}: chưa xác định Lô/date để tạo hóa đơn;
+    Đồng bộ lại hóa đơn lodate lỗi                                  ${ma_hd}            1
+    Chờ đến khi hóa đơn tạo thành công                              ${ma_dh}
+    Kiêm tra Status Value hóa đơn                                   ${ma_dh}            "StatusValue":"Đang xử lý"
+    Kiểm tra thông tin giao hàng                                    ${ma_dh}            1
+    #
+    Update order status thr API                                     ${shopee_shop}      ${ma_dh}    TO_CONFIRM_RECEIVE
+    Cập nhật trạng thái logistic                                    ${ma_dh}            LOGISTICS_READY
+    Call shopee webhook create order                                ${ma_dh}            TO_CONFIRM_RECEIVE
+    Kiêm tra Status Value hóa đơn                                   ${ma_dh}            "StatusValue":"Đang xử lý"
+    Kiểm tra thông tin giao hàng                                    ${ma_dh}            2
+    #
+    Update order status thr API                                     ${shopee_shop}      ${ma_dh}           CANCELLED
+    Cập nhật trạng thái logistic                                    ${ma_dh}            LOGISTICS_DELIVERY_FAILED
+    Call shopee webhook create order                                ${ma_dh}            CANCELLED
+    Kiêm tra Status Value hóa đơn                                   ${ma_dh}            "StatusValue":"Hoàn thành"
+    Kiểm tra thông tin giao hàng                                    ${ma_dh}            5     #Đã chuyển hoàn
+    Kiểm tra thông tin hóa đơn                                      ${ma_dh}
+
+[Shopee] Tạo hoá đơn với hàng lodate thành công khi bật chức năng tự động chọn hàng lô date
+    [Tags]      KOL-1689   shopee   system   dev   system   api   order
+    Lấy thông tin cấu hình thiết lập                                shopee
+    # Bật tự động chọn lodate khi tạo hóa đơn đối với hàng lodate    auto_sync_batch_expire=${True}
     Bật/Tắt đồng bộ đơn hàng                                        shopee                      auto_sync_batch_expire=${True}
     Tạo biến hàng hóa sàn và KV                                     lodateCreateOder457         KOL1689dhhrlwleuufshopee    KOL-1689 Tạo đơn đặt hàng lodate shopee
     Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
@@ -51,13 +126,13 @@ ${SUITE_DOCUMENTATION}    ...     Key: 1, Value: "Chờ xử lý"               
 
 [Shopee] Tạo hoá đơn với hàng lodate thành công khi Tắt chức năng tự động chọn hàng lô date
     [Documentation]     Dùng được chung sản phẩm với TC KOL-1689
-    [Tags]      KOL-1689   shopee   smoke   dev   system   api   order
+    [Tags]      KOL-1688  shopee   system   dev   system   api   order
     Lấy thông tin cấu hình thiết lập                                shopee
-    comment    Bật tự động chọn lodate khi tạo hóa đơn đối với hàng lodate    auto_sync_batch_expire=${False}
+    # Bật tự động chọn lodate khi tạo hóa đơn đối với hàng lodate    auto_sync_batch_expire=${False}
     Bật/Tắt đồng bộ đơn hàng                                        shopee       auto_sync_batch_expire=${False}
     Tạo biến hàng hóa sàn và KV                                     lodateCreateOder457                    KOL1689dhhrlwleuufshopee    KOL-1689 Tạo đơn đặt hàng lodate shopee
     Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
-    Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      2
+    Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
     Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           87000
     Kiểm tra hàng hóa lodate KV đã được tạo                         ${ma_hh_KV}                 ${ten_hh_KV}
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                              ${sku_hh_san}    ${ma_hh_KV}
@@ -92,12 +167,12 @@ ${SUITE_DOCUMENTATION}    ...     Key: 1, Value: "Chờ xử lý"               
     Kiểm tra thông tin hóa đơn                                      ${ma_dh}
 
 [Shopee] Tạo đơn đặt hàng và hóa đơn trên sàn Shopee với hàng Imei
-    [Arguments]     KOL-1680    shopee   smoke   dev   system   api   order
+    [Tags]     KOL-1680    shopee   smoke   dev   system   api   order
     Lấy thông tin cấu hình thiết lập                                shopee
     Bật/Tắt đồng bộ đơn hàng                                        shopee
     Tạo biến hàng hóa sàn và KV                                     SP9555559057                    KOL1680SHOPEEiMEI    KOL-1680 Tạo đơn đặt hàng IMEI shopee 47sfe
     Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
-    Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      2
+    Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
     Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           90000
     Kiểm tra hàng hóa imei KV đã được tạo                        ${ma_hh_KV}                 ${ten_hh_KV}
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                              ${sku_hh_san}    ${ma_hh_KV}
@@ -136,7 +211,9 @@ Kiểm tra hàng hóa imei KV đã được tạo
     [Arguments]     ${ma_hh}    ${ten_hh}   ${nhom_hh}=auto_test    ${gia_ban}=66000
     ${get_pr_id}    Get product ID    ${ma_hh}
     run keyword if    '${get_pr_id}'=='0'    Add imei product thr API    ${ma_hh}    ${ten_hh}    ${nhom_hh}    ${gia_ban}
-    run keyword and ignore error      Tạo Imei ngẫu nhiên cho Hàng hoá Imei qua API       ${ma_hh}      50
+    ${ton_kho}    Lấy thông tin tồn kho hh KV qua API      ${ma_hh}
+    ${ton_kho}    convert to number      ${ton_kho}
+    run keyword if     ${ton_kho}<50     Tạo Imei ngẫu nhiên cho Hàng hoá Imei qua API       ${ma_hh}      70
 
 Kiểm tra hóa đơn trong danh sách lỗi
     [Arguments]    ${ma_hd_kv}    @{check_msg}
@@ -155,12 +232,6 @@ Kiểm tra danh sách đơn lỗi
     [Arguments]    ${ma_dh_kv}     @{check_msg}
     ${response}     Lấy danh sách đơn hàng lỗi
     should contain      ${response.text}      ${ma_dh_kv}      @{check_msg}
-
-Hủy đơn đặt hàng trên sàn shopee
-    [Arguments]      ${ma_dh}
-    Update order status cancelled Shopee thr API                    ${shopee_shop}      ${ma_dh}    CANCELLED
-    Call shopee webhook create order                                ${ma_dh}            CANCELLED
-    Kiểm tra đơn hàng shopee ở tab đã hủy                           ${ma_dh}
 
 Kiểm tra thông tin hóa đơn
     [Documentation]     Keyword đi kèm tạo đơn đặt hàng, phải tạo các biến kiểm tra cho toàn TC trước khi sử dụng key
@@ -211,14 +282,6 @@ Chờ đến khi hóa đơn tạo thành công
         run keyword if     '${check}'=='False'    sleep     ${retry_interval}
         run keyword if     '${i}'=='${retry_1}'    FAIL    Không tạo được đơn '${ma_hoa_don}'
    END
-
-Kiểm tra đơn hàng shopee ở tab đã hủy
-    [Arguments]     ${ma_dh}
-    wait until keyword succeeds     ${retry}x    ${retry_interval}    Kiểm tra đơn hàng ở tab đã hủy    ${ma_dh}
-
-Kiểm tra Lịch sử đồng bộ
-    [Arguments]     @{noi_dung}
-    run keyword and warn on failure     Kiểm tra nội dung đồng bộ trên lịch sử thao tác    @{noi_dung}
 
 Kiểm tra thông tin đơn hàng
     [Documentation]     Keyword đi kèm tạo đơn đặt hàng, phải tạo các biến kiểm tra cho toàn TC trước khi sử dụng key
@@ -299,11 +362,3 @@ Tạo đơn đặt hàng trên sàn shopee
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
     Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert order exist succeed    ${ma_dh_kv}
-
-Chuyển trạng thái hóa đơn
-    [Arguments]    ${shopee_shop}  ${input_ma_dh}  ${input_order_status}    ${logistics_status}
-    Update order status Shopee thr API              ${shopee_shop}   ${input_ma_dh}    ${input_order_status}   ${logistics_status}
-
-Thay đổi trạng thái hóa đơn
-    [Arguments]     ${shopee_shop}  ${input_ma_dh}  ${input_order_status}  ${logistics_status}
-    Update logistics status Shopee thr API          ${input_ma_dh}    ${input_order_status}  ${logistics_status}
