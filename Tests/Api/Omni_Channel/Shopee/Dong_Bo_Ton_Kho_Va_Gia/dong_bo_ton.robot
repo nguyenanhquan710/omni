@@ -150,7 +150,7 @@ ${id_bang_gia_chung}            0
     [Documentation]    Bật tự động xóa liên kết khi mã hàng thay đổi. Hàng hóa A1 đang liên kết với hàng hóa A1 trên sàn
        ...             Update mã hàng A1 thành B1 cũng trùng với hàng hóa trên sàn shopee
        ...            Expected Result: Tự động xóa mapping hàng hóa A1 với hàng A1 và mapping với hàng A2 . Đồng bộ tồn kho lên sàn
-        [Setup]     run keyword and ignore error      Cập nhật mã hàng hóa qua API                         5901761958836       pro     KOL10319xlkhh
+        [Setup]     run keyword and ignore error      Cập nhật mã hàng hóa qua API                         100013044       pro     KOL10319xlkhh
     Tạo biến hàng hóa sàn và KV                                         shopee10008l2            KOL10175xlkhh    KOL-10175 sshopee đồng bộ tồn khi thay đổi sku
                                                                         ...                     ten_bien_sku=sku_sp_1     ten_sp_san=ten_hh_san_1
     Tạo biến hàng hóa sàn và KV                                         100013044            KOL10175xlkhh    KOL-10175 sshopee đồng bộ tồn khi thay đổi sku
