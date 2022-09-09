@@ -10,16 +10,37 @@ ${endpoint_kvpos_oders}                             https://k8s.kvpos.com:53025
 ${endpoint_oders_get}                               /orders/get
 
 *** Keywords ***
-Tìm đơn đặt hàng tại tab đã xử lý
-    [Documentation]    lỌC THEO SHOPE, TẤT CẢ (in phiếu giao + chưa in phiếu giao), tất cả (chưa sẵn sàng giao + sẵn sàng giao)
-    [Arguments]     ${ma_don_hang}    #    ma_don_hang = OrderId
+Click Xác nhận đơn bằng API
+    [Arguments]     ${ma_don_hang}
+    ### Get thông tin giao hàng, hãng vận chuyển, thời gian
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
-    ${get_order}    Set Variable    {"page":1,"limit":20,"search":"${ma_don_hang}","BranchId":"2911,3035,3036,3034","tab":"processed","exact":true,"OrderProcess":1,"ShopId":${shopee_api_shop_id},"IncludeLZD":true,"canceledTabFilter":"all"}
+    Create Session    lolo1    ${endpoint_kvpos_oders}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Get Request    lolo1    /logistics/shopee/init_info?shopId=${shopee_api_shop_id}&orderId=${ma_don_hang}      headers=${headers}
+    Log    ${resp1.text}
+    ${address_id}    set variable     ${resp1.json()['pickup']['address_list'][0]['address_id']}
+    ${pickup_time_id}    set variable      ${resp1.json()['pickup']['address_list'][0]['time_slot_list'][0]['pickup_time_id']}    #     [pickup_time_id]}
+    ##### click đồng ý
+    ${body}    Set Variable     {"shopId":${shopee_api_shop_id},"orderId":"${ma_don_hang}","pickUp":{"pickUpTimeId":"${address_id}","addressId":${pickup_time_id}}}
+    Log    ${body}
+    Create Session    lolo1    ${endpoint_kvpos_oders}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Post Request    lolo1    /logistics/shopee/init   data=${body}    headers=${headers}
+    Log    ${resp1.request.body}
+    Log    ${resp1.text}
+    log    ${resp1.status_code}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    [Return]     ${resp1}
+
+Tìm đơn đặt hàng theo tab
+    [Documentation]    lỌC THEO SHOPE, TẤT CẢ (in phiếu giao + chưa in phiếu giao), tất cả (chưa sẵn sàng giao + sẵn sàng giao)
+    ...     ${ten_tab}    = các trạng thái sau: tab đã xử lý: processed , tab chưa xử lý = unprocessed
+    [Arguments]     ${ma_don_hang}    ${ten_tab}           #    ma_don_hang = OrderId
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
+    ${get_order}    Set Variable    {"page":1,"limit":20,"search":"${ma_don_hang}","BranchId":"2911,3035,3036,3034","tab":"${ten_tab}","exact":true,"OrderProcess":1,"ShopId":${shopee_api_shop_id},"IncludeLZD":true,"canceledTabFilter":"all"}
     Log    ${get_order}
     Create Session    lolo1    ${endpoint_kvpos_oders}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo1    ${endpoint_oders_get}   data=${get_order}    headers=${headers}
     Log    ${resp1.request.body}
-    Log    ${resp1.json()}
+    Log    ${resp1.text}
     log    ${resp1.status_code}
     should contain      ${resp1.text}     "OrderId":"${ma_don_hang}"
     Should Be Equal As Strings    ${resp1.status_code}    200
