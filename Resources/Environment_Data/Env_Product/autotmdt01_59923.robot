@@ -61,7 +61,7 @@ ${tiktok_bearer_token}      ROW_5zLfPAAAAAD-FkkvC3Jr9hXMshgcbe_I-IRAl5Ycw6BH-rFK
 ${tiktok_api_shop_id}       7494627850020292845
 
 #Api
-${XTEAM_TOOL_URL}           https://xteam-internal-tools.kiotonline.com
+${XTEAM_TOOL_URL}           https://kvpos.com:53000
 ${API_URL}                  https://autotmdt01.kvpos.com:59923/api
 ${BRANCH_ID}                2911
 ${LATESTBRANCH}             LatestBranch_384313_140323
