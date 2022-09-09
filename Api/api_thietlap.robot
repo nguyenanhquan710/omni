@@ -1477,10 +1477,8 @@ Bật đồng bộ giá
     set to dictionary       ${json}     BasePriceBookId     ${bang_gia}
     run Keyword If    ${isSyncPrice}==${False}
     ...     set to dictionary       ${json}     IsSyncPrice         ${True}
-    run Keyword If    ${bang_gia}!=0
-    ...     set to dictionary       ${json}     BasePriceBookId     ${bang_gia}
-    run Keyword If    ${bang_gia_khuyen_mai}!=0
-    ...     set to dictionary       ${json}     PriceBookId     ${bang_gia_khuyen_mai}
+    set to dictionary       ${json}     BasePriceBookId     ${bang_gia}
+    set to dictionary       ${json}     PriceBookId     ${bang_gia_khuyen_mai}
     ${new_json}    create dictionary
     ...     ${san_tmdt}App=${json}
     ...     IsSyncPrice=${True}
