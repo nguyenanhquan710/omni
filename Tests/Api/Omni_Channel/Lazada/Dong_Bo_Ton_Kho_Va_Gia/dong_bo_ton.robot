@@ -8,10 +8,10 @@ Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Suite Setup        Login qua API
 
 *** Variables ***
-${ma_sku_lazada}     AUTOinventoryCaseLazada
-${ten_sp_kv}         AUTOinventoryCaseLazada
-${ten_sp_lazada}     AUTOinventoryCaseLazada
-${ma_sp_kv}          AUTOinventoryCaseLazada
+${ma_sku_lazada}     02468
+${ten_sp_kv}         Đồng bộ tồn kho trên Lazada 1625
+${ten_sp_lazada}     Hoa Tai Nữ Thiên Nga
+${ma_sp_kv}          lzd10367262739INVEN
 ###KOL-10269####
 ${ma_sp_kv_10269}           AUTOLazadaMapping
 ${ma_sp_kv1_10269}          AUTOLazadaMapping1
