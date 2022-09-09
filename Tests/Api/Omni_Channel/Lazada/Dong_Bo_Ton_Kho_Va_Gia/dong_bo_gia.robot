@@ -55,9 +55,10 @@ ${ma_sp_kv}                   AUTOinventoryCaseLazada
     Bật đồng bộ giá                                             lazada             ${pricebook_id}        ${pricebook_id}
     Mapping hàng hóa trên sàn Lazada với sản phẩm KV            ${ma_sku_lazada}   ${ma_sp_kv}
     Xóa hàng hóa khỏi bảng giá qua API                          ${pricebook_id}    ${id_sp_kv}
-    Lấy giá của hàng hóa trên sàn tmdt lazada                   ${lazada_shop}     ${ten_sp_lazada}
+    Lấy item id của sản phẩm                                    ${lazada_shop}        ${ma_sp_kv}
+    Lấy giá của hàng hóa trên sàn tmdt lazada
     Thay đổi giá bán theo VND trong bảng giá qua API            AutoPricebook      20000                  ${pricebook_id}
-    Kiểm tra giá của hàng hóa không đồng bộ lên sàn lazada      ${lazada_shop}     ${ma_sku_lazada}
+    Kiểm tra giá của hàng hóa không đồng bộ lên sàn lazada
 
 [Lazada] Kiểm tra đồng bộ giá bán khi liên kết hàng hóa
     [Tags]    KOL-10274    lazada     system    live   dev  api     price
@@ -65,7 +66,8 @@ ${ma_sp_kv}                   AUTOinventoryCaseLazada
     Lấy thông tin cấu hình thiết lập                            lazada
     Bật đồng bộ giá                                             lazada
     Mapping hàng hóa trên sàn Lazada với sản phẩm KV            ${ma_sku_lazada}   ${ma_sp_kv}
-    Kiểm tra đồng bộ giá khi vừa liên kết hàng hóa              ${lazada_shop}     ${ten_sp_lazada}      ${ma_sp_kv}
+    Lấy item id của sản phẩm                                    ${lazada_shop}        ${ma_sp_kv}
+    Kiểm tra đồng bộ giá khi vừa liên kết hàng hóa              ${ma_sp_kv}
 
 [Lazada] Kiểm tra đồng bộ giá bán khi thay đổi bảng giá đồng bộ
     [Tags]    KOL-10275    lazada     system    live   dev  api     price
@@ -81,11 +83,11 @@ ${ma_sp_kv}                   AUTOinventoryCaseLazada
     Lấy item id của sản phẩm                                    ${lazada_shop}        ${ma_sp_kv}
     Kiểm tra đồng bộ giá trên Lazada thông qua API
 
-[Lazada] Kiểm tra đồng bộ giá bán khi import hàng hóa
+#[Lazada] Kiểm tra đồng bộ giá bán khi import hàng hóa
 #    [Tags]    KOL-10276    lazada     system    live   dev  api     price
 
-[Lazada] Kiểm tra đồng bộ giá khi ngừng hoạt động bảng giá
-    [Documentation]    TC manual sai, chờ confirm lại
+#[Lazada] Kiểm tra đồng bộ giá khi ngừng hoạt động bảng giá
+#    [Documentation]    TC manual sai, chờ confirm lại
 #    [Tags]    KOL-10277    lazada     system    live   dev    api     price
 #    Kiểm tra bảng giá đã được tạo                               lazada
 #    Lấy id hàng hóa trên KV                                     ${ma_sp_kv}
@@ -97,7 +99,7 @@ ${ma_sp_kv}                   AUTOinventoryCaseLazada
 #    Ngừng hoạt động bảng giá                                    lazada
 #    sleep    10s
 #    Lấy item id của sản phẩm                                    ${lazada_shop}        ${ma_sp_kv}
-#    Lấy giá của hàng hóa trên sàn tmdt lazada                   ${lazada_shop}        ${ten_sp_lazada}
+#    Lấy giá của hàng hóa trên sàn tmdt lazada
 #    Thay đổi giá của sản phẩm                                   ${ma_sp_kv}
 #    Kiểm tra đồng bộ giá trên Lazada thông qua API
 #    [Teardown]   run keyword   Active hoạt động bảng giá        lazada
@@ -122,10 +124,10 @@ ${ma_sp_kv}                   AUTOinventoryCaseLazada
     Mapping hàng hóa trên sàn Lazada với sản phẩm KV            ${ma_sku_lazada}      ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập                            lazada
     Tắt đồng bộ giá                                             lazada
-    Lấy giá của hàng hóa trên sàn tmdt lazada                   ${lazada_shop}        ${ten_sp_lazada}
     Lấy item id của sản phẩm                                    ${lazada_shop}        ${ma_sp_kv}
+    Lấy giá của hàng hóa trên sàn tmdt lazada
     Thay đổi giá của sản phẩm                                   ${ma_sp_kv}
-    Kiểm tra giá của hàng hóa không đồng bộ lên sàn lazada      ${lazada_shop}        ${ma_sku_lazada}
+    Kiểm tra giá của hàng hóa không đồng bộ lên sàn lazada
 
 [Lazada] Kiểm tra đồng bộ giá bán khi bảng giá bị xóa
     [Tags]    KOL-10280    lazada     system    live   dev  api     price
@@ -138,9 +140,9 @@ ${ma_sp_kv}                   AUTOinventoryCaseLazada
     Bật đồng bộ giá                                             lazada                ${pricebook_id}        ${pricebook_id}
     Xóa bảng giá qua API                                        lazada
     Lấy item id của sản phẩm                                    ${lazada_shop}        ${ma_sp_kv}
-    Lấy giá của hàng hóa trên sàn tmdt lazada                   ${lazada_shop}        ${ten_sp_lazada}
+    Lấy giá của hàng hóa trên sàn tmdt lazada
     Thay đổi giá của sản phẩm                                   ${ma_sp_kv}
-    Kiểm tra giá của hàng hóa không đồng bộ lên sàn lazada      ${lazada_shop}        ${ma_sku_lazada}
+    Kiểm tra giá của hàng hóa không đồng bộ lên sàn lazada
 
 *** Keywords ***
 Login qua API
@@ -211,18 +213,20 @@ Xóa mapping hàng hóa bằng sản phẩm trên sàn Lazada
     run keyword if    '${check}'=='False'    Fail    Không mapping thành công
 
 Lấy giá của hàng hóa trên sàn tmdt lazada
-    [Arguments]     ${lazada_shop}     ${sku_sp_san}
-    ${response}     API GET thông tin hàng hóa trên sàn Lazada     ${lazada_shop}     ${sku_sp_san}      # có thể truyền tên HH hoặc mã ID sản phẩm
-    set test variable    ${gia_cu}     ${response.json()['Data'][0]['Price']}
+    ${response}     Get item information via lazada api     ${parent_item_id}   ${item_id}
+    log    ${response.json()}
+    ${gia_cu}     Get Value From Json               ${response.json()}     $..data..price
+    set test variable    ${gia_cu}     ${gia_cu}[0]
 
 Kiểm tra giá của hàng hóa không đồng bộ lên sàn lazada
-    [Arguments]     ${lazada_shop}     ${sku_sp_san}
-    ${response}     API GET thông tin hàng hóa trên sàn Lazada     ${lazada_shop}     ${sku_sp_san}      # có thể truyền tên HH hoặc mã ID sản phẩm
-    should be equal    ${gia_cu}     ${response.json()['Data'][0]['Price']}
+    ${response}     Get item information via lazada api     ${parent_item_id}   ${item_id}
+    log    ${response.json()}
+    ${gia_lazada}      Get Value From Json          ${response.json()}     $..data..price
+    should be equal    ${gia_cu}     ${gia_lazada}[0]
 
 Kiểm tra đồng bộ giá khi vừa liên kết hàng hóa
-    [Arguments]    ${lazada_shop}     ${ten_sp_lazada}      ${ma_sp_kv}
-    Lấy giá của hàng hóa trên sàn tmdt lazada               ${lazada_shop}     ${ten_sp_lazada}
+    [Arguments]    ${ma_sp_kv}
+    Lấy giá của hàng hóa trên sàn tmdt lazada
     Lấy giá hàng hóa trên KV                                ${ma_sp_kv}
     should be equal as numbers        ${gia_cu}             ${gia_sp_kv}
 
