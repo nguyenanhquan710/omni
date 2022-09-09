@@ -28,14 +28,23 @@ ${ten_sp_tren_san_c1}           SP test don POS OL chua xu ly
 ${shopee_shop_chi_nhanh_A}      Platform SANDBOX 3218 156a2bd931afe97f20ba
 ${ten_sp_chi_nhanh_A}           Áo Phông TK
 @{SKU_sp_chi_nhanh_A}           SP000044
-
+#############               shopee10004l1
 *** Test Cases ***
 [Shopee] Tạo đơn hàng Chưa xử lý
-    [Documentation]    Tạo Đơn hàng trên sàn có trạng thái " READY_TO_SHIP "  (Chưa có tracking_no )    EXPECT: Đơn hàng  0001MH  đồmh bộ về trong DS " chưa xử lý "
+    [Documentation]    Tạo Đơn hàng trên sàn có trạng thái " READY_TO_SHIP "  (Chưa có tracking_no )   Chuyển trạng thái "SHIPPED" -> Chuyển trạng thái sang COMPLETE ->
+     ...      EXPECT: Đơn hàng về đúng trạng thái
     [Tags]      KOL-3857     dev    pos-api    smoke
-    Tạo đơn đặt hàng sàn shopee trên KV pos             ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
+    Tạo biến hàng hóa sàn và KV                                     shopee10004l1
+    Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
+    Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
+    Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           100000
+    Tạo đơn đặt hàng sàn shopee trên KV pos             ${shopee_shop}      ${list_sku_san_pham}     ${list_so_luong_san_pham}   ${list_gia_san_pham}    READY_TO_SHIP
     Lấy thông tin đơn hàng                              ${order_sn}         ${shopee_api_shop_id}
     Kiểm tra thông tin đơn hàng chưa xử lý
+    Cập nhật trạng thái đơn hàng    ${order_sn}     SHIPPED
+    Post Webhook trạng thái đơn     ${shopee_shop}    ${order_sn}     SHIPPED
+    Tạo thông tin giao hàng shopee logistics                  ${order_sn}    LOGISTICS_DELIVERY_DONE
+    Post Webhook trạng thái đơn                               ${shopee_shop}     ${order_sn}     COMPLETED
 
 [Shopee] Tạo đơn hàng Đã xử lý
     [Documentation]    Tạo Đơn hàng trên sàn có trạng thái " READ_TO_SHIP "  + có tracking_no     EXPECT: Đơn hàng  0001MH  đồmh bộ về trong DS " đã xử lý "
@@ -78,7 +87,23 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
     Cập nhật trạng thái đơn hàng                              ${order_sn}    TO_CONFIRM_RECEIVE
     Kiểm tra đơn hàng trong DS Đang giao                      ${order_sn}
 
+hdhdjkffk
+    Cập nhật trạng thái đơn hàng    KOL1662634118931     COMPLETED     #SHIPPED
+    Post Webhook trạng thái đơn     ${shopee_shop}    KOL1662634118931     COMPLETED    #SHIPPED
 *** Keywords ***
+Tạo list biến đầu vào cho đơn hàng
+    [Documentation]     Key này sẽ tạo cho ta 1 list gồm các giá trị truyền vào: ví dụ list1 = {1, 4, 8, d, f} để tạo biến cho toàn TC
+    [Arguments]     ${ten_list}    @{gia_tri}
+    ${list1}     create list     @{gia_tri}
+    set test variable    ${${ten_list}}     ${list1}
+
+Tạo biến hàng hóa sàn và KV
+    [Arguments]     ${sku_hh_san}       ${ten_bien_sku}=sku_hh_san    ${ten_sp_san}=ten_hh_san
+    set test variable     ${${ten_bien_sku}}    ${sku_hh_san}
+    ${resp}    API GET thông tin hàng hóa trên sàn Shopee     ${shopee_shop}    ${sku_hh_san}
+    ${ten_hh_san}    get value from json     ${resp.json()}     $.Data..ItemName
+    set test variable     ${${ten_sp_san}}     ${ten_hh_san}[0]
+
 Tạo đơn đặt hàng sàn shopee trên KV pos
     [Arguments]    ${input_shopee}    ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${order_Status}
     ${info}     Tạo đơn hàng sàn Shopee Pos Online      ${input_shopee}    ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${order_Status}    tracking_No=${EMPTY}
