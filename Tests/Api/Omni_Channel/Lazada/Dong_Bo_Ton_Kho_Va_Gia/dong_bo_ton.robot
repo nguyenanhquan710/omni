@@ -33,7 +33,7 @@ ${ten_nhom}           auto_test
 [Lazada] Kiểm tra đồng bộ tồn kho LZD sau khi thực hiện liên kết hàng hóa
     [Tags]   KOL-10265    lazada   system  live    dev   api    inventory
     [Setup]    Kiểm tra hàng hóa KV đã được tạo                  ${ma_sp_kv}         ${ten_sp_kv}
-    Kiểm tra chưa có liên kết hh đối với sp trên sàn             ${ma_sp_kv}
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn             ${ma_sku_lazada}
     Thay đổi tồn của sản phẩm                                    ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập                             lazada
     Bật đồng bộ tồn                                              lazada
