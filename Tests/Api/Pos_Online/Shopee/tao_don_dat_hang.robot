@@ -4,11 +4,6 @@ Resource           ../../../../Web/KiotViet/dang_nhap.robot
 Resource           ../../../../Web/Pos_Online/Ban_hang_online/ban_hang_online.robot
 Resource           ../../../../Web/Pos_Online/Ban_hang_online/chua_xu_ly.robot
 Resource           ../../../../Web/Pos_Online/Ban_hang_online/da_xu_ly.robot
-Resource           ../../../../Web/Pos_Online/Ban_hang_online/dang_giao.robot
-Resource           ../../../../Web/Pos_Online/Ban_hang_online/da_giao.robot
-Resource           ../../../../Web/Pos_Online/Ban_hang_online/don_huy.robot
-Resource           ../../../../Web/Pos_Online/Ban_hang_online/tra_hang_hoan_tien.robot
-Resource           ../../../../Web/KiotViet/Thiet_Lap/quan_ly_nguoi_dung.robot
 Resource           ../../../../Api/Pos_Online/api_shopee.robot
 Resource           ../../../../Api/Pos_Online/api_pos.robot
 Resource           ../../../../Api/api_shopee.robot
@@ -38,13 +33,15 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
     Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
     Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
     Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           100000
-    Tạo đơn đặt hàng sàn shopee trên KV pos             ${shopee_shop}      ${list_sku_san_pham}     ${list_so_luong_san_pham}   ${list_gia_san_pham}    READY_TO_SHIP
-    Lấy thông tin đơn hàng                              ${order_sn}         ${shopee_api_shop_id}
-    Kiểm tra thông tin đơn hàng chưa xử lý
-    Cập nhật trạng thái đơn hàng    ${order_sn}     SHIPPED
-    Post Webhook trạng thái đơn     ${shopee_shop}    ${order_sn}     SHIPPED
-    Tạo thông tin giao hàng shopee logistics                  ${order_sn}    LOGISTICS_DELIVERY_DONE
-    Post Webhook trạng thái đơn                               ${shopee_shop}     ${order_sn}     COMPLETED
+    Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos                   ${shopee_shop}      ${list_sku_san_pham}     ${list_so_luong_san_pham}   ${list_gia_san_pham}    READY_TO_SHIP
+    Lấy thông tin đơn hàng                                    ${order_sn}         ${shopee_api_shop_id}
+    Kiểm tra đơn hàng ở trong DS 'Đã xử lý'                     ${order_sn}
+    Kiểm tra thông tin đặt hàng                                 ${order_sn}
+#    Cập nhật trạng thái đơn hàng                              ${order_sn}    SHIPPED
+#    Cập nhật trạng thái đơn hàng                              ${order_sn}    COMPLETED
+#    Tạo thông tin giao hàng shopee logistics                  ${order_sn}    LOGISTICS_DELIVERY_DONE
+#    Post Webhook trạng thái đơn                               ${shopee_shop}     ${order_sn}     COMPLETED
+#    Post Webhook trạng thái đơn                               ${shopee_shop}     ${order_sn}     COMPLETED
 
 [Shopee] Tạo đơn hàng Đã xử lý
     [Documentation]    Tạo Đơn hàng trên sàn có trạng thái " READ_TO_SHIP "  + có tracking_no     EXPECT: Đơn hàng  0001MH  đồmh bộ về trong DS " đã xử lý "
@@ -88,9 +85,23 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
     Kiểm tra đơn hàng trong DS Đang giao                      ${order_sn}
 
 hdhdjkffk
-    Cập nhật trạng thái đơn hàng    KOL1662634118931     COMPLETED     #SHIPPED
-    Post Webhook trạng thái đơn     ${shopee_shop}    KOL1662634118931     COMPLETED    #SHIPPED
+    Kiểm tra thông tin đặt hàng    KOL1662708011395
+#      ${i}    get retailerid
+
+
 *** Keywords ***
+Kiểm tra thông tin đặt hàng
+    [Arguments]     ${order_sn}    @{check_msg}
+    ${resp}    Tìm đơn đặt hàng tại tab đã xử lý    ${order_sn}
+    should contains        ${resp.text}     @{check_msg}
+#    log     ${resp.json()['orders'][0]['BuyerUsername']}
+    should be equal as strings     ${resp.json()['orders'][0]['BuyerUsername']}      ${ten_kh}
+    should be equal as strings     ${resp.json()['orders'][0]['BuyerUsername']}      ${ten_kh}
+
+Kiểm tra đơn hàng trong DS đã xử lý
+    [Arguments]     ${order_sn}
+    wait until keyword succeeds     3x   2s   Tìm đơn đặt hàng tại tab đã xử lý    ${order_sn}
+
 Tạo list biến đầu vào cho đơn hàng
     [Documentation]     Key này sẽ tạo cho ta 1 list gồm các giá trị truyền vào: ví dụ list1 = {1, 4, 8, d, f} để tạo biến cho toàn TC
     [Arguments]     ${ten_list}    @{gia_tri}
@@ -116,6 +127,18 @@ Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos
     ${info}     Tạo đơn hàng sàn Shopee Pos Online      ${input_shopee}    ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${order_Status}    123456
     ${order_sn}     get from dictionary                 ${info}     ma_dh_shopee
     set test variable                                   ${order_sn}         ${order_sn}
+    ${get_ma_dh_shopee}     get from dictionary    ${info}     ma_dh_shopee
+    ${item_id}              get from dictionary    ${info}     item_id
+    ${ten_kh}               get from dictionary    ${info}     ten_kh
+    ${dien_thoai}           get from dictionary    ${info}     dien_thoai
+    ${dia_chi}              get from dictionary    ${info}     dia_chi
+    ${phuong_xa}            get from dictionary    ${info}     phuong_xa
+    set test variable   ${get_item_id}  ${item_id}
+    set test variable   ${ten_kh}       ${ten_kh}
+    set test variable   ${dien_thoai}   ${dien_thoai}
+    set test variable   ${dia_chi}      ${dia_chi}
+    set test variable   ${phuong_xa}    ${phuong_xa}
+    log to console     Check mã đơn hàng ${order_sn}
 
 Thay đổi trạng thái đơn hàng trên sàn shopee
     [Arguments]    ${order_sn}      ${order_Status}     ${shopee_shop}
