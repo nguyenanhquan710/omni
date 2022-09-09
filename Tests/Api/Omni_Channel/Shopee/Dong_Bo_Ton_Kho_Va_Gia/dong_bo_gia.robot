@@ -52,8 +52,8 @@ ${sp_shopee_2}              AUTOPriceSync2
     Mapping hàng hóa trên sàn                                               ${sp_shopee_2}        ${ma_sp_kv}
     Get id hàng hóa trên shopee                                             ${sp_shopee_1}
     Kiểm tra hàng hóa đã đồng bộ                                            AutoPricebook         ${ma_sp_kv}           ${sp_shopee_1}
-    Lấy giá của hàng hóa trên sàn tmdt                                      ${id_sp_shopee}
     Xóa hàng hóa khỏi bảng giá qua API                                      ${pricebook_id}       ${id_sp_KV}
+    Lấy giá của hàng hóa đồng bộ theo bảng giá chung                        ${ma_sp_kv}
     Thay đổi giá bán theo VND trong bảng giá qua API                        AutoPricebook         20000         ${pricebook_id}
     Kiểm tra giá của hàng hóa không đồng bộ lên sàn                         ${id_sp_shopee}
 
@@ -95,7 +95,7 @@ ${sp_shopee_2}              AUTOPriceSync2
     Mapping hàng hóa trên sàn                                               ${sp_shopee_1}        ${ma_sp_kv}
     Kiểm tra hàng hóa đã đồng bộ                                            AutoPricebook         ${ma_sp_kv}           ${sp_shopee_1}
     Xóa hàng hóa khỏi bảng giá qua API                                      ${pricebook_id}       ${id_sp_KV}
-    Lấy giá của hàng hóa trên sàn tmdt                                      ${id_sp_shopee}
+    Lấy giá của hàng hóa đồng bộ theo bảng giá chung                        ${ma_sp_kv}
     Thay đổi giá bán theo VND trong bảng giá qua API                        AutoPricebook         20000      ${pricebook_id}
     Kiểm tra giá của hàng hóa không đồng bộ lên sàn                         ${id_sp_shopee}
 
@@ -197,3 +197,8 @@ Kiểm tra hàng hóa mapping đã đồng bộ giá
     ${giaban}           Get price of product in price book thr API          ${ten_bang_gia}    ${ma_sp_kv}
     ${response}         Get item information via shopee api     ${item_id}
     should be equal as numbers   ${response.json()['item']['price']}  ${giaban}
+
+Lấy giá của hàng hóa đồng bộ theo bảng giá chung
+    [Arguments]    ${ma_sp_kv}
+    ${product_info}     Get list product infor thr API          ${ma_sp_kv}
+    set test variable    ${gia_cu}     ${product_info[3]}
