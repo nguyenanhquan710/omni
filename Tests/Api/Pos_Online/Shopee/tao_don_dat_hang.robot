@@ -43,7 +43,13 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
     Kiểm tra đơn hàng trong DS Đã giao                              ${order_sn}
 
 [SHOPEE] Chuẩn bị hàng hàng loạt theo phương thức hãng vận chuyển đến lấy hàng
-#    [Tags]      KOL-3857     dev    pos-api    system
+    [Documentation]     Tạo 2 đơn hàng A,B trên sàn có trang thái " READY_TO_SHIP" chưa có tracking_no đồng bộ về tab chưa xử lý
+              ...       Check chọn 2 đơn hàng >> click button [Nhận đơn] >>Chọn "gửi hàng tại bưu cục" >> click xác nhận
+              ...       EXCEPT     Chuyển các đơn đã xác nhận đơn thành công sang danh sách đơn đã xử lý
+              ...      Tại màn hình tổng quan việc cần làm số liệu đơn chưa xử lý - 2, số liệu đơn đã xử lý +2
+              ...      Tại màn hình tổng quan thành quả hôm nay đơn đã giải quyết + 2
+
+    [Tags]      KOL-8108     dev    pos-api    system
     Tạo biến hàng hóa sàn và KV                                     shopee10004l1
     Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
     Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
@@ -54,8 +60,20 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
     Đặt tên đơn hàng mã đơn hàng                                    ${order_sn}         don_hang_2
     Kiểm tra đơn hàng trong DS chưa xử lý                           ${don_hang_1}
     Kiểm tra đơn hàng trong DS chưa xử lý                           ${don_hang_2}
-#    Click Xác nhận đơn bằng API
+    Lấy thông tin đơn tại màn hình Tổng quan
+    Click Xác nhận đơn hàng loạt bằng API                           1        ${don_hang_1}       ${don_hang_2}       #${phuong_thuc_giao} != 0 <=> Tự mang hàng đến bưu cục
+    Kiểm tra đơn hàng trong DS đã xử lý                             ${don_hang_1}
+    Kiểm tra đơn hàng trong DS đã xử lý                             ${don_hang_2}
+    Kiểm tra số lượng đơn chưa xử lý và đã xử lý                    ${don_chua_xu_ly}    ${don_da_xu_ly}     2
 
+[shopee] Check tính năng hủy bỏ yêu cầu trả hàng hoàn tiền
+    [Documentation]     "1. click xác nhận...                 2. click [Hủy bỏ] trong popup "...                 Đóng pop-up, không xử lý gì thêm
+    [Tags]      KOL-3892     dev    pos-api    system
+#    Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
+#    Cập nhật trạng thái đơn hàng                              ${order_sn}    SHIPPED
+#    Cập nhật trạng thái đơn hàng                              ${order_sn}    IN_CANCEL
+#    Tạo thông tin giao hàng shopee logistics                  ${order_sn}    LOGISTICS_DELIVERY_FAILED
+#    Kiểm tra đơn hàng trong DS Đơn hủy                        ${order_sn}
 
 [Shopee] Kiểm tra đơn hàng có trạng thái CANCELED + LOGISTIC DELIVERY FAILD
     [Documentation]    Tạo 1 đơn hàng trạng thái READY_TO_SHIP -> Chuyển trạng thái "SHIPPED" -> Chuyển trạng thái sang CANCELED -> Đơn hàng ra khỏi tab Đang giao
@@ -73,8 +91,37 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
     Cập nhật trạng thái đơn hàng                              ${order_sn}    TO_CONFIRM_RECEIVE
     Kiểm tra đơn hàng trong DS Đang giao                      ${order_sn}
 
+[Shopee] Tạo đơn hàng đồng bộ về tab đơn hủy và Test thao tác " Đồng ý " hủy đơn hàng trên POS Online
+    [Tags]      KOL-3879      dev    pos-api    system
+    [Documentation]     Tạo đơn đặt hàng READY_TO_SHIP + có trackingno -> Hủy đơn hàng trên sàn -> Đồng ý hủy
+    Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
+    Cập nhật trạng thái đơn hàng                              ${order_sn}       IN_CANCEL
+    Cập nhật trạng thái đơn hàng                              ${order_sn}       IN_CANCEL
+    Kiểm tra đơn hàng trong DS Đơn hủy                        ${order_sn}
+    Tìm đơn đặt hàng theo tab                                 ${order_sn}       to-cancel
+
+
 
 *** Keywords ***
+Kiểm tra đơn hàng trong DS đơn hủy
+    [Arguments]     ${order_sn}
+    wait until keyword succeeds     ${retry}x    ${retry_interval}     Tìm đơn đặt hàng theo tab   ${order_sn}    to-cancel
+
+
+Kiểm tra số lượng đơn chưa xử lý và đã xử lý
+    [Arguments]     ${don_chua_xu_ly}    ${don_da_xu_ly}    ${so_luong}
+    ${don_chua_xu_ly}    evaluate     ${don_chua_xu_ly}-${so_luong}
+    ${don_da_xu_ly}    evaluate     ${don_da_xu_ly}+${so_luong}
+    ${resp}    Lấy thông tin todo-work tại màn hình Tổng quan
+    should contains     ${resp.text}     "resolved":"${don_da_xu_ly}"    "unresolved":"${don_chua_xu_ly}"
+
+Lấy thông tin đơn tại màn hình Tổng quan
+    ${resp}    Lấy thông tin todo-work tại màn hình Tổng quan
+    ${da_xu_ly}    get value from json    ${resp.json()}    $..data.resolved
+    ${chua_xu_ly}    get value from json    ${resp.json()}    $..data.unresolved       # đơn hủy    $..data.cancellation     #    $..data.returnRequests = trả hàng hoàn tiền
+    set test variable     ${don_da_xu_ly}       ${da_xu_ly}[0]
+    set test variable     ${don_chua_xu_ly}     ${chua_xu_ly}[0]
+
 Kiểm tra đơn hàng trong DS chưa xử lý
     [Arguments]     ${order_sn}
     wait until keyword succeeds     ${retry}x    ${retry_interval}     Tìm đơn đặt hàng theo tab   ${order_sn}    unprocessed
@@ -95,7 +142,7 @@ Kiểm tra thông tin đặt hàng
     should be equal as strings     ${resp.json()['orders'][0]['Items'][0]['variation_original_price']}         ${list_gia_san_pham}[0]
 
 Kiểm tra đơn hàng trong DS đã xử lý
-    [Arguments]     ${order_sn}     ${tab_name}
+    [Arguments]     ${order_sn}
     wait until keyword succeeds     ${retry}x    ${retry_interval}   Tìm đơn đặt hàng theo tab       ${order_sn}        processed
 
 Tạo list biến đầu vào cho đơn hàng
