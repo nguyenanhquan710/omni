@@ -78,3 +78,90 @@ Get thông tin đơn hàng Posonline Tiki qua API
     ${get_ten_KH}                   Get data from response json     ${resp.json()}       $..full_name
     set test variable      ${get_ten_KH}       ${get_ten_KH}
     [Return]    ${resp}
+
+Xác nhận đơn hàng tiki chưa xử lý trên posonline
+    [Arguments]    ${order_id}      ${shop_id}    ${confirm}=true
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
+    ${data}       catenate          {"orders":[{"ShopId":"${shop_id}","OrderId":"${order_id}","Confirmed":${confirm}}]}
+    Create Session    api    ${endpoint_kvpos_oders}  verify=True    timeout=${timeout}   max_retries=${max_retries}
+    ${resp}=    Post Request    api    /orders/tiki/dropship/confirm   data=${data}    headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.json()}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200
+
+Xác nhận danh sách đơn hàng dropship tiki trên posonline
+    [Arguments]    ${list_order_id}      ${shop_id}    ${confirm}=true
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
+    ${count}      get length    ${list_order_id}
+    ${list_order_str}   catenate    ${EMPTY}
+    FOR     ${i}    IN RANGE    ${count}
+            ${list_order_str}   catenate    ${list_order_str}{"ShopId":"${shop_id}","OrderId":"${list_order_id[${i}]}","Confirmed":${confirm}},
+    END
+    ${list_order_str}    get substring   ${list_order_str}    0    -1
+    log    ${list_order_str}
+    ${data}       catenate          {"orders":[${list_order_str}]}
+    Create Session    api    ${endpoint_kvpos_oders}  verify=True    timeout=${timeout}   max_retries=${max_retries}
+    ${resp}=    Post Request    api    /orders/tiki/dropship/confirm   data=${data}    headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.json()}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200
+
+Xác nhận đơn hàng seller delivery tiki chưa xử lý trên posonline
+    [Documentation]    item_enough    full: còn hàng  -  none: hết hàng
+    [Arguments]    ${order_id}      ${shop_id}    ${item_enough}=full
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
+    ${data}       catenate          {"orders":[{"ShopId":"${shop_id}","OrderId":"${order_id}","FulfillmentType":"seller_delivery","AvailableItemIds":[],"ItemEnough": "${item_enough}"}]}
+    Create Session    api    ${endpoint_kvpos_oders}  verify=True    timeout=${timeout}   max_retries=${max_retries}
+    ${resp}=    Post Request    api    /orders/tiki/confirm   data=${data}    headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.json()}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200
+
+Xác nhận danh sách đơn hàng seller delivery tiki chưa xử lý trên posonline
+    [Documentation]    item_enough    full: còn hàng  -  none: hết hàng
+    [Arguments]    ${list_order_id}      ${shop_id}    ${item_enough}=full
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
+    ${count}      get length    ${list_order_id}
+    ${list_order_str}   catenate    ${EMPTY}
+    FOR     ${i}    IN RANGE    ${count}
+            ${list_order_str}   catenate    ${list_order_str}{"ShopId":"${shop_id}","OrderId":"${list_order_id[${i}]}","FulfillmentType":"seller_delivery","AvailableItemIds":[],"ItemEnough": "${item_enough}"},
+    END
+    ${list_order_str}    get substring   ${list_order_str}    0    -1
+    log    ${list_order_str}
+    ${data}       catenate          {"orders":[${list_order_str}]}
+    Create Session    api    ${endpoint_kvpos_oders}  verify=True    timeout=${timeout}   max_retries=${max_retries}
+    ${resp}=    Post Request    api    /orders/tiki/confirm   data=${data}    headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.json()}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200
+
+Chuyển sang trạng thái đã sẵn sàng giao cho đơn hàng tiki
+    [Arguments]    ${order_id}
+    ${response}     Lấy đơn hàng chưa sẵn sàng giao trong DS Đã xử lý
+    ${id}           Get data from response json    ${response.json()}    $..orders[?(@.OrderId=='${order_id}')]._id
+    Log    ${id}
+    ${data}       Catenate     {"OrderProcess":2}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
+    Create Session    api    ${endpoint_kvpos_oders}  verify=True    timeout=${timeout}   max_retries=${max_retries}
+    ${resp}=    Put Request    api    /orders/${id}   data=${data}    headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.json()}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200
+
+In phiếu giao cho đơn hàng tiki
+    [Documentation]     tikiLabel:   Nhãn vận chuyển=shipping_stamp_url , Phiếu danh sách sản phẩm=shipping_label_url , cả 2=shipping_stamp_url,shipping_label_url
+    ...                 platform:    Tiki=TikiOrder
+    [Arguments]    ${order_id}    ${platform}   ${tikiLabels}=shipping_stamp_url,shipping_label_url
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
+    ${params}     Create Dictionary     orderIds=${order_id}    platform=${platform}    tikiLabels=${tikiLabels}
+    Create Session    api    ${endpoint_kvpos_oders}  verify=True    timeout=${timeout}   max_retries=${max_retries}
+    ${resp}=    Get Request    api    /orders/airway-bills  params=${params}  headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.json()}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200

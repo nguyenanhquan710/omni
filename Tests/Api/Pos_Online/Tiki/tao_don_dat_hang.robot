@@ -68,7 +68,7 @@ ${SUITE_DOCUMENTATION}              seller_delivery = Nhà bán vận hành
     ...                 EXPECT: Xác nhận còn hàng thành công đơn hàng chuyển từ tab "chưa xử lý" sang tab "đã xử lý"
     [Tags]              KOL-6875   dev   pos-api   tiki    system
     Tạo đơn hàng tiki trên posonline                            ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}   ${gia_san_pham}   ${so_luong_sp_tiki}   dropship   queueing
-    Xác nhận đơn hàng chưa xử lý trên posonline                 ${order_sn}      ${tiki_api_shop_id}
+    Xác nhận đơn hàng tiki chưa xử lý trên posonline            ${order_sn}      ${tiki_api_shop_id}
     Kiểm tra đơn hàng chưa sẵn sàng giao trong DS Đã xử lý      ${order_sn}
 
 [Tiki] Xác nhận hết hàng đơn dropship Tiki
@@ -77,7 +77,7 @@ ${SUITE_DOCUMENTATION}              seller_delivery = Nhà bán vận hành
     ...                 Chưa triển khai tab Đã hũy cho đơn dropship -> nên chỉ check đơn mất khỏi tab chưa xử lý
     [Tags]           	KOL-6876   dev   pos-api   tiki    system
     Tạo đơn hàng tiki trên posonline                            ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}   ${gia_san_pham}   ${so_luong_sp_tiki}   dropship   queueing
-    Xác nhận đơn hàng chưa xử lý trên posonline                 ${order_sn}      ${tiki_api_shop_id}        confirm=false
+    Xác nhận đơn hàng tiki chưa xử lý trên posonline            ${order_sn}      ${tiki_api_shop_id}        confirm=false
     Kiểm tra đơn hàng không nằm trong DS Chưa xử lý             ${order_sn}
 #    Kiểm tra đơn hàng trong DS Đã hủy                           ${order_sn}        #pos chưa có luồng đơn này về DS đơn hủy
 
@@ -85,16 +85,16 @@ ${SUITE_DOCUMENTATION}              seller_delivery = Nhà bán vận hành
     [Documentation]     Tạo Đơn hàng seller_delivery trên sàn TIKI có trạng thái "Statuses = queueing ". click "Xác nhận đơn" chọn còn hàng
     ...                 EXPECT: Xác nhận còn hàng thành công đơn hàng chuyển từ tab "chưa xử lý" sang tab "đang giao"
     [Tags]              KOL-6914   dev   pos-api   tiki   system
-    Tạo đơn hàng tiki trên posonline                                ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}     ${so_luong_sp_tiki}     seller_delivery      queueing
-    Xác nhận đơn hàng seller delivery chưa xử lý trên posonline     ${order_sn}      ${tiki_api_shop_id}
-    Kiểm tra đơn hàng trong DS Đang giao                            ${order_sn}
+    Tạo đơn hàng tiki trên posonline                                     ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}     ${so_luong_sp_tiki}     seller_delivery      queueing
+    Xác nhận đơn hàng seller delivery tiki chưa xử lý trên posonline     ${order_sn}      ${tiki_api_shop_id}
+    Kiểm tra đơn hàng trong DS Đang giao                                 ${order_sn}
 
 [Tiki] Xác nhận hết hàng đơn seller_delivery Tiki
     [Documentation]     Tạo Đơn hàng seller_delivery trên sàn TIKI có trạng thái "Statuses = queueing ". click "Xác nhận đơn" chọn hết hàng
     ...                 EXPECT: Xác nhận hết hàng thành công đơn hàng chuyển từ tab "chưa xử lý" sang tab "đã hủy"
     ...                 BUG: đơn hàng về tab đang giao thay vì đã hủy
     [Tags]              KOL-6919   dev    pos-api   tiki   system
-    Tạo đơn hàng tiki trên posonline                                ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}     ${so_luong_sp_tiki}     seller_delivery      queueing
-    Xác nhận đơn hàng seller delivery chưa xử lý trên posonline     ${order_sn}      ${tiki_api_shop_id}    item_enough=none
-    Kiểm tra đơn hàng không nằm trong DS Chưa xử lý                 ${order_sn}
+    Tạo đơn hàng tiki trên posonline                                     ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}     ${so_luong_sp_tiki}     seller_delivery      queueing
+    Xác nhận đơn hàng seller delivery tiki chưa xử lý trên posonline     ${order_sn}      ${tiki_api_shop_id}    item_enough=none
+    Kiểm tra đơn hàng không nằm trong DS Chưa xử lý                      ${order_sn}
 #    Kiểm tra đơn hàng trong DS Đã hủy                               ${order_sn}
