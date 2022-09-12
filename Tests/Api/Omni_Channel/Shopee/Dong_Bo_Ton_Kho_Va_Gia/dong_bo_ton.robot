@@ -11,7 +11,7 @@ ${ma_sku_shopee}     AUTOinventoryCaseShopee
 ${ma_sp_kv}          AUTOinventoryCase1
 ######### KOL_7693 ####
 ${sku_sp_san_kv_7693}           kol7693SHOPEEinve478
-${ten_sp_KV_7693}              hh đồng bộ tồn shopee 1vsn 988
+${ten_sp_KV_7693}               Bút chì nhiều màu
 ###### KOL-10181 ###
 ${sku_sp_01_san_10181}             10181shopeelhdiqio783
 ${sku_sp_02_san_10181}             kolShopee1VN10181
