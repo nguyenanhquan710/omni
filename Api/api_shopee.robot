@@ -242,24 +242,19 @@ Tạo đơn đặt hàng shopee có các phí sàn thu
     ${length}     Get Length    ${list_sku_san_pham}
     ${data_item}      Create List
     ${data_item_Escrow}    create list
-    ${tong_tien_hang}    set variable    0
-    FOR      ${i}    IN RANGE     ${length}
-        ${tien_sp}    evaluate    ${list_so_luong_san_pham[${i}]}*${list_gia_san_pham[${i}]}
-        ${tong_tien_hang}    evaluate    ${tong_tien_hang}+${tien_sp}
-    END
-    log     ${tong_tien_hang}
-    ${tien_hang_sau_giam_gia}    evaluate     ${tong_tien_hang}-${giam_gia_dh}
     FOR    ${index}      IN RANGE    ${length}
         ${get_item_id}     ${get_parent_item_id}     ${get_item_sku}    Get item id, parent item id and item sku in Shopee by Shopee Product Sku thr API    ${input_shopee}    ${list_sku_san_pham[${index}]}
         ${resp}    API GET thông tin hàng hóa trên sàn Shopee     ${input_shopee}     ${list_sku_san_pham[${index}]}
         ${get_item_name}      get value from json     ${resp.json()}    $..Data[?(@.ItemSku=='${get_item_sku}')].ItemName
         ${get_item_name}    set variable     ${get_item_name}[0]
+        ${tien_sp}    evaluate    ${list_so_luong_san_pham[${index}]}*${list_gia_san_pham[${index}]}
+        ${tien_sp_discount}    evaluate    ${tien_sp}-${giam_gia_dh}
         IF     '${get_item_id}'=='${get_parent_item_id}'
             Append To List     ${data_item}     { "itemId": "${get_item_id}", "itemSku": "${get_item_sku}", "itemName": "${get_item_name}", "variationOriginalPrice": ${list_gia_san_pham[${index}]}, "variationQuantityPurchased": ${list_so_luong_san_pham[${index}]} }
-            Append To List     ${data_item_Escrow}     { "item_id": ${get_item_id }, "item_name": "${get_item_name}", "item_sku": "${get_item_sku}", "model_id": 0, "model_name": "", "model_sku": "", "original_price": ${tong_tien_hang}, "discounted_price": ${tien_hang_sau_giam_gia}, "discount_from_coin": 0, "discount_from_voucher_shopee": 0, "discount_from_voucher_seller": 0, "activity_type": "", "is_main_item": false, "activity_id": 0, "quantity_purchased": ${list_so_luong_san_pham}[${index}] }
+            Append To List     ${data_item_Escrow}     { "item_id": ${get_item_id }, "item_name": "${get_item_name}", "item_sku": "${get_item_sku}", "model_id": 0, "model_name": "", "model_sku": "", "original_price": ${tien_sp}, "discounted_price": ${tien_sp_discount}, "discount_from_coin": 0, "discount_from_voucher_shopee": 0, "discount_from_voucher_seller": 0, "activity_type": "", "is_main_item": false, "activity_id": 0, "quantity_purchased": ${list_so_luong_san_pham}[${index}] }
         ELSE
             Append To List     ${data_item}     {"itemId":${get_parent_item_id},"itemSku":"${get_item_sku}","variationId":${get_item_id},"variationSku":"${get_item_sku}","variationOriginalPrice": ${list_gia_san_pham[${index}]},"variationQuantityPurchased": ${list_so_luong_san_pham[${index}]}}
-            Append To List     ${data_item_Escrow}     { "item_id": ${get_parent_item_id }, "item_name": "${get_item_name}", "item_sku": "${get_item_sku}", "model_id": 0, "model_name": "", "model_sku": "", "original_price": ${tong_tien_hang}, "discounted_price": ${tien_hang_sau_giam_gia}, "discount_from_coin": 0, "discount_from_voucher_shopee": 0, "discount_from_voucher_seller": 0, "activity_type": "", "is_main_item": false, "activity_id": 0, "quantity_purchased": ${list_so_luong_san_pham}[${index}] }
+            Append To List     ${data_item_Escrow}     { "item_id": ${get_parent_item_id }, "item_name": "${get_item_name}", "item_sku": "${get_item_sku}", "model_id": 0, "model_name": "", "model_sku": "", "original_price": ${tien_sp}, "discounted_price": ${tien_sp_discount}, "discount_from_coin": 0, "discount_from_voucher_shopee": 0, "discount_from_voucher_seller": 0, "activity_type": "", "is_main_item": false, "activity_id": 0, "quantity_purchased": ${list_so_luong_san_pham}[${index}] }
         END
     END
     Log     ${data_item}
@@ -307,24 +302,19 @@ Create order Shopee
     ${length}     Get Length    ${list_sku_san_pham}
     ${data_item}      Create List
     ${data_item_Escrow}    create list
-    ${tong_tien_hang}    set variable    0
-    FOR      ${i}    IN RANGE     ${length}
-        ${tien_sp}    evaluate    ${list_so_luong_san_pham[${i}]}*${list_gia_san_pham[${i}]}
-        ${tong_tien_hang}    evaluate    ${tong_tien_hang}+${tien_sp}
-    END
-    log     ${tong_tien_hang}
-    ${tien_hang_sau_giam_gia}    evaluate     ${tong_tien_hang}-${giam_gia_dh}
     FOR    ${index}      IN RANGE    ${length}
         ${get_item_id}     ${get_parent_item_id}     ${get_item_sku}    Get item id, parent item id and item sku in Shopee by Shopee Product Sku thr API    ${input_shopee}    ${list_sku_san_pham[${index}]}
         ${resp}    API GET thông tin hàng hóa trên sàn Shopee     ${input_shopee}     ${list_sku_san_pham[${index}]}
         ${get_item_name}      get value from json     ${resp.json()}    $..Data[?(@.ItemSku=='${get_item_sku}')].ItemName
         ${get_item_name}    set variable     ${get_item_name}[0]
+        ${tien_sp}    evaluate    ${list_so_luong_san_pham[${index}]}*${list_gia_san_pham[${index}]}
+        ${tien_sp_discount}    evaluate    ${tien_sp}-${giam_gia_dh}
         IF     '${get_item_id}'=='${get_parent_item_id}'
             Append To List     ${data_item}     { "itemId": "${get_item_id}", "itemSku": "${get_item_sku}", "itemName": "${get_item_name}", "variationOriginalPrice": ${list_gia_san_pham[${index}]}, "variationQuantityPurchased": ${list_so_luong_san_pham[${index}]} }
-            Append To List     ${data_item_Escrow}     { "item_id": ${get_item_id }, "item_name": "${get_item_name}", "item_sku": "${get_item_sku}", "model_id": 0, "model_name": "", "model_sku": "", "original_price": ${tong_tien_hang}, "discounted_price": ${tien_hang_sau_giam_gia}, "discount_from_coin": 0, "discount_from_voucher_shopee": 0, "discount_from_voucher_seller": 0, "activity_type": "", "is_main_item": false, "activity_id": 0, "quantity_purchased": ${list_so_luong_san_pham}[${index}] }
+            Append To List     ${data_item_Escrow}     { "item_id": ${get_item_id }, "item_name": "${get_item_name}", "item_sku": "${get_item_sku}", "model_id": 0, "model_name": "", "model_sku": "", "original_price": ${tien_sp}, "discounted_price": ${tien_sp_discount}, "discount_from_coin": 0, "discount_from_voucher_shopee": 0, "discount_from_voucher_seller": 0, "activity_type": "", "is_main_item": false, "activity_id": 0, "quantity_purchased": ${list_so_luong_san_pham}[${index}] }
         ELSE
             Append To List     ${data_item}     {"itemId":${get_parent_item_id},"itemSku":"${get_item_sku}","variationId":${get_item_id},"variationSku":"${get_item_sku}","variationOriginalPrice": ${list_gia_san_pham[${index}]},"variationQuantityPurchased": ${list_so_luong_san_pham[${index}]}}
-            Append To List     ${data_item_Escrow}     { "item_id": ${get_parent_item_id }, "item_name": "${get_item_name}", "item_sku": "${get_item_sku}", "model_id": 0, "model_name": "", "model_sku": "", "original_price": ${tong_tien_hang}, "discounted_price": ${tien_hang_sau_giam_gia}, "discount_from_coin": 0, "discount_from_voucher_shopee": 0, "discount_from_voucher_seller": 0, "activity_type": "", "is_main_item": false, "activity_id": 0, "quantity_purchased": ${list_so_luong_san_pham}[${index}] }
+            Append To List     ${data_item_Escrow}     { "item_id": ${get_parent_item_id }, "item_name": "${get_item_name}", "item_sku": "${get_item_sku}", "model_id": 0, "model_name": "", "model_sku": "", "original_price": ${tien_sp}, "discounted_price": ${tien_sp_discount}, "discount_from_coin": 0, "discount_from_voucher_shopee": 0, "discount_from_voucher_seller": 0, "activity_type": "", "is_main_item": false, "activity_id": 0, "quantity_purchased": ${list_so_luong_san_pham}[${index}] }
         END
     END
     Log     ${data_item}
