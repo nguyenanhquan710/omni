@@ -32,7 +32,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
     Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           100000
     Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos           ${shopee_shop}      ${list_sku_san_pham}     ${list_so_luong_san_pham}   ${list_gia_san_pham}    READY_TO_SHIP
     Lấy thông tin đơn hàng                                          ${order_sn}         ${shopee_api_shop_id}
-    Kiểm tra đơn hàng trong DS đã xử lý                             ${order_sn}         processed
+    Kiểm tra đơn hàng trong DS đã xử lý                             ${order_sn}
     Kiểm tra thông tin đặt hàng                                     ${order_sn}         processed     "OrderProcess":1,        "PosOnlineStatus":1     # Đax xử lý
     Cập nhật trạng thái đơn hàng                                    ${order_sn}         SHIPPED
 #    Post Webhook trạng thái đơn                                     ${shopee_shop}      ${order_sn}     SHIPPED
@@ -43,6 +43,30 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
     Kiểm tra đơn hàng trong DS Đã giao                              ${order_sn}
 
 [SHOPEE] Chuẩn bị hàng hàng loạt theo phương thức hãng vận chuyển đến lấy hàng
+    [Documentation]     Tạo 2 đơn hàng A,B trên sàn có trang thái " READY_TO_SHIP" chưa có tracking_no đồng bộ về tab chưa xử lý
+              ...       Check chọn 2 đơn hàng >> click button [Nhận đơn] >>Chọn "gửi hàng tại bưu cục" >> click xác nhận
+              ...       EXCEPT     Chuyển các đơn đã xác nhận đơn thành công sang danh sách đơn đã xử lý
+              ...      Tại màn hình tổng quan việc cần làm số liệu đơn chưa xử lý - 2, số liệu đơn đã xử lý +2
+              ...      Tại màn hình tổng quan thành quả hôm nay đơn đã giải quyết + 2
+
+    [Tags]      KOL-8110     dev    pos-api    system
+    Tạo biến hàng hóa sàn và KV                                     shopee10004l1
+    Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
+    Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
+    Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           100000
+    Tạo đơn đặt hàng sàn shopee trên KV pos                         ${shopee_shop}      ${list_sku_san_pham}     ${list_so_luong_san_pham}   ${list_gia_san_pham}    READY_TO_SHIP
+    Đặt tên đơn hàng mã đơn hàng                                    ${order_sn}         don_hang_1
+    Tạo đơn đặt hàng sàn shopee trên KV pos                         ${shopee_shop}      ${list_sku_san_pham}     ${list_so_luong_san_pham}   ${list_gia_san_pham}    READY_TO_SHIP
+    Đặt tên đơn hàng mã đơn hàng                                    ${order_sn}         don_hang_2
+    Kiểm tra đơn hàng trong DS chưa xử lý                           ${don_hang_1}
+    Kiểm tra đơn hàng trong DS chưa xử lý                           ${don_hang_2}
+    Lấy thông tin đơn tại màn hình Tổng quan
+    Click Xác nhận đơn hàng loạt bằng API                           0        ${don_hang_1}       ${don_hang_2}       #${phuong_thuc_giao} != 0 <=> Tự mang hàng đến bưu cục
+    Kiểm tra đơn hàng trong DS đã xử lý                             ${don_hang_1}
+    Kiểm tra đơn hàng trong DS đã xử lý                             ${don_hang_2}
+    Kiểm tra số lượng đơn chưa xử lý và đã xử lý                    ${don_chua_xu_ly}    ${don_da_xu_ly}     2
+
+[SHOPEE] Chuẩn bị hàng hàng loạt theo phương thức gửi hàng tại bưu cục
     [Documentation]     Tạo 2 đơn hàng A,B trên sàn có trang thái " READY_TO_SHIP" chưa có tracking_no đồng bộ về tab chưa xử lý
               ...       Check chọn 2 đơn hàng >> click button [Nhận đơn] >>Chọn "gửi hàng tại bưu cục" >> click xác nhận
               ...       EXCEPT     Chuyển các đơn đã xác nhận đơn thành công sang danh sách đơn đã xử lý
@@ -69,7 +93,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
 [shopee] Check tính năng hủy bỏ yêu cầu trả hàng hoàn tiền
     [Documentation]     "1. click xác nhận...                 2. click [Hủy bỏ] trong popup "...                 Đóng pop-up, không xử lý gì thêm
     [Tags]      KOL-3892     dev    pos-api    system
-#    Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
+    Tạo đơn hàng return sàn Shopee Pos Online                 ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}     READY_TO_SHIP       ${shopee_api_partner_id}
 #    Cập nhật trạng thái đơn hàng                              ${order_sn}    SHIPPED
 #    Cập nhật trạng thái đơn hàng                              ${order_sn}    IN_CANCEL
 #    Tạo thông tin giao hàng shopee logistics                  ${order_sn}    LOGISTICS_DELIVERY_FAILED
@@ -99,15 +123,9 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
     Cập nhật trạng thái đơn hàng                              ${order_sn}       IN_CANCEL
     Kiểm tra đơn hàng trong DS Đơn hủy                        ${order_sn}
     Tìm đơn đặt hàng theo tab                                 ${order_sn}       to-cancel
-
-
+    Click đồng ý Hủy đơn trên tab Đơn hủy                     ${order_sn}
 
 *** Keywords ***
-Kiểm tra đơn hàng trong DS đơn hủy
-    [Arguments]     ${order_sn}
-    wait until keyword succeeds     ${retry}x    ${retry_interval}     Tìm đơn đặt hàng theo tab   ${order_sn}    to-cancel
-
-
 Kiểm tra số lượng đơn chưa xử lý và đã xử lý
     [Arguments]     ${don_chua_xu_ly}    ${don_da_xu_ly}    ${so_luong}
     ${don_chua_xu_ly}    evaluate     ${don_chua_xu_ly}-${so_luong}

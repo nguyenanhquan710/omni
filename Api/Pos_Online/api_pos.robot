@@ -11,7 +11,15 @@ ${endpoint_oders_get}                               /orders/get
 
 *** Keywords ***
 Click đồng ý Hủy đơn trên tab Đơn hủy
-    [Arguments]
+    [Arguments]    ${ma_don_hang}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
+    Create Session    lolo1    ${endpoint_kvpos_oders}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${body}    set variable     {"shopId":${shopee_api_shop_id},"platform":"ShopeeOrder","operation":"ACCEPT"}
+    ${resp1}=    Post Request    lolo1    /orders/${ma_don_hang}/buyer-cancellation     headers=${headers}    data=${body}
+    Log    ${resp1.text}
+    should contain     ${resp1.text}    "message":"OK"
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    [Return]     ${resp1}
 
 Lấy thông tin todo-work tại màn hình Tổng quan
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
