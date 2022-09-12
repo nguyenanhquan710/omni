@@ -44,7 +44,7 @@ ${ma_Sku_sp_san}      AUTOinventoryCase
     Kiểm tra Lịch sử đồng bộ                  ${ma_sp_kv} thành công: SL sẵn bán: ${ton_cong_dathangnhap}
 
 [Tiktok] Check đồng bộ tồn khi bật đồng bộ tồn chọn slb=Tồn kho - Khách đặt
-    [Tags]     KOL-8320     tiktok      system   live    dev   api    inventory
+    [Tags]     KOL-8320  tiktok   system   live   api   inventory  #dev
     [Documentation]    1.  Bật đồng bộ tồn theo công thức số lượng bán = Tồn kho - KH đặt
        ...             2.  Hàng hóa A là hàng ở KV đã mapping với hàng hóa A trên sàn
        ...             3:  Đặt hàng trên KV

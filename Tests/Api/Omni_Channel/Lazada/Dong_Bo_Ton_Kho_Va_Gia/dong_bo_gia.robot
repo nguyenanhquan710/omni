@@ -51,11 +51,13 @@ ${ma_sp_kv}                   AUTOinventoryCaseLazada
     [Tags]    KOL-7685    lazada     system    live   dev  api     price
     Lấy id hàng hóa trên KV                                     ${ma_sp_kv}
     Lấy id bảng giá                                             AutoPricebook
+    Thêm mới hàng hóa vào bảng giá qua API                      ${pricebook_id}       ${id_sp_kv}
     Lấy thông tin cấu hình thiết lập                            lazada
-    Bật đồng bộ giá                                             lazada             ${pricebook_id}        ${pricebook_id}
-    Mapping hàng hóa trên sàn Lazada với sản phẩm KV            ${ma_sku_lazada}   ${ma_sp_kv}
-    Xóa hàng hóa khỏi bảng giá qua API                          ${pricebook_id}    ${id_sp_kv}
+    Bật đồng bộ giá                                             lazada                ${pricebook_id}     ${pricebook_id}
+    Mapping hàng hóa trên sàn Lazada với sản phẩm KV            ${ma_sku_lazada}      ${ma_sp_kv}
+    Xóa hàng hóa khỏi bảng giá qua API                          ${pricebook_id}       ${id_sp_kv}
     Lấy item id của sản phẩm                                    ${lazada_shop}        ${ma_sp_kv}
+    Kiểm tra giá của hàng hóa trên sàn đã đồng bộ về bảng giá chung                   ${ma_sp_kv}
     Lấy giá của hàng hóa trên sàn tmdt lazada
     Thay đổi giá bán theo VND trong bảng giá qua API            AutoPricebook      20000                  ${pricebook_id}
     Kiểm tra giá của hàng hóa không đồng bộ lên sàn lazada
@@ -219,10 +221,25 @@ Lấy giá của hàng hóa trên sàn tmdt lazada
     set test variable    ${gia_cu}     ${gia_cu}[0]
 
 Kiểm tra giá của hàng hóa không đồng bộ lên sàn lazada
+    sleep    60s
     ${response}     Get item information via lazada api     ${parent_item_id}   ${item_id}
     log    ${response.json()}
     ${gia_lazada}      Get Value From Json          ${response.json()}     $..data..price
     should be equal    ${gia_cu}     ${gia_lazada}[0]
+
+Kiểm tra giá của hàng hóa trên sàn đã đồng bộ về bảng giá chung
+    [Arguments]    ${ma_sp_kv}
+    ${check}    run keyword and return status    Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Kiểm tra đồng bộ giá theo bảng giá chung   ${ma_sp_kv}
+    run keyword if    '${check}'=='False'    Fail    Giá chưa được đồng bộ về bảng giá chung
+
+Kiểm tra đồng bộ giá theo bảng giá chung
+    [Documentation]    chạy keyword "Lấy item id của sản phẩm" trước để lấy parent_item_id và item_id
+    [Arguments]     ${ma_sp_kv}
+    ${response}     Get item information via lazada api     ${parent_item_id}   ${item_id}
+    log    ${response.json()}
+    ${gia_moi}      Get Value From Json          ${response.json()}     $..data..price
+    Lấy giá hàng hóa trên KV                     ${ma_sp_kv}
+    should be equal    ${gia_moi}[0]       ${gia_sp_kv}
 
 Kiểm tra đồng bộ giá khi vừa liên kết hàng hóa
     [Arguments]    ${ma_sp_kv}
