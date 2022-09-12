@@ -36,7 +36,7 @@ Suite Setup        Get BearerToken as suite variable    admin
 
 #[Lazada] Kiểm tra nút 'Chuẩn bị hàng'
 #    [Documentation]    Chuẩn bị hàng -> đơn hàng chuyển từ tab 'chưa xử lý' sang tab 'đã xử lý'
-#    [Tags]    KOL-3845      dev    pos-api      system
+#    [Tags]    KOL-3845      dev    pos-api      system     smoke
 #    Tạo đơn đặt hàng sàn lazada trên KV pos                     ${lazada_api_shop_id}       repacked
 #    Kiểm tra đơn hàng trong DS Chưa xử lý                       ${order_id}
 #    Xác nhận đơn lazada qua api                                 ${order_id}                 ${lazada_api_shop_id}
@@ -44,7 +44,7 @@ Suite Setup        Get BearerToken as suite variable    admin
 
 [Lazada] Tạo đơn hàng Đã xử lý
     [Documentation]    Tạo Đơn hàng trên sàn có trạng thái packed/ready_to_ship     EXPECT: Đơn hàng  đồng bộ về trong DS " đã xử lý "
-    [Tags]      KOL-3846    dev    pos-api    system
+    [Tags]      KOL-3846    dev    pos-api    system     smoke
     Tạo đơn đặt hàng sàn lazada trên KV pos                     ${lazada_api_shop_id}       ready_to_ship
     Kiểm tra đơn hàng đã sẵn sàng giao trong DS Đã xử lý        ${order_id}
 
