@@ -107,7 +107,7 @@ Tính số lượng tồn mới
 
 Kiểm tra đơn hàng trong danh sách lỗi
     [Arguments]    ${ma_dh_kv}     @{check_msg}
-    wait until keyword succeeds    ${retry}x     ${retry_interval}     Kiểm tra danh sách đơn lỗi   ${ma_dh_kv}          @{check_msg}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}     Kiểm tra danh sách đơn lỗi   ${ma_dh_kv}       @{check_msg}
 
 Kiểm tra danh sách đơn lỗi
     [Arguments]    ${ma_dh_kv}     @{check_msg}

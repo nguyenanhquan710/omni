@@ -30,7 +30,7 @@ ${SUITE_DOCUMENTATION}              seller_delivery = Nhà bán vận hành
     ...                 EXPECT: Xác nhận còn hàng thành công các đơn hàng chuyển từ tab "chưa xử lý" sang tab "đã xử lý"
     [Tags]              KOL-6976  dev    pos-api   tiki   system
     Tạo đơn hàng tiki và lấy danh sách mã đơn hàng                  ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}    ${so_luong_sp_tiki}     dropship      queueing
-    Xác nhận danh sách đơn hàng dropship trên posonline             ${list_order_sn}      ${tiki_api_shop_id}
+    Xác nhận danh sách đơn hàng dropship tiki trên posonline        ${list_order_sn}      ${tiki_api_shop_id}
     Kiểm tra đơn hàng chưa sẵn sàng giao trong DS Đã xử lý          ${list_order_sn[0]}
     Kiểm tra đơn hàng chưa sẵn sàng giao trong DS Đã xử lý          ${list_order_sn[1]}
 
@@ -39,17 +39,17 @@ ${SUITE_DOCUMENTATION}              seller_delivery = Nhà bán vận hành
     ...                 EXPECT: Xác nhận hết hàng thành công các đơn hàng chuyển từ tab "chưa xử lý" sang tab "đã hủy"
     ...                 BUG: k về tab đã hủy
     [Tags]              KOL-7003   dev   pos-api   tiki   system
-    Tạo đơn hàng tiki và lấy danh sách mã đơn hàng                              ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}    ${so_luong_sp_tiki}     seller_delivery      queueing
-    Xác nhận danh sách đơn hàng seller delivery chưa xử lý trên posonline       ${list_order_sn}      ${tiki_api_shop_id}   confirm=false
-    Kiểm tra đơn hàng không nằm trong DS Chưa xử lý                             ${list_order_sn[0]}
-    Kiểm tra đơn hàng không nằm trong DS Chưa xử lý                             ${list_order_sn[1]}
+    Tạo đơn hàng tiki và lấy danh sách mã đơn hàng                                   ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}    ${so_luong_sp_tiki}     seller_delivery      queueing
+    Xác nhận danh sách đơn hàng seller delivery tiki chưa xử lý trên posonline       ${list_order_sn}      ${tiki_api_shop_id}   confirm=false
+    Kiểm tra đơn hàng không nằm trong DS Chưa xử lý                                  ${list_order_sn[0]}
+    Kiểm tra đơn hàng không nằm trong DS Chưa xử lý                                  ${list_order_sn[1]}
 
 [Tiki] Xác nhận hết hàng hàng loạt đơn dropship Tiki
     [Documentation]     Tạo 2 Đơn hàng dropship trên sàn TIKI có trạng thái "Statuses = queueing ". Check chọn 2 đơn hàng click "nhận đơn" hàng loạt, chọn hết hàng
     ...                 EXPECT: Xác nhận hết hàng thành công các đơn hàng chuyển từ tab "chưa xử lý" sang tab "đã hủy"
     [Tags]              KOL-7006   dev   pos-api   tiki   system
     Tạo đơn hàng tiki và lấy danh sách mã đơn hàng                  ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}    ${so_luong_sp_tiki}     dropship      queueing
-    Xác nhận danh sách đơn hàng dropship trên posonline             ${list_order_sn}      ${tiki_api_shop_id}
+    Xác nhận danh sách đơn hàng dropship tiki trên posonline        ${list_order_sn}      ${tiki_api_shop_id}
     Kiểm tra đơn hàng không nằm trong DS Chưa xử lý                 ${list_order_sn[0]}
     Kiểm tra đơn hàng không nằm trong DS Chưa xử lý                 ${list_order_sn[1]}
 
@@ -96,5 +96,5 @@ ${SUITE_DOCUMENTATION}              seller_delivery = Nhà bán vận hành
     Tạo đơn hàng tiki trên posonline                            ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}    ${so_luong_sp_tiki}      dropship       packaging
     Lấy thông tin đơn hàng pos online tiki                      ${order_sn}
     Kiểm tra đơn hàng chưa sẵn sàng giao trong DS Đã xử lý      ${order_sn}
-    Chuyển sang trạng thái đã sẵn sàng giao cho đơn hàng        ${order_sn}
+    Chuyển sang trạng thái đã sẵn sàng giao cho đơn hàng tiki   ${order_sn}
     Kiểm tra đơn hàng đã sẵn sàng giao trong DS Đã xử lý        ${order_sn}
