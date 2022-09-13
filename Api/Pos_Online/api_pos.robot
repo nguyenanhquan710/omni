@@ -158,6 +158,17 @@ Lấy tất cả đơn hàng sẵn sàng giao trong DS Đã xử lý
     log    ${resp1.status_code}
     [Return]     ${resp1}
 
+Lấy tất cả đơn hàng trong DS Đã xử lý
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
+    ${data_cancel_oder}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034","tab":"processed","exact":true}
+    Log    ${data_cancel_oder}
+    Create Session    lolo1    ${endpoint_kvpos_oders}  verify=True  timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Post Request    lolo1    ${endpoint_oders_get}   data=${data_cancel_oder}    headers=${headers}
+    Log    ${resp1.request.body}
+    Log    ${resp1.json()}
+    log    ${resp1.status_code}
+    [Return]     ${resp1}
+
 Lấy đơn hàng chưa sẵn sàng giao trong DS Đã xử lý
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
     ${data_cancel_oder}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034","tab":"processed","exact":true,"OrderProcess":1}
@@ -181,6 +192,15 @@ Lấy tất cả đơn hàng trong DS Chưa xử lý
     log    ${resp1.status_code}
     Should Be Equal As Strings    ${resp1.status_code}    200
     [Return]    ${resp1}
+
+Kiểm tra đơn hàng có trong DS Đã xử lý
+    [Arguments]    ${order_sn}
+    wait until keyword succeeds    ${retry}x    ${retry_interval}    Kiểm tra đơn hàng có trong DS Đã xử lý - wait success    ${order_sn}
+
+Kiểm tra đơn hàng có trong DS Đã xử lý - wait success
+    [Arguments]    ${order_sn}
+    ${response}     Lấy tất cả đơn hàng trong DS Đã xử lý
+    should contain    ${response.text}      ${order_sn}
 
 Kiểm tra đơn hàng chưa sẵn sàng giao trong DS Đã xử lý
     [Arguments]    ${order_sn}

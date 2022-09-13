@@ -74,3 +74,4 @@ Lấy chi tiết thông tin trạng thái đơn hàng lazada
     set test variable    ${price}       ${price}
     ${get_shipping_carrier}     Get data from response json    ${resp1.json()}      $..order_items.[1].warehouse_code
     set test variable    ${get_shipping_carrier}    ${get_shipping_carrier}
+
