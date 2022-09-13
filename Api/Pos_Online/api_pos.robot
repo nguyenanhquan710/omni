@@ -30,44 +30,6 @@ Lấy thông tin todo-work tại màn hình Tổng quan
     Should Be Equal As Strings    ${resp1.status_code}    200
     [Return]     ${resp1}
 
-Lấy thông tin hãng vận chuyển
-    [Arguments]     ${ma_don_hang}
-    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
-    Create Session    lolo1    ${endpoint_kvpos_oders}    verify=True   timeout=${timeout}     max_retries=${max_retries}
-    ${resp1}=    Get Request    lolo1    /logistics/shopee/init_info?shopId=${shopee_api_shop_id}&orderId=${ma_don_hang}      headers=${headers}
-    Log    ${resp1.text}
-    Should Be Equal As Strings    ${resp1.status_code}    200
-    ${address_id}    set variable     ${resp1.json()['pickup']['address_list'][0]['address_id']}
-    ${pickup_time_id}    set variable      ${resp1.json()['pickup']['address_list'][0]['time_slot_list'][0]['pickup_time_id']}    #     [pickup_time_id]}
-    [Return]     ${address_id}    ${pickup_time_id}
-
-Click Xác nhận đơn hàng loạt bằng API
-    [Documentation]      Giao hàng loạt nhiều  đơn hàng thành công.    ${phuong_thuc_giao} = 0 <=> Hãng VC đến lấy hàng    hoặc    ${phuong_thuc_giao} != 0 <=> Tự mang hàng đến bưu cục
-    [Arguments]     ${phuong_thuc_giao}   @{ma_don_hang}
-    ### Get thông tin giao hàng, hãng vận chuyển, thời gian
-    ${address_id}   ${pickup_time_id}     run keyword if     '${phuong_thuc_giao}'=='0'    Lấy thông tin hãng vận chuyển      ${ma_don_hang[0]}
-    ##### click button nhận đơn
-    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
-    ${data}    create list
-    FOR    ${i}    IN     @{ma_don_hang}
-        ${data_1}    set variable if    '${phuong_thuc_giao}'=='0'     {"shopId":${shopee_api_shop_id},"orderId":"${i}","addressId":${address_id},"branchIdNeeded":true,"pickUpTimeId":"${pickup_time_id}"}
-        ${data_2}    set variable if    '${phuong_thuc_giao}'!='0'     {"shopId":${shopee_api_shop_id},"orderId":"${i}"}
-        run keyword if      '${phuong_thuc_giao}'=='0'     append to list    ${data}    ${data_1}
-        ...    ELSE     append to list    ${data}    ${data_2}
-    END
-    ${data}    convert list to string     ${data}
-    log     ${data}
-    #####
-    ${body}    Set Variable if    '${phuong_thuc_giao}'=='0'     {"orders":[${data}],"pickUp":1,"dropOff":0}     {"orders":[${data}],"pickUp":0,"dropOff":1}
-    Log    ${body}
-    Create Session    lolo1    ${endpoint_kvpos_oders}    verify=True   timeout=${timeout}     max_retries=${max_retries}
-    ${resp1}=    Post Request    lolo1    /logistics/shopee/bulk-init   data=${body}    headers=${headers}
-    Log    ${resp1.request.body}
-    Log    ${resp1.text}
-    log    ${resp1.status_code}
-    Should Be Equal As Strings    ${resp1.status_code}    200
-    [Return]     ${resp1}
-
 Tìm đơn đặt hàng theo tab
     [Documentation]    lỌC THEO SHOPE, TẤT CẢ (in phiếu giao + chưa in phiếu giao), tất cả (chưa sẵn sàng giao + sẵn sàng giao)
     ...     ${ten_tab}    = các trạng thái sau: tab đã xử lý: processed , tab chưa xử lý = unprocessed, tab đơn hủy = to-cancel
