@@ -28,7 +28,7 @@ Suite Setup        run keywords     Login qua API
     Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case1}     pending
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
     Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case1}     ${list_don_gia_san_pham}     ready_to_ship
-    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                           Chờ xử lý
+    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                           Đang xử lý
 
 [Lazada] Tạo hoá đơn trên KV với sản phẩm thường trạng thái ready_to_ship_pending
     [Tags]     	KOL-1707  lazada     system     dev   api    order
