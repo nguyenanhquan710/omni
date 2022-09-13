@@ -48,9 +48,9 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
     Kiểm tra đơn hàng trong DS Đã giao                              ${order_sn}
 
 [Shopee] Tạo đơn hàng Đã xử lý đồng bộ về tab đã giao
-    [Documentation]    ạo Đơn hàng trên sàn có trạng thái " READY_TO_SHIP "  (có tracking_no ) đơn hàng về đã xử lý  Chuyển trạng thái "SHIPPED" -> Chuyển trạng thái sang COMPLETE ->
+    [Documentation]    Tạo Đơn hàng trên sàn có trạng thái " READY_TO_SHIP "  (có tracking_no ) đơn hàng về đã xử lý  Chuyển trạng thái "SHIPPED" -> Chuyển trạng thái sang COMPLETE ->
      ...      EXPECT: Đơn hàng về đúng trạng thái
-    [Tags]    KOL-3861    KOL-3875     dev    pos-api    system     shopee
+    [Tags]    KOL-3861       dev    pos-api    system     shopee
     Tạo biến hàng hóa sàn và KV                                     shopee10004l1
     Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
     Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
