@@ -69,7 +69,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
     Post Webhook trạng thái đơn                                     ${shopee_shop}      ${order_sn}          COMPLETED
     Kiểm tra đơn hàng trong DS Đã giao                              ${order_sn}
 
-[SHOPEE] Chuẩn bị hàng hàng loạt theo phương thức hãng vận chuyển đến lấy hàng
+[Shopee] Chuẩn bị hàng hàng loạt theo phương thức hãng vận chuyển đến lấy hàng
     [Documentation]     Tạo 2 đơn hàng A,B trên sàn có trang thái " READY_TO_SHIP" chưa có tracking_no đồng bộ về tab chưa xử lý
               ...       Check chọn 2 đơn hàng >> click button [Nhận đơn] >>Chọn "gửi hàng tại bưu cục" >> click xác nhận
               ...       EXCEPT     Chuyển các đơn đã xác nhận đơn thành công sang danh sách đơn đã xử lý
@@ -93,7 +93,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
     Kiểm tra đơn hàng trong DS đã xử lý                             ${don_hang_2}
     Kiểm tra số lượng đơn chưa xử lý và đã xử lý                    ${don_chua_xu_ly}    ${don_da_xu_ly}     2
 
-[SHOPEE] Chuẩn bị hàng hàng loạt theo phương thức gửi hàng tại bưu cục
+[Shopee] Chuẩn bị hàng hàng loạt theo phương thức gửi hàng tại bưu cục
     [Documentation]     Tạo 2 đơn hàng A,B trên sàn có trang thái " READY_TO_SHIP" chưa có tracking_no đồng bộ về tab chưa xử lý
               ...       Check chọn 2 đơn hàng >> click button [Nhận đơn] >>Chọn "gửi hàng tại bưu cục" >> click xác nhận
               ...       EXCEPT     Chuyển các đơn đã xác nhận đơn thành công sang danh sách đơn đã xử lý
@@ -124,7 +124,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
     Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
     Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
     Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           100000
-    Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos           ${shopee_shop}      ${list_sku_san_pham}     ${list_so_luong_san_pham}   ${list_gia_san_pham}    READY_TO_SHIP
+    Tạo đơn hàng return sàn Shopee Pos Online                       ${shopee_shop}      ${list_sku_san_pham}     ${list_so_luong_san_pham}   ${list_gia_san_pham}    REQUESTED
     Lấy thông tin đơn hàng                                          ${order_sn}         ${shopee_api_shop_id}
     Kiểm tra đơn hàng trong DS đã xử lý                             ${order_sn}
     Kiểm tra thông tin đặt hàng                                     ${order_sn}         processed     "OrderProcess":1,        "PosOnlineStatus":1     # Đax xử lý
@@ -147,9 +147,11 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
     Kiểm tra đơn hàng trong DS Đang giao                      ${order_sn}
 
 [Shopee] Tạo đơn hàng đồng bộ về tab đơn hủy và Test thao tác " Đồng ý " hủy đơn hàng trên POS Online
-    [Tags]      KOL-3879      dev    pos-api    system    shopee
+#    [Tags]      KOL-3879      dev    pos-api    system    shopee
     [Documentation]     Tạo đơn đặt hàng READY_TO_SHIP + có trackingno -> Hủy đơn hàng trên sàn -> Đồng ý hủy
-    Tạo đơn hàng return sàn Shopee Pos Online    ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    REQUESTED
+    ${order_sn}    Tạo đơn hàng return sàn Shopee Pos Online    ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    REQUESTED
+    ${RES}    Lấy danh sách đơn hàng hoàn trả
+    should contain      ${RES.text}    ${order_sn}
 
 *** Keywords ***
 Kiểm tra số lượng đơn chưa xử lý và đã xử lý

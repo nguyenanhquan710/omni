@@ -168,8 +168,10 @@ Tạo đơn hàng return sàn Shopee Pos Online
     [Return]     ${order_sn}
 
 Lấy danh sách đơn hàng hoàn trả
-    [Arguments]    ${createTime}       ${shopee_api_partner_id}=13830752267
+    [Arguments]           ${shopee_api_partner_id}=13830752267
     ${date} =      Get Current Date
+    ${createTime}     subtract time from date      ${date}    2 days
+    ${createTime} =      Convert Date	${createTime}     	epoch
     ${timestamp} =      Convert Date	${date}     	epoch
     ${headers}    Create Dictionary    Content-Type=application/json
     ${data}    Set Variable    {"pagination_offset": 0, "pagination_entries_per_page": 20, "create_time_from": ${createTime}, "create_time_to": ${timestamp}, "timestamp": ${timestamp}, "shopid": ${shopee_api_shop_id}, "partner_id": ${shopee_api_partner_id} }
@@ -177,11 +179,9 @@ Lấy danh sách đơn hàng hoàn trả
     Create Session    lolo1    ${endpoint_shopee_tool}   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo1    ${endpoint_get_return_order}     data=${data}    headers=${headers}
     Log    ${resp1.request.body}
-    Log    ${resp1.json()}
+    Log    ${resp1.text}
     log    ${resp1.status_code}
-    Should Be Equal As Strings    ${resp1.status_code}    200
-    ${return_sn}    Get data from response json     ${resp1.json()}      $..returnsn
-    set test variable    ${return_sn}       ${return_sn}
+    [Return]     ${resp1}
 
 Cập nhật trạng thái đơn hàng
     [Documentation]     1. CHƯA XỬ LÝ: order_status = READY_TO_SHIP  tracking_no =rỗng
