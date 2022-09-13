@@ -75,3 +75,13 @@ Lấy chi tiết thông tin trạng thái đơn hàng lazada
     ${get_shipping_carrier}     Get data from response json    ${resp1.json()}      $..order_items.[1].warehouse_code
     set test variable    ${get_shipping_carrier}    ${get_shipping_carrier}
 
+Xác nhận đơn lazada qua api
+    [Arguments]    ${order_id}      ${shop_id}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
+    ${data}       catenate          {"orders":[{"ShopId":${shop_id},"OrderId":"${order_id}","Items":[{"order_item_id":${order_item_id_1}},{"order_item_id":${order_item_id_2}}]}]}
+    Create Session    api    ${endpoint_kvpos_oders}  verify=True    timeout=${timeout}   max_retries=${max_retries}
+    ${resp}=    Post Request    api    orders/pack-orders   data=${data}    headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.json()}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200
