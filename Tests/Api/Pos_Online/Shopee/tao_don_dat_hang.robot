@@ -44,8 +44,6 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
     Cập nhật trạng thái logistic                                    ${order_sn}         LOGISTICS_DELIVERY_DONE
     Post Webhook trạng thái đơn                                     ${shopee_shop}      ${order_sn}          COMPLETED
     Kiểm tra đơn hàng trong DS Đã giao                              ${order_sn}
-    Post Webhook trạng thái đơn                                     ${shopee_shop}      ${order_sn}          COMPLETED
-    Kiểm tra đơn hàng trong DS Đã giao                              ${order_sn}
 
 [Shopee] Tạo đơn hàng Đã xử lý đồng bộ về tab đã giao
     [Documentation]    Tạo Đơn hàng trên sàn có trạng thái " READY_TO_SHIP "  (có tracking_no ) đơn hàng về đã xử lý  Chuyển trạng thái "SHIPPED" -> Chuyển trạng thái sang COMPLETE ->
@@ -64,8 +62,6 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
     Cập nhật trạng thái đơn hàng                                    ${order_sn}         COMPLETED
     Tạo thông tin giao hàng shopee logistics                        ${order_sn}         LOGISTICS_NOT_START
     Cập nhật trạng thái logistic                                    ${order_sn}         LOGISTICS_DELIVERY_DONE
-    Post Webhook trạng thái đơn                                     ${shopee_shop}      ${order_sn}          COMPLETED
-    Kiểm tra đơn hàng trong DS Đã giao                              ${order_sn}
     Post Webhook trạng thái đơn                                     ${shopee_shop}      ${order_sn}          COMPLETED
     Kiểm tra đơn hàng trong DS Đã giao                              ${order_sn}
 
