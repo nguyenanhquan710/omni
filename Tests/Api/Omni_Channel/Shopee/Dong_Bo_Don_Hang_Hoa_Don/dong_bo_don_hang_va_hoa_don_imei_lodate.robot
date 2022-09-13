@@ -29,7 +29,7 @@ ${SUITE_DOCUMENTATION}    ...     Key: 1, Value: "Chờ xử lý"               
     Update trạng thái hóa đơn                                       ${ma_dh}                    READY_TO_SHIP
     Kiểm tra hóa đơn trong danh sách lỗi                            ${ma_dh}
     ...                                                             ${ma_hh_KV}: chưa được chọn Serial/IMEI để tạo hóa đơn;
-    Đồng bộ lại hóa đơn lodate lỗi                                  ${ma_hd}                    1
+    Đồng bộ lại hóa đơn imei lỗi                                    ${ma_hd}
     Chờ đến khi hóa đơn tạo thành công                              ${ma_dh}
     Kiêm tra Status Value hóa đơn                                   ${ma_dh}                    "StatusValue":"Đang xử lý"
     Kiểm tra thông tin giao hàng                                    ${ma_dh}                    1

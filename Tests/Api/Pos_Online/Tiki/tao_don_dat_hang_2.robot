@@ -32,7 +32,7 @@ ${SUITE_DOCUMENTATION}              seller_delivery = Nhà bán vận hành
     Tạo đơn hàng tiki trên posonline                            ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}    ${so_luong_sp_tiki}      dropship       packaging
     Lấy thông tin đơn hàng pos online tiki                      ${order_sn}
     Kiểm tra đơn hàng chưa sẵn sàng giao trong DS Đã xử lý      ${order_sn}
-    In phiếu giao cho đơn hàng                                  ${order_sn}     TikiOrder   shipping_label_url
+    In phiếu giao cho đơn hàng tiki                             ${order_sn}     TikiOrder   shipping_label_url
     Lấy thông tin đơn hàng pos online tiki                      ${order_sn}
     Kiểm tra đơn hàng trong DS Đã in phiếu giao                 ${order_sn}
 
@@ -43,7 +43,7 @@ ${SUITE_DOCUMENTATION}              seller_delivery = Nhà bán vận hành
     Tạo đơn hàng tiki trên posonline                            ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}    ${so_luong_sp_tiki}      dropship       packaging
     Lấy thông tin đơn hàng pos online tiki                      ${order_sn}
     Kiểm tra đơn hàng chưa sẵn sàng giao trong DS Đã xử lý      ${order_sn}
-    In phiếu giao cho đơn hàng                                  ${order_sn}     TikiOrder   shipping_stamp_url
+    In phiếu giao cho đơn hàng tiki                             ${order_sn}     TikiOrder   shipping_stamp_url
     Lấy thông tin đơn hàng pos online tiki                      ${order_sn}
     Kiểm tra đơn hàng trong DS Đã in phiếu giao                 ${order_sn}
 
@@ -54,7 +54,7 @@ ${SUITE_DOCUMENTATION}              seller_delivery = Nhà bán vận hành
     Tạo đơn hàng tiki trên posonline                            ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}    ${so_luong_sp_tiki}      dropship       packaging
     Lấy thông tin đơn hàng pos online tiki                      ${order_sn}
     Kiểm tra đơn hàng chưa sẵn sàng giao trong DS Đã xử lý      ${order_sn}
-    In phiếu giao cho đơn hàng                                  ${order_sn}     TikiOrder
+    In phiếu giao cho đơn hàng tiki                             ${order_sn}     TikiOrder
     Lấy thông tin đơn hàng pos online tiki                      ${order_sn}
     Kiểm tra đơn hàng trong DS Đã in phiếu giao                 ${order_sn}
 
@@ -65,7 +65,7 @@ ${SUITE_DOCUMENTATION}              seller_delivery = Nhà bán vận hành
     Tạo đơn hàng tiki trên posonline                            ${tiki_shop}     ${SKU_sp_tren_san_tiki}    ${ten_sp_tren_san_tiki}    ${gia_san_pham}    ${so_luong_sp_tiki}      seller_delivery       packaging
     Lấy thông tin đơn hàng pos online tiki                      ${order_sn}
     Kiểm tra đơn hàng chưa sẵn sàng giao trong DS Đã xử lý      ${order_sn}
-    In phiếu giao cho đơn hàng                                  ${order_sn}     TikiOrder
+    In phiếu giao cho đơn hàng tiki                             ${order_sn}     TikiOrder
     Lấy thông tin đơn hàng pos online tiki                      ${order_sn}
     Kiểm tra đơn hàng trong DS Đã in phiếu giao                 ${order_sn}
 
