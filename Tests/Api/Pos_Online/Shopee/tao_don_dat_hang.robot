@@ -25,7 +25,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
 [Shopee] Tạo đơn hàng Chưa xử lý đồng bộ về tab đã giao
     [Documentation]    Tạo Đơn hàng trên sàn có trạng thái " READY_TO_SHIP "  (ko tracking_no )  đơn hàng về chưa xử lý Chuyển trạng thái "SHIPPED" -> Chuyển trạng thái sang COMPLETE ->
      ...      EXPECT: Đơn hàng về đúng trạng thái
-    [Tags]      KOL-3875     dev    pos-api    smoke    system
+    [Tags]      KOL-3875     dev    pos-api    smoke    system    shopee
     Tạo biến hàng hóa sàn và KV                                     shopee10004l1
     Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
     Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
@@ -50,7 +50,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
 [Shopee] Tạo đơn hàng Đã xử lý đồng bộ về tab đã giao
     [Documentation]    ạo Đơn hàng trên sàn có trạng thái " READY_TO_SHIP "  (có tracking_no ) đơn hàng về đã xử lý  Chuyển trạng thái "SHIPPED" -> Chuyển trạng thái sang COMPLETE ->
      ...      EXPECT: Đơn hàng về đúng trạng thái
-    [Tags]    KOL-3861    KOL-3875     dev    pos-api    system
+    [Tags]    KOL-3861    KOL-3875     dev    pos-api    system     shopee
     Tạo biến hàng hóa sàn và KV                                     shopee10004l1
     Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
     Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
@@ -76,7 +76,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
               ...      Tại màn hình tổng quan việc cần làm số liệu đơn chưa xử lý - 2, số liệu đơn đã xử lý +2
               ...      Tại màn hình tổng quan thành quả hôm nay đơn đã giải quyết + 2
 
-    [Tags]      KOL-8110     dev    pos-api    system
+    [Tags]      KOL-8110     dev    pos-api    system     shopee
     Tạo biến hàng hóa sàn và KV                                     shopee10004l1
     Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
     Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
@@ -100,7 +100,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
               ...      Tại màn hình tổng quan việc cần làm số liệu đơn chưa xử lý - 2, số liệu đơn đã xử lý +2
               ...      Tại màn hình tổng quan thành quả hôm nay đơn đã giải quyết + 2
 
-    [Tags]      KOL-8108     dev    pos-api    system
+    [Tags]      KOL-8108     dev    pos-api    system     shopee
     Tạo biến hàng hóa sàn và KV                                     shopee10004l1
     Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
     Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
@@ -119,7 +119,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
 
 [shopee] Check tính năng hủy bỏ yêu cầu trả hàng hoàn tiền
     [Documentation]     "1. click xác nhận...                 2. click [Hủy bỏ] trong popup "...                 Đóng pop-up, không xử lý gì thêm
-    [Tags]      KOL-3892     dev    pos-api    system
+    [Tags]      KOL-3892     dev    pos-api    system     shopee
     Tạo biến hàng hóa sàn và KV                                     shopee10004l1
     Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
     Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
@@ -132,7 +132,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
 
 [Shopee] Kiểm tra đơn hàng có trạng thái CANCELED + LOGISTIC DELIVERY FAILD
     [Documentation]    Tạo 1 đơn hàng trạng thái READY_TO_SHIP -> Chuyển trạng thái "SHIPPED" -> Chuyển trạng thái sang CANCELED -> Đơn hàng ra khỏi tab Đang giao
-    [Tags]    KOL-3876      dev    pos-api    smoke
+    [Tags]    KOL-3876      dev    pos-api    smoke     shopee
     Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
     Cập nhật trạng thái đơn hàng                              ${order_sn}    SHIPPED
     Cập nhật trạng thái đơn hàng                              ${order_sn}    IN_CANCEL
@@ -147,7 +147,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
     Kiểm tra đơn hàng trong DS Đang giao                      ${order_sn}
 
 [Shopee] Tạo đơn hàng đồng bộ về tab đơn hủy và Test thao tác " Đồng ý " hủy đơn hàng trên POS Online
-    [Tags]      KOL-3879      dev    pos-api    system
+    [Tags]      KOL-3879      dev    pos-api    system    shopee
     [Documentation]     Tạo đơn đặt hàng READY_TO_SHIP + có trackingno -> Hủy đơn hàng trên sàn -> Đồng ý hủy
     Tạo đơn hàng return sàn Shopee Pos Online    ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    REQUESTED
 
