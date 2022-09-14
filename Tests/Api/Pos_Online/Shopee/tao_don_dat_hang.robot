@@ -1,6 +1,5 @@
 *** Settings ***
 Resource           ../../../../Resources/Environment_Data/Env_Product/${env}.robot
-Resource           ../../../../Web/Pos_Online/Ban_hang_online/da_xu_ly.robot
 Resource           ../../../../Api/Pos_Online/api_shopee.robot
 Resource           ../../../../Api/Pos_Online/api_pos.robot
 Resource           ../../../../Api/api_shopee.robot
@@ -44,8 +43,6 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
     Cập nhật trạng thái logistic                                    ${order_sn}         LOGISTICS_DELIVERY_DONE
     Post Webhook trạng thái đơn                                     ${shopee_shop}      ${order_sn}          COMPLETED
     Kiểm tra đơn hàng trong DS Đã giao                              ${order_sn}
-    Post Webhook trạng thái đơn                                     ${shopee_shop}      ${order_sn}          COMPLETED
-    Kiểm tra đơn hàng trong DS Đã giao                              ${order_sn}
 
 [Shopee] Tạo đơn hàng Đã xử lý đồng bộ về tab đã giao
     [Documentation]    Tạo Đơn hàng trên sàn có trạng thái " READY_TO_SHIP "  (có tracking_no ) đơn hàng về đã xử lý  Chuyển trạng thái "SHIPPED" -> Chuyển trạng thái sang COMPLETE ->
@@ -64,8 +61,6 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
     Cập nhật trạng thái đơn hàng                                    ${order_sn}         COMPLETED
     Tạo thông tin giao hàng shopee logistics                        ${order_sn}         LOGISTICS_NOT_START
     Cập nhật trạng thái logistic                                    ${order_sn}         LOGISTICS_DELIVERY_DONE
-    Post Webhook trạng thái đơn                                     ${shopee_shop}      ${order_sn}          COMPLETED
-    Kiểm tra đơn hàng trong DS Đã giao                              ${order_sn}
     Post Webhook trạng thái đơn                                     ${shopee_shop}      ${order_sn}          COMPLETED
     Kiểm tra đơn hàng trong DS Đã giao                              ${order_sn}
 
@@ -117,43 +112,99 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
     Kiểm tra đơn hàng trong DS đã xử lý                             ${don_hang_2}
     Kiểm tra số lượng đơn chưa xử lý và đã xử lý                    ${don_chua_xu_ly}    ${don_da_xu_ly}     2
 
-[shopee] Check tính năng hủy bỏ yêu cầu trả hàng hoàn tiền
+[shopee] Check tính năng Đồng ý yêu cầu trả hàng hoàn tiền
     [Documentation]     "1. click xác nhận...                 2. click [Hủy bỏ] trong popup "...                 Đóng pop-up, không xử lý gì thêm
     [Tags]      KOL-3892     dev    pos-api    system     shopee
     Tạo biến hàng hóa sàn và KV                                     shopee10004l1
     Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
     Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
     Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           100000
-    Tạo đơn hàng return sàn Shopee Pos Online                       ${shopee_shop}      ${list_sku_san_pham}     ${list_so_luong_san_pham}   ${list_gia_san_pham}    REQUESTED
-    Lấy thông tin đơn hàng                                          ${order_sn}         ${shopee_api_shop_id}
-    Kiểm tra đơn hàng trong DS đã xử lý                             ${order_sn}
-    Kiểm tra thông tin đặt hàng                                     ${order_sn}         processed     "OrderProcess":1,        "PosOnlineStatus":1     # Đax xử lý
-    Cập nhật trạng thái đơn hàng                                    ${order_sn}         SHIPPED
+    Tạo đơn trả hàng hoàn tiền sàn shopee                           ${list_sku_san_pham}     ${list_so_luong_san_pham}   ${list_gia_san_pham}
+    Click xác nhận đơn trả hàng hoàn tiền                           ${returnsn}
+    Kiểm tra trạng thái đơn trả hàng hoàn tiền                      ${order_sn}     ACCEPTED      #"status": "ACCEPTED"    = đơn trả hàng hoàn tiền đã xử lý
 
 [Shopee] Kiểm tra đơn hàng có trạng thái CANCELED + LOGISTIC DELIVERY FAILD
     [Documentation]    Tạo 1 đơn hàng trạng thái READY_TO_SHIP -> Chuyển trạng thái "SHIPPED" -> Chuyển trạng thái sang CANCELED -> Đơn hàng ra khỏi tab Đang giao
-    [Tags]    KOL-3876      dev    pos-api    smoke     shopee
+    [Tags]    KOL-3876      dev    pos-api    system     shopee
     Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
     Cập nhật trạng thái đơn hàng                              ${order_sn}    SHIPPED
     Cập nhật trạng thái đơn hàng                              ${order_sn}    IN_CANCEL
     Tạo thông tin giao hàng shopee logistics                  ${order_sn}    LOGISTICS_DELIVERY_FAILED
     Kiểm tra đơn hàng trong DS Đơn hủy                        ${order_sn}
 
+[Shopee] Hủy đơn hàng trong tab chưa xử lý
+    [Documentation]    Hủy đơn hàng -> đơn hàng ra khỏi DS 'chưa xử lý'-> hiển thị trong tab 'đã hủy' trên sàn shopee
+    [Tags]       KOL-3862      dev    pos-api    system     shopee
+    Tạo đơn đặt hàng sàn shopee trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
+    Kiểm tra đơn hàng trong DS chưa xử lý       ${order_sn}
+    Huỷ đơn hàng sàn shopee qua API             ${ordersn}     ${SKU_sp_tren_san_c1}[0]   ${shopee_shop}
+    Kiểm tra đơn hàng trong DS Đơn hủy          ${order_sn}
+
 [Shopee] Test đơn hàng có trạng thái TO_CONFIRM
     [Documentation]    Tạo 1 đơn hàng trạng thái READY_TO_SHIP -> Chuyển trạng thái "TO_CONFIRM" -> Đơn hàng vào tab Đang giao
-    [Tags]    KOL-3890      dev    pos-api    smoke
+    [Tags]    KOL-3890      dev    pos-api    smoke    shopee
     Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
     Cập nhật trạng thái đơn hàng                              ${order_sn}    TO_CONFIRM_RECEIVE
     Kiểm tra đơn hàng trong DS Đang giao                      ${order_sn}
 
+[Shopee] Check "Sẵn sàng giao" hàng loạt với đơn chưa sẵn sàng giao
+    [Tags]      KOL-3145      dev    pos-api    system    shopee
+    [Documentation]     Tạo đơn đặt hàng READY_TO_SHIP + có trackingno -> click sẵn sàng giao hàng loạt với đơn chưa sẵn sàng giao
+    ...     expect đơn hàng chuyển sang trạng thái Đã sẵn sàng giao
+    Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos           ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
+    Đặt tên đơn hàng mã đơn hàng                                    ${order_sn}         don_hang_1
+    Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos           ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
+    Đặt tên đơn hàng mã đơn hàng                                    ${order_sn}         don_hang_2
+    Kiểm tra đơn hàng trong DS đã xử lý                             ${don_hang_1}
+    Kiểm tra đơn hàng trong DS đã xử lý                             ${don_hang_2}
+    Click sẵn sàng giao hàng loạt với đơn chưa sẵn sàng giao        ${don_hang_1}     ${don_hang_2}
+    Tìm đơn đặt hàng theo tab                                       ${don_hang_1}     processed           order_process=2
+    Tìm đơn đặt hàng theo tab                                       ${don_hang_2}     processed           order_process=2
+
+[Shopee] Check thao tác sẵn sàng giao
+    [Tags]      KOL-11476      dev    pos-api    system    shopee
+    Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos           ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
+    Kiểm tra đơn hàng trong DS đã xử lý                             ${order_sn}
+    Click sẵn sàng giao với một đơn shopee                          ${order_sn}
+    Tìm đơn đặt hàng theo tab                                       ${order_sn}     processed           order_process=2    #đơn hàng chuyển sang trạng thái Đã sẵn sàng giao
+
+[Shopee] Tạo đơn hàng đã xử lý Lọc đơn hàng theo trạng thái chưa in phiếu giao và Check "in phiếu giao"
+    [Documentation]    1.Tạo dơn đặt hàng  A status = PROCESSED đồng bộ về tab đã xử lý     2.Tìm kiếm mã đơn hàng A     3.Click btn "in phiếu giao" của đơn hàng A
+    ...     EXPECT:     Mở link In phiếu giao hàng thành công hiển thị dưới dạng file theo khổ A6
+    ...     Lọc theo trạng thái chưa in phiếu giao không hiển thi đơn hàng A       Lọc theo trạng thái đã in phiếu giao hiển thi đơn hàng A
+    [Tags]     KOL-9175    dev    pos-api    system    shopee
+    Tạo đơn đặt hàng sàn shopee trên KV pos                         ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}      ${list_gia_san_pham}    PROCESSED
+    Kiểm tra đơn hàng trong DS đã xử lý                             ${order_sn}
+    #check in phiếu giao
+
 [Shopee] Tạo đơn hàng đồng bộ về tab đơn hủy và Test thao tác " Đồng ý " hủy đơn hàng trên POS Online
-#    [Tags]      KOL-3879      dev    pos-api    system    shopee
-    [Documentation]     Tạo đơn đặt hàng READY_TO_SHIP + có trackingno -> Hủy đơn hàng trên sàn -> Đồng ý hủy
-    ${order_sn}    Tạo đơn hàng return sàn Shopee Pos Online    ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    REQUESTED
-    ${RES}    Lấy danh sách đơn hàng hoàn trả
-    should contain      ${RES.text}    ${order_sn}
+    [Documentation]    1.Tạo dơn đặt hàng  A status = PROCESSED đồng bộ về tab đã xử lý     2.Tìm kiếm mã đơn hàng A     3.Click btn "in phiếu giao" của đơn hàng A
+    ...     EXPECT:     Mở link In phiếu giao hàng thành công hiển thị dưới dạng file theo khổ A6
+    ...     Lọc theo trạng thái chưa in phiếu giao không hiển thi đơn hàng A       Lọc theo trạng thái đã in phiếu giao hiển thi đơn hàng A
+    [Tags]     KOL-3879   dev    pos-api    system    shopee
+    Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos                         ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}      ${list_gia_san_pham}    READY_TO_SHIP
+    Cập nhật trạng thái đơn hàng                              ${order_sn}    IN_CANCEL
+    Post webhook trạng thái đơn                         ${shopee_shop}     ${order_sn}    IN_CANCEL
+    Kiểm tra đơn hàng trong DS Đơn hủy           ${order_sn}
+    Tìm đơn đặt hàng theo tab   ${order_sn}    to-cancel
+    Click đồng ý Hủy đơn trên tab Đơn hủy      ${order_sn}
+    Tìm đơn đặt hàng theo tab   ${order_sn}    to-cancel
 
 *** Keywords ***
+Kiểm tra trạng thái đơn trả hàng hoàn tiền
+    [Arguments]     ${returnsn}     ${expect_status}     #ACCEPTED
+    ${res}    Lấy danh sách đơn hàng hoàn trả
+    ${returns_stt}    get value from json     ${res.json()}     $..returns[?(@.returnsn==${returnsn})].status
+    should be equal as strings     ${returns_stt}[0]       ${expect_status}
+
+Tạo đơn trả hàng hoàn tiền sàn shopee
+    [Arguments]     ${SKU_sp_tren_san}     ${list_so_luong_sp}   ${list_gia_san_pham}    ${return_stt}=REQUESTED
+    ${order_sn}    Tạo đơn hàng return sàn Shopee Pos Online    ${shopee_shop}       ${SKU_sp_tren_san}     ${list_so_luong_sp}   ${list_gia_san_pham}    REQUESTED
+    ${res}    Lấy danh sách đơn hàng hoàn trả
+    should contain      ${res.text}    ${order_sn}
+    set test variable      ${returnsn}     ${res.json()['returns'][0]['returnsn']}
+    set test variable      ${order_sn}     ${order_sn}
+
 Kiểm tra số lượng đơn chưa xử lý và đã xử lý
     [Arguments]     ${don_chua_xu_ly}    ${don_da_xu_ly}    ${so_luong}
     ${don_chua_xu_ly}    evaluate     ${don_chua_xu_ly}-${so_luong}

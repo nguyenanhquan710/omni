@@ -18,6 +18,40 @@ ${endpoint_make_return_order}                       /api/v1/returns/make-return-
 ${endpoint_get_return_order}                        /api/v1/returns/get
 
 *** Keywords ***
+Click sẵn sàng giao với một đơn shopee
+    [Documentation]     áp dụng với đơn đã xử lý ở trạng thái chưa sẵn sàng giao
+    [Arguments]    ${ma_don_hang}
+    ${resp}    Tìm đơn đặt hàng theo tab     ${i}      processed     order_process=1
+    ${ship_id}    set variable      ${resp.json()['orders'][0]['_id']}
+    ${body}    set variable      {"OrderProcess":2}     #    OrderProcess=2 đã sẵn sàng giao
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
+    Create Session    lolo1    ${endpoint_kvpos_oders}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Put Request    lolo1    /orders/${ship_id}      headers=${headers}    data=${body}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    Log    ${resp1.text}
+#    should contain      ${resp1.text}    "message":"OK"
+
+Click đồng ý Hủy đơn trên tab Đơn hủy
+    [Arguments]    ${ma_don_hang}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
+    Create Session    lolo1    ${endpoint_kvpos_oders}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${body}    set variable     {"shopId":${shopee_api_shop_id},"platform":"ShopeeOrder","operation":"ACCEPT"}
+    ${resp1}=    Post Request    lolo1    /orders/${ma_don_hang}/buyer-cancellation     headers=${headers}    data=${body}
+    Log    ${resp1.text}
+    should contain     ${resp1.text}    "message":"OK"
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    [Return]     ${resp1}
+
+Click xác nhận đơn trả hàng hoàn tiền
+    [Arguments]    ${returnsn}    # returnsn KHÔNG phải mã đơn hàng, mà là id đơn hàng hoàn trả
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
+    Create Session    lolo1    ${endpoint_kvpos_oders}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+#    ${data}    set variable    shopId=${shopee_api_shop_id}&platform=ShopeeOrder
+    ${resp1}=    Post Request    lolo1    /returns/${returnsn}/confirm?shopId=${shopee_api_shop_id}&platform=ShopeeOrder      headers=${headers}    #data=${data}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    should contain       ${resp1.text}     "message":"OK"
+
 Lấy thông tin hãng vận chuyển
     [Arguments]     ${ma_don_hang}
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
@@ -176,7 +210,7 @@ Lấy danh sách đơn hàng hoàn trả
     ${headers}    Create Dictionary    Content-Type=application/json
     ${data}    Set Variable    {"pagination_offset": 0, "pagination_entries_per_page": 20, "create_time_from": ${createTime}, "create_time_to": ${timestamp}, "timestamp": ${timestamp}, "shopid": ${shopee_api_shop_id}, "partner_id": ${shopee_api_partner_id} }
     Log    ${data}
-    Create Session    lolo1    ${endpoint_shopee_tool}   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo1    ${endpoint_shopee_tool}   timeout=${timeout}     max_retries=${max_retries}    verify=True
     ${resp1}=    Post Request    lolo1    ${endpoint_get_return_order}     data=${data}    headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.text}

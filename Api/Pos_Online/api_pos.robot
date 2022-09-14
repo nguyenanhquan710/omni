@@ -10,16 +10,24 @@ ${endpoint_kvpos_oders}                             https://k8s.kvpos.com:53025
 ${endpoint_oders_get}                               /orders/get
 
 *** Keywords ***
-Click đồng ý Hủy đơn trên tab Đơn hủy
-    [Arguments]    ${ma_don_hang}
+Click sẵn sàng giao hàng loạt với đơn chưa sẵn sàng giao
+    [Arguments]     @{lis_ma_don_hang}
+    #### get order ship id
+    ${data}    create list
+    FOR     ${i}    IN    @{lis_ma_don_hang}
+        ${resp}    Tìm đơn đặt hàng theo tab     ${i}      processed     order_process=1
+        ${ship_id}    set variable      ${resp.json()['orders'][0]['_id']}
+        append to list     ${data}    ${ship_id}
+    END
+    ${data}    convert json to string        ${data}
+    log    ${data}
+    ${body}    set variable      {"orderIds":${data},"updates":{"OrderProcess":2}}     #    OrderProcess=2 đã sẵn sàng giao
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
     Create Session    lolo1    ${endpoint_kvpos_oders}    verify=True   timeout=${timeout}     max_retries=${max_retries}
-    ${body}    set variable     {"shopId":${shopee_api_shop_id},"platform":"ShopeeOrder","operation":"ACCEPT"}
-    ${resp1}=    Post Request    lolo1    /orders/${ma_don_hang}/buyer-cancellation     headers=${headers}    data=${body}
-    Log    ${resp1.text}
-    should contain     ${resp1.text}    "message":"OK"
+    ${resp1}=    Put Request    lolo1    /orders      headers=${headers}    data=${body}
     Should Be Equal As Strings    ${resp1.status_code}    200
-    [Return]     ${resp1}
+    Log    ${resp1.text}
+    should contain      ${resp1.text}    "message":"OK"
 
 Lấy thông tin todo-work tại màn hình Tổng quan
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
@@ -33,9 +41,9 @@ Lấy thông tin todo-work tại màn hình Tổng quan
 Tìm đơn đặt hàng theo tab
     [Documentation]    lỌC THEO SHOPE, TẤT CẢ (in phiếu giao + chưa in phiếu giao), tất cả (chưa sẵn sàng giao + sẵn sàng giao)
     ...     ${ten_tab}    = các trạng thái sau: tab đã xử lý: processed , tab chưa xử lý = unprocessed, tab đơn hủy = to-cancel
-    [Arguments]     ${ma_don_hang}    ${ten_tab}           #    ma_don_hang = OrderId
+    [Arguments]     ${ma_don_hang}    ${ten_tab}           ${order_process}=1     #    ma_don_hang = OrderId      ${order_process}=1 đơn chưa sẵn sàng giao    OrderProcess=2 đã sẵn sàng giao
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
-    ${get_order}    Set Variable    {"page":1,"limit":20,"search":"${ma_don_hang}","BranchId":"2911,3035,3036,3034","tab":"${ten_tab}","exact":true,"OrderProcess":1,"ShopId":${shopee_api_shop_id},"IncludeLZD":true,"canceledTabFilter":"all"}
+    ${get_order}    Set Variable    {"page":1,"limit":20,"search":"${ma_don_hang}","BranchId":"2911,3035,3036,3034","tab":"${ten_tab}","exact":true,"OrderProcess":${order_process},"ShopId":${shopee_api_shop_id},"IncludeLZD":true,"canceledTabFilter":"all"}
     Log    ${get_order}
     Create Session    lolo1    ${endpoint_kvpos_oders}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo1    ${endpoint_oders_get}   data=${get_order}    headers=${headers}
