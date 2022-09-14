@@ -166,9 +166,30 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
     Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos           ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
     Kiểm tra đơn hàng trong DS đã xử lý                             ${order_sn}
     Click sẵn sàng giao với một đơn shopee                          ${order_sn}
+    Tìm đơn đặt hàng theo tab                                       ${order_sn}     processed           order_process=2    #đơn hàng chuyển sang trạng thái Đã sẵn sàng giao
 
-jdjdks
-    Tìm đơn đặt hàng theo tab                                       KOL1660632534811     processed           order_process=2
+[Shopee] Tạo đơn hàng đã xử lý Lọc đơn hàng theo trạng thái chưa in phiếu giao và Check "in phiếu giao"
+    [Documentation]    1.Tạo dơn đặt hàng  A status = PROCESSED đồng bộ về tab đã xử lý     2.Tìm kiếm mã đơn hàng A     3.Click btn "in phiếu giao" của đơn hàng A
+    ...     EXPECT:     Mở link In phiếu giao hàng thành công hiển thị dưới dạng file theo khổ A6
+    ...     Lọc theo trạng thái chưa in phiếu giao không hiển thi đơn hàng A       Lọc theo trạng thái đã in phiếu giao hiển thi đơn hàng A
+    [Tags]     KOL-9175    dev    pos-api    system    shopee
+    Tạo đơn đặt hàng sàn shopee trên KV pos                         ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}      ${list_gia_san_pham}    PROCESSED
+    Kiểm tra đơn hàng trong DS đã xử lý                             ${order_sn}
+    #check in phiếu giao
+
+[Shopee] Tạo đơn hàng đồng bộ về tab đơn hủy và Test thao tác " Đồng ý " hủy đơn hàng trên POS Online
+    [Documentation]    1.Tạo dơn đặt hàng  A status = PROCESSED đồng bộ về tab đã xử lý     2.Tìm kiếm mã đơn hàng A     3.Click btn "in phiếu giao" của đơn hàng A
+    ...     EXPECT:     Mở link In phiếu giao hàng thành công hiển thị dưới dạng file theo khổ A6
+    ...     Lọc theo trạng thái chưa in phiếu giao không hiển thi đơn hàng A       Lọc theo trạng thái đã in phiếu giao hiển thi đơn hàng A
+    [Tags]     KOL-3879   dev    pos-api    system    shopee
+    Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos                         ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}      ${list_gia_san_pham}    READY_TO_SHIP
+    Cập nhật trạng thái đơn hàng                              ${order_sn}    IN_CANCEL
+    Post webhook trạng thái đơn                         ${shopee_shop}     ${order_sn}    IN_CANCEL
+    Kiểm tra đơn hàng trong DS Đơn hủy           ${order_sn}
+    Tìm đơn đặt hàng theo tab   ${order_sn}    to-cancel
+    Click đồng ý Hủy đơn trên tab Đơn hủy      ${order_sn}
+    Tìm đơn đặt hàng theo tab   ${order_sn}    to-cancel
+
 *** Keywords ***
 Kiểm tra trạng thái đơn trả hàng hoàn tiền
     [Arguments]     ${returnsn}     ${expect_status}     #ACCEPTED
