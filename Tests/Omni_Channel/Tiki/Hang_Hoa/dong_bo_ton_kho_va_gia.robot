@@ -25,8 +25,8 @@ Test Teardown      Run keywords
     Bật tính năng đồng bộ số lượng bán
     Tùy chỉnh cấu hình đồng bộ số lượng bán                                 Tồn kho - Đặt hàng
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Chọn danh sách hàng liên kết theo tên shop                              ${tiki_shop}
-    Liên kết hàng hóa đầu tiên trên Tiki với hàng hóa trên kiotviet         Gấu Bông Trái Cây Gối Ôm Hình Trái Bơ Dài Siêu Mịn Tiện Lợi 65cm  AUTOinventoryCaseTiki
+    Mapping hàng hóa trên sàn                                               TIKI12110                   AUTOTLGBcaseTiki
+    Lấy item id của sản phẩm trên tiki                                      TIKI12110                   id_hang_hoa
     Đi đến 'Danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOinventoryCaseTiki
     Chọn cập nhật hàng hóa
@@ -67,7 +67,8 @@ Test Teardown      Run keywords
     Tùy chỉnh cấu hình đồng bộ giá bán                                      AutoPricebook
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Chọn danh sách hàng liên kết theo tên shop                              ${tiki_shop}
-    Liên kết hàng hóa đầu tiên trên tiki với hàng hóa trên kiotviet         GẤU BÔNG set 3 ANH EM NHÀ GẤU     AutoSyncPricebookTiki
+    Mapping hàng hóa trên sàn                                               TIKI1102        AutoSyncPricebookTiki
+    Lấy item id của sản phẩm trên tiki                                      TIKI1102        id_hang_hoa
     Đi đến 'Thiết lập giá'
     Xóa bộ lọc bảng giá                                                     Bảng giá chung
     Thêm bộ lọc bảng giá                                                    AutoPricebook
@@ -89,8 +90,8 @@ Test Teardown      Run keywords
     Bật tính năng đồng bộ giá bán
     Tùy chỉnh cấu hình đồng bộ giá bán                                      AutoPricebook
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Chọn danh sách hàng liên kết theo tên shop                              ${tiki_shop}
-    Liên kết hàng hóa đầu tiên trên tiki với hàng hóa trên kiotviet         GẤU BÔNG set 3 ANH EM NHÀ GẤU     AutoSyncPricebookTiki
+    Mapping hàng hóa trên sàn                                               TIKI1102        AutoSyncPricebookTiki
+    Lấy item id của sản phẩm trên tiki                                      TIKI1102        id_hang_hoa
     Đi đến 'Thiết lập giá'
     Xóa bộ lọc bảng giá                                                     Bảng giá chung
     Thêm bộ lọc bảng giá                                                    AutoPricebook
@@ -108,8 +109,8 @@ Test Teardown      Run keywords
     Bật tính năng đồng bộ giá bán
     Tùy chỉnh cấu hình đồng bộ giá bán                                      AutoPricebook
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Chọn danh sách hàng liên kết theo tên shop                              ${tiki_shop}
-    Liên kết hàng hóa đầu tiên trên tiki với hàng hóa trên kiotviet         GẤU BÔNG set 3 ANH EM NHÀ GẤU     AutoSyncPricebookTiki
+    Mapping hàng hóa trên sàn                                               TIKI1102        AutoSyncPricebookTiki
+    Lấy item id của sản phẩm trên tiki                                      TIKI1102        id_hang_hoa
     Lấy giá của hàng hóa trên sàn tmdt
     Đi đến 'Thiết lập giá'
     Xóa bộ lọc bảng giá                                                     Bảng giá chung

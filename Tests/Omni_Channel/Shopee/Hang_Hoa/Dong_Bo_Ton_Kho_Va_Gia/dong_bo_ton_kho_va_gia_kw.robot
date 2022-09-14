@@ -133,3 +133,43 @@ Kiểm tra giá của hàng hóa không đồng bộ lên sàn
 Xóa liên kết sàn
     [Arguments]    ${ten_shop}
     run keyword and ignore error    Xóa liên kết gian hàng tmdt             ${ten_shop}
+
+Login qua API
+    Get BearerToken as suite variable    admin
+    ${channel_id}    ${identitykey_id}  Get shopee channel id and identitykey id thr API    ${shopee_shop}
+    set suite variable    ${channel_id}     ${channel_id}
+
+Get id hàng hóa trên shopee
+    [Documentation]    get ID hàng hóa trên sàn shopee bằng mã SKU sản phẩm qua API
+    [Arguments]     ${sku_sp_san}
+    ${res}     api_shopee.api get thông tin hàng hóa trên sàn shopee    ${shopee_shop}     ${sku_sp_san}
+    ${get_item_id}      get value from json    ${res.json()}    $.Data..ItemId
+    ${id_sp_shopee}     set variable    ${get_item_id}[0]
+    set test variable   ${id_sp_shopee}     ${id_sp_shopee}
+    [Return]    ${id_sp_shopee}
+
+Kiểm tra hàng hóa đã đồng bộ
+    [Arguments]    ${ten_bang_gia}      ${ma_sp_kv}      ${ma_sku_sp_san}
+    wait until keyword succeeds    ${retry}x    ${retry_interval}       Kiểm tra hàng hóa mapping đã đồng bộ giá   ${ten_bang_gia}      ${ma_sp_kv}      ${ma_sku_sp_san}
+
+Kiểm tra hàng hóa mapping đã đồng bộ giá
+    [Arguments]    ${ten_bang_gia}      ${ma_sp_kv}      ${ma_sku_sp_san}
+    ${item_id}          Get id hàng hóa trên shopee             ${ma_sku_sp_san}
+    ${giaban}           Get price of product in price book thr API          ${ten_bang_gia}    ${ma_sp_kv}
+    ${response}         Get item information via shopee api     ${item_id}
+    should be equal as numbers   ${response.json()['item']['price']}  ${giaban}
+
+Mapping hàng hóa trên sàn
+    [Arguments]    ${ma_sku_san}      ${ma_sp_kv}
+    run keyword and ignore error    Delete product mapping Shopee thr API       ${shopee_shop}   ${ma_sku_san}
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee                ${ma_sku_san}   ${ma_sp_kv}
+
+Lấy item id của sản phẩm trên tiki
+    [Arguments]       ${ma_sku_san}  ${ten_bien}=test_variable  ${shopee_shop}=shopee
+    ${item_id}        Get id hàng hóa trên shopee  ${ma_sku_san}
+    set test variable    ${${ten_bien}}      ${item_id}
+
+Lấy giá của hàng hóa đồng bộ theo bảng giá chung
+    [Arguments]    ${ma_sp_kv}
+    ${product_info}     Get list product infor thr API          ${ma_sp_kv}
+    set test variable    ${gia_cu}     ${product_info[3]}

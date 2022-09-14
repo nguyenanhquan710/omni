@@ -1,5 +1,6 @@
 *** Settings ***
 Resource           dong_bo_ton_kho_va_gia_kw.robot
+Suite Setup        Login qua API
 Test Setup         Run keywords
                    ...  Check test run condition
                    ...  AND
@@ -134,21 +135,25 @@ Test Teardown      Run keywords
 
 [Shopee] Xóa hàng hóa khỏi bảng giá thiết lập với hàng hóa có liên kết với nhiều hàng hóa trên sàn
     [Tags]    omni    KOL-7707    shopee   system   live   dev    price
+    Đi đến 'Thiết lập giá'
+    Xóa bộ lọc bảng giá                                                     Bảng giá chung
+    Thêm bộ lọc bảng giá                                                    AutoPricebook
+    Thêm mới hàng hóa vào bảng giá                                          AUTOPriceSync
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
     Bật tính năng đồng bộ giá bán
     Tùy chỉnh cấu hình đồng bộ giá bán                                      AutoPricebook
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Chọn danh sách hàng liên kết theo tên shop                              ${shopee_shop}
-    Liên kết hàng hóa đầu tiên trên shopee với hàng hóa trên kiotviet       AUTOPriceSync1      AUTOPriceSync
-    Chọn danh sách hàng liên kết theo tên shop                              ${shopee_shop}
-    Liên kết hàng hóa thứ 2 trên shopee với hàng hóa trên kiotviet          AUTOPriceSync2      AUTOPriceSync
-    Lấy giá của hàng hóa trên sàn tmdt
+    Mapping hàng hóa trên sàn                                               AUTOPriceSync1      AUTOPriceSync
+    Lấy item id của sản phẩm trên tiki                                      AUTOPriceSync1      id_hang_hoa
+    Mapping hàng hóa trên sàn                                               AUTOPriceSync2      AUTOPriceSync
+    Kiểm tra hàng hóa đã đồng bộ                                            AutoPricebook       AUTOPriceSync       AUTOPriceSync1
     Đi đến 'Thiết lập giá'
     Xóa bộ lọc bảng giá                                                     Bảng giá chung
     Thêm bộ lọc bảng giá                                                    AutoPricebook
     Xóa hàng hóa trong bảng giá                                             AUTOPriceSync
+    Lấy giá của hàng hóa đồng bộ theo bảng giá chung                        AUTOPriceSync
     Mở thiết lập sửa bảng giá
     Thay đổi giá bán thay đổi theo VND
     Kiểm tra giá của hàng hóa không đồng bộ lên sàn
