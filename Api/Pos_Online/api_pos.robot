@@ -10,6 +10,32 @@ ${endpoint_kvpos_oders}                             https://k8s.kvpos.com:53025
 ${endpoint_oders_get}                               /orders/get
 
 *** Keywords ***
+In phiếu giao cho đơn hàng shopee
+    [Documentation]     iN PHIẾU Giao 1 đơn hàng in phiếu giao phải in với đơn có Tracking no (dưới thông tin vận chuyển có Tracking no) => ko thì sẽ báo lỗi 412
+    [Arguments]     ${ma_don_hang}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
+    Create Session    lolo1    ${endpoint_kvpos_oders}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Get Request    lolo1    /orders/airway-bills-v2?orderIds=${ma_don_hang}&platform=ShopeeOrder&airwayBillType=THERMAL_AIR_WAYBILL      headers=${headers}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+
+In phiếu giao hàng loạt cho đơn hàng shopee
+    [Documentation]     iN PHIẾU Giao nhiều đơn hàng, in phiếu giao phải in với đơn có Tracking no (dưới thông tin vận chuyển có Tracking no) => ko thì sẽ báo lỗi 412
+    [Arguments]     @{ma_don_hang}
+    @{encode_orderID}    create list
+    FOR     ${i}    IN    @{ma_don_hang}
+        run keyword if     '${i}'=='${ma_don_hang}[0]'    append to list     ${encode_orderID}    ${i}
+        ...    ELSE    append to list     ${encode_orderID}    %2C${i}
+    END
+    Log    ${encode_orderID}
+    ${encode_orderID}    Convert List to String       ${encode_orderID}
+    ${encode_orderID}    remove string      ${encode_orderID}     ,
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
+    Create Session    lolo1    ${endpoint_kvpos_oders}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Get Request    lolo1    /orders/airway-bills-v2?orderIds=${encode_orderID}&platform=ShopeeOrder&airwayBillType=THERMAL_AIR_WAYBILL     headers=${headers}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+
 Click sẵn sàng giao hàng loạt với đơn chưa sẵn sàng giao
     [Arguments]     @{lis_ma_don_hang}
     #### get order ship id
@@ -41,9 +67,12 @@ Lấy thông tin todo-work tại màn hình Tổng quan
 Tìm đơn đặt hàng theo tab
     [Documentation]    lỌC THEO SHOPE, TẤT CẢ (in phiếu giao + chưa in phiếu giao), tất cả (chưa sẵn sàng giao + sẵn sàng giao)
     ...     ${ten_tab}    = các trạng thái sau: tab đã xử lý: processed , tab chưa xử lý = unprocessed, tab đơn hủy = to-cancel
-    [Arguments]     ${ma_don_hang}    ${ten_tab}           ${order_process}=1     #    ma_don_hang = OrderId      ${order_process}=1 đơn chưa sẵn sàng giao    OrderProcess=2 đã sẵn sàng giao
+    ...     ${order_print_status} = 2 đÃ IN PHIẾU GIAO.     ${order_print_status}=1 chưa in phiếu giao
+    [Arguments]     ${ma_don_hang}    ${ten_tab}           ${order_process}=1     ${order_print_status}=no     #    ma_don_hang = OrderId      ${order_process}=1 đơn chưa sẵn sàng giao    OrderProcess=2 đã sẵn sàng giao
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
-    ${get_order}    Set Variable    {"page":1,"limit":20,"search":"${ma_don_hang}","BranchId":"2911,3035,3036,3034","tab":"${ten_tab}","exact":true,"OrderProcess":${order_process},"ShopId":${shopee_api_shop_id},"IncludeLZD":true,"canceledTabFilter":"all"}
+    ${get_order_1}    Set Variable    {"page":1,"limit":20,"search":"${ma_don_hang}","BranchId":"2911,3035,3036,3034","tab":"${ten_tab}","exact":true,"OrderProcess":${order_process},"IncludeLZD":true,"canceledTabFilter":"all"}
+    ${get_order_2}    Set Variable    {"page":1,"limit":20,"search":"${ma_don_hang}","BranchId":"2911,3035,3036,3034","tab":"${ten_tab}","exact":true,"OrderProcess":${order_process},"OrderPrintStatus":${order_print_status},"IncludeLZD":true,"canceledTabFilter":"all"}
+    ${get_order}    set variable if     '${order_print_status}'=='no'    ${get_order_1}    ${get_order_2}
     Log    ${get_order}
     Create Session    lolo1    ${endpoint_kvpos_oders}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo1    ${endpoint_oders_get}   data=${get_order}    headers=${headers}
