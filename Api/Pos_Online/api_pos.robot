@@ -247,6 +247,33 @@ Kiểm tra đơn hàng không nằm trong DS Chưa xử lý - wait success
     ${response}     Lấy tất cả đơn hàng trong DS Chưa xử lý
     should not contain    ${response.text}      ${order_sn}
 
+Kiểm tra đơn hàng không nằm trong DS Đã xử lý
+    [Arguments]    ${order_sn}
+    wait until keyword succeeds    ${retry}x    ${retry_interval}    Kiểm tra đơn hàng không nằm trong DS Đã xử lý - wait success    ${order_sn}
+
+Kiểm tra đơn hàng không nằm trong DS Đã xử lý - wait success
+    [Arguments]    ${order_sn}
+    ${response}     Lấy tất cả đơn hàng trong DS Đã xử lý
+    should not contain    ${response.text}      ${order_sn}
+
+Kiểm tra đơn hàng không nằm trong DS Đã xử lý lọc theo chưa sẵn sàng giao
+    [Arguments]    ${order_sn}
+    wait until keyword succeeds    ${retry}x    ${retry_interval}    Kiểm tra đơn hàng không nằm trong DS Đã xử lý lọc theo chưa sẵn sàng giao - wait success    ${order_sn}
+
+Kiểm tra đơn hàng không nằm trong DS Đã xử lý lọc theo chưa sẵn sàng giao - wait success
+    [Arguments]    ${order_sn}
+    ${response}     Lấy đơn hàng chưa sẵn sàng giao trong DS Đã xử lý
+    should not contain    ${response.text}      ${order_sn}
+
+Kiểm tra đơn hàng không nằm trong DS Đã xử lý lọc theo đã sẵn sàng giao
+    [Arguments]    ${order_sn}
+    wait until keyword succeeds    ${retry}x    ${retry_interval}    Kiểm tra đơn hàng không nằm trong DS Đã xử lý lọc theo đã sẵn sàng giao - wait success    ${order_sn}
+
+Kiểm tra đơn hàng không nằm trong DS Đã xử lý lọc theo đã sẵn sàng giao - wait success
+    [Arguments]    ${order_sn}
+    ${response}     Lấy tất cả đơn hàng sẵn sàng giao trong DS Đã xử lý
+    should not contain    ${response.text}      ${order_sn}
+
 Kiểm tra đơn hàng trong DS Đang giao
     [Arguments]    ${order_sn}
     wait until keyword succeeds    ${retry}x    ${retry_interval}    Kiểm tra đơn hàng trong DS Đang giao - wait success    ${order_sn}
