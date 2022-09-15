@@ -40,7 +40,7 @@ Suite Setup        Get BearerToken as suite variable    admin
     [Tags]    KOL-3845      dev    pos-api      system     smoke    lazada
     Tạo đơn đặt hàng sàn lazada trên KV pos                     ${lazada_api_shop_id}       repacked
     Kiểm tra đơn hàng trong DS Chưa xử lý                       ${order_id}
-    Xác nhận đơn lazada qua api                                 ${order_id}                 ${lazada_api_shop_id}
+    Xác nhận đơn lazada qua api                                 ${order_id}                 ${lazada_api_shop_id}       ${list_order_item_id}
     Kiểm tra đơn hàng có trong DS Đã xử lý                      ${order_id}
 
 [Lazada] Tạo đơn hàng Đã xử lý
@@ -67,7 +67,7 @@ Suite Setup        Get BearerToken as suite variable    admin
     [Tags]      KOL-11470    dev    pos-api    system   lazada
     Tạo đơn đặt hàng sàn lazada trên KV pos                                                 ${lazada_api_shop_id}       packed
     Kiểm tra đơn hàng có trong DS Đã xử lý                                                  ${order_id}
-    'Sẵn sàng giao' đơn hàng lazada trong tab Đã xử lý qua API                              ${lazada_api_shop_id}       ${order_id}
+    'Sẵn sàng giao' đơn hàng lazada trong tab Đã xử lý qua API                              ${lazada_api_shop_id}       ${order_id}     ${list_order_item_id}
     Kiểm tra đơn hàng không nằm trong DS Đã xử lý lọc theo chưa sẵn sàng giao               ${order_id}
     Kiểm tra đơn hàng đã sẵn sàng giao trong DS Đã xử lý                                    ${order_id}
 

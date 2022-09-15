@@ -76,7 +76,7 @@ Lấy chi tiết thông tin trạng thái đơn hàng lazada
     set test variable    ${get_shipping_carrier}    ${get_shipping_carrier}
 
 Xác nhận đơn lazada qua api
-    [Arguments]    ${order_id}      ${shop_id}
+    [Arguments]    ${order_id}      ${shop_id}      ${list_order_item_id}
     ${order_item_id_1}      set variable        ${list_order_item_id}[0]
     ${order_item_id_2}      set variable        ${list_order_item_id}[1]
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
@@ -89,10 +89,10 @@ Xác nhận đơn lazada qua api
     Should Be Equal As Strings    ${resp.status_code}    200
 
 'Sẵn sàng giao' đơn hàng lazada trong tab Đã xử lý qua API
-    [Arguments]    ${order_id}      ${shop_id}
+    [Arguments]    ${order_id}      ${shop_id}      ${list_order_item_id}
     ${order_item_id_1}      set variable        ${list_order_item_id}[0]
     ${order_item_id_2}      set variable        ${list_order_item_id}[1]
-    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json       retailer=${RETAILER_NAME}   BranchId=${BRANCH_ID}
     ${data}     set variable    {"orders":[{"ShopId":${shop_id},"OrderId":"${order_id}","Items":[{"order_item_id":${order_item_id_1}},{"order_item_id":${order_item_id_2}}],"ShipmentProvider":"LEL","TrackingCode":"111"}]}
     Create Session    api    ${endpoint_kvpos_oders}    verify=True    timeout=${timeout}   max_retries=${max_retries}
     ${resp}=    Post Request    api    /orders/rts-lazada   data=${data}    headers=${headers}
