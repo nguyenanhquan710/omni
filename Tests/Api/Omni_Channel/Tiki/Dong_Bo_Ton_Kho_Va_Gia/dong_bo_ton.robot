@@ -116,7 +116,8 @@ ${ma_sp_kv}                 AUTOinventoryCaseTiki
         ...        expect: -Không đồng bộ tồn kho = 11 lên sàn + không có LSTT đồng bộtồn kho- Đồng bộ giá bán = 12k lên sàn  và có LSTT đồng bộ thành công
 
     [Tags]     KOL-10289    tiki         system    live    dev   api    inventory
-    Tạo biến hàng hóa sàn và KV                         12111841               TikiKOL10289chinhanhA           Hàng hóa KOL-10289 Tiki đồng bộ tồn khác chi nhánh
+
+    Tạo biến hàng hóa sàn và KV                         12111800               TikiKOL10289chinhanhA           Hàng hóa KOL-10289 Tiki đồng bộ tồn khác chi nhánh
     Kiểm tra hàng hóa KV đã được tạo                    ${ma_hh_KV}                 ${ten_hh_KV}
     Kiểm tra chưa có liên kết hh đối với sp trên sàn    ${sku_hh_san}
     Kiểm chi nhánh đã được tạo                          Chi nhánh A
@@ -246,7 +247,7 @@ Login qua API
 
 Mapping hàng hóa trên sàn
     [Arguments]    ${ma_sku_tiki}      ${ma_sp_kv}
-    run keyword and ignore error                   wait until keyword succeeds    2x    5s      Xóa mapping HH Tiki bằng sản phẩm trên sàn         ${tiki_shop}    ${ma_sp_kv}
+    run keyword and ignore error        wait until keyword succeeds    2x    5s      Xóa mapping HH Tiki bằng sản phẩm trên sàn         ${tiki_shop}    ${ma_sp_kv}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Tiki                  ${ma_sku_tiki}          ${ma_sp_kv}
 
 Thay đổi giá của sản phẩm
