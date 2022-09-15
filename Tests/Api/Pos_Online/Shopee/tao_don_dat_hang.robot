@@ -121,7 +121,7 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
     Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           100000
     Tạo đơn trả hàng hoàn tiền sàn shopee                           ${list_sku_san_pham}     ${list_so_luong_san_pham}   ${list_gia_san_pham}
     Click xác nhận đơn trả hàng hoàn tiền                           ${returnsn}
-    Kiểm tra trạng thái đơn trả hàng hoàn tiền                      ${order_sn}     ACCEPTED      #"status": "ACCEPTED"    = đơn trả hàng hoàn tiền đã xử lý
+    Kiểm tra trạng thái đơn trả hàng hoàn tiền                      ${returnsn}     ACCEPTED      #"status": "ACCEPTED"    = đơn trả hàng hoàn tiền đã xử lý
 
 [Shopee] Kiểm tra đơn hàng có trạng thái CANCELED + LOGISTIC DELIVERY FAILD
     [Documentation]    Tạo 1 đơn hàng trạng thái READY_TO_SHIP -> Chuyển trạng thái "SHIPPED" -> Chuyển trạng thái sang CANCELED -> Đơn hàng ra khỏi tab Đang giao
@@ -188,11 +188,11 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
     ...     EXPECT:     Mở link In phiếu giao hàng thành công hiển thị dưới dạng file theo khổ A6
     ...     Lọc theo trạng thái chưa in phiếu giao không hiển thi đơn hàng A       Lọc theo trạng thái đã in phiếu giao hiển thi đơn hàng A
     [Tags]     KOL-9175    dev    pos-api    system    shopee
-    Tạo đơn đặt hàng sàn shopee trên KV pos                         ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}      ${list_gia_san_pham}    PROCESSED
+    Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos           ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}      ${list_gia_san_pham}    PROCESSED
     Kiểm tra đơn hàng trong DS đã xử lý                             ${order_sn}
     In phiếu giao cho đơn hàng shopee                               ${order_sn}
     Kiểm tra đơn hàng trong DS Đã in phiếu giao                     ${order_sn}
-    Kiểm tra đơn hàng không trong DS chưa in phiếu giao              ${order_sn}
+    Kiểm tra đơn hàng không trong DS chưa in phiếu giao             ${order_sn}
 
 [Shopee] Tạo đơn hàng đồng bộ về tab đơn hủy và Test thao tác " Đồng ý " hủy đơn hàng trên POS Online
     [Documentation]    1.Tạo đơn đặt hàng READY_TO_SHIP + có trackingno -> Hủy đơn hàng trên sàn -> Đồng ý hủy
@@ -207,7 +207,8 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
 *** Keywords ***
 Kiểm tra đơn hàng không trong DS chưa in phiếu giao
     [Arguments]    ${order_sn}    # order_print_status=2 là tab chưa in phiếu giao
-    run keyword and expect error     Tìm đơn đặt hàng theo tab    ${order_sn}    processed    order_print_status=2
+    ${check}    run keyword and return status    Tìm đơn đặt hàng theo tab    ${order_sn}    processed    order_print_status=1
+    should be equal as strings     ${check}    False
 
 Kiểm tra đơn hàng trong DS Đã in phiếu giao
     [Arguments]    ${order_sn}
