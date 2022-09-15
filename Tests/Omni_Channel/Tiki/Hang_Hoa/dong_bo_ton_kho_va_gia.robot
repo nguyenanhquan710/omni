@@ -7,6 +7,7 @@ Resource           ../../../../Web/KiotViet/Hang_Hoa/thiet_lap_gia.robot
 Resource           ../../../../API/api_tiki.robot
 Resource           ../../../../Common/Lib/common_keywords.robot
 
+Suite Setup        Login qua API
 Suite Teardown     Close all browsers
 Test Setup         Run keywords
                    ...    Check test run condition
@@ -24,27 +25,29 @@ Test Teardown      Run keywords
     Bật tính năng đồng bộ số lượng bán
     Tùy chỉnh cấu hình đồng bộ số lượng bán                                 Tồn kho - Đặt hàng
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Chọn danh sách hàng liên kết theo tên shop                              ${tiki_shop}
-    Liên kết hàng hóa đầu tiên trên Tiki với hàng hóa trên kiotviet         Gấu Bông Trái Cây Gối Ôm Hình Trái Bơ Dài Siêu Mịn Tiện Lợi 65cm  AUTOinventoryCaseTiki
+    Mapping hàng hóa trên sàn                                               TIKI12110                   AUTOTLGBcaseTiki
+    Lấy item id của sản phẩm trên tiki                                      TIKI12110                   id_hang_hoa
     Đi đến 'Danh mục'
-    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOinventoryCaseTiki
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOTLGBcaseTiki
     Chọn cập nhật hàng hóa
     Thay đổi giá trị tồn kho
-    Tính giá trị tồn kho không bao gồm hàng đẵ đặt                          AUTOinventoryCaseTiki
+    Tính giá trị tồn kho không bao gồm hàng đẵ đặt                          AUTOTLGBcaseTiki
     Kiểm tra đồng bộ tồn kho trên Tiki thông qua API
 
 [Tiki] Đồng bộ giá bán trên Tiki theo bảng giá chung
     [Tags]    omni   KOL-1632    tiki    smoke    live      dev    price
+    Kiểm tra hàng hóa KV đã được tạo                                        AUTOinventoryCaseTiki        AUTOinventoryCaseTiki
+    Kiểm tra hàng hóa KV đã được tạo                                        AUTOTLGBcaseTiki             AUTOTLGBcaseTiki
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
     Mở menu cập nhật kết nối sàn giao dịch                                  ${tiki_shop}
     Bật tính năng đồng bộ giá bán
     Tùy chỉnh cấu hình đồng bộ giá bán                                      Bảng giá chung
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Chọn danh sách hàng liên kết theo tên shop                              ${tiki_shop}
-    Liên kết hàng hóa đầu tiên trên tiki với hàng hóa trên kiotviet         Gấu bông teddy cao cấp khổ vải 1m6 cao 1m4  AUTOTLGBcaseTiki
-    Chọn danh sách hàng liên kết theo tên shop                              ${tiki_shop}
-    Liên kết hàng hóa thứ 2 trên tiki với hàng hóa trên kiotviet            Gấu Bông Trái Cây Gối Ôm Hình Trái Bơ Dài Siêu Mịn Tiện Lợi 65cm  AUTOinventoryCaseTiki
+    Mapping hàng hóa trên sàn                                               TIKI12110                   AUTOTLGBcaseTiki
+    Lấy item id của sản phẩm trên tiki                                      TIKI12110                   id_hang_hoa
+    Mapping hàng hóa trên sàn                                               AUTOinventoryCaseTiki       AUTOinventoryCaseTiki
+    Lấy item id của sản phẩm trên tiki                                      AUTOinventoryCaseTiki       id_hang_hoa_2
     Đi đến 'Danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOTLGBcaseTiki
     Chọn cập nhật hàng hóa
@@ -64,7 +67,8 @@ Test Teardown      Run keywords
     Tùy chỉnh cấu hình đồng bộ giá bán                                      AutoPricebook
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Chọn danh sách hàng liên kết theo tên shop                              ${tiki_shop}
-    Liên kết hàng hóa đầu tiên trên tiki với hàng hóa trên kiotviet         GẤU BÔNG set 3 ANH EM NHÀ GẤU     AutoSyncPricebookTiki
+    Mapping hàng hóa trên sàn                                               TIKI1102        AutoSyncPricebookTiki
+    Lấy item id của sản phẩm trên tiki                                      TIKI1102        id_hang_hoa
     Đi đến 'Thiết lập giá'
     Xóa bộ lọc bảng giá                                                     Bảng giá chung
     Thêm bộ lọc bảng giá                                                    AutoPricebook
@@ -86,8 +90,8 @@ Test Teardown      Run keywords
     Bật tính năng đồng bộ giá bán
     Tùy chỉnh cấu hình đồng bộ giá bán                                      AutoPricebook
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Chọn danh sách hàng liên kết theo tên shop                              ${tiki_shop}
-    Liên kết hàng hóa đầu tiên trên tiki với hàng hóa trên kiotviet         GẤU BÔNG set 3 ANH EM NHÀ GẤU     AutoSyncPricebookTiki
+    Mapping hàng hóa trên sàn                                               TIKI1102        AutoSyncPricebookTiki
+    Lấy item id của sản phẩm trên tiki                                      TIKI1102        id_hang_hoa
     Đi đến 'Thiết lập giá'
     Xóa bộ lọc bảng giá                                                     Bảng giá chung
     Thêm bộ lọc bảng giá                                                    AutoPricebook
@@ -105,8 +109,8 @@ Test Teardown      Run keywords
     Bật tính năng đồng bộ giá bán
     Tùy chỉnh cấu hình đồng bộ giá bán                                      AutoPricebook
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Chọn danh sách hàng liên kết theo tên shop                              ${tiki_shop}
-    Liên kết hàng hóa đầu tiên trên tiki với hàng hóa trên kiotviet         GẤU BÔNG set 3 ANH EM NHÀ GẤU     AutoSyncPricebookTiki
+    Mapping hàng hóa trên sàn                                               TIKI1102        AutoSyncPricebookTiki
+    Lấy item id của sản phẩm trên tiki                                      TIKI1102        id_hang_hoa
     Lấy giá của hàng hóa trên sàn tmdt
     Đi đến 'Thiết lập giá'
     Xóa bộ lọc bảng giá                                                     Bảng giá chung
@@ -232,3 +236,18 @@ Kiểm tra giá của hàng hóa không đồng bộ lên sàn
     sleep    60s
     ${response}     Get item information via tiki api     ${id_hang_hoa}
     should be equal      ${gia_cu}     ${response.json()['price']}
+
+Mapping hàng hóa trên sàn
+    [Arguments]    ${ma_sku_tiki}      ${ma_sp_kv}
+    run keyword and ignore error        wait until keyword succeeds    2x    5s      Xóa mapping HH Tiki bằng sản phẩm trên sàn         ${tiki_shop}    ${ma_sp_kv}
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Tiki                  ${ma_sku_tiki}          ${ma_sp_kv}
+
+Login qua API
+    Get BearerToken as suite variable    admin
+    ${channel_id}     Get tiki channel id thr API    ${tiki_shop}
+    set suite variable    ${channel_id}     ${channel_id}
+
+Lấy item id của sản phẩm trên tiki
+    [Arguments]       ${ma_sku_tiki}  ${ten_bien}=test_variable  ${tiki_shop}=tiki
+    ${id_sp_tiki}  Get item id in Tiki by product code thr API     ${tiki_shop}   ${ma_sku_tiki}
+    set test variable    ${${ten_bien}}      ${id_sp_tiki}

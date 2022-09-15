@@ -7,6 +7,7 @@ Resource           ../../../../Web/KiotViet/Hang_Hoa/thiet_lap_gia.robot
 Resource           ../../../../API/api_sendo.robot
 Resource           ../../../../Common/Lib/common_keywords.robot
 
+Suite Setup        Login qua API
 Suite Teardown     Close all browsers
 Test Setup         Run keywords
                    ...     Check test run condition
@@ -42,10 +43,10 @@ Test Teardown      Run keywords
     Bật tính năng đồng bộ giá bán
     Tùy chỉnh cấu hình đồng bộ giá bán                                      Bảng giá chung
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Chọn danh sách hàng liên kết theo tên shop                              ${sendo_shop}
-    Liên kết hàng hóa đầu tiên trên sendo với hàng hóa trên kiotviet        AUTOTLGBcaseSendo  AUTOTLGBcaseSendo
-    Chọn danh sách hàng liên kết theo tên shop                              ${sendo_shop}
-    Liên kết hàng hóa thứ 2 trên sendo với hàng hóa trên kiotviet           AUTOinventoryCaseSendo  AUTOinventoryCaseSendo
+    Mapping hàng hóa trên sàn                                               AUTOTLGBcaseSendo                   AUTOTLGBcaseSendo
+    Lấy item id của sản phẩm                                                AUTOTLGBcaseSendo                   id_hang_hoa
+    Mapping hàng hóa trên sàn                                               AUTOinventoryCaseSendo              AUTOinventoryCaseSendo
+    Lấy item id của sản phẩm                                                AUTOinventoryCaseSendo              id_hang_hoa_2
     Đi đến 'Danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOTLGBcaseSendo
     Chọn cập nhật hàng hóa
@@ -235,3 +236,18 @@ Kiểm tra giá của hàng hóa không đồng bộ lên sàn
     sleep    60s
     ${response}     Get item information via sendo api     ${id_hang_hoa}
     should be equal      ${gia_cu}     ${response.json()['result']['price']}
+
+Mapping hàng hóa trên sàn
+    [Arguments]    ${ma_sku_sendo}      ${ma_sp_kv}
+    Run keyword and ignore error           wait until keyword succeeds    2x    5s      Delete product mapping Sendo thr API            ${sendo_shop}   ${ma_sku_sendo}
+    Mapping product with sendo thr API     ${sendo_shop}   ${ma_sku_sendo}  ${ma_sp_kv}
+
+Lấy item id của sản phẩm
+    [Arguments]    ${ma_sp_kv}   ${ten_bien}=test_variable  ${sendo_shop}=${sendo_shop}
+    ${id_sp_sendo}  Get item id in Sendo by product code thr API     ${sendo_shop}   ${ma_sp_kv}
+    set test variable    ${${ten_bien}}      ${id_sp_sendo}
+
+Login qua API
+    Get BearerToken as suite variable    admin
+    ${channel_id}   Get Sendo channel id thr API    ${sendo_shop}
+    set suite variable    ${channel_id}     ${channel_id}

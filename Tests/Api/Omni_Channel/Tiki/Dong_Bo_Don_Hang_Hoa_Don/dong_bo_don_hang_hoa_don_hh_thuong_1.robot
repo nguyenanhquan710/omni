@@ -3,7 +3,7 @@ Resource    dong_bo_don_hang_hoa_don_kw.robot
 Suite Setup        Login qua API
 
 *** Variables ***
-@{list_SKU_sp_tren_san_1}                   12111841
+@{list_SKU_sp_tren_san_1}                   12111800
 @{list_ten_sp_tren_san_1}                   Gấu Bông Gối Ôm Hình Hải Cẩu Dễ Thương Vải 3D Siêu Mịn 50cm Quà Tặng Độc Lạ
 @{list_gia_sp_1}                            6000
 @{list_so_luong_sp_1}                       2

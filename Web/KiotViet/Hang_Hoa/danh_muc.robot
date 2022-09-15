@@ -239,6 +239,7 @@ Chọn chức năng trên thao tác
 
 Chọn tên shop shopee để xuất file
     [Arguments]    ${shopee_shop}
+    wait until element is visible     ${dropdown_list_gian_hang}
     mouse over    ${dropdown_list_gian_hang}
     wait element and click    ${dropdown_list_gian_hang}
     run keyword and ignore error      wait until element is visible    //li[@role='option' and .='${shopee_shop}']
