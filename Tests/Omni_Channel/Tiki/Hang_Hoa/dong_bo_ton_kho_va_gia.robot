@@ -28,10 +28,10 @@ Test Teardown      Run keywords
     Mapping hàng hóa trên sàn                                               TIKI12110                   AUTOTLGBcaseTiki
     Lấy item id của sản phẩm trên tiki                                      TIKI12110                   id_hang_hoa
     Đi đến 'Danh mục'
-    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOinventoryCaseTiki
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOTLGBcaseTiki
     Chọn cập nhật hàng hóa
     Thay đổi giá trị tồn kho
-    Tính giá trị tồn kho không bao gồm hàng đẵ đặt                          AUTOinventoryCaseTiki
+    Tính giá trị tồn kho không bao gồm hàng đẵ đặt                          AUTOTLGBcaseTiki
     Kiểm tra đồng bộ tồn kho trên Tiki thông qua API
 
 [Tiki] Đồng bộ giá bán trên Tiki theo bảng giá chung
@@ -238,9 +238,9 @@ Kiểm tra giá của hàng hóa không đồng bộ lên sàn
     should be equal      ${gia_cu}     ${response.json()['price']}
 
 Mapping hàng hóa trên sàn
-    [Arguments]    ${ma_sku_lazada}      ${ma_sp_kv}
-    run keyword and ignore error    Delete product mapping Tiki thr API       ${lazada_shop}   ${ma_sp_kv}       ${item_id}
-    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Tiki                    ${ma_sku_lazada}  ${ma_sp_kv}
+    [Arguments]    ${ma_sku_tiki}      ${ma_sp_kv}
+    run keyword and ignore error        wait until keyword succeeds    2x    5s      Xóa mapping HH Tiki bằng sản phẩm trên sàn         ${tiki_shop}    ${ma_sp_kv}
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Tiki                  ${ma_sku_tiki}          ${ma_sp_kv}
 
 Login qua API
     Get BearerToken as suite variable    admin
