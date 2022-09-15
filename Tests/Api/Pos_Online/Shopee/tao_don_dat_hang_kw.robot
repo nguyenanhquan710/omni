@@ -24,10 +24,6 @@ Kiểm tra đơn hàng không trong DS chưa in phiếu giao
     ${check}    run keyword and return status    Tìm đơn đặt hàng theo tab    ${order_sn}    processed    order_print_status=1
     should be equal as strings     ${check}    False
 
-Kiểm tra đơn hàng trong DS Đã in phiếu giao
-    [Arguments]    ${order_sn}
-    wait until keyword succeeds    ${retry}x    ${retry_interval}    Kiểm tra đơn hàng trong DS Đã in phiếu giao - wait success    ${order_sn}
-
 Kiểm tra trạng thái đơn trả hàng hoàn tiền
     [Arguments]     ${returnsn}     ${expect_status}     #ACCEPTED
     ${res}    Lấy danh sách đơn hàng hoàn trả

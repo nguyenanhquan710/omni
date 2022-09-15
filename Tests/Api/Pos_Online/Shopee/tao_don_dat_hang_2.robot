@@ -105,12 +105,3 @@ Suite Setup        Get BearerToken as suite variable    admin
     Tạo đơn trả hàng hoàn tiền sàn shopee                           ${list_sku_san_pham}     ${list_so_luong_san_pham}   ${list_gia_san_pham}
     Click xác nhận đơn trả hàng hoàn tiền                           ${returnsn}
     Kiểm tra trạng thái đơn trả hàng hoàn tiền                      ${returnsn}     ACCEPTED      #"status": "ACCEPTED"    = đơn trả hàng hoàn tiền đã xử lý
-
-[Shopee] Kiểm tra đơn hàng có trạng thái CANCELED + LOGISTIC DELIVERY FAILD
-    [Documentation]    Tạo 1 đơn hàng trạng thái READY_TO_SHIP -> Chuyển trạng thái "SHIPPED" -> Chuyển trạng thái sang CANCELED -> Đơn hàng ra khỏi tab Đang giao
-    [Tags]    KOL-3876      dev    pos-api    system     shopee
-    Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
-    Cập nhật trạng thái đơn hàng                              ${order_sn}    SHIPPED
-    Cập nhật trạng thái đơn hàng                              ${order_sn}    IN_CANCEL
-    Tạo thông tin giao hàng shopee logistics                  ${order_sn}    LOGISTICS_DELIVERY_FAILED
-    Kiểm tra đơn hàng trong DS Đơn hủy                        ${order_sn}

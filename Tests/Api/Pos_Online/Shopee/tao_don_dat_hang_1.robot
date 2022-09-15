@@ -10,7 +10,7 @@ Suite Setup        Get BearerToken as suite variable    admin
     Tạo đơn đặt hàng sàn shopee trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
     Kiểm tra đơn hàng trong DS chưa xử lý       ${order_sn}
     Huỷ đơn hàng sàn shopee qua API             ${ordersn}     ${SKU_sp_tren_san_c1}[0]   ${shopee_shop}
-    Kiểm tra đơn hàng trong DS Đơn hủy          ${order_sn}
+    Kiểm tra đơn hàng trong DS Đã hủy          ${order_sn}
 
 [Shopee] Test đơn hàng có trạng thái TO_CONFIRM
     [Documentation]    Tạo 1 đơn hàng trạng thái READY_TO_SHIP -> Chuyển trạng thái "TO_CONFIRM" -> Đơn hàng vào tab Đang giao
@@ -72,7 +72,16 @@ Suite Setup        Get BearerToken as suite variable    admin
     Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos                         ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}      ${list_gia_san_pham}    READY_TO_SHIP
     Cập nhật trạng thái đơn hàng                                ${order_sn}    IN_CANCEL
     Post webhook trạng thái đơn                                 ${shopee_shop}     ${order_sn}    IN_CANCEL
-    Kiểm tra đơn hàng trong DS Đơn hủy                          ${order_sn}
+    Kiểm Tra Đơn Hàng Trong DS Đã Hủy                         ${order_sn}
     Tìm đơn đặt hàng theo tab                                   ${order_sn}    to-cancel
     Click đồng ý Hủy đơn trên tab Đơn hủy                       ${order_sn}
     Tìm đơn đặt hàng theo tab                                   ${order_sn}    to-cancel
+
+[Shopee] Kiểm tra đơn hàng có trạng thái CANCELED + LOGISTIC DELIVERY FAILD
+    [Documentation]    Tạo 1 đơn hàng trạng thái READY_TO_SHIP -> Chuyển trạng thái "SHIPPED" -> Chuyển trạng thái sang CANCELED -> Đơn hàng ra khỏi tab Đang giao
+    [Tags]    KOL-3876      dev    pos-api    system     shopee
+    Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos     ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}   ${list_gia_san_pham}    READY_TO_SHIP
+    Cập nhật trạng thái đơn hàng                              ${order_sn}    SHIPPED
+    Cập nhật trạng thái đơn hàng                              ${order_sn}    IN_CANCEL
+    Tạo thông tin giao hàng shopee logistics                  ${order_sn}    LOGISTICS_DELIVERY_FAILED
+    Kiểm tra đơn hàng trong DS đã hủy                         ${order_sn}
