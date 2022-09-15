@@ -49,21 +49,21 @@ Suite Setup        Get BearerToken as suite variable    admin
     Tạo đơn đặt hàng sàn lazada trên KV pos                     ${lazada_api_shop_id}       ready_to_ship
     Kiểm tra đơn hàng đã sẵn sàng giao trong DS Đã xử lý        ${order_id}
 
-[Lazada]Tạo đơn hàng đang giao và Xem thông tin vận chuyển đơn LZD
+[Lazada] Tạo đơn hàng đang giao và Xem thông tin vận chuyển đơn LZD
     [Tags]      KOL-8143    dev    pos-api    system   lazada
     Tạo đơn đặt hàng sàn lazada trên KV pos                                                 ${lazada_api_shop_id}       shipped
     Tạo thông tin vận chuyển và kiểm tra nội dung thông tin vận chuyển đơn lazada           ${lazada_api_shop_id}       ${order_id}     ready_to   Hoàn tất đóng gói
     Tạo thông tin vận chuyển và kiểm tra nội dung thông tin vận chuyển đơn lazada           ${lazada_api_shop_id}       ${order_id}     ship_info   Đã đến trạm giao hàng
     Tạo thông tin vận chuyển và kiểm tra nội dung thông tin vận chuyển đơn lazada           ${lazada_api_shop_id}       ${order_id}     delivered   Giao hàng thành công
 
-[LAZADA] Hủy đơn hàng do hết hàng Lazada
+[Lazada] Hủy đơn hàng do hết hàng Lazada
     [Tags]      KOL-8128    dev    pos-api    system   lazada
     Tạo đơn đặt hàng sàn lazada trên KV pos                     ${lazada_api_shop_id}       repacked
     Kiểm tra đơn hàng trong DS Chưa xử lý                       ${order_id}
     Hủy đơn hàng theo mã đơn hàng với lý do hết hàng            ${lazada_api_shop_id}       ${order_id}
     Kiểm tra đơn hàng trong DS Đã hủy                           ${order_id}
 
-[Lazada]Tạo đơn hàng đồng bộ về tab đã xử lý và kiểm tra thao tác sẵn sàng giao
+[Lazada] Tạo đơn hàng đồng bộ về tab đã xử lý và kiểm tra thao tác sẵn sàng giao
     [Tags]      KOL-11470    dev    pos-api    system   lazada
     Tạo đơn đặt hàng sàn lazada trên KV pos                                                 ${lazada_api_shop_id}       packed
     Kiểm tra đơn hàng có trong DS Đã xử lý                                                  ${order_id}
