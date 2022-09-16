@@ -49,6 +49,24 @@ Suite Setup        Get BearerToken as suite variable    admin
     Tạo đơn đặt hàng sàn lazada trên KV pos                     ${lazada_api_shop_id}       ready_to_ship
     Kiểm tra đơn hàng đã sẵn sàng giao trong DS Đã xử lý        ${order_id}
 
+[Lazada] Tạo đơn LZD đã hủy đồng bộ về tab đơn hủy
+    [Tags]      KOL-5234    dev    pos-api    system     smoke  lazada
+    Tạo đơn đặt hàng sàn lazada trên KV pos                     ${lazada_api_shop_id}       canceled
+    Kiểm tra đơn hàng trong DS Đã hủy                           ${order_id}
+    Kiểm tra đơn hàng không nằm trong DS 'Chờ xử lý hủy' tab Đơn hủy                        ${order_id}
+
+[Lazada] Tạo đơn hàng yêu cầu hủy đồng bộ về tab đơn hủy
+    [Tags]      KOL-5235    dev    pos-api    system     lazada
+    Tạo đơn đặt hàng sàn lazada trên KV pos                     ${lazada_api_shop_id}       cancel_return_initiator
+    Kiểm tra đơn hàng trong DS Đã hủy                           ${order_id}
+    Kiểm tra đơn hàng không nằm trong DS 'Chờ xử lý hủy' tab Đơn hủy                        ${order_id}
+    Kiểm tra trạng thái đơn hàng trong DS Đơn hủy               ${order_id}                 Yêu cầu hủy đơn hàng
+
+[Lazada] Tạo đơn hàng LAZADA đồng bộ về tab đã giao
+    [Tags]      KOL-8136    dev    pos-api    smoke    system   lazada
+    Tạo đơn đặt hàng sàn lazada trên KV pos                     ${lazada_api_shop_id}       delivered
+    Kiểm tra đơn hàng trong DS Đã giao                          ${order_id}
+
 [Lazada] Tạo đơn hàng đang giao và Xem thông tin vận chuyển đơn LZD
     [Tags]      KOL-8143    dev    pos-api    system   lazada
     Tạo đơn đặt hàng sàn lazada trên KV pos                                                 ${lazada_api_shop_id}       shipped
@@ -63,13 +81,27 @@ Suite Setup        Get BearerToken as suite variable    admin
     Hủy đơn hàng theo mã đơn hàng với lý do hết hàng            ${lazada_api_shop_id}       ${order_id}
     Kiểm tra đơn hàng trong DS Đã hủy                           ${order_id}
 
+[Lazada] Check tính năng từ chối yêu cầu đổi trả ở trạng thái Đang thực hiện đổi trả
+#    [Tags]      KOL-6680    dev    pos-api    system   lazada
+
+
 [Lazada] Tạo đơn hàng đồng bộ về tab đã xử lý và kiểm tra thao tác sẵn sàng giao
-    [Tags]      KOL-11470    dev    pos-api    system   lazada
+#    [Tags]      KOL-11470    dev    pos-api    system   lazada
     Tạo đơn đặt hàng sàn lazada trên KV pos                                                 ${lazada_api_shop_id}       packed
     Kiểm tra đơn hàng có trong DS Đã xử lý                                                  ${order_id}
     'Sẵn sàng giao' đơn hàng lazada trong tab Đã xử lý qua API                              ${lazada_api_shop_id}       ${order_id}     ${list_order_item_id}
     Kiểm tra đơn hàng không nằm trong DS Đã xử lý lọc theo chưa sẵn sàng giao               ${order_id}
     Kiểm tra đơn hàng đã sẵn sàng giao trong DS Đã xử lý                                    ${order_id}
+
+[Lazada] Tách gói đơn hàng bằng thao tác xác nhận đơn Lazada
+    [Tags]      KOL-11469    dev    pos-api    system   lazada
+    Tạo đơn đặt hàng sàn lazada trên KV pos với 2 sản phẩm khác nhau    ${lazada_api_shop_id}       pending
+    Kiểm tra đơn hàng trong DS Chưa xử lý                               ${order_id}
+    Xác nhận đơn lazada qua api với sản phẩm đầu tiên trong đơn hàng    ${order_id}                 ${lazada_api_shop_id}       ${list_order_item_id}
+    Kiểm tra đơn hàng trong DS Chưa xử lý                               ${order_id}
+    Kiểm tra đơn hàng có trong DS Đã xử lý                              ${order_id}
+
+
 
 *** Keywords ***
 Tạo đơn đặt hàng sàn lazada trên KV pos
@@ -83,6 +115,20 @@ Tạo đơn đặt hàng sàn lazada trên KV pos
     set test variable    @{list_order_item_id}    @{list_order_item_id}
     log to console       ${order_id}
 
+Tạo đơn đặt hàng sàn lazada trên KV pos với 2 sản phẩm khác nhau
+    [Arguments]    ${shop_id}      ${order_status}
+    ${info}     ${resp}     Tạo đơn hàng sàn Lazada Pos Online với 2 sản phẩm khác nhau      ${shop_id}      ${order_status}
+    ${order_id}     get from dictionary    ${info}     ma_dh_lazada
+    ${order_item_id_1}     get value from json    ${resp.json()}      $..order_items[0].order_item_id
+    ${order_item_id_2}     get value from json    ${resp.json()}      $..order_items[1].order_item_id
+    set test variable    ${order_id}       ${order_id}
+    @{list_order_item_id}       create list       ${order_item_id_1}[0]       ${order_item_id_2}[0]
+    set test variable    @{list_order_item_id}    @{list_order_item_id}
+    log to console       ${order_id}
+
+Kiểm tra sản phẩm được xác nhận đơn nằm trong tab đã xử lý
+    [Arguments]
+
 Tạo đơn hàng lazada và chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${shop_id}       ${order_status}
     ${check}    run keyword and return status    wait until keyword succeeds    ${retry}x       ${retry_interval}       Tạo đơn đặt hàng sàn lazada trên KV pos     ${shop_id}      ${order_status}
@@ -94,7 +140,7 @@ Kiểm tra đơn hàng đã sẵn sàng giao trong DS Đã xử lý
 
 Kiểm tra đơn hàng đã sẵn sàng giao trong DS Đã xử lý - wait success
     [Arguments]    ${order_sn}
-    ${response}     Lấy tất cả đơn hàng sẵn sàng giao trong DS Đã xử lý
+    ${response}    Lấy tất cả đơn hàng sẵn sàng giao trong DS Đã xử lý
     should contain    ${response.text}      ${order_sn}
 
 Kiểm tra đơn hàng trong DS Chưa xử lý
@@ -120,3 +166,8 @@ Tạo thông tin vận chuyển và kiểm tra nội dung thông tin vận chuy�
     ${resp1}    Tạo thông tin vận chuyển qua API       ${lazada_api_shop_id}       ${order_id}        ${detail_type}
     ${title}    get value from json    ${resp1.json()}        $..title
     should contain         ${title}[0]        ${trang_thai}
+
+Kiểm tra trạng thái đơn hàng trong DS Đơn hủy
+    [Arguments]    ${order_id}      ${status}
+    Get trạng thái đơn hàng theo mã đơn hàng trong DS Đơn hủy       ${order_id}
+    should contain         ${status}       ${cancel_Status}

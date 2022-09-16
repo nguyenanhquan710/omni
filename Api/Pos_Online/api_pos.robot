@@ -83,6 +83,25 @@ Tìm đơn đặt hàng theo tab
     Should Be Equal As Strings    ${resp1.status_code}    200
     [Return]     ${resp1}
 
+Get thông tin theo mã đơn hàng tại DS Đơn hủy
+    [Arguments]    ${order_id}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
+    ${get_order}    Set Variable    {"page":1,"limit":20,"search":"${order_id}","BranchId":"2911,3035,3036,3034","tab":"to-cancel","exact":true,"IncludeLZD":true,"canceledTabFilter":"all"}
+    Log    ${get_order}
+    Create Session    lolo1    ${endpoint_kvpos_oders}    verify=True       max_retries=${max_retries}
+    ${resp1}=    Post Request    lolo1    ${endpoint_oders_get}   data=${get_order}    headers=${headers}
+    Log    ${resp1.request.body}
+    Log    ${resp1.json()}
+    log    ${resp1.status_code}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    [Return]     ${resp1}
+
+Get trạng thái đơn hàng theo mã đơn hàng trong DS Đơn hủy
+    [Arguments]    ${order_id}
+    ${resp1}       Get thông tin theo mã đơn hàng tại DS Đơn hủy
+    ${cancel_Status}        get value from json    ${resp1.json()}       $..cancelStatuses
+    set test variable       ${cancel_Status}       ${cancel_Status}[0]
+
 Lấy tất cả đơn hàng trong DS Đã giao
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
     ${get_order}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034","tab":"shipped","exact":true}
@@ -122,6 +141,18 @@ Lấy tất cả đơn hàng trong DS Đã in phiếu giao
 Lấy tất cả đơn hàng trong DS Đơn hủy
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
     ${get_order}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034","tab":"to-cancel","exact":true, "canceledTabFilter": "all"}
+    Log    ${get_order}
+    Create Session    lolo1    ${endpoint_kvpos_oders}  verify=True      max_retries=${max_retries}
+    ${resp1}=    Post Request    lolo1    ${endpoint_oders_get}   data=${get_order}    headers=${headers}
+    Log    ${resp1.request.body}
+    Log    ${resp1.json()}
+    log    ${resp1.status_code}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    [Return]     ${resp1}
+
+Lấy tất cả đơn hàng trong DS Đơn hủy lọc theo trạng thái 'chờ xử lý hủy'
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
+    ${get_order}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034","tab":"to-cancel","exact":true,"IncludeLZD":true,"canceledTabFilter":"to-cancel"}
     Log    ${get_order}
     Create Session    lolo1    ${endpoint_kvpos_oders}  verify=True      max_retries=${max_retries}
     ${resp1}=    Post Request    lolo1    ${endpoint_oders_get}   data=${get_order}    headers=${headers}
@@ -236,6 +267,15 @@ Kiểm tra đơn hàng trong DS Đã hủy - wait success
     [Arguments]    ${order_sn}
     ${response}     Lấy tất cả đơn hàng trong DS Đơn hủy
     should contain    ${response.text}      ${order_sn}
+
+Kiểm tra đơn hàng không nằm trong DS 'Chờ xử lý hủy' tab Đơn hủy
+    [Arguments]    ${order_sn}
+    wait until keyword succeeds    ${retry}x    ${retry_interval}    Kiểm tra đơn hàng không nằm trong DS 'Chờ xử lý hủy' tab Đơn hủy - wait success    ${order_sn}
+
+Kiểm tra đơn hàng không nằm trong DS 'Chờ xử lý hủy' tab Đơn hủy - wait success
+    [Arguments]    ${order_sn}
+    ${response}     Lấy tất cả đơn hàng trong DS Đơn hủy lọc theo trạng thái 'chờ xử lý hủy'
+    should not contain    ${response.text}      ${order_sn}
 
 Kiểm tra đơn hàng không nằm trong DS Chưa xử lý
     [Arguments]    ${order_sn}
