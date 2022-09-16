@@ -90,7 +90,7 @@ ${suite_documentation}     TIKTOK
 [Tiktok] Check hủy đơn chọn lý do hủy là Hết Hàng
     [Documentation]     1. Tạo đơn hàng tiktok có trạng thái  111 đồng bộ về tab chưa xử lý     2. Click button Hủy đơn.      3. Chọn lý do hủy " Hết hàng".     4.Nhấn xác nhận
     ...    EXPECT:    Đơn trên sàn chuyển sang tab đơn hủy. Tồn trên sàn cập nhật về 0
-    [Tags]     KOL-8760    tiktok    system    dev   pos-api    order
+#    [Tags]     KOL-8760    tiktok    system    dev   pos-api    order
     [Setup]     Kiểm tra hàng hóa KV đã được tạo      kol8760TIKTOK        8760 hủy đơn Tiktok là Hết Hàng
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok           ${tiktok_shop}     ${list_sku_san_pham}[0]     kol8760TIKTOK
     Thay đổi tồn của sản phẩm                               ${list_sku_san_pham}[0]
@@ -101,8 +101,4 @@ ${suite_documentation}     TIKTOK
     Click hủy đơn đặt hàng tiktok trên tab chưa xử lý       ${tiktok_shop}     ${tiktok_api_shop_id}    ${order_id}    seller_cancel_reason_out_of_stock
     Kiểm tra đơn hàng trong DS Đã hủy                       ${order_id}
     Kiểm tra đồng bộ tồn kho trên tiktok thông qua API      ${tiktok_shop}     ${list_sku_san_pham}[0]     0
-
-
-gf55dsg5
-    Click sẵn sàng giao với một đơn Tiktok     33400358
 *** Keywords ***
