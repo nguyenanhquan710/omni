@@ -74,3 +74,62 @@ Lấy chi tiết thông tin trạng thái đơn hàng lazada
     set test variable    ${price}       ${price}
     ${get_shipping_carrier}     Get data from response json    ${resp1.json()}      $..order_items.[1].warehouse_code
     set test variable    ${get_shipping_carrier}    ${get_shipping_carrier}
+
+Xác nhận đơn lazada qua api
+    [Arguments]    ${order_id}      ${shop_id}      ${list_order_item_id}
+    ${order_item_id_1}      set variable        ${list_order_item_id}[0]
+    ${order_item_id_2}      set variable        ${list_order_item_id}[1]
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
+    ${data}       catenate          {"orders":[{"ShopId":${shop_id},"OrderId":"${order_id}","Items":[{"order_item_id":${order_item_id_1}},{"order_item_id":${order_item_id_2}}]}]}
+    Create Session    api    ${endpoint_kvpos_oders}    verify=True    timeout=${timeout}   max_retries=${max_retries}
+    ${resp}=    Post Request    api    orders/pack-orders   data=${data}    headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.json()}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200
+
+'Sẵn sàng giao' đơn hàng lazada trong tab Đã xử lý qua API
+    [Arguments]    ${order_id}      ${shop_id}      ${list_order_item_id}
+    ${order_item_id_1}      set variable        ${list_order_item_id}[0]
+    ${order_item_id_2}      set variable        ${list_order_item_id}[1]
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json       retailer=${RETAILER_NAME}   BranchId=${BRANCH_ID}
+    ${data}     set variable    {"orders":[{"ShopId":${shop_id},"OrderId":"${order_id}","Items":[{"order_item_id":${order_item_id_1}},{"order_item_id":${order_item_id_2}}],"ShipmentProvider":"LEL","TrackingCode":"111"}]}
+    Create Session    api    ${endpoint_kvpos_oders}    verify=True    timeout=${timeout}   max_retries=${max_retries}
+    ${resp}=    Post Request    api    /orders/rts-lazada   data=${data}    headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.json()}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200
+
+Tạo thông tin vận chuyển qua API
+    [Documentation]     Trường hợp detail_type": "ready_to "Hiển thị Trạng thái đơn" "Hoàn tất đóng gói"
+    ...                 trường hợp detail_type": "ship_info" Hiển thị trạng thái đơn trong quá trình giao
+    ...                 trường hợp detail_type": "delivered" Hiển thị trạng thái đơn Trạng thái đơn Giao hàng thành công
+    [Arguments]    ${shop_id}       ${order_id}        ${detail_type}
+    ${headers}    Create Dictionary    Content-Type=application/json;charset=utf-8
+    run Keyword If    '${detail_type}' == 'ready_to'    Set Test Variable     ${data}    { "result": { "not_success": false, "success": true, "module": [ { "package_detail_info_list": [ { "ofc_package_id": "OP01792020707579", "tracking_number": "EL991169079VN", "logistic_detail_info_list": [ { "status_code": "1200", "proof_images": [], "detail_type": "ready_to", "receive_time": 0, "description": "Kiện hàng của bạn đã hoàn tất đóng gói và sẵn sàng bàn giao cho đơn vị vận chuyển ", "title": "Hoàn tất đóng gói", "event_time": 1527159138724 } ] } ] } ], "error_code": {}, "repeated": false, "retry": false }, "code": "0", "order_id": ${order_id}, "shop_id": ${shop_id}, "request_id": "2101747416480211179544338" }
+    run Keyword If    '${detail_type}' == 'ship_info'   Set Test Variable     ${data}    { "result": { "not_success": false, "success": true, "module": [ { "package_detail_info_list": [ { "ofc_package_id": "OP01792020707579", "tracking_number": "EL991169079VN", "logistic_detail_info_list": [ { "status_code": "100103", "proof_images": [], "detail_type": "ship_info", "receive_time": 0, "description": "Kiện hàng của bạn đã đến trạm giao hàng ", "title": "Đã đến trạm giao hàng ", "event_time": 1527220383000 } ] } ] } ], "error_code": {}, "repeated": false, "retry": false }, "code": "0", "order_id": ${order_id}, "shop_id": ${shop_id}, "request_id": "2101747416480211179544338" }
+    run Keyword If    '${detail_type}' == 'delivered'   Set Test Variable     ${data}    { "result": { "not_success": false, "success": true, "module": [ { "package_detail_info_list": [ { "ofc_package_id": "OP01792020707579", "tracking_number": "EL991169079VN", "logistic_detail_info_list": [ { "status_code": "1300", "proof_images": [], "detail_type": "shipped", "receive_time": 0, "title": "Giao hàng thành công ", "event_time": 1527220383000 } ] } ] } ], "error_code": {}, "repeated": false, "retry": false }, "code": "0", "order_id": ${order_id}, "shop_id": ${shop_id}, "request_id": "2101747416480211179544338" }
+    Log    ${data}
+    Create Session    lolo1    ${endpoint_lazada_tool}   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Post Request    lolo1    /mock/order/update-order-trace   data=${data}    headers=${headers}
+    Log    ${resp1.request.body}
+    Log    ${resp1.text}
+    log    ${resp1.status_code}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    [Return]    ${resp1}
+
+Hủy đơn hàng theo mã đơn hàng với lý do hết hàng
+    [Arguments]    ${shop_id}     ${order_id}
+    ${order_item_id_1}      set variable        ${list_order_item_id}[0]
+    ${headers}    Create Dictionary     Authorization=${bearertoken}     Content-Type=application/json;charset=utf-8
+    ${data}       set variable         {"orderId":"${order_id}","shopId":${shop_id},"platform":"LazadaOrder","reasonDetail":"Hết hàng","reasonId":10000007,"orderItemIds":[${order_item_id_1}],"TotalPrice":99}
+    Log    ${data}
+    Create Session    lolo1    ${endpoint_kvpos_oders}   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Post Request    lolo1    /orders/${order_id}/lazada/cancel   data=${data}    headers=${headers}
+    Log    ${resp1.request.body}
+    Log    ${resp1.text}
+    log    ${resp1.status_code}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    [Return]    ${resp1}
+

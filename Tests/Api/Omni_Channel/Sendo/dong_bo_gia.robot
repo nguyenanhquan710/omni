@@ -29,9 +29,10 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Bật đồng bộ giá                                                         sendo                ${pricebook_id}
     API GET thông tin hàng hóa trên sàn Sendo                               ${sku_hh_san}        ${ma_hh_KV}
     Lấy item id của sản phẩm                                                ${sendo_shop}        ${ma_hh_KV}
-    Lấy thông tin tồn kho của sp trên sàn Sendo                             ${sku_hh_san}
     Lấy id hàng hóa trên KV                                                 ${ma_hh_KV}
     Xóa hàng hóa khỏi bảng giá qua API                                      ${pricebook_id}       ${id_sp_KV}
+    Kiểm tra hàng hóa đã đồng bộ                                            ${ma_hh_KV}
+    Lấy giá của hàng hóa trên sàn tmdt                                      ${item_id}
     Thay đổi giá bán theo VND trong bảng giá qua API                        AutoPricebook         20000      ${pricebook_id}
     Kiểm tra giá của hàng hóa không đồng bộ lên sàn                         ${item_id}
 
@@ -217,14 +218,9 @@ Kiểm tra chưa có liên kết hh đối với sp trên sàn
 
 Kiểm tra giá của hàng hóa không đồng bộ lên sàn
     [Arguments]    ${id_hang_hoa_san}=${id_hang_hoa}
-    ${retry_1}    evaluate     ${retry}
-    FOR    ${i}    IN RANGE     ${retry}
-        ${response}     Get item information via sendo api         ${id_hang_hoa_san}
-        ${check}    run keyword and return status      should be equal      ${gia_cu}     ${response.json()['item']['price']}
-        exit for loop if     ${check}
-        run keyword if     '${check}'=='False'    sleep      ${retry_interval}
-        run keyword if     '${i}'=='${retry_1}'    FAIL     hàng hóa ${id_hang_hoa_san} vẫn đồng bộ giá
-    END
+    sleep    30s
+    ${response}     Get item information via sendo api         ${id_hang_hoa_san}
+    should be equal      ${gia_cu}     ${response.json()['result']['price']}
 
 Tạo biến hàng hóa sàn và KV
     [Arguments]     ${sku_hh_san}    ${ma_hh_KV}    ${ten_hh_KV}    ${ten_bien_sku}=sku_hh_san    ${ten_sp_san}=ten_hh_san
@@ -268,6 +264,17 @@ Mapping hàng hóa trên sàn
 
 Thay đổi giá bán của hàng hóa trong bảng giá
     [Arguments]    ${ten_bang_gia}    ${ma_sp}
-    ${gia_moi}                  generate random string      6   [NUMBERS]
+    ${gia_moi}                  generate random string      6   123456789
     set test variable           ${gia_moi}     ${gia_moi}
     Changing price in price book thr API    ${ten_bang_gia}    ${ma_sp}    ${gia_moi}
+
+Kiểm tra hàng hóa đã đồng bộ
+    [Arguments]    ${ma_hh_KV}
+    wait until keyword succeeds    ${retry}x    ${retry_interval}       Kiểm tra hàng hóa mapping đã đồng bộ giá    ${ma_hh_KV}
+
+Kiểm tra hàng hóa mapping đã đồng bộ giá
+    [Arguments]    ${ma_hh_KV}
+    ${item_id}          Get item id in Sendo by product code thr API    ${sendo_shop}   ${ma_hh_KV}
+    ${product_info}     Get list product infor thr API          ${ma_hh_KV}
+    ${response}         Get item information via sendo api       ${item_id}
+    should be equal as numbers   ${response.json()['result']['price']}    ${product_info[3]}

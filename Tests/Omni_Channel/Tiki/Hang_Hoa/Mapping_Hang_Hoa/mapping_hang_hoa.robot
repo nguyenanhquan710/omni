@@ -44,19 +44,17 @@ ${ma_sp_tren_KV_2}                          Systemtiki478d4AUTo
 [Tiki] Xoá hàng hoá KV có liên kết với sàn TMĐT
     [Documentation]
     [Tags]    omni   mapping   KOL-2041   tiki    system    live   dev
+    Kiểm tra hàng hóa KV đã được tạo                                    ${SKU_sp_tren_san_2}         HH KV tIKI 2041 Xóa hh KV có lk sàn
     Đăng nhập quản lý trên Kiotviet                                     ${web_url}                              ${account}          ${password}
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                            Tiki
     Mở menu cập nhật kết nối sàn giao dịch                              ${tiki_shop}
     Bật tính năng tự động liên kết hàng hoá khi trùng SKU
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Kiểm tra chưa tồn tại liên kết hàng hoá giữa sàn và KV              ${ten_sp_tren_san_2}
-    Tạo hàng hoá KV trên trang Danh mục qua API                         ${SKU_sp_tren_san_2}                    HH tiki này để xoá        auto_test    20000    10000    999
-    Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết     ${ten_sp_tren_san_2}                    HH tiki này để xoá
-    Đi đến 'Danh mục'
-    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                      ${SKU_sp_tren_san_2}
-    Kiểm tra kết quả liên kết trên Liên kết kênh bán tab hàng hoá       ${tiki_shop}                            ${ten_sp_tren_san_2}
-    [Teardown]    run keywords    Log skip test condition               AND    Xoá hàng hoá KV qua API          ${SKU_sp_tren_san_2}
+    Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết     ${ten_sp_tren_san_2}         HH KV tIKI 2041 Xóa hh KV có lk sàn
+    Xoá hàng hoá KV qua API                                             ${SKU_sp_tren_san_2}
+    Kiểm tra chưa tồn tại liên kết của hàng hoá giữa sàn                ${ten_sp_tren_san_2}
+    [Teardown]    run keywords    Log skip test condition
     ...    AND    close all browsers
 
 [Tiki] Mapping hàng hoá không trùng SKU tại tab liên kết kênh bán
@@ -150,3 +148,9 @@ Kiểm tra kết quả liên kết hàng hoá trên Danh sách hàng liên kết
         sleep    ${retry_interval}
     END
     run keyword if    '${check}'=='False'    Fail    Hàng hoá trên sàn chưa liên kết với hàng hoá KiotViet
+
+Kiểm tra chưa tồn tại liên kết của hàng hoá giữa sàn
+    [Arguments]    ${ten_san_pham_tren_san}
+    Đi đến 'Thiết lập cửa hàng'
+    ${check_text}    Tìm kiếm hàng hoá trên sàn TMDT     Tiki     ${tiki_shop}    ${ten_san_pham_tren_san}
+    should contain     ${check_text}    Chọn hàng liên kết

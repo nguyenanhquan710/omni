@@ -98,7 +98,7 @@ Kiểm tra đồng bộ giá trên Shopee
 
 Thay đổi giá bán thay đổi theo VND
     Mở tab thiết lập nâng cao
-    ${thay_doi}     generate random string      5   [NUMBERS]
+    ${thay_doi}     generate random string      5   123456789
     Thiết lập giá bán tăng theo bảng giá        Giá vốn     ${thay_doi}
     Lưu thiết lập sửa bảng giá
 

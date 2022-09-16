@@ -167,7 +167,7 @@ Thay đổi giá của sản phẩm
 
 Thay đổi tồn của sản phẩm
     [Arguments]    ${ma_sp_kv}
-    ${ton_moi}                  generate random string      3   [NUMBERS]
+    ${ton_moi}                  generate random string      3  123456789
     set test variable           ${ton_moi}     ${ton_moi}
     Update product thr API      none  ${ma_sp_kv}  none  none   ${ton_moi}
 
@@ -249,6 +249,6 @@ Kiểm tra đồng bộ giá khi vừa liên kết hàng hóa
 
 Thay đổi giá bán của hàng hóa trong bảng giá
     [Arguments]    ${ten_bang_gia}    ${ma_sp}
-    ${gia_moi}                  generate random string      6   [NUMBERS]
+    ${gia_moi}                  generate random string      6   123456789
     set test variable           ${gia_moi}     ${gia_moi}
     Changing price in price book thr API    ${ten_bang_gia}    ${ma_sp}    ${gia_moi}

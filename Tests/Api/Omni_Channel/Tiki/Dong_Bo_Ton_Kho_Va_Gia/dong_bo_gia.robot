@@ -171,7 +171,7 @@ Login qua API
 
 Mapping hàng hóa trên sàn
     [Arguments]    ${ma_sku_tiki}      ${ma_sp_kv}
-    run keyword and ignore error                   wait until keyword succeeds    2x    5s      Xóa mapping HH Tiki bằng sản phẩm trên sàn         ${tiki_shop}    ${ma_sp_kv}
+    run keyword and ignore error                   wait until keyword succeeds    2x    5s      Xóa mapping HH Tiki bằng sản phẩm trên sàn         ${tiki_shop}    ${ma_sku_tiki}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Tiki                  ${ma_sku_tiki}          ${ma_sp_kv}
 
 Thay đổi giá của sản phẩm
@@ -220,16 +220,16 @@ Kiểm tra đồng bộ giá khi vừa liên kết hàng hóa
 
 Kiểm tra hàng hóa đã đồng bộ
     [Arguments]    ${ma_sp_kv}
-    ${product_info}     Get list product infor thr API          ${ma_sp_kv}
-    wait until keyword succeeds    ${retry}x    ${retry_interval}       Kiểm tra hàng hóa mapping đã đồng bộ giá   ${product_info[3]}
+    wait until keyword succeeds    ${retry}x    ${retry_interval}       Kiểm tra hàng hóa mapping đã đồng bộ giá   ${ma_sp_kv}
 
 Kiểm tra hàng hóa mapping đã đồng bộ giá
-    [Arguments]    ${gia_sp_kv}
-    ${response}         Get item information via tiki api     ${id_sp_tiki}
-    should be equal as numbers   ${response.json()['price']}    ${gia_sp_kv}
+    [Arguments]    ${ma_sp_kv}
+    ${product_info}     Get list product infor thr API          ${ma_sp_kv}
+    ${response}         Get item information via tiki api       ${id_sp_tiki}
+    should be equal as numbers   ${response.json()['price']}    ${product_info[3]}
 
 Thay đổi giá bán của hàng hóa trong bảng giá
     [Arguments]    ${ten_bang_gia}    ${ma_sp}
-    ${gia_moi}                  generate random string      6   [NUMBERS]
+    ${gia_moi}                  generate random string      6   123456789
     set test variable           ${gia_moi}     ${gia_moi}
     wait until keyword succeeds    3x    1s   Changing price in price book thr API    ${ten_bang_gia}    ${ma_sp}    ${gia_moi}
