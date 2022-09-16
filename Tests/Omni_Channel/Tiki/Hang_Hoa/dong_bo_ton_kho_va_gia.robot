@@ -67,7 +67,6 @@ Test Teardown      Run keywords
     Bật tính năng đồng bộ giá bán
     Tùy chỉnh cấu hình đồng bộ giá bán                                      AutoPricebook
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Chọn danh sách hàng liên kết theo tên shop                              ${tiki_shop}
     Mapping hàng hóa trên sàn                                               TIKI1102        AutoSyncPricebookTiki
     Lấy item id của sản phẩm trên tiki                                      TIKI1102        id_hang_hoa
     Đi đến 'Thiết lập giá'

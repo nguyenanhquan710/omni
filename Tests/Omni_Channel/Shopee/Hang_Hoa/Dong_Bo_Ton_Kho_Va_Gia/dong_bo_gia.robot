@@ -120,10 +120,10 @@ Test Teardown      Run keywords
     Bật tính năng đồng bộ giá bán
     Tùy chỉnh cấu hình đồng bộ giá bán                                      AutoPricebook
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Chọn danh sách hàng liên kết theo tên shop                              ${shopee_shop}
-    Liên kết hàng hóa đầu tiên trên shopee với hàng hóa trên kiotviet       AUTOPriceSync1      AUTOPriceSync
-    Chọn danh sách hàng liên kết theo tên shop                              ${shopee_shop}
-    Liên kết hàng hóa thứ 2 trên shopee với hàng hóa trên kiotviet          AUTOPriceSync2      AUTOPriceSync
+    Mapping hàng hóa trên sàn                                               AUTOPriceSync1      AUTOPriceSync
+    Lấy item id của sản phẩm trên shopee                                    AUTOPriceSync1      id_hang_hoa
+    Mapping hàng hóa trên sàn                                               AUTOPriceSync2      AUTOPriceSync
+    Lấy item id của sản phẩm trên shopee                                    AUTOPriceSync2      id_hang_hoa_2
     Đi đến 'Thiết lập giá'
     Xóa bộ lọc bảng giá                                                     Bảng giá chung
     Thêm bộ lọc bảng giá                                                    AutoPricebook
@@ -146,7 +146,7 @@ Test Teardown      Run keywords
     Tùy chỉnh cấu hình đồng bộ giá bán                                      AutoPricebook
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Mapping hàng hóa trên sàn                                               AUTOPriceSync1      AUTOPriceSync
-    Lấy item id của sản phẩm trên tiki                                      AUTOPriceSync1      id_hang_hoa
+    Lấy item id của sản phẩm trên shopee                                    AUTOPriceSync1      id_hang_hoa
     Mapping hàng hóa trên sàn                                               AUTOPriceSync2      AUTOPriceSync
     Kiểm tra hàng hóa đã đồng bộ                                            AutoPricebook       AUTOPriceSync       AUTOPriceSync1
     Đi đến 'Thiết lập giá'
