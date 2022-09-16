@@ -206,7 +206,7 @@ Kiểm tra hàng hóa đã mapping
     should contain              ${resp.text}         KvProductSku":"${ma_hh_kv}"
 
 Tạo giá bán ngẫu nhiên
-    ${gia_moi}                  generate random string      6   [NUMBERS]123456789
+    ${gia_moi}                  generate random string      6   123456789
     set test variable           ${gia_moi}     ${gia_moi}
     ${gia_moi_kv}    format_vnd_price    ${gia_moi}
     set test variable           ${gia_moi_kv}     ${gia_moi_kv}
@@ -234,7 +234,7 @@ Login qua API
 
 Thay đổi tồn của sản phẩm
     [Arguments]    ${ma_sp_kv}
-    ${ton_moi}                  generate random string      3   [NUMBERS]
+    ${ton_moi}                  generate random string      3   123456789
     set test variable           ${ton_moi}     ${ton_moi}
     Update product thr API      none  ${ma_sp_kv}  none  none   ${ton_moi}
 

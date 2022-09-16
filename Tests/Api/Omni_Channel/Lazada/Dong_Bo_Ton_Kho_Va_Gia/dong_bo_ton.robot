@@ -169,7 +169,7 @@ Tạo đơn đặt hàng MHBH
     set test variable     ${order_code}     ${order_code}
 
 Tạo giá bán ngẫu nhiên
-    ${gia_moi}                  generate random string      6   [NUMBERS]123456789
+    ${gia_moi}                  generate random string      6   123456789
     set test variable           ${gia_moi}     ${gia_moi}
     ${gia_moi_kv}    format_vnd_price    ${gia_moi}
     set test variable           ${gia_moi_kv}     ${gia_moi_kv}
