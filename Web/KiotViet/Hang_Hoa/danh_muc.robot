@@ -9,6 +9,11 @@ Library         ExcelLibrary
     go to   ${url_hang_hoa_danh_muc}
     wait until page finish loading
 
+Đi đến màn hình chi tiết hàng hóa
+    [Arguments]    ${ma_hh_kv}
+    go to   ${web_url}Products?Code=${ma_hh_kv}
+    wait until page finish loading
+
 Danh sách hàng hoá theo điều kiện trên trang danh mục
     [Arguments]    ${lien_ket_kenh_ban}=Tất cả    ${loai_hang}=Tất cả    ${nhom_hang}=Tất cả    ${ton_kho}=Tất cả
     scroll element into view    ${menu_lien_ket_kenh_ban_box}

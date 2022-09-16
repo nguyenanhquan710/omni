@@ -60,6 +60,7 @@ Test Teardown      Run keywords
 
 [Tiki] Thay đổi bảng giá đồng bộ trên tiki
     [Tags]    omni    KOL-7694    tiki   system   live   dev    price
+    Kiểm tra hàng hóa KV đã được tạo                                        AutoSyncPricebookTiki           AutoSyncPricebookTiki
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
     Mở menu cập nhật kết nối sàn giao dịch                                  ${tiki_shop}
