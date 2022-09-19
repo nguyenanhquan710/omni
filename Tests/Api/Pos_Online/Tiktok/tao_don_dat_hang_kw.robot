@@ -7,6 +7,26 @@ Resource           ../../../../Api/Pos_Online/api_tiktok.robot
 *** Variables ***
 @{list_sku_san_pham}     SP9555557636
 *** Keywords ***
+Tạo đơn trả hàng hoàn tiền sàn Tiktok
+    [Arguments]     ${order_id}    ${reverse_status_value}=1     #    reverse_status_value đƠN Hủy về tab chưa xử lý, có hiện button đồng ý, từ chối hủy đơn trên tab đơn hủy
+    ${reverse_order_id}    Tạo - sửa đơn trả hàng hoàn tiền tiktok     ${order_id}                 1
+    set test variable     ${reverse_order_id}    ${reverse_order_id}
+    Call webhook tiktok                             ${order_id}             ${tiktok_shop}
+
+Kiểm tra đơn hàng ở tab đơn hủy theo trạng thái đã xử lý
+    [Arguments]     ${reverse_order_id}     @{check_msg}    #    reverse_order_id = ReturnId
+    wait until keyword succeeds     ${retry}x     ${retry_interval}    Kiểm tra đơn hàng ở tab Trả hàng hoàn tiền    ${reverse_order_id}     2    #filter = 2 trạng thái đã xử lý
+    ${check}     Lấy danh sách đơn hàng trả hàng hoàn tiền    2
+    ${return_stt}    get value from json      ${check.json()}    $..returnRequests[?(@.ReturnId == ${reverse_order_id})].TiktokShopReturnStatus
+    should be equal as strings     ${return_stt}[0]    ${check_msg}[0]
+
+Kiểm tra đơn hàng ở tab đơn hủy theo trạng thái chưa xử lý
+    [Arguments]     ${reverse_order_id}     @{check_msg}    #    reverse_order_id = ReturnId
+    wait until keyword succeeds      ${retry}x     ${retry_interval}    Kiểm tra đơn hàng ở tab Trả hàng hoàn tiền    ${reverse_order_id}     1    #filter = 1 trạng thái chưa xử lý
+    ${check}     Lấy danh sách đơn hàng trả hàng hoàn tiền     1
+    ${return_stt}    get value from json      ${check.json()}    $..returnRequests[?(@.ReturnId == ${reverse_order_id})].TiktokShopReturnStatus
+    should be equal as strings     ${return_stt}[0]    ${check_msg}[0]
+
 Thay đổi tồn của sản phẩm
     [Arguments]    ${ma_sp_kv}     ${ton}=random
     ${tinh_ton}                  generate random string      3     123456789
