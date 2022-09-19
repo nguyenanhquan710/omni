@@ -42,7 +42,7 @@ Kiểm tra đồng bộ tồn kho trên tiktok
 
 Kiểm tra đồng bộ tồn kho trên tiktok thông qua API
     [Arguments]     ${input_tiktok}     ${input_product}     ${ton_moi}
-    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ tồn kho trên tiktok   ${input_tiktok}     ${input_product}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ tồn kho trên tiktok   ${input_tiktok}     ${input_product}    ${ton_moi}
 
 Tạo đơn đặt hàng Tiktok
     [Arguments]    ${list_sku_san_pham}
