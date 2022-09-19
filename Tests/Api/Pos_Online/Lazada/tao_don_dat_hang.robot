@@ -57,7 +57,13 @@ Suite Setup        Get BearerToken as suite variable    admin
 
 [Lazada] Tạo đơn hàng yêu cầu hủy đồng bộ về tab đơn hủy
     [Tags]      KOL-5235    dev    pos-api    system     lazada
-    Tạo đơn đặt hàng sàn lazada trên KV pos                     ${lazada_api_shop_id}       cancel_return_initiator
+    Tạo đơn đặt hàng sàn lazada trên KV pos                     ${lazada_api_shop_id}       repacked
+    Cập nhật trạng thái đơn hàng lazada                         ${lazada_api_shop_id}       ${order_id}                 cancel_return_initiator
+    Kiểm tra đơn hàng trong DS Đã hủy                           ${order_id}
+    Kiểm tra đơn hàng không nằm trong DS 'Chờ xử lý hủy' tab Đơn hủy                        ${order_id}
+    Kiểm tra trạng thái đơn hàng trong DS Đơn hủy               ${order_id}                 Yêu cầu hủy đơn hàng
+    Tạo đơn đặt hàng sàn lazada trên KV pos                     ${lazada_api_shop_id}       repacked
+    Cập nhật trạng thái đơn hàng lazada                         ${lazada_api_shop_id}       ${order_id}                 cancel_return_initiator
     Kiểm tra đơn hàng trong DS Đã hủy                           ${order_id}
     Kiểm tra đơn hàng không nằm trong DS 'Chờ xử lý hủy' tab Đơn hủy                        ${order_id}
     Kiểm tra trạng thái đơn hàng trong DS Đơn hủy               ${order_id}                 Yêu cầu hủy đơn hàng
@@ -83,6 +89,9 @@ Suite Setup        Get BearerToken as suite variable    admin
 
 [Lazada] Check tính năng từ chối yêu cầu đổi trả ở trạng thái Đang thực hiện đổi trả
 #    [Tags]      KOL-6680    dev    pos-api    system   lazada
+    Tạo đơn đặt hàng sàn lazada trên KV pos                     ${lazada_api_shop_id}       repacked
+    Tạo đơn hàng trả hàng hoàn tiền                             ${lazada_api_shop_id}       ${order_id}     BUYER_RETURN_ITEM
+
 
 
 [Lazada] Tạo đơn hàng đồng bộ về tab đã xử lý và kiểm tra thao tác sẵn sàng giao

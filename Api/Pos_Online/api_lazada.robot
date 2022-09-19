@@ -174,3 +174,41 @@ Hủy đơn hàng theo mã đơn hàng với lý do hết hàng
     Should Be Equal As Strings    ${resp1.status_code}    200
     [Return]    ${resp1}
 
+API create reverse info
+    [Documentation]    phải gọi API 'Tạo đơn hàng sàn Lazada Pos Online' trước
+    [Arguments]    ${shop_id}     ${order_id}
+    ${timestamp}=    get timestamp
+    ${order_item_id_1}      set variable        ${list_order_item_id}[0]
+    ${order_item_id_2}      set variable        ${list_order_item_id}[1]
+    ${headers}    Create Dictionary     Authorization=${bearertoken}     Content-Type=application/json;charset=utf-8
+    ${data}       set variable      { "shop_id": ${shop_id}, "order": { "reverse_order_lines": [ { "return_order_line_gmt_create": ${timestamp}, "is_need_refund": true, "trade_order_gmt_create": ${timestamp}, "reason_text": "Sản phẩm không giống mô tả", "item_unit_price": 715000, "trade_order_line_id": ${order_item_id_1}, "return_order_line_gmt_modified": 1649731056, "ofc_status": "RETURN_RTM_TRANSIT_TO_SHIPPED", "seller_sku_id": "279634585_VNAMZ-436512132", "refund_payment_method": "VOYAGER_BANKTRANSFER", "reason_code": 30000215, "whqc_decision": "return_to_merchant", "reverse_status": "REFUND_PENDING", "refund_amount": 664600, "is_dispute": false, "reverse_order_line_id": 671715955924816 }, { "return_order_line_gmt_create": ${timestamp}, "is_need_refund": true, "trade_order_gmt_create": ${timestamp}, "reason_text": "Sản phẩm không giống mô tả", "item_unit_price": 319000, "trade_order_line_id": ${order_item_id_2}, "return_order_line_gmt_modified": 1649730970, "ofc_status": "RETURN_RTM_TRANSIT_TO_SHIPPED", "seller_sku_id": "279648335_VNAMZ-436518090", "refund_payment_method": "VOYAGER_BANKTRANSFER", "reason_code": 30000215, "whqc_decision": "return_to_merchant", "reverse_status": "REFUND_PENDING", "refund_amount": 3200, "is_dispute": false, "reverse_order_line_id": 671715956024816 } ], "request_type": "RETURN", "is_rtm": false, "shipping_type": "PICK_UP", "trade_order_id": ${order_id} } }
+    Log    ${data}
+    Create Session    lolo1    ${endpoint_lazada_tool}   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Post Request    lolo1    /mock/order/create-reverse-info   data=${data}    headers=${headers}
+    Log    ${resp1.request.body}
+    Log    ${resp1.text}
+    log    ${resp1.status_code}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    ${reverse_order_id}         Get Value From Json       ${resp1.json()}          $..reverse_order_id
+    set test variable           ${reverse_order_id}       ${reverse_order_id}[0]
+    [Return]    ${reverse_order_id}
+
+API update reverse info
+    [Documentation]    phải gọi 'API create reverse info' trước
+    [Arguments]    ${shop_id}     ${order_id}     ${reverse_order_id}     ${reverse_status}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}     Content-Type=application/json;charset=utf-8
+    ${data}       set variable   { "shop_id": ${shop_id}, "reverse_order_id": "${reverse_order_id}", "reverse_status": "${reverse_status}" }
+    Log    ${data}
+    Create Session    lolo1    ${endpoint_lazada_tool}   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Post Request    lolo1    /mock/order/create-reverse-info   data=${data}    headers=${headers}
+    Log    ${resp1.request.body}
+    Log    ${resp1.text}
+    log    ${resp1.status_code}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    [Return]    ${resp1}
+
+Tạo đơn hàng trả hàng hoàn tiền
+    [Arguments]    ${shop_id}     ${order_id}    ${reverse_status}
+    ${reverse_order_id}           API create reverse info       ${shop_id}     ${order_id}
+    API update reverse info       ${shop_id}     ${order_id}     ${reverse_order_id}     ${reverse_status}
+    log to console                ${reverse_order_id}
