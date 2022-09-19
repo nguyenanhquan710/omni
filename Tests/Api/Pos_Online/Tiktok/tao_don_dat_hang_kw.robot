@@ -60,5 +60,6 @@ Kiểm tra đơn hàng trong DS đã xử lý
     wait until keyword succeeds      ${retry}x    ${retry_interval}     Tìm đơn đặt hàng theo tab       ${order_id}     processed
 
 Kiểm tra đơn hàng không ở trạng thái chưa sẵn sàng giao
+    [Arguments]     ${order_id}
     ${check}    run keyword and return status     Tìm đơn đặt hàng theo tab                       ${order_id}     unprocesse       dorder_process=1
     should be equal as strings     '${check}'=='False'
