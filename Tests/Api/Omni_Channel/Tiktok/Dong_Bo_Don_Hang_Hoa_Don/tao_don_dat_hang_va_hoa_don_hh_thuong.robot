@@ -12,7 +12,7 @@ Suite Setup  Login qua API
 
 *** Test Cases ***
 [Tiktok] Check đồng bộ đặt hàng với trạng thái AWAITING_SHIPMENT = 111 = Đang giao - Đang chờ vận chuyển
-     #[Tags]    KOL-7712    tiktok   smoke   dev   system   api   order
+     [Tags]    KOL-7712    tiktok   smoke   dev   system   api   order
      Lấy thông tin cấu hình thiết lập          tiktok
      Bật/Tắt đồng bộ đơn hàng                  tiktok
      Kiểm tra hàng hóa KV đã được tạo          ${ma_sp_kv[0]}       ${ten_sp_kv[0]}
@@ -22,7 +22,7 @@ Suite Setup  Login qua API
      Kiểm tra trạng thái đơn hàng              ${ma_dh_kv}          1
 
 [Tiktok] Check đồng bộ hóa đơn -vận đơn với trạng thái AWAITING_COLLECTION = 112 = Đang giao - Đang chờ lấy hàng
-     #[Tags]    KOL-7715    tiktok   smoke   dev   system   api   order
+     [Tags]    KOL-7715    tiktok   smoke   dev   system   api   order
      Lấy thông tin cấu hình thiết lập          tiktok
      Bật/Tắt đồng bộ đơn hàng                  tiktok
      Kiểm tra hàng hóa KV đã được tạo          ${ma_sp_kv[0]}          ${ten_sp_kv[0]}
@@ -46,8 +46,9 @@ Mapping hàng hóa trên sàn
 
 Tạo đơn đặt hàng tiktok
     [Arguments]     ${list_sku_san_pham}      ${input_tiktok}
-    ${get_order_id}           Tạo đơn đặt hàng tiktok qua API       ${list_sku_san_pham}      ${input_tiktok}
-    Call webhook tiktok       ${get_order_id}          ${input_tiktok}
+    ${get_order_id}      Tạo đơn đặt hàng tiktok qua API        ${list_sku_san_pham}      ${input_tiktok}
+    Tạo order settlements cho đơn tiktok                        ${get_order_id}       ${tiktok_shop}
+    Call webhook tiktok                                         ${get_order_id}          ${input_tiktok}
     ${ma_dh_kv}   Catenate    DHTTS_${get_order_id}
     ${ma_hd_kv}   Catenate    HDTTS_${get_order_id}
     set test variable   ${get_order_id}      ${get_order_id}
