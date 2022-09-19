@@ -57,15 +57,9 @@ Suite Setup        Get BearerToken as suite variable    admin
 
 [Lazada] Tạo đơn hàng yêu cầu hủy đồng bộ về tab đơn hủy
     [Tags]      KOL-5235    dev    pos-api    system     lazada
-    Tạo đơn đặt hàng sàn lazada trên KV pos                     ${lazada_api_shop_id}       repacked
-    Cập nhật trạng thái đơn hàng lazada                         ${lazada_api_shop_id}       ${order_id}                 cancel_return_initiator
+    Tạo đơn đặt hàng yêu cầu hủy sàn lazada trên KV pos         ${lazada_api_shop_id}       repacked        buyer-cancel
     Kiểm tra đơn hàng trong DS Đã hủy                           ${order_id}
-    Kiểm tra đơn hàng không nằm trong DS 'Chờ xử lý hủy' tab Đơn hủy                        ${order_id}
-    Kiểm tra trạng thái đơn hàng trong DS Đơn hủy               ${order_id}                 Yêu cầu hủy đơn hàng
-    Tạo đơn đặt hàng sàn lazada trên KV pos                     ${lazada_api_shop_id}       repacked
-    Cập nhật trạng thái đơn hàng lazada                         ${lazada_api_shop_id}       ${order_id}                 cancel_return_initiator
-    Kiểm tra đơn hàng trong DS Đã hủy                           ${order_id}
-    Kiểm tra đơn hàng không nằm trong DS 'Chờ xử lý hủy' tab Đơn hủy                        ${order_id}
+    Kiểm tra đơn hàng nằm trong DS 'Chờ xử lý hủy' tab Đơn hủy  ${order_id}
     Kiểm tra trạng thái đơn hàng trong DS Đơn hủy               ${order_id}                 Yêu cầu hủy đơn hàng
 
 [Lazada] Tạo đơn hàng LAZADA đồng bộ về tab đã giao
@@ -88,11 +82,12 @@ Suite Setup        Get BearerToken as suite variable    admin
     Kiểm tra đơn hàng trong DS Đã hủy                           ${order_id}
 
 [Lazada] Check tính năng từ chối yêu cầu đổi trả ở trạng thái Đang thực hiện đổi trả
-#    [Tags]      KOL-6680    dev    pos-api    system   lazada
+    [Tags]      KOL-6680    dev    pos-api    system   lazada
     Tạo đơn đặt hàng sàn lazada trên KV pos                     ${lazada_api_shop_id}       repacked
     Tạo đơn hàng trả hàng hoàn tiền                             ${lazada_api_shop_id}       ${order_id}     BUYER_RETURN_ITEM
-
-
+    Kiểm tra đơn hàng có trong DS Trả hàng hoàn tiền            ${order_id}
+    sleep               50s
+    Click xác nhận đã nhận hàng trong DS Trả hàng hoàn tiền     ${reverse_order_id}
 
 [Lazada] Tạo đơn hàng đồng bộ về tab đã xử lý và kiểm tra thao tác sẵn sàng giao
 #    [Tags]      KOL-11470    dev    pos-api    system   lazada
@@ -127,6 +122,17 @@ Tạo đơn đặt hàng sàn lazada trên KV pos
 Tạo đơn đặt hàng sàn lazada trên KV pos với 2 sản phẩm khác nhau
     [Arguments]    ${shop_id}      ${order_status}
     ${info}     ${resp}     Tạo đơn hàng sàn Lazada Pos Online với 2 sản phẩm khác nhau      ${shop_id}      ${order_status}
+    ${order_id}     get from dictionary    ${info}     ma_dh_lazada
+    ${order_item_id_1}     get value from json    ${resp.json()}      $..order_items[0].order_item_id
+    ${order_item_id_2}     get value from json    ${resp.json()}      $..order_items[1].order_item_id
+    set test variable    ${order_id}       ${order_id}
+    @{list_order_item_id}       create list       ${order_item_id_1}[0]       ${order_item_id_2}[0]
+    set test variable    @{list_order_item_id}    @{list_order_item_id}
+    log to console       ${order_id}
+
+Tạo đơn đặt hàng yêu cầu hủy sàn lazada trên KV pos
+    [Arguments]    ${shop_id}      ${order_status}      ${cancel_status}
+    ${info}     ${resp}     Tạo đơn hàng yêu cầu hủy sàn Lazada Pos Online      ${shop_id}      ${order_status}     ${cancel_status}
     ${order_id}     get from dictionary    ${info}     ma_dh_lazada
     ${order_item_id_1}     get value from json    ${resp.json()}      $..order_items[0].order_item_id
     ${order_item_id_2}     get value from json    ${resp.json()}      $..order_items[1].order_item_id
@@ -179,4 +185,4 @@ Tạo thông tin vận chuyển và kiểm tra nội dung thông tin vận chuy�
 Kiểm tra trạng thái đơn hàng trong DS Đơn hủy
     [Arguments]    ${order_id}      ${status}
     Get trạng thái đơn hàng theo mã đơn hàng trong DS Đơn hủy       ${order_id}
-    should contain         ${status}       ${cancel_Status}
+    should contain        ${cancel_Status}      ${status}
