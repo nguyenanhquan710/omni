@@ -136,7 +136,7 @@ Chọn phân quyền Chi nhánh
     [Arguments]    ${ten_chi_nhanh}
     ${label_chon_chi_nhanh_r}    replace string using regexp    ${label_chon_chi_nhanh}    {}    ${ten_chi_nhanh}
     wait element and click     ${label_chon_chi_nhanh_r}
-    wait until element is visible     (${textbox_check_phan_quyen})[1]
+    wait until element is visible     ${textbox_check_phan_quyen}
 
 Cài đặt quyền người dùng ở chi nhánh
     [Arguments]    ${ten_nguoi_dung}    ${ten_chi_nhanh}
@@ -227,7 +227,7 @@ ${label_hh_thiet_lap_gia}                           //h3[.='Hàng hóa']/parent:
 ${checkbox_hh_thiet_lap_gia_active}                 //label[text()='Thiết lập giá']//following-sibling::*//input[contains(@class,'ng-not-empty')]/following-sibling::label[text()='{}']
 ${checkbox_hh_thiet_lap_gia_not_active}             //label[text()='Thiết lập giá']//following-sibling::*//input[contains(@class,'ng-empty')]/following-sibling::label[text()='{}']
 ${label_chon_chi_nhanh}                             //li[@ng-repeat='b in branchs'][text()=' {} ']
-${textbox_check_phan_quyen}                         //div[text()='Không phân quyền cho chi nhánh này']|//h3[.='Giao dịch']/parent::div//label[.='Đặt hàng']
+${textbox_check_phan_quyen}                         //div[text()='Không phân quyền cho chi nhánh này' and not(contains(@class,'ng-hide'))]|//h3[.='Giao dịch']/parent::div//li[contains(@class,'prettyShow')]/label[.='Đặt hàng']
 ${listbox_shopee_price_info}                        (//ul[@aria-live="polite"])[last()]
 ${checkbox_tinh_nang_hoa_don_active}                //label[text()='Hóa đơn']//following-sibling::*//input[contains(@class,'ng-not-empty')]/following-sibling::label[text()='{}']
 ${checkbox_tinh_nang_hoa_don_not_active}            //label[text()='Hóa đơn']//following-sibling::*//input[contains(@class,'ng-empty')]/following-sibling::label[text()='{}']
