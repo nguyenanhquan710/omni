@@ -9,6 +9,28 @@ Library           ../../Common/Lib/authorize.py
 *** Variables ***
 
 *** Keywords ***
+Click từ chối yêu cầu đổi trả cho đơn tiktok
+    [Documentation]     reverse_reject_request_reason_1 : Lý do trả hàng của người mua không hợp lệ     reverse_reject_request_reason_3: Đã sử dụng hoặc bị hỏng
+    ...     reverse_reject_request_reason_2 : Không áp dụng trả hàng do thay đổi ý định                 reverse_reject_request_reason_4: sản phẩm được giao đúng tiến độ
+    [Arguments]    ${order_id}     ${return_id}    ${reject_reason_key}=reverse_reject_request_reason_1
+    ${body}    set variable     {"ShopId":"${tiktok_api_shop_id}","OrderId":"${order_id}","ReturnId":"${return_id}","RejectReasonKey":"${reject_reason_key}","RejectComments":"AUTO TEST KOL - 14468"}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
+    Create Session    lolo1    ${endpoint_kvpos_oders}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Post Request    lolo1    /returns/tiktok/reject      headers=${headers}    data=${body}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    should contain      ${resp1.text}    "message":"OK"
+
+Clik đồng ý Chỉ hoàn tiền đơn Tiktok
+    [Arguments]     ${order_id}     ${return_id}
+    ${body}    set variable     {"ShopId":"${tiktok_api_shop_id}","OrderId":"${order_id}","ReturnId":"${return_id}"}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
+    Create Session    lolo1    ${endpoint_kvpos_oders}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Post Request    lolo1    /returns/tiktok/confirmed      headers=${headers}    data=${body}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    should contain      ${resp1.text}    "message":"OK"
+
 Click hủy đơn đặt hàng tiktok trên tab chưa xử lý
     [Documentation]     seller_cancel_reason_out_of_stock    = Hết hàng      seller_cancel_reason_wrong_price     = Lỗi định giá
     ...     seller_cancel_paid_reason_buyer_requested_cancellation    = Người mua yêu cầu hủy
