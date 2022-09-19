@@ -62,4 +62,4 @@ Kiểm tra đơn hàng trong DS đã xử lý
 Kiểm tra đơn hàng không ở trạng thái chưa sẵn sàng giao
     [Arguments]     ${order_id}
     ${check}    run keyword and return status     Tìm đơn đặt hàng theo tab                       ${order_id}     unprocesse       dorder_process=1
-    should be equal as strings     '${check}'=='False'
+    should be equal as strings     ${check}       False
