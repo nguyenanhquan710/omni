@@ -207,3 +207,19 @@ Call webhook tiktok
     Log    ${resp.request.body}
     should be equal as strings    ${resp.status_code}     200
 
+Tạo - sửa đơn trả hàng hoàn tiền tiktok
+    [Arguments]    ${order_id}    ${reverse_status_value}      ${input_tiktok}=${tiktok_shop}
+    ${time_stam}    get timestamp
+    ${data_str}    set variable    { "currency": "IDR", "order_id": ${order_id}, "refund_total": "5000", "return_item_list": [ { "product_images": "", "return_product_id": "", "return_product_name": "", "return_quantity": "", "seller_sku": "", "sku_id": "", "sku_name": "" } ], "return_reason": "Package wasn't received", "return_tracking_id": "E0h1y0j4l1F8G3U6X7p8", "reverse_order_id": "", "reverse_record_list": [ { "additional_image_list": "", "additional_message": "I want to return", "description": "", "reason_text": "Package wasn't received", "update_time": ${time_stam} } ], "reverse_request_time": ${time_stam}, "reverse_status_value": ${reverse_status_value}, "reverse_type": 2, "reverse_update_time": ${time_stam} }
+    log     ${data_str}
+    ${get_tiktok_identitykey_id}         Get tiktok identitykey id thr API       ${input_tiktok}
+    ${headers}     Create dictionary      kv-shop-id=${get_tiktok_identitykey_id}         Authorization=${bearertoken}      Authorization=${bearertoken}    content-type=application/json;charset=UTF-8    verify=True
+    create session      lolo     ${mockapi_tiktok}      headers=${headers}
+    ${resp} =    post request    lolo    mock/order/create-update-reverse-order     data=${data_str}
+    Log    ${resp.request.body}
+    Log    ${resp.json()}
+    log    ${resp.status_code}
+    Should Be Equal As Strings     ${resp.status_code}     200
+    ${reverse_order_id}     set variable     ${resp.json()['data']['reverse_order_id']}
+    [Return]      ${reverse_order_id}
+

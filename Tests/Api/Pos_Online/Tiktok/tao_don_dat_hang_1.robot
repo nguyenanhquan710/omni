@@ -4,7 +4,7 @@ Resource           tao_don_dat_hang_kw.robot
 
 Suite Setup        Get BearerToken as suite variable    admin
 *** Variables ***
-${suite_documentation}     TIKTOK
+${suite_documentation}     TIKTOK     Doc link: https://citigo.atlassian.net/wiki/spaces/KOL/pages/43080286357/Danh+s+ch+n+tr+h+ng+ho+n+ti+n
 ...     1. CHƯA XỬ LÝ      AWAITING_SHIPMENT = 111 = Đang giao - Đang chờ vận chuyển
 ...     2. ĐÃ XỬ LÝ        AWAITING_COLLECTION = 112 = Đang giao - Đang chờ lấy hàng
 ...     3. ĐANG GIAO       IN_TRANSIT = 121 = Đã vận chuyển - Đang vận chuyển
@@ -86,19 +86,3 @@ ${suite_documentation}     TIKTOK
     Cập nhật đơn đặt hàng tiktok qua API            ${list_sku_san_pham}    ${tiktok_shop}       ${order_id}     order_status=122
     Call webhook tiktok                             ${order_id}             ${tiktok_shop}
     Kiểm tra đơn hàng trong DS Đã giao              ${order_id}
-
-[Tiktok] Check hủy đơn chọn lý do hủy là Hết Hàng
-    [Documentation]     1. Tạo đơn hàng tiktok có trạng thái  111 đồng bộ về tab chưa xử lý     2. Click button Hủy đơn.      3. Chọn lý do hủy " Hết hàng".     4.Nhấn xác nhận
-    ...    EXPECT:    Đơn trên sàn chuyển sang tab đơn hủy. Tồn trên sàn cập nhật về 0
-#    [Tags]     KOL-8760    tiktok    system    dev   pos-api    order
-    [Setup]     Kiểm tra hàng hóa KV đã được tạo      kol8760TIKTOK        8760 hủy đơn Tiktok là Hết Hàng
-    API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok           ${tiktok_shop}     ${list_sku_san_pham}[0]     kol8760TIKTOK
-    Thay đổi tồn của sản phẩm                               ${list_sku_san_pham}[0]
-    Kiểm tra đồng bộ tồn kho trên tiktok thông qua API      ${tiktok_shop}     ${list_sku_san_pham}[0]     ${ton_moi}
-    Tạo đơn đặt hàng Tiktok                                 ${list_sku_san_pham}
-    Kiểm tra đơn hàng trong DS chưa xử lý                   ${order_id}
-    # đã xử lý
-    Click hủy đơn đặt hàng tiktok trên tab chưa xử lý       ${tiktok_shop}     ${tiktok_api_shop_id}    ${order_id}    seller_cancel_reason_out_of_stock
-    Kiểm tra đơn hàng trong DS Đã hủy                       ${order_id}
-    Kiểm tra đồng bộ tồn kho trên tiktok thông qua API      ${tiktok_shop}     ${list_sku_san_pham}[0]     0
-*** Keywords ***

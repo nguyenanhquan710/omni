@@ -10,6 +10,23 @@ ${endpoint_kvpos_oders}                             https://k8s.kvpos.com:53025
 ${endpoint_oders_get}                               /orders/get
 
 *** Keywords ***
+Kiểm tra đơn hàng ở tab Trả hàng hoàn tiền
+    [Arguments]     ${return_order_id}    ${filter}=no
+    ${resp}    Lấy danh sách đơn hàng trả hàng hoàn tiền    ${filter}
+    should contain      ${resp.text}     ${return_order_id}
+
+Lấy danh sách đơn hàng trả hàng hoàn tiền
+    [Arguments]     ${filter}=no   # PosOnlineReturnConfirmStatus = 1 trạng thái chưa xử lý, PosOnlineReturnConfirmStatus = 2    Đã xử lý    ${filter}= no lọc tất cả trạng thái
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
+    Create Session    lolo1    ${endpoint_kvpos_oders}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${body_1}    set variable     {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034","exact":true,"PosOnlineReturnConfirmStatus":${filter}}
+    ${body_2}    set variable     {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034","exact":true}
+    ${body}     set variable if     '${filter}'=='no'    ${body_2}     ${body_1}
+    ${resp1}=    Post Request    lolo1    /returns/get      headers=${headers}    data=${body}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    [Return]     ${resp1}
+
 Click sẵn sàng giao hàng loạt với đơn chưa sẵn sàng giao
     [Arguments]     @{lis_ma_don_hang}
     #### get order ship id
