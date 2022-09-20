@@ -86,3 +86,15 @@ Suite Setup        Get BearerToken as suite variable    admin
     Cập nhật trạng thái đơn hàng                              ${order_sn}    IN_CANCEL
     Tạo thông tin giao hàng shopee logistics                  ${order_sn}    LOGISTICS_DELIVERY_FAILED
     Kiểm tra đơn hàng trong DS Đã hủy                         ${order_sn}
+
+[Shopee] Test thao tác không đồng ý hủy đơn hàng trên POS Online
+    [Documentation]    Tạo đơn đặt hàng READY_TO_SHIP + có trackingno -> Hủy đơn hàng trên sàn -> không đồng ý hủy
+    ...    EXPECT: Kiểm tra đơn hàng trong DS đã xử lý
+    [Tags]      KOL-3880    dev    pos-api       system    shopee
+    Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos                         ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}      ${list_gia_san_pham}    READY_TO_SHIP
+    Cập nhật trạng thái đơn hàng                                ${order_sn}    IN_CANCEL
+    Post webhook trạng thái đơn                                 ${shopee_shop}     ${order_sn}    IN_CANCEL
+    Kiểm tra đơn hàng trong DS Đã hủy                           ${order_sn}
+    Tìm đơn đặt hàng theo tab                                   ${order_sn}    to-cancel     canceled_tab_filter=to-cancel
+    Click Hủy đơn trên tab Đơn hủy                              ${order_sn}      REJECT
+    Kiểm tra đơn hàng trong DS đã xử lý                         ${order_sn}
