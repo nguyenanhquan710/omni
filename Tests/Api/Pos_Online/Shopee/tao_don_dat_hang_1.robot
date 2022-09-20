@@ -68,14 +68,15 @@ Suite Setup        Get BearerToken as suite variable    admin
 
 [Shopee] Tạo đơn hàng đồng bộ về tab đơn hủy và Test thao tác " Đồng ý " hủy đơn hàng trên POS Online
     [Documentation]    1.Tạo đơn đặt hàng READY_TO_SHIP + có trackingno -> Hủy đơn hàng trên sàn -> Đồng ý hủy
+    ...    EXPECT: Kiểm tra đơn hàng ở trạng thái đã Hủy
     [Tags]     KOL-3879   dev    pos-api    system    shopee
     Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos                         ${shopee_shop}      ${SKU_sp_tren_san_c1}     ${list_so_luong_sp_c1}      ${list_gia_san_pham}    READY_TO_SHIP
     Cập nhật trạng thái đơn hàng                                ${order_sn}    IN_CANCEL
     Post webhook trạng thái đơn                                 ${shopee_shop}     ${order_sn}    IN_CANCEL
     Kiểm tra đơn hàng trong DS Đã hủy                           ${order_sn}
-    Tìm đơn đặt hàng theo tab                                   ${order_sn}    to-cancel
-    Click đồng ý Hủy đơn trên tab Đơn hủy                       ${order_sn}
-    Tìm đơn đặt hàng theo tab                                   ${order_sn}    to-cancel
+    Tìm đơn đặt hàng theo tab                                   ${order_sn}    to-cancel     canceled_tab_filter=to-cancel
+    Click Hủy đơn trên tab Đơn hủy                              ${order_sn}     ACCEPT
+    Tìm đơn đặt hàng theo tab                                   ${order_sn}    to-cancel     canceled_tab_filter=canceled
 
 [Shopee] Kiểm tra đơn hàng có trạng thái CANCELED + LOGISTIC DELIVERY FAILD
     [Documentation]    Tạo 1 đơn hàng trạng thái READY_TO_SHIP -> Chuyển trạng thái "SHIPPED" -> Chuyển trạng thái sang CANCELED -> Đơn hàng ra khỏi tab Đang giao

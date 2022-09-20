@@ -57,11 +57,12 @@ Click sẵn sàng giao với một đơn shopee
     Log    ${resp1.text}
 #    should contain      ${resp1.text}    "message":"OK"
 
-Click đồng ý Hủy đơn trên tab Đơn hủy
-    [Arguments]    ${ma_don_hang}
+Click Hủy đơn trên tab Đơn hủy
+    [Documentation]     ${yes_no}=ACCEPT : Đồng ý hủy đơn,    ${yes_no}=REJECT    Không đồng ý hủy đơn
+    [Arguments]    ${ma_don_hang}     ${yes_no}
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
     Create Session    lolo1    ${endpoint_kvpos_oders}    verify=True   timeout=${timeout}     max_retries=${max_retries}
-    ${body}    set variable     {"shopId":${shopee_api_shop_id},"platform":"ShopeeOrder","operation":"ACCEPT"}
+    ${body}    set variable     {"shopId":${shopee_api_shop_id},"platform":"ShopeeOrder","operation":"${yes_no}"}
     ${resp1}=    Post Request    lolo1    /orders/${ma_don_hang}/buyer-cancellation     headers=${headers}    data=${body}
     Log    ${resp1.text}
     should contain     ${resp1.text}    "message":"OK"
