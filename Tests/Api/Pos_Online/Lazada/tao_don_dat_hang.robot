@@ -17,7 +17,6 @@ Suite Setup        Get BearerToken as suite variable    admin
 [Lazada] Tạo đơn hàng trạng thái pending về màn hình Chưa xử lý
     [Documentation]    Tạo Đơn hàng trên sàn có trạng thái "pending"/"repacked"     EXPECT: Đơn hàng đồng bộ về trong DS " chưa xử lý "
     [Tags]      KOL-3842    dev    pos-api    system    lazada
-#    Lấy chi tiết thông tin trạng thái đơn hàng lazada    29491667
     Tạo đơn đặt hàng sàn lazada trên KV pos             ${lazada_api_shop_id}       pending
     Kiểm tra đơn hàng trong DS Chưa xử lý               ${order_id}
 
@@ -81,21 +80,35 @@ Suite Setup        Get BearerToken as suite variable    admin
     Hủy đơn hàng theo mã đơn hàng với lý do hết hàng            ${lazada_api_shop_id}       ${order_id}
     Kiểm tra đơn hàng trong DS Đã hủy                           ${order_id}
 
+[Lazada] Check tính năng action Tiến hành hoàn tiền
+    [Tags]      KOL-6678    dev    pos-api    system   lazada
+    Tạo đơn đặt hàng sàn lazada trên KV pos                     ${lazada_api_shop_id}       repacked
+    Tạo đơn hàng trả hàng hoàn tiền                             ${lazada_api_shop_id}       ${order_id}     BUYER_RETURN_ITEM
+    Kiểm tra đơn hàng có trong DS Trả hàng hoàn tiền            ${reverse_order_id}
+    Click xác nhận đã nhận hàng trong DS Trả hàng hoàn tiền     ${reverse_order_id}
+    Click tiến hành hoàn tiền trong DS Trả hàng hoàn tiền       ${reverse_order_id}
+
 [Lazada] Check tính năng từ chối yêu cầu đổi trả ở trạng thái Đang thực hiện đổi trả
     [Tags]      KOL-6680    dev    pos-api    system   lazada
     Tạo đơn đặt hàng sàn lazada trên KV pos                     ${lazada_api_shop_id}       repacked
     Tạo đơn hàng trả hàng hoàn tiền                             ${lazada_api_shop_id}       ${order_id}     BUYER_RETURN_ITEM
-    Kiểm tra đơn hàng có trong DS Trả hàng hoàn tiền            ${order_id}
-    sleep               50s
+    Kiểm tra đơn hàng có trong DS Trả hàng hoàn tiền            ${reverse_order_id}
     Click xác nhận đã nhận hàng trong DS Trả hàng hoàn tiền     ${reverse_order_id}
 
 [Lazada] Tạo đơn hàng đồng bộ về tab đã xử lý và kiểm tra thao tác sẵn sàng giao
-#    [Tags]      KOL-11470    dev    pos-api    system   lazada
+    [Tags]      KOL-11470    dev    pos-api    system   lazada
     Tạo đơn đặt hàng sàn lazada trên KV pos                                                 ${lazada_api_shop_id}       packed
     Kiểm tra đơn hàng có trong DS Đã xử lý                                                  ${order_id}
     'Sẵn sàng giao' đơn hàng lazada trong tab Đã xử lý qua API                              ${lazada_api_shop_id}       ${order_id}     ${list_order_item_id}
     Kiểm tra đơn hàng không nằm trong DS Đã xử lý lọc theo chưa sẵn sàng giao               ${order_id}
     Kiểm tra đơn hàng đã sẵn sàng giao trong DS Đã xử lý                                    ${order_id}
+
+[Lazada] In phiếu giao hàng đơn Lazada
+    [Tags]      KOL-11472    dev    pos-api    system   lazada
+    Tạo đơn đặt hàng sàn lazada trên KV pos                                                 ${lazada_api_shop_id}       packed
+    Kiểm tra đơn hàng có trong DS Đã xử lý                                                  ${order_id}
+    In phiếu giao lazada                                                                    ${lazada_api_shop_id}       ${order_id}
+
 
 [Lazada] Tách gói đơn hàng bằng thao tác xác nhận đơn Lazada
     [Tags]      KOL-11469    dev    pos-api    system   lazada

@@ -229,7 +229,7 @@ Lấy tất cả đơn hàng trong DS Trả hàng hoàn tiền
     ${data_return_oder}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034","exact":true}
     Log    ${data_return_oder}
     Create Session    lolo1    ${endpoint_kvpos_oders}  verify=True      max_retries=${max_retries}
-    ${resp1}=    Post Request    lolo1    ${endpoint_oders_get}   data=${data_return_oder}    headers=${headers}
+    ${resp1}=    Post Request    lolo1    /returns/get   data=${data_return_oder}    headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
     log    ${resp1.status_code}

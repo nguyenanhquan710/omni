@@ -159,7 +159,7 @@ Xác nhận đơn lazada qua api với sản phẩm đầu tiên trong đơn hà
     Should Be Equal As Strings    ${resp.status_code}    200
 
 'Sẵn sàng giao' đơn hàng lazada trong tab Đã xử lý qua API
-    [Arguments]    ${order_id}      ${shop_id}      ${list_order_item_id}
+    [Arguments]      ${shop_id}     ${order_id}    ${list_order_item_id}
     ${order_item_id_1}      set variable        ${list_order_item_id}[0]
     ${order_item_id_2}      set variable        ${list_order_item_id}[1]
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json       retailer=${RETAILER_NAME}   BranchId=${BRANCH_ID}
@@ -219,7 +219,8 @@ API create reverse info
     log    ${resp1.status_code}
     Should Be Equal As Strings    ${resp1.status_code}    200
     ${reverse_order_id}         Get Value From Json       ${resp1.json()}          $..reverse_order_id
-    set test variable           ${reverse_order_id}       ${reverse_order_id}[0]
+    ${reverse_order_id}         convert to string         ${reverse_order_id}[0]
+    set test variable           ${reverse_order_id}       ${reverse_order_id}
     [Return]    ${reverse_order_id}
 
 API update reverse info
@@ -244,11 +245,39 @@ Tạo đơn hàng trả hàng hoàn tiền
 
 Click xác nhận đã nhận hàng trong DS Trả hàng hoàn tiền
     [Arguments]    ${reverse_order_id}
-    ${headers}    Create Dictionary     Authorization=${bearertoken}     Content-Type=application/json;charset=utf-8        retail_object={"code":"autotmdt01","id":667198,"branch_id":2911,"user_id":20902,"user_name":"admin","zone_id":1}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}     Content-Type=application/json;charset=utf-8        retail_object={"code":"${RETAILER_NAME}","id":${fb_pos_retailer_id},"branch_id":${BRANCH_ID},"user_id":20902,"user_name":"admin","zone_id":1}
     ${data}       set variable   {"action":"confirmDelivery"}
     Log    ${data}
     Create Session    lolo1    ${endpoint_kvpos_oders}   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo1    /returns/lazada/${reverse_order_id}/action   data=${data}    headers=${headers}
+    Log    ${resp1.request.body}
+    Log    ${resp1.text}
+    log    ${resp1.status_code}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    [Return]    ${resp1}
+
+Click tiến hành hoàn tiền trong DS Trả hàng hoàn tiền
+    [Arguments]    ${reverse_order_id}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}     Content-Type=application/json;charset=utf-8        retail_object={"code":"${RETAILER_NAME}","id":${fb_pos_retailer_id},"branch_id":${BRANCH_ID},"user_id":20902,"user_name":"admin","zone_id":1}
+    ${data}       set variable   {"action":"agreeRefund"}
+    Log    ${data}
+    Create Session    lolo1    ${endpoint_kvpos_oders}   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Post Request    lolo1    /returns/lazada/${reverse_order_id}/action   data=${data}    headers=${headers}
+    Log    ${resp1.request.body}
+    Log    ${resp1.text}
+    log    ${resp1.status_code}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    [Return]    ${resp1}
+
+In phiếu giao lazada
+    [Arguments]    ${shop_id}       ${order_id}
+    ${order_item_id_1}      set variable        ${list_order_item_id}[0]
+    ${order_item_id_2}      set variable        ${list_order_item_id}[1]
+    ${headers}    Create Dictionary     Authorization=${bearertoken}     Content-Type=application/json;charset=utf-8        retail_object={"code":"${RETAILER_NAME}","id":${fb_pos_retailer_id},"branch_id":${BRANCH_ID},"user_id":20902,"user_name":"admin","zone_id":1}
+    ${data}       set variable   {"orderId":"${order_id}","shopId":${shop_id},"orderItemIds":[${order_item_id_1},${order_item_id_2}]}
+    Log    ${data}
+    Create Session    lolo1    ${endpoint_kvpos_oders}   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Post Request    lolo1    /orders/lazada-bills   data=${data}    headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.text}
     log    ${resp1.status_code}
