@@ -60,13 +60,13 @@ Test Teardown      Run keywords
 
 [Tiki] Thay đổi bảng giá đồng bộ trên tiki
     [Tags]    omni    KOL-7694    tiki   system   live   dev    price
+    Kiểm tra hàng hóa KV đã được tạo                                        AutoSyncPricebookTiki           AutoSyncPricebookTiki
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
     Mở menu cập nhật kết nối sàn giao dịch                                  ${tiki_shop}
     Bật tính năng đồng bộ giá bán
     Tùy chỉnh cấu hình đồng bộ giá bán                                      AutoPricebook
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Chọn danh sách hàng liên kết theo tên shop                              ${tiki_shop}
     Mapping hàng hóa trên sàn                                               TIKI1102        AutoSyncPricebookTiki
     Lấy item id của sản phẩm trên tiki                                      TIKI1102        id_hang_hoa
     Đi đến 'Thiết lập giá'
@@ -209,7 +209,7 @@ Kiểm tra đồng bộ giá trên Tiki thông qua API
 
 Thay đổi giá bán thay đổi theo VND
     Mở tab thiết lập nâng cao
-    ${thay_doi}     generate random string      5   [NUMBERS]
+    ${thay_doi}     generate random string      5   123456789
     Thiết lập giá bán tăng theo bảng giá        Giá vốn     ${thay_doi}
     Lưu thiết lập sửa bảng giá
 

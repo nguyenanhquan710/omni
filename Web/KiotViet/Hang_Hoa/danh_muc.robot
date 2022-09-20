@@ -9,6 +9,11 @@ Library         ExcelLibrary
     go to   ${url_hang_hoa_danh_muc}
     wait until page finish loading
 
+Đi đến màn hình chi tiết hàng hóa
+    [Arguments]    ${ma_hh_kv}
+    go to   ${web_url}Products?Code=${ma_hh_kv}
+    wait until page finish loading
+
 Danh sách hàng hoá theo điều kiện trên trang danh mục
     [Arguments]    ${lien_ket_kenh_ban}=Tất cả    ${loai_hang}=Tất cả    ${nhom_hang}=Tất cả    ${ton_kho}=Tất cả
     scroll element into view    ${menu_lien_ket_kenh_ban_box}
@@ -235,10 +240,13 @@ Chọn chức năng trên thao tác
     [Arguments]      ${ten_thao_tac}
     ${list_select_thao_tac_n}    replace string using regexp     ${list_select_thao_tac}    {}     ${ten_thao_tac}
     wait element and click      ${list_select_thao_tac_n}
+
+Click xác nhận xuất file
     wait element and click       ${button_xac_nhan_xuat_file}
 
 Chọn tên shop shopee để xuất file
     [Arguments]    ${shopee_shop}
+    wait element and click      ${option_mau_file_shopee}
     wait until element is visible     ${dropdown_list_gian_hang}
     mouse over    ${dropdown_list_gian_hang}
     wait element and click    ${dropdown_list_gian_hang}
@@ -365,7 +373,7 @@ ${dropdown_list_bang_gia}               //*[@id='export-multi-product-form']//di
 ${dropdown_list_gian_hang}              //*[@id='export-multi-product-form']//div[preceding-sibling::label[text()='Gian hàng']]//span[@class='k-select']
 ${button_xac_nhan_bang_gia}             //a[@ng-click='vm.onExportProduct()' and text()='Xác nhận']
 ${content_import_export}                //*[@id='importExportContent']//h5[text()]
-${loading_import_export}                //*[@id='importExportContent']//span[text()='Đang xử lý xuất file']
+${loading_import_export}                //*[@id='importExportContent']//span[@ng-hide='item.readyDownload' and contains(text(),'Đang xử lý xuất file')]
 ${button_colse_export_shopee_file}      //span[contains(text(),'Xuất file hàng hóa mẫu')]/following-sibling::div/a[.='Close']
 ${button_ngung_kinh_doanh}              //a[text()=' Ngừng kinh doanh']
 ${button_dong_y}                        //a[@ng-click="onSave()"]
@@ -373,3 +381,4 @@ ${button_xuat_file_mau_shopee}          //a[.=' Xuất file mẫu Shopee, Tiktok
 ${button_select_bang_gia_xuat_file_mau}     //label[.='Bảng giá']/following-sibling::div//span[text()='select']
 ${input_tim_kiem_bang_gia_xuat_file}        //div[@class="k-animation-container"]//input
 ${button_xac_nhan_xuat_file}            //a[.="Xác nhận"]
+${option_mau_file_shopee}               //label[text()='Mẫu file Shopee']

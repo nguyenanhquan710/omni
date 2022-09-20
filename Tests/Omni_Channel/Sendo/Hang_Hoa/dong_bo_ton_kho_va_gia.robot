@@ -101,6 +101,7 @@ Test Teardown      Run keywords
 
 [Sendo] Xóa hàng hóa khỏi bảng giá thiết lập
     [Tags]    omni    KOL-7637    sendo   system   live   dev    price
+    Kiểm tra hàng hóa KV đã được tạo                                        AutoSendoOmni               AutoSyncPricebookSendo
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Sendo
     Mở menu cập nhật kết nối sàn giao dịch                                  ${sendo_shop}
@@ -109,11 +110,12 @@ Test Teardown      Run keywords
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Chọn danh sách hàng liên kết theo tên shop                              ${sendo_shop}
     Liên kết hàng hóa đầu tiên trên sendo với hàng hóa trên kiotviet        AutoSyncPricebookSendo     AutoSyncPricebookSendo
-    Lấy giá của hàng hóa trên sàn tmdt
     Đi đến 'Thiết lập giá'
     Xóa bộ lọc bảng giá                                                     Bảng giá chung
     Thêm bộ lọc bảng giá                                                    AutoPricebook
     Xóa hàng hóa trong bảng giá                                             AutoSyncPricebookSendo
+    Kiểm tra hàng hóa đã đồng bộ                                            AutoSendoOmni
+    Lấy giá của hàng hóa trên sàn tmdt
     Mở thiết lập sửa bảng giá
     Thay đổi giá bán thay đổi theo VND
     Kiểm tra giá của hàng hóa không đồng bộ lên sàn
@@ -209,7 +211,7 @@ Kiểm tra đồng bộ giá trên Sendo thông qua API
 
 Thay đổi giá bán thay đổi theo VND
     Mở tab thiết lập nâng cao
-    ${thay_doi}     generate random string      5   [NUMBERS]
+    ${thay_doi}     generate random string      5   123456789
     Thiết lập giá bán tăng theo bảng giá        Giá vốn     ${thay_doi}
     Lưu thiết lập sửa bảng giá
 
@@ -251,3 +253,14 @@ Login qua API
     Get BearerToken as suite variable    admin
     ${channel_id}   Get Sendo channel id thr API    ${sendo_shop}
     set suite variable    ${channel_id}     ${channel_id}
+
+Kiểm tra hàng hóa đã đồng bộ
+    [Arguments]    ${ma_hh_KV}
+    wait until keyword succeeds    ${retry}x    ${retry_interval}       Kiểm tra hàng hóa mapping đã đồng bộ giá    ${ma_hh_KV}
+
+Kiểm tra hàng hóa mapping đã đồng bộ giá
+    [Arguments]    ${ma_hh_KV}
+    ${item_id}          Get item id in Sendo by product code thr API    ${sendo_shop}   ${ma_hh_KV}
+    ${product_info}     Get list product infor thr API          ${ma_hh_KV}
+    ${response}         Get item information via sendo api       ${item_id}
+    should be equal as numbers   ${response.json()['result']['price']}    ${product_info[3]}

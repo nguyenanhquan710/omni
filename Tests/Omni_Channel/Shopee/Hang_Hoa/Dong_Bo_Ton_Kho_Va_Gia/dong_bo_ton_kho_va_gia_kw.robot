@@ -98,7 +98,7 @@ Kiểm tra đồng bộ giá trên Shopee
 
 Thay đổi giá bán thay đổi theo VND
     Mở tab thiết lập nâng cao
-    ${thay_doi}     generate random string      5   [NUMBERS]
+    ${thay_doi}     generate random string      5   123456789
     Thiết lập giá bán tăng theo bảng giá        Giá vốn     ${thay_doi}
     Lưu thiết lập sửa bảng giá
 
@@ -164,7 +164,7 @@ Mapping hàng hóa trên sàn
     run keyword and ignore error    Delete product mapping Shopee thr API       ${shopee_shop}   ${ma_sku_san}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee                ${ma_sku_san}   ${ma_sp_kv}
 
-Lấy item id của sản phẩm trên tiki
+Lấy item id của sản phẩm trên shopee
     [Arguments]       ${ma_sku_san}  ${ten_bien}=test_variable  ${shopee_shop}=shopee
     ${item_id}        Get id hàng hóa trên shopee  ${ma_sku_san}
     set test variable    ${${ten_bien}}      ${item_id}

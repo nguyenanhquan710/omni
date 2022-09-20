@@ -77,8 +77,9 @@ ${ma_sp_kv}                 AUTOinventoryCaseTiki
     Lấy thông tin tồn kho hh KV                                         ${sku_sp_2}
     Lấy item id của sản phẩm                                            ${tiki_shop}       ${sku_sp_2}
     Kiểm tra đồng bộ tồn kho trên Tiki thông qua API                    ${sku_sp_2}          ${ton_kho}
-    [Teardown]     run keywords     Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi            tiki                    auto_delete_mapping_product=${False}
-        ...            AND    Cập nhật mã hàng hóa qua API                         ${sku_sp_2}       pro     ${ma_hh_KV}    # đổi lại mã hh
+    [Teardown]     run keywords     Lấy thông tin cấu hình thiết lập                                tiki
+    ...            AND              Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi        tiki        auto_delete_mapping_product=${False}
+    ...            AND              Cập nhật mã hàng hóa qua API                                    ${sku_sp_2}      pro     ${ma_hh_KV}    # đổi lại mã hh
 
 [Tiki] Kiểm tra đồng bộ tồn kho với hàng dịch vụ
     [Documentation]     1: Hàng hóa mã B1 là hàng dịch vụ  trên KV
@@ -175,7 +176,7 @@ Kiểm tra đồng bộ giá trên Tiki
     should be equal as numbers     ${response.json()['price']}    ${gia_moi}
 
 Tạo giá bán ngẫu nhiên
-    ${gia_moi}                  generate random string      6   [NUMBERS]123456789
+    ${gia_moi}                  generate random string      6   123456789
     set test variable           ${gia_moi}     ${gia_moi}
     ${gia_moi_kv}    format_vnd_price    ${gia_moi}
     set test variable           ${gia_moi_kv}     ${gia_moi_kv}
@@ -252,7 +253,7 @@ Mapping hàng hóa trên sàn
 
 Thay đổi giá của sản phẩm
     [Arguments]    ${ma_sp_kv}
-    ${gia_moi}                  generate random string      6   [NUMBERS]
+    ${gia_moi}                  generate random string      6   123456789
     set test variable           ${gia_moi}     ${gia_moi}
     Update product thr API      none  ${ma_sp_kv}  none  ${gia_moi}  none
 

@@ -1,0 +1,65 @@
+*** Settings ***
+Resource           ../../../../Resources/Environment_Data/Env_Product/${env}.robot
+Resource           ../../../../Api/api_tiktok.robot
+Resource           ../../../../Api/Pos_Online/api_pos.robot
+Resource           ../../../../Api/Pos_Online/api_tiktok.robot
+
+*** Variables ***
+@{list_sku_san_pham}     SP9555557636
+*** Keywords ***
+Tạo đơn trả hàng hoàn tiền sàn Tiktok
+    [Arguments]     ${order_id}    ${reverse_status_value}=1     #    reverse_status_value đƠN Hủy về tab chưa xử lý, có hiện button đồng ý, từ chối hủy đơn trên tab đơn hủy
+    ${reverse_order_id}    Tạo - sửa đơn trả hàng hoàn tiền tiktok     ${order_id}                 1
+    set test variable     ${reverse_order_id}    ${reverse_order_id}
+    Call webhook tiktok                             ${order_id}             ${tiktok_shop}
+
+Kiểm tra đơn hàng ở tab đơn hủy theo trạng thái đã xử lý
+    [Arguments]     ${reverse_order_id}     @{check_msg}    #    reverse_order_id = ReturnId
+    wait until keyword succeeds     ${retry}x     ${retry_interval}    Kiểm tra đơn hàng ở tab Trả hàng hoàn tiền    ${reverse_order_id}     2    #filter = 2 trạng thái đã xử lý
+    ${check}     Lấy danh sách đơn hàng trả hàng hoàn tiền    2
+    ${return_stt}    get value from json      ${check.json()}    $..returnRequests[?(@.ReturnId == ${reverse_order_id})].TiktokShopReturnStatus
+    should be equal as strings     ${return_stt}[0]    ${check_msg}[0]
+
+Kiểm tra đơn hàng ở tab đơn hủy theo trạng thái chưa xử lý
+    [Arguments]     ${reverse_order_id}     @{check_msg}    #    reverse_order_id = ReturnId
+    wait until keyword succeeds      ${retry}x     ${retry_interval}    Kiểm tra đơn hàng ở tab Trả hàng hoàn tiền    ${reverse_order_id}     1    #filter = 1 trạng thái chưa xử lý
+    ${check}     Lấy danh sách đơn hàng trả hàng hoàn tiền     1
+    ${return_stt}    get value from json      ${check.json()}    $..returnRequests[?(@.ReturnId == ${reverse_order_id})].TiktokShopReturnStatus
+    should be equal as strings     ${return_stt}[0]    ${check_msg}[0]
+
+Thay đổi tồn của sản phẩm
+    [Arguments]    ${ma_sp_kv}     ${ton}=random
+    ${tinh_ton}                  generate random string      3     123456789
+    ${ton_moi}    set variable if     '${ton}'!='random'     ${ton}    ${tinh_ton}
+    set test variable           ${ton_moi}     ${ton_moi}
+    Update product thr API      pro     ${ma_sp_kv}     none     none   ${ton_moi}
+
+Kiểm tra đồng bộ tồn kho trên tiktok
+    [Arguments]     ${input_tiktok}     ${input_product}     ${ton_moi}
+    ${response}      Get item information via tiktok api   ${input_tiktok}     ${input_product}
+    ${ton_tiktok}    Get data from response json   ${response.json()}     $..available_stock
+    should be equal as numbers    ${ton_tiktok}     ${ton_moi}
+
+Kiểm tra đồng bộ tồn kho trên tiktok thông qua API
+    [Arguments]     ${input_tiktok}     ${input_product}     ${ton_moi}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ tồn kho trên tiktok   ${input_tiktok}     ${input_product}    ${ton_moi}
+
+Tạo đơn đặt hàng Tiktok
+    [Arguments]    ${list_sku_san_pham}
+    ${order_id}    Tạo đơn đặt hàng tiktok qua API     ${list_sku_san_pham}      ${tiktok_shop}
+    Tạo order settlements cho đơn tiktok            ${order_id}       ${tiktok_shop}
+    Call webhook tiktok         ${order_id}         ${tiktok_shop}
+    set test variable           ${order_id}         ${order_id}
+
+Kiểm tra đơn hàng trong DS chưa xử lý
+    [Arguments]     ${order_id}
+    wait until keyword succeeds      ${retry}x    ${retry_interval}     Tìm đơn đặt hàng theo tab       ${order_id}     unprocessed
+
+Kiểm tra đơn hàng trong DS đã xử lý
+    [Arguments]     ${order_id}
+    wait until keyword succeeds      ${retry}x    ${retry_interval}     Tìm đơn đặt hàng theo tab       ${order_id}     processed
+
+Kiểm tra đơn hàng không ở trạng thái chưa sẵn sàng giao
+    [Arguments]     ${order_id}
+    ${check}    run keyword and return status     Tìm đơn đặt hàng theo tab                       ${order_id}     unprocesse       dorder_process=1
+    should be equal as strings     ${check}       False

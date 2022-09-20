@@ -18,14 +18,14 @@ ${listbox_shopee_price_info}                    (//ul[@aria-live="polite"])[last
 *** Test Cases ***
 Check bảng giá trong dropdown-list được sắp xếp theo thứ tự alpha beta
     [Documentation]    skip do chưa làm được phần sort với unicode tren robot
-    [Tags]    omni        KOL-5914    skip   #important
+    [Tags]    omni     KOL-5914    skip   #important
     Đăng nhập quản lý trên Kiotviet           ${web_url}    ${account}    ${password}
     Check mặc định hiển thị bảng giá chung
     Check dropdown-list sắp xếp theo thứ tự alpha beta
     [Teardown]    close all browsers
 
 Check export hàng hóa không thuộc bảng giá đang được chọn
-    [Tags]    omni        KOL-5915   dev    system    #important
+    [Tags]    omni    KOL-5915   dev    system    #important
     Đăng nhập quản lý trên Kiotviet          ${web_url}    ${account}    ${password}
     Đi đến 'Danh mục'
     Lấy giá bán của sản phẩm                                  Hàng này thuộc bảng giá a
@@ -39,7 +39,7 @@ Check export hàng hóa không thuộc bảng giá đang được chọn
     [Teardown]    close all browsers
 
 Check case xóa bảng giá trong combobox
-    [Tags]    omni        KOL-5916    dev    system
+    [Tags]    omni    KOL-5916    live   dev    system
     Đăng nhập quản lý trên Kiotviet          ${web_url}    ${account}    ${password}
     ${ten_bang_gia}     Thêm bảng giá
     Kiểm tra tồn tại tên bảng giá trong combobox        ${ten_bang_gia}
@@ -48,7 +48,7 @@ Check case xóa bảng giá trong combobox
     [Teardown]    close all browsers
 
 Check case sửa giá trị bảng giá
-    [Tags]    omni        KOL-5917    dev    system
+    [Tags]    omni   KOL-5917    live   dev    system
     Đăng nhập quản lý trên Kiotviet         ${web_url}    ${account}    ${password}
     Đi đến 'Thiết lập giá'
     Thêm bảng giá
@@ -56,7 +56,7 @@ Check case sửa giá trị bảng giá
     [Teardown]    close all browsers
 
 [Shopee] User không có quyền xem bảng giá
-    [Tags]    omni         shopee    KOL-3744    dev    live    system
+    [Tags]    omni     shopee    KOL-3744    dev    live    system
     Tạo người dùng mới                                                     Hoàng Thị Sinh          userTestA
     #case 1 user không có quyền xem bản giá và không có quyền xuất file
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}      ${account}    ${password}
@@ -88,6 +88,7 @@ Check case sửa giá trị bảng giá
     Chọn hàng hoá đầu tiên
     Click thao tác
     Chọn chức năng trên thao tác                                            Xuất file mẫu Shopee
+    Click xác nhận xuất file
     Kiểm tra popup xuất file theo bảng giá
     Chờ đến khi file đã tải xuống thành công                                ${file_name}
     [Teardown]     run keywords    xoá người dùng    ${new_user}    AND    close all browsers    AND    remove file    C:\\auto_download\\${file_name}
@@ -111,9 +112,10 @@ Check case sửa giá trị bảng giá
     Chọn hàng hoá đầu tiên
     Click thao tác
     Chọn chức năng trên thao tác                                            Xuất file mẫu Shopee
+    Click xác nhận xuất file
     #check hiển thị chọn Bảng giá
-    Chọn tên shop shopee để xuất file                                   ${shopee_shop}
-    Chọn bảng giá để xuất file                                          AutoPricebook
+#    Chọn tên shop shopee để xuất file                                   ${shopee_shop}
+#    Chọn bảng giá để xuất file                                          AutoPricebook
     Kiểm tra popup xuất file theo bảng giá
     Chờ đến khi file đã tải xuống thành công            ${file_name}
     [Teardown]     run keywords    xoá người dùng    ${new_user}    AND    close all browsers    AND    remove file    C:\\auto_download\\${file_name}
@@ -143,7 +145,7 @@ Check case sửa giá trị bảng giá
     Chọn hàng hoá đầu tiên
     Click thao tác
     Chọn chức năng trên thao tác                                            Xuất file mẫu Shopee
-    Chọn tên shop shopee để xuất file                                      ${shopee_shop}
+    Chọn tên shop shopee để xuất file                                       ${shopee_shop}
     Kiểm tra không có tên bảng giá trong Xuất file hh mẫu Shopee            Bảng giá AT 1
     Click đăng xuất tài khoản
     #đăng nhập người dùng có quyền ở chi nhánh B, người dùng xem được bảng giá 'Bảng giá AT 1'

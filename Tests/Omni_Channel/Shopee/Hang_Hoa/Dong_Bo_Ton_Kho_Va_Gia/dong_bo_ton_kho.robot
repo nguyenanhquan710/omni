@@ -19,8 +19,8 @@ Test Teardown      Run keywords
     Bật tính năng đồng bộ số lượng bán
     Tùy chỉnh cấu hình đồng bộ số lượng bán                                 Tồn kho - Đặt hàng
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Chọn danh sách hàng liên kết theo tên shop                              ${shopee_shop}
-    Liên kết hàng hóa đầu tiên trên shopee với hàng hóa trên kiotviet       AUTOinventoryCaseShopee     AUTOinventoryCase1
+    Mapping hàng hóa trên sàn                                               AUTOinventoryCaseShopee      AUTOinventoryCase1
+    Lấy item id của sản phẩm trên shopee                                    AUTOinventoryCaseShopee      id_hang_hoa
     Đi đến 'Danh mục'
     Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOinventoryCase1
     Chọn cập nhật hàng hóa

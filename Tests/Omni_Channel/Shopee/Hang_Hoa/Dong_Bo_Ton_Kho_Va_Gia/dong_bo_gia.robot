@@ -31,6 +31,7 @@ Test Teardown      Run keywords
 
 [Shopee] Thay đổi bảng giá đồng bộ trên shopee
     [Tags]    omni    KOL-7702    shopee   system   live   dev    price
+    Kiểm tra hàng hóa KV đã được tạo                                        AutoSyncPricebookShopeeSKU     AutoSyncPricebookShopee
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
@@ -38,7 +39,7 @@ Test Teardown      Run keywords
     Tùy chỉnh cấu hình đồng bộ giá bán                                      AutoPricebook
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Chọn danh sách hàng liên kết theo tên shop                              ${shopee_shop}
-    Liên kết hàng hóa đầu tiên trên shopee với hàng hóa trên kiotviet       AutoSyncPricebookShopee     AutoSyncPricebookShopee
+    Liên kết hàng hóa đầu tiên trên shopee với hàng hóa trên kiotviet       AutoSyncPricebookShopee        AutoSyncPricebookShopee
     Đi đến 'Thiết lập giá'
     Xóa bộ lọc bảng giá                                                     Bảng giá chung
     Thêm bộ lọc bảng giá                                                    AutoPricebook
@@ -73,19 +74,20 @@ Test Teardown      Run keywords
 
 [Shopee] Xóa hàng hóa khỏi bảng giá thiết lập
     [Tags]    omni     KOL-7704     shopee   system   live   dev    price
+    Kiểm tra hàng hóa KV đã được tạo                                        AutoSyncPricebookShopeeSKU     AutoSyncPricebookShopee
     Đi đến 'Thiết lập cửa hàng'
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Shopee
     Mở menu cập nhật kết nối sàn giao dịch                                  ${shopee_shop}
     Bật tính năng đồng bộ giá bán
     Tùy chỉnh cấu hình đồng bộ giá bán                                      AutoPricebook
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Chọn danh sách hàng liên kết theo tên shop                              ${shopee_shop}
-    Liên kết hàng hóa đầu tiên trên shopee với hàng hóa trên kiotviet       AutoSyncPricebookShopee     AutoSyncPricebookShopee
-    Lấy giá của hàng hóa trên sàn tmdt
+    Mapping hàng hóa trên sàn                                               shopee10001l1      AutoSyncPricebookShopeeSKU
+    Lấy item id của sản phẩm trên shopee                                    shopee10001l1      id_hang_hoa
     Đi đến 'Thiết lập giá'
     Xóa bộ lọc bảng giá                                                     Bảng giá chung
     Thêm bộ lọc bảng giá                                                    AutoPricebook
     Xóa hàng hóa trong bảng giá                                             AutoSyncPricebookShopee
+    Lấy giá của hàng hóa đồng bộ theo bảng giá chung                        AutoSyncPricebookShopeeSKU
     Mở thiết lập sửa bảng giá
     Thay đổi giá bán thay đổi theo VND
     Kiểm tra giá của hàng hóa không đồng bộ lên sàn
@@ -120,10 +122,10 @@ Test Teardown      Run keywords
     Bật tính năng đồng bộ giá bán
     Tùy chỉnh cấu hình đồng bộ giá bán                                      AutoPricebook
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Chọn danh sách hàng liên kết theo tên shop                              ${shopee_shop}
-    Liên kết hàng hóa đầu tiên trên shopee với hàng hóa trên kiotviet       AUTOPriceSync1      AUTOPriceSync
-    Chọn danh sách hàng liên kết theo tên shop                              ${shopee_shop}
-    Liên kết hàng hóa thứ 2 trên shopee với hàng hóa trên kiotviet          AUTOPriceSync2      AUTOPriceSync
+    Mapping hàng hóa trên sàn                                               AUTOPriceSync1      AUTOPriceSync
+    Lấy item id của sản phẩm trên shopee                                    AUTOPriceSync1      id_hang_hoa
+    Mapping hàng hóa trên sàn                                               AUTOPriceSync2      AUTOPriceSync
+    Lấy item id của sản phẩm trên shopee                                    AUTOPriceSync2      id_hang_hoa_2
     Đi đến 'Thiết lập giá'
     Xóa bộ lọc bảng giá                                                     Bảng giá chung
     Thêm bộ lọc bảng giá                                                    AutoPricebook
@@ -146,7 +148,7 @@ Test Teardown      Run keywords
     Tùy chỉnh cấu hình đồng bộ giá bán                                      AutoPricebook
     Lưu cấu hình cập nhật kết nối sàn giao dịch
     Mapping hàng hóa trên sàn                                               AUTOPriceSync1      AUTOPriceSync
-    Lấy item id của sản phẩm trên tiki                                      AUTOPriceSync1      id_hang_hoa
+    Lấy item id của sản phẩm trên shopee                                    AUTOPriceSync1      id_hang_hoa
     Mapping hàng hóa trên sàn                                               AUTOPriceSync2      AUTOPriceSync
     Kiểm tra hàng hóa đã đồng bộ                                            AutoPricebook       AUTOPriceSync       AUTOPriceSync1
     Đi đến 'Thiết lập giá'
