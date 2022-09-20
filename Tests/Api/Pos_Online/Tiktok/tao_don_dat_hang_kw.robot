@@ -35,7 +35,7 @@ Kiểm tra đơn hàng ở tab đơn hủy theo trạng thái chưa xử lý
     should be equal as strings     ${return_stt}[0]    ${check_msg}[0]
 
 Thay đổi tồn của sản phẩm
-    [Arguments]    ${ma_sp_kv}     ${ton}=random
+    [Arguments]    ${ma_sp_kv}    
     set test variable           ${ton_moi}     100
     Update product thr API      pro     ${ma_sp_kv}     none     none   ${ton_moi}
 
