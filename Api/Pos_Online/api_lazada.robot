@@ -5,6 +5,7 @@ Library           DateTime
 Library           StringFormat
 Library           ../../Common/Lib/authorize.py
 Resource          ../api_access.robot
+Resource          api_pos.robot
 *** Variables ***
 ${endpoint_lazada_tool}                     https://kvpos.com:57823
 ${endpoint_lazada_create_order_info}        /mock/order/create-order-info
@@ -276,10 +277,30 @@ In phiếu giao lazada
     ${headers}    Create Dictionary     Authorization=${bearertoken}     Content-Type=application/json;charset=utf-8        retail_object={"code":"${RETAILER_NAME}","id":${fb_pos_retailer_id},"branch_id":${BRANCH_ID},"user_id":20902,"user_name":"admin","zone_id":1}
     ${data}       set variable   {"orderId":"${order_id}","shopId":${shop_id},"orderItemIds":[${order_item_id_1},${order_item_id_2}]}
     Log    ${data}
-    Create Session    lolo1    ${endpoint_kvpos_oders}   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo1    ${endpoint_kvpos_oders}      max_retries=${max_retries}
     ${resp1}=    Post Request    lolo1    /orders/lazada-bills   data=${data}    headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.text}
     log    ${resp1.status_code}
     Should Be Equal As Strings    ${resp1.status_code}    200
     [Return]    ${resp1}
+
+In phiếu giao hàng loạt cho đơn hàng lazada
+    [Arguments]     @{ma_don_hang}
+    @{encode_orderID}    create list
+    FOR     ${i}    IN    @{ma_don_hang}
+        ${resp}    Tìm đơn đặt hàng theo tab     ${i}      processed     order_process=1
+        ${ship_id}    set variable      ${resp.json()['orders'][0]['_id']}
+        append to list     ${encode_orderID}    ${ship_id}
+    END
+    Log    ${encode_orderID}
+    ${ship_order_1}       set variable    ${encode_orderID}[0]
+    ${ship_order_2}       set variable    ${encode_orderID}[1]
+#    ${encode_orderID}    Convert List to String       ${encode_orderID}
+#    ${encode_orderID}    remove string      ${encode_orderID}     ,
+    ${data}     set variable    {"orderIds":["${ship_order_1}","${ship_order_2}"]}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
+    Create Session    lolo1    ${endpoint_kvpos_oders}    verify=True       max_retries=${max_retries}
+    ${resp1}=    Post Request    lolo1    /orders/bulk-lazada-bills     data=${data}        headers=${headers}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
