@@ -8,7 +8,7 @@ ${suite_documentation}     TIKTOK     Doc link: https://citigo.atlassian.net/wik
 ...     1. CHƯA XỬ LÝ      AWAITING_SHIPMENT = 111 = Đang giao - Đang chờ vận chuyển
 ...     2. ĐÃ XỬ LÝ        AWAITING_COLLECTION = 112 = Đang giao - Đang chờ lấy hàng
 ...     3. ĐANG GIAO       IN_TRANSIT = 121 = Đã vận chuyển - Đang vận chuyển
-...     4.  ĐÃ GIAO        DELIVERED = 122 = Đã vận chuyển - Đã giao hàng
+...     4. ĐÃ GIAO         DELIVERED = 122 = Đã vận chuyển - Đã giao hàng
 ...     Complete = 130 = Đã hoàn thành và không có thông tin hủy đơn hàng (không có thông tin "cancel_reason" "cancel_user")
 
 ...     5. TRẢ HÀNG HOÀN TIỀN

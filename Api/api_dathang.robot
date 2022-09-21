@@ -1416,7 +1416,6 @@ Lấy ID đơn đặt hàng
     ${response}=     get Request    API    ${path}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
-    log     ${response.json()['Data'][1]['Id']}
     ${get_id_order}    set variable if      ${response.json()['Data'][1]['Id']}     ${response.json()['Data'][1]['Id']}      0
     run keyword if      '${get_id_order}'=='0'    FAIL     mã đơn hàng ${input_ma_dh} chưa tạo thành công
     [Return]      ${get_id_order}
