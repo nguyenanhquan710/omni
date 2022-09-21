@@ -244,6 +244,7 @@ Mapping hàng hóa trên sàn
 
 Login qua API
     Get BearerToken as suite variable    admin
+    Lấy access token của sàn    tiki
     ${channel_id}     Get tiki channel id thr API    ${tiki_shop}
     set suite variable    ${channel_id}     ${channel_id}
 
