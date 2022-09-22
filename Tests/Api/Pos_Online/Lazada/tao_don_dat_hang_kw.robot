@@ -45,40 +45,10 @@ Tạo đơn đặt hàng yêu cầu hủy sàn lazada trên KV pos
     set test variable    @{list_order_item_id}    @{list_order_item_id}
     log to console       ${order_id}
 
-Kiểm tra sản phẩm được xác nhận đơn nằm trong tab đã xử lý
-    [Arguments]
-
 Tạo đơn hàng lazada và chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${shop_id}       ${order_status}
     ${check}    run keyword and return status    wait until keyword succeeds    ${retry}x       ${retry_interval}       Tạo đơn đặt hàng sàn lazada trên KV pos     ${shop_id}      ${order_status}
     run keyword if    '${check}'=='Fasle'       Fail    Không tạo đơn hàng thành công
-
-Kiểm tra đơn hàng đã sẵn sàng giao trong DS Đã xử lý
-    [Arguments]    ${order_sn}
-    wait until keyword succeeds    ${retry}x    ${retry_interval}    Kiểm tra đơn hàng đã sẵn sàng giao trong DS Đã xử lý - wait success    ${order_sn}
-
-Kiểm tra đơn hàng đã sẵn sàng giao trong DS Đã xử lý - wait success
-    [Arguments]    ${order_sn}
-    ${response}    Lấy tất cả đơn hàng sẵn sàng giao trong DS Đã xử lý
-    should contain    ${response.text}      ${order_sn}
-
-Kiểm tra đơn hàng trong DS Chưa xử lý
-    [Arguments]    ${order_sn}
-    wait until keyword succeeds    ${retry}x    ${retry_interval}    Kiểm tra đơn hàng trong DS Chưa xử lý - wait success    ${order_sn}
-
-Kiểm tra đơn hàng trong DS Chưa xử lý - wait success
-    [Arguments]    ${order_sn}
-    ${response}      Lấy tất cả đơn hàng trong DS Chưa xử lý
-    should contain    ${response.text}      ${order_sn}
-
-Kiểm tra đơn hàng không ở trong DS Chưa xử lý
-    [Arguments]    ${order_sn}
-    wait until keyword succeeds    ${retry}x    ${retry_interval}    Kiểm tra đơn hàng không ở trong DS Chưa xử lý - wait success    ${order_sn}
-
-Kiểm tra đơn hàng không ở trong DS Chưa xử lý - wait success
-    [Arguments]    ${order_sn}
-    ${response}      Lấy tất cả đơn hàng trong DS Chưa xử lý
-    should not contain    ${response.text}      ${order_sn}
 
 Tạo thông tin vận chuyển và kiểm tra nội dung thông tin vận chuyển đơn lazada
     [Arguments]    ${shop_id}       ${order_id}        ${detail_type}       ${trang_thai}

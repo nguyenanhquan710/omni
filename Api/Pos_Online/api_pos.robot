@@ -314,6 +314,24 @@ Kiểm tra đơn hàng trong DS Đã giao - wait success
     ${response}     Lấy tất cả đơn hàng trong DS Đã giao
     should contain    ${response.text}      ${order_sn}
 
+Kiểm tra đơn hàng trong DS Chưa xử lý
+    [Arguments]    ${order_sn}
+    wait until keyword succeeds    ${retry}x    ${retry_interval}    Kiểm tra đơn hàng trong DS Chưa xử lý - wait success    ${order_sn}
+
+Kiểm tra đơn hàng trong DS Chưa xử lý - wait success
+    [Arguments]    ${order_sn}
+    ${response}      Lấy tất cả đơn hàng trong DS Chưa xử lý
+    should contain    ${response.text}      ${order_sn}
+
+Kiểm tra đơn hàng không ở trong DS Chưa xử lý
+    [Arguments]    ${order_sn}
+    wait until keyword succeeds    ${retry}x    ${retry_interval}    Kiểm tra đơn hàng không ở trong DS Chưa xử lý - wait success    ${order_sn}
+
+Kiểm tra đơn hàng không ở trong DS Chưa xử lý - wait success
+    [Arguments]    ${order_sn}
+    ${response}      Lấy tất cả đơn hàng trong DS Chưa xử lý
+    should not contain    ${response.text}      ${order_sn}
+
 Kiểm tra đơn hàng trong DS Đã hủy
     [Arguments]    ${order_sn}
     wait until keyword succeeds    ${retry}x    ${retry_interval}    Kiểm tra đơn hàng trong DS Đã hủy - wait success    ${order_sn}
