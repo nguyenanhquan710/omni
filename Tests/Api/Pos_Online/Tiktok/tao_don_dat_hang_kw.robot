@@ -6,7 +6,14 @@ Resource           ../../../../Api/Pos_Online/api_tiktok.robot
 
 *** Variables ***
 @{list_sku_san_pham}     SP9555557636
+@{sku_tc_8760}                A1231212
 *** Keywords ***
+Login qua API
+    Get BearerToken as suite variable    admin
+    Lấy access token của sàn    tiktok
+    ${channel_id}     Get tiktok channel id thr API      ${tiktok_shop}
+    set suite variable    ${channel_id}     ${channel_id}
+
 Tạo đơn trả hàng hoàn tiền sàn Tiktok
     [Arguments]     ${order_id}    ${reverse_status_value}=1     #    reverse_status_value đƠN Hủy về tab chưa xử lý, có hiện button đồng ý, từ chối hủy đơn trên tab đơn hủy
     ${reverse_order_id}    Tạo - sửa đơn trả hàng hoàn tiền tiktok     ${order_id}                 1
@@ -28,10 +35,8 @@ Kiểm tra đơn hàng ở tab đơn hủy theo trạng thái chưa xử lý
     should be equal as strings     ${return_stt}[0]    ${check_msg}[0]
 
 Thay đổi tồn của sản phẩm
-    [Arguments]    ${ma_sp_kv}     ${ton}=random
-    ${tinh_ton}                  generate random string      3     123456789
-    ${ton_moi}    set variable if     '${ton}'!='random'     ${ton}    ${tinh_ton}
-    set test variable           ${ton_moi}     ${ton_moi}
+    [Arguments]    ${ma_sp_kv}    
+    set test variable           ${ton_moi}     100
     Update product thr API      pro     ${ma_sp_kv}     none     none   ${ton_moi}
 
 Kiểm tra đồng bộ tồn kho trên tiktok

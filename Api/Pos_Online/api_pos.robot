@@ -59,10 +59,13 @@ Tìm đơn đặt hàng theo tab
     [Documentation]    lỌC THEO SHOPE, TẤT CẢ (in phiếu giao + chưa in phiếu giao), tất cả (chưa sẵn sàng giao + sẵn sàng giao)
     ...     ${ten_tab}    = các trạng thái sau: tab đã xử lý: processed , tab chưa xử lý = unprocessed, tab đơn hủy = to-cancel
     ...     ${order_print_status} = 2 đÃ IN PHIẾU GIAO.     ${order_print_status}=1 chưa in phiếu giao
-    [Arguments]     ${ma_don_hang}    ${ten_tab}           ${order_process}=1     ${order_print_status}=no     #    ma_don_hang = OrderId      ${order_process}=1 đơn chưa sẵn sàng giao    OrderProcess=2 đã sẵn sàng giao
+    ...     ma_don_hang = OrderId      ${order_process}=1 đơn chưa sẵn sàng giao    OrderProcess=2 đã sẵn sàng giao
+    ...     ${canceled_tab_filter}=all    lọc đơn hủy theo trạng thái tất cả, ${canceled_tab_filter}=to-cancel    lọc đơn theo tt 'chờ xử lý hủy'   ${canceled_tab_filter}=canceled    đã hủy
+    [Arguments]     ${ma_don_hang}    ${ten_tab}           ${order_process}=1     ${order_print_status}=no     ${canceled_tab_filter}=all
+    #
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
-    ${get_order_1}    Set Variable    {"page":1,"limit":20,"search":"${ma_don_hang}","BranchId":"2911,3035,3036,3034","tab":"${ten_tab}","exact":true,"OrderProcess":${order_process},"IncludeLZD":true,"canceledTabFilter":"all"}
-    ${get_order_2}    Set Variable    {"page":1,"limit":20,"search":"${ma_don_hang}","BranchId":"2911,3035,3036,3034","tab":"${ten_tab}","exact":true,"OrderProcess":${order_process},"OrderPrintStatus":${order_print_status},"IncludeLZD":true,"canceledTabFilter":"all"}
+    ${get_order_1}    Set Variable    {"page":1,"limit":20,"search":"${ma_don_hang}","BranchId":"2911,3035,3036,3034","tab":"${ten_tab}","exact":true,"OrderProcess":${order_process},"IncludeLZD":true,"canceledTabFilter":"${canceled_tab_filter}"}
+    ${get_order_2}    Set Variable    {"page":1,"limit":20,"search":"${ma_don_hang}","BranchId":"2911,3035,3036,3034","tab":"${ten_tab}","exact":true,"OrderProcess":${order_process},"OrderPrintStatus":${order_print_status},"IncludeLZD":true,"canceledTabFilter":"${canceled_tab_filter}"}
     ${get_order}    set variable if     '${order_print_status}'=='no'    ${get_order_1}    ${get_order_2}
     Log    ${get_order}
     Create Session    lolo1    ${endpoint_kvpos_oders}    verify=True   timeout=${timeout}     max_retries=${max_retries}
