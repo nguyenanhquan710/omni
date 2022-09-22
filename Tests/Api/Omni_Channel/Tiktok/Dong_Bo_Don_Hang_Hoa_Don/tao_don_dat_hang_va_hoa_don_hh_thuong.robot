@@ -1,5 +1,6 @@
 *** Settings ***
 Resource    ../../../../../Api/import.robot
+Resource    ../../../../../Api/Pos_Online/api_tiktok.robot
 Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 
 Suite Setup  Login qua API
@@ -9,6 +10,10 @@ Suite Setup  Login qua API
 @{ma_sp_kv}                     AUTOinventoryCaseTIKTOK
 @{ten_sp_kv}                    AUTOinventoryCaseTIKTOK
 @{ma_Sku_sp_san}                AUTOinventoryCase
+
+@{ma_sp_kv_2}                   ANNT2001
+@{ten_sp_kv_2}                  AUTOorderTIKTOK
+@{ma_Sku_sp_san_2}              AUTOorderTIKTOK
 
 *** Test Cases ***
 [Tiktok] Check đồng bộ đặt hàng với trạng thái UNPAID
@@ -96,8 +101,9 @@ Suite Setup  Login qua API
      Cập nhật đơn đặt hàng tiktok qua API                       ${ma_Sku_sp_san}     ${tiktok_shop}         ${order_id}     order_status=121
      Call webhook tiktok                                        ${order_id}          ${tiktok_shop}         order_status=121
      Chờ đến khi hóa đơn tạo thành công                         ${ma_hd_kv}
-     Cập nhật đơn đặt hàng tiktok qua API                       ${ma_sp_kv[0]}       ${tiktok_shop}         ${order_id}     order_status=140
-     Call webhook tiktok                                        ${order_id}          ${tiktok_shop}         order_status=140
+     Click hủy đơn đặt hàng tiktok trên tab chưa xử lý          ${tiktok_shop}      ${tiktok_api_shop_id}    ${order_id}    seller_cancel_reason_wrong_price
+#     Cập nhật đơn đặt hàng tiktok qua API với cancel reason     ${ma_sp_kv[0]}       ${tiktok_shop}         ${order_id}     order_status=140
+#     Call webhook tiktok                                        ${order_id}          ${tiktok_shop}         order_status=140
      Kiểm tra trạng thái đơn hàng                               ${ma_dh_kv}          3
      Chờ đến khi hóa đơn thay đổi trạng thái                    ${ma_hd_kv}          Đang xử lý             Đang chuyển hoàn
 
@@ -115,9 +121,20 @@ Suite Setup  Login qua API
      Kiểm tra trạng thái đơn hàng                               ${ma_dh_kv}          3
      Chờ đến khi hóa đơn thay đổi trạng thái                    ${ma_hd_kv}          Đang xử lý             Giao thành công
 
+[Tiktok] Check đồng bộ dặt hàng lỗi
+     [Tags]    KOL-7729    tiktok    dev   system   api   order
+     Lấy thông tin cấu hình thiết lập                           tiktok
+     Bật/Tắt đồng bộ đơn hàng                                   tiktok
+     Kiểm tra hàng hóa KV đã được tạo                           ${ma_sp_kv_2[0]}     ${ten_sp_kv_2[0]}
+     Thay đổi tồn của sản phẩm                                  ${ma_sp_kv_2[0]}     0
+     Xóa mapping hàng hóa tiktok                                ${tiktok_shop}       ${ma_Sku_sp_san_2[0]}    ${ma_sp_kv_2[0]}
+     Tạo đơn đặt hàng tiktok                                    ${ma_Sku_sp_san_2}   ${tiktok_shop}
+     Kiểm tra đơn hàng trong danh sách lỗi                      ${ma_dh_kv}
+
 *** Keywords ***
 Login qua API
     Get BearerToken as suite variable    admin
+    Lấy access token của sàn    tiktok
     ${channel_id}     Get tiktok channel id thr API      ${tiktok_shop}
     set suite variable    ${channel_id}     ${channel_id}
 
@@ -125,6 +142,10 @@ Mapping hàng hóa trên sàn
     [Arguments]     ${input_tiktok}       ${ma_Sku_sp_san}      ${ma_hh_KV}
     run keyword and ignore error          Delete product mapping Tiktok thr API        ${input_tiktok}     ${ma_Sku_sp_san}    ${ma_hh_KV}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok       ${input_tiktok}     ${ma_Sku_sp_san}     ${ma_hh_KV}
+
+Xóa mapping hàng hóa tiktok
+    [Arguments]     ${input_tiktok}       ${ma_Sku_sp_san}      ${ma_hh_KV}
+    run keyword and ignore error          Delete product mapping Tiktok thr API        ${input_tiktok}     ${ma_Sku_sp_san}    ${ma_hh_KV}
 
 Tạo đơn đặt hàng tiktok
     [Arguments]     ${list_sku_san_pham}      ${input_tiktok}
@@ -184,3 +205,17 @@ Kiểm tra trạng thái hóa đơn
     ${get_trang_thai}   get from dictionary      ${trang_thai_giao_dic}      ${get_trang_thai}
     should be equal as strings    ${get_trangthai}      ${trang_thai_van_don}
     should be equal as strings    ${trang_thai}         ${response.json()['StatusValue']}
+
+Thay đổi tồn của sản phẩm
+    [Arguments]    ${ma_sp_kv}    ${ton_moi}=100
+    set test variable           ${ton_moi}     ${ton_moi}
+    Update product thr API      pro     ${ma_sp_kv}     none     none   ${ton_moi}
+
+Kiểm tra đơn hàng trong danh sách lỗi
+    [Arguments]    ${ma_dh_kv}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}     Kiểm tra danh sách đơn hàng lỗi   ${ma_dh_kv}
+
+Kiểm tra danh sách đơn hàng lỗi
+    [Arguments]    ${ma_dh_kv}
+    ${response}     Lấy danh sách đơn hàng lỗi    ${ma_dh_kv}
+    should contain    ${response.text}      ${ma_dh_kv}
