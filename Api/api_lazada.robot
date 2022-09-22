@@ -15,6 +15,20 @@ ${endpoint_lazada_client_order}     /Orders?%24inlinecount=allpages&%24top=10&%2
 ${endpoint_delete_mapping}    /omnichannel/deleteProductMapping?kvuniqueparam=2020
 
 *** Keywords ***
+Post webhook Lazada
+    [Arguments]    ${order_number}
+    ${data_str}     set variable    { "shop_id": 0, "identity_key":"3", "channel_type":1, "code": 3, "data": { "ordersn": "${order_number}", "status": "ready_to_ship" } }
+    ${headers}    Create Dictionary    Content-Type=application/json;charset=UTF-8
+    Create Session    lolo      https://webhook.kiotonline.com/api        verify=True   timeout=${timeout}     max_retries=${max_retries}
+    FOR      ${time}     IN RANGE      5
+        ${resp}=    Post Request    lolo    /webhook      data=${data_str}    headers=${headers}
+        Exit For Loop If    '${resp.status_code}'=='200'
+    END
+    Log    ${resp.request.body}
+    log    ${resp.status_code}
+    log    ${resp.text}
+    Should Be Equal As Strings    ${resp.status_code}    200
+
 Tạo phí Lazada
     [Documentation]     &{fee_dict} là 1 dict đc tạo như sau:    &{fee_dict}    create dictionary    13=2000    286=1000    445=8000
     ...    Với ví dụ trên thì 13 là fee_name và 2000 = Amount    (giá trị tiền của loại phí)
@@ -26,7 +40,6 @@ Tạo phí Lazada
     END
     ${fee_data}    convert list to string     ${fee_data}
     log    ${fee_data}
-
     ${data_str}     set variable    { "transactions": [ ${fee_data} ] }
     ${headers}    Create Dictionary    Content-Type=application/json;charset=UTF-8
     Create Session    lolo      ${api_lazada_client}        verify=True   timeout=${timeout}     max_retries=${max_retries}
