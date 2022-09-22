@@ -39,7 +39,8 @@ ${sp_shopee_2}              AUTOPriceSync2
     Bật đồng bộ giá                                                         shopee               ${pricebook_id}
     Get thông tin bảng giá qua API                                          ${pricebook_id}      ${ma_sp_kv}
     Get id hàng hóa trên shopee                                             ${sp_shopee_1}
-    Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API       ${id_sp_shopee}
+    Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API
+    [Teardown]     Bật đồng bộ giá        shopee    bang_gia=0
 
 [Shopee] Xóa hàng hóa khỏi bảng giá thiết lập với hàng hóa có liên kết với nhiều hàng hóa trên sàn
     [Tags]    KOL-7707    shopee     system    live   dev  api     price
@@ -56,6 +57,7 @@ ${sp_shopee_2}              AUTOPriceSync2
     Lấy giá của hàng hóa đồng bộ theo bảng giá chung                        ${ma_sp_kv}
     Thay đổi giá bán theo VND trong bảng giá qua API                        AutoPricebook         20000         ${pricebook_id}
     Kiểm tra giá của hàng hóa không đồng bộ lên sàn                         ${id_sp_shopee}
+    [Teardown]     Bật đồng bộ giá        shopee    bang_gia=0
 
 [Shopee] Mở đồng bộ giá bán sau đó thêm hàng hóa vào bảng giá thiết lập với hàng hóa có liên kết với nhiều hàng hóa trên sàn
     [Tags]    KOL-7706    shopee     system    live   dev  api     price
@@ -71,6 +73,7 @@ ${sp_shopee_2}              AUTOPriceSync2
     Get thông tin bảng giá qua API                                          ${pricebook_id}       ${ma_sp_kv}
     Get id hàng hóa trên shopee                                             ${sp_shopee_1}
     Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API       ${id_sp_shopee}
+    [Teardown]     Bật đồng bộ giá        shopee    bang_gia=0
 
 [Shopee] Đồng bộ giá bán trên shopee với hàng hóa có liên kết với nhiều hàng hóa trên sàn
     [Tags]    KOL-7705    shopee     system    live   dev  api     price
@@ -98,6 +101,7 @@ ${sp_shopee_2}              AUTOPriceSync2
     Lấy giá của hàng hóa đồng bộ theo bảng giá chung                        ${ma_sp_kv}
     Thay đổi giá bán theo VND trong bảng giá qua API                        AutoPricebook         20000      ${pricebook_id}
     Kiểm tra giá của hàng hóa không đồng bộ lên sàn                         ${id_sp_shopee}
+    [Teardown]     Bật đồng bộ giá        shopee    bang_gia=0
 
 [Shopee] Thêm hàng hóa vào bảng giá thiết lập
     [Tags]    KOL-7703    shopee     system    live   dev  api     price
@@ -112,6 +116,7 @@ ${sp_shopee_2}              AUTOPriceSync2
     Get thông tin bảng giá qua API                                          ${pricebook_id}        ${ma_sp_kv}
     Get id hàng hóa trên shopee                                             ${sp_shopee_1}
     Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API       ${id_sp_shopee}
+    [Teardown]     Bật đồng bộ giá        shopee    bang_gia=0
 
 [Shopee] Thay đổi bảng giá đồng bộ trên shopee
     [Tags]    KOL-7702    shopee     system    live   dev  api     price
@@ -127,6 +132,7 @@ ${sp_shopee_2}              AUTOPriceSync2
     Get id hàng hóa trên shopee                                             ${sp_shopee_1}
 #    Kiểm tra Lịch sử đồng bộ                                                Kiểm tra nội dung đồng bộ trên lịch sử thao tác thành công
     Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API       ${id_sp_shopee}
+    [Teardown]     Bật đồng bộ giá        shopee    bang_gia=0
 
 *** Keywords ***
 Kiểm tra hàng hóa đã mapping
