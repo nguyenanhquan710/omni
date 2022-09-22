@@ -15,6 +15,30 @@ Resource           tao_don_dat_hang_kw.robot
 Suite Setup        Get BearerToken as suite variable    admin
 
 *** Test Cases ***
+[Lazada] Tạo đơn trả hàng hoàn tiền reverse_status": "REQUEST_INITIATE và Check tính năng action chỉ hoàn tiền
+    [Tags]      KOL-6673    dev    pos-api    system   lazada
+    Tạo đơn đặt hàng sàn lazada trên KV pos                     ${lazada_api_shop_id}       repacked
+    Tạo đơn hàng trả hàng hoàn tiền                             ${lazada_api_shop_id}       ${order_id}     REQUEST_INITIATE
+    Kiểm tra đơn hàng có trong DS Trả hàng hoàn tiền            ${reverse_order_id}
+    Click 'chỉ hoàn tiền' đơn hàng lazada                       ${reverse_order_id}
+    Kiểm tra đơn hàng có trong DS Trả hàng hoàn tiền - type đã xử lý                        ${reverse_order_id}
+
+[Lazada] Check tính năng action Từ chối ở trạng thái Bắt đầu đổi trả
+    [Tags]      KOL-6676    dev    pos-api    system   lazada
+    Tạo đơn đặt hàng sàn lazada trên KV pos                     ${lazada_api_shop_id}       repacked
+    Tạo đơn hàng trả hàng hoàn tiền                             ${lazada_api_shop_id}       ${order_id}     REQUEST_INITIATE
+    Kiểm tra đơn hàng có trong DS Trả hàng hoàn tiền            ${reverse_order_id}
+    Click 'Từ chối' đổi trả đơn hàng lazada ở trạng thái bắt đầu đổi trả                    ${reverse_order_id}
+    Kiểm tra đơn hàng có trong DS Trả hàng hoàn tiền - type đã xử lý                        ${reverse_order_id}
+
+[Lazada] Tạo đơn trả hàng hoàn tiền đang thực hiện đổi trả "reverse_status": "BUYER_RETURN_ITEM" Check action Xác nhận đã nhận hàng
+    [Tags]      KOL-6677    dev    pos-api    system   lazada
+    Tạo đơn đặt hàng sàn lazada trên KV pos                     ${lazada_api_shop_id}       repacked
+    Tạo đơn hàng trả hàng hoàn tiền                             ${lazada_api_shop_id}       ${order_id}     BUYER_RETURN_ITEM
+    Kiểm tra đơn hàng có trong DS Trả hàng hoàn tiền            ${reverse_order_id}
+    Click xác nhận đã nhận hàng trong DS Trả hàng hoàn tiền     ${reverse_order_id}
+    Kiểm tra đơn hàng có trong DS Trả hàng hoàn tiền - type chưa xử lý                      ${reverse_order_id}
+
 [Lazada] Check tính năng action Tiến hành hoàn tiền
     [Tags]      KOL-6678    dev    pos-api    system   lazada
     Tạo đơn đặt hàng sàn lazada trên KV pos                     ${lazada_api_shop_id}       repacked
@@ -29,6 +53,7 @@ Suite Setup        Get BearerToken as suite variable    admin
     Tạo đơn hàng trả hàng hoàn tiền                             ${lazada_api_shop_id}       ${order_id}     BUYER_RETURN_ITEM
     Kiểm tra đơn hàng có trong DS Trả hàng hoàn tiền            ${reverse_order_id}
     Click xác nhận đã nhận hàng trong DS Trả hàng hoàn tiền     ${reverse_order_id}
+    Từ chối yêu cầu đổi trả đơn hàng lazada                     ${reverse_order_id}
 
 [Lazada] Tạo đơn hàng đồng bộ về tab đã xử lý và kiểm tra thao tác sẵn sàng giao
     [Tags]      KOL-11470    dev    pos-api    system   lazada

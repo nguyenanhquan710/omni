@@ -304,3 +304,42 @@ In phiếu giao hàng loạt cho đơn hàng lazada
     ${resp1}=    Post Request    lolo1    /orders/bulk-lazada-bills     data=${data}        headers=${headers}
     Log    ${resp1.text}
     Should Be Equal As Strings    ${resp1.status_code}    200
+
+Từ chối yêu cầu đổi trả đơn hàng lazada
+    [Arguments]      ${reverse_order_id}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}     Content-Type=application/json;charset=utf-8        retail_object={"code":"${RETAILER_NAME}","id":${fb_pos_retailer_id},"branch_id":${BRANCH_ID},"user_id":20902,"user_name":"admin","zone_id":1}
+    ${data}       set variable   {"action":"refuseRefund","comment":"refund","images":[{"url":"https://d1g7qs2bqguupl.cloudfront.net/autotmdt01/fbmsgimg-1a8530d3510f45c597c00fd0be386493.jpg","name":"IMG_1538.JPG"}],"reasonId":10000155}
+    Log    ${data}
+    Create Session    lolo1    ${endpoint_kvpos_oders}      max_retries=${max_retries}
+    ${resp1}=    Post Request    lolo1    /returns/lazada/${reverse_order_id}/action   data=${data}    headers=${headers}
+    Log    ${resp1.request.body}
+    Log    ${resp1.text}
+    log    ${resp1.status_code}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    [Return]    ${resp1}
+
+Click 'Từ chối' đổi trả đơn hàng lazada ở trạng thái bắt đầu đổi trả
+    [Arguments]      ${reverse_order_id}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}     Content-Type=application/json;charset=utf-8        retail_object={"code":"${RETAILER_NAME}","id":${fb_pos_retailer_id},"branch_id":${BRANCH_ID},"user_id":20902,"user_name":"admin","zone_id":1}
+    ${data}       set variable   {"action":"refuseReturn","comment":"refund","images":[{"url":"https://d1g7qs2bqguupl.cloudfront.net/autotmdt01/fbmsgimg-1a8530d3510f45c597c00fd0be386493.jpg","name":"IMG_1538.JPG"}],"reasonId":10000155}
+    Log    ${data}
+    Create Session    lolo1    ${endpoint_kvpos_oders}      max_retries=${max_retries}
+    ${resp1}=    Post Request    lolo1    /returns/lazada/${reverse_order_id}/action   data=${data}    headers=${headers}
+    Log    ${resp1.request.body}
+    Log    ${resp1.text}
+    log    ${resp1.status_code}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    [Return]    ${resp1}
+
+Click 'chỉ hoàn tiền' đơn hàng lazada
+    [Arguments]      ${reverse_order_id}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}     Content-Type=application/json;charset=utf-8        retail_object={"code":"${RETAILER_NAME}","id":${fb_pos_retailer_id},"branch_id":${BRANCH_ID},"user_id":20902,"user_name":"admin","zone_id":1}
+    ${data}       set variable   {"action":"instantRefund"}
+    Log    ${data}
+    Create Session    lolo1    ${endpoint_kvpos_oders}      max_retries=${max_retries}
+    ${resp1}=    Post Request    lolo1    /returns/lazada/${reverse_order_id}/action   data=${data}    headers=${headers}
+    Log    ${resp1.request.body}
+    Log    ${resp1.text}
+    log    ${resp1.status_code}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    [Return]    ${resp1}

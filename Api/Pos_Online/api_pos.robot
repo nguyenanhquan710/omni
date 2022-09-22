@@ -226,6 +226,28 @@ Lấy tất cả đơn hàng trong DS Trả hàng hoàn tiền
     log    ${resp1.status_code}
     [Return]     ${resp1}
 
+Lấy tất cả đơn hàng trong DS Trả hàng hoàn tiền - type chưa xử lý
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
+    ${data_return_oder}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034","exact":true, PosOnlineReturnConfirmStatus: 1}
+    Log    ${data_return_oder}
+    Create Session    lolo1    ${endpoint_kvpos_oders}  verify=True      max_retries=${max_retries}
+    ${resp1}=    Post Request    lolo1    /returns/get   data=${data_return_oder}    headers=${headers}
+    Log    ${resp1.request.body}
+    Log    ${resp1.json()}
+    log    ${resp1.status_code}
+    [Return]     ${resp1}
+
+Lấy tất cả đơn hàng trong DS Trả hàng hoàn tiền - type đã xử lý
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
+    ${data_return_oder}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034","exact":true,"PosOnlineReturnConfirmStatus":2}
+    Log    ${data_return_oder}
+    Create Session    lolo1    ${endpoint_kvpos_oders}  verify=True      max_retries=${max_retries}
+    ${resp1}=    Post Request    lolo1    /returns/get   data=${data_return_oder}    headers=${headers}
+    Log    ${resp1.request.body}
+    Log    ${resp1.json()}
+    log    ${resp1.status_code}
+    [Return]     ${resp1}
+
 Kiểm tra đơn hàng có trong DS Trả hàng hoàn tiền
     [Arguments]    ${order_sn}
     wait until keyword succeeds    ${retry}x    ${retry_interval}    Kiểm tra đơn hàng có trong DS Trả hàng hoàn tiền - wait success    ${order_sn}
@@ -233,6 +255,24 @@ Kiểm tra đơn hàng có trong DS Trả hàng hoàn tiền
 Kiểm tra đơn hàng có trong DS Trả hàng hoàn tiền - wait success
     [Arguments]    ${order_sn}
     ${response}     Lấy tất cả đơn hàng trong DS Trả hàng hoàn tiền
+    should contain    ${response.text}      ${order_sn}
+
+Kiểm tra đơn hàng có trong DS Trả hàng hoàn tiền - type chưa xử lý
+    [Arguments]    ${order_sn}
+    wait until keyword succeeds    ${retry}x    ${retry_interval}    Kiểm tra đơn hàng có trong DS Trả hàng hoàn tiền - type chưa xử lý - wait success    ${order_sn}
+
+Kiểm tra đơn hàng có trong DS Trả hàng hoàn tiền - type chưa xử lý - wait success
+    [Arguments]    ${order_sn}
+    ${response}     Lấy tất cả đơn hàng trong DS Trả hàng hoàn tiền - type chưa xử lý
+    should contain    ${response.text}      ${order_sn}
+
+Kiểm tra đơn hàng có trong DS Trả hàng hoàn tiền - type đã xử lý
+    [Arguments]    ${order_sn}
+    wait until keyword succeeds    ${retry}x    ${retry_interval}    Kiểm tra đơn hàng có trong DS Trả hàng hoàn tiền - type đã xử lý - wait success    ${order_sn}
+
+Kiểm tra đơn hàng có trong DS Trả hàng hoàn tiền - type đã xử lý - wait success
+    [Arguments]    ${order_sn}
+    ${response}     Lấy tất cả đơn hàng trong DS Trả hàng hoàn tiền - type đã xử lý
     should contain    ${response.text}      ${order_sn}
 
 Kiểm tra đơn hàng có trong DS Đã xử lý
