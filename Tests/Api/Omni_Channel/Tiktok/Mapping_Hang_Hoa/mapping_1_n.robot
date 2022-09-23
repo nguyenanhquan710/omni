@@ -31,11 +31,8 @@ ${ten_nhom}           auto_test
     ...    8. Kiểm tra đồng bộ tồn9. Kiểm tra LSTT
     ...    EXPECT: Thêm liên kết thành công    + lưu lại log thêm mới liên kết + lưu lại log đồng bộ tồn của 4 sản phẩm
     
-    [Tags]      KOL-11160    tiktok    smoke   live    dev       api     mapping
+#    [Tags]      KOL-11160    tiktok    smoke   live    dev       api     mapping
 
-
-hdjdsk
-    Lấy thông tin liên kết kênh bán tại danh mục hàng hóa     11132tiktokMAP
 *** Keywords ***
 Login qua API
     Get BearerToken as suite variable    admin
