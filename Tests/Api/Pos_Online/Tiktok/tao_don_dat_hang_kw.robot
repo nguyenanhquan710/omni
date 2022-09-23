@@ -56,15 +56,15 @@ Tạo đơn đặt hàng Tiktok
     Call webhook tiktok         ${order_id}         ${tiktok_shop}
     set test variable           ${order_id}         ${order_id}
 
-Kiểm tra đơn hàng trong DS chưa xử lý
+Kiểm tra đơn hàng tiktok trong DS chưa xử lý
     [Arguments]     ${order_id}
     wait until keyword succeeds      ${retry}x    ${retry_interval}     Tìm đơn đặt hàng theo tab       ${order_id}     unprocessed
 
-Kiểm tra đơn hàng trong DS đã xử lý
+Kiểm tra đơn hàng tiktok trong DS đã xử lý
     [Arguments]     ${order_id}
     wait until keyword succeeds      ${retry}x    ${retry_interval}     Tìm đơn đặt hàng theo tab       ${order_id}     processed
 
 Kiểm tra đơn hàng không ở trạng thái chưa sẵn sàng giao
     [Arguments]     ${order_id}
-    ${check}    run keyword and return status     Tìm đơn đặt hàng theo tab                       ${order_id}     unprocesse       dorder_process=1
+    ${check}    run keyword and return status     Tìm đơn đặt hàng theo tab                       ${order_id}     unprocessed   order_process=1
     should be equal as strings     ${check}       False
