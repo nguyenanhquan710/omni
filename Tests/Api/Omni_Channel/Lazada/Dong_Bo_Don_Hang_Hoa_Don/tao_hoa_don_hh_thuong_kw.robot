@@ -51,6 +51,28 @@ Tạo đơn đặt hàng trên sàn Lazada
     set test variable    ${ma_dh}         ${get_oder_id}
     log to console       check mã đơn hàng ${ma_dh_kv}
 
+Tạo đơn đặt hàng trên sàn Lazada có VoucherSeller
+    [Arguments]    ${list_sku_san_pham}    ${oder_status}   ${VoucherSeller}
+    ${info}     Tạo đơn đặt hàng Lazada qua API     ${list_sku_san_pham}    ${oder_status}    Việt Nam    0        ${VoucherSeller}
+    ${order_number}     get from dictionary    ${info}     ma_dh_lazada
+    ${ten_kh}               get from dictionary    ${info}     ten_kh
+    ${dien_thoai}           get from dictionary    ${info}     dien_thoai
+    ${dia_chi}              get from dictionary    ${info}     dia_chi
+    ${phuong_xa}            get from dictionary    ${info}     phuong_xa
+    ${get_oder_id}    Get order id by order number thr API    ${order_number}
+    ${ma_dh_kv}   Set Variable    DHLZD_${get_oder_id}
+    ${ma_hoa_don_kv}   Set Variable    HDLZD_${get_oder_id}.1
+    set test variable    ${ma_dh_kv}     ${ma_dh_kv}
+    set test variable    ${dien_thoai}   ${dien_thoai}
+    set test variable    ${dia_chi}      ${dia_chi}
+    set test variable    ${phuong_xa}    ${phuong_xa}
+    set test variable    ${ma_hd_kv}     ${ma_hoa_don_kv}
+    set test variable    ${ten_kh}       ${ten_kh}
+    set test variable    ${order_number}    ${order_number}
+    ${ma_dh}             convert to string    ${get_oder_id}
+    set test variable    ${ma_dh}         ${ma_dh}
+    log to console       check mã đơn hàng ${ma_dh_kv}
+
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
     ${retry}    evaluate    ${retry}+1
