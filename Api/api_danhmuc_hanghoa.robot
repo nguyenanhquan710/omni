@@ -29,6 +29,19 @@ ${endpoint_ngung_kd}    /products/{0}/activeproduct
 ${endpoint_onhandbybranch}    /products/{0}/onhandbybranch?kvuniqueparam=2020    #product id
 
 *** Keywords ***
+
+Lấy thông tin liên kết kênh bán tại danh mục hàng hóa
+    [Arguments]     ${ma_hh_kv}
+    ${product_id}    get product id     ${ma_hh_kv}
+    ${path}    set variable     /omnichannel/product-channel-by-kv-product-ids?KvProductIds=${product_id}
+    ${headers}=    Create Dictionary    branchid=${BRANCH_ID}       retailer=${RETAILER_NAME}     Authorization=${bearertoken}    Content-Type=application/json;
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    Get Request    lolo     ${path}      headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.text}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200
+
 Get list base price - cost - onhand - gia tri quy doi frm API
     [Arguments]    ${list_products}
     [Timeout]    5 minute
@@ -2587,3 +2600,4 @@ Lấy giá hàng hóa trên KV
     ${resp}    Get product kv Info thr API     ${ma_hh_kv}
     ${gia_sp_kv}    get value from json    ${resp.json()}     $..Data[?(@.Code=="${ma_hh_kv}")].BasePrice
     set test variable    ${gia_sp_kv}   ${gia_sp_kv}[0]
+

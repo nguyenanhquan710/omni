@@ -251,6 +251,7 @@ Lấy item id của sản phẩm
 
 Login qua API
     Get BearerToken as suite variable    admin
+    Lấy access token của sàn     sendo
     ${channel_id}   Get Sendo channel id thr API    ${sendo_shop}
     set suite variable    ${channel_id}     ${channel_id}
 

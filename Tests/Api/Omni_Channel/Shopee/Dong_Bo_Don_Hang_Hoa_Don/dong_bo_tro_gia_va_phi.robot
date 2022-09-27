@@ -11,6 +11,20 @@ ${SUITE_DOCUMENTATION}      ...    Key: 1, Value: "Chờ xử lý"              
                             ...    Key: 2, Value: "Đang giao hàng"                      Key: 12, Value: "Chờ chuyển hoàn lại"
                             ...    Key: 10, Value: "Chờ giao lại"                       Key: 5, Value: "Đã chuyển hoàn"
 *** Test Cases ***
+[Shopee] Tạo đơn hàng với phí vận chuyển thực tế + phí vận chuyển người mua trả = 0
+    [Documentation]
+    Lấy thông tin cấu hình thiết lập                                shopee
+    Bật/Tắt đồng bộ đơn hàng                                        shopee
+    Tạo biến hàng hóa sàn và KV                                     SP00909146887hsyk                    3747Shopee33trogia    KOL-3747 Đồng bộ trợ giá shopee sinh
+    Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
+    Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
+    Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           87000
+    Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}         ${ten_hh_KV}
+    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                      ${sku_hh_san}    ${ma_hh_KV}
+    Tạo đơn đặt hàng có phí sàn thu shopee                                ${shopee_shop}      ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
+                                                                    ...    service_fee=2000    seller_transaction_fee=2000     commission_fee=2000    final_shipping_fee=6200    buyer_paid_shipping_fee=6200
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
+
 [Shopee] Đồng bộ trợ giá shopee hoàn lại khi trả hàng
     [Tags]    omni       KOL-3747      api    shopee    system    dev   price    order
     Kiểm tra thu khác đã được tạo                                   THSPE_60589      Trợ giá Shopee
