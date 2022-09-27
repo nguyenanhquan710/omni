@@ -33,9 +33,6 @@ ${ten_nhom}           auto_test
     ...    EXPECT: Thêm liên kết thành công    + lưu lại log thêm mới liên kết + lưu lại log đồng bộ tồn của 4 sản phẩm
     
 #    [Tags]      KOL-11160    tiktok    smoke   live    dev       api     mapping
-jsjkskkd
-    lấy thông tin cấu hình thiết lập                                                tiktok
-    Bật đồng bộ tồn                                                                 tiktok             distribute_multimapping=True
 *** Keywords ***
 Login qua API
     Get BearerToken as suite variable    admin
