@@ -19,13 +19,16 @@ ${endpoint_delete_mapping}                          /omnichannel/deleteProductMa
 *** Keywords ***
 Xóa mapping hàng hóa trên sàn tiktok
     [Documentation]     CHÚ Ý SAU kyeword này sẽ tắt tự động mapping hh, vì không tắt mapping hh không xóa được mapping hh nếu trừng SKU
-    [Arguments]     ${input_tiktok}     ${ma_Sku_sp_san}
+    ...    để xóa mapping 1-n nên truyền item id của sp thêm vào arguments vì đối với sp trùng sku trên sàn rất khó để xóa đúng sp cần xóa liên kết
+    [Arguments]     ${input_tiktok}     ${ma_Sku_sp_san}    ${item_id}=no
+    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     Lấy thông tin cấu hình thiết lập                                lazada
     Tùy chỉnh đồng bộ mapping hàng hóa                              lazada              auto_mapping_product=${False}
     ${get_channel_id}   Get tiktok channel id thr API                     ${input_tiktok}
     ${resp}    API GET thông tin hàng hóa trên sàn tiktok             ${input_tiktok}      ${ma_Sku_sp_san}    #thay bằng tên HH nếu mapping trùng sku 1- n
     ${get_product_kv_id}    get value from json     ${resp.json()}    $.Data..KvProductId
-    ${get_item_id}    get value from json     ${resp.json()}    $.Data..ItemId
+    ${get_item_id_1}    get value from json     ${resp.json()}    $.Data..ItemId
+    ${get_item_id}    set variable if     '${item_id}'!='no'    ${get_item_id_1}    ${item_id}
     ${data_str}    Set Variable     {"ChannelId":${get_channel_id},"KvProductId":${get_product_kv_id}[0],"ChannelProductId":"${get_item_id}[0]"}
     Log    ${data_str}
     ${headers}=    Create Dictionary    branchid=${BRANCH_ID}       retailer=${RETAILER_NAME}     Authorization=${bearertoken}    Content-Type=application/json;
@@ -62,6 +65,7 @@ Get item sku tiktok by kv product sku
 
 Delete product mapping Tiktok thr API
    [Arguments]     ${input_tiktok}     ${ma_Sku_sp_san}    ${ma_sp_KV}
+   ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     ${get_item_id}     ${get_map_id}       Get map id, item id in Tiktok by product code thr API     ${input_tiktok}    ${ma_Sku_sp_san}
     ${get_channel_id}   Get tiktok channel id thr API                     ${input_tiktok}
     ${get_product_id}   Get product id thr API                            ${ma_sp_KV}
@@ -94,6 +98,7 @@ Get ParentItemId in Tiktok by product code thr API           #${input_product}= 
 
 API GET thông tin hàng hóa trên sàn tiktok
     [Arguments]        ${input_tiktok}    ${item_sku}=no
+    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     ${get_channel_id}    Get tiktok channel id thr API              ${input_tiktok}
     ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
     ${path1}        catenate    /omnichannel/getproductbychannelid?ChannelId=${get_channel_id}&BranchId=${BRANCH_ID}&channelType=5&%24skip=0
@@ -108,6 +113,7 @@ API GET thông tin hàng hóa trên sàn tiktok
 API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok
     [Documentation]    ADD mapping hàng hóa tại danh sách hàng liên kết
     [Arguments]         ${input_tiktok}     ${ma_Sku_sp_san}     ${ma_hh_KV}
+    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     ${get_item_id}     ${get_map_id}     Get map id, item id in Tiktok by product code thr API     ${input_tiktok}    ${ma_Sku_sp_san}
     ${get_channel_id}   Get tiktok channel id thr API                     ${input_tiktok}
     ${response}         API GET thông tin hàng hóa trên sàn tiktok        ${input_tiktok}

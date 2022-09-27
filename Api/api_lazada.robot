@@ -90,6 +90,7 @@ Get id and item id in Lazada by item name kv thr API
 
 Mapping product with Lazada thr API
     [Arguments]   ${input_shop_lzd}    ${input_ma_hh_lzd}   ${input_product}   ${item_sku}  ${input_product_name}=default
+    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     ${get_item_id}  ${get_map_id}   ${get_parent_id}      Get id and item id in Lazada by item name kv thr API      ${input_shop_lzd}    ${input_ma_hh_lzd}
     ${get_channel_id}   Get lazada channel id thr API      ${input_shop_lzd}
     ${get_product_id}   Get product id thr API    ${input_product}
@@ -364,6 +365,7 @@ Create list audit trail for map product Lazada
 
 Delete product mapping Lazada thr API
     [Arguments]     ${input_shop_lazada}     ${input_product}
+    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     ${get_item_id}      Get item id in Lazada by product SKU code thr API      ${input_shop_lazada}    ${input_product}
     ${get_channel_id}       Get lazada channel id thr API    ${input_shop_lazada}
     ${get_product_id}   Get product id thr API    ${input_product}
@@ -379,6 +381,7 @@ Delete product mapping Lazada thr API
 
 Delete product mapping Lazada
     [Arguments]     ${input_shop_lazada}     ${input_product}    ${item_id}
+    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     ${get_channel_id}       Get lazada channel id thr API    ${input_shop_lazada}
     ${get_product_id}   Get product id thr API    ${input_product}
     ${data_str}    Set Variable     {"ChannelId":${get_channel_id},"KvProductId":${get_product_id},"ChannelProductId":${item_id}}
@@ -408,6 +411,7 @@ Check status order and status delivery Lazada
 
 Get item information via lazada api
     [Arguments]      ${item_id}      ${seller_sku}
+    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     ${timestamp}     get milli timestamp
     ${path}          catenate    /product/item/get
     ${param}         catenate    access_token=${lazada_access_token}&app_key=${lazada_app_key}&item_id=${item_id}&seller_sku=${seller_sku}&sign_method=${lazada_sign_method}&timestamp=${timestamp}
@@ -421,6 +425,7 @@ Get item information via lazada api
 
 API GET thông tin hàng hóa trên sàn Lazada
     [Arguments]     ${lazada_shop}     ${sku_sp_san}      # có thể truyền tên HH hoặc mã ID sản phẩm
+    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     ${ChannelId}     get lazada channel id thr api     ${lazada_shop}
     ${headers}     Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;      retailer=${RETAILER_NAME}   branchid=${BRANCH_ID}
     ${path}          catenate    /omnichannel/getproductbychannelid?ChannelId=${ChannelId}&BranchId=${BRANCH_ID}&channelType=1&%24top=20&%24skip=0&ItemSku=${sku_sp_san}
@@ -433,6 +438,7 @@ API GET thông tin hàng hóa trên sàn Lazada
 API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada
     [Documentation]     Mapping hàng hóa trên popup danh sách hàng liên kết
     [Arguments]     ${ma_Sku_sp_san}      ${ma_hh_KV}
+    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     ${ChannelId}     get lazada channel id thr api     ${lazada_shop}
     ${get_item_id}    ${get_map_id}    Get id and item id in Lazada by item sku thr API    ${lazada_shop}    ${ma_Sku_sp_san}
     run keyword if     '${get_item_id}'=='0'    FAIL     check lại ${ma_Sku_sp_san}, có thể mã kiểm tra không tồn tại
@@ -461,6 +467,7 @@ API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada
 Xóa mapping HH Lazada bằng sản phẩm trên sàn
     [Documentation]     CHÚ Ý SAU kyeword này sẽ tắt tự động mapping hh, vì không tắt mapping hh không xóa được mapping hh nếu trừng SKU
     [Arguments]     ${input_shop_lzd}     ${ma_Sku_sp_san}
+    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     Lấy thông tin cấu hình thiết lập                                lazada
     Tùy chỉnh đồng bộ mapping hàng hóa                              lazada              auto_mapping_product=${False}
     ${get_channel_id}   get lazada channel id thr api      ${input_shop_lzd}

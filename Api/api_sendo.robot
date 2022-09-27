@@ -14,6 +14,7 @@ ${endpoint_delete_mapping}    /omnichannel/deleteProductMapping?kvuniqueparam=20
 *** Keywords ***
 Lấy thông tin tồn kho của sp trên sàn Sendo
     [Arguments]     ${item_sku}
+    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     ${resp1}    API GET thông tin hàng hóa trên sàn Sendo           ${sendo_shop}    ${item_sku}
     ${parent_item_id}    get value from json     ${resp1.json()}    $.Data..ParentItemId
     ${item_id}     get value from json     ${resp1.json()}     $.Data..ItemId
@@ -25,6 +26,7 @@ Lấy thông tin tồn kho của sp trên sàn Sendo
 API Mapping hàng hóa trên sàn với sản phẩm KV sàn Sendo
     [Documentation]     Mapping hàng hóa trên popup danh sách hàng liên kết
     [Arguments]     ${ma_Sku_sp_san}      ${ma_hh_KV}
+    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     ${ChannelId}     get sendo channel id thr api     ${sendo_shop}
     ${get_map_id}   ${get_item_id}    ${get_parent_item_id}    Get map id, item id, parent item id in Sendo by item sku thr API    ${sendo_shop}    ${ma_Sku_sp_san}
     run keyword if     '${get_item_id}'=='0'    FAIL     check lại ${ma_Sku_sp_san}, có thể mã kiểm tra không tồn tại
@@ -48,6 +50,7 @@ API Mapping hàng hóa trên sàn với sản phẩm KV sàn Sendo
 
 API GET thông tin hàng hóa trên sàn Sendo
     [Arguments]     ${sendo_shop}     ${sku_sp_san}      # có thể truyền tên HH hoặc mã ID sản phẩm
+    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     ${ChannelId}     get sendo channel id thr api         ${sendo_shop}
     ${headers}     Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;       retailer=${RETAILER_NAME}   branchid=${BRANCH_ID}
     ${path}          catenate    /omnichannel/getproductbychannelid?ChannelId=${ChannelId}&BranchId=${BRANCH_ID}&channelType=1&%24top=20&%24skip=0&ItemSku=${sku_sp_san}
@@ -60,6 +63,7 @@ API GET thông tin hàng hóa trên sàn Sendo
 Xóa mapping HH Sendo bằng sản phẩm trên sàn
     [Documentation]     CHÚ Ý SAU kyeword này sẽ tắt tự động mapping hh, vì không tắt mapping hh không xóa được mapping hh nếu trừng SKU
     [Arguments]     ${input_shop_sendo}     ${ma_Sku_sp_san}
+    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     Lấy thông tin cấu hình thiết lập                                sendo
     Tùy chỉnh đồng bộ mapping hàng hóa                              sendo              auto_mapping_product=${False}
     ${get_map_id}   ${get_item_id}    ${get_parent_item_id}    Get map id, item id, parent item id in Sendo by item sku thr API    ${input_shop_sendo}    ${ma_Sku_sp_san}
@@ -138,6 +142,7 @@ Get list item id by list product code in Sendo thr API
 
 Mapping product with Sendo thr API
     [Arguments]   ${input_sendo}    ${input_ma_hh_sendo}   ${input_product}
+    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     ${get_map_id}  ${get_item_id}   ${get_parent_item_id}     Get map id, item id, parent item id in Sendo by item sku thr API     ${input_sendo}    ${input_ma_hh_sendo}
     ${get_sendo_channel_id}      ${get_identitykey_id}     Get Sendo channel id and identitykey id thr API    ${input_sendo}
     ${get_product_id}   Get product id thr API    ${input_product}
@@ -163,6 +168,7 @@ Get kv product id, item id by sendo sku thr API
 
 Delete product mapping Sendo thr API
     [Arguments]     ${input_sendo}     ${sendo_product_sku}
+    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     Lấy thông tin cấu hình thiết lập                                sendo
     Tùy chỉnh đồng bộ mapping hàng hóa                              sendo              auto_mapping_product=${False}
     ${get_kv_product_id}         ${get_item_id}            Get kv product id, item id by sendo sku thr API     ${input_sendo}    ${sendo_product_sku}

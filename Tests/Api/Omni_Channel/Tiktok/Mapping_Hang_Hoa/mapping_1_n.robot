@@ -16,14 +16,15 @@ ${ten_nhom}           auto_test
     [Documentation]   Thêm mới hàng hóa A ở KV trùng SKU SP B0, B1, B2 trên sàn tiktok  => TỰ ĐỘNG LIÊN KẾT SP B0, B1, B2 TRÊN SÀN VỚI SP A TRÊN KV
     [Tags]      KOL-11132    tiktok    smoke   live    dev       api     mapping
     [Setup]     run keyword and ignore error                        delete product thr api              11132tiktokMAP
-    Tạo biến hàng hóa cho ba sp trùng sku và sp KV                  11132tiktokMAP       11132tiktokMAP     11132titok maping hh 1 - N khi thêm hh
-    Kiểm tra chưa có liên kết hh đối với sp trên sàn                ${ten_hh_san_1}    ${ten_hh_san_2}    #${ten_hh_san_3}
+    lấy thông tin cấu hình thiết lập                                                tiktok
+    Bật đồng bộ tồn                                                                 tiktok             distribute_multimapping=True
+    Tạo biến hàng hóa cho sp trùng sku và sp KV                  11132tiktokMAP       11132tiktokMAP     11132titok maping hh 1 - N khi thêm hh
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                ${sku_hh_san}
     Lấy thông tin cấu hình thiết lập                                tiktok
     Tùy chỉnh đồng bộ mapping hàng hóa                              tiktok             auto_mapping_product=${True}
-#    Xoá hàng hoá KV qua API                                         ${ma_hh_kv}
     Tạo hàng hoá KV trên trang Danh mục qua API                     ${ma_hh_kv}     ${ten_hh_kv}    ${ten_nhom}     10000      5000      100
-    Check liên kết 1 - N giữa SP sàn và KV                          ${ma_hh_kv}   ${ten_hh_san_1}    ${ten_hh_san_2}
-    Check liên kết 1 - n tại thông tin liên kết kênh bán tại danh mục hàng hóa         ${ma_hh_kv}    "ProductName":"${ten_hh_san_1}"    "ProductName":"${ten_hh_san_2}"
+    Check liên kết 1 - N giữa SP sàn và KV                          ${ma_hh_kv}   ${ten_hh_san_0}    ${ten_hh_san_1}    ${ten_hh_san_2}
+    Check liên kết 1 - n tại thông tin liên kết kênh bán tại danh mục hàng hóa         ${ma_hh_kv}    "ProductName":"${ten_hh_san_1}"    "ProductName":"${ten_hh_san_2}"     "ProductName":"${ten_hh_san_0}"
 
 [Tiktok] Kiểm tra case thêm nhiều liên kết
     [Documentation]  1. Tại DMHH: Chọn mã hàng 98765     2. Chọn tab Liên kết kênh bán     3. Mở popup "Liên kết hàng lên sàn"
@@ -32,7 +33,9 @@ ${ten_nhom}           auto_test
     ...    EXPECT: Thêm liên kết thành công    + lưu lại log thêm mới liên kết + lưu lại log đồng bộ tồn của 4 sản phẩm
     
 #    [Tags]      KOL-11160    tiktok    smoke   live    dev       api     mapping
-
+jsjkskkd
+    lấy thông tin cấu hình thiết lập                                                tiktok
+    Bật đồng bộ tồn                                                                 tiktok             distribute_multimapping=True
 *** Keywords ***
 Login qua API
     Get BearerToken as suite variable    admin

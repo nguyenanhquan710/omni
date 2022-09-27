@@ -460,6 +460,7 @@ Get list item id by list product code in Shopee thr API
 
 Mapping product with shopee thr API
     [Arguments]   ${input_shopee}    ${input_ma_hh_shopee}   ${input_product}
+    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     ${get_map_id}  ${get_item_id}   ${get_parent_item_id}    Get map id, item id, parent item id in Shopee by item sku thr API     ${input_shopee}    ${input_ma_hh_shopee}
     ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
     ${get_product_id}   Get product id thr API    ${input_product}
@@ -476,6 +477,7 @@ Mapping product with shopee thr API
 
 Delete product mapping Shopee thr API
     [Arguments]     ${input_shopee}     ${shopee_product_sku}
+    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     Lấy thông tin cấu hình thiết lập                                shopee
     Tùy chỉnh đồng bộ mapping hàng hóa                              shopee              auto_mapping_product=${False}
     ${get_kv_product_id}          ${get_item_id}     Get kv product id, item id by shopee sku thr API     ${input_shopee}    ${shopee_product_sku}
@@ -722,6 +724,7 @@ Get item information via shopee api
 
 API GET thông tin hàng hóa trên sàn Shopee
     [Arguments]     ${shopee_shop}     ${sku_sp_san}      # có thể truyền tên HH hoặc mã ID sản phẩm
+    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     ${ChannelId}     get shopee channel id and identitykey id thr api     ${shopee_shop}
     ${ChannelId}    set variable     ${ChannelId}[0]
     ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
@@ -735,6 +738,7 @@ API GET thông tin hàng hóa trên sàn Shopee
 API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee
     [Documentation]    ADD mapping hàng hóa tại danh sách hàng liên kết
     [Arguments]     ${ma_Sku_sp_san}      ${ma_hh_KV}
+    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     ${ChannelId}     get shopee channel id and identitykey id thr api     ${shopee_shop}
     ${ChannelId}    set variable     ${ChannelId}[0]
     ${get_map_id}   ${get_item_id}    ${get_parent_item_id}    Get map id, item id, parent item id in Shopee by item sku thr API    ${shopee_shop}    ${ma_Sku_sp_san}
@@ -760,6 +764,7 @@ API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee
 Xóa mapping HH Shopee bằng sản phẩm trên sàn
     [Documentation]     CHÚ Ý SAU kyeword này sẽ tắt tự động mapping hh, vì không tắt mapping hh không xóa được mapping hh nếu trừng SKU
     [Arguments]     ${shopee_shop}     ${ma_Sku_sp_san}
+    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     Lấy thông tin cấu hình thiết lập                                shopee
     Tùy chỉnh đồng bộ mapping hàng hóa                              shopee              auto_mapping_product=${False}
     ${ChannelId}     get shopee channel id and identitykey id thr api     ${shopee_shop}
@@ -780,6 +785,7 @@ Xóa mapping HH Shopee bằng sản phẩm trên sàn
 Chọn bảng giá đồng bộ theo chi nhánh shopee
     [Documentation]
     [Arguments]     ${shopee_shop}    ${ten_chi_nhanh}     ${ten_bang_gia}
+    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     ${ChannelId}     get shopee channel id and identitykey id thr api     ${shopee_shop}
     ${branch_id}    get branchid by branchname    ${ten_chi_nhanh}
     ${}

@@ -208,6 +208,7 @@ Update status delivery in Tiki order
 
 Mapping product with tiki thr API
     [Arguments]   ${input_shop_tiki}    ${input_ma_hh_tiki}   ${input_product}
+    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     ${get_item_id}  ${get_map_id}   Get id and item id in Tiki by item sku thr API        ${input_shop_tiki}    ${input_ma_hh_tiki}
     ${get_channel_id}   Get tiki channel id thr API      ${input_shop_tiki}
     ${get_product_id}   Get product id thr API    ${input_product}
@@ -317,6 +318,7 @@ Get item information via tiki api
 
 API Mapping hàng hóa tại tab liên kết kênh bán Tiki
     [Arguments]     ${ma_hh_KV}    ${item_sku_tiki}
+    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     ${get_item_id}    ${get_map_id}    Get id and item id in Tiki by item sku thr API    ${tiki_shop}    ${item_sku_tiki}
     ${tiki_pr_inf}    Get item information via tiki api    ${get_item_id}
     ${tiki_pr_name}    get value from json     ${tiki_pr_inf.json()}    $.name
@@ -338,6 +340,7 @@ API Mapping hàng hóa tại tab liên kết kênh bán Tiki
 Xóa mapping HH Tiki bằng sản phẩm trên sàn
     [Documentation]     CHÚ Ý SAU kyeword này sẽ tắt tự động mapping hh, vì không tắt mapping hh không xóa được mapping hh nếu trừng SKU
     [Arguments]     ${input_shop_tiki}     ${tiki_pr_sku}
+    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     Lấy thông tin cấu hình thiết lập                                tiki
     Tùy chỉnh đồng bộ mapping hàng hóa                              tiki              auto_mapping_product=${False}
     ${get_item_id}      Get item id in Tiki by product SKU in tiki shop thr API      ${input_shop_tiki}    ${tiki_pr_sku}
@@ -357,7 +360,7 @@ Xóa mapping HH Tiki bằng sản phẩm trên sàn
 API GET thông tin hàng hóa trên sàn Tiki
     [Documentation]     ${channel_id} lấy tại suite setup qua keyword Login qua API
     [Arguments]     ${input_shop_tiki}     ${tiki_pr_sku}
-#    ${get_channel_id}   Get tiki channel id thr API      ${input_shop_tiki}
+    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;   retailer=${RETAILER_NAME}   branchid=${BRANCH_ID}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${endpoint_get_inf}    set variable     /omnichannel/getproductbychannelid?ChannelId=${channel_id}&BranchId=${BRANCH_ID}&channelType=3&%24top=20&%24skip=0&ItemSku=${tiki_pr_sku}
@@ -372,6 +375,7 @@ API GET thông tin hàng hóa trên sàn Tiki
 API Mapping hàng hóa trên sàn với sản phẩm KV sàn Tiki
     [Documentation]     Mapping hàng hóa trên popup danh sách hàng liên kết
     [Arguments]     ${ma_Sku_sp_san}      ${ma_hh_KV}
+    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     ${ChannelId}     get tiki channel id thr api     ${tiki_shop}
     ${get_item_id}    ${get_map_id}    Get id and item id in Tiki by item sku thr API      ${tiki_shop}    ${ma_Sku_sp_san}
     run keyword if     '${get_item_id}'=='0'    FAIL     check lại ${ma_Sku_sp_san}, có thể mã kiểm tra không tồn tại
