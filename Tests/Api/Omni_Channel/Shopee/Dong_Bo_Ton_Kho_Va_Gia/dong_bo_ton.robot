@@ -48,6 +48,8 @@ ${id_bang_gia_chung}            0
 [Shopee] Đồng bộ tồn trên shopee với hàng hóa có liên kết với nhiều hàng hóa trên sàn
     [Documentation]     Mapping hh 1n, với 1 hhkv với 3hh trên sàn
     [Tags]    KOL-7693    shopee    system    live   dev     api    inventory
+    lấy thông tin cấu hình thiết lập                                                    shopee
+    Bật đồng bộ tồn                                                                     shopee          distribute_multimapping=True
     Kiểm tra hàng hóa KV đã được tạo                                                ${sku_sp_san_kv_7693}        ${ten_sp_KV_7693}
     Lấy thông tin cấu hình thiết lập                                                shopee
     Bật đồng bộ tồn                                                                 shopee
@@ -62,6 +64,8 @@ ${id_bang_gia_chung}            0
             ...         2: DS liên kết =>  Thêm mới liên kết hàng hóa  SP01 với hàng hóa SP02 trên sàn,    3: Kiểm tra đồng bộ tồn kho lên sàn
             ...         EXPECT: Chia tồn theo thứ tự từ trên xuống dưới trong DS liên kết, Đồng bộ tồn kho lên sàn cho các hàng hóa : SP01:2, SP02:2-Lịch sử thao tác đồng bộ
     [Tags]     KOL-10181    shopee    system    live   dev     api    inventory
+    lấy thông tin cấu hình thiết lập                                                shopee
+    Bật đồng bộ tồn                                                                 shopee             distribute_multimapping=True
     Kiểm tra hàng hóa KV đã được tạo                                                ${sku_sp_01_san_10181}       Kiểm tra đồng bộ tồn kho Shopee 1-n 789
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                  ${sku_sp_01_san_10181}       ${sku_sp_01_san_10181}
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                                ${sku_sp_02_san_10181}
@@ -78,6 +82,8 @@ ${id_bang_gia_chung}            0
                 ...     EXPECT: Chia lại tồn kho, Lịch sử thao tác đồng bộ
     [Tags]    KOL-10180    shopee    system    live   dev     api    inventory
     #do độ phức tạp khi liên kết 1 -n nên chỉ mapping và tính đồng bộ tồn với 2 hh trên sàn - 1 hh KV
+    lấy thông tin cấu hình thiết lập                                                    shopee
+    Bật đồng bộ tồn                                                                     shopee            distribute_multimapping=True
     Kiểm tra hàng hóa KV đã được tạo                                                    shopee10180inven147             đồng bộ tồn shopee bằng xóa HH 78
     Thay đổi tồn của sản phẩm                                                           shopee10180inven147             88
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                      inventory10180as                shopee10180inven147
@@ -200,7 +206,6 @@ ${id_bang_gia_chung}            0
     Kiểm tra Lịch sử đồng bộ        Đồng bộ thông tin giá bán hàng hóa: Shopee shop: ${shopee_shop}, Bảng giá bán: - ${ma_hh_KV} thành công: Giá bán: ${gia_moi_kv}
     Kiểm tra không đồng bộ tồn KV lên sàn                   ${ma_hh_KV}             ${sku_hh_san}    branch_name=Chi nhánh A
     Kiểm tra đồng bộ giá trên Shopee thông qua API                                  ${sku_hh_san}       ${gia_moi}
-    
 *** Keywords ***
 Kiểm tra hàng hóa đã tự động mapping qua API
     [Arguments]    ${sku_sp_san}     ${ma_hh_kv}

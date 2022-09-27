@@ -11,9 +11,11 @@ Suite Setup  Login qua API
 @{ten_sp_kv}                    AUTOinventoryCaseTIKTOK
 @{ma_Sku_sp_san}                AUTOinventoryCase
 
-@{ma_sp_kv_2}                   ANNT2001
+@{ma_Sku_sp_san_2}              ANNT2001
+@{ma_sp_kv_2}                   AUTOorderTIKTOK
 @{ten_sp_kv_2}                  AUTOorderTIKTOK
-@{ma_Sku_sp_san_2}              AUTOorderTIKTOK
+@{ma_sp_kv_2_lodate}            AUTOorderlodateTIKTOK
+@{ten_sp_kv_2_lodate}           AUTOorderlodateTIKTOK
 
 *** Test Cases ***
 [Tiktok] Check đồng bộ đặt hàng với trạng thái UNPAID
@@ -58,7 +60,7 @@ Suite Setup  Login qua API
      Call webhook tiktok                                        ${order_id}          ${tiktok_shop}
      Chờ đến khi hóa đơn tạo thành công                         ${ma_hd_kv}
      Kiểm tra trạng thái đơn hàng                               ${ma_dh_kv}          3
-     Kiểm tra trạng thái hóa đơn                                ${ma_hd_kv}          Chờ xử lý
+     Kiểm tra trạng thái hóa đơn                                ${ma_hd_kv}          Đang xử lý             Chờ xử lý
 
 [Tiktok] Check đồng bộ hóa đơn -vận đơn khi đơn chuyển từ trạng thái awaiting_collection sang Cancelled
      [Tags]    KOL-7716    tiktok    dev   system   api   order
@@ -91,7 +93,7 @@ Suite Setup  Login qua API
      Chờ đến khi hóa đơn thay đổi trạng thái                    ${ma_hd_kv}          Đang xử lý             Đang giao hàng
 
 [Tiktok] Check đồng bộ hóa đơn khi đơn chuyển trạng thái từ in_transit sang cancelled
-     [Tags]    KOL-7718    tiktok    dev   system   api   order
+#     [Tags]    KOL-7718    tiktok    dev   system   api   order
      Lấy thông tin cấu hình thiết lập                           tiktok
      Bật/Tắt đồng bộ đơn hàng                                   tiktok
      Kiểm tra hàng hóa KV đã được tạo                           ${ma_sp_kv[0]}       ${ten_sp_kv[0]}
@@ -131,6 +133,29 @@ Suite Setup  Login qua API
      Tạo đơn đặt hàng tiktok                                    ${ma_Sku_sp_san_2}   ${tiktok_shop}
      Kiểm tra đơn hàng trong danh sách lỗi                      ${ma_dh_kv}
 
+[Tiktok] Check đồng bộ dặt hàng lỗi
+     [Tags]    KOL-7730    tiktok    dev   system   api   order
+     Lấy thông tin cấu hình thiết lập                           tiktok
+     Bật/Tắt đồng bộ đơn hàng                                   tiktok
+     Kiểm tra hàng hóa lodate KV đã được tạo                    ${ma_sp_kv_2_lodate[0]}     ${ten_sp_kv_2_lodate[0]}
+     Xóa mapping hàng hóa tiktok                                ${tiktok_shop}       ${ma_Sku_sp_san_2[0]}    ${ma_sp_kv_2_lodate[0]}
+     Tạo đơn đặt hàng tiktok                                    ${ma_Sku_sp_san_2}   ${tiktok_shop}
+     Kiểm tra đơn hàng trong danh sách lỗi                      ${ma_dh_kv}
+
+[Tiktok] Check luồng retry đơn lỗi
+     [Tags]    KOL-7731    tiktok    dev   system   api   order
+     Lấy thông tin cấu hình thiết lập                           tiktok
+     Bật/Tắt đồng bộ đơn hàng                                   tiktok
+     Kiểm tra hàng hóa KV đã được tạo                           ${ma_sp_kv_2[0]}     ${ten_sp_kv_2[0]}
+     Thay đổi tồn của sản phẩm                                  ${ma_sp_kv_2[0]}     0
+     Xóa mapping hàng hóa tiktok                                ${tiktok_shop}       ${ma_Sku_sp_san_2[0]}    ${ma_sp_kv_2[0]}
+     Tạo đơn đặt hàng tiktok                                    ${ma_Sku_sp_san_2}   ${tiktok_shop}
+     Kiểm tra đơn hàng trong danh sách lỗi                      ${ma_dh_kv}
+     Thay đổi tồn của sản phẩm                                  ${ma_sp_kv_2[0]}     10000
+     Mapping hàng hóa trên sàn                                  ${tiktok_shop}       ${ma_Sku_sp_san_2[0]}    ${ma_sp_kv_2[0]}
+     Đồng bộ lại đơn hàng lỗi                                   ${ma_dh_kv}
+     Chờ đến khi đơn hàng tạo thành công                        ${ma_dh_kv}
+
 *** Keywords ***
 Login qua API
     Get BearerToken as suite variable    admin
@@ -160,7 +185,7 @@ Tạo đơn đặt hàng tiktok
 
 Tạo đơn đặt hàng tiktok với trạng thái UNPAID
     [Arguments]     ${list_sku_san_pham}      ${input_tiktok}
-    ${get_order_id}      Tạo đơn đặt hàng tiktok qua API        ${list_sku_san_pham}    ${input_tiktok}    payment_method=UNPAID
+    ${get_order_id}      Tạo đơn đặt hàng tiktok qua API        ${list_sku_san_pham}    ${input_tiktok}    payment_method=UNPAID    order_status=100
     Tạo order settlements cho đơn tiktok                        ${get_order_id}         ${tiktok_shop}
     Call webhook tiktok                                         ${get_order_id}         ${input_tiktok}
     ${ma_dh_kv}   Catenate    DHTTS_${get_order_id}

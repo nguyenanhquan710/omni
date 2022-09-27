@@ -1,5 +1,6 @@
 *** Settings ***
 Resource           dong_bo_ton_kho_va_gia_kw.robot
+Suite Setup        Login qua API
 Test Setup         Run keywords
                    ...  Check test run condition
                    ...  AND

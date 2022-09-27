@@ -27,62 +27,62 @@ ${suite_documentation}     TIKTOK     Doc link: https://citigo.atlassian.net/wik
     [Documentation]     1. Tạo đơn hàng tiktok  A có trạng thái  111 đồng bộ về tab chưa xử lý     2. click xác nhận đơn
         ...     Đơn hàng A xác nhận thành công mất khỏi tab chưa xử lý chuyển sang tab đã xử lý
             ...     Tại tab đã xử lý lọc theo tên gian hàng, tìm kiếm đơn hàng A sẽ hiển thị đơn A
-    Tạo đơn đặt hàng Tiktok                         ${list_sku_san_pham}
-    Kiểm tra đơn hàng trong DS chưa xử lý           ${order_id}
-    Xác nhận đơn hàng tiktok chưa xử lý trên posonline                      ${order_id}
-    Kiểm tra đơn hàng trong DS đã xử lý             ${order_id}
+    Tạo đơn đặt hàng Tiktok                                     ${list_sku_san_pham}
+    Kiểm tra đơn hàng tiktok trong DS chưa xử lý                ${order_id}
+    Xác nhận đơn hàng tiktok chưa xử lý trên posonline          ${order_id}
+    Kiểm tra đơn hàng tiktok trong DS chưa xử lý                ${order_id}
 
 [Tiktok] Kiểm tra thao tác sẵn sàng giao đơn tiktok
     [Tags]      KOL-11453    tiktok    system    dev   pos-api    order
     [Documentation]     Tạo đơn hàng A trên gian tiktok trạng thái 112 đồng bộ về tab đã xử lý       Tìm kiếm mã đơn tạo ở bước 1        Click btn "sẵn sàng giao" của đơn hàng
     ...    Đánh dấu sẵn sàng giao thành công cho đơn     Lọc theo chưa sẵn sàng giao không hiển thị đơn hàng A     Lọc theo tab đã sẵn sàng giao hiển thị đơn A
     ...     Tại màn hình tổng quan thành quả hôm nay đơn Đơn sẵn sàng giao + 1
-    Tạo đơn đặt hàng Tiktok                         ${list_sku_san_pham}
-    Kiểm tra đơn hàng trong DS chưa xử lý           ${order_id}
-    Cập nhật đơn đặt hàng tiktok qua API            ${list_sku_san_pham}        ${tiktok_shop}       ${order_id}     order_status=112
-    Call webhook tiktok                             ${order_id}                 ${tiktok_shop}
-    Kiểm tra đơn hàng trong DS đã xử lý             ${order_id}
-    Click sẵn sàng giao với một đơn Tiktok          ${order_id}
-    Tìm đơn đặt hàng theo tab                       ${order_id}     processe       order_process=2     # nằm trong tab sẵn sàng giao
-    Kiểm tra đơn hàng không ở trạng thái chưa sẵn sàng giao         ${order_id}
+    Tạo đơn đặt hàng Tiktok                                     ${list_sku_san_pham}
+    Kiểm tra đơn hàng tiktok trong DS chưa xử lý                ${order_id}
+    Cập nhật đơn đặt hàng tiktok qua API                        ${list_sku_san_pham}        ${tiktok_shop}       ${order_id}     order_status=112
+    Call webhook tiktok                                         ${order_id}                 ${tiktok_shop}
+    Kiểm tra đơn hàng tiktok trong DS chưa xử lý                ${order_id}
+    Click sẵn sàng giao với một đơn Tiktok                      ${order_id}
+    Tìm đơn đặt hàng theo tab                                   ${order_id}     processe       order_process=2     # nằm trong tab sẵn sàng giao
+    Kiểm tra đơn hàng không ở trạng thái chưa sẵn sàng giao     ${order_id}
 
 [Tiktok] Kiểm tra đơn hàng ở tab " Đang giao "
     [Documentation]     Tạo đơn đặt hàng tại tab chưa xử lý
     [Tags]     KOL-10369    tiktok    system    dev   pos-api    order
-    Tạo đơn đặt hàng Tiktok                         ${list_sku_san_pham}
-    Kiểm tra đơn hàng trong DS chưa xử lý           ${order_id}
-    Cập nhật đơn đặt hàng tiktok qua API            ${list_sku_san_pham}    ${tiktok_shop}       ${order_id}     order_status=112
-    Call webhook tiktok                             ${order_id}             ${tiktok_shop}
-    Kiểm tra đơn hàng trong DS đã xử lý             ${order_id}
-    Cập nhật đơn đặt hàng tiktok qua API            ${list_sku_san_pham}    ${tiktok_shop}       ${order_id}     order_status=121
-    Call webhook tiktok                             ${order_id}             ${tiktok_shop}
-    Kiểm tra đơn hàng trong DS Đang giao            ${order_id}
+    Tạo đơn đặt hàng Tiktok                                     ${list_sku_san_pham}
+    Kiểm tra đơn hàng tiktok trong DS chưa xử lý                ${order_id}
+    Cập nhật đơn đặt hàng tiktok qua API                        ${list_sku_san_pham}    ${tiktok_shop}       ${order_id}     order_status=112
+    Call webhook tiktok                                         ${order_id}             ${tiktok_shop}
+    Kiểm tra đơn hàng tiktok trong DS chưa xử lý                ${order_id}
+    Cập nhật đơn đặt hàng tiktok qua API                        ${list_sku_san_pham}    ${tiktok_shop}       ${order_id}     order_status=121
+    Call webhook tiktok                                         ${order_id}             ${tiktok_shop}
+    Kiểm tra đơn hàng trong DS Đang giao                        ${order_id}
 
 [Tiktok] Tạo đơn hàng đồng bộ về tab đã xử lý và kiểm tra In phiếu giao hàng
     [Documentation]     Tạo đơn hàng A trên gian tiktok trạng thái 112 đồng bộ về tab đã xử lý       Lọc theo trạng thái chưa in phiếu giao
     ...     Tìm kiếm mã đơn hàng A     Click btn "in phiếu giao" của đơn hàng
 #    [Tags]     KOL-11455    tiktok    system    dev   pos-api    order
-    Tạo đơn đặt hàng Tiktok                         ${list_sku_san_pham}
-    Kiểm tra đơn hàng trong DS chưa xử lý           ${order_id}
-    Cập nhật đơn đặt hàng tiktok qua API            ${list_sku_san_pham}        ${tiktok_shop}       ${order_id}     order_status=112
-    Call webhook tiktok                             ${order_id}                 ${tiktok_shop}
-    Kiểm tra đơn hàng trong DS đã xử lý             ${order_id}
+    Tạo đơn đặt hàng Tiktok                                     ${list_sku_san_pham}
+    Kiểm tra đơn hàng tiktok trong DS chưa xử lý                ${order_id}
+    Cập nhật đơn đặt hàng tiktok qua API                        ${list_sku_san_pham}        ${tiktok_shop}       ${order_id}     order_status=112
+    Call webhook tiktok                                         ${order_id}                 ${tiktok_shop}
+    Kiểm tra đơn hàng tiktok trong DS chưa xử lý                ${order_id}
 #    In phiếu giao cho đơn hàng Tiktok               ${order_id}
-    Tìm đơn đặt hàng theo tab           ${order_id}    processe       order_print_status=2    # order_print_status=2    đã in phiếu giao
+    Tìm đơn đặt hàng theo tab                                   ${order_id}    processe       order_print_status=2    # order_print_status=2    đã in phiếu giao
 
 [Tiktok] Kiểm tra đơn hàng ở tab " Đã giao "
     [Tags]     KOL-10372    tiktok    system    dev   pos-api    order
-    Tạo đơn đặt hàng Tiktok                         ${list_sku_san_pham}
-    Kiểm tra đơn hàng trong DS chưa xử lý           ${order_id}
+    Tạo đơn đặt hàng Tiktok                                     ${list_sku_san_pham}
+    Kiểm tra đơn hàng tiktok trong DS chưa xử lý                ${order_id}
     # đã xử lý
-    Cập nhật đơn đặt hàng tiktok qua API            ${list_sku_san_pham}    ${tiktok_shop}       ${order_id}     order_status=112
-    Call webhook tiktok                             ${order_id}             ${tiktok_shop}
-    Kiểm tra đơn hàng trong DS đã xử lý             ${order_id}
+    Cập nhật đơn đặt hàng tiktok qua API                        ${list_sku_san_pham}    ${tiktok_shop}       ${order_id}     order_status=112
+    Call webhook tiktok                                         ${order_id}             ${tiktok_shop}
+    Kiểm tra đơn hàng tiktok trong DS chưa xử lý                ${order_id}
     #    DS Đang giao
-    Cập nhật đơn đặt hàng tiktok qua API            ${list_sku_san_pham}    ${tiktok_shop}       ${order_id}     order_status=121
-    Call webhook tiktok                             ${order_id}             ${tiktok_shop}
-    Kiểm tra đơn hàng trong DS Đang giao            ${order_id}
+    Cập nhật đơn đặt hàng tiktok qua API                        ${list_sku_san_pham}    ${tiktok_shop}       ${order_id}     order_status=121
+    Call webhook tiktok                                         ${order_id}             ${tiktok_shop}
+    Kiểm tra đơn hàng trong DS Đang giao                        ${order_id}
     # DS Đã giao
-    Cập nhật đơn đặt hàng tiktok qua API            ${list_sku_san_pham}    ${tiktok_shop}       ${order_id}     order_status=122
-    Call webhook tiktok                             ${order_id}             ${tiktok_shop}
-    Kiểm tra đơn hàng trong DS Đã giao              ${order_id}
+    Cập nhật đơn đặt hàng tiktok qua API                        ${list_sku_san_pham}    ${tiktok_shop}       ${order_id}     order_status=122
+    Call webhook tiktok                                         ${order_id}             ${tiktok_shop}
+    Kiểm tra đơn hàng trong DS Đã giao                          ${order_id}
