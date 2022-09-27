@@ -14,10 +14,10 @@ ${endpoint_user}      /users
 
 *** Keywords ***
 Get data from API
-    [Arguments]    ${END_POINT}    ${json_path}
+    [Arguments]    ${END_POINT}    ${json_path}     ${URL}=${API_URL}
     [Timeout]    5 minutes
     FOR    ${time}    IN RANGE    5
-        ${resp1}    ${resp1.status_code}    Get Request and validate status code    ${END_POINT}
+        ${resp1}    ${resp1.status_code}    Get Request and validate status code    ${END_POINT}    URL=${URL}
         Exit For Loop If    '${resp1.status_code}'=='200'
     END
     Should Be Equal As Strings   ${resp1.status_code}    200
@@ -51,10 +51,10 @@ Get response from API by other url
     Return From Keyword    ${resp1.json()}
 
 Get Request and return body
-    [Arguments]    ${END_POINT}
+    [Arguments]    ${END_POINT}    ${URL}=${API_URL}
     [Timeout]    5 minutes
     FOR    ${time}    IN RANGE    5
-        ${resp1}    ${resp1.status_code}    Get Request and validate status code    ${END_POINT}
+        ${resp1}    ${resp1.status_code}    Get Request and validate status code    ${END_POINT}     ${URL}
         Exit For Loop If    '${resp1.status_code}'=='200'
     END
     Should Be Equal As Strings    ${resp1.status_code}    200
@@ -336,12 +336,12 @@ Get Retailer name
     Return From Keyword    ${get_ten_gianhang}
 
 Get Request and validate status code
-    [Arguments]    ${END_POINT}
+    [Arguments]    ${END_POINT}     ${URL}=${API_URL}
     [Timeout]    5 minutes
     # post to get bearer token
     ${header}    Create Dictionary    Authorization=${bearertoken}    Retailer=${RETAILER_NAME}    Branchid=${BRANCH_ID}
     ${params}    Create Dictionary    format=json
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    RequestsLibrary.Get Request    lolo    ${END_POINT}    params=${params}    headers=${header}
     Log    ${resp1.request.body}
     Log    ${resp1.text}
