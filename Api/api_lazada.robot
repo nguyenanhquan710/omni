@@ -42,7 +42,7 @@ Tạo phí Lazada
     log    ${fee_data}
     ${data_str}     set variable    { "transactions": [ ${fee_data} ] }
     ${headers}    Create Dictionary    Content-Type=application/json;charset=UTF-8
-    Create Session    lolo      ${api_lazada_client}        verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo      ${api_lazada_client}        verify=True       max_retries=${max_retries}
     FOR      ${time}     IN RANGE      5
         ${resp}=    Post Request    lolo    /finance/transaction/details/post      data=${data_str}    headers=${headers}
         Exit For Loop If    '${resp.status_code}'=='200'
@@ -181,7 +181,7 @@ Change price sku in lazada client thr API by lazada product
     Return From Keyword     ${list_sku_sp_tren_san}
 
 Tạo đơn đặt hàng Lazada qua API
-    [Arguments]    ${list_sku_san_pham}    ${oder_status}    ${khu_vuc}=Việt Nam    ${ShippingFee}=0
+    [Arguments]    ${list_sku_san_pham}    ${oder_status}    ${khu_vuc}=Việt Nam    ${ShippingFee}=0        ${VoucherSeller}=${EMPTY}
     ${rand_str}       generate random string    10
     ${rand_num}       generate random string    8    [NUMBERS]
     ${ten_kh}       catenate    AUTO_NAME_${rand_str}
@@ -192,7 +192,7 @@ Tạo đơn đặt hàng Lazada qua API
     ${order_number}     Generate Random String      5     [NUMBERS]
     ${data_item}      Create List
     FOR    ${index}      IN RANGE    ${length}
-         Append To List     ${data_item}     {"OrderItemId":"","Sku":"${list_sku_san_pham[${index}]}","ShippingType":"dropshipping","Status":"${oder_status}","ShipmentProvider":""}
+         Append To List     ${data_item}     {"OrderItemId":"","Sku":"${list_sku_san_pham[${index}]}","ShippingType":"dropshipping","Status":"${oder_status}","ShipmentProvider":"","VoucherSeller":"${VoucherSeller}"}
     END
     Log     ${data_item}
     ${data_item}    Convert List to String    ${data_item}
