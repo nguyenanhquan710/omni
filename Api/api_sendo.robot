@@ -14,7 +14,6 @@ ${endpoint_delete_mapping}    /omnichannel/deleteProductMapping?kvuniqueparam=20
 *** Keywords ***
 Lấy thông tin tồn kho của sp trên sàn Sendo
     [Arguments]     ${item_sku}
-    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     ${resp1}    API GET thông tin hàng hóa trên sàn Sendo           ${sendo_shop}    ${item_sku}
     ${parent_item_id}    get value from json     ${resp1.json()}    $.Data..ParentItemId
     ${item_id}     get value from json     ${resp1.json()}     $.Data..ItemId
@@ -26,7 +25,6 @@ Lấy thông tin tồn kho của sp trên sàn Sendo
 API Mapping hàng hóa trên sàn với sản phẩm KV sàn Sendo
     [Documentation]     Mapping hàng hóa trên popup danh sách hàng liên kết
     [Arguments]     ${ma_Sku_sp_san}      ${ma_hh_KV}
-    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     ${ChannelId}     get sendo channel id thr api     ${sendo_shop}
     ${get_map_id}   ${get_item_id}    ${get_parent_item_id}    Get map id, item id, parent item id in Sendo by item sku thr API    ${sendo_shop}    ${ma_Sku_sp_san}
     run keyword if     '${get_item_id}'=='0'    FAIL     check lại ${ma_Sku_sp_san}, có thể mã kiểm tra không tồn tại
@@ -42,7 +40,7 @@ API Mapping hàng hóa trên sàn với sản phẩm KV sàn Sendo
     ${body}    catenate    {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://ban.sendo.vn/san-pham/${get_item_id}","Id":"${get_map_id}","ItemId":"${get_item_id}","ItemName":"${ten_sp_tren_san}","ItemSku":"${ma_Sku_sp_san}","ItemImages":[],"ParentItemId":"${get_item_id}","ChannelType":4,"Type":1,"RetailerId":${retailerID},"RetailerCode":"${RETAILER_NAME}","BranchId":${branch_id},"ChannelId":${ChannelId},"IsConnected":false,"KvProductId":${kv_pr_id},"KvProductSku":"${ma_hh_KV}","ErrorMessage":"","Status":"active","isSearch":true,"productSearchParam":"${ma_hh_KV}","KvProductFullName":"${ten_hh_kv}"}}
     log    ${body}
     ${headers}    Create Dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json; charset=utf-8
-    Create Session    session1    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    session1    ${CHANNEL_API}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    post request    session1    /omnichannel/addproductandmapping?kvuniqueparam=2020    data=${body}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -50,11 +48,10 @@ API Mapping hàng hóa trên sàn với sản phẩm KV sàn Sendo
 
 API GET thông tin hàng hóa trên sàn Sendo
     [Arguments]     ${sendo_shop}     ${sku_sp_san}      # có thể truyền tên HH hoặc mã ID sản phẩm
-    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     ${ChannelId}     get sendo channel id thr api         ${sendo_shop}
     ${headers}     Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;       retailer=${RETAILER_NAME}   branchid=${BRANCH_ID}
     ${path}          catenate    /omnichannel/getproductbychannelid?ChannelId=${ChannelId}&BranchId=${BRANCH_ID}&channelType=1&%24top=20&%24skip=0&ItemSku=${sku_sp_san}
-    Create Session    API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    API    ${CHANNEL_API}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=     get Request    API    ${path}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -63,7 +60,6 @@ API GET thông tin hàng hóa trên sàn Sendo
 Xóa mapping HH Sendo bằng sản phẩm trên sàn
     [Documentation]     CHÚ Ý SAU kyeword này sẽ tắt tự động mapping hh, vì không tắt mapping hh không xóa được mapping hh nếu trừng SKU
     [Arguments]     ${input_shop_sendo}     ${ma_Sku_sp_san}
-    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     Lấy thông tin cấu hình thiết lập                                sendo
     Tùy chỉnh đồng bộ mapping hàng hóa                              sendo              auto_mapping_product=${False}
     ${get_map_id}   ${get_item_id}    ${get_parent_item_id}    Get map id, item id, parent item id in Sendo by item sku thr API    ${input_shop_sendo}    ${ma_Sku_sp_san}
@@ -73,7 +69,7 @@ Xóa mapping HH Sendo bằng sản phẩm trên sàn
     ${data_str}    Set Variable     {"ChannelId":"${get_channel_id}","KvProductId":"${get_product_kv_id}[0]","ChannelProductId":"${get_item_id}"}
     Log    ${data_str}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;     retailer=${RETAILER_NAME}    branchid=${BRANCH_ID}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${CHANNEL_API}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo     /omnichannel/deleteProductMapping?kvuniqueparam=2020   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -142,7 +138,6 @@ Get list item id by list product code in Sendo thr API
 
 Mapping product with Sendo thr API
     [Arguments]   ${input_sendo}    ${input_ma_hh_sendo}   ${input_product}
-    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     ${get_map_id}  ${get_item_id}   ${get_parent_item_id}     Get map id, item id, parent item id in Sendo by item sku thr API     ${input_sendo}    ${input_ma_hh_sendo}
     ${get_sendo_channel_id}      ${get_identitykey_id}     Get Sendo channel id and identitykey id thr API    ${input_sendo}
     ${get_product_id}   Get product id thr API    ${input_product}
@@ -150,7 +145,7 @@ Mapping product with Sendo thr API
     ${data_str}    Set Variable        {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://ban.sendo.vn/shop#product/detail/${get_parent_item_id}","Id":"${get_map_id}","ItemId":"${get_item_id}","ItemName":"","ItemSku":"${input_ma_hh_sendo}","ParentItemId":"${get_parent_item_id}","ChannelType":4,"Type":1,"RetailerId":${get_retailer_id},"RetailerCode":"${RETAILER_NAME}","BranchId":${BRANCH_ID},"ChannelId":${get_sendo_channel_id},"IsConnected":false,"CreatedDate":"","ModifiedDate":"","KvProductId":${get_product_id},"KvProductSku":"${input_product}","ErrorMessage":"","Status":"active","isSearch":true,"productSearchParam":"${input_product}","KvProductFullName":""}}
     Log    ${data_str}
     ${headers}=    Create Dictionary      Content-Type=application/json;charset=UTF-8       Authorization=${bearertoken}    retailer=${RETAILER_NAME}   branchid=${BRANCH_ID}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${CHANNEL_API}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    ${endpoint_add_product_sendo}   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -168,7 +163,6 @@ Get kv product id, item id by sendo sku thr API
 
 Delete product mapping Sendo thr API
     [Arguments]     ${input_sendo}     ${sendo_product_sku}
-    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     Lấy thông tin cấu hình thiết lập                                sendo
     Tùy chỉnh đồng bộ mapping hàng hóa                              sendo              auto_mapping_product=${False}
     ${get_kv_product_id}         ${get_item_id}            Get kv product id, item id by sendo sku thr API     ${input_sendo}    ${sendo_product_sku}
@@ -176,7 +170,7 @@ Delete product mapping Sendo thr API
     ${data_str}    Set Variable     {"ChannelId":${get_sendo_channel_id},"KvProductId":${get_kv_product_id},"ChannelProductId":"${get_item_id}"}
     Log    ${data_str}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;  retailer=${RETAILER_NAME}   BranchId=${BRANCH_ID}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${CHANNEL_API}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    ${endpoint_delete_mapping}   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}

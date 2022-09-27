@@ -338,7 +338,6 @@ Get Retailer name
 Get Request and validate status code
     [Arguments]    ${END_POINT}     ${URL}=${API_URL}
     [Timeout]    5 minutes
-    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     # post to get bearer token
     ${header}    Create Dictionary    Authorization=${bearertoken}    Retailer=${RETAILER_NAME}    Branchid=${BRANCH_ID}
     ${params}    Create Dictionary    format=json

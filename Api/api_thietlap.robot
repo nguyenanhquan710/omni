@@ -1459,20 +1459,18 @@ Assert get branch id succeed
 
 Lấy thông tin cấu hình thiết lập
     [Arguments]      ${san_tmdt}
-    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     ${headers}   create dictionary
     ...     Authorization=${bearertoken}
     ...     branchid=${BRANCH_ID}
     ...     retailer=${RETAILER_NAME}
     ...     accept=application/json, text/plain, */*
-    create session    API      ${API_URL}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    create session    API      ${CHANNEL_API}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    get request     API     /${san_tmdt}/${channel_id}?    headers=${headers}
     log     ${response.text}
     set test variable    ${response}    ${response}
 
 Bật đồng bộ giá
     [Arguments]    ${san_tmdt}    ${bang_gia}=0      ${bang_gia_khuyen_mai}=0
-    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}    ${API_URL}
     ${json}=                evaluate        json.loads('''${response.text}''')    json
     ${isSyncOrder}          get from dictionary   ${json}   IsSyncOrder
     ${isSyncOnHand}         get from dictionary   ${json}   IsSyncOnHand
@@ -1495,13 +1493,12 @@ Bật đồng bộ giá
     ...     Content-Type=application/json
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
     log     ${new_json}
-    create session    API   ${API_URL}  verify=True   timeout=${timeout}     max_retries=${max_retries}
+    create session    API   ${CHANNEL_API}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response}
 
 Tắt đồng bộ giá
     [Arguments]    ${san_tmdt}
-    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     ${json}=                evaluate        json.loads('''${response.text}''')    json
     ${isSyncOrder}          get from dictionary   ${json}   IsSyncOrder
     ${isSyncOnHand}         get from dictionary   ${json}   IsSyncOnHand
@@ -1521,7 +1518,7 @@ Tắt đồng bộ giá
     ...     Content-Type=application/json
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
     log     ${new_json}
-    create session    API   ${API_URL}  verify=True   timeout=${timeout}     max_retries=${max_retries}
+    create session    API   ${CHANNEL_API}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response.text}
 
@@ -1530,7 +1527,6 @@ Bật đồng bộ tồn
     ...     ${distribute_multimapping}    tính năng mới sàn shopee = Phân bổ số lượng bán của hàng nhiều liên kết, nếu DistributeMultiMapping":true phân bổ tồn 1-n,
     ...    ngược lại DistributeMultiMapping":false chỉ phân bổ tồn 1-1 dù hh có liên kết 1-n
     [Arguments]    ${san_tmdt}    ${so_luong_ban}=1     ${distribute_multimapping}=no
-    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     ${json}=                evaluate        json.loads('''${response.text}''')    json
     ${isSyncOrder}          get from dictionary   ${json}   IsSyncOrder
     ${isSyncOnHand}         get from dictionary   ${json}   IsSyncOnHand
@@ -1553,13 +1549,12 @@ Bật đồng bộ tồn
     ...     Content-Type=application/json
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
     log     ${new_json}
-    create session    API   ${API_URL}  verify=True   timeout=${timeout}     max_retries=${max_retries}
+    create session    API   ${CHANNEL_API}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response}
 
 Tắt đồng bộ tồn
     [Arguments]    ${san_tmdt}    ${so_luong_ban}=1
-    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     ${json}=                evaluate        json.loads('''${response.text}''')    json
     ${isSyncOrder}          get from dictionary   ${json}   IsSyncOrder
     ${isSyncOnHand}         get from dictionary   ${json}   IsSyncOnHand
@@ -1579,7 +1574,7 @@ Tắt đồng bộ tồn
     ...     Content-Type=application/json
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
     log     ${new_json}
-    create session    API   ${API_URL}  verify=True   timeout=${timeout}     max_retries=${max_retries}
+    create session    API   ${CHANNEL_API}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response}
 
@@ -1587,7 +1582,6 @@ Bật/Tắt đồng bộ đơn hàng
     [Documentation]    Note:    sync_order_formula:         0=Hôm nay    -1=Sau khi thiết lập    7=7 ngày qua
     ...                         sync_order_formula_type:    1=Tạo   2=Tạo hoặc cập nhật
     [Arguments]    ${san_tmdt}    ${is_sync_order}=${True}   ${auto_sync_batch_expire}=${False}    ${apply_all_batch_expire}=${False}    ${confirm_returning}=${False}  ${sync_order_formula_type}=2  ${sync_order_formula}=0
-    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     ${json}=                evaluate        json.loads('''${response.text}''')    json
     ${isSyncOnHand}         get from dictionary   ${json}   IsSyncOnHand
     ${isSyncPrice}          get from dictionary   ${json}   IsSyncPrice
@@ -1612,13 +1606,12 @@ Bật/Tắt đồng bộ đơn hàng
     ...     Content-Type=application/json
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
     log     ${new_json}
-    create session    API   ${API_URL}  verify=True   timeout=${timeout}     max_retries=${max_retries}
+    create session    API   ${CHANNEL_API}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response}
 
 Tùy chỉnh đồng bộ mapping hàng hóa
     [Arguments]    ${san_tmdt}    ${auto_mapping_product}=${False}
-    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     ${json}=                evaluate        json.loads('''${response.text}''')    json
     ${isSyncOrder}          get from dictionary   ${json}   IsSyncOrder
     ${isSyncOnHand}         get from dictionary   ${json}   IsSyncOnHand
@@ -1637,14 +1630,13 @@ Tùy chỉnh đồng bộ mapping hàng hóa
     ...     Content-Type=application/json
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
     log     ${new_json}
-    create session    API   ${API_URL}  verify=True   timeout=${timeout}     max_retries=${max_retries}
+    create session    API   ${CHANNEL_API}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${san_tmdt}     convert to lower case     ${san_tmdt}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response}
 
 Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi
    [Arguments]    ${san_tmdt}    ${auto_delete_mapping_product}=${True}
-    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     ${json}=                evaluate        json.loads('''${response.text}''')    json
     ${isSyncOrder}          get from dictionary   ${json}   IsSyncOrder
     ${isSyncOnHand}         get from dictionary   ${json}   IsSyncOnHand
@@ -1663,17 +1655,16 @@ Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi
     ...     Content-Type=application/json
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
     log     ${new_json}
-    create session    API   ${API_URL}  verify=True   timeout=${timeout}     max_retries=${max_retries}
+    create session    API   ${CHANNEL_API}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${san_tmdt}     convert to lower case     ${san_tmdt}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
 
 Lấy thông tin cấu hình thiết lập quản lý giao dịch
-    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     ${headers}   create dictionary
     ...     Authorization=${bearertoken}
     ...     branchid=${BRANCH_ID}
     ...     retailer=${RETAILER_NAME}
-    create session    API   ${API_URL}  verify=True   timeout=${timeout}     max_retries=${max_retries}
+    create session    API   ${CHANNEL_API}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    get request     API     /retailers/retailsession    headers=${headers}
     log     ${response.text}
     ${response}    Get Value From Json    ${response.json()}    $.kvSettings
@@ -1686,7 +1677,6 @@ Tùy chọn cho phép đặt hàng khi hết tồn kho
     [Documentation]    false=tắt chọn cho phép đặt hàng khi hết tồn kho, true=tích chọn cho phép đặt hàng khi hết tồn kho
     ...                để dùng keyword này phải gọi keyword "Lấy thông tin cấu hình thiết lập quản lý giao dịch" trước
     [Arguments]    ${AllowOrderWhenOutStock}=${True}
-    ${API_URL}    set variable if     '${env}'=='autotmdt01_59923'    ${CHANNEL_API}     ${API_URL}
     ${json}=                evaluate        json.loads('''${response}''')    json
     set to dictionary       ${json}     AllowOrderWhenOutStock    ${AllowOrderWhenOutStock}
     @{UpdateKeys}    create list
@@ -1702,5 +1692,5 @@ Tùy chọn cho phép đặt hàng khi hết tồn kho
     ...     Content-Type=application/json
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
     log     ${new_json}
-    create session    API   ${API_URL}  verify=True   timeout=${timeout}     max_retries=${max_retries}
+    create session    API   ${CHANNEL_API}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /setting/pos   data=${new_json}  headers=${headers}
