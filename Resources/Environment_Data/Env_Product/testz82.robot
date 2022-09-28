@@ -1,26 +1,24 @@
 *** Variables ***
 ${browser}                  headlesschrome
-${web_url}                  https://xteamtestauto01.kiotviet.vn/man/#/
-${retry}                    4
-${retry_interval}           25s
+${web_url}                  https://testz82.kiotviet.vn/man/#/
+${retry}                    10
+${retry_interval}           15s
 ${timeout}                  10
 ${max_retries}              10
 
 #KV
 ${account}                  admin
-${password}                 123
+${password}                 123456
 
-#Shopee Shop
+${shopee_auth_id}           829
+
 ${ban_hang_shopee}          https://banhang.shopee.vn/
 ${shopee_shop}              kiotviet_test2021
 ${shopee_api_endpoint}      https://partner.shopeemobile.com
 ${shopee_api_partner_id}    841312
 ${shopee_api_secret_key}    bd0008a4a86d7d076480ce55ab4a9319493ffb141f150dac5b5b16081d4a5d62
 ${shopee_api_shop_id}       39732564
-${shopee_auth_id}           474990
 
-#shopee shop 2
-${shopee_shope_2}           anzinshop
 
 #Lazada Shop
 ${lazada_api_endpoint}      https://api.lazada.vn/rest
@@ -29,6 +27,7 @@ ${lazada_app_key}           101343
 ${lazada_sign_method}       sha256
 ${lazada_secret_key}        fq3PbbVkM8dGjPTUewuTBRCWAlO1yuql
 ${lazada_shop}              QUẦN ÁO BABY
+${lazada_api_shop_id}       200165964007
 ${lazada_auth_id}           830
 
 #Tiki Shop
@@ -37,7 +36,6 @@ ${tiki_bearer_token}        mcVDVLNKi3SkQBisgtM7rrFE8m0L22AOJ3_LXyMolDA.Bmwf9ipB
 ${tiki_shop}                KiotViet
 ${tiki_auth_id}             828
 ${tiki_api_shop_id}         3D4E0576F1EA180F6C781B035248F2FFCA02176A
-
 #Sendo Shop
 ${sendo_api_endpoint}       https://open.sendo.vn
 ${sendo_shop_key}           4fae271f909940dcb81c570cdbc34f56
@@ -46,7 +44,7 @@ ${sendo_shop}               KiotvietTest
 ${sendo_auth_id}            923
 ${sendo_api_shop_id}        852139
 
-#tiktok Shop
+#Tiktok Shop
 ${tiktok_shop}              An95 Store
 ${tiktok_auth_id}           831
 ${tiktok_app_key}           4i6kpg
@@ -54,9 +52,11 @@ ${tiktok_app_secret}        491abd465c7fcbd353af8e077a5810db764662fd
 ${tiktok_bearer_token}      ROW_5zLfPAAAAAD-FkkvC3Jr9hXMshgcbe_I-IRAl5Ycw6BH-rFKn_dTHWGPWi6iIVRHI08SzD_PwbRrLdk8LAvgE1CaBBCWWMiH5zKCrxzbm2RLbLCfc-bOWA
 ${tiktok_api_shop_id}       7494627850020292845
 
+
 #Api
 ${XTEAM_TOOL_URL}           https://xteam-internal-tools.kiotonline.com
 ${API_URL}                  https://testz82.kiotviet.vn/api
+${CHANNEL_API}              https://testz82.kiotviet.vn/api
 ${BRANCH_ID}                30726
 ${LATESTBRANCH}             LatestBranch_1139555_1310980
 ${URL}                      https://testz82.kiotviet.vn
