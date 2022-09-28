@@ -147,7 +147,7 @@ Get item information via tiktok api
     [Return]    ${response}
 
 Tạo đơn đặt hàng tiktok qua API    #order_status = 111
-    [Arguments]     ${list_sku_san_pham}      ${input_tiktok}   ${payment_method}=CASH_ON_DELIVERY  ${order_status}=111
+    [Arguments]     ${list_sku_san_pham}      ${input_tiktok}   ${payment_method}=CASH_ON_DELIVERY  ${order_status}=111     ${sub_total}=1   ${platform_discount}=0   ${shipping_fee_seller_discount}=0
     ${rand_str}     generate random string      10
     ${rand_num}     generate random string      8     [NUMBERS]
     ${ten_kh}       catenate        AUTO_NAME_${rand_str}
@@ -165,7 +165,7 @@ Tạo đơn đặt hàng tiktok qua API    #order_status = 111
     END
     log     ${data_item}
     ${data_item}    Convert List to String    ${data_item}
-    ${data_str}     set variable     {"order_status": ${order_status}, "buyer_message": "", "buyer_uid": "7494476762061441701", "cancel_order_sla": 1653709017, "delivery_option": "STANDARD", "ext_status": 0, "fulfillment_type": 0, "item_list": [${data_item}],"package_list": [ { "package_id": "1152951557126326949" } ], "payment_info": { "currency": "VND", "original_shipping_fee": 0, "original_total_product_price": 100000, "platform_discount": 0, "seller_discount": 0, "shipping_fee": 0, "shipping_fee_platform_discount": 0, "shipping_fee_seller_discount": 0, "sub_total": 1, "taxes": 0, "total_amount": 100000 }, "payment_method": "${payment_method}", "receiver_address_updated": 0, "recipient_address": { "address_detail": "${dia_chi}", "address_line_list": [], "city": "${khu_vuc}", "district": "${phuong_xa}", "full_address": "${dia_chi}", "name": "${ten_kh}", "phone": "${dien_thoai}", "region": "VN", "region_code": "VN", "state": "${thanh_pho}", "town": "", "zipcode": "" }, "rts_sla": 1652672217, "shipping_provider": "TT Virtual JNT express", "shipping_provider_id": "6617675021119438849", "tracking_number": "111", "tts_sla": 1652845017 }
+    ${data_str}     set variable     {"order_status": ${order_status}, "buyer_message": "", "buyer_uid": "7494476762061441701", "cancel_order_sla": 1653709017, "delivery_option": "STANDARD", "ext_status": 0, "fulfillment_type": 0, "item_list": [${data_item}],"package_list": [ { "package_id": "1152951557126326949" } ], "payment_info": { "currency": "VND", "original_shipping_fee": 0, "original_total_product_price": 100000, "platform_discount": ${platform_discount}, "seller_discount": 0, "shipping_fee": 0, "shipping_fee_platform_discount": 0, "shipping_fee_seller_discount": ${shipping_fee_seller_discount}, "sub_total": ${sub_total}, "taxes": 0, "total_amount": 100000 }, "payment_method": "${payment_method}", "receiver_address_updated": 0, "recipient_address": { "address_detail": "${dia_chi}", "address_line_list": [], "city": "${khu_vuc}", "district": "${phuong_xa}", "full_address": "${dia_chi}", "name": "${ten_kh}", "phone": "${dien_thoai}", "region": "VN", "region_code": "VN", "state": "${thanh_pho}", "town": "", "zipcode": "" }, "rts_sla": 1652672217, "shipping_provider": "TT Virtual JNT express", "shipping_provider_id": "6617675021119438849", "tracking_number": "111", "tts_sla": 1652845017 }
     log     ${data_str}
     ${get_tiktok_identitykey_id}         Get tiktok identitykey id thr API       ${input_tiktok}
     ${headers}     Create dictionary     kv-shop-id=${get_tiktok_identitykey_id}         Authorization=${bearertoken}    content-type=application/json;charset=UTF-8    verify=True
@@ -180,8 +180,8 @@ Tạo đơn đặt hàng tiktok qua API    #order_status = 111
     Return From Keyword    ${get_order_id}
 
 Tạo order settlements cho đơn tiktok
-    [Arguments]     ${order_id}    ${input_tiktok}
-    ${body}    set variable     { "order_id" : "${order_id}", "settlement_list" : [ { "product_name" : "", "sett_status" : 4, "settlement_info" : { "affiliate_commission" : "1000", "currency" : "VND", "payment_fee" : "0", "platform_commission" : "2000", "flat_fee": "0", "sales_fee": "3000", "platform_promotion" : "0", "refund" : "0", "settlement_amount" : "0", "settlement_time" : 1651017600, "shipping_fee" : "0", "shipping_fee_adjustment": "0", "shipping_fee_subsidy" : "0", "user_pay" : "0", "vat" : "1000" }, "sku_id" : "0", "sku_name" : "", "unique_key" : 333 } ] }
+    [Arguments]     ${order_id}    ${input_tiktok}     ${payment_fee}=100   ${platform_commission}=100    ${flat_fee}=100     ${sales_fee}=100    ${affiliate_commission}=100    ${vat}=100   ${shipping_fee_adjustment}=100  ${shipping_fee}=100    ${settlement_amount}=100
+    ${body}    set variable     { "order_id" : "${order_id}", "settlement_list" : [ { "product_name" : "", "sett_status" : 4, "settlement_info" : { "affiliate_commission" : "${affiliate_commission}", "currency" : "VND", "payment_fee" : "${payment_fee}", "platform_commission" : "${platform_commission}", "flat_fee": "${flat_fee}", "sales_fee": "${sales_fee}", "platform_promotion" : "0", "refund" : "0", "settlement_amount" : "${settlement_amount}", "settlement_time" : 1651017600, "shipping_fee" : "${shipping_fee}", "shipping_fee_adjustment": "${shipping_fee_adjustment}", "shipping_fee_subsidy" : "0", "user_pay" : "0", "vat" : "${vat}" }, "sku_id" : "0", "sku_name" : "", "unique_key" : 333 } ] }
     ${get_tiktok_identitykey_id}         Get tiktok identitykey id thr API       ${input_tiktok}
     ${headers}     Create dictionary     kv-shop-id=${get_tiktok_identitykey_id}         Authorization=${bearertoken}    content-type=application/json;charset=UTF-8    verify=True
     create session      lolo     ${mockapi_tiktok}      headers=${headers}

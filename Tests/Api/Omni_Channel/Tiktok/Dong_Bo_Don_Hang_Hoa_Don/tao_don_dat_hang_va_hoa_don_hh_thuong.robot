@@ -156,6 +156,23 @@ Suite Setup  Login qua API
      Đồng bộ lại đơn hàng lỗi                                   ${ma_dh_kv}
      Chờ đến khi đơn hàng tạo thành công                        ${ma_dh_kv}
 
+[Tiktok] Check 1 đơn đồng bộ nhiều loại phí khác nhau
+     [Tags]    KOL-9184   tiktok    dev   smoke    system   api   order
+     Lấy thông tin cấu hình thiết lập                           tiktok
+     Bật/Tắt đồng bộ đơn hàng                                   tiktok
+     Kiểm tra hàng hóa KV đã được tạo                           ${ma_sp_kv[0]}       ${ten_sp_kv[0]}
+     Mapping hàng hóa trên sàn                                  ${tiktok_shop}       ${ma_Sku_sp_san[0]}    ${ma_sp_kv[0]}
+#     Tạo đơn đặt hàng tiktok                                    ${ma_Sku_sp_san}     ${tiktok_shop}
+     Tạo đơn đặt hàng tiktok với payment info                   ${ma_Sku_sp_san}     ${tiktok_shop}     sub_total=1000   platform_discount=200   shipping_fee_seller_discount=200
+     Tạo order settlements cho đơn tiktok đã tạo                ${order_id}          ${tiktok_shop}     payment_fee=100   platform_commission=100    flat_fee=100     sales_fee=100
+     ...                                                        affiliate_commission=100    vat=100   shipping_fee_adjustment=100  shipping_fee=100    settlement_amount=100
+     Call webhook tiktok                                        ${order_id}          ${tiktok_shop}
+     Chờ đến khi đơn hàng tạo thành công                        ${ma_dh_kv}
+     Cập nhật đơn đặt hàng tiktok qua API                       ${ma_Sku_sp_san}     ${tiktok_shop}         ${order_id}     order_status=112
+     Call webhook tiktok                                        ${order_id}          ${tiktok_shop}
+     Chờ đến khi hóa đơn tạo thành công                         ${ma_hd_kv}
+     Kiểm tra trạng thái đơn hàng                               ${ma_dh_kv}          3
+     Kiểm tra trạng thái hóa đơn                                ${ma_hd_kv}          Đang xử lý             Chờ xử lý
 *** Keywords ***
 Login qua API
     Get BearerToken as suite variable    admin
@@ -182,6 +199,31 @@ Tạo đơn đặt hàng tiktok
     set test variable   ${order_id}          ${get_order_id}
     set test variable   ${ma_dh_kv}          ${ma_dh_kv}
     set test variable   ${ma_hd_kv}          ${ma_hd_kv}
+
+Tạo đơn đặt hàng tiktok với payment info
+    [Arguments]     ${list_sku_san_pham}      ${input_tiktok}     ${sub_total}=1   ${platform_discount}=0   ${shipping_fee_seller_discount}=0
+    ${get_order_id}     Tạo đơn đặt hàng tiktok qua API     ${list_sku_san_pham}    ${input_tiktok}    sub_total=${sub_total}   platform_discount=${platform_discount}   shipping_fee_seller_discount=${shipping_fee_seller_discount}
+    ${ma_dh_kv}   Catenate    DHTTS_${get_order_id}
+    ${ma_hd_kv}   Catenate    HDTTS_${get_order_id}
+    set test variable   ${order_id}                         ${get_order_id}
+    set test variable   ${ma_dh_kv}                         ${ma_dh_kv}
+    set test variable   ${ma_hd_kv}                         ${ma_hd_kv}
+    set test variable   ${sub_total}                        ${sub_total}
+    set test variable   ${platform_discount}                ${platform_discount}
+    set test variable   ${shipping_fee_seller_discount}     ${shipping_fee_seller_discount}
+
+Tạo order settlements cho đơn tiktok đã tạo
+    [Arguments]    ${order_id}      ${tiktok_shop}      ${payment_fee}=100   ${platform_commission}=100    ${flat_fee}=100     ${sales_fee}=100    ${affiliate_commission}=100    ${vat}=100   ${shipping_fee_adjustment}=100  ${shipping_fee}=100    ${settlement_amount}=100
+    Tạo order settlements cho đơn tiktok                ${order_id}      ${tiktok_shop}     payment_fee=${payment_fee}    platform_commission=${platform_commission}    flat_fee=${flat_fee}   sales_fee=${sales_fee}  affiliate_commission=${affiliate_commission}   vat=${vat}    shipping_fee_adjustment=${shipping_fee_adjustment}    shipping_fee=${shipping_fee}   settlement_amount=${settlement_amount}
+    set test variable   ${payment_fee}                  ${payment_fee}
+    set test variable   ${platform_commission}          ${platform_commission}
+    set test variable   ${flat_fee}                     ${flat_fee}
+    set test variable   ${sales_fee}                    ${sales_fee}
+    set test variable   ${affiliate_commission}         ${affiliate_commission}
+    set test variable   ${vat}                          ${vat}
+    set test variable   ${shipping_fee_adjustment}      ${shipping_fee_adjustment}
+    set test variable   ${shipping_fee}                 ${shipping_fee}
+    set test variable   ${settlement_amount}            ${settlement_amount}
 
 Tạo đơn đặt hàng tiktok với trạng thái UNPAID
     [Arguments]     ${list_sku_san_pham}      ${input_tiktok}
