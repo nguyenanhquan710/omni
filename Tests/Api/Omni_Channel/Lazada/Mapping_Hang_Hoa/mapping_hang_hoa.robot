@@ -11,6 +11,7 @@ ${ma_sp_kv}           automapcase11458796
     [Documentation]  -1 shop trên sàn có 1 Sp A trên sàn có SKU và 123 -SP B trên kv có mã hàng là 123  => TỰ ĐỘNG LIÊN KẾT SP A TRÊN SÀN A - B TRÊN KV
     [Tags]    KOL-1627  lazada    smoke     live    dev   api    mapping
     [Setup]    Login qua API
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập                                lazada
     Xoá hàng hoá KV qua API                                         ${ma_sp_kv}
     Tạo hàng hoá KV trên trang Danh mục qua API                     ${ma_sp_kv}     ${ten_sp_kv}    auto_test     10000      5000      10

@@ -12,6 +12,7 @@ ${ma_sp_kv}                   AUTOinventoryCaseLazada
 *** Test Cases ***
 [Lazada] Đồng bộ giá bán trên lazada theo bảng giá chung
     [Tags]    KOL-1626    lazada   smoke   system   live    dev  api    price
+    Kiểm tra hàng hóa KV đã được tạo            ${ma_sp_kv}     ${ten_sp_lazada}
     Lấy thông tin cấu hình thiết lập            lazada
     Bật đồng bộ giá                             lazada
     Mapping hàng hóa trên sàn Lazada với sản phẩm KV          ${ma_sku_lazada}      ${ma_sp_kv}

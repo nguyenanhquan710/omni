@@ -15,7 +15,7 @@ ${ten_hh_Kv_2055}            HH Auto mapping api 011
 [Tiki] Tự động mapping hàng hoá nếu trùng SKU
     [Documentation]  -1 shop trên sàn có 1 Sp A trên sàn có SKU và 123 -SP B trên kv có mã hàng là 123  => TỰ ĐỘNG LIÊN KẾT SP A TRÊN SÀN A - B TRÊN KV
     [Tags]    KOL-1633   tiki   smoke    live    dev   api    mapping
-#    [Setup]    Kiểm tra hàng hóa KV đã được tạo                         ${ma_sp_kv}         ${ma_sp_kv}
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                    ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập                                    tiki
     Xoá hàng hoá KV qua API                                             ${ma_sp_kv}
     Tạo hàng hoá KV trên trang Danh mục qua API                         ${ma_sp_kv}     ${ma_sp_kv}    auto_test     10000      5000      10

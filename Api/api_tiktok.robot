@@ -17,6 +17,29 @@ ${endpoint_mapping_tiki}                            /omnichannel/addproductandma
 ${endpoint_delete_mapping}                          /omnichannel/deleteProductMapping?kvuniqueparam=2020
 
 *** Keywords ***
+Kiểm tra đồng bộ Tồn trên Tiktok với liên kết 1 vs N khi mapping trùng SKU
+    [Arguments]      ${tiktok_shop}    ${ma_sku_hh_san}    ${sl_ton}
+    ${resp}    API GET thông tin hàng hóa trên sàn tiktok     ${tiktok_shop}    ${ma_sku_hh_san}
+    @{item_id}    get value from json     ${resp.json()}    $.Data..ParentItemId
+    ${fail_retry}   evaluate    ${retry}-1
+    FOR    ${item}    IN     @{item_id}
+        FOR    ${i}    IN RANGE     ${retry}
+            ${timestamp}     get timestamp
+            ${path}          Catenate    ${endpoint_tiktok_get_product_detail}?app_key=${tiktok_app_key}&product_id=${item}&shop_id=${tiktok_api_shop_id}&timestamp=${timestamp}
+            ${sign}          Get Signature Tiktok    ${path}    ${tiktok_app_secret}
+            ${path}          Catenate    ${path}&sign=${sign}&access_token=${tiktok_bearer_token}
+            Create Session   API    ${tiktok_host}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+            ${response}=     Get Request    API   ${path}
+            Log    ${response.text}
+            ${ton_tiktok}    Get data from response json   ${response.json()}     $..available_stock
+            log     ${ton_tiktok}
+            ${check}    run keyword and return status     list should contain value    ${sl_ton}     ${ton_tiktok}
+            run keyword if    '${check}'=='False'    sleep       ${retry_interval}
+            exit for loop if     ${check}
+            run keyword if     '${i}'=='${fail_retry}'    fail    chưa đồng bộ tồn "${sl_ton} not contain  ${ton_tiktok}
+        END
+    END
+
 Xóa mapping hàng hóa trên sàn tiktok
     [Documentation]     CHÚ Ý SAU kyeword này sẽ tắt tự động mapping hh, vì không tắt mapping hh không xóa được mapping hh nếu trừng SKU
     ...    để xóa mapping 1-n nên truyền item id của sp thêm vào arguments vì đối với sp trùng sku trên sàn rất khó để xóa đúng sp cần xóa liên kết

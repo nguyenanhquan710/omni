@@ -3,18 +3,63 @@ Resource    ../../../../../Api/import.robot
 Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 
 *** Keywords ***
+Login qua API
+    Get BearerToken as suite variable    admin
+    Lấy access token của sàn     tiktok
+    ${channel_id}     Get tiktok channel id thr API      ${tiktok_shop}
+    set suite variable    ${channel_id}     ${channel_id}
+
+Xóa liên kết mapping hàng hóa
+    [Arguments]    ${ma_sp_kv}
+    run keyword and ignore error         Delete product mapping Tiktok thr API         ${tiktok_shop}     ${ma_sp_kv}
+
+Kiểm tra hàng hóa đã đồng bộ
+    [Arguments]     ${ma_sp_kv}
+    ${ma_sku_tiktok}    Get item sku tiktok by kv product sku     ${tiktok_shop}        ${ma_sp_kv}
+    should be equal as strings    ${ma_sku_tiktok}     ${ma_sp_kv}
+
+Kiểm tra hàng hóa đã mapping qua API
+    [Arguments]    ${ma_sp_kv}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra hàng hóa đã đồng bộ     ${ma_sp_kv}
+
+Tạo tồn ngẫu nhiên hh KV
+    ${ton_kho}                  generate random string      3   123456789
+    set test variable           ${ton_kho}     ${ton_kho}
+
+Tạo giá bán ngẫu nhiên hh KV
+    ${gia_ban}    generate random string     5     123456789
+    set test variable     ${gia_ban}    ${gia_ban}
+
+Kiểm tra đồng bộ giá trên tiktok thông qua API
+    [Arguments]     ${input_tiktok}      ${gia}       ${input_product}
+    wait until keyword succeeds    ${retry}x    ${retry_interval}    Kiểm tra đồng bộ giá trên tiktok   ${input_tiktok}     ${gia}     ${input_product}
+
+Kiểm tra đồng bộ giá trên tiktok
+    [Arguments]      ${input_tiktok}     ${gia}    ${input_product}
+    ${response}      Get item information via tiktok api   ${input_tiktok}     ${input_product}
+    ${gia_tiktok}    Get data from response json   ${response.json()}     $..original_price
+    should be equal as numbers           ${gia_tiktok}      ${gia}
+
+Tính số lượng tồn khi liên kết 1 hh KV và 3 hh sàn
+    [Arguments]     ${tong_ton}
+    ${ton_3}    evaluate    ${tong_ton}//3
+    ${ton_2}    evaluate    (${tong_ton}-${ton_3})//2
+    ${ton_1}    evaluate     ${tong_ton}-(${ton_3}+${ton_2})
+    @{sl_ton}    create list     ${ton_1}    ${ton_2}    ${ton_3}
+    set test variable    @{sl_ton}    @{sl_ton}
+
 Check liên kết 1 - n tại thông tin liên kết kênh bán tại danh mục hàng hóa
     [Arguments]     ${ma_hh_kv}    @{check_msg}
     ${resp}    Lấy thông tin liên kết kênh bán tại danh mục hàng hóa     ${ma_hh_kv}
     should contains     ${resp.text}    @{check_msg}
 
 Check liên kết 1 - N giữa SP sàn và KV
-    [Arguments]     ${sku_sp_san}    @{list_check}
+    [Arguments]     ${sku_sp_kv}    @{list_check}
     ${retry_1}    evaluate     ${retry}-1
     FOR    ${i}    IN    @{list_check}
         FOR     ${j}    IN RANGE      ${retry}
             ${resp}    API GET thông tin hàng hóa trên sàn tiktok     ${tiktok_shop}       ${i}
-            ${check}    RUN KEYWORD AND RETURN STATUS     should contain              ${resp.text}         KvProductSku":"${sku_sp_san}"
+            ${check}    RUN KEYWORD AND RETURN STATUS     should contain              ${resp.text}         KvProductSku":"${sku_sp_kv}"
             exit for loop if     ${check}
             run keyword if     '${j}'=='${retry_1}'    FAIL     Chưa liên kết hh ${i}
             sleep     ${retry_interval}
@@ -29,7 +74,7 @@ Kiểm tra chưa có liên kết hh đối với sp trên sàn
         ${res}    API GET thông tin hàng hóa trên sàn tiktok      ${tiktok_shop}      ${sku_sp_san}
         ${kv_pr_sku}     get value from json      ${resp.json()}    $..Data[?(@.ItemSku=='${sku_sp_san}')].KvProductSku
         ${kv_pr_sku}     set variable if     ${kv_pr_sku}     no_mapping      0
-        run keyword if    '${kv_pr_sku}'=='0'     Xóa mapping hàng hóa trên sàn tiktok    ${shopee_shop}      ${sku_sp_san}    ${i}
+        run keyword if    '${kv_pr_sku}'=='0'     Xóa mapping hàng hóa trên sàn tiktok    ${tiktok_shop}      ${sku_sp_san}    ${i}
     END
 
 Tạo biến hàng hóa cho sp trùng sku và sp KV
