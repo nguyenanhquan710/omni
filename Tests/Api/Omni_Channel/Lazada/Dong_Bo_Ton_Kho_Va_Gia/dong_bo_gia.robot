@@ -3,7 +3,8 @@ Resource    ../../../../../Api/import.robot
 Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 
 Suite Setup       Login qua API
-Test Setup        Kiểm tra bảng giá đã được tạo     AutoPricebook
+Test Setup        run keywords      Kiểm tra bảng giá đã được tạo              AutoPricebook
+...                AND              Kiểm tra hàng hóa KV đã được tạo           ${ma_sp_kv}         ${ma_sp_kv}
 *** Variables ***
 ${ma_sku_lazada}              AUTOinventoryCaseLazada
 ${ten_sp_lazada}              AUTOinventoryCaseLazada
