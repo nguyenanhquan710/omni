@@ -3,7 +3,8 @@ Resource    ../../../../../Api/import.robot
 Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 
 Suite Setup       Login qua API
-Test Setup        Kiểm tra bảng giá đã được tạo     AutoPricebook
+Test Setup        run keywords      Kiểm tra bảng giá đã được tạo              AutoPricebook
+...                AND              Kiểm tra hàng hóa KV đã được tạo           ${ma_sp_kv}         ${ma_sp_kv}
 *** Variables ***
 ${ma_sku_lazada}              AUTOinventoryCaseLazada
 ${ten_sp_lazada}              AUTOinventoryCaseLazada
@@ -12,12 +13,12 @@ ${ma_sp_kv}                   AUTOinventoryCaseLazada
 *** Test Cases ***
 [Lazada] Đồng bộ giá bán trên lazada theo bảng giá chung
     [Tags]    KOL-1626    lazada   smoke   system   live    dev  api    price
-    Kiểm tra hàng hóa KV đã được tạo            ${ma_sp_kv}     ${ten_sp_lazada}
-    Lấy thông tin cấu hình thiết lập            lazada
-    Bật đồng bộ giá                             lazada
-    Mapping hàng hóa trên sàn Lazada với sản phẩm KV          ${ma_sku_lazada}      ${ma_sp_kv}
-    Lấy item id của sản phẩm                                  ${lazada_shop}        ${ma_sp_kv}
-    Thay đổi giá của sản phẩm                                 ${ma_sp_kv}
+    [Setup]    Kiểm tra hàng hóa KV đã được tạo             ${ma_sp_kv}           ${ten_sp_lazada}
+    Lấy thông tin cấu hình thiết lập                        lazada
+    Bật đồng bộ giá                                         lazada
+    Mapping hàng hóa trên sàn Lazada với sản phẩm KV        ${ma_sku_lazada}      ${ma_sp_kv}
+    Lấy item id của sản phẩm                                ${lazada_shop}        ${ma_sp_kv}
+    Thay đổi giá của sản phẩm                               ${ma_sp_kv}
     Kiểm tra đồng bộ giá trên Lazada thông qua API
 
 [Lazada] Thay đổi bảng giá đồng bộ trên lazada
