@@ -476,6 +476,8 @@ Xóa mapping HH Lazada bằng sản phẩm trên sàn
     Log    ${resp.json()}
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    200
+    ${resp}    API GET thông tin hàng hóa trên sàn Lazada    ${input_shop_lzd}    ${ma_Sku_sp_san}
+    should contain     ${resp.text}     "KvProductSku":""
 
 Lấy thông tin tồn kho của sp trên sàn lazada
     [Arguments]    ${item_sku}

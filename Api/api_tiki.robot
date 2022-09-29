@@ -353,6 +353,8 @@ Xóa mapping HH Tiki bằng sản phẩm trên sàn
     Log    ${resp.json()}
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    200
+    ${resp}    API GET thông tin hàng hóa trên sàn Tiki    ${input_shop_tiki}    ${tiki_pr_sku}
+    should contain     ${resp.text}    "KvProductSku":""
 
 API GET thông tin hàng hóa trên sàn Tiki
     [Documentation]     ${channel_id} lấy tại suite setup qua keyword Login qua API

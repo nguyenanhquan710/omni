@@ -776,6 +776,8 @@ Xóa mapping HH Shopee bằng sản phẩm trên sàn
     Log    ${resp.json()}
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    200
+    ${resp}    API GET thông tin hàng hóa trên sàn Shopee     ${shopee_shop}    ${ma_Sku_sp_san}
+    should contain     ${resp.text}     "KvProductSku":""
 
 Chọn bảng giá đồng bộ theo chi nhánh shopee
     [Documentation]
