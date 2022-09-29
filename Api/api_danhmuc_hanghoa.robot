@@ -41,6 +41,7 @@ Lấy thông tin liên kết kênh bán tại danh mục hàng hóa
     Log    ${resp.text}
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    200
+    [Return]     ${resp}
 
 Get list base price - cost - onhand - gia tri quy doi frm API
     [Arguments]    ${list_products}
