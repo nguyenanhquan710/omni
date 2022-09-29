@@ -17,6 +17,40 @@ ${endpoint_mapping_tiki}                            /omnichannel/addproductandma
 ${endpoint_delete_mapping}                          /omnichannel/deleteProductMapping?kvuniqueparam=2020
 
 *** Keywords ***
+Thêm liên kết hàng hóa lên sàn Tiktok tại tab liên kết kênh bán
+    [Arguments]    ${sku_hh_san}    ${ma_hh_kv}
+    #autocompletechannelproduct
+    ${resp}    Lấy thông tin sản phẩm trên sàn qua liên kết kênh bán     ${sku_hh_san}
+    ${id}    set variable    ${resp.json()[0]['Id']}
+    ${ItemId}    set variable    ${resp.json()[0]['ItemId']}
+    ${ParentItemId}    set variable    ${resp.json()[0]['ParentItemId']}
+    ${ItemName}    set variable    ${resp.json()[0]['ItemName']}
+    ${RetailerId}    set variable    ${resp.json()[0]['RetailerId']}
+    ${ChannelId}    set variable    ${resp.json()[0]['ChannelId']}
+    ${kv_pr_id}    get product id     ${ma_hh_kv}
+    ${kv_pr_name}    get product name and price frm api    ${sku_hh_san}
+    #addproductmapping
+    ${body}    set variable    {"ProductMapping":{"Id":"${id}","ProductKvId":${kv_pr_id},"ProductKvSku":"${ma_hh_kv}","ProductKvFullName":"${kv_pr_name}[0]","RetailerId":${RetailerId},"RetailerCode":"${RETAILER_NAME}","ProductChannelId":"${ItemId}","ParentProductChannelId":"${ParentItemId}","ProductChannelSku":"${sku_hh_san}","ChannelId":${ChannelId},"ProductChannelName":"${ItemName}","ProductChannelType":2}}
+    ${path}    set variable     //omnichannel/addproductmapping
+    ${headers}    create dictionary      Authorization=${bearertoken}    Content-Type=application/json;    retailer=${RETAILER_NAME}     accept=application/json, text/plain, */*
+    create session    ss1     ${CHANNEL_API}    headers=${headers}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}    Post request     ss1     ${path}    data=${body}
+    log     ${resp.text}
+    Log    ${resp.request.body}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    #/omnichannel/mappingproducts
+    ${body}    set variable     {"take":20,"skip":0,"page":1,"pageSize":20,"productIds":[${kv_pr_id}],"$skip":0,"$top":20}
+    ${path}    set variable     //omnichannel/mappingproducts
+    ${headers}    create dictionary      Authorization=${bearertoken}    Content-Type=application/json;    retailer=${RETAILER_NAME}
+    create session    ss1     ${CHANNEL_API}    headers=${headers}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}    Post request     ss1     ${path}    data=${body}
+    log     ${resp.text}
+    Log    ${resp.request.body}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200
+
+
 Kiểm tra đồng bộ Tồn trên Tiktok với liên kết 1 vs N khi mapping trùng SKU
     [Arguments]      ${tiktok_shop}    ${ma_sku_hh_san}    ${sl_ton}
     ${resp}    API GET thông tin hàng hóa trên sàn tiktok     ${tiktok_shop}    ${ma_sku_hh_san}

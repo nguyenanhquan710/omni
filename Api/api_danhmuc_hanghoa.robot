@@ -2463,7 +2463,6 @@ Get list total sale and order summary frm api
     END
     Return From Keyword    ${list_result_thanhtien}    ${list_result_order_summary}
 
-
 Get list total sale and newprice incase discount
     [Arguments]    ${list_product}    ${list_soluong}    ${list_ggsp}   ${list_discount_type}
     [Timeout]    3 minutes
@@ -2602,3 +2601,14 @@ Lấy giá hàng hóa trên KV
     ${gia_sp_kv}    get value from json    ${resp.json()}     $..Data[?(@.Code=="${ma_hh_kv}")].BasePrice
     set test variable    ${gia_sp_kv}   ${gia_sp_kv}[0]
 
+Lấy thông tin sản phẩm trên sàn qua liên kết kênh bán
+    [Arguments]     ${sku_hh_san}
+    ${path}    set variable     //omnichannel/autocompletechannelproduct?channelId=${channel_id}&term=${sku_hh_san}
+    ${headers}    create dictionary      Authorization=${bearertoken}    Content-Type=application/json;    retailer=${RETAILER_NAME}
+    create session    ss1     ${CHANNEL_API}    headers=${headers}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}    get request     ss1     ${path}
+    log     ${resp.text}
+    Log    ${resp.request.body}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    [Return]     ${resp}
