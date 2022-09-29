@@ -31,7 +31,7 @@ Thêm liên kết hàng hóa lên sàn Tiktok tại tab liên kết kênh bán
     ${kv_pr_name}    get product name and price frm api    ${sku_hh_san}
     #addproductmapping
     ${body}    set variable    {"ProductMapping":{"Id":"${id}","ProductKvId":${kv_pr_id},"ProductKvSku":"${ma_hh_kv}","ProductKvFullName":"${kv_pr_name}[0]","RetailerId":${RetailerId},"RetailerCode":"${RETAILER_NAME}","ProductChannelId":"${ItemId}","ParentProductChannelId":"${ParentItemId}","ProductChannelSku":"${sku_hh_san}","ChannelId":${ChannelId},"ProductChannelName":"${ItemName}","ProductChannelType":2}}
-    ${path}    set variable     //omnichannel/addproductmapping
+    ${path}    set variable     /omnichannel/addproductmapping
     ${headers}    create dictionary      Authorization=${bearertoken}    Content-Type=application/json;    retailer=${RETAILER_NAME}     accept=application/json, text/plain, */*
     create session    ss1     ${CHANNEL_API}    headers=${headers}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}    Post request     ss1     ${path}    data=${body}
@@ -41,7 +41,7 @@ Thêm liên kết hàng hóa lên sàn Tiktok tại tab liên kết kênh bán
     Should Be Equal As Strings    ${resp.status_code}    200
     #/omnichannel/mappingproducts
     ${body}    set variable     {"take":20,"skip":0,"page":1,"pageSize":20,"productIds":[${kv_pr_id}],"$skip":0,"$top":20}
-    ${path}    set variable     //omnichannel/mappingproducts
+    ${path}    set variable     /omnichannel/mappingproducts
     ${headers}    create dictionary      Authorization=${bearertoken}    Content-Type=application/json;    retailer=${RETAILER_NAME}
     create session    ss1     ${CHANNEL_API}    headers=${headers}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}    Post request     ss1     ${path}    data=${body}

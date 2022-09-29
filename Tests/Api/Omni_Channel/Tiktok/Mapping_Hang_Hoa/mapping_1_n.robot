@@ -87,4 +87,4 @@ Kiểm tra mapping 1-n khi bật Tự động liên kết các mặt hàng, nế
     Tính số lượng tồn khi liên kết 1 hh KV và 4 hh sàn              ${ton_kho}
     Kiểm tra đồng bộ Tồn trên Tiktok với liên kết 1 vs N khi mapping trùng SKU          ${tiktok_shop}    ${sku_hh_san}    ${sl_ton}
     Kiểm tra đồng bộ Tồn trên Tiktok với liên kết 1 vs N khi mapping trùng SKU          ${tiktok_shop}    ${sku_hh_11135}    ${sl_ton}
-    [Teardown]    run keyword and ignore error    Xóa mapping hàng hóa trên sàn tiktok      ${tiktok_shop}      ${sku_hh_11135}    
+    [Teardown]    run keyword and ignore error    Xóa mapping hàng hóa trên sàn tiktok      ${tiktok_shop}      ${sku_hh_11135}
