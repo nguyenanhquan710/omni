@@ -67,7 +67,7 @@ Tính số lượng tồn khi liên kết 1 hh KV và 4 hh sàn
     ${ton_3}    evaluate    (${tong_ton}-${ton_4})//3
     ${ton_2}    evaluate    (${tong_ton}-${ton_3}-${ton_4})//2
     ${ton_1}    evaluate     ${tong_ton}-(${ton_3}+${ton_2}+${ton_4})
-    @{sl_ton}    create list     ${ton_1}    ${ton_2}    ${ton_3}
+    @{sl_ton}    create list     ${ton_1}    ${ton_2}    ${ton_3}    ${ton_4}
     set test variable    @{sl_ton}    @{sl_ton}
 
 Check liên kết 1 - n tại thông tin liên kết kênh bán tại danh mục hàng hóa

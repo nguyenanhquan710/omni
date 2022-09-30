@@ -77,6 +77,7 @@ Kiểm tra mapping 1-n khi bật Tự động liên kết các mặt hàng, nế
     Tạo tồn ngẫu nhiên hh KV
     Tạo giá bán ngẫu nhiên hh KV
     Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_kv}         ${ten_hh_kv}
+    Update product thr API                                          pro     ${ma_hh_kv}     none     ${gia_ban}     ${ton_kho}
     Check liên kết 1 - N giữa SP sàn và KV                          ${ma_hh_kv}         ${ten_hh_san_0}     ${ten_hh_san_1}     ${ten_hh_san_2}
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                ${sku_hh_11135}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok        ${tiktok_shop}      ${sku_hh_11135}          ${ma_hh_kv}
