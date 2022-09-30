@@ -2,7 +2,8 @@
 Resource    ../../../../../Api/import.robot
 Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 
-Suite Setup        Login qua API
+Suite Setup        run keywords     Login qua API
+...                AND              Kiểm tra hàng hóa KV đã được tạo           ${ma_sp_kv}         ${ten_sp_kv}
 
 *** Variables ***
 ${ma_sp_kv}           TIKTOKMAP
