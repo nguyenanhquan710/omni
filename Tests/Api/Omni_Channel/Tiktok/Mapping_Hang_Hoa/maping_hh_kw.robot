@@ -3,6 +3,19 @@ Resource    ../../../../../Api/import.robot
 Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 
 *** Keywords ***
+Kiểm tra Lịch sử đồng bộ
+    [Arguments]     @{noi_dung}
+    run keyword and warn on failure     Kiểm tra nội dung đồng bộ trên lịch sử thao tác    @{noi_dung}
+
+Kiểm tra nội dung đồng bộ trên lịch sử thao tác
+    [Arguments]    @{noi_dung}
+    FOR     ${i}    IN RANGE     ${retry}
+        ${check}    run keyword and return status     Kiểm tra nội dung lịch sử thao tác     @{noi_dung}
+        exit for loop if     ${check}
+        run keyword if      '${check}'=='False'    sleep     ${retry_interval}
+        run keyword if      '${i}'=='3'    FAIL      Chưa có LSTT đồng bộ tồn
+    END
+
 Login qua API
     Get BearerToken as suite variable    admin
     Lấy access token của sàn     tiktok
@@ -45,6 +58,15 @@ Tính số lượng tồn khi liên kết 1 hh KV và 3 hh sàn
     ${ton_3}    evaluate    ${tong_ton}//3
     ${ton_2}    evaluate    (${tong_ton}-${ton_3})//2
     ${ton_1}    evaluate     ${tong_ton}-(${ton_3}+${ton_2})
+    @{sl_ton}    create list     ${ton_1}    ${ton_2}    ${ton_3}
+    set test variable    @{sl_ton}    @{sl_ton}
+
+Tính số lượng tồn khi liên kết 1 hh KV và 4 hh sàn
+    [Arguments]     ${tong_ton}
+    ${ton_4}    evaluate    ${tong_ton}//4
+    ${ton_3}    evaluate    (${tong_ton}-${ton_4})//3
+    ${ton_2}    evaluate    (${tong_ton}-${ton_3}-${ton_4})//2
+    ${ton_1}    evaluate     ${tong_ton}-(${ton_3}+${ton_2}+${ton_4})
     @{sl_ton}    create list     ${ton_1}    ${ton_2}    ${ton_3}
     set test variable    @{sl_ton}    @{sl_ton}
 
