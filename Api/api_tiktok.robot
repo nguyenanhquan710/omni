@@ -78,8 +78,8 @@ Xóa mapping hàng hóa trên sàn tiktok
     [Documentation]     CHÚ Ý SAU kyeword này sẽ tắt tự động mapping hh, vì không tắt mapping hh không xóa được mapping hh nếu trừng SKU
     ...    để xóa mapping 1-n nên truyền item id của sp thêm vào arguments vì đối với sp trùng sku trên sàn rất khó để xóa đúng sp cần xóa liên kết
     [Arguments]     ${input_tiktok}     ${ma_Sku_sp_san}    ${item_id}=no
-    Lấy thông tin cấu hình thiết lập                                lazada
-    Tùy chỉnh đồng bộ mapping hàng hóa                              lazada              auto_mapping_product=${False}
+    Lấy thông tin cấu hình thiết lập                                tiktok
+    Tùy chỉnh đồng bộ mapping hàng hóa                              tiktok              auto_mapping_product=${False}
     ${get_channel_id}   Get tiktok channel id thr API                     ${input_tiktok}
     ${resp}    API GET thông tin hàng hóa trên sàn tiktok             ${input_tiktok}      ${ma_Sku_sp_san}    #thay bằng tên HH nếu mapping trùng sku 1- n
     ${get_product_kv_id}    get value from json     ${resp.json()}    $.Data..KvProductId
