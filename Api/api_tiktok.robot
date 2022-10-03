@@ -13,10 +13,58 @@ ${mockapi_tiktok}                                   https://kvpos.com:57822
 ${endpoint_tiktok_get_product_detail}               /api/products/details
 ${endpoint_tiktok}                                  /tiktoks
 ${endpoint_product_tiktok}                          /omnichannel/getproductbychannelid?ChannelId={0}&BranchId={1}&channelType=5
-${endpoint_mapping_tiki}                            /omnichannel/addproductandmapping?kvuniqueparam=2020
 ${endpoint_delete_mapping}                          /omnichannel/deleteProductMapping?kvuniqueparam=2020
 
 *** Keywords ***
+Xóa mapping hàng hóa trên sàn tiktok qua danh mục hàng hóa
+    [Documentation]     Key này không tắt tự động mapping hh khi trùng SKU => nếu bật tính năng này thì keyword này sẽ fail
+    [Arguments]       ${ma_hh_KV}    ${item_id}=no
+    #/omnichannel/mappingproducts
+    ${kv_pr_id}    get product id     ${ma_hh_KV}
+    ${body}    set variable     {"take":20,"skip":0,"page":1,"pageSize":20,"productIds":[${kv_pr_id}],"$skip":0,"$top":20}
+    ${path}    set variable     /omnichannel/mappingproducts
+    ${headers}    create dictionary      Authorization=${bearertoken}    Content-Type=application/json;    retailer=${RETAILER_NAME}
+    create session    ss1     ${CHANNEL_API}    headers=${headers}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}    Post request     ss1     ${path}    data=${body}
+    log     ${resp.text}
+    Log    ${resp.request.body}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    # lấy ProductMappings ID
+    ${Id_pr_mapping_1}    set variable     ${resp.json()['Data'][0]['ProductMappings'][0]['Id']}
+    ${Id_pr_mapping_2}    run keyword if     '${item_id}'!='no'    get value from json      ${resp.json()}    $..Data..ProductMappings[?(@.ProductChannelId=='${item_id}')].Id
+    ${Id_pr_mapping}    set variable if     '${item_id}'!='no'    ${Id_pr_mapping_2}[0]    ${Id_pr_mapping_1}
+    ${headers}=    Create Dictionary    branchid=${BRANCH_ID}       retailer=${RETAILER_NAME}     Authorization=${bearertoken}
+    ${body}    set variable     {"ProductMappingId":"${Id_pr_mapping}"}
+    Create Session    lolo    ${CHANNEL_API}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    Delete Request    lolo     //omnichannel/deleteProductMappingById?ProductMappingId=${Id_pr_mapping}       headers=${headers}    data=${body}
+    Log    ${resp.request.body}
+    Log    ${resp.json()}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    [Return]     ${resp.json()}
+
+Kiểm tra đồng bộ Tồn trên Tiktok bằng item id
+    [Arguments]    ${tiktok_shop}     ${sl_ton}     @{item_id}
+    ${fail_retry}   evaluate    ${retry}-1
+    FOR    ${item}    IN     @{item_id}
+        FOR    ${i}    IN RANGE     ${retry}
+            ${timestamp}     get timestamp
+            ${path}          Catenate    ${endpoint_tiktok_get_product_detail}?app_key=${tiktok_app_key}&product_id=${item}&shop_id=${tiktok_api_shop_id}&timestamp=${timestamp}
+            ${sign}          Get Signature Tiktok    ${path}    ${tiktok_app_secret}
+            ${path}          Catenate    ${path}&sign=${sign}&access_token=${tiktok_bearer_token}
+            Create Session   API    ${tiktok_host}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+            ${response}=     Get Request    API   ${path}
+            Log    ${response.text}
+            ${ton_tiktok}    Get data from response json   ${response.json()}     $..available_stock
+            log     ${ton_tiktok}
+            ${check}    run keyword and return status     list should contain value    ${sl_ton}     ${ton_tiktok}
+            run keyword if    '${check}'=='False'    sleep       ${retry_interval}
+            exit for loop if     ${check}
+            run keyword if     '${i}'=='${fail_retry}'    fail    chưa đồng bộ tồn "${sl_ton} not contain  ${ton_tiktok}
+        END
+    END
+
 Thêm liên kết hàng hóa lên sàn Tiktok tại tab liên kết kênh bán
     [Arguments]    ${sku_hh_san}    ${ma_hh_kv}
     #autocompletechannelproduct
@@ -39,17 +87,6 @@ Thêm liên kết hàng hóa lên sàn Tiktok tại tab liên kết kênh bán
     Log    ${resp.request.body}
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    200
-    #/omnichannel/mappingproducts
-    ${body}    set variable     {"take":20,"skip":0,"page":1,"pageSize":20,"productIds":[${kv_pr_id}],"$skip":0,"$top":20}
-    ${path}    set variable     /omnichannel/mappingproducts
-    ${headers}    create dictionary      Authorization=${bearertoken}    Content-Type=application/json;    retailer=${RETAILER_NAME}
-    create session    ss1     ${CHANNEL_API}    headers=${headers}     verify=True   timeout=${timeout}     max_retries=${max_retries}
-    ${resp}    Post request     ss1     ${path}    data=${body}
-    log     ${resp.text}
-    Log    ${resp.request.body}
-    log    ${resp.status_code}
-    Should Be Equal As Strings    ${resp.status_code}    200
-
 
 Kiểm tra đồng bộ Tồn trên Tiktok với liên kết 1 vs N khi mapping trùng SKU
     [Arguments]      ${tiktok_shop}    ${ma_sku_hh_san}    ${sl_ton}
@@ -78,8 +115,8 @@ Xóa mapping hàng hóa trên sàn tiktok
     [Documentation]     CHÚ Ý SAU kyeword này sẽ tắt tự động mapping hh, vì không tắt mapping hh không xóa được mapping hh nếu trừng SKU
     ...    để xóa mapping 1-n nên truyền item id của sp thêm vào arguments vì đối với sp trùng sku trên sàn rất khó để xóa đúng sp cần xóa liên kết
     [Arguments]     ${input_tiktok}     ${ma_Sku_sp_san}    ${item_id}=no
-    Lấy thông tin cấu hình thiết lập                                lazada
-    Tùy chỉnh đồng bộ mapping hàng hóa                              lazada              auto_mapping_product=${False}
+    Lấy thông tin cấu hình thiết lập                                tiktok
+    Tùy chỉnh đồng bộ mapping hàng hóa                              tiktok              auto_mapping_product=${False}
     ${get_channel_id}   Get tiktok channel id thr API                     ${input_tiktok}
     ${resp}    API GET thông tin hàng hóa trên sàn tiktok             ${input_tiktok}      ${ma_Sku_sp_san}    #thay bằng tên HH nếu mapping trùng sku 1- n
     ${get_product_kv_id}    get value from json     ${resp.json()}    $.Data..KvProductId
@@ -166,21 +203,22 @@ API GET thông tin hàng hóa trên sàn tiktok
 
 API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok
     [Documentation]    ADD mapping hàng hóa tại danh sách hàng liên kết
-    [Arguments]         ${input_tiktok}     ${ma_Sku_sp_san}     ${ma_hh_KV}
+    [Arguments]         ${input_tiktok}     ${ma_Sku_sp_san}     ${ma_hh_KV}     ${ItemId_1}=no
     ${get_item_id}     ${get_map_id}     Get map id, item id in Tiktok by product code thr API     ${input_tiktok}    ${ma_Sku_sp_san}
     ${get_channel_id}   Get tiktok channel id thr API                     ${input_tiktok}
-    ${response}         API GET thông tin hàng hóa trên sàn tiktok        ${input_tiktok}
-    #${ten_sp_tren_san}    get value from json      ${response.json()}    $..Data[?(@.ItemSku=='${ma_Sku_sp_san}')].ItemName
+    ${response}         API GET thông tin hàng hóa trên sàn tiktok        ${input_tiktok}     ${ma_Sku_sp_san}
+    ${ten_sp_tren_san}    get value from json      ${response.json()}    $..Data[?(@.ItemSku=='${ma_Sku_sp_san}')].ItemName
     ${ItemId}       get value from json            ${response.json()}    $..Data[?(@.ItemSku=='${ma_Sku_sp_san}')].ItemId
-    ${ParentItemId}       get value from json      ${response.json()}    $..Data[?(@.ItemSku=='${ma_Sku_sp_san}')].ParentItemId
-    ${ten_sp_tren_san}    set variable             ${ItemId}[0]
+    ${ten_sp_tren_san}    set variable             ${ten_sp_tren_san}[0]
+    ${ItemId_2}      set variable if     ${ItemId}    ${ItemId}[0]     0
+    run keyword if       '${ItemId_2}'=='0'    Fail    Hàng hóa trên sàn có '${ma_Sku_sp_san}' không tồn tại
+    ${ItemId}     set variable if     '${ItemId_1}'!='no'    ${ItemId_1}    ${ItemId_2}
+    ${ParentItemId}       get value from json      ${response.json()}    $..Data[?(@.ItemId=='${ItemId}')].ParentItemId
     ${ParentItemId}       set variable             ${ParentItemId}[0]
-    ${ItemId}      set variable if     ${ItemId}    ${ItemId}[0]     0
-    run keyword if       '${ItemId}'=='0'    Fail    Hàng hóa trên sàn có '${ma_Sku_sp_san}' không tồn tại
     ${retailerID}   get retailerid
     ${kv_pr_id}     get product id     ${ma_hh_KV}
     ${ten_hh_kv}    ${none}    get product name and price frm api     ${ma_hh_KV}
-    ${body}    catenate    {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://seller-vn.tiktok.com/product/edit/${ParentItemId}","Id":"${get_map_id}","ItemId":"${get_item_id}","ItemName":"${ten_sp_tren_san}","ItemSku":"${ma_Sku_sp_san}","ParentItemId":"${ParentItemId}","ChannelType":2,"Type":1,"RetailerId":${retailerID},"RetailerCode":"${RETAILER_NAME}","BranchId":${branch_id},"ChannelId":${get_channel_id},"IsConnected":false,"KvProductId":${kv_pr_id},"KvProductSku":"${ma_hh_KV}","ErrorMessage":"","Status":"UNLIST","isSearch":true,"productSearchParam":"${ma_hh_KV}","KvProductFullName":"${ten_hh_kv}"}}
+    ${body}    catenate    {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://seller-vn.tiktok.com/product/edit/${ParentItemId}","Id":"${get_map_id}","ItemId":"${ItemId}","ItemName":"${ten_sp_tren_san}","ItemSku":"${ma_Sku_sp_san}","ParentItemId":"${ParentItemId}","ChannelType":2,"Type":1,"RetailerId":${retailerID},"RetailerCode":"${RETAILER_NAME}","BranchId":${branch_id},"ChannelId":${get_channel_id},"IsConnected":false,"KvProductId":${kv_pr_id},"KvProductSku":"${ma_hh_KV}","ErrorMessage":"","Status":"UNLIST","isSearch":true,"productSearchParam":"${ma_hh_KV}","KvProductFullName":"${ten_hh_kv}"}}
     log        ${body}
     ${headers}   create dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     branchid=${BRANCH_ID}
     create session    session1    ${CHANNEL_API}    headers=${headers}    verify=True
