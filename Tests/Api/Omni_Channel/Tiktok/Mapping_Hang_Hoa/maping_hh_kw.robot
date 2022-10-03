@@ -145,7 +145,7 @@ Check liên kết 1 - N giữa SP sàn và KV
         END
     END
 
-Kiểm tra chưa có liên kết hh đối với sp trên sàn
+Kiểm tra và hủy liên kết hh đối với sp trên sàn
     [Arguments]    ${sku_sp_san}    # có thể thay bằng tên sp
     ${resp}    API GET thông tin hàng hóa trên sàn tiktok     ${tiktok_shop}       ${sku_sp_san}
     @{ten_hh_san}     get value from json      ${resp.json()}    $..Data[?(@.ItemSku=='${sku_hh_san}')].ItemName
@@ -154,7 +154,8 @@ Kiểm tra chưa có liên kết hh đối với sp trên sàn
     FOR     ${i}    IN RANGE    ${lenght}
         ${res}    API GET thông tin hàng hóa trên sàn tiktok      ${tiktok_shop}      ${ten_hh_san}[${i}]
         ${check}    run keyword and return status     should contain      ${res.text}   "KvProductId":0
-        run keyword if    '${check}'!='True'     Xóa mapping hàng hóa trên sàn tiktok    ${tiktok_shop}      ${sku_sp_san}     ${list_item_id}[${i}]
+        ${ma_hh_kv}    set variable if    '${check}'!='True'    Get Value From Json      $..Data[?(@.ItemSku=='${sku_sp_san}')].KvProductSku
+        run keyword if    '${check}'!='True'     Xóa mapping hàng hóa trên sàn tiktok qua danh mục hàng hóa    ${ma_hh_kv}[0]     ${list_item_id}[${i}]
     END
 
 Tạo biến hàng hóa cho sp trùng sku và sp KV

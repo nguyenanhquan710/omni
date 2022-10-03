@@ -121,8 +121,8 @@ Xóa mapping hàng hóa trên sàn tiktok
     ${resp}    API GET thông tin hàng hóa trên sàn tiktok             ${input_tiktok}      ${ma_Sku_sp_san}    #thay bằng tên HH nếu mapping trùng sku 1- n
     ${get_product_kv_id}    get value from json     ${resp.json()}    $.Data..KvProductId
     ${get_item_id_1}    get value from json     ${resp.json()}    $.Data..ItemId
-    ${get_item_id}    set variable if     '${item_id}'!='no'    ${get_item_id_1}    ${item_id}
-    ${data_str}    Set Variable     {"ChannelId":${get_channel_id},"KvProductId":${get_product_kv_id}[0],"ChannelProductId":"${get_item_id}[0]"}
+    ${get_item_id}    set variable if     '${item_id}'!='no'     ${item_id}     ${get_item_id_1}[0]
+    ${data_str}    Set Variable     {"ChannelId":${get_channel_id},"KvProductId":${get_product_kv_id}[0],"ChannelProductId":"${get_item_id}"}
     Log    ${data_str}
     ${headers}=    Create Dictionary    branchid=${BRANCH_ID}       retailer=${RETAILER_NAME}     Authorization=${bearertoken}    Content-Type=application/json;
     Create Session    lolo    ${CHANNEL_API}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}

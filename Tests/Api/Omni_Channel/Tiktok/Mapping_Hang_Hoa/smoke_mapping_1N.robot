@@ -23,7 +23,7 @@ ${ten_nhom}                     auto_test
     Tạo biến hàng hóa cho sp trùng sku và sp KV                     11132tiktokMAP          11132tiktokMAP     11132titok maping hh 1 - N khi thêm hh
     Tạo tồn ngẫu nhiên hh KV
     Tạo giá bán ngẫu nhiên hh KV
-    Kiểm tra chưa có liên kết hh đối với sp trên sàn                ${sku_hh_san}
+    Kiểm tra và hủy liên kết hh đối với sp trên sàn                ${sku_hh_san}
     Lấy thông tin cấu hình thiết lập                                tiktok
     Tùy chỉnh đồng bộ mapping hàng hóa                              tiktok          auto_mapping_product=${True}
     Tạo hàng hoá KV trên trang Danh mục qua API                     ${ma_hh_kv}     ${ten_hh_kv}        ${ten_nhom}         ${gia_ban}      5000      ${ton_kho}
@@ -52,7 +52,7 @@ ${ten_nhom}                     auto_test
     Update product thr API                                      pro     ${ma_hh_kv}     none     ${gia_ban}     ${ton_kho}
     Check liên kết 1 - N giữa SP sàn và KV                      ${ma_hh_kv}             ${ten_hh_san_0}     ${ten_hh_san_1}
     #Chọn tab Liên kết kênh bán
-    Kiểm tra chưa có liên kết hh đối với sp trên sàn                                    cdcdcd11
+    Kiểm tra và hủy liên kết hh đối với sp trên sàn                                    cdcdcd11
     Thêm liên kết hàng hóa lên sàn Tiktok tại tab liên kết kênh bán                     cdcdcd11            ${ma_hh_kv}
     # Kiểm tra liên kết tại Thiết lập cửa hàng
     Check liên kết 1 - N giữa SP sàn và KV                          ${ma_hh_kv}         cdcdcd11     ${ten_hh_san_0}     ${ten_hh_san_1}
@@ -79,7 +79,7 @@ Kiểm tra mapping 1-n khi bật Tự động liên kết các mặt hàng, nế
     Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_kv}         ${ten_hh_kv}
     Update product thr API                                          pro     ${ma_hh_kv}     none     ${gia_ban}     ${ton_kho}
     Check liên kết 1 - N giữa SP sàn và KV                          ${ma_hh_kv}         ${ten_hh_san_0}     ${ten_hh_san_1}     ${ten_hh_san_2}
-    Kiểm tra chưa có liên kết hh đối với sp trên sàn                ${sku_hh_11135}
+    Kiểm tra và hủy liên kết hh đối với sp trên sàn                ${sku_hh_11135}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok        ${tiktok_shop}      ${sku_hh_11135}          ${ma_hh_kv}
     Check liên kết 1 - n tại thông tin liên kết kênh bán tại danh mục hàng hóa          ${ma_hh_kv}         "ProductName":"${ten_hh_san_1}"    "ProductName":"${ten_hh_san_2}"
     ...                                                             "ProductName":"${ten_hh_san_0}"     "ProductName":"${ten_hh_san_11135}"

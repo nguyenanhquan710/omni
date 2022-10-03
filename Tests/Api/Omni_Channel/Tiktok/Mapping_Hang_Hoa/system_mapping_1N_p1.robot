@@ -100,7 +100,7 @@ Kiểm tra mapping 1-n khi Tắt "Tự động liên kết các mặt hàng, n�
     Tạo biến hàng hóa cho sp trùng sku và sp KV                     ZZZIN1          ZZZIN1     11158titok maping hh 1 - N khi xóa lk DMHH
     Lấy Item ID của sản phẩm                                        ${sku_hh_san}
     Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_kv}         ${ten_hh_kv}
-    Kiểm tra chưa có liên kết hh đối với sp trên sàn                ${sku_hh_san}
+    Kiểm tra và hủy liên kết hh đối với sp trên sàn                ${sku_hh_san}
     Lấy thông tin cấu hình thiết lập                                tiktok
     Tùy chỉnh đồng bộ mapping hàng hóa                              tiktok                  auto_mapping_product=${False}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok        ${tiktok_shop}      ${sku_hh_san}     ${ma_hh_kv}    ${item_id_0}
