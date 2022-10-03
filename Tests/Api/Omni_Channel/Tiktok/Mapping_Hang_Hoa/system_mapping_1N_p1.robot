@@ -74,7 +74,35 @@ Kiểm tra chức năng xóa liên kết tại DMHH khi Bật Tự động liên
     Lấy thông tin cấu hình thiết lập                                tiktok
     Tùy chỉnh đồng bộ mapping hàng hóa                              tiktok                  auto_mapping_product=${True}
     Xóa mapping hàng hóa trên sàn tiktok qua danh mục hàng hóa khi bật trùng sku      ${ma_hh_kv}   ${item_id_0}
+    ...     Hàng đang tự động liên kết khi trùng Mã hàng - SKU. Bạn không thể hủy liên kết.
 
+Check xóa hàng KV khi liên kết hh 1-N
+    [Tags]     11140     tiktok      system    live    dev       api     mapping
+    Tạo biến hàng hóa cho sp trùng sku và sp KV                     ZZZIN1          ZZZIN1     11158titok maping hh 1 - N khi xóa lk DMHH
+    Lấy Item ID của sản phẩm                                        ${sku_hh_san}
+    Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_kv}         ${ten_hh_kv}
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok        ${tiktok_shop}      ${sku_hh_san}     ${ma_hh_kv}    ${item_id_0}
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok        ${tiktok_shop}      ${sku_hh_san}     ${ma_hh_kv}    ${item_id_1}
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok        ${tiktok_shop}      ${sku_hh_san}     ${ma_hh_kv}    ${item_id_2}
+    delete product thr api                                          ${ma_hh_kv}
+    Kiểm tra hủy liên kết 1-N giữa sản phẩm KV và sp sàn            ${sku_hh_san}   ${item_id_0}
+    Kiểm tra hủy liên kết 1-N giữa sản phẩm KV và sp sàn            ${sku_hh_san}   ${item_id_1}
+    Kiểm tra hủy liên kết 1-N giữa sản phẩm KV và sp sàn            ${sku_hh_san}   ${item_id_2}
 
-dhjflf
-    Xóa mapping hàng hóa trên sàn tiktok qua danh mục hàng hóa       ZZZIN1
+Kiểm tra mapping 1-n khi Tắt "Tự động liên kết các mặt hàng, nếu trùng Mã hàng - SKU" bằng cách thêm mới hàng hóa kv tại Thiết lập cửa hàng
+    [Documentation]     1. Tắt Tự động liên kết các mặt hàng, nếu trùng Mã hàng - SKU    2. Trên sàn có 3 hàng SKU giống nhau là 11111 và chưa có liên kết nào
+    ...     3. Tại Thiết lập cửa hàng >> Danh sách liên kết >> Chọn 1 hàng sku 11111: Click dấu + thêm hàng4. Nhập mã hàng: 111115. Giá: 35.0006. Tồn: 307. Kiểm tra ds liên kết tại Thiết lập cửa hàng8. Kiểm tra liên kết tại DMHH
+    ...     EXCEPT    Liên kết tại Thiết lập cửa hàng: + Mã hàng 11111 KV chỉ liên kết với 1 sku 11111 vừa chọn+ Không tự động map với 2 sku 11111 còn lại
+    ...     Liên kết tại DMHH:+ Chỉ có 1 liên kết với 1 sku 11111+ Tại bên phải sản phẩm sàn hiển thị icon xóa và "+"
+    [Tags]     KOL-11142    tiktok      system    live    dev       api     mapping
+    Lấy thông tin cấu hình thiết lập                                tiktok
+    Bật đồng bộ tồn                                                 tiktok                  distribute_multimapping=True
+    Tạo biến hàng hóa cho sp trùng sku và sp KV                     ZZZIN1          ZZZIN1     11158titok maping hh 1 - N khi xóa lk DMHH
+    Lấy Item ID của sản phẩm                                        ${sku_hh_san}
+    Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_kv}         ${ten_hh_kv}
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                ${sku_hh_san}
+    Lấy thông tin cấu hình thiết lập                                tiktok
+    Tùy chỉnh đồng bộ mapping hàng hóa                              tiktok                  auto_mapping_product=${False}
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok        ${tiktok_shop}      ${sku_hh_san}     ${ma_hh_kv}    ${item_id_0}
+    Kiểm tra không có liên kết giữa hh KV và sàn                    ${ma_hh_kv}    ${item_id_1}
+    Kiểm tra không có liên kết giữa hh KV và sàn                    ${ma_hh_kv}    ${item_id_2}

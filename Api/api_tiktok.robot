@@ -18,7 +18,7 @@ ${endpoint_delete_mapping}                          /omnichannel/deleteProductMa
 *** Keywords ***
 Xóa mapping hàng hóa trên sàn tiktok qua danh mục hàng hóa
     [Documentation]     Key này không tắt tự động mapping hh khi trùng SKU => nếu bật tính năng này thì keyword này sẽ fail
-    [Arguments]       ${ma_hh_KV}    ${item_id}=no
+    [Arguments]       ${ma_hh_KV}    ${item_id}=no    ${check_msg}=no
     #/omnichannel/mappingproducts
     ${kv_pr_id}    get product id     ${ma_hh_KV}
     ${body}    set variable     {"take":20,"skip":0,"page":1,"pageSize":20,"productIds":[${kv_pr_id}],"$skip":0,"$top":20}
@@ -41,8 +41,8 @@ Xóa mapping hàng hóa trên sàn tiktok qua danh mục hàng hóa
     Log    ${resp.request.body}
     Log    ${resp.json()}
     log    ${resp.status_code}
-    Should Be Equal As Strings    ${resp.status_code}    200
-    [Return]     ${resp.json()}
+    run keyword if    '${check_msg}'=='no'    Should Be Equal As Strings    ${resp.status_code}    200
+    [Return]     ${resp}
 
 Kiểm tra đồng bộ Tồn trên Tiktok bằng item id
     [Arguments]    ${tiktok_shop}     ${sl_ton}     @{item_id}
