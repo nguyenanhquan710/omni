@@ -6,10 +6,6 @@ Resource    maping_hh_kw.robot
 Suite Setup        Login qua API
 
 *** Variables ***
-${sku_hh_11135}                 SP0001
-${ten_hh_san_11135}             bộ đồ chơi ghép hình - loại 1
-${ten_nhom}                     auto_test
-
 *** Test Cases ***
 Kiểm tra hủy bỏ liên kết khi bật Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi bằng cách Sửa Mã hàng KV trùng với sku khác
     [Documentation]    1. Bật Tự động liên kết các mặt hàng, nếu trùng Mã hàng - SKU      2. Bật Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi
@@ -38,3 +34,18 @@ Kiểm tra hủy bỏ liên kết khi bật Xóa liên kết hàng hóa nếu M�
     [Teardown]     run keywords     run keyword and ignore error     Update product thr API     pro     11138tiktok11138     11138TiktokATCH38     none     none
         ...         AND    Lấy thông tin cấu hình thiết lập                                tiktok
         ...         AND    Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi        tiktok                  auto_delete_mapping_product=${False}
+
+Kiểm tra chức năng xóa liên kết tại Thiết lập cửa hàng khi bật Tự động liên kết
+    [Tags]    KOL-11157    tiktok      system    live    dev       api     mapping
+    Lấy thông tin cấu hình thiết lập                                tiktok
+    Bật đồng bộ tồn                                                 tiktok                  distribute_multimapping=True
+    Tạo biến hàng hóa cho sp trùng sku và sp KV                     ZZZIN1          ZZZIN1     11158titok maping hh 1 - N khi xóa lk DMHH
+    Lấy Item ID của sản phẩm                                        ${sku_hh_san}
+    Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_kv}         ${ten_hh_kv}
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok        ${tiktok_shop}      ${sku_hh_san}     ${ma_hh_kv}    ${item_id_0}
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok        ${tiktok_shop}      ${sku_hh_san}     ${ma_hh_kv}    ${item_id_1}
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok        ${tiktok_shop}      ${sku_hh_san}     ${ma_hh_kv}    ${item_id_2}
+    Lấy thông tin cấu hình thiết lập                                tiktok
+    Tùy chỉnh đồng bộ mapping hàng hóa                              tiktok              auto_mapping_product=${True}
+    Xóa mapping hàng hóa trên sàn tiktok qua danh sách liên kết khi bật trùng sku       ${tiktok_shop}     ${ma_hh_kv}   ${item_id_0}     auto_mapping_pr=Yes
+    ...     Hàng đang tự động liên kết khi trùng Mã hàng - SKU. Bạn không thể hủy liên kết.
