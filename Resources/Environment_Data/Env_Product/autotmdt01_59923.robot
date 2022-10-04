@@ -63,7 +63,7 @@ ${tiktok_api_shop_id}       7494627850020292845
 #Api
 ${XTEAM_TOOL_URL}           https://kvpos.com:53000
 ${API_URL}                  https://autotmdt01.kvpos.com:59923/api
-${CHANNEL_API}              https://autotmdt01.kvpos.com:59923/api      #https://kvpos.com:57923
+${CHANNEL_API}              https://kvpos.com:57923
 ${BRANCH_ID}                2911
 ${LATESTBRANCH}             LatestBranch_384313_140323
 ${URL}                      https://autotmdt01.kvpos.com:59923
@@ -77,6 +77,6 @@ ${WARRANTY_API}             https://kvpos.com:53310/api
 ${TIMESHEET_API}            https://kvpos.com:55010
 
 #Facebook Pos
-${fb_pos_bearertoken}       Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiIsImtpZCI6IjJYViJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoyMDkwMiwiaWF0IjoxNjU2NDA0NTUzLCJleHAiOjE2NTg5OTY1NTMsInByZWZlcnJlZF91c2VybmFtZSI6ImFkbWluIiwicm9sZXMiOlsiVXNlciJdLCJrdnNlcyI6ImFlOTEwZjI0MzQ0YTQxMDk5ZjVkYTliMDZkMzVkNTVmIiwia3Z1aWQiOjIwOTAyLCJrdnV0eXBlIjowLCJrdnVsaW1pdCI6IkZhbHNlIiwia3Z1YWRtaW4iOiJUcnVlIiwia3Z1YWN0IjoiVHJ1ZSIsImt2dWxpbWl0dHJhbnMiOiJGYWxzZSIsImt2dXNob3dzdW0iOiJUcnVlIiwia3ZiaWQiOjI5MTEsImt2cmluZGlkIjo5LCJrdnJjb2RlIjoiYXV0b3RtZHQwMSIsImt2cmlkIjo2NjcxOTgsImt2dXJpZCI6NjY3MTk4LCJrdnJnaWQiOjEsInBlcm1zIjoiIn0.qmxob4WvuSxVfJ1O0nbanyjShoRwxsgOtPKQh6P3VOM
+${fb_pos_bearertoken}       Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6InNCeCJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoyMDkwMiwiaWF0IjoxNjY0MjYyMDg0LCJleHAiOjE2NjY4NTQwODQsInByZWZlcnJlZF91c2VybmFtZSI6ImFkbWluIiwicm9sZXMiOlsiVXNlciJdLCJrdnNlcyI6IjdjYTU3ZWZmZTA0YTQ3ZTVhZTNkN2E5ZDgyM2YzNDJkIiwia3Z1aWQiOjIwOTAyLCJrdnV0eXBlIjowLCJrdnVsaW1pdCI6IkZhbHNlIiwia3Z1YWRtaW4iOiJUcnVlIiwia3Z1YWN0IjoiVHJ1ZSIsImt2dWxpbWl0dHJhbnMiOiJGYWxzZSIsImt2dXNob3dzdW0iOiJUcnVlIiwia3ZiaWQiOjI5MTEsImt2cmluZGlkIjo5LCJrdnJjb2RlIjoiYXV0b3RtZHQwMSIsImt2cmlkIjo2NjcxOTgsImt2dXJpZCI6NjY3MTk4LCJrdnJnaWQiOjEsInBlcm1zIjoiIn0.NIx8xAQhbDCDZfBt6JhHoKJS63_H5ni5x-0vdLw6dP0GJgD1CDtLEqo07Gzs1WRoSdTmB0XyNa3Qiwk8iD0LeYNM5Rpegvxa2QrmELTwIgTk9SEpFSxJveKcmUZiWXAROckO_ykSjSSIchGt9uNP1SgetSd2p1ogk6iPgt6z6sVyeHbbKmulert5liNAoJ-LtGohe4djnMA98ZQw5d6U8Ca-2nUn3fOLh6SynsrF2Ts23J3V-wOwtnp0rt6RwZpdoRCTKeXkAUw7OxQDQnr6TaxvFg4ndrItP-lXFk6CU9kiOEvhLwZE9LZwEFJhibSa3feJIApbLIy3cuCzSCru5Q
 ${fb_pos_retailer_id}       667198
 ${fb_pos_api_endpoint}      https://fb2.kvpos.com:53123

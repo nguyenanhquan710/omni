@@ -339,7 +339,7 @@ Get Request and validate status code
     [Arguments]    ${END_POINT}     ${URL}=${API_URL}
     [Timeout]    5 minutes
     # post to get bearer token
-    ${header}    Create Dictionary    Authorization=${bearertoken}    Retailer=${RETAILER_NAME}    Branchid=${BRANCH_ID}
+    ${header}    Create Dictionary    Authorization=${bearertoken}    Retailer=${RETAILER_NAME}    Branchid=${BRANCH_ID}    accept=application/json
     ${params}    Create Dictionary    format=json
     Create Session    lolo    ${URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    RequestsLibrary.Get Request    lolo    ${END_POINT}    params=${params}    headers=${header}
