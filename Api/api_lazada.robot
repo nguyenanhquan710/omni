@@ -55,7 +55,7 @@ Tạo phí Lazada
 Get lazada channel id thr API
     [Arguments]     ${input_shop_lazada}
     ${jsonpath_id_lzd}    StringFormat.Format String    $..Data[?(@.Name=~'{0}')].Id    ${input_shop_lazada}
-    ${get_channel_lzd_id}    Get data from API    ${endpoint_lazada}    ${jsonpath_id_lzd}
+    ${get_channel_lzd_id}    Get data from API    ${endpoint_lazada}    ${jsonpath_id_lzd}  URL=${CHANNEL_API}
     run keyword if     '${get_channel_lzd_id}'=='0'    FAIL    Kiểm tra lại kết nối shop
     Return From Keyword    ${get_channel_lzd_id}
 
@@ -73,7 +73,7 @@ Get id and item id in Lazada by item sku thr API
     [Arguments]     ${input_shop_lzd}    ${input_ma_hh_lzd}
     ${get_channel_id}   Get lazada channel id thr API      ${input_shop_lzd}
     ${endpoint_product_lazada}      StringFormat.Format String     ${endpoint_product_lazada}    ${get_channel_id}   ${BRANCH_ID}
-    ${get_resp}   Get Request and return body    ${endpoint_product_lazada}
+    ${get_resp}   Get Request and return body    ${endpoint_product_lazada}     URL=${CHANNEL_API}
     ${get_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemSku=='${input_ma_hh_lzd}')].ItemId
     ${get_map_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemSku=='${input_ma_hh_lzd}')].Id
     Return From Keyword   ${get_item_id}      ${get_map_id}
@@ -82,7 +82,7 @@ Get id and item id in Lazada by item name kv thr API
     [Arguments]     ${input_shop_lzd}    ${input_ten_hh_lzd}
     ${get_channel_id}   Get lazada channel id thr API      ${input_shop_lzd}
     ${endpoint_product_lazada}      StringFormat.Format String     ${endpoint_product_lazada}    ${get_channel_id}   ${BRANCH_ID}
-    ${get_resp}   Get Request and return body    ${endpoint_product_lazada}
+    ${get_resp}   Get Request and return body    ${endpoint_product_lazada}     URL=${CHANNEL_API}
     ${get_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemName=='${input_ten_hh_lzd}')].ItemId
     ${get_map_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemName=='${input_ten_hh_lzd}')].Id
     ${get_parent_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemName=='${input_ten_hh_lzd}')].ParentItemId
@@ -94,9 +94,9 @@ Mapping product with Lazada thr API
     ${get_channel_id}   Get lazada channel id thr API      ${input_shop_lzd}
     ${get_product_id}   Get product id thr API    ${input_product}
     ${get_retailer_id}    Get RetailerID
-    ${data_str}    Set Variable     {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https:\/\/sellercenter.lazada.vn\/product\/publish\/edit\/${get_parent_id}","Id":"${get_map_id}","ItemId":"${get_item_id}","ItemName":"${input_product_name}","ItemSku":"${item_sku}","ItemImages":[],"ParentItemId":"${get_parent_id}","ChannelType":1,"Type":1,"RetailerId":${get_retailer_id},"RetailerCode":"${RETAILER_NAME}","BranchId":${BRANCH_ID},"ChannelId":${get_channel_id},"IsConnected":false,"CreatedDate":"","ModifiedDate":"","KvProductId":${get_product_id},"KvProductSku":"${input_product}","ErrorMessage":"","Status":"active","isSearch":true,"productSearchParam":"${input_product}","KvProductFullName":"${input_product_name}"}}
+    ${data_str}    Set Variable     {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https:\/\/sellercenter.lazada.vn\/product\/publish\/edit\/${get_parent_id}","Id":"${get_map_id}","ItemId":"${get_item_id}","ItemName":"${input_product_name}","ItemSku":"${item_sku}","ItemImages":[],"ParentItemId":"${get_parent_id}","ChannelType":1,"Type":1,"RetailerId":${get_retailer_id},"RetailerCode":"${RETAILER_NAME}","BranchId":${BRANCH_ID},"ChannelId":${get_channel_id},"IsConnected":false,"ModifiedDate":"","KvProductId":${get_product_id},"KvProductSku":"${input_product}","ErrorMessage":"","Status":"active","isSearch":true,"productSearchParam":"${input_product}","KvProductFullName":"${input_product_name}"}}
     Log    ${data_str}
-    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;  accept=application/json
     Create Session    lolo    ${CHANNEL_API}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    ${endpoint_mapping_lazada}   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
@@ -108,7 +108,7 @@ Get list sku by product code thr API
     [Arguments]     ${input_shop_lzd}     ${list_product}
     ${get_channel_id}   Get lazada channel id thr API      ${input_shop_lzd}
     ${endpoint_product_lazada}      StringFormat.Format String     ${endpoint_product_lazada}    ${get_channel_id}   ${BRANCH_ID}
-    ${get_resp}   Get Request and return body    ${endpoint_product_lazada}
+    ${get_resp}   Get Request and return body    ${endpoint_product_lazada}     URL=${CHANNEL_API}
     ${list_sku}   Create List
     FOR    ${item_product}     IN ZIP      ${list_product}
         ${get_item_sku}      Get data from response json    ${get_resp}    $..Data[?(@.KvProductSku=='${item_product}')].ItemSku
@@ -315,7 +315,7 @@ Get item id in Lazada by product SKU code thr API
     [Arguments]     ${input_shop_lazada}    ${input_SKU_lzd_product}
     ${get_channel_id}     Get lazada channel id thr API        ${input_shop_lazada}
     ${endpoint_product_lzd}      StringFormat.Format String     ${endpoint_product_lazada}    ${get_channel_id}   ${BRANCH_ID}
-    ${get_resp}   Get Request and return body    ${endpoint_product_lzd}
+    ${get_resp}   Get Request and return body    ${endpoint_product_lzd}    URL=${CHANNEL_API}
     ${jsonpath_item_id}   Set Variable    $..Data[?(@.Sku=='${input_SKU_lzd_product}')].ItemId
     ${get_item_id}      Get data from response json    ${get_resp}    ${jsonpath_item_id}
     Return From Keyword   ${get_item_id}
@@ -325,7 +325,7 @@ Get item sku lazada by kv product sku
     Log    ${input_ma_hh}
     ${get_channel_id}      Get lazada channel id thr API        ${input_shop_lazada}
     ${endpoint_product_lzd}      StringFormat.Format String     ${endpoint_product_lazada}    ${get_channel_id}   ${BRANCH_ID}
-    ${get_resp}   Get Request and return body    ${endpoint_product_lzd}
+    ${get_resp}   Get Request and return body    ${endpoint_product_lzd}    URL=${CHANNEL_API}
     ${get_item_sku}      Get data from response json    ${get_resp}    $..Data[?(@.KvProductSku=='${input_ma_hh}')].ItemSku
     Return From Keyword       ${get_item_sku}
 
@@ -333,7 +333,7 @@ Get item id and parent item id in Lazada by kv product sku
     [Arguments]     ${input_shop_lazada}    ${input_ma_hh}
     ${get_channel_id}      Get lazada channel id thr API        ${input_shop_lazada}
     ${endpoint_product_lzd}      StringFormat.Format String     ${endpoint_product_lazada}    ${get_channel_id}   ${BRANCH_ID}
-    ${get_resp}   Get Request and return body    ${endpoint_product_lzd}
+    ${get_resp}   Get Request and return body    ${endpoint_product_lzd}    URL=${CHANNEL_API}
     ${get_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.KvProductSku=='${input_ma_hh}')].ItemId
     ${get_parent_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.KvProductSku=='${input_ma_hh}')].ParentItemId
     Return From Keyword       ${get_item_id}      ${get_parent_item_id}
@@ -342,7 +342,7 @@ Get item id and parent item id in Lazada by kv product name
     [Arguments]     ${input_shop_lazada}    ${input_ten_hh}
     ${get_channel_id}      Get lazada channel id thr API        ${input_shop_lazada}
     ${endpoint_product_lzd}      StringFormat.Format String     ${endpoint_product_lazada}    ${get_channel_id}   ${BRANCH_ID}
-    ${get_resp}                 Get Request and return body    ${endpoint_product_lzd}
+    ${get_resp}                 Get Request and return body    ${endpoint_product_lzd}    URL=${CHANNEL_API}
     ${get_item_id}              Get data from response json    ${get_resp}    $..Data[?(@.ItemName=='${input_ten_hh}')].ItemId
     ${get_parent_item_id}       Get data from response json    ${get_resp}    $..Data[?(@.ItemName=='${input_ten_hh}')].ParentItemId
     ${get_item_sku}             Get data from response json    ${get_resp}    $..Data[?(@.ItemName=='${input_ten_hh}')].ItemSku
@@ -369,7 +369,7 @@ Delete product mapping Lazada thr API
     ${get_product_id}   Get product id thr API    ${input_product}
     ${data_str}    Set Variable     {"ChannelId":${get_channel_id},"KvProductId":${get_product_id},"ChannelProductId":${get_item_id}}
     Log    ${data_str}
-    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;  accept=application/json
     Create Session    lolo    ${CHANNEL_API}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    ${endpoint_delete_mapping}   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
@@ -383,7 +383,7 @@ Delete product mapping Lazada
     ${get_product_id}   Get product id thr API    ${input_product}
     ${data_str}    Set Variable     {"ChannelId":${get_channel_id},"KvProductId":${get_product_id},"ChannelProductId":${item_id}}
     Log    ${data_str}
-    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;  accept=application/json
     Create Session    lolo    ${CHANNEL_API}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    ${endpoint_delete_mapping}   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
@@ -422,7 +422,7 @@ Get item information via lazada api
 API GET thông tin hàng hóa trên sàn Lazada
     [Arguments]     ${lazada_shop}     ${sku_sp_san}      # có thể truyền tên HH hoặc mã ID sản phẩm
     ${ChannelId}     get lazada channel id thr api     ${lazada_shop}
-    ${headers}     Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;      retailer=${RETAILER_NAME}   branchid=${BRANCH_ID}
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;      retailer=${RETAILER_NAME}   branchid=${BRANCH_ID}   accept=application/json
     ${path}          catenate    /omnichannel/getproductbychannelid?ChannelId=${ChannelId}&BranchId=${BRANCH_ID}&channelType=1&%24top=20&%24skip=0&ItemSku=${sku_sp_san}
     Create Session    API    ${CHANNEL_API}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=     get Request    API    ${path}
@@ -447,14 +447,13 @@ API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada
     ${retailerID}    get retailerid
     ${kv_pr_id}    get product id     ${ma_hh_KV}
     ${ten_hh_kv}    ${none}    get product name and price frm api     ${ma_hh_KV}
-    ${body}    catenate    {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://sellercenter.lazada.vn/product/publish/edit/${get_item_id}","Id":"${get_map_id}","ItemId":"${ItemId}","ItemName":"${ten_sp_tren_san}","ItemSku":"${ma_Sku_sp_san}","ItemImages":[],"ParentItemId":"${get_item_id}","ChannelType":1,"Type":1,"RetailerId":${retailerID},"RetailerCode":"${RETAILER_NAME}","BranchId":${branch_id},"ChannelId":${ChannelId},"IsConnected":true,"CreatedDate": "0001-01-01T00:00:00.0000000+07:06","KvProductId":${kv_pr_id},"KvProductSku":"${ma_hh_KV}","ErrorMessage":"","Status":"active","isSearch":true,"productSearchParam":"${ma_hh_KV}","KvProductFullName":"${ten_hh_kv}"}}
+    ${body}    catenate    {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://sellercenter.lazada.vn/product/publish/edit/${get_item_id}","Id":"${get_map_id}","ItemId":"${ItemId}","ItemName":"${ten_sp_tren_san}","ItemSku":"${ma_Sku_sp_san}","ItemImages":[],"ParentItemId":"${get_item_id}","ChannelType":1,"Type":1,"RetailerId":${retailerID},"RetailerCode":"${RETAILER_NAME}","BranchId":${branch_id},"ChannelId":${ChannelId},"IsConnected":true,"KvProductId":${kv_pr_id},"KvProductSku":"${ma_hh_KV}","ErrorMessage":"","Status":"active","isSearch":true,"productSearchParam":"${ma_hh_KV}","KvProductFullName":"${ten_hh_kv}"}}
     log    ${body}
-    ${headers}    Create Dictionary    branchid=${BRANCH_ID}       retailer=${RETAILER_NAME}           Authorization=${bearertoken}    content-type=application/json; charset=utf-8
+    ${headers}    Create Dictionary    branchid=${BRANCH_ID}       retailer=${RETAILER_NAME}           Authorization=${bearertoken}    content-type=application/json; charset=utf-8    accept=application/json
     Create Session    session1    ${CHANNEL_API}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    post request    session1    /omnichannel/addproductandmapping    data=${body}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
-    should be equal as strings     ${response.text}    true
     ${check}    API GET thông tin hàng hóa trên sàn Lazada      ${lazada_shop}    ${ma_Sku_sp_san}
     should contain     ${check.text}    "KvProductSku":"${ma_hh_kv}"
 
@@ -469,7 +468,7 @@ Xóa mapping HH Lazada bằng sản phẩm trên sàn
     ${get_item_id}    get value from json     ${resp.json()}    $.Data..ItemId
     ${data_str}    Set Variable     {"ChannelId":${get_channel_id},"KvProductId":${get_product_kv_id}[0],"ChannelProductId":"${get_item_id}[0]"}
     Log    ${data_str}
-    ${headers}=    Create Dictionary    branchid=${BRANCH_ID}       retailer=${RETAILER_NAME}     Authorization=${bearertoken}    Content-Type=application/json;
+    ${headers}=    Create Dictionary    branchid=${BRANCH_ID}       retailer=${RETAILER_NAME}     Authorization=${bearertoken}    Content-Type=application/json;    accept=application/json
     Create Session    lolo    ${CHANNEL_API}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo     /omnichannel/deleteProductMapping   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}

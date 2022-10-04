@@ -42,7 +42,7 @@ Thêm liên kết hàng hóa lên sàn Tiktok tại tab liên kết kênh bán
     #/omnichannel/mappingproducts
     ${body}    set variable     {"take":20,"skip":0,"page":1,"pageSize":20,"productIds":[${kv_pr_id}],"$skip":0,"$top":20}
     ${path}    set variable     /omnichannel/mappingproducts
-    ${headers}    create dictionary      Authorization=${bearertoken}    Content-Type=application/json;    retailer=${RETAILER_NAME}
+    ${headers}    create dictionary      Authorization=${bearertoken}    Content-Type=application/json;    retailer=${RETAILER_NAME}    accept=application/json
     create session    ss1     ${CHANNEL_API}    headers=${headers}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}    Post request     ss1     ${path}    data=${body}
     log     ${resp.text}
@@ -87,7 +87,7 @@ Xóa mapping hàng hóa trên sàn tiktok
     ${get_item_id}    set variable if     '${item_id}'!='no'    ${get_item_id_1}    ${item_id}
     ${data_str}    Set Variable     {"ChannelId":${get_channel_id},"KvProductId":${get_product_kv_id}[0],"ChannelProductId":"${get_item_id}[0]"}
     Log    ${data_str}
-    ${headers}=    Create Dictionary    branchid=${BRANCH_ID}       retailer=${RETAILER_NAME}     Authorization=${bearertoken}    Content-Type=application/json;
+    ${headers}=    Create Dictionary    branchid=${BRANCH_ID}       retailer=${RETAILER_NAME}     Authorization=${bearertoken}    Content-Type=application/json;    accept=application/json
     Create Session    lolo    ${CHANNEL_API}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo     /omnichannel/deleteProductMapping   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
@@ -99,14 +99,14 @@ Xóa mapping hàng hóa trên sàn tiktok
 
 Get tiktok channel id thr API
     [Arguments]     ${input_tiktok}
-    ${get_resp}     Get Request and return body                   ${endpoint_tiktok}
+    ${get_resp}     Get Request and return body                   ${endpoint_tiktok}    URL=${CHANNEL_API}
     ${jsonpath_tiktok_id}    Catenate                             $..Data[?(@.Name=='${input_tiktok}')].Id
     ${get_tiktok_channel_id}    Get data from response json       ${get_resp}   ${jsonpath_tiktok_id}
     Return From Keyword                                           ${get_tiktok_channel_id}
 
 Get tiktok identitykey id thr API
    [Arguments]     ${input_tiktok}
-   ${get_resp}     Get Request and return body                     ${endpoint_tiktok}
+   ${get_resp}     Get Request and return body                     ${endpoint_tiktok}       URL=${CHANNEL_API}
    ${jsonpath_identityke_id}    Catenate                           $..Data[?(@.Name=='${input_tiktok}')].IdentityKey
    ${get_tiktok_identitykey_id}    Get data from response json     ${get_resp}   ${jsonpath_identityke_id}
    return from keyword                                             ${get_tiktok_identitykey_id}
@@ -115,7 +115,7 @@ Get item sku tiktok by kv product sku
     [Arguments]     ${input_tiktok}     ${input_ma_hh}
     ${get_channel_id}       Get tiktok channel id thr API          ${input_tiktok}
     ${endpoint_product_tiktok}      StringFormat.Format String     ${endpoint_product_tiktok}    ${get_channel_id}   ${BRANCH_ID}
-    ${get_resp}   Get Request and return body                      ${endpoint_product_tiktok}
+    ${get_resp}   Get Request and return body                      ${endpoint_product_tiktok}    URL=${CHANNEL_API}
     ${get_item_sku}      Get data from response json               ${get_resp}    $..Data[?(@.KvProductSku=='${input_ma_hh}')].ItemSku
     Return From Keyword                                            ${get_item_sku}
 
@@ -126,7 +126,7 @@ Delete product mapping Tiktok thr API
     ${get_product_id}   Get product id thr API                            ${ma_sp_KV}
     ${data_str}    Set Variable     {"ChannelId":${get_channel_id},"KvProductId":${get_product_id},"ChannelProductId":${get_item_id}}
     Log    ${data_str}
-    ${headers}=    Create Dictionary    Authorization=${bearertoken}      Content-Type=application/json;
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}      Content-Type=application/json;    accept=application/json
     Create Session    lolo    ${CHANNEL_API}    cookies=${resp.cookies}       verify=True
     ${resp}=    Post Request    lolo    ${endpoint_delete_mapping}        data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
@@ -138,7 +138,7 @@ Get map id, item id in Tiktok by product code thr API
     [Arguments]     ${input_tiktok}    ${input_product}       #${input_product}= mã sp sàn
     ${get_channel_id}   Get tiktok channel id thr API              ${input_tiktok}
     ${endpoint_product_tiktok}      StringFormat.Format String     ${endpoint_product_tiktok}    ${get_channel_id}    ${BRANCH_ID}
-    ${get_resp}   Get Request and return body                      ${endpoint_product_tiktok}
+    ${get_resp}   Get Request and return body                      ${endpoint_product_tiktok}    URL=${CHANNEL_API}
     ${get_item_id}     Get data from response json                ${get_resp}     $..Data[?(@.ItemSku=='${input_product}')].ItemId
     ${get_map_id}      Get data from response json                ${get_resp}    $..Data[?(@.ItemSku=='${input_product}')].Id
     Return From Keyword                                           ${get_item_id}     ${get_map_id}
@@ -147,14 +147,14 @@ Get ParentItemId in Tiktok by product code thr API           #${input_product}= 
     [Arguments]     ${input_tiktok}    ${input_product}
     ${get_channel_id}   Get tiktok channel id thr API              ${input_tiktok}
     ${endpoint_product_tiktok}      StringFormat.Format String     ${endpoint_product_tiktok}    ${get_channel_id}    ${BRANCH_ID}
-    ${get_resp}   Get Request and return body                      ${endpoint_product_tiktok}
+    ${get_resp}   Get Request and return body                      ${endpoint_product_tiktok}    URL=${CHANNEL_API}
     ${get_parent_item_id}      Get data from response json                ${get_resp}     $..Data[?(@.ItemSku=='${input_product}')].ParentItemId
     Return From Keyword                                            ${get_parent_item_id}
 
 API GET thông tin hàng hóa trên sàn tiktok
     [Arguments]        ${input_tiktok}    ${item_sku}=no
     ${get_channel_id}    Get tiktok channel id thr API              ${input_tiktok}
-    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}  accept=application/json
     ${path1}        catenate    /omnichannel/getproductbychannelid?ChannelId=${get_channel_id}&BranchId=${BRANCH_ID}&channelType=5&%24skip=0
     ${path2}        catenate    /omnichannel/getproductbychannelid?ChannelId=${get_channel_id}&BranchId=${BRANCH_ID}&channelType=5&%24skip=0&ItemSku=${item_sku}
     ${path}    set variable if     '${item_sku}'=='no'    ${path1}    ${path2}
@@ -182,12 +182,11 @@ API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok
     ${ten_hh_kv}    ${none}    get product name and price frm api     ${ma_hh_KV}
     ${body}    catenate    {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://seller-vn.tiktok.com/product/edit/${ParentItemId}","Id":"${get_map_id}","ItemId":"${get_item_id}","ItemName":"${ten_sp_tren_san}","ItemSku":"${ma_Sku_sp_san}","ParentItemId":"${ParentItemId}","ChannelType":2,"Type":1,"RetailerId":${retailerID},"RetailerCode":"${RETAILER_NAME}","BranchId":${branch_id},"ChannelId":${get_channel_id},"IsConnected":false,"KvProductId":${kv_pr_id},"KvProductSku":"${ma_hh_KV}","ErrorMessage":"","Status":"UNLIST","isSearch":true,"productSearchParam":"${ma_hh_KV}","KvProductFullName":"${ten_hh_kv}"}}
     log        ${body}
-    ${headers}   create dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     branchid=${BRANCH_ID}
+    ${headers}   create dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     branchid=${BRANCH_ID}    accept=application/json
     create session    session1    ${CHANNEL_API}    headers=${headers}    verify=True
     ${response}        post request      session1     /omnichannel/addproductandmapping    data=${body}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
-    should be equal as strings    ${response.text}           true
 
 Get item information via tiktok api
     [Arguments]      ${input_tiktok}     ${input_product}

@@ -329,7 +329,7 @@ Get item name of shopee sandbox by SKU product
     ${BRANCH_ID}                catenate    ${BRANCH_ID}
     ${endpoint_product_shopee}      replace string        ${endpoint_product_shopee}   {0}   ${get_shopee_channel_id}
     ${endpoint_product_shopee}      replace string        ${endpoint_product_shopee}   {1}   ${BRANCH_ID}
-    ${get_resp}   Get Request and return body    ${endpoint_product_shopee}
+    ${get_resp}   Get Request and return body    ${endpoint_product_shopee}     URL=${CHANNEL_API}
     ${get_name}      Get data from response json    ${get_resp}    $..Data[?(@.ItemSku=='${ItemSku}')].ItemName
     [Return]    ${get_name}
 

@@ -90,7 +90,7 @@ Chọn hàng hóa trên sàn TMDT để liên kết hàng hóa KV
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
     ${body}    Catenate    {"ProductMapping": {"ChannelId": 399649, "ParentProductChannelId": "14234788610", "ProductChannelId": "14234788610", "ProductChannelName": "AUTOPriceSync1", "ProductChannelSku": "", "ProductChannelType": 2, "ProductKvFullName": "auto create hh ${ten_hh}", "ProductKvId": ${id_hh}, "ProductKvSku": "${ma_hh}", "RetailerCode": "${Retailer}", "RetailerId": ${RetailerId}}}
     log     ${body}
-    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json   accept=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    POST REQUEST    session1    ${endpoint_addproductmapping}        data=${body}
     log    ${response.json()}

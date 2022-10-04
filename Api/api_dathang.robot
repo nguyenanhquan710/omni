@@ -1570,8 +1570,8 @@ Get trạng thái đơn đặt hàng
 Lấy danh sách đơn hàng lỗi
     [Arguments]    ${ma_dh_kv}=${EMPTY}
     ${order_filter}     set variable if    '${ma_dh_kv}'!='${EMPTY}'    &orderCode=${ma_dh_kv}      ${EMPTY}
-    ${headers}          Create Dictionary    Authorization=${bearertoken}     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
-    Create Session      API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${headers}          Create Dictionary    Authorization=${bearertoken}     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    accept=application/json
+    Create Session      API    ${CHANNEL_API}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=        Get Request    API    /omnichannel/getChannelOrderSyncError?skip=0&top=5&channelType=3${order_filter}
     Log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -1584,8 +1584,8 @@ Lấy danh sách đơn hàng lỗi
     ...     channelId=${channel_id}
     ...     Order=${response.json()['Data'][0]}
     ${new_json}    evaluate        json.dumps(${new_json})         json
-    ${headers}     Create Dictionary    Authorization=${bearertoken}   Content-type=application/json  Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
-    Create Session    API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${headers}     Create Dictionary    Authorization=${bearertoken}   Content-type=application/json  Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    accept=application/json
+    Create Session    API    ${CHANNEL_API}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=     Post Request    API    /omnichannel/reSyncOrderChannelError    data=${new_json}    headers=${headers}
     Log    ${response.request.body}
     Log    ${response.text}
@@ -1605,8 +1605,8 @@ Lấy danh sách đơn hàng lỗi
     ...     Orders=${order_list}
     ${new_json}    evaluate        json.dumps(${new_json})         json
     log    ${new_json}
-    ${headers}     Create Dictionary    Authorization=${bearertoken}   Content-type=application/json  Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
-    Create Session    API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${headers}     Create Dictionary    Authorization=${bearertoken}   Content-type=application/json  Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    accept=application/json
+    Create Session    API    ${CHANNEL_API}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=     Post Request    API    /omnichannel/reSyncChannelError    data=${new_json}    headers=${headers}
     Log    ${response.request.body}
     Log    ${response.text}
