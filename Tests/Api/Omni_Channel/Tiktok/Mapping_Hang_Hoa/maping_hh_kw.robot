@@ -3,6 +3,63 @@ Resource    ../../../../../Api/import.robot
 Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 
 *** Keywords ***
+Kiểm tra không có liên kết giữa hh KV và sàn
+    [Arguments]    ${sku_hh_san}    ${ItemId}
+    ${resp}    API GET thông tin hàng hóa trên sàn tiktok         ${tiktok_shop}        ${sku_hh_san}
+    should contain              ${resp.text}         KvProductSku":""
+    ${Kv_pr_id}    get value from json      ${resp.json()}    $..Data[?(@.ItemId=='${ItemId}')].KvProductId
+    should be equal as strings     ${Kv_pr_id}[0]     0
+
+Xóa mapping hàng hóa trên sàn tiktok qua danh mục hàng hóa khi bật trùng sku
+    [Arguments]     ${ma_hh_kv}    ${item_id}    @{check_msg}
+    ${check}    run keyword and return status    xóa mapping hàng hóa trên sàn tiktok qua danh mục hàng hóa     ${ma_hh_kv}    ${item_id}
+    should be equal as strings     ${check}    False
+    ${resp}     xóa mapping hàng hóa trên sàn tiktok qua danh mục hàng hóa     ${ma_hh_kv}    ${item_id}    check_msg=yes
+    should contains       ${resp.text}    @{check_msg}
+
+Lấy tồn kho HH KV
+    [Arguments]     ${ma_hh_kv}
+    ${ton_kho}    Lấy thông tin tồn kho hh KV qua API    ${ma_hh_kv}
+    set test variable     ${ton_kho}    ${ton_kho}
+
+Tính số lượng tồn khi liên kết 1 hh KV và 2 hh sàn
+    [Arguments]     ${tong_ton}
+    ${ton_1}    evaluate    ${tong_ton}//2
+    ${ton_2}    evaluate    (${tong_ton}-${ton_1})
+    @{sl_ton}    create list     ${ton_1}    ${ton_2}
+    set test variable    @{sl_ton}    @{sl_ton}
+
+Kiểm tra hủy liên kết 1-N giữa sản phẩm KV và sp sàn
+    [Arguments]     ${sku_hh_san}    ${item_id}=no
+    ${fail_retry}   evaluate    ${retry}-1
+    FOR    ${i}    IN RANGE     ${retry}
+        ${resp}    API GET thông tin hàng hóa trên sàn tiktok         ${tiktok_shop}        ${sku_hh_san}
+        ${check_1}    run keyword and return status      should contain              ${resp.text}         KvProductSku":""
+        ${Kv_pr_id}       run keyword if     '${item_id}'!='no'    get value from json      ${resp.json()}    $..Data[?(@.ItemId=='${ItemId}')].KvProductId
+        ${check_2}    run keyword and return status     should be equal as strings     ${Kv_pr_id}[0]     0
+        exit for loop if     '${check_1}'and'${check_2}'=='True'
+        sleep      ${retry_interval}
+        run keyword if     '${i}'=='${fail_retry}'    fail    chưa hủy liên kết
+    END
+
+Lấy Item ID của sản phẩm
+    [Arguments]     ${sku_hh_san}
+    ${resp}    API GET thông tin hàng hóa trên sàn tiktok       ${tiktok_shop}    ${sku_hh_san}
+    ${item_id}     get value from json      ${resp.json()}    $..Data[?(@.ItemSku=='${sku_hh_san}')].ItemId
+    ${par_item_id}     get value from json      ${resp.json()}    $..Data[?(@.ItemSku=='${sku_hh_san}')].ParentItemId
+    ${length}    get length     ${item_id}
+    FOR    ${i}    IN RANGE        ${length}
+        set test variable     ${item_id_${i}}     ${item_id}[${i}]
+        set test variable     ${parent_item_id_${i}}     ${par_item_id}[${i}]
+    END
+
+Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết
+    [Documentation]     Cho phép check case trùng SKU và ko trùng SKU
+    [Arguments]    ${sku_sp_san}    ${ma_hh_KV}
+    ${resp}    API GET thông tin hàng hóa trên sàn tiktok           ${tiktok_shop}        ${sku_sp_san}
+    ${check}    run keyword and return status      should contain              ${resp.text}         KvProductSku":"${ma_hh_kv}"
+    run keyword if     	'${check}' == 'False'     API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok      ${sku_sp_san}    ${ma_hh_KV}
+
 Kiểm tra Lịch sử đồng bộ
     [Arguments]     @{noi_dung}
     run keyword and warn on failure     Kiểm tra nội dung đồng bộ trên lịch sử thao tác    @{noi_dung}
@@ -67,7 +124,7 @@ Tính số lượng tồn khi liên kết 1 hh KV và 4 hh sàn
     ${ton_3}    evaluate    (${tong_ton}-${ton_4})//3
     ${ton_2}    evaluate    (${tong_ton}-${ton_3}-${ton_4})//2
     ${ton_1}    evaluate     ${tong_ton}-(${ton_3}+${ton_2}+${ton_4})
-    @{sl_ton}    create list     ${ton_1}    ${ton_2}    ${ton_3}
+    @{sl_ton}    create list     ${ton_1}    ${ton_2}    ${ton_3}    ${ton_4}
     set test variable    @{sl_ton}    @{sl_ton}
 
 Check liên kết 1 - n tại thông tin liên kết kênh bán tại danh mục hàng hóa
@@ -88,15 +145,17 @@ Check liên kết 1 - N giữa SP sàn và KV
         END
     END
 
-Kiểm tra chưa có liên kết hh đối với sp trên sàn
+Kiểm tra và hủy liên kết hh đối với sp trên sàn
     [Arguments]    ${sku_sp_san}    # có thể thay bằng tên sp
     ${resp}    API GET thông tin hàng hóa trên sàn tiktok     ${tiktok_shop}       ${sku_sp_san}
+    @{ten_hh_san}     get value from json      ${resp.json()}    $..Data[?(@.ItemSku=='${sku_hh_san}')].ItemName
     @{list_item_id}     get value from json      ${resp.json()}    $..Data[?(@.ItemSku=='${sku_sp_san}')].ItemId
-    FOR     ${i}    IN    @{list_item_id}
-        ${res}    API GET thông tin hàng hóa trên sàn tiktok      ${tiktok_shop}      ${sku_sp_san}
-        ${kv_pr_sku}     get value from json      ${resp.json()}    $..Data[?(@.ItemSku=='${sku_sp_san}')].KvProductSku
-        ${kv_pr_sku}     set variable if     ${kv_pr_sku}     no_mapping      0
-        run keyword if    '${kv_pr_sku}'=='0'     Xóa mapping hàng hóa trên sàn tiktok    ${tiktok_shop}      ${sku_sp_san}    ${i}
+    ${lenght}    get length    ${ten_hh_san}
+    FOR     ${i}    IN RANGE    ${lenght}
+        ${res}    API GET thông tin hàng hóa trên sàn tiktok      ${tiktok_shop}      ${ten_hh_san}[${i}]
+        ${check}    run keyword and return status     should contain      ${res.text}   "KvProductId":0
+        ${ma_hh_kv}    set variable if    '${check}'!='True'    Get Value From Json      $..Data[?(@.ItemSku=='${sku_sp_san}')].KvProductSku
+        run keyword if    '${check}'!='True'     Xóa mapping hàng hóa trên sàn tiktok qua danh mục hàng hóa    ${ma_hh_kv}[0]     ${list_item_id}[${i}]
     END
 
 Tạo biến hàng hóa cho sp trùng sku và sp KV
