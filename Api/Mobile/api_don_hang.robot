@@ -477,3 +477,16 @@ Tạo hóa đơn thường với hai hàng hóa Kv có KH và bật giao hàng
     ${InvoiceId}    set variable    ${InvoiceId}[0]
     ${ma_don_hang}    set variable    ${ma_don_hang}[0]
     [Return]    ${ma_don_hang}    ${InvoiceId}
+
+Tạo đơn đặt hàng theo id hàng hóa
+    [Arguments]    ${product_id}
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${body}    Catenate   { "Order": { "BranchId": 1001211712, "Description": "", "Discount": 0, "FromFbPos": false, "OrderDetails": [ { "Discount": 0, "OrderDetailId": 0, "Price": 0, "ProductCode": "None", "ProductId": 1003447484, "Quantity": 3, "Uuid": "cf4116c6-7311-4203-b3ec-3dcf28a3a043" } ], "PaymingAmount": 0, "PriceBookId": 0, "SaleChannelId": 0, "SoldById": 1001324898, "Status": 0, "Total": 0, "TotalInvoice": 0, "TotalPaymentInvoice": 0, "UsingCod": 0, "Uuid": "c35b3cb7-c04c-4e4c-aa93-206ebf7aca23" } }
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
+    ${response}    POST REQUEST    session1    /fp/orders?v=1    data=${body}
+    log    ${response.json()}
+    log    ${response.text}
+    set test variable    ${response.status_code}    ${response.status_code}
+    set test variable    ${response.text}           ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200

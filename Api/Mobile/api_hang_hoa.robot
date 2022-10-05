@@ -7,9 +7,11 @@ Library           Collections
 Library           BuiltIn
 Resource          ../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource          api_dang_nhap.robot
+Resource          ../api_access.robot
 *** Variables ***
 ${endpoint_addproductmapping}                 /fp/omnichannel/addproductmapping
 ${endpoint_mappingproducts}                   /fp/omnichannel/mappingproducts
+${endpoint_danhmuc_hh_search_product_key}    /branchs/{0}/masterproducts?format=json&Includes=ProductAttributes&IsTabVariants=true&%24inlinecount=allpages&ProductKey={1}
 
 *** Keywords ***
 Get thông tin hàng hóa bán chạy nhất theo số thứ tự
@@ -43,11 +45,9 @@ Get ID nhóm hàng theo tên
     ${response}    get request    session1    /fp/categories
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200
-    ${id_nhom}    get value from json    ${response.json()}    $.Data[?(@.Name=='${ten_nhom_hang}')].Id
-    ${CategoryId}     set variable    ${id_nhom}[0]
-    set variable if    ${CategoryId}    ${CategoryId}    0
-    run keyword if    '${CategoryId}'=='0'    FAIL     Nhóm hàng có tên "${ten_nhom_hang}" chưa được tạo
-    [Return]    ${CategoryId}
+    ${id_nhom_hang}    get value from json    ${response.json()}    $.Data[?(@.Name=='${ten_nhom_hang}')].Id
+    ${id_nhom_hang}    set variable if    ${id_nhom_hang}    ${id_nhom_hang}[0]    0
+    [Return]    ${id_nhom_hang}
 
 Tạo hàng hóa trên app
     [Documentation]    nếu nhóm hàng chưa được tạo thì api NÀY sẽ FAIL
@@ -59,6 +59,29 @@ Tạo hàng hóa trên app
     log    ${body}
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    content-type=application/json; charset=utf-8
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    post request    session1    /fp/products    data=${body}
+    log    ${response.json()}
+    Should Be Equal As Strings    ${response.status_code}    200
+    ${id_hh}    get value from json      ${response.json()}    $.Id
+    ${ma_hh}    get value from json      ${response.json()}    $.Code
+    ${id_hh}    set variable      ${id_hh}[0]
+    ${ma_hh}    set variable      ${ma_hh}[0]
+    ${id_hh}    set variable      ${id_hh}
+    ${ma_hh}    set variable      ${ma_hh}
+    log to console     Tạo hàng hóa "${ten_hh}" có id "${id_hh}" thành công
+    [Return]    ${id_hh}    ${ma_hh}    ${gia_ban}
+
+Tạo hàng hóa đơn vị tính + phân loại trên app
+    [Documentation]
+    [Arguments]    ${ten_hh}    ${nhom_hang}    ${ma_hh}=auto    ${gia_von}=1000    ${gia_ban}=10000    ${ton_kho}=1000
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${ma_hh}    run keyword if     '${ma_hh}'=='auto'     generate random string     12    [LETTERS][NUMBERS]
+    ${CategoryId}    Get ID nhóm hàng theo tên     ${nhom_hang}
+    ${base_price_prd_unit}      evaluate    ${gia_ban}*10
+    ${body}     set variable    { "Product": { "AllowsSale": true, "BasePrice": ${gia_ban}, "CategoryId": ${CategoryId}, "Code": "", "ConversionValue": 1, "Cost": ${gia_von}, "Description": "", "HasVariants": true, "Id": 0, "IsActive": true, "IsDeleted": false, "IsFavorite": false, "IsRewardPoint": false, "MasterProductId": 0, "MasterUnitId": 0, "Name": "${ten_hh}", "OnHand": ${ton_kho}, "OrderTemplate": "", "ProductAttributes": [ { "AttributeId": 1001111389, "Name": "MÀU", "ProductId": 0, "Value": "đỏ" } ], "ProductGroup": 0, "ProductType": 0, "ProductUnits": [ { "BasePrice": ${base_price_prd_unit}, "Code": "", "ConversionValue": 10, "Unit": "thùng" } ], "Reserved": 0, "Unit": "gói", "Weight": 0 } }
+    log    ${body}
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    content-type=application/json; charset=utf-8
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True       max_retries=${max_retries}
     ${response}    post request    session1    /fp/products    data=${body}
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -122,3 +145,28 @@ Chỉnh sửa lại HH đã tạo
     Should Be Equal As Strings    ${response.status_code}    200
     log to console     Hàng hóa "${ten_hh}" có id "${id_hh}" chỉnh sửa thành công
     [Return]    ${response.text}
+
+Tạo nhóm hàng
+    [Arguments]    ${ten_nhom_hang}
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${body}    Catenate    {"Category": {"Name": "${ten_nhom_hang}"}}
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
+    ${response}    POST REQUEST    session1    /fp/categories    data=${body}
+    log    ${response.json()}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+
+Get ID hàng hóa theo tên hàng hóa
+    [Documentation]    ${input_product} có thể nhập tên hoặc mã sản phẩm
+    [Arguments]    ${input_product}
+    ${bearertoken}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    set test variable    ${bearertoken}     ${bearertoken}
+    ${list_id_sp}    Create List
+    ${endpoint_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BranchId}     ${input_product}
+    ${resp}    Get Request and return body    ${endpoint_hh_co_dvt}     ${Endpoint_kiotonline_web_api}
+    ${jsonpath_id_sp}    StringFormat.Format String     $.Data..ProductId
+    ${id_hang_hoa}    Get data from response json    ${resp}    ${jsonpath_id_sp}
+    set test variable    ${id_hang_hoa}     ${id_hang_hoa}
+    Return From Keyword    ${id_hang_hoa}
+
