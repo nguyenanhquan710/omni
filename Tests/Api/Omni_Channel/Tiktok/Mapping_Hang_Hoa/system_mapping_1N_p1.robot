@@ -20,7 +20,7 @@ Kiểm tra chức năng xóa liên kết tại DMHH khi tắt Tự động liên
     [Tags]     11158    tiktok      system    live    dev       api     mapping
     Lấy thông tin cấu hình thiết lập                                tiktok
     Bật đồng bộ tồn                                                 tiktok                  distribute_multimapping=True
-    Tạo biến hàng hóa cho sp trùng sku và sp KV                     ZZZIN1          ZZZIN1     11158titok maping hh 1 - N khi xóa lk DMHH
+    Tạo biến hàng hóa cho sp trùng sku và sp KV                     tiktokmap1N8789          tiktokmap1N8789     11158titok maping hh 1 - N khi xóa lk DMHH
     Lấy Item ID của sản phẩm                                        ${sku_hh_san}
     Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_kv}         ${ten_hh_kv}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok        ${tiktok_shop}      ${sku_hh_san}     ${ma_hh_kv}    ${item_id_0}
@@ -40,7 +40,7 @@ Kiểm tra chức năng xóa liên kết tại DMHH khi Bật Tự động liên
     [Tags]     11156    tiktok      system    live    dev       api     mapping
     Lấy thông tin cấu hình thiết lập                                tiktok
     Bật đồng bộ tồn                                                 tiktok                  distribute_multimapping=True
-    Tạo biến hàng hóa cho sp trùng sku và sp KV                     ZZZIN1          ZZZIN1     11158titok maping hh 1 - N khi xóa lk DMHH
+    Tạo biến hàng hóa cho sp trùng sku và sp KV                     tiktokmap1N8789          tiktokmap1N8789     11158titok maping hh 1 - N khi xóa lk DMHH
     Lấy Item ID của sản phẩm                                        ${sku_hh_san}
     Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_kv}         ${ten_hh_kv}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok        ${tiktok_shop}      ${sku_hh_san}     ${ma_hh_kv}    ${item_id_0}
@@ -53,7 +53,7 @@ Kiểm tra chức năng xóa liên kết tại DMHH khi Bật Tự động liên
 
 Check xóa hàng KV khi liên kết hh 1-N
     [Tags]     11140     tiktok      system    live    dev       api     mapping
-    Tạo biến hàng hóa cho sp trùng sku và sp KV                     ZZZIN1          ZZZIN1     11158titok maping hh 1 - N khi xóa lk DMHH
+    Tạo biến hàng hóa cho sp trùng sku và sp KV                     tiktokmap1N8789          tiktokmap1N8789     11158titok maping hh 1 - N khi xóa lk DMHH
     Lấy Item ID của sản phẩm                                        ${sku_hh_san}
     Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_kv}         ${ten_hh_kv}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok        ${tiktok_shop}      ${sku_hh_san}     ${ma_hh_kv}    ${item_id_0}
@@ -72,7 +72,7 @@ Kiểm tra mapping 1-n khi Tắt "Tự động liên kết các mặt hàng, n�
     [Tags]     KOL-11142    tiktok      system    live    dev       api     mapping
     Lấy thông tin cấu hình thiết lập                                tiktok
     Bật đồng bộ tồn                                                 tiktok                  distribute_multimapping=True
-    Tạo biến hàng hóa cho sp trùng sku và sp KV                     ZZZIN1          ZZZIN1     11158titok maping hh 1 - N khi xóa lk DMHH
+    Tạo biến hàng hóa cho sp trùng sku và sp KV                     tiktokmap1N8789          tiktokmap1N8789     11158titok maping hh 1 - N khi xóa lk DMHH
     Lấy Item ID của sản phẩm                                        ${sku_hh_san}
     Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_kv}         ${ten_hh_kv}
     Kiểm tra và hủy liên kết hh đối với sp trên sàn                 ${sku_hh_san}
@@ -110,11 +110,11 @@ Kiểm tra hủy bỏ liên kết 1-n khi bật "Xóa liên kết hàng hóa n�
     ...     EXCEPT    Tại mục Kênh bán Tiktok Shop không còn hàng liên kết, hiển thị  "Chưa liên kết hàng"
     ...     Khi click "Chưa liên kết hàng": mở popup "Liên kết hàng lên sàn", tại cột shop tiktok không còn hàng nào liên kết
     ...     3 sku 123456 trên sàn không còn liên kết với hàng kv     LSTT: Liên kết kênh bán: Lưu lại thông tin hủy bỏ liên kết của các hàng hóa
-    [Tags]    11137    tiktok      system    live    dev       api     mapping
-    [Setup]     run keyword and ignore error     Update product thr API     pro     ZZZIN1_11137     ZZZIN1     none     none
+    [Tags]     KOL-11137    tiktok      system    live    dev       api     mapping
+    [Setup]     run keyword and ignore error     Update product thr API     pro     tiktokmap1N8789_11137     tiktokmap1N8789     none     none
     Lấy thông tin cấu hình thiết lập                                tiktok
     Bật đồng bộ tồn                                                 tiktok                  distribute_multimapping=True
-    Tạo biến hàng hóa cho sp trùng sku và sp KV                     ZZZIN1          ZZZIN1     11158titok maping hh 1 - N khi xóa lk DMHH
+    Tạo biến hàng hóa cho sp trùng sku và sp KV                     tiktokmap1N8789          tiktokmap1N8789     11158titok maping hh 1 - N khi xóa lk DMHH
     Lấy Item ID của sản phẩm                                        ${sku_hh_san}
     Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_kv}         ${ten_hh_kv}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok        ${tiktok_shop}      ${sku_hh_san}     ${ma_hh_kv}    ${item_id_0}
@@ -123,8 +123,8 @@ Kiểm tra hủy bỏ liên kết 1-n khi bật "Xóa liên kết hàng hóa n�
     #Bật Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi
     Lấy thông tin cấu hình thiết lập                                tiktok
     Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi        tiktok                  auto_delete_mapping_product=${True}
-    Update product thr API                                          pro     ${ma_hh_kv}     ZZZIN1_11137     none     none
+    Update product thr API                                          pro     ${ma_hh_kv}     tiktokmap1N8789_11137     none     none
     Kiểm tra hủy liên kết 1-N giữa sản phẩm KV và sp sàn            ${sku_hh_san}   ${item_id_0}
     Kiểm tra hủy liên kết 1-N giữa sản phẩm KV và sp sàn            ${sku_hh_san}   ${item_id_1}
     Kiểm tra hủy liên kết 1-N giữa sản phẩm KV và sp sàn            ${sku_hh_san}   ${item_id_2}
-    [Teardown]     run keyword and ignore error     Update product thr API     pro     ZZZIN1_11137     ZZZIN1     none     none
+    [Teardown]     run keyword and ignore error     Update product thr API     pro     tiktokmap1N8789_11137     tiktokmap1N8789     none     none

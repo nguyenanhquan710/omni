@@ -5,9 +5,9 @@ Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 *** Keywords ***
 Xóa mapping hàng hóa trên sàn tiktok qua danh sách liên kết khi bật trùng sku
     [Arguments]     ${ma_hh_kv}    ${item_id}    @{check_msg}
-    ${check}    run keyword and return status    xóa mapping hàng hóa trên sàn tiktok    ${ma_hh_kv}    ${item_id}
+    ${check}    run keyword and return status    xóa mapping hàng hóa trên sàn tiktok    ${tiktok_shop}    ${ma_hh_kv}    ${item_id}    auto_mapping_pr=Yes
     should be equal as strings     ${check}    False
-    ${resp}     xóa mapping hàng hóa trên sàn tiktok   ${ma_hh_kv}    ${item_id}    check_msg=yes
+    ${resp}     xóa mapping hàng hóa trên sàn tiktok   ${tiktok_shop}    ${ma_hh_kv}    ${item_id}    auto_mapping_pr=Yes
     should contains       ${resp.text}    @{check_msg}
 
 Kiểm tra không có liên kết giữa hh KV và sàn
@@ -42,9 +42,11 @@ Kiểm tra hủy liên kết 1-N giữa sản phẩm KV và sp sàn
     FOR    ${i}    IN RANGE     ${retry}
         ${resp}    API GET thông tin hàng hóa trên sàn tiktok         ${tiktok_shop}        ${sku_hh_san}
         ${check_1}    run keyword and return status      should contain              ${resp.text}         KvProductSku":""
-        ${Kv_pr_id}       run keyword if     '${item_id}'!='no'    get value from json      ${resp.json()}    $..Data[?(@.ItemId=='${ItemId}')].KvProductId
-        ${Kv_pr_id}    set variable if      ${Kv_pr_id}     ${Kv_pr_id}[0]    0
-        ${check_2}    run keyword and return status     should be equal as strings     ${Kv_pr_id}[0]     0
+        ${Kv_pr_id_1}       run keyword if     '${item_id}'!='no'    get value from json      ${resp.json()}    $..Data[?(@.ItemId=='${ItemId}')].KvProductId
+        ${Kv_pr_id_2}       run keyword if     '${item_id}'=='no'    get value from json      ${resp.json()}    $..Data[?(@.ItemSku=='${sku_hh_san}')].KvProductId
+        ${Kv_pr_id}    set variable if    '${item_id}'=='no'     ${Kv_pr_id_2}    ${Kv_pr_id_1}
+        ${Kv_pr_id}    set variable if      ${Kv_pr_id}     ${Kv_pr_id}[0]    still_mapping
+        ${check_2}    run keyword and return status     should be equal as strings     ${Kv_pr_id}     0
         exit for loop if     '${check_1}'and'${check_2}'=='True'
         sleep      ${retry_interval}
         run keyword if     '${i}'=='${fail_retry}'    fail    chưa hủy liên kết
