@@ -55,7 +55,7 @@ if($rerun -eq "true"){
     Invoke-Expression -Command $command3
 }
 
-${command4} = "java -Dstore="+$store +" -Denvironment="+$env +" -Dreport=http://automation-xteam.kvpos.com/vm-test-x-team-win1-2012/"+$jobName+"/"+$jobNumber+"/"+$html_report_file+".html -Djobname="+$jenkinsJobName+" -jar xteam_utilities.jar "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml "+$report+"/"+$jobName+"/"+$jobNumber+"/output.json"
+${command4} = "java -Dstore="+$store +" -Denvironment="+$env +" -Dreport=https://automation02.kiotonline.shop/report/"+$jobName+"/"+$jobNumber+"/"+$html_report_file+".html -Djobname="+$jenkinsJobName+" -jar xteam_utilities.jar "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml "+$report+"/"+$jobName+"/"+$jobNumber+"/output.json"
 Write-Host $command4
 Invoke-Expression -Command $command4
 
