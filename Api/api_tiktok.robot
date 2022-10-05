@@ -133,7 +133,7 @@ Xóa mapping hàng hóa trên sàn tiktok
     run keyword if      '${auto_mapping_pr}'=='no'    Should Be Equal As Strings    ${resp.status_code}    200
     ${resp_2}    API GET thông tin hàng hóa trên sàn tiktok             ${input_tiktok}      ${ma_Sku_sp_san}
     run keyword if     '${auto_mapping_pr}'=='no'     should contain     ${resp_2.text}    KvProductSku":""
-    [Return]      ${resp}
+    return from keyword      ${resp}
 
 Get tiktok channel id thr API
     [Arguments]     ${input_tiktok}

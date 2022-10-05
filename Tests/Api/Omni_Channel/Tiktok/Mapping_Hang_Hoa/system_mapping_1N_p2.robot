@@ -47,5 +47,5 @@ Kiểm tra chức năng xóa liên kết tại Thiết lập cửa hàng khi b�
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok        ${tiktok_shop}      ${sku_hh_san}     ${ma_hh_kv}    ${item_id_2}
     Lấy thông tin cấu hình thiết lập                                tiktok
     Tùy chỉnh đồng bộ mapping hàng hóa                              tiktok              auto_mapping_product=${True}
-    Xóa mapping hàng hóa trên sàn tiktok qua danh sách liên kết khi bật trùng sku       ${tiktok_shop}     ${ma_hh_kv}   ${item_id_0}
+    Xóa mapping hàng hóa trên sàn tiktok qua danh sách liên kết khi bật trùng sku         ${ma_hh_kv}   ${item_id_0}
     ...     Hàng đang tự động liên kết khi trùng Mã hàng - SKU. Bạn không thể hủy liên kết.
