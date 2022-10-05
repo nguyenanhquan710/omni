@@ -26,7 +26,7 @@ ${SUITE_DOCUMENTATION}      ...    Key: 1, Value: "Chờ xử lý"              
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
 
 [Shopee] Đồng bộ trợ giá shopee hoàn lại khi trả hàng
-    [Tags]    omni       KOL-3747      api    shopee    system    dev   price    order
+    [Tags]    KOL-3747      api    shopee    system    dev   price    order
     Kiểm tra thu khác đã được tạo                                   THSPE_60589      Trợ giá Shopee
     Cập nhật thông tin trợ giá shopee                               THSPE_60589     5000
     Lấy thông tin cấu hình thiết lập                                shopee
@@ -54,7 +54,7 @@ ${SUITE_DOCUMENTATION}      ...    Key: 1, Value: "Chờ xử lý"              
             ...    Then trường phí trả DTGH tại đặt hàng và hóa đơn view như sau : phí vận chuyển = -2000, phí cố định = 2000,
             ...     phí dịch vụ = 2000,phí thanh toán = 2000 , tổng phí : 4000
             ...     Phí vận chuyển (Không tính trợ giá) = - (phí vận chuyển thực tế (final_shipping_fee) + phí vận chuyển ng mua trả (buyer_paid_shipping_fee ))
-    [Tags]    omni        KOL-3748         api    shopee        system     dev   price    order
+    [Tags]    KOL-3748         api    shopee        system     dev   price    order
     Lấy thông tin cấu hình thiết lập                                shopee
     Bật/Tắt đồng bộ đơn hàng                                        shopee
     Tạo biến hàng hóa sàn và KV                                     SP00909146887hsyk                    3747Shopee33trogia    KOL-3747 Đồng bộ trợ giá shopee sinh
@@ -82,7 +82,7 @@ ${SUITE_DOCUMENTATION}      ...    Key: 1, Value: "Chờ xử lý"              
     ...    => Chuyển trạng thái       READY_TO_SHIP => SHIPPED => Update phí vận chuyển thực tế buyer_paid_shipping_fee"= 2000
     ...    Then trường phí trả DTGH tại đặt hàng và hóa đơn view như sau : phí vận chuyển = 0 , phí cố định = 2000,
     ...    phí dịch vụ = 2000,phí thanh toán = 2000 , tổng phí : 6000
-    [Tags]    omni        KOL-3749    api    shopee        system     dev   price    order
+    [Tags]    KOL-3749    api    shopee        system     dev   price    order
     Lấy thông tin cấu hình thiết lập                                shopee
     Bật/Tắt đồng bộ đơn hàng                                        shopee
     Tạo biến hàng hóa sàn và KV                                     SP00909146887hsyk                    3747Shopee33trogia    KOL-3747 Đồng bộ trợ giá shopee sinh
@@ -113,7 +113,7 @@ ${SUITE_DOCUMENTATION}      ...    Key: 1, Value: "Chờ xử lý"              
 
     ...     Then trường phí trả DTGH tại đặt hàng và hóa đơn view như sau : phí vận chuyển = 0 , phí cố định = 2000,
     ...     phí dịch vụ = 2000,phí thanh toán = 2000 , tổng phí : 6000
-    [Tags]    omni        KOL-3750    api    shopee        system     dev   price    order
+    [Tags]    KOL-3750    api    shopee        system     dev   price    order
     Lấy thông tin cấu hình thiết lập                                shopee
     Bật/Tắt đồng bộ đơn hàng                                        shopee
     Tạo biến hàng hóa sàn và KV                                     SP9555559057                    KOL1680SHOPEEiMEI    KOL-1680 Tạo đơn đặt hàng IMEI shopee 47sfe
