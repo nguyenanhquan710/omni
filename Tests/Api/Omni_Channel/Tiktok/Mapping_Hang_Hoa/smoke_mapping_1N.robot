@@ -52,10 +52,10 @@ ${ten_nhom}                     auto_test
     Update product thr API                                      pro     ${ma_hh_kv}     none     ${gia_ban}     ${ton_kho}
     Check liên kết 1 - N giữa SP sàn và KV                      ${ma_hh_kv}             ${ten_hh_san_0}     ${ten_hh_san_1}
     #Chọn tab Liên kết kênh bán
-    Kiểm tra và hủy liên kết hh đối với sp trên sàn                                    cdcdcd11
-    Thêm liên kết hàng hóa lên sàn Tiktok tại tab liên kết kênh bán                     cdcdcd11            ${ma_hh_kv}
+    Kiểm tra và hủy liên kết hh đối với sp trên sàn                                     ANNT2001
+    Thêm liên kết hàng hóa lên sàn Tiktok tại tab liên kết kênh bán                     ANNT2001            ${ma_hh_kv}
     # Kiểm tra liên kết tại Thiết lập cửa hàng
-    Check liên kết 1 - N giữa SP sàn và KV                          ${ma_hh_kv}         cdcdcd11     ${ten_hh_san_0}     ${ten_hh_san_1}
+    Check liên kết 1 - N giữa SP sàn và KV                          ${ma_hh_kv}         ANNT2001     ${ten_hh_san_0}     ${ten_hh_san_1}
     Kiểm tra đồng bộ giá trên tiktok thông qua API                  ${tiktok_shop}      ${gia_ban}       ${sku_hh_san}
     Tính số lượng tồn khi liên kết 1 hh KV và 3 hh sàn              ${ton_kho}
     Kiểm tra đồng bộ Tồn trên Tiktok với liên kết 1 vs N khi mapping trùng SKU          ${tiktok_shop}    ${sku_hh_san}    ${sl_ton}
