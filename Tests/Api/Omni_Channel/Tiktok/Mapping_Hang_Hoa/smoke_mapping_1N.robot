@@ -60,7 +60,7 @@ ${ten_nhom}                     auto_test
     Tính số lượng tồn khi liên kết 1 hh KV và 3 hh sàn              ${ton_kho}
     Kiểm tra đồng bộ Tồn trên Tiktok với liên kết 1 vs N khi mapping trùng SKU          ${tiktok_shop}    ${sku_hh_san}    ${sl_ton}
 
-Kiểm tra mapping 1-n khi bật Tự động liên kết các mặt hàng, nếu Mã hàng Khác SKU bằng cách thêm mới hàng hóa kv tại Thiết lập cửa hàng
+[Tiktok] Kiểm tra mapping 1-n khi bật Tự động liên kết các mặt hàng, nếu Mã hàng Khác SKU bằng cách thêm mới hàng hóa kv tại Thiết lập cửa hàng
     [Documentation]     1. Bật Tự động liên kết các mặt hàng, nếu trùng Mã hàng - SKU 2. Trên sàn có 3 hàng SKU giống nhau là 654321 và chưa có liên kết nào
     ...    3. Tại Thiết lập cửa hàng >> Danh sách liên kết >> Chọn 1 hàng tên enzym - sku: ZINZIN4 (KHÁC sku 654321): Click dấu + thêm hàng
     ...    4. Nhập mã hàng; 6543215. Giá: 35.0006. Tồn: 307. Kiểm tra liên kết tại DMHH
