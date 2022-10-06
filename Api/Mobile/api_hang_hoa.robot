@@ -170,3 +170,16 @@ Get ID hàng hóa theo tên hàng hóa
     set test variable    ${id_hang_hoa}     ${id_hang_hoa}
     Return From Keyword    ${id_hang_hoa}
 
+Get thông tin hàng hóa trên app
+    [Arguments]    ${id_hang_hoa}
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
+    ${response}    GET REQUEST    session1    /fp/products/${id_hang_hoa}
+    log    ${response.json()}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    ${product_code}     get value from json      ${response.json()}     $..Code
+    set test variable    ${product_code}        ${product_code}[0]
+    ${gia_ban}      get value from json     ${response.json()}  $..BasePrice
+    set test variable    ${gia_ban}        ${gia_ban}[0]

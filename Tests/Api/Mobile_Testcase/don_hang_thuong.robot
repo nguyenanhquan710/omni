@@ -14,7 +14,9 @@ Resource      ../../../Common/Lib/common_keywords.robot
 
 *** Variables ***
 ${hh_het_ton_kho}                   test het ton kho
-${hh_don_vi_tinh_phan_loại}         hang hoa phan loai
+${hh_don_vi_tinh_phan_loai}         hang hoa phan loai
+${hh_test_don_hang}                 test don hang
+
 *** Test Cases ***
 [Đặt hàng - Hàng hóa] HH vượt tồn kho khi đặt hàng / ON thiết lập đặt khi hết tồn kho
     [Tags]    KOL-12910      system    mobile
@@ -32,9 +34,28 @@ ${hh_don_vi_tinh_phan_loại}         hang hoa phan loai
 
 [Đặt hàng - Hàng hóa] HH là HH đơn vị tính + phân loại
     [Tags]    KOL-12914      system    mobile
-    Kiểm tra hàng hóa đơn vị tính + phân loại đã được tạo       ${hh_don_vi_tinh_phan_loại}     auto_test
+    Kiểm tra hàng hóa đơn vị tính + phân loại đã được tạo       ${hh_don_vi_tinh_phan_loai}     auto_test
     Bật/tắt chức năng cho phép đặt hàng khi hết tồn kho trong thiết lập gian hàng       true
-    Get ID hàng hóa theo tên hàng hóa                  ${hh_don_vi_tinh_phan_loại}
+    Get ID hàng hóa theo tên hàng hóa                  ${hh_don_vi_tinh_phan_loai}
+    Tạo đơn đặt hàng theo id hàng hóa                  ${id_hang_hoa}
+
+[Đặt hàng - Hàng hóa] HH số lượng bán là số thập phân
+    [Tags]    KOL-12915      system    mobile
+    Kiểm tra hàng hóa đơn vị tính + phân loại đã được tạo       ${hh_don_vi_tinh_phan_loai}     auto_test
+    Get ID hàng hóa theo tên hàng hóa                  ${hh_don_vi_tinh_phan_loai}
+    Tạo đơn đặt hàng có số lượng bán là số thập phân   ${id_hang_hoa}       1.5
+
+[Đặt hàng - Hàng hóa] Thêm HH vào đơn hàng
+    [Tags]    KOL-12917      system    mobile
+    Kiểm tra hàng hóa KV đã được tạo                   ${hh_het_ton_kho}       auto_test
+    Kiểm tra hàng hóa KV đã được tạo                   ${hh_test_don_hang}     auto_test
+    Bật/tắt chức năng cho phép đặt hàng khi hết tồn kho trong thiết lập gian hàng       true
+    Tạo đơn đặt hàng có 2 hàng hóa                     ${hh_het_ton_kho}       ${hh_test_don_hang}
+
+[Đặt hàng - Khách hàng] Khách lẻ
+    [Tags]    KOL-12918      system    mobile
+    Kiểm tra hàng hóa KV đã được tạo                   ${hh_test_don_hang}     auto_test
+    Get ID hàng hóa theo tên hàng hóa                  ${hh_test_don_hang}
     Tạo đơn đặt hàng theo id hàng hóa                  ${id_hang_hoa}
 
 *** Keywords ***
