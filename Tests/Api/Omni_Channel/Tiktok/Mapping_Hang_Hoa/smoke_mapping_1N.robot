@@ -52,7 +52,7 @@ ${ten_nhom}                     auto_test
     Update product thr API                                      pro     ${ma_hh_kv}     none     ${gia_ban}     ${ton_kho}
     Check liên kết 1 - N giữa SP sàn và KV                      ${ma_hh_kv}             ${ten_hh_san_0}     ${ten_hh_san_1}
     #Chọn tab Liên kết kênh bán
-    Kiểm tra và hủy liên kết hh đối với sp trên sàn                                     ANNT2001
+    Xóa mapping hàng hóa trên sàn tiktok                        ${tiktok_shop}          ANNT2001
     Thêm liên kết hàng hóa lên sàn Tiktok tại tab liên kết kênh bán                     ANNT2001            ${ma_hh_kv}
     # Kiểm tra liên kết tại Thiết lập cửa hàng
     Check liên kết 1 - N giữa SP sàn và KV                          ${ma_hh_kv}         ANNT2001     ${ten_hh_san_0}     ${ten_hh_san_1}
