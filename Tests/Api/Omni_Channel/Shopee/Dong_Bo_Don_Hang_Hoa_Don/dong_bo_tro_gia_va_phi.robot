@@ -81,7 +81,6 @@ ${SUITE_DOCUMENTATION}      ...    Key: 1, Value: "Chờ xử lý"              
     Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}      ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}    tro_gia_shopee=8000
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
     Kiểm tra thông tin đơn hàng                                     ${ma_dh}            "SurValue":8000     "Price":8000
-#    #########Kiểm tra Lịch sử đồng bộ
     Update trạng thái hóa đơn                                       ${ma_dh}            READY_TO_SHIP
     Chờ đến khi hóa đơn tạo thành công                              ${ma_dh}
     Kiêm tra Status Value hóa đơn                                   ${ma_dh}            "StatusValue":"Đang xử lý"
