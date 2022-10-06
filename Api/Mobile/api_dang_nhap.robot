@@ -13,8 +13,10 @@ Get Bearer token from app
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    post request    session1    /auth?provider=credentials    data=${body}
     log    ${response.json()}
+    Log    ${response.cookies}
     Should Be Equal As Strings    ${response.status_code}    200
     ${BearerToken}    get value from json      ${response.json()}    $.BearerToken
     ${BearerToken}    set variable      Bearer ${BearerToken}[0]
     log    ${BearerToken}
+    set test variable            ${resp.cookies}    ${response.cookies}
     [Return]     ${BearerToken}
