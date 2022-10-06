@@ -17,7 +17,7 @@ ${ten_nhom}                     auto_test
     ...    EXCEPT     Xóa thành công    Mã hàng 98765 chỉ còn 2 liên kết với tiktok124 và tiktok125 Kiểm tra liên kết tại Thiết lập cửa hàng chỉ còn 2 liên kết ủa hàng tiktok124 và tiktok125
     ...    Chia lại tồn:+ hàng tiktok124 có tồn: 10+ hàng tiktok125 có tồn: 9
     ...    LSTT:+ lưu lại log hủy bỏ liên kết giữa hàng tiktok123 và mã hàng 98765+ lưu lại log đồng bộ tông của 2 hàng tiktok124 và tiktok125
-    [Tags]     11158    tiktok      system    live    dev       api     mapping
+    [Tags]     KOL-11158    tiktok      system    live    dev       api     mapping
     Lấy thông tin cấu hình thiết lập                                tiktok
     Bật đồng bộ tồn                                                 tiktok                  distribute_multimapping=True
     Tạo biến hàng hóa cho sp trùng sku và sp KV                     tiktokmap1N8789          tiktokmap1N8789     11158titok maping hh 1 - N khi xóa lk DMHH
@@ -37,7 +37,7 @@ ${ten_nhom}                     auto_test
     Kiểm tra đồng bộ Tồn trên Tiktok bằng item id                   ${tiktok_shop}      ${sl_ton}    ${parent_item_id_1}    ${parent_item_id_2}
 
 [Tiktok] Kiểm tra chức năng xóa liên kết tại DMHH khi Bật Tự động liên kết
-    [Tags]     11156    tiktok      system    live    dev       api     mapping
+    [Tags]     KOL-11156    tiktok      system    live    dev       api     mapping
     Lấy thông tin cấu hình thiết lập                                tiktok
     Bật đồng bộ tồn                                                 tiktok                  distribute_multimapping=True
     Tạo biến hàng hóa cho sp trùng sku và sp KV                     tiktokmap1N8789          tiktokmap1N8789     11158titok maping hh 1 - N khi xóa lk DMHH
@@ -52,7 +52,7 @@ ${ten_nhom}                     auto_test
     ...     Hàng đang tự động liên kết khi trùng Mã hàng - SKU. Bạn không thể hủy liên kết.
 
 [Tiktok] Check xóa hàng KV khi liên kết hh 1-N
-    [Tags]     11140     tiktok      system    live    dev       api     mapping
+    [Tags]     KOL-11140     tiktok      system    live    dev       api     mapping
     Tạo biến hàng hóa cho sp trùng sku và sp KV                     tiktokmap1N8789          tiktokmap1N8789     11158titok maping hh 1 - N khi xóa lk DMHH
     Lấy Item ID của sản phẩm                                        ${sku_hh_san}
     Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_kv}         ${ten_hh_kv}
