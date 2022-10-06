@@ -48,7 +48,7 @@ def start_chrome_headless_browser(url):
     options.add_argument("--ignore-certificate-errors")
     options.add_argument("--window-size=1920,1080")
     # sl.create_webdriver("Chrome", options=options, executable_path=get_driver_path())
-    sl.create_webdriver("Remote", options=options, command_executor="http://192.168.59.58:9595/wd/hub")
+    sl.create_webdriver("Remote", options=options, command_executor="http://localhost:9595/wd/hub")
     sl.go_to(url)
 
 

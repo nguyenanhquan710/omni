@@ -52,10 +52,6 @@ Lấy thông tin đơn tại màn hình Tổng quan
     set test variable     ${don_da_xu_ly}       ${da_xu_ly}[0]
     set test variable     ${don_chua_xu_ly}     ${chua_xu_ly}[0]
 
-Kiểm tra đơn hàng trong DS chưa xử lý
-    [Arguments]     ${order_sn}
-    wait until keyword succeeds     ${retry}x    ${retry_interval}     Tìm đơn đặt hàng theo tab   ${order_sn}    unprocessed
-
 Đặt tên đơn hàng mã đơn hàng
     [Arguments]    ${order_sn}    ${ten_dh}=order_sn
     set test variable   ${${ten_dh}}      ${order_sn}

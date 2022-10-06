@@ -1067,7 +1067,7 @@ Kiểm tra hoá đơn tạo thành công
 Get invoice omni id
     [Arguments]    ${invoice_code}
     ${jsonpath_id_hd}    catenate    $..Data[?(@.Code=='${invoice_code}')].Id
-    ${get_id_hd}    Get data from API    ${endpoint_invoice_omni}    ${jsonpath_id_hd}
+    ${get_id_hd}    Get data from API    ${endpoint_invoice_omni}    ${jsonpath_id_hd}  URL=${CHANNEL_API}
     Return From Keyword    ${get_id_hd}
 
 Assert invoice omni succeed
@@ -1180,8 +1180,8 @@ Assert invoice summary values until succeed
 Lấy danh sách hóa đơn lỗi
     [Arguments]    ${ma_hd_kv}=${EMPTY}
     ${invoice_filter}     set variable if    '${ma_hd_kv}'!='${EMPTY}'    &invoiceCode=${ma_hd_kv}      ${EMPTY}
-    ${headers}          Create Dictionary    Authorization=${bearertoken}     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
-    Create Session      API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${headers}          Create Dictionary    Authorization=${bearertoken}     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    accept=application/json
+    Create Session      API    ${CHANNEL_API}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=        Get Request    API    /omnichannel/getChannelInvoiceSyncError?skip=0&top=5&channelType=3${invoice_filter}
     Log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -1191,8 +1191,8 @@ Lấy danh sách hóa đơn lỗi
     [Arguments]    ${ma_hd_kv}    ${so_luong}
     ${invoice_json}    Chọn số lượng lô cho hóa đơn   ${ma_hd_kv}  ${so_luong}
     ${new_json}    Catenate    {"channelId":"${channel_id}","Invoice":${invoice_json}}
-    ${headers}     Create Dictionary    Authorization=${bearertoken}   Content-type=application/json  Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
-    Create Session    API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${headers}     Create Dictionary    Authorization=${bearertoken}   Content-type=application/json  Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    accept=application/json
+    Create Session    API    ${CHANNEL_API}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=     Post Request    API    /omnichannel/reSyncInvoiceChannelError    data=${new_json}    headers=${headers}
     Log    ${response.request.body}
     Log    ${response.text}
@@ -1203,8 +1203,8 @@ Lấy danh sách hóa đơn lỗi
     [Arguments]     ${sync_hd_json}
     ${new_json}    catenate    {"Type": "2","Invoices":${sync_hd_json}}
     log    ${new_json}
-    ${headers}     Create Dictionary    Authorization=${bearertoken}   Content-type=application/json  Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
-    Create Session    API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${headers}     Create Dictionary    Authorization=${bearertoken}   Content-type=application/json  Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    accept=application/json
+    Create Session    API    ${CHANNEL_API}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=     Post Request    API    /omnichannel/reSyncChannelError    data=${new_json}    headers=${headers}
     Log    ${response.request.body}
     Log    ${response.text}
@@ -1246,8 +1246,8 @@ Sửa feejson trong hóa đơn lỗi
     [Arguments]    ${ma_hd_kv}
     ${invoice_json}    Chọn 1 imei cho hóa đơn   ${ma_hd_kv}
     ${new_json}    Catenate    {"channelId":"${channel_id}","Invoice":${invoice_json}}
-    ${headers}     Create Dictionary    Authorization=${bearertoken}   Content-type=application/json  Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
-    Create Session    API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${headers}     Create Dictionary    Authorization=${bearertoken}   Content-type=application/json  Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    accept=application/json
+    Create Session    API    ${CHANNEL_API}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=     Post Request    API    /omnichannel/reSyncInvoiceChannelError    data=${new_json}    headers=${headers}
     Log    ${response.request.body}
     Log    ${response.text}

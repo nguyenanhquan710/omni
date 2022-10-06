@@ -25,12 +25,12 @@ Lấy thông tin tồn kho của sp trên sàn Tiki
 Get tiki channel id thr API
     [Arguments]     ${input_shop_tiki}
     ${jsonpath_id_tiki}    StringFormat.Format String    $..Data[?(@.Name=='{0}')].Id    ${input_shop_tiki}
-    ${get_channel_tiki_id}    Get data from API    ${endpoint_tiki}    ${jsonpath_id_tiki}
+    ${get_channel_tiki_id}    Get data from API    ${endpoint_tiki}    ${jsonpath_id_tiki}    URL=${CHANNEL_API}
     Return From Keyword    ${get_channel_tiki_id}
 
 Get tiki identitykey id thr API
     [Arguments]     ${input_shop_tiki}
-    ${get_resp}     Get Request and return body    ${endpoint_tiki}
+    ${get_resp}     Get Request and return body    ${endpoint_tiki}     URL=${CHANNEL_API}
     ${jsonpath_identityke_id}    Catenate    $..Data[?(@.Name=='${input_shop_tiki}')].IdentityKey
     ${get_identitykey_id}    Get data from response json     ${get_resp}   ${jsonpath_identityke_id}
     Return From Keyword      ${get_identitykey_id}
@@ -39,7 +39,7 @@ Get id and item id in Tiki by item sku thr API
     [Arguments]     ${input_shop_tiki}    ${input_ma_hh_tiki}
     ${get_channel_tiki_id}   Get tiki channel id thr API    ${input_shop_tiki}
     ${endpoint_product_tiki}      StringFormat.Format String     ${endpoint_product_tiki}    ${get_channel_tiki_id}   ${BRANCH_ID}
-    ${get_resp}   Get Request and return body    ${endpoint_product_tiki}
+    ${get_resp}   Get Request and return body    ${endpoint_product_tiki}   URL=${CHANNEL_API}
     ${jsonpath_item_id}     StringFormat.Format String     $..Data[?(@.ItemSku=='{0}')].ItemId    ${input_ma_hh_tiki}
     ${get_item_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemSku=='${input_ma_hh_tiki}')].ItemId
     ${get_map_id}      Get data from response json    ${get_resp}    $..Data[?(@.ItemSku=='${input_ma_hh_tiki}')].Id
@@ -67,7 +67,7 @@ Get item id in Tiki by product SKU in tiki shop thr API
     [Arguments]     ${input_shop_tiki}    ${tiki_pr_sku}
     ${get_channel_tiki_id}   Get tiki channel id thr API    ${input_shop_tiki}
     ${endpoint_product_tiki}      StringFormat.Format String     ${endpoint_product_tiki}    ${get_channel_tiki_id}   ${BRANCH_ID}
-    ${get_resp}   Get Request and return body    ${endpoint_product_tiki}
+    ${get_resp}   Get Request and return body    ${endpoint_product_tiki}   URL=${CHANNEL_API}
     ${jsonpath_item_id}   Set Variable    $..Data[?(@.ItemSku=='${tiki_pr_sku}')].ItemId
     ${get_item_id}      Get data from response json    ${get_resp}    ${jsonpath_item_id}
     Return From Keyword   ${get_item_id}
@@ -76,7 +76,7 @@ Get list item id by list product code in Tiki thr API
     [Arguments]     ${input_shop_tiki}    ${list_product}
     ${get_channel_tiki_id}   Get tiki channel id thr API    ${input_shop_tiki}
     ${endpoint_product_tiki}      StringFormat.Format String     ${endpoint_product_tiki}    ${get_channel_tiki_id}   ${BRANCH_ID}
-    ${get_resp}   Get Request and return body    ${endpoint_product_tiki}
+    ${get_resp}   Get Request and return body    ${endpoint_product_tiki}   URL=${CHANNEL_API}
     ${list_item_id}     Create List
     FOR    ${item_pr}    IN ZIP    ${list_product}
          ${jsonpath_item_id}     StringFormat.Format String     $..Data[?(@.KvProductSku=='{0}')].ItemId    ${item_pr}
@@ -212,9 +212,9 @@ Mapping product with tiki thr API
     ${get_channel_id}   Get tiki channel id thr API      ${input_shop_tiki}
     ${get_product_id}   Get product id thr API    ${input_product}
     ${get_retailer_id}    Get RetailerID
-    ${data_str}    Set Variable     {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://sellercenter.tiki.vn/#/products/${get_item_id}","Id":"${get_map_id}","ItemId":${get_item_id},"ItemName":"Bộ Búp Bê Thời Trang Sariel 7721-7","ItemSku":"${input_ma_hh_tiki}","ParentItemId":2783283,"ChannelType":3,"Type":1,"RetailerId":${get_retailer_id},"RetailerCode":"${RETAILER_NAME}","BranchId":${BRANCH_ID},"ChannelId":${get_channel_id},"IsConnected":false,"CreatedDate":"","KvProductId":${get_product_id},"KvProductSku":"${input_product}","ErrorMessage":"","Status":"inactive","isSearch":true,"productSearchParam":"${input_product}","KvProductFullName":"chuột quang xám"}}
+    ${data_str}    Set Variable     {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://sellercenter.tiki.vn/#/products/${get_item_id}","Id":"${get_map_id}","ItemId":${get_item_id},"ItemName":"Bộ Búp Bê Thời Trang Sariel 7721-7","ItemSku":"${input_ma_hh_tiki}","ParentItemId":2783283,"ChannelType":3,"Type":1,"RetailerId":${get_retailer_id},"RetailerCode":"${RETAILER_NAME}","BranchId":${BRANCH_ID},"ChannelId":${get_channel_id},"IsConnected":false,"KvProductId":${get_product_id},"KvProductSku":"${input_product}","ErrorMessage":"","Status":"inactive","isSearch":true,"productSearchParam":"${input_product}","KvProductFullName":"chuột quang xám"}}
     Log    ${data_str}
-    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;      Retailer=${RETAILER_NAME}    Branchid=${BRANCH_ID}
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;      Retailer=${RETAILER_NAME}    Branchid=${BRANCH_ID}    accept=application/json
     Create Session    lolo    ${CHANNEL_API}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    ${endpoint_mapping_tiki}   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
@@ -229,8 +229,8 @@ Delete product mapping Tiki thr API
     ${get_product_id}   Get product id thr API    ${sku_kv}
     ${data_str}    Set Variable     {"ChannelId":${get_channel_id},"KvProductId":${get_product_id},"ChannelProductId":${get_item_id}}
     Log    ${data_str}
-    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;      Retailer=${RETAILER_NAME}    Branchid=${BRANCH_ID}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;      Retailer=${RETAILER_NAME}    Branchid=${BRANCH_ID}    accept=application/json
+    Create Session    lolo    ${CHANNEL_API}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    ${endpoint_delete_mapping}   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -251,7 +251,7 @@ Get item sku tiki by kv product sku
     [Arguments]     ${input_tiki}    ${input_ma_hh}
     ${get_channel_id}       Get tiki channel id thr API    ${input_tiki}
     ${endpoint_product_tiki}      StringFormat.Format String     ${endpoint_product_tiki}    ${get_channel_id}   ${BRANCH_ID}
-    ${get_resp}   Get Request and return body    ${endpoint_product_tiki}
+    ${get_resp}   Get Request and return body    ${endpoint_product_tiki}   URL=${CHANNEL_API}
     ${get_item_sku}      Get data from response json    ${get_resp}    $..Data[?(@.KvProductSku=='${input_ma_hh}')].ItemSku
     Return From Keyword       ${get_item_sku}
 
@@ -328,12 +328,11 @@ API Mapping hàng hóa tại tab liên kết kênh bán Tiki
     ${get_channel_tiki_id}   Get tiki channel id thr API    ${tiki_shop}
     ${body}    set variable    {"ProductMapping":{"Id":"${get_map_id}","ProductKvId":${ProductKvId},"ProductKvSku":"${ma_hh_KV}","ProductKvFullName":"${product_inf}[0]","RetailerId":${retailerID},"RetailerCode":"${RETAILER_NAME}","ProductChannelId":"${get_item_id}","ParentProductChannelId":"${tiki_pr_master_id}","ProductChannelSku":"${item_sku_tiki}","ChannelId":${get_channel_tiki_id},"ProductChannelName":"${tiki_pr_name}","ProductChannelType":1}}
     log    ${body}
-    ${headers}    Create Dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json; charset=utf-8
+    ${headers}    Create Dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json; charset=utf-8    accept=application/json
     Create Session    session1    ${CHANNEL_API}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    post request    session1    /omnichannel/addproductmapping    data=${body}
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200
-    should contain     ${response.text}     "ProductKvSku":"${ma_hh_KV}"
 
 Xóa mapping HH Tiki bằng sản phẩm trên sàn
     [Documentation]     CHÚ Ý SAU kyeword này sẽ tắt tự động mapping hh, vì không tắt mapping hh không xóa được mapping hh nếu trừng SKU
@@ -346,7 +345,7 @@ Xóa mapping HH Tiki bằng sản phẩm trên sàn
     ${get_product_kv_id}    get value from json     ${resp.json()}    $.Data..KvProductId
     ${data_str}    Set Variable     {"ChannelId":${get_channel_id},"KvProductId":${get_product_kv_id}[0],"ChannelProductId":${get_item_id}}
     Log    ${data_str}
-    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;    retailer=${RETAILER_NAME}   branchid=${BRANCH_ID}
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;    retailer=${RETAILER_NAME}   branchid=${BRANCH_ID}    accept=application/json
     Create Session    lolo    ${CHANNEL_API}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo     /omnichannel/deleteProductMapping?kvuniqueparam=2020   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
@@ -354,12 +353,12 @@ Xóa mapping HH Tiki bằng sản phẩm trên sàn
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    200
     ${resp}    API GET thông tin hàng hóa trên sàn Tiki    ${input_shop_tiki}    ${tiki_pr_sku}
-    should contain     ${resp.text}    "KvProductSku":""
+#    should contain     ${resp.text}    "KvProductSku":""
 
 API GET thông tin hàng hóa trên sàn Tiki
     [Documentation]     ${channel_id} lấy tại suite setup qua keyword Login qua API
     [Arguments]     ${input_shop_tiki}     ${tiki_pr_sku}
-    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;   retailer=${RETAILER_NAME}   branchid=${BRANCH_ID}
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;   retailer=${RETAILER_NAME}   branchid=${BRANCH_ID}  accept=application/json
     Create Session    lolo    ${CHANNEL_API}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${endpoint_get_inf}    set variable     /omnichannel/getproductbychannelid?ChannelId=${channel_id}&BranchId=${BRANCH_ID}&channelType=3&%24top=20&%24skip=0&ItemSku=${tiki_pr_sku}
     ${resp}=    get Request    lolo     ${endpoint_get_inf}    headers=${headers}
@@ -387,10 +386,10 @@ API Mapping hàng hóa trên sàn với sản phẩm KV sàn Tiki
     ${ten_hh_kv}    ${none}    get product name and price frm api     ${ma_hh_KV}
     ${body}    catenate    {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://sellercenter.lazada.vn/product/publish/edit/${get_item_id}","Id":"${get_map_id}","ItemId":"${get_item_id}","ItemName":"${ten_sp_tren_san}","ItemSku":"${ma_Sku_sp_san}","ItemImages":[],"ParentItemId":"${get_item_id}","ChannelType":1,"Type":1,"RetailerId":${retailerID},"RetailerCode":"${RETAILER_NAME}","BranchId":${branch_id},"ChannelId":${ChannelId},"IsConnected":false,"KvProductId":${kv_pr_id},"KvProductSku":"${ma_hh_KV}","ErrorMessage":"","Status":"active","isSearch":true,"productSearchParam":"${ma_hh_KV}","KvProductFullName":"${ten_hh_kv}"}}
     log    ${body}
-    ${headers}    Create Dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json; charset=utf-8
+    ${headers}    Create Dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json; charset=utf-8    accept=application/json, text/plain, */*
     Create Session    session1    ${CHANNEL_API}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
-    ${response}    post request    session1    /omnichannel/addproductandmapping?kvuniqueparam=2020    data=${body}
+    ${response}    post request    session1    /omnichannel/addproductandmapping    data=${body}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
-    should be equal as strings     ${response.text}    true
+#    should be equal as strings     ${response.text}    true
 

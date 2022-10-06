@@ -34,8 +34,8 @@ Lấy thông tin liên kết kênh bán tại danh mục hàng hóa
     [Arguments]     ${ma_hh_kv}
     ${product_id}    get product id     ${ma_hh_kv}
     ${path}    set variable     /omnichannel/product-channel-by-kv-product-ids?KvProductIds=${product_id}
-    ${headers}=    Create Dictionary    branchid=${BRANCH_ID}       retailer=${RETAILER_NAME}     Authorization=${bearertoken}    Content-Type=application/json;
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${headers}=    Create Dictionary    branchid=${BRANCH_ID}       retailer=${RETAILER_NAME}     Authorization=${bearertoken}    Content-Type=application/json;    accept=application/json
+    Create Session    lolo    ${CHANNEL_API}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Get Request    lolo     ${path}      headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.text}
@@ -2603,8 +2603,8 @@ Lấy giá hàng hóa trên KV
 
 Lấy thông tin sản phẩm trên sàn qua liên kết kênh bán
     [Arguments]     ${sku_hh_san}
-    ${path}    set variable     //omnichannel/autocompletechannelproduct?channelId=${channel_id}&term=${sku_hh_san}
-    ${headers}    create dictionary      Authorization=${bearertoken}    Content-Type=application/json;    retailer=${RETAILER_NAME}
+    ${path}    set variable     /omnichannel/autocompletechannelproduct?channelId=${channel_id}&term=${sku_hh_san}
+    ${headers}    create dictionary      Authorization=${bearertoken}    Content-Type=application/json;    retailer=${RETAILER_NAME}    accept=application/json
     create session    ss1     ${CHANNEL_API}    headers=${headers}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}    get request     ss1     ${path}
     log     ${resp.text}
