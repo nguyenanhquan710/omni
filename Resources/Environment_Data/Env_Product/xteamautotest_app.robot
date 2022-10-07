@@ -4,7 +4,9 @@ ${max_retries}                  10
 ${User_Name}                    0902197710
 ${pass_word}                    1
 ${Retailer}                     xteamautotest
+${RETAILER_NAME}                xteamautotest
 ${BranchId}                     1001211712
+${BRANCH_ID}                    1001211712
 ${RetailerId}                   1318294
 ${ProductCode}                  SP000047
 ${ProductId}                    1003323972
@@ -21,3 +23,4 @@ ${SoldById}                     1001324898
 ${SenderMobile}                 +84902197710
 ${DeliveryBy}                   1001518731
 ${Endpoint_kiotapi}             https://kol.kiotapi.com
+${Endpoint_kiotonline_web_api}  https://api-man.kiotonline.com/api
