@@ -27,7 +27,7 @@ ${SUITE_DOCUMENTATION}      ...    Key: 1, Value: "Chờ xử lý"              
     Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}         ${ten_hh_KV}
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                      ${sku_hh_san}    ${ma_hh_KV}
     Tạo đơn đặt hàng có phí sàn thu shopee                                ${shopee_shop}      ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
-                                                                    ...    service_fee=1000    seller_transaction_fee=3000     commission_fee=2000    final_shipping_fee=0    buyer_paid_shipping_fee=5000
+                                                                    ...    service_fee=1000    seller_transaction_fee=3000     commission_fee=2000    final_shipping_fee=0    buyer_paid_shipping_fee=6000
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
     Update trạng thái hóa đơn                                       ${ma_dh}            READY_TO_SHIP
     Chờ đến khi hóa đơn tạo thành công                              ${ma_dh}
@@ -58,7 +58,7 @@ ${SUITE_DOCUMENTATION}      ...    Key: 1, Value: "Chờ xử lý"              
     Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}         ${ten_hh_KV}
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                      ${sku_hh_san}    ${ma_hh_KV}
     Tạo đơn đặt hàng có phí sàn thu shopee                                ${shopee_shop}      ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
-                                                                    ...    service_fee=1000    seller_transaction_fee=3000     commission_fee=2000    final_shipping_fee=-2000   buyer_paid_shipping_fee=5000
+                                                                    ...    service_fee=1000    seller_transaction_fee=3000     commission_fee=2000    final_shipping_fee=-3000   buyer_paid_shipping_fee=5000
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
     Update trạng thái hóa đơn                                       ${ma_dh}            READY_TO_SHIP
