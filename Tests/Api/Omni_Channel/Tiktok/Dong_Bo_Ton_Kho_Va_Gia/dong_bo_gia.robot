@@ -116,13 +116,13 @@ ${ma_Sku_sp_san}      AUTOinventoryCase
      ...          EXPECT: Đồng bộ giá bán không thành công , báo lỗi bảng giá đã ngừng hoạt động
     Kiểm tra hàng hóa KV đã được tạo          ${ma_sp_kv}          ${ten_sp_kv}
     Mapping hàng hóa trên sàn                 ${tiktok_shop}       ${ma_Sku_sp_san}    ${ma_sp_kv}
-    Kiểm tra bảng giá đã được tạo             AutoPricebook
-    Lấy id bảng giá                           AutoPricebook
+    Kiểm tra bảng giá đã được tạo             tiktok
+    Lấy id bảng giá                           tiktok
     Lấy id hàng hóa trên KV                   ${ma_sp_kv}
     Thêm mới hàng hóa vào bảng giá qua API    ${pricebook_id}      ${id_sp_KV}
     Lấy thông tin cấu hình thiết lập          tiktok
     Bật đồng bộ giá                           tiktok               ${pricebook_id}
-    Xóa bảng giá qua API                      AutoPricebook
+    Xóa bảng giá qua API                      tiktok
     Lấy giá hàng hóa trên sàn                 ${tiktok_shop}       ${ma_Sku_sp_san}
     Cập nhật giá hàng hóa API                 ${ma_sp_kv}          pro      60000
     Kiểm tra không đồng bộ giá lên sàn tiktok qua API              ${tiktok_shop}       ${ma_Sku_sp_san}

@@ -1458,7 +1458,7 @@ Assert get branch id succeed
     Return From Keyword    ${get_branch_id}
 
 Lấy thông tin cấu hình thiết lập
-    [Arguments]      ${san_tmdt}
+    [Arguments]      ${san_tmdt}    ${channel_id}=${channel_id}
     ${headers}   create dictionary
     ...     Authorization=${bearertoken}
     ...     branchid=${BRANCH_ID}
