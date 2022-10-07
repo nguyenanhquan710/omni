@@ -231,7 +231,7 @@ Lấy tất cả đơn hàng trong DS Trả hàng hoàn tiền
 
 Lấy tất cả đơn hàng trong DS Trả hàng hoàn tiền - type chưa xử lý
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
-    ${data_return_oder}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034","exact":true, PosOnlineReturnConfirmStatus: 1}
+    ${data_return_oder}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034","exact":true,"PosOnlineReturnConfirmStatus":1}
     Log    ${data_return_oder}
     Create Session    lolo1    ${endpoint_kvpos_oders}  verify=True      max_retries=${max_retries}
     ${resp1}=    Post Request    lolo1    /returns/get   data=${data_return_oder}    headers=${headers}
