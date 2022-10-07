@@ -80,9 +80,12 @@ Get thông tin đơn hàng Posonline Tiki qua API
     [Return]    ${resp}
 
 Xác nhận đơn hàng tiki chưa xử lý trên posonline
-    [Arguments]    ${order_id}      ${shop_id}    ${confirm}=true
+    [Arguments]    ${order_id}     ${confirm}=true
+    ${channel_id}     Get tiki channel id thr API    ${tiki_shop}
+    Lấy thông tin cấu hình thiết lập    tiki    channel_id=${channel_id}
+    ${identityKey}  set variable    ${response.json()['IdentityKey']}
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
-    ${data}       catenate          {"orders":[{"ShopId":"${shop_id}","OrderId":"${order_id}","Confirmed":${confirm}}]}
+    ${data}       catenate          {"orders":[{"ShopId":"${identityKey}","OrderId":"${order_id}","Confirmed":${confirm}}]}
     Create Session    api    ${endpoint_kvpos_oders}  verify=True    timeout=${timeout}   max_retries=${max_retries}
     ${resp}=    Post Request    api    /orders/tiki/dropship/confirm   data=${data}    headers=${headers}
     Log    ${resp.request.body}
@@ -91,12 +94,15 @@ Xác nhận đơn hàng tiki chưa xử lý trên posonline
     Should Be Equal As Strings    ${resp.status_code}    200
 
 Xác nhận danh sách đơn hàng dropship tiki trên posonline
-    [Arguments]    ${list_order_id}      ${shop_id}    ${confirm}=true
+    [Arguments]    ${list_order_id}     ${confirm}=true
+    ${channel_id}     Get tiki channel id thr API    ${tiki_shop}
+    Lấy thông tin cấu hình thiết lập    tiki    channel_id=${channel_id}
+    ${identityKey}  set variable    ${response.json()['IdentityKey']}
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
     ${count}      get length    ${list_order_id}
     ${list_order_str}   catenate    ${EMPTY}
     FOR     ${i}    IN RANGE    ${count}
-            ${list_order_str}   catenate    ${list_order_str}{"ShopId":"${shop_id}","OrderId":"${list_order_id[${i}]}","Confirmed":${confirm}},
+            ${list_order_str}   catenate    ${list_order_str}{"ShopId":"${identityKey}","OrderId":"${list_order_id[${i}]}","Confirmed":${confirm}},
     END
     ${list_order_str}    get substring   ${list_order_str}    0    -1
     log    ${list_order_str}
@@ -110,9 +116,12 @@ Xác nhận danh sách đơn hàng dropship tiki trên posonline
 
 Xác nhận đơn hàng seller delivery tiki chưa xử lý trên posonline
     [Documentation]    item_enough    full: còn hàng  -  none: hết hàng
-    [Arguments]    ${order_id}      ${shop_id}    ${item_enough}=full
+    [Arguments]    ${order_id}      ${item_enough}=full
+    ${channel_id}     Get tiki channel id thr API    ${tiki_shop}
+    Lấy thông tin cấu hình thiết lập    tiki    channel_id=${channel_id}
+    ${identityKey}  set variable    ${response.json()['IdentityKey']}
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
-    ${data}       catenate          {"orders":[{"ShopId":"${shop_id}","OrderId":"${order_id}","FulfillmentType":"seller_delivery","AvailableItemIds":[],"ItemEnough": "${item_enough}"}]}
+    ${data}       catenate          {"orders":[{"ShopId":"${identityKey}","OrderId":"${order_id}","FulfillmentType":"seller_delivery","AvailableItemIds":[],"ItemEnough": "${item_enough}"}]}
     Create Session    api    ${endpoint_kvpos_oders}  verify=True    timeout=${timeout}   max_retries=${max_retries}
     ${resp}=    Post Request    api    /orders/tiki/confirm   data=${data}    headers=${headers}
     Log    ${resp.request.body}
@@ -122,12 +131,15 @@ Xác nhận đơn hàng seller delivery tiki chưa xử lý trên posonline
 
 Xác nhận danh sách đơn hàng seller delivery tiki chưa xử lý trên posonline
     [Documentation]    item_enough    full: còn hàng  -  none: hết hàng
-    [Arguments]    ${list_order_id}      ${shop_id}    ${item_enough}=full
+    [Arguments]    ${list_order_id}     ${item_enough}=full
+    ${channel_id}     Get tiki channel id thr API    ${tiki_shop}
+    Lấy thông tin cấu hình thiết lập    tiki    channel_id=${channel_id}
+    ${identityKey}  set variable    ${response.json()['IdentityKey']}
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
     ${count}      get length    ${list_order_id}
     ${list_order_str}   catenate    ${EMPTY}
     FOR     ${i}    IN RANGE    ${count}
-            ${list_order_str}   catenate    ${list_order_str}{"ShopId":"${shop_id}","OrderId":"${list_order_id[${i}]}","FulfillmentType":"seller_delivery","AvailableItemIds":[],"ItemEnough": "${item_enough}"},
+            ${list_order_str}   catenate    ${list_order_str}{"ShopId":"${identityKey}","OrderId":"${list_order_id[${i}]}","FulfillmentType":"seller_delivery","AvailableItemIds":[],"ItemEnough": "${item_enough}"},
     END
     ${list_order_str}    get substring   ${list_order_str}    0    -1
     log    ${list_order_str}
