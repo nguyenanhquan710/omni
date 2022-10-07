@@ -101,7 +101,7 @@ Click Xác nhận đơn hàng loạt bằng API
     ${data}    create list
     FOR    ${i}    IN     @{ma_don_hang}
         ${data_1}    set variable if    '${phuong_thuc_giao}'=='0'     {"shopId":${shopee_api_shop_id},"orderId":"${i}","addressId":${address_id},"branchIdNeeded":true,"pickUpTimeId":"${pickup_time_id}"}
-        ${data_2}    set variable if    '${phuong_thuc_giao}'!='0'     {"shopId":${shopee_api_shop_id},"orderId":"${i}"}
+        ${data_2}    set variable if    '${phuong_thuc_giao}'!='0'     {"shopId":${shopee_api_shop_id},"orderId":"${i}","addressId":113824092,"branchIdNeeded":true,"pickUpTimeId":"${pickup_time_id}"}
         run keyword if      '${phuong_thuc_giao}'=='0'     append to list    ${data}    ${data_1}
         ...    ELSE     append to list    ${data}    ${data_2}
     END
