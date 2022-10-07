@@ -105,6 +105,6 @@ ${ten_nhom}                     auto_test
     Kiểm tra hủy liên kết 1-N giữa sản phẩm KV và sp sàn            ${sku_hh_san}   ${item_id_0}
     Kiểm tra hủy liên kết 1-N giữa sản phẩm KV và sp sàn            ${sku_hh_san}   ${item_id_1}
     Kiểm tra hủy liên kết 1-N giữa sản phẩm KV và sp sàn            ${sku_hh_san}   ${item_id_2}
-    [Teardown]     run keywords    run keyword and ignore error     Update product thr API     pro     tiktokmap1N8789_11137     tiktokmap1N8789     none     none
+    [Teardown]     run keywords    run keyword and ignore error     Delete product thr API     tiktokmap1N8789_11137
     ...    AND    Lấy thông tin cấu hình thiết lập                                tiktok
     ...    AND    Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi        tiktok                  auto_delete_mapping_product=${False}
