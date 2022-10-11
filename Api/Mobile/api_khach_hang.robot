@@ -22,7 +22,7 @@ Get ID Khách hàng theo số điện thoại Kh
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200
     ${cus_id}    jsonlibrary.get value from json     ${response.json()}    $..Data[?(@.ContactNumber=='${sdt}')].Id
-    ${cus_id}    set variable    ${cus_id}[0]
+    set test variable    ${cus_id}      ${cus_id}[0]
     [Return]     ${cus_id}
 
 Get thông tin KH theo số điện thoại

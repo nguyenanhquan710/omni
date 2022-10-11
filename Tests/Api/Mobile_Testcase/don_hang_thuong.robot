@@ -16,7 +16,8 @@ Resource      ../../../Common/Lib/common_keywords.robot
 ${hh_het_ton_kho}                   test het ton kho
 ${hh_don_vi_tinh_phan_loai}         hang hoa phan loai
 ${hh_test_don_hang}                 test don hang
-
+${kh_test_don_hang}                 kh test don hang
+${sdt_kh_test_don_hang}             0123456789
 *** Test Cases ***
 [Đặt hàng - Hàng hóa] HH vượt tồn kho khi đặt hàng / ON thiết lập đặt khi hết tồn kho
     [Tags]    KOL-12910      system    mobile
@@ -58,12 +59,52 @@ ${hh_test_don_hang}                 test don hang
     Get ID hàng hóa theo tên hàng hóa                  ${hh_test_don_hang}
     Tạo đơn đặt hàng theo id hàng hóa                  ${id_hang_hoa}
 
+[Đặt hàng - Khách hàng] Gian hàng chưa có khách KO - gán KH tạo mới cho đơn
+    [Tags]    KOL-12919      system    mobile
+    Kiểm tra hàng hóa KV đã được tạo                   ${hh_test_don_hang}     auto_test
+    Get ID hàng hóa theo tên hàng hóa                  ${hh_test_don_hang}
+    Tạo đơn đặt hàng với khách hàng tạo mới            ${id_hang_hoa}
+
+[Đặt hàng - Khách hàng] Khách KO đã tồn tại
+    [Tags]    KOL-12921      system    mobile
+    Kiểm tra khách hàng KV đã tồn tại                       ${sdt_kh_test_don_hang}
+    Get ID hàng hóa theo tên hàng hóa                       ${hh_test_don_hang}
+    Tạo đơn đặt hàng theo id hàng hóa và id khách hàng      ${product_id}               ${cus_id}
+
+[Đặt hàng - Giao hàng] Gian hàng OFF Thiết lập Giao hàng
+    [Tags]    KOL-12922     system    mobile
+    [Documentation]    Tạo đơn hàng ko có thông tin giao hàng
+    Bật/tắt thiết lập mặc định chọn giao hàng khi tạo đơn       false
+    Get ID hàng hóa theo tên hàng hóa                           ${hh_test_don_hang}
+    Tạo đơn đặt hàng theo id hàng hóa                           ${id_hang_hoa}
+
+[Đặt hàng - Giao hàng] Gian hàng OFF Thiết lập Giao hàng - Đơn hàng có giao hàng - Khách lẻ
+    [Tags]    KOL-12923     smoke    mobile
+    Bật/tắt thiết lập mặc định chọn giao hàng khi tạo đơn           false
+    Kiểm tra hàng hóa KV đã được tạo                                ${hh_test_don_hang}     auto_test
+    Get ID hàng hóa theo tên hàng hóa                               ${hh_test_don_hang}
+    Tạo đơn đặt hàng khách lẻ có bật giao hàng theo id hàng hóa     ${id_hang_hoa}
+
+[Đặt hàng - Giao hàng] Gian hàng OFF Thiết lập Giao hàng - Đơn hàng có giao hàng - Khách KO
+    [Tags]    KOL-12924     smoke    mobile
+    Kiểm tra khách hàng KV đã tồn tại                               ${sdt_kh_test_don_hang}
+    Kiểm tra hàng hóa KV đã được tạo                                ${hh_test_don_hang}     auto_test
+    Bật/tắt thiết lập mặc định chọn giao hàng khi tạo đơn           false
+    Tạo đơn đặt hàng có bật giao hàng theo tên hàng hóa và id khách hàng        ${hh_test_don_hang}   ${sdt_kh_test_don_hang}
+
+[Đặt hàng - Giao hàng] Gian hàng OFF Thiết lập Giao hàng - Khách KO - Đơn hàng có giao hàng thay đổi thông tin người nhận
+    [Tags]    KOL-12925     system    mobile
+    Kiểm tra khách hàng KV đã tồn tại                               ${sdt_kh_test_don_hang}
+    Kiểm tra hàng hóa KV đã được tạo                                ${hh_test_don_hang}     auto_test
+    Bật/tắt thiết lập mặc định chọn giao hàng khi tạo đơn           false
+    Tạo đơn đặt hàng có bật giao hàng theo tên hàng hóa và id khách hàng - nhập thông tin giao hàng     ${hh_test_don_hang}   ${sdt_kh_test_don_hang}      ${kh_test_don_hang}
+
 *** Keywords ***
 Kiểm tra hàng hóa KV đã được tạo
     [Arguments]     ${ten_hang_hoa}    ${nhom_hang}    ${ma_hh}=auto    ${gia_von}=60000    ${gia_ban}=85000    ${ton_kho}=120
     Kiểm tra nhóm hàng KV đã được tạo       ${nhom_hang}
     ${id_hang_hoa}    Get ID hàng hóa theo tên hàng hóa    ${ten_hang_hoa}
-    run keyword if    '${id_hang_hoa}'=='0'    Tạo hàng hóa trên app    ${ten_hang_hoa}    ${nhom_hang}    ${ma_hh}=auto    ${gia_von}=60000    ${gia_ban}=85000    ${ton_kho}=120
+    run keyword if    '${id_hang_hoa}'=='0'    Tạo hàng hóa trên app    ${ten_hang_hoa}    ${nhom_hang}    ${ma_hh}    ${gia_von}    ${gia_ban}    ${ton_kho}
 
 Kiểm tra nhóm hàng KV đã được tạo
     [Arguments]    ${ten_nhom_hang}
@@ -80,4 +121,15 @@ Kiểm tra hàng hóa đơn vị tính + phân loại đã được tạo
     [Arguments]     ${ten_hang_hoa}    ${nhom_hang}    ${ma_hh}=auto    ${gia_von}=1000    ${gia_ban}=10000    ${ton_kho}=1000
     Kiểm tra nhóm hàng KV đã được tạo       ${nhom_hang}
     ${id_hang_hoa}    Get ID hàng hóa theo tên hàng hóa    ${ten_hang_hoa}
-    run keyword if    '${id_hang_hoa}'=='0'    Tạo hàng hóa đơn vị tính + phân loại trên app    ${ten_hang_hoa}    ${nhom_hang}    ${ma_hh}=auto    ${gia_von}=1000    ${gia_ban}=10000    ${ton_kho}=1000
+    run keyword if    '${id_hang_hoa}'=='0'    Tạo hàng hóa đơn vị tính + phân loại trên app    ${ten_hang_hoa}    ${nhom_hang}    ${ma_hh}    ${gia_von}    ${gia_ban}    ${ton_kho}
+
+Tạo đơn đặt hàng với khách hàng tạo mới
+    [Arguments]     ${product_id}       ${ten_kh}=random     ${dien_thoai}=random    ${dia_chi}=1A Yết Kiêu
+    ${cus_inf}      Tạo khách hàng      ${ten_kh}       ${dien_thoai}    ${dia_chi}
+    ${cus_id}       set variable        ${cus_inf}[0]
+    Tạo đơn đặt hàng theo id hàng hóa và id khách hàng      ${product_id}       ${cus_id}
+
+Kiểm tra khách hàng KV đã tồn tại
+    [Arguments]    ${sdt_kh}      ${ten_kh}=kh test don hang
+    ${check}    run keyword and return status    Get ID Khách hàng theo số điện thoại Kh     ${sdt_kh}
+    run keyword if    '${check}'=='False'    Tạo khách hàng       ${ten_kh}        ${sdt_kh}
