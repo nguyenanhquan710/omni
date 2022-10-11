@@ -73,10 +73,10 @@ Suite Setup        Get BearerToken as suite variable    admin
 
 [Shopee] Chuẩn bị hàng hàng loạt theo phương thức gửi hàng tại bưu cục
     [Documentation]     Tạo 2 đơn hàng A,B trên sàn có trang thái " READY_TO_SHIP" chưa có tracking_no đồng bộ về tab chưa xử lý
-              ...       Check chọn 2 đơn hàng >> click button [Nhận đơn] >>Chọn "gửi hàng tại bưu cục" >> click xác nhận
-              ...       EXCEPT     Chuyển các đơn đã xác nhận đơn thành công sang danh sách đơn đã xử lý
-              ...      Tại màn hình tổng quan việc cần làm số liệu đơn chưa xử lý - 2, số liệu đơn đã xử lý +2
-              ...      Tại màn hình tổng quan thành quả hôm nay đơn đã giải quyết + 2
+              ...     Check chọn 2 đơn hàng >> click button [Nhận đơn] >>Chọn "gửi hàng tại bưu cục" >> click xác nhận
+              ...     EXCEPT     Chuyển các đơn đã xác nhận đơn thành công sang danh sách đơn đã xử lý
+              ...     Tại màn hình tổng quan việc cần làm số liệu đơn chưa xử lý - 2, số liệu đơn đã xử lý +2
+              ...     Tại màn hình tổng quan thành quả hôm nay đơn đã giải quyết + 2
 
     [Tags]      KOL-8108     dev    pos-api    system     shopee
     Tạo biến hàng hóa sàn và KV                                     shopee10004l1

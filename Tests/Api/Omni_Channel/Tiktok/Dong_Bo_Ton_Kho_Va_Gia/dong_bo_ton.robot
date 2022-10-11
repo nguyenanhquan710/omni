@@ -26,7 +26,6 @@ ${ma_Sku_sp_san}      AUTOinventoryCase
     Kiểm tra đồng bộ tồn kho trên tiktok thông qua API                 ${tiktok_shop}     ${ma_Sku_sp_san}
     Kiểm tra Lịch sử đồng bộ                  ${ma_sp_kv} thành công: SL sẵn bán: ${ton_moi}
 
-
 [Tiktok] Thiết lập SL bán = Tồn kho + Đặt nhà cung cấp
     [Tags]     KOL-8321    tiktok    system   live   api   inventory   #dev
     [Documentation]    1.  Bật đồng bộ tồn theo công thức số lượng bán = Tồn kho + Đặt nhà cung cấp

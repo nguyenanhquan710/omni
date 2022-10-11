@@ -3,6 +3,9 @@ Resource    ../../../../../Api/import.robot
 Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 
 *** Keywords ***
+Chờ không đồng bộ thay đổi lên sàn
+    Sleep    1m
+
 Xóa mapping hàng hóa trên sàn tiktok qua danh sách liên kết khi bật trùng sku
     [Arguments]     ${sku_hh_san}    ${item_id}    @{check_msg}
     ${resp}     xóa mapping hàng hóa trên sàn tiktok   ${tiktok_shop}    ${sku_hh_san}    ${item_id}    auto_mapping_pr=Yes

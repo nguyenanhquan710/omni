@@ -41,9 +41,9 @@ ${suite_documentation}     TIKTOK     Doc link: https://citigo.atlassian.net/wik
     Kiểm tra đơn hàng tiktok trong DS chưa xử lý                ${order_id}
     Cập nhật đơn đặt hàng tiktok qua API                        ${list_sku_san_pham}        ${tiktok_shop}       ${order_id}     order_status=112
     Call webhook tiktok                                         ${order_id}                 ${tiktok_shop}
-    Kiểm tra đơn hàng tiktok trong DS chưa xử lý                ${order_id}
+    Kiểm tra đơn hàng tiktok trong DS đã xử lý                  ${order_id}
     Click sẵn sàng giao với một đơn Tiktok                      ${order_id}
-    Tìm đơn đặt hàng theo tab                                   ${order_id}     processe       order_process=2     # nằm trong tab sẵn sàng giao
+    Tìm đơn đặt hàng theo tab                                   ${order_id}     processed       order_process=2     # nằm trong tab sẵn sàng giao
     Kiểm tra đơn hàng không ở trạng thái chưa sẵn sàng giao     ${order_id}
 
 [Tiktok] Kiểm tra đơn hàng ở tab " Đang giao "

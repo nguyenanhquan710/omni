@@ -118,7 +118,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Lấy item id của sản phẩm                                            ${sendo_shop}       ${sku_sp_2}
     Kiểm tra đồng bộ tồn kho trên Sendo thông qua API                   ${item_id}          ${ton_kho}
     [Teardown]     run keywords     Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi            sendo                    auto_delete_mapping_product=${False}
-        ...            AND    Cập nhật mã hàng hóa qua API                         ${sku_sp_2}       pro     ${ma_hh_KV}    # đổi lại mã hh
+        ...            AND    run keyword and ignore error      Delete product thr API                    ${sku_sp_2}
 
 *** Keywords ***
 Kiểm tra hàng hóa đã tự động xóa mapping

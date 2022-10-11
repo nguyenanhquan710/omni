@@ -11,8 +11,13 @@ ${SUITE_DOCUMENTATION}      ...    Key: 1, Value: "Chờ xử lý"              
                             ...    Key: 2, Value: "Đang giao hàng"                      Key: 12, Value: "Chờ chuyển hoàn lại"
                             ...    Key: 10, Value: "Chờ giao lại"                       Key: 5, Value: "Đã chuyển hoàn"
 *** Test Cases ***
-[Shopee] Tạo đơn hàng với phí vận chuyển thực tế + phí vận chuyển người mua trả = 0
-    [Documentation]
+[Shopee] Kiểm tra case trả final_shipping_fee về sau, buyer_paid_shipping_fee về trước
+    [Documentation]     1. Tạo 1 đơn shopee có : "final_shipping_fee":0,"buyer_paid_shipping_fee":5000,"commission_fee":2000,"service_fee":1000,"seller_transaction_fee":3000,
+    ...      2. Chuyển trạng thái ready_to_ship    3. Update "final_shipping_fee" = 1000    4. Kiểm tra Phí trả ĐTGH ở đơn hàng và hóa đơn
+    ...     5. Kiểm tra Phí trả  ĐTGH ở form "Thanh toán với DTGH"    6. Kiểm tra Phí trả sàn7. Kiểm tra mục Quản lý thu khác'
+    ...      EXPECT: Khi "final_shipping_fee":0, không hiển thị trường Phí vận chuyển
+    ...    Sau khi update "final_shipping_fee": 1000, hiển thị phía vc theo công thức (final_shipping_fee + buyer_paid_shipping_fee)
+    [Tags]     KOL-12864     api    shopee    system    dev   price    order
     Lấy thông tin cấu hình thiết lập                                shopee
     Bật/Tắt đồng bộ đơn hàng                                        shopee
     Tạo biến hàng hóa sàn và KV                                     SP00909146887hsyk                    3747Shopee33trogia    KOL-3747 Đồng bộ trợ giá shopee sinh
@@ -22,8 +27,44 @@ ${SUITE_DOCUMENTATION}      ...    Key: 1, Value: "Chờ xử lý"              
     Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}         ${ten_hh_KV}
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                      ${sku_hh_san}    ${ma_hh_KV}
     Tạo đơn đặt hàng có phí sàn thu shopee                                ${shopee_shop}      ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
-                                                                    ...    service_fee=2000    seller_transaction_fee=2000     commission_fee=2000    final_shipping_fee=6200    buyer_paid_shipping_fee=6200
+                                                                    ...    service_fee=1000    seller_transaction_fee=3000     commission_fee=2000    final_shipping_fee=0    buyer_paid_shipping_fee=6000
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
+    Update trạng thái hóa đơn                                       ${ma_dh}            READY_TO_SHIP
+    Chờ đến khi hóa đơn tạo thành công                              ${ma_dh}
+    Kiêm tra Status Value hóa đơn                                   ${ma_dh}            "StatusValue":"Đang xử lý"
+    Kiểm tra thông tin giao hàng                                    ${ma_dh}            1
+
+[Shopee] Tạo đơn hàng với phí vận chuyển thực tế + phí vận chuyển người mua trả = 0
+    [Documentation]    1. Tạo 1 đơn shopee có : "final_shipping_fee":-2000,"buyer_paid_shipping_fee":5000,"commission_fee":2000,"service_fee":1000,"seller_transaction_fee":3000,trợ giá shopee: 4000
+    ...    2. Chuyển trạng thái ready_to_ship    3. Kiểm tra Phí trả ĐTGH ở đơn hàng và hóa đơn    4. Kiểm tra Phí trả  ĐTGH ở form "Thanh toán với DTGH"
+    ...     5. Kiểm tra Phí trả sàn ở Quản lý đơn sàn6. Kiểm tra mục Đối tác giao hàng    7. Kiểm tra mục Quản lý thu khác8. Kiểm tra hiển thị thu khác vừa tạo ở mhb
+    ...    EXPECT:    1. Tại đơn:  Phí trả DTGH: + Không hiển thị Phí vận chuyển + Phí trả ĐTGH = Phí vận chuyển + service_fee + seller_transaction_fee + commission_fee = 1000 + 3000 + 2000 = 6000
+    ...    Phần Giá trị đơn hàng:  + Hiển thị thêm Thu lệch vận chuyển: -2000 + 5000 = 3000 + Hiển thị thêm Trợ giá Shopee = 4000
+    ...    2. Tại form Thanh toán với DTGH:  + giá trị phí trả DTGH = Phí trả DTGH = 6000
+    ...    3. Tại Quản lý đơn sàn: Phí trả sàn = Phí trả DTGH = 60004. Tại Đối tác >> Đối tác giao hàng:
+    ...    tab Phí cần trả DTGH + Cột giá trị: = Phí trả DTGH = 6000 + Cột Nợ cần trả ĐT: = nợ cũ + 6000
+    ...    tab Lịch sử giao hàng:  + Cột Phí trả DTGH: = Phí trả DTGH = 6000
+    ...    5. Tại Quản lý Thu khác: Tạo ra 1 thu khác "Thu lệch vận chuyển" có giá trị 3000 và 1 thu khác "Trợ giá Shopee" có giá trị 4000
+    ...    6. Tại mhbh: Mục thu khác Hiển thị 2 phiếu thu khác "Thu lệch vận chuyển" và "Trợ giá Shopee"
+    [Tags]    KOL-12847    api    shopee    system    dev   price    order
+    Kiểm tra thu khác đã được tạo                                   THSPE_60589      Trợ giá Shopee
+    Cập nhật thông tin trợ giá shopee                               THSPE_60589     4000
+    Lấy thông tin cấu hình thiết lập                                shopee
+    Bật/Tắt đồng bộ đơn hàng                                        shopee
+    Tạo biến hàng hóa sàn và KV                                     SP00909146887hsyk                    3747Shopee33trogia    KOL-3747 Đồng bộ trợ giá shopee sinh
+    Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
+    Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
+    Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           87000
+    Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}         ${ten_hh_KV}
+    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                      ${sku_hh_san}    ${ma_hh_KV}
+    Tạo đơn đặt hàng có phí sàn thu shopee                                ${shopee_shop}      ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
+                                                                    ...    service_fee=1000    seller_transaction_fee=3000     commission_fee=2000    final_shipping_fee=-3000   buyer_paid_shipping_fee=5000
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
+    Update trạng thái hóa đơn                                       ${ma_dh}            READY_TO_SHIP
+    Chờ đến khi hóa đơn tạo thành công                              ${ma_dh}
+    Kiêm tra Status Value hóa đơn                                   ${ma_dh}            "StatusValue":"Đang xử lý"
+    Kiểm tra thông tin giao hàng                                    ${ma_dh}            1
 
 [Shopee] Đồng bộ trợ giá shopee hoàn lại khi trả hàng
     [Tags]    KOL-3747      api    shopee    system    dev   price    order
@@ -40,7 +81,6 @@ ${SUITE_DOCUMENTATION}      ...    Key: 1, Value: "Chờ xử lý"              
     Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}      ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}    tro_gia_shopee=8000
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
     Kiểm tra thông tin đơn hàng                                     ${ma_dh}            "SurValue":8000     "Price":8000
-#    #########Kiểm tra Lịch sử đồng bộ
     Update trạng thái hóa đơn                                       ${ma_dh}            READY_TO_SHIP
     Chờ đến khi hóa đơn tạo thành công                              ${ma_dh}
     Kiêm tra Status Value hóa đơn                                   ${ma_dh}            "StatusValue":"Đang xử lý"
