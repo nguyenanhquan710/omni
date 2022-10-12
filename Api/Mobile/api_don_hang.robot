@@ -560,15 +560,67 @@ Tạo đơn đặt hàng có bật giao hàng theo tên hàng hóa và id khách
     Should Be Equal As Strings    ${response.status_code}    200
 
 Tạo đơn đặt hàng có bật giao hàng theo tên hàng hóa và id khách hàng - nhập thông tin giao hàng
-    [Arguments]     ${product_name}    ${sdt_kh}    ${ten_kh}    ${dia_chi}=Minh khai    ${phuong}=Phường Thanh Lương
+    [Arguments]     ${product_name}    ${sdt_kh}    ${ten_kh}    ${dia_chi}=auto    ${phuong}=auto
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
     ${cus_id}    Get ID Khách hàng theo số điện thoại Kh     ${sdt_kh}
     ${id_hang_hoa}    Get ID hàng hóa theo tên hàng hóa         ${product_name}
-    Get thông tin hàng hóa trên app         ${id_hang_hoa}
+    ${product_code}    Get thông tin hàng hóa trên app         ${id_hang_hoa}
+    ${dia_chi}    run keyword if     '${dia_chi}'=='auto'     generate random string     12    [LETTERS][NUMBERS]
+    ${dia_chi}      catenate    Phố ${dia_chi}
+    ${phuong}     run keyword if     '${phuong}'=='auto'     generate random string     12    [LETTERS][NUMBERS]
+    ${phuong}       catenate    Phường ${phuong}
     ${body}     catenate    { "Order": { "BranchId": ${BranchId}, "CustomerId": ${cus_id}, "DeliveryDetail": { "Address": "${dia_chi}", "ContactNumber": "0123456789", "DeliveryBy": 1001518731, "DeliveryDetail": "[{\\"name\\":\\"${product_name}\\",\\"quantity\\":1}]", "Height": 1, "Length": 1, "LocationId": 242, "Price": 0, "Receiver": "${ten_kh}", "SenderAddress": "", "SenderLocationId": 0, "SenderMobile": "+84902197710", "SenderWardId": 0, "Status": 1, "TotalPrice": 0, "Type": 0, "UseDefaultPartner": false, "UsingPriceCod": 0, "WardName": "${phuong}", "Weight": 500, "Width": 1 }, "Description": "", "Discount": 0, "Extra": "{\\"Method\\":{\\"Label\\":\\"Chuyển khoản\\",\\"Id\\":\\"Transfer\\"},\\"PriceBookId\\":{\\"Id\\":0,\\"Name\\":\\"Bảng giá chung\\"},\\"Amount\\":0}", "FromFbPos": false, "OrderDetails": [ { "Discount": 0, "OrderDetailId": 0, "Price": 0, "ProductCode": "${product_code}", "ProductId": ${id_hang_hoa}, "Quantity": 1 } ], "PaymingAmount": 0, "PriceBookId": 0, "SaleChannelId": 0, "SoldById": 1001324898, "Status": 0, "Total": 0, "TotalInvoice": 0, "TotalPaymentInvoice": 0, "UsingCod": 1 } }
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
     ${response}    POST REQUEST    session1    /fp/orders?v=1    data=${body}
+    log    ${response.json()}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+
+Tạo đơn hàng thanh toán theo tên hàng hóa
+    [Arguments]    ${product_name}
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${id_hang_hoa}    Get ID hàng hóa theo tên hàng hóa         ${product_name}
+    ${product_code}    Get thông tin hàng hóa trên app         ${id_hang_hoa}
+    ${body}     catenate    { "Invoice": { "BranchId": ${BranchId}, "Description": "", "Discount": 0, "FromFbPos": false, "InvoiceDetails": [ { "Discount": 0, "OrderDetailId": 0, "Price": 0, "ProductCode": "${product_code}", "ProductId": ${id_hang_hoa}, "Quantity": 1 } ], "PaymingAmount": 0, "PriceBookId": 0, "SaleChannelId": 0, "SoldById": 1001324898, "Total": 0, "TotalInvoice": 0, "TotalPaymentInvoice": 0, "UsingCod": 0 } }
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
+    ${response}    POST REQUEST    session1    /fp/invoices?v=1    data=${body}
+    log    ${response.json()}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+
+Tạo đơn hàng thanh toán có bật giao hàng theo tên hàng hóa và id khách hàng
+    [Arguments]     ${product_name}    ${sdt_kh}    ${ten_kh}
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${id_hang_hoa}    Get ID hàng hóa theo tên hàng hóa         ${product_name}
+    ${product_code}    Get thông tin hàng hóa trên app         ${id_hang_hoa}
+    ${cus_inf}        Get thông tin KH theo số điện thoại       ${sdt_kh}
+    ${cus_id}     set variable    ${cus_inf}[0]
+    ${dia_chi}    set variable    ${cus_inf}[3]
+    ${phuong}     set variable    ${cus_inf}[4]
+    ${body}     catenate    { "Invoice": { "BranchId": ${BranchId}, "CustomerId": ${cus_id}, "DeliveryDetail": { "Address": "${dia_chi}", "ContactNumber": "${sdt_kh}", "DeliveryBy": 1001518731, "Height": 1, "Length": 1, "LocationId": 242, "Price": 0, "Products": "[{\\"name\\":\\"${product_name}\\",\\"quantity\\":1}]", "Receiver": "${ten_kh}", "SenderAddress": "", "SenderLocationId": 0, "SenderMobile": "+84902197710", "SenderWardId": 0, "Status": 1, "TotalPrice": 0, "Type": 0, "UseDefaultPartner": false, "UsingPriceCod": 0, "WardName": "${phuong}", "Weight": 500, "Width": 1 }, "Description": "", "Discount": 0, "FromFbPos": false, "InvoiceDetails": [ { "Discount": 0, "OrderDetailId": 0, "Price": 0, "ProductCode": "${product_code}", "ProductId": ${id_hang_hoa}, "Quantity": 1 } ], "PaymingAmount": 0, "PriceBookId": 0, "SaleChannelId": 0, "SoldById": 1001324898, "Total": 0, "TotalInvoice": 0, "TotalPaymentInvoice": 0, "UsingCod": 1 } }
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
+    ${response}    POST REQUEST    session1    /fp/invoices?v=1    data=${body}
+    log    ${response.json()}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+
+Tạo đơn hàng thanh toán có bật giao hàng theo tên hàng hóa và id khách hàng - nhập thông tin giao hàng
+    [Arguments]     ${product_name}    ${sdt_kh}    ${ten_kh}       ${dia_chi}=auto     ${phuong}=auto
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${cus_id}    Get ID Khách hàng theo số điện thoại Kh     ${sdt_kh}
+    ${id_hang_hoa}    Get ID hàng hóa theo tên hàng hóa         ${product_name}
+    ${product_code}    Get thông tin hàng hóa trên app         ${id_hang_hoa}
+    ${dia_chi}    run keyword if     '${dia_chi}'=='auto'     generate random string     12    [LETTERS][NUMBERS]
+    ${dia_chi}      catenate    Phố ${dia_chi}
+    ${phuong}     run keyword if     '${phuong}'=='auto'     generate random string     12    [LETTERS][NUMBERS]
+    ${phuong}       catenate    Phường ${phuong}
+    ${body}     catenate    { "Invoice": { "BranchId": ${BranchId}, "CustomerId": ${cus_id}, "DeliveryDetail": { "Address": "${dia_chi}", "ContactNumber": "${sdt_kh}", "DeliveryBy": 1001518731, "Height": 1, "Length": 1, "LocationId": 242, "Price": 0, "Products": "[{\\"name\\":\\"${product_name}\\",\\"quantity\\":1}]", "Receiver": "${ten_kh}", "SenderAddress": "", "SenderLocationId": 0, "SenderMobile": "+84902197710", "SenderWardId": 0, "Status": 1, "TotalPrice": 0, "Type": 0, "UseDefaultPartner": false, "UsingPriceCod": 0, "WardName": "${phuong}", "Weight": 500, "Width": 1 }, "Description": "", "Discount": 0, "FromFbPos": false, "InvoiceDetails": [ { "Discount": 0, "OrderDetailId": 0, "Price": 0, "ProductCode": "${product_code}", "ProductId": ${id_hang_hoa}, "Quantity": 1 } ], "PaymingAmount": 0, "PriceBookId": 0, "SaleChannelId": 0, "SoldById": 1001324898, "Total": 0, "TotalInvoice": 0, "TotalPaymentInvoice": 0, "UsingCod": 1 } }
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
+    ${response}    POST REQUEST    session1    /fp/invoices?v=1    data=${body}
     log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200

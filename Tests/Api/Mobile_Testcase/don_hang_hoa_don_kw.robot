@@ -1,0 +1,56 @@
+*** Settings ***
+Library       String
+Library       DateTime
+Resource      ../../../Resources/Environment_Data/Env_Product/${env}.robot
+Resource      ../../../Api/Mobile/api_hang_hoa.robot
+Resource      ../../../Api/Mobile/api_dang_nhap.robot
+Resource      ../../../Api/Mobile/api_bao_cao_ban_hang.robot
+Resource      ../../../Api/Mobile/api_khach_hang.robot
+Resource      ../../../Api/Mobile/api_don_hang.robot
+Resource      ../../../Api/Mobile/man_hinh_tong_quan.robot
+Resource      ../../../Api/Mobile/thiet_lap_gian_hang.robot
+Resource      ../../../Api/Mobile/api_thu_chi.robot
+Resource      ../../../Common/Lib/common_keywords.robot
+
+*** Variables ***
+${hh_het_ton_kho}                   test het ton kho
+${hh_don_vi_tinh_phan_loai}         hang hoa phan loai
+${hh_test_don_hang}                 test don hang
+${kh_test_don_hang}                 kh test don hang
+${sdt_kh_test_don_hang}             0123456789
+
+*** Keywords ***
+Kiểm tra hàng hóa KV đã được tạo
+    [Arguments]     ${ten_hang_hoa}    ${nhom_hang}    ${ma_hh}=auto    ${gia_von}=60000    ${gia_ban}=85000    ${ton_kho}=120
+    Kiểm tra nhóm hàng KV đã được tạo       ${nhom_hang}
+    ${id_hang_hoa}    Get ID hàng hóa theo tên hàng hóa    ${ten_hang_hoa}
+    run keyword if    '${id_hang_hoa}'=='0'    Tạo hàng hóa trên app    ${ten_hang_hoa}    ${nhom_hang}    ${ma_hh}    ${gia_von}    ${gia_ban}    ${ton_kho}
+
+Kiểm tra nhóm hàng KV đã được tạo
+    [Arguments]    ${ten_nhom_hang}
+    ${id_nhom_hang}    Get ID nhóm hàng theo tên    ${ten_nhom_hang}
+    run keyword if    '${id_nhom_hang}'=='0'    Tạo nhóm hàng     ${ten_nhom_hang}
+
+Kiểm tra không cho đặt hàng khi vượt tồn kho
+    [Arguments]    ${product_id}
+    ${status}    ${response.status_code}     ${response.text}    run keyword and ignore error      Tạo đơn đặt hàng theo id hàng hóa   ${product_id}
+    Should Be Equal As Strings    ${response.status_code}    420
+    Should contains    ${response.text}    test het ton kho: Đặt hàng quá số lượng cho phép
+
+Kiểm tra hàng hóa đơn vị tính + phân loại đã được tạo
+    [Arguments]     ${ten_hang_hoa}    ${nhom_hang}    ${ma_hh}=auto    ${gia_von}=1000    ${gia_ban}=10000    ${ton_kho}=1000
+    Kiểm tra nhóm hàng KV đã được tạo       ${nhom_hang}
+    ${id_hang_hoa}    Get ID hàng hóa theo tên hàng hóa    ${ten_hang_hoa}
+    run keyword if    '${id_hang_hoa}'=='0'    Tạo hàng hóa đơn vị tính + phân loại trên app    ${ten_hang_hoa}    ${nhom_hang}    ${ma_hh}    ${gia_von}    ${gia_ban}    ${ton_kho}
+
+Tạo đơn đặt hàng với khách hàng tạo mới
+    [Arguments]     ${product_id}       ${ten_kh}=random     ${dien_thoai}=random    ${dia_chi}=1A Yết Kiêu
+    ${cus_inf}      Tạo khách hàng      ${ten_kh}       ${dien_thoai}    ${dia_chi}
+    ${cus_id}       set variable        ${cus_inf}[0]
+    Tạo đơn đặt hàng theo id hàng hóa và id khách hàng      ${product_id}       ${cus_id}
+
+Kiểm tra khách hàng KV đã tồn tại
+    [Arguments]    ${sdt_kh}      ${ten_kh}=kh test don hang
+    ${check}    ${cus_id}   run keyword and return status    Get ID Khách hàng theo số điện thoại Kh     ${sdt_kh}
+    set test variable    ${cus_id}      ${cus_id}[0]
+    run keyword if    '${check}'=='False'    Tạo khách hàng       ${ten_kh}        ${sdt_kh}

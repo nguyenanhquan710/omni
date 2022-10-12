@@ -39,7 +39,11 @@ Get thông tin KH theo số điện thoại
     ${cus_code}    set variable    ${cus_code}[0]
     ${cus_name}    jsonlibrary.get value from json     ${response.json()}    $..Data[?(@.ContactNumber=='${sdt}')].Name
     ${cus_name}    set variable    ${cus_name}[0]
-    ${cus_inf}    create list      ${cus_id}    ${cus_code}    ${cus_name}
+    ${cus_address}    jsonlibrary.get value from json     ${response.json()}    $..Data[?(@.ContactNumber=='${sdt}')].Address
+    ${cus_address}      set variable    ${cus_address}[0]
+    ${cus_wardname}    jsonlibrary.get value from json     ${response.json()}    $..Data[?(@.ContactNumber=='${sdt}')].WardName
+    ${cus_wardname}      set variable    ${cus_wardname}[0]
+    ${cus_inf}    create list      ${cus_id}    ${cus_code}    ${cus_name}      ${cus_address}      ${cus_wardname}
     [Return]     ${cus_inf}
 
 Tạo khách hàng

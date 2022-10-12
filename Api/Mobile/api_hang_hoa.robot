@@ -183,3 +183,4 @@ Get thông tin hàng hóa trên app
     set test variable    ${product_code}        ${product_code}[0]
     ${gia_ban}      get value from json     ${response.json()}  $..BasePrice
     set test variable    ${gia_ban}        ${gia_ban}[0]
+    [Return]    ${product_code}
