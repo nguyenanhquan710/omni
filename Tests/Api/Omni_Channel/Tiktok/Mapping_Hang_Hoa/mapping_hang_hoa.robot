@@ -14,8 +14,8 @@ ${ten_nhom}           auto_test
 *** Test Cases ***
 [Tiktok] Tạo hàng hóa mới trên KV và Tự động mapping hàng hoá nếu trùng SKU
     [Documentation]   Thêm mới hàng hóa A ở KV trùng SKU SP B trên sàn tiktok  => TỰ ĐỘNG LIÊN KẾT SP B TRÊN SÀN VỚI SP A TRÊN KV
-    [Tags]      KOL-7929    tiktok    smoke   live    dev       api     mapping
-    Kiểm tra và hủy liên kết hh đối với sp trên sàn                ${ma_sp_kv}
+    [Tags]      KOL-7929    tiktok    smoke    system    live    dev       api     mapping
+    Kiểm tra và hủy liên kết hh đối với sp trên sàn                 ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập                                tiktok
     Xoá hàng hoá KV qua API                                         ${ma_sp_kv}
     Tạo hàng hoá KV trên trang Danh mục qua API                     ${ma_sp_kv}     ${ten_sp_kv}    ${ten_nhom}     10000      5000      10
@@ -24,18 +24,16 @@ ${ten_nhom}           auto_test
 
 [Tiktok] Update mã hàng hóa trên KV và Tự động mapping hàng hoá nếu trùng SKU
     [Documentation]   Update hàng hóa A ở KV trùng SKU SP B trên sàn tiktok  => TỰ ĐỘNG LIÊN KẾT SP B TRÊN SÀN VỚI SP A TRÊN KV
-    [Tags]      KOL-7925    tiktok    smoke   live    dev       api     mapping
+    [Tags]      KOL-7925    tiktok    smoke   system    live    dev       api     mapping
     Lấy thông tin cấu hình thiết lập                                tiktok
     Tùy chỉnh đồng bộ mapping hàng hóa                              tiktok             auto_mapping_product=${True}
     Xoá hàng hoá KV qua API                                         ${ma_sp_kv}     ${ma_sp_kv1}
     Tạo hàng hoá KV trên trang Danh mục qua API                     ${ma_sp_kv1}    ${ten_sp_kv}    ${ten_nhom}     10000      5000      10
     Cập nhật mã hàng hóa qua API                                    ${ma_sp_kv1}    pro     ${ma_sp_kv}
     Kiểm tra hàng hóa đã mapping qua API                            ${ma_sp_kv}
+    Tùy chỉnh đồng bộ mapping hàng hóa                              tiktok             auto_mapping_product=${False}
     Xoá hàng hoá KV qua API                                         ${ma_sp_kv}
     Xoá hàng hoá KV qua API                                         ${ma_sp_kv1}
-    Tạo hàng hoá KV trên trang Danh mục qua API                     ${ma_sp_kv1}    ${ten_sp_kv}    ${ten_nhom}     10000      5000      10
-    Cập nhật mã hàng hóa qua API                                    ${ma_sp_kv1}    pro     ${ma_sp_kv}
-    Kiểm tra hàng hóa đã mapping qua API                            ${ma_sp_kv}
 
 *** Keywords ***
 Kiểm tra và hủy liên kết hh đối với sp trên sàn
