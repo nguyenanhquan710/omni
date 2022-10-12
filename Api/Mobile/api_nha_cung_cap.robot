@@ -10,6 +10,45 @@ Resource          api_dang_nhap.robot
 
 *** Variables ***
 *** Keywords ***
+Lấy thông tin lịch sử nhập hàng
+    [Arguments]    ${search_key}    #    ${search_key} = thông tin nhà cung cấp
+    ${response}    Lấy thông tin nhà cung cấp     ${search_key}
+    ${supplier_id}    set variable     ${response.json()['Data'][0]['Id']}
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${headers}     Create Dictionary    Content-Type=application/json    Retailer=${Retailer}    Authorization=${bearer}
+    Create Session    session1    ${Endpoint_mobile}        verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    get request    session1    /fp/suppliers/${supplier_id}/transactionhistory?skip=0&top=20    headers=${headers}    allow_redirects=true
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    log     ${response}
+    [Return]     ${response}
+
+Lấy thông tin công nợ nhà cung cấp theo mã nhập hàng
+    [Arguments]    ${search_key}    ${ma_nh_hang}
+    ${response}    Lấy thông tin nhà cung cấp     ${search_key}
+    ${supplier_id}    set variable     ${response.json()['Data'][0]['Id']}
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${headers}     Create Dictionary    Content-Type=application/json    Retailer=${Retailer}    Authorization=${bearer}
+    Create Session    session1    ${Endpoint_mobile}        verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    get request    session1    /fp/suppliers/${supplier_id}/debt?GroupCode=1&skip=0&top=20    headers=${headers}    allow_redirects=true
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    ${data}    get value from json       ${response.json()}    $..Data[?(@.DocumentCode=='${ma_nh_hang}')]
+    log     ${data}[0]
+    [Return]     ${data}[0]
+
+Lấy thông tin công nợ nhà cung cấp
+    [Arguments]    ${search_key}    #${ten_ncc}
+    ${response}    Lấy thông tin nhà cung cấp     ${search_key}
+    ${supplier_id}    set variable     ${response.json()['Data'][0]['Id']}
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${headers}     Create Dictionary    Content-Type=application/json    Retailer=${Retailer}    Authorization=${bearer}
+    Create Session    session1    ${Endpoint_mobile}        verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    get request    session1    /fp/suppliers/${supplier_id}/debt?GroupCode=1&skip=0&top=20    headers=${headers}    allow_redirects=true
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]     ${response}
+
 Xóa nhà cung cấp
     [Arguments]     ${search_key}    # TÊN HOẶC SỐ ĐIỆN THOẠI NCC
     ${response}    Lấy thông tin nhà cung cấp     ${search_key}
