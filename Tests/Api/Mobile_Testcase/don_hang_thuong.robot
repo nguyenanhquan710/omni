@@ -69,7 +69,7 @@ ${sdt_kh_test_don_hang}             0123456789
     [Tags]    KOL-12921      system    mobile
     Kiểm tra khách hàng KV đã tồn tại                       ${sdt_kh_test_don_hang}
     Get ID hàng hóa theo tên hàng hóa                       ${hh_test_don_hang}
-    Tạo đơn đặt hàng theo id hàng hóa và id khách hàng      ${product_id}               ${cus_id}
+    Tạo đơn đặt hàng theo id hàng hóa và id khách hàng      ${id_hang_hoa}               ${cus_id}
 
 [Đặt hàng - Giao hàng] Gian hàng OFF Thiết lập Giao hàng
     [Tags]    KOL-12922     system    mobile
@@ -113,7 +113,7 @@ Kiểm tra nhóm hàng KV đã được tạo
 
 Kiểm tra không cho đặt hàng khi vượt tồn kho
     [Arguments]    ${product_id}
-    run keyword and ignore error     Tạo đơn đặt hàng theo id hàng hóa   ${product_id}
+    ${status}    ${response.status_code}     ${response.text}    run keyword and ignore error      Tạo đơn đặt hàng theo id hàng hóa   ${product_id}
     Should Be Equal As Strings    ${response.status_code}    420
     Should contains    ${response.text}    test het ton kho: Đặt hàng quá số lượng cho phép
 
@@ -131,5 +131,6 @@ Tạo đơn đặt hàng với khách hàng tạo mới
 
 Kiểm tra khách hàng KV đã tồn tại
     [Arguments]    ${sdt_kh}      ${ten_kh}=kh test don hang
-    ${check}    run keyword and return status    Get ID Khách hàng theo số điện thoại Kh     ${sdt_kh}
+    ${check}    ${cus_id}   run keyword and return status    Get ID Khách hàng theo số điện thoại Kh     ${sdt_kh}
+    set test variable    ${cus_id}      ${cus_id}[0]
     run keyword if    '${check}'=='False'    Tạo khách hàng       ${ten_kh}        ${sdt_kh}
