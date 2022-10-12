@@ -13,7 +13,12 @@ Resource      ../../../Api/Mobile/api_thu_chi.robot
 Resource      ../../../Common/Lib/common_keywords.robot
 
 *** Variables ***
+${hh_het_ton_kho}                   test het ton kho
 
 *** Test Cases ***
+[Hóa đơn - Hàng hóa] HH vượt tồn kho khi đặt hàng / ON thiết lập đặt khi hết tồn kho
+    [Tags]    KOL-13023      system    mobile
+    Kiểm tra hàng hóa KV đã được tạo                   ${hh_het_ton_kho}       auto_test
+    Bật/tắt chức năng cho phép đặt hàng khi hết tồn kho trong thiết lập gian hàng       true
 
 *** Keywords ***
