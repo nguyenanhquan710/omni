@@ -77,6 +77,7 @@ Tạo hàng hóa đơn vị tính + phân loại trên app
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
     ${ma_hh}    run keyword if     '${ma_hh}'=='auto'     generate random string     12    [LETTERS][NUMBERS]
     ${CategoryId}    Get ID nhóm hàng theo tên     ${nhom_hang}
+    ${gia_ban}    convert to number    ${gia_ban}
     ${base_price_prd_unit}      evaluate    ${gia_ban}*10
     ${body}     set variable    { "Product": { "AllowsSale": true, "BasePrice": ${gia_ban}, "CategoryId": ${CategoryId}, "Code": "", "ConversionValue": 1, "Cost": ${gia_von}, "Description": "", "HasVariants": true, "Id": 0, "IsActive": true, "IsDeleted": false, "IsFavorite": false, "IsRewardPoint": false, "MasterProductId": 0, "MasterUnitId": 0, "Name": "${ten_hh}", "OnHand": ${ton_kho}, "OrderTemplate": "", "ProductAttributes": [ { "AttributeId": 1001111389, "Name": "MÀU", "ProductId": 0, "Value": "đỏ" } ], "ProductGroup": 0, "ProductType": 0, "ProductUnits": [ { "BasePrice": ${base_price_prd_unit}, "Code": "", "ConversionValue": 10, "Unit": "thùng" } ], "Reserved": 0, "Unit": "gói", "Weight": 0 } }
     log    ${body}
@@ -158,7 +159,7 @@ Tạo nhóm hàng
     Should Be Equal As Strings    ${response.status_code}    200
 
 Get ID hàng hóa theo tên hàng hóa
-    [Documentation]    ${input_product} có thể nhập tên hoặc mã sản phẩm
+    [Documentation]    ${input_product}    có thể nhập tên hoặc mã sản phẩm
     [Arguments]    ${input_product}
     ${bearertoken}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
     set test variable    ${bearertoken}     ${bearertoken}
@@ -183,3 +184,14 @@ Get thông tin hàng hóa trên app
     set test variable    ${product_code}        ${product_code}[0]
     ${gia_ban}      get value from json     ${response.json()}  $..BasePrice
     set test variable    ${gia_ban}        ${gia_ban}[0]
+    [Return]     ${response}
+
+Lấy thông tin tồn kho hh KV
+    [Arguments]     ${input_product}
+    ${bearertoken}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    set test variable    ${bearertoken}     ${bearertoken}
+    ${list_id_sp}    Create List
+    ${endpoint_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BranchId}     ${input_product}
+    ${resp}    Get Request and return body    ${endpoint_hh_co_dvt}     ${Endpoint_kiotonline_web_api}
+    ${ton_kho}    set variable     ${resp['Data'][0]['OnHand']}
+    [Return]     ${ton_kho}
