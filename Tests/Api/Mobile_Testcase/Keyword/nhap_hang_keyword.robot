@@ -10,6 +10,11 @@ Resource      ../../../../Common/Lib/common_keywords.robot
 ${hh_kv_1}              hàng đơn vị tính 1
 ${nha_cung_cap_1}       Nhà CC Auto 001
 *** Keywords ***
+Kiểm tra phiếu nhập hàng ở tab đã hủy
+    [Arguments]    ${ma_phieu_nhap}
+    ${resp}    Lấy thông tin phiếu nhập hàng đã bị hủy
+    should contain    ${resp.text}    ${ma_phieu_nhap}
+
 So sánh công nợ
     [Documentation]     ${check_condition}    so sánh lớn hơn điền ${check_condition}=more   so sánh nhỏ hơn điền ${check_condition}=less    bằng điền  ${check_condition}=equal
     [Arguments]     ${check_condition}    ${cn_truoc}    ${cn_sau}    ${check_number}
@@ -50,7 +55,7 @@ Lấy thông tin phiếu hàng vừa tạo
 Kiểm tra hàng hóa đã thay đổi tồn đúng sau nhập hàng
     [Arguments]     ${ton_truoc}    ${ton_sau}    ${sl_nhap_hang}
     ${check}    evaluate     ${ton_sau}-${ton_truoc}
-    should not be equal as strings     ${check}    ${sl_nhap_hang}
+    should be equal as strings     ${check}    ${sl_nhap_hang}
 
 Lấy tồn kho hàng hóa
     [Arguments]     ${ten_hh}    ${set_ton_kho}=ton_kho
