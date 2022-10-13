@@ -51,6 +51,6 @@ Tạo đơn đặt hàng với khách hàng tạo mới
 
 Kiểm tra khách hàng KV đã tồn tại
     [Arguments]    ${sdt_kh}      ${ten_kh}=kh test don hang
-    ${check}    ${cus_id}   run keyword and return status    Get ID Khách hàng theo số điện thoại Kh     ${sdt_kh}
+    ${check}    ${cus_id}   run keyword and ignore error     Get ID Khách hàng theo số điện thoại Kh     ${sdt_kh}
     set test variable    ${cus_id}      ${cus_id}[0]
     run keyword if    '${check}'=='False'    Tạo khách hàng       ${ten_kh}        ${sdt_kh}
