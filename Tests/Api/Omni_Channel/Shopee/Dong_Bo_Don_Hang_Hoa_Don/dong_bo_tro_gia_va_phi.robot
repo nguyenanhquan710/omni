@@ -11,13 +11,13 @@ ${SUITE_DOCUMENTATION}      ...    Key: 1, Value: "Chờ xử lý"              
                             ...    Key: 2, Value: "Đang giao hàng"                      Key: 12, Value: "Chờ chuyển hoàn lại"
                             ...    Key: 10, Value: "Chờ giao lại"                       Key: 5, Value: "Đã chuyển hoàn"
 *** Test Cases ***
-[Shopee] Kiểm tra case trả final_shipping_fee về sau, buyer_paid_shipping_fee về trước
+[Shopee] Kiểm tra case (buyer_paid_shipping_fee + final_shipping_fee) > 0 và có Trợ giá Shopee
     [Documentation]     1. Tạo 1 đơn shopee có : "final_shipping_fee":0,"buyer_paid_shipping_fee":5000,"commission_fee":2000,"service_fee":1000,"seller_transaction_fee":3000,
     ...      2. Chuyển trạng thái ready_to_ship    3. Update "final_shipping_fee" = 1000    4. Kiểm tra Phí trả ĐTGH ở đơn hàng và hóa đơn
     ...     5. Kiểm tra Phí trả  ĐTGH ở form "Thanh toán với DTGH"    6. Kiểm tra Phí trả sàn7. Kiểm tra mục Quản lý thu khác'
     ...      EXPECT: Khi "final_shipping_fee":0, không hiển thị trường Phí vận chuyển
     ...    Sau khi update "final_shipping_fee": 1000, hiển thị phía vc theo công thức (final_shipping_fee + buyer_paid_shipping_fee)
-    [Tags]     KOL-12864     api    shopee    system    dev   price    order
+    [Tags]     KOL-12847     api    shopee    system    dev   price    order
     Lấy thông tin cấu hình thiết lập                                shopee
     Bật/Tắt đồng bộ đơn hàng                                        shopee
     Tạo biến hàng hóa sàn và KV                                     SP00909146887hsyk                    3747Shopee33trogia    KOL-3747 Đồng bộ trợ giá shopee sinh
@@ -27,7 +27,7 @@ ${SUITE_DOCUMENTATION}      ...    Key: 1, Value: "Chờ xử lý"              
     Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}         ${ten_hh_KV}
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                      ${sku_hh_san}    ${ma_hh_KV}
     Tạo đơn đặt hàng có phí sàn thu shopee                                ${shopee_shop}      ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
-                                                                    ...    service_fee=1000    seller_transaction_fee=3000     commission_fee=2000    final_shipping_fee=0    buyer_paid_shipping_fee=6000
+                                                                    ...    service_fee=1000    seller_transaction_fee=3000     commission_fee=2000    final_shipping_fee=-2000    buyer_paid_shipping_fee=5000
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
     Update trạng thái hóa đơn                                       ${ma_dh}            READY_TO_SHIP
     Chờ đến khi hóa đơn tạo thành công                              ${ma_dh}
