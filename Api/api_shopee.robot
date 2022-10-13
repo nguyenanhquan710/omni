@@ -76,9 +76,9 @@ Lấy thông tin tên loại thu khác shopee
     ${headers}    Create Dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8
     Create Session    API    ${API_URL}   verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Get Request    API     ${path_search}     headers=${headers}
+    Log    ${resp1.text}
     log    ${resp1.status_code}
     Log    ${resp1.request.body}
-    Log    ${resp1.json()}
     Should Be Equal As Strings    ${resp1.status_code}    200
     ${check}    run keyword and return status     Log     ${resp1.json()['Data'][0]['Id']}
     run keyword if     '${check}'=='False'    fail    '${ma_thu_khac}' chưa được tạo

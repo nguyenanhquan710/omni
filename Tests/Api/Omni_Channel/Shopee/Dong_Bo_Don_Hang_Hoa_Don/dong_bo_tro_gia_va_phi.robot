@@ -11,12 +11,32 @@ ${SUITE_DOCUMENTATION}      ...    Key: 1, Value: "Chờ xử lý"              
                             ...    Key: 2, Value: "Đang giao hàng"                      Key: 12, Value: "Chờ chuyển hoàn lại"
                             ...    Key: 10, Value: "Chờ giao lại"                       Key: 5, Value: "Đã chuyển hoàn"
 *** Test Cases ***
+[Shopee] Kiểm tra phí trả DTGH khi (final_shipping_fee + buyer_paid_shipping_fee) = 0 và chưa thanh toán với DTGH
+    [Tags]    KOL-12844    api    shopee    system    dev   price    order
+    Lấy thông tin cấu hình thiết lập                                shopee
+    Bật/Tắt đồng bộ đơn hàng                                        shopee
+    Tạo biến hàng hóa sàn và KV                                     SP00909146887hsyk                    3747Shopee33trogia    KOL-3747 Đồng bộ trợ giá shopee sinh
+    Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
+    Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
+    Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           87000
+    Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}         ${ten_hh_KV}
+    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                      ${sku_hh_san}    ${ma_hh_KV}
+    Tạo đơn đặt hàng có phí sàn thu shopee                                ${shopee_shop}      ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}    0
+                                                                    ...    service_fee=1000    seller_transaction_fee=3000     commission_fee=2000    final_shipping_fee=-2000    buyer_paid_shipping_fee=2000
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
+    Kiểm tra thông tin đơn hàng                                     ${ma_dh}    "CompareDPrice":6000    "CommissionFee\\",\\"Value\\":2000
+                                                                    ...      "ServiceFee\\",\\"Value\\":1000      "SellerTransactionFee\\",\\"Value\\":3000
+
+    Update trạng thái hóa đơn                                       ${ma_dh}            READY_TO_SHIP
+    Chờ đến khi hóa đơn tạo thành công                              ${ma_dh}
+    Kiêm tra Status Value hóa đơn                                   ${ma_dh}            "StatusValue":"Đang xử lý"
+    Kiểm tra thông tin giao hàng                                    ${ma_dh}            1
+    Kiểm tra thông tin hóa đơn                                      ${ma_dh}    "CompareDPrice":6000    "CommissionFee\\",\\"Value\\":2000
+                                                                    ...      "ServiceFee\\",\\"Value\\":1000
+
 [Shopee] Kiểm tra case (buyer_paid_shipping_fee + final_shipping_fee) > 0 và có Trợ giá Shopee
-    [Documentation]     1. Tạo 1 đơn shopee có : "final_shipping_fee":0,"buyer_paid_shipping_fee":5000,"commission_fee":2000,"service_fee":1000,"seller_transaction_fee":3000,
-    ...      2. Chuyển trạng thái ready_to_ship    3. Update "final_shipping_fee" = 1000    4. Kiểm tra Phí trả ĐTGH ở đơn hàng và hóa đơn
-    ...     5. Kiểm tra Phí trả  ĐTGH ở form "Thanh toán với DTGH"    6. Kiểm tra Phí trả sàn7. Kiểm tra mục Quản lý thu khác'
-    ...      EXPECT: Khi "final_shipping_fee":0, không hiển thị trường Phí vận chuyển
-    ...    Sau khi update "final_shipping_fee": 1000, hiển thị phía vc theo công thức (final_shipping_fee + buyer_paid_shipping_fee)
+    [Documentation]    3. Kiểm tra Phí trả ĐTGH ở đơn hàng và hóa đơn    4. Kiểm tra Phí trả  ĐTGH ở form "Thanh toán với DTGH"
+    ...    5. Kiểm tra Phí trả sàn ở Quản lý đơn sàn    6. Kiểm tra mục Đối tác giao hàng     7. Kiểm tra mục Quản lý thu khác     8. Kiểm tra hiển thị thu khác vừa tạo ở mhbh
     [Tags]     KOL-12847     api    shopee    system    dev   price    order
     Lấy thông tin cấu hình thiết lập                                shopee
     Bật/Tắt đồng bộ đơn hàng                                        shopee
@@ -26,13 +46,45 @@ ${SUITE_DOCUMENTATION}      ...    Key: 1, Value: "Chờ xử lý"              
     Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           87000
     Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}         ${ten_hh_KV}
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                      ${sku_hh_san}    ${ma_hh_KV}
-    Tạo đơn đặt hàng có phí sàn thu shopee                                ${shopee_shop}      ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
+    Tạo đơn đặt hàng có phí sàn thu shopee                                ${shopee_shop}      ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}    4000
                                                                     ...    service_fee=1000    seller_transaction_fee=3000     commission_fee=2000    final_shipping_fee=-2000    buyer_paid_shipping_fee=5000
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
+    Kiểm tra thông tin đơn hàng                                     ${ma_dh}    "CompareDPrice":6000    "CommissionFee\\",\\"Value\\":2000      "SurchargeId":1111,"SurValue":3000.0000,"Price":3000.0000
+                                                                    ...      "ServiceFee\\",\\"Value\\":1000      "SellerTransactionFee\\",\\"Value\\":3000     "SurValue":4000.0000,"Price":4000.0000
+
     Update trạng thái hóa đơn                                       ${ma_dh}            READY_TO_SHIP
     Chờ đến khi hóa đơn tạo thành công                              ${ma_dh}
     Kiêm tra Status Value hóa đơn                                   ${ma_dh}            "StatusValue":"Đang xử lý"
     Kiểm tra thông tin giao hàng                                    ${ma_dh}            1
+    Kiểm tra thông tin thu lệch phí vận chuyển                      TLSPE_667198       "Name":"Thu lệch vận chuyển"     "Value":3000     "isActive":true
+    Kiểm tra thông tin hóa đơn                                      ${ma_dh}    "CompareDPrice":6000    "CommissionFee\\",\\"Value\\":2000      "SurchargeId":${id_thu_lech_ph_vc},"SurValue":3000.0000,"Price":3000.0000
+                                                                    ...      "ServiceFee\\",\\"Value\\":1000      "SellerTransactionFee\\",\\"Value\\":3000     "SurValue":4000.0000,"Price":4000.0000
+                                                                    ...      "UsingCod":1,"Surcharge":7000.0000
+
+[Shoppee] Kiểm tra case (buyer_paid_shipping_fee + final_shipping_fee) > 0 và không có Trợ giá Shopee
+    [Tags]     KOL-12846     api    shopee    system    dev   price    order
+    Lấy thông tin cấu hình thiết lập                                shopee
+    Bật/Tắt đồng bộ đơn hàng                                        shopee
+    Tạo biến hàng hóa sàn và KV                                     SP00909146887hsyk                    3747Shopee33trogia    KOL-3747 Đồng bộ trợ giá shopee sinh
+    Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
+    Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
+    Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           87000
+    Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}         ${ten_hh_KV}
+    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                      ${sku_hh_san}    ${ma_hh_KV}
+    Tạo đơn đặt hàng có phí sàn thu shopee                                ${shopee_shop}      ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}    0
+                                                                    ...    service_fee=1000    seller_transaction_fee=3000     commission_fee=2000    final_shipping_fee=-2000    buyer_paid_shipping_fee=5000
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
+    Kiểm tra thông tin đơn hàng                                     ${ma_dh}    "CompareDPrice":6000    "CommissionFee\\",\\"Value\\":2000      "SurchargeId":1111,"SurValue":3000.0000,"Price":3000.0000
+                                                                    ...      "ServiceFee\\",\\"Value\\":1000      "SellerTransactionFee\\",\\"Value\\":3000     "SurValue":4000.0000,"Price":4000.0000
+
+    Update trạng thái hóa đơn                                       ${ma_dh}            READY_TO_SHIP
+    Chờ đến khi hóa đơn tạo thành công                              ${ma_dh}
+    Kiêm tra Status Value hóa đơn                                   ${ma_dh}            "StatusValue":"Đang xử lý"
+    Kiểm tra thông tin giao hàng                                    ${ma_dh}            1
+    Kiểm tra thông tin thu lệch phí vận chuyển                      TLSPE_667198       "Name":"Thu lệch vận chuyển"     "Value":3000     "isActive":true
+    Kiểm tra thông tin hóa đơn                                      ${ma_dh}    "CompareDPrice":6000    "CommissionFee\\",\\"Value\\":2000      "SurchargeId":${id_thu_lech_ph_vc},"SurValue":3000.0000,"Price":3000.0000
+                                                                    ...      "ServiceFee\\",\\"Value\\":1000      "SellerTransactionFee\\",\\"Value\\":3000     "SurValue":4000.0000,"Price":4000.0000
+                                                                    ...      "UsingCod":1,"Surcharge":7000.0000
 
 [Shopee] Tạo đơn hàng với phí vận chuyển thực tế + phí vận chuyển người mua trả = 0
     [Documentation]    1. Tạo 1 đơn shopee có : "final_shipping_fee":-2000,"buyer_paid_shipping_fee":5000,"commission_fee":2000,"service_fee":1000,"seller_transaction_fee":3000,trợ giá shopee: 4000
@@ -57,7 +109,7 @@ ${SUITE_DOCUMENTATION}      ...    Key: 1, Value: "Chờ xử lý"              
     Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           87000
     Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}         ${ten_hh_KV}
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                      ${sku_hh_san}    ${ma_hh_KV}
-    Tạo đơn đặt hàng có phí sàn thu shopee                                ${shopee_shop}      ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
+    Tạo đơn đặt hàng có phí sàn thu shopee                                ${shopee_shop}      ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}    4000
                                                                     ...    service_fee=1000    seller_transaction_fee=3000     commission_fee=2000    final_shipping_fee=-3000   buyer_paid_shipping_fee=5000
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
@@ -181,6 +233,12 @@ ${SUITE_DOCUMENTATION}      ...    Key: 1, Value: "Chờ xử lý"              
                                                                     ...      "ServiceFee\\",\\"Value\\":2000      "SellerTransactionFee\\",\\"Value\\":2000
                                                                     ...      "TotalPrice":3120
 *** Keywords ***
+Kiểm tra thông tin thu lệch phí vận chuyển
+    [Arguments]     ${search_key}      @{check_inf}    # tên hoặc mã thu lệch phí vận chuyển
+    ${resp}    Lấy thông tin tên loại thu khác shopee      ${search_key}
+    should contains       ${resp.text}     @{check_inf}
+    set test variable     ${id_thu_lech_ph_vc}     ${resp.json()['Data'][0]['Id']}
+
 Kiểm tra hàng hóa imei KV đã được tạo
     [Arguments]     ${ma_hh}    ${ten_hh}   ${nhom_hh}=auto_test    ${gia_ban}=80000
     ${get_pr_id}    Get product ID    ${ma_hh}
@@ -190,10 +248,10 @@ Kiểm tra hàng hóa imei KV đã được tạo
     run keyword if     ${ton_kho}<50     Tạo Imei ngẫu nhiên cho Hàng hoá Imei qua API       ${ma_hh}      70
 
 Tạo đơn đặt hàng có phí sàn thu shopee
-    [Arguments]    ${input_shop_shopee}     ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}     ${service_fee}=0    ${seller_transaction_fee}=0
-    ...     ${commission_fee}=0     ${final_shipping_fee}=0    ${buyer_paid_shipping_fee}=0
-    ${info}    Tạo đơn đặt hàng shopee có các phí sàn thu    ${input_shop_shopee}  ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}     ${service_fee}    ${seller_transaction_fee}
-    ...     ${commission_fee}     ${final_shipping_fee}    ${buyer_paid_shipping_fee}
+    [Arguments]    ${input_shopee}    ${list_sku_san_pham}    ${list_so_luong_san_pham}    ${list_gia_san_pham}     ${tro_gia_shopee}=0    ${service_fee}=0    ${seller_transaction_fee}=0
+    ...     ${commission_fee}=0     ${final_shipping_fee}=0    ${buyer_paid_shipping_fee}=0    ${giam_gia_dh}=0
+    ${info}    Tạo đơn đặt hàng shopee có các phí sàn thu     ${input_shopee}    ${list_sku_san_pham}    ${list_so_luong_san_pham}    ${list_gia_san_pham}     ${tro_gia_shopee}    ${service_fee}    ${seller_transaction_fee}
+    ...     ${commission_fee}    ${final_shipping_fee}    ${buyer_paid_shipping_fee}    ${giam_gia_dh}
     ${get_ma_dh_shopee}     get from dictionary    ${info}     ma_dh_shopee
     ${item_id}              get from dictionary    ${info}     item_id
     ${ten_kh}               get from dictionary    ${info}     ten_kh
