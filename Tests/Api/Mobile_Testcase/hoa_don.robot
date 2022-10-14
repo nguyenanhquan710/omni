@@ -39,7 +39,3 @@ ${sdt_kh_test_don_hang}             0123456789
     [Tags]    KOL-13038      system    mobile
     Bật/tắt thiết lập mặc định chọn giao hàng khi tạo đơn       false
     Tạo đơn hàng thanh toán có bật giao hàng theo tên hàng hóa và id khách hàng - nhập thông tin giao hàng     ${hh_test_don_hang}     ${sdt_kh_test_don_hang}     ${kh_test_don_hang}
-
-[Hóa đơn - Giao hàng] Khách KO và "Khách thanh toán > Tổng tiền hàng" - Tiền thừa trả khách
-    [Tags]    KOL-13052      system    mobile
-    
