@@ -21,9 +21,9 @@ Xóa mapping hàng hóa trên sàn tiktok qua danh mục hàng hóa
     [Arguments]       ${ma_hh_KV}    ${item_id}=no    ${check_msg}=no
     #/omnichannel/mappingproducts
     ${kv_pr_id}    get product id     ${ma_hh_KV}
-    ${body}    set variable     {"take":20,"skip":0,"page":1,"pageSize":20,"productIds":[${kv_pr_id}],"$skip":0,"$top":20}
+    ${body}    set variable     {"take":20,"skip":0,"page":1,"pageSize":20,"productIds":[${kv_pr_id}],"skip":0,"top":20}
     ${path}    set variable     /omnichannel/mappingproducts
-    ${headers}    create dictionary      Authorization=${bearertoken}    Content-Type=application/json;    retailer=${RETAILER_NAME}
+    ${headers}    create dictionary      Authorization=${bearertoken}    Content-Type=application/json;    retailer=${RETAILER_NAME}    accept=application/json,text/plain,*/*
     create session    ss1     ${CHANNEL_API}    headers=${headers}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}    Post request     ss1     ${path}    data=${body}
     log     ${resp.text}
@@ -33,13 +33,13 @@ Xóa mapping hàng hóa trên sàn tiktok qua danh mục hàng hóa
     # lấy ProductMappings ID
     ${Id_pr_mapping_1}    set variable     ${resp.json()['Data'][0]['ProductMappings'][0]['Id']}
     ${Id_pr_mapping_2}    run keyword if     '${item_id}'!='no'    get value from json      ${resp.json()}    $..Data..ProductMappings[?(@.ProductChannelId=='${item_id}')].Id
-    ${Id_pr_mapping}    set variable if     '${item_id}'!='no'    ${Id_pr_mapping_2}[0]    ${Id_pr_mapping_1}
-    ${headers}=    Create Dictionary    branchid=${BRANCH_ID}       retailer=${RETAILER_NAME}     Authorization=${bearertoken}
+    ${Id_pr_mapping}    set variable if     '${item_id}'!='no'      ${Id_pr_mapping_2}[0]    ${Id_pr_mapping_1}
+    ${headers}=    Create Dictionary    branchid=${BRANCH_ID}       retailer=${RETAILER_NAME}     Authorization=${bearertoken}     accept=application/json,text/plain,*/*
     ${body}    set variable     {"ProductMappingId":"${Id_pr_mapping}"}
     Create Session    lolo    ${CHANNEL_API}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Delete Request    lolo     //omnichannel/deleteProductMappingById?ProductMappingId=${Id_pr_mapping}       headers=${headers}    data=${body}
     Log    ${resp.request.body}
-    Log    ${resp.json()}
+    Log    ${resp.text}
     log    ${resp.status_code}
     run keyword if    '${check_msg}'=='no'    Should Be Equal As Strings    ${resp.status_code}    200
     [Return]     ${resp}
@@ -83,7 +83,7 @@ Thêm liên kết hàng hóa lên sàn Tiktok tại tab liên kết kênh bán
     ${headers}    create dictionary      Authorization=${bearertoken}    Content-Type=application/json;    retailer=${RETAILER_NAME}     accept=application/json, text/plain, */*
     create session    ss1     ${CHANNEL_API}    headers=${headers}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}    Post request     ss1     ${path}    data=${body}
-    log     ${resp.text}
+    log    ${resp.text}
     Log    ${resp.request.body}
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    200

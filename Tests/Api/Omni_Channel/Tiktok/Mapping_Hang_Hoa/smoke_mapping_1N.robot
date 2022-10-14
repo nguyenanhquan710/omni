@@ -41,6 +41,7 @@ ${ten_nhom}                     auto_test
     ...    8. Kiểm tra đồng bộ tồn9. Kiểm tra LSTT
     ...    EXPECT: Thêm liên kết thành công    + lưu lại log thêm mới liên kết + lưu lại log đồng bộ tồn của 4 sản phẩm
     [Tags]     KOL-11160    tiktok    smoke   live    dev       api     mapping
+    [Setup]    run keyword and ignore error     Xóa mapping hàng hóa trên sàn tiktok                        ${tiktok_shop}          ANNT2001
     Lấy thông tin cấu hình thiết lập                            tiktok
     Tùy chỉnh đồng bộ mapping hàng hóa                          tiktok          auto_mapping_product=${True}
     Lấy thông tin cấu hình thiết lập                            tiktok
@@ -52,7 +53,6 @@ ${ten_nhom}                     auto_test
     Update product thr API                                      pro     ${ma_hh_kv}     none     ${gia_ban}     ${ton_kho}
     Check liên kết 1 - N giữa SP sàn và KV                      ${ma_hh_kv}             ${ten_hh_san_0}     ${ten_hh_san_1}
     #Chọn tab Liên kết kênh bán
-    Xóa mapping hàng hóa trên sàn tiktok                        ${tiktok_shop}          ANNT2001
     Thêm liên kết hàng hóa lên sàn Tiktok tại tab liên kết kênh bán                     ANNT2001            ${ma_hh_kv}
     # Kiểm tra liên kết tại Thiết lập cửa hàng
     Check liên kết 1 - N giữa SP sàn và KV                          ${ma_hh_kv}         ANNT2001     ${ten_hh_san_0}     ${ten_hh_san_1}
