@@ -28,7 +28,7 @@ Suite Setup        run keywords     Login qua API
     [Tags]     KOL-1715    lazada     system   dev   api    order
     Lấy thông tin cấu hình thiết lập                                lazada
     Bật/Tắt đồng bộ đơn hàng                                        lazada
-    Lấy item id của sản phẩm                                        ${ma_SKU_sp_tren_san_lodate[0]}
+    Lấy item id của sản phẩm trên sàn                               ${lazada_shop}     ${ma_SKU_sp_tren_san_lodate[0]}
     Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san_case_Imei[0]}         ${list_ma_hang_tren_kv_case_Imei[0]}
     Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case_Imei}            pending
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
@@ -48,7 +48,7 @@ Suite Setup        run keywords     Login qua API
     [Tags]     KOL-1716    lazada     system   dev   api    order
     Lấy thông tin cấu hình thiết lập                                lazada
     Bật/Tắt đồng bộ đơn hàng                                        lazada
-    Lấy item id của sản phẩm                                        ${ma_SKU_sp_tren_san_lodate[0]}
+    Lấy item id của sản phẩm trên sàn                               ${lazada_shop}     ${ma_SKU_sp_tren_san_lodate[0]}
     Mapping hàng hóa trên sàn                                       ${ma_SKU_sp_tren_san_lodate[0]}         ${ma_sp_KV_lodate[0]}
     Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_sp_tren_san_lodate}            pending
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
@@ -68,7 +68,7 @@ Suite Setup        run keywords     Login qua API
     [Tags]     KOL-1717    lazada     system   dev   api    order
     Lấy thông tin cấu hình thiết lập                                lazada
     Bật/Tắt đồng bộ đơn hàng                                        lazada                                  auto_sync_batch_expire=${True}
-    Lấy item id của sản phẩm                                        ${ma_SKU_sp_tren_san_lodate[0]}
+    Lấy item id của sản phẩm trên sàn                               ${lazada_shop}     ${ma_SKU_sp_tren_san_lodate[0]}
     Mapping hàng hóa trên sàn                                       ${ma_SKU_sp_tren_san_lodate[0]}         ${ma_sp_KV_lodate[0]}
     Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_sp_tren_san_lodate}            pending
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
