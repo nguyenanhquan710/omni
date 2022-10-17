@@ -141,10 +141,6 @@ fsdskkasl
     Kiêm tra Status Value hóa đơn                                   ${ma_dh}            "StatusValue":"Đang xử lý"
     Kiểm tra thông tin giao hàng                                    ${ma_dh}            1
 
-hdjdjks
-    Click Thanh toán với đối tác giao hàng cho hóa đơn shopee    KOL1666003300884
-
-
 [Shopee] Đồng bộ trợ giá shopee hoàn lại khi trả hàng
     [Tags]    KOL-3747      api    shopee    system    dev   price    order
     Kiểm tra thu khác đã được tạo                                   THSPE_60589      Trợ giá Shopee
