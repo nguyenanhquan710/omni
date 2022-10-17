@@ -11,9 +11,6 @@ ${SUITE_DOCUMENTATION}      ...    Key: 1, Value: "Chờ xử lý"              
                             ...    Key: 2, Value: "Đang giao hàng"                      Key: 12, Value: "Chờ chuyển hoàn lại"
                             ...    Key: 10, Value: "Chờ giao lại"                       Key: 5, Value: "Đã chuyển hoàn"
 *** Test Cases ***
-fsdskkasl
-    Lấy thông tin hóa đơn tại đối tác giao hàng shopee     KOL1666001304979          #6000
-
 [Shopee] Kiểm tra case trả final_shipping_fee về sau, buyer_paid_shipping_fee về trước
     [Documentation]     Khi "final_shipping_fee":0, không hiển thị trường Phí vận chuyển
     [Tags]     KOL-12864     api    shopee    system    dev   price    order
