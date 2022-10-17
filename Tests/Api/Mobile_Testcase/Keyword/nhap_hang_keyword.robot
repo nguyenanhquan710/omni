@@ -7,9 +7,45 @@ Resource      ../../../../Api/Mobile/api_nhap_hang.robot
 Resource      ../../../../Api/Mobile/api_nha_cung_cap.robot
 Resource      ../../../../Common/Lib/common_keywords.robot
 *** Variables ***
+${hh_kv_2}              Kẹo chipchip
 ${hh_kv_1}              hàng đơn vị tính 1
 ${nha_cung_cap_1}       Nhà CC Auto 001
 *** Keywords ***
+Kiểm tra công nợ đối với đơn thanh toán 1 phần
+    [Arguments]    ${nha_cc}    ${ma_phieu_nhap}    ${tien_chua_thanh_toan}
+    ${res}    Lấy thông tin công nợ nhà cung cấp    ${nha_cc}
+    ${check}    Get Value From Json     ${res.json()}    $..Data[?(@.DocumentCode=='PC${ma_phieu_nhap}')].Balance
+    should not be equal as numbers     ${check}[0]    ${tien_chua_thanh_toan}
+
+Kiểm tra hàng hóa KV đã được tạo
+    [Arguments]     ${ten_hang_hoa}    ${nhom_hang}
+    Kiểm tra nhóm hàng KV đã được tạo       ${nhom_hang}
+    ${id_hang_hoa}    Get ID hàng hóa theo tên hàng hóa    ${ten_hang_hoa}
+    run keyword if    '${id_hang_hoa}'=='0'    Tạo hàng hóa trên app    ${ten_hang_hoa}    ${nhom_hang}
+
+Kiểm tra phiếu nhập hàng đã thanh toán 1 phần
+    [Arguments]      ${id_phieu_nh_hang}    ${so_tien_da_thanh_toan}    ${giam_gia_phieu_nhap}=0
+    ${res}    Lấy thông tin chi tiết phiếu nhập hàng theo id          ${id_phieu_nh_hang}
+    ${tong_tien_hang}    set variable     ${res.json()['PurchaseOrderDetails'][0]['SubTotal']}
+    ${tong_tien_hang}     convert to integer     ${tong_tien_hang}
+    ${tien_sau_giam_gia}    evaluate     ${tong_tien_hang}-${giam_gia_phieu_nhap}
+    should contains     ${res.text}    "PaidAmount":${so_tien_da_thanh_toan}     "Total":${tien_sau_giam_gia}
+    ${tien_chua_thanh_toan}    evaluate     ${tong_tien_hang}-${giam_gia_phieu_nhap}-${so_tien_da_thanh_toan}
+    set test variable     ${tien_chua_thanh_toan}    ${tien_chua_thanh_toan}
+
+Kiểm tra hiển thị mặc định của danh sách nhập hàng
+    [Documentation]     Mở màn hình Nhập hàng hiển thị danh sách phiếu nhập hàng có trạng thái đã nhập hàng trong tháng này
+    ${res}    Lấy thông tin màn hình đơn nhập hàng
+    ${date}    get value from json     ${res.json()}    $..Data..CreatedDate
+    log     ${date}
+    ${check}    set variable if     ${date}    ${date}[0]    0
+    run keyword if    '${check}'=='0'    fail     Không có phiếu nhập hàng trong tháng
+    ${curent_date}    get current date
+    ${curent_date}    convert date    ${curent_date}    %Y-%m
+    FOR     ${i}    IN    @{date}
+        Should contain     ${i}    ${curent_date}
+    END
+
 Kiểm tra phiếu nhập hàng ở tab đã hủy
     [Arguments]    ${ma_phieu_nhap}
     ${resp}    Lấy thông tin phiếu nhập hàng đã bị hủy
@@ -65,12 +101,6 @@ Lấy tồn kho hàng hóa
 Lấy Bearer token
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
     set suite variable    ${bearer}     ${bearer}
-
-Kiểm tra hàng hóa KV đã được tạo
-    [Arguments]     ${ten_hang_hoa}    ${nhom_hang}    ${ma_hh}=auto    ${gia_von}=60000    ${gia_ban}=85000    ${ton_kho}=120
-    Kiểm tra nhóm hàng KV đã được tạo       ${nhom_hang}
-    ${id_hang_hoa}    Get ID hàng hóa theo tên hàng hóa    ${ten_hang_hoa}
-    run keyword if    '${id_hang_hoa}'=='0'    Tạo hàng hóa trên app    ${ten_hang_hoa}    ${nhom_hang}    ${ma_hh}=auto    ${gia_von}=60000    ${gia_ban}=85000    ${ton_kho}=120
 
 Kiểm tra nhóm hàng KV đã được tạo
     [Arguments]    ${ten_nhom_hang}
