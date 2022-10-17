@@ -3,7 +3,7 @@ Resource      ../../../Tests/Api/Mobile_Testcase/Keyword/nhap_hang_keyword.robot
 *** Variables ***
 
 *** Test Cases ***
-chọn hàng hóa có đon vị tính từ màn lọc theo tên hàng + Sửa thông tin hàng hóa trên phiếu nhập + thêm mới NCC chưa có + chưa thanh toán
+[Phiếu nhập - Add] chọn hàng hóa có đon vị tính từ màn lọc theo tên hàng + Sửa thông tin hàng hóa trên phiếu nhập + thêm mới NCC chưa có + chưa thanh toán
     [Tags]     KOL-12471     api    system    mobile     free
     Kiểm tra nhà cung cấp đã được tạo                               ${nha_cung_cap_1}
     Kiểm tra hàng hóa đơn vị tính + phân loại đã được tạo           ${hh_kv_1}              auto_test
@@ -17,7 +17,16 @@ chọn hàng hóa có đon vị tính từ màn lọc theo tên hàng + Sửa th
 
 [Phiếu nhập - View] Xem danh sách phiếu nhập hàng mặc định
     [Tags]     KOL-12464    api    system    mobile     free
-    Lấy thông tin màn hình đơn nhập hàng
+    Kiểm tra hiển thị mặc định của danh sách nhập hàng
+
+[Phiếu nhập - Add] Thêm mới hàng hóa chưa có trên hệ thống vào phiếu nhập + thay đổi số lượng hàng nhập + thanh toán 1 phần
+    [Tags]     KOL-12470    api    system    mobile     free
+    [Setup]     Kiểm tra hàng hóa KV đã được tạo            ${hh_kv_2}     auto_test
+    Tạo Phiếu nhập hàng mới                                 ${hh_kv_2}              36     8899         ${nha_cung_cap_1}    phuong_thuc_thanh_toan=Cash    so_tien_thanh_toan=50000
+    Lấy thông tin phiếu hàng vừa tạo
+    Kiểm tra phiếu nhập hàng đã thanh toán 1 phần           ${id_phieu_nh_hang}     50000    giam_gia_phieu_nhap=8899
+    Kiểm tra công nợ đối với đơn thanh toán 1 phần          ${nha_cung_cap_1}       ${ma_phieu_nh_hang}     ${tien_chua_thanh_toan}
+    [Teardown]     run keyword and ignore error             Xóa phiếu nhập hàng     ${id_phieu_nh_hang}
 
 [Phiếu nhập - Delete] Phiếu nhập có trạng thái đã nhập hàng
     [Documentation]     Xác nhận hủy phiếu
@@ -51,3 +60,15 @@ chọn hàng hóa có đon vị tính từ màn lọc theo tên hàng + Sửa th
 [Phiếu nhập - Add] Không chọn nhà cung cấp
 #    [Tags]     KOL-12473     api    system    mobile     free
     Tạo phiếu nhập hàng mới không nhập nhà cung cấp          ${hh_kv_1}              36              8899     # ${nha_cung_cap_1}
+
+[Phiếu nhập - Add] Chọn nhiều hàng hóa từ màn lọc theo nhóm hàng + thêm hàng hóa vào chi tiết phiếu nhập + thanh toán hết cho NCC
+    [Tags]     KOL-12469    api    system    mobile     free
+    Lấy tồn kho hàng hóa                            ${hh_kv_1}              ton_kho_1_truoc
+    Lấy tồn kho hàng hóa                            ${hh_kv_2}              ton_kho_2_truoc
+    Tạo phiếu nhập hàng mới với nhiều sản phẩm      ${nha_cung_cap_1}       2000      12    Cash    10000     ${hh_kv_1}    ${hh_kv_2}
+    Lấy thông tin phiếu hàng vừa tạo
+    Lấy tồn kho hàng hóa                            ${hh_kv_1}              ton_kho_1_sau
+    Kiểm tra hàng hóa đã thay đổi tồn đúng sau nhập hàng                    ${ton_kho_1_truoc}            ${ton_kho_1_sau}    6
+    Lấy tồn kho hàng hóa                            ${hh_kv_2}              ton_kho_2_sau
+    Kiểm tra hàng hóa đã thay đổi tồn đúng sau nhập hàng                    ${ton_kho_2_truoc}            ${ton_kho_2_sau}    6
+    [Teardown]     run keyword and ignore error             Xóa phiếu nhập hàng     ${id_phieu_nh_hang}
