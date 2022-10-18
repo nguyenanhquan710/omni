@@ -8,6 +8,7 @@ Resource          ../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource          api_dang_nhap.robot
 Resource          api_khach_hang.robot
 Resource          api_hang_hoa.robot
+Resource          api_man_hinh_tong_quan.robot
 *** Variables ***
 ${endpoint_create_order}                        /fp/invoices?v=1
 ${endpoint_tab_da_giao}                         /orders?tab=shipped&page=1&limit=25&platform=ShopeeOrder%2CKvOrder&sortBy=UpdatedAt&sortDirection=desc&search=&canceledTabFilter=to-cancel
@@ -658,3 +659,27 @@ Tạo đơn hàng thanh toán có phương thức thanh toán = Thu tiền khi n
     log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
+
+Tạo đơn đặt hàng giảm giá theo %
+    [Arguments]     ${sdt_kh}    ${ten_pham_kv}    ${so_luong_hh}    ${%_giam_gia}
+    ### THÔNG TIN kh
+    ${resp}    Get thông tin KH theo số điện thoại    ${sdt_kh}     YES
+    ${ten_kh}    set variable     ${resp.json()['Data'][1]['Name']}
+    ${Address}    set variable     ${resp.json()['Data'][1]['Address']}
+    ${LocationId}    set variable     ${resp.json()['Data'][1]['LocationId']}
+    ${WardName}    set variable     ${resp.json()['Data'][1]['WardName']}
+    ${id_kh}    set variable     ${resp.json()['Data'][1]['Id']}
+    ### THÔNG TIN HH
+    ${id_hh}    Get ID hàng hóa theo tên hàng hóa     ${ten_pham_kv}
+    ${resp}    get thông tin hàng hóa trên app     ${id_hh}    yes
+    ${Code_hh}  set variable    ${resp.json()['Code']}
+    ${BasePrice}  set variable    ${resp.json()['BasePrice']}
+    ${tien_hang}    evaluate     ${BasePrice}*${so_luong_hh}
+    ${UserId}    Lấy thông tin analysis user-statistic
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
+    ${body}    set variable     {"Order":{"TotalPaymentInvoice":0,"DeliveryDetail":{"Width":1,"ContactNumber":"${sdt_kh}","UsingPriceCod":0,"Status":1,"Receiver":"${ten_kh}","SenderLocationId":0,"TotalPrice":${tien_hang},"Address":"${Address}","LocationId":${LocationId},"WardName":"P${WardName}","SenderWardId":0,"DeliveryDetail":"[{\"name\":\"${ten_pham_kv}\",\"quantity\":${so_luong_hh}}]","Height":1,"Weight":500,"SenderMobile":"+84902197710","Price":0,"UseDefaultPartner":false,"Type":0,"DeliveryBy":${DeliveryBy},"Length":1,"SenderAddress":""},"PaymingAmount":0,"CustomerId":${id_kh},"OrderDetails":[{"Discount":0,"Quantity":${so_luong_hh},"Price":${tien_hang},"ProductId":${id_hh},"OrderDetailId":0,"ProductCode":"${Code_hh}"}],"Description":"","Extra":"{\"Amount\":0,\"PriceBookId\":{\"Id\":0,\"Name\":\"Bảng giá chung\"},\"Method\":{\"Id\":\"Transfer\",\"Label\":\"Chuyển khoản\"}}","Discount":46000,"UsingCod":1,"SoldById":${UserId}[1],"DiscountRatio":${%_giam_gia},"BranchId":${branch_id},"SaleChannelId":0,"Status":0,"Total":0,"FromFbPos":false,"PriceBookId":0,"TotalInvoice":0}}
+#    ${response}    POST REQUEST    session1    /fp/invoices?v=1    data=${body}
+#    log    ${response.json()}
+#    log    ${response.text}
+#    Should Be Equal As Strings    ${response.status_code}    200

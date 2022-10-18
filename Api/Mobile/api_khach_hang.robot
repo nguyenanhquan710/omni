@@ -25,7 +25,7 @@ Get ID Khách hàng theo số điện thoại Kh
     [Return]     ${cus_id}
 
 Get thông tin KH theo số điện thoại
-    [Arguments]     ${sdt}
+    [Arguments]     ${sdt}    ${inf_detail}=no
     create session    ss1    ${Endpoint_mobile}   timeout=${timeout}     max_retries=${max_retries}
     ${endpoint_get_cus_by_phone}    replace string using regexp     ${endpoint_get_cus_by_phone}    {}    ${sdt}
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
@@ -43,7 +43,8 @@ Get thông tin KH theo số điện thoại
     ${cus_address}      set variable    ${cus_address}[0]
     ${cus_wardname}    jsonlibrary.get value from json     ${response.json()}    $..Data[?(@.ContactNumber=='${sdt}')].WardName
     ${cus_wardname}      set variable    ${cus_wardname}[0]
-    ${cus_inf}    create list      ${cus_id}    ${cus_code}    ${cus_name}      ${cus_address}      ${cus_wardname}
+    ${cus_inf_1}    create list      ${cus_id}    ${cus_code}    ${cus_name}      ${cus_address}      ${cus_wardname}
+    ${cus_inf}    set variable if     '${inf_detail}'=='no'    ${cus_inf_1}       ${response}
     [Return]     ${cus_inf}
 
 Tạo khách hàng

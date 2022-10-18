@@ -172,7 +172,7 @@ Get ID hàng hóa theo tên hàng hóa
     Return From Keyword    ${id_hang_hoa}
 
 Get thông tin hàng hóa trên app
-    [Arguments]    ${id_hang_hoa}
+    [Arguments]    ${id_hang_hoa}    ${detail}=no
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
@@ -184,7 +184,8 @@ Get thông tin hàng hóa trên app
     set test variable    ${product_code}        ${product_code}[0]
     ${gia_ban}      get value from json     ${response.json()}  $..BasePrice
     set test variable    ${gia_ban}        ${gia_ban}[0]
-    [Return]     ${product_code}
+    ${pr_inf}    set variable if     '${detail}'=='no'    ${product_code}    ${response}
+    [Return]     ${pr_inf}
 
 Lấy thông tin tồn kho hh KV
     [Arguments]     ${input_product}

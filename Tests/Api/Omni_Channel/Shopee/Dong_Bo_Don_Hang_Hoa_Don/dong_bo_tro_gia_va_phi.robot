@@ -129,14 +129,17 @@ ${SUITE_DOCUMENTATION}      ...    Key: 1, Value: "Chờ xử lý"              
     Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           87000
     Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}         ${ten_hh_KV}
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                      ${sku_hh_san}    ${ma_hh_KV}
-    Tạo đơn đặt hàng có phí sàn thu shopee                                ${shopee_shop}      ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}    4000
-                                                                    ...    service_fee=1000    seller_transaction_fee=3000     commission_fee=2000    final_shipping_fee=-3000   buyer_paid_shipping_fee=5000
+    Tạo đơn đặt hàng có phí sàn thu shopee                                ${shopee_shop}      ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}    0
+                                                                    ...    service_fee=1000    seller_transaction_fee=3000     commission_fee=2000    final_shipping_fee=-2000   buyer_paid_shipping_fee=2000
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
     Update trạng thái hóa đơn                                       ${ma_dh}            READY_TO_SHIP
     Chờ đến khi hóa đơn tạo thành công                              ${ma_dh}
     Kiêm tra Status Value hóa đơn                                   ${ma_dh}            "StatusValue":"Đang xử lý"
     Kiểm tra thông tin giao hàng                                    ${ma_dh}            1
+    Click Thanh toán với đối tác giao hàng cho hóa đơn shopee       ${ma_dh}
+    Kiểm tra phí trả đối tác giao hàng                              ${ma_dh}            -6000
+    Kiểm tra hóa đơn tại đối tác giao hàng                          ${ma_dh}            "SubTotal":87000
 
 [Shopee] Đồng bộ trợ giá shopee hoàn lại khi trả hàng
     [Tags]    KOL-3747      api    shopee    system    dev   price    order
@@ -178,16 +181,16 @@ ${SUITE_DOCUMENTATION}      ...    Key: 1, Value: "Chờ xử lý"              
     Tạo đơn đặt hàng có phí sàn thu shopee                                ${shopee_shop}      ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
                                                                     ...    service_fee=2000    seller_transaction_fee=2000     commission_fee=2000    final_shipping_fee=2000    buyer_paid_shipping_fee=0
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
-    Kiểm tra thông tin đơn hàng                                     ${ma_dh}    "CompareDPrice":4000     "TotalShippingFee\\",\\"Value\\":-2000    "CommissionFee\\",\\"Value\\":2000
+    Kiểm tra thông tin đơn hàng                                     ${ma_dh}    "CompareDPrice":6000         "CommissionFee\\",\\"Value\\":2000
                                                                     ...      "ServiceFee\\",\\"Value\\":2000      "SellerTransactionFee\\",\\"Value\\":2000
                                       ##    #########Kiểm tra Lịch sử đồng bộ
     Update trạng thái hóa đơn                                       ${ma_dh}            READY_TO_SHIP
     Chờ đến khi hóa đơn tạo thành công                              ${ma_dh}
     Kiêm tra Status Value hóa đơn                                   ${ma_dh}            "StatusValue":"Đang xử lý"
     Kiểm tra thông tin giao hàng                                    ${ma_dh}            1
-    Kiểm tra thông tin hóa đơn                                      ${ma_hd}    "CompareDPrice":4000     "TotalShippingFee\\",\\"Value\\":-2000    "CommissionFee\\",\\"Value\\":2000
+    Kiểm tra thông tin hóa đơn                                      ${ma_hd}    "CompareDPrice":6000         "CommissionFee\\",\\"Value\\":2000
                                                                     ...      "ServiceFee\\",\\"Value\\":2000      "SellerTransactionFee\\",\\"Value\\":2000
-                                                                    ...      "TotalPrice":4000
+                                                                    ...      "TotalPrice":6000
 
 [Shopee] Tạo đơn hàng có phí vận chuyển buyer_paid_shipping_fee
     [Documentation]    When tạo đơn hàng  có "final_shipping_fee":2000,"commission_fee":2000,"service_fee":2000,
@@ -205,18 +208,18 @@ ${SUITE_DOCUMENTATION}      ...    Key: 1, Value: "Chờ xử lý"              
     Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}         ${ten_hh_KV}
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                      ${sku_hh_san}    ${ma_hh_KV}
     Tạo đơn đặt hàng có phí sàn thu shopee                                ${shopee_shop}      ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
-                                                                    ...    service_fee=2000    seller_transaction_fee=2000     commission_fee=2000    final_shipping_fee=2000    buyer_paid_shipping_fee=6000
+                                                                    ...    service_fee=8000    seller_transaction_fee=7000     commission_fee=7000    final_shipping_fee=6000    buyer_paid_shipping_fee=20000
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
-    Kiểm tra thông tin đơn hàng                                     ${ma_dh}    "CompareDPrice":0     "TotalShippingFee\\",\\"Value\\":-8000    "CommissionFee\\",\\"Value\\":2000
-                                                                    ...      "ServiceFee\\",\\"Value\\":2000      "SellerTransactionFee\\",\\"Value\\":2000
+    Kiểm tra thông tin đơn hàng                                     ${ma_dh}    "CompareDPrice":22000.0000       "CommissionFee\\",\\"Value\\":7000
+                                                                    ...      "ServiceFee\\",\\"Value\\":8000      "SellerTransactionFee\\",\\"Value\\":7000
                                       ##    #########Kiểm tra Lịch sử đồng bộ
     Update trạng thái hóa đơn                                       ${ma_dh}            READY_TO_SHIP
     Chờ đến khi hóa đơn tạo thành công                              ${ma_dh}
     Kiêm tra Status Value hóa đơn                                   ${ma_dh}            "StatusValue":"Đang xử lý"
     Kiểm tra thông tin giao hàng                                    ${ma_dh}            1
-    Kiểm tra thông tin hóa đơn                                      ${ma_hd}    "CompareDPrice":0     "TotalShippingFee\\",\\"Value\\":-8000    "CommissionFee\\",\\"Value\\":2000
-                                                                    ...      "ServiceFee\\",\\"Value\\":2000      "SellerTransactionFee\\",\\"Value\\":2000
-                                                                    ...      "TotalPrice":0
+    Kiểm tra thông tin hóa đơn                                      ${ma_hd}    "CompareDPrice":22000        "CommissionFee\\",\\"Value\\":7000
+                                                                    ...      "ServiceFee\\",\\"Value\\":8000      "SellerTransactionFee\\",\\"Value\\":7000
+                                                                    ...      "TotalPrice":22000
 
 [Shopee] Kiểm tra trường phí trả ĐTGH khi đồng bộ hoá đơn qua danh sách lỗi
     [Documentation]    When tạo đơn hàng  có "final_shipping_fee":2000,"commission_fee":2000,"service_fee":2000,"seller_transaction_fee":2000,
@@ -238,7 +241,7 @@ ${SUITE_DOCUMENTATION}      ...    Key: 1, Value: "Chờ xử lý"              
     Tạo đơn đặt hàng có phí sàn thu shopee                                ${shopee_shop}      ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
                                                                     ...    service_fee=2000    seller_transaction_fee=2000     commission_fee=2000    final_shipping_fee=2000    buyer_paid_shipping_fee=880
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
-    Kiểm tra thông tin đơn hàng                                     ${ma_dh}    "CompareDPrice":3120     "TotalShippingFee\\",\\"Value\\":-2880    "CommissionFee\\",\\"Value\\":2000
+    Kiểm tra thông tin đơn hàng                                     ${ma_dh}    "CompareDPrice":6000         "CommissionFee\\",\\"Value\\":2000
                                                                     ...      "ServiceFee\\",\\"Value\\":2000      "SellerTransactionFee\\",\\"Value\\":2000
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
     Kiểm tra thông tin đơn hàng                                     ${ma_dh}
@@ -250,9 +253,9 @@ ${SUITE_DOCUMENTATION}      ...    Key: 1, Value: "Chờ xử lý"              
     Chờ đến khi hóa đơn tạo thành công                              ${ma_hd}
     Kiêm tra Status Value hóa đơn                                   ${ma_dh}                    "StatusValue":"Đang xử lý"
     Kiểm tra thông tin giao hàng                                    ${ma_dh}                    1
-    Kiểm tra thông tin hóa đơn                                      ${ma_hd}    "CompareDPrice":3120     "TotalShippingFee\\",\\"Value\\":-2880    "CommissionFee\\",\\"Value\\":2000
+    Kiểm tra thông tin hóa đơn                                      ${ma_hd}    "CompareDPrice":6000        "CommissionFee\\",\\"Value\\":2000
                                                                     ...      "ServiceFee\\",\\"Value\\":2000      "SellerTransactionFee\\",\\"Value\\":2000
-                                                                    ...      "TotalPrice":3120
+                                                                    ...      "TotalPrice":6000
 *** Keywords ***
 Kiểm tra hóa đơn tại đối tác giao hàng
     [Arguments]     ${ma_hd}    @{check_msg}
