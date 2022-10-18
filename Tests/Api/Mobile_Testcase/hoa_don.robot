@@ -7,8 +7,8 @@ Resource      ../../../Api/Mobile/api_dang_nhap.robot
 Resource      ../../../Api/Mobile/api_bao_cao_ban_hang.robot
 Resource      ../../../Api/Mobile/api_khach_hang.robot
 Resource      ../../../Api/Mobile/api_don_hang.robot
-Resource      ../../../Api/Mobile/man_hinh_tong_quan.robot
-Resource      ../../../Api/Mobile/thiet_lap_gian_hang.robot
+Resource      ../../../Api/Mobile/api_man_hinh_tong_quan.robot
+Resource      ../../../Api/Mobile/api_thiet_lap_gian_hang.robot
 Resource      ../../../Api/Mobile/api_thu_chi.robot
 Resource      ../../../Common/Lib/common_keywords.robot
 Resource      don_hang_hoa_don_kw.robot
@@ -39,3 +39,11 @@ ${sdt_kh_test_don_hang}             0123456789
     [Tags]    KOL-13038      system    mobile
     Bật/tắt thiết lập mặc định chọn giao hàng khi tạo đơn       false
     Tạo đơn hàng thanh toán có bật giao hàng theo tên hàng hóa và id khách hàng - nhập thông tin giao hàng     ${hh_test_don_hang}     ${sdt_kh_test_don_hang}     ${kh_test_don_hang}
+
+[Hóa đơn - Giao hàng] Khách KO và "Khách thanh toán > Tổng tiền hàng" - Tiền thừa trả khách
+    [Tags]    KOL-13052      system    mobile
+    Tạo đơn hàng thanh toán có tiền thừa trả khách      test don hang    0123456789    kh test don hang
+
+[Hóa đơn - Giao hàng] Phương thức thanh toán = Thu tiền khi nhận hàng (COD)
+    [Tags]    KOL-13056      system    mobile
+    Tạo đơn hàng thanh toán có phương thức thanh toán = Thu tiền khi nhận hàng (COD)    test don hang    0123456789    kh test don hang

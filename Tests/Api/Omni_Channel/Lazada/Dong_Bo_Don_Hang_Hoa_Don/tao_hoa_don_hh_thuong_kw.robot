@@ -24,11 +24,22 @@ Mapping hàng hóa trên sàn
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada              ${ma_sku_lazada}  ${ma_sp_kv}
 
 Lấy item id của sản phẩm
+    [Documentation]    chỉ dùng keyword này khi sku sản phẩm trên sàn trùng với sku sản phẩm trên KV
     [Arguments]    ${ma_sp_kv}
     ${item_id}  ${parent_item_id}  ${item_sku}  Get item id and parent item id in Lazada by kv product name     ${lazada_shop}   ${ma_sp_kv}
     set test variable    ${item_id}             ${item_id}
     set test variable    ${parent_item_id}      ${parent_item_id}
     set test variable    ${item_sku}            ${item_sku}
+
+Lấy item id của sản phẩm trên sàn
+    [Arguments]     ${lazada_shop}       ${sku_sp_san}
+    ${response}     API GET thông tin hàng hóa trên sàn Lazada      ${lazada_shop}     ${sku_sp_san}
+    ${item_id}           get value from json     ${response.json()}    $..Data..ItemId
+    ${parent_item_id}    get value from json     ${response.json()}    $..Data..ParentItemId
+    ${item_sku}          get value from json     ${response.json()}    $..Data..ItemSku
+    set test variable    ${item_id}              ${item_id}[0]
+    set test variable    ${parent_item_id}       ${parent_item_id}[0]
+    set test variable    ${item_sku}             ${item_sku}[0]
 
 Tạo đơn đặt hàng trên sàn Lazada
     [Arguments]    ${list_sku_san_pham}    ${oder_status}
