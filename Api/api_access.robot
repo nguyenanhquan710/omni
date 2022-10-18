@@ -352,7 +352,7 @@ Get Request and validate status code By other url
     [Arguments]    ${API_SEC_URL}    ${END_POINT}
     [Timeout]    5 minutes
     # post to get bearer token
-    ${header}    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8    Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    ${header}    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8    Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}     accept=application/json, text/plain, */*
     ${params}    Create Dictionary    format=json
     Create Session    lala    ${API_SEC_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    RequestsLibrary.Get Request    lala    ${END_POINT}    params=${params}    headers=${header}
