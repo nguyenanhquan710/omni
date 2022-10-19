@@ -11,7 +11,8 @@ Resource      ../../../Api/Mobile/api_man_hinh_tong_quan.robot
 Resource      ../../../Api/Mobile/api_thiet_lap_gian_hang.robot
 Resource      ../../../Api/Mobile/api_thu_chi.robot
 Resource      ../../../Common/Lib/common_keywords.robot
-Resource      don_hang_hoa_don_kw.robot
+Resource      Keyword/don_hang_hoa_don_kw.robot
+
 *** Variables ***
 ${hh_het_ton_kho}                   test het ton kho
 ${hh_don_vi_tinh_phan_loai}         hang hoa phan loai
