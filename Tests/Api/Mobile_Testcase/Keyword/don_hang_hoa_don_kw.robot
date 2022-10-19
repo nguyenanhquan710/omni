@@ -1,16 +1,17 @@
 *** Settings ***
 Library       String
 Library       DateTime
-Resource      ../../../Resources/Environment_Data/Env_Product/${env}.robot
-Resource      ../../../Api/Mobile/api_hang_hoa.robot
-Resource      ../../../Api/Mobile/api_dang_nhap.robot
-Resource      ../../../Api/Mobile/api_bao_cao_ban_hang.robot
-Resource      ../../../Api/Mobile/api_khach_hang.robot
-Resource      ../../../Api/Mobile/api_don_hang.robot
-Resource      ../../../Api/Mobile/api_man_hinh_tong_quan.robot
-Resource      ../../../Api/Mobile/api_thiet_lap_gian_hang.robot
-Resource      ../../../Api/Mobile/api_thu_chi.robot
-Resource      ../../../Common/Lib/common_keywords.robot
+Resource      ../../../../Resources/Environment_Data/Env_Product/${env}.robot
+Resource      ../../../../Api/Mobile/api_hang_hoa.robot
+Resource      ../../../../Api/Mobile/api_dang_nhap.robot
+Resource      ../../../../Api/Mobile/api_bao_cao_ban_hang.robot
+Resource      ../../../../Api/Mobile/api_khach_hang.robot
+Resource      ../../../../Api/Mobile/api_don_hang.robot
+Resource      ../../../../Api/Mobile/api_man_hinh_tong_quan.robot
+Resource      ../../../../Api/Mobile/api_thiet_lap_gian_hang.robot
+Resource      ../../../../Api/Mobile/api_thu_chi.robot
+Resource      ../../../../Common/Lib/common_keywords.robot
+Resource      ../../../../Common/Lib/common_keywords.robot
 
 *** Variables ***
 ${hh_het_ton_kho}                   test het ton kho
@@ -21,10 +22,10 @@ ${sdt_kh_test_don_hang}             0123456789
 
 *** Keywords ***
 Kiểm tra hàng hóa KV đã được tạo
-    [Arguments]     ${ten_hang_hoa}    ${nhom_hang}    ${ma_hh}=auto    ${gia_von}=60000    ${gia_ban}=85000    ${ton_kho}=120
+    [Arguments]     ${ten_hang_hoa}    ${nhom_hang}
     Kiểm tra nhóm hàng KV đã được tạo       ${nhom_hang}
     ${id_hang_hoa}    Get ID hàng hóa theo tên hàng hóa    ${ten_hang_hoa}
-    run keyword if    '${id_hang_hoa}'=='0'    Tạo hàng hóa trên app    ${ten_hang_hoa}    ${nhom_hang}    ${ma_hh}    ${gia_von}    ${gia_ban}    ${ton_kho}
+    run keyword if    '${id_hang_hoa}'=='0'    Tạo hàng hóa trên app    ${ten_hang_hoa}    ${nhom_hang}
 
 Kiểm tra nhóm hàng KV đã được tạo
     [Arguments]    ${ten_nhom_hang}

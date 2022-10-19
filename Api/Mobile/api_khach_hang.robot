@@ -45,7 +45,8 @@ Get thông tin KH theo số điện thoại
     ${cus_wardname}      set variable    ${cus_wardname}[0]
     ${cong_no}     jsonlibrary.get value from json     ${response.json()}    $..Data[?(@.ContactNumber==${sdt})].Debt
     ${cong_no}      set variable       ${cong_no}[0]
-    ${cus_inf}    create list      ${cus_id}    ${cus_code}    ${cus_name}      ${cus_address}      ${cus_wardname}     ${cong_no}
+    ${cus_inf_1}    create list      ${cus_id}    ${cus_code}    ${cus_name}      ${cus_address}      ${cus_wardname}       ${cong_no}
+    ${cus_inf}    set variable if     '${inf_detail}'=='no'    ${cus_inf_1}       ${response}
     [Return]     ${cus_inf}
 
 Tạo khách hàng
