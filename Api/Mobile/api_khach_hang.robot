@@ -43,7 +43,9 @@ Get thông tin KH theo số điện thoại
     ${cus_address}      set variable    ${cus_address}[0]
     ${cus_wardname}    jsonlibrary.get value from json     ${response.json()}    $..Data[?(@.ContactNumber=='${sdt}')].WardName
     ${cus_wardname}      set variable    ${cus_wardname}[0]
-    ${cus_inf}    create list      ${cus_id}    ${cus_code}    ${cus_name}      ${cus_address}      ${cus_wardname}
+    ${cong_no}     jsonlibrary.get value from json     ${response.json()}    $..Data[?(@.ContactNumber==${sdt})].Debt
+    ${cong_no}      set variable       ${cong_no}[0]
+    ${cus_inf}    create list      ${cus_id}    ${cus_code}    ${cus_name}      ${cus_address}      ${cus_wardname}     ${cong_no}
     [Return]     ${cus_inf}
 
 Tạo khách hàng
@@ -101,3 +103,9 @@ Sửa thông tin khách hàng theo ID
     ${cus_inf}    create list      ${cus_id}[0]    ${cus_code}[0]    ${cus_Name}[0]
     log to console    Thông tin khách hàng được cập nhật thành công
     [Return]     ${cus_inf}
+
+Get công nợ của khách hàng theo sdt
+    [Arguments]    ${sdt}
+    ${cus_inf}      Get thông tin KH theo số điện thoại     ${sdt}
+    set test variable    ${cong_no}       ${cus_inf}[5]
+    [Return]    ${cong_no}
