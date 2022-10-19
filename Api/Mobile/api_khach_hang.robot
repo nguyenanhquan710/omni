@@ -25,7 +25,7 @@ Get ID Khách hàng theo số điện thoại Kh
     [Return]     ${cus_id}
 
 Get thông tin KH theo số điện thoại
-    [Arguments]     ${sdt}
+    [Arguments]     ${sdt}      ${inf_detail}=no
     create session    ss1    ${Endpoint_mobile}   timeout=${timeout}     max_retries=${max_retries}
     ${endpoint_get_cus_by_phone}    replace string using regexp     ${endpoint_get_cus_by_phone}    {}    ${sdt}
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
