@@ -25,7 +25,7 @@ Tạo phiếu nhập hàng mới với nhiều sản phẩm
         ${sl3}    run keyword if     '${i}'=='${list_ten_hh}[-1]'   evaluate    ${so_lương_hh_nhap}-${sl2}    ELSE     set variable    ${sl2}
         ${so_luong}    set variable if     '${i}'=='${list_ten_hh}[-1]'    ${sl3}    ${sl1}
         ${id_hh}    Get ID hàng hóa theo tên hàng hóa     ${i}
-        ${resp}    Get thông tin hàng hóa trên app    ${id_hh}
+        ${resp}    Get thông tin hàng hóa trên app    ${id_hh}    yes
         ${pr_code}     set variable     ${resp.json()['Code']}
         ${price}     set variable     ${resp.json()['Cost']}
         ${price}    convert to integer     ${price}
@@ -95,7 +95,7 @@ Tạo phiếu nhập hàng mới
     [Documentation]     ${phuong_thuc_thanh_toan}    = Transfer (Chuyển khoản, hoặc Cash (tiền mặt))
     [Arguments]    ${ten_hh}    ${so_luong_hh}    ${giam_gia_phieu_nhap}     ${nha_cc}    ${phuong_thuc_thanh_toan}=no    ${so_tien_thanh_toan}=no
     ${id_hh}    Get ID hàng hóa theo tên hàng hóa     ${ten_hh}
-    ${resp}    Get thông tin hàng hóa trên app    ${id_hh}
+    ${resp}    Get thông tin hàng hóa trên app    ${id_hh}     yes
     ${pr_code}     set variable     ${resp.json()['Code']}
     ${price}     set variable     ${resp.json()['Cost']}
     ${price}    convert to integer     ${price}
@@ -120,13 +120,11 @@ Tạo phiếu nhập hàng mới
 Tạo phiếu nhập hàng mới không nhập nhà cung cấp
     [Arguments]    ${ten_hh}    ${so_luong_hh}    ${giam_gia_phieu_nhap}     #${nha_cc}=
     ${id_hh}    Get ID hàng hóa theo tên hàng hóa     ${ten_hh}
-    ${resp}    Get thông tin hàng hóa trên app    ${id_hh}
+    ${resp}    Get thông tin hàng hóa trên app    ${id_hh}    yes
     ${pr_code}     set variable     ${resp.json()['Code']}
     ${price}     set variable     ${resp.json()['BasePrice']}
     ${price}    convert to integer     ${price}
     ${Retailer_id}    ${user_id}    Lấy thông tin analysis user-statistic
-#    ${response}    Lấy thông tin nhà cung cấp     ${nha_cc}
-#    ${supplier_id}    set variable     ${response.json()['Data'][0]['Id']}
     ${body}    catenate     {"Complete":true,"PurchaseOrder":{"Discount":${giam_gia_phieu_nhap},"UserId":${user_id},"Status":3,"PurchaseOrderDetails":[{"Discount":0,"Id":${id_hh},"ProductCode":"${pr_code}","ProductId":${id_hh},"Price":${price},"ProductName":"${ten_hh}","Quantity":${so_luong_hh}}],"Id":0,"BranchId":${branch_id},"PaidAmount":0}}
     log     ${body}
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
@@ -135,6 +133,6 @@ Tạo phiếu nhập hàng mới không nhập nhà cung cấp
     ${response}    Post request    session1    /fp/purchase-orders    data=${body}
     log    ${response.text}
     Log    ${response.request.body}
-    Should Be Equal As Strings    ${response.status_code}    200
-    ${ma_nhap_hang}    set variable     ${response.json()['Code']}
-    [Return]     ${ma_nhap_hang}    ${response}
+    should contain      ${response.text}    Bạn chưa nhập Nhà cung cấp
+    Should Be Equal As Strings    ${response.status_code}    420
+    [Return]    ${response}

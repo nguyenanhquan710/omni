@@ -21,6 +21,22 @@ ${kh_test_don_hang}                 kh test don hang
 ${sdt_kh_test_don_hang}             0123456789
 
 *** Keywords ***
+So sánh công nợ của khách hàng sau khi đặt hàng
+    [Arguments]     ${sdt_kh}    ${cong_no_truoc}    ${check_num}
+    ${cong_no_sau}    get công nợ của khách hàng theo sdt     ${sdt_kh}
+    ${check}    evaluate     ${cong_no_sau}-${cong_no_truoc}
+    should be equal as numbers     ${check}      ${check_num}
+
+Kiểm tra thông tin đơn hàng
+    [Arguments]     ${id_don_hang}    @{check_msg}
+    ${resp}    Get thông tin đơn hàng theo id     ${id_don_hang}
+    should contains     ${resp.text}     @{check_msg}
+
+Lấy thông tin đơn đặt hàng vừa tạo
+    ${resp}    Lấy đơn đặt hàng trên màn hình đặt hàng
+    set test variable     ${id_don_hang}      ${resp.json()['Data'][1]['Id']}
+    set test variable     ${ma_don_hang}      ${resp.json()['Data'][1]['Code']}
+
 Kiểm tra hàng hóa KV đã được tạo
     [Arguments]     ${ten_hang_hoa}    ${nhom_hang}
     Kiểm tra nhóm hàng KV đã được tạo       ${nhom_hang}
