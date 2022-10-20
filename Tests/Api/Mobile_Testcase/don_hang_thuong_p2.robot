@@ -6,5 +6,27 @@ ${sdt_kh_1}         0123456789
 *** Test Cases ***
 [Đặt hàng - Giao hàng] Giảm giá đơn hàng % - Giảm > Tổng tiền hàng
     [Tags]     KOL-12951    api    system    mobile     free
-    Kiểm tra khách hàng KV đã tồn tại           ${sdt_kh_1}
-    Kiểm tra hàng hóa KV đã được tạo            ${ten_hh_kv_1}     auto_test
+    Kiểm tra khách hàng KV đã tồn tại                   ${sdt_kh_1}
+    Kiểm tra hàng hóa KV đã được tạo                    ${ten_hh_kv_1}      auto_test
+    Tạo đơn đặt hàng Tắt giao hàng và giảm giá theo %   ${sdt_kh_1}         ${ten_hh_kv_1}     5     100
+    Lấy thông tin đơn đặt hàng vừa tạo
+    Kiểm tra thông tin đơn hàng                         ${id_don_hang}      ${ma_don_hang}     "DiscountRatio":100     "TotalInvoiced":0
+    [Teardown]    Hủy đơn đặt hàng trên màn hình đặt hàng                   ${id_don_hang}
+
+[Đặt hàng - Giao hàng] Khách KO và Khách thanh toán > Tổng tiền hàng - Tiền thừa trả khách
+    [Tags]     KOL-12958    api    system    mobile     free
+    Kiểm tra khách hàng KV đã tồn tại                   ${sdt_kh_1}
+    Kiểm tra hàng hóa KV đã được tạo                    ${ten_hh_kv_1}      auto_test
+    Tạo đơn đặt hàng có KH và tiền thừa trả khách       ${sdt_kh_1}         ${ten_hh_kv_1}     2     110000
+    Lấy thông tin đơn đặt hàng vừa tạo
+    Kiểm tra thông tin đơn hàng                         ${id_don_hang}      ${ma_don_hang}     "PaidAmount":92000     "TotalPayment":92000
+    [Teardown]    Hủy đơn đặt hàng trên màn hình đặt hàng                   ${id_don_hang}
+
+[Đặt hàng - Giao hàng] Khách KO và Khách thanh toán > Tổng tiền hàng - Tính vào công nợ
+    [Tags]     KOL-12959    api    system    mobile     free
+    Kiểm tra khách hàng KV đã tồn tại                   ${sdt_kh_1}
+    Kiểm tra hàng hóa KV đã được tạo                    ${ten_hh_kv_1}      auto_test
+    Tạo đơn đặt hàng có Khách hàng và Tính vào công nợ     ${sdt_kh_1}         ${ten_hh_kv_1}     2     200000
+    Lấy thông tin đơn đặt hàng vừa tạo
+    Kiểm tra thông tin đơn hàng                         ${id_don_hang}      ${ma_don_hang}     "PaidAmount":200000     "TotalPayment":92000
+#    [Teardown]    Hủy đơn đặt hàng trên màn hình đặt hàng                   ${id_don_hang}
