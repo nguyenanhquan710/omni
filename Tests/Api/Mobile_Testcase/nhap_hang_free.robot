@@ -58,7 +58,7 @@ Resource      ../../../Tests/Api/Mobile_Testcase/Keyword/nhap_hang_keyword.robot
     Lấy thông tin phiếu nhập hàng đã bị hủy
 
 [Phiếu nhập - Add] Không chọn nhà cung cấp
-#    [Tags]     KOL-12473     api    system    mobile     free
+    [Tags]     KOL-12473     api    system    mobile     free
     Tạo phiếu nhập hàng mới không nhập nhà cung cấp          ${hh_kv_1}              36              8899     # ${nha_cung_cap_1}
 
 [Phiếu nhập - Add] Chọn nhiều hàng hóa từ màn lọc theo nhóm hàng + thêm hàng hóa vào chi tiết phiếu nhập + thanh toán hết cho NCC

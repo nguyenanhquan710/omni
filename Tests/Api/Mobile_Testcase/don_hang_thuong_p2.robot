@@ -26,7 +26,9 @@ ${sdt_kh_1}         0123456789
     [Tags]     KOL-12959    api    system    mobile     free
     Kiểm tra khách hàng KV đã tồn tại                   ${sdt_kh_1}
     Kiểm tra hàng hóa KV đã được tạo                    ${ten_hh_kv_1}      auto_test
-    Tạo đơn đặt hàng có Khách hàng và Tính vào công nợ     ${sdt_kh_1}         ${ten_hh_kv_1}     2     200000
+    ${cn}    Get công nợ của khách hàng theo sdt        ${sdt_kh_1}
+    Tạo đơn đặt hàng có Khách hàng và Tính vào công nợ                      ${sdt_kh_1}         ${ten_hh_kv_1}     2     200000
     Lấy thông tin đơn đặt hàng vừa tạo
-    Kiểm tra thông tin đơn hàng                         ${id_don_hang}      ${ma_don_hang}     "PaidAmount":200000     "TotalPayment":92000
-#    [Teardown]    Hủy đơn đặt hàng trên màn hình đặt hàng                   ${id_don_hang}
+    Kiểm tra thông tin đơn hàng                         ${id_don_hang}      ${ma_don_hang}     "TotalPayment":200000     "Total":92000.0000
+    So sánh công nợ của khách hàng sau khi đặt hàng     ${sdt_kh_1}         ${cn}               -200000
+    [Teardown]    Hủy đơn đặt hàng trên màn hình đặt hàng                   ${id_don_hang}
