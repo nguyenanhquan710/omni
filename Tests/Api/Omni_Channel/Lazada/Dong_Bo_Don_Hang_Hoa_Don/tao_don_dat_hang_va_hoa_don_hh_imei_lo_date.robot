@@ -8,8 +8,8 @@ Suite Setup        run keywords     Login qua API
 
 *** Variables ***
 &{trang_thai_dic}                                   1=Chờ xử lý  2=Đang giao hàng  3=Giao thành công    4=Đang chuyển hoàn    5=Đã chuyển hoàn
-@{ten_sp_tren_san_lodate}                           Kem nền 5
-@{ma_SKU_sp_tren_san_lodate}                        0011010088
+@{ten_sp_tren_san_lodate}                           Kem nền xinh
+@{ma_SKU_sp_tren_san_lodate}                        68477287
 @{ten_sp_tren_KV_lodate}                            Auto đồng bộ hoá đơn lỗi hàng loạt xgbdgw
 @{ma_sp_KV_lodate}                                  AutoInvocedError45772
 @{so_luong_sp_lodate}                               1
