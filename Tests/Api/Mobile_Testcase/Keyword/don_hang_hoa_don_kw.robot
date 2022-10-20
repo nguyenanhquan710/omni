@@ -55,3 +55,28 @@ Kiểm tra khách hàng KV đã tồn tại
     ${check}    ${cus_id}   run keyword and ignore error     Get ID Khách hàng theo số điện thoại Kh     ${sdt_kh}
     set test variable    ${cus_id}      ${cus_id}[0]
     run keyword if    '${check}'=='False'    Tạo khách hàng       ${ten_kh}        ${sdt_kh}
+
+Tạo hóa đơn thanh toán với khách hàng tạo mới
+    [Arguments]     ${product_name}       ${ten_kh}=random     ${dien_thoai}=random    ${dia_chi}=1A Yết Kiêu
+    ${cus_inf}      Tạo khách hàng      ${ten_kh}       ${dien_thoai}    ${dia_chi}
+    ${cus_id}       set variable        ${cus_inf}[0]
+    Tạo đơn hàng thanh toán có bật giao hàng theo tên hàng hóa và id khách hàng      ${product_name}    ${dien_thoai}    ${ten_kh}
+
+Kiểm tra không tạo được hóa đơn khi giảm giá đơn hàng VND với số tiền thập phân
+    [Arguments]    ${ten_hang_hoa}      ${gia_giam}
+    ${check}    ${response}     run keyword and ignore error    Tạo hóa đơn thanh toán giảm giá VND cho đơn hàng theo tên hàng hóa      ${ten_hang_hoa}      ${gia_giam}
+    should not be equal as strings    ${response.status_code}    200
+
+Kiểm tra tổng tiền khách trả = 0 khi nhập giá trị giảm giá > 100%
+    [Arguments]    ${ten_hang_hoa}    ${%_discount}
+    ${response}     Tạo hóa đơn thanh toán giảm giá % cho đơn hàng theo tên hàng hóa     ${ten_hang_hoa}    ${%_discount}
+    ${gia_tri_giam}     get value from json    ${response.json()}       $..DiscountRatio
+    should be equal as strings    ${gia_tri_giam}[0]        100
+    ${tong_tien_khach_can_tra}     get value from json    ${response.json()}       $..TotalPayment
+    should be equal as strings    ${tong_tien_khach_can_tra}[0]        0
+
+Kiểm tra có phát sinh công nợ cho KH sau khi tạo đơn
+    [Arguments]    ${sdt}
+    ${cus_inf}      Get thông tin KH theo số điện thoại     ${sdt}
+    ${cong_no_moi}      set variable    ${cus_inf}[5]
+    should not be equal as numbers      ${cong_no}    ${cong_no_moi}

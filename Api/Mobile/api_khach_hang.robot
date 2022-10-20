@@ -25,7 +25,7 @@ Get ID Khách hàng theo số điện thoại Kh
     [Return]     ${cus_id}
 
 Get thông tin KH theo số điện thoại
-    [Arguments]     ${sdt}    ${inf_detail}=no
+    [Arguments]     ${sdt}      ${inf_detail}=no
     create session    ss1    ${Endpoint_mobile}   timeout=${timeout}     max_retries=${max_retries}
     ${endpoint_get_cus_by_phone}    replace string using regexp     ${endpoint_get_cus_by_phone}    {}    ${sdt}
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
@@ -43,7 +43,9 @@ Get thông tin KH theo số điện thoại
     ${cus_address}      set variable    ${cus_address}[0]
     ${cus_wardname}    jsonlibrary.get value from json     ${response.json()}    $..Data[?(@.ContactNumber=='${sdt}')].WardName
     ${cus_wardname}      set variable    ${cus_wardname}[0]
-    ${cus_inf_1}    create list      ${cus_id}    ${cus_code}    ${cus_name}      ${cus_address}      ${cus_wardname}
+    ${cong_no}     jsonlibrary.get value from json     ${response.json()}    $..Data[?(@.ContactNumber==${sdt})].Debt
+    ${cong_no}      set variable       ${cong_no}[0]
+    ${cus_inf_1}    create list      ${cus_id}    ${cus_code}    ${cus_name}      ${cus_address}      ${cus_wardname}       ${cong_no}
     ${cus_inf}    set variable if     '${inf_detail}'=='no'    ${cus_inf_1}       ${response}
     [Return]     ${cus_inf}
 
@@ -102,3 +104,9 @@ Sửa thông tin khách hàng theo ID
     ${cus_inf}    create list      ${cus_id}[0]    ${cus_code}[0]    ${cus_Name}[0]
     log to console    Thông tin khách hàng được cập nhật thành công
     [Return]     ${cus_inf}
+
+Get công nợ của khách hàng theo sdt
+    [Arguments]    ${sdt}
+    ${cus_inf}      Get thông tin KH theo số điện thoại     ${sdt}
+    set test variable    ${cong_no}       ${cus_inf}[5]
+    [Return]    ${cong_no}
