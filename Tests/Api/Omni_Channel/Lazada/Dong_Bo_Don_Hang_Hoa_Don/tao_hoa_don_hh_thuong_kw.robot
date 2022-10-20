@@ -24,11 +24,11 @@ Mapping hàng hóa trên sàn
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada              ${ma_sku_lazada}  ${ma_sp_kv}
 
 Lấy item id của sản phẩm
-    [Arguments]    ${ma_sp_kv}
-    ${item_id}  ${parent_item_id}  ${item_sku}  Get item id and parent item id in Lazada by kv product name     ${lazada_shop}   ${ma_sp_kv}
+    [Arguments]    ${ma_sku_lzd}
+    ${item_id}  ${map_id}   Get id and item id in Lazada by item sku thr API     ${lazada_shop}   ${ma_sku_lzd}
     set test variable    ${item_id}             ${item_id}
-    set test variable    ${parent_item_id}      ${parent_item_id}
-    set test variable    ${item_sku}            ${item_sku}
+#    set test variable    ${parent_item_id}      ${parent_item_id}
+#    set test variable    ${item_sku}            ${item_sku}
 
 Tạo đơn đặt hàng trên sàn Lazada
     [Arguments]    ${list_sku_san_pham}    ${oder_status}
@@ -105,9 +105,7 @@ Chờ đến khi đơn đặt hàng thay đổi trạng thái
 
 Kiểm tra chưa có liên kết hh đối với sp trên sàn
     [Arguments]    ${sku_sp_san}
-    ${res}    API GET thông tin hàng hóa trên sàn Lazada           ${lazada_shop}       ${sku_sp_san}
-    ${check}    run keyword and return status      should contain               ${res.text}         KvProductSku":""
-    run keyword if    '${check}'=='False'     Xóa mapping HH Lazada bằng sản phẩm trên sàn     ${lazada_shop}    ${sku_sp_san}
+    run keyword and ignore error     Xóa mapping HH Lazada bằng sản phẩm trên sàn     ${lazada_shop}    ${sku_sp_san}
 
 Thay đổi số lượng tồn kho của sản phẩm
     [Arguments]    ${ma_sp_kv}      ${ton_moi}
