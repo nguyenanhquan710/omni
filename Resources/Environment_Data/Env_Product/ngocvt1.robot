@@ -43,7 +43,7 @@ ${tiki_api_endpoint}        https://api.tiki.vn
 ${tiki_bearer_token}        mcVDVLNKi3SkQBisgtM7rrFE8m0L22AOJ3_LXyMolDA.Bmwf9ipB7ak3F376xqkxjATgR08lQoywWQvNo1LlIK4
 ${tiki_shop}                KiotViet
 ${tiki_auth_id}             828
-${tiki_api_shop_id}         3D4E0576F1EA180F6C781B035248F2FFCA02176A
+${tiki_api_shop_id}         110571
 #Sendo Shop
 ${sendo_api_endpoint}       https://open.sendo.vn
 ${sendo_shop_key}           4fae271f909940dcb81c570cdbc34f56
