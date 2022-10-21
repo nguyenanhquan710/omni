@@ -107,12 +107,6 @@ Kiểm tra nhóm hàng KV đã được tạo
     ${id_nhom_hang}    Get ID nhóm hàng theo tên    ${ten_nhom_hang}
     run keyword if    '${id_nhom_hang}'=='0'    Tạo nhóm hàng     ${ten_nhom_hang}
 
-Kiểm tra không cho đặt hàng khi vượt tồn kho
-    [Arguments]    ${product_id}
-    run keyword and ignore error     Tạo đơn đặt hàng theo id hàng hóa   ${product_id}
-    Should Be Equal As Strings    ${response.status_code}    420
-    Should contains    ${response.text}    test het ton kho: Đặt hàng quá số lượng cho phép
-
 Kiểm tra hàng hóa đơn vị tính + phân loại đã được tạo
     [Arguments]     ${ten_hang_hoa}    ${nhom_hang}
     Kiểm tra nhóm hàng KV đã được tạo       ${nhom_hang}

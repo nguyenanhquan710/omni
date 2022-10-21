@@ -13,8 +13,8 @@ Suite Setup        run keywords     Login qua API
 @{list_ten_san_pham_tren_kv}                        auto LZD CREATE ODER Bộ mỹ phẩm 0423
 @{list_so_luong_san_pham}                           1
 @{list_don_gia_san_pham}                            90000
-@{ten_sp_tren_san_lodate}                           Kem nền 5
-@{ma_SKU_sp_tren_san_lodate}                        0011010088
+@{ten_sp_tren_san_lodate}                           Kem nền 4
+@{ma_SKU_sp_tren_san_lodate}                        222222222
 @{ten_sp_tren_KV_lodate}                            Auto đồng bộ hoá đơn lỗi hàng loạt xgbdgw
 @{ma_sp_KV_lodate}                                  AutoInvocedError45772
 @{so_luong_sp_lodate}                               1
@@ -78,7 +78,7 @@ Suite Setup        run keywords     Login qua API
     [Tags]     	KOL-1702  lazada     system     dev   api    order
     Lấy thông tin cấu hình thiết lập                                lazada
     Bật/Tắt đồng bộ đơn hàng                                        lazada                                 auto_sync_batch_expire=${False}
-    Lấy item id của sản phẩm                                        ${ma_SKU_sp_tren_san_lodate[0]}
+    Lấy item id của sản phẩm trên sàn                               ${lazada_shop}                         ${ma_SKU_sp_tren_san_lodate[0]}
     Mapping hàng hóa trên sàn                                       ${ma_SKU_sp_tren_san_lodate[0]}        ${ma_sp_KV_lodate[0]}
     Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_sp_tren_san_lodate}           pending
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}

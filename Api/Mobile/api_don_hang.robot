@@ -489,7 +489,17 @@ Tạo đơn đặt hàng theo id hàng hóa
     log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
-    [Return]    ${response.status_code}     ${response.text}
+
+Tạo đơn đặt hàng theo id hàng hóa khi vượt tồn kho
+    [Arguments]    ${product_id}
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${body}    Catenate   { "Order": { "BranchId": ${BranchId}, "Description": "", "Discount": 0, "FromFbPos": false, "OrderDetails": [ { "Discount": 0, "OrderDetailId": 0, "Price": 0, "ProductCode": "None", "ProductId": ${product_id}, "Quantity": 3, "Uuid": "cf4116c6-7311-4203-b3ec-3dcf28a3a043" } ], "PaymingAmount": 0, "PriceBookId": 0, "SaleChannelId": 0, "SoldById": 1001324898, "Status": 0, "Total": 0, "TotalInvoice": 0, "TotalPaymentInvoice": 0, "UsingCod": 0, "Uuid": "c35b3cb7-c04c-4e4c-aa93-206ebf7aca23" } }
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
+    ${response}    POST REQUEST    session1    /fp/orders?v=1    data=${body}
+    log    ${response.json()}
+    log    ${response.text}
+    [Return]    ${response}
 
 Tạo đơn đặt hàng có số lượng bán là số thập phân
     [Documentation]    ${so_luong} số thập phân dùng dấu chấm, ví dụ 1.5
@@ -748,7 +758,9 @@ Tạo hóa đơn thanh toán giảm giá % cho đơn hàng theo tên hàng hóa
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
     ${id_hang_hoa}    Get ID hàng hóa theo tên hàng hóa         ${product_name}
     ${product_code}    Get thông tin hàng hóa trên app         ${id_hang_hoa}
-    ${%_discount}    run keyword if    ${%_discount}>100     set variable     100
+    IF    ${%_discount}>100
+    ${%_discount}   set variable     100
+    END
     ${discount}    evaluate    ${gia_ban}*${%_discount}/100
     ${total_price}      evaluate    ${gia_ban}-${discount}
     ${body}     catenate    { "Invoice": { "BranchId": ${BranchId}, "Description": "", "Discount": ${discount}, "DiscountRatio": ${%_discount}, "FromFbPos": false, "InvoiceDetails": [ { "Discount": 0, "OrderDetailId": 0, "Price": ${gia_ban}, "ProductCode": "${product_code}", "ProductId": ${id_hang_hoa}, "Quantity": 1 } ], "Payments": [ { "Amount": ${total_price}, "Id": -1, "Method": "Transfer" } ], "PaymingAmount": ${total_price}, "PriceBookId": 0, "SaleChannelId": 0, "SoldById": 1001324898, "Total": ${total_price}, "TotalInvoice": ${total_price}, "TotalPaymentInvoice": ${total_price}, "UsingCod": 0 } }

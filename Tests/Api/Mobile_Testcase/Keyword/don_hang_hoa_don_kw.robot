@@ -34,8 +34,7 @@ Kiểm tra nhóm hàng KV đã được tạo
 
 Kiểm tra không cho đặt hàng khi vượt tồn kho
     [Arguments]    ${product_id}
-    ${status}    ${response.status_code}     ${response.text}    run keyword and ignore error      Tạo đơn đặt hàng theo id hàng hóa   ${product_id}
-    Should Be Equal As Strings    ${response.status_code}    420
+    ${status}      ${response}    run keyword and ignore error      Tạo đơn đặt hàng theo id hàng hóa khi vượt tồn kho   ${product_id}
     Should contains    ${response.text}    test het ton kho: Đặt hàng quá số lượng cho phép
 
 Kiểm tra hàng hóa đơn vị tính + phân loại đã được tạo
