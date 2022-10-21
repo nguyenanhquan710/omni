@@ -27,7 +27,7 @@ Suite Setup        run keywords     Login qua API
     Tùy chọn cho phép đặt hàng khi hết tồn kho                      true
     Lấy thông tin cấu hình thiết lập                                lazada
     Bật/Tắt đồng bộ đơn hàng                                        lazada
-    Lấy item id của sản phẩm                                        ${ten_san_pham_tren_san_case1[0]}
+    Lấy item id của sản phẩm trên sàn                               ${lazada_shop}    ${ma_SKU_san_pham_tren_san_case1[0]}
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                ${ma_SKU_san_pham_tren_san_case1}[0]
     Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case1}     pending
     Kiểm tra đơn hàng trong danh sách lỗi                           ${ma_dh_kv}
@@ -43,7 +43,7 @@ Suite Setup        run keywords     Login qua API
     Bật/Tắt đồng bộ đơn hàng                                        lazada
     Lấy thông tin cấu hình thiết lập quản lý giao dịch
     Tùy chọn cho phép đặt hàng khi hết tồn kho                      false
-    Lấy item id của sản phẩm                                        ${ten_san_pham_tren_san_case1[0]}
+    Lấy item id của sản phẩm trên sàn                               ${lazada_shop}    ${ma_SKU_san_pham_tren_san_case1[0]}
     Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san_case1[0]}        ${list_ma_hang_tren_kv[0]}
     Thay đổi số lượng tồn kho của sản phẩm                          ${list_ma_hang_tren_kv[0]}                  0
     Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case1}           pending
@@ -60,7 +60,7 @@ Suite Setup        run keywords     Login qua API
     Bật/Tắt đồng bộ đơn hàng                                        lazada
     Lấy thông tin cấu hình thiết lập quản lý giao dịch
     Tùy chọn cho phép đặt hàng khi hết tồn kho                      false
-    Lấy item id của sản phẩm                                        ${ten_san_pham_tren_san_case1[0]}
+    Lấy item id của sản phẩm trên sàn                               ${lazada_shop}      ${ma_SKU_san_pham_tren_san_case1[0]}
     Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san_case1[0]}        ${list_ma_hang_tren_kv[0]}
     Thay đổi số lượng tồn kho của sản phẩm                          ${list_ma_hang_tren_kv[0]}                  0
     Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case1}           pending
@@ -75,10 +75,10 @@ Suite Setup        run keywords     Login qua API
     Kiểm tra không đồng bộ thành công đơn hàng lỗi                  ${ma_dh_kv}
 
 [Lazada] Đồng bộ tất cả hoá đơn cho hàng hoá lô date
-    [Tags]     	KOL-1702  lazada     system     dev   api    order
+    [Tags]     	KOL-1702    lazada     system     dev   api    order
     Lấy thông tin cấu hình thiết lập                                lazada
     Bật/Tắt đồng bộ đơn hàng                                        lazada                                 auto_sync_batch_expire=${False}
-    Lấy item id của sản phẩm                                        ${ma_SKU_sp_tren_san_lodate[0]}
+    Lấy item id của sản phẩm trên sàn                               ${lazada_shop}      ${ma_SKU_sp_tren_san_lodate[0]}
     Mapping hàng hóa trên sàn                                       ${ma_SKU_sp_tren_san_lodate[0]}        ${ma_sp_KV_lodate[0]}
     Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_sp_tren_san_lodate}           pending
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}

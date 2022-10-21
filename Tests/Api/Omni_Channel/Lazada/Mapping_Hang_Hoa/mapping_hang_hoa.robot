@@ -28,10 +28,10 @@ ${ma_sp_kv}           automapcase11458796
 [Lazada] Thêm hàng hoá trên popup Danh sách hàng liên kết
     [Tags]       KOL-2044       lazada   system    live    dev   api    mapping
     [Setup]    run keywords      Login qua API     AND    run keyword and ignore error             Delete product thr API              AT2044themHH022222
-    Kiểm tra chưa có liên kết hh đối với sp trên sàn                                        0011010088
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                                        207128
     Tạo hàng hoá KV trên trang Danh mục qua API                         AT2044themHH022222      HH KV LZD 2044 Kiểm tra thêm HH trên pp    auto_test   66000    50000    9000
-    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada            0011010088         AT2044themHH022222
-    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết      0011010088         AT2044themHH022222
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada            207128         AT2044themHH022222
+    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết      207128         AT2044themHH022222
 
 *** Keywords ***
 Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết

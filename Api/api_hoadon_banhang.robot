@@ -34,6 +34,25 @@ ${endpoint_invoice_omni}      /omnichannel/getChannelInvoiceSyncError?kvuniquepa
 ${endpoint_list_invoice}      /invoices/list?format=json&Includes=BranchName&Includes=Branch&Includes=DeliveryInfoes&Includes=DeliveryPackages&Includes=Customer&Includes=Payments&Includes=SoldBy&Includes=User&Includes=InvoiceOrderSurcharges&Includes=Order&ForSummaryRow=true&Includes=SaleChannel&Includes=Returns&Includes=InvoiceMedicine&Includes=PriceBook&UsingTotalApi=true&UsingStoreProcedure=false
 ${endpoint_hd_sreach}    /Orders?format=json&Includes=Branch&Includes=Customer&Includes=Payments&Includes=Seller&Includes=User&Includes=InvoiceOrderSurcharges&Includes=DeliveryInfoes&Includes=DeliveryPackages&ForSummaryRow=true&ForManageScreen=true&Includes=SaleChannel&Includes=Invoices&Includes=OrderPromotions&Includes=InvoiceWarranties&%24inlinecount=allpages&CodeKey={}&DescriptionKey=&DescriptionProductKey=&ProductCodeKey=&ProductNameKey=&CustomerKey=&UserNameKey=&UserNameCreatedKey=&InvoiceCode=&DeliveryCode=&ExpectedDeliveryFilterType=alltime&ListStatus=%5B1%2C5%2C2%2C3%5D&%24top=15&%24filter=(BranchId+eq+${BRANCH_ID}+and+PurchaseDate+eq+%27month%27+and+PurchaseDate+eq+%27month%27)
 *** Keywords ***
+Click Thanh toán với đối tác giao hàng cho hóa đơn shopee
+    [Arguments]    ${ma_dh}     #mã hóa đơn không có HDSPE ví dụ: KOL1666003300884
+    ${id_hd}    get invoice id      ${ma_dh}
+    ${resp}    Lấy thông tin hóa đơn     ${ma_dh}
+    ${DeliveryInfoId}    set variable     ${resp.json()['DeliveryInfo']['Id']}
+    ${PartnerDeliveryId}    set variable     ${resp.json()['DeliveryInfo']['DeliveryBy']}
+    ${Fee}    set variable     ${resp.json()['DeliveryInfo']['Price']}
+    ${CodPrice}    set variable     ${resp.json()['DeliveryInfo']['OriginalCod']}
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    ${body}    catenate     {"DeliveryPayments":[{"DeliveryInfoId":${DeliveryInfoId},"InvoiceId":${id_hd},"PartnerDeliveryId":${PartnerDeliveryId},"BranchId":${BRANCH_ID},"Fee":${Fee},"CodPrice":${CodPrice},"Method":"Cash","AccountId":0}],"IsCompleteInvoice":true,"CheckType":0,"IgnoreRunBg":true}
+    ${path}          catenate      /clientdelivery/makePaymentDeliveryFeeAndCOD
+    log    ${path}
+    Create Session    API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     Post Request    API    ${path}    data=${body}
+    log    ${response.text}
+    should contain      ${response.text}    Thanh toán thành công hóa đơn HDSPE_${ma_dh}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]     ${response}
+
 Get Endpoint Invoice incl product info
     [Arguments]    ${id}
     [Timeout]    5 mins

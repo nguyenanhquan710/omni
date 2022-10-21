@@ -624,3 +624,124 @@ Tạo đơn hàng thanh toán có bật giao hàng theo tên hàng hóa và id k
     log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
+
+Tạo đơn hàng thanh toán có tiền thừa trả khách
+    [Arguments]     ${product_name}    ${sdt_kh}    ${ten_kh}
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${id_hang_hoa}    Get ID hàng hóa theo tên hàng hóa         ${product_name}
+    ${product_code}    Get thông tin hàng hóa trên app         ${id_hang_hoa}
+    ${cus_inf}        Get thông tin KH theo số điện thoại       ${sdt_kh}
+    ${cus_id}     set variable    ${cus_inf}[0]
+    ${dia_chi}    set variable    ${cus_inf}[3]
+    ${phuong}     set variable    ${cus_inf}[4]
+    ${body}     catenate    { "Invoice": { "BranchId": ${BranchId}, "CustomerId": ${cus_id}, "Description": "", "Discount": 0, "FromFbPos": false, "InvoiceDetails": [ { "Discount": 0, "OrderDetailId": 0, "Price": 0, "ProductCode": "${product_code}", "ProductId": ${id_hang_hoa}, "Quantity": 1 } ], "Payments": [ { "Amount": 0, "Id": -1, "Method": "Transfer" } ], "PaymingAmount": 0, "PriceBookId": 0, "SaleChannelId": 0, "SoldById": 1001324898, "Total": 0, "TotalInvoice": 0, "TotalPaymentInvoice": 0, "UsingCod": 0 } }
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
+    ${response}    POST REQUEST    session1    /fp/invoices?v=1    data=${body}
+    log    ${response.json()}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+
+Tạo hóa đơn thanh toán có tiền khách thanh toán > Tổng tiền hàng - Tính vào công nợ
+    [Arguments]     ${product_name}    ${sdt_kh}    ${ten_kh}     ${tien_khach_da_tra}
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${id_hang_hoa}    Get ID hàng hóa theo tên hàng hóa         ${product_name}
+    ${product_code}    Get thông tin hàng hóa trên app         ${id_hang_hoa}
+    ${cus_inf}        Get thông tin KH theo số điện thoại       ${sdt_kh}
+    ${cus_id}     set variable    ${cus_inf}[0]
+    ${body}     catenate    { "Invoice": { "BranchId": ${BranchId}, "CustomerId": ${cus_id}, "Description": "", "Discount": 0, "FromFbPos": false, "InvoiceDetails": [ { "Discount": 0, "OrderDetailId": 0, "Price": ${gia_ban}, "ProductCode": "${product_code}", "ProductId": ${id_hang_hoa}, "Quantity": 1 } ], "Payments": [ { "Amount": ${tien_khach_da_tra}, "Id": -1, "Method": "Transfer" } ], "PaymingAmount": ${tien_khach_da_tra}, "PriceBookId": 0, "SaleChannelId": 0, "SoldById": 1001324898, "Total": ${gia_ban}, "TotalInvoice": ${gia_ban}, "TotalPaymentInvoice": ${gia_ban}, "UsingCod": 0 } }
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
+    ${response}    POST REQUEST    session1    /fp/invoices?v=1    data=${body}
+    log    ${response.json()}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+
+Tạo đơn hàng thanh toán có phương thức thanh toán = Thu tiền khi nhận hàng (COD)
+    [Arguments]     ${product_name}    ${sdt_kh}    ${ten_kh}
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${id_hang_hoa}    Get ID hàng hóa theo tên hàng hóa         ${product_name}
+    ${product_code}    Get thông tin hàng hóa trên app         ${id_hang_hoa}
+    ${cus_inf}        Get thông tin KH theo số điện thoại       ${sdt_kh}
+    ${cus_id}     set variable    ${cus_inf}[0]
+    ${dia_chi}    set variable    ${cus_inf}[3]
+    ${phuong}     set variable    ${cus_inf}[4]
+    ${body}     catenate    { "Invoice": { "BranchId": ${BranchId}, "CustomerId": ${cus_id}, "DeliveryDetail": { "Address": "${dia_chi}", "ContactNumber": "${sdt_kh}", "DeliveryBy": 1001518731, "Height": 1, "Length": 1, "LocationId": 242, "Price": 0, "Products": "[{"name":"${product_name}","quantity":1}]", "Receiver": "${ten_kh}", "SenderAddress": "", "SenderLocationId": 0, "SenderMobile": "+84902197710", "SenderWardId": 0, "Status": 1, "TotalPrice": ${gia_ban}, "Type": 0, "UseDefaultPartner": false, "UsingPriceCod": 1, "WardName": "${phuong}", "Weight": 500, "Width": 1 }, "Description": "", "Discount": 0, "FromFbPos": false, "InvoiceDetails": [ { "Discount": 0, "OrderDetailId": 0, "Price": ${gia_ban}, "ProductCode": "${product_code}", "ProductId": ${id_hang_hoa}, "Quantity": 1 } ], "PaymingAmount": 0, "PriceBookId": 0, "SaleChannelId": 0, "SoldById": 1001324898, "Total": ${gia_ban}, "TotalInvoice": ${gia_ban}, "TotalPaymentInvoice": 0, "UsingCod": 1 } }
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
+    ${response}    POST REQUEST    session1    /fp/invoices?v=1    data=${body}
+    log    ${response.json()}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+
+Tạo hóa đơn thanh toán khách lẻ có bật giao hàng theo tên hàng hóa
+    [Arguments]     ${product_name}
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${id_hang_hoa}    Get ID hàng hóa theo tên hàng hóa         ${product_name}
+    ${product_code}    Get thông tin hàng hóa trên app         ${id_hang_hoa}
+    ${body}     catenate    { "Invoice": { "BranchId": ${BranchId}, "DeliveryDetail": { "Address": "", "ContactNumber": "", "DeliveryBy": 1001518731, "Height": 1, "Length": 1, "Price": 0, "Products": "[{"name":"${product_name}","quantity":1}]", "Receiver": "Khách lẻ", "SenderAddress": "", "SenderLocationId": 0, "SenderMobile": "+84902197710", "SenderWardId": 0, "Status": 1, "TotalPrice": ${gia_ban}, "Type": 0, "UseDefaultPartner": false, "UsingPriceCod": 0, "Weight": 500, "Width": 1 }, "Description": "", "Discount": 0, "FromFbPos": false, "InvoiceDetails": [ { "Discount": 0, "OrderDetailId": 0, "Price": ${gia_ban}, "ProductCode": "${product_code}", "ProductId": ${id_hang_hoa}, "Quantity": 1 } ], "Payments": [ { "Amount": ${gia_ban}, "Id": -1, "Method": "Transfer" } ], "PaymingAmount": ${gia_ban}, "PriceBookId": 0, "SaleChannelId": 0, "SoldById": 1001324898, "Total": ${gia_ban}, "TotalInvoice": ${gia_ban}, "TotalPaymentInvoice": ${gia_ban}, "UsingCod": 1 } }
+    log    ${body}
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
+    ${response}    POST REQUEST    session1    /fp/invoices?v=1    data=${body}
+    log    ${response.json()}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+
+Tạo hóa đơn thanh toán giảm giá VND cho đơn hàng theo tên hàng hóa
+    [Arguments]     ${product_name}     ${gia_giam}
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${id_hang_hoa}    Get ID hàng hóa theo tên hàng hóa         ${product_name}
+    ${product_code}    Get thông tin hàng hóa trên app         ${id_hang_hoa}
+    ${total_price}      evaluate    ${gia_ban}-${gia_giam}
+    ${body}     catenate    { "Invoice": { "BranchId": ${BranchId}, "Description": "", "Discount": ${gia_giam}, "FromFbPos": false, "InvoiceDetails": [ { "Discount": 0, "OrderDetailId": 0, "Price": ${gia_ban}, "ProductCode": "${product_code}", "ProductId": ${id_hang_hoa}, "Quantity": 1 } ], "Payments": [ { "Amount": ${total_price}, "Id": -1, "Method": "Transfer" } ], "PaymingAmount": ${total_price}, "PriceBookId": 0, "SaleChannelId": 0, "SoldById": 1001324898, "Total": ${total_price}, "TotalInvoice": ${total_price}, "TotalPaymentInvoice": ${total_price}, "UsingCod": 0 } }
+    log    ${body}
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
+    ${response}    POST REQUEST    session1    /fp/invoices?v=1    data=${body}
+    log    ${response.json()}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
+Tạo hóa đơn thanh toán giảm giá % cho đơn hàng theo tên hàng hóa
+    [Arguments]     ${product_name}     ${%_discount}
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${id_hang_hoa}    Get ID hàng hóa theo tên hàng hóa         ${product_name}
+    ${product_code}    Get thông tin hàng hóa trên app         ${id_hang_hoa}
+    ${%_discount}    run keyword if    ${%_discount}>100     set variable     100
+    ${discount}    evaluate    ${gia_ban}*${%_discount}/100
+    ${total_price}      evaluate    ${gia_ban}-${discount}
+    ${body}     catenate    { "Invoice": { "BranchId": ${BranchId}, "Description": "", "Discount": ${discount}, "DiscountRatio": ${%_discount}, "FromFbPos": false, "InvoiceDetails": [ { "Discount": 0, "OrderDetailId": 0, "Price": ${gia_ban}, "ProductCode": "${product_code}", "ProductId": ${id_hang_hoa}, "Quantity": 1 } ], "Payments": [ { "Amount": ${total_price}, "Id": -1, "Method": "Transfer" } ], "PaymingAmount": ${total_price}, "PriceBookId": 0, "SaleChannelId": 0, "SoldById": 1001324898, "Total": ${total_price}, "TotalInvoice": ${total_price}, "TotalPaymentInvoice": ${total_price}, "UsingCod": 0 } }
+    log    ${body}
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
+    ${response}    POST REQUEST    session1    /fp/invoices?v=1    data=${body}
+    log    ${response.json()}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
+Tạo đơn đặt hàng giảm giá theo %
+    [Arguments]     ${sdt_kh}    ${ten_pham_kv}    ${so_luong_hh}    ${%_giam_gia}
+    ### THÔNG TIN kh
+    ${resp}    Get thông tin KH theo số điện thoại    ${sdt_kh}     YES
+    ${ten_kh}    set variable     ${resp.json()['Data'][1]['Name']}
+    ${Address}    set variable     ${resp.json()['Data'][1]['Address']}
+    ${LocationId}    set variable     ${resp.json()['Data'][1]['LocationId']}
+    ${WardName}    set variable     ${resp.json()['Data'][1]['WardName']}
+    ${id_kh}    set variable     ${resp.json()['Data'][1]['Id']}
+    ### THÔNG TIN HH
+    ${id_hh}    Get ID hàng hóa theo tên hàng hóa     ${ten_pham_kv}
+    ${resp}    get thông tin hàng hóa trên app     ${id_hh}    yes
+    ${Code_hh}  set variable    ${resp.json()['Code']}
+    ${BasePrice}  set variable    ${resp.json()['BasePrice']}
+    ${tien_hang}    evaluate     ${BasePrice}*${so_luong_hh}
+    ${UserId}    Lấy thông tin analysis user-statistic
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
+    ${body}    set variable     {"Order":{"TotalPaymentInvoice":0,"DeliveryDetail":{"Width":1,"ContactNumber":"${sdt_kh}","UsingPriceCod":0,"Status":1,"Receiver":"${ten_kh}","SenderLocationId":0,"TotalPrice":${tien_hang},"Address":"${Address}","LocationId":${LocationId},"WardName":"P${WardName}","SenderWardId":0,"DeliveryDetail":"[{\"name\":\"${ten_pham_kv}\",\"quantity\":${so_luong_hh}}]","Height":1,"Weight":500,"SenderMobile":"+84902197710","Price":0,"UseDefaultPartner":false,"Type":0,"DeliveryBy":${DeliveryBy},"Length":1,"SenderAddress":""},"PaymingAmount":0,"CustomerId":${id_kh},"OrderDetails":[{"Discount":0,"Quantity":${so_luong_hh},"Price":${tien_hang},"ProductId":${id_hh},"OrderDetailId":0,"ProductCode":"${Code_hh}"}],"Description":"","Extra":"{\"Amount\":0,\"PriceBookId\":{\"Id\":0,\"Name\":\"Bảng giá chung\"},\"Method\":{\"Id\":\"Transfer\",\"Label\":\"Chuyển khoản\"}}","Discount":46000,"UsingCod":1,"SoldById":${UserId}[1],"DiscountRatio":${%_giam_gia},"BranchId":${branch_id},"SaleChannelId":0,"Status":0,"Total":0,"FromFbPos":false,"PriceBookId":0,"TotalInvoice":0}}
+#    ${response}    POST REQUEST    session1    /fp/invoices?v=1    data=${body}
+#    log    ${response.json()}
+#    log    ${response.text}
+#    Should Be Equal As Strings    ${response.status_code}    200

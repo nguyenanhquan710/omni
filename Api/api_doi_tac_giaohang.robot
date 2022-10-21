@@ -16,6 +16,38 @@ ${endpoint_delete_partner}    /partnerdelivery/{0}    #id Dtgh
 ${endpoint_tao_phieu_dieu_chinh_dtgh}     /partnerdelivery/{0}/debt?kvuniqueparam=2020
 
 *** Keywords ***
+Lấy thông tin hóa đơn tại đối tác giao hàng shopee
+    [Arguments]    ${ma_dh}
+    ${id_hd}    get invoice id      ${ma_dh}
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    ${path}          catenate      /invoices/${id_hd}?Includes=TotalQuantity%2CBranch%2COrder%2CCustomer%2CUser%2CSoldBy%2CInvoiceOrderSurcharges%2CReturn%2CPriceBook%2CInvoiceMedicine
+    log    ${path}
+    Create Session    API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     get Request    API    ${path}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]     ${response}
+
+Lấy thông tin Phí cần trả đối tác giao hàng
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    ${path}          catenate      /partnerdelivery/30094/debt?format=json&GroupCode=true&%24inlinecount=allpages&%24top=10
+    log    ${path}
+    Create Session    API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     get Request    API    ${path}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]     ${response}
+
+Lấy thông tin Lịch sử giao hàng sàn shopee tại đối tác giao hàng
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    ${path}          catenate      /invoicesdelivery?format=json&%24inlinecount=allpages&%24top=10&DeliveryPartnerId=30094&DateFilterType=alltime
+    log    ${path}
+    Create Session    API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     get Request    API    ${path}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]     ${response}
+
 Get info tab lich su giao hang
     [Arguments]    ${input_ma_DTGH}    ${input_ma_hd}
     [Timeout]          5 mins
