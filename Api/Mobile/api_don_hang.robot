@@ -8,6 +8,7 @@ Resource          ../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource          api_dang_nhap.robot
 Resource          api_khach_hang.robot
 Resource          api_hang_hoa.robot
+Resource          api_man_hinh_tong_quan.robot
 *** Variables ***
 ${endpoint_create_order}                        /fp/invoices?v=1
 ${endpoint_tab_da_giao}                         /orders?tab=shipped&page=1&limit=25&platform=ShopeeOrder%2CKvOrder&sortBy=UpdatedAt&sortDirection=desc&search=&canceledTabFilter=to-cancel
@@ -773,8 +774,68 @@ Tạo hóa đơn thanh toán giảm giá % cho đơn hàng theo tên hàng hóa
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
 
-Tạo đơn đặt hàng giảm giá theo %
+Tạo đơn đặt hàng Tắt giao hàng và giảm giá theo %
     [Arguments]     ${sdt_kh}    ${ten_pham_kv}    ${so_luong_hh}    ${%_giam_gia}
+    ### THÔNG TIN kh
+    ${resp}    Get thông tin KH theo số điện thoại    ${sdt_kh}     YES
+    ${ten_kh}    set variable     ${resp.json()['Data'][1]['Name']}
+    ${Address}    set variable     ${resp.json()['Data'][1]['Address']}
+    ${LocationId}    set variable     ${resp.json()['Data'][1]['LocationId']}
+    ${WardName}    set variable     ${resp.json()['Data'][1]['WardName']}
+    ${id_kh}    set variable     ${resp.json()['Data'][1]['Id']}
+    ### THÔNG TIN HH
+    ${id_hh}    Get ID hàng hóa theo tên hàng hóa     ${ten_pham_kv}
+    ${resp}    get thông tin hàng hóa trên app     ${id_hh}    yes
+    ${Code_hh}  set variable    ${resp.json()['Code']}
+    ${BasePrice}  set variable    ${resp.json()['BasePrice']}
+    ${tien_giam_gia}    evaluate     (${BasePrice}*${so_luong_hh}*${%_giam_gia})/100
+    ${tien_hang}    evaluate     (${BasePrice}*${so_luong_hh})-${tien_giam_gia}
+    ${UserId}    Lấy thông tin analysis user-statistic
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearertoken}      content-type=application/json
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
+    ${body}    set variable     {"Order":{"TotalPaymentInvoice":0,"DeliveryDetail":{"Width":1,"ContactNumber":"${sdt_kh}","UsingPriceCod":0,"Status":1,"Receiver":"${ten_kh}","SenderLocationId":0,"TotalPrice":${tien_hang},"Address":"${Address}","LocationId":${LocationId},"WardName":"${WardName}","SenderWardId":0,"DeliveryDetail":"[{\\"name\\":\\"${ten_pham_kv}\\",\\"quantity\\":${so_luong_hh}}]","Height":1,"Weight":500,"SenderMobile":"+84902197710","Price":0,"UseDefaultPartner":false,"Type":0,"DeliveryBy":${DeliveryBy},"Length":1,"SenderAddress":""},"PaymingAmount":0,"CustomerId":${id_kh},"OrderDetails":[{"Discount":0,"Quantity":${so_luong_hh},"Price":${BasePrice},"ProductId":${id_hh},"OrderDetailId":0,"ProductCode":"${Code_hh}"}],"Description":"","Extra":"{\\"Amount\\":0,\\"PriceBookId\\":{\\"Id\\":0,\\"Name\\":\\"Bảng giá chung\\"},\\"Method\\":{\\"Id\\":\\"Transfer\\",\\"Label\\":\\"Chuyển khoản\\"}}","Discount":${tien_giam_gia},"UsingCod":1,"SoldById":${UserId}[1],"DiscountRatio":${%_giam_gia},"BranchId":${branch_id},"SaleChannelId":0,"Status":0,"Total":0,"FromFbPos":false,"PriceBookId":0,"TotalInvoice":0}}
+    log    ${body}
+    ${response}    POST REQUEST    session1    /fp/orders?v=1    data=${body}
+    log    ${response.json()}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]     ${response}
+
+Lấy đơn đặt hàng trên màn hình đặt hàng
+    ${bearertoken}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearertoken}      content-type=application/json
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
+    ${response}    Get REQUEST    session1    /fp/Orders?BranchIds=${branch_id}&Status=1%2C3&Top=20&orderby=-PurchaseDate&skip=0     # chỉ lấy 20 đơn
+    log    ${response.json()}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]     ${response}
+
+Get thông tin đơn hàng theo id
+    [Arguments]     ${id_don_hang}
+    ${bearertoken}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearertoken}      content-type=application/json
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
+    ${response}    Get REQUEST    session1    /fp/orders/${id_don_hang}?Includes=User%2CBranch%2CSeller%2CCustomer    # chỉ lấy 20 đơn
+    log    ${response.json()}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]     ${response}
+
+Hủy đơn đặt hàng trên màn hình đặt hàng
+    [Arguments]     ${id_don_hang}
+    ${bearertoken}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearertoken}      content-type=application/json
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
+    ${response}    delete request    session1    /fp/Orders/${id_don_hang}?IsVoidPayment=1    # chỉ lấy 20 đơn
+    log    ${response.json()}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    should contain     ${response.text}     Xóa dữ liệu thành công
+    [Return]     ${response}
+
+Tạo đơn đặt hàng có KH và tiền thừa trả khách
+    [Arguments]     ${sdt_kh}    ${ten_pham_kv}    ${so_luong_hh}    ${khach_tt}
     ### THÔNG TIN kh
     ${resp}    Get thông tin KH theo số điện thoại    ${sdt_kh}     YES
     ${ten_kh}    set variable     ${resp.json()['Data'][1]['Name']}
@@ -789,10 +850,41 @@ Tạo đơn đặt hàng giảm giá theo %
     ${BasePrice}  set variable    ${resp.json()['BasePrice']}
     ${tien_hang}    evaluate     ${BasePrice}*${so_luong_hh}
     ${UserId}    Lấy thông tin analysis user-statistic
-    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
+    ${ui_id}    generate random string     8
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearertoken}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
-    ${body}    set variable     {"Order":{"TotalPaymentInvoice":0,"DeliveryDetail":{"Width":1,"ContactNumber":"${sdt_kh}","UsingPriceCod":0,"Status":1,"Receiver":"${ten_kh}","SenderLocationId":0,"TotalPrice":${tien_hang},"Address":"${Address}","LocationId":${LocationId},"WardName":"P${WardName}","SenderWardId":0,"DeliveryDetail":"[{\"name\":\"${ten_pham_kv}\",\"quantity\":${so_luong_hh}}]","Height":1,"Weight":500,"SenderMobile":"+84902197710","Price":0,"UseDefaultPartner":false,"Type":0,"DeliveryBy":${DeliveryBy},"Length":1,"SenderAddress":""},"PaymingAmount":0,"CustomerId":${id_kh},"OrderDetails":[{"Discount":0,"Quantity":${so_luong_hh},"Price":${tien_hang},"ProductId":${id_hh},"OrderDetailId":0,"ProductCode":"${Code_hh}"}],"Description":"","Extra":"{\"Amount\":0,\"PriceBookId\":{\"Id\":0,\"Name\":\"Bảng giá chung\"},\"Method\":{\"Id\":\"Transfer\",\"Label\":\"Chuyển khoản\"}}","Discount":46000,"UsingCod":1,"SoldById":${UserId}[1],"DiscountRatio":${%_giam_gia},"BranchId":${branch_id},"SaleChannelId":0,"Status":0,"Total":0,"FromFbPos":false,"PriceBookId":0,"TotalInvoice":0}}
-#    ${response}    POST REQUEST    session1    /fp/invoices?v=1    data=${body}
-#    log    ${response.json()}
-#    log    ${response.text}
-#    Should Be Equal As Strings    ${response.status_code}    200
+    ${body}    set variable     {"Order":{"Uuid":"b5c9${ui_id}5-50d3a2abd6e7","FromFbPos":false,"SaleChannelId":0,"TotalPaymentInvoice":${tien_hang},"TotalInvoice":${tien_hang},"Discount":0,"Extra":"{\\"PriceBookId\\":{\\"Id\\":0,\\"Name\\":\\"Bảng giá chung\\"},\\"Method\\":{\\"Label\\":\\"Chuyển khoản\\",\\"Id\\":\\"Transfer\\"},\\"Amount\\":${khach_tt}}","OrderDetails":[{"ProductCode":"${Code_hh}","OrderDetailId":0,"Quantity":${so_luong_hh},"ProductId":1003458235,"Discount":0,"Uuid":"b5712a14-${ui_id}e275ed56","Price":${BasePrice}}],"Payments":[{"Amount":${tien_hang},"Id":-1,"Method":"Transfer"}],"SoldById":${UserId[1]},"Total":${tien_hang},"Description":"","Status":0,"BranchId":1001211712,"PaymingAmount":${tien_hang},"UsingCod":0,"CustomerId":${id_kh},"PriceBookId":0}}
+        log    ${body}
+    ${response}    post request    session1    /fp/orders?v=1    data=${body}
+    log    ${response.json()}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]     ${response}
+
+Tạo đơn đặt hàng có Khách hàng và Tính vào công nợ
+    [Arguments]     ${sdt_kh}    ${ten_pham_kv}    ${so_luong_hh}    ${tien_kh_tra}
+    ### THÔNG TIN kh
+    ${ui_id}    generate random string     8
+    ${resp}    Get thông tin KH theo số điện thoại    ${sdt_kh}     YES
+    ${ten_kh}    set variable     ${resp.json()['Data'][1]['Name']}
+    ${Address}    set variable     ${resp.json()['Data'][1]['Address']}
+    ${LocationId}    set variable     ${resp.json()['Data'][1]['LocationId']}
+    ${WardName}    set variable     ${resp.json()['Data'][1]['WardName']}
+    ${id_kh}    set variable     ${resp.json()['Data'][1]['Id']}
+    ### THÔNG TIN HH
+    ${id_hh}    Get ID hàng hóa theo tên hàng hóa     ${ten_pham_kv}
+    ${resp}    get thông tin hàng hóa trên app     ${id_hh}    yes
+    ${Code_hh}  set variable    ${resp.json()['Code']}
+    ${BasePrice}  set variable    ${resp.json()['BasePrice']}
+#    ${tien_giam_gia}    evaluate     (${BasePrice}*${so_luong_hh}
+    ${tien_hang}    evaluate     ${BasePrice}*${so_luong_hh}
+    ${UserId}    Lấy thông tin analysis user-statistic
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearertoken}      content-type=application/json
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
+    ${body}    set variable     {"Order":{"CustomerId":${id_kh},"FromFbPos":false,"Status":0,"Description":"","PriceBookId":0,"UsingCod":0,"SoldById":${UserId[1]},"TotalPaymentInvoice":${tien_hang},"Discount":0,"Total":${tien_hang},"OrderDetails":[{"ProductCode":"${Code_hh}","Quantity":${so_luong_hh},"ProductId":${id_hh},"Discount":0,"OrderDetailId":0,"Price":${BasePrice}}],"Uuid":"a2c7c2a6-${ui_id}1-5fefd81fe142","BranchId":${branch_id},"Payments":[{"Id":-1,"Amount":${tien_kh_tra},"Method":"Cash"}],"SaleChannelId":0,"TotalInvoice":${tien_hang},"Extra":"{\\"Amount\\":${tien_kh_tra},\\"PriceBookId\\":{\\"Name\\":\\"Bảng giá chung\\",\\"Id\\":0},\\"Method\\":{\\"Label\\":\\"Tiền mặt\\",\\"Id\\":\\"Cash\\"}}","PaymingAmount":${tien_kh_tra}}}
+    log    ${body}
+    ${response}    POST REQUEST    session1    /fp/orders?v=1    data=${body}
+    log    ${response.json()}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]     ${response}
