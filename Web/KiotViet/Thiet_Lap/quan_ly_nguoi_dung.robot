@@ -126,7 +126,7 @@ Tích chọn tắt chức năng trong Hàng hoá - Danh mục sản phẩm
     END
 
 Lưu cập nhật cho phân quyền
-    wait element and click    ${button_cap_nhat_phan_quyen}
+    click element using js    ${button_cap_nhat_phan_quyen}
     Wait Element And Click    ${button_confirm_yes}
     wait until element is not visible    ${button_confirm_yes}
     wait until element is visible    ${toast_message}
@@ -217,7 +217,7 @@ ${label_giao_dich_dat_hang}                         //h3[.='Giao dịch']/parent
 ${label_giao_dich_hoa_don}                          //h3[.='Giao dịch']/parent::div//label[.='Hóa đơn']
 ${checkbox_tinh_nang_dat_hang_active}               //label[text()='Đặt hàng']//following-sibling::*//input[contains(@class,'ng-not-empty')]/following-sibling::label[text()='{}']
 ${checkbox_tinh_nang_dat_hang_not_active}           //label[text()='Đặt hàng']//following-sibling::*//input[contains(@class,'ng-empty')]/following-sibling::label[text()='{}']
-${button_cap_nhat_phan_quyen}                       (//a[@ng-click="savePrivilege(user)" and .=' Cập nhật'])[1]
+${button_cap_nhat_phan_quyen}                       (//a[@ng-click='savePrivilege(user)' and .=' Cập nhật'])[1]
 ${button_confirm_yes}                               (//button[@ng-enter='onConfirm()'][text()='Đồng ý'])[last()]
 ${toast_message}                                    //div[@class="toast-message"]
 ${label_hang_hoa_danh_muc_sp}                       //h3[.='Hàng hóa']/parent::div//label[.='Danh mục sản phẩm']
