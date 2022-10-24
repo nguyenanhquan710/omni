@@ -19,7 +19,59 @@ ${endpoint_get_return_order}                        /api/v1/returns/get
 ${api_omnichannel}                                  https://kvpos.com:57923
 
 *** Keywords ***
+Hủy kết nối giữa hh sàn và Kv nếu có
+    [Arguments]     ${sku_hh_san}
+    ${resp}    Lấy thông tin hàng hóa sàn shopee tại KV    ${sku_hh_san}
+    ${check}    run keyword and return status     should contain     ${resp.text}    "KvProductSku":""
+    run keyword if     '${check}'=='False'    Xóa liên kết hàng hóa pos     ${sku_hh_san}
 
+Liên kết hàng hóa sàn và Kv pos bằng item id
+    [Arguments]     ${shopee_name}    ${item_id}     ${ma_hh_kv}
+    #lấy thông tin KV
+    ${retailer_id}    get retailerid
+    ${channel_id}    ${none}    get shopee channel id and identitykey id thr api     ${shopee_name}
+    #lấy thông tin hh sàn
+    ${resp}    Lấy thông tin hàng hóa sàn shopee tại KV    ${shopee_name}     ${sku_sp}
+    ${check}    run keyword and return status     should contain     ${resp.text}    "KvProductId":0
+    run keyword if     '${check}'=='False'        Xóa mapping HH Shopee bằng sản phẩm trên sàn    ${shopee_name}    ${sku_sp}
+    ${item_name}    set variable     ${resp.json()['Data'][0]['ItemName']}
+    ${id_map}    set variable     ${resp.json()['Data'][0]['Id']}
+    #get tt hh KV
+    ${pr_inf}    get product kv info thr api     ${ma_hh_kv}
+    ${kv_pr_id}     set variable     ${pr_inf.json()['Data'][1]['ProductId']}
+    ${kv_pr_name}     set variable     ${pr_inf.json()['Data'][1]['FullName']}
+    # post
+    ${data}    set variable    {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://banhang.shopee.vn/portal/product/${item_id}","Id":"${id_map}","ItemId":"${item_id}","ItemName":"${item_name}","ItemSku":"${sku_sp}","ItemImages":["https://cf.shopee.vn/file/9fe85e9505b7ceca90ca4e1be8c0a62b","https://cf.shopee.vn/file/e8b0cd19f57eff656252e49910961cd4"],"ParentItemId":"${item_id}","ChannelType":2,"Type":1,"RetailerId":${retailer_id},"RetailerCode":"${RETAILER_NAME}","BranchId":${branch_id},"ChannelId":${channel_id},"IsConnected":false,"KvProductId":${kv_pr_id},"KvProductSku":"${ma_hh_kv}","ErrorMessage":"","Status":"UNLIST","ItemIdText":"ID: ${item_id}","ItemSkuText":"SKU: ${sku_sp}","platformProductUrl":"https://banhang.shopee.vn/portal/product/${item_id}","kvProductUrl":"${web_url}Products?Code=","isLoading":false,"outputClass":"","KvProductFullName":"${kv_pr_name}"}}
+    log    ${data}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    Create Session    lolo1    ${api_omnichannel}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Post Request    lolo1    /omnichannel/addproductandmapping      headers=${headers}    data=${data}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    #check kq:
+    ${resp}    Lấy thông tin hàng hóa sàn shopee tại KV    ${shopee_name}     ${sku_sp}
+    ${check}    should contain     ${resp.text}    "KvProductSku":"${ma_hh_kv}"
+
+Xóa liên kết hàng hóa pos
+    [Arguments]    ${shopee_name}    ${sku_sp}
+    ${channel_id}    ${none}    get shopee channel id and identitykey id thr api     ${shopee_name}
+    # lấy thông tin hh sàn
+    ${resp}    Lấy thông tin hàng hóa sàn shopee tại KV    ${shopee_name}     ${sku_sp}
+    ${kv_pr_id}    set variable     ${resp.json()['Data'][0]['KvProductId']}
+    ${ma_hh_kv}    set variable     ${resp.json()['Data'][0]['KvProductSku']}
+    ${item_id}    set variable     ${resp.json()['Data'][0]['ItemId']}
+    # post req
+    ${data}    set variable    {"ChannelId":${channel_id},"KvProductId":${kv_pr_id},"ChannelProductId":"${item_id}"}
+    log    ${data}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    Create Session    lolo1    ${api_omnichannel}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Post Request    lolo1    /omnichannel/deleteProductMapping      headers=${headers}    data=${data}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    #check kq:
+    ${resp}    Lấy thông tin hàng hóa sàn shopee tại KV    ${shopee_name}     ${sku_sp}
+    ${check}    should contain     ${resp.text}    "KvProductSku":""
+    log to console     đã xóa liên kết hh ${sku_sp} sàn và hh ${ma_hh_kv} trên KV
 
 Liên kết hàng hóa sàn và Kv pos 1 -1
     [Arguments]     ${shopee_name}    ${sku_sp}     ${ma_hh_kv}
@@ -32,13 +84,13 @@ Liên kết hàng hóa sàn và Kv pos 1 -1
     run keyword if     '${check}'=='False'        Xóa mapping HH Shopee bằng sản phẩm trên sàn    ${shopee_name}    ${sku_sp}
     ${item_id}    set variable     ${resp.json()['Data'][0]['ItemId']}
     ${item_name}    set variable     ${resp.json()['Data'][0]['ItemName']}
-    ${íd_map}    set variable     ${resp.json()['Data'][0]['Id']}
+    ${id_map}    set variable     ${resp.json()['Data'][0]['Id']}
     #get tt hh KV
     ${pr_inf}    get product kv info thr api     ${ma_hh_kv}
     ${kv_pr_id}     set variable     ${pr_inf.json()['Data'][1]['ProductId']}
     ${kv_pr_name}     set variable     ${pr_inf.json()['Data'][1]['FullName']}
     # post
-    ${data}    set variable    {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://banhang.shopee.vn/portal/product/${item_id}","Id":"${íd_map}","ItemId":"${item_id}","ItemName":"${item_name}","ItemSku":"${sku_sp}","ItemImages":["https://cf.shopee.vn/file/9fe85e9505b7ceca90ca4e1be8c0a62b","https://cf.shopee.vn/file/e8b0cd19f57eff656252e49910961cd4"],"ParentItemId":"${item_id}","ChannelType":2,"Type":1,"RetailerId":${retailer_id},"RetailerCode":"${RETAILER_NAME}","BranchId":${branch_id},"ChannelId":${channel_id},"IsConnected":false,"KvProductId":${kv_pr_id},"KvProductSku":"${ma_hh_kv}","ErrorMessage":"","Status":"UNLIST","ItemIdText":"ID: ${item_id}","ItemSkuText":"SKU: ${sku_sp}","platformProductUrl":"https://banhang.shopee.vn/portal/product/${item_id}","kvProductUrl":"${web_url}Products?Code=","isLoading":false,"outputClass":"","KvProductFullName":"${kv_pr_name}"}}
+    ${data}    set variable    {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://banhang.shopee.vn/portal/product/${item_id}","Id":"${id_map}","ItemId":"${item_id}","ItemName":"${item_name}","ItemSku":"${sku_sp}","ItemImages":["https://cf.shopee.vn/file/9fe85e9505b7ceca90ca4e1be8c0a62b","https://cf.shopee.vn/file/e8b0cd19f57eff656252e49910961cd4"],"ParentItemId":"${item_id}","ChannelType":2,"Type":1,"RetailerId":${retailer_id},"RetailerCode":"${RETAILER_NAME}","BranchId":${branch_id},"ChannelId":${channel_id},"IsConnected":false,"KvProductId":${kv_pr_id},"KvProductSku":"${ma_hh_kv}","ErrorMessage":"","Status":"UNLIST","ItemIdText":"ID: ${item_id}","ItemSkuText":"SKU: ${sku_sp}","platformProductUrl":"https://banhang.shopee.vn/portal/product/${item_id}","kvProductUrl":"${web_url}Products?Code=","isLoading":false,"outputClass":"","KvProductFullName":"${kv_pr_name}"}}
     log    ${data}
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
     Create Session    lolo1    ${api_omnichannel}     verify=True   timeout=${timeout}     max_retries=${max_retries}

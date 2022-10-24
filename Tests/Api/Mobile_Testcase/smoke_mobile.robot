@@ -73,21 +73,6 @@ Kiểm tra update đơn đặt hàng và xử lý đơn
     ...      ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}     3
     Kiểm tra đơn hàng đã có tại tab đã xử lý    ${ma_hoa_don}
 
-Kiểm tra update đơn đặt hàng và xử lý đơn
-    [Tags]     KOL-9143       smoke    api-mobile    free
-    [Documentation]        Case 9147 đã cover đủ 9143 (case 9143 bỏ qua bước tạo Hóa đơn C Thanh comment tại https://citigo.atlassian.net/browse/KOL-9143 )
-    Chọn khách hàng phù hợp môi trường
-    Lấy thông tin hh đặt hàng
-    ${ma_don_hang}    ${id_don_hang}    Tạo đơn hàng với KH xác định tại tab chưa xử lý    ${khach_hang}    ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}
-    Kiểm tra đơn hàng đã có tại tab chưa xử lý          ${ma_don_hang}
-    ${ma_hoa_don}    ${id_hoa_don}    Update lại số lượng sản phẩm, tắt giao hàng và click Hoàn thành đơn tại tab chưa xử lý    ${khach_hang}    ${ma_don_hang}    ${id_don_hang}
-    ...      ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}     3
-    Kiểm tra đơn hàng đã có tại tab đã giao    ${ma_hoa_don}
-    ${ma_don_hang}    ${id_don_hang}    Tạo đơn hàng với KH xác định tại tab chưa xử lý    ${khach_hang}    ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}
-    ${ma_hoa_don}    ${id_hoa_don}    Update lại số lượng sản phẩm, Bật giao hàng và click Hoàn thành đơn tại tab chưa xử lý    ${khach_hang}    ${ma_don_hang}    ${id_don_hang}
-    ...      ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}     3
-    Kiểm tra đơn hàng đã có tại tab đã xử lý    ${ma_hoa_don}
-
 Kiểm tra các action màn hình tổng quan
     [Tags]    KOL-9142        smoke    api-mobile    free
     Lấy thông tin dashboards analysis todo-work
