@@ -28,27 +28,27 @@ Suite Setup        run keywords     Login qua API
     [Tags]     KOL-1715    lazada     system   dev   api    order
     Lấy thông tin cấu hình thiết lập                                lazada
     Bật/Tắt đồng bộ đơn hàng                                        lazada
-    Lấy item id của sản phẩm trên sàn                               ${lazada_shop}     ${ma_SKU_sp_tren_san_lodate[0]}
-    Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san_case_Imei[0]}         ${list_ma_hang_tren_kv_case_Imei[0]}
-    Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case_Imei}            pending
-    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
-    Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case_Imei}            ${list_don_gia_san_pham}            ready_to_ship
+    Lấy item id của sản phẩm trên sàn                               ${lazada_shop}                                ${ma_SKU_san_pham_tren_san_case_Imei[0]}
+    Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san_case_Imei[0]}      ${list_ma_hang_tren_kv_case_Imei[0]}
+    Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case_Imei}         pending
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_hd_kv}
+    Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case_Imei}         ${list_don_gia_san_pham}            ready_to_ship
     Kiểm tra hóa đơn trong danh sách lỗi                            ${ma_hd_kv}
     Đồng bộ lại hóa đơn imei lỗi                                    ${ma_hd_kv}
-    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                             Đang xử lý
-    Chờ đến khi vận đơn thay đổi trạng thái                         ${ma_hd_kv}                             Chờ xử lý
-    Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case_Imei}            ${list_don_gia_san_pham}            shipped
-    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                             Đang xử lý
-    Chờ đến khi vận đơn thay đổi trạng thái                         ${ma_hd_kv}                             Đang giao hàng
-    Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case_Imei}            ${list_don_gia_san_pham}            shipped_back_success
-    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                             Hoàn thành
-    Chờ đến khi vận đơn thay đổi trạng thái                         ${ma_hd_kv}                             Đã chuyển hoàn
+    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                                   Đang xử lý
+    Chờ đến khi vận đơn thay đổi trạng thái                         ${ma_hd_kv}                                   Chờ xử lý
+    Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case_Imei}                  ${list_don_gia_san_pham}            shipped
+    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                                   Đang xử lý
+    Chờ đến khi vận đơn thay đổi trạng thái                         ${ma_hd_kv}                                   Đang giao hàng
+    Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case_Imei}                  ${list_don_gia_san_pham}            shipped_back_success
+    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                                   Hoàn thành
+    Chờ đến khi vận đơn thay đổi trạng thái                         ${ma_hd_kv}                                   Đã chuyển hoàn
 
 [Lazada] Tạo hoá đơn hàng Lô date ready_to_ship - shipped - shipped_back_success case tắt tự động chọn hàng lô date
     [Tags]     KOL-1716    lazada     system   dev   api    order
     Lấy thông tin cấu hình thiết lập                                lazada
     Bật/Tắt đồng bộ đơn hàng                                        lazada
-    Lấy item id của sản phẩm trên sàn                               ${lazada_shop}     ${ma_SKU_sp_tren_san_lodate[0]}
+    Lấy item id của sản phẩm trên sàn                               ${lazada_shop}                          ${ma_SKU_sp_tren_san_lodate[0]}
     Mapping hàng hóa trên sàn                                       ${ma_SKU_sp_tren_san_lodate[0]}         ${ma_sp_KV_lodate[0]}
     Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_sp_tren_san_lodate}            pending
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
@@ -68,7 +68,7 @@ Suite Setup        run keywords     Login qua API
     [Tags]     KOL-1717    lazada     system   dev   api    order
     Lấy thông tin cấu hình thiết lập                                lazada
     Bật/Tắt đồng bộ đơn hàng                                        lazada                                  auto_sync_batch_expire=${True}
-    Lấy item id của sản phẩm trên sàn                               ${lazada_shop}     ${ma_SKU_sp_tren_san_lodate[0]}
+    Lấy item id của sản phẩm trên sàn                               ${lazada_shop}                          ${ma_SKU_sp_tren_san_lodate[0]}
     Mapping hàng hóa trên sàn                                       ${ma_SKU_sp_tren_san_lodate[0]}         ${ma_sp_KV_lodate[0]}
     Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_sp_tren_san_lodate}            pending
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}

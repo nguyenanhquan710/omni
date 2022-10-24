@@ -21,7 +21,7 @@ ${voucher_seller}                            1000
     Tùy chọn cho phép đặt hàng khi hết tồn kho                      true
     Lấy thông tin cấu hình thiết lập                                lazada
     Bật/Tắt đồng bộ đơn hàng                                        lazada
-    Lấy item id của sản phẩm                                        ${ten_san_pham_tren_san[0]}
+    Lấy item id của sản phẩm trên sàn                               ${lazada_shop}                          ${ma_SKU_san_pham_tren_san[0]}
     Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san[0]}          ${list_ma_hang_tren_kv[0]}
     Tạo đơn đặt hàng trên sàn Lazada có VoucherSeller               ${ma_SKU_san_pham_tren_san}             pending                             ${VoucherSeller}
     Post webhook Lazada                                             ${ma_dh_kv}
@@ -39,13 +39,13 @@ Kiểm tra đồng bộ đơn lỗi + hóa đơn đối với các fee_type tron
     Tùy chọn cho phép đặt hàng khi hết tồn kho                      true
     Lấy thông tin cấu hình thiết lập                                lazada
     Bật/Tắt đồng bộ đơn hàng                                        lazada
-    Lấy item id của sản phẩm                                        ${ten_san_pham_tren_san[0]}
+    Lấy item id của sản phẩm trên sàn                               ${lazada_shop}      ${ma_SKU_san_pham_tren_san[0]}
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                ${ma_SKU_san_pham_tren_san}[0]
     Tạo đơn đặt hàng trên sàn Lazada có VoucherSeller               ${ma_SKU_san_pham_tren_san}             pending                             ${voucher_seller}
     Kiểm tra đơn hàng trong danh sách lỗi                           ${ma_dh_kv}
     Tạo phí cho đơn hàng                                            ${ma_dh}
-    Post webhook Lazada                                             ${ma_dh_kv}
     Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san[0]}  ${list_ma_hang_tren_kv[0]}
+    Post webhook Lazada                                             ${ma_dh_kv}
     Đồng bộ lại đơn hàng lỗi                                        ${ma_dh_kv}
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
     Kiểm tra thông tin giảm giá hàng hóa trên đơn hàng đồng bộ lỗi  ${ma_dh}                                ${voucher_seller}
@@ -57,7 +57,7 @@ Kiểm tra đơn vừa có VoucherSeller, vừa có fee_type trong danh sách ig
     Tùy chọn cho phép đặt hàng khi hết tồn kho                      true
     Lấy thông tin cấu hình thiết lập                                lazada
     Bật/Tắt đồng bộ đơn hàng                                        lazada
-    Lấy item id của sản phẩm                                        ${ten_san_pham_tren_san[0]}
+    Lấy item id của sản phẩm trên sàn                               ${lazada_shop}                          ${ma_SKU_san_pham_tren_san[0]}
     Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san[0]}          ${list_ma_hang_tren_kv[0]}
     Tạo đơn đặt hàng trên sàn Lazada có VoucherSeller               ${ma_SKU_san_pham_tren_san}             pending                             ${voucher_seller}
     Post webhook Lazada                                             ${ma_dh_kv}
@@ -75,7 +75,7 @@ Kiểm tra luồng đơn mới + hóa đơn mới đối với các fee_type tro
     Tùy chọn cho phép đặt hàng khi hết tồn kho                      true
     Lấy thông tin cấu hình thiết lập                                lazada
     Bật/Tắt đồng bộ đơn hàng                                        lazada
-    Lấy item id của sản phẩm                                        ${ten_san_pham_tren_san[0]}
+    Lấy item id của sản phẩm trên sàn                               ${lazada_shop}                          ${ma_SKU_san_pham_tren_san[0]}
     Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san[0]}          ${list_ma_hang_tren_kv[0]}
     Tạo đơn đặt hàng trên sàn Lazada có VoucherSeller               ${ma_SKU_san_pham_tren_san}             pending                             ${voucher_seller}
     Post webhook Lazada                                             ${ma_dh_kv}
@@ -91,7 +91,7 @@ Kiểm tra luồng đơn mới + hóa đơn mới đối với các fee_type tro
     Tùy chọn cho phép đặt hàng khi hết tồn kho                      true
     Lấy thông tin cấu hình thiết lập                                lazada
     Bật/Tắt đồng bộ đơn hàng                                        lazada
-    Lấy item id của sản phẩm                                        ${ten_san_pham_tren_san[0]}
+    Lấy item id của sản phẩm trên sàn                               ${lazada_shop}                          ${ma_SKU_san_pham_tren_san[0]}
     Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san[0]}          ${list_ma_hang_tren_kv[0]}
     Tạo đơn đặt hàng trên sàn Lazada có VoucherSeller               ${ma_SKU_san_pham_tren_san}             pending                             ${voucher_seller}
     Post webhook Lazada                                             ${ma_dh_kv}
