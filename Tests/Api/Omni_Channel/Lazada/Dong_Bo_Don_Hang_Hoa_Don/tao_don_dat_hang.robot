@@ -22,7 +22,7 @@ Suite Setup        run keywords     Login qua API
     [Tags]     KOL-1652    lazada    smoke     dev   api    order
     Lấy thông tin cấu hình thiết lập                                lazada
     Bật/Tắt đồng bộ đơn hàng                                        lazada
-    Lấy item id của sản phẩm                                        ${ten_san_pham_tren_san_case1[0]}
+    Lấy item id của sản phẩm trên sàn                               ${lazada_shop}                        ${ma_SKU_san_pham_tren_san_case1[0]}
     Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san_case1[0]}  ${list_ma_hang_tren_kv[0]}
     Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case1}     pending
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
@@ -33,7 +33,7 @@ Suite Setup        run keywords     Login qua API
     Tùy chọn cho phép đặt hàng khi hết tồn kho                      true
     Lấy thông tin cấu hình thiết lập                                lazada
     Bật/Tắt đồng bộ đơn hàng                                        lazada
-    Lấy item id của sản phẩm                                        ${ten_san_pham_tren_san_case1[0]}
+    Lấy item id của sản phẩm trên sàn                               ${lazada_shop}                          ${ma_SKU_san_pham_tren_san_case1[0]}
     Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san_case1[0]}    ${list_ma_hang_tren_kv[0]}
     Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case1}       pending
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
@@ -46,7 +46,7 @@ Suite Setup        run keywords     Login qua API
     Tùy chọn cho phép đặt hàng khi hết tồn kho                      true
     Lấy thông tin cấu hình thiết lập                                lazada
     Bật/Tắt đồng bộ đơn hàng                                        lazada
-    Lấy item id của sản phẩm                                        ${ten_san_pham_tren_san_case1[0]}
+    Lấy item id của sản phẩm trên sàn                               ${lazada_shop}                          ${ma_SKU_san_pham_tren_san_case1[0]}
     Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san_case1[0]}    ${list_ma_hang_tren_kv[0]}
     Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case1}       pending
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
