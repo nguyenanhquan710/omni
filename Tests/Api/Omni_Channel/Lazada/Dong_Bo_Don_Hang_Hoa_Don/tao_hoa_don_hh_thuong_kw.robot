@@ -183,3 +183,15 @@ Kiểm tra đơn hàng không tồn tại trong danh sách đặt hàng
     ${response}    Tìm kiếm đơn hàng trong danh sách đặt hàng      ${ma_dh_kv}
     ${get_total_value}    Get Value From Json    ${response.json()}    $.Total
     should be equal as strings    ${get_total_value}[0]     0
+
+Đặt tên đơn hàng theo mã đơn hàng
+    [Arguments]    ${ma_dh_kv}    ${ten_dh}=ma_dh_kv
+    set test variable   ${${ten_dh}}      ${ma_dh_kv}
+
+Cộng thêm tồn kho theo số lượng khách đặt hàng
+    [Arguments]    ${ma_hh}     ${so_luong_cong_them}
+    ${resp}    Get product kv Info thr API      ${ma_hh}
+    ${khach_dat}    get value from json    ${resp.json()}       $..Data[1].Reserved
+    ${khach_dat}    set variable     ${khach_dat}[0]
+    ${so_luong}  evaluate    ${khach_dat}+${so_luong_cong_them}
+    Thay đổi số lượng tồn kho của sản phẩm      ${ma_hh}    ${so_luong}

@@ -1680,7 +1680,7 @@ Tùy chọn cho phép đặt hàng khi hết tồn kho
     ${json}=                evaluate        json.loads('''${response}''')    json
     set to dictionary       ${json}     AllowOrderWhenOutStock    ${AllowOrderWhenOutStock}
     @{UpdateKeys}    create list
-    append to list      ${UpdateKeys}      AllowOrderWhenOutStock       AllowSellWhenOrderOutStock      SellAllowOrder
+    append to list      ${UpdateKeys}      AllowOrderWhenOutStock       AllowSellWhenOrderOutStock
     ${new_json}    create dictionary
     ...     Key=SellAllowOrder
     ...     Settings=${json}
