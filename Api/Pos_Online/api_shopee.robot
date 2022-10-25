@@ -19,11 +19,41 @@ ${endpoint_get_return_order}                        /api/v1/returns/get
 ${api_omnichannel}                                  https://kvpos.com:57923
 
 *** Keywords ***
+Chờ đến khi đơn hàng xuất hiện trên danh sách lỗi
+    [Arguments]    ${shopee_name}    ${ma_don_hang}
+    wait until keyword succeeds     ${retry}    ${retry_interval}    Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi    ${shopee_name}    ${ma_don_hang}
+
+Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi
+    [Arguments]     ${shopee_name}    ${ma_don_hang}
+    ${channel_id}    ${none}    get shopee channel id and identitykey id thr api     ${shopee_name}
+    ${path}    set variable     /omnichannel/getChannelOrderSyncError?channelIds=${channel_id}&top=20&skip=0&channelType=&orderCode=${ma_don_hang}&otherSearchTerm=&branchIds=&keySearchProduct=
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    Create Session    lolo1    ${api_omnichannel}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Get Request    lolo1    ${path}      headers=${headers}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    # check kq
+    should contain     ${resp1.text}     "Code":"DHSPE_${ma_don_hang}"
+    [Return]     ${resp1}
+
+Lọc hàng hóa theo trạng thái
+    [Documentation]     Đã liên kết thì IsConnected=true, chưa liên kết    IsConnected=false
+    [Arguments]    ${shopee_name}    ${trang_thai_lien_ket}    # ${trang_thai_lien_ket} = true hoặc false
+    ${channel_id}    ${none}    get shopee channel id and identitykey id thr api     ${shopee_name}
+    ${path}    set variable    /omnichannel/getproductbychannelid?ChannelId=${channel_id}&BranchId=${BRANCH_ID}&channelType=${channel_type}
+    ${path}    set variable    /omnichannel/getproductbychannelid?ChannelId=71576&BranchId=2911&channelType=2&%24top=10&%24skip=0&IsConnected=true
+    ${path}    set variable    /omnichannel/getproductbychannelid?ChannelId=71576&BranchId=2911&channelType=2&%24top=10&%24skip=0&IsConnected=false
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    Create Session    lolo1    ${api_omnichannel}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Get Request    lolo1    ${path}      headers=${headers}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+
 Hủy kết nối giữa hh sàn và Kv nếu có
-    [Arguments]     ${sku_hh_san}
-    ${resp}    Lấy thông tin hàng hóa sàn shopee tại KV    ${sku_hh_san}
+    [Arguments]     ${shopee_name}    ${sku_hh_san}
+    ${resp}    Lấy thông tin hàng hóa sàn shopee tại KV    ${shopee_name}    ${sku_hh_san}
     ${check}    run keyword and return status     should contain     ${resp.text}    "KvProductSku":""
-    run keyword if     '${check}'=='False'    Xóa liên kết hàng hóa pos     ${sku_hh_san}
+    run keyword if     '${check}'=='False'    Xóa liên kết hàng hóa pos     ${shopee_name}    ${sku_hh_san}
 
 Liên kết hàng hóa sàn và Kv pos bằng item id
     [Arguments]     ${shopee_name}    ${item_id}     ${ma_hh_kv}
@@ -31,9 +61,8 @@ Liên kết hàng hóa sàn và Kv pos bằng item id
     ${retailer_id}    get retailerid
     ${channel_id}    ${none}    get shopee channel id and identitykey id thr api     ${shopee_name}
     #lấy thông tin hh sàn
-    ${resp}    Lấy thông tin hàng hóa sàn shopee tại KV    ${shopee_name}     ${sku_sp}
-    ${check}    run keyword and return status     should contain     ${resp.text}    "KvProductId":0
-    run keyword if     '${check}'=='False'        Xóa mapping HH Shopee bằng sản phẩm trên sàn    ${shopee_name}    ${sku_sp}
+    ${resp}    Lấy thông tin hàng hóa sàn shopee tại KV    ${shopee_name}     ${item_id}
+    ${sku_sp}    set variable     ${resp.json()['Data'][0]['ItemSku']}
     ${item_name}    set variable     ${resp.json()['Data'][0]['ItemName']}
     ${id_map}    set variable     ${resp.json()['Data'][0]['Id']}
     #get tt hh KV
@@ -54,6 +83,8 @@ Liên kết hàng hóa sàn và Kv pos bằng item id
 
 Xóa liên kết hàng hóa pos
     [Arguments]    ${shopee_name}    ${sku_sp}
+    Lấy thông tin cấu hình thiết lập     shopee
+    Tùy chỉnh đồng bộ mapping hàng hóa     shopee    False
     ${channel_id}    ${none}    get shopee channel id and identitykey id thr api     ${shopee_name}
     # lấy thông tin hh sàn
     ${resp}    Lấy thông tin hàng hóa sàn shopee tại KV    ${shopee_name}     ${sku_sp}
