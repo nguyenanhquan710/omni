@@ -4,6 +4,7 @@ Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 
 Suite Setup       Login qua API
 Test Setup        run keywords      Kiểm tra bảng giá đã được tạo              AutoPricebook
+...                AND              Kiểm tra bảng giá đã được tạo              lazada
 ...                AND              Kiểm tra hàng hóa KV đã được tạo           ${ma_sp_kv}         ${ma_sp_kv}
 *** Variables ***
 ${ma_sku_lazada}              AUTOinventoryCaseLazada
