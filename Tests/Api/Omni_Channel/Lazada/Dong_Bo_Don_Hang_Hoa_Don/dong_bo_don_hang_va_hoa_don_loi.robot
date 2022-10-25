@@ -7,10 +7,10 @@ Suite Setup        run keywords     Login qua API
 ...                AND              Kiểm tra hàng hóa KV đã được tạo           ${ma_sp_KV_lodate[0]}              ${ten_sp_tren_KV_lodate[0]}
 *** Variables ***
 &{trang_thai_dic}                                   1=Chờ xử lý  2=Đang giao hàng  3=Giao thành công    4=Đang chuyển hoàn    5=Đã chuyển hoàn
-@{ten_san_pham_tren_san_case1}                      auto LZD CREATE ODER Bộ mỹ phẩm 04
-@{ma_SKU_san_pham_tren_san_case1}                   BSH
-@{list_ma_hang_tren_kv}                             GHDCB002
-@{list_ten_san_pham_tren_kv}                        auto LZD CREATE ODER Bộ mỹ phẩm 0423
+@{ten_san_pham_tren_san_case1}                      Dầu gội jasdi
+@{ma_SKU_san_pham_tren_san_case1}                   Jasdi01
+@{list_ma_hang_tren_kv}                             LzdOr01
+@{list_ten_san_pham_tren_kv}                        Xà bông jasdi
 @{list_so_luong_san_pham}                           1
 @{list_don_gia_san_pham}                            90000
 @{ten_sp_tren_san_lodate}                           Kem nền 4
@@ -59,20 +59,21 @@ Suite Setup        run keywords     Login qua API
     Lấy thông tin cấu hình thiết lập                                lazada
     Bật/Tắt đồng bộ đơn hàng                                        lazada
     Lấy thông tin cấu hình thiết lập quản lý giao dịch
-    Tùy chọn cho phép đặt hàng khi hết tồn kho                      false
+    Tùy chọn cho phép đặt hàng khi hết tồn kho                      ${false}
     Lấy item id của sản phẩm trên sàn                               ${lazada_shop}      ${ma_SKU_san_pham_tren_san_case1[0]}
     Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san_case1[0]}        ${list_ma_hang_tren_kv[0]}
     Thay đổi số lượng tồn kho của sản phẩm                          ${list_ma_hang_tren_kv[0]}                  0
     Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case1}           pending
     Kiểm tra đơn hàng trong danh sách lỗi                           ${ma_dh_kv}
-    Thay đổi số lượng tồn kho của sản phẩm                          ${list_ma_hang_tren_kv[0]}                  99999
-    Đồng bộ lại đơn hàng lỗi                                        ${ma_dh_kv}
-    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
-    Thay đổi số lượng tồn kho của sản phẩm                          ${list_ma_hang_tren_kv[0]}                  1
+    Đặt tên đơn hàng theo mã đơn hàng                               ${ma_dh_kv}                                 don_hang_1
     Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case1}           pending
     Kiểm tra đơn hàng trong danh sách lỗi                           ${ma_dh_kv}
-    Đồng bộ lại đơn hàng lỗi                                        ${ma_dh_kv}
-    Kiểm tra không đồng bộ thành công đơn hàng lỗi                  ${ma_dh_kv}
+    Đặt tên đơn hàng theo mã đơn hàng                               ${ma_dh_kv}                                 don_hang_2
+    Cộng thêm tồn kho theo số lượng khách đặt hàng                  ${list_ma_hang_tren_kv[0]}                  1
+    Đồng bộ lại đơn hàng lỗi                                        ${don_hang_1}
+    Chờ đến khi đơn hàng tạo thành công                             ${don_hang_1}
+    Đồng bộ lại đơn hàng lỗi                                        ${don_hang_2}
+    Kiểm tra không đồng bộ thành công đơn hàng lỗi                  ${don_hang_2}
 
 [Lazada] Đồng bộ tất cả hoá đơn cho hàng hoá lô date
     [Tags]     	KOL-1702    lazada     system     dev   api    order

@@ -300,14 +300,14 @@ Update status order Lazada
          Append To List     ${data_item}    {"OrderItemId":${list_order_item_id[${index}]},"Sku":"${list_sku[${index}]}","ShippingType":"dropshipping","Status":"${status}","ShipmentProvider":"","ItemPrice":${list_price[${index}]},"OrderId":${get_oder_id}}
     END
     Log     ${data_item}
-    Log     ${data_item}
     ${data_item}    Convert List to String    ${data_item}
-    ${data_str}    Set Variable     {"Order":{"OrderId":${get_oder_id},"OrderNumber":${order_number},"OrderItems":[${data_item}],"AddressBillingId":${get_billing_id},"AddressShippingId":${get_shipping_id},"AddressBilling":{"Id":${get_billing_id},"FirstName":"${ten_kh}","LastName":"","Phone":"${sdt}"},"AddressShipping":{"Id":${get_shipping_id},"FirstName":"${ten_kh}","LastName":"","Address1":"${dia_chi}","Ward":"${phuong_xa}","Region":"${khu_vuc}"},"CreateAt":"${get_cur}","UserId":"lazada4@gmail.com","WarehouseCode":"dropshipping"}}
+    ${data_str}    Set Variable     {"Order":{"OrderId":${get_oder_id},"OrderNumber":"${order_number}","OrderItems":[${data_item}],"AddressBillingId":${get_billing_id},"AddressShippingId":${get_shipping_id},"AddressBilling":{"Id":${get_billing_id},"FirstName":"${ten_kh}","LastName":"","Phone":"${sdt}"},"AddressShipping":{"Id":${get_shipping_id},"FirstName":"${ten_kh}","LastName":"","Address1":"${dia_chi}","Ward":"${phuong_xa}","Region":"${khu_vuc}"},"CreateAt":"${get_cur}","UserId":"lazada4@gmail.com","WarehouseCode":"dropshipping"}}
     Log    ${data_str}
     ${headers}    Create Dictionary    Content-Type=application/json;charset=UTF-8      Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
     Create Session    lolo      ${api_lazada_client}        verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    /Orders   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
+    Log    ${resp.text}
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    204
 

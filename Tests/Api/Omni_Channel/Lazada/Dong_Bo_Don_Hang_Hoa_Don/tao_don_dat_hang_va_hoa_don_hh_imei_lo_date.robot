@@ -31,7 +31,7 @@ Suite Setup        run keywords     Login qua API
     Lấy item id của sản phẩm trên sàn                               ${lazada_shop}                                ${ma_SKU_san_pham_tren_san_case_Imei[0]}
     Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san_case_Imei[0]}      ${list_ma_hang_tren_kv_case_Imei[0]}
     Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case_Imei}         pending
-    Chờ đến khi đơn hàng tạo thành công                             ${ma_hd_kv}
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
     Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case_Imei}         ${list_don_gia_san_pham}            ready_to_ship
     Kiểm tra hóa đơn trong danh sách lỗi                            ${ma_hd_kv}
     Đồng bộ lại hóa đơn imei lỗi                                    ${ma_hd_kv}
