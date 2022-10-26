@@ -1,4 +1,28 @@
+*** Settings ***
+Library      String
 *** Keywords ***
+should not contain regexp matches in string
+    [Documentation]    Kiểm tra regexp truyền vào có bị trống trong đoạn string không
+    [Arguments]      ${text_input}     @{regexp_list}    # ${regexp}    = regular expression
+    ${text_input}    convert to string     ${text_input}
+    FOR    ${i}    IN   @{regexp_list}
+        ${check_list}    get regexp matches     ${text_input}    ${i}
+        log    ${check_list}
+        ${check}    set variable if     ${check_list}     1    0     # check=1 tồn tại regexp     check = 0 regexp không tồn tại
+        should be equal as strings     0    ${check}
+    END
+
+should contain regexp matches in string
+    [Documentation]    Kiểm tra regexp truyền vào có bị trống trong đoạn string không
+    [Arguments]      ${text_input}     @{regexp_list}    # ${regexp}    = regular expression
+    ${text_input}    convert to string     ${text_input}
+    FOR    ${i}    IN   @{regexp_list}
+        ${check_list}    get regexp matches     ${text_input}    ${i}
+        log    ${check_list}
+        ${check}    set variable if     ${check_list}     1    0     # check=1 tồn tại regexp     check = 0 regexp không tồn tại
+        should be equal as strings     1    ${check}
+    END
+
 Should contains
     [Documentation]     cho phép kiểm tra list danh sách có tồn tại trong 1 text hay không
     ...    ex:    CHECK    abcghdk jjfdfl    a    c    b    f    f4    56

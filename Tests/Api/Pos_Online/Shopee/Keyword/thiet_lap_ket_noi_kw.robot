@@ -8,10 +8,28 @@ Library            DateTime
 
 *** Variables ***
 @{list_sku_san_pham}            shopee10002021z
+@{list_sku_san_pham_2}          pos77484tyh
 @{list_so_luong_san_pham}       1
 @{list_gia_san_pham}            80000
-
+${sku_sp_shopee_1}              shopee10002021z
+${sku_sp_shopee_2}              pos77484tyh
+${ma_hh_kv_1}                   shopee10002021zKVgsh
+${ten_hh_kv_1}                  hàng test pos shopee liên kết 1 - 1
+${ma_hh_lodate_1}               shopeePosOL78ED45
+${ten_hh_lodate_1}              POS OL tạo đơn lỗi lodate shopeePosOL78ED45
 *** Keywords ***
+Kiểm tra bộ lọc hàng hóa Tất cả
+    ${resp1}    Lọc hàng hóa theo trạng thái     ${shopee_shop}    all
+    should contain regexp matches in string     ${resp1.text}     "KvProductId":0        KvProductSku":"\\w+"    KvProductSku":""
+
+Kiểm tra bộ lọc hàng hóa Đã liên kết
+    ${resp1}    Lọc hàng hóa theo trạng thái     ${shopee_shop}    true
+    should not contain regexp matches in string     ${resp1.text}    KvProductSku":""     "KvProductId":0
+
+Kiểm tra bộ lọc hàng hóa Chưa liên kết
+    ${resp1}    Lọc hàng hóa theo trạng thái     ${shopee_shop}    false
+    should not contain regexp matches in string     ${resp1.text}     KvProductSku":"\\w+"
+
 Kiểm tra đơn hàng không nằm trong danh sách lỗi
     [Arguments]     ${ma_dh}
     ${stt}    ${resp}    run keyword and ignore error     Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi     ${shopee_Shop}      ${ma_dh}
@@ -34,31 +52,6 @@ Login qua API
     Get BearerToken as suite variable    admin
     ${channel_id}   ${identity_id}    Get shopee channel id and identitykey id thr API      ${shopee_shop}
     set suite variable    ${channel_id}     ${channel_id}
-
-Tạo đơn đặt hàng trên sàn shopee
-    [Arguments]        ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}     #${giam_gia}=0
-    ${info}    create order Shopee     ${shopee_shop}  ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}     # ${giam_gia}
-    ${get_ma_dh_shopee}     get from dictionary    ${info}     ma_dh_shopee
-    ${item_id}              get from dictionary    ${info}     item_id
-    ${ten_kh}               get from dictionary    ${info}     ten_kh
-    ${dien_thoai}           get from dictionary    ${info}     dien_thoai
-    ${dia_chi}              get from dictionary    ${info}     dia_chi
-    ${phuong_xa}            get from dictionary    ${info}     phuong_xa
-    ${ma_dh_kv}   Catenate    DHSPE_${get_ma_dh_shopee}
-    ${ma_kh}      Catenate    KHSPE${get_ma_dh_shopee} - ${ten_kh}
-    ${ma_hd}      catenate    HDSPE_${get_ma_dh_shopee}
-    set test variable   ${ma_dh}        ${get_ma_dh_shopee}
-    set test variable   ${ma_dh_kv}     ${ma_dh_kv}
-    set test variable   ${ma_hd}        ${ma_hd}
-    set test variable   ${get_item_id}  ${item_id}
-    set test variable   ${ma_kh}        ${ma_kh}
-    set test variable   ${ten_kh}       ${ten_kh}
-    set test variable   ${dien_thoai}   ${dien_thoai}
-    set test variable   ${dia_chi}      ${dia_chi}
-    set test variable   ${phuong_xa}    ${phuong_xa}
-    log to console     Check mã đơn hàng ${ma_dh}
-    Tạo thông tin giao hàng                                         ${shopee_shop}     ${ma_dh}
-    Call shopee webhook create order                                ${ma_dh}           READY_TO_SHIP
 
 Tạo đơn đặt hàng sàn shopee có trackingNo trên KV pos
     [Arguments]       ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${order_Status}
