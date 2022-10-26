@@ -86,14 +86,14 @@ ${id_bang_gia_chung}            0
     Bật đồng bộ tồn                                                                     shopee            distribute_multimapping=True
     Kiểm tra hàng hóa KV đã được tạo                                                    shopee10180inven147             đồng bộ tồn shopee bằng xóa HH 78
     Thay đổi tồn của sản phẩm                                                           shopee10180inven147             88
-    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                      inventory10180as                shopee10180inven147
+    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                      posOLkshnd78345                shopee10180inven147
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                      iven47863shopee10180            shopee10180inven147
     Lấy thông tin tồn kho hh KV                                                         shopee10180inven147
     Tính số lượng tồn khi liên kết 1 hh KV và 2 hh sàn                                  ${ton_kho}
     #đảm bảo tồn đã chia đều cho 2 hh liên kết với KV
-    Kiểm tra đồng bộ Tồn trên Shopee với liên kết 1 vs N khi mapping trùng SKU          inventory10180as
+    Kiểm tra đồng bộ Tồn trên Shopee với liên kết 1 vs N khi mapping trùng SKU          posOLkshnd78345
     Kiểm tra đồng bộ Tồn trên Shopee với liên kết 1 vs N khi mapping trùng SKU          iven47863shopee10180
-    Xóa mapping HH Shopee bằng sản phẩm trên sàn                                        ${shopee_shop}                  inventory10180as
+    Xóa mapping HH Shopee bằng sản phẩm trên sàn                                        ${shopee_shop}                  posOLkshnd78345
     Kiểm tra đồng bộ tồn kho trên Shopee thông qua API                                  iven47863shopee10180            88
 
 [Shopee] Kiểm tra đồng bộ tồn kho khi tắt tính năng đồng bộ tồn
