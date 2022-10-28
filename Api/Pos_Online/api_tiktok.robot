@@ -2,6 +2,7 @@
 Resource          ../api_access.robot
 Resource          ../api_shopee.robot
 Resource          api_pos.robot
+Resource          ../api_tiktok.robot
 Library           DateTime
 Library           StringFormat
 Library           ../../Common/Lib/authorize.py
@@ -75,3 +76,95 @@ Xác nhận đơn hàng tiktok chưa xử lý trên posonline
     Log    ${resp.json()}
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    200
+
+Lấy thông tin cấu hình thiết lập tính năng tiktok posonline
+    ${headers}   create dictionary
+    ...     Authorization=${bearertoken}
+    ...     branchid=${BRANCH_ID}
+    ...     retailer=${RETAILER_NAME}
+    ...     accept=application/json
+    create session    API   ${CHANNEL_API}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=    get request     API     /tiktok/${channel_id}    headers=${headers}
+    log     ${response.text}
+    set test variable    ${response}    ${response}
+
+Bật/Tắt đồng bộ đơn hàng tiktok posonline
+    [Documentation]    Note:    sync_order_formula:         0=Hôm nay    -1=Sau khi thiết lập    7=7 ngày qua
+    ...                         sync_order_formula_type:    1=Tạo   2=Tạo hoặc cập nhật
+    [Arguments]    ${san_tmdt}      ${is_sync_onhand}=${True}    ${is_sync_order}=${True}    ${is_sync_price}=${True}
+    ${json}=                evaluate        json.loads('''${response.text}''')    json
+#    ${isSyncOnHand}         get from dictionary   ${json}   IsSyncOnHand
+#    ${isSyncPrice}          get from dictionary   ${json}   IsSyncPrice
+#    set to dictionary       ${json}     SyncOrderFormula    ${sync_order_formula}
+#    set to dictionary       ${json}     IsSyncOrder         ${is_sync_order}
+#    set to dictionary       ${json["OmniChannelSettings"]}     IsAutoSyncBatchExpire    ${auto_sync_batch_expire}
+#    set to dictionary       ${json["OmniChannelSettings"]}     IsApplyAllBatchExpire    ${apply_all_batch_expire}
+#    set to dictionary       ${json["OmniChannelSettings"]}     IsConfirmReturning       ${confirm_returning}
+#    set to dictionary       ${json["OmniChannelSettings"]}     SyncOrderFormulaType     ${sync_order_formula_type}
+#    ${sync_order_schedule}  create dictionary                  IsRunning=${is_sync_order}
+#    run keyword and ignore error    add object to json         ${json}    $..OmniChannelSchedules[?(@.Type==4)]       ${sync_order_schedule}
+    ${new_json}    create dictionary
+    ...     TiktokApp=${json}
+    ...     IsSyncPrice=${is_sync_price}
+    ...     IsSyncOnHand=${is_sync_onhand}
+    ...     IsSyncOrder=${is_sync_order}
+    ...     AuthId=${${san_tmdt}_auth_id_pos}
+    ${headers}   create dictionary
+    ...     Authorization=${bearertoken}
+    ...     branchid=${BRANCH_ID}
+    ...     retailer=${RETAILER_NAME}
+    ...     Content-Type=application/json
+    ${new_json}=      evaluate        json.dumps(${new_json})                 json
+    log     ${new_json}
+    create session    API   ${CHANNEL_API}  verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=    post request     API     /tiktok   data=${new_json}  headers=${headers}
+    log     ${response}
+
+API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok Pos
+    [Documentation]    ADD mapping hàng hóa tại danh sách hàng liên kết
+    [Arguments]         ${input_tiktok}     ${ma_Sku_sp_san}     ${ma_hh_KV}     ${ItemId_1}=no
+    ${get_item_id}     ${get_map_id}     Get map id, item id in Tiktok by product code thr API     ${input_tiktok}    ${ma_Sku_sp_san}
+    ${get_channel_id}   Get tiktok channel id thr API                     ${input_tiktok}
+    ${response}         API GET thông tin hàng hóa trên sàn tiktok        ${input_tiktok}     ${ma_Sku_sp_san}
+    ${ten_sp_tren_san}    get value from json      ${response.json()}    $..Data[?(@.ItemSku=='${ma_Sku_sp_san}')].ItemName
+    ${ItemId}       get value from json            ${response.json()}    $..Data[?(@.ItemSku=='${ma_Sku_sp_san}')].ItemId
+    ${ten_sp_tren_san}    set variable             ${ten_sp_tren_san}[0]
+    ${ItemId_2}      set variable if     ${ItemId}    ${ItemId}[0]     0
+    run keyword if       '${ItemId_2}'=='0'    Fail    Hàng hóa trên sàn có '${ma_Sku_sp_san}' không tồn tại
+    ${ItemId}     set variable if     '${ItemId_1}'!='no'    ${ItemId_1}    ${ItemId_2}
+    ${ParentItemId}       get value from json      ${response.json()}    $..Data[?(@.ItemId=='${ItemId}')].ParentItemId
+    ${ParentItemId}       set variable             ${ParentItemId}[0]
+    ${retailerID}   get retailerid
+    ${kv_pr_id}     get product id     ${ma_hh_KV}
+    ${ten_hh_kv}    ${none}    get product name and price frm api     ${ma_hh_KV}
+    ${body}    catenate    {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://seller-vn.tiktok.com/product/edit/${ParentItemId}","Id":"${get_map_id}","ItemId":"${ItemId}","ItemName":"${ten_sp_tren_san}","ItemSku":"${ma_Sku_sp_san}","ParentItemId":"${ParentItemId}","ChannelType":2,"Type":1,"RetailerId":${retailerID},"RetailerCode":"${RETAILER_NAME}","BranchId":${branch_id},"ChannelId":${get_channel_id},"IsConnected":false,"KvProductId":${kv_pr_id},"KvProductSku":"${ma_hh_KV}","ErrorMessage":"","Status":"UNLIST","isSearch":true,"productSearchParam":"${ma_hh_KV}","KvProductFullName":"${ten_hh_kv}"}}
+    log        ${body}
+    ${headers}   create dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     branchid=${BRANCH_ID}    accept=application/json
+    create session    session1    ${CHANNEL_API}    headers=${headers}    verify=True
+    ${response}        post request      session1     /omnichannel/addproductandmapping    data=${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+
+Xóa mapping hàng hóa trên sàn tiktok Pos
+    [Documentation]     CHÚ Ý SAU kyeword này sẽ tắt tự động mapping hh, vì không tắt mapping hh không xóa được mapping hh nếu trừng SKU
+    ...    để xóa mapping 1-n nên truyền item id của sp thêm vào arguments vì đối với sp trùng sku trên sàn rất khó để xóa đúng sp cần xóa liên kết
+    [Arguments]     ${input_tiktok}     ${ma_Sku_sp_san}    ${item_id}=no    ${auto_mapping_pr}=no
+    run keyword if      '${auto_mapping_pr}'=='no'    Lấy thông tin cấu hình thiết lập                                tiktok
+    run keyword if      '${auto_mapping_pr}'=='no'    Tùy chỉnh đồng bộ mapping hàng hóa                              tiktok              auto_mapping_product=${False}
+    ${get_channel_id}   Get tiktok channel id thr API                     ${input_tiktok}
+    ${resp}    API GET thông tin hàng hóa trên sàn tiktok             ${input_tiktok}      ${ma_Sku_sp_san}    #thay bằng tên HH nếu mapping trùng sku 1- n
+    ${get_product_kv_id}    get value from json     ${resp.json()}    $.Data..KvProductId
+    ${get_item_id_1}    get value from json     ${resp.json()}    $.Data..ItemId
+    ${get_item_id}    set variable if     '${item_id}'!='no'     ${item_id}     ${get_item_id_1}[0]
+    ${data_str}    Set Variable     {"ChannelId":${get_channel_id},"KvProductId":${get_product_kv_id}[0],"ChannelProductId":"${get_item_id}"}
+    Log    ${data_str}
+    ${headers}=    Create Dictionary    branchid=${BRANCH_ID}       retailer=${RETAILER_NAME}     Authorization=${bearertoken}    Content-Type=application/json;    accept=application/json
+    Create Session    lolo    ${CHANNEL_API}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    Post Request    lolo     /omnichannel/deleteProductMapping   data=${data_str}    headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.json()}
+    log    ${resp.status_code}
+    run keyword if      '${auto_mapping_pr}'=='no'    Should Be Equal As Strings    ${resp.status_code}    200
+    ${resp_2}    API GET thông tin hàng hóa trên sàn tiktok             ${input_tiktok}      ${ma_Sku_sp_san}
+    run keyword if     '${auto_mapping_pr}'=='no'     should contain     ${resp_2.text}    KvProductSku":""
+    return from keyword      ${resp}

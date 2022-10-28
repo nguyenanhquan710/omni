@@ -59,6 +59,7 @@ ${tiktok_app_key}           4i6kpg
 ${tiktok_app_secret}        491abd465c7fcbd353af8e077a5810db764662fd
 ${tiktok_bearer_token}      ROW_5zLfPAAAAAD-FkkvC3Jr9hXMshgcbe_I-IRAl5Ycw6BH-rFKn_dTHWGPWi6iIVRHI08SzD_PwbRrLdk8LAvgE1CaBBCWWMiH5zKCrxzbm2RLbLCfc-bOWA
 ${tiktok_api_shop_id}       7494627850020292845
+${tiktok_auth_id_pos}       15629
 
 #Api
 ${XTEAM_TOOL_URL}           https://kvpos.com:53000
