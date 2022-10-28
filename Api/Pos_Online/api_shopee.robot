@@ -18,6 +18,34 @@ ${endpoint_make_return_order}                       /api/v1/returns/make-return-
 ${endpoint_get_return_order}                        /api/v1/returns/get
 
 *** Keywords ***
+Xóa hóa đơn ra khỏi Danh sách hóa đơn lỗi
+    [Arguments]    ${shopee_name}    ${ma_don_hang}
+    ${resp}    Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi     ${shopee_name}      ${ma_don_hang}
+    ${id_don_loi}    set variable     ${resp.json()['Data'][0]['Id']}
+    # delete req
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    Create Session    lolo1    ${CHANNEL_API}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Delete     lolo1    /invoice/errors/${id_don_loi}     headers=${headers}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+
+Chờ đến khi hóa đơn xuất hiện trên danh sách lỗi
+    [Arguments]    ${shopee_name}    ${ma_don_hang}
+    wait until keyword succeeds     ${retry}    ${retry_interval}    Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi   ${shopee_name}    ${ma_don_hang}
+
+Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi
+    [Arguments]     ${shopee_name}    ${ma_don_hang}    #${ma_don_hang}    Chỉ chứa order_sn ví dụ: KOL1666840798443
+    ${channel_id}    ${none}    get shopee channel id and identitykey id thr api     ${shopee_name}
+    ${path}    set variable     /omnichannel/getChannelInvoiceSyncError?channelType=&skip=0&top=20&channelIds=${channel_id}&invoiceCode=${ma_don_hang}&otherSearchTerm=&branchIds=&keySearchProduct=
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    Create Session    lolo1    ${CHANNEL_API}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Get Request    lolo1    ${path}      headers=${headers}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    # check kq
+    should contain     ${resp1.text}     "Code":"HDSPE_${ma_don_hang}"
+    [Return]     ${resp1}
+
 Xóa đơn hàng lỗi ra khỏi Danh sách đơn đặt hàng lỗi
     [Arguments]    ${shopee_name}    ${ma_don_hang}
     ${resp}    Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi     ${shopee_name}      ${ma_don_hang}
@@ -93,7 +121,7 @@ Liên kết hàng hóa sàn và Kv pos bằng item id
     ${check}    should contain     ${resp.text}    "KvProductSku":"${ma_hh_kv}"
 
 Xóa liên kết hàng hóa pos
-    [Arguments]    ${shopee_name}    ${sku_sp}
+    [Arguments]    ${shopee_name}    ${sku_sp}    ${item_id_2}=no
     Lấy thông tin cấu hình thiết lập     shopee
     Tùy chỉnh đồng bộ mapping hàng hóa     shopee    False
     ${channel_id}    ${none}    get shopee channel id and identitykey id thr api     ${shopee_name}
@@ -101,7 +129,8 @@ Xóa liên kết hàng hóa pos
     ${resp}    Lấy thông tin hàng hóa sàn shopee tại KV    ${shopee_name}     ${sku_sp}
     ${kv_pr_id}    set variable     ${resp.json()['Data'][0]['KvProductId']}
     ${ma_hh_kv}    set variable     ${resp.json()['Data'][0]['KvProductSku']}
-    ${item_id}    set variable     ${resp.json()['Data'][0]['ItemId']}
+    ${item_id_1}    set variable     ${resp.json()['Data'][0]['ItemId']}
+    ${item_id}    set variable if     '${item_id_2}'!='no'    ${item_id_2}     ${item_id_1}
     # post req
     ${data}    set variable    {"ChannelId":${channel_id},"KvProductId":${kv_pr_id},"ChannelProductId":"${item_id}"}
     log    ${data}
