@@ -9,7 +9,7 @@ Resource          ../Api/api_thietlap.robot
 
 *** Variables ***
 ${tiktok_host}                                      https://open-api.tiktokglobalshop.com
-${mockapi_tiktok}                                   https://kvpos.com:57822
+#${mockapi_tiktok}                                   https://kvpos.com:57822
 ${endpoint_tiktok_get_product_detail}               /api/products/details
 ${endpoint_tiktok}                                  /tiktoks
 ${endpoint_product_tiktok}                          /omnichannel/getproductbychannelid?ChannelId={0}&BranchId={1}&channelType=5
@@ -24,7 +24,7 @@ Xóa mapping hàng hóa trên sàn tiktok qua danh mục hàng hóa
     ${body}    set variable     {"take":20,"skip":0,"page":1,"pageSize":20,"productIds":[${kv_pr_id}],"skip":0,"top":20}
     ${path}    set variable     /omnichannel/mappingproducts
     ${headers}    create dictionary      Authorization=${bearertoken}    Content-Type=application/json;    retailer=${RETAILER_NAME}    accept=application/json,text/plain,*/*
-    create session    ss1     ${CHANNEL_API}    headers=${headers}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    create session    ss1     ${CHANNEL_API}    headers=${headers}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp}    Post request     ss1     ${path}    data=${body}
     log     ${resp.text}
     Log    ${resp.request.body}
@@ -36,7 +36,7 @@ Xóa mapping hàng hóa trên sàn tiktok qua danh mục hàng hóa
     ${Id_pr_mapping}    set variable if     '${item_id}'!='no'      ${Id_pr_mapping_2}[0]    ${Id_pr_mapping_1}
     ${headers}=    Create Dictionary    branchid=${BRANCH_ID}       retailer=${RETAILER_NAME}     Authorization=${bearertoken}     accept=application/json,text/plain,*/*
     ${body}    set variable     {"ProductMappingId":"${Id_pr_mapping}"}
-    Create Session    lolo    ${CHANNEL_API}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${CHANNEL_API}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Delete Request    lolo     //omnichannel/deleteProductMappingById?ProductMappingId=${Id_pr_mapping}       headers=${headers}    data=${body}
     Log    ${resp.request.body}
     Log    ${resp.text}
@@ -53,7 +53,7 @@ Kiểm tra đồng bộ Tồn trên Tiktok bằng item id
             ${path}          Catenate    ${endpoint_tiktok_get_product_detail}?app_key=${tiktok_app_key}&product_id=${item}&shop_id=${tiktok_api_shop_id}&timestamp=${timestamp}
             ${sign}          Get Signature Tiktok    ${path}    ${tiktok_app_secret}
             ${path}          Catenate    ${path}&sign=${sign}&access_token=${tiktok_bearer_token}
-            Create Session   API    ${tiktok_host}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+            Create Session   API    ${tiktok_host}   verify=False   timeout=${timeout}     max_retries=${max_retries}
             ${response}=     Get Request    API   ${path}
             Log    ${response.text}
             ${ton_tiktok}    Get data from response json   ${response.json()}     $..available_stock
@@ -81,7 +81,7 @@ Thêm liên kết hàng hóa lên sàn Tiktok tại tab liên kết kênh bán
     ${body}    set variable    {"ProductMapping":{"Id":"${id}","ProductKvId":${kv_pr_id},"ProductKvSku":"${ma_hh_kv}","ProductKvFullName":"${kv_pr_name}[0]","RetailerId":${RetailerId},"RetailerCode":"${RETAILER_NAME}","ProductChannelId":"${ItemId}","ParentProductChannelId":"${ParentItemId}","ProductChannelSku":"${sku_hh_san}","ChannelId":${ChannelId},"ProductChannelName":"${ItemName}","ProductChannelType":2}}
     ${path}    set variable     /omnichannel/addproductmapping
     ${headers}    create dictionary      Authorization=${bearertoken}    Content-Type=application/json;    retailer=${RETAILER_NAME}     accept=application/json, text/plain, */*
-    create session    ss1     ${CHANNEL_API}    headers=${headers}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    create session    ss1     ${CHANNEL_API}    headers=${headers}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp}    Post request     ss1     ${path}    data=${body}
     log    ${resp.text}
     Log    ${resp.request.body}
@@ -99,7 +99,7 @@ Kiểm tra đồng bộ Tồn trên Tiktok với liên kết 1 vs N khi mapping 
             ${path}          Catenate    ${endpoint_tiktok_get_product_detail}?app_key=${tiktok_app_key}&product_id=${item}&shop_id=${tiktok_api_shop_id}&timestamp=${timestamp}
             ${sign}          Get Signature Tiktok    ${path}    ${tiktok_app_secret}
             ${path}          Catenate    ${path}&sign=${sign}&access_token=${tiktok_bearer_token}
-            Create Session   API    ${tiktok_host}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+            Create Session   API    ${tiktok_host}   verify=False   timeout=${timeout}     max_retries=${max_retries}
             ${response}=     Get Request    API   ${path}
             Log    ${response.text}
             ${ton_tiktok}    Get data from response json   ${response.json()}     $..available_stock
@@ -125,7 +125,7 @@ Xóa mapping hàng hóa trên sàn tiktok
     ${data_str}    Set Variable     {"ChannelId":${get_channel_id},"KvProductId":${get_product_kv_id}[0],"ChannelProductId":"${get_item_id}"}
     Log    ${data_str}
     ${headers}=    Create Dictionary    branchid=${BRANCH_ID}       retailer=${RETAILER_NAME}     Authorization=${bearertoken}    Content-Type=application/json;    accept=application/json
-    Create Session    lolo    ${CHANNEL_API}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${CHANNEL_API}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo     /omnichannel/deleteProductMapping   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -165,7 +165,7 @@ Delete product mapping Tiktok thr API
     ${data_str}    Set Variable     {"ChannelId":${get_channel_id},"KvProductId":${get_product_id},"ChannelProductId":${get_item_id}}
     Log    ${data_str}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}      Content-Type=application/json;    accept=application/json
-    Create Session    lolo    ${CHANNEL_API}    cookies=${resp.cookies}       verify=True
+    Create Session    lolo    ${CHANNEL_API}    cookies=${resp.cookies}       verify=False
     ${resp}=    Post Request    lolo    ${endpoint_delete_mapping}        data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -196,7 +196,7 @@ API GET thông tin hàng hóa trên sàn tiktok
     ${path1}        catenate    /omnichannel/getproductbychannelid?ChannelId=${get_channel_id}&BranchId=${BRANCH_ID}&channelType=5&%24skip=0
     ${path2}        catenate    /omnichannel/getproductbychannelid?ChannelId=${get_channel_id}&BranchId=${BRANCH_ID}&channelType=5&%24skip=0&ItemSku=${item_sku}
     ${path}    set variable if     '${item_sku}'=='no'    ${path1}    ${path2}
-    Create Session    API      ${CHANNEL_API}     headers=${headers}    verify=True
+    Create Session    API      ${CHANNEL_API}     headers=${headers}    verify=False
     ${response}=      get Request    API      ${path}
     log         ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -222,7 +222,7 @@ API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok
     ${body}    catenate    {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://seller-vn.tiktok.com/product/edit/${ParentItemId}","Id":"${get_map_id}","ItemId":"${ItemId}","ItemName":"${ten_sp_tren_san}","ItemSku":"${ma_Sku_sp_san}","ParentItemId":"${ParentItemId}","ChannelType":2,"Type":1,"RetailerId":${retailerID},"RetailerCode":"${RETAILER_NAME}","BranchId":${branch_id},"ChannelId":${get_channel_id},"IsConnected":false,"KvProductId":${kv_pr_id},"KvProductSku":"${ma_hh_KV}","ErrorMessage":"","Status":"UNLIST","isSearch":true,"productSearchParam":"${ma_hh_KV}","KvProductFullName":"${ten_hh_kv}"}}
     log        ${body}
     ${headers}   create dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     branchid=${BRANCH_ID}    accept=application/json
-    create session    session1    ${CHANNEL_API}    headers=${headers}    verify=True
+    create session    session1    ${CHANNEL_API}    headers=${headers}    verify=False
     ${response}        post request      session1     /omnichannel/addproductandmapping    data=${body}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -235,7 +235,7 @@ Get item information via tiktok api
     ${path}          Catenate    ${endpoint_tiktok_get_product_detail}?app_key=${tiktok_app_key}&product_id=${get_parent_item_id}&shop_id=${tiktok_shop_id}&timestamp=${timestamp}
     ${sign}          Get Signature Tiktok    ${path}    ${tiktok_app_secret}
     ${path}          Catenate    ${path}&sign=${sign}&access_token=${tiktok_bearer_token}
-    Create Session   API    ${tiktok_host}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session   API    ${tiktok_host}   verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}=     Get Request    API   ${path}
     Log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -263,8 +263,8 @@ Tạo đơn đặt hàng tiktok qua API    #order_status = 111
     ${data_str}     set variable     {"order_status": ${order_status}, "buyer_message": "", "buyer_uid": "7494476762061441701", "cancel_order_sla": 1653709017, "delivery_option": "STANDARD", "ext_status": 0, "fulfillment_type": 0, "item_list": [${data_item}],"package_list": [ { "package_id": "1152951557126326949" } ], "payment_info": { "currency": "VND", "original_shipping_fee": 0, "original_total_product_price": 100000, "platform_discount": ${platform_discount}, "seller_discount": 0, "shipping_fee": 0, "shipping_fee_platform_discount": 0, "shipping_fee_seller_discount": ${shipping_fee_seller_discount}, "sub_total": ${sub_total}, "taxes": 0, "total_amount": 100000 }, "payment_method": "${payment_method}", "receiver_address_updated": 0, "recipient_address": { "address_detail": "${dia_chi}", "address_line_list": [], "city": "${khu_vuc}", "district": "${phuong_xa}", "full_address": "${dia_chi}", "name": "${ten_kh}", "phone": "${dien_thoai}", "region": "VN", "region_code": "VN", "state": "${thanh_pho}", "town": "", "zipcode": "" }, "rts_sla": 1652672217, "shipping_provider": "TT Virtual JNT express", "shipping_provider_id": "6617675021119438849", "tracking_number": "111", "tts_sla": 1652845017 }
     log     ${data_str}
     ${get_tiktok_identitykey_id}         Get tiktok identitykey id thr API       ${input_tiktok}
-    ${headers}     Create dictionary     kv-shop-id=${get_tiktok_identitykey_id}         Authorization=${bearertoken}    content-type=application/json;charset=UTF-8    verify=True
-    create session      lolo     ${mockapi_tiktok}      headers=${headers}    verify=true
+    ${headers}     Create dictionary     kv-shop-id=${get_tiktok_identitykey_id}         Authorization=${bearertoken}    content-type=application/json;charset=UTF-8    verify=False
+    create session      lolo     ${mockapi_tiktok}      headers=${headers}    verify=False
     ${resp} =    post request    lolo    /mock/orders     data=${data_str}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -278,7 +278,7 @@ Tạo order settlements cho đơn tiktok
     [Arguments]     ${order_id}    ${input_tiktok}     ${payment_fee}=100   ${platform_commission}=100    ${flat_fee}=100     ${sales_fee}=100    ${affiliate_commission}=100    ${vat}=100   ${shipping_fee_adjustment}=100  ${shipping_fee}=100    ${settlement_amount}=100
     ${body}    set variable     { "order_id" : "${order_id}", "settlement_list" : [ { "product_name" : "", "sett_status" : 4, "settlement_info" : { "affiliate_commission" : "${affiliate_commission}", "currency" : "VND", "payment_fee" : "${payment_fee}", "platform_commission" : "${platform_commission}", "flat_fee": "${flat_fee}", "sales_fee": "${sales_fee}", "platform_promotion" : "0", "refund" : "0", "settlement_amount" : "${settlement_amount}", "settlement_time" : 1651017600, "shipping_fee" : "${shipping_fee}", "shipping_fee_adjustment": "${shipping_fee_adjustment}", "shipping_fee_subsidy" : "0", "user_pay" : "0", "vat" : "${vat}" }, "sku_id" : "0", "sku_name" : "", "unique_key" : 333 } ] }
     ${get_tiktok_identitykey_id}         Get tiktok identitykey id thr API       ${input_tiktok}
-    ${headers}     Create dictionary     kv-shop-id=${get_tiktok_identitykey_id}         Authorization=${bearertoken}    content-type=application/json;charset=UTF-8    verify=True
+    ${headers}     Create dictionary     kv-shop-id=${get_tiktok_identitykey_id}         Authorization=${bearertoken}    content-type=application/json;charset=UTF-8    verify=False
     create session      lolo     ${mockapi_tiktok}      headers=${headers}
     ${resp} =    post request    lolo    /mock/order/settlements     data=${body}
     Log    ${resp.request.body}
@@ -308,8 +308,8 @@ Cập nhật đơn đặt hàng tiktok qua API      #order_status = 112
     ${data_str}     set variable     {"order_id": "${order_id}","order_status": ${order_status}, "buyer_message": "", "buyer_uid": "7494476762061441701", "cancel_order_sla": 1653709017, "delivery_option": "STANDARD", "ext_status": 0, "fulfillment_type": 0, "item_list": [${data_item}],"package_list": [ { "package_id": "1152951557126326949" } ], "payment_info": { "currency": "VND", "original_shipping_fee": 0, "original_total_product_price": 100000, "platform_discount": 0, "seller_discount": 0, "shipping_fee": 0, "shipping_fee_platform_discount": 0, "shipping_fee_seller_discount": 0, "sub_total": 1, "taxes": 0, "total_amount": 100000 }, "payment_method": "CASH_ON_DELIVERY", "receiver_address_updated": 0, "recipient_address": { "address_detail": "${dia_chi}", "address_line_list": [], "city": "${khu_vuc}", "district": "${phuong_xa}", "full_address": "${dia_chi}", "name": "${ten_kh}", "phone": "${dien_thoai}", "region": "VN", "region_code": "VN", "state": "${thanh_pho}", "town": "", "zipcode": "" }, "rts_sla": 1652672217, "shipping_provider": "TT Virtual JNT express", "shipping_provider_id": "6617675021119438849", "tracking_number": "111", "tts_sla": 1652845017 }
     log     ${data_str}
     ${get_tiktok_identitykey_id}         Get tiktok identitykey id thr API       ${input_tiktok}
-    ${headers}     Create dictionary     kv-shop-id=${get_tiktok_identitykey_id}         Authorization=${bearertoken}    content-type=application/json;charset=UTF-8    verify=True
-    create session      lolo     ${mockapi_tiktok}      headers=${headers}    verify=true
+    ${headers}     Create dictionary     kv-shop-id=${get_tiktok_identitykey_id}         Authorization=${bearertoken}    content-type=application/json;charset=UTF-8    verify=False
+    create session      lolo     ${mockapi_tiktok}      headers=${headers}    verify=False
     ${resp} =    post request    lolo    /mock/orders     data=${data_str}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -338,8 +338,8 @@ Cập nhật đơn đặt hàng tiktok qua API với cancel reason     #order_st
     ${data_str}     set variable     {"order_id": "${order_id}","order_status": ${order_status}, "buyer_message": "", "buyer_uid": "7494476762061441701", "cancel_order_sla": 1653709017,"cancel_reason":"${cancel_reason}","cancel_user":"${cancel_user}","delivery_option": "STANDARD", "ext_status": 0, "fulfillment_type": 0, "item_list": [${data_item}],"package_list": [ { "package_id": "1152951557126326949" } ], "payment_info": { "currency": "VND", "original_shipping_fee": 0, "original_total_product_price": 100000, "platform_discount": 0, "seller_discount": 0, "shipping_fee": 0, "shipping_fee_platform_discount": 0, "shipping_fee_seller_discount": 0, "sub_total": 1, "taxes": 0, "total_amount": 100000 }, "payment_method": "CASH_ON_DELIVERY", "receiver_address_updated": 0, "recipient_address": { "address_detail": "${dia_chi}", "address_line_list": [], "city": "${khu_vuc}", "district": "${phuong_xa}", "full_address": "${dia_chi}", "name": "${ten_kh}", "phone": "${dien_thoai}", "region": "VN", "region_code": "VN", "state": "${thanh_pho}", "town": "", "zipcode": "" }, "rts_sla": 1652672217, "shipping_provider": "TT Virtual JNT express", "shipping_provider_id": "6617675021119438849", "tracking_number": "111", "tts_sla": 1652845017 }
     log     ${data_str}
     ${get_tiktok_identitykey_id}         Get tiktok identitykey id thr API       ${input_tiktok}
-    ${headers}     Create dictionary     kv-shop-id=${get_tiktok_identitykey_id}         Authorization=${bearertoken}    content-type=application/json;charset=UTF-8    verify=True
-    create session      lolo     ${mockapi_tiktok}      headers=${headers}    verify=true
+    ${headers}     Create dictionary     kv-shop-id=${get_tiktok_identitykey_id}         Authorization=${bearertoken}    content-type=application/json;charset=UTF-8    verify=False
+    create session      lolo     ${mockapi_tiktok}      headers=${headers}    verify=False
     ${resp} =    post request    lolo    /mock/orders     data=${data_str}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -351,7 +351,7 @@ Call webhook tiktok
     ${timestamp}     get timestamp
     ${get_tiktok_identitykey_id}         Get tiktok identitykey id thr API       ${input_tiktok}
     #${headers}       create directory       Content-Type=application/json
-    create session      lolo      https://kvpos.com:53923          verify=True
+    create session      lolo      https://kvpos.com:53923          verify=False
     ${resp}=    post request      lolo     /api/webhooktiktok      data={ "type": 1, "shop_id": "${get_tiktok_identitykey_id}", "timestamp": ${timestamp}, "data": {"order_id": "${get_order_id}", "order_status": "${order_status}", "update_time":${timestamp}}}
     log    ${resp.status_code}
     Log    ${resp.request.body}
@@ -363,7 +363,7 @@ Tạo - sửa đơn trả hàng hoàn tiền tiktok
     ${data_str}    set variable    { "currency": "IDR", "order_id": ${order_id}, "refund_total": "5000", "return_item_list": [ { "product_images": "", "return_product_id": "", "return_product_name": "", "return_quantity": "", "seller_sku": "", "sku_id": "", "sku_name": "" } ], "return_reason": "Package wasn't received", "return_tracking_id": "E0h1y0j4l1F8G3U6X7p8", "reverse_order_id": "", "reverse_record_list": [ { "additional_image_list": "", "additional_message": "I want to return", "description": "", "reason_text": "Package wasn't received", "update_time": ${time_stam} } ], "reverse_request_time": ${time_stam}, "reverse_status_value": ${reverse_status_value}, "reverse_type": 2, "reverse_update_time": ${time_stam} }
     log     ${data_str}
     ${get_tiktok_identitykey_id}         Get tiktok identitykey id thr API       ${input_tiktok}
-    ${headers}     Create dictionary      kv-shop-id=${get_tiktok_identitykey_id}         Authorization=${bearertoken}      Authorization=${bearertoken}    content-type=application/json;charset=UTF-8    verify=True
+    ${headers}     Create dictionary      kv-shop-id=${get_tiktok_identitykey_id}         Authorization=${bearertoken}      Authorization=${bearertoken}    content-type=application/json;charset=UTF-8    verify=False
     create session      lolo     ${mockapi_tiktok}      headers=${headers}
     ${resp} =    post request    lolo    mock/order/create-update-reverse-order     data=${data_str}
     Log    ${resp.request.body}

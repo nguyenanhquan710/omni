@@ -27,7 +27,7 @@ Tạo hàng hoá thường KV qua API Free line
     ${branch_pr_cost}     Evaluate    (None, '[{${branch_pr_cost}}]')
     ${payload}    Create Dictionary    ListProducts=${data}     BranchForProductCosts=${branch_pr_cost}
     Log    ${payload}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    products/fp    files=${payload}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -40,7 +40,7 @@ Get category ID Free line
     # post to get bearer token
     ${header}    Create Dictionary    Authorization=${bearertoken}
     ${params}    Create Dictionary    format=json
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    RequestsLibrary.Get Request    lolo    /categories    params=${params}    headers=${header}
     Should Be Equal As Strings    ${resp1.status_code}    200
     Log   ${resp1.json()}

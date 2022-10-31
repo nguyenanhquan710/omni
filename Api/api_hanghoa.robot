@@ -20,7 +20,7 @@ Create basic product thr API
     ${data}    Evaluate    (None, '[{${format_data}}]')
     ${payload}    Create Dictionary    ListProducts=${data}
     Log    ${payload}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    ${endpoint_addproduct}    files=${payload}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -84,7 +84,7 @@ Delete product by prodcut id thr API
     [Arguments]    ${product_id}
     [Timeout]    3 minutes
     ${endpoint_delete_prd}    StringFormat.Format String    ${endpoint_delete_product}    ${product_id}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Delete Request    lolo    ${endpoint_delete_prd}
     Log    ${resp1.json()}
     log    ${resp1.status_code}
@@ -118,7 +118,7 @@ Add manufacture product thr API
     ${branch_pr_cost}     Evaluate    (None, '[{${branch_pr_cost}}]')
     ${payload}    Create Dictionary    ListProducts=${data}     BranchForProductCosts=${branch_pr_cost}
     Log    ${payload}
-    Create Session    ali    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    ali    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}    Post Request    ali    /products/addmany    files=${payload}
     Log    ${resp1}
     Log    ${resp1.request.body}
@@ -167,7 +167,7 @@ Update product thr API
     ${payload}    Create Dictionary    Product=${data}    ListUnitPriceBookDetail=${data1}
     Log    ${payload}
     ${header}    Create Dictionary    Authorization=${bearertoken}     retailer=${RETAILER_NAME}   branchid=${branchid}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   headers=${header}   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   headers=${header}   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /products/photo?kvuniqueparam=2020    files=${payload}
     Log    ${resp1.request.body}
     Log    ${resp1.text}

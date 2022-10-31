@@ -31,7 +31,7 @@ Import imei for product
     ...    ${BRANCH_ID}    ${user_id}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /purchaseOrders    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -154,7 +154,7 @@ Delete purchase receipt code
     ${endpoint_phieu_nhap_hang}    StringFormat.Format String    ${endpoint_phieu_nhap_hang}    ${BRANCH_ID}
     ${get_pur_oder_id}    Get data from API    ${endpoint_phieu_nhap_hang}    ${jsonpath_pur_order_id}
     ${endpoint_delete_pnh_by_id}    StringFormat.Format String    ${endpoint_delete_pnh}    ${get_pur_oder_id}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded
     ${resp}=    RequestsLibrary.Delete Request    lolo    ${endpoint_delete_pnh_by_id}    headers=${headers}    allow_redirects=True
     Log    ${resp.request.body}
@@ -196,7 +196,7 @@ Import multi products
     ${data_str}    StringFormat.Format String    {{"PurchaseOrder":{{"PurchaseOrderDetails":[{0}],"UserId":{1},"CompareUserId":{1},"User":{{"id":{1},"username":"admin","givenName":"admin","Id":{1},"UserName":"admin","GivenName":"admin","IsAdmin":true,"IsLimitedByTrans":false,"IsShowSumRow":true,"Theme":""}},"Description":"","Supplier":{{"TotalInvoiced":0,"CompareCode":"NCC0043","CompareName":"NCC TH true milk","ComparePhone":"2321632514","Id":{2},"Name":"NCC TH true milk","Phone":"2321632514","RetailerId":294113,"Code":"NCC0043","CreatedDate":"2019-08-10T15:59:58.9600000+07:00","CreatedBy":{1},"LocationName":"","WardName":"","BranchId":{3},"isDeleted":false,"isActive":true,"SearchNumber":"2321632514","PurchaseOrders":[],"PurchaseReturns":[],"PurchasePayments":[],"SupplierGroupDetails":[],"OrderSuppliers":[]}},"SupplierId":{2},"CompareSupplierId":0,"SubTotal":995000,"Branch":{{"id":{3},"name":"Chi nhánh trung tâm","Id":{3},"Name":"Chi nhánh trung tâm","Address":"Shop test - 1B yết Kiêu","LocationName":"Hà Nội - Quận Hoàn Kiếm","WardName":"","ContactNumber":"","SubContactNumber":""}},"Status":1,"StatusValue":"Phiếu tạm","CompareStatusValue":"Phiếu tạm","Discount":0,"CompareDiscount":0,"DiscountRatio":0,"Id":0,"Account":{{}},"Total":995000,"TotalQuantity":6,"ExpensesOthersTitle":"","ExpensesOthersRtpTitle":"","PurchaseOrderExpensesOthers":[],"PurchaseOrderExpensesOthersRs":[],"PurchaseOrderExpensesOthersRtp":[],"ExReturnSuppliers":0,"ExReturnThirdParty":0,"PaidAmount":0,"PayingAmount":0,"ChangeAmount":-995000,"paymentMethod":"","BalanceDue":995000,"DepositReturn":995000,"OriginTotal":995000,"PricebookDetail":[],"paymentMethodObj":null,"paymentReturnType":0,"BranchId":{3}}},"PurchaseOrderLargeData":null,"Complete":true,"CopyFrom":0,"PricebookDetail":[],"IsFinalizedOS":false}}    ${liststring_prs_importproducts_detail}    ${get_user_id}    ${supplier_id}    ${BRANCH_ID}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /purchaseOrders    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -275,7 +275,7 @@ Add new purchase receipt thr API
     ...    ${actual_cantrancc}    ${get_id_nguoitao}
     Log    ${request_payload}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /purchaseOrders    data=${request_payload}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -340,7 +340,7 @@ Add new purchase receipt no payment thr API
     ...    ${actual_cantrancc}    ${get_id_nguoitao}
     Log    ${request_payload}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /purchaseOrders    data=${request_payload}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -416,7 +416,7 @@ Import multi lot for product
     ...    ${BRANCH_ID}
     Log    ${data_str}
     ${headers1}    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    ali    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    ali    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}    Post Request    ali    /purchaseOrders    data=${data_str}    headers=${headers1}
     sleep    3s
     Log    ${resp3.request.body}

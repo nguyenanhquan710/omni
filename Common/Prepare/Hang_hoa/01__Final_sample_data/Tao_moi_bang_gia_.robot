@@ -63,7 +63,7 @@ Create new pricebook with conditions combined
     ${request_payload}    StringFormat.Format String    {{"PriceBook":{{"Id":0,"Name":"{0}","IsGlobal":false,"IsActive":true,"ForAllUser":false,"ForAllCusGroup":false,"StartDate":"2020-02-26T10:21:52.050Z","EndDate":"2025-02-25T10:21:52.050Z","price":0,"CommodityDisplayType":1,"discountTypes":{{"money":"VND","percent":"%"}},"CalcValueType":"%","CalcValue":0,"CalcZone":true,"CalcPriceType":-999999,"oparationTypes":{{"plus":"+","sub":"-"}},"oparation":"+","TotalPriceBookDetail":0,"UseAutoCreateProducts":false,"UseAutoRound":false,"UseAutoRoundValue":0,"selectedUser":[{1}],"selectedBranch":[{2}],"selectedCustomerGroup":[{3}],"defaultCalcPriceType":-999999,"calcActive":1,"PriceBookCustomerGroups":[{{"CustomerGroupId":{3}}}],"PriceBookUsers":[{{"UserId":{1}}}],"PriceBookBranches":[{{"BranchId":{2}}}]}},"IsUpdateProduct":false}}    ${input_ten_banggia}     ${get_user_id}      ${BRANCH_ID}      ${get_nhom_kh_id}
     log    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /pricebook    data=${request_payload}    headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -78,7 +78,7 @@ Create new pricebook with outlet
     ${request_payload}    StringFormat.Format String    {{"PriceBook":{{"Id":0,"Name":"{0}","IsGlobal":false,"IsActive":true,"ForAllUser":true,"ForAllCusGroup":true,"StartDate":"2020-02-26T09:50:15.212Z","EndDate":"2025-02-25T09:50:15.212Z","price":0,"CommodityDisplayType":1,"discountTypes":{{"money":"VND","percent":"%"}},"CalcValueType":"%","CalcValue":0,"CalcZone":true,"CalcPriceType":-999999,"oparationTypes":{{"plus":"+","sub":"-"}},"oparation":"+","TotalPriceBookDetail":0,"UseAutoCreateProducts":false,"UseAutoRound":false,"UseAutoRoundValue":0,"selectedUser":[],"selectedBranch":[{1}],"selectedCustomerGroup":[],"defaultCalcPriceType":-999999,"calcActive":1,"PriceBookCustomerGroups":[],"PriceBookUsers":[],"PriceBookBranches":[{{"BranchId":{1}}}]}},"IsUpdateProduct":false}}    ${input_ten_banggia}     ${BRANCH_ID}
     log    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /pricebook    data=${request_payload}    headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -94,7 +94,7 @@ Create new pricebook with creator
     ${request_payload}    StringFormat.Format String    {{"PriceBook":{{"Id":0,"Name":"{0}","IsGlobal":true,"IsActive":true,"ForAllUser":false,"ForAllCusGroup":true,"StartDate":"2020-02-26T10:06:52.993Z","EndDate":"2025-02-25T10:06:52.993Z","price":0,"CommodityDisplayType":1,"discountTypes":{{"money":"VND","percent":"%"}},"CalcValueType":"%","CalcValue":0,"CalcZone":true,"CalcPriceType":-999999,"oparationTypes":{{"plus":"+","sub":"-"}},"oparation":"+","TotalPriceBookDetail":0,"UseAutoCreateProducts":false,"UseAutoRound":false,"UseAutoRoundValue":0,"selectedUser":[{1}],"selectedBranch":[],"selectedCustomerGroup":[],"defaultCalcPriceType":-999999,"calcActive":1,"PriceBookCustomerGroups":[],"PriceBookUsers":[{{"UserId":{1}}}],"PriceBookBranches":[]}},"IsUpdateProduct":false}}    ${input_ten_banggia}     ${get_user_id}
     log    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /pricebook    data=${request_payload}    headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -110,7 +110,7 @@ Create new pricebook with customer group
     ${request_payload}    StringFormat.Format String    {{"PriceBook":{{"Id":0,"Name":"{0}","IsGlobal":true,"IsActive":true,"ForAllUser":true,"ForAllCusGroup":false,"StartDate":"2020-02-26T10:10:53.308Z","EndDate":"2025-02-25T10:10:53.308Z","price":0,"CommodityDisplayType":1,"discountTypes":{{"money":"VND","percent":"%"}},"CalcValueType":"%","CalcValue":0,"CalcZone":true,"CalcPriceType":-999999,"oparationTypes":{{"plus":"+","sub":"-"}},"oparation":"+","TotalPriceBookDetail":0,"UseAutoCreateProducts":false,"UseAutoRound":false,"UseAutoRoundValue":0,"selectedUser":[],"selectedBranch":[],"selectedCustomerGroup":[{1}],"defaultCalcPriceType":-999999,"calcActive":1,"PriceBookCustomerGroups":[{{"CustomerGroupId":{1}}}],"PriceBookUsers":[],"PriceBookBranches":[]}},"IsUpdateProduct":false}}    ${input_ten_banggia}      ${get_nhom_kh_id}
     log    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /pricebook    data=${request_payload}    headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}

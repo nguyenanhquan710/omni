@@ -20,7 +20,7 @@ Get thông tin hàng hóa bán chạy nhất theo số thứ tự
     ${i}    set variable     ${stt_cua_hh}
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
     ${headers}     Create Dictionary    Content-Type=application/json    Retailer=${Retailer}    Authorization=${bearer}
-    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}    get request    session1    /fp/products/sync?BranchId=${BranchId}
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -41,7 +41,7 @@ Get ID nhóm hàng theo tên
     [Arguments]     ${ten_nhom_hang}
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
     ${headers}     Create Dictionary    Content-Type=application/json    Retailer=${Retailer}    Authorization=${bearer}
-    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}    get request    session1    /fp/categories
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -58,7 +58,7 @@ Tạo hàng hóa trên app
     ${body}     set variable   {"Product": {"AllowsSale":true,"BasePrice":${gia_ban},"CategoryId":${CategoryId},"Code":"${ma_hh}","Cost":${gia_von}.0,"Description":"","HasVariants":false,"Id":0,"IsBatchExpireControl":false,"IsLotSerialControl":false,"IsMedicineProduct":false,"IsRewardPoint":true,"IsTimeType":false,"IsTopping":false,"MaxQuantity":9.99999999E8,"MinQuantity":0.0,"Name":"${ten_hh}","OnHand":${ton_kho}.0,"ProductAttributes":[],"ProductType":2,"RewardPoint":0,"TradeMarkName":"","Weight":0.0}}
     log    ${body}
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    content-type=application/json; charset=utf-8
-    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}    post request    session1    /fp/products    data=${body}
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -82,7 +82,7 @@ Tạo hàng hóa đơn vị tính + phân loại trên app
     ${body}     set variable    { "Product": { "AllowsSale": true, "BasePrice": ${gia_ban}, "CategoryId": ${CategoryId}, "Code": "", "ConversionValue": 1, "Cost": ${gia_von}, "Description": "", "HasVariants": true, "Id": 0, "IsActive": true, "IsDeleted": false, "IsFavorite": false, "IsRewardPoint": false, "MasterProductId": 0, "MasterUnitId": 0, "Name": "${ten_hh}", "OnHand": ${ton_kho}, "OrderTemplate": "", "ProductAttributes": [ { "AttributeId": 1001111389, "Name": "MÀU", "ProductId": 0, "Value": "đỏ" } ], "ProductGroup": 0, "ProductType": 0, "ProductUnits": [ { "BasePrice": ${base_price_prd_unit}, "Code": "", "ConversionValue": 10, "Unit": "thùng" } ], "Reserved": 0, "Unit": "gói", "Weight": 0 } }
     log    ${body}
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    content-type=application/json; charset=utf-8
-    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True       max_retries=${max_retries}
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=False       max_retries=${max_retries}
     ${response}    post request    session1    /fp/products    data=${body}
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -100,7 +100,7 @@ Xóa hàng hóa trên app
     [Arguments]    ${id_hh}
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}
-    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}    DELETE REQUEST    session1    /fp/products/${id_hh}
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -115,7 +115,7 @@ Chọn hàng hóa trên sàn TMDT để liên kết hàng hóa KV
     ${body}    Catenate    {"ProductMapping": {"ChannelId": 399649, "ParentProductChannelId": "14234788610", "ProductChannelId": "14234788610", "ProductChannelName": "AUTOPriceSync1", "ProductChannelSku": "", "ProductChannelType": 2, "ProductKvFullName": "auto create hh ${ten_hh}", "ProductKvId": ${id_hh}, "ProductKvSku": "${ma_hh}", "RetailerCode": "${Retailer}", "RetailerId": ${RetailerId}}}
     log     ${body}
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json   accept=application/json
-    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}    POST REQUEST    session1    ${endpoint_addproductmapping}        data=${body}
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -126,7 +126,7 @@ Liên kết hàng hóa
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
     ${body}    Catenate    {"productIds":[${id_hh}]}
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
-    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}    POST REQUEST    session1    ${endpoint_mappingproducts}      data=${body}
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -140,7 +140,7 @@ Chỉnh sửa lại HH đã tạo
     ${body}    set variable    {"Product":{"AllowsSale":true,"BasePrice":${gia_ban},"CategoryId":${CategoryId},"Code":"${ma_hh}","Cost":${gia_von}.0,"Description":"${Description}","HasVariants":false,"Id":${id_hh},"IsBatchExpireControl":false,"IsLotSerialControl":false,"IsMedicineProduct":false,"IsRewardPoint":true,"IsTimeType":false,"IsTopping":false,"MaxQuantity":9.99999999E8,"MinQuantity":0.0,"Name":"${ten_hh}","OnHand":${ton_kho}.0,"ProductAttributes":[],"ProductType":2,"RewardPoint":0,"TradeMarkName":"","Weight":0.0}}
     log    ${body}
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    content-type=application/json; charset=utf-8
-    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}    post request    session1    /fp/products    data=${body}
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -152,7 +152,7 @@ Tạo nhóm hàng
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
     ${body}    Catenate    {"Category": {"Name": "${ten_nhom_hang}"}}
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
-    Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=False    max_retries=${max_retries}
     ${response}    POST REQUEST    session1    /fp/categories    data=${body}
     log    ${response.json()}
     log    ${response.text}
@@ -175,7 +175,7 @@ Get thông tin hàng hóa trên app
     [Arguments]    ${id_hang_hoa}    ${detail}=no
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
-    Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=False    max_retries=${max_retries}
     ${response}    GET REQUEST    session1    /fp/products/${id_hang_hoa}
     log    ${response.json()}
     log    ${response.text}

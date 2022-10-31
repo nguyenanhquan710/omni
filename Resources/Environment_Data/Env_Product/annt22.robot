@@ -1,6 +1,6 @@
 *** Variables ***
 ${browser}                  headlesschrome
-${web_url}                  https://autotmdt01.kvpos.com:59923/man/#/
+${web_url}                  https://annt22.kiotonline.shop:9921/man/#
 ${retry}                    10
 ${retry_interval}           15s
 ${timeout}                  30
@@ -8,7 +8,7 @@ ${max_retries}              3
 
 #KV
 ${account}                  admin
-${password}                 123
+${password}                 1
 
 #Shopee Shop
 #${ban_hang_shopee}          https://banhang.test-stable.shopee.vn/
@@ -60,17 +60,25 @@ ${tiktok_app_secret}        491abd465c7fcbd353af8e077a5810db764662fd
 ${tiktok_bearer_token}      ROW_5zLfPAAAAAD-FkkvC3Jr9hXMshgcbe_I-IRAl5Ycw6BH-rFKn_dTHWGPWi6iIVRHI08SzD_PwbRrLdk8LAvgE1CaBBCWWMiH5zKCrxzbm2RLbLCfc-bOWA
 ${tiktok_api_shop_id}       7494627850020292845
 
+#Tool
+${endpoint_shopee_tool}     https://shopee-tool-dev.kiotonline.shop
+${endpoint_webhook_tool}    https://webhook-dev.kiotonline.shop
+${api_lazada_client}        https://lzdtiki-tool-dev.kiotonline.shop
+${mockapi_tiki}             https://lzdtiki-tool-dev.kiotonline.shop
+${sendo_mock_api}           https://sendo-tool-dev.kiotonline.shop
+${mockapi_tiktok}           https://tiktok-tool-dev.kiotonline.shop
+
 #Api
 ${XTEAM_TOOL_URL}           https://kvpos.com:53000
-${API_URL}                  https://autotmdt01.kvpos.com:59923/api
-${CHANNEL_API}              https://kvpos.com:57923
-${BRANCH_ID}                2911
+${API_URL}                  https://api-dev.kiotonline.shop/api
+${CHANNEL_API}              https://omni-channel-api-dev.kiotonline.shop
+${BRANCH_ID}                9
 ${LATESTBRANCH}             LatestBranch_384313_140323
-${URL}                      https://autotmdt01.kvpos.com:59923
+${URL}                      https://api-dev.kiotonline.shop
 ${USER_ADMIN}               admin
 ${USER_ND}                  admin
-${USER_PASSWORD}            123
-${RETAILER_NAME}            autotmdt01
+${USER_PASSWORD}            1
+${RETAILER_NAME}            annt22
 ${SALE_API_URL}             https://autotmdt01.kvpos.com:59923/api
 ${PROMO_API}                https://kvpos.com:3209/api
 ${WARRANTY_API}             https://kvpos.com:53310/api

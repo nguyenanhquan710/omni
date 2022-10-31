@@ -777,7 +777,7 @@ Delete customer
     ${data_str}    StringFormat.Format String    {{"Ids":[{0}]}}    ${customer_id}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    ${endpoint_delete_customer}    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -792,7 +792,7 @@ Delete customer by Customer Code
         ${data_str}    StringFormat.Format String    {{"Ids":[{0}]}}    ${customer_id}
         log    ${data_str}
         ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-        Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+        Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
         ${resp3}=    Post Request    lolo    ${endpoint_delete_customer}    data=${data_str}    headers=${headers1}
         Log    ${resp3.request.body}
         Log    ${resp3.json()}
