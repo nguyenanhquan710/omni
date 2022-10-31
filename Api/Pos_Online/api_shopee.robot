@@ -170,7 +170,7 @@ Liên kết hàng hóa sàn và Kv pos 1 -1
     Should Be Equal As Strings    ${resp1.status_code}    200
     #check kq:
     ${resp}    Lấy thông tin hàng hóa sàn shopee tại KV    ${shopee_name}     ${sku_sp}
-    ${check}    should contain     ${resp.text}    "KvProductSku":"${ma_hh_kv}"
+    should contain     ${resp.text}    "KvProductSku":"${ma_hh_kv}"
 
 Lấy thông tin hàng hóa sàn shopee tại KV
     [Arguments]     ${shopee_name}    ${sku_sp}

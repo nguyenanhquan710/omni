@@ -20,14 +20,15 @@ ${ten_hh_lodate_1}              POS OL tạo đơn lỗi lodate shopeePosOL78ED4
 ${ma_hh_imei_1}                 shopeeIMEIpos748249hr7
 ${ten_hh_imei_1}                POS OL tạo đơn lỗi IMEI shopeeIMEIpos748249hr7
 *** Keywords ***
-Kiểm tra hàng hóa đã mapping đúng sản phẩm
-    [Arguments]    ${ma_sku_shopee}    ${ma_sku_shopee}     ${ma_hh_kv}
-    ${resp}    API GET thông tin hàng hóa trên sàn Shopee     ${shopee_shop}    ${ma_sku_shopee}
+Kiểm tra hàng hóa đã mapping đúng sản phẩm qua item id
+    [Documentation]     Dành cho mapping hh 1- N
+    [Arguments]      ${item_id}     ${ma_hh_kv}
+    ${resp}    API GET thông tin hàng hóa trên sàn Shopee     ${shopee_shop}    ${item_id}
     ${check_1}    run keyword and return status     should contain     ${resp.text}    "KvProductSku":"${ma_hh_kv}"
+    run keyword if    '${check_1}'=='False'     run keyword and ignore error      Hủy kết nối giữa hh sàn và Kv nếu có      ${shopee_shop}    ${item_id}
+    ${resp}    API GET thông tin hàng hóa trên sàn Shopee     ${shopee_shop}    ${item_id}
     ${check_2}    run keyword and return status     should contain     ${resp.text}    "KvProductSku":""
-    run keyword if    '${check_2}'=='True'    Liên kết hàng hóa sàn và Kv pos 1 -1     ${shopee_shop}      ${sku_sp_shopee_1}    19557157161
-    ...    ELSE IF     '${check_1}'=='True'     log    OK
-    ...    ELSE       Hủy kết nối giữa hh sàn và Kv nếu có      ${shopee_shop}    ${ma_sku_shopee}    ${ma_hh_kv}
+    run keyword if    '${check_2}'=='True'    Liên kết hàng hóa sàn và Kv pos bằng item id     ${shopee_shop}      ${item_id}     ${ma_hh_kv}
 
 Thay đổi tồn cho sản phẩm KV
     [Arguments]    ${ma_hh_kv}
