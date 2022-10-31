@@ -167,8 +167,11 @@ Kiểm tra thao tác bật "Xác nhận vận đơn chuyển hoàn" khi thao tá
 Kiểm tra đồng bộ tồn kho + giá bán hàng hóa khi thiết lập trên màn hình Pos
     [Documentation]     Màn hình Pos Online => Thiết lập => kênh bán Shopee  => Bật đồng bộ tồn kho với CT= tồn kho - đặt hàng    2: Bật đồng bộ giá bán =  bảng giá chung
     ...    2: Liên kết hàng hóa     3: Kiểm tra đồng bộ tồn , giá lên sàn
-
-
-rretueoop
-#    Lấy thông tin cấu hình thiết lập                        shopee
-#    Bật đồng bộ tồn                                         shopee                  distribute_multimapping=true
+    Lấy thông tin cấu hình thiết lập quản lý giao dịch
+    Tùy chọn cho phép đặt hàng khi hết tồn kho              false
+    Kiểm tra hàng hóa KV đã được tạo                        POShhkoTON87w8      hh tạo đơn hàng khi không đủ tồn pos-api 1
+    update product thr api                                  pro     POShhkoTON87w8    none     none      0
+    Hủy kết nối giữa hh sàn và Kv nếu có                    ${shopee_shop}      ${sku_sp_shopee_2}
+    Liên kết hàng hóa sàn và Kv pos 1 -1                    ${shopee_shop}      ${sku_sp_shopee_2}     POShhkoTON87w8
+    Tạo đơn đặt hàng trên sàn shopee                        ${list_sku_san_pham_2}         ${list_so_luong_san_pham}      ${list_gia_san_pham}      READY_TO_SHIP
+    Kiểm tra danh sách đơn hàng lỗi                         ${shopee_Shop}      ${ma_dh}
