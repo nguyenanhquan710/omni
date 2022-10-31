@@ -48,10 +48,10 @@ Suite Setup        Login qua API
     [Documentation]     1. Tắt Tự động liên kết các mặt hàng, nếu trùng Mã hàng - SKU    2. Trên sàn có 3 hàng SKU giống nhau là abc123 và chưa có liên kết nào
     ...     3. Tại DMHH KV: Tạo hàng có mã: abc123    =>    Mã hàng abc123 KV KHÔNG tự động liên kết với 3 sản phẩm có SKU abc123 trên sàn
     [Tags]     KOL-11141    tiktok      system    live    dev       api     mapping
+    [Setup]     run keyword and ignore error                        Delete product thr API      ${ma_hh_kv}
     Lấy thông tin cấu hình thiết lập                                tiktok
     Tùy chỉnh đồng bộ mapping hàng hóa                              tiktok     auto_mapping_product=${False}
     Tạo biến hàng hóa cho sp trùng sku và sp KV                     tiktokmap1N8789          tiktokmap1N8789     11158titok maping hh 1 - N khi xóa lk DMHH
-    Delete product thr API                                          ${ma_hh_kv}
     Lấy Item ID của sản phẩm                                        ${sku_hh_san}
     Kiểm tra và hủy liên kết hh đối với sp trên sàn                 ${sku_hh_san}
     Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_kv}         ${ten_hh_kv}
