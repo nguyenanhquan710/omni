@@ -1490,7 +1490,7 @@ Bật đồng bộ giá
     ...     Authorization=${bearertoken}
     ...     branchid=${BRANCH_ID}
     ...     retailer=${RETAILER_NAME}
-    ...     Content-Type=application/json
+    ...     Content-Type=application/json     Accept=text/plain, */*
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
     log     ${new_json}
     create session    API   ${CHANNEL_API}  verify=True   timeout=${timeout}     max_retries=${max_retries}
@@ -1515,7 +1515,7 @@ Tắt đồng bộ giá
     ...     Authorization=${bearertoken}
     ...     branchid=${BRANCH_ID}
     ...     retailer=${RETAILER_NAME}
-    ...     Content-Type=application/json
+    ...     Content-Type=application/json      Accept=text/plain, */*
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
     log     ${new_json}
     create session    API    ${CHANNEL_API}    verify=True   timeout=${timeout}     max_retries=${max_retries}
@@ -1546,7 +1546,7 @@ Bật đồng bộ tồn
     ...     Authorization=${bearertoken}
     ...     branchid=${BRANCH_ID}
     ...     retailer=${RETAILER_NAME}
-    ...     Content-Type=application/json
+    ...     Content-Type=application/json     Accept=text/plain, */*
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
     log     ${new_json}
     create session    API     ${CHANNEL_API}      verify=True   timeout=${timeout}     max_retries=${max_retries}
@@ -1571,7 +1571,7 @@ Tắt đồng bộ tồn
     ...     Authorization=${bearertoken}
     ...     branchid=${BRANCH_ID}
     ...     retailer=${RETAILER_NAME}
-    ...     Content-Type=application/json
+    ...     Content-Type=application/json     Accept=text/plain, */*
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
     log     ${new_json}
     create session    API     ${CHANNEL_API}     verify=True   timeout=${timeout}     max_retries=${max_retries}
@@ -1603,7 +1603,7 @@ Bật/Tắt đồng bộ đơn hàng
     ...     Authorization=${bearertoken}
     ...     branchid=${BRANCH_ID}
     ...     retailer=${RETAILER_NAME}
-    ...     Content-Type=application/json
+    ...     Content-Type=application/json     Accept=application/json, text/plain, */*
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
     log     ${new_json}
     create session    API     ${CHANNEL_API}    verify=True   timeout=${timeout}     max_retries=${max_retries}
@@ -1627,7 +1627,7 @@ Tùy chỉnh đồng bộ mapping hàng hóa
     ...     Authorization=${bearertoken}
     ...     branchid=${BRANCH_ID}
     ...     retailer=${RETAILER_NAME}
-    ...     Content-Type=application/json
+    ...     Content-Type=application/json     Accept=text/plain, */*
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
     log     ${new_json}
     create session    API     ${CHANNEL_API}    verify=True   timeout=${timeout}     max_retries=${max_retries}
@@ -1652,7 +1652,7 @@ Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi
     ...     Authorization=${bearertoken}
     ...     branchid=${BRANCH_ID}
     ...     retailer=${RETAILER_NAME}
-    ...     Content-Type=application/json
+    ...     Content-Type=application/json     accept=text/plain, */*
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
     log     ${new_json}
     create session    API     ${CHANNEL_API}     verify=True   timeout=${timeout}     max_retries=${max_retries}
@@ -1663,8 +1663,8 @@ Lấy thông tin cấu hình thiết lập quản lý giao dịch
     ${headers}   create dictionary
     ...     Authorization=${bearertoken}
     ...     branchid=${BRANCH_ID}
-    ...     retailer=${RETAILER_NAME}
-    create session    API     ${CHANNEL_API}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ...     retailer=${RETAILER_NAME}    Accept=application/json, text/plain, */*
+    create session    API     ${API_URL}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    get request     API     /retailers/retailsession    headers=${headers}
     log     ${response.text}
     ${response}    Get Value From Json    ${response.json()}    $.kvSettings
@@ -1689,10 +1689,10 @@ Tùy chọn cho phép đặt hàng khi hết tồn kho
     ...     Authorization=${bearertoken}
     ...     branchid=${BRANCH_ID}
     ...     retailer=${RETAILER_NAME}
-    ...     Content-Type=application/json
+    ...     Content-Type=application/json     Accept=text/plain, */*
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
     log     ${new_json}
-    create session    API     ${CHANNEL_API}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    create session    API     ${API_URL}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /setting/pos   data=${new_json}  headers=${headers}
 
 Bật Bán hàng, Chuyển hàng, Trả hàng nhập, Sản xuất, Xuất hủy khi hết tồn kho

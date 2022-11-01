@@ -144,7 +144,7 @@ Kiểm tra thao tác bật "Xác nhận vận đơn chuyển hoàn" khi thao tá
             ...    3: Kiểm tra trạng thái hóa đơn / vận đơn  của đơn hàng "" =>>   1: Đơn hàng đồng bộ trạng thái hóa đơn/ vận đơn : đang xử lý / đang chuyển hoàn
             ...     Màn hình ds kết nối Omni : Kết nối Shopee hiển thị Bật "" xác nhận vận đơn chuyển hoàn "" "
     [Tags]
-     Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}     ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
+    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}     ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
     #
     Update trạng thái hóa đơn                                       ${ma_dh}           READY_TO_SHIP
