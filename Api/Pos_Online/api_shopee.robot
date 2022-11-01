@@ -64,7 +64,7 @@ Chờ đến khi đơn hàng xuất hiện trên danh sách lỗi
 Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi
     [Arguments]     ${shopee_name}    ${ma_don_hang}
     ${channel_id}    ${none}    get shopee channel id and identitykey id thr api     ${shopee_name}
-    ${path}    set variable     /omnichannel/getChannelOrderSyncError?channelIds=${channel_id}&top=20&skip=0&channelType=&orderCode=${ma_don_hang}&otherSearchTerm=&branchIds=&keySearchProduct=
+    ${path}    set variable     /omnichannel/getChannelOrderSyncError?channelIds=&top=20&skip=0&channelType=&orderCode=${ma_don_hang}&otherSearchTerm=&branchIds=&keySearchProduct=
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
     Create Session    lolo1    ${CHANNEL_API}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Get Request    lolo1    ${path}      headers=${headers}
@@ -177,7 +177,7 @@ Lấy thông tin hàng hóa sàn shopee tại KV
     ${channel_id}    ${none}    get shopee channel id and identitykey id thr api     ${shopee_name}
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}
     Create Session    lolo1    ${CHANNEL_API}     verify=True   timeout=${timeout}     max_retries=${max_retries}
-    ${resp1}=    Get Request    lolo1    /omnichannel/getproductbychannelid?ChannelId=${channel_id}&BranchId=${BRANCH_ID}&channelType=2&%24top=10&%24skip=0&ItemSku=${sku_sp}      headers=${headers}
+    ${resp1}=    Get Request    lolo1    /omnichannel/getproductbychannelid?ChannelId=${channel_id}&BranchId=${BRANCH_ID}&channelType=2&$top=10&$skip=0&ItemSku=${sku_sp}     headers=${headers}
     Log    ${resp1.text}
     Should Be Equal As Strings    ${resp1.status_code}    200
     [Return]     ${resp1}

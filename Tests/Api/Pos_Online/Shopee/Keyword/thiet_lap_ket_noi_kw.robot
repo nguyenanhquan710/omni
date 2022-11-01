@@ -4,6 +4,7 @@ Resource           ../../../../../Api/Pos_Online/api_shopee.robot
 Resource           ../../../../../Api/Pos_Online/api_pos.robot
 Resource           ../../../../../Api/api_shopee.robot
 Resource           ../../../../../Api/api_dathang.robot
+Resource           ../../../../../Api/api_nha_cung_cap.robot
 Library            DateTime
 
 *** Variables ***
@@ -20,6 +21,29 @@ ${ten_hh_lodate_1}              POS OL tạo đơn lỗi lodate shopeePosOL78ED4
 ${ma_hh_imei_1}                 shopeeIMEIpos748249hr7
 ${ten_hh_imei_1}                POS OL tạo đơn lỗi IMEI shopeeIMEIpos748249hr7
 *** Keywords ***
+Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API
+    [Arguments]     ${sku_sp}      ${gia_moi}
+    ${retry}    evaluate    ${retry}+1
+    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ giá theo thiết lập giá       ${sku_sp}      ${gia_moi}
+
+Kiểm tra đồng bộ giá theo thiết lập giá
+    [Arguments]     ${sku_sp}      ${gia_moi}
+    Lấy thông tin hàng hóa sàn shopee     ${sku_sp}
+    ${response}     Get item information via shopee api     ${item_id}
+    log     ${response.json()['item']['price']}
+    should be equal as numbers   ${response.json()['item']['price']}     ${gia_moi}
+
+Kiểm tra đồng bộ tồn kho trên Shopee thông qua API
+    [Arguments]     ${sku_sp}    ${ton}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ tồn kho trên Shopee    ${sku_sp}    ${ton}
+
+Kiểm tra đồng bộ tồn kho trên Shopee
+    [Arguments]     ${sku_sp}    ${ton}
+    Lấy thông tin hàng hóa sàn shopee     ${sku_sp}
+    ${response}     Get item information via shopee api     ${item_id}
+    Log    ${response.json()['item']['stock']}
+    should be equal as numbers    ${response.json()['item']['stock']}   ${ton}
+
 Kiểm tra hàng hóa đã mapping đúng sản phẩm qua item id
     [Documentation]     Dành cho mapping hh 1- N
     [Arguments]      ${item_id}     ${ma_hh_kv}
@@ -34,6 +58,12 @@ Thay đổi tồn cho sản phẩm KV
     [Arguments]    ${ma_hh_kv}
     ${ton_kho}     generate random string      3     123456789
     update product thr api                                  pro     ${ma_hh_kv}    none     none      ${ton_kho}
+    set test variable     ${ton_kho}       ${ton_kho}
+
+Thay đổi giá cho sản phẩm KV
+    [Arguments]    ${ma_hh_kv}
+    ${gia_ban}     generate random string      2     456789
+    update product thr api                                  pro     ${ma_hh_kv}    none     ${gia_ban}      none
     set test variable     ${ton_kho}       ${ton_kho}
 
 Lấy thông tin tồn kho hh KV
@@ -92,6 +122,10 @@ Kiểm tra bộ lọc hàng hóa Đã liên kết
 Kiểm tra bộ lọc hàng hóa Chưa liên kết
     ${resp1}    Lọc hàng hóa theo trạng thái     ${shopee_shop}    false
     should not contain regexp matches in string     ${resp1.text}     KvProductSku":"\\w+"
+
+Chờ đến khi đơn hàng ra khỏi danh sách lỗi
+    [Arguments]     ${ma_dh}
+    wait until keyword succeeds     ${retry}x    ${retry_interval}    Kiểm tra đơn hàng không nằm trong danh sách lỗi    ${ma_dh}
 
 Kiểm tra đơn hàng không nằm trong danh sách lỗi
     [Arguments]     ${ma_dh}
@@ -157,3 +191,12 @@ Tạo đơn đặt hàng trên sàn shopee
 Kiểm tra đơn hàng trong DS đã xử lý
     [Arguments]     ${order_sn}
     wait until keyword succeeds     ${retry}x    ${retry_interval}   Tìm đơn đặt hàng theo tab       ${order_sn}        processed
+
+Tạo đơn đặt hàng trên sàn shopee để tạo hóa đơn lỗi
+    [Arguments]        ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}
+    ${info}    create order Shopee     ${shopee_shop}  ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}
+    ${get_ma_dh_shopee}     get from dictionary    ${info}     ma_dh_shopee
+    set test variable   ${ma_dh}        ${get_ma_dh_shopee}
+    log to console     Check mã đơn hàng ${ma_dh}
+    Tạo thông tin giao hàng                                         ${shopee_shop}     ${ma_dh}
+    Call shopee webhook create order                                ${ma_dh}           READY_TO_SHIP
