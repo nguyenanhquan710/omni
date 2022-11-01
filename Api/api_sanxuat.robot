@@ -22,7 +22,7 @@ Delete manufacturing thr API
     [Arguments]    ${input_ma_phieu}
     ${get_id_phieu}   Get manufacturing id thr API    ${input_ma_phieu}
     ${endpoint_delete_psx}    StringFormat.Format String    ${endpoint_delete_phiue_sx}    ${get_id_phieu}    ${input_ma_phieu}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded
     ${resp}=    Delete Request    lolo    ${endpoint_delete_psx}    headers=${headers}    allow_redirects=True
     Log    ${resp.request.body}
@@ -37,7 +37,7 @@ Add manufacturing thr API
     ${payload}    StringFormat.Format String    {{"Manufacturing":{{"Id":0,"Code":"{0}","Description":"","Quantity":{1},"Product":{{"__type":"<>f__AnonymousType205`14[[System.Int64, mscorlib],[System.String, mscorlib],[System.String, mscorlib],[System.Decimal, mscorlib],[System.Double, mscorlib],[System.Decimal, mscorlib],[System.Decimal, mscorlib],[System.Nullable`1[[System.Int64, mscorlib]], mscorlib],[System.Double, mscorlib],[System.Boolean, mscorlib],[System.Nullable`1[[System.Byte, mscorlib]], mscorlib],[System.Nullable`1[[System.Int32, mscorlib]], mscorlib],[System.Nullable`1[[System.Boolean, mscorlib]], mscorlib],[System.Nullable`1[[System.Int32, mscorlib]], mscorlib]], KiotViet.Web.Api","Id":{2},"Name":"abc","Code":"SPSX01","BasePrice":50000,"OnHand":100,"Cost":416684.22,"LatestPurchasePrice":0,"Reserved":0,"IsLotSerialControl":false,"ProductType":2,"ProductFormulaHistoryId":"","IsBatchExpireControl":false,"IsWarranty":0}},"Status":1,"ProductId":{2},"ProductCode":"SPSX01","ProductFormulaHistoryId":""}}}}    ${ma_phieu}   ${input_so_luong}     ${get_pr_id}
     log    ${payload}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8      accept=application/json, text/plain, */*
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    ${endpoint_phieu_sx}    data=${payload}    headers=${headers1}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}

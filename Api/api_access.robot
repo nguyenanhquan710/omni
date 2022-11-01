@@ -125,7 +125,7 @@ Get BearerToken from API
     Run Keyword If    '${account}'=='admin'    Set Global Variable    \${USER_NAME}    ${USER_ADMIN}      ELSE      Set Global Variable    \${USER_NAME}    ${USER_ND}
     ${credential}=    Create Dictionary    UserName=${USER_NAME}    Password=${USER_PASSWORD}
     ${headers1}=    Create Dictionary    Content-Type=application/json    Retailer=${RETAILER_NAME}
-    Create Session    ali    ${URL}    headers=${headers1}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    ali    ${URL}    headers=${headers1}       timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    ali    /api/auth/salelogin    data=${credential}
     Log    ${resp.text}
     Log    ${resp.json()}
@@ -148,7 +148,7 @@ Get BearerToken as suite variable
 Lấy bearer token khi login
     ${data}         Catenate    {"model":{"UserName":"${USER_ADMIN}","Password":"${USER_PASSWORD}","LatestBranchId":${BRANCH_ID}},"IsManageSide":true,"FingerPrintKey":"c703ff02ce837f9352ad02c321c14f3a_Chrome_Desktop_Máy "}
     ${headers}      Create Dictionary    content-type=application/json;charset=utf-8   retailer=${RETAILER_NAME}   BranchId=${BRANCH_ID}
-    Create Session    api  ${API_URL}  verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    api  ${API_URL}  verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}     Post Request   api  /api/account/login?quan-ly=true    data=${data}     headers=${headers}
     Log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -166,7 +166,7 @@ Get BearerToken by URS and account from API
     # post to get bearer token
     ${credential}=    Create Dictionary    UserName=${input_username}    Password=${input_password}
     ${headers1}=    Create Dictionary    Content-Type=application/json        Retailer=${input_tengianhang}
-    Create Session    ali    ${input_url}    headers=${headers1}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    ali    ${input_url}    headers=${headers1}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    ali    /api/auth/salelogin    data=${credential}
     Should Be Equal As Strings    ${resp1.status_code}    200
     Log    ${resp1.json()}
@@ -185,7 +185,7 @@ Get BearerToken by Admin from API
     # post to get bearer token
     ${credential}=    Create Dictionary    UserName=${USER_ADMIN}    Password=${USER_PASSWORD}
     ${headers1}=    Create Dictionary    Content-Type=application/json
-    Create Session    ali    ${URL}    headers=${headers1}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    ali    ${URL}    headers=${headers1}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    ali    /api/auth/salelogin    data=${credential}
     Should Be Equal As Strings    ${resp.status_code}    200
     Log    ${resp.json()}
@@ -203,7 +203,7 @@ Get BearerToken with other user
     [Arguments]     ${input_username}     ${input_password}
     ${credential}=    Create Dictionary    UserName=${input_username}    Password=${input_password}
     ${headers1}=    Create Dictionary    Content-Type=application/json
-    Create Session    ali    ${URL}    headers=${headers1}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    ali    ${URL}    headers=${headers1}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    ali    /api/auth/salelogin    data=${credential}
     Should Be Equal As Strings    ${resp.status_code}    200
     Log    ${resp.json()}
@@ -220,7 +220,7 @@ Access page by auth credentials login
         [Arguments]        ${URL}      ${USER_NAME}       ${USER_PASSWORD}
         ${credential}=    Create Dictionary    UserName=${USER_NAME}    Password=${USER_PASSWORD}
         ${headers1}=    Create Dictionary    Content-Type=application/json
-        Create Session    ali    ${URL}    headers=${headers1}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+        Create Session    ali    ${URL}    headers=${headers1}    verify=False   timeout=${timeout}     max_retries=${max_retries}
         ${resp}=    Post Request    ali    /api/auth/credentials    data=${credential}
         Should Be Equal As Strings    ${resp.status_code}    200
         Log    ${resp.json()}
@@ -236,7 +236,7 @@ Get raw data from API
     # post to get bearer token
     ${header}    Create Dictionary    Authorization=${bearertoken}
     ${params}    Create Dictionary    format=json
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    RequestsLibrary.Get Request    lolo    ${END_POINT}    params=${params}    headers=${header}
     #Log    ${resp1.request.body}
     #Log    ${resp1.json()}
@@ -341,7 +341,7 @@ Get Request and validate status code
     # post to get bearer token
     ${header}    Create Dictionary    Authorization=${bearertoken}    Retailer=${RETAILER_NAME}    Branchid=${BRANCH_ID}    accept=application/json
     ${params}    Create Dictionary    format=json
-    Create Session    lolo    ${URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    RequestsLibrary.Get Request    lolo    ${END_POINT}    params=${params}    headers=${header}
     Log    ${resp1.request.body}
     Log    ${resp1.text}
@@ -354,7 +354,7 @@ Get Request and validate status code By other url
     # post to get bearer token
     ${header}    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8    Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}     accept=application/json, text/plain, */*
     ${params}    Create Dictionary    format=json
-    Create Session    lala    ${API_SEC_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lala    ${API_SEC_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    RequestsLibrary.Get Request    lala    ${END_POINT}    params=${params}    headers=${header}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -380,7 +380,7 @@ Get Request from API by BranchID and validate status code
     ${result_lastestbranch}     StringFormat.Format String        LatestBranch_{0}_{1}     ${get_retailer_id}      ${get_user_id}
     ${cookies_by_br}    Create Dictionary    ss-id=${ss-id}    ss-pid=${ss-pid}    ss-tok=${ss-tok}     ${result_lastestbranch}=${branchid_bybranch}    #ss-opt=${ss-opt}
     log    ${cookies_by_br}
-    Create Session    lolo    ${API_URL}    cookies=${cookies_by_br}        verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${cookies_by_br}        verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    RequestsLibrary.Get Request    lolo    ${END_POINT}    params=${params}
     Log    ${resp1.request.body}
     Log    ${resp1.text}
@@ -401,7 +401,7 @@ Get Request and validate status code By other url and branchid
     # post to get bearer token
     ${header}    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8    Retailer=Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
     ${params}    Create Dictionary    format=json
-    Create Session    lala    ${API_SEC_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lala    ${API_SEC_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    RequestsLibrary.Get Request    lala    ${END_POINT}    params=${params}    headers=${header}
     Log    ${resp1.request.body}
     Log    ${resp1.text}
@@ -427,7 +427,7 @@ Get Request from API by BranchID and UserNameID
     ${result_lastestbranch}     StringFormat.Format String        LatestBranch_{0}_{1}     ${get_retailer_id}      ${get_user_id}
     ${cookies_by_br}    Create Dictionary    ss-id=${ss-id}    ss-opt=${ss-opt}    ss-pid=${ss-pid}    ss-tok=${ss-tok}     ${result_lastestbranch}=${branchid_bybranch}
     log    ${cookies_by_br}
-    Create Session    lolo    ${API_URL}    cookies=${cookies_by_br}        verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${cookies_by_br}        verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    RequestsLibrary.Get Request    lolo    ${END_POINT}    params=${params}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -450,7 +450,7 @@ Get Request and validate status code - not cookies by other url
     # post to get bearer token
     ${header}    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8     branchid=${BRANCH_ID}     retailer=${RETAILER_NAME}
     ${params}    Create Dictionary    format=json
-    Create Session    lala    ${API_SEC_URL}        verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lala    ${API_SEC_URL}        verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    RequestsLibrary.Get Request    lala    ${END_POINT}    params=${params}    headers=${header}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -494,7 +494,7 @@ Post request and return body frm shipping api
     [Timeout]    5 minutes
     FOR    ${time}    IN RANGE    1
         ${params}    Create Dictionary    ORDER_NUMBER=${ma_vandon}    client_code=${ma_dtgh}
-        Create Session    lolo    https://shipping.kiotapi.com/api      verify=True   timeout=${timeout}     max_retries=${max_retries}
+        Create Session    lolo    https://shipping.kiotapi.com/api      verify=False   timeout=${timeout}     max_retries=${max_retries}
         ${resp1}=    Post    lolo    ${END_POINT}
         Log    ${resp1.request.body}
         Log    ${resp1.json()}
@@ -518,7 +518,7 @@ Lấy access token của sàn
     ${params}    Create Dictionary    shopId=${${ten_san_tmdt}_api_shop_id}
     run keyword if    '${ten_san_tmdt}'=='tiktok'  Set To Dictionary   ${params}     retailerId=${retailer_id}
     log    ${params}
-    Create Session    lolo    ${XTEAM_TOOL_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${XTEAM_TOOL_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    RequestsLibrary.Get Request    lolo    /access-token    params=${params}    headers=${header}
     Log    ${resp1.text}
     log    ${resp1.status_code}

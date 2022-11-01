@@ -13,7 +13,7 @@ Delete Transform code
     ${jsonpath_transformid}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_transformcode}
     ${get_transform_id}    Get data from API    ${endpoint_pch_list}    ${jsonpath_transformid}
     ${endpoint_delete_pch_by_id}    StringFormat.Format String    ${endpoint_delete_pch}    ${input_transformcode}    ${get_transform_id}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded
     ${resp}=    RequestsLibrary.Delete Request    lolo    ${endpoint_delete_pch_by_id}    headers=${headers}    allow_redirects=True
     Log    ${resp.request.body}
@@ -27,7 +27,7 @@ Delete Transform code with other user
     ${jsonpath_transformid}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_transformcode}
     ${get_transform_id}    Get data from API    ${endpoint_pch_list}    ${jsonpath_transformid}
     ${endpoint_delete_pch_by_id}    StringFormat.Format String    ${endpoint_delete_pch}    ${input_transformcode}    ${get_transform_id}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${headers}=    Create Dictionary    Authorization=${get_bearertoken}    Content-Type=application/x-www-form-urlencoded
     ${resp}=    RequestsLibrary.Delete Request    lolo    ${endpoint_delete_pch_by_id}    headers=${headers}    allow_redirects=True
     Log    ${resp.request.body}
@@ -38,7 +38,7 @@ Delete Transform code with other user
 Post request to create transform
     [Arguments]    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=UTF-8    Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    Zone=${env}
-    Create Session    kiotvietapi    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    kiotvietapi    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    kiotvietapi   /transfers    data=${request_payload}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -122,7 +122,7 @@ Add new transform with other user
     ${request_payload}    StringFormat.Format String    {{"Transfer":{{"Id":0,"Code":"{0}","TransferDetails":[{1}],"FromBranchId":{2},"FromBranch":{{"id":{2},"name":"Chi nhánh trung tâm","Id":{2},"Name":"Chi nhánh trung tâm","Address":"Hòa An","LocationName":"Đà Nẵng - Quận Cẩm Lệ","WardName":"","ContactNumber":"","SubContactNumber":""}},"ToBranchId":{3},"ToBranch":{{"Id":{3},"Name":"Nhánh A","Type":0,"Address":"12 Cầu Giấy","Province":"Hà Nội ","District":"Quận Hà Đông","ContactNumber":"456789","IsActive":true,"RetailerId":{4},"CreatedBy":{5},"LimitAccess":false,"LocationName":"Hà Nội - Quận Hà Đông","WardName":"Phường Biên Giang","isAcceptBookClosing":false,"GmbStatus":1,"Orders":[],"Transfers1":[],"DamageItems":[],"SurchargeBranches":[],"AdrApplications":[],"Customers":[],"Suppliers":[],"ExpensesOtherBranches":[],"OrderSuppliers":[],"WarrantyBranchGroups":[],"BranchTakingAddresses":[],"Patients":[],"Clinics":[],"Doctors":[],"DoctorQualifications":[],"DoctorSpecialities":[],"Prescriptions":[],"PayslipPayments":[],"PayslipPaymentAllocations":[],"IdOld":0,"TotalUser":3,"CompareBranchName":"Nhánh A","StatusGmbValue":"Chưa đăng ký","TimeSheetBranchSettingWorkingDays":[0,1,2,3,4,5,6],"IsTimeSheetException":false}},"Status":2,"CompareStatus":1,"StatusValue":"Phiếu tạm","CreatedBy":{5},"User":{{"id":{5},"username":"le.dv","givenName":"Đặng Văn Lê","Id":{5},"UserName":"le.dv","GivenName":"Đặng Văn Lê","IsAdmin":false,"IsLimitedByTrans":false,"IsShowSumRow":true,"Theme":""}},"Description":"","ReceivedDescription":"","TotalSendQuantity":1,"TotalReceiveQuantity":1,"Price":0,"TransferType":0}},"TransferLargeData":null,"CopyFrom":""}}    ${ma_phieuchuyen}   ${liststring_prs_tranform_detail}    ${get_branch_id_chuyen}    ${get_branch_id_nhan}     ${get_id_nguoitao}    ${get_id_nguoiban}
     Log    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${get_bearertoken}    Content-Type=application/json;charset=UTF-8    Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    Zone=${env}
-    Create Session    kiotvietapi    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    kiotvietapi    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    kiotvietapi   /transfers    data=${request_payload}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}

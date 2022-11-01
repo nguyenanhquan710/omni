@@ -46,7 +46,7 @@ Click Thanh toán với đối tác giao hàng cho hóa đơn shopee
     ${body}    catenate     {"DeliveryPayments":[{"DeliveryInfoId":${DeliveryInfoId},"InvoiceId":${id_hd},"PartnerDeliveryId":${PartnerDeliveryId},"BranchId":${BRANCH_ID},"Fee":${Fee},"CodPrice":${CodPrice},"Method":"Cash","AccountId":0}],"IsCompleteInvoice":true,"CheckType":0,"IgnoreRunBg":true}
     ${path}          catenate      /clientdelivery/makePaymentDeliveryFeeAndCOD
     log    ${path}
-    Create Session    API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    API    ${API_URL}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}=     Post Request    API    ${path}    data=${body}
     log    ${response.text}
     should contain      ${response.text}    Thanh toán thành công hóa đơn HDSPE_${ma_dh}
@@ -452,7 +452,7 @@ Delete invoice by invoice code
     ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
     ${get_id_hd}    Get data from API    ${endpoint_hoadon_by_branch}    ${jsonpath_id_hd}
     ${endpoint_delete_hd}    StringFormat.Format String    ${endpoint_delete_hd}    ${get_id_hd}    ${invoice_code}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded
     ${resp}=    RequestsLibrary.Delete Request    lolo    ${endpoint_delete_hd}    headers=${headers}    allow_redirects=True
     Log    ${resp.request.body}
@@ -477,7 +477,7 @@ Delete invoice by invoice code and other branch
     ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    ${get_branch_id}
     ${get_id_hd}    Get data from API    ${endpoint_hoadon_by_branch}    ${jsonpath_id_hd}
     ${endpoint_delete_hd}    StringFormat.Format String    ${endpoint_delete_hd}    ${get_id_hd}    ${invoice_code}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded
     ${resp}=    RequestsLibrary.Delete Request    lolo    ${endpoint_delete_hd}    headers=${headers}    allow_redirects=True
     Log    ${resp.request.body}
@@ -774,7 +774,7 @@ Get invoice id
     ${path}          catenate      /invoices/list?format=json&Includes=BranchName&Includes=Branch&Includes=DeliveryInfoes&Includes=DeliveryPackages&Includes=Customer&Includes=Payments&Includes=SoldBy&Includes=User&Includes=InvoiceOrderSurcharges&Includes=Order&ForSummaryRow=true&Includes=SaleChannel&Includes=Returns&Includes=InvoiceMedicine&Includes=PriceBook&UsingTotalApi=true&UsingStoreProcedure=false&%24inlinecount=allpages&CustomerKey=&UserNameKey=&CreateUserName=&SerialKey=&BatchExpireKey=&DescriptionProductKey=&DeliveryCode=&ExpectedDeliveryFilterType=alltime&OrderCode=&FiltersForOrm=%7B%22Code%22%3A%22{}%22%2C%22Description%22%3A%22%22%2C%22DescriptionProduct%22%3A%22%22%2C%22BranchIds%22%3A%5B${BRANCH_ID}%5D%2C%22PriceBookIds%22%3A%5B%5D%2C%22FromDate%22%3Anull%2C%22ToDate%22%3Anull%2C%22TimeRange%22%3A%22month%22%2C%22InvoiceStatus%22%3A%5B%223%22%2C%221%22%2C%225%22%2C%222%22%5D%2C%22UsingCod%22%3A%5B%5D%2C%22TableIds%22%3A%5B%5D%2C%22SalechannelIds%22%3A%5B%5D%2C%22StartDeliveryDate%22%3Anull%2C%22EndDeliveryDate%22%3Anull%2C%22UsingPrescription%22%3A2%2C%22Prescription%22%3A%22%22%2C%22Patient%22%3A%22%22%2C%22Diagnosis%22%3A%22%22%7D&%24top=15&%24filter=(substringof(%27{}%27%2CCode)+and+PurchaseDate+eq+%27month%27+and+(Status+eq+3+or+Status+eq+1+or+Status+eq+5+or+Status+eq+2))
     ${path}    replace string using regexp        ${path}     {}     ${invoice_code}
     log    ${path}
-    Create Session    API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    API    ${API_URL}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}=     Post Request    API    ${path}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -789,7 +789,7 @@ Lấy thông tin hóa đơn
     ${id_hd}    Get invoice id     ${ma_hd}
     ${path}          catenate      /invoices/${id_hd}?Includes=TotalQuantity%2COrder%2CUser%2CSoldBy%2CReturn%2CPayments%2CCustomer%2CPriceBook%2CInvoicePromotions%2CInvoiceOrderSurcharges%2CInvoiceWarranties%2CDeliveryPayments
     log    ${path}
-    Create Session    API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    API    ${API_URL}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}=     Get Request    API    ${path}
     log    ${response.text}
     [Return]     ${response}
@@ -1161,7 +1161,7 @@ Post list invoice by invoice code thr API
     ${filter}   Set Variable      (substringof('${invoice_code}',Code) and BranchId eq ${BRANCH_ID} and PurchaseDate eq 'month' and (Status eq 3 or Status eq 1))
     ${payload}    Create Dictionary     $top=10         FiltersForOrm=${filter_for_orm}     $filter=${filter}
     Log    ${payload}
-    Create Session    ali    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    ali    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
     Create Session    lolo    ${API_URL}      cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    ${endpoint_list_invoice}    data=${payload}    headers=${headers}
@@ -1200,7 +1200,7 @@ Lấy danh sách hóa đơn lỗi
     [Arguments]    ${ma_hd_kv}=${EMPTY}
     ${invoice_filter}     set variable if    '${ma_hd_kv}'!='${EMPTY}'    &invoiceCode=${ma_hd_kv}      ${EMPTY}
     ${headers}          Create Dictionary    Authorization=${bearertoken}     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    accept=application/json
-    Create Session      API    ${CHANNEL_API}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session      API    ${CHANNEL_API}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}=        Get Request    API    /omnichannel/getChannelInvoiceSyncError?channelType=&skip=0&top=20&invoiceCode=${ma_hd_kv}&otherSearchTerm=&branchIds=&keySearchProduct=
     Log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -1211,7 +1211,7 @@ Lấy danh sách hóa đơn lỗi
     ${invoice_json}    Chọn số lượng lô cho hóa đơn   ${ma_hd_kv}  ${so_luong}
     ${new_json}    Catenate    {"channelId":"${channel_id}","Invoice":${invoice_json}}
     ${headers}     Create Dictionary    Authorization=${bearertoken}   Content-type=application/json  Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    accept=application/json
-    Create Session    API    ${CHANNEL_API}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    API    ${CHANNEL_API}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}=     Post Request    API    /omnichannel/reSyncInvoiceChannelError    data=${new_json}    headers=${headers}
     Log    ${response.request.body}
     Log    ${response.text}
@@ -1223,7 +1223,7 @@ Lấy danh sách hóa đơn lỗi
     ${new_json}    catenate    {"Type": "2","Invoices":${sync_hd_json}}
     log    ${new_json}
     ${headers}     Create Dictionary    Authorization=${bearertoken}   Content-type=application/json  Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    accept=application/json
-    Create Session    API    ${CHANNEL_API}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    API    ${CHANNEL_API}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}=     Post Request    API    /omnichannel/reSyncChannelError    data=${new_json}    headers=${headers}
     Log    ${response.request.body}
     Log    ${response.text}
@@ -1266,7 +1266,7 @@ Sửa feejson trong hóa đơn lỗi
     ${invoice_json}    Chọn 1 imei cho hóa đơn   ${ma_hd_kv}
     ${new_json}    Catenate    {"channelId":"${channel_id}","Invoice":${invoice_json}}
     ${headers}     Create Dictionary    Authorization=${bearertoken}   Content-type=application/json  Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    accept=application/json
-    Create Session    API    ${CHANNEL_API}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    API    ${CHANNEL_API}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}=     Post Request    API    /omnichannel/reSyncInvoiceChannelError    data=${new_json}    headers=${headers}
     Log    ${response.request.body}
     Log    ${response.text}

@@ -8,7 +8,7 @@ ${max_retries}              3
 
 #KV
 ${account}                  admin
-${password}                 123456
+${password}                 123
 
 #Shopee Shop
 ${ban_hang_shopee}          https://banhang.shopee.vn/
@@ -64,7 +64,7 @@ ${LATESTBRANCH}             LatestBranch_1139555_1310980
 ${URL}                      https://testz14.kiotviet.vn
 ${USER_ADMIN}               admin
 ${USER_ND}                  admin
-${USER_PASSWORD}            123456
+${USER_PASSWORD}            123
 ${RETAILER_NAME}            testz14
 ${SALE_API_URL}             https://sale.kiotapi.com/api
 ${PROMO_API}                https://kvpos.com:3209/api

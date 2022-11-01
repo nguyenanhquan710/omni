@@ -547,7 +547,7 @@ Delete order frm Order code
     ${jsonpath_id_dh}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
     ${get_id_dh}    Get data from API    ${endpoint_order}    ${jsonpath_id_dh}
     ${endpoint_delete_dh}    StringFormat.Format String    ${endpoint_delete_dh}    ${get_id_dh}    ${input_ma_dh}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded
     ${resp}=    RequestsLibrary.Delete Request    lolo    ${endpoint_delete_dh}    headers=${headers}    allow_redirects=True
     Log    ${resp.request.body}
@@ -559,7 +559,7 @@ Lấy ID đơn hàng trên MH hoá đơn API
     [Arguments]     ${input_ma_dh}
     ${endpoint_get_id_don_hang_mhhd_1}     replace string using regexp      ${endpoint_get_id_don_hang_mhhd}    {}    ${input_ma_dh}
     ${jsonpath_id_dh}    StringFormat.Format String    Data[?(@.Code=='${input_ma_dh}')].Id   ${input_ma_dh}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded
     ${resp}=    RequestsLibrary.post request       lolo    ${endpoint_get_id_don_hang_mhhd_1}    headers=${headers}    allow_redirects=True
     Log    ${resp.request.body}
@@ -574,7 +574,7 @@ Xoá đơn hàng trên trang hoá đơn qua API
     [Arguments]    ${input_ma_dh}
     ${jsonpath_id_dh}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
     ${get_id_dh}    Lấy ID đơn hàng trên MH hoá đơn API    ${input_ma_dh}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded
     ${resp}=    RequestsLibrary.Delete Request    lolo    /api/invoices/${get_id_dh}?IsVoidPayment=false&CompareCode=${input_ma_dh}    headers=${headers}    allow_redirects=True
     Log    ${resp.request.body}
@@ -586,7 +586,7 @@ Post request to create order and return code
     [Arguments]    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=UTF-8    Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
     Log    ${headers}
-    Create Session    lolo    ${SALE_API_URL}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${SALE_API_URL}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    /orders    data=${request_payload}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -600,7 +600,7 @@ Post request to create order with other branch
     ${get_id_branch}    Convert To String    ${get_id_branch}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=UTF-8    Retailer=${RETAILER_NAME}    BranchId=${get_id_branch}
     Log    ${headers}
-    Create Session    lolo    ${SALE_API_URL}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${SALE_API_URL}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    /orders    data=${request_payload}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -612,7 +612,7 @@ Post request to create order
     [Arguments]    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=UTF-8    Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
     Log    ${headers}
-    Create Session    lolo    ${SALE_API_URL}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${SALE_API_URL}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    /orders    data=${request_payload}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}

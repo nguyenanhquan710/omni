@@ -1,8 +1,8 @@
 *** Variables ***
 ${browser}                  headlesschrome
 ${web_url}                  https://autotmdt01.kvpos.com:59923/man/#/
-${retry}                    4
-${retry_interval}           25s
+${retry}                    10
+${retry_interval}           15s
 ${timeout}                  30
 ${max_retries}              3
 
@@ -59,6 +59,14 @@ ${tiktok_app_key}           4i6kpg
 ${tiktok_app_secret}        491abd465c7fcbd353af8e077a5810db764662fd
 ${tiktok_bearer_token}      ROW_5zLfPAAAAAD-FkkvC3Jr9hXMshgcbe_I-IRAl5Ycw6BH-rFKn_dTHWGPWi6iIVRHI08SzD_PwbRrLdk8LAvgE1CaBBCWWMiH5zKCrxzbm2RLbLCfc-bOWA
 ${tiktok_api_shop_id}       7494627850020292845
+
+#Tool
+${endpoint_shopee_tool}     https://kvpos.com:57723
+${endpoint_webhook_tool}    https://kvpos.com:53923
+${api_lazada_client}        https://kvpos.com:55023
+${mockapi_tiki}             https://kvpos.com:55023
+${sendo_mock_api}           https://kvpos.com:53023
+${mockapi_tiktok}           https://kvpos.com:57822
 
 #Api
 ${XTEAM_TOOL_URL}           https://kvpos.com:53000

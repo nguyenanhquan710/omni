@@ -20,7 +20,7 @@ Delete damage documentation thr API
     [Arguments]    ${ma_phieu}
     ${get_phieu_id}    Get damage id    ${ma_phieu}
     ${endpoint_delete_pnh_by_id}    StringFormat.Format String    ${endpoint_delete_phieu_xh}    ${ma_phieu}    ${get_phieu_id}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded
     ${resp}=    RequestsLibrary.Delete Request    lolo    ${endpoint_delete_pnh_by_id}    headers=${headers}    allow_redirects=True
     Log    ${resp.request.body}
@@ -80,7 +80,7 @@ Post request to create damage doc and get resp
     [Timeout]     3 minute
     [Arguments]    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=UTF-8
-    Create Session    ali    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    ali    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    ali    /damageItems    data=${request_payload}    headers=${headers}
     Sleep    3s
     Log    ${resp.request.body}
@@ -160,7 +160,7 @@ Add new damage frm API
     ${request_payload}    StringFormat.Format String    {{"DamageItem":{{"Code":"{0}","DamageDetails":[{1}],"UserId":{2},"CompareUserId":{2},"User":{{"id":{2},"username":"admin","givenName":"anh.lv","Id":{2},"UserName":"admin","GivenName":"anh.lv","IsAdmin":true,"IsLimitedByTrans":false,"IsShowSumRow":true,"Theme":""}},"Description":"","Branch":{{"id":{3},"name":"Chi nhánh trung tâm","Id":{3},"Name":"Chi nhánh trung tâm","Address":"1B Yết Kiêu","LocationName":"Hà Nội - Quận Hoàn Kiếm","WardName":"","ContactNumber":"","SubContactNumber":""}},"Status":1,"CompareStatus":1,"StatusValue":"Phiếu tạm","Id":0,"TotalQuantity":3,"TotalDamageCost":{4},"SubTotal":0}},"DamageItemLargeData":null,"Complete":true}}    ${ma_phieu}    ${liststring_prs_damage_detail}    ${get_id_nguoiban}    ${BRANCH_ID}    ${result_tonggiatri}
     Log    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=UTF-8    Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
-    Create Session    lolo    ${API_URL}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    /damageItems    data=${request_payload}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}

@@ -22,7 +22,7 @@ Create new Surcharge by percentage
     ...    ${order}    ${autogen}    ${return_autogen}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /surcharge    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -38,7 +38,7 @@ Create new Surcharge by vnd
     ...    ${order}    ${autogen}    ${return_autogen}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /surcharge    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -56,7 +56,7 @@ Create promotion by invoice with discount invoice
     ...    ${value_percentage}    ${type_discount}    ${month}    ${date}    ${invoice_value}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8    Retailer=${retailer_name}
-    Create Session    mai    ${PROMO_API}     verify=True   #cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    mai    ${PROMO_API}     verify=False   #cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    mai    /campaigns    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -74,7 +74,7 @@ Create promotion by invoice with give away
         ${data_str}    StringFormat.Format String    {{"Campaign":{{"Id":0,"Name":"{2}","IsActive":"0","ApplyMonths":"{5}","ApplyDates":"{6}","Weekday":"","Hour":"","IsGlobal":true,"ForAllUser":true,"ForAllCusGroup":true,"Type":0,"PromotionType":2,"SalePromotions":[{{"Uuid":"","Type":0,"PromotionType":2,"InvoiceValue":{3},"PrereqProductId":null,"PrereqCategoryId":null,"PrereqCategoryIds":null,"PrereqQuantity":null,"PrereqApplySameKind":false,"Discount":null,"DiscountRatio":null,"DiscountType":"%","ReceivedProductId":null,"ReceivedCategoryId":{4},"ReceivedQuantity":3,"ReceivedApplySameKind":false,"ProductDiscount":null,"ProductDiscountRatio":null,"ProductDiscountType":"%","ReceivedVoucherCampaignIds":null,"RetailerId":{0},"ReceivedHirenchyCategoryStr":" Dịch vụ","ReceivedProductIds":null,"ReceivedCategoryIds":"{4}","ReceivedEntity":{{"__type":"KiotViet.Web.Api.ProductAndGroup, KiotViet.Web.Api","Id":{4},"Name":"","Code":"","Type":4,"LongName":" Dịch vụ","SubCategoryIds":[{4}],"IsRewardPoint":true,"HasVariants":false,"ProductIds":"","HasRelated":true,"MasterProductIds":[null],"ProductCodes":"","CategoryIds":"{4}"}},"ReceivedProductCodes":null}}],"StartDate":null,"EndDate":null,"BirthdayTimeType":1,"RetailerId":{0},"InvoiceValueType":1,"selectedBranch":[],"selectedBranchObj":[],"selectedUser":[],"selectedUserObj":[],"selectedCustomerGroup":[],"selectedCustomerGroupObj":[],"Code":"{1}","CampaignBranches":[],"CampaignUsers":[],"CampainCustomerGroups":[]}}}}    ${retailer_id}	    ${promotion_code}    	${promotion_name}    ${invoice_value}    ${category_id}     ${month}   ${date}
         log    ${data_str}
         ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8    Retailer=${retailer_name}
-        Create Session    mai    ${PROMO_API}    verify=True     #cookies=${resp.cookies}       verify=True   timeout=${timeout}     max_retries=${max_retries}
+        Create Session    mai    ${PROMO_API}    verify=False     #cookies=${resp.cookies}       verify=False   timeout=${timeout}     max_retries=${max_retries}
         ${resp3}=    Post Request    mai    /campaigns    data=${data_str}    headers=${headers1}
         Log    ${resp3.request.body}
         Log    ${resp3.json()}
@@ -92,7 +92,7 @@ Create promotion by invoice with product discount
       ${data_str}    StringFormat.Format String    {{"Campaign":{{"Id":0,"Name":"{2}","IsActive":"0","ApplyMonths":"{9}","ApplyDates":"{10}","Weekday":"","Hour":"","IsGlobal":true,"ForAllUser":true,"ForAllCusGroup":true,"Type":0,"PromotionType":3,"SalePromotions":[{{"Uuid":"","Type":0,"PromotionType":3,"InvoiceValue":{3},"PrereqProductId":null,"PrereqCategoryId":null,"PrereqCategoryIds":null,"PrereqQuantity":null,"PrereqApplySameKind":false,"Discount":null,"DiscountRatio":null,"DiscountType":"%","ReceivedProductId":null,"ReceivedCategoryId":{5},"ReceivedQuantity":{4},"ReceivedApplySameKind":false,"ProductDiscount":{6},"ProductDiscountRatio":{7},"ProductDiscountType":"{8}","ReceivedVoucherCampaignIds":null,"RetailerId":{0},"ReceivedHirenchyCategoryStr":" Hạt nhập khẩu","ReceivedProductIds":null,"ReceivedCategoryIds":"{5}","ReceivedEntity":{{"__type":"KiotViet.Web.Api.ProductAndGroup, KiotViet.Web.Api","Id":{5},"Name":"","Code":"","Type":4,"LongName":" Hạt nhập khẩu","SubCategoryIds":[{5}],"IsRewardPoint":true,"HasVariants":false,"ProductIds":"","HasRelated":true,"MasterProductIds":[null],"ProductCodes":"","CategoryIds":"{5}"}},"ReceivedProductCodes":null}}],"StartDate":null,"EndDate":null,"BirthdayTimeType":1,"RetailerId":{0},"InvoiceValueType":1,"selectedBranch":[],"selectedBranchObj":[],"selectedUser":[],"selectedUserObj":[],"selectedCustomerGroup":[],"selectedCustomerGroupObj":[],"Code":"{1}","CampaignBranches":[],"CampaignUsers":[],"CampainCustomerGroups":[]}}}}    ${retailer_id}	    ${promotion_code}    	${promotion_name}    ${invoice_value}    ${quantity}	${category_id}     ${discount_product}		${discount_product_ratio}		    ${discount_type}     ${month}     ${date}
       log    ${data_str}
       ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8    Retailer=${retailer_name}
-      Create Session    mai    ${PROMO_API}   verify=True  #cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+      Create Session    mai    ${PROMO_API}   verify=False  #cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
       ${resp3}=    Post Request    mai    /campaigns    data=${data_str}    headers=${headers1}
       Log    ${resp3.request.body}
       Log    ${resp3.json()}
@@ -114,7 +114,7 @@ Create promotion by product with product discount
     ...    ${discount_type}    ${month}    ${date}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8    Retailer=${retailer_name}
-    Create Session    mai    ${PROMO_API}    verify=True   #cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    mai    ${PROMO_API}    verify=False   #cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    mai    /campaigns    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -134,7 +134,7 @@ Create promotion by product with baseprice based on quantity
     ...    ${quantity}    ${product_price}    ${product_discount}    ${product_discount_ratio}    ${month}    ${date}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8    Retailer=${retailer_name}
-    Create Session    mai    ${PROMO_API}   verify=True  #cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    mai    ${PROMO_API}   verify=False  #cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    mai    /campaigns    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -152,7 +152,7 @@ Create promotion by invoice and product with invoice discount
      ${data_str}    StringFormat.Format String    {{"Campaign":{{"Id":0,"Name":"{2}","IsActive":false,"ApplyMonths":"{8}","ApplyDates":"{9}","Weekday":"","Hour":"","IsGlobal":true,"ForAllUser":true,"ForAllCusGroup":true,"Type":2,"PromotionType":15,"SalePromotions":[{{"Uuid":"15719908837449537","Type":2,"PromotionType":15,"InvoiceValue":{4},"PrereqProductId":null,"PrereqCategoryId":{3},"PrereqCategoryIds":"{3}","PrereqQuantity":1,"PrereqApplySameKind":false,"Discount":{5},"DiscountRatio":{6},"DiscountType":"{7}","ReceivedProductId":null,"ReceivedCategoryId":null,"ReceivedQuantity":null,"ReceivedApplySameKind":false,"ProductDiscount":null,"ProductDiscountRatio":null,"ProductDiscountType":"%","ReceivedVoucherCampaignIds":null,"RetailerId":{0},"PrereqHirenchyCategoryStr":" KM HĐ HH","PrereqProductIds":null,"PrereqEntity":{{"__type":"KiotViet.Web.Api.ProductAndGroup, KiotViet.Web.Api","Id":{3},"Name":"","Code":"","Type":4,"LongName":" KM HĐ HH","SubCategoryIds":[{3}],"IsRewardPoint":true,"HasVariants":false,"ProductIds":"","HasRelated":true,"MasterProductIds":[null],"ProductCodes":"","CategoryIds":"{3}","Uuid":"15719908837449537"}},"PrereqProductCodes":null,"MasterProductIds":null,"CategoryIds":null}}],"StartDate":null,"EndDate":null,"BirthdayTimeType":1,"RetailerId":{0},"InvoiceValueType":1,"selectedBranch":[],"selectedBranchObj":[],"selectedUser":[],"selectedUserObj":[],"selectedCustomerGroup":[],"selectedCustomerGroupObj":[],"Code":"{1}","CampaignBranches":[],"CampaignUsers":[],"CampainCustomerGroups":[]}}}}     ${retailer_id}    ${promotion_code}    ${promotion_name}    ${category_id}    ${total}    ${invoice_discount}    ${invoice_discount_ratio}      ${discount_type}    ${month}    ${date}
      log    ${data_str}
      ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8    Retailer=${retailer_name}
-     Create Session    mai    ${PROMO_API}   verify=True  #cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
+     Create Session    mai    ${PROMO_API}   verify=False  #cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
      ${resp3}=    Post Request    mai    /campaigns    data=${data_str}    headers=${headers1}
      Log    ${resp3.request.body}
      Log    ${resp3.json()}
@@ -171,7 +171,7 @@ Create promotion by invoice and product with giveaway
       ${data_str}    StringFormat.Format String    {{"Campaign":{{"Id":0,"Name":"{2}","IsActive":false,"ApplyMonths":"{8}","ApplyDates":"{9}","Weekday":"","Hour":"","IsGlobal":true,"ForAllUser":true,"ForAllCusGroup":true,"Type":2,"PromotionType":16,"SalePromotions":[{{"Uuid":"15719975178195344","Type":2,"PromotionType":16,"InvoiceValue":{3},"PrereqProductId":null,"PrereqCategoryId":{4},"PrereqCategoryIds":"{4}","PrereqQuantity":{5},"PrereqApplySameKind":false,"Discount":null,"DiscountRatio":null,"DiscountType":"%","ReceivedProductId":null,"ReceivedCategoryId":{6},"ReceivedQuantity":{7},"ReceivedApplySameKind":false,"ProductDiscount":null,"ProductDiscountRatio":null,"ProductDiscountType":"%","ReceivedVoucherCampaignIds":null,"RetailerId":{0},"PrereqHirenchyCategoryStr":" KM Hàng mua","PrereqProductIds":null,"PrereqEntity":{{"__type":"KiotViet.Web.Api.ProductAndGroup, KiotViet.Web.Api","Id":{4},"Name":"","Code":"","Type":4,"LongName":" KM Hàng mua","SubCategoryIds":[{4}],"IsRewardPoint":true,"HasVariants":false,"ProductIds":"","HasRelated":true,"MasterProductIds":[null],"ProductCodes":"","CategoryIds":"{4}","Uuid":"15719975178195344"}},"PrereqProductCodes":null,"MasterProductIds":null,"CategoryIds":null,"ReceivedHirenchyCategoryStr":" KM Hàng tặng","ReceivedProductIds":null,"ReceivedCategoryIds":"{6}","ReceivedEntity":{{"__type":"KiotViet.Web.Api.ProductAndGroup, KiotViet.Web.Api","Id":{6},"Name":"","Code":"","Type":4,"LongName":" KM Hàng tặng","SubCategoryIds":[{6}],"IsRewardPoint":true,"HasVariants":false,"ProductIds":"","HasRelated":true,"MasterProductIds":[null],"ProductCodes":"","CategoryIds":"{6}","Uuid":"15719975178195344"}},"ReceivedProductCodes":null}}],"StartDate":null,"EndDate":null,"BirthdayTimeType":1,"RetailerId":{0},"InvoiceValueType":1,"selectedBranch":[],"selectedBranchObj":[],"selectedUser":[],"selectedUserObj":[],"selectedCustomerGroup":[],"selectedCustomerGroupObj":[],"Code":"{1}","CampaignBranches":[],"CampaignUsers":[],"CampainCustomerGroups":[]}}}}     ${retailer_id}    ${promotion_code}    ${promotion_name}    ${total}    ${category_id_sale}      ${cat_sale_quan}        ${category_id_giveaway}       ${cat_giveaway_quan}     ${month}    ${date}
       log    ${data_str}
       ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8    Retailer=${retailer_name}
-      Create Session    mai    ${PROMO_API}   verify=True  #cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
+      Create Session    mai    ${PROMO_API}   verify=False  #cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
       ${resp3}=    Post Request    mai    /campaigns    data=${data_str}    headers=${headers1}
       Log    ${resp3.request.body}
       Log    ${resp3.json()}
@@ -190,7 +190,7 @@ Create promotion by invoice and product with product discount
     ${data_str}    StringFormat.Format String    {{"Campaign":{{"Id":0,"Name":"{2}","IsActive":"0","ApplyMonths":"{11}","ApplyDates":"{12}","Weekday":"","Hour":"","IsGlobal":true,"ForAllUser":true,"ForAllCusGroup":true,"Type":2,"PromotionType":17,"SalePromotions":[{{"Uuid":"15719983304796762","Type":2,"PromotionType":17,"InvoiceValue":{3},"PrereqProductId":null,"PrereqCategoryId":{4},"PrereqCategoryIds":"{4}","PrereqQuantity":{5},"PrereqApplySameKind":false,"Discount":null,"DiscountRatio":null,"DiscountType":"%","ReceivedProductId":null,"ReceivedCategoryId":{9},"ReceivedQuantity":{10},"ReceivedApplySameKind":false,"ProductDiscount":{6},"ProductDiscountRatio":{7},"ProductDiscountType":"{8}","ReceivedVoucherCampaignIds":null,"RetailerId":{0},"PrereqHirenchyCategoryStr":" KM Hàng mua","PrereqProductIds":null,"PrereqEntity":{{"__type":"KiotViet.Web.Api.ProductAndGroup, KiotViet.Web.Api","Id":{4},"Name":"","Code":"","Type":4,"LongName":" KM Hàng mua","SubCategoryIds":[{4}],"IsRewardPoint":true,"HasVariants":false,"ProductIds":"","HasRelated":true,"MasterProductIds":[null],"ProductCodes":"","CategoryIds":"{4}","Uuid":"15719983304796762"}},"PrereqProductCodes":null,"MasterProductIds":null,"CategoryIds":null,"ReceivedHirenchyCategoryStr":" KM Hàng tặng","ReceivedProductIds":null,"ReceivedCategoryIds":"{9}","ReceivedEntity":{{"__type":"KiotViet.Web.Api.ProductAndGroup, KiotViet.Web.Api","Id":{9},"Name":"","Code":"","Type":4,"LongName":" KM Hàng tặng","SubCategoryIds":[{9}],"IsRewardPoint":true,"HasVariants":false,"ProductIds":"","HasRelated":true,"MasterProductIds":[null],"ProductCodes":"","CategoryIds":"{9}","Uuid":"15719983304796762"}},"ReceivedProductCodes":null}}],"StartDate":null,"EndDate":null,"BirthdayTimeType":1,"RetailerId":{0},"InvoiceValueType":1,"selectedBranch":[],"selectedBranchObj":[],"selectedUser":[],"selectedUserObj":[],"selectedCustomerGroup":[],"selectedCustomerGroupObj":[],"Code":"{1}","CampaignBranches":[],"CampaignUsers":[],"CampainCustomerGroups":[]}}}}     ${retailer_id}    ${promotion_code}    ${promotion_name}    ${total}    ${category_id_sale}      ${cat_sale_quan}        ${product_discount}       ${product_discount_ratio}      ${product_discount_type}        ${category_id_giveaway}       ${cat_giveaway_quan}     ${month}    ${date}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8    Retailer=${retailer_name}
-    Create Session    mai    ${PROMO_API}   verify=True  #cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    mai    ${PROMO_API}   verify=False  #cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    mai    /campaigns    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -209,7 +209,7 @@ Create promotion by invoice and product with product discount and auto fill
     ...        ${product_discount}       ${product_discount_ratio}      ${product_discount_type}    ${retailer_id}    ${promotion_code}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8    Retailer=${RETAILER_NAME}
-    Create Session    mai    ${PROMO_API}   verify=True  #cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    mai    ${PROMO_API}   verify=False  #cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    mai    /campaigns    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -225,7 +225,7 @@ Create voucher issue
     ...    ${retailer_id}    ${getcurrentdate}    ${enddate}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}      verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}      verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /voucherCampaign    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -239,7 +239,7 @@ Create new Supplier's charge by vnd
     ...    ${return_autogen}    ${retailer_id}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}      verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}      verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /expensesOther    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -253,7 +253,7 @@ Create new Supplier's charge by percentage
     ...    ${return_autogen}    ${retailer_id}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}      verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}      verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /expensesOther    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -267,7 +267,7 @@ Create new Other charge by vnd
     ...    ${retailer_id}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}      verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}      verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /expensesOther    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -281,7 +281,7 @@ Create new Other charge by percentage
     ...    ${retailer_id}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}      verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}      verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /expensesOther    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -297,7 +297,7 @@ Tạo mới người dùng
     ...    ${get_role_id}    ${branch_id}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8    retailer=${RETAILER_NAME}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /users    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -309,7 +309,7 @@ Xoá người dùng
     ${get_user_id}   Get User ID by UserName    ${input_username}
     ${data}    set variable    {"CompareUserName":"${input_username}"}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8    retailer=${RETAILER_NAME}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Delete Request    lolo    /users/${get_user_id}?CompareUserName=${input_username}    data=${data}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -320,7 +320,7 @@ Create new role full permissions
     [Arguments]   ${ten_quyen}
     ${payload}      StringFormat.Format String    {{"Role":{{"Id":0,"Name":"{0}","isActive":true}},"Rights":["PosParameter_Update","PrintTemplate_Read","PrintTemplate_Update","User_Read","User_Create","User_Update","User_Delete","User_Export","Branch_Read","Branch_Create","Branch_Update","Branch_Delete","Surcharge_Read","Surcharge_Create","Surcharge_Update","Surcharge_Delete","ExpensesOther_Read","ExpensesOther_Create","ExpensesOther_Update","ExpensesOther_Delete","SmsEmailTemplate_Read","SmsEmailTemplate_Create","SmsEmailTemplate_Update","SmsEmailTemplate_Delete","SmsEmailTemplate_SendSMS","SmsEmailTemplate_SendEmail","SmsEmailTemplate_SendZalo","AuditTrail_Read","DashBoard_Read","Customer_Read","Customer_Create","Customer_Update","Customer_Delete","Customer_ViewPhone","Customer_Import","Customer_Export","Customer_UpdateGroup","CustomerAdjustment_Read","CustomerAdjustment_Create","CustomerAdjustment_Update","CustomerAdjustment_Delete","Payment_Create","Payment_Delete","Payment_Update","CustomerPointAdjustment_Read","CustomerPointAdjustment_Update","Supplier_Read","Supplier_Create","Supplier_Update","Supplier_Delete","Supplier_MobilePhone","Supplier_Import","Supplier_Export","SupplierAdjustment_Read","SupplierAdjustment_Create","SupplierAdjustment_Update","SupplierAdjustment_Delete","PurchasePayment_Create","PurchasePayment_Delete","PurchasePayment_Update","PartnerDelivery_Read","PartnerDelivery_Create","PartnerDelivery_Update","PartnerDelivery_Delete","PartnerDelivery_Import","PartnerDelivery_Export","DeliveryAdjustment_Read","DeliveryAdjustment_Create","DeliveryAdjustment_Update","DeliveryAdjustment_Delete","Campaign_Read","Campaign_Create","Campaign_Update","Campaign_Delete","VoucherCampaign_Read","VoucherCampaign_Create","VoucherCampaign_Update","VoucherCampaign_Delete","VoucherCampaign_Release","FinancialReport_SalePerformanceReport","SaleChannelReport_ByProduct","SaleChannelReport_ByProfit","SaleChannelReport_BySale","UserReport_ByProfitReport","UserReport_ByUserReport","UserReport_BySaleReport","SupplierReport_BigByLiabilitiesReport","SupplierReport_SupplierInforReport","SupplierReport_PurchaseOrderReport","CustomerReport_BigCustomerDebt","CustomerReport_CustomerProduct","CustomerReport_CustomerSale","CustomerReport_CustomerProfit","ProductReport_ProducStockInOutStock","ProductReport_ProductByBatchExpire","ProductReport_ProductByCustomer","ProductReport_ProductByDamageItem","ProductReport_ProductBySupplier","ProductReport_ProductByUser","ProductReport_ProducInOutStock","ProductReport_ProducInOutStockDetail","ProductReport_ProductByProfit","ProductReport_ProductBySale","OrderReport_ByDocReport","OrderReport_ByProductReport","SaleReport_SaleByUser","SaleReport_SaleProfitByInvoice","SaleReport_SaleDiscountByInvoice","SaleReport_SaleByRefund","SaleReport_SaleByTime","SaleReport_BranchSaleReport","EndOfDayReport_EndOfDaySynthetic","EndOfDayReport_EndOfDayProduct","EndOfDayReport_EndOfDayCashFlow","EndOfDayReport_EndOfDayDocument","CashFlow_Read","CashFlow_Create","CashFlow_Update","CashFlow_Delete","CashFlow_Export","DamageItem_Read","DamageItem_Create","DamageItem_Update","DamageItem_Delete","DamageItem_Clone","DamageItem_Export","Transfer_Read","Transfer_Create","Transfer_Update","Transfer_Delete","Transfer_Export","Transfer_Clone","Transfer_Import","PurchaseReturn_Read","PurchaseReturn_Create","PurchaseReturn_Update","PurchaseReturn_Delete","PurchaseReturn_Clone","PurchaseOrder_Read","PurchaseOrder_Create","PurchaseOrder_Update","PurchaseOrder_Delete","PurchaseOrder_UpdatePurchaseOrder","PurchaseOrder_Export","PurchaseOrder_Clone","WarrantyOrder_Read","WarrantyOrder_Create","WarrantyOrder_Update","WarrantyOrder_Delete","WarrantyOrder_Print","WarrantyOrder_Export","WarrantyOrder_CreateInvoice","WarrantyOrder_UpdateExpire","WarrantyOrder_ViewPrice","WarrantyRepairingProduct_Read","WarrantyRepairingProduct_Update","OrderSupplier_Read","OrderSupplier_Create","OrderSupplier_Update","OrderSupplier_Delete","OrderSupplier_RepeatPrint","OrderSupplier_Export","OrderSupplier_MakePurchase","OrderSupplier_Clone","Return_Read","Return_Create","Return_Update","Return_Delete","Return_RepeatPrint","Return_CopyReturn","Return_Export","Invoice_Read","Invoice_Create","Invoice_Update","Invoice_Delete","Invoice_Export","Invoice_ReadOnHand","Invoice_ChangePrice","Invoice_ChangeDiscount","Invoice_ModifySeller","Invoice_UpdateCompleted","Invoice_RepeatPrint","Invoice_CopyInvoice","Invoice_UpdateWarranty","Order_Read","Order_Create","Order_Update","Order_Delete","Order_RepeatPrint","Order_Export","Order_MakeInvoice","Order_CopyOrder","Order_UpdateWarranty","Manufacturing_Read","Manufacturing_Create","Manufacturing_Update","Manufacturing_Delete","Manufacturing_Export","WarrantyProduct_Read","WarrantyProduct_Update","WarrantyProduct_Export","StockTake_Read","StockTake_Create","StockTake_Delete","StockTake_Export","StockTake_Inventory","StockTake_Clone","StockTake_Finish","PriceBook_Read","PriceBook_Create","PriceBook_Update","PriceBook_Delete","PriceBook_Import","PriceBook_Export","Product_Read","Product_Create","Product_Update","Product_Delete","Product_PurchasePrice","Product_Cost","Product_Import","Product_Export"],"UpdateAllUser":false}}    ${ten_quyen}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8    retailer=${RETAILER_NAME}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /roles    data=${payload}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}

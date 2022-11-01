@@ -276,7 +276,7 @@ Delete supplier
     ${data_str}    StringFormat.Format String    {{"Ids":[{0}]}}      ${supplier_id}
     log    ${data_str}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${endpoint_delete_sup_byid}       StringFormat.Format String    ${endpoint_delete_suppliers}    ${supplier_id}
     ${resp}=    RequestsLibrary.Delete Request    lolo    ${endpoint_delete_sup_byid}    headers=${headers}    allow_redirects=True
     Log    ${resp.request.body}
@@ -335,7 +335,7 @@ Delete debt supplier thr API
     ${get_retailer_id}      Get RetailerID
     ${data_str}   StringFormat.Format String    {{"Adjustment":{{"Id":{0},"Code":"{1}","PartnerId":{2},"PartnerType":1,"CreatedDate":"","CreatedBy":20447,"RetailerId":{3},"Balance":22222,"AdjustmentDate":"","User":{{"IdOld":0,"CompareGivenName":"admin","CompareIsLimitedByTrans":false,"CompareIsShowSumRow":true,"CompareUserName":"admin","IsTimeSheetException":false,"Id":20447,"Email":"","GivenName":"admin","CreatedDate":"","IsActive":true,"IsAdmin":true,"RetailerId":{3},"UserName":"admin","Type":0,"CreatedBy":0,"CanAccessAnySite":false,"Language":"vi-VN","LocationName":"","WardName":"","isDeleted":false,"TfaSecretKey":"","Permissions":[],"Apps":[],"Invoices":[],"Transfers1":[],"PriceBookUsers":[],"CashFlows":[],"Invoices1":[],"Orders":[],"Returns1":[],"Manufacturings":[],"DamageItems":[],"TokenApis":[],"SmsEmailTemplates":[],"BalanceAdjustments1":[],"PointAdjustments":[],"PointAdjustmentsCreatedBy":[],"NotificationSettings":[],"DamageItems1":[],"PurchaseOrders1":[],"PurchaseReturns1":[],"CostAdjustments":[],"Devices":[],"OrderSuppliers":[],"OrderSuppliers1":[],"UserDevices":[],"PayslipPayments":[],"PayslipPaymentAllocations":[]}},"IdOld":0}},"supplierId":{2},"CompareCode":"NCC0043","CompareName":"abc"}}        ${get_id_phieu}     ${ma_phieu}   ${get_id_ncc}    ${get_retailer_id}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    ${endpoint_delete_phieu}    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -347,7 +347,7 @@ Adapt Supplier Dept
     ${data_str}    StringFormat.Format String    {{"Adjustment":{{"Balance":{0},"Value":44222,"AdjustmentDate":"2020-08-12T04:35:57.086Z"}},"supplierId":{1},"CompareCode":"{2}","CompareName":"abc","CompareBalance":222,"CompareAdjustmentDate":""}}    ${adjusted_amount}     ${get_id_ncc}    ${supplier_code}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${endpoint_adjust_debt}        StringFormat.Format String        ${endpoint_tao_phieu_dieu_chinh_ncc}        ${get_id_ncc}
     ${resp3}=    Post Request    lolo    ${endpoint_adjust_debt}    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
@@ -363,7 +363,7 @@ Add new purchase payment thr API
     ${data_str}    StringFormat.Format String    {{"PurchasePayments":[{{"Amount":{0},"Method":"Cash","SupplierId":{1},"SupplierName":"abc","TransDate":"{3}","AccountId":0,"Uuid":""}}],"BranchId":{2}}}   ${adjusted_amount}     ${get_id_ncc}    ${BRANCH_ID}     ${get_cur_date}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    ${endpoint_tao_phieu_tt_ncc}    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
