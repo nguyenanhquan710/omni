@@ -44,8 +44,8 @@ Xóa mapping hàng hóa trên sàn tiktok qua danh mục hàng hóa
     run keyword if    '${check_msg}'=='no'    Should Be Equal As Strings    ${resp.status_code}    200
     [Return]     ${resp}
 
-Kiểm tra đồng bộ Tồn trên Tiktok bằng item id
-    [Arguments]    ${tiktok_shop}     ${sl_ton}     @{item_id}
+Kiểm tra đồng bộ Tồn trên Tiktok bằng parent item id
+    [Arguments]    ${tiktok_shop}     ${sl_ton}     @{parent_item_id}
     ${fail_retry}   evaluate    ${retry}-1
     FOR    ${item}    IN     @{item_id}
         FOR    ${i}    IN RANGE     ${retry}

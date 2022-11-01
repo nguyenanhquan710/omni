@@ -70,3 +70,61 @@ Thay đổi tồn của sản phẩm
 Kiểm tra Lịch sử đồng bộ
     [Arguments]     @{noi_dung}
     run keyword and warn on failure     Kiểm tra nội dung đồng bộ trên lịch sử thao tác    @{noi_dung}
+
+Check liên kết 1 - n tại thông tin liên kết kênh bán tại danh mục hàng hóa
+    [Arguments]     ${ma_hh_kv}    @{check_msg}
+    ${resp}    Lấy thông tin liên kết kênh bán tại danh mục hàng hóa     ${ma_hh_kv}
+    should contains     ${resp.text}    @{check_msg}
+
+Tính số lượng tồn khi liên kết 1 hh KV và 2 hh sàn
+    [Arguments]     ${tong_ton}
+    ${ton_2}    evaluate    ${tong_ton}//2
+    ${ton_1}    evaluate     ${tong_ton}-${ton_2}
+    @{sl_ton}    create list     ${ton_1}    ${ton_2}
+    set test variable    @{sl_ton}    @{sl_ton}
+
+Lấy tồn kho HH KV
+    [Arguments]     ${ma_hh_kv}
+    ${ton_kho}    Lấy thông tin tồn kho hh KV qua API    ${ma_hh_kv}
+    set test variable     ${ton_kho}    ${ton_kho}
+
+Lấy Item ID của sản phẩm
+    [Arguments]     ${sku_hh_san}
+    ${resp}    API GET thông tin hàng hóa trên sàn tiktok       ${tiktok_shop}    ${sku_hh_san}
+    ${item_id}     get value from json      ${resp.json()}    $..Data[?(@.ItemSku=='${sku_hh_san}')].ItemId
+    ${par_item_id}     get value from json      ${resp.json()}    $..Data[?(@.ItemSku=='${sku_hh_san}')].ParentItemId
+    ${length}    get length     ${item_id}
+    FOR    ${i}    IN RANGE        ${length}
+        set test variable     ${item_id_${i}}     ${item_id}[${i}]
+        set test variable     ${parent_item_id_${i}}     ${par_item_id}[${i}]
+    END
+
+Tạo biến hàng hóa cho các sp trên sàn mappping với sp KV
+    [Arguments]     ${ma_hh_KV}    ${ten_hh_KV}     @{sku_hh_san}
+    set test variable     ${sku_hh_san}    ${sku_hh_san}
+    ${resp}    API GET thông tin hàng hóa trên sàn tiktok       ${tiktok_shop}    ${sku_hh_san}
+    ${ten_hh_san}     get value from json      ${resp.json()}    $..Data[?(@.ItemSku=='${sku_hh_san}')].ItemName
+    ${length}    get length     ${ten_hh_san}
+    FOR    ${i}    IN RANGE        ${length}
+        set test variable     ${ten_hh_san_${i}}     ${ten_hh_san}[${i}]
+    END
+    set test variable     ${ma_hh_KV}    ${ma_hh_KV}
+    set test variable     ${ten_hh_KV}    ${ten_hh_KV}
+
+Lấy parent item id của các sản phẩm trên sàn có mapping với sp KV
+    [Arguments]    ${ma_hh_KV}    ${ten_hh_KV}     @{sku_hh_san}
+    ${length}    get length     ${sku_hh_san}
+    ${list_item_id}     create list
+    ${list_parent_item_id}     create list
+    FOR    ${i}    IN RANGE    ${length}
+        ${resp}    API GET thông tin hàng hóa trên sàn tiktok       ${tiktok_shop}    ${sku_hh_san}[i]
+        ${item_id}     get value from json      ${resp.json()}    $..Data[?(@.ItemSku=='${sku_hh_san}')].ItemId
+        append to list     ${list_item_id}      ${item_id}
+        ${par_item_id}     get value from json      ${resp.json()}    $..Data[?(@.ItemSku=='${sku_hh_san}')].ParentItemId
+        append to list     ${list_parent_item_id}      ${par_item_id}
+    END
+    ${length}    get length     ${list_item_id}
+    FOR    ${i}    IN RANGE        ${length}
+        set test variable     ${item_id_${i}}     ${item_id}[${i}]
+        set test variable     ${parent_item_id_${i}}     ${par_item_id}[${i}]
+    END
