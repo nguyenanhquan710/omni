@@ -110,12 +110,6 @@ Kiểm tra danh sách đặt hàng lỗi với lỗi hàng hóa chưa liên kế
 #    Kiểm tra đơn hàng không nằm trong danh sách lỗi         ${ma_dh}
 #    Kiểm tra đơn hàng chưa sẵn sàng giao trong DS Đã xử lý                      ${ma_dh}
 
-jjdkkd
-    Bật Bán hàng, Chuyển hàng, Trả hàng nhập, Sản xuất, Xuất hủy khi hết tồn kho        False
-    Lấy thông tin cấu hình thiết lập quản lý giao dịch
-    Tùy chọn cho phép đặt hàng khi hết tồn kho              AllowOrderWhenOutStock=true     AllowSellWhenOrderOutStock=false
-
-
 Kiểm tra xóa hóa đơn lỗi
     [Tags]
     Kiểm tra hàng hóa imei KV đã được tạo                   ${ma_hh_imei_1}       ${ten_hh_imei_1}
