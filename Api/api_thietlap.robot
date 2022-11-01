@@ -1674,11 +1674,13 @@ Lấy thông tin cấu hình thiết lập quản lý giao dịch
     set test variable    ${response}    ${response}
 
 Tùy chọn cho phép đặt hàng khi hết tồn kho
-    [Documentation]    false=tắt chọn cho phép đặt hàng khi hết tồn kho, true=tích chọn cho phép đặt hàng khi hết tồn kho
+    [Documentation]    AllowOrderWhenOutStock = false -> tắt chọn cho phép đặt hàng khi hết tồn kho, AllowOrderWhenOutStock = true -> tích chọn cho phép đặt hàng khi hết tồn kho
     ...                để dùng keyword này phải gọi keyword "Lấy thông tin cấu hình thiết lập quản lý giao dịch" trước
-    [Arguments]    ${AllowOrderWhenOutStock}=${True}
+    ...                AllowSellWhenOrderOutStock    =${True} cho phép Bán hàng, Chuyển hàng khi sản phẩm đã được Đặt hàng,    AllowSellWhenOrderOutStock  =${False}    Không cho phép "Bán hàng, Chuyển hàng khi sản phẩm đã được Đặt hàng"
+    [Arguments]    ${AllowOrderWhenOutStock}=${True}     ${AllowSellWhenOrderOutStock}=${True}
     ${json}=                evaluate        json.loads('''${response}''')    json
     set to dictionary       ${json}     AllowOrderWhenOutStock    ${AllowOrderWhenOutStock}
+    set to dictionary       ${json}     AllowSellWhenOrderOutStock    ${AllowSellWhenOrderOutStock}
     @{UpdateKeys}    create list
     append to list      ${UpdateKeys}      AllowOrderWhenOutStock       AllowSellWhenOrderOutStock
     ${new_json}    create dictionary
@@ -1709,7 +1711,7 @@ Bật Bán hàng, Chuyển hàng, Trả hàng nhập, Sản xuất, Xuất hủy
     ${new_json}    convert json to string     ${new_json}
     ${new_json}    catenate    {"Key":"AllowSellWhenOutStock","Settings":${new_json},"UpdateKeys":["AllowSellWhenOutStock","AllowSellWhenOrderOutStock"]}
     log    ${new_json}
-    Create Session    lolo1    https://api-man2.kiotviet.vn     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo1    ${API_URL}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    post request     lolo1    /api/setting/pos     headers=${headers}     data=${new_json}
     Log    ${resp1.text}
     Should Be Equal As Strings    ${resp1.status_code}    200
