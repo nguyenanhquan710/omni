@@ -7,7 +7,7 @@ Library           StringFormat
 Library           ../../Common/Lib/authorize.py
 
 *** Variables ***
-${endpoint_shopee_webhook_tool}                     ${API_URL}
+${endpoint_shopee_webhook_tool}                     ${endpoint_webhook_tool}
 ${endpoint_shopee_webhook_update_stt}               /webhook/shopeeOrderUpdateStatus
 ${endpoint_kvpos_oders}                             https://k8s.kvpos.com:53025
 ${endpoint_oders_get}                               /orders/get
@@ -31,7 +31,7 @@ Xóa hóa đơn ra khỏi Danh sách hóa đơn lỗi
 
 Chờ đến khi hóa đơn xuất hiện trên danh sách lỗi
     [Arguments]    ${shopee_name}    ${ma_don_hang}
-    wait until keyword succeeds     ${retry}    ${retry_interval}    Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi   ${shopee_name}    ${ma_don_hang}
+    wait until keyword succeeds     ${retry}x    ${retry_interval}    Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi   ${shopee_name}    ${ma_don_hang}
 
 Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi
     [Arguments]     ${shopee_name}    ${ma_don_hang}    #${ma_don_hang}    Chỉ chứa order_sn ví dụ: KOL1666840798443
@@ -59,7 +59,7 @@ Xóa đơn hàng lỗi ra khỏi Danh sách đơn đặt hàng lỗi
 
 Chờ đến khi đơn hàng xuất hiện trên danh sách lỗi
     [Arguments]    ${shopee_name}    ${ma_don_hang}
-    wait until keyword succeeds     ${retry}    ${retry_interval}    Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi    ${shopee_name}    ${ma_don_hang}
+    wait until keyword succeeds     ${retry}x    ${retry_interval}    Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi    ${shopee_name}    ${ma_don_hang}
 
 Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi
     [Arguments]     ${shopee_name}    ${ma_don_hang}
@@ -482,7 +482,7 @@ Post Webhook trạng thái đơn
     Create Session    lolo1    ${endpoint_shopee_webhook_tool}   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo1    ${endpoint_shopee_webhook_update_stt}   data=${data_webhook_update_stt}    headers=${headers}
     Log    ${resp1.request.body}
-    Log    ${resp1.json()}
+    Log    ${resp1.text}
     log    ${resp1.status_code}
     Should Be Equal As Strings    ${resp1.status_code}    200
 
