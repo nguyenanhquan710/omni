@@ -69,7 +69,7 @@ ${sendo_mock_api}           https://sendo-tool-dev.kiotonline.shop
 ${mockapi_tiktok}           https://tiktok-tool-dev.kiotonline.shop
 
 #Api
-${XTEAM_TOOL_URL}           https://kvpos.com:53000
+${XTEAM_TOOL_URL}           https://kol-xteam-internal-tools-dev.kiotonline.shop
 ${API_URL}                  https://api-dev.kiotonline.shop/api
 ${CHANNEL_API}              https://omni-channel-api-dev.kiotonline.shop
 ${BRANCH_ID}                9
