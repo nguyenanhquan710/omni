@@ -98,12 +98,6 @@ Tính số lượng tồn khi liên kết 1 hh KV và 2 hh sàn
     @{sl_ton}    create list     ${ton_1}    ${ton_2}
     set test variable    @{sl_ton}    @{sl_ton}
 
-Kiểm tra hóa đơn không nằm trong danh sách lỗi
-    [Arguments]     ${ma_dh}
-    ${stt}    ${resp}    run keyword and ignore error     Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi     ${shopee_Shop}      ${ma_dh}
-    should be equal as strings     ${stt}    FAIL
-    should contain      ${resp}    does not contain '"Code":"HDSPE_${ma_dh}"'
-
 Kiểm tra danh sách hóa đơn lỗi
     [Arguments]     ${shopee_Shop}      ${ma_dh}    @{check_msg}
     ${res}          Chờ đến khi hóa đơn xuất hiện trên danh sách lỗi        ${shopee_Shop}      ${ma_dh}
@@ -125,6 +119,16 @@ Kiểm tra bộ lọc hàng hóa Chưa liên kết
 Chờ đến khi đơn hàng ra khỏi danh sách lỗi
     [Arguments]     ${ma_dh}
     wait until keyword succeeds     ${retry}x    ${retry_interval}    Kiểm tra đơn hàng không nằm trong danh sách lỗi    ${ma_dh}
+
+Chờ đến khi hóa đơn ra khỏi danh sách lỗi
+    [Arguments]     ${ma_dh}
+    wait until keyword succeeds     ${retry}x    ${retry_interval}    Kiểm tra hóa đơn không nằm trong danh sách lỗi     ${ma_dh}
+
+Kiểm tra hóa đơn không nằm trong danh sách lỗi
+    [Arguments]     ${ma_dh}
+    ${stt}    ${resp}    run keyword and ignore error     Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi     ${shopee_Shop}      ${ma_dh}
+    should be equal as strings     ${stt}    FAIL
+    should contain      ${resp}    does not contain '"Code":"HDSPE_${ma_dh}"'
 
 Kiểm tra đơn hàng không nằm trong danh sách lỗi
     [Arguments]     ${ma_dh}
@@ -198,4 +202,10 @@ Tạo đơn đặt hàng trên sàn shopee để tạo hóa đơn lỗi
     set test variable   ${ma_dh}        ${get_ma_dh_shopee}
     log to console     Check mã đơn hàng ${ma_dh}
     Tạo thông tin giao hàng                                         ${shopee_shop}     ${ma_dh}
+#    Cập nhật trạng thái đơn hàng                                    ${ma_dh}     READY_TO_SHIP
     Call shopee webhook create order                                ${ma_dh}           READY_TO_SHIP
+
+Chờ đến khi đơn hàng tạo thành công
+    [Arguments]    ${ma_dh_kv}
+    ${retry}    evaluate    ${retry}+1
+    Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert order exist succeed    ${ma_dh_kv}
