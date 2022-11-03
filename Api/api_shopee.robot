@@ -290,6 +290,8 @@ Tạo đơn đặt hàng shopee có các phí sàn thu
     [Return]    ${info}
 
 Create order Shopee
+    [Documentation]     Tạo đơn đặt hàng shopee luồng Omni channel. 1: Tạo đơn đặt hàng mới -> Tạo thông tin phí -> Tạo Escrow detail
+            ...         -> Tạo thông tin giao hàng    -> Bắn webhook đơn
     [Arguments]    ${input_shopee}   ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}      ${giam_gia_dh}=0      ${tro_gia_shopee}=0
     ######### Tạo đơn hàng mới ##########
     ${rand_str}       generate random string    10
@@ -329,6 +331,7 @@ Create order Shopee
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    201
     ${get_ma_dh_shopee}      Get data from response json     ${resp.json()}      $..orderSn
+    ### Tạo thông tin phí
     ####### Tạo Escrow detail
     ${data_item_Escrow}    Convert List to String     ${data_item_Escrow}
     ${data_escrow_detail}    Set Variable    { "order_sn": "${get_ma_dh_shopee} ", "shop_id": ${get_identitykey_id}, "buyer_user_name": "${ten_kh}", "return_order_sn_list": [], "order_income": { "escrow_amount": 0, "buyer_total_amount": 0, "original_price": 0, "seller_discount": 0, "shopee_discount": ${tro_gia_shopee}, "voucher_from_seller": 0, "voucher_from_shopee": 0, "coins": 0, "buyer_paid_shipping_fee": 0, "buyer_transaction_fee": 0, "cross_border_tax": 0, "payment_promotion": 0, "commission_fee": 0, "service_fee": 0, "seller_transaction_fee": 0, "seller_lost_compensation": 0, "seller_coin_cash_back": 0, "escrow_tax": 0, "final_shipping_fee": 0, "actual_shipping_fee": 0, "shopee_shipping_rebate": 0, "shipping_fee_discount_from_3pl": 0, "seller_shipping_discount": 0, "estimated_shipping_fee": 3.99, "seller_voucher_code": [], "drc_adjustable_refund": 0, "cost_of_goods_sold": 0, "original_cost_of_goods_sold": 3000, "original_shopee_discount": 0, "seller_return_refund": 2988.99, "reverse_shipping_fee": 0,"items": [${data_item_Escrow}] } }
