@@ -47,7 +47,7 @@ Xóa mapping hàng hóa trên sàn tiktok qua danh mục hàng hóa
 Kiểm tra đồng bộ Tồn trên Tiktok bằng parent item id
     [Arguments]    ${tiktok_shop}     ${sl_ton}     @{parent_item_id}
     ${fail_retry}   evaluate    ${retry}-1
-    FOR    ${item}    IN     @{item_id}
+    FOR    ${item}    IN     @{parent_item_id}
         FOR    ${i}    IN RANGE     ${retry}
             ${timestamp}     get timestamp
             ${path}          Catenate    ${endpoint_tiktok_get_product_detail}?app_key=${tiktok_app_key}&product_id=${item}&shop_id=${tiktok_api_shop_id}&timestamp=${timestamp}

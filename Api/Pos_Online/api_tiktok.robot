@@ -168,3 +168,39 @@ Xóa mapping hàng hóa trên sàn tiktok Pos
     ${resp_2}    API GET thông tin hàng hóa trên sàn tiktok             ${input_tiktok}      ${ma_Sku_sp_san}
     run keyword if     '${auto_mapping_pr}'=='no'     should contain     ${resp_2.text}    KvProductSku":""
     return from keyword      ${resp}
+
+Lấy danh sách đã liên kết hàng hóa Tiktok
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}  accept=application/json
+    ${path}     set variable    /omnichannel/getproductbychannelid?ChannelId=${channel_id}&BranchId=${BRANCH_ID}&channelType=5&%24top=10&%24skip=0&IsConnected=true
+    Create Session    API      ${CHANNEL_API}     headers=${headers}    verify=True
+    ${response}=      get Request    API    ${path}
+    log         ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
+Lấy danh sách chưa liên kết hàng hóa Tiktok
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}  accept=application/json
+    ${path}     set variable    /omnichannel/getproductbychannelid?ChannelId=${channel_id}&BranchId=${BRANCH_ID}&channelType=5&%24top=10&%24skip=0&IsConnected=false
+    Create Session    API      ${CHANNEL_API}     headers=${headers}    verify=True
+    ${response}=      get Request    API    ${path}
+    log         ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
+Tạo nhà cung cấp mới
+    [Arguments]    ${ten_nha_cc}    ${ma_ncc}=auto    ${sdt_ncc}=auto
+    ######### thông tin ncc
+    ${retailer_id}      get retailerid
+    ${ma_ncc_1}         generate random string      6           [LETTERS][NUMBERS]
+    ${sdt_ncc_1}        generate random string      8           [NUMBERS]
+    ${ma_ncc}           set variable if             '${ma_ncc}'=='auto'         ${ma_ncc_1}     ${ma_ncc}
+    ${sdt_ncc}          set variable if             '${sdt_ncc}'=='auto'        ${sdt_ncc_1}    ${sdt_ncc}
+    ######    post
+    ${headers}          create dictionary   Authorization=${bearertoken}     branchid=${BRANCH_ID}     retailer=${RETAILER_NAME}    content-type=application/json; charset=utf-8
+    create session      API             ${API_URL}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${body}             catenate            {"Supplier":{"BranchId":${BRANCH_ID},"Debt":0,"Type":0,"temploc":"","tempw":"","Code":"${ma_ncc}","Name":"${ten_nha_cc}","Phone":"09${sdt_ncc}","RetailerId":${retailer_id},"LocationName":"","WardName":"","SupplierGroupDetails":[]}}
+    LOG    ${body}
+    ${response}=        Post request        API     /suppliers    headers=${headers}     data=${body}
+    log     ${response.text}
+    log     ${response}
+    should contain      ${response.text}    Thông tin nhà cung cấp được cập nhật thành công

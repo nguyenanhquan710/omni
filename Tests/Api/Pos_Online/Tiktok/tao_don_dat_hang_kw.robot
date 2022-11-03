@@ -8,12 +8,6 @@ Resource           ../../../../Api/Pos_Online/api_tiktok.robot
 @{list_sku_san_pham}     SP9555557636
 @{sku_tc_8760}                A1231212
 *** Keywords ***
-Login qua API
-    Get BearerToken as suite variable    admin
-    Lấy access token của sàn    tiktok
-    ${channel_id}     Get tiktok channel id thr API      ${tiktok_shop}
-    set suite variable    ${channel_id}     ${channel_id}
-
 Tạo đơn trả hàng hoàn tiền sàn Tiktok
     [Arguments]     ${order_id}    ${reverse_status_value}=1     #    reverse_status_value đƠN Hủy về tab chưa xử lý, có hiện button đồng ý, từ chối hủy đơn trên tab đơn hủy
     ${reverse_order_id}    Tạo - sửa đơn trả hàng hoàn tiền tiktok     ${order_id}                 1
@@ -68,3 +62,22 @@ Kiểm tra đơn hàng không ở trạng thái chưa sẵn sàng giao
     [Arguments]     ${order_id}
     ${check}    run keyword and return status     Tìm đơn đặt hàng theo tab                       ${order_id}     unprocessed   order_process=1
     should be equal as strings     ${check}       False
+
+Kiểm tra đơn hàng trong danh sách lỗi Pos Online
+    [Arguments]    ${ma_dh_kv}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}     Kiểm tra danh sách đơn hàng lỗi Pos Online   ${ma_dh_kv}
+
+Kiểm tra danh sách đơn hàng lỗi Pos Online
+    [Arguments]    ${ma_dh_kv}
+    ${response}     Lấy danh sách đơn hàng lỗi Pos Online    ${ma_dh_kv}
+    should contain    ${response.text}      ${ma_dh_kv}
+
+Lấy danh sách đơn hàng lỗi Pos Online
+    [Arguments]    ${ma_dh_kv}=${EMPTY}
+    ${order_filter}     set variable if    '${ma_dh_kv}'!='${EMPTY}'    &orderCode=${ma_dh_kv}      ${EMPTY}
+    ${headers}          Create Dictionary    Authorization=${bearertoken}     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    accept=application/json
+    Create Session      API    ${CHANNEL_API}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=        Get Request    API    /omnichannel/getChannelOrderSyncError?channelIds=${channel_id}&top=20&skip=0&channelType=&orderCode=&otherSearchTerm=&branchIds=&keySearchProduct=
+    Log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
