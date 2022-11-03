@@ -7,7 +7,7 @@ Library           StringFormat
 Library           ../../Common/Lib/authorize.py
 
 *** Variables ***
-${endpoint_shopee_webhook_tool}                     ${API_URL}
+${endpoint_shopee_webhook_tool}                     ${endpoint_webhook_tool}
 ${endpoint_shopee_webhook_update_stt}               /webhook/shopeeOrderUpdateStatus
 ${endpoint_kvpos_oders}                             https://k8s.kvpos.com:53025
 ${endpoint_oders_get}                               /orders/get
