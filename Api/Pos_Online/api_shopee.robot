@@ -18,6 +18,29 @@ ${endpoint_make_return_order}                       /api/v1/returns/make-return-
 ${endpoint_get_return_order}                        /api/v1/returns/get
 
 *** Keywords ***
+Lấy tất cả danh sách hàng hóa lỗi sàn shopee
+    ${path}    set variable     /omnichannel/getChannelProductSyncError?channelIds=&top=20&skip=0&channelType=2&ErrorType=&ProductSearchTerm=
+    # GET req
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    Create Session    lolo1    ${CHANNEL_API}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Get request     lolo1    ${path}     headers=${headers}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    [Return]     ${resp1}
+
+Lấy danh sách đồng bộ hàng hóa lỗi tại liên kết hàng hóa theo tên shop
+    [Documentation]    Cho 1 shop hàng hóa
+    [Arguments]    ${shopee_name}
+    ${channel_id}    ${none}    get shopee channel id and identitykey id thr api     ${shopee_name}
+    ${path}    set variable     /omnichannel/getproductbychannelid?ChannelId=${channel_id}&BranchId=${BRANCH_ID}&channelType=2&%&%24skip=0&IsSyncSuccess=false
+    # GET req
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    Create Session    lolo1    ${CHANNEL_API}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Get request     lolo1    ${path}     headers=${headers}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    [Return]     ${resp1}
+
 Xóa hóa đơn ra khỏi Danh sách hóa đơn lỗi
     [Arguments]    ${shopee_name}    ${ma_don_hang}
     ${resp}    Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi     ${shopee_name}      ${ma_don_hang}
