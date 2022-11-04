@@ -241,6 +241,13 @@ Get item information via tiktok api
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
 
+Get product name in Tiktok by product code thr API
+    [Arguments]    ${input_tiktok}     ${input_product}     #${input_product}= mã sp sàn
+    ${response}     Get item information via tiktok api     ${input_tiktok}     ${input_product}
+    ${product_name}     get value from json     ${response.json()}    $..product_name
+    ${product_name}     set variable    ${product_name}[0]
+    [Return]    ${product_name}
+
 Tạo đơn đặt hàng tiktok qua API    #order_status = 111
     [Arguments]     ${list_sku_san_pham}      ${input_tiktok}   ${payment_method}=CASH_ON_DELIVERY  ${order_status}=111     ${sub_total}=1   ${platform_discount}=0   ${shipping_fee_seller_discount}=0
     ${rand_str}     generate random string      10
@@ -256,7 +263,8 @@ Tạo đơn đặt hàng tiktok qua API    #order_status = 111
     FOR     ${index}    IN RANGE    ${length}
             ${get_item_id}     ${get_map_id}     Get map id, item id in Tiktok by product code thr API        ${input_tiktok}    ${list_sku_san_pham[${index}]}
             ${get_parent_item_id}                Get ParentItemId in Tiktok by product code thr API           ${input_tiktok}    ${list_sku_san_pham[${index}]}
-            append to list    ${data_item}    {"product_id": "${get_parent_item_id}", "product_name": "váy công sở", "quantity": 1, "seller_sku": "", "sku_display_status": 111, "sku_ext_status": 0, "sku_id": "${get_item_id}", "sku_image": "https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/27c0818bb43940e5b4a07f0e90486714~tplv-o3syd03w52-origin-jpeg.jpeg?", "sku_name": "SP0001", "sku_original_price": 10000, "sku_platform_discount": 0, "sku_sale_price": 10000, "sku_seller_discount": 0, "sku_type": 3}], "order_line_list": [ { "order_line_id": "576515151586167461", "sku_id": "${get_item_id}" }
+            ${product_name}                      Get product name in Tiktok by product code thr API           ${input_tiktok}    ${list_sku_san_pham[${index}]}
+            append to list    ${data_item}    {"product_id": "${get_parent_item_id}", "product_name": "${product_name}", "quantity": 1, "seller_sku": "", "sku_display_status": 111, "sku_ext_status": 0, "sku_id": "${get_item_id}", "sku_image": "https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/27c0818bb43940e5b4a07f0e90486714~tplv-o3syd03w52-origin-jpeg.jpeg?", "sku_name": "${list_sku_san_pham[${index}]}", "sku_original_price": 10000, "sku_platform_discount": 0, "sku_sale_price": 10000, "sku_seller_discount": 0, "sku_type": 3}], "order_line_list": [ { "order_line_id": "576515151586167461", "sku_id": "${get_item_id}" }
     END
     log     ${data_item}
     ${data_item}    Convert List to String    ${data_item}

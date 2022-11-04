@@ -12,7 +12,7 @@ ${ma_SKU_san_pham_tren_san}                   SP9555557633
 ${ma_sp_kv}                                   SP9555557756
 ${ten_san_pham_tren_kv}                       auto_tittok_pos
 ${gia_sp_kv}                                  1000
-
+@{list_sku_san_pham}                          SP9555557633
 #case liên kết 1-n
 ${ten_san_pham_tren_san_1}                    búp bê cute - màu trắng
 ${ma_SKU_san_pham_tren_san_1}                 ZINZIN03
@@ -28,7 +28,8 @@ Login qua API
 Kiểm tra danh sách đặt hàng lỗi với lỗi hàng hóa chưa liên kết
     [Tags]    KOL-14296
 #    Kiểm tra và hủy liên kết hh đối với sp trên sàn     ${ma_SKU_san_pham_tren_san}
-#    Tạo đơn đặt hàng tiktok                             ${ma_SKU_san_pham_tren_san}
-    Kiểm tra đơn hàng trong danh sách lỗi Pos Online               298731768
+    Tạo đơn đặt hàng tiktok                             ${list_sku_san_pham}
+#    Kiểm tra đơn hàng trong danh sách lỗi Pos Online    ${order_id}
 #    Mapping hàng hóa trên Pos online                    ${tiktok_shop}     ${ma_SKU_san_pham_tren_san}       ${ma_sp_kv}
 #    Đồng bộ lại đơn hàng lỗi                            ${ma_dh_kv}
+#    ${product_name}                      Get product name in Tiktok by product code thr API           ${tiktok_shop}    ${ma_SKU_san_pham_tren_san}
