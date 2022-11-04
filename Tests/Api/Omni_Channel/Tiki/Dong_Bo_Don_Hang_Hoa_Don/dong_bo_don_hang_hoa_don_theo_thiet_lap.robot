@@ -13,7 +13,7 @@ Suite Setup        Login qua API
 
 *** Test Cases ***
 [Tiki] Đồng bộ đơn hàng theo option tạo hôm nay
-    [Tags]    KOL-7698   order   tiki  api   system    dev
+    [Tags]    KOL-7698   order   tiki  api   #system    dev
     [Setup]    Kiểm tra hàng hóa KV đã được tạo                     ${list_ma_hang_KV_1[0]}           ${list_ten_sp_tren_san_1[0]}
     Lấy thông tin cấu hình thiết lập                                tiki
     Bật/Tắt đồng bộ đơn hàng                                        tiki    is_sync_order=${False}
@@ -25,7 +25,7 @@ Suite Setup        Login qua API
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
 
 [Tiki] Đồng bộ đơn hàng theo option tạo sau khi thiết lập
-    [Tags]    KOL-7699   order   tiki   api   system    dev
+    [Tags]    KOL-7699   order   tiki   api   #system    dev
     Lấy thông tin cấu hình thiết lập                                tiki
     Bật/Tắt đồng bộ đơn hàng                                        tiki    is_sync_order=${False}
     Lấy item id của sản phẩm                                        ${list_SKU_sp_tren_san_1[0]}
@@ -36,7 +36,7 @@ Suite Setup        Login qua API
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
 
 [Tiki] Đồng bộ đơn hàng theo option tạo hoặc cập nhật kể từ hôm nay
-    [Tags]    KOL-7700   order   tiki   api   system    dev
+    [Tags]    KOL-7700   order   tiki   api   #system    dev
     Lấy thông tin cấu hình thiết lập                                tiki
     Bật/Tắt đồng bộ đơn hàng                                        tiki    is_sync_order=${False}
     Lấy item id của sản phẩm                                        ${list_SKU_sp_tren_san_1[0]}
@@ -47,7 +47,7 @@ Suite Setup        Login qua API
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
 
 [Tiki] Đồng bộ đơn hàng theo option tạo hoặc cập nhật sau khi thiết lập
-    [Tags]    KOL-7701   order   tiki   api   system    dev
+    [Tags]    KOL-7701   order   tiki   api   #system    dev
     Lấy thông tin cấu hình thiết lập                                tiki
     Bật/Tắt đồng bộ đơn hàng                                        tiki    is_sync_order=${False}
     Lấy item id của sản phẩm                                        ${list_SKU_sp_tren_san_1[0]}

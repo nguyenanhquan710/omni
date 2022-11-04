@@ -43,7 +43,7 @@ Tạo phiếu nhập hàng mới với nhiều sản phẩm
     log     ${body}
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
     ${headers}     Create Dictionary    Content-Type=application/json    Retailer=${Retailer}    Authorization=${bearer}
-    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}    Post request    session1    /fp/purchase-orders    data=${body}
     log    ${response.text}
     Log    ${response.request.body}
@@ -55,7 +55,7 @@ Lấy thông tin chi tiết phiếu nhập hàng theo id
     [Arguments]     ${id_phieu_nhap}
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
     ${headers}     Create Dictionary    Content-Type=application/json    Retailer=${Retailer}    Authorization=${bearer}
-    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}    Get request    session1    fp/purchase-orders/${id_phieu_nhap}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -65,7 +65,7 @@ Lấy thông tin phiếu nhập hàng đã bị hủy
     [Documentation]     Status=4
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
     ${headers}     Create Dictionary    Content-Type=application/json    Retailer=${Retailer}    Authorization=${bearer}
-    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}    Get request    session1    fp/purchase-orders?Status=4&skip=0&top=20
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -76,7 +76,7 @@ Xóa phiếu nhập hàng
     #URL: https://api-mobileprem.kiotonline.com/fp/purchase-orders?IsVoidPayment=1&id=1001974699
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
     ${headers}     Create Dictionary    Content-Type=application/json    Retailer=${Retailer}    Authorization=${bearer}
-    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}    Delete     session1    /fp/purchase-orders?IsVoidPayment=1&id=${id_phieu_nhap}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -85,7 +85,7 @@ Lấy thông tin màn hình đơn nhập hàng
     [Documentation]     Màn hình đơn nhập KHÔNG Có Đơn bị hủy    Status=3
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
     ${headers}     Create Dictionary    Content-Type=application/json    Retailer=${Retailer}    Authorization=${bearer}
-    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}    Get request    session1    /fp/purchase-orders?Status=3&skip=0&top=20
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -109,7 +109,7 @@ Tạo phiếu nhập hàng mới
     log     ${body}
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
     ${headers}     Create Dictionary    Content-Type=application/json    Retailer=${Retailer}    Authorization=${bearer}
-    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}    Post request    session1    /fp/purchase-orders    data=${body}
     log    ${response.text}
     Log    ${response.request.body}
@@ -129,7 +129,7 @@ Tạo phiếu nhập hàng mới không nhập nhà cung cấp
     log     ${body}
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
     ${headers}     Create Dictionary    Content-Type=application/json    Retailer=${Retailer}    Authorization=${bearer}
-    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}    Post request    session1    /fp/purchase-orders    data=${body}
     log    ${response.text}
     Log    ${response.request.body}

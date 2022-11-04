@@ -7,9 +7,8 @@ Library           StringFormat
 Library           ../../Common/Lib/authorize.py
 
 *** Variables ***
-${endpoint_shopee_webhook_tool}                     https://kvpos.com:57923
-${endpoint_shopee_webhook_update_stt}               /webhook/shopeeOrderUpdateStatus
-${endpoint_kvpos_oders}                             https://k8s.kvpos.com:53025
+${endpoint_shopee_webhook_tool}                     ${endpoint_webhook_tool}
+${endpoint_shopee_webhook_update_stt}               /api/webhookshopee
 ${endpoint_oders_get}                               /orders/get
 ${shopee_shop}                                      Platform SANDBOX 3218 240f8e7da4611a92a8f6
 ${endpoint_cancel_oder_raw}                         /orders/{}/cancel
@@ -18,11 +17,175 @@ ${endpoint_make_return_order}                       /api/v1/returns/make-return-
 ${endpoint_get_return_order}                        /api/v1/returns/get
 
 *** Keywords ***
+Xóa hóa đơn ra khỏi Danh sách hóa đơn lỗi
+    [Arguments]    ${shopee_name}    ${ma_don_hang}
+    ${resp}    Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi     ${shopee_name}      ${ma_don_hang}
+    ${id_don_loi}    set variable     ${resp.json()['Data'][0]['Id']}
+    # delete req
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    Create Session    lolo1    ${CHANNEL_API}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Delete     lolo1    /invoice/errors/${id_don_loi}     headers=${headers}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+
+Chờ đến khi hóa đơn xuất hiện trên danh sách lỗi
+    [Arguments]    ${shopee_name}    ${ma_don_hang}
+    wait until keyword succeeds     ${retry}x    ${retry_interval}    Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi   ${shopee_name}    ${ma_don_hang}
+
+Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi
+    [Arguments]     ${shopee_name}    ${ma_don_hang}    #${ma_don_hang}    Chỉ chứa order_sn ví dụ: KOL1666840798443
+    ${channel_id}    ${none}    get shopee channel id and identitykey id thr api     ${shopee_name}
+    ${path}    set variable     /omnichannel/getChannelInvoiceSyncError?channelType=&skip=0&top=20&channelIds=${channel_id}&invoiceCode=${ma_don_hang}&otherSearchTerm=&branchIds=&keySearchProduct=
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    Create Session    lolo1    ${CHANNEL_API}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Get Request    lolo1    ${path}      headers=${headers}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    # check kq
+    should contain     ${resp1.text}     "Code":"HDSPE_${ma_don_hang}"
+    [Return]     ${resp1}
+
+Xóa đơn hàng lỗi ra khỏi Danh sách đơn đặt hàng lỗi
+    [Arguments]    ${shopee_name}    ${ma_don_hang}
+    ${resp}    Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi     ${shopee_name}      ${ma_don_hang}
+    ${id_don_loi}    set variable     ${resp.json()['Data'][0]['Id']}
+    # delete req
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    Create Session    lolo1    ${CHANNEL_API}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Delete     lolo1    /order/errors/${id_don_loi}     headers=${headers}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+
+Chờ đến khi đơn hàng xuất hiện trên danh sách lỗi
+    [Arguments]    ${shopee_name}    ${ma_don_hang}
+    wait until keyword succeeds     ${retry}x    ${retry_interval}    Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi    ${shopee_name}    ${ma_don_hang}
+
+Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi
+    [Arguments]     ${shopee_name}    ${ma_don_hang}
+    ${channel_id}    ${none}    get shopee channel id and identitykey id thr api     ${shopee_name}
+    ${path}    set variable     /omnichannel/getChannelOrderSyncError?channelIds=&top=20&skip=0&channelType=&orderCode=${ma_don_hang}&otherSearchTerm=&branchIds=&keySearchProduct=
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    Create Session    lolo1    ${CHANNEL_API}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Get Request    lolo1    ${path}      headers=${headers}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    # check kq
+    should contain     ${resp1.text}     "Code":"DHSPE_${ma_don_hang}"
+    [Return]     ${resp1}
+
+Lọc hàng hóa theo trạng thái
+    [Documentation]     Tất cả = all,    Đã liên kết thì IsConnected=true, chưa liên kết    IsConnected=false
+    [Arguments]    ${shopee_name}    ${trang_thai_lien_ket}    # ${trang_thai_lien_ket} = true hoặc false
+    ${channel_id}    ${none}    get shopee channel id and identitykey id thr api     ${shopee_name}
+    ${path_1}    set variable    /omnichannel/getproductbychannelid?ChannelId=${channel_id}&BranchId=${BRANCH_ID}&channelType=2&IsConnected=${trang_thai_lien_ket}
+    ${path_2}    set variable    /omnichannel/getproductbychannelid?ChannelId=${channel_id}&BranchId=${BRANCH_ID}&channelType=2
+    ${path}    set variable if     '${trang_thai_lien_ket}'!='all'      ${path_1}      ${path_2}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    Create Session    lolo1    ${CHANNEL_API}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Get Request    lolo1    ${path}      headers=${headers}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    [Return]     ${resp1}
+
+Hủy kết nối giữa hh sàn và Kv nếu có
+    [Arguments]     ${shopee_name}    ${sku_hh_san}
+    ${resp}    Lấy thông tin hàng hóa sàn shopee tại KV    ${shopee_name}    ${sku_hh_san}
+    ${check}    run keyword and return status     should contain     ${resp.text}    "KvProductSku":""
+    run keyword if     '${check}'=='False'    Xóa liên kết hàng hóa pos     ${shopee_name}    ${sku_hh_san}
+
+Liên kết hàng hóa sàn và Kv pos bằng item id
+    [Arguments]     ${shopee_name}    ${item_id}     ${ma_hh_kv}
+    #lấy thông tin KV
+    ${retailer_id}    get retailerid
+    ${channel_id}    ${none}    get shopee channel id and identitykey id thr api     ${shopee_name}
+    #lấy thông tin hh sàn
+    ${resp}    Lấy thông tin hàng hóa sàn shopee tại KV    ${shopee_name}     ${item_id}
+    ${sku_sp}    set variable     ${resp.json()['Data'][0]['ItemSku']}
+    ${item_name}    set variable     ${resp.json()['Data'][0]['ItemName']}
+    ${id_map}    set variable     ${resp.json()['Data'][0]['Id']}
+    #get tt hh KV
+    ${pr_inf}    get product kv info thr api     ${ma_hh_kv}
+    ${kv_pr_id}     set variable     ${pr_inf.json()['Data'][1]['ProductId']}
+    ${kv_pr_name}     set variable     ${pr_inf.json()['Data'][1]['FullName']}
+    # post
+    ${data}    set variable    {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://banhang.shopee.vn/portal/product/${item_id}","Id":"${id_map}","ItemId":"${item_id}","ItemName":"${item_name}","ItemSku":"${sku_sp}","ItemImages":["https://cf.shopee.vn/file/9fe85e9505b7ceca90ca4e1be8c0a62b","https://cf.shopee.vn/file/e8b0cd19f57eff656252e49910961cd4"],"ParentItemId":"${item_id}","ChannelType":2,"Type":1,"RetailerId":${retailer_id},"RetailerCode":"${RETAILER_NAME}","BranchId":${branch_id},"ChannelId":${channel_id},"IsConnected":false,"KvProductId":${kv_pr_id},"KvProductSku":"${ma_hh_kv}","ErrorMessage":"","Status":"UNLIST","ItemIdText":"ID: ${item_id}","ItemSkuText":"SKU: ${sku_sp}","platformProductUrl":"https://banhang.shopee.vn/portal/product/${item_id}","kvProductUrl":"${web_url}Products?Code=","isLoading":false,"outputClass":"","KvProductFullName":"${kv_pr_name}"}}
+    log    ${data}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    Create Session    lolo1    ${CHANNEL_API}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Post Request    lolo1    /omnichannel/addproductandmapping      headers=${headers}    data=${data}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    #check kq:
+    ${resp}    Lấy thông tin hàng hóa sàn shopee tại KV    ${shopee_name}     ${sku_sp}
+    ${check}    should contain     ${resp.text}    "KvProductSku":"${ma_hh_kv}"
+
+Xóa liên kết hàng hóa pos
+    [Arguments]    ${shopee_name}    ${sku_sp}    ${item_id_2}=no
+    Lấy thông tin cấu hình thiết lập     shopee
+    Tùy chỉnh đồng bộ mapping hàng hóa     shopee    False
+    ${channel_id}    ${none}    get shopee channel id and identitykey id thr api     ${shopee_name}
+    # lấy thông tin hh sàn
+    ${resp}    Lấy thông tin hàng hóa sàn shopee tại KV    ${shopee_name}     ${sku_sp}
+    ${kv_pr_id}    set variable     ${resp.json()['Data'][0]['KvProductId']}
+    ${ma_hh_kv}    set variable     ${resp.json()['Data'][0]['KvProductSku']}
+    ${item_id_1}    set variable     ${resp.json()['Data'][0]['ItemId']}
+    ${item_id}    set variable if     '${item_id_2}'!='no'    ${item_id_2}     ${item_id_1}
+    # post req
+    ${data}    set variable    {"ChannelId":${channel_id},"KvProductId":${kv_pr_id},"ChannelProductId":"${item_id}"}
+    log    ${data}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    Create Session    lolo1    ${CHANNEL_API}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Post Request    lolo1    /omnichannel/deleteProductMapping      headers=${headers}    data=${data}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    #check kq:
+    ${resp}    Lấy thông tin hàng hóa sàn shopee tại KV    ${shopee_name}     ${sku_sp}
+    ${check}    should contain     ${resp.text}    "KvProductSku":""
+    log to console     đã xóa liên kết hh ${sku_sp} sàn và hh ${ma_hh_kv} trên KV
+
+Liên kết hàng hóa sàn và Kv pos 1 -1
+    [Arguments]     ${shopee_name}    ${sku_sp}     ${ma_hh_kv}
+    #lấy thông tin KV
+    ${retailer_id}    get retailerid
+    ${channel_id}    ${none}    get shopee channel id and identitykey id thr api     ${shopee_name}
+    #lấy thông tin hh sàn
+    ${resp}    Lấy thông tin hàng hóa sàn shopee tại KV    ${shopee_name}     ${sku_sp}
+    ${check}    run keyword and return status     should contain     ${resp.text}    "KvProductId":0
+    run keyword if     '${check}'=='False'        Xóa mapping HH Shopee bằng sản phẩm trên sàn    ${shopee_name}    ${sku_sp}
+    ${item_id}    set variable     ${resp.json()['Data'][0]['ItemId']}
+    ${item_name}    set variable     ${resp.json()['Data'][0]['ItemName']}
+    ${id_map}    set variable     ${resp.json()['Data'][0]['Id']}
+    #get tt hh KV
+    ${pr_inf}    get product kv info thr api     ${ma_hh_kv}
+    ${kv_pr_id}     set variable     ${pr_inf.json()['Data'][1]['ProductId']}
+    ${kv_pr_name}     set variable     ${pr_inf.json()['Data'][1]['FullName']}
+    # post
+    ${data}    set variable    {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://banhang.shopee.vn/portal/product/${item_id}","Id":"${id_map}","ItemId":"${item_id}","ItemName":"${item_name}","ItemSku":"${sku_sp}","ItemImages":["https://cf.shopee.vn/file/9fe85e9505b7ceca90ca4e1be8c0a62b","https://cf.shopee.vn/file/e8b0cd19f57eff656252e49910961cd4"],"ParentItemId":"${item_id}","ChannelType":2,"Type":1,"RetailerId":${retailer_id},"RetailerCode":"${RETAILER_NAME}","BranchId":${branch_id},"ChannelId":${channel_id},"IsConnected":false,"KvProductId":${kv_pr_id},"KvProductSku":"${ma_hh_kv}","ErrorMessage":"","Status":"UNLIST","ItemIdText":"ID: ${item_id}","ItemSkuText":"SKU: ${sku_sp}","platformProductUrl":"https://banhang.shopee.vn/portal/product/${item_id}","kvProductUrl":"${web_url}Products?Code=","isLoading":false,"outputClass":"","KvProductFullName":"${kv_pr_name}"}}
+    log    ${data}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    Create Session    lolo1    ${CHANNEL_API}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Post Request    lolo1    /omnichannel/addproductandmapping      headers=${headers}    data=${data}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    #check kq:
+    ${resp}    Lấy thông tin hàng hóa sàn shopee tại KV    ${shopee_name}     ${sku_sp}
+    should contain     ${resp.text}    "KvProductSku":"${ma_hh_kv}"
+
+Lấy thông tin hàng hóa sàn shopee tại KV
+    [Arguments]     ${shopee_name}    ${sku_sp}
+    ${channel_id}    ${none}    get shopee channel id and identitykey id thr api     ${shopee_name}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}
+    Create Session    lolo1    ${CHANNEL_API}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Get Request    lolo1    /omnichannel/getproductbychannelid?ChannelId=${channel_id}&BranchId=${BRANCH_ID}&channelType=2&$top=10&$skip=0&ItemSku=${sku_sp}     headers=${headers}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    [Return]     ${resp1}
+
 In phiếu giao cho đơn hàng shopee
     [Documentation]     iN PHIẾU Giao 1 đơn hàng in phiếu giao phải in với đơn có Tracking no (dưới thông tin vận chuyển có Tracking no) => ko thì sẽ báo lỗi 412
     [Arguments]     ${ma_don_hang}
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
-    Create Session    lolo1    ${endpoint_kvpos_oders}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo1    ${endpoint_kvpos_oders}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Get Request    lolo1    /orders/airway-bills-v2?orderIds=${ma_don_hang}&platform=ShopeeOrder&airwayBillType=THERMAL_AIR_WAYBILL      headers=${headers}
     Log    ${resp1.text}
     Should Be Equal As Strings    ${resp1.status_code}    200
@@ -39,7 +202,7 @@ In phiếu giao hàng loạt cho đơn hàng shopee
     ${encode_orderID}    Convert List to String       ${encode_orderID}
     ${encode_orderID}    remove string      ${encode_orderID}     ,
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
-    Create Session    lolo1    ${endpoint_kvpos_oders}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo1    ${endpoint_kvpos_oders}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Get Request    lolo1    /orders/airway-bills-v2?orderIds=${encode_orderID}&platform=ShopeeOrder&airwayBillType=THERMAL_AIR_WAYBILL     headers=${headers}
     Log    ${resp1.text}
     Should Be Equal As Strings    ${resp1.status_code}    200
@@ -51,7 +214,7 @@ Click sẵn sàng giao với một đơn shopee
     ${ship_id}    set variable      ${resp.json()['orders'][0]['_id']}
     ${body}    set variable      {"OrderProcess":2}     #    OrderProcess=2 đã sẵn sàng giao
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
-    Create Session    lolo1    ${endpoint_kvpos_oders}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo1    ${endpoint_kvpos_oders}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Put Request    lolo1    /orders/${ship_id}      headers=${headers}    data=${body}
     Should Be Equal As Strings    ${resp1.status_code}    200
     Log    ${resp1.text}
@@ -61,7 +224,7 @@ Click Hủy đơn trên tab Đơn hủy
     [Documentation]     ${yes_no}=ACCEPT : Đồng ý hủy đơn,    ${yes_no}=REJECT    Không đồng ý hủy đơn
     [Arguments]    ${ma_don_hang}     ${yes_no}
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
-    Create Session    lolo1    ${endpoint_kvpos_oders}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo1    ${endpoint_kvpos_oders}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${body}    set variable     {"shopId":${shopee_api_shop_id},"platform":"ShopeeOrder","operation":"${yes_no}"}
     ${resp1}=    Post Request    lolo1    /orders/${ma_don_hang}/buyer-cancellation     headers=${headers}    data=${body}
     Log    ${resp1.text}
@@ -72,7 +235,7 @@ Click Hủy đơn trên tab Đơn hủy
 Click xác nhận đơn trả hàng hoàn tiền
     [Arguments]    ${returnsn}    # returnsn KHÔNG phải mã đơn hàng, mà là id đơn hàng hoàn trả
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
-    Create Session    lolo1    ${endpoint_kvpos_oders}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo1    ${endpoint_kvpos_oders}    verify=False   timeout=${timeout}     max_retries=${max_retries}
 #    ${data}    set variable    shopId=${shopee_api_shop_id}&platform=ShopeeOrder
     ${resp1}=    Post Request    lolo1    /returns/${returnsn}/confirm?shopId=${shopee_api_shop_id}&platform=ShopeeOrder      headers=${headers}    #data=${data}
     Log    ${resp1.text}
@@ -82,7 +245,7 @@ Click xác nhận đơn trả hàng hoàn tiền
 Lấy thông tin hãng vận chuyển
     [Arguments]     ${ma_don_hang}
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
-    Create Session    lolo1    ${endpoint_kvpos_oders}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo1    ${endpoint_kvpos_oders}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Get Request    lolo1    /logistics/shopee/init_info?shopId=${shopee_api_shop_id}&orderId=${ma_don_hang}      headers=${headers}
     Log    ${resp1.text}
     Should Be Equal As Strings    ${resp1.status_code}    200
@@ -110,7 +273,7 @@ Click Xác nhận đơn hàng loạt bằng API
     #####
     ${body}    Set Variable if    '${phuong_thuc_giao}'=='0'     {"orders":[${data}],"pickUp":1,"dropOff":0}     {"orders":[${data}],"pickUp":0,"dropOff":1}
     Log    ${body}
-    Create Session    lolo1    ${endpoint_kvpos_oders}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo1    ${endpoint_kvpos_oders}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo1    /logistics/shopee/bulk-init   data=${body}    headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.text}
@@ -129,7 +292,7 @@ Huỷ đơn hàng sàn shopee qua API
     ${get_item_id}   ${get_parent_item_id}     ${get_item_sku}    Get item id, parent item id and item sku in Shopee by Shopee Product Sku thr API    ${input_shopee}    ${item_sku}
     ${data_cancel_oder}    Set Variable    {"orderId":"${ordersn}","shopId":${get_identitykey_id},"platform":"ShopeeOrder","cancelReason":"${cancelReason}","itemId":${get_item_id},"variationId":0}
     Log    ${data_cancel_oder}
-    Create Session    lolo1    ${endpoint_kvpos_oders}   timeout=${timeout}     max_retries=${max_retries}    verify=True
+    Create Session    lolo1    ${endpoint_kvpos_oders}   timeout=${timeout}     max_retries=${max_retries}    verify=False
     ${resp1}=    Post Request    lolo1    ${endpoint_cancel_oder}   data=${data_cancel_oder}    headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -165,7 +328,7 @@ Tạo đơn hàng sàn Shopee Pos Online
     ${data}         Catenate    { "recipientAddress": { "name": "${ten_kh}", "phone": "${dien_thoai}", "city": "${dia_chi}", "district": "${phuong_xa}", "state": "${dia_chi}", "fullAddress": "${dia_chi}" }, "messageToSeller": "${phuong_xa}", "note": "${phuong_xa}", "orderItems": [${data_item}], "trackingNo": "${trackingNo}", "buyerUsername": "${ten_kh}", "shopId": ${get_identitykey_id} }
     Log    ${data}
     ${headers}    Create Dictionary    Content-Type=application/json
-    Create Session    lolo    ${endpoint_shopee_tool}   verify=True   timeout=${timeout}     max_retries=${max_retries}     verify=True
+    Create Session    lolo    ${endpoint_shopee_tool}   verify=False   timeout=${timeout}     max_retries=${max_retries}     verify=False
     ${resp}=    Post Request    lolo    ${endpoint_shopee_create_order}   data=${data}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -218,7 +381,7 @@ Tạo đơn hàng return sàn Shopee Pos Online
     ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
     ${data}         Catenate    { "images": [ "https://cf.shopee.vn/file/e0008eeb69cab320f013026572088f2d_tn", "https://cf.shopee.vn/file/d72167ca4b6b3754804203660b0c42f3_tn" ], "reason": "DIFFERENT_DESCRIPTION", "text_reason": "REQUESTED by auto test", "items": [${data_item}], "user": { "username": "${ten_kh}", "email": "", "portrait": "" }, "refund_amount": 0, "tracking_number": "", "ordersn": "${order_sn}", "shopid": ${shopee_api_shop_id}, "dispute_reason": "OTHER", "dispute_text_reason": "REQUESTED", "needs_logistics": false, "amount_before_discount": 0, "status": "${return_stt}" }
     Log    ${data}
-    Create Session    lolo1    ${endpoint_shopee_tool}   timeout=${timeout}     max_retries=${max_retries}     verify=True
+    Create Session    lolo1    ${endpoint_shopee_tool}   timeout=${timeout}     max_retries=${max_retries}     verify=False
     ${headers}    Create Dictionary    Content-Type=application/json
     ${resp1}=    Post Request    lolo1    /api/v1/returns/make-return-order     data=${data}    headers=${headers}
     Log    ${resp1.request.body}
@@ -237,7 +400,7 @@ Lấy danh sách đơn hàng hoàn trả
     ${headers}    Create Dictionary    Content-Type=application/json
     ${data}    Set Variable    {"pagination_offset": 0, "pagination_entries_per_page": 20, "create_time_from": ${createTime}, "create_time_to": ${timestamp}, "timestamp": ${timestamp}, "shopid": ${shopee_api_shop_id}, "partner_id": ${shopee_api_partner_id} }
     Log    ${data}
-    Create Session    lolo1    ${endpoint_shopee_tool}   timeout=${timeout}     max_retries=${max_retries}    verify=True
+    Create Session    lolo1    ${endpoint_shopee_tool}   timeout=${timeout}     max_retries=${max_retries}    verify=False
     ${resp1}=    Post Request    lolo1    ${endpoint_get_return_order}     data=${data}    headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.text}
@@ -281,7 +444,7 @@ Lấy chi tiết thông tin trạng thái đơn hàng
     ${headers}      create dictionary    Content-Type=application/json
     ${data}     set variable    {"shopid":"${shop_id}","ordersn_list":["${order_sn}"]}
     log    ${data}
-    create session    lolo1     ${endpoint_shopee_tool}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    create session    lolo1     ${endpoint_shopee_tool}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=   post request    lolo1   ${endpoint_get_order}   data=${data}    headers=${headers}
     log    ${resp1.request.body}
     log    ${resp1.json()}
@@ -318,7 +481,7 @@ Post Webhook trạng thái đơn
     Create Session    lolo1    ${endpoint_shopee_webhook_tool}   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo1    ${endpoint_shopee_webhook_update_stt}   data=${data_webhook_update_stt}    headers=${headers}
     Log    ${resp1.request.body}
-    Log    ${resp1.json()}
+    Log    ${resp1.text}
     log    ${resp1.status_code}
     Should Be Equal As Strings    ${resp1.status_code}    200
 
@@ -375,7 +538,7 @@ Tạo đơn hàng có trạng thái UNPAID trên sàn Shopee Pos Online
     ${data}         Catenate    { "recipientAddress": { "name": "${ten_kh}", "phone": "${dien_thoai}", "city": "${dia_chi}", "district": "${phuong_xa}", "state": "${dia_chi}", "fullAddress": "${dia_chi}" }, "messageToSeller": "${phuong_xa}", "note": "${phuong_xa}", "orderItems": [${data_item}], "trackingNo": "${trackingNo}", "buyerUsername": "${ten_kh}", "shopId": ${get_identitykey_id} }
     Log    ${data}
     ${headers}    Create Dictionary    Content-Type=application/json
-    Create Session    lolo    ${endpoint_shopee_tool}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${endpoint_shopee_tool}   verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    ${endpoint_shopee_create_order}   data=${data}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -398,7 +561,7 @@ Tạo đơn hàng có trạng thái UNPAID trên sàn Shopee Pos Online
 Lấy tất cả đơn hàng chưa sẵn sàng giao trong DS Đã xử lý
     Get BearerToken as suite variable    admin
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
-    ${data_cancel_oder}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034","tab":"processed","exact":true,"OrderProcess":1}
+    ${data_cancel_oder}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034,1106,1107,1108,1109,1110,1098,1099,1100,1101,1102,1103,1104,1105,78,1097,11,1096,9","tab":"processed","exact":true,"OrderProcess":1}
     Log    ${data_cancel_oder}
     Create Session    lolo1    ${endpoint_kvpos_oders}   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo1    ${endpoint_oders_get}   data=${data_cancel_oder}    headers=${headers}

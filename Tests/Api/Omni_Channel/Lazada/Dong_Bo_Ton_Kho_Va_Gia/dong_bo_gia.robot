@@ -4,6 +4,7 @@ Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 
 Suite Setup       Login qua API
 Test Setup        run keywords      Kiểm tra bảng giá đã được tạo              AutoPricebook
+...                AND              Kiểm tra bảng giá đã được tạo              lazada
 ...                AND              Kiểm tra hàng hóa KV đã được tạo           ${ma_sp_kv}         ${ma_sp_kv}
 *** Variables ***
 ${ma_sku_lazada}              AUTOinventoryCaseLazada
@@ -135,14 +136,14 @@ ${ma_sp_kv}                   AUTOinventoryCaseLazada
 
 [Lazada] Kiểm tra đồng bộ giá bán khi bảng giá bị xóa
     [Tags]    KOL-10280    lazada     system    live   dev  api     price
-    Kiểm tra bảng giá đã được tạo                               lazada
+    Kiểm tra bảng giá đã được tạo                               lazada1
     Lấy id hàng hóa trên KV                                     ${ma_sp_kv}
-    Lấy id bảng giá                                             lazada
+    Lấy id bảng giá                                             lazada1
     Thêm mới hàng hóa vào bảng giá qua API                      ${pricebook_id}       ${id_sp_kv}
     Mapping hàng hóa trên sàn Lazada với sản phẩm KV            ${ma_sku_lazada}      ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập                            lazada
     Bật đồng bộ giá                                             lazada                ${pricebook_id}        ${pricebook_id}
-    Xóa bảng giá qua API                                        lazada
+    Xóa bảng giá qua API                                        lazada1
     Lấy item id của sản phẩm                                    ${lazada_shop}        ${ma_sp_kv}
     Lấy giá của hàng hóa trên sàn tmdt lazada
     Thay đổi giá của sản phẩm                                   ${ma_sp_kv}

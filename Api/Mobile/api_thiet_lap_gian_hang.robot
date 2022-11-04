@@ -15,7 +15,7 @@ Chỉnh sửa nội dung thông tin gian hàng qua API
     ${body}    catenate    { "Address": "${dia_chi}", "Location": "", "Phone": "${dien_thoai}", "IsDeleteLogo": false, "Name": "${ten_gian_hang}" }
     log    ${body}
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    Content-Type=multipart/form-data
-    Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}    requestslibrary.post request     session1    /fp/settings/retail    data=${body}
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -29,7 +29,7 @@ Bật/tắt chức năng cho phép đặt hàng khi hết tồn kho trong thiế
     log    ${body}
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    Content-Type=application/json
     log    ${headers}
-    Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}    requestslibrary.post request     session1    /fp/settings   data=${body}
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -42,7 +42,7 @@ Bật/tắt thiết lập mặc định chọn giao hàng khi tạo đơn
     log    ${body}
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    Content-Type=application/json
     log    ${headers}
-    Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}    requestslibrary.post request     session1    /fp/settings   data=${body}
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200
