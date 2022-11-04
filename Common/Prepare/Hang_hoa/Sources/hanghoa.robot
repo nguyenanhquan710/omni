@@ -376,7 +376,7 @@ Get product kv Info thr API
     ${uri_tim_hh}     replace string     ${uri_tim_hh}    {0}    ${branchid_new}
     ${resp1}    get request      alias1    ${uri_tim_hh}     headers=${header}
     Log    ${resp1.request.body}
-    Log    ${resp1.json()}
+    Log    ${resp1.text}
     log    ${resp1.status_code}
     [Return]     ${resp1}
 

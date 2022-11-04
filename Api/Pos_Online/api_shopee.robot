@@ -30,7 +30,7 @@ Xóa hóa đơn ra khỏi Danh sách hóa đơn lỗi
 
 Chờ đến khi hóa đơn xuất hiện trên danh sách lỗi
     [Arguments]    ${shopee_name}    ${ma_don_hang}
-    wait until keyword succeeds     ${retry}    ${retry_interval}    Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi   ${shopee_name}    ${ma_don_hang}
+    wait until keyword succeeds     ${retry}x    ${retry_interval}    Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi   ${shopee_name}    ${ma_don_hang}
 
 Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi
     [Arguments]     ${shopee_name}    ${ma_don_hang}    #${ma_don_hang}    Chỉ chứa order_sn ví dụ: KOL1666840798443
@@ -58,7 +58,7 @@ Xóa đơn hàng lỗi ra khỏi Danh sách đơn đặt hàng lỗi
 
 Chờ đến khi đơn hàng xuất hiện trên danh sách lỗi
     [Arguments]    ${shopee_name}    ${ma_don_hang}
-    wait until keyword succeeds     ${retry}    ${retry_interval}    Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi    ${shopee_name}    ${ma_don_hang}
+    wait until keyword succeeds     ${retry}x    ${retry_interval}    Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi    ${shopee_name}    ${ma_don_hang}
 
 Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi
     [Arguments]     ${shopee_name}    ${ma_don_hang}

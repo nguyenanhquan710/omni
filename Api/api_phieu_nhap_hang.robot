@@ -24,6 +24,38 @@ ${endpoint_nh_timkiem_theo_sp}    /purchaseOrders?format=json&Includes=Branch&In
 ${endpoint_delete_pnh}    /purchaseOrders?CompareStatus=3&Id={0}&IsVoidPayment=true    #0: id phieu nhap
 ${endpoint_list_purchasepayment}  /purchasepayments/?OrderId={0}&format=json&Includes=User&Includes=OrderValue&Includes=PaidValue&Includes=SupplierName&Includes=PurchaseOrder&Includes=CreatedName&%24inlinecount=allpages&%24orderby=TransDate+desc   #purchase id
 *** Keywords ***
+Tạo phiếu nhập hàng cho hàng hóa thường
+    [Arguments]     ${ma_hh_kv}    ${ten_nha_cc}    ${so_luong_nhap}    #Nhà cung cấp tìm bằng tên nhà cung cấp
+    ### lấy thông tin người dùng
+    ${retailer_id}      get retailerid
+    ${user_id}          get user id
+    ${ui_id}            generate random string      8
+    ######## lây thông tin hàng hóa
+    ${resp}         Get product kv Info thr API     ${ma_hh_kv}
+    ${kv_pr_id}     set variable     ${resp.json()['Data'][1]['ProductId']}
+    ${ten_hh_kv}    set variable     ${resp.json()['Data'][1]['FullName']}
+    ${gia_ban}      set variable     ${resp.json()['Data'][1]['BasePrice']}
+    ${gia_von}      set variable     ${resp.json()['Data'][1]['Cost']}
+    ${gia_von}      convert to integer    ${gia_von}
+    ${gia_nhap}     evaluate     ${so_luong_nhap}*${gia_von}
+    ######### LẤY THÔng tin nhà cung cấp
+    ${resp2}        Lấy thông tin nhà cung cấp     ${ten_nha_cc}
+    ${ma_ncc}       set variable    ${resp2.json()['Data'][1]['Code']}
+    ${sdt_ncc}      set variable    ${resp2.json()['Data'][1]['Phone']}
+    ${id_ncc}       set variable    ${resp2.json()['Data'][1]['Id']}
+    ####### post request
+    ${headers}      Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}  accept=application/json
+    ${data}         catenate    {"PurchaseOrder":{"Uuid":"42ddcabe-c${ui_id}-1813e","PurchaseOrderDetails":[{"ProductId":${kv_pr_id},"MasterUnitId":${kv_pr_id},"ConversionValue":1,"Product":{"Name":"${ten_hh_kv}","Code":"${ma_hh_kv}","IsLotSerialControl":false,"MasterUnitId":${kv_pr_id},"IsBatchExpireControl":false,"ProductShelvesStr":"","OnHand":2},"ProductName":"${ten_hh_kv}","ProductCode":"${ma_hh_kv}","Description":"","BasePrice":${gia_ban},"Price":${gia_von},"priceAfterDiscount":${gia_von},"Quantity":${so_luong_nhap},"ShowUnit":false,"ListProductUnit":[],"Units":[],"Unit":"","SelectedUnit":${kv_pr_id},"ListProductSerialHavingTrans":[],"ListProductBatchExpireHavingTrans":[],"tabIndex":100,"ViewIndex":1,"TotalValue":${gia_nhap},"Discount":null,"Allocation":0,"AllocationSuppliers":0,"AllocationThirdParty":0,"OrderByNumber":0}],"UserId":${user_id},"CompareUserId":${user_id},"User":{"id":${user_id},"username":"admin","givenName":"${RETAILER_NAME}","Id":${user_id},"UserName":"admin","GivenName":"${RETAILER_NAME}","IsAdmin":true,"IsLimitedByTrans":false,"IsShowSumRow":true,"Theme":null,"Language":null,"MobilePhone":""},"Description":"","Supplier":{"IdOld":0,"TotalInvoiced":0,"CompareCode":"${ma_ncc}","CompareName":"${ten_nha_cc}","ComparePhone":"${sdt_ncc}","IsCusSupCombine":false,"Id":${id_ncc},"Name":"${ten_nha_cc}","Phone":"${sdt_ncc}","RetailerId":${retailer_id},"Code":"${ma_ncc}","CreatedDate":"","CreatedBy":${user_id},"Debt":0,"LocationName":"","WardName":"","BranchId":${BRANCH_ID},"isDeleted":false,"isActive":true,"SearchNumber":"${sdt_ncc}","PurchaseOrders":[],"PurchaseReturns":[],"PurchasePayments":[],"SupplierGroupDetails":[],"OrderSuppliers":[],"CustomerSupplierCombines":[]},"SupplierId":${id_ncc},"CompareSupplierId":0,"SubTotal":${gia_nhap},"Branch":{"id":${BRANCH_ID},"name":"${RETAILER_NAME}","Id":${BRANCH_ID},"Name":"${RETAILER_NAME}","Address":"","LocationName":"","WardName":"","ContactNumber":"","SubContactNumber":null,"GmbStatus":1,"PharmacySyncStatus":null},"Status":1,"StatusValue":"Phiếu tạm","CompareStatusValue":"Phiếu tạm","Discount":0,"CompareDiscount":0,"DiscountRatio":0,"Id":0,"UpdatePurchaseId":0,"Account":{},"Total":${gia_nhap},"TotalQuantity":${so_luong_nhap},"ExpensesOthersTitle":"","ExpensesOthersRtpTitle":"","PurchaseOrderExpensesOthers":[],"PurchaseOrderExpensesOthersRs":[],"PurchaseOrderExpensesOthersRtp":[],"PurchasePayments":[],"ExReturnSuppliers":0,"ExReturnThirdParty":0,"PaidAmount":0,"PayingAmount":0,"ChangeAmount":-${gia_nhap},"paymentMethod":"","BalanceDue":${gia_nhap},"DepositReturn":${gia_nhap},"OriginTotal":${gia_nhap},"PricebookDetail":[],"paymentMethodObj":null,"paymentReturnType":0,"BranchId":${BRANCH_ID}},"PurchaseOrderLargeData":null,"Complete":true,"CopyFrom":0,"PricebookDetail":[],"IsFinalizedOS":false}
+    log             ${data}
+    Create Session    API    ${API_URL}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     Post Request    API    purchaseOrders     data=${data}
+    log             ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    should contain      ${response.text}     "CompareStatusValue":"Đã nhập hàng"
+    ${ma_nh_hang}       set variable     ${response.json()['CompareCode']}
+    log to console      Phiếu nhập hàng ${ma_nh_hang} đã được tạo
+    [Return]    ${response}
+
 Import imei for product
     [Arguments]    ${sp_id}    ${gia_nhap}    ${serialnums}    ${sum_soluong}    ${user_id}
     [Timeout]    5 mins
