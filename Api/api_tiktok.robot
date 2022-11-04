@@ -9,7 +9,7 @@ Resource          ../Api/api_thietlap.robot
 
 *** Variables ***
 ${tiktok_host}                                      https://open-api.tiktokglobalshop.com
-#${mockapi_tiktok}                                   https://kvpos.com:57822
+#${endpoint_tiktok_tool}                                   https://kvpos.com:57822
 ${endpoint_tiktok_get_product_detail}               /api/products/details
 ${endpoint_tiktok}                                  /tiktoks
 ${endpoint_product_tiktok}                          /omnichannel/getproductbychannelid?ChannelId={0}&BranchId={1}&channelType=5
@@ -264,7 +264,7 @@ Tạo đơn đặt hàng tiktok qua API    #order_status = 111
     log     ${data_str}
     ${get_tiktok_identitykey_id}         Get tiktok identitykey id thr API       ${input_tiktok}
     ${headers}     Create dictionary     kv-shop-id=${get_tiktok_identitykey_id}         Authorization=${bearertoken}    content-type=application/json;charset=UTF-8    verify=False
-    create session      lolo     ${mockapi_tiktok}      headers=${headers}    verify=False
+    create session      lolo     ${endpoint_tiktok_tool}      headers=${headers}    verify=False
     ${resp} =    post request    lolo    /mock/orders     data=${data_str}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -279,7 +279,7 @@ Tạo order settlements cho đơn tiktok
     ${body}    set variable     { "order_id" : "${order_id}", "settlement_list" : [ { "product_name" : "", "sett_status" : 4, "settlement_info" : { "affiliate_commission" : "${affiliate_commission}", "currency" : "VND", "payment_fee" : "${payment_fee}", "platform_commission" : "${platform_commission}", "flat_fee": "${flat_fee}", "sales_fee": "${sales_fee}", "platform_promotion" : "0", "refund" : "0", "settlement_amount" : "${settlement_amount}", "settlement_time" : 1651017600, "shipping_fee" : "${shipping_fee}", "shipping_fee_adjustment": "${shipping_fee_adjustment}", "shipping_fee_subsidy" : "0", "user_pay" : "0", "vat" : "${vat}" }, "sku_id" : "0", "sku_name" : "", "unique_key" : 333 } ] }
     ${get_tiktok_identitykey_id}         Get tiktok identitykey id thr API       ${input_tiktok}
     ${headers}     Create dictionary     kv-shop-id=${get_tiktok_identitykey_id}         Authorization=${bearertoken}    content-type=application/json;charset=UTF-8    verify=False
-    create session      lolo     ${mockapi_tiktok}      headers=${headers}
+    create session      lolo     ${endpoint_tiktok_tool}      headers=${headers}
     ${resp} =    post request    lolo    /mock/order/settlements     data=${body}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -309,7 +309,7 @@ Cập nhật đơn đặt hàng tiktok qua API      #order_status = 112
     log     ${data_str}
     ${get_tiktok_identitykey_id}         Get tiktok identitykey id thr API       ${input_tiktok}
     ${headers}     Create dictionary     kv-shop-id=${get_tiktok_identitykey_id}         Authorization=${bearertoken}    content-type=application/json;charset=UTF-8    verify=False
-    create session      lolo     ${mockapi_tiktok}      headers=${headers}    verify=False
+    create session      lolo     ${endpoint_tiktok_tool}      headers=${headers}    verify=False
     ${resp} =    post request    lolo    /mock/orders     data=${data_str}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -339,7 +339,7 @@ Cập nhật đơn đặt hàng tiktok qua API với cancel reason     #order_st
     log     ${data_str}
     ${get_tiktok_identitykey_id}         Get tiktok identitykey id thr API       ${input_tiktok}
     ${headers}     Create dictionary     kv-shop-id=${get_tiktok_identitykey_id}         Authorization=${bearertoken}    content-type=application/json;charset=UTF-8    verify=False
-    create session      lolo     ${mockapi_tiktok}      headers=${headers}    verify=False
+    create session      lolo     ${endpoint_tiktok_tool}      headers=${headers}    verify=False
     ${resp} =    post request    lolo    /mock/orders     data=${data_str}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -351,7 +351,7 @@ Call webhook tiktok
     ${timestamp}     get timestamp
     ${get_tiktok_identitykey_id}         Get tiktok identitykey id thr API       ${input_tiktok}
     #${headers}       create directory       Content-Type=application/json
-    create session      lolo      https://kvpos.com:53923          verify=False
+    create session      lolo      ${endpoint_webhook_tool}         verify=False
     ${resp}=    post request      lolo     /api/webhooktiktok      data={ "type": 1, "shop_id": "${get_tiktok_identitykey_id}", "timestamp": ${timestamp}, "data": {"order_id": "${get_order_id}", "order_status": "${order_status}", "update_time":${timestamp}}}
     log    ${resp.status_code}
     Log    ${resp.request.body}
@@ -364,7 +364,7 @@ Tạo - sửa đơn trả hàng hoàn tiền tiktok
     log     ${data_str}
     ${get_tiktok_identitykey_id}         Get tiktok identitykey id thr API       ${input_tiktok}
     ${headers}     Create dictionary      kv-shop-id=${get_tiktok_identitykey_id}         Authorization=${bearertoken}      Authorization=${bearertoken}    content-type=application/json;charset=UTF-8    verify=False
-    create session      lolo     ${mockapi_tiktok}      headers=${headers}
+    create session      lolo     ${endpoint_tiktok_tool}      headers=${headers}
     ${resp} =    post request    lolo    mock/order/create-update-reverse-order     data=${data_str}
     Log    ${resp.request.body}
     Log    ${resp.json()}

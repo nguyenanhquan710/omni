@@ -8,8 +8,7 @@ Library           ../../Common/Lib/authorize.py
 
 *** Variables ***
 ${endpoint_shopee_webhook_tool}                     ${endpoint_webhook_tool}
-${endpoint_shopee_webhook_update_stt}               /webhook/shopeeOrderUpdateStatus
-${endpoint_kvpos_oders}                             https://k8s.kvpos.com:53025
+${endpoint_shopee_webhook_update_stt}               /api/webhookshopee
 ${endpoint_oders_get}                               /orders/get
 ${shopee_shop}                                      Platform SANDBOX 3218 240f8e7da4611a92a8f6
 ${endpoint_cancel_oder_raw}                         /orders/{}/cancel
@@ -585,7 +584,7 @@ Tạo đơn hàng có trạng thái UNPAID trên sàn Shopee Pos Online
 Lấy tất cả đơn hàng chưa sẵn sàng giao trong DS Đã xử lý
     Get BearerToken as suite variable    admin
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
-    ${data_cancel_oder}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034","tab":"processed","exact":true,"OrderProcess":1}
+    ${data_cancel_oder}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034,1106,1107,1108,1109,1110,1098,1099,1100,1101,1102,1103,1104,1105,78,1097,11,1096,9","tab":"processed","exact":true,"OrderProcess":1}
     Log    ${data_cancel_oder}
     Create Session    lolo1    ${endpoint_kvpos_oders}   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo1    ${endpoint_oders_get}   data=${data_cancel_oder}    headers=${headers}
