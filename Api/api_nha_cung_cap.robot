@@ -223,7 +223,7 @@ Lấy thông tin nhà cung cấp
     [Arguments]     ${input_ncc}    # # ${input_ncc} = TÊN, MÃ hoặc số đt
     ${path}    set variable     /suppliers?format=json&Includes=TotalInvoiced&Includes=LocationName&Includes=WardName&ForSummaryRow=true&%24inlinecount=allpages&GroupId=0&DateFilterType=alltime&FindString=${input_ncc}&%24top=10&%24filter=((substringof(%27${input_ncc}%27%2CCode)+or+substringof(%27${input_ncc}%27%2CPhone)+or+substringof(%27${input_ncc}%27%2CSearchNumber)+or+substringof(%27${input_ncc}%27%2CName)+or+substringof(%27${input_ncc}%27%2CTaxCode))+and+isActive+eq+true)
     ${headers}   create dictionary    Authorization=${bearertoken}     branchid=${BRANCH_ID}     retailer=${RETAILER_NAME}    Accept=application/json, text/plain, */*
-    create session    API     ${API_URL}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    create session    API     ${API_URL}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    Get request     API     ${path}    headers=${headers}
     log     ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -387,7 +387,7 @@ Tạo nhà cung cấp mới
     ${sdt_ncc}          set variable if             '${sdt_ncc}'=='auto'        ${sdt_ncc_1}    ${sdt_ncc}
     ######    post
     ${headers}          create dictionary   Authorization=${bearertoken}     branchid=${BRANCH_ID}     retailer=${RETAILER_NAME}     Content-Type=application/json;charset=utf-8
-    create session      API             ${API_URL}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    create session      API             ${API_URL}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${body}             catenate            {"Supplier":{"BranchId":${BRANCH_ID},"Debt":0,"Type":0,"temploc":"","tempw":"","Code":"${ma_ncc}","Name":"${ten_nha_cc}","Phone":"09${sdt_ncc}","RetailerId":${retailer_id},"LocationName":"","WardName":"","SupplierGroupDetails":[]}}
     LOG    ${body}
     ${response}=        Post request        API     /suppliers    headers=${headers}     data=${body}
