@@ -1711,7 +1711,7 @@ Bật Bán hàng, Chuyển hàng, Trả hàng nhập, Sản xuất, Xuất hủy
     ${new_json}    convert json to string     ${new_json}
     ${new_json}    catenate    {"Key":"AllowSellWhenOutStock","Settings":${new_json},"UpdateKeys":["AllowSellWhenOutStock","AllowSellWhenOrderOutStock"]}
     log    ${new_json}
-    Create Session    lolo1    ${API_URL}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo1    ${API_URL}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    post request     lolo1    /api/setting/pos     headers=${headers}     data=${new_json}
     Log    ${resp1.text}
     Should Be Equal As Strings    ${resp1.status_code}    200

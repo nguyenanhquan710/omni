@@ -9,6 +9,11 @@ Resource           ../../../../../Api/api_phieu_nhap_hang.robot
 Library            DateTime
 
 *** Keywords ***
+Kiểm tra đơn hàng không đồng bộ về tab Đã xử lý
+    [Arguments]    ${order_sn}
+    sleep      1m
+    Kiểm tra đơn hàng không nằm trong DS Đã xử lý - wait success    ${order_sn}
+
 Kiểm tra danh sách hàng hóa lỗi
     [Arguments]     ${shopee_name}
     ${resp1}    Lấy tất cả danh sách hàng hóa lỗi sàn shopee

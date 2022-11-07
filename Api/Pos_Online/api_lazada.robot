@@ -11,6 +11,23 @@ Resource          api_pos.robot
 ${endpoint_lazada_create_order_info}        /mock/order/create-order-info
 ${endpoint_lazada_update_order_status}      /mock/order/update-order-status
 *** Keywords ***
+Chờ đến khi đơn hàng xuất hiện trên danh sách lỗi
+    [Arguments]    ${lazada_name}    ${ma_don_hang}
+    wait until keyword succeeds     ${retry}x    ${retry_interval}    Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi    ${lazada_name}    ${ma_don_hang}
+
+Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi
+    [Documentation]     # chỉ nhập mã đơn hàng ko chứa tiền tố DHLZD_    ví dụ 60775
+    [Arguments]     ${lazada_name}    ${ma_don_hang}
+    ${path}    set variable     /omnichannel/getChannelOrderSyncError?channelIds=&top=20&skip=0&channelType=&orderCode=${ma_don_hang}&otherSearchTerm=&branchIds=&keySearchProduct=
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    Create Session    lolo1    ${CHANNEL_API}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Get Request    lolo1    ${path}      headers=${headers}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    # check kq
+    should contain     ${resp1.text}     "Code":"DHLZD_${ma_don_hang}"
+    [Return]     ${resp1}
+
 Tạo đơn hàng sàn Lazada Pos Online
     [Arguments]    ${shop_id}      ${order_status}    ${tracking_code}=111
     ${rand_str}       generate random string    10

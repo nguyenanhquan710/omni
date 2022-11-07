@@ -28,10 +28,12 @@ Kiểm tra xóa hóa đơn lỗi
 
 Kiểm tra đồng bộ đơn hàng khi tắt thiết lập đồng bộ đơn hàng trên màn hình Pos
     [Tags]       #KOL-14331    pos-api    system     dev       shopee
+    ####### Bỏ = luồng này đang chờ update
     Lấy thông tin cấu hình thiết lập                                shopee
-    Bật/Tắt đồng bộ đơn hàng                                        shopee    is_sync_order=${False}
-    Tạo đơn đặt hàng trên sàn shopee                        ${list_sku_san_pham}         ${list_so_luong_san_pham}      ${list_gia_san_pham}      READY_TO_SHIP
-    Kiểm tra đơn hàng chưa sẵn sàng giao trong DS Đã xử lý                      ${ma_dh}
+    Bật/Tắt đồng bộ đơn hàng                                        shopee                      is_sync_order=${False}
+    Tạo đơn đặt hàng trên sàn shopee                                ${list_sku_san_pham}         ${list_so_luong_san_pham}      ${list_gia_san_pham}      READY_TO_SHIP
+    Kiểm tra đơn hàng không đồng bộ về tab Đã xử lý                 ${ma_dh}
+
 
 Kiểm tra bật Phân bổ số lượng bán với hàng nhiều liên kết
     [Tags]    KOL-14337    pos-api    system     dev       shopee
@@ -60,7 +62,7 @@ Kiểm tra thao tác bật "Xác nhận vận đơn chuyển hoàn" khi thao tá
             ...    2: Tạo đơn hàng trên sàn => Chuyển trang thái ready - to ship => Shipped => To confirm recive => Giao hàng thất bại
             ...    3: Kiểm tra trạng thái hóa đơn / vận đơn  của đơn hàng "" =>>   1: Đơn hàng đồng bộ trạng thái hóa đơn/ vận đơn : đang xử lý / đang chuyển hoàn
             ...     Màn hình ds kết nối Omni : Kết nối Shopee hiển thị Bật "" xác nhận vận đơn chuyển hoàn "" "
-    [Tags]
+    [Tags]    # Luồng này đang chờ update, TC này bên luồng omni đã có rồi
     Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}     ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
     #
