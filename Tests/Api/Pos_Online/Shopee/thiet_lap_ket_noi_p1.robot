@@ -55,7 +55,7 @@ Kiểm tra danh sách đặt hàng lỗi với lỗi hàng hóa chưa liên kế
     Liên kết hàng hóa sàn và Kv pos 1 -1                    ${shopee_shop}      ${sku_sp_shopee_2}     POShhkoTON87w8
     Tạo đơn đặt hàng trên sàn shopee                        ${list_sku_san_pham_2}         ${list_so_luong_san_pham}      ${list_gia_san_pham}      READY_TO_SHIP
     Kiểm tra danh sách đơn hàng lỗi                         ${shopee_Shop}      ${ma_dh}
-    ...    ${ten_hh_san}: Đặt hàng quá số lượng cho phép
+    ...    hh tạo đơn hàng khi không đủ tồn pos-api 1: Đặt hàng quá số lượng cho phép
     update product thr api                                  pro     POShhkoTON87w8    none     none      5
     Đồng bộ lại đơn hàng lỗi                                ${ma_dh}
     Chờ đến khi đơn hàng ra khỏi danh sách lỗi              ${ma_dh}

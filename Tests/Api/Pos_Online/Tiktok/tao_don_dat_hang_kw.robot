@@ -6,7 +6,7 @@ Resource           ../../../../Api/Pos_Online/api_tiktok.robot
 
 *** Variables ***
 @{list_sku_san_pham}     SP9555557636
-@{sku_tc_8760}                A1231212
+@{sku_tc_8760}                kol8760TIKTOKr546
 *** Keywords ***
 Login qua API
     Get BearerToken as suite variable    admin
