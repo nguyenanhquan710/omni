@@ -10,6 +10,34 @@ ${endpoint_kvpos_oders}                             https://k8s.kvpos.com:53025
 ${endpoint_oders_get}                               /orders/get
 
 *** Keywords ***
+Xóa đơn hàng lỗi ra khỏi Danh sách đơn đặt hàng lỗi
+    [Arguments]    ${shopee_name}    ${ma_don_hang}
+    ${resp}    Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi     ${shopee_name}      ${ma_don_hang}
+    ${id_don_loi}    set variable     ${resp.json()['Data'][0]['Id']}
+    # delete req
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    Create Session    lolo1    ${CHANNEL_API}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Delete     lolo1    /order/errors/${id_don_loi}     headers=${headers}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+
+Chờ đến khi đơn hàng xuất hiện trên danh sách lỗi
+    [Arguments]    ${shopee_name}    ${ma_don_hang}
+    wait until keyword succeeds     ${retry}x    ${retry_interval}    Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi    ${shopee_name}    ${ma_don_hang}
+
+Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi
+    [Documentation]     Cần lấy ${channel_id} của sàn trước khi chạy tc, set test variable
+    [Arguments]     ${shopee_name}    ${ma_don_hang}
+    ${path}    set variable     /omnichannel/getChannelOrderSyncError?channelIds=&top=20&skip=0&channelType=&orderCode=${ma_don_hang}&otherSearchTerm=&branchIds=&keySearchProduct=
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    Create Session    lolo1    ${CHANNEL_API}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Get Request    lolo1    ${path}      headers=${headers}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    # check kq
+    should contain     ${resp1.text}     ${ma_don_hang}
+    [Return]     ${resp1}
+
 Kiểm tra đơn hàng ở tab Trả hàng hoàn tiền
     [Arguments]     ${return_order_id}    ${filter}=no
     ${resp}    Lấy danh sách đơn hàng trả hàng hoàn tiền    ${filter}

@@ -68,34 +68,6 @@ Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi
     should contain     ${resp1.text}     "Code":"HDSPE_${ma_don_hang}"
     [Return]     ${resp1}
 
-Xóa đơn hàng lỗi ra khỏi Danh sách đơn đặt hàng lỗi
-    [Arguments]    ${shopee_name}    ${ma_don_hang}
-    ${resp}    Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi     ${shopee_name}      ${ma_don_hang}
-    ${id_don_loi}    set variable     ${resp.json()['Data'][0]['Id']}
-    # delete req
-    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
-    Create Session    lolo1    ${CHANNEL_API}     verify=False   timeout=${timeout}     max_retries=${max_retries}
-    ${resp1}=    Delete     lolo1    /order/errors/${id_don_loi}     headers=${headers}
-    Log    ${resp1.text}
-    Should Be Equal As Strings    ${resp1.status_code}    200
-
-Chờ đến khi đơn hàng xuất hiện trên danh sách lỗi
-    [Arguments]    ${shopee_name}    ${ma_don_hang}
-    wait until keyword succeeds     ${retry}x    ${retry_interval}    Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi    ${shopee_name}    ${ma_don_hang}
-
-Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi
-    [Arguments]     ${shopee_name}    ${ma_don_hang}
-    ${channel_id}    ${none}    get shopee channel id and identitykey id thr api     ${shopee_name}
-    ${path}    set variable     /omnichannel/getChannelOrderSyncError?channelIds=&top=20&skip=0&channelType=&orderCode=${ma_don_hang}&otherSearchTerm=&branchIds=&keySearchProduct=
-    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
-    Create Session    lolo1    ${CHANNEL_API}     verify=False   timeout=${timeout}     max_retries=${max_retries}
-    ${resp1}=    Get Request    lolo1    ${path}      headers=${headers}
-    Log    ${resp1.text}
-    Should Be Equal As Strings    ${resp1.status_code}    200
-    # check kq
-    should contain     ${resp1.text}     "Code":"DHSPE_${ma_don_hang}"
-    [Return]     ${resp1}
-
 Lọc hàng hóa theo trạng thái
     [Documentation]     Tất cả = all,    Đã liên kết thì IsConnected=true, chưa liên kết    IsConnected=false
     [Arguments]    ${shopee_name}    ${trang_thai_lien_ket}    # ${trang_thai_lien_ket} = true hoặc false
