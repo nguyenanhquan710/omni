@@ -32,7 +32,7 @@ Kiểm tra liên kết hàng hóa tại từng kết nối 1-1
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết      ${ma_SKU_san_pham_tren_san}    ${ma_sp_kv}
     Check liên kết 1 - n tại thông tin liên kết kênh bán tại danh mục hàng hóa          ${ma_hh_kv}         "ProductName":"${ten_san_pham_tren_san}"
     Kiểm tra đồng bộ giá trên tiktok thông qua API                      ${tiktok_shop}      ${gia_sp_kv}    ${ma_SKU_san_pham_tren_san}
-    Thay đổi tồn của sản phẩm                                           ${ma_sp_kv}
+    Thay đổi tồn của sản phẩm Pos Online                                ${ma_sp_kv}
     Kiểm tra đồng bộ tồn kho trên tiktok thông qua API                  ${tiktok_shop}     ${ma_SKU_san_pham_tren_san}
     Kiểm tra Lịch sử đồng bộ                                            ${ma_sp_kv} thành công: SL sẵn bán: ${ton_moi}
 
@@ -84,7 +84,7 @@ kiểm tra liên kết hàng hóa tay tại màn hình " Liên kết hàng hóa 
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết      ${ma_SKU_san_pham_tren_san}    ${ma_sp_kv}
     Check liên kết 1 - n tại thông tin liên kết kênh bán tại danh mục hàng hóa          ${ma_hh_kv}         "ProductName":"${ten_san_pham_tren_san}"
     Kiểm tra đồng bộ giá trên tiktok thông qua API                      ${tiktok_shop}      ${gia_sp_kv}    ${ma_SKU_san_pham_tren_san}
-    Thay đổi tồn của sản phẩm                                           ${ma_sp_kv}
+    Thay đổi tồn của sản phẩm Pos Online                                ${ma_sp_kv}
     Kiểm tra đồng bộ tồn kho trên tiktok thông qua API                  ${tiktok_shop}     ${ma_SKU_san_pham_tren_san}
     Kiểm tra Lịch sử đồng bộ                                            ${ma_sp_kv} thành công: SL sẵn bán: ${ton_moi}
 

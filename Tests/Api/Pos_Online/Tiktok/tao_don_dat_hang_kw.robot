@@ -76,8 +76,35 @@ Lấy danh sách đơn hàng lỗi Pos Online
     [Arguments]    ${ma_dh_kv}=${EMPTY}
     ${order_filter}     set variable if    '${ma_dh_kv}'!='${EMPTY}'    &orderCode=${ma_dh_kv}      ${EMPTY}
     ${headers}          Create Dictionary    Authorization=${bearertoken}     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    accept=application/json
-    Create Session      API    ${CHANNEL_API}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session      API    ${CHANNEL_API}    headers=${headers}    timeout=${timeout}     max_retries=${max_retries}
     ${response}=        Get Request    API    /omnichannel/getChannelOrderSyncError?channelIds=${channel_id}&top=20&skip=0&channelType=&orderCode=&otherSearchTerm=&branchIds=&keySearchProduct=
     Log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
+
+Chờ đến khi hóa đơn ra khỏi danh sách lỗi
+    [Arguments]     ${ma_dh}
+    wait until keyword succeeds     ${retry}x    ${retry_interval}    Kiểm tra hóa đơn không nằm trong danh sách lỗi     ${ma_dh}
+
+Kiểm tra hóa đơn không nằm trong danh sách lỗi
+    [Arguments]     ${ma_dh}
+    ${stt}    ${resp}    run keyword and ignore error     Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi     ${input_tiktok}      ${ma_dh}
+    should be equal as strings     ${stt}    FAIL
+    should contain      ${resp}    does not contain '"Code":"HDTTS_${ma_dh}"'
+
+Kiểm tra đơn hàng không nằm trong danh sách lỗi Pos Online
+    [Arguments]    ${ma_dh_kv}
+    ${response}     Lấy danh sách đơn hàng lỗi Pos Online    ${ma_dh_kv}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}      should not contain       ${response.text}      ${ma_dh_kv}
+
+Chờ đến khi đơn hàng tạo thành công
+    [Arguments]     ${ma_dh_kv}
+    Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert order exist succeed    ${ma_dh_kv}
+
+Tính số lượng hàng cần nhập theo số lượng khách đã đặt hàng
+    [Arguments]    ${ma_hh}
+    ${resp}    Get product kv Info thr API      ${ma_hh}
+    ${khach_dat}    get value from json    ${resp.json()}       $..Data[1].Reserved
+    ${khach_dat}    set variable     ${khach_dat}[0]
+    ${so_luong}  evaluate    ${khach_dat}+10
+    set test variable    ${so_luong_can_nhap}     ${so_luong}

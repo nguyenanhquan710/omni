@@ -6,6 +6,12 @@ Resource           ../../../../Api/Pos_Online/api_tiktok.robot
 Resource           ../../../../Api/api_lich_su_thao_tac.robot
 
 *** Variables ***
+${sp_lo_date_kv}            sp lô date tiktok
+${ma_sp_lo_date_kv}         SP9555561144
+@{sp_lo_date_san}           cdcdcd11
+${sp_imei_kv}               sp imei tiktok
+${ma_sp_emei_kv}            SP9555561146
+@{sp_emei_san}              kol8760TIKTOKr546
 
 *** Keywords ***
 Kiểm tra hiển thị đúng các setting đã thiết lập ở bên Pos
@@ -55,7 +61,7 @@ Kiểm tra đồng bộ tồn kho trên tiktok
     ${ton_tiktok}    Get data from response json   ${response.json()}     $..skus[?(@.seller_sku=="${input_product}")]..available_stock
     should be equal as numbers    ${ton_tiktok}     ${ton_moi}
 
-Thay đổi tồn của sản phẩm
+Thay đổi tồn của sản phẩm Pos Online
     [Arguments]    ${ma_sp_kv}     ${ton}=random
     ${tinh_ton}                  generate random string      3   123456789
     ${ton_moi}    set variable if     '${ton}'!='random'     ${ton}    ${tinh_ton}
@@ -151,3 +157,11 @@ Kiểm tra hàng hóa không nằm trong danh sách chưa liên kết hàng hóa
     ${res}      Lấy danh sách chưa liên kết hàng hóa Tiktok
     should not contain       ${res.text}     ${sku_sp_kv}
 
+Nhập hàng cho sản phẩm KV
+    [Arguments]     ${ma_hh_kv}    ${ten_nha_cc}    ${so_luong_nhap}
+    ${ton_kv_1}    lấy thông tin tồn kho hh kv qua api     ${ma_hh_kv}
+    ${resp}    Tạo phiếu nhập hàng cho hàng hóa thường        ${ma_hh_kv}    ${ten_nha_cc}    ${so_luong_nhap}
+    ${ton_kv_2}     lấy thông tin tồn kho hh kv qua api     ${ma_hh_kv}
+    ${check}    evaluate    ${ton_kv_2}-${ton_kv_1}
+    should be equal as numbers     ${check}     ${so_luong_nhap}
+    set test variable      ${ma_phieu_nhap}     ${resp.json()['CompareCode']}
