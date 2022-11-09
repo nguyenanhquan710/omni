@@ -10,6 +10,60 @@ ${endpoint_kvpos_oders}                             https://k8s.kvpos.com:53025
 ${endpoint_oders_get}                               /orders/get
 
 *** Keywords ***
+Xóa hóa đơn ra khỏi Danh sách hóa đơn lỗi
+    [Arguments]       ${ma_don_hang}
+    ${resp}    Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi          ${ma_don_hang}
+    ${id_don_loi}    set variable     ${resp.json()['Data'][0]['Id']}
+    # delete req
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    Create Session    lolo1    ${CHANNEL_API}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Delete     lolo1    /invoice/errors/${id_don_loi}     headers=${headers}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+
+Chờ đến khi hóa đơn xuất hiện trên danh sách lỗi
+    [Arguments]       ${ma_don_hang}
+    wait until keyword succeeds     ${retry}x    ${retry_interval}    Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi     ${ma_don_hang}
+
+Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi
+    [Arguments]        ${ma_don_hang}    #${ma_don_hang}    Chỉ chứa order_sn ví dụ: KOL1666840798443
+    ${path}    set variable     /omnichannel/getChannelInvoiceSyncError?channelType=&skip=0&top=20&channelIds=${channel_id}&invoiceCode=${ma_don_hang}&otherSearchTerm=&branchIds=&keySearchProduct=
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    Create Session    lolo1    ${CHANNEL_API}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Get Request    lolo1    ${path}      headers=${headers}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    # check kq
+    should contain     ${resp1.text}     "Code":"HDSPE_${ma_don_hang}"
+    [Return]     ${resp1}
+
+Chờ đến khi đơn hàng xuất hiện trên danh sách lỗi
+    [Arguments]     ${ma_don_hang}
+    wait until keyword succeeds     ${retry}x    ${retry_interval}    Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi       ${ma_don_hang}
+
+Xóa đơn hàng lỗi ra khỏi Danh sách đơn đặt hàng lỗi
+    [Arguments]      ${ma_don_hang}
+    ${resp}    Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi     ${ma_don_hang}
+    ${id_don_loi}    set variable     ${resp.json()['Data'][0]['Id']}
+    # delete req
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    Create Session    lolo1    ${CHANNEL_API}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Delete     lolo1    /order/errors/${id_don_loi}     headers=${headers}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+
+Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi
+    [Arguments]       ${ma_don_hang}
+    ${path}    set variable     /omnichannel/getChannelOrderSyncError?channelIds=&top=20&skip=0&channelType=&orderCode=${ma_don_hang}&otherSearchTerm=&branchIds=&keySearchProduct=
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    Create Session    lolo1    ${CHANNEL_API}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Get Request    lolo1    ${path}      headers=${headers}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    # check kq
+    should contain     ${resp1.text}     ${ma_don_hang}
+    [Return]     ${resp1}
+
 Kiểm tra đơn hàng ở tab Trả hàng hoàn tiền
     [Arguments]     ${return_order_id}    ${filter}=no
     ${resp}    Lấy danh sách đơn hàng trả hàng hoàn tiền    ${filter}
