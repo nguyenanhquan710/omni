@@ -3,6 +3,7 @@ Resource           ../../../../../Resources/Environment_Data/Env_Product/${env}.
 Resource           ../../../../../Api/Pos_Online/api_shopee.robot
 Resource           ../../../../../Api/Pos_Online/api_pos.robot
 Resource           ../../../../../Api/api_shopee.robot
+Resource           ../../../../../Api/Pos_Online/api_pos.robot
 Resource           ../../../../../Api/api_dathang.robot
 Resource           ../../../../../Api/api_nha_cung_cap.robot
 Resource           ../../../../../Api/api_phieu_nhap_hang.robot
