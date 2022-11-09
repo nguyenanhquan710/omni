@@ -21,10 +21,6 @@ Xóa hóa đơn ra khỏi Danh sách hóa đơn lỗi
     Log    ${resp1.text}
     Should Be Equal As Strings    ${resp1.status_code}    200
 
-Chờ đến khi đơn hàng xuất hiện trên danh sách lỗi
-    [Arguments]    ${shopee_name}    ${ma_don_hang}
-    wait until keyword succeeds     ${retry}x    ${retry_interval}    Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi    ${shopee_name}    ${ma_don_hang}
-
 Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi
     [Documentation]     Cần lấy ${channel_id} của sàn trước khi chạy tc, set test variable
     [Arguments]        ${ma_don_hang}
