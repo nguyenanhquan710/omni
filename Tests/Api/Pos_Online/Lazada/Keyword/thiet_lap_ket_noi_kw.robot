@@ -12,18 +12,14 @@ Library            DateTime
 *** Keywords ***
 Kiểm tra đơn hàng không nằm trong danh sách lỗi
     [Arguments]     ${ma_dh}
-    ${stt}    ${resp}    run keyword and ignore error     Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi     ${lazada_Shop}      ${ma_dh}
+    ${stt}    ${resp}    run keyword and ignore error     Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi     ${ma_dh}
     should be equal as strings     ${stt}    FAIL
     should contain      ${resp}    does not contain '"Code":"DHLZD_${ma_dh}"'
 
-Chờ đến khi đơn hàng ra khỏi danh sách lỗi
-    [Arguments]     ${ma_dh}
-    wait until keyword succeeds     ${retry}x    ${retry_interval}    Kiểm tra đơn hàng không nằm trong danh sách lỗi    ${ma_dh}
-
 Kiểm tra danh sách đơn hàng lỗi
     [Arguments]      ${ma_dh}    @{check_msg}
-    ${res}        Chờ đến khi đơn hàng xuất hiện trên danh sách lỗi        ${lazada_shop}      ${ma_dh}
-    ${res}    Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi     ${lazada_shop}      ${ma_dh}
+    ${res}        Chờ đến khi đơn hàng xuất hiện trên danh sách lỗi             ${ma_dh}
+    ${res}    Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi          ${ma_dh}
     should contains      ${res.text}    @{check_msg}
 
 Tạo đơn đặt hàng sàn Lazada

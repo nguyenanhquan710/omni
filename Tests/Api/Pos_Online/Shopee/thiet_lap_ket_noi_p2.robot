@@ -93,4 +93,4 @@ Kiểm tra đồng bộ tồn kho + giá bán hàng hóa khi thiết lập trên
     Hủy kết nối giữa hh sàn và Kv nếu có                    ${shopee_shop}      ${sku_sp_shopee_2}
     Liên kết hàng hóa sàn và Kv pos 1 -1                    ${shopee_shop}      ${sku_sp_shopee_2}     POShhkoTON87w8
     Tạo đơn đặt hàng trên sàn shopee                        ${list_sku_san_pham_2}         ${list_so_luong_san_pham}      ${list_gia_san_pham}      READY_TO_SHIP
-    Kiểm tra danh sách đơn hàng lỗi                         ${shopee_Shop}      ${ma_dh}
+    Kiểm tra danh sách đơn hàng lỗi                         ${ma_dh}

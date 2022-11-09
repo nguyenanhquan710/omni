@@ -40,34 +40,6 @@ Lấy danh sách đồng bộ hàng hóa lỗi tại liên kết hàng hóa theo
     Should Be Equal As Strings    ${resp1.status_code}    200
     [Return]     ${resp1}
 
-Xóa hóa đơn ra khỏi Danh sách hóa đơn lỗi
-    [Arguments]    ${shopee_name}    ${ma_don_hang}
-    ${resp}    Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi     ${shopee_name}      ${ma_don_hang}
-    ${id_don_loi}    set variable     ${resp.json()['Data'][0]['Id']}
-    # delete req
-    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
-    Create Session    lolo1    ${CHANNEL_API}     verify=False   timeout=${timeout}     max_retries=${max_retries}
-    ${resp1}=    Delete     lolo1    /invoice/errors/${id_don_loi}     headers=${headers}
-    Log    ${resp1.text}
-    Should Be Equal As Strings    ${resp1.status_code}    200
-
-Chờ đến khi hóa đơn xuất hiện trên danh sách lỗi
-    [Arguments]    ${shopee_name}    ${ma_don_hang}
-    wait until keyword succeeds     ${retry}x    ${retry_interval}    Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi   ${shopee_name}    ${ma_don_hang}
-
-Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi
-    [Arguments]     ${shopee_name}    ${ma_don_hang}    #${ma_don_hang}    Chỉ chứa order_sn ví dụ: KOL1666840798443
-    ${channel_id}    ${none}    get shopee channel id and identitykey id thr api     ${shopee_name}
-    ${path}    set variable     /omnichannel/getChannelInvoiceSyncError?channelType=&skip=0&top=20&channelIds=${channel_id}&invoiceCode=${ma_don_hang}&otherSearchTerm=&branchIds=&keySearchProduct=
-    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
-    Create Session    lolo1    ${CHANNEL_API}     verify=False   timeout=${timeout}     max_retries=${max_retries}
-    ${resp1}=    Get Request    lolo1    ${path}      headers=${headers}
-    Log    ${resp1.text}
-    Should Be Equal As Strings    ${resp1.status_code}    200
-    # check kq
-    should contain     ${resp1.text}     "Code":"HDSPE_${ma_don_hang}"
-    [Return]     ${resp1}
-
 Lọc hàng hóa theo trạng thái
     [Documentation]     Tất cả = all,    Đã liên kết thì IsConnected=true, chưa liên kết    IsConnected=false
     [Arguments]    ${shopee_name}    ${trang_thai_lien_ket}    # ${trang_thai_lien_ket} = true hoặc false
