@@ -7,15 +7,6 @@ Suite Setup        run keywords     Login qua API
 ...                AND              Kiểm tra hàng hóa KV đã được tạo           ${ma_sp_kv}         ${ten_san_pham_tren_kv}
 
 *** Variables ***
-${ten_san_pham_tren_san}                      bánh bích quy - tím - Standard
-${ma_SKU_san_pham_tren_san}                   SP9555557633
-${ma_sp_kv}                                   SP9555557756
-${ten_san_pham_tren_kv}                       auto_tittok_pos
-${gia_sp_kv}                                  1000
-
-#case liên kết 1-n
-${ten_san_pham_tren_san_1}                    búp bê cute - màu trắng
-${ma_SKU_san_pham_tren_san_1}                 ZINZIN03
 
 *** Test Cases ***
 Kiểm tra icon "Thiết lập tính năng"

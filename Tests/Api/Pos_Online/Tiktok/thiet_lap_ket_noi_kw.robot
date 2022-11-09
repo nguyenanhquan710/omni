@@ -6,12 +6,21 @@ Resource           ../../../../Api/Pos_Online/api_tiktok.robot
 Resource           ../../../../Api/api_lich_su_thao_tac.robot
 
 *** Variables ***
-${sp_lo_date_kv}            sp lô date tiktok
-${ma_sp_lo_date_kv}         SP9555561144
-@{sp_lo_date_san}           cdcdcd11
-${sp_imei_kv}               sp imei tiktok
-${ma_sp_emei_kv}            SP9555561146
-@{sp_emei_san}              kol8760TIKTOKr546
+${ten_san_pham_tren_san}                      bánh bích quy - tím - Standard
+${ma_SKU_san_pham_tren_san}                   SP9555557633
+${ma_sp_kv}                                   SP9555557756
+${ten_san_pham_tren_kv}                       auto_tittok_pos
+${gia_sp_kv}                                  1000
+@{list_sku_san_pham}                          SP9555557633
+#case liên kết 1-n
+${ten_san_pham_tren_san_1}                    búp bê cute - màu trắng
+${ma_SKU_san_pham_tren_san_1}                 ZINZIN03
+${sp_lo_date_kv}                              sp lô date tiktok
+${ma_sp_lo_date_kv}                           SP9555561144
+@{sp_lo_date_san}                             cdcdcd11
+${sp_imei_kv}                                 sp imei tiktok
+${ma_sp_emei_kv}                              SP9555561146
+@{sp_emei_san}                                kol8760TIKTOKr546
 
 *** Keywords ***
 Kiểm tra hiển thị đúng các setting đã thiết lập ở bên Pos

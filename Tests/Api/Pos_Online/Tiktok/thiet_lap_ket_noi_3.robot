@@ -8,15 +8,6 @@ Suite Setup        run keywords     Login qua API
 ...                AND              Kiểm tra hàng hóa KV đã được tạo           ${ma_sp_kv}         ${ten_san_pham_tren_kv}
 
 *** Variables ***
-${ten_san_pham_tren_san}                      bánh bích quy - tím - Standard
-${ma_SKU_san_pham_tren_san}                   SP9555557633
-${ma_sp_kv}                                   SP9555557756
-${ten_san_pham_tren_kv}                       auto_tittok_pos
-${gia_sp_kv}                                  1000
-@{list_sku_san_pham}                          SP9555557633
-#case liên kết 1-n
-${ten_san_pham_tren_san_1}                    búp bê cute - màu trắng
-${ma_SKU_san_pham_tren_san_1}                 ZINZIN03
 
 *** Keywords ***
 Login qua API
@@ -33,7 +24,7 @@ Kiểm tra đồng bộ đơn hàng khi thiết lập trên màn hình Pos Onlin
     Mapping hàng hóa trên Pos online                           ${tiktok_shop}     ${ma_SKU_san_pham_tren_san}       ${ma_sp_kv}
     Tạo đơn đặt hàng tiktok                                    ${list_sku_san_pham}
     Cập nhật đơn đặt hàng tiktok qua API                       ${sp_emei_san}          ${tiktok_shop}            ${order_id}     order_status=112
-    Call webhook tiktok                                        ${order_id}             ${tiktok_shop}
+    Call webhook tiktok                                        ${order_id}             ${tiktok_shop}            112
     Chờ đến khi đơn hàng tạo thành công                        ${order_id}
     Kiểm tra Lịch sử đồng bộ
 
@@ -43,3 +34,13 @@ Kiểm tra đồng bộ đơn hàng khi tắt thiết lập đồng bộ đơn h
     Bật/Tắt đồng bộ đơn hàng                                   tiktok       False
     Mapping hàng hóa trên Pos online                           ${tiktok_shop}     ${ma_SKU_san_pham_tren_san}       ${ma_sp_kv}
     Tạo đơn đặt hàng tiktok                                    ${list_sku_san_pham}
+    Kiểm tra đơn hàng không tồn tại trong danh sách đặt hàng   ${order_id}
+
+Kiểm tra thiết lập BẬT " Tự động chọn lô date khi tạo hóa đơn " khi thao tác trên màn hình POS
+    [Tags]    KOL-14306
+    Kiểm tra hàng hóa lodate KV đã được tạo                 ${ma_sp_lo_date_kv}       ${sp_lo_date_kv}
+    Lấy thông tin cấu hình thiết lập                        tiktok
+    Bật/Tắt đồng bộ đơn hàng                                tiktok                  auto_sync_batch_expire=${True}
+    Tạo đơn đặt hàng tiktok                                 ${sp_lo_date_san}
+#    Cập nhật đơn đặt hàng tiktok qua API                       ${sp_emei_san}          ${tiktok_shop}            ${order_id}     order_status=112
+#    Call webhook tiktok                                        ${order_id}             ${tiktok_shop}            112

@@ -8,15 +8,6 @@ Suite Setup        run keywords     Login qua API
 ...                AND              Kiểm tra hàng hóa KV đã được tạo           ${ma_sp_kv}         ${ten_san_pham_tren_kv}
 
 *** Variables ***
-${ten_san_pham_tren_san}                      bánh bích quy - tím - Standard
-${ma_SKU_san_pham_tren_san}                   SP9555557633
-${ma_sp_kv}                                   SP9555557756
-${ten_san_pham_tren_kv}                       auto_tittok_pos
-${gia_sp_kv}                                  1000
-@{list_sku_san_pham}                          SP9555557633
-#case liên kết 1-n
-${ten_san_pham_tren_san_1}                    búp bê cute - màu trắng
-${ma_SKU_san_pham_tren_san_1}                 ZINZIN03
 
 *** Keywords ***
 Login qua API
@@ -61,12 +52,13 @@ Kiểm tra xóa đơn đặt hàng lỗi trong DS
 
 Kiểm tra DS hóa đơn lỗi với hàng hóa lô date
 #    [Tags]    KOL-14299
+    Kiểm tra hàng hóa lodate KV đã được tạo                 ${ma_sp_lo_date_kv}       ${sp_lo_date_kv}
     Lấy thông tin cấu hình thiết lập                        tiktok
     Bật/Tắt đồng bộ đơn hàng                                tiktok                  auto_sync_batch_expire=${False}
     Mapping hàng hóa trên Pos online                        ${tiktok_shop}          ${sp_lo_date_san}[0]       ${ma_sp_lo_date_kv}
     Tạo đơn đặt hàng tiktok                                 ${sp_lo_date_san}
     Cập nhật đơn đặt hàng tiktok qua API                    ${sp_lo_date_san}       ${tiktok_shop}            ${order_id}     order_status=112
-    Call webhook tiktok                                     ${order_id}             ${tiktok_shop}
+    Call webhook tiktok                                     ${order_id}             ${tiktok_shop}          112
     Chờ đến khi hóa đơn xuất hiện trên danh sách lỗi        ${tiktok_shop}          ${order_id}
     Lấy thông tin cấu hình thiết lập                        tiktok
     Bật/Tắt đồng bộ đơn hàng                                tiktok                  auto_sync_batch_expire=${True}
@@ -78,7 +70,7 @@ Kiểm tra DS hóa đơn lỗi với hàng hóa imei
     Mapping hàng hóa trên Pos online                        ${tiktok_shop}        ${sp_emei_san}[0]       ${ma_sp_emei_kv}
     Tạo đơn đặt hàng tiktok                                 ${sp_emei_san}
     Cập nhật đơn đặt hàng tiktok qua API                    ${sp_emei_san}          ${tiktok_shop}            ${order_id}     order_status=112
-    Call webhook tiktok                                     ${order_id}             ${tiktok_shop}
+    Call webhook tiktok                                     ${order_id}             ${tiktok_shop}              112
     Chờ đến khi hóa đơn xuất hiện trên danh sách lỗi        ${tiktok_shop}          ${order_id}
     Đồng bộ lại hóa đơn imei lỗi                            HDTTS_${order_id}
 
@@ -91,7 +83,7 @@ Kiểm tra hóa đơn lỗi với hàng hóa không đủ tồn
     Tùy chọn cho phép đặt hàng khi hết tồn kho          ${false}
     Tạo đơn đặt hàng tiktok                             ${list_sku_san_pham}
     Cập nhật đơn đặt hàng tiktok qua API                ${ma_SKU_san_pham_tren_san}          ${tiktok_shop}            ${order_id}     order_status=112
-    Call webhook tiktok                                 ${order_id}                          ${tiktok_shop}
+    Call webhook tiktok                                 ${order_id}                          ${tiktok_shop}             112
     Chờ đến khi hóa đơn xuất hiện trên danh sách lỗi    ${tiktok_shop}                       ${order_id}
     Tính số lượng hàng cần nhập theo số lượng khách đã đặt hàng         ${ma_sp_kv}
     Nhập hàng cho sản phẩm KV                           ${ma_sp_kv}     Rau sạch vietgab    ${so_luong_can_nhap}
@@ -104,7 +96,7 @@ Kiểm tra hóa đơn lỗi với hàng hóa chưa liên kết
     Chờ đến khi đơn hàng tạo thành công                 ${order_id}
     Kiểm tra và hủy liên kết hh đối với sp trên sàn     ${ma_SKU_san_pham_tren_san}
     Cập nhật đơn đặt hàng tiktok qua API                ${ma_SKU_san_pham_tren_san}          ${tiktok_shop}            ${order_id}     order_status=112
-    Call webhook tiktok                                 ${order_id}                          ${tiktok_shop}
+    Call webhook tiktok                                 ${order_id}                          ${tiktok_shop}             112
     Chờ đến khi hóa đơn xuất hiện trên danh sách lỗi    ${tiktok_shop}                       ${order_id}
     Mapping hàng hóa trên Pos online                    ${tiktok_shop}     ${ma_SKU_san_pham_tren_san}       ${ma_sp_kv}
 
@@ -114,7 +106,7 @@ Kiểm tra xóa hóa đơn lỗi
     Mapping hàng hóa trên Pos online                        ${tiktok_shop}        ${sp_emei_san}[0]       ${ma_sp_emei_kv}
     Tạo đơn đặt hàng tiktok                                 ${sp_emei_san}
     Cập nhật đơn đặt hàng tiktok qua API                    ${sp_emei_san}          ${tiktok_shop}            ${order_id}     order_status=112
-    Call webhook tiktok                                     ${order_id}             ${tiktok_shop}
+    Call webhook tiktok                                     ${order_id}             ${tiktok_shop}          112
     Chờ đến khi hóa đơn xuất hiện trên danh sách lỗi        ${tiktok_shop}          ${order_id}
     Xóa hóa đơn ra khỏi Danh sách hóa đơn lỗi               ${tiktok_shop}          ${order_id}
     Chờ đến khi hóa đơn ra khỏi danh sách lỗi               ${order_id}
