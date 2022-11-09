@@ -17,13 +17,6 @@ Xóa hóa đơn ra khỏi Danh sách hóa đơn lỗi
     # delete req
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
     Create Session    lolo1    ${CHANNEL_API}     verify=False   timeout=${timeout}     max_retries=${max_retries}
-    ${resp1}=    Delete     lolo1    /order/errors/${id_don_loi}     headers=${headers}
-    Log    ${resp1.text}
-    Should Be Equal As Strings    ${resp1.status_code}    200
-
-Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi
-    [Documentation]     Cần lấy ${channel_id} của sàn trước khi chạy tc, set test variable
-    [Arguments]        ${ma_don_hang}
     ${resp1}=    Delete     lolo1    /invoice/errors/${id_don_loi}     headers=${headers}
     Log    ${resp1.text}
     Should Be Equal As Strings    ${resp1.status_code}    200
