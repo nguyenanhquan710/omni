@@ -27,14 +27,15 @@ Chờ đến khi hóa đơn xuất hiện trên danh sách lỗi
 
 Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi
     [Arguments]        ${ma_don_hang}    #${ma_don_hang}    Chỉ chứa order_sn ví dụ: KOL1666840798443
-    ${path}    set variable     /omnichannel/getChannelInvoiceSyncError?channelType=&skip=0&top=20&channelIds=${channel_id}&invoiceCode=${ma_don_hang}&otherSearchTerm=&branchIds=&keySearchProduct=
+    ${path}    set variable     /omnichannel/getChannelInvoiceSyncError?channelType=&skip=0&top=20&channelIds=&invoiceCode=${ma_don_hang}&otherSearchTerm=&branchIds=&keySearchProduct=
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
     Create Session    lolo1    ${CHANNEL_API}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Get Request    lolo1    ${path}      headers=${headers}
     Log    ${resp1.text}
     Should Be Equal As Strings    ${resp1.status_code}    200
     # check kq
-    should contain     ${resp1.text}     "Code":"HDSPE_${ma_don_hang}"
+    ${ma_don_hang}    convert to string     ${ma_don_hang}
+    should contain     ${resp1.text}     ${ma_don_hang}
     [Return]     ${resp1}
 
 Chờ đến khi đơn hàng xuất hiện trên danh sách lỗi
@@ -61,6 +62,7 @@ Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi
     Log    ${resp1.text}
     Should Be Equal As Strings    ${resp1.status_code}    200
     # check kq
+    ${ma_don_hang}    convert to string     ${ma_don_hang}
     should contain     ${resp1.text}     ${ma_don_hang}
     [Return]     ${resp1}
 

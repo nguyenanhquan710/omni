@@ -10,6 +10,30 @@ Resource           ../../../../../Api/api_phieu_nhap_hang.robot
 Library            DateTime
 
 *** Keywords ***
+Chờ đến khi hóa đơn ra khỏi danh sách lỗi
+    [Arguments]     ${ma_dh}
+    wait until keyword succeeds     ${retry}x    ${retry_interval}    Kiểm tra hóa đơn không nằm trong danh sách lỗi     ${ma_dh}
+
+Kiểm tra hóa đơn không nằm trong danh sách lỗi
+    [Arguments]     ${ma_dh}
+    ${stt}    ${resp}    run keyword and ignore error     Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi           ${ma_dh}
+    should be equal as strings     ${stt}    FAIL
+    should contain      ${resp}    does not contain '"Code":"${ma_dh_kv}"'
+
+Kiểm tra danh sách hóa đơn lỗi
+    [Arguments]        ${ma_dh}    @{check_msg}
+    ${res}          Chờ đến khi hóa đơn xuất hiện trên danh sách lỗi          ${ma_dh}
+    ${res}          Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi                 ${ma_dh}
+    should contains                     ${res.text}    @{check_msg}
+
+Chuyển trạng thái đơn hàng
+    [Arguments]    ${list_sku}    ${list_price}    ${status}
+    Update status order Lazada    ${ma_dh}      ${list_sku}    ${list_price}     ${ten_kh}   ${dien_thoai}    ${dia_chi}    ${phuong_xa}   ${status}
+
+Chờ đến khi đơn hàng tạo thành công
+    [Arguments]    ${ma_dh_kv}
+    Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert order exist succeed    ${ma_dh_kv}
+
 Kiểm tra đơn hàng không nằm trong danh sách lỗi
     [Arguments]     ${ma_dh}
     ${stt}    ${resp}    run keyword and ignore error     Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi     ${ma_dh}
@@ -32,6 +56,15 @@ Tạo đơn đặt hàng sàn Lazada
     set test variable    ${ma_dh_kv}     ${ma_dh_kv}
     set test variable    ${ma_dh}         ${get_oder_id}
     log to console       check mã đơn hàng ${ma_dh_kv}
+    ${ten_kh}               get from dictionary    ${info}     ten_kh
+    ${dien_thoai}           get from dictionary    ${info}     dien_thoai
+    ${dia_chi}              get from dictionary    ${info}     dia_chi
+    ${phuong_xa}            get from dictionary    ${info}     phuong_xa
+    set test variable    ${dien_thoai}   ${dien_thoai}
+    set test variable    ${dia_chi}      ${dia_chi}
+    set test variable    ${phuong_xa}    ${phuong_xa}
+    set test variable    ${ma_hd_kv}     ${ma_hoa_don_kv}
+    set test variable    ${ten_kh}       ${ten_kh}
 
 Lấy thông tin hàng hóa sàn Lazada
     [Arguments]    ${sku_hh}
