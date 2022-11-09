@@ -14,8 +14,8 @@ ${password}                 123
 ${ban_hang_shopee}          https://banhang.shopee.vn/
 ${shopee_shop}              kiotviet_test2021
 ${shopee_api_endpoint}      https://partner.shopeemobile.com
-${shopee_api_partner_id}    841312
-${shopee_api_secret_key}    bd0008a4a86d7d076480ce55ab4a9319493ffb141f150dac5b5b16081d4a5d62
+${shopee_api_partner_id}    2002879
+${shopee_api_secret_key}    ee722c09999b130b71294cabe9647a1cd79447d1baa72cb5461d6cbe1ee7d676
 ${shopee_api_shop_id}       39732564
 ${shopee_auth_id}           474990
 
@@ -72,8 +72,8 @@ ${WARRANTY_API}             https://kvpos.com:53310/api
 ${TIMESHEET_API}            https://kvpos.com:55010
 ${API_REQUEST_URL}          https://api-man.kiotviet.vn/api
 
-${fb_pos_bearertoken}       Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6IndYYSJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxMzEwOTgwLCJpYXQiOjE2NjQ5NDU0NTAsImV4cCI6MTY2NzM2NDY1MCwicHJlZmVycmVkX3VzZXJuYW1lIjoiYWRtaW4iLCJyb2xlcyI6WyJVc2VyIl0sImt2c2VzIjoiNGM0ZGU4ZjgyYjUwNGJmNWEwMzIyNmJlMTVkZTM3MTAiLCJrdnVpZCI6MTMxMDk4MCwia3Z1dHlwZSI6MCwia3Z1bGltaXQiOiJGYWxzZSIsImt2dWFkbWluIjoiVHJ1ZSIsImt2dWFjdCI6IlRydWUiLCJrdnVsaW1pdHRyYW5zIjoiRmFsc2UiLCJrdnVzaG93c3VtIjoiVHJ1ZSIsImt2YmlkIjoxMzA2MDAwLCJrdnJpbmRpZCI6OSwia3ZyY29kZSI6Inh0ZWFtdGVzdGF1dG8wMSIsImt2cmlkIjoxMTM5NTU1LCJrdnVyaWQiOjExMzk1NTUsImt2cmdpZCI6MzYsInBlcm1zIjoiIn0.oyNNevbeRkuO7ukCBqvXomR_j8JI8KsHpUc2XVy7CjCcA-EO6-XklFmYRTc8iF1oagkbhf2A_jJzpqOtOy1f-9Rc5b7989Cf4szFhUoUL13DLfkJDxULboqieAT6hVItxZ_0FR-fynzRXJycJ1wcPJ7QOr4RdVkmdUKcLbJsx3vFyf9qQ3SbCYl8-nZhAvvkdmDSOemRp1M6lAhGbD01CgXObJJU2vnYN-ll-33NBLpcwYoHm8EH66aUDDd0p0QEJ4LbIk3JJvSu53MtPCOQRKH0Qw1mYXhxnu3iTJ2YXc2ToLOzIaNc4zdFR59kka0h32NOn2noDljxULy1w2P9Tg
-${fb_pos_retailer_id}       1139555
+${fb_pos_bearertoken}       Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6IndYYSJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxMzg0MjM0LCJpYXQiOjE2NjcyMDA4NDAsImV4cCI6MTY2OTYyMDA0MCwicHJlZmVycmVkX3VzZXJuYW1lIjoiYWRtaW4iLCJyb2xlcyI6WyJVc2VyIl0sImt2dXNldGZhIjowLCJrdndhaXRvdHAiOjAsImt2c2VzIjoiNGY4NDcxY2IyNDZhNDQ5Nzk4ZjE5NTgxYmQ3ZjcwOGMiLCJrdnVpZCI6MTM4NDIzNCwia3ZsYW5nIjoidmktVk4iLCJrdnV0eXBlIjowLCJrdnVsaW1pdCI6IkZhbHNlIiwia3Z1YWRtaW4iOiJUcnVlIiwia3Z1YWN0IjoiVHJ1ZSIsImt2dWxpbWl0dHJhbnMiOiJGYWxzZSIsImt2dXNob3dzdW0iOiJUcnVlIiwia3ZiaWQiOjEyMTEwNzIsImt2cmluZGlkIjoxMCwia3ZyY29kZSI6InRlc3R6MTQiLCJrdnJpZCI6MTQ1MTI1Niwia3Z1cmlkIjoxNDUxMjU2LCJrdnJnaWQiOjE0LCJwZXJtcyI6IiJ9.cqT-buPBTGRjSeprcmn90WCt5BJox7382bUEkc3eUJOrIiAJVRQ2Qd3D42-nj8C7wrZ5ePpzjQUDJ_q4LJCskzuV4vDGj8XwaWFO4zPQxPzCUQU2PyB4pkZB4ZLB2aVmVVd638T0BvS0W3eS1yskyctwHedTbtkCBXZ0DCembEouiG65yob984LXAaIXhU_JD0OH6h3ayaLrf5e6WTzg1FuH5cYBTVsPqjJtElnlsTmwRG6P2lr--oocY3mSaeL_l2MAyG-w3Ac1XiB8pgHQSQGB6rSltBgpCFUQaP39HWUh87TziNRqgxOXABEm-MHBuTyYjKGKtYcpskR2b_0xKA
+${fb_pos_retailer_id}       1451256
 ${fb_pos_api_endpoint}      https://fbc.kiotapi.com
 
 
