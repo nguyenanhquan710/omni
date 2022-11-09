@@ -241,7 +241,7 @@ Kiểm tra đồng bộ giá trên Shopee
     [Arguments]     ${item_id}    ${gia_moi}
     ${get_map_id}   ${get_item_id}   ${get_parent_item_id}     Get map id, item id, parent item id in Shopee by item sku thr API     ${shopee_shop}    ${item_id}
     ${response}     Get item information via shopee api     ${get_item_id}
-    should be equal as numbers   ${response.json()['item']['price']}  ${gia_moi}
+    should be equal as numbers   ${response.json()['response']['item_list'][0]['price_info'][0]['current_price']}  ${gia_moi}
 
 Tạo biến hàng hóa sàn và KV
     [Arguments]     ${sku_hh_san}    ${ma_hh_KV}    ${ten_hh_KV}    ${ten_bien_sku}=sku_hh_san    ${ten_sp_san}=ten_hh_san
@@ -359,16 +359,16 @@ Kiểm tra đồng bộ Tồn trên Shopee với liên kết 1 vs N khi mapping 
     FOR    ${item}    IN     @{item_id}
         FOR    ${i}    IN RANGE     ${retry}
             ${response}     Get item information via shopee api     ${item}
-            log     ${response.json()['item']['stock']}
-            ${check}    run keyword and return status     list should contain value    ${sl_ton}    ${response.json()['item']['stock']}
+            ${check}    run keyword and return status     list should contain value    ${sl_ton}    ${response.json()['response']['item_list'][0]['stock_info_v2']['summary_info']['total_available_stock']}
             run keyword if    '${check}'=='False'    sleep       ${retry_interval}
             exit for loop if     ${check}
-            run keyword if     '${i}'=='${fail_retry}'    fail    chưa đồng bộ tồn "${sl_ton} not contain ${response.json()['item']['stock']}"
+            run keyword if     '${i}'=='${fail_retry}'    fail    chưa đồng bộ tồn "${sl_ton} not contain ${response.json()['response']['item_list'][0]['stock_info_v2']['summary_info']['total_available_stock']}"
         END
     END
 
 Login qua API
     Get BearerToken as suite variable    admin
+    Lấy access token của sàn    shopee
     ${channel_id}    ${identitykey_id}  Get shopee channel id and identitykey id thr API    ${shopee_shop}
     set suite variable    ${channel_id}     ${channel_id}
 
@@ -398,8 +398,7 @@ Kiểm tra đồng bộ tồn kho trên Shopee
     [Arguments]     ${item_id}=${ma_sku_shopee}    ${ton}=${ton_moi}
     ${get_map_id}   ${get_item_id}   ${get_parent_item_id}     Get map id, item id, parent item id in Shopee by item sku thr API     ${shopee_shop}    ${item_id}
     ${response}     Get item information via shopee api     ${get_item_id}
-    Log    ${response.json()['item']['stock']}
-    should be equal as numbers    ${response.json()['item']['stock']}   ${ton}
+    should be equal as numbers    ${response.json()['response']['item_list'][0]['stock_info_v2']['summary_info']['total_available_stock']}   ${ton}
 
 Kiểm tra đồng bộ tồn kho trên Shopee theo công thức tồn kho trừ đặt hàng thông qua API
     wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ tồn kho trên Shopee theo công thức tồn kho trừ đặt hàng
@@ -409,8 +408,7 @@ Kiểm tra đồng bộ tồn kho trên Shopee theo công thức tồn kho trừ
     ${ton_tru_dat}   evaluate  ${ton_kho}-${KH_dat}
     ${get_map_id}   ${get_item_id}   ${get_parent_item_id}     Get map id, item id, parent item id in Shopee by item sku thr API     ${shopee_shop}    ${item_id}
     ${response}     Get item information via shopee api     ${get_item_id}
-    Log    ${response.json()['item']['stock']}
-    should be equal as numbers    ${response.json()['item']['stock']}   ${ton_tru_dat}
+    should be equal as numbers    ${response.json()['response']['item_list'][0]['stock_info_v2']['summary_info']['total_available_stock']}   ${ton_tru_dat}
 
 Lấy thông tin tồn kho hh KV
      [Arguments]     ${ma_hh_kv}      ${branch_name}=default

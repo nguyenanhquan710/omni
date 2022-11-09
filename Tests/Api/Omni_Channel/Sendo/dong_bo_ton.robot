@@ -10,7 +10,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
 
 *** Test Cases ***
 [Sendo] Đồng bộ tồn kho trên Sendo
-    [Tags]   KOL-1628  sendo system  smoke   live   api    inventory
+    [Tags]   KOL-1628  sendo    system  smoke   live   api    inventory
     Lấy thông tin cấu hình thiết lập                                            sendo
     Bật đồng bộ tồn                                                             sendo
     Mapping hàng hóa trên sàn                                                   ${ma_sku_sendo_dong_bo_gia}     ${ma_sp_kv_dong_bo_gia}
@@ -19,7 +19,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Kiểm tra đồng bộ tồn kho trên Sendo thông qua API
 
 [Sendo] Kiểm tra đồng bộ tồn kho hàng hóa = cách thay đổi công thức đồng bộ số lượng bán
-   [Tags]   KOL-10317  sendo system     live   api    inventory
+   [Tags]   KOL-10317  sendo    system     live   api    inventory
     Tạo đơn đặt hàng MHBH                                                        ${ma_sp_kv_dong_bo_gia}     3
     Lấy thông tin cấu hình thiết lập                                             sendo
     Bật đồng bộ tồn                                                              sendo     2
