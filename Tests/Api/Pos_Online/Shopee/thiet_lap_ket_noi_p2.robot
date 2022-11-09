@@ -22,8 +22,8 @@ Kiểm tra xóa hóa đơn lỗi
     Tạo đơn đặt hàng trên sàn shopee                        ${list_sku_san_pham}         ${list_so_luong_san_pham}      ${list_gia_san_pham}      READY_TO_SHIP
     Kiểm tra đơn hàng chưa sẵn sàng giao trong DS Đã xử lý                      ${ma_dh}
     Update trạng thái hóa đơn                               ${ma_dh}            READY_TO_SHIP
-    Kiểm tra danh sách hóa đơn lỗi                          ${shopee_shop}      ${ma_dh}     ${ma_hh_imei_1}: chưa được chọn Serial/IMEI để tạo hóa đơn;
-    Xóa hóa đơn ra khỏi Danh sách hóa đơn lỗi               ${shopee_shop}     ${ma_dh}
+    Kiểm tra danh sách hóa đơn lỗi                          ${ma_dh}     ${ma_hh_imei_1}: chưa được chọn Serial/IMEI để tạo hóa đơn;
+    Xóa hóa đơn ra khỏi Danh sách hóa đơn lỗi               ${ma_dh}
     Kiểm tra hóa đơn không nằm trong danh sách lỗi          ${ma_dh}
 
 Kiểm tra đồng bộ đơn hàng khi tắt thiết lập đồng bộ đơn hàng trên màn hình Pos
@@ -93,4 +93,4 @@ Kiểm tra đồng bộ tồn kho + giá bán hàng hóa khi thiết lập trên
     Hủy kết nối giữa hh sàn và Kv nếu có                    ${shopee_shop}      ${sku_sp_shopee_2}
     Liên kết hàng hóa sàn và Kv pos 1 -1                    ${shopee_shop}      ${sku_sp_shopee_2}     POShhkoTON87w8
     Tạo đơn đặt hàng trên sàn shopee                        ${list_sku_san_pham_2}         ${list_so_luong_san_pham}      ${list_gia_san_pham}      READY_TO_SHIP
-    Kiểm tra danh sách đơn hàng lỗi                         ${shopee_Shop}      ${ma_dh}
+    Kiểm tra danh sách đơn hàng lỗi                         ${ma_dh}
