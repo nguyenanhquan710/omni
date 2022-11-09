@@ -2,6 +2,7 @@
 Resource           ../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource           ../../../../Api/Pos_Online/api_tiki.robot
 Resource           ../../../../Api/Pos_Online/api_pos.robot
+Resource           ../../../../Api/import.robot
 Resource           tao_don_dat_hang_kw.robot
 Library            DateTime
 
@@ -56,3 +57,52 @@ Kiểm tra thông tin đơn hàng
     should be equal as strings    ${response.json()['invoice']['grand_total']}    ${tong_gia_dh}
     should be equal               ${response.json()['invoice']['items_count']}    ${so_luong_item}
     should contain                ${response.json()['created_at']}                ${date}
+
+Kiểm tra đơn hàng trong danh sách lỗi
+    [Arguments]    ${ma_dh_kv}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}     Kiểm tra danh sách đơn hàng lỗi   ${ma_dh_kv}
+
+Kiểm tra danh sách đơn hàng lỗi
+    [Arguments]    ${ma_dh_kv}
+    ${response}     Lấy danh sách đơn hàng lỗi    ${ma_dh_kv}
+    should contain    ${response.text}      ${ma_dh_kv}
+
+Lấy danh sách đơn hàng lỗi Pos Online
+    [Arguments]    ${ma_dh_kv}=${EMPTY}
+    ${order_filter}     set variable if    '${ma_dh_kv}'!='${EMPTY}'    &orderCode=${ma_dh_kv}      ${EMPTY}
+    ${headers}          Create Dictionary    Authorization=${bearertoken}     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    accept=application/json
+    Create Session      API    ${CHANNEL_API}    headers=${headers}    timeout=${timeout}     max_retries=${max_retries}
+    ${response}=        Get Request    API    /omnichannel/getChannelOrderSyncError?channelIds=${channel_id}&top=20&skip=0&channelType=&orderCode=&otherSearchTerm=&branchIds=&keySearchProduct=
+    Log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
+Kiểm tra đơn hàng không nằm trong danh sách lỗi Pos Online
+    [Arguments]    ${ma_dh_kv}
+    ${response}     Lấy danh sách đơn hàng lỗi Pos Online    ${ma_dh_kv}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}      should not contain       ${response.text}      ${ma_dh_kv}
+
+Kiểm tra hóa đơn trong danh sách lỗi
+    [Arguments]    ${ma_hd_kv}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}     Kiểm tra danh sách hóa đơn lỗi   ${ma_hd_kv}
+
+Kiểm tra danh sách hóa đơn lỗi
+    [Arguments]    ${ma_hd_kv}
+    ${response}     Lấy danh sách hóa đơn lỗi   ${ma_hd_kv}
+    should contain    ${response.text}      ${ma_hd_kv}
+
+Chờ đến khi đơn hàng tạo thành công
+    [Arguments]    ${ma_dh_kv}
+    ${retry}    evaluate    ${retry}+1
+    Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert order exist succeed    ${ma_dh_kv}
+
+Xóa đơn hàng lỗi ra khỏi Danh sách đơn đặt hàng lỗi
+    [Arguments]    ${tiki_name}    ${ma_don_hang}
+    ${resp}    Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi     ${tiki_name}      ${ma_don_hang}
+    ${id_don_loi}    set variable     ${resp.json()['Data'][0]['Id']}
+    # delete req
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    Create Session    lolo1    ${CHANNEL_API}        timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Delete     lolo1    /order/errors/${id_don_loi}     headers=${headers}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200

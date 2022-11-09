@@ -177,3 +177,33 @@ In phiếu giao cho đơn hàng tiki
     Log    ${resp.json()}
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    200
+
+Lấy danh sách đã liên kết hàng hóa Tiki
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}  accept=application/json
+    ${path}     set variable    /omnichannel/getproductbychannelid?ChannelId=${channel_id}&BranchId=${BRANCH_ID}&channelType=5&%24top=50&%24skip=0&IsConnected=true
+    Create Session    API      ${CHANNEL_API}     headers=${headers}    verify=True
+    ${response}=      get Request    API    ${path}
+    log         ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
+Lấy danh sách chưa liên kết hàng hóa Tiki
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}  accept=application/json
+    ${path}     set variable    /omnichannel/getproductbychannelid?ChannelId=${channel_id}&BranchId=${BRANCH_ID}&channelType=5&%24top=50&%24skip=0&IsConnected=false
+    Create Session    API      ${CHANNEL_API}     headers=${headers}    verify=True
+    ${response}=      get Request    API    ${path}
+    log         ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
+Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi
+    [Arguments]     ${input_tiktok}    ${ma_don_hang}
+    ${path}    set variable     /omnichannel/getChannelOrderSyncError?channelIds=${channel_id}&top=20&skip=0&channelType=&orderCode=${ma_don_hang}&otherSearchTerm=&branchIds=&keySearchProduct=
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    Create Session    lolo1    ${CHANNEL_API}       timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Get Request    lolo1    ${path}      headers=${headers}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    # check kq
+    should contain     ${resp1.text}     "Code":"DHTTS_${ma_don_hang}"
+    [Return]     ${resp1}
