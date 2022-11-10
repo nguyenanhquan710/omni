@@ -311,6 +311,49 @@ Update status order Lazada
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    204
 
+Chuyển Trạng thái đơn hàng Lazada
+    [Arguments]     ${ma_don_hang}    ${Status}
+    ${ma_don_hang}    convert to string     ${ma_don_hang}
+    ${ma_don_hang}     remove string     ${ma_don_hang}     DHLZD_
+    ${ma_don_hang}     remove string     ${ma_don_hang}     HDLZD_
+    ${resp}    Lấy thông tin đơn hàng vừa tạo trên Lazada App      ${ma_don_hang}
+    ###### thông tin đơn
+    ${resp}     update value to json     ${resp}     $..Status     ${Status}
+    log    ${resp}
+    ${OrderNumber}    set variable     ${resp['OrderNumber']}
+    ${OrderNumber}    convert to integer     ${OrderNumber}
+    ${CreateAt}    set variable     ${resp['CreateAt']}
+    ${WarehouseCode}    set variable     ${resp['WarehouseCode']}
+    ${AddressBilling}    set variable     ${resp['AddressBilling']}
+    ${AddressShipping}    set variable     ${resp['AddressShipping']}
+    ${OrderItems}    set variable     ${resp['OrderItems']}
+    ########
+    ${data}    catenate     {"Order":{"OrderId":${ma_don_hang},"OrderNumber":${OrderNumber},"OrderItems":${OrderItems},"AddressBillingId":${ma_don_hang},"AddressShippingId":${ma_don_hang},"AddressBilling":${AddressBilling},"AddressShipping":${AddressShipping},"CreateAt":"${CreateAt}","ShippingFee":0,"UserId":"lazada4@gmail.com","WarehouseCode":"${WarehouseCode}"}}
+    ${data}    replace string     ${data}    '    "
+    ${data}    replace string     ${data}    '    "
+    Log    ${data}
+    ### post request
+    ${headers}    Create Dictionary    Content-Type=application/json;charset=UTF-8      Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    Create Session    lolo      ${endpoint_lazada_tool}        verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    Post Request    lolo    /Orders   data=${data}    headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.text}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    204
+
+Lấy thông tin đơn hàng vừa tạo trên Lazada App
+    [Arguments]    ${id_don_hang}
+    ${path}    Set Variable     /Orders?%24inlinecount=allpages&%24top=10&%24orderby=CreateAt+desc&%24filter=UserId+eq+%27lazada4%40gmail.com%27
+    ${headers}=    Create Dictionary    authority=${endpoint_lazada_tool}    Content-Type=application/json;  accept=application/json
+    Create Session    lolo    ${endpoint_lazada_tool}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    Get Request    lolo    ${path}      headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.text}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200
+     ${data}    get value from json    ${resp.json()}     $..Data[?(@.OrderId==${id_don_hang})]
+    [Return]     ${data}[0]
+
 Get item id in Lazada by product SKU code thr API
     [Arguments]     ${input_shop_lazada}    ${input_SKU_lzd_product}
     ${get_channel_id}     Get lazada channel id thr API        ${input_shop_lazada}
