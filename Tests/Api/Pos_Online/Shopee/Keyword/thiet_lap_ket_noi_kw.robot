@@ -156,7 +156,7 @@ Kiểm tra đơn hàng không nằm trong danh sách lỗi
     [Arguments]     ${ma_dh}
     ${stt}    ${resp}    run keyword and ignore error     Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi          ${ma_dh}
     should be equal as strings     ${stt}    FAIL
-    should contain      ${resp}    does not contain '"Code":"DHSPE_${ma_dh}"'
+    should not contain      ${resp}     "Code":"DHSPE_${ma_dh}"
 
 Lấy thông tin hàng hóa sàn shopee
     [Arguments]    ${sku_hh}
