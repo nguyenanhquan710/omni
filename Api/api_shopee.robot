@@ -104,8 +104,7 @@ Lấy thông tin tồn kho của sp trên sàn
     [Arguments]    ${item_sku}
     ${get_map_id}   ${get_item_id}   ${get_parent_item_id}     Get map id, item id, parent item id in Shopee by item sku thr API     ${shopee_shop}    ${item_sku}
     ${response}     Get item information via shopee api     ${get_item_id}
-    Log    ${response.json()['item']['stock']}
-    ${ton_sp_san}     set variable    ${response.json()['item']['stock']}
+    ${ton_sp_san}     set variable    ${response.json()['response']['item_list'][0]['stock_info_v2']['summary_info']['total_available_stock']}
     [Return]     ${ton_sp_san}
 
 Tạo sản phẩm trên sàn shopee Platform SANDBOX
