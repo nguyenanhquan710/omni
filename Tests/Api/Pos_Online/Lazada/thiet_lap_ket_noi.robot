@@ -107,14 +107,14 @@ ${ten_hh_lodate_1}          tên 14714posollazada check đơn lỗi lô date
         ...         AND     Bật Bán hàng, Chuyển hàng, Trả hàng nhập, Sản xuất, Xuất hủy khi hết tồn kho        True
 
 [Lazada] Kiểm tra hóa đơn lỗi với hàng hóa chưa liên kết
-    [Tags]    KOL-14328     pos-api    system     dev       shopee
+    [Tags]    KOL-14717    pos-api    system     dev       lazada    config
     Lấy thông tin hàng hóa sàn Lazada                       ${sku_sp_lazada_1}
     Kiểm tra hàng hóa KV đã được tạo                        ${ma_hh_kv_1}                ${ten_hh_kv_1}
     Hủy kết nối giữa hh sàn và Kv nếu có                    ${sku_sp_lazada_1}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada                            ${sku_sp_lazada_1}     ${ma_hh_kv_1}
     Tạo đơn đặt hàng sàn Lazada                             ${list_sku_san_pham}          pending
     Chờ đến khi đơn hàng tạo thành công                     DHLZD_${ma_dh}
-    Hủy kết nối giữa hh sàn và Kv nếu có                    ${ma_hh_kv_1}
+    Hủy kết nối giữa hh sàn và Kv nếu có                    ${sku_sp_lazada_1}
     Chuyển Trạng thái đơn hàng Lazada                       ${ma_dh}     ready_to_ship
     Kiểm tra danh sách hóa đơn lỗi                          ${ma_dh}
     ...      Hàng hóa  (${sku_sp_lazada_1}) chưa liên kết với hàng hóa nào trên KiotViet

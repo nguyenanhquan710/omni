@@ -11,11 +11,11 @@ ${sku_sp_shopee_1}                  pos997524227u
 @{list_gia_san_pham}                98000
 *** Test Cases ***
 Kiểm tra bộ lọc trên màn hình Liên kết hàng hóa theo trạng thái " đồng bộ lỗi "
-    [Tags]     KOL-14320    pos-api    system     dev       shopee
+    [Tags]     KOL-14320    pos-api    system     dev       shopee    config
     Kiểm tra danh sách hàng hóa lỗi    ${shopee_shop}
 
 Kiểm tra xóa hóa đơn lỗi
-    [Tags]    KOL-14329    pos-api    system     dev       shopee
+    [Tags]    KOL-14329    pos-api    system     dev       shopee    config
     Kiểm tra hàng hóa imei KV đã được tạo                   ${ma_hh_imei_1}       ${ten_hh_imei_1}
     Hủy kết nối giữa hh sàn và Kv nếu có                    ${shopee_shop}      ${sku_sp_shopee_1}
     Liên kết hàng hóa sàn và Kv pos 1 -1                    ${shopee_shop}      ${sku_sp_shopee_1}     ${ma_hh_imei_1}
@@ -27,7 +27,7 @@ Kiểm tra xóa hóa đơn lỗi
     Kiểm tra hóa đơn không nằm trong danh sách lỗi          ${ma_dh}
 
 Kiểm tra đồng bộ đơn hàng khi tắt thiết lập đồng bộ đơn hàng trên màn hình Pos
-    [Tags]       #KOL-14331    pos-api    system     dev       shopee
+    [Tags]       #KOL-14331    pos-api    system     dev       shopee    config
     ####### Bỏ = luồng này đang chờ update
     Lấy thông tin cấu hình thiết lập                                shopee
     Bật/Tắt đồng bộ đơn hàng                                        shopee                      is_sync_order=${False}
@@ -35,7 +35,7 @@ Kiểm tra đồng bộ đơn hàng khi tắt thiết lập đồng bộ đơn h
     Kiểm tra đơn hàng không đồng bộ về tab Đã xử lý                 ${ma_dh}
 
 Kiểm tra bật Phân bổ số lượng bán với hàng nhiều liên kết
-    [Tags]    KOL-14337    pos-api    system     dev       shopee
+    [Tags]    KOL-14337    pos-api    system     dev       shopee    config
     Kiểm tra hàng hóa KV đã được tạo                        pos1vsNposAPI274           phân bổ tồn 1 N shopee pos ol pos1vsNposAPI274
     Lấy thông tin cấu hình thiết lập                                                    shopee
     Bật đồng bộ tồn                                                                     shopee          distribute_multimapping=True
