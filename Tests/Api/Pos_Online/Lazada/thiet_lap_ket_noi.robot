@@ -118,6 +118,6 @@ ${ten_hh_lodate_1}          tên 14714posollazada check đơn lỗi lô date
     Chuyển Trạng thái đơn hàng Lazada                       ${ma_dh}     ready_to_ship
     Kiểm tra danh sách hóa đơn lỗi                          ${ma_dh}
     ...      Hàng hóa  (${sku_sp_lazada_1}) chưa liên kết với hàng hóa nào trên KiotViet
-    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada                            ${sku_sp_shopee_2}     ${ma_hh_kv_1}
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada                            ${sku_sp_lazada_1}     ${ma_hh_kv_1}
     Đồng bộ lại danh sách hóa đơn lỗi                       HDLZD_${ma_dh}
     Chờ đến khi hóa đơn ra khỏi danh sách lỗi               ${ma_dh}
