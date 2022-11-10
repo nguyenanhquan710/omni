@@ -61,12 +61,17 @@ ${ten_hh_lodate_1}          tên 14714posollazada check đơn lỗi lô date
     Hủy kết nối giữa hh sàn và Kv nếu có                    ${sku_sp_lazada_1}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada                ${sku_sp_lazada_1}     ${ma_hh_lodate_1}
     Tạo đơn đặt hàng sàn Lazada                             ${list_sku_san_pham}          pending
-    Chờ đến khi đơn hàng tạo thành công                     ${ma_dh}
-#    Chuyển trạng thái đơn hàng                              ${list_sku_san_pham}          ${list_gia_sp}     ready_to_ship
-#    Kiểm tra danh sách hóa đơn lỗi                          ${ma_dh}     ${ma_hh_lodate_1}: chưa xác định Lô/date để tạo hóa đơn;
-#    Đồng bộ lại hóa đơn lodate lỗi                          HDLZD_${ma_dh}     1
-#    Chờ đến khi hóa đơn ra khỏi danh sách lỗi               ${ma_dh}
+#    Chờ đến khi đơn hàng tạo thành công                     ${ma_dh}
+    Chuyển Trạng thái đơn hàng Lazada                       ${ma_dh}     ready_to_ship
+    Kiểm tra danh sách hóa đơn lỗi                          ${ma_dh}     ${ma_hh_lodate_1}: chưa xác định Lô/date để tạo hóa đơn;
+    Đồng bộ lại hóa đơn lodate lỗi                          HDLZD_${ma_dh}.1     1
+    Chờ đến khi hóa đơn ra khỏi danh sách lỗi               ${ma_dh}
 
-jejej
-    [Tags]     11111
-    Kiểm tra danh sách hóa đơn lỗi                               DHLZD_61
+[Lazada] Kiểm tra DS hóa đơn lỗi với hàng hóa imei
+    [Tags]     11111    14715
+#     Chuyển trạng thái đơn hàng                              ${list_sku_san_pham}          ${list_gia_sp}     ready_to_ship
+#    Tạo đơn đặt hàng sàn Lazada                             ${list_sku_san_pham}          pending
+#    Chuyển Trạng thái đơn hàng Lazada    DHLZD_180   ready_to_ship
+
+    ${s1}    set variable     001455
+    ${s1}    convert to integer     ${s1}

@@ -18,7 +18,7 @@ Kiểm tra hóa đơn không nằm trong danh sách lỗi
     [Arguments]     ${ma_dh}
     ${stt}    ${resp}    run keyword and ignore error     Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi           ${ma_dh}
     should be equal as strings     ${stt}    FAIL
-    should contain      ${resp}    does not contain '"Code":"${ma_dh_kv}"'
+    should not contain    ${resp}     '"Code":"${ma_dh_kv}"'
 
 Kiểm tra danh sách hóa đơn lỗi
     [Arguments]        ${ma_dh}    @{check_msg}

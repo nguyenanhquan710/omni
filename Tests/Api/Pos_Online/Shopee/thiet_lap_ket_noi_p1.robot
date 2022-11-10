@@ -25,7 +25,6 @@ ${ten_hh_imei_1}                POS OL tạo đơn lỗi IMEI shopeeIMEIpos74824
     Liên kết hàng hóa sàn và Kv pos 1 -1                    ${shopee_shop}          ${sku_sp_shopee_1}     ${ma_hh_kv_1}
     Kiểm tra đồng bộ tồn kho trên Shopee thông qua API      ${sku_sp_shopee_1}      ${ton_kho}
     Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API               ${sku_sp_shopee_1}      ${gia_ban}
-    [Teardown]     Hủy kết nối giữa hh sàn và Kv nếu có     ${sku_sp_shopee_1}
 
 Kiểm tra danh sách đặt hàng lỗi với lỗi hàng hóa chưa liên kết
     [Tags]    KOL-14322     pos-api    system     dev       shopee

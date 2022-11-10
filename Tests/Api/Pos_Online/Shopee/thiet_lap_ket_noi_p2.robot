@@ -34,7 +34,6 @@ Kiểm tra đồng bộ đơn hàng khi tắt thiết lập đồng bộ đơn h
     Tạo đơn đặt hàng trên sàn shopee                                ${list_sku_san_pham}         ${list_so_luong_san_pham}      ${list_gia_san_pham}      READY_TO_SHIP
     Kiểm tra đơn hàng không đồng bộ về tab Đã xử lý                 ${ma_dh}
 
-
 Kiểm tra bật Phân bổ số lượng bán với hàng nhiều liên kết
     [Tags]    KOL-14337    pos-api    system     dev       shopee
     Kiểm tra hàng hóa KV đã được tạo                        pos1vsNposAPI274           phân bổ tồn 1 N shopee pos ol pos1vsNposAPI274

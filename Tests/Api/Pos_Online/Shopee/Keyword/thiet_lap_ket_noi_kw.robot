@@ -51,8 +51,8 @@ Kiểm tra đồng bộ giá theo thiết lập giá
     [Arguments]     ${sku_sp}      ${gia_moi}
     Lấy thông tin hàng hóa sàn shopee     ${sku_sp}
     ${response}     Get item information via shopee api     ${item_id}
-    log     ${response.json()['item']['price']}
-    should be equal as numbers   ${response.json()['item']['price']}     ${gia_moi}
+    ${shopee_price}    set variable      ${response.json()['response']['item_list'][0]['price_info'][0]['current_price']}
+    should be equal as numbers     ${shopee_price}     ${gia_moi}
 
 Kiểm tra đồng bộ tồn kho trên Shopee thông qua API
     [Arguments]     ${sku_sp}    ${ton}
@@ -62,8 +62,8 @@ Kiểm tra đồng bộ tồn kho trên Shopee
     [Arguments]     ${sku_sp}    ${ton}
     Lấy thông tin hàng hóa sàn shopee     ${sku_sp}
     ${response}     Get item information via shopee api     ${item_id}
-    Log    ${response.json()['item']['stock']}
-    should be equal as numbers    ${response.json()['item']['stock']}   ${ton}
+    ${shopee_stock}    set variable     ${response.json()['response']['item_list'][0]['stock_info_v2']['summary_info']['total_available_stock']}
+    should be equal as numbers    ${shopee_stock}   ${ton}
 
 Kiểm tra hàng hóa đã mapping đúng sản phẩm qua item id
     [Documentation]     Dành cho mapping hh 1- N
@@ -83,7 +83,7 @@ Thay đổi tồn cho sản phẩm KV
 
 Thay đổi giá cho sản phẩm KV
     [Arguments]    ${ma_hh_kv}
-    ${gia_ban}     generate random string      2     456789
+    ${gia_ban}     generate random string      5     456789
     update product thr api                                  pro     ${ma_hh_kv}    none     ${gia_ban}      none
     set test variable     ${ton_kho}       ${ton_kho}
 
@@ -105,11 +105,11 @@ Kiểm tra đồng bộ Tồn trên Shopee với liên kết 1 vs N khi mapping 
     FOR    ${item}    IN     @{item_id}
         FOR    ${i}    IN RANGE     ${retry}
             ${response}     Get item information via shopee api     ${item}
-            log     ${response.json()['item']['stock']}
-            ${check}    run keyword and return status     list should contain value    ${sl_ton}    ${response.json()['item']['stock']}
+            ${shopee_stock}    set variable     ${response.json()['response']['item_list'][0]['stock_info_v2']['summary_info']['total_available_stock']}
+            ${check}    run keyword and return status     list should contain value    ${sl_ton}    ${shopee_stock}
             run keyword if    '${check}'=='False'    sleep       ${retry_interval}
             exit for loop if     ${check}
-            run keyword if     '${i}'=='${fail_retry}'    fail    chưa đồng bộ tồn "${sl_ton} not contain ${response.json()['item']['stock']}"
+            run keyword if     '${i}'=='${fail_retry}'    fail    chưa đồng bộ tồn "${sl_ton} not contain ${shopee_stock}"
         END
     END
 
@@ -150,7 +150,7 @@ Kiểm tra hóa đơn không nằm trong danh sách lỗi
     [Arguments]     ${ma_dh}
     ${stt}    ${resp}    run keyword and ignore error     Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi           ${ma_dh}
     should be equal as strings     ${stt}    FAIL
-    should contain      ${resp}    does not contain '"Code":"HDSPE_${ma_dh}"'
+    should not contain      ${resp}     "Code":"HDSPE_${ma_dh}"
 
 Kiểm tra đơn hàng không nằm trong danh sách lỗi
     [Arguments]     ${ma_dh}
@@ -172,6 +172,7 @@ Kiểm tra danh sách đơn hàng lỗi
 
 Login qua API
     Get BearerToken as suite variable    admin
+    Lấy access token của sàn    shopee
     ${channel_id}   ${identity_id}    Get shopee channel id and identitykey id thr API      ${shopee_shop}
     set suite variable    ${channel_id}     ${channel_id}
 
