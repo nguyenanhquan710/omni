@@ -31,6 +31,30 @@ Tạo đơn hàng tiki và lấy danh sách mã đơn hàng
      set test variable    ${list_order_sn}      ${danh_sach_order_sn}
      [Return]       ${list_order_sn}
 
+Tạo đơn đặt hàng trên sàn Tiki
+    [Arguments]    ${input_shop_tiki}    ${list_sku_san_pham}     ${list_ten_san_pham}    ${list_gia_san_pham}    ${list_so_luong_san_pham}
+    ${info}    Tạo đơn đặt hàng sàn Tiki     ${input_shop_tiki}    ${list_sku_san_pham}   ${list_ten_san_pham}    ${list_gia_san_pham}    ${list_so_luong_san_pham}
+    ${get_ma_dh_tiki}     get from dictionary    ${info}     ma_dh_tiki
+    ${ten_kh}               get from dictionary    ${info}     ten_kh
+    ${dien_thoai}           get from dictionary    ${info}     dien_thoai
+    ${dia_chi}              get from dictionary    ${info}     dia_chi
+    ${thanh_pho}            get from dictionary    ${info}     thanh_pho
+    ${khu_vuc}              get from dictionary    ${info}     khu_vuc
+    ${phuong_xa}            get from dictionary    ${info}     phuong_xa
+    ${get_item_id}          get from dictionary    ${info}     item_id
+    set test variable    ${ma_dh_kv}     DHTIKI_${get_ma_dh_tiki}
+    set test variable    ${ma_kh}        KHTIKI${get_ma_dh_tiki}
+    set test variable    ${ma_hd_Kv}     HDTIKI_${get_ma_dh_tiki}
+    set test variable    ${get_ma_dh_tiki}        ${get_ma_dh_tiki}
+    set test variable    ${get_item_id}  ${get_item_id}
+    set test variable    ${ten_kh}       ${ten_kh}
+    set test variable    ${dien_thoai}   ${dien_thoai}
+    set test variable    ${dia_chi}      ${dia_chi}
+    set test variable    ${phuong_xa}    ${phuong_xa}
+    set test variable    ${thanh_pho}    ${thanh_pho}
+    set test variable    ${khu_vuc}      ${khu_vuc}
+    log to console      Check mã đơn hàng ${ma_dh_kv}
+
 Lấy thông tin đơn hàng pos online tiki
     [Arguments]    ${order_sn}
     ${response}    Get thông tin đơn hàng Posonline Tiki qua API    ${tiki_shop}     ${order_sn}
@@ -58,7 +82,7 @@ Kiểm tra thông tin đơn hàng
     should be equal               ${response.json()['invoice']['items_count']}    ${so_luong_item}
     should contain                ${response.json()['created_at']}                ${date}
 
-Kiểm tra đơn hàng trong danh sách lỗi
+Kiểm tra đơn hàng tiki trong danh sách lỗi
     [Arguments]    ${ma_dh_kv}
     wait until keyword succeeds    ${retry}x     ${retry_interval}     Kiểm tra danh sách đơn hàng lỗi   ${ma_dh_kv}
 
@@ -91,6 +115,16 @@ Kiểm tra danh sách hóa đơn lỗi
     ${response}     Lấy danh sách hóa đơn lỗi   ${ma_hd_kv}
     should contain    ${response.text}      ${ma_hd_kv}
 
+Chờ đến khi hóa đơn ra khỏi danh sách lỗi
+    [Arguments]     ${ma_dh}
+    wait until keyword succeeds     ${retry}x    ${retry_interval}    Kiểm tra hóa đơn không nằm trong danh sách lỗi     ${ma_dh}
+
+Kiểm tra hóa đơn không nằm trong danh sách lỗi
+    [Arguments]     ${ma_dh}
+    ${stt}    ${resp}    run keyword and ignore error     Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi     ${tiki_Shop}      ${ma_dh}
+    should be equal as strings     ${stt}    FAIL
+    should contain      ${resp}    does not contain '"Code":"HDTIKI_${ma_dh}"'
+
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
     ${retry}    evaluate    ${retry}+1
@@ -106,3 +140,7 @@ Xóa đơn hàng lỗi ra khỏi Danh sách đơn đặt hàng lỗi
     ${resp1}=    Delete     lolo1    /order/errors/${id_don_loi}     headers=${headers}
     Log    ${resp1.text}
     Should Be Equal As Strings    ${resp1.status_code}    200
+
+Chuyển trạng thái đơn hàng
+    [Arguments]    ${get_ma_dh_tiki}    ${input_trangthai_tiki}
+    wait until keyword succeeds    ${retry}x     1s     Update status delivery in Tiki order        ${get_ma_dh_tiki}    ${input_trangthai_tiki}

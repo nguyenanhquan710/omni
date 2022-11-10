@@ -87,7 +87,7 @@ Kiểm tra hóa đơn lỗi với hàng hóa không đủ tồn
     Chờ đến khi hóa đơn xuất hiện trên danh sách lỗi    ${tiktok_shop}                       ${order_id}
     Tính số lượng hàng cần nhập theo số lượng khách đã đặt hàng         ${ma_sp_kv}
     Nhập hàng cho sản phẩm KV                           ${ma_sp_kv}     Rau sạch vietgab    ${so_luong_can_nhap}
-    ...
+    Đồng bộ lại danh sách hóa đơn lỗi                   HDTTS_${order_id}
 
 Kiểm tra hóa đơn lỗi với hàng hóa chưa liên kết
 #    [Tags]    KOL-14302

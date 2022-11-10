@@ -19,6 +19,15 @@ ${ma_sp_kv}                         SP9555561150
 @{list_so_luong_sp_tiki}            1
 @{list_gia_san_pham}                66000
 
+@{ten_sp_lo_date_san}               Máy quét mã vạch KPOS XL – 5500A(Nhập khẩu)
+@{SKU_sp_lo_date_san}               KPOS-XL-5500A
+@{sp_lo_date_kv}                    sp lô date tiki - M
+@{ma_sp_lo_date_kv}                 SP9555561151
+@{sp_imei_kv}                       sp imei tiki
+@{ma_sp_emei_kv}                    SP9555561152
+@{ten_sp_emei_san}                  Gấu Teddy nhồi bông mini dễ thương kích thước 12cm - #1
+@{SKU_sp_emei_san}                  111111
+
 #Phương thức vận chuyển
 ${SUITE_DOCUMENTATION}              seller_delivery = Nhà bán vận hành
 ...                                 dropship = Giao từ nhà bán
