@@ -6,7 +6,7 @@ Resource           ../../../../Api/Pos_Online/api_tiktok.robot
 
 *** Variables ***
 @{list_sku_san_pham}     SP9555557636
-@{sku_tc_8760}                A1231212
+@{sku_tc_8760}                kol8760TIKTOKr546
 *** Keywords ***
 Tạo đơn trả hàng hoàn tiền sàn Tiktok
     [Arguments]     ${order_id}    ${reverse_status_value}=1     #    reverse_status_value đƠN Hủy về tab chưa xử lý, có hiện button đồng ý, từ chối hủy đơn trên tab đơn hủy

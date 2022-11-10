@@ -104,8 +104,7 @@ Lấy thông tin tồn kho của sp trên sàn
     [Arguments]    ${item_sku}
     ${get_map_id}   ${get_item_id}   ${get_parent_item_id}     Get map id, item id, parent item id in Shopee by item sku thr API     ${shopee_shop}    ${item_sku}
     ${response}     Get item information via shopee api     ${get_item_id}
-    Log    ${response.json()['item']['stock']}
-    ${ton_sp_san}     set variable    ${response.json()['item']['stock']}
+    ${ton_sp_san}     set variable    ${response.json()['response']['item_list'][0]['stock_info_v2']['summary_info']['total_available_stock']}
     [Return]     ${ton_sp_san}
 
 Tạo sản phẩm trên sàn shopee Platform SANDBOX
@@ -708,16 +707,16 @@ Check status order and status delivery Shopee
 Get item information via shopee api
     [Arguments]    ${item_id}
     ${timestamp}=    get timestamp
-    ${data}        StringFormat.Format String
-    ...     {{"item_id":{0},"shopid":{1},"partner_id":{2},"timestamp":{3}}}
-    ...     ${item_id}
-    ...     ${shopee_api_shop_id}
-    ...     ${shopee_api_partner_id}
-    ...     ${timestamp}
-    ${sign}=    get signature    ${shopee_api_endpoint}    /api/v1/item/get    ${data}   ${shopee_api_secret_key}
-    ${headers}=    Create Dictionary    Authorization=${sign}   Content-Type=application/json
+    ${sign}=    get signature shopee    /api/v2/product/get_item_base_info    ${shopee_api_partner_id}   ${shopee_api_secret_key}   ${timestamp}    ${shopee_bearer_token}  ${shopee_api_shop_id}
+    ${params}=      Create Dictionary
+    ...     partner_id=${shopee_api_partner_id}
+    ...     timestamp=${timestamp}
+    ...     access_token=${shopee_bearer_token}
+    ...     shop_id=${shopee_api_shop_id}
+    ...     sign=${sign}
+    ...     item_id_list=${item_id}
     Create Session    API    ${shopee_api_endpoint}   verify=False   timeout=${timeout}     max_retries=${max_retries}
-    ${response}=    Post Request    API   /api/v1/item/get   data=${data}    headers=${headers}
+    ${response}=    Get Request    API   /api/v2/product/get_item_base_info   params=${params}    #headers=${headers}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}

@@ -3,14 +3,36 @@ Resource           ../../../../../Resources/Environment_Data/Env_Product/${env}.
 Resource           ../../../../../Api/Pos_Online/api_shopee.robot
 Resource           ../../../../../Api/Pos_Online/api_pos.robot
 Resource           ../../../../../Api/api_shopee.robot
+Resource           ../../../../../Api/Pos_Online/api_pos.robot
 Resource           ../../../../../Api/api_dathang.robot
 Resource           ../../../../../Api/api_nha_cung_cap.robot
 Resource           ../../../../../Api/api_phieu_nhap_hang.robot
 Library            DateTime
 
-*** Variables ***
-
 *** Keywords ***
+Kiểm tra đơn hàng không đồng bộ về tab Đã xử lý
+    [Arguments]    ${order_sn}
+    sleep      1m
+    Kiểm tra đơn hàng không nằm trong DS Đã xử lý - wait success    ${order_sn}
+
+Kiểm tra danh sách hàng hóa lỗi
+    [Arguments]     ${shopee_name}
+    ${resp1}    Lấy tất cả danh sách hàng hóa lỗi sàn shopee
+    ${resp2}    Lấy danh sách đồng bộ hàng hóa lỗi tại liên kết hàng hóa theo tên shop    ${shopee_name}
+    ${total}    get value from json     ${resp2.json()}      $..Total    # Số lượng hàng hóa lỗi
+    ${check}    run keyword and return status     should not be equal      ${total}     0
+    ### lấy thông tin
+    run keyword if     '${check}'=='True'    Kiểm tra thông tin hàng hóa lỗi    ${total}     ${resp1}    ${resp2}
+
+Kiểm tra thông tin hàng hóa lỗi
+    [Arguments]     ${total}    ${resp1}    ${resp2}
+    ${ten_hh_loi}    get value from json     ${resp2.json()}      $..Data..ItemName
+    ${message_loi}    get value from json     ${resp2.json()}     $..Data..ErrorMessage
+    FOR     ${i}    IN RANGE     ${total}[0]
+        Should contains      ${resp1.json()['Data'][0]['ChannelProducts']}    ${ten_hh_loi[${i}]}
+        Should contains      ${resp1.json()['Data'][0]['ChannelProducts']}    ${message_loi[${i}]}
+    END
+
 Nhập hàng cho sản phẩm KV
     [Arguments]     ${ma_hh_kv}    ${ten_nha_cc}    ${so_luong_nhap}
     ${ton_kv_1}    lấy thông tin tồn kho hh kv qua api     ${ma_hh_kv}
@@ -99,9 +121,9 @@ Tính số lượng tồn khi liên kết 1 hh KV và 2 hh sàn
     set test variable    @{sl_ton}    @{sl_ton}
 
 Kiểm tra danh sách hóa đơn lỗi
-    [Arguments]     ${shopee_Shop}      ${ma_dh}    @{check_msg}
-    ${res}          Chờ đến khi hóa đơn xuất hiện trên danh sách lỗi        ${shopee_Shop}      ${ma_dh}
-    ${res}          Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi             ${shopee_Shop}      ${ma_dh}
+    [Arguments]        ${ma_dh}    @{check_msg}
+    ${res}          Chờ đến khi hóa đơn xuất hiện trên danh sách lỗi          ${ma_dh}
+    ${res}          Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi                 ${ma_dh}
     should contains                     ${res.text}    @{check_msg}
 
 Kiểm tra bộ lọc hàng hóa Tất cả
@@ -126,13 +148,13 @@ Chờ đến khi hóa đơn ra khỏi danh sách lỗi
 
 Kiểm tra hóa đơn không nằm trong danh sách lỗi
     [Arguments]     ${ma_dh}
-    ${stt}    ${resp}    run keyword and ignore error     Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi     ${shopee_Shop}      ${ma_dh}
+    ${stt}    ${resp}    run keyword and ignore error     Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi           ${ma_dh}
     should be equal as strings     ${stt}    FAIL
     should contain      ${resp}    does not contain '"Code":"HDSPE_${ma_dh}"'
 
 Kiểm tra đơn hàng không nằm trong danh sách lỗi
     [Arguments]     ${ma_dh}
-    ${stt}    ${resp}    run keyword and ignore error     Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi     ${shopee_Shop}      ${ma_dh}
+    ${stt}    ${resp}    run keyword and ignore error     Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi          ${ma_dh}
     should be equal as strings     ${stt}    FAIL
     should contain      ${resp}    does not contain '"Code":"DHSPE_${ma_dh}"'
 
@@ -143,9 +165,9 @@ Lấy thông tin hàng hóa sàn shopee
     set test variable     ${item_id}     ${resp.json()['Data'][0]['ItemId']}
 
 Kiểm tra danh sách đơn hàng lỗi
-    [Arguments]     ${shopee_Shop}      ${ma_dh}    @{check_msg}
-    ${res}        Chờ đến khi đơn hàng xuất hiện trên danh sách lỗi        ${shopee_Shop}      ${ma_dh}
-    ${res}    Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi     ${shopee_Shop}      ${ma_dh}
+    [Arguments]      ${ma_dh}    @{check_msg}
+    ${res}        Chờ đến khi đơn hàng xuất hiện trên danh sách lỗi              ${ma_dh}
+    ${res}    Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi         ${ma_dh}
     should contains      ${res.text}    @{check_msg}
 
 Login qua API

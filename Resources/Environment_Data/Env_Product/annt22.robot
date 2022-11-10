@@ -23,8 +23,8 @@ ${shopee_auth_id}           829
 ${ban_hang_shopee}          https://banhang.shopee.vn/
 ${shopee_shop}              kiotviet_test2021
 ${shopee_api_endpoint}      https://partner.shopeemobile.com
-${shopee_api_partner_id}    841312
-${shopee_api_secret_key}    bd0008a4a86d7d076480ce55ab4a9319493ffb141f150dac5b5b16081d4a5d62
+${shopee_api_partner_id}    2002879
+${shopee_api_secret_key}    ee722c09999b130b71294cabe9647a1cd79447d1baa72cb5461d6cbe1ee7d676
 ${shopee_api_shop_id}       39732564
 
 
@@ -35,7 +35,7 @@ ${lazada_app_key}           101343
 ${lazada_sign_method}       sha256
 ${lazada_secret_key}        fq3PbbVkM8dGjPTUewuTBRCWAlO1yuql
 ${lazada_shop}              QUẦN ÁO BABY
-${lazada_api_shop_id}       1000009599
+${lazada_api_shop_id}       200165964007
 ${lazada_auth_id}           830
 
 #Tiki Shop

@@ -387,7 +387,7 @@ Tạo nhà cung cấp mới
     ${sdt_ncc}          set variable if             '${sdt_ncc}'=='auto'        ${sdt_ncc_1}    ${sdt_ncc}
     ######    post
     ${headers}          create dictionary   Authorization=${bearertoken}     branchid=${BRANCH_ID}     retailer=${RETAILER_NAME}     Content-Type=application/json;charset=utf-8
-    create session      API             ${API_URL}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    create session      API             ${API_URL}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${body}             catenate            {"Supplier":{"BranchId":${BRANCH_ID},"Debt":0,"Type":0,"temploc":"","tempw":"","Code":"${ma_ncc}","Name":"${ten_nha_cc}","Phone":"09${sdt_ncc}","RetailerId":${retailer_id},"LocationName":"","WardName":"","SupplierGroupDetails":[]}}
     LOG    ${body}
     ${response}=        Post request        API     /suppliers    headers=${headers}     data=${body}

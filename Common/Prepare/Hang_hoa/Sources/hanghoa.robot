@@ -89,9 +89,10 @@ Add imei product thr API
     ${branch_pr_cost}   Set Variable    "Id":${BRANCH_ID},"Name":"Chi nhánh trung tâm"
     ${branch_pr_cost}     Evaluate    (None, '[{${branch_pr_cost}}]')
     ${payload}    Create Dictionary    ListProducts=${data}     BranchForProductCosts=${branch_pr_cost}
+    ${header}    create dictionary     Authorization=${bearertoken}   retailer=${RETAILER_NAME}   branchid=${branch_id}
     Log    ${payload}
     Create Session    ali    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
-    ${resp1}=    Post Request    ali    /products/addmany    files=${payload}
+    ${resp1}=    Post Request    ali    /products/addmany   headers=${header}  files=${payload}
     Log    ${resp1.request.body}
     Log    ${resp1.text}
     log    ${resp1.status_code}
@@ -419,8 +420,9 @@ Add lodate product thr API
     ${branch_pr_cost}   Set Variable    "Id":${BRANCH_ID},"Name":"Chi nhánh trung tâm"
     ${branch_pr_cost}     Evaluate    (None, '[{${branch_pr_cost}}]')
     ${payload}    Create Dictionary    ListProducts=${data}     BranchForProductCosts=${branch_pr_cost}
+    ${header}    create dictionary     Authorization=${bearertoken}   retailer=${RETAILER_NAME}   branchid=${branch_id}
     Log    ${payload}
-    Create Session    ali    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    ali    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1    headers=${header}    timeout=${timeout}     max_retries=${max_retries}
     ${resp1}    Post Request    ali    /products/addmany    files=${payload}
     Log    ${resp1}
     Log    ${resp1.request.body}
@@ -443,8 +445,9 @@ Add lodate product incl 1 unit thr API
     ${branch_pr_cost}   Set Variable    "Id":${BRANCH_ID},"Name":"Chi nhánh trung tâm"
     ${branch_pr_cost}     Evaluate    (None, '[{${branch_pr_cost}}]')
     ${payload}    Create Dictionary    ListProducts=${data}     BranchForProductCosts=${branch_pr_cost}
+    ${header}    create dictionary     Authorization=${bearertoken}   retailer=${RETAILER_NAME}   branchid=${branch_id}
     Log    ${payload}
-    Create Session    ali    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    ali    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   headers=${header}   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}    Post Request    ali    /products/addmany    files=${payload}
     Log    ${resp1}
     Log    ${resp1.request.body}
@@ -471,8 +474,9 @@ Add lodate product incl 2 unit thr API
     ${branch_pr_cost}     Evaluate    (None, '[{${branch_pr_cost}}]')
     ${payload}    Create Dictionary    ListProducts=${data}     BranchForProductCosts=${branch_pr_cost}
     Log    ${payload}
+    ${header}    create dictionary     Authorization=${bearertoken}   retailer=${RETAILER_NAME}   branchid=${branch_id}
     Create Session    ali    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
-    ${resp1}    Post Request    ali    /products/addmany    files=${payload}
+    ${resp1}    Post Request    ali    /products/addmany    headers=${header}   files=${payload}
     Log    ${resp1}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
