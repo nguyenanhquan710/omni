@@ -129,7 +129,7 @@ Kiểm tra danh sách đặt hàng lỗi với lỗi hàng hóa chưa liên kế
     [Tags]    KOL-14328     pos-api    system     dev       shopee
     Lấy thông tin hàng hóa sàn shopee                       ${sku_sp_shopee_2}
     Kiểm tra hàng hóa KV đã được tạo                        POShhkoTON87w8      hh tạo đơn hàng khi không đủ tồn pos-api 1
-    update product thr api                                  pro     POShhkoTON87w8    none     none      10
+    update product thr api                                  pro     POShhkoTON87w8    none     none      1000
     Hủy kết nối giữa hh sàn và Kv nếu có                    ${shopee_shop}      ${sku_sp_shopee_2}
     Liên kết hàng hóa sàn và Kv pos 1 -1                    ${shopee_shop}      ${sku_sp_shopee_2}     POShhkoTON87w8
     Tạo đơn đặt hàng trên sàn shopee để tạo hóa đơn lỗi     ${list_sku_san_pham_2}     ${list_so_luong_san_pham}   ${list_gia_san_pham}

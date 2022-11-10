@@ -10,6 +10,15 @@ Resource           ../../../../../Api/api_phieu_nhap_hang.robot
 Library            DateTime
 
 *** Keywords ***
+Nhập hàng cho sản phẩm KV
+    [Arguments]     ${ma_hh_kv}    ${ten_nha_cc}    ${so_luong_nhap}
+    ${ton_kv_1}    lấy thông tin tồn kho hh kv qua api     ${ma_hh_kv}
+    ${resp}    Tạo phiếu nhập hàng cho hàng hóa thường        ${ma_hh_kv}    ${ten_nha_cc}    ${so_luong_nhap}
+    ${ton_kv_2}     lấy thông tin tồn kho hh kv qua api     ${ma_hh_kv}
+    ${check}    evaluate    ${ton_kv_2}-${ton_kv_1}
+    should be equal as numbers     ${check}     ${so_luong_nhap}
+    set test variable      ${ma_phieu_nhap}     ${resp.json()['CompareCode']}
+
 Chờ đến khi hóa đơn ra khỏi danh sách lỗi
     [Arguments]     ${ma_dh}
     wait until keyword succeeds     ${retry}x    ${retry_interval}    Kiểm tra hóa đơn không nằm trong danh sách lỗi     ${ma_dh}
