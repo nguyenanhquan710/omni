@@ -59,3 +59,34 @@ Kiểm tra đồng bộ đơn hàng khi thiết lập trên màn hình Pos Onlin
 
 Kiểm tra đồng bộ đơn hàng khi tắt thiết lập đồng bộ đơn hàng trên màn hình Pos
     [Tags]    KOL-14674
+    Lấy thông tin cấu hình thiết lập                           tiki
+    Bật/Tắt đồng bộ đơn hàng                                   tiki       false
+    Tạo đơn đặt hàng trên sàn Tiki                          ${tiki_shop}    ${SKU_sp_emei_san}     ${ten_sp_emei_san}    ${gia_san_pham}    ${so_luong_sp_tiki}
+    Kiểm tra đơn hàng không đồng bộ về danh sách đặt hàng       ${get_ma_dh_tiki}
+
+Kiểm tra thiết lập BẬT "Tự động chọn lô date khi tạo hóa đơn" khi thao tác trên màn hình POS
+    [Tags]    KOL-14675
+    Kiểm tra hàng hóa lodate KV đã được tạo                 ${ma_sp_lo_date_kv}[0]       ${sp_lo_date_kv}[0]
+    Lấy thông tin cấu hình thiết lập                        tiki
+    Bật/Tắt đồng bộ đơn hàng                                tiki                         auto_sync_batch_expire=${True}
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Tiki  ${SKU_sp_lo_date_san}[0]     ${ma_sp_lo_date_kv}[0]
+    Tạo đơn đặt hàng trên sàn Tiki                          ${tiki_shop}    ${SKU_sp_lo_date_san}     ${ten_sp_lo_date_san}    ${gia_san_pham}    ${so_luong_sp_tiki}
+    Chuyển trạng thái đơn hàng                              ${get_ma_dh_tiki}                     picking
+    Chờ đến khi hóa đơn tạo thành công                      ${get_ma_dh_tiki}
+#    Kiểm tra Lịch sử đồng bộ
+
+Kiểm tra thiết lập TẮT "Tự động chọn lô date khi tạo hóa đơn" khi thao tác trên màn hình POS
+    [Tags]    KOL-14676
+    Kiểm tra hàng hóa lodate KV đã được tạo                 ${ma_sp_lo_date_kv}[0]       ${sp_lo_date_kv}[0]
+    Lấy thông tin cấu hình thiết lập                        tiki
+    Bật/Tắt đồng bộ đơn hàng                                tiki                         auto_sync_batch_expire=${False}
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Tiki  ${SKU_sp_lo_date_san}[0]     ${ma_sp_lo_date_kv}[0]
+    Tạo đơn đặt hàng trên sàn Tiki                          ${tiki_shop}    ${SKU_sp_lo_date_san}     ${ten_sp_lo_date_san}    ${gia_san_pham}    ${so_luong_sp_tiki}
+    Chuyển trạng thái đơn hàng                              ${get_ma_dh_tiki}                     picking
+    Kiểm tra hóa đơn trong danh sách lỗi                    ${ma_hd_Kv}
+#    Đồng bộ lại hóa đơn lodate lỗi                          ${ma_hd_Kv}       1
+#    Kiểm tra Lịch sử đồng bộ  không thành công
+
+Kiểm tra đồng bộ tồn kho + giá bán hàng hóa khi thiết lập trên màn hình Pos
+    [Tags]    KOL-14677
+    
