@@ -15,6 +15,20 @@ ${endpoint_lazada_client_order}     /Orders?%24inlinecount=allpages&%24top=10&%2
 ${endpoint_delete_mapping}    /omnichannel/deleteProductMapping?kvuniqueparam=2020
 
 *** Keywords ***
+Lọc hàng hóa theo trạng thái
+    [Documentation]     Tất cả = all,    Đã liên kết thì IsConnected=true, chưa liên kết    IsConnected=false
+    [Arguments]    ${shop_name}    ${trang_thai_lien_ket}    # ${trang_thai_lien_ket} = true hoặc false
+    ${channel_id}    get lazada channel id thr api     ${shop_name}
+    ${path_1}    set variable    /omnichannel/getproductbychannelid?ChannelId=${channel_id}&BranchId=${BRANCH_ID}&channelType=2&IsConnected=${trang_thai_lien_ket}
+    ${path_2}    set variable    /omnichannel/getproductbychannelid?ChannelId=${channel_id}&BranchId=${BRANCH_ID}&channelType=2
+    ${path}    set variable if     '${trang_thai_lien_ket}'!='all'      ${path_1}      ${path_2}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    Create Session    lolo1    ${CHANNEL_API}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Get Request    lolo1    ${path}      headers=${headers}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    [Return]     ${resp1}
+
 Post webhook Lazada
     [Arguments]    ${order_number}
     ${data_str}     set variable    { "shop_id": 0, "identity_key":"3", "channel_type":1, "code": 3, "data": { "ordersn": "${order_number}", "status": "ready_to_ship" } }

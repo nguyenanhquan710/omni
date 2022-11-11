@@ -3,13 +3,42 @@ Resource           ../../../../../Resources/Environment_Data/Env_Product/${env}.
 Resource           ../../../../../Api/Pos_Online/api_lazada.robot
 Resource           ../../../../../Api/Pos_Online/api_pos.robot
 Resource           ../../../../../Api/api_lazada.robot
-Resource           ../../../../../Api/Pos_Online/api_pos.robot
 Resource           ../../../../../Api/api_dathang.robot
 Resource           ../../../../../Api/api_nha_cung_cap.robot
 Resource           ../../../../../Api/api_phieu_nhap_hang.robot
 Library            DateTime
 
 *** Keywords ***
+Kiểm tra danh sách hàng hóa lỗi
+    [Arguments]     ${shop_name}
+    ${resp1}    Lấy tất cả danh sách hàng hóa lỗi sàn Lazada
+    ${resp2}    Lấy danh sách đồng bộ hàng hóa lỗi tại liên kết hàng hóa theo tên shop
+    ${total}    get value from json     ${resp2.json()}      $..Total    # Số lượng hàng hóa lỗi
+    ${check}    run keyword and return status     should not be equal      ${total}     0
+    ### lấy thông tin
+    run keyword if     '${check}'=='True'    Kiểm tra thông tin hàng hóa lỗi    ${total}     ${resp1}    ${resp2}
+
+Kiểm tra thông tin hàng hóa lỗi
+    [Arguments]     ${total}    ${resp1}    ${resp2}
+    ${ten_hh_loi}    get value from json     ${resp2.json()}      $..Data..ItemName
+    ${message_loi}    get value from json     ${resp2.json()}     $..Data..ErrorMessage
+    FOR     ${i}    IN RANGE     ${total}[0]
+        Should contains      ${resp1.json()['Data'][0]['ChannelProducts']}    ${ten_hh_loi[${i}]}
+        Should contains      ${resp1.json()['Data'][0]['ChannelProducts']}    ${message_loi[${i}]}
+    END
+
+Kiểm tra bộ lọc hàng hóa Tất cả
+    ${resp1}    Lọc hàng hóa theo trạng thái     ${lazada_shop}    all
+    should contain regexp matches in string     ${resp1.text}     "KvProductId":0        KvProductSku":"\\w+"    KvProductSku":""
+
+Kiểm tra bộ lọc hàng hóa Đã liên kết
+    ${resp1}    Lọc hàng hóa theo trạng thái     ${lazada_shop}    true
+    should not contain regexp matches in string     ${resp1.text}    KvProductSku":""     "KvProductId":0
+
+Kiểm tra bộ lọc hàng hóa Chưa liên kết
+    ${resp1}    Lọc hàng hóa theo trạng thái     ${lazada_shop}    false
+    should not contain regexp matches in string     ${resp1.text}     KvProductSku":"\\w+"
+
 Nhập hàng cho sản phẩm KV
     [Arguments]     ${ma_hh_kv}    ${ten_nha_cc}    ${so_luong_nhap}
     ${ton_kv_1}    lấy thông tin tồn kho hh kv qua api     ${ma_hh_kv}
@@ -47,7 +76,7 @@ Kiểm tra đơn hàng không nằm trong danh sách lỗi
     [Arguments]     ${ma_dh}
     ${stt}    ${resp}    run keyword and ignore error     Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi     ${ma_dh}
     should be equal as strings     ${stt}    FAIL
-    should contain      ${resp}    does not contain '"Code":"DHLZD_${ma_dh}"'
+    should not contain  ${resp}      '"Code":"DHLZD_${ma_dh}"'
 
 Kiểm tra danh sách đơn hàng lỗi
     [Arguments]      ${ma_dh}    @{check_msg}

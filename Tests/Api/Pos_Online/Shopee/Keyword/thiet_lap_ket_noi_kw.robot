@@ -18,7 +18,7 @@ Kiểm tra đơn hàng không đồng bộ về tab Đã xử lý
 Kiểm tra danh sách hàng hóa lỗi
     [Arguments]     ${shopee_name}
     ${resp1}    Lấy tất cả danh sách hàng hóa lỗi sàn shopee
-    ${resp2}    Lấy danh sách đồng bộ hàng hóa lỗi tại liên kết hàng hóa theo tên shop    ${shopee_name}
+    ${resp2}    Lấy danh sách đồng bộ hàng hóa lỗi tại liên kết hàng hóa theo tên shop
     ${total}    get value from json     ${resp2.json()}      $..Total    # Số lượng hàng hóa lỗi
     ${check}    run keyword and return status     should not be equal      ${total}     0
     ### lấy thông tin
