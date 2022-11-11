@@ -34,7 +34,7 @@ Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi
     Log    ${resp1.text}
     Should Be Equal As Strings    ${resp1.status_code}    200
     # check kq
-    should contain     ${resp1.text}     "Code":"HDSPE_${ma_don_hang}"
+    should contain     ${resp1.text}     "Code":"${ma_don_hang}"
     [Return]     ${resp1}
 
 Chờ đến khi đơn hàng xuất hiện trên danh sách lỗi

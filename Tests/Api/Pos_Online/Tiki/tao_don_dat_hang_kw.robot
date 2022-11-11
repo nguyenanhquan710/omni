@@ -121,26 +121,25 @@ Chờ đến khi hóa đơn ra khỏi danh sách lỗi
 
 Kiểm tra hóa đơn không nằm trong danh sách lỗi
     [Arguments]     ${ma_dh}
-    ${stt}    ${resp}    run keyword and ignore error     Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi     ${tiki_Shop}      ${ma_dh}
+    ${stt}    ${resp}    run keyword and ignore error     Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi         ${ma_dh}
     should be equal as strings     ${stt}    FAIL
-    should contain      ${resp}    does not contain '"Code":"HDTIKI_${ma_dh}"'
+    should contain      ${resp}    does not contain     '"Code":"${ma_dh}"'
 
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
     ${retry}    evaluate    ${retry}+1
     Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert order exist succeed    ${ma_dh_kv}
 
-Xóa đơn hàng lỗi ra khỏi Danh sách đơn đặt hàng lỗi
-    [Arguments]    ${tiki_name}    ${ma_don_hang}
-    ${resp}    Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi     ${tiki_name}      ${ma_don_hang}
-    ${id_don_loi}    set variable     ${resp.json()['Data'][0]['Id']}
-    # delete req
-    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
-    Create Session    lolo1    ${CHANNEL_API}        timeout=${timeout}     max_retries=${max_retries}
-    ${resp1}=    Delete     lolo1    /order/errors/${id_don_loi}     headers=${headers}
-    Log    ${resp1.text}
-    Should Be Equal As Strings    ${resp1.status_code}    200
-
 Chuyển trạng thái đơn hàng
     [Arguments]    ${get_ma_dh_tiki}    ${input_trangthai_tiki}
     wait until keyword succeeds    ${retry}x     1s     Update status delivery in Tiki order        ${get_ma_dh_tiki}    ${input_trangthai_tiki}
+
+Chờ đến khi hóa đơn tạo thành công
+    [Arguments]     ${ma_hoa_don}
+    ${retry_1}    evaluate     ${retry}-1
+    FOR     ${i}    IN RANGE     ${retry}
+        ${check}    run keyword and return status     Get invoice id   ${ma_hoa_don}
+        exit for loop if     ${check}
+        run keyword if     '${check}'=='False'    sleep     ${retry_interval}
+        run keyword if     '${i}'=='${retry_1}'    FAIL    Không tạo được đơn '${ma_hoa_don}'
+   END

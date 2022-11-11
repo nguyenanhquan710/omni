@@ -16,8 +16,6 @@ ${ma_sp_kv}                         SP9555561150
 @{gia_san_pham}                     66000
 @{list_ten_sp_tren_san_tiki}        Ngăn kéo đựng tiền KPOS CK-410 (Nhập khẩu)
 @{List_SKU_sp_tren_san_tiki}        CK-410
-@{list_so_luong_sp_tiki}            1
-@{list_gia_san_pham}                66000
 
 @{ten_sp_lo_date_san}               Máy quét mã vạch KPOS XL – 5500A(Nhập khẩu)
 @{SKU_sp_lo_date_san}               KPOS-XL-5500A

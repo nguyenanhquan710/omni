@@ -108,6 +108,6 @@ Kiểm tra xóa hóa đơn lỗi
     Cập nhật đơn đặt hàng tiktok qua API                    ${sp_emei_san}          ${tiktok_shop}            ${order_id}     order_status=112
     Call webhook tiktok                                     ${order_id}             ${tiktok_shop}          112
     Chờ đến khi hóa đơn xuất hiện trên danh sách lỗi        ${tiktok_shop}          ${order_id}
-    Xóa hóa đơn ra khỏi Danh sách hóa đơn lỗi               ${tiktok_shop}          ${order_id}
+    Xóa hóa đơn ra khỏi Danh sách hóa đơn lỗi               ${order_id}
     Chờ đến khi hóa đơn ra khỏi danh sách lỗi               ${order_id}
     Kiểm tra Lịch sử đồng bộ                                Xóa đơn hàng: DHTTS_${order_id} của gian hàng ${RETAILER_NAME} trên sàn An95 Store khỏi danh sách đồng bộ đặt hàng lỗi.

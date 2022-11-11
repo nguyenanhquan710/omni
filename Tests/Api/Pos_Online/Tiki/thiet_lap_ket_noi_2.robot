@@ -1,0 +1,61 @@
+*** Settings ***
+Resource           thiet_lap_ket_noi_kw.robot
+Suite Setup        run keywords     Login qua API
+...                AND              Kiểm tra hàng hóa KV đã được tạo           ${ma_sp_kv}              ${ten_sp_kv}
+
+*** Keywords ***
+Login qua API
+    Get BearerToken as suite variable    admin
+    Lấy access token của sàn    tiki
+    ${channel_id}     Get tiki channel id thr API      ${tiki_shop}
+    set suite variable    ${channel_id}     ${channel_id}
+
+*** Test Cases ***
+Kiểm tra hóa đơn lỗi với hàng hóa không đủ tồn
+    [Tags]    KOL-14670
+    Kiểm tra nhà cung cấp đã được tạo                   Rau sạch vietgab
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Tiki      ${SKU_sp_tren_san_tiki}        ${ma_sp_kv}
+    Thay đổi tồn của sản phẩm Pos Online                ${ma_sp_kv}     0
+    Lấy thông tin cấu hình thiết lập quản lý giao dịch
+    Tùy chọn cho phép đặt hàng khi hết tồn kho          ${false}
+    Tạo đơn đặt hàng trên sàn Tiki                      ${tiki_shop}    ${SKU_sp_emei_san}     ${ten_sp_emei_san}    ${gia_san_pham}    ${so_luong_sp_tiki}
+    Chuyển trạng thái đơn hàng                          ${get_ma_dh_tiki}                      picking
+    Kiểm tra hóa đơn trong danh sách lỗi                ${ma_hd_Kv}
+    Tính số lượng hàng cần nhập theo số lượng khách đã đặt hàng         ${ma_sp_kv}
+    Nhập hàng cho sản phẩm KV                           ${ma_sp_kv}     Rau sạch vietgab       ${so_luong_can_nhap}
+    Đồng bộ lại danh sách hóa đơn lỗi                   ${ma_hd_Kv}
+
+Kiểm tra hóa đơn lỗi với hàng hóa chưa liên kết
+    [Tags]    KOL-14671
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Tiki              ${SKU_sp_tren_san_tiki}     ${ma_sp_kv}
+    Tạo đơn đặt hàng trên sàn Tiki                      ${tiki_shop}    ${SKU_sp_emei_san}          ${ten_sp_emei_san}    ${gia_san_pham}    ${so_luong_sp_tiki}
+    Chờ đến khi đơn hàng tạo thành công                 ${ma_dh_kv}
+    Xóa mapping HH Tiki bằng sản phẩm trên sàn          ${tiki_shop}    ${SKU_sp_tren_san_tiki}
+    Chuyển trạng thái đơn hàng                          ${get_ma_dh_tiki}                           ready_to_ship
+    Kiểm tra hóa đơn trong danh sách lỗi                ${ma_hd_Kv}
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Tiki              ${SKU_sp_tren_san_tiki}     ${ma_sp_kv}
+    Đồng bộ lại danh sách hóa đơn lỗi                   ${ma_hd_Kv}
+
+Kiểm tra xóa hóa đơn lỗi
+    [Tags]    KOL-14672
+    Kiểm tra hàng hóa imei KV đã được tạo                   ${ma_sp_emei_kv}[0]      ${sp_imei_kv}[0]           auto_test         10000
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Tiki  ${SKU_sp_emei_san}[0]       ${ma_sp_emei_kv}[0]
+    Tạo đơn đặt hàng trên sàn Tiki                          ${tiki_shop}    ${SKU_sp_emei_san}     ${ten_sp_emei_san}    ${gia_san_pham}    ${so_luong_sp_tiki}
+    Chuyển trạng thái đơn hàng                              ${get_ma_dh_tiki}                     ready_to_ship
+    Kiểm tra hóa đơn trong danh sách lỗi                    ${ma_hd_Kv}
+    Xóa hóa đơn ra khỏi Danh sách hóa đơn lỗi               ${ma_hd_Kv}
+    Chờ đến khi hóa đơn ra khỏi danh sách lỗi               ${ma_hd_Kv}
+#    Kiểm tra Lịch sử đồng bộ                                Xóa đơn hàng: ${ma_hd_Kv} của gian hàng ${RETAILER_NAME} trên sàn An95 Store khỏi danh sách đồng bộ đặt hàng lỗi.
+
+Kiểm tra đồng bộ đơn hàng khi thiết lập trên màn hình Pos Online
+    [Tags]    KOL-14673
+    Lấy thông tin cấu hình thiết lập                           tiki
+    Bật/Tắt đồng bộ đơn hàng                                   tiki       sync_order_formula=0
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Tiki     ${SKU_sp_tren_san_tiki}     ${ma_sp_kv}
+    Tạo đơn đặt hàng trên sàn Tiki                             ${tiki_shop}    ${List_SKU_sp_tren_san_tiki}     ${list_ten_sp_tren_san_tiki}    ${gia_san_pham}    ${so_luong_sp_tiki}
+    Chuyển trạng thái đơn hàng                                 ${get_ma_dh_tiki}                      picking
+    Chờ đến khi hóa đơn tạo thành công                         ${get_ma_dh_tiki}
+#    Kiểm tra Lịch sử đồng bộ
+
+Kiểm tra đồng bộ đơn hàng khi tắt thiết lập đồng bộ đơn hàng trên màn hình Pos
+    [Tags]    KOL-14674
