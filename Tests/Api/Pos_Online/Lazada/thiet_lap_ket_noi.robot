@@ -79,7 +79,7 @@ ${ten_hh_lodate_1}          tên 14714posollazada check đơn lỗi lô date
     Chờ đến khi hóa đơn ra khỏi danh sách lỗi               ${ma_dh}
 
 [Lazada] Kiểm tra DS hóa đơn lỗi với hàng hóa imei
-    [Tags]    14715    pos-api    system     dev       lazada    config
+    [Tags]    KOL-14715    pos-api    system     dev       lazada    config
     Kiểm tra hàng hóa imei KV đã được tạo                   ${ma_hh_imei_1}     ${ten_hh_imei_1}
     Lấy thông tin cấu hình thiết lập                        lazada
     # Tắt tự động chọn lodate khi tạo hóa đơn đối với hàng lodate    auto_sync_batch_expire=${False}
@@ -94,7 +94,7 @@ ${ten_hh_lodate_1}          tên 14714posollazada check đơn lỗi lô date
     Chờ đến khi hóa đơn ra khỏi danh sách lỗi               ${ma_dh}
 
 [Lazada] Kiểm tra hóa đơn lỗi với hàng hóa không đủ tồn
-    [Tags]    14716    pos-api    system     dev       lazada    config
+    [Tags]    KOL-14716    pos-api    system     dev       lazada    config
     Kiểm tra nhà cung cấp đã được tạo      Rau sạch vietgab
     Bật Bán hàng, Chuyển hàng, Trả hàng nhập, Sản xuất, Xuất hủy khi hết tồn kho        ${False}
     Lấy thông tin cấu hình thiết lập quản lý giao dịch
