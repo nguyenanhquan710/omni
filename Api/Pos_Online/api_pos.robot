@@ -10,6 +10,17 @@ ${endpoint_kvpos_oders}                             https://k8s.kvpos.com:53025
 ${endpoint_oders_get}                               /orders/get
 
 *** Keywords ***
+Lấy danh sách đồng bộ hàng hóa lỗi tại liên kết hàng hóa theo tên shop
+    [Documentation]    Cho 1 shop hàng hóa
+    ${path}    set variable     /omnichannel/getproductbychannelid?ChannelId=${channel_id}&BranchId=${BRANCH_ID}&channelType=2&%&%24skip=0&IsSyncSuccess=false
+    # GET req
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    Create Session    lolo1    ${CHANNEL_API}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Get request     lolo1    ${path}     headers=${headers}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    [Return]     ${resp1}
+
 Xóa hóa đơn ra khỏi Danh sách hóa đơn lỗi
     [Arguments]       ${ma_don_hang}
     ${resp}    Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi          ${ma_don_hang}

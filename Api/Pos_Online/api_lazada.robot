@@ -11,6 +11,16 @@ Resource          api_pos.robot
 ${endpoint_lazada_create_order_info}        /mock/order/create-order-info
 ${endpoint_lazada_update_order_status}      /mock/order/update-order-status
 *** Keywords ***
+Lấy tất cả danh sách hàng hóa lỗi sàn Lazada
+    ${path}    set variable     /omnichannel/getChannelProductSyncError?channelIds=&top=20&skip=0&channelType=1&ErrorType=&ProductSearchTerm=
+    # GET req
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    Create Session    lolo1    ${CHANNEL_API}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Get request     lolo1    ${path}     headers=${headers}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    [Return]     ${resp1}
+
 Tạo đơn hàng sàn Lazada Pos Online
     [Arguments]    ${shop_id}      ${order_status}    ${tracking_code}=111
     ${rand_str}       generate random string    10
