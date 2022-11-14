@@ -18,7 +18,7 @@ Kiểm tra hóa đơn lỗi với hàng hóa không đủ tồn
     Thay đổi tồn của sản phẩm Pos Online                ${ma_sp_kv}     0
     Lấy thông tin cấu hình thiết lập quản lý giao dịch
     Tùy chọn cho phép đặt hàng khi hết tồn kho          ${false}
-    Tạo đơn đặt hàng trên sàn Tiki                      ${tiki_shop}    ${SKU_sp_emei_san}     ${ten_sp_emei_san}    ${gia_san_pham}    ${so_luong_sp_tiki}
+    Tạo đơn đặt hàng trên sàn Tiki                      ${tiki_shop}    ${List_SKU_sp_tren_san_tiki}     ${list_ten_sp_tren_san_tiki}    ${gia_san_pham}    ${so_luong_sp_tiki}
     Chuyển trạng thái đơn hàng                          ${get_ma_dh_tiki}                      picking
     Kiểm tra hóa đơn trong danh sách lỗi                ${ma_hd_Kv}
     Tính số lượng hàng cần nhập theo số lượng khách đã đặt hàng         ${ma_sp_kv}
@@ -28,13 +28,13 @@ Kiểm tra hóa đơn lỗi với hàng hóa không đủ tồn
 Kiểm tra hóa đơn lỗi với hàng hóa chưa liên kết
     [Tags]    KOL-14671
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Tiki              ${SKU_sp_tren_san_tiki}     ${ma_sp_kv}
-    Tạo đơn đặt hàng trên sàn Tiki                      ${tiki_shop}    ${SKU_sp_emei_san}          ${ten_sp_emei_san}    ${gia_san_pham}    ${so_luong_sp_tiki}
+    Tạo đơn đặt hàng trên sàn Tiki                      ${tiki_shop}    ${List_SKU_sp_tren_san_tiki}     ${list_ten_sp_tren_san_tiki}    ${gia_san_pham}    ${so_luong_sp_tiki}
     Chờ đến khi đơn hàng tạo thành công                 ${ma_dh_kv}
-    Xóa mapping HH Tiki bằng sản phẩm trên sàn          ${tiki_shop}    ${SKU_sp_tren_san_tiki}
-    Chuyển trạng thái đơn hàng                          ${get_ma_dh_tiki}                           ready_to_ship
-    Kiểm tra hóa đơn trong danh sách lỗi                ${ma_hd_Kv}
-    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Tiki              ${SKU_sp_tren_san_tiki}     ${ma_sp_kv}
-    Đồng bộ lại danh sách hóa đơn lỗi                   ${ma_hd_Kv}
+#    Xóa mapping HH Tiki bằng sản phẩm trên sàn          ${tiki_shop}    ${SKU_sp_tren_san_tiki}
+#    Chuyển trạng thái đơn hàng                          ${get_ma_dh_tiki}                           ready_to_ship
+#    Kiểm tra hóa đơn trong danh sách lỗi                ${ma_hd_Kv}
+#    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Tiki              ${SKU_sp_tren_san_tiki}     ${ma_sp_kv}
+#    Đồng bộ lại danh sách hóa đơn lỗi                   ${ma_hd_Kv}
 
 Kiểm tra xóa hóa đơn lỗi
     [Tags]    KOL-14672
@@ -45,7 +45,7 @@ Kiểm tra xóa hóa đơn lỗi
     Kiểm tra hóa đơn trong danh sách lỗi                    ${ma_hd_Kv}
     Xóa hóa đơn ra khỏi Danh sách hóa đơn lỗi               ${ma_hd_Kv}
     Chờ đến khi hóa đơn ra khỏi danh sách lỗi               ${ma_hd_Kv}
-#    Kiểm tra Lịch sử đồng bộ                                Xóa đơn hàng: ${ma_hd_Kv} của gian hàng ${RETAILER_NAME} trên sàn An95 Store khỏi danh sách đồng bộ đặt hàng lỗi.
+    Kiểm tra Lịch sử đồng bộ                                Xóa đơn hàng: ${ma_hd_Kv} của gian hàng ${RETAILER_NAME} trên sàn An95 Store khỏi danh sách đồng bộ đặt hàng lỗi.
 
 Kiểm tra đồng bộ đơn hàng khi thiết lập trên màn hình Pos Online
     [Tags]    KOL-14673
@@ -55,14 +55,14 @@ Kiểm tra đồng bộ đơn hàng khi thiết lập trên màn hình Pos Onlin
     Tạo đơn đặt hàng trên sàn Tiki                             ${tiki_shop}    ${List_SKU_sp_tren_san_tiki}     ${list_ten_sp_tren_san_tiki}    ${gia_san_pham}    ${so_luong_sp_tiki}
     Chuyển trạng thái đơn hàng                                 ${get_ma_dh_tiki}                      picking
     Chờ đến khi hóa đơn tạo thành công                         ${get_ma_dh_tiki}
-#    Kiểm tra Lịch sử đồng bộ
+    Kiểm tra Lịch sử đồng bộ                                   Tạo hóa đơn ${ma_hd_Kv}
 
 Kiểm tra đồng bộ đơn hàng khi tắt thiết lập đồng bộ đơn hàng trên màn hình Pos
     [Tags]    KOL-14674
     Lấy thông tin cấu hình thiết lập                           tiki
     Bật/Tắt đồng bộ đơn hàng                                   tiki       false
-    Tạo đơn đặt hàng trên sàn Tiki                          ${tiki_shop}    ${SKU_sp_emei_san}     ${ten_sp_emei_san}    ${gia_san_pham}    ${so_luong_sp_tiki}
-    Kiểm tra đơn hàng không đồng bộ về danh sách đặt hàng       ${get_ma_dh_tiki}
+    Tạo đơn đặt hàng trên sàn Tiki                             ${tiki_shop}    ${List_SKU_sp_tren_san_tiki}     ${list_ten_sp_tren_san_tiki}    ${gia_san_pham}    ${so_luong_sp_tiki}
+    Kiểm tra đơn hàng không đồng bộ về danh sách đặt hàng      ${get_ma_dh_tiki}
 
 Kiểm tra thiết lập BẬT "Tự động chọn lô date khi tạo hóa đơn" khi thao tác trên màn hình POS
     [Tags]    KOL-14675
@@ -73,7 +73,7 @@ Kiểm tra thiết lập BẬT "Tự động chọn lô date khi tạo hóa đơ
     Tạo đơn đặt hàng trên sàn Tiki                          ${tiki_shop}    ${SKU_sp_lo_date_san}     ${ten_sp_lo_date_san}    ${gia_san_pham}    ${so_luong_sp_tiki}
     Chuyển trạng thái đơn hàng                              ${get_ma_dh_tiki}                     picking
     Chờ đến khi hóa đơn tạo thành công                      ${get_ma_dh_tiki}
-#    Kiểm tra Lịch sử đồng bộ
+    Kiểm tra Lịch sử đồng bộ                                Tạo hóa đơn ${ma_hd_Kv}
 
 Kiểm tra thiết lập TẮT "Tự động chọn lô date khi tạo hóa đơn" khi thao tác trên màn hình POS
     [Tags]    KOL-14676
@@ -84,9 +84,21 @@ Kiểm tra thiết lập TẮT "Tự động chọn lô date khi tạo hóa đơ
     Tạo đơn đặt hàng trên sàn Tiki                          ${tiki_shop}    ${SKU_sp_lo_date_san}     ${ten_sp_lo_date_san}    ${gia_san_pham}    ${so_luong_sp_tiki}
     Chuyển trạng thái đơn hàng                              ${get_ma_dh_tiki}                     picking
     Kiểm tra hóa đơn trong danh sách lỗi                    ${ma_hd_Kv}
-#    Đồng bộ lại hóa đơn lodate lỗi                          ${ma_hd_Kv}       1
-#    Kiểm tra Lịch sử đồng bộ  không thành công
+    Đồng bộ lại hóa đơn lodate lỗi                          ${ma_hd_Kv}       1
 
 Kiểm tra đồng bộ tồn kho + giá bán hàng hóa khi thiết lập trên màn hình Pos
     [Tags]    KOL-14677
-    
+    Lấy thông tin cấu hình thiết lập                        tiki
+    Bật đồng bộ tồn                                         tiki    2
+    Lấy thông tin cấu hình thiết lập                        tiki
+    Bật đồng bộ giá                                         tiki
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Tiki  ${SKU_sp_tren_san_tiki}     ${ma_sp_kv}
+    Lấy item id của sản phẩm trên tiki                      ${tiki_shop}                ${SKU_sp_tren_san_tiki}
+    Thay đổi tồn của sản phẩm                               ${ma_sp_kv}
+    Kiểm tra đồng bộ tồn kho trên Tiki thông qua API        ${SKU_sp_tren_san_tiki}     ${ma_sp_kv}     ${ton_moi}
+    Kiểm tra Lịch sử đồng bộ                                                    Đồng bộ thông tin số lượng hàng hóa sẵn bán: Tiki shop: ${tiki_shop}
+    ...                                                                         Số lượng sẵn bán: = Tồn kho - Đặt hàng - ${ma_sp_kv} thành công: SL sẵn bán: ${so_luong}
+    Thay đổi giá của sản phẩm                               ${ma_sp_kv}
+    Kiểm tra đồng bộ giá trên Tiki thông qua API            ${item_id}
+    Kiểm tra Lịch sử đồng bộ                                                    Đồng bộ thông tin giá bán hàng hóa: Tiki shop: ${tiki_shop}, Bảng giá bán:
+    ...                                                                         - ${ma_sp_kv} thành công: Giá bán: ${gia_moi}

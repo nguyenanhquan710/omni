@@ -87,3 +87,48 @@ Kiểm tra nội dung đồng bộ trên lịch sử thao tác
         run keyword if      '${check}'=='False'    sleep     ${retry_interval}
         run keyword if      '${i}'=='3'    FAIL      Chưa có LSTT đồng bộ tồn
     END
+
+Lấy item id của sản phẩm trên tiki
+    [Arguments]    ${tiki_shop}   ${ma_sku_tiki}
+    ${item_id}  Get item id in Tiki by product code thr API     ${tiki_shop}   ${ma_sku_tiki}
+    set test variable    ${item_id}             ${item_id}
+
+Thay đổi tồn của sản phẩm
+    [Arguments]    ${ma_sp_kv}
+    ${ton_moi}                  generate random string      3   123456789
+    set test variable           ${ton_moi}     ${ton_moi}
+    Update product thr API      none  ${ma_sp_kv}  none  none   ${ton_moi}
+
+Kiểm tra đồng bộ tồn kho trên Tiki thông qua API
+    [Arguments]     ${ma_sku_tiki}     ${ma_hh_kv}    ${ton}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ tồn kho trên Tiki       ${ma_sku_tiki}       ${ma_hh_kv}    ${ton}
+
+Kiểm tra đồng bộ tồn kho trên Tiki
+    [Arguments]     ${ma_sku_tiki}      ${ma_hh_kv}     ${ton}
+    ${resp}    api get thông tin hàng hóa trên sàn tiki      ${tiki_shop}    ${ma_sku_tiki}
+    ${item_id}      Get Value From Json    ${resp.json()}    $..Data[?(@.ItemSku=='${ma_sku_tiki}')].ItemId
+    ${item_id}     set variable if     ${item_id}     ${item_id}[0]     0
+    run keyword if     '${item_id}'=='0'    Không tìm được item id bằng mã hh KV ${ma_sku_tiki}, Kiểm tra lại kết nối hàng hóa ${ma_sku_tiki}
+    ${response}     Get item information via Tiki api           ${item_id}
+    log    ${response.json()}
+    ${resp}    Get product kv Info thr API      ${ma_hh_kv}
+    ${khach_dat}    get value from json    ${resp.json()}       $..Data[1].Reserved
+    ${khach_dat}    set variable     ${khach_dat}[0]
+    ${so_luong}     evaluate    ${ton}-${khach_dat}
+    set test variable    ${so_luong}        ${so_luong}
+    should be equal as numbers     ${response.json()['inventory']['warehouse_stocks'][0]['quantity_available']}   ${so_luong}
+
+Thay đổi giá của sản phẩm
+    [Arguments]    ${ma_sp_kv}
+    ${gia_moi}                  generate random string      6   123456789
+    set test variable           ${gia_moi}     ${gia_moi}
+    Update product thr API      none  ${ma_sp_kv}  none  ${gia_moi}  none
+
+Kiểm tra đồng bộ giá trên Tiki thông qua API
+    [Arguments]    ${item_id}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ giá trên Tiki      ${item_id}
+
+Kiểm tra đồng bộ giá trên Tiki
+    [Arguments]     ${item_id}
+    ${response}     Get item information via tiki api     ${item_id}
+    should be equal as numbers     ${response.json()['price']}  ${gia_moi}
