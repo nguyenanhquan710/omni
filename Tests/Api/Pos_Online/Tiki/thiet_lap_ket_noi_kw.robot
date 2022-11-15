@@ -132,3 +132,8 @@ Kiểm tra đồng bộ giá trên Tiki
     [Arguments]     ${item_id}
     ${response}     Get item information via tiki api     ${item_id}
     should be equal as numbers     ${response.json()['price']}  ${gia_moi}
+
+Chờ và đồng bộ lại đơn hàng lỗi
+    [Arguments]    ${ma_dh_kv}
+    sleep    3s
+    Đồng bộ lại đơn hàng lỗi    ${ma_dh_kv}
