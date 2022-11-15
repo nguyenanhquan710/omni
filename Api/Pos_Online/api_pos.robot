@@ -22,8 +22,10 @@ Xóa hóa đơn ra khỏi Danh sách hóa đơn lỗi
     Should Be Equal As Strings    ${resp1.status_code}    200
 
 Chờ đến khi hóa đơn xuất hiện trên danh sách lỗi
-    [Arguments]       ${ma_don_hang}
+    [Arguments]       ${ma_don_hang}    @{check_msg}
     wait until keyword succeeds     ${retry}x    ${retry_interval}    Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi     ${ma_don_hang}
+    ${res}    Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi         ${ma_don_hang}
+    should contains      ${res.text}    @{check_msg}
 
 Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi
     [Arguments]        ${ma_don_hang}    #${ma_don_hang}    Chỉ chứa order_sn ví dụ: KOL1666840798443
@@ -34,7 +36,7 @@ Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi
     Log    ${resp1.text}
     Should Be Equal As Strings    ${resp1.status_code}    200
     # check kq
-    should contain     ${resp1.text}     "Code":"${ma_don_hang}"
+    should contain     ${resp1.text}     ${ma_don_hang}
     [Return]     ${resp1}
 
 Chờ đến khi đơn hàng xuất hiện trên danh sách lỗi

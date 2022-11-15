@@ -8,6 +8,12 @@ Resource           ../../../../Api/Pos_Online/api_tiktok.robot
 @{list_sku_san_pham}     SP9555557636
 @{sku_tc_8760}                kol8760TIKTOKr546
 *** Keywords ***
+Lấy thông tin hàng hóa sàn Tiktok
+    [Arguments]    ${sku_hh}
+    ${resp}    api get thông tin hàng hóa trên sàn tiktok     ${tiktok_shop}    ${sku_hh}
+    set test variable     ${ten_hh_san}     ${resp.json()['Data'][0]['ItemName']}
+    set test variable     ${item_id}     ${resp.json()['Data'][0]['ItemId']}
+
 Tạo đơn trả hàng hoàn tiền sàn Tiktok
     [Arguments]     ${order_id}    ${reverse_status_value}=1     #    reverse_status_value đƠN Hủy về tab chưa xử lý, có hiện button đồng ý, từ chối hủy đơn trên tab đơn hủy
     ${reverse_order_id}    Tạo - sửa đơn trả hàng hoàn tiền tiktok     ${order_id}                 1
@@ -64,8 +70,10 @@ Kiểm tra đơn hàng không ở trạng thái chưa sẵn sàng giao
     should be equal as strings     ${check}       False
 
 Kiểm tra đơn hàng trong danh sách lỗi Pos Online
-    [Arguments]    ${ma_dh_kv}
+    [Arguments]    ${ma_dh_kv}    @{check_msg}
     wait until keyword succeeds    ${retry}x     ${retry_interval}     Kiểm tra danh sách đơn hàng lỗi Pos Online   ${ma_dh_kv}
+    ${res}    Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi         ${ma_dh_kv}
+    should contains      ${res.text}    @{check_msg}
 
 Kiểm tra danh sách đơn hàng lỗi Pos Online
     [Arguments]    ${ma_dh_kv}
@@ -88,7 +96,7 @@ Chờ đến khi hóa đơn ra khỏi danh sách lỗi
 
 Kiểm tra hóa đơn không nằm trong danh sách lỗi
     [Arguments]     ${ma_dh}
-    ${stt}    ${resp}    run keyword and ignore error     Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi     ${input_tiktok}      ${ma_dh}
+    ${stt}    ${resp}    run keyword and ignore error     Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi        ${ma_dh}
     should be equal as strings     ${stt}    FAIL
     should contain      ${resp}    does not contain '"Code":"HDTTS_${ma_dh}"'
 
