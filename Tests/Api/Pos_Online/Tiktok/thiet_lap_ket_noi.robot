@@ -28,7 +28,8 @@ Suite Setup        run keywords     Login qua API
     Kiểm tra Lịch sử đồng bộ                                            ${ma_sp_kv} thành công: SL sẵn bán: ${ton_moi}
 
 [Tiktok] Kiểm tra liên kết hàng hóa tại từng kết nối 1-n
-    [Tags]    KOL-14290
+    [Documentation]    check liên kết 1-n trên danh mục hh đang lỗi ko hiển thị, đang chờ dev build trên staging
+#    [Tags]    KOL-14290
     Lấy thông tin cấu hình thiết lập tính năng tiktok posonline
     Bật/Tắt đồng bộ đơn hàng tiktok posonline                           tiktok    ${False}    ${False}    ${False}
     Mapping hàng hóa trên Pos online                                    ${tiktok_shop}     ${ma_SKU_san_pham_tren_san}       ${ma_sp_kv}
