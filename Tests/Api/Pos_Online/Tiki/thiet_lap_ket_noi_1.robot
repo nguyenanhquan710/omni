@@ -49,7 +49,6 @@ Kiểm tra xóa đơn đặt hàng lỗi trong DS
     Kiểm tra đơn hàng tiki trong danh sách lỗi                    ${ma_dh_kv}
     Xóa đơn hàng lỗi ra khỏi Danh sách đơn đặt hàng lỗi           ${ma_dh_kv}
     Kiểm tra đơn hàng không nằm trong danh sách lỗi Pos Online    ${ma_dh_kv}
-#    Kiểm tra Lịch sử đồng bộ                                      Xóa đơn hàng: ${ma_dh_kv} của gian hàng ${RETAILER_NAME} trên sàn An95 Store khỏi danh sách đồng bộ đặt hàng lỗi.
 
 Kiểm tra DS hóa đơn lỗi với hàng hóa lô date
     [Tags]    KOL-14668     pos-api    system     dev     tiki

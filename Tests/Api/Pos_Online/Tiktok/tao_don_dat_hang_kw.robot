@@ -90,6 +90,10 @@ Lấy danh sách đơn hàng lỗi Pos Online
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
 
+Chờ đến khi hóa đơn tạo thành công
+    [Arguments]     ${ma_hd_kv}
+    wait until keyword succeeds    ${retry}x    ${retry_interval}     Get invoice id       ${ma_hd_kv}
+
 Chờ đến khi hóa đơn ra khỏi danh sách lỗi
     [Arguments]     ${ma_dh}
     wait until keyword succeeds     ${retry}x    ${retry_interval}    Kiểm tra hóa đơn không nằm trong danh sách lỗi     ${ma_dh}
