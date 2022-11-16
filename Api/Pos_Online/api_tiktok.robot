@@ -87,6 +87,7 @@ Lấy thông tin cấu hình thiết lập tính năng tiktok posonline
     ${response}=    get request     API     /tiktok/${channel_id}    headers=${headers}
     log     ${response.text}
     set test variable    ${response}    ${response}
+    [Return]     ${response}
 
 Bật/Tắt đồng bộ đơn hàng tiktok posonline
     [Documentation]    Note:    sync_order_formula:         0=Hôm nay    -1=Sau khi thiết lập    7=7 ngày qua
