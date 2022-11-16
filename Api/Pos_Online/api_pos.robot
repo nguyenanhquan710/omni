@@ -10,6 +10,17 @@ ${endpoint_kvpos_oders}                             https://k8s.kvpos.com:53025
 ${endpoint_oders_get}                               /orders/get
 
 *** Keywords ***
+Lấy danh sách đồng bộ hàng hóa lỗi tại liên kết hàng hóa theo tên shop
+    [Documentation]    Cho 1 shop hàng hóa
+    ${path}    set variable     /omnichannel/getproductbychannelid?ChannelId=${channel_id}&BranchId=${BRANCH_ID}&channelType=2&%&%24skip=0&IsSyncSuccess=false
+    # GET req
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    Create Session    lolo1    ${CHANNEL_API}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Get request     lolo1    ${path}     headers=${headers}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    [Return]     ${resp1}
+
 Xóa hóa đơn ra khỏi Danh sách hóa đơn lỗi
     [Arguments]       ${ma_don_hang}
     ${resp}    Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi          ${ma_don_hang}
@@ -29,13 +40,14 @@ Chờ đến khi hóa đơn xuất hiện trên danh sách lỗi
 
 Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi
     [Arguments]        ${ma_don_hang}    #${ma_don_hang}    Chỉ chứa order_sn ví dụ: KOL1666840798443
-    ${path}    set variable     /omnichannel/getChannelInvoiceSyncError?channelType=&skip=0&top=20&channelIds=${channel_id}&invoiceCode=${ma_don_hang}&otherSearchTerm=&branchIds=&keySearchProduct=
+    ${path}    set variable     /omnichannel/getChannelInvoiceSyncError?channelType=&skip=0&top=20&channelIds=&invoiceCode=${ma_don_hang}&otherSearchTerm=&branchIds=&keySearchProduct=
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
     Create Session    lolo1    ${CHANNEL_API}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Get Request    lolo1    ${path}      headers=${headers}
     Log    ${resp1.text}
     Should Be Equal As Strings    ${resp1.status_code}    200
     # check kq
+    ${ma_don_hang}    convert to string     ${ma_don_hang}
     should contain     ${resp1.text}     ${ma_don_hang}
     [Return]     ${resp1}
 
@@ -63,6 +75,7 @@ Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi
     Log    ${resp1.text}
     Should Be Equal As Strings    ${resp1.status_code}    200
     # check kq
+    ${ma_don_hang}    convert to string     ${ma_don_hang}
     should contain     ${resp1.text}     ${ma_don_hang}
     [Return]     ${resp1}
 
