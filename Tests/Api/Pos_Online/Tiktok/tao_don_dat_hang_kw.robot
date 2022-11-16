@@ -98,7 +98,7 @@ Kiểm tra hóa đơn không nằm trong danh sách lỗi
     [Arguments]     ${ma_dh}
     ${stt}    ${resp}    run keyword and ignore error     Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi        ${ma_dh}
     should be equal as strings     ${stt}    FAIL
-    should contain      ${resp}    does not contain '"Code":"HDTTS_${ma_dh}"'
+    should not contain      ${resp}       "Code":"HDTTS_${ma_dh}"
 
 Kiểm tra đơn hàng không nằm trong danh sách lỗi Pos Online
     [Arguments]    ${ma_dh_kv}

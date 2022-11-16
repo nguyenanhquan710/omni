@@ -8,10 +8,12 @@ Resource           ../../../../Api/api_lich_su_thao_tac.robot
 *** Variables ***
 ${ten_san_pham_tren_san}                      bánh bích quy - tím - Standard
 ${ma_SKU_san_pham_tren_san}                   SP9555557633
+${ma_SKU_san_pham_tren_san_02}                14301POSnoStockSKU
 ${ma_sp_kv}                                   SP9555557756
 ${ten_san_pham_tren_kv}                       auto_tittok_pos
 ${gia_sp_kv}                                  1000
 @{list_sku_san_pham}                          SP9555557633
+@{list_sku_san_pham_02}                       14301POSnoStockSKU
 #case liên kết 1-n
 ${ten_san_pham_tren_san_1}                    búp bê cute - màu trắng
 ${ma_SKU_san_pham_tren_san_1}                 ZINZIN03

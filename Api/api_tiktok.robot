@@ -261,9 +261,11 @@ Tạo đơn đặt hàng tiktok qua API    #order_status = 111
     ${length}       get length      ${list_sku_san_pham}
     ${data_item}        Create List
     FOR     ${index}    IN RANGE    ${length}
-            ${get_item_id}     ${get_map_id}     Get map id, item id in Tiktok by product code thr API        ${input_tiktok}    ${list_sku_san_pham[${index}]}
-            ${get_parent_item_id}                Get ParentItemId in Tiktok by product code thr API           ${input_tiktok}    ${list_sku_san_pham[${index}]}
-            ${product_name}                      Get product name in Tiktok by product code thr API           ${input_tiktok}    ${list_sku_san_pham[${index}]}
+            ${resp}     api get thông tin hàng hóa trên sàn tiktok      ${input_tiktok}    ${list_sku_san_pham}[${index}]
+            ${product_name}     set variable    ${resp.json()['Data'][0]['ItemName']}
+            ${get_item_id}     set variable     ${resp.json()['Data'][0]['ItemId']}
+            ${get_parent_item_id}     set variable     ${resp.json()['Data'][0]['ParentItemId']}
+            ${get_map_id}     set variable     ${resp.json()['Data'][0]['Id']}
             append to list    ${data_item}    {"product_id": "${get_parent_item_id}", "product_name": "${product_name}", "quantity": 1, "seller_sku": "", "sku_display_status": 111, "sku_ext_status": 0, "sku_id": "${get_item_id}", "sku_image": "https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/27c0818bb43940e5b4a07f0e90486714~tplv-o3syd03w52-origin-jpeg.jpeg?", "sku_name": "${list_sku_san_pham[${index}]}", "sku_original_price": 10000, "sku_platform_discount": 0, "sku_sale_price": 10000, "sku_seller_discount": 0, "sku_type": 3}], "order_line_list": [ { "order_line_id": "576515151586167461", "sku_id": "${get_item_id}" }
     END
     log     ${data_item}
@@ -307,9 +309,12 @@ Cập nhật đơn đặt hàng tiktok qua API      #order_status = 112
     ${length}       get length      ${list_sku_san_pham}
     ${data_item}        Create List
     FOR     ${index}    IN RANGE    ${length}
-            ${get_item_id}     ${get_map_id}     Get map id, item id in Tiktok by product code thr API        ${input_tiktok}    ${list_sku_san_pham[${index}]}
-            ${get_parent_item_id}                Get ParentItemId in Tiktok by product code thr API           ${input_tiktok}    ${list_sku_san_pham[${index}]}
-            append to list    ${data_item}    {"product_id": "${get_parent_item_id}", "product_name": "váy công sở", "quantity": 1, "seller_sku": "", "sku_display_status": ${order_status}, "sku_ext_status": 0, "sku_id": "${get_item_id}", "sku_image": "https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/27c0818bb43940e5b4a07f0e90486714~tplv-o3syd03w52-origin-jpeg.jpeg?", "sku_name": "SP0001", "sku_original_price": 10000, "sku_platform_discount": 0, "sku_sale_price": 10000, "sku_seller_discount": 0, "sku_type": 3}], "order_line_list": [ { "order_line_id": "576515151586167461", "sku_id": "${get_item_id}" }
+            ${resp}     api get thông tin hàng hóa trên sàn tiktok      ${input_tiktok}    ${list_sku_san_pham}[${index}]
+            ${ten_hh_san}     set variable    ${resp.json()['Data'][0]['ItemName']}
+            ${get_item_id}     set variable     ${resp.json()['Data'][0]['ItemId']}
+            ${get_parent_item_id}     set variable     ${resp.json()['Data'][0]['ParentItemId']}
+            ${get_map_id}     set variable     ${resp.json()['Data'][0]['Id']}
+            append to list    ${data_item}    {"product_id": "${get_parent_item_id}", "product_name": "${ten_hh_san}", "quantity": 1, "seller_sku": "", "sku_display_status": ${order_status}, "sku_ext_status": 0, "sku_id": "${get_item_id}", "sku_image": "https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/27c0818bb43940e5b4a07f0e90486714~tplv-o3syd03w52-origin-jpeg.jpeg?", "sku_name": "${list_sku_san_pham}[${index}]", "sku_original_price": 10000, "sku_platform_discount": 0, "sku_sale_price": 10000, "sku_seller_discount": 0, "sku_type": 3}], "order_line_list": [ { "order_line_id": "576515151586167461", "sku_id": "${get_item_id}" }
     END
     log     ${data_item}
     ${data_item}    Convert List to String    ${data_item}

@@ -9,25 +9,25 @@ Suite Setup        run keywords     Login qua API
 *** Variables ***
 
 *** Test Cases ***
-Kiểm tra icon "Thiết lập tính năng"
-    [Tags]    KOL-14288
+[Tiktok] Kiểm tra icon "Thiết lập tính năng"
+    [Tags]    KOL-14288    pos-api    system     dev       tiktok
     Lấy thông tin cấu hình thiết lập tính năng tiktok posonline
-    Bật/Tắt đồng bộ đơn hàng tiktok posonline                        tiktok    ${False}    ${False}    ${False}
+    Bật/Tắt đồng bộ đơn hàng                     tiktok    ${False}    ${False}    ${False}
     Kiểm tra hiển thị đúng các setting đã thiết lập ở bên Pos        tiktok
 
-Kiểm tra liên kết hàng hóa tại từng kết nối 1-1
+[Tiktok] Kiểm tra liên kết hàng hóa tại từng kết nối 1-1
     [Tags]    KOL-14289
     Lấy thông tin cấu hình thiết lập tính năng tiktok posonline
-    Bật/Tắt đồng bộ đơn hàng tiktok posonline                           tiktok    ${False}    ${False}    ${False}
+    Bật/Tắt đồng bộ đơn hàng                           tiktok    ${False}    ${False}    ${False}
     Mapping hàng hóa trên Pos online                                    ${tiktok_shop}     ${ma_SKU_san_pham_tren_san}     ${ma_sp_kv}
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết      ${ma_SKU_san_pham_tren_san}    ${ma_sp_kv}
-    Check liên kết 1 - n tại thông tin liên kết kênh bán tại danh mục hàng hóa          ${ma_hh_kv}         "ProductName":"${ten_san_pham_tren_san}"
+    Check liên kết 1 - n tại thông tin liên kết kênh bán tại danh mục hàng hóa          ${ma_sp_kv}         "ProductName":"${ten_san_pham_tren_san}"
     Kiểm tra đồng bộ giá trên tiktok thông qua API                      ${tiktok_shop}      ${gia_sp_kv}    ${ma_SKU_san_pham_tren_san}
     Thay đổi tồn của sản phẩm Pos Online                                ${ma_sp_kv}
     Kiểm tra đồng bộ tồn kho trên tiktok thông qua API                  ${tiktok_shop}     ${ma_SKU_san_pham_tren_san}
     Kiểm tra Lịch sử đồng bộ                                            ${ma_sp_kv} thành công: SL sẵn bán: ${ton_moi}
 
-Kiểm tra liên kết hàng hóa tại từng kết nối 1-n
+[Tiktok] Kiểm tra liên kết hàng hóa tại từng kết nối 1-n
     [Tags]    KOL-14290
     Lấy thông tin cấu hình thiết lập tính năng tiktok posonline
     Bật/Tắt đồng bộ đơn hàng tiktok posonline                           tiktok    ${False}    ${False}    ${False}
@@ -45,7 +45,7 @@ Kiểm tra liên kết hàng hóa tại từng kết nối 1-n
     Tính số lượng tồn khi liên kết 1 hh KV và 2 hh sàn                  ${ton_kho}
     Kiểm tra đồng bộ tồn kho sau khi mapping 1-n                        ${tiktok_shop}      ${sl_ton}    ${ma_SKU_san_pham_tren_san}    ${ma_SKU_san_pham_tren_san_1}
 
-Kiểm tra xóa liên kết hàng hóa
+[Tiktok] Kiểm tra xóa liên kết hàng hóa
     [Tags]    KOL-14291
     Mapping hàng hóa trên Pos online                                    ${tiktok_shop}     ${ma_SKU_san_pham_tren_san}       ${ma_sp_kv}
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết      ${ma_SKU_san_pham_tren_san}    ${ma_sp_kv}
@@ -53,7 +53,7 @@ Kiểm tra xóa liên kết hàng hóa
     Kiểm tra và hủy liên kết hh đối với sp trên sàn                     ${ma_SKU_san_pham_tren_san}
     Kiểm tra Lịch sử đồng bộ                                            Hủy bỏ liên kết hàng hóa: Tiktok shop: ${tiktok_shop} - ${ma_sp_kv} liên kết với 1729443314904434925 - ${ma_SKU_san_pham_tren_san}
 
-Kiểm tra bộ lọc "Liên kết hàng hóa" tại từng kết nối
+[Tiktok] Kiểm tra bộ lọc "Liên kết hàng hóa" tại từng kết nối
     [Tags]    KOL-14292
     Mapping hàng hóa trên Pos online                                    ${tiktok_shop}     ${ma_SKU_san_pham_tren_san}       ${ma_sp_kv}
     Lấy danh sách đã liên kết hàng hóa Tiktok
@@ -67,10 +67,10 @@ Kiểm tra bộ lọc "Liên kết hàng hóa" tại từng kết nối
 #Kiểm tra bộ lọc trên màn hình "Liên kết hàng hóa" theo trạng thái "đồng bộ lỗi"
 #    [Tags]    KOL-14294
 
-kiểm tra liên kết hàng hóa tay tại màn hình " Liên kết hàng hóa "
+[Tiktok] kiểm tra liên kết hàng hóa tay tại màn hình " Liên kết hàng hóa "
     [Tags]    KOL-14295
     Lấy thông tin cấu hình thiết lập tính năng tiktok posonline
-    Bật/Tắt đồng bộ đơn hàng tiktok posonline                           tiktok    ${False}    ${False}    ${False}
+    Bật/Tắt đồng bộ đơn hàng                        tiktok    ${False}    ${False}    ${False}
     Mapping hàng hóa trên Pos online                                    ${tiktok_shop}     ${ma_SKU_san_pham_tren_san}     ${ma_sp_kv}
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết      ${ma_SKU_san_pham_tren_san}    ${ma_sp_kv}
     Check liên kết 1 - n tại thông tin liên kết kênh bán tại danh mục hàng hóa          ${ma_hh_kv}         "ProductName":"${ten_san_pham_tren_san}"
