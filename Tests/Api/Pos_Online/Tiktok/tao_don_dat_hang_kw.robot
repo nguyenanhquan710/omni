@@ -49,6 +49,27 @@ Kiểm tra đồng bộ tồn kho trên tiktok thông qua API
     [Arguments]     ${input_tiktok}     ${input_product}     ${ton_moi}
     wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ tồn kho trên tiktok   ${input_tiktok}     ${input_product}    ${ton_moi}
 
+Kiểm tra đồng bộ tồn kho trên tiktok qua API khi đồng bộ theo tồn kho - đặt hàng
+    [Arguments]     ${input_tiktok}     ${input_product}        ${ma_hh_kv}     ${ton_moi}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ tồn kho trên tiktok khi đồng bộ theo tồn kho - đặt hàng   ${input_tiktok}     ${input_product}        ${ma_hh_kv}     ${ton_moi}
+
+Kiểm tra đồng bộ tồn kho trên tiktok khi đồng bộ theo tồn kho - đặt hàng
+    [Arguments]     ${input_tiktok}     ${input_product}        ${ma_hh_kv}     ${ton_moi}
+    ${response}      Get item information via tiktok api   ${input_tiktok}     ${input_product}
+    ${ton_tiktok}    Get Value From Json    ${response.json()}     $..available_stock
+    ${lenght}       get length    ${ton_tiktok}
+    ${resp}    Get product kv Info thr API      ${ma_hh_kv}
+    ${khach_dat}    get value from json    ${resp.json()}       $..Data[1].Reserved
+    ${khach_dat}    set variable     ${khach_dat}[0]
+    FOR     ${i}    IN RANGE    ${lenght}
+        ${so_luong}     evaluate    ${ton_moi}-${khach_dat}
+        set test variable    ${ton_tiktok_${i}}        ${ton_tiktok}[${i}]
+        log    ${ton_tiktok_${i}}
+        ${check}    run keyword and return status    should be equal as numbers    ${ton_tiktok_${i}}     ${so_luong}
+        exit for loop if     ${check}
+    END
+    should be equal as numbers    ${ton_tiktok_${i}}     ${so_luong}
+
 Tạo đơn đặt hàng Tiktok
     [Arguments]    ${list_sku_san_pham}
     ${order_id}    Tạo đơn đặt hàng tiktok qua API     ${list_sku_san_pham}      ${tiktok_shop}
