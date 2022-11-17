@@ -177,3 +177,25 @@ In phiếu giao cho đơn hàng tiki
     Log    ${resp.json()}
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    200
+
+Lấy danh sách đã liên kết hàng hóa Tiki
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}  accept=application/json
+    ${path}     set variable    /omnichannel/getproductbychannelid?ChannelId=${channel_id}&BranchId=${BRANCH_ID}&channelType=5&%24top=50&%24skip=0&IsConnected=true
+    Create Session    API      ${CHANNEL_API}     headers=${headers}    verify=True
+    ${response}=      get Request    API    ${path}
+    log         ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
+Lấy danh sách chưa liên kết hàng hóa Tiki
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}  accept=application/json
+    ${path}     set variable    /omnichannel/getproductbychannelid?ChannelId=${channel_id}&BranchId=${BRANCH_ID}&channelType=5&%24top=50&%24skip=0&IsConnected=false
+    Create Session    API      ${CHANNEL_API}     headers=${headers}    verify=True
+    ${response}=      get Request    API    ${path}
+    log         ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
+
+
+

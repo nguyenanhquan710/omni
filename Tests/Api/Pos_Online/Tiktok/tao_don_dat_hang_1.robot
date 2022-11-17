@@ -86,3 +86,10 @@ ${suite_documentation}     TIKTOK     Doc link: https://citigo.atlassian.net/wik
     Cập nhật đơn đặt hàng tiktok qua API                        ${list_sku_san_pham}    ${tiktok_shop}       ${order_id}     order_status=122
     Call webhook tiktok                                         ${order_id}             ${tiktok_shop}
     Kiểm tra đơn hàng trong DS Đã giao                          ${order_id}
+
+*** Keywords ***
+Login qua API
+    Get BearerToken as suite variable    admin
+    Lấy access token của sàn    tiktok
+    ${channel_id}     Get tiktok channel id thr API      ${tiktok_shop}
+    set suite variable    ${channel_id}     ${channel_id}

@@ -72,6 +72,10 @@ Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
     Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert order exist succeed    ${ma_dh_kv}
 
+Chờ đến khi đơn hàng không nằm trong danh sách lỗi
+    [Arguments]    ${ma_dh_kv}
+    Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Kiểm tra đơn hàng không nằm trong danh sách lỗi   ${ma_dh_kv}
+
 Kiểm tra đơn hàng không nằm trong danh sách lỗi
     [Arguments]     ${ma_dh}
     ${stt}    ${resp}    run keyword and ignore error     Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi     ${ma_dh}

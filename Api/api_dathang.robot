@@ -1623,3 +1623,10 @@ Tìm kiếm đơn hàng trong danh sách đặt hàng
     Log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
+
+Kiểm tra đơn hàng không đồng bộ về danh sách đặt hàng
+    [Arguments]     ${ma_dh_kv}
+    sleep  60s
+    ${response}    Tìm kiếm đơn hàng trong danh sách đặt hàng      ${ma_dh_kv}
+    ${get_total_value}    Get Value From Json    ${response.json()}    $.Total
+    should be equal as strings    ${get_total_value}[0]     0

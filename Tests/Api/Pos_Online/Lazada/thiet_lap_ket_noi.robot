@@ -34,8 +34,8 @@ ${ten_hh_lodate_1}          tên 14714posollazada check đơn lỗi lô date
     Kiểm tra danh sách đơn hàng lỗi                             ${ma_dh}
     ...     Hàng hóa  (${sku_sp_lazada_1}) chưa liên kết với hàng hóa nào trên KiotViet
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada                ${sku_sp_lazada_1}     ${ma_hh_kv_1}
-    Đồng bộ lại đơn hàng lỗi                                ${ma_dh}
-    Kiểm tra đơn hàng không nằm trong danh sách lỗi                     ${ma_dh}
+    Đồng bộ lại đơn hàng lỗi                                DHLZD_${ma_dh}
+    Chờ đến khi đơn hàng không nằm trong danh sách lỗi                    DHLZD_${ma_dh}
 
 [Lazada] Kiểm tra DS đặt hàng lỗi với hàng hóa không đủ tồn
     [Tags]     KOL-14607    pos-api    system     dev       lazada    config
@@ -51,7 +51,7 @@ ${ten_hh_lodate_1}          tên 14714posollazada check đơn lỗi lô date
     ...    hh tạo đơn hàng khi không đủ tồn pos-api SÀN LAZADA: Đặt hàng quá số lượng cho phép
     update product thr api                                  pro     POShhkoTON14607    none     none      500
     Đồng bộ lại đơn hàng lỗi                                ${ma_dh}
-    Kiểm tra đơn hàng không nằm trong danh sách lỗi              ${ma_dh}
+    Chờ đến khi đơn hàng không nằm trong danh sách lỗi              ${ma_dh}
 
 [Lazada] Kiểm tra xóa đơn đặt hàng lỗi trong DS
     [Tags]    KOL-14616    pos-api    system     dev       lazada    config
