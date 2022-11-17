@@ -94,16 +94,6 @@ Bật/Tắt đồng bộ đơn hàng tiktok posonline
     ...                         sync_order_formula_type:    1=Tạo   2=Tạo hoặc cập nhật
     [Arguments]    ${san_tmdt}      ${is_sync_onhand}=${True}    ${is_sync_order}=${True}    ${is_sync_price}=${True}
     ${json}=                evaluate        json.loads('''${response.text}''')    json
-#    ${isSyncOnHand}         get from dictionary   ${json}   IsSyncOnHand
-#    ${isSyncPrice}          get from dictionary   ${json}   IsSyncPrice
-#    set to dictionary       ${json}     SyncOrderFormula    ${sync_order_formula}
-#    set to dictionary       ${json}     IsSyncOrder         ${is_sync_order}
-#    set to dictionary       ${json["OmniChannelSettings"]}     IsAutoSyncBatchExpire    ${auto_sync_batch_expire}
-#    set to dictionary       ${json["OmniChannelSettings"]}     IsApplyAllBatchExpire    ${apply_all_batch_expire}
-#    set to dictionary       ${json["OmniChannelSettings"]}     IsConfirmReturning       ${confirm_returning}
-#    set to dictionary       ${json["OmniChannelSettings"]}     SyncOrderFormulaType     ${sync_order_formula_type}
-#    ${sync_order_schedule}  create dictionary                  IsRunning=${is_sync_order}
-#    run keyword and ignore error    add object to json         ${json}    $..OmniChannelSchedules[?(@.Type==4)]       ${sync_order_schedule}
     ${new_json}    create dictionary
     ...     TiktokApp=${json}
     ...     IsSyncPrice=${is_sync_price}
