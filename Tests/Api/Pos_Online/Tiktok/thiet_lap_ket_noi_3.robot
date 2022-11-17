@@ -67,4 +67,7 @@ Kiểm tra đồng bộ tồn kho + giá bán hàng hóa khi thiết lập trên
     Lấy thông tin cấu hình thiết lập                            tiktok
     Bật đồng bộ giá                                             tiktok
     Mapping hàng hóa trên Pos online                            ${tiktok_shop}     ${ma_SKU_san_pham_tren_san}     ${ma_sp_kv}
-
+    Thay đổi giá sản phẩm KV                                    ${ma_sp_kv}
+    Kiểm tra đồng bộ giá trên tiktok thông qua API              ${tiktok_shop}      ${gia_ban}       ${ma_SKU_san_pham_tren_san}
+    Thay đổi tồn của sản phẩm Pos Online                        ${ma_sp_kv}
+    Kiểm tra đồng bộ tồn kho trên tiktok qua API khi đồng bộ theo tồn kho - đặt hàng          ${tiktok_shop}     ${ma_SKU_san_pham_tren_san}    ${ma_sp_kv}     ${ton_moi}
