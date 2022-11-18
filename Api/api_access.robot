@@ -523,3 +523,10 @@ Lấy access token của sàn
     Log    ${resp1.text}
     log    ${resp1.status_code}
     set suite variable    ${${ten_san_tmdt}_bearer_token}   ${resp1.json()['data']['OmniChannelAuth']['AccessToken']}
+
+Phân quyền cho người dùng
+    [Arguments]    ${ten_ng_dung}
+    ${user_id}    get user id by username     ${ten_ng_dung}
+    #post reqs
+    
+

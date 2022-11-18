@@ -398,4 +398,4 @@ Tạo nhà cung cấp mới
 Kiểm tra nhà cung cấp đã được tạo
     [Arguments]     ${ten_nha_cc}
     ${check}    run keyword and return status     Get Supplier Id     ${ten_nha_cc}
-    run keyword if      '${check}'=='False'    Tạo nhà cung cấp mới    ${ten_nha_cc}
+    run keyword if      '${check}'=='False'    api_nha_cung_cap.Tạo nhà cung cấp mới    ${ten_nha_cc}

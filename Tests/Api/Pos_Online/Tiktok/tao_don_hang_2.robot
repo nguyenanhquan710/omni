@@ -75,3 +75,10 @@ ${suite_documentation}     TIKTOK     Doc link: https://citigo.atlassian.net/wik
     Kiểm tra đơn hàng ở tab đơn hủy theo trạng thái chưa xử lý              ${reverse_order_id}      1    # Chờ tiến hành:  "reverse_status_value": 1
     Clik đồng ý Chỉ hoàn tiền đơn Tiktok                                    ${order_id}             ${reverse_order_id}
     Kiểm tra đơn hàng ở tab đơn hủy theo trạng thái đã xử lý                ${reverse_order_id}      100    #Đã hoàn thành: "reverse_status_value":  100;
+
+*** Keywords ***
+Login qua API
+    Get BearerToken as suite variable    admin
+    Lấy access token của sàn    tiktok
+    ${channel_id}     Get tiktok channel id thr API      ${tiktok_shop}
+    set suite variable    ${channel_id}     ${channel_id}

@@ -44,10 +44,10 @@ Xóa mapping hàng hóa trên sàn tiktok qua danh mục hàng hóa
     run keyword if    '${check_msg}'=='no'    Should Be Equal As Strings    ${resp.status_code}    200
     [Return]     ${resp}
 
-Kiểm tra đồng bộ Tồn trên Tiktok bằng item id
-    [Arguments]    ${tiktok_shop}     ${sl_ton}     @{item_id}
+Kiểm tra đồng bộ Tồn trên Tiktok bằng parent item id
+    [Arguments]    ${tiktok_shop}     ${sl_ton}     @{parent_item_id}
     ${fail_retry}   evaluate    ${retry}-1
-    FOR    ${item}    IN     @{item_id}
+    FOR    ${item}    IN     @{parent_item_id}
         FOR    ${i}    IN RANGE     ${retry}
             ${timestamp}     get timestamp
             ${path}          Catenate    ${endpoint_tiktok_get_product_detail}?app_key=${tiktok_app_key}&product_id=${item}&shop_id=${tiktok_api_shop_id}&timestamp=${timestamp}
@@ -241,6 +241,13 @@ Get item information via tiktok api
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
 
+Get product name in Tiktok by product code thr API
+    [Arguments]    ${input_tiktok}     ${input_product}     #${input_product}= mã sp sàn
+    ${response}     Get item information via tiktok api     ${input_tiktok}     ${input_product}
+    ${product_name}     get value from json     ${response.json()}    $..product_name
+    ${product_name}     set variable    ${product_name}[0]
+    [Return]    ${product_name}
+
 Tạo đơn đặt hàng tiktok qua API    #order_status = 111
     [Arguments]     ${list_sku_san_pham}      ${input_tiktok}   ${payment_method}=CASH_ON_DELIVERY  ${order_status}=111     ${sub_total}=1   ${platform_discount}=0   ${shipping_fee_seller_discount}=0
     ${rand_str}     generate random string      10
@@ -254,9 +261,12 @@ Tạo đơn đặt hàng tiktok qua API    #order_status = 111
     ${length}       get length      ${list_sku_san_pham}
     ${data_item}        Create List
     FOR     ${index}    IN RANGE    ${length}
-            ${get_item_id}     ${get_map_id}     Get map id, item id in Tiktok by product code thr API        ${input_tiktok}    ${list_sku_san_pham[${index}]}
-            ${get_parent_item_id}                Get ParentItemId in Tiktok by product code thr API           ${input_tiktok}    ${list_sku_san_pham[${index}]}
-            append to list    ${data_item}    {"product_id": "${get_parent_item_id}", "product_name": "váy công sở", "quantity": 1, "seller_sku": "", "sku_display_status": 111, "sku_ext_status": 0, "sku_id": "${get_item_id}", "sku_image": "https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/27c0818bb43940e5b4a07f0e90486714~tplv-o3syd03w52-origin-jpeg.jpeg?", "sku_name": "SP0001", "sku_original_price": 10000, "sku_platform_discount": 0, "sku_sale_price": 10000, "sku_seller_discount": 0, "sku_type": 3}], "order_line_list": [ { "order_line_id": "576515151586167461", "sku_id": "${get_item_id}" }
+            ${resp}     api get thông tin hàng hóa trên sàn tiktok      ${input_tiktok}    ${list_sku_san_pham}[${index}]
+            ${product_name}     set variable    ${resp.json()['Data'][0]['ItemName']}
+            ${get_item_id}     set variable     ${resp.json()['Data'][0]['ItemId']}
+            ${get_parent_item_id}     set variable     ${resp.json()['Data'][0]['ParentItemId']}
+            ${get_map_id}     set variable     ${resp.json()['Data'][0]['Id']}
+            append to list    ${data_item}    {"product_id": "${get_parent_item_id}", "product_name": "${product_name}", "quantity": 1, "seller_sku": "", "sku_display_status": 111, "sku_ext_status": 0, "sku_id": "${get_item_id}", "sku_image": "https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/27c0818bb43940e5b4a07f0e90486714~tplv-o3syd03w52-origin-jpeg.jpeg?", "sku_name": "${list_sku_san_pham[${index}]}", "sku_original_price": 10000, "sku_platform_discount": 0, "sku_sale_price": 10000, "sku_seller_discount": 0, "sku_type": 3}], "order_line_list": [ { "order_line_id": "576515151586167461", "sku_id": "${get_item_id}" }
     END
     log     ${data_item}
     ${data_item}    Convert List to String    ${data_item}
@@ -299,9 +309,12 @@ Cập nhật đơn đặt hàng tiktok qua API      #order_status = 112
     ${length}       get length      ${list_sku_san_pham}
     ${data_item}        Create List
     FOR     ${index}    IN RANGE    ${length}
-            ${get_item_id}     ${get_map_id}     Get map id, item id in Tiktok by product code thr API        ${input_tiktok}    ${list_sku_san_pham[${index}]}
-            ${get_parent_item_id}                Get ParentItemId in Tiktok by product code thr API           ${input_tiktok}    ${list_sku_san_pham[${index}]}
-            append to list    ${data_item}    {"product_id": "${get_parent_item_id}", "product_name": "váy công sở", "quantity": 1, "seller_sku": "", "sku_display_status": ${order_status}, "sku_ext_status": 0, "sku_id": "${get_item_id}", "sku_image": "https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/27c0818bb43940e5b4a07f0e90486714~tplv-o3syd03w52-origin-jpeg.jpeg?", "sku_name": "SP0001", "sku_original_price": 10000, "sku_platform_discount": 0, "sku_sale_price": 10000, "sku_seller_discount": 0, "sku_type": 3}], "order_line_list": [ { "order_line_id": "576515151586167461", "sku_id": "${get_item_id}" }
+            ${resp}     api get thông tin hàng hóa trên sàn tiktok      ${input_tiktok}    ${list_sku_san_pham}[${index}]
+            ${ten_hh_san}     set variable    ${resp.json()['Data'][0]['ItemName']}
+            ${get_item_id}     set variable     ${resp.json()['Data'][0]['ItemId']}
+            ${get_parent_item_id}     set variable     ${resp.json()['Data'][0]['ParentItemId']}
+            ${get_map_id}     set variable     ${resp.json()['Data'][0]['Id']}
+            append to list    ${data_item}    {"product_id": "${get_parent_item_id}", "product_name": "${ten_hh_san}", "quantity": 1, "seller_sku": "", "sku_display_status": ${order_status}, "sku_ext_status": 0, "sku_id": "${get_item_id}", "sku_image": "https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/27c0818bb43940e5b4a07f0e90486714~tplv-o3syd03w52-origin-jpeg.jpeg?", "sku_name": "${list_sku_san_pham}[${index}]", "sku_original_price": 10000, "sku_platform_discount": 0, "sku_sale_price": 10000, "sku_seller_discount": 0, "sku_type": 3}], "order_line_list": [ { "order_line_id": "576515151586167461", "sku_id": "${get_item_id}" }
     END
     log     ${data_item}
     ${data_item}    Convert List to String    ${data_item}
