@@ -40,7 +40,7 @@ Chờ đến khi hóa đơn xuất hiện trên danh sách lỗi
 
 Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi
     [Arguments]        ${ma_don_hang}    #${ma_don_hang}    Chỉ chứa order_sn ví dụ: KOL1666840798443
-    ${path}    set variable     /omnichannel/getChannelInvoiceSyncError?channelType=&skip=0&top=20&channelIds=&invoiceCode=${ma_don_hang}&otherSearchTerm=&branchIds=&keySearchProduct=
+    ${path}    set variable     /omnichannel/getChannelInvoiceSyncError?channelType=&skip=0&top=20&channelIds=${channel_id}&invoiceCode=${ma_don_hang}&otherSearchTerm=&branchIds=&keySearchProduct=
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
     Create Session    lolo1    ${CHANNEL_API}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Get Request    lolo1    ${path}      headers=${headers}
@@ -68,7 +68,7 @@ Xóa đơn hàng lỗi ra khỏi Danh sách đơn đặt hàng lỗi
 
 Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi
     [Arguments]       ${ma_don_hang}
-    ${path}    set variable     /omnichannel/getChannelOrderSyncError?channelIds=&top=20&skip=0&channelType=&orderCode=${ma_don_hang}&otherSearchTerm=&branchIds=&keySearchProduct=
+    ${path}    set variable     /omnichannel/getChannelOrderSyncError?channelIds=${channel_id}&top=20&skip=0&channelType=&orderCode=${ma_don_hang}&otherSearchTerm=&branchIds=&keySearchProduct=
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
     Create Session    lolo1    ${CHANNEL_API}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Get Request    lolo1    ${path}      headers=${headers}
