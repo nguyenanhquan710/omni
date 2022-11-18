@@ -30,8 +30,9 @@ Lấy thông tin hàng hóa sàn Tiktok
 
 Tạo đơn đặt hàng tiktok
     [Arguments]     ${list_sku_san_pham}      ${input_tiktok}
-    ${get_order_id}      Tạo đơn đặt hàng tiktok qua API        ${list_sku_san_pham}    ${input_tiktok}    sub_total=66000
-    Tạo order settlements cho đơn tiktok                        ${get_order_id}         ${tiktok_shop}
+#    ${none}    ${price}    get product name and price frm api      ${list_sku_san_pham}[0]
+    ${get_order_id}      Tạo đơn đặt hàng tiktok qua API        ${list_sku_san_pham}    ${input_tiktok}    sub_total=0
+#    Tạo order settlements cho đơn tiktok                        ${get_order_id}         ${tiktok_shop}
     Call webhook tiktok                                         ${get_order_id}         ${input_tiktok}
     ${ma_dh_kv}   Catenate    DHTTS_${get_order_id}
     ${ma_hd_kv}   Catenate    HDTTS_${get_order_id}
