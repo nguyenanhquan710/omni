@@ -24,3 +24,6 @@ ${SenderMobile}                 +84902197710
 ${DeliveryBy}                   1001518731
 ${Endpoint_kiotapi}             https://kol.kiotapi.com
 ${Endpoint_kiotonline_web_api}  https://api-man.kiotonline.com/api
+${Web_URL}                      https://gateway.mykiot.vn/api
+${BranchId_Web}                 23b0bd74431727a0fd13ff709118d818
+${RetailerId_Web}               49a3ba5929c210b124701430a1d27abc
