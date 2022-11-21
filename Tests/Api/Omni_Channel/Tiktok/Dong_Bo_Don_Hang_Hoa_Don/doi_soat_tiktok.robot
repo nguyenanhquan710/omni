@@ -44,4 +44,8 @@ ${sku_hh_san}               doisoat14s57dwyqe
     Cập nhật đơn đặt hàng tiktok                               ${list_sku_san}      ${tiktok_shop}       ${order_id}     order_status=130
     Call webhook tiktok                                        ${order_id}          ${tiktok_shop}
     Chờ đến khi hóa đơn tạo thành công                         ${ma_hd_kv}
+    Kiểm tra trạng và thông tin hóa đơn                              ${ma_hd_kv}       3    "PaidAmount":0     # key = 3 đơn giao thành công    PaidAmount= tiền Khách đã trả
     Click Thanh toán với đối tác giao hàng cho hóa đơn shopee     ${order_id}      12000
+    Kiểm tra trạng và thông tin hóa đơn                              ${ma_hd_kv}       3     "StatusValue":"Đang xử lý"      "PaidAmount":12000
+    Tạo phiếu thu khi thanh toán với đối tác sàn               ${order_id}
+    Kiểm tra trạng và thông tin hóa đơn                              ${ma_hd_kv}       3     "StatusValue":"Hoàn thành"     "PaidAmount":66000

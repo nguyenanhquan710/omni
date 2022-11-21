@@ -4,6 +4,12 @@ Resource    ../../../../../../Api/api_tiktok.robot
 Resource    ../../../../../../Api/api_quan_ly_don_tu_san.robot
 *** Variables ***
 *** Keywords ***
+Kiểm tra trạng và thông tin hóa đơn
+    [Arguments]     ${ma_dh_kv}      ${trang_thai}    @{check_msg}
+    Kiểm tra trạng thái giao trong thông tin giao hàng    ${ma_dh_kv}    ${trang_thai}
+    ${resp}     Lấy thông tin hóa đơn     ${ma_dh_kv}
+    should contains     ${resp.text}     @{check_msg}
+
 Kiểm tra người dùng đã được tạo
     [Arguments]    ${ten_nguoi_dung}    ${ten_dang_nhap}    ${branch_name}=default
     ${check}    get user id by username     ${ten_nguoi_dung}
