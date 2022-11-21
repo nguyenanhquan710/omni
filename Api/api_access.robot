@@ -1,4 +1,5 @@
 *** Settings ***
+Library           Collections
 Library           JSONLibrary
 Library           RequestsLibrary
 Library           String
@@ -524,9 +525,46 @@ Lấy access token của sàn
     log    ${resp1.status_code}
     set suite variable    ${${ten_san_tmdt}_bearer_token}   ${resp1.json()['data']['OmniChannelAuth']['AccessToken']}
 
+Lấy thông tin phân quyền người dùng
+    [Arguments]     ${search_key}    # tìm kiếm người dùng bằng thông tin sdt, tên người dùng
+    ${user_id}    get user id by username     ${search_key}
+    ##
+    ${header}    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8     branchid=${BRANCH_ID}     retailer=${RETAILER_NAME}
+    Create Session    ss1        ${API_URL}      verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Get Request    ss1      /users/${user_id}/privileges?BranchId=${BRANCH_ID}      headers=${header}
+    Log    ${resp1.request.body}
+    Log    ${resp1.text}
+    log    ${resp1.status_code}
+    [Return]    ${resp1}
+
 Phân quyền cho người dùng
-    [Arguments]    ${ten_ng_dung}
+    [Documentation]     &{dict}    Là dict gồm trường cần upadte và giá trị update
+    [Arguments]    ${ten_ng_dung}    ${dict}
+    ### lấy thông tin phân quyền
+    log    ${dict}
+    ${key_update}     get dictionary keys    ${dict}
+    ${value_update}     get dictionary values    ${dict}
+    ${resp}    Lấy thông tin phân quyền người dùng     ${ten_ng_dung}
+    ${resp}    add object to json    ${resp.json()}    $..Data    ${dict}
+    log    ${resp}
+    ${data1}    get value from json     ${resp}     $..Data
+    log    ${data1}[0]
+    ${lenght}    get length      ${dict}
+    FOR     ${i}    IN RANGE     ${lenght}
+        ${new_json}    Update Value To Json     ${data1}    $..${key_update[${i}]}    ${value_update[${i}]}
+    END
+    log    ${new_json}
+    ### phân quyền post req
     ${user_id}    get user id by username     ${ten_ng_dung}
-    #post reqs
-    
+    ${data}    set variable     {"UserId":${user_id},"BranchId":${BRANCH_ID},"RoleId":27,"Data":${new_json}[0],"TimeAccess":[],"BranchName":"chi nhánh trung tâm","userId":${user_id},"CompareGivenName":"${ten_ng_dung}","CompareUserName":"${ten_ng_dung}"}
+    ${data}    replace string     ${data}    '    "
+    log    ${data}
+    ${header}    Create Dictionary    Authorization=${bearertoken}    content-type=application/json; charset=utf-8    branchid=${BRANCH_ID}     retailer=${RETAILER_NAME}
+    Create Session    lala    ${API_URL}        verify=False         timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Post Request    lala     /users/${user_id}/privileges    data=${data}    headers=${header}
+    Log    ${resp1.request.body}
+    Log    ${resp1.text}
+    log    ${resp1.status_code}
+    should be equal as strings     ${resp1.status_code}    200
+    [Return]     ${resp1}
 

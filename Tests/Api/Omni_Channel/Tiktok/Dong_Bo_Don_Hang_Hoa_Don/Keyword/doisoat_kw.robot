@@ -1,8 +1,27 @@
 *** Settings ***
+Resource    ../../../../../../Web/KiotViet/Thiet_Lap/quan_ly_nguoi_dung.robot
 Resource    ../../../../../../Api/api_tiktok.robot
 Resource    ../../../../../../Api/api_quan_ly_don_tu_san.robot
 *** Variables ***
 *** Keywords ***
+Kiểm tra trạng và thông tin hóa đơn
+    [Arguments]     ${ma_dh_kv}      ${trang_thai}    @{check_msg}
+    Kiểm tra trạng thái giao trong thông tin giao hàng    ${ma_dh_kv}    ${trang_thai}
+    ${resp}     Lấy thông tin hóa đơn     ${ma_dh_kv}
+    should contains     ${resp.text}     @{check_msg}
+
+Kiểm tra người dùng đã được tạo
+    [Arguments]    ${ten_nguoi_dung}    ${ten_dang_nhap}    ${branch_name}=default
+    ${check}    get user id by username     ${ten_nguoi_dung}
+    ${sdt}   generate random string    7    [NUMBERS]
+    run keyword if     '${check}'=='0'    Tạo mới người dùng    ${ten_nguoi_dung}        ${ten_dang_nhap}              123         098${sdt}       Nhân viên thu ngân    branch_name=${branch_name}
+
+Chia quyền thanh toán hóa đơn cho người dùng
+    [Arguments]     ${ten_nguoi_dung}    ${thanh_toan_hoa_don_stt}
+    ${dict}    create dictionary     Payment_Create=${thanh_toan_hoa_don_stt}    Payment_Delete=${thanh_toan_hoa_don_stt}               Payment_Update=${thanh_toan_hoa_don_stt}
+     ...   PurchasePayment_Create=${thanh_toan_hoa_don_stt}                      PurchasePayment_Delete=${thanh_toan_hoa_don_stt}       PurchasePayment_Update=${thanh_toan_hoa_don_stt}
+    Phân quyền cho người dùng     trang1      ${dict}
+
 Kiểm tra đơn hàng tại màn hình đối soát
     [Arguments]    ${ma_hd_kv}    @{check_msg}
     ${resp}    Lấy thông tin đơn hàng tại màn hình đối soát    ${ma_hd_kv}
@@ -28,11 +47,16 @@ Lấy thông tin hàng hóa sàn Tiktok
     set test variable     ${ten_hh_san}     ${resp.json()['Data'][0]['ItemName']}
     set test variable     ${item_id}     ${resp.json()['Data'][0]['ItemId']}
 
+Tạo order settlements cho đơn tiktok đã tạo
+    [Arguments]    ${order_id}      ${tiktok_shop}       ${payment_fee}=5000    ${flat_fee}=5000    ${settlement_amount}=2000
+    Tạo order settlements cho đơn tiktok                ${order_id}      ${tiktok_shop}     payment_fee=${payment_fee}    platform_commission=0    flat_fee=${flat_fee}   sales_fee=0
+    ...    affiliate_commission=0  vat=0    shipping_fee_adjustment=0   shipping_fee=0     settlement_amount=${settlement_amount}
+    set test variable   ${settlement_amount}            ${settlement_amount}
+
 Tạo đơn đặt hàng tiktok
-    [Arguments]     ${list_sku_san_pham}      ${input_tiktok}
-#    ${none}    ${price}    get product name and price frm api      ${list_sku_san_pham}[0]
-    ${get_order_id}      Tạo đơn đặt hàng tiktok qua API        ${list_sku_san_pham}    ${input_tiktok}    sub_total=0
-#    Tạo order settlements cho đơn tiktok                        ${get_order_id}         ${tiktok_shop}
+    [Arguments]           ${input_tiktok}    ${list_sku_san_pham}    ${payment_fee}    ${flat_fee}    ${settlement_amount}=0
+    ${get_order_id}      tạo đơn đặt hàng tiktok cho testcase đối soát       ${input_tiktok}    ${list_sku_san_pham}
+    Tạo order settlements cho đơn tiktok đã tạo     ${get_order_id}          ${tiktok_shop}     payment_fee=${payment_fee}    flat_fee=${flat_fee}     settlement_amount=${settlement_amount}
     Call webhook tiktok                                         ${get_order_id}         ${input_tiktok}
     ${ma_dh_kv}   Catenate    DHTTS_${get_order_id}
     ${ma_hd_kv}   Catenate    HDTTS_${get_order_id}

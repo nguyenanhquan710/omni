@@ -35,21 +35,23 @@ ${endpoint_list_invoice}      /invoices/list?format=json&Includes=BranchName&Inc
 ${endpoint_hd_sreach}    /Orders?format=json&Includes=Branch&Includes=Customer&Includes=Payments&Includes=Seller&Includes=User&Includes=InvoiceOrderSurcharges&Includes=DeliveryInfoes&Includes=DeliveryPackages&ForSummaryRow=true&ForManageScreen=true&Includes=SaleChannel&Includes=Invoices&Includes=OrderPromotions&Includes=InvoiceWarranties&%24inlinecount=allpages&CodeKey={}&DescriptionKey=&DescriptionProductKey=&ProductCodeKey=&ProductNameKey=&CustomerKey=&UserNameKey=&UserNameCreatedKey=&InvoiceCode=&DeliveryCode=&ExpectedDeliveryFilterType=alltime&ListStatus=%5B1%2C5%2C2%2C3%5D&%24top=15&%24filter=(BranchId+eq+${BRANCH_ID}+and+PurchaseDate+eq+%27month%27+and+PurchaseDate+eq+%27month%27)
 *** Keywords ***
 Click Thanh toán với đối tác giao hàng cho hóa đơn shopee
-    [Arguments]    ${ma_dh}     #mã hóa đơn không có HDSPE ví dụ: KOL1666003300884
+    [Arguments]    ${ma_dh}     ${cod_price}=none    #mã hóa đơn không có HDSPE ví dụ: KOL1666003300884    cod_price = số tiền khách đã trả
     ${id_hd}    get invoice id      ${ma_dh}
     ${resp}    Lấy thông tin hóa đơn     ${ma_dh}
     ${DeliveryInfoId}    set variable     ${resp.json()['DeliveryInfo']['Id']}
     ${PartnerDeliveryId}    set variable     ${resp.json()['DeliveryInfo']['DeliveryBy']}
     ${Fee}    set variable     ${resp.json()['DeliveryInfo']['Price']}
-    ${CodPrice}    set variable     ${resp.json()['DeliveryInfo']['OriginalCod']}
+    ${CodPrice_1}    set variable     ${resp.json()['DeliveryInfo']['OriginalCod']}
+    ${cod_price}    set variable if     '${cod_price}'!='none'     ${cod_price}     ${CodPrice_1}
     ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
-    ${body}    catenate     {"DeliveryPayments":[{"DeliveryInfoId":${DeliveryInfoId},"InvoiceId":${id_hd},"PartnerDeliveryId":${PartnerDeliveryId},"BranchId":${BRANCH_ID},"Fee":${Fee},"CodPrice":${CodPrice},"Method":"Cash","AccountId":0}],"IsCompleteInvoice":true,"CheckType":0,"IgnoreRunBg":true}
+    ${body}    catenate     {"DeliveryPayments":[{"DeliveryInfoId":${DeliveryInfoId},"InvoiceId":${id_hd},"PartnerDeliveryId":${PartnerDeliveryId},"BranchId":${BRANCH_ID},"Fee":${Fee},"CodPrice":${cod_price},"Method":"Cash","AccountId":0}],"IsCompleteInvoice":true,"CheckType":0,"IgnoreRunBg":true}
     ${path}          catenate      /clientdelivery/makePaymentDeliveryFeeAndCOD
     log    ${path}
     Create Session    API    ${API_URL}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}=     Post Request    API    ${path}    data=${body}
     log    ${response.text}
-    should contain      ${response.text}    Thanh toán thành công hóa đơn HDSPE_${ma_dh}
+#    should contain      ${response.text}    Thanh toán thành công hóa đơn HDSPE_${ma_dh}
+    should contain      ${response.text}    Thanh toán thành công hóa đơn
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]     ${response}
 
