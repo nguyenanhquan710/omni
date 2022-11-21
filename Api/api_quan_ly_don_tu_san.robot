@@ -24,3 +24,6 @@ Lấy thông tin đơn hàng tại màn hình đối soát
     Should Be Equal As Strings    ${resp.status_code}    200
     should contain     ${resp.text}     ${ma_hoa_don}
     [Return]    ${resp}
+
+Click thanh toán với đối tác sàn
+    [Arguments]     

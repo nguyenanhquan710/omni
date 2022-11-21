@@ -50,7 +50,8 @@ Click Thanh toán với đối tác giao hàng cho hóa đơn shopee
     Create Session    API    ${API_URL}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}=     Post Request    API    ${path}    data=${body}
     log    ${response.text}
-    should contain      ${response.text}    Thanh toán thành công hóa đơn HDSPE_${ma_dh}
+#    should contain      ${response.text}    Thanh toán thành công hóa đơn HDSPE_${ma_dh}
+    should contain      ${response.text}    Thanh toán thành công hóa đơn
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]     ${response}
 

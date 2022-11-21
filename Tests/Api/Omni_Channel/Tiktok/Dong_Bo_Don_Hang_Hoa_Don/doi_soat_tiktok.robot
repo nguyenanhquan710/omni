@@ -29,8 +29,8 @@ ${sku_hh_san}               doisoat14s57dwyqe
 
 [Tiktok] Check phân quyền chức năng thanh toán hóa đơn tiktok
     [Tags]     KOL-14533     tiktok    dev   system   api   order
-
-
+    Kiểm tra người dùng đã được tạo                             trang1     trang1
+    Chia quyền thanh toán hóa đơn cho người dùng                trang1     thanh_toan_hoa_don_stt=${True}
 
 [Tiktok] Check case thanh toán hóa đơn đã tạo phiếu thu thanh toán 1 phần
     [Tags]     KOL-14543    tiktok    dev   system   api   order
@@ -39,9 +39,9 @@ ${sku_hh_san}               doisoat14s57dwyqe
     Bật/Tắt đồng bộ đơn hàng                                   tiktok
     Kiểm tra hàng hóa KV đã được tạo                           ${ma_hh_kv}          ${ten_hh_kv}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok   ${tiktok_shop}      ${sku_hh_san}    ${ma_hh_kv}
-    Tạo đơn đặt hàng tiktok                                    ${tiktok_shop}      ${list_sku_san}      settlement_amount=11000
+    Tạo đơn đặt hàng tiktok                                    ${tiktok_shop}      ${list_sku_san}      payment_fee=5000    flat_fee=5000    settlement_amount=11000
     Chờ đến khi đơn hàng tạo thành công                        ${ma_dh_kv}
-    Cập nhật đơn đặt hàng tiktok                                ${list_sku_san}      ${tiktok_shop}       ${order_id}     order_status=130
+    Cập nhật đơn đặt hàng tiktok                               ${list_sku_san}      ${tiktok_shop}       ${order_id}     order_status=130
     Call webhook tiktok                                        ${order_id}          ${tiktok_shop}
     Chờ đến khi hóa đơn tạo thành công                         ${ma_hd_kv}
     Click Thanh toán với đối tác giao hàng cho hóa đơn shopee     ${order_id}      12000
