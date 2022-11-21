@@ -22,7 +22,7 @@ ${sku_hh_san}               doisoat14s57dwyqe
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok   ${tiktok_shop}       ${sku_hh_san}           ${ma_hh_kv}
     Tạo đơn đặt hàng tiktok                                    ${tiktok_shop}       ${list_sku_san}
     Chờ đến khi đơn hàng tạo thành công                        ${ma_dh_kv}
-    Cập nhật đơn đặt hàng tiktok                               ${list_sku_san}      ${tiktok_shop}          ${order_id}         order_status=130
+    Cập nhật đơn đặt hàng tiktok cho testcase đối soát                               ${list_sku_san}      ${tiktok_shop}          ${order_id}         order_status=130
     Call webhook tiktok                                        ${order_id}          ${tiktok_shop}
     Chờ đến khi hóa đơn tạo thành công                         ${ma_hd_kv}
     Kiểm tra đơn hàng tại màn hình đối soát                    ${ma_hd_kv}          "RealPaymentReturnFromChannel":100
@@ -41,7 +41,7 @@ ${sku_hh_san}               doisoat14s57dwyqe
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok   ${tiktok_shop}      ${sku_hh_san}    ${ma_hh_kv}
     Tạo đơn đặt hàng tiktok                                    ${tiktok_shop}      ${list_sku_san}      payment_fee=5000    flat_fee=5000    settlement_amount=11000
     Chờ đến khi đơn hàng tạo thành công                        ${ma_dh_kv}
-    Cập nhật đơn đặt hàng tiktok                               ${list_sku_san}      ${tiktok_shop}       ${order_id}     order_status=130
+    Cập nhật đơn đặt hàng tiktok cho testcase đối soát                               ${list_sku_san}      ${tiktok_shop}       ${order_id}     order_status=130
     Call webhook tiktok                                        ${order_id}          ${tiktok_shop}
     Chờ đến khi hóa đơn tạo thành công                         ${ma_hd_kv}
     Kiểm tra trạng và thông tin hóa đơn                              ${ma_hd_kv}       3    "PaidAmount":0     # key = 3 đơn giao thành công    PaidAmount= tiền Khách đã trả
