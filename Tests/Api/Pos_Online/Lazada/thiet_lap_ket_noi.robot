@@ -27,11 +27,13 @@ ${ten_hh_lodate_1}          tên 14714posollazada check đơn lỗi lô date
 [Lazada] Kiểm tra danh sách đặt hàng lỗi với lỗi hàng hóa chưa liên kết
     [Documentation]
     [Tags]    KOL-14524    pos-api    system     dev       lazada     config
+    Lấy thông tin cấu hình thiết lập                        lazada
+    Bật/Tắt đồng bộ đơn hàng                                lazada
     Kiểm tra hàng hóa KV đã được tạo                        ${ma_hh_kv_1}                ${ten_hh_kv_1}
     Lấy thông tin hàng hóa sàn Lazada                       ${sku_sp_lazada_1}
     Hủy kết nối giữa hh sàn và Kv nếu có                    ${sku_sp_lazada_1}
     Tạo đơn đặt hàng sàn Lazada                             ${list_sku_san_pham}          pending
-    Kiểm tra danh sách đơn hàng lỗi                             ${ma_dh}
+    Kiểm tra danh sách đơn hàng lỗi                             DHLZD_${ma_dh}
     ...     Hàng hóa  (${sku_sp_lazada_1}) chưa liên kết với hàng hóa nào trên KiotViet
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada                ${sku_sp_lazada_1}     ${ma_hh_kv_1}
     Đồng bộ lại đơn hàng lỗi                                DHLZD_${ma_dh}
@@ -39,6 +41,8 @@ ${ten_hh_lodate_1}          tên 14714posollazada check đơn lỗi lô date
 
 [Lazada] Kiểm tra DS đặt hàng lỗi với hàng hóa không đủ tồn
     [Tags]     KOL-14607    pos-api    system     dev       lazada    config
+    Lấy thông tin cấu hình thiết lập                        lazada
+    Bật/Tắt đồng bộ đơn hàng                                lazada
     Lấy thông tin hàng hóa sàn Lazada                       ${sku_sp_lazada_1}
     Lấy thông tin cấu hình thiết lập quản lý giao dịch
     Tùy chọn cho phép đặt hàng khi hết tồn kho              ${False}
@@ -47,18 +51,20 @@ ${ten_hh_lodate_1}          tên 14714posollazada check đơn lỗi lô date
     Hủy kết nối giữa hh sàn và Kv nếu có                    ${sku_sp_lazada_1}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada                ${sku_sp_lazada_1}     POShhkoTON14607
     Tạo đơn đặt hàng sàn Lazada                             ${list_sku_san_pham}          pending
-    Kiểm tra danh sách đơn hàng lỗi                         ${ma_dh}
+    Kiểm tra danh sách đơn hàng lỗi                         DHLZD_${ma_dh}
     ...    hh tạo đơn hàng khi không đủ tồn pos-api SÀN LAZADA: Đặt hàng quá số lượng cho phép
     update product thr api                                  pro     POShhkoTON14607    none     none      500
-    Đồng bộ lại đơn hàng lỗi                                ${ma_dh}
-    Chờ đến khi đơn hàng không nằm trong danh sách lỗi              ${ma_dh}
+    Đồng bộ lại đơn hàng lỗi                                DHLZD_${ma_dh}
+    Chờ đến khi đơn hàng không nằm trong danh sách lỗi              DHLZD_${ma_dh}
 
 [Lazada] Kiểm tra xóa đơn đặt hàng lỗi trong DS
     [Tags]    KOL-14616    pos-api    system     dev       lazada    config
+    Lấy thông tin cấu hình thiết lập                        lazada
+    Bật/Tắt đồng bộ đơn hàng                                lazada
     Lấy thông tin hàng hóa sàn Lazada                       ${sku_sp_lazada_1}
     Hủy kết nối giữa hh sàn và Kv nếu có                    ${sku_sp_lazada_1}
     Tạo đơn đặt hàng sàn Lazada                            ${list_sku_san_pham}          pending
-    Kiểm tra danh sách đơn hàng lỗi                         ${ma_dh}
+    Kiểm tra danh sách đơn hàng lỗi                         DHLZD_${ma_dh}
     ...     Hàng hóa  (${sku_sp_lazada_1}) chưa liên kết với hàng hóa nào trên KiotViet;
     Xóa đơn hàng lỗi ra khỏi Danh sách đơn đặt hàng lỗi     ${ma_dh}
     Kiểm tra đơn hàng không nằm trong danh sách lỗi              ${ma_dh}
@@ -74,9 +80,9 @@ ${ten_hh_lodate_1}          tên 14714posollazada check đơn lỗi lô date
     Tạo đơn đặt hàng sàn Lazada                             ${list_sku_san_pham}          pending
 #    Chờ đến khi đơn hàng tạo thành công                     ${ma_dh}
     Chuyển Trạng thái đơn hàng Lazada                       ${ma_dh}     ready_to_ship
-    Kiểm tra danh sách hóa đơn lỗi                          ${ma_dh}     ${ma_hh_lodate_1}: chưa xác định Lô/date để tạo hóa đơn;
+    Kiểm tra danh sách hóa đơn lỗi                          DHLZD_${ma_dh}     ${ma_hh_lodate_1}: chưa xác định Lô/date để tạo hóa đơn;
     Đồng bộ lại hóa đơn lodate lỗi                          HDLZD_${ma_dh}.1     1
-    Chờ đến khi hóa đơn ra khỏi danh sách lỗi               ${ma_dh}
+    Chờ đến khi hóa đơn ra khỏi danh sách lỗi               DHLZD_${ma_dh}
 
 [Lazada] Kiểm tra DS hóa đơn lỗi với hàng hóa imei
     [Tags]    KOL-14715    pos-api    system     dev       lazada    config
@@ -89,9 +95,9 @@ ${ten_hh_lodate_1}          tên 14714posollazada check đơn lỗi lô date
     Tạo đơn đặt hàng sàn Lazada                             ${list_sku_san_pham}          pending
 #    Chờ đến khi đơn hàng tạo thành công                     ${ma_dh}
     Chuyển Trạng thái đơn hàng Lazada                       ${ma_dh}     ready_to_ship
-    Kiểm tra danh sách hóa đơn lỗi                          ${ma_dh}     ${ma_hh_imei_1}: chưa được chọn Serial/IMEI để tạo hóa đơn
+    Kiểm tra danh sách hóa đơn lỗi                          DHLZD_${ma_dh}.1     ${ma_hh_imei_1}: chưa được chọn Serial/IMEI để tạo hóa đơn
     Đồng bộ lại hóa đơn imei lỗi                            HDLZD_${ma_dh}.1
-    Chờ đến khi hóa đơn ra khỏi danh sách lỗi               ${ma_dh}
+    Chờ đến khi hóa đơn ra khỏi danh sách lỗi               DHLZD_${ma_dh}.1
 
 [Lazada] Kiểm tra hóa đơn lỗi với hàng hóa không đủ tồn
     [Tags]    KOL-14716    pos-api    system     dev       lazada    config

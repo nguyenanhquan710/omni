@@ -38,3 +38,4 @@ Resource    audit_trail.robot
 Resource    api_tiktok.robot
 Resource    ../Common/Lib/common_keywords.robot
 Resource    api_lich_su_thao_tac.robot
+Resource    api_quan_ly_don_tu_san.robot

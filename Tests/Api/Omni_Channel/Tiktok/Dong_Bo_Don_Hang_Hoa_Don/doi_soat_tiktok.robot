@@ -1,0 +1,43 @@
+*** Settings ***
+Resource    Keyword/doisoat_kw.robot
+Resource    ../../../../../Api/import.robot
+Resource    ../../../../../Api/Pos_Online/api_tiktok.robot
+Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
+
+Suite Setup      Login qua API
+*** Variables ***
+${SUITE_DOCUMENTATION}      Tạo order -> chuyển trạng thái 130 -> Tạo phí rả sàn /mock/order/settlements -> settlement_amount (phí trả sàn ) 1 phần, trả nhiều lần thì nhân lên nhiều cục phí
+...    chú ý: cần thay unique_key (mã định danh) = các số khác nhau giữa 2 lần tạo phí
+${ma_hh_kv}                 14528doisoatTT
+${ten_hh_kv}                14528 đối soát tiktok jdpw jdkd
+${sku_hh_san}               doisoat14s57dwyqe
+@{list_sku_san}             doisoat14s57dwyqe
+*** Test Cases ***
+[Tiktok] Check trạng thái đơn 130 (Không có lý do hủy) + Sàn đã thanh toán
+    [Tags]     KOL-14528      tiktok    dev   system   api   order
+    Lấy thông tin hàng hóa sàn Tiktok                          ${sku_hh_san}
+    Lấy thông tin cấu hình thiết lập                           tiktok
+    Bật/Tắt đồng bộ đơn hàng                                   tiktok
+    Kiểm tra hàng hóa KV đã được tạo                           ${ma_hh_kv}          ${ten_hh_kv}
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok   ${tiktok_shop}      ${sku_hh_san}    ${ma_hh_kv}
+    Tạo đơn đặt hàng tiktok                                    ${list_sku_san}     ${tiktok_shop}
+    Chờ đến khi đơn hàng tạo thành công                        ${ma_dh_kv}
+    Cập nhật đơn đặt hàng tiktok qua API                       ${list_sku_san}      ${tiktok_shop}       ${order_id}     order_status=130
+    Call webhook tiktok                                        ${order_id}          ${tiktok_shop}        "RealPaymentReturnFromChannel":100
+    Chờ đến khi hóa đơn tạo thành công                         ${ma_hd_kv}
+    Kiểm tra đơn hàng tại màn hình đối soát                    ${ma_hd_kv}
+
+[Tiktok] Check phân quyền chức năng thanh toán hóa đơn tiktok
+    [Tags]
+    ${resp}    get product kv info thr api     14528doisoatTT
+
+[Tiktok] Check case thanh toán hóa đơn đã tạo phiếu thu thanh toán 1 phần
+    [Tags]     KOL-14543    tiktok    dev   system   api   order
+    Lấy thông tin hàng hóa sàn Tiktok                          ${sku_hh_san}
+    Lấy thông tin cấu hình thiết lập                           tiktok
+    Bật/Tắt đồng bộ đơn hàng                                   tiktok
+    Kiểm tra hàng hóa KV đã được tạo                           ${ma_hh_kv}          ${ten_hh_kv}
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok   ${tiktok_shop}      ${sku_hh_san}    ${ma_hh_kv}
+    Tạo đơn đặt hàng tiktok                                    ${list_sku_san}     ${tiktok_shop}
+    Chờ đến khi đơn hàng tạo thành công                        ${ma_dh_kv}
+    Cập nhật đơn đặt hàng tiktok qua API                       ${list_sku_san}      ${tiktok_shop}       ${order_id}     order_status=130
