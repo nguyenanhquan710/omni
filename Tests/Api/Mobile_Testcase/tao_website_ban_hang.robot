@@ -145,7 +145,7 @@ Tạo mới hàng hóa đơn vị tính + phân loại
 
 Kiểm tra thông tin hàng hóa trên mykiot
     [Arguments]         ${ten_hang_hoa}
-    ${info}     get thông tin hàng hóa theo tên hàng      ${ten_hang_hoa}
+    ${info}     wait until keyword succeeds          ${retry}x    ${retry_interval}        get thông tin hàng hóa theo tên hàng      ${ten_hang_hoa}
     ${gia_ban_hh}      get from dictionary     ${info}     gia_ban_hh_mykiot
     should be equal as strings     ${gia_ban_hh}       10000
     ${ton_kho_hh}      get from dictionary     ${info}     ton_kho_hh_mykiot
@@ -154,7 +154,6 @@ Kiểm tra thông tin hàng hóa trên mykiot
     should be equal as strings     ${thuoc_tinh_hh}     đỏ
     ${don_vi_tinh_hh}  get from dictionary     ${info}     don_vi_tinh_hh_mykiot
     should be equal as strings     ${don_vi_tinh_hh}    gói
-
 
 
 
