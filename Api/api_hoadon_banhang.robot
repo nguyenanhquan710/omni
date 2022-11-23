@@ -40,7 +40,8 @@ Click Thanh toán với đối tác giao hàng cho hóa đơn shopee
     ${resp}    Lấy thông tin hóa đơn     ${ma_dh}
     ${DeliveryInfoId}    set variable     ${resp.json()['DeliveryInfo']['Id']}
     ${PartnerDeliveryId}    set variable     ${resp.json()['DeliveryInfo']['DeliveryBy']}
-    ${Fee}    set variable     ${resp.json()['DeliveryInfo']['Price']}
+    ${Fee}    set variable     ${resp.json()['Debt']}
+    ${Fee}     convert to integer    ${Fee}
     ${CodPrice_1}    set variable     ${resp.json()['DeliveryInfo']['OriginalCod']}
     ${cod_price}    set variable if     '${cod_price}'!='none'     ${cod_price}     ${CodPrice_1}
     ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
