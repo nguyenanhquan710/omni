@@ -8,7 +8,6 @@ Resource          api_danhmuc_hanghoa.robot
 Resource          ../Api/api_thietlap.robot
 
 *** Variables ***
-
 *** Keywords ***
 Lấy thông tin tại màn hình đối soát theo tên người dùng
     [Arguments]    ${ten_dang_nhap}    ${password}
