@@ -18,7 +18,7 @@ Login qua API
 
 *** Test Cases ***
 Kiểm tra đồng bộ đơn hàng khi thiết lập trên màn hình Pos Online
-    [Tags]    KOL-14304
+    [Tags]    KOL-14304     pos-api    system     dev       tiktok
     Lấy thông tin cấu hình thiết lập                           tiktok
     Bật/Tắt đồng bộ đơn hàng                                   tiktok       sync_order_formula=0
     Mapping hàng hóa trên Pos online                           ${tiktok_shop}     ${ma_SKU_san_pham_tren_san}       ${ma_sp_kv}
@@ -29,7 +29,7 @@ Kiểm tra đồng bộ đơn hàng khi thiết lập trên màn hình Pos Onlin
     Kiểm tra Lịch sử đồng bộ                                   Tạo đơn đặt hàng: DHTTS_${order_id} từ đơn đặt hàng ${order_id} trên Tiktok
 
 Kiểm tra đồng bộ đơn hàng khi tắt thiết lập đồng bộ đơn hàng trên màn hình Pos
-    [Tags]    KOL-14305
+    [Tags]    KOL-14305     pos-api    system     dev       tiktok
     Lấy thông tin cấu hình thiết lập                           tiktok
     Bật/Tắt đồng bộ đơn hàng                                   tiktok       False
     Mapping hàng hóa trên Pos online                           ${tiktok_shop}     ${ma_SKU_san_pham_tren_san}       ${ma_sp_kv}
@@ -37,7 +37,7 @@ Kiểm tra đồng bộ đơn hàng khi tắt thiết lập đồng bộ đơn h
     Kiểm tra đơn hàng không tồn tại trong danh sách đặt hàng   ${order_id}
 
 Kiểm tra thiết lập BẬT " Tự động chọn lô date khi tạo hóa đơn " khi thao tác trên màn hình POS
-    [Tags]    KOL-14306
+    [Tags]    KOL-14306     pos-api    system     dev       tiktok
     Kiểm tra hàng hóa lodate KV đã được tạo                     ${ma_sp_lo_date_kv}       ${sp_lo_date_kv}
     Mapping hàng hóa trên Pos online                            ${tiktok_shop}          ${sp_lo_date_san}[0]       ${ma_sp_lo_date_kv}
     Lấy thông tin cấu hình thiết lập                            tiktok
@@ -49,7 +49,7 @@ Kiểm tra thiết lập BẬT " Tự động chọn lô date khi tạo hóa đ�
     Kiểm tra Lịch sử đồng bộ                                    Tạo đơn đặt hàng: HDTTS_${order_id} (cho đơn đặt hàng DHTTS_${order_id})
 
 Kiểm tra thiết lập TẮT "Tự động chọn lô date khi tạo hóa đơn" khi thao tác trên màn hình POS
-    [Tags]    KOL-14307
+    [Tags]    KOL-14307     pos-api    system     dev       tiktok
     Kiểm tra hàng hóa lodate KV đã được tạo                     ${ma_sp_lo_date_kv}     ${sp_lo_date_kv}
     Mapping hàng hóa trên Pos online                            ${tiktok_shop}          ${sp_lo_date_san}[0]       ${ma_sp_lo_date_kv}
     Lấy thông tin cấu hình thiết lập                            tiktok
@@ -61,7 +61,7 @@ Kiểm tra thiết lập TẮT "Tự động chọn lô date khi tạo hóa đơ
     Kiểm tra Lịch sử đồng bộ                                    Tạo hóa đơn KHÔNG thành công: HDTTS_${order_id} (cho đơn đặt hàng DHTTS_${order_id})
 
 Kiểm tra đồng bộ tồn kho + giá bán hàng hóa khi thiết lập trên màn hình Pos
-    [Tags]    KOL-14308
+    [Tags]    KOL-14308     pos-api    system     dev       tiktok
     Lấy thông tin cấu hình thiết lập                            tiktok
     Bật đồng bộ tồn                                             tiktok    2
     Lấy thông tin cấu hình thiết lập                            tiktok
