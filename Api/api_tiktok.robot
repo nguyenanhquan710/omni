@@ -370,6 +370,34 @@ Tạo order settlements cho đơn tiktok
     log    ${resp.status_code}
     Should Be Equal As Strings     ${resp.status_code}     200
 
+Tạo order settlements khi thanh toán hết tiền bằng nhiều lần cho đơn tiktok
+    [Arguments]     ${order_id}    ${input_tiktok}     ${so_lan_thanh_toan}    ${payment_fee}=0   ${platform_commission}=0    ${flat_fee}=0
+         ...        ${sales_fee}=0    ${affiliate_commission}=0    ${vat}=0   ${shipping_fee_adjustment}=0  ${shipping_fee}=0    ${settlement_amount}=0
+    @{list_data}    create list
+    FOR     ${i}    IN RANGE     ${so_lan_thanh_toan}
+        ${check1}    evaluate     ${so_lan_thanh_toan}-1
+        ${check2}    evaluate     ${settlement_amount}%${so_lan_thanh_toan}
+        ${fee1}    run keyword if    '${check2}'=='0'    evaluate     ${settlement_amount}/${so_lan_thanh_toan}
+        ${fee}    set variable if     '${i}'=='${check1}'and'${check2}'!='0'    ${check2}    ${fee1}
+        ${unique_key_1}    generate random string     3    123456789
+        ${unique_key}     set variable if     '${i}'=='${check1}'    ${unique_key_1}     333
+        ${data}   set variable    { "product_name" : "", "sett_status" : 4, "settlement_info" : { "affiliate_commission" : "${affiliate_commission}", "currency" : "VND", "payment_fee" : "${payment_fee}", "platform_commission" : "${platform_commission}", "flat_fee": "${flat_fee}", "sales_fee": "${sales_fee}", "platform_promotion" : "0", "refund" : "0", "settlement_amount" : "${fee}", "settlement_time" : 1651017600, "shipping_fee" : "${shipping_fee}", "shipping_fee_adjustment": "${shipping_fee_adjustment}", "shipping_fee_subsidy" : "0", "user_pay" : "0", "vat" : "${vat}" }, "sku_id" : "0", "sku_name" : "", "unique_key" : ${unique_key} }
+        append to list     ${list_data}    ${data}
+    END
+    LOG     ${list_data}
+    ${list_data}    convert to string    ${list_data}
+    ${list_data}    remove string     ${list_data}    '
+    ${body}    set variable     { "order_id" : "${order_id}", "settlement_list" : ${list_data} }
+    log    ${body}
+    ${get_tiktok_identitykey_id}         Get tiktok identitykey id thr API       ${input_tiktok}
+    ${headers}     Create dictionary     kv-shop-id=${get_tiktok_identitykey_id}         Authorization=${bearertoken}    content-type=application/json;charset=UTF-8    verify=False
+    create session      lolo     ${endpoint_tiktok_tool}      headers=${headers}
+    ${resp} =    post request    lolo    /mock/order/settlements     data=${body}
+    Log    ${resp.request.body}
+    Log    ${resp.json()}
+    log    ${resp.status_code}
+    Should Be Equal As Strings     ${resp.status_code}     200
+
 Cập nhật đơn đặt hàng tiktok qua API      #order_status = 112
     [Arguments]     ${list_sku_san_pham}      ${input_tiktok}       ${order_id}     ${order_status}=112
     ${rand_str}     generate random string      10
