@@ -173,12 +173,20 @@ Kiểm tra thông tin hàng hóa có đơn vị tính và phân loại trên myk
     should be equal as strings     ${thuoc_tinh_hh}     đỏ
     ${don_vi_tinh_hh}  get from dictionary     ${info}     don_vi_tinh_hh_mykiot
     ${don_vi_tinh_hh}     set variable if     ${don_vi_tinh_hh}     ${don_vi_tinh_hh}[0]
+    ${don_vi_tinh_hh}     set variable if     ${don_vi_tinh_hh}     ${don_vi_tinh_hh}[1]
     should be equal as strings     ${don_vi_tinh_hh}    gói
 
 Kiểm tra thông tin hàng hóa có nhiều đơn vị tính trên mykiot
     [Arguments]         ${ten_hang_hoa}
-    ${info}     wait until keyword succeeds          ${retry}x    ${retry_interval}        Get thông tin hàng hóa theo tên hàng      ${ten_hang_hoa}
-
+    ${info}     wait until keyword succeeds        ${retry}x    ${retry_interval}        Get thông tin hàng hóa theo tên hàng      ${ten_hang_hoa}
+    ${don_vi_tinh_hh}     get from dictionary         ${info}     don_vi_tinh_hh_mykiot
+    ${don_vi_tinh_hh}     set variable if     ${don_vi_tinh_hh}     ${don_vi_tinh_hh}[0]
+    ${don_vi_tinh1}     set variable if     ${don_vi_tinh_hh}     ${don_vi_tinh_hh}[0]
+    should be equal as strings     ${don_vi_tinh1}    hộp
+    ${don_vi_tinh2}     set variable if     ${don_vi_tinh_hh}     ${don_vi_tinh_hh}[1]
+    should be equal as strings     ${don_vi_tinh2}    thùng
+    ${don_vi_tinh3}     set variable if     ${don_vi_tinh_hh}     ${don_vi_tinh_hh}[2]
+    should be equal as strings     ${don_vi_tinh3}    cái
 
 
 
