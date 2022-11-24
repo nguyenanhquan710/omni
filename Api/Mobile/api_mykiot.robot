@@ -13,7 +13,9 @@ ${URI_get_product}      /v1/ko/consumer/theme/storefront/${RetailerId_Web}/${Bra
 
 *** Keywords ***
 Get thông tin hàng hóa theo tên hàng
-    [Arguments]        ${ten_hang_hoa}
+    [Arguments]        ${ten_hang}
+    ${ten_hang_hoa_random}    generate random string      8     [LETTERS][NUMBERS]
+    ${ten_hang_hoa}     catenate       ${ten_hang}${ten_hang_hoa_random}
     ${headers}    Create dictionary       Content-Type=application/json     accept=application/json, text/plain, */*
     ${body}       catenate     { "handler_id": "${handler_id} ", "text_search": "${ten_hang_hoa}", "from": 0, "size": 10 }
     log     ${body}
@@ -27,8 +29,7 @@ Get thông tin hàng hóa theo tên hàng
     ${gia_ban}      get data from response json      ${respons.json()}      $..products[?(@.name == '${ten_hang_hoa}')].price
     ${ton_kho}      get data from response json      ${respons.json()}      $..products[?(@.name == '${ten_hang_hoa}')].on_hand
     ${thuoc_tinh}   get data from response json      ${respons.json()}      $..products[?(@.name == '${ten_hang_hoa}')].ref_attributes..value
-    ${don_vi_tinh}  get value from json              ${respons.json()}      $..products[?(@.name == '${ten_hang_hoa}')].ref_attributes..value
-    ${don_vi_tinh}  set variable if     ${don_vi_tinh}     ${don_vi_tinh}[1]
+    ${don_vi_tinh}  get value from json              ${respons.json()}      $..products[?(@.name == '${ten_hang_hoa}')].ref_attributes[?(@.name=='Đơn vị')].options
     ${info}    Create dictionary
     ...     gia_ban_hh_mykiot=${gia_ban}
     ...     ton_kho_hh_mykiot=${ton_kho}
