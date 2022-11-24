@@ -43,12 +43,12 @@ ${hh_co_nhieu_don_vi_tinh}          Hàng có nhiều đơn vị tính
 [Đồng bộ hàng hóa] Hàng có cả đơn vị tính + phân loại
     [Tags]    KOL-14983     smoke     api-mobile    free
     Tạo mới hàng hóa đơn vị tính + phân loại         ${hh_don_vi_tinh_phan_loai}      auto_test
-    Kiểm tra thông tin hàng hóa có đơn vị tính và thuộc tính trên mykiot              ${ten_hang_hoa}
+    Kiểm tra thông tin hàng hóa có đơn vị tính và phân loại trên mykiot             ${ten_hang_hoa}
 
 [Đồng bộ hàng hóa] Hàng hóa có nhiều đơn vị quy đổi
     [Tags]    KOL-14976     smoke     api-mobile    free
     Tạo mới hàng hóa có nhiều đơn vị tính           ${hh_co_nhieu_don_vi_tinh}        auto_test
-    Kiểm tra thông tin hàng hóa có nhiều đơn vị tính trên mykiot      ${hh_co_nhieu_don_vi_tinh}
+    Kiểm tra thông tin hàng hóa có nhiều đơn vị tính trên mykiot       ${ten_hang_hoa}
 
 *** Keywords ***
 Tạo đơn hàng trên website có thông tin khách hàng mới tạo
@@ -152,9 +152,19 @@ Tạo mới hàng hóa đơn vị tính + phân loại
     Tạo hàng hóa đơn vị tính + phân loại trên app    ${ten_hang_hoa}    ${nhom_hang}    ma_hh=auto    gia_von=1000    gia_ban=10000    ton_kho=1000
     set test variable    ${ten_hang_hoa}     ${ten_hang_hoa}
 
-Kiểm tra thông tin hàng hóa có đơn vị tính và thuộc tính trên mykiot
+Tạo mới hàng hóa có nhiều đơn vị tính
+    [Arguments]     ${ten_hang}     ${nhom_hang}
+    ${ten_hang_hoa_random}    generate random string      8     [LETTERS][NUMBERS]
+    ${ten_hang_hoa}     catenate       ${ten_hang}${ten_hang_hoa_random}
+    Kiểm tra nhóm hàng KV đã được tạo       ${nhom_hang}
+    ${id_hang_hoa}    Get ID hàng hóa theo tên hàng hóa    ${ten_hang_hoa}
+    run keyword if     '${id_hang_hoa}'!='0'      Xóa hàng hóa trên app       ${id_hang_hoa}
+    Tạo hàng hóa có nhiều đơn vị tính trên app       ${ten_hang_hoa}    ${nhom_hang}    ma_hh=auto    gia_von=1000    gia_ban=10000    ton_kho=1000
+    set test variable    ${ten_hang_hoa}     ${ten_hang_hoa}
+
+Kiểm tra thông tin hàng hóa có đơn vị tính và phân loại trên mykiot
     [Arguments]         ${ten_hang_hoa}
-    ${info}     wait until keyword succeeds          ${retry}x    ${retry_interval}        get thông tin hàng hóa theo tên hàng      ${ten_hang_hoa}
+    ${info}     wait until keyword succeeds          ${retry}x    ${retry_interval}        Get thông tin hàng hóa theo tên hàng      ${ten_hang_hoa}
     ${gia_ban_hh}      get from dictionary     ${info}     gia_ban_hh_mykiot
     should be equal as strings     ${gia_ban_hh}       10000
     ${ton_kho_hh}      get from dictionary     ${info}     ton_kho_hh_mykiot
@@ -167,7 +177,7 @@ Kiểm tra thông tin hàng hóa có đơn vị tính và thuộc tính trên my
 
 Kiểm tra thông tin hàng hóa có nhiều đơn vị tính trên mykiot
     [Arguments]         ${ten_hang_hoa}
-    ${info}     wait until keyword succeeds          ${retry}x    ${retry_interval}        get thông tin hàng hóa theo tên hàng      ${ten_hang_hoa}
+    ${info}     wait until keyword succeeds          ${retry}x    ${retry_interval}        Get thông tin hàng hóa theo tên hàng      ${ten_hang_hoa}
 
 
 
