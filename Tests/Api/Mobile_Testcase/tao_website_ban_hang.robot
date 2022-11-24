@@ -50,6 +50,9 @@ ${hh_co_nhieu_don_vi_tinh}          Hàng có nhiều đơn vị tính
     Tạo mới hàng hóa có nhiều đơn vị tính           ${hh_co_nhieu_don_vi_tinh}        auto_test
     Kiểm tra thông tin hàng hóa có nhiều đơn vị tính trên mykiot       ${ten_hang_hoa}
 
+[Đồng bộ hàng hóa] Hàng hóa có nhiều Phân loại hàng
+    [Tags]    KOL-14971     smoke     api-mobile    free
+
 *** Keywords ***
 Tạo đơn hàng trên website có thông tin khách hàng mới tạo
     [Arguments]     ${productName}      ${sdt_kh}=no
