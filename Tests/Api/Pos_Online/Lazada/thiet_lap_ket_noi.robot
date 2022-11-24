@@ -80,9 +80,9 @@ ${ten_hh_lodate_1}          tên 14714posollazada check đơn lỗi lô date
     Tạo đơn đặt hàng sàn Lazada                             ${list_sku_san_pham}          pending
 #    Chờ đến khi đơn hàng tạo thành công                     ${ma_dh}
     Chuyển Trạng thái đơn hàng Lazada                       ${ma_dh}     ready_to_ship
-    Kiểm tra danh sách hóa đơn lỗi                          DHLZD_${ma_dh}     ${ma_hh_lodate_1}: chưa xác định Lô/date để tạo hóa đơn;
+    Kiểm tra danh sách hóa đơn lỗi                          HDLZD_${ma_dh}     ${ma_hh_lodate_1}: chưa xác định Lô/date để tạo hóa đơn;
     Đồng bộ lại hóa đơn lodate lỗi                          HDLZD_${ma_dh}.1     1
-    Chờ đến khi hóa đơn ra khỏi danh sách lỗi               DHLZD_${ma_dh}
+    Chờ đến khi hóa đơn ra khỏi danh sách lỗi               HDLZD_${ma_dh}
 
 [Lazada] Kiểm tra DS hóa đơn lỗi với hàng hóa imei
     [Tags]    KOL-14715    pos-api    system     dev       lazada    config
@@ -95,9 +95,9 @@ ${ten_hh_lodate_1}          tên 14714posollazada check đơn lỗi lô date
     Tạo đơn đặt hàng sàn Lazada                             ${list_sku_san_pham}          pending
 #    Chờ đến khi đơn hàng tạo thành công                     ${ma_dh}
     Chuyển Trạng thái đơn hàng Lazada                       ${ma_dh}     ready_to_ship
-    Kiểm tra danh sách hóa đơn lỗi                          DHLZD_${ma_dh}.1     ${ma_hh_imei_1}: chưa được chọn Serial/IMEI để tạo hóa đơn
+    Kiểm tra danh sách hóa đơn lỗi                          HDLZD_${ma_dh}.1     ${ma_hh_imei_1}: chưa được chọn Serial/IMEI để tạo hóa đơn
     Đồng bộ lại hóa đơn imei lỗi                            HDLZD_${ma_dh}.1
-    Chờ đến khi hóa đơn ra khỏi danh sách lỗi               DHLZD_${ma_dh}.1
+    Chờ đến khi hóa đơn ra khỏi danh sách lỗi               HDLZD_${ma_dh}.1
 
 [Lazada] Kiểm tra hóa đơn lỗi với hàng hóa không đủ tồn
     [Tags]    KOL-14716    pos-api    system     dev       lazada    config

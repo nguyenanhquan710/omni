@@ -1,6 +1,6 @@
 *** Settings ***
 Resource           ../../../../Resources/Environment_Data/Env_Product/${env}.robot
-Resource           tao_don_dat_hang_kw.robot
+Resource           Keyword/tao_don_dat_hang_kw.robot
 
 Suite Setup        Login qua API
 *** Variables ***

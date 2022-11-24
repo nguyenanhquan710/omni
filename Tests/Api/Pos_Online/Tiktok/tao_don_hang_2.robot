@@ -1,6 +1,6 @@
 *** Settings ***
 Resource           ../../../../Resources/Environment_Data/Env_Product/${env}.robot
-Resource           tao_don_dat_hang_kw.robot
+Resource           Keyword/tao_don_dat_hang_kw.robot
 
 Suite Setup        Login qua API
 *** Variables ***
@@ -44,6 +44,11 @@ ${suite_documentation}     TIKTOK     Doc link: https://citigo.atlassian.net/wik
     [Documentation]     1. Tạo đơn hàng tiktok có trạng thái  111 đồng bộ về tab chưa xử lý     2. Click button Hủy đơn.      3. Chọn lý do hủy " Lỗi định giá"     4.Nhấn xác nhận
     ...    EXPECT:    Đơn trên sàn chuyển sang tab đơn hủy
     [Tags]     KOL-8762    tiktok    system    dev   pos-api    order
+    Kiểm tra hàng hóa KV đã được tạo                                        ${ma_hh_kv}     ${ten_hh_kv}
+    Lấy thông tin cấu hình thiết lập                                        tiktok
+    Bật đồng bộ tồn                                                         tiktok       0
+    Kiểm tra và hủy liên kết hh đối với sp trên sàn                         ${list_sku_san_pham}[0]
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok                ${tiktok_shop}     ${list_sku_san_pham}[0]     ${ma_hh_kv}
     Tạo đơn đặt hàng Tiktok                                                 ${list_sku_san_pham}
     Kiểm tra đơn hàng trong DS chưa xử lý                                   ${order_id}
     Click hủy đơn đặt hàng tiktok trên tab chưa xử lý                       ${tiktok_shop}     ${tiktok_api_shop_id}    ${order_id}    seller_cancel_reason_wrong_price
@@ -53,6 +58,10 @@ ${suite_documentation}     TIKTOK     Doc link: https://citigo.atlassian.net/wik
     [Documentation]     Tạo đơn trả hàng hoàn tiền  "reverse_status_value": 1       Tại màn hình posonline tab trả hàng hoàn tiền click button từ chối
     ...    EXPECT:    Thành công : hiển thị thông báo thành công "Xác nhận Từ chối : "Xác nhận từ chối đổi trả cho đơn hàng"mã đơn hàng" thành công."
     [Tags]     KOL-11468    tiktok    system    dev   pos-api    order
+    Kiểm tra hàng hóa KV đã được tạo                                        ${ma_hh_kv}     ${ten_hh_kv}
+    Lấy thông tin cấu hình thiết lập                                        tiktok
+    Bật đồng bộ tồn                                                         tiktok       0
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok                ${tiktok_shop}     ${list_sku_san_pham}[0]     ${ma_hh_kv}
     Tạo đơn đặt hàng Tiktok                                                 ${list_sku_san_pham}
     Cập nhật đơn đặt hàng tiktok qua API                                    ${list_sku_san_pham}    ${tiktok_shop}          ${order_id}     order_status=112
     Call webhook tiktok                                                     ${order_id}             ${tiktok_shop}
@@ -67,6 +76,10 @@ ${suite_documentation}     TIKTOK     Doc link: https://citigo.atlassian.net/wik
     ...    EXPECT:    hiển thị thông báo thành công "Xác nhận Chỉ hoàn tiền : "Xác nhận chỉ hoàn tiền cho đơn hàng"mã đơn hàng" thành công"
     ...    Đơn hàng hoàn tiền thành công chuyển sang trạng thái Hoàn tiền thành công:"reverse_status_value": 50
     [Tags]     KOL-11467    tiktok    system    dev   pos-api    order
+    Kiểm tra hàng hóa KV đã được tạo                                        ${ma_hh_kv}     ${ten_hh_kv}
+    Lấy thông tin cấu hình thiết lập                                        tiktok
+    Bật đồng bộ tồn                                                         tiktok       0
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok                ${tiktok_shop}     ${list_sku_san_pham}[0]     ${ma_hh_kv}
     Tạo đơn đặt hàng Tiktok                                                 ${list_sku_san_pham}
     Cập nhật đơn đặt hàng tiktok qua API                                    ${list_sku_san_pham}    ${tiktok_shop}       ${order_id}     order_status=112
     Call webhook tiktok                                                     ${order_id}             ${tiktok_shop}

@@ -1,9 +1,9 @@
 *** Settings ***
-Resource           ../../../../Resources/Environment_Data/Env_Product/${env}.robot
-Resource           ../../../../Api/api_tiktok.robot
-Resource           ../../../../Api/Pos_Online/api_pos.robot
-Resource           ../../../../Api/Pos_Online/api_tiktok.robot
-Resource           ../../../../Api/api_lich_su_thao_tac.robot
+Resource           ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
+Resource           ../../../../../Api/api_tiktok.robot
+Resource           ../../../../../Api/Pos_Online/api_pos.robot
+Resource           ../../../../../Api/Pos_Online/api_tiktok.robot
+Resource           ../../../../../Api/api_lich_su_thao_tac.robot
 
 *** Variables ***
 ${ten_san_pham_tren_san}                      bánh bích quy - tím - Standard
