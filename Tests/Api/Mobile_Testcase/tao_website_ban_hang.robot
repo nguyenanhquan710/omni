@@ -20,6 +20,7 @@ ${kh_test_don_hang}                 kh test don hang
 ${sdt_kh_test_don_hang}             0123456789
 ${hh_test_mykiot}                   Kẹo chipchip
 ${hh_don_vi_tinh_phan_loai}         Hàng có đơn vị tính và phân loại
+${hh_co_nhieu_don_vi_tinh}          Hàng có nhiều đơn vị tính
 
 
 *** Test Cases ***
@@ -42,12 +43,13 @@ ${hh_don_vi_tinh_phan_loai}         Hàng có đơn vị tính và phân loại
 [Đồng bộ hàng hóa] Hàng có cả đơn vị tính + phân loại
     [Tags]    KOL-14983     smoke     api-mobile    free
     Tạo mới hàng hóa đơn vị tính + phân loại         ${hh_don_vi_tinh_phan_loai}      auto_test
-    Kiểm tra thông tin hàng hóa có đơn vị tính và thuộc tính trên mykiot              ${hh_don_vi_tinh_phan_loai}
+    Kiểm tra thông tin hàng hóa có đơn vị tính và thuộc tính trên mykiot              ${ten_hang_hoa}
 
 [Đồng bộ hàng hóa] Hàng hóa có nhiều đơn vị quy đổi
     [Tags]    KOL-14976     smoke     api-mobile    free
     Tạo mới hàng hóa có nhiều đơn vị tính           ${hh_co_nhieu_don_vi_tinh}        auto_test
     Kiểm tra thông tin hàng hóa có nhiều đơn vị tính trên mykiot      ${hh_co_nhieu_don_vi_tinh}
+
 *** Keywords ***
 Tạo đơn hàng trên website có thông tin khách hàng mới tạo
     [Arguments]     ${productName}      ${sdt_kh}=no
@@ -141,11 +143,14 @@ Kiểm tra nhóm hàng KV đã được tạo
     run keyword if    '${id_nhom_hang}'=='0'    Tạo nhóm hàng     ${ten_nhom_hang}
 
 Tạo mới hàng hóa đơn vị tính + phân loại
-    [Arguments]     ${ten_hang_hoa}     ${nhom_hang}
+    [Arguments]     ${ten_hang}     ${nhom_hang}
+    ${ten_hang_hoa_random}    generate random string      8     [LETTERS][NUMBERS]
+    ${ten_hang_hoa}     catenate       ${ten_hang}${ten_hang_hoa_random}
     Kiểm tra nhóm hàng KV đã được tạo       ${nhom_hang}
     ${id_hang_hoa}    Get ID hàng hóa theo tên hàng hóa    ${ten_hang_hoa}
     run keyword if     '${id_hang_hoa}'!='0'      Xóa hàng hóa trên app       ${id_hang_hoa}
     Tạo hàng hóa đơn vị tính + phân loại trên app    ${ten_hang_hoa}    ${nhom_hang}    ma_hh=auto    gia_von=1000    gia_ban=10000    ton_kho=1000
+    set test variable    ${ten_hang_hoa}     ${ten_hang_hoa}
 
 Kiểm tra thông tin hàng hóa có đơn vị tính và thuộc tính trên mykiot
     [Arguments]         ${ten_hang_hoa}
@@ -157,7 +162,7 @@ Kiểm tra thông tin hàng hóa có đơn vị tính và thuộc tính trên my
     ${thuoc_tinh_hh}   get from dictionary     ${info}     thuoc_tinh_hh_mykiot
     should be equal as strings     ${thuoc_tinh_hh}     đỏ
     ${don_vi_tinh_hh}  get from dictionary     ${info}     don_vi_tinh_hh_mykiot
-    ${don_vi_tinh_hh}     set variable if     ${don_vi_tinh_hh}     ${don_vi_tinh_hh}[1]
+    ${don_vi_tinh_hh}     set variable if     ${don_vi_tinh_hh}     ${don_vi_tinh_hh}[0]
     should be equal as strings     ${don_vi_tinh_hh}    gói
 
 Kiểm tra thông tin hàng hóa có nhiều đơn vị tính trên mykiot

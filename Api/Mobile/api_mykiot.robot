@@ -13,9 +13,7 @@ ${URI_get_product}      /v1/ko/consumer/theme/storefront/${RetailerId_Web}/${Bra
 
 *** Keywords ***
 Get thông tin hàng hóa theo tên hàng
-    [Arguments]        ${ten_hang}
-    ${ten_hang_hoa_random}    generate random string      8     [LETTERS][NUMBERS]
-    ${ten_hang_hoa}     catenate       ${ten_hang}${ten_hang_hoa_random}
+    [Arguments]        ${ten_hang_hoa}
     ${headers}    Create dictionary       Content-Type=application/json     accept=application/json, text/plain, */*
     ${body}       catenate     { "handler_id": "${handler_id} ", "text_search": "${ten_hang_hoa}", "from": 0, "size": 10 }
     log     ${body}

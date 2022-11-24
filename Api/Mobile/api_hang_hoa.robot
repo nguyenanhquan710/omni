@@ -95,6 +95,31 @@ Tạo hàng hóa đơn vị tính + phân loại trên app
     log to console     Tạo hàng hóa "${ten_hh}" có id "${id_hh}" thành công
     [Return]    ${id_hh}    ${ma_hh}    ${gia_ban}
 
+Tạo hàng hóa có nhiều đơn vị tính trên app
+    [Documentation]
+    [Arguments]    ${ten_hh}    ${nhom_hang}    ${ma_hh}=auto    ${gia_von}=1000    ${gia_ban}=10000    ${ton_kho}=1000
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${ma_hh}    run keyword if     '${ma_hh}'=='auto'     generate random string     12    [LETTERS][NUMBERS]
+    ${CategoryId}    Get ID nhóm hàng theo tên     ${nhom_hang}
+    ${gia_ban}    convert to number    ${gia_ban}
+    ${base_price_prd_unit1}      evaluate    ${gia_ban}*5
+    ${base_price_prd_unit2}      evaluate    ${gia_ban}*10
+    ${body}     set variable    {"Product": { "Reserved": 0, "Code": "", "IsFavorite": false, "MasterProductId": 0, "ProductType": 0, "OnHand": ${ton_kho}, "ProductAttributes": [], "HasVariants": false, "ConversionValue": 1, "OrderTemplate": "", "Name": "${ten_hh}", "ProductGroup": 0, "ProductUnits": [ { "Unit": "hộp", "BasePrice": ${base_price_prd_unit1}, "Code": "", "ConversionValue": 5 }, { "Unit": "thùng", "BasePrice": ${base_price_prd_unit2}, "Code": "", "ConversionValue": 10 } ], "MasterUnitId": 0, "Id": 0, "Description": "", "CategoryId": ${CategoryId}, "Unit": "cái", "IsActive": true, "AllowsSale": true, "BasePrice": ${gia_ban}, "IsDeleted": false, "IsRewardPoint": false, "Weight": 0, "Cost": ${gia_von}}}
+    log    ${body}
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    content-type=application/json; charset=utf-8
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=False       max_retries=${max_retries}
+    ${response}    post request    session1    /fp/products    data=${body}
+    log    ${response.json()}
+    Should Be Equal As Strings    ${response.status_code}    200
+    ${id_hh}    get value from json      ${response.json()}    $.Id
+    ${ma_hh}    get value from json      ${response.json()}    $.Code
+    ${id_hh}    set variable      ${id_hh}[0]
+    ${ma_hh}    set variable      ${ma_hh}[0]
+    ${id_hh}    set variable      ${id_hh}
+    ${ma_hh}    set variable      ${ma_hh}
+    log to console     Tạo hàng hóa "${ten_hh}" có id "${id_hh}" thành công
+    [Return]    ${id_hh}    ${ma_hh}    ${gia_ban}
+
 Xóa hàng hóa trên app
     [Documentation]    TRÊN APP chưa có api get id hàng hóa, nên key này chỉ dùng đc sau khi tạo hh
     [Arguments]    ${id_hh}
