@@ -42,8 +42,12 @@ ${hh_don_vi_tinh_phan_loai}         Hàng có đơn vị tính và phân loại
 [Đồng bộ hàng hóa] Hàng có cả đơn vị tính + phân loại
     [Tags]    KOL-14983     smoke     api-mobile    free
     Tạo mới hàng hóa đơn vị tính + phân loại         ${hh_don_vi_tinh_phan_loai}      auto_test
-    Kiểm tra thông tin hàng hóa trên mykiot          ${hh_don_vi_tinh_phan_loai}
+    Kiểm tra thông tin hàng hóa có đơn vị tính và thuộc tính trên mykiot              ${hh_don_vi_tinh_phan_loai}
 
+[Đồng bộ hàng hóa] Hàng hóa có nhiều đơn vị quy đổi
+    [Tags]    KOL-14976     smoke     api-mobile    free
+    Tạo mới hàng hóa có nhiều đơn vị tính           ${hh_co_nhieu_don_vi_tinh}        auto_test
+    Kiểm tra thông tin hàng hóa có nhiều đơn vị tính trên mykiot      ${hh_co_nhieu_don_vi_tinh}
 *** Keywords ***
 Tạo đơn hàng trên website có thông tin khách hàng mới tạo
     [Arguments]     ${productName}      ${sdt_kh}=no
