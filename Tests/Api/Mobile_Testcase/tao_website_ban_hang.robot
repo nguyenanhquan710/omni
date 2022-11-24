@@ -143,7 +143,7 @@ Tạo mới hàng hóa đơn vị tính + phân loại
     run keyword if     '${id_hang_hoa}'!='0'      Xóa hàng hóa trên app       ${id_hang_hoa}
     Tạo hàng hóa đơn vị tính + phân loại trên app    ${ten_hang_hoa}    ${nhom_hang}    ma_hh=auto    gia_von=1000    gia_ban=10000    ton_kho=1000
 
-Kiểm tra thông tin hàng hóa trên mykiot
+Kiểm tra thông tin hàng hóa có đơn vị tính và thuộc tính trên mykiot
     [Arguments]         ${ten_hang_hoa}
     ${info}     wait until keyword succeeds          ${retry}x    ${retry_interval}        get thông tin hàng hóa theo tên hàng      ${ten_hang_hoa}
     ${gia_ban_hh}      get from dictionary     ${info}     gia_ban_hh_mykiot
@@ -153,7 +153,12 @@ Kiểm tra thông tin hàng hóa trên mykiot
     ${thuoc_tinh_hh}   get from dictionary     ${info}     thuoc_tinh_hh_mykiot
     should be equal as strings     ${thuoc_tinh_hh}     đỏ
     ${don_vi_tinh_hh}  get from dictionary     ${info}     don_vi_tinh_hh_mykiot
+    ${don_vi_tinh_hh}     set variable if     ${don_vi_tinh_hh}     ${don_vi_tinh_hh}[1]
     should be equal as strings     ${don_vi_tinh_hh}    gói
+
+Kiểm tra thông tin hàng hóa có nhiều đơn vị tính trên mykiot
+    [Arguments]         ${ten_hang_hoa}
+    ${info}     wait until keyword succeeds          ${retry}x    ${retry_interval}        get thông tin hàng hóa theo tên hàng      ${ten_hang_hoa}
 
 
 
