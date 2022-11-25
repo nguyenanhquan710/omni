@@ -73,7 +73,6 @@ Tạo hàng hóa trên app
     [Return]    ${id_hh}    ${ma_hh}    ${gia_ban}
 
 Tạo hàng hóa đơn vị tính + phân loại trên app
-    [Documentation]
     [Arguments]    ${ten_hh}    ${nhom_hang}    ${ma_hh}=auto    ${gia_von}=1000    ${gia_ban}=10000    ${ton_kho}=1000
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
     ${ma_hh}    run keyword if     '${ma_hh}'=='auto'     generate random string     12    [LETTERS][NUMBERS]
@@ -97,7 +96,6 @@ Tạo hàng hóa đơn vị tính + phân loại trên app
     [Return]    ${id_hh}    ${ma_hh}    ${gia_ban}
 
 Tạo hàng hóa có nhiều đơn vị tính trên app
-    [Documentation]
     [Arguments]    ${ten_hh}    ${nhom_hang}    ${ma_hh}=auto    ${gia_von}=1000    ${gia_ban}=10000    ${ton_kho}=1000
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
     ${ma_hh}    run keyword if     '${ma_hh}'=='auto'     generate random string     12    [LETTERS][NUMBERS]
@@ -122,7 +120,6 @@ Tạo hàng hóa có nhiều đơn vị tính trên app
     [Return]    ${id_hh}    ${ma_hh}    ${gia_ban}
 
 Tạo hàng hóa có nhiều phân loại hàng trên app
-    [Documentation]
     [Arguments]    ${ten_hh}    ${nhom_hang}    ${ma_hh}=auto    ${gia_von}=2000    ${gia_ban}=20000    ${ton_kho}=500
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
     ${ma_hh}    run keyword if     '${ma_hh}'=='auto'     generate random string     12    [LETTERS][NUMBERS]
