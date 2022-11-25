@@ -49,6 +49,18 @@ Get ID nhóm hàng theo tên
     ${id_nhom_hang}    set variable if    ${id_nhom_hang}    ${id_nhom_hang}[0]    0
     [Return]    ${id_nhom_hang}
 
+Get ID nhóm hàng con theo tên và ID nhóm hàng cha
+    [Arguments]     ${ten_nhom_hang_cha}     ${ten_nhom_hang_con}
+    ${id_nhom_hang_cha}    Get ID nhóm hàng theo tên      ${ten_nhom_hang_cha}
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${headers}     Create Dictionary    Content-Type=application/json    Retailer=${Retailer}    Authorization=${bearer}
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    get request    session1    /fp/categories
+    log    ${response.json()}
+    Should Be Equal As Strings    ${response.status_code}    200
+    ${id_nhom_hang_con}    get value from json    ${response.json()}    $.Data[?(@.Name=='${ten_nhom_hang_con}'& @.ParentId==${id_nhom_hang_cha})].Id
+    ${id_nhom_hang_con}    set variable if    ${id_nhom_hang_con}    ${id_nhom_hang_con}[0]    0
+    [Return]    ${id_nhom_hang_con}
 
 Tạo hàng hóa trên app
     [Documentation]    nếu nhóm hàng chưa được tạo thì api NÀY sẽ FAIL
@@ -119,6 +131,27 @@ Tạo hàng hóa có nhiều đơn vị tính trên app
     log to console     Tạo hàng hóa "${ten_hh}" có id "${id_hh}" thành công
     [Return]    ${id_hh}    ${ma_hh}    ${gia_ban}
 
+Tạo hàng hóa với nhóm hàng con trên app
+    [Arguments]    ${ten_hh}    ${ten_nhom_hang_cha}     ${ten_nhom_hang_con}    ${ma_hh}=auto    ${gia_von}=60000    ${gia_ban}=85000    ${ton_kho}=120
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${ma_hh}    run keyword if     '${ma_hh}'=='auto'     generate random string     12    [LETTERS][NUMBERS]
+    ${CategoryId}    Get ID nhóm hàng con theo tên và ID nhóm hàng cha     ${ten_nhom_hang_cha}     ${ten_nhom_hang_con}
+    ${body}     set variable   {"Product": {"AllowsSale":true,"BasePrice":${gia_ban},"CategoryId":${CategoryId},"Code":"${ma_hh}","Cost":${gia_von}.0,"Description":"","HasVariants":false,"Id":0,"IsBatchExpireControl":false,"IsLotSerialControl":false,"IsMedicineProduct":false,"IsRewardPoint":true,"IsTimeType":false,"IsTopping":false,"MaxQuantity":9.99999999E8,"MinQuantity":0.0,"Name":"${ten_hh}","OnHand":${ton_kho}.0,"ProductAttributes":[],"ProductType":2,"RewardPoint":0,"TradeMarkName":"","Weight":0.0}}
+    log    ${body}
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    content-type=application/json; charset=utf-8
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    post request    session1    /fp/products    data=${body}
+    log    ${response.json()}
+    Should Be Equal As Strings    ${response.status_code}    200
+    ${id_hh}    get value from json      ${response.json()}    $.Id
+    ${ma_hh}    get value from json      ${response.json()}    $.Code
+    ${id_hh}    set variable      ${id_hh}[0]
+    ${ma_hh}    set variable      ${ma_hh}[0]
+    ${id_hh}    set variable      ${id_hh}
+    ${ma_hh}    set variable      ${ma_hh}
+    log to console     Tạo hàng hóa "${ten_hh}" có id "${id_hh}" thành công
+    [Return]    ${id_hh}    ${ma_hh}    ${gia_ban}
+
 Tạo hàng hóa có nhiều phân loại hàng trên app
     [Arguments]    ${ten_hh}    ${nhom_hang}    ${ma_hh}=auto    ${gia_von}=2000    ${gia_ban}=20000    ${ton_kho}=500
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
@@ -132,7 +165,6 @@ Tạo hàng hóa có nhiều phân loại hàng trên app
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200
     log to console     Tạo hàng hóa "${ten_hh}  thành công
-
 
 Xóa hàng hóa trên app
     [Documentation]    TRÊN APP chưa có api get id hàng hóa, nên key này chỉ dùng đc sau khi tạo hh
@@ -190,6 +222,17 @@ Tạo nhóm hàng
     [Arguments]    ${ten_nhom_hang}
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
     ${body}    Catenate    {"Category": {"Name": "${ten_nhom_hang}"}}
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=False    max_retries=${max_retries}
+    ${response}    POST REQUEST    session1    /fp/categories    data=${body}
+    log    ${response.json()}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+
+Tạo nhóm hàng có nhiều cấp
+    [Arguments]         ${id_nhom_hang_cha}     ${ten_nhom_hang_con}
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${body}    Catenate    {"Category": {"Name": "${ten_nhom_hang_con}","ParentId": "${id_nhom_hang_cha}"}}
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=False    max_retries=${max_retries}
     ${response}    POST REQUEST    session1    /fp/categories    data=${body}
