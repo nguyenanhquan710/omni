@@ -29,13 +29,18 @@ Get thông tin hàng hóa theo tên hàng
     should contain                    ${respons.text}             ${ten_hang_hoa}
     ${gia_ban}      get data from response json      ${respons.json()}      $..products[?(@.name == '${ten_hang_hoa}')].price
     ${ton_kho}      get data from response json      ${respons.json()}      $..products[?(@.name == '${ten_hang_hoa}')].on_hand
-    ${thuoc_tinh}   get data from response json      ${respons.json()}      $..products[?(@.name == '${ten_hang_hoa}')].ref_attributes..value
-    ${don_vi_tinh}  get value from json              ${respons.json()}      $..products[?(@.name == '${ten_hang_hoa}')].ref_attributes[?(@.name=='Đơn vị')].options
+    ${phan_loai_1}  get value from json      ${respons.json()}      $..products[?(@.name == '${ten_hang_hoa}')].ref_attributes[?(@.name == 'MÀU')].options
+    ${phan_loai_2}  get value from json      ${respons.json()}      $..products[?(@.name == '${ten_hang_hoa}')].ref_attributes[?(@.name == 'SIZE')].options
+    ${don_vi_tinh}  get value from json      ${respons.json()}      $..products[?(@.name == '${ten_hang_hoa}')].ref_attributes[?(@.name == 'Đơn vị')].options
+    ${anh_hh}       get value from json      ${respons.json()}      $..products[?(@.name == '${ten_hang_hoa}')].ref_attachments...url
     ${info}    Create dictionary
     ...     gia_ban_hh_mykiot=${gia_ban}
     ...     ton_kho_hh_mykiot=${ton_kho}
-    ...     thuoc_tinh_hh_mykiot=${thuoc_tinh}
+    ...     phan_loai_1_hh_mykiot=${phan_loai_1}
+    ...     phan_loai_2_hh_mykiot=${phan_loai_2}
     ...     don_vi_tinh_hh_mykiot=${don_vi_tinh}
+    ...     anh_hh_mykiot=${anh_hh}
+    [Return]    ${info}
 
 Tạo đơn hàng trên website có thông tin khách hàng mới tạo
     [Arguments]     ${productName}      ${sdt_kh}=no

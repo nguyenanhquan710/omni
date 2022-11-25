@@ -21,12 +21,32 @@ ${sdt_kh_test_don_hang}             0123456789
 ${hh_test_mykiot}                   Kẹo chipchip
 ${hh_don_vi_tinh_phan_loai}         Hàng có đơn vị tính và phân loại
 ${hh_co_nhieu_don_vi_tinh}          Hàng có nhiều đơn vị tính
+${hh_co_nhieu_phan_loai}            Hàng có nhiều phân loại
 ${ten_hh_co_anh}                    hh co anh
 ${hh_nhieu_thuoc_tinh}              hh nhieu thuoc tinh
 ${hh_don_vi_tinh}                   hàng đơn vị tính 1
 @{list_productName}                 test don hang           Kẹo chipchip
 
 *** Test Cases ***
+[Đồng bộ hàng hóa] Hàng có cả đơn vị tính + phân loại
+    [Tags]    KOL-14983     smoke     api-mobile    free
+    Tạo mới hàng hóa đơn vị tính + phân loại         ${hh_don_vi_tinh_phan_loai}      auto_test
+    Kiểm tra thông tin hàng hóa có đơn vị tính và phân loại trên mykiot             ${ten_hang_hoa}
+
+[Đồng bộ hàng hóa] Hàng hóa có nhiều đơn vị quy đổi
+    [Tags]    KOL-14976     smoke     api-mobile    free
+    Tạo mới hàng hóa có nhiều đơn vị tính           ${hh_co_nhieu_don_vi_tinh}        auto_test
+    Kiểm tra thông tin hàng hóa có nhiều đơn vị tính trên mykiot       ${ten_hang_hoa}
+
+[Đồng bộ hàng hóa] Hàng hóa có nhiều Phân loại hàng
+    [Tags]    KOL-14971     smoke     api-mobile    free
+    Tạo mới hàng hóa có nhiều phân loại             ${hh_co_nhieu_phan_loai}        auto_test
+    Kiểm tra thông tin hàng hóa có nhiều phân loại trên mykiot         ${ten_hang_hoa}
+
+[Đồng bộ hàng hóa] Hàng hóa có nhiều hình ảnh
+     #[Tags]    KOL-14945     smoke     api-mobile    free
+
+
 [Đồng bộ đơn hàng] Đơn hàng đủ thông tin Khách hàng
     [Tags]    KOL-14994     smoke     api-mobile    free
     Tạo đơn hàng và xác nhận thông tin người mua tại tab địa chỉ nhận hàng       ${hh_test_don_hang}
@@ -43,19 +63,6 @@ ${hh_don_vi_tinh}                   hàng đơn vị tính 1
 [Đồng bộ đơn hàng] Đơn hàng có nhiều hàng hóa
     [Tags]    KOL-14999     smoke     api-mobile    free
     Tạo đơn hàng có nhiều hàng hóa trên website     @{list_productName}
-
-[Đồng bộ hàng hóa] Hàng có cả đơn vị tính + phân loại
-    [Tags]    KOL-14983     smoke     api-mobile    free
-    Tạo mới hàng hóa đơn vị tính + phân loại         ${hh_don_vi_tinh_phan_loai}      auto_test
-    Kiểm tra thông tin hàng hóa có đơn vị tính và phân loại trên mykiot             ${ten_hang_hoa}
-
-[Đồng bộ hàng hóa] Hàng hóa có nhiều đơn vị quy đổi
-    [Tags]    KOL-14976     smoke     api-mobile    free
-    Tạo mới hàng hóa có nhiều đơn vị tính           ${hh_co_nhieu_don_vi_tinh}        auto_test
-    Kiểm tra thông tin hàng hóa có nhiều đơn vị tính trên mykiot       ${ten_hang_hoa}
-
-[Đồng bộ hàng hóa] Hàng hóa có nhiều Phân loại hàng
-    [Tags]    KOL-14971     smoke     api-mobile    free
 
 [Đồng bộ đơn hàng] Đơn hàng có HH có ảnh
     [Tags]    KOL-15003     smoke     api-mobile    free
@@ -118,7 +125,7 @@ Kiểm tra nhóm hàng KV đã được tạo
 Tạo mới hàng hóa đơn vị tính + phân loại
     [Arguments]     ${ten_hang}     ${nhom_hang}
     ${ten_hang_hoa_random}    generate random string      8     [LETTERS][NUMBERS]
-    ${ten_hang_hoa}     catenate       ${ten_hang}${ten_hang_hoa_random}
+    ${ten_hang_hoa}     catenate       ${ten_hang} ${ten_hang_hoa_random}
     Kiểm tra nhóm hàng KV đã được tạo       ${nhom_hang}
     ${id_hang_hoa}    Get ID hàng hóa theo tên hàng hóa    ${ten_hang_hoa}
     run keyword if     '${id_hang_hoa}'!='0'      Xóa hàng hóa trên app       ${id_hang_hoa}
@@ -128,25 +135,37 @@ Tạo mới hàng hóa đơn vị tính + phân loại
 Tạo mới hàng hóa có nhiều đơn vị tính
     [Arguments]     ${ten_hang}     ${nhom_hang}
     ${ten_hang_hoa_random}    generate random string      8     [LETTERS][NUMBERS]
-    ${ten_hang_hoa}     catenate       ${ten_hang}${ten_hang_hoa_random}
+    ${ten_hang_hoa}     catenate       ${ten_hang} ${ten_hang_hoa_random}
     Kiểm tra nhóm hàng KV đã được tạo       ${nhom_hang}
     ${id_hang_hoa}    Get ID hàng hóa theo tên hàng hóa    ${ten_hang_hoa}
     run keyword if     '${id_hang_hoa}'!='0'      Xóa hàng hóa trên app       ${id_hang_hoa}
     Tạo hàng hóa có nhiều đơn vị tính trên app       ${ten_hang_hoa}    ${nhom_hang}    ma_hh=auto    gia_von=1000    gia_ban=10000    ton_kho=1000
     set test variable    ${ten_hang_hoa}     ${ten_hang_hoa}
 
+Tạo mới hàng hóa có nhiều phân loại
+    [Arguments]     ${ten_hang}     ${nhom_hang}
+    ${ten_hang_hoa_random}    generate random string      8     [LETTERS][NUMBERS]
+    ${ten_hang_hoa}     catenate       ${ten_hang} ${ten_hang_hoa_random}
+    Kiểm tra nhóm hàng KV đã được tạo       ${nhom_hang}
+    ${id_hang_hoa}    Get ID hàng hóa theo tên hàng hóa    ${ten_hang_hoa}
+    run keyword if     '${id_hang_hoa}'!='0'      Xóa hàng hóa trên app       ${id_hang_hoa}
+    Tạo hàng hóa có nhiều phân loại hàng trên app     ${ten_hang_hoa}    ${nhom_hang}    ma_hh=auto    gia_von=2000    gia_ban=20000    ton_kho=500
+    set test variable    ${ten_hang_hoa}     ${ten_hang_hoa}
+
 Kiểm tra thông tin hàng hóa có đơn vị tính và phân loại trên mykiot
     [Arguments]         ${ten_hang_hoa}
     ${info}     wait until keyword succeeds          ${retry}x    ${retry_interval}        Get thông tin hàng hóa theo tên hàng      ${ten_hang_hoa}
-    ${gia_ban_hh}      get from dictionary     ${info}     gia_ban_hh_mykiot
+    ${gia_ban_hh}        get from dictionary    ${info}     gia_ban_hh_mykiot
     should be equal as strings     ${gia_ban_hh}       10000
-    ${ton_kho_hh}      get from dictionary     ${info}     ton_kho_hh_mykiot
+    ${ton_kho_hh}        get from dictionary    ${info}     ton_kho_hh_mykiot
     should be equal as strings     ${ton_kho_hh}       1000
-    ${thuoc_tinh_hh}   get from dictionary     ${info}     thuoc_tinh_hh_mykiot
-    should be equal as strings     ${thuoc_tinh_hh}     đỏ
-    ${don_vi_tinh_hh}  get from dictionary     ${info}     don_vi_tinh_hh_mykiot
-    ${don_vi_tinh_hh}     set variable if     ${don_vi_tinh_hh}     ${don_vi_tinh_hh}[0]
-    ${don_vi_tinh_hh}     set variable if     ${don_vi_tinh_hh}     ${don_vi_tinh_hh}[1]
+    ${phan_loai_1_hh}    get from dictionary    ${info}     phan_loai_1_hh_mykiot
+    ${phan_loai_1_hh}    set variable if        ${phan_loai_1_hh}     ${phan_loai_1_hh}[0]
+    ${phan_loai_hh}      set variable if        ${phan_loai_1_hh}     ${phan_loai_1_hh}[0]
+    should be equal as strings     ${phan_loai_hh}     đỏ
+    ${don_vi_tinh_hh}     get from dictionary   ${info}     don_vi_tinh_hh_mykiot
+    ${don_vi_tinh_hh}     set variable if       ${don_vi_tinh_hh}     ${don_vi_tinh_hh}[0]
+    ${don_vi_tinh_hh}     set variable if       ${don_vi_tinh_hh}     ${don_vi_tinh_hh}[1]
     should be equal as strings     ${don_vi_tinh_hh}    gói
 
 Kiểm tra thông tin hàng hóa có nhiều đơn vị tính trên mykiot
@@ -160,6 +179,22 @@ Kiểm tra thông tin hàng hóa có nhiều đơn vị tính trên mykiot
     should be equal as strings     ${don_vi_tinh2}    thùng
     ${don_vi_tinh3}       set variable if     ${don_vi_tinh_hh}     ${don_vi_tinh_hh}[2]
     should be equal as strings     ${don_vi_tinh3}    cái
+
+Kiểm tra thông tin hàng hóa có nhiều phân loại trên mykiot
+    [Arguments]         ${ten_hang_hoa}
+    ${info}     wait until keyword succeeds        ${retry}x    ${retry_interval}        Get thông tin hàng hóa theo tên hàng      ${ten_hang_hoa}
+    ${phan_loai_1_hh}       get from dictionary         ${info}   phan_loai_1_hh_mykiot
+    ${phan_loai_1_hh}       set variable if     ${phan_loai_1_hh}   ${phan_loai_1_hh}[0]
+    ${phan_loai_1_hh_1}     set variable if     ${phan_loai_1_hh}   ${phan_loai_1_hh}[0]
+    should be equal as strings    ${phan_loai_1_hh_1}     đỏ
+    ${phan_loai_1_hh_2}     set variable if     ${phan_loai_1_hh}   ${phan_loai_1_hh}[1]
+    should be equal as strings    ${phan_loai_1_hh_2}     xanh
+    ${phan_loai_2_hh}       get from dictionary         ${info}   phan_loai_2_hh_mykiot
+    ${phan_loai_2_hh}       set variable if     ${phan_loai_2_hh}   ${phan_loai_2_hh}[0]
+    ${phan_loai_2_hh_1}     set variable if     ${phan_loai_2_hh}   ${phan_loai_2_hh}[0]
+    should be equal as strings    ${phan_loai_2_hh_1}     M
+    ${phan_loai_2_hh_2}       set variable if     ${phan_loai_2_hh}   ${phan_loai_2_hh}[1]
+    should be equal as strings    ${phan_loai_2_hh_2}     S
 
 Tạo đơn hàng trên website và kiểm tra đồng bộ đơn hàng thành công
     [Arguments]    ${productName}      ${sdt_kh}=no

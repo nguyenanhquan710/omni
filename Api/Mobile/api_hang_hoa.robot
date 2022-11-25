@@ -11,7 +11,7 @@ Resource          ../api_access.robot
 *** Variables ***
 ${endpoint_addproductmapping}                 /fp/omnichannel/addproductmapping
 ${endpoint_mappingproducts}                   /fp/omnichannel/mappingproducts
-${endpoint_danhmuc_hh_search_product_key}    /branchs/{0}/masterproducts?format=json&Includes=ProductAttributes&IsTabVariants=true&%24inlinecount=allpages&ProductKey={1}
+${endpoint_danhmuc_hh_search_product_key}     /branchs/{0}/masterproducts?format=json&Includes=ProductAttributes&IsTabVariants=true&%24inlinecount=allpages&ProductKey={1}
 
 *** Keywords ***
 Get thông tin hàng hóa bán chạy nhất theo số thứ tự
@@ -48,6 +48,7 @@ Get ID nhóm hàng theo tên
     ${id_nhom_hang}    get value from json    ${response.json()}    $.Data[?(@.Name=='${ten_nhom_hang}')].Id
     ${id_nhom_hang}    set variable if    ${id_nhom_hang}    ${id_nhom_hang}[0]    0
     [Return]    ${id_nhom_hang}
+
 
 Tạo hàng hóa trên app
     [Documentation]    nếu nhóm hàng chưa được tạo thì api NÀY sẽ FAIL
@@ -119,6 +120,22 @@ Tạo hàng hóa có nhiều đơn vị tính trên app
     ${ma_hh}    set variable      ${ma_hh}
     log to console     Tạo hàng hóa "${ten_hh}" có id "${id_hh}" thành công
     [Return]    ${id_hh}    ${ma_hh}    ${gia_ban}
+
+Tạo hàng hóa có nhiều phân loại hàng trên app
+    [Documentation]
+    [Arguments]    ${ten_hh}    ${nhom_hang}    ${ma_hh}=auto    ${gia_von}=2000    ${gia_ban}=20000    ${ton_kho}=500
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${ma_hh}    run keyword if     '${ma_hh}'=='auto'     generate random string     12    [LETTERS][NUMBERS]
+    ${CategoryId}    Get ID nhóm hàng theo tên     ${nhom_hang}
+    ${body}     set variable   { "Products":[ { "IsRewardPoint":true, "FullName":"đỏ - S", "IsLotSerialControl":false, "MinQuantity":0, "HasVariants":false, "OnHand":${ton_kho}, "ConversionValue":1, "Cost":${gia_von}, "ProductAttributes":[ { "ProductId":0, "Name":"MÀU", "AttributeId":1001111389, "Value":"đỏ" }, { "ProductId":0, "Name":"SIZE", "AttributeId":1001111390, "Value":"S" } ], "Name":"${ten_hh}", "Id":0, "Code":"", "Description":"", "isBaseProduct":true, "BasePrice":${gia_ban}, "MasterCode":"đỏ-S", "ProductType":2, "CategoryId":${CategoryId}, "VariantCount":0, "AllowsSale":true, "Weight":0, "CategoryName":"", "MaxQuantity":999999999 }, { "MaxQuantity":999999999, "Weight":0, "Name":"${ten_hh}", "IsLotSerialControl":false, "Cost":${gia_von}, "Code":"", "MinQuantity":0, "isBaseProduct":true, "VariantCount":0, "CategoryId":${CategoryId}, "OnHand":${ton_kho}, "HasVariants":false, "BasePrice":${gia_ban}, "FullName":"đỏ - M", "Id":0, "AllowsSale":true, "ConversionValue":1, "MasterCode":"đỏ-M", "CategoryName":"", "IsRewardPoint":true, "Description":"", "ProductType":2, "ProductAttributes":[ { "ProductId":0, "Name":"MÀU", "AttributeId":1001111389, "Value":"đỏ" }, { "ProductId":0, "Name":"SIZE", "AttributeId":1001111390, "Value":"M" } ] }, { "Code":"", "isBaseProduct":true, "ProductType":2, "BasePrice":${gia_ban}, "CategoryName":"", "HasVariants":false, "Name":"${ten_hh}", "ProductAttributes":[ { "ProductId":0, "Name":"MÀU", "AttributeId":1001111389, "Value":"xanh" }, { "ProductId":0, "Name":"SIZE", "AttributeId":1001111390, "Value":"S" } ], "VariantCount":0, "IsRewardPoint":true, "ConversionValue":1, "MasterCode":"xanh-S", "MinQuantity":0, "CategoryId":${CategoryId}, "Cost":${gia_von}, "FullName":"xanh - S", "MaxQuantity":999999999, "Description":"", "Id":0, "OnHand":${ton_kho}, "AllowsSale":true, "Weight":0, "IsLotSerialControl":false }, { "FullName":"xanh - M", "Code":"", "OnHand":${ton_kho}, "AllowsSale":true, "Id":0, "HasVariants":false, "CategoryId":${CategoryId}, "CategoryName":"", "Cost":${gia_von}, "VariantCount":0, "MasterCode":"xanh-M", "Name":"${ten_hh}", "ProductType":2, "BasePrice":${gia_ban}, "ProductAttributes":[ { "ProductId":0, "Name":"MÀU", "AttributeId":1001111389, "Value":"xanh" }, { "ProductId":0, "Name":"SIZE", "AttributeId":1001111390, "Value":"M" } ], "ConversionValue":1, "MinQuantity":0, "isBaseProduct":true, "MaxQuantity":999999999, "IsRewardPoint":true, "IsLotSerialControl":false, "Weight":0, "Description":"" } ], "SessionUpload":"FC3DE5EC-8437-4B1E-82E2-159B32A4ED24" }
+    log    ${body}
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    content-type=application/json; charset=utf-8
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=False       max_retries=${max_retries}
+    ${response}    post request    session1     /fp/products/addmany   data=${body}
+    log    ${response.json()}
+    Should Be Equal As Strings    ${response.status_code}    200
+    log to console     Tạo hàng hóa "${ten_hh}  thành công
+
 
 Xóa hàng hóa trên app
     [Documentation]    TRÊN APP chưa có api get id hàng hóa, nên key này chỉ dùng đc sau khi tạo hh
