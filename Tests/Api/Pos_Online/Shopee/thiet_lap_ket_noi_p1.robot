@@ -1,5 +1,5 @@
 *** Settings ***
-Resource           ../../../../Tests/Api/Pos_Online/Shopee/Keyword/thiet_lap_ket_noi_kw.robot
+Resource           Tests/Api/Pos_Online/Shopee/Keyword/thiet_lap_ket_noi_kw.robot
 
 Suite Setup        Login qua API
 *** Variables ***

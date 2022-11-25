@@ -1,5 +1,5 @@
 *** Settings ***
-Resource           ../../../../Tests/Api/Pos_Online/Shopee/Keyword/tao_don_dat_hang_kw.robot
+Resource           tao_don_dat_hang_kw.robot
 
 Suite Setup        Get BearerToken as suite variable    admin
 *** Test Cases ***

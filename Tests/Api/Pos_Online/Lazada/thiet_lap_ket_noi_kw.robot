@@ -1,11 +1,11 @@
 *** Settings ***
-Resource           ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
-Resource           ../../../../../Api/Pos_Online/api_lazada.robot
-Resource           ../../../../../Api/Pos_Online/api_pos.robot
-Resource           ../../../../../Api/api_lazada.robot
-Resource           ../../../../../Api/api_dathang.robot
-Resource           ../../../../../Api/api_nha_cung_cap.robot
-Resource           ../../../../../Api/api_phieu_nhap_hang.robot
+Resource           ../../../../Resources/Environment_Data/Env_Product/${env}.robot
+Resource           ../../../../Api/Pos_Online/api_lazada.robot
+Resource           ../../../../Api/Pos_Online/api_pos.robot
+Resource           ../../../../Api/api_lazada.robot
+Resource           ../../../../Api/api_dathang.robot
+Resource           ../../../../Api/api_nha_cung_cap.robot
+Resource           ../../../../Api/api_phieu_nhap_hang.robot
 Library            DateTime
 
 *** Keywords ***
