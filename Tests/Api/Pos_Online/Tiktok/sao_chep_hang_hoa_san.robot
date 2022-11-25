@@ -1,5 +1,5 @@
 *** Settings ***
-Resource           Keyword/sao_chep_hang_hoa_san_keyword.robot
+Resource           sao_chep_hang_hoa_san_kw.robot
 
 Suite Setup        Login qua API
 *** Variables ***

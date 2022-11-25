@@ -1,7 +1,7 @@
 *** Settings ***
 Resource           ../../../../Resources/Environment_Data/Env_Product/${env}.robot
-Resource           Keyword/thiet_lap_ket_noi_kw.robot
-Resource           Keyword/tao_don_dat_hang_kw.robot
+Resource           thiet_lap_ket_noi_kw.robot
+Resource           tao_don_dat_hang_kw.robot
 
 Suite Setup        run keywords     Login qua API
 ...                AND              Kiểm tra hàng hóa KV đã được tạo           ${ma_sp_kv}         ${ten_san_pham_tren_kv}

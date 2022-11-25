@@ -1,9 +1,9 @@
 *** Settings ***
-Resource           ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
-Resource           ../../../../../Api/api_tiktok.robot
-Resource           ../../../../../Api/Pos_Online/api_pos.robot
-Resource           ../../../../../Api/Pos_Online/api_tiktok.robot
-Resource           ../../../../../Api/Pos_Online/api_thiet_lap_hang_hoa_tiktok.robot
+Resource           ../../../../Resources/Environment_Data/Env_Product/${env}.robot
+Resource           ../../../../Api/api_tiktok.robot
+Resource           ../../../../Api/Pos_Online/api_pos.robot
+Resource           ../../../../Api/Pos_Online/api_tiktok.robot
+Resource           ../../../../Api/Pos_Online/api_thiet_lap_hang_hoa_tiktok.robot
 
 *** Variables ***
 *** Keywords ***

@@ -1,7 +1,7 @@
 *** Settings ***
 Resource           ../../../../Resources/Environment_Data/Env_Product/${env}.robot
-Resource           Keyword/thiet_lap_ket_noi_kw.robot
-Resource           Keyword/tao_don_dat_hang_kw.robot
+Resource           thiet_lap_ket_noi_kw.robot
+Resource           tao_don_dat_hang_kw.robot
 Resource           ../../../../Api/import.robot
 
 Suite Setup        run keywords     Login qua API
