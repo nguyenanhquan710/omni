@@ -33,21 +33,25 @@ ${hh_don_vi_tinh}                   hàng đơn vị tính 1
     [Tags]    KOL-14983     smoke     api-mobile    free
     Tạo mới hàng hóa đơn vị tính + phân loại         ${hh_don_vi_tinh_phan_loai}      auto_test
     Kiểm tra thông tin hàng hóa có đơn vị tính và phân loại trên mykiot            ${ten_hang_hoa}
+    [Teardown]     run keyword and ignore error      Xóa hàng hóa trên app     ${id_hh}
 
 [Đồng bộ hàng hóa] Hàng hóa có nhiều đơn vị quy đổi
     [Tags]    KOL-14976     smoke     api-mobile    free
     Tạo mới hàng hóa có nhiều đơn vị tính           ${hh_co_nhieu_don_vi_tinh}        auto_test
     Kiểm tra thông tin hàng hóa có nhiều đơn vị tính trên mykiot       ${ten_hang_hoa}
+    [Teardown]     run keyword and ignore error      Xóa hàng hóa trên app     ${id_hh}
 
 [Đồng bộ hàng hóa] Hàng hóa có nhiều Phân loại hàng
     [Tags]    KOL-14971     smoke     api-mobile    free
     Tạo mới hàng hóa có nhiều phân loại             ${hh_co_nhieu_phan_loai}        auto_test
     Kiểm tra thông tin hàng hóa có nhiều phân loại trên mykiot         ${ten_hang_hoa}
+    [Teardown]     run keyword and ignore error      Xóa nhiều hàng hóa trên app     ${id_hh}
 
 [Đồng bộ danh mục hàng hóa] Gian hàng có nhóm cấp 1, 2, 3
      [Tags]    KOL-14927     smoke     api-mobile    free
      Tạo mới hàng hóa với nhóm hàng nhiều cấp       ${hh_nhom_hang_nhieu_cap}    auto_test     auto cấp 1
      Kiểm tra thông tin nhóm hàng nhiều cấp của hàng hóa trên mykiot     ${ten_hang_hoa}
+     [Teardown]     run keyword and ignore error      Xóa hàng hóa trên app     ${id_hh}
 
 [Đồng bộ đơn hàng] Đơn hàng đủ thông tin Khách hàng
     [Tags]    KOL-14994     smoke     api-mobile    free
@@ -136,8 +140,9 @@ Tạo mới hàng hóa đơn vị tính + phân loại
     Kiểm tra nhóm hàng KV đã được tạo       ${nhom_hang}
     ${id_hang_hoa}    Get ID hàng hóa theo tên hàng hóa    ${ten_hang_hoa}
     run keyword if     '${id_hang_hoa}'!='0'      Xóa hàng hóa trên app       ${id_hang_hoa}
-    Tạo hàng hóa đơn vị tính + phân loại trên app    ${ten_hang_hoa}    ${nhom_hang}    ma_hh=auto    gia_von=1000    gia_ban=10000    ton_kho=1000
+    ${id_hh}     Tạo hàng hóa đơn vị tính + phân loại trên app    ${ten_hang_hoa}    ${nhom_hang}    ma_hh=auto    gia_von=1000    gia_ban=10000    ton_kho=1000
     set test variable    ${ten_hang_hoa}     ${ten_hang_hoa}
+    set test variable    ${id_hh}            ${id_hh}
 
 Tạo mới hàng hóa có nhiều đơn vị tính
     [Arguments]     ${ten_hang}     ${nhom_hang}
@@ -146,8 +151,9 @@ Tạo mới hàng hóa có nhiều đơn vị tính
     Kiểm tra nhóm hàng KV đã được tạo       ${nhom_hang}
     ${id_hang_hoa}    Get ID hàng hóa theo tên hàng hóa    ${ten_hang_hoa}
     run keyword if     '${id_hang_hoa}'!='0'      Xóa hàng hóa trên app       ${id_hang_hoa}
-    Tạo hàng hóa có nhiều đơn vị tính trên app       ${ten_hang_hoa}    ${nhom_hang}    ma_hh=auto    gia_von=1000    gia_ban=10000    ton_kho=1000
+    ${id_hh}    Tạo hàng hóa có nhiều đơn vị tính trên app       ${ten_hang_hoa}    ${nhom_hang}    ma_hh=auto    gia_von=1000    gia_ban=10000    ton_kho=1000
     set test variable    ${ten_hang_hoa}     ${ten_hang_hoa}
+    set test variable    ${id_hh}            ${id_hh}
 
 Tạo mới hàng hóa có nhiều phân loại
     [Arguments]     ${ten_hang}     ${nhom_hang}
@@ -156,8 +162,9 @@ Tạo mới hàng hóa có nhiều phân loại
     Kiểm tra nhóm hàng KV đã được tạo       ${nhom_hang}
     ${id_hang_hoa}    Get ID hàng hóa theo tên hàng hóa    ${ten_hang_hoa}
     run keyword if     '${id_hang_hoa}'!='0'      Xóa hàng hóa trên app       ${id_hang_hoa}
-    Tạo hàng hóa có nhiều phân loại hàng trên app     ${ten_hang_hoa}    ${nhom_hang}    ma_hh=auto    gia_von=2000    gia_ban=20000    ton_kho=500
+    ${id_hh}    Tạo hàng hóa có nhiều phân loại hàng trên app     ${ten_hang_hoa}    ${nhom_hang}    ma_hh=auto    gia_von=2000    gia_ban=20000    ton_kho=500
     set test variable    ${ten_hang_hoa}     ${ten_hang_hoa}
+    set test variable    ${id_hh}            ${id_hh}
 
 Tạo mới hàng hóa với nhóm hàng nhiều cấp
      [Arguments]    ${ten_hang}    ${ten_nhom_hang_cha}     ${ten_nhom_hang_con}
@@ -166,8 +173,9 @@ Tạo mới hàng hóa với nhóm hàng nhiều cấp
      Kiểm tra nhóm hàng có nhiều cấp đã được tạo        ${ten_nhom_hang_cha}     ${ten_nhom_hang_con}
      ${id_hang_hoa}    Get ID hàng hóa theo tên hàng hóa    ${ten_hang_hoa}
      run keyword if     '${id_hang_hoa}'!='0'      Xóa hàng hóa trên app       ${id_hang_hoa}
-     Tạo hàng hóa với nhóm hàng con trên app   ${ten_hang_hoa}    ${ten_nhom_hang_cha}     ${ten_nhom_hang_con}   ma_hh=auto    gia_von=2000    gia_ban=20000    ton_kho=500
+     ${id_hh}    Tạo hàng hóa với nhóm hàng con trên app   ${ten_hang_hoa}    ${ten_nhom_hang_cha}     ${ten_nhom_hang_con}   ma_hh=auto    gia_von=2000    gia_ban=20000    ton_kho=500
      set test variable    ${ten_hang_hoa}     ${ten_hang_hoa}
+     set test variable    ${id_hh}            ${id_hh}
 
 Kiểm tra thông tin hàng hóa có đơn vị tính và phân loại trên mykiot
     [Arguments]         ${ten_hang_hoa}
@@ -182,8 +190,15 @@ Kiểm tra thông tin hàng hóa có đơn vị tính và phân loại trên myk
     should be equal as strings     ${phan_loai_hh}     đỏ
     ${don_vi_tinh_hh}     get from dictionary   ${info}     don_vi_tinh_hh_mykiot
     ${don_vi_tinh_hh}     set variable if       ${don_vi_tinh_hh}     ${don_vi_tinh_hh}[0]
-    ${don_vi_tinh_hh}     set variable if       ${don_vi_tinh_hh}     ${don_vi_tinh_hh}[1]
+    ${don_vi_tinh_hh}     set variable if       ${don_vi_tinh_hh}     ${don_vi_tinh_hh}[0]
     should be equal as strings     ${don_vi_tinh_hh}    gói
+
+Xóa nhiều hàng hóa trên app
+    [Arguments]    ${id_hh}
+    ${lenght}     get length    ${id_hh}
+    FOR   ${index}    IN RANGE     ${lenght}
+    Xóa hàng hóa trên app     ${id_hh}[${index}]
+    END
 
 Kiểm tra thông tin hàng hóa có nhiều đơn vị tính trên mykiot
     [Arguments]         ${ten_hang_hoa}

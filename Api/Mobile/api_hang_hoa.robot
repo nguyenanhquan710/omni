@@ -91,7 +91,7 @@ Tạo hàng hóa đơn vị tính + phân loại trên app
     ${CategoryId}    Get ID nhóm hàng theo tên     ${nhom_hang}
     ${gia_ban}    convert to number    ${gia_ban}
     ${base_price_prd_unit}      evaluate    ${gia_ban}*10
-    ${body}     set variable    { "Product": { "AllowsSale": true, "BasePrice": ${gia_ban}, "CategoryId": ${CategoryId}, "Code": "", "ConversionValue": 1, "Cost": ${gia_von}, "Description": "", "HasVariants": true, "Id": 0, "IsActive": true, "IsDeleted": false, "IsFavorite": false, "IsRewardPoint": false, "MasterProductId": 0, "MasterUnitId": 0, "Name": "${ten_hh}", "OnHand": ${ton_kho}, "OrderTemplate": "", "ProductAttributes": [ { "AttributeId": 1001111389, "Name": "MÀU", "ProductId": 0, "Value": "đỏ" } ], "ProductGroup": 0, "ProductType": 0, "ProductUnits": [ { "BasePrice": ${base_price_prd_unit}, "Code": "", "ConversionValue": 10, "Unit": "thùng" } ], "Reserved": 0, "Unit": "gói", "Weight": 0 } }
+    ${body}     set variable    { "Product": { "AllowsSale": true, "BasePrice": ${gia_ban}, "CategoryId": ${CategoryId}, "Code": "", "ConversionValue": 1, "Cost": ${gia_von}, "Description": "", "HasVariants": true, "Id": 0, "IsActive": true, "IsDeleted": false, "IsFavorite": false, "IsRewardPoint": false, "MasterProductId": 0, "MasterUnitId": 0, "Name": "${ten_hh}", "OnHand": ${ton_kho}, "OrderTemplate": "", "ProductAttributes": [ { "AttributeId": 1001111389, "Name": "MÀU", "ProductId": 0, "Value": "đỏ" } ], "ProductGroup": 0, "ProductType": 0, "Reserved": 0, "Unit": "gói", "Weight": 0 } }
     log    ${body}
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    content-type=application/json; charset=utf-8
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=False       max_retries=${max_retries}
@@ -105,7 +105,7 @@ Tạo hàng hóa đơn vị tính + phân loại trên app
     ${id_hh}    set variable      ${id_hh}
     ${ma_hh}    set variable      ${ma_hh}
     log to console     Tạo hàng hóa "${ten_hh}" có id "${id_hh}" thành công
-    [Return]    ${id_hh}    ${ma_hh}    ${gia_ban}
+    [Return]    ${id_hh}
 
 Tạo hàng hóa có nhiều đơn vị tính trên app
     [Arguments]    ${ten_hh}    ${nhom_hang}    ${ma_hh}=auto    ${gia_von}=1000    ${gia_ban}=10000    ${ton_kho}=1000
@@ -129,7 +129,7 @@ Tạo hàng hóa có nhiều đơn vị tính trên app
     ${id_hh}    set variable      ${id_hh}
     ${ma_hh}    set variable      ${ma_hh}
     log to console     Tạo hàng hóa "${ten_hh}" có id "${id_hh}" thành công
-    [Return]    ${id_hh}    ${ma_hh}    ${gia_ban}
+    [Return]    ${id_hh}
 
 Tạo hàng hóa với nhóm hàng con trên app
     [Arguments]    ${ten_hh}    ${ten_nhom_hang_cha}     ${ten_nhom_hang_con}    ${ma_hh}=auto    ${gia_von}=60000    ${gia_ban}=85000    ${ton_kho}=120
@@ -150,7 +150,7 @@ Tạo hàng hóa với nhóm hàng con trên app
     ${id_hh}    set variable      ${id_hh}
     ${ma_hh}    set variable      ${ma_hh}
     log to console     Tạo hàng hóa "${ten_hh}" có id "${id_hh}" thành công
-    [Return]    ${id_hh}    ${ma_hh}    ${gia_ban}
+    [Return]    ${id_hh}
 
 Tạo hàng hóa có nhiều phân loại hàng trên app
     [Arguments]    ${ten_hh}    ${nhom_hang}    ${ma_hh}=auto    ${gia_von}=2000    ${gia_ban}=20000    ${ton_kho}=500
@@ -164,7 +164,10 @@ Tạo hàng hóa có nhiều phân loại hàng trên app
     ${response}    post request    session1     /fp/products/addmany   data=${body}
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200
-    log to console     Tạo hàng hóa "${ten_hh}  thành công
+    ${id_hh}    get value from json      ${response.json()}    $..Id
+    ${id_hh}    set variable      ${id_hh}
+    log to console     Tạo hàng hóa "${ten_hh} thành công
+    [Return]    ${id_hh}
 
 Xóa hàng hóa trên app
     [Documentation]    TRÊN APP chưa có api get id hàng hóa, nên key này chỉ dùng đc sau khi tạo hh
@@ -178,6 +181,7 @@ Xóa hàng hóa trên app
     ${response}    convert to string    ${response.json()}
     should contain     ${response}     Xóa dữ liệu thành công
     log to console     Xóa dữ liệu thành công
+
 
 Chọn hàng hóa trên sàn TMDT để liên kết hàng hóa KV
     [Documentation]    phải kết nối sàn TMĐT trước, nếu ko api này sẽ fail (TK shopee 0374656378  KiotViet@2021 ) - addproductmapping
