@@ -19,7 +19,7 @@ Lấy thông tin hàng hóa trên danh sách liên kết với nhiều shop tikt
     ${resp1}=    get Request    lolo1    ${path}      headers=${headers}
     Log    ${resp1.text}
     Should Be Equal As Strings    ${resp1.status_code}    200
-    [Return]     ${resp1
+    [Return]     ${resp1}
 
 Lấy thông tin hàng hóa đã sao chép tại danh mục hàng hóa
     [Arguments]    ${ten_hang_hoa}
