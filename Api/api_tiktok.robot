@@ -268,7 +268,7 @@ API GET thông tin hàng hóa trên sàn tiktok
     ${get_channel_id}    Get tiktok channel id thr API              ${input_tiktok}
     ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}  accept=application/json
     ${path1}        catenate    /omnichannel/getproductbychannelid?ChannelId=${get_channel_id}&BranchId=${BRANCH_ID}&channelType=5&%24skip=0
-    ${path2}        catenate    /omnichannel/getproductbychannelid?ChannelId=${get_channel_id}&BranchId=${BRANCH_ID}&channelType=5&%24skip=0&ItemSku=${item_sku}
+    ${path2}        catenate    /omnichannel/getproductbychannelid?ChannelId=${get_channel_id}&BranchId=${BRANCH_ID}&channelType=5&%24top=10&%24skip=0&ItemSku=${item_sku}
     ${path}    set variable if     '${item_sku}'=='no'    ${path1}    ${path2}
     Create Session    API      ${CHANNEL_API}     headers=${headers}    verify=False
     ${response}=      get Request    API      ${path}
