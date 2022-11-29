@@ -80,8 +80,8 @@ ${ten_hh_kv_1}              bánh quy bơ sữa_bánh quy bơ sữa
     ...    "FullName":"${ten_hh_san_1}"    "Code":"${sku_hh_1}"         "FullName":"${ten_hh_san_2}"    "Code":"${sku_hh_2}"
 
 [Tiktok] Check sao chép các hàng phân loại từ hàng hóa đã chọn trên nhiều shop
-    [Tags]     15656
-
+#    [Tags]     15656
+    Lấy thông tin hàng hóa trên danh sách liên kết với nhiều shop tiktok
 
 
 
