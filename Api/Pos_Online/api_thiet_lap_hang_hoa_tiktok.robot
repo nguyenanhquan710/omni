@@ -13,9 +13,9 @@ Lấy thông tin hàng hóa trên danh sách liên kết với nhiều shop tikt
     [Documentation]    các hàng hóa cùng phân loại thì có cùng ParentItemId
     [Arguments]        ${so_luong}=20
     # lấy thông tin hàng hóa trang 1
-    ${path}    set variable    /omnichannel/getproductbychannelid?ChannelId=${channel_id}&BranchId=${BRANCH_ID}&channelType=5&%24top=${so_luong}&%24skip=0
+    ${path}    set variable    /omnichannel/getproductbylistchannelid?ChannelIdLst=61496&ChannelIdLst=61397&ChannelIdLst=71832&ChannelIdLst=61407&%24top=50&%24skip=0
     ${headers}    Create Dictionary     Authorization=${bearertoken}    content-type=application/json    retailer=${RETAILER_NAME}    Accept=application/json
-    Create Session    lolo1    ${CHANNEL_API}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo1    https://omni-channel-api-dev.kiotonline.shop     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    get Request    lolo1    ${path}      headers=${headers}
     Log    ${resp1.text}
     Should Be Equal As Strings    ${resp1.status_code}    200
