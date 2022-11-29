@@ -1,4 +1,6 @@
 *** Variables ***
+${retry}                        4
+${retry_interval}               25s
 ${timeout}                      10
 ${max_retries}                  10
 ${User_Name}                    0902197710
@@ -27,3 +29,5 @@ ${Endpoint_kiotonline_web_api}  https://api-man.kiotonline.com/api
 ${Web_URL}                      https://gateway.mykiot.vn/api
 ${BranchId_Web}                 23b0bd74431727a0fd13ff709118d818
 ${RetailerId_Web}               49a3ba5929c210b124701430a1d27abc
+${handler_id_search}            637d80f2b4d77077b8017d46
+${Mykiot_Id}                    1318294

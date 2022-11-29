@@ -1,8 +1,8 @@
 *** Settings ***
-Resource           ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
-Resource           ../../../../../Api/Pos_Online/api_shopee.robot
-Resource           ../../../../../Api/Pos_Online/api_pos.robot
-Resource           ../../../../../Api/api_shopee.robot
+Resource           ../../../../Resources/Environment_Data/Env_Product/${env}.robot
+Resource           ../../../../Api/Pos_Online/api_shopee.robot
+Resource           ../../../../Api/Pos_Online/api_pos.robot
+Resource           ../../../../Api/api_shopee.robot
 Library            DateTime
 
 *** Variables ***

@@ -29,8 +29,11 @@ Lấy thông tin hóa đơn tại đối tác giao hàng shopee
     [Return]     ${response}
 
 Lấy thông tin Phí cần trả đối tác giao hàng
+    [Arguments]     ${ma_hoa_don}
     ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
-    ${path}          catenate      /partnerdelivery/30094/debt?format=json&GroupCode=true&%24inlinecount=allpages&%24top=10
+    ${resp}    Lấy thông tin hóa đơn     ${ma_hoa_don}
+    ${PartnerDeliveryId}    set variable     ${resp.json()['DeliveryInfo']['DeliveryBy']}
+    ${path}          catenate      /partnerdelivery/30092/debt?format=json&GroupCode=true&%24inlinecount=allpages&%24top=10
     log    ${path}
     Create Session    API    ${API_URL}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}=     get Request    API    ${path}
