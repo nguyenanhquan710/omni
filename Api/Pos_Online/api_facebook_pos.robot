@@ -130,7 +130,7 @@ Tạo hóa đơn với thông tin khách hàng trên facebook pos
     ${page_id}          Lấy pageId trong danh sách facebook page    ${ten_page}
     ${conversation_id}  Lấy id tin nhắn đầu tiên                    ${page_id}
     ${product_id}   Get product id thr API    ${product_code}
-    ${id_nhanvien}  Get User ID by UserName     autotest
+    ${id_nhanvien}  Get User ID by UserName     Admin
     ${headers}    Create Dictionary     Authorization=${fb_pos_bearertoken}    branchid=${BRANCH_ID}    Content-type=application/json   retailer=${RETAILER_NAME}
     ${data}     set variable    {"Invoice":{"BranchId":${BRANCH_ID},"RetailerId":${fb_pos_retailer_id},"CustomerId":${id_kh},"SoldById":${id_nhanvien},"InvoiceDetails":[{"BasePrice":100000,"Price":100000,"ProductId":${product_id},"Quantity":1}],"Payments":[{"Method":"Transfer","MethodStr":"Chuyểnkhoản","Amount":100000,"AccountId":0}],"Total":100000,"Type":1,"addToAccount":"0","PayingAmount":100000,"TotalBeforeDiscount":100000,"FromFbPos":true}}
     Log    ${data}
@@ -156,7 +156,7 @@ Tạo hóa đơn từ thông tin đặt hàng trên facebook pos
     ${conversation_id}  Lấy id tin nhắn đầu tiên                    ${page_id}
     ${product_id}   Get product id thr API    ${product_code}
     ${headers}    Create Dictionary     Authorization=${fb_pos_bearertoken}    branchid=${BRANCH_ID}    Content-type=application/json   retailer=${RETAILER_NAME}
-    ${id_nhanvien}  Get User ID by UserName     autotest
+    ${id_nhanvien}  Get User ID by UserName     Admin
     ${data}     set variable    {"Invoice":{"BranchId":${BRANCH_ID},"RetailerId":${fb_pos_retailer_id},"CustomerId":${id_kh},"SoldById":${id_nhanvien}, "OrderCode": "${ma_dh}","InvoiceDetails":[{"BasePrice":100000,"Price":100000,"ProductId":${product_id},"Quantity":1}],"Payments":[{"Method":"Transfer","MethodStr":"Chuyểnkhoản","Amount":100000,"AccountId":0}],"Total":100000,"Type":1,"addToAccount":"0","PayingAmount":100000,"TotalBeforeDiscount":100000,"FromFbPos":true}}
     Log    ${data}
     ${headers}    Create Dictionary     Authorization=${fb_pos_bearertoken}    branchid=${BRANCH_ID}    Content-type=application/json   retailer=${RETAILER_NAME}
