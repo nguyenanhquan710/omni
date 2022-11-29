@@ -268,7 +268,7 @@ API GET thông tin hàng hóa trên sàn tiktok
     ${get_channel_id}    Get tiktok channel id thr API              ${input_tiktok}
     ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}  accept=application/json
     ${path1}        catenate    /omnichannel/getproductbychannelid?ChannelId=${get_channel_id}&BranchId=${BRANCH_ID}&channelType=5&%24skip=0
-    ${path2}        catenate    /omnichannel/getproductbychannelid?ChannelId=${get_channel_id}&BranchId=${BRANCH_ID}&channelType=5&%24skip=0&ItemSku=${item_sku}
+    ${path2}        catenate    /omnichannel/getproductbychannelid?ChannelId=${get_channel_id}&BranchId=${BRANCH_ID}&channelType=5&%24top=10&%24skip=0&ItemSku=${item_sku}
     ${path}    set variable if     '${item_sku}'=='no'    ${path1}    ${path2}
     Create Session    API      ${CHANNEL_API}     headers=${headers}    verify=False
     ${response}=      get Request    API      ${path}
@@ -475,7 +475,8 @@ Call webhook tiktok
 Tạo - sửa đơn trả hàng hoàn tiền tiktok
     [Arguments]    ${order_id}    ${reverse_status_value}      ${input_tiktok}=${tiktok_shop}
     ${time_stam}    get timestamp
-    ${data_str}    set variable    { "currency": "IDR", "order_id": ${order_id}, "refund_total": "5000", "return_item_list": [ { "product_images": "", "return_product_id": "", "return_product_name": "", "return_quantity": "", "seller_sku": "", "sku_id": "", "sku_name": "" } ], "return_reason": "Package wasn't received", "return_tracking_id": "E0h1y0j4l1F8G3U6X7p8", "reverse_order_id": "", "reverse_record_list": [ { "additional_image_list": "", "additional_message": "I want to return", "description": "", "reason_text": "Package wasn't received", "update_time": ${time_stam} } ], "reverse_request_time": ${time_stam}, "reverse_status_value": ${reverse_status_value}, "reverse_type": 2, "reverse_update_time": ${time_stam} }
+    ${reverse_request_time}    set variable    1269265858
+    ${data_str}    set variable    { "currency": "IDR", "order_id": ${order_id}, "refund_total": "5000", "return_item_list": [ { "product_images": "", "return_product_id": "", "return_product_name": "", "return_quantity": "", "seller_sku": "", "sku_id": "", "sku_name": "" } ], "return_reason": "Package wasn't received", "return_tracking_id": "E0h1y0j4l1F8G3U6X7p8", "reverse_order_id": "", "reverse_record_list": [ { "additional_image_list": "", "additional_message": "I want to return", "description": "", "reason_text": "Package wasn't received", "update_time": ${time_stam} } ], "reverse_request_time": ${reverse_request_time} , "reverse_status_value": ${reverse_status_value}, "reverse_type": 2, "reverse_update_time": ${time_stam} }
     log     ${data_str}
     ${get_tiktok_identitykey_id}         Get tiktok identitykey id thr API       ${input_tiktok}
     ${headers}     Create dictionary      kv-shop-id=${get_tiktok_identitykey_id}         Authorization=${bearertoken}      Authorization=${bearertoken}    content-type=application/json;charset=UTF-8    verify=False
