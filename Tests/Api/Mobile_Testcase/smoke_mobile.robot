@@ -10,9 +10,14 @@ Resource      ../../../Api/Mobile/api_don_hang.robot
 Resource      ../../../Api/Mobile/api_man_hinh_tong_quan.robot
 Resource      ../../../Api/Mobile/api_thiet_lap_gian_hang.robot
 Resource      ../../../Api/Mobile/api_thu_chi.robot
+Resource      ../../../Api/Mobile/api_dang_ky.robot
 Resource      ../../../Common/Lib/common_keywords.robot
 
 *** Test Cases ***
+Đăng ký gian hàng mới
+    [Tags]    smoke    api-mobile    free    dang-ky      register
+    API đăng ký
+
 Tạo hàng hóa khi chọn nhập validate tên hàng hóa và nhóm hàng
     [Tags]    KOL-5517      smoke    api-mobile    free
     ${ten_hh}    generate random string      4    [NUMBERS]abcdef

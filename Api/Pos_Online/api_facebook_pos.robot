@@ -53,7 +53,7 @@ Kiểm tra chi tiết bình luận fbpos
     [Arguments]    ${ten_page}
     ${page_id}          Lấy pageId trong danh sách facebook page    ${ten_page}
     ${conversation_id}  Lấy id bình luận đầu tiên                   ${page_id}
-    Lấy nội dung chat trong cuộc hội thoại                          ${page_id}  ${conversation_id}
+    Lấy nội dung chat trong bình luận                               ${page_id}  ${conversation_id}
 
 Lấy id tin nhắn đầu tiên
     [Arguments]    ${page_id}
@@ -83,6 +83,15 @@ Lấy nội dung chat trong cuộc hội thoại
     ${headers}    Create Dictionary     Authorization=${fb_pos_bearertoken}    branchid=${BRANCH_ID}
     Create Session    lolo1    ${fb_pos_api_endpoint}   verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Get Request    lolo1    /conversation/detail?pageid=${page_id}&conversationid=${conversation_id}&type=messenger&limit=10    headers=${headers}
+    Log    ${resp.text}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    [Return]    ${resp}
+
+Lấy nội dung chat trong bình luận
+    [Arguments]    ${page_id}   ${conversation_id}
+    ${headers}    Create Dictionary     Authorization=${fb_pos_bearertoken}    branchid=${BRANCH_ID}
+    Create Session    lolo1    ${fb_pos_api_endpoint}   verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    Get Request    lolo1    /conversation/detail?pageid=${page_id}&conversationid=${conversation_id}&type=feed&limit=10    headers=${headers}
     Log    ${resp.text}
     Should Be Equal As Strings    ${resp.status_code}    200
     [Return]    ${resp}
