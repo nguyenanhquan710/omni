@@ -13,7 +13,9 @@ Resource      ../../../Api/Mobile/api_thiet_lap_gian_hang.robot
 Resource      ../../../Api/Mobile/api_thu_chi.robot
 Resource      ../../../Common/Lib/common_keywords.robot
 Resource      ../../../Api/api_thietlap.robot
+Resource      ../../../Api/Mobile/api_shopee.robot
 
+Test Setup     Set bearer token cho testcase mobile
 *** Variables ***
 ${hh_test_don_hang}                 test don hang
 ${kh_test_don_hang}                 kh test don hang
@@ -24,6 +26,7 @@ ${hh_nhieu_thuoc_tinh}              hh nhieu thuoc tinh
 ${hh_don_vi_tinh}                   hàng đơn vị tính 1
 @{list_productName}                 test don hang           Kẹo chipchip
 *** Test Cases ***
+<<<<<<< HEAD
 [Tab xử lý đơn - Chưa xử lý - đơn đặt hàng kv - khách kv - tiền mặt/ck(có giao hàng) - trả đủ/thừa - thanh toán
     [Tags]    KOL-15302      api-mobile     smoke        free
     Kiểm tra hàng hóa KV đã được tạo                   ${hh_test_don_hang}       auto_test
@@ -42,3 +45,15 @@ Kiểm tra nhóm hàng KV đã được tạo
     [Arguments]    ${ten_nhom_hang}
     ${id_nhom_hang}    Get ID nhóm hàng theo tên    ${ten_nhom_hang}
     run keyword if    '${id_nhom_hang}'=='0'    Tạo nhóm hàng     ${ten_nhom_hang}
+=======
+BDHDJDJD
+#    Mapping hàng hóa 1 -1 sàn shopee     ${shopee_shop}     aaaaa    SP000369
+    Lấy thông tin hàng hóa KV có mapping với hàng hóa sàn    SP000369
+
+
+*** Keywords ***
+Set bearer token cho testcase mobile
+    ${bearer}    get bearer token from app     ${Retailer}     ${User_Name}     ${pass_word}
+    set test variable    ${bearer}     ${bearer}
+
+>>>>>>> develop

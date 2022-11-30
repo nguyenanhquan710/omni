@@ -2,7 +2,9 @@
 Resource           ../../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource           ../../../Api/Pos_Online/api_facebook_pos.robot
 
-Suite Setup        Get BearerToken as suite variable    admin
+Suite Setup        Run keywords     Get BearerToken as suite variable    admin
+...                AND
+...                Kiểm tra hàng hóa KV đã được tạo      ${product_code_fbpos}    ${product_code_fbpos}
 
 *** Variables ***
 ${page_fb_1}                Page này Hồng tạo để đi comment dạo
