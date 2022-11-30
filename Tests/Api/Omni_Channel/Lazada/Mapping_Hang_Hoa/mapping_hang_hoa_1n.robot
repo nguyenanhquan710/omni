@@ -103,7 +103,7 @@ Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết
     [Documentation]     Cho phép check case trùng SKU và ko trùng SKU
     [Arguments]    ${sku_sp_san}    ${ma_hh_KV}
     ${resp}    API GET thông tin hàng hóa trên sàn Lazada            ${lazada_shop}        ${sku_sp_san}
-    wait until keyword succeeds    3x   5s      should contain       ${resp.text}         KvProductSku":"${ma_hh_kv}"
+    wait until keyword succeeds    5x   15s      should contain       ${resp.text}         KvProductSku":"${ma_hh_kv}"
 
 Kiểm tra hh KV đã bị xóa với hàng trên sàn tại danh sách hàng liên kết
     [Arguments]    ${ma_sku_hh_san}    ${ma_hh_kv}
