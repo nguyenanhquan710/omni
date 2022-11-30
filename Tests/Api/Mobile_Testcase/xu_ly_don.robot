@@ -24,5 +24,21 @@ ${hh_nhieu_thuoc_tinh}              hh nhieu thuoc tinh
 ${hh_don_vi_tinh}                   hàng đơn vị tính 1
 @{list_productName}                 test don hang           Kẹo chipchip
 *** Test Cases ***
+[Tab xử lý đơn - Chưa xử lý - đơn đặt hàng kv - khách kv - tiền mặt/ck(có giao hàng) - trả đủ/thừa - thanh toán
+    [Tags]    KOL-15302      api-mobile     smoke        free
+    Kiểm tra hàng hóa KV đã được tạo                   ${hh_test_don_hang}       auto_test
+    Kiểm tra khách hàng KV đã tồn tại                  ${sdt_kh_test_don_hang}
+    Get ID hàng hóa theo tên hàng hóa                  ${hh_test_don_hang}
+    Tạo đơn đặt hàng theo id hàng hóa                  ${id_hang_hoa}
 
 *** Keywords ***
+Kiểm tra hàng hóa KV đã được tạo
+    [Arguments]     ${ten_hang_hoa}    ${nhom_hang}
+    Kiểm tra nhóm hàng KV đã được tạo       ${nhom_hang}
+    ${id_hang_hoa}    Get ID hàng hóa theo tên hàng hóa    ${ten_hang_hoa}
+    run keyword if    '${id_hang_hoa}'=='0'    Tạo hàng hóa trên app    ${ten_hang_hoa}    ${nhom_hang}
+
+Kiểm tra nhóm hàng KV đã được tạo
+    [Arguments]    ${ten_nhom_hang}
+    ${id_nhom_hang}    Get ID nhóm hàng theo tên    ${ten_nhom_hang}
+    run keyword if    '${id_nhom_hang}'=='0'    Tạo nhóm hàng     ${ten_nhom_hang}

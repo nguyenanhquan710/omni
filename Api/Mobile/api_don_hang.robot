@@ -490,6 +490,7 @@ Tạo đơn đặt hàng theo id hàng hóa
     log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
 
 Tạo đơn đặt hàng theo id hàng hóa khi vượt tồn kho
     [Arguments]    ${product_id}
