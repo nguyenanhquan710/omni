@@ -27,8 +27,8 @@ ${hh_don_vi_tinh}                   hàng đơn vị tính 1
 @{list_productName}                 test don hang           Kẹo chipchip
 *** Test Cases ***
 BDHDJDJD
-#    Mapping hàng hóa 1 -1 sàn shopee     ${shopee_shop}     aaaaa    SP000369
-    Lấy thông tin hàng hóa KV có mapping với hàng hóa sàn    SP000369
+    Mapping hàng hóa 1 -1 sàn shopee     ${shopee_shop}     AAAAAAAAAB    SP000369
+    Xóa maping hàng hóa 1-1 bằng sản phẩm KV    SP000369
 
 
 *** Keywords ***

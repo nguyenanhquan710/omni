@@ -1,11 +1,11 @@
 *** Settings ***
-Resource      ../../../../Resources/Environment_Data/Env_Product/${env}.robot
-Resource      ../../../../Api/Mobile/api_hang_hoa.robot
-Resource      ../../../../Api/Mobile/api_dang_nhap.robot
-Resource      ../../../../Api/Mobile/api_don_hang.robot
-Resource      ../../../../Api/Mobile/api_nhap_hang.robot
-Resource      ../../../../Api/Mobile/api_nha_cung_cap.robot
-Resource      ../../../../Common/Lib/common_keywords.robot
+Resource      ../../../Resources/Environment_Data/Env_Product/${env}.robot
+Resource      ../../../Api/Mobile/api_hang_hoa.robot
+Resource      ../../../Api/Mobile/api_dang_nhap.robot
+Resource      ../../../Api/Mobile/api_don_hang.robot
+Resource      ../../../Api/Mobile/api_nhap_hang.robot
+Resource      ../../../Api/Mobile/api_nha_cung_cap.robot
+Resource      ../../../Common/Lib/common_keywords.robot
 *** Variables ***
 ${hh_kv_2}              Kẹo chipchip
 ${hh_kv_1}              hàng đơn vị tính 1
