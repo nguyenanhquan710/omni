@@ -45,15 +45,13 @@ Kiểm tra nhóm hàng KV đã được tạo
     [Arguments]    ${ten_nhom_hang}
     ${id_nhom_hang}    Get ID nhóm hàng theo tên    ${ten_nhom_hang}
     run keyword if    '${id_nhom_hang}'=='0'    Tạo nhóm hàng     ${ten_nhom_hang}
-=======
-BDHDJDJD
-#    Mapping hàng hóa 1 -1 sàn shopee     ${shopee_shop}     aaaaa    SP000369
-    Lấy thông tin hàng hóa KV có mapping với hàng hóa sàn    SP000369
 
+Kiểm tra khách hàng KV đã tồn tại
+    [Arguments]    ${sdt_kh}      ${ten_kh}=kh test don hang
+    ${check}    ${cus_id}   run keyword and ignore error     Get ID Khách hàng theo số điện thoại Kh     ${sdt_kh}
+    set test variable    ${cus_id}      ${cus_id}[0]
+    run keyword if    '${check}'=='False'    Tạo khách hàng       ${ten_kh}        ${sdt_kh}
 
-*** Keywords ***
 Set bearer token cho testcase mobile
     ${bearer}    get bearer token from app     ${Retailer}     ${User_Name}     ${pass_word}
     set test variable    ${bearer}     ${bearer}
-
->>>>>>> develop
