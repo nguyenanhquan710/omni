@@ -26,13 +26,19 @@ Nhập 'Mật khẩu'
     Wait until page finish loading
     wait until element is visible    ${label_tong_quan}        30s
     Wait until page finish loading
-    Tắt quảng cáo
+#    Tắt quảng cáo
 
 Tắt quảng cáo
     run keyword and ignore error    wait element and click     ${button_xem_ngay}
     Wait until page finish loading
     ${check}    ${none}    run keyword and ignore error      wait element and click      ${popup_quang_cao}     20s
     run keyword if      '${check}'=='PASS'    execute javascript click on element by xpath     ${button_close_qc}
+    Wait until page finish loading
+
+Tắt quảng cáo FB
+    wait until element is visible    ${pupup_Facebook}
+    ${check}    ${none}    run keyword and ignore error      wait element and click     ${pupup_Facebook}      20s
+    run keyword if      '${check}'=='PASS'    execute javascript click on element by xpath    ${button_close_FB}
     Wait until page finish loading
 
 Click đăng xuất tài khoản
@@ -51,3 +57,5 @@ ${button_nguoi_dung}                 //*[@id="mainHeader"]//a[@class="dpib userN
 ${button_dang_xuat}                  (//a[@ng-click="logout()"])[1]
 ${popup_quang_cao}                   //label[text()=' Không hiển thị lần sau']
 ${button_close_qc}                   //span[@class='vodal-close']
+${pupup_Facebook}                    //div[text()='Nhấn để mở danh sách hội thoại từ Facebook fanpage']
+${button_close_FB}                   //a[@class='introjs-button introjs-nextbutton introjs-donebutton']

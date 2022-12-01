@@ -1,6 +1,6 @@
 *** Settings ***
 Resource           sao_chep_hang_hoa_san_kw.robot
-
+Resource    ../../../../Web/KiotViet/dang_nhap.robot
 Suite Setup        Login qua API
 *** Variables ***
 ${sku_hh_trung_sku}         SP9934429747
@@ -8,6 +8,7 @@ ${parent_item_id_1}         1729545627992426733
 ${sku_hh_san}               100000
 ${sku_hh_san_2}             15663tiktokCOPYhh
 ${ten_hh_kv_1}              bánh quy bơ sữa_bánh quy bơ sữa
+${link_lien_ket_kenh_ban}   ${web_url}/posonline/#/setting/connection/list
 *** Test Cases ***
 [Tiktok] Check sao chép nhiều hàng hóa Trùng SKU trên 1 shop
     [Tags]     KOL-15653     pos-api    system     dev       tiktok    copyproduct
@@ -79,8 +80,29 @@ ${ten_hh_kv_1}              bánh quy bơ sữa_bánh quy bơ sữa
     Kiểm tra hàng hóa đã sao tại danh mục hàng hóa          ${ten_hh_kv_1}      "FullName":"${ten_hh_san_0}"     "Code":"${sku_hh_0}"
     ...    "FullName":"${ten_hh_san_1}"    "Code":"${sku_hh_1}"         "FullName":"${ten_hh_san_2}"    "Code":"${sku_hh_2}"
 
-[Tiktok] Check sao chép các hàng phân loại từ hàng hóa đã chọn trên nhiều shop
-    [Tags]     15656
+[Tiktok] Check sao chép tất cả trên 1 shop
+    [Tags]     15654    pos-api    system     dev       tiktok    copyproduct
+    Xóa tất cả hàng hóa đã sao chép trên 1 shop                     Dancer
+    Sao chép tất cả hàng hóa trên 1 shop                            Dancer
+    Kiểm tra hàng hóa đã sao chép đúng                              Dancer
+    [Teardown]     Xóa tất cả hàng hóa đã sao chép trên 1 shop      Dancer
+
+[Tiktok] Check case sao chép tất cả /1 shop sau đó bật thiết lập auto mapping khi trùng SKU
+    [Tags]    1111    #KOL-15659
+    Đăng nhập quản lý trên Kiotviet                         ${web_url}       ${account}      ${password}
+    Go to                                                   ${link_lien_ket_kenh_ban}
+    Tắt quảng cáo FB
+    Xóa tất cả hàng hóa đã sao chép trên 1 shop             Dancer
+    Sao chép tất cả hàng hóa trên 1 shop                    Dancer
+    Kiểm tra hàng hóa trước khi bật thiết lập tự động mapping       J001
+    Đi đến màn hình thiết lập channel
+    Thiết lập cửa hàng
+    Kiểm tra hàng hóa sau khi bật thiết lập tự động mapping             J001
+    [Teardown]     run keywords    close all browsers      AND    Xóa tất cả hàng hóa đã sao chép trên 1 shop             Dancer
+
+
+
+
 
 
 
