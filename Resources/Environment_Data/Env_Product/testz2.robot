@@ -64,7 +64,7 @@ ${LATESTBRANCH}             LatestBranch_1139555_1310980
 ${URL}                      https://testz2.kiotviet.vn
 ${USER_ADMIN}               admin
 ${USER_ND}                  admin
-${USER_PASSWORD}            123456
+${USER_PASSWORD}            123
 ${RETAILER_NAME}            testz2
 ${SALE_API_URL}             https://sale.kiotapi.com/api
 ${PROMO_API}                https://kvpos.com:3209/api
