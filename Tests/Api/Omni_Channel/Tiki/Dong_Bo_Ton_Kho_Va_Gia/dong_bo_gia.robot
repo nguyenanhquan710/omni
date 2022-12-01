@@ -133,6 +133,8 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
     Lấy id hàng hóa trên KV                                 ${ma_sp_kv}
     Thêm mới hàng hóa vào bảng giá qua API                  ${pricebook_id}       ${id_sp_KV}
     Mapping hàng hóa trên sàn                               ${ma_sku_tiki}        ${ma_sp_kv}
+    Thay đổi giá bán của hàng hóa trong bảng giá            AutoPricebook         ${ma_sp_kv}
+    Kiểm tra đồng bộ giá trên Tiki thông qua API            ${id_sp_tiki}
     Lấy thông tin cấu hình thiết lập                        tiki
     Tắt đồng bộ giá                                         tiki
     Lấy giá của hàng hóa trên sàn tmdt                      ${id_sp_tiki}

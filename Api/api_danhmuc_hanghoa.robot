@@ -2554,7 +2554,7 @@ Kiểm tra hàng hóa imei KV đã được tạo
     run keyword if    '${get_pr_id}'=='0'    Add imei product thr API    ${ma_hh}    ${ten_hh}    ${nhom_hh}    ${gia_ban}
     ${ton_kho}    Lấy thông tin tồn kho hh KV qua API      ${ma_hh}
     ${ton_kho}    convert to number      ${ton_kho}
-    run keyword if     ${ton_kho}<50     Tạo Imei ngẫu nhiên cho Hàng hoá Imei qua API       ${ma_hh}      70
+    run keyword if     ${ton_kho}<50     Tạo Imei ngẫu nhiên cho Hàng hoá Imei qua API       ${ma_hh}      80
 
 Get list master product from product code
     [Arguments]   ${list_pr}

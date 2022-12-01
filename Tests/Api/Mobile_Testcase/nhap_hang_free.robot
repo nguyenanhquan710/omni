@@ -1,5 +1,5 @@
 *** Settings ***
-Resource      ../../../Tests/Api/Mobile_Testcase/Keyword/nhap_hang_keyword.robot
+Resource       nhap_hang_keyword.robot
 *** Variables ***
 
 *** Test Cases ***

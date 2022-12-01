@@ -373,9 +373,11 @@ Get item id in Lazada by product SKU code thr API
     ${get_channel_id}     Get lazada channel id thr API        ${input_shop_lazada}
     ${endpoint_product_lzd}      StringFormat.Format String     ${endpoint_product_lazada}    ${get_channel_id}   ${BRANCH_ID}
     ${get_resp}   Get Request and return body    ${endpoint_product_lzd}    URL=${CHANNEL_API}
-    ${jsonpath_item_id}   Set Variable    $..Data[?(@.Sku=='${input_SKU_lzd_product}')].ItemId
-    ${get_item_id}      Get data from response json    ${get_resp}    ${jsonpath_item_id}
-    Return From Keyword   ${get_item_id}
+    ${jsonpath_item_id}          Set Variable    $..Data[?(@.ItemSku=='${input_SKU_lzd_product}')].ItemId
+    ${jsonpath_parent_item_id}   Set Variable    $..Data[?(@.ItemSku=='${input_SKU_lzd_product}')].ParentItemId
+    ${get_item_id}              Get data from response json    ${get_resp}    ${jsonpath_item_id}
+    ${get_parent_item_id}       Get data from response json    ${get_resp}    ${jsonpath_parent_item_id}
+    Return From Keyword   ${get_item_id}    ${get_parent_item_id}
 
 Get item sku lazada by kv product sku
     [Arguments]     ${input_shop_lazada}    ${input_ma_hh}

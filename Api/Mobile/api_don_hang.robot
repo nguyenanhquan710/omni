@@ -20,6 +20,33 @@ ${endpoint_payments}                            /fp/payments
 ${endpoint_kiotapi_orders_tabdagiao}            /orders?canceledTabFilter=to-cancel&limit=20&page=1&platform=KvOrder%2CShopeeOrder&sortBy=UpdatedAt&sortDirection=desc&tab=shipped
 
 *** Keywords ***
+Click hủy đơn hàng shopee tại tab chưa xử lý
+    [Arguments]    ${ma_Don_hang}    ${cancelReason}=OUT_OF_STOCK    # hết hàng ${cancelReason}=OUT_OF_STOCK, Khu vực không thể giao hàng ${cancelReason}=UNDELIVERABLE_AREA
+    #https://pos-order-service-dev.kiotonline.shop/orders/KOL1669862099359/cancel
+    ${resp}    Tìm kiếm đơn hàng tại tab Chưa xử lý     ${ma_don_hang}
+    ${order_id}    set variable     ${resp.json()['OrderId']}
+    ${item_id}    set variable     ${resp.json()['Items'][0]['item_id']}
+    ${path}    set variable     /orders/${ma_don_hang}/cancel
+    ${body}    set variable     { "cancelReason": "${cancelReason}", "itemId": ${item_id}, "orderId": "${order_id}", "platform": "ShopeeOrder", "shopId": ${shopee_api_shop_id}, "variationId": 0 }
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    Content-Type=application/json; charset=utf-8
+    Create Session    session1    ${endpoint_kvpos_oders}    headers=${headers}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    get request     session1    ${path}   # data=${body}
+    log    ${response.text}
+    should contain     ${response.text}     ${ma_don_hang}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
+Tìm kiếm đơn hàng tại tab Chưa xử lý
+    [Arguments]    ${ma_don_hang}
+    ${path}    set variable     /orders/${ma_don_hang}?tab=unprocessed
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    Content-Type=application/json; charset=utf-8
+    Create Session    session1    ${endpoint_kvpos_oders}    headers=${headers}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    get request     session1    ${path}   # data=${body}
+    log    ${response.text}
+    should contain     ${response.text}     ${ma_don_hang}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
 Update lại số lượng sản phẩm, Bật giao hàng và click Hoàn thành đơn tại tab chưa xử lý
     [Arguments]    ${sdt_kh}    ${ma_don_hang}    ${id_don_hang}    ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}     ${so_luong_mua}
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}

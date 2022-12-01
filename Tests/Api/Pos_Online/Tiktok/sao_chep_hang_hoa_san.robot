@@ -102,11 +102,3 @@ ${link_lien_ket_kenh_ban}   ${web_url}/posonline/#/setting/connection/list
 
 
 
-
-
-
-
-
-
-
-
