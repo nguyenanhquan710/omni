@@ -8,7 +8,7 @@ ${max_retries}              3
 
 #KV
 ${account}                  admin
-${password}                 123456
+${password}                 123
 
 #Shopee Shop
 ${ban_hang_shopee}          https://banhang.shopee.vn/
