@@ -64,27 +64,29 @@ ${ma_sp_kv_3}         automapping1nlazada
 
 [Lazada] Kiểm tra hủy bỏ liên kết 1-n khi bật "Xóa liên kết hàng hóa nếu mã hàng thay đổi" bằng cách Update mã hàng hóa ở KV
     [Tags]    KOL-15416  lazada    system   live    dev   api    mapping
-    Xóa mapping hàng hóa trên kiotviet                                      ${ma_sku_lazada_2}
-    Kiểm tra hàng hóa KV đã được tạo                                        automappinglzd          automappinglzd
     Lấy thông tin cấu hình thiết lập                                        lazada
-    Tùy chỉnh đồng bộ mapping hàng hóa                                      lazada                  auto_mapping_product=${True}
-    Thay đổi mã hàng hóa                                                    automappinglzd          ${ma_sku_lazada_2}
+    Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi                lazada                  auto_delete_mapping_product=${True}
+    Kiểm tra hàng hóa KV đã được tạo                                        ${ma_sku_lazada_2}      ${ma_sku_lazada_2}
+    Mapping hàng hóa trên sàn Lazada với sản phẩm KV                        ${ma_sku_lazada_2}      ${ma_sku_lazada_2}
+    Thay đổi mã hàng hóa                                                    ${ma_sku_lazada_2}      maskulzd15416
     Kiểm tra hàng hóa chưa mapping                                          ${ma_sku_lazada_2}
     Kiểm tra hàng hóa chưa liên kết ở DMHH                                  ${ma_sku_lazada_2}
-    [Teardown]     run keyword and ignore error   Delete product thr api    automappinglzd
+    [Teardown]     Run keywords     run keyword and ignore error            Delete product thr api  maskulzd15416
+    ...            AND              Lấy thông tin cấu hình thiết lập        lazada
+    ...            AND              Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi        lazada              auto_mapping_product=${False}
 
 [Lazada] Kiểm tra mapping 1-n khi Bật "Tự động liên kết các mặt hàng, nếu trùng Mã hàng - SKU" bằng cách update mã hàng ở KV trùng sku trên sàn
     [Tags]    KOL-15415  lazada    system   live    dev   api    mapping
     Xóa mapping hàng hóa trên kiotviet                                      ${ma_sku_lazada_2}
     Xóa mapping hàng hóa trên kiotviet                                      ${ma_sku_lazada_3}
     Kiểm tra hàng hóa KV đã được tạo                                        ${ma_sp_kv_3}           ${ten_sp_kv_3}
+    Mapping hàng hóa trên sàn Lazada với sản phẩm KV                        ${ma_sku_lazada_2}      ${ma_sp_kv_3}
     Lấy thông tin cấu hình thiết lập                                        lazada
     Tùy chỉnh đồng bộ mapping hàng hóa                                      lazada                  auto_mapping_product=${True}
     Lấy thông tin cấu hình thiết lập                                        lazada
     Bật đồng bộ tồn                                                         lazada
     Lấy thông tin cấu hình thiết lập                                        lazada
-    Bật đồng bộ giá                                                         lazada
-    Mapping hàng hóa trên sàn Lazada với sản phẩm KV                        ${ma_sku_lazada_2}      ${ma_sp_kv_3}
+    Bật đồng bộ giá                                                         lazada      0
     Thay đổi mã hàng hóa                                                    ${ma_sp_kv_3}           ${ma_sku_lazada_3}
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết          ${ma_sku_lazada_2}      ${ma_sku_lazada_3}
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết          ${ma_sku_lazada_3}      ${ma_sku_lazada_3}
@@ -93,17 +95,65 @@ ${ma_sp_kv_3}         automapping1nlazada
     Kiểm tra tồn được phân phối tương ứng                                   ${ma_sku_lazada_2}      ${ma_sku_lazada_3}
     Kiểm tra đồng bộ giá trên Lazada thông qua API                          ${ma_sku_lazada_2}
     Kiểm tra đồng bộ giá trên Lazada thông qua API                          ${ma_sku_lazada_3}
-    [Teardown]     run keyword and ignore error   Delete product thr api    ${ma_sku_lazada_3}
+    [Teardown]     Run keywords     run keyword and ignore error            Delete product thr api  ${ma_sku_lazada_3}
+    ...            AND              Lấy thông tin cấu hình thiết lập        lazada
+    ...            AND              Tùy chỉnh đồng bộ mapping hàng hóa      lazada                  auto_mapping_product=${False}
 
-[Lazada] Kiểm tra mapping 1-n khi Bật "Tự động liên kết các mặt hàng, nếu trùng Mã hàng - SKU" bằng cách update mã hàng ở KV trùng sku trên sàn
-    [Tags]    KOL-15415  lazada    system   live    dev   api    mapping
+[Lazada] Kiểm tra hủy bỏ liên kết 1-n khi bật "Xóa liên kết hàng hóa nếu mã hàng thay đổi" bằng cách Update mã hàng hóa ở KV
+    [Tags]    KOL-15411  lazada    system   live    dev   api    mapping
+    Xóa mapping hàng hóa trên kiotviet                                      ${ma_sku_lazada_2}
+    Lấy thông tin cấu hình thiết lập                                        lazada
+    Tùy chỉnh đồng bộ mapping hàng hóa                                      lazada                  auto_mapping_product=${True}
+    Kiểm tra hàng hóa KV đã được tạo                                        ${ma_sku_lazada_2}      ${ma_sku_lazada_2}      gia_ban=100000    ton=1000
+    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết          ${ma_sku_lazada_2}      ${ma_sku_lazada_2}
+    Kiểm tra hàng hóa đã liên kết ở DMHH                                    ${ma_sku_lazada_2}      ${ma_sku_lazada_2}
+    Kiểm tra đồng bộ tồn và giá                                             ${ma_sku_lazada_2}      gia_ban=100000          ton=1000
+    [Teardown]     Run keywords     Lấy thông tin cấu hình thiết lập        lazada
+    ...            AND              Tùy chỉnh đồng bộ mapping hàng hóa      lazada                  auto_mapping_product=${False}
+    ...            AND              Xóa mapping hàng hóa trên kiotviet      ${ma_sku_lazada_2}
+    ...            AND              run keyword and ignore error            Delete product thr api  ${ma_sku_lazada_2}
+
+[Lazada] Kiểm tra hủy bỏ liên kết khi bật "Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi" bằng cách Sửa Mã hàng KV trùng với sku khác
+    [Tags]    KOL-15417  lazada    system   live    dev   api    mapping
+    Xóa mapping hàng hóa trên kiotviet                                      ${ma_sku_lazada}
+    Lấy thông tin cấu hình thiết lập                                        lazada
+    Tùy chỉnh đồng bộ mapping hàng hóa                                      lazada                  auto_mapping_product=${True}
+    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết          ${ma_sku_lazada}        ${ma_sp_kv}
+    Lấy thông tin cấu hình thiết lập                                        lazada
+    Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi                lazada                  auto_delete_mapping_product=${True}
+    Thay đổi mã hàng hóa                                                    ${ma_sp_kv}             ${ma_sku_lazada_2}
+    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết          ${ma_sku_lazada_2}      ${ma_sku_lazada_2}
+    Kiểm tra hàng hóa chưa mapping                                          ${ma_sku_lazada}
+    [Teardown]     Run keywords     Lấy thông tin cấu hình thiết lập        lazada
+    ...            AND              Tùy chỉnh đồng bộ mapping hàng hóa      lazada                  auto_mapping_product=${False}
+    ...            AND              Lấy thông tin cấu hình thiết lập        lazada
+    ...            AND              Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi        lazada              auto_delete_mapping_product=${False}
+    ...            AND              Xóa mapping hàng hóa trên kiotviet      ${ma_sku_lazada_2}
+    ...            AND              run keyword and ignore error            Delete product thr api  ${ma_sku_lazada_2}
+    ...            AND              Kiểm tra hàng hóa KV đã được tạo        ${ma_sp_kv}             ${ten_sp_kv}
+
+[Lazada] Kiểm tra mapping 1-n khi bật "Tự động liên kết các mặt hàng, nếu trùng Mã hàng - SKU" bằng cách thêm mới hàng hóa kv tại DMHH có mã trùng với 1 sku đang có liên kết
+    [Tags]    KOL-15412  lazada    system   live    dev   api    mapping
+    Kiểm tra hàng hóa KV đã được tạo                                        ${ma_sp_kv_2}           ${ten_sp_kv_2}
+    Mapping hàng hóa trên sàn Lazada với sản phẩm KV                        ${ma_sku_lazada_2}      ${ma_sp_kv_2}
+    Lấy thông tin cấu hình thiết lập                                        lazada
+    Tùy chỉnh đồng bộ mapping hàng hóa                                      lazada                  auto_mapping_product=${True}
+    Kiểm tra hàng hóa KV đã được tạo                                        ${ma_sku_lazada_2}      ${ma_sku_lazada_2}
+    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết          ${ma_sku_lazada_2}      ${ma_sp_kv_2}
+    [Teardown]     Run keywords     Lấy thông tin cấu hình thiết lập        lazada
+    ...            AND              Tùy chỉnh đồng bộ mapping hàng hóa      lazada                  auto_mapping_product=${False}
+    ...            AND              run keyword and ignore error            Delete product thr api  ${ma_sku_lazada_2}
 
 *** Keywords ***
 Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết
     [Documentation]     Cho phép check case trùng SKU và ko trùng SKU
     [Arguments]    ${sku_sp_san}    ${ma_hh_KV}
+    wait until keyword succeeds     ${retry}x    ${retry_interval}      Kiểm tra hh KV đã liên kết  ${sku_sp_san}    ${ma_hh_KV}
+
+Kiểm tra hh KV đã liên kết
+    [Arguments]    ${sku_sp_san}    ${ma_hh_KV}
     ${resp}    API GET thông tin hàng hóa trên sàn Lazada            ${lazada_shop}        ${sku_sp_san}
-    wait until keyword succeeds    5x   15s      should contain       ${resp.text}         KvProductSku":"${ma_hh_kv}"
+    should contain       ${resp.text}         KvProductSku":"${ma_hh_kv}"
 
 Kiểm tra hh KV đã bị xóa với hàng trên sàn tại danh sách hàng liên kết
     [Arguments]    ${ma_sku_hh_san}    ${ma_hh_kv}
@@ -159,6 +209,7 @@ Thay đổi giá của sản phẩm mapping 1n
     [Arguments]    ${ma_sp_kv}
     ${gia_moi}    generate random string    6   123456789
     Update product thr API      none  ${ma_sp_kv}  none  ${gia_moi}  none
+    set test variable    ${gia_moi}         ${gia_moi}
 
 Kiểm tra tồn được phân phối tương ứng
     [Arguments]    ${ma_sku_lazada_1}       ${ma_sku_lazada_2}
@@ -205,3 +256,15 @@ Kiểm tra hàng hóa đã liên kết ở DMHH
     [Arguments]    ${ma_sku_lazada}     ${ma_sp_kv}
     ${response}     Lấy thông tin liên kết kênh bán tại danh mục hàng hóa   ${ma_sp_kv}
     should contain        ${response.text}      "ProductSku":"${ma_sku_lazada}"
+
+Kiểm tra đồng bộ tồn và giá
+    [Arguments]    ${ma_sku_lazada}     ${gia_ban}      ${ton}
+    ${item_id}   ${parent_item_id}      Get item id in Lazada by product SKU code thr API     ${lazada_shop}   ${ma_sku_lazada}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}      Kiểm tra đồng bộ tồn và giá lên sàn tmdt    ${item_id}   ${parent_item_id}     ${gia_ban}      ${ton}
+
+
+Kiểm tra đồng bộ tồn và giá lên sàn tmdt
+    [Arguments]    ${item_id}   ${parent_item_id}     ${gia_ban}      ${ton}
+    ${response}     Get item information via lazada api     ${parent_item_id}   ${item_id}
+    should be equal as numbers     ${response.json()['data']['skus'][0]['price']}       ${gia_ban}
+    should be equal as numbers     ${response.json()['data']['skus'][0]['quantity']}    ${ton}
