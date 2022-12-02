@@ -9,8 +9,6 @@ Library           ../../Common/Lib/authorize.py
 
 *** Variables ***
 *** Keywords ***
-
-
 Lấy thông tin hàng hóa trên danh sách liên kết với nhiều shop tiktok
     [Documentation]    các hàng hóa cùng phân loại thì có cùng ParentItemId
     [Arguments]        ${so_luong}=20
@@ -127,4 +125,7 @@ Sao chép tất cả hàng hóa trên 1 shop
         run keyword if     '${check}'=='False'     sleep    5
     END
 
-
+Thay đổi channel id
+    [Arguments]     ${shop_name}    # ${sku_hh_san}
+    ${channel_id}    get tiktok channel id thr api    ${shop_name}
+    set test variable     ${channel_id}    ${channel_id}

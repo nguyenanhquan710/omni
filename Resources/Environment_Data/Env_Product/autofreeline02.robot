@@ -1,8 +1,8 @@
 *** Variables ***
 ${browser}                  headlesschrome
 ${web_url}                  https://autofreeline02.kvpos.com:59921/fp/
-${retry}                    4
-${retry_interval}           25s
+${retry}                    10
+${retry_interval}           15s
 ${timeout}                  10
 ${max_retries}              10
 
@@ -19,7 +19,7 @@ ${endpoint_sendo_tool}          https://sendo-tool-dev.kiotonline.shop
 ${endpoint_tiktok_tool}         https://tiktok-tool-dev.kiotonline.shop
 ${endpoint_lazada_pos_tool}     https://lazada-tool-dev.kiotonline.shop
 ${endpoint_tiki_pos_tool}       https://tiki-tool-dev.kiotonline.shop
-
+${endpoint_kvpos_oders}         https://pos-order-service-dev.kiotonline.shop
 #Shopee Shop
 ${shopee_auth_id}           829
 
