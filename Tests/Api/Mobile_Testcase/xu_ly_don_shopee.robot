@@ -4,11 +4,21 @@ Resource      xu_ly_don_kw.robot
 Test Setup     Set bearer token cho testcase mobile
 *** Test Cases ***
 [Shopee] Tab xử lý đơn - Chưa xử lý - Đơn Shopee - hủy đơn - Hết hàng - Chọn tất cả hh - xác nhận
-    [Tags]    KOL-15264
+    [Tags]    KOL-15264    dev     api-mobile
+    Kiểm tra hàng hóa KV đã được tạo                        15264shopee đơn hàng mobile         15264shopee6qw84
+    Kiểm tra hàng hóa đã mapping đúng sản phẩm              ${ma_hh_kv}                         ${sku_hh_san}
+    Tạo đơn đặt hàng sàn shopee mobile                      ${shopee_shop}    ${ma_hh_kv}       ${so_luong_san_pham}        ${gia_san_pham}     READY_TO_SHIP
+    Chờ đến khi đơn hàng về theo tab                        ${order_sn}       unprocessed
+    Kiểm tra chi tiết đơn hàng                              ${order_sn}
+    Click hủy đơn hàng shopee tại tab chưa xử lý            ${order_sn}
+    #### Đang gặp lỗi hủy đơn hàng trên app free
 
-    Tạo đơn đặt hàng sàn shopee trạng thái chưa xử lý   ${shopee_shop}    ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    READY_TO_SHIP
-    Chờ đến khi đơn hàng về tab chưa xử lý    ${order_sn}
-    Click hủy đơn hàng shopee tại tab chưa xử lý    ${order_sn}
-
+[Shopee] Tab xử lý đơn - Đã xử lý - Đơn Shopee - Sẵn sàng giao
+    [Tags]        [Tags]    KOL-15264    dev     api-mobile
+    Kiểm tra hàng hóa KV đã được tạo                        15264shopee đơn hàng mobile     15264shopee6qw84
+    Kiểm tra hàng hóa đã mapping đúng sản phẩm              ${ma_hh_kv}                     ${sku_hh_san}
+    Tạo đơn đặt hàng sàn shopee mobile                      ${shopee_shop}    ${ma_hh_kv}       ${so_luong_san_pham}       ${gia_san_pham}    READY_TO_SHIP     tracking_No=78845
+    Chờ đến khi đơn hàng về theo tab                        ${order_sn}     processed
+    Click sẵn sàng giao cho đơn hàng shopee tại tab đã xứ lý                ${order_sn}
 
 

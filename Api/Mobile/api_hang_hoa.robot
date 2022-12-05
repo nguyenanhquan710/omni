@@ -66,7 +66,8 @@ Tạo hàng hóa trên app
     [Documentation]    nếu nhóm hàng chưa được tạo thì api NÀY sẽ FAIL
     [Arguments]    ${ten_hh}    ${nhom_hang}    ${ma_hh}=auto    ${gia_von}=60000    ${gia_ban}=85000    ${ton_kho}=120
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
-    ${ma_hh}    run keyword if     '${ma_hh}'=='auto'     generate random string     12    [LETTERS][NUMBERS]
+    ${ma_hh_1}    run keyword if     '${ma_hh}'=='auto'     generate random string     12    [LETTERS][NUMBERS]
+    ${ma_hh}    set variable if     '${ma_hh}'!='auto'    ${ma_hh}    ${ma_hh_1}
     ${CategoryId}    Get ID nhóm hàng theo tên     ${nhom_hang}
     ${body}     set variable   {"Product": {"AllowsSale":true,"BasePrice":${gia_ban},"CategoryId":${CategoryId},"Code":"${ma_hh}","Cost":${gia_von}.0,"Description":"","HasVariants":false,"Id":0,"IsBatchExpireControl":false,"IsLotSerialControl":false,"IsMedicineProduct":false,"IsRewardPoint":true,"IsTimeType":false,"IsTopping":false,"MaxQuantity":9.99999999E8,"MinQuantity":0.0,"Name":"${ten_hh}","OnHand":${ton_kho}.0,"ProductAttributes":[],"ProductType":2,"RewardPoint":0,"TradeMarkName":"","Weight":0.0}}
     log    ${body}
@@ -245,7 +246,6 @@ Tạo nhóm hàng có nhiều cấp
     Should Be Equal As Strings    ${response.status_code}    200
 
 Get ID hàng hóa theo tên hàng hóa
-    [Documentation]    ${input_product}    có thể nhập tên hoặc mã sản phẩm
     [Arguments]    ${input_product}
     ${bearertoken}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
     set test variable    ${bearertoken}     ${bearertoken}
@@ -282,3 +282,19 @@ Lấy thông tin tồn kho hh KV
     ${resp}    Get Request and return body    ${endpoint_hh_co_dvt}     ${Endpoint_kiotonline_web_api}
     ${ton_kho}    set variable     ${resp['Data'][0]['OnHand']}
     [Return]     ${ton_kho}
+
+Lấy danh sách hàng hóa KV
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=False    max_retries=${max_retries}
+    ${response}    Get request   session1    /fp/products/sync?BranchId=3040&IncludeRemoved=false
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]     ${response}
+
+Get ID hàng hóa KV theo mã hàng hóa
+    [Arguments]     ${ma_hh_kv}
+    ${resp}         Lấy danh sách hàng hóa KV
+    ${id_hh}        get value from json             ${resp.json()}      $..Data[?(@.Code=='${ma_hh_kv}')].Id
+    ${id_hh}        set variable if                 ${id_hh}            ${id_hh}[0]     0
+    [Return]     ${id_hh}

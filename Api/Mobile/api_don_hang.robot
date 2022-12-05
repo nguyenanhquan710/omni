@@ -23,7 +23,7 @@ ${endpoint_kiotapi_orders_tabdagiao}            /orders?canceledTabFilter=to-can
 Click hủy đơn hàng shopee tại tab chưa xử lý
     [Arguments]    ${ma_Don_hang}    ${cancelReason}=OUT_OF_STOCK    # hết hàng ${cancelReason}=OUT_OF_STOCK, Khu vực không thể giao hàng ${cancelReason}=UNDELIVERABLE_AREA
     #https://pos-order-service-dev.kiotonline.shop/orders/KOL1669862099359/cancel
-    ${resp}    Tìm kiếm đơn hàng tại tab Chưa xử lý     ${ma_don_hang}
+    ${resp}    Tìm kiếm đơn hàng theo tab    ${ma_don_hang}    unprocessed
     ${order_id}    set variable     ${resp.json()['OrderId']}
     ${item_id}    set variable     ${resp.json()['Items'][0]['item_id']}
     ${path}    set variable     /orders/${ma_don_hang}/cancel
@@ -36,9 +36,11 @@ Click hủy đơn hàng shopee tại tab chưa xử lý
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
 
-Tìm kiếm đơn hàng tại tab Chưa xử lý
-    [Arguments]    ${ma_don_hang}
-    ${path}    set variable     /orders/${ma_don_hang}?tab=unprocessed
+Tìm kiếm đơn hàng theo tab
+    [Documentation]     ${ten_tab} = unprocessed (Chưa xử lý)
+        ...     ${ten_tab} = processed (đã xử lý)
+    [Arguments]    ${ma_don_hang}    ${ten_tab}
+    ${path}    set variable     /orders/${ma_don_hang}?tab=${ten_tab}
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    Content-Type=application/json; charset=utf-8
     Create Session    session1    ${endpoint_kvpos_oders}    headers=${headers}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}    get request     session1    ${path}   # data=${body}

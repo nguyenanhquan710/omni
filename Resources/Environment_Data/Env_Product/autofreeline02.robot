@@ -63,6 +63,9 @@ ${SALE_API_URL}             https://autofreeline02.kvpos.com:59921
 ${PROMO_API}                https://kvpos.com:59921/api
 ${WARRANTY_API}             https://kvpos.com:59921/api
 ${TIMESHEET_API}            https://kvpos.com:59921
+${Endpoint_kiotonline_web_api}      https://autofreeline02.kvpos.com:59921/api
+
+${Endpoint_mobile}     https://mobile-api-free-dev.kiotonline.shop
 
 #Mobile
 ${User_Name}                    admin
@@ -75,7 +78,7 @@ ${ProductId}                    63744
 ${Product_name}                 HH Test auto 111
 ${price}                        45000
 ${CustomerId}                   90389
-${Endpoint_mobile}              https://kvpos.com:59121
+#${Endpoint_mobile}              https://kvpos.com:59121
 ${CustomerName}                 KH tao auto N3fH
 ${Customer_address}             1A Yết Kiêu, Phường Trần Hưng Đạo, Hà Nội - Quận Hoàn Kiếm
 ${Customer_phone}               0994591252

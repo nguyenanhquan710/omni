@@ -81,7 +81,7 @@ ${ten_hh_kv_1}              bánh quy bơ sữa_bánh quy bơ sữa
     ...    "FullName":"${ten_hh_san_1}"    "Code":"${sku_hh_1}"         "FullName":"${ten_hh_san_2}"    "Code":"${sku_hh_2}"
 
 [Tiktok] Check sao chép tất cả trên 1 shop
-    [Tags]     15654    pos-api    system     dev       tiktok    copyproduct
+    [Tags]     KOL-15654    pos-api    system     dev       tiktok    copyproduct
     Xóa tất cả hàng hóa đã sao chép trên 1 shop                     Dancer
     Sao chép tất cả hàng hóa trên 1 shop                            Dancer
     Kiểm tra hàng hóa đã sao chép đúng                              Dancer
