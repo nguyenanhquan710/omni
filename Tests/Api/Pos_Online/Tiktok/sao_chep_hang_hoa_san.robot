@@ -8,7 +8,7 @@ ${parent_item_id_1}         1729545627992426733
 ${sku_hh_san}               100000
 ${sku_hh_san_2}             15663tiktokCOPYhh
 ${ten_hh_kv_1}              bánh quy bơ sữa_bánh quy bơ sữa
-${link_lien_ket_kenh_ban}   ${web_url}/posonline/#/setting/connection/list
+
 *** Test Cases ***
 [Tiktok] Check sao chép nhiều hàng hóa Trùng SKU trên 1 shop
     [Tags]     KOL-15653     pos-api    system     dev       tiktok    copyproduct
@@ -88,17 +88,12 @@ ${link_lien_ket_kenh_ban}   ${web_url}/posonline/#/setting/connection/list
     [Teardown]     Xóa tất cả hàng hóa đã sao chép trên 1 shop      Dancer
 
 [Tiktok] Check case sao chép tất cả /1 shop sau đó bật thiết lập auto mapping khi trùng SKU
-    [Tags]    1111    #KOL-15659
-    Đăng nhập quản lý trên Kiotviet                         ${web_url}       ${account}      ${password}
-    Go to                                                   ${link_lien_ket_kenh_ban}
-    Tắt quảng cáo FB
+    [Tags]    KOL-15659    pos-api    system     dev       tiktok     copyproduct
+    [Setup]     Thay đổi channel id                         Dancer
     Xóa tất cả hàng hóa đã sao chép trên 1 shop             Dancer
     Sao chép tất cả hàng hóa trên 1 shop                    Dancer
-    Kiểm tra hàng hóa trước khi bật thiết lập tự động mapping       J001
-    Đi đến màn hình thiết lập channel
-    Thiết lập cửa hàng
-    Kiểm tra hàng hóa sau khi bật thiết lập tự động mapping             J001
+    Kiểm tra hàng hóa trước khi bật thiết lập tự động mapping               J001
+    Lấy thông tin cấu hình thiết lập                                        tiktok      ${channel_id}
+    Tùy chỉnh đồng bộ mapping hàng hóa                                      tiktok      ${True}
+    Kiểm tra hàng hóa sau khi bật thiết lập tự động mapping                 J001
     [Teardown]     run keywords    close all browsers      AND    Xóa tất cả hàng hóa đã sao chép trên 1 shop             Dancer
-
-
-

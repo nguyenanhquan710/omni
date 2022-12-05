@@ -7,12 +7,7 @@ Resource           ../../../../Api/Pos_Online/api_thiet_lap_hang_hoa_tiktok.robo
 Resource          ../../../../Web/KiotViet/dang_nhap.robot
 
 *** Variables ***
-${button_setting}             //a[@href='#/setting']
-${button_setting_channel}     //div[.='Dancer']/parent::td/following-sibling::td//span[@title="Thiết lập tính năng"]
-${button_on_auto mapping}     (//span[@class='toggle'])[4]
-${popup_warning}              //h3[text()='Lưu ý khi tự động liên kết hàng hóa']
-${button_xacnhan}             //button[text()='Xác nhận ']
-${button_Save}                //a[@class='btn btn-lg btn-primary btn-icon-left']
+
 *** Keywords ***
 Kiểm tra hàng hóa trước khi bật thiết lập tự động mapping
     [Arguments]    ${hh_trung_sku}
@@ -69,15 +64,6 @@ Kiểm tra hàng hóa đã sao chép đúng
     FOR    ${i}    IN RANGE     ${length}
         run keyword if     '${List_id_hh_kv[${i}]}'!='0'     list should contain value     ${List_ten_sp_tiktok}     ${List_ten_hh_kv[${i}]}
     END
-
-Đi đến màn hình thiết lập channel
-    wait element and click    ${button_setting_channel}
-
-Thiết lập cửa hàng
-    wait element and click           ${button_on_auto mapping}
-    wait until element is visible    ${popup_warning}
-    wait element and click           ${button_xacnhan}
-    wait element and click           ${button_Save}
 
 Kiểm tra mapping hàng hóa
      [Arguments]     ${ten_shop}

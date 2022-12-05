@@ -14,6 +14,7 @@ Resource          api_nha_cung_cap.robot
 Resource          ../../Common/Lib/list_dictionary.robot
 
 *** Variables ***
+${shopee_api_shop_id}                               39732564
 ${endpoint_shopee_create_order}                     /api/v1/orders/create
 ${endpoint_shopee_update_order_status}              /api/v1/orders/update/status
 ${endpoint_shopee_webhook_tool}                     ${endpoint_webhook_tool}

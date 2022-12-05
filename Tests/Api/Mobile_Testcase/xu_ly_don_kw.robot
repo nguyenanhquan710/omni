@@ -23,10 +23,14 @@ Kiểm tra nhóm hàng KV đã được tạo
     run keyword if    '${id_nhom_hang}'=='0'    Tạo nhóm hàng     ${ten_nhom_hang}
 
 Kiểm tra hàng hóa KV đã được tạo
-    [Arguments]     ${ten_hang_hoa}    ${nhom_hang}
+    [Arguments]     ${ten_hang_hoa}    ${nhom_hang}=auto_test
     Kiểm tra nhóm hàng KV đã được tạo       ${nhom_hang}
     ${id_hang_hoa}    Get ID hàng hóa theo tên hàng hóa    ${ten_hang_hoa}
-    run keyword if    '${id_hang_hoa}'=='0'    Tạo hàng hóa trên app    ${ten_hang_hoa}    ${nhom_hang}
+    ${resp}     run keyword if    '${id_hang_hoa}'=='0'    Tạo hàng hóa trên app    ${ten_hang_hoa}    ${nhom_hang}
+    ${id_hang_hoa}    Get ID hàng hóa theo tên hàng hóa    ${ten_hang_hoa}
+    ${resp}    Get thông tin hàng hóa trên app    ${id_hang_hoa}
+    set test variable    ${ma_hh_kv}     ${resp}
+    [Return]     ${resp}
 
 Tạo đơn đặt hàng sàn shopee trạng thái chưa xử lý
     [Arguments]    ${input_shopee}    ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${order_Status}
