@@ -34,7 +34,7 @@ Lấy thông tin hàng hóa đã sao chép tại danh mục hàng hóa
 
 Lấy thông tin hàng hóa trên danh sách liên kết
     [Documentation]    các hàng hóa cùng phân loại thì có cùng ParentItemId
-    [Arguments]        ${so_luong}=20
+    [Arguments]        ${so_luong}=20     ${channel_id}=${channel_id}
     # lấy thông tin hàng hóa trang 1
     ${path}    set variable    /omnichannel/getproductbychannelid?ChannelId=${channel_id}&BranchId=${BRANCH_ID}&channelType=5&%24top=${so_luong}&%24skip=0
     ${headers}    Create Dictionary     Authorization=${bearertoken}    content-type=application/json    retailer=${RETAILER_NAME}    Accept=application/json
@@ -108,3 +108,24 @@ Sao chép hàng hóa trên sàn với hàng hóa trùng SKU
     END
     # check kq
     [Return]     ${resp1}
+
+Sao chép tất cả hàng hóa trên 1 shop
+    [Arguments]     ${shop_name}    # ${sku_hh_san}
+    ${channel_id}    get tiktok channel id thr api    ${shop_name}
+    ${path}    set variable     /omni/product/auto-mapping-kv
+    ${data}     set variable    {"BranchIds":[],"ChannelIds":[${channel_id}],"q":"","ItemIds":[],"autoMapping":true}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    content-type=application/json    retailer=${RETAILER_NAME}    Accept=application/json
+    Create Session    lolo1    ${endpoint_kvpos_oders}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    FOR    ${i}    IN RANGE    5
+        ${resp1}=    Post Request    lolo1    ${path}      headers=${headers}    data=${data}
+        Log    ${resp1.text}
+        Should Be Equal As Strings    ${resp1.status_code}    200
+        ${check}    run keyword and return status    should contain     ${resp1.text}    COMPLETED
+        exit for loop if     ${check}
+        run keyword if     '${check}'=='False'     sleep    5
+    END
+
+Thay đổi channel id
+    [Arguments]     ${shop_name}    # ${sku_hh_san}
+    ${channel_id}    get tiktok channel id thr api    ${shop_name}
+    set test variable     ${channel_id}    ${channel_id}
