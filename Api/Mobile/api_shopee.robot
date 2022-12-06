@@ -26,11 +26,12 @@ ${endpoint_get_return_order}                        /api/v1/returns/get
 *** Keywords ***
 Click sẵn sàng giao cho đơn hàng shopee tại tab đã xứ lý
     [Arguments]    ${ma_don_hang}
+    ${body}    set variable     {"OrderProcess":2}
     ${resp}    Tìm kiếm đơn hàng theo tab     ${ma_don_hang}    processed
     ${id_don_hang}    set variable    ${resp.json()['_id']}
-    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    Content-Type=application/json
     Create Session    session1    ${endpoint_kvpos_oders}     headers=${headers}     verify=False   timeout=${timeout}     max_retries=${max_retries}
-    ${response}    Put request     session1    /orders/${id_don_hang}
+    ${response}    put request    session1    /orders/${id_don_hang}    data=${body}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]     ${response}
