@@ -26,7 +26,7 @@ Nhập 'Mật khẩu'
     Wait until page finish loading
     wait until element is visible    ${label_tong_quan}        30s
     Wait until page finish loading
-    Tắt quảng cáo
+#    Tắt quảng cáo
 
 Đăng nhập lần đầu trên Kiotviet
     [Arguments]     ${URL}    ${user_name}    ${password}
