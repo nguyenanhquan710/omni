@@ -173,6 +173,22 @@ Suite Setup  Login qua API
      Chờ đến khi hóa đơn tạo thành công                         ${ma_hd_kv}
      Kiểm tra trạng thái đơn hàng                               ${ma_dh_kv}          3
      Kiểm tra trạng thái hóa đơn                                ${ma_hd_kv}          Đang xử lý             Chờ xử lý
+
+[Tiktok] Check 1 đơn đồng bộ nhiều loại phí khác nhau theo cơ chế schedule
+     [Tags]    tiktok    dev   smoke    system   api   order
+     Lấy thông tin cấu hình thiết lập                           tiktok
+     Bật/Tắt đồng bộ đơn hàng                                   tiktok
+     Kiểm tra hàng hóa KV đã được tạo                           ${ma_sp_kv[0]}       ${ten_sp_kv[0]}
+     Mapping hàng hóa trên sàn                                  ${tiktok_shop}       ${ma_Sku_sp_san[0]}    ${ma_sp_kv[0]}
+     Tạo đơn đặt hàng tiktok với payment info                   ${ma_Sku_sp_san}     ${tiktok_shop}     sub_total=1000   platform_discount=200   shipping_fee_seller_discount=200
+     Tạo order settlements cho đơn tiktok đã tạo                ${order_id}          ${tiktok_shop}     payment_fee=100   platform_commission=100    flat_fee=100     sales_fee=100
+     ...                                                        affiliate_commission=100    vat=100   shipping_fee_adjustment=100  shipping_fee=100    settlement_amount=100
+     Chờ đến khi đơn hàng tạo thành công                        ${ma_dh_kv}
+     Cập nhật đơn đặt hàng tiktok qua API                       ${ma_Sku_sp_san}     ${tiktok_shop}         ${order_id}     order_status=112
+     Chờ đến khi hóa đơn tạo thành công                         ${ma_hd_kv}
+     Kiểm tra trạng thái đơn hàng                               ${ma_dh_kv}          3
+     Kiểm tra trạng thái hóa đơn                                ${ma_hd_kv}          Đang xử lý             Chờ xử lý
+
 *** Keywords ***
 Login qua API
     Get BearerToken as suite variable    admin

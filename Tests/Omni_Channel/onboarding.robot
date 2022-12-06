@@ -1,8 +1,8 @@
+
 *** Settings ***
-*** Settings ***
-Resource           ../../../Resources/Environment_Data/Env_Product/${env}.robot
-Resource           ../../../Web/KiotViet/dang_ky.robot
-Resource           ../../../Web/KiotViet/dang_nhap.robot
+Resource           ../../Resources/Environment_Data/Env_Product/${env}.robot
+Resource           ../../Web/KiotViet/dang_ky.robot
+Resource           ../../Web/KiotViet/dang_nhap.robot
 
 Suite Teardown     Close all browsers
 Test Teardown      Close all browsers
