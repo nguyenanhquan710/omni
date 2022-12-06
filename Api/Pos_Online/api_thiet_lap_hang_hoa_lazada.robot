@@ -11,7 +11,7 @@ Library           ../../Common/Lib/authorize.py
 *** Keywords ***
 
 Lấy thông tin hàng hóa đã sao chép tại danh mục hàng hóa
-    [Arguments]    ${ten_hang_hoa}
+    [Arguments]     ${ten_hang_hoa}
     ${pr_id}    get product id     ${ten_hang_hoa}
     ${path}    set variable    /branchs/${BRANCH_ID}/masterproducts?format=json&Includes=ProductAttributes&MasterProductId=${pr_id}
     ${headers}    Create Dictionary     Authorization=${bearertoken}    content-type=application/json    retailer=${RETAILER_NAME}    Accept=application/json
