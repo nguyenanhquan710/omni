@@ -23,15 +23,15 @@ Test Teardown      Run keywords
     Chọn tích hợp kênh bán theo tên sàn TMDT                                Tiki
     Mở menu cập nhật kết nối sàn giao dịch                                  ${tiki_shop}
     Bật tính năng đồng bộ số lượng bán
-    Tùy chỉnh cấu hình đồng bộ số lượng bán                                 Tồn kho - Đặt hàng
+    Tùy chỉnh cấu hình đồng bộ số lượng bán                                 Tồn kho
     Lưu cấu hình cập nhật kết nối sàn giao dịch
-    Mapping hàng hóa trên sàn                                               TIKI12110                   AUTOTLGBcaseTiki
-    Lấy item id của sản phẩm trên tiki                                      TIKI12110                   id_hang_hoa
+    Mapping hàng hóa trên sàn                                               AUTOinventoryCaseTiki                   AUTOinventoryCaseTiki
+    Lấy item id của sản phẩm trên tiki                                      AUTOinventoryCaseTiki                   id_hang_hoa
     Đi đến 'Danh mục'
-    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOTLGBcaseTiki
+    Tìm kiếm hàng hoá trên trang danh mục hàng hoá                          AUTOinventoryCaseTiki
     Chọn cập nhật hàng hóa
     Thay đổi giá trị tồn kho
-    Tính giá trị tồn kho không bao gồm hàng đẵ đặt                          AUTOTLGBcaseTiki
+#    Tính giá trị tồn kho không bao gồm hàng đẵ đặt                          AUTOinventoryCaseTiki
     Kiểm tra đồng bộ tồn kho trên Tiki thông qua API
 
 [Tiki] Đồng bộ giá bán trên Tiki theo bảng giá chung
