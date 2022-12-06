@@ -14,8 +14,8 @@ Get báo cáo saleByTime
     ${current_month}    convert date    ${current_date}         result_format=['%Y/%m']
     ${current_date}     remove string    ${current_date}        [    ]      '
     ${current_month}    remove string    ${current_month}       [    ]      '
-    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${password}
-    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    content-type=application/json; charset=utf-8
+    ${bearer}    get bearer token from app    ${retailer}    ${user_name}    ${password}
+    ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    content-type=application/json; charset=utf-8
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}    get request    session1    /fp/reports/saleByTime?EndDate=${current_date}T23%3A59%3A59&StartDate=${current_month}-01T00%3A00%3A00
     log    ${response.json()}

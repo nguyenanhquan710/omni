@@ -25,7 +25,7 @@ Click sẵn sàng giao cho đơn hàng shopee tại tab đã xứ lý
     ${body}    set variable     {"OrderProcess":2}
     ${resp}    Tìm kiếm đơn hàng theo tab     ${ma_don_hang}    processed
     ${id_don_hang}    set variable    ${resp.json()['_id']}
-    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    Content-Type=application/json
+    ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    Content-Type=application/json
     Create Session    session1    ${endpoint_kvpos_oders}     headers=${headers}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}    put request    session1    /orders/${id_don_hang}    data=${body}
     log    ${response.text}
@@ -34,7 +34,7 @@ Click sẵn sàng giao cho đơn hàng shopee tại tab đã xứ lý
 
 Lấy thông tin chi tiết đơn hàng tại tab chưa xử lý
     [Arguments]    ${ma_don_hang}
-    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}   #Content-Type=application/json; charset=utf-8
+    ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}   #Content-Type=application/json; charset=utf-8
     Create Session    session1    ${endpoint_kvpos_oders}     headers=${headers}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}    get request     session1    /orders/${ma_don_hang}?tab=unprocessed
     log    ${response.text}
@@ -129,7 +129,7 @@ Xóa maping hàng hóa 1-1 bằng sản phẩm KV
     ${mapping_id_check}    run keyword and return status     set variable      ${resp.json()['Data'][0]['ProductMappings'][0]['Id']}
     ${mapping_id}      set variable if    '${mapping_id_check}'=='True'    ${resp.json()['Data'][0]['ProductMappings'][0]['Id']}    0
     run keyword if     '${mapping_id}'=='0'    fail     hàng hóa ${ma_hh_kv} không có mapping hàng hóa
-    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    #Content-Type=application/json; charset=utf-8
+    ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    #Content-Type=application/json; charset=utf-8
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}    delete request    session1    /fp/omnichannel/deleteProductMappingById?ProductMappingId=${mapping_id}
     log    ${response.text}
@@ -142,7 +142,7 @@ Lấy thông tin hàng hóa KV có mapping với hàng hóa sàn
     ${pr_kv_id}    Get ID hàng hóa KV theo mã hàng hóa       ${ma_hh_kv}
     ${body}    set variable     {"productIds":[${pr_kv_id}]}
     log    ${body}
-    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    Content-Type=application/json; charset=utf-8
+    ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    Content-Type=application/json; charset=utf-8
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}    requestslibrary.post request     session1    /fp/omnichannel/mappingproducts    data=${body}
     log    ${response.text}
@@ -153,7 +153,7 @@ Lấy thông tin hàng hóa trên sàn shopee chưa có liên kết với KV
     [Documentation]     Chú ý chỉ lấy được tên hàng hóa chưa có liên kết, nếu hàng hóa này có liên kết với hàng hóa KV rồi sẽ không tìm thấy hàng hóa
     [Arguments]     ${shop_name}    ${sku_hh_san}
     ${channel_id}    get Channel Id sàn shopee    ${shop_name}
-    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    Content-Type=application/json; charset=utf-8
+    ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    Content-Type=application/json; charset=utf-8
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}    get request     session1    /fp/omnichannel/autocompletechannelproduct?channelId=${channel_id}&skip=0&term=${sku_hh_san}&top=20
     log    ${response.text}
@@ -162,7 +162,7 @@ Lấy thông tin hàng hóa trên sàn shopee chưa có liên kết với KV
 
 get Channel Id sàn shopee
     [Arguments]    ${shop_name}
-    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    Content-Type=application/json; charset=utf-8
+    ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    Content-Type=application/json; charset=utf-8
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}    get request    session1    /fp/omnichannel/retailer-channels?includeChannelInActive=1
     log    ${response.text}
@@ -183,7 +183,7 @@ Mapping hàng hóa 1 -1 sàn shopee
     ${parent_item_id}    set variable     ${resp.json()[0]['ParentItemId']}
     ${body}    set variable     {"ChannelId":${channel_id},"ProductKvId":${pr_kv_id},"OrderId":"","ProductChannelTrackKey":"${parent_item_id}","InvoiceId":""}
     log    ${body}
-    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    Content-Type=application/json; charset=utf-8
+    ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    Content-Type=application/json; charset=utf-8
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}    requestslibrary.post request     session1    /fp/omnichannel/mapping-kv-product    data=${body}
     log    ${response.text}

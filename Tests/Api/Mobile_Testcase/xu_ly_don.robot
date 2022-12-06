@@ -33,6 +33,6 @@ BDHDJDJD
 
 *** Keywords ***
 Set bearer token cho testcase mobile
-    ${bearer}    get bearer token from app     ${Retailer}     ${User_Name}     ${password}
+    ${bearer}    get bearer token from app     ${retailer}     ${user_name}     ${password}
     set test variable    ${bearer}     ${bearer}
 

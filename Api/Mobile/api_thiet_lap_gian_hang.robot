@@ -11,10 +11,10 @@ Resource          api_dang_nhap.robot
 *** Keywords ***
 Chỉnh sửa nội dung thông tin gian hàng qua API
     [Arguments]     ${ten_gian_hang}    ${dien_thoai}    ${dia_chi}
-    ${bearer}    get bearer token from app     ${Retailer}     ${User_Name}     ${password}
+    ${bearer}    get bearer token from app     ${retailer}     ${user_name}     ${password}
     ${body}    catenate    { "Address": "${dia_chi}", "Location": "", "Phone": "${dien_thoai}", "IsDeleteLogo": false, "Name": "${ten_gian_hang}" }
     log    ${body}
-    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    Content-Type=multipart/form-data
+    ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    Content-Type=multipart/form-data
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}    requestslibrary.post request     session1    /fp/settings/retail    data=${body}
     log    ${response.json()}
@@ -24,10 +24,10 @@ Chỉnh sửa nội dung thông tin gian hàng qua API
 Bật/tắt chức năng cho phép đặt hàng khi hết tồn kho trong thiết lập gian hàng
     [Documentation]    ${status}=false : tắt;    ${status}=true : bật
     [Arguments]     ${status}
-    ${bearer}    get bearer token from app     ${Retailer}     ${User_Name}     ${password}
+    ${bearer}    get bearer token from app     ${retailer}     ${user_name}     ${password}
     ${body}    catenate    {"Setting": { "Id": 1001122209, "Key": "AllowOrderWhenOutStock", "Value": "${status}", "isActive": true} }
     log    ${body}
-    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    Content-Type=application/json
+    ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    Content-Type=application/json
     log    ${headers}
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}    requestslibrary.post request     session1    /fp/settings   data=${body}
@@ -37,10 +37,10 @@ Bật/tắt chức năng cho phép đặt hàng khi hết tồn kho trong thiế
 Bật/tắt thiết lập mặc định chọn giao hàng khi tạo đơn
     [Documentation]    ${status}=false : tắt;    ${status}=true : bật
     [Arguments]     ${status}
-    ${bearer}    get bearer token from app     ${Retailer}     ${User_Name}     ${password}
+    ${bearer}    get bearer token from app     ${retailer}     ${user_name}     ${password}
     ${body}    catenate    { "Setting": { "Id": 1001261079, "Key": "DefaultSelectDelivery", "Value": "${status}", "isActive": true } }
     log    ${body}
-    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    Content-Type=application/json
+    ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    Content-Type=application/json
     log    ${headers}
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}    requestslibrary.post request     session1    /fp/settings   data=${body}
