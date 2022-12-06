@@ -21,12 +21,12 @@ ${endpoint_kiotapi_orders_tabdagiao}            /orders?canceledTabFilter=to-can
 
 *** Keywords ***
 Click hủy đơn hàng shopee tại tab chưa xử lý
-    [Arguments]    ${ma_Don_hang}    ${cancelReason}=OUT_OF_STOCK    # hết hàng ${cancelReason}=OUT_OF_STOCK, Khu vực không thể giao hàng ${cancelReason}=UNDELIVERABLE_AREA
+    [Arguments]    ${ma_don_hang}    ${cancel_reason}=OUT_OF_STOCK    # hết hàng ${cancel_reason}=OUT_OF_STOCK, Khu vực không thể giao hàng ${cancel_reason}=UNDELIVERABLE_AREA
     ${resp}    Tìm kiếm đơn hàng theo tab    ${ma_don_hang}    unprocessed
     ${order_id}    set variable     ${resp.json()['OrderId']}
     ${item_id}    set variable     ${resp.json()['Items'][0]['item_id']}
     ${path}    set variable     /orders/${ma_don_hang}/cancel
-    ${body}    set variable     { "cancelReason": "${cancelReason}", "itemId": ${item_id}, "orderId": "${order_id}", "platform": "ShopeeOrder", "shopId": ${shopee_api_shop_id}, "variationId": 0 }
+    ${body}    set variable     { "cancelReason": "${cancel_reason}", "itemId": ${item_id}, "orderId": "${order_id}", "platform": "ShopeeOrder", "shopId": ${shopee_api_shop_id}, "variationId": 0 }
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    Content-Type=application/json; charset=utf-8
     Create Session    session1    ${endpoint_kvpos_oders}    headers=${headers}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}    get request     session1    ${path}   # data=${body}
