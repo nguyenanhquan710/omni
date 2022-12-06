@@ -19,10 +19,6 @@ ${endpoint_shopee_create_order}                     /api/v1/orders/create
 ${endpoint_shopee_update_order_status}              /api/v1/orders/update/status
 ${endpoint_shopee_webhook_tool}                     ${endpoint_webhook_tool}
 ${endpoint_shopee_webhook_update_stt}               /api/webhookshopee
-${endpoint_cancel_oder_raw}                         /orders/{}/cancel
-${endpoint_get_order}                               api/v1/orders/detail
-${endpoint_make_return_order}                       /api/v1/returns/make-return-order
-${endpoint_get_return_order}                        /api/v1/returns/get
 *** Keywords ***
 Click sẵn sàng giao cho đơn hàng shopee tại tab đã xứ lý
     [Arguments]    ${ma_don_hang}
