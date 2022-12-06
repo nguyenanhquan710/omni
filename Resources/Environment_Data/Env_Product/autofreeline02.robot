@@ -22,7 +22,6 @@ ${endpoint_tiki_pos_tool}       https://tiki-tool-dev.kiotonline.shop
 ${endpoint_kvpos_oders}         https://pos-order-service-dev.kiotonline.shop
 #Shopee Shop
 ${shopee_auth_id}           829
-
 ${ban_hang_shopee}          https://banhang.shopee.vn/
 ${shopee_shop}              kiotviet_test2021
 ${shopee_api_endpoint}      https://partner.shopeemobile.com
@@ -63,19 +62,21 @@ ${SALE_API_URL}             https://autofreeline02.kvpos.com:59921
 ${PROMO_API}                https://kvpos.com:59921/api
 ${WARRANTY_API}             https://kvpos.com:59921/api
 ${TIMESHEET_API}            https://kvpos.com:59921
+${Endpoint_kiotonline_web_api}      https://autofreeline02.kvpos.com:59921/api
+${Endpoint_mobile}          https://mobile-api-free-dev.kiotonline.shop
 
 #Mobile
-${User_Name}                    admin
-${pass_word}                    123
+${user_name}                    admin
+${password}                    123
 ${Retailer}                     autofreeline02
 ${BranchId}                     3040
-${RetailerId}                   667336
+${retailer}                   667336
 ${ProductCode}                  SP3534711
 ${ProductId}                    63744
 ${Product_name}                 HH Test auto 111
 ${price}                        45000
 ${CustomerId}                   90389
-${Endpoint_mobile}              https://kvpos.com:59121
+#${Endpoint_mobile}              https://kvpos.com:59121
 ${CustomerName}                 KH tao auto N3fH
 ${Customer_address}             1A Yết Kiêu, Phường Trần Hưng Đạo, Hà Nội - Quận Hoàn Kiếm
 ${Customer_phone}               0994591252
