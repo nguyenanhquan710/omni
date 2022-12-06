@@ -66,8 +66,8 @@ ${Endpoint_kiotonline_web_api}      https://autofreeline02.kvpos.com:59921/api
 ${Endpoint_mobile}          https://mobile-api-free-dev.kiotonline.shop
 
 #Mobile
-${User_Name}                    admin
-${pass_word}                    123
+${user_name}                    admin
+${password}                    123
 ${Retailer}                     autofreeline02
 ${BranchId}                     3040
 ${RetailerId}                   667336

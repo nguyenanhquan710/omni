@@ -99,7 +99,7 @@ Lấy tồn kho hàng hóa
     set test variable     ${${set_ton_kho}}    ${ton_kho}
 
 Lấy Bearer token
-    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${password}
     set suite variable    ${bearer}     ${bearer}
 
 Kiểm tra nhóm hàng KV đã được tạo

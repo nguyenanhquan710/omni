@@ -11,7 +11,7 @@ Resource          api_dang_nhap.robot
 *** Keywords ***
 Chỉnh sửa nội dung thông tin gian hàng qua API
     [Arguments]     ${ten_gian_hang}    ${dien_thoai}    ${dia_chi}
-    ${bearer}    get bearer token from app     ${Retailer}     ${User_Name}     ${pass_word}
+    ${bearer}    get bearer token from app     ${Retailer}     ${User_Name}     ${password}
     ${body}    catenate    { "Address": "${dia_chi}", "Location": "", "Phone": "${dien_thoai}", "IsDeleteLogo": false, "Name": "${ten_gian_hang}" }
     log    ${body}
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    Content-Type=multipart/form-data
@@ -24,7 +24,7 @@ Chỉnh sửa nội dung thông tin gian hàng qua API
 Bật/tắt chức năng cho phép đặt hàng khi hết tồn kho trong thiết lập gian hàng
     [Documentation]    ${status}=false : tắt;    ${status}=true : bật
     [Arguments]     ${status}
-    ${bearer}    get bearer token from app     ${Retailer}     ${User_Name}     ${pass_word}
+    ${bearer}    get bearer token from app     ${Retailer}     ${User_Name}     ${password}
     ${body}    catenate    {"Setting": { "Id": 1001122209, "Key": "AllowOrderWhenOutStock", "Value": "${status}", "isActive": true} }
     log    ${body}
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    Content-Type=application/json
@@ -37,7 +37,7 @@ Bật/tắt chức năng cho phép đặt hàng khi hết tồn kho trong thiế
 Bật/tắt thiết lập mặc định chọn giao hàng khi tạo đơn
     [Documentation]    ${status}=false : tắt;    ${status}=true : bật
     [Arguments]     ${status}
-    ${bearer}    get bearer token from app     ${Retailer}     ${User_Name}     ${pass_word}
+    ${bearer}    get bearer token from app     ${Retailer}     ${User_Name}     ${password}
     ${body}    catenate    { "Setting": { "Id": 1001261079, "Key": "DefaultSelectDelivery", "Value": "${status}", "isActive": true } }
     log    ${body}
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    Content-Type=application/json

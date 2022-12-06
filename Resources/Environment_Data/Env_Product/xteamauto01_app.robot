@@ -1,8 +1,8 @@
 *** Variables ***
 ${timeout}                      10
 ${max_retries}                  10
-${User_Name}                    0374656378
-${pass_word}                    123
+${user_name}                    0374656378
+${password}                     123
 ${Retailer}                     xteamauto01
 ${RETAILER_NAME}                xteamauto01
 ${BranchId}                     1001211968

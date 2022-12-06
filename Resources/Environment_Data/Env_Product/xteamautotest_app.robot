@@ -3,8 +3,8 @@ ${retry}                        4
 ${retry_interval}               25s
 ${timeout}                      10
 ${max_retries}                  10
-${User_Name}                    0902197710
-${pass_word}                    1
+${user_name}                    0902197710
+${password}                    1
 ${Retailer}                     xteamautotest
 ${RETAILER_NAME}                xteamautotest
 ${BranchId}                     1001211712

@@ -16,7 +16,7 @@ Get ID Khách hàng theo số điện thoại Kh
     [Arguments]     ${sdt}
     create session    ss1    ${Endpoint_mobile}   timeout=${timeout}     max_retries=${max_retries}
     ${endpoint_get_cus_by_phone}    replace string using regexp     ${endpoint_get_cus_by_phone}    {}    ${sdt}
-    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${password}
     ${headers}    Create Dictionary      Retailer=${Retailer}        Authorization=${bearer}
     ${response}    GET REQUEST    ss1    ${endpoint_get_cus_by_phone}    headers=${headers}
     log    ${response.json()}
@@ -28,7 +28,7 @@ Get thông tin KH theo số điện thoại
     [Arguments]     ${sdt}      ${inf_detail}=no
     create session    ss1    ${Endpoint_mobile}   timeout=${timeout}     max_retries=${max_retries}
     ${endpoint_get_cus_by_phone}    replace string using regexp     ${endpoint_get_cus_by_phone}    {}    ${sdt}
-    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${password}
     ${headers}    Create Dictionary      Retailer=${Retailer}        Authorization=${bearer}    verify=False
     ${response}    GET REQUEST    ss1    ${endpoint_get_cus_by_phone}    headers=${headers}
     log    ${response.json()}
@@ -56,7 +56,7 @@ Tạo khách hàng
     ${random_number}         generate random string    8    [NUMBERS]
     ${ten_kh}    set variable if    '${ten_kh}'=='random'    KH tao auto ${random_name}    ${ten_kh}
     ${dien_thoai}    set variable if    '${dien_thoai}'=='random'    09${random_number}    ${dien_thoai}
-    ${bearer}    get bearer token from app     ${Retailer}     ${User_Name}     ${pass_word}
+    ${bearer}    get bearer token from app     ${Retailer}     ${User_Name}     ${password}
     ${body}    catenate    {"Cust": "{\\"Address\\":\\"${dia_chi}\\",\\"BranchId\\":${BranchId},\\"Comments\\":\\"\\",\\"ContactNumber\\":\\"${dien_thoai}\\",\\"Facebook\\":\\"\\",\\"Id\\":-1,\\"LocationId\\":243,\\"LocationName\\":\\"Hà Nội - Quận Hoàn Kiếm\\",\\"Name\\":\\"${ten_kh}\\",\\"RetailerId\\":${RetailerId},\\"WardName\\":\\"Phường Trần Hưng Đạo\\"}"}
     log    ${body}
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    Content-Type=application/json; charset=UTF-8    #Content-Type=multipart/form-data
@@ -74,7 +74,7 @@ Tạo khách hàng
 
 Xóa Khách hàng theo ID
     [Arguments]    ${id_kh}
-    ${bearer}    get bearer token from app     ${Retailer}     ${User_Name}     ${pass_word}
+    ${bearer}    get bearer token from app     ${Retailer}     ${User_Name}     ${password}
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}    delete request     session1    /fp/customers/${id_kh}
@@ -89,7 +89,7 @@ Sửa thông tin khách hàng theo ID
     [Arguments]     ${id_kh}     ${cus_code}      ${cus_Name}      ${dien_thoai}=random
     ${random_number}         generate random string    8    [NUMBERS]
     ${dien_thoai}    set variable if    '${dien_thoai}'=='random'    09${random_number}    ${dien_thoai}
-    ${bearer}    get bearer token from app     ${Retailer}     ${User_Name}     ${pass_word}
+    ${bearer}    get bearer token from app     ${Retailer}     ${User_Name}     ${password}
     ${body}    catenate    {"Cust": "{\\"Address\\":\\"1A Yết Kiêu\\",\\"BranchId\\":${BranchId},\\"Code\\":\\"${cus_code}\\",\\"Comments\\":\\"\\",\\"ContactNumber\\":\\"${dien_thoai}\\",\\"Facebook\\":\\"\\",\\"Id\\":${id_kh},\\"LocationId\\":243,\\"LocationName\\":\\"Hà Nội - Quận Hoàn Kiếm\\",\\"Name\\":\\"${cus_Name}\\",\\"RetailerId\\":${RetailerId},\\"WardName\\":\\"Phường Trần Hưng Đạo\\"}"}
     log    ${body}
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}    Content-Type=application/json; charset=UTF-8    #Content-Type=multipart/form-data
