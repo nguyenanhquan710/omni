@@ -35,7 +35,6 @@ Lấy thông tin hàng hóa theo ItemId
     ${Item_id}    get value from json    ${resp1.json()}    $..Data[?(@.ItemId==${ItemId})]
     Log     ${ItemId}
 
-
 Xóa tất cả hàng hóa đã sao chép trên 1 shop
     [Arguments]    ${ten_shop}
     ${channel_id}    get lazada channel id thr api   ${ten_shop}
@@ -50,6 +49,7 @@ Xóa tất cả hàng hóa đã sao chép trên 1 shop
     FOR    ${i}    IN RANGE     ${length}
         run keyword and ignore error    delete product thr api         ${list_item_sku}[${i}]
     END
+
 Kiểm tra hàng hóa sau khi sao chép
     [Arguments]  ${ten_shop}
     ${channel_id}    get lazada channel id thr api   ${ten_shop}
@@ -67,8 +67,9 @@ Kiểm tra hàng hóa sau khi sao chép
     FOR    ${i}    IN RANGE      ${length}
      should be equal as strings    ${List_sku_hh_lazada[${i}]}      ${list_mahh_kv[${i}]}
     END
+
 Login qua API
     Get BearerToken as suite variable    admin
     #Lấy access token của sàn    lazada
     ${channel_id}     Get lazada channel id thr API     ${lazada_shop2}
-   set suite variable    ${channel_id}     ${channel_id}
+    set suite variable    ${channel_id}     ${channel_id}

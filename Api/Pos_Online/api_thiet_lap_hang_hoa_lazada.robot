@@ -10,7 +10,6 @@ Library           ../../Common/Lib/authorize.py
 *** Variables ***
 *** Keywords ***
 
-
 Lấy thông tin hàng hóa đã sao chép tại danh mục hàng hóa
     [Arguments]    ${ten_hang_hoa}
     ${pr_id}    get product id     ${ten_hang_hoa}
@@ -33,7 +32,6 @@ Lấy thông tin hàng hóa trên danh sách liên kết
     Log    ${resp1.text}
     Should Be Equal As Strings    ${resp1.status_code}    200
     [Return]     ${resp1}
-
 
 Sao chép tất cả hàng hóa trên 1 shop
     [Arguments]     ${shop_name}    # ${sku_hh_san}
@@ -75,10 +73,10 @@ Sao chép nhiều hàng hóa trên sàn theo parent item id
 
 Sao chép hàng hóa trên sàn theo ItemId
     [Arguments]     ${shop_name}    ${Item_Id}
-    ${resp1}    Lấy thông tin hàng hóa trên danh sách liên kết
-    ${item_ID}    get value from json    ${resp1.json()}    $..Data[?(@.ItemId==${Item_id})]
+    ${channel_id}    get lazada channel id thr api      ${shop_name}
+    ${resp1}    Lấy thông tin hàng hóa trên danh sách liên kết    channel_id=${channel_id}
     ${path}    set variable     /omni/product/auto-mapping-kv
-    ${data}     set variable    {"BranchIds":[],"ChannelIds":${channel_id},"q":"","ItemIds":${Item_Id},"autoMapping":true}
+    ${data}     set variable    {"BranchIds":[],"ChannelIds":[${channel_id}],"q":"","ItemIds":["${Item_Id}"],"autoMapping":true}
     ${headers}    Create Dictionary     Authorization=${bearertoken}    content-type=application/json    retailer=${RETAILER_NAME}    Accept=application/json
     Create Session    lolo1    ${endpoint_kvpos_oders}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     FOR    ${i}    IN RANGE    1

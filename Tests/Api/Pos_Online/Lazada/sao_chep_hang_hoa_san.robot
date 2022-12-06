@@ -20,10 +20,14 @@ ${Item_id_2}             6183889561
     Sao chép nhiều hàng hóa trên sàn theo parent item id   DauTshop     ${parent_item_id_1}
 [Lazada] Sao chép sản phẩm từ nhiều shop lazada khác nhau
      [Tags]    1111
-    #Lấy thông tin hàng hóa theo ItemId             71920       9930838169
-    #Xóa tất cả hàng hóa đã sao chép trên 1 shop    DauTshop
-    Sao chép hàng hóa trên sàn theo ItemId         DauTshop    9930838169
-    #Lấy thông tin hàng hóa theo ItemId             71784       6183889561
+    Lấy thông tin hàng hóa theo ItemId             71920                       9930838169
+    Xóa tất cả hàng hóa đã sao chép trên 1 shop    DauTshop
+    Sao chép hàng hóa trên sàn theo ItemId         DauTshop                    9930838169
+    Lấy thông tin hàng hóa theo ItemId             71784                       6183889561
+    Xóa tất cả hàng hóa đã sao chép trên 1 shop    QUẦN ÁO BABY 1612600626
+    Sao chép hàng hóa trên sàn theo ItemId         QUẦN ÁO BABY 1612600626     6183889561
+[Lazada] 
+
 
 
 
