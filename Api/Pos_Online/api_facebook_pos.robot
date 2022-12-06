@@ -70,7 +70,7 @@ Lấy id bình luận đầu tiên
     [Arguments]    ${page_id}
     ${headers}    Create Dictionary     Authorization=${fb_pos_bearertoken}    branchid=${BRANCH_ID}
     Create Session    lolo1    ${fb_pos_api_endpoint}   verify=False   timeout=${timeout}     max_retries=${max_retries}
-    ${resp}=    Get Request    lolo1    /api/conversation/search?sortBy=time&pageid=${page_id}&limit=10  headers=${headers}
+    ${resp}=    Get Request    lolo1    /api/conversation/search?sortBy=time&type=feed&pageid=${page_id}&limit=10  headers=${headers}
     Log    ${resp.text}
     Should Be Equal As Strings    ${resp.status_code}    200
     ${conversation_id}    Get data from response json    ${resp.json()}     $[0]._id
