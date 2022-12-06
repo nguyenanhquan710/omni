@@ -22,7 +22,6 @@ ${endpoint_tiki_pos_tool}       https://tiki-tool-dev.kiotonline.shop
 ${endpoint_kvpos_oders}         https://pos-order-service-dev.kiotonline.shop
 #Shopee Shop
 ${shopee_auth_id}           829
-
 ${ban_hang_shopee}          https://banhang.shopee.vn/
 ${shopee_shop}              kiotviet_test2021
 ${shopee_api_endpoint}      https://partner.shopeemobile.com
@@ -64,8 +63,7 @@ ${PROMO_API}                https://kvpos.com:59921/api
 ${WARRANTY_API}             https://kvpos.com:59921/api
 ${TIMESHEET_API}            https://kvpos.com:59921
 ${Endpoint_kiotonline_web_api}      https://autofreeline02.kvpos.com:59921/api
-
-${Endpoint_mobile}     https://mobile-api-free-dev.kiotonline.shop
+${Endpoint_mobile}          https://mobile-api-free-dev.kiotonline.shop
 
 #Mobile
 ${User_Name}                    admin

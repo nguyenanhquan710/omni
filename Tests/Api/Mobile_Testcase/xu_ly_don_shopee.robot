@@ -1,5 +1,5 @@
 *** Settings ***
-Resource      xu_ly_don_kw.robot
+Resource      xu_ly_don_shopee_kw.robot
 
 Test Setup     Set bearer token cho testcase mobile
 *** Test Cases ***
@@ -33,8 +33,5 @@ Test Setup     Set bearer token cho testcase mobile
     Click sẵn sàng giao cho đơn hàng shopee tại tab đã xứ lý                ${order_sn}
     Kiểm tra chi tiết đơn hàng                              ${order_sn}     "OrderProcess":2    #trạng thái sẵn sàng giao
     ...    "PosOnlineStatus":1      # đơn hàng ở tab Đã xử lý
-
-jueeiie
-    Click sẵn sàng giao cho đơn hàng shopee tại tab đã xứ lý                KOL1670294357204
 
 

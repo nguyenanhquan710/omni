@@ -92,7 +92,7 @@ Kiểm tra đồng bộ giá trên tiktok thông qua API
 Kiểm tra đồng bộ giá trên tiktok
     [Arguments]      ${input_tiktok}     ${gia}    ${input_product}
     ${response}      Get item information via tiktok api   ${input_tiktok}     ${input_product}
-    ${gia_tiktok}    Get data from response json   ${response.json()}     $..origin_price
+    ${gia_tiktok}    Get data from response json   ${response.json()}     $..original_price
     should be equal as numbers           ${gia_tiktok}      ${gia}
 
 Thay đổi tồn - giá của sản phẩm

@@ -11,8 +11,8 @@ Resource      ../../../Api/Mobile/api_don_hang.robot
 *** Variables ***
 ${sku_hh_san}                       shopee10009l2
 ${so_luong_san_pham}                1
-${gia_san_pham}                120000
-${ma_hh_kv}    15264shopee6qw84
+${gia_san_pham}                     120000
+${ma_hh_kv}                         15264shopee6qw84
 *** Keywords ***
 Kiểm tra chi tiết đơn hàng
     [Arguments]     ${ma_don_hang}    @{check_msg}

@@ -22,7 +22,6 @@ ${endpoint_kiotapi_orders_tabdagiao}            /orders?canceledTabFilter=to-can
 *** Keywords ***
 Click hủy đơn hàng shopee tại tab chưa xử lý
     [Arguments]    ${ma_Don_hang}    ${cancelReason}=OUT_OF_STOCK    # hết hàng ${cancelReason}=OUT_OF_STOCK, Khu vực không thể giao hàng ${cancelReason}=UNDELIVERABLE_AREA
-    #https://pos-order-service-dev.kiotonline.shop/orders/KOL1669862099359/cancel
     ${resp}    Tìm kiếm đơn hàng theo tab    ${ma_don_hang}    unprocessed
     ${order_id}    set variable     ${resp.json()['OrderId']}
     ${item_id}    set variable     ${resp.json()['Items'][0]['item_id']}
