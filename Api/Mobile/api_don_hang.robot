@@ -543,6 +543,7 @@ Tạo đơn đặt hàng theo id hàng hóa và id khách hàng
     log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
 
 Tạo đơn đặt hàng khách lẻ có bật giao hàng theo id hàng hóa
     [Arguments]     ${product_id}
