@@ -33,6 +33,10 @@ $index = $report_file.LastIndexOf("/") + 1
 $length = $report_file.Length-$index
 $html_report_file =  $report_file.Substring($index,$length)
 
+${command0} = "pip list"
+Write-Host $command0
+Invoke-Expression -Command $command0
+
 ${command1} = "pabot --processes "+$thread_num+" -d "+ $report+"/"+$jobName+"/"+$jobNumber+" -r "+$html_report_file+" --variable env:"+$store+$includeTags+" --variable retry:"+$retry+" --variable retry_interval:"+$retry_interval+" Tests/"
 Write-Host $command1
 Invoke-Expression -Command $command1
