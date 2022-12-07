@@ -90,3 +90,8 @@ Sao chép hàng hóa trên sàn theo ItemId
     END
     # check kq
     [Return]     ${resp1}
+
+Thay đổi channel id
+    [Arguments]     ${shop_name}    # ${sku_hh_san}
+    ${channel_id}    get lazada channel id thr api    ${shop_name}
+    set test variable     ${channel_id}    ${channel_id}

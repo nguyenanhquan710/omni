@@ -6,6 +6,8 @@ Resource           ../../../../Api/Pos_Online/api_lazada.robot
 Resource          ../../../../Api/Pos_Online/api_thiet_lap_hang_hoa_lazada.robot
 Resource          ../../../../Web/KiotViet/dang_nhap.robot
 Resource          ../../../../Api/api_hanghoa.robot
+Resource          ../../../../Api/api_lich_su_thao_tac.robot
+
 
 *** Variables ***
 ${button_setting}             //a[@href='#/setting']
@@ -90,24 +92,74 @@ Kiểm tra mapping hàng hóa trước khi sao chép
         run keyword if    '${check}'=='True'     run keyword    Sao chép hàng hóa trên sàn theo ItemId
 
 Kiểm tra sau khi sao chép hàng đã có lk
-  [Arguments]     ${ten_shop}     ${ten_hang_hoa}
+  [Arguments]     ${ten_shop}     ${ten_hang_hoa}      ${Code}
     ${channel_id}    get lazada channel id thr api   ${ten_shop}
     ${tt_hh}    Lấy thông tin hàng hóa đã sao chép tại danh mục hàng hóa      ${ten_hang_hoa}
     Log      ${tt_hh}
-     ${check}    run keyword and return status      should contain               ${${tt_hh}.text}         'Code': '2111442275-1670292850259-1'
+     ${check}    run keyword and return status      should contain               ${${tt_hh}.text}         'Code': '${Code}'
       run keyword if    '${check}'=='False'     fail     Sao chép hàng hóa thất bại do sp trên sàn đã mapping
 
 Sửa mã hàng kv sau khi sao chép
 
-    [Arguments]    ${Ma_moi}
+    [Arguments]   ${Ma_sp}    ${Ma_moi}
     ${Ma_moi}                  set variable        ${Ma_moi}
     set test variable           ${Ma_moi}     ${Ma_moi}
-    Update product thr API      none  ${Ma_moi}  none  none   none
+    Update product thr API      none     ${Ma_sp}    ${Ma_moi}    none   none
+
+Hủy lk hàng hóa khi đang bật auto mapping
+     [Arguments]    ${shop_name}    ${sku_sp_san}
+        ${res}    API GET thông tin hàng hóa trên sàn Lazada       ${shop_name}           ${sku_sp_san}
+        ${check}    run keyword and return status      should contain               ${res.text}         KvProductSku":""
+        run keyword if    '${check}'=='False'     Xóa mapping HH Lazada bằng sản phẩm trên sàn khi đang bật auto mapping       ${shop_name}    ${sku_sp_san}
+
+Kiểm tra đồng bộ giá trên lazada thông qua API
+    [Arguments]     ${shop_name}      ${gia}       ${sku_sp_san}
+    wait until keyword succeeds    ${retry}x    ${retry_interval}    Kiểm tra đồng bộ giá trên lazada    ${shop_name}     ${gia}     ${sku_sp_san}
+
+Kiểm tra đồng bộ giá trên lazada
+    [Arguments]      ${shop_name}     ${gia}    ${sku_sp_san}
+    ${response}      Get item information via lazada api     ${shop_name}     ${sku_sp_san}
+    ${gia_lazada}    Get data from response json   ${response.json()}     $..original_price
+    should be equal as numbers           ${gia_lazada}      ${gia}
+
+Kiểm tra đồng bộ tồn kho trên Lazada thông qua API
+    [Arguments]     ${ma_sku_san}    ${ton}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra đồng bộ tồn kho trên Lazada     ${ma_sku_san}    ${ton}
+
+Kiểm tra đồng bộ tồn kho trên Lazada
+    [Arguments]     ${ma_sku_san}    ${ton}
+    ${res}     api_lazada.API GET thông tin hàng hóa trên sàn Lazada      ${lazada_shop}    ${ma_sku_san}
+    ${item_id}      get value from json     ${res.json()}     $.Data..ItemId
+    ${parent_item_id}    get value from json     ${res.json()}    $.Data..ParentItemId
+    ${response}     Get item information via Lazada api     ${parent_item_id}[0]   ${item_id}[0]
+    log    ${response.json()['data']['skus'][0]['quantity']}
+    should be equal as numbers     ${response.json()['data']['skus'][0]['quantity']}    ${ton}
 
 
-
+Kiểm tra nội dung đồng bộ trên lịch sử thao tác khi tắt đồng bộ tồn giá
+    [Arguments]    @{noi_dung}
+    FOR     ${i}    IN RANGE     ${retry}
+        ${check}    run keyword and return status     Kiểm tra nội dung lịch sử thao tác     @{noi_dung}
+        should be equal as strings      ${check}     False
+        #exit for loop if     ${check}
+       # run keyword if     '${check}'=='False'    sleep     ${retry_interval}
+        #run keyword if          '${i}'=='3'    FAIL     ${TEST_TAGS} Lịch sử thao tác không có nội dung ${noi_dung}
+    END
+Kiểm tra nội dung đồng bộ trên lịch sử thao tác khi bật đồng bộ tồn giá
+     [Arguments]    @{noi_dung}
+    FOR     ${i}    IN RANGE     ${retry}
+        ${check}    run keyword and return status     Kiểm tra nội dung lịch sử thao tác     @{noi_dung}
+       exit for loop if     ${check}
+       run keyword if     '${check}'=='False'    sleep     ${retry_interval}
+       run keyword if          '${i}'=='3'    FAIL     ${TEST_TAGS} Lịch sử thao tác không có nội dung ${noi_dung}
+    END
 Login qua API
     Get BearerToken as suite variable    admin
     #Lấy access token của sàn    lazada
     ${channel_id}     Get lazada channel id thr API     ${lazada_shop2}
     set suite variable    ${channel_id}     ${channel_id}
+
+check 123
+    ${resp}    Lấy nội dung Lịch sử thao tác trang 1 qua API
+    ${value}    get value from json     ${resp.json()}    $.Data..SubContent
+    log    ${value}

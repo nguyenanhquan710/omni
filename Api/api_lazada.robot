@@ -67,7 +67,7 @@ Tạo phí Lazada
     Should Be Equal As Strings    ${resp.status_code}    200
 
 Get lazada channel id thr API
-    [Arguments]     ${input_shop_lazada}
+   [Arguments]     ${input_shop_lazada}
     ${jsonpath_id_lzd}    StringFormat.Format String    $..Data[?(@.Name=='${input_shop_lazada}' )].Id   ${input_shop_lazada}
     ${get_channel_lzd_id}    Get data from API    ${endpoint_lazada}    ${jsonpath_id_lzd}    URL=${CHANNEL_API}
     run keyword if     '${get_channel_lzd_id}'=='0'    FAIL    Kiểm tra lại kết nối shop
@@ -536,6 +536,26 @@ Xóa mapping HH Lazada bằng sản phẩm trên sàn
     Should Be Equal As Strings    ${resp.status_code}    200
     ${resp}    API GET thông tin hàng hóa trên sàn Lazada    ${input_shop_lzd}    ${ma_Sku_sp_san}
     should contain     ${resp.text}     "KvProductSku":""
+
+Xóa mapping HH Lazada bằng sản phẩm trên sàn khi đang bật auto mapping
+    [Arguments]     ${input_shop_lzd}     ${ma_Sku_sp_san}
+    Lấy thông tin cấu hình thiết lập                                lazada
+    Tùy chỉnh đồng bộ mapping hàng hóa                              lazada              auto_mapping_product=${True}
+    ${get_channel_id}   get lazada channel id thr api      ${input_shop_lzd}
+    ${resp}    API GET thông tin hàng hóa trên sàn Lazada    ${input_shop_lzd}    ${ma_Sku_sp_san}
+    ${get_product_kv_id}    get value from json     ${resp.json()}    $.Data..KvProductId
+    ${get_item_id}    get value from json     ${resp.json()}    $.Data..ItemId
+    ${data_str}    Set Variable     {"ChannelId":${get_channel_id},"KvProductId":${get_product_kv_id}[0],"ChannelProductId":"${get_item_id}[0]"}
+    Log    ${data_str}
+    ${headers}=    Create Dictionary    branchid=${BRANCH_ID}       retailer=${RETAILER_NAME}     Authorization=${bearertoken}    Content-Type=application/json;    accept=application/json
+    Create Session    lolo    ${CHANNEL_API}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    Post Request    lolo     /omnichannel/deleteProductMapping   data=${data_str}    headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.json()}
+    log    ${resp.status_code}
+     Should Be Equal As Strings    ${resp.status_code}    400
+
+
 
 Lấy thông tin tồn kho của sp trên sàn lazada
     [Arguments]    ${item_sku}

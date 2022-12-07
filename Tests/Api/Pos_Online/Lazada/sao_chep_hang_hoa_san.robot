@@ -6,13 +6,17 @@ Suite Setup        Login qua API
 ${parent_item_id_1}      2107056961
 ${Item_id_1}             9930838169
 ${Item_id_2}             6183889561
+${ma_sp_kv}              2111442275-1670292850259-1
+${ton_kho}               1000
+${giá}                   66,000
+
 
 *** Test Cases ***
 [Lazada] Check sao chép tất cả trên 1 shop
-    [Tags]     1111    #pos-api    system     dev       tiktok    copyproduct
-    Xóa tất cả hàng hóa đã sao chép trên 1 shop          DauTshop
-    Sao chép tất cả hàng hóa trên 1 shop                 DauTshop
-    Kiểm tra hàng hóa sau khi sao chép                   DauTshop
+    [Tags]     #1111    #pos-api    system     dev       tiktok    copyproduct
+    Xóa tất cả hàng hóa đã sao chép trên 1 shop            DauTshop
+    Sao chép tất cả hàng hóa trên 1 shop                   DauTshop
+    Kiểm tra hàng hóa sau khi sao chép                     DauTshop
 
 [Lazada] Sao chép hàng thuộc tính
      [Tags]    KOL-15451
@@ -22,25 +26,57 @@ ${Item_id_2}             6183889561
 
 [Lazada] Sao chép sản phẩm từ nhiều shop lazada khác nhau
      [Tags]   KOL-15454
-    Lấy thông tin hàng hóa theo ItemId             71920                       9930838169
-    Xóa tất cả hàng hóa đã sao chép trên 1 shop    DauTshop
-    Sao chép hàng hóa trên sàn theo ItemId         DauTshop                    9930838169
-    Lấy thông tin hàng hóa theo ItemId             71784                       6183889561
-    Xóa tất cả hàng hóa đã sao chép trên 1 shop    QUẦN ÁO BABY 1612600626
-    Sao chép hàng hóa trên sàn theo ItemId         QUẦN ÁO BABY 1612600626     6183889561
+    Lấy thông tin hàng hóa theo ItemId                     71920                         9930838169
+    Xóa tất cả hàng hóa đã sao chép trên 1 shop            DauTshop
+    Sao chép hàng hóa trên sàn theo ItemId                 DauTshop                      9930838169
+    Lấy thông tin hàng hóa theo ItemId                     71784                         6183889561
+    Xóa tất cả hàng hóa đã sao chép trên 1 shop            QUẦN ÁO BABY 1612600626
+    Sao chép hàng hóa trên sàn theo ItemId                 QUẦN ÁO BABY 1612600626       6183889561
 
 [Lazada] Sao chép hàng trên sàn đang có lk với hàng kv
-    [Tags]    KOL-15468
-   Kiểm tra mapping hàng hóa trước khi sao chép    DauTshop                    2111442275-1670292850259-1
-   Sao chép hàng hóa trên sàn theo ItemId          DauTshop                    9930838169
-   Kiểm tra sau khi sao chép hàng đã có lk         DauTshop                    Bát giấy dùng 1 lần
+    [Tags]        KOL-15468
+   Kiểm tra mapping hàng hóa trước khi sao chép            DauTshop                      2111442275-1670292850259-1
+   Sao chép hàng hóa trên sàn theo ItemId                  DauTshop                      9930838169
+   Kiểm tra sau khi sao chép hàng đã có lk                 DauTshop                      Bát giấy dùng 1 lần     2111442275-1670292850259-1
 
 [Lazada] Sao chép hàng ở kv sau đó đổi mã hàng sau đó sao chép lại
-     [Tags]     1111
-    Xóa tất cả hàng hóa đã sao chép trên 1 shop          DauTshop
-    Sao chép hàng hóa trên sàn theo ItemId               DauTshop                    9930838168
-    Sửa mã hàng kv sau khi sao chép                      B0001
+     [Tags]    KOL-15462
+    Xóa tất cả hàng hóa đã sao chép trên 1 shop            DauTshop
+    Sao chép hàng hóa trên sàn theo ItemId                 DauTshop                      9930838168
+    Sửa mã hàng kv sau khi sao chép                        2111442275-1670292850259-0    B001
+    Sao chép hàng hóa trên sàn theo ItemId                 DauTshop                      9930838168
+    Kiểm tra sau khi sao chép hàng đã có lk                DauTshop                      Bát giấy dùng 1 lần      2111442275-1670292850259-0
 
+[Lazada] Hủy liên kết hàng hóa sau khi sao chép và đã bật auto mapping khi trùng SKU -Mã hàng
+    [Tags]    KOL-15470
+    [Setup]     Thay đổi channel id                        DauTshop
+   Xóa tất cả hàng hóa đã sao chép trên 1 shop             DauTshop
+   Sao chép hàng hóa trên sàn theo ItemId                  DauTshop                      9930838168
+   Hủy lk hàng hóa khi đang bật auto mapping               DauTshop                      2111442275-1670292850259-0
+
+[Lazada] Check sao chép ở bước 2 sau khi kết nối shop không bật đồng bộ tồn giá
+    [Tags]   KOL-15485
+    Xóa tất cả hàng hóa đã sao chép trên 1 shop             DauTshop
+    Sao chép hàng hóa trên sàn theo ItemId                  DauTshop                      9930838169
+    Kiểm tra nội dung đồng bộ trên lịch sử thao tác khi tắt đồng bộ tồn giá         Đồng bộ thông tin số lượng hàng hóa sẵn bán: Lazada shop: Nguyentrangtmk49@gmail.com,
+    ...                                                          Số lượng sẵn bán: = Tồn kho - Đặt hàng ${ma_sp_kv} thành công: SL sẵn bán: ${ton_kho}
+
+    #Kiểm tra đồng bộ tồn kho trên Lazada thông qua API     2111442275-1670292850259-1       ${ton_kho}
+    Kiểm tra nội dung đồng bộ trên lịch sử thao tác khi tắt đồng bộ tồn giá       Đồng bộ thông tin giá bán hàng hóa: Lazada shop: Nguyentrangtmk49@gmail.com, Bảng giá bán:
+    ...                                                                         Bảng giá khuyến mãi: Bảng giá chung - ${ma_sp_kv} thành công: Giá bán:${giá}
+
+[Lazada] Check sao chép ở bước 2 sau khi kết nối shop bật đồng bộ tồn giá
+     [Tags]    1111
+#    Xóa tất cả hàng hóa đã sao chép trên 1 shop             DauTshop
+#    Sao chép hàng hóa trên sàn theo ItemId                  DauTshop                      9930838169
+#    Lấy thông tin cấu hình thiết lập                        lazada
+#    Bật đồng bộ tồn                                         lazada               # distribute_multimapping=${False}
+#    Bật đồng bộ giá                                         lazada
+#    Kiểm tra nội dung đồng bộ trên lịch sử thao tác khi bật đồng bộ tồn giá         Đồng bộ thông tin số lượng hàng hóa sẵn bán: Lazada shop: Nguyentrangtmk49@gmail.com,
+    ...                                                          Số lượng sẵn bán: = Tồn kho - Đặt hàng ${ma_sp_kv} thành công: SL sẵn bán: ${ton_kho}
+    #Kiểm tra nội dung đồng bộ trên lịch sử thao tác        Đồng bộ thông tin giá bán hàng hóa: Lazada shop: Nguyentrangtmk49@gmail.com, Bảng giá bán:
+    #...                                                                         Bảng giá khuyến mãi: Bảng giá chung - ${ma_sp_kv} thành công: Giá bán:${giá}
+    check 123
 
 
 
