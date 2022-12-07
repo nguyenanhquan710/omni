@@ -60,7 +60,7 @@ Kiểm tra khách hàng KV đã tồn tại
     run keyword if    '${check}'=='False'    Tạo khách hàng       ${ten_kh}        ${sdt_kh}
 
 Set bearer token cho testcase mobile
-    ${bearer}    get bearer token from app     ${Retailer}     ${User_Name}     ${pass_word}
+    ${bearer}    get bearer token from app     ${retailer}     ${user_name}     ${password}
     set test variable    ${bearer}     ${bearer}
 
 Get thông tin công nợ KH trước khi đặt hàng

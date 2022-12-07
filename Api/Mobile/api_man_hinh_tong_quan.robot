@@ -11,8 +11,8 @@ Resource          api_dang_nhap.robot
 *** Variables ***
 *** Keywords ***
 Lấy thông tin dashboards analysis todo-work
-    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
-    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}
+    ${bearer}    get bearer token from app    ${retailer}    ${user_name}    ${password}
+    ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}
     ${body}    set variable    {"branchId":"${BranchId}","CreatedAtEnd":1656435599,"CreatedAtStart":1651165200,"platform":"ShopeeOrder,KvOrder"}
     Create Session    session1    ${Endpoint_kiotapi}    headers=${headers}   timeout=${timeout}     max_retries=${max_retries}
     ${response}    POST request    session1    /analysis/todo-work    headers=${headers}    data=${body}
@@ -38,8 +38,8 @@ Lấy thông tin dashboards summary
     ${uri_bo_loc}    set variable if     '${bo_loc}'=='Hôm nay'    ${uri_hom_nay}
                     ...    '${bo_loc}'=='Hôm qua'    ${uri_hom_qua}
                     ...    '${bo_loc}'=='7 ngày qua'    ${uri_7ngay_qua}
-    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
-    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}
+    ${bearer}    get bearer token from app    ${retailer}    ${user_name}    ${password}
+    ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}   timeout=${timeout}     max_retries=${max_retries}
     ${response}    get request    session1    ${uri_bo_loc}    headers=${headers}
     log    ${response.json()}
@@ -62,8 +62,8 @@ Lấy thông tin dashboards product
     ${uri_bo_loc}    set variable if     '${bo_loc}'=='Hôm nay'    ${uri_hom_nay}
                     ...    '${bo_loc}'=='Hôm qua'    ${uri_hom_qua}
                     ...    '${bo_loc}'=='7 ngày qua'    ${uri_7ngay_qua}
-    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
-    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}
+    ${bearer}    get bearer token from app    ${retailer}    ${user_name}    ${password}
+    ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}   timeout=${timeout}     max_retries=${max_retries}
     ${response}    get request    session1    ${uri_bo_loc}    headers=${headers}
     log    ${response.json()}
@@ -71,8 +71,8 @@ Lấy thông tin dashboards product
     [Return]    ${response.json()}
 
 Lấy thông tin analysis user-statistic
-    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
-    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}
+    ${bearer}    get bearer token from app    ${retailer}    ${user_name}    ${password}
+    ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}
     Create Session    session1    ${Endpoint_kiotapi}    headers=${headers}   timeout=${timeout}     max_retries=${max_retries}
     ${response}    get request    session1    /analysis/user-statistic    headers=${headers}
     log    ${response.json()}

@@ -1,5 +1,5 @@
 *** Settings ***
-Resource      ../../../Tests/Api/Mobile_Testcase/Keyword/don_hang_hoa_don_kw.robot
+Resource      don_hang_hoa_don_kw.robot
 *** Variables ***
 ${ten_hh_kv_1}                      Hang test nhap hang 1357
 ${sdt_kh_1}                         0123456789
