@@ -1,4 +1,3 @@
-
 *** Settings ***
 Resource           ../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource           ../../Web/KiotViet/dang_ky.robot
