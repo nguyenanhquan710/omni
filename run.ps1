@@ -33,7 +33,7 @@ $index = $report_file.LastIndexOf("/") + 1
 $length = $report_file.Length-$index
 $html_report_file =  $report_file.Substring($index,$length)
 
-${command0} = "pip install pytesseract==0.3.9"
+${command0} = "pip list"
 Write-Host $command0
 Invoke-Expression -Command $command0
 
