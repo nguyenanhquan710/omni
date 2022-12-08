@@ -149,17 +149,17 @@ Kiểm tra nội dung đồng bộ trên lịch sử thao tác khi tắt đồng
         #run keyword if          '${i}'=='3'    FAIL     ${TEST_TAGS} Lịch sử thao tác không có nội dung ${noi_dung}
     END
 Kiểm tra nội dung đồng bộ trên lịch sử thao tác khi bật đồng bộ tồn giá
-     [Arguments]    @{noi_dung}
-     ${resp}    Lấy nội dung Lịch sử thao tác trang 1 qua API
-    ${value}    get value from json     ${resp.json()}    $.Data[?(//2111442275-1670292850259-1//.test(@.SubContent))].Id
-
+    [Arguments]    ${ma_sp_kv}    @{noi_dung}
+    ${resp}    Lấy nội dung Lịch sử thao tác trang 1 qua API
+    ${value}    get value from json    ${resp.json()}   $..Data[?(@.SubContent=~'${ma_sp_kv}')].Id
     log    ${value}
-#    FOR     ${i}    IN RANGE     ${retry}
-#        ${check}    run keyword and return status     Kiểm tra nội dung lịch sử thao tác     @{noi_dung}
-#       exit for loop if     ${check}
-#       run keyword if     '${check}'=='False'    sleep     ${retry_interval}
-#       run keyword if          '${i}'=='3'    FAIL     ${TEST_TAGS} Lịch sử thao tác không có nội dung ${noi_dung}
-#    END
+    FOR    ${i}    IN     @{value}
+        ${resp}    Lấy nội dung chi tiết Lịch sử thao tác theo id lịch sử     ${i}
+        ${check}    run keyword and return status     should contains    ${resp.text}    @{noi_dung}
+        exit for loop if    ${check}
+        run keyword if    '${check}'=='False'    sleep   1s
+        run keyword if     '${i}'=='${value}[-1]' and '${check}'=='False'    fail
+    END
 
 Login qua API
     [Arguments]      ${shop_name}

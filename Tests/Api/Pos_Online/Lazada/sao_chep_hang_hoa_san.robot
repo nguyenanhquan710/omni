@@ -73,15 +73,10 @@ ${giá}                   66,000
     Lấy thông tin cấu hình thiết lập                        lazada
     Bật đồng bộ tồn                                         lazada               # distribute_multimapping=${False}
     Bật đồng bộ giá                                         lazada
-    Kiểm tra nội dung đồng bộ trên lịch sử thao tác khi bật đồng bộ tồn giá         Đồng bộ thông tin số lượng hàng hóa sẵn bán: Lazada shop: Nguyentrangtmk49@gmail.com,
-    ...                                                          Số lượng sẵn bán: = Tồn kho - Đặt hàng ${ma_sp_kv} thành công: SL sẵn bán: ${ton_kho}
+    Kiểm tra nội dung đồng bộ trên lịch sử thao tác khi bật đồng bộ tồn giá        Đồng bộ thông tin số lượng hàng hóa sẵn bán: LAZADA shop: Nguyentrangtmk49@gmail.com, Số lượng sẵn bán: = Tồn kho - Đặt hàng - ${ma_sp_kv} thành công
+    ...                                                          SL sẵn bán: ${ton_kho}
 #    Kiểm tra nội dung đồng bộ trên lịch sử thao tác        Đồng bộ thông tin giá bán hàng hóa: Lazada shop: Nguyentrangtmk49@gmail.com, Bảng giá bán:
 #    #...                                                                         Bảng giá khuyến mãi: Bảng giá chung - ${ma_sp_kv} thành công: Giá bán:${giá}
-    check 123
-
-
-
-
 
 
 
