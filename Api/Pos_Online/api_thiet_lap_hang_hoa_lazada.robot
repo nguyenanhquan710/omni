@@ -34,6 +34,18 @@ Lấy thông tin hàng hóa trên danh sách liên kết
     Should Be Equal As Strings    ${resp1.status_code}    200
     [Return]     ${resp1}
 
+Lấy thông tin hàng hóa trong bảng giá
+    [Arguments]        ${so_luong}=20     ${id_bang_gia}=${id_bang_gia}
+    # lấy thông tin hàng hóa trang 1
+    ${path}    set variable    /api/pricebook/getlistitems?PriceBookIds=${id_bang_gia}&%24inlinecount=allpages&%24top=${so_luong}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}      retailer=${RETAILER_NAME}
+    Create Session    lolo1    ${API_URL}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    get Request    lolo1    ${path}      headers=${headers}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    [Return]     ${resp1}
+
+
 Sao chép tất cả hàng hóa trên 1 shop
     [Arguments]     ${shop_name}    # ${sku_hh_san}
     ${channel_id}    get lazada channel id thr api    ${shop_name}

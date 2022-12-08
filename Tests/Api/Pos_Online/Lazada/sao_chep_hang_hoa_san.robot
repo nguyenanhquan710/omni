@@ -67,7 +67,7 @@ ${giá}                   66,000
     ...                                                                         Bảng giá khuyến mãi: Bảng giá chung - ${ma_sp_kv} thành công: Giá bán:${giá}
 
 [Lazada] Check sao chép ở bước 2 sau khi kết nối shop bật đồng bộ tồn giá
-     [Tags]    1111
+     [Tags]    KOL-15486
     Xóa tất cả hàng hóa đã sao chép trên 1 shop             DauTshop
     Sao chép hàng hóa trên sàn theo ItemId                  DauTshop                      9930838169
     Lấy thông tin cấu hình thiết lập                        lazada
@@ -78,7 +78,14 @@ ${giá}                   66,000
 #    Kiểm tra nội dung đồng bộ trên lịch sử thao tác        Đồng bộ thông tin giá bán hàng hóa: Lazada shop: Nguyentrangtmk49@gmail.com, Bảng giá bán:
 #    #...                                                                         Bảng giá khuyến mãi: Bảng giá chung - ${ma_sp_kv} thành công: Giá bán:${giá}
 
-
+[Lazada] Check chọn sẵn bảng giá KM đồng bộ sau đó sao chép
+   [Tags]   KOL-15490
+   Xóa tất cả hàng hóa đã sao chép trên 1 shop      DauTshop
+   Lấy ID bảng giá theo tên bảng giá                       AutoPricebook
+   Lấy thông tin cấu hình thiết lập                        lazada           ${channel_id}
+   Bật đồng bộ giá                                         lazada     0     ${id_bang_gia}
+   Sao chép hàng hóa trên sàn theo ItemId                  DauTshop          9904656066
+   Kiểm tra thông tin hàng hóa trong bảng giá              20                20145        D001-Blue-36
 
 
 
