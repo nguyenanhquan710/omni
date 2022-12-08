@@ -6,7 +6,6 @@ Library           StringFormat
 Library           ../../Common/Lib/authorize.py
 
 *** Variables ***
-${endpoint_kvpos_oders_0}                             https://k8s.kvpos.com:53025
 ${endpoint_oders_get}                               /orders/get
 
 *** Keywords ***

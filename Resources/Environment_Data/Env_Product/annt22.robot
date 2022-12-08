@@ -39,7 +39,6 @@ ${lazada_api_shop_id}       200165964007
 ${lazada_auth_id}           830
 ${lazada_shop2}             DauTshop
 ${lazada_api_shop_id2}      200167026261
-${lazada_access_token2}     50000100103bsiw1fd7c59aUQbhUudVlqGo4qvcZZoycoPiRweZFDs4KKBKryql
 
 #Tiki Shop
 ${tiki_api_endpoint}        https://api.tiki.vn

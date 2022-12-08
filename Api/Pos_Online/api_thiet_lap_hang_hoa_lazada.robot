@@ -8,6 +8,7 @@ Library           StringFormat
 Library           ../../Common/Lib/authorize.py
 
 *** Variables ***
+
 *** Keywords ***
 
 Lấy thông tin hàng hóa đã sao chép tại danh mục hàng hóa
@@ -68,7 +69,6 @@ Sao chép nhiều hàng hóa trên sàn theo parent item id
         run keyword if     '${check}'=='False'     sleep    5
         run keyword if     '${i}'=='4'    fail     Không thể sao chép hàng hóa có ${sku_hh_san} - ${item_id}
     END
-    # check kq
     [Return]     ${resp1}
 
 Sao chép hàng hóa trên sàn theo ItemId
@@ -88,7 +88,6 @@ Sao chép hàng hóa trên sàn theo ItemId
         run keyword if     '${check}'=='False'     sleep    5
         run keyword if     '${i}'=='4'    fail     Không thể sao chép hàng hóa có ${sku_hh_san} - ${item_id}
     END
-    # check kq
     [Return]     ${resp1}
 
 Thay đổi channel id

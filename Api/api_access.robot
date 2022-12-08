@@ -510,7 +510,7 @@ Lấy access token của sàn
     [Arguments]    ${ten_san_tmdt}
     ${retailer_id}    Get RetailerID
     ${header}    Create Dictionary    email=nhat.dh@citigo.com.vn
-    ${params}    Create Dictionary    shopId=${${ten_san_tmdt}_api_shop_id2}
+    ${params}    Create Dictionary    shopId=${${ten_san_tmdt}_api_shop_id}
     run keyword if    '${ten_san_tmdt}'=='tiktok'  Set To Dictionary   ${params}     retailerId=${retailer_id}
     log    ${params}
     Create Session    lolo    ${XTEAM_TOOL_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}

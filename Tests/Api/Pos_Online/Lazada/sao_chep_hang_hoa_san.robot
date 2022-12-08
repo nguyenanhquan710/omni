@@ -10,7 +10,6 @@ ${ma_sp_kv}              2111442275-1670292850259-1
 ${ton_kho}               1000
 ${giá}                   66,000
 
-
 *** Test Cases ***
 [Lazada] Check sao chép tất cả trên 1 shop
     [Tags]     #1111    #pos-api    system     dev       tiktok    copyproduct
