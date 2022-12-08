@@ -1,7 +1,7 @@
 *** Settings ***
 Resource           sao_chep_hang_hoa_san_kw.robot
-Resource    ../../../../Web/KiotViet/dang_nhap.robot
-Suite Setup        Login qua API
+
+Suite Setup        Login qua API    DauTshop
 *** Variables ***
 ${parent_item_id_1}      2107056961
 ${Item_id_1}             9930838169
@@ -16,12 +16,14 @@ ${giá}                   66,000
     Xóa tất cả hàng hóa đã sao chép trên 1 shop            DauTshop
     Sao chép tất cả hàng hóa trên 1 shop                   DauTshop
     Kiểm tra hàng hóa sau khi sao chép                     DauTshop
+    [Teardown]     run keyword and ignore error    Xóa tất cả hàng hóa đã sao chép trên 1 shop            DauTshop
 
 [Lazada] Sao chép hàng thuộc tính
      [Tags]    KOL-15451
     Lấy thông tin hàng hóa cùng ParentItemId               ${parent_item_id_1}
     Xóa tất cả hàng hóa đã sao chép trên 1 shop            DauTshop
     Sao chép nhiều hàng hóa trên sàn theo parent item id   DauTshop     ${parent_item_id_1}
+    [Teardown]     run keyword and ignore error    Xóa HH VỪA SAO CHÉP
 
 [Lazada] Sao chép sản phẩm từ nhiều shop lazada khác nhau
      [Tags]   KOL-15454
@@ -49,9 +51,9 @@ ${giá}                   66,000
 [Lazada] Hủy liên kết hàng hóa sau khi sao chép và đã bật auto mapping khi trùng SKU -Mã hàng
     [Tags]    KOL-15470
     [Setup]     Thay đổi channel id                        DauTshop
-   Xóa tất cả hàng hóa đã sao chép trên 1 shop             DauTshop
-   Sao chép hàng hóa trên sàn theo ItemId                  DauTshop                      9930838168
-   Hủy lk hàng hóa khi đang bật auto mapping               DauTshop                      2111442275-1670292850259-0
+    Xóa tất cả hàng hóa đã sao chép trên 1 shop             DauTshop
+    Sao chép hàng hóa trên sàn theo ItemId                  DauTshop                      9930838168
+    Hủy lk hàng hóa khi đang bật auto mapping               DauTshop                      2111442275-1670292850259-0
 
 [Lazada] Check sao chép ở bước 2 sau khi kết nối shop không bật đồng bộ tồn giá
     [Tags]   KOL-15485
@@ -66,15 +68,15 @@ ${giá}                   66,000
 
 [Lazada] Check sao chép ở bước 2 sau khi kết nối shop bật đồng bộ tồn giá
      [Tags]    1111
-#    Xóa tất cả hàng hóa đã sao chép trên 1 shop             DauTshop
-#    Sao chép hàng hóa trên sàn theo ItemId                  DauTshop                      9930838169
-#    Lấy thông tin cấu hình thiết lập                        lazada
-#    Bật đồng bộ tồn                                         lazada               # distribute_multimapping=${False}
-#    Bật đồng bộ giá                                         lazada
-#    Kiểm tra nội dung đồng bộ trên lịch sử thao tác khi bật đồng bộ tồn giá         Đồng bộ thông tin số lượng hàng hóa sẵn bán: Lazada shop: Nguyentrangtmk49@gmail.com,
+    Xóa tất cả hàng hóa đã sao chép trên 1 shop             DauTshop
+    Sao chép hàng hóa trên sàn theo ItemId                  DauTshop                      9930838169
+    Lấy thông tin cấu hình thiết lập                        lazada
+    Bật đồng bộ tồn                                         lazada               # distribute_multimapping=${False}
+    Bật đồng bộ giá                                         lazada
+    Kiểm tra nội dung đồng bộ trên lịch sử thao tác khi bật đồng bộ tồn giá         Đồng bộ thông tin số lượng hàng hóa sẵn bán: Lazada shop: Nguyentrangtmk49@gmail.com,
     ...                                                          Số lượng sẵn bán: = Tồn kho - Đặt hàng ${ma_sp_kv} thành công: SL sẵn bán: ${ton_kho}
-    #Kiểm tra nội dung đồng bộ trên lịch sử thao tác        Đồng bộ thông tin giá bán hàng hóa: Lazada shop: Nguyentrangtmk49@gmail.com, Bảng giá bán:
-    #...                                                                         Bảng giá khuyến mãi: Bảng giá chung - ${ma_sp_kv} thành công: Giá bán:${giá}
+#    Kiểm tra nội dung đồng bộ trên lịch sử thao tác        Đồng bộ thông tin giá bán hàng hóa: Lazada shop: Nguyentrangtmk49@gmail.com, Bảng giá bán:
+#    #...                                                                         Bảng giá khuyến mãi: Bảng giá chung - ${ma_sp_kv} thành công: Giá bán:${giá}
     check 123
 
 

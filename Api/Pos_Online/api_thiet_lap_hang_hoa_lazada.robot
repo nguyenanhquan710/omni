@@ -48,6 +48,7 @@ Sao chép tất cả hàng hóa trên 1 shop
         ${check}    run keyword and return status    should contain     ${resp1.text}    COMPLETED
         exit for loop if     ${check}
         run keyword if     '${check}'=='False'     sleep    5
+        run keyword if     '${i}'=='4'    Fail
     END
 
 Sao chép nhiều hàng hóa trên sàn theo parent item id

@@ -68,10 +68,17 @@ Tạo phí Lazada
 
 Get lazada channel id thr API
    [Arguments]     ${input_shop_lazada}
-    ${jsonpath_id_lzd}    StringFormat.Format String    $..Data[?(@.Name=~'{0}')].Id    ${input_shop_lazada}
-    ${get_channel_lzd_id}    Get data from API    ${endpoint_lazada}    ${jsonpath_id_lzd}  URL=${CHANNEL_API}
-    run keyword if     '${get_channel_lzd_id}'=='0'    FAIL    Kiểm tra lại kết nối shop
-    Return From Keyword    ${get_channel_lzd_id}
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;  accept=application/json
+    Create Session    lolo    ${CHANNEL_API}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+#    ${jsonpath_id_lzd}    StringFormat.Format String    $..Data[?(@.Name=~'{0}')].Id    ${input_shop_lazada}
+    ${resp}    Get request    lolo    ${endpoint_lazada}     headers=${headers}
+    Log    ${resp.request.body}
+    log    ${resp.status_code}
+    log    ${resp.text}
+    ${jsonpath_id_lzd}    get regexp matches    ${resp.text}    "Id":(\\d+).*"Name":"${input_shop_lazada}.*     1
+    ${id_lzd}    set variable if      ${jsonpath_id_lzd}     ${jsonpath_id_lzd}[0]     0
+    run keyword if     '${id_lzd}'=='0'    FAIL    Kiểm tra lại kết nối shop
+    Return From Keyword    ${id_lzd}
 
 Delete lazada integration thr API
     [Arguments]   ${input_shop_lazada}

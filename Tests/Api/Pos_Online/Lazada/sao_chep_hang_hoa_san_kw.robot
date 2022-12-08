@@ -64,6 +64,9 @@ Xóa tất cả hàng hóa đã sao chép trên 1 shop
     ${length}    get length     ${list_item_id}
     FOR    ${i}    IN RANGE     ${length}
         run keyword and ignore error    delete product thr api         ${list_item_sku}[${i}]
+        ${tt_hh}    api get thông tin hàng hóa trên sàn lazada    ${ten_shop}    ${list_item_id[${i}]}
+        ${check}    run keyword and return status    Should contain    ${tt_hh.text}     KvProductSku":""
+        run keyword if    '${check}'=='False'     api_lazada.Xóa mapping HH Lazada bằng sản phẩm trên sàn    ${ten_shop}    ${list_item_id[${i}]}
     END
 
 Kiểm tra hàng hóa sau khi sao chép
@@ -108,9 +111,9 @@ Sửa mã hàng kv sau khi sao chép
 
 Hủy lk hàng hóa khi đang bật auto mapping
      [Arguments]    ${shop_name}    ${sku_sp_san}
-        ${res}    API GET thông tin hàng hóa trên sàn Lazada       ${shop_name}           ${sku_sp_san}
-        ${check}    run keyword and return status      should contain               ${res.text}         KvProductSku":""
-        run keyword if    '${check}'=='False'     Xóa mapping HH Lazada bằng sản phẩm trên sàn khi đang bật auto mapping       ${shop_name}    ${sku_sp_san}
+     ${res}    API GET thông tin hàng hóa trên sàn Lazada       ${shop_name}           ${sku_sp_san}
+     ${check}    run keyword and return status      should contain               ${res.text}         KvProductSku":""
+     run keyword if    '${check}'=='False'     Xóa mapping HH Lazada bằng sản phẩm trên sàn khi đang bật auto mapping       ${shop_name}    ${sku_sp_san}
 
 Kiểm tra đồng bộ giá trên lazada thông qua API
     [Arguments]     ${shop_name}      ${gia}       ${sku_sp_san}
@@ -147,16 +150,22 @@ Kiểm tra nội dung đồng bộ trên lịch sử thao tác khi tắt đồng
     END
 Kiểm tra nội dung đồng bộ trên lịch sử thao tác khi bật đồng bộ tồn giá
      [Arguments]    @{noi_dung}
-    FOR     ${i}    IN RANGE     ${retry}
-        ${check}    run keyword and return status     Kiểm tra nội dung lịch sử thao tác     @{noi_dung}
-       exit for loop if     ${check}
-       run keyword if     '${check}'=='False'    sleep     ${retry_interval}
-       run keyword if          '${i}'=='3'    FAIL     ${TEST_TAGS} Lịch sử thao tác không có nội dung ${noi_dung}
-    END
+     ${resp}    Lấy nội dung Lịch sử thao tác trang 1 qua API
+    ${value}    get value from json     ${resp.json()}    $.Data[?(//2111442275-1670292850259-1//.test(@.SubContent))].Id
+
+    log    ${value}
+#    FOR     ${i}    IN RANGE     ${retry}
+#        ${check}    run keyword and return status     Kiểm tra nội dung lịch sử thao tác     @{noi_dung}
+#       exit for loop if     ${check}
+#       run keyword if     '${check}'=='False'    sleep     ${retry_interval}
+#       run keyword if          '${i}'=='3'    FAIL     ${TEST_TAGS} Lịch sử thao tác không có nội dung ${noi_dung}
+#    END
+
 Login qua API
+    [Arguments]      ${shop_name}
     Get BearerToken as suite variable    admin
     #Lấy access token của sàn    lazada
-    ${channel_id}     Get lazada channel id thr API     ${lazada_shop2}
+    ${channel_id}     Get lazada channel id thr API     ${shop_name}
     set suite variable    ${channel_id}     ${channel_id}
 
 check 123
