@@ -5,7 +5,6 @@ Library           RequestsLibrary
 Library           String
 Library           StringFormat
 Library           BuiltIn
-Library           JSONLibrary
 Library           ../../Common/Lib/authorize.py
 Resource          api_dang_nhap.robot
 Resource          api_man_hinh_tong_quan.robot
