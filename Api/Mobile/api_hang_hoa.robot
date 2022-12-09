@@ -252,7 +252,7 @@ Get ID hàng hóa theo tên hàng hóa
     ${list_id_sp}    Create List
     ${endpoint_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BranchId}     ${input_product}
     ${resp}    Get Request and return body    ${endpoint_hh_co_dvt}     ${Endpoint_kiotonline_web_api}
-    ${jsonpath_id_sp}    StringFormat.Format String     $.Data..ProductId
+    ${jsonpath_id_sp}    StringFormat.Format String     $..Data[?(@.FullName=='${input_product}')].Id
     ${id_hang_hoa}    Get data from response json    ${resp}    ${jsonpath_id_sp}
     set test variable    ${id_hang_hoa}     ${id_hang_hoa}
     Return From Keyword    ${id_hang_hoa}
@@ -287,7 +287,7 @@ Lấy danh sách hàng hóa KV
     ${bearer}    get bearer token from app    ${retailer}    ${user_name}    ${password}
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=False    max_retries=${max_retries}
-    ${response}    Get request   session1    /fp/products/sync?BranchId=3040&IncludeRemoved=false
+    ${response}    Get request   session1    /fp/products/sync?BranchId=${BRANCH_ID}&IncludeRemoved=false
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]     ${response}

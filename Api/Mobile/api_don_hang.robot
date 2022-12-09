@@ -618,6 +618,7 @@ Tạo đơn đặt hàng có bật giao hàng theo tên hàng hóa và id khách
     log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
 
 Tạo đơn đặt hàng có phương thức thanh toán = Thu tiền khi nhận hàng (COD)
     [Arguments]     ${product_name}    ${sdt_kh}    ${ten_kh}    ${dia_chi}=auto    ${phuong}=auto
