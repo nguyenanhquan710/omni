@@ -45,7 +45,6 @@ Lấy thông tin hàng hóa trong bảng giá
     Should Be Equal As Strings    ${resp1.status_code}    200
     [Return]     ${resp1}
 
-
 Sao chép tất cả hàng hóa trên 1 shop
     [Arguments]     ${shop_name}    # ${sku_hh_san}
     ${channel_id}    get lazada channel id thr api    ${shop_name}
@@ -54,13 +53,13 @@ Sao chép tất cả hàng hóa trên 1 shop
     ${headers}    Create Dictionary     Authorization=${bearertoken}    content-type=application/json    retailer=${RETAILER_NAME}    Accept=application/json
     Create Session    lolo1    ${endpoint_kvpos_oders}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     FOR    ${i}    IN RANGE    5
-        ${resp1}=    Post Request    lolo1    ${path}      headers=${headers}    data=${data}
-        Log    ${resp1.text}
-        Should Be Equal As Strings    ${resp1.status_code}    200
-        ${check}    run keyword and return status    should contain     ${resp1.text}    COMPLETED
-        exit for loop if     ${check}
-        run keyword if     '${check}'=='False'     sleep    5
-        run keyword if     '${i}'=='4'    Fail
+    ${resp1}=    Post Request    lolo1    ${path}      headers=${headers}    data=${data}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    ${check}    run keyword and return status    should contain     ${resp1.text}    COMPLETED
+    exit for loop if     ${check}
+    run keyword if     '${check}'=='False'     sleep    5
+    run keyword if     '${i}'=='4'    Fail
     END
 
 Sao chép nhiều hàng hóa trên sàn theo parent item id
@@ -74,13 +73,13 @@ Sao chép nhiều hàng hóa trên sàn theo parent item id
     ${headers}    Create Dictionary     Authorization=${bearertoken}    content-type=application/json    retailer=${RETAILER_NAME}    Accept=application/json
     Create Session    lolo1    ${endpoint_kvpos_oders}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     FOR    ${i}    IN RANGE    5
-        ${resp1}=    Post Request    lolo1    ${path}      headers=${headers}    data=${data}
-        Log    ${resp1.text}
-        Should Be Equal As Strings    ${resp1.status_code}    200
-        ${check}    run keyword and return status    should contain     ${resp1.text}    COMPLETED
-        exit for loop if     ${check}
-        run keyword if     '${check}'=='False'     sleep    5
-        run keyword if     '${i}'=='4'    fail     Không thể sao chép hàng hóa có ${sku_hh_san} - ${item_id}
+    ${resp1}=    Post Request    lolo1    ${path}      headers=${headers}    data=${data}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    ${check}    run keyword and return status    should contain     ${resp1.text}    COMPLETED
+    exit for loop if     ${check}
+    run keyword if     '${check}'=='False'     sleep    5
+    run keyword if     '${i}'=='4'    fail     Không thể sao chép hàng hóa có ${sku_hh_san} - ${item_id}
     END
     [Return]     ${resp1}
 
@@ -93,13 +92,13 @@ Sao chép hàng hóa trên sàn theo ItemId
     ${headers}    Create Dictionary     Authorization=${bearertoken}    content-type=application/json    retailer=${RETAILER_NAME}    Accept=application/json
     Create Session    lolo1    ${endpoint_kvpos_oders}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     FOR    ${i}    IN RANGE    1
-        ${resp1}=    Post Request    lolo1    ${path}      headers=${headers}    data=${data}
-        Log    ${resp1.text}
-        Should Be Equal As Strings    ${resp1.status_code}    200
-        ${check}    run keyword and return status    should contain     ${resp1.text}    COMPLETED
-        exit for loop if     ${check}
-        run keyword if     '${check}'=='False'     sleep    5
-        run keyword if     '${i}'=='4'    fail     Không thể sao chép hàng hóa có ${sku_hh_san} - ${item_id}
+    ${resp1}=    Post Request    lolo1    ${path}      headers=${headers}    data=${data}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    ${check}    run keyword and return status    should contain     ${resp1.text}    COMPLETED
+    exit for loop if     ${check}
+    run keyword if     '${check}'=='False'     sleep    5
+    run keyword if     '${i}'=='4'    fail     Không thể sao chép hàng hóa có ${sku_hh_san} - ${item_id}
     END
     [Return]     ${resp1}
 

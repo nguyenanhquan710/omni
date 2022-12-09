@@ -555,8 +555,6 @@ Xóa mapping HH Lazada bằng sản phẩm trên sàn khi đang bật auto mappi
     log    ${resp.status_code}
      Should Be Equal As Strings    ${resp.status_code}    400
 
-
-
 Lấy thông tin tồn kho của sp trên sàn lazada
     [Arguments]    ${item_sku}
     ${resp1}    API GET thông tin hàng hóa trên sàn Lazada              ${lazada_shop}    ${item_sku}
