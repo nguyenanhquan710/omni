@@ -10,6 +10,7 @@ ${max_retries}              3
 ${account}                  admin
 ${password}                 1
 
+<<<<<<< HEAD
 #Shopee Shop
 #${ban_hang_shopee}          https://banhang.test-stable.shopee.vn/
 #${shopee_shop}              Platform SANDBOX 3218 240f8e7da4611a92a8f6
@@ -19,6 +20,8 @@ ${password}                 1
 #${shopee_api_shop_id}       2962
 #${shopee_webhook_url}       https://kvpos.com:53922
 ${shopee_auth_id}           829
+=======
+>>>>>>> develop
 
 ${ban_hang_shopee}          https://banhang.shopee.vn/
 ${shopee_shop}              kiotviet_test2021
