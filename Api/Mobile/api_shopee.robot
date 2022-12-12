@@ -243,7 +243,7 @@ get Channel Id sàn shopee
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     should contain     ${response.text}     ${shop_name}
-    ${channel_id}    get regexp matches     ${response.text}     .ChannelId.:(\\d+),"RetailerId":\\d+,"Name":"${shop_name}"    1
+    ${channel_id}    get regexp matches     ${response.text}     "ChannelId":(\\d+),"RetailerId":${RetailerId},"Name":"${shop_name}"    1
     log    ${channel_id}[0]
     [Return]    ${channel_id}[0]
 
@@ -252,7 +252,7 @@ Mapping hàng hóa 1 -1 sàn shopee
     ${channel_id}    get Channel Id sàn shopee     ${shop_name}
     ${pr_kv_id}    Get ID hàng hóa KV theo mã hàng hóa       ${ma_hh_kv}
     # lấy thông tin hh sàn
-    ${resp}    Lấy thông tin hàng hóa trên sàn shopee chưa có liên kết với KV     ${shopee_shop}     ${sku_hh_san}
+    ${resp}    Lấy thông tin hàng hóa trên sàn shopee chưa có liên kết với KV     ${shop_name}     ${sku_hh_san}
     ${check}    run keyword and return status        log    ${resp.json()[0]['ParentItemId']}
     run keyword if    '${check}'=='False'    fail     Hàng hóa ${sku_hh_san} đã mapping với ${ma_hh_kv}
     ${parent_item_id}    set variable     ${resp.json()[0]['ParentItemId']}

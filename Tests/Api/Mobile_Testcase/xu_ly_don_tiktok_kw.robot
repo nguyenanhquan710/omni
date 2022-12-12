@@ -10,6 +10,10 @@ Resource      ../../../Api/Mobile/api_don_hang.robot
 
 *** Variables ***
 *** Keywords ***
+Set bearer token cho testcase mobile
+    ${bearer}    get bearer token from app     ${retailer}     ${user_name}     ${password}
+    set test variable        ${bearer}     ${bearer}
+
 Tạo đơn đặt hàng Tiktok
     [Arguments]    ${list_sku_san_pham}
     ${order_id}    Tạo đơn đặt hàng tiktok qua API     ${list_sku_san_pham}      ${tiktok_shop}

@@ -70,7 +70,7 @@ ${user_name}                    admin
 ${password}                    123
 ${Retailer}                     autofreeline02
 ${BranchId}                     3040
-${retailer}                   667336
+${retailer_id}                     667336
 ${ProductCode}                  SP3534711
 ${ProductId}                    63744
 ${Product_name}                 HH Test auto 111
