@@ -36,8 +36,8 @@ Click hủy đơn hàng shopee tại tab chưa xử lý
     [Return]    ${response}
 
 Tìm kiếm đơn hàng theo tab
-    [Documentation]     ${ten_tab} = unprocessed (Chưa xử lý)
-        ...     ${ten_tab} = processed (đã xử lý)
+    [Documentation]     ${ten_tab} = unprocessed    (Chưa xử lý)         ${ten_tab} = shipping    (Đang giao)
+        ...             ${ten_tab} = processed      (đã xử lý)           ${ten_tab} = shipped     (Đang giao)
     [Arguments]    ${ma_don_hang}    ${ten_tab}
     ${path}    set variable     /orders/${ma_don_hang}?tab=${ten_tab}
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    Content-Type=application/json; charset=utf-8

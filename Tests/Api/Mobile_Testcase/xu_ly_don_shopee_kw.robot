@@ -14,10 +14,18 @@ ${so_luong_san_pham}                1
 ${gia_san_pham}                     120000
 ${ma_hh_kv}                         15264shopee6qw84
 *** Keywords ***
+Tạo đơn trả hàng hoàn tiền sàn shopee
+    [Arguments]     ${ma_hh_kv}    ${so_luong_san_pham}   ${gia_san_pham}    ${return_stt}=REQUESTED
+    ${order_sn}    Tạo đơn hàng return sàn Shopee app free Mobile    ${shopee_shop}       ${ma_hh_kv}   ${so_luong_san_pham}   ${gia_san_pham}    REQUESTED   45584
+#    ${res}    Lấy danh sách đơn hàng hoàn trả
+#    should contain      ${res.text}    ${order_sn}
+#    set test variable      ${returnsn}     ${res.json()['returns'][0]['returnsn']}
+#    set test variable      ${order_sn}     ${order_sn}
+
 Kiểm tra chi tiết đơn hàng
-    [Arguments]     ${ma_don_hang}    @{check_msg}
-    ${resp}    Lấy thông tin chi tiết đơn hàng tại tab chưa xử lý    ${ma_don_hang}
-    should contains    ${resp}     @{check_msg}
+    [Arguments]     ${ma_don_hang}    ${ten_tab}    @{check_msg}
+    ${resp}    Tìm kiếm đơn hàng theo tab    ${ma_don_hang}    ${ten_tab}
+    should contains    ${resp.text}     @{check_msg}
 
 Kiểm tra hàng hóa đã mapping đúng sản phẩm
     [Arguments]    ${ma_hh_kv}     ${sku_hh_san}
@@ -33,7 +41,6 @@ Kiểm tra hàng hóa đã mapping đúng sản phẩm
 Chờ đến khi đơn hàng về theo tab
     [Arguments]    ${ma_don_hang}    ${ten_tab}
     wait until keyword succeeds     ${retry}x    ${retry_interval}    Tìm kiếm đơn hàng theo tab    ${ma_don_hang}    ${ten_tab}
-
 
 Kiểm tra nhóm hàng KV đã được tạo
     [Arguments]    ${ten_nhom_hang}

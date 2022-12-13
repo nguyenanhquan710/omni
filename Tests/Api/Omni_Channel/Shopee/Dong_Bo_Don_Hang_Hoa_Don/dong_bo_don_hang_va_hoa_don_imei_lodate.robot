@@ -13,6 +13,7 @@ ${SUITE_DOCUMENTATION}    ...     Key: 1, Value: "Chờ xử lý"               
 *** Test Cases ***
 [Shopee] IMEI Tạo đơn khi Tắt tự động xác nhận vân đơn đã chuyển hoàn (trạng thái CANCELLED - LOGISTICS_DELIVERY_FAILED)
     [Tags]     KOL-1681  shopee     dev   system   api   order
+    Kiểm tra hàng hóa imei KV đã được tạo                           KOL1680SHOPEEiMEI           KOL-1680 Tạo đơn đặt hàng IMEI shopee 47sfe
     Lấy thông tin cấu hình thiết lập                                shopee
     # confirm_returning=${False}    Tắt xác nhận vận đơn chuyển hoàn
     Bật/Tắt đồng bộ đơn hàng                                        shopee        confirm_returning=${False}
@@ -49,6 +50,7 @@ ${SUITE_DOCUMENTATION}    ...     Key: 1, Value: "Chờ xử lý"               
 
 [Shopee] LODATE Tạo đơn khi Tắt tự động xác nhận vân đơn đã chuyển hoàn (trạng thái CANCELLED - LOGISTICS_DELIVERY_FAILED)
     [Tags]     KOL-1685  shopee     dev   system   api   order
+    Kiểm tra hàng hóa lodate KV đã được tạo                         KOL1689dhhrlwleuufshopee     KOL-1689 Tạo đơn đặt hàng lodate shopee
     Lấy thông tin cấu hình thiết lập                                shopee
     # confirm_returning=${False}    Tắt xác nhận vận đơn chuyển hoàn
     Bật/Tắt đồng bộ đơn hàng                                        shopee        confirm_returning=${False}
@@ -168,6 +170,7 @@ ${SUITE_DOCUMENTATION}    ...     Key: 1, Value: "Chờ xử lý"               
 
 [Shopee] Tạo đơn đặt hàng và hóa đơn trên sàn Shopee với hàng Imei
     [Tags]     KOL-1680    shopee   smoke   dev   system   api   order
+    Kiểm tra hàng hóa imei KV đã được tạo                           KOL1680SHOPEEiMEI               KOL-1680 Tạo đơn đặt hàng IMEI shopee 47sfe
     Lấy thông tin cấu hình thiết lập                                shopee
     Bật/Tắt đồng bộ đơn hàng                                        shopee
     Tạo biến hàng hóa sàn và KV                                     SP9555559057                    KOL1680SHOPEEiMEI    KOL-1680 Tạo đơn đặt hàng IMEI shopee 47sfe
