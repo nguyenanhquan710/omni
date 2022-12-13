@@ -93,9 +93,40 @@ Tab xử lý đơn - Chưa xử lý - Đơn đặt hàng kv - khách lẻ - ko g
 
 [Xử lý đơn - Chưa xử lý] [Hủy đơn] của Đơn thường - KH KO - Đã thanh toán
     [Tags]    KOL-12420      api-mobile     system        free
-    
+    Kiểm tra hàng hóa KV đã được tạo                      ${hh_test_don_hang}             auto_test
+    Kiểm tra khách hàng KV đã tồn tại                     ${sdt_kh_test_don_hang}
+    Get ID hàng hóa theo tên hàng hóa                     ${hh_test_don_hang}
+    Tạo đơn đặt hàng đã thanh toán có giao hàng và KH xác định    ${sdt_kh_test_don_hang}    ${id_hang_hoa}     ${hh_test_don_hang}    ${ma_hh_test_don_hang}    1000
+    Get công nợ của khách hàng theo sdt                   ${sdt_kh_test_don_hang}
+    Hủy đơn hàng                                          ${id_don_hang}
+    So sánh công nợ của khách hàng sau khi xử lý đơn      ${sdt_kh_test_don_hang}    ${cong_no}    1000
+
+[Xử lý đơn - Chưa xử lý] [Hủy đơn] của Đơn thường - khách lẻ - đã thanh toán
+    [Tags]    KOL-12418      api-mobile     system        free
+    Kiểm tra hàng hóa KV đã được tạo                        ${hh_test_don_hang}             auto_test
+    Tạo đơn hàng khách lẻ đã thanh toán theo tên hàng hóa   ${hh_test_don_hang}
+    Hủy đơn hàng                                            ${id_don_hang}
+
+[Xử lý đơn - Chưa xử lý] Cập nhật Hàng hóa của Đơn thường - thay đổi SL HH trong đơn + thay đổi giá sản phẩm
+    [Tags]    KOL-12341      api-mobile     system        free
+    Kiểm tra hàng hóa KV đã được tạo                        ${hh_test_don_hang}             auto_test
+    Lấy ID hàng hóa KV                                                               ${ma_hh_test_don_hang}
+    Tạo đơn đặt hàng KV theo id hàng hóa                                             ${id_hang_hoa}
+    Xử lý đơn bằng cách thay đổi số lượng HH và giảm giá HH trong đơn theo %         ${ma_hh_test_don_hang}     ${ma_don_hang}      ${OrderId}      ${so_luong}    2    50
 
 *** Keywords ***
+Tạo đơn hàng khách lẻ đã thanh toán theo tên hàng hóa
+    [Arguments]     ${product_name}
+    ${ma_don_hang}    ${id_don_hang}    Tạo hóa đơn thanh toán khách lẻ có bật giao hàng theo tên hàng hóa      ${product_name}
+    set test variable    ${ma_don_hang}     ${ma_don_hang}
+    set test variable    ${id_don_hang}     ${id_don_hang}
+
+Tạo đơn đặt hàng đã thanh toán có giao hàng và KH xác định
+    [Arguments]    ${sdt_kh}    ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}
+    ${ma_don_hang}    ${InvoiceId}    Tạo đơn hàng đã thanh toán có giao hàng và KH xác định        ${sdt_kh}    ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}
+    set test variable    ${ma_don_hang}     ${ma_don_hang}
+    set test variable    ${id_don_hang}       ${InvoiceId}
+
 Tạo mới KH KV
     [Arguments]    ${ten_kh}=random    ${dien_thoai}=random    ${dia_chi}=1A Yết Kiêu
     ${cus_inf}      Tạo khách hàng      ${ten_kh}    ${dien_thoai}    ${dia_chi}

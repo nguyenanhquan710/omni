@@ -771,6 +771,11 @@ Tạo hóa đơn thanh toán khách lẻ có bật giao hàng theo tên hàng h�
     log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
+    ${InvoiceId}    get value from json    ${response.json()}       $.Id
+    ${ma_don_hang}    get value from json    ${response.json()}       $.Code
+    ${id_don_hang}    set variable    ${InvoiceId}[0]
+    ${ma_don_hang}    set variable    ${ma_don_hang}[0]
+    [Return]    ${ma_don_hang}    ${id_don_hang}
 
 Tạo hóa đơn thanh toán giảm giá VND cho đơn hàng theo tên hàng hóa
     [Arguments]     ${product_name}     ${gia_giam}

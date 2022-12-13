@@ -115,3 +115,33 @@ Xử lý đơn có giao hàng bằng việc thêm mới địa chỉ nhận hàn
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
+
+Hủy đơn hàng
+    [Arguments]    ${id_don_hang}
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=False
+    ${response}    DELETE REQUEST    session1    /fp/Orders/${id_don_hang}?IsVoidPayment=1
+    log    ${response.json()}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
+Xử lý đơn bằng cách thay đổi số lượng HH và giảm giá HH trong đơn theo %
+    [Arguments]     ${ma_hh_kv}     ${ma_don_hang}      ${OrderId}      ${so_luong}     ${so_luong_thay_doi}    ${%_gia_giam}
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${id_hang_hoa}     Get ID hàng hóa KV theo mã hàng hóa     ${ma_hh_kv}
+    ${product_code}    Get thông tin hàng hóa trên app         ${id_hang_hoa}
+    ${sl_tong}      evaluate    ${so_luong}+${so_luong_thay_doi}
+    ${tong_tien}    evaluate    ${sl_tong}*${gia_ban}
+    ${discount}    evaluate     ${tong_tien}*${%_gia_giam}/100
+    ${amount}       evaluate    ${tong_tien}-${discount}
+    ${body}     catenate    { "Invoice": { "BranchId": ${BRANCH_ID}, "Description": "", "Discount": ${discount}, "DiscountRatio": ${%_gia_giam}, "FromFbPos": false, "InvoiceDetails": [ { "Discount": 0, "OrderDetailId": 0, "Price": ${gia_ban}, "ProductCode": "${product_code}", "ProductId": ${id_hang_hoa}, "Quantity": ${sl_tong} } ], "OrderCode": "${ma_don_hang}", "OrderId": ${OrderId}, "Payments": [ { "Amount": ${amount}, "Id": -1, "Method": "Transfer" } ], "PaymingAmount": ${amount}, "PriceBookId": 0, "SaleChannelId": 0, "SoldById": 1001324898, "Total": ${amount}, "TotalInvoice": ${amount}, "TotalPaymentInvoice": ${amount}, "UsingCod": 0 } }
+    log    ${body}
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=False
+    ${response}    POST REQUEST    session1    /fp/invoices?v=1    data=${body}
+    log    ${response.json()}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
