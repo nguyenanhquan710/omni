@@ -19,7 +19,53 @@ ${popup_quang_cao_FB}         //div[text()='Nhấn để mở danh sách hội t
 ${button_close_FB}            //a[text()='Đóng']
 
 *** Keywords ***
-Kiểm tra và hủy liên kết hh đối với sp trên sàn
+Kiểm tra đồng bộ tồn giá lên sàn
+    [Arguments]    ${lazada_shop}     ${ma_sku_san}     ${ton_moi}    ${gia_moi}
+    ${fail_retry}    evaluate     ${retry}-1
+    FOR     ${i}     IN RANGE        ${retry}
+        ${res}     api_lazada.API GET thông tin hàng hóa trên sàn Lazada      ${lazada_shop}    ${ma_sku_san}
+        ${item_id}      get value from json     ${res.json()}     $.Data..ItemId
+        ${parent_item_id}    get value from json     ${res.json()}    $.Data..ParentItemId
+        ${response}     Get item information via Lazada api     ${parent_item_id}[0]   ${item_id}[0]
+        log    ${response.json()['data']['skus'][0]['quantity']}
+        ${check1}    run keyword and return status    should be equal as numbers     ${response.json()['data']['skus'][0]['price']}     ${gia_moi}
+        ${check2}    run keyword and return status    should be equal as numbers     ${response.json()['data']['skus'][0]['quantity']}    ${ton_moi}
+        ${check}    set variable if    '${check1}'=='True' and '${check2}'=='True'     PASS    FAIL
+        exit for loop if    '${check}'=='PASS'
+        RUN KEYWORD IF     '${check}'=='FAIL'     sleep      ${retry_interval}
+        run keyword if     '${i}'=='${fail_retry}'    FAIL      KHÔNG ĐỒNG BỘ ĐƯỢC TỒN GIÁ
+    END
+
+Kiểm tra không đồng bộ tồn giá lên sàn
+    [Arguments]    ${lazada_shop}     ${ma_sku_san}     ${ton_moi}    ${gia_moi}
+    sleep     1m
+    ${res}     api_lazada.API GET thông tin hàng hóa trên sàn Lazada      ${lazada_shop}    ${ma_sku_san}
+    ${item_id}      get value from json     ${res.json()}     $.Data..ItemId
+    ${parent_item_id}    get value from json     ${res.json()}    $.Data..ParentItemId
+    ${response}     Get item information via Lazada api     ${parent_item_id}[0]   ${item_id}[0]
+    log    ${response.json()['data']['skus'][0]['quantity']}
+    should not be equal as numbers     ${response.json()['data']['skus'][0]['price']}     ${gia_moi}
+    should not be equal as numbers     ${response.json()['data']['skus'][0]['quantity']}    ${ton_moi}
+
+Thay đổi tồn giá sản phẩm KV
+    [Arguments]    ${ma_sp_kv}
+    ${ton}    generate random string     2      456789
+    ${gia}    generate random string     2      456789
+    set test variable    ${ton}    ${ton}
+    set test variable    ${gia}    ${gia}000
+    Update product thr API     pro    ${ma_sp_kv}     none   ${gia}      ${ton}
+
+Kiếm tra hàng hóa đã tồn tại liên kết
+    [Arguments]    ${shop_name}    ${item_inf}      @{check_msg_list}    # ${item_inf} = item ID hoặc item Sku hàng hóa sàn
+    ${resp}    Sao chép hàng hóa trên sàn theo ItemId                  ${shop_name}      9930838168
+    should contains    ${resp.text}     @{check_msg_list}
+
+Kiểm tra hàng hóa đã sao chép
+    [Arguments]     ${lazada_shop}     ${sku_hh_san}    @{check_msg}
+    ${resp}    API GET thông tin hàng hóa trên sàn Lazada     ${lazada_shop}    ${sku_hh_san}
+    should contains     ${resp.text}     @{check_msg}
+
+Kiểm tra và xóa hàng hóa KV trước khi sao chép
     [Arguments]    ${lazada_shop}    @{list_sku_sp_san}
     ${length}    get length     ${list_sku_sp_san}
     FOR    ${i}    IN RANGE     ${length}
@@ -38,9 +84,9 @@ Lấy thông tin hàng hóa cùng ParentItemId
     ${itemName_list}    get value from json    ${resp1.json()}    $..Data[?(@.ParentItemId==${parent_item_id})].ItemName
     ${lenght}    get length     ${itemID_list}
     FOR    ${i}    IN RANGE    ${lenght}
-    set test variable     ${sku_hh_${i}}            ${sku_list[${i}]}
-    set test variable     ${ten_hh_san_${i}}        ${itemName_list[${i}]}
-    set test variable     ${item_id_${i}}           ${itemID_list[${i}]}
+        set test variable     ${sku_hh_${i}}            ${sku_list[${i}]}
+        set test variable     ${ten_hh_san_${i}}        ${itemName_list[${i}]}
+        set test variable     ${item_id_${i}}           ${itemID_list[${i}]}
     END
 
 Lấy thông tin hàng hóa theo ItemId
@@ -110,10 +156,9 @@ Sửa mã hàng kv sau khi sao chép
     Update product thr API      none     ${Ma_sp}    ${Ma_moi}    none   none
 
 Hủy lk hàng hóa khi đang bật auto mapping
-     [Arguments]    ${shop_name}    ${sku_sp_san}
-     ${res}    API GET thông tin hàng hóa trên sàn Lazada       ${shop_name}           ${sku_sp_san}
-     ${check}    run keyword and return status      should contain               ${res.text}         KvProductSku":""
-     run keyword if    '${check}'=='False'     Xóa mapping HH Lazada bằng sản phẩm trên sàn khi đang bật auto mapping       ${shop_name}    ${sku_sp_san}
+     [Arguments]    ${shop_name}    ${sku_sp_san}    @{check_msg_list}
+     ${resp}    Xóa mapping HH Lazada bằng sản phẩm trên sàn khi đang bật auto mapping       ${shop_name}    ${sku_sp_san}
+     should contains      ${resp.text}    @{check_msg_list}
 
 Kiểm tra đồng bộ giá trên lazada thông qua API
     [Arguments]     ${shop_name}      ${gia}       ${sku_sp_san}
@@ -138,26 +183,17 @@ Kiểm tra đồng bộ tồn kho trên Lazada
     log    ${response.json()['data']['skus'][0]['quantity']}
     should be equal as numbers     ${response.json()['data']['skus'][0]['quantity']}    ${ton}
 
-Kiểm tra nội dung đồng bộ trên lịch sử thao tác khi tắt đồng bộ tồn giá
-    [Arguments]    @{noi_dung}
-    FOR     ${i}    IN RANGE     ${retry}
-    ${check}    run keyword and return status     Kiểm tra nội dung lịch sử thao tác     @{noi_dung}
-    should be equal as strings      ${check}     False
-        #exit for loop if     ${check}
-       # run keyword if     '${check}'=='False'    sleep     ${retry_interval}
-        #run keyword if          '${i}'=='3'    FAIL     ${TEST_TAGS} Lịch sử thao tác không có nội dung ${noi_dung}
-    END
 Kiểm tra nội dung đồng bộ trên lịch sử thao tác khi bật đồng bộ tồn giá
     [Arguments]    ${ma_sp_kv}    @{noi_dung}
     ${resp}    Lấy nội dung Lịch sử thao tác trang 1 qua API
     ${value}    get value from json    ${resp.json()}   $..Data[?(@.SubContent=~'${ma_sp_kv}')].Id
     log    ${value}
     FOR    ${i}    IN     @{value}
-    ${resp}    Lấy nội dung chi tiết Lịch sử thao tác theo id lịch sử     ${i}
-    ${check}    run keyword and return status     should contains    ${resp.text}    @{noi_dung}
-    exit for loop if    ${check}
-    run keyword if    '${check}'=='False'    sleep   1s
-    run keyword if     '${i}'=='${value}[-1]' and '${check}'=='False'    fail
+        ${resp}    Lấy nội dung chi tiết Lịch sử thao tác theo id lịch sử     ${i}
+        ${check}    run keyword and return status     should contains    ${resp.text}    @{noi_dung}
+        exit for loop if    ${check}
+        run keyword if    '${check}'=='False'    sleep   1s
+        run keyword if     '${i}'=='${value}[-1]' and '${check}'=='False'    fail
     END
 
 Login qua API
@@ -179,7 +215,7 @@ Kiểm tra thông tin hàng hóa trong bảng giá
     run keyword if    '${check}'=='False'     fail     Hàng hóa không có trong bảng giá
 
 Xóa HH vừa sao chép theo item_id
-     [Arguments]    ${ten_shop}    ${Item_id}
+    [Arguments]    ${ten_shop}    ${Item_id}
     ${channel_id}    get lazada channel id thr api   ${ten_shop}
     Lấy thông tin cấu hình thiết lập            lazada      ${channel_id}
     Tùy chỉnh đồng bộ mapping hàng hóa          lazada    False

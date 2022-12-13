@@ -564,3 +564,4 @@ Xóa mapping HH Lazada bằng sản phẩm trên sàn khi đang bật auto mappi
     Log    ${resp.text}
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    400
+    [Return]     ${resp}
