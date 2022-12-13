@@ -152,12 +152,14 @@ Lấy thông tin hàng hóa sàn Tiktok
     set test variable     ${${ten_hh_san}}     ${resp.json()['Data'][0]['ItemName']}
     set test variable     ${${item_id}}     ${resp.json()['Data'][0]['ItemId']}
 
-Kiểm tra và hủy liên kết hh đối với sp trên sàn
+Kiểm tra và xóa hàng hóa KV trước khi sao chép
     [Arguments]    ${tiktok_shop}    @{list_sku_sp_san}
+    ${length}    get length     ${list_sku_sp_san}
     FOR    ${i}    IN     @{list_sku_sp_san}
-        ${res}    API GET thông tin hàng hóa trên sàn tiktok          ${tiktok_shop}       ${i}
+        run keyword and ignore error    delete product thr api         ${list_sku_sp_san}[${i}]
+        ${res}    API GET thông tin hàng hóa trên sàn tiktok          ${tiktok_shop}       ${list_sku_sp_san}[${i}]
         ${check}    run keyword and return status      should contain               ${res.text}         KvProductSku":""
-        run keyword if    '${check}'=='False'     Xóa mapping hàng hóa trên sàn tiktok     ${tiktok_shop}    ${i}
+        run keyword if    '${check}'=='False'     Xóa mapping hàng hóa trên sàn tiktok     ${tiktok_shop}    ${list_sku_sp_san}[${i}]
     END
 
 Login qua API

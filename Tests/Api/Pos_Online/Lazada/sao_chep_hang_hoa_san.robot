@@ -27,21 +27,21 @@ ${ma_sp_kv}              2111442275-1670292850259-1
 
 [Lazada] Sao chép sản phẩm từ nhiều shop lazada khác nhau
     [Tags]   KOL-15454    pos-api    system     dev       lazada    copyproduct    live
-    Lấy thông tin hàng hóa theo ItemId                     71920                         9930838169
+    Lấy thông tin hàng hóa theo ItemId                     71920                         ${Item_id_1}
     Xóa tất cả hàng hóa đã sao chép trên 1 shop            DauTshop
-    Sao chép hàng hóa trên sàn theo ItemId                 DauTshop                      9930838169
-    Lấy thông tin hàng hóa theo ItemId                     71784                         6183889561
+    Sao chép hàng hóa trên sàn theo ItemId                 DauTshop                      ${Item_id_1}
+    Lấy thông tin hàng hóa theo ItemId                     71784                         ${Item_id_2}
     Xóa tất cả hàng hóa đã sao chép trên 1 shop            QUẦN ÁO BABY 1612600626
-    Sao chép hàng hóa trên sàn theo ItemId                 QUẦN ÁO BABY 1612600626       6183889561
-    [Teardown]    run keyword and ignore error   Xóa HH vừa sao chép theo item_id        DauTshop        9930838169
-                  run keyword and ignore error   Xóa HH vừa sao chép theo item_id        QUẦN ÁO BABY 1612600626      6183889561
+    Sao chép hàng hóa trên sàn theo ItemId                 QUẦN ÁO BABY 1612600626       ${Item_id_2}
+    [Teardown]    run keyword and ignore error   Xóa HH vừa sao chép theo item_id        DauTshop        ${Item_id_1}
+                  run keyword and ignore error   Xóa HH vừa sao chép theo item_id        QUẦN ÁO BABY 1612600626      ${Item_id_2}
 
 [Lazada] Sao chép hàng trên sàn đang có lk với hàng kv
    [Tags]        KOL-15457    pos-api    system     dev       lazada    copyproduct    live
    Kiểm tra mapping hàng hóa trước khi sao chép            DauTshop                      ${ma_sp_kv}
-   Sao chép hàng hóa trên sàn theo ItemId                  DauTshop                      9930838169
+   Sao chép hàng hóa trên sàn theo ItemId                  DauTshop                      ${Item_id_1}
    Kiểm tra sau khi sao chép hàng đã có lk                 DauTshop                      Bát giấy dùng 1 lần     2111442275-1670292850259-1
-   [Teardown]    run keyword and ignore error              Xóa HH vừa sao chép theo item_id        DauTshop     9930838169
+   [Teardown]    run keyword and ignore error              Xóa HH vừa sao chép theo item_id        DauTshop     ${Item_id_1}
 
 [Lazada] Sao chép hàng ở kv sau đó đổi mã hàng sau đó sao chép lại
     [Tags]    KOL-15462    pos-api    system     dev       lazada    copyproduct    live
