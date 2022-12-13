@@ -11,6 +11,42 @@ Resource          ../../Common/Lib/list_dictionary.robot
 *** Variables ***
 
 *** Keywords ***
+Tạo đơn đặt hàng Lazada qua API
+    [Arguments]    ${list_sku_san_pham}    ${oder_status}    ${khu_vuc}=Viet Nam    ${ShippingFee}=0        ${VoucherSeller}=${EMPTY}
+    ${rand_str}       generate random string    10
+    ${rand_num}       generate random string    8    [NUMBERS]
+    ${ten_kh}       catenate    AUTO_NAME_${rand_str}
+    ${dia_chi}      catenate    AUTO_ADDRESS_${rand_str}
+    ${phuong_xa}    catenate    AUTO_ADDRESS2_${rand_str}
+    ${dien_thoai}   catenate    09${rand_num}
+    ${length}     Get Length    ${list_sku_san_pham}
+    ${order_number}     Generate Random String      5     [NUMBERS]
+    ${data_item}      Create List
+    FOR    ${index}      IN RANGE    ${length}
+         Append To List     ${data_item}     {"OrderItemId":"","Sku":"${list_sku_san_pham[${index}]}","ShippingType":"dropshipping","Status":"${oder_status}","ShipmentProvider":"","VoucherSeller":"${VoucherSeller}"}
+    END
+    Log     ${data_item}
+    ${data_item}    Convert List to String    ${data_item}
+    ${data_str}    Set Variable    {"Order":{"OrderNumber":"${order_number}","AddressBilling":{"FirstName":"${ten_kh}","LastName":"","Phone":"${dien_thoai}"},"AddressShipping":{"FirstName":"${ten_kh}","LastName":"","Address1":"${dia_chi}","Ward":"${phuong_xa}","Region":"${khu_vuc}","Phone":"${dien_thoai}"},"ShippingFee":"${ShippingFee}","WarehouseCode":"dropshipping","OrderItems":[${data_item}],"UserId":"lazada4@gmail.com"}}
+    Log    ${data_str}
+    ${headers}    Create Dictionary    Content-Type=application/json;charset=UTF-8
+    Create Session    lolo      ${endpoint_lazada_tool}        verify=False   timeout=${timeout}     max_retries=${max_retries}
+    FOR      ${time}     IN RANGE      5
+        ${resp}=    Post Request    lolo    /Orders   data=${data_str}    headers=${headers}
+        Exit For Loop If    '${resp.status_code}'=='204'
+    END
+    Log    ${resp.request.body}
+    log    ${resp.status_code}
+    log    ${resp.text}
+    Should Be Equal As Strings    ${resp.status_code}    204
+    ${info}    create dictionary
+    ...    ten_kh=${ten_kh}
+    ...    dia_chi=${dia_chi}
+    ...    phuong_xa=${phuong_xa}
+    ...    dien_thoai=${dien_thoai}
+    ...    ma_dh_lazada=${order_number}
+    [Return]    ${info}
+
 Lấy thông tin hàng hóa trên sàn lazada chưa có liên kết với KV
     [Documentation]     Chú ý chỉ lấy được tên hàng hóa chưa có liên kết, nếu hàng hóa này có liên kết với hàng hóa KV rồi sẽ không tìm thấy hàng hóa
     [Arguments]     ${shop_name}    ${sku_hh_san}
