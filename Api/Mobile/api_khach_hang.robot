@@ -68,7 +68,7 @@ Tạo khách hàng
     ${cus_id}    get value from json    ${response.json()}    $.Id
     ${cus_code}    get value from json    ${response.json()}    $.Code
     ${cus_Name}    get value from json    ${response.json()}    $.Name
-    ${cus_inf}    create list      ${cus_id}[0]    ${cus_code}[0]    ${cus_Name}[0]
+    ${cus_inf}    create list      ${cus_id}[0]    ${cus_code}[0]    ${cus_Name}[0]     ${dien_thoai}
     log to console    Kh có thông tin ${cus_inf} đã được tạo
     [Return]     ${cus_inf}
 
@@ -110,3 +110,15 @@ Get công nợ của khách hàng theo sdt
     ${cus_inf}      Get thông tin KH theo số điện thoại     ${sdt}
     set test variable    ${cong_no}       ${cus_inf}[5]
     [Return]    ${cong_no}
+
+Get thông tin công nợ của khách hàng
+    [Arguments]    ${sdt}
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${cus_id}       Get ID Khách hàng theo số điện thoại Kh      ${sdt}
+    ${cus_id}       set variable    ${cus_id}[0]
+    ${headers}    Create Dictionary      Retailer=${Retailer}        Authorization=${bearer}    verify=False
+    create session    ss1    ${Endpoint_mobile}   timeout=${timeout}
+    ${response}    GET REQUEST    ss1    /fp/customers/${cus_id}/debt?GroupCode=1&skip=0&top=20    headers=${headers}
+    log    ${response.json()}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}

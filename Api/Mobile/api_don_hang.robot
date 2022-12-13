@@ -560,6 +560,7 @@ Tạo đơn đặt hàng có 2 hàng hóa
     log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
 
 Tạo đơn đặt hàng theo id hàng hóa và id khách hàng
     [Arguments]     ${product_id}    ${customer_id}
@@ -592,13 +593,15 @@ Tạo đơn đặt hàng có bật giao hàng theo tên hàng hóa và id khách
     ${cus_id}    Get ID Khách hàng theo số điện thoại Kh     ${sdt_kh}
     ${id_hang_hoa}    Get ID hàng hóa theo tên hàng hóa         ${product_name}
     ${product_code}    Get thông tin hàng hóa trên app         ${id_hang_hoa}
-    ${body}     catenate    { "Order": { "BranchId": ${BranchId}, "CustomerId": ${cus_id}, "DeliveryDetail": { "Address": "", "DeliveryBy": 1001518731, "DeliveryDetail": "[{\\"name\\":\\"${product_name}\\",\\"quantity\\":1}]", "Height": 1, "Length": 1, "Price": 0, "Receiver": "", "SenderAddress": "", "SenderLocationId": 0, "SenderMobile": "+84902197710", "SenderWardId": 0, "Status": 1, "TotalPrice": 0, "Type": 0, "UseDefaultPartner": false, "UsingPriceCod": 0, "Weight": 500, "Width": 1 }, "Description": "", "Discount": 0, "Extra": "{\\"PriceBookId\\":{\\"Id\\":0,\\"Name\\":\\"Bảng giá chung\\"},\\"Amount\\":0,\\"Method\\":{\\"Id\\":\\"Transfer\\",\\"Label\\":\\"Chuyển khoản\\"}}", "FromFbPos": false, "OrderDetails": [ { "Discount": 0, "OrderDetailId": 0, "Price": 0, "ProductCode": "${product_code}", "ProductId": ${id_hang_hoa}, "Quantity": 1 } ], "PaymingAmount": 0, "PriceBookId": 0, "SaleChannelId": 0, "SoldById": 1001324898, "Status": 0, "Total": 0, "TotalInvoice": 0, "TotalPaymentInvoice": 0, "UsingCod": 1 } }
+#    ${body}     catenate    { "Order": { "BranchId": ${BranchId}, "CustomerId": ${cus_id}[0], "DeliveryDetail": { "Address": "", "DeliveryBy": 1001518731, "DeliveryDetail": "[{\\"name\\":\\"${product_name}\\",\\"quantity\\":1}]", "Height": 1, "Length": 1, "Price": 0, "Receiver": "", "SenderAddress": "", "SenderLocationId": 0, "SenderMobile": "+84902197710", "SenderWardId": 0, "Status": 1, "TotalPrice": ${gia_ban}, "Type": 0, "UseDefaultPartner": false, "UsingPriceCod": 0, "Weight": 500, "Width": 1 }, "Description": "", "Discount": 0, "Extra": "{\\"PriceBookId\\":{\\"Id\\":0,\\"Name\\":\\"Bảng giá chung\\"},\\"Amount\\":${gia_ban},\\"Method\\":{\\"Id\\":\\"Transfer\\",\\"Label\\":\\"Chuyển khoản\\"}}", "FromFbPos": false, "OrderDetails": [ { "Discount": 0, "OrderDetailId": 0, "Price": ${gia_ban}, "ProductCode": "${product_code}", "ProductId": ${id_hang_hoa}, "Quantity": 1 } ], "PaymingAmount": ${gia_ban}, "PriceBookId": 0, "SaleChannelId": 0, "SoldById": 1001324898, "Status": 0, "Total": ${gia_ban}, "TotalInvoice": ${gia_ban}, "TotalPaymentInvoice": ${gia_ban}, "UsingCod": 1 } }
+    ${body}     catenate    { "Order": { "BranchId": ${BranchId}, "CustomerId": ${cus_id}[0], "DeliveryDetail": { "Address": "", "DeliveryBy": 1001518731, "DeliveryDetail": "[{\\"name\\":\\"${product_name}\\",\\"quantity\\":1}]", "Height": 1, "Length": 1, "Price": 0, "Receiver": "", "SenderAddress": "", "SenderLocationId": 0, "SenderMobile": "+84902197710", "SenderWardId": 0, "Status": 1, "TotalPrice": ${gia_ban}, "Type": 0, "UseDefaultPartner": false, "UsingPriceCod": 0, "Weight": 500, "Width": 1 }, "Description": "", "Discount": 0, "Extra": "{\\"PriceBookId\\":{\\"Name\\":\\"Bảng giá chung\\",\\"Id\\":0},\\"Method\\":{\\"Label\\":\\"Chuyển khoản\\",\\"Id\\":\\"Transfer\\"},\\"Amount\\":${gia_ban}}", "FromFbPos": false, "OrderDetails": [ { "Discount": 0, "OrderDetailId": 0, "Price": ${gia_ban}, "ProductCode": "${product_code}", "ProductId": ${id_hang_hoa}, "Quantity": 1 } ], "Payments": [ { "Amount": ${gia_ban}, "Id": -1, "Method": "Transfer" } ], "PaymingAmount": ${gia_ban}, "PriceBookId": 0, "SaleChannelId": 0, "SoldById": 1001324898, "Status": 0, "Total": ${gia_ban}, "TotalInvoice": ${gia_ban}, "TotalPaymentInvoice": ${gia_ban}, "UsingCod": 1 } }
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=False    max_retries=${max_retries}
     ${response}    POST REQUEST    session1    /fp/orders?v=1    data=${body}
     log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
 
 Tạo đơn đặt hàng có bật giao hàng theo tên hàng hóa và id khách hàng - nhập thông tin giao hàng
     [Arguments]     ${product_name}    ${sdt_kh}    ${ten_kh}    ${dia_chi}=auto    ${phuong}=auto

@@ -46,7 +46,7 @@ Tab xử lý đơn - Chưa xử lý - Đơn đặt hàng kv - khách lẻ - ko g
     Kiểm tra hàng hóa KV đã được tạo                                                 ${hh_test_don_hang}        auto_test
     Lấy ID hàng hóa KV                                                               ${ma_hh_test_don_hang}
     Tạo đơn đặt hàng KV theo id hàng hóa                                             ${id_hang_hoa}
-    Xử lý đơn sau đó kiểm tra số tiền khách cần trả và khách thanh toán              ${ma_hh_test_don_hang}     ${ma_don_hang}      ${OrderId}     ${OrderDetailId}      ${so_luong}
+    Xử lý đơn sau đó kiểm tra số tiền khách cần trả và khách thanh toán              ${ma_hh_test_don_hang}     ${ma_don_hang}      ${OrderId}     ${order_detail_id}      ${so_luong}
 
 [Tab xử lý đơn - Chưa xử lý - đơn đặt hàng kv - khách kv - có giao ship cod - thêm sản phẩm - thanh toán
     [Tags]    KOL-15299      api-mobile     smoke        free
@@ -58,19 +58,118 @@ Tab xử lý đơn - Chưa xử lý - Đơn đặt hàng kv - khách lẻ - ko g
     Xử lý đơn với khách KV có ship COD và thêm sản phẩm thanh toán    ${sdt_kh_test_don_hang}     ${ma_hh_test_don_hang}    ${hh_test_don_hang}     ${ma_hang_test}     ${hang_test}     ${ma_don_hang}      ${OrderId}
 
 [Tab xử lý đơn - Chưa xử lý - Đơn đặt hàng kv - khách kv - ko giao hàng - thanh toán tiền mặt/chuyển khoản - trả thừa - tính vào công nợ - thanh toán]
-    [Tags]    KOL-15290      api-mobile     smoke        free
+#    [Tags]    KOL-15290      api-mobile     smoke        free
     Kiểm tra khách hàng KV đã tồn tại                   ${sdt_kh_test_don_hang}
     Kiểm tra hàng hóa KV đã được tạo                    ${hh_test_don_hang}      auto_test
     Get công nợ của khách hàng theo sdt                 ${sdt_kh_test_don_hang}
-    Tạo đơn đặt hàng có Khách hàng và Tính vào công nợ                      ${sdt_kh_test_don_hang}         ${hh_test_don_hang}     1     20000
-    Lấy thông tin đơn đặt hàng vừa tạo
+    Tạo đơn hàng với khách hàng KV và tính vào công nợ                      ${sdt_kh_test_don_hang}         ${hh_test_don_hang}     1     20000
     Kiểm tra thông tin đơn hàng                         ${id_don_hang}      ${ma_don_hang}     "TotalPayment":20000     "Total":1000.0000
-#    So sánh công nợ của khách hàng sau khi đặt hàng     ${sdt_kh_test_don_hang}         ${cong_no}              -19000
+    Xử lý đơn bằng cách ấn thanh toán đơn hàng và không hoàn trả tạm ứng    ${sdt_kh_test_don_hang}    ${ma_hh_test_don_hang}     ${ma_don_hang}      ${id_don_hang}     ${order_detail_id}
+    So sánh công nợ của khách hàng sau khi xử lý đơn    ${sdt_kh_test_don_hang}    ${cong_no}    20000
+
+[Xử lý đơn - Chưa xử lý] [Xử lý đơn] của Đơn thường - KH KO - Chưa thanh toán
+    [Tags]    KOL-12424      api-mobile     system        free
+    Kiểm tra khách hàng KV đã tồn tại                     ${sdt_kh_test_don_hang}
+    Kiểm tra hàng hóa KV đã được tạo                      ${hh_test_don_hang}             auto_test
+    Get công nợ của khách hàng theo sdt                   ${sdt_kh_test_don_hang}
+    Tạo đơn hàng với khách hàng KV và tính vào công nợ    ${sdt_kh_test_don_hang}         ${hh_test_don_hang}     1     0
+    Xử lý đơn tính vào công nợ và tạo hóa đơn thành công  ${sdt_kh_test_don_hang}    ${ma_hh_test_don_hang}     ${ma_don_hang}      ${id_don_hang}     ${order_detail_id}
+    Kiểm tra cộng nợ KH có thông tin của HĐ và Phiếu thu  ${sdt_kh_test_don_hang}
+
+[Xử lý đơn - Chưa xử lý] [Xử lý đơn] của Đơn thường - HĐ lấy 1 phần - KH lẻ - Chưa thanh toán
+    [Tags]    KOL-12435      api-mobile     system        free
+    Kiểm tra hàng hóa KV đã được tạo                      ${hang_test}                    auto_test
+    Kiểm tra hàng hóa KV đã được tạo                      ${hh_test_don_hang}             auto_test
+    Tạo đơn đặt hàng có 2 hàng hóa và get mã đơn hàng     ${hh_test_don_hang}             ${hang_test}
+    Kiểm tra đơn hàng có trong tab Chưa xử lý             ${ma_don_hang}
+    Xử lý đơn với việc xóa bớt hàng hóa trong đơn         ${ma_hh_test_don_hang}     ${ma_don_hang}      ${id_don_hang}     ${order_detail_id}     1
+    Kiểm tra đơn hàng không còn trong tab Chưa xử lý      ${ma_don_hang}
+
+[Xử lý đơn - Chưa xử lý] Cập nhật Giao hàng của Đơn thường - khách cụ thể - giao hàng - ko [Địa chỉ nhận hàng]
+    [Tags]    KOL-12393      api-mobile     system        free
+    Tạo mới KH KV
+    Tạo đơn hàng có bật giao hàng theo tên hàng hóa và id khách hàng        ${hh_test_don_hang}    ${dien_thoai}
+    Xử lý đơn có giao hàng bằng việc thêm mới địa chỉ nhận hàng             ${hh_test_don_hang}    ${ma_hh_test_don_hang}    ${ma_don_hang}      ${id_don_hang}     ${order_detail_id}
+
+[Xử lý đơn - Chưa xử lý] [Hủy đơn] của Đơn thường - KH KO - Đã thanh toán
+    [Tags]    KOL-12420      api-mobile     system        free
+    
 
 *** Keywords ***
+Tạo mới KH KV
+    [Arguments]    ${ten_kh}=random    ${dien_thoai}=random    ${dia_chi}=1A Yết Kiêu
+    ${cus_inf}      Tạo khách hàng      ${ten_kh}    ${dien_thoai}    ${dia_chi}
+    set test variable    ${cus_id}      ${cus_inf}[0]
+    set test variable    ${cus_code}      ${cus_inf}[1]
+    set test variable    ${cus_Name}      ${cus_inf}[2]
+    set test variable    ${dien_thoai}      ${cus_inf}[3]
+
+Tạo đơn hàng có bật giao hàng theo tên hàng hóa và id khách hàng
+    [Arguments]    ${product_name}    ${sdt_kh}
+    ${response}    Tạo đơn đặt hàng có bật giao hàng theo tên hàng hóa và id khách hàng        ${product_name}    ${sdt_kh}
+    ${ma_don_hang}      get value from json    ${response.json()}       $..Code
+    ${order_detail_id}      get value from json    ${response.json()}       $.OrderDetails..Id
+    ${OrderId}      get value from json    ${response.json()}               $.Id
+    ${so_luong}     get value from json    ${response.json()}           $..Quantity
+    set test variable    ${ma_don_hang}     ${ma_don_hang}[0]
+    set test variable    ${order_detail_id}   ${order_detail_id}[0]
+    set test variable    ${id_don_hang}         ${OrderId}[0]
+    set test variable    ${so_luong}        ${so_luong}[0]
+
+Xử lý đơn với việc xóa bớt hàng hóa trong đơn
+    [Arguments]     ${ma_hh_kv_thanh_toan}     ${ma_don_hang}      ${OrderId}     ${order_detail_id}     ${so_luong}
+    Xử lý đơn bằng cách ấn thanh toán đơn hàng      ${ma_hh_kv_thanh_toan}     ${ma_don_hang}      ${OrderId}     ${order_detail_id}     ${so_luong}
+
+Tạo đơn đặt hàng có 2 hàng hóa và get mã đơn hàng
+    [Arguments]    ${ten_hang_hoa_1}        ${ten_hang_hoa_2}
+    ${response}      Tạo đơn đặt hàng có 2 hàng hóa    ${ten_hang_hoa_1}        ${ten_hang_hoa_2}
+    ${ma_don_hang}      get value from json    ${response.json()}       $..Code
+    ${order_detail_id}      get value from json    ${response.json()}       $.OrderDetails..Id
+    ${OrderId}      get value from json    ${response.json()}               $.Id
+    ${so_luong}     get value from json    ${response.json()}           $..Quantity
+    set test variable    ${ma_don_hang}     ${ma_don_hang}[0]
+    set test variable    ${order_detail_id}   ${order_detail_id}[0]
+    set test variable    ${id_don_hang}         ${OrderId}[0]
+    set test variable    ${so_luong}        ${so_luong}[0]
+
+Kiểm tra đơn hàng có trong tab Chưa xử lý
+    [Arguments]    ${ma_don_hang}
+    ${DS_don_hang}      Lấy Danh sách đơn hàng tại tab chưa xử lý
+    should contain    ${DS_don_hang}        ${ma_don_hang}
+
+Kiểm tra đơn hàng không còn trong tab Chưa xử lý
+    [Arguments]    ${ma_don_hang}
+    ${DS_don_hang}      Lấy Danh sách đơn hàng tại tab chưa xử lý
+    should not contain    ${DS_don_hang}        ${ma_don_hang}
+
+Kiểm tra cộng nợ KH có thông tin của HĐ và Phiếu thu
+    [Arguments]    ${sdt}
+    ${resp}    Get thông tin công nợ của khách hàng         ${sdt}
+    set test variable     ${ma_HD}      ${resp.json()['Data'][0]['DocumentCode']}
+    should be equal    ${ma_hoa_don}        ${ma_HD}
+
+Xử lý đơn tính vào công nợ và tạo hóa đơn thành công
+    [Arguments]     ${sdt_kh}    ${ma_hh_kv}     ${ma_don_hang}      ${OrderId}     ${order_detail_id}
+    ${response}     Xử lý đơn bằng cách ấn thanh toán đơn hàng và tính vào công nợ          ${sdt_kh}    ${ma_hh_kv}     ${ma_don_hang}      ${OrderId}     ${order_detail_id}
+    ${ma_hoa_don}     get value from json    ${response.json()}       $..Code
+    set test variable    ${ma_hoa_don}      ${ma_hoa_don}[0]
+    should contain    ${ma_hoa_don}      HD
+
+Tạo đơn hàng với khách hàng KV và tính vào công nợ
+    [Arguments]     ${sdt_kh}    ${ten_pham_kv}    ${so_luong_hh}    ${tien_kh_tra}
+    ${response}    Tạo đơn đặt hàng có Khách hàng và Tính vào công nợ      ${sdt_kh}    ${ten_pham_kv}    ${so_luong_hh}    ${tien_kh_tra}
+    ${ma_don_hang}      get value from json    ${response.json()}       $..Code
+    ${order_detail_id}      get value from json    ${response.json()}       $.OrderDetails..Id
+    ${OrderId}      get value from json    ${response.json()}               $.Id
+    ${so_luong}     get value from json    ${response.json()}           $..Quantity
+    set test variable    ${ma_don_hang}     ${ma_don_hang}[0]
+    set test variable    ${order_detail_id}   ${order_detail_id}[0]
+    set test variable    ${id_don_hang}         ${OrderId}[0]
+    set test variable    ${so_luong}        ${so_luong}[0]
+
 Xử lý đơn sau đó kiểm tra số tiền khách cần trả và khách thanh toán
-    [Arguments]    ${ma_hh_test_don_hang}     ${ma_don_hang}      ${OrderId}     ${OrderDetailId}      ${so_luong}
-    ${response}     Xử lý đơn bằng cách ấn thanh toán đơn hàng      ${ma_hh_test_don_hang}     ${ma_don_hang}      ${OrderId}     ${OrderDetailId}      ${so_luong}
+    [Arguments]    ${ma_hh_test_don_hang}     ${ma_don_hang}      ${OrderId}     ${order_detail_id}      ${so_luong}
+    ${response}     Xử lý đơn bằng cách ấn thanh toán đơn hàng      ${ma_hh_test_don_hang}     ${ma_don_hang}      ${OrderId}     ${order_detail_id}      ${so_luong}
     ${amount_original}       get value from json    ${response.json()}   $..AmountOriginal
     should be equal        ${payming_amount}        ${amount_original}[0]
 
@@ -78,11 +177,11 @@ Tạo đơn đặt hàng với khách KV và nhập thông tin giao hàng
     [Arguments]    ${product_name}    ${sdt_kh}    ${ten_kh}    ${dia_chi}=auto    ${phuong}=auto
     ${response}    Tạo đơn đặt hàng có bật giao hàng theo tên hàng hóa và id khách hàng - nhập thông tin giao hàng   ${product_name}    ${sdt_kh}    ${ten_kh}    ${dia_chi}    ${phuong}
     ${ma_don_hang}      get value from json    ${response.json()}       $..Code
-    ${OrderDetailId}      get value from json    ${response.json()}       $.OrderDetails..Id
+    ${order_detail_id}      get value from json    ${response.json()}       $.OrderDetails..Id
     ${OrderId}      get value from json    ${response.json()}               $.Id
     ${so_luong}     get value from json    ${response.json()}           $..Quantity
     set test variable    ${ma_don_hang}     ${ma_don_hang}[0]
-    set test variable    ${OrderDetailId}   ${OrderDetailId}[0]
+    set test variable    ${order_detail_id}   ${order_detail_id}[0]
     set test variable    ${OrderId}         ${OrderId}[0]
     set test variable    ${so_luong}        ${so_luong}[0]
 
@@ -90,11 +189,11 @@ Tạo đơn đặt hàng KV theo id hàng hóa
     [Arguments]    ${id_hang_hoa}
     ${response}     Tạo đơn đặt hàng theo id hàng hóa                       ${id_hang_hoa}
     ${ma_don_hang}      get value from json    ${response.json()}       $..Code
-    ${OrderDetailId}      get value from json    ${response.json()}       $.OrderDetails..Id
+    ${order_detail_id}      get value from json    ${response.json()}       $.OrderDetails..Id
     ${OrderId}      get value from json    ${response.json()}               $.Id
     ${so_luong}     get value from json    ${response.json()}           $..Quantity
     set test variable    ${ma_don_hang}     ${ma_don_hang}[0]
-    set test variable    ${OrderDetailId}   ${OrderDetailId}[0]
+    set test variable    ${order_detail_id}   ${order_detail_id}[0]
     set test variable    ${OrderId}         ${OrderId}[0]
     set test variable    ${so_luong}        ${so_luong}[0]
 
@@ -126,6 +225,12 @@ Get thông tin công nợ KH trước khi đặt hàng
 
 So sánh công nợ của khách hàng sau khi đặt hàng
     [Arguments]     ${sdt_kh}    ${cong_no_truoc}    ${check_num}
+    ${cong_no_sau}    get công nợ của khách hàng theo sdt     ${sdt_kh}
+    ${check}    evaluate     ${cong_no_sau}-${cong_no_truoc}
+    should be equal as numbers     ${check}      ${check_num}
+
+So sánh công nợ của khách hàng sau khi xử lý đơn
+    [Arguments]    ${sdt_kh}    ${cong_no_truoc}    ${check_num}
     ${cong_no_sau}    get công nợ của khách hàng theo sdt     ${sdt_kh}
     ${check}    evaluate     ${cong_no_sau}-${cong_no_truoc}
     should be equal as numbers     ${check}      ${check_num}
