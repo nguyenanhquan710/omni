@@ -8,16 +8,6 @@ Resource           ../../../../Api/api_hanghoa.robot
 Resource           ../../../../Api/api_lich_su_thao_tac.robot
 
 *** Variables ***
-${button_setting}             //a[@href='#/setting']
-${button_setting_channel}     //div[.='DauTshop']/parent::td/following-sibling::td//span[@title="Liên kết hàng hóa]
-${button_on_auto mapping}     (//span[@class='toggle'])[4]
-${popup_warning}              //h3[text()='Lưu ý khi tự động liên kết hàng hóa']
-${button_xacnhan}             //button[text()='Xác nhận ']
-${button_Save}                //a[@class='btn btn-lg btn-primary btn-icon-left']
-${message_saochep_error}      //div[@aria-label='Hệ thống chỉ hỗ trợ tự động tạo và liên kết hàng hóa đối với hàng chưa liên kết']
-${popup_quang_cao_FB}         //div[text()='Nhấn để mở danh sách hội thoại từ Facebook fanpage']
-${button_close_FB}            //a[text()='Đóng']
-
 *** Keywords ***
 Kiểm tra đồng bộ tồn giá lên sàn
     [Arguments]    ${lazada_shop}     ${ma_sku_san}     ${ton_moi}    ${gia_moi}
