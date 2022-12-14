@@ -74,7 +74,7 @@ Tab xử lý đơn - Chưa xử lý - Đơn đặt hàng kv - khách lẻ - ko g
     Get công nợ của khách hàng theo sdt                   ${sdt_kh_test_don_hang}
     Tạo đơn hàng với khách hàng KV và tính vào công nợ    ${sdt_kh_test_don_hang}         ${hh_test_don_hang}     1     0
     Xử lý đơn tính vào công nợ và tạo hóa đơn thành công  ${sdt_kh_test_don_hang}    ${ma_hh_test_don_hang}     ${ma_don_hang}      ${id_don_hang}     ${order_detail_id}
-    Kiểm tra cộng nợ KH có thông tin của HĐ và Phiếu thu  ${sdt_kh_test_don_hang}
+    Kiểm tra cộng nợ KH có thông tin của HĐ và Phiếu thu  ${sdt_kh_test_don_hang}    ${ma_hoa_don}
 
 [Xử lý đơn - Chưa xử lý] [Xử lý đơn] của Đơn thường - HĐ lấy 1 phần - KH lẻ - Chưa thanh toán
     [Tags]    KOL-12435      api-mobile     system        free
@@ -109,12 +109,43 @@ Tab xử lý đơn - Chưa xử lý - Đơn đặt hàng kv - khách lẻ - ko g
 
 [Xử lý đơn - Chưa xử lý] Cập nhật Hàng hóa của Đơn thường - thay đổi SL HH trong đơn + thay đổi giá sản phẩm
     [Tags]    KOL-12341      api-mobile     system        free
-    Kiểm tra hàng hóa KV đã được tạo                        ${hh_test_don_hang}             auto_test
-    Lấy ID hàng hóa KV                                                               ${ma_hh_test_don_hang}
-    Tạo đơn đặt hàng KV theo id hàng hóa                                             ${id_hang_hoa}
-    Xử lý đơn bằng cách thay đổi số lượng HH và giảm giá HH trong đơn theo %         ${ma_hh_test_don_hang}     ${ma_don_hang}      ${OrderId}      ${so_luong}    2    50
+    Kiểm tra hàng hóa KV đã được tạo                                         ${hh_test_don_hang}        auto_test
+    Lấy ID hàng hóa KV                                                       ${ma_hh_test_don_hang}
+    Tạo đơn đặt hàng KV theo id hàng hóa                                     ${id_hang_hoa}
+    Thay đổi số lượng HH, giảm giá HH trong đơn theo %                       ${ma_hh_test_don_hang}     ${ma_don_hang}   ${OrderId}      ${so_luong}    2    50
+    Kiểm tra đơn hàng được cập nhật số lượng và giá sau khi xử lý đơn        ${ma_hoa_don}              ${so_luong}      ${tong_tien}
+
+[Xử lý đơn - Chưa xử lý] [Xử lý đơn] của Đơn thường - KH KO - Đã thanh toán
+    [Tags]    KOL-12425      api-mobile     system        free
+    Kiểm tra hàng hóa KV đã được tạo                      ${hh_test_don_hang}             auto_test
+    Kiểm tra khách hàng KV đã tồn tại                     ${sdt_kh_test_don_hang}
+    Get ID hàng hóa theo tên hàng hóa                     ${hh_test_don_hang}
+    Tạo đơn đặt hàng đã thanh toán có giao hàng và KH xác định    ${sdt_kh_test_don_hang}    ${id_hang_hoa}     ${hh_test_don_hang}    ${ma_hh_test_don_hang}    1000
+    
+
+
+
+
 
 *** Keywords ***
+Thay đổi số lượng HH, giảm giá HH trong đơn theo %
+    [Arguments]     ${ma_hh_kv}     ${ma_don_hang}      ${OrderId}      ${so_luong}     ${so_luong_thay_doi}    ${%_gia_giam}
+    ${response}     Xử lý đơn bằng cách thay đổi số lượng HH và giảm giá HH trong đơn theo %      ${ma_hh_kv}     ${ma_don_hang}      ${OrderId}      ${so_luong}     ${so_luong_thay_doi}    ${%_gia_giam}
+    ${ma_hoa_don}    get value from json    ${response.json()}     $..Code
+    ${so_luong}     get value from json    ${response.json()}     $..Quantity
+    ${tong_tien}    get value from json    ${response.json()}     $..Amount
+    set test variable    ${ma_hoa_don}      ${ma_hoa_don}[0]
+    set test variable   ${so_luong}     ${so_luong}[0]
+    set test variable   ${tong_tien}    ${tong_tien}[0]
+
+Kiểm tra đơn hàng được cập nhật số lượng và giá sau khi xử lý đơn
+    [Arguments]     ${ma_hoa_don}       ${so_luong}     ${gia}
+    ${response}     Get thông tin đơn hàng          ${ma_hoa_don}
+    ${tong_tien}    get value from json    ${response.json()}       $..TotalPrice
+    ${sl_san_pham}  get value from json    ${response.json()}       $..variation_quantity_purchased
+    should be equal    ${tong_tien}[0]     ${gia}
+    should be equal    ${sl_san_pham}[0]     ${so_luong}
+
 Tạo đơn hàng khách lẻ đã thanh toán theo tên hàng hóa
     [Arguments]     ${product_name}
     ${ma_don_hang}    ${id_don_hang}    Tạo hóa đơn thanh toán khách lẻ có bật giao hàng theo tên hàng hóa      ${product_name}
@@ -174,7 +205,7 @@ Kiểm tra đơn hàng không còn trong tab Chưa xử lý
     should not contain    ${DS_don_hang}        ${ma_don_hang}
 
 Kiểm tra cộng nợ KH có thông tin của HĐ và Phiếu thu
-    [Arguments]    ${sdt}
+    [Arguments]    ${sdt}       ${ma_hoa_don}
     ${resp}    Get thông tin công nợ của khách hàng         ${sdt}
     set test variable     ${ma_HD}      ${resp.json()['Data'][0]['DocumentCode']}
     should be equal    ${ma_hoa_don}        ${ma_HD}

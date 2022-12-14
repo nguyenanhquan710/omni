@@ -145,3 +145,15 @@ Xử lý đơn bằng cách thay đổi số lượng HH và giảm giá HH tron
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
+
+Get thông tin đơn hàng
+    [Documentation]    ${input_order} dùng để search tìm đơn hàng/hóa đơn, có thể truyền vào mã đơn hàng/ mã hóa đơn
+    [Arguments]     ${input_order}
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
+    Create Session    session1    ${Endpoint_kiotapi}    headers=${headers}      verify=False
+    ${response}    GET REQUEST    session1    /orders?search=${input_order}
+    log    ${response.json()}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
