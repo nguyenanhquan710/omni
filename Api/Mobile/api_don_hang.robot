@@ -402,7 +402,7 @@ Tạo đơn hàng đã thanh toán có giao hàng và KH xác định
     ${ma_don_hang}    get value from json    ${response.json()}       $.Code
     ${InvoiceId}    set variable    ${InvoiceId}[0]
     ${ma_don_hang}    set variable    ${ma_don_hang}[0]
-    [Return]    ${ma_don_hang}    ${InvoiceId}
+    [Return]    ${response}    ${ma_don_hang}    ${InvoiceId}
 
 Click hoàn thành với đơn đã trả tiền tại tab Đã xử lý
     [Arguments]    ${InvoiceId}

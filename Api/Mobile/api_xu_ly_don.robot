@@ -146,6 +146,22 @@ Xử lý đơn bằng cách thay đổi số lượng HH và giảm giá HH tron
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
 
+Xử lý đơn hàng đã thanh toán với khách hàng KV
+    [Arguments]     ${sdt_kh}     ${ma_hh_kv}     ${ma_don_hang}      ${OrderId}     ${OrderDetailId}
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${cus_id}       Get ID Khách hàng theo số điện thoại Kh      ${sdt_kh}
+    ${id_hang_hoa}     Get ID hàng hóa KV theo mã hàng hóa     ${ma_hh_kv}
+    ${product_code}    Get thông tin hàng hóa trên app         ${id_hang_hoa}
+    ${body}     catenate    { "Invoice": { "BranchId": ${BRANCH_ID}, "CustomerId": ${cus_id}[0], "Description": "", "Discount": 0, "FromFbPos": false, "InvoiceDetails": [ { "Discount": 0, "OrderDetailId": ${OrderDetailId}, "Price": ${gia_ban}, "ProductCode": "${product_code}", "ProductId": ${id_hang_hoa}, "Quantity": 1 } ], "OrderCode": "${ma_don_hang}", "OrderId": ${OrderId}, "PaymingAmount": 0, "PriceBookId": 0, "SaleChannelId": 0, "SoldById": 1001324898, "Total": 0, "TotalInvoice": 0, "TotalPaymentInvoice": 0, "UsingCod": 0 } }
+    log    ${body}
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=False
+    ${response}    POST REQUEST    session1    /fp/invoices?v=1    data=${body}
+    log    ${response.json()}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
 Get thông tin đơn hàng
     [Documentation]    ${input_order} dùng để search tìm đơn hàng/hóa đơn, có thể truyền vào mã đơn hàng/ mã hóa đơn
     [Arguments]     ${input_order}
@@ -153,6 +169,27 @@ Get thông tin đơn hàng
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_kiotapi}    headers=${headers}      verify=False
     ${response}    GET REQUEST    session1    /orders?search=${input_order}
+    log    ${response.json()}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
+Update thời gian bán của đơn hàng thường
+    [Documentation]    ${time} truyền vào dạng 2022-12-12T16:42:00
+    [Arguments]    ${ma_don_hang}       ${order_detail_id}       ${time}
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${resp}      Get thông tin đơn hàng       ${ma_don_hang}
+    ${id_hang_hoa}     get value from json      ${resp.json()}    $..item_id
+    ${product_code}    get value from json      ${resp.json()}    $..item_sku
+    ${so_luong}     get value from json      ${resp.json()}    $..variation_quantity_purchased
+    ${price}    get value from json      ${resp.json()}    $..variation_original_price
+    ${total_price}    get value from json      ${resp.json()}    $..TotalPrice
+    ${order_id}    get value from json      ${resp.json()}    $..KvOrderId
+    ${body}     catenate    { "Order": { "BranchId": ${BRANCH_ID}, "Description": "", "Discount": 0, "FromFbPos": false, "Id": ${order_id}, "OrderDetails": [ { "Discount": 0, "OrderDetailId": ${order_detail_id}, "Price": ${price}, "ProductCode": "${product_code}", "ProductId": ${id_hang_hoa}, "Quantity": ${so_luong}} ], "PriceBookId": 0, "PurchaseDate": "${time}", "SaleChannelId": 0, "SoldById": 1001324898, "Total": ${total_price}, "TotalInvoice": ${total_price}, "TotalPaymentInvoice": ${total_price}, "UsingCod": 0} }
+    log    ${body}
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=False
+    ${response}    POST REQUEST    session1    /fp/orders?v=1    data=${body}
     log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200

@@ -121,13 +121,36 @@ Tab xử lý đơn - Chưa xử lý - Đơn đặt hàng kv - khách lẻ - ko g
     Kiểm tra khách hàng KV đã tồn tại                     ${sdt_kh_test_don_hang}
     Get ID hàng hóa theo tên hàng hóa                     ${hh_test_don_hang}
     Tạo đơn đặt hàng đã thanh toán có giao hàng và KH xác định    ${sdt_kh_test_don_hang}    ${id_hang_hoa}     ${hh_test_don_hang}    ${ma_hh_test_don_hang}    1000
+    Kiểm tra đơn hàng có trong tab Chưa xử lý             ${ma_don_hang}
+    Xử lý đơn hàng đã thanh toán với khách KV             ${sdt_kh_test_don_hang}     ${ma_hh_test_don_hang}     ${ma_don_hang}      ${id_don_hang}     ${order_detail_id}
+    Kiểm tra đơn hàng không còn trong tab Chưa xử lý      ${ma_don_hang}
+    Kiểm tra cộng nợ KH có thông tin của HĐ và Phiếu thu  ${sdt_kh_test_don_hang}    ${ma_hoa_don}
+
+[Xử lý đơn - Chưa xử lý] Cập nhật [Thời gian bán] của Đơn thường trong tương lai - chưa phiếu thu
+    [Tags]    KOL-12336      api-mobile     system        free
+    Kiểm tra hàng hóa KV đã được tạo                                         ${hh_test_don_hang}        auto_test
+    Lấy ID hàng hóa KV                                                       ${ma_hh_test_don_hang}
+    Tạo đơn đặt hàng KV theo id hàng hóa                                     ${id_hang_hoa}
+    Kiểm tra cập nhật thời gian bán không được vượt thời gian hiện tại       ${ma_don_hang}       ${order_detail_id}
+
+[Xử lý đơn - Chưa xử lý] Cập nhật [Thời gian bán] của Đơn thường trong quá khứ - đã có phiếu thu
+    [Tags]    KOL-12336      api-mobile     system        free
     
 
-
-
-
-
 *** Keywords ***
+Kiểm tra cập nhật thời gian bán không được vượt thời gian hiện tại
+    [Arguments]     ${ma_don_hang}       ${order_detail_id}       ${time}=fix
+    ${time}     run keyword if    '${time}'=='fix'    get current date
+    ${date_time}        add time to date    ${time}     7 days
+    ${check}    ${response}   run keyword and ignore error     Update thời gian bán của đơn hàng thường         ${ma_don_hang}       ${order_detail_id}       ${date_time}
+    should contain    ${response.text}      Vượt quá thời gian hiện tại
+
+Xử lý đơn hàng đã thanh toán với khách KV
+    [Arguments]     ${sdt_kh}     ${ma_hh_kv}     ${ma_don_hang}      ${OrderId}     ${OrderDetailId}
+    ${response}     Xử lý đơn hàng đã thanh toán với khách hàng KV      ${sdt_kh}     ${ma_hh_kv}     ${ma_don_hang}      ${OrderId}     ${OrderDetailId}
+    ${ma_hoa_don}    get value from json    ${response.json()}     $..Code
+    set test variable    ${ma_hoa_don}      ${ma_hoa_don}[0]
+
 Thay đổi số lượng HH, giảm giá HH trong đơn theo %
     [Arguments]     ${ma_hh_kv}     ${ma_don_hang}      ${OrderId}      ${so_luong}     ${so_luong_thay_doi}    ${%_gia_giam}
     ${response}     Xử lý đơn bằng cách thay đổi số lượng HH và giảm giá HH trong đơn theo %      ${ma_hh_kv}     ${ma_don_hang}      ${OrderId}      ${so_luong}     ${so_luong_thay_doi}    ${%_gia_giam}
@@ -154,7 +177,9 @@ Tạo đơn hàng khách lẻ đã thanh toán theo tên hàng hóa
 
 Tạo đơn đặt hàng đã thanh toán có giao hàng và KH xác định
     [Arguments]    ${sdt_kh}    ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}
-    ${ma_don_hang}    ${InvoiceId}    Tạo đơn hàng đã thanh toán có giao hàng và KH xác định        ${sdt_kh}    ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}
+    ${response}    ${ma_don_hang}    ${InvoiceId}    Tạo đơn hàng đã thanh toán có giao hàng và KH xác định        ${sdt_kh}    ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}
+    ${order_detail_id}    get value from json    ${response.json()}       $..OrderDetails[0].Id
+    set test variable    ${order_detail_id}   ${order_detail_id}[0]
     set test variable    ${ma_don_hang}     ${ma_don_hang}
     set test variable    ${id_don_hang}       ${InvoiceId}
 
