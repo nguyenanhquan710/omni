@@ -1,8 +1,27 @@
 *** Settings ***
 Resource           ../../../Api/Mobile/api_lazada.robot
+Resource           ../../../Api/Mobile/api_don_hang.robot
+Resource           ../../../Common/Lib/common_keywords.robot
 
 *** Variables ***
 *** Keywords ***
+Kiểm tra lại thông tin đơn hàng
+    [Arguments]     ${ma_don_hang}     ${tab_name}     @{check_msg_list}
+    ${resp}    Tìm kiếm đơn hàng theo tab     ${ma_don_hang}     ${tab_name}
+    should contains     ${resp.text}     @{check_msg_list}
+
+Kiểm tra đơn hàng tại tab chưa xử lý
+    [Arguments]    ${ma_don_hang}    @{check_msg_list}
+    wait until keyword succeeds      ${retry}x     ${retry_interval}     Tìm kiếm đơn hàng theo tab     ${ma_don_hang}     unprocessed
+    ${resp}    Tìm kiếm đơn hàng theo tab     ${ma_don_hang}     unprocessed
+    should contains     ${resp.text}     @{check_msg_list}
+
+Kiểm tra đơn hàng tại tab đã xử lý
+    [Arguments]    ${ma_don_hang}    @{check_msg_list}
+    wait until keyword succeeds      ${retry}x     ${retry_interval}     Tìm kiếm đơn hàng theo tab     ${ma_don_hang}     processed
+    ${resp}    Tìm kiếm đơn hàng theo tab     ${ma_don_hang}     processed
+    should contains     ${resp.text}     @{check_msg_list}
+
 Kiểm tra hàng hóa đã mapping đúng sản phẩm
     [Arguments]    ${ma_hh_kv}     ${sku_hh_san}
     ${resp}    Lấy thông tin hàng hóa KV có mapping với hàng hóa sàn     ${ma_hh_kv}
@@ -36,4 +55,5 @@ Tạo đơn đặt hàng trên sàn Lazada
     [Arguments]    ${ma_hh_kv}    ${oder_status}
     ${info}     ${resp}     Tạo đơn đặt hàng Lazada qua API     ${ma_hh_kv}    ${oder_status}
     ${order_number}     get from dictionary    ${info}     ma_dh_lazada
+    set test variable     ${order_number}       ${order_number}
     log to console       check mã đơn hàng ${order_number}

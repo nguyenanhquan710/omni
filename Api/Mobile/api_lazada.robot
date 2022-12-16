@@ -13,15 +13,18 @@ ${endpoint_lazada_create_order_info}        /mock/order/create-order-info
 ${endpoint_lazada_update_order_status}      /mock/order/update-order-status
 
 *** Keywords ***
-Tìm kiếm đơn hàng lazada theo tab
-    [Arguments]    ${ma_don_hang}
-    ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    Content-Type=application/json; charset=utf-8
-    Create Session    session1    ${endpoint_kvpos_oders}    headers=${headers}     verify=False   timeout=${timeout}     max_retries=${max_retries}
-    ${response}    get request    session1    /orders/${ma_don_hang}?PackageId=345&tab=unprocessed
-    log    ${response.text}
-    Should Be Equal As Strings    ${response.status_code}    200
-    should contain     ${response.text}     ${ma_don_hang}
-    [Return]    ${response}
+Chờ đơn hàng lazada về tab đã xử lý
+    [Arguments]      ${order_number}
+    wait until keyword succeeds      ${retry}x     ${retry_interval}     Tìm kiếm đơn hàng theo tab          ${order_number}     ready_to_ship
+
+Tạo đơn hàng trả hàng hoàn tiền
+    [Arguments]    ${ma_hh_kv}           ${reverse_status}
+    ${info}     ${resp}    Tạo đơn đặt hàng Lazada qua API     ${ma_hh_kv}       ready_to_ship
+    ${order_number}     get from dictionary    ${info}     ma_dh_lazada
+    Chờ đơn hàng lazada về tab đã xử lý              ${order_number}
+    ${reverse_order_id}           API Tạo thông tin hoàn trả đơn hàng       ${order_number}
+    Update thông tin hoàn trả hàng         ${order_number}     ${reverse_order_id}     ${reverse_status}
+    log to console                ${reverse_order_id}
 
 Tạo đơn đặt hàng Lazada qua API
     [Arguments]         ${ma_hh_kv}       ${order_status}    ${tracking_code}=111
@@ -61,6 +64,7 @@ Tạo đơn đặt hàng Lazada qua API
     ...    phuong_xa=${phuong_xa}
     ...    dien_thoai=${dien_thoai}
     ...    ma_dh_lazada=${order_number}
+    log to console      ${order_number}
     [Return]    ${info}     ${resp}
 
 Lấy thông tin hàng hóa trên sàn lazada chưa có liên kết với KV
@@ -131,3 +135,82 @@ Xóa maping hàng hóa 1-1 bằng sản phẩm KV
     Should Be Equal As Strings    ${response.status_code}    200
     should contain     ${response.text}     "status":"OK"
     [Return]     ${response}
+
+Click Xác nhận đơn Lazada chưa xử lý
+    [Arguments]     ${ma_don_hang}
+    ${resp}    Tìm kiếm đơn hàng theo tab      ${ma_don_hang}    unprocessed
+    ${order_item_id}    set variable      ${resp.json()['Items'][0]['order_item_id']}
+    ${order_id}    set variable      ${resp.json()['OrderId']}
+    ${shop_name}    set variable      ${resp.json()['ShopName']}
+    ${shop_id}    set variable      ${resp.json()['ShopId']}
+    ${body}    set variable     {"orders":[{"Items":[{"order_item_id":${order_item_id}}],"OrderId":"${order_id}","ShopId":${shop_id},"ShopName":"${shop_name}"}]}
+    ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    Content-Type=application/json; charset=utf-8
+    Create Session    session1    ${endpoint_kvpos_oders}    headers=${headers}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    post request    session1    /orders/pack-orders    data=${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    should contain     ${response.text}     {"succeedOrderIds":["${ma_don_hang}"],"failedOrderIds":[]}
+    [Return]     ${response}
+
+Click sẵn sàng giao cho đơn hàng lazada tại tab đã xứ lý
+    [Arguments]    ${ma_don_hang}
+    ${resp}    Tìm kiếm đơn hàng theo tab     ${ma_don_hang}    processed
+    ${order_item_id}    set variable      ${resp.json()['Items'][0]['order_item_id']}
+    ${order_id}    set variable      ${resp.json()['OrderId']}
+    ${shop_name}    set variable      ${resp.json()['ShopName']}
+    ${shop_id}    set variable      ${resp.json()['ShopId']}
+    ${tracking_code}    set variable     ${resp.json()['TrackingCode']}
+    ${id_don_hang}    set variable    ${resp.json()['_id']}
+    ${body}    set variable     {"orders":[{"Items":[{"order_item_id":${order_item_id}}],"OrderId":"${order_id}","ShipmentProvider":"AhaMove","ShopId":${shop_id},"ShopName":"${shop_name}","TrackingCode":"TRACK-${tracking_code}"}]}
+    ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    Content-Type=application/json
+    Create Session    session1    ${endpoint_kvpos_oders}     headers=${headers}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    post request    session1    /orders/rts-lazada    data=${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]     ${response}
+
+API Tạo thông tin hoàn trả đơn hàng
+    [Documentation]    phải gọi API 'Tạo đơn hàng sàn Lazada Pos Online' trước
+    [Arguments]       ${order_id}
+    ${timestamp}=    get timestamp
+    ${resp}    Tìm kiếm đơn hàng theo tab      ${order_id}     ready_to_ship
+    ${order_item_id}    set variable      ${resp.json()['Items'][0]['order_item_id']}
+    ${trade_order_line_id}    set variable         ${order_item_id}     #generate random string      6     123456789
+#    ${resp}    Tìm kiếm đơn hàng theo tab      ${order_id}     processed
+#    ${order_item_id}    set variable      ${resp.json()['Items'][0]['order_item_id']}
+##    ${order_id}    set variable      ${resp.json()['OrderId']}
+#    ${shop_name}    set variable      ${resp.json()['ShopName']}
+    ${shop_id}    set variable      ${resp.json()['ShopId']}
+    ${headers}    Create Dictionary     Authorization=${bearer}     Content-Type=application/json;charset=utf-8
+    ${data}       set variable      { "shop_id": ${shop_id}, "order": { "reverse_order_lines": [ { "return_order_line_gmt_create": ${timestamp}, "is_need_refund": true, "trade_order_gmt_create": ${timestamp}, "reason_text": "Sản phẩm không giống mô tả", "item_unit_price": 715000, "trade_order_line_id": ${trade_order_line_id}, "return_order_line_gmt_modified": ${timestamp}, "ofc_status": "RETURN_RTM_TRANSIT_TO_SHIPPED", "seller_sku_id": "6167314990", "refund_payment_method": "VOYAGER_BANKTRANSFER", "reason_code": 30000215, "whqc_decision": "return_to_merchant", "reverse_status": "REQUEST_INITIATE", "refund_amount": 664600, "is_dispute": false, "reverse_order_line_id": ${trade_order_line_id} } ], "request_type": "RETURN", "is_rtm": false, "shipping_type": "PICK_UP", "trade_order_id": ${order_id} } }
+    Log    ${data}
+    Create Session    lolo1    ${endpoint_lazada_pos_tool}   verify=False     max_retries=${max_retries}
+    ${resp1}=    Post Request    lolo1    /mock/order/create-reverse-info   data=${data}    headers=${headers}
+    Log    ${resp1.request.body}
+    Log    ${resp1.text}
+    log    ${resp1.status_code}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    ${reverse_order_id}         Get Value From Json       ${resp1.json()}          $..reverse_order_id
+    ${trade_order_line_id}         convert to string         ${reverse_order_id}[0]
+    [Return]    ${trade_order_line_id}
+
+Update thông tin hoàn trả hàng
+    [Documentation]    phải gọi 'API create reverse info' trước
+    [Arguments]       ${order_id}     ${trade_order_line_id}     ${reverse_status}
+    ${timestamp}=    get timestamp
+        ${resp}    Tìm kiếm đơn hàng theo tab      ${order_id}     processed
+    ${order_item_id}    set variable      ${resp.json()['Items'][0]['order_item_id']}
+#    ${order_id}    set variable      ${resp.json()['OrderId']}
+    ${shop_name}    set variable      ${resp.json()['ShopName']}
+    ${shop_id}    set variable      ${resp.json()['ShopId']}
+
+    ${headers}    Create Dictionary     Authorization=${bearer}     Content-Type=application/json;charset=utf-8
+    ${data}       set variable     { "shop_id": ${shop_id}, "reverse_order_id": "${trade_order_line_id}", "reverse_status": "${reverse_status}" }
+    Log    ${data}
+    Create Session    lolo1    ${endpoint_lazada_pos_tool}   verify=False     max_retries=${max_retries}
+    ${resp1}=    Post Request    lolo1    /mock/order/update-reverse-info   data=${data}    headers=${headers}
+    Log    ${resp1.request.body}
+    Log    ${resp1.text}
+    log    ${resp1.status_code}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    [Return]    ${resp1}

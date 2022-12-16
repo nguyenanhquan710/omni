@@ -94,7 +94,7 @@ Xóa tất cả hàng hóa đã sao chép trên 1 shop
     Tùy chỉnh đồng bộ mapping hàng hóa          lazada    False
     ${tt_hh}    Lấy thông tin hàng hóa trên danh sách liên kết     50     ${channel_id}
     ${list_item_id}     get value from json   ${tt_hh.json()}     $.Data..ItemId
-    ${list_item_sku_san}     get value from json   ${tt_hh.json()}     $.Data..ItemSKU
+    ${list_item_sku_san}     get value from json   ${tt_hh.json()}     $.Data..ItemSku
     ${list_item_sku}     get value from json   ${tt_hh.json()}     $.Data..KvProductSku
     log    ${list_item_sku}
     log     ${list_item_id}
