@@ -8,16 +8,6 @@ Resource           ../../../../Api/api_hanghoa.robot
 Resource           ../../../../Api/api_lich_su_thao_tac.robot
 
 *** Variables ***
-${button_setting}             //a[@href='#/setting']
-${button_setting_channel}     //div[.='DauTshop']/parent::td/following-sibling::td//span[@title="Liên kết hàng hóa]
-${button_on_auto mapping}     (//span[@class='toggle'])[4]
-${popup_warning}              //h3[text()='Lưu ý khi tự động liên kết hàng hóa']
-${button_xacnhan}             //button[text()='Xác nhận ']
-${button_Save}                //a[@class='btn btn-lg btn-primary btn-icon-left']
-${message_saochep_error}      //div[@aria-label='Hệ thống chỉ hỗ trợ tự động tạo và liên kết hàng hóa đối với hàng chưa liên kết']
-${popup_quang_cao_FB}         //div[text()='Nhấn để mở danh sách hội thoại từ Facebook fanpage']
-${button_close_FB}            //a[text()='Đóng']
-
 *** Keywords ***
 Kiểm tra đồng bộ tồn giá lên sàn
     [Arguments]    ${lazada_shop}     ${ma_sku_san}     ${ton_moi}    ${gia_moi}
@@ -104,7 +94,7 @@ Xóa tất cả hàng hóa đã sao chép trên 1 shop
     Tùy chỉnh đồng bộ mapping hàng hóa          lazada    False
     ${tt_hh}    Lấy thông tin hàng hóa trên danh sách liên kết     50     ${channel_id}
     ${list_item_id}     get value from json   ${tt_hh.json()}     $.Data..ItemId
-    ${list_item_sku_san}     get value from json   ${tt_hh.json()}     $.Data..ItemSKU
+    ${list_item_sku_san}     get value from json   ${tt_hh.json()}     $.Data..ItemSku
     ${list_item_sku}     get value from json   ${tt_hh.json()}     $.Data..KvProductSku
     log    ${list_item_sku}
     log     ${list_item_id}
@@ -214,15 +204,17 @@ Kiểm tra thông tin hàng hóa trong bảng giá
     ${check}    run keyword and return status      should contain                ${resp1.text}      "Code":"${Code}"
     run keyword if    '${check}'=='False'     fail     Hàng hóa không có trong bảng giá
 
-Xóa HH vừa sao chép theo item_id
-    [Arguments]    ${ten_shop}    ${Item_id}
+Xóa HH vừa sao chép theo item sku
+    [Arguments]    ${ten_shop}    ${item_sku}    # có thể truyền item id, hoặc tên hàng hóa
     ${channel_id}    get lazada channel id thr api   ${ten_shop}
     Lấy thông tin cấu hình thiết lập            lazada      ${channel_id}
     Tùy chỉnh đồng bộ mapping hàng hóa          lazada    False
-    run keyword and ignore error    delete product thr api        ${Item_id}
-    ${tt_sp_san}    api get thông tin hàng hóa trên sàn lazada    ${ten_shop}    ${Item_id}
+    ${resp}    API GET thông tin hàng hóa trên sàn Lazada      ${ten_shop}    ${item_sku}
+    ${item_sku}    set variable    ${resp.json()['Data'][0]['ItemSku']}
+    run keyword and ignore error    delete product thr api        ${item_sku}
+    ${tt_sp_san}    api get thông tin hàng hóa trên sàn lazada    ${ten_shop}    ${item_sku}
     ${check}    run keyword and return status    Should contain    ${tt_sp_san.text}     KvProductSku":""
-    run keyword if    '${check}'=='False'     api_lazada.Xóa mapping HH Lazada bằng sản phẩm trên sàn    ${ten_shop}    ${Item_id}
+    run keyword if    '${check}'=='False'     api_lazada.Xóa mapping HH Lazada bằng sản phẩm trên sàn    ${ten_shop}    ${item_sku}
 
 Xóa HH vừa sao chép theo Parent_Id
     [Arguments]    ${ten_shop}     ${parent_item_id}

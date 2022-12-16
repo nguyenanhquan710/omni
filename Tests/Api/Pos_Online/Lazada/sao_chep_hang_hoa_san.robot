@@ -33,15 +33,15 @@ ${ma_sp_kv}              2111442275-1670292850259-1
     Lấy thông tin hàng hóa theo ItemId                     71784                         ${Item_id_2}
     Xóa tất cả hàng hóa đã sao chép trên 1 shop            QUẦN ÁO BABY 1612600626
     Sao chép hàng hóa trên sàn theo ItemId                 QUẦN ÁO BABY 1612600626       ${Item_id_2}
-    [Teardown]    run keyword and ignore error   Xóa HH vừa sao chép theo item_id        DauTshop        ${Item_id_1}
-                  run keyword and ignore error   Xóa HH vừa sao chép theo item_id        QUẦN ÁO BABY 1612600626      ${Item_id_2}
+    [Teardown]    run keyword and ignore error   Xóa HH vừa sao chép theo item sku        DauTshop        ${Item_id_1}
+                  run keyword and ignore error   Xóa HH vừa sao chép theo item sku        QUẦN ÁO BABY 1612600626      ${Item_id_2}
 
 [Lazada] Sao chép hàng trên sàn đang có lk với hàng kv
    [Tags]        KOL-15457    pos-api    system     dev       lazada    copyproduct    live
    Kiểm tra mapping hàng hóa trước khi sao chép            DauTshop                      ${ma_sp_kv}
    Sao chép hàng hóa trên sàn theo ItemId                  DauTshop                      ${Item_id_1}
    Kiểm tra sau khi sao chép hàng đã có lk                 DauTshop                      Bát giấy dùng 1 lần     2111442275-1670292850259-1
-   [Teardown]    run keyword and ignore error              Xóa HH vừa sao chép theo item_id        DauTshop     ${Item_id_1}
+   [Teardown]    run keyword and ignore error              Xóa HH vừa sao chép theo item sku        DauTshop     ${Item_id_1}
 
 [Lazada] Sao chép hàng ở kv sau đó đổi mã hàng sau đó sao chép lại
     [Tags]    KOL-15462    pos-api    system     dev       lazada    copyproduct    live
@@ -56,7 +56,7 @@ ${ma_sp_kv}              2111442275-1670292850259-1
     Kiếm tra hàng hóa đã tồn tại liên kết                   ${lzd_shop_1}                      9930838168
     ...                                                     "error":"Hệ thống chỉ hỗ trợ tự động tạo và liên kết hàng hóa đối với hàng chưa liên kết
     ...                                                     - không tìm thấy sản phẩm chưa liên kết với input truyền vào"
-    [Teardown]    run keyword and ignore error              Xóa HH vừa sao chép theo item_id        DauTshop       9930838168
+    [Teardown]    run keyword and ignore error              Xóa HH vừa sao chép theo item sku        DauTshop       9930838168
 
 [Lazada] Hủy liên kết hàng hóa sau khi sao chép và đã bật auto mapping khi trùng SKU -Mã hàng
     [Tags]    KOL-15470    pos-api    system     dev       lazada    copyproduct    live
@@ -67,7 +67,7 @@ ${ma_sp_kv}              2111442275-1670292850259-1
     ...                                                     "ItemName":"Bát giấy dùng 1 lần"    "ItemSku":"2111442275-1670292850259-0"
     Hủy lk hàng hóa khi đang bật auto mapping               DauTshop                      2111442275-1670292850259-0
     ...                                                     Hàng đang tự động liên kết khi trùng Mã hàng - SKU. Bạn không thể hủy liên kết.
-    [Teardown]     run keyword and ignore error             Xóa HH vừa sao chép theo item_id        DauTshop       9930838168
+    [Teardown]     run keyword and ignore error             Xóa HH vừa sao chép theo item sku        DauTshop       9930838168
 
 [Lazada] Check sao chép ở bước 2 sau khi kết nối shop không bật đồng bộ tồn giá
     [Tags]   KOL-15485    pos-api    system     dev       lazada    copyproduct    live
@@ -80,7 +80,7 @@ ${ma_sp_kv}              2111442275-1670292850259-1
     Tắt đồng bộ Tồn                                         lazada
     Thay đổi tồn giá sản phẩm KV                            1039720
     Kiểm tra không đồng bộ tồn giá lên sàn                  ${lzd_shop_2}                 1039720     ${ton}    ${gia}
-    [Teardown]    run keyword and ignore error    Xóa HH vừa sao chép theo item_id        ${lzd_shop_2}       6167743537
+    [Teardown]    run keyword and ignore error    Kiểm tra và xóa hàng hóa KV trước khi sao chép          ${lzd_shop_2}                 1039720
 
 [Lazada] Check sao chép ở bước 2 sau khi kết nối shop bật đồng bộ tồn giá
     [Tags]    KOL-15486    pos-api    system     dev       lazada    copyproduct    live
@@ -93,33 +93,35 @@ ${ma_sp_kv}              2111442275-1670292850259-1
     Bật đồng bộ Tồn                                         lazada
     Thay đổi tồn giá sản phẩm KV                            1039720
     Kiểm tra đồng bộ tồn giá lên sàn                        ${lzd_shop_2}                 1039720     ${ton}    ${gia}
-    [Teardown]    run keyword and ignore error              Xóa HH vừa sao chép theo item_id        ${lzd_shop_2}       6167743537
+    [Teardown]    run keyword and ignore error              Xóa HH vừa sao chép theo item sku        ${lzd_shop_2}       6167743537
 
 [Lazada] Check chọn sẵn bảng giá KM đồng bộ sau đó sao chép
-   [Tags]   KOL-15490     pos-api    system     dev       lazada    copyproduct    live
+    [Tags]   KOL-15490     pos-api    system     dev       lazada    copyproduct    live
+    Kiểm tra bảng giá đã được tạo                                           AutoPricebook
     Thay đổi channel id                                     ${lzd_shop_1}
     Kiểm tra và xóa hàng hóa KV trước khi sao chép          ${lzd_shop_1}                 D001-Blue-36
     Lấy ID bảng giá theo tên bảng giá                        AutoPricebook
     Lấy thông tin cấu hình thiết lập                         lazada           ${channel_id}
     Bật đồng bộ giá                                          lazada     0     ${id_bang_gia}
     Sao chép hàng hóa trên sàn theo ItemId                   DauTshop          9904656066
-    Kiểm tra thông tin hàng hóa trong bảng giá               20                20145        D001-Blue-36
-    [Teardown]       run keywords    run keyword and ignore error    Xóa HH vừa sao chép theo item_id        DauTshop     9904656066
+    Kiểm tra thông tin hàng hóa trong bảng giá               80                ${id_bang_gia}        D001-Blue-36
+    [Teardown]       run keywords    run keyword and ignore error    Xóa HH vừa sao chép theo item sku        DauTshop     9904656066
         ...         AND     Lấy thông tin cấu hình thiết lập                         lazada           ${channel_id}
         ...         AND     Bật đồng bộ giá                                          lazada     0
 
 [Lazada] Sao chép hàng có khuyến mại và hàng không có khuyến mại
     [Tags]    KOL-15491     pos-api    system     dev       lazada    copyproduct    live
+    Kiểm tra bảng giá đã được tạo                                           AutoPricebook
     Thay đổi channel id                                     ${lzd_shop_1}
     Kiểm tra và xóa hàng hóa KV trước khi sao chép          ${lzd_shop_1}                 D001-Blue-36
     Kiểm tra và xóa hàng hóa KV trước khi sao chép          ${lzd_shop_1}                 D001-Blue-35
     Lấy ID bảng giá theo tên bảng giá                        AutoPricebook
-    Lấy thông tin cấu hình thiết lập                         lazada           ${channel_id}
-    Bật đồng bộ giá                                          lazada     0     ${id_bang_gia}
+    Lấy thông tin cấu hình thiết lập                         lazada            ${channel_id}
+    Bật đồng bộ giá                                          lazada     0      ${id_bang_gia}
     Sao chép hàng hóa trên sàn theo ItemId                   DauTshop          9904656066
-    Kiểm tra thông tin hàng hóa trong bảng giá               20                20145        D001-Blue-36
+    Kiểm tra thông tin hàng hóa trong bảng giá               80                ${id_bang_gia}        D001-Blue-36
     Sao chép hàng hóa trên sàn theo ItemId                   DauTshop          9904656065
-    Kiểm tra thông tin hàng hóa trong bảng giá               20                20145        D001-Blue-35
+    Kiểm tra thông tin hàng hóa trong bảng giá               80                ${id_bang_gia}        D001-Blue-35
     [Teardown]      run keywords      run keyword and ignore error    Xóa HH vừa sao chép theo Parent_Id        DauTshop           ${parent_item_id_1}
         ...         AND     Kiểm tra và xóa hàng hóa KV trước khi sao chép          ${lzd_shop_1}                 D001-Blue-36
         ...         AND     Kiểm tra và xóa hàng hóa KV trước khi sao chép          ${lzd_shop_1}                 D001-Blue-35
