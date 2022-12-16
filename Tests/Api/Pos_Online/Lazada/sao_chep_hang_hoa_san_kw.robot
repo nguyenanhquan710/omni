@@ -204,15 +204,17 @@ Kiểm tra thông tin hàng hóa trong bảng giá
     ${check}    run keyword and return status      should contain                ${resp1.text}      "Code":"${Code}"
     run keyword if    '${check}'=='False'     fail     Hàng hóa không có trong bảng giá
 
-Xóa HH vừa sao chép theo item_id
-    [Arguments]    ${ten_shop}    ${Item_id}
+Xóa HH vừa sao chép theo item sku
+    [Arguments]    ${ten_shop}    ${item_sku}    # có thể truyền item id, hoặc tên hàng hóa
     ${channel_id}    get lazada channel id thr api   ${ten_shop}
     Lấy thông tin cấu hình thiết lập            lazada      ${channel_id}
     Tùy chỉnh đồng bộ mapping hàng hóa          lazada    False
-    run keyword and ignore error    delete product thr api        ${Item_id}
-    ${tt_sp_san}    api get thông tin hàng hóa trên sàn lazada    ${ten_shop}    ${Item_id}
+    ${resp}    API GET thông tin hàng hóa trên sàn Lazada      ${ten_shop}    ${item_sku}
+    ${item_sku}    set variable    ${resp.json()['Data'][0]['ItemSku']}
+    run keyword and ignore error    delete product thr api        ${item_sku}
+    ${tt_sp_san}    api get thông tin hàng hóa trên sàn lazada    ${ten_shop}    ${item_sku}
     ${check}    run keyword and return status    Should contain    ${tt_sp_san.text}     KvProductSku":""
-    run keyword if    '${check}'=='False'     api_lazada.Xóa mapping HH Lazada bằng sản phẩm trên sàn    ${ten_shop}    ${Item_id}
+    run keyword if    '${check}'=='False'     api_lazada.Xóa mapping HH Lazada bằng sản phẩm trên sàn    ${ten_shop}    ${item_sku}
 
 Xóa HH vừa sao chép theo Parent_Id
     [Arguments]    ${ten_shop}     ${parent_item_id}
