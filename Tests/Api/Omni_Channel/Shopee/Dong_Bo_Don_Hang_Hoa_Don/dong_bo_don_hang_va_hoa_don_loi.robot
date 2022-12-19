@@ -36,7 +36,7 @@ Suite Setup        Login qua API
     Lấy thông tin cấu hình thiết lập                                shopee
     Bật/Tắt đồng bộ đơn hàng                                        shopee
     Lấy thông tin cấu hình thiết lập quản lý giao dịch
-    Tùy chọn cho phép đặt hàng khi hết tồn kho                      false
+    Tùy chọn cho phép đặt hàng khi hết tồn kho                      False
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee        ${sku_hh_san}               ${ma_hh_KV}
     Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
     Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1

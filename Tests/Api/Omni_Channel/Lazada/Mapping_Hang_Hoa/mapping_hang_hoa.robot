@@ -44,6 +44,9 @@ Kiểm tra hh KV đã bị xóa với hàng trên sàn tại danh sách hàng li
     [Arguments]    ${ma_sku_hh_san}    ${ma_hh_kv}
     ${res}    API GET thông tin hàng hóa trên sàn Lazada     ${lazada_shop}    ${ma_sku_hh_san}
     should not contain    ${res.text}     "KvProductSku":"${ma_hh_kv}"
+    ${check_1}    run keyword and return status     should contain    ${res.text}     "KvProductSku":"${ma_hh_kv}{DEL
+    run keyword if     '${check_1}'=='True'    Xóa mapping HH Lazada bằng sản phẩm trên sàn      ${lazada_shop}     ${ma_sku_hh_san}
+    ${res}    API GET thông tin hàng hóa trên sàn Lazada     ${lazada_shop}    ${ma_sku_hh_san}
     should contain    ${res.text}     "KvProductSku":""
 
 Kiểm tra chưa có liên kết hh đối với sp trên sàn
