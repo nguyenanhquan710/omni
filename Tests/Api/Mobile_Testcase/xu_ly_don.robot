@@ -117,32 +117,92 @@ Tab xử lý đơn - Chưa xử lý - Đơn đặt hàng kv - khách lẻ - ko g
 
 [Xử lý đơn - Chưa xử lý] [Xử lý đơn] của Đơn thường - KH KO - Đã thanh toán
     [Tags]    KOL-12425      api-mobile     system        free
-    Kiểm tra hàng hóa KV đã được tạo                      ${hh_test_don_hang}             auto_test
+    Kiểm tra hàng hóa KV đã được tạo                      ${hh_test_don_hang}                auto_test
     Kiểm tra khách hàng KV đã tồn tại                     ${sdt_kh_test_don_hang}
     Get ID hàng hóa theo tên hàng hóa                     ${hh_test_don_hang}
     Tạo đơn đặt hàng đã thanh toán có giao hàng và KH xác định    ${sdt_kh_test_don_hang}    ${id_hang_hoa}     ${hh_test_don_hang}    ${ma_hh_test_don_hang}    1000
     Kiểm tra đơn hàng có trong tab Chưa xử lý             ${ma_don_hang}
-    Xử lý đơn hàng đã thanh toán với khách KV             ${sdt_kh_test_don_hang}     ${ma_hh_test_don_hang}     ${ma_don_hang}      ${id_don_hang}     ${order_detail_id}
+    Xử lý đơn hàng đã thanh toán với khách KV             ${sdt_kh_test_don_hang}            ${ma_hh_test_don_hang}     ${ma_don_hang}      ${id_don_hang}     ${order_detail_id}
     Kiểm tra đơn hàng không còn trong tab Chưa xử lý      ${ma_don_hang}
-    Kiểm tra cộng nợ KH có thông tin của HĐ và Phiếu thu  ${sdt_kh_test_don_hang}    ${ma_hoa_don}
+    Kiểm tra cộng nợ KH có thông tin của HĐ và Phiếu thu  ${sdt_kh_test_don_hang}            ${ma_hoa_don}
 
 [Xử lý đơn - Chưa xử lý] Cập nhật [Thời gian bán] của Đơn thường trong tương lai - chưa phiếu thu
     [Tags]    KOL-12336      api-mobile     system        free
     Kiểm tra hàng hóa KV đã được tạo                                         ${hh_test_don_hang}        auto_test
     Lấy ID hàng hóa KV                                                       ${ma_hh_test_don_hang}
     Tạo đơn đặt hàng KV theo id hàng hóa                                     ${id_hang_hoa}
-    Kiểm tra cập nhật thời gian bán không được vượt thời gian hiện tại       ${ma_don_hang}       ${order_detail_id}
+    Kiểm tra cập nhật thời gian bán không được vượt thời gian hiện tại       ${ma_don_hang}             ${order_detail_id}
 
 [Xử lý đơn - Chưa xử lý] Cập nhật [Thời gian bán] của Đơn thường trong quá khứ - đã có phiếu thu
-    [Tags]    KOL-12336      api-mobile     system        free
-    
+    [Tags]    KOL-12339      api-mobile     system        free
+    Kiểm tra hàng hóa KV đã được tạo                                         ${hh_test_don_hang}        auto_test
+    Lấy ID hàng hóa KV                                                       ${ma_hh_test_don_hang}
+    Tạo đơn đặt hàng KV theo id hàng hóa                                     ${id_hang_hoa}
+    Kiểm tra cập nhật thời gian bán về quá khứ thành công                    ${ma_don_hang}             ${order_detail_id}
+
+[Xử lý đơn - Chưa xử lý] [Xử lý đơn] của Đơn thường - HĐ lấy 1 phần - KH lẻ - Đã thanh toán
+    [Tags]    KOL-12446      api-mobile     system        free
+    Kiểm tra hàng hóa KV đã được tạo                                                    ${hh_test_don_hang}        auto_test
+    Kiểm tra hàng hóa KV đã được tạo                                                    ${hang_test}               auto_test
+    Tạo đơn đặt hàng khách lẻ đã thanh toán có 2 hàng hóa                               ${hh_test_don_hang}        ${hang_test}
+    Xử lý đơn bằng cách xóa bớt hàng hóa của đơn đặt hàng khách lẻ đã thanh toán        ${ma_hh_test_don_hang}     ${ma_don_hang}      ${id_don_hang}     ${order_detail_id}
+    Kiểm tra đơn hàng không còn trong tab Chưa xử lý                                    ${ma_don_hang}
+    Kiểm tra hóa đơn phát sinh có số HH thay đổi và giá thay đổi                        ${id_hoa_don}              1000                1
+
+[Tab xử lý đơn - đã xử lý - đơn hàng có giao - ship cod - hoàn thành và thu tiền]
+    [Tags]    KOL-15144      api-mobile     smoke        free
+    Tạo đơn đặt hàng với khách lẻ đã thanh toán - ship COD       ${hh_test_don_hang}
+
+
+
 
 *** Keywords ***
+Tạo đơn đặt hàng với khách lẻ đã thanh toán - ship COD
+    [Arguments]    ${product_name}
+    ${response}    Tạo đơn hàng với khách lẻ đã thanh toán - ship COD       ${product_name}
+    ${ma_hoa_don}      get value from json    ${response.json()}       $..Code
+    set test variable    ${ma_hoa_don}      ${ma_hoa_don}[0]
+
+Kiểm tra hóa đơn phát sinh có số HH thay đổi và giá thay đổi
+    [Arguments]    ${invoice_id}        ${new_invoice_total}    ${new_total_quantity}
+    ${response}     Get thông tin hóa đơn theo id hóa đơn       ${invoice_id}
+    ${total}    get value from json    ${response.json()}               $.TotalPayment
+    ${total_quantity}       get value from json    ${response.json()}               $.TotalQuantity
+    should be equal as strings    ${total}[0]       ${new_invoice_total}
+    should be equal as strings    ${total_quantity}[0]       ${new_total_quantity}
+
+Xử lý đơn bằng cách xóa bớt hàng hóa và get mã hóa đơn
+    [Documentation]    truyền vào mã hàng hóa giữ lại thanh toán
+    [Arguments]     ${ma_hh_kv}     ${ma_don_hang}      ${OrderId}     ${OrderDetailId}
+    ${response}     Xử lý đơn bằng cách xóa bớt hàng hóa của đơn đặt hàng khách lẻ đã thanh toán        ${ma_hh_kv}     ${ma_don_hang}      ${OrderId}     ${OrderDetailId}
+    ${invoice_id}      get value from json    ${response.json()}               $.Id
+    set test variable    ${id_hoa_don}          ${invoice_id}[0]
+
+Tạo đơn đặt hàng khách lẻ đã thanh toán có 2 hàng hóa
+    [Arguments]     ${ten_hang_hoa_1}        ${ten_hang_hoa_2}
+    ${response}     Tạo đơn đặt hàng khách lẻ có 2 hàng hóa đã thanh toán       ${ten_hang_hoa_1}        ${ten_hang_hoa_2}
+    ${ma_don_hang}      get value from json    ${response.json()}       $..Code
+    ${order_detail_id}      get value from json    ${response.json()}       $.OrderDetails..Id
+    ${OrderId}      get value from json    ${response.json()}               $.Id
+    ${so_luong}     get value from json    ${response.json()}           $..Quantity
+    set test variable    ${ma_don_hang}     ${ma_don_hang}[0]
+    set test variable    ${order_detail_id}   ${order_detail_id}[0]
+    set test variable    ${id_don_hang}         ${OrderId}[0]
+    set test variable    ${so_luong}        ${so_luong}[0]
+
+Kiểm tra cập nhật thời gian bán về quá khứ thành công
+    [Arguments]     ${ma_don_hang}       ${order_detail_id}       ${time}=fix
+    ${time}     run keyword if    '${time}'=='fix'    get current date
+    ${date_time}        add time to date    ${time}     -7 days
+    ${check}    ${response}   run keyword and ignore error     Update thời gian bán của đơn hàng thường         ${ma_don_hang}       ${order_detail_id}       ${date_time}
+    should be equal as strings    ${response.status_code}      200
+
 Kiểm tra cập nhật thời gian bán không được vượt thời gian hiện tại
     [Arguments]     ${ma_don_hang}       ${order_detail_id}       ${time}=fix
     ${time}     run keyword if    '${time}'=='fix'    get current date
     ${date_time}        add time to date    ${time}     7 days
     ${check}    ${response}   run keyword and ignore error     Update thời gian bán của đơn hàng thường         ${ma_don_hang}       ${order_detail_id}       ${date_time}
+    log    ${response.text}
     should contain    ${response.text}      Vượt quá thời gian hiện tại
 
 Xử lý đơn hàng đã thanh toán với khách KV

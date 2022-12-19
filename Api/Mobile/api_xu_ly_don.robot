@@ -185,12 +185,43 @@ Update thời gian bán của đơn hàng thường
     ${price}    get value from json      ${resp.json()}    $..variation_original_price
     ${total_price}    get value from json      ${resp.json()}    $..TotalPrice
     ${order_id}    get value from json      ${resp.json()}    $..KvOrderId
-    ${body}     catenate    { "Order": { "BranchId": ${BRANCH_ID}, "Description": "", "Discount": 0, "FromFbPos": false, "Id": ${order_id}, "OrderDetails": [ { "Discount": 0, "OrderDetailId": ${order_detail_id}, "Price": ${price}, "ProductCode": "${product_code}", "ProductId": ${id_hang_hoa}, "Quantity": ${so_luong}} ], "PriceBookId": 0, "PurchaseDate": "${time}", "SaleChannelId": 0, "SoldById": 1001324898, "Total": ${total_price}, "TotalInvoice": ${total_price}, "TotalPaymentInvoice": ${total_price}, "UsingCod": 0} }
+    ${body}     catenate    { "Order": { "BranchId": ${BRANCH_ID}, "Description": "", "Discount": 0, "FromFbPos": false, "Id": ${order_id}[0], "OrderDetails": [ { "Discount": 0, "OrderDetailId": ${order_detail_id}, "Price": ${price}[0], "ProductCode": "${product_code}[0]", "ProductId": ${id_hang_hoa}[0], "Quantity": ${so_luong}[0]} ], "PriceBookId": 0, "PurchaseDate": "${time}", "SaleChannelId": 0, "SoldById": 1001324898, "Total": ${total_price}[0], "TotalInvoice": ${total_price}[0], "TotalPaymentInvoice": ${total_price}[0], "UsingCod": 0} }
     log    ${body}
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=False
     ${response}    POST REQUEST    session1    /fp/orders?v=1    data=${body}
     log    ${response.json()}
     log    ${response.text}
+    log    ${response.status_code}
+    [Return]    ${response}
+
+Xử lý đơn bằng cách xóa bớt hàng hóa của đơn đặt hàng khách lẻ đã thanh toán
+    [Documentation]    truyền vào mã hàng hóa giữ lại thanh toán
+    [Arguments]     ${ma_hh_kv}     ${ma_don_hang}      ${OrderId}     ${OrderDetailId}
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${id_hang_hoa}     Get ID hàng hóa KV theo mã hàng hóa     ${ma_hh_kv}
+    ${product_code}    Get thông tin hàng hóa trên app         ${id_hang_hoa}
+    ${body}     catenate    { "Invoice": { "BranchId": ${BRANCH_ID}, "DepositReturn": 0, "Description": "", "Discount": 0, "FromFbPos": false, "InvoiceDetails": [ { "Discount": 0, "OrderDetailId": ${OrderDetailId}, "Price": ${gia_ban}, "ProductCode": "${product_code}", "ProductId": ${id_hang_hoa}, "Quantity": 1 } ], "OrderCode": "${ma_don_hang}", "OrderId": ${OrderId}, "PaymingAmount": 0, "PriceBookId": 0, "SaleChannelId": 0, "SoldById": 1001324898, "Total": 0, "TotalInvoice": 0, "TotalPaymentInvoice": 0, "UsingCod": 0 } }
+    log    ${body}
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=False
+    ${response}    POST REQUEST    session1    /fp/invoices?v=1    data=${body}
+    log    ${response.json()}
+    log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
+
+Get thông tin hóa đơn theo id hóa đơn
+    [Arguments]    ${invoice_id}
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
+    Create Session    session1    ${Endpoint_kiotapi}    headers=${headers}      verify=False
+    ${response}    GET REQUEST    session1    /invoices/${invoice_id}
+    log    ${response.json()}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
+Xử lý đơn bằng cách chọn hoàn thành và thu tiền
+    [Arguments]
+    
