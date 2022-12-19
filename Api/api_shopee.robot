@@ -5,6 +5,7 @@ Library           DateTime
 Library           StringFormat
 Library           ../Common/Lib/authorize.py
 Resource          ../Api/api_thietlap.robot
+Resource          Pos_Online/api_shopee.robot
 
 *** Variables ***
 #${endpoint_shopee_tool}                     https://kvpos.com:57723
@@ -721,6 +722,23 @@ Get item information via shopee api
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
 
+Get item model list via shopee api
+    [Arguments]    ${item_id}
+    ${timestamp}=    get timestamp
+    ${sign}=    get signature shopee    /api/v2/product/get_model_list    ${shopee_api_partner_id}   ${shopee_api_secret_key}   ${timestamp}    ${shopee_bearer_token}  ${shopee_api_shop_id}
+    ${params}=      Create Dictionary
+    ...     partner_id=${shopee_api_partner_id}
+    ...     timestamp=${timestamp}
+    ...     access_token=${shopee_bearer_token}
+    ...     shop_id=${shopee_api_shop_id}
+    ...     sign=${sign}
+    ...     item_id=${item_id}
+    Create Session    API    ${shopee_api_endpoint}   verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=    Get Request    API   /api/v2/product/get_model_list   params=${params}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
 API GET thông tin hàng hóa trên sàn Shopee
     [Arguments]     ${shopee_shop}     ${sku_sp_san}      # có thể truyền tên HH hoặc mã ID sản phẩm
     ${ChannelId}     get shopee channel id and identitykey id thr api     ${shopee_shop}
@@ -790,3 +808,22 @@ Chọn bảng giá đồng bộ theo chi nhánh shopee
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     branchid=${BRANCH_ID}     retailer=${RETAILER_NAME}    accept=application/json
     Create Session    SS1    ${CHANNEL_API}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    SS1     /shopee   data=${data_str}    headers=${headers}
+
+Xóa hàng hóa trên shopee
+    [Arguments]     ${item_id}
+    ${timestamp}=   get timestamp
+    ${sign}=        get signature shopee    /api/v2/product/delete_item    ${shopee_api_partner_id}   ${shopee_api_secret_key}   ${timestamp}    ${shopee_bearer_token}  ${shopee_api_shop_id}
+    ${headers}=     Create Dictionary
+    ${params}=      Create Dictionary
+    ...     partner_id=${shopee_api_partner_id}
+    ...     timestamp=${timestamp}
+    ...     access_token=${shopee_bearer_token}
+    ...     shop_id=${shopee_api_shop_id}
+    ...     sign=${sign}
+    ${data}         set variable    {"item_id": ${item_id}}
+    log    ${params}
+    Create Session    API    ${shopee_api_endpoint}   verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=    Post Request    API   /api/v2/product/delete_item   params=${params}    data=${data}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
