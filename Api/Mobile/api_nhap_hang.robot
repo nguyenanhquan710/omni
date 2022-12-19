@@ -41,8 +41,8 @@ Tạo phiếu nhập hàng mới với nhiều sản phẩm
     ${body2}    catenate     {"Complete":true,"PurchaseOrder":{"Discount":${giam_gia_phieu_nhap},"UserId":${user_id},"Status":3,"PurchaseOrderDetails":[${data_pr}],"Uuid":"50f9541c${uu_id}1bfeee4","Id":0,"BranchId":${branch_id},"PurchasePayments":{"Method":"${phuong_thuc_thanh_toan}","Amount":${so_tien_thanh_toan},"AccountId":0,"Id":0},"PaidAmount":${so_tien_thanh_toan},"SupplierId":${supplier_id}}}
     ${body}    set variable if    '${phuong_thuc_thanh_toan}'=='no'    ${body1}      ${body2}
     log     ${body}
-    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
-    ${headers}     Create Dictionary    Content-Type=application/json    Retailer=${Retailer}    Authorization=${bearer}
+    ${bearer}    get bearer token from app    ${retailer}    ${user_name}    ${password}
+    ${headers}     Create Dictionary    Content-Type=application/json    Retailer=${retailer}    Authorization=${bearer}
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}    Post request    session1    /fp/purchase-orders    data=${body}
     log    ${response.text}
@@ -53,8 +53,8 @@ Tạo phiếu nhập hàng mới với nhiều sản phẩm
 
 Lấy thông tin chi tiết phiếu nhập hàng theo id
     [Arguments]     ${id_phieu_nhap}
-    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
-    ${headers}     Create Dictionary    Content-Type=application/json    Retailer=${Retailer}    Authorization=${bearer}
+    ${bearer}    get bearer token from app    ${retailer}    ${user_name}    ${password}
+    ${headers}     Create Dictionary    Content-Type=application/json    Retailer=${retailer}    Authorization=${bearer}
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}    Get request    session1    fp/purchase-orders/${id_phieu_nhap}
     log    ${response.text}
@@ -63,8 +63,8 @@ Lấy thông tin chi tiết phiếu nhập hàng theo id
 
 Lấy thông tin phiếu nhập hàng đã bị hủy
     [Documentation]     Status=4
-    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
-    ${headers}     Create Dictionary    Content-Type=application/json    Retailer=${Retailer}    Authorization=${bearer}
+    ${bearer}    get bearer token from app    ${retailer}    ${user_name}    ${password}
+    ${headers}     Create Dictionary    Content-Type=application/json    Retailer=${retailer}    Authorization=${bearer}
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}    Get request    session1    fp/purchase-orders?Status=4&skip=0&top=20
     log    ${response.text}
@@ -74,8 +74,8 @@ Lấy thông tin phiếu nhập hàng đã bị hủy
 Xóa phiếu nhập hàng
     [Arguments]     ${id_phieu_nhap}
     #URL: https://api-mobileprem.kiotonline.com/fp/purchase-orders?IsVoidPayment=1&id=1001974699
-    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
-    ${headers}     Create Dictionary    Content-Type=application/json    Retailer=${Retailer}    Authorization=${bearer}
+    ${bearer}    get bearer token from app    ${retailer}    ${user_name}    ${password}
+    ${headers}     Create Dictionary    Content-Type=application/json    Retailer=${retailer}    Authorization=${bearer}
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}    Delete     session1    /fp/purchase-orders?IsVoidPayment=1&id=${id_phieu_nhap}
     log    ${response.text}
@@ -83,8 +83,8 @@ Xóa phiếu nhập hàng
 
 Lấy thông tin màn hình đơn nhập hàng
     [Documentation]     Màn hình đơn nhập KHÔNG Có Đơn bị hủy    Status=3
-    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
-    ${headers}     Create Dictionary    Content-Type=application/json    Retailer=${Retailer}    Authorization=${bearer}
+    ${bearer}    get bearer token from app    ${retailer}    ${user_name}    ${password}
+    ${headers}     Create Dictionary    Content-Type=application/json    Retailer=${retailer}    Authorization=${bearer}
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}    Get request    session1    /fp/purchase-orders?Status=3&skip=0&top=20
     log    ${response.text}
@@ -107,8 +107,8 @@ Tạo phiếu nhập hàng mới
     ${body2}    catenate     {"Complete":true,"PurchaseOrder":{"Discount":${giam_gia_phieu_nhap},"UserId":${user_id},"Status":3,"PurchaseOrderDetails":[{"Discount":0,"Id":${id_hh},"ProductCode":"${pr_code}","ProductId":${id_hh},"Price":${price},"ProductName":"${ten_hh}","Quantity":${so_luong_hh}}],"Uuid":"50f9541c${uu_id}1bfeee4","Id":0,"BranchId":${branch_id},"PurchasePayments":{"Method":"${phuong_thuc_thanh_toan}","Amount":${so_tien_thanh_toan},"AccountId":0,"Id":0},"PaidAmount":${so_tien_thanh_toan},"SupplierId":${supplier_id}}}
     ${body}    set variable if    '${phuong_thuc_thanh_toan}'=='no'    ${body1}      ${body2}
     log     ${body}
-    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
-    ${headers}     Create Dictionary    Content-Type=application/json    Retailer=${Retailer}    Authorization=${bearer}
+    ${bearer}    get bearer token from app    ${retailer}    ${user_name}    ${password}
+    ${headers}     Create Dictionary    Content-Type=application/json    Retailer=${retailer}    Authorization=${bearer}
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}    Post request    session1    /fp/purchase-orders    data=${body}
     log    ${response.text}
@@ -127,8 +127,8 @@ Tạo phiếu nhập hàng mới không nhập nhà cung cấp
     ${Retailer_id}    ${user_id}    Lấy thông tin analysis user-statistic
     ${body}    catenate     {"Complete":true,"PurchaseOrder":{"Discount":${giam_gia_phieu_nhap},"UserId":${user_id},"Status":3,"PurchaseOrderDetails":[{"Discount":0,"Id":${id_hh},"ProductCode":"${pr_code}","ProductId":${id_hh},"Price":${price},"ProductName":"${ten_hh}","Quantity":${so_luong_hh}}],"Id":0,"BranchId":${branch_id},"PaidAmount":0}}
     log     ${body}
-    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
-    ${headers}     Create Dictionary    Content-Type=application/json    Retailer=${Retailer}    Authorization=${bearer}
+    ${bearer}    get bearer token from app    ${retailer}    ${user_name}    ${password}
+    ${headers}     Create Dictionary    Content-Type=application/json    Retailer=${retailer}    Authorization=${bearer}
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}    Post request    session1    /fp/purchase-orders    data=${body}
     log    ${response.text}

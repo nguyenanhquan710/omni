@@ -26,7 +26,15 @@ Nhập 'Mật khẩu'
     Wait until page finish loading
     wait until element is visible    ${label_tong_quan}        30s
     Wait until page finish loading
-    Tắt quảng cáo
+#    Tắt quảng cáo
+
+Đăng nhập lần đầu trên Kiotviet
+    [Arguments]     ${URL}    ${user_name}    ${password}
+    Nhập 'Tên đăng nhập'        ${user_name}
+    Nhập 'Mật khẩu'             ${password}
+    Đăng nhập quản lý
+    Wait Element And Click      ${button_hoan_thanh}        30s
+    Wait until page finish loading
 
 Tắt quảng cáo
     run keyword and ignore error    wait element and click     ${button_xem_ngay}
@@ -40,6 +48,21 @@ Click đăng xuất tài khoản
     wait element and click              ${button_dang_xuat}
     wait until element is visible       ${textbox_ten_dang_nhap}
 
+Đăng ký dùng thử bán online
+    wait element and click              ${label_ban_online}
+    wait element and click              ${button_dung_thu_ngay_ban_onl}
+    wait element and click              ${button_dung_thu_ngay_popup}
+#    wait element and click              ${button_hoan_thanh}
+
+Hiện thị đăng ký dùng thử thành công
+    wait until element is visible       ${label_dang_ky_dung_thu_success}
+
+Click vào thiết lập kênh bán trên popup
+    wait element and click              ${button_thiet_lap_kenh_ban}
+
+Kiểm tra đi tới màn hình thiết lập
+    wait until element is visible       ${label_tich_hop_kenh_ban}
+
 *** Variables ***
 ${textbox_ten_dang_nhap}             //*[@id='UserName']
 ${textbox_password}                  //*[@id='Password']
@@ -51,3 +74,10 @@ ${button_nguoi_dung}                 //*[@id="mainHeader"]//a[@class="dpib userN
 ${button_dang_xuat}                  (//a[@ng-click="logout()"])[1]
 ${popup_quang_cao}                   //label[text()=' Không hiển thị lần sau']
 ${button_close_qc}                   //span[@class='vodal-close']
+${button_hoan_thanh}                 //a[@ng-click='confirmIntitialData()']
+${label_ban_online}                  //span[normalize-space()='Bán online']
+${button_dung_thu_ngay_ban_onl}      (//a[normalize-space()='Dùng thử ngay'])[1]
+${button_dung_thu_ngay_popup}        //omni-channel-popup-register-trial//button[text()=' Dùng thử ngay ']
+${label_dang_ky_dung_thu_success}    //span[text()='Đăng kí dùng thử thành công']
+${button_thiet_lap_kenh_ban}         //a[text()='Thiết lập kênh bán']
+${label_tich_hop_kenh_ban}           //h3[text()='Tích hợp kênh bán']

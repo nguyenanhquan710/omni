@@ -20,6 +20,16 @@ def get_signature(endpoint, path, request_data, partner_key):
     return sign
 
 
+def get_signature_shopee(path, partner_id, partner_key, times, access_token, shop_id):
+    # times = int(time.time())
+    partner_key = bytes(partner_key, 'latin-1')
+    tmp_base_string = "%s%s%s%s%s" % (partner_id, path, times, access_token, shop_id)
+    # base_string = tmp_base_string.encode()
+    base_string = bytes(tmp_base_string, 'latin-1')
+    sign = hmac.new(partner_key, base_string, hashlib.sha256).hexdigest()
+    return sign
+
+
 def get_signature_lazada(path, params, secret_key):
     base_string = path + params.replace("=", "").replace("&", "")
     key_bytes = bytes(secret_key, 'latin-1')

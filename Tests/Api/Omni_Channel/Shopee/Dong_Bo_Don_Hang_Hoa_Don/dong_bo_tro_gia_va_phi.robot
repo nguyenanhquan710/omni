@@ -62,6 +62,7 @@ ${SUITE_DOCUMENTATION}      ...    Key: 1, Value: "Chờ xử lý"              
     [Documentation]    3. Kiểm tra Phí trả ĐTGH ở đơn hàng và hóa đơn    4. Kiểm tra Phí trả  ĐTGH ở form "Thanh toán với DTGH"
     ...    5. Kiểm tra Phí trả sàn ở Quản lý đơn sàn    6. Kiểm tra mục Đối tác giao hàng     7. Kiểm tra mục Quản lý thu khác     8. Kiểm tra hiển thị thu khác vừa tạo ở mhbh
     [Tags]     KOL-12847     api    shopee    system    dev   price    order
+    Kiểm tra thu khác đã được tạo                                   THSPE_663079     Trợ giá shopee
     Lấy thông tin cấu hình thiết lập                                shopee
     Bật/Tắt đồng bộ đơn hàng                                        shopee
     Tạo biến hàng hóa sàn và KV                                     SP00909146887hsyk                    3747Shopee33trogia    KOL-3747 Đồng bộ trợ giá shopee sinh
@@ -73,27 +74,28 @@ ${SUITE_DOCUMENTATION}      ...    Key: 1, Value: "Chờ xử lý"              
     Tạo đơn đặt hàng có phí sàn thu shopee                                ${shopee_shop}      ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}    4000
                                                                     ...    service_fee=1000    seller_transaction_fee=3000     commission_fee=2000    final_shipping_fee=-2000    buyer_paid_shipping_fee=5000
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
-    Kiểm tra thông tin đơn hàng                                     ${ma_dh}    "CompareDPrice":6000    "CommissionFee\\",\\"Value\\":2000      "SurchargeId":1111,"SurValue":3000.0000,"Price":3000.0000
+    Kiểm tra thông tin đơn hàng                                     ${ma_dh}    "CompareDPrice":6000    "CommissionFee\\",\\"Value\\":2000      "SurchargeId":${id_thu_khac},"SurValue":4000.0000,"Price":4000.0000
                                                                     ...      "ServiceFee\\",\\"Value\\":1000      "SellerTransactionFee\\",\\"Value\\":3000     "SurValue":4000.0000,"Price":4000.0000
 
     Update trạng thái hóa đơn                                       ${ma_dh}            READY_TO_SHIP
     Chờ đến khi hóa đơn tạo thành công                              ${ma_dh}
     Kiêm tra Status Value hóa đơn                                   ${ma_dh}            "StatusValue":"Đang xử lý"
     Kiểm tra thông tin giao hàng                                    ${ma_dh}            1
-    Kiểm tra thông tin thu lệch phí vận chuyển                      TLSPE_667198       "Name":"Thu lệch vận chuyển"     "Value":3000     "isActive":true
-    Kiểm tra thông tin hóa đơn                                      ${ma_dh}    "CompareDPrice":6000    "CommissionFee\\",\\"Value\\":2000      "SurchargeId":${id_thu_lech_ph_vc},"SurValue":3000.0000,"Price":3000.0000
+    Kiểm tra thông tin thu lệch phí vận chuyển                      THSPE_663079       "Name":"Trợ giá Shopee"     "Value":20000     "isActive":true
+    Kiểm tra thông tin hóa đơn                                      ${ma_dh}    "CompareDPrice":6000    "CommissionFee\\",\\"Value\\":2000      "SurchargeId":${id_thu_lech_ph_vc},"SurValue":4000.0000,"Price":4000.0000
                                                                     ...      "ServiceFee\\",\\"Value\\":1000      "SellerTransactionFee\\",\\"Value\\":3000     "SurValue":4000.0000,"Price":4000.0000
-                                                                    ...      "UsingCod":1,"Surcharge":7000.0000
+                                                                    ...      "UsingCod":1,"Surcharge":4000.0000
     Update order status thr API                                     ${shopee_shop}      ${ma_dh}           COMPLETED
     Cập nhật trạng thái logistic                                    ${ma_dh}     LOGISTICS_DELIVERY_DONE
     Call shopee webhook create order                                ${ma_dh}           COMPLETED
     Kiêm tra Status Value hóa đơn                                   ${ma_dh}     "StatusValue":"Đang xử lý"
     Kiểm tra thông tin giao hàng                                    ${ma_dh}        3    #đã giao thành công
     Kiểm tra phí trả đối tác giao hàng                              ${ma_dh}        6000.0
-    Kiểm tra hóa đơn tại đối tác giao hàng                          ${ma_dh}       "SubTotal":94000.0000      "SurValue":4000.0000,"Price":4000     "CompareDPrice":6000
+    Kiểm tra hóa đơn tại đối tác giao hàng                          ${ma_dh}       "SubTotal":91000.0000      "SurValue":4000.0000,"Price":4000     "CompareDPrice":6000
 
 [Shoppee] Kiểm tra case (buyer_paid_shipping_fee + final_shipping_fee) > 0 và không có Trợ giá Shopee
     [Tags]     KOL-12846     api    shopee    system    dev   price    order
+    Kiểm tra thu khác đã được tạo                                   THSPE_663079     Trợ giá shopee
     Lấy thông tin cấu hình thiết lập                                shopee
     Bật/Tắt đồng bộ đơn hàng                                        shopee
     Tạo biến hàng hóa sàn và KV                                     SP00909146887hsyk                    3747Shopee33trogia    KOL-3747 Đồng bộ trợ giá shopee sinh
@@ -105,17 +107,17 @@ ${SUITE_DOCUMENTATION}      ...    Key: 1, Value: "Chờ xử lý"              
     Tạo đơn đặt hàng có phí sàn thu shopee                                ${shopee_shop}      ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}    0
                                                                     ...    service_fee=1000    seller_transaction_fee=3000     commission_fee=2000    final_shipping_fee=-2000    buyer_paid_shipping_fee=5000
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
-    Kiểm tra thông tin đơn hàng                                     ${ma_dh}    "CompareDPrice":6000    "CommissionFee\\",\\"Value\\":2000      "SurchargeId":1111,"SurValue":3000.0000,"Price":3000.0000
-                                                                    ...      "ServiceFee\\",\\"Value\\":1000      "SellerTransactionFee\\",\\"Value\\":3000     "SurValue":4000.0000,"Price":4000.0000
+    Kiểm tra thông tin đơn hàng                                     ${ma_dh}    "CompareDPrice":6000    "CommissionFee\\",\\"Value\\":2000
+                                                                    ...      "ServiceFee\\",\\"Value\\":1000      "SellerTransactionFee\\",\\"Value\\":3000
 
     Update trạng thái hóa đơn                                       ${ma_dh}            READY_TO_SHIP
     Chờ đến khi hóa đơn tạo thành công                              ${ma_dh}
     Kiêm tra Status Value hóa đơn                                   ${ma_dh}            "StatusValue":"Đang xử lý"
     Kiểm tra thông tin giao hàng                                    ${ma_dh}            1
-    Kiểm tra thông tin thu lệch phí vận chuyển                      TLSPE_667198       "Name":"Thu lệch vận chuyển"     "Value":3000     "isActive":true
-    Kiểm tra thông tin hóa đơn                                      ${ma_dh}    "CompareDPrice":6000    "CommissionFee\\",\\"Value\\":2000      "SurchargeId":${id_thu_lech_ph_vc},"SurValue":3000.0000,"Price":3000.0000
-                                                                    ...      "ServiceFee\\",\\"Value\\":1000      "SellerTransactionFee\\",\\"Value\\":3000     "SurValue":4000.0000,"Price":4000.0000
-                                                                    ...      "UsingCod":1,"Surcharge":7000.0000
+    Kiểm tra thông tin thu lệch phí vận chuyển                      THSPE_60589       "Name":"Trợ giá Shopee"     "Value":5000     "isActive":false
+    Kiểm tra thông tin hóa đơn                                      ${ma_dh}    "CompareDPrice":6000    "CommissionFee\\",\\"Value\\":2000
+                                                                    ...      "ServiceFee\\",\\"Value\\":1000      "SellerTransactionFee\\",\\"Value\\":3000
+                                                                    ...      "UsingCod":1,"Surcharge":0.0000
 
 [Shopee] Kiểm tra phí trả DTGH khi (final_shipping_fee + buyer_paid_shipping_fee) = 0 và đã thanh toán với DTGH
     [Tags]    KOL-12845    api    shopee    system    dev   price    order
@@ -138,7 +140,7 @@ ${SUITE_DOCUMENTATION}      ...    Key: 1, Value: "Chờ xử lý"              
     Kiêm tra Status Value hóa đơn                                   ${ma_dh}            "StatusValue":"Đang xử lý"
     Kiểm tra thông tin giao hàng                                    ${ma_dh}            1
     Click Thanh toán với đối tác giao hàng cho hóa đơn shopee       ${ma_dh}
-    Kiểm tra phí trả đối tác giao hàng                              ${ma_dh}            -6000
+    Kiểm tra phí trả đối tác giao hàng                              ${ma_dh}            6000
     Kiểm tra hóa đơn tại đối tác giao hàng                          ${ma_dh}            "SubTotal":87000
 
 [Shopee] Đồng bộ trợ giá shopee hoàn lại khi trả hàng
@@ -264,12 +266,13 @@ Kiểm tra hóa đơn tại đối tác giao hàng
 
 Kiểm tra phí trả đối tác giao hàng
     [Arguments]     ${ma_hd}    ${phi_tra_dtgh}
-    ${resp}    Lấy thông tin Phí cần trả đối tác giao hàng
+    ${resp}    Lấy thông tin Phí cần trả đối tác giao hàng     ${ma_hd}
     ${check_inf}    get value from json     ${resp.json()}     $..Data[?(@.DocumentCode=='HDSPE_${ma_hd}')]
     log    ${check_inf}
     ${balance_list}    get value from json     ${resp.json()}     $..Data..Balance
     ${value}    evaluate    ${balance_list[0]}-${balance_list[1]}
-    should be equal as numbers     ${value}    -${phi_tra_dtgh}
+    run keyword if     ${value}<0    should be equal as numbers    ${value}    -${phi_tra_dtgh}
+    run keyword if     ${value}>0    should be equal as numbers    -${value}    -${phi_tra_dtgh}
 
 Kiểm tra thông tin thu lệch phí vận chuyển
     [Arguments]     ${search_key}      @{check_inf}    # tên hoặc mã thu lệch phí vận chuyển
@@ -317,6 +320,7 @@ Kiểm tra thu khác đã được tạo
     ${resp1}    Lấy thông tin tên loại thu khác shopee    ${ma_thu_khac}
     ${check}    run keyword and return status     Log     ${resp1.json()['Data'][0]['Id']}
     run keyword if     '${check}'=='False'     Thêm loại thu khác     ${ma_thu_khac}     ${ten_loai_thu_khac}
+    set test variable      ${id_thu_khac}    ${resp1.json()['Data'][0]['Id']}
 
 Tính số lượng tồn mới
     [Arguments]     ${ma_sp_kv}

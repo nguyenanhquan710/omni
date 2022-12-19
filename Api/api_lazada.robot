@@ -9,12 +9,26 @@ Resource          ../Api/api_thietlap.robot
 ${endpoint_lazada}      /lazadas
 ${endpoint_mapping_lazada}      /omnichannel/addproductandmapping?kvuniqueparam=2020
 ${endpoint_product_lazada}    /omnichannel/getproductbychannelid?ChannelId={0}&BranchId={1}&channelType=1
-#${api_lazada_client}    https://kvpos.com:55023
+#${endpoint_lazada_tool}    https://kvpos.com:55023
 ${endpoint_lazada_client_sku}     /skus?%24inlinecount=allpages&%24top=1000&%24filter=UserId+eq+%27lazada3%40gmail.com%27
 ${endpoint_lazada_client_order}     /Orders?%24inlinecount=allpages&%24top=10&%24orderby=CreateAt+desc&%24filter=startswith(OrderNumber%2C%27{0}%27)
 ${endpoint_delete_mapping}    /omnichannel/deleteProductMapping?kvuniqueparam=2020
 
 *** Keywords ***
+Lọc hàng hóa theo trạng thái
+    [Documentation]     Tất cả = all,    Đã liên kết thì IsConnected=true, chưa liên kết    IsConnected=false
+    [Arguments]    ${shop_name}    ${trang_thai_lien_ket}    # ${trang_thai_lien_ket} = true hoặc false
+    ${channel_id}    get lazada channel id thr api     ${shop_name}
+    ${path_1}    set variable    /omnichannel/getproductbychannelid?ChannelId=${channel_id}&BranchId=${BRANCH_ID}&channelType=2&IsConnected=${trang_thai_lien_ket}
+    ${path_2}    set variable    /omnichannel/getproductbychannelid?ChannelId=${channel_id}&BranchId=${BRANCH_ID}&channelType=2
+    ${path}    set variable if     '${trang_thai_lien_ket}'!='all'      ${path_1}      ${path_2}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    Create Session    lolo1    ${CHANNEL_API}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Get Request    lolo1    ${path}      headers=${headers}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    [Return]     ${resp1}
+
 Post webhook Lazada
     [Arguments]    ${order_number}
     ${data_str}     set variable    { "shop_id": 0, "identity_key":"3", "channel_type":1, "code": 3, "data": { "ordersn": "${order_number}", "status": "ready_to_ship" } }
@@ -42,7 +56,7 @@ Tạo phí Lazada
     log    ${fee_data}
     ${data_str}     set variable    { "transactions": [ ${fee_data} ] }
     ${headers}    Create Dictionary    Content-Type=application/json;charset=UTF-8
-    Create Session    lolo      ${api_lazada_client}        verify=False       max_retries=${max_retries}
+    Create Session    lolo      ${endpoint_lazada_tool}        verify=False       max_retries=${max_retries}
     FOR      ${time}     IN RANGE      5
         ${resp}=    Post Request    lolo    /finance/transaction/details/post      data=${data_str}    headers=${headers}
         Exit For Loop If    '${resp.status_code}'=='200'
@@ -122,7 +136,7 @@ Add new price for sku in lazada client thr API
     ${data_str}     Set Variable    {"Sku":{"UserId":"lazada4@gmail.com","Sku":"${input_sku}","Price":${input_price}}}
     Log    ${data_str}
     ${headers}    Create Dictionary    Content-Type=application/json;charset=UTF-8
-    Create Session    lolo    ${api_lazada_client}      verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${endpoint_lazada_tool}      verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    /skus   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.status_code}
@@ -134,7 +148,7 @@ Update price for sku in lazada client thr API
     ${data_str}     Set Variable    {"Sku":{"Id":${input_id_sku},"Sku":"${input_sku}","Price":${input_price},"CreateAt":"${get_cur}","UserId":"lazada4@gmail.com"}}
     Log    ${data_str}
     ${headers}    Create Dictionary    Content-Type=application/json;charset=UTF-8    Accept=application/json, text/plain, */*
-    Create Session    lolo    ${api_lazada_client}      verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${endpoint_lazada_tool}      verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    /skus   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.status_code}
@@ -144,7 +158,7 @@ Get list id of sku in lazada client thr API
     [Arguments]   ${list_sku}
     ${header}    Create Dictionary    Accept=application/json, text/javascript, */*; q=0.01
     ${params}    Create Dictionary    format=json
-    Create Session    lzd    ${api_lazada_client}       verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lzd    ${endpoint_lazada_tool}       verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    RequestsLibrary.Get Request    lzd    ${endpoint_lazada_client_sku}    params=${params}    headers=${header}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -181,7 +195,7 @@ Change price sku in lazada client thr API by lazada product
     Return From Keyword     ${list_sku_sp_tren_san}
 
 Tạo đơn đặt hàng Lazada qua API
-    [Arguments]    ${list_sku_san_pham}    ${oder_status}    ${khu_vuc}=Việt Nam    ${ShippingFee}=0        ${VoucherSeller}=${EMPTY}
+    [Arguments]    ${list_sku_san_pham}    ${oder_status}    ${khu_vuc}=Viet Nam    ${ShippingFee}=0        ${VoucherSeller}=${EMPTY}
     ${rand_str}       generate random string    10
     ${rand_num}       generate random string    8    [NUMBERS]
     ${ten_kh}       catenate    AUTO_NAME_${rand_str}
@@ -199,7 +213,7 @@ Tạo đơn đặt hàng Lazada qua API
     ${data_str}    Set Variable    {"Order":{"OrderNumber":"${order_number}","AddressBilling":{"FirstName":"${ten_kh}","LastName":"","Phone":"${dien_thoai}"},"AddressShipping":{"FirstName":"${ten_kh}","LastName":"","Address1":"${dia_chi}","Ward":"${phuong_xa}","Region":"${khu_vuc}","Phone":"${dien_thoai}"},"ShippingFee":"${ShippingFee}","WarehouseCode":"dropshipping","OrderItems":[${data_item}],"UserId":"lazada4@gmail.com"}}
     Log    ${data_str}
     ${headers}    Create Dictionary    Content-Type=application/json;charset=UTF-8
-    Create Session    lolo      ${api_lazada_client}        verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo      ${endpoint_lazada_tool}        verify=False   timeout=${timeout}     max_retries=${max_retries}
     FOR      ${time}     IN RANGE      5
         ${resp}=    Post Request    lolo    /Orders   data=${data_str}    headers=${headers}
         Exit For Loop If    '${resp.status_code}'=='204'
@@ -230,7 +244,7 @@ Create order Lazada
     ${data_str}    Set Variable   {"Order":{"OrderNumber":"${order_number}","AddressBilling":{"FirstName":"${ten_kh}","LastName":"","Phone":"${sdt}"},"AddressShipping":{"FirstName":"${ten_kh}","LastName":"","Address1":"${dia_chi}","Ward":"${phuong_xa}","Region":"${khu_vuc}"},"ShippingFee":"50000","WarehouseCode":"dropshipping","OrderItems":[${data_item}],"UserId":"lazada4@gmail.com"}}
     Log    ${data_str}
     ${headers}    Create Dictionary    Content-Type=application/json;charset=UTF-8
-    Create Session    lolo      ${api_lazada_client}        verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo      ${endpoint_lazada_tool}        verify=False   timeout=${timeout}     max_retries=${max_retries}
     FOR      ${time}     IN RANGE      5
         ${resp}=    Post Request    lolo    /Orders   data=${data_str}    headers=${headers}
         Exit For Loop If    '${resp.status_code}'=='204'
@@ -245,7 +259,7 @@ Get order id by order number thr API
     ${endpoint_lazada_client_order}   StringFormat.Format String     ${endpoint_lazada_client_order}   ${order_number}
     ${header}    Create Dictionary    Accept=application/json, text/javascript, */*; q=0.01
     ${params}    Create Dictionary    format=json
-    Create Session    lzd    ${api_lazada_client}       verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lzd    ${endpoint_lazada_tool}       verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    RequestsLibrary.Get Request    lzd    ${endpoint_lazada_client_order}    params=${params}    headers=${header}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -259,7 +273,7 @@ Get order id, address shipping id and address billing id by order number thr API
     ${endpoint_lazada_client_order}   StringFormat.Format String     ${endpoint_lazada_client_order}   ${order_number}
     ${header}    Create Dictionary    Accept=application/json, text/javascript, */*; q=0.01
     ${params}    Create Dictionary    format=json
-    Create Session    lzd    ${api_lazada_client}       verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lzd    ${endpoint_lazada_tool}       verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    RequestsLibrary.Get Request    lzd    ${endpoint_lazada_client_order}    params=${params}    headers=${header}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -275,7 +289,7 @@ Get list order item id by order number thr API
     ${endpoint_lazada_client_order}   StringFormat.Format String     ${endpoint_lazada_client_order}   ${order_number}
     ${header}    Create Dictionary    Accept=application/json, text/javascript, */*; q=0.01
     ${params}    Create Dictionary    format=json
-    Create Session    lzd    ${api_lazada_client}       verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lzd    ${endpoint_lazada_tool}       verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    RequestsLibrary.Get Request    lzd    ${endpoint_lazada_client_order}    params=${params}    headers=${header}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -304,21 +318,66 @@ Update status order Lazada
     ${data_str}    Set Variable     {"Order":{"OrderId":${get_oder_id},"OrderNumber":"${order_number}","OrderItems":[${data_item}],"AddressBillingId":${get_billing_id},"AddressShippingId":${get_shipping_id},"AddressBilling":{"Id":${get_billing_id},"FirstName":"${ten_kh}","LastName":"","Phone":"${sdt}"},"AddressShipping":{"Id":${get_shipping_id},"FirstName":"${ten_kh}","LastName":"","Address1":"${dia_chi}","Ward":"${phuong_xa}","Region":"${khu_vuc}"},"CreateAt":"${get_cur}","UserId":"lazada4@gmail.com","WarehouseCode":"dropshipping"}}
     Log    ${data_str}
     ${headers}    Create Dictionary    Content-Type=application/json;charset=UTF-8      Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
-    Create Session    lolo      ${api_lazada_client}        verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo      ${endpoint_lazada_tool}        verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    /Orders   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.text}
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    204
 
+Chuyển Trạng thái đơn hàng Lazada
+    [Arguments]     ${ma_don_hang}    ${Status}
+    ${ma_don_hang}    convert to string     ${ma_don_hang}
+    ${ma_don_hang}     remove string     ${ma_don_hang}     DHLZD_
+    ${ma_don_hang}     remove string     ${ma_don_hang}     HDLZD_
+    ${resp}    Lấy thông tin đơn hàng vừa tạo trên Lazada App      ${ma_don_hang}
+    ###### thông tin đơn
+    ${resp}     update value to json     ${resp}     $..Status     ${Status}
+    log    ${resp}
+    ${OrderNumber}    set variable     ${resp['OrderNumber']}
+    ${OrderNumber}    convert to integer     ${OrderNumber}
+    ${CreateAt}    set variable     ${resp['CreateAt']}
+    ${WarehouseCode}    set variable     ${resp['WarehouseCode']}
+    ${AddressBilling}    set variable     ${resp['AddressBilling']}
+    ${AddressShipping}    set variable     ${resp['AddressShipping']}
+    ${OrderItems}    set variable     ${resp['OrderItems']}
+    ########
+    ${data}    catenate     {"Order":{"OrderId":${ma_don_hang},"OrderNumber":${OrderNumber},"OrderItems":${OrderItems},"AddressBillingId":${ma_don_hang},"AddressShippingId":${ma_don_hang},"AddressBilling":${AddressBilling},"AddressShipping":${AddressShipping},"CreateAt":"${CreateAt}","ShippingFee":0,"UserId":"lazada4@gmail.com","WarehouseCode":"${WarehouseCode}"}}
+    ${data}    replace string     ${data}    '    "
+    ${data}    replace string     ${data}    '    "
+    Log    ${data}
+    ### post request
+    ${headers}    Create Dictionary    Content-Type=application/json;charset=UTF-8      Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    Create Session    lolo      ${endpoint_lazada_tool}        verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    Post Request    lolo    /Orders   data=${data}    headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.text}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    204
+
+Lấy thông tin đơn hàng vừa tạo trên Lazada App
+    [Arguments]    ${id_don_hang}
+    ${path}    Set Variable     /Orders?%24inlinecount=allpages&%24top=10&%24orderby=CreateAt+desc&%24filter=UserId+eq+%27lazada4%40gmail.com%27
+    ${headers}=    Create Dictionary    authority=${endpoint_lazada_tool}    Content-Type=application/json;  accept=application/json
+    Create Session    lolo    ${endpoint_lazada_tool}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    Get Request    lolo    ${path}      headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.text}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200
+     ${data}    get value from json    ${resp.json()}     $..Data[?(@.OrderId==${id_don_hang})]
+    [Return]     ${data}[0]
+
 Get item id in Lazada by product SKU code thr API
     [Arguments]     ${input_shop_lazada}    ${input_SKU_lzd_product}
     ${get_channel_id}     Get lazada channel id thr API        ${input_shop_lazada}
     ${endpoint_product_lzd}      StringFormat.Format String     ${endpoint_product_lazada}    ${get_channel_id}   ${BRANCH_ID}
     ${get_resp}   Get Request and return body    ${endpoint_product_lzd}    URL=${CHANNEL_API}
-    ${jsonpath_item_id}   Set Variable    $..Data[?(@.Sku=='${input_SKU_lzd_product}')].ItemId
-    ${get_item_id}      Get data from response json    ${get_resp}    ${jsonpath_item_id}
-    Return From Keyword   ${get_item_id}
+    ${jsonpath_item_id}          Set Variable    $..Data[?(@.ItemSku=='${input_SKU_lzd_product}')].ItemId
+    ${jsonpath_parent_item_id}   Set Variable    $..Data[?(@.ItemSku=='${input_SKU_lzd_product}')].ParentItemId
+    ${get_item_id}              Get data from response json    ${get_resp}    ${jsonpath_item_id}
+    ${get_parent_item_id}       Get data from response json    ${get_resp}    ${jsonpath_parent_item_id}
+    Return From Keyword   ${get_item_id}    ${get_parent_item_id}
 
 Get item sku lazada by kv product sku
     [Arguments]     ${input_shop_lazada}    ${input_ma_hh}
@@ -447,7 +506,7 @@ API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada
     ${retailerID}    get retailerid
     ${kv_pr_id}    get product id     ${ma_hh_KV}
     ${ten_hh_kv}    ${none}    get product name and price frm api     ${ma_hh_KV}
-    ${body}    catenate    {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://sellercenter.lazada.vn/product/publish/edit/${get_item_id}","Id":"${get_map_id}","ItemId":"${ItemId}","ItemName":"${ten_sp_tren_san}","ItemSku":"${ma_Sku_sp_san}","ItemImages":[],"ParentItemId":"${get_item_id}","ChannelType":1,"Type":1,"RetailerId":${retailerID},"RetailerCode":"${RETAILER_NAME}","BranchId":${branch_id},"ChannelId":${ChannelId},"IsConnected":true,"KvProductId":${kv_pr_id},"KvProductSku":"${ma_hh_KV}","ErrorMessage":"","Status":"active","isSearch":true,"productSearchParam":"${ma_hh_KV}","KvProductFullName":"${ten_hh_kv}"}}
+    ${body}    catenate    {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://sellercenter.lazada.vn/product/publish/edit/${item_id}","Id":"${get_map_id}","ItemId":"${item_id}","ItemName":"${ten_sp_tren_san}","ItemSku":"${ma_Sku_sp_san}","ItemImages":[],"ParentItemId":"${item_id}","ChannelType":1,"Type":1,"RetailerId":${get_item_id},"RetailerCode":"${RETAILER_NAME}","BranchId":${branch_id},"ChannelId":${ChannelId},"IsConnected":false,"KvProductId":${kv_pr_id},"KvProductSku":"${ma_hh_KV}","ErrorMessage":"","Status":"active","ItemIdText":"ID: ${item_id}","ItemSkuText":"SKU: ${ma_Sku_sp_san}","platformProductUrl":"https://sellercenter.lazada.vn/product/publish/edit/${item_id}","kvProductUrl":"${web_url}Products?Code=","isLoading":false,"outputClass":"","KvProductFullName":"${ten_hh_kv}"}}
     log    ${body}
     ${headers}    Create Dictionary    branchid=${BRANCH_ID}       retailer=${RETAILER_NAME}           Authorization=${bearertoken}    content-type=application/json; charset=utf-8    accept=application/json
     Create Session    session1    ${CHANNEL_API}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
@@ -487,3 +546,22 @@ Lấy thông tin tồn kho của sp trên sàn lazada
     log    ${response.json()['data']['skus'][0]['quantity']}
     ${ton_sp_san}    set variable     ${response.json()['data']['skus'][0]['quantity']}
     [Return]     ${ton_sp_san}
+
+Xóa mapping HH Lazada bằng sản phẩm trên sàn khi đang bật auto mapping
+    [Arguments]     ${input_shop_lzd}     ${ma_Sku_sp_san}
+    Lấy thông tin cấu hình thiết lập                                lazada
+    Tùy chỉnh đồng bộ mapping hàng hóa                              lazada              auto_mapping_product=${True}
+    ${get_channel_id}   get lazada channel id thr api      ${input_shop_lzd}
+    ${resp}    API GET thông tin hàng hóa trên sàn Lazada    ${input_shop_lzd}    ${ma_Sku_sp_san}
+    ${get_product_kv_id}    get value from json     ${resp.json()}    $.Data..KvProductId
+    ${get_item_id}    get value from json     ${resp.json()}    $.Data..ItemId
+    ${data_str}    Set Variable     {"ChannelId":${get_channel_id},"KvProductId":${get_product_kv_id}[0],"ChannelProductId":"${get_item_id}[0]"}
+    Log    ${data_str}
+    ${headers}=    Create Dictionary    branchid=${BRANCH_ID}       retailer=${RETAILER_NAME}     Authorization=${bearertoken}    Content-Type=application/json;    accept=application/json
+    Create Session    lolo    ${CHANNEL_API}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    Post Request    lolo     /omnichannel/deleteProductMapping   data=${data_str}    headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.text}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    400
+    [Return]     ${resp}

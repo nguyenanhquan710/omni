@@ -1569,7 +1569,7 @@ Get trạng thái đơn đặt hàng
 
 Lấy danh sách đơn hàng lỗi
     [Arguments]    ${ma_dh_kv}=${EMPTY}
-    ${path}    set variable     /omnichannel/getChannelOrderSyncError?channelIds=&top=20&skip=0&channelType=&orderCode=${ma_dh_kv}&otherSearchTerm=&branchIds=&keySearchProduct=
+    ${path}    set variable     /omnichannel/getChannelOrderSyncError?channelIds=${channel_id}&top=20&skip=0&channelType=&orderCode=${ma_dh_kv}&otherSearchTerm=&branchIds=&keySearchProduct=
     ${order_filter}     set variable if    '${ma_dh_kv}'!='${EMPTY}'    &orderCode=${ma_dh_kv}      ${EMPTY}
     ${headers}          Create Dictionary    Authorization=${bearertoken}     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    accept=application/json
     Create Session      API    ${CHANNEL_API}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
@@ -1623,3 +1623,10 @@ Tìm kiếm đơn hàng trong danh sách đặt hàng
     Log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
+
+Kiểm tra đơn hàng không đồng bộ về danh sách đặt hàng
+    [Arguments]     ${ma_dh_kv}
+    sleep  60s
+    ${response}    Tìm kiếm đơn hàng trong danh sách đặt hàng      ${ma_dh_kv}
+    ${get_total_value}    Get Value From Json    ${response.json()}    $.Total
+    should be equal as strings    ${get_total_value}[0]     0

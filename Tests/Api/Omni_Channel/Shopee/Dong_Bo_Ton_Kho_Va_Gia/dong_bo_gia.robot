@@ -154,6 +154,7 @@ Kiểm tra hàng hóa đã mapping qua API
 
 Login qua API
     Get BearerToken as suite variable    admin
+    Lấy access token của sàn    shopee
     ${channel_id}    ${identitykey_id}  Get shopee channel id and identitykey id thr API    ${shopee_shop}
     set suite variable    ${channel_id}     ${channel_id}
 
@@ -177,7 +178,7 @@ Kiểm tra đồng bộ giá trên Shopee
     [Arguments]     ${item_id}=${ma_sku_shopee}
     ${get_map_id}   ${get_item_id}   ${get_parent_item_id}     Get map id, item id, parent item id in Shopee by item sku thr API     ${shopee_shop}    ${item_id}
     ${response}     Get item information via shopee api     ${get_item_id}
-    should be equal as numbers   ${response.json()['item']['price']}  ${gia_moi}
+    should be equal as numbers   ${response.json()['response']['item_list'][0]['price_info'][0]['current_price']}  ${gia_moi}
 
 Get id hàng hóa trên shopee
     [Documentation]    get ID hàng hóa trên sàn shopee bằng mã SKU sản phẩm qua API
@@ -210,7 +211,7 @@ Kiểm tra hàng hóa mapping đã đồng bộ giá
     ${item_id}          Get id hàng hóa trên shopee             ${ma_sku_sp_san}
     ${giaban}           Get price of product in price book thr API          ${ten_bang_gia}    ${ma_sp_kv}
     ${response}         Get item information via shopee api     ${item_id}
-    should be equal as numbers   ${response.json()['item']['price']}  ${giaban}
+    should be equal as numbers   ${response.json()['response']['item_list'][0]['price_info'][0]['current_price']}  ${giaban}
 
 Lấy giá của hàng hóa đồng bộ theo bảng giá chung
     [Arguments]    ${ma_sp_kv}
@@ -225,8 +226,7 @@ Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API
 Kiểm tra đồng bộ giá theo thiết lập giá
     [Arguments]     ${id_hang_hoa}=${id_hang_hoa}
     ${response}     Get item information via shopee api     ${id_hang_hoa}
-    log     ${response.json()['item']['price']}
-    should be equal as numbers   ${response.json()['item']['price']}  ${gia_moi}
+    should be equal as numbers   ${response.json()['response']['item_list'][0]['price_info'][0]['current_price']}  ${gia_moi}
 
 Lấy item id của sản phẩm trên shopee
     [Arguments]       ${ma_sku_san}  ${ten_bien}=test_variable  ${shopee_shop}=shopee
@@ -237,4 +237,4 @@ Kiểm tra giá của hàng hóa không đồng bộ lên sàn
     [Arguments]    ${id_hang_hoa}=${id_hang_hoa}
     sleep    40s
     ${response}     Get item information via shopee api     ${id_hang_hoa}
-    should be equal      ${gia_cu}     ${response.json()['item']['price']}
+    should be equal      ${gia_cu}     ${response.json()['response']['item_list'][0]['price_info'][0]['current_price']}

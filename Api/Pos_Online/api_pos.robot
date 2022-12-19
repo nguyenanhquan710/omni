@@ -6,10 +6,78 @@ Library           StringFormat
 Library           ../../Common/Lib/authorize.py
 
 *** Variables ***
-${endpoint_kvpos_oders}                             https://k8s.kvpos.com:53025
 ${endpoint_oders_get}                               /orders/get
 
 *** Keywords ***
+Lấy danh sách đồng bộ hàng hóa lỗi tại liên kết hàng hóa theo tên shop
+    [Documentation]    Cho 1 shop hàng hóa
+    ${path}    set variable     /omnichannel/getproductbychannelid?ChannelId=${channel_id}&BranchId=${BRANCH_ID}&channelType=2&%&%24skip=0&IsSyncSuccess=false
+    # GET req
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    Create Session    lolo1    ${CHANNEL_API}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Get request     lolo1    ${path}     headers=${headers}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    [Return]     ${resp1}
+
+Xóa hóa đơn ra khỏi Danh sách hóa đơn lỗi
+    [Arguments]       ${ma_don_hang}
+    ${resp}    Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi          ${ma_don_hang}
+    ${id_don_loi}    set variable     ${resp.json()['Data'][0]['Id']}
+    # delete req
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    Create Session    lolo1    ${CHANNEL_API}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Delete     lolo1    /invoice/errors/${id_don_loi}     headers=${headers}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+
+Chờ đến khi hóa đơn xuất hiện trên danh sách lỗi
+    [Arguments]       ${ma_don_hang}    @{check_msg}
+    wait until keyword succeeds     ${retry}x    ${retry_interval}    Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi     ${ma_don_hang}
+    ${res}    Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi         ${ma_don_hang}
+    should contains      ${res.text}    @{check_msg}
+
+Tìm kiếm hóa đơn trên danh sách đồng bộ lỗi
+    [Arguments]        ${ma_don_hang}    #${ma_don_hang}    Chỉ chứa order_sn ví dụ: KOL1666840798443
+    ${path}    set variable     /omnichannel/getChannelInvoiceSyncError?channelType=&skip=0&top=20&channelIds=${channel_id}&invoiceCode=${ma_don_hang}&otherSearchTerm=&branchIds=&keySearchProduct=
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    Create Session    lolo1    ${CHANNEL_API}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Get Request    lolo1    ${path}      headers=${headers}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    # check kq
+    ${ma_don_hang}    convert to string     ${ma_don_hang}
+    should contain     ${resp1.text}     ${ma_don_hang}
+    [Return]     ${resp1}
+
+Chờ đến khi đơn hàng xuất hiện trên danh sách lỗi
+    [Arguments]     ${ma_don_hang}
+    wait until keyword succeeds     ${retry}x    ${retry_interval}    Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi       ${ma_don_hang}
+
+Xóa đơn hàng lỗi ra khỏi Danh sách đơn đặt hàng lỗi
+    [Arguments]      ${ma_don_hang}
+    ${resp}    Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi     ${ma_don_hang}
+    ${id_don_loi}    set variable     ${resp.json()['Data'][0]['Id']}
+    # delete req
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    Create Session    lolo1    ${CHANNEL_API}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Delete     lolo1    /order/errors/${id_don_loi}     headers=${headers}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+
+Tìm kiếm đơn đặt hàng trên danh sách đồng bộ lỗi
+    [Arguments]       ${ma_don_hang}
+    ${path}    set variable     /omnichannel/getChannelOrderSyncError?channelIds=${channel_id}&top=20&skip=0&channelType=&orderCode=${ma_don_hang}&otherSearchTerm=&branchIds=&keySearchProduct=
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    Create Session    lolo1    ${CHANNEL_API}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Get Request    lolo1    ${path}      headers=${headers}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    # check kq
+    ${ma_don_hang}    convert to string     ${ma_don_hang}
+    should contain     ${resp1.text}     ${ma_don_hang}
+    [Return]     ${resp1}
+
 Kiểm tra đơn hàng ở tab Trả hàng hoàn tiền
     [Arguments]     ${return_order_id}    ${filter}=no
     ${resp}    Lấy danh sách đơn hàng trả hàng hoàn tiền    ${filter}
@@ -19,8 +87,8 @@ Lấy danh sách đơn hàng trả hàng hoàn tiền
     [Arguments]     ${filter}=no   # PosOnlineReturnConfirmStatus = 1 trạng thái chưa xử lý, PosOnlineReturnConfirmStatus = 2    Đã xử lý    ${filter}= no lọc tất cả trạng thái
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
     Create Session    lolo1    ${endpoint_kvpos_oders}    verify=False   timeout=${timeout}     max_retries=${max_retries}
-    ${body_1}    set variable     {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034","exact":true,"PosOnlineReturnConfirmStatus":${filter}}
-    ${body_2}    set variable     {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034","exact":true}
+    ${body_1}    set variable     {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034,9","exact":true,"PosOnlineReturnConfirmStatus":${filter}}
+    ${body_2}    set variable     {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034,9","exact":true}
     ${body}     set variable if     '${filter}'=='no'    ${body_2}     ${body_1}
     ${resp1}=    Post Request    lolo1    /returns/get      headers=${headers}    data=${body}
     Log    ${resp1.text}
@@ -49,7 +117,7 @@ Click sẵn sàng giao hàng loạt với đơn chưa sẵn sàng giao
 Lấy thông tin todo-work tại màn hình Tổng quan
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
     Create Session    lolo1    ${endpoint_kvpos_oders}    verify=False   timeout=${timeout}     max_retries=${max_retries}
-    ${body}    set variable     {"branchId":"2911,3035,3036,3034"}
+    ${body}    set variable     {"branchId":"2911,3035,3036,3034,9"}
     ${resp1}=    Post Request    lolo1    /analysis/todo-work      headers=${headers}    data=${body}
     Log    ${resp1.text}
     Should Be Equal As Strings    ${resp1.status_code}    200
@@ -64,8 +132,8 @@ Tìm đơn đặt hàng theo tab
     [Arguments]     ${ma_don_hang}    ${ten_tab}           ${order_process}=1     ${order_print_status}=no     ${canceled_tab_filter}=all
     #
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
-    ${get_order_1}    Set Variable    {"page":1,"limit":20,"search":"${ma_don_hang}","BranchId":"2911,3035,3036,3034","tab":"${ten_tab}","exact":true,"OrderProcess":${order_process},"IncludeLZD":true,"canceledTabFilter":"${canceled_tab_filter}"}
-    ${get_order_2}    Set Variable    {"page":1,"limit":20,"search":"${ma_don_hang}","BranchId":"2911,3035,3036,3034","tab":"${ten_tab}","exact":true,"OrderProcess":${order_process},"OrderPrintStatus":${order_print_status},"IncludeLZD":true,"canceledTabFilter":"${canceled_tab_filter}"}
+    ${get_order_1}    Set Variable    {"page":1,"limit":20,"search":"${ma_don_hang}","BranchId":"2911,3035,3036,3034,9","tab":"${ten_tab}","exact":true,"OrderProcess":${order_process},"IncludeLZD":true,"canceledTabFilter":"${canceled_tab_filter}"}
+    ${get_order_2}    Set Variable    {"page":1,"limit":20,"search":"${ma_don_hang}","BranchId":"2911,3035,3036,3034,9","tab":"${ten_tab}","exact":true,"OrderProcess":${order_process},"OrderPrintStatus":${order_print_status},"IncludeLZD":true,"canceledTabFilter":"${canceled_tab_filter}"}
     ${get_order}    set variable if     '${order_print_status}'=='no'    ${get_order_1}    ${get_order_2}
     Log    ${get_order}
     Create Session    lolo1    ${endpoint_kvpos_oders}    verify=False   timeout=${timeout}     max_retries=${max_retries}
@@ -80,7 +148,7 @@ Tìm đơn đặt hàng theo tab
 Get thông tin theo mã đơn hàng tại DS Đơn hủy
     [Arguments]    ${order_id}
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
-    ${get_order}    Set Variable    {"page":1,"limit":20,"search":"${order_id}","BranchId":"2911,3035,3036,3034","tab":"to-cancel","exact":true,"IncludeLZD":true,"canceledTabFilter":"all"}
+    ${get_order}    Set Variable    {"page":1,"limit":20,"search":"${order_id}","BranchId":"2911,3035,3036,3034,9","tab":"to-cancel","exact":true,"IncludeLZD":true,"canceledTabFilter":"all"}
     Log    ${get_order}
     Create Session    lolo1    ${endpoint_kvpos_oders}    verify=False       max_retries=${max_retries}
     ${resp1}=    Post Request    lolo1    ${endpoint_oders_get}   data=${get_order}    headers=${headers}
@@ -99,7 +167,7 @@ Get trạng thái đơn hàng theo mã đơn hàng trong DS Đơn hủy
 
 Lấy tất cả đơn hàng trong DS Đã giao
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
-    ${get_order}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034","tab":"shipped","exact":true}
+    ${get_order}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034,9","tab":"shipped","exact":true}
     Log    ${get_order}
     Create Session    lolo1    ${endpoint_kvpos_oders}    verify=False       max_retries=${max_retries}
     ${resp1}=    Post Request    lolo1    ${endpoint_oders_get}   data=${get_order}    headers=${headers}
@@ -111,7 +179,7 @@ Lấy tất cả đơn hàng trong DS Đã giao
 
 Lấy tất cả đơn hàng trong DS Đang giao
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
-    ${get_order}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034","tab":"shipping","exact":true}
+    ${get_order}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034,9","tab":"shipping","exact":true}
     Log    ${get_order}
     Create Session    lolo1    ${endpoint_kvpos_oders}  verify=False      max_retries=${max_retries}
     ${resp1}=    Post Request    lolo1    ${endpoint_oders_get}   data=${get_order}    headers=${headers}
@@ -123,7 +191,7 @@ Lấy tất cả đơn hàng trong DS Đang giao
 
 Lấy tất cả đơn hàng trong DS Đã in phiếu giao
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
-    ${get_order}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034","tab":"processed","OrderPrintStatus":2,"exact":true}
+    ${get_order}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034,9","tab":"processed","OrderPrintStatus":2,"exact":true}
     Log    ${get_order}
     Create Session    lolo1    ${endpoint_kvpos_oders}  verify=False       max_retries=${max_retries}
     ${resp1}=    Post Request    lolo1    ${endpoint_oders_get}   data=${get_order}    headers=${headers}
@@ -135,7 +203,7 @@ Lấy tất cả đơn hàng trong DS Đã in phiếu giao
 
 Lấy tất cả đơn hàng trong DS Đơn hủy
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
-    ${get_order}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034","tab":"to-cancel","exact":true, "canceledTabFilter": "all"}
+    ${get_order}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034,9","tab":"to-cancel","exact":true, "canceledTabFilter": "all"}
     Log    ${get_order}
     Create Session    lolo1    ${endpoint_kvpos_oders}  verify=False      max_retries=${max_retries}
     ${resp1}=    Post Request    lolo1    ${endpoint_oders_get}   data=${get_order}    headers=${headers}
@@ -147,7 +215,7 @@ Lấy tất cả đơn hàng trong DS Đơn hủy
 
 Lấy tất cả đơn hàng trong DS Đơn hủy lọc theo trạng thái 'chờ xử lý hủy'
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
-    ${get_order}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034","tab":"to-cancel","exact":true,"IncludeLZD":true,"canceledTabFilter":"to-cancel"}
+    ${get_order}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034,9","tab":"to-cancel","exact":true,"IncludeLZD":true,"canceledTabFilter":"to-cancel"}
     Log    ${get_order}
     Create Session    lolo1    ${endpoint_kvpos_oders}  verify=False      max_retries=${max_retries}
     ${resp1}=    Post Request    lolo1    ${endpoint_oders_get}   data=${get_order}    headers=${headers}
@@ -160,7 +228,7 @@ Lấy tất cả đơn hàng trong DS Đơn hủy lọc theo trạng thái 'ch�
 Lấy tất cả đơn hàng đã sẵn sàng giao trong DS Đã xử lý
     Get BearerToken as suite variable    admin
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
-    ${data_cancel_oder}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034","tab":"processed","exact":true,"OrderProcess":2}
+    ${data_cancel_oder}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034,9","tab":"processed","exact":true,"OrderProcess":2}
     Log    ${data_cancel_oder}
     Create Session    lolo1    ${endpoint_kvpos_oders}   verify=False      max_retries=${max_retries}
     ${resp1}=    Post Request    lolo1    ${endpoint_oders_get}   data=${data_cancel_oder}    headers=${headers}
@@ -174,7 +242,7 @@ Lấy tất cả đơn hàng đã sẵn sàng giao trong DS Đã xử lý
 
 Lấy tất cả đơn hàng sẵn sàng giao trong DS Đã xử lý
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
-    ${data_cancel_oder}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034","tab":"processed","exact":true,"OrderProcess":2}
+    ${data_cancel_oder}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034,9","tab":"processed","exact":true,"OrderProcess":2}
     Log    ${data_cancel_oder}
     Create Session    lolo1    ${endpoint_kvpos_oders}  verify=False      max_retries=${max_retries}
     ${resp1}=    Post Request    lolo1    ${endpoint_oders_get}   data=${data_cancel_oder}    headers=${headers}
@@ -185,7 +253,7 @@ Lấy tất cả đơn hàng sẵn sàng giao trong DS Đã xử lý
 
 Lấy tất cả đơn hàng trong DS Đã xử lý
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
-    ${data_cancel_oder}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034","tab":"processed","exact":true}
+    ${data_cancel_oder}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034,9","tab":"processed","exact":true}
     Log    ${data_cancel_oder}
     Create Session    lolo1    ${endpoint_kvpos_oders}  verify=False     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo1    ${endpoint_oders_get}   data=${data_cancel_oder}    headers=${headers}
@@ -196,7 +264,7 @@ Lấy tất cả đơn hàng trong DS Đã xử lý
 
 Lấy đơn hàng chưa sẵn sàng giao trong DS Đã xử lý
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
-    ${data_cancel_oder}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034","tab":"processed","exact":true,"OrderProcess":1}
+    ${data_cancel_oder}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034,9","tab":"processed","exact":true,"OrderProcess":1}
     Log    ${data_cancel_oder}
     Create Session    lolo1    ${endpoint_kvpos_oders}  verify=False      max_retries=${max_retries}
     ${resp1}=    Post Request    lolo1    ${endpoint_oders_get}   data=${data_cancel_oder}    headers=${headers}
@@ -208,7 +276,7 @@ Lấy đơn hàng chưa sẵn sàng giao trong DS Đã xử lý
 Lấy tất cả đơn hàng trong DS Chưa xử lý
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
     ${timestamp}=    get timestamp
-    ${data_get_oders}    Set Variable    { "page": 1, "limit": 20, "BranchId":"2911,3035,3036,3034", "tab": "unprocessed", "exact": true }
+    ${data_get_oders}    Set Variable    { "page": 1, "limit": 20, "BranchId":"2911,3035,3036,3034,9", "tab": "unprocessed", "exact": true }
     Log    ${data_get_oders}
     Create Session    lolo1    ${endpoint_kvpos_oders}  verify=False   max_retries=${max_retries}
     ${resp1}=    Post Request    lolo1    ${endpoint_oders_get}   data=${data_get_oders}    headers=${headers}
@@ -220,7 +288,7 @@ Lấy tất cả đơn hàng trong DS Chưa xử lý
 
 Lấy tất cả đơn hàng trong DS Trả hàng hoàn tiền
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
-    ${data_return_oder}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034","exact":true}
+    ${data_return_oder}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034,9","exact":true}
     Log    ${data_return_oder}
     Create Session    lolo1    ${endpoint_kvpos_oders}  verify=False      max_retries=${max_retries}
     ${resp1}=    Post Request    lolo1    /returns/get   data=${data_return_oder}    headers=${headers}
@@ -231,7 +299,7 @@ Lấy tất cả đơn hàng trong DS Trả hàng hoàn tiền
 
 Lấy tất cả đơn hàng trong DS Trả hàng hoàn tiền - type chưa xử lý
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
-    ${data_return_oder}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034","exact":true,"PosOnlineReturnConfirmStatus":1}
+    ${data_return_oder}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034,9","exact":true,"PosOnlineReturnConfirmStatus":1}
     Log    ${data_return_oder}
     Create Session    lolo1    ${endpoint_kvpos_oders}  verify=False      max_retries=${max_retries}
     ${resp1}=    Post Request    lolo1    /returns/get   data=${data_return_oder}    headers=${headers}
@@ -242,7 +310,7 @@ Lấy tất cả đơn hàng trong DS Trả hàng hoàn tiền - type chưa xử
 
 Lấy tất cả đơn hàng trong DS Trả hàng hoàn tiền - type đã xử lý
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
-    ${data_return_oder}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034","exact":true,"PosOnlineReturnConfirmStatus":2}
+    ${data_return_oder}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034,9","exact":true,"PosOnlineReturnConfirmStatus":2}
     Log    ${data_return_oder}
     Create Session    lolo1    ${endpoint_kvpos_oders}  verify=False      max_retries=${max_retries}
     ${resp1}=    Post Request    lolo1    /returns/get   data=${data_return_oder}    headers=${headers}

@@ -8,14 +8,14 @@ ${max_retries}              3
 
 #KV
 ${account}                  admin
-${password}                 123456
+${password}                 123
 
 #Shopee Shop
 ${ban_hang_shopee}          https://banhang.shopee.vn/
 ${shopee_shop}              kiotviet_test2021
 ${shopee_api_endpoint}      https://partner.shopeemobile.com
-${shopee_api_partner_id}    841312
-${shopee_api_secret_key}    bd0008a4a86d7d076480ce55ab4a9319493ffb141f150dac5b5b16081d4a5d62
+${shopee_api_partner_id}    2002879
+${shopee_api_secret_key}    ee722c09999b130b71294cabe9647a1cd79447d1baa72cb5461d6cbe1ee7d676
 ${shopee_api_shop_id}       39732564
 ${shopee_auth_id}           474990
 
@@ -64,7 +64,7 @@ ${LATESTBRANCH}             LatestBranch_1139555_1310980
 ${URL}                      https://testz2.kiotviet.vn
 ${USER_ADMIN}               admin
 ${USER_ND}                  admin
-${USER_PASSWORD}            123456
+${USER_PASSWORD}            123
 ${RETAILER_NAME}            testz2
 ${SALE_API_URL}             https://sale.kiotapi.com/api
 ${PROMO_API}                https://kvpos.com:3209/api

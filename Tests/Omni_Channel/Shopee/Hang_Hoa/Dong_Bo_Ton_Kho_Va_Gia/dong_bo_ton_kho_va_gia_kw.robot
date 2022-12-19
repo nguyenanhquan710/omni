@@ -72,7 +72,7 @@ Kiểm tra đồng bộ tồn kho trên Shopee
     ${none}    ${response}    run keyword and ignore error    Get item information via shopee api     ${id_hang_hoa}
     log    ${response.text}
     set test variable   ${response}    ${response}
-    should be equal as numbers    ${response.json()['item']['stock']}   ${so_luong}
+    should be equal as numbers    ${response.json()['response']['item_list'][0]['stock_info_v2']['summary_info']['total_available_stock']}   ${so_luong}
 
 Kiểm tra đồng bộ tồn kho 1n trên Shopee thông qua API
     ${retry}    evaluate    ${retry}+1
@@ -81,10 +81,10 @@ Kiểm tra đồng bộ tồn kho 1n trên Shopee thông qua API
 Kiểm tra đồng bộ tồn kho 1n trên Shopee
     ${none}    ${response}    run keyword and ignore error    Get item information via shopee api     ${id_hang_hoa}
     log    ${response.text}
-    ${ton_1}    set variable      ${response.json()['item']['stock']}
+    ${ton_1}    set variable      ${response.json()['response']['item_list'][0]['stock_info_v2']['summary_info']['total_available_stock']}
     ${none}    ${response}    run keyword and ignore error    Get item information via shopee api     ${id_hang_hoa_2}
     log    ${response.text}
-    ${ton_2}    set variable      ${response.json()['item']['stock']}
+    ${ton_2}    set variable      ${response.json()['response']['item_list'][0]['stock_info_v2']['summary_info']['total_available_stock']}
     ${tong_ton}     evaluate      ${ton_1} + ${ton_2}
     should be equal as numbers    ${tong_ton}    ${so_luong}
 
@@ -94,7 +94,7 @@ Kiểm tra đồng bộ giá trên Shopee thông qua API
 
 Kiểm tra đồng bộ giá trên Shopee
     ${response}     Get item information via shopee api     ${id_hang_hoa}
-    should be equal as numbers   ${response.json()['item']['price']}  ${gia_ban_tang}
+    should be equal as numbers   ${response.json()['response']['item_list'][0]['price_info'][0]['current_price']}  ${gia_ban_tang}
 
 Thay đổi giá bán thay đổi theo VND
     Mở tab thiết lập nâng cao
@@ -116,19 +116,18 @@ Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API
 Kiểm tra đồng bộ giá theo thiết lập giá
     [Arguments]     ${id_hang_hoa}=${id_hang_hoa}
     ${response}     Get item information via shopee api     ${id_hang_hoa}
-    log     ${response.json()['item']['price']}
-    should be equal as numbers   ${response.json()['item']['price']}  ${gia_moi}
+    should be equal as numbers   ${response.json()['response']['item_list'][0]['price_info'][0]['current_price']}  ${gia_moi}
 
 Lấy giá của hàng hóa trên sàn tmdt
     [Arguments]     ${id_hang_hoa}=${id_hang_hoa}
     ${response}     Get item information via shopee api     ${id_hang_hoa}
-    set test variable    ${gia_cu}     ${response.json()['item']['price']}
+    set test variable    ${gia_cu}     ${response.json()['response']['item_list'][0]['price_info'][0]['current_price']}
 
 Kiểm tra giá của hàng hóa không đồng bộ lên sàn
     [Arguments]    ${id_hang_hoa}=${id_hang_hoa}
     sleep    40s
     ${response}     Get item information via shopee api     ${id_hang_hoa}
-    should be equal      ${gia_cu}     ${response.json()['item']['price']}
+    should be equal      ${gia_cu}     ${response.json()['response']['item_list'][0]['price_info'][0]['current_price']}
 
 Xóa liên kết sàn
     [Arguments]    ${ten_shop}
@@ -136,6 +135,7 @@ Xóa liên kết sàn
 
 Login qua API
     Get BearerToken as suite variable    admin
+    Lấy access token của sàn    shopee
     ${channel_id}    ${identitykey_id}  Get shopee channel id and identitykey id thr API    ${shopee_shop}
     set suite variable    ${channel_id}     ${channel_id}
 
@@ -157,7 +157,7 @@ Kiểm tra hàng hóa mapping đã đồng bộ giá
     ${item_id}          Get id hàng hóa trên shopee             ${ma_sku_sp_san}
     ${giaban}           Get price of product in price book thr API          ${ten_bang_gia}    ${ma_sp_kv}
     ${response}         Get item information via shopee api     ${item_id}
-    should be equal as numbers   ${response.json()['item']['price']}  ${giaban}
+    should be equal as numbers   ${response.json()['response']['item_list'][0]['price_info'][0]['current_price']}  ${giaban}
 
 Mapping hàng hóa trên sàn
     [Arguments]    ${ma_sku_san}      ${ma_sp_kv}

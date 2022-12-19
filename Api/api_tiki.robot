@@ -5,7 +5,7 @@ Library           DateTime
 Resource          ../Api/api_thietlap.robot
 
 *** Variables ***
-#${mockapi_tiki}   https://kvpos.com:55023
+#${endpoint_tiki_tool}   https://kvpos.com:55023
 ${endpoint_product_tiki}    /omnichannel/getproductbychannelid?ChannelId={0}&BranchId={1}&channelType=3
 ${endpoint_tiki}      /tikis
 ${endpoint_mapping_tiki}      /omnichannel/addproductandmapping?kvuniqueparam=2020
@@ -111,7 +111,7 @@ Tạo đơn đặt hàng sàn Tiki
     ${id_kh}    set variable     ${id_kh}[0]
     ${data_str}    Set Variable    {"Order":{"code":"","relation_code":"","fulfillment_type":"cross_border","status":"queueing","is_rma":false,"is_vat_exporting":false,"has_backorder_items":true,"created_at":"2020-08-13 22:53:18","updated_at":"2020-08-15 11:10:02","invoice":{"items_count":0,"items_quantity":0,"subtotal":0,"grand_total":0,"collectible_amount":0,"discount_amount":0,"discount_tikixu":0,"discount_promotion":0,"discount_percent":0,"discount_coupon":0,"discount_other":0,"gift_card_amount":0,"gift_card_code":null,"coupon_code":null,"shipping_amount_after_discount":0,"shipping_discount_amount":0,"handling_fee":0,"other_fee":0,"total_seller_fee":-1,"total_seller_income":0,"purchased_at":"2020-08-13 22:53:18","tax_info":null},"tiki_warehouse":{"id":4,"name":"Sài Gòn","code":"sgn"},"customer":{"id":${id_kh},"full_name":"${ten_kh}"},"shipping":{"partner_id":"1","partner_name":"Tiki Team","tracking_code":null,"status":"New","plan":{"id":1,"name":"Giao hàng tiêu chuẩn","is_free_shipping":false,"promised_delivery_date":"2020-08-28 23:59:59","description":"Giao vào Thứ sáu, 28/08"},"address":{"full_name":"${ten_kh}","street":"${dia_chi}","ward":"${phuong_xa}","ward_tiki_code":"VN039013011","district":"${khu_vuc}","district_tiki_code":"VN039013","region":"${thanh_pho}","region_tiki_code":"VN039","country":"Việt Nam","country_id":"VN","email":"0908765135@gmail.com","phone":"${dien_thoai}"}},"payment":{"method":"cod","is_prepaid":false,"status":"success","description":"Thanh toán tiền mặt khi nhận hàng"},"delivery":{"delivery_confirmed":false,"delivery_confirmed_at":null,"delivery_confirmed_by_customer":false,"delivery_confirmed_by_customer_at":null,"delivery_note":null},"installment_info":null,"cancel_info":null,"rma_info":null,"items":[${data_item}],"status_histories":[]}}
     ${headers}    Create Dictionary    Content-Type=application/json
-    Create Session    lolo    ${mockapi_tiki}       verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${endpoint_tiki_tool}       verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    tiki/create-order   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -153,7 +153,7 @@ Create order Tiki thr API by Sku product of Tiki
     Log    ${data_item}
     ${data_str}    Set Variable    {"Order":{"code":"","relation_code":"","fulfillment_type":"cross_border","status":"queueing","is_rma":false,"is_vat_exporting":false,"has_backorder_items":true,"created_at":"2020-08-13 22:53:18","updated_at":"2020-08-15 11:10:02","invoice":{"items_count":0,"items_quantity":0,"subtotal":0,"grand_total":0,"collectible_amount":0,"discount_amount":0,"discount_tikixu":0,"discount_promotion":0,"discount_percent":0,"discount_coupon":0,"discount_other":0,"gift_card_amount":0,"gift_card_code":null,"coupon_code":null,"shipping_amount_after_discount":0,"shipping_discount_amount":0,"handling_fee":0,"other_fee":0,"total_seller_fee":-1,"total_seller_income":0,"purchased_at":"2020-08-13 22:53:18","tax_info":null},"tiki_warehouse":{"id":4,"name":"Sài Gòn","code":"sgn"},"customer":{"id":1921399,"full_name":"${ten_kh}"},"shipping":{"partner_id":"1","partner_name":"Tiki Team","tracking_code":null,"status":"New","plan":{"id":1,"name":"Giao hàng tiêu chuẩn","is_free_shipping":false,"promised_delivery_date":"2020-08-28 23:59:59","description":"Giao vào Thứ sáu, 28/08"},"address":{"full_name":"${ten_kh}","street":"${dia_chi}","ward":"${phuong_xa}","ward_tiki_code":"VN039013011","district":"${khu_vuc}","district_tiki_code":"VN039013","region":"${thanh_pho}","region_tiki_code":"VN039","country":"Việt Nam","country_id":"VN","email":"0908765135@gmail.com","phone":"${dien_thoai}"}},"payment":{"method":"cod","is_prepaid":false,"status":"success","description":"Thanh toán tiền mặt khi nhận hàng"},"delivery":{"delivery_confirmed":false,"delivery_confirmed_at":null,"delivery_confirmed_by_customer":false,"delivery_confirmed_by_customer_at":null,"delivery_note":null},"installment_info":null,"cancel_info":null,"rma_info":null,"items":[${data_item}],"status_histories":[]}}
     ${headers}    Create Dictionary    Content-Type=application/json
-    Create Session    lolo    ${mockapi_tiki}       verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${endpoint_tiki_tool}       verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    tiki/create-order   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -185,7 +185,7 @@ Create order Tiki thr API
     Log    ${data_item}
     ${data_str}    Set Variable    {"Order":{"code":"","relation_code":"","fulfillment_type":"cross_border","status":"queueing","is_rma":false,"is_vat_exporting":false,"has_backorder_items":true,"created_at":"2020-08-13 22:53:18","updated_at":"2020-08-15 11:10:02","invoice":{"items_count":0,"items_quantity":0,"subtotal":0,"grand_total":0,"collectible_amount":0,"discount_amount":0,"discount_tikixu":0,"discount_promotion":0,"discount_percent":0,"discount_coupon":0,"discount_other":0,"gift_card_amount":0,"gift_card_code":null,"coupon_code":null,"shipping_amount_after_discount":0,"shipping_discount_amount":0,"handling_fee":0,"other_fee":0,"total_seller_fee":-1,"total_seller_income":0,"purchased_at":"2020-08-13 22:53:18","tax_info":null},"tiki_warehouse":{"id":4,"name":"Sài Gòn","code":"sgn"},"customer":{"id":1921399,"full_name":"${ten_kh}"},"shipping":{"partner_id":"1","partner_name":"Tiki Team","tracking_code":null,"status":"New","plan":{"id":1,"name":"Giao hàng tiêu chuẩn","is_free_shipping":false,"promised_delivery_date":"2020-08-28 23:59:59","description":"Giao vào Thứ sáu, 28/08"},"address":{"full_name":"${ten_kh}","street":"${dia_chi}","ward":"${phuong_xa}","ward_tiki_code":"VN039013011","district":"${khu_vuc}","district_tiki_code":"VN039013","region":"${thanh_pho}","region_tiki_code":"VN039","country":"Việt Nam","country_id":"VN","email":"0908765135@gmail.com","phone":"${dien_thoai}"}},"payment":{"method":"cod","is_prepaid":false,"status":"success","description":"Thanh toán tiền mặt khi nhận hàng"},"delivery":{"delivery_confirmed":false,"delivery_confirmed_at":null,"delivery_confirmed_by_customer":false,"delivery_confirmed_by_customer_at":null,"delivery_note":null},"installment_info":null,"cancel_info":null,"rma_info":null,"items":[${data_item}],"status_histories":[]}}
     ${headers}    Create Dictionary    Content-Type=application/json
-    Create Session    lolo    ${mockapi_tiki}       verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${endpoint_tiki_tool}       verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    tiki/create-order   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -199,7 +199,7 @@ Update status delivery in Tiki order
     ${data_str}    Set Variable  {"status":"${input_trang_thai_giao}"}
     Log    ${data_str}
     ${headers}    Create Dictionary    Content-Type=application/json
-    Create Session    lolo    ${mockapi_tiki}       verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${endpoint_tiki_tool}       verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Put Request    lolo    /tiki/v2/orders/${get_ma_dh_tiki}    data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}

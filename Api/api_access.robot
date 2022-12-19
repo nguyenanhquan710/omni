@@ -1,4 +1,5 @@
 *** Settings ***
+Library           Collections
 Library           JSONLibrary
 Library           RequestsLibrary
 Library           String
@@ -198,22 +199,16 @@ Get BearerToken by Admin from API
     Return From Keyword    ${bearertoken}    ${resp.cookies}
 
 Get BearerToken with other user
-    [Timeout]    5 minutes
-    # post to get bearer token
     [Arguments]     ${input_username}     ${input_password}
-    ${credential}=    Create Dictionary    UserName=${input_username}    Password=${input_password}
-    ${headers1}=    Create Dictionary    Content-Type=application/json
-    Create Session    ali    ${URL}    headers=${headers1}    verify=False   timeout=${timeout}     max_retries=${max_retries}
-    ${resp}=    Post Request    ali    /api/auth/salelogin    data=${credential}
+    ${body}    set variable     {"UserName":"${input_username}","Password":"${input_password}","LatestBranchId":${BRANCH_ID}}
+    ${headers1}=    Create Dictionary    Content-Type=application/json    Retailer=${RETAILER_NAME}
+    Create Session    ali    ${API_URL}    headers=${headers1}    verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    Post Request    ali    /auth/salelogin?format=json&ban-hang=true    data=${body}
     Should Be Equal As Strings    ${resp.status_code}    200
-    Log    ${resp.json()}
+    Log    ${resp.text}
+    ${bearertoken}    set variable     Bearer ${resp.json()['BearerToken']}
     Log    ${resp.cookies}
-    ${bearertoken}    Get Value From Json    ${resp.json()}    $..BearerToken
-    Log    ${bearertoken}
-    ${bearertoken}=    Evaluate    ${bearertoken}[0] if ${bearertoken} else 0    modules=random, sys
-    ${bearertoken}=    Catenate    Bearer    ${bearertoken}
-    Log    ${bearertoken}
-    Return From Keyword    ${bearertoken}    ${resp.cookies}
+    [Return]    ${bearertoken}
 
 Access page by auth credentials login
         [Timeout]    5 minutes
@@ -523,3 +518,47 @@ Lấy access token của sàn
     Log    ${resp1.text}
     log    ${resp1.status_code}
     set suite variable    ${${ten_san_tmdt}_bearer_token}   ${resp1.json()['data']['OmniChannelAuth']['AccessToken']}
+
+Lấy thông tin phân quyền người dùng
+    [Arguments]     ${search_key}    # tìm kiếm người dùng bằng thông tin sdt, tên người dùng
+    ${user_id}    get user id by username     ${search_key}
+    ##
+    ${header}    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8     branchid=${BRANCH_ID}     retailer=${RETAILER_NAME}
+    Create Session    ss1        ${API_URL}      verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Get Request    ss1      /users/${user_id}/privileges?BranchId=${BRANCH_ID}      headers=${header}
+    Log    ${resp1.request.body}
+    Log    ${resp1.text}
+    log    ${resp1.status_code}
+    [Return]    ${resp1}
+
+Phân quyền cho người dùng
+    [Documentation]     &{dict}    Là dict gồm trường cần upadte và giá trị update
+    [Arguments]    ${ten_ng_dung}    ${dict}
+    ### lấy thông tin phân quyền
+    log    ${dict}
+    ${key_update}     get dictionary keys    ${dict}
+    ${value_update}     get dictionary values    ${dict}
+    ${resp}    Lấy thông tin phân quyền người dùng     ${ten_ng_dung}
+    ${resp}    add object to json    ${resp.json()}    $..Data    ${dict}
+    log    ${resp}
+    ${data1}    get value from json     ${resp}     $..Data
+    log    ${data1}[0]
+    ${lenght}    get length      ${dict}
+    FOR     ${i}    IN RANGE     ${lenght}
+        ${new_json}    Update Value To Json     ${data1}    $..${key_update[${i}]}    ${value_update[${i}]}
+    END
+    log    ${new_json}
+    ### phân quyền post req
+    ${user_id}    get user id by username     ${ten_ng_dung}
+    ${data}    set variable     {"UserId":${user_id},"BranchId":${BRANCH_ID},"RoleId":27,"Data":${new_json}[0],"TimeAccess":[],"BranchName":"chi nhánh trung tâm","userId":${user_id},"CompareGivenName":"${ten_ng_dung}","CompareUserName":"${ten_ng_dung}"}
+    ${data}    replace string     ${data}    '    "
+    log    ${data}
+    ${header}    Create Dictionary    Authorization=${bearertoken}    content-type=application/json; charset=utf-8    branchid=${BRANCH_ID}     retailer=${RETAILER_NAME}
+    Create Session    lala    ${API_URL}        verify=False         timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Post Request    lala     /users/${user_id}/privileges    data=${data}    headers=${header}
+    Log    ${resp1.request.body}
+    Log    ${resp1.text}
+    log    ${resp1.status_code}
+    should be equal as strings     ${resp1.status_code}    200
+    [Return]     ${resp1}
+

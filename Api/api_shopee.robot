@@ -104,8 +104,7 @@ Lấy thông tin tồn kho của sp trên sàn
     [Arguments]    ${item_sku}
     ${get_map_id}   ${get_item_id}   ${get_parent_item_id}     Get map id, item id, parent item id in Shopee by item sku thr API     ${shopee_shop}    ${item_sku}
     ${response}     Get item information via shopee api     ${get_item_id}
-    Log    ${response.json()['item']['stock']}
-    ${ton_sp_san}     set variable    ${response.json()['item']['stock']}
+    ${ton_sp_san}     set variable    ${response.json()['response']['item_list'][0]['stock_info_v2']['summary_info']['total_available_stock']}
     [Return]     ${ton_sp_san}
 
 Tạo sản phẩm trên sàn shopee Platform SANDBOX
@@ -290,6 +289,8 @@ Tạo đơn đặt hàng shopee có các phí sàn thu
     [Return]    ${info}
 
 Create order Shopee
+    [Documentation]     Tạo đơn đặt hàng shopee luồng Omni channel. 1: Tạo đơn đặt hàng mới -> Tạo thông tin phí -> Tạo Escrow detail
+            ...         -> Tạo thông tin giao hàng    -> Bắn webhook đơn
     [Arguments]    ${input_shopee}   ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}      ${giam_gia_dh}=0      ${tro_gia_shopee}=0
     ######### Tạo đơn hàng mới ##########
     ${rand_str}       generate random string    10
@@ -329,6 +330,7 @@ Create order Shopee
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    201
     ${get_ma_dh_shopee}      Get data from response json     ${resp.json()}      $..orderSn
+    ### Tạo thông tin phí
     ####### Tạo Escrow detail
     ${data_item_Escrow}    Convert List to String     ${data_item_Escrow}
     ${data_escrow_detail}    Set Variable    { "order_sn": "${get_ma_dh_shopee} ", "shop_id": ${get_identitykey_id}, "buyer_user_name": "${ten_kh}", "return_order_sn_list": [], "order_income": { "escrow_amount": 0, "buyer_total_amount": 0, "original_price": 0, "seller_discount": 0, "shopee_discount": ${tro_gia_shopee}, "voucher_from_seller": 0, "voucher_from_shopee": 0, "coins": 0, "buyer_paid_shipping_fee": 0, "buyer_transaction_fee": 0, "cross_border_tax": 0, "payment_promotion": 0, "commission_fee": 0, "service_fee": 0, "seller_transaction_fee": 0, "seller_lost_compensation": 0, "seller_coin_cash_back": 0, "escrow_tax": 0, "final_shipping_fee": 0, "actual_shipping_fee": 0, "shopee_shipping_rebate": 0, "shipping_fee_discount_from_3pl": 0, "seller_shipping_discount": 0, "estimated_shipping_fee": 3.99, "seller_voucher_code": [], "drc_adjustable_refund": 0, "cost_of_goods_sold": 0, "original_cost_of_goods_sold": 3000, "original_shopee_discount": 0, "seller_return_refund": 2988.99, "reverse_shipping_fee": 0,"items": [${data_item_Escrow}] } }
@@ -705,16 +707,16 @@ Check status order and status delivery Shopee
 Get item information via shopee api
     [Arguments]    ${item_id}
     ${timestamp}=    get timestamp
-    ${data}        StringFormat.Format String
-    ...     {{"item_id":{0},"shopid":{1},"partner_id":{2},"timestamp":{3}}}
-    ...     ${item_id}
-    ...     ${shopee_api_shop_id}
-    ...     ${shopee_api_partner_id}
-    ...     ${timestamp}
-    ${sign}=    get signature    ${shopee_api_endpoint}    /api/v1/item/get    ${data}   ${shopee_api_secret_key}
-    ${headers}=    Create Dictionary    Authorization=${sign}   Content-Type=application/json
+    ${sign}=    get signature shopee    /api/v2/product/get_item_base_info    ${shopee_api_partner_id}   ${shopee_api_secret_key}   ${timestamp}    ${shopee_bearer_token}  ${shopee_api_shop_id}
+    ${params}=      Create Dictionary
+    ...     partner_id=${shopee_api_partner_id}
+    ...     timestamp=${timestamp}
+    ...     access_token=${shopee_bearer_token}
+    ...     shop_id=${shopee_api_shop_id}
+    ...     sign=${sign}
+    ...     item_id_list=${item_id}
     Create Session    API    ${shopee_api_endpoint}   verify=False   timeout=${timeout}     max_retries=${max_retries}
-    ${response}=    Post Request    API   /api/v1/item/get   data=${data}    headers=${headers}
+    ${response}=    Get Request    API   /api/v2/product/get_item_base_info   params=${params}    #headers=${headers}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}

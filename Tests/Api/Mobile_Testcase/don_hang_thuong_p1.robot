@@ -1,5 +1,5 @@
 *** Settings ***
-Resource      ../../../Tests/Api/Mobile_Testcase/Keyword/don_hang_hoa_don_kw.robot
+Resource      don_hang_hoa_don_kw.robot
 *** Variables ***
 ${hh_het_ton_kho}                   test het ton kho
 ${hh_don_vi_tinh_phan_loai}         hang hoa phan loai

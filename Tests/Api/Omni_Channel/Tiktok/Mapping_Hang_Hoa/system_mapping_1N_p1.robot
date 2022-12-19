@@ -34,7 +34,7 @@ ${ten_nhom}                     auto_test
     Xóa mapping hàng hóa trên sàn tiktok qua danh mục hàng hóa      ${sku_hh_san}       ${item_id_0}
     Kiểm tra hủy liên kết 1-N giữa sản phẩm KV và sp sàn            ${sku_hh_san}       ${item_id_0}
     Tính số lượng tồn khi liên kết 1 hh KV và 2 hh sàn              ${ton_kho}
-    Kiểm tra đồng bộ Tồn trên Tiktok bằng item id                   ${tiktok_shop}      ${sl_ton}    ${parent_item_id_1}    ${parent_item_id_2}
+    Kiểm tra đồng bộ Tồn trên Tiktok bằng parent item id            ${tiktok_shop}      ${sl_ton}    ${parent_item_id_1}    ${parent_item_id_2}
 
 [Tiktok] Kiểm tra chức năng xóa liên kết tại DMHH khi Bật Tự động liên kết
     [Tags]     KOL-11156    tiktok      system    live    dev       api     mapping

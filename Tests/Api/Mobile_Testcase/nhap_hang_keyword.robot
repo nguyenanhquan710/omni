@@ -1,11 +1,11 @@
 *** Settings ***
-Resource      ../../../../Resources/Environment_Data/Env_Product/${env}.robot
-Resource      ../../../../Api/Mobile/api_hang_hoa.robot
-Resource      ../../../../Api/Mobile/api_dang_nhap.robot
-Resource      ../../../../Api/Mobile/api_don_hang.robot
-Resource      ../../../../Api/Mobile/api_nhap_hang.robot
-Resource      ../../../../Api/Mobile/api_nha_cung_cap.robot
-Resource      ../../../../Common/Lib/common_keywords.robot
+Resource      ../../../Resources/Environment_Data/Env_Product/${env}.robot
+Resource      ../../../Api/Mobile/api_hang_hoa.robot
+Resource      ../../../Api/Mobile/api_dang_nhap.robot
+Resource      ../../../Api/Mobile/api_don_hang.robot
+Resource      ../../../Api/Mobile/api_nhap_hang.robot
+Resource      ../../../Api/Mobile/api_nha_cung_cap.robot
+Resource      ../../../Common/Lib/common_keywords.robot
 *** Variables ***
 ${hh_kv_2}              Kẹo chipchip
 ${hh_kv_1}              hàng đơn vị tính 1
@@ -99,7 +99,7 @@ Lấy tồn kho hàng hóa
     set test variable     ${${set_ton_kho}}    ${ton_kho}
 
 Lấy Bearer token
-    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${bearer}    get bearer token from app    ${retailer}    ${UserName}    ${password}
     set suite variable    ${bearer}     ${bearer}
 
 Kiểm tra nhóm hàng KV đã được tạo

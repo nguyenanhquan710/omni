@@ -1,8 +1,8 @@
 *** Variables ***
 ${browser}                  headlesschrome
 ${web_url}                  https://autofreeline02.kvpos.com:59921/fp/
-${retry}                    4
-${retry_interval}           25s
+${retry}                    10
+${retry_interval}           15s
 ${timeout}                  10
 ${max_retries}              10
 
@@ -10,13 +10,24 @@ ${max_retries}              10
 ${account}                  admin
 ${password}                 123
 
+#Tool
+${endpoint_shopee_tool}         https://shopee-tool-dev.kiotonline.shop
+${endpoint_webhook_tool}        https://webhook-dev.kiotonline.shop
+${endpoint_lazada_tool}         https://lzdtiki-tool-dev.kiotonline.shop
+${endpoint_tiki_tool}           https://lzdtiki-tool-dev.kiotonline.shop
+${endpoint_sendo_tool}          https://sendo-tool-dev.kiotonline.shop
+${endpoint_tiktok_tool}         https://tiktok-tool-dev.kiotonline.shop
+${endpoint_lazada_pos_tool}     https://lazada-tool-dev.kiotonline.shop
+${endpoint_tiki_pos_tool}       https://tiki-tool-dev.kiotonline.shop
+${endpoint_kvpos_oders}         https://pos-order-service-dev.kiotonline.shop
 #Shopee Shop
-${ban_hang_shopee}          https://banhang.test-stable.shopee.vn/
-${shopee_shop}              Platform SANDBOX 3218 240f8e7da4611a92a8f6
-${shopee_api_endpoint}      https://partner.test-stable.shopeemobile.com
-${shopee_api_partner_id}    1004710
-${shopee_api_secret_key}    c57f4ad73458d5b0ecf006c1847ecb714e4faf45c308602031f430e801c70e09
-${shopee_api_shop_id}       2962
+${shopee_auth_id}           829
+${ban_hang_shopee}          https://banhang.shopee.vn/
+${shopee_shop}              kiotviet_test2021
+${shopee_api_endpoint}      https://partner.shopeemobile.com
+${shopee_api_partner_id}    2002879
+${shopee_api_secret_key}    ee722c09999b130b71294cabe9647a1cd79447d1baa72cb5461d6cbe1ee7d676
+${shopee_api_shop_id}       39732564
 
 #Lazada Shop
 ${lazada_api_endpoint}      https://api.lazada.vn/rest
@@ -25,6 +36,7 @@ ${lazada_app_key}           101343
 ${lazada_sign_method}       sha256
 ${lazada_secret_key}        fq3PbbVkM8dGjPTUewuTBRCWAlO1yuql
 ${lazada_shop}              QUẦN ÁO BABY
+${lazada_api_shop_id}       200165964007
 
 #Tiki Shop
 ${tiki_api_endpoint}        https://api.tiki.vn
@@ -51,19 +63,21 @@ ${SALE_API_URL}             https://autofreeline02.kvpos.com:59921
 ${PROMO_API}                https://kvpos.com:59921/api
 ${WARRANTY_API}             https://kvpos.com:59921/api
 ${TIMESHEET_API}            https://kvpos.com:59921
+${Endpoint_kiotonline_web_api}      https://autofreeline02.kvpos.com:59921/api
+${Endpoint_mobile}          https://mobile-api-free-dev.kiotonline.shop
 
 #Mobile
-${User_Name}                    admin
-${pass_word}                    123
+${user_name}                    admin
+${password}                    123
 ${Retailer}                     autofreeline02
 ${BranchId}                     3040
-${RetailerId}                   667336
+${retailer_id}                     667336
 ${ProductCode}                  SP3534711
 ${ProductId}                    63744
 ${Product_name}                 HH Test auto 111
 ${price}                        45000
 ${CustomerId}                   90389
-${Endpoint_mobile}              https://kvpos.com:59121
+#${Endpoint_mobile}              https://kvpos.com:59121
 ${CustomerName}                 KH tao auto N3fH
 ${Customer_address}             1A Yết Kiêu, Phường Trần Hưng Đạo, Hà Nội - Quận Hoàn Kiếm
 ${Customer_phone}               0994591252
