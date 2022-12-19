@@ -10,27 +10,30 @@ ${ma_sp_kv}           TIKTOKMAP
 ${ma_sp_kv1}          TIKTOKNOMAP
 ${ten_sp_kv}          AUTO mapping TIKTOK
 ${ten_nhom}           auto_test
+${item_id}            1729430163158960365
 
 *** Test Cases ***
 [Tiktok] Tạo hàng hóa mới trên KV và Tự động mapping hàng hoá nếu trùng SKU
     [Documentation]   Thêm mới hàng hóa A ở KV trùng SKU SP B trên sàn tiktok  => TỰ ĐỘNG LIÊN KẾT SP B TRÊN SÀN VỚI SP A TRÊN KV
     [Tags]      KOL-7929    tiktok    smoke    system    live    dev       api     mapping
+    [Setup]    run keyword and ignore error      Xóa mapping hàng hóa trên sàn tiktok      ${tiktok_shop}    ${item_id}
     Kiểm tra và hủy liên kết hh đối với sp trên sàn                 ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập                                tiktok
     Xoá hàng hoá KV qua API                                         ${ma_sp_kv}
     Tạo hàng hoá KV trên trang Danh mục qua API                     ${ma_sp_kv}     ${ten_sp_kv}    ${ten_nhom}     10000      5000      10
     Tùy chỉnh đồng bộ mapping hàng hóa                              tiktok             auto_mapping_product=${True}
-    Kiểm tra hàng hóa đã mapping qua API                            ${ma_sp_kv}
+    Chờ đến khi hàng hóa mapping                                    ${item_id}      "KvProductSku":"${ma_sp_kv}"
 
 [Tiktok] Update mã hàng hóa trên KV và Tự động mapping hàng hoá nếu trùng SKU
     [Documentation]   Update hàng hóa A ở KV trùng SKU SP B trên sàn tiktok  => TỰ ĐỘNG LIÊN KẾT SP B TRÊN SÀN VỚI SP A TRÊN KV
     [Tags]      KOL-7925    tiktok    smoke   system    live    dev       api     mapping
+    [Setup]    run keyword and ignore error      Xóa mapping hàng hóa trên sàn tiktok      ${tiktok_shop}    ${item_id}
     Lấy thông tin cấu hình thiết lập                                tiktok
     Tùy chỉnh đồng bộ mapping hàng hóa                              tiktok             auto_mapping_product=${True}
     Xoá hàng hoá KV qua API                                         ${ma_sp_kv}     ${ma_sp_kv1}
     Tạo hàng hoá KV trên trang Danh mục qua API                     ${ma_sp_kv1}    ${ten_sp_kv}    ${ten_nhom}     10000      5000      10
     Cập nhật mã hàng hóa qua API                                    ${ma_sp_kv1}    pro     ${ma_sp_kv}
-    Kiểm tra hàng hóa đã mapping qua API                            ${ma_sp_kv}
+    Chờ đến khi hàng hóa mapping                                    ${item_id}      "KvProductSku":"${ma_sp_kv}"
     Tùy chỉnh đồng bộ mapping hàng hóa                              tiktok             auto_mapping_product=${False}
     Xoá hàng hoá KV qua API                                         ${ma_sp_kv}
     Xoá hàng hoá KV qua API                                         ${ma_sp_kv1}
@@ -52,11 +55,11 @@ Xóa liên kết mapping hàng hóa
     [Arguments]    ${ma_sp_kv}
     run keyword and ignore error         Delete product mapping Tiktok thr API         ${tiktok_shop}     ${ma_sp_kv}
 
-Kiểm tra hàng hóa đã đồng bộ
-    [Arguments]     ${ma_sp_kv}
-    ${ma_sku_tiktok}    Get item sku tiktok by kv product sku     ${tiktok_shop}        ${ma_sp_kv}
-    should be equal as strings    ${ma_sku_tiktok}     ${ma_sp_kv}
+Kiểm tra mapping hàng hóa
+    [Arguments]     ${search_key}    @{check_msg}
+    ${resp}    api_tiktok.api get thông tin hàng hóa trên sàn tiktok       ${tiktok_shop}     ${search_key}
+    should contains     ${resp.text}     @{check_msg}
 
-Kiểm tra hàng hóa đã mapping qua API
-    [Arguments]    ${ma_sp_kv}
-    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra hàng hóa đã đồng bộ     ${ma_sp_kv}
+Chờ đến khi hàng hóa mapping
+    [Arguments]     ${search_key}    @{check_msg}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra mapping hàng hóa     ${search_key}    @{check_msg}
