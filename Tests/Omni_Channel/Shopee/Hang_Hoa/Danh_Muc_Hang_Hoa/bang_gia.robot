@@ -118,7 +118,7 @@ Check case sửa giá trị bảng giá
 #    Chọn bảng giá để xuất file                                          AutoPricebook
     Kiểm tra popup xuất file theo bảng giá
     Chờ đến khi file đã tải xuống thành công            ${file_name}
-    [Teardown]     run keywords    xoá người dùng    ${new_user}    AND    close all browsers    AND    remove file    C:\\auto_download\\${file_name}
+    [Teardown]     run keywords    xoá người dùng    ${new_user}   AND  close all browsers    AND    remove file    C:\\auto_download\\${file_name}
 
 [Shopee] Check export hàng hoá khi chọn bảng giá của chi nhánh khác và Sửa phạm vi bảng giá
     [Tags]    omni        shopee    KOL-3746    dev    live    system
@@ -205,6 +205,7 @@ Kiểm tra người dùng không có quyền Xuất file mẫu Shopee
 Kiểm tra popup xuất file theo bảng giá
     ${res}    Popup Xử lý thiết lập, Import, xuất file, thanh toán
     ${file_export}    should match regexp     ${res}    Product_SaleChanne.*.xlsx
+    move file    C:\\auto_download\\${file_export}     C:\\auto_download\\export.xlsx
     set test variable    ${file_name}    ${file_export}
     [Return]    ${file_name}
 
