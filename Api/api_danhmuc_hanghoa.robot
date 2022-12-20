@@ -1529,9 +1529,16 @@ Xoá hàng hoá KV qua API
     Create Session    lolo    ${API_URL}      cookies=${resp.cookies}    verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    /products/deleteproductlist    data=${reqpayload}    headers=${headers1}
     Log    ${resp.request.body}
-    Log    ${resp.json()}
+    Log    ${resp.text}
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    200
+    Create Session   lolo1    ${CHANNEL_API}      cookies=${resp.cookies}    verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${resp2}=    Post Request    lolo1    /deleteproductmappingsbykvproduct    data=${reqpayload}    headers=${headers1}
+    Log    ${resp2.request.body}
+    Log    ${resp2.text}
+    log    ${resp2.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200
+
 
 Cập nhật mã hàng hóa qua API
     [Arguments]    ${ma_sp}    ${pr_type}    ${ma_sp_update}
@@ -1672,6 +1679,14 @@ Delete product thr API
     should contain     ${resp1.text}       Xóa dữ liệu thành công
     Should Be Equal As Strings    ${resp1.status_code}    200
     log to console     Xóa dữ liệu thành công "${input_prd_code}"
+    ${data_str}    set variable          {"kvProductIds":[${product_id}]}
+    log    ${data_str}
+    Create Session    lolo    ${CHANNEL_API}   cookies=${resp.cookies}     headers=${headers}      verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=      post request    lolo    /deleteproductmappingsbykvproduct      data=${data_str}    headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.text}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200
 
 Assert data in case create product
     [Arguments]    ${input_mahang}    ${input_ten_sp}    ${input_nhomhang}    ${input_ton}    ${input_giavon}    ${input_giaban}
