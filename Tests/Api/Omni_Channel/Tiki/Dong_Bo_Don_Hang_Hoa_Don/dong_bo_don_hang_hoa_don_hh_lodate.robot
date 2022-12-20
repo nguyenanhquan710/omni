@@ -3,8 +3,8 @@ Resource    dong_bo_don_hang_hoa_don_kw.robot
 Suite Setup        Login qua API
 
 *** Variables ***
-@{list_SKU_sp_tren_san_1}                   TEST01
-@{list_ten_sp_tren_san_1}                   Gấu bông Pokemon Gấu Trúc Nekkoala
+@{list_SKU_sp_tren_san_1}                   3883
+@{list_ten_sp_tren_san_1}                   Gấu Bông Bò Chăm Chỉ (Cao 100 Cm) Gb02 - 1m2 to ( 2 lớp)
 @{list_gia_sp_1}                            10000
 @{list_so_luong_sp_1}                       1
 @{list_ten_sp_KV_1}                         Auto Tiki Tạo đơn hàng và hoá đơn hàng lô date loại 2344
