@@ -222,6 +222,48 @@ Get thông tin hóa đơn theo id hóa đơn
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
 
+Xử lý đơn bằng cách chọn giao hàng
+    [Arguments]     ${invoice_id}
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${body}     catenate    {"Status": 2}
+    log    ${body}
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=False
+    ${response}    POST REQUEST    session1    /fp/invoices/${invoice_id}/changeStatusDelivery    data=${body}
+    log    ${response.json()}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
+Xử lý đơn bằng cách chọn hoàn thành
+    [Arguments]     ${invoice_id}
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${body}     catenate    {"Status": 3}
+    log    ${body}
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=False
+    ${response}    POST REQUEST    session1    /fp/invoices/${invoice_id}/changeStatusDelivery    data=${body}
+    log    ${response.json()}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
+Xử lý đơn bằng cách tap btn thu tiền
+    [Arguments]     ${invoice_id}    ${so_tien_thu}
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${body}     catenate    { "Method": "Cash", "Payments": [ { "Amount": ${so_tien_thu}, "InvoiceId": ${invoice_id}, "UnPaid": ${so_tien_thu} } ], "branchId": ${BRANCH_ID} }
+    log    ${body}
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=False
+    ${response}    POST REQUEST    session1    /fp/payments/delivery-fee-and-cod    data=${body}
+    log    ${response.json()}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
 Xử lý đơn bằng cách chọn hoàn thành và thu tiền
-    [Arguments]
-    
+    [Arguments]    ${invoice_id}    ${so_tien_thu}
+    Xử lý đơn bằng cách chọn hoàn thành         ${invoice_id}
+    Xử lý đơn bằng cách tap btn thu tiền        ${invoice_id}    ${so_tien_thu}
+
+

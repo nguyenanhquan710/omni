@@ -152,16 +152,53 @@ Tab xử lý đơn - Chưa xử lý - Đơn đặt hàng kv - khách lẻ - ko g
 [Tab xử lý đơn - đã xử lý - đơn hàng có giao - ship cod - hoàn thành và thu tiền]
     [Tags]    KOL-15144      api-mobile     smoke        free
     Tạo đơn đặt hàng với khách lẻ đã thanh toán - ship COD       ${hh_test_don_hang}
+    Xử lý đơn bằng cách chọn hoàn thành và thu tiền              ${id_hoa_don}      1000
 
+[Tab xử lý đơn - đã xử lý - đơn hàng có giao - ship cod - thu tiền]
+    [Tags]    KOL-15141      api-mobile     smoke        free
+    Tạo đơn đặt hàng với khách lẻ đã thanh toán - ship COD       ${hh_test_don_hang}
+    Xử lý đơn bằng cách tap btn thu tiền                         ${id_hoa_don}          1000
 
+[Tab xử lý đơn - đã xử lý - đơn hàng có giao - ship cod - hoàn thành]
+    [Tags]    KOL-15143      api-mobile     smoke        free
+    Tạo đơn đặt hàng với khách lẻ đã thanh toán - ship COD       ${hh_test_don_hang}
+    Xử lý đơn bằng cách chọn hoàn thành                          ${id_hoa_don}
+
+[Tab xử lý đơn - đang giao - đơn có giao hàng - ship cod - và chọn giao hàng - thu tiền]
+    [Tags]    KOL-15164      api-mobile     smoke        free
+    Tạo đơn đặt hàng với khách lẻ đã thanh toán - ship COD       ${hh_test_don_hang}
+    Xử lý đơn bằng cách chọn giao hàng                           ${id_hoa_don}
+    Tap btn thu tiền và hiện message thu tiền thành công         ${id_hoa_don}          1000        ${ma_hoa_don}
+
+[Tab xử lý đơn - đang giao - đơn có giao hàng - ship cod - và chọn giao hàng - hoàn thành]
+    [Tags]    KOL-15165      api-mobile     smoke        free
+    Tạo đơn đặt hàng với khách lẻ đã thanh toán - ship COD       ${hh_test_don_hang}
+    Xử lý đơn bằng cách chọn giao hàng                           ${id_hoa_don}
+    Xử lý đơn bằng cách chọn hoàn thành                          ${id_hoa_don}
+    Kiểm tra đơn hàng đã có tại tab đã giao                      ${ma_hoa_don}
+
+[Tab xử lý đơn - đang giao - đơn có giao hàng - ship cod - và chọn giao hàng - hoàn thành và thu tiền
+    [Tags]    KOL-15166      api-mobile     smoke        free
+    Tạo đơn đặt hàng với khách lẻ đã thanh toán - ship COD       ${hh_test_don_hang}
+    Xử lý đơn bằng cách chọn giao hàng                           ${id_hoa_don}
+    Xử lý đơn bằng cách chọn hoàn thành và thu tiền              ${id_hoa_don}      1000
+    Kiểm tra đơn hàng đã có tại tab đã giao                      ${ma_hoa_don}
 
 
 *** Keywords ***
+Tap btn thu tiền và hiện message thu tiền thành công
+    [Arguments]    ${invoice_id}    ${so_tien_thu}    ${ma_hoa_don}
+    ${response}     Xử lý đơn bằng cách tap btn thu tiền                         ${invoice_id}    ${so_tien_thu}
+    should contain    ${response.text}      Thanh toán thành công hóa đơn ${ma_hoa_don}
+
+
 Tạo đơn đặt hàng với khách lẻ đã thanh toán - ship COD
     [Arguments]    ${product_name}
     ${response}    Tạo đơn hàng với khách lẻ đã thanh toán - ship COD       ${product_name}
     ${ma_hoa_don}      get value from json    ${response.json()}       $..Code
-    set test variable    ${ma_hoa_don}      ${ma_hoa_don}[0]
+    ${invoice_id}      get value from json    ${response.json()}       $.Id
+    set test variable    ${id_hoa_don}        ${invoice_id}[0]
+    set test variable    ${ma_hoa_don}        ${ma_hoa_don}[0]
 
 Kiểm tra hóa đơn phát sinh có số HH thay đổi và giá thay đổi
     [Arguments]    ${invoice_id}        ${new_invoice_total}    ${new_total_quantity}
@@ -288,6 +325,11 @@ Kiểm tra đơn hàng không còn trong tab Chưa xử lý
     [Arguments]    ${ma_don_hang}
     ${DS_don_hang}      Lấy Danh sách đơn hàng tại tab chưa xử lý
     should not contain    ${DS_don_hang}        ${ma_don_hang}
+
+Kiểm tra đơn hàng đã có tại tab đã giao
+    [Arguments]      ${ma_hoa_don}
+    ${list_hd}    Lấy Danh sách đơn hàng tại tab đã giao
+    should contain    ${list_hd}    ${ma_hoa_don}
 
 Kiểm tra cộng nợ KH có thông tin của HĐ và Phiếu thu
     [Arguments]    ${sdt}       ${ma_hoa_don}
