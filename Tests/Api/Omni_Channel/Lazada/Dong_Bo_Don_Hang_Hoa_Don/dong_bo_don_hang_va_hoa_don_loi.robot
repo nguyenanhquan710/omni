@@ -77,7 +77,8 @@ Suite Setup        run keywords     Login qua API
     Chờ đến khi vận đơn thay đổi trạng thái                         ${ma_hd_kv}                             Đang giao hàng
 
 [Lazada] Đồng bộ tất cả đơn đặt hàng khi không đủ tồn cho cho hàng hoá thường
-    [Tags]     	KOL-1701  lazada     system     dev   api    order
+#    [Tags]     	KOL-1701  lazada     system     dev   api    order
+    # TC này bỏ vì chức năng tạo đơn hàng lỗi với hàng hóa không đủ tồn không sử dụng nữa
     Lấy thông tin cấu hình thiết lập                                lazada
     Bật đồng bộ tồn                                                 lazada
     Lấy thông tin cấu hình thiết lập                                lazada

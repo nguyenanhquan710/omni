@@ -10,11 +10,11 @@ ${ten_hh_kv}                     taodhtiktok473re3r1 Tạo đơn đặt hàng s�
 @{list_sku_san_pham}            SP9555557636
 @{sku_tc_8760}                kol8760TIKTOKr546
 *** Keywords ***
-Kiểm tra và hủy liên kết hh đối với sp trên sàn
-    [Arguments]    ${sku_sp_san}
-    ${res}    API GET thông tin hàng hóa trên sàn tiktok          ${tiktok_shop}       ${sku_sp_san}
-    ${check}    run keyword and return status      should contain               ${res.text}         KvProductSku":""
-    run keyword if    '${check}'=='False'     Xóa mapping hàng hóa trên sàn tiktok     ${tiktok_shop}    ${sku_sp_san}
+#Kiểm tra và hủy liên kết hh đối với sp trên sàn
+#    [Arguments]    ${sku_sp_san}
+#    ${res}    API GET thông tin hàng hóa trên sàn tiktok          ${tiktok_shop}       ${sku_sp_san}
+#    ${check}    run keyword and return status      should contain               ${res.text}         KvProductSku":""
+#    run keyword if    '${check}'=='False'     Xóa mapping hàng hóa trên sàn tiktok     ${tiktok_shop}    ${sku_sp_san}
 
 Lấy thông tin hàng hóa sàn Tiktok
     [Arguments]    ${sku_hh}
