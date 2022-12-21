@@ -25,8 +25,6 @@ if($testplan_id -ne ""){
 }
 
 $tags = [string]$tag
-# $tags = $tags.Replace("::"," -i ")
-# $tags = $tags.Replace(" ","AND")
 $includeTags += " --include " + $tags
 
 $index = $report_file.LastIndexOf("/") + 1
@@ -58,6 +56,12 @@ if($rerun -eq "true"){
 ${command4} = "java -Dstore="+$store +" -Denvironment="+$env +" -Dreport=https://automation02.kiotonline.shop/report/"+$jobName+"/"+$jobNumber+"/"+$html_report_file+".html -Djobname="+$jenkinsJobName+" -jar xteam_utilities.jar "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml "+$report+"/"+$jobName+"/"+$jobNumber+"/output.json"
 Write-Host $command4
 Invoke-Expression -Command $command4
+
+if($jobName -eq "AT-System-Test-Live"){
+    ${verifyShopee} = "java -jar shopee_import_verification.jar"
+        Write-Host $verifyShopee
+        Invoke-Expression -Command $verifyShopee
+}
 
 if($xray_importer -eq "true"){
     if($execution_id -eq "new"){

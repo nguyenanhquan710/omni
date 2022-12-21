@@ -526,3 +526,41 @@ Lấy tất cả đơn hàng chưa sẵn sàng giao trong DS Đã xử lý
     ${get_oder_sn}     Get Value From Json    ${resp1.json()}    $..OrderId
     log    ${get_oder_sn}
     [Return]     ${get_oder_sn}
+
+Đăng bán sản phẩm lên sàn Shopee với hàng không có phân loại
+    [Arguments]     ${item_sku}     ${item_name}    ${description}    ${category_id}=101674   ${gia}=100000    ${ton}=1000    ${weight}=0.1    ${height}=10    ${length}=10   ${width}=10
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    ${data_create_oders}    Set Variable    {"kvProductId":0,"kvCategoryId":${category_id},"itemSku":"${item_sku}","itemName":"${item_name}","description":"${description}","hasVariants":false,"weight":${weight},"originalPrice":${gia},"promotionPrice":0,"kvStock":"${ton}","dimension":{"packageHeight":${height},"packageLength":${length},"packageWidth":${width}},"type":"COMPLETED","channelProducts":[{"Name":"${shopee_shop}","sizeChart":"","channelId":${channel_id},"channelType":2,"shopId":"${shopee_api_shop_id}","status":"STATUS","image":{"imageIdList":["sg-11134201-22120-7o2v3da72ukv83"],"imageUrlList":["https://cf.shopee.vn/file/sg-11134201-22120-7o2v3da72ukv83"]},"tierVariation":[],"categoryId":101674,"brand":{"brandId":0,"originBrandName":"NoBrand"},"attributes":[],"logistics":[{"enabled":true,"codEnabled":true,"logisticId":5001,"logisticName":"Nhanh","channelId":"${shopee_api_shop_id}","channelName":"${shopee_shop}"},{"enabled":true,"codEnabled":true,"logisticId":5002,"logisticName":"Tiết kiệm","channelId":"${shopee_api_shop_id}","channelName":"${shopee_shop}"},{"enabled":true,"codEnabled":false,"logisticId":5000,"logisticName":"Hỏa Tốc","channelId":"${shopee_api_shop_id}","channelName":"${shopee_shop}"}]}]}
+    Log    ${data_create_oders}
+    Create Session    lolo1    ${endpoint_kvpos_oders}   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    Post Request    lolo1    /omni/product-posts   data=${data_create_oders}    headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.text}
+    Log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    [Return]    ${resp}
+
+Đăng bán sản phẩm lên sàn Shopee với hàng phân loại
+    [Arguments]     ${item_sku}     ${item_name}    ${description}   ${list_option}   ${list_gia}    ${list_ton}     ${category_id}=101674     ${weight}=0.1    ${height}=10    ${length}=10   ${width}=10
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    ${count}            get length      ${list_gia}
+    ${variant_model}    set variable    ${EMPTY}
+    FOR    ${index}     IN RANGE     ${count}
+        ${variant_model}    catenate    ${variant_model}{"tierIndex":[${index}],"promotionPrice":0,"originalPrice":${list_gia}[${index}],"normalStock":${list_ton}[${index}],"modelSku":"${item_sku}-${index}"},
+    END
+    ${variant_model}    Get Substring   ${variant_model}    0    -1
+    ${option_list}      set variable    ${EMPTY}
+    FOR    ${item}      IN           @{list_option}
+        ${option_list}      catenate    ${option_list}{"image":{"imageId":"","imageUrl":""},"option":"${item}"},
+    END
+    ${option_list}      Get Substring   ${option_list}      0    -1
+
+    ${data_create_oders}     set variable    {"channelProducts":[{"attributes":[],"brand":{"brandId":0,"originBrandName":"NoBrand"},"categoryId":${category_id},"channelId":${channel_id},"channelType":2,"image":{"imageIdList":["sg-11134201-22120-u25n85x2kzkv69"],"imageUrlList":["https://cf.shopee.vn/file/sg-11134201-22120-u25n85x2kzkv69"]},"logistics":[{"channelId":"${shopee_api_shop_id}","channelName":"${shopee_shop}","codEnabled":false,"enabled":true,"logisticId":5000,"logisticName":"Hỏa Tốc"},{"channelId":"${shopee_api_shop_id}","channelName":"${shopee_shop}","codEnabled":true,"enabled":true,"logisticId":5001,"logisticName":"Nhanh"},{"channelId":"${shopee_api_shop_id}","channelName":"${shopee_shop}","codEnabled":true,"enabled":true,"logisticId":5002,"logisticName":"Tiết kiệm"}],"Name":"${shopee_shop}","shopId":"${shopee_api_shop_id}","sizeChart":"","status":"STATUS","tierVariation":[{"name":"Đơn vị tính","optionList":[${option_list}]}]}],"description":"${description}","dimension":{"packageHeight":${height},"packageLength":${length},"packageWidth":${width}},"hasVariants":true,"itemName":"${item_name}","itemSku":"","kvCategoryId":${category_id},"kvProductId":0,"kvStock":0,"originalPrice":0,"promotionPrice":0,"type":"COMPLETED","variantModel":[${variant_model}],"weight":${weight}}
+    Log    ${data_create_oders}
+    Create Session    lolo1    ${endpoint_kvpos_oders}   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    Post Request    lolo1    /omni/product-posts   data=${data_create_oders}    headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.text}
+    Log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    [Return]    ${resp}

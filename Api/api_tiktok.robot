@@ -467,7 +467,7 @@ Call webhook tiktok
     ${get_tiktok_identitykey_id}         Get tiktok identitykey id thr API       ${input_tiktok}
     #${headers}       create directory       Content-Type=application/json
     create session      lolo      ${endpoint_webhook_tool}         verify=False
-    ${resp}=    post request      lolo     /api/webhooktiktok      data={ "type": 1, "shop_id": "${get_tiktok_identitykey_id}", "timestamp": ${timestamp}, "data": {"order_id": "${get_order_id}", "order_status": "${order_status}", "update_time":${timestamp}}}
+    ${resp}=    post request      lolo     /api/webhooktiktok      data={"from": "auto", "type": 1, "shop_id": "${get_tiktok_identitykey_id}", "timestamp": ${timestamp}, "data": {"order_id": "${get_order_id}", "order_status": "${order_status}", "update_time":${timestamp}}}
     log    ${resp.status_code}
     Log    ${resp.request.body}
     should be equal as strings    ${resp.status_code}     200
