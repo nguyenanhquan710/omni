@@ -22,6 +22,10 @@ ${ten_sp_kv}                        14289 Liên kết hh cho Tiktok thiết lậ
 
 [Tiktok] Kiểm tra liên kết hàng hóa tại từng kết nối 1-1
     [Tags]    KOL-14289     pos-api    system     dev       tiktok
+    Lấy thông tin cấu hình thiết lập                tiktok
+    Bật đồng bộ tồn                                 tiktok
+    Lấy thông tin cấu hình thiết lập                tiktok
+    Bật đồng bộ giá                                 tiktok
     Kiểm tra hàng hóa KV đã được tạo                                    ${ma_SKU_san_pham_tren_san}     14289POSolsjqqqq45 mapping trùng SKU Tiktok
     Lấy thông tin hàng hóa sàn Tiktok                                   ${ma_SKU_san_pham_tren_san}
     Kiểm tra và hủy liên kết hh đối với sp trên sàn                     ${ma_SKU_san_pham_tren_san}

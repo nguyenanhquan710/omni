@@ -98,7 +98,7 @@ Thay đổi giá sản phẩm KV
     [Arguments]     ${ma_sp_kv}     ${gia_ban}=random
     ${tinh_gia}                  generate random string      2    456789
     ${gia_ban}    set variable if     '${gia_ban}'!='random'     ${gia_ban}    ${tinh_gia}
-    set test variable           ${gia_ban}     ${gia_ban}
+    set test variable           ${gia_ban}     ${gia_ban}000
     Update product thr API      none  ${ma_sp_kv}  none  ${gia_ban}   none
 
 Thay đổi tồn của sản phẩm Pos Online
