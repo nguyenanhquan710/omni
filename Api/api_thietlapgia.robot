@@ -265,7 +265,7 @@ Remove product from pricebook thr API
     ${get_pr_id}      Get product id thr API    ${input_ma_hh}
     ${get_bg_id}      Get price book id    ${input_banggia}
     ${ton}      ${gia_ban}    Get Onhand and Baseprice frm API    ${input_ma_hh}
-    ${enpoint_xoa_hh_banggia}    Set Variable    /pricebook/pricebookdeleteitems?PriceBookIds=${get_bg_id}&ProductIds=${get_pr_id}&kvuniqueparam=2020
+    ${enpoint_xoa_hh_banggia}    Set Variable    /pricebook/pricebookdeleteitems?PriceBookIds=${get_bg_id}&ProductIds=${get_pr_id}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Delete Request    lolo    ${enpoint_xoa_hh_banggia}
     Log    ${resp1.request.body}
@@ -286,7 +286,12 @@ Thay đổi giá bán theo VND trong bảng giá qua API
 
 Thêm mới hàng hóa vào bảng giá qua API
     [Arguments]    ${id_bang_gia}      ${id_hang_hoa}
-    run keyword and ignore error       wait until keyword succeeds    2x    5s      Xóa hàng hóa khỏi bảng giá qua API         ${id_bang_gia}      ${id_hang_hoa}
+    ${resp}     Get thông tin bảng giá      ${id_bang_gia}
+    ${check}    run keyword and return status      should contain               ${resp.text}         "Id":${id_hang_hoa}
+    run keyword if    '${check}'=='False'     Thêm mới hàng hóa vào bảng giá    ${id_bang_gia}       ${id_hang_hoa}
+
+Thêm mới hàng hóa vào bảng giá
+    [Arguments]    ${id_bang_gia}      ${id_hang_hoa}
     ${body}     set variable    { "ProductId": ${id_hang_hoa}, "PriceBookIds": [ ${id_bang_gia} ] }
     ${headers}     Create Dictionary    branchid=${BRANCH_ID}   retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json
     Create Session    API    ${API_URL}   verify=False   timeout=${timeout}     max_retries=${max_retries}
@@ -297,10 +302,15 @@ Thêm mới hàng hóa vào bảng giá qua API
 
 Xóa hàng hóa khỏi bảng giá qua API
     [Arguments]    ${id_bang_gia}      ${id_hang_hoa}
-    ${body}     set variable    { "ProductId": ${id_hang_hoa}, "PriceBookIds": [ ${id_bang_gia} ] }
-    ${headers}     Create Dictionary    branchid=${BRANCH_ID}   retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json
+    ${resp}     Get thông tin bảng giá      ${id_bang_gia}
+    ${check}    run keyword and return status      should contain               ${resp.text}         "Id":${id_hang_hoa}
+    run keyword if    '${check}'=='True'     Xóa hàng hóa khỏi bảng giá         ${id_bang_gia}       ${id_hang_hoa}
+
+Xóa hàng hóa khỏi bảng giá
+    [Arguments]    ${id_bang_gia}      ${id_hang_hoa}
+    ${headers}     Create Dictionary    branchid=${BRANCH_ID}   retailer=${RETAILER_NAME}    Authorization=${bearertoken}
     Create Session    API    ${API_URL}   verify=False   timeout=${timeout}     max_retries=${max_retries}
-    ${response}=    Delete Request    API   /pricebook/pricebookdeleteitems?ProductIds=${id_hang_hoa}&PriceBookIds=${id_bang_gia}   data=${body}    headers=${headers}
+    ${response}=    Delete Request    API   /pricebook/pricebookdeleteitems?ProductIds=${id_hang_hoa}&PriceBookIds=${id_bang_gia}    headers=${headers}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
@@ -316,6 +326,14 @@ Get thông tin bảng giá qua API
     ${gia_moi}      set variable    ${gia_moi}[0]
     set test variable    ${gia_moi}     ${gia_moi}
     [Return]    ${gia_moi}
+
+Get thông tin bảng giá
+    [Arguments]    ${id_bang_gia}
+    ${headers}     Create Dictionary    branchid=${BRANCH_ID}   retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json
+    Create Session    API    ${API_URL}   verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=    Get Request    API   /pricebook/getlistitems?PriceBookIds=${id_bang_gia}&%24inlinecount=allpages&%24top=10    headers=${headers}
+    log    ${response.text}
+    [Return]    ${response}
 
 Kiểm tra bảng giá đã được tạo
     [Arguments]    ${name}      ${input_ten_banggia}=${name}     ${ten_chi_nhanh}=Chi nhánh trung tâm
