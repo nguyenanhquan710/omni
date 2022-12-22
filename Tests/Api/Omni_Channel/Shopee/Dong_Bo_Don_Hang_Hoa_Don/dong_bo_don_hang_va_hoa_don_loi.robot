@@ -27,7 +27,7 @@ Suite Setup        Login qua API
     [Teardown]     run keywords      Kiểm tra chưa có liên kết hh đối với sp trên sàn                ${sku_hh_san}
                     ...    AND      Hủy đơn đặt hàng trên sàn shopee     ${ma_dh}
 
-[Shopee] Đồng bộ đơn đặt hàng lỗi khi không đủ tồn cho hàng hoá thường
+[Shopee] Đồng bộ hóa đơn lỗi khi không đủ tồn cho hàng hoá thường
     [Tags]    order     KOL-1676     shopee      system    api    dev
     Tạo biến hàng hóa sàn và KV                                     shopee10002xc     1676inevgfhERRORshopee     1676 shopee Đồng bộ không đủ tồn
     Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}     ${ten_hh_KV}    ton=0
@@ -37,20 +37,47 @@ Suite Setup        Login qua API
     Bật/Tắt đồng bộ đơn hàng                                        shopee
     Lấy thông tin cấu hình thiết lập quản lý giao dịch
     Tùy chọn cho phép đặt hàng khi hết tồn kho                      False
+    Lấy thông tin cấu hình thiết lập quản lý giao dịch
+    Bật Bán hàng, Chuyển hàng, Trả hàng nhập, Sản xuất, Xuất hủy khi hết tồn kho       False
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee        ${sku_hh_san}               ${ma_hh_KV}
     Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
     Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
     Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           100000
     Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}     ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
-    Kiểm tra đơn hàng trong danh sách lỗi                           ${ma_dh_kv}
-    ...                                                             "ErrorMessage":"${ten_hh_KV}: Đặt hàng quá số lượng cho phép"
-    Tính số lượng tồn mới                                           ${ma_hh_KV}
-    Update product thr API                                          pro    ${ma_hh_KV}    none    none     ${ton_moi}
-    Đồng bộ lại đơn hàng lỗi                                        ${ma_dh_kv}
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
-    Kiểm tra thông tin đơn hàng                                     ${ma_dh_kv}
-    [Teardown]     run keywords      Kiểm tra chưa có liên kết hh đối với sp trên sàn                ${sku_hh_san}
-                         ...    AND      Hủy đơn đặt hàng trên sàn shopee     ${ma_dh}
+    Update trạng thái hóa đơn                                       ${ma_dh}                    READY_TO_SHIP
+    Kiểm tra hóa đơn trong danh sách lỗi                            ${ma_dh}
+    ...                                                             Không đủ số lượng tồn kho cho sản phẩm ${ten_hh_KV}
+    Update product thr API                                          pro    ${ma_hh_KV}    none    none     1000
+    Đồng bộ lại danh sách hóa đơn lỗi                                        ${ma_hd}
+    Chờ đến khi hóa đơn tạo thành công              ${ma_hd}
+    [Teardown]    run keywords     Lấy thông tin cấu hình thiết lập quản lý giao dịch
+    ...    AND     Bật Bán hàng, Chuyển hàng, Trả hàng nhập, Sản xuất, Xuất hủy khi hết tồn kho       True
+
+[Shopee] Tạo hóa đơn thành công với hàng hóa không đủ tồn
+    [Tags]    order     KOL-16745     shopee      system    api    dev
+    Tạo biến hàng hóa sàn và KV                                     shopee10002xc     1676inevgfhERRORshopee     1676 shopee Đồng bộ không đủ tồn
+    Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}     ${ten_hh_KV}    ton=0
+    Update product thr API                                          pro    ${ma_hh_KV}    none    none     0
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                ${sku_hh_san}
+    Lấy thông tin cấu hình thiết lập                                shopee
+    Bật/Tắt đồng bộ đơn hàng                                        shopee
+    Lấy thông tin cấu hình thiết lập quản lý giao dịch
+    Tùy chọn cho phép đặt hàng khi hết tồn kho                      False
+    Lấy thông tin cấu hình thiết lập quản lý giao dịch
+    Bật Bán hàng, Chuyển hàng, Trả hàng nhập, Sản xuất, Xuất hủy khi hết tồn kho       False
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee        ${sku_hh_san}               ${ma_hh_KV}
+    Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
+    Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
+    Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           100000
+    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}     ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
+    Update trạng thái hóa đơn                                       ${ma_dh}                    READY_TO_SHIP
+    # Chuyển đơn sang trạng thái đang giao sẽ Tạo được hóa đơn thành công
+    Update trạng thái hóa đơn                                       ${ma_dh}                    SHIPPED
+    Chờ đến khi hóa đơn tạo thành công              ${ma_dh}
+    [Teardown]    run keywords     Lấy thông tin cấu hình thiết lập quản lý giao dịch
+    ...    AND     Bật Bán hàng, Chuyển hàng, Trả hàng nhập, Sản xuất, Xuất hủy khi hết tồn kho       True
 
 [Shopee] Đồng bộ tất cả nhiều hóa đơn lỗi với hàng lodate
     [Tags]      KOL-1690  shopee   smoke   dev   system   api   order

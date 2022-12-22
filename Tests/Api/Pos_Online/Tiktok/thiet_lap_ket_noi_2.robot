@@ -93,12 +93,11 @@ Login qua API
     Tùy chọn cho phép đặt hàng khi hết tồn kho          AllowOrderWhenOutStock=${True}     AllowSellWhenOrderOutStock=${False}
     #
     Kiểm tra hàng hóa KV đã được tạo                    14301POSnoStock      14301 đơn lỗi với hh ko tồn tiktok
-    Thay đổi tồn của sản phẩm Pos Online                14301POSnoStock     1000
+    Thay đổi tồn của sản phẩm Pos Online                14301POSnoStock     0
     Mapping hàng hóa trên Pos online                    ${tiktok_shop}                      ${ma_SKU_san_pham_tren_san_02}       14301POSnoStock
     #
     Tạo đơn đặt hàng tiktok                             ${list_sku_san_pham_02}
     Chờ đến khi đơn hàng tạo thành công                 DHTTS_${order_id}
-    Thay đổi tồn của sản phẩm Pos Online                14301POSnoStock     0
     Cập nhật đơn đặt hàng tiktok qua API                ${list_sku_san_pham_02}          ${tiktok_shop}            ${order_id}     order_status=112
     Call webhook tiktok                                 ${order_id}                          ${tiktok_shop}             112
     Chờ đến khi hóa đơn xuất hiện trên danh sách lỗi    ${order_id}                     Không đủ số lượng tồn kho cho sản phẩm 14301 đơn lỗi với hh ko tồn tiktok
