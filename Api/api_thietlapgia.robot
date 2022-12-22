@@ -302,6 +302,12 @@ Thêm mới hàng hóa vào bảng giá
 
 Xóa hàng hóa khỏi bảng giá qua API
     [Arguments]    ${id_bang_gia}      ${id_hang_hoa}
+    ${resp}     Get thông tin bảng giá      ${id_bang_gia}
+    ${check}    run keyword and return status      should contain               ${resp.text}         "Id":${id_hang_hoa}
+    run keyword if    '${check}'=='True'     Xóa hàng hóa khỏi bảng giá         ${id_bang_gia}       ${id_hang_hoa}
+
+Xóa hàng hóa khỏi bảng giá
+    [Arguments]    ${id_bang_gia}      ${id_hang_hoa}
     ${headers}     Create Dictionary    branchid=${BRANCH_ID}   retailer=${RETAILER_NAME}    Authorization=${bearertoken}
     Create Session    API    ${API_URL}   verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    Delete Request    API   /pricebook/pricebookdeleteitems?ProductIds=${id_hang_hoa}&PriceBookIds=${id_bang_gia}    headers=${headers}
