@@ -962,3 +962,21 @@ Tạo đơn hàng với khách lẻ đã thanh toán - ship COD
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]     ${response}
+
+Tạo đơn hàng với khách KV đã thanh toán - có giao hàng - trả thiếu
+    [Arguments]     ${product_name}     ${sdt_kh}       ${so_tien_kh_tra}
+    ${bearer}    get bearer token from app    ${retailer}    ${user_name}    ${password}
+    ${cus_inf}        Get thông tin KH theo số điện thoại       ${sdt_kh}
+    ${cus_id}     set variable    ${cus_inf}[0]
+    ${cus_name}     set variable    ${cus_inf}[2]
+    ${id_hang_hoa}    Get ID hàng hóa theo tên hàng hóa         ${product_name}
+    ${product_code}    Get thông tin hàng hóa trên app         ${id_hang_hoa}
+    ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearertoken}      content-type=application/json
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=False    max_retries=${max_retries}
+    ${body}     catenate    { "Invoice": { "BranchId": ${BranchId}, "CustomerId": ${cus_id}, "DeliveryDetail": { "Address": "Minh khai", "ContactNumber": "0123456789", "DeliveryBy": 1001518731, "Height": 1, "Length": 1, "LocationId": 242, "Price": 0, "Products": "[{\\"name\\":\\"${product_name}\\",\\"quantity\\":1}]", "Receiver": "${cus_name}", "SenderAddress": "", "SenderLocationId": 0, "SenderMobile": "+84902197710", "SenderWardId": 0, "Status": 1, "TotalPrice": ${gia_ban}, "Type": 0, "UseDefaultPartner": false, "UsingPriceCod": 0, "WardName": "Phường Thanh Lương", "Weight": 500, "Width": 1 }, "Description": "", "Discount": 0, "FromFbPos": false, "InvoiceDetails": [ { "Discount": 0, "OrderDetailId": 0, "Price": ${gia_ban}, "ProductCode": "${product_code}", "ProductId": ${id_hang_hoa}, "Quantity": 1 } ], "Payments": [ { "Amount": ${so_tien_kh_tra}, "Id": -1, "Method": "Transfer" } ], "PaymingAmount": ${so_tien_kh_tra}, "PriceBookId": 0, "SaleChannelId": 0, "SoldById": 1001324898, "Total": ${gia_ban}, "TotalInvoice": ${gia_ban}, "TotalPaymentInvoice": ${so_tien_kh_tra}, "UsingCod": 1 } }
+    log    ${body}
+    ${response}    POST REQUEST    session1    /fp/invoices?v=1    data=${body}
+    log    ${response.json()}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]     ${response}
