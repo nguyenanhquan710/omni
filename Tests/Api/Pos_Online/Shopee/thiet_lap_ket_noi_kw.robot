@@ -83,9 +83,9 @@ Thay đổi tồn cho sản phẩm KV
 
 Thay đổi giá cho sản phẩm KV
     [Arguments]    ${ma_hh_kv}
-    ${gia_ban}     generate random string      5     456789
+    ${gia_ban}     generate random string      2     456789
     update product thr api                                  pro     ${ma_hh_kv}    none     ${gia_ban}      none
-    set test variable     ${ton_kho}       ${ton_kho}
+    set test variable     ${gia_ban}       ${gia_ban}000
 
 Lấy thông tin tồn kho hh KV
      [Arguments]     ${ma_hh_kv}      ${branch_name}=default

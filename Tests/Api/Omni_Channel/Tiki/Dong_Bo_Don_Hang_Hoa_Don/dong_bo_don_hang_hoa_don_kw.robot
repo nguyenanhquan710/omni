@@ -87,13 +87,13 @@ Kiểm tra danh sách đơn hàng lỗi
     should contain    ${response.text}      ${ma_dh_kv}
 
 Kiểm tra hóa đơn trong danh sách lỗi
-    [Arguments]    ${ma_hd_kv}
-    wait until keyword succeeds    ${retry}x     ${retry_interval}     Kiểm tra danh sách hóa đơn lỗi   ${ma_hd_kv}
+    [Arguments]    ${ma_hd_kv}     @{check_msg}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}     Kiểm tra danh sách hóa đơn lỗi   ${ma_hd_kv}    @{check_msg}
 
 Kiểm tra danh sách hóa đơn lỗi
-    [Arguments]    ${ma_hd_kv}
+    [Arguments]    ${ma_hd_kv}    @{check_msg}
     ${response}     Lấy danh sách hóa đơn lỗi   ${ma_hd_kv}
-    should contain    ${response.text}      ${ma_hd_kv}
+    should contain    ${response.text}      @{check_msg}
 
 Tăng tồn của sản phẩm so với đặt hàng
     [Arguments]    ${ma_sp_kv}    ${ton_tang}
