@@ -265,7 +265,7 @@ Remove product from pricebook thr API
     ${get_pr_id}      Get product id thr API    ${input_ma_hh}
     ${get_bg_id}      Get price book id    ${input_banggia}
     ${ton}      ${gia_ban}    Get Onhand and Baseprice frm API    ${input_ma_hh}
-    ${enpoint_xoa_hh_banggia}    Set Variable    /pricebook/pricebookdeleteitems?PriceBookIds=${get_bg_id}&ProductIds=${get_pr_id}&kvuniqueparam=2020
+    ${enpoint_xoa_hh_banggia}    Set Variable    /pricebook/pricebookdeleteitems?PriceBookIds=${get_bg_id}&ProductIds=${get_pr_id}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Delete Request    lolo    ${enpoint_xoa_hh_banggia}
     Log    ${resp1.request.body}
@@ -297,10 +297,10 @@ Thêm mới hàng hóa vào bảng giá qua API
 
 Xóa hàng hóa khỏi bảng giá qua API
     [Arguments]    ${id_bang_gia}      ${id_hang_hoa}
-    ${body}     set variable    { "ProductId": ${id_hang_hoa}, "PriceBookIds": [ ${id_bang_gia} ] }
-    ${headers}     Create Dictionary    branchid=${BRANCH_ID}   retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json
+#    ${body}     set variable    { "ProductId": ${id_hang_hoa}, "PriceBookIds": [ ${id_bang_gia} ] }
+    ${headers}     Create Dictionary    branchid=${BRANCH_ID}   retailer=${RETAILER_NAME}    Authorization=${bearertoken}
     Create Session    API    ${API_URL}   verify=False   timeout=${timeout}     max_retries=${max_retries}
-    ${response}=    Delete Request    API   /pricebook/pricebookdeleteitems?ProductIds=${id_hang_hoa}&PriceBookIds=${id_bang_gia}   data=${body}    headers=${headers}
+    ${response}=    Delete Request    API   /pricebook/pricebookdeleteitems?ProductIds=${id_hang_hoa}&PriceBookIds=${id_bang_gia}    headers=${headers}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}

@@ -22,7 +22,7 @@ ${endpoint_lichsu_nhaphang}    /purchaseOrders?OrderSupplierCode={0}&format=json
 ${endpoint_ketthuc_phieudhn}       /ordersuppliers/OrderSupplierFinalized
 ${endpoint_hanglodate}    /products/{0}/{1}/1/batchexpire?format=json&%24inlinecount=allpages&%24top=10    #pro_id,1=gtri quy doi
 ${endpoint_chitiet_hanghoa}    /branchs/{0}/masterproducts?format=json&Includes=ProductAttributes&ForSummaryRow=true&CategoryId=0&AttributeFilter=%5B%5D&ProductKey={1}&ProductTypes=&IsImei=2&IsFormulas=2&IsActive=true&AllowSale=&IsBatchExpireControl=2&ShelvesIds=&TrademarkIds=&StockoutDate=alltime&supplierIds=&take=15&skip=0&page=1&pageSize=15&filter%5Blogic%5D=and     #0=branchid, 1=pro_code
-${endpoint_hh_by_master_product}    /branchs/{0}/products?MasterProductId={1}&kvuniqueparam=2020
+${endpoint_hh_by_master_product}    /branchs/{0}/products?MasterProductId={1}
 
 *** Keywords ***
 Delete purchase order code

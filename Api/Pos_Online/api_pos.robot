@@ -480,3 +480,14 @@ Kiểm tra đơn hàng trong DS Đã in phiếu giao - wait success
     [Arguments]    ${order_sn}
     ${response}     Lấy tất cả đơn hàng trong DS Đã in phiếu giao
     should contain    ${response.text}      ${order_sn}
+
+Lấy danh sách đăng bán sản phẩm của sàn Shopee
+    [Arguments]     ${search_key}=${EMPTY}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
+    ${data}    Set Variable    {"skip":0,"size":10,"page":1,"selectedChannelType":2,"selectedStatusPost":"ALL","channelIds":[${CHANNEL_ID}],"searchKey":"${search_key}","statuses":[],"channelTypes":[2]}
+    Create Session    lolo1    ${endpoint_kvpos_oders}  verify=False
+    ${resp1}=    Post Request    lolo1    /omni/product-posts/search   data=${data}    headers=${headers}
+    Log    ${resp1.request.body}
+    Log    ${resp1.json()}
+    log    ${resp1.status_code}
+    [Return]     ${resp1}

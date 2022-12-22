@@ -26,7 +26,7 @@ ${endpoint_tk_ngan_hang}    //bankaccount
 ${endpoint_tong_quy}      /cashflow?format=json&IncludeTotal=True&IncludeBranch=True&IncludeUser=True&%24inlinecount=allpages&IncludeAccount=true&Description=&DescriptionKey=&%24top=10&%24filter=(BranchId+eq+{0}+and+TransDate+eq+%27thismonth%27+and+Status+eq+0)
 ${endpoint_soquy_allbranch}   /cashflow?format=json&IncludeTotal=True&IncludeBranch=True&IncludeUser=True&%24inlinecount=allpages&Description=&DescriptionKey=&%24top=15&%24filter=(TransDate+eq+%27thismonth%27+and+Status+eq+0+and+Method+eq+%27Cash%27
 ${endpoint_delete_payment_in_customerdebt}    /payments?Code={0}    #ma phieu
-${endpoint_delete_purchase_payment}   /purchasepayments?Code={0}&PartnerId={1}&kvuniqueparam=2020    #0- ma phieu nha; 1-id phieu chi cua phieu nhap
+${endpoint_delete_purchase_payment}   /purchasepayments?Code={0}&PartnerId={1}    #0- ma phieu nha; 1-id phieu chi cua phieu nhap
 *** Keywords ***
 Validate So quy info from Rest API if Invoice is paid
     [Arguments]    ${input_ma_chungtu}    ${input_khachtt}
