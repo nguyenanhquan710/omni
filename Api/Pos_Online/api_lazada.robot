@@ -219,7 +219,7 @@ API create reverse info
     [Arguments]    ${shop_id}     ${order_id}
     ${timestamp}=    get timestamp
     ${date}    get time
-    ${time_return}    subtract time from date       ${date}    3 days
+    ${time_return}    subtract time from date       ${date}    1 days
     ${time_return}    convert date     ${time_return}       result_format=%d.%m.%Y
     ${return_order_line_gmt_create}    convert_date_string_to_timestamp    ${time_return}
     ${order_item_id_1}      set variable        ${list_order_item_id}[0]
