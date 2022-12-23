@@ -15,7 +15,7 @@ Lấy thông tin hàng hóa trên danh sách liên kết với nhiều shop tikt
     # lấy thông tin hàng hóa trang 1
     ${path}    set variable    /omnichannel/getproductbylistchannelid?ChannelIdLst=61496&ChannelIdLst=61397&ChannelIdLst=71832&ChannelIdLst=61407&%24top=50&%24skip=0
     ${headers}    Create Dictionary     Authorization=${bearertoken}    content-type=application/json    retailer=${RETAILER_NAME}    Accept=application/json
-    Create Session    lolo1     ${CHANNEL_API}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo1     ${CHANNEL_API}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    get Request    lolo1    ${path}      headers=${headers}
     Log    ${resp1.text}
     Should Be Equal As Strings    ${resp1.status_code}    200
@@ -26,7 +26,7 @@ Lấy thông tin hàng hóa đã sao chép tại danh mục hàng hóa
     ${pr_id}    get product id     ${ten_hang_hoa}
     ${path}    set variable    /branchs/${BRANCH_ID}/masterproducts?format=json&Includes=ProductAttributes&MasterProductId=${pr_id}
     ${headers}    Create Dictionary     Authorization=${bearertoken}    content-type=application/json    retailer=${RETAILER_NAME}    Accept=application/json
-    Create Session    lolo1    ${API_URL}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo1    ${API_URL}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    get Request    lolo1    ${path}      headers=${headers}
     Log    ${resp1.text}
     Should Be Equal As Strings    ${resp1.status_code}    200
@@ -38,7 +38,7 @@ Lấy thông tin hàng hóa trên danh sách liên kết
     # lấy thông tin hàng hóa trang 1
     ${path}    set variable    /omnichannel/getproductbychannelid?ChannelId=${channel_id}&BranchId=${BRANCH_ID}&channelType=5&%24top=${so_luong}&%24skip=0
     ${headers}    Create Dictionary     Authorization=${bearertoken}    content-type=application/json    retailer=${RETAILER_NAME}    Accept=application/json
-    Create Session    lolo1    ${CHANNEL_API}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo1    ${CHANNEL_API}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    get Request    lolo1    ${path}      headers=${headers}
     Log    ${resp1.text}
     Should Be Equal As Strings    ${resp1.status_code}    200
@@ -53,7 +53,7 @@ Sao chép nhiều hàng hóa trên sàn theo parent item id
     ${path}    set variable     /omni/product/auto-mapping-kv
     ${data}     set variable    {"BranchIds":[],"ChannelIds":${channel_id},"q":"","ItemIds":${itemID_list},"autoMapping":true}
     ${headers}    Create Dictionary     Authorization=${bearertoken}    content-type=application/json    retailer=${RETAILER_NAME}    Accept=application/json
-    Create Session    lolo1    ${endpoint_kvpos_oders}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo1    ${endpoint_kvpos_oders}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     FOR    ${i}    IN RANGE    5
         ${resp1}=    Post Request    lolo1    ${path}      headers=${headers}    data=${data}
         Log    ${resp1.text}
@@ -74,7 +74,7 @@ Sao chép 1 hàng hóa trên sàn
     ${path}    set variable     /omni/product/auto-mapping-kv
     ${data}     set variable    {"BranchIds":[],"ChannelIds":[${channel_id}],"q":"","ItemIds":["${item_id}"],"autoMapping":true}
     ${headers}    Create Dictionary     Authorization=${bearertoken}    content-type=application/json    retailer=${RETAILER_NAME}    Accept=application/json
-    Create Session    lolo1    ${endpoint_kvpos_oders}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo1    ${endpoint_kvpos_oders}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     FOR    ${i}    IN RANGE    5
         ${resp1}=    Post Request    lolo1    ${path}      headers=${headers}    data=${data}
         Log    ${resp1.text}
@@ -96,7 +96,7 @@ Sao chép hàng hóa trên sàn với hàng hóa trùng SKU
     ${path}    set variable     /omni/product/auto-mapping-kv
     ${data}     set variable    {"BranchIds":[],"ChannelIds":${channel_id},"q":"","ItemIds":${itemID_list},"autoMapping":true}
     ${headers}    Create Dictionary     Authorization=${bearertoken}    content-type=application/json    retailer=${RETAILER_NAME}    Accept=application/json
-    Create Session    lolo1    ${endpoint_kvpos_oders}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo1    ${endpoint_kvpos_oders}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     FOR    ${i}    IN RANGE    15
         ${resp1}=    Post Request    lolo1    ${path}      headers=${headers}    data=${data}
         Log    ${resp1.text}
@@ -115,7 +115,7 @@ Sao chép tất cả hàng hóa trên 1 shop
     ${path}    set variable     /omni/product/auto-mapping-kv
     ${data}     set variable    {"BranchIds":[],"ChannelIds":[${channel_id}],"q":"","ItemIds":[],"autoMapping":true}
     ${headers}    Create Dictionary     Authorization=${bearertoken}    content-type=application/json    retailer=${RETAILER_NAME}    Accept=application/json
-    Create Session    lolo1    ${endpoint_kvpos_oders}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo1    ${endpoint_kvpos_oders}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     FOR    ${i}    IN RANGE    5
         ${resp1}=    Post Request    lolo1    ${path}      headers=${headers}    data=${data}
         Log    ${resp1.text}

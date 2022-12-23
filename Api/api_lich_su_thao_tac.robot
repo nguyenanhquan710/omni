@@ -18,7 +18,7 @@ Lấy nội dung Lịch sử thao tác trang 1 qua API
     ${lstt_path}    Set Variable  /logs?format=json&%24inlinecount=allpages&BranchIds=${BRANCH_ID}&ActionIds=&UserIds=&FunctionIds=&FromDate=${yesterday}T${time}%3A00%3A00.000Z&ToDate=${today}T${time}%3A00%3A00.000Z&%24top=90
     Log    ${lstt_path}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8    Retailer=${RETAILER_NAME}
-    Create Session    ss1    ${API_URL}       verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    ss1    ${API_URL}       verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    get Request    ss1    ${lstt_path}      headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.text}
@@ -30,7 +30,7 @@ Lấy nội dung chi tiết Lịch sử thao tác theo id lịch sử
     [Arguments]    ${id_message}
     ${lstt_path}     set variable       /logs/${id_message}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8    Retailer=${RETAILER_NAME}
-    Create Session    ss1    ${API_URL}       verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    ss1    ${API_URL}       verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    get Request    ss1    ${lstt_path}      headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.text}

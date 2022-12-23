@@ -15,7 +15,7 @@ Get customer id thr API by number phone free line
     log     ${endpoint_khachhang}
     ${header}    Create Dictionary    Authorization=${bearertoken}    Retailer=${RETAILER_NAME}    Branchid=${BRANCH_ID}
     ${params}    Create Dictionary    format=json
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    RequestsLibrary.Get Request    lolo    ${endpoint_khachhang}    params=${params}    headers=${header}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -32,7 +32,7 @@ Get thông tin KH qua API bằng sdt free line
     log     ${endpoint_khachhang}
     ${header}    Create Dictionary    Authorization=${bearertoken}    Retailer=${RETAILER_NAME}    Branchid=${BRANCH_ID}
     ${params}    Create Dictionary    format=json
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    RequestsLibrary.Get Request    lolo    ${endpoint_khachhang}    params=${params}    headers=${header}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}

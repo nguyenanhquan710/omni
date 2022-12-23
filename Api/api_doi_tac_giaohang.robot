@@ -22,7 +22,7 @@ Lấy thông tin hóa đơn tại đối tác giao hàng shopee
     ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
     ${path}          catenate      /invoices/${id_hd}?Includes=TotalQuantity%2CBranch%2COrder%2CCustomer%2CUser%2CSoldBy%2CInvoiceOrderSurcharges%2CReturn%2CPriceBook%2CInvoiceMedicine
     log    ${path}
-    Create Session    API    ${API_URL}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=     get Request    API    ${path}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -35,7 +35,7 @@ Lấy thông tin Phí cần trả đối tác giao hàng
     ${PartnerDeliveryId}    set variable     ${resp.json()['DeliveryInfo']['DeliveryBy']}
     ${path}          catenate      /partnerdelivery/30092/debt?format=json&GroupCode=true&%24inlinecount=allpages&%24top=10
     log    ${path}
-    Create Session    API    ${API_URL}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=     get Request    API    ${path}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -45,7 +45,7 @@ Lấy thông tin Lịch sử giao hàng sàn shopee tại đối tác giao hàng
     ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
     ${path}          catenate      /invoicesdelivery?format=json&%24inlinecount=allpages&%24top=10&DeliveryPartnerId=30094&DateFilterType=alltime
     log    ${path}
-    Create Session    API    ${API_URL}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=     get Request    API    ${path}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -228,7 +228,7 @@ Delete DeliveryPartner
       ${data_str}    StringFormat.Format String    {{"Ids":[{0}]}}      ${delivery_id}
       log    ${data_str}
       ${endpoint_delete_delivery_byid}       StringFormat.Format String    ${endpoint_delete_partner}    ${delivery_id}
-      Create Session    lolo    ${API_URL}    cookies=${resp.cookies}       verify=False   timeout=${timeout}     max_retries=${max_retries}
+      Create Session    lolo    ${API_URL}    cookies=${resp.cookies}       verify=True   timeout=${timeout}     max_retries=${max_retries}
       ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded
       ${resp}=    RequestsLibrary.Delete Request    lolo    ${endpoint_delete_delivery_byid}    headers=${headers}    allow_redirects=True
       Log    ${resp.request.body}
@@ -242,7 +242,7 @@ Adapt Delivery Partner Dept
     ${data_str}    StringFormat.Format String    {{"Adjustment":{{"Balance":{0},"Value":null,"AdjustmentDate":""}},"partnerdeliveryId":{1},"CompareCode":"{2}","CompareName":"abc"}}    ${adjusted_amount}     ${get_id_dtgh}    ${deliverypartner_code}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${endpoint_adjust_debt}        StringFormat.Format String        ${endpoint_tao_phieu_dieu_chinh_dtgh}        ${get_id_dtgh}
     ${resp3}=    Post Request    lolo    ${endpoint_adjust_debt}    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}

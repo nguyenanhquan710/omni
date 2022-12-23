@@ -16,7 +16,7 @@ Add new commission thr API
     Log    ${payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=UTF-8    accept=application/json, text/plain, */*     branchid=${BRANCH_ID}     retailer=${RETAILER_NAME}
     Log     ${headers}
-    Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /commission   data=${payload}    headers=${headers}
     log    ${resp1.status_code}
     Log    ${resp1.request.body}
@@ -31,7 +31,7 @@ Add new commission by branch thr API
     Log    ${payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=UTF-8    accept=application/json, text/plain, */*     branchid=${BRANCH_ID}     retailer=${RETAILER_NAME}
     Log     ${headers}
-    Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /commission   data=${payload}    headers=${headers}
     log    ${resp1.status_code}
     Log    ${resp1.request.body}
@@ -47,7 +47,7 @@ Add category into commission thr API
     Log    ${payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=UTF-8    accept=application/json, text/plain, */*     branchid=${BRANCH_ID}     retailer=${RETAILER_NAME}
     Log     ${headers}
-    Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /commission-details/create-by-category   data=${payload}    headers=${headers}
     log    ${resp1.status_code}
     Log    ${resp1.request.body}
@@ -64,7 +64,7 @@ Setting commission value for all product for commission thr API
     Log    ${payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=UTF-8    accept=application/json, text/plain, */*     branchid=${BRANCH_ID}     retailer=${RETAILER_NAME}
     Log     ${headers}
-    Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Put Request    lolo    /commission-details/update-value   data=${payload}    headers=${headers}
     log    ${resp1.status_code}
     Log    ${resp1.request.body}
@@ -85,7 +85,7 @@ Delete commission thr API
     ${get_bhh_id}    Get commission id    ${input_banghoahong}
     ${endpoint_xoa_bhh}    StringFormat.Format String    ${endpoint_xoa_banghoahong}    ${get_bhh_id}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    accept=application/json, text/plain, */*      branchid=${BRANCH_ID}     retailer=${RETAILER_NAME}
-    Create Session    lolo    ${TIMESHEET_API}    cookies=${resp.cookies}       verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${TIMESHEET_API}    cookies=${resp.cookies}       verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Delete Request    lolo    ${endpoint_xoa_bhh}    headers=${headers}
     log    ${resp.status_code}
     Log    ${resp.json()}

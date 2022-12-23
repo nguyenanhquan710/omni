@@ -10,7 +10,7 @@ Get Bearer token from app
     [Arguments]     ${retailer}    ${user_name}    ${password}
     ${body}    set variable    {"Password":"${password}","Retailer":"${retailer}","UseTokenCookie":true,"UserName":"${user_name}"}
     ${headers}    Create Dictionary    Content-Type=application/json    Retailer=${retailer}
-    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    post request    session1    /auth?provider=credentials    data=${body}
     log    ${response.json()}
     Log    ${response.cookies}
