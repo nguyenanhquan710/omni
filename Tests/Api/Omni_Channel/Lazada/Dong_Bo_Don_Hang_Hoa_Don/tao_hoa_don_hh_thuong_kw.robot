@@ -164,6 +164,7 @@ Kiểm tra hóa đơn trong danh sách lỗi
 Kiểm tra danh sách hóa đơn lỗi
     [Arguments]    ${ma_hd_kv}     @{check_msg}
     ${response}     Lấy danh sách hóa đơn lỗi   ${ma_hd_kv}
+    should contain    ${response.text}      ${ma_hd_kv}
     should contains    ${response.text}      @{check_msg}
 
 Đồng bộ tất cả 2 hóa đơn bao gồm 1 đơn đã thêm lodate
