@@ -62,10 +62,10 @@ Xử lý đơn với khách KV có ship COD và thêm sản phẩm thanh toán
     [Return]    ${response}
 
 Xử lý đơn bằng cách ấn thanh toán đơn hàng và không hoàn trả tạm ứng
-    [Arguments]     ${sdt_kh}    ${ma_hh_kv}     ${ma_don_hang}      ${OrderId}     ${OrderDetailId}
+    [Arguments]     ${sdt_kh}    ${product_name}     ${ma_don_hang}      ${OrderId}     ${OrderDetailId}
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
     ${cus_id}       Get ID Khách hàng theo số điện thoại Kh      ${sdt_kh}
-    ${id_hang_hoa}     Get ID hàng hóa KV theo mã hàng hóa     ${ma_hh_kv}
+    ${id_hang_hoa}    Get ID hàng hóa theo tên hàng hóa         ${product_name}
     ${product_code}    Get thông tin hàng hóa trên app         ${id_hang_hoa}
     ${body}     catenate    { "Invoice": { "BranchId": ${BRANCH_ID}, "CustomerId": ${cus_id}[0], "DepositReturn": 0, "Description": "", "Discount": 0, "FromFbPos": false, "InvoiceDetails": [ { "Discount": 0, "OrderDetailId": ${OrderDetailId}, "Price": ${gia_ban}, "ProductCode": "${product_code} ", "ProductId": ${id_hang_hoa}, "Quantity": 1 } ], "OrderCode": "${ma_don_hang}", "OrderId": ${OrderId}, "PaymingAmount": 0, "PriceBookId": 0, "SaleChannelId": 0, "SoldById": 1001324898, "Total": 0, "TotalInvoice": 0, "TotalPaymentInvoice": 0, "UsingCod": 0 } }
     log    ${body}
@@ -249,9 +249,12 @@ Xử lý đơn bằng cách chọn hoàn thành
     [Return]    ${response}
 
 Xử lý đơn bằng cách tap btn thu tiền
-    [Arguments]     ${invoice_id}    ${so_tien_thu}
+    [Arguments]     ${invoice_id}    ${so_tien_thu}     ${sdt_kh}=0
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
-    ${body}     catenate    { "Method": "Cash", "Payments": [ { "Amount": ${so_tien_thu}, "InvoiceId": ${invoice_id}, "UnPaid": ${so_tien_thu} } ], "branchId": ${BRANCH_ID} }
+    ${cus_inf}      run keyword if    '${sdt_kh}'!='0'      Get thông tin KH theo số điện thoại       ${sdt_kh}
+    ${body1}     catenate    { "Method": "Cash", "Payments": [ { "Amount": ${so_tien_thu}, "InvoiceId": ${invoice_id}, "UnPaid": ${so_tien_thu} } ], "branchId": ${BRANCH_ID} }
+    ${body2}    run keyword if    '${sdt_kh}'!='0'      catenate    { "CustomerId": ${cus_inf}[0], "Method": "Cash", "Payments": [ { "Amount": ${so_tien_thu}, "InvoiceId": ${invoice_id}, "UnPaid": ${so_tien_thu} } ], "branchId": ${BRANCH_ID} }
+    ${body}    set variable if    '${sdt_kh}'=='0'    ${body1}    ${body2}
     log    ${body}
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=False
