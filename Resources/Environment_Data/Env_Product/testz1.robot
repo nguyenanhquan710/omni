@@ -46,6 +46,7 @@ ${API_URL}                  https://testz1.kiotviet.vn/api
 ${BRANCH_ID}                172909
 ${LATESTBRANCH}             LatestBranch_1139555_1310980
 ${URL}                      https://testz1.kiotviet.vn
+${CHANNEL_API}              https://testz1.kiotviet.vn/api
 ${USER_ADMIN}               admin
 ${USER_ND}                  admin
 ${USER_PASSWORD}            123
