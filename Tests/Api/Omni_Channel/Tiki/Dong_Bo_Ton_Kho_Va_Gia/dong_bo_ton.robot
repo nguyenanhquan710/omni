@@ -212,7 +212,7 @@ Kiểm tra nội dung đồng bộ trên lịch sử thao tác
 
 Kiểm tra hàng combo đã được tạo
     [Arguments]     ${ma_hh_combo}    ${ten_hh_combo}     ${ma_hh_combo1}    ${ma_hh_combo2}    ${nhom_hh}=auto_test
-    ${get_pr_id_1}    Get product ID    ${ma_hh_combo}
+    ${get_pr_id_1}    Get product ID    ${ten_hh_combo}
     run keyword if    '${get_pr_id_1}'=='0'    Add combo    ${ma_hh_combo}     ${ten_hh_combo}    ${nhom_hh}    100000    ${ma_hh_combo1}    50    ${ma_hh_combo2}    30
 
 Kiểm tra không đồng bộ tồn KV lên sàn

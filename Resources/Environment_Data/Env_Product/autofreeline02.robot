@@ -49,6 +49,14 @@ ${sendo_shop_key}           4fae271f909940dcb81c570cdbc34f56
 ${sendo_secret_key}         1d16c82e0ad94938ba5f31d2c49ae051
 ${sendo_shop}               KiotvietTest
 
+#Tiktok Shop
+${tiktok_shop}              An95 Store
+${tiktok_auth_id}           831
+${tiktok_app_key}           4sse9g
+${tiktok_app_secret}        cc8a4ed452ef113fb03955106e90990bd9c22247
+${tiktok_bearer_token}      ROW_5zLfPAAAAAD-FkkvC3Jr9hXMshgcbe_I-IRAl5Ycw6BH-rFKn_dTHWGPWi6iIVRHI08SzD_PwbRrLdk8LAvgE1CaBBCWWMiH5zKCrxzbm2RLbLCfc-bOWA
+${tiktok_api_shop_id}       7494627850020292845
+
 #Api
 ${XTEAM_TOOL_URL}           https://xteam-internal-tools.kiotonline.com
 ${API_URL}                  https://autofreeline02.kvpos.com:59921/api
@@ -77,7 +85,7 @@ ${ProductId}                    63744
 ${Product_name}                 HH Test auto 111
 ${price}                        45000
 ${CustomerId}                   90389
-#${Endpoint_mobile}              https://kvpos.com:59121
+${Endpoint_mobile}              https://mobile-api-free-dev.kiotonline.shop
 ${CustomerName}                 KH tao auto N3fH
 ${Customer_address}             1A Yết Kiêu, Phường Trần Hưng Đạo, Hà Nội - Quận Hoàn Kiếm
 ${Customer_phone}               0994591252
@@ -86,3 +94,4 @@ ${SoldById}                     21108
 ${SenderMobile}                 0988777888
 ${DeliveryBy}                   30111
 ${Endpoint_kiotapi}             https://k8s.kvpos.com:53025
+${Endpoint_kiotonline_web_api}      https://autofreeline02.kvpos.com:59921/api

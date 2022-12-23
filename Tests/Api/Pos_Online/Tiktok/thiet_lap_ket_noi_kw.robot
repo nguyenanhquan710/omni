@@ -22,7 +22,7 @@ ${ma_sp_lo_date_kv}                           SP9555561144
 @{sp_lo_date_san}                             cdcdcd11
 ${sp_imei_kv}                                 sp imei tiktok
 ${ma_sp_emei_kv}                              SP9555561146
-@{sp_emei_san}                                kol8760TIKTOKr546
+@{sp_emei_san}                                sadasd
 
 *** Keywords ***
 Check liên kết 1 - N giữa SP sàn và KV
