@@ -287,8 +287,11 @@ Lấy tất cả đơn hàng trong DS Chưa xử lý
     [Return]    ${resp1}
 
 Lấy tất cả đơn hàng trong DS Trả hàng hoàn tiền
+    [Documentation]     Do chưa có chức năng tìm kiếm hóa đơn nên cần lấy tất cả danh sách trả hàng hoàn tiền để tìm kiếm đơn
+    ...    nên cần thêm số trang vào để lấy nội dung do limit của 1 trang chỉ được 50 đơn
+    [Arguments]     ${page}=1
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
-    ${data_return_oder}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034,9","exact":true}
+    ${data_return_oder}    Set Variable    {"page":${page},"limit":50,"BranchId":"1106,1107,1108,1109,1110,1098,1099,1100,1101,1102,1103,1104,1105,78,1097,11,1096,9","exact":true}
     Log    ${data_return_oder}
     Create Session    lolo1    ${endpoint_kvpos_oders}  verify=True      max_retries=${max_retries}
     ${resp1}=    Post Request    lolo1    /returns/get   data=${data_return_oder}    headers=${headers}
@@ -298,8 +301,9 @@ Lấy tất cả đơn hàng trong DS Trả hàng hoàn tiền
     [Return]     ${resp1}
 
 Lấy tất cả đơn hàng trong DS Trả hàng hoàn tiền - type chưa xử lý
+    [Arguments]     ${page}=1
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
-    ${data_return_oder}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034,9","exact":true,"PosOnlineReturnConfirmStatus":1}
+    ${data_return_oder}    Set Variable    {"page":${page},"limit":50,"BranchId":"1106,1107,1108,1109,1110,1098,1099,1100,1101,1102,1103,1104,1105,78,1097,11,1096,9","exact":true,"PosOnlineReturnConfirmStatus":1}
     Log    ${data_return_oder}
     Create Session    lolo1    ${endpoint_kvpos_oders}  verify=True      max_retries=${max_retries}
     ${resp1}=    Post Request    lolo1    /returns/get   data=${data_return_oder}    headers=${headers}
@@ -309,8 +313,9 @@ Lấy tất cả đơn hàng trong DS Trả hàng hoàn tiền - type chưa xử
     [Return]     ${resp1}
 
 Lấy tất cả đơn hàng trong DS Trả hàng hoàn tiền - type đã xử lý
+    [Arguments]     ${page}=1
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
-    ${data_return_oder}    Set Variable    {"page":1,"limit":20,"BranchId":"2911,3035,3036,3034,9","exact":true,"PosOnlineReturnConfirmStatus":2}
+    ${data_return_oder}    Set Variable    {"page":${page},"limit":50,"BranchId":"1106,1107,1108,1109,1110,1098,1099,1100,1101,1102,1103,1104,1105,78,1097,11,1096,9","exact":true,"PosOnlineReturnConfirmStatus":2}
     Log    ${data_return_oder}
     Create Session    lolo1    ${endpoint_kvpos_oders}  verify=True      max_retries=${max_retries}
     ${resp1}=    Post Request    lolo1    /returns/get   data=${data_return_oder}    headers=${headers}
@@ -324,27 +329,42 @@ Kiểm tra đơn hàng có trong DS Trả hàng hoàn tiền
     wait until keyword succeeds    ${retry}x    ${retry_interval}    Kiểm tra đơn hàng có trong DS Trả hàng hoàn tiền - wait success    ${order_sn}
 
 Kiểm tra đơn hàng có trong DS Trả hàng hoàn tiền - wait success
-    [Arguments]    ${order_sn}
-    ${response}     Lấy tất cả đơn hàng trong DS Trả hàng hoàn tiền
-    should contain    ${response.text}      ${order_sn}
+    [Arguments]    ${order_sn}    ${so_trang}=3    # số trang tìm kiếm, ví dụ nhập ${so_trang}=3, => tìm trang 1, trang 2, trang 3
+    ${lenght}    evaluate     ${so_trang}+1
+    FOR    ${i}    IN RANGE     1    ${lenght}
+        ${response}     Lấy tất cả đơn hàng trong DS Trả hàng hoàn tiền     ${i}
+        ${check}    run keyword and return status      should contain    ${response.text}      ${order_sn}
+        exit for loop if     ${check}
+        run keyword if      '${i}'=='${so_trang}'    FAIL      Không có đơn trả hàng hoàn tiên ${order_sn}
+    END
 
 Kiểm tra đơn hàng có trong DS Trả hàng hoàn tiền - type chưa xử lý
-    [Arguments]    ${order_sn}
+    [Arguments]     ${order_sn}    ${so_trang}=3
     wait until keyword succeeds    ${retry}x    ${retry_interval}    Kiểm tra đơn hàng có trong DS Trả hàng hoàn tiền - type chưa xử lý - wait success    ${order_sn}
 
 Kiểm tra đơn hàng có trong DS Trả hàng hoàn tiền - type chưa xử lý - wait success
-    [Arguments]    ${order_sn}
-    ${response}     Lấy tất cả đơn hàng trong DS Trả hàng hoàn tiền - type chưa xử lý
-    should contain    ${response.text}      ${order_sn}
+    [Arguments]    ${order_sn}    ${so_trang}=3    # số trang tìm kiếm, ví dụ nhập ${so_trang}=3, => tìm trang 1, trang 2, trang 3
+    ${lenght}    evaluate     ${so_trang}+1
+    FOR    ${i}    IN RANGE     1    ${lenght}
+        ${response}     Lấy tất cả đơn hàng trong DS Trả hàng hoàn tiền - type chưa xử lý
+        ${check}    run keyword and return status      should contain    ${response.text}      ${order_sn}
+        exit for loop if     ${check}
+        run keyword if      '${i}'=='${so_trang}'    FAIL      Không có đơn trả hàng hoàn tiên ${order_sn}
+    END
 
 Kiểm tra đơn hàng có trong DS Trả hàng hoàn tiền - type đã xử lý
     [Arguments]    ${order_sn}
     wait until keyword succeeds    ${retry}x    ${retry_interval}    Kiểm tra đơn hàng có trong DS Trả hàng hoàn tiền - type đã xử lý - wait success    ${order_sn}
 
 Kiểm tra đơn hàng có trong DS Trả hàng hoàn tiền - type đã xử lý - wait success
-    [Arguments]    ${order_sn}
-    ${response}     Lấy tất cả đơn hàng trong DS Trả hàng hoàn tiền - type đã xử lý
-    should contain    ${response.text}      ${order_sn}
+    [Arguments]    ${order_sn}    ${so_trang}=3    # số trang tìm kiếm, ví dụ nhập ${so_trang}=3, => tìm trang 1, trang 2, trang 3
+    ${lenght}    evaluate     ${so_trang}+1
+    FOR    ${i}    IN RANGE     1    ${lenght}
+        ${response}     Lấy tất cả đơn hàng trong DS Trả hàng hoàn tiền - type đã xử lý
+        ${check}    run keyword and return status      should contain    ${response.text}      ${order_sn}
+        exit for loop if     ${check}
+        run keyword if      '${i}'=='${so_trang}'    FAIL      Không có đơn trả hàng hoàn tiên ${order_sn}
+    END
 
 Kiểm tra đơn hàng có trong DS Đã xử lý
     [Arguments]    ${order_sn}

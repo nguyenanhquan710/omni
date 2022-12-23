@@ -52,7 +52,7 @@ Tạo đơn đặt hàng tiktok qua API
     log to console      đã tạo đơn ${get_order_id}
     Return From Keyword    ${get_order_id}
 
-get Channel Id sàn shopee
+get Channel Id sàn Tiktok
     [Arguments]    ${shop_name}
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    Content-Type=application/json; charset=utf-8
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=True   timeout=${timeout}     max_retries=${max_retries}
