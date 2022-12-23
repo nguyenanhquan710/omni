@@ -152,7 +152,7 @@ Kiểm tra Hiển thị với đơn đã thu tiền tại Tab Đang giao với K
     [Tags]      KOL-6551    smoke    api-mobile    free
     Lấy thông tin hh đặt hàng
     Chọn khách hàng phù hợp môi trường
-    ${ma_don_hang}    ${id_don_hang}    Tạo đơn hàng đã thanh toán có giao hàng và KH xác định    ${khach_hang}    ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}
+    Tạo đơn đặt hàng đã thanh toán có giao hàng và có KH xác định    ${khach_hang}    ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}
     Kiểm tra đơn hàng đã có tại tab chưa xử lý     ${ma_don_hang}
     ${ma_hoa_don}    ${id_hoa_don}    Xử lý đơn tại tab chưa xử lý click hoàn thành thanh toán đơn đã trả tiền    ${khach_hang}    ${ma_don_hang}    ${id_don_hang}    ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}
     Kiểm tra đơn hàng đã có tại tab đã xử lý      ${ma_hoa_don}
@@ -196,6 +196,14 @@ Automation Tạo KH mơi, sửa thông tin KH, xóa KH vừa tạo
     Xóa Khách hàng theo ID      ${cus_inf}[0]
 
 *** Keywords ***
+Tạo đơn đặt hàng đã thanh toán có giao hàng và có KH xác định
+    [Arguments]    ${khach_hang}    ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}
+    ${response}    Tạo đơn hàng đã thanh toán có giao hàng và KH xác định    ${khach_hang}    ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}
+    ${invoice_id}        get value from json    ${response.json()}       $.Id
+    ${ma_don_hang}       get value from json    ${response.json()}       $.Code
+    set test variable    ${ma_don_hang}         ${ma_don_hang}[0]
+    set test variable    ${id_don_hang}         ${invoice_id}[0]
+
 Tính tiền hàng KOL-7265
     ${gia_ban}    evaluate     ${gia_ban_2}+${gia_ban}
     ${gia_ban}    convert to string    ${gia_ban}
