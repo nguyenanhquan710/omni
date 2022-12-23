@@ -66,7 +66,7 @@ Tab xử lý đơn - Chưa xử lý - Đơn đặt hàng kv - khách lẻ - ko g
     Tạo đơn hàng với khách hàng KV và tính vào công nợ                             ${sdt_kh_test_don_hang}    ${hh_test_don_hang}      1                   20000
     Kiểm tra thông tin đơn hàng                         ${id_don_hang}             ${ma_don_hang}             "TotalPayment":20000     "Total":1000.0000
     Xử lý đơn bằng cách ấn thanh toán đơn hàng và không hoàn trả tạm ứng           ${sdt_kh_test_don_hang}    ${hh_test_don_hang}   ${ma_don_hang}      ${id_don_hang}     ${order_detail_id}
-#    So sánh công nợ của khách hàng sau khi xử lý đơn    ${sdt_kh_test_don_hang}    ${cong_no}                 20000
+    So sánh công nợ của khách hàng sau khi xử lý đơn    ${sdt_kh_test_don_hang}    ${cong_no}                 -19000
 
 [Xử lý đơn - Chưa xử lý] [Xử lý đơn] của Đơn thường - KH KO - Chưa thanh toán
     [Tags]    KOL-12424      api-mobile     system        free
