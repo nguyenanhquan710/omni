@@ -192,11 +192,63 @@ Tab xử lý đơn - Chưa xử lý - Đơn đặt hàng kv - khách lẻ - ko g
     Tap btn thu tiền và hiện message thu tiền thành công                        ${id_hoa_don}          800        ${ma_hoa_don}
     So sánh công nợ của khách hàng sau khi xử lý đơn                            ${sdt_kh_test_don_hang}    ${cong_no}    800
 
+[Tab xử lý đơn - đang giao - đơn có giao hàng -tiền mặt/ck trả thiếu - và chọn giao hàng - hoàn thành và thu tiền
+    [Tags]    KOL-15174      api-mobile     smoke        free
+    Get công nợ của khách hàng theo sdt                                         ${sdt_kh_test_don_hang}
+    Tạo đơn đặt hàng với khách KV đã thanh toán - có giao hàng - trả thiếu      ${hh_test_don_hang}     ${sdt_kh_test_don_hang}       200
+    Xử lý đơn bằng cách chọn giao hàng                                          ${id_hoa_don}
+    Xử lý đơn bằng cách chọn hoàn thành và thu tiền                             ${id_hoa_don}      800
+    So sánh công nợ của khách hàng sau khi xử lý đơn                            ${sdt_kh_test_don_hang}    ${cong_no}    800
+
+[Tab xử lý đơn - đã giao - có shipcod - chọn giao hàng - thu tiền]
+    [Tags]    KOL-15235      api-mobile     smoke        free
+    Get công nợ của khách hàng theo sdt                                         ${sdt_kh_test_don_hang}
+    Tạo đơn đặt hàng với khách KV đã thanh toán - có giao hàng - COD            ${hh_test_don_hang}        ${sdt_kh_test_don_hang}
+    Xử lý đơn bằng cách chọn giao hàng                                          ${id_hoa_don}
+    Xử lý đơn bằng cách chọn hoàn thành                                         ${id_hoa_don}
+    Tap btn thu tiền và hiện message thu tiền thành công                        ${id_hoa_don}              1000                     ${ma_hoa_don}
+    So sánh công nợ của khách hàng sau khi xử lý đơn                            ${sdt_kh_test_don_hang}    ${cong_no}               1000
+
+[Tab xử lý đơn - đã giao - có shipcod - chọn giao hàng -hoàn thành - thu tiền]
+    [Tags]    KOL-15236      api-mobile     smoke        free
+    Get công nợ của khách hàng theo sdt                                         ${sdt_kh_test_don_hang}
+    Tạo đơn đặt hàng với khách KV đã thanh toán - có giao hàng - COD            ${hh_test_don_hang}        ${sdt_kh_test_don_hang}
+    Xử lý đơn bằng cách chọn giao hàng                                          ${id_hoa_don}
+    Xử lý đơn bằng cách chọn hoàn thành                                         ${id_hoa_don}
+    Tap btn thu tiền và hiện message thu tiền thành công                        ${id_hoa_don}              1000                     ${ma_hoa_don}
+    So sánh công nợ của khách hàng sau khi xử lý đơn                            ${sdt_kh_test_don_hang}    ${cong_no}               1000
+
+[Tab xử lý đơn - đã giao - có shipcod - chọn hoàn thành - hoàn thành -thu tiền]
+    [Tags]    KOL-15239      api-mobile     smoke        free
+    Get công nợ của khách hàng theo sdt                                         ${sdt_kh_test_don_hang}
+    Tạo đơn đặt hàng với khách KV đã thanh toán - có giao hàng - COD            ${hh_test_don_hang}        ${sdt_kh_test_don_hang}
+    Xử lý đơn bằng cách chọn hoàn thành                                         ${id_hoa_don}
+    Xử lý đơn bằng cách chọn hoàn thành                                         ${id_hoa_don}
+    Tap btn thu tiền và hiện message thu tiền thành công                        ${id_hoa_don}              1000                 ${ma_hoa_don}
+    So sánh công nợ của khách hàng sau khi xử lý đơn                            ${sdt_kh_test_don_hang}    ${cong_no}           1000
+
+[Tab xử lý đơn - đã giao - tiền mặt/ck - trả thiếu/không trả - chọn hoàn thành - thu tiền]
+    [Tags]    KOL-15245      api-mobile     smoke        free
+    Get công nợ của khách hàng theo sdt                                         ${sdt_kh_test_don_hang}
+    Tạo đơn đặt hàng với khách KV đã thanh toán - có giao hàng - trả thiếu      ${hh_test_don_hang}     ${sdt_kh_test_don_hang}       200
+    Xử lý đơn bằng cách chọn giao hàng                                          ${id_hoa_don}
+    Xử lý đơn bằng cách chọn hoàn thành                                         ${id_hoa_don}
+    Tap btn thu tiền và hiện message thu tiền thành công                        ${id_hoa_don}              800                      ${ma_hoa_don}
+    So sánh công nợ của khách hàng sau khi xử lý đơn                            ${sdt_kh_test_don_hang}    ${cong_no}               800
+
 *** Keywords ***
 Tap btn thu tiền và hiện message thu tiền thành công
     [Arguments]    ${invoice_id}    ${so_tien_thu}    ${ma_hoa_don}
     ${response}     Xử lý đơn bằng cách tap btn thu tiền                         ${invoice_id}    ${so_tien_thu}
     should contain    ${response.text}      Thanh toán thành công hóa đơn ${ma_hoa_don}
+
+Tạo đơn đặt hàng với khách KV đã thanh toán - có giao hàng - COD
+    [Arguments]    ${product_name}     ${sdt_kh}       ${so_tien_kh_tra}=0
+    ${response}    Tạo đơn hàng với khách KV đã thanh toán - có giao hàng - trả thiếu      ${product_name}     ${sdt_kh}       ${so_tien_kh_tra}
+    ${ma_hoa_don}      get value from json    ${response.json()}       $..Code
+    ${invoice_id}      get value from json    ${response.json()}       $.Id
+    set test variable    ${id_hoa_don}        ${invoice_id}[0]
+    set test variable    ${ma_hoa_don}        ${ma_hoa_don}[0]
 
 Tạo đơn đặt hàng với khách KV đã thanh toán - có giao hàng - trả thiếu
     [Arguments]    ${product_name}     ${sdt_kh}       ${so_tien_kh_tra}
