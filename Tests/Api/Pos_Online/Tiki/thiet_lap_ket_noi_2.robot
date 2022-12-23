@@ -14,6 +14,9 @@ Login qua API
 Kiểm tra hóa đơn lỗi với hàng hóa không đủ tồn
     [Tags]    KOL-14670     pos-api    system     dev     tiki
     Kiểm tra nhà cung cấp đã được tạo                   Rau sạch vietgab
+    Lấy thông tin cấu hình thiết lập quản lý giao dịch
+    Tùy chọn cho phép đặt hàng khi hết tồn kho                      False
+    Bật Bán hàng, Chuyển hàng, Trả hàng nhập, Sản xuất, Xuất hủy khi hết tồn kho       False
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Tiki      ${SKU_sp_tren_san_tiki}        ${ma_sp_kv}
     Tạo đơn đặt hàng trên sàn Tiki                      ${tiki_shop}    ${List_SKU_sp_tren_san_tiki}     ${list_ten_sp_tren_san_tiki}    ${gia_san_pham}    ${so_luong_sp_tiki}
     Chờ đến khi đơn hàng tạo thành công                 ${ma_dh_kv}
@@ -21,10 +24,11 @@ Kiểm tra hóa đơn lỗi với hàng hóa không đủ tồn
     Lấy thông tin cấu hình thiết lập quản lý giao dịch
     Tùy chọn cho phép đặt hàng khi hết tồn kho          ${false}
     Chuyển trạng thái đơn hàng                          ${get_ma_dh_tiki}                      picking
-    Kiểm tra hóa đơn trong danh sách lỗi                ${ma_hd_Kv}
+    Kiểm tra hóa đơn trong danh sách lỗi                ${ma_hd_Kv}      Không đủ số lượng tồn kho cho sản phẩm ${ten_sp_kv}
     Tính số lượng hàng cần nhập theo số lượng khách đã đặt hàng         ${ma_sp_kv}
     Nhập hàng cho sản phẩm KV                           ${ma_sp_kv}     Rau sạch vietgab       ${so_luong_can_nhap}
     Đồng bộ lại danh sách hóa đơn lỗi                   ${ma_hd_Kv}
+    Chờ đến khi hóa đơn tạo thành công                  ${ma_hd_Kv}
 
 Kiểm tra hóa đơn lỗi với hàng hóa chưa liên kết
     [Tags]    KOL-14671     pos-api    system     dev     tiki

@@ -67,7 +67,7 @@ ${ten_nhom}                     auto_test
     Kiểm tra hủy liên kết 1-N giữa sản phẩm KV và sp sàn            ${sku_hh_san}   ${item_id_1}
     Kiểm tra hủy liên kết 1-N giữa sản phẩm KV và sp sàn            ${sku_hh_san}   ${item_id_2}
 
-[Tiktok] Kiểm tra mapping 1-n khi Tắt "Tự động liên kết các mặt hàng, nếu trùng Mã hàng - SKU" bằng cách thêm mới hàng hóa kv tại Thiết lập cửa hàng
+[Tiktok] Kiểm tra mapping 1-n khi Tắt Tự động liên kết các mặt hàng, nếu trùng Mã hàng - SKU bằng cách thêm mới hàng hóa kv tại Thiết lập cửa hàng
     [Documentation]     1. Tắt Tự động liên kết các mặt hàng, nếu trùng Mã hàng - SKU    2. Trên sàn có 3 hàng SKU giống nhau là 11111 và chưa có liên kết nào
     ...     3. Tại Thiết lập cửa hàng >> Danh sách liên kết >> Chọn 1 hàng sku 11111: Click dấu + thêm hàng4. Nhập mã hàng: 111115. Giá: 35.0006. Tồn: 307. Kiểm tra ds liên kết tại Thiết lập cửa hàng8. Kiểm tra liên kết tại DMHH
     ...     EXCEPT    Liên kết tại Thiết lập cửa hàng: + Mã hàng 11111 KV chỉ liên kết với 1 sku 11111 vừa chọn+ Không tự động map với 2 sku 11111 còn lại

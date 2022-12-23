@@ -27,7 +27,7 @@ Lấy tất cả danh sách hàng hóa lỗi sàn shopee
     Should Be Equal As Strings    ${resp1.status_code}    200
     [Return]     ${resp1}
 
-Lọc hàng hóa theo trạng thái
+Lọc hàng hóa theo trạng thái sàn shopee
     [Documentation]     Tất cả = all,    Đã liên kết thì IsConnected=true, chưa liên kết    IsConnected=false
     [Arguments]    ${shopee_name}    ${trang_thai_lien_ket}    # ${trang_thai_lien_ket} = true hoặc false
     ${channel_id}    ${none}    get shopee channel id and identitykey id thr api     ${shopee_name}
@@ -41,7 +41,7 @@ Lọc hàng hóa theo trạng thái
     Should Be Equal As Strings    ${resp1.status_code}    200
     [Return]     ${resp1}
 
-Hủy kết nối giữa hh sàn và Kv nếu có
+Hủy kết nối giữa hh sàn Shopee và Kv nếu có
     [Arguments]     ${shopee_name}    ${sku_hh_san}
     ${resp}    Lấy thông tin hàng hóa sàn shopee tại KV    ${shopee_name}    ${sku_hh_san}
     ${check}    run keyword and return status     should contain     ${resp.text}    "KvProductSku":""
@@ -556,6 +556,44 @@ Lấy tất cả đơn hàng chưa sẵn sàng giao trong DS Đã xử lý
     ${option_list}      Get Substring   ${option_list}      0    -1
 
     ${data_create_oders}     set variable    {"channelProducts":[{"attributes":[],"brand":{"brandId":0,"originBrandName":"NoBrand"},"categoryId":${category_id},"channelId":${channel_id},"channelType":2,"image":{"imageIdList":["sg-11134201-22120-u25n85x2kzkv69"],"imageUrlList":["https://cf.shopee.vn/file/sg-11134201-22120-u25n85x2kzkv69"]},"logistics":[{"channelId":"${shopee_api_shop_id}","channelName":"${shopee_shop}","codEnabled":false,"enabled":true,"logisticId":5000,"logisticName":"Hỏa Tốc"},{"channelId":"${shopee_api_shop_id}","channelName":"${shopee_shop}","codEnabled":true,"enabled":true,"logisticId":5001,"logisticName":"Nhanh"},{"channelId":"${shopee_api_shop_id}","channelName":"${shopee_shop}","codEnabled":true,"enabled":true,"logisticId":5002,"logisticName":"Tiết kiệm"}],"Name":"${shopee_shop}","shopId":"${shopee_api_shop_id}","sizeChart":"","status":"STATUS","tierVariation":[{"name":"Đơn vị tính","optionList":[${option_list}]}]}],"description":"${description}","dimension":{"packageHeight":${height},"packageLength":${length},"packageWidth":${width}},"hasVariants":true,"itemName":"${item_name}","itemSku":"","kvCategoryId":${category_id},"kvProductId":0,"kvStock":0,"originalPrice":0,"promotionPrice":0,"type":"COMPLETED","variantModel":[${variant_model}],"weight":${weight}}
+    Log    ${data_create_oders}
+    Create Session    lolo1    ${endpoint_kvpos_oders}   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    Post Request    lolo1    /omni/product-posts   data=${data_create_oders}    headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.text}
+    Log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    [Return]    ${resp}
+
+Đăng bán sản phẩm lên sàn Tiktok với hàng không có phân loại
+    [Arguments]     ${item_sku}     ${item_name}    ${description}    ${category_id}=601609   ${gia}=100000    ${ton}=1000    ${weight}=0.1    ${height}=10    ${length}=10   ${width}=10
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    ${data_create_oders}    Set Variable    {"kvProductId":0,"kvCategoryId":0,"itemSku":"${item_sku}","itemName":"${item_name}","description":"${description}","hasVariants":false,"weight":${weight},"originalPrice":${gia},"promotionPrice":0,"kvStock":${ton},"dimension":{"packageHeight":${height},"packageLength":${length},"packageWidth":${width}},"type":"COMPLETED","channelProducts":[{"Name":"${tiktok_shop}","sizeChart":"","channelId":${channel_id},"channelType":5,"shopId":"${tiktok_api_shop_id}","status":"STATUS","image":{"imageIdList":["tos-maliva-i-o3syd03w52-us/5023938ea15a498ab0633439ff4787e7"],"imageUrlList":["https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/5023938ea15a498ab0633439ff4787e7~tplv-o3syd03w52-origin-jpeg.jpeg?"]},"tierVariation":[],"categoryId":${category_id},"brand":{"brandId":0,"originBrandName":"NoBrand"},"attributes":[],"isCodOpen":true}]}
+    Log    ${data_create_oders}
+    Create Session    lolo1    ${endpoint_kvpos_oders}   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    Post Request    lolo1    /omni/product-posts   data=${data_create_oders}    headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.text}
+    Log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    [Return]    ${resp}
+
+Đăng bán sản phẩm lên sàn Tiktok với hàng phân loại
+    [Arguments]     ${item_sku}     ${item_name}    ${description}   ${list_option}   ${list_gia}    ${list_ton}     ${category_id}=601609     ${weight}=0.1    ${height}=10    ${length}=10   ${width}=10
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    ${count}            get length      ${list_gia}
+    ${variant_model}    set variable    ${EMPTY}
+    FOR    ${index}     IN RANGE     ${count}
+        ${variant_model}    catenate    ${variant_model}{"tierIndex":[${index}],"promotionPrice":0,"originalPrice":${list_gia}[${index}],"normalStock":${list_ton}[${index}],"modelSku":"${item_sku}-${index}"},
+    END
+    ${variant_model}    Get Substring   ${variant_model}    0    -1
+    ${option_list}      set variable    ${EMPTY}
+    FOR    ${item}      IN           @{list_option}
+        ${option_list}      catenate    ${option_list}{"image":{"imageId":"","imageUrl":""},"option":"${item}"},
+    END
+    ${option_list}      Get Substring   ${option_list}      0    -1
+
+    ${data_create_oders}     set variable    {"kvProductId":0,"kvCategoryId":0,"itemSku":"","itemName":"${item_name}","description":"${description}","hasVariants":true,"weight":${weight},"originalPrice":0,"promotionPrice":0,"kvStock":0,"dimension":{"packageHeight":${height},"packageLength":${length},"packageWidth":${width}},"type":"COMPLETED","variantModel":[${variant_model}],"channelProducts":[{"Name":"${tiktok_shop}","sizeChart":"","channelId":${channel_id},"channelType":5,"shopId":"${tiktok_api_shop_id}","status":"STATUS","image":{"imageIdList":["tos-maliva-i-o3syd03w52-us/a8aefaf8cb804a1b81495da379ca93db"],"imageUrlList":["https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/a8aefaf8cb804a1b81495da379ca93db~tplv-o3syd03w52-origin-jpeg.jpeg?"]},"tierVariation":[{"name":"Đơnvịtính","optionList":[${option_list}]}],"categoryId":${category_id},"brand":{"brandId":0,"originBrandName":"NoBrand"},"attributes":[],"isCodOpen":true}]}
     Log    ${data_create_oders}
     Create Session    lolo1    ${endpoint_kvpos_oders}   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo1    /omni/product-posts   data=${data_create_oders}    headers=${headers}

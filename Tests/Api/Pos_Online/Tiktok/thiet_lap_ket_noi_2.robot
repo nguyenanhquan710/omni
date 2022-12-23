@@ -31,7 +31,8 @@ Login qua API
     Kiểm tra đơn hàng không nằm trong danh sách lỗi Pos Online     ${order_id}
 
 [Tiktok] Kiểm tra DS đặt hàng lỗi với hàng hóa không đủ tồn
-    [Tags]    KOL-14297    pos-api    system     dev       tiktok
+#    [Tags]    KOL-14297    pos-api    system     dev       tiktok
+    #Tc không sử dụng vì Update luồng mới
     Lấy thông tin cấu hình thiết lập                        tiktok
     Bật/Tắt đồng bộ đơn hàng                                tiktok
     Kiểm tra nhà cung cấp đã được tạo                   Rau sạch vietgab

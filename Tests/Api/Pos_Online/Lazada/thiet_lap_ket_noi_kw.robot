@@ -28,15 +28,15 @@ Kiểm tra thông tin hàng hóa lỗi
     END
 
 Kiểm tra bộ lọc hàng hóa Tất cả
-    ${resp1}    Lọc hàng hóa theo trạng thái     ${lazada_shop}    all
+    ${resp1}    Lọc hàng hóa theo trạng thái sàn lazada     ${lazada_shop}    all
     should contain regexp matches in string     ${resp1.text}     "KvProductId":0        KvProductSku":"\\w+"    KvProductSku":""
 
 Kiểm tra bộ lọc hàng hóa Đã liên kết
-    ${resp1}    Lọc hàng hóa theo trạng thái     ${lazada_shop}    true
+    ${resp1}    Lọc hàng hóa theo trạng thái sàn lazada     ${lazada_shop}    true
     should not contain regexp matches in string     ${resp1.text}    KvProductSku":""     "KvProductId":0
 
 Kiểm tra bộ lọc hàng hóa Chưa liên kết
-    ${resp1}    Lọc hàng hóa theo trạng thái     ${lazada_shop}    false
+    ${resp1}    Lọc hàng hóa theo trạng thái sàn lazada    ${lazada_shop}    false
     should not contain regexp matches in string     ${resp1.text}     KvProductSku":"\\w+"
 
 Nhập hàng cho sản phẩm KV
@@ -114,7 +114,7 @@ Lấy thông tin hàng hóa sàn Lazada
     set test variable     ${ten_hh_san}     ${resp.json()['Data'][0]['ItemName']}
     set test variable     ${item_id}     ${resp.json()['Data'][0]['ItemId']}
 
-Hủy kết nối giữa hh sàn và Kv nếu có
+Hủy kết nối giữa hh sàn lazada và Kv nếu có
     [Arguments]     ${sku_hh_san}
     ${resp}    API GET thông tin hàng hóa trên sàn Lazada     ${lazada_shop}      ${sku_hh_san}
     ${check}    run keyword and return status     should contain     ${resp.text}    "KvProductSku":""

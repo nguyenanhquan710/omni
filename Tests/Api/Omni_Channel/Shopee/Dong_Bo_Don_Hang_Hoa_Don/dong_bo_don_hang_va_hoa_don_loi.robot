@@ -138,8 +138,9 @@ Kiểm tra đơn hàng trong danh sách lỗi
 
 Kiểm tra danh sách đơn lỗi
     [Arguments]    ${ma_dh_kv}     @{check_msg}
-    ${response}     Lấy danh sách đơn hàng lỗi
-    should contain      ${response.text}      ${ma_dh_kv}      @{check_msg}
+    ${response}     ${response.text}     Lấy danh sách đơn hàng lỗi
+    should contain    ${ma_dh_kv}
+    should contains      ${response.text}           @{check_msg}
 
 Kiểm tra chưa có liên kết hh đối với sp trên sàn
     [Arguments]    ${sku_sp_san}
