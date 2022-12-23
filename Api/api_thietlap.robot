@@ -59,7 +59,7 @@ API Đổi chi nhánh
     run keyword if     '${branch_id}'=='0'    FAIL     chi nhánh "${branch_name}" chưa được tạo trên gian hàng ${RETAILER_NAME}
     ${data_str}    set variable     {"branchId":"${branch_id}"}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8    retailer=xteamtestauto01    branchid=${BRANCH_ID}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /branchs/changebranch    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -90,7 +90,7 @@ Toggle surcharge percentage
     ...    ${surcharge_name}    ${ratio}    ${autogen}    ${return_autogen}    ${status}    ${order}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /surcharge    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -121,7 +121,7 @@ Toggle surcharge VND
     ...    ${surcharge_name}    ${value}    ${autogen}    ${return_autogen}    ${status}    ${order}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /surcharge    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -175,7 +175,7 @@ Toggle status of promotion
     Log    ${json_payload}
     ${bearertoken1}    ${resp.cookies1}     Get BearerToken by Admin from API
     ${headers1}=    Create Dictionary    Authorization=${bearertoken1}    Content-Type=application/json;charset=utf-8    Retailer=${retailer_name}
-    Create Session    mai    ${PROMO_API}       verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    mai    ${PROMO_API}       verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    mai    /campaigns    data=${json_payload}    headers=${headers1}
     Should Be Equal As Strings    ${resp3.status_code}    401
 
@@ -330,7 +330,7 @@ Add new voucher code
     ${data_str}    StringFormat.Format String    {{"Vouchers":["{1}"],"CampaignId":{0}}}    ${voucher_issue_id}    ${list_voucher_code_tosend}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /voucher/save    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Return From Keyword    ${list_voucher_code}
@@ -351,7 +351,7 @@ Add new voucher and publish by API
     ${data_str}    StringFormat.Format String    {{"Vouchers":["{1}"],"CampaignId":{0}}}    ${voucher_issue_id}    ${list_voucher_code_tosend}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /voucher/save    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     #publish
@@ -1464,7 +1464,7 @@ Lấy thông tin cấu hình thiết lập
     ...     branchid=${BRANCH_ID}
     ...     retailer=${RETAILER_NAME}
     ...     accept=application/json, text/plain, */*
-    create session    API      ${CHANNEL_API}    verify=False   timeout=${timeout}     max_retries=${max_retries}
+    create session    API      ${CHANNEL_API}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    get request     API     /${san_tmdt}/${channel_id}?    headers=${headers}
     log     ${response.text}
     set test variable    ${response}    ${response}
@@ -1493,7 +1493,7 @@ Bật đồng bộ giá
     ...     Content-Type=application/json     Accept=text/plain, */*
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
     log     ${new_json}
-    create session    API   ${API_URL}  verify=False   timeout=${timeout}     max_retries=${max_retries}
+    create session    API   ${API_URL}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response}
 
@@ -1518,7 +1518,7 @@ Tắt đồng bộ giá
     ...     Content-Type=application/json      Accept=text/plain, */*
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
     log     ${new_json}
-    create session    API   ${CHANNEL_API}  verify=False   timeout=${timeout}     max_retries=${max_retries}
+    create session    API   ${CHANNEL_API}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response.text}
 
@@ -1549,7 +1549,7 @@ Bật đồng bộ tồn
     ...     Content-Type=application/json     Accept=text/plain, */*
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
     log     ${new_json}
-    create session    API   ${CHANNEL_API}  verify=False   timeout=${timeout}     max_retries=${max_retries}
+    create session    API   ${CHANNEL_API}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response}
 
@@ -1574,7 +1574,7 @@ Tắt đồng bộ tồn
     ...     Content-Type=application/json     Accept=text/plain, */*
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
     log     ${new_json}
-    create session    API   ${CHANNEL_API}  verify=False   timeout=${timeout}     max_retries=${max_retries}
+    create session    API   ${CHANNEL_API}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response}
 
@@ -1606,7 +1606,7 @@ Bật/Tắt đồng bộ đơn hàng
     ...     Content-Type=application/json     Accept=application/json, text/plain, */*
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
     log     ${new_json}
-    create session    API   ${CHANNEL_API}  verify=False   timeout=${timeout}     max_retries=${max_retries}
+    create session    API   ${CHANNEL_API}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response}
 
@@ -1630,7 +1630,7 @@ Tùy chỉnh đồng bộ mapping hàng hóa
     ...     Content-Type=application/json     Accept=text/plain, */*
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
     log     ${new_json}
-    create session    API   ${CHANNEL_API}  verify=False   timeout=${timeout}     max_retries=${max_retries}
+    create session    API   ${CHANNEL_API}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${san_tmdt}     convert to lower case     ${san_tmdt}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response}
@@ -1655,7 +1655,7 @@ Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi
     ...     Content-Type=application/json     accept=text/plain, */*
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
     log     ${new_json}
-    create session    API   ${CHANNEL_API}  verify=False   timeout=${timeout}     max_retries=${max_retries}
+    create session    API   ${CHANNEL_API}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${san_tmdt}     convert to lower case     ${san_tmdt}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
 
@@ -1664,7 +1664,7 @@ Lấy thông tin cấu hình thiết lập quản lý giao dịch
     ...     Authorization=${bearertoken}
     ...     branchid=${BRANCH_ID}
     ...     retailer=${RETAILER_NAME}
-    create session    API   ${API_URL}  verify=False   timeout=${timeout}     max_retries=${max_retries}
+    create session    API   ${API_URL}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    get request     API     /retailers/retailsession    headers=${headers}
     log     ${response.text}
     ${response}    Get Value From Json    ${response.json()}    $.kvSettings
@@ -1694,7 +1694,7 @@ Tùy chọn cho phép đặt hàng khi hết tồn kho
     ...     Content-Type=application/json     Accept=text/plain, */*
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
     log     ${new_json}
-    create session    API   ${API_URL}  verify=False   timeout=${timeout}     max_retries=${max_retries}
+    create session    API   ${API_URL}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /setting/pos   data=${new_json}  headers=${headers}
 
 Bật Bán hàng, Chuyển hàng, Trả hàng nhập, Sản xuất, Xuất hủy khi hết tồn kho
@@ -1702,7 +1702,7 @@ Bật Bán hàng, Chuyển hàng, Trả hàng nhập, Sản xuất, Xuất hủy
         ...             AllowSellWhenOutStock = false TẮT Bán hàng, Chuyển hàng, Trả hàng nhập, Sản xuất, Xuất hủy khi hết tồn kho
     [Arguments]     ${AllowSellWhenOutStock_stt}     #    AllowSellWhenOutStock = true Bật Bán hàng, Chuyển hàng, Trả hàng nhập, Sản xuất, Xuất hủy khi hết tồn kho
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
-    Create Session    lolo1    ${API_URL}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo1    ${API_URL}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    get request     lolo1    /api/retailers/retailsession     headers=${headers}
     Log    ${resp1.text}
     log    ${resp1.json()['session']['Setting']}
@@ -1711,7 +1711,7 @@ Bật Bán hàng, Chuyển hàng, Trả hàng nhập, Sản xuất, Xuất hủy
     ${new_json}    convert json to string     ${new_json}
     ${new_json}    catenate    {"Key":"AllowSellWhenOutStock","Settings":${new_json},"UpdateKeys":["AllowSellWhenOutStock","AllowSellWhenOrderOutStock"]}
     log    ${new_json}
-    Create Session    lolo1    ${API_URL}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo1    ${API_URL}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    post request     lolo1    /api/setting/pos     headers=${headers}     data=${new_json}
     Log    ${resp1.text}
     Should Be Equal As Strings    ${resp1.status_code}    200

@@ -26,7 +26,7 @@ ${endpoint_tk_ngan_hang}    //bankaccount
 ${endpoint_tong_quy}      /cashflow?format=json&IncludeTotal=True&IncludeBranch=True&IncludeUser=True&%24inlinecount=allpages&IncludeAccount=true&Description=&DescriptionKey=&%24top=10&%24filter=(BranchId+eq+{0}+and+TransDate+eq+%27thismonth%27+and+Status+eq+0)
 ${endpoint_soquy_allbranch}   /cashflow?format=json&IncludeTotal=True&IncludeBranch=True&IncludeUser=True&%24inlinecount=allpages&Description=&DescriptionKey=&%24top=15&%24filter=(TransDate+eq+%27thismonth%27+and+Status+eq+0+and+Method+eq+%27Cash%27
 ${endpoint_delete_payment_in_customerdebt}    /payments?Code={0}    #ma phieu
-${endpoint_delete_purchase_payment}   /purchasepayments?Code={0}&PartnerId={1}&kvuniqueparam=2020    #0- ma phieu nha; 1-id phieu chi cua phieu nhap
+${endpoint_delete_purchase_payment}   /purchasepayments?Code={0}&PartnerId={1}    #0- ma phieu nha; 1-id phieu chi cua phieu nhap
 *** Keywords ***
 Validate So quy info from Rest API if Invoice is paid
     [Arguments]    ${input_ma_chungtu}    ${input_khachtt}
@@ -114,7 +114,7 @@ Delete payment frm API
     [Timeout]     3 minute
     ${get_id_phieu}    Get payment id frm API    ${ma_phieu}
     ${endpoint_deletei}    StringFormat.Format String    ${endpoint_delete_phieu_thuchi}    ${get_id_phieu}    ${ma_phieu}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded
     ${resp}=    Delete Request    lolo    ${endpoint_deletei}    headers=${headers}
     Log    ${resp.request.body}
@@ -126,7 +126,7 @@ Delete payment created customer debt
     [Arguments]    ${ma_phieu}
     [Timeout]     3 minute
     ${endpoint_deletei}    StringFormat.Format String    ${endpoint_delete_payment_in_customerdebt}    ${ma_phieu}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded
     ${resp}=    Delete Request    lolo    ${endpoint_deletei}    headers=${headers}
     Log    ${resp.request.body}
@@ -141,7 +141,7 @@ Delete purchase payment frm API
        ${get_payment_code}    Get payment code by purchase code    ${ma_phieu}
        ${get_payment_id}   Get payment id frm API    ${get_payment_code}
        ${endpoint_delete}    StringFormat.Format String    ${endpoint_delete_purchase_payment}    ${get_payment_code}    ${get_payment_id}
-       Create Session    lolo    ${API_URL}    cookies=${resp.cookies}      verify=False   timeout=${timeout}     max_retries=${max_retries}
+       Create Session    lolo    ${API_URL}    cookies=${resp.cookies}      verify=True   timeout=${timeout}     max_retries=${max_retries}
        ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded
        ${resp}=    Delete Request    lolo    ${endpoint_delete}    headers=${headers}
        Exit For Loop If    '${get_payment_id}' != '0'
@@ -402,7 +402,7 @@ Add cash flow in tab Tien mat for customer and not used for financial reporting
     ...    ${get_id_loai_thu}    ${BRANCH_ID}
     Log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /payments    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -415,7 +415,7 @@ Delete payment for cutomer not used for financial reporting thr API
     [Timeout]     5 minute
     ${get_id_phieu}    Get payment id frm API    ${ma_phieu}
     ${endpoint_deletei}    StringFormat.Format String    /payments?Code={0}    ${ma_phieu}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded
     ${resp}=    Delete Request    lolo    ${endpoint_deletei}    headers=${headers}
     Log    ${resp.request.body}
@@ -434,7 +434,7 @@ Add cash flow in tab Ngan hang for customer and not used for financial reporting
     ...    ${ghi_chu}    ${get_id_tk}    ${get_id_loai_thu}    ${BRANCH_ID}
     Log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /payments    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -452,7 +452,7 @@ Add cash flow in tab Tien mat for other
     ...    ${ma_phieu}    ${ghi_chu}    ${get_id_loai_thu_chi}    ${BRANCH_ID}
     Log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /cashflow    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}

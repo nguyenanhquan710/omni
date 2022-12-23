@@ -35,7 +35,7 @@ Lấy thông tin liên kết kênh bán tại danh mục hàng hóa
     ${product_id}    get product id     ${ma_hh_kv}
     ${path}    set variable     /omnichannel/product-channel-by-kv-product-ids?KvProductIds=${product_id}
     ${headers}=    Create Dictionary    branchid=${BRANCH_ID}       retailer=${RETAILER_NAME}     Authorization=${bearertoken}    Content-Type=application/json;    accept=application/json
-    Create Session    lolo    ${CHANNEL_API}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${CHANNEL_API}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Get Request    lolo     ${path}      headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.text}
@@ -1501,7 +1501,7 @@ Tạo hàng hoá KV trên trang Danh mục qua API
     ${payload}    Create Dictionary    ListProducts=${data}     BranchForProductCosts=${branch_pr_cost}
     Log    ${payload}
     ${header}    Create Dictionary    Authorization=${bearertoken}  retailer=${RETAILER_NAME}   branchid=${BRANCH_ID}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /products/addmany    files=${payload}  headers=${header}
     Log    ${resp1.request.body}
     Log    ${resp1.text}
@@ -1526,14 +1526,14 @@ Xoá hàng hoá KV qua API
     ${string_list_product_id}         Convert List to String       ${list_product_id}
     ${reqpayload}      StringFormat.Format String        {{"Ids":[{0}]}}        ${string_list_product_id}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8    retailer=${RETAILER_NAME}   BranchId=${BRANCH_ID}
-    Create Session    lolo    ${API_URL}      cookies=${resp.cookies}    verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}      cookies=${resp.cookies}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    /products/deleteproductlist    data=${reqpayload}    headers=${headers1}
     Log    ${resp.request.body}
     Log    ${resp.text}
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    200
-    Create Session   lolo1    ${CHANNEL_API}      cookies=${resp.cookies}    verify=False   timeout=${timeout}     max_retries=${max_retries}
-    ${resp2}=    Post Request    lolo1    /deleteproductmappingsbykvproduct    data=${reqpayload}    headers=${headers}
+    Create Session   lolo1    ${CHANNEL_API}      cookies=${resp.cookies}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp2}=    Post Request    lolo1    /deleteproductmappingsbykvproduct    data=${reqpayload}    headers=${headers1}
     Log    ${resp2.request.body}
     Log    ${resp2.text}
     log    ${resp2.status_code}
@@ -1597,7 +1597,7 @@ Cập nhật mã hàng hóa qua API
     ${payload}    Create Dictionary    Product=${data}    ListUnitPriceBookDetail=${data1}
     Log    ${payload}
     ${headers}     Create Dictionary    Authorization=${bearertoken}      retailer=${RETAILER_NAME}   branchid=${BRANCH_ID}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /products/photo    files=${payload}    headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -1660,7 +1660,7 @@ Cập nhật giá hàng hóa API
     ${payload}    Create Dictionary    Product=${data}    ListUnitPriceBookDetail=${data1}
     Log    ${payload}
     ${headers}=     create dictionary      Authorization=${bearertoken}     retailer=${RETAILER_NAME}      branchid=${BRANCH_ID}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /products/photo    files=${payload}     headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -1672,7 +1672,7 @@ Delete product thr API
     [Timeout]    3 minutes
     ${product_id}    get product id     ${input_prd_code}
     ${headers}=     create dictionary      Authorization=${bearertoken}     retailer=${RETAILER_NAME}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     headers=${headers}      verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     headers=${headers}      verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    run keyword if    '${product_id}'!='0'     Delete Request    lolo    /products/${product_id}
     Log    ${resp1.json()}
     log    ${resp1.status_code}
@@ -1681,7 +1681,7 @@ Delete product thr API
     log to console     Xóa dữ liệu thành công "${input_prd_code}"
     ${data_str}    set variable          {"kvProductIds":[${product_id}]}
     log    ${data_str}
-    Create Session    lolo    ${CHANNEL_API}   cookies=${resp.cookies}     headers=${headers}      verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${CHANNEL_API}   cookies=${resp.cookies}     headers=${headers}      verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=      post request    lolo    /deleteproductmappingsbykvproduct      data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.text}
@@ -2111,7 +2111,7 @@ Update price product thr API
     ${data1}    Evaluate    (None, '[]')
     ${payload}    Create Dictionary    Product=${data}    ListUnitPriceBookDetail=${data1}
     Log    ${payload}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /products/photo    files=${payload}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -2420,7 +2420,7 @@ Set inactive for poduct thr API
     ${endpoint_ngung_kd}      StringFormat.Format String    ${endpoint_ngung_kd}    ${get_pr_id}
     log    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo     ${endpoint_ngung_kd}    data=${request_payload}    headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -2623,7 +2623,7 @@ Lấy thông tin sản phẩm trên sàn qua liên kết kênh bán
     [Arguments]     ${sku_hh_san}
     ${path}    set variable     /omnichannel/autocompletechannelproduct?channelId=${channel_id}&term=${sku_hh_san}
     ${headers}    create dictionary      Authorization=${bearertoken}    Content-Type=application/json;    retailer=${RETAILER_NAME}    accept=application/json
-    create session    ss1     ${CHANNEL_API}    headers=${headers}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    create session    ss1     ${CHANNEL_API}    headers=${headers}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}    get request     ss1     ${path}
     log     ${resp.text}
     Log    ${resp.request.body}

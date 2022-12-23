@@ -8,15 +8,17 @@ Suite Setup        Login qua API
 ${ma_sp_kv}         autoaddproductshopee
 *** Test Cases ***
 Kiểm tra đăng bán sản phẩm lên sàn với hàng không có phân loại ở KV
-    [Tags]   shopee   dev   system   api   order
+    [Tags]   1111   shopee   dev   system   api   order
     Đăng bán sản phẩm lên sàn với hàng không có phân loại
     Kiểm tra thông tin hàng hóa shopee đăng bán
+    Kiểm tra hàng hóa trong danh sách đăng bán
     [Teardown]     Xóa hàng hóa trên shopee       ${item_id}
 
 Kiểm tra đăng bán sản phẩm lên sàn với hàng không có phân loại ở KV
-    [Tags]   shopee   dev   system   api   order
+    [Tags]   1111   shopee   dev   system   api   order
     Đăng bán sản phẩm lên sàn với hàng phân loại
     Kiểm tra thông tin hàng hóa phân loại đăng bán trên Shopee
+    Kiểm tra hàng hóa trong danh sách đăng bán
     [Teardown]     Xóa hàng hóa trên shopee       ${item_id}
 
 *** Keywords ***
@@ -105,3 +107,9 @@ Lấy thông tin item basic của 1 sản phẩm trên Shopee
     ${resp}    Get item information via shopee api      ${item_id}
     log    ${resp.json()['response']['item_list'][0]['price_info'][0]['original_price']}
     [Return]    ${resp}
+
+Kiểm tra hàng hóa trong danh sách đăng bán
+    ${response}     Lấy danh sách đăng bán sản phẩm của sàn Shopee      ${ten_sp}
+    should be equal as strings      ${ten_sp}                       ${response.json()['data'][0]['itemName']}
+    should be equal as strings      ${shopee_api_shop_id}           ${response.json()['data'][0]['shopId']}
+    should be equal as strings      SUCCESS                         ${response.json()['data'][0]['status']}

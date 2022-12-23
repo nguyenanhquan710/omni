@@ -72,7 +72,7 @@ Tạo đơn hàng trên website có thông tin khách hàng mới tạo
     log    ${body}
     ${headers}    Create Dictionary        Content-Type=application/json     accept=application/json, text/plain, */*
     log    ${headers}
-    Create Session    session1    ${Web_URL}     headers=${headers}     verify=False       max_retries=${max_retries}
+    Create Session    session1    ${Web_URL}     headers=${headers}     verify=True       max_retries=${max_retries}
     ${response}    requestslibrary.post request     session1    /v1/ko/consumer/create-order   data=${body}
     Log    ${response.status_code}
     log    ${response.json()}
@@ -118,7 +118,7 @@ Tạo đơn hàng có nhiều hàng hóa trên website
     log    ${body}
     ${headers}    Create Dictionary        Content-Type=application/json     accept=application/json, text/plain, */*
     log    ${headers}
-    Create Session    session1    ${Web_URL}     headers=${headers}     verify=False       max_retries=${max_retries}
+    Create Session    session1    ${Web_URL}     headers=${headers}     verify=True       max_retries=${max_retries}
     ${response}    requestslibrary.post request     session1    /v1/ko/consumer/create-order   data=${body}
     Log    ${response.status_code}
     log    ${response.json()}

@@ -95,3 +95,9 @@ Login qua API
     Lấy access token của sàn    tiktok
     ${channel_id}     Get tiktok channel id thr API      ${tiktok_shop}
     set suite variable    ${channel_id}     ${channel_id}
+
+Kiểm tra và hủy liên kết hh đối với sp trên sàn
+    [Arguments]    ${sku_sp_san}
+    ${res}    API GET thông tin hàng hóa trên sàn tiktok          ${tiktok_shop}       ${sku_sp_san}
+    ${check}    run keyword and return status      should contain               ${res.text}         KvProductSku":""
+    run keyword if    '${check}'=='False'     Xóa mapping hàng hóa trên sàn tiktok     ${tiktok_shop}    ${sku_sp_san}

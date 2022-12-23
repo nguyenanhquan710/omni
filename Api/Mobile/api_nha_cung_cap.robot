@@ -16,7 +16,7 @@ Lấy thông tin lịch sử nhập hàng
     ${supplier_id}    set variable     ${response.json()['Data'][0]['Id']}
     ${bearer}    get bearer token from app    ${retailer}    ${user_name}    ${password}
     ${headers}     Create Dictionary    Content-Type=application/json    Retailer=${retailer}    Authorization=${bearer}
-    Create Session    session1    ${Endpoint_mobile}        verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    session1    ${Endpoint_mobile}        verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    get request    session1    /fp/suppliers/${supplier_id}/transactionhistory?skip=0&top=20    headers=${headers}    allow_redirects=true
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -29,7 +29,7 @@ Lấy thông tin công nợ nhà cung cấp theo mã nhập hàng
     ${supplier_id}    set variable     ${response.json()['Data'][0]['Id']}
     ${bearer}    get bearer token from app    ${retailer}    ${user_name}    ${password}
     ${headers}     Create Dictionary    Content-Type=application/json    Retailer=${retailer}    Authorization=${bearer}
-    Create Session    session1    ${Endpoint_mobile}        verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    session1    ${Endpoint_mobile}        verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    get request    session1    /fp/suppliers/${supplier_id}/debt?GroupCode=1&skip=0&top=20    headers=${headers}    allow_redirects=true
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -43,7 +43,7 @@ Lấy thông tin công nợ nhà cung cấp
     ${supplier_id}    set variable     ${response.json()['Data'][0]['Id']}
     ${bearer}    get bearer token from app    ${retailer}    ${user_name}    ${password}
     ${headers}     Create Dictionary    Content-Type=application/json    Retailer=${retailer}    Authorization=${bearer}
-    Create Session    session1    ${Endpoint_mobile}        verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    session1    ${Endpoint_mobile}        verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    get request    session1    /fp/suppliers/${supplier_id}/debt?GroupCode=1&skip=0&top=20    headers=${headers}    allow_redirects=true
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -55,7 +55,7 @@ Xóa nhà cung cấp
     ${supplier_id}    set variable     ${response.json()['Data'][0]['Id']}
     ${bearer}    get bearer token from app    ${retailer}    ${user_name}    ${password}
     ${headers}     Create Dictionary    Content-Type=application/json    Retailer=${retailer}    Authorization=${bearer}
-    Create Session    session1    ${Endpoint_mobile}        verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    session1    ${Endpoint_mobile}        verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    delete     session1    /fp/suppliers/${supplier_id}    headers=${headers}    allow_redirects=true
     log    ${response.text}
     Log    ${response.request.body}
@@ -75,7 +75,7 @@ Lấy thông tin nhà cung cấp
     [Arguments]     ${search_key}     #${ten_nha_cc}    #có thể thay bằng số đt
     ${bearer}    get bearer token from app    ${retailer}    ${user_name}    ${password}
     ${headers}     Create Dictionary    Content-Type=application/json    Retailer=${retailer}    Authorization=${bearer}
-    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    Get request    session1    /fp/suppliers?SupplierKey=${search_key}
     log    ${response.text}
     Log    ${response.request.body}
@@ -88,7 +88,7 @@ Tạo nhà cung cấp mới
     ${body}    set variable     {"Supplier":{"RetailerId":${RetailerId},"Id":0,"BranchId":${BRANCH_ID},"Phone":"03${phone_num}","Code":"${ma_ncc}","Address":"${dia_chi}","Comment":"","Name":"${ten_nha_cc}","Email":"${Email}","Company":"${Company}"}}
     ${bearer}    get bearer token from app    ${retailer}    ${user_name}    ${password}
     ${headers}     Create Dictionary    Content-Type=application/json    Retailer=${retailer}    Authorization=${bearer}
-    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    Post request    session1    /fp/suppliers    data=${body}
     log    ${response.text}
     Log    ${response.request.body}
