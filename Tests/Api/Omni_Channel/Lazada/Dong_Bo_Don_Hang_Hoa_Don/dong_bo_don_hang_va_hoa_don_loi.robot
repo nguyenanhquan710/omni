@@ -49,7 +49,7 @@ Suite Setup        run keywords     Login qua API
     Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san_case1[0]}        ${list_ma_hang_tren_kv[0]}
     Thay đổi số lượng tồn kho của sản phẩm                          ${list_ma_hang_tren_kv[0]}                  0
     Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case1}           pending
-    chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
     Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case1}           ${list_don_gia_san_pham}            ready_to_ship
     Kiểm tra hóa đơn trong danh sách lỗi                            ${ma_hd_kv}      Không đủ số lượng tồn kho cho sản phẩm ${list_ten_san_pham_tren_kv[0]}
     Thay đổi số lượng tồn kho của sản phẩm                          ${list_ma_hang_tren_kv[0]}                  1000
