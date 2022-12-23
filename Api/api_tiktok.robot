@@ -315,6 +315,19 @@ Get item information via tiktok api
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
 
+Get item information by item id via tiktok api
+    [Arguments]      ${input_tiktok}     ${item_id}
+    ${timestamp}     Get Timestamp
+    ${tiktok_shop_id}        Get tiktok identitykey id thr API        ${input_tiktok}
+    ${path}          Catenate    ${endpoint_tiktok_get_product_detail}?app_key=${tiktok_app_key}&product_id=${item_id}&shop_id=${tiktok_shop_id}&timestamp=${timestamp}
+    ${sign}          Get Signature Tiktok    ${path}    ${tiktok_app_secret}
+    ${path}          Catenate    ${path}&sign=${sign}&access_token=${tiktok_bearer_token}
+    Create Session   API    ${tiktok_host}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     Get Request    API   ${path}
+    Log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
 Get product name in Tiktok by product code thr API
     [Arguments]    ${input_tiktok}     ${input_product}     #${input_product}= mã sp sàn
     ${response}     Get item information via tiktok api     ${input_tiktok}     ${input_product}

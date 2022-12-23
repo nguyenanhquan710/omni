@@ -481,10 +481,11 @@ Kiểm tra đơn hàng trong DS Đã in phiếu giao - wait success
     ${response}     Lấy tất cả đơn hàng trong DS Đã in phiếu giao
     should contain    ${response.text}      ${order_sn}
 
-Lấy danh sách đăng bán sản phẩm của sàn Shopee
-    [Arguments]     ${search_key}=${EMPTY}
+Lấy danh sách đăng bán sản phẩm của sàn
+    [Documentation]    channel_type:     2=shopee    5=tiktok
+    [Arguments]     ${search_key}=${EMPTY}      ${channel_type}=2
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
-    ${data}    Set Variable    {"skip":0,"size":10,"page":1,"selectedChannelType":2,"selectedStatusPost":"ALL","channelIds":[${CHANNEL_ID}],"searchKey":"${search_key}","statuses":[],"channelTypes":[2]}
+    ${data}    Set Variable    {"skip":0,"size":10,"page":1,"selectedChannelType":2,"selectedStatusPost":"ALL","channelIds":[${CHANNEL_ID}],"searchKey":"${search_key}","statuses":[],"channelTypes":[${channel_type}]}
     Create Session    lolo1    ${endpoint_kvpos_oders}  verify=True
     ${resp1}=    Post Request    lolo1    /omni/product-posts/search   data=${data}    headers=${headers}
     Log    ${resp1.request.body}
