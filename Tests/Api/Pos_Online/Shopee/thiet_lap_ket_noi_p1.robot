@@ -21,7 +21,7 @@ ${ten_hh_imei_1}                POS OL tạo đơn lỗi IMEI shopeeIMEIpos74824
     Kiểm tra hàng hóa KV đã được tạo                        ${ma_hh_kv_1}           ${ten_hh_kv_1}
     Thay đổi tồn cho sản phẩm KV                            ${ma_hh_kv_1}
     Thay đổi giá cho sản phẩm KV                            ${ma_hh_kv_1}
-    Hủy kết nối giữa hh sàn và Kv nếu có                    ${shopee_shop}          ${sku_sp_shopee_1}
+    Hủy kết nối giữa hh sàn Shopee và Kv nếu có                    ${shopee_shop}          ${sku_sp_shopee_1}
     Liên kết hàng hóa sàn và Kv pos 1 -1                    ${shopee_shop}          ${sku_sp_shopee_1}     ${ma_hh_kv_1}
     Kiểm tra đồng bộ tồn kho trên Shopee thông qua API      ${sku_sp_shopee_1}      ${ton_kho}
     Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API               ${sku_sp_shopee_1}      ${gia_ban}
@@ -29,7 +29,7 @@ ${ten_hh_imei_1}                POS OL tạo đơn lỗi IMEI shopeeIMEIpos74824
 Kiểm tra danh sách đặt hàng lỗi với lỗi hàng hóa chưa liên kết
     [Tags]    KOL-14322     pos-api    system     dev       shopee    config
     Lấy thông tin hàng hóa sàn shopee                       ${sku_sp_shopee_1}
-    Hủy kết nối giữa hh sàn và Kv nếu có                    ${shopee_shop}      ${sku_sp_shopee_1}
+    Hủy kết nối giữa hh sàn Shopee và Kv nếu có                    ${shopee_shop}      ${sku_sp_shopee_1}
     Tạo đơn đặt hàng trên sàn shopee                        ${list_sku_san_pham}         ${list_so_luong_san_pham}      ${list_gia_san_pham}      READY_TO_SHIP
     Kiểm tra danh sách đơn hàng lỗi                         ${ma_dh}
     ...     Hàng hóa ${ten_hh_san} - Item variation name (${item_id}) chưa liên kết với hàng hóa nào trên KiotViet;
@@ -51,7 +51,7 @@ Kiểm tra danh sách đặt hàng lỗi với lỗi hàng hóa chưa liên kế
     Tùy chọn cho phép đặt hàng khi hết tồn kho              ${False}
     Kiểm tra hàng hóa KV đã được tạo                        POShhkoTON87w8      hh tạo đơn hàng khi không đủ tồn pos-api 1
     update product thr api                                  pro     POShhkoTON87w8    none     none      0
-    Hủy kết nối giữa hh sàn và Kv nếu có                    ${shopee_shop}      ${sku_sp_shopee_2}
+    Hủy kết nối giữa hh sàn Shopee và Kv nếu có                    ${shopee_shop}      ${sku_sp_shopee_2}
     Liên kết hàng hóa sàn và Kv pos 1 -1                    ${shopee_shop}      ${sku_sp_shopee_2}     POShhkoTON87w8
     Tạo đơn đặt hàng trên sàn shopee                        ${list_sku_san_pham_2}         ${list_so_luong_san_pham}      ${list_gia_san_pham}      READY_TO_SHIP
     Kiểm tra danh sách đơn hàng lỗi                         ${ma_dh}
@@ -64,7 +64,7 @@ Kiểm tra danh sách đặt hàng lỗi với lỗi hàng hóa chưa liên kế
 [Shopee] Kiểm tra xóa đơn đặt hàng lỗi trong DS
     [Tags]    KOL-14324     pos-api    system     dev       shopee    config
     Lấy thông tin hàng hóa sàn shopee                       ${sku_sp_shopee_1}
-    Hủy kết nối giữa hh sàn và Kv nếu có                    ${shopee_shop}      ${sku_sp_shopee_1}
+    Hủy kết nối giữa hh sàn Shopee và Kv nếu có                    ${shopee_shop}      ${sku_sp_shopee_1}
     Tạo đơn đặt hàng trên sàn shopee                        ${list_sku_san_pham}         ${list_so_luong_san_pham}      ${list_gia_san_pham}      READY_TO_SHIP
     Kiểm tra danh sách đơn hàng lỗi                         ${ma_dh}
     ...     Hàng hóa ${ten_hh_san} - Item variation name (${item_id}) chưa liên kết với hàng hóa nào trên KiotViet;
@@ -77,7 +77,7 @@ Kiểm tra danh sách đặt hàng lỗi với lỗi hàng hóa chưa liên kế
     Lấy thông tin cấu hình thiết lập                        shopee
     # Bật tự động chọn lodate khi tạo hóa đơn đối với hàng lodate    auto_sync_batch_expire=${False}
     Bật/Tắt đồng bộ đơn hàng                                shopee       auto_sync_batch_expire=${False}
-    Hủy kết nối giữa hh sàn và Kv nếu có                    ${shopee_shop}      ${sku_sp_shopee_1}
+    Hủy kết nối giữa hh sàn Shopee và Kv nếu có                    ${shopee_shop}      ${sku_sp_shopee_1}
     Liên kết hàng hóa sàn và Kv pos 1 -1                    ${shopee_shop}      ${sku_sp_shopee_1}     ${ma_hh_lodate_1}
     Tạo đơn đặt hàng trên sàn shopee                        ${list_sku_san_pham}         ${list_so_luong_san_pham}      ${list_gia_san_pham}      READY_TO_SHIP
     Kiểm tra đơn hàng chưa sẵn sàng giao trong DS Đã xử lý                      ${ma_dh}
@@ -90,7 +90,7 @@ Kiểm tra danh sách đặt hàng lỗi với lỗi hàng hóa chưa liên kế
 [Shopee] Kiểm tra DS hóa đơn lỗi với hàng hóa imei
     [Tags]    KOL-14326     pos-api    system     dev       shopee    config
     Kiểm tra hàng hóa imei KV đã được tạo                   ${ma_hh_imei_1}       ${ten_hh_imei_1}
-    Hủy kết nối giữa hh sàn và Kv nếu có                    ${shopee_shop}      ${sku_sp_shopee_1}
+    Hủy kết nối giữa hh sàn Shopee và Kv nếu có                    ${shopee_shop}      ${sku_sp_shopee_1}
     Liên kết hàng hóa sàn và Kv pos 1 -1                    ${shopee_shop}      ${sku_sp_shopee_1}     ${ma_hh_imei_1}
     Tạo đơn đặt hàng trên sàn shopee                        ${list_sku_san_pham}         ${list_so_luong_san_pham}      ${list_gia_san_pham}      READY_TO_SHIP
     Kiểm tra đơn hàng chưa sẵn sàng giao trong DS Đã xử lý                      ${ma_dh}
@@ -111,7 +111,7 @@ Kiểm tra danh sách đặt hàng lỗi với lỗi hàng hóa chưa liên kế
     Tùy chọn cho phép đặt hàng khi hết tồn kho              AllowOrderWhenOutStock=${True}     AllowSellWhenOrderOutStock=${False}
     Kiểm tra hàng hóa KV đã được tạo                        POShhkoTON87w8      hh tạo đơn hàng khi không đủ tồn pos-api 1
     update product thr api                                  pro     POShhkoTON87w8    none     none      0
-    Hủy kết nối giữa hh sàn và Kv nếu có                    ${shopee_shop}      ${sku_sp_shopee_2}
+    Hủy kết nối giữa hh sàn Shopee và Kv nếu có                    ${shopee_shop}      ${sku_sp_shopee_2}
     Liên kết hàng hóa sàn và Kv pos 1 -1                    ${shopee_shop}      ${sku_sp_shopee_2}     POShhkoTON87w8
     Tạo đơn đặt hàng trên sàn shopee để tạo hóa đơn lỗi     ${list_sku_san_pham_2}     ${list_so_luong_san_pham}   ${list_gia_san_pham}
     Update trạng thái hóa đơn                               ${ma_dh}            READY_TO_SHIP
@@ -129,11 +129,11 @@ Kiểm tra danh sách đặt hàng lỗi với lỗi hàng hóa chưa liên kế
     Lấy thông tin hàng hóa sàn shopee                       ${sku_sp_shopee_2}
     Kiểm tra hàng hóa KV đã được tạo                        POShhkoTON87w8      hh tạo đơn hàng khi không đủ tồn pos-api 1
     update product thr api                                  pro     POShhkoTON87w8    none     none      1000
-    Hủy kết nối giữa hh sàn và Kv nếu có                    ${shopee_shop}      ${sku_sp_shopee_2}
+    Hủy kết nối giữa hh sàn Shopee và Kv nếu có                    ${shopee_shop}      ${sku_sp_shopee_2}
     Liên kết hàng hóa sàn và Kv pos 1 -1                    ${shopee_shop}      ${sku_sp_shopee_2}     POShhkoTON87w8
     Tạo đơn đặt hàng trên sàn shopee để tạo hóa đơn lỗi     ${list_sku_san_pham_2}     ${list_so_luong_san_pham}   ${list_gia_san_pham}
     Chờ đến khi đơn hàng tạo thành công                     ${ma_dh}
-    Hủy kết nối giữa hh sàn và Kv nếu có                    ${shopee_shop}      ${sku_sp_shopee_2}
+    Hủy kết nối giữa hh sàn Shopee và Kv nếu có                    ${shopee_shop}      ${sku_sp_shopee_2}
     Update trạng thái hóa đơn                               ${ma_dh}            READY_TO_SHIP
     Kiểm tra danh sách hóa đơn lỗi                          ${ma_dh}
     ...      Hàng hóa ${ten_hh_san} - Item variation name (${item_id}) chưa liên kết với hàng hóa nào trên KiotViet;

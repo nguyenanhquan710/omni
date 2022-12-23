@@ -27,7 +27,7 @@ Lấy tất cả danh sách hàng hóa lỗi sàn shopee
     Should Be Equal As Strings    ${resp1.status_code}    200
     [Return]     ${resp1}
 
-Lọc hàng hóa theo trạng thái
+Lọc hàng hóa theo trạng thái sàn shopee
     [Documentation]     Tất cả = all,    Đã liên kết thì IsConnected=true, chưa liên kết    IsConnected=false
     [Arguments]    ${shopee_name}    ${trang_thai_lien_ket}    # ${trang_thai_lien_ket} = true hoặc false
     ${channel_id}    ${none}    get shopee channel id and identitykey id thr api     ${shopee_name}
@@ -41,7 +41,7 @@ Lọc hàng hóa theo trạng thái
     Should Be Equal As Strings    ${resp1.status_code}    200
     [Return]     ${resp1}
 
-Hủy kết nối giữa hh sàn và Kv nếu có
+Hủy kết nối giữa hh sàn Shopee và Kv nếu có
     [Arguments]     ${shopee_name}    ${sku_hh_san}
     ${resp}    Lấy thông tin hàng hóa sàn shopee tại KV    ${shopee_name}    ${sku_hh_san}
     ${check}    run keyword and return status     should contain     ${resp.text}    "KvProductSku":""

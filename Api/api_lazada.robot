@@ -15,7 +15,7 @@ ${endpoint_lazada_client_order}     /Orders?%24inlinecount=allpages&%24top=10&%2
 ${endpoint_delete_mapping}    /omnichannel/deleteProductMapping?kvuniqueparam=2020
 
 *** Keywords ***
-Lọc hàng hóa theo trạng thái
+Lọc hàng hóa theo trạng thái sàn lazada
     [Documentation]     Tất cả = all,    Đã liên kết thì IsConnected=true, chưa liên kết    IsConnected=false
     [Arguments]    ${shop_name}    ${trang_thai_lien_ket}    # ${trang_thai_lien_ket} = true hoặc false
     ${channel_id}    get lazada channel id thr api     ${shop_name}
