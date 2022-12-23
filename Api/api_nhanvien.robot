@@ -37,7 +37,7 @@ Delete employee thr API
     ${get_id_nv}      Get employee id thr API    ${input_ma_nv}
     ${endpoint_delete_nhanvien}     StringFormat.Format String     ${endpoint_delete_nhanvien}     ${get_id_nv}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    accept=application/json, text/plain, */*      branchid=${BRANCH_ID}     retailer=${RETAILER_NAME}
-    Create Session    lolo    ${TIMESHEET_API}    cookies=${resp.cookies}       verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${TIMESHEET_API}    cookies=${resp.cookies}       verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    RequestsLibrary.Delete Request    lolo    ${endpoint_delete_nhanvien}    headers=${headers}
     log    ${resp.status_code}
     Log    ${resp.json()}
@@ -112,7 +112,7 @@ Add employee thr API
     Log    ${payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded    accept=application/json, text/plain, */*     branchid=${get_branch_id}     retailer=${RETAILER_NAME}
     Log     ${headers}
-    Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    ${endpoint_themmoi_nhanvien}   data=${payload}    headers=${headers}
     log    ${resp1.status_code}
     Log    ${resp1.request.body}
@@ -133,7 +133,7 @@ Add employee and set salary by shift thr API
     Log    ${payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded    accept=application/json, text/plain, */*     branchid=${get_branch_id}     retailer=${RETAILER_NAME}
     Log     ${headers}
-    Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    ${endpoint_themmoi_nhanvien}   data=${payload}    headers=${headers}
     log    ${resp1.status_code}
     Log    ${resp1.request.body}
@@ -188,7 +188,7 @@ Add employee and set salary by shift and allowance thr API
     Log    ${payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded    accept=application/json, text/plain, */*     branchid=${get_branch_id}     retailer=${RETAILER_NAME}
     Log     ${headers}
-    Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    ${endpoint_themmoi_nhanvien}   data=${payload}    headers=${headers}
     log    ${resp1.status_code}
     Log    ${resp1.request.body}
@@ -220,7 +220,7 @@ Add employee and set salary by shift and deduction thr API
     Log    ${payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded    accept=application/json, text/plain, */*     branchid=${get_branch_id}     retailer=${RETAILER_NAME}
     Log     ${headers}
-    Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    ${endpoint_themmoi_nhanvien}   data=${payload}    headers=${headers}
     log    ${resp1.status_code}
     Log    ${resp1.request.body}
@@ -244,7 +244,7 @@ Add employee and set salary by shift and over time thr API
     Log    ${payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded    accept=application/json, text/plain, */*     branchid=${get_branch_id}     retailer=${RETAILER_NAME}
     Log     ${headers}
-    Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    ${endpoint_themmoi_nhanvien}   data=${payload}    headers=${headers}
     log    ${resp1.status_code}
     Log    ${resp1.request.body}
@@ -268,7 +268,7 @@ Add employee and set salary by shift and over time bay day thr API
     Log    ${payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded    accept=application/json, text/plain, */*     branchid=${get_branch_id}     retailer=${RETAILER_NAME}
     Log     ${headers}
-    Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    ${endpoint_themmoi_nhanvien}   data=${payload}    headers=${headers}
     log    ${resp1.status_code}
     Log    ${resp1.request.body}
@@ -291,7 +291,7 @@ Add employee and set salary by shift and commission thr API
     Log    ${payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded    accept=application/json, text/plain, */*     branchid=${get_branch_id}     retailer=${RETAILER_NAME}
     Log     ${headers}
-    Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    ${endpoint_themmoi_nhanvien}   data=${payload}    headers=${headers}
     log    ${resp1.status_code}
     Log    ${resp1.request.body}
@@ -339,7 +339,7 @@ Add employee and set salary by the working hour thr API
     Log    ${payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded    accept=application/json, text/plain, */*     branchid=${get_branch_id}     retailer=${RETAILER_NAME}
     Log     ${headers}
-    Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    ${endpoint_themmoi_nhanvien}   data=${payload}    headers=${headers}
     log    ${resp1.status_code}
     Log    ${resp1.request.body}
@@ -385,7 +385,7 @@ Add employee and set salary fixed by the working hour thr API
     Log    ${payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded    accept=application/json, text/plain, */*     branchid=${get_branch_id}     retailer=${RETAILER_NAME}
     Log     ${headers}
-    Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    ${endpoint_themmoi_nhanvien}   data=${payload}    headers=${headers}
     log    ${resp1.status_code}
     Log    ${resp1.request.body}
@@ -434,7 +434,7 @@ Add employee and set salary by standard day thr API
     Log    ${payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded    accept=application/json, text/plain, */*     branchid=${get_branch_id}     retailer=${RETAILER_NAME}
     Log     ${headers}
-    Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    ${endpoint_themmoi_nhanvien}   data=${payload}    headers=${headers}
     log    ${resp1.status_code}
     Log    ${resp1.request.body}
@@ -457,7 +457,7 @@ Update employee and salary by shift thr API
     Log    ${payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded    accept=application/json, text/plain, */*     branchid=${get_branch_id}     retailer=${RETAILER_NAME}
     Log     ${headers}
-    Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Put Request    lolo    /employees/${get_emplyee_id}   data=${payload}    headers=${headers}
     log    ${resp1.status_code}
     Log    ${resp1.request.body}
@@ -516,7 +516,7 @@ Create payslip payment for employee and return code thr API
     Log    ${payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=UTF-8    accept=application/json, text/plain, */*     branchid=${input_branch_id}     retailer=${RETAILER_NAME}
     Log     ${headers}
-    Create Session    lolo    ${API_URL}        cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}        cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo   /payslip-payments   data=${payload}    headers=${headers}
     log    ${resp1.status_code}
     Log    ${resp1.request.body}

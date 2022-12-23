@@ -25,7 +25,7 @@ Cập nhật trạng thái logistic
     [Arguments]     ${order_sn}    ${logistic_status}
     ${body}    set variable     { "orderSn": "${order_sn}", "logisticsStatus": "${logistic_status}" }
     ${headers}    Create Dictionary    Content-Type=application/json    Authorization=${bearer}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
-    Create Session    ss1     ${endpoint_shopee_tool}    verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    ss1     ${endpoint_shopee_tool}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    ss1    /api/v1/logistics/update/status   data=${body}    headers=${headers}
     Should Be Equal As Strings    ${resp.status_code}    200
     should be equal as strings      ${resp.text}     true
@@ -48,7 +48,7 @@ Click sẵn sàng giao cho đơn hàng shopee tại tab đã xứ lý
     ${resp}    Tìm kiếm đơn hàng theo tab     ${ma_don_hang}    processed
     ${id_don_hang}    set variable    ${resp.json()['_id']}
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    Content-Type=application/json
-    Create Session    session1    ${endpoint_kvpos_oders}     headers=${headers}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    session1    ${endpoint_kvpos_oders}     headers=${headers}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    put request    session1    /orders/${id_don_hang}    data=${body}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -57,7 +57,7 @@ Click sẵn sàng giao cho đơn hàng shopee tại tab đã xứ lý
 Lấy thông tin chi tiết đơn hàng tại tab chưa xử lý
     [Arguments]    ${ma_don_hang}
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}   #Content-Type=application/json; charset=utf-8
-    Create Session    session1    ${endpoint_kvpos_oders}     headers=${headers}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    session1    ${endpoint_kvpos_oders}     headers=${headers}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    get request     session1    /orders/${ma_don_hang}?tab=unprocessed
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -124,7 +124,7 @@ Tạo đơn đặt hàng shopee với hàng hóa đã mapping với hàng hóa K
     ${data}         Catenate    { "recipientAddress": { "name": "${ten_kh}", "phone": "${dien_thoai}", "city": "${dia_chi}", "district": "${phuong_xa}", "state": "${dia_chi}", "fullAddress": "${dia_chi}" }, "messageToSeller": "${phuong_xa}", "note": "${phuong_xa}", "orderItems": [${data_item}], "trackingNo": "${trackingNo}", "buyerUsername": "${ten_kh}", "shopId": ${shopee_api_shop_id} }
     Log    ${data}
     ${headers}    Create Dictionary    Content-Type=application/json
-    Create Session    lolo    ${endpoint_shopee_tool}   verify=False   timeout=${timeout}     max_retries=${max_retries}     verify=False
+    Create Session    lolo    ${endpoint_shopee_tool}   verify=True   timeout=${timeout}     max_retries=${max_retries}     verify=True
     ${resp}=    Post Request    lolo    ${endpoint_shopee_create_order}   data=${data}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -188,7 +188,7 @@ Tạo đơn hàng return sàn Shopee app free Mobile
     ${channel_id}     get Channel Id sàn shopee   ${input_shopee}
     ${data}         Catenate    { "images": [ "https://cf.shopee.vn/file/e0008eeb69cab320f013026572088f2d_tn", "https://cf.shopee.vn/file/d72167ca4b6b3754804203660b0c42f3_tn" ], "reason": "DIFFERENT_DESCRIPTION", "text_reason": "REQUESTED by auto test", "items": [${data_item}], "user": { "username": "${ten_kh}", "email": "", "portrait": "" }, "refund_amount": 0, "tracking_number": "", "ordersn": "${order_sn}", "shopid": ${shopee_api_shop_id}, "dispute_reason": "OTHER", "dispute_text_reason": "REQUESTED", "needs_logistics": false, "amount_before_discount": 0, "status": "${return_stt}" }
     Log    ${data}
-    Create Session    lolo1    ${endpoint_shopee_tool}   timeout=${timeout}     max_retries=${max_retries}     verify=False
+    Create Session    lolo1    ${endpoint_shopee_tool}   timeout=${timeout}     max_retries=${max_retries}     verify=True
     ${headers}    Create Dictionary    Content-Type=application/json
     ${resp1}=    Post Request    lolo1    /api/v1/returns/make-return-order     data=${data}    headers=${headers}
     Log    ${resp1.request.body}
@@ -205,7 +205,7 @@ Xóa maping hàng hóa 1-1 bằng sản phẩm KV
     ${mapping_id}      set variable if    '${mapping_id_check}'=='True'    ${resp.json()['Data'][0]['ProductMappings'][0]['Id']}    0
     run keyword if     '${mapping_id}'=='0'    fail     hàng hóa ${ma_hh_kv} không có mapping hàng hóa
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    #Content-Type=application/json; charset=utf-8
-    Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    delete request    session1    /fp/omnichannel/deleteProductMappingById?ProductMappingId=${mapping_id}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -218,7 +218,7 @@ Lấy thông tin hàng hóa KV có mapping với hàng hóa sàn
     ${body}    set variable     {"productIds":[${pr_kv_id}]}
     log    ${body}
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    Content-Type=application/json; charset=utf-8
-    Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    requestslibrary.post request     session1    /fp/omnichannel/mappingproducts    data=${body}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -229,7 +229,7 @@ Lấy thông tin hàng hóa trên sàn shopee chưa có liên kết với KV
     [Arguments]     ${shop_name}    ${sku_hh_san}
     ${channel_id}    get Channel Id sàn shopee    ${shop_name}
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    Content-Type=application/json; charset=utf-8
-    Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    get request     session1    /fp/omnichannel/autocompletechannelproduct?channelId=${channel_id}&skip=0&term=${sku_hh_san}&top=20
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -238,7 +238,7 @@ Lấy thông tin hàng hóa trên sàn shopee chưa có liên kết với KV
 get Channel Id sàn shopee
     [Arguments]    ${shop_name}
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    Content-Type=application/json; charset=utf-8
-    Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    get request    session1    /fp/omnichannel/retailer-channels?includeChannelInActive=1
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -259,7 +259,7 @@ Mapping hàng hóa 1 -1 sàn shopee
     ${body}    set variable     {"ChannelId":${channel_id},"ProductKvId":${pr_kv_id},"OrderId":"","ProductChannelTrackKey":"${parent_item_id}","InvoiceId":""}
     log    ${body}
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    Content-Type=application/json; charset=utf-8
-    Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    requestslibrary.post request     session1    /fp/omnichannel/mapping-kv-product    data=${body}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200

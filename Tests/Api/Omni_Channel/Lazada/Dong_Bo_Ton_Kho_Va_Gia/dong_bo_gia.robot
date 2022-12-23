@@ -143,6 +143,7 @@ ${ma_sp_kv}                   AUTOinventoryCaseLazada
     Mapping hàng hóa trên sàn Lazada với sản phẩm KV            ${ma_sku_lazada}      ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập                            lazada
     Bật đồng bộ giá                                             lazada                ${pricebook_id}        ${pricebook_id}
+    Kiểm tra hàng hóa đã đồng bộ lên sàn Lazada                 lazada1               ${ma_sp_kv}            ${ma_sku_lazada}
     Xóa bảng giá qua API                                        lazada1
     Lấy item id của sản phẩm                                    ${lazada_shop}        ${ma_sp_kv}
     Lấy giá của hàng hóa trên sàn tmdt lazada
@@ -176,7 +177,7 @@ Thay đổi tồn của sản phẩm
 
 Lấy item id của sản phẩm
     [Arguments]    ${lazada_shop}   ${ma_sp_kv}
-    ${item_id}  ${parent_item_id}  ${item_sku}  Get item id and parent item id in Lazada by kv product name     ${lazada_shop}   ${ma_sp_kv}
+    ${item_id}     ${parent_item_id}  ${item_sku}  Get item id and parent item id in Lazada by kv product name     ${lazada_shop}   ${ma_sp_kv}
     set test variable    ${item_id}             ${item_id}
     set test variable    ${parent_item_id}      ${parent_item_id}
     set test variable    ${item_sku}            ${item_sku}
@@ -255,3 +256,15 @@ Thay đổi giá bán của hàng hóa trong bảng giá
     ${gia_moi}                  generate random string      6   123456789
     set test variable           ${gia_moi}     ${gia_moi}
     Changing price in price book thr API    ${ten_bang_gia}    ${ma_sp}    ${gia_moi}
+
+Kiểm tra hàng hóa mapping đã đồng bộ giá Lazada
+    [Arguments]    ${ten_bang_gia}      ${ma_sp_kv}      ${ma_sku_sp_san}
+    ${item_id}     ${parent_item_id}  ${item_sku}  Get item id and parent item id in Lazada by kv product name     ${lazada_shop}   ${ma_sp_kv}
+    ${giaban}           Get price of product in price book thr API         ${ten_bang_gia}    ${ma_sp_kv}
+    ${response}         Get item information via lazada api                ${parent_item_id}    ${item_id}
+    should be equal as numbers    ${response.json()['data']['skus'][0]['price']}    ${giaban}
+
+Kiểm tra hàng hóa đã đồng bộ lên sàn Lazada
+    [Arguments]    ${ten_bang_gia}      ${ma_sp_kv}      ${ma_sku_sp_san}
+    wait until keyword succeeds    ${retry}x    ${retry_interval}       Kiểm tra hàng hóa mapping đã đồng bộ giá Lazada   ${ten_bang_gia}      ${ma_sp_kv}      ${ma_sku_sp_san}
+
