@@ -4,18 +4,16 @@ Resource    ../../../../../Api/Pos_Online/api_shopee.robot
 Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Suite Setup        Login qua API
 
-*** Variables ***
-${ma_sp_kv}         autoaddproductshopee
 *** Test Cases ***
-Kiểm tra đăng bán sản phẩm lên sàn với hàng không có phân loại ở KV
-    [Tags]   1111   shopee   dev   system   api   order
+[Shopee] Kiểm tra đăng bán sản phẩm lên sàn với hàng không có phân loại ở KV
+    [Tags]   shopee   dev   smoke    system   live    api
     Đăng bán sản phẩm lên sàn với hàng không có phân loại
     Kiểm tra thông tin hàng hóa shopee đăng bán
     Kiểm tra hàng hóa trong danh sách đăng bán
     [Teardown]     Xóa hàng hóa trên shopee       ${item_id}
 
-Kiểm tra đăng bán sản phẩm lên sàn với hàng không có phân loại ở KV
-    [Tags]   1111   shopee   dev   system   api   order
+[Shopee] Kiểm tra đăng bán sản phẩm lên sàn với hàng phân loại ở KV
+    [Tags]   shopee   dev   smoke    system   live    api
     Đăng bán sản phẩm lên sàn với hàng phân loại
     Kiểm tra thông tin hàng hóa phân loại đăng bán trên Shopee
     Kiểm tra hàng hóa trong danh sách đăng bán
@@ -109,7 +107,7 @@ Lấy thông tin item basic của 1 sản phẩm trên Shopee
     [Return]    ${resp}
 
 Kiểm tra hàng hóa trong danh sách đăng bán
-    ${response}     Lấy danh sách đăng bán sản phẩm của sàn Shopee      ${ten_sp}
+    ${response}     Lấy danh sách đăng bán sản phẩm của sàn         ${ten_sp}      2
     should be equal as strings      ${ten_sp}                       ${response.json()['data'][0]['itemName']}
     should be equal as strings      ${shopee_api_shop_id}           ${response.json()['data'][0]['shopId']}
     should be equal as strings      SUCCESS                         ${response.json()['data'][0]['status']}
