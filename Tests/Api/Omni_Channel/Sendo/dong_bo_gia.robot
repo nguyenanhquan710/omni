@@ -150,7 +150,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Lấy id bảng giá                                                         sendo
     Lấy item id của sản phẩm                                                ${sendo_shop}        ${ma_hh_KV}
     Lấy id hàng hóa trên KV                                                 ${ma_hh_KV}
-    Thêm mới hàng hóa vào bảng giá qua API                                  ${pricebook_id}      ${ma_hh_KV}
+    Thêm mới hàng hóa vào bảng giá qua API                                  ${pricebook_id}      ${id_sp_KV}
     Lấy thông tin cấu hình thiết lập                                        sendo
     Bật đồng bộ giá                                                         sendo                ${pricebook_id}
     Lấy giá của hàng hóa trên sàn tmdt                                      ${item_id}

@@ -31,12 +31,12 @@ Suite Setup         Login qua API
 [Sendo] Thêm hàng hoá trên popup Danh sách hàng liên kết
     [Tags]     KOL-2047  sendo    system    live    dev   api    mapping
     [Setup]    run keyword and ignore error             Delete product thr API              AT2047themHH02
-    Kiểm tra chưa có liên kết hh đối với sp trên sàn                            SD0000001
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                            5907609330789
     Tạo hàng hoá KV trên trang Danh mục qua API                                 AT2047themHH02      HH KV AT2047themHH02 SENDO Kiểm tra thêm HH trên pp    auto_test   66000    50000    9000
-    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Sendo                     SD0000001           AT2047themHH02
-    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết              SD0000001           AT2047themHH02
-    [Teardown]      run keyword and ignore error                                Delete product thr API              AT2047themHH02
-
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Sendo                     5907609330789           AT2047themHH02
+    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết              5907609330789           AT2047themHH02
+    [Teardown]     run keywords    run keyword and ignore error                                Delete product thr API              AT2047themHH02
+                   ...      AND      run keyword and ignore error    Delete product mapping Sendo thr API     ${sendo_shop}    5907609330789
 *** Keywords ***
 Kiểm tra chưa có liên kết hh đối với sp trên sàn
     [Arguments]    ${sku_sp_san}
@@ -59,6 +59,9 @@ Kiểm tra hh KV đã bị xóa với hàng trên sàn tại danh sách hàng li
     [Arguments]    ${ma_sku_hh_san}    ${ma_hh_kv}
     ${res}    API GET thông tin hàng hóa trên sàn Sendo     ${sendo_shop}    ${ma_sku_hh_san}
     should not contain    ${res.text}     "KvProductSku":"${ma_hh_kv}"
+    ${check}    run keyword and return status     should not contain     ${res.text}     "KvProductSku":"${ma_hh_kv}{DEL
+    run keyword if     '${check}'=='False'    Delete product mapping Sendo thr API     ${sendo_shop}    ${ma_sku_hh_san}
+    ${res}    API GET thông tin hàng hóa trên sàn Sendo     ${sendo_shop}    ${ma_sku_hh_san}
     should contain    ${res.text}     "KvProductSku":""
 
 Login qua API

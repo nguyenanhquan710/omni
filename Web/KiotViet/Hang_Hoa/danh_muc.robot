@@ -242,6 +242,7 @@ Chọn chức năng trên thao tác
     wait element and click      ${list_select_thao_tac_n}
 
 Click xác nhận xuất file
+    sleep   5s
     wait element and click       ${button_xac_nhan_xuat_file}
 
 Chọn tên shop shopee để xuất file

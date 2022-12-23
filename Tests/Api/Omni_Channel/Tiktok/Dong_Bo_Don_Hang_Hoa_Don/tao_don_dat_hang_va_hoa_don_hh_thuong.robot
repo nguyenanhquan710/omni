@@ -123,7 +123,7 @@ Suite Setup  Login qua API
      Kiểm tra trạng thái đơn hàng                               ${ma_dh_kv}          3
      Chờ đến khi hóa đơn thay đổi trạng thái                    ${ma_hd_kv}          Đang xử lý             Giao thành công
 
-[Tiktok] Check đồng bộ dặt hàng lỗi
+[Tiktok] Check đồng bộ đặt hàng lỗi khi không đủ tồn
      [Tags]    KOL-7729    tiktok    dev   system   api   order
      Lấy thông tin cấu hình thiết lập                           tiktok
      Bật/Tắt đồng bộ đơn hàng                                   tiktok
@@ -131,7 +131,7 @@ Suite Setup  Login qua API
      Thay đổi tồn của sản phẩm                                  ${ma_sp_kv_2[0]}     0
      Xóa mapping hàng hóa tiktok                                ${tiktok_shop}       ${ma_Sku_sp_san_2[0]}    ${ma_sp_kv_2[0]}
      Tạo đơn đặt hàng tiktok                                    ${ma_Sku_sp_san_2}   ${tiktok_shop}
-     Kiểm tra đơn hàng trong danh sách lỗi                      ${ma_dh_kv}
+     Chờ đến khi đơn hàng tạo thành công                        ${ma_dh_kv}
 
 [Tiktok] Check đồng bộ dặt hàng lỗi
      [Tags]    KOL-7730    tiktok    dev   system   api   order

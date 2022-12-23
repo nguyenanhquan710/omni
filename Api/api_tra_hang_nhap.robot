@@ -53,7 +53,7 @@ Delete purchase return code
     ${endpoint_phieu_tra_nhap_hang}    StringFormat.Format String    ${endpoint_phieu_tra_nhap_hang}    ${BRANCH_ID}
     ${get_pur_return_id}    Get data from API    ${endpoint_phieu_tra_nhap_hang}    ${jsonpath_pur_order_id}
     ${endpoint_delete_pnh_by_id}    StringFormat.Format String    ${endpoint_delete_ptnh}    ${get_pur_return_id}    ${purchase_return_code}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded
     ${resp}=    RequestsLibrary.Delete Request    lolo    ${endpoint_delete_pnh_by_id}    headers=${headers}    allow_redirects=True
     Log    ${resp.request.body}
@@ -169,7 +169,7 @@ Add new purchase return no payment without supplier
     ...    ${result_tongtienhang}    ${BRANCH_ID}
     Log    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=UTF-8    Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
-    Create Session    lolo    ${API_URL}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    /PurchaseReturns    data=${request_payload}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}

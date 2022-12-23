@@ -62,7 +62,7 @@ ${ma_sp_kv_3}         automapping1nlazada
     Thay đổi tồn của sản phẩm mapping 1n                                    ${ma_sp_kv_1}
     Kiểm tra tồn được phân phối tương ứng                                   ${ma_sku_lazada}        ${ma_sku_lazada_2}
 
-[Lazada] Kiểm tra hủy bỏ liên kết 1-n khi bật "Xóa liên kết hàng hóa nếu mã hàng thay đổi" bằng cách Update mã hàng hóa ở KV
+[Lazada] Kiểm tra hủy bỏ liên kết 1-n khi bật Xóa liên kết hàng hóa nếu mã hàng thay đổi bằng cách Update mã hàng hóa ở KV
     [Tags]    KOL-15416  lazada    system   live    dev   api    mapping
     Lấy thông tin cấu hình thiết lập                                        lazada
     Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi                lazada                  auto_delete_mapping_product=${True}
@@ -72,6 +72,7 @@ ${ma_sp_kv_3}         automapping1nlazada
     Kiểm tra hàng hóa chưa mapping                                          ${ma_sku_lazada_2}
     Kiểm tra hàng hóa chưa liên kết ở DMHH                                  ${ma_sku_lazada_2}
     [Teardown]     Run keywords     run keyword and ignore error            Delete product thr api  maskulzd15416
+    ...             AND             run keyword and ignore error        Xóa mapping HH Lazada bằng sản phẩm trên sàn     ${lazada_shop}    ${ma_sku_lazada_2}
     ...            AND              Lấy thông tin cấu hình thiết lập        lazada
     ...            AND              Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi        lazada              auto_mapping_product=${False}
 
@@ -244,8 +245,14 @@ Kiểm tra đồng bộ giá trên Lazada
 
 Kiểm tra hàng hóa chưa mapping
     [Arguments]    ${sku_sp_san}
-    ${res}    API GET thông tin hàng hóa trên sàn Lazada           ${lazada_shop}       ${sku_sp_san}
-    ${check}    run keyword and return status      should contain               ${res.text}         KvProductSku":""
+    ${retry_fail}     evaluate     ${retry}-1
+    FOR     ${i}    IN RANGE     ${retry}
+        ${res}    API GET thông tin hàng hóa trên sàn Lazada           ${lazada_shop}       ${sku_sp_san}
+        ${check}    run keyword and return status      should contain               ${res.text}         KvProductSku":""
+        exit for loop if     ${check}
+        run keyword if    '${check}'=='False'    sleep    ${retry_interval}
+        run keyword if    ${i}=='${retry_fail}'    fail    Không hủy mapping hàng hóa ${sku_sp_san}
+    END
 
 Kiểm tra hàng hóa chưa liên kết ở DMHH
     [Arguments]    ${ma_sp_kv}

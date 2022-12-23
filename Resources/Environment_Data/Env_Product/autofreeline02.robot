@@ -36,6 +36,7 @@ ${lazada_app_key}           101343
 ${lazada_sign_method}       sha256
 ${lazada_secret_key}        fq3PbbVkM8dGjPTUewuTBRCWAlO1yuql
 ${lazada_shop}              QUẦN ÁO BABY
+${lazada_api_shop_id}       200165964007
 
 #Tiki Shop
 ${tiki_api_endpoint}        https://api.tiki.vn
@@ -70,7 +71,7 @@ ${user_name}                    admin
 ${password}                    123
 ${Retailer}                     autofreeline02
 ${BranchId}                     3040
-${retailer}                   667336
+${retailer_id}                     667336
 ${ProductCode}                  SP3534711
 ${ProductId}                    63744
 ${Product_name}                 HH Test auto 111
