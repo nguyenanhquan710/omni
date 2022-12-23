@@ -122,17 +122,21 @@ Kiểm tra đơn hàng được cập nhật số lượng và giá sau khi xử
 
 Tạo đơn hàng khách lẻ đã thanh toán theo tên hàng hóa
     [Arguments]     ${product_name}
-    ${ma_don_hang}    ${id_don_hang}    Tạo hóa đơn thanh toán khách lẻ có bật giao hàng theo tên hàng hóa      ${product_name}
-    set test variable    ${ma_don_hang}     ${ma_don_hang}
-    set test variable    ${id_don_hang}     ${id_don_hang}
+    ${response}    Tạo hóa đơn thanh toán khách lẻ có bật giao hàng theo tên hàng hóa      ${product_name}
+    ${invoice_id}      get value from json    ${response.json()}       $.Id
+    ${ma_don_hang}    get value from json    ${response.json()}       $.Code
+    set test variable    ${ma_don_hang}     ${ma_don_hang}[0]
+    set test variable    ${id_don_hang}     ${invoice_id}[0]
 
 Tạo đơn đặt hàng đã thanh toán có giao hàng và KH xác định
     [Arguments]    ${sdt_kh}    ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}
-    ${response}    ${ma_don_hang}    ${InvoiceId}    Tạo đơn hàng đã thanh toán có giao hàng và KH xác định        ${sdt_kh}    ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}
-    ${order_detail_id}    get value from json    ${response.json()}       $..OrderDetails[0].Id
-    set test variable    ${order_detail_id}   ${order_detail_id}[0]
-    set test variable    ${ma_don_hang}     ${ma_don_hang}
-    set test variable    ${id_don_hang}       ${InvoiceId}
+    ${response}    Tạo đơn hàng đã thanh toán có giao hàng và KH xác định        ${sdt_kh}    ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}
+    ${invoice_id}        get value from json    ${response.json()}       $.Id
+    ${ma_don_hang}       get value from json    ${response.json()}       $.Code
+    ${order_detail_id}   get value from json    ${response.json()}       $..OrderDetails[0].Id
+    set test variable    ${order_detail_id}     ${order_detail_id}[0]
+    set test variable    ${ma_don_hang}         ${ma_don_hang}[0]
+    set test variable    ${id_don_hang}         ${invoice_id}[0]
 
 Tạo mới KH KV
     [Arguments]    ${ten_kh}=random    ${dien_thoai}=random    ${dia_chi}=1A Yết Kiêu

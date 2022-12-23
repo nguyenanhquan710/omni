@@ -188,7 +188,7 @@ Lấy Danh sách đơn hàng tại tab đã giao
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}
     Create Session    session1    ${Endpoint_kiotapi}    headers=${headers}   timeout=${timeout}     max_retries=${max_retries}
     ${response}    get request    session1    ${endpoint_tab_da_giao}    headers=${headers}
-    log    ${response.json()}
+    log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     ${response}    convert to string    ${response.json()}
     ${DS_hoa_don}    get regexp matches      ${response}    HD\\d+
@@ -200,7 +200,7 @@ Lấy Danh sách đơn hàng tại tab đang giao
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}
     Create Session    session1    ${Endpoint_kiotapi}    headers=${headers}   timeout=${timeout}     max_retries=${max_retries}
     ${response}    get request    session1    ${endpoint_tab_dang_giao}    headers=${headers}
-    log    ${response.json()}
+    log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     ${response}    convert to string    ${response.json()}
     ${DS_hoa_don}    get regexp matches      ${response}    HD\\d+
@@ -212,7 +212,7 @@ Lấy Danh sách đơn hàng tại tab đã xử lý
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}
     Create Session    session1    ${Endpoint_kiotapi}    headers=${headers}   timeout=${timeout}     max_retries=${max_retries}
     ${response}    get request    session1    ${endpoint_tab_da_xu_ly}    headers=${headers}
-    log    ${response.json()}
+    log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     ${response}    convert to string    ${response.json()}
     ${DS_hoa_don}    get regexp matches      ${response}    HD\\d+
@@ -224,7 +224,7 @@ Lấy Danh sách đơn hàng tại tab chưa xử lý
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}
     Create Session    session1    ${Endpoint_kiotapi}    headers=${headers}   timeout=${timeout}     max_retries=${max_retries}
     ${response}    get request    session1    ${endpoint_tab_chua_xu_ly}    headers=${headers}
-    log    ${response.json()}
+    log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     ${response}    convert to string    ${response.json()}
     ${DS_don_hang}    get regexp matches      ${response}    DH\\d+
@@ -239,7 +239,7 @@ Tạo đơn đặt hàng với Khách lẻ, tắt giao hàng
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    content-type=application/json;
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    post request    session1    /fp/orders      data=${body}
-    log    ${response.json()}
+    log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     ${StatusValue}    get value from json      ${response.json()}    $.StatusValue
     Should Be Equal As Strings    ${StatusValue}    ['Phiếu tạm']
@@ -256,7 +256,7 @@ Hủy đơn hàng tại tab chưa xử lý
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    content-type=application/json;
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    delete request    session1    /fp/orders/${id_don_hang}?IsVoidPayment=true
-    log    ${response.json()}
+    log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     ${response}    convert to string     ${response.json()}
     should contain    ${response}    Xóa dữ liệu thành công
@@ -269,7 +269,7 @@ Tạo đơn hàng khách KV có trạng thái 'đang giao' với sản phẩm v�
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    content-type=application/json; charset=utf-8
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    post request    session1    ${endpoint_create_order}      data=${body}
-    log    ${response.json()}
+    log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     ${StatusValue}    get value from json      ${response.json()}    $.StatusValue
     Should Be Equal As Strings    ${StatusValue}    ['Đang xử lý']
@@ -285,7 +285,7 @@ Tạo đơn hàng chưa thanh toán với khách hàng KV test công nợ
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    content-type=application/json; charset=utf-8
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    post request    session1    ${endpoint_create_order}      data=${body}
-    log    ${response.json()}
+    log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     ${InvoiceId}    get value from json    ${response.json()}       $.Id
     ${InvoiceId}    set variable    ${InvoiceId}[0]
@@ -298,7 +298,7 @@ Thanh toán công nợ
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    content-type=application/json; charset=utf-8
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    post request    session1    ${endpoint_payments}         data=${body}
-    log    ${response.json()}
+    log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
 
 Tạo đơn hàng chưa thanh toán có chọn khách hàng và bật giao hàng
@@ -314,7 +314,7 @@ Tạo đơn hàng chưa thanh toán có chọn khách hàng và bật giao hàng
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    content-type=application/json; charset=utf-8
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    post request    session1    /fp/orders?      data=${body}
-    log    ${response.json()}
+    log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     ${InvoiceId}    get value from json    ${response.json()}       $.Id
     ${ma_don_hang}    get value from json    ${response.json()}       $.Code
@@ -335,7 +335,7 @@ Xử lý đơn tại tab chưa xử lý click hoàn thành thanh toán đơn ch�
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    post request    session1    /fp/invoices?v=1      data=${body}
-    log    ${response.json()}
+    log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     ${StatusValue}    get value from json      ${response.json()}    $.StatusValue
     Should Be Equal As Strings    ${StatusValue}    ['Đang xử lý']
@@ -358,7 +358,7 @@ Xử lý đơn tại tab chưa xử lý click hoàn thành thanh toán đơn đ�
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    post request    session1    /fp/invoices      data=${body}
-    log    ${response.json()}
+    log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     ${StatusValue}    get value from json      ${response.json()}    $.StatusValue
     Should Be Equal As Strings    ${StatusValue}    ['Đang xử lý']
@@ -377,7 +377,7 @@ Click hoàn thành và thu tiền hóa đơn tại tab đã xử lý
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    post request    session1    /fp/payments      data=${body}
-    log    ${response.json()}
+    log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     Create Session    session2    ${Endpoint_mobile}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    post request    session1   /fp/invoices/${InvoiceId}/changeStatusDelivery?Status=3
@@ -396,13 +396,9 @@ Tạo đơn hàng đã thanh toán có giao hàng và KH xác định
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    content-type=application/json; charset=utf-8
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    post request    session1    /fp/orders?      data=${body}
-    log    ${response.json()}
+    log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
-    ${InvoiceId}    get value from json    ${response.json()}       $.Id
-    ${ma_don_hang}    get value from json    ${response.json()}       $.Code
-    ${InvoiceId}    set variable    ${InvoiceId}[0]
-    ${ma_don_hang}    set variable    ${ma_don_hang}[0]
-    [Return]    ${response}    ${ma_don_hang}    ${InvoiceId}
+    [Return]    ${response}
 
 Click hoàn thành với đơn đã trả tiền tại tab Đã xử lý
     [Arguments]    ${InvoiceId}
@@ -419,7 +415,7 @@ Tạo đơn hàng khách lẻ chưa thu tiền ở trạng thái đang giao
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    content-type=application/json; charset=utf-8
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    post request    session1    ${endpoint_create_order}         data=${body}
-    log    ${response.json()}
+    log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     ${InvoiceId}    get value from json    ${response.json()}       $.Id
     ${InvoiceId}    set variable    ${InvoiceId}[0]
@@ -433,7 +429,7 @@ Click button hoàn thành để chuyển đơn hàng sang tab Đã giao với tr
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    content-type=application/json; charset=utf-8
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    post request    session1    /fp/invoices/${InvoiceId}/changeStatusDelivery?Status=3
-    log    ${response.json()}
+    log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
 
 Get thông tin đơn hàng đầu tiên trong tab Đã giao
@@ -441,7 +437,7 @@ Get thông tin đơn hàng đầu tiên trong tab Đã giao
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    content-type=application/json; charset=utf-8
     Create Session    session1    ${Endpoint_kiotapi}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    get request    session1    ${endpoint_kiotapi_orders_tabdagiao}
-    log    ${response.json()}
+    log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     ${orderId}      get value from json    ${response.json()}       $.orders[:1].OrderId
     ${orderId}      set variable    ${orderId}[0]
@@ -457,7 +453,7 @@ Get thông tin hóa đơn theo mã đơn hàng
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    content-type=application/json; charset=utf-8
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    get request    session1    /fp/invoices/${id_don_hang}?Includes=Customer%2CInvoiceDetails
-    log    ${response.json()}
+    log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     ${Delivery}     get value from json     ${response.json()}    $.InvoiceDelivery.ServiceCodeText
     ${Delivery}     set variable    ${Delivery}[0]
@@ -479,7 +475,7 @@ Hủy hóa đơn theo mã đơn hàng
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    content-type=application/json; charset=utf-8
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    delete request    session1    /fp/invoices/${id_don_hang}?IsVoidPayment=1
-    log    ${response.json()}
+    log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     should contain     ${response.text}    Xóa dữ liệu thành công
     log to console      Xóa hóa đơn có id "${id_don_hang}" thành công
@@ -500,7 +496,7 @@ Tạo hóa đơn thường với hai hàng hóa Kv có KH và bật giao hàng
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    content-type=application/json; charset=utf-8
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    post request    session1    /fp/invoices?v=1      data=${body}
-    log    ${response.json()}
+    log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     ${InvoiceId}    get value from json    ${response.json()}       $.Id
     ${ma_don_hang}    get value from json    ${response.json()}       $.Code
@@ -515,7 +511,6 @@ Tạo đơn đặt hàng theo id hàng hóa
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
     ${response}    POST REQUEST    session1    /fp/orders?v=1    data=${body}
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
@@ -527,7 +522,6 @@ Tạo đơn đặt hàng theo id hàng hóa khi vượt tồn kho
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
     ${response}    POST REQUEST    session1    /fp/orders?v=1    data=${body}
-    log    ${response.json()}
     log    ${response.text}
     [Return]    ${response}
 
@@ -541,7 +535,6 @@ Tạo đơn đặt hàng có số lượng bán là số thập phân
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
     ${response}    POST REQUEST    session1    /fp/orders?v=1    data=${body}
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
 
@@ -557,7 +550,6 @@ Tạo đơn đặt hàng có 2 hàng hóa
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
     ${response}    POST REQUEST    session1    /fp/orders?v=1    data=${body}
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
@@ -577,7 +569,6 @@ Tạo đơn đặt hàng khách lẻ có 2 hàng hóa đã thanh toán
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=False    max_retries=${max_retries}
     ${response}    POST REQUEST    session1    /fp/orders?v=1    data=${body}
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
@@ -589,7 +580,6 @@ Tạo đơn đặt hàng theo id hàng hóa và id khách hàng
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
     ${response}    POST REQUEST    session1    /fp/orders?v=1    data=${body}
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
@@ -603,7 +593,6 @@ Tạo đơn đặt hàng khách lẻ có bật giao hàng theo id hàng hóa
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
     ${response}    POST REQUEST    session1    /fp/orders?v=1    data=${body}
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
 
@@ -618,7 +607,6 @@ Tạo đơn đặt hàng có bật giao hàng theo tên hàng hóa và id khách
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
     ${response}    POST REQUEST    session1    /fp/orders?v=1    data=${body}
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
@@ -638,7 +626,6 @@ Tạo đơn đặt hàng có bật giao hàng theo tên hàng hóa và id khách
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
     ${response}    POST REQUEST    session1    /fp/orders?v=1    data=${body}
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
@@ -658,7 +645,6 @@ Tạo đơn đặt hàng có phương thức thanh toán = Thu tiền khi nhận
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
     ${response}    POST REQUEST    session1    /fp/orders?v=1    data=${body}
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
 
@@ -677,7 +663,6 @@ Tạo đơn đặt hàng theo tên hàng hóa và tiền khách thanh toán
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
     ${response}    POST REQUEST    session1    /fp/orders?v=1    data=${body}
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
 
@@ -690,7 +675,6 @@ Tạo đơn hàng thanh toán theo tên hàng hóa
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
     ${response}    POST REQUEST    session1    /fp/invoices?v=1    data=${body}
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
 
@@ -707,7 +691,6 @@ Tạo đơn hàng thanh toán có bật giao hàng theo tên hàng hóa và id k
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
     ${response}    POST REQUEST    session1    /fp/invoices?v=1    data=${body}
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
 
@@ -725,7 +708,6 @@ Tạo đơn hàng thanh toán có bật giao hàng theo tên hàng hóa và id k
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
     ${response}    POST REQUEST    session1    /fp/invoices?v=1    data=${body}
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
 
@@ -742,7 +724,6 @@ Tạo đơn hàng thanh toán có tiền thừa trả khách
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
     ${response}    POST REQUEST    session1    /fp/invoices?v=1    data=${body}
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
 
@@ -757,7 +738,6 @@ Tạo hóa đơn thanh toán có tiền khách thanh toán > Tổng tiền hàng
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
     ${response}    POST REQUEST    session1    /fp/invoices?v=1    data=${body}
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
 
@@ -774,7 +754,6 @@ Tạo đơn hàng thanh toán có phương thức thanh toán = Thu tiền khi n
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
     ${response}    POST REQUEST    session1    /fp/invoices?v=1    data=${body}
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
 
@@ -788,14 +767,13 @@ Tạo hóa đơn thanh toán khách lẻ có bật giao hàng theo tên hàng h�
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
     ${response}    POST REQUEST    session1    /fp/invoices?v=1    data=${body}
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     ${InvoiceId}    get value from json    ${response.json()}       $.Id
     ${ma_don_hang}    get value from json    ${response.json()}       $.Code
     ${id_don_hang}    set variable    ${InvoiceId}[0]
     ${ma_don_hang}    set variable    ${ma_don_hang}[0]
-    [Return]    ${ma_don_hang}    ${id_don_hang}
+    [Return]    ${response}
 
 Tạo hóa đơn thanh toán giảm giá VND cho đơn hàng theo tên hàng hóa
     [Arguments]     ${product_name}     ${gia_giam}
@@ -808,7 +786,6 @@ Tạo hóa đơn thanh toán giảm giá VND cho đơn hàng theo tên hàng hó
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
     ${response}    POST REQUEST    session1    /fp/invoices?v=1    data=${body}
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
@@ -828,7 +805,6 @@ Tạo hóa đơn thanh toán giảm giá % cho đơn hàng theo tên hàng hóa
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
     ${response}    POST REQUEST    session1    /fp/invoices?v=1    data=${body}
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
@@ -855,7 +831,6 @@ Tạo đơn đặt hàng Tắt giao hàng và giảm giá theo %
     ${body}    set variable     {"Order":{"TotalPaymentInvoice":0,"DeliveryDetail":{"Width":1,"ContactNumber":"${sdt_kh}","UsingPriceCod":0,"Status":1,"Receiver":"${ten_kh}","SenderLocationId":0,"TotalPrice":${tien_hang},"Address":"${Address}","LocationId":${LocationId},"WardName":"${WardName}","SenderWardId":0,"DeliveryDetail":"[{\\"name\\":\\"${ten_pham_kv}\\",\\"quantity\\":${so_luong_hh}}]","Height":1,"Weight":500,"SenderMobile":"+84902197710","Price":0,"UseDefaultPartner":false,"Type":0,"DeliveryBy":${DeliveryBy},"Length":1,"SenderAddress":""},"PaymingAmount":0,"CustomerId":${id_kh},"OrderDetails":[{"Discount":0,"Quantity":${so_luong_hh},"Price":${BasePrice},"ProductId":${id_hh},"OrderDetailId":0,"ProductCode":"${Code_hh}"}],"Description":"","Extra":"{\\"Amount\\":0,\\"PriceBookId\\":{\\"Id\\":0,\\"Name\\":\\"Bảng giá chung\\"},\\"Method\\":{\\"Id\\":\\"Transfer\\",\\"Label\\":\\"Chuyển khoản\\"}}","Discount":${tien_giam_gia},"UsingCod":1,"SoldById":${UserId}[1],"DiscountRatio":${%_giam_gia},"BranchId":${branch_id},"SaleChannelId":0,"Status":0,"Total":0,"FromFbPos":false,"PriceBookId":0,"TotalInvoice":0}}
     log    ${body}
     ${response}    POST REQUEST    session1    /fp/orders?v=1    data=${body}
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]     ${response}
@@ -865,7 +840,6 @@ Lấy đơn đặt hàng trên màn hình đặt hàng
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearertoken}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
     ${response}    Get REQUEST    session1    /fp/Orders?BranchIds=${branch_id}&Status=1%2C3&Top=20&orderby=-PurchaseDate&skip=0     # chỉ lấy 20 đơn
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]     ${response}
@@ -876,7 +850,6 @@ Get thông tin đơn hàng theo id
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearertoken}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
     ${response}    Get REQUEST    session1    /fp/orders/${id_don_hang}?Includes=User%2CBranch%2CSeller%2CCustomer    # chỉ lấy 20 đơn
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]     ${response}
@@ -887,7 +860,6 @@ Hủy đơn đặt hàng trên màn hình đặt hàng
     ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearertoken}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=True    max_retries=${max_retries}
     ${response}    delete request    session1    /fp/Orders/${id_don_hang}?IsVoidPayment=1    # chỉ lấy 20 đơn
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     should contain     ${response.text}     Xóa dữ liệu thành công
@@ -943,7 +915,6 @@ Tạo đơn đặt hàng có Khách hàng và Tính vào công nợ
     ${body}    set variable     {"Order":{"CustomerId":${id_kh},"FromFbPos":false,"Status":0,"Description":"","PriceBookId":0,"UsingCod":0,"SoldById":${UserId[1]},"TotalPaymentInvoice":${tien_hang},"Discount":0,"Total":${tien_hang},"OrderDetails":[{"ProductCode":"${Code_hh}","Quantity":${so_luong_hh},"ProductId":${id_hh},"Discount":0,"OrderDetailId":0,"Price":${BasePrice}}],"Uuid":"a2c7c2a6-${ui_id}1-5fefd81fe142","BranchId":${branch_id},"Payments":[{"Id":-1,"Amount":${tien_kh_tra},"Method":"Cash"}],"SaleChannelId":0,"TotalInvoice":${tien_hang},"Extra":"{\\"Amount\\":${tien_kh_tra},\\"PriceBookId\\":{\\"Name\\":\\"Bảng giá chung\\",\\"Id\\":0},\\"Method\\":{\\"Label\\":\\"Tiền mặt\\",\\"Id\\":\\"Cash\\"}}","PaymingAmount":${tien_kh_tra}}}
     log    ${body}
     ${response}    POST REQUEST    session1    /fp/orders?v=1    data=${body}
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]     ${response}
@@ -958,7 +929,6 @@ Tạo đơn hàng với khách lẻ đã thanh toán - ship COD
     ${body}     catenate    { "Invoice": { "BranchId": ${BranchId}, "DeliveryDetail": { "Address": "", "ContactNumber": "", "DeliveryBy": 1001518731, "Height": 1, "Length": 1, "Price": 0, "Products": "[{\\"name\\":\\"${product_name}\\",\\"quantity\\":1}]", "Receiver": "Khách lẻ", "SenderAddress": "", "SenderLocationId": 0, "SenderMobile": "+84902197710", "SenderWardId": 0, "Status": 1, "TotalPrice": ${gia_ban}, "Type": 0, "UseDefaultPartner": false, "UsingPriceCod": 1, "Weight": 500, "Width": 1 }, "Description": "", "Discount": 0, "FromFbPos": false, "InvoiceDetails": [ { "Discount": 0, "OrderDetailId": 0, "Price": ${gia_ban}, "ProductCode": "${product_code}", "ProductId": ${id_hang_hoa}, "Quantity": 1 } ], "PaymingAmount": 0, "PriceBookId": 0, "SaleChannelId": 0, "SoldById": 1001324898, "Total": ${gia_ban}, "TotalInvoice": ${gia_ban}, "TotalPaymentInvoice": ${gia_ban}, "UsingCod": 1 } }
     log    ${body}
     ${response}    POST REQUEST    session1    /fp/invoices?v=1    data=${body}
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]     ${response}
@@ -976,7 +946,6 @@ Tạo đơn hàng với khách KV đã thanh toán - có giao hàng - trả thi�
     ${body}     catenate    { "Invoice": { "BranchId": ${BranchId}, "CustomerId": ${cus_id}, "DeliveryDetail": { "Address": "Minh khai", "ContactNumber": "0123456789", "DeliveryBy": 1001518731, "Height": 1, "Length": 1, "LocationId": 242, "Price": 0, "Products": "[{\\"name\\":\\"${product_name}\\",\\"quantity\\":1}]", "Receiver": "${cus_name}", "SenderAddress": "", "SenderLocationId": 0, "SenderMobile": "+84902197710", "SenderWardId": 0, "Status": 1, "TotalPrice": ${gia_ban}, "Type": 0, "UseDefaultPartner": false, "UsingPriceCod": 0, "WardName": "Phường Thanh Lương", "Weight": 500, "Width": 1 }, "Description": "", "Discount": 0, "FromFbPos": false, "InvoiceDetails": [ { "Discount": 0, "OrderDetailId": 0, "Price": ${gia_ban}, "ProductCode": "${product_code}", "ProductId": ${id_hang_hoa}, "Quantity": 1 } ], "Payments": [ { "Amount": ${so_tien_kh_tra}, "Id": -1, "Method": "Transfer" } ], "PaymingAmount": ${so_tien_kh_tra}, "PriceBookId": 0, "SaleChannelId": 0, "SoldById": 1001324898, "Total": ${gia_ban}, "TotalInvoice": ${gia_ban}, "TotalPaymentInvoice": ${so_tien_kh_tra}, "UsingCod": 1 } }
     log    ${body}
     ${response}    POST REQUEST    session1    /fp/invoices?v=1    data=${body}
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]     ${response}
@@ -993,7 +962,6 @@ Tạo đơn hàng với khách KV đã thanh toán - không giao hàng - trả t
     ${body}     catenate    { "Invoice": { "BranchId": ${BranchId}, "CustomerId": ${cus_id}, "Description": "", "Discount": 0, "FromFbPos": false, "InvoiceDetails": [ { "Discount": 0, "OrderDetailId": 0, "Price": ${gia_ban}, "ProductCode": "${product_code}", "ProductId": ${id_hang_hoa}, "Quantity": 1 } ], "Payments": [ { "Amount": ${so_tien_kh_tra}, "Id": -1, "Method": "Transfer" } ], "PaymingAmount": ${so_tien_kh_tra}, "PriceBookId": 0, "SaleChannelId": 0, "SoldById": 1001324898, "Total": ${gia_ban}, "TotalInvoice": ${gia_ban}, "TotalPaymentInvoice": ${so_tien_kh_tra}, "UsingCod": 0 } }
     log    ${body}
     ${response}    POST REQUEST    session1    /fp/invoices?v=1    data=${body}
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]     ${response}

@@ -32,7 +32,7 @@ ${hh_don_vi_tinh}                   hàng đơn vị tính 1
 @{list_productName}                 test don hang           Kẹo chipchip
 *** Test Cases ***
 Tab xử lý đơn - Chưa xử lý - đơn đặt hàng kv - khách kv - tiền mặt/ck(có giao hàng) - trả đủ/thừa - thanh toán
-    [Tags]    KOL-15302      api-mobile     smoke        free
+    [Tags]    KOL-15302      api-mobile     smoke       system      free
     Kiểm tra hàng hóa KV đã tạo                             ${hh_test_don_hang}         auto_test
     Kiểm tra khách hàng KV đã tồn tại                       ${sdt_kh_test_don_hang}
     Get thông tin công nợ KH trước khi đặt hàng             ${sdt_kh_test_don_hang}
@@ -43,14 +43,14 @@ Tab xử lý đơn - Chưa xử lý - đơn đặt hàng kv - khách kv - tiền
     [Teardown]    Hủy đơn đặt hàng trên màn hình đặt hàng   ${id_don_hang}
 
 Tab xử lý đơn - Chưa xử lý - Đơn đặt hàng kv - khách lẻ - ko giao hàng - thanh toán tiền mặt/chuyển khoản - trả đủ/thừa - thêm sản phẩm - thanh toán
-    [Tags]    KOL-15291      api-mobile     smoke        free
+    [Tags]    KOL-15291      api-mobile     smoke       system      free
     Kiểm tra hàng hóa KV đã tạo                                                 ${hh_test_don_hang}        auto_test
     Lấy ID hàng hóa KV                                                               ${ma_hh_test_don_hang}
     Tạo đơn đặt hàng KV theo id hàng hóa                                             ${id_hang_hoa}
     Xử lý đơn sau đó kiểm tra số tiền khách cần trả và khách thanh toán              ${ma_hh_test_don_hang}     ${ma_don_hang}      ${OrderId}     ${order_detail_id}      ${so_luong}
 
 [Tab xử lý đơn - Chưa xử lý - đơn đặt hàng kv - khách kv - có giao ship cod - thêm sản phẩm - thanh toán
-    [Tags]    KOL-15299      api-mobile     smoke        free
+    [Tags]    KOL-15299      api-mobile     smoke       system      free
     Kiểm tra hàng hóa KV đã tạo                                       ${hh_test_don_hang}         auto_test
     Lấy ID hàng hóa KV                                                ${ma_hh_test_don_hang}
     Kiểm tra khách hàng KV đã tồn tại                                 ${sdt_kh_test_don_hang}
@@ -59,7 +59,7 @@ Tab xử lý đơn - Chưa xử lý - Đơn đặt hàng kv - khách lẻ - ko g
     Xử lý đơn với khách KV có ship COD và thêm sản phẩm thanh toán    ${sdt_kh_test_don_hang}     ${ma_hh_test_don_hang}    ${hh_test_don_hang}     ${ma_hang_test}     ${hang_test}     ${ma_don_hang}      ${OrderId}
 
 [Tab xử lý đơn - Chưa xử lý - Đơn đặt hàng kv - khách kv - ko giao hàng - thanh toán tiền mặt/chuyển khoản - trả thừa - tính vào công nợ - thanh toán]
-    [Tags]    KOL-15290      api-mobile     smoke        free
+    [Tags]    KOL-15290      api-mobile     smoke       system        free
     Kiểm tra khách hàng KV đã tồn tại                   ${sdt_kh_test_don_hang}
     Kiểm tra hàng hóa KV đã tạo                         ${hh_test_don_hang}        auto_test
     Get công nợ của khách hàng theo sdt                 ${sdt_kh_test_don_hang}
@@ -151,42 +151,42 @@ Tab xử lý đơn - Chưa xử lý - Đơn đặt hàng kv - khách lẻ - ko g
     Kiểm tra hóa đơn phát sinh có số HH thay đổi và giá thay đổi                        ${id_hoa_don}              1000                1
 
 [Tab xử lý đơn - đã xử lý - đơn hàng có giao - ship cod - hoàn thành và thu tiền]
-    [Tags]    KOL-15144      api-mobile     smoke        free
+    [Tags]    KOL-15144      api-mobile     smoke       system        free
     Tạo đơn đặt hàng với khách lẻ đã thanh toán - ship COD       ${hh_test_don_hang}
     Xử lý đơn bằng cách chọn hoàn thành và thu tiền              ${id_hoa_don}          1000
 
 [Tab xử lý đơn - đã xử lý - đơn hàng có giao - ship cod - thu tiền]
-    [Tags]    KOL-15141      api-mobile     smoke        free
+    [Tags]    KOL-15141      api-mobile     smoke       system        free
     Tạo đơn đặt hàng với khách lẻ đã thanh toán - ship COD       ${hh_test_don_hang}
     Xử lý đơn bằng cách tap btn thu tiền                         ${id_hoa_don}          1000
 
 [Tab xử lý đơn - đã xử lý - đơn hàng có giao - ship cod - hoàn thành]
-    [Tags]    KOL-15143      api-mobile     smoke        free
+    [Tags]    KOL-15143      api-mobile     smoke       system        free
     Tạo đơn đặt hàng với khách lẻ đã thanh toán - ship COD       ${hh_test_don_hang}
     Xử lý đơn bằng cách chọn hoàn thành                          ${id_hoa_don}
 
 [Tab xử lý đơn - đang giao - đơn có giao hàng - ship cod - và chọn giao hàng - thu tiền]
-    [Tags]    KOL-15164      api-mobile     smoke        free
+    [Tags]    KOL-15164      api-mobile     smoke       system        free
     Tạo đơn đặt hàng với khách lẻ đã thanh toán - ship COD       ${hh_test_don_hang}
     Xử lý đơn bằng cách chọn giao hàng                           ${id_hoa_don}
     Tap btn thu tiền và hiện message thu tiền thành công         ${id_hoa_don}          1000        ${ma_hoa_don}
 
 [Tab xử lý đơn - đang giao - đơn có giao hàng - ship cod - và chọn giao hàng - hoàn thành]
-    [Tags]    KOL-15165      api-mobile     smoke        free
+    [Tags]    KOL-15165      api-mobile     smoke       system        free
     Tạo đơn đặt hàng với khách lẻ đã thanh toán - ship COD       ${hh_test_don_hang}
     Xử lý đơn bằng cách chọn giao hàng                           ${id_hoa_don}
     Xử lý đơn bằng cách chọn hoàn thành                          ${id_hoa_don}
     Kiểm tra đơn hàng đã có tại tab đã giao                      ${ma_hoa_don}
 
 [Tab xử lý đơn - đang giao - đơn có giao hàng - ship cod - và chọn giao hàng - hoàn thành và thu tiền
-    [Tags]    KOL-15166      api-mobile     smoke        free
+    [Tags]    KOL-15166      api-mobile     smoke       system        free
     Tạo đơn đặt hàng với khách lẻ đã thanh toán - ship COD       ${hh_test_don_hang}
     Xử lý đơn bằng cách chọn giao hàng                           ${id_hoa_don}
     Xử lý đơn bằng cách chọn hoàn thành và thu tiền              ${id_hoa_don}      1000
     Kiểm tra đơn hàng đã có tại tab đã giao                      ${ma_hoa_don}
 
 [Tab xử lý đơn - đang giao - đơn có giao hàng -tiền mặt/ck trả thiếu - và chọn giao hàng - thu tiền
-    [Tags]    KOL-15172      api-mobile     smoke        free
+    [Tags]    KOL-15172      api-mobile     smoke       system        free
     Get công nợ của khách hàng theo sdt                                         ${sdt_kh_test_don_hang}
     Tạo đơn đặt hàng với khách KV đã thanh toán - có giao hàng - trả thiếu      ${hh_test_don_hang}        ${sdt_kh_test_don_hang}      200
     Xử lý đơn bằng cách chọn giao hàng                                          ${id_hoa_don}
@@ -194,7 +194,7 @@ Tab xử lý đơn - Chưa xử lý - Đơn đặt hàng kv - khách lẻ - ko g
     So sánh công nợ của khách hàng sau khi xử lý đơn                            ${sdt_kh_test_don_hang}    ${cong_no}                   800
 
 [Tab xử lý đơn - đang giao - đơn có giao hàng -tiền mặt/ck trả thiếu - và chọn giao hàng - hoàn thành và thu tiền
-    [Tags]    KOL-15174      api-mobile     smoke        free
+    [Tags]    KOL-15174      api-mobile     smoke       system        free
     Get công nợ của khách hàng theo sdt                                         ${sdt_kh_test_don_hang}
     Tạo đơn đặt hàng với khách KV đã thanh toán - có giao hàng - trả thiếu      ${hh_test_don_hang}        ${sdt_kh_test_don_hang}       200
     Xử lý đơn bằng cách chọn giao hàng                                          ${id_hoa_don}
@@ -202,7 +202,7 @@ Tab xử lý đơn - Chưa xử lý - Đơn đặt hàng kv - khách lẻ - ko g
     So sánh công nợ của khách hàng sau khi xử lý đơn                            ${sdt_kh_test_don_hang}    ${cong_no}                    800
 
 [Tab xử lý đơn - đã giao - có shipcod - chọn giao hàng - thu tiền]
-    [Tags]    KOL-15235      api-mobile     smoke        free
+    [Tags]    KOL-15235      api-mobile     smoke       system        free
     Get công nợ của khách hàng theo sdt                                         ${sdt_kh_test_don_hang}
     Tạo đơn đặt hàng với khách KV đã thanh toán - có giao hàng - COD            ${hh_test_don_hang}        ${sdt_kh_test_don_hang}
     Xử lý đơn bằng cách chọn giao hàng                                          ${id_hoa_don}
@@ -211,7 +211,7 @@ Tab xử lý đơn - Chưa xử lý - Đơn đặt hàng kv - khách lẻ - ko g
     So sánh công nợ của khách hàng sau khi xử lý đơn                            ${sdt_kh_test_don_hang}    ${cong_no}               1000
 
 [Tab xử lý đơn - đã giao - có shipcod - chọn giao hàng -hoàn thành - thu tiền]
-    [Tags]    KOL-15236      api-mobile     smoke        free
+    [Tags]    KOL-15236      api-mobile     smoke       system        free
     Get công nợ của khách hàng theo sdt                                         ${sdt_kh_test_don_hang}
     Tạo đơn đặt hàng với khách KV đã thanh toán - có giao hàng - COD            ${hh_test_don_hang}        ${sdt_kh_test_don_hang}
     Xử lý đơn bằng cách chọn giao hàng                                          ${id_hoa_don}
@@ -220,7 +220,7 @@ Tab xử lý đơn - Chưa xử lý - Đơn đặt hàng kv - khách lẻ - ko g
     So sánh công nợ của khách hàng sau khi xử lý đơn                            ${sdt_kh_test_don_hang}    ${cong_no}               1000
 
 [Tab xử lý đơn - đã giao - có shipcod - chọn hoàn thành - hoàn thành -thu tiền]
-    [Tags]    KOL-15239      api-mobile     smoke        free
+    [Tags]    KOL-15239      api-mobile     smoke       system        free
     Tạo đơn đặt hàng với khách KV đã thanh toán - có giao hàng - COD            ${hh_test_don_hang}        ${sdt_kh_test_don_hang}
     Get công nợ của khách hàng theo sdt                                         ${sdt_kh_test_don_hang}
     Xử lý đơn bằng cách chọn hoàn thành                                         ${id_hoa_don}
@@ -229,7 +229,7 @@ Tab xử lý đơn - Chưa xử lý - Đơn đặt hàng kv - khách lẻ - ko g
     So sánh công nợ của khách hàng sau khi xử lý đơn                            ${sdt_kh_test_don_hang}    ${cong_no}           -1000
 
 [Tab xử lý đơn - đã giao - tiền mặt/ck - trả thiếu/không trả - chọn hoàn thành - thu tiền]
-    [Tags]    KOL-15245      api-mobile     smoke        free
+    [Tags]    KOL-15245      api-mobile     smoke       system        free
     Tạo đơn đặt hàng với khách KV đã thanh toán - có giao hàng - trả thiếu      ${hh_test_don_hang}        ${sdt_kh_test_don_hang}  200
     Get công nợ của khách hàng theo sdt                                         ${sdt_kh_test_don_hang}
     Xử lý đơn bằng cách chọn giao hàng                                          ${id_hoa_don}
@@ -238,7 +238,7 @@ Tab xử lý đơn - Chưa xử lý - Đơn đặt hàng kv - khách lẻ - ko g
     So sánh công nợ của khách hàng sau khi xử lý đơn                            ${sdt_kh_test_don_hang}    ${cong_no}               -800
 
 [Tab xử lý đơn - không giao hàng - tiền mặt - trả thiếu/ ko trả - tiền mặt/ck - Thu tiền]
-    [Tags]    KOL-15232      api-mobile     smoke        free
+    [Tags]    KOL-15232      api-mobile     smoke       system        free
     Get công nợ của khách hàng theo sdt                                         ${sdt_kh_test_don_hang}
     Tạo đơn đặt hàng với khách KV đã thanh toán - không giao hàng - trả thiếu   ${hh_test_don_hang}        ${sdt_kh_test_don_hang}      200
     Tap btn thu tiền và hiện message thu tiền thành công                        ${id_hoa_don}              800                          ${ma_hoa_don}

@@ -18,7 +18,6 @@ Get thông tin địa chỉ giao hàng theo id khách hàng
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearertoken}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=False
     ${response}    Get REQUEST    session1    /fp/customers/${id_khach_hang}/addressBooks
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]     ${response}
@@ -35,7 +34,6 @@ Xử lý đơn bằng cách ấn thanh toán đơn hàng
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=False
     ${response}    POST REQUEST    session1    /fp/invoices?v=1    data=${body}
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
@@ -56,7 +54,6 @@ Xử lý đơn với khách KV có ship COD và thêm sản phẩm thanh toán
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=False
     ${response}    POST REQUEST    session1    /fp/invoices?v=1    data=${body}
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
@@ -72,7 +69,6 @@ Xử lý đơn bằng cách ấn thanh toán đơn hàng và không hoàn trả 
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=False
     ${response}    POST REQUEST    session1    /fp/invoices?v=1    data=${body}
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
@@ -88,7 +84,6 @@ Xử lý đơn bằng cách ấn thanh toán đơn hàng và tính vào công n�
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=False
     ${response}    POST REQUEST    session1    /fp/invoices?v=1    data=${body}
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
@@ -111,7 +106,6 @@ Xử lý đơn có giao hàng bằng việc thêm mới địa chỉ nhận hàn
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=False
     ${response}    POST REQUEST    session1    /fp/invoices?v=1    data=${body}
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
@@ -122,7 +116,6 @@ Hủy đơn hàng
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=False
     ${response}    DELETE REQUEST    session1    /fp/Orders/${id_don_hang}?IsVoidPayment=1
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
@@ -141,7 +134,6 @@ Xử lý đơn bằng cách thay đổi số lượng HH và giảm giá HH tron
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=False
     ${response}    POST REQUEST    session1    /fp/invoices?v=1    data=${body}
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
@@ -157,7 +149,6 @@ Xử lý đơn hàng đã thanh toán với khách hàng KV
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=False
     ${response}    POST REQUEST    session1    /fp/invoices?v=1    data=${body}
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
@@ -169,7 +160,6 @@ Get thông tin đơn hàng
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_kiotapi}    headers=${headers}      verify=False
     ${response}    GET REQUEST    session1    /orders?search=${input_order}
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
@@ -190,7 +180,6 @@ Update thời gian bán của đơn hàng thường
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=False
     ${response}    POST REQUEST    session1    /fp/orders?v=1    data=${body}
-    log    ${response.json()}
     log    ${response.text}
     log    ${response.status_code}
     [Return]    ${response}
@@ -206,7 +195,6 @@ Xử lý đơn bằng cách xóa bớt hàng hóa của đơn đặt hàng khác
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=False
     ${response}    POST REQUEST    session1    /fp/invoices?v=1    data=${body}
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
@@ -217,7 +205,6 @@ Get thông tin hóa đơn theo id hóa đơn
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_kiotapi}    headers=${headers}      verify=False
     ${response}    GET REQUEST    session1    /invoices/${invoice_id}
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
@@ -230,7 +217,6 @@ Xử lý đơn bằng cách chọn giao hàng
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=False
     ${response}    POST REQUEST    session1    /fp/invoices/${invoice_id}/changeStatusDelivery    data=${body}
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
@@ -243,7 +229,6 @@ Xử lý đơn bằng cách chọn hoàn thành
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=False
     ${response}    POST REQUEST    session1    /fp/invoices/${invoice_id}/changeStatusDelivery    data=${body}
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
@@ -259,7 +244,6 @@ Xử lý đơn bằng cách tap btn thu tiền
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
     Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=False
     ${response}    POST REQUEST    session1    /fp/payments/delivery-fee-and-cod    data=${body}
-    log    ${response.json()}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
