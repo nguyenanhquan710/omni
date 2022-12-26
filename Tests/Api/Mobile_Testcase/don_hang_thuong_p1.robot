@@ -67,14 +67,14 @@ ${sdt_kh_test_don_hang}             0123456789
     Tạo đơn đặt hàng theo id hàng hóa                           ${id_hang_hoa}
 
 [Đặt hàng - Giao hàng] Gian hàng OFF Thiết lập Giao hàng - Đơn hàng có giao hàng - Khách lẻ
-    [Tags]    KOL-12923     api-mobile     smoke       free
+    [Tags]    KOL-12923     api-mobile     smoke        system       free
     Bật/tắt thiết lập mặc định chọn giao hàng khi tạo đơn           false
     Kiểm tra hàng hóa KV đã được tạo                                ${hh_test_don_hang}     auto_test
     Get ID hàng hóa theo tên hàng hóa                               ${hh_test_don_hang}
     Tạo đơn đặt hàng khách lẻ có bật giao hàng theo id hàng hóa     ${id_hang_hoa}
 
 [Đặt hàng - Giao hàng] Gian hàng OFF Thiết lập Giao hàng - Đơn hàng có giao hàng - Khách KO
-    [Tags]    KOL-12924     api-mobile     smoke        free
+    [Tags]    KOL-12924     api-mobile     smoke        system        free
     Kiểm tra khách hàng KV đã tồn tại                               ${sdt_kh_test_don_hang}
     Kiểm tra hàng hóa KV đã được tạo                                ${hh_test_don_hang}     auto_test
     Bật/tắt thiết lập mặc định chọn giao hàng khi tạo đơn           false

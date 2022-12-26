@@ -15,56 +15,56 @@ Resource      ../../../Common/Lib/common_keywords.robot
 
 *** Test Cases ***
 Đăng ký gian hàng mới
-    [Tags]    smoke    api-mobile    free    dang-ky      register
+    [Tags]    smoke       system    api-mobile    free    dang-ky      register
     API đăng ký
 
 Tạo hàng hóa khi chọn nhập validate tên hàng hóa và nhóm hàng
-    [Tags]    KOL-5517      smoke    api-mobile    free
+    [Tags]    KOL-5517      smoke       system    api-mobile    free
     ${ten_hh}    generate random string      4    [NUMBERS]abcdef
     ${id_hh}     Tạo hàng hóa trên app      auto create hh ${ten_hh}    auto_test
     [Teardown]    run keyword and ignore error      xóa hàng hóa trên app     ${id_hh}[0]
 
 Kiểm tra thêm mới hàng hóa không sử dụng chức năng gợi ý tên hàng từ màn hình danh sách hàng hóa
-    [Tags]    KOL-9201       smoke    api-mobile    free
+    [Tags]    KOL-9201       smoke       system    api-mobile    free
     ${ten_hh}    generate random string      4    [NUMBERS]abcdef
     ${id_hh}    Tạo hàng hóa trên app      auto create hh ${ten_hh}    auto_test
     [Teardown]    run keyword and ignore error      xóa hàng hóa trên app     ${id_hh}[0]
 
 Kiểm tra màn hình Thực thu - gian hàng có active shopee
-    [Tags]      KOL-9163    smoke    api-mobile    free
+    [Tags]      KOL-9163    smoke       system    api-mobile    free
     Tạo đơn hàng khách lẻ thanh toán đã giao
     Kiểm tra hiển thị bảng báo cáo thực thu list theo các ngày trong tháng
 
 Kiểm tra chức năng thêm mới khách hàng thành công
-    [Tags]    KOL-9156        smoke    api-mobile    free
+    [Tags]    KOL-9156        smoke       system    api-mobile    free
     ${cus_inf}    Tạo khách hàng
     [Teardown]    run keyword and ignore error     Xóa Khách hàng theo ID    ${cus_inf}[0]
 
 Kiểm tra hủy đơn, thu tiền tại tab đã giao
-    [Tags]    KOL-9157        smoke    api-mobile    free
+    [Tags]    KOL-9157        smoke       system    api-mobile    free
     ${id_don_hang}  Tạo đơn hàng khách lẻ thanh toán đã giao
     Hủy đơn hàng vừa tạo    ${id_don_hang}
 
 Kiểm tra chức năng tạo đơn hàng từ icon giỏ hàng - thêm mới hàng hóa chưa có trong danh sách + khách lẻ
-    [Tags]    KOL-9155        smoke    api-mobile    free
+    [Tags]    KOL-9155        smoke       system    api-mobile    free
     ${ten_hh}    generate random string      4    [NUMBERS]abcdef
     ${id_hh}    ${ma_hh}    ${gia_ban}    Tạo hàng hóa trên app      auto create hh ${ten_hh}    auto_test
     Tạo đơn hàng khách lẻ với sản phẩm vừa tạo     ${id_hh}    ${ma_hh}    ${gia_ban}
     [Teardown]    run keyword and ignore error      xóa hàng hóa trên app     ${id_hh}
 
 Kiểm tra chức năng đặt hàng từ icon giỏ hàng - chọn hàng hóa theo danh sách đã có
-    [Tags]    KOL-9154    smoke    api-mobile    free
+    [Tags]    KOL-9154    smoke       system    api-mobile    free
     Tạo đơn hàng khách lẻ thanh toán đã giao
 
 Kiểm tra chức năng tạo đơn hàng từ icon giỏ hàng - thêm mới hàng hóa chưa có trong danh sách + khách KV
-    [Tags]    KOL-9148    smoke    api-mobile    free
+    [Tags]    KOL-9148    smoke       system    api-mobile    free
     ${ten_hh}    generate random string      4    [NUMBERS]abcdef
     ${id_hh}    ${ma_hh}    ${gia_ban}    Tạo hàng hóa trên app      auto create hh ${ten_hh}    auto_test
     Tạo đơn hàng khách KV với sản phẩm vừa tạo      ${id_hh}    ${ma_hh}    ${gia_ban}
     [Teardown]    run keyword and ignore error      xóa hàng hóa trên app     ${id_hh}
 
 Kiểm tra update đơn đặt hàng và xử lý đơn
-    [Tags]    KOL-9147       smoke    api-mobile    free
+    [Tags]    KOL-9147       smoke       system    api-mobile    free
     [Documentation]        Case 9147 đã cover đủ 9143 (case 9143 bỏ qua bước tạo Hóa đơn C Thanh comment tại https://citigo.atlassian.net/browse/KOL-9143 )
     Chọn khách hàng phù hợp môi trường
     Lấy thông tin hh đặt hàng
@@ -79,14 +79,14 @@ Kiểm tra update đơn đặt hàng và xử lý đơn
     Kiểm tra đơn hàng đã có tại tab đã xử lý    ${ma_hoa_don}
 
 Kiểm tra các action màn hình tổng quan
-    [Tags]    KOL-9142        smoke    api-mobile    free
+    [Tags]    KOL-9142        smoke       system    api-mobile    free
     Lấy thông tin dashboards analysis todo-work
     Lấy thông tin dashboards summary    Hôm nay
     Lấy thông tin dashboards product    Hôm nay
     Lấy thông tin analysis user-statistic
 
 Kiểm tra chức năng đặt hàng từ icon giỏ hàng - chọn hàng hóa theo danh sách đã có + khách lẻ
-    [Tags]    KOL-9141       smoke    api-mobile    free
+    [Tags]    KOL-9141       smoke       system    api-mobile    free
     [Documentation]     đặt hàng từ icon giỏ hàng - chọn hàng hóa theo danh sách đã có + khách lẻ
     ${id_hh}    ${ma_hh}    ${gia_ban}    Tạo hàng hóa trên app      auto create tc 9141    auto_test
     ${ma_hoa_don}    ${id_hoa_don}    Tạo đơn đặt hàng với Khách lẻ, tắt giao hàng    ${id_hh}    ${ma_hh}    auto create tc 9141    ${gia_ban}
@@ -94,23 +94,23 @@ Kiểm tra chức năng đặt hàng từ icon giỏ hàng - chọn hàng hóa t
     [Teardown]    run keyword and ignore error    run keywords      Xóa hàng hóa trên app    ${id_hh}    AND    Hủy đơn hàng tại tab chưa xử lý    ${id_hoa_don}
 
 Thiết lập gian hàng check thông tin gian hàng
-    [Tags]    KOL-7653    smoke    api-mobile    free
+    [Tags]    KOL-7653    smoke       system    api-mobile    free
     ${rand}    generate random string     4    [NUMBER]
     ${sdt}    generate random string     7    [NUMBER]
     Chỉnh sửa nội dung thông tin gian hàng qua API    xteamauto_${rand}     ${sdt}    1A Yết Kiêu, p Trần Hưng Đạo, q Hoàn Kiếm, Hà Nội
 
 Automation tạo phiếu thu tiền mặt và hủy phiếu thu đã tạo
-    [Tags]    KOL-8856    smoke    api-mobile    free
+    [Tags]    KOL-8856    smoke       system    api-mobile    free
     Tạo phiếu thu tiền mặt
     Tạo phiếu chi qua ngân hàng
 
 Thanh toán hết công nợ
-    [Tags]    KOL-8224    smoke    api-mobile    free
+    [Tags]    KOL-8224    smoke       system    api-mobile    free
     ${InvoiceId}  Tạo đơn hàng chưa thanh toán với khách hàng KV test công nợ
     Thanh toán công nợ      ${id_khach_hang_test_cong_no}        ${InvoiceId}
 
 Kiểm tra thêm liên kết hàng thành công
-    [Tags]    KOL-7353    smoke    api-mobile    free
+    [Tags]    KOL-7353    smoke       system    api-mobile    free
     ${ten_hh}    generate random string      4    [NUMBERS]abcdef
     ${id_hh}    ${ma_hh}    ${gia_ban}    Tạo hàng hóa trên app      auto create hh ${ten_hh}    auto_test
     Chọn hàng hóa trên sàn TMDT để liên kết hàng hóa KV   ${ten_hh}    ${id_hh}    ${ma_hh}
@@ -118,14 +118,14 @@ Kiểm tra thêm liên kết hàng thành công
     [Teardown]    run keyword and ignore error      xóa hàng hóa trên app     ${id_hh}
 
 Automation Chỉnh sửa hàng hóa với các trường bắt buộc và không bắt buộc
-    [Tags]     KOL-7478    smoke    api-mobile    free
+    [Tags]     KOL-7478    smoke       system    api-mobile    free
     ${ten_hh}    generate random string      4    [NUMBERS]abcdef
     ${id_hh}    ${ma_hh}    ${gia_ban}    Tạo hàng hóa trên app      auto hh tc 7478 ${ten_hh}    auto_test
     Chỉnh sửa hàng hóa và kiểm tra thông tin đã sửa    ${id_hh}    hh chỉnh sửa 7777777777    ${ma_hh}    2222    1111    3333    Chỉnh sửa mô tả lần 1
     [Teardown]     run keyword and ignore error     xóa hàng hóa trên app     ${id_hh}
 
 Kiểm tra button Hoàn thành với đơn chưa thu tiền tại Tab Đang giao với KH xác định
-    [Tags]     KOL-6550    smoke    api-mobile    free
+    [Tags]     KOL-6550    smoke       system    api-mobile    free
     [Documentation]    CHỈ CHẠY TRÊN MÔI TRƯỜNG xteamauto01 vì chưa giải quyết đc ID hàng hóa
     Lấy thông tin hh đặt hàng
     Chọn khách hàng phù hợp môi trường
@@ -137,7 +137,7 @@ Kiểm tra button Hoàn thành với đơn chưa thu tiền tại Tab Đang giao
     Kiểm tra đơn hàng đã có tại tab đã giao     ${ma_hoa_don}
 
 Check chức năng button Hoàn thành Đơn hàng CHƯA thu tiền tại taB Đã xử lý
-    [Tags]     KOL-6652    smoke    api-mobile    free
+    [Tags]     KOL-6652    smoke       system    api-mobile    free
     [Documentation]    CHỈ CHẠY TRÊN MÔI TRƯỜNG xteamauto01 vì chưa giải quyết đc ID hàng hóa
     Lấy thông tin hh đặt hàng
     Chọn khách hàng phù hợp môi trường
@@ -149,7 +149,7 @@ Check chức năng button Hoàn thành Đơn hàng CHƯA thu tiền tại taB Đ
     Kiểm tra đơn hàng đã có tại tab đã giao     ${ma_hoa_don}
 
 Kiểm tra Hiển thị với đơn đã thu tiền tại Tab Đang giao với KH xác định
-    [Tags]      KOL-6551    smoke    api-mobile    free
+    [Tags]      KOL-6551    smoke       system    api-mobile    free
     Lấy thông tin hh đặt hàng
     Chọn khách hàng phù hợp môi trường
     Tạo đơn đặt hàng đã thanh toán có giao hàng và có KH xác định    ${khach_hang}    ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}
@@ -160,14 +160,14 @@ Kiểm tra Hiển thị với đơn đã thu tiền tại Tab Đang giao với K
     Kiểm tra đơn hàng đã có tại tab đã giao     ${ma_hoa_don}
 
 Kiểm tra hiển thị đơn hàng Tab đã giao
-    [Tags]    KOL-6712    smoke    api-mobile    free
+    [Tags]    KOL-6712    smoke       system    api-mobile    free
     ${InvoiceId}    ${Code}     Tạo đơn hàng khách lẻ chưa thu tiền ở trạng thái đang giao
     Click button hoàn thành để chuyển đơn hàng sang tab Đã giao với trạng thái 'giao thành công'    ${InvoiceId}
     ${orderId}    ${orderStatus}    ${TotalPrice}    Get thông tin đơn hàng đầu tiên trong tab Đã giao
     Kiểm tra hiển thị đơn hàng đầu tiên trong tab Đã giao   ${orderId}       ${Code}     ${orderStatus}      ${TotalPrice}     ${price}
 
 Automation Kiểm tra Hiển thị thông tin hoá đơn (KH xác định)
-    [Tags]    KOL-7178   smoke    api-mobile    free
+    [Tags]    KOL-7178   smoke       system    api-mobile    free
     ${ten_hh}    generate random string      4    [NUMBERS]abcdef
     ${id_hh}    ${ma_hh}    ${gia_ban}    Tạo hàng hóa trên app      auto create hh ${ten_hh}    auto_test
     ${id_don_hang}      Tạo đơn hàng khách KV có trạng thái 'đang giao' với sản phẩm vừa tạo    ${id_hh}    ${ma_hh}    ${gia_ban}      ${ten_hh}
@@ -177,7 +177,7 @@ Automation Kiểm tra Hiển thị thông tin hoá đơn (KH xác định)
     [Teardown]    run keyword and ignore error      xóa hàng hóa trên app     ${id_hh}
 
 Kiểm tra Hiển thị thông tin hoá đơn với KH xác định
-    [Tags]     KOL-7265    smoke    api-mobile    free
+    [Tags]     KOL-7265    smoke       system    api-mobile    free
     Lấy thông tin hh đặt hàng
     Lấy thông tin hh đặt hàng với hh thứ 2
     Chọn khách hàng phù hợp môi trường
@@ -190,7 +190,7 @@ Kiểm tra Hiển thị thông tin hoá đơn với KH xác định
     [Teardown]    Hủy hóa đơn theo mã đơn hàng    ${InvoiceId}
 
 Automation Tạo KH mơi, sửa thông tin KH, xóa KH vừa tạo
-    [Tags]    KOL-7458      smoke    api-mobile    free
+    [Tags]    KOL-7458      smoke       system    api-mobile    free
     ${cus_inf}      Tạo khách hàng
     Sửa thông tin khách hàng theo ID    ${cus_inf}[0]    ${cus_inf}[1]   ${cus_inf}[2]
     Xóa Khách hàng theo ID      ${cus_inf}[0]

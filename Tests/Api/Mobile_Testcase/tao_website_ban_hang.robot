@@ -30,60 +30,60 @@ ${hh_don_vi_tinh}                   hàng đơn vị tính 1
 
 *** Test Cases ***
 [Đồng bộ hàng hóa] Hàng có cả đơn vị tính + phân loại
-    [Tags]    KOL-14983     smoke     api-mobile    free
+    [Tags]    KOL-14983     smoke    system     api-mobile    free
     Tạo mới hàng hóa đơn vị tính + phân loại         ${hh_don_vi_tinh_phan_loai}      auto_test
     Kiểm tra thông tin hàng hóa có đơn vị tính và phân loại trên mykiot            ${ten_hang_hoa}
     [Teardown]     run keyword and ignore error      Xóa hàng hóa trên app     ${id_hh}
 
 [Đồng bộ hàng hóa] Hàng hóa có nhiều đơn vị quy đổi
-    [Tags]    KOL-14976     smoke     api-mobile    free
+    [Tags]    KOL-14976     smoke    system     api-mobile    free
     Tạo mới hàng hóa có nhiều đơn vị tính           ${hh_co_nhieu_don_vi_tinh}        auto_test
     Kiểm tra thông tin hàng hóa có nhiều đơn vị tính trên mykiot       ${ten_hang_hoa}
     [Teardown]     run keyword and ignore error      Xóa hàng hóa trên app     ${id_hh}
 
 [Đồng bộ hàng hóa] Hàng hóa có nhiều Phân loại hàng
-    [Tags]    KOL-14971     smoke     api-mobile    free
+    [Tags]    KOL-14971     smoke    system     api-mobile    free
     Tạo mới hàng hóa có nhiều phân loại             ${hh_co_nhieu_phan_loai}        auto_test
     Kiểm tra thông tin hàng hóa có nhiều phân loại trên mykiot         ${ten_hang_hoa}
     [Teardown]     run keyword and ignore error      Xóa nhiều hàng hóa trên app     ${id_hh}
 
 [Đồng bộ danh mục hàng hóa] Gian hàng có nhóm cấp 1, 2, 3
-     [Tags]    KOL-14927     smoke     api-mobile    free
+     [Tags]    KOL-14927     smoke    system     api-mobile    free
      Tạo mới hàng hóa với nhóm hàng nhiều cấp       ${hh_nhom_hang_nhieu_cap}    auto_test     auto cấp 1
      Kiểm tra thông tin nhóm hàng nhiều cấp của hàng hóa trên mykiot     ${ten_hang_hoa}
      [Teardown]     run keyword and ignore error      Xóa hàng hóa trên app     ${id_hh}
 
 [Đồng bộ đơn hàng] Đơn hàng đủ thông tin Khách hàng
-    [Tags]    KOL-14994     smoke     api-mobile    free
+    [Tags]    KOL-14994     smoke    system     api-mobile    free
     Tạo đơn hàng và xác nhận thông tin người mua tại tab địa chỉ nhận hàng       ${hh_test_don_hang}
 
 [Đồng bộ đơn hàng] Đơn hàng có Khách hàng trùng SDT với KH KO
-    [Tags]    KOL-14995     smoke     api-mobile    free
+    [Tags]    KOL-14995     smoke    system     api-mobile    free
     Tạo đơn hàng và xác nhận thông tin người mua tại tab địa chỉ nhận hàng       ${hh_test_don_hang}        ${sdt_kh_test_don_hang}
 
 [Đồng bộ đơn hàng] Đơn hàng có Khách hàng không trùng SDT với KH KO
-    [Tags]    KOL-14996     smoke     api-mobile    free
+    [Tags]    KOL-14996     smoke    system     api-mobile    free
     Tạo đơn hàng và xác nhận thông tin người mua tại tab địa chỉ nhận hàng       ${hh_test_don_hang}
     Kiểm tra khách hàng được tạo mới qua đơn hàng trên My Kiot                   ${sdt}
 
 [Đồng bộ đơn hàng] Đơn hàng có nhiều hàng hóa
-    [Tags]    KOL-14999     smoke     api-mobile    free
+    [Tags]    KOL-14999     smoke    system     api-mobile    free
     Tạo đơn hàng có nhiều hàng hóa trên website     @{list_productName}
 
 [Đồng bộ đơn hàng] Đơn hàng có HH có ảnh
-    [Tags]    KOL-15003     smoke     api-mobile    free
+    [Tags]    KOL-15003     smoke    system     api-mobile    free
     Tạo đơn hàng có ảnh trên website và kiểm tra đơn đồng bộ về KO có ảnh        ${ten_hh_co_anh}
 
 [Đồng bộ đơn hàng] Đơn hàng có Hàng hóa nhiều Thuộc tính
-    [Tags]    KOL-15013     smoke     api-mobile    free
+    [Tags]    KOL-15013     smoke    system     api-mobile    free
     Tạo đơn hàng trên website và kiểm tra đồng bộ đơn hàng thành công        ${hh_nhieu_thuoc_tinh}
 
 [Đồng bộ đơn hàng] Đơn hàng có Hàng hóa nhiều Đơn vị tính
-    [Tags]    KOL-15015     smoke     api-mobile    free
+    [Tags]    KOL-15015     smoke    system     api-mobile    free
     Tạo đơn hàng trên website và kiểm tra đồng bộ đơn hàng thành công        ${hh_don_vi_tinh}
 
 [Đồng bộ đơn hàng] Đơn hàng chọn nhận tại cửa hàng
-    [Tags]    KOL-15033     smoke     api-mobile    free
+    [Tags]    KOL-15033     smoke    system     api-mobile    free
     Tạo đơn hàng trên website Mykiot        ${hh_test_don_hang}
     Kiểm tra đơn đồng bộ về KO sẽ là tắt giao hàng      1002317153
 
