@@ -15,7 +15,7 @@ ${sdt_kh_test_don_hang}             0123456789
     Kiểm tra không cho đặt hàng khi vượt tồn kho       ${id_hang_hoa}
 
 [Đặt hàng - Hàng hóa] HH chưa vượt tồn kho khi đặt hàng/ ON thiết lập đặt khi hết tồn
-    [Tags]    KOL-12911      api-mobile     smoke        free
+    [Tags]    KOL-12911      api-mobile     smoke       system        free
     Kiểm tra hàng hóa KV đã được tạo                   ${hh_het_ton_kho}       auto_test
     Bật/tắt chức năng cho phép đặt hàng khi hết tồn kho trong thiết lập gian hàng       true
     Get ID hàng hóa theo tên hàng hóa                  ${hh_het_ton_kho}
