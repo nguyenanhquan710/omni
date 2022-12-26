@@ -16,6 +16,18 @@ Resource          ../../Common/Lib/list_dictionary.robot
 *** Variables ***
 
 *** Keywords ***
+Click Sẵn sàng giao cho đơn hàng Tiktok tại tab đã xử lý
+    [Arguments]       ${ma_don_hang}
+    ${body}    set variable     {"OrderProcess":2}
+    ${resp}    Tìm kiếm đơn hàng theo tab     ${ma_don_hang}    processed
+    ${id_don_hang}    set variable    ${resp.json()['_id']}
+    ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    Content-Type=application/json
+    Create Session    session1    ${endpoint_kvpos_oders}     headers=${headers}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    put request    session1    /orders/${id_don_hang}    data=${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]     ${response}
+
 Click xác nhận đơn cho đơn hàng Tiktok tại tab chưa xử lý
     [Documentation]     Pick_up_type= 1: Hãng vận chuyển đến lấy hàng       Pick_up_type=2 tự amng hàng đến bưu cục
     [Arguments]     ${shop_name}    ${order_id}    ${pick_up_type}=1

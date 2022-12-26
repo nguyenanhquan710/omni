@@ -31,10 +31,13 @@ ${sku_hh_san}                   14289POSolsjqqqq45
     #### Đang gặp lỗi không chuyển được đơn qua tab đã xử lý
 
 [Tiktok] Tab xử lý đơn - Đã xử lý - Đơn tiktok - chi tiết đơn - đã cài đặt- in phiếu giao
-    [Tags]     KOL-15110     smoke    api-mobile    dev    tiktok
+    [Tags]     KOL-KOL-15103    smoke    api-mobile    dev    tiktok
     Kiểm tra hàng hóa KV đã được tạo                            15329TIKTOK368DH đơn hàng mobile TIKTOK        ${ma_hh_kv}
     Kiểm tra hàng hóa đã mapping đúng sản phẩm                  ${ma_hh_kv}                             ${sku_hh_san}
     Lấy thông tin hàng hóa KV có mapping với hàng hóa sàn       ${ma_hh_kv}
     Tạo đơn đặt hàng Tiktok mobile                              ${ma_hh_kv}
     Cập nhật đơn đặt hàng tiktok qua API                        ${tiktok_shop}          ${ma_hh_kv}       ${order_id}     order_status=112
     Chờ đến khi đơn hàng về theo tab                            ${order_id}       processed
+    Kiểm tra chi tiết đơn hàng                                  ${order_id}       processed       "PosOnlineStatus":1     #trạng thái chưa sẵn sàng giao
+    Click Sẵn sàng giao cho đơn hàng Tiktok tại tab đã xử lý    ${order_id}
+    Kiểm tra chi tiết đơn hàng                                  ${order_id}       processed       "OrderProcess":2    #trạng thái sẵn sàng giao
