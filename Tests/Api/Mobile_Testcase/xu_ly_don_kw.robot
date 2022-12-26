@@ -189,6 +189,16 @@ Kiểm tra đơn hàng đã có tại tab đã giao
     ${list_hd}    Lấy Danh sách đơn hàng tại tab đã giao
     should contain    ${list_hd}    ${ma_hoa_don}
 
+Kiểm tra đơn hàng đã có tại tab đơn hủy
+    [Arguments]      ${ma_hoa_don}
+    FOR    ${i}     IN RANGE    ${retry}
+        ${DS_don}    Lấy Danh sách đơn hàng tại tab đơn hủy
+        ${check}     run keyword and return status    should contain    ${DS_don}    ${ma_hoa_don}
+        exit for loop if    ${check}
+        run keyword if    '${check}'=='False'    sleep    ${retry_interval}
+        run keyword if    '${i}'=='4'    Fail    Đơn hàng không có tại tab đơn hủy
+    END
+
 Kiểm tra cộng nợ KH có thông tin của HĐ và Phiếu thu
     [Arguments]    ${sdt}       ${ma_hoa_don}
     ${resp}    Get thông tin công nợ của khách hàng         ${sdt}
@@ -293,6 +303,6 @@ Kiểm tra thông tin đơn hàng
     should contains     ${resp.text}     @{check_msg}
 
 Lấy ID hàng hóa KV
-    [Arguments]    ${ma_hh_kv}
-    ${id_hang_hoa}    Get ID hàng hóa KV theo mã hàng hóa       ${ma_hh_kv}
+    [Arguments]    ${ten_hh_kv}
+    ${id_hang_hoa}      Get ID hàng hóa theo tên hàng hóa       ${ten_hh_kv}
     set test variable    ${id_hang_hoa}       ${id_hang_hoa}

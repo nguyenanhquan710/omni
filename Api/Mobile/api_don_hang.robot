@@ -11,6 +11,7 @@ Resource          api_hang_hoa.robot
 Resource          api_man_hinh_tong_quan.robot
 *** Variables ***
 ${endpoint_create_order}                        /fp/invoices?v=1
+${endpoint_tab_don_huy}                         /orders?canceledTabFilter=all&limit=20&page=1&platform=KvOrder%2CShopeeOrder%2CTiktokShopOrder%2CLazadaOrder&search=&sortBy=UpdatedAt&sortDirection=desc&tab=to-cancel
 ${endpoint_tab_da_giao}                         /orders?tab=shipped&page=1&limit=25&platform=ShopeeOrder%2CKvOrder&sortBy=UpdatedAt&sortDirection=desc&search=&canceledTabFilter=to-cancel
 ${endpoint_tab_dang_giao}                       /orders?tab=shipped&page=1&limit=25&platform=ShopeeOrder%2CKvOrder&sortBy=UpdatedAt&sortDirection=desc&search=&canceledTabFilter=to-cancel
 ${endpoint_tab_da_xu_ly}                        /orders?tab=processed&page=1&limit=25&platform=ShopeeOrder%2CKvOrder&sortBy=UpdatedAt&sortDirection=desc&search=&canceledTabFilter=to-cancel
@@ -182,6 +183,30 @@ Tạo đơn hàng khách KV với sản phẩm vừa tạo
     ${id_don_hang}    remove string    ${id_don_hang}   [       ]
     set test variable       ${id_don_hang}     ${id_don_hang}
     [Return]    ${id_don_hang}
+
+Lấy Danh sách đơn hàng tại tab đơn hủy
+    ${bearer}    get bearer token from app    ${retailer}    ${user_name}    ${password}
+    ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}
+    Create Session    session1    ${Endpoint_kiotapi}    headers=${headers}   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    get request    session1    ${endpoint_tab_don_huy}    headers=${headers}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    ${response}    convert to string    ${response.json()}
+    ${DS_don}    create list
+    ${DS_hoa_don}    get regexp matches      ${response}    HD\\d+
+    ${length1}      get length    ${DS_hoa_don}
+    log    ${DS_hoa_don}
+    ${DS_don_hang}    get regexp matches      ${response}    DH\\d+
+    ${length2}      get length    ${DS_don_hang}
+    log    ${DS_don_hang}
+    FOR    ${i}    IN RANGE    ${length1}
+        append to list    ${DS_don}     ${DS_hoa_don}[${i}]
+    END
+    FOR    ${i}    IN RANGE    ${length2}
+        append to list    ${DS_don}     ${DS_don_hang}[${i}]
+    END
+    log    ${DS_don}
+    [Return]    ${DS_don}
 
 Lấy Danh sách đơn hàng tại tab đã giao
     ${bearer}    get bearer token from app    ${retailer}    ${user_name}    ${password}

@@ -45,14 +45,14 @@ Tab xử lý đơn - Chưa xử lý - đơn đặt hàng kv - khách kv - tiền
 Tab xử lý đơn - Chưa xử lý - Đơn đặt hàng kv - khách lẻ - ko giao hàng - thanh toán tiền mặt/chuyển khoản - trả đủ/thừa - thêm sản phẩm - thanh toán
     [Tags]    KOL-15291      api-mobile     smoke       system      free
     Kiểm tra hàng hóa KV đã tạo                                                 ${hh_test_don_hang}        auto_test
-    Lấy ID hàng hóa KV                                                               ${ma_hh_test_don_hang}
+    Lấy ID hàng hóa KV                                                               ${hh_test_don_hang}
     Tạo đơn đặt hàng KV theo id hàng hóa                                             ${id_hang_hoa}
     Xử lý đơn sau đó kiểm tra số tiền khách cần trả và khách thanh toán              ${ma_hh_test_don_hang}     ${ma_don_hang}      ${OrderId}     ${order_detail_id}      ${so_luong}
 
 [Tab xử lý đơn - Chưa xử lý - đơn đặt hàng kv - khách kv - có giao ship cod - thêm sản phẩm - thanh toán
     [Tags]    KOL-15299      api-mobile     smoke       system      free
     Kiểm tra hàng hóa KV đã tạo                                       ${hh_test_don_hang}         auto_test
-    Lấy ID hàng hóa KV                                                ${ma_hh_test_don_hang}
+    Lấy ID hàng hóa KV                                                ${hh_test_don_hang}
     Kiểm tra khách hàng KV đã tồn tại                                 ${sdt_kh_test_don_hang}
     Bật/tắt thiết lập mặc định chọn giao hàng khi tạo đơn             false
     Tạo đơn đặt hàng với khách KV và nhập thông tin giao hàng         ${hh_test_don_hang}         ${sdt_kh_test_don_hang}  ${kh_test_don_hang}
@@ -111,7 +111,7 @@ Tab xử lý đơn - Chưa xử lý - Đơn đặt hàng kv - khách lẻ - ko g
 [Xử lý đơn - Chưa xử lý] Cập nhật Hàng hóa của Đơn thường - thay đổi SL HH trong đơn + thay đổi giá sản phẩm
     [Tags]    KOL-12341      api-mobile     system        free
     Kiểm tra hàng hóa KV đã tạo                                              ${hh_test_don_hang}        auto_test
-    Lấy ID hàng hóa KV                                                       ${ma_hh_test_don_hang}
+    Lấy ID hàng hóa KV                                                       ${hh_test_don_hang}
     Tạo đơn đặt hàng KV theo id hàng hóa                                     ${id_hang_hoa}
     Thay đổi số lượng HH, giảm giá HH trong đơn theo %                       ${ma_hh_test_don_hang}     ${ma_don_hang}   ${OrderId}      ${so_luong}    2    50
     Kiểm tra đơn hàng được cập nhật số lượng và giá sau khi xử lý đơn        ${ma_hoa_don}              ${so_luong}      ${tong_tien}
@@ -130,14 +130,14 @@ Tab xử lý đơn - Chưa xử lý - Đơn đặt hàng kv - khách lẻ - ko g
 [Xử lý đơn - Chưa xử lý] Cập nhật [Thời gian bán] của Đơn thường trong tương lai - chưa phiếu thu
     [Tags]    KOL-12336      api-mobile     system        free
     Kiểm tra hàng hóa KV đã tạo                                              ${hh_test_don_hang}        auto_test
-    Lấy ID hàng hóa KV                                                       ${ma_hh_test_don_hang}
+    Lấy ID hàng hóa KV                                                       ${hh_test_don_hang}
     Tạo đơn đặt hàng KV theo id hàng hóa                                     ${id_hang_hoa}
     Kiểm tra cập nhật thời gian bán không được vượt thời gian hiện tại       ${ma_don_hang}             ${order_detail_id}
 
 [Xử lý đơn - Chưa xử lý] Cập nhật [Thời gian bán] của Đơn thường trong quá khứ - đã có phiếu thu
     [Tags]    KOL-12339      api-mobile     system        free
     Kiểm tra hàng hóa KV đã tạo                                              ${hh_test_don_hang}        auto_test
-    Lấy ID hàng hóa KV                                                       ${ma_hh_test_don_hang}
+    Lấy ID hàng hóa KV                                                       ${hh_test_don_hang}
     Tạo đơn đặt hàng KV theo id hàng hóa                                     ${id_hang_hoa}
     Kiểm tra cập nhật thời gian bán về quá khứ thành công                    ${ma_don_hang}             ${order_detail_id}
 
@@ -243,3 +243,11 @@ Tab xử lý đơn - Chưa xử lý - Đơn đặt hàng kv - khách lẻ - ko g
     Tạo đơn đặt hàng với khách KV đã thanh toán - không giao hàng - trả thiếu   ${hh_test_don_hang}        ${sdt_kh_test_don_hang}      200
     Tap btn thu tiền và hiện message thu tiền thành công                        ${id_hoa_don}              800                          ${ma_hoa_don}
     So sánh công nợ của khách hàng sau khi xử lý đơn                            ${sdt_kh_test_don_hang}    ${cong_no}                   800
+
+[tab xử lý đơn - đã hủy - chi tiết đơn hàng - Đơn KO, KV, MK]
+    [Tags]    KOL-15224      api-mobile     smoke       system        free
+    Kiểm tra hàng hóa KV đã tạo                                                 ${hh_test_don_hang}        auto_test
+    Lấy ID hàng hóa KV                                                          ${hh_test_don_hang}
+    Tạo đơn đặt hàng KV theo id hàng hóa                                        ${id_hang_hoa}
+    Hủy đơn hàng                                                                ${OrderId}
+    Kiểm tra đơn hàng đã có tại tab đơn hủy                                     ${ma_don_hang}
