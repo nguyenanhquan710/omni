@@ -9,7 +9,17 @@ ${max_retries}              10
 #KV
 ${account}                  admin
 ${password}                 123
+#Shopee Shop
+${ban_hang_shopee}          https://banhang.shopee.vn/
+${shopee_shop}              kiotviet_test2021
+${shopee_api_endpoint}      https://partner.shopeemobile.com
+${shopee_api_partner_id}    2002879
+${shopee_api_secret_key}    ee722c09999b130b71294cabe9647a1cd79447d1baa72cb5461d6cbe1ee7d676
+${shopee_api_shop_id}       39732564
+${shopee_auth_id}           474990
 
+#shopee shop 2
+${shopee_shope_2}           anzinshop
 #Lazada Shop
 ${lazada_api_endpoint}      https://api.lazada.vn/rest
 ${lazada_access_token}      50000700f32Bk5nraaagYfowgSSi7ijUhKxVGoHOmvlq1eb940eezFlxODB3chy
@@ -43,6 +53,7 @@ ${tiktok_api_shop_id}       7494627850020292845
 #Api
 ${XTEAM_TOOL_URL}           https://xteam-internal-tools.kiotonline.com
 ${API_URL}                  https://testz1.kiotviet.vn/api
+${CHANNEL_API}              https://testz1.kiotviet.vn
 ${BRANCH_ID}                172909
 ${LATESTBRANCH}             LatestBranch_1139555_1310980
 ${URL}                      https://testz1.kiotviet.vn
@@ -60,3 +71,4 @@ ${API_REQUEST_URL}          https://api-man2.kiotviet.vn
 ${fb_pos_bearertoken}       Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6IndYYSJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxMzEwOTgwLCJpYXQiOjE2NTY2NDE3NjQsImV4cCI6MTY1OTA2MDk2NCwicHJlZmVycmVkX3VzZXJuYW1lIjoiYWRtaW4iLCJyb2xlcyI6WyJVc2VyIl0sImt2c2VzIjoiZmE4OGUwMzBlNzM4NDViOWJmYzk2MzgyNmE2ODgyOWQiLCJrdnVpZCI6MTMxMDk4MCwia3Z1dHlwZSI6MCwia3Z1bGltaXQiOiJGYWxzZSIsImt2dWFkbWluIjoiVHJ1ZSIsImt2dWFjdCI6IlRydWUiLCJrdnVsaW1pdHRyYW5zIjoiRmFsc2UiLCJrdnVzaG93c3VtIjoiVHJ1ZSIsImt2YmlkIjoxMzA2MDAwLCJrdnJpbmRpZCI6OSwia3ZyY29kZSI6Inh0ZWFtdGVzdGF1dG8wMSIsImt2cmlkIjoxMTM5NTU1LCJrdnVyaWQiOjExMzk1NTUsImt2cmdpZCI6MzYsInBlcm1zIjoiIn0.ZnniOWlYZCORnaKlMa065D80qlQ9oLQ9baxbhoUNywtNA0UGPHYOuDPqp0MHt_wzxUPaCSNVAtDy2LhQU34HZOUYCQ2kcC8QNoHoFn577rdrWtAadx_cmjQSzrYryx26RGBcu9k-DktgH5nWE4bmR5D-dsLxWaEcBJibf37eqOdKWSvuxwczQow5kB7l4aAT2U8HtnXKkGoO8A7YocbuJ0x2tAtMOjvY4XSBgt7kf0ytecZX93cwaYsn3JZanHSalyDmNSFmxBXhQq2SiJZfEdOAL2tsyzlGwMYP10aFXycoQux2FuA5NOtpOHkiJFabzERMLoXGO1Mtm_EmgRv1Jw
 ${fb_pos_retailer_id}       1139555
 ${fb_pos_api_endpoint}      https://fbc.kiotapi.com
+${endpoint_kvpos_oders}     https://kol.kiotonline.com
