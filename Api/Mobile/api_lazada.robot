@@ -110,32 +110,6 @@ Mapping hàng hóa 1 -1 sàn lazada
     ${resp}    Lấy thông tin hàng hóa KV có mapping với hàng hóa sàn      ${ma_hh_kv}
     should contain    ${resp.text}    "ProductChannelSku":"${sku_hh_san}"
 
-Lấy thông tin hàng hóa KV có mapping với hàng hóa sàn
-    [Arguments]    ${ma_hh_kv}
-    ${pr_kv_id}    Get ID hàng hóa KV theo mã hàng hóa       ${ma_hh_kv}
-    ${body}    set variable     {"productIds":[${pr_kv_id}]}
-    log    ${body}
-    ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    Content-Type=application/json; charset=utf-8
-    Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=True   timeout=${timeout}     max_retries=${max_retries}
-    ${response}    requestslibrary.post request     session1    /fp/omnichannel/mappingproducts    data=${body}
-    log    ${response.text}
-    Should Be Equal As Strings    ${response.status_code}    200
-    [Return]     ${response}
-
-Xóa maping hàng hóa 1-1 bằng sản phẩm KV
-    [Arguments]     ${ma_hh_kv}
-    ${resp}    Lấy thông tin hàng hóa KV có mapping với hàng hóa sàn     ${ma_hh_kv}
-    ${mapping_id_check}    run keyword and return status     set variable      ${resp.json()['Data'][0]['ProductMappings'][0]['Id']}
-    ${mapping_id}      set variable if    '${mapping_id_check}'=='True'    ${resp.json()['Data'][0]['ProductMappings'][0]['Id']}    0
-    run keyword if     '${mapping_id}'=='0'    fail     hàng hóa ${ma_hh_kv} không có mapping hàng hóa
-    ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    #Content-Type=application/json; charset=utf-8
-    Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=True   timeout=${timeout}     max_retries=${max_retries}
-    ${response}    delete request    session1    /fp/omnichannel/deleteProductMappingById?ProductMappingId=${mapping_id}
-    log    ${response.text}
-    Should Be Equal As Strings    ${response.status_code}    200
-    should contain     ${response.text}     "status":"OK"
-    [Return]     ${response}
-
 Click Xác nhận đơn Lazada chưa xử lý
     [Arguments]     ${ma_don_hang}
     ${resp}    Tìm kiếm đơn hàng theo tab      ${ma_don_hang}    unprocessed

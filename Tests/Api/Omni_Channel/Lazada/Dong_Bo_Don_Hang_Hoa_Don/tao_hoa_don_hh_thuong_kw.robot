@@ -144,7 +144,7 @@ Kiểm tra đơn hàng trong danh sách lỗi
 
 Kiểm tra danh sách đơn lỗi
     [Arguments]    ${ma_dh_kv}
-    ${response}     Lấy danh sách đơn hàng lỗi
+    ${response}     Lấy danh sách đơn hàng lỗi     ${ma_dh_kv}
     should contain    ${response.text}      ${ma_dh_kv}
 
 Kiểm tra không đồng bộ thành công đơn hàng lỗi
