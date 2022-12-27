@@ -59,8 +59,8 @@ Invoke-Expression -Command $command4
 
 if($jobName -eq "AT-System-Test-Live"){
     ${verifyShopee} = "java -jar shopee_import_verification.jar"
-        Write-Host $verifyShopee
-        Invoke-Expression -Command $verifyShopee
+    Write-Host $verifyShopee
+    Invoke-Expression -Command $verifyShopee
 }
 
 if($xray_importer -eq "true"){
