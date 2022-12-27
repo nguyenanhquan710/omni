@@ -55,8 +55,8 @@ Tạo đơn đặt hàng với khách lẻ đã thanh toán - ship COD
     set test variable    ${ma_hoa_don}        ${ma_hoa_don}[0]
 
 Kiểm tra hóa đơn phát sinh có số HH thay đổi và giá thay đổi
-    [Arguments]    ${invoice_id}        ${new_invoice_total}    ${new_total_quantity}
-    ${response}     Get thông tin hóa đơn theo id hóa đơn       ${invoice_id}
+    [Arguments]    ${input_order}        ${new_invoice_total}    ${new_total_quantity}
+    ${response}     Get thông tin đơn hàng    ${input_order}
     ${total}    get value from json    ${response.json()}               $.TotalPayment
     ${total_quantity}       get value from json    ${response.json()}               $.TotalQuantity
     should be equal as strings    ${total}[0]       ${new_invoice_total}
@@ -97,14 +97,14 @@ Kiểm tra cập nhật thời gian bán không được vượt thời gian hi�
     should contain    ${response.text}      Vượt quá thời gian hiện tại
 
 Xử lý đơn hàng đã thanh toán với khách KV
-    [Arguments]     ${sdt_kh}     ${ma_hh_kv}     ${ma_don_hang}      ${OrderId}     ${OrderDetailId}
-    ${response}     Xử lý đơn hàng đã thanh toán với khách hàng KV      ${sdt_kh}     ${ma_hh_kv}     ${ma_don_hang}      ${OrderId}     ${OrderDetailId}
+    [Arguments]     ${sdt_kh}     ${ten_hh_kv}     ${ma_don_hang}      ${OrderId}     ${OrderDetailId}
+    ${response}     Xử lý đơn hàng đã thanh toán với khách hàng KV      ${sdt_kh}     ${ten_hh_kv}     ${ma_don_hang}      ${OrderId}     ${OrderDetailId}
     ${ma_hoa_don}    get value from json    ${response.json()}     $..Code
     set test variable    ${ma_hoa_don}      ${ma_hoa_don}[0]
 
 Thay đổi số lượng HH, giảm giá HH trong đơn theo %
-    [Arguments]     ${ma_hh_kv}     ${ma_don_hang}      ${OrderId}      ${so_luong}     ${so_luong_thay_doi}    ${%_gia_giam}
-    ${response}     Xử lý đơn bằng cách thay đổi số lượng HH và giảm giá HH trong đơn theo %      ${ma_hh_kv}     ${ma_don_hang}      ${OrderId}      ${so_luong}     ${so_luong_thay_doi}    ${%_gia_giam}
+    [Arguments]     ${ten_hh_kv}     ${ma_don_hang}      ${OrderId}      ${so_luong}     ${so_luong_thay_doi}    ${%_gia_giam}
+    ${response}     Xử lý đơn bằng cách thay đổi số lượng HH và giảm giá HH trong đơn theo %      ${ten_hh_kv}     ${ma_don_hang}      ${OrderId}      ${so_luong}     ${so_luong_thay_doi}    ${%_gia_giam}
     ${ma_hoa_don}    get value from json    ${response.json()}     $..Code
     ${so_luong}     get value from json    ${response.json()}     $..Quantity
     ${tong_tien}    get value from json    ${response.json()}     $..Amount
@@ -126,7 +126,7 @@ Tạo đơn hàng khách lẻ đã thanh toán theo tên hàng hóa
     ${invoice_id}      get value from json    ${response.json()}       $.Id
     ${ma_don_hang}    get value from json    ${response.json()}       $.Code
     set test variable    ${ma_don_hang}     ${ma_don_hang}[0]
-    set test variable    ${id_don_hang}     ${invoice_id}[0]
+    set test variable    ${invoice_id}     ${invoice_id}[0]
 
 Tạo đơn đặt hàng đã thanh toán có giao hàng và KH xác định
     [Arguments]    ${sdt_kh}    ${id_hh}     ${ten_hh}    ${ma_hh}    ${gia_ban}
@@ -159,8 +159,8 @@ Tạo đơn hàng có bật giao hàng theo tên hàng hóa và id khách hàng
     set test variable    ${so_luong}        ${so_luong}[0]
 
 Xử lý đơn với việc xóa bớt hàng hóa trong đơn
-    [Arguments]     ${ma_hh_kv_thanh_toan}     ${ma_don_hang}      ${OrderId}     ${order_detail_id}     ${so_luong}
-    Xử lý đơn bằng cách ấn thanh toán đơn hàng      ${ma_hh_kv_thanh_toan}     ${ma_don_hang}      ${OrderId}     ${order_detail_id}     ${so_luong}
+    [Arguments]     ${product_name}     ${ma_don_hang}      ${OrderId}     ${order_detail_id}     ${so_luong}
+    Xử lý đơn bằng cách ấn thanh toán đơn hàng      ${product_name}     ${ma_don_hang}      ${OrderId}     ${order_detail_id}     ${so_luong}
 
 Tạo đơn đặt hàng có 2 hàng hóa và get mã đơn hàng
     [Arguments]    ${ten_hang_hoa_1}        ${ten_hang_hoa_2}
@@ -306,3 +306,8 @@ Lấy ID hàng hóa KV
     [Arguments]    ${ten_hh_kv}
     ${id_hang_hoa}      Get ID hàng hóa theo tên hàng hóa       ${ten_hh_kv}
     set test variable    ${id_hang_hoa}       ${id_hang_hoa}
+
+Xử lý đơn bằng cách xóa bớt hàng hóa đơn đặt hàng khách lẻ đã thanh toán
+    [Arguments]    ${ten_hh_kv}     ${ma_don_hang}      ${OrderId}     ${OrderDetailId}
+    ${response}    Xử lý đơn bằng cách xóa bớt hàng hóa của đơn đặt hàng khách lẻ đã thanh toán        ${ten_hh_kv}     ${ma_don_hang}      ${OrderId}     ${OrderDetailId}
+    set test variable     ${ma_hoa_don}      ${response.json()['Code']}

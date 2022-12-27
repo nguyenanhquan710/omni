@@ -23,9 +23,9 @@ Get thông tin địa chỉ giao hàng theo id khách hàng
     [Return]     ${response}
 
 Xử lý đơn bằng cách ấn thanh toán đơn hàng
-    [Arguments]     ${ma_hh_kv}     ${ma_don_hang}      ${OrderId}     ${OrderDetailId}     ${so_luong}
+    [Arguments]     ${product_name}     ${ma_don_hang}      ${OrderId}     ${OrderDetailId}     ${so_luong}
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
-    ${id_hang_hoa}     Get ID hàng hóa KV theo mã hàng hóa     ${ma_hh_kv}
+    ${id_hang_hoa}    Get ID hàng hóa theo tên hàng hóa        ${product_name}
     ${product_code}    Get thông tin hàng hóa trên app         ${id_hang_hoa}
     ${payming_amount}        evaluate    ${so_luong}*${gia_ban}
     set test variable    ${payming_amount}      ${payming_amount}
@@ -39,13 +39,13 @@ Xử lý đơn bằng cách ấn thanh toán đơn hàng
     [Return]    ${response}
 
 Xử lý đơn với khách KV có ship COD và thêm sản phẩm thanh toán
-    [Arguments]     ${sdt_kh}     ${ma_hh_kv}    ${ten_hh_kv}     ${ma_hh_them_moi}     ${ten_hh_them_moi}     ${ma_don_hang}      ${OrderId}
+    [Arguments]     ${sdt_kh}     ${ten_hh_kv}     ${ten_hh_them_moi}     ${ma_don_hang}      ${OrderId}
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
     ${cus_id}       Get ID Khách hàng theo số điện thoại Kh      ${sdt_kh}
-    ${id_hang_hoa}     Get ID hàng hóa KV theo mã hàng hóa     ${ma_hh_kv}
+    ${id_hang_hoa}    Get ID hàng hóa theo tên hàng hóa        ${ten_hh_kv}
     ${product_code}    Get thông tin hàng hóa trên app         ${id_hang_hoa}
     ${gia_ban_hh_ban_dau}      set variable    ${gia_ban}
-    ${id_hang_hoa_them_moi}     Get ID hàng hóa KV theo mã hàng hóa     ${ma_hh_them_moi}
+    ${id_hang_hoa_them_moi}     Get ID hàng hóa theo tên hàng hóa     ${ten_hh_them_moi}
     ${product_code_hh_them_moi}    Get thông tin hàng hóa trên app         ${id_hang_hoa_them_moi}
     ${gia_ban_hh_them_moi}      set variable    ${gia_ban}
     ${total_price}      evaluate    ${gia_ban_hh_ban_dau}+${gia_ban_hh_them_moi}
@@ -74,10 +74,10 @@ Xử lý đơn bằng cách ấn thanh toán đơn hàng và không hoàn trả 
     [Return]    ${response}
 
 Xử lý đơn bằng cách ấn thanh toán đơn hàng và tính vào công nợ
-    [Arguments]     ${sdt_kh}    ${ma_hh_kv}     ${ma_don_hang}      ${OrderId}     ${OrderDetailId}
+    [Arguments]     ${sdt_kh}    ${product_name}     ${ma_don_hang}      ${OrderId}     ${OrderDetailId}
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
     ${cus_id}       Get ID Khách hàng theo số điện thoại Kh      ${sdt_kh}
-    ${id_hang_hoa}     Get ID hàng hóa KV theo mã hàng hóa     ${ma_hh_kv}
+    ${id_hang_hoa}    Get ID hàng hóa theo tên hàng hóa         ${product_name}
     ${product_code}    Get thông tin hàng hóa trên app         ${id_hang_hoa}
     ${body}     catenate    { "Invoice": { "BranchId": ${BRANCH_ID}, "CustomerId": ${cus_id}[0], "Description": "", "Discount": 0, "FromFbPos": false, "InvoiceDetails": [ { "Discount": 0, "OrderDetailId": ${OrderDetailId}, "Price": ${gia_ban}, "ProductCode": "${product_code}", "ProductId": ${id_hang_hoa}, "Quantity": 1} ], "OrderCode": "${ma_don_hang}", "OrderId": ${OrderId}, "PaymingAmount": 0, "PriceBookId": 0, "SaleChannelId": 0, "SoldById": 1001324898, "Total": ${gia_ban}, "TotalInvoice": ${gia_ban}, "TotalPaymentInvoice": 0, "UsingCod": 0} }
     log    ${body}
@@ -89,9 +89,9 @@ Xử lý đơn bằng cách ấn thanh toán đơn hàng và tính vào công n�
     [Return]    ${response}
 
 Xử lý đơn có giao hàng bằng việc thêm mới địa chỉ nhận hàng
-    [Arguments]    ${ten_hh_kv}    ${ma_hh_kv}     ${ma_don_hang}      ${OrderId}     ${OrderDetailId}     ${ten_nguoi_nhan}=random     ${address}=random   ${contact_number}=random   ${phuong}=random
+    [Arguments]    ${ten_hh_kv}    ${ma_don_hang}      ${OrderId}     ${OrderDetailId}     ${ten_nguoi_nhan}=random     ${address}=random   ${contact_number}=random   ${phuong}=random
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
-    ${id_hang_hoa}     Get ID hàng hóa KV theo mã hàng hóa     ${ma_hh_kv}
+    ${id_hang_hoa}    Get ID hàng hóa theo tên hàng hóa         ${ten_hh_kv}
     ${product_code}    Get thông tin hàng hóa trên app         ${id_hang_hoa}
     ${random_number}         generate random string    8    [NUMBERS]
     ${contact_number}    set variable if    '${contact_number}'=='random'    09${random_number}    ${contact_number}
@@ -120,10 +120,20 @@ Hủy đơn hàng
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
 
-Xử lý đơn bằng cách thay đổi số lượng HH và giảm giá HH trong đơn theo %
-    [Arguments]     ${ma_hh_kv}     ${ma_don_hang}      ${OrderId}      ${so_luong}     ${so_luong_thay_doi}    ${%_gia_giam}
+Hủy hóa đơn
+    [Arguments]    ${invoices_id}
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
-    ${id_hang_hoa}     Get ID hàng hóa KV theo mã hàng hóa     ${ma_hh_kv}
+    ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearer}      content-type=application/json
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=False
+    ${response}    DELETE REQUEST    session1    /fp/invoices/${invoices_id}?IsVoidPayment=1
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
+Xử lý đơn bằng cách thay đổi số lượng HH và giảm giá HH trong đơn theo %
+    [Arguments]     ${ten_hh_kv}     ${ma_don_hang}      ${OrderId}      ${so_luong}     ${so_luong_thay_doi}    ${%_gia_giam}
+    ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
+    ${id_hang_hoa}    Get ID hàng hóa theo tên hàng hóa         ${ten_hh_kv}
     ${product_code}    Get thông tin hàng hóa trên app         ${id_hang_hoa}
     ${sl_tong}      evaluate    ${so_luong}+${so_luong_thay_doi}
     ${tong_tien}    evaluate    ${sl_tong}*${gia_ban}
@@ -139,10 +149,10 @@ Xử lý đơn bằng cách thay đổi số lượng HH và giảm giá HH tron
     [Return]    ${response}
 
 Xử lý đơn hàng đã thanh toán với khách hàng KV
-    [Arguments]     ${sdt_kh}     ${ma_hh_kv}     ${ma_don_hang}      ${OrderId}     ${OrderDetailId}
+    [Arguments]     ${sdt_kh}     ${ten_hh_kv}     ${ma_don_hang}      ${OrderId}     ${OrderDetailId}
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
     ${cus_id}       Get ID Khách hàng theo số điện thoại Kh      ${sdt_kh}
-    ${id_hang_hoa}     Get ID hàng hóa KV theo mã hàng hóa     ${ma_hh_kv}
+    ${id_hang_hoa}    Get ID hàng hóa theo tên hàng hóa         ${ten_hh_kv}
     ${product_code}    Get thông tin hàng hóa trên app         ${id_hang_hoa}
     ${body}     catenate    { "Invoice": { "BranchId": ${BRANCH_ID}, "CustomerId": ${cus_id}[0], "Description": "", "Discount": 0, "FromFbPos": false, "InvoiceDetails": [ { "Discount": 0, "OrderDetailId": ${OrderDetailId}, "Price": ${gia_ban}, "ProductCode": "${product_code}", "ProductId": ${id_hang_hoa}, "Quantity": 1 } ], "OrderCode": "${ma_don_hang}", "OrderId": ${OrderId}, "PaymingAmount": 0, "PriceBookId": 0, "SaleChannelId": 0, "SoldById": 1001324898, "Total": 0, "TotalInvoice": 0, "TotalPaymentInvoice": 0, "UsingCod": 0 } }
     log    ${body}
@@ -186,9 +196,9 @@ Update thời gian bán của đơn hàng thường
 
 Xử lý đơn bằng cách xóa bớt hàng hóa của đơn đặt hàng khách lẻ đã thanh toán
     [Documentation]    truyền vào mã hàng hóa giữ lại thanh toán
-    [Arguments]     ${ma_hh_kv}     ${ma_don_hang}      ${OrderId}     ${OrderDetailId}
+    [Arguments]     ${ten_hh_kv}     ${ma_don_hang}      ${OrderId}     ${OrderDetailId}
     ${bearer}    get bearer token from app    ${Retailer}    ${UserName}    ${pass_word}
-    ${id_hang_hoa}     Get ID hàng hóa KV theo mã hàng hóa     ${ma_hh_kv}
+    ${id_hang_hoa}    Get ID hàng hóa theo tên hàng hóa         ${ten_hh_kv}
     ${product_code}    Get thông tin hàng hóa trên app         ${id_hang_hoa}
     ${body}     catenate    { "Invoice": { "BranchId": ${BRANCH_ID}, "DepositReturn": 0, "Description": "", "Discount": 0, "FromFbPos": false, "InvoiceDetails": [ { "Discount": 0, "OrderDetailId": ${OrderDetailId}, "Price": ${gia_ban}, "ProductCode": "${product_code}", "ProductId": ${id_hang_hoa}, "Quantity": 1 } ], "OrderCode": "${ma_don_hang}", "OrderId": ${OrderId}, "PaymingAmount": 0, "PriceBookId": 0, "SaleChannelId": 0, "SoldById": 1001324898, "Total": 0, "TotalInvoice": 0, "TotalPaymentInvoice": 0, "UsingCod": 0 } }
     log    ${body}
