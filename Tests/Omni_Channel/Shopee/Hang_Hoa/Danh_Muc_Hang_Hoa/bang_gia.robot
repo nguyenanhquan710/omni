@@ -56,7 +56,7 @@ Check case sửa giá trị bảng giá
     [Teardown]    close all browsers
 
 [Shopee] User không có quyền xem bảng giá
-    [Tags]    omni     shopee    KOL-3744    dev    live    system
+    [Tags]    omni   onboarding   shopee    KOL-3744    dev    live    system
     Tạo người dùng mới                                                     Hoàng Thị Sinh          userTestA
     #case 1 user không có quyền xem bản giá và không có quyền xuất file
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}      ${account}    ${password}
@@ -94,7 +94,7 @@ Check case sửa giá trị bảng giá
     [Teardown]     run keywords    xoá người dùng    ${new_user}    AND    close all browsers    AND    remove file    C:\\auto_download\\${file_name}
 
 [Shopee] User có quyền xem bảng giá
-    [Tags]    omni        shopee    KOL-3745    dev    live    system
+    [Tags]    omni    onboarding    shopee    KOL-3745    dev    live    system
     Tạo người dùng mới                                                     Hoàng Thị Sinh          userTestB
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     ##case 1 user có quyền xem bản giá
