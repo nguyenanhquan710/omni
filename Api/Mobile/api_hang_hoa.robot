@@ -14,6 +14,32 @@ ${endpoint_mappingproducts}                   /fp/omnichannel/mappingproducts
 ${endpoint_danhmuc_hh_search_product_key}     /branchs/{0}/masterproducts?format=json&Includes=ProductAttributes&IsTabVariants=true&%24inlinecount=allpages&ProductKey={1}
 
 *** Keywords ***
+Xóa maping hàng hóa 1-1 bằng sản phẩm KV
+    [Arguments]     ${ma_hh_kv}
+    ${resp}    Lấy thông tin hàng hóa KV có mapping với hàng hóa sàn     ${ma_hh_kv}
+    ${mapping_id_check}    run keyword and return status     set variable      ${resp.json()['Data'][0]['ProductMappings'][0]['Id']}
+    ${mapping_id}      set variable if    '${mapping_id_check}'=='True'    ${resp.json()['Data'][0]['ProductMappings'][0]['Id']}    0
+    run keyword if     '${mapping_id}'=='0'    fail     hàng hóa ${ma_hh_kv} không có mapping hàng hóa
+    ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    #Content-Type=application/json; charset=utf-8
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    delete request    session1    /fp/omnichannel/deleteProductMappingById?ProductMappingId=${mapping_id}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    should contain     ${response.text}     "status":"OK"
+    [Return]     ${response}
+
+Lấy thông tin hàng hóa KV có mapping với hàng hóa sàn
+    [Arguments]    ${ma_hh_kv}
+    ${pr_kv_id}    Get ID hàng hóa KV theo mã hàng hóa       ${ma_hh_kv}
+    ${body}    set variable     {"productIds":[${pr_kv_id}]}
+    log    ${body}
+    ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    Content-Type=application/json; charset=utf-8
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    requestslibrary.post request     session1    /fp/omnichannel/mappingproducts    data=${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]     ${response}
+
 Get thông tin hàng hóa bán chạy nhất theo số thứ tự
     [Arguments]     ${stt_cua_hh}
     [Documentation]     ${stt_cua_hh} Là số thue tự HH mà b muốn lấy thông tin, key word sẽ trả về kết quả theo thứ tự: id hh, id nhóm hh, tên hh, mã hh, giá bán

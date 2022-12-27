@@ -195,34 +195,8 @@ Tạo đơn hàng return sàn Shopee app free Mobile
     Log    ${resp1.json()}
     log    ${resp1.status_code}
     Should Be Equal As Strings    ${resp1.status_code}    200
-    Post Webhook trạng thái đơn                                     ${shopee_shop}      ${order_sn}          READY_TO_SHIP
+    Post Webhook trạng thái đơn                                     ${input_shopee}      ${order_sn}          READY_TO_SHIP
     [Return]     ${order_sn}
-
-Xóa maping hàng hóa 1-1 bằng sản phẩm KV
-    [Arguments]     ${ma_hh_kv}
-    ${resp}    Lấy thông tin hàng hóa KV có mapping với hàng hóa sàn     ${ma_hh_kv}
-    ${mapping_id_check}    run keyword and return status     set variable      ${resp.json()['Data'][0]['ProductMappings'][0]['Id']}
-    ${mapping_id}      set variable if    '${mapping_id_check}'=='True'    ${resp.json()['Data'][0]['ProductMappings'][0]['Id']}    0
-    run keyword if     '${mapping_id}'=='0'    fail     hàng hóa ${ma_hh_kv} không có mapping hàng hóa
-    ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    #Content-Type=application/json; charset=utf-8
-    Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=True   timeout=${timeout}     max_retries=${max_retries}
-    ${response}    delete request    session1    /fp/omnichannel/deleteProductMappingById?ProductMappingId=${mapping_id}
-    log    ${response.text}
-    Should Be Equal As Strings    ${response.status_code}    200
-    should contain     ${response.text}     "status":"OK"
-    [Return]     ${response}
-
-Lấy thông tin hàng hóa KV có mapping với hàng hóa sàn
-    [Arguments]    ${ma_hh_kv}
-    ${pr_kv_id}    Get ID hàng hóa KV theo mã hàng hóa       ${ma_hh_kv}
-    ${body}    set variable     {"productIds":[${pr_kv_id}]}
-    log    ${body}
-    ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearer}    Content-Type=application/json; charset=utf-8
-    Create Session    session1    ${Endpoint_mobile}    headers=${headers}     verify=True   timeout=${timeout}     max_retries=${max_retries}
-    ${response}    requestslibrary.post request     session1    /fp/omnichannel/mappingproducts    data=${body}
-    log    ${response.text}
-    Should Be Equal As Strings    ${response.status_code}    200
-    [Return]     ${response}
 
 Lấy thông tin hàng hóa trên sàn shopee chưa có liên kết với KV
     [Documentation]     Chú ý chỉ lấy được tên hàng hóa chưa có liên kết, nếu hàng hóa này có liên kết với hàng hóa KV rồi sẽ không tìm thấy hàng hóa
