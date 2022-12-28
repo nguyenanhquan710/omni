@@ -84,6 +84,7 @@ Suite Setup        Login qua API
     Chờ đến khi hóa đơn tạo thành công                              ${hoa_don_1}
     Chờ đến khi hóa đơn tạo thành công                              ${hoa_don_2}
 
+
 *** Keywords ***
 Kiểm tra danh sách hóa đơn lỗi
     [Arguments]    ${ma_hd_kv}    @{check_msg}
