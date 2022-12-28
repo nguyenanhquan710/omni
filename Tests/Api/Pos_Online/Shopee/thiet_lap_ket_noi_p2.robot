@@ -17,7 +17,7 @@ ${sku_sp_shopee_1}                  pos997524227u
 [Shopee] Kiểm tra xóa hóa đơn lỗi
     [Tags]    KOL-14329    pos-api    system     dev       shopee    config
     Kiểm tra hàng hóa imei KV đã được tạo                   ${ma_hh_imei_1}       ${ten_hh_imei_1}
-    Hủy kết nối giữa hh sàn và Kv nếu có                    ${shopee_shop}      ${sku_sp_shopee_1}
+    Hủy kết nối giữa hh sàn Shopee và Kv nếu có                    ${shopee_shop}      ${sku_sp_shopee_1}
     Liên kết hàng hóa sàn và Kv pos 1 -1                    ${shopee_shop}      ${sku_sp_shopee_1}     ${ma_hh_imei_1}
     Tạo đơn đặt hàng trên sàn shopee                        ${list_sku_san_pham}         ${list_so_luong_san_pham}      ${list_gia_san_pham}      READY_TO_SHIP
     Kiểm tra đơn hàng chưa sẵn sàng giao trong DS Đã xử lý                      ${ma_dh}
@@ -75,7 +75,7 @@ ${sku_sp_shopee_1}                  pos997524227u
     Tùy chọn cho phép đặt hàng khi hết tồn kho              false
     Kiểm tra hàng hóa KV đã được tạo                        POShhkoTON87w8      hh tạo đơn hàng khi không đủ tồn pos-api 1
     update product thr api                                  pro     POShhkoTON87w8    none     none      0
-    Hủy kết nối giữa hh sàn và Kv nếu có                    ${shopee_shop}      ${sku_sp_shopee_2}
+    Hủy kết nối giữa hh sàn Shopee và Kv nếu có                    ${shopee_shop}      ${sku_sp_shopee_2}
     Liên kết hàng hóa sàn và Kv pos 1 -1                    ${shopee_shop}      ${sku_sp_shopee_2}     POShhkoTON87w8
     Tạo đơn đặt hàng trên sàn shopee                        ${list_sku_san_pham_2}         ${list_so_luong_san_pham}      ${list_gia_san_pham}      READY_TO_SHIP
     Kiểm tra danh sách đơn hàng lỗi                         ${ma_dh}

@@ -35,7 +35,7 @@ Suite Setup        run keywords     Login qua API
     Đồng bộ lại đơn hàng lỗi                                        ${ma_dh_kv}
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
 
-[Lazada] Đồng bộ đơn hàng thành công qua danh sách lỗi khi không đủ tồn
+[Lazada] Đồng bộ hóa đơn thành công qua danh sách lỗi khi không đủ tồn
     [Tags]     	KOL-1700  lazada     system     dev   api    order
     Lấy thông tin cấu hình thiết lập                                lazada
     Bật đồng bộ tồn                                                 lazada
@@ -43,17 +43,42 @@ Suite Setup        run keywords     Login qua API
     Bật/Tắt đồng bộ đơn hàng                                        lazada
     Lấy thông tin cấu hình thiết lập quản lý giao dịch
     Tùy chọn cho phép đặt hàng khi hết tồn kho                      false
+    Lấy thông tin cấu hình thiết lập quản lý giao dịch
+    Bật Bán hàng, Chuyển hàng, Trả hàng nhập, Sản xuất, Xuất hủy khi hết tồn kho       False
     Lấy item id của sản phẩm trên sàn                               ${lazada_shop}    ${ma_SKU_san_pham_tren_san_case1[0]}
     Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san_case1[0]}        ${list_ma_hang_tren_kv[0]}
     Thay đổi số lượng tồn kho của sản phẩm                          ${list_ma_hang_tren_kv[0]}                  0
     Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case1}           pending
-    Kiểm tra đơn hàng trong danh sách lỗi                           ${ma_dh_kv}
-    Thay đổi số lượng tồn kho của sản phẩm                          ${list_ma_hang_tren_kv[0]}                  99999
-    Đồng bộ lại đơn hàng lỗi                                        ${ma_dh_kv}
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
+    Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case1}           ${list_don_gia_san_pham}            ready_to_ship
+    Kiểm tra hóa đơn trong danh sách lỗi                            ${ma_hd_kv}      Không đủ số lượng tồn kho cho sản phẩm ${list_ten_san_pham_tren_kv[0]}
+    Thay đổi số lượng tồn kho của sản phẩm                          ${list_ma_hang_tren_kv[0]}                  1000
+    Đồng bộ lại danh sách hóa đơn lỗi                               ${ma_hd_kv}
+    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                          Đang xử lý
+
+[Lazada] Tạo hóa đơn thành công với hàng hóa không đủ tồn
+    [Tags]     	KOL-16750  lazada     system     dev   api    order
+    Lấy thông tin cấu hình thiết lập                                lazada
+    Bật đồng bộ tồn                                                 lazada
+    Lấy thông tin cấu hình thiết lập                                lazada
+    Bật/Tắt đồng bộ đơn hàng                                        lazada
+    Lấy thông tin cấu hình thiết lập quản lý giao dịch
+    Tùy chọn cho phép đặt hàng khi hết tồn kho                      false
+    Lấy thông tin cấu hình thiết lập quản lý giao dịch
+    Bật Bán hàng, Chuyển hàng, Trả hàng nhập, Sản xuất, Xuất hủy khi hết tồn kho       False
+    Lấy item id của sản phẩm trên sàn                               ${lazada_shop}    ${ma_SKU_san_pham_tren_san_case1[0]}
+    Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san_case1[0]}        ${list_ma_hang_tren_kv[0]}
+    Thay đổi số lượng tồn kho của sản phẩm                          ${list_ma_hang_tren_kv[0]}                  0
+    Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case1}           pending
+    chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
+    Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case1}           ${list_don_gia_san_pham}            ready_to_ship
+    Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case1}       ${list_don_gia_san_pham}     shipped
+    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                             Đang xử lý
+    Chờ đến khi vận đơn thay đổi trạng thái                         ${ma_hd_kv}                             Đang giao hàng
 
 [Lazada] Đồng bộ tất cả đơn đặt hàng khi không đủ tồn cho cho hàng hoá thường
-    [Tags]     	KOL-1701  lazada     system     dev   api    order
+#    [Tags]     	KOL-1701  lazada     system     dev   api    order
+    # TC này bỏ vì chức năng tạo đơn hàng lỗi với hàng hóa không đủ tồn không sử dụng nữa
     Lấy thông tin cấu hình thiết lập                                lazada
     Bật đồng bộ tồn                                                 lazada
     Lấy thông tin cấu hình thiết lập                                lazada

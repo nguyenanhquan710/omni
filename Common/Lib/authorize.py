@@ -1,12 +1,17 @@
+import datetime
 import hmac
 import time
 import hashlib
-
 
 def get_timestamp():
     timestamp = int(time.time())
     return timestamp
 
+def convert_date_string_to_timestamp(date_string):
+    date = datetime.datetime.strptime(date_string, "%d.%m.%Y")
+    timestamp = date.timestamp()
+    timestamp=int(timestamp)
+    return timestamp
 
 def get_milli_timestamp():
     return round(time.time() * 1000)

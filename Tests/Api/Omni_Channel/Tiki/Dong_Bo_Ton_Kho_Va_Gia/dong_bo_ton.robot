@@ -86,14 +86,14 @@ ${ma_sp_kv}                 AUTOinventoryCaseTiki
     ...                 2: Liên kết hàng hóa với hàng trùng mã trên sàn             3: Kiểm tra đồng bộ tồn kho hàng hóa
     ...                 -không đồng bộ tồn kho lên sàn với hàng dịch vụ             -Không có lịch sử thao tác đồng bộ
     [Tags]     KOL-10288    tiki         system    live    dev   api    inventory
-    Kiểm tra chưa có liên kết hh đối với sp trên sàn                            MATCAMBIEN
-    Kiểm tra HH dịch vụ đã được tạo                                             MATCAMBIEN         Tiki đồng bộ tồn kho với hàng dịch vụ 10288
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                            mp00938
+    Kiểm tra HH dịch vụ đã được tạo                                             mp00938         Tiki đồng bộ tồn kho với hàng dịch vụ 10288
     Lấy thông tin cấu hình thiết lập                                            tiki
     Tùy chỉnh đồng bộ mapping hàng hóa                                          tiki              auto_mapping_product=${True}
-    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết              MATCAMBIEN                 MATCAMBIEN
+    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết              mp00938                 mp00938
     Kiểm tra Lịch sử đồng bộ                                                    Đồng bộ thông tin giá bán hàng hóa: Tiki shop: ${tiki_shop}
     ...                                                                         Bảng giá bán - MATCAMBIEN thành công: Giá bán: 100,000
-    Kiểm tra không đồng bộ tồn KV lên sàn                                       MATCAMBIEN       MATCAMBIEN
+    Kiểm tra không đồng bộ tồn KV lên sàn                                       mp00938       mp00938
 
 [Tiki] Kiểm tra đồng bộ tồn kho với hàng Combo
     [Documentation]     1: 1: Hàng hóa mã A1 là hàng combo trên KV
@@ -212,22 +212,19 @@ Kiểm tra nội dung đồng bộ trên lịch sử thao tác
 
 Kiểm tra hàng combo đã được tạo
     [Arguments]     ${ma_hh_combo}    ${ten_hh_combo}     ${ma_hh_combo1}    ${ma_hh_combo2}    ${nhom_hh}=auto_test
-    ${get_pr_id_1}    Get product ID    ${ma_hh_combo}
+    ${get_pr_id_1}    Get product ID    ${ten_hh_combo}
     run keyword if    '${get_pr_id_1}'=='0'    Add combo    ${ma_hh_combo}     ${ten_hh_combo}    ${nhom_hh}    100000    ${ma_hh_combo1}    50    ${ma_hh_combo2}    30
 
 Kiểm tra không đồng bộ tồn KV lên sàn
     [Documentation]     thời gian kiểm tra khoảng 75s
     [Arguments]         ${ma_hh_kv}      ${sku_sp_san}    ${branch_name}=default
     ${inven_0}    Lấy thông tin tồn kho của sp trên sàn Tiki     ${sku_sp_san}
-    FOR    ${i}    IN RANGE     ${retry}
-        ${ton_sp_san}     Lấy thông tin tồn kho của sp trên sàn Tiki     ${sku_sp_san}
-        Lấy thông tin tồn kho hh KV    ${ma_hh_kv}    ${branch_name}
-        ${check}    run keyword and return status    should not be equal as strings     ${ton_kho}    ${ton_sp_san}
-        run keyword if     '${check}'=='False'    fail    vẫn đồng bộ tồn lên sàn ${ton_kho}=${ton_sp_san}
-        run keyword if     '${check}'=='True'       Sleep    ${retry_interval}
-        should be equal as strings      ${inven_0}    ${ton_sp_san}
-        exit for loop if      '${i}'=='3'
-    END
+    sleep    1m
+    ${ton_sp_san}     Lấy thông tin tồn kho của sp trên sàn Tiki     ${sku_sp_san}
+    Lấy thông tin tồn kho hh KV    ${ma_hh_kv}    ${branch_name}
+    ${check}    run keyword and return status    should not be equal as strings     ${ton_kho}    ${ton_sp_san}
+    run keyword if     '${check}'=='False'    fail    vẫn đồng bộ tồn lên sàn ${ton_kho}=${ton_sp_san}
+    should be equal as strings      ${inven_0}    ${ton_sp_san}
 
 Kiểm tra HH dịch vụ đã được tạo
     [Arguments]     ${ma_hh_service}    ${ten_hh_service}         ${nhom_hh}=auto_test

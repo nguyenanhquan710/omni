@@ -29,7 +29,8 @@ Kiểm tra danh sách đặt hàng lỗi với lỗi hàng hóa chưa liên kế
     Chờ đến khi đơn hàng tạo thành công                           ${ma_dh_kv}
 
 Kiểm tra DS đặt hàng lỗi với hàng hóa không đủ tồn
-    [Tags]    KOL-14666     pos-api    system     dev     tiki
+#    [Tags]    KOL-14666     pos-api    system     dev     tiki
+    # Không chạy TC này nữa vì đổi luồng tạo đơn lỗi với hàng hóa không đủ tồn
     Kiểm tra nhà cung cấp đã được tạo                                   Rau sạch vietgab
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Tiki              ${SKU_sp_tren_san_tiki}     ${ma_sp_kv}
     Thay đổi tồn của sản phẩm Pos Online                                ${ma_sp_kv}     0

@@ -37,7 +37,7 @@ Get top 10 product in dashboard
     ${endpoint_top10}    StringFormat.Format String    ${endpoint_top10_product_dashboard}    ${date_current}
     ${header}    Create Dictionary    Authorization=${bearertoken}
     ${params}    Create Dictionary    format=json
-    Create Session    lolo    ${URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    RequestsLibrary.Get Request    lolo    ${endpoint_top10}    params=${params}    headers=${header}
     Should Be Equal As Strings    ${resp1.status_code}    200
     Log to Console    ${resp1.json()}
@@ -59,7 +59,7 @@ Get net revenue this month in dashboard
     ${endpoint_dt}    StringFormat.Format String    ${endpoint_doanhthuthuan_theo_thang_dashoard}    ${date_current}
     ${header}    Create Dictionary    Authorization=${bearertoken}
     ${params}    Create Dictionary    format=json
-    Create Session    lolo    ${URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    RequestsLibrary.Get Request    lolo    ${endpoint_dt}    params=${params}    headers=${header}
     Should Be Equal As Strings    ${resp1.status_code}    200
     Log    ${resp1.json()}
@@ -75,7 +75,7 @@ Get net revenue current date in dashboard
     ${endpoint_dt}    StringFormat.Format String    ${endpoint_doanhthuthuan_theo_ngay_dashoard}    ${date_current}
     ${header}    Create Dictionary    Authorization=${bearertoken}
     ${params}    Create Dictionary    format=json
-    Create Session    lolo    ${URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    RequestsLibrary.Get Request    lolo    ${endpoint_dt}    params=${params}    headers=${header}
     Should Be Equal As Strings    ${resp1.status_code}    200
     Log    ${resp1.json()}
@@ -92,7 +92,7 @@ Get net revenue current hour in dashboard
     ${endpoint_dt}    StringFormat.Format String    ${endpoint_doanhthuthuan_theo_gio_dashoard}    ${date_current}
     ${header}    Create Dictionary    Authorization=${bearertoken}
     ${params}    Create Dictionary    format=json
-    Create Session    lolo    ${URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    RequestsLibrary.Get Request    lolo    ${endpoint_dt}    params=${params}    headers=${header}
     Should Be Equal As Strings    ${resp1.status_code}    200
     Log to Console    ${resp1.json()}
@@ -109,7 +109,7 @@ Get net revenue current day in dashboard
     ${endpoint_top10}    StringFormat.Format String    ${endpoint_doanhthuthuan_theo_thu_dashoard}    ${date_current}
     ${header}    Create Dictionary    Authorization=${bearertoken}
     ${params}    Create Dictionary    format=json
-    Create Session    lolo    ${URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    RequestsLibrary.Get Request    lolo    ${endpoint_top10}    params=${params}    headers=${header}
     Should Be Equal As Strings    ${resp1.status_code}    200
     Log to Console    ${resp1.json()}

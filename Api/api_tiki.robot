@@ -111,7 +111,7 @@ Tạo đơn đặt hàng sàn Tiki
     ${id_kh}    set variable     ${id_kh}[0]
     ${data_str}    Set Variable    {"Order":{"code":"","relation_code":"","fulfillment_type":"cross_border","status":"queueing","is_rma":false,"is_vat_exporting":false,"has_backorder_items":true,"created_at":"2020-08-13 22:53:18","updated_at":"2020-08-15 11:10:02","invoice":{"items_count":0,"items_quantity":0,"subtotal":0,"grand_total":0,"collectible_amount":0,"discount_amount":0,"discount_tikixu":0,"discount_promotion":0,"discount_percent":0,"discount_coupon":0,"discount_other":0,"gift_card_amount":0,"gift_card_code":null,"coupon_code":null,"shipping_amount_after_discount":0,"shipping_discount_amount":0,"handling_fee":0,"other_fee":0,"total_seller_fee":-1,"total_seller_income":0,"purchased_at":"2020-08-13 22:53:18","tax_info":null},"tiki_warehouse":{"id":4,"name":"Sài Gòn","code":"sgn"},"customer":{"id":${id_kh},"full_name":"${ten_kh}"},"shipping":{"partner_id":"1","partner_name":"Tiki Team","tracking_code":null,"status":"New","plan":{"id":1,"name":"Giao hàng tiêu chuẩn","is_free_shipping":false,"promised_delivery_date":"2020-08-28 23:59:59","description":"Giao vào Thứ sáu, 28/08"},"address":{"full_name":"${ten_kh}","street":"${dia_chi}","ward":"${phuong_xa}","ward_tiki_code":"VN039013011","district":"${khu_vuc}","district_tiki_code":"VN039013","region":"${thanh_pho}","region_tiki_code":"VN039","country":"Việt Nam","country_id":"VN","email":"0908765135@gmail.com","phone":"${dien_thoai}"}},"payment":{"method":"cod","is_prepaid":false,"status":"success","description":"Thanh toán tiền mặt khi nhận hàng"},"delivery":{"delivery_confirmed":false,"delivery_confirmed_at":null,"delivery_confirmed_by_customer":false,"delivery_confirmed_by_customer_at":null,"delivery_note":null},"installment_info":null,"cancel_info":null,"rma_info":null,"items":[${data_item}],"status_histories":[]}}
     ${headers}    Create Dictionary    Content-Type=application/json
-    Create Session    lolo    ${endpoint_tiki_tool}       verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${endpoint_tiki_tool}       verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    tiki/create-order   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -153,7 +153,7 @@ Create order Tiki thr API by Sku product of Tiki
     Log    ${data_item}
     ${data_str}    Set Variable    {"Order":{"code":"","relation_code":"","fulfillment_type":"cross_border","status":"queueing","is_rma":false,"is_vat_exporting":false,"has_backorder_items":true,"created_at":"2020-08-13 22:53:18","updated_at":"2020-08-15 11:10:02","invoice":{"items_count":0,"items_quantity":0,"subtotal":0,"grand_total":0,"collectible_amount":0,"discount_amount":0,"discount_tikixu":0,"discount_promotion":0,"discount_percent":0,"discount_coupon":0,"discount_other":0,"gift_card_amount":0,"gift_card_code":null,"coupon_code":null,"shipping_amount_after_discount":0,"shipping_discount_amount":0,"handling_fee":0,"other_fee":0,"total_seller_fee":-1,"total_seller_income":0,"purchased_at":"2020-08-13 22:53:18","tax_info":null},"tiki_warehouse":{"id":4,"name":"Sài Gòn","code":"sgn"},"customer":{"id":1921399,"full_name":"${ten_kh}"},"shipping":{"partner_id":"1","partner_name":"Tiki Team","tracking_code":null,"status":"New","plan":{"id":1,"name":"Giao hàng tiêu chuẩn","is_free_shipping":false,"promised_delivery_date":"2020-08-28 23:59:59","description":"Giao vào Thứ sáu, 28/08"},"address":{"full_name":"${ten_kh}","street":"${dia_chi}","ward":"${phuong_xa}","ward_tiki_code":"VN039013011","district":"${khu_vuc}","district_tiki_code":"VN039013","region":"${thanh_pho}","region_tiki_code":"VN039","country":"Việt Nam","country_id":"VN","email":"0908765135@gmail.com","phone":"${dien_thoai}"}},"payment":{"method":"cod","is_prepaid":false,"status":"success","description":"Thanh toán tiền mặt khi nhận hàng"},"delivery":{"delivery_confirmed":false,"delivery_confirmed_at":null,"delivery_confirmed_by_customer":false,"delivery_confirmed_by_customer_at":null,"delivery_note":null},"installment_info":null,"cancel_info":null,"rma_info":null,"items":[${data_item}],"status_histories":[]}}
     ${headers}    Create Dictionary    Content-Type=application/json
-    Create Session    lolo    ${endpoint_tiki_tool}       verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${endpoint_tiki_tool}       verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    tiki/create-order   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -185,7 +185,7 @@ Create order Tiki thr API
     Log    ${data_item}
     ${data_str}    Set Variable    {"Order":{"code":"","relation_code":"","fulfillment_type":"cross_border","status":"queueing","is_rma":false,"is_vat_exporting":false,"has_backorder_items":true,"created_at":"2020-08-13 22:53:18","updated_at":"2020-08-15 11:10:02","invoice":{"items_count":0,"items_quantity":0,"subtotal":0,"grand_total":0,"collectible_amount":0,"discount_amount":0,"discount_tikixu":0,"discount_promotion":0,"discount_percent":0,"discount_coupon":0,"discount_other":0,"gift_card_amount":0,"gift_card_code":null,"coupon_code":null,"shipping_amount_after_discount":0,"shipping_discount_amount":0,"handling_fee":0,"other_fee":0,"total_seller_fee":-1,"total_seller_income":0,"purchased_at":"2020-08-13 22:53:18","tax_info":null},"tiki_warehouse":{"id":4,"name":"Sài Gòn","code":"sgn"},"customer":{"id":1921399,"full_name":"${ten_kh}"},"shipping":{"partner_id":"1","partner_name":"Tiki Team","tracking_code":null,"status":"New","plan":{"id":1,"name":"Giao hàng tiêu chuẩn","is_free_shipping":false,"promised_delivery_date":"2020-08-28 23:59:59","description":"Giao vào Thứ sáu, 28/08"},"address":{"full_name":"${ten_kh}","street":"${dia_chi}","ward":"${phuong_xa}","ward_tiki_code":"VN039013011","district":"${khu_vuc}","district_tiki_code":"VN039013","region":"${thanh_pho}","region_tiki_code":"VN039","country":"Việt Nam","country_id":"VN","email":"0908765135@gmail.com","phone":"${dien_thoai}"}},"payment":{"method":"cod","is_prepaid":false,"status":"success","description":"Thanh toán tiền mặt khi nhận hàng"},"delivery":{"delivery_confirmed":false,"delivery_confirmed_at":null,"delivery_confirmed_by_customer":false,"delivery_confirmed_by_customer_at":null,"delivery_note":null},"installment_info":null,"cancel_info":null,"rma_info":null,"items":[${data_item}],"status_histories":[]}}
     ${headers}    Create Dictionary    Content-Type=application/json
-    Create Session    lolo    ${endpoint_tiki_tool}       verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${endpoint_tiki_tool}       verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    tiki/create-order   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -199,7 +199,7 @@ Update status delivery in Tiki order
     ${data_str}    Set Variable  {"status":"${input_trang_thai_giao}"}
     Log    ${data_str}
     ${headers}    Create Dictionary    Content-Type=application/json
-    Create Session    lolo    ${endpoint_tiki_tool}       verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${endpoint_tiki_tool}       verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Put Request    lolo    /tiki/v2/orders/${get_ma_dh_tiki}    data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -215,7 +215,7 @@ Mapping product with tiki thr API
     ${data_str}    Set Variable     {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://sellercenter.tiki.vn/#/products/${get_item_id}","Id":"${get_map_id}","ItemId":${get_item_id},"ItemName":"Bộ Búp Bê Thời Trang Sariel 7721-7","ItemSku":"${input_ma_hh_tiki}","ParentItemId":2783283,"ChannelType":3,"Type":1,"RetailerId":${get_retailer_id},"RetailerCode":"${RETAILER_NAME}","BranchId":${BRANCH_ID},"ChannelId":${get_channel_id},"IsConnected":false,"KvProductId":${get_product_id},"KvProductSku":"${input_product}","ErrorMessage":"","Status":"inactive","isSearch":true,"productSearchParam":"${input_product}","KvProductFullName":"chuột quang xám"}}
     Log    ${data_str}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;      Retailer=${RETAILER_NAME}    Branchid=${BRANCH_ID}    accept=application/json
-    Create Session    lolo    ${CHANNEL_API}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${CHANNEL_API}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    ${endpoint_mapping_tiki}   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -230,7 +230,7 @@ Delete product mapping Tiki thr API
     ${data_str}    Set Variable     {"ChannelId":${get_channel_id},"KvProductId":${get_product_id},"ChannelProductId":${get_item_id}}
     Log    ${data_str}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;      Retailer=${RETAILER_NAME}    Branchid=${BRANCH_ID}    accept=application/json
-    Create Session    lolo    ${CHANNEL_API}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${CHANNEL_API}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    ${endpoint_delete_mapping}   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -240,7 +240,7 @@ Delete product mapping Tiki thr API
 Delete tiki integration thr API
     [Arguments]   ${input_tiki}
     ${get_channel_id}      Get tiki channel id thr API       ${input_tiki}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Delete Request    lolo    /tiki/${get_channel_id}?kvuniqueparam=2020
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -306,7 +306,7 @@ Check status order and status delivery Tiki
 Get item information via tiki api
     [Arguments]      ${item_id}
     ${path}          catenate    /integration/v2.1/products/${item_id}?includes=inventory
-    Create Session    API    ${tiki_api_endpoint}   verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    API    ${tiki_api_endpoint}   verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${headers}   create dictionary
     ...     Authorization=Bearer ${tiki_bearer_token}
     ...     User-Agent=kiotviet
@@ -329,7 +329,7 @@ API Mapping hàng hóa tại tab liên kết kênh bán Tiki
     ${body}    set variable    {"ProductMapping":{"Id":"${get_map_id}","ProductKvId":${ProductKvId},"ProductKvSku":"${ma_hh_KV}","ProductKvFullName":"${product_inf}[0]","RetailerId":${retailerID},"RetailerCode":"${RETAILER_NAME}","ProductChannelId":"${get_item_id}","ParentProductChannelId":"${tiki_pr_master_id}","ProductChannelSku":"${item_sku_tiki}","ChannelId":${get_channel_tiki_id},"ProductChannelName":"${tiki_pr_name}","ProductChannelType":1}}
     log    ${body}
     ${headers}    Create Dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json; charset=utf-8    accept=application/json
-    Create Session    session1    ${CHANNEL_API}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    session1    ${CHANNEL_API}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    post request    session1    /omnichannel/addproductmapping    data=${body}
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -346,7 +346,7 @@ Xóa mapping HH Tiki bằng sản phẩm trên sàn
     ${data_str}    Set Variable     {"ChannelId":${get_channel_id},"KvProductId":${get_product_kv_id}[0],"ChannelProductId":${get_item_id}}
     Log    ${data_str}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;    retailer=${RETAILER_NAME}   branchid=${BRANCH_ID}    accept=application/json
-    Create Session    lolo    ${CHANNEL_API}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${CHANNEL_API}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo     /omnichannel/deleteProductMapping?kvuniqueparam=2020   data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -359,7 +359,7 @@ API GET thông tin hàng hóa trên sàn Tiki
     [Documentation]     ${channel_id} lấy tại suite setup qua keyword Login qua API
     [Arguments]     ${input_shop_tiki}     ${tiki_pr_sku}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;   retailer=${RETAILER_NAME}   branchid=${BRANCH_ID}  accept=application/json
-    Create Session    lolo    ${CHANNEL_API}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${CHANNEL_API}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${endpoint_get_inf}    set variable     /omnichannel/getproductbychannelid?ChannelId=${channel_id}&BranchId=${BRANCH_ID}&channelType=3&%24top=20&%24skip=0&ItemSku=${tiki_pr_sku}
     ${resp}=    get Request    lolo     ${endpoint_get_inf}    headers=${headers}
     Log    ${resp.request.body}
@@ -387,7 +387,7 @@ API Mapping hàng hóa trên sàn với sản phẩm KV sàn Tiki
     ${body}    catenate    {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://sellercenter.lazada.vn/product/publish/edit/${get_item_id}","Id":"${get_map_id}","ItemId":"${get_item_id}","ItemName":"${ten_sp_tren_san}","ItemSku":"${ma_Sku_sp_san}","ItemImages":[],"ParentItemId":"${get_item_id}","ChannelType":1,"Type":1,"RetailerId":${retailerID},"RetailerCode":"${RETAILER_NAME}","BranchId":${branch_id},"ChannelId":${ChannelId},"IsConnected":false,"KvProductId":${kv_pr_id},"KvProductSku":"${ma_hh_KV}","ErrorMessage":"","Status":"active","isSearch":true,"productSearchParam":"${ma_hh_KV}","KvProductFullName":"${ten_hh_kv}"}}
     log    ${body}
     ${headers}    Create Dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json; charset=utf-8    accept=application/json, text/plain, */*
-    Create Session    session1    ${CHANNEL_API}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    session1    ${CHANNEL_API}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    post request    session1    /omnichannel/addproductandmapping    data=${body}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200

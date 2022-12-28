@@ -22,7 +22,7 @@ ${ma_sp_lo_date_kv}                           SP9555561144
 @{sp_lo_date_san}                             cdcdcd11
 ${sp_imei_kv}                                 sp imei tiktok
 ${ma_sp_emei_kv}                              SP9555561146
-@{sp_emei_san}                                kol8760TIKTOKr546
+@{sp_emei_san}                                sadasd
 
 *** Keywords ***
 Check liên kết 1 - N giữa SP sàn và KV
@@ -98,7 +98,7 @@ Thay đổi giá sản phẩm KV
     [Arguments]     ${ma_sp_kv}     ${gia_ban}=random
     ${tinh_gia}                  generate random string      2    456789
     ${gia_ban}    set variable if     '${gia_ban}'!='random'     ${gia_ban}    ${tinh_gia}
-    set test variable           ${gia_ban}     ${gia_ban}
+    set test variable           ${gia_ban}     ${gia_ban}000
     Update product thr API      none  ${ma_sp_kv}  none  ${gia_ban}   none
 
 Thay đổi tồn của sản phẩm Pos Online

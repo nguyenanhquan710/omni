@@ -15,8 +15,8 @@ ${shopee_auth_id}           829
 ${ban_hang_shopee}          https://banhang.shopee.vn/
 ${shopee_shop}              kiotviet_test2021
 ${shopee_api_endpoint}      https://partner.shopeemobile.com
-${shopee_api_partner_id}    2002879
-${shopee_api_secret_key}    ee722c09999b130b71294cabe9647a1cd79447d1baa72cb5461d6cbe1ee7d676
+${shopee_api_partner_id}    841312
+${shopee_api_secret_key}    bd0008a4a86d7d076480ce55ab4a9319493ffb141f150dac5b5b16081d4a5d62
 ${shopee_api_shop_id}       39732564
 
 
@@ -47,8 +47,8 @@ ${sendo_api_shop_id}        852139
 #Tiktok Shop
 ${tiktok_shop}              An95 Store
 ${tiktok_auth_id}           831
-${tiktok_app_key}           4i6kpg
-${tiktok_app_secret}        491abd465c7fcbd353af8e077a5810db764662fd
+${tiktok_app_key}           4sse9g
+${tiktok_app_secret}        cc8a4ed452ef113fb03955106e90990bd9c22247
 ${tiktok_bearer_token}      ROW_5zLfPAAAAAD-FkkvC3Jr9hXMshgcbe_I-IRAl5Ycw6BH-rFKn_dTHWGPWi6iIVRHI08SzD_PwbRrLdk8LAvgE1CaBBCWWMiH5zKCrxzbm2RLbLCfc-bOWA
 ${tiktok_api_shop_id}       7494627850020292845
 

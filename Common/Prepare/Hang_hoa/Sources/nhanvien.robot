@@ -13,7 +13,7 @@ Create department
     ${payload}    StringFormat.Format String    {{"department":{{"id":0,"name":"{0}","description":"","isActive":true}}}}    ${input_phong_ban}
     Log    ${payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8    accept=application/json, text/plain, */*      branchid=${BRANCH_ID}     retailer=${RETAILER_NAME}
-    Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     #${resp1}=    Post Request    lolo    /employees/department   data=${payload}    headers=${headers}
     ${resp1}=    Post Request    lolo    /employees/department   data=${payload}    headers=${headers}
     log    ${resp1.status_code}
@@ -26,7 +26,7 @@ Create job title
     ${payload}    StringFormat.Format String    {{"jobTitle":{{"id":0,"name":"{0}","description":"","isActive":true}}}}    ${input_chuc_vu}
     Log    ${payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8    accept=application/json, text/plain, */*      branchid=${BRANCH_ID}     retailer=${RETAILER_NAME}
-    Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /employees/job-title   data=${payload}    headers=${headers}
     log    ${resp1.status_code}
     Log    ${resp1.request.body}
@@ -38,7 +38,7 @@ Create allowance
     ${payload}    StringFormat.Format String    {{"allowance":{{"id":0,"name":"{0}"}}}}    ${input_phu_cap}
     Log    ${payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8    accept=application/json, text/plain, */*      branchid=${BRANCH_ID}     retailer=${RETAILER_NAME}
-    Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /allowance   data=${payload}    headers=${headers}
     log    ${resp1.status_code}
     Log    ${resp1.request.body}
@@ -50,7 +50,7 @@ Create deduction
     ${payload}    StringFormat.Format String    {{"deduction":{{"id":0,"name":"{0}"}}}}    ${input_giam_tru}
     Log    ${payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8    accept=application/json, text/plain, */*      branchid=${BRANCH_ID}     retailer=${RETAILER_NAME}
-    Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${TIMESHEET_API}        cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /deduction   data=${payload}    headers=${headers}
     log    ${resp1.status_code}
     Log    ${resp1.request.body}

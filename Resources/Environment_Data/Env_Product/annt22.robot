@@ -37,6 +37,8 @@ ${lazada_secret_key}        fq3PbbVkM8dGjPTUewuTBRCWAlO1yuql
 ${lazada_shop}              QUẦN ÁO BABY
 ${lazada_api_shop_id}       200165964007
 ${lazada_auth_id}           830
+${lazada_shop2}             DauTshop
+${lazada_api_shop_id2}      200167026261
 
 #Tiki Shop
 ${tiki_api_endpoint}        https://api.tiki.vn
@@ -55,8 +57,8 @@ ${sendo_api_shop_id}        852139
 #Tiktok Shop
 ${tiktok_shop}              An95 Store
 ${tiktok_auth_id}           831
-${tiktok_app_key}           4i6kpg
-${tiktok_app_secret}        491abd465c7fcbd353af8e077a5810db764662fd
+${tiktok_app_key}           4sse9g
+${tiktok_app_secret}        cc8a4ed452ef113fb03955106e90990bd9c22247
 ${tiktok_bearer_token}      ROW_5zLfPAAAAAD-FkkvC3Jr9hXMshgcbe_I-IRAl5Ycw6BH-rFKn_dTHWGPWi6iIVRHI08SzD_PwbRrLdk8LAvgE1CaBBCWWMiH5zKCrxzbm2RLbLCfc-bOWA
 ${tiktok_api_shop_id}       7494627850020292845
 
@@ -90,6 +92,6 @@ ${TIMESHEET_API}            https://kvpos.com:55010
 ${endpoint_kvpos_oders}     https://pos-order-service-dev.kiotonline.shop
 
 #Facebook Pos
-${fb_pos_bearertoken}       Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6InNCeCJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxMCwiaWF0IjoxNjY5MzQ4NTczLCJleHAiOjE2NzE5NDA1NzMsInByZWZlcnJlZF91c2VybmFtZSI6IkFkbWluIiwicm9sZXMiOlsiVXNlciJdLCJrdnVzZXRmYSI6MCwia3Z3YWl0b3RwIjowLCJrdnNlcyI6IjJiODIzNWJkOGI5YjQ5ZmQ5MDdhYjQ3OTdiN2NmZGI2Iiwia3Z1aWQiOjEwLCJrdmxhbmciOiJ2aS1WTiIsImt2dXR5cGUiOjAsImt2dWxpbWl0IjoiRmFsc2UiLCJrdnVhZG1pbiI6IlRydWUiLCJrdnVhY3QiOiJUcnVlIiwia3Z1bGltaXR0cmFucyI6IkZhbHNlIiwia3Z1c2hvd3N1bSI6IlRydWUiLCJrdmJpZCI6OSwia3ZyaW5kaWQiOjEsImt2cmNvZGUiOiJhbm50MjIiLCJrdnJpZCI6NjYzMDc5LCJrdnVyaWQiOjY2MzA3OSwia3ZyZ2lkIjoxLCJwZXJtcyI6IiJ9.q-sIykctIOcdVTow-QWyKi_1sTMymvI9X4WNn6HwXa9rb4hdXANXlr1zrASrN9v6eMmnOIqB4W4plfCqul7xhSpMye30-AjPRaS2pbAjepJm9rBbVcMAtJe-cZ3_edQd4jaLlOS5zqqEYyHIY5Y4FOkJdC86BSsV8XntKmy5f3Sq1Bmw9Cbc7kSjNACWzMcKutpExFyjwoMLxFUH83Z20N-MRE-yjA019evnNiLNFCVnUlrFRjioICbf1Htvbf8wSnd45bUZLtIILZeuIZ2hhmRU8BuY8EAky0AoT5Nl3rOkGvrJ3WIjqhc9-It0fxlzzC4BRN7UVxrkIO47sS9UCw
+${fb_pos_bearertoken}       Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6InNCeCJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxMCwiaWF0IjoxNjcyMDU0NTUzLCJleHAiOjE2NzQ2NDY1NTMsInByZWZlcnJlZF91c2VybmFtZSI6IkFkbWluIiwicm9sZXMiOlsiVXNlciJdLCJrdnVzZXRmYSI6MCwia3Z3YWl0b3RwIjowLCJrdnNlcyI6Ijg3ODMwYTE1MzE5OTQxM2NiNzA1ZWJmYjQ5MmU3YWU5Iiwia3Z1aWQiOjEwLCJrdmxhbmciOiJ2aS1WTiIsImt2dXR5cGUiOjAsImt2dWxpbWl0IjoiRmFsc2UiLCJrdnVhZG1pbiI6IlRydWUiLCJrdnVhY3QiOiJUcnVlIiwia3Z1bGltaXR0cmFucyI6IkZhbHNlIiwia3Z1c2hvd3N1bSI6IlRydWUiLCJrdmJpZCI6OSwia3ZyaW5kaWQiOjEsImt2cmNvZGUiOiJhbm50MjIiLCJrdnJpZCI6NjYzMDc5LCJrdnVyaWQiOjY2MzA3OSwia3ZyZ2lkIjoxLCJwZXJtcyI6IiJ9.do4i3_92mNMW8bSiuQXLSMegh4hOGPgT81AfJCgI4lHAlxV0wb7DrXEYLfe_WI--Uy76tUzZeeDQBWFKRCkEFgX_log781onhBQbyGCON-bujyvhfQyRGHB12mI3wD7WJLx5Gy8xZaynQSsEa3RU2Yeaaht3Wttn-HN9b8O82qz4E8GuuapNFHwRITApZnNVd0mZQNApAhCkvhtIm-YRkAau12xrLIto_Xi7RGkJwyca8UhcmIF-c2nEGMBqE2yX46PDiHiSAUjXndQhDC_GvRmH543ys1pcoQVOLfuxa9fJ1Mod91eX9LUHK3H3UOhF0wtWNty769vvlw84eMElhQ
 ${fb_pos_retailer_id}       663079
 ${fb_pos_api_endpoint}      https://fb-websocket-api-dev.kiotonline.shop

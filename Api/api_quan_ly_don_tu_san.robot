@@ -13,7 +13,7 @@ Lấy thông tin tại màn hình đối soát theo tên người dùng
     [Arguments]    ${ten_dang_nhap}    ${password}
     ${bearertoken}   Get BearerToken with other user      ${ten_dang_nhap}      ${password}
     ${headers}    create dictionary      Authorization=${bearertoken}       branchid=${BRANCH_ID}    retailer=${RETAILER_NAME}     accept=application/json, text/plain, */*    Content-Length=0
-    create session    ss1     ${API_URL}    headers=${headers}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    create session    ss1     ${API_URL}    headers=${headers}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}    get request     ss1     /retailers/retailsession
     log    ${resp.text}
     Log    ${resp.request.body}
@@ -26,7 +26,7 @@ Tìm kiếm hóa đơn với trạng thái chênh lệch đã thanh toán
     ${path}    set variable     /invoices/omnichannelInvoices?Includes=DeliveryInfoes&%24inlinecount=allpages&SuccessDateFilterType=thisweek&DeliveryStatus=3&ListPrefixChannels=%5B%22HDSPE%22%2C%22HDLZD%22%2C%22HDTTS%22%5D&%24top=15&%24orderby=PurchaseDate+desc&%24filter=(substringof(%27${ma_hoa_don}%27%2CCode)+and+PurchaseDate+eq+%27month%27+and+(Status+eq+3+or+Status+eq+1))
     #get request
     ${headers}    create dictionary      Authorization=${bearertoken}        retailer=${RETAILER_NAME}     accept=application/json    Content-Length=0
-    create session    ss1     ${API_URL}    headers=${headers}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    create session    ss1     ${API_URL}    headers=${headers}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}    Post request     ss1     ${path}      #params=${params}
     log    ${resp.text}
     Log    ${resp.request.body}
@@ -40,7 +40,7 @@ Tìm kiếm hóa đơn với trạng thái chênh lệch chưa thanh toán
     ${path}    set variable     /invoices/omnichannelInvoices?Includes=DeliveryInfoes&%24inlinecount=allpages&SuccessDateFilterType=thisweek&DeliveryStatus=3&CrossCheckDiff=%5B2%5D&ListPrefixChannels=%5B%22HDSPE%22%2C%22HDLZD%22%2C%22HDTTS%22%5D&%24top=15&%24orderby=PurchaseDate+desc&%24filter=(substringof(%27${ma_hoa_don}%27%2CCode)+and+PurchaseDate+eq+%27month%27+and+(Status+eq+3+or+Status+eq+1))
     #get request
     ${headers}    create dictionary      Authorization=${bearertoken}        retailer=${RETAILER_NAME}     accept=application/json    Content-Length=0
-    create session    ss1     ${API_URL}    headers=${headers}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    create session    ss1     ${API_URL}    headers=${headers}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}    Post request     ss1     ${path}      #params=${params}
     log    ${resp.text}
     Log    ${resp.request.body}
@@ -55,7 +55,7 @@ Lấy thông tin đơn hàng tại màn hình đối soát
     ${path}    set variable     /invoices/omnichannelInvoices?Includes=DeliveryInfoes&%24inlinecount=allpages&SuccessDateFilterType=thisweek&DeliveryStatus=3&ListPrefixChannels=%5B%22HDSPE%22%2C%22HDLZD%22%2C%22HDTTS%22%5D&%24top=15&%24orderby=PurchaseDate+desc&%24filter=(substringof(%27${ma_hoa_don}%27%2CCode)+and+PurchaseDate+eq+%27month%27+and+(Status+eq+3+or+Status+eq+1))
         #get request
     ${headers}    create dictionary      Authorization=${bearertoken}        retailer=${RETAILER_NAME}     accept=application/json    Content-Length=0
-    create session    ss1     ${API_URL}    headers=${headers}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    create session    ss1     ${API_URL}    headers=${headers}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}    Post request     ss1     ${path}      #params=${params}
     log    ${resp.text}
     Log    ${resp.request.body}
@@ -80,7 +80,7 @@ Tạo phiếu thu khi thanh toán với đối tác sàn
     Log    ${data}
 #        #post request
     ${headers}    create dictionary      Authorization=${bearertoken}        retailer=${RETAILER_NAME}     accept=application/json    content-type=application/json;charset=utf-8
-    create session    ss1     ${API_URL}    headers=${headers}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    create session    ss1     ${API_URL}    headers=${headers}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}    Post request     ss1     ${path}      data=${data}
     log    ${resp.text}
     Log    ${resp.request.body}

@@ -214,7 +214,7 @@ Post request to create inventory and get resp
     [Arguments]    ${request_payload}
     [Timeout]    3 minutes
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=UTF-8    Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    Zone=${env}
-    Create Session    kiotvietapi    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    kiotvietapi    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    kiotvietapi    /stocktakes    data=${request_payload}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -235,5 +235,5 @@ Delete Inventory code in Inventory Counting List
     ${jsonpath_inventory_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_inventory_code}
     ${get_inventory_count_id}    Get data from API    ${endpoint_phieukiem_list}    ${jsonpath_inventory_id}
     ${endpoint_inventory_del_inventorycode}    StringFormat.Format String    ${endpoint_delete_inventory_code}    ${get_inventory_count_id}    ${input_inventory_code}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Delete Request    lolo    ${endpoint_inventory_del_inventorycode}

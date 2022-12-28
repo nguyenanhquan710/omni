@@ -1,7 +1,7 @@
 *** Variables ***
 ${browser}                  headlesschrome
-${web_url}                  https://autotmdt01.kiotonline.shop:9921/man/#
-${retry}                    5
+${web_url}                  https://autotmdt01.kiotonline.shop:9921/man/#/
+${retry}                    10
 ${retry_interval}           15s
 ${timeout}                  30
 ${max_retries}              3
@@ -10,13 +10,15 @@ ${max_retries}              3
 ${account}                  admin
 ${password}                 123
 
+${shopee_auth_id}           829
+
 ${ban_hang_shopee}          https://banhang.shopee.vn/
 ${shopee_shop}              kiotviet_test2021
 ${shopee_api_endpoint}      https://partner.shopeemobile.com
 ${shopee_api_partner_id}    841312
 ${shopee_api_secret_key}    bd0008a4a86d7d076480ce55ab4a9319493ffb141f150dac5b5b16081d4a5d62
 ${shopee_api_shop_id}       39732564
-${shopee_auth_id}           829
+
 
 #Lazada Shop
 ${lazada_api_endpoint}      https://api.lazada.vn/rest
@@ -45,10 +47,12 @@ ${sendo_api_shop_id}        852139
 #Tiktok Shop
 ${tiktok_shop}              An95 Store
 ${tiktok_auth_id}           831
-${tiktok_app_key}           4i6kpg
+${tiktok_app_key}           4sse9g
+${tiktok_app_secret}        cc8a4ed452ef113fb03955106e90990bd9c22247
 ${tiktok_app_secret}        491abd465c7fcbd353af8e077a5810db764662fd
 ${tiktok_bearer_token}      ROW_5zLfPAAAAAD-FkkvC3Jr9hXMshgcbe_I-IRAl5Ycw6BH-rFKn_dTHWGPWi6iIVRHI08SzD_PwbRrLdk8LAvgE1CaBBCWWMiH5zKCrxzbm2RLbLCfc-bOWA
 ${tiktok_api_shop_id}       7494627850020292845
+${tiktok_auth_id_pos}       7494627850020292845
 
 #Tool
 ${endpoint_shopee_tool}         https://shopee-tool-dev.kiotonline.shop
@@ -66,16 +70,24 @@ ${API_URL}                  https://api-dev.kiotonline.shop/api
 ${CHANNEL_API}              https://omni-channel-api-dev.kiotonline.shop
 ${BRANCH_ID}                2911
 ${LATESTBRANCH}             LatestBranch_384313_140323
-${URL}                      https://api-dev.kiotonline.shop
+${URL}                      https://autotmdt01.kiotonline.shop:9921
 ${USER_ADMIN}               admin
 ${USER_ND}                  admin
 ${USER_PASSWORD}            123
 ${RETAILER_NAME}            autotmdt01
+${SALE_API_URL}             https://autotmdt01.kiotonline.shop:9921/api
+${PROMO_API}                https://kvpos.com:3209/api
+${WARRANTY_API}             https://kvpos.com:53310/api
+${TIMESHEET_API}            https://kvpos.com:55010
 
 #Pos
 ${endpoint_kvpos_oders}     https://pos-order-service-dev.kiotonline.shop
 
 #Facebook Pos
-${fb_pos_bearertoken}       Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6InNCeCJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoyMDkwMiwiaWF0IjoxNjY0MjYyMDg0LCJleHAiOjE2NjY4NTQwODQsInByZWZlcnJlZF91c2VybmFtZSI6ImFkbWluIiwicm9sZXMiOlsiVXNlciJdLCJrdnNlcyI6IjdjYTU3ZWZmZTA0YTQ3ZTVhZTNkN2E5ZDgyM2YzNDJkIiwia3Z1aWQiOjIwOTAyLCJrdnV0eXBlIjowLCJrdnVsaW1pdCI6IkZhbHNlIiwia3Z1YWRtaW4iOiJUcnVlIiwia3Z1YWN0IjoiVHJ1ZSIsImt2dWxpbWl0dHJhbnMiOiJGYWxzZSIsImt2dXNob3dzdW0iOiJUcnVlIiwia3ZiaWQiOjI5MTEsImt2cmluZGlkIjo5LCJrdnJjb2RlIjoiYXV0b3RtZHQwMSIsImt2cmlkIjo2NjcxOTgsImt2dXJpZCI6NjY3MTk4LCJrdnJnaWQiOjEsInBlcm1zIjoiIn0.NIx8xAQhbDCDZfBt6JhHoKJS63_H5ni5x-0vdLw6dP0GJgD1CDtLEqo07Gzs1WRoSdTmB0XyNa3Qiwk8iD0LeYNM5Rpegvxa2QrmELTwIgTk9SEpFSxJveKcmUZiWXAROckO_ykSjSSIchGt9uNP1SgetSd2p1ogk6iPgt6z6sVyeHbbKmulert5liNAoJ-LtGohe4djnMA98ZQw5d6U8Ca-2nUn3fOLh6SynsrF2Ts23J3V-wOwtnp0rt6RwZpdoRCTKeXkAUw7OxQDQnr6TaxvFg4ndrItP-lXFk6CU9kiOEvhLwZE9LZwEFJhibSa3feJIApbLIy3cuCzSCru5Q
-${fb_pos_retailer_id}       667198
-${fb_pos_api_endpoint}      https://fb2.kvpos.com:53123
+${fb_pos_bearertoken}       Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6InNCeCJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxMCwiaWF0IjoxNjcyMDU0NTUzLCJleHAiOjE2NzQ2NDY1NTMsInByZWZlcnJlZF91c2VybmFtZSI6IkFkbWluIiwicm9sZXMiOlsiVXNlciJdLCJrdnVzZXRmYSI6MCwia3Z3YWl0b3RwIjowLCJrdnNlcyI6Ijg3ODMwYTE1MzE5OTQxM2NiNzA1ZWJmYjQ5MmU3YWU5Iiwia3Z1aWQiOjEwLCJrdmxhbmciOiJ2aS1WTiIsImt2dXR5cGUiOjAsImt2dWxpbWl0IjoiRmFsc2UiLCJrdnVhZG1pbiI6IlRydWUiLCJrdnVhY3QiOiJUcnVlIiwia3Z1bGltaXR0cmFucyI6IkZhbHNlIiwia3Z1c2hvd3N1bSI6IlRydWUiLCJrdmJpZCI6OSwia3ZyaW5kaWQiOjEsImt2cmNvZGUiOiJhbm50MjIiLCJrdnJpZCI6NjYzMDc5LCJrdnVyaWQiOjY2MzA3OSwia3ZyZ2lkIjoxLCJwZXJtcyI6IiJ9.do4i3_92mNMW8bSiuQXLSMegh4hOGPgT81AfJCgI4lHAlxV0wb7DrXEYLfe_WI--Uy76tUzZeeDQBWFKRCkEFgX_log781onhBQbyGCON-bujyvhfQyRGHB12mI3wD7WJLx5Gy8xZaynQSsEa3RU2Yeaaht3Wttn-HN9b8O82qz4E8GuuapNFHwRITApZnNVd0mZQNApAhCkvhtIm-YRkAau12xrLIto_Xi7RGkJwyca8UhcmIF-c2nEGMBqE2yX46PDiHiSAUjXndQhDC_GvRmH543ys1pcoQVOLfuxa9fJ1Mod91eX9LUHK3H3UOhF0wtWNty769vvlw84eMElhQ
+${fb_pos_retailer_id}       663079
+${fb_pos_api_endpoint}      https://fb-websocket-api-dev.kiotonline.shop
+#Mobile
+${Retailer}                 autotmdt01
+${retailer_id}              667198
+${Endpoint_mobile}          https://pos-order-service-dev.kiotonline.shop

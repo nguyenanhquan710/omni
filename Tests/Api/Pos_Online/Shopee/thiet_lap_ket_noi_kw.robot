@@ -70,7 +70,7 @@ Kiểm tra hàng hóa đã mapping đúng sản phẩm qua item id
     [Arguments]      ${item_id}     ${ma_hh_kv}
     ${resp}    API GET thông tin hàng hóa trên sàn Shopee     ${shopee_shop}    ${item_id}
     ${check_1}    run keyword and return status     should contain     ${resp.text}    "KvProductSku":"${ma_hh_kv}"
-    run keyword if    '${check_1}'=='False'     run keyword and ignore error      Hủy kết nối giữa hh sàn và Kv nếu có      ${shopee_shop}    ${item_id}
+    run keyword if    '${check_1}'=='False'     run keyword and ignore error      Hủy kết nối giữa hh sàn Shopee và Kv nếu có      ${shopee_shop}    ${item_id}
     ${resp}    API GET thông tin hàng hóa trên sàn Shopee     ${shopee_shop}    ${item_id}
     ${check_2}    run keyword and return status     should contain     ${resp.text}    "KvProductSku":""
     run keyword if    '${check_2}'=='True'    Liên kết hàng hóa sàn và Kv pos bằng item id     ${shopee_shop}      ${item_id}     ${ma_hh_kv}
@@ -83,9 +83,9 @@ Thay đổi tồn cho sản phẩm KV
 
 Thay đổi giá cho sản phẩm KV
     [Arguments]    ${ma_hh_kv}
-    ${gia_ban}     generate random string      5     456789
+    ${gia_ban}     generate random string      2     456789
     update product thr api                                  pro     ${ma_hh_kv}    none     ${gia_ban}      none
-    set test variable     ${ton_kho}       ${ton_kho}
+    set test variable     ${gia_ban}       ${gia_ban}000
 
 Lấy thông tin tồn kho hh KV
      [Arguments]     ${ma_hh_kv}      ${branch_name}=default
@@ -127,15 +127,15 @@ Kiểm tra danh sách hóa đơn lỗi
     should contains                     ${res.text}    @{check_msg}
 
 Kiểm tra bộ lọc hàng hóa Tất cả
-    ${resp1}    Lọc hàng hóa theo trạng thái     ${shopee_shop}    all
+    ${resp1}    Lọc hàng hóa theo trạng thái sàn shopee     ${shopee_shop}    all
     should contain regexp matches in string     ${resp1.text}     "KvProductId":0        KvProductSku":"\\w+"    KvProductSku":""
 
 Kiểm tra bộ lọc hàng hóa Đã liên kết
-    ${resp1}    Lọc hàng hóa theo trạng thái     ${shopee_shop}    true
+    ${resp1}    Lọc hàng hóa theo trạng thái sàn shopee     ${shopee_shop}    true
     should not contain regexp matches in string     ${resp1.text}    KvProductSku":""     "KvProductId":0
 
 Kiểm tra bộ lọc hàng hóa Chưa liên kết
-    ${resp1}    Lọc hàng hóa theo trạng thái     ${shopee_shop}    false
+    ${resp1}    Lọc hàng hóa theo trạng thái sàn shopee    ${shopee_shop}    false
     should not contain regexp matches in string     ${resp1.text}     KvProductSku":"\\w+"
 
 Chờ đến khi đơn hàng ra khỏi danh sách lỗi

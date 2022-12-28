@@ -144,7 +144,7 @@ Kiểm tra đơn hàng trong danh sách lỗi
 
 Kiểm tra danh sách đơn lỗi
     [Arguments]    ${ma_dh_kv}
-    ${response}     Lấy danh sách đơn hàng lỗi
+    ${response}     Lấy danh sách đơn hàng lỗi     ${ma_dh_kv}
     should contain    ${response.text}      ${ma_dh_kv}
 
 Kiểm tra không đồng bộ thành công đơn hàng lỗi
@@ -158,13 +158,14 @@ Log mã hóa đơn
     set test variable    ${${log_ten_ma_hd_kv}}     ${ma_hd_kv}
 
 Kiểm tra hóa đơn trong danh sách lỗi
-    [Arguments]    ${ma_hd_kv}
-    wait until keyword succeeds    ${retry}x     ${retry_interval}     Kiểm tra danh sách hóa đơn lỗi   ${ma_hd_kv}
+    [Arguments]    ${ma_hd_kv}     @{check_msg}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}     Kiểm tra danh sách hóa đơn lỗi   ${ma_hd_kv}    @{check_msg}
 
 Kiểm tra danh sách hóa đơn lỗi
-    [Arguments]    ${ma_hd_kv}
+    [Arguments]    ${ma_hd_kv}     @{check_msg}
     ${response}     Lấy danh sách hóa đơn lỗi   ${ma_hd_kv}
     should contain    ${response.text}      ${ma_hd_kv}
+    should contains    ${response.text}      @{check_msg}
 
 Đồng bộ tất cả 2 hóa đơn bao gồm 1 đơn đã thêm lodate
     [Arguments]    ${ma_hd_kv_1}   ${so_luong_lo_hd_1}   ${ma_hd_kv_2}
