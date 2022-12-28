@@ -106,12 +106,17 @@ Suite Setup        Login qua API
     Kiểm tra hóa đơn trong danh sách lỗi                            ${ma_dh}
     ...                                                             ${ma_hh_KV}: chưa xác định Lô/date để tạo hóa đơn;
     Tạo mã hoá đơn theo mã đơn hàng                                 ${ma_dh}                    hoa_don_2
-    Đồng bộ lại hóa đơn lodate lỗi                                  ${hoa_don_1}                    1
-    Đồng bộ lại hóa đơn lodate lỗi                                  ${hoa_don_2}                    1
+    Đồng bộ tất cả 2 hóa đơn cho đơn đã thêm lodate                 ${hoa_don_1}                ${hoa_don_2}        1
     Chờ đến khi hóa đơn tạo thành công                              ${hoa_don_1}
     Chờ đến khi hóa đơn tạo thành công                              ${hoa_don_2}
-
 *** Keywords ***
+Đồng bộ tất cả 2 hóa đơn cho đơn đã thêm lodate
+    [Arguments]    ${ma_hd_kv_1}     ${ma_hd_kv_2}     ${so_luong_lo_hd_1}
+    ${json_hd_kv_1}     Chọn số lượng lô cho hóa đơn    ${ma_hd_kv_1}   ${so_luong_lo_hd_1}
+    ${json_hd_kv_2}     Chọn số lượng lô cho hóa đơn    ${ma_hd_kv_2}   ${so_luong_lo_hd_1}
+    ${sync_hd_json}     catenate    [${json_hd_kv_2},${json_hd_kv_1}]
+    Đồng bộ lại danh sách hóa đơn lỗi   ${sync_hd_json}
+
 Kiểm tra danh sách hóa đơn lỗi
     [Arguments]    ${ma_hd_kv}    @{check_msg}
     ${response}     Lấy danh sách hóa đơn lỗi   ${ma_hd_kv}
