@@ -13,7 +13,3 @@ ${page_name}            U là trời.
     Thêm kết nối shop theo fanpage id               ${page_id}    ${page_name}
     Kiểm tra thông tin kết nối tại Connect Facbokk Fanpage                      "name":"${page_name}"
     Lấy thông tin Fanpage đã kết nối tại màn hình hội thoại      ${page_id}
-
-hjdjdk
-#    Lấy thông tin kết nối Facebook Fanpage
-    Lấy thông tin Feature Management
