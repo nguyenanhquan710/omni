@@ -12,8 +12,14 @@ Resource      ../../../Api/Mobile/api_don_hang.robot
 *** Keywords ***
 Kiểm tra chi tiết đơn hàng
     [Arguments]     ${ma_don_hang}    ${ten_tab}    @{check_msg}
-    ${resp}    Tìm kiếm đơn hàng theo tab    ${ma_don_hang}    ${ten_tab}
-    should contains    ${resp.text}     @{check_msg}
+    ${fail_retry}    evaluate     ${retry}-1
+    FOR    ${i}    IN RANGE    ${retry}
+        ${resp}    Tìm kiếm đơn hàng theo tab    ${ma_don_hang}    ${ten_tab}
+        ${check}    run keyword and return status     should contains    ${resp.text}     @{check_msg}
+        exit for loop if    ${check}
+        run keyword if    '${check}'=='False'    sleep    ${retry_interval}
+        run keyword if     '${fail_retry}'=='${i}'    FAIL      Sai thông tin đơn
+    END
 
 Chờ đến khi đơn hàng về theo tab
     [Arguments]    ${ma_don_hang}    ${ten_tab}
