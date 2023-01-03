@@ -5,6 +5,8 @@ Resource        ../../../../../Common/Lib/common_keywords.robot
 Resource        ../../../../../Api/api_access.robot
 Resource        ../../../../../Common/Prepare/Hang_hoa/Sources/thietlap.robot
 Resource        ../../../../../Api/api_cpanel_dev_qlkv.robot
+Resource        ../../../../../Api/Mobile/api_dang_nhap.robot
+
 *** Variables ***
 *** Keywords ***
 Set bearer token cho testcase mobile
@@ -27,3 +29,41 @@ Phân quyền user với quyền xem danh sách + tạo hóa đơn và đặt h�
     [Arguments]     ${ten_nguoi_dung}     ${BranchId}     ${quyen_dat_hang}     ${quyen_hoa_don}
     ${dict}    Create Dictionary      Invoice_Create=${quyen_hoa_don}     Invoice_Read=${quyen_hoa_don}      Order_Create=${quyen_dat_hang}      Order_Read=${quyen_dat_hang}
     Phân quyền cho người dùng         ${ten_nguoi_dung}      ${dict}     ${BranchId}
+
+Đăng nhập bằng tài khoản nhân viên
+    [Arguments]     ${input_username}     ${input_password}
+    ${bearertoken}          Get BearerToken with other user     ${input_username}     ${input_password}
+    set test variable        ${bearertoken}     ${bearertoken}
+
+Đổi chi nhánh trên app
+    ${resp1}      API Đổi chi nhánh from app       Chi nhánh A
+    ${bearertoken}    set variable     Bearer ${resp1.json()['BearerToken']}
+    set test variable        ${bearertoken}     ${bearertoken}
+
+Kiểm tra quyền hiển thị đơn hàng ở chi nhánh có quyền xem danh sách + tạo hóa đơn và đặt hàng
+    ${resp1}       Get Currentsession user from app
+    ${tao_HĐ}      Get Data From Response Json         ${resp1.json()}     $..Invoice_Create
+    Should be equal as strings       ${tao_HĐ}                     True
+    ${xem_danh_sach_HĐ}      Get Data From Response Json         ${resp1.json()}       $..Invoice_Read
+    Should be equal as strings       ${xem_danh_sach_HĐ}          True
+    ${tao_ĐH}      Get Data From Response Json         ${resp1.json()}      $..Order_Create
+    Should be equal as strings       ${tao_ĐH}                     True
+    ${xem_danh_sach_ĐH}      Get Data From Response Json         ${resp1.json()}       $..Order_Read
+    Should be equal as strings       ${xem_danh_sach_ĐH}          True
+
+Kiểm tra quyền hiển thị đơn hàng ở chi nhánh không có quyền xem danh sách + tạo hóa đơn và đặt hàng
+    ${resp1}       Get Currentsession user from app
+    Should Not Contain          ${resp1.text}             "Invoice_Create"
+    Should Not Contain            ${resp1.text}           "Invoice_Read"
+    Should Not Contain            ${resp1.text}           "Order_Create"
+    Should Not Contain           ${resp1.text}            "Order_Read"
+
+
+
+
+
+
+
+
+
+
