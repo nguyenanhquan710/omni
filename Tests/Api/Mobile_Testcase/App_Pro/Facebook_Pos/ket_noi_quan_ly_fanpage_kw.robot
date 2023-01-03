@@ -7,15 +7,16 @@ Resource        ../../../../../Api/api_cpanel_dev_qlkv.robot
 *** Variables ***
 *** Keywords ***
 Thêm nhiều kết nối Fanpage Facebook
-    [Arguments]    @{fanpage_id_list}
+    [Arguments]    ${fanpage_id_list}    ${fanpage_name_list}    ${access_token_list}
+    ${lenght}    get length     ${fanpage_id_list}
     ${log}    create list
-    FOR    ${i}    IN    @{fanpage_id_list}
-        ${resp}    ${x1}    run keyword and ignore error     Thêm kết nối shop theo fanpage id    ${i}
+    FOR    ${i}    IN RANGE    ${lenght}
+        ${resp}    ${x1}    run keyword and ignore error     Thêm kết nối shop theo fanpage id    ${fanpage_id_list}[${i}]     ${fanpage_name_list}[${i}]     access_token=${access_token_list}[${i}]
+#        sleep    10s
         append to list    ${log}      ${resp}
         append to list    ${log}      ${x1}
     END
     log    ${log}
-
 
 Kiểm tra thông tin kết nối tại Connect Facbook Fanpage
     [Arguments]    @{check_msg}
