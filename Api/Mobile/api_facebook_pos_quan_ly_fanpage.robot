@@ -17,7 +17,7 @@ Lấy thông tin Fanpage đã kết nối tại màn hình hội thoại
 
 Thêm kết nối shop theo fanpage id
     [Documentation]    Mỗi lần cần kết nối lại fb cần đổi lại access token facebook trong config
-    [Arguments]     ${page_id}    ${page_name}    ${retailerid}=${RETAILER_ID}
+    [Arguments]     ${page_id}    ${page_name}=${EMPTY}    ${retailerid}=${RETAILER_ID}
     ${data}    set variable    [{"access_token":"${fb_extended_token}","PageInfo":{"id":"${page_id}","link":"https://www.facebook.com/${page_id}","name":"${page_name}"},"pageid":"${page_id}","retailerid":${retailerid}}]
     log     ${data}
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearertoken}     Accept=application/json    Content-Type=application/json
