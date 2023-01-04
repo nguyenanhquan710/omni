@@ -1,5 +1,4 @@
 *** Settings ***
-*** Settings ***
 Library             JSONLibrary
 Library             RequestsLibrary
 Library             String
@@ -34,6 +33,23 @@ Lấy thông tin Feature Management
     ${headers}    Create Dictionary            cookie=${cookie}
     Create Session    session1    ${endpoint_cpanel_dev}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    Get request    session1    /api/setting/${retailer_id}/feature?retailer_id=${retailer_id}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]     ${response}
+
+Thay đổi ngày hết hạn gói sàn TMĐT
+    [Arguments]       ${expired_date}    ${retailer_id}=${retailer_id}
+    ${resp}    Lấy thông tin Feature Management
+    ${resp}    Update Value To Json     ${resp.json()}          //input[@id='OmniChannelExpiredDate11']        ${expired_date}
+    ${resp}    convert to string    ${resp}
+    ${resp}    replace string     ${resp}    '    "
+    log     ${resp}
+    ${body}    set variable    	 {"RetailerId":${retailer_id},"Settings":${resp},"RetailerCode":"${retailer}","IsMyKiotExist":false}
+    Log    ${body}
+    ${retailer_id}    set variable     ${RetailerId}
+    ${headers}    Create Dictionary            cookie=${cookie}    content-type=application/json;charset=UTF-8
+    Create Session    session1    ${endpoint_cpanel_dev}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    Post request    session1    /api/setting/${retailer_id}/feature?retailer_id=${retailer_id}     data=${body}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]     ${response}

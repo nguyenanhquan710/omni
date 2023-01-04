@@ -109,6 +109,7 @@ Suite Setup        Login qua API
     Đồng bộ tất cả 2 hóa đơn cho đơn đã thêm lodate                 ${hoa_don_1}                ${hoa_don_2}        1
     Chờ đến khi hóa đơn tạo thành công                              ${hoa_don_1}
     Chờ đến khi hóa đơn tạo thành công                              ${hoa_don_2}
+
 *** Keywords ***
 Đồng bộ tất cả 2 hóa đơn cho đơn đã thêm lodate
     [Arguments]    ${ma_hd_kv_1}     ${ma_hd_kv_2}     ${so_luong_lo_hd_1}
