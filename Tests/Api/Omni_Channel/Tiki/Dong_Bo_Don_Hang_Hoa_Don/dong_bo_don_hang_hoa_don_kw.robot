@@ -134,3 +134,9 @@ Kiểm tra thông tin đơn hàng
     should be equal as strings      ${resp.json()['DeliveryDetail']['Receiver']}                    ${ten_kh}
     should be equal as strings      ${resp.json()['DeliveryDetail']['Address']}                     ${dia_chi}
     should be equal as strings      ${resp.json()['DeliveryDetail']['ContactNumber']}               ${dien_thoai}
+
+Tạo sản phẩm trên KV để xoá hàng hoá
+    run keyword and ignore error       Xoá hàng hoá KV qua API      sp1vsnAutoShopee
+    Tạo hàng hoá KV trên trang Danh mục qua API     sp1vsnAutoShopee    Shopee sản phẩm này để xoá    auto_test    20000          10000           999
+    set test variable     ${ten_sp_KV_cho_tc_xoa_hh}            Shopee sản phẩm này để xoá
+    set test variable     ${ma_hang_sp_KV_cho_tc_xoa_hh}        sp1vsnAutoShopee
