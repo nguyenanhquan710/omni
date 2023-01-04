@@ -1493,7 +1493,7 @@ Bật đồng bộ giá
     ...     Content-Type=application/json     Accept=text/plain, */*
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
     log     ${new_json}
-    create session    API   ${API_URL}  verify=True   timeout=${timeout}     max_retries=${max_retries}
+    create session    API   ${CHANNEL_API_V2}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response}
 
@@ -1518,7 +1518,7 @@ Tắt đồng bộ giá
     ...     Content-Type=application/json      Accept=text/plain, */*
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
     log     ${new_json}
-    create session    API   ${CHANNEL_API}  verify=True   timeout=${timeout}     max_retries=${max_retries}
+    create session    API   ${CHANNEL_API_V2}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response.text}
 
@@ -1549,7 +1549,7 @@ Bật đồng bộ tồn
     ...     Content-Type=application/json     Accept=text/plain, */*
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
     log     ${new_json}
-    create session    API   ${CHANNEL_API}  verify=True   timeout=${timeout}     max_retries=${max_retries}
+    create session    API   ${CHANNEL_API_V2}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response}
 
@@ -1574,7 +1574,7 @@ Tắt đồng bộ tồn
     ...     Content-Type=application/json     Accept=text/plain, */*
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
     log     ${new_json}
-    create session    API   ${CHANNEL_API}  verify=True   timeout=${timeout}     max_retries=${max_retries}
+    create session    API   ${CHANNEL_API_V2}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response}
 
@@ -1606,7 +1606,7 @@ Bật/Tắt đồng bộ đơn hàng
     ...     Content-Type=application/json     Accept=application/json, text/plain, */*
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
     log     ${new_json}
-    create session    API   ${CHANNEL_API}  verify=True   timeout=${timeout}     max_retries=${max_retries}
+    create session    API   ${CHANNEL_API_V2}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response}
 
@@ -1630,7 +1630,7 @@ Tùy chỉnh đồng bộ mapping hàng hóa
     ...     Content-Type=application/json     Accept=text/plain, */*
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
     log     ${new_json}
-    create session    API   ${CHANNEL_API}  verify=True   timeout=${timeout}     max_retries=${max_retries}
+    create session    API   ${CHANNEL_API_V2}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${san_tmdt}     convert to lower case     ${san_tmdt}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response}
@@ -1655,7 +1655,7 @@ Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi
     ...     Content-Type=application/json     accept=text/plain, */*
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
     log     ${new_json}
-    create session    API   ${CHANNEL_API}  verify=True   timeout=${timeout}     max_retries=${max_retries}
+    create session    API   ${CHANNEL_API_V2}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${san_tmdt}     convert to lower case     ${san_tmdt}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
 

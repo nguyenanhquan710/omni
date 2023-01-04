@@ -58,7 +58,8 @@ ${tiktok_api_shop_id}       7494627850020292845
 #Api
 ${XTEAM_TOOL_URL}           https://xteam-internal-tools.kiotonline.com
 ${API_URL}                  https://testz14.kiotviet.vn/api     #https://api-man.kiotviet.vn/api
-${CHANNEL_API}              https://testz14.kiotviet.vn/api   #https://api-man.kiotviet.vn/api
+${CHANNEL_API}              https://omni.kiotapi.com
+${CHANNEL_API_v2}           https://omni.kiotapi.com
 ${BRANCH_ID}                1240903
 ${LATESTBRANCH}             LatestBranch_1139555_1310980
 ${URL}                      https://testz14.kiotviet.vn

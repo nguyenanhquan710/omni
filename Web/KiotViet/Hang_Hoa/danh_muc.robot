@@ -264,7 +264,7 @@ Chọn bảng giá để xuất file
     wait until element is not visible     ${button_xac_nhan_bang_gia}
 
 Popup Xử lý thiết lập, Import, xuất file, thanh toán
-    wait until element is not visible      ${loading_import_export}
+    wait until element is not visible      ${loading_import_export}     30s
     ${text}     get text    ${content_import_export}
     [Return]    ${text}
 
