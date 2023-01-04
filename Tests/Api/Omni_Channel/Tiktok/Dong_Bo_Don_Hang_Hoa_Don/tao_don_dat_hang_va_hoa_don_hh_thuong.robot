@@ -17,20 +17,24 @@ Suite Setup  Login qua API
 @{ma_sp_kv_2_lodate}            AUTOorderlodateTIKTOK
 @{ten_sp_kv_2_lodate}           AUTOorderlodateTIKTOK
 
+${ma_sp_kv_nkd}                 ma_sp_kv_ngung_kinh_doanh
+${ten_sp_kv_nkd}                sản phẩm test đơn hh ngừng kinh doanh
+
 *** Test Cases ***
 [Tiktok] Đồng bộ đơn hàng có chứa hàng hóa ngừng kinh doanh
      [Tags]    KOL-17279    order    tiktok    api   system   dev
+     Kiểm tra hàng hóa KV đã được tạo                           ${ma_sp_kv_nkd}     ${ten_sp_kv_nkd}
      Tạo sản phẩm trên KV để xoá hàng hoá
-     Mapping hàng hóa trên sàn                                  ${tiktok_shop}       ${ma_Sku_sp_san[0]}    sp1vsnAutoTiktok
-     Ngừng kinh doanh hàng hóa                                  sp1vsnAutoTiktok
-     Tạo đơn đặt hàng tiktok                                    ${ma_Sku_sp_san}     ${tiktok_shop}
+     Mapping hàng hóa trên sàn                                  ${tiktok_shop}      ${ma_Sku_sp_san[0]}    ${ma_sp_kv_nkd}
+     Ngừng kinh doanh hàng hóa                                  ${ma_sp_kv_nkd}
+     Tạo đơn đặt hàng tiktok                                    ${ma_sp_kv_nkd}     ${tiktok_shop}
      Chờ đến khi đơn hàng tạo thành công                        ${ma_dh_kv}
 
 [Tiktok] Đồng bộ đơn hàng có chứa hàng hóa không bán trực tiếp
      [Tags]      KOL-17280    order    tiktok    api   system   dev
-     Tạo sản phẩm trên KV để xoá hàng hoá
-     Mapping hàng hóa trên sàn                                  ${tiktok_shop}       ${ma_Sku_sp_san[0]}    sp1vsnAutoTiktok
-     Update product thr API                                     pro                  sp1vsnAutoTiktok       none  none   none      ban_truc_tiep=false
+     Kiểm tra hàng hóa KV đã được tạo                           ${ma_sp_kv_nkd}     ${ten_sp_kv_nkd}
+     Mapping hàng hóa trên sàn                                  ${tiktok_shop}       ${ma_Sku_sp_san[0]}    ${ma_sp_kv_nkd}
+     Update product thr API                                     pro                  ${ma_sp_kv_nkd}       none  none   none      ban_truc_tiep=false
      Tạo đơn đặt hàng tiktok                                    ${ma_Sku_sp_san}     ${tiktok_shop}
      Chờ đến khi đơn hàng tạo thành công                        ${ma_dh_kv}
 

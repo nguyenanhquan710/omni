@@ -11,12 +11,14 @@ Suite Setup        Login qua API
 @{list_ma_hang_KV_1}                        ATtikicreateODERcase1
 @{thanh_tien_1}                             12000
 
+${ma_sp_kv_nkd}                             ma_sp_kv_ngung_kinh_doanh
+${ten_sp_kv_nkd}                            sản phẩm test đơn hh ngừng kinh doanh
 *** Test Cases ***
 [Tiki] Đồng bộ đơn hàng có chứa hàng hóa ngừng kinh doanh
     [Tags]    KOL-17269    order    tiki    api   system   dev
-    Tạo sản phẩm trên KV để xoá hàng hoá
-    Mapping hàng hóa trên sàn                                       ${list_SKU_sp_tren_san_1[0]}          sp1vsnAutoTiki
-    Ngừng kinh doanh hàng hóa                                       sp1vsnAutoTiki
+    Kiểm tra hàng hóa KV đã được tạo                                ${ma_sp_kv_nkd}                       ${ten_sp_kv_nkd}
+    Mapping hàng hóa trên sàn                                       ${list_SKU_sp_tren_san_1[0]}          ${ma_sp_kv_nkd}
+    Ngừng kinh doanh hàng hóa                                       ${ma_sp_kv_nkd}
     Lấy item id của sản phẩm                                        ${list_SKU_sp_tren_san_1[0]}
     Tạo đơn đặt hàng trên sàn tiki                                  ${tiki_shop}       ${list_SKU_sp_tren_san_1}       ${list_ten_sp_tren_san_1}
                                                                     ...    ${list_gia_sp_1}                            ${list_so_luong_sp_1}
@@ -24,9 +26,9 @@ Suite Setup        Login qua API
 
 [Tiki] Đồng bộ đơn hàng có chứa hàng hóa không bán trực tiếp
     [Tags]      KOL-17270    order    tiktok    api   system   dev
-    Tạo sản phẩm trên KV để xoá hàng hoá
-    Mapping hàng hóa trên sàn                                       ${list_SKU_sp_tren_san_1[0]}          sp1vsnAutoTiki
-    Update product thr API                                          pro                                   sp1vsnAutoTiki       none  none   none      ban_truc_tiep=false
+    Kiểm tra hàng hóa KV đã được tạo                                ${ma_sp_kv_nkd}                       ${ten_sp_kv_nkd}
+    Mapping hàng hóa trên sàn                                       ${list_SKU_sp_tren_san_1[0]}          ${ma_sp_kv_nkd}
+    Update product thr API                                          pro                                   ${ma_sp_kv_nkd}       none  none   none      ban_truc_tiep=false
     Lấy item id của sản phẩm                                        ${list_SKU_sp_tren_san_1[0]}
     Tạo đơn đặt hàng trên sàn tiki                                  ${tiki_shop}                          ${list_SKU_sp_tren_san_1}                   ${list_ten_sp_tren_san_1}
                                                                     ...    ${list_gia_sp_1}               ${list_so_luong_sp_1}
