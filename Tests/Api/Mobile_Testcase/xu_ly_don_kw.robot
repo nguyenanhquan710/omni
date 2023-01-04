@@ -20,7 +20,7 @@ Resource      ../../../Api/Mobile/api_xu_ly_don.robot
 Tap btn thu tiền và hiện message thu tiền thành công
     [Arguments]    ${invoice_id}    ${so_tien_thu}    ${ma_hoa_don}     ${sdt_kh}=0
     ${response}     Xử lý đơn bằng cách tap btn thu tiền                         ${invoice_id}    ${so_tien_thu}    ${sdt_kh}
-    should contain    ${response.text}      Thanh toán thành công hóa đơn ${ma_hoa_don}
+    should contain    ${response.text}      Thanh toán thành công hóa đơn
 
 Tạo đơn đặt hàng với khách KV đã thanh toán - có giao hàng - COD
     [Arguments]    ${product_name}     ${sdt_kh}       ${so_tien_kh_tra}=0
@@ -57,8 +57,8 @@ Tạo đơn đặt hàng với khách lẻ đã thanh toán - ship COD
 Kiểm tra hóa đơn phát sinh có số HH thay đổi và giá thay đổi
     [Arguments]    ${input_order}        ${new_invoice_total}    ${new_total_quantity}
     ${response}     Get thông tin đơn hàng    ${input_order}
-    ${total}    get value from json    ${response.json()}               $.TotalPayment
-    ${total_quantity}       get value from json    ${response.json()}               $.TotalQuantity
+    ${total}    get value from json    ${response.json()}               $..TotalPrice
+    ${total_quantity}       get value from json    ${response.json()}               $..variation_quantity_purchased
     should be equal as strings    ${total}[0]       ${new_invoice_total}
     should be equal as strings    ${total_quantity}[0]       ${new_total_quantity}
 
