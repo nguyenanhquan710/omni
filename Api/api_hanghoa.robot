@@ -216,3 +216,20 @@ create hh lodate incl 2 unit
     ${date}=    Get Current Date
     ${hsd}=    Add Time To Date    ${date}    300 days
     import Lot for prd    ${get_product_id}    ${sum_soluong}    ${tenlo}    ${hsd}    ${gianhap}    ${get_user_id}
+
+Get danh sách hàng hóa lỗi
+    ${headers}       Create Dictionary    Authorization=${bearertoken}   Content-type=application/json  Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    accept=application/json
+    Create Session     alias     ${CHANNEL_API}     headers=${headers}
+    ${response}      Get Request    alias      /omnichannel/getProductSyncError?channelIds=${channel_id}&top=20&skip=0&channelType=&ErrorType=&ProductSearchTerm=
+    Log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
+Đồng bộ lại hàng hóa lỗi
+    ${body}     Catenate     {"Type":3,"Orders":[],"Invoices":[]}
+    ${headers}     Create Dictionary     Authorization=${bearertoken}   Content-type=application/json  Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    accept=application/json
+    Create Session    alias     ${CHANNEL_API}     headers=${headers}
+    ${response}    Post Request    alias    /omnichannel/reSyncChannelError    data=${body}
+    Log     ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+

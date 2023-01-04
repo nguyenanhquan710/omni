@@ -93,3 +93,4 @@ ${fb_pos_api_endpoint}      https://fb-websocket-api-dev.kiotonline.shop
 ${Retailer}                 autotmdt01
 ${retailer_id}              667198
 ${Endpoint_mobile}          https://pos-order-service-dev.kiotonline.shop
+${API_URL_MOBILE}           https://mobile-api-dev.kiotonline.shop

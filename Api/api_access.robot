@@ -533,7 +533,7 @@ Lấy thông tin phân quyền người dùng
 
 Phân quyền cho người dùng
     [Documentation]     &{dict}    Là dict gồm trường cần upadte và giá trị update
-    [Arguments]    ${ten_ng_dung}    ${dict}
+    [Arguments]    ${ten_ng_dung}    ${dict}      ${BranchId}=${BRANCH_ID}
     ### lấy thông tin phân quyền
     log    ${dict}
     ${key_update}     get dictionary keys    ${dict}
