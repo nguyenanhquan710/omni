@@ -16,9 +16,9 @@ param (
 	[Parameter(Mandatory=$true)][string]$project_key
 )
 
-if($jobName -eq "LOG-Lazada-Success-Rate"){
+if("LOG-Lazada-Success-Rate" -eq "LOG-Lazada-Success-Rate"){
     Write-Host "Log"
-    Return
+    Exit
 }
 
 Write-Host "RUN TAG: "$tag
