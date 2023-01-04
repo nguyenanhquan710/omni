@@ -12,6 +12,14 @@ Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 @{list_don_gia_san_pham}                            90000
 
 *** Keywords ***
+Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết
+    [Documentation]     Cho phép check case trùng SKU và ko trùng SKU
+    [Arguments]    ${sku_sp_san}    ${ma_hh_KV}
+    ${resp}    API GET Thông Tin Hàng Hóa Trên Sàn Lazada           ${lazada_shop}        ${sku_sp_san}
+    ${check}    run keyword and return status      should contain              ${resp.text}         KvProductSku":"${ma_hh_kv}"
+    run keyword if     	'${check}' == 'False'     run keyword and ignore error     Xóa Mapping HH Lazada Bằng Sản Phẩm Trên Sàn      ${lazada_shop}    ${sku_sp_san}
+    run keyword if     	'${check}' == 'False'     API Mapping Hàng Hóa Trên Sàn Với Sản Phẩm KV Sàn Lazada     ${sku_sp_san}    ${ma_hh_KV}
+
 Login qua API
     Get BearerToken as suite variable    admin
     Lấy access token của sàn      lazada
