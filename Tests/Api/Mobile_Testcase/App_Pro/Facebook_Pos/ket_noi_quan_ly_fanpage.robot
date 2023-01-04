@@ -28,6 +28,13 @@ Check gian hàng có HĐ face + Omni bằng tài khoản user
      Đổi chi nhánh trên app
      Kiểm tra quyền hiển thị đơn hàng ở chi nhánh không có quyền xem danh sách + tạo hóa đơn và đặt hàng
 
+Check gian hàng HĐ face còn hạn + HĐ Omni hết hạn + username = user có quyền Xem + Tạo ĐH/HĐ trên 1 chi nhánh các chi nhánh còn lại không có quyền
+     [Tags]     KOL-15893    smoke    mobile-api    pro    dev    live
+     #Thay đổi ngày hết hạn gói sàn TMĐT      01/01/2023
+     ${resp1}      Lấy thông tin hợp đồng sàn TMĐT và Facebook
+     Kiểm tra gian hàng hết hạn gói sàn TMĐT
+     Kiểm tra gian hàng còn hạn gói Facebook
+
 
 
 

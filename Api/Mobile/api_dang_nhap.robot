@@ -45,3 +45,13 @@ Get Currentsession user from app
     log    ${resp1.status_code}
     should be equal as strings     ${resp1.status_code}    200
     [Return]     ${resp1}
+
+Lấy thông tin hợp đồng sàn TMĐT và Facebook
+    ${header}    Create Dictionary    Authorization=${bearertoken}    content-type=application/json; charset=utf-8       retailer=${RETAILER_NAME}
+    Create Session    lolo      ${API_URL_MOBILE}
+    ${resp1}=    Get Request    lolo     /setting/posonline     headers=${header}
+    Log    ${resp1.json()}
+    Log    ${resp1.text}
+    log    ${resp1.status_code}
+    should be equal as strings     ${resp1.status_code}    200
+    [Return]     ${resp1}

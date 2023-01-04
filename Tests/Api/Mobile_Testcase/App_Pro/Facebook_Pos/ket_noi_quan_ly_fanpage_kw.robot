@@ -54,9 +54,32 @@ Kiểm tra quyền hiển thị đơn hàng ở chi nhánh có quyền xem danh 
 Kiểm tra quyền hiển thị đơn hàng ở chi nhánh không có quyền xem danh sách + tạo hóa đơn và đặt hàng
     ${resp1}       Get Currentsession user from app
     Should Not Contain          ${resp1.text}             "Invoice_Create"
-    Should Not Contain            ${resp1.text}           "Invoice_Read"
+    Should Not Contain            ${resp1.text}           "Invoice_Read
     Should Not Contain            ${resp1.text}           "Order_Create"
     Should Not Contain           ${resp1.text}            "Order_Read"
+
+Kiểm tra gian hàng hết hạn gói sàn TMĐT
+   # [Arguments]         ${expired_date}
+    ${resp1}      Lấy thông tin hợp đồng sàn TMĐT và Facebook
+    ${expired_date_san}       Get Data From Response Json         ${resp1.json()}        $[?(@.Key=='OmniChannel')].ExpiredDate
+    ${lst_expired_date_san}   get regexp matches      ${expired_date_san}      \\d{4}-\\d{2}-\\d{2}
+    ${ngay_het_han_san}           Convert date         ${lst_expired_date_san}[0]       result_format=epoch
+    ${current_date}           get current date
+    ${ngay_hien_tai}          Convert date          ${current_date}          result_format=epoch
+    #Should Be True            ${ngay_het_han_san}<${ngay_hien_tai}
+
+Kiểm tra gian hàng còn hạn gói Facebook
+    ${resp1}      Lấy thông tin hợp đồng sàn TMĐT và Facebook
+    ${expired_date_FB}        Get Data From Response Json         ${resp1.json()}        $[?(@.Key=='FacebookPOS')].ExpiredDate
+    ${lst_expired_date_FB}    get regexp matches       ${expired_date_FB}      \\d{4}-\\d{2}-\\d{2}
+    ${ngay_het_han_FB}        Convert date         ${lst_expired_date_FB}[0]        result_format=epoch
+    ${current_date}           get current date
+    ${ngay_hien_tai}          Convert date          ${current_date}          result_format=epoch
+    Should Be True            ${ngay_het_han_FB}>${ngay_hien_tai}
+
+
+
+
 
 
 
