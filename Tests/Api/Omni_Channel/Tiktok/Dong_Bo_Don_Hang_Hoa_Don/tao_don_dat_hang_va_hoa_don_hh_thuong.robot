@@ -18,11 +18,19 @@ Suite Setup  Login qua API
 @{ten_sp_kv_2_lodate}           AUTOorderlodateTIKTOK
 
 *** Test Cases ***
-[Tiki] Đồng bộ đơn hàng có chứa hàng hóa ngừng kinh doanh
-     [Tags]    KOL-16948    order    tiki    api   system   dev
+[Tiktok] Đồng bộ đơn hàng có chứa hàng hóa ngừng kinh doanh
+     [Tags]    KOL-17279    order    tiktok    api   system   dev
      Tạo sản phẩm trên KV để xoá hàng hoá
      Mapping hàng hóa trên sàn                                  ${tiktok_shop}       ${ma_Sku_sp_san[0]}    sp1vsnAutoTiktok
      Ngừng kinh doanh hàng hóa                                  sp1vsnAutoTiktok
+     Tạo đơn đặt hàng tiktok                                    ${ma_Sku_sp_san}     ${tiktok_shop}
+     Chờ đến khi đơn hàng tạo thành công                        ${ma_dh_kv}
+
+[Tiktok] Đồng bộ đơn hàng có chứa hàng hóa không bán trực tiếp
+     [Tags]      KOL-17280    order    tiktok    api   system   dev
+     Tạo sản phẩm trên KV để xoá hàng hoá
+     Mapping hàng hóa trên sàn                                  ${tiktok_shop}       ${ma_Sku_sp_san[0]}    sp1vsnAutoTiktok
+     Update product thr API                                     pro                  sp1vsnAutoTiktok       none  none   none      ban_truc_tiep=false
      Tạo đơn đặt hàng tiktok                                    ${ma_Sku_sp_san}     ${tiktok_shop}
      Chờ đến khi đơn hàng tạo thành công                        ${ma_dh_kv}
 

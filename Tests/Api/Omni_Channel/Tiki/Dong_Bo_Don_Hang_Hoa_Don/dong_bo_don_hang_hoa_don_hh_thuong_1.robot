@@ -13,13 +13,23 @@ Suite Setup        Login qua API
 
 *** Test Cases ***
 [Tiki] Đồng bộ đơn hàng có chứa hàng hóa ngừng kinh doanh
-    [Tags]    KOL-16948    order    tiki    api   system   dev
+    [Tags]    KOL-17269    order    tiki    api   system   dev
     Tạo sản phẩm trên KV để xoá hàng hoá
     Mapping hàng hóa trên sàn                                       ${list_SKU_sp_tren_san_1[0]}          sp1vsnAutoTiki
     Ngừng kinh doanh hàng hóa                                       sp1vsnAutoTiki
     Lấy item id của sản phẩm                                        ${list_SKU_sp_tren_san_1[0]}
     Tạo đơn đặt hàng trên sàn tiki                                  ${tiki_shop}       ${list_SKU_sp_tren_san_1}       ${list_ten_sp_tren_san_1}
-                                                                    ...    ${list_gia_sp_1}                 ${list_so_luong_sp_1}
+                                                                    ...    ${list_gia_sp_1}                            ${list_so_luong_sp_1}
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
+
+[Tiki] Đồng bộ đơn hàng có chứa hàng hóa không bán trực tiếp
+    [Tags]      KOL-17270    order    tiktok    api   system   dev
+    Tạo sản phẩm trên KV để xoá hàng hoá
+    Mapping hàng hóa trên sàn                                       ${list_SKU_sp_tren_san_1[0]}          sp1vsnAutoTiki
+    Update product thr API                                          pro                                   sp1vsnAutoTiki       none  none   none      ban_truc_tiep=false
+    Lấy item id của sản phẩm                                        ${list_SKU_sp_tren_san_1[0]}
+    Tạo đơn đặt hàng trên sàn tiki                                  ${tiki_shop}                          ${list_SKU_sp_tren_san_1}                   ${list_ten_sp_tren_san_1}
+                                                                    ...    ${list_gia_sp_1}               ${list_so_luong_sp_1}
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
 
 [Tiki] Tạo đơn đặt hàng trên KV trạng thái processing
