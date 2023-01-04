@@ -18,7 +18,7 @@ Kết nối từ màn hội thoại - Gian chưa có kết nối nào và kết 
     [Tags]     KOL-16228    smoke    mobile-api    pro    dev
     [Setup]     run keyword and ignore error        Xóa Kết Nối Facebook Fanpage Bằng Fanpage Id        ${page_id_1}
     Thêm kết nối shop theo fanpage id               ${page_id_1}    ${page_name}
-    Kiểm tra thông tin kết nối tại Connect Facbook Fanpage                      "name":"${page_name}"
+    Kiểm tra thông tin kết nối tại Connect Facebook Fanpage                      "name":"${page_name}"
     Lấy thông tin Fanpage đã kết nối tại màn hình hội thoại      ${page_id_1}
 
 Kết nối từ màn Thêm kết nối - Kết nối quá số lượng Blockunit cho phép
@@ -27,7 +27,7 @@ Kết nối từ màn Thêm kết nối - Kết nối quá số lượng Blockun
     Xóa Tất Cả Các Kết Nối Facebook Fanpage
     run keyword and ignore error    Thay đổi tính năng Block Unit trong quản lý fanpage     1
     Thêm nhiều kết nối Fanpage Facebook     ${fanpage_id_list}     ${fanpage_name_list}    ${access_token_list}
-    Kiểm tra thông tin kết nối tại Connect Facbook Fanpage                      "name":"${fanpage_name_list}[0]"    "name":"${fanpage_name_list}[1]"
+    Kiểm tra thông tin kết nối tại Connect Facebook Fanpage                      "name":"${fanpage_name_list}[0]"    "name":"${fanpage_name_list}[1]"
     ...     "name":"${fanpage_name_list}[2]"    "name":"${fanpage_name_list}[3]"    "name":"${fanpage_name_list}[4]"
 
 

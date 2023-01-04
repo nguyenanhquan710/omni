@@ -18,7 +18,7 @@ Thêm nhiều kết nối Fanpage Facebook
     END
     log    ${log}
 
-Kiểm tra thông tin kết nối tại Connect Facbook Fanpage
+Kiểm tra thông tin kết nối tại Connect Facebook Fanpage
     [Arguments]    @{check_msg}
     ${resp}     Lấy Thông Tin Kết Nối Facebook Fanpage
     should contains    ${resp.text}     @{check_msg}
