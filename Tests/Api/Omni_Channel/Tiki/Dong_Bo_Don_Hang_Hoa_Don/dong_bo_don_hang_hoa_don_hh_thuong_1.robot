@@ -12,6 +12,16 @@ Suite Setup        Login qua API
 @{thanh_tien_1}                             12000
 
 *** Test Cases ***
+[Tiki] Đồng bộ đơn hàng có chứa hàng hóa ngừng kinh doanh
+    [Tags]    KOL-16948    order    tiki    api   system   dev
+    Tạo sản phẩm trên KV để xoá hàng hoá
+    Mapping hàng hóa trên sàn                                       ${list_SKU_sp_tren_san_1[0]}          sp1vsnAutoTiki
+    Ngừng kinh doanh hàng hóa                                       sp1vsnAutoTiki
+    Lấy item id của sản phẩm                                        ${list_SKU_sp_tren_san_1[0]}
+    Tạo đơn đặt hàng trên sàn tiki                                  ${tiki_shop}       ${list_SKU_sp_tren_san_1}       ${list_ten_sp_tren_san_1}
+                                                                    ...    ${list_gia_sp_1}                 ${list_so_luong_sp_1}
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
+
 [Tiki] Tạo đơn đặt hàng trên KV trạng thái processing
     [Documentation]     NOTE: yêu cầu sản phẩm trên sàn có liên kết với hàng hoá trên KV
     [Tags]     KOL-7750    order    tiki    api   system   smoke   dev

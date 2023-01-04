@@ -18,6 +18,14 @@ Suite Setup  Login qua API
 @{ten_sp_kv_2_lodate}           AUTOorderlodateTIKTOK
 
 *** Test Cases ***
+[Tiki] Đồng bộ đơn hàng có chứa hàng hóa ngừng kinh doanh
+     [Tags]    KOL-16948    order    tiki    api   system   dev
+     Tạo sản phẩm trên KV để xoá hàng hoá
+     Mapping hàng hóa trên sàn                                  ${tiktok_shop}       ${ma_Sku_sp_san[0]}    sp1vsnAutoTiktok
+     Ngừng kinh doanh hàng hóa                                  sp1vsnAutoTiktok
+     Tạo đơn đặt hàng tiktok                                    ${ma_Sku_sp_san}     ${tiktok_shop}
+     Chờ đến khi đơn hàng tạo thành công                        ${ma_dh_kv}
+
 [Tiktok] Check đồng bộ đặt hàng với trạng thái UNPAID
      [Tags]    KOL-7711    tiktok   smoke   dev   system   api   order
      Kiểm tra hàng hóa KV đã được tạo                           ${ma_sp_kv[0]}       ${ten_sp_kv[0]}
@@ -302,3 +310,9 @@ Kiểm tra danh sách đơn hàng lỗi
     [Arguments]    ${ma_dh_kv}
     ${response}     Lấy danh sách đơn hàng lỗi    ${ma_dh_kv}
     should contain    ${response.text}      ${ma_dh_kv}
+
+Tạo sản phẩm trên KV để xoá hàng hoá
+    run keyword and ignore error       Xoá hàng hoá KV qua API      sp1vsnAutoTiktok
+    Tạo hàng hoá KV trên trang Danh mục qua API     sp1vsnAutoTiktok    Tiktok sản phẩm này để xoá    auto_test    20000          10000           999
+    set test variable     ${ten_sp_KV_cho_tc_xoa_hh}            Tiktok sản phẩm này để xoá
+    set test variable     ${ma_hang_sp_KV_cho_tc_xoa_hh}        sp1vsnAutoTiktok
