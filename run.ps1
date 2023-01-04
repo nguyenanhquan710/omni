@@ -18,7 +18,7 @@ param (
 
 if($jobName -eq "LOG-Lazada-Success-Rate"){
     Write-Host "Log"
-    Break Script
+    Return
 }
 
 Write-Host "RUN TAG: "$tag
