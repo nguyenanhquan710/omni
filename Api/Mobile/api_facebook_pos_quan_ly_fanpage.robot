@@ -17,12 +17,12 @@ Lấy thông tin Fanpage đã kết nối tại màn hình hội thoại
 
 Thêm kết nối shop theo fanpage id
     [Documentation]    Mỗi lần cần kết nối lại fb cần đổi lại access token facebook trong config
-    [Arguments]     ${page_id}    ${page_name}    ${retailerid}=${RETAILER_ID}
-    ${data}    set variable    [{"access_token":"${fb_extended_token}","PageInfo":{"id":"${page_id}","link":"https://www.facebook.com/${page_id}","name":"${page_name}"},"pageid":"${page_id}","retailerid":${retailerid}}]
+    [Arguments]     ${page_id}    ${page_name}    ${retailerid}=${RETAILER_ID}    ${access_token}=${fb_extended_token}
+    ${data}    set variable    [{"access_token":"${access_token}","PageInfo":{"id":"${page_id}","link":"https://www.facebook.com/${page_id}","name":"${page_name}"},"pageid":"${page_id}","retailerid":${retailerid}}]
     log     ${data}
     ${headers}    Create Dictionary    Retailer=${Retailer}    Authorization=${bearertoken}     Accept=application/json    Content-Type=application/json
     Create Session    session1    ${fb_pos_api_endpoint}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
-    ${response}    Post request    session1    /installapp?pageid=102336728901336&retailerid=667198    data=${data}
+    ${response}    Post request    session1    /installapp?pageid=${page_id}&retailerid=${retailerid}    data=${data}
     log    ${response.text}
     should contain    ${response.text}     "status":"success"
     Should Be Equal As Strings    ${response.status_code}    200
