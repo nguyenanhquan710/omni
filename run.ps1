@@ -42,6 +42,7 @@ Rename-Item -Path $report/$jobName/$jobNumber/output_new.xml -Newname $report/$j
 if($jobName -eq "LOG-Lazada-Success-Rate"){
     Write-Host "Log 1"
     New-Item  $report/$jobName/$jobNumber/output.json
+    Set-Content $report/$jobName/$jobNumber/output.json '{"TOTAL":0,"PASS":0,"SKIP":0,"FAIL":0}'
     Exit
 }
 
