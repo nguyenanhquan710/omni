@@ -33,7 +33,7 @@ $html_report_file =  $report_file.Substring($index,$length)
 
 if($jobName -eq "LOG-Lazada-Success-Rate"){
     Write-Host "Log 1"
-    New-Item  $report/jobName/$jobNumber/output.json
+    New-Item  $report/$jobName/$jobNumber/output.json
     Exit
 }
 
