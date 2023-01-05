@@ -30,7 +30,7 @@ Kết nối từ màn Thêm kết nối - Kết nối quá số lượng Blockun
     [Tags]     KOL-16228    smoke    mobile-api    pro    dev    live
     [Setup]     run keyword and ignore error        Xóa Kết Nối Facebook Fanpage Bằng Fanpage Id        ${page_id_1}
     Thêm kết nối shop theo fanpage id               ${page_id_1}    ${page_name}
-    Kiểm tra thông tin kết nối tại Connect Facbokk Fanpage                      "name":"${page_name}"
+    Kiểm Tra Thông Tin Kết Nối Tại Connect Facebook Fanpage                     "name":"${page_name}"
     Lấy thông tin Fanpage đã kết nối tại màn hình hội thoại      ${page_id_1}
 
 Check gian hàng có HĐ face + Omni bằng tài khoản user
