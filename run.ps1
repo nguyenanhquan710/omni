@@ -31,6 +31,12 @@ $index = $report_file.LastIndexOf("/") + 1
 $length = $report_file.Length-$index
 $html_report_file =  $report_file.Substring($index,$length)
 
+if($jobName -eq "LOG-Lazada-Success-Rate"){
+    Write-Host "Log 1"
+    New-Item  $report+"/"+$jobName+"/"+$jobNumber+"/output.json"
+    Exit
+}
+
 ${command1} = "pabot --processes "+$thread_num+" -d "+ $report+"/"+$jobName+"/"+$jobNumber+" -r "+$html_report_file+" --variable env:"+$store+$includeTags+" --variable retry:"+$retry+" --variable retry_interval:"+$retry_interval+" Tests/"
 Write-Host $command1
 Invoke-Expression -Command $command1
@@ -63,10 +69,7 @@ if($jobName -eq "AT-System-Test-Live"){
     Invoke-Expression -Command $verifyShopee
 }
 
-if($jobName -eq "LOG-Lazada-Success-Rate"){
-    Write-Host "Log 1"
-    Exit
-}
+
 
 if($xray_importer -eq "true"){
     if($execution_id -eq "new"){
