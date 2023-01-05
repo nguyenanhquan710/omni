@@ -23,6 +23,7 @@ ${ten_sp_kv_nkd}                            sản phẩm test đơn hh ngừng k
     Tạo đơn đặt hàng trên sàn tiki                                  ${tiki_shop}       ${list_SKU_sp_tren_san_1}       ${list_ten_sp_tren_san_1}
                                                                     ...    ${list_gia_sp_1}                            ${list_so_luong_sp_1}
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
+    [Teardown]  Xoá hàng hoá KV qua API                             ${ma_sp_kv_nkd}
 
 [Tiki] Đồng bộ đơn hàng có chứa hàng hóa không bán trực tiếp
     [Tags]      KOL-17270    order    tiktok    api   system   dev
@@ -33,6 +34,7 @@ ${ten_sp_kv_nkd}                            sản phẩm test đơn hh ngừng k
     Tạo đơn đặt hàng trên sàn tiki                                  ${tiki_shop}                          ${list_SKU_sp_tren_san_1}                   ${list_ten_sp_tren_san_1}
                                                                     ...    ${list_gia_sp_1}               ${list_so_luong_sp_1}
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
+    [Teardown]  Xoá hàng hoá KV qua API                             ${ma_sp_kv_nkd}
 
 [Tiki] Tạo đơn đặt hàng trên KV trạng thái processing
     [Documentation]     NOTE: yêu cầu sản phẩm trên sàn có liên kết với hàng hoá trên KV
