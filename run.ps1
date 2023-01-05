@@ -70,8 +70,6 @@ if($jobName -eq "AT-System-Test-Live"){
     Invoke-Expression -Command $verifyShopee
 }
 
-
-
 if($xray_importer -eq "true"){
     if($execution_id -eq "new"){
         ${command5} = "java -DprojectKey="+$project_key + $testPlanParam +" -Dfile="+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml -jar xray_importer.jar"
