@@ -148,7 +148,7 @@ Get list product infor thr API
     Return From Keyword    ${list_product_infor}
 
 Update product thr API
-    [Arguments]     ${loai_hh}   ${ma_hh}  ${ma_hh_up}   ${gia_ban}      ${ton_kho}    ${branch_name}=default       ${ban_truc_tiep}=true
+    [Arguments]     ${loai_hh}   ${ma_hh}  ${ma_hh_up}   ${gia_ban}      ${ton_kho}    ${branch_name}=default     ${ban_truc_tiep}=true
     ${branchid_new}     run keyword if     '${branch_name}'!='default'     get branchid by branchname     ${branch_name}
     run keyword if     '${branchid_new}'=='0'    fail     Chi nhánh '${branch_name}' chưa được tạo trên gian hàng ${RETAILER_NAME}
     ${branchid}    set variable if      '${branchid_new}'!='None'    ${branchid_new}     ${BRANCH_ID}

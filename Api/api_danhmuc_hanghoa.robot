@@ -29,6 +29,18 @@ ${endpoint_ngung_kd}    /products/{0}/activeproduct
 ${endpoint_onhandbybranch}    /products/{0}/onhandbybranch?kvuniqueparam=2020    #product id
 
 *** Keywords ***
+Bật/Tắt Ngừng kinh doanh hàng hóa
+    [Documentation]    Nếu ngừng KD hh thì đặt biến ${ngung_kinh_doanh_stt}=true, Ngược lại cho phép hh KD đặt ${ngung_kinh_doanh_stt}=false
+    [Arguments]     ${ma_hang_hoa}     ${ngung_kinh_doanh_stt}=true
+    ${product_id}     get product id       ${ma_hang_hoa}
+    ${body}    catenate    {"productId":${product_id},"CompareCode":"${ma_hang_hoa}","IsActive":${ngung_kinh_doanh_stt},"Branches":[]}
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8     retailer=${RETAILER_NAME}      accept=application/json
+    Create Session    lolo    ${API_URL}       verify=True      timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Post Request    lolo     /products/${product_id}/activeproduct    data=${body}    headers=${headers}
+    Log    ${resp1.request.body}
+    Log    ${resp1.json()}
+    log    ${resp1.status_code}
+    Should Be Equal As Strings    ${resp1.status_code}    200
 
 Lấy thông tin liên kết kênh bán tại danh mục hàng hóa
     [Arguments]     ${ma_hh_kv}

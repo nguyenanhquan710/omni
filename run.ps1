@@ -16,11 +16,6 @@ param (
 	[Parameter(Mandatory=$true)][string]$project_key
 )
 
-if("LOG-Lazada-Success-Rate" -eq "LOG-Lazada-Success-Rate"){
-    Write-Host "Log"
-    Exit
-}
-
 Write-Host "RUN TAG: "$tag
 Write-Host "----------------------------"
 
@@ -35,6 +30,12 @@ $includeTags += " --include " + $tags
 $index = $report_file.LastIndexOf("/") + 1
 $length = $report_file.Length-$index
 $html_report_file =  $report_file.Substring($index,$length)
+
+if($jobName -eq "LOG-Lazada-Success-Rate"){
+    Write-Host "Log 1"
+    New-Item  $report/jobName/$jobNumber/output.json
+    Exit
+}
 
 ${command1} = "pabot --processes "+$thread_num+" -d "+ $report+"/"+$jobName+"/"+$jobNumber+" -r "+$html_report_file+" --variable env:"+$store+$includeTags+" --variable retry:"+$retry+" --variable retry_interval:"+$retry_interval+" Tests/"
 Write-Host $command1
@@ -67,6 +68,8 @@ if($jobName -eq "AT-System-Test-Live"){
     Write-Host $verifyShopee
     Invoke-Expression -Command $verifyShopee
 }
+
+
 
 if($xray_importer -eq "true"){
     if($execution_id -eq "new"){
