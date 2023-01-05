@@ -65,6 +65,7 @@ if($jobName -eq "AT-System-Test-Live"){
 
 if($jobName -eq "LOG-Lazada-Success-Rate"){
     Write-Host "Log 1"
+    Exit
 }
 
 if($xray_importer -eq "true"){
