@@ -102,3 +102,4 @@ ${Endpoint_mobile}          https://pos-order-service-dev.kiotonline.shop
 
 @{fanpage_id_list}           102336728901336            205023670352648     103499714808323         171891621602866     111037168466134
 @{fanpage_name_list}         U là trời.                 Tracy 90            Thời trang công sở      Page zozobin        Page này dùng để test thôi nhé
+${API_URL_MOBILE}           https://mobile-api-dev.kiotonline.shop

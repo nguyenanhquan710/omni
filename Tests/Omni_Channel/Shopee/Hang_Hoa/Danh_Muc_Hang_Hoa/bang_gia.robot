@@ -161,6 +161,10 @@ Check case sửa giá trị bảng giá
     [Teardown]     run keywords    xoá người dùng    userTestA    AND    xoá người dùng    userTestB
     ...     AND    close all browsers    AND    remove file    C:\\auto_download\\${file_name}
 
+Dummy
+    [Tags]    dummy
+    log       dummy
+
 *** Keywords ***
 Cài đặt quyền người dùng ở chi nhánh
     [Arguments]    ${ten_nguoi_dung}    ${ten_chi_nhanh}

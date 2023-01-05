@@ -16,11 +16,6 @@ param (
 	[Parameter(Mandatory=$true)][string]$project_key
 )
 
-if("LOG-Lazada-Success-Rate" -eq "LOG-Lazada-Success-Rate"){
-    Write-Host "Log"
-    Exit
-}
-
 Write-Host "RUN TAG: "$tag
 Write-Host "----------------------------"
 
@@ -66,6 +61,10 @@ if($jobName -eq "AT-System-Test-Live"){
     ${verifyShopee} = "java -jar shopee_import_verification.jar"
     Write-Host $verifyShopee
     Invoke-Expression -Command $verifyShopee
+}
+
+if($jobName -eq "LOG-Lazada-Success-Rate"){
+    Write-Host "Log 1"
 }
 
 if($xray_importer -eq "true"){
