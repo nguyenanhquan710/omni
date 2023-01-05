@@ -29,7 +29,7 @@ ${ten_sp_kv_nkd}                            sản phẩm test đơn hh ngừng k
     [Tags]      KOL-17270    order    tiktok    api   system   dev
     Kiểm tra hàng hóa KV đã được tạo                                ${ma_sp_kv_nkd}                       ${ten_sp_kv_nkd}
     Mapping hàng hóa trên sàn                                       ${list_SKU_sp_tren_san_1[0]}          ${ma_sp_kv_nkd}
-    Update product thr API                                          pro                                   ${ma_sp_kv_nkd}       none  none   none      ban_truc_tiep=false
+    Cập nhật hàng hóa theo API                                      pro                                   ${ma_sp_kv_nkd}       none  none   none      ban_truc_tiep=false
     Lấy item id của sản phẩm                                        ${list_SKU_sp_tren_san_1[0]}
     Tạo đơn đặt hàng trên sàn tiki                                  ${tiki_shop}                          ${list_SKU_sp_tren_san_1}                   ${list_ten_sp_tren_san_1}
                                                                     ...    ${list_gia_sp_1}               ${list_so_luong_sp_1}
