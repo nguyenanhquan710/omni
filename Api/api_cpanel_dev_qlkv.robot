@@ -24,6 +24,7 @@ Thay đổi tính năng Block Unit trong quản lý fanpage
     Create Session    session1    ${endpoint_cpanel_dev}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    Post request    session1    /api/setting/${retailer_id}/feature?retailer_id=${retailer_id}     data=${body}
     log    ${response.text}
+    should contain     ${response.text}    Save Success
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]     ${response}
 
