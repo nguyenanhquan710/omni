@@ -5,10 +5,7 @@ Test Setup          Set bearer token cho testcase mobile
 *** Variables ***
 ${page_id_1}                    102336728901336
 ${page_name}                    U là trời.
-@{fanpage_id_list}              102336728901336            205023670352648     103499714808323         171891621602866     111037168466134
-@{fanpage_name_list}            U là trời.                 Tracy 90            Thời trang công sở      Page zozobin        Page này dùng để test thôi nhé
 ${ten_ng_dung}                  Annt
-${page_name}                    U là trời.
 *** Test Cases ***
 Kết nối từ màn hội thoại - Gian chưa có kết nối nào và kết nối 1 page từ màn hội thoại
     [Tags]     KOL-16228    smoke    mobile-api    pro    dev
@@ -22,9 +19,9 @@ Kết nối từ màn Thêm kết nối - Kết nối quá số lượng Blockun
     [Tags]        KOL-16233    smoke    mobile-api    pro    dev
     Xóa Tất Cả Các Kết Nối Facebook Fanpage
     run keyword and ignore error    Thay đổi tính năng Block Unit trong quản lý fanpage     1
-    Thêm nhiều kết nối Fanpage Facebook     ${fanpage_id_list}     ${fanpage_name_list}    ${access_token_list}
-    Kiểm tra thông tin kết nối tại Connect Facebook Fanpage                      "name":"${fanpage_name_list}[0]"    "name":"${fanpage_name_list}[1]"
-    ...     "name":"${fanpage_name_list}[2]"    "name":"${fanpage_name_list}[3]"    "name":"${fanpage_name_list}[4]"
+    Thêm nhiều kết nối Fanpage Facebook     ${fanpage_id_fb_pos_list}     ${fanpage_name_fb_pos_list}    ${access_token_fb_pos_list}
+    Kiểm tra thông tin kết nối tại Connect Facebook Fanpage                      "name":"${fanpage_name_fb_pos_list}[0]"    "name":"${fanpage_name_fb_pos_list}[1]"
+    ...     "name":"${fanpage_name_fb_pos_list}[2]"    "name":"${fanpage_name_fb_pos_list}[3]"    "name":"${fanpage_name_fb_pos_list}[4]"
 
 [Kết nối từ màn hội thoại] Gian chưa có kết nối nào và kết nối 1 page từ màn hội thoại
     [Tags]     KOL-16228    smoke    mobile-api    pro    dev    live
