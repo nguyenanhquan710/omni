@@ -53,6 +53,10 @@ if($rerun -eq "true"){
     Invoke-Expression -Command $command3
 }
 
+${command4} = "java -Dstore="+$store +" -Denvironment="+$env +" -Dreport=https://automation02.kiotonline.shop/report/"+$jobName+"/"+$jobNumber+"/"+$html_report_file+".html -Djobname="+$jenkinsJobName+" -jar xteam_utilities.jar "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml "+$report+"/"+$jobName+"/"+$jobNumber+"/output.json"
+Write-Host $command4
+Invoke-Expression -Command $command4
+
 if($jobName -eq "AT-System-Test-Live"){
     ${verifyShopee} = "java -jar shopee_import_verification.jar"
     Write-Host $verifyShopee
@@ -63,10 +67,6 @@ if($jobName -eq "LOG-Lazada-Success-Rate"){
     Write-Host "Log 1"
     Exit
 }
-
-${command4} = "java -Dstore="+$store +" -Denvironment="+$env +" -Dreport=https://automation02.kiotonline.shop/report/"+$jobName+"/"+$jobNumber+"/"+$html_report_file+".html -Djobname="+$jenkinsJobName+" -jar xteam_utilities.jar "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml "+$report+"/"+$jobName+"/"+$jobNumber+"/output.json"
-Write-Host $command4
-Invoke-Expression -Command $command4
 
 if($xray_importer -eq "true"){
     if($execution_id -eq "new"){
