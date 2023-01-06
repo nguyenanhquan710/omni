@@ -37,7 +37,8 @@ Check case KV đã tồn tại mã hàng trùng SKU sp trong đơn. Hàng hóa c
     Tạo list biến đầu vào cho đơn hàng               list_so_luong_san_pham      1
     Tạo list biến đầu vào cho đơn hàng               list_gia_san_pham           20000
     Tạo đơn đặt hàng trên sàn shopee                 ${shopee_shop}     ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
-    Kiểm tra đơn hàng trong danh sách lỗi            ${ma_dh_kv}
+    Lấy thông tin hàng hóa trên Shopee               ${shopee_shop}     ${Sku_sp_san_1}
+    Kiểm tra đơn hàng trong danh sách lỗi            ${ma_dh_kv}        Hàng hóa ${ten_hh_san} - Item variation name (${item_id_hh_san}) chưa liên kết với hàng hóa nào trên KiotViet;
 
 Check case đơn chứa hàng thường Không có SKU chưa liên kết +quantity =2
    # [Tags]   KOL-17291  shopee   smoke   system   live    dev  api    order
@@ -50,6 +51,7 @@ Check case đơn chứa hàng thường Không có SKU chưa liên kết +quanti
     Tạo list biến đầu vào cho đơn hàng               list_so_luong_san_pham      1
     Tạo list biến đầu vào cho đơn hàng               list_gia_san_pham           20000
 
+
 *** Keywords ***
 Login qua API
     Get BearerToken as suite variable    admin
@@ -58,8 +60,8 @@ Login qua API
     set suite variable    ${channel_id}     ${channel_id}
 
 Tạo đơn đặt hàng trên sàn shopee
-    [Arguments]    ${input_shop_shopee}     ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}     #${giam_gia}=0
-    ${info}    create order Shopee     ${input_shop_shopee}  ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}     # ${giam_gia}
+    [Arguments]    ${input_shop_shopee}     ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}
+    ${info}    create order Shopee     ${input_shop_shopee}  ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}
     ${get_ma_dh_shopee}     get from dictionary    ${info}     ma_dh_shopee
     ${item_id}              get from dictionary    ${info}     item_id
     ${ma_dh_kv}   Catenate    DHSPE_${get_ma_dh_shopee}
@@ -95,25 +97,27 @@ Lấy thông tin hàng hóa trên Shopee
     [Arguments]      ${shopee_shop}    ${sku_hh_san}
     ${resp}         API GET thông tin hàng hóa trên sàn Shopee     ${shopee_shop}    ${sku_hh_san}
     ${ten_hh_san}   get value from json     ${resp.json()}     $.Data..ItemName
-    set test variable     ${ten_hh_san}     ${ten_hh_san}
+    set test variable     ${ten_hh_san}     ${ten_hh_san}[0]
     ${gia_hh_san}   get value from json     ${resp.json()}     $.Data..Price
-    set test variable     ${gia_hh_san}     ${gia_hh_san}
+    set test variable     ${gia_hh_san}     ${gia_hh_san}[0]
     ${ton_hh_san}   get value from json     ${resp.json()}     $.Data..OnHand
-    set test variable     ${ton_hh_san}     ${ton_hh_san}
+    set test variable     ${ton_hh_san}     ${ton_hh_san}[0]
+    ${item_id_hh_san}      get value from json     ${resp.json()}     $.Data..ItemId
+    set test variable     ${item_id_hh_san}        ${item_id_hh_san}[0]
 
 Kiểm tra thông tin hàng tạo tự động đúng thông tin với hàng trên shopee
     [Arguments]      ${shopee_shop}    ${sku_hh_san}     ${ma_hh_kv}     ${branch_name}=default
-    Lấy thông tin hàng hóa trên Shopee    ${shopee_shop}    ${sku_hh_san}
-    ${resp}    Get product kv Info thr API     ${ma_hh_kv}    ${branch_name}
-    ${ten_hang_kv}    get value from json    ${resp.json()}     $..Data[?(@.Code=="${ma_hh_kv}")].FullName
-    set variable if       ${ten_hang_kv}     ${ten_hang_kv}[0]    0
-    should be equal as strings         ${ten_hang_kv}       ${ten_hh_san}
-    ${ton_kho_kv}     get value from json    ${resp.json()}     $..Data[?(@.Code=="${ma_hh_kv}")].OnHand
-    set variable if      ${ton_kho_kv}      ${ton_kho_kv}[0]     0
-    should be equal as strings         ${ton_kho_kv}        ${ton_hh_san}
-    ${gia_sp_kv}      get value from json    ${resp.json()}     $..Data[?(@.Code=="${ma_hh_kv}")].BasePrice
-    set variable if      ${gia_sp_kv}       ${gia_sp_kv}[0]     0
-    should be equal as strings         ${gia_sp_kv}         ${gia_hh_san}
+    Lấy thông tin hàng hóa trên Shopee         ${shopee_shop}       ${sku_hh_san}
+    ${resp}    Get product kv Info thr API     ${ma_hh_kv}          ${branch_name}
+    ${ten_hang_kv}    get value from json      ${resp.json()}       $..Data[?(@.Code=="${ma_hh_kv}")].FullName
+    ${ten_hang_kv}    set variable if          ${ten_hang_kv}       ${ten_hang_kv}[0]    0
+    should be equal as strings                 ${ten_hang_kv}       ${ten_hh_san}
+    ${ton_kho_kv}     get value from json      ${resp.json()}       $..Data[?(@.Code=="${ma_hh_kv}")].OnHand
+    ${ton_kho_kv}     set variable if          ${ton_kho_kv}        ${ton_kho_kv}[0]     0
+    should be equal as strings                 ${ton_kho_kv}        ${ton_hh_san}
+    ${gia_sp_kv}      get value from json      ${resp.json()}       $..Data[?(@.Code=="${ma_hh_kv}")].BasePrice
+    ${gia_sp_kv}      set variable if          ${gia_sp_kv}         ${gia_sp_kv}[0]     0
+    should be equal as strings                 ${gia_sp_kv}         ${gia_hh_san}
 
 Kiểm tra và xóa mapping hàng hóa
     [Arguments]    ${sku_sp_san}
@@ -123,13 +127,13 @@ Kiểm tra và xóa mapping hàng hóa
 
 Kiểm tra đơn hàng trong danh sách lỗi
     [Arguments]    ${ma_dh_kv}     @{check_msg}
-    wait until keyword succeeds    ${retry}x     ${retry_interval}     Kiểm tra danh sách đơn lỗi   ${ma_dh_kv}       @{check_msg}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}     Kiểm tra danh sách đơn lỗi    ${ma_dh_kv}       @{check_msg}
 
 Kiểm tra danh sách đơn lỗi
     [Arguments]     ${ma_dh_kv}     @{check_msg}
-    ${response}     ${response.text}     Lấy danh sách đơn hàng lỗi
-    should contain       ${ma_dh_kv}
-    should contains      ${response.text}           @{check_msg}
+    ${response}          Lấy danh sách đơn hàng lỗi
+    should contain       ${response.text}           ${ma_dh_kv}
+    should contain       ${response.text}           @{check_msg}
 
 
 
