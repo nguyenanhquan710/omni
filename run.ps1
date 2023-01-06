@@ -39,6 +39,13 @@ get-content -Raw -Encoding utf8 $report/$jobName/$jobNumber/output.xml | % {$_ -
 Remove-Item $report/$jobName/$jobNumber/output.xml
 Rename-Item -Path $report/$jobName/$jobNumber/output_new.xml -Newname $report/$jobName/$jobNumber/output.xml
 
+if($jobName -eq "LOG-Lazada-Success-Rate"){
+    Write-Host "Log 1"
+    New-Item  $report/$jobName/$jobNumber/output.json
+    Set-Content $report/$jobName/$jobNumber/output.json '{"TOTAL":0,"PASS":0,"SKIP":0,"FAIL":0}'
+    Exit
+}
+
 if($rerun -eq "true"){
     ${command2} = "pabot --processes "+$thread_num+" -d " +$report+"/"+$jobName+"/"+$jobNumber+" --rerunfailed "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml --output rerun.xml --variable env:"+$store+" --variable retry:"+$retry+" --variable retry_interval:"+$retry_interval+" Tests/"
     Write-Host $command2
@@ -61,10 +68,6 @@ if($jobName -eq "AT-System-Test-Live"){
     ${verifyShopee} = "java -jar shopee_import_verification.jar"
     Write-Host $verifyShopee
     Invoke-Expression -Command $verifyShopee
-}
-
-if($jobName -eq "LOG-Lazada-Success-Rate"){
-    Write-Host "Log 1"
 }
 
 if($xray_importer -eq "true"){

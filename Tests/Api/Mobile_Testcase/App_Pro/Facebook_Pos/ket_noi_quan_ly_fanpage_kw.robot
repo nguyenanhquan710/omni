@@ -9,12 +9,24 @@ Resource        ../../../../../Api/Mobile/api_dang_nhap.robot
 
 *** Variables ***
 *** Keywords ***
+Thêm nhiều kết nối Fanpage Facebook
+    [Arguments]    ${fanpage_id_list}    ${fanpage_name_list}    ${access_token_list}
+    ${lenght}    get length     ${fanpage_id_list}
+    ${log}    create list
+    FOR    ${i}    IN RANGE    ${lenght}
+        ${resp}    ${x1}    run keyword and ignore error     Thêm kết nối shop theo fanpage id    ${fanpage_id_list}[${i}]     ${fanpage_name_list}[${i}]     access_token=${access_token_list}[${i}]
+#        sleep    10s
+        append to list    ${log}      ${resp}
+        append to list    ${log}      ${x1}
+    END
+    log    ${log}
+
 Set bearer token cho testcase mobile
     ${bearertoken}    ${resp.cookies}    get bearertoken from api      admin
     set test variable      ${bearertoken}     ${bearertoken}
     set test variable      ${resp.cookies}     ${resp.cookies}
 
-Kiểm tra thông tin kết nối tại Connect Facbokk Fanpage
+Kiểm tra thông tin kết nối tại Connect Facebook Fanpage
     [Arguments]    @{check_msg}
     ${resp}     Lấy Thông Tin Kết Nối Facebook Fanpage
     should contains    ${resp.text}     @{check_msg}
@@ -76,17 +88,3 @@ Kiểm tra gian hàng còn hạn gói Facebook
     ${current_date}           get current date
     ${ngay_hien_tai}          Convert date          ${current_date}          result_format=epoch
     Should Be True            ${ngay_het_han_FB}>${ngay_hien_tai}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
