@@ -51,6 +51,7 @@ Check case đơn chứa hàng thường Không có SKU chưa liên kết +quanti
     Tạo list biến đầu vào cho đơn hàng               list_so_luong_san_pham      1
     Tạo list biến đầu vào cho đơn hàng               list_gia_san_pham           20000
 
+
 *** Keywords ***
 Login qua API
     Get BearerToken as suite variable    admin
@@ -59,8 +60,8 @@ Login qua API
     set suite variable    ${channel_id}     ${channel_id}
 
 Tạo đơn đặt hàng trên sàn shopee
-    [Arguments]    ${input_shop_shopee}     ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}     #${giam_gia}=0
-    ${info}    create order Shopee     ${input_shop_shopee}  ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}     # ${giam_gia}
+    [Arguments]    ${input_shop_shopee}     ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}
+    ${info}    create order Shopee     ${input_shop_shopee}  ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}
     ${get_ma_dh_shopee}     get from dictionary    ${info}     ma_dh_shopee
     ${item_id}              get from dictionary    ${info}     item_id
     ${ma_dh_kv}   Catenate    DHSPE_${get_ma_dh_shopee}
