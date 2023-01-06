@@ -5,7 +5,7 @@ Suite Setup        Login qua API
 
 *** Variables ***
 ${ma_sp_kv}                 AUTOhanghoadongboloi
-${sp_shopee_1}              AUTOPriceSync1
+${sp_shopee_1}              A8110
 
 *** Test Cases ***
 [Shopee] Hàng hóa đồng bộ thành công mất khỏi danh sách đồng bộ lỗi

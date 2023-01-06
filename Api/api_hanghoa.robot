@@ -9,6 +9,28 @@ Resource          api_danhmuc_hanghoa.robot
 ${endpoint_addproduct}    /products/addmany
 
 *** Keywords ***
+Lấy Master Product Id cho hàng hóa phân loại
+    [Arguments]     ${search_key}     ${branchid}=${BRANCH_ID}
+    ${path}    set variable     /branchs/${branchid}/masterproducts?format=json&Includes=ProductAttributes&ForSummaryRow=true&CategoryId=0&AttributeFilter=%5B%5D&ProductKey=${search_key}&ProductTypes=&IsImei=2&IsFormulas=2&AllowSale=&IsBatchExpireControl=2&ShelvesIds=&TrademarkIds=&StockoutDate=alltime&supplierIds=&take=15&skip=0&page=1&pageSize=15&filter%5Blogic%5D=and
+    ${headers}    Create Dictionary    branchid=${branchid}       retailer=${RETAILER_NAME}           Authorization=${bearertoken}    content-type=application/json; charset=utf-8    accept=application/json
+    Create Session    session1    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    Get request    session1    ${path}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    ${master_product_id}     set variable     ${response.json()['Data'][1]['ProductId']}
+    [Return]     ${master_product_id}
+
+Tìm kiếm hàng hóa phân loại trên KV qua Api
+    [Arguments]     ${search_key}    ${branchid}=${BRANCH_ID}
+    ${master_product_id}    Lấy Master Product Id cho hàng hóa phân loại    ${search_key}    ${branchid}
+    ${path}    set variable     /branchs/9${branchid}/masterproducts?format=json&Includes=ProductAttributes&MasterProductId=${master_product_id}&CategoryId=0&AttributeFilter=%5B%5D&ProductKey=testtongiashopee&ProductTypes=&IsImei=2&IsFormulas=2&AllowSale=&IsBatchExpireControl=2&ShelvesIds=&TrademarkIds=&StockoutDate=alltime&supplierIds=&take=15&skip=0&page=1&pageSize=15&filter%5Blogic%5D=and
+    ${headers}    Create Dictionary    branchid=${BRANCH_ID}       retailer=${RETAILER_NAME}           Authorization=${bearertoken}    content-type=application/json; charset=utf-8    accept=application/json
+    Create Session    session1    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    get request    session1    ${path}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]      ${response}
+
 Create basic product thr API
     ${product_group_name}      Set Variable      Đồ ăn vặt
     ${cat_id}    Hanghoa.Get category ID    ${product_group_name}

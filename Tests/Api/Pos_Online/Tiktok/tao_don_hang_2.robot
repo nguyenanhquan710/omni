@@ -25,21 +25,18 @@ ${suite_documentation}     TIKTOK     Doc link: https://citigo.atlassian.net/wik
 [Tiktok] Check hủy đơn chọn lý do hủy là Hết Hàng
     [Documentation]     1. Tạo đơn hàng tiktok có trạng thái  111 đồng bộ về tab chưa xử lý     2. Click button Hủy đơn.      3. Chọn lý do hủy " Hết hàng".     4.Nhấn xác nhận
     ...    EXPECT:    Đơn trên sàn chuyển sang tab đơn hủy. Tồn trên sàn cập nhật về 0
+    ...    NOTE: Chức năng đồng bộ tồn giá =0 sau khi hủy với lý do hết hàng chỉ check được trên live
     [Tags]     KOL-8760    tiktok    system    dev   pos-api    order
-#    [Setup]     Kiểm tra hàng hóa KV đã được tạo                            kol8760TIKTOK        8760 hủy đơn Tiktok là Hết Hàng
+    [Setup]     Kiểm tra hàng hóa KV đã được tạo                            kol8760TIKTOK        8760 hủy đơn Tiktok là Hết Hàng
     Lấy thông tin cấu hình thiết lập                                        tiktok
     Bật đồng bộ tồn                                                         tiktok       1
     Kiểm tra và hủy liên kết hh đối với sp trên sàn                         ${sku_tc_8760}[0]
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok                ${tiktok_shop}     ${sku_tc_8760}[0]     kol8760TIKTOK
-    Thay đổi tồn của sản phẩm                                               kol8760TIKTOK
-    Kiểm tra đồng bộ tồn kho trên tiktok thông qua API                      ${tiktok_shop}     ${sku_tc_8760}[0]     ${ton_moi}
     Tạo đơn đặt hàng Tiktok                                                 ${sku_tc_8760}
     Kiểm tra đơn hàng trong DS chưa xử lý                                   ${order_id}
     # đã xử lý
     Click hủy đơn đặt hàng tiktok trên tab chưa xử lý       ${tiktok_shop}     ${tiktok_api_shop_id}    ${order_id}    seller_cancel_reason_out_of_stock
     Kiểm tra đơn hàng trong DS Đã hủy                       ${order_id}
-    Kiểm tra đồng bộ tồn kho trên tiktok thông qua API      ${tiktok_shop}     ${sku_tc_8760}[0]     0
-    [Teardown]        Thay đổi tồn của sản phẩm             kol8760TIKTOK
 
 [Tiktok] Check hủy đơn chọn lý do hủy Lỗi định giá
     [Documentation]     1. Tạo đơn hàng tiktok có trạng thái  111 đồng bộ về tab chưa xử lý     2. Click button Hủy đơn.      3. Chọn lý do hủy " Lỗi định giá"     4.Nhấn xác nhận
