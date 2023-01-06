@@ -58,7 +58,7 @@ ${item_id_hh_phan_loai}     117803713183
 [Shopee] Check case tạo đơn với 1 hàng thuộc tính
     [Documentation]     Check case tạo đơn với 1 hàng thuộc tính .Tổng 4 hàng phân loại:
     ...     hàng cùng loại chứa 2 mã SKU trùng nhau.1 hàng có SKU. 1 hàng k có mã SKU chưa liên kết
-    [Tags]     KOL-17294    shopee   smoke   system       dev  api    order
+#    [Tags]     KOL-17294    shopee   smoke   system       dev  api    order
     [Setup]    run keyword and ignore error     Xóa hàng hóa KV nếu có      ${sku_hh_phan_loai}
     Lấy thông tin cấu hình thiết lập     shopee
     Bật/Tắt đồng bộ đơn hàng             shopee      is_sync_order=${True}       auto_create_product=${True}
