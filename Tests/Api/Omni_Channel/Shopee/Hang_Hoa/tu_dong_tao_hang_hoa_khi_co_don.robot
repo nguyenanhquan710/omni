@@ -107,17 +107,17 @@ Lấy thông tin hàng hóa trên Shopee
 
 Kiểm tra thông tin hàng tạo tự động đúng thông tin với hàng trên shopee
     [Arguments]      ${shopee_shop}    ${sku_hh_san}     ${ma_hh_kv}     ${branch_name}=default
-    Lấy thông tin hàng hóa trên Shopee    ${shopee_shop}    ${sku_hh_san}
-    ${resp}    Get product kv Info thr API     ${ma_hh_kv}    ${branch_name}
-    ${ten_hang_kv}    get value from json    ${resp.json()}     $..Data[?(@.Code=="${ma_hh_kv}")].FullName
-    ${ten_hang_kv}    set variable if       ${ten_hang_kv}     ${ten_hang_kv}[0]    0
-    should be equal as strings         ${ten_hang_kv}       ${ten_hh_san}
-    ${ton_kho_kv}     get value from json    ${resp.json()}     $..Data[?(@.Code=="${ma_hh_kv}")].OnHand
-    ${ton_kho_kv}     set variable if      ${ton_kho_kv}      ${ton_kho_kv}[0]     0
-    should be equal as strings         ${ton_kho_kv}        ${ton_hh_san}
-    ${gia_sp_kv}      get value from json    ${resp.json()}     $..Data[?(@.Code=="${ma_hh_kv}")].BasePrice
-    ${gia_sp_kv}      set variable if      ${gia_sp_kv}       ${gia_sp_kv}[0]     0
-    should be equal as strings         ${gia_sp_kv}         ${gia_hh_san}
+    Lấy thông tin hàng hóa trên Shopee         ${shopee_shop}       ${sku_hh_san}
+    ${resp}    Get product kv Info thr API     ${ma_hh_kv}          ${branch_name}
+    ${ten_hang_kv}    get value from json      ${resp.json()}       $..Data[?(@.Code=="${ma_hh_kv}")].FullName
+    ${ten_hang_kv}    set variable if          ${ten_hang_kv}       ${ten_hang_kv}[0]    0
+    should be equal as strings                 ${ten_hang_kv}       ${ten_hh_san}
+    ${ton_kho_kv}     get value from json      ${resp.json()}       $..Data[?(@.Code=="${ma_hh_kv}")].OnHand
+    ${ton_kho_kv}     set variable if          ${ton_kho_kv}        ${ton_kho_kv}[0]     0
+    should be equal as strings                 ${ton_kho_kv}        ${ton_hh_san}
+    ${gia_sp_kv}      get value from json      ${resp.json()}       $..Data[?(@.Code=="${ma_hh_kv}")].BasePrice
+    ${gia_sp_kv}      set variable if          ${gia_sp_kv}         ${gia_sp_kv}[0]     0
+    should be equal as strings                 ${gia_sp_kv}         ${gia_hh_san}
 
 Kiểm tra và xóa mapping hàng hóa
     [Arguments]    ${sku_sp_san}
