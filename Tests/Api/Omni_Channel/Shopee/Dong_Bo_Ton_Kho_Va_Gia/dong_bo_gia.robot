@@ -159,11 +159,11 @@ Login qua API
     set suite variable    ${channel_id}     ${channel_id}
 
 Mapping hàng hóa trên sàn
-    [Arguments]    ${ma_sku_shopee}      ${ma_sp_kv}
-    Run keyword and ignore error        Delete product mapping shopee thr API            ${shopee_shop}   ${ma_sp_kv}
-    ${retry}    evaluate    ${retry}+1
-    ${check}    run keyword and return status    Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}      API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee    ${ma_sku_shopee}  ${ma_sp_kv}
-    run keyword if      '${check}'=='False'     fail       Không mapping thành công
+    [Arguments]    ${sku_sp_san}      ${ma_hh_kv}
+    ${resp}    API GET thông tin hàng hóa trên sàn Shopee           ${shopee_shop}        ${sku_sp_san}
+    ${check}    run keyword and return status      should contain              ${resp.text}         KvProductSku":"${ma_hh_kv}"
+    run keyword if     	'${check}' == 'False'     run keyword and ignore error     Xóa mapping HH Shopee bằng sản phẩm trên sàn      ${shopee_shop}    ${sku_sp_san}
+    run keyword if     	'${check}' == 'False'     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee      ${sku_sp_san}    ${ma_hh_KV}
 
 Thay đổi giá của sản phẩm
     [Arguments]    ${ma_sp_kv}

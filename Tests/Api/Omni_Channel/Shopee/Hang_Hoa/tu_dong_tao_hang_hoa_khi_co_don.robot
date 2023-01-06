@@ -6,16 +6,20 @@ Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Suite Setup        Login qua API
 
 *** Variables ***
-${Sku_sp_san_1}        HANGTUDONG
+${Sku_sp_san_1}             HANGTUDONG
+${sku_hh_phan_loai}         testtongiashopee-1
+${item_id_hh_phan_loai}     117803713183
 
 *** Test Cases ***
-Check case đơn chứa hàng thường có mã SKU chưa liên kết +quantity =1
-    [Tags]    KOL-17290    shopee   smoke   system   live    dev  api    order
+[Shopee] Check case đơn chứa hàng thường có mã SKU chưa liên kết +quantity =1
+    [Tags]    KOL-17290    shopee   smoke   system       dev  api    order
     [Documentation]     1. Tạo đơn hàng trên sàn vói hàng hóa không có thuộc tính và có mã SKU
     ...                 Expect : Tự động tạo hàng hóa trên KV  liên kết với hàng trên sàn và đồng bộ đơn hàng thành công
     ...                 Tạo đơn tool nên tồn trên sàn không thay đôi nên testcase đang so sánh theo tồn hiện tại trên sàn
     Lấy thông tin cấu hình thiết lập     shopee
     Bật/Tắt đồng bộ đơn hàng             shopee      is_sync_order=${True}       auto_create_product=${True}
+    Lấy thông tin cấu hình thiết lập     shopee
+    Tùy chỉnh đồng bộ mapping hàng hóa      shopee
     Tạo list biến đầu vào cho đơn hàng               list_sku_san_pham           ${Sku_sp_san_1}
     Tạo list biến đầu vào cho đơn hàng               list_so_luong_san_pham      1
     Tạo list biến đầu vào cho đơn hàng               list_gia_san_pham           20000
@@ -24,8 +28,8 @@ Check case đơn chứa hàng thường có mã SKU chưa liên kết +quantity 
     Chờ đến khi đơn hàng tạo thành công              ${ma_dh}
     Kiểm tra thông tin hàng tạo tự động đúng thông tin với hàng trên shopee    ${shopee_shop}    ${Sku_sp_san_1}     ${Sku_sp_san_1}
 
-Check case KV đã tồn tại mã hàng trùng SKU sp trong đơn. Hàng hóa chưa liên kết do tắt auto mapping
-    [Tags]   KOL-17295    shopee   smoke   system   live    dev  api    order
+[Shopee] Check case KV đã tồn tại mã hàng trùng SKU sp trong đơn. Hàng hóa chưa liên kết do tắt auto mapping
+    [Tags]   KOL-17295    shopee   smoke   system       dev  api    order
     [Documentation]    1. Tạo hàng hóa có mã hàng A trùng với mã SKU của hàng A1 trên shopee
     ...                2. Xóa mapping 2 hàng hóa A và A1
     ...                3. Tạo đơn với hàng A1 trên shopee
@@ -40,8 +44,8 @@ Check case KV đã tồn tại mã hàng trùng SKU sp trong đơn. Hàng hóa c
     Lấy thông tin hàng hóa trên Shopee               ${shopee_shop}     ${Sku_sp_san_1}
     Kiểm tra đơn hàng trong danh sách lỗi            ${ma_dh_kv}        Hàng hóa ${ten_hh_san} - Item variation name (${item_id_hh_san}) chưa liên kết với hàng hóa nào trên KiotViet;
 
-Check case đơn chứa hàng thường Không có SKU chưa liên kết +quantity =2
-   # [Tags]   KOL-17291  shopee   smoke   system   live    dev  api    order
+[Shopee] Check case đơn chứa hàng thường Không có SKU chưa liên kết +quantity =2
+   # [Tags]   KOL-17291  shopee   smoke   system       dev  api    order
     [Documentation]     1. Tạo đơn hàng trên sàn vói hàng hóa không có thuộc tính và không có SKU
     ...                 Expect : Tự động tạo hàng hóa trên KV với mã hàng =SPO+itemid liên kết với hàng trên sàn và đồng bộ đơn hàng thành công
     ...                 Tạo đơn tool nên tồn trên sàn không thay đôi nên testcase đang so sánh theo tồn hiện tại trên sàn
@@ -51,8 +55,41 @@ Check case đơn chứa hàng thường Không có SKU chưa liên kết +quanti
     Tạo list biến đầu vào cho đơn hàng               list_so_luong_san_pham      1
     Tạo list biến đầu vào cho đơn hàng               list_gia_san_pham           20000
 
+[Shopee] Check case tạo đơn với 1 hàng thuộc tính
+    [Documentation]     Check case tạo đơn với 1 hàng thuộc tính .Tổng 4 hàng phân loại:
+    ...     hàng cùng loại chứa 2 mã SKU trùng nhau.1 hàng có SKU. 1 hàng k có mã SKU chưa liên kết
+    [Tags]     KOL-17294    shopee   smoke   system       dev  api    order
+    [Setup]    run keyword and ignore error     Xóa hàng hóa KV nếu có      ${sku_hh_phan_loai}
+    Lấy thông tin cấu hình thiết lập     shopee
+    Bật/Tắt đồng bộ đơn hàng             shopee      is_sync_order=${True}       auto_create_product=${True}
+    Lấy thông tin cấu hình thiết lập     shopee
+    Tùy chỉnh đồng bộ mapping hàng hóa      shopee       ${True}
+    Tạo list biến đầu vào cho đơn hàng               list_sku_san_pham           ${sku_hh_phan_loai}
+    Tạo list biến đầu vào cho đơn hàng               list_so_luong_san_pham      1
+    Tạo list biến đầu vào cho đơn hàng               list_gia_san_pham           200000
+    Tạo đơn đặt hàng trên sàn shopee                 ${shopee_shop}     ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
+    Lấy thông tin hàng hóa trên Shopee               ${shopee_shop}     ${item_id_hh_phan_loai}
+    ${resp}    Tìm kiếm hàng hóa phân loại trên KV qua Api    ${sku_hh_phan_loai}
+    #####    Đối với hàng phân loại
+    #     "variationId":"146494472808",    = Item Id
+    #        "itemId": "22714340178"       = Parent Item ID
+    ####
+    #####    Đối với hàng hóa thường
+    #     "variationId":"146494472808",    = 0
+    #        "itemId": "22714340178"       =  Item ID
+    ####
+
+
 
 *** Keywords ***
+Xóa hàng hóa KV nếu có
+    [Arguments]    ${search_key}
+    ${resp}    RUN KEYWORD AND IGNORE ERROR    Tìm kiếm hàng hóa phân loại trên KV qua Api    ${search_key}
+    ${product_code_list}     get value from json      ${resp.json()}     $..Data..Code
+    FOR    ${i}    IN    @{product_code_list}
+        run keyword and ignore error     Delete product thr API    ${i}
+    END
+
 Login qua API
     Get BearerToken as suite variable    admin
     Lấy access token của sàn    shopee
