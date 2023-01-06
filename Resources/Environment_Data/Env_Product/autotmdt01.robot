@@ -68,7 +68,7 @@ ${endpoint_tiki_pos_tool}       https://tiki-tool-dev.kiotonline.shop
 ${XTEAM_TOOL_URL}           https://kol-xteam-internal-tools-dev.kiotonline.shop
 ${API_URL}                  https://api-dev.kiotonline.shop/api
 ${CHANNEL_API}              https://omni-channel-api-dev.kiotonline.shop
-${CHANNEL_API}              https://omni-channel-api-dev.kiotonline.shop
+${CHANNEL_API_V2}           https://omni-channel-api-dev.kiotonline.shop
 ${BRANCH_ID}                2911
 ${LATESTBRANCH}             LatestBranch_384313_140323
 ${URL}                      https://autotmdt01.kiotonline.shop:9921
