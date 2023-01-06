@@ -2624,6 +2624,7 @@ Lấy id hàng hóa trên KV
     ${id_sp_KV}    set variable if      ${id_sp_KV}      ${id_sp_KV}[0]     0
     run keyword if     '${id_sp_KV}'=='0'    fail    Không có ID sản phẩm
     set test variable    ${id_sp_KV}    ${id_sp_KV}
+    [Return]    ${id_sp_KV}
 
 Lấy giá hàng hóa trên KV
     [Arguments]     ${ma_hh_kv}
@@ -2642,3 +2643,15 @@ Lấy thông tin sản phẩm trên sàn qua liên kết kênh bán
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    200
     [Return]     ${resp}
+
+Ngừng kinh doanh hàng hóa
+    [Arguments]     ${ma_hang_hoa}
+    ${product_id}     Lấy id hàng hóa trên KV       ${ma_hang_hoa}
+    ${body}    catenate    {"productId":${product_id},"CompareCode":"${ma_hang_hoa}","IsActive":true,"Branches":[]}
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8     retailer=${RETAILER_NAME}      accept=application/json
+    Create Session    lolo    ${API_URL}       verify=True      timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Post Request    lolo     /products/${product_id}/activeproduct    data=${body}    headers=${headers}
+    Log    ${resp1.request.body}
+    Log    ${resp1.json()}
+    log    ${resp1.status_code}
+    Should Be Equal As Strings    ${resp1.status_code}    200
