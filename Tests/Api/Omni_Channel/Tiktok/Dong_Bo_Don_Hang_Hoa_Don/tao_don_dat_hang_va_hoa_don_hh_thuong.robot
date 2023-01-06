@@ -17,7 +17,29 @@ Suite Setup  Login qua API
 @{ma_sp_kv_2_lodate}            AUTOorderlodateTIKTOK
 @{ten_sp_kv_2_lodate}           AUTOorderlodateTIKTOK
 
+${ma_sp_kv_nkd}                 ma_sp_kv_ngung_kinh_doanh
+${ten_sp_kv_nkd}                sản phẩm test đơn hh ngừng kinh doanh
+@{ma_sku_sp_san_nkd}            SP9555561158
+
 *** Test Cases ***
+[Tiktok] Đồng bộ đơn hàng có chứa hàng hóa ngừng kinh doanh
+     [Tags]    KOL-17279    order    tiktok    api   system   dev
+     Kiểm tra hàng hóa KV đã được tạo                           ${ma_sp_kv_nkd}     ${ten_sp_kv_nkd}
+     Mapping hàng hóa trên sàn                                  ${tiktok_shop}      ${ma_sku_sp_san_nkd[0]}    ${ma_sp_kv_nkd}
+     Ngừng kinh doanh hàng hóa                                  ${ma_sp_kv_nkd}
+     Tạo đơn đặt hàng tiktok                                    ${ma_sku_sp_san_nkd}     ${tiktok_shop}
+     Chờ đến khi đơn hàng tạo thành công                        ${ma_dh_kv}
+     [Teardown]    Xoá hàng hoá KV qua API                      ${ma_sp_kv_nkd}
+
+[Tiktok] Đồng bộ đơn hàng có chứa hàng hóa không bán trực tiếp
+     [Tags]      KOL-17280    order    tiktok    api   system   dev
+     Kiểm tra hàng hóa KV đã được tạo                           ${ma_sp_kv_nkd}     ${ten_sp_kv_nkd}
+     Mapping hàng hóa trên sàn                                  ${tiktok_shop}       ${ma_sku_sp_san_nkd[0]}    ${ma_sp_kv_nkd}
+     Cập nhật hàng hóa theo API                                 pro                  ${ma_sp_kv_nkd}       none  none   none      ban_truc_tiep=false
+     Tạo đơn đặt hàng tiktok                                    ${ma_sku_sp_san_nkd}     ${tiktok_shop}
+     Chờ đến khi đơn hàng tạo thành công                        ${ma_dh_kv}
+     [Teardown]  Xoá hàng hoá KV qua API                        ${ma_sp_kv_nkd}
+
 [Tiktok] Check đồng bộ đặt hàng với trạng thái UNPAID
      [Tags]    KOL-7711    tiktok   smoke   dev   system   api   order
      Kiểm tra hàng hóa KV đã được tạo                           ${ma_sp_kv[0]}       ${ten_sp_kv[0]}
@@ -302,3 +324,7 @@ Kiểm tra danh sách đơn hàng lỗi
     [Arguments]    ${ma_dh_kv}
     ${response}     Lấy danh sách đơn hàng lỗi    ${ma_dh_kv}
     should contain    ${response.text}      ${ma_dh_kv}
+
+Cập nhật hàng hóa theo API
+    [Arguments]     ${loai_hh}   ${ma_hh}  ${ma_hh_up}   ${gia_ban}      ${ton_kho}    ${branch_name}=default     ${ban_truc_tiep}=true
+    Update product thr API     ${loai_hh}   ${ma_hh}  ${ma_hh_up}   ${gia_ban}      ${ton_kho}    ${branch_name}     ${ban_truc_tiep}

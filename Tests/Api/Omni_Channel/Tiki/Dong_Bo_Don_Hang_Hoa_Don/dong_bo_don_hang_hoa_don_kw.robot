@@ -134,3 +134,7 @@ Kiểm tra thông tin đơn hàng
     should be equal as strings      ${resp.json()['DeliveryDetail']['Receiver']}                    ${ten_kh}
     should be equal as strings      ${resp.json()['DeliveryDetail']['Address']}                     ${dia_chi}
     should be equal as strings      ${resp.json()['DeliveryDetail']['ContactNumber']}               ${dien_thoai}
+
+Cập nhật hàng hóa theo API
+    [Arguments]     ${loai_hh}   ${ma_hh}  ${ma_hh_up}   ${gia_ban}      ${ton_kho}    ${branch_name}=default     ${ban_truc_tiep}=true
+    Update product thr API     ${loai_hh}   ${ma_hh}  ${ma_hh_up}   ${gia_ban}      ${ton_kho}    ${branch_name}     ${ban_truc_tiep}
