@@ -13,7 +13,7 @@ ${ten_hh_kv_1}              bánh quy bơ sữa_bánh quy bơ sữa
 [Tiktok] Check sao chép nhiều hàng hóa Trùng SKU trên 1 shop
     [Tags]     KOL-15653     pos-api    system     dev       tiktok    copyproduct
     Lấy thông tin hàng hóa trùng sku sàn Tiktok               ${sku_hh_trung_sku}
-    Kiểm tra và xóa hàng hóa KV trước khi sao chép            ${item_id_0}      ${item_id_1}
+    Kiểm tra và xóa hàng hóa KV trước khi sao chép            ${tiktok_shop}    ${item_id_0}      ${item_id_1}
     Sao chép hàng hóa trên sàn với hàng hóa trùng SKU         ${tiktok_shop}         ${sku_hh_trung_sku}
     Kiểm tra hàng hóa đã sao chép                             ${sku_hh_trung_sku}     "KvProductSku":"${sku_hh_trung_sku}"     "KvProductFullName":"${ten_hh_san_0}"
     Kiểm tra hàng hóa đã sao tại danh mục hàng hóa            ${ten_hh_kv_1}      "FullName":"${ten_hh_san_0}"     "Code":"${sku_hh_0}"
@@ -70,7 +70,7 @@ ${ten_hh_kv_1}              bánh quy bơ sữa_bánh quy bơ sữa
 [Tiktok] Check sao chép các hàng phân loại từ hàng hóa đã chọn trên 1 shop
     [Tags]     KOL-15651     pos-api    system     dev       tiktok    copyproduct
     Lấy thông tin hàng hóa cùng ParentItemId                ${parent_item_id_1}
-    Kiểm tra và xóa hàng hóa KV trước khi sao chép         ${sku_hh_0}         ${sku_hh_1}         ${sku_hh_2}
+    Kiểm tra và xóa hàng hóa KV trước khi sao chép          ${sku_hh_0}         ${sku_hh_1}         ${sku_hh_2}
     Xóa hàng hóa sao chép tại KV                            ${sku_hh_0}         ${sku_hh_1}         ${sku_hh_2}
     Sao chép nhiều hàng hóa trên sàn theo parent item id    ${tiktok_shop}      ${parent_item_id_1}
     Kiểm tra hàng hóa đã sao chép                           ${item_id_0}        "KvProductSku":"${sku_hh_0}"     "KvProductFullName":"${ten_hh_san_0}"

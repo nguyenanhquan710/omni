@@ -1522,6 +1522,33 @@ Tắt đồng bộ giá
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response.text}
 
+Bật/Tắt tự động sao chép hàng hóa khi có hàng hóa mới tạo trên sàn
+    [Documentation]     Tính năng này để mặc định là False
+    [Arguments]      ${san_tmdt}    ${is_auto_copy_product}=false
+    ${json}=                evaluate        json.loads('''${response.text}''')    json
+    ${isSyncOrder}          get from dictionary   ${json}   IsSyncOrder
+    ${isSyncOnHand}         get from dictionary   ${json}   IsSyncOnHand
+    ${isSyncPrice}          get from dictionary   ${json}   IsSyncPrice
+    set to dictionary       ${json['OmniChannelSettings']}    IsAutoCopyProduct     ${is_auto_copy_product}
+    set to dictionary       ${json}     IsAutoCopyProduct         ${is_auto_copy_product}
+    ${new_json}    create dictionary
+    ...     ${san_tmdt}App=${json}
+    ...     IsSyncPrice=${isSyncOnHand}
+    ...     IsSyncOnHand=${True}
+    ...     IsSyncOrder=${isSyncOrder}
+    ...     AuthId=${${san_tmdt}_auth_id}
+    log     ${new_json}
+    ${headers}   create dictionary
+    ...     Authorization=${bearertoken}
+    ...     branchid=${BRANCH_ID}
+    ...     retailer=${RETAILER_NAME}
+    ...     Content-Type=application/json     Accept=text/plain, */*
+    ${new_json}=      evaluate        json.dumps(${new_json})                 json
+    log     ${new_json}
+    create session    API   ${CHANNEL_API_V2}  verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
+    log     ${response}
+
 Bật đồng bộ tồn
     [Documentation]     ${so_luong_ban} = 1 là đồng bộ theo tồn kho . ${so_luong_ban} = 2 là đồng bộ theo tồn kho - đặt hàng
     ...     ${distribute_multimapping}    tính năng mới sàn shopee = Phân bổ số lượng bán của hàng nhiều liên kết, nếu DistributeMultiMapping":true phân bổ tồn 1-n,
