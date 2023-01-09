@@ -43,7 +43,7 @@ Xóa tất cả hàng hóa đã sao chép trên 1 shop
         run keyword and ignore error    delete product thr api         ${list_item_sku}[${i}]
         ${tt_hh}    api get thông tin hàng hóa trên sàn tiktok     ${ten_shop}    ${list_item_id[${i}]}
         ${check}    run keyword and return status    Should contain    ${tt_hh.text}     KvProductSku":""
-        run keyword if    '${check}'=='False'     Kiểm tra và hủy liên kết hh đối với sp trên sàn     ${ten_shop}    ${list_item_id[${i}]}
+#        run keyword if    '${check}'=='False'     Kiểm tra và hủy liên kết hh đối với sp trên sàn     ${ten_shop}    ${list_item_id[${i}]}
     END
 
 Kiểm tra hàng hóa đã sao chép đúng
@@ -156,10 +156,10 @@ Kiểm tra và xóa hàng hóa KV trước khi sao chép
     [Arguments]    ${tiktok_shop}    @{list_sku_sp_san}
     ${length}    get length     ${list_sku_sp_san}
     FOR    ${i}    IN     @{list_sku_sp_san}
-        run keyword and ignore error    delete product thr api         ${list_sku_sp_san}[${i}]
-        ${res}    API GET thông tin hàng hóa trên sàn tiktok          ${tiktok_shop}       ${list_sku_sp_san}[${i}]
+        run keyword and ignore error    delete product thr api         ${i}
+        ${res}    API GET thông tin hàng hóa trên sàn tiktok          ${tiktok_shop}       ${i}
         ${check}    run keyword and return status      should contain               ${res.text}         KvProductSku":""
-        run keyword if    '${check}'=='False'     Xóa mapping hàng hóa trên sàn tiktok     ${tiktok_shop}    ${list_sku_sp_san}[${i}]
+        run keyword if    '${check}'=='False'     Xóa mapping hàng hóa trên sàn tiktok     ${tiktok_shop}    ${i}
     END
 
 Login qua API
