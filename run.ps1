@@ -40,9 +40,11 @@ Remove-Item $report/$jobName/$jobNumber/output.xml
 Rename-Item -Path $report/$jobName/$jobNumber/output_new.xml -Newname $report/$jobName/$jobNumber/output.xml
 
 if($jobName -eq "LOG-Lazada-Success-Rate"){
-    Write-Host "Log 1"
     New-Item  $report/$jobName/$jobNumber/output.json
     Set-Content $report/$jobName/$jobNumber/output.json '{"TOTAL":0,"PASS":0,"SKIP":0,"FAIL":0}'
+    ${comm} = "java -jar notification_tools.jar lazada"
+    Write-Host $comm
+    Invoke-Expression -Command $comm
     Exit
 }
 
@@ -65,7 +67,7 @@ Write-Host $command4
 Invoke-Expression -Command $command4
 
 if($jobName -eq "AT-System-Test-Live"){
-    ${verifyShopee} = "java -jar shopee_import_verification.jar"
+    ${verifyShopee} = "java -jar notification_tools.jar shopee"
     Write-Host $verifyShopee
     Invoke-Expression -Command $verifyShopee
 }
