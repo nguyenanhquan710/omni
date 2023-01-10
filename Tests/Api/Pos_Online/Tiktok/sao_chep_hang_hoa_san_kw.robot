@@ -99,8 +99,8 @@ Thay đổi tồn - giá của sản phẩm
     ${ton_moi}     run keyword if     '${ton_moi}'=='random'    generate random string     2     123456789
     ${gia_moi}     run keyword if     '${gia_moi}'=='random'     generate random string     2     23456789
     set test variable           ${ton_kho_moi}     ${ton_moi}
-    @{list_ton_kho}    create list     ${ton_kho_moi}
-    set test variable    @{list_ton_kho}    @{list_ton_kho}
+    ${list_ton_kho}    create list     ${ton_kho_moi}
+    set test variable    ${list_ton_kho}    ${list_ton_kho}
     set test variable           ${gia_moi}     ${gia_moi}000
     Update product thr API      pro     ${ma_sp_kv}     none     ${gia_moi}   ${ton_moi}
 
@@ -158,8 +158,7 @@ Kiểm tra và xóa hàng hóa KV trước khi sao chép
     FOR    ${i}    IN     @{list_sku_sp_san}
         run keyword and ignore error    delete product thr api         ${i}
         ${res}    API GET thông tin hàng hóa trên sàn tiktok          ${tiktok_shop}       ${i}
-        ${check}    run keyword and return status      should contain               ${res.text}         KvProductSku":""
-        run keyword if    '${check}'=='False'     Xóa mapping hàng hóa trên sàn tiktok     ${tiktok_shop}    ${i}
+        should contain               ${res.text}         KvProductSku":""
     END
 
 Login qua API

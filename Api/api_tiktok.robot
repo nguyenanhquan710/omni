@@ -122,7 +122,7 @@ Kiểm tra đồng bộ Tồn trên Tiktok bằng parent item id
     [Arguments]    ${tiktok_shop}     ${sl_ton}     @{parent_item_id}
     ${fail_retry}   evaluate    ${retry}-1
     FOR    ${item}    IN     @{parent_item_id}
-        FOR    ${i}    IN RANGE     ${retry}
+        FOR    ${i}    IN RANGE     1    #    ${retry}
             ${timestamp}     get timestamp
             ${path}          Catenate    ${endpoint_tiktok_get_product_detail}?app_key=${tiktok_app_key}&product_id=${item}&shop_id=${tiktok_api_shop_id}&timestamp=${timestamp}
             ${sign}          Get Signature Tiktok    ${path}    ${tiktok_app_secret}
@@ -132,7 +132,28 @@ Kiểm tra đồng bộ Tồn trên Tiktok bằng parent item id
             Log    ${response.text}
             ${ton_tiktok}    Get data from response json   ${response.json()}     $..available_stock
             log     ${ton_tiktok}
-            ${check}    run keyword and return status     list should contain value    ${sl_ton}     ${ton_tiktok}
+            ${check}    run keyword and return status    list should contain value    ${sl_ton}     ${ton_tiktok}
+            run keyword if    '${check}'=='False'    sleep       ${retry_interval}
+            exit for loop if     ${check}
+            run keyword if     '${i}'=='${fail_retry}'    fail    chưa đồng bộ tồn "${sl_ton} not contain  ${ton_tiktok}
+        END
+    END
+
+Kiểm tra đồng bộ Tồn trên Tiktok khi tắt phân bổ tồn
+    [Arguments]    ${tiktok_shop}     ${sl_ton}     @{parent_item_id}
+    ${fail_retry}   evaluate    ${retry}-1
+    FOR    ${item}    IN     @{parent_item_id}
+        FOR    ${i}    IN RANGE     1    #    ${retry}
+            ${timestamp}     get timestamp
+            ${path}          Catenate    ${endpoint_tiktok_get_product_detail}?app_key=${tiktok_app_key}&product_id=${item}&shop_id=${tiktok_api_shop_id}&timestamp=${timestamp}
+            ${sign}          Get Signature Tiktok    ${path}    ${tiktok_app_secret}
+            ${path}          Catenate    ${path}&sign=${sign}&access_token=${tiktok_bearer_token}
+            Create Session   API    ${tiktok_host}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+            ${response}=     Get Request    API   ${path}
+            Log    ${response.text}
+            ${ton_tiktok}    Get data from response json   ${response.json()}     $..available_stock
+            log     ${ton_tiktok}
+            ${check}    run keyword and return status    list should contain value    ${sl_ton}[0]     ${ton_tiktok}
             run keyword if    '${check}'=='False'    sleep       ${retry_interval}
             exit for loop if     ${check}
             run keyword if     '${i}'=='${fail_retry}'    fail    chưa đồng bộ tồn "${sl_ton} not contain  ${ton_tiktok}

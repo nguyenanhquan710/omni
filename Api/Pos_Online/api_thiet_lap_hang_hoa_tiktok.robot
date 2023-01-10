@@ -88,13 +88,9 @@ Sao chép 1 hàng hóa trên sàn
     [Return]     ${resp1}
 
 Sao chép hàng hóa trên sàn với hàng hóa trùng SKU
-    [Arguments]     ${shop_name}    ${sku_hh_san}
-    ${resp1}    Lấy thông tin hàng hóa trên danh sách liên kết
-    ${itemID_list}    get value from json    ${resp1.json()}    $.Data..ItemId
-    ${itemID_list}    convert to string     ${itemID_list}
-    ${itemID_list}     replace string    ${itemID_list}     '    "
+    [Arguments]     ${shop_name}    ${sku_hh_san}    ${channel_id}=${channel_id}
     ${path}    set variable     /omni/product/auto-mapping-kv
-    ${data}     set variable    {"BranchIds":[],"ChannelIds":${channel_id},"q":"","ItemIds":${itemID_list},"autoMapping":true}
+    ${data}     set variable    {"BranchIds":[],"ChannelIds":[${channel_id}],"q":"${sku_hh_san}","ItemIds":[],"autoMapping":true}
     ${headers}    Create Dictionary     Authorization=${bearertoken}    content-type=application/json    retailer=${RETAILER_NAME}    Accept=application/json
     Create Session    lolo1    ${endpoint_kvpos_oders}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     FOR    ${i}    IN RANGE    15
@@ -106,7 +102,6 @@ Sao chép hàng hóa trên sàn với hàng hóa trùng SKU
         run keyword if     '${check}'=='False'     sleep    5
         run keyword if     '${i}'=='9'    fail     Không thể sao chép hàng hóa có ${sku_hh_san}
     END
-    # check kq
     [Return]     ${resp1}
 
 Sao chép tất cả hàng hóa trên 1 shop
