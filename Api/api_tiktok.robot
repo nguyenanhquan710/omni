@@ -119,10 +119,10 @@ Xóa mapping hàng hóa trên sàn tiktok qua danh mục hàng hóa
     [Return]     ${resp}
 
 Kiểm tra đồng bộ Tồn trên Tiktok bằng parent item id
-    [Arguments]    ${tiktok_shop}     ${sl_ton}     @{parent_item_id}
+    [Arguments]    ${tiktok_shop}     ${sl_ton_list}     @{parent_item_id}
     ${fail_retry}   evaluate    ${retry}-1
     FOR    ${item}    IN     @{parent_item_id}
-        FOR    ${i}    IN RANGE     1    #    ${retry}
+        FOR    ${i}    IN RANGE     ${retry}
             ${timestamp}     get timestamp
             ${path}          Catenate    ${endpoint_tiktok_get_product_detail}?app_key=${tiktok_app_key}&product_id=${item}&shop_id=${tiktok_api_shop_id}&timestamp=${timestamp}
             ${sign}          Get Signature Tiktok    ${path}    ${tiktok_app_secret}
@@ -132,10 +132,10 @@ Kiểm tra đồng bộ Tồn trên Tiktok bằng parent item id
             Log    ${response.text}
             ${ton_tiktok}    Get data from response json   ${response.json()}     $..available_stock
             log     ${ton_tiktok}
-            ${check}    run keyword and return status    list should contain value    ${sl_ton}     ${ton_tiktok}
+            ${check}    run keyword and return status    list should contain value    ${sl_ton_list}     ${ton_tiktok}
             run keyword if    '${check}'=='False'    sleep       ${retry_interval}
             exit for loop if     ${check}
-            run keyword if     '${i}'=='${fail_retry}'    fail    chưa đồng bộ tồn "${sl_ton} not contain  ${ton_tiktok}
+            run keyword if     '${i}'=='${fail_retry}'    fail    chưa đồng bộ tồn "${sl_ton_list} not contain  ${ton_tiktok}
         END
     END
 
@@ -143,7 +143,7 @@ Kiểm tra đồng bộ Tồn trên Tiktok khi tắt phân bổ tồn
     [Arguments]    ${tiktok_shop}     ${sl_ton}     @{parent_item_id}
     ${fail_retry}   evaluate    ${retry}-1
     FOR    ${item}    IN     @{parent_item_id}
-        FOR    ${i}    IN RANGE     1    #    ${retry}
+        FOR    ${i}    IN RANGE     ${retry}
             ${timestamp}     get timestamp
             ${path}          Catenate    ${endpoint_tiktok_get_product_detail}?app_key=${tiktok_app_key}&product_id=${item}&shop_id=${tiktok_api_shop_id}&timestamp=${timestamp}
             ${sign}          Get Signature Tiktok    ${path}    ${tiktok_app_secret}
@@ -153,7 +153,7 @@ Kiểm tra đồng bộ Tồn trên Tiktok khi tắt phân bổ tồn
             Log    ${response.text}
             ${ton_tiktok}    Get data from response json   ${response.json()}     $..available_stock
             log     ${ton_tiktok}
-            ${check}    run keyword and return status    list should contain value    ${sl_ton}[0]     ${ton_tiktok}
+            ${check}    run keyword and return status    should be equal as strings    ${sl_ton}     ${ton_tiktok}
             run keyword if    '${check}'=='False'    sleep       ${retry_interval}
             exit for loop if     ${check}
             run keyword if     '${i}'=='${fail_retry}'    fail    chưa đồng bộ tồn "${sl_ton} not contain  ${ton_tiktok}

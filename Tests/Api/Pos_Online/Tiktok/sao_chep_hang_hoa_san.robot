@@ -64,7 +64,7 @@ ${ten_hh_kv_1}              bánh quy bơ sữa_bánh quy bơ sữa
     Kiểm tra đồng bộ giá trên tiktok thông qua API          ${tiktok_shop}    ${gia_moi}     ${sku_hh_san}
     Kiểm tra đồng bộ giá trên tiktok thông qua API          ${tiktok_shop}    ${gia_moi}     ${sku_hh_san_2}
     # kiểm tra đồng bộ tồn
-    Kiểm tra đồng bộ Tồn trên Tiktok khi tắt phân bổ tồn        ${tiktok_shop}     ${list_ton_kho}     ${ParentItemId_1}    ${ParentItemId_2}
+    Kiểm tra đồng bộ Tồn trên Tiktok khi tắt phân bổ tồn        ${tiktok_shop}     ${ton_kho_moi}     ${ParentItemId_1}    ${ParentItemId_2}
     [Teardown]     delete product thr api                   ${sku_hh_san}
 
 [Tiktok] Check sao chép các hàng phân loại từ hàng hóa đã chọn trên 1 shop
