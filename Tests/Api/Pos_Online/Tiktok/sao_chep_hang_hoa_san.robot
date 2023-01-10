@@ -13,11 +13,11 @@ ${ten_hh_kv_1}              bánh quy bơ sữa_bánh quy bơ sữa
 [Tiktok] Check sao chép nhiều hàng hóa Trùng SKU trên 1 shop
     [Tags]     KOL-15653     pos-api    system     dev       tiktok    copyproduct
     Lấy thông tin hàng hóa trùng sku sàn Tiktok               ${sku_hh_trung_sku}
-    Kiểm tra và xóa hàng hóa KV trước khi sao chép            ${tiktok_shop}    ${item_id_0}      ${item_id_1}
+    Kiểm tra và xóa hàng hóa KV trước khi sao chép            ${tiktok_shop}    ${sku_hh_trung_sku}      #${item_id_1}
     Sao chép hàng hóa trên sàn với hàng hóa trùng SKU         ${tiktok_shop}         ${sku_hh_trung_sku}
     Kiểm tra hàng hóa đã sao chép                             ${sku_hh_trung_sku}     "KvProductSku":"${sku_hh_trung_sku}"     "KvProductFullName":"${ten_hh_san_0}"
-    Kiểm tra hàng hóa đã sao tại danh mục hàng hóa            ${ten_hh_kv_1}      "FullName":"${ten_hh_san_0}"     "Code":"${sku_hh_0}"
-    [Teardown]     run keyword and ignore error    Kiểm tra và xóa hàng hóa KV trước khi sao chép            ${item_id_0}      ${item_id_1}
+    Kiểm tra hàng hóa đã sao tại danh mục hàng hóa            ${ten_hh_kv_1}      "FullName":"${ten_hh_san_0}"     "Code":"${sku_hh_trung_sku}"
+    [Teardown]     run keyword and ignore error    Kiểm tra và xóa hàng hóa KV trước khi sao chép            ${tiktok_shop}    ${sku_hh_trung_sku}
 
 [Tiktok] Check bật đồng bộ SLB . bật phân bổ SLB sau khi sao chép
     [Tags]     KOL-15664     pos-api    system     dev       tiktok    copyproduct
@@ -27,8 +27,8 @@ ${ten_hh_kv_1}              bánh quy bơ sữa_bánh quy bơ sữa
     Bật đồng bộ tồn                                         tiktok     distribute_multimapping=${True}
     Lấy thông tin hàng hóa sàn Tiktok                       ${sku_hh_san}     ten_hh_san_1    item_id_hh_1     ParentItemId_1
     Lấy thông tin hàng hóa sàn Tiktok                       ${sku_hh_san_2}     ten_hh_san_2    item_id_hh_2     ParentItemId_2
-    Kiểm tra và xóa hàng hóa KV trước khi sao chép         ${sku_hh_san}
-    Kiểm tra và xóa hàng hóa KV trước khi sao chép         ${sku_hh_san_2}
+    Kiểm tra và xóa hàng hóa KV trước khi sao chép          ${sku_hh_san}
+    Kiểm tra và xóa hàng hóa KV trước khi sao chép          ${sku_hh_san_2}
     Sao chép 1 hàng hóa trên sàn                            ${tiktok_shop}         ${sku_hh_san}
     Kiểm tra hàng hóa đã sao chép                           ${sku_hh_san}     "KvProductSku":"${sku_hh_san}"     "KvProductFullName":"${ten_hh_san_1}"
     # đổi tồn kho và giá
@@ -52,8 +52,8 @@ ${ten_hh_kv_1}              bánh quy bơ sữa_bánh quy bơ sữa
     Bật đồng bộ tồn                                         tiktok     distribute_multimapping=${False}
     Lấy thông tin hàng hóa sàn Tiktok                       ${sku_hh_san}       ten_hh_san_1    item_id_hh_1     ParentItemId_1
     Lấy thông tin hàng hóa sàn Tiktok                       ${sku_hh_san_2}     ten_hh_san_2    item_id_hh_2     ParentItemId_2
-    Kiểm tra và xóa hàng hóa KV trước khi sao chép         ${sku_hh_san}
-    Kiểm tra và xóa hàng hóa KV trước khi sao chép         ${sku_hh_san_2}
+    Kiểm tra và xóa hàng hóa KV trước khi sao chép          ${sku_hh_san}
+    Kiểm tra và xóa hàng hóa KV trước khi sao chép          ${sku_hh_san_2}
     Sao chép 1 hàng hóa trên sàn                            ${tiktok_shop}         ${sku_hh_san}
     Kiểm tra hàng hóa đã sao chép                           ${sku_hh_san}     "KvProductSku":"${sku_hh_san}"     "KvProductFullName":"${ten_hh_san_1}"
     # đổi tồn kho và giá
@@ -64,7 +64,7 @@ ${ten_hh_kv_1}              bánh quy bơ sữa_bánh quy bơ sữa
     Kiểm tra đồng bộ giá trên tiktok thông qua API          ${tiktok_shop}    ${gia_moi}     ${sku_hh_san}
     Kiểm tra đồng bộ giá trên tiktok thông qua API          ${tiktok_shop}    ${gia_moi}     ${sku_hh_san_2}
     # kiểm tra đồng bộ tồn
-    Kiểm tra đồng bộ Tồn trên Tiktok bằng parent item id        ${tiktok_shop}     ${list_ton_kho}     ${ParentItemId_1}    ${ParentItemId_2}
+    Kiểm tra đồng bộ Tồn trên Tiktok khi tắt phân bổ tồn        ${tiktok_shop}     ${ton_kho_moi}     ${ParentItemId_1}    ${ParentItemId_2}
     [Teardown]     delete product thr api                   ${sku_hh_san}
 
 [Tiktok] Check sao chép các hàng phân loại từ hàng hóa đã chọn trên 1 shop
