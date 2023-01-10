@@ -9,7 +9,7 @@ Test Setup         Kiểm tra bảng giá đã được tạo     AutoPricebook
 
 *** Variables ***
 ${id_bang_gia_chung}            0
-${ma_sp_kv}                 AUTOPriceSync
+${ma_sp_kv}                 ab111
 ${sp_shopee_1}              AUTOPriceSync1
 ${sp_shopee_2}              AUTOPriceSync2
 
