@@ -105,6 +105,8 @@ Kiểm tra hàng hóa phân loại đã được tạo đúng ở KV
 
 Xóa hàng hóa KV nếu có
     [Arguments]    ${search_key}
+    Lấy thông tin cấu hình thiết lập                shopee
+    Tùy chỉnh đồng bộ mapping hàng hóa              shopee       ${False}
     ${resp}    run keyword and ignore error     Tìm kiếm hàng hóa phân loại trên KV qua Api    ${search_key}
     ${product_code_list}     get value from json      ${resp.json()}     $..Data..Code
     FOR    ${i}    IN    @{product_code_list}
