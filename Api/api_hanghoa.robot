@@ -23,7 +23,8 @@ Lấy Master Product Id cho hàng hóa phân loại
 Tìm kiếm hàng hóa phân loại trên KV qua Api
     [Arguments]     ${search_key}    ${branchid}=${BRANCH_ID}
     ${master_product_id}    Lấy Master Product Id cho hàng hóa phân loại    ${search_key}    ${branchid}
-    ${path}    set variable     /branchs/9${branchid}/masterproducts?format=json&Includes=ProductAttributes&MasterProductId=${master_product_id}&CategoryId=0&AttributeFilter=%5B%5D&ProductKey=testtongiashopee&ProductTypes=&IsImei=2&IsFormulas=2&AllowSale=&IsBatchExpireControl=2&ShelvesIds=&TrademarkIds=&StockoutDate=alltime&supplierIds=&take=15&skip=0&page=1&pageSize=15&filter%5Blogic%5D=and
+    ${path}    set variable     /branchs/${branchid}/masterproducts?format=json&Includes=ProductAttributes&MasterProductId=${master_product_id}&CategoryId=0&AttributeFilter=%5B%5D&ProductKey=testtongiashopee&ProductTypes=&IsImei=2&IsFormulas=2&IsActive=true&AllowSale=&IsBatchExpireControl=2&ShelvesIds=&TrademarkIds=&StockoutDate=alltime&supplierIds=&take=15&skip=0&page=1&pageSize=15&filter%5Blogic%5D=and
+    log     ${path}
     ${headers}    Create Dictionary    branchid=${BRANCH_ID}       retailer=${RETAILER_NAME}           Authorization=${bearertoken}    content-type=application/json; charset=utf-8    accept=application/json
     Create Session    session1    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    get request    session1    ${path}

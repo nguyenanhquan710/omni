@@ -9,23 +9,23 @@ Suite Setup        Login qua API
 ${Sku_sp_san_1}             HANGTUDONG
 ${sku_hh_phan_loai}         testtongiashopee-1
 ${item_id_hh_phan_loai}     117803713183
-
+${search_key}               testtongiashopee
 *** Test Cases ***
-[Shopee] Check case đơn chứa hàng thường có mã SKU chưa liên kết +quantity =1
+[Shopee] Check case đơn chứa hàng thường có mã SKU chưa liên kết + quantity =1
     [Tags]    KOL-17290    shopee   smoke   system       dev  api    order
     [Documentation]     1. Tạo đơn hàng trên sàn vói hàng hóa không có thuộc tính và có mã SKU
     ...                 Expect : Tự động tạo hàng hóa trên KV  liên kết với hàng trên sàn và đồng bộ đơn hàng thành công
     ...                 Tạo đơn tool nên tồn trên sàn không thay đôi nên testcase đang so sánh theo tồn hiện tại trên sàn
-    Lấy thông tin cấu hình thiết lập     shopee
-    Bật/Tắt đồng bộ đơn hàng             shopee      is_sync_order=${True}       auto_create_product=${True}
-    Lấy thông tin cấu hình thiết lập     shopee
-    Tùy chỉnh đồng bộ mapping hàng hóa      shopee
-    Tạo list biến đầu vào cho đơn hàng               list_sku_san_pham           ${Sku_sp_san_1}
-    Tạo list biến đầu vào cho đơn hàng               list_so_luong_san_pham      1
-    Tạo list biến đầu vào cho đơn hàng               list_gia_san_pham           20000
-    Kiểm tra và xóa hàng hóa KV trước khi tạo đơn    ${shopee_shop}     @{list_sku_san_pham}
-    Tạo đơn đặt hàng trên sàn shopee                 ${shopee_shop}     ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
-    Chờ đến khi đơn hàng tạo thành công              ${ma_dh}
+    Lấy thông tin cấu hình thiết lập                    shopee
+    Bật/Tắt đồng bộ đơn hàng                            shopee      is_sync_order=${True}       auto_create_product=${True}
+    Tạo list biến đầu vào cho đơn hàng                  list_sku_san_pham           ${Sku_sp_san_1}
+    Tạo list biến đầu vào cho đơn hàng                  list_so_luong_san_pham      1
+    Tạo list biến đầu vào cho đơn hàng                  list_gia_san_pham           20000
+    Kiểm tra và xóa hàng hóa KV trước khi tạo đơn       ${shopee_shop}     @{list_sku_san_pham}
+    Lấy thông tin cấu hình thiết lập                    shopee
+    Tùy chỉnh đồng bộ mapping hàng hóa                  shopee     auto_mapping_product=${True}
+    Tạo đơn đặt hàng trên sàn shopee                    ${shopee_shop}     ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
+    Chờ đến khi đơn hàng tạo thành công                 ${ma_dh}
     Kiểm tra thông tin hàng tạo tự động đúng thông tin với hàng trên shopee    ${shopee_shop}    ${Sku_sp_san_1}     ${Sku_sp_san_1}
 
 [Shopee] Check case KV đã tồn tại mã hàng trùng SKU sp trong đơn. Hàng hóa chưa liên kết do tắt auto mapping
@@ -36,6 +36,8 @@ ${item_id_hh_phan_loai}     117803713183
     ...                Expect:   Không tạo thêm sp ở kv và đơn hàng vào danh sách lỗi do chưa liên kết
     Lấy thông tin cấu hình thiết lập     shopee
     Bật/Tắt đồng bộ đơn hàng             shopee      is_sync_order=${True}       auto_create_product=${True}
+    Lấy thông tin cấu hình thiết lập                 shopee
+    Tùy chỉnh đồng bộ mapping hàng hóa               shopee     auto_mapping_product=${False}
     Kiểm tra và xóa mapping hàng hóa                 ${Sku_sp_san_1}
     Tạo list biến đầu vào cho đơn hàng               list_sku_san_pham           ${Sku_sp_san_1}
     Tạo list biến đầu vào cho đơn hàng               list_so_luong_san_pham      1
@@ -58,33 +60,52 @@ ${item_id_hh_phan_loai}     117803713183
 [Shopee] Check case tạo đơn với 1 hàng thuộc tính
     [Documentation]     Check case tạo đơn với 1 hàng thuộc tính .Tổng 4 hàng phân loại:
     ...     hàng cùng loại chứa 2 mã SKU trùng nhau.1 hàng có SKU. 1 hàng k có mã SKU chưa liên kết
-#    [Tags]     KOL-17294    shopee   smoke   system       dev  api    order
-    [Setup]    run keyword and ignore error     Xóa hàng hóa KV nếu có      ${sku_hh_phan_loai}
-    Lấy thông tin cấu hình thiết lập     shopee
-    Bật/Tắt đồng bộ đơn hàng             shopee      is_sync_order=${True}       auto_create_product=${True}
-    Lấy thông tin cấu hình thiết lập     shopee
-    Tùy chỉnh đồng bộ mapping hàng hóa      shopee       ${True}
-    Tạo list biến đầu vào cho đơn hàng               list_sku_san_pham           ${sku_hh_phan_loai}
-    Tạo list biến đầu vào cho đơn hàng               list_so_luong_san_pham      1
-    Tạo list biến đầu vào cho đơn hàng               list_gia_san_pham           200000
-    Tạo đơn đặt hàng trên sàn shopee                 ${shopee_shop}     ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
-    Lấy thông tin hàng hóa trên Shopee               ${shopee_shop}     ${item_id_hh_phan_loai}
-    ${resp}    Tìm kiếm hàng hóa phân loại trên KV qua Api    ${sku_hh_phan_loai}
-    #####    Đối với hàng phân loại
-    #     "variationId":"146494472808",    = Item Id
-    #        "itemId": "22714340178"       = Parent Item ID
-    ####
-    #####    Đối với hàng hóa thường
-    #     "variationId":"146494472808",    = 0
-    #        "itemId": "22714340178"       =  Item ID
-    ####
-
-
-
+    [Tags]     KOL-17294    shopee   smoke   system       dev  api    order
+    [Setup]    run keyword and ignore error         Xóa hàng hóa KV nếu có      ${sku_hh_phan_loai}
+    Lấy thông tin cấu hình thiết lập                shopee
+    Bật/Tắt đồng bộ đơn hàng                        shopee      is_sync_order=${True}       auto_create_product=${True}
+    Lấy thông tin cấu hình thiết lập                shopee
+    Tùy chỉnh đồng bộ mapping hàng hóa              shopee       ${True}
+    Tạo list biến đầu vào cho đơn hàng              list_sku_san_pham           ${sku_hh_phan_loai}
+    Tạo list biến đầu vào cho đơn hàng              list_so_luong_san_pham      1
+    Tạo list biến đầu vào cho đơn hàng              list_gia_san_pham           200000
+    Tạo đơn đặt hàng trên sàn shopee                ${shopee_shop}     ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
+    Chờ đến khi đơn hàng tạo thành công             ${ma_dh}
+    Kiểm tra hàng hóa đã mapping đúng sản phẩm                          ${search_key}
+    Kiểm tra hàng hóa phân loại đã được tạo đúng ở KV                   ${search_key}
 *** Keywords ***
+Kiểm tra hàng hóa đã mapping đúng sản phẩm
+    [Arguments]     ${search_key}
+    ${resp1}      API GET thông tin hàng hóa trên sàn Shopee     ${shopee_shop}    ${search_key}
+    ${lst_ten_hh_san}   get value from json     ${resp1.json()}     $.Data..ItemName
+    ${lst_gia_hh_san}   get value from json     ${resp1.json()}     $.Data..Price
+    ${lst_sku_hh_san}   get value from json     ${resp1.json()}     $.Data..ItemSku
+    ${lst_ton_hh_san}   get value from json     ${resp1.json()}     $.Data..OnHand
+    ${length}    get length     ${lst_ten_hh_san}
+    FOR    ${i}    IN RANGE     ${length}
+        Should contains    ${resp1.text}    "KvProductFullName":"${lst_ten_hh_san}[${i}]"
+        Should contains    ${resp1.text}    "KvProductSku":"${lst_sku_hh_san}[${i}]"
+    END
+
+Kiểm tra hàng hóa phân loại đã được tạo đúng ở KV
+    [Arguments]     ${search_key}     #search_key = keyword để tìm kiếm hàng phân loại trên sàn
+    ${resp1}         API GET thông tin hàng hóa trên sàn Shopee     ${shopee_shop}    ${search_key}
+    ${lst_ten_hh_san}   get value from json     ${resp1.json()}     $.Data..ItemName
+    ${lst_gia_hh_san}   get value from json     ${resp1.json()}     $.Data..Price
+    ${lst_sku_hh_san}   get value from json     ${resp1.json()}     $.Data..ItemSku
+    ${lst_ton_hh_san}   get value from json     ${resp1.json()}     $.Data..OnHand
+    ${resp2}    Tìm kiếm hàng hóa phân loại trên KV qua Api    ${search_key}
+    ${length}    get length     ${lst_ten_hh_san}
+    FOR    ${i}    IN RANGE     ${length}
+        Should contains    ${resp2.text}    "FullName":"${lst_ten_hh_san}[${i}]"
+        Should contains    ${resp2.text}    "BasePrice":${lst_gia_hh_san}[${i}]
+        Should contains    ${resp2.text}    "Code":"${lst_sku_hh_san}[${i}]"
+        Should contains    ${resp2.text}    "OnHand":${lst_ton_hh_san}[${i}]
+    END
+
 Xóa hàng hóa KV nếu có
     [Arguments]    ${search_key}
-    ${resp}    RUN KEYWORD AND IGNORE ERROR    Tìm kiếm hàng hóa phân loại trên KV qua Api    ${search_key}
+    ${resp}    run keyword and ignore error     Tìm kiếm hàng hóa phân loại trên KV qua Api    ${search_key}
     ${product_code_list}     get value from json      ${resp.json()}     $..Data..Code
     FOR    ${i}    IN    @{product_code_list}
         run keyword and ignore error     Delete product thr API    ${i}
@@ -124,6 +145,8 @@ Tạo list biến đầu vào cho đơn hàng
 Kiểm tra và xóa hàng hóa KV trước khi tạo đơn
     [Arguments]    ${shopee_shop}    @{list_sku_sp_san}
     FOR    ${i}     IN     @{list_sku_sp_san}
+        Lấy thông tin cấu hình thiết lập                    shopee
+        Tùy chỉnh đồng bộ mapping hàng hóa                  shopee     auto_mapping_product=${False}
         run keyword and ignore error    delete product thr api         ${i}
         ${resp}      API GET thông tin hàng hóa trên sàn Shopee        ${shopee_shop}     ${i}
         ${check}    run keyword and return status      should contain               ${resp.text}         KvProductSku":""
