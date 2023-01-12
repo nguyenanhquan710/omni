@@ -12,7 +12,7 @@ ${giá}                   66,000
 
 *** Test Cases ***
 [Lazada] Check sao chép tất cả trên 1 shop
-    [Tags]    KOL-15468 #1111    #pos-api    system     dev       tiktok    copyproduct
+    [Tags]    KOL-15468    #1111    #pos-api    system     dev       tiktok    copyproduct
     Xóa tất cả hàng hóa đã sao chép trên 1 shop            DauTshop
     Sao chép tất cả hàng hóa trên 1 shop                   DauTshop
     Kiểm tra hàng hóa sau khi sao chép                     DauTshop
