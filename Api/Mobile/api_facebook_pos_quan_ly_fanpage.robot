@@ -71,12 +71,3 @@ Lấy thông tin kết nối Facebook Fanpage
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]     ${response}
-
-Get thông tin danh sách hội thoại facebook
-    [Arguments]    ${page_id}
-    ${headers}    Create Dictionary       Authorization=${bearertoken}
-    Create Session    session1    ${fb_pos_api_endpoint}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
-    ${response}    Get request    session1    /api/conversation/search?getPrintStatus=1&pageid=${page_id}&sortBy=time
-    log    ${response.text}
-    Should Be Equal As Strings    ${response.status_code}    200
-    [Return]     ${response}
