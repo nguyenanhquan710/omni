@@ -74,7 +74,21 @@ ${TIMESHEET_API}            https://kvpos.com:55010
 ${API_REQUEST_URL}          https://api-man.kiotviet.vn/api
 
 ${fb_pos_bearertoken}       Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6IndYYSJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxMzEwOTgwLCJpYXQiOjE2NjQ5NDU0NTAsImV4cCI6MTY2NzM2NDY1MCwicHJlZmVycmVkX3VzZXJuYW1lIjoiYWRtaW4iLCJyb2xlcyI6WyJVc2VyIl0sImt2c2VzIjoiNGM0ZGU4ZjgyYjUwNGJmNWEwMzIyNmJlMTVkZTM3MTAiLCJrdnVpZCI6MTMxMDk4MCwia3Z1dHlwZSI6MCwia3Z1bGltaXQiOiJGYWxzZSIsImt2dWFkbWluIjoiVHJ1ZSIsImt2dWFjdCI6IlRydWUiLCJrdnVsaW1pdHRyYW5zIjoiRmFsc2UiLCJrdnVzaG93c3VtIjoiVHJ1ZSIsImt2YmlkIjoxMzA2MDAwLCJrdnJpbmRpZCI6OSwia3ZyY29kZSI6Inh0ZWFtdGVzdGF1dG8wMSIsImt2cmlkIjoxMTM5NTU1LCJrdnVyaWQiOjExMzk1NTUsImt2cmdpZCI6MzYsInBlcm1zIjoiIn0.oyNNevbeRkuO7ukCBqvXomR_j8JI8KsHpUc2XVy7CjCcA-EO6-XklFmYRTc8iF1oagkbhf2A_jJzpqOtOy1f-9Rc5b7989Cf4szFhUoUL13DLfkJDxULboqieAT6hVItxZ_0FR-fynzRXJycJ1wcPJ7QOr4RdVkmdUKcLbJsx3vFyf9qQ3SbCYl8-nZhAvvkdmDSOemRp1M6lAhGbD01CgXObJJU2vnYN-ll-33NBLpcwYoHm8EH66aUDDd0p0QEJ4LbIk3JJvSu53MtPCOQRKH0Qw1mYXhxnu3iTJ2YXc2ToLOzIaNc4zdFR59kka0h32NOn2noDljxULy1w2P9Tg
+${fb_extended_token}        EAAGINEDhQzIBALBoc2K8CINANFjymI36nrsXMnjdOzl0f72LhWSFpfDwI796fSaMCYUsJkCnReFJzfIXn6JDKsKSmj9lCU5JrLRBBNyDnPOsh4V1Ksubdb5OZBtuqZCCFMc3I52m8cfoDHGwXtPGSCTul7zDkdyy7JqnTZAbetvr7Qo0bTp
 ${fb_pos_retailer_id}       1139555
 ${fb_pos_api_endpoint}      https://fbc.kiotapi.com
 ${endpoint_kvpos_oders}     https://kol.kiotonline.com
 
+#Mobile
+${Retailer}                 xteamtestauto01
+${retailer_id}              1139555
+${API_URL_MOBILE}           https://mobile.kiotapi.com
+
+#biến cho tc KOL-16233 kết nối tối đa fanpage facebook
+@{access_token_fb_pos_list}     EAAGINEDhQzIBACmTDK0kj0A5rHDCgEITxZBctk5s9cZBtGuSBuwkzpMrZCggj3i9ZBcLoZAqC3EpzAasNPXzuhZANZCQGzFCEqbMVPOZAD2m9bpffRnvDp8oaASuHsGd7tsKItvQMFVLwkeViHshpLwkU2AT9ZAeakY4HU0IjR3KZBp2rYcrUdpkZCZA
+                    ...         EAAGINEDhQzIBAFts3SGctEjrS3OsBXGeKmqK07znIDqC1s5UZCsbvZAHZCW3JVybE677nVnj88SPImt82ZCAoP3pSAmZASF2Y1JFT1tq2w97ZC5OoqClfnuUdrcnCHAyKH9ExsE44ndz6sReQqNFEQz4XQu4awdnasUgjE9dZAn1EZBIt01YtYKi
+                    ...         EAAGINEDhQzIBADfpyz3ZBOhLLzcejZCGRSw68KXnkSx4S7ZBYpGJHurZCkRTzQCYA9MdMdZB78eS3pj5ZCaOUWoxaOZCX3SvZCrcaKyVZC0cu6fi1jgffPAVQKZBvUUiiWgQWSbF4ZCkitp0pIs0tDqZAMjohlIZC4QSGl3ZBZCZAVZBjI12aiiRbN9GZAy1dr
+                    ...         EAAGINEDhQzIBAPb7oZBhPkFaUkJKrbythrsj3Sr0UOZCOukcWDFEwZC82sP0wtDjcktJg7ZCDHMrz93ewF6iV3xQJ0idXCulEtEzlfRtQY12e2OcGa3ZAMUUZAuun4A2MiNW5iRFTThsdzV40reFmGPR32ReLZCM9btq8pMawx7bGfPZANInlz1y
+                    ...         EAAGINEDhQzIBACZB7njEWUA2bkc86XBZwR13pIC36BV2WFJ1lfHZCIgGTNJnTm5O9wnZCuUAIE5vtsq5iUkx7IjhZCrBxYZBdolXQ3BXCYQiOgNTeuyY42sbvl8VkOFeNi6rOTapvN6sCPuJzLmzl4rpCJxZCG2lKcd6kl1SRMdjuXc1FkSkjfd
+@{fanpage_id_fb_pos_list}           102336728901336            205023670352648     103499714808323         171891621602866     111037168466134
+@{fanpage_name_fb_pos_list}         U là trời.                 Tracy 90            Thời trang công sở      Page zozobin        Page này dùng để test thôi nhé

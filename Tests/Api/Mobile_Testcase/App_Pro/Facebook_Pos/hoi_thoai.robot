@@ -20,6 +20,8 @@ Danh sách hội thoại hiển thị
 
 Gộp page
     [Tags]    KOL-17334    smoke    mobile-api    pro    dev
+    Kiểm tra fanpage đã được kết nối    ${page_id_1}       ${page_name_1}
+    Lấy thông tin Fanpage đã kết nối tại màn hình hội thoại     ${page_id_1}
 
 *** Keywords ***
 Lấy thông tin danh sách hội thoại facebook
@@ -43,3 +45,8 @@ Kiểm tra hiển thị tin nhắn cuối cùng trong danh sách hội thoại
         ${check}    run keyword and return status   Should Not Be Empty   ${message}[${i}]
         run keyword if    '${check}'=='False'    FAIL
     END
+
+Kiểm tra fanpage đã được kết nối
+    [Arguments]    ${page_id}       ${page_name}
+    ${check}    run keyword and return status    Lấy thông tin Fanpage đã kết nối tại màn hình hội thoại    ${page_id}
+    ${resp}     run keyword if    '${check}'=='False'    Thêm kết nối shop theo fanpage id    ${page_id}    ${page_name}    access_token=${}
