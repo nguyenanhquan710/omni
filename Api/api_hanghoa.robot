@@ -208,6 +208,7 @@ Computation list result order summary af excute
          Append To List    ${list_result_order_summary}    ${result_tongso_dh}
     END
     Return From Keyword        ${list_result_order_summary}
+
 Get list of total sale in case of changing product price
     [Arguments]    ${input_list_product}    ${input_list_num}    ${input_list_newprice}
     [Timeout]    5 minutes
