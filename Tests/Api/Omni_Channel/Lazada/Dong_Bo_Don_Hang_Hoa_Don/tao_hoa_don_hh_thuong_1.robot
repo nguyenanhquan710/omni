@@ -14,7 +14,8 @@ Suite Setup        run keywords     Login qua API
 @{list_so_luong_san_pham}                           1
 @{list_don_gia_san_pham}                            90000
 @{list_hh_ngung_kd}                                 SKU111
-@{list_hh_khong_ban_tt}                             55555
+${id_hh_ngung_kd}                                   10011443080
+@{list_hh_khong_ban_tt}                             1162509
 ${ma_hh_ngung_kd_kv}                                47dw8lazada
 ${ten_hh_ngung_kd}                                  Tạo đơn lazada với hh ngừng KD
 ${ma_hh_ko_ban_tt_kv}                               478dh2u4ilazada
@@ -27,7 +28,7 @@ ${ten_hh_ko_ban_tt_kv}                              Tạo đơn lazada với hh 
     Lấy item id của sản phẩm trên sàn                               ${lazada_shop}                          ${list_hh_khong_ban_tt[0]}
     Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_ko_ban_tt_kv}      ${ten_hh_ko_ban_tt_kv}
     Update Product Thr API                                          pro    ${ma_hh_ko_ban_tt_kv}      none    none      none    ban_truc_tiep=false
-    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                            ${list_hh_khong_ban_tt[0]}    ${ma_hh_ko_ban_tt_kv}
+    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                             ${list_hh_khong_ban_tt}[0]   ${ma_hh_ko_ban_tt_kv}
     Tạo đơn đặt hàng trên sàn lazada                                ${list_hh_khong_ban_tt}       pending
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
     Chuyển trạng thái đơn hàng                                      ${list_hh_khong_ban_tt}       ${list_don_gia_san_pham}     ready_to_ship
@@ -47,7 +48,7 @@ ${ten_hh_ko_ban_tt_kv}                              Tạo đơn lazada với hh 
     Lấy item id của sản phẩm trên sàn                               ${lazada_shop}                          ${list_hh_ngung_kd[0]}
     Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_ngung_kd_kv}      ${ten_hh_ngung_kd}
     Bật/Tắt Ngừng kinh doanh hàng hóa                               ${ma_hh_ngung_kd_kv}      ngung_kinh_doanh_stt=false
-    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                            ${list_hh_ngung_kd[0]}    ${ma_hh_ngung_kd_kv}
+    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                            ${id_hh_ngung_kd}    ${ma_hh_ngung_kd_kv}
     Bật/Tắt Ngừng kinh doanh hàng hóa                               ${ma_hh_ngung_kd_kv}      ngung_kinh_doanh_stt=true
     Tạo đơn đặt hàng trên sàn lazada                                ${list_hh_ngung_kd}       pending
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}

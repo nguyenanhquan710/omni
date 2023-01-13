@@ -1522,6 +1522,33 @@ Tắt đồng bộ giá
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response.text}
 
+Bật/Tắt tự động sao chép hàng hóa khi có hàng hóa mới tạo trên sàn
+    [Documentation]     Tính năng này để mặc định là False
+    [Arguments]      ${san_tmdt}    ${is_auto_copy_product}=false
+    ${json}=                evaluate        json.loads('''${response.text}''')    json
+    ${isSyncOrder}          get from dictionary   ${json}   IsSyncOrder
+    ${isSyncOnHand}         get from dictionary   ${json}   IsSyncOnHand
+    ${isSyncPrice}          get from dictionary   ${json}   IsSyncPrice
+    set to dictionary       ${json['OmniChannelSettings']}    IsAutoCopyProduct     ${is_auto_copy_product}
+    set to dictionary       ${json}     IsAutoCopyProduct         ${is_auto_copy_product}
+    ${new_json}    create dictionary
+    ...     ${san_tmdt}App=${json}
+    ...     IsSyncPrice=${isSyncOnHand}
+    ...     IsSyncOnHand=${True}
+    ...     IsSyncOrder=${isSyncOrder}
+    ...     AuthId=${${san_tmdt}_auth_id}
+    log     ${new_json}
+    ${headers}   create dictionary
+    ...     Authorization=${bearertoken}
+    ...     branchid=${BRANCH_ID}
+    ...     retailer=${RETAILER_NAME}
+    ...     Content-Type=application/json     Accept=text/plain, */*
+    ${new_json}=      evaluate        json.dumps(${new_json})                 json
+    log     ${new_json}
+    create session    API   ${CHANNEL_API_V2}  verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
+    log     ${response}
+
 Bật đồng bộ tồn
     [Documentation]     ${so_luong_ban} = 1 là đồng bộ theo tồn kho . ${so_luong_ban} = 2 là đồng bộ theo tồn kho - đặt hàng
     ...     ${distribute_multimapping}    tính năng mới sàn shopee = Phân bổ số lượng bán của hàng nhiều liên kết, nếu DistributeMultiMapping":true phân bổ tồn 1-n,
@@ -1581,7 +1608,7 @@ Tắt đồng bộ tồn
 Bật/Tắt đồng bộ đơn hàng
     [Documentation]    Note:    sync_order_formula:         0=Hôm nay    -1=Sau khi thiết lập    7=7 ngày qua
     ...                         sync_order_formula_type:    1=Tạo   2=Tạo hoặc cập nhật
-    [Arguments]    ${san_tmdt}    ${is_sync_order}=${True}   ${auto_sync_batch_expire}=${False}    ${apply_all_batch_expire}=${False}    ${confirm_returning}=${False}  ${sync_order_formula_type}=2  ${sync_order_formula}=0
+    [Arguments]    ${san_tmdt}    ${is_sync_order}=${True}   ${auto_sync_batch_expire}=${False}  ${auto_create_product}=${True}  ${apply_all_batch_expire}=${False}    ${confirm_returning}=${False}  ${sync_order_formula_type}=2  ${sync_order_formula}=0
     ${json}=                evaluate        json.loads('''${response.text}''')    json
     ${isSyncOnHand}         get from dictionary   ${json}   IsSyncOnHand
     ${isSyncPrice}          get from dictionary   ${json}   IsSyncPrice
@@ -1591,6 +1618,7 @@ Bật/Tắt đồng bộ đơn hàng
     set to dictionary       ${json["OmniChannelSettings"]}     IsApplyAllBatchExpire    ${apply_all_batch_expire}
     set to dictionary       ${json["OmniChannelSettings"]}     IsConfirmReturning       ${confirm_returning}
     set to dictionary       ${json["OmniChannelSettings"]}     SyncOrderFormulaType     ${sync_order_formula_type}
+    set to dictionary       ${json["OmniChannelSettings"]}     IsAutoCreatingProduct    ${auto_create_product}
     ${sync_order_schedule}  create dictionary                  IsRunning=${is_sync_order}
     run keyword and ignore error    add object to json         ${json}    $..OmniChannelSchedules[?(@.Type==4)]       ${sync_order_schedule}
     ${new_json}    create dictionary
@@ -1716,3 +1744,5 @@ Bật Bán hàng, Chuyển hàng, Trả hàng nhập, Sản xuất, Xuất hủy
     Log    ${resp1.text}
     Should Be Equal As Strings    ${resp1.status_code}    200
     should contain      ${resp1.text}     Thành công
+
+
