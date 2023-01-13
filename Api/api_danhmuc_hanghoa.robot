@@ -1551,7 +1551,6 @@ Xoá hàng hoá KV qua API
     log    ${resp2.status_code}
     Should Be Equal As Strings    ${resp.status_code}    200
 
-
 Cập nhật mã hàng hóa qua API
     [Arguments]    ${ma_sp}    ${pr_type}    ${ma_sp_update}
     [Timeout]    3 minutes
@@ -1683,7 +1682,7 @@ Delete product thr API
     [Arguments]    ${input_prd_code}
     [Timeout]    3 minutes
     ${product_id}    get product id     ${input_prd_code}
-    ${headers}=     create dictionary      Authorization=${bearertoken}     retailer=${RETAILER_NAME}
+    ${headers}=     create dictionary      Authorization=${bearertoken}     retailer=${RETAILER_NAME}     content-type=application/json;charset=utf-8
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     headers=${headers}      verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    run keyword if    '${product_id}'!='0'     Delete Request    lolo    /products/${product_id}
     Log    ${resp1.json()}
@@ -1691,6 +1690,7 @@ Delete product thr API
     should contain     ${resp1.text}       Xóa dữ liệu thành công
     Should Be Equal As Strings    ${resp1.status_code}    200
     log to console     Xóa dữ liệu thành công "${input_prd_code}"
+    #xóa mapping
     ${data_str}    set variable          {"kvProductIds":[${product_id}]}
     log    ${data_str}
     Create Session    lolo    ${CHANNEL_API}   cookies=${resp.cookies}     headers=${headers}      verify=True   timeout=${timeout}     max_retries=${max_retries}
@@ -1699,6 +1699,7 @@ Delete product thr API
     Log    ${resp.text}
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    200
+    #xóa thêm dữ liệu sàn
 
 Assert data in case create product
     [Arguments]    ${input_mahang}    ${input_ten_sp}    ${input_nhomhang}    ${input_ton}    ${input_giavon}    ${input_giaban}
@@ -2655,3 +2656,8 @@ Ngừng kinh doanh hàng hóa
     Log    ${resp1.json()}
     log    ${resp1.status_code}
     Should Be Equal As Strings    ${resp1.status_code}    200
+
+Lấy thông tin hàng hóa KV
+    [Arguments]    ${search_key}
+    ${endpoint_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}    ${search_key}
+    ${resp}    Get Request and return body    ${endpoint_hh_co_dvt}

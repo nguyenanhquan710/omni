@@ -113,7 +113,8 @@ Kiểm tra hóa đơn trong danh sách lỗi
 Kiểm tra danh sách hóa đơn lỗi
     [Arguments]    ${ma_hd_kv}    @{check_msg}
     ${response}     Lấy danh sách hóa đơn lỗi   ${ma_hd_kv}
-    should contain    ${response.text}      @{check_msg}
+    should contain    ${response.text}      ${ma_hd_kv}
+    should contains    ${response.text}      @{check_msg}
 
 Chờ đến khi hóa đơn ra khỏi danh sách lỗi
     [Arguments]     ${ma_dh}

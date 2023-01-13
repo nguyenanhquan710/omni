@@ -55,13 +55,15 @@ ${ten_nhom}                     auto_test
     [Tags]     KOL-11140     tiktok      system    live    dev       api     mapping
     Tạo biến hàng hóa cho sp trùng sku và sp KV                     tiktokmap1N8789          tiktokmap1N8789     11158titok maping hh 1 - N khi xóa lk DMHH
     Lấy Item ID của sản phẩm                                        ${sku_hh_san}
-    Xóa mapping hàng hóa trên sàn tiktok                            ${tiktok_shop}      ${item_id_0}
-    Xóa mapping hàng hóa trên sàn tiktok                            ${tiktok_shop}      ${item_id_1}
-    Xóa mapping hàng hóa trên sàn tiktok                            ${tiktok_shop}      ${item_id_2}
+    run keyword and ignore error    Xóa mapping hàng hóa trên sàn tiktok                            ${tiktok_shop}      ${item_id_0}
+    run keyword and ignore error    Xóa mapping hàng hóa trên sàn tiktok                            ${tiktok_shop}      ${item_id_1}
+    run keyword and ignore error    Xóa mapping hàng hóa trên sàn tiktok                            ${tiktok_shop}      ${item_id_2}
     Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_kv}         ${ten_hh_kv}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok        ${tiktok_shop}      ${sku_hh_san}     ${ma_hh_kv}    ${item_id_0}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok        ${tiktok_shop}      ${sku_hh_san}     ${ma_hh_kv}    ${item_id_1}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok        ${tiktok_shop}      ${sku_hh_san}     ${ma_hh_kv}    ${item_id_2}
+    Lấy thông tin cấu hình thiết lập                                tiktok
+    Tùy chỉnh đồng bộ mapping hàng hóa                              tiktok      ${False}
     delete product thr api                                          ${ma_hh_kv}
     Kiểm tra hủy liên kết 1-N giữa sản phẩm KV và sp sàn            ${sku_hh_san}   ${item_id_0}
     Kiểm tra hủy liên kết 1-N giữa sản phẩm KV và sp sàn            ${sku_hh_san}   ${item_id_1}
