@@ -27,7 +27,6 @@ ${shopee_api_partner_id}    841312
 ${shopee_api_secret_key}    bd0008a4a86d7d076480ce55ab4a9319493ffb141f150dac5b5b16081d4a5d62
 ${shopee_api_shop_id}       39732564
 
-
 #Lazada Shop
 ${lazada_api_endpoint}      https://api.lazada.vn/rest
 ${lazada_access_token}      50000700f32Bk5nraaagYfowgSSi7ijUhKxVGoHOmvlq1eb940eezFlxODB3chy
