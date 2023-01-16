@@ -54,5 +54,5 @@ Kiểm tra danh sách fanpage đã được kết nối
 Gộp danh sách các page
     [Documentation]    access_token của từng fanpage
     [Arguments]    ${list_page_id}    ${list_access_token}
-    Api gộp page       ${list_page_id}    ${list_access_token}
+    Api gộp page trong hội thoại       ${list_page_id}    ${list_access_token}
 

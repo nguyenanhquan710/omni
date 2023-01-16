@@ -15,7 +15,7 @@ Get thông tin danh sách hội thoại facebook
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]     ${response}
 
-Api gộp page
+Api gộp page trong hội thoại
     [Documentation]    access_token của từng page
     [Arguments]    ${list_page_id}    ${list_access_token}
     ${headers}    Create Dictionary       Authorization=${bearertoken}
