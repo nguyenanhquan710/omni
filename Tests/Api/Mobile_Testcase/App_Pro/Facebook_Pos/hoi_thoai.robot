@@ -1,28 +1,58 @@
 *** Settings ***
 Resource            ket_noi_quan_ly_fanpage_kw.robot
+Resource            ../../../../../Api/Mobile/api_facebook_hoi_thoai.robot
 Test Setup          Set bearer token cho testcase mobile
 
 *** Variables ***
-${page_id_1}                    102336728901336
+${page_id}                      102336728901336
 ${page_name}                    U là trời.
-${ten_ng_dung}                  Annt
-*** Test Cases ***
-Check gian hàng có HĐ face + Omni bằng tài khoản user
-     [Documentation]    Đăng nhập gian hàng có HĐ face + Omni bằng tài khoản user. User CÓ full quyền ở chi nhánh A và không có quyền xem + tạo ĐH/HĐ ở chi nhánh B
-     ...        Expect : Hiển thị các thông tin của TMĐT và Facebook như tk admin ở chi nhánh có quyền.Ở chi nhánh không có quyền, các thông tin chức năng TMĐT không hiển thị
-     ...        FB hiển thị tab hội thoại nhưng không cho phép tạo đơn
-     [Tags]     KOL-15885    smoke    mobile-api    pro    dev    live
-     Kiểm tra người dùng đã được tạo         ${ten_ng_dung}      ${ten_ng_dung}
-     Phân quyền user với quyền xem danh sách + tạo hóa đơn và đặt hàng     ${ten_ng_dung}     3035     quyen_dat_hang=${False}     quyen_hoa_don=${False}
-     Phân quyền user với quyền xem danh sách + tạo hóa đơn và đặt hàng     ${ten_ng_dung}     ${BRANCH_ID}     quyen_dat_hang=${True}     quyen_hoa_don=${True}
-     Đăng nhập bằng tài khoản nhân viên     annt      123
-     Kiểm tra quyền hiển thị đơn hàng ở chi nhánh có quyền xem danh sách + tạo hóa đơn và đặt hàng
-     Đổi chi nhánh trên app
-     Kiểm tra quyền hiển thị đơn hàng ở chi nhánh không có quyền xem danh sách + tạo hóa đơn và đặt hàng
 
-Check gian hàng HĐ face còn hạn + HĐ Omni hết hạn + username = user có quyền Xem + Tạo ĐH/HĐ trên 1 chi nhánh các chi nhánh còn lại không có quyền
-     [Tags]     KOL-15893    smoke    mobile-api    pro    dev    live
-     #Thay đổi ngày hết hạn gói sàn TMĐT      01/01/2023
-     ${resp1}      Lấy thông tin hợp đồng sàn TMĐT và Facebook
-     Kiểm tra gian hàng hết hạn gói sàn TMĐT
-     Kiểm tra gian hàng còn hạn gói Facebook
+*** Test Cases ***
+Danh sách hội thoại hiển thị
+    [Tags]    KOL-17331    smoke    mobile-api    pro    dev
+    Lấy thông tin danh sách hội thoại facebook    ${page_id}
+    Kiểm tra danh sách hội thoại được sắp xếp theo time giảm dần      ${danh_sach_hoi_thoai}
+    Kiểm tra hiển thị tin nhắn cuối cùng trong danh sách hội thoại    ${danh_sach_hoi_thoai}
+
+Gộp page
+    [Tags]    KOL-17334    smoke    mobile-api    pro    dev
+    Kiểm tra danh sách fanpage đã được kết nối    ${fanpage_id_fb_pos_list}       ${fanpage_name_fb_pos_list}     ${access_token_fb_pos_list}
+    Lấy thông tin Fanpage đã kết nối tại màn hình hội thoại     ${fanpage_id_fb_pos_list}[0]
+    Gộp danh sách các page                        ${fanpage_id_fb_pos_list}       ${access_token_fb_pos_list}
+
+*** Keywords ***
+Lấy thông tin danh sách hội thoại facebook
+    [Arguments]    ${page_id}
+    ${response}    Get thông tin danh sách hội thoại facebook    ${page_id}
+    set test variable    ${danh_sach_hoi_thoai}    ${response}
+
+Kiểm tra danh sách hội thoại được sắp xếp theo time giảm dần
+    [Arguments]    ${response}
+    ${timestamp}    get value from json    ${response.json()}     $..TimeStamp
+    ${time}      copy list    ${timestamp}
+    sort list    ${time}
+    Reverse List    ${time}
+    lists should be equal           ${timestamp}       ${time}
+
+Kiểm tra hiển thị tin nhắn cuối cùng trong danh sách hội thoại
+    [Arguments]    ${response}
+    ${message}    get value from json    ${response.json()}     $..Message
+    ${length}    get length    ${message}
+    FOR    ${i}    IN RANGE    ${length}
+        ${check}    run keyword and return status   Should Not Be Empty   ${message}[${i}]
+        run keyword if    '${check}'=='False'    FAIL
+    END
+
+Kiểm tra danh sách fanpage đã được kết nối
+    [Arguments]    ${fanpage_id_list}    ${fanpage_name_list}    ${access_token_list}
+    ${lenght}    get length    ${fanpage_id_list}
+    FOR    ${i}    IN RANGE    ${lenght}
+        ${check}    run keyword and return status    Lấy thông tin Fanpage đã kết nối tại màn hình hội thoại    ${fanpage_id_list}[${i}]
+        ${resp}     run keyword if    '${check}'=='False'    Thêm kết nối shop theo fanpage id    ${fanpage_id_list}[${i}]    ${fanpage_name_list}[${i}]    access_token=${access_token_list}[${i}]
+    END
+
+Gộp danh sách các page
+    [Documentation]    access_token của từng fanpage
+    [Arguments]    ${list_page_id}    ${list_access_token}
+    Api gộp page trong hội thoại       ${list_page_id}    ${list_access_token}
+
