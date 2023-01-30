@@ -2661,3 +2661,4 @@ Lấy thông tin hàng hóa KV
     [Arguments]    ${search_key}
     ${endpoint_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}    ${search_key}
     ${resp}    Get Request and return body    ${endpoint_hh_co_dvt}
+    [Return]    ${resp}

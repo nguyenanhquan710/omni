@@ -4,6 +4,8 @@ Library           RequestsLibrary
 Library           String
 Library           StringFormat
 Library           BuiltIn
+Resource          api_man_hinh_tong_quan.robot
+Resource          ../api_danhmuc_hanghoa.robot
 *** Variables ***
 *** Keywords ***
 Get thông tin danh sách hội thoại facebook
@@ -25,3 +27,36 @@ Api gộp page trong hội thoại
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]     ${response}
+
+Tạo khách hàng fb pos qua màn hình hội thoại
+    [Documentation]    Chỉ dùng cho testcase tạo đơn hàng fb pos, vì thông tin địa chỉ khách hàng đc fix cứng
+    [Arguments]     ${ten_kh}    ${sdt_kh}     ${uid_facebook}    ${page_id_fb}
+    # prepare data
+    ${ui_id}    generate random string     8     [LETTERS][NUMBERS]
+    # Post request
+    ${body}    set variable     {"Customer":{"Name":"${ten_kh}","Gender":false,"CustomerSocials":[{"UidFacebook":"${uid_facebook}","PsidFacebook":"${uid_facebook}","PageIdFacebook":"${page_id_fb}","Id":null,"RetailerId":${retailer_id},"BranchId":${BRANCH_ID},"CustomerId":null,"FanpageName":"${page_name}","FacebookName":"${ten_kh}","CompareCustomerId":null}],"Type":0,"IsActive":true,"BranchId":${BRANCH_ID},"ContactNumber":"${sdt_kh}","Address":"1 Yết Kiêu, Tỉnh Gia Lai","LocationId":213,"LocationName":"Gia Lai - Thành phố Pleiku","LastLocation":"Gia Lai - Thành phố Pleiku","WardName":"Phường Thống Nhất","LastWard":"Phường Thống Nhất","RetailerId":${retailer_id},"CustomerGroupDetails":[],"Uuid":"${ui_id}"}}
+    ${headers}    Create Dictionary       Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}
+    Create Session    session1    ${URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    Post request    session1    /api/customers    data=${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+
+Tạo phiếu mua hàng trên màn hình hội thoại facebook pos
+    [Arguments]    ${ten_kh}    ${ma_hh_kv}    ${so_luong}    ${tien_thu_khac}    ${sale_channel_id}=3840
+    # prepare data
+    ${cus_id}    set variable     162079
+    ${ui_id}    generate random string      12      [LETTERS][NUMBERS]
+    ${user_id}    get user Id
+    ${resp1}    Lấy thông tin hàng hóa KV    ${ma_hh_kv}
+    ${id_hh}    set variable     ${resp1['Data'][0]['ProductId']}
+    ${base_price}    set variable     ${resp1['Data'][0]['BasePrice']}
+    ${base_price}    convert to integer     ${base_price}
+    ${price}    evaluate      ${base_price}*${so_luong}
+    ${amount}    evaluate     ${tien_thu_khac}+${price}
+    # Post request
+    ${body}    set variable     {"Invoice":{"addToAccount":"","BranchId":${BRANCH_ID},"CreatedBy":${user_id},"CreatedByGivenName":"${RETAILER_NAME}","CreatedDate":"","CustomerId":${cus_id},"Description":"","Discount":0.0,"FromFbPos":true,"Id":-1,"InvoiceDetails":[{"BasePrice":${base_price},"Discount":0.0,"IsLotSerialControl":false,"IsRewardPoint":false,"Note":"","Price":${base_price},"ProductCode":"${ma_hh_kv}","ProductId":${id_hh},"ProductName":"${ma_hh_kv}","Quantity":${so_luong}.0,"Unit":"","Uuid":"Android69-6c962${ui_id}b75f1"}],"InvoiceOrderSurcharges":[{"Price":${tien_thu_khac},"SurValue":${tien_thu_khac},"SurchargeId":1059,"SurchargeName":"Trợ giá Shopee"}],"OrderCode":"","PayingAmount":${amount},"Payments":[{"AccountId":-1,"Amount":${amount},"Id":-1,"Method":"Transfer"}],"RetailerId":${retailer_id},"SaleChannelId":${sale_channel_id},"SoldById":${user_id},"SubTotal":0.0,"Surcharge":${tien_thu_khac},"Total":${amount},"TotalBeforeDiscount":${base_price},"Type":1,"UsingCod":0,"Uuid":"AndroidFBPOS6-46c6-${ui_id}-16fc673d4140"}}
+    ${headers}    Create Dictionary       Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}
+    Create Session    session1    https://mobile-api-dev.kiotonline.shop    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    Post request    session1    /invoices?v=1&widgetVersion=v3     data=${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
