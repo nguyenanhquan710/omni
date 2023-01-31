@@ -30,9 +30,56 @@ Lịch sử mua hàng
     Kiểm tra hàng hóa KV đã được tạo                ${ma_hh_kv}     hàng hóa test tạo đơn FB pos
     Kiểm tra khách hàng KV đã tồn tại               Huệ Nguyễn          0347856945
     Tạo phiếu mua hàng trên màn hình hội thoại facebook pos      Huệ Nguyễn    ${ma_hh_kv}     2    5000    sale_channel_id=369581
-adfgg
-#    Kiểm tra khách hàng KV đã tồn tại    0347856945
+
+Xóa bình luận gốc
+#    [Tags]     KOL-17372    smoke    mobile-api    pro    dev
+    Tạo bình luận ngẫu nhiên
+    Kiểm tra danh sách fanpage đã được kết nối          ${fanpage_id_fb_list_conversation}    ${fanpage_name_fb_list_conversation}    ${access_token_fb_list_conversation}
+    Viết bình luận trên fanpage fb                      ${post_id_conversation}[0]  ${access_token_fb_list_conversation}[0]     ${binh_luan}
+    Chờ đến khi bình luận vừa tạo xuất hiện trên màn hình hội thoại                 ${app_user_id}     ${binh_luan}
+    Viết bình luận con                                  ${id_comment}               ${access_token_fb_list_conversation}[0]     ${binh_luan}
+    Xóa bình luận                                       ${id_comment}               ${access_token_fb_list_conversation}[0]
+    ${resp}    Lấy danh sách bình luận trên màn hình hội thoại                      ${fanpage_id_fb_list_conversation}[0]    ${app_user_id}
+    ### đang lỗi chức năng xóa bình luận, nhưng bình luận không bị xóa trên màn hình hội thoại
+
+[Chi tiết bình luận] Thích bình luận
+    [Tags]     KOL-17373    smoke    mobile-api    pro    dev
+    Tạo bình luận ngẫu nhiên
+    Kiểm tra danh sách fanpage đã được kết nối          ${fanpage_id_fb_list_conversation}    ${fanpage_name_fb_list_conversation}    ${access_token_fb_list_conversation}
+    Viết bình luận trên fanpage fb                      ${post_id_conversation}[0]  ${access_token_fb_list_conversation}[0]     ${binh_luan}
+    Chờ đến khi bình luận vừa tạo xuất hiện trên màn hình hội thoại                 ${app_user_id}     ${binh_luan}
+    Like bình luận Facebook                ${id_comment}               ${access_token_fb_list_conversation}[0]
+    Kiểm tra Like thành công
+
 *** Keywords ***
+Kiểm tra Like thành công
+    wait until keyword succeeds     ${retry}x    ${retry_interval}    Kiểm tra bình luận đã được like
+
+Kiểm tra bình luận đã được like
+    ${res}    Lấy chi tiết bình luận     ${fanpage_id_fb_list_conversation}[0]     ${id_comment}    ${post_id_conversation}[0]
+    should contain     ${res.text}    "ReactionType":"like"
+
+Viết bình luận con
+    [Arguments]     ${post_id}     ${access_token_page_id}    ${message}
+    Viết bình luận trên fanpage fb     ${post_id}     ${access_token_page_id}    ${message}
+
+Chờ đến khi bình luận vừa tạo xuất hiện trên màn hình hội thoại
+    [Arguments]     ${fanpage_id}    ${message}
+    wait until keyword succeeds     ${retry}x    ${retry_interval}    Lấy thông tin bình luận vừa tạo    ${fanpage_id}    ${message}
+
+Lấy thông tin bình luận vừa tạo
+    [Arguments]    ${fanpage_id}    ${message}
+    ${resp}    Lấy danh sách bình luận trên màn hình hội thoại      ${fanpage_id_fb_list_conversation}[0]    ${app_user_id}
+    ${confirm}    get value from json     ${resp.json()}    $[0]['Message']
+    ${confirm}     convert to string    ${confirm}
+    should contain     ${confirm}     ${message}
+    ${id_comment}    get value from json     ${resp.json()}    $[0]['_id']
+    set test variable     ${id_comment}    ${id_comment}[0]
+
+Tạo bình luận ngẫu nhiên
+    ${binh_luan}    generate random string     8    [LETTERS][NUMBERS]
+    set test variable      ${binh_luan}     automation coment ${binh_luan}
+
 Kiểm tra khách hàng KV đã tồn tại
     [Arguments]    ${sdt_kh}      ${ten_kh}=kh test don hang
     ${cus_id}    ${cus_code}   Get customer id and code by number phone thr API     ${sdt_kh}

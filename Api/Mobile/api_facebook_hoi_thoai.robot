@@ -7,6 +7,7 @@ Library           BuiltIn
 Resource          api_man_hinh_tong_quan.robot
 Resource          ../api_danhmuc_hanghoa.robot
 *** Variables ***
+${endpoint_messenger}                 https://graph.facebook.com
 *** Keywords ***
 Get thông tin danh sách hội thoại facebook
     [Arguments]    ${page_id}
@@ -60,3 +61,54 @@ Tạo phiếu mua hàng trên màn hình hội thoại facebook pos
     ${response}    Post request    session1    /invoices?v=1&widgetVersion=v3     data=${body}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
+
+Viết bình luận trên fanpage fb
+    [Arguments]    ${post_id}     ${access_token_page_id}    ${message}
+    ${body}    create dictionary    message=${message}
+    ${headers}    Create Dictionary       Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}     Content-Length=149
+    Create Session    session1    ${endpoint_messenger}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    Post request    session1    /v7.0/${post_id}/comments?access_token=${access_token_page_id}    data=${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+
+Like bình luận Facebook
+    [Arguments]    ${conversation_id}    ${access_token}
+    ${headers}    Create Dictionary       Authorization=${bearertoken}     retailer=${RETAILER_NAME}
+    Create Session    session1    ${endpoint_messenger}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    Post request    session1    /${conversation_id}/likes?access_token=${access_token}
+    log    ${response.text}
+    should contain      ${response.text}     "success":true
+    Should Be Equal As Strings    ${response.status_code}    200
+
+Lấy danh sách bình luận trên màn hình hội thoại
+    [Arguments]    ${page_id}      ${app_user_id}
+    ${path}    set variable     /api/conversation/search?pageid=${page_id}&skips=[{"pageId":"${page_id}","skip":0}]&pageRoles=[{"pageId":"${page_id}","isRoleAdmin":true}]&unassigned=0&appUserId=${app_user_id}&tags=[]&staff=[]&post_ids=[]&limit=150&type=feed&customer_tags=[]&phone=0&email=0&correctSyntax=0&sortBy=time
+    log    ${path}
+    ${headers}    Create Dictionary       Authorization=${bearertoken}     retailer=${RETAILER_NAME}
+    Create Session    session1    ${fb_pos_api_endpoint}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    Get request    session1     ${path}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
+Xóa bình luận
+    [Arguments]    ${id_comment}     ${access_token}
+    ${path}    catenate     /${id_comment}?access_token=${access_token}
+    log    ${path}
+    ${headers}    Create Dictionary       Authorization=${bearertoken}     retailer=${RETAILER_NAME}
+    Create Session    session1    ${endpoint_messenger}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    Delete request    session1     ${path}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
+Lấy chi tiết bình luận
+    [Arguments]    ${page_id}      ${id_comment}    ${post_id}
+    ${path}    set variable     /conversation/detail?pageid=${page_id}&conversationid=${id_comment}&postid=${post_id}&limit=150&include_parent_info=1&type=feed
+    log    ${path}
+    ${headers}    Create Dictionary       Authorization=${bearertoken}     retailer=${RETAILER_NAME}
+    Create Session    session1    ${fb_pos_api_endpoint}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    Get request    session1     ${path}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
