@@ -46,6 +46,7 @@ ${sp_shopee_2}              AUTOPriceSync2
 
 [Shopee] Xóa hàng hóa khỏi bảng giá thiết lập với hàng hóa có liên kết với nhiều hàng hóa trên sàn
     [Tags]    KOL-7707    shopee     system    live   dev  api     price
+    Kiểm tra hàng hóa KV đã được tạo                                ${ma_sp_kv}        ${ma_sp_kv}
     Lấy id bảng giá                                                         AutoPricebook
     Lấy id hàng hóa trên KV                                                 ${ma_sp_kv}
     Thêm mới hàng hóa vào bảng giá qua API                                  ${pricebook_id}       ${id_sp_KV}
