@@ -101,3 +101,11 @@ ${API_URL_MOBILE}           https://mobile-api-dev.kiotonline.shop
                     ...         EAAGINEDhQzIBACZB7njEWUA2bkc86XBZwR13pIC36BV2WFJ1lfHZCIgGTNJnTm5O9wnZCuUAIE5vtsq5iUkx7IjhZCrBxYZBdolXQ3BXCYQiOgNTeuyY42sbvl8VkOFeNi6rOTapvN6sCPuJzLmzl4rpCJxZCG2lKcd6kl1SRMdjuXc1FkSkjfd
 @{fanpage_id_fb_pos_list}           102336728901336            205023670352648     103499714808323         171891621602866     111037168466134
 @{fanpage_name_fb_pos_list}         U là trời.                 Tracy 90            Thời trang công sở      Page zozobin        Page này dùng để test thôi nhé
+
+# Tài khoản fb Minh Thùy:    minhthuy16032017@gmail.com      pass: KiotOnline@1234567
+@{access_token_fb_list_conversation}                 EAAFuyBcZAz88BAPNgKtQEW6Tp2iQqMck98Eng8ZC52r7RZCgd6yaYNW4g105EiOVkYVgv94Skn6suh8nWO0AqulATUeuC47yaD7xbchlI4ZAc4FasXodbKFum7H7tDTSV2iqZBnGW9h229Cdhyty7u4JxqcqlIpwzTLRyeS8rMpufbu7eX8Wx
+@{fanpage_id_fb_list_conversation}                   102865455248266
+@{fanpage_name_fb_list_conversation}                 Page xteam test bussiness
+@{post_id_conversation}                              102865455248266_407513601450115
+${app_user_id}                                       102343337255201
+#@{conversation_id}                                      102865455248266_407513601450115
