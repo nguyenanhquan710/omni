@@ -45,7 +45,7 @@ ${tiki_shop}                KiotViet
 
 #Sendo Shop
 ${sendo_api_endpoint}       https://open.sendo.vn
-${sendo_shop_key}           4fae271f909940dcb81c570cdbc34f56
+${sendo_shop_key}           c052fa45895a468693f90f79cbd3f80e
 ${sendo_secret_key}         1d16c82e0ad94938ba5f31d2c49ae051
 ${sendo_shop}               KiotvietTest
 
