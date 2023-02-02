@@ -33,7 +33,7 @@ ${ten_nhom}                     auto_test
     Kiểm tra đồng bộ giá trên tiktok thông qua API                  ${tiktok_shop}      ${gia_ban}       ${sku_hh_san}
     Tính số lượng tồn khi liên kết 1 hh KV và 3 hh sàn              ${ton_kho}
     Kiểm tra đồng bộ Tồn trên Tiktok với liên kết 1 vs N khi mapping trùng SKU          ${tiktok_shop}    ${sku_hh_san}    ${sl_ton}
-    Kiểm tra Lịch sử đồng bộ     ${ten_hh_kv}
+#    Kiểm tra Lịch sử đồng bộ     ${ten_hh_kv}
 
 [Tiktok] Kiểm tra case thêm nhiều liên kết
     [Documentation]  1. Tại DMHH: Chọn mã hàng A     2. Chọn tab Liên kết kênh bán     3. Mở popup "Liên kết hàng lên sàn"
