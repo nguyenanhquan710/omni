@@ -357,3 +357,41 @@ Click 'chỉ hoàn tiền' đơn hàng lazada
     log    ${resp1.status_code}
     Should Be Equal As Strings    ${resp1.status_code}    200
     [Return]    ${resp1}
+
+Đăng bán sản phẩm lên sàn Lazada với hàng không có phân loại
+    [Arguments]     ${item_sku}     ${item_name}    ${description}    ${category_id}=4680   ${gia}=100000    ${ton}=1000    ${weight}=0.1    ${height}=10    ${length}=10   ${width}=10
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    ${data_create_oders}    Set Variable    {"kvProductId":0,"kvCategoryId":0,"itemSku":"${item_sku}","itemName":"${item_name}","description":"${description}","hasVariants":false,"weight":${weight},"originalPrice":${gia},"promotionPrice":0,"kvStock":${ton},"dimension":{"packageHeight":${height},"packageLength":${length},"packageWidth":${width}},"type":"COMPLETED","channelProducts":[{"Name":"${lazada_shop}","channelId":${channel_id},"channelType":1,"shopId":"${lazada_api_shop_id}","status":"STATUS","tierVariation":[],"categoryId":${category_id},"attributes":[{"attributeId":20000,"attributeValueList":[{"valueId":0,"attributeName":"brand","valueUnit":"","originalValueName":"No brand","attributeType":"normal"}]}],"image":{"imageIdList":["50a20b5b22a54c8814b9d14c3a9dbabf"],"imageUrlList":["https://vn-live-02.slatic.net/p/50a20b5b22a54c8814b9d14c3a9dbabf.png"]}}]}
+    Log    ${data_create_oders}
+    Create Session    lolo1    ${endpoint_kvpos_oders}   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    Post Request    lolo1    /omni/product-posts   data=${data_create_oders}    headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.text}
+    Log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    [Return]    ${resp}
+
+Đăng bán sản phẩm lên sàn Lazada với hàng phân loại
+    [Arguments]     ${item_sku}     ${item_name}    ${description}   ${list_option}   ${list_gia}    ${list_ton}     ${category_id}=4680     ${weight}=0.1    ${height}=10    ${length}=10   ${width}=10
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    ${count}            get length      ${list_gia}
+    ${variant_model}    set variable    ${EMPTY}
+    FOR    ${index}     IN RANGE     ${count}
+        ${variant_model}    catenate    ${variant_model}{"tierIndex":[${index}],"promotionPrice":0,"originalPrice":${list_gia}[${index}],"normalStock":${list_ton}[${index}],"modelSku":"${item_sku}-${index}"},
+    END
+    ${variant_model}    Get Substring   ${variant_model}    0    -1
+    ${option_list}      set variable    ${EMPTY}
+    FOR    ${item}      IN           @{list_option}
+        ${option_list}      catenate    ${option_list}{"image":{"imageId":"","imageUrl":""},"option":"${item}"},
+    END
+    ${option_list}      Get Substring   ${option_list}      0    -1
+
+    ${data_create_oders}     set variable    {"kvProductId":0,"kvCategoryId":0,"itemSku":"","itemName":"${item_name}","description":"${description}","hasVariants":true,"weight":${weight},"originalPrice":0,"promotionPrice":0,"kvStock":0,"dimension":{"packageHeight":${height},"packageLength":${length},"packageWidth":${width}},"type":"COMPLETED","variantModel":[${variant_model}],"channelProducts":[{"Name":"${lazada_shop}","sizeChart":"","channelId":${channel_id},"channelType":1,"shopId":"${lazada_api_shop_id}","status":"STATUS","tierVariation":[{"name":"Đơnvịtính","optionList":[${option_list}]}],"categoryId":${category_id},"attributes":[{"attributeId":20000,"attributeValueList":[{"valueId":0,"attributeName":"brand","valueUnit":"","originalValueName":"No brand","attributeType":"normal"}]}],"image":{"imageIdList":["50a20b5b22a54c8814b9d14c3a9dbabf"],"imageUrlList":["https://vn-live-02.slatic.net/p/50a20b5b22a54c8814b9d14c3a9dbabf.png"]}}]}
+    Log    ${data_create_oders}
+    Create Session    lolo1    ${endpoint_kvpos_oders}   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    Post Request    lolo1    /omni/product-posts   data=${data_create_oders}    headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.text}
+    Log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    [Return]    ${resp}

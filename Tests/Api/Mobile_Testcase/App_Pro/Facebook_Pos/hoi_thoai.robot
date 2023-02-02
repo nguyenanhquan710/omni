@@ -2,12 +2,17 @@
 Library             ../../../../../Common/Lib/authorize.py
 Resource            ket_noi_quan_ly_fanpage_kw.robot
 Resource            ../../../../../Api/Mobile/api_facebook_hoi_thoai.robot
+Resource            ../../../../../Api/Mobile/api_khach_hang.robot
+Resource            ../../../../../Api/api_khachhang.robot
 Test Setup          Set bearer token cho testcase mobile
 
 *** Variables ***
 ${page_id}                      102336728901336
 ${page_name}                    U là trời.
 ${access_token_U_la_troi}       EAAGINEDhQzIBACmTDK0kj0A5rHDCgEITxZBctk5s9cZBtGuSBuwkzpMrZCggj3i9ZBcLoZAqC3EpzAasNPXzuhZANZCQGzFCEqbMVPOZAD2m9bpffRnvDp8oaASuHsGd7tsKItvQMFVLwkeViHshpLwkU2AT9ZAeakY4HU0IjR3KZBp2rYcrUdpkZCZA
+${id_user_fb}                   8566123130126683
+${page_id_17334}                101077151865360
+${ma_hh_kv}                     mobile173391jdkl
 
 *** Test Cases ***
 Danh sách hội thoại hiển thị
@@ -35,7 +40,67 @@ Reply tin nhắn của user sau 7 ngày
     Lấy id cuộc hội thoại theo thời gian lần gửi tin nhắn gần nhất     ${page_id}
     Kiểm tra tin nhắn không gửi thành công cho user có tin nhắn cuối cùng sau 7 ngày  ${sender_id}      auto test     ${access_token_U_la_troi}
 
+Lịch sử mua hàng
+    [Tags]    KOL-17391    smoke    mobile-api    pro    dev
+    Kiểm tra hàng hóa KV đã được tạo                ${ma_hh_kv}     hàng hóa test tạo đơn FB pos
+    Kiểm tra khách hàng KV đã tồn tại               Huệ Nguyễn          0347856945
+    Tạo phiếu mua hàng trên màn hình hội thoại facebook pos      Huệ Nguyễn    ${ma_hh_kv}     2    5000    sale_channel_id=369581
+
+Xóa bình luận gốc
+#    [Tags]     KOL-17372    smoke    mobile-api    pro    dev
+    Tạo bình luận ngẫu nhiên
+    Kiểm tra danh sách fanpage đã được kết nối          ${fanpage_id_fb_list_conversation}    ${fanpage_name_fb_list_conversation}    ${access_token_fb_list_conversation}
+    Viết bình luận trên fanpage fb                      ${post_id_conversation}[0]  ${access_token_fb_list_conversation}[0]     ${binh_luan}
+    Chờ đến khi bình luận vừa tạo xuất hiện trên màn hình hội thoại                 ${app_user_id}     ${binh_luan}
+    Viết bình luận con                                  ${id_comment}               ${access_token_fb_list_conversation}[0]     ${binh_luan}
+    Xóa bình luận                                       ${id_comment}               ${access_token_fb_list_conversation}[0]
+    ${resp}    Lấy danh sách bình luận trên màn hình hội thoại                      ${fanpage_id_fb_list_conversation}[0]    ${app_user_id}
+    ### đang lỗi chức năng xóa bình luận, nhưng bình luận không bị xóa trên màn hình hội thoại
+
+[Chi tiết bình luận] Thích bình luận
+    [Tags]     KOL-17373    smoke    mobile-api    pro    dev
+    Tạo bình luận ngẫu nhiên
+    Kiểm tra danh sách fanpage đã được kết nối          ${fanpage_id_fb_list_conversation}    ${fanpage_name_fb_list_conversation}    ${access_token_fb_list_conversation}
+    Viết bình luận trên fanpage fb                      ${post_id_conversation}[0]  ${access_token_fb_list_conversation}[0]     ${binh_luan}
+    Chờ đến khi bình luận vừa tạo xuất hiện trên màn hình hội thoại                 ${app_user_id}     ${binh_luan}
+    Like bình luận Facebook                ${id_comment}               ${access_token_fb_list_conversation}[0]
+    Kiểm tra Like thành công
+
 *** Keywords ***
+Kiểm tra Like thành công
+    wait until keyword succeeds     ${retry}x    ${retry_interval}    Kiểm tra bình luận đã được like
+
+Kiểm tra bình luận đã được like
+    ${res}    Lấy chi tiết bình luận     ${fanpage_id_fb_list_conversation}[0]     ${id_comment}    ${post_id_conversation}[0]
+    should contain     ${res.text}    "ReactionType":"like"
+
+Viết bình luận con
+    [Arguments]     ${post_id}     ${access_token_page_id}    ${message}
+    Viết bình luận trên fanpage fb     ${post_id}     ${access_token_page_id}    ${message}
+
+Chờ đến khi bình luận vừa tạo xuất hiện trên màn hình hội thoại
+    [Arguments]     ${fanpage_id}    ${message}
+    wait until keyword succeeds     ${retry}x    ${retry_interval}    Lấy thông tin bình luận vừa tạo    ${fanpage_id}    ${message}
+
+Lấy thông tin bình luận vừa tạo
+    [Arguments]    ${fanpage_id}    ${message}
+    ${resp}    Lấy danh sách bình luận trên màn hình hội thoại      ${fanpage_id_fb_list_conversation}[0]    ${app_user_id}
+    ${confirm}    get value from json     ${resp.json()}    $[0]['Message']
+    ${confirm}     convert to string    ${confirm}
+    should contain     ${confirm}     ${message}
+    ${id_comment}    get value from json     ${resp.json()}    $[0]['_id']
+    set test variable     ${id_comment}    ${id_comment}[0]
+
+Tạo bình luận ngẫu nhiên
+    ${binh_luan}    generate random string     8    [LETTERS][NUMBERS]
+    set test variable      ${binh_luan}     automation coment ${binh_luan}
+
+Kiểm tra khách hàng KV đã tồn tại
+    [Arguments]    ${sdt_kh}      ${ten_kh}=kh test don hang
+    ${cus_id}    ${cus_code}   Get customer id and code by number phone thr API     ${sdt_kh}
+    ${check}      run keyword and return status     should be true      '${cus_id}'!='0'
+    run keyword if    '${check}'=='False'    Tạo khách hàng fb pos qua màn hình hội thoại      ${ten_kh}        ${sdt_kh}    ${id_user_fb}     ${page_id_17334}
+
 Lấy thông tin danh sách hội thoại facebook
     [Arguments]    ${page_id}
     ${response}    Get thông tin danh sách hội thoại facebook    ${page_id}
