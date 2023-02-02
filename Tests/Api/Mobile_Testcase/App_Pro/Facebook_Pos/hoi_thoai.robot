@@ -25,20 +25,26 @@ Danh sách hội thoại hiển thị
 Gộp page
     [Tags]    KOL-17334    smoke    system    mobile-api    pro    dev
     Kiểm tra danh sách fanpage đã được kết nối    ${fanpage_id_fb_pos_list}       ${fanpage_name_fb_pos_list}     ${access_token_fb_pos_list}
-    Lấy thông tin Fanpage đã kết nối tại màn hình hội thoại     ${fanpage_id_fb_pos_list}[0]
+    Lấy thông tin Fanpage đã kết nối tại màn hình hội thoại                       ${fanpage_id_fb_pos_list}[0]
     Gộp danh sách các page                        ${fanpage_id_fb_pos_list}       ${access_token_fb_pos_list}
 
 Reply tin nhắn của user trước 7 ngày
     [Tags]    KOL-17356    smoke    system    mobile-api    pro    dev
     Kiểm tra danh sách fanpage đã được kết nối    ${fanpage_id_fb_pos_list}         ${fanpage_name_fb_pos_list}     ${access_token_fb_pos_list}
-    Lấy id khách hàng theo tên khách hàng trong messenger             ${page_id}    Anh Quân Nguyễn
+    Lấy id khách hàng theo tên khách hàng trong messenger                           ${page_id}    Anh Quân Nguyễn
     Gửi tin nhắn cho khách hàng trong messenger   ${sender_id}        auto test     ${access_token_U_la_troi}
 
 Reply tin nhắn của user sau 7 ngày
     [Tags]    KOL-17357    smoke    system    mobile-api    pro    dev
-    Kiểm tra danh sách fanpage đã được kết nối    ${fanpage_id_fb_pos_list}          ${fanpage_name_fb_pos_list}     ${access_token_fb_pos_list}
-    Lấy id cuộc hội thoại theo thời gian lần gửi tin nhắn gần nhất     ${page_id}
+    Kiểm tra danh sách fanpage đã được kết nối    ${fanpage_id_fb_pos_list}           ${fanpage_name_fb_pos_list}     ${access_token_fb_pos_list}
+    Lấy id cuộc hội thoại theo thời gian lần gửi tin nhắn gần nhất                    ${page_id}
     Kiểm tra tin nhắn không gửi thành công cho user có tin nhắn cuối cùng sau 7 ngày  ${sender_id}      auto test     ${access_token_U_la_troi}
+
+Reply với text
+    [Tags]    KOL-17357    smoke    system    mobile-api    pro    dev
+    Kiểm tra danh sách fanpage đã được kết nối    ${fanpage_id_fb_pos_list}         ${fanpage_name_fb_pos_list}     ${access_token_fb_pos_list}
+    Lấy id khách hàng theo tên khách hàng trong messenger                           ${page_id}    Anh Quân Nguyễn
+
 
 Lịch sử mua hàng
     [Tags]    KOL-17391    smoke    mobile-api    pro    dev
