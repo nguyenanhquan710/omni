@@ -18,22 +18,22 @@ ${ten_nhom}                     auto_test
     [Setup]     run keyword and ignore error                        delete product thr api              11132tiktokMAP
     Lấy thông tin cấu hình thiết lập                                tiktok
     Tùy chỉnh đồng bộ mapping hàng hóa                              tiktok                  auto_mapping_product=${True}
-#    lấy thông tin cấu hình thiết lập                                tiktok
-#    Bật đồng bộ tồn                                                 tiktok                  distribute_multimapping=True
-#    Tạo biến hàng hóa cho sp trùng sku và sp KV                     11132tiktokMAP          11132tiktokMAP     11132titok maping hh 1 - N khi thêm hh
-#    Tạo tồn ngẫu nhiên hh KV
-#    Tạo giá bán ngẫu nhiên hh KV
-#    Kiểm tra và hủy liên kết hh đối với sp trên sàn                ${sku_hh_san}
-#    Lấy thông tin cấu hình thiết lập                                tiktok
-#    Tùy chỉnh đồng bộ mapping hàng hóa                              tiktok          auto_mapping_product=${True}
-#    Tạo hàng hoá KV trên trang Danh mục qua API                     ${ma_hh_kv}     ${ten_hh_kv}        ${ten_nhom}         ${gia_ban}      5000      ${ton_kho}
-#    Check liên kết 1 - N giữa SP sàn và KV                          ${ma_hh_kv}     ${ten_hh_san_0}     ${ten_hh_san_1}     ${ten_hh_san_2}
-#    Check liên kết 1 - n tại thông tin liên kết kênh bán tại danh mục hàng hóa      ${ma_hh_kv}         "ProductName":"${ten_hh_san_1}"    "ProductName":"${ten_hh_san_2}"     "ProductName":"${ten_hh_san_0}"
-#    # Kiểm tra đồng bộ tồn 7. Kiểm tra đồng bộ giá8. Kiểm tra lstt
-#    Kiểm tra đồng bộ giá trên tiktok thông qua API                  ${tiktok_shop}      ${gia_ban}       ${sku_hh_san}
-#    Tính số lượng tồn khi liên kết 1 hh KV và 3 hh sàn              ${ton_kho}
-#    Kiểm tra đồng bộ Tồn trên Tiktok với liên kết 1 vs N khi mapping trùng SKU          ${tiktok_shop}    ${sku_hh_san}    ${sl_ton}
-#    Kiểm tra Lịch sử đồng bộ     ${ten_hh_kv}
+    lấy thông tin cấu hình thiết lập                                tiktok
+    Bật đồng bộ tồn                                                 tiktok                  distribute_multimapping=True
+    Tạo biến hàng hóa cho sp trùng sku và sp KV                     11132tiktokMAP          11132tiktokMAP     11132titok maping hh 1 - N khi thêm hh
+    Tạo tồn ngẫu nhiên hh KV
+    Tạo giá bán ngẫu nhiên hh KV
+    Kiểm tra và hủy liên kết hh đối với sp trên sàn                ${sku_hh_san}
+    Lấy thông tin cấu hình thiết lập                                tiktok
+    Tùy chỉnh đồng bộ mapping hàng hóa                              tiktok          auto_mapping_product=${True}
+    Tạo hàng hoá KV trên trang Danh mục qua API                     ${ma_hh_kv}     ${ten_hh_kv}        ${ten_nhom}         ${gia_ban}      5000      ${ton_kho}
+    Check liên kết 1 - N giữa SP sàn và KV                          ${ma_hh_kv}     ${ten_hh_san_0}     ${ten_hh_san_1}     ${ten_hh_san_2}
+    Check liên kết 1 - n tại thông tin liên kết kênh bán tại danh mục hàng hóa      ${ma_hh_kv}         "ProductName":"${ten_hh_san_1}"    "ProductName":"${ten_hh_san_2}"     "ProductName":"${ten_hh_san_0}"
+    # Kiểm tra đồng bộ tồn 7. Kiểm tra đồng bộ giá8. Kiểm tra lstt
+    Kiểm tra đồng bộ giá trên tiktok thông qua API                  ${tiktok_shop}      ${gia_ban}       ${sku_hh_san}
+    Tính số lượng tồn khi liên kết 1 hh KV và 3 hh sàn              ${ton_kho}
+    Kiểm tra đồng bộ Tồn trên Tiktok với liên kết 1 vs N khi mapping trùng SKU          ${tiktok_shop}    ${sku_hh_san}    ${sl_ton}
+    Kiểm tra Lịch sử đồng bộ     ${ten_hh_kv}
 
 [Tiktok] Kiểm tra case thêm nhiều liên kết
     [Documentation]  1. Tại DMHH: Chọn mã hàng A     2. Chọn tab Liên kết kênh bán     3. Mở popup "Liên kết hàng lên sàn"
