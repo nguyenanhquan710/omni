@@ -9,7 +9,6 @@ Test Setup          Set bearer token cho testcase mobile
 *** Variables ***
 ${page_id}                      102336728901336
 ${page_name}                    U là trời.
-${access_token_U_la_troi}       EAAGINEDhQzIBACmTDK0kj0A5rHDCgEITxZBctk5s9cZBtGuSBuwkzpMrZCggj3i9ZBcLoZAqC3EpzAasNPXzuhZANZCQGzFCEqbMVPOZAD2m9bpffRnvDp8oaASuHsGd7tsKItvQMFVLwkeViHshpLwkU2AT9ZAeakY4HU0IjR3KZBp2rYcrUdpkZCZA
 ${id_user_fb}                   8566123130126683
 ${page_id_17334}                101077151865360
 ${ma_hh_kv}                     mobile173391jdkl
@@ -32,19 +31,19 @@ Reply tin nhắn của user trước 7 ngày
     [Tags]    KOL-17356    smoke    system    mobile-api    pro    dev
     Kiểm tra danh sách fanpage đã được kết nối    ${fanpage_id_fb_pos_list}         ${fanpage_name_fb_pos_list}     ${access_token_fb_pos_list}
     Lấy id khách hàng theo tên khách hàng trong messenger                           ${page_id}    Anh Quân Nguyễn
-    Gửi tin nhắn cho khách hàng trong messenger   ${sender_id}        auto test     ${access_token_U_la_troi}
+    Gửi tin nhắn cho khách hàng trong messenger   ${sender_id}        auto test     ${access_token_fb_pos_list}[0]
 
 Reply tin nhắn của user sau 7 ngày
     [Tags]    KOL-17357    smoke    system    mobile-api    pro    dev
     Kiểm tra danh sách fanpage đã được kết nối    ${fanpage_id_fb_pos_list}           ${fanpage_name_fb_pos_list}     ${access_token_fb_pos_list}
     Lấy id cuộc hội thoại theo thời gian lần gửi tin nhắn gần nhất                    ${page_id}
-    Kiểm tra tin nhắn không gửi thành công cho user có tin nhắn cuối cùng sau 7 ngày  ${sender_id}      auto test     ${access_token_U_la_troi}
+    Kiểm tra tin nhắn không gửi thành công cho user có tin nhắn cuối cùng sau 7 ngày  ${sender_id}      auto test     ${access_token_fb_pos_list}[0]
 
 Reply với text
     [Tags]    KOL-17363    smoke    system    mobile-api    pro    dev
     Kiểm tra danh sách fanpage đã được kết nối    ${fanpage_id_fb_pos_list}         ${fanpage_name_fb_pos_list}     ${access_token_fb_pos_list}
     Lấy cuộc hội thoại có tin nhắn là text        ${page_id}                        Anh Quân Nguyễn
-    Gửi tin nhắn cho khách hàng trong messenger   ${sender_id}        auto test     ${access_token_U_la_troi}
+    Gửi tin nhắn cho khách hàng trong messenger   ${sender_id}        auto test     ${access_token_fb_pos_list}[0]
 
 
 Lịch sử mua hàng
