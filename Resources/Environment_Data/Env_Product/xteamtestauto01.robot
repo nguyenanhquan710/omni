@@ -78,6 +78,7 @@ ${fb_extended_token}        EAAGINEDhQzIBALBoc2K8CINANFjymI36nrsXMnjdOzl0f72LhWS
 ${fb_pos_retailer_id}       1139555
 ${fb_pos_api_endpoint}      https://fbc.kiotapi.com
 ${endpoint_kvpos_oders}     https://kol.kiotonline.com
+${endpoint_messenger_fb}    https://graph.facebook.com
 
 #Mobile
 ${Retailer}                 xteamtestauto01

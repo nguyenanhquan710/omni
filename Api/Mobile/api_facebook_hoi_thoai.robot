@@ -112,3 +112,15 @@ Lấy chi tiết bình luận
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
+
+Api gửi tin nhắn theo id khách hàng
+    [Documentation]    SenderId là id khách hàng trong messenger
+    [Arguments]     ${sender_id}        ${text}         ${access_token_page_fb}
+    ${data}    set variable   {"message":{"text":"${text}","metadata":""},"messaging_type":"RESPONSE","recipient":{"id":"${sender_id}"}}
+    log     ${data}
+    ${headers}    Create Dictionary    Content-Type=application/json
+    Create Session    session1    ${endpoint_messenger_fb}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    Post request    session1    /v8.0/me/messages?access_token=${access_token_page_fb}    data=${data}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]     ${response}
