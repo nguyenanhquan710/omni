@@ -41,9 +41,10 @@ Reply tin nhắn của user sau 7 ngày
     Kiểm tra tin nhắn không gửi thành công cho user có tin nhắn cuối cùng sau 7 ngày  ${sender_id}      auto test     ${access_token_U_la_troi}
 
 Reply với text
-    [Tags]    KOL-17357    smoke    system    mobile-api    pro    dev
+    [Tags]    KOL-17363    smoke    system    mobile-api    pro    dev
     Kiểm tra danh sách fanpage đã được kết nối    ${fanpage_id_fb_pos_list}         ${fanpage_name_fb_pos_list}     ${access_token_fb_pos_list}
-    Lấy id khách hàng theo tên khách hàng trong messenger                           ${page_id}    Anh Quân Nguyễn
+    Lấy cuộc hội thoại có tin nhắn là text        ${page_id}                        Anh Quân Nguyễn
+    Gửi tin nhắn cho khách hàng trong messenger   ${sender_id}        auto test     ${access_token_U_la_troi}
 
 
 Lịch sử mua hàng
@@ -185,3 +186,8 @@ Kiểm tra tin nhắn không gửi thành công cho user có tin nhắn cuối c
     [Arguments]    ${sender_id}        ${text}         ${access_token_page_fb}
     ${check}       ${response}    run keyword and ignore error    Api gửi tin nhắn theo id khách hàng     ${sender_id}        ${text}         ${access_token_page_fb}
     should be equal as strings    ${check}    FAIL
+
+Lấy cuộc hội thoại có tin nhắn là text
+    [Arguments]    ${page_id}       ${ten_user}
+    Lấy thông tin danh sách hội thoại facebook    ${page_id}
+    Lấy id khách hàng theo tên khách hàng trong messenger      ${page_id}    ${ten_user}
