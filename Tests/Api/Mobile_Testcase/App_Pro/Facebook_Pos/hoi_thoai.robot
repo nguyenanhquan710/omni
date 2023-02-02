@@ -35,8 +35,6 @@ Reply tin nhắn của user sau 7 ngày
     Lấy id cuộc hội thoại theo thời gian lần gửi tin nhắn gần nhất     ${page_id}
     Kiểm tra tin nhắn không gửi thành công cho user có tin nhắn cuối cùng sau 7 ngày  ${sender_id}      auto test     ${access_token_U_la_troi}
 
-
-
 *** Keywords ***
 Lấy thông tin danh sách hội thoại facebook
     [Arguments]    ${page_id}
@@ -114,4 +112,5 @@ Lấy id cuộc hội thoại theo thời gian lần gửi tin nhắn gần nh�
 
 Kiểm tra tin nhắn không gửi thành công cho user có tin nhắn cuối cùng sau 7 ngày
     [Arguments]    ${sender_id}        ${text}         ${access_token_page_fb}
-    Gửi tin nhắn cho khách hàng trong messenger   ${sender_id}        ${text}         ${access_token_page_fb}
+    ${check}       ${response}    run keyword and ignore error    Api gửi tin nhắn theo id khách hàng     ${sender_id}        ${text}         ${access_token_page_fb}
+    should be equal as strings    ${check}    FAIL
