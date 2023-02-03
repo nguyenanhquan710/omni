@@ -54,12 +54,12 @@ ${sendo_auth_id}            923
 ${sendo_api_shop_id}        852139
 
 #Tiktok Shop
-${tiktok_shop}              An95 Store
+${tiktok_shop}              KiotOnline2023
 ${tiktok_auth_id}           831
 ${tiktok_app_key}           4sse9g
 ${tiktok_app_secret}        cc8a4ed452ef113fb03955106e90990bd9c22247
 ${tiktok_bearer_token}      ROW_5zLfPAAAAAD-FkkvC3Jr9hXMshgcbe_I-IRAl5Ycw6BH-rFKn_dTHWGPWi6iIVRHI08SzD_PwbRrLdk8LAvgE1CaBBCWWMiH5zKCrxzbm2RLbLCfc-bOWA
-${tiktok_api_shop_id}       7494627850020292845
+${tiktok_api_shop_id}       7494921383131121892
 
 #Tool
 ${endpoint_shopee_tool}         https://shopee-tool-dev.kiotonline.shop
