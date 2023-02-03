@@ -25,8 +25,26 @@ Danh sách hội thoại hiển thị
 Gộp page
     [Tags]    KOL-17334    smoke    system    mobile-api    pro    dev
     Kiểm tra danh sách fanpage đã được kết nối    ${fanpage_id_fb_pos_list}       ${fanpage_name_fb_pos_list}     ${access_token_fb_pos_list}
-    Lấy thông tin Fanpage đã kết nối tại màn hình hội thoại     ${fanpage_id_fb_pos_list}[0]
+    Lấy thông tin Fanpage đã kết nối tại màn hình hội thoại                       ${fanpage_id_fb_pos_list}[0]
     Gộp danh sách các page                        ${fanpage_id_fb_pos_list}       ${access_token_fb_pos_list}
+
+Reply tin nhắn của user trước 7 ngày
+    [Tags]    KOL-17356    smoke    system    mobile-api    pro    dev
+    Kiểm tra danh sách fanpage đã được kết nối    ${fanpage_id_fb_pos_list}         ${fanpage_name_fb_pos_list}     ${access_token_fb_pos_list}
+    Lấy id khách hàng theo tên khách hàng trong messenger                           ${page_id}    Anh Quân Nguyễn
+    Gửi tin nhắn cho khách hàng trong messenger   ${sender_id}        auto test     ${access_token_fb_pos_list}[0]
+
+Reply tin nhắn của user sau 7 ngày
+    [Tags]    KOL-17357    smoke    system    mobile-api    pro    dev
+    Kiểm tra danh sách fanpage đã được kết nối    ${fanpage_id_fb_pos_list}           ${fanpage_name_fb_pos_list}     ${access_token_fb_pos_list}
+    Lấy id cuộc hội thoại theo thời gian lần gửi tin nhắn gần nhất                    ${page_id}
+    Kiểm tra tin nhắn không gửi thành công cho user có tin nhắn cuối cùng sau 7 ngày  ${sender_id}      auto test     ${access_token_fb_pos_list}[0]
+
+Reply với text
+    [Tags]    KOL-17363    smoke    system    mobile-api    pro    dev
+    Kiểm tra danh sách fanpage đã được kết nối    ${fanpage_id_fb_pos_list}         ${fanpage_name_fb_pos_list}     ${access_token_fb_pos_list}
+    Lấy cuộc hội thoại có tin nhắn là text        ${page_id}                        Anh Quân Nguyễn
+    Gửi tin nhắn cho khách hàng trong messenger   ${sender_id}        auto test     ${access_token_fb_pos_list}[0]
 
 Lịch sử mua hàng
     [Tags]    KOL-17391    smoke    mobile-api    pro    dev
@@ -53,19 +71,6 @@ Xóa bình luận gốc
     Chờ đến khi bình luận vừa tạo xuất hiện trên màn hình hội thoại                 ${app_user_id}     ${binh_luan}
     Like bình luận Facebook                ${id_comment}               ${access_token_fb_list_conversation}[0]
     Kiểm tra Like thành công
-
-Reply tin nhắn của user trước 7 ngày
-    [Tags]    KOL-17356    smoke    system    mobile-api    pro    dev
-    Kiểm tra danh sách fanpage đã được kết nối    ${fanpage_id_fb_pos_list}         ${fanpage_name_fb_pos_list}     ${access_token_fb_pos_list}
-    Lấy id khách hàng theo tên khách hàng trong messenger             ${page_id}    Anh Quân Nguyễn
-    Gửi tin nhắn cho khách hàng trong messenger   ${sender_id}        auto test     ${access_token_U_la_troi}
-
-Reply tin nhắn của user sau 7 ngày
-    [Tags]    KOL-17357    smoke    system    mobile-api    pro    dev
-    Kiểm tra danh sách fanpage đã được kết nối    ${fanpage_id_fb_pos_list}          ${fanpage_name_fb_pos_list}     ${access_token_fb_pos_list}
-    Lấy id cuộc hội thoại theo thời gian lần gửi tin nhắn gần nhất     ${page_id}
-    Kiểm tra tin nhắn không gửi thành công cho user có tin nhắn cuối cùng sau 7 ngày  ${sender_id}      auto test     ${access_token_U_la_troi}
-
 *** Keywords ***
 Kiểm tra Like thành công
     wait until keyword succeeds     ${retry}x    ${retry_interval}    Kiểm tra bình luận đã được like
@@ -177,4 +182,10 @@ Lấy id cuộc hội thoại theo thời gian lần gửi tin nhắn gần nh�
 
 Kiểm tra tin nhắn không gửi thành công cho user có tin nhắn cuối cùng sau 7 ngày
     [Arguments]    ${sender_id}        ${text}         ${access_token_page_fb}
-    Gửi tin nhắn cho khách hàng trong messenger   ${sender_id}        ${text}         ${access_token_page_fb}
+    ${check}       ${response}    run keyword and ignore error    Api gửi tin nhắn theo id khách hàng     ${sender_id}        ${text}         ${access_token_page_fb}
+    should be equal as strings    ${check}    FAIL
+
+Lấy cuộc hội thoại có tin nhắn là text
+    [Arguments]    ${page_id}       ${ten_user}
+    Lấy thông tin danh sách hội thoại facebook    ${page_id}
+    Lấy id khách hàng theo tên khách hàng trong messenger      ${page_id}    ${ten_user}

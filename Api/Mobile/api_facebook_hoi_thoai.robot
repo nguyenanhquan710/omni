@@ -7,7 +7,6 @@ Library           BuiltIn
 Resource          api_man_hinh_tong_quan.robot
 Resource          ../api_danhmuc_hanghoa.robot
 *** Variables ***
-${endpoint_messenger}                 https://graph.facebook.com
 *** Keywords ***
 Get thông tin danh sách hội thoại facebook
     [Arguments]    ${page_id}
