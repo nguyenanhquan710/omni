@@ -1675,7 +1675,7 @@ Tùy chỉnh đồng bộ mapping hàng hóa
     create session    API   ${CHANNEL_API_V2}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${san_tmdt}     convert to lower case     ${san_tmdt}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
-    log     ${response}
+    log     ${response.text}
 
 Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi
    [Arguments]    ${san_tmdt}    ${auto_delete_mapping_product}=${True}
