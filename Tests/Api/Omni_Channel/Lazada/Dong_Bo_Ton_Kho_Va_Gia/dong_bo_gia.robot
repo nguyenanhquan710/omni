@@ -15,9 +15,9 @@ ${ma_sp_kv}                   AUTOinventoryCaseLazada
 [Lazada] Đồng bộ giá bán trên lazada theo bảng giá chung
     [Tags]    KOL-1626    lazada   smoke   system   live    dev  api    price
     [Setup]    Kiểm tra hàng hóa KV đã được tạo             ${ma_sp_kv}           ${ten_sp_lazada}
+    Mapping hàng hóa trên sàn Lazada với sản phẩm KV        ${ma_sku_lazada}      ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập                        lazada
     Bật đồng bộ giá                                         lazada
-    Mapping hàng hóa trên sàn Lazada với sản phẩm KV        ${ma_sku_lazada}      ${ma_sp_kv}
     Lấy item id của sản phẩm                                ${lazada_shop}        ${ma_sp_kv}
     Thay đổi giá của sản phẩm                               ${ma_sp_kv}
     Kiểm tra đồng bộ giá trên Lazada thông qua API
@@ -27,9 +27,9 @@ ${ma_sp_kv}                   AUTOinventoryCaseLazada
     Lấy id hàng hóa trên KV                                 ${ma_sp_kv}
     Lấy id bảng giá                                         AutoPricebook
     Xóa hàng hóa khỏi bảng giá qua API                      ${pricebook_id}      ${id_sp_kv}
+    Mapping hàng hóa trên sàn Lazada với sản phẩm KV        ${ma_sku_lazada}     ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập                        lazada
     Bật đồng bộ giá                                         lazada               ${pricebook_id}        ${pricebook_id}
-    Mapping hàng hóa trên sàn Lazada với sản phẩm KV        ${ma_sku_lazada}     ${ma_sp_kv}
     Thêm mới hàng hóa vào bảng giá qua API                  ${pricebook_id}      ${id_sp_kv}
     Thay đổi giá bán theo VND trong bảng giá qua API        AutoPricebook        20000                  ${pricebook_id}
     Get thông tin bảng giá qua API                          ${pricebook_id}      ${ma_sp_kv}
@@ -41,9 +41,9 @@ ${ma_sp_kv}                   AUTOinventoryCaseLazada
     Lấy id hàng hóa trên KV                                 ${ma_sp_kv}
     Lấy id bảng giá                                         AutoPricebook
     Xóa hàng hóa khỏi bảng giá qua API                      ${pricebook_id}       ${id_sp_kv}
+    Mapping hàng hóa trên sàn Lazada với sản phẩm KV        ${ma_sku_lazada}      ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập                        lazada
     Bật đồng bộ giá                                         lazada                ${pricebook_id}        ${pricebook_id}
-    Mapping hàng hóa trên sàn Lazada với sản phẩm KV        ${ma_sku_lazada}      ${ma_sp_kv}
     Thay đổi giá bán theo VND trong bảng giá qua API        AutoPricebook         5000                   ${pricebook_id}
     Thêm mới hàng hóa vào bảng giá qua API                  ${pricebook_id}       ${id_sp_kv}
     Get thông tin bảng giá qua API                          ${pricebook_id}       ${ma_sp_kv}
@@ -55,9 +55,9 @@ ${ma_sp_kv}                   AUTOinventoryCaseLazada
     Lấy id hàng hóa trên KV                                     ${ma_sp_kv}
     Lấy id bảng giá                                             AutoPricebook
     Thêm mới hàng hóa vào bảng giá qua API                      ${pricebook_id}       ${id_sp_kv}
+    Mapping hàng hóa trên sàn Lazada với sản phẩm KV            ${ma_sku_lazada}      ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập                            lazada
     Bật đồng bộ giá                                             lazada                ${pricebook_id}     ${pricebook_id}
-    Mapping hàng hóa trên sàn Lazada với sản phẩm KV            ${ma_sku_lazada}      ${ma_sp_kv}
     Xóa hàng hóa khỏi bảng giá qua API                          ${pricebook_id}       ${id_sp_kv}
     Lấy item id của sản phẩm                                    ${lazada_shop}        ${ma_sp_kv}
     Kiểm tra giá của hàng hóa trên sàn đã đồng bộ về bảng giá chung                   ${ma_sp_kv}
@@ -68,9 +68,9 @@ ${ma_sp_kv}                   AUTOinventoryCaseLazada
 [Lazada] Kiểm tra đồng bộ giá bán khi liên kết hàng hóa
     [Tags]    KOL-10274    lazada     system    live   dev  api     price
     Lấy id hàng hóa trên KV                                     ${ma_sp_kv}
+    Mapping hàng hóa trên sàn Lazada với sản phẩm KV            ${ma_sku_lazada}   ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập                            lazada
     Bật đồng bộ giá                                             lazada
-    Mapping hàng hóa trên sàn Lazada với sản phẩm KV            ${ma_sku_lazada}   ${ma_sp_kv}
     Lấy item id của sản phẩm                                    ${lazada_shop}        ${ma_sp_kv}
     Kiểm tra đồng bộ giá khi vừa liên kết hàng hóa              ${ma_sp_kv}
 
@@ -79,9 +79,9 @@ ${ma_sp_kv}                   AUTOinventoryCaseLazada
     Lấy id hàng hóa trên KV                                     ${ma_sp_kv}
     Lấy id bảng giá                                             AutoPricebook
     Thêm mới hàng hóa vào bảng giá qua API                      ${pricebook_id}       ${id_sp_kv}
+    Mapping hàng hóa trên sàn Lazada với sản phẩm KV            ${ma_sku_lazada}      ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập                            lazada
     Bật đồng bộ giá                                             lazada
-    Mapping hàng hóa trên sàn Lazada với sản phẩm KV            ${ma_sku_lazada}      ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập                            lazada
     Bật đồng bộ giá                                             lazada                ${pricebook_id}        ${pricebook_id}
     Get thông tin bảng giá qua API                              ${pricebook_id}       ${ma_sp_kv}
