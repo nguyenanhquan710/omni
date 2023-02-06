@@ -45,7 +45,6 @@ Reply với text
     Lấy cuộc hội thoại có tin nhắn là text        ${page_id}                        Anh Quân Nguyễn
     Gửi tin nhắn cho khách hàng trong messenger   ${sender_id}        auto test     ${access_token_fb_pos_list}[0]
 
-
 Lịch sử mua hàng
     [Tags]    KOL-17391    smoke    mobile-api    pro    dev
     Kiểm tra hàng hóa KV đã được tạo                ${ma_hh_kv}     hàng hóa test tạo đơn FB pos
@@ -71,6 +70,10 @@ Xóa bình luận gốc
     Chờ đến khi bình luận vừa tạo xuất hiện trên màn hình hội thoại                 ${app_user_id}     ${binh_luan}
     Like bình luận Facebook                ${id_comment}               ${access_token_fb_list_conversation}[0]
     Kiểm tra Like thành công
+
+test
+    [Tags]     KOL-111111    smoke    mobile-api    pro    dev
+    Lấy thông tin các Facebook Fanpage của tài khoản facebook       ${access_token_fb_thuy_minh}
 
 *** Keywords ***
 Kiểm tra Like thành công
@@ -190,3 +193,9 @@ Lấy cuộc hội thoại có tin nhắn là text
     [Arguments]    ${page_id}       ${ten_user}
     Lấy thông tin danh sách hội thoại facebook    ${page_id}
     Lấy id khách hàng theo tên khách hàng trong messenger      ${page_id}    ${ten_user}
+
+Lấy access token của fanpage facebook theo tên page
+    [Arguments]    ${access_token_user_fb}      ${ten_page}
+    ${response}    Lấy thông tin các Facebook Fanpage của tài khoản facebook       ${access_token_user_fb}
+    ${access_token_page}    get value from json    ${response.json()}   $.data[?(@.name=="${ten_page}")].access_token
+    set test variable    ${access_token_page}      ${access_token_page}[0]

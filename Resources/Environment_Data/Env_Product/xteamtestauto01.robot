@@ -93,3 +93,4 @@ ${API_URL_MOBILE}           https://mobile.kiotapi.com
                     ...         EAAGINEDhQzIBACZB7njEWUA2bkc86XBZwR13pIC36BV2WFJ1lfHZCIgGTNJnTm5O9wnZCuUAIE5vtsq5iUkx7IjhZCrBxYZBdolXQ3BXCYQiOgNTeuyY42sbvl8VkOFeNi6rOTapvN6sCPuJzLmzl4rpCJxZCG2lKcd6kl1SRMdjuXc1FkSkjfd
 @{fanpage_id_fb_pos_list}           102336728901336            205023670352648     103499714808323         171891621602866     111037168466134
 @{fanpage_name_fb_pos_list}         U là trời.                 Tracy 90            Thời trang công sở      Page zozobin        Page này dùng để test thôi nhé
+${access_token_fb_thuy_minh}    EAAFuyBcZAz88BABVWK4ZCVCdyk1LmOmW60dUrBHfW1tPT3xe87ZAuZBBKfIt3G6TaZCxmX3BDKBo6mwJURLIsQZBBYCKDB1zVFhh9SDNl5Ck71SFu9AqcxnzP6olBkzwEvRki62vwCPfx3AXKHuHN5l1fRwv5CbS0ZCQhKwzTkvZCvwwIuoepu5ZA72swv8cdCh7thOtlIzdBZAX0tzkhZCzLit
