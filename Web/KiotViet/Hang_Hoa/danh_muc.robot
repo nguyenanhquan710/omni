@@ -238,8 +238,8 @@ Click thao tác
 
 Chọn chức năng trên thao tác
     [Arguments]      ${ten_thao_tac}
-    ${list_select_thao_tac_n}    replace string using regexp     ${list_select_thao_tac}    {}     ${ten_thao_tac}
-    wait element and click      ${list_select_thao_tac_n}
+    wait element and click              //a[contains(text(),'Xuất file mẫu sàn TMĐT')]
+    wait element and click              //aside//label[text()='${ten_thao_tac}']
 
 Click xác nhận xuất file
     sleep   5s

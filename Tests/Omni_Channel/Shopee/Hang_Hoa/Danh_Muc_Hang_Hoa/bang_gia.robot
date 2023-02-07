@@ -87,7 +87,7 @@ Check case sửa giá trị bảng giá
     Đi đến 'Danh mục'
     Chọn hàng hoá đầu tiên
     Click thao tác
-    Chọn chức năng trên thao tác                                            Xuất file mẫu Shopee
+    Chọn chức năng trên thao tác                                            Shopee
     Click xác nhận xuất file
     Kiểm tra popup xuất file theo bảng giá
     Chờ đến khi file đã tải xuống thành công                                ${file_name}
@@ -111,7 +111,7 @@ Check case sửa giá trị bảng giá
     Đi đến 'Danh mục'
     Chọn hàng hoá đầu tiên
     Click thao tác
-    Chọn chức năng trên thao tác                                            Xuất file mẫu Shopee
+    Chọn chức năng trên thao tác                                            Shopee
     Click xác nhận xuất file
     #check hiển thị chọn Bảng giá
 #    Chọn tên shop shopee để xuất file                                   ${shopee_shop}
@@ -144,7 +144,7 @@ Check case sửa giá trị bảng giá
     Đi đến 'Danh mục'
     Chọn hàng hoá đầu tiên
     Click thao tác
-    Chọn chức năng trên thao tác                                            Xuất file mẫu Shopee
+    Chọn chức năng trên thao tác                                            Shopee
     Chọn tên shop shopee để xuất file                                       ${shopee_shop}
     Kiểm tra không có tên bảng giá trong Xuất file hh mẫu Shopee            Bảng giá AT 1
     Click đăng xuất tài khoản
@@ -153,7 +153,7 @@ Check case sửa giá trị bảng giá
     Đi đến 'Danh mục'
     Chọn hàng hoá đầu tiên
     Click thao tác
-    Chọn chức năng trên thao tác                                            Xuất file mẫu Shopee
+    Chọn chức năng trên thao tác                                            Shopee
     #check hiển thị chọn Bảng giá
     Chọn bảng giá để xuất file                                              Bảng giá AT 1
     Kiểm tra popup xuất file theo bảng giá

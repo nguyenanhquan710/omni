@@ -7,7 +7,7 @@ Suite Setup        Run keywords     Get BearerToken as suite variable    admin
 ...                Kiểm tra hàng hóa KV đã được tạo      ${product_code_fbpos}    ${product_code_fbpos}
 
 *** Variables ***
-${page_fb_1}                Page này Hồng tạo để đi comment dạo
+${page_fb_1}                Thời trang công sở
 ${page_fb_2}                U là trời.
 ${product_code_fbpos}       AutoFBPosProduct
 
