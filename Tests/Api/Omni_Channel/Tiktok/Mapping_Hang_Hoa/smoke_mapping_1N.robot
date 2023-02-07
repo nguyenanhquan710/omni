@@ -7,7 +7,7 @@ Suite Setup        Login qua API
 
 *** Variables ***
 ${sku_hh_11135}                 SP0001
-${ten_hh_san_11135}             bộ đồ chơi ghép hình - loại 1
+${ten_hh_san_11135}             Bộ đồ chơi ghép hình cho bé trai - phát triển tư duy
 ${ten_nhom}                     auto_test
 
 *** Test Cases ***
@@ -81,7 +81,7 @@ ${ten_nhom}                     auto_test
     Check liên kết 1 - N giữa SP sàn và KV                          ${ma_hh_kv}         ${ten_hh_san_0}     ${ten_hh_san_1}     ${ten_hh_san_2}
     Kiểm tra và hủy liên kết hh đối với sp trên sàn                ${sku_hh_11135}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok        ${tiktok_shop}      ${sku_hh_11135}          ${ma_hh_kv}
-    Check liên kết 1 - n tại thông tin liên kết kênh bán tại danh mục hàng hóa          ${ma_hh_kv}         "ProductName":"${ten_hh_san_1}"    "ProductName":"${ten_hh_san_2}"
+    Check liên kết 1 - n tại thông tin liên kết kênh bán tại danh mục hàng hóa          ${ma_hh_kv}         "ProductName":"${ten_hh_san_1}"    "ProductName":"${ten_hh_san_2}
     ...                                                             "ProductName":"${ten_hh_san_0}"     "ProductName":"${ten_hh_san_11135}"
     Kiểm tra đồng bộ giá trên tiktok thông qua API                  ${tiktok_shop}      ${gia_ban}       ${sku_hh_11135}
     Kiểm tra đồng bộ giá trên tiktok thông qua API                  ${tiktok_shop}      ${gia_ban}       ${ma_hh_kv}
