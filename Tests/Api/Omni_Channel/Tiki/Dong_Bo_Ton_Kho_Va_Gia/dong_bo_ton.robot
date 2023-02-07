@@ -284,6 +284,7 @@ Kiểm tra đồng bộ tồn kho trên tiki theo công thức tồn kho trừ �
 
 Kiểm tra đồng bộ tồn kho trên tiki theo công thức
    ${ton_tru_dat}   evaluate  ${ton_kho}-${KH_dat}
+   ${ton_tru_dat}   set variable if    ${ton_tru_dat}<0     0   ${ton_tru_dat}
    ${item_id}  Get item id in Tiki by product code thr API     ${tiki_shop}   ${ma_sp_kv}
    ${response}     Get item information via tiki api           ${item_id}
    log     ${response.json()['inventory']['warehouse_stocks'][0]['quantity_available']}

@@ -15,7 +15,7 @@ Kiểm tra nhập thông tin hợp lệ và click dùng thử ngay
     Hiện thị đăng ký dùng thử thành công
 
 Kiêm tra button " thiết lập kênh bán" trong popup đăng ký dùng thử thành công
-    [Tags]    KOL-12378    omni    dev     live    system   onboarding
+    [Tags]    KOL-12378    omni    dev      system   onboarding
     Đăng ký tài khoản kiotviet
     Đăng nhập lần đầu trên Kiotviet    ${web_url}    ${account}    ${password}
     Đăng ký dùng thử bán online
