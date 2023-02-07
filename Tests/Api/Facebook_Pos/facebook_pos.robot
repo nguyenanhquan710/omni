@@ -46,7 +46,7 @@ Tạo đơn đặt hàng facebook
     Kiểm tra đơn hàng tạo thành công                                            ${ma_dh}        ${id_kh}
 
 Tạo hóa đơn facebook
-    [Tags]    KOL-8451      fb-pos-api     dev
+    [Tags]    KOL-8451      fb-pos-api
     ${id_kh}    Thêm mới thông tin khách hàng trên facebook pos                 ${page_fb_1}
     ${ma_hd}    Tạo hóa đơn với thông tin khách hàng trên facebook pos          ${page_fb_1}    ${id_kh}    ${product_code_fbpos}
     Kiểm tra hóa đơn tạo thành công                                             ${ma_hd}        ${id_kh}
@@ -61,7 +61,7 @@ Check danh sách hóa đơn trong quản lý đơn hàng
     Lấy danh sách hóa đơn trong quản lý đơn hàng
 
 Tạo hóa đơn từ đơn đặt hàng
-    [Tags]    KOL-8454      fb-pos-api    dev
+    [Tags]    KOL-8454      fb-pos-api
     ${id_kh}    Thêm mới thông tin khách hàng trên facebook pos                 ${page_fb_1}
     ${ma_dh}    Tạo đơn đặt với thông tin khách hàng trên facebook pos          ${page_fb_1}    ${id_kh}    ${product_code_fbpos}
     Kiểm tra đơn hàng tạo thành công                                            ${ma_dh}        ${id_kh}
