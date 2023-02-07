@@ -7,9 +7,9 @@ Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Suite Setup           Login qua API
 *** Variables ***
 ${id_bang_gia_chung}            0
-${ma_sp_kv}           AUTOinventoryCaseTIKTOK
-${ten_sp_kv}          AUTOinventoryCaseTIKTOK
-${ma_Sku_sp_san}      AUTOinventoryCase
+${ma_sp_kv}           AUTOpriceCaseTIKTOK
+${ten_sp_kv}          AUTOpriceCaseTIKTOK
+${ma_Sku_sp_san}      AUTOpriceCase
 
 *** Test Cases ***
 [Tiktok] Kiểm tra đồng bộ giá bán khi liên kết hàng hóa
