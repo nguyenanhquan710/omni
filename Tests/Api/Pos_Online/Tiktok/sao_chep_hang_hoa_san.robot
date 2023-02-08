@@ -1,6 +1,6 @@
 *** Settings ***
 Resource           sao_chep_hang_hoa_san_kw.robot
-Resource    ../../../../Web/KiotViet/dang_nhap.robot
+
 Suite Setup        Login qua API
 *** Variables ***
 ${sku_hh_trung_sku}         SP9934429747

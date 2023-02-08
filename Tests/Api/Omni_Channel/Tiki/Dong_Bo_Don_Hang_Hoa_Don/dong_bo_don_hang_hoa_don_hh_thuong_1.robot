@@ -26,7 +26,7 @@ ${ten_sp_kv_nkd}                            sản phẩm test đơn hh ngừng k
     [Teardown]  Xoá hàng hoá KV qua API                             ${ma_sp_kv_nkd}
 
 [Tiki] Đồng bộ đơn hàng có chứa hàng hóa không bán trực tiếp
-    [Tags]      KOL-17270    order    tiktok    api   system   dev
+    [Tags]      KOL-17270    order    tiki    api   system   dev
     Kiểm tra hàng hóa KV đã được tạo                                ${ma_sp_kv_nkd}                       ${ten_sp_kv_nkd}
     Mapping hàng hóa trên sàn                                       ${list_SKU_sp_tren_san_1[0]}          ${ma_sp_kv_nkd}
     Cập nhật hàng hóa theo API                                      pro                                   ${ma_sp_kv_nkd}       none  none   none      ban_truc_tiep=false
