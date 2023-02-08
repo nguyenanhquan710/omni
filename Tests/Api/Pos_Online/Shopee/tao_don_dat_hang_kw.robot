@@ -21,8 +21,16 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
 #############               shopee10004l1
 *** Keywords ***
 Kiểm tra thông báo trả hàng hoàn tiền
-    [Arguments]
-    ${resp}    Lấy danh sách thông báo
+    [Arguments]    ${return_id}     @{check_msg}
+    ${retry_1}    evaluate     ${retry}-1
+    FOR    ${i}    IN RANGE     ${retry}
+        ${resp}    Lấy danh sách thông báo     limit=10
+        ${check}    run keyword and return status     should contain     ${resp.text}     "ReturnId":${return_id}
+        exit for loop if     ${check}
+        run keyword if    '${check}'=='False'     sleep     ${retry_interval}
+        run keyword if     '${i}'=='${retry_1}'    FAIL    không có thông báo trả hàng hoàn tiền cho đơn ${return_id}
+    END
+    should contain regexp matches in string     ${resp.text}    @{check_msg}
 
 Kiểm tra đơn hàng không trong DS chưa in phiếu giao
     [Arguments]    ${order_sn}    # order_print_status=2 là tab chưa in phiếu giao
