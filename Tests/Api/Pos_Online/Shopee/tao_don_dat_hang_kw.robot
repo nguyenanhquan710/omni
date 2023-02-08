@@ -24,7 +24,6 @@ Kiểm tra thông báo trả hàng hoàn tiền
     [Arguments]
     ${resp}    Lấy danh sách thông báo
 
-
 Kiểm tra đơn hàng không trong DS chưa in phiếu giao
     [Arguments]    ${order_sn}    # order_print_status=2 là tab chưa in phiếu giao
     ${check}    run keyword and return status    Tìm đơn đặt hàng theo tab    ${order_sn}    processed    order_print_status=1
