@@ -14,3 +14,5 @@ ${page_id_17334}                101077151865360
 ${ma_hh_kv}                     mobile173391jdkl
 
 *** Test Cases ***
+Check thông báo hiển thị ở app
+    [Tags]    KOL-17540   smoke    system    mobile-api    pro    dev
