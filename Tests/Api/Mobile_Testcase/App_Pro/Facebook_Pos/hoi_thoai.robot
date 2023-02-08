@@ -12,6 +12,7 @@ ${page_name}                    U là trời.
 ${id_user_fb}                   8566123130126683
 ${page_id_17334}                101077151865360
 ${ma_hh_kv}                     mobile173391jdkl
+${access_token_U_la_troi}       EAAGINEDhQzIBACmTDK0kj0A5rHDCgEITxZBctk5s9cZBtGuSBuwkzpMrZCggj3i9ZBcLoZAqC3EpzAasNPXzuhZANZCQGzFCEqbMVPOZAD2m9bpffRnvDp8oaASuHsGd7tsKItvQMFVLwkeViHshpLwkU2AT9ZAeakY4HU0IjR3KZBp2rYcrUdpkZCZA
 
 *** Test Cases ***
 Danh sách hội thoại hiển thị
@@ -45,7 +46,6 @@ Reply với text
     Lấy cuộc hội thoại có tin nhắn là text        ${page_id}                        Anh Quân Nguyễn
     Gửi tin nhắn cho khách hàng trong messenger   ${sender_id}        auto test     ${access_token_fb_pos_list}[0]
 
-
 Lịch sử mua hàng
     [Tags]    KOL-17391    smoke    mobile-api    pro    dev
     Kiểm tra hàng hóa KV đã được tạo                ${ma_hh_kv}     hàng hóa test tạo đơn FB pos
@@ -71,7 +71,6 @@ Xóa bình luận gốc
     Chờ đến khi bình luận vừa tạo xuất hiện trên màn hình hội thoại                 ${app_user_id}     ${binh_luan}
     Like bình luận Facebook                ${id_comment}               ${access_token_fb_list_conversation}[0]
     Kiểm tra Like thành công
-
 *** Keywords ***
 Kiểm tra Like thành công
     wait until keyword succeeds     ${retry}x    ${retry_interval}    Kiểm tra bình luận đã được like
