@@ -8,7 +8,7 @@ Resource           ../../../../Api/Pos_Online/api_tiktok.robot
 ${ma_hh_kv}                     taodhtiktok473re3r1
 ${ten_hh_kv}                     taodhtiktok473re3r1 Tạo đơn đặt hàng sàn tiktok
 @{list_sku_san_pham}            SP9555557636
-@{sku_tc_8760}                kol8760TIKTOKr546
+@{sku_tc_8760}                  kol8760TIKTOKr546
 *** Keywords ***
 Lấy thông tin hàng hóa sàn Tiktok
     [Arguments]    ${sku_hh}

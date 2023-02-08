@@ -1537,7 +1537,7 @@ Xoá hàng hoá KV qua API
     Log     ${list_product_id}
     ${string_list_product_id}         Convert List to String       ${list_product_id}
     ${reqpayload}      StringFormat.Format String        {{"Ids":[{0}]}}        ${string_list_product_id}
-    ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8    retailer=${RETAILER_NAME}   BranchId=${BRANCH_ID}
+    ${headers1}=    Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=utf-8    retailer=${RETAILER_NAME}   BranchId=${BRANCH_ID}
     Create Session    lolo    ${API_URL}      cookies=${resp.cookies}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo    /products/deleteproductlist    data=${reqpayload}    headers=${headers1}
     Log    ${resp.request.body}
@@ -1545,6 +1545,7 @@ Xoá hàng hoá KV qua API
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    200
     Create Session   lolo1    ${CHANNEL_API}      cookies=${resp.cookies}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${reqpayload}    set variable     {"kvProductIds":[${string_list_product_id}]}
     ${resp2}=    Post Request    lolo1    /deleteproductmappingsbykvproduct    data=${reqpayload}    headers=${headers1}
     Log    ${resp2.request.body}
     Log    ${resp2.text}

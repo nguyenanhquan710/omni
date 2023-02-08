@@ -10,17 +10,18 @@ ${ma_sp_kv}           TIKTOKMAP
 ${ma_sp_kv1}          TIKTOKNOMAP
 ${ten_sp_kv}          AUTO mapping TIKTOK
 ${ten_nhom}           auto_test
-${item_id}            1729430163158960365
+${item_id}            1729588171872373751
 
 *** Test Cases ***
 [Tiktok] Tạo hàng hóa mới trên KV và Tự động mapping hàng hoá nếu trùng SKU
     [Documentation]   Thêm mới hàng hóa A ở KV trùng SKU SP B trên sàn tiktok  => TỰ ĐỘNG LIÊN KẾT SP B TRÊN SÀN VỚI SP A TRÊN KV
     [Tags]      KOL-7929    tiktok    smoke    system    live    dev       api     mapping
     [Setup]    run keyword and ignore error      Xóa mapping hàng hóa trên sàn tiktok      ${tiktok_shop}    ${item_id}
+    Kiểm tra hàng hóa KV đã được tạo                                ${ma_sp_kv}         ${ma_sp_kv}
     Kiểm tra và hủy liên kết hh đối với sp trên sàn                 ${ma_sp_kv}
-    Lấy thông tin cấu hình thiết lập                                tiktok
     Xoá hàng hoá KV qua API                                         ${ma_sp_kv}
     Tạo hàng hoá KV trên trang Danh mục qua API                     ${ma_sp_kv}     ${ten_sp_kv}    ${ten_nhom}     10000      5000      10
+    Lấy thông tin cấu hình thiết lập                                tiktok
     Tùy chỉnh đồng bộ mapping hàng hóa                              tiktok             auto_mapping_product=${True}
     Chờ đến khi hàng hóa mapping                                    ${item_id}      "KvProductSku":"${ma_sp_kv}"
 
@@ -30,7 +31,8 @@ ${item_id}            1729430163158960365
     [Setup]    run keyword and ignore error      Xóa mapping hàng hóa trên sàn tiktok      ${tiktok_shop}    ${item_id}
     Lấy thông tin cấu hình thiết lập                                tiktok
     Tùy chỉnh đồng bộ mapping hàng hóa                              tiktok             auto_mapping_product=${True}
-    Xoá hàng hoá KV qua API                                         ${ma_sp_kv}     ${ma_sp_kv1}
+    Xoá hàng hoá KV qua API                                         ${ma_sp_kv}
+    Xoá hàng hoá KV qua API                                         ${ma_sp_kv1}
     Tạo hàng hoá KV trên trang Danh mục qua API                     ${ma_sp_kv1}    ${ten_sp_kv}    ${ten_nhom}     10000      5000      10
     Cập nhật mã hàng hóa qua API                                    ${ma_sp_kv1}    pro     ${ma_sp_kv}
     Chờ đến khi hàng hóa mapping                                    ${item_id}      "KvProductSku":"${ma_sp_kv}"
