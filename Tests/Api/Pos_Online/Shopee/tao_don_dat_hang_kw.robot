@@ -2,6 +2,7 @@
 Resource           ../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource           ../../../../Api/Pos_Online/api_shopee.robot
 Resource           ../../../../Api/Pos_Online/api_pos.robot
+Resource           ../../../../Api/Pos_Online/api_thong_bao.robot
 Resource           ../../../../Api/api_shopee.robot
 Library            DateTime
 
@@ -19,6 +20,11 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
 @{SKU_sp_chi_nhanh_A}           SP000044
 #############               shopee10004l1
 *** Keywords ***
+Kiểm tra thông báo trả hàng hoàn tiền
+    [Arguments]
+    ${resp}    Lấy danh sách thông báo
+
+
 Kiểm tra đơn hàng không trong DS chưa in phiếu giao
     [Arguments]    ${order_sn}    # order_print_status=2 là tab chưa in phiếu giao
     ${check}    run keyword and return status    Tìm đơn đặt hàng theo tab    ${order_sn}    processed    order_print_status=1
