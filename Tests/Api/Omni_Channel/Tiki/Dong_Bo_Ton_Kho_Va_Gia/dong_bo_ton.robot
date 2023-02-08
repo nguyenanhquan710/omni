@@ -218,13 +218,13 @@ Kiểm tra hàng combo đã được tạo
 Kiểm tra không đồng bộ tồn KV lên sàn
     [Documentation]     thời gian kiểm tra khoảng 75s
     [Arguments]         ${ma_hh_kv}      ${sku_sp_san}    ${branch_name}=default
-    ${inven_0}    Lấy thông tin tồn kho của sp trên sàn Tiki     ${sku_sp_san}
+    ${ton_sp_san_truoc}    Lấy thông tin tồn kho của sp trên sàn Tiki     ${sku_sp_san}
     sleep    1m
-    ${ton_sp_san}     Lấy thông tin tồn kho của sp trên sàn Tiki     ${sku_sp_san}
+    ${ton_sp_san_sau}     Lấy thông tin tồn kho của sp trên sàn Tiki     ${sku_sp_san}
     Lấy thông tin tồn kho hh KV    ${ma_hh_kv}    ${branch_name}
-    ${check}    run keyword and return status    should not be equal as strings     ${ton_kho}    ${ton_sp_san}
-    run keyword if     '${check}'=='False'    fail    vẫn đồng bộ tồn lên sàn ${ton_kho}=${ton_sp_san}
-    should be equal as strings      ${inven_0}    ${ton_sp_san}
+    ${check}    run keyword and return status    should not be equal as strings     ${ton_kho}    ${ton_sp_san_sau}
+    run keyword if     '${check}'=='False'    fail    vẫn đồng bộ tồn lên sàn ${ton_kho}=${ton_sp_san_sau}
+    should be equal as strings      ${ton_sp_san_truoc}    ${ton_sp_san_sau}
 
 Kiểm tra HH dịch vụ đã được tạo
     [Arguments]     ${ma_hh_service}    ${ten_hh_service}         ${nhom_hh}=auto_test
