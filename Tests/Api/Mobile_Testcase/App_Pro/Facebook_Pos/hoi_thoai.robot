@@ -71,10 +71,6 @@ Xóa bình luận gốc
     Like bình luận Facebook                ${id_comment}               ${access_token_fb_list_conversation}[0]
     Kiểm tra Like thành công
 
-test
-    [Tags]     KOL-111111    smoke    mobile-api    pro    dev
-    Lấy thông tin các Facebook Fanpage của tài khoản facebook       ${access_token_fb_thuy_minh}
-
 *** Keywords ***
 Kiểm tra Like thành công
     wait until keyword succeeds     ${retry}x    ${retry_interval}    Kiểm tra bình luận đã được like
