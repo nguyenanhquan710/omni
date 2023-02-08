@@ -325,15 +325,16 @@ Tạo đơn hàng return sàn Shopee Pos Online
         ${get_item_id}   ${get_parent_item_id}     ${get_item_sku}    Get item id, parent item id and item sku in Shopee by Shopee Product Sku thr API    ${input_shopee}    ${list_sku_san_pham[${index}]}
         ${item_name}    Get item name of shopee sandbox by SKU product    ${input_shopee}    ${get_item_sku}
         IF     '${get_item_id}'=='${get_parent_item_id}'
-            Append To List     ${data_item}     { "itemId": ${get_item_id}, "itemSku": "${get_item_sku}", "itemName": "${item_name}", "variationOriginalPrice": ${list_gia_san_pham[${index}]}, "variationQuantityPurchased": ${list_so_luong_san_pham[${index}]} }
+            Append To List     ${data_item}     { "item_id": ${get_item_id}, "item_sku": "${get_item_sku}", "name": "${item_name}", "variation_original_price": ${list_gia_san_pham[${index}]}, "variation_quantity_purchased": ${list_so_luong_san_pham[${index}]} }
         ELSE
-            Append To List     ${data_item}     {"itemId":${get_parent_item_id},"itemSku":"${get_item_sku}", "itemName": "${item_name}","variationId":${get_item_id}, "variationSku":"${get_item_sku}","variationOriginalPrice": ${list_gia_san_pham[${index}]},"variationQuantityPurchased": ${list_so_luong_san_pham[${index}]}}
+            Append To List     ${data_item}     {"item_id":${get_parent_item_id},"item_sku":"${get_item_sku}", "name": "${item_name}","variationId":${get_item_id}, "variationSku":"${get_item_sku}","variation_original_price": "${list_gia_san_pham[${index}]}","variation_quantity_purchased": "${list_so_luong_san_pham[${index}]}"}
         END
     END
     Log     ${data_item}
     ${data_item}    Convert List to String    ${data_item}
+    ${timestamp}    get timestamp
     ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
-    ${data}         Catenate    { "images": [ "https://cf.shopee.vn/file/e0008eeb69cab320f013026572088f2d_tn", "https://cf.shopee.vn/file/d72167ca4b6b3754804203660b0c42f3_tn" ], "reason": "DIFFERENT_DESCRIPTION", "text_reason": "REQUESTED by auto test", "items": [${data_item}], "user": { "username": "${ten_kh}", "email": "", "portrait": "" }, "refund_amount": 0, "tracking_number": "", "ordersn": "${order_sn}", "shopid": ${shopee_api_shop_id}, "dispute_reason": "OTHER", "dispute_text_reason": "REQUESTED", "needs_logistics": false, "amount_before_discount": 0, "status": "${return_stt}" }
+    ${data}         Catenate    { "images": [ "https://cf.shopee.vn/file/e0008eeb69cab320f013026572088f2d_tn", "https://cf.shopee.vn/file/d72167ca4b6b3754804203660b0c42f3_tn" ], "reason": "DIFFERENT_DESCRIPTION", "text_reason": "REQUESTED by auto test", "items": [${data_item}], "user": { "username": "${ten_kh}", "email": "", "portrait": "" }, "refund_amount": ${list_gia_san_pham[${index}]}, "tracking_number": "", "ordersn": "${order_sn}", "shopid": ${shopee_api_shop_id}, "dispute_reason": "OTHER", "due_date": ${timestamp}, "dispute_text_reason": "REQUESTED", "needs_logistics": false, "amount_before_discount": 0, "status": "${return_stt}" }
     Log    ${data}
     Create Session    lolo1    ${endpoint_shopee_tool}   timeout=${timeout}     max_retries=${max_retries}     verify=True
     ${headers}    Create Dictionary    Content-Type=application/json

@@ -48,12 +48,12 @@ ${sendo_auth_id}            923
 ${sendo_api_shop_id}        852139
 
 #Tiktok Shop
-${tiktok_shop}              KiotOnline2023
+${tiktok_shop}              xteam
 ${tiktok_auth_id}           831
 ${tiktok_app_key}           4i6kpg
 ${tiktok_app_secret}        491abd465c7fcbd353af8e077a5810db764662fd
 ${tiktok_bearer_token}      ROW_g-hk6AAAAABStHkgIse9WUFEUs1cF4T71IXrTY11jqU1DifkfgxnG7miGrcnBacaY1n9gFWYVn7Ofde_f-kHJnPhLol5ushn
-${tiktok_api_shop_id}       7494921383131121892
+${tiktok_api_shop_id}       7494924586367683575
 
 #Api
 ${XTEAM_TOOL_URL}           https://xteam-internal-tools.kiotonline.com
@@ -73,7 +73,7 @@ ${WARRANTY_API}             https://kvpos.com:53310/api
 ${TIMESHEET_API}            https://kvpos.com:55010
 ${API_REQUEST_URL}          https://api-man.kiotviet.vn/api
 
-${fb_pos_bearertoken}       Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6IndYYSJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxMzEwOTgwLCJpYXQiOjE2NjQ5NDU0NTAsImV4cCI6MTY2NzM2NDY1MCwicHJlZmVycmVkX3VzZXJuYW1lIjoiYWRtaW4iLCJyb2xlcyI6WyJVc2VyIl0sImt2c2VzIjoiNGM0ZGU4ZjgyYjUwNGJmNWEwMzIyNmJlMTVkZTM3MTAiLCJrdnVpZCI6MTMxMDk4MCwia3Z1dHlwZSI6MCwia3Z1bGltaXQiOiJGYWxzZSIsImt2dWFkbWluIjoiVHJ1ZSIsImt2dWFjdCI6IlRydWUiLCJrdnVsaW1pdHRyYW5zIjoiRmFsc2UiLCJrdnVzaG93c3VtIjoiVHJ1ZSIsImt2YmlkIjoxMzA2MDAwLCJrdnJpbmRpZCI6OSwia3ZyY29kZSI6Inh0ZWFtdGVzdGF1dG8wMSIsImt2cmlkIjoxMTM5NTU1LCJrdnVyaWQiOjExMzk1NTUsImt2cmdpZCI6MzYsInBlcm1zIjoiIn0.oyNNevbeRkuO7ukCBqvXomR_j8JI8KsHpUc2XVy7CjCcA-EO6-XklFmYRTc8iF1oagkbhf2A_jJzpqOtOy1f-9Rc5b7989Cf4szFhUoUL13DLfkJDxULboqieAT6hVItxZ_0FR-fynzRXJycJ1wcPJ7QOr4RdVkmdUKcLbJsx3vFyf9qQ3SbCYl8-nZhAvvkdmDSOemRp1M6lAhGbD01CgXObJJU2vnYN-ll-33NBLpcwYoHm8EH66aUDDd0p0QEJ4LbIk3JJvSu53MtPCOQRKH0Qw1mYXhxnu3iTJ2YXc2ToLOzIaNc4zdFR59kka0h32NOn2noDljxULy1w2P9Tg
+${fb_pos_bearertoken}       Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6IndYYSJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxMzEwOTgwLCJpYXQiOjE2NzM1ODAyMDUsImV4cCI6MTY3NTk5OTQwNSwicHJlZmVycmVkX3VzZXJuYW1lIjoiYWRtaW4iLCJyb2xlcyI6WyJVc2VyIl0sImt2dXNldGZhIjowLCJrdndhaXRvdHAiOjAsImt2c2VzIjoiM2U0Mzc3YmVkYmYwNDI0NmI0NTVjNGY3ZGUwMjU3MTMiLCJrdnVpZCI6MTMxMDk4MCwia3Z1dHlwZSI6MCwia3Z1bGltaXQiOiJGYWxzZSIsImt2dWFkbWluIjoiVHJ1ZSIsImt2dWFjdCI6IlRydWUiLCJrdnVsaW1pdHRyYW5zIjoiRmFsc2UiLCJrdnVzaG93c3VtIjoiVHJ1ZSIsImt2YmlkIjoxMzA2MDAwLCJrdnJpbmRpZCI6OSwia3ZyY29kZSI6Inh0ZWFtdGVzdGF1dG8wMSIsImt2cmlkIjoxMTM5NTU1LCJrdnVyaWQiOjExMzk1NTUsImt2cmdpZCI6MzYsInBlcm1zIjoiIn0.UbIsqoDSRMXtb2DnzNOwHVZbox9UGG0JGTF2SFXZQ0Y1RnwON_lVDt8N01o8ezahAQhtIlsGclPIRQmxBOXvvSLz5phK6qbVKxIzf486hKjgcg5LGJD7MlWDKosY9Jhch6taFAZ6vdm4h5OnBsV_S0GFgMkrAu0MOoeMiJhno5iTif6Q4VNu_VqMD_w9DeP--ahqa2xXSQMqnyknuyARlt7cs92buCxVjOlFdKt4u850zeeCbIVtjuYmGOO63LAthDj-7mqQke13bV0H5P9w0NOYp5Pkpu14Zs0gBvtsd9qI3JdD2-aRqa6I6J9Q6vMuAW1rnH4-t7GP3mapp6eV8w
 ${fb_extended_token}        EAAGINEDhQzIBALBoc2K8CINANFjymI36nrsXMnjdOzl0f72LhWSFpfDwI796fSaMCYUsJkCnReFJzfIXn6JDKsKSmj9lCU5JrLRBBNyDnPOsh4V1Ksubdb5OZBtuqZCCFMc3I52m8cfoDHGwXtPGSCTul7zDkdyy7JqnTZAbetvr7Qo0bTp
 ${fb_pos_retailer_id}       1139555
 ${fb_pos_api_endpoint}      https://fbc.kiotapi.com

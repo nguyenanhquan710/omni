@@ -238,6 +238,12 @@ Thay đổi tồn của sản phẩm
     set test variable           ${ton_moi}     ${ton_moi}
     Update product thr API      none  ${ma_sp_kv}  none  none   ${ton_moi}
 
+Thay đổi tồn của sản phẩm combo
+    [Arguments]    ${ma_sp_kv}
+    ${ton_moi}                  generate random string      3   123456789
+    set test variable           ${ton_moi}     ${ton_moi}
+    Update product thr API      combo  ${ma_sp_kv}  none  none   ${ton_moi}
+
 Kiểm tra đồng bộ tồn kho trên Sendo thông qua API
     [Arguments]     ${item_id}=${item_id}    ${ton}=${ton_moi}
     FOR     ${i}    IN RANGE    ${retry}
@@ -256,6 +262,7 @@ Mapping hàng hóa trên sàn
 
 Kiểm tra đồng bộ tồn kho trên Sendo theo công thức tồn kho trừ đặt hàng
     ${ton_tru_dat}   evaluate  ${ton_kho}-${KH_dat}
+    ${ton_tru_dat}    set variable if    ${ton_tru_dat}<0   0   ${ton_tru_dat}
     ${item_id}  Get item id in Sendo by product code thr API    ${sendo_shop}   ${ma_sp_kv_dong_bo_gia}
     ${response}     Get item information via sendo api     ${item_id}
     log    ${response.json()['result']['stock_quantity']}

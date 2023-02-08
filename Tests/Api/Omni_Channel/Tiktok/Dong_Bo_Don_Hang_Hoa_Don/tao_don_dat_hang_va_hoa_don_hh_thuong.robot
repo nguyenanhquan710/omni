@@ -7,9 +7,9 @@ Suite Setup  Login qua API
 *** Variables ***
 &{trang_thai_dh_dic}            1=Phiếu tạm  2=Đang giao hàng  3=Hoàn thành  4=Đã hủy
 &{trang_thai_giao_dic}          1=Chờ xử lý  2=Đang giao hàng  3=Giao thành công  4=Đang chuyển hoàn  5=Đã chuyển hoàn  6=Đã hủy  7=Đang lấy hàng  9=Đã lấy hàng
-@{ma_sp_kv}                     AUTOinventoryCaseTIKTOK
-@{ten_sp_kv}                    AUTOinventoryCaseTIKTOK
-@{ma_Sku_sp_san}                AUTOinventoryCase
+@{ma_sp_kv}                     ordertiktok7w8q
+@{ten_sp_kv}                    Tạo đơn hàng Tiktok ordertiktok7w8q
+@{ma_Sku_sp_san}                sporrdercn17279
 
 @{ma_Sku_sp_san_2}              SP0004
 @{ma_sp_kv_2}                   AUTOorderTIKTOK
