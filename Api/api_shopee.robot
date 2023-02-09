@@ -242,10 +242,11 @@ Tạo đơn đặt hàng shopee có các phí sàn thu
     ${data_item}      Create List
     ${data_item_Escrow}    create list
     FOR    ${index}      IN RANGE    ${length}
-        ${get_item_id}     ${get_parent_item_id}     ${get_item_sku}    Get item id, parent item id and item sku in Shopee by Shopee Product Sku thr API    ${input_shopee}    ${list_sku_san_pham[${index}]}
         ${resp}    API GET thông tin hàng hóa trên sàn Shopee     ${input_shopee}     ${list_sku_san_pham[${index}]}
-        ${get_item_name}      get value from json     ${resp.json()}    $..Data[?(@.ItemSku=='${get_item_sku}')].ItemName
-        ${get_item_name}    set variable     ${get_item_name}[0]
+        ${get_item_id}     set variable    ${resp.json()['Data'][0]['ItemId']}
+        ${get_parent_item_id}     set variable    ${resp.json()['Data'][0]['ParentItemId']}
+        ${get_item_sku}         set variable        ${resp.json()['Data'][0]['ItemSku']}
+        ${item_name}    set variable                ${resp.json()['Data'][0]['ItemName']}
         ${tien_sp}    evaluate    ${list_so_luong_san_pham[${index}]}*${list_gia_san_pham[${index}]}
         ${tien_sp_discount}    evaluate    ${tien_sp}-${giam_gia_dh}
         IF     '${get_item_id}'=='${get_parent_item_id}'
@@ -304,10 +305,11 @@ Create order Shopee
     ${data_item}      Create List
     ${data_item_Escrow}    create list
     FOR    ${index}      IN RANGE    ${length}
-        ${get_item_id}     ${get_parent_item_id}     ${get_item_sku}    Get item id, parent item id and item sku in Shopee by Shopee Product Sku thr API    ${input_shopee}    ${list_sku_san_pham[${index}]}
         ${resp}    API GET thông tin hàng hóa trên sàn Shopee     ${input_shopee}     ${list_sku_san_pham[${index}]}
-        ${get_item_name}      get value from json     ${resp.json()}    $..Data[?(@.ItemSku=='${get_item_sku}')].ItemName
-        ${get_item_name}    set variable     ${get_item_name}[0]
+        ${get_item_id}     set variable    ${resp.json()['Data'][0]['ItemId']}
+        ${get_parent_item_id}     set variable    ${resp.json()['Data'][0]['ParentItemId']}
+        ${get_item_sku}         set variable        ${resp.json()['Data'][0]['ItemSku']}
+        ${item_name}    set variable                ${resp.json()['Data'][0]['ItemName']}
         ${tien_sp}    evaluate    ${list_so_luong_san_pham[${index}]}*${list_gia_san_pham[${index}]}
         ${tien_sp_discount}    evaluate    ${tien_sp}-${giam_gia_dh}
         IF     '${get_item_id}'=='${get_parent_item_id}'

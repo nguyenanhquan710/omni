@@ -268,8 +268,11 @@ Tạo đơn hàng sàn Shopee Pos Online
     ${length}     Get Length    ${list_sku_san_pham}
     ${data_item}      Create List
     FOR    ${index}      IN RANGE    ${length}
-        ${get_item_id}   ${get_parent_item_id}     ${get_item_sku}    Get item id, parent item id and item sku in Shopee by Shopee Product Sku thr API    ${input_shopee}    ${list_sku_san_pham[${index}]}
-        ${item_name}    Get item name of shopee sandbox by SKU product    ${input_shopee}    ${get_item_sku}
+        ${resp}    API GET thông tin hàng hóa trên sàn Shopee     ${input_shopee}     ${list_sku_san_pham[${index}]}
+        ${get_item_id}     set variable    ${resp.json()['Data'][0]['ItemId']}
+        ${get_parent_item_id}     set variable    ${resp.json()['Data'][0]['ParentItemId']}
+        ${get_item_sku}         set variable        ${resp.json()['Data'][0]['ItemSku']}
+        ${item_name}    set variable                ${resp.json()['Data'][0]['ItemName']}
         IF     '${get_item_id}'=='${get_parent_item_id}'
             Append To List     ${data_item}     { "itemId": ${get_item_id}, "itemSku": "${get_item_sku}", "itemName": "${item_name}", "variationOriginalPrice": ${list_gia_san_pham[${index}]}, "variationQuantityPurchased": ${list_so_luong_san_pham[${index}]} }
         ELSE
@@ -322,8 +325,11 @@ Tạo đơn hàng return sàn Shopee Pos Online
     ${length}     Get Length    ${list_sku_san_pham}
     ${data_item}      Create List
     FOR    ${index}      IN RANGE    ${length}
-        ${get_item_id}   ${get_parent_item_id}     ${get_item_sku}    Get item id, parent item id and item sku in Shopee by Shopee Product Sku thr API    ${input_shopee}    ${list_sku_san_pham[${index}]}
-        ${item_name}    Get item name of shopee sandbox by SKU product    ${input_shopee}    ${get_item_sku}
+        ${resp}    API GET thông tin hàng hóa trên sàn Shopee     ${input_shopee}     ${list_sku_san_pham[${index}]}
+        ${get_item_id}     set variable    ${resp.json()['Data'][0]['ItemId']}
+        ${get_parent_item_id}     set variable    ${resp.json()['Data'][0]['ParentItemId']}
+        ${get_item_sku}         set variable        ${resp.json()['Data'][0]['ItemSku']}
+        ${item_name}    set variable                ${resp.json()['Data'][0]['ItemName']}
         IF     '${get_item_id}'=='${get_parent_item_id}'
             Append To List     ${data_item}     { "item_id": ${get_item_id}, "item_sku": "${get_item_sku}", "name": "${item_name}", "variation_original_price": ${list_gia_san_pham[${index}]}, "variation_quantity_purchased": ${list_so_luong_san_pham[${index}]} }
         ELSE
@@ -348,6 +354,14 @@ Tạo đơn hàng return sàn Shopee Pos Online
     Should Be Equal As Strings    ${resp1.status_code}    200
     Post Webhook trạng thái đơn                                     ${shopee_shop}      ${order_sn}          READY_TO_SHIP
     [Return]     ${order_sn}
+
+Tạo 3 đơn trả hàng hoàn tiền
+    [Documentation]    6. TRẢ HÀNG HOÀN TIỀN     Hiển thị trạng thái của yêu cầu:
+        ...     status= REQUESTED: Yêu cầu chờ xử lý            status = ACCEPTED = Yêu cầu đã được chấp nhận
+        ...         status = CANCELLED = Yêu cầu đã hủy     status = JUDGING = Yêu cầu đang được đánh giá      status = REFUND_PAID = Hoàn tiền thành công
+        ...         status =  CLOSED = Đóng     status =  PROCESSING = Đang xử lý      status = SELLER_DISPUTE = Tranh chấp bên bán
+    [Arguments]    ${input_shopee}    ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${return_stt}       ${tracking_No}=${EMPTY}
+
 
 Lấy danh sách đơn hàng hoàn trả
     [Arguments]           ${shopee_api_partner_id}=13830752267

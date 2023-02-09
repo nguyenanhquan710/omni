@@ -49,6 +49,7 @@ Tạo đơn trả hàng hoàn tiền sàn shopee
     ${res}    Lấy danh sách đơn hàng hoàn trả
     should contain      ${res.text}    ${order_sn}
     set test variable      ${returnsn}     ${res.json()['returns'][0]['returnsn']}
+    log to console    Đơn trả hàng ${returnsn}
     set test variable      ${order_sn}     ${order_sn}
 
 Kiểm tra số lượng đơn chưa xử lý và đã xử lý
