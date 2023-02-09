@@ -256,6 +256,7 @@ Huỷ đơn hàng sàn shopee qua API
     [Return]    ${resp1.json()}
 
 Tạo đơn hàng sàn Shopee Pos Online
+    [Documentation]    Để tạo đơn nhà bán tự giao thêm 2 trường [ "shipping_carrier": "Người bán tự vận chuyển", "checkout_shipping_carrier": "null" ]     vào sau buyerUsername
     [Arguments]    ${input_shopee}    ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${order_Status}    ${tracking_No}=${EMPTY}
     #Chuyển bị data 'thông tin người dùng'
     ${rand_str}       generate random string    10
