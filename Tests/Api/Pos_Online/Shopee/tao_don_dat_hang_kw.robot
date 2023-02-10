@@ -52,6 +52,18 @@ Tạo đơn trả hàng hoàn tiền sàn shopee
     log to console    Đơn trả hàng ${returnsn}
     set test variable      ${order_sn}     ${order_sn}
 
+Tạo đơn trả hàng hoàn tiền sàn shopee > 2
+    [Arguments]     ${so_luong_don}    ${SKU_sp_tren_san}     ${list_so_luong_sp}   ${list_gia_san_pham}    #${return_stt}=REQUESTED
+    ${list_order_sn}       Tạo > 2 đơn trả hàng hoàn tiền      ${so_luong_don}    ${shopee_shop}       ${SKU_sp_tren_san}     ${list_so_luong_sp}   ${list_gia_san_pham}    REQUESTED    tracking_No=532
+    ${res}    Lấy danh sách đơn hàng hoàn trả
+    FOR    ${i}    IN RANGE     ${so_luong_don}
+        should contain      ${res.text}    ${list_order_sn}[${i}]
+        ${returnsn}    get value from json      ${res.json()}       $..returns[?(@.ordersn=='${list_order_sn}[${i}]')].returnsn
+        set test variable      ${returnsn_${i}}     ${returnsn}[0]
+        log to console    Đơn trả hàng ${returnsn}
+        set test variable      ${order_sn_${i}}     ${list_order_sn}[${i}]
+    END
+
 Kiểm tra số lượng đơn chưa xử lý và đã xử lý
     [Arguments]     ${don_chua_xu_ly}    ${don_da_xu_ly}    ${so_luong}
     ${don_chua_xu_ly}    evaluate     ${don_chua_xu_ly}-${so_luong}

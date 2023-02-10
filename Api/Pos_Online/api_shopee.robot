@@ -356,13 +356,66 @@ Tạo đơn hàng return sàn Shopee Pos Online
     Post Webhook trạng thái đơn                                     ${shopee_shop}      ${order_sn}          READY_TO_SHIP
     [Return]     ${order_sn}
 
-Tạo 3 đơn trả hàng hoàn tiền
+Tạo > 2 đơn trả hàng hoàn tiền
     [Documentation]    6. TRẢ HÀNG HOÀN TIỀN     Hiển thị trạng thái của yêu cầu:
         ...     status= REQUESTED: Yêu cầu chờ xử lý            status = ACCEPTED = Yêu cầu đã được chấp nhận
         ...         status = CANCELLED = Yêu cầu đã hủy     status = JUDGING = Yêu cầu đang được đánh giá      status = REFUND_PAID = Hoàn tiền thành công
         ...         status =  CLOSED = Đóng     status =  PROCESSING = Đang xử lý      status = SELLER_DISPUTE = Tranh chấp bên bán
-    [Arguments]    ${input_shopee}    ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${return_stt}       ${tracking_No}=${EMPTY}
-
+    [Arguments]    ${so_luong_don}    ${input_shopee}    ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${return_stt}       ${tracking_No}=${EMPTY}
+    log     ${so_luong_don}
+    @{list_order_id}    create list
+    @{list_ten_kh}    create list
+    @{list_dien_thoai}    create list
+    @{list_dia_chi}    create list
+    @{list_phuong_xa}    create list
+    FOR    ${i}    IN RANGE    ${so_luong_don}
+        ${info}     Tạo đơn hàng sàn Shopee Pos Online          ${shopee_shop}      ${list_sku_san_pham}     ${list_so_luong_san_pham}   ${list_gia_san_pham}    READY_TO_SHIP    tracking_No=885
+        Cập nhật trạng thái đơn hàng                                    ${info.ma_dh_shopee}         SHIPPED
+        append to list    ${list_order_id}      ${info.ma_dh_shopee}
+        append to list    ${list_ten_kh}      ${info.ten_kh}
+        append to list    ${list_dien_thoai}      ${info.dien_thoai}
+        append to list    ${list_dia_chi}      ${info.dia_chi}
+        append to list    ${list_phuong_xa}      ${info.phuong_xa}
+    END
+    #chờ đến khi đơn về tab đang giao
+    FOR    ${i}    IN RANGE    ${so_luong_don}
+        Kiểm tra đơn hàng trong DS Đang giao                            ${list_order_id[${i}]}
+    END
+    #######Tạo return-order
+    ${length}     Get Length    ${list_sku_san_pham}
+    FOR    ${i}    IN RANGE    ${so_luong_don}
+        ${data_item}      Create List
+        FOR    ${j}      IN RANGE    ${length}
+            ${resp}    API GET thông tin hàng hóa trên sàn Shopee     ${input_shopee}     ${list_sku_san_pham[${j}]}
+            ${get_item_id}     set variable    ${resp.json()['Data'][0]['ItemId']}
+            ${get_parent_item_id}     set variable    ${resp.json()['Data'][0]['ParentItemId']}
+            ${get_item_sku}         set variable        ${resp.json()['Data'][0]['ItemSku']}
+            ${item_name}    set variable                ${resp.json()['Data'][0]['ItemName']}
+            IF     '${get_item_id}'=='${get_parent_item_id}'
+                Append To List     ${data_item}     { "item_id": ${get_item_id}, "item_sku": "${get_item_sku}", "name": "${item_name}", "variation_original_price": ${list_gia_san_pham[${j}]}, "variation_quantity_purchased": ${list_so_luong_san_pham[${j}]} }
+            ELSE
+                Append To List     ${data_item}     {"item_id":${get_parent_item_id},"item_sku":"${get_item_sku}", "name": "${item_name}","variationId":${get_item_id}, "variationSku":"${get_item_sku}","variation_original_price": "${list_gia_san_pham[${j}]}","variation_quantity_purchased": "${list_so_luong_san_pham[${j}]}"}
+            END
+        END
+        Log     ${data_item}
+        ${data_item}    Convert List to String    ${data_item}
+        ${time}    get time
+        ${due_date}    add time to date    ${time}    3days
+        ${due_date}     convert date    ${due_date}       result_format=%d.%m.%Y
+        ${due_date}     convert date string to timestamp     ${due_date}
+        ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
+        ${data}         Catenate    { "images": [ "https://cf.shopee.vn/file/e0008eeb69cab320f013026572088f2d_tn", "https://cf.shopee.vn/file/d72167ca4b6b3754804203660b0c42f3_tn" ], "reason": "DIFFERENT_DESCRIPTION", "text_reason": "REQUESTED by auto test", "items": [${data_item}], "user": { "username": "${list_ten_kh[${i}]}", "email": "", "portrait": "" }, "refund_amount": ${list_gia_san_pham[0]}, "tracking_number": "", "ordersn": "${list_order_id[${i}]}", "shopid": ${shopee_api_shop_id}, "dispute_reason": "OTHER", "due_date": ${due_date}, "dispute_text_reason": "REQUESTED", "needs_logistics": false, "amount_before_discount": 0, "status": "${return_stt}" }
+        Log    ${data}
+        Create Session    lolo1    ${endpoint_shopee_tool}   timeout=${timeout}     max_retries=${max_retries}     verify=True
+        ${headers}    Create Dictionary    Content-Type=application/json
+        ${resp1}=    Post Request    lolo1    /api/v1/returns/make-return-order     data=${data}    headers=${headers}
+        Log    ${resp1.request.body}
+        Log    ${resp1.json()}
+        log    ${resp1.status_code}
+        Should Be Equal As Strings    ${resp1.status_code}    200
+        Post Webhook trạng thái đơn                                     ${shopee_shop}      ${list_order_id[${i}]}          READY_TO_SHIP
+    END
+    [Return]     ${list_order_id}
 
 Lấy danh sách đơn hàng hoàn trả
     [Arguments]           ${shopee_api_partner_id}=13830752267
