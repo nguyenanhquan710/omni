@@ -9,6 +9,14 @@ Library           ../../Common/Lib/authorize.py
 *** Variables ***
 ${endpoint_shopee_webhook_tool}                     ${endpoint_webhook_tool}
 *** Keywords ***
+Lấy ID thông báo theo mã Return ID
+    [Arguments]     ${return_id}
+    ${resp}    Lấy danh sách thông báo     limit=10
+    ${id}    get value from json     ${resp.json()}    $..data[?(@.Orders[0].ReturnId=="${return_id}")]._id
+    ${id}     set variable if    ${id}    ${id}[0]     0
+    run keyword if    '${id}'=='0'    FAIL    Nhập sai mã json regular expression
+    [Return]     ${id}
+
 Lấy danh sách thông báo
     [Arguments]    ${page}=1    ${limit}=25
     ${path}    set variable     /kol-noti/notification/list?page=${page}&limit=${limit}
