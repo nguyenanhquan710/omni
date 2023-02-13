@@ -9,9 +9,33 @@ Library           ../../Common/Lib/authorize.py
 *** Variables ***
 ${endpoint_shopee_webhook_tool}                     ${endpoint_webhook_tool}
 *** Keywords ***
+Click đọc thông báo
+    [Arguments]    ${id_thong_bao}
+    ${path}    set variable     /kol-noti/notification/make-read/${id_thong_bao}
+    # GET req
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    Create Session    lolo1    ${endpoint_notifiation}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Post request     lolo1    ${path}     headers=${headers}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    [Return]     ${resp1}
+
+Kiểm tra thông báo chưa đọc
+    [Arguments]    ${id_thong_bao}     @{check_msg}
+    ${res}    Lấy chi tiết thông báo    ${id_thong_bao}
+    should contains    ${res.text}     @{check_msg}
+
+Lấy chi tiết thông báo
+    [Arguments]    ${id_thong_bao}
+    ${resp}    Lấy danh sách thông báo
+    ${data}    get value from json     ${resp.json()}    $..data[?(@._id=='${id_thong_bao}')]
+    ${data}    set variable     ${data}[0]
+    Log     ${data}
+    [Return]      ${data}
+
 Lấy ID thông báo theo mã Return ID
     [Arguments]     ${return_id}
-    ${resp}    Lấy danh sách thông báo     limit=10
+    ${resp}    Lấy danh sách thông báo
     ${id}    get value from json     ${resp.json()}    $..data[?(@.Orders[0].ReturnId=="${return_id}")]._id
     ${id}     set variable if    ${id}    ${id}[0]     0
     run keyword if    '${id}'=='0'    FAIL    Nhập sai mã json regular expression

@@ -20,6 +20,11 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
 @{SKU_sp_chi_nhanh_A}           SP000044
 #############               shopee10004l1
 *** Keywords ***
+Lấy ID thông báo
+    [Arguments]    ${return_id}
+    ${id_thong_bao}    Lấy ID thông báo theo mã Return ID    ${return_id}
+    set test variable    ${id_thong_bao}     ${id_thong_bao}
+
 Kiểm tra thông báo trả hàng hoàn tiền
     [Arguments]    ${return_id}     @{check_msg}
     ${retry_1}    evaluate     ${retry}-1

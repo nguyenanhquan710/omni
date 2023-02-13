@@ -4,7 +4,7 @@ Resource                        ../../../../../Tests/Api/Pos_Online/Shopee/tao_d
 Suite Setup        Get BearerToken as suite variable    admin
 *** Test Cases ***
 [Shopee] Check thông báo hiển thị ở app
-    [Tags]    KOL-17540     mobile-api    pro    dev    smoke
+    [Tags]    KOL-17540     mobile-api    pro    dev    smoke     KOL-17551
     Tạo biến hàng hóa sàn và KV                                     SP9555559057
     Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
     Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
@@ -12,6 +12,9 @@ Suite Setup        Get BearerToken as suite variable    admin
     Tạo đơn trả hàng hoàn tiền sàn shopee                           ${list_sku_san_pham}     ${list_so_luong_san_pham}   ${list_gia_san_pham}
     Kiểm tra thông báo trả hàng hoàn tiền                           ${returnsn}      Bạn có 1 yêu cầu trả hàng hoàn tiền mới từ Shopee
     ...      Vui lòng phản hồi yêu cầu.*${returnsn}.*trước.*\\d{2}.\\d{2}.\\d{4}.*để tránh việc sàn tự động xác nhận và hoàn trả cho người mua.
+    Lấy ID thông báo                                                ${returnsn}
+    Kiểm tra thông báo chưa đọc                                     ${id_thong_bao}      'Seen': False       'Readed': False
+    Click đọc thông báo                                             ${id_thong_bao}
 
 [Shopee] Check Message khi có >2 yêu cầu
     [Tags]    KOL-175407    mobile-api    pro    dev    smoke
@@ -39,6 +42,7 @@ Suite Setup        Get BearerToken as suite variable    admin
 jdskkd
 #    API GET thông tin hàng hóa trên sàn Shopee     SP9555559057
 #    Kiểm tra đơn hàng trong DS Đang giao
-    ${response}    Lấy ID thông báo theo mã đơn hàng     KOL1676272718697
+    ${response}    Lấy ID thông báo theo mã Return ID    153810494
+    Lấy chi tiết thông báo     ${response}
 
 *** Keywords ***
