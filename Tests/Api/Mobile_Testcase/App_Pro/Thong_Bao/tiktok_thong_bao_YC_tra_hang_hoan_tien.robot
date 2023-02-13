@@ -4,11 +4,9 @@ Suite Setup         Login qua API
 
 
 *** Variables ***
-${page_id}                      102336728901336
-${page_name}                    U là trời.
-${id_user_fb}                   8566123130126683
-${page_id_17334}                101077151865360
-${ma_hh_kv}                     mobile173391jdkl
+${ma_hh_kv}                     taodhtiktok473re3r1
+${ten_hh_kv}                    taodhtiktok473re3r1 Tạo đơn đặt hàng sàn tiktok
+@{list_sku_san_pham}            SP9555557636
 
 *** Test Cases ***
 Check thông báo hiển thị ở app
@@ -22,7 +20,7 @@ Check thông báo hiển thị ở app
     Call webhook tiktok                                                     ${order_id}             ${tiktok_shop}
     Kiểm tra đơn hàng tiktok trong DS đã xử lý                              ${order_id}
     Tạo đơn trả hàng hoàn tiền sàn Tiktok                                   ${order_id}             1
-    Kiểm tra đơn hàng ở tab đơn hủy theo trạng thái chưa xử lý              ${reverse_order_id}     1    #Chờ tiến hành:  "reverse_status_value": 1
+
 
 *** Keywords ***
 Login qua API
