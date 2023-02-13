@@ -179,7 +179,7 @@ Kiểm chi nhánh đã được tạo
     [Arguments]     ${branch_name}
     ${brch_id}      Get BranchID by BranchName    ${branch_name}
     run keyword if     '${brch_id}'=='0'     create new branch     ${branch_name}    1A - Yết Kiêu
-    ...     Quận Hoàn Kiếm     phường Trần Hưng Đạo      0145789635
+    ...     Quận Hoàn Kiếm     phường Trần Hưng Đạo      0913121212
 
 Tạo biến hàng hóa sàn và KV
     [Arguments]     ${sku_hh_san}    ${ma_hh_KV}    ${ten_hh_KV}    ${ten_bien_sku}=sku_hh_san    ${ten_sp_san}=ten_hh_san

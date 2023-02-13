@@ -1014,7 +1014,7 @@ Create new branch
     ${data_str}    StringFormat.Format String    {{"Branch":{{"timeSheetBranchSetting":{{"workingDays":[1,2,3,4,5,6,0]}},"temploc":"{0}","tempw":"{1}","LocationName":"{0}","WardName":"{1}","LocationId":{2},"WardId":{3},"Name":"{4}","ContactNumber":"{5}","Address":"{6}"}},"BranchSetting":{{"workingDays":[1,2,3,4,5,6,0]}},"IsAddMore":false,"IsRemove":false,"ApplyFrom":null}}    ${input_quanhuyen}      ${input_phuongxa}     ${get_id_khuvuc}    ${get_id_phuongxa}
     ...   ${input_tenchinhanh}      ${input_sdt}      ${input_diachi}
     log    ${data_str}
-    ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
+    ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8    retailer=${RETAILER_NAME}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /branchs    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
