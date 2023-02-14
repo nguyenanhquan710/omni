@@ -19,7 +19,7 @@ ${sku_hh_san}               doisoat14s57dwyqe
     Lấy thông tin cấu hình thiết lập                           tiktok
     Bật/Tắt đồng bộ đơn hàng                                   tiktok
     Kiểm tra hàng hóa KV đã được tạo                           ${ma_hh_kv}          ${ten_hh_kv}
-    xóa mapping hàng hóa trên sàn tiktok                       ${tiktok_shop}       ${sku_hh_san}
+    Xóa mapping hàng hóa tiktok                                ${tiktok_shop}       ${sku_hh_san}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok   ${tiktok_shop}       ${sku_hh_san}           ${ma_hh_kv}
     Tạo đơn đặt hàng tiktok                                    ${tiktok_shop}       ${list_sku_san}    payment_fee=0    flat_fee=0    settlement_amount=66000
     Chờ đến khi đơn hàng tạo thành công                        ${ma_dh_kv}
