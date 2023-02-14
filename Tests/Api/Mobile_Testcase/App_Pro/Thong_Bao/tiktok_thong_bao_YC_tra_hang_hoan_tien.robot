@@ -21,7 +21,6 @@ Check thông báo hiển thị ở app
     Call webhook tiktok                                                     ${order_id}             ${tiktok_shop}
     Kiểm tra đơn hàng tiktok trong DS đã xử lý                              ${order_id}
     Tạo đơn trả hàng hoàn tiền sàn Tiktok                                   ${order_id}             1
-    Set bearer token cho testcase mobile
     Kiểm tra hiển thị thông báo có đơn trả hàng hoàn tiền ở app             ${reverse_order_id}
 
 Check Title thông báo
@@ -63,11 +62,38 @@ Check Message khi có >2 yêu cầu
 
 Check thông báo chưa đọc
     [Tags]    KOL-17551   smoke    system    mobile-api    pro    dev
-    Lấy danh sách thông báo
-    Lấy ID thông báo                                                ${returnsn}
-    Kiểm tra thông báo chưa đọc                                     ${id_thong_bao}      'Seen': False      'Readed': False
-    Click đọc thông báo                                             ${id_thong_bao}
-    Kiểm tra thông báo đã đọc                                       ${id_thong_bao}      'Seen': True       'Readed': True
+    Kiểm tra hàng hóa KV đã được tạo                                        ${ma_hh_kv}     ${ten_hh_kv}
+    Lấy thông tin cấu hình thiết lập                                        tiktok
+    Bật đồng bộ tồn                                                         tiktok       1
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok                ${tiktok_shop}     ${list_sku_san_pham}[0]     ${ma_hh_kv}
+    Tạo đơn đặt hàng Tiktok                                                 ${list_sku_san_pham}
+    Cập nhật đơn đặt hàng tiktok qua API                                    ${list_sku_san_pham}    ${tiktok_shop}          ${order_id}     order_status=112
+    Call webhook tiktok                                                     ${order_id}             ${tiktok_shop}
+    Tạo đơn trả hàng hoàn tiền sàn Tiktok                                   ${order_id}             1
+    Kiểm tra hiển thị thông báo có đơn trả hàng hoàn tiền ở app             ${reverse_order_id}
+    Lấy ID thông báo                                                        ${reverse_order_id}
+    Kiểm tra thông báo chưa đọc                                             ${id_thong_bao}      'Seen': False      'Readed': False
+
+Check thông báo chưa đọc
+    [Tags]    KOL-17552   smoke    system    mobile-api    pro    dev
+    Kiểm tra hàng hóa KV đã được tạo                                        ${ma_hh_kv}     ${ten_hh_kv}
+    Lấy thông tin cấu hình thiết lập                                        tiktok
+    Bật đồng bộ tồn                                                         tiktok       1
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok                ${tiktok_shop}     ${list_sku_san_pham}[0]     ${ma_hh_kv}
+    Tạo đơn đặt hàng Tiktok                                                 ${list_sku_san_pham}
+    Cập nhật đơn đặt hàng tiktok qua API                                    ${list_sku_san_pham}    ${tiktok_shop}          ${order_id}     order_status=112
+    Call webhook tiktok                                                     ${order_id}             ${tiktok_shop}
+    Tạo đơn trả hàng hoàn tiền sàn Tiktok                                   ${order_id}             1
+    Kiểm tra hiển thị thông báo có đơn trả hàng hoàn tiền ở app             ${reverse_order_id}
+    Lấy ID thông báo                                                        ${reverse_order_id}
+    Kiểm tra thông báo chưa đọc                                             ${id_thong_bao}      'Seen': False      'Readed': False
+    Click đọc thông báo                                                     ${id_thong_bao}
+    Kiểm tra thông báo đã đọc                                               ${id_thong_bao}      'Seen': True       'Readed': True
+
+Check số lượng thông báo trên Badge
+    [Tags]    KOL-17553   smoke    system    mobile-api    pro    dev
+
+
 
 *** Keywords ***
 Login qua API
@@ -115,3 +141,39 @@ Kiểm tra thông báo khi có > 2 yêu cầu
     ${response}    Lấy danh sách thông báo     ${page}      ${limit}
     ${check}    run keyword and return status     should contain      ${response.text}    Vui lòng phản hồi yêu cầu <strong>${reverse_order_id_3}, ${reverse_order_id_2} và 1 yêu cầu khác</strong> trước <strong>${time_return}</strong> để tránh việc sàn tự động xác nhận và hoàn trả cho người mua.
     run keyword if    '${check}'=='False'   should contain      ${response.text}    Vui lòng phản hồi yêu cầu <strong>${reverse_order_id_2}, ${reverse_order_id_3} và 1 yêu cầu khác</strong> trước <strong>${time_return}</strong> để tránh việc sàn tự động xác nhận và hoàn trả cho người mua.
+
+Kiểm tra số lượng thông báo trước và sau
+    [Arguments]     ${list_msg_before}    ${list_msg_affter}
+    ${lg}    get length    ${list_msg_before}
+    FOR    ${i}    IN RANGE    ${lg}
+        ${check}     evaluate     ${list_msg_before}[${i}]-${list_msg_affter}[${i}]
+        should be equal as strings    ${check}     1
+    END
+
+Lấy số lượng thông báo
+    [Arguments]      ${list_msg_name}
+    ${list1}     create list
+    set test variable    ${${list_msg_name}}      ${list1}
+    ${resp}    Lấy danh sách thông báo     limit=10
+    ${total}     get regexp matches     ${resp.text}      total..(\\d+)     1
+    ${unseen}     get regexp matches    ${resp.text}     unseen..(\\d+)     1
+    ${unread}     get regexp matches    ${resp.text}     unread..(\\d+)     1
+    append to list       ${${list_msg_name}}     ${total}[0]     ${unseen}[0]    ${unread}[0]
+    log    ${${list_msg_name}}
+
+Lấy ID thông báo
+    [Arguments]    ${return_id}
+    ${id_thong_bao}    Lấy ID thông báo theo mã Return ID    ${return_id}
+    set test variable    ${id_thong_bao}     ${id_thong_bao}
+
+Kiểm tra thông báo trả hàng hoàn tiền
+    [Arguments]    ${return_id}     @{check_msg}
+    ${retry_1}    evaluate     ${retry}-1
+    FOR    ${i}    IN RANGE     ${retry}
+        ${resp}    Lấy danh sách thông báo     limit=10
+        ${check}    run keyword and return status     should contain     ${resp.text}     "ReturnId":${return_id}
+        exit for loop if     ${check}
+        run keyword if    '${check}'=='False'     sleep     ${retry_interval}
+        run keyword if     '${i}'=='${retry_1}'    FAIL    không có thông báo trả hàng hoàn tiền cho đơn ${return_id}
+    END
+    should contain regexp matches in string     ${resp.text}    @{check_msg}
