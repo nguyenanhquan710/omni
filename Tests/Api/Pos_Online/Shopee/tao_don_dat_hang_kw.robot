@@ -24,7 +24,7 @@ Kiểm tra số lượng thông báo trước và sau
     [Arguments]     ${list_msg_before}    ${list_msg_affter}
     ${lg}    get length    ${list_msg_before}
     FOR    ${i}    IN RANGE    ${lg}
-        ${check}     evaluate     ${list_msg_before}[${i}]-${list_msg_affter}[${i}]
+        ${check}     evaluate      ${list_msg_affter}[${i}]-${list_msg_before}[${i}]
         should be equal as strings    ${check}     1
     END
 
@@ -48,7 +48,7 @@ Kiểm tra thông báo trả hàng hoàn tiền
     [Arguments]    ${return_id}     @{check_msg}
     ${retry_1}    evaluate     ${retry}-1
     FOR    ${i}    IN RANGE     ${retry}
-        ${resp}    Lấy danh sách thông báo     limit=10
+        ${resp}    Lấy danh sách thông báo     limit=25
         ${check}    run keyword and return status     should contain     ${resp.text}     "ReturnId":${return_id}
         exit for loop if     ${check}
         run keyword if    '${check}'=='False'     sleep     ${retry_interval}

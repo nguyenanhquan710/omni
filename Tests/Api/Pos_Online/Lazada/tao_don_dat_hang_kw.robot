@@ -7,11 +7,56 @@ Resource           ../../../../Web/Pos_Online/Ban_hang_online/dang_giao.robot
 Resource           ../../../../Web/Pos_Online/Ban_hang_online/ban_hang_online.robot
 Resource           ../../../../Web/KiotViet/Thiet_Lap/quan_ly_nguoi_dung.robot
 Resource           ../../../../Api/Pos_Online/api_lazada.robot
+Resource           ../../../../Api/Pos_Online/api_thong_bao.robot
 Resource           ../../../../Api/Pos_Online/api_pos.robot
 Resource           ../../../../Api/api_access.robot
 Library            DateTime
 
 *** Keywords ***
+Kiểm tra số lượng thông báo trước và sau khi đọc thông báo
+    [Arguments]     ${list_msg_before}    ${list_msg_affter}
+    ${lg}    get length    ${list_msg_before}
+    FOR    ${i}    IN RANGE    1    ${lg}
+        ${check}     evaluate     ${list_msg_before}[${i}]-${list_msg_affter}[${i}]
+        should be equal as strings    ${check}     1
+    END
+
+Kiểm tra số lượng thông báo trước và sau khi tạo đơn
+    [Arguments]     ${list_msg_before}    ${list_msg_affter}
+    ${lg}    get length    ${list_msg_before}
+    FOR    ${i}    IN RANGE    ${lg}
+        ${check}     evaluate     ${list_msg_affter}[${i}]-${list_msg_before}[${i}]
+        should not be equal as strings    ${check}     0
+    END
+
+Lấy số lượng thông báo
+    [Arguments]      ${list_msg_name}
+    ${list1}     create list
+    set test variable    ${${list_msg_name}}      ${list1}
+    ${resp}    Lấy danh sách thông báo     limit=10
+    ${total}     get regexp matches     ${resp.text}      total..(\\d+)     1
+    ${unseen}     get regexp matches    ${resp.text}     unseen..(\\d+)     1
+    ${unread}     get regexp matches    ${resp.text}     unread..(\\d+)     1
+    append to list       ${${list_msg_name}}     ${total}[0]     ${unseen}[0]    ${unread}[0]
+    log    ${${list_msg_name}}
+
+Lấy ID thông báo
+    [Arguments]    ${return_id}
+    ${id_thong_bao}    Lấy ID thông báo theo mã Return ID    ${return_id}
+    set test variable    ${id_thong_bao}     ${id_thong_bao}
+
+Kiểm tra thông báo trả hàng hoàn tiền
+    [Arguments]    ${return_id}     @{check_msg}
+    ${retry_1}    evaluate     ${retry}-1
+    FOR    ${i}    IN RANGE     ${retry}
+        ${resp}    Lấy danh sách thông báo     limit=25
+        ${check}    run keyword and return status     should contain     ${resp.text}     "ReturnId":${return_id}
+        exit for loop if     ${check}
+        run keyword if    '${check}'=='False'     sleep     ${retry_interval}
+        run keyword if     '${i}'=='${retry_1}'    FAIL    không có thông báo trả hàng hoàn tiền cho đơn ${return_id}
+    END
+    should contain regexp matches in string     ${resp.text}    @{check_msg}
+
 Tạo đơn đặt hàng sàn lazada trên KV pos
     [Arguments]    ${shop_id}      ${order_status}
     ${info}     ${resp}     Tạo đơn hàng sàn Lazada Pos Online      ${shop_id}      ${order_status}
