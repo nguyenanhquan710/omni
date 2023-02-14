@@ -20,6 +20,25 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
 @{SKU_sp_chi_nhanh_A}           SP000044
 #############               shopee10004l1
 *** Keywords ***
+Kiểm tra số lượng thông báo trước và sau
+    [Arguments]     ${list_msg_before}    ${list_msg_affter}
+    ${lg}    get length    ${list_msg_before}
+    FOR    ${i}    IN RANGE    ${lg}
+        ${check}     evaluate     ${list_msg_before}[${i}]-${list_msg_affter}[${i}]
+        should be equal as strings    ${check}     1
+    END
+
+Lấy số lượng thông báo
+    [Arguments]      ${list_msg_name}
+    ${list1}     create list
+    set test variable    ${${list_msg_name}}      ${list1}
+    ${resp}    Lấy danh sách thông báo     limit=10
+    ${total}     get regexp matches     ${resp.text}      total..(\\d+)     1
+    ${unseen}     get regexp matches    ${resp.text}     unseen..(\\d+)     1
+    ${unread}     get regexp matches    ${resp.text}     unread..(\\d+)     1
+    append to list       ${${list_msg_name}}     ${total}[0]     ${unseen}[0]    ${unread}[0]
+    log    ${${list_msg_name}}
+
 Lấy ID thông báo
     [Arguments]    ${return_id}
     ${id_thong_bao}    Lấy ID thông báo theo mã Return ID    ${return_id}
