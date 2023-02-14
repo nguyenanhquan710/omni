@@ -1,6 +1,7 @@
 *** Settings ***
 Resource                        ../../../../../Tests/Api/Pos_Online/Tiktok/tao_don_dat_hang_kw.robot
 Resource                        ../../../../../Api/Pos_Online/api_thong_bao.robot
+Resource                        ../../../../../Common/Lib/common_keywords.robot
 Suite Setup         Login qua API
 
 
@@ -92,7 +93,15 @@ Check thông báo chưa đọc
 
 Check số lượng thông báo trên Badge
     [Tags]    KOL-17553   smoke    system    mobile-api    pro    dev
-
+    Tạo biến hàng hóa sàn và KV                                     SP9555559057
+    Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
+    Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
+    Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           100000
+    Lấy số lượng thông báo                                          list_msg_1
+    Tạo đơn trả hàng hoàn tiền sàn shopee                           ${list_sku_san_pham}     ${list_so_luong_san_pham}   ${list_gia_san_pham}
+    Kiểm tra thông báo trả hàng hoàn tiền                           ${returnsn}      Bạn có 1 yêu cầu trả hàng hoàn tiền mới từ Shopee
+    Lấy số lượng thông báo                                          list_msg_2
+    Kiểm tra số lượng thông báo trước và sau                        ${list_msg_1}     ${list_msg_2}
 
 
 *** Keywords ***
