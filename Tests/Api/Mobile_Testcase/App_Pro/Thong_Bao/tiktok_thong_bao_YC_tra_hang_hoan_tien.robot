@@ -1,5 +1,6 @@
 *** Settings ***
 Resource                        ../../../../../Tests/Api/Pos_Online/Tiktok/tao_don_dat_hang_kw.robot
+Resource                        ../../../../../Api/Pos_Online/api_thong_bao.robot
 Suite Setup         Login qua API
 
 
@@ -20,6 +21,49 @@ Check thông báo hiển thị ở app
     Call webhook tiktok                                                     ${order_id}             ${tiktok_shop}
     Kiểm tra đơn hàng tiktok trong DS đã xử lý                              ${order_id}
     Tạo đơn trả hàng hoàn tiền sàn Tiktok                                   ${order_id}             1
+    Set bearer token cho testcase mobile
+    Kiểm tra hiển thị thông báo có đơn trả hàng hoàn tiền ở app             ${reverse_order_id}
+
+Check Title thông báo
+    [Tags]    KOL-17545   smoke    system    mobile-api    pro    dev
+    Kiểm tra title thông báo trên app
+
+Check Message khi có >2 yêu cầu
+    [Tags]    KOL-17547   smoke    system    mobile-api    pro    dev
+    Kiểm tra hàng hóa KV đã được tạo                                        ${ma_hh_kv}     ${ten_hh_kv}
+    Lấy thông tin cấu hình thiết lập                                        tiktok
+    Bật đồng bộ tồn                                                         tiktok       1
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok                ${tiktok_shop}     ${list_sku_san_pham}[0]     ${ma_hh_kv}
+
+    Tạo đơn đặt hàng Tiktok                                                 ${list_sku_san_pham}
+    Cập nhật đơn đặt hàng tiktok qua API                                    ${list_sku_san_pham}    ${tiktok_shop}          ${order_id}     order_status=112
+    Call webhook tiktok                                                     ${order_id}             ${tiktok_shop}
+    Tạo biến thứ tự cho đơn hàng tiktok                                     1                       ${order_id}
+
+    Tạo đơn đặt hàng Tiktok                                                 ${list_sku_san_pham}
+    Cập nhật đơn đặt hàng tiktok qua API                                    ${list_sku_san_pham}    ${tiktok_shop}          ${order_id}     order_status=112
+    Call webhook tiktok                                                     ${order_id}             ${tiktok_shop}
+    Tạo biến thứ tự cho đơn hàng tiktok                                     2                       ${order_id}
+
+    Tạo đơn đặt hàng Tiktok                                                 ${list_sku_san_pham}
+    Cập nhật đơn đặt hàng tiktok qua API                                    ${list_sku_san_pham}    ${tiktok_shop}          ${order_id}     order_status=112
+    Call webhook tiktok                                                     ${order_id}             ${tiktok_shop}
+    Tạo biến thứ tự cho đơn hàng tiktok                                     3                       ${order_id}
+
+    Tạo đơn trả hàng hoàn tiền sàn Tiktok                                   ${order_id_1}             1
+    Tạo biến thứ tự cho đơn hàng trả hàng hoàn tiền                         1                       ${reverse_order_id}
+    Tạo đơn trả hàng hoàn tiền sàn Tiktok                                   ${order_id_2}             1
+    Tạo biến thứ tự cho đơn hàng trả hàng hoàn tiền                         2                       ${reverse_order_id}
+    Tạo đơn trả hàng hoàn tiền sàn Tiktok                                   ${order_id_3}             1
+    Tạo biến thứ tự cho đơn hàng trả hàng hoàn tiền                         3                       ${reverse_order_id}
+    log    ${reverse_order_id_1}
+    log    ${reverse_order_id_2}
+    log    ${reverse_order_id_3}
+    Kiểm tra hiển thị thông báo khi có > 2 yêu cầu                          ${reverse_order_id_3}   ${reverse_order_id_2}
+
+Check thông báo chưa đọc
+    [Tags]    KOL-17551   smoke    system    mobile-api    pro    dev
+    
 
 
 *** Keywords ***
@@ -28,3 +72,43 @@ Login qua API
     Lấy access token của sàn    tiktok
     ${channel_id}     Get tiktok channel id thr API      ${tiktok_shop}
     set suite variable    ${channel_id}     ${channel_id}
+
+Set bearer token cho testcase mobile
+    ${bearertoken}    ${resp.cookies}    get bearertoken from api      admin
+    set test variable      ${bearertoken}     ${bearertoken}
+    set test variable      ${resp.cookies}     ${resp.cookies}
+
+Kiểm tra hiển thị thông báo có đơn trả hàng hoàn tiền ở app
+    [Arguments]    ${reverse_order_id}      ${page}=1      ${limit}=25
+    wait until keyword succeeds      ${retry}x     ${retry_interval}    Kiểm tra có thông báo yêu cầu trả hàng hoàn tiền    ${reverse_order_id}    ${page}      ${limit}
+
+Kiểm tra có thông báo yêu cầu trả hàng hoàn tiền
+    [Arguments]    ${reverse_order_id}    ${page}      ${limit}
+    ${response}    Lấy danh sách thông báo     ${page}      ${limit}
+    should contain      ${response.text}    Vui lòng phản hồi yêu cầu <strong>${reverse_order_id}
+
+Kiểm tra title thông báo trên app
+    [Arguments]    ${page}=1      ${limit}=25
+    ${response}    Lấy danh sách thông báo     ${page}      ${limit}
+    should contain      ${response.text}    Bạn có 1 yêu cầu trả hàng hoàn tiền mới từ Tiktok Shop
+
+Tạo biến thứ tự cho đơn hàng trả hàng hoàn tiền
+    [Arguments]    ${number}       ${reverse_order_id}
+    set test variable    ${reverse_order_id_${number}}      ${reverse_order_id}
+
+Tạo biến thứ tự cho đơn hàng tiktok
+    [Arguments]    ${number}       ${order_id}
+    set test variable    ${order_id_${number}}      ${order_id}
+
+Kiểm tra hiển thị thông báo khi có > 2 yêu cầu
+    [Arguments]    ${reverse_order_id_1}     ${reverse_order_id_2}       ${page}=1      ${limit}=25
+    wait until keyword succeeds      ${retry}x     ${retry_interval}    Kiểm tra thông báo khi có > 2 yêu cầu    ${reverse_order_id_1}     ${reverse_order_id_2}       ${page}      ${limit}
+
+Kiểm tra thông báo khi có > 2 yêu cầu
+    [Arguments]    ${reverse_order_id_3}     ${reverse_order_id_2}       ${page}=1      ${limit}=25
+    ${date}    get time
+    ${time_return}    add time to date        ${date}    2 days
+    ${time_return}    convert date     ${time_return}       result_format=%d/%m/%Y
+    ${response}    Lấy danh sách thông báo     ${page}      ${limit}
+    ${check}    run keyword and return status     should contain      ${response.text}    Vui lòng phản hồi yêu cầu <strong>${reverse_order_id_3}, ${reverse_order_id_2} và 1 yêu cầu khác</strong> trước <strong>${time_return}</strong> để tránh việc sàn tự động xác nhận và hoàn trả cho người mua.
+    run keyword if    '${check}'=='False'   should contain      ${response.text}    Vui lòng phản hồi yêu cầu <strong>${reverse_order_id_2}, ${reverse_order_id_3} và 1 yêu cầu khác</strong> trước <strong>${time_return}</strong> để tránh việc sàn tự động xác nhận và hoàn trả cho người mua.

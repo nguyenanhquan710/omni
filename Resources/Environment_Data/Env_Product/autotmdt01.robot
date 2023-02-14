@@ -63,7 +63,7 @@ ${endpoint_sendo_tool}          https://sendo-tool-dev.kiotonline.shop
 ${endpoint_tiktok_tool}         https://tiktok-tool-dev.kiotonline.shop
 ${endpoint_lazada_pos_tool}     https://lazada-tool-dev.kiotonline.shop
 ${endpoint_tiki_pos_tool}       https://tiki-tool-dev.kiotonline.shop
-
+${endpoint_notifiation}         https://pos-notifiation-dev.kiotonline.shop
 #Api
 ${XTEAM_TOOL_URL}           https://kol-xteam-internal-tools-dev.kiotonline.shop
 ${API_URL}                  https://api-dev.kiotonline.shop/api
