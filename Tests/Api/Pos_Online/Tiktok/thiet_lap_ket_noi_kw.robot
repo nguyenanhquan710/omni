@@ -19,7 +19,7 @@ ${ten_san_pham_tren_san_1}                    Dao rọc giấy tiện lợi văn
 ${ma_SKU_san_pham_tren_san_1}                 ZINZIN03
 ${sp_lo_date_kv}                              sp lô date tiktok
 ${ma_sp_lo_date_kv}                           SP9555561144
-@{sp_lo_date_san}                             cdcdcd11
+@{sp_lo_date_san}                             SP9555557633
 ${sp_imei_kv}                                 sp imei tiktok
 ${ma_sp_emei_kv}                              SP9555561146
 @{sp_emei_san}                                sadasd

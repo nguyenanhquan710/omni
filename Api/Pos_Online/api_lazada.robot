@@ -22,6 +22,7 @@ Lấy tất cả danh sách hàng hóa lỗi sàn Lazada
     [Return]     ${resp1}
 
 Tạo đơn hàng sàn Lazada Pos Online
+    [Documentation]     ĐỂ TẠO đơn nhà bán tự giao chuyển trường: shipping_provider_type => seller_own_fleet
     [Arguments]    ${shop_id}      ${order_status}    ${tracking_code}=111
     ${rand_str}       generate random string    10
     ${rand_num}       generate random string    8    [NUMBERS]
@@ -257,6 +258,7 @@ Tạo đơn hàng trả hàng hoàn tiền
     ${reverse_order_id}           API create reverse info       ${shop_id}     ${order_id}
     API update reverse info       ${shop_id}     ${order_id}     ${reverse_order_id}     ${reverse_status}
     log to console                ${reverse_order_id}
+    [Return]    ${reverse_order_id}
 
 Click xác nhận đã nhận hàng trong DS Trả hàng hoàn tiền
     [Arguments]    ${reverse_order_id}
