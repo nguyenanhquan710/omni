@@ -63,7 +63,7 @@ Check Message khi có >2 yêu cầu
 
 Check thông báo chưa đọc
     [Tags]    KOL-17551   smoke    system    mobile-api    pro    dev
-    
+    Lấy danh sách thông báo
 
 
 *** Keywords ***
