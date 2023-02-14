@@ -22,4 +22,10 @@ Suite Setup        Get BearerToken as suite variable    admin
 
 [Lazada] Tạo đơn trả hàng hoàn tiền Check Message khi có >2 yêu cầu
     [Tags]    KOL-18265     mobile-api    pro    dev    smoke
-
+    Tạo đơn trả hàng hoàn tiền > 2      3
+    Kiểm tra đơn hàng có trong DS Trả hàng hoàn tiền                ${reverse_order_id_2}
+    Kiểm tra thông báo trả hàng hoàn tiền                           ${reverse_order_id_2}
+    ...     Bạn có 3 yêu cầu trả hàng hoàn tiền mới từ Lazada
+    ...     Vui lòng phản hồi yêu cầu <strong>(\\d{9}), (\\d{9}) và 1 yêu cầu khác<.strong> trước <strong>\\d{2}.\\d{2}.\\d{4}<.strong> để tránh việc sàn tự động xác nhận và hoàn trả cho người mua.
+    Lấy ID thông báo                                                ${reverse_order_id}
+    Lấy chi tiết thông báo                                          ${id_thong_bao}

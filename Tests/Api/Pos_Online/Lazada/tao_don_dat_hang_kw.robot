@@ -13,6 +13,14 @@ Resource           ../../../../Api/api_access.robot
 Library            DateTime
 
 *** Keywords ***
+Tạo đơn trả hàng hoàn tiền > 2
+    [Arguments]    ${so_luong_don}
+    FOR    ${i}    IN RANGE    ${so_luong_don}
+        Tạo đơn đặt hàng sàn lazada trên KV pos                         ${lazada_api_shop_id}       repacked
+        ${reverse_order_id}      Tạo đơn hàng trả hàng hoàn tiền                                 ${lazada_api_shop_id}       ${order_id}     REQUEST_INITIATE
+        set test variable      ${reverse_order_id_${i}}      ${reverse_order_id}
+    END
+
 Kiểm tra số lượng thông báo trước và sau khi đọc thông báo
     [Arguments]     ${list_msg_before}    ${list_msg_affter}
     ${lg}    get length    ${list_msg_before}

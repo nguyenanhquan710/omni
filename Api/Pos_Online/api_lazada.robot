@@ -258,6 +258,7 @@ Tạo đơn hàng trả hàng hoàn tiền
     ${reverse_order_id}           API create reverse info       ${shop_id}     ${order_id}
     API update reverse info       ${shop_id}     ${order_id}     ${reverse_order_id}     ${reverse_status}
     log to console                ${reverse_order_id}
+    [Return]    ${reverse_order_id}
 
 Click xác nhận đã nhận hàng trong DS Trả hàng hoàn tiền
     [Arguments]    ${reverse_order_id}

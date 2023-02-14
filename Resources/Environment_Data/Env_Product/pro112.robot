@@ -21,11 +21,11 @@ ${password}                 1
 ${shopee_auth_id}           829
 
 ${ban_hang_shopee}          https://banhang.shopee.vn/
-${shopee_shop}              Giangchuhoanghh
+${shopee_shop}              KiotViet Seller Testing 422
 ${shopee_api_endpoint}      https://partner.shopeemobile.com
 ${shopee_api_partner_id}    841312
 ${shopee_api_secret_key}    bd0008a4a86d7d076480ce55ab4a9319493ffb141f150dac5b5b16081d4a5d62
-${shopee_api_shop_id}       740503556
+${shopee_api_shop_id}       720068069
 
 #Lazada Shop
 ${lazada_api_endpoint}      https://api.lazada.vn/rest

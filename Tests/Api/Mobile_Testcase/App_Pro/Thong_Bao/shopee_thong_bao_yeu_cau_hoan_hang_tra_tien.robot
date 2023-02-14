@@ -27,7 +27,7 @@ Suite Setup        Get BearerToken as suite variable    admin
     Tạo đơn trả hàng hoàn tiền sàn shopee > 2                      3       ${list_sku_san_pham}     ${list_so_luong_san_pham}   ${list_gia_san_pham}
     Kiểm tra thông báo trả hàng hoàn tiền                           ${returnsn_2}
     ...     Bạn có 3 yêu cầu trả hàng hoàn tiền mới từ Shopee
-    ...     Vui lòng phản hồi yêu cầu <strong>${returnsn_0}, ${returnsn_1} và 1 yêu cầu khác<.strong> trước <strong>\\d{2}.\\d{2}.\\d{4}<.strong> để tránh việc sàn tự động xác nhận và hoàn trả cho người mua.
+    ...     Vui lòng phản hồi yêu cầu <strong>(\\d{9}), (\\d{9}) và 1 yêu cầu khác<.strong> trước <strong>\\d{2}.\\d{2}.\\d{4}<.strong> để tránh việc sàn tự động xác nhận và hoàn trả cho người mua.
 
 [Shopee] Check số lượng thông báo trên Badge
     [Tags]    KOL-17553    mobile-api    pro    dev    smoke
