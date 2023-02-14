@@ -128,6 +128,7 @@ Kiểm tra đồng bộ tồn kho trên tiktok theo công thức tồn kho trừ
 Kiểm tra đồng bộ tồn kho trên tiktok theo công thức tồn kho trừ đặt hàng
     [Arguments]     ${input_tiktok}     ${input_product}=${ma_Sku_sp_san}
     ${ton_tru_dat}   evaluate     ${ton_kho}-${KH_dat}
+    ${ton_tru_dat}   set variable if    ${ton_tru_dat}<0   0   ${ton_tru_dat}
     set test variable             ${ton_tru_dat}   ${ton_tru_dat}
     ${response}      Get item information via tiktok api   ${input_tiktok}     ${input_product}
     ${ton_tiktok}    Get data from response json   ${response.json()}     $..available_stock

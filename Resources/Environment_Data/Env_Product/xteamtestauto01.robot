@@ -67,7 +67,7 @@ ${USER_ADMIN}               admin
 ${USER_ND}                  admin
 ${USER_PASSWORD}            123
 ${RETAILER_NAME}            xteamtestauto01
-${SALE_API_URL}             https://sale.kiotapi.com/api
+${SALE_API_URL}             https://api-sale2.kiotviet.vn/api
 ${PROMO_API}                https://kvpos.com:3209/api
 ${WARRANTY_API}             https://kvpos.com:53310/api
 ${TIMESHEET_API}            https://kvpos.com:55010
