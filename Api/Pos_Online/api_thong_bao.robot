@@ -23,7 +23,12 @@ Click đọc thông báo
 Kiểm tra thông báo chưa đọc
     [Arguments]    ${id_thong_bao}     @{check_msg}
     ${res}    Lấy chi tiết thông báo    ${id_thong_bao}
-    should contains    ${res.text}     @{check_msg}
+    should contains    ${res}     @{check_msg}
+
+Kiểm tra thông báo đã đọc
+    [Arguments]    ${id_thong_bao}     @{check_msg}
+    ${res}    Lấy chi tiết thông báo    ${id_thong_bao}
+    should contains    ${res}     @{check_msg}
 
 Lấy chi tiết thông báo
     [Arguments]    ${id_thong_bao}
@@ -33,12 +38,19 @@ Lấy chi tiết thông báo
     Log     ${data}
     [Return]      ${data}
 
-Lấy ID thông báo theo mã Return ID
+Lấy ID thông báo theo mã Return Id
     [Arguments]     ${return_id}
     ${resp}    Lấy danh sách thông báo
-    ${id}    get value from json     ${resp.json()}    $..data[?(@.Orders[0].ReturnId=="${return_id}")]._id
-    ${id}     set variable if    ${id}    ${id}[0]     0
-    run keyword if    '${id}'=='0'    FAIL    Nhập sai mã json regular expression
+    ${return_id}     convert to string    ${return_id}
+    ${id_list}    get value from json     ${resp.json()}    $..data[*]._id
+    FOR    ${i}    IN     @{id_list}
+        ${check_msg}    Get Value From Json      ${resp.json()}     $..data[?(@._id=="${i}")]
+        ${check_msg}     convert to string    ${check_msg}[0]
+        ${check}    run keyword and return status    should contain    ${check_msg}    ${return_id}
+        ${id}      set variable if     '${check}'=='True'       ${i}
+        exit for loop if     ${check}
+        run keyword if    '${i}'=='${id_list}[-1]'    Fail     Không có Id thông báo nào chứa  ${return_id}
+    END
     [Return]     ${id}
 
 Lấy danh sách thông báo

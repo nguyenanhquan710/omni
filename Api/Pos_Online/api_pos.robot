@@ -496,7 +496,7 @@ Tìm kiếm đơn hàng tại tab Đang giao
     [Arguments]    ${order_sn}
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
     ${timestamp}=    get timestamp
-    ${data_get_oders}    Set Variable    {"platform":"ShopeeOrder,LazadaOrder,TikiOrder,TiktokShopOrder","page":1,"limit":20,"search":"${order_sn}","BranchId":"1106,1107,1108,1109,1110,1098,1099,1100,1101,1102,1103,1104,1105,78,1097,11,1096","tab":"shipping","exact":true,"IncludeLZD":true,"canceledTabFilter":"all"}
+    ${data_get_oders}    Set Variable    {"platform":"ShopeeOrder,LazadaOrder,TikiOrder,TiktokShopOrder","page":1,"limit":20,"search":"${order_sn}","BranchId":"1106,1107,1108,1109,1110,1098,1099,1100,1101,1102,1103,1104,1105,78,1097,11,1096,9","tab":"shipping","exact":true,"IncludeLZD":true,"canceledTabFilter":"all"}
     Log    ${data_get_oders}
     Create Session    lolo1    ${endpoint_kvpos_oders}  verify=True   max_retries=${max_retries}
     ${resp1}=    Post Request    lolo1    /orders/get   data=${data_get_oders}    headers=${headers}
