@@ -64,7 +64,10 @@ Check Message khi có >2 yêu cầu
 Check thông báo chưa đọc
     [Tags]    KOL-17551   smoke    system    mobile-api    pro    dev
     Lấy danh sách thông báo
-
+    Lấy ID thông báo                                                ${returnsn}
+    Kiểm tra thông báo chưa đọc                                     ${id_thong_bao}      'Seen': False      'Readed': False
+    Click đọc thông báo                                             ${id_thong_bao}
+    Kiểm tra thông báo đã đọc                                       ${id_thong_bao}      'Seen': True       'Readed': True
 
 *** Keywords ***
 Login qua API
