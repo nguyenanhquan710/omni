@@ -93,15 +93,19 @@ Check thông báo chưa đọc
 
 Check số lượng thông báo trên Badge
     [Tags]    KOL-17553   smoke    system    mobile-api    pro    dev
-    Tạo biến hàng hóa sàn và KV                                     SP9555559057
-    Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
-    Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
-    Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           100000
-    Lấy số lượng thông báo                                          list_msg_1
-    Tạo đơn trả hàng hoàn tiền sàn shopee                           ${list_sku_san_pham}     ${list_so_luong_san_pham}   ${list_gia_san_pham}
-    Kiểm tra thông báo trả hàng hoàn tiền                           ${returnsn}      Bạn có 1 yêu cầu trả hàng hoàn tiền mới từ Shopee
-    Lấy số lượng thông báo                                          list_msg_2
-    Kiểm tra số lượng thông báo trước và sau                        ${list_msg_1}     ${list_msg_2}
+
+    Lấy số lượng thông báo                                                  list_msg_1
+    Kiểm tra hàng hóa KV đã được tạo                                        ${ma_hh_kv}     ${ten_hh_kv}
+    Lấy thông tin cấu hình thiết lập                                        tiktok
+    Bật đồng bộ tồn                                                         tiktok       1
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok                ${tiktok_shop}     ${list_sku_san_pham}[0]     ${ma_hh_kv}
+    Tạo đơn đặt hàng Tiktok                                                 ${list_sku_san_pham}
+    Cập nhật đơn đặt hàng tiktok qua API                                    ${list_sku_san_pham}    ${tiktok_shop}          ${order_id}     order_status=112
+    Call webhook tiktok                                                     ${order_id}             ${tiktok_shop}
+    Tạo đơn trả hàng hoàn tiền sàn Tiktok                                   ${order_id}             1
+    Kiểm tra thông báo trả hàng hoàn tiền                                   ${reverse_order_id}      Bạn có 1 yêu cầu trả hàng hoàn tiền mới từ Tiktok
+    Lấy số lượng thông báo                                                  list_msg_2
+    Kiểm tra số lượng thông báo trước và sau                                ${list_msg_1}     ${list_msg_2}
 
 
 *** Keywords ***
