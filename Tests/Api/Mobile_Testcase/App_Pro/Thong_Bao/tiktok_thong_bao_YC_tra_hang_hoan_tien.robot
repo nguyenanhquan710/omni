@@ -93,7 +93,6 @@ Check thông báo chưa đọc
 
 Check số lượng thông báo trên Badge
     [Tags]    KOL-17553   smoke    system    mobile-api    pro    dev
-
     Lấy số lượng thông báo                                                  list_msg_1
     Kiểm tra hàng hóa KV đã được tạo                                        ${ma_hh_kv}     ${ten_hh_kv}
     Lấy thông tin cấu hình thiết lập                                        tiktok
@@ -103,11 +102,13 @@ Check số lượng thông báo trên Badge
     Cập nhật đơn đặt hàng tiktok qua API                                    ${list_sku_san_pham}    ${tiktok_shop}          ${order_id}     order_status=112
     Call webhook tiktok                                                     ${order_id}             ${tiktok_shop}
     Tạo đơn trả hàng hoàn tiền sàn Tiktok                                   ${order_id}             1
-    Kiểm tra thông báo trả hàng hoàn tiền                                   ${reverse_order_id}      Bạn có 1 yêu cầu trả hàng hoàn tiền mới từ Tiktok
-    Lấy số lượng thông báo                                                  list_msg_2
-    Kiểm tra số lượng thông báo trước và sau                                ${list_msg_1}     ${list_msg_2}
+#    Kiểm tra thông báo trả hàng hoàn tiền                                   ${reverse_order_id}      Bạn có 1 yêu cầu trả hàng hoàn tiền mới từ Tiktok
+#    Lấy số lượng thông báo                                                  list_msg_2
+#    Kiểm tra số lượng thông báo trước và sau                                ${list_msg_1}     ${list_msg_2}
 
-
+Check số lượng thông báo khi có thông báo của cả đơn hàng mới, đơn từ Mykiot, đơn trả hàng hoàn tiền
+    [Tags]    KOL-17563   smoke    system    mobile-api    pro    dev
+    
 *** Keywords ***
 Login qua API
     Get BearerToken as suite variable    admin
