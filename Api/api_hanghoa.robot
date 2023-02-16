@@ -103,11 +103,12 @@ Get list product reward point frm API
     END
     Return From Keyword    ${list_pr_point}
 
-Delete product by prodcut id thr API
+Delete product by product id thr API
     [Arguments]    ${product_id}
     [Timeout]    3 minutes
     ${endpoint_delete_prd}    StringFormat.Format String    ${endpoint_delete_product}    ${product_id}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${header}    Create Dictionary    Authorization=${bearertoken}     retailer=${RETAILER_NAME}   branchid=${branchid}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   headers=${header}    timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Delete Request    lolo    ${endpoint_delete_prd}
     Log    ${resp1.json()}
     log    ${resp1.status_code}
@@ -117,14 +118,14 @@ Delete product if product is visible thr API
     [Arguments]    ${input_prd_code}
     [Timeout]    3 minutes
     ${get_pr_id}    Get product ID    ${input_prd_code}
-    Run Keyword If    '${get_pr_id}'=='0'    Log    Ignore pr    ELSE       Delete product by prodcut id thr API    ${get_pr_id}
+    Run Keyword If    '${get_pr_id}'=='0'    Log    Ignore pr    ELSE       Delete product by product id thr API    ${get_pr_id}
 
 Delete list product if list product is visible thr API
     [Arguments]    ${list_product}
     [Timeout]    3 minutes
     ${get_list_pr_id}    Get list product id thr API      ${list_product}
     FOR      ${item_pr_id}      IN ZIP    ${get_list_pr_id}
-         Run Keyword If    '${item_pr_id}'=='0'    Log    Ignore pr    ELSE      Delete product by prodcut id thr API    ${item_pr_id}
+         Run Keyword If    '${item_pr_id}'=='0'    Log    Ignore pr    ELSE      Delete product by product id thr API    ${item_pr_id}
     END
 
 Add manufacture product thr API
