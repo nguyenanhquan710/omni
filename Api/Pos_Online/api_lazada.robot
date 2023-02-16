@@ -12,7 +12,7 @@ ${endpoint_lazada_create_order_info}        /mock/order/create-order-info
 ${endpoint_lazada_update_order_status}      /mock/order/update-order-status
 *** Keywords ***
 Lấy tất cả danh sách hàng hóa lỗi sàn Lazada
-    ${path}    set variable     /omnichannel/getChannelProductSyncError?channelIds=&top=20&skip=0&channelType=1&ErrorType=&ProductSearchTerm=
+    ${path}    set variable     /omnichannel/getProductSyncError?channelIds=&top=20&skip=0&channelType=1&ErrorType=&ProductSearchTerm=
     # GET req
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
     Create Session    lolo1    ${CHANNEL_API}     verify=True   timeout=${timeout}     max_retries=${max_retries}
