@@ -4,6 +4,10 @@ Resource    ../../../../../../Api/api_tiktok.robot
 Resource    ../../../../../../Api/api_quan_ly_don_tu_san.robot
 *** Variables ***
 *** Keywords ***
+Xóa mapping hàng hóa tiktok
+    [Arguments]    ${tiktok_shop}       ${sku_hh_san}
+    run keyword and ignore error    Xóa mapping hàng hóa trên sàn tiktok    ${tiktok_shop}       ${sku_hh_san}
+
 Kiểm tra người dùng có quyền thanh toán hóa đơn
     [Arguments]     ${ten_nguoi_dung}    ${password}
     ${resp}    Lấy thông tin tại màn hình đối soát theo tên người dùng     ${ten_nguoi_dung}    ${password}

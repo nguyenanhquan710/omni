@@ -12,7 +12,7 @@ ${endpoint_lazada_create_order_info}        /mock/order/create-order-info
 ${endpoint_lazada_update_order_status}      /mock/order/update-order-status
 *** Keywords ***
 Lấy tất cả danh sách hàng hóa lỗi sàn Lazada
-    ${path}    set variable     /omnichannel/getChannelProductSyncError?channelIds=&top=20&skip=0&channelType=1&ErrorType=&ProductSearchTerm=
+    ${path}    set variable     /omnichannel/getProductSyncError?channelIds=&top=20&skip=0&channelType=1&ErrorType=&ProductSearchTerm=
     # GET req
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
     Create Session    lolo1    ${CHANNEL_API}     verify=True   timeout=${timeout}     max_retries=${max_retries}
@@ -22,6 +22,7 @@ Lấy tất cả danh sách hàng hóa lỗi sàn Lazada
     [Return]     ${resp1}
 
 Tạo đơn hàng sàn Lazada Pos Online
+    [Documentation]     ĐỂ TẠO đơn nhà bán tự giao chuyển trường: shipping_provider_type => seller_own_fleet
     [Arguments]    ${shop_id}      ${order_status}    ${tracking_code}=111
     ${rand_str}       generate random string    10
     ${rand_num}       generate random string    8    [NUMBERS]
@@ -259,6 +260,7 @@ Tạo đơn hàng trả hàng hoàn tiền
     ${reverse_order_id}           API create reverse info       ${shop_id}     ${order_id}
     API update reverse info       ${shop_id}     ${order_id}     ${reverse_order_id}     ${reverse_status}
     log to console                ${reverse_order_id}
+    [Return]    ${reverse_order_id}
 
 Click xác nhận đã nhận hàng trong DS Trả hàng hoàn tiền
     [Arguments]    ${reverse_order_id}

@@ -67,13 +67,13 @@ ${USER_ADMIN}               admin
 ${USER_ND}                  admin
 ${USER_PASSWORD}            123
 ${RETAILER_NAME}            xteamtestauto01
-${SALE_API_URL}             https://sale.kiotapi.com/api
+${SALE_API_URL}             https://api-sale2.kiotviet.vn/api
 ${PROMO_API}                https://kvpos.com:3209/api
 ${WARRANTY_API}             https://kvpos.com:53310/api
 ${TIMESHEET_API}            https://kvpos.com:55010
 ${API_REQUEST_URL}          https://api-man.kiotviet.vn/api
 
-${fb_pos_bearertoken}       Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6IndYYSJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxMzEwOTgwLCJpYXQiOjE2NzM1ODAyMDUsImV4cCI6MTY3NTk5OTQwNSwicHJlZmVycmVkX3VzZXJuYW1lIjoiYWRtaW4iLCJyb2xlcyI6WyJVc2VyIl0sImt2dXNldGZhIjowLCJrdndhaXRvdHAiOjAsImt2c2VzIjoiM2U0Mzc3YmVkYmYwNDI0NmI0NTVjNGY3ZGUwMjU3MTMiLCJrdnVpZCI6MTMxMDk4MCwia3Z1dHlwZSI6MCwia3Z1bGltaXQiOiJGYWxzZSIsImt2dWFkbWluIjoiVHJ1ZSIsImt2dWFjdCI6IlRydWUiLCJrdnVsaW1pdHRyYW5zIjoiRmFsc2UiLCJrdnVzaG93c3VtIjoiVHJ1ZSIsImt2YmlkIjoxMzA2MDAwLCJrdnJpbmRpZCI6OSwia3ZyY29kZSI6Inh0ZWFtdGVzdGF1dG8wMSIsImt2cmlkIjoxMTM5NTU1LCJrdnVyaWQiOjExMzk1NTUsImt2cmdpZCI6MzYsInBlcm1zIjoiIn0.UbIsqoDSRMXtb2DnzNOwHVZbox9UGG0JGTF2SFXZQ0Y1RnwON_lVDt8N01o8ezahAQhtIlsGclPIRQmxBOXvvSLz5phK6qbVKxIzf486hKjgcg5LGJD7MlWDKosY9Jhch6taFAZ6vdm4h5OnBsV_S0GFgMkrAu0MOoeMiJhno5iTif6Q4VNu_VqMD_w9DeP--ahqa2xXSQMqnyknuyARlt7cs92buCxVjOlFdKt4u850zeeCbIVtjuYmGOO63LAthDj-7mqQke13bV0H5P9w0NOYp5Pkpu14Zs0gBvtsd9qI3JdD2-aRqa6I6J9Q6vMuAW1rnH4-t7GP3mapp6eV8w
+${fb_pos_bearertoken}       Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6IndYYSJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxMzEwOTgwLCJpYXQiOjE2NzYwMDAxNTMsImV4cCI6MTY3ODQxOTM1MywicHJlZmVycmVkX3VzZXJuYW1lIjoiYWRtaW4iLCJyb2xlcyI6WyJVc2VyIl0sImt2dXNldGZhIjowLCJrdndhaXRvdHAiOjAsImt2c2VzIjoiZWUxY2M0ZDk4M2VmNDlhN2ExMmI3NjljNDI2ZmQxNmUiLCJrdnVpZCI6MTMxMDk4MCwia3Z1dHlwZSI6MCwia3Z1bGltaXQiOiJGYWxzZSIsImt2dWFkbWluIjoiVHJ1ZSIsImt2dWFjdCI6IlRydWUiLCJrdnVsaW1pdHRyYW5zIjoiRmFsc2UiLCJrdnVzaG93c3VtIjoiVHJ1ZSIsImt2YmlkIjoxMzA2MDAwLCJrdnJpbmRpZCI6OSwia3ZyY29kZSI6Inh0ZWFtdGVzdGF1dG8wMSIsImt2cmlkIjoxMTM5NTU1LCJrdnVyaWQiOjExMzk1NTUsImt2cmdpZCI6MzYsInBlcm1zIjoiIn0.v5ohX0b-dHJQ9uuLTpD_MAmDKFjRhaoBjtBmW2LlY84cneXV31sqvErxcvUkaxRmEGC7uP91AgVEz8t-d9urv99FbPCC92kGodOxryif-qiO-PDlttmIpRunWuNkf3Is62qUO5MS77j6-OVWCARpdyd3MYC91Pb3B41wJMwjX7MCw-ddvA88H2h1A5nv_TvncdeXYyvC2Fveyr2sMFpuzcESFiHVkCJ1XHIPHdNCVJ7Z5cllifzcXOvd6_frqyCzrI5SlTuh_ccQafB7vetvWGQXNsn3G8j0LVPyW77RmgyuQNWMs39hxs_QEb2eLqyeQsFI1ZnmnCEIwmBMnLLvvQ
 ${fb_extended_token}        EAAGINEDhQzIBALBoc2K8CINANFjymI36nrsXMnjdOzl0f72LhWSFpfDwI796fSaMCYUsJkCnReFJzfIXn6JDKsKSmj9lCU5JrLRBBNyDnPOsh4V1Ksubdb5OZBtuqZCCFMc3I52m8cfoDHGwXtPGSCTul7zDkdyy7JqnTZAbetvr7Qo0bTp
 ${fb_pos_retailer_id}       1139555
 ${fb_pos_api_endpoint}      https://fbc.kiotapi.com
