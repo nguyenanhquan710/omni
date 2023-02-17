@@ -319,7 +319,7 @@ Get thông tin bảng giá qua API
     [Arguments]    ${id_bang_gia}       ${ten_hang_hoa}
     ${headers}     Create Dictionary    branchid=${BRANCH_ID}   retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json
     Create Session    API    ${API_URL}   verify=True   timeout=${timeout}     max_retries=${max_retries}
-    ${response}=    Get Request    API   /pricebook/getlistitems?PriceBookIds=${id_bang_gia}&%24inlinecount=allpages&%24top=10    headers=${headers}
+    ${response}=    Get Request    API   /pricebook/getlistitems?PriceBookIds=${id_bang_gia}&%24inlinecount=allpages&%24top=50    headers=${headers}
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200
     ${gia_moi}      get value from json    ${response.json()}       $.Data[?(@.Name=='${ten_hang_hoa}')].Pb1
@@ -331,7 +331,7 @@ Get thông tin bảng giá
     [Arguments]    ${id_bang_gia}
     ${headers}     Create Dictionary    branchid=${BRANCH_ID}   retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json
     Create Session    API    ${API_URL}   verify=True   timeout=${timeout}     max_retries=${max_retries}
-    ${response}=    Get Request    API   /pricebook/getlistitems?PriceBookIds=${id_bang_gia}&%24inlinecount=allpages&%24top=10    headers=${headers}
+    ${response}=    Get Request    API   /pricebook/getlistitems?PriceBookIds=${id_bang_gia}&%24inlinecount=allpages&%24top=50    headers=${headers}
     log    ${response.text}
     [Return]    ${response}
 

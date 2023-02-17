@@ -232,3 +232,11 @@ Chờ đến khi đơn hàng tạo thành công
     [Arguments]    ${ma_dh_kv}
     ${retry}    evaluate    ${retry}+1
     Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert order exist succeed    ${ma_dh_kv}
+
+Xóa hàng hóa đã liên kết trên kv
+    ${response}     Lấy thông tin hàng hóa trên danh sách đã liên kết          200     ${channel_id}
+    ${kvProductId}    get value from json      ${response.json()}    $..KvProductId
+    log    ${kvProductId}
+    FOR    ${id}    IN     @{kvProductId}
+        run keyword and ignore error    Delete product by product id thr API      ${id}
+    END

@@ -10,12 +10,14 @@ Suite Setup        Login qua API
     Đăng bán sản phẩm lên sàn với hàng không có phân loại
     Kiểm tra thông tin hàng hóa Lazada đăng bán
     Kiểm tra hàng hóa trong danh sách đăng bán
+    [Teardown]    Xóa sản phẩm không phân loại vừa tạo
 
 [Lazada] Kiểm tra đăng bán sản phẩm lên sàn với hàng phân loại ở KV
     [Tags]   lazada   smoke    dev   live    system   api
     Đăng bán sản phẩm lên sàn với hàng phân loại
     Kiểm tra thông tin hàng hóa phân loại đăng bán trên Lazada
     Kiểm tra hàng hóa trong danh sách đăng bán
+    [Teardown]    Xóa sản phẩm phân loại vừa tạo
 
 *** Keywords ***
 Login qua API
@@ -23,6 +25,17 @@ Login qua API
     Lấy access token của sàn    lazada
     ${channel_id}     Get lazada channel id thr API      ${lazada_shop}
     set suite variable    ${channel_id}     ${channel_id}
+
+Xóa sản phẩm không phân loại vừa tạo
+    ${response}     Get item information via lazada api     ${item_id}      ${sku_lzd}
+    Xóa sản phẩm trên sàn Lazada    ${item_id}      ${response.json()['data']['skus'][0]['SkuId']}
+
+Xóa sản phẩm phân loại vừa tạo
+    ${response}     Get item information via lazada api     ${item_id}      ${sku_lzd}
+    ${sku_id_list}    get value from json     ${response.json()}    $..SkuId
+    FOR    ${sku_id}    IN     @{sku_id_list}
+        Xóa sản phẩm trên sàn Lazada    ${item_id}      ${sku_id}
+    END
 
 Đăng bán sản phẩm lên sàn với hàng không có phân loại
     ${sku_lzd}              generate random string     25     [LETTERS][NUMBERS]

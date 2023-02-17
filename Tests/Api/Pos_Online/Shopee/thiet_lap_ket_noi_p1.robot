@@ -141,3 +141,9 @@ Kiểm tra danh sách đặt hàng lỗi với lỗi hàng hóa chưa liên kế
     Đồng bộ lại danh sách hóa đơn lỗi                       HDSPE_${ma_dh}
     Chờ đến khi hóa đơn ra khỏi danh sách lỗi               ${ma_dh}
     Kiểm tra đơn hàng chưa sẵn sàng giao trong DS Đã xử lý                      ${ma_dh}
+
+Xóa danh sách hàng hóa liên kết kv
+    [Tags]    prepare
+    Lấy thông tin cấu hình thiết lập                        shopee
+    Tùy chỉnh đồng bộ mapping hàng hóa                      shopee              auto_mapping_product=${True}
+    Xóa hàng hóa đã liên kết trên kv

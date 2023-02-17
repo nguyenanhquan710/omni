@@ -7,7 +7,6 @@ Library           StringFormat
 Library           ../../Common/Lib/authorize.py
 
 *** Variables ***
-${endpoint_shopee_webhook_tool}                     ${endpoint_webhook_tool}
 ${endpoint_shopee_webhook_update_stt}               /api/webhookshopee
 ${endpoint_oders_get}                               /orders/get
 ${shopee_shop}                                      Platform SANDBOX 3218 240f8e7da4611a92a8f6

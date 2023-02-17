@@ -478,6 +478,19 @@ Get item information via lazada api
     log    ${response.text}
     [Return]    ${response}
 
+Xóa sản phẩm trên sàn Lazada
+    [Arguments]      ${item_id}      ${seller_sku}
+    ${timestamp}     get milli timestamp
+    ${path}          catenate    /product/remove
+    ${param}         catenate    access_token=${lazada_access_token}&app_key=${lazada_app_key}&seller_sku_list=["SkuId_${item_id}_${seller_sku}"]&sign_method=${lazada_sign_method}&timestamp=${timestamp}
+    ${sign}          get signature lazada    ${path}    ${param}    ${lazada_secret_key}
+    ${param}         catenate    ${param}&sign=${sign}
+    Create Session    API    ${lazada_api_endpoint}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     Post Request    API   ${path}?${param}
+    Should Be Equal As Strings    ${response.status_code}    200
+    log    ${response.text}
+    [Return]    ${response}
+
 API GET thông tin hàng hóa trên sàn Lazada
     [Arguments]     ${lazada_shop}     ${sku_sp_san}      # có thể truyền tên HH hoặc mã ID sản phẩm
     ${ChannelId}     get lazada channel id thr api     ${lazada_shop}

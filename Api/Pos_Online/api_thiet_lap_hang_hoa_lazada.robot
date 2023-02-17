@@ -18,18 +18,6 @@ Lấy thông tin hàng hóa đã sao chép tại danh mục hàng hóa
     Should Be Equal As Strings    ${resp1.status_code}    200
     [Return]     ${resp1}
 
-Lấy thông tin hàng hóa trên danh sách liên kết
-    [Documentation]    các hàng hóa cùng phân loại thì có cùng ParentItemId
-    [Arguments]        ${so_luong}=20     ${channel_id}=${channel_id}
-    # lấy thông tin hàng hóa trang 1
-    ${path}    set variable    /omnichannel/getproductbychannelid?ChannelId=${channel_id}&BranchId=${BRANCH_ID}&channelType=5&%24top=${so_luong}&%24skip=0
-    ${headers}    Create Dictionary     Authorization=${bearertoken}    content-type=application/json    retailer=${RETAILER_NAME}    Accept=application/json
-    Create Session    lolo1    ${CHANNEL_API}     verify=True   timeout=${timeout}     max_retries=${max_retries}
-    ${resp1}=    get Request    lolo1    ${path}      headers=${headers}
-    Log    ${resp1.text}
-    Should Be Equal As Strings    ${resp1.status_code}    200
-    [Return]     ${resp1}
-
 Lấy thông tin hàng hóa trong bảng giá
     [Arguments]        ${so_luong}=20     ${id_bang_gia}=${id_bang_gia}
     # lấy thông tin hàng hóa trang 1
