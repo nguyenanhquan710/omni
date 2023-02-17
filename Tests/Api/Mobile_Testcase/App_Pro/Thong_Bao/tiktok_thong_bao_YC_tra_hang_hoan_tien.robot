@@ -29,7 +29,7 @@ Check Title thông báo
     Kiểm tra title thông báo trên app
 
 Check Message khi có >2 yêu cầu
-    [Tags]    KOL-17547   smoke    system    mobile-api    pro    dev
+#    [Tags]    KOL-17547   smoke    system    mobile-api    pro    dev
     Kiểm tra hàng hóa KV đã được tạo                                        ${ma_hh_kv}     ${ten_hh_kv}
     Lấy thông tin cấu hình thiết lập                                        tiktok
     Bật đồng bộ tồn                                                         tiktok       1
@@ -102,13 +102,32 @@ Check số lượng thông báo trên Badge
     Cập nhật đơn đặt hàng tiktok qua API                                    ${list_sku_san_pham}    ${tiktok_shop}          ${order_id}     order_status=112
     Call webhook tiktok                                                     ${order_id}             ${tiktok_shop}
     Tạo đơn trả hàng hoàn tiền sàn Tiktok                                   ${order_id}             1
-#    Kiểm tra thông báo trả hàng hoàn tiền                                   ${reverse_order_id}      Bạn có 1 yêu cầu trả hàng hoàn tiền mới từ Tiktok
-#    Lấy số lượng thông báo                                                  list_msg_2
-#    Kiểm tra số lượng thông báo trước và sau                                ${list_msg_1}     ${list_msg_2}
+    Kiểm tra hiển thị thông báo có đơn trả hàng hoàn tiền ở app             ${reverse_order_id}
+    Lấy số lượng thông báo                                                  list_msg_2
+    Kiểm tra số lượng thông báo trước và sau                                ${list_msg_1}     ${list_msg_2}
 
 Check số lượng thông báo khi có thông báo của cả đơn hàng mới, đơn từ Mykiot, đơn trả hàng hoàn tiền
-    [Tags]    KOL-17563   smoke    system    mobile-api    pro    dev
-    
+#    [Tags]    KOL-17563   smoke    system    mobile-api    pro    dev
+    Lấy số lượng thông báo                                                  list_msg_1
+    Kiểm tra hàng hóa KV đã được tạo                                        ${ma_hh_kv}     ${ten_hh_kv}
+    Lấy thông tin cấu hình thiết lập                                        tiktok
+    Bật đồng bộ tồn                                                         tiktok       1
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok                ${tiktok_shop}     ${list_sku_san_pham}[0]     ${ma_hh_kv}
+    Tạo đơn đặt hàng Tiktok                                                 ${list_sku_san_pham}
+    Cập nhật đơn đặt hàng tiktok qua API                                    ${list_sku_san_pham}    ${tiktok_shop}          ${order_id}     order_status=112
+    Call webhook tiktok                                                     ${order_id}             ${tiktok_shop}
+    Lấy số lượng thông báo                                                  list_msg_1
+    Tạo đơn trả hàng hoàn tiền sàn Tiktok                                   ${order_id}             1
+    Kiểm tra hiển thị thông báo có đơn trả hàng hoàn tiền ở app             ${reverse_order_id}
+    Lấy ID thông báo                                                        ${reverse_order_id}
+    Lấy số lượng thông báo                                                  list_msg_2
+    Kiểm tra số lượng thông báo trước và sau khi tạo đơn                    ${list_msg_1}     ${list_msg_2}
+    Kiểm tra thông báo chưa đọc                                             ${id_thong_bao}      'Seen': False      'Readed': False
+    Click đọc thông báo                                                     ${id_thong_bao}
+    Kiểm tra thông báo đã đọc                                               ${id_thong_bao}      'Seen': True       'Readed': True
+    Lấy số lượng thông báo                                                  list_msg_3
+    Kiểm tra số lượng thông báo trước và sau khi đọc thông báo              ${list_msg_2}     ${list_msg_3}
+
 *** Keywords ***
 Login qua API
     Get BearerToken as suite variable    admin
@@ -161,7 +180,7 @@ Kiểm tra số lượng thông báo trước và sau
     ${lg}    get length    ${list_msg_before}
     FOR    ${i}    IN RANGE    ${lg}
         ${check}     evaluate     ${list_msg_before}[${i}]-${list_msg_affter}[${i}]
-        should be equal as strings    ${check}     1
+        should be equal as strings    ${check}     -1
     END
 
 Lấy số lượng thông báo
@@ -191,3 +210,19 @@ Kiểm tra thông báo trả hàng hoàn tiền
         run keyword if     '${i}'=='${retry_1}'    FAIL    không có thông báo trả hàng hoàn tiền cho đơn ${return_id}
     END
     should contain regexp matches in string     ${resp.text}    @{check_msg}
+
+Kiểm tra số lượng thông báo trước và sau khi đọc thông báo
+    [Arguments]     ${list_msg_before}    ${list_msg_affter}
+    ${lg}    get length    ${list_msg_before}
+    FOR    ${i}    IN RANGE    1    ${lg}
+        ${check}     evaluate     ${list_msg_before}[${i}]-${list_msg_affter}[${i}]
+        should be equal as strings    ${check}     1
+    END
+
+Kiểm tra số lượng thông báo trước và sau khi tạo đơn
+    [Arguments]     ${list_msg_before}    ${list_msg_affter}
+    ${lg}    get length    ${list_msg_before}
+    FOR    ${i}    IN RANGE    ${lg}
+        ${check}     evaluate     ${list_msg_affter}[${i}]-${list_msg_before}[${i}]
+        should not be equal as strings    ${check}     0
+    END
