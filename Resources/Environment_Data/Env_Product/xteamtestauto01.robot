@@ -48,12 +48,12 @@ ${sendo_auth_id}            923
 ${sendo_api_shop_id}        852139
 
 #Tiktok Shop
-${tiktok_shop}              xteam
+${tiktok_shop}              KV Online
 ${tiktok_auth_id}           831
 ${tiktok_app_key}           4i6kpg
 ${tiktok_app_secret}        491abd465c7fcbd353af8e077a5810db764662fd
 ${tiktok_bearer_token}      ROW_g-hk6AAAAABStHkgIse9WUFEUs1cF4T71IXrTY11jqU1DifkfgxnG7miGrcnBacaY1n9gFWYVn7Ofde_f-kHJnPhLol5ushn
-${tiktok_api_shop_id}       7494924586367683575
+${tiktok_api_shop_id}       7494940252510915095
 
 #Api
 ${XTEAM_TOOL_URL}           https://xteam-internal-tools.kiotonline.com
