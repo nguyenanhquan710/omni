@@ -7,6 +7,16 @@ Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 &{trang_thai_dh_dic}                        Phiếu tạm=1  Đang giao hàng=2  Hoàn thành=3  Đã hủy=4
 
 *** Keywords ***
+Kiểm tra thông tin phí trả ĐTGH tại hóa đơn
+    [Arguments]    ${ma_hoa_don}    @{check_msg}
+    ${resp}    Lấy thông tin hóa đơn    ${ma_hoa_don}
+    should contains     ${resp.text}     @{check_msg}
+
+Kiểm tra thông tin phí trả ĐTGH tại đơn đặt hàng
+    [Arguments]    ${ma_don_hang}    @{check_msg}
+    ${resp}    Lấy thông tin đơn đặt hàng    ${ma_don_hang}
+    should contains     ${resp.text}     @{check_msg}
+
 Login qua API
     Get BearerToken as suite variable    admin
     Lấy access token của sàn    tiki
@@ -93,7 +103,8 @@ Kiểm tra hóa đơn trong danh sách lỗi
 Kiểm tra danh sách hóa đơn lỗi
     [Arguments]    ${ma_hd_kv}    @{check_msg}
     ${response}     Lấy danh sách hóa đơn lỗi   ${ma_hd_kv}
-    should contain    ${response.text}      @{check_msg}
+    should contain    ${response.text}     ${ma_hd_kv}
+    should contains    ${response.text}      @{check_msg}
 
 Tăng tồn của sản phẩm so với đặt hàng
     [Arguments]    ${ma_sp_kv}    ${ton_tang}
