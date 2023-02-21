@@ -50,12 +50,12 @@ ${sendo_secret_key}         1d16c82e0ad94938ba5f31d2c49ae051
 ${sendo_shop}               KiotvietTest
 
 #Tiktok Shop
-${tiktok_shop}              xteam
+${tiktok_shop}              KV Online
 ${tiktok_auth_id}           831
 ${tiktok_app_key}           4sse9g
 ${tiktok_app_secret}        cc8a4ed452ef113fb03955106e90990bd9c22247
 ${tiktok_bearer_token}      ROW_5zLfPAAAAAD-FkkvC3Jr9hXMshgcbe_I-IRAl5Ycw6BH-rFKn_dTHWGPWi6iIVRHI08SzD_PwbRrLdk8LAvgE1CaBBCWWMiH5zKCrxzbm2RLbLCfc-bOWA
-${tiktok_api_shop_id}       7494924586367683575
+${tiktok_api_shop_id}       7494940252510915095
 
 #Api
 ${XTEAM_TOOL_URL}           https://xteam-internal-tools.kiotonline.com

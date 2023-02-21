@@ -246,7 +246,7 @@ Tạo đơn đặt hàng shopee có các phí sàn thu
         ${get_item_id}     set variable    ${resp.json()['Data'][0]['ItemId']}
         ${get_parent_item_id}     set variable    ${resp.json()['Data'][0]['ParentItemId']}
         ${get_item_sku}         set variable        ${resp.json()['Data'][0]['ItemSku']}
-        ${item_name}    set variable                ${resp.json()['Data'][0]['ItemName']}
+        ${get_item_name}    set variable                ${resp.json()['Data'][0]['ItemName']}
         ${tien_sp}    evaluate    ${list_so_luong_san_pham[${index}]}*${list_gia_san_pham[${index}]}
         ${tien_sp_discount}    evaluate    ${tien_sp}-${giam_gia_dh}
         IF     '${get_item_id}'=='${get_parent_item_id}'
@@ -309,7 +309,7 @@ Create order Shopee
         ${get_item_id}     set variable    ${resp.json()['Data'][0]['ItemId']}
         ${get_parent_item_id}     set variable    ${resp.json()['Data'][0]['ParentItemId']}
         ${get_item_sku}         set variable        ${resp.json()['Data'][0]['ItemSku']}
-        ${item_name}    set variable                ${resp.json()['Data'][0]['ItemName']}
+        ${get_item_name}    set variable                ${resp.json()['Data'][0]['ItemName']}
         ${tien_sp}    evaluate    ${list_so_luong_san_pham[${index}]}*${list_gia_san_pham[${index}]}
         ${tien_sp_discount}    evaluate    ${tien_sp}-${giam_gia_dh}
         IF     '${get_item_id}'=='${get_parent_item_id}'
