@@ -92,7 +92,7 @@ Suite Setup        Login qua API
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                              ${sku_hh_san}    ${ma_hh_KV}
     Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}              ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
-#    Kiểm tra thông tin đơn hàng                                     ${ma_dh}
+    Kiểm tra thông tin đơn hàng                                     ${ma_dh}
 #    tạo hóa đơn 1
     Update trạng thái hóa đơn                                       ${ma_dh}                    READY_TO_SHIP
     Kiểm tra hóa đơn trong danh sách lỗi                            ${ma_dh}
@@ -101,14 +101,14 @@ Suite Setup        Login qua API
     # Tạo hóa đơn 2
     Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}              ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh}
-#    Kiểm tra thông tin đơn hàng                                     ${ma_dh}
+    Kiểm tra thông tin đơn hàng                                     ${ma_dh}
     Update trạng thái hóa đơn                                       ${ma_dh}                    READY_TO_SHIP
     Kiểm tra hóa đơn trong danh sách lỗi                            ${ma_dh}
     ...                                                             ${ma_hh_KV}: chưa xác định Lô/date để tạo hóa đơn;
     Tạo mã hoá đơn theo mã đơn hàng                                 ${ma_dh}                    hoa_don_2
-#    Đồng bộ tất cả 2 hóa đơn cho đơn đã thêm lodate                 ${hoa_don_1}                ${hoa_don_2}        1
-#    Chờ đến khi hóa đơn tạo thành công                              ${hoa_don_1}
-#    Chờ đến khi hóa đơn tạo thành công                              ${hoa_don_2}
+    Đồng bộ tất cả 2 hóa đơn cho đơn đã thêm lodate                 ${hoa_don_1}                ${hoa_don_2}        1
+    Chờ đến khi hóa đơn tạo thành công                              ${hoa_don_1}
+    Chờ đến khi hóa đơn tạo thành công                              ${hoa_don_2}
 
 *** Keywords ***
 Đồng bộ tất cả 2 hóa đơn cho đơn đã thêm lodate
