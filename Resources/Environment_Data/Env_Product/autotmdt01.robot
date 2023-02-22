@@ -93,6 +93,7 @@ ${fb_pos_api_endpoint}      https://fb-websocket-api-dev.kiotonline.shop
 ${Retailer}                 autotmdt01
 ${retailer_id}              667198
 ${API_URL_MOBILE}           https://mobile-api-dev.kiotonline.shop
+${URL_register}             https://internal-api.citigo.com.vn
 #biến cho tc KOL-16233 kết nối tối đa fanpage facebook
 @{access_token_fb_pos_list}     EAAGINEDhQzIBACmTDK0kj0A5rHDCgEITxZBctk5s9cZBtGuSBuwkzpMrZCggj3i9ZBcLoZAqC3EpzAasNPXzuhZANZCQGzFCEqbMVPOZAD2m9bpffRnvDp8oaASuHsGd7tsKItvQMFVLwkeViHshpLwkU2AT9ZAeakY4HU0IjR3KZBp2rYcrUdpkZCZA
                     ...         EAAGINEDhQzIBAFts3SGctEjrS3OsBXGeKmqK07znIDqC1s5UZCsbvZAHZCW3JVybE677nVnj88SPImt82ZCAoP3pSAmZASF2Y1JFT1tq2w97ZC5OoqClfnuUdrcnCHAyKH9ExsE44ndz6sReQqNFEQz4XQu4awdnasUgjE9dZAn1EZBIt01YtYKi

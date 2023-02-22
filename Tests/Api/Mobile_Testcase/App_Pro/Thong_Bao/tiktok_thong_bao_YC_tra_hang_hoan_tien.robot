@@ -29,7 +29,7 @@ Check Title thông báo
     Kiểm tra title thông báo trên app
 
 Check Message khi có >2 yêu cầu
-#    [Tags]    KOL-17547   smoke    system    mobile-api    pro    dev
+    [Tags]    KOL-17547   smoke    system    mobile-api    pro    dev
     Kiểm tra hàng hóa KV đã được tạo                                        ${ma_hh_kv}     ${ten_hh_kv}
     Lấy thông tin cấu hình thiết lập                                        tiktok
     Bật đồng bộ tồn                                                         tiktok       1
