@@ -124,3 +124,11 @@ Login qua API
     Get BearerToken as suite variable    admin
     ${channel_id}    Get lazada channel id thr API     ${lazada_shop}
     set suite variable    ${channel_id}     ${channel_id}
+
+Xóa hàng hóa đã liên kết trên kv
+    ${response}     Lấy thông tin hàng hóa trên danh sách đã liên kết          200     ${channel_id}
+    ${kvProductId}    get value from json      ${response.json()}    $..KvProductId
+    log    ${kvProductId}
+    FOR    ${id}    IN     @{kvProductId}
+        run keyword and ignore error    Delete product by product id thr API      ${id}
+    END

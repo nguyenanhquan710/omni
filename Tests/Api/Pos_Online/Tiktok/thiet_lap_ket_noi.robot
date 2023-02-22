@@ -90,6 +90,12 @@ ${ten_sp_kv}                        14289 Liên kết hh cho Tiktok thiết lậ
     Kiểm tra đồng bộ tồn kho trên tiktok thông qua API                  ${tiktok_shop}     ${ma_SKU_san_pham_tren_san}    ${ton_moi}
     Kiểm tra Lịch sử đồng bộ                                            ${ma_sp_kv} thành công: SL sẵn bán: ${ton_moi}
 
+Xóa danh sách hàng hóa liên kết kv
+    [Tags]    prepare
+    Lấy thông tin cấu hình thiết lập                                    tiktok
+    Tùy chỉnh đồng bộ mapping hàng hóa                                  tiktok              auto_mapping_product=${True}
+    Xóa hàng hóa đã liên kết trên kv
+
 *** Keywords ***
 Login qua API
     Get BearerToken as suite variable    admin

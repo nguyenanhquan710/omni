@@ -148,3 +148,9 @@ ${ten_hh_lodate_1}          tên 14714posollazada check đơn lỗi lô date
     Kiểm tra danh sách hóa đơn lỗi                          ${ma_dh}     ${ma_hh_imei_1}: chưa được chọn Serial/IMEI để tạo hóa đơn;
     Xóa hóa đơn ra khỏi Danh sách hóa đơn lỗi               ${ma_dh}
     Kiểm tra hóa đơn không nằm trong danh sách lỗi          ${ma_dh}
+
+Xóa danh sách hàng hóa liên kết kv
+    [Tags]    prepare
+    Lấy thông tin cấu hình thiết lập                        lazada
+    Tùy chỉnh đồng bộ mapping hàng hóa                      lazada              auto_mapping_product=${True}
+    Xóa hàng hóa đã liên kết trên kv
