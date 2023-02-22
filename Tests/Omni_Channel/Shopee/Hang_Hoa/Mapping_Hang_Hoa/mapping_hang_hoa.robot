@@ -54,12 +54,6 @@ ${ten_sp_tren_KV_2}                         AUTO Systemshopee mapping hh case 2
 ${ma_sp_tren_KV_2}                          Systemshopee478s4
 
 *** Test Cases ***
-hdjdkdk
-    Open browser url      https://www.facebook.com/   chrome
-    wait element and input text      //*[@id="email"]      	toantest000@gmail.com
-    wait element and input text      //*[@id="pass"]      		abc@123456
-    wait element and click    //button[@name="login"]
-
 [Shopee] Liên kết sản phẩm Y tới sản phẩm X đã có liên kết hh với KV
     [Documentation]    1: Hàng X trên sàn có mã hàng "123" đã liên kết tới sản phẩm "Z -SKU 345" trên kv.
                 ...    2: Sản phẩm trên sàn"Y - sku 223" chưa có liên kết tới KV -> Thêm liên kết giữa Hàng Y tới sản phẩm Z trên kv
