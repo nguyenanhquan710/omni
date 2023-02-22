@@ -16,12 +16,23 @@ ${endpoint_delete_partner}    /partnerdelivery/{0}    #id Dtgh
 ${endpoint_tao_phieu_dieu_chinh_dtgh}     /partnerdelivery/{0}/debt?kvuniqueparam=2020
 
 *** Keywords ***
+Lấy thông tin tổng phí trả đối tác giao hàng sàn Tiki
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    ${path}          catenate      /partnerdelivery?format=json&Includes=TotalWeight,TotalCost,TotalInvoices,TotalDebt,LocationName,WardName&ForSummaryRow=true&ExcludeKvPartnerDelivery=true&%24inlinecount=allpages&GroupId=0&DateFilterType=alltime&isActive=true&%24top=15&%24filter=(substringof(%27tiki%27%2CCode)+or+substringof(%27tiki%27%2CContactNumber)+or+substringof(%27tiki%27%2CSearchNumber)+or+substringof(%27tiki%27%2CName))
+    log    ${path}
+    Create Session    API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     get Request    API    ${path}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    ${total_cost}     set variable      ${response.json()['Data'][0]['TotalCost']}
+    [Return]     ${total_cost}
+
 Lấy thông tin phí cần trả đối tác giao hàng sàn tiki theo mã hóa đơn
     [Arguments]    ${ma_hoa_don}
     ${resp1}    Lấy thông tin hóa đơn    ${ma_hoa_don}
     ${delivery_partner_id}    set variable    ${resp1.json()['DeliveryDetail']['DeliveryBy']}
     ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
-    ${path}          catenate      /partnerdelivery/${delivery_partner_id}/debt?format=json&GroupCode=true&%24inlinecount=allpages&%24top=10
+    ${path}          catenate      /api/partnerdelivery/${delivery_partner_id}/debt?format=json&GroupCode=true&%24inlinecount=allpages&%24top=10
     log    ${path}
     Create Session    API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=     get Request    API    ${path}

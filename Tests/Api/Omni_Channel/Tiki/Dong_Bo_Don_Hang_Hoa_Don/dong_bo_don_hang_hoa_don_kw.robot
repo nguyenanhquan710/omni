@@ -7,6 +7,26 @@ Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 &{trang_thai_dh_dic}                        Phiếu tạm=1  Đang giao hàng=2  Hoàn thành=3  Đã hủy=4
 
 *** Keywords ***
+Kiểm tra thông tin phí trả ĐTGH tại Đối tác
+    [Arguments]    ${ma_hoa_don}    @{check_msg}
+    ${resp}    Lấy thông tin phí cần trả đối tác giao hàng sàn tiki theo mã hóa đơn    ${ma_hoa_don}
+    should contains      ${resp}    @{check_msg}
+
+Kiểm tra thông tin lịch sử giao hàng tại Đối tác
+    [Arguments]    ${ma_hoa_don}    @{check_msg}
+    ${resp}    Lấy thông tin lịch sử giao hàng của đối tác Tiki theo mã hóa đơn    ${ma_hoa_don}
+    should contains      ${resp}    @{check_msg}
+
+Kiểm tra phí trả đối tác giao hàng sau khi tạo hóa đơn
+    [Arguments]    ${dtgh_fee}    ${check_value}=30000
+    ${dtgh_fee_after}    Lấy thông tin tổng phí trả đối tác giao hàng sàn Tiki
+    ${check}    evaluate    ${dtgh_fee_after}-${dtgh_fee}
+    should be equal as strings      ${check_value}    ${check}
+
+Lấy thông tin phí trước khi tạo đơn
+    ${dtgh_fee_0}    Lấy thông tin tổng phí trả đối tác giao hàng sàn Tiki
+    set test variable    ${dtgh_fee_before}    ${dtgh_fee_0}
+
 Kiểm tra thông tin phí trả ĐTGH tại hóa đơn
     [Arguments]    ${ma_hoa_don}    @{check_msg}
     ${resp}    Lấy thông tin hóa đơn    ${ma_hoa_don}
@@ -40,7 +60,7 @@ Lấy item id của sản phẩm
 Tạo đơn đặt hàng trên sàn Tiki
     [Arguments]    ${input_shop_tiki}    ${list_sku_san_pham}     ${list_ten_san_pham}    ${list_gia_san_pham}    ${list_so_luong_san_pham}
     ${info}    Tạo đơn đặt hàng sàn Tiki     ${input_shop_tiki}    ${list_sku_san_pham}   ${list_ten_san_pham}    ${list_gia_san_pham}    ${list_so_luong_san_pham}
-    ${get_ma_dh_tiki}     get from dictionary    ${info}     ma_dh_tiki
+    ${get_ma_dh_tiki}       get from dictionary    ${info}     ma_dh_tiki
     ${ten_kh}               get from dictionary    ${info}     ten_kh
     ${dien_thoai}           get from dictionary    ${info}     dien_thoai
     ${dia_chi}              get from dictionary    ${info}     dia_chi
