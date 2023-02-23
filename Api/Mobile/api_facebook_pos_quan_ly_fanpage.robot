@@ -71,3 +71,14 @@ Lấy thông tin kết nối Facebook Fanpage
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]     ${response}
+
+Lấy thông tin các Facebook Fanpage của tài khoản facebook
+    [Documentation]    api này get ra thông tin các page do tài khoản facebook làm admin, bao gồm page id, tên page, access_token...
+    [Arguments]    ${access_token_user_fb}
+    ${headers}    Create Dictionary    Accept=*/*   Content-Type=application/json; charset=utf-8
+    Create Session    session1    ${endpoint_messenger_fb}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    Get request    session1    /me/accounts?access_token=${access_token_user_fb}
+    log    ${response.text}
+    log    ${response.json()}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]     ${response}
