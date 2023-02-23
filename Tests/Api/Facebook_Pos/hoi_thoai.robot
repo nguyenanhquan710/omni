@@ -189,9 +189,3 @@ Lấy cuộc hội thoại có tin nhắn là text
     [Arguments]    ${page_id}       ${ten_user}
     Lấy thông tin danh sách hội thoại facebook    ${page_id}
     Lấy id khách hàng theo tên khách hàng trong messenger      ${page_id}    ${ten_user}
-
-Lấy access token của fanpage facebook theo tên page
-    [Arguments]    ${access_token_user_fb}      ${ten_page}
-    ${response}    Lấy thông tin các Facebook Fanpage của tài khoản facebook       ${access_token_user_fb}
-    ${access_token_page}    get value from json    ${response.json()}   $.data[?(@.name=="${ten_page}")].access_token
-    set test variable    ${access_token_page}      ${access_token_page}[0]

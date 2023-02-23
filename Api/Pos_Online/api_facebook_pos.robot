@@ -11,6 +11,19 @@ Resource          ../api_hanghoa.robot
 Resource          ../api_nhanvien.robot
 
 *** Keywords ***
+API post bài viết lên fanpage
+    [Arguments]    ${ten_page}      ${access_token}     ${noi_dung}=random
+    ${text}    generate random string      10
+    ${noi_dung}    set variable if     '${noi_dung}'!='random'     ${noi_dung}    ${text}
+    ${id_page}     Lấy pageId trong danh sách facebook page     ${ten_page}
+    ${headers}    Create Dictionary     Content-type=application/json
+    ${body}    catenate    {"access_token":"${access_token}","message":"${noi_dung}","scheduled_publish_time":null,"link":null}
+    Create Session    lolo1    ${endpoint_messenger_fb}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    Post Request    lolo1    /${id_page}/feed    headers=${headers}     data=${body}
+    Log    ${resp.text}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    [Return]    ${resp}
+
 Lấy pageId trong danh sách facebook page
     [Arguments]    ${ten_page}
     ${headers}    Create Dictionary     Authorization=${fb_pos_bearertoken}    branchid=${BRANCH_ID}
