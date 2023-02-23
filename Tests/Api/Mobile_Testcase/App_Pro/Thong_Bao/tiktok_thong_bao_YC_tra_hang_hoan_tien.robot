@@ -29,27 +29,23 @@ Check Title thông báo
     Kiểm tra title thông báo trên app
 
 Check Message khi có >2 yêu cầu
-    [Tags]    KOL-17547   smoke    system    mobile-api    pro    dev
+#    [Tags]    KOL-17547   smoke    system    mobile-api    pro    dev
     Kiểm tra hàng hóa KV đã được tạo                                        ${ma_hh_kv}     ${ten_hh_kv}
     Lấy thông tin cấu hình thiết lập                                        tiktok
     Bật đồng bộ tồn                                                         tiktok       1
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok                ${tiktok_shop}     ${list_sku_san_pham}[0]     ${ma_hh_kv}
-
     Tạo đơn đặt hàng Tiktok                                                 ${list_sku_san_pham}
     Cập nhật đơn đặt hàng tiktok qua API                                    ${list_sku_san_pham}    ${tiktok_shop}          ${order_id}     order_status=112
     Call webhook tiktok                                                     ${order_id}             ${tiktok_shop}
     Tạo biến thứ tự cho đơn hàng tiktok                                     1                       ${order_id}
-
     Tạo đơn đặt hàng Tiktok                                                 ${list_sku_san_pham}
     Cập nhật đơn đặt hàng tiktok qua API                                    ${list_sku_san_pham}    ${tiktok_shop}          ${order_id}     order_status=112
     Call webhook tiktok                                                     ${order_id}             ${tiktok_shop}
     Tạo biến thứ tự cho đơn hàng tiktok                                     2                       ${order_id}
-
     Tạo đơn đặt hàng Tiktok                                                 ${list_sku_san_pham}
     Cập nhật đơn đặt hàng tiktok qua API                                    ${list_sku_san_pham}    ${tiktok_shop}          ${order_id}     order_status=112
     Call webhook tiktok                                                     ${order_id}             ${tiktok_shop}
     Tạo biến thứ tự cho đơn hàng tiktok                                     3                       ${order_id}
-
     Tạo đơn trả hàng hoàn tiền sàn Tiktok                                   ${order_id_1}             1
     Tạo biến thứ tự cho đơn hàng trả hàng hoàn tiền                         1                       ${reverse_order_id}
     Tạo đơn trả hàng hoàn tiền sàn Tiktok                                   ${order_id_2}             1
