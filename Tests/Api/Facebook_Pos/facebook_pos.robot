@@ -10,11 +10,14 @@ Suite Setup        Run keywords     Get BearerToken as suite variable    admin
 ${page_fb_1}                Thời trang công sở
 ${page_fb_2}                U là trời.
 ${product_code_fbpos}       AutoFBPosProduct
-
+${page_fb_3}                Tracy D
 *** Test Cases ***
 Thêm kết nối facebook tại MHQL
     [Tags]    KOL-8435      fb-pos-api
-    Kiểm tra facebook pos đồng bộ page      ${page_fb_1}
+    [Setup]     run keywords      Lấy ID fanpage theo tên fanpage        ${page_fb_3} 
+    ...         AND    run keyword and ignore error     Xóa fanpage facebook theo tên page     ${page_id}
+    Thêm kết nối fanpage facebook theo tên page     ${fb_extended_token}     ${page_fb_3}
+#    Kiểm tra facebook pos đồng bộ page      ${page_fb_1}
 
 Check chuyển đổi page
     [Tags]    KOL-8436      fb-pos-api
@@ -69,6 +72,12 @@ Tạo hóa đơn từ đơn đặt hàng
     Kiểm tra hóa đơn tạo thành công                                             ${ma_hd}        ${id_kh}
 
 *** Keywords ***
+Lấy ID fanpage theo tên fanpage
+    [Arguments]    ${page_name}    ${page_id_name}=page_id
+    ${res}    Lấy danh sách các fan page chưa liên kết với KV    ${fb_extended_token}
+    ${page_id}    get value from json    ${res.json()}     $..data[?(@.name=='${page_name}')].id
+    set test variable    ${${page_id_name}}    ${page_id}[0]
+
 Kiểm tra facebook pos đồng bộ page
     [Arguments]    ${ten_facebook_page}
     Lấy tổng số hội thoại của facebook page     ${ten_facebook_page}

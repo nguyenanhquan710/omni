@@ -11,6 +11,45 @@ Resource          ../api_hanghoa.robot
 Resource          ../api_nhanvien.robot
 
 *** Keywords ***
+Xóa fanpage facebook theo tên page
+    [Arguments]    ${page_id}
+   ${headers}    Create Dictionary     Authorization=${fb_pos_bearertoken}    branchid=${BRANCH_ID}
+    ${path}    set variable     /uninstallapp?pageid=${page_id}&retailerid=${retailer_id}
+    Create Session    lolo1     ${fb_pos_api_endpoint}    verify=True   timeout=${timeout}     max_retries=${max_retries}    headers=${headers}
+    ${resp}=    delete request       lolo1    ${path}    data=${body}
+    Log    ${resp.text}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    [Return]    ${resp}
+
+Thêm kết nối fanpage facebook theo tên page
+    [Documentation]     ${access_token_fb_account}    = TOKEN khi đăng nhập tài khoản Fb
+    [Arguments]    ${access_token_fb_account}     ${fanpage_name}
+    ### lấy page id qua page name
+    ${res}    Lấy danh sách các fan page chưa liên kết với KV    ${access_token_fb_account}
+    ${page_id}    get value from json    ${res.json()}     $..data[?(@.name=='${fanpage_name}')].id
+    ${access_token_fanpage}    get value from json    ${res.json()}     $..data[?(@.name=='${fanpage_name}')].access_token
+    ${page_id}     set variable    ${page_id}[0]
+    ${access_token_fanpage}     set variable    ${access_token_fanpage}[0]
+    #### gọi resq add fanpage
+    ${headers}    Create Dictionary     Authorization=${fb_pos_bearertoken}    #branchid=${BRANCH_ID}
+    ${path}    set variable     /installapp?pageid=${page_id}&retailerid=${retailer_id}
+    ${body}    set variable    [{"pageid":"${page_id}","retailerid":${retailer_id},"access_token":"${access_token_fanpage}","PageInfo":{"id":"${page_id}","name":"${fanpage_name}","link":"https://www.facebook.com/${page_id}"}}]
+    Create Session    lolo1     ${fb_pos_api_endpoint}    verify=True   timeout=${timeout}     max_retries=${max_retries}    headers=${headers}
+    ${resp}=    Post Request    lolo1    ${path}    data=${body}
+    Log    ${resp.text}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    [Return]    ${resp}
+
+Lấy danh sách các fan page chưa liên kết với KV
+    [Documentation]     ${access_token_fb_account}    = TOKEN khi đăng nhập tài khoản Fb
+    [Arguments]    ${access_token_fb_account}
+    ${path}    set variable    /v15.0/me/accounts?access_token=${access_token_fb_account}&fields=id%2Caccess_token%2Cname%2Clink%2Cis_published%2Cpicture%7Burl%7D%2Ctasks&limit=1000&method=get&pretty=0&sdk=joey&suppress_http_code=1
+    Create Session    lolo1     ${endpoint_messenger_fb}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    Get Request    lolo1    ${path}
+    Log    ${resp.text}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    [Return]    ${resp}
+
 Lấy pageId trong danh sách facebook page
     [Arguments]    ${ten_page}
     ${headers}    Create Dictionary     Authorization=${fb_pos_bearertoken}    branchid=${BRANCH_ID}
