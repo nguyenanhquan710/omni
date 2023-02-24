@@ -14,3 +14,4 @@ ${DeliveryBy}                   1001518991
 ${Endpoint_mobile}              https://api-mobileprem.kiotonline.com
 ${Endpoint_kiotapi}             https://kol.kiotapi.com
 ${Endpoint_kiotonline_web_api}  https://api-man.kiotonline.com/api
+${URL_register}                 https://internal-api.citigo.com.vn

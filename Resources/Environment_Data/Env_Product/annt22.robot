@@ -54,12 +54,12 @@ ${sendo_auth_id}            923
 ${sendo_api_shop_id}        852139
 
 #Tiktok Shop
-${tiktok_shop}              KV Online
+${tiktok_shop}              TestBigSeller02
 ${tiktok_auth_id}           831
 ${tiktok_app_key}           4sse9g
 ${tiktok_app_secret}        cc8a4ed452ef113fb03955106e90990bd9c22247
 ${tiktok_bearer_token}      ROW_5zLfPAAAAAD-FkkvC3Jr9hXMshgcbe_I-IRAl5Ycw6BH-rFKn_dTHWGPWi6iIVRHI08SzD_PwbRrLdk8LAvgE1CaBBCWWMiH5zKCrxzbm2RLbLCfc-bOWA
-${tiktok_api_shop_id}       7494940252510915095
+${tiktok_api_shop_id}       7494530586889194270
 
 #Tool
 ${endpoint_shopee_tool}         https://shopee-tool-dev.kiotonline.shop
@@ -95,3 +95,20 @@ ${endpoint_kvpos_oders}     https://pos-order-service-dev.kiotonline.shop
 ${fb_pos_bearertoken}       Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6InNCeCJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxMCwiaWF0IjoxNjc2Mjc0Mzc4LCJleHAiOjE2Nzg4NjYzNzgsInByZWZlcnJlZF91c2VybmFtZSI6IkFkbWluIiwicm9sZXMiOlsiVXNlciJdLCJrdnVzZXRmYSI6MCwia3Z3YWl0b3RwIjowLCJrdnNlcyI6ImJlZjU2MTYzNmU0ODRhNjM5MGEzYjc3YWZhNWU3ZGJhIiwia3Z1aWQiOjEwLCJrdmxhbmciOiJ2aS1WTiIsImt2dXR5cGUiOjAsImt2dWxpbWl0IjoiRmFsc2UiLCJrdnVhZG1pbiI6IlRydWUiLCJrdnVhY3QiOiJUcnVlIiwia3Z1bGltaXR0cmFucyI6IkZhbHNlIiwia3Z1c2hvd3N1bSI6IlRydWUiLCJrdmJpZCI6OSwia3ZyaW5kaWQiOjEsImt2cmNvZGUiOiJhbm50MjIiLCJrdnJpZCI6NjYzMDc5LCJrdnVyaWQiOjY2MzA3OSwia3ZyZ2lkIjoxLCJwZXJtcyI6IiJ9.Qsx9Ps1Z5dAfd5KSr3Ud5BRpDrob8mXgVPbmRJ73Jj2_4AOVVvAK5NcJI2cH2NwCoVEzK7CNZfmapw_Li7b0Cym7tdFhhrV-kd04_E7hC620XZ9_khf2ewiSmnjMpvIs4QmlRkv6NZKkWJHqn59lw0t0GGM9_YCw3rY_g9_lk8kwKy2Bo6q5HQjU_BV29rcH-cda9-OJlyWQld55DyhxGxcdZEIngs3qEyksSyknLIQZAvdbhopBkxHWH85b40FU8jgHsf9sDlOLN_f7xyiPgm9WYb19zJQ5gQriK1k6vu4v51U83yIaFtG6NrKcmaTcPGruLeKVTdFNcqe0SQQ4bw
 ${fb_pos_retailer_id}       663079
 ${fb_pos_api_endpoint}      https://fb-websocket-api-dev.kiotonline.shop
+${fb_extended_token}        EAAGINEDhQzIBALBoc2K8CINANFjymI36nrsXMnjdOzl0f72LhWSFpfDwI796fSaMCYUsJkCnReFJzfIXn6JDKsKSmj9lCU5JrLRBBNyDnPOsh4V1Ksubdb5OZBtuqZCCFMc3I52m8cfoDHGwXtPGSCTul7zDkdyy7JqnTZAbetvr7Qo0bTp
+${endpoint_messenger_fb}    https://graph.facebook.com
+
+#Mobile
+${Retailer}                 annt22
+${retailer_id}              663079
+${API_URL_MOBILE}           https://mobile-api-dev.kiotonline.shop
+${URL_register}             https://internal-api.citigo.com.vn
+#biến cho tc KOL-16233 kết nối tối đa fanpage facebook
+@{access_token_fb_pos_list}     EAAGINEDhQzIBACmTDK0kj0A5rHDCgEITxZBctk5s9cZBtGuSBuwkzpMrZCggj3i9ZBcLoZAqC3EpzAasNPXzuhZANZCQGzFCEqbMVPOZAD2m9bpffRnvDp8oaASuHsGd7tsKItvQMFVLwkeViHshpLwkU2AT9ZAeakY4HU0IjR3KZBp2rYcrUdpkZCZA
+                    ...         EAAGINEDhQzIBAFts3SGctEjrS3OsBXGeKmqK07znIDqC1s5UZCsbvZAHZCW3JVybE677nVnj88SPImt82ZCAoP3pSAmZASF2Y1JFT1tq2w97ZC5OoqClfnuUdrcnCHAyKH9ExsE44ndz6sReQqNFEQz4XQu4awdnasUgjE9dZAn1EZBIt01YtYKi
+                    ...         EAAGINEDhQzIBADfpyz3ZBOhLLzcejZCGRSw68KXnkSx4S7ZBYpGJHurZCkRTzQCYA9MdMdZB78eS3pj5ZCaOUWoxaOZCX3SvZCrcaKyVZC0cu6fi1jgffPAVQKZBvUUiiWgQWSbF4ZCkitp0pIs0tDqZAMjohlIZC4QSGl3ZBZCZAVZBjI12aiiRbN9GZAy1dr
+                    ...         EAAGINEDhQzIBAPb7oZBhPkFaUkJKrbythrsj3Sr0UOZCOukcWDFEwZC82sP0wtDjcktJg7ZCDHMrz93ewF6iV3xQJ0idXCulEtEzlfRtQY12e2OcGa3ZAMUUZAuun4A2MiNW5iRFTThsdzV40reFmGPR32ReLZCM9btq8pMawx7bGfPZANInlz1y
+#                    ...         EAAGINEDhQzIBACZB7njEWUA2bkc86XBZwR13pIC36BV2WFJ1lfHZCIgGTNJnTm5O9wnZCuUAIE5vtsq5iUkx7IjhZCrBxYZBdolXQ3BXCYQiOgNTeuyY42sbvl8VkOFeNi6rOTapvN6sCPuJzLmzl4rpCJxZCG2lKcd6kl1SRMdjuXc1FkSkjfd
+@{fanpage_id_fb_pos_list}           102336728901336            205023670352648     103499714808323         171891621602866     111037168466134
+@{fanpage_name_fb_pos_list}         U là trời.                 Tracy 90            Thời trang công sở      Page zozobin        Page này dùng để test thôi nhé
+${access_token_fb_thuy_minh}    EAAFuyBcZAz88BABVWK4ZCVCdyk1LmOmW60dUrBHfW1tPT3xe87ZAuZBBKfIt3G6TaZCxmX3BDKBo6mwJURLIsQZBBYCKDB1zVFhh9SDNl5Ck71SFu9AqcxnzP6olBkzwEvRki62vwCPfx3AXKHuHN5l1fRwv5CbS0ZCQhKwzTkvZCvwwIuoepu5ZA72swv8cdCh7thOtlIzdBZAX0tzkhZCzLit

@@ -525,8 +525,12 @@ Call webhook tiktok
 Tạo - sửa đơn trả hàng hoàn tiền tiktok
     [Arguments]    ${order_id}    ${reverse_status_value}      ${input_tiktok}=${tiktok_shop}
     ${time_stam}    get timestamp
-    ${reverse_request_time}    set variable    1269265858
-    ${data_str}    set variable    { "currency": "IDR", "order_id": ${order_id}, "refund_total": "5000", "return_item_list": [ { "product_images": "", "return_product_id": "", "return_product_name": "", "return_quantity": "", "seller_sku": "", "sku_id": "", "sku_name": "" } ], "return_reason": "Package wasn't received", "return_tracking_id": "E0h1y0j4l1F8G3U6X7p8", "reverse_order_id": "", "reverse_record_list": [ { "additional_image_list": "", "additional_message": "I want to return", "description": "", "reason_text": "Package wasn't received", "update_time": ${time_stam} } ], "reverse_request_time": ${reverse_request_time} , "reverse_status_value": ${reverse_status_value}, "reverse_type": 2, "reverse_update_time": ${time_stam} }
+    ${date}    get time
+    ${time_return}    add time to date        ${date}    1 days
+    ${time_return}    convert date     ${time_return}       result_format=%d.%m.%Y
+    ${return_order_line_gmt_create}    convert_date_string_to_timestamp    ${time_return}
+#    ${reverse_request_time}    set variable    1269265858
+    ${data_str}    set variable    { "currency": "IDR", "order_id": ${order_id}, "refund_total": "5000", "return_item_list": [ { "product_images": "", "return_product_id": "", "return_product_name": "", "return_quantity": "", "seller_sku": "", "sku_id": "", "sku_name": "" } ], "return_reason": "Package wasn't received", "return_tracking_id": "E0h1y0j4l1F8G3U6X7p8", "reverse_order_id": "", "reverse_record_list": [ { "additional_image_list": "", "additional_message": "I want to return", "description": "", "reason_text": "Package wasn't received", "update_time": ${return_order_line_gmt_create} } ], "reverse_request_time": ${return_order_line_gmt_create} , "reverse_status_value": ${reverse_status_value}, "reverse_type": 2, "reverse_update_time": ${return_order_line_gmt_create} }
     log     ${data_str}
     ${get_tiktok_identitykey_id}         Get tiktok identitykey id thr API       ${input_tiktok}
     ${headers}     Create dictionary      kv-shop-id=${get_tiktok_identitykey_id}         Authorization=${bearertoken}      Authorization=${bearertoken}    content-type=application/json;charset=UTF-8    verify=True
