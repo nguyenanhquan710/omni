@@ -96,6 +96,10 @@ Xóa danh sách hàng hóa liên kết kv
     Tùy chỉnh đồng bộ mapping hàng hóa                                  tiktok              auto_mapping_product=${True}
     Xóa hàng hóa đã liên kết trên kv
 
+Xóa hàng hóa trên tiktok
+    [Tags]    prepare
+    Xóa hàng hóa tiktok hàng loạt
+    
 *** Keywords ***
 Login qua API
     Get BearerToken as suite variable    admin
