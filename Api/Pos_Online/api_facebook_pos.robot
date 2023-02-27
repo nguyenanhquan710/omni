@@ -209,3 +209,38 @@ Lấy danh sách hóa đơn trong quản lý đơn hàng
     ${count}    convert to number    ${resp.json()['Total']}
     should be true    ${count}>0
     [Return]    ${resp}
+
+Lấy thông tin cấu hình thiết lập quản lý facebook
+    [Arguments]    ${ten_page}
+    ${page_id}          Lấy pageId trong danh sách facebook page    ${ten_page}
+    ${headers}    Create Dictionary     Authorization=${fb_pos_bearertoken}     retailer=${RETAILER_NAME}
+    Create Session    lolo1    ${fb_pos_api_endpoint}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=    Get Request    lolo1    /page-setting/${retailer_id}/${page_id}    headers=${headers}
+    Log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    set test variable    ${response}    ${response}
+    [Return]    ${response}
+
+Bật/Tắt tự động trả lời khi có bình luận mới trên bài viết
+    [Documentation]    phải chạy keyword "Lấy thông tin cấu hình thiết lập quản lý facebook" trước khi chạy keyword này
+    [Arguments]     ${ten_page}     ${auto_answer_comment}=true     #${content_answer_comment}=bình luận tự động
+    ${page_id}          Lấy pageId trong danh sách facebook page    ${ten_page}
+    ${response}    convert to string    ${response.text}
+    ${response}     replace string    ${response}       "${page_id}"        "extra": { "pageName": "${ten_page}" }, "keySetting": "Setting", "settings"
+    log    ${response}
+    ${data}    convert string to json   ${response}
+    ${auto_comment}       Get Data From Response Json         ${data}     $..AutoAnswerComment
+    ${auto_comment}       convert to string         ${auto_comment}
+    ${auto_comment}       convert to lower case     ${auto_comment}
+    log    "AutoAnswerComment":${auto_comment}
+    log    "AutoAnswerComment":${auto_answer_comment}
+    ${body}     replace string    ${response}       "AutoAnswerComment":${auto_comment}      "AutoAnswerComment":${auto_answer_comment}
+    log    ${body}
+    ${headers}    Create Dictionary     Authorization=${fb_pos_bearertoken}     Content-type=application/json
+    Create Session    lolo1    ${fb_pos_api_endpoint}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=    Post Request    lolo1    /page-setting/${retailer_id}/${page_id}        headers=${headers}     data=${body}
+    Log    ${response.text}
+    log    ${response.json()}
+    Should Be Equal As Strings    ${response.status_code}    200
+    set test variable    ${response}    ${response}
+    [Return]    ${response}
