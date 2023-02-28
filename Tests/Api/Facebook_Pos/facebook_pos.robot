@@ -37,14 +37,6 @@ Chi tiết hội thoại bình luận
     [Tags]    KOL-8441      fb-pos-api      smoke
     Kiểm tra chi tiết bình luận fbpos                            ${page_fb_1}
 
-Check bình luận tự động khi có bình luận mới
-    [Tags]    KOL-8447      fb-pos-api      smoke
-#    Lấy thông tin cấu hình thiết lập quản lý facebook               ${page_fb_2}
-#    Bật/Tắt tự động trả lời khi có bình luận mới trên bài viết      ${page_fb_2}
-    Lấy access token của fanpage facebook theo tên page     ${access_token_fb_thuy_minh}    Tracy D
-#    ${page_id}          Lấy pageId trong danh sách facebook page    ${page_fb_2}
-    Viết bình luận trên fanpage fb       102336728901336_176330785126525     ${access_token_page}   test thu random
-
 Thêm mới bài viết
     [Tags]    KOL-8448      fb-pos-api      smoke
     Post bài viết lên fanpage   ${access_token_fb_thuy_minh}     ${page_fb_2}
