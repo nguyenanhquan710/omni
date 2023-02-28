@@ -16,6 +16,49 @@ ${endpoint_delete_partner}    /partnerdelivery/{0}    #id Dtgh
 ${endpoint_tao_phieu_dieu_chinh_dtgh}     /partnerdelivery/{0}/debt?kvuniqueparam=2020
 
 *** Keywords ***
+Lấy thông tin tổng phí trả đối tác giao hàng sàn Tiki
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    ${path}          catenate      /partnerdelivery?format=json&Includes=TotalWeight,TotalCost,TotalInvoices,TotalDebt,LocationName,WardName&ForSummaryRow=true&ExcludeKvPartnerDelivery=true&%24inlinecount=allpages&GroupId=0&DateFilterType=alltime&isActive=true&%24top=15&%24filter=(substringof(%27tiki%27%2CCode)+or+substringof(%27tiki%27%2CContactNumber)+or+substringof(%27tiki%27%2CSearchNumber)+or+substringof(%27tiki%27%2CName))
+    log    ${path}
+    Create Session    API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     get Request    API    ${path}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    ${total_cost}     set variable      ${response.json()['Data'][0]['TotalCost']}
+    [Return]     ${total_cost}
+
+Lấy thông tin phí cần trả đối tác giao hàng sàn tiki theo mã hóa đơn
+    [Arguments]    ${ma_hoa_don}
+    ${resp1}    Lấy thông tin hóa đơn    ${ma_hoa_don}
+    ${delivery_partner_id}    set variable    ${resp1.json()['DeliveryDetail']['DeliveryBy']}
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    ${path}          catenate      /api/partnerdelivery/${delivery_partner_id}/debt?format=json&GroupCode=true&%24inlinecount=allpages&%24top=10
+    log    ${path}
+    Create Session    API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     get Request    API    ${path}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    ${return}    get value from json     ${response.json()}     $..Data[?(@.DocumentCode=='${ma_hoa_don}')]
+    log    ${return[0]}
+    ${return}     set variable    ${return[0]}
+    [Return]     ${return}
+
+Lấy thông tin lịch sử giao hàng của đối tác Tiki theo mã hóa đơn
+    [Arguments]    ${ma_hoa_don}
+    ${resp1}    Lấy thông tin hóa đơn    ${ma_hoa_don}
+    ${delivery_partner_id}    set variable    ${resp1.json()['DeliveryDetail']['DeliveryBy']}
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    ${path}          catenate      /invoicesdelivery?format=json&%24inlinecount=allpages&%24top=10&DeliveryPartnerId=${delivery_partner_id}&DateFilterType=alltime&DeliveryStatus=%5B1%2C2%2C3%2C4%2C5%2C7%2C8%2C9%2C10%2C11%2C12%2C13%5D
+    log    ${path}
+    Create Session    API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     get Request    API    ${path}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    ${return}    get value from json     ${response.json()}     $..Data[?(@.InvoiceCode=='${ma_hoa_don}')]
+    log    ${return[0]}
+    ${return}     set variable    ${return[0]}
+    [Return]     ${return}
+
 Lấy thông tin hóa đơn tại đối tác giao hàng shopee
     [Arguments]    ${ma_dh}
     ${id_hd}    get invoice id      ${ma_dh}

@@ -8,7 +8,7 @@ Resource    ../../../../../Api/api_danhmuc_hanghoa.robot
 Suite Setup           Login qua API
 *** Variables ***
 ${ma_sp_kv}           AUTOinventoryCaseTIKTOK
-${ten_sp_kv}          Gấu bông mini cho bé 3 - 5 tuổi size 30cm - Default
+${ten_sp_kv}          Búp bê đồ chơi cho bé gái 8 tuổi - KOL Auto - Default
 ${ma_Sku_sp_san}      AUTOinventoryCase
 
 *** Test Cases ***
@@ -76,7 +76,7 @@ Kiểm tra hàng hóa đã mapping qua API
 
 Thay đổi tồn của sản phẩm
     [Arguments]    ${ma_sp_kv}     ${ton}=random
-    ${tinh_ton}                  generate random string      2   123456789
+    ${tinh_ton}                  generate random string      3   123456789
     ${ton_moi}    set variable if     '${ton}'!='random'     ${ton}    ${tinh_ton}
     set test variable           ${ton_moi}     ${ton_moi}
     Update product thr API      none  ${ma_sp_kv}  none  none   ${ton_moi}

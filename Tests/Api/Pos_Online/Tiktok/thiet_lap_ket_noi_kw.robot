@@ -6,7 +6,7 @@ Resource           ../../../../Api/Pos_Online/api_tiktok.robot
 Resource           ../../../../Api/api_lich_su_thao_tac.robot
 
 *** Variables ***
-${ten_san_pham_tren_san}                      Balo mini dành cho bé 5 tuổi - Default
+${ten_san_pham_tren_san}                      Balo mini dành cho bé 5 tuổi - KOL Auto - Default
 ${ma_SKU_san_pham_tren_san}                   SP9555557633
 ${ma_SKU_san_pham_tren_san_02}                14301POSnoStockSKU
 ${ma_sp_kv}                                   SP9555557756
@@ -212,4 +212,13 @@ Xóa hàng hóa đã liên kết trên kv
     log    ${kvProductId}
     FOR    ${id}    IN     @{kvProductId}
         run keyword and ignore error    Delete product by product id thr API      ${id}
+    END
+
+Xóa hàng hóa tiktok hàng loạt
+    ${response}     Lấy thông tin hàng hóa trên danh sách đã liên kết          600     ${channel_id}
+    ${parentItemId}    get value from json      ${response.json()}    $..ParentItemId
+    ${id1}  set variable    none
+    FOR    ${id}    IN     @{parentItemId}
+        run keyword if    '${id1}'!='${id}'     run keyword and ignore error    Xóa hàng hóa tiktok      ${tiktok_shop}    ${id}
+        ${id1}  set variable    ${id}
     END

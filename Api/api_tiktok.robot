@@ -12,7 +12,7 @@ ${tiktok_host}                                      https://open-api.tiktokgloba
 #${endpoint_tiktok_tool}                                   https://kvpos.com:57822
 ${endpoint_tiktok_get_product_detail}               /api/products/details
 ${endpoint_tiktok}                                  /tiktoks
-${endpoint_product_tiktok}                          /omnichannel/getproductbychannelid?ChannelId={0}&BranchId={1}&channelType=5
+${endpoint_product_tiktok}                          /omnichannel/getproductbychannelid?ChannelId={0}&BranchId={1}&channelType=5&ItemSku={2}
 ${endpoint_delete_mapping}                          /omnichannel/deleteProductMapping?kvuniqueparam=2020
 
 *** Keywords ***
@@ -279,7 +279,7 @@ Get map id, item id in Tiktok by product code thr API
 Get ParentItemId in Tiktok by product code thr API           #${input_product}= mã sp sàn
     [Arguments]     ${input_tiktok}    ${input_product}
     ${get_channel_id}   Get tiktok channel id thr API              ${input_tiktok}
-    ${endpoint_product_tiktok}      StringFormat.Format String     ${endpoint_product_tiktok}    ${get_channel_id}    ${BRANCH_ID}
+    ${endpoint_product_tiktok}      StringFormat.Format String     ${endpoint_product_tiktok}    ${get_channel_id}    ${BRANCH_ID}    ${input_product}
     ${get_resp}   Get Request and return body                      ${endpoint_product_tiktok}    URL=${CHANNEL_API}
     ${get_parent_item_id}      Get data from response json                ${get_resp}     $..Data[?(@.ItemSku=='${input_product}')].ParentItemId
     Return From Keyword                                            ${get_parent_item_id}
@@ -300,10 +300,10 @@ API GET thông tin hàng hóa trên sàn tiktok
 API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok
     [Documentation]    ADD mapping hàng hóa tại danh sách hàng liên kết
     [Arguments]         ${input_tiktok}     ${ma_Sku_sp_san}     ${ma_hh_KV}     ${ItemId_1}=no
-    ${get_item_id}     ${get_map_id}     Get map id, item id in Tiktok by product code thr API     ${input_tiktok}    ${ma_Sku_sp_san}
     ${get_channel_id}   Get tiktok channel id thr API                     ${input_tiktok}
     ${response}         API GET thông tin hàng hóa trên sàn tiktok        ${input_tiktok}     ${ma_Sku_sp_san}
     ${ten_sp_tren_san}    get value from json      ${response.json()}    $..Data[?(@.ItemSku=='${ma_Sku_sp_san}')].ItemName
+    ${get_map_id}    set variable    ${response.json()['Data'][0]['Id']}
     ${ItemId}       get value from json            ${response.json()}    $..Data[?(@.ItemSku=='${ma_Sku_sp_san}')].ItemId
     ${ten_sp_tren_san}    set variable             ${ten_sp_tren_san}[0]
     ${ItemId_2}      set variable if     ${ItemId}    ${ItemId}[0]     0
@@ -348,6 +348,22 @@ Get item information by item id via tiktok api
     Log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
+
+Xóa hàng hóa tiktok
+    [Arguments]     ${input_tiktok}     @{item_id}
+    ${timestamp}     Get Timestamp
+    ${tiktok_shop_id}        Get tiktok identitykey id thr API        ${input_tiktok}
+    ${path}          Catenate    /api/products?app_key=${tiktok_app_key}&shop_id=${tiktok_shop_id}&timestamp=${timestamp}
+    ${sign}          Get Signature Tiktok    ${path}    ${tiktok_app_secret}
+    ${path}          Catenate    ${path}&sign=${sign}&access_token=${tiktok_bearer_token}
+    ${headers}       Create Dictionary    content-type=application/json
+    Create Session   API    ${tiktok_host}   verify=True  headers=${headers}  timeout=${timeout}     max_retries=${max_retries}
+    ${body}          set variable    {"product_ids":${item_id}}
+    ${body}          replace string    ${body}    '     "
+    log    ${body}
+    ${response}=     Delete Request    API   ${path}   data=${body}
+    Log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
 
 Get product name in Tiktok by product code thr API
     [Arguments]    ${input_tiktok}     ${input_product}     #${input_product}= mã sp sàn

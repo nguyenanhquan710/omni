@@ -99,7 +99,7 @@ Lấy thông tin bình luận vừa tạo
 
 Tạo bình luận ngẫu nhiên
     ${binh_luan}    generate random string     8    [LETTERS][NUMBERS]
-    set test variable      ${binh_luan}     automation coment ${binh_luan}
+    set test variable      ${binh_luan}     automation comment ${binh_luan}
 
 Kiểm tra khách hàng KV đã tồn tại
     [Arguments]    ${sdt_kh}      ${ten_kh}=kh test don hang
