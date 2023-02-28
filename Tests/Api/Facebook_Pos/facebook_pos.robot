@@ -14,10 +14,11 @@ ${page_fb_3}                Tracy D
 *** Test Cases ***
 Thêm kết nối facebook tại MHQL
     [Tags]    KOL-8435      fb-pos-api
-    [Setup]     run keywords      Lấy ID fanpage theo tên fanpage        ${page_fb_3} 
-    ...         AND    run keyword and ignore error     Xóa fanpage facebook theo tên page     ${page_id}
-    Thêm kết nối fanpage facebook theo tên page     ${fb_extended_token}     ${page_fb_3}
-#    Kiểm tra facebook pos đồng bộ page      ${page_fb_1}
+    [Setup]     Lấy ID fanpage theo tên fanpage                 ${page_fb_3}
+    Xóa fanpage facebook theo tên page                          ${page_id}
+    Thêm kết nối fanpage facebook theo tên page                 ${fb_extended_token}        ${page_fb_3}
+    Kiểm tra facebook pos đồng bộ page                          ${page_fb_1}
+    Kiểm tra fanpage đã kết nối thành công                      "name":"${page_fb_3}"     "id":"${page_id}"
 
 Check chuyển đổi page
     [Tags]    KOL-8436      fb-pos-api
@@ -71,7 +72,14 @@ Tạo hóa đơn từ đơn đặt hàng
     ${ma_hd}    Tạo hóa đơn từ thông tin đặt hàng trên facebook pos             ${page_fb_1}    ${id_kh}    ${product_code_fbpos}   ${ma_dh}
     Kiểm tra hóa đơn tạo thành công                                             ${ma_hd}        ${id_kh}
 
+klkdkd
+    Lấy thông tin các Facebook Fanpage của tài khoản facebook     ${fb_extended_token}
 *** Keywords ***
+Kiểm tra fanpage đã kết nối thành công
+    [Arguments]    @{check_msg}
+    ${resp}    Lấy danh sách fanpage facebook đã kết nối
+    should contains    ${resp.text}    @{check_msg}
+
 Lấy ID fanpage theo tên fanpage
     [Arguments]    ${page_name}    ${page_id_name}=page_id
     ${res}    Lấy danh sách các fan page chưa liên kết với KV    ${fb_extended_token}

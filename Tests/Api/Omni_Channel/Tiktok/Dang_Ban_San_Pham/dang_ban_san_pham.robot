@@ -6,13 +6,13 @@ Suite Setup        Login qua API
 
 *** Test Cases ***
 [Tiktok] Kiểm tra đăng bán sản phẩm lên sàn với hàng không có phân loại ở KV
-#    [Tags]   tiktok   smoke    dev   live    system   api
+    [Tags]   tiktok   smoke    dev   live    system   api
     Đăng bán sản phẩm lên sàn với hàng không có phân loại
     Kiểm tra thông tin hàng hóa Tiktok đăng bán
     Kiểm tra hàng hóa trong danh sách đăng bán
 
 [Tiktok] Kiểm tra đăng bán sản phẩm lên sàn với hàng phân loại ở KV
-#    [Tags]   tiktok   smoke    dev   live    system   api
+    [Tags]   tiktok   smoke    dev   live    system   api
     Đăng bán sản phẩm lên sàn với hàng phân loại
     Kiểm tra thông tin hàng hóa phân loại đăng bán trên Tiktok
     Kiểm tra hàng hóa trong danh sách đăng bán

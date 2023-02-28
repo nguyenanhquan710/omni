@@ -6,7 +6,7 @@ Resource           ../../../../Api/Pos_Online/api_tiktok.robot
 Resource           ../../../../Api/api_lich_su_thao_tac.robot
 
 *** Variables ***
-${ten_san_pham_tren_san}                      Balo mini dành cho bé 5 tuổi - Default
+${ten_san_pham_tren_san}                      Balo mini dành cho bé 5 tuổi - KOL Auto - Default
 ${ma_SKU_san_pham_tren_san}                   SP9555557633
 ${ma_SKU_san_pham_tren_san_02}                14301POSnoStockSKU
 ${ma_sp_kv}                                   SP9555557756
