@@ -254,7 +254,7 @@ Lấy tổng số hội thoại
     [Return]    ${tong}
 
 *** Variables ***
-${url_sale_online}                      https://autotmdt01.kvpos.com:59923/saleonlinev2/
+${url_sale_online}                      ${URL}/saleonlinev2/#/
 ${button_fbpos}                         //kv-ol-fbpos-button
 ${button_dang_nhap_fb}                  //button[text()=' Đăng nhập Facebook ']
 ${input_email_fb}                       //input[@id='email']

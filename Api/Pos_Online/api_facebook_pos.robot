@@ -9,15 +9,42 @@ Library           BuiltIn
 Resource          ../api_access.robot
 Resource          ../api_hanghoa.robot
 Resource          ../api_nhanvien.robot
+Resource          ../../Api/Mobile/api_facebook_pos_quan_ly_fanpage.robot
 
 *** Keywords ***
+Chuyển đổi page
+    [Arguments]    ${fanpage_name}
+    #    prepare body
+    ${resp}    Lấy thông tin các Facebook Fanpage của tài khoản facebook
+    ${access_token}    get value from json     ${resp.json()}      $..data[?(@.name=='Tracy D')].access_token
+    ${fanpage_id}    get value from json     ${resp.json()}      $..data[?(@.name=='Tracy D')].id
+    ${body}    set variable    ${access_token}    {"retailerid":${BRANCH_ID},"pageid":"${fanpage_id}[0]","access_token":"${access_token}[0]","isRoleAdmin":"false","fbuser":{"Name":"Thùy Minh","Picture":"https://platform-lookaside.fbsbx.com/platform/profilepic/?asid=956642148491978&height=50&width=50&ext=1680061868&hash=AeTen1Ag190cEaRTypA","AppUserId":"956642148491978"}}
+    #
+    ${headers}    Create Dictionary     Authorization=${fb_pos_bearertoken}    branchid=${BRANCH_ID}    retailer=${RETAILER_NAME}
+    ${path}    set variable     /webhook_management/list?retailerid=${fb_pos_retailer_id}
+    Create Session    lolo1     ${fb_pos_api_endpoint}    verify=True   timeout=${timeout}     max_retries=${max_retries}    headers=${headers}
+    ${resp}=    Get request       lolo1    ${path}
+    Log    ${resp.text}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    [Return]    ${resp}
+
+Lấy danh sách fanpage facebook đã kết nối
+    ${headers}    Create Dictionary     Authorization=${fb_pos_bearertoken}    branchid=${BRANCH_ID}    retailer=${RETAILER_NAME}
+    ${path}    set variable     /webhook_management/list?retailerid=${fb_pos_retailer_id}
+    Create Session    lolo1     ${fb_pos_api_endpoint}    verify=True   timeout=${timeout}     max_retries=${max_retries}    headers=${headers}
+    ${resp}=    Get request       lolo1    ${path}
+    Log    ${resp.text}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    [Return]    ${resp}
+
 Xóa fanpage facebook theo tên page
     [Arguments]    ${page_id}
-   ${headers}    Create Dictionary     Authorization=${fb_pos_bearertoken}    branchid=${BRANCH_ID}
+    ${headers}    Create Dictionary     Authorization=${fb_pos_bearertoken}    branchid=${BRANCH_ID}
     ${path}    set variable     /uninstallapp?pageid=${page_id}&retailerid=${retailer_id}
     Create Session    lolo1     ${fb_pos_api_endpoint}    verify=True   timeout=${timeout}     max_retries=${max_retries}    headers=${headers}
-    ${resp}=    delete request       lolo1    ${path}    data=${body}
+    ${resp}=    delete request       lolo1    ${path}
     Log    ${resp.text}
+    should contain     ${resp.text}    {"success":true}
     Should Be Equal As Strings    ${resp.status_code}    200
     [Return]    ${resp}
 
@@ -31,14 +58,8 @@ Thêm kết nối fanpage facebook theo tên page
     ${page_id}     set variable    ${page_id}[0]
     ${access_token_fanpage}     set variable    ${access_token_fanpage}[0]
     #### gọi resq add fanpage
-    ${headers}    Create Dictionary     Authorization=${fb_pos_bearertoken}    #branchid=${BRANCH_ID}
-    ${path}    set variable     /installapp?pageid=${page_id}&retailerid=${retailer_id}
-    ${body}    set variable    [{"pageid":"${page_id}","retailerid":${retailer_id},"access_token":"${access_token_fanpage}","PageInfo":{"id":"${page_id}","name":"${fanpage_name}","link":"https://www.facebook.com/${page_id}"}}]
-    Create Session    lolo1     ${fb_pos_api_endpoint}    verify=True   timeout=${timeout}     max_retries=${max_retries}    headers=${headers}
-    ${resp}=    Post Request    lolo1    ${path}    data=${body}
-    Log    ${resp.text}
-    Should Be Equal As Strings    ${resp.status_code}    200
-    [Return]    ${resp}
+    ${response}     Thêm kết nối shop theo fanpage id     ${page_id}    ${fanpage_name}    access_token=${access_token_fanpage}
+    [Return]    ${response.text}
 
 Lấy danh sách các fan page chưa liên kết với KV
     [Documentation]     ${access_token_fb_account}    = TOKEN khi đăng nhập tài khoản Fb
