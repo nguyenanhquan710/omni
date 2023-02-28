@@ -20,7 +20,7 @@ ${page_fb_2}        U là trời.
 
 *** Test Cases ***
 Check tin nhắn mới
-    [Tags]    KOL-8438      fb-pos
+    [Tags]    KOL-8438      fb-pos      fb-pos-smoke
     Đăng nhập quản lý trên Kiotviet                 ${web_url}    ${account}    ${password}
     Đăng nhập Facebook Pos                          ${email_fb}   ${pass_fb}
     Mở facebook messenger trên tab khác
@@ -28,7 +28,7 @@ Check tin nhắn mới
     Kiểm tra tin nhắn mới                           ${tin_nhan}
 
 Check bình luận mới
-    [Tags]    KOL-8439      fb-pos
+    [Tags]    KOL-8439      fb-pos      fb-pos-smoke
     Đăng nhập quản lý trên Kiotviet                 ${web_url}    ${account}    ${password}
     Đăng nhập Facebook Pos                          ${email_fb}   ${pass_fb}
     Mở facebook messenger trên tab khác
@@ -52,7 +52,7 @@ Chi tiết hội thoại bình luân
     Kiểm tra chi tiết bình luận                     ${binh_luan}
 
 Check page trả lời tin nhắn
-    [Tags]    KOL-8442      fb-pos
+    [Tags]    KOL-8442      fb-pos      fb-pos-smoke
     Đăng nhập quản lý trên Kiotviet                 ${web_url}    ${account}    ${password}
     Đăng nhập Facebook Pos                          ${email_fb}   ${pass_fb}
     Mở facebook messenger trên tab khác
@@ -61,7 +61,7 @@ Check page trả lời tin nhắn
     Kiểm tra chi tiết tin nhắn                      ${tin_nhan}
 
 Check page trả lời bình luận
-    [Tags]    KOL-8443      fb-pos
+    [Tags]    KOL-8443      fb-pos      fb-pos-smoke
     Đăng nhập quản lý trên Kiotviet                 ${web_url}    ${account}    ${password}
     Đăng nhập Facebook Pos                          ${email_fb}   ${pass_fb}
     Mở facebook messenger trên tab khác
@@ -70,7 +70,7 @@ Check page trả lời bình luận
     Kiểm tra chi tiết bình luận                     ${binh_luan}
 
 Check gửi tin nhắn từ bình luận
-    [Tags]    KOL-8444      fb-pos
+    [Tags]    KOL-8444      fb-pos      fb-pos-smoke
     Đăng nhập quản lý trên Kiotviet                 ${web_url}    ${account}    ${password}
     Đăng nhập Facebook Pos                          ${email_fb}   ${pass_fb}
     Mở facebook messenger trên tab khác
@@ -80,12 +80,18 @@ Check gửi tin nhắn từ bình luận
     Kiểm tra nội dung tin nhắn gửi tới messenger
 
 Xóa bình luận
-    [Tags]    KOL-8445      fb-pos
+    [Tags]    KOL-8445      fb-pos      fb-pos-smoke
     Đăng nhập quản lý trên Kiotviet                 ${web_url}    ${account}    ${password}
     Đăng nhập Facebook Pos                          ${email_fb}   ${pass_fb}
     Mở facebook messenger trên tab khác
     Bình luận vào page
     Xóa bình luận                                   ${binh_luan}
+
+Check tin nhắn tự động khi có bình luận mới
+    [Tags]    KOL-8446      fb-pos      fb-pos-smoke
+    Đăng nhập quản lý trên Kiotviet                 ${web_url}    ${account}    ${password}
+    Đăng nhập Facebook Pos                          ${email_fb}   ${pass_fb}
+
 
 *** Keywords ***
 Lấy tổng số hội thoại page 1

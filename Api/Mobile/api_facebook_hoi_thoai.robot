@@ -68,6 +68,7 @@ Viết bình luận trên fanpage fb
     Create Session    session1    ${endpoint_messenger_fb}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    Post request    session1    /v7.0/${post_id}/comments?access_token=${access_token_page_id}    data=${body}
     log    ${response.text}
+    log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200
 
 Like bình luận Facebook
