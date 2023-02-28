@@ -213,3 +213,12 @@ Xóa hàng hóa đã liên kết trên kv
     FOR    ${id}    IN     @{kvProductId}
         run keyword and ignore error    Delete product by product id thr API      ${id}
     END
+
+Xóa hàng hóa tiktok hàng loạt
+    ${response}     Lấy thông tin hàng hóa trên danh sách đã liên kết          600     ${channel_id}
+    ${parentItemId}    get value from json      ${response.json()}    $..ParentItemId
+    ${id1}  set variable    none
+    FOR    ${id}    IN     @{parentItemId}
+        run keyword if    '${id1}'!='${id}'     run keyword and ignore error    Xóa hàng hóa tiktok      ${tiktok_shop}    ${id}
+        ${id1}  set variable    ${id}
+    END
