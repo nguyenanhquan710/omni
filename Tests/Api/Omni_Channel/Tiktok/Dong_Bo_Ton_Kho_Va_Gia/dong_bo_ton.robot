@@ -8,7 +8,7 @@ Resource    ../../../../../Api/api_danhmuc_hanghoa.robot
 Suite Setup           Login qua API
 *** Variables ***
 ${ma_sp_kv}           AUTOinventoryCaseTIKTOK
-${ten_sp_kv}          Gấu bông mini cho bé 3 - 5 tuổi size 30cm - Default
+${ten_sp_kv}          Búp bê đồ chơi cho bé gái 8 tuổi - KOL Auto - Default
 ${ma_Sku_sp_san}      AUTOinventoryCase
 
 *** Test Cases ***

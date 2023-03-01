@@ -7,7 +7,7 @@ Suite Setup        Login qua API
 
 *** Variables ***
 ${sku_hh_11135}                 SP0001
-${ten_hh_san_11135}             bộ đồ chơi ghép hình - loại 1
+${ten_hh_san_11135}             Bộ đồ chơi ghép hình cho bé trai - phát triển tư duy - KOL Auto
 ${ten_nhom}                     auto_test
 
 *** Test Cases ***

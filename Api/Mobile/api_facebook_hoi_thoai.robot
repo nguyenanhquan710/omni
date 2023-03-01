@@ -65,15 +65,16 @@ Viết bình luận trên fanpage fb
     [Arguments]    ${post_id}     ${access_token_page_id}    ${message}
     ${body}    create dictionary    message=${message}
     ${headers}    Create Dictionary       Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}     Content-Length=149
-    Create Session    session1    ${endpoint_messenger}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    session1    ${endpoint_messenger_fb}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    Post request    session1    /v7.0/${post_id}/comments?access_token=${access_token_page_id}    data=${body}
     log    ${response.text}
+    log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200
 
 Like bình luận Facebook
     [Arguments]    ${conversation_id}    ${access_token}
     ${headers}    Create Dictionary       Authorization=${bearertoken}     retailer=${RETAILER_NAME}
-    Create Session    session1    ${endpoint_messenger}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    session1    ${endpoint_messenger_fb}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    Post request    session1    /${conversation_id}/likes?access_token=${access_token}
     log    ${response.text}
     should contain      ${response.text}     "success":true
@@ -95,7 +96,7 @@ Xóa bình luận
     ${path}    catenate     /${id_comment}?access_token=${access_token}
     log    ${path}
     ${headers}    Create Dictionary       Authorization=${bearertoken}     retailer=${RETAILER_NAME}
-    Create Session    session1    ${endpoint_messenger}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    session1    ${endpoint_messenger_fb}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    Delete request    session1     ${path}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200

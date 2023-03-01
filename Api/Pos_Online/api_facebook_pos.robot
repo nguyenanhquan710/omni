@@ -9,15 +9,42 @@ Library           BuiltIn
 Resource          ../api_access.robot
 Resource          ../api_hanghoa.robot
 Resource          ../api_nhanvien.robot
+Resource          ../../Api/Mobile/api_facebook_pos_quan_ly_fanpage.robot
 
 *** Keywords ***
-Xóa fanpage facebook theo tên page
+Chuyển đổi page
+    [Arguments]    ${fanpage_name}
+    #    prepare body
+    ${resp}    Lấy thông tin các Facebook Fanpage của tài khoản facebook
+    ${access_token}    get value from json     ${resp.json()}      $..data[?(@.name=='Tracy D')].access_token
+    ${fanpage_id}    get value from json     ${resp.json()}      $..data[?(@.name=='Tracy D')].id
+    ${body}    set variable    ${access_token}    {"retailerid":${BRANCH_ID},"pageid":"${fanpage_id}[0]","access_token":"${access_token}[0]","isRoleAdmin":"false","fbuser":{"Name":"Thùy Minh","Picture":"https://platform-lookaside.fbsbx.com/platform/profilepic/?asid=956642148491978&height=50&width=50&ext=1680061868&hash=AeTen1Ag190cEaRTypA","AppUserId":"956642148491978"}}
+    #
+    ${headers}    Create Dictionary     Authorization=${fb_pos_bearertoken}    branchid=${BRANCH_ID}    retailer=${RETAILER_NAME}
+    ${path}    set variable     /webhook_management/list?retailerid=${fb_pos_retailer_id}
+    Create Session    lolo1     ${fb_pos_api_endpoint}    verify=True   timeout=${timeout}     max_retries=${max_retries}    headers=${headers}
+    ${resp}=    Get request       lolo1    ${path}
+    Log    ${resp.text}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    [Return]    ${resp}
+
+Lấy danh sách fanpage facebook đã kết nối
+    ${headers}    Create Dictionary     Authorization=${fb_pos_bearertoken}    branchid=${BRANCH_ID}    retailer=${RETAILER_NAME}
+    ${path}    set variable     /webhook_management/list?retailerid=${fb_pos_retailer_id}
+    Create Session    lolo1     ${fb_pos_api_endpoint}    verify=True   timeout=${timeout}     max_retries=${max_retries}    headers=${headers}
+    ${resp}=    Get request       lolo1    ${path}
+    Log    ${resp.text}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    [Return]    ${resp}
+
+Xóa fanpage facebook theo id page
     [Arguments]    ${page_id}
-   ${headers}    Create Dictionary     Authorization=${fb_pos_bearertoken}    branchid=${BRANCH_ID}
+    ${headers}    Create Dictionary     Authorization=${fb_pos_bearertoken}    branchid=${BRANCH_ID}
     ${path}    set variable     /uninstallapp?pageid=${page_id}&retailerid=${retailer_id}
     Create Session    lolo1     ${fb_pos_api_endpoint}    verify=True   timeout=${timeout}     max_retries=${max_retries}    headers=${headers}
-    ${resp}=    delete request       lolo1    ${path}    data=${body}
+    ${resp}=    delete request       lolo1    ${path}
     Log    ${resp.text}
+    should contain     ${resp.text}    {"success":true}
     Should Be Equal As Strings    ${resp.status_code}    200
     [Return]    ${resp}
 
@@ -31,14 +58,8 @@ Thêm kết nối fanpage facebook theo tên page
     ${page_id}     set variable    ${page_id}[0]
     ${access_token_fanpage}     set variable    ${access_token_fanpage}[0]
     #### gọi resq add fanpage
-    ${headers}    Create Dictionary     Authorization=${fb_pos_bearertoken}    #branchid=${BRANCH_ID}
-    ${path}    set variable     /installapp?pageid=${page_id}&retailerid=${retailer_id}
-    ${body}    set variable    [{"pageid":"${page_id}","retailerid":${retailer_id},"access_token":"${access_token_fanpage}","PageInfo":{"id":"${page_id}","name":"${fanpage_name}","link":"https://www.facebook.com/${page_id}"}}]
-    Create Session    lolo1     ${fb_pos_api_endpoint}    verify=True   timeout=${timeout}     max_retries=${max_retries}    headers=${headers}
-    ${resp}=    Post Request    lolo1    ${path}    data=${body}
-    Log    ${resp.text}
-    Should Be Equal As Strings    ${resp.status_code}    200
-    [Return]    ${resp}
+    ${response}     Thêm kết nối shop theo fanpage id     ${page_id}    ${fanpage_name}    access_token=${access_token_fanpage}
+    [Return]    ${response.text}
 
 Lấy danh sách các fan page chưa liên kết với KV
     [Documentation]     ${access_token_fb_account}    = TOKEN khi đăng nhập tài khoản Fb
@@ -46,6 +67,19 @@ Lấy danh sách các fan page chưa liên kết với KV
     ${path}    set variable    /v15.0/me/accounts?access_token=${access_token_fb_account}&fields=id%2Caccess_token%2Cname%2Clink%2Cis_published%2Cpicture%7Burl%7D%2Ctasks&limit=1000&method=get&pretty=0&sdk=joey&suppress_http_code=1
     Create Session    lolo1     ${endpoint_messenger_fb}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Get Request    lolo1    ${path}
+    Log    ${resp.text}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    [Return]    ${resp}
+
+API post bài viết lên fanpage
+    [Arguments]    ${ten_page}      ${access_token}     ${noi_dung}=random
+    ${text}    generate random string      10
+    ${noi_dung}    set variable if     '${noi_dung}'!='random'     ${noi_dung}    ${text}
+    ${id_page}     Lấy pageId trong danh sách facebook page     ${ten_page}
+    ${headers}    Create Dictionary     Content-type=application/json
+    ${body}    catenate    {"access_token":"${access_token}","message":"${noi_dung}","scheduled_publish_time":null,"link":null}
+    Create Session    lolo1    ${endpoint_messenger_fb}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    Post Request    lolo1    /${id_page}/feed    headers=${headers}     data=${body}
     Log    ${resp.text}
     Should Be Equal As Strings    ${resp.status_code}    200
     [Return]    ${resp}
@@ -235,3 +269,38 @@ Lấy danh sách hóa đơn trong quản lý đơn hàng
     ${count}    convert to number    ${resp.json()['Total']}
     should be true    ${count}>0
     [Return]    ${resp}
+
+Lấy thông tin cấu hình thiết lập quản lý facebook
+    [Arguments]    ${ten_page}
+    ${page_id}          Lấy pageId trong danh sách facebook page    ${ten_page}
+    ${headers}    Create Dictionary     Authorization=${fb_pos_bearertoken}     retailer=${RETAILER_NAME}
+    Create Session    lolo1    ${fb_pos_api_endpoint}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=    Get Request    lolo1    /page-setting/${retailer_id}/${page_id}    headers=${headers}
+    Log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    set test variable    ${response}    ${response}
+    [Return]    ${response}
+
+Bật/Tắt tự động trả lời khi có bình luận mới trên bài viết
+    [Documentation]    phải chạy keyword "Lấy thông tin cấu hình thiết lập quản lý facebook" trước khi chạy keyword này
+    [Arguments]     ${ten_page}     ${auto_answer_comment}=true     #${content_answer_comment}=bình luận tự động
+    ${page_id}          Lấy pageId trong danh sách facebook page    ${ten_page}
+    ${response}    convert to string    ${response.text}
+    ${response}     replace string    ${response}       "${page_id}"        "extra": { "pageName": "${ten_page}" }, "keySetting": "Setting", "settings"
+    log    ${response}
+    ${data}    convert string to json   ${response}
+    ${auto_comment}       Get Data From Response Json         ${data}     $..AutoAnswerComment
+    ${auto_comment}       convert to string         ${auto_comment}
+    ${auto_comment}       convert to lower case     ${auto_comment}
+    log    "AutoAnswerComment":${auto_comment}
+    log    "AutoAnswerComment":${auto_answer_comment}
+    ${body}     replace string    ${response}       "AutoAnswerComment":${auto_comment}      "AutoAnswerComment":${auto_answer_comment}
+    log    ${body}
+    ${headers}    Create Dictionary     Authorization=${fb_pos_bearertoken}     Content-type=application/json
+    Create Session    lolo1    ${fb_pos_api_endpoint}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=    Post Request    lolo1    /page-setting/${retailer_id}/${page_id}        headers=${headers}     data=${body}
+    Log    ${response.text}
+    log    ${response.json()}
+    Should Be Equal As Strings    ${response.status_code}    200
+    set test variable    ${response}    ${response}
+    [Return]    ${response}

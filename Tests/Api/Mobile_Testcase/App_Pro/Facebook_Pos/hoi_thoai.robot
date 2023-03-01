@@ -71,6 +71,7 @@ Xóa bình luận gốc
     Chờ đến khi bình luận vừa tạo xuất hiện trên màn hình hội thoại                 ${app_user_id}     ${binh_luan}
     Like bình luận Facebook                ${id_comment}               ${access_token_fb_list_conversation}[0]
     Kiểm tra Like thành công
+
 *** Keywords ***
 Kiểm tra Like thành công
     wait until keyword succeeds     ${retry}x    ${retry_interval}    Kiểm tra bình luận đã được like
@@ -98,7 +99,7 @@ Lấy thông tin bình luận vừa tạo
 
 Tạo bình luận ngẫu nhiên
     ${binh_luan}    generate random string     8    [LETTERS][NUMBERS]
-    set test variable      ${binh_luan}     automation coment ${binh_luan}
+    set test variable      ${binh_luan}     automation comment ${binh_luan}
 
 Kiểm tra khách hàng KV đã tồn tại
     [Arguments]    ${sdt_kh}      ${ten_kh}=kh test don hang
