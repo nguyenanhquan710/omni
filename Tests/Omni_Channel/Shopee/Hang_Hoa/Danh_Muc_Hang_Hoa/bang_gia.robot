@@ -209,7 +209,7 @@ Kiểm tra người dùng không có quyền Xuất file mẫu Shopee
 Kiểm tra popup xuất file theo bảng giá
     ${res}    Popup Xử lý thiết lập, Import, xuất file, thanh toán
     ${file_export}    should match regexp     ${res}    Product_SaleChanne.*.xlsx
-    copy file    C:\\auto_download\\${file_export}     C:\\auto_download\\export.xlsx
+#    copy file    C:\\auto_download\\${file_export}     C:\\auto_download\\export.xlsx
     set test variable    ${file_name}    ${file_export}
     [Return]    ${file_name}
 
