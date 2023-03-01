@@ -1,6 +1,6 @@
 *** Variables ***
 ${browser}                  headlesschrome
-${web_url}                  https://xteamtestauto01.kiotviet.vn/man/#/
+${web_url}                  https://testz3.kiotviet.vn/man/#/
 ${retry}                    5
 ${retry_interval}           25s
 ${timeout}                  30
@@ -57,16 +57,16 @@ ${tiktok_api_shop_id}       7494530586889194270
 
 #Api
 ${XTEAM_TOOL_URL}           https://xteam-internal-tools.kiotonline.com
-${API_URL}                  https://xteamtestauto01.kiotviet.vn/api     #https://api-man.kiotviet.vn/api
+${API_URL}                  https://testz3.kiotviet.vn/api     #https://api-man.kiotviet.vn/api
 ${CHANNEL_API}              https://omni.kiotapi.com
 ${CHANNEL_API_v2}           https://omni.kiotapi.com
-${BRANCH_ID}                1306000
+${BRANCH_ID}                255127
 ${LATESTBRANCH}             LatestBranch_1139555_1310980
-${URL}                      https://xteamtestauto01.kiotviet.vn
+${URL}                      https://testz3.kiotviet.vn
 ${USER_ADMIN}               admin
 ${USER_ND}                  admin
 ${USER_PASSWORD}            123
-${RETAILER_NAME}            xteamtestauto01
+${RETAILER_NAME}            testz3
 ${SALE_API_URL}             https://api-sale2.kiotviet.vn/api
 ${PROMO_API}                https://kvpos.com:3209/api
 ${WARRANTY_API}             https://kvpos.com:53310/api
@@ -81,7 +81,7 @@ ${endpoint_kvpos_oders}     https://kol.kiotonline.com
 ${endpoint_messenger_fb}    https://graph.facebook.com
 
 #Mobile
-${Retailer}                 xteamtestauto01
+${Retailer}                 testz3
 ${retailer_id}              1139555
 ${API_URL_MOBILE}           https://mobile.kiotapi.com
 ${URL_register}             https://internal-api.citigo.com.vn
