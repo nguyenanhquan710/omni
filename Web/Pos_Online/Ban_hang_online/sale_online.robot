@@ -146,7 +146,7 @@ Kiểm tra nội dung tin nhắn gửi tới messenger
     @{windows}                          get window handles
     switch window                       ${windows}[1]
     click element                       ${icon_messenger}
-    wait until element is visible       (//div[@data-testid='mw_message_list']//div[@role='row'])[last()]//div[text()='${tin_nhan_reply}']
+    wait until element is visible       //div[text()='${tin_nhan_reply}']
     switch window                       ${windows}[0]
 
 Đăng bài viết mới
