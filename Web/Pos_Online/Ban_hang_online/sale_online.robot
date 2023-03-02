@@ -5,15 +5,16 @@ Resource        ../../../Common/Lib/common_web_keywords.robot
 *** Keywords ***
 Đăng nhập Facebook Pos
     [Arguments]    ${email}     ${pass}
-    go to   ${url_sale_online}
+    go to       ${url_sale_online}
     wait element and click                  ${button_dang_nhap_fb}
     wait element and input text             ${input_email_fb}       ${email}
     input text                              ${input_password_fb}    ${pass}
     click element                           ${button_login_fb}
-    wait until keyword succeeds             3x   10s     wait element and click     ${button_tiep_tuc_duoi_tk_fb}
+    run keyword and ignore error            wait element and click      ${button_close_popup_quangcao_fb}       10s
+#    wait until keyword succeeds             3x   10s     wait element and click     ${button_tiep_tuc_duoi_tk_fb}
+#    run keyword and ignore error            wait element and click    ${popup_quangcao_fb}
     wait until element is visible           ${view_chatbox}
     wait until element is not visible       ${icon_loading}         15s
-    run keyword and ignore error            wait element and click    ${button_tat_qc_fbpos}
 
 Thêm kết nối facebook
     [Arguments]    ${email}     ${pass}
@@ -318,3 +319,4 @@ ${menu_quan_ly_don_hang}                //span[text()='Quản lý đơn hàng']
 ${label_gop_page}                       //div[@class="show-fanpage-merged"]/span[text()='2 Fanpage']
 ${label_ten_fanpage}                    //div[@class="info-fanpage-container"]
 ${menu_binh_luan}                       //i[@class='fas fa-comment-alt-dots']
+${button_close_popup_quangcao_fb}       //span[@aria-hidden="true"]
