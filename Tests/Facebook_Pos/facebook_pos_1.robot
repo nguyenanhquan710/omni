@@ -9,8 +9,8 @@ Resource           ../../Api/Pos_Online/api_facebook_pos.robot
 Library            DateTime
 
 Suite Setup        Get BearerToken as suite variable    admin
-#Test Teardown      Close browser
-#Suite Teardown     Close all browsers
+Test Teardown      Close browser
+Suite Teardown     Close all browsers
 
 *** Variables ***
 ${email_fb}         an.nt1@citigo.com.vn
@@ -35,7 +35,7 @@ Check bình luận mới
     Mở facebook messenger trên tab khác
     Bình luận vào page
     Chuyển về màn hình hội thoại của page đang nhắn tin           ${page_fb_1}
-    Kiểm tra bình luận mới                          ${binh_luan}
+    Chờ đến khi hiển thị bình luận mới                          ${binh_luan}
 
 Check chi tiết tin nhắn
     [Tags]    KOL-8440      fb-pos

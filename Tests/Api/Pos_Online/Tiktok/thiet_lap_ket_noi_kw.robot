@@ -16,13 +16,13 @@ ${gia_sp_kv}                                  1000
 @{list_sku_san_pham_02}                       14301POSnoStockSKU
 #case liên kết 1-n
 ${ten_san_pham_tren_san_1}                    Dao rọc giấy tiện lợi văn phòng - Default
-${ma_SKU_san_pham_tren_san_1}                 ZINZIN03
+${ma_SKU_san_pham_tren_san_1}                 S232243360167
 ${sp_lo_date_kv}                              sp lô date tiktok
 ${ma_sp_lo_date_kv}                           SP9555561144
-@{sp_lo_date_san}                             SP9555557633
+@{sp_lo_date_san}                             S237744212438
 ${sp_imei_kv}                                 sp imei tiktok
 ${ma_sp_emei_kv}                              SP9555561146
-@{sp_emei_san}                                sadasd
+@{sp_emei_san}                                S231805871500
 
 *** Keywords ***
 Check liên kết 1 - N giữa SP sàn và KV

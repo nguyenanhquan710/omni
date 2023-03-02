@@ -115,10 +115,10 @@ Bật/Tắt đồng bộ đơn hàng tiktok posonline
 API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok Pos
     [Documentation]    ADD mapping hàng hóa tại danh sách hàng liên kết
     [Arguments]         ${input_tiktok}     ${ma_Sku_sp_san}     ${ma_hh_KV}     ${ItemId_1}=no
-    ${get_item_id}     ${get_map_id}     Get map id, item id in Tiktok by product code thr API     ${input_tiktok}    ${ma_Sku_sp_san}
     ${get_channel_id}   Get tiktok channel id thr API                     ${input_tiktok}
     ${response}         API GET thông tin hàng hóa trên sàn tiktok        ${input_tiktok}     ${ma_Sku_sp_san}
-    ${ten_sp_tren_san}    get value from json      ${response.json()}    $..Data[?(@.ItemSku=='${ma_Sku_sp_san}')].ItemName
+    ${ten_sp_tren_san}    get value from json      ${response.json()}    $..Data[?(@.ItemSku=='${ma_Sku_sp_san}')].Id
+    ${get_map_id}    get value from json      ${response.json()}    $..Data[?(@.ItemSku=='${ma_Sku_sp_san}')].ItemName
     ${ItemId}       get value from json            ${response.json()}    $..Data[?(@.ItemSku=='${ma_Sku_sp_san}')].ItemId
     ${ten_sp_tren_san}    set variable             ${ten_sp_tren_san}[0]
     ${ItemId_2}      set variable if     ${ItemId}    ${ItemId}[0]     0
