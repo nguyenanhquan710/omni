@@ -266,6 +266,7 @@ Chọn bảng giá để xuất file
 Popup Xử lý thiết lập, Import, xuất file, thanh toán
     wait until element is not visible      ${loading_import_export}     30s
     ${text}     get text    ${content_import_export}
+    wait element and click    ${button_tai_xuong}
     [Return]    ${text}
 
 Click đóng popup xuất file hàng hoá mẫu Shopee
@@ -383,3 +384,4 @@ ${button_select_bang_gia_xuat_file_mau}     //label[.='Bảng giá']/following-s
 ${input_tim_kiem_bang_gia_xuat_file}        //div[@class="k-animation-container"]//input
 ${button_xac_nhan_xuat_file}            //a[.="Xác nhận"]
 ${option_mau_file_shopee}               //label[text()='Mẫu file Shopee']
+${button_tai_xuong}                     //a[text()='Nhấn vào đây để tải xuống']
