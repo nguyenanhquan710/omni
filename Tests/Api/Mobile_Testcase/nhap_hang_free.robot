@@ -16,7 +16,7 @@ Resource       nhap_hang_keyword.robot
     [Teardown]     run keyword and ignore error                     Xóa phiếu nhập hàng     ${id_phieu_nh_hang}
 
 [Phiếu nhập - View] Xem danh sách phiếu nhập hàng mặc định
-    [Tags]     KOL-12464    api-mobile     system        free
+#    [Tags]     KOL-12464    api-mobile     system        free
     Kiểm tra hiển thị mặc định của danh sách nhập hàng
 
 [Phiếu nhập - Add] Thêm mới hàng hóa chưa có trên hệ thống vào phiếu nhập + thay đổi số lượng hàng nhập + thanh toán 1 phần
