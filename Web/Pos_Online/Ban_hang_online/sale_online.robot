@@ -86,13 +86,9 @@ Kiểm tra tin nhắn mới
     [Arguments]    ${tin_nhan}
     wait until element is visible       //span[@class='conversation-description' and text()='${tin_nhan}']     15s
 
-Chờ đến khi hiển thị bình luận mới
-    [Arguments]    ${binh_luan}
-    wait until keyword succeeds       ${retry}x     ${retry_interval}      Kiểm tra bình luận mới     ${binh_luan}
-
 Kiểm tra bình luận mới
     [Arguments]    ${binh_luan}
-    wait until element is visible       //span[@class='conversation-description' and text()='${binh_luan}']     1s
+    wait until element is visible       //span[@class='conversation-description' and text()='${binh_luan}']     60s
 
 Kiểm tra chi tiết tin nhắn
     [Arguments]    ${tin_nhan}

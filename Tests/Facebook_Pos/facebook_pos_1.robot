@@ -35,7 +35,7 @@ Check bình luận mới
     Mở facebook messenger trên tab khác
     Bình luận vào page
     Chuyển về màn hình hội thoại của page đang nhắn tin           ${page_fb_1}
-    Chờ đến khi hiển thị bình luận mới                          ${binh_luan}
+    Kiểm tra bình luận mới                          ${binh_luan}
 
 Check chi tiết tin nhắn
     [Tags]    KOL-8440      fb-pos
