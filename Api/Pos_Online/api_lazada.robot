@@ -377,7 +377,7 @@ Click 'chỉ hoàn tiền' đơn hàng lazada
 
 Đăng bán sản phẩm lên sàn Lazada với hàng phân loại
     [Arguments]     ${item_sku}     ${item_name}    ${description}   ${list_option}   ${list_gia}    ${list_ton}     ${category_id}=4680     ${weight}=0.1    ${height}=10    ${length}=10   ${width}=10
-    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json
     ${count}            get length      ${list_gia}
     ${variant_model}    set variable    ${EMPTY}
     FOR    ${index}     IN RANGE     ${count}
