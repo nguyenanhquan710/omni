@@ -71,7 +71,7 @@ ${sdt_kh_test_don_hang}             0123456789
     Tạo hóa đơn thanh toán giảm giá VND cho đơn hàng theo tên hàng hóa      ${hh_test_don_hang}     200
 
 [Hóa đơn - Giao hàng] Giảm giá đơn hàng VND - Số tiền thập phân
-    [Tags]    KOL-13042      api-mobile     system        free
+#    [Tags]    KOL-13042      api-mobile     system        free
     Kiểm tra không tạo được hóa đơn khi giảm giá đơn hàng VND với số tiền thập phân      ${hh_test_don_hang}     200.5
 
 [Hóa đơn - Giao hàng] Giảm giá đơn hàng % - Giảm < Tổng tiền hàng

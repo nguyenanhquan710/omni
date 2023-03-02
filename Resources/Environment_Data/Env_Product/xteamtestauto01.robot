@@ -1,10 +1,11 @@
 *** Variables ***
-${browser}                  headlesschrome
+${browser}                  chrome
 ${web_url}                  https://xteamtestauto01.kiotviet.vn/man/#/
 ${retry}                    5
 ${retry_interval}           25s
 ${timeout}                  30
 ${max_retries}              3
+${fb_pos_web_url}           https://xteamtestauto01.kiotviet.vn
 
 #KV
 ${account}                  admin

@@ -9,8 +9,8 @@ Resource           ../../Api/Pos_Online/api_facebook_pos.robot
 Library            DateTime
 
 Suite Setup        Get BearerToken as suite variable    admin
-#Test Teardown      Close browser
-#Suite Teardown     Close all browsers
+Test Teardown      Close browser
+Suite Teardown     Close all browsers
 
 *** Variables ***
 ${email_fb}         an.nt1@citigo.com.vn

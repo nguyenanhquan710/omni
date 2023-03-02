@@ -112,6 +112,7 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
 
 [Tiki] Kiểm tra đồng bộ giá khi update giá tại "Thiết lập giá"
     [Tags]   KOL-10294   tiki    system    live      dev   api    price
+    Kiểm tra bảng giá đã được tạo                           AutoPricebook
     Lấy id bảng giá                                         AutoPricebook
     Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sku_tiki}
     Lấy id hàng hóa trên KV                                 ${ma_sp_kv}

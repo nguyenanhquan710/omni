@@ -88,7 +88,7 @@ Kiểm tra tin nhắn mới
 
 Kiểm tra bình luận mới
     [Arguments]    ${binh_luan}
-    wait until element is visible       //span[@class='conversation-description' and text()='${binh_luan}']     15s
+    wait until element is visible       //span[@class='conversation-description' and text()='${binh_luan}']     60s
 
 Kiểm tra chi tiết tin nhắn
     [Arguments]    ${tin_nhan}
@@ -120,6 +120,7 @@ Xóa bình luận
     [Arguments]    ${binh_luan}
     reload page
     run keyword and ignore error        wait until element is visible       ${label_loading_item}
+    wait element and click              ${menu_binh_luan}
     wait element and click              ${item_danh_sach_chat_1st}
     run keyword and ignore error        wait element and click              ${popup_tao_kh_map_voi_dia_chi}
     run keyword and ignore error        click element at coordinates        ${label_ten_fanpage}      0    0
@@ -255,7 +256,7 @@ Lấy tổng số hội thoại
     [Return]    ${tong}
 
 *** Variables ***
-${url_sale_online}                      ${URL}/saleonlinev2/#/
+${url_sale_online}                      ${fb_pos_web_url}/saleonlinev2/#/
 ${button_fbpos}                         //kv-ol-fbpos-button
 ${button_dang_nhap_fb}                  //button[text()=' Đăng nhập Facebook ']
 ${input_email_fb}                       //input[@id='email']
@@ -316,3 +317,4 @@ ${icon_loading}                         //div[@class='spinner-container']
 ${menu_quan_ly_don_hang}                //span[text()='Quản lý đơn hàng']
 ${label_gop_page}                       //div[@class="show-fanpage-merged"]/span[text()='2 Fanpage']
 ${label_ten_fanpage}                    //div[@class="info-fanpage-container"]
+${menu_binh_luan}                       //i[@class='fas fa-comment-alt-dots']

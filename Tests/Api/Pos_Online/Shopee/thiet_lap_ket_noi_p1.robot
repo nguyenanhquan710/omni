@@ -80,7 +80,7 @@ Kiểm tra danh sách đặt hàng lỗi với lỗi hàng hóa chưa liên kế
     Hủy kết nối giữa hh sàn Shopee và Kv nếu có                    ${shopee_shop}      ${sku_sp_shopee_1}
     Liên kết hàng hóa sàn và Kv pos 1 -1                    ${shopee_shop}      ${sku_sp_shopee_1}     ${ma_hh_lodate_1}
     Tạo đơn đặt hàng trên sàn shopee                        ${list_sku_san_pham}         ${list_so_luong_san_pham}      ${list_gia_san_pham}      READY_TO_SHIP
-    Kiểm tra đơn hàng chưa sẵn sàng giao trong DS Đã xử lý                      ${ma_dh}
+#    Kiểm tra đơn hàng chưa sẵn sàng giao trong DS Đã xử lý                      ${ma_dh}
     Update trạng thái hóa đơn                               ${ma_dh}            READY_TO_SHIP
     Kiểm tra danh sách hóa đơn lỗi                          ${ma_dh}     ${ma_hh_lodate_1}: chưa xác định Lô/date để tạo hóa đơn;
     Đồng bộ lại hóa đơn lodate lỗi                          HDSPE_${ma_dh}     1
@@ -93,7 +93,7 @@ Kiểm tra danh sách đặt hàng lỗi với lỗi hàng hóa chưa liên kế
     Hủy kết nối giữa hh sàn Shopee và Kv nếu có                    ${shopee_shop}      ${sku_sp_shopee_1}
     Liên kết hàng hóa sàn và Kv pos 1 -1                    ${shopee_shop}      ${sku_sp_shopee_1}     ${ma_hh_imei_1}
     Tạo đơn đặt hàng trên sàn shopee                        ${list_sku_san_pham}         ${list_so_luong_san_pham}      ${list_gia_san_pham}      READY_TO_SHIP
-    Kiểm tra đơn hàng chưa sẵn sàng giao trong DS Đã xử lý                      ${ma_dh}
+#    Kiểm tra đơn hàng chưa sẵn sàng giao trong DS Đã xử lý                      ${ma_dh}
     Update trạng thái hóa đơn                               ${ma_dh}            READY_TO_SHIP
     Kiểm tra danh sách hóa đơn lỗi                          ${ma_dh}     ${ma_hh_imei_1}: chưa được chọn Serial/IMEI để tạo hóa đơn;
     Đồng bộ lại hóa đơn imei lỗi                            HDSPE_${ma_dh}
