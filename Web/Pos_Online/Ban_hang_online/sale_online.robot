@@ -11,8 +11,8 @@ Resource        ../../../Common/Lib/common_web_keywords.robot
     input text                              ${input_password_fb}    ${pass}
     click element                           ${button_login_fb}
     run keyword and ignore error            wait element and click      ${button_close_popup_quangcao_fb}       10s
-#    wait until keyword succeeds             3x   10s     wait element and click     ${button_tiep_tuc_duoi_tk_fb}
-#    run keyword and ignore error            wait element and click    ${popup_quangcao_fb}
+    run keyword and ignore error            wait until keyword succeeds             3x   10s     wait element and click     ${button_tiep_tuc_duoi_tk_fb}
+    run keyword and ignore error            wait element and click    ${button_close_popup_quangcao_fb}
     wait until element is visible           ${view_chatbox}
     wait until element is not visible       ${icon_loading}         15s
 

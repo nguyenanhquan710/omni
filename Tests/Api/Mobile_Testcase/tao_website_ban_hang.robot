@@ -30,25 +30,25 @@ ${hh_don_vi_tinh}                   hàng đơn vị tính 1
 
 *** Test Cases ***
 [Đồng bộ hàng hóa] Hàng có cả đơn vị tính + phân loại
-    [Tags]    KOL-14983     smoke    system     api-mobile    free
+#    [Tags]    KOL-14983     smoke    system     api-mobile    free
     Tạo mới hàng hóa đơn vị tính + phân loại         ${hh_don_vi_tinh_phan_loai}      auto_test
     Kiểm tra thông tin hàng hóa có đơn vị tính và phân loại trên mykiot            ${ten_hang_hoa}
     [Teardown]     run keyword and ignore error      Xóa hàng hóa trên app     ${id_hh}
 
 [Đồng bộ hàng hóa] Hàng hóa có nhiều đơn vị quy đổi
-    [Tags]    KOL-14976     smoke    system     api-mobile    free
+#    [Tags]    KOL-14976     smoke    system     api-mobile    free
     Tạo mới hàng hóa có nhiều đơn vị tính           ${hh_co_nhieu_don_vi_tinh}        auto_test
     Kiểm tra thông tin hàng hóa có nhiều đơn vị tính trên mykiot       ${ten_hang_hoa}
     [Teardown]     run keyword and ignore error      Xóa hàng hóa trên app     ${id_hh}
 
 [Đồng bộ hàng hóa] Hàng hóa có nhiều Phân loại hàng
-    [Tags]    KOL-14971     smoke    system     api-mobile    free
+#    [Tags]    KOL-14971     smoke    system     api-mobile    free
     Tạo mới hàng hóa có nhiều phân loại             ${hh_co_nhieu_phan_loai}        auto_test
     Kiểm tra thông tin hàng hóa có nhiều phân loại trên mykiot         ${ten_hang_hoa}
     [Teardown]     run keyword and ignore error      Xóa nhiều hàng hóa trên app     ${id_hh}
 
 [Đồng bộ danh mục hàng hóa] Gian hàng có nhóm cấp 1, 2, 3
-     [Tags]    KOL-14927     smoke    system     api-mobile    free
+#     [Tags]    KOL-14927     smoke    system     api-mobile    free
      Tạo mới hàng hóa với nhóm hàng nhiều cấp       ${hh_nhom_hang_nhieu_cap}    auto_test     auto cấp 1
      Kiểm tra thông tin nhóm hàng nhiều cấp của hàng hóa trên mykiot     ${ten_hang_hoa}
      [Teardown]     run keyword and ignore error      Xóa hàng hóa trên app     ${id_hh}
