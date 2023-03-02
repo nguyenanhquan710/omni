@@ -1,5 +1,5 @@
 *** Variables ***
-${browser}                  headlesschrome
+${browser}                  chrome
 ${web_url}                  https://annt22.kiotonline.shop:9921/man/#
 ${retry}                    5
 ${retry_interval}           15s

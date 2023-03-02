@@ -25,16 +25,17 @@ Check tin nhắn mới
     Đăng nhập Facebook Pos                          ${email_fb}   ${pass_fb}
     Mở facebook messenger trên tab khác
     Nhắn tin vào page                               ${page_fb_1}
-    Kiểm tra tin nhắn mới                           ${tin_nhan}
+    Chuyển về màn hình hội thoại của page đang nhắn tin           ${page_fb_1}
+    Kiểm tra tin nhắn mới về                        ${tin_nhan}
 
 Check bình luận mới
     [Tags]    KOL-8439      fb-pos      fb-pos-smoke
     Đăng nhập quản lý trên Kiotviet                 ${web_url}    ${account}    ${password}
     Đăng nhập Facebook Pos                          ${email_fb}   ${pass_fb}
-    
-#    Mở facebook messenger trên tab khác
+    Mở facebook messenger trên tab khác
     Bình luận vào page
-#    Kiểm tra bình luận mới                          ${binh_luan}
+    Chuyển về màn hình hội thoại của page đang nhắn tin           ${page_fb_1}
+    Kiểm tra bình luận mới                          ${binh_luan}
 
 Check chi tiết tin nhắn
     [Tags]    KOL-8440      fb-pos
@@ -42,6 +43,7 @@ Check chi tiết tin nhắn
     Đăng nhập Facebook Pos                          ${email_fb}   ${pass_fb}
     Mở facebook messenger trên tab khác
     Nhắn tin vào page                               ${page_fb_1}
+    Chuyển về màn hình hội thoại của page đang nhắn tin           ${page_fb_1}
     Kiểm tra chi tiết tin nhắn                      ${tin_nhan}
 
 Chi tiết hội thoại bình luân
@@ -50,6 +52,7 @@ Chi tiết hội thoại bình luân
     Đăng nhập Facebook Pos                          ${email_fb}   ${pass_fb}
     Mở facebook messenger trên tab khác
     Bình luận vào page
+    Chuyển về màn hình hội thoại của page đang nhắn tin           ${page_fb_1}
     Kiểm tra chi tiết bình luận                     ${binh_luan}
 
 Check page trả lời tin nhắn
@@ -58,6 +61,7 @@ Check page trả lời tin nhắn
     Đăng nhập Facebook Pos                          ${email_fb}   ${pass_fb}
     Mở facebook messenger trên tab khác
     Nhắn tin vào page                               ${page_fb_1}
+    Chuyển về màn hình hội thoại của page đang nhắn tin           ${page_fb_1}
     Trả lời tin nhắn/bình luận từ facebook pos
     Kiểm tra chi tiết tin nhắn                      ${tin_nhan}
 
@@ -67,6 +71,7 @@ Check page trả lời bình luận
     Đăng nhập Facebook Pos                          ${email_fb}   ${pass_fb}
     Mở facebook messenger trên tab khác
     Bình luận vào page
+    Chuyển về màn hình hội thoại của page đang nhắn tin           ${page_fb_1}
     Trả lời tin nhắn/bình luận từ facebook pos
     Kiểm tra chi tiết bình luận                     ${binh_luan}
 
@@ -76,20 +81,23 @@ Check gửi tin nhắn từ bình luận
     Đăng nhập Facebook Pos                          ${email_fb}   ${pass_fb}
     Mở facebook messenger trên tab khác
     Bình luận vào page
+    Chuyển về màn hình hội thoại của page đang nhắn tin           ${page_fb_1}
     Chờ tin nhắn/bình luận cập nhật vào fb pos      ${binh_luan}
     Gửi tin nhắn từ bình luận facebook pos
     Kiểm tra nội dung tin nhắn gửi tới messenger
 
 Xóa bình luận
-    [Tags]    KOL-8445      fb-pos      fb-pos-smoke
+    [Tags]    KOL-8445      fb-pos
     Đăng nhập quản lý trên Kiotviet                 ${web_url}    ${account}    ${password}
     Đăng nhập Facebook Pos                          ${email_fb}   ${pass_fb}
     Mở facebook messenger trên tab khác
     Bình luận vào page
+    Chuyển về màn hình hội thoại của page đang nhắn tin           ${page_fb_1}
+    Chờ tin nhắn/bình luận cập nhật vào fb pos      ${binh_luan}
     Xóa bình luận                                   ${binh_luan}
 
 Check tin nhắn tự động khi có bình luận mới
-    [Tags]    KOL-8446      fb-pos      fb-pos-smoke
+    [Tags]    KOL-8446      fb-pos
     Đăng nhập quản lý trên Kiotviet                 ${web_url}    ${account}    ${password}
     Đăng nhập Facebook Pos                          ${email_fb}   ${pass_fb}
 
@@ -126,3 +134,24 @@ Kiểm tra hóa đơn tạo thành công
 Tạo hóa đơn từ đơn hàng vừa tạo
     ${ma_hd_kv}     Tạo hóa đơn từ đơn hàng     ${ma_dh_kv}
     set test variable    ${ma_hd_kv}    ${ma_hd_kv}
+
+Kiểm tra tin nhắn mới về
+    [Arguments]    ${tin_nhan}
+    FOR    ${i}    IN RANGE    ${retry}
+        wait element and click              ${hoi_thoai_dau_tien}
+        ${check}        run keyword and return status    wait until element is visible       //span[@class='only-text' and text()='${tin_nhan}']     15s
+        exit for loop if     ${check}
+        run keyword if      '${check}'=='False'    reload page
+        run keyword if      '${i}'=='5'    FAIL      không có tin nhắn
+    END
+
+Chuyển về màn hình hội thoại của page đang nhắn tin
+    [Arguments]    ${ten_page}
+    sleep   1s
+    wait element and click    ${button_dropdown_quan_ly_page}
+    Wait Element And Click    //span[@class='name-page' and text()='${ten_page}']
+    wait until element is visible    //div[@class='page-name']/span[text()='${ten_page}']
+
+*** Variables ***
+${hoi_thoai_dau_tien}               //div[@class='chat-list-item'][1]
+${button_dropdown_quan_ly_page}     //i[@class='far fa-angle-down']
