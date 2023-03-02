@@ -258,7 +258,6 @@ Lấy tổng số hội thoại
 
 *** Variables ***
 ${url_sale_online}                      ${fb_pos_web_url}/saleonlinev2/#/
-${popup_quangcao_fb}                       //span[@aria-hidden="true"]
 ${button_fbpos}                         //kv-ol-fbpos-button
 ${button_dang_nhap_fb}                  //button[text()=' Đăng nhập Facebook ']
 ${input_email_fb}                       //input[@id='email']
