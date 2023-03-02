@@ -87,7 +87,7 @@ Check gửi tin nhắn từ bình luận
     Kiểm tra nội dung tin nhắn gửi tới messenger
 
 Xóa bình luận
-    [Tags]    KOL-8445      fb-pos
+    [Tags]    KOL-8445      fb-pos      fb-pos-smoke
     Đăng nhập quản lý trên Kiotviet                 ${web_url}    ${account}    ${password}
     Đăng nhập Facebook Pos                          ${email_fb}   ${pass_fb}
     Mở facebook messenger trên tab khác
