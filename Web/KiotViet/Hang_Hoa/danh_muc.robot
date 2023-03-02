@@ -266,7 +266,7 @@ Chọn bảng giá để xuất file
 Popup Xử lý thiết lập, Import, xuất file, thanh toán
     wait until element is not visible      ${loading_import_export}     30s
     ${text}     get text    ${content_import_export}
-    wait element and click    ${button_tai_xuong}
+#    wait element and click    ${button_tai_xuong}
     [Return]    ${text}
 
 Click đóng popup xuất file hàng hoá mẫu Shopee
