@@ -5,7 +5,7 @@ ${retry}                    5
 ${retry_interval}           15s
 ${timeout}                  30
 ${max_retries}              3
-
+${fb_pos_web_url}           https://annt22.kiotonline.shop:9921
 #KV
 ${account}                  admin
 ${password}                 1
