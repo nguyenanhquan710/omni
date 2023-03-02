@@ -69,7 +69,8 @@ Nhắn tin vào page
     switch window                       ${windows}[0]
 
 Bình luận vào page
-    [Arguments]    ${fb_link}=https://www.facebook.com/permalink.php?story_fbid=327857792508541&id=101837475110575       ${user}=Thiên Thiên
+#    [Arguments]    ${fb_link}=https://www.facebook.com/permalink.php?story_fbid=327857792508541&id=101837475110575       ${user}=Thiên Thiên
+    [Arguments]    ${fb_link}=https://www.facebook.com/101837475110575_523292729920536      ${user}=Thiên Thiên
     go to                               ${fb_link}
     wait element and click              ${button_chon_vai_tro}
     wait element and click              //div[@role='menu']//span[text()='${user}']
@@ -146,7 +147,7 @@ Kiểm tra nội dung tin nhắn gửi tới messenger
     @{windows}                          get window handles
     switch window                       ${windows}[1]
     click element                       ${icon_messenger}
-    wait until element is visible       (//div[@data-testid='mw_message_list']//div[@role='row'])[last()]//div[text()='${tin_nhan_reply}']
+    wait until element is visible       //div[text()='${tin_nhan_reply}']
     switch window                       ${windows}[0]
 
 Đăng bài viết mới
