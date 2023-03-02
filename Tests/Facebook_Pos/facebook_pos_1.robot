@@ -147,6 +147,7 @@ Kiểm tra tin nhắn mới về
 
 Chuyển về màn hình hội thoại của page đang nhắn tin
     [Arguments]    ${ten_page}
+    run keyword and ignore error    wait element and click       ${button_close_popup_quangcao_fb}
     sleep   1s
     wait element and click    ${button_dropdown_quan_ly_page}
     Wait Element And Click    //span[@class='name-page' and text()='${ten_page}']
@@ -155,3 +156,4 @@ Chuyển về màn hình hội thoại của page đang nhắn tin
 *** Variables ***
 ${hoi_thoai_dau_tien}               //div[@class='chat-list-item'][1]
 ${button_dropdown_quan_ly_page}     //i[@class='far fa-angle-down']
+${button_close_popup_quangcao_fb}       //span[@aria-hidden="true"]
