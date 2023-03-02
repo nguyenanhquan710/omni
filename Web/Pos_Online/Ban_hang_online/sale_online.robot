@@ -69,7 +69,8 @@ Nhắn tin vào page
     switch window                       ${windows}[0]
 
 Bình luận vào page
-    [Arguments]    ${fb_link}=https://www.facebook.com/permalink.php?story_fbid=327857792508541&id=101837475110575       ${user}=Thiên Thiên
+#    [Arguments]    ${fb_link}=https://www.facebook.com/permalink.php?story_fbid=327857792508541&id=101837475110575       ${user}=Thiên Thiên
+    [Arguments]    ${fb_link}=https://www.facebook.com/101837475110575_523292729920536      ${user}=Thiên Thiên
     go to                               ${fb_link}
     wait element and click              ${button_chon_vai_tro}
     wait element and click              //div[@role='menu']//span[text()='${user}']
