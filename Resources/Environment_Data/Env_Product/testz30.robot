@@ -1,11 +1,11 @@
 *** Variables ***
 ${browser}                  chrome
-${web_url}                  https://xteamtestauto01.kiotviet.vn/man/#/
+${web_url}                  https://testz30.kiotviet.vn/man/#/
 ${retry}                    5
 ${retry_interval}           25s
 ${timeout}                  30
 ${max_retries}              3
-${fb_pos_web_url}           https://xteamtestauto01.kiotviet.vn
+${fb_pos_web_url}           https://testz30.kiotviet.vn
 
 #KV
 ${account}                  admin
@@ -76,14 +76,14 @@ ${API_REQUEST_URL}          https://api-man.kiotviet.vn/api
 
 ${fb_pos_bearertoken}       Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6IndYYSJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxMzEwOTgwLCJpYXQiOjE2Nzc2NTM3OTAsImV4cCI6MTY4MDA3Mjk5MCwicHJlZmVycmVkX3VzZXJuYW1lIjoiQWRtaW4iLCJyb2xlcyI6WyJVc2VyIl0sImt2dXNldGZhIjowLCJrdndhaXRvdHAiOjAsImt2c2VzIjoiZGZjMzhmMTMxZjI0NDljNWFjMmVhYjI0MGQwYWRkZjQiLCJrdnVpZCI6MTMxMDk4MCwia3Z1dHlwZSI6MCwia3Z1bGltaXQiOiJGYWxzZSIsImt2dWFkbWluIjoiVHJ1ZSIsImt2dWFjdCI6IlRydWUiLCJrdnVsaW1pdHRyYW5zIjoiRmFsc2UiLCJrdnVzaG93c3VtIjoiVHJ1ZSIsImt2YmlkIjoxMzA2MDAwLCJrdnJpbmRpZCI6OSwia3ZyY29kZSI6Inh0ZWFtdGVzdGF1dG8wMSIsImt2cmlkIjoxMTM5NTU1LCJrdnVyaWQiOjExMzk1NTUsImt2cmdpZCI6MzYsInBlcm1zIjoiIn0.T-HZxtUD3LihQhNMTE3uk9-amXUdFOZ95ZahFNQQY9Dqt5Jyj1JnXHMQB6c0irDqMmoCq9mOMUOwVsBy1IKOyseeR_ehIPZMK_vOl2-dm_-5lCKXphQY5TL-ph93vkYnm6DkLWeOPyFFvWeVnRIewIKRoubwifkXUZdFVd2QtYhu6zTxWlZgo5ObIfCIN0YJX7bcWYAJXI9x08l47LxcirMuV7Tf4V2gvugIi8DB2J2g4hGFPZqOv-kCF4XTDgGcCnB67lttmgrsjTySBZZN1M1NsueK42t5s6TVxKc9A1UYbCBxUGQdPS8bEkn3C60TTrtZP5WTNL5ssuBrEDvYzg
 ${fb_extended_token}        EAAGINEDhQzIBAIQGcWpy4b6ZB4Dmay3tZAhlupJNCUu7hZCMVHO3qLGfvF3SYFbQdZBWyOTaKDWsR7MmiNtNiNQHLfQGMpk68y2RxRM4NRZBZCAHx0l03B49Qujznd4cqg41LeR8UKjhRZBr0jZCyrk6t2WoUXOr0WTbFNGLDufXG0pnwyZAv1Ub0iMSFXzDGgxz4o489BT0lpm8Bo4HjgZCqecyq8PBTgr6GMtCOFCfGb9QZDZD
-${fb_pos_retailer_id}       1139555
+${fb_pos_retailer_id}       883750
 ${fb_pos_api_endpoint}      https://fbc.kiotapi.com
 ${endpoint_kvpos_oders}     https://kol.kiotonline.com
 ${endpoint_messenger_fb}    https://graph.facebook.com
 
 #Mobile
-${Retailer}                 xteamtestauto01
-${retailer_id}              1139555
+${Retailer}                 testz30
+${retailer_id}              883750
 ${API_URL_MOBILE}           https://mobile.kiotapi.com
 ${URL_register}             https://internal-api.citigo.com.vn
 
