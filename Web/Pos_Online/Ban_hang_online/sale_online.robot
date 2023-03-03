@@ -11,7 +11,7 @@ Resource        ../../../Common/Lib/common_web_keywords.robot
     input text                              ${input_password_fb}    ${pass}
     click element                           ${button_login_fb}
     run keyword and ignore error            wait element and click      ${button_close_popup_quangcao_fb}       10s
-    run keyword and ignore error            wait until keyword succeeds             3x   10s     wait element and click     ${button_tiep_tuc_duoi_tk_fb}
+    run keyword and ignore error            wait element and click     ${button_tiep_tuc_duoi_tk_fb}
     run keyword and ignore error            wait element and click    ${button_close_popup_quangcao_fb}
     wait until element is visible           ${view_chatbox}
     wait until element is not visible       ${icon_loading}         15s
@@ -71,7 +71,7 @@ Nhắn tin vào page
 
 Bình luận vào page
 #    [Arguments]    ${fb_link}=https://www.facebook.com/permalink.php?story_fbid=327857792508541&id=101837475110575       ${user}=Thiên Thiên
-    [Arguments]    ${fb_link}=https://www.facebook.com/101837475110575_523292729920536      ${user}=Thiên Thiên
+    [Arguments]    ${fb_link}=https://www.facebook.com/101837475110575_523292729920536      ${user}=Thùy Minh
     go to                               ${fb_link}
     wait element and click              ${button_chon_vai_tro}
     wait element and click              //div[@role='menu']//span[text()='${user}']
@@ -134,6 +134,7 @@ Chờ tin nhắn/bình luận cập nhật vào fb pos
     wait until element is visible       //div[@class='conversation-info-chat']/span[text()='${text}']   30s
 
 Gửi tin nhắn từ bình luận facebook pos
+    wait element and click              ${menu_binh_luan}
     wait element and click              ${item_danh_sach_chat_1st}
     run keyword and ignore error        wait element and click              ${popup_tao_kh_map_voi_dia_chi}
     run keyword and ignore error        click element at coordinates        ${label_ten_fanpage}      0    0
