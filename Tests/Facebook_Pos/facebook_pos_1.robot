@@ -13,8 +13,10 @@ Test Teardown      Close browser
 Suite Teardown     Close all browsers
 
 *** Variables ***
-${email_fb}         an.nt1@citigo.com.vn
-${pass_fb}          kiotonline@987654321
+#${email_fb}         an.nt1@citigo.com.vn
+#${pass_fb}          kiotonline@987654321
+${email_fb}         minhthuy16032017@gmail.com
+${pass_fb}          KiotOnline@1234567
 ${page_fb_1}        Page này Hồng tạo để đi comment dạo
 ${page_fb_2}        U là trời.
 
@@ -79,6 +81,8 @@ Check gửi tin nhắn từ bình luận
     [Tags]    KOL-8444      fb-pos      fb-pos-smoke
     Đăng nhập quản lý trên Kiotviet                 ${web_url}    ${account}    ${password}
     Đăng nhập Facebook Pos                          ${email_fb}   ${pass_fb}
+    Lấy thông tin cấu hình thiết lập quản lý facebook             ${page_fb_1}
+    Bật/Tắt tự động trả lời khi có bình luận mới trên bài viết    ${page_fb_1}  false
     Mở facebook messenger trên tab khác
     Bình luận vào page
     Chuyển về màn hình hội thoại của page đang nhắn tin           ${page_fb_1}
