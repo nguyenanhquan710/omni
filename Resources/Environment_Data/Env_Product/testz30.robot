@@ -58,16 +58,16 @@ ${tiktok_api_shop_id}       7494530586889194270
 
 #Api
 ${XTEAM_TOOL_URL}           https://xteam-internal-tools.kiotonline.com
-${API_URL}                  https://xteamtestauto01.kiotviet.vn/api     #https://api-man.kiotviet.vn/api
+${API_URL}                  https://testz30.kiotviet.vn/api     #https://api-man.kiotviet.vn/api
 ${CHANNEL_API}              https://omni.kiotapi.com
 ${CHANNEL_API_v2}           https://omni.kiotapi.com
-${BRANCH_ID}                1306000
+${BRANCH_ID}                5343
 ${LATESTBRANCH}             LatestBranch_1139555_1310980
-${URL}                      https://xteamtestauto01.kiotviet.vn
+${URL}                      https://testz30.kiotviet.vn
 ${USER_ADMIN}               admin
 ${USER_ND}                  admin
 ${USER_PASSWORD}            123
-${RETAILER_NAME}            xteamtestauto01
+${RETAILER_NAME}            testz30
 ${SALE_API_URL}             https://api-sale2.kiotviet.vn/api
 ${PROMO_API}                https://kvpos.com:3209/api
 ${WARRANTY_API}             https://kvpos.com:53310/api
