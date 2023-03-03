@@ -83,7 +83,7 @@ ${endpoint_messenger_fb}    https://graph.facebook.com
 
 #Mobile
 ${Retailer}                 testz5
-${retailer_id}              1139555
+${retailer_id}              164731
 ${API_URL_MOBILE}           https://mobile.kiotapi.com
 ${URL_register}             https://internal-api.citigo.com.vn
 
