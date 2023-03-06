@@ -110,8 +110,8 @@ Kiểm tra page đã trả lời bình luận
     [Arguments]    ${binh_luan}
     @{windows}                          get window handles
     switch window                       ${windows}[1]
-    reload page
     FOR    ${i}    IN RANGE     ${retry}
+        reload page
         ${check}    run keyword and return status      wait until element is visible     //div[text()='${binh_luan}']    10s
         exit for loop if     ${check}
     END
