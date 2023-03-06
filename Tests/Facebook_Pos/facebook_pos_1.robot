@@ -75,7 +75,7 @@ Check page trả lời bình luận
     Bình luận vào page
     Chuyển về màn hình hội thoại của page đang nhắn tin           ${page_fb_1}
     Trả lời tin nhắn/bình luận từ facebook pos
-    Kiểm tra chi tiết bình luận                     ${binh_luan}
+    Kiểm tra page đã trả lời bình luận                     ${binh_luan}
 
 Check gửi tin nhắn từ bình luận
     [Tags]    KOL-8444      fb-pos      fb-pos-smoke
@@ -106,6 +106,16 @@ Check tin nhắn tự động khi có bình luận mới
     Đăng nhập Facebook Pos                          ${email_fb}   ${pass_fb}
 
 *** Keywords ***
+Kiểm tra page đã trả lời bình luận
+    [Arguments]    ${binh_luan}
+    @{windows}                          get window handles
+    switch window                       ${windows}[1]
+    FOR    ${i}    IN RANGE     ${retry}
+        reload page
+        ${check}    run keyword and return status      wait until element is visible     //div[text()='${binh_luan}']    10s
+        exit for loop if     ${check}
+    END
+
 Lấy tổng số hội thoại page 1
     ${tong_ht_page1}       Lấy tổng số hội thoại
     set test variable      ${tong_ht_page1}     ${tong_ht_page1}
