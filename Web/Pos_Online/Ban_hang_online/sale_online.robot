@@ -93,8 +93,9 @@ Kiểm tra bình luận mới
 
 Kiểm tra chi tiết tin nhắn
     [Arguments]    ${tin_nhan}
-    wait until element is visible       //span[@class='conversation-description' and contains(text(),'${tin_nhan}')]     15s
-    wait element and click              //span[@class='conversation-description' and contains(text(),'${tin_nhan}')]
+    wait element and click              ${item_danh_sach_chat_1st}
+#    wait until element is visible       //span[@class='conversation-description' and contains(text(),'${tin_nhan}')]     15s
+#    wait element and click              //span[@class='conversation-description' and contains(text(),'${tin_nhan}')]
     wait until element is visible       //div[@class='message-box']//span[text()='${tin_nhan}']
 
 Kiểm tra chi tiết bình luận
