@@ -1431,6 +1431,7 @@ Lấy thông tin đơn đặt hàng
     ${response}=     get Request    API    ${path}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
+    ${purchase_date}      get value from json      ${response.json()}       $.PurchaseDate
     [Return]      ${response}
 
 Kiểm tra đơn hàng ở tab đã hủy

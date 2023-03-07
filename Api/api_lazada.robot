@@ -230,6 +230,20 @@ Tạo đơn đặt hàng Lazada qua API
     ...    ma_dh_lazada=${order_number}
     [Return]    ${info}
 
+Tạo event time cho đơn hàng lazada qua API
+    [Arguments]      ${ma_dh}
+    ${event_time}     get timestamp
+    ${event_time}      set variable       ${event_time}000
+    ${data_str}      set variable     {"OrderId":${ma_dh},"Result":"{\\"not_success\\":false,\\"success\\":true,\\"module\\":[{\\"package_detail_info_list\\":[{\\"ofc_package_id\\":\\"FP013311354810608\\",\\"tracking_number\\":\\"LMP0170330636VNA\\",\\"logistic_detail_info_list\\":[{\\"status_code\\":\\"1200\\",\\"proof_images\\":[],\\"detail_type\\":\\"ready_to\\",\\"receive_time\\":0,\\"description\\":\\"Kiệnhàngcủabạnđãhoàntấtđónggóivàsẵnsàngbàngiaochođơnvịvậnchuyển\\",\\"title\\":\\"Hoàntấtđónggói\\",\\"event_time\\":${event_time}}]}]}],\\"error_code\\":{},\\"repeated\\":false,\\"retry\\":false}"}
+    Log    ${data_str}
+    ${headers}    Create Dictionary    Content-Type=application/json
+    Create Session    lolo      ${endpoint_lazada_tool}        verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    Post Request    lolo    /order/createUpdateOrderTrace    data=${data_str}    headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.text}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200
+
 Create order Lazada
     [Arguments]     ${list_sku}   ${ten_kh}   ${sdt}    ${dia_chi}   ${khu_vuc}    ${phuong_xa}
     ${order_number}     Generate Random String      5     [NUMBERS]
