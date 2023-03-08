@@ -63,7 +63,8 @@ Nhắn tin vào page
     click element                       //div[@role="gridcell"]//span[text()="${ten_page}"]
     ${random_str}                       generate random string      5     [LETTERS]
     set test variable                   ${tin_nhan}                 ${random_str}
-    sleep   1s
+    sleep   5s
+    wait until element is visible       ${input_nhap_tin_nhan}
     input text                          ${input_nhap_tin_nhan}      ${random_str}
     wait element and click              ${button_gui_tin_nhan}
     @{windows}                          get window handles
@@ -93,8 +94,9 @@ Kiểm tra bình luận mới
 
 Kiểm tra chi tiết tin nhắn
     [Arguments]    ${tin_nhan}
-    wait until element is visible       //span[@class='conversation-description' and contains(text(),'${tin_nhan}')]     15s
-    wait element and click              //span[@class='conversation-description' and contains(text(),'${tin_nhan}')]
+    wait element and click              ${item_danh_sach_chat_1st}
+#    wait until element is visible       //span[@class='conversation-description' and contains(text(),'${tin_nhan}')]     15s
+#    wait element and click              //span[@class='conversation-description' and contains(text(),'${tin_nhan}')]
     wait until element is visible       //div[@class='message-box']//span[text()='${tin_nhan}']
 
 Kiểm tra chi tiết bình luận

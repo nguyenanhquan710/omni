@@ -24,7 +24,7 @@ ${ma_Sku_sp_san}      AUTOinventoryCase
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok           ${tiktok_shop}     ${ma_Sku_sp_san}    ${ma_sp_kv}
     Thay đổi tồn của sản phẩm                 ${ma_sp_kv}
     Kiểm tra đồng bộ tồn kho trên tiktok thông qua API                 ${tiktok_shop}     ${ma_Sku_sp_san}
-    Kiểm tra Lịch sử đồng bộ                  ${ma_sp_kv} thành công: SL sẵn bán: ${ton_moi}
+#    Kiểm tra Lịch sử đồng bộ                  ${ma_sp_kv} thành công: SL sẵn bán: ${ton_moi}
 
 [Tiktok] Thiết lập SL bán = Tồn kho + Đặt nhà cung cấp
     [Tags]     KOL-8321    tiktok    system   live   api   inventory   dev

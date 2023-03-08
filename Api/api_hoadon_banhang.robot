@@ -34,6 +34,11 @@ ${endpoint_invoice_omni}      /omnichannel/getChannelInvoiceSyncError?kvuniquepa
 ${endpoint_list_invoice}      /invoices/list?format=json&Includes=BranchName&Includes=Branch&Includes=DeliveryInfoes&Includes=DeliveryPackages&Includes=Customer&Includes=Payments&Includes=SoldBy&Includes=User&Includes=InvoiceOrderSurcharges&Includes=Order&ForSummaryRow=true&Includes=SaleChannel&Includes=Returns&Includes=InvoiceMedicine&Includes=PriceBook&UsingTotalApi=true&UsingStoreProcedure=false
 ${endpoint_hd_sreach}    /Orders?format=json&Includes=Branch&Includes=Customer&Includes=Payments&Includes=Seller&Includes=User&Includes=InvoiceOrderSurcharges&Includes=DeliveryInfoes&Includes=DeliveryPackages&ForSummaryRow=true&ForManageScreen=true&Includes=SaleChannel&Includes=Invoices&Includes=OrderPromotions&Includes=InvoiceWarranties&%24inlinecount=allpages&CodeKey={}&DescriptionKey=&DescriptionProductKey=&ProductCodeKey=&ProductNameKey=&CustomerKey=&UserNameKey=&UserNameCreatedKey=&InvoiceCode=&DeliveryCode=&ExpectedDeliveryFilterType=alltime&ListStatus=%5B1%2C5%2C2%2C3%5D&%24top=15&%24filter=(BranchId+eq+${BRANCH_ID}+and+PurchaseDate+eq+%27month%27+and+PurchaseDate+eq+%27month%27)
 *** Keywords ***
+Kiểm tra thông tin hóa đơn sau khi tắt thông tin KH
+    [Arguments]     ${ma_hd}     @{check_msg}
+    ${res}     Lấy thông tin hóa đơn       ${ma_hd}
+    should not contains     ${res.text}    @{check_msg}
+
 Click Thanh toán với đối tác giao hàng cho hóa đơn shopee
     [Arguments]    ${ma_dh}     ${cod_price}=none    #mã hóa đơn không có HDSPE ví dụ: KOL1666003300884    cod_price = số tiền khách đã trả
     ${id_hd}    get invoice id      ${ma_dh}

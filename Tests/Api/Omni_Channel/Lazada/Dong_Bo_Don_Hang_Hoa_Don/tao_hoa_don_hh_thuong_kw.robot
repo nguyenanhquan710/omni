@@ -12,6 +12,44 @@ Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 @{list_don_gia_san_pham}                            90000
 
 *** Keywords ***
+Kiểm tra thông tin hóa đơn
+    [Documentation]     Keyword đi kèm tạo đơn đặt hàng, phải tạo các biến kiểm tra cho toàn TC trước khi sử dụng key
+    [Arguments]     ${ma_hoa_don}
+    ${resp}    Lấy thông tin hóa đơn    ${ma_hoa_don}
+    #check thông tin kh
+    should be equal as strings      ${resp.json()['Customer']['Name']}                              ${ten_kh}
+    should be equal as strings      ${resp.json()['Customer']['ContactNumber']}                     ${dien_thoai}
+    should be equal as strings      ${resp.json()['Customer']['Address']}                           ${dia_chi}_${phuong_xa}
+    # check OrderDetails
+    should be equal as strings      ${resp.json()['InvoiceDetails'][0]['Quantity']}                      ${list_so_luong_san_pham}[0]
+    should be equal as numbers      ${resp.json()['InvoiceDetails'][0]['Price']}                         ${list_gia_san_pham}[0]
+    should be equal as strings      ${resp.json()['InvoiceDetails'][0]['ProductCode']}                   ${ma_hh_KV}
+    should be equal as strings      ${resp.json()['InvoiceDetails'][0]['ProductName']}                   ${ten_hh_KV}
+    ${SubTotal}    evaluate         ${list_gia_san_pham}[0]*${list_so_luong_san_pham}[0]
+    should be equal as numbers      ${resp.json()['InvoiceDetails'][0]['SubTotal']}                         ${SubTotal}
+    #check DeliveryDetail
+    should be equal as strings      ${resp.json()['InvoiceDelivery']['Receiver']}                    ${ten_kh}
+    should be equal as strings      ${resp.json()['InvoiceDelivery']['Address']}                     ${dia_chi}_${phuong_xa}
+    should be equal as strings      ${resp.json()['InvoiceDelivery']['ContactNumber']}               ${dien_thoai}
+
+Kiểm tra thông tin đơn hàng
+    [Documentation]     Keyword đi kèm tạo đơn đặt hàng, phải tạo các biến kiểm tra cho toàn TC trước khi sử dụng key
+    [Arguments]     ${ma_dh}
+    ${resp}    Lấy thông tin đơn đặt hàng    ${ma_dh}
+    #check thông tin kh
+    should be equal as strings      ${resp.json()['Customer']['Name']}                              ${ten_kh}
+    should be equal as strings      ${resp.json()['Customer']['ContactNumber']}                     ${dien_thoai}
+    should be equal as strings      ${resp.json()['Customer']['Address']}                           ${dia_chi}_${phuong_xa}
+    # check OrderDetails
+    should be equal as strings      ${resp.json()['OrderDetails'][0]['Quantity']}                      ${list_so_luong_san_pham}[0]
+    should be equal as numbers      ${resp.json()['OrderDetails'][0]['Price']}                         ${list_gia_san_pham}[0]
+    should be equal as strings      ${resp.json()['OrderDetails'][0]['ProductCode']}                   ${ma_hh_KV}
+    should be equal as strings      ${resp.json()['OrderDetails'][0]['ProductName']}                   ${ten_hh_KV}
+    #check DeliveryDetail
+    should be equal as strings      ${resp.json()['DeliveryDetail']['Receiver']}                    ${ten_kh}
+    should be equal as strings      ${resp.json()['DeliveryDetail']['Address']}                     ${dia_chi}_${phuong_xa}
+    should be equal as strings      ${resp.json()['DeliveryDetail']['ContactNumber']}               ${dien_thoai}
+
 Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết
     [Documentation]     Cho phép check case trùng SKU và ko trùng SKU
     [Arguments]    ${sku_sp_san}    ${ma_hh_KV}
