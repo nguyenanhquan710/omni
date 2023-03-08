@@ -163,9 +163,14 @@ Chuyển về màn hình hội thoại của page đang nhắn tin
     [Arguments]    ${ten_page}
     run keyword and ignore error    wait element and click       ${button_close_popup_quangcao_fb}
     sleep   1s
-    wait element and click    ${button_dropdown_quan_ly_page}
-    Wait Element And Click    //span[@class='name-page' and text()='${ten_page}']
-    wait until element is visible    //div[@class='page-name']/span[text()='${ten_page}']
+    FOR    ${i}    IN RANGE    ${retry}
+        run keyword and ignore error      wait element and click    ${button_dropdown_quan_ly_page}
+        run keyword and ignore error      Wait Element And Click    //span[@class='name-page' and text()='${ten_page}']
+        ${check}    run keyword and return status      wait until element is visible    //div[@class='page-name']/span[text()='${ten_page}']
+        exit for loop if     ${check}
+        run keyword if      '${check}'=='False'    reload page
+        run keyword if      '${i}'=='5'    FAIL      không chuyển được về màn hình hội thoại của page đang nhắn tin
+    END
 
 *** Variables ***
 ${hoi_thoai_dau_tien}               //div[@class='chat-list-item'][1]
