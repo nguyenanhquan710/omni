@@ -36,7 +36,7 @@ ${hh_don_vi_tinh}                   hàng đơn vị tính 1
     [Teardown]     run keyword and ignore error      Xóa hàng hóa trên app     ${id_hh}
 
 [Đồng bộ hàng hóa] Hàng hóa có nhiều đơn vị quy đổi
-#    [Tags]    KOL-14976     smoke    system     api-mobile    free
+    [Tags]    KOL-14976     smoke    system     api-mobile    free
     Tạo mới hàng hóa có nhiều đơn vị tính           ${hh_co_nhieu_don_vi_tinh}        auto_test
     Kiểm tra thông tin hàng hóa có nhiều đơn vị tính trên mykiot       ${ten_hang_hoa}
     [Teardown]     run keyword and ignore error      Xóa hàng hóa trên app     ${id_hh}

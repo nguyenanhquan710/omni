@@ -93,8 +93,9 @@ Kiểm tra bình luận mới
 
 Kiểm tra chi tiết tin nhắn
     [Arguments]    ${tin_nhan}
-    wait until element is visible       //span[@class='conversation-description' and contains(text(),'${tin_nhan}')]     15s
-    wait element and click              //span[@class='conversation-description' and contains(text(),'${tin_nhan}')]
+    wait element and click              ${item_danh_sach_chat_1st}
+#    wait until element is visible       //span[@class='conversation-description' and contains(text(),'${tin_nhan}')]     15s
+#    wait element and click              //span[@class='conversation-description' and contains(text(),'${tin_nhan}')]
     wait until element is visible       //div[@class='message-box']//span[text()='${tin_nhan}']
 
 Kiểm tra chi tiết bình luận
@@ -319,5 +320,5 @@ ${icon_loading}                         //div[@class='spinner-container']
 ${menu_quan_ly_don_hang}                //span[text()='Quản lý đơn hàng']
 ${label_gop_page}                       //div[@class="show-fanpage-merged"]/span[text()='2 Fanpage']
 ${label_ten_fanpage}                    //div[@class="info-fanpage-container"]
-${menu_binh_luan}                       //i[@class='fas fa-comment-alt-dots']
+${menu_binh_luan}                       //span[@class='tab-title' and text()='Bình luận']
 ${button_close_popup_quangcao_fb}       //span[@aria-hidden="true"]
