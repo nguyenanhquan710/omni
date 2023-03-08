@@ -63,7 +63,8 @@ Nhắn tin vào page
     click element                       //div[@role="gridcell"]//span[text()="${ten_page}"]
     ${random_str}                       generate random string      5     [LETTERS]
     set test variable                   ${tin_nhan}                 ${random_str}
-    sleep   1s
+    sleep   5s
+    wait until element is visible       ${input_nhap_tin_nhan}
     input text                          ${input_nhap_tin_nhan}      ${random_str}
     wait element and click              ${button_gui_tin_nhan}
     @{windows}                          get window handles
