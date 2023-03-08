@@ -29,6 +29,3 @@ ${ten_hh_kv}                                18941 tiki kiểm tra thông tin KH
     Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                           Đã lấy hàng
     Kiểm tra thông tin hóa đơn sau khi tắt thông tin KH             ${ma_hd_kv}      "CustomerId"     "Code":"KHLZD${ma_dh}"    "Name":"${ten_kh} "    "ContactNumber":"${ten_kh}"
     [Teardown]    Đồng bộ thông tin khách hàng                                    tiki                  ${true}
-
-
-
