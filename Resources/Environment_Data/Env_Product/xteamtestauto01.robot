@@ -73,6 +73,7 @@ ${PROMO_API}                https://kvpos.com:3209/api
 ${WARRANTY_API}             https://kvpos.com:53310/api
 ${TIMESHEET_API}            https://kvpos.com:55010
 ${API_REQUEST_URL}          https://api-man.kiotviet.vn/api
+${API_CAMPAIGN}             https://api-promotion1.kiotviet.vn/api
 
 ${fb_pos_bearertoken}       Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6IndYYSJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxMzEwOTgwLCJpYXQiOjE2Nzc2NTM3OTAsImV4cCI6MTY4MDA3Mjk5MCwicHJlZmVycmVkX3VzZXJuYW1lIjoiQWRtaW4iLCJyb2xlcyI6WyJVc2VyIl0sImt2dXNldGZhIjowLCJrdndhaXRvdHAiOjAsImt2c2VzIjoiZGZjMzhmMTMxZjI0NDljNWFjMmVhYjI0MGQwYWRkZjQiLCJrdnVpZCI6MTMxMDk4MCwia3Z1dHlwZSI6MCwia3Z1bGltaXQiOiJGYWxzZSIsImt2dWFkbWluIjoiVHJ1ZSIsImt2dWFjdCI6IlRydWUiLCJrdnVsaW1pdHRyYW5zIjoiRmFsc2UiLCJrdnVzaG93c3VtIjoiVHJ1ZSIsImt2YmlkIjoxMzA2MDAwLCJrdnJpbmRpZCI6OSwia3ZyY29kZSI6Inh0ZWFtdGVzdGF1dG8wMSIsImt2cmlkIjoxMTM5NTU1LCJrdnVyaWQiOjExMzk1NTUsImt2cmdpZCI6MzYsInBlcm1zIjoiIn0.T-HZxtUD3LihQhNMTE3uk9-amXUdFOZ95ZahFNQQY9Dqt5Jyj1JnXHMQB6c0irDqMmoCq9mOMUOwVsBy1IKOyseeR_ehIPZMK_vOl2-dm_-5lCKXphQY5TL-ph93vkYnm6DkLWeOPyFFvWeVnRIewIKRoubwifkXUZdFVd2QtYhu6zTxWlZgo5ObIfCIN0YJX7bcWYAJXI9x08l47LxcirMuV7Tf4V2gvugIi8DB2J2g4hGFPZqOv-kCF4XTDgGcCnB67lttmgrsjTySBZZN1M1NsueK42t5s6TVxKc9A1UYbCBxUGQdPS8bEkn3C60TTrtZP5WTNL5ssuBrEDvYzg
 ${fb_extended_token}        EAAGINEDhQzIBAIQGcWpy4b6ZB4Dmay3tZAhlupJNCUu7hZCMVHO3qLGfvF3SYFbQdZBWyOTaKDWsR7MmiNtNiNQHLfQGMpk68y2RxRM4NRZBZCAHx0l03B49Qujznd4cqg41LeR8UKjhRZBr0jZCyrk6t2WoUXOr0WTbFNGLDufXG0pnwyZAv1Ub0iMSFXzDGgxz4o489BT0lpm8Bo4HjgZCqecyq8PBTgr6GMtCOFCfGb9QZDZD
