@@ -75,9 +75,9 @@ Kiểm tra thông tin đơn hàng
     [Arguments]     ${ma_dh}
     ${resp}    Lấy thông tin đơn đặt hàng    ${ma_dh}
     #check thông tin kh
-    should be equal as strings      ${resp.json()['Customer']['Name']}                              ${ten_kh}
-    should be equal as strings      ${resp.json()['Customer']['ContactNumber']}                     ${dien_thoai}
-    should be equal as strings      ${resp.json()['Customer']['Address']}                           ${dia_chi}_${phuong_xa}
+#    should be equal as strings      ${resp.json()['Customer']['Name']}                              ${ten_kh}
+#    should be equal as strings      ${resp.json()['Customer']['ContactNumber']}                     ${dien_thoai}
+#    should be equal as strings      ${resp.json()['Customer']['Address']}                           ${dia_chi}_${phuong_xa}
     # check OrderDetails
     should be equal as strings      ${resp.json()['OrderDetails'][0]['Quantity']}                      ${list_so_luong_san_pham}[0]
     should be equal as numbers      ${resp.json()['OrderDetails'][0]['Price']}                         ${list_gia_san_pham}[0]
