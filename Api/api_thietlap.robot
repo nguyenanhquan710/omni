@@ -898,7 +898,6 @@ Get shop config info and validate
     Should Be Equal As Strings    ${get_cofig_change_returndate}    True
     Should Be Equal As Strings    ${get_cofig_electronic}    ${input_electronic}
 
-
 Get status electronic - sms - manufac frm API
     ${resp_config}    Get Request and return body    ${endpoint_shop_config_list}
     ${get_cofig_manufac}    Get data from response json    ${resp_config}    $.UseManufacturing
@@ -1761,4 +1760,34 @@ Bật Bán hàng, Chuyển hàng, Trả hàng nhập, Sản xuất, Xuất hủy
     Should Be Equal As Strings    ${resp1.status_code}    200
     should contain      ${resp1.text}     Thành công
 
+Đồng bộ thông tin khách hàng
+    [Documentation]    ${gia_tri} = true OR false, true là bật, false là tắt
+    [Arguments]     ${ten_san_tmdt}    ${gia_tri}
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json    Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    ${ten_san_tmdt}    convert to title case     ${ten_san_tmdt}
+    ${data_update}    set variable    Is${ten_san_tmdt}SyncCustomer
+    ${resp1}    Lấy thông tin đồng bộ khách hàng
+    ${body}    set variable     ${resp1.json()['Result']['Data']}
+    ${old_value}    set variable     ${resp1.json()['Result']['Data']['${data_update}']}
+    ${key_update}    set variable     ${resp1.json()['Result']['Data']['KeyUpdate']}
+    log    ${old_value}
+    ${body}    convert to string    ${body}
+    ${body}    replace string      ${body}     '     "
+    ${body}    replace string      ${body}    "${data_update}": "${old_value}"        "${data_update}": "${gia_tri}"
+    ${body}    replace string      ${body}    "KeyUpdate": "${key_update}"        "KeyUpdate": "${data_update}"
+    log    ${body}
+    ${path}    set variable    /setting/createUpdateCustomer
+    Create Session    ss1    ${CHANNEL_API}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     Post Request        ss1     ${path}    data=${body}
+    log    ${response.text}
+    should contain     ${response.text}    Cập nhật thiết lập thành công
+    Should Be Equal As Strings    ${response.status_code}    200
 
+Lấy thông tin đồng bộ khách hàng
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json    Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    ${path}    set variable    /setting/getSettingsByRetailer
+    Create Session    ss1    ${CHANNEL_API}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     get Request        ss1     ${path}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]     ${response}

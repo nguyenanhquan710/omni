@@ -100,8 +100,8 @@ Xóa bình luận
     Chờ tin nhắn/bình luận cập nhật vào fb pos      ${binh_luan}
     Xóa bình luận                                   ${binh_luan}
 
-Check tin nhắn tự động khi có bình luận mới
-    [Tags]    KOL-8446      fb-pos
+Check bình luận tự động khi có bình luận mới
+    [Tags]    KOL-8447      fb-pos
     Đăng nhập quản lý trên Kiotviet                 ${web_url}    ${account}    ${password}
     Đăng nhập Facebook Pos                          ${email_fb}   ${pass_fb}
 

@@ -65,7 +65,7 @@ ${ten_sp_kv_nkd}                            sản phẩm test đơn hh ngừng k
 
 [Tiki] Chuyển trạng thái đơn từ picking - packaging - finished_packing - ready_to_ship - shipping - successful_delivery -complete
     [Documentation]     NOTE: yêu cầu sản phẩm trên sàn có liên kết với hàng hoá trên KV. Đây là TC tạo đơn hàng với trạng thái canceled
-    [Tags]     KOL-7753    tiki    smoke    dev   api   order
+    [Tags]     KOL-7753    tiki    smoke    dev   api   order    system
     Lấy thông tin cấu hình thiết lập                                tiki
     Bật/Tắt đồng bộ đơn hàng                                        tiki
     Lấy item id của sản phẩm                                        ${list_SKU_sp_tren_san_1[0]}
