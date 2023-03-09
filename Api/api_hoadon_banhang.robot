@@ -1297,3 +1297,15 @@ Chọn 1 imei cho hóa đơn
     ${new_json}   evaluate        json.dumps(${new_json[0]})         json
     log     ${new_json}
     [Return]    ${new_json}
+
+Get thông tin hàng hóa trong hóa đơn
+    [Arguments]    ${invoice_code}
+    ${headers}        Create Dictionary      Authorization=${bearertoken}   Content-type=application/json  Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    accept=application/json
+    Create Session    lolo       ${API_REQUEST_URL}       headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${id_hd}          Get Invoice Id         ${invoice_code}
+    ${response}        Get Request    lolo    /invoices/${id_hd}/details?format=json&Includes=ProductName&Includes=ProductSName&Includes=ProductCode&Includes=SubTotal&Includes=Product&ForSale=true&Includes=ProductBatchExpire&Includes=ProductFormulaHistories&%24inlinecount=allpages
+    Log    ${response.text}
+    Log    ${response.status_code}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]          ${response}
+
