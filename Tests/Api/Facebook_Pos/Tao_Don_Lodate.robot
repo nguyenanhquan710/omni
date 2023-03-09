@@ -22,11 +22,16 @@ Tạo đơn với hàng lô date có 1 dòng
 
 Tạo đơn với hàng lô date có nhiều dòng
     [Tags]      KOL-18896        fb-pos-api
-     Kiểm tra hàng hóa lodate KV đã được tạo      ${product_code_fbpos}    ${product_code_fbpos}        ${ten_lo}
+    Kiểm tra hàng hóa lodate KV đã được tạo      ${product_code_fbpos}    ${product_code_fbpos}        ${ten_lo}
     ${id_kh}    Thêm mới thông tin khách hàng trên facebook pos            ${page_fb_1}
     ${ma_hd}    Tạo hóa đơn lodate có nhiều dòng trên facebook pos         ${page_fb_1}    ${id_kh}    ${product_code_fbpos}     ${ten_lo}     ${so_luong_ban}
     Kiểm tra hóa đơn tạo thành công        ${ma_hd}        ${id_kh}
     Kiểm tra thông tin hóa đơn nhiều dòng trên MHQL        ${ma_hd}        ${product_code_fbpos}     ${ten_lo}
+
+Tạo đơn hàng lô date với số lượng bán > số lượng lô tồn
+    [Tags]      KOL-18899        fb-pos-api
+    Kiểm tra hàng hóa lodate KV đã được tạo      ${product_code_fbpos}    ${product_code_fbpos}        ${ten_lo}
+    ${id_kh}    Thêm mới thông tin khách hàng trên facebook pos            ${page_fb_1}
 
 
 *** Keywords ***
