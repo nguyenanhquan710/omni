@@ -28,10 +28,11 @@ Tạo chương trình khuyến mại theo hàng hóa hình thức mua hàng gi�
     ${hh_giam_gia_id}    get product id     ${ma_hh_giam_gia}
     ${category_id}
     #
+    ${sp1_inf}    Lấy thông tin hàng hóa KV    ${ma_hh_mua}
     ${ten_hh_mua}
     ${gia_hh_mua}
     #
-
+    ${sp2_inf}    Lấy thông tin hàng hóa KV    ${ma_hh_giam_gia}
     ${ten_hh_giam_gia}
     ${gia_hh_giam_gia}
     #
