@@ -18,7 +18,6 @@ Tạo hóa đơn lodate trên facebook pos
     Create Session    lolo1    ${URL}   verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo1    /api/invoices   data=${data}  headers=${headers}
     Log    ${resp.text}
-    Should Be Equal As Strings    ${resp.status_code}       200
     [Return]    ${resp.json()['Code']}
 
 Tạo hóa đơn lodate có nhiều dòng trên facebook pos

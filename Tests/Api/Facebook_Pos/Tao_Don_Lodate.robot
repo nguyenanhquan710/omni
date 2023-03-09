@@ -31,8 +31,8 @@ Tạo đơn với hàng lô date có nhiều dòng
 Tạo đơn hàng lô date với số lượng bán > số lượng lô tồn
     [Tags]      KOL-18899        fb-pos-api
     Kiểm tra hàng hóa lodate KV đã được tạo      ${product_code_fbpos}    ${product_code_fbpos}        ${ten_lo}
-    ${id_kh}    Thêm mới thông tin khách hàng trên facebook pos            ${page_fb_1}
-
+    ${id_kh}    Thêm mới thông tin khách hàng trên facebook pos           ${page_fb_1}
+    ${ma_hd}    Tạo hóa đơn lodate với tồn kho > tồn hiển tại trên facebook pos       ${page_fb_1}    ${id_kh}    ${product_code_fbpos}     ${ten_lo}     ${so_luong_ban}
 
 *** Keywords ***
 Kiểm tra hóa đơn tạo thành công
@@ -71,6 +71,12 @@ Kiểm tra thông tin hóa đơn nhiều dòng trên MHQL
      ${id_lo_ban_dong2}    set variable if    ${id_lo_ban}    ${id_lo_ban}[1]
      Should Be Equal As Strings     ${get_id_lo}       ${id_lo_ban_dong1}
      Should Be Equal As Strings     ${get_id_lo}       ${id_lo_ban_dong2}
+
+Tạo hóa đơn lodate với tồn kho > tồn hiển tại trên facebook pos
+    [Arguments]      ${ten_page}      ${id_kh}    ${product_code}     ${input_tenlo}     ${so_luong}
+    ${ton_kho_lo}      Get Onhand Lot in tab Lo - HSD frm API        ${product_code}    ${input_tenlo}
+    ${so_luong_ban}     Evaluate     ${ton_kho_lo}+1
+    Tạo hóa đơn lodate trên facebook pos      ${page_fb_1}    ${id_kh}    ${product_code_fbpos}     ${ten_lo}     ${so_luong_ban}
 
 
 
