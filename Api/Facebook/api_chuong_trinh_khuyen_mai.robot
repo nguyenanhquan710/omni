@@ -12,33 +12,46 @@ Resource          ../api_nhanvien.robot
 Resource          ../../Api/Mobile/api_facebook_pos_quan_ly_fanpage.robot
 *** Variables ***
 *** Keywords ***
-Tạo chương trình khuyến mại theo hàng hóa hình thức mua hàng giảm giá
+Xóa chương trình khuyến mại
+    [Arguments]    ${key}    # ${key} là mã chương trình KM hoặc tên chương trình KM
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=utf-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    ${path}          catenate       /campaigns/500040249
+    ## delete request
+    Create Session    API     ${API_CAMPAIGN}     headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     delete request    API    ${path}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]      ${response}
+
+Tạo chương trình khuyến mại theo hàng hóa hình thức mua hàng giảm giá cho hàng lodate
     [Documentation]     ${so_luong} = Số lượng hh mua, Số lượng hàng giảm giá thì nhân theo số lượng mua.
     ...     ${discount_type}     = % hoặc VND
-    [Arguments]     ${campaign_name}    ${ma_hh_mua}    ${ma_hh_giam_gia}    ${so_luong}      ${discount_type}=%     ${product_discount_ratio}    ${campaign_code}
+    [Arguments]     ${campaign_name}    ${ma_hh_mua}    ${ma_hh_giam_gia}    ${so_luong}     ${product_discount_ratio}    ${campaign_code}=random    ${discount_type}=%
+    ${code}    generate random string         8    [LETTERS][NUMBERS]
+    ${campaign_code}    set variable if        '${campaign_code}'=='random'     ${code}     ${campaign_code}
     ${retailer_id}    get retailerid
     ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=utf-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
     ${path}          catenate       /campaigns
     #### pre body
     ${start_date}    get time
     ${end_date}     add time to date     ${start_date}     90days
-
     ${ui_id}    generate random string     8     [LETTERS][NUMBERS]
-    ${hh_mua_id}    get product id     ${ma_hh_mua}
-    ${hh_giam_gia_id}    get product id     ${ma_hh_giam_gia}
-    ${category_id}
     #
-    ${sp1_inf}    Lấy thông tin hàng hóa KV    ${ma_hh_mua}
-    ${ten_hh_mua}
-    ${gia_hh_mua}
+    ${sp1_inf}          Lấy thông tin hàng hóa KV    ${ma_hh_mua}
+    ${ten_hh_mua}       set variable     ${sp1_inf['Data'][0]['FullName']}
+    ${hh_mua_id}        set variable     ${sp1_inf['Data'][0]['Id']}
+    ${gia_hh_mua}       set variable     ${sp1_inf['Data'][0]['BasePrice']}
+    ${category_id}      set variable     ${sp1_inf['Data'][0]['CategoryId']}
+    ${unit_lodate}      set variable     ${sp1_inf['Data'][0]['UnitListStr']}
     #
     ${sp2_inf}    Lấy thông tin hàng hóa KV    ${ma_hh_giam_gia}
-    ${ten_hh_giam_gia}
-    ${gia_hh_giam_gia}
-    #
-    ${body}    set variable     {"Campaign":{"Id":0,"Name":"${campaign_name}","IsActive":true,"ApplyMonths":"","ApplyDates":"","Weekday":"","Hour":"","IsGlobal":true,"ForAllUser":true,"ForAllCusGroup":true,"Type":1,"PromotionType":5,"SalePromotions":[{"Uuid":"${ui_id}","Type":1,"PromotionType":5,"InvoiceValue":0,"PrereqProductId":${hh_mua_id},"PrereqCategoryId":null,"PrereqCategoryIds":null,"PrereqQuantity":${so_luong},"PrereqApplySameKind":false,"Discount":null,"DiscountRatio":null,"DiscountType":"${discount_type}","ReceivedProductId":${hh_giam_gia_id},"ReceivedCategoryId":null,"ReceivedQuantity":${so_luong},"ReceivedApplySameKind":false,"ProductDiscount":null,"ProductDiscountRatio":${product_discount_ratio},"ProductDiscountType":"${discount_type}","ReceivedVoucherCampaignIds":null,"RetailerId":${retailer_id},"GiftIsBuyProduct":false,"PrereqProductCode":"${ma_hh_mua}","PrereqProductIds":"${hh_mua_id}","PrereqEntity":{"__type":"KiotViet.Web.Api.ProductAndGroup, KiotViet.Web.Api","Id":${hh_mua_id},"Name":"${ten_hh_mua}","Code":"${ma_hh_mua}","Type":3,"Price":${gia_hh_mua},"MasterProductId":${hh_mua_id},"CategoryId":${category_id},"IsRewardPoint":false,"HasVariants":false,"ProductIds":"${hh_mua_id}","HasRelated":false,"MasterProductIds":[${hh_mua_id}],"ProductCodes":"${ma_hh_mua}","ApplySameKind":false,"GiftIsBuyProduct":false,"CurrentProductSelected":${hh_mua_id},"isInit":false,"hasVariantsMasterProductIds":[],"CategoryIds":"","Uuid":"${ui_id}"},"PrereqProductCodes":"${ma_hh_mua}","MasterProductIds":[${hh_mua_id}],"CategoryIds":"","ReceivedProductCode":"${ma_hh_giam_gia}","ReceivedProductIds":"${hh_giam_gia_id}","ReceivedCategoryIds":null,"ReceivedEntity":{"__type":"KiotViet.Web.Api.ProductAndGroup, KiotViet.Web.Api","Id":${hh_giam_gia_id},"Name":"${ma_hh_giam_gia} - ${ma_hh_giam_gia} (cái)","Code":"${ma_hh_giam_gia}","Type":3,"Price":${gia_hh_giam_gia},"MasterProductId":${hh_giam_gia_id},"CategoryId":${category_id},"Unit":"cái","IsRewardPoint":false,"HasVariants":false,"ProductIds":"${hh_giam_gia_id}","HasRelated":false,"MasterProductIds":[${hh_giam_gia_id}],"ProductCodes":"${ma_hh_giam_gia}","ApplySameKind":false,"GiftIsBuyProduct":false,"CurrentProductSelected":${hh_giam_gia_id},"isInit":false,"hasVariantsMasterProductIds":[],"CategoryIds":"","Uuid":"${ui_id}"},"ReceivedProductCodes":"${ma_hh_giam_gia}"}],"StartDate":"2${start_date}Z","EndDate":"${end_date}Z","BirthdayTimeType":1,"LimitPromotionUsageType":1,"RetailerId":${retailer_id},"InvoiceValueType":1,"selectedBranch":[],"selectedBranchObj":[],"selectedUser":[],"selectedUserObj":[],"selectedCustomerGroup":[],"selectedCustomerGroupObj":[],"Code":"${campaign_code}","HasTransactions":false,"IsFixedQuantity":false,"CampaignBranches":[],"CampaignUsers":[],"CampainCustomerGroups":[]}}
+    ${ten_hh_giam_gia}    set variable     ${sp2_inf['Data'][0]['FullName']}
+    ${hh_giam_gia_id}     set variable     ${sp2_inf['Data'][0]['Id']}
+    ${gia_hh_giam_gia}      set variable     ${sp2_inf['Data'][0]['BasePrice']}
+    # post request
+    ${body}    set variable     {"Campaign":{"Id":0,"Name":"${campaign_name}","IsActive":true,"ApplyMonths":"","ApplyDates":"","Weekday":"","Hour":"","IsGlobal":true,"ForAllUser":true,"ForAllCusGroup":true,"Type":1,"PromotionType":5,"SalePromotions":[{"Uuid":"${ui_id}","Type":1,"PromotionType":5,"InvoiceValue":0,"PrereqProductId":${hh_mua_id},"PrereqCategoryId":null,"PrereqCategoryIds":null,"PrereqQuantity":${so_luong},"PrereqApplySameKind":false,"Discount":null,"DiscountRatio":null,"DiscountType":"${discount_type}","ReceivedProductId":${hh_giam_gia_id},"ReceivedCategoryId":null,"ReceivedQuantity":${so_luong},"ReceivedApplySameKind":false,"ProductDiscount":null,"ProductDiscountRatio":${product_discount_ratio},"ProductDiscountType":"${discount_type}","ReceivedVoucherCampaignIds":null,"RetailerId":${retailer_id},"GiftIsBuyProduct":false,"PrereqProductCode":"${ma_hh_mua}","PrereqProductIds":"${hh_mua_id}","PrereqEntity":{"__type":"KiotViet.Web.Api.ProductAndGroup, KiotViet.Web.Api","Id":${hh_mua_id},"Name":"${ten_hh_mua}","Code":"${ma_hh_mua}","Type":3,"Price":${gia_hh_mua},"MasterProductId":${hh_mua_id},"CategoryId":${category_id},"IsRewardPoint":false,"HasVariants":false,"ProductIds":"${hh_mua_id}","HasRelated":false,"MasterProductIds":[${hh_mua_id}],"ProductCodes":"${ma_hh_mua}","ApplySameKind":false,"GiftIsBuyProduct":false,"CurrentProductSelected":${hh_mua_id},"isInit":false,"hasVariantsMasterProductIds":[],"CategoryIds":"","Uuid":"${ui_id}"},"PrereqProductCodes":"${ma_hh_mua}","MasterProductIds":[${hh_mua_id}],"CategoryIds":"","ReceivedProductCode":"${ma_hh_giam_gia}","ReceivedProductIds":"${hh_giam_gia_id}","ReceivedCategoryIds":null,"ReceivedEntity":{"__type":"KiotViet.Web.Api.ProductAndGroup, KiotViet.Web.Api","Id":${hh_giam_gia_id},"Name":"${ten_hh_giam_gia}","Code":"${ma_hh_giam_gia}","Type":3,"Price":${gia_hh_giam_gia},"MasterProductId":${hh_giam_gia_id},"CategoryId":${category_id},"Unit":"${unit_lodate}","IsRewardPoint":false,"HasVariants":false,"ProductIds":"${hh_giam_gia_id}","HasRelated":false,"MasterProductIds":[${hh_giam_gia_id}],"ProductCodes":"${ma_hh_giam_gia}","ApplySameKind":false,"GiftIsBuyProduct":false,"CurrentProductSelected":${hh_giam_gia_id},"isInit":false,"hasVariantsMasterProductIds":[],"CategoryIds":"","Uuid":"${ui_id}"},"ReceivedProductCodes":"${ma_hh_giam_gia}"}],"StartDate":"${start_date}Z","EndDate":"${end_date}Z","BirthdayTimeType":1,"LimitPromotionUsageType":1,"RetailerId":${retailer_id},"InvoiceValueType":1,"selectedBranch":[],"selectedBranchObj":[],"selectedUser":[],"selectedUserObj":[],"selectedCustomerGroup":[],"selectedCustomerGroupObj":[],"Code":"${campaign_code}","HasTransactions":false,"IsFixedQuantity":false,"CampaignBranches":[],"CampaignUsers":[],"CampainCustomerGroups":[]}}
     Create Session    API     ${API_CAMPAIGN}     headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
-    ${response}=     get Request    API    ${path}
+    ${response}=     post Request    API    ${path}    data=${body}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]      ${response}
