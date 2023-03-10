@@ -20,3 +20,8 @@ Check khuyến mại mua hàng tặng hàng và thêm dòng cho hàng KM
     Tạo chương trình khuyến mại theo hình thức mua hàng tặng hàng    test 123456
 
 *** Keywords ***
+Kiểm tra chương trình khuyến mãi đã tồn tại
+    [Arguments]    ${campaign_name}    ${campaign_code}=random     ${is_fixed_quantity}=false
+    ${cus_id}    ${cus_code}   Get customer id and code by number phone thr API     ${sdt_kh}
+    ${check}      run keyword and return status     should be true      '${cus_id}'!='0'
+    run keyword if    '${check}'=='False'    Tạo chương trình khuyến mại theo hình thức mua hàng tặng hàng      ${campaign_name}    ${campaign_code}     ${is_fixed_quantity}=false
