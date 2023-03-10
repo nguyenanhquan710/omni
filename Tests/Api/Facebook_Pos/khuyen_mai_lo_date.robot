@@ -3,6 +3,7 @@ Resource           ../../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource           ../../../Api/Pos_Online/api_facebook_pos.robot
 Resource           ../../../Api/Mobile/api_facebook_pos_quan_ly_fanpage.robot
 Resource           ../../../Api/Mobile/api_facebook_hoi_thoai.robot
+Resource           ../../../Api/Facebook/api_chuong_trinh_khuyen_mai.robot
 
 Suite Setup        Run keywords     Get BearerToken as suite variable    admin
 ...                AND
@@ -14,3 +15,8 @@ ${page_fb_2}                U là trời.
 ${product_code_fbpos}       AutoFBPosProduct
 ${page_fb_3}                Page xteam test bussiness
 *** Test Cases ***
+Check khuyến mại mua hàng tặng hàng và thêm dòng cho hàng KM
+    [Tags]    KOL-18697
+    Tạo chương trình khuyến mại theo hình thức mua hàng tặng hàng    test 123456
+
+*** Keywords ***
