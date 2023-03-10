@@ -17,11 +17,14 @@ ${page_fb_3}                Page xteam test bussiness
 *** Test Cases ***
 Check khuyến mại mua hàng tặng hàng và thêm dòng cho hàng KM
     [Tags]    KOL-18697
-    Tạo chương trình khuyến mại theo hình thức mua hàng tặng hàng    test 123456
+    Kiểm tra chương trình khuyến mại theo hình thức mua hàng tặng hàng đã tồn tại    test 123456
+
 
 *** Keywords ***
-Kiểm tra chương trình khuyến mãi đã tồn tại
+Kiểm tra chương trình khuyến mại theo hình thức mua hàng tặng hàng đã tồn tại
     [Arguments]    ${campaign_name}    ${campaign_code}=random     ${is_fixed_quantity}=false
-    ${cus_id}    ${cus_code}   Get customer id and code by number phone thr API     ${sdt_kh}
-    ${check}      run keyword and return status     should be true      '${cus_id}'!='0'
+    ${response}    Lấy thông tin chương trình khuyến mại       ${campaign_name}
+    ${name}     get value from json    ${response.json()}      $..Total
+    ${check}      run keyword and return status     should be true      '${name}[0]'!='0'
     run keyword if    '${check}'=='False'    Tạo chương trình khuyến mại theo hình thức mua hàng tặng hàng      ${campaign_name}    ${campaign_code}     ${is_fixed_quantity}=false
+
