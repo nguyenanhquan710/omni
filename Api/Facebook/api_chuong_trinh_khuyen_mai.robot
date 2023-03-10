@@ -12,6 +12,17 @@ Resource          ../api_nhanvien.robot
 Resource          ../../Api/Mobile/api_facebook_pos_quan_ly_fanpage.robot
 *** Variables ***
 *** Keywords ***
+Lấy thông tin chương trình khuyến mại
+    [Arguments]    ${key}    # ${key} là mã chương trình KM hoặc tên chương trình KM
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    accept=application/json, text/plain, /     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    ${path}          catenate       /campaigns?Includes=SalePromotions&%24inlinecount=allpages&%24top=15&%24filter=(IsActive+eq+1+and+(substringof(%27${key}%27%2CCode)+or+substringof(%27${key}%27%2CName)))
+    ## delete request
+    Create Session    API     ${API_CAMPAIGN}     headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     get request    API    ${path}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]      ${response}
+
 Tạo chương trình khuyến mại theo hàng hóa hình thức mua hàng giảm giá
     [Documentation]     ${so_luong} = Số lượng hh mua, Số lượng hàng giảm giá thì nhân theo số lượng mua.
     ...     ${discount_type}     = % hoặc VND
