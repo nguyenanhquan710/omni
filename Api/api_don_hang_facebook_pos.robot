@@ -28,7 +28,8 @@ Tạo đơn đặt hàng lodate trên facebook pos
     ${resp}=    Post Request    lolo1    /api/orders   data=${data}  headers=${headers}
     Log    ${resp.text}
     Should Be Equal As Strings    ${resp.status_code}       200
-    [Return]    ${resp.json()['Code']}
+    ${ma_dh_fbpos}     Get Data From Response Json    ${resp.json()}      $.Code
+    [Return]     ${ma_dh_fbpos}
 
 Tạo hóa đơn lodate trên facebook pos
     [Arguments]     ${ten_kenh_ban}    ${id_kh}    ${product_code}     ${input_tenlo}     ${so_luong_ban}
@@ -43,7 +44,8 @@ Tạo hóa đơn lodate trên facebook pos
     ${resp}=    Post Request    lolo1    /api/invoices   data=${data}  headers=${headers}
     Log    ${resp.text}
     Should Be Equal As Strings    ${resp.status_code}       200
-    [Return]    ${resp.json()['Code']}
+    ${ma_hd_fbpos}     Get Data From Response Json    ${resp.json()}      $.Code
+    [Return]     ${ma_hd_fbpos}
 
 Tạo hóa đơn lodate có nhiều dòng trên facebook pos
     [Arguments]     ${ten_kenh_ban}    ${id_kh}    ${product_code}     ${input_tenlo}     ${so_luong_ban}
@@ -58,7 +60,8 @@ Tạo hóa đơn lodate có nhiều dòng trên facebook pos
     ${resp}=    Post Request    lolo1    /api/invoices   data=${data}  headers=${headers}
     Log    ${resp.text}
     Should Be Equal As Strings    ${resp.status_code}       200
-    [Return]    ${resp.json()['Code']}
+    ${ma_hd_fbpos}     Get Data From Response Json    ${resp.json()}      $.Code
+    [Return]     ${ma_hd_fbpos}
 
 Tạo hóa đơn lodate với số lượng bán > số lượng lô tồn trên facebook pos
     [Arguments]     ${ten_kenh_ban}    ${id_kh}    ${product_code}     ${input_tenlo}     ${so_luong_ban}
@@ -94,4 +97,5 @@ Tạo hóa đơn lodate từ đơn đặt hàng trên facebook pos
     ${resp}=    Post Request    lolo1    /api/invoices   data=${data}  headers=${headers}
     Log    ${resp.text}
     Should Be Equal As Strings    ${resp.status_code}       200
-    [Return]    ${resp.json()['Code']}
+    ${ma_hd_fbpos}     Get Data From Response Json    ${resp.json()}      $.Code
+    [Return]     ${ma_hd_fbpos}
