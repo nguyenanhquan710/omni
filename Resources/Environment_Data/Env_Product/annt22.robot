@@ -87,6 +87,7 @@ ${SALE_API_URL}             https://autotmdt01.kvpos.com:59923/api
 ${PROMO_API}                https://kvpos.com:3209/api
 ${WARRANTY_API}             https://kvpos.com:53310/api
 ${TIMESHEET_API}            https://kvpos.com:55010
+${API_CAMPAIGN}             https://api-promotion1.kiotviet.vn/api
 
 #Pos
 ${endpoint_kvpos_oders}     https://pos-order-service-dev.kiotonline.shop
