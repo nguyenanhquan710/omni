@@ -30,3 +30,13 @@ Kiểm tra chương trình khuyến mãi KOL-18749 hợp lệ
     run keyword if    '${check2}'=='False'    Xóa chương trình khuyến mại     ${campaign_code}
     run keyword if    '${check2}'=='False'    Tạo chương trình khuyến mại theo hàng hóa hình thức mua hàng giảm giá cho hàng lodate
     ...    ${campaign_name}   ${ma_hh_lodate_1}    ${ma_hh_lodate_2}     2     10    ${campaign_code}
+
+Tạo hóa đơn với chương trình khuyến mại KOL-18749
+    [Arguments]     ${social_id}     ${page_id}     ${ma_ct_km}    ${ma_hh_mua}     ${ma_hh_giam_gia}    ${so_luong_hh}
+    ${resp}    Tạo hóa đơn lodate tham gia khuyến mại hóa đơn    ${social_id}     ${page_id}     ${ma_ct_km}    ${ma_hh_mua}     ${ma_hh_giam_gia}    ${so_luong_hh}
+    set test variable      ${ma_hoa_don}    ${resp.json()['Code']}
+
+Kiểm tra thông tin hóa đơn
+    [Arguments]    ${ma_hoa_don}    @{check_msg}
+    ${resp}    Lấy thông tin hóa đơn     ${ma_hoa_don}
+    should contains    ${resp.text}     @{check_msg}
