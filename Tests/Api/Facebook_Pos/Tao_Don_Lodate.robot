@@ -15,35 +15,60 @@ ${so_luong_ban}             1
 Tạo đơn với hàng lô date có 1 dòng
     [Tags]      KOL-18898        fb-pos-api      smoke       fb-pos-smoke
     Kiểm tra hàng hóa lodate KV đã được tạo      ${product_code_fbpos}    ${product_code_fbpos}        ${ten_lo}
-    ${id_kh}    Thêm mới thông tin khách hàng trên facebook pos              ${page_fb_1}
-    ${ma_hd}    Tạo hóa đơn lodate trên facebook pos       Facebook       ${id_kh}    ${product_code_fbpos}     ${ten_lo}     ${so_luong_ban}
-    Kiểm tra hóa đơn tạo thành công                        ${ma_hd}        ${id_kh}
-    Kiểm tra thông tin hóa đơn trên MHQL                   ${ma_hd}        ${product_code_fbpos}     ${ten_lo}
+    Thêm mới khách hàng trên facebook pos        ${page_fb_1}
+    Tạo hóa đơn lodate trên facebook pos         Facebook       ${id_kh}    ${product_code_fbpos}     ${ten_lo}     ${so_luong_ban}
+    Kiểm tra hóa đơn tạo thành công              ${ma_hd}        ${id_kh}
+    Kiểm tra thông tin hóa đơn trên MHQL         ${ma_hd}        ${product_code_fbpos}     ${ten_lo}
 
 Tạo đơn với hàng lô date có nhiều dòng
     [Tags]      KOL-18896        fb-pos-api
     Kiểm tra hàng hóa lodate KV đã được tạo      ${product_code_fbpos}    ${product_code_fbpos}        ${ten_lo}
-    ${id_kh}    Thêm mới thông tin khách hàng trên facebook pos            ${page_fb_1}
-    ${ma_hd}    Tạo hóa đơn lodate có nhiều dòng trên facebook pos         Facebook    ${id_kh}    ${product_code_fbpos}     ${ten_lo}     ${so_luong_ban}
-    Kiểm tra hóa đơn tạo thành công        ${ma_hd}        ${id_kh}
-    Kiểm tra thông tin hóa đơn nhiều dòng trên MHQL        ${ma_hd}        ${product_code_fbpos}     ${ten_lo}
+    Thêm mới khách hàng trên facebook pos        ${page_fb_1}
+    Tạo hóa đơn lodate có nhiều dòng trên facebook pos           Facebook    ${id_kh}    ${product_code_fbpos}     ${ten_lo}     ${so_luong_ban}
+    Kiểm tra hóa đơn tạo thành công              ${ma_hd}        ${id_kh}
+    Kiểm tra thông tin hóa đơn nhiều dòng trên MHQL              ${ma_hd}        ${product_code_fbpos}     ${ten_lo}
 
 Tạo hóa đơn lodate với số lượng bán > số lượng lô tồn
     [Tags]      KOL-18899        fb-pos-api
     Kiểm tra hàng hóa lodate KV đã được tạo      ${product_code_fbpos}    ${product_code_fbpos}        ${ten_lo}
-    ${id_kh}    Thêm mới thông tin khách hàng trên facebook pos           ${page_fb_1}
-    ${ma_hd}    Tạo hóa đơn lodate với số lượng bán > số lượng lô tồn trên facebook pos     Facebook   ${id_kh}    ${product_code_fbpos}     ${ten_lo}     ${so_luong_ban}
+    Thêm mới khách hàng trên facebook pos        ${page_fb_1}
+    Tạo hóa đơn lodate với số lượng bán > số lượng lô tồn trên facebook pos     Facebook   ${id_kh}    ${product_code_fbpos}     ${ten_lo}     ${so_luong_ban}
 
 Xử lý đơn đặt hàng lô date thành hóa đơn
     [Tags]      KOL-18900       fb-pos-api       smoke       fb-pos-smoke
     Kiểm tra hàng hóa lodate KV đã được tạo      ${product_code_fbpos}    ${product_code_fbpos}        ${ten_lo}
-    ${id_kh}    Thêm mới thông tin khách hàng trên facebook pos           ${page_fb_1}
-    ${ma_dh}    Tạo đơn đặt hàng lodate trên facebook pos                 Facebook    ${id_kh}    ${product_code_fbpos}     ${ten_lo}     ${so_luong_ban}
-    ${ma_hd}    Tạo hóa đơn lodate từ đơn đặt hàng trên facebook pos      Facebook    ${ma_dh}    ${id_kh}    ${product_code_fbpos}     ${ten_lo}     ${so_luong_ban}
+    Thêm mới khách hàng trên facebook pos        ${page_fb_1}
+    Tạo đơn đặt hàng lodate trên facebook pos                 Facebook    ${id_kh}    ${product_code_fbpos}     ${ten_lo}     ${so_luong_ban}
+    Tạo hóa đơn lodate từ đơn đặt hàng trên facebook pos      Facebook    ${ma_dh}    ${id_kh}    ${product_code_fbpos}     ${ten_lo}     ${so_luong_ban}
     Kiểm tra thông tin hóa đơn trên MHQL          ${ma_hd}        ${product_code_fbpos}     ${ten_lo}
     Kiểm tra trạng thái đơn đặt hàng sau khi tạo hóa đơn          ${ma_dh}
 
 *** Keywords ***
+Thêm mới khách hàng trên facebook pos
+    [Arguments]    ${page_fb_1}
+    ${id_kh}       Thêm mới thông tin khách hàng trên facebook pos              ${page_fb_1}
+    Set test variable     ${id_kh}    ${id_kh}
+
+Tạo đơn đặt hàng lodate trên facebook pos
+    [Arguments]     ${ten_kenh_ban}    ${id_kh}    ${product_code_fbpos}     ${ten_lo}     ${so_luong_ban}
+    ${ma_dh}        Tạo đơn đặt hàng lodate       ${ten_kenh_ban}       ${id_kh}    ${product_code_fbpos}     ${ten_lo}     ${so_luong_ban}
+    Set test variable     ${ma_dh}     ${ma_dh}
+
+Tạo hóa đơn lodate trên facebook pos
+    [Arguments]     ${ten_kenh_ban}    ${id_kh}    ${product_code_fbpos}     ${ten_lo}     ${so_luong_ban}
+    ${ma_hd}        Tạo hóa đơn lodate      ${ten_kenh_ban}       ${id_kh}    ${product_code_fbpos}     ${ten_lo}     ${so_luong_ban}
+    Set test variable     ${ma_hd}     ${ma_hd}
+
+Tạo hóa đơn lodate có nhiều dòng trên facebook pos
+    [Arguments]     ${ten_kenh_ban}    ${id_kh}    ${product_code_fbpos}     ${ten_lo}     ${so_luong_ban}
+    ${ma_hd}        Tạo hóa đơn lodate có nhiều dòng       ${ten_kenh_ban}       ${id_kh}    ${product_code_fbpos}     ${ten_lo}     ${so_luong_ban}
+    Set test variable     ${ma_hd}     ${ma_hd}
+
+Tạo hóa đơn lodate từ đơn đặt hàng trên facebook pos
+    [Arguments]     ${ten_kenh_ban}   ${ma_dh}    ${id_kh}    ${product_code_fbpos}     ${ten_lo}     ${so_luong_ban}
+    ${ma_hd}        Tạo hóa đơn lodate từ đơn đặt hàng     ${ten_kenh_ban}   ${ma_dh}    ${id_kh}    ${product_code_fbpos}     ${ten_lo}     ${so_luong_ban}
+    Set test variable     ${ma_hd}     ${ma_hd}
+
 Kiểm tra hóa đơn tạo thành công
     [Arguments]     ${ma_hd_kv}     ${id_kh}
     wait until keyword succeeds    ${retry}x    ${retry_interval}    Kiểm tra mã hóa đơn/đơn hàng tạo thành công    ${ma_hd_kv}     ${id_kh}
