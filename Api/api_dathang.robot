@@ -1572,6 +1572,13 @@ Get trạng thái đơn đặt hàng
     ${get_trangthai_in_order}    Get data from API    ${endpoint_order_detail}    $.StatusValue
     Return From Keyword    ${get_trangthai_in_order}
 
+Get Order Id Thr API
+    [Arguments]    ${input_ma_dh}
+    [Timeout]    5 minutes
+    ${jsonpath_id_order}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
+    ${get_id_order}    Get data from API    ${endpoint_order}    ${jsonpath_id_order}
+    [Return]     ${get_id_order}
+
 Lấy danh sách đơn hàng lỗi
     [Arguments]    ${ma_dh_kv}=${EMPTY}
     ${path}    set variable     /omnichannel/getChannelOrderSyncError?channelIds=${channel_id}&top=20&skip=0&channelType=&orderCode=${ma_dh_kv}&otherSearchTerm=&branchIds=&keySearchProduct=
