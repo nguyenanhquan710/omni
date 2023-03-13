@@ -1,8 +1,8 @@
 *** Settings ***
 Resource           ../../../Resources/Environment_Data/Env_Product/${env}.robot
-Resource           ../../../Api/Pos_Online/api_facebook_pos.robot
 Resource           ../../../Api/Mobile/api_facebook_pos_quan_ly_fanpage.robot
 Resource           ../../../Api/Facebook/api_chuong_trinh_khuyen_mai.robot
+Resource           ../../../Api/api_don_hang_facebook_pos.robot
 
 *** Variables ***
 ${page_fb_1}                Thời trang công sở
