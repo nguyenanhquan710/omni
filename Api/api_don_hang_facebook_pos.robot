@@ -5,7 +5,6 @@ Resource          Api/Pos_Online/api_facebook_pos.robot
 Resource          Api/api_dathang.robot
 
 *** Keywords ***
-
 Get Sale Channel Id
     [Arguments]    ${ten_kenh_ban}
     ${headers}    Create Dictionary      Authorization=${fb_pos_bearertoken}     branchid=${BRANCH_ID}    Content-type=application/json     retailer=${RETAILER_NAME}
