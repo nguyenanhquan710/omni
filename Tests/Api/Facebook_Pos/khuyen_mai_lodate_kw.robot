@@ -3,12 +3,18 @@ Resource           ../../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource           ../../../Api/Mobile/api_facebook_pos_quan_ly_fanpage.robot
 Resource           ../../../Api/Facebook/api_chuong_trinh_khuyen_mai.robot
 Resource           ../../../Api/api_don_hang_facebook_pos.robot
+Resource           ../../../Api/Pos_Online/api_facebook_pos.robot
+Resource           ../../../Api/Facebook/api_chuong_trinh_khuyen_mai.robot
 
 *** Variables ***
 ${page_fb_1}                Thời trang công sở
 ${page_fb_2}                U là trời.
 ${product_code_fbpos}       AutoFBPosProduct
 ${page_fb_3}                Page xteam test bussiness
+${campaign_name_18749}      KM hàng hóa lodate
+${campaign_code_18749}      KM00018749
+${social_id}                4121865921197502
+${page_id}                  101837475110575
 ${ma_hh_lodate_1}           18749ATYDFBPOS
 ${ten_hh_lodate_1}          18749 hàng lo date mua fb-pos-api
 ${ma_hh_lodate_2}           187490000FBPOS
@@ -40,3 +46,10 @@ Kiểm tra thông tin hóa đơn
     [Arguments]    ${ma_hoa_don}    @{check_msg}
     ${resp}    Lấy thông tin hóa đơn     ${ma_hoa_don}
     should contains    ${resp.text}     @{check_msg}
+
+Kiểm tra chương trình khuyến mại theo hình thức mua hàng tặng hàng đã tồn tại
+    [Arguments]    ${campaign_name}    ${campaign_code}=random     ${is_fixed_quantity}=false
+    ${response}    Lấy thông tin chương trình khuyến mại       ${campaign_name}
+    ${total}     get value from json    ${response.json()}      $..Total
+    ${check}      run keyword and return status     should be true      '${total}[0]'!='0'
+    run keyword if    '${check}'=='False'    Tạo chương trình khuyến mại theo hình thức mua hàng tặng hàng      ${campaign_name}    ${campaign_code}     ${is_fixed_quantity}=false

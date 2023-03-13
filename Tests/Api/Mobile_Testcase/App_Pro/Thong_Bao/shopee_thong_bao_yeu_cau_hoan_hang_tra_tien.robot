@@ -4,7 +4,7 @@ Resource                        ../../../../../Tests/Api/Pos_Online/Shopee/tao_d
 Suite Setup        Get BearerToken as suite variable    admin
 *** Test Cases ***
 [Shopee] Check thông báo hiển thị ở app
-    [Tags]    KOL-17540     mobile-api    pro    dev    smoke     KOL-17551     KOL-17552     KOL-17545
+    [Tags]    KOL-17540     api-mobile    pro    dev    smoke     KOL-17551     KOL-17552     KOL-17545
     Tạo biến hàng hóa sàn và KV                                     SP9555559057
     Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
     Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
@@ -18,7 +18,7 @@ Suite Setup        Get BearerToken as suite variable    admin
     Kiểm tra thông báo đã đọc                                       ${id_thong_bao}      'Seen': True       'Readed': True
 
 [Shopee] Check Message khi có >2 yêu cầu
-    [Tags]    KOL-175407    mobile-api    pro    dev    smoke
+    [Tags]    KOL-175407    api-mobile    pro    dev    smoke
     Tạo biến hàng hóa sàn và KV                                     SP9555559057
     Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
     Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
@@ -30,7 +30,7 @@ Suite Setup        Get BearerToken as suite variable    admin
     ...     Vui lòng phản hồi yêu cầu <strong>(\\d{9}), (\\d{9}) và 1 yêu cầu khác<.strong> trước <strong>\\d{2}.\\d{2}.\\d{4}<.strong> để tránh việc sàn tự động xác nhận và hoàn trả cho người mua.
 
 [Shopee] Check số lượng thông báo trên Badge
-    [Tags]    KOL-17553    mobile-api    pro    dev    smoke
+    [Tags]    KOL-17553    api-mobile    pro    dev    smoke
     Tạo biến hàng hóa sàn và KV                                     SP9555559057
     Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
     Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1

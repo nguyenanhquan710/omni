@@ -2690,3 +2690,18 @@ Get id lo tab Lo - HSD frm API
     ${jsonpath_id_lo}    StringFormat.Format String    $..Data[?(@.BatchName=="{0}")].Id    ${input_tenlo}
     ${get_id_lo}    Get data from API    ${enpoint_batchexpire}    ${jsonpath_id_lo}
     Return From Keyword    ${get_id_lo}
+
+Get ExpireDate lo tab Lo - HSD frm API
+    [Arguments]    ${input_product}    ${input_tenlo}
+    [Documentation]    Get hạn sử dụng lô
+    [Timeout]    5 minutes
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${jsonpath_id_sp_actual}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_product}
+    ${jsonpath_id_sp}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_product}
+    ${get_id_sp}    Get data from API    ${endpoint_pr}    ${jsonpath_id_sp}
+    ${enpoint_batchexpire}    StringFormat.Format String    ${endpoint_batchexpire_dvt}    ${get_id_sp}    1
+    ${input_tenlo}    Convert To String    ${input_tenlo}
+    ${input_tenlo}    Replace sq blackets    ${input_tenlo}
+    ${jsonpath_ExpireDate_lo}    StringFormat.Format String    $..Data[?(@.BatchName=="{0}")].ExpireDate    ${input_tenlo}
+    ${get_ExpireDate_lo}    Get data from API    ${enpoint_batchexpire}    ${jsonpath_ExpireDate_lo}
+    Return From Keyword    ${get_ExpireDate_lo}
