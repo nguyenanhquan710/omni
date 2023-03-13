@@ -1781,7 +1781,8 @@ Bật/tắt khuyến mại
     log     ${new_json}
     create session    API   ${API_URL}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /setting/pos   data=${new_json}  headers=${headers}
-
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    
 Đồng bộ thông tin khách hàng
     [Documentation]    ${gia_tri} = true OR false, true là bật, false là tắt
     [Arguments]     ${ten_san_tmdt}    ${gia_tri}
