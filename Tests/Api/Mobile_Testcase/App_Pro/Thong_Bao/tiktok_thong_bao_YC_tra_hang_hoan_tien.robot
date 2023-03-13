@@ -12,7 +12,7 @@ ${ten_hh_kv}                    taodhtiktok473re3r1 Tạo đơn đặt hàng sà
 
 *** Test Cases ***
 Check thông báo hiển thị ở app
-    [Tags]    KOL-17540   smoke    system    mobile-api    pro    dev
+    [Tags]    KOL-17540   smoke    system    api-mobile    pro    dev
     Kiểm tra hàng hóa KV đã được tạo                                        ${ma_hh_kv}     ${ten_hh_kv}
     Lấy thông tin cấu hình thiết lập                                        tiktok
     Bật đồng bộ tồn                                                         tiktok       1
@@ -25,11 +25,11 @@ Check thông báo hiển thị ở app
     Kiểm tra hiển thị thông báo có đơn trả hàng hoàn tiền ở app             ${reverse_order_id}
 
 Check Title thông báo
-    [Tags]    KOL-17545   smoke    system    mobile-api    pro    dev
+    [Tags]    KOL-17545   smoke    system    api-mobile    pro    dev
     Kiểm tra title thông báo trên app
 
 Check Message khi có >2 yêu cầu
-#    [Tags]    KOL-17547   smoke    system    mobile-api    pro    dev
+#    [Tags]    KOL-17547   smoke    system    api-mobile    pro    dev
     Kiểm tra hàng hóa KV đã được tạo                                        ${ma_hh_kv}     ${ten_hh_kv}
     Lấy thông tin cấu hình thiết lập                                        tiktok
     Bật đồng bộ tồn                                                         tiktok       1
@@ -58,7 +58,7 @@ Check Message khi có >2 yêu cầu
     Kiểm tra hiển thị thông báo khi có > 2 yêu cầu                          ${reverse_order_id_3}   ${reverse_order_id_2}
 
 Check thông báo chưa đọc
-    [Tags]    KOL-17551   smoke    system    mobile-api    pro    dev
+    [Tags]    KOL-17551   smoke    system    api-mobile    pro    dev
     Kiểm tra hàng hóa KV đã được tạo                                        ${ma_hh_kv}     ${ten_hh_kv}
     Lấy thông tin cấu hình thiết lập                                        tiktok
     Bật đồng bộ tồn                                                         tiktok       1
@@ -72,7 +72,7 @@ Check thông báo chưa đọc
     Kiểm tra thông báo chưa đọc                                             ${id_thong_bao}      'Seen': False      'Readed': False
 
 Check thông báo chưa đọc
-    [Tags]    KOL-17552   smoke    system    mobile-api    pro    dev
+    [Tags]    KOL-17552   smoke    system    api-mobile    pro    dev
     Kiểm tra hàng hóa KV đã được tạo                                        ${ma_hh_kv}     ${ten_hh_kv}
     Lấy thông tin cấu hình thiết lập                                        tiktok
     Bật đồng bộ tồn                                                         tiktok       1
@@ -88,7 +88,7 @@ Check thông báo chưa đọc
     Kiểm tra thông báo đã đọc                                               ${id_thong_bao}      'Seen': True       'Readed': True
 
 Check số lượng thông báo trên Badge
-    [Tags]    KOL-17553   smoke    system    mobile-api    pro    dev
+    [Tags]    KOL-17553   smoke    system    api-mobile    pro    dev
     Lấy số lượng thông báo                                                  list_msg_1
     Kiểm tra hàng hóa KV đã được tạo                                        ${ma_hh_kv}     ${ten_hh_kv}
     Lấy thông tin cấu hình thiết lập                                        tiktok
@@ -103,7 +103,7 @@ Check số lượng thông báo trên Badge
     Kiểm tra số lượng thông báo trước và sau                                ${list_msg_1}     ${list_msg_2}
 
 Check số lượng thông báo khi có thông báo của cả đơn hàng mới, đơn từ Mykiot, đơn trả hàng hoàn tiền
-#    [Tags]    KOL-17563   smoke    system    mobile-api    pro    dev
+#    [Tags]    KOL-17563   smoke    system    api-mobile    pro    dev
     Lấy số lượng thông báo                                                  list_msg_1
     Kiểm tra hàng hóa KV đã được tạo                                        ${ma_hh_kv}     ${ten_hh_kv}
     Lấy thông tin cấu hình thiết lập                                        tiktok
