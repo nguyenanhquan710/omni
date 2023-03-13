@@ -34,7 +34,7 @@ Tạo hóa đơn lodate với số lượng bán > số lượng lô tồn
     ${id_kh}    Thêm mới thông tin khách hàng trên facebook pos           ${page_fb_1}
     ${ma_hd}    Tạo hóa đơn lodate với số lượng bán > số lượng lô tồn trên facebook pos     Facebook   ${id_kh}    ${product_code_fbpos}     ${ten_lo}     ${so_luong_ban}
 
-Xử lý đơn đặt hàng lô date thành hóa đơn 
+Xử lý đơn đặt hàng lô date thành hóa đơn
     [Tags]      KOL-18900       fb-pos-api       smoke       fb-pos-smoke
     Kiểm tra hàng hóa lodate KV đã được tạo      ${product_code_fbpos}    ${product_code_fbpos}        ${ten_lo}
     ${id_kh}    Thêm mới thông tin khách hàng trên facebook pos           ${page_fb_1}
