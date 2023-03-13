@@ -475,3 +475,13 @@ Update user info frm tai khoan popup
     Log    ${resp3.json()}
     log    ${resp3.status_code}
     Should Be Equal As Strings    ${resp3.status_code}    200
+
+Lấy thông tin tài khoản đang sử dụng
+    ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
+    ${resp3}=    Get Request    lolo    /setting/account       headers=${headers1}
+    Log    ${resp3.request.body}
+    Log    ${resp3.text}
+    log    ${resp3.status_code}
+    Should Be Equal As Strings    ${resp3.status_code}    200
+    [Return]     ${resp3}
