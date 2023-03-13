@@ -1760,6 +1760,28 @@ Bật Bán hàng, Chuyển hàng, Trả hàng nhập, Sản xuất, Xuất hủy
     Should Be Equal As Strings    ${resp1.status_code}    200
     should contain      ${resp1.text}     Thành công
 
+Bật/tắt khuyến mại
+    [Documentation]    gọi Keyword "Lấy thông tin cấu hình thiết lập quản lý giao dịch"
+    ...                ${use_promotion}=true -> bật khuyến mại
+    [Arguments]     ${use_promotion}=true
+    ${json}=                evaluate        json.loads('''${response}''')    json
+    set to dictionary       ${json}     UsePromotion    ${use_promotion}
+    @{UpdateKeys}    create list
+    append to list      ${UpdateKeys}      ["UsePromotionCombine", "UsePromotionForOrder", "UseAutoPromotionForInvoice", "UsePromotion"]
+    ${new_json}    create dictionary
+    ...     Key=UsePromotion
+    ...     Settings=${json}
+    ...     UpdateKeys=${UpdateKeys}
+    ${headers}   create dictionary
+    ...     Authorization=${bearertoken}
+    ...     branchid=${BRANCH_ID}
+    ...     retailer=${RETAILER_NAME}
+    ...     Content-Type=application/json     Accept=text/plain, */*
+    ${new_json}=      evaluate        json.dumps(${new_json})                 json
+    log     ${new_json}
+    create session    API   ${API_URL}  verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=    post request     API     /setting/pos   data=${new_json}  headers=${headers}
+
 Đồng bộ thông tin khách hàng
     [Documentation]    ${gia_tri} = true OR false, true là bật, false là tắt
     [Arguments]     ${ten_san_tmdt}    ${gia_tri}
