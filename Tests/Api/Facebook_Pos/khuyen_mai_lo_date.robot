@@ -17,8 +17,8 @@ ${product_code_fbpos}       AutoFBPosProduct
 ${page_fb_3}                Page xteam test bussiness
 *** Test Cases ***
 Check khuyến mại mua hàng tặng hàng và thêm dòng cho hàng KM
-    [Tags]    KOL-18697
-#    Kiểm tra chương trình khuyến mại theo hình thức mua hàng tặng hàng đã tồn tại    test 123456
+#    [Tags]    KOL-18697
+    Kiểm tra chương trình khuyến mại theo hình thức mua hàng tặng hàng đã tồn tại    test 123456
     Lấy thông tin cấu hình thiết lập quản lý giao dịch
     Bật/tắt khuyến mại
 
