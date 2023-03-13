@@ -1768,7 +1768,7 @@ Bật/tắt khuyến mại và tùy chọn chi tiết sử dụng tính năng kh
     ...                ${use_promotion_combine}=Áp dụng gộp các chương trình khuyến mại
     ...                ${use_promotion_for_order}=Áp dụng khuyến mại khi đặt hàng
     ...                ${use_auto_promotion_for_invoice}=Áp dụng tự động khuyến mại cho hóa đơn
-    [Arguments]     ${use_promotion}=true    ${use_promotion_combine}=false     ${use_promotion_for_order}=true     ${use_auto_promotion_for_invoice}=false
+    [Arguments]     ${use_promotion}=true    ${use_promotion_combine}=true     ${use_promotion_for_order}=true     ${use_auto_promotion_for_invoice}=true
     ${json}=                evaluate        json.loads('''${response}''')    json
     set to dictionary       ${json}     UsePromotion                    ${use_promotion}
     set to dictionary       ${json}     UseAutoPromotionForInvoice      ${use_auto_promotion_for_invoice}
