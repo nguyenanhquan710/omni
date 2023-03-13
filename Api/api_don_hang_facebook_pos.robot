@@ -15,7 +15,7 @@ Get Sale Channel Id
     ${Sale_channel_id}    Get Data From Response Json      ${response.json()}     $..Data[?(@.Name=='${ten_kenh_ban}')].Id
     [Return]    ${Sale_channel_id}
 
-Tạo đơn đặt hàng lodate trên facebook pos
+Tạo đơn đặt hàng lodate
     [Arguments]     ${ten_kenh_ban}    ${id_kh}    ${product_code}     ${input_tenlo}     ${so_luong_ban}
     ${product_id}   Get product id thr API    ${product_code}
     ${id_nhanvien}  Get User ID by UserName     Admin
@@ -31,7 +31,7 @@ Tạo đơn đặt hàng lodate trên facebook pos
     ${ma_dh_fbpos}     Get Data From Response Json    ${resp.json()}      $.Code
     [Return]     ${ma_dh_fbpos}
 
-Tạo hóa đơn lodate trên facebook pos
+Tạo hóa đơn lodate
     [Arguments]     ${ten_kenh_ban}    ${id_kh}    ${product_code}     ${input_tenlo}     ${so_luong_ban}
     ${product_id}   Get product id thr API    ${product_code}
     ${id_nhanvien}  Get User ID by UserName     Admin
@@ -47,7 +47,7 @@ Tạo hóa đơn lodate trên facebook pos
     ${ma_hd_fbpos}     Get Data From Response Json    ${resp.json()}      $.Code
     [Return]     ${ma_hd_fbpos}
 
-Tạo hóa đơn lodate có nhiều dòng trên facebook pos
+Tạo hóa đơn lodate có nhiều dòng
     [Arguments]     ${ten_kenh_ban}    ${id_kh}    ${product_code}     ${input_tenlo}     ${so_luong_ban}
     ${product_id}   Get product id thr API    ${product_code}
     ${id_nhanvien}  Get User ID by UserName     Admin
@@ -82,7 +82,7 @@ Tạo hóa đơn lodate với số lượng bán > số lượng lô tồn trên
     Log    ${resp.text}
     Should Contain    ${resp.text}     số lô ${ten_lo} - ${ExpireDate_lo} không đủ số lượng tồn kho.
 
-Tạo hóa đơn lodate từ đơn đặt hàng trên facebook pos
+Tạo hóa đơn lodate từ đơn đặt hàng
     [Arguments]     ${ten_kenh_ban}    ${ma_dh}    ${id_kh}    ${product_code}     ${input_tenlo}     ${so_luong_ban}
     ${product_id}   Get product id thr API    ${product_code}
     ${headers}    Create Dictionary     Authorization=${fb_pos_bearertoken}    branchid=${BRANCH_ID}    Content-type=application/json   retailer=${RETAILER_NAME}
