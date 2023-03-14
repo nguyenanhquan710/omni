@@ -13,7 +13,7 @@ ${so_luong_ban}             1
 
 *** Test Cases ***
 Tạo đơn với hàng lô date có 1 dòng
-    [Tags]      KOL-18898        fb-pos-api      smoke       fb-pos-smoke
+    [Tags]      KOL-18898        fb-pos-api      
     Kiểm tra hàng hóa lodate KV đã được tạo      ${product_code_fbpos}    ${product_code_fbpos}        ${ten_lo}
     Thêm mới khách hàng trên facebook pos        ${page_fb_1}
     Tạo hóa đơn lodate trên facebook pos         Facebook       ${id_kh}    ${product_code_fbpos}     ${ten_lo}     ${so_luong_ban}
@@ -35,7 +35,7 @@ Tạo hóa đơn lodate với số lượng bán > số lượng lô tồn
     Tạo hóa đơn lodate với số lượng bán > số lượng lô tồn trên facebook pos     Facebook   ${id_kh}    ${product_code_fbpos}     ${ten_lo}     ${so_luong_ban}
 
 Xử lý đơn đặt hàng lô date thành hóa đơn
-    [Tags]      KOL-18900       fb-pos-api       smoke       fb-pos-smoke
+    [Tags]      KOL-18900       fb-pos-api
     Kiểm tra hàng hóa lodate KV đã được tạo      ${product_code_fbpos}    ${product_code_fbpos}        ${ten_lo}
     Thêm mới khách hàng trên facebook pos        ${page_fb_1}
     Tạo đơn đặt hàng lodate trên facebook pos                 Facebook    ${id_kh}    ${product_code_fbpos}     ${ten_lo}     ${so_luong_ban}
