@@ -15,6 +15,10 @@ Check Khuyến mại Mua hàng giảm giá hàng lô. Với hàng được tặn
     ...                                                 ${ma_hh_lodate_1}       ${ma_hh_lodate_2}           2
     Kiểm tra thông tin hóa đơn                          ${ma_hoa_don}           "DiscountRatio":10          ${ma_hh_lodate_1}       ${ma_hh_lodate_2}
 
+Check CTKM hóa đơn giảm giá hàng với hàng km có nhiều dòng
+    [Arguments]    KOL-18749     fb-pos-api      system      dev    live
+
+
 Check khuyến mại mua hàng tặng hàng và thêm dòng cho hàng KM
 #    [Tags]    KOL-18697
     Kiểm tra chương trình khuyến mại theo hình thức mua hàng tặng hàng đã tồn tại    test 123456
