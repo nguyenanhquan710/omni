@@ -13,6 +13,8 @@ Suite Setup        Run keywords     Get BearerToken as suite variable    admin
 
 *** Variables ***
 ${product_code_fbpos}       AutoFBPosProductLodate
+${hh_lodate_km_1}           hhlodatekm1
+${hh_lodate_km_2}           hhlodatekm2
 ${page_fb_1}                Thời trang công sở
 ${ten_lo}                   ABC
 ${so_luong_ban}             1
@@ -23,10 +25,9 @@ Check khuyến mại mua hàng tặng hàng và thêm dòng cho hàng KM
     Kiểm tra chương trình khuyến mại theo hình thức mua hàng tặng hàng đã tồn tại       test 123456
     Lấy thông tin cấu hình thiết lập quản lý giao dịch
     Bật/tắt khuyến mại và tùy chọn chi tiết sử dụng tính năng khuyến mại
-    Kiểm tra hàng hóa lodate KV đã được tạo                                             ${product_code_fbpos}      ${product_code_fbpos}     ${ten_lo}
-    ${id_kh}    Thêm mới thông tin khách hàng trên facebook pos                         ${page_fb_1}
-    ${ma_hd}    Tạo hóa đơn lodate trên facebook pos                                    Facebook       ${id_kh}    ${product_code_fbpos}     ${ten_lo}     ${so_luong_ban}
-    Kiểm tra hóa đơn tạo thành công                                                     ${ma_hd}       ${id_kh}
+    Kiểm tra hàng hóa lodate KV đã được tạo                                             ${product_code_fbpos}      ${product_code_fbpos}     ten_lo=${ten_lo}
+    Kiểm tra hàng hóa lodate KV đã được tạo                                             ${hh_lodate_km_1}          ${hh_lodate_km_1}         ten_lo=${ten_lo}
+    Kiểm tra hàng hóa lodate KV đã được tạo                                             ${hh_lodate_km_2}          ${hh_lodate_km_2}         ten_lo=${ten_lo}
 
 *** Keywords ***
 Kiểm tra chương trình khuyến mại theo hình thức mua hàng tặng hàng đã tồn tại
