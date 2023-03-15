@@ -454,7 +454,7 @@ Add lodate product incl 1 unit thr API
     Log    ${resp1.status_code}
     Should Be Equal As Strings    ${resp1.status_code}    200
     Log To Console    ${resp1.json()}
-    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}   ${masp}
     ${jsonpath_product_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${masp}
     ${get_product_id}    Get data from API    ${endpoint_pr}    ${jsonpath_product_id}
     Return From Keyword    ${get_product_id}
