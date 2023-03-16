@@ -7,6 +7,10 @@ Resource           ../../../Api/Pos_Online/api_facebook_pos.robot
 Resource           ../../../Api/Facebook/api_chuong_trinh_khuyen_mai.robot
 
 *** Variables ***
+${ma_hh_lodate_3}           18737lodateud29
+${ten_hh_lodate_3}          18737 lodate hàng hóa lô 344jd
+${ma_hh_lodate_4}           18737lodate3394cc
+${ten_hh_lodate_4}          18737 lodate hàng hóa lô thứ 2d hjsj
 ${page_fb_1}                Thời trang công sở
 ${page_fb_2}                U là trời.
 ${product_code_fbpos}       AutoFBPosProduct
@@ -19,7 +23,62 @@ ${ma_hh_lodate_1}           18749ATYDFBPOS
 ${ten_hh_lodate_1}          18749 hàng lo date mua fb-pos-api
 ${ma_hh_lodate_2}           187490000FBPOS
 ${ten_hh_lodate_2}          18749 hàng lo date Khuyến mại fb-pos-api
+${ma_hh_lodate_5}               18736lodate1111
+${ten_hh_lodate_5}              18736 hóa đơn lodate hàng mua 1111
+${ma_hh_lodate_6}               18736lodate2222
+${ten_hh_lodate_6}              18736 hóa đơn lodate hàng tặng 2222
 *** Keywords ***
+Kiểm tra chương trình khuyến mãi KOL-18716 hợp lệ
+    [Arguments]    ${campaign_name}    ${campaign_code}
+    ${res}    Lấy thông tin chương trình khuyến mại     ${campaign_name}
+    ${check1}    run keyword and return status     should match regexp    ${res.text}     "Id":\\d+
+    run keyword if    '${check1}'=='False'    Tạo chương trình khuyến mại hóa đơn theo hình thức giảm giá hàng hóa theo số lượng mua KOL-18716
+    ...    ${campaign_name}          ${ma_hh_lodate_7}     2     10    3     20    ${campaign_code}
+    ##check thời gian khuyến mại
+    ${res}    Lấy thông tin chương trình khuyến mại     ${campaign_name}
+    ${check_enddate}      get regexp matches    ${res.text}        "EndDate":"(\\d{4}.\\d{2}.\\d{2})     1
+    ${endday}    convert date    	${check_enddate}[0]	    epoch
+    ${current_date}    get current date    result_format=%Y-%m-%d
+    ${current_date}     convert date    ${current_date}    epoch
+    ${check2}    run keyword and return status     should be true     ${endday}>${current_date}
+    run keyword if    '${check2}'=='False'    Xóa chương trình khuyến mại     ${campaign_code}
+    run keyword if    '${check2}'=='False'    Tạo chương trình khuyến mại hóa đơn theo hình thức giảm giá hàng hóa theo số lượng mua KOL-18716
+    ...   ${campaign_name}          ${ma_hh_lodate_7}     2     10    3     20    ${campaign_code}
+
+Kiểm tra chương trình khuyến mãi KOL-18736 hợp lệ
+    [Arguments]    ${campaign_name}    ${campaign_code}
+    ${res}    Lấy thông tin chương trình khuyến mại     ${campaign_name}
+    ${check1}    run keyword and return status     should match regexp    ${res.text}     "Id":\\d+
+    run keyword if    '${check1}'=='False'    Tạo chương trình khuyến mại hóa đơn theo hình thức tặng hàng KOL-18736       ${campaign_name}    ${ma_hh_lodate_6}    300000
+        ...    1        400000    2      ${campaign_code}
+    ##check thời gian khuyến mại
+    ${res}    Lấy thông tin chương trình khuyến mại     ${campaign_name}
+    ${check_enddate}      get regexp matches    ${res.text}        "EndDate":"(\\d{4}.\\d{2}.\\d{2})     1
+    ${endday}    convert date    	${check_enddate}[0]	    epoch
+    ${current_date}    get current date    result_format=%Y-%m-%d
+    ${current_date}     convert date    ${current_date}    epoch
+    ${check2}    run keyword and return status     should be true     ${endday}>${current_date}
+    run keyword if    '${check2}'=='False'    Xóa chương trình khuyến mại     ${campaign_code}
+    run keyword if    '${check2}'=='False'    Tạo chương trình khuyến mại hóa đơn theo hình thức tặng hàng KOL-18736       ${campaign_name}    ${ma_hh_lodate_6}    300000
+        ...    1        400000    2      ${campaign_code}
+
+Kiểm tra chương trình khuyến mãi KOL-18737 hợp lệ
+    [Arguments]    ${campaign_name}    ${campaign_code}
+    ${res}    Lấy thông tin chương trình khuyến mại     ${campaign_name}
+    ${check1}    run keyword and return status     should match regexp    ${res.text}     "Id":\\d+
+    run keyword if    '${check1}'=='False'    Tạo chương trình khuyến mại hóa đơn theo hình thức giảm giá hàng KOL-18737    ${campaign_name}    ${ten_hh_lodate_4}    100000    10       1
+    ...     200000    20    2    ${campaign_code}
+    ##check thời gian khuyến mại
+    ${res}    Lấy thông tin chương trình khuyến mại     ${campaign_name}
+    ${check_enddate}      get regexp matches    ${res.text}        "EndDate":"(\\d{4}.\\d{2}.\\d{2})     1
+    ${endday}    convert date    	${check_enddate}[0]	    epoch
+    ${current_date}    get current date    result_format=%Y-%m-%d
+    ${current_date}     convert date    ${current_date}    epoch
+    ${check2}    run keyword and return status     should be true     ${endday}>${current_date}
+    run keyword if    '${check2}'=='False'    Xóa chương trình khuyến mại     ${campaign_code}
+    run keyword if    '${check2}'=='False'    Tạo chương trình khuyến mại hóa đơn theo hình thức giảm giá hàng KOL-18737    ${campaign_name}    ${ten_hh_lodate_4}    100000    10       1
+    ...     200000    20    2    ${campaign_code}
+
 Kiểm tra chương trình khuyến mãi KOL-18749 hợp lệ
     [Arguments]    ${campaign_name}    ${campaign_code}
     ${res}    Lấy thông tin chương trình khuyến mại     ${campaign_name}
@@ -40,6 +99,16 @@ Kiểm tra chương trình khuyến mãi KOL-18749 hợp lệ
 Tạo hóa đơn với chương trình khuyến mại KOL-18749
     [Arguments]     ${social_id}     ${page_id}     ${ma_ct_km}    ${ma_hh_mua}     ${ma_hh_giam_gia}    ${so_luong_hh}
     ${resp}    Tạo hóa đơn lodate tham gia khuyến mại hóa đơn    ${social_id}     ${page_id}     ${ma_ct_km}    ${ma_hh_mua}     ${ma_hh_giam_gia}    ${so_luong_hh}
+    set test variable      ${ma_hoa_don}    ${resp.json()['Code']}
+
+Tạo hóa đơn với chương trình khuyến mại KOL-18737
+    [Arguments]     ${social_id}     ${page_id}     ${ma_ct_km}    ${ma_hh_mua}     ${ma_hh_giam_gia}    ${so_luong_hh}
+    ${resp}    Tạo hóa đơn lodate với khuyến mại nhiều dòng KOL-18737    ${social_id}     ${page_id}     ${ma_ct_km}    ${ma_hh_mua}     ${ma_hh_giam_gia}    ${so_luong_hh}
+    set test variable      ${ma_hoa_don}    ${resp.json()['Code']}
+
+Tạo hóa đơn với chương trình khuyến mại KOL-18736
+    [Arguments]     ${social_id}     ${page_id}     ${ma_ct_km}    ${ma_hh_mua}     ${ma_hh_giam_gia}    ${so_luong_hh}    ${so_luong_dc_tang}
+    ${resp}    Tạo hóa đơn lodate mua hàng tặng hàng KOL-18736         ${social_id}     ${page_id}     ${ma_ct_km}    ${ma_hh_mua}     ${ma_hh_giam_gia}    ${so_luong_hh}    ${so_luong_dc_tang}
     set test variable      ${ma_hoa_don}    ${resp.json()['Code']}
 
 Kiểm tra thông tin hóa đơn

@@ -8,7 +8,7 @@ Resource          api_dathang.robot
 Lấy thông tin khách hàng FB theo SocialId
     [Arguments]    ${social_id}     ${page_id}
     ${path}     set variable    /customers/findbysocialid?SocialIds=${social_id},${social_id},${social_id}&SocialId=${social_id}&PageIdFacebook=${page_id}
-    ${headers}    Create Dictionary     Authorization=${fb_pos_bearertoken}    branchid=${BRANCH_ID}    Content-type=application/json   retailer=${RETAILER_NAME}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    branchid=${BRANCH_ID}    Content-type=application/json   retailer=${RETAILER_NAME}
     Create Session    lolo1    ${API_URL}   verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Get Request    lolo1    ${path}    headers=${headers}
     Log    ${resp.text}
@@ -20,14 +20,16 @@ Tạo hóa đơn lodate tham gia khuyến mại hóa đơn
     ...     ${ma_ct_km}     = mã chương trình KM hoặc tên ct km
     [Arguments]    ${social_id}     ${page_id}     ${ma_ct_km}    ${ma_hh_mua}     ${ma_hh_giam_gia}    ${so_luong_hh}
     ${retailer_id}    get retailerid
+    ${sale_ch_id}     Get Sale Channel Id    Facebook
     # tt khách hàng
     ${resp1}    Lấy thông tin khách hàng FB theo SocialId     ${social_id}     ${page_id}
-    ${cust_id}    set variable     ${resp1.json()['Id']}
-    ${ten_kh}    get value from json     ${resp1.json()}    $..Name
-    ${ma_kh}    get value from json     ${resp1.json()}    $..Code
-    ${sdt_kh}    get value from json     ${resp1.json()}    $..ContactNumber
-    ${avatar}    get value from json     ${resp1.json()}    $..Avatar
-    ${conversation_id}    get regexp matches     ${avatar}[0]    psid.(\\d+)     1
+    ${cust_id}   set variable     ${resp1.json()['Id']}
+    ${ten_kh}    set variable     ${resp1.json()['Name']}
+    ${ma_kh}     set variable    ${resp1.json()['Code']}
+    ${sdt_kh}    set variable     ${EMPTY}    #${resp1.json()['ContactNumber']}
+    ${avatar}    SET VARIABLE     ${EMPTY}    #${resp1.json()}    $..Avatar
+#    ${avatar}    get value from json     ${EMPTY}    #${resp1.json()}    $..Avatar
+#    ${conversation_id}    get regexp matches     ${EMPTY}     #${avatar}[0]    psid.(\\d+)     1
     ${ui_id}    generate random string     12    [NUMBERS]
     # tt người dùng
     ${resp2}     Lấy thông tin tài khoản đang sử dụng
@@ -61,8 +63,172 @@ Tạo hóa đơn lodate tham gia khuyến mại hóa đơn
     ${tien_hang_truoc_km}    evaluate     (${gia_hh_mua}*${so_luong_hh}+${gia_hh_giam_gia}*${so_luong_hh})
     ${tien_hang}    evaluate     ${tien_hang_truoc_km}-${giam_gia_tong}
     ###
-    ${headers}    Create Dictionary     Authorization=${fb_pos_bearertoken}    branchid=${BRANCH_ID}    Content-type=application/json   retailer=${RETAILER_NAME}
-    ${data}     set variable     {"Invoice":{"BranchId":${BRANCH_ID},"RetailerId":${retailer_id},"CustomerId":${cust_id},"SoldById":${sold_id},"SoldBy":{"IdOld":0,"CompareGivenName":"${given_name}","CompareIsLimitedByTrans":false,"CompareIsShowSumRow":true,"CompareUserName":"Admin","IsTimeSheetException":false,"HasNoTimeSheetPermisstion":false,"IsRequestFromCpanel":false,"Id":${sold_id},"Email":"","GivenName":"${given_name}","MobilePhone":"${phone}","CreatedDate":"","IsActive":true,"IsAdmin":true,"RetailerId":${retailer_id},"UserName":"Admin","Type":0,"CreatedBy":0,"CanAccessAnySite":false,"LocationName":"","WardName":"","isDeleted":false,"Permissions":[],"Apps":[],"Invoices":[],"Transfers1":[],"PriceBookUsers":[],"CashFlows":[],"Invoices1":[],"Orders":[],"Returns1":[],"Manufacturings":[],"DamageItems":[],"TokenApis":[],"SmsEmailTemplates":[],"BalanceAdjustments1":[],"PointAdjustments":[],"PointAdjustmentsCreatedBy":[],"NotificationSettings":[],"DamageItems1":[],"PurchaseOrders1":[],"PurchaseReturns1":[],"CostAdjustments":[],"Devices":[],"OrderSuppliers":[],"OrderSuppliers1":[],"UserDevices":[],"PayslipPayments":[],"PayslipPaymentAllocations":[]},"SaleChannelId":369581,"OrderCode":"","Code":"Hóa đơn 1","Discount":0,"DiscountRatio":null,"InvoiceDetails":[{"BasePrice":${gia_hh_mua},"IsLotSerialControl":false,"IsBatchExpireControl":true,"IsRewardPoint":false,"Note":"","Price":${gia_hh_mua},"ProductId":${hh_mua_id},"Quantity":${so_luong_hh},"ProductCode":"${ma_hh_mua}","ProductName":"${ten_hh_mua}","Uuid":"1678${ui_id}8639","ProductBatchExpireId":${hsd_hh1},"Unit":"${unit_lodate}","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null},{"BasePrice":${gia_hh_giam_gia},"IsLotSerialControl":false,"IsBatchExpireControl":true,"IsRewardPoint":false,"Note":"","Price":${gia_hh_giam_gia},"ProductId":${hh_giam_gia_id},"Quantity":${so_luong_hh},"ProductCode":"${ma_hh_giam_gia}","Discount":${giam_gia},"DiscountRatio":${percent},"ProductName":"${ten_hh_giam_gia}","Uuid":"16${ui_id}98","ProductBatchExpireId":342196,"Unit":"${unit_lodate}","SalePromotionId":${sale_id},"PromotionParentProductId":${hh_mua_id}}],"InvoiceOrderSurcharges":[],"DeliveryDetail":{"PackageType":0,"Weight":500,"Length":1,"Width":1,"Height":1,"Price":0,"Type":0,"TypeName":"","Status":1,"UsingPriceCod":0,"UseDefaultPartner":false,"PartnerCode":null,"Receiver":"${ten_kh}","ContactNumber":"${sdt_kh}","LocationName":"","WardName":"","LastLocation":"","LastWard":"","CustomerId":${cust_id},"CustomerCode":"${ma_kh}","ExtraServicesData":{"ShipperNote":{},"PaymentBy":{}},"PartnerName":"","ExpectedDeliveryText":""},"UsingCod":1,"Payments":[{"Method":"Transfer","MethodStr":"Chuyển khoản","Amount":${tien_hang},"AccountId":0}],"Status":1,"Total":${tien_hang},"Surcharge":0,"Type":1,"Uuid":"1678${ui_id}8","addToAccount":"0","PayingAmount":${tien_hang},"Customer":{"Id":${cust_id},"Type":0,"Code":"${ma_kh}","Name":"${ten_kh}","Gender":false,"ContactNumber":"${sdt_kh}","Email":"test@123.cv","RetailerId":${retailer_id},"Debt":100000,"ModifiedDate":"2023-03-13T16:50:24.8100000+07:00","CreatedDate":"2022-12-05T23:52:10.7670000+07:00","CreatedBy":${sold_id},"LocationName":"","Uuid":"1670${ui_id}9","IsActive":true,"BranchId":${BRANCH_ID},"Avatar":"https://platform-lookaside.fbsbx.com/platform/profilepic/?psid=4121865921197502&width=1024&ext=1672572358&hash=AeSyye7SlSaoTk7MpDg","WardName":"","LastTradingDate":"2023-03-13T16:50:24.1670000+07:00","isDeleted":false,"Revision":"AAAAADhEhOM=","SearchNumber":"${sdt_kh}","HashNumber":"040875651DECD4386371099D4A6953071FA36701","HashLastestNumber":"4271EE4F2AE2C78F581108F8F4BEE79993456484","CustomerGroupDetails":[],"CustomerSocials":[],"AddressBooks":[],"PaymentAllocation":[],"CustomerSupplierCombines":[],"IdOld":0,"CompareCode":"${ma_kh}","CompareName":"${ten_kh}","GenderName":"Nữ","MustUpdateDebt":false,"MustUpdatePoint":false,"InvoiceCount":0,"IsCusSupCombine":false,"ConfirmAdjustDebt":0,"ActiveMergeCusSup":false,"DisableReplicateKyc":false,"IsOptimizeUpdateKyc":false,"ConversationId":"${conversation_id}","CusDiscountGroups":[],"Groups":false},"TotalBeforeDiscount":${tien_hang_truoc_km},"ProductDiscount":${giam_gia_tong},"InvoicePromotions":[{"SalePromotionId":${sale_id},"Type":5,"TargetType":1,"TargetProductId":${hh_mua_id},"PromotionId":${promotion_id},"ProductId":${hh_giam_gia_id},"RelatedProductId":${hh_mua_id},"DiscountRatio":${percent},"RelatedProductQty":${prereq_quantity},"ProductQty":${prereq_quantity},"CartItemUuid":"167${ui_id}639","ProductIds":"${hh_giam_gia_id}","RelatedProductIds":"${hh_mua_id}","RelatedCategoryIds":""}],"InvoiceWarranties":[],"Id":null,"FromFbPos":true}}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    branchid=${BRANCH_ID}    Content-type=application/json   retailer=${RETAILER_NAME}
+    ${data}     set variable     {"Invoice":{"BranchId":${BRANCH_ID},"RetailerId":${retailer_id},"CustomerId":${cust_id},"SoldById":${sold_id},"SoldBy":{"IdOld":0,"CompareGivenName":"${given_name}","CompareIsLimitedByTrans":false,"CompareIsShowSumRow":true,"CompareUserName":"Admin","IsTimeSheetException":false,"HasNoTimeSheetPermisstion":false,"IsRequestFromCpanel":false,"Id":${sold_id},"Email":"","GivenName":"${given_name}","MobilePhone":"${phone}","CreatedDate":"","IsActive":true,"IsAdmin":true,"RetailerId":${retailer_id},"UserName":"Admin","Type":0,"CreatedBy":0,"CanAccessAnySite":false,"LocationName":"","WardName":"","isDeleted":false,"Permissions":[],"Apps":[],"Invoices":[],"Transfers1":[],"PriceBookUsers":[],"CashFlows":[],"Invoices1":[],"Orders":[],"Returns1":[],"Manufacturings":[],"DamageItems":[],"TokenApis":[],"SmsEmailTemplates":[],"BalanceAdjustments1":[],"PointAdjustments":[],"PointAdjustmentsCreatedBy":[],"NotificationSettings":[],"DamageItems1":[],"PurchaseOrders1":[],"PurchaseReturns1":[],"CostAdjustments":[],"Devices":[],"OrderSuppliers":[],"OrderSuppliers1":[],"UserDevices":[],"PayslipPayments":[],"PayslipPaymentAllocations":[]},"SaleChannelId":${sale_ch_id},"OrderCode":"","Code":"Hóa đơn 1","Discount":0,"DiscountRatio":null,"InvoiceDetails":[{"BasePrice":${gia_hh_mua},"IsLotSerialControl":false,"IsBatchExpireControl":true,"IsRewardPoint":false,"Note":"","Price":${gia_hh_mua},"ProductId":${hh_mua_id},"Quantity":${so_luong_hh},"ProductCode":"${ma_hh_mua}","ProductName":"${ten_hh_mua}","Uuid":"1678${ui_id}8639","ProductBatchExpireId":${hsd_hh1},"Unit":"${unit_lodate}","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null},{"BasePrice":${gia_hh_giam_gia},"IsLotSerialControl":false,"IsBatchExpireControl":true,"IsRewardPoint":false,"Note":"","Price":${gia_hh_giam_gia},"ProductId":${hh_giam_gia_id},"Quantity":${so_luong_hh},"ProductCode":"${ma_hh_giam_gia}","Discount":${giam_gia},"DiscountRatio":${percent},"ProductName":"${ten_hh_giam_gia}","Uuid":"16${ui_id}98","ProductBatchExpireId":342196,"Unit":"${unit_lodate}","SalePromotionId":${sale_id},"PromotionParentProductId":${hh_mua_id}}],"InvoiceOrderSurcharges":[],"DeliveryDetail":{"PackageType":0,"Weight":500,"Length":1,"Width":1,"Height":1,"Price":0,"Type":0,"TypeName":"","Status":1,"UsingPriceCod":0,"UseDefaultPartner":false,"PartnerCode":null,"Receiver":"${ten_kh}","ContactNumber":"${sdt_kh}","LocationName":"","WardName":"","LastLocation":"","LastWard":"","CustomerId":${cust_id},"CustomerCode":"${ma_kh}","ExtraServicesData":{"ShipperNote":{},"PaymentBy":{}},"PartnerName":"","ExpectedDeliveryText":""},"UsingCod":1,"Payments":[{"Method":"Transfer","MethodStr":"Chuyển khoản","Amount":${tien_hang},"AccountId":0}],"Status":1,"Total":${tien_hang},"Surcharge":0,"Type":1,"Uuid":"1678${ui_id}8","addToAccount":"0","PayingAmount":${tien_hang},"Customer":{"Id":${cust_id},"Type":0,"Code":"${ma_kh}[0]","Name":"${ten_kh}","Gender":false,"ContactNumber":"${sdt_kh}","Email":"test@123.cv","RetailerId":${retailer_id},"Debt":100000,"ModifiedDate":"2023-03-13T16:50:24.8100000+07:00","CreatedDate":"2022-12-05T23:52:10.7670000+07:00","CreatedBy":${sold_id},"LocationName":"","Uuid":"1670${ui_id}9","IsActive":true,"BranchId":${BRANCH_ID},"Avatar":"https://platform-lookaside.fbsbx.com/platform/profilepic/?psid=4121865921197502&width=1024&ext=1672572358&hash=AeSyye7SlSaoTk7MpDg","WardName":"","LastTradingDate":"2023-03-13T16:50:24.1670000+07:00","isDeleted":false,"Revision":"AAAAADhEhOM=","SearchNumber":"${sdt_kh}","HashNumber":"040875651DECD4386371099D4A6953071FA36701","HashLastestNumber":"4271EE4F2AE2C78F581108F8F4BEE79993456484","CustomerGroupDetails":[],"CustomerSocials":[],"AddressBooks":[],"PaymentAllocation":[],"CustomerSupplierCombines":[],"IdOld":0,"CompareCode":"${ma_kh}","CompareName":"${ten_kh}","GenderName":"Nữ","MustUpdateDebt":false,"MustUpdatePoint":false,"InvoiceCount":0,"IsCusSupCombine":false,"ConfirmAdjustDebt":0,"ActiveMergeCusSup":false,"DisableReplicateKyc":false,"IsOptimizeUpdateKyc":false,"ConversationId":"${conversation_id}","CusDiscountGroups":[],"Groups":false},"TotalBeforeDiscount":${tien_hang_truoc_km},"ProductDiscount":${giam_gia_tong},"InvoicePromotions":[{"SalePromotionId":${sale_id},"Type":5,"TargetType":1,"TargetProductId":${hh_mua_id},"PromotionId":${promotion_id},"ProductId":${hh_giam_gia_id},"RelatedProductId":${hh_mua_id},"DiscountRatio":${percent},"RelatedProductQty":${prereq_quantity},"ProductQty":${prereq_quantity},"CartItemUuid":"167${ui_id}639","ProductIds":"${hh_giam_gia_id}","RelatedProductIds":"${hh_mua_id}","RelatedCategoryIds":""}],"InvoiceWarranties":[],"Id":null,"FromFbPos":true}}
+    Log    ${data}
+    Create Session    lolo1    ${URL}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    Post Request    lolo1    /api/invoices   data=${data}  headers=${headers}
+    Log    ${resp.text}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    log to console     ${resp.json()['Code']}
+    [Return]     ${resp}
+
+Tạo hóa đơn lodate với khuyến mại nhiều dòng KOL-18737
+    [Documentation]        1. Gian hàng bật áp dụng tự động KM , bật áp dụng gộp
+    ...                    2. Tạo hóa đơn với  hàng A dòng 1 giá bán = 150k            3. Thêm dòng cho hàng A giá bán dòng 2 = 100k
+    ...                    CTKM:               hóa đơn từ 100k giảm giá 10% 1 hàng lô B       hóa đơn từ 200k giảm giá 20% 2 hàng lô B
+    ...     ${ma_ct_km}     = mã chương trình KM hoặc tên ct km
+    [Arguments]    ${social_id}     ${page_id}     ${ma_ct_km}    ${ma_hh_mua}     ${ma_hh_giam_gia}    ${so_luong_hh}
+    ${retailer_id}    get retailerid
+    ${sale_ch_id}     Get Sale Channel Id    Facebook
+    # tt khách hàng
+    ${resp1}    Lấy thông tin khách hàng FB theo SocialId     ${social_id}     ${page_id}
+    ${cust_id}   set variable     ${resp1.json()['Id']}
+    ${ten_kh}    set variable     ${resp1.json()['Name']}
+    ${ma_kh}     set variable    ${resp1.json()['Code']}
+    ${sdt_kh}    set variable     ${resp1.json()['ContactNumber']}
+    ${avatar}    get value from json     ${resp1.json()}    $..Avatar
+    ${conversation_id}    get regexp matches     ${avatar}[0]    psid.(\\d+)     1
+    ${ui_id}    generate random string     12    [NUMBERS]
+    # tt người dùng
+    ${resp2}     Lấy thông tin tài khoản đang sử dụng
+    ${sold_id}    set variable     ${resp2.json()['Id']}
+    ${given_name}    set variable     ${resp2.json()['CompareGivenName']}
+    ${phone}    set variable     ${resp2.json()['MobilePhone']}
+    ## tt hàng hóa mua
+    ${sp1_inf}          Lấy thông tin hàng hóa KV    ${ma_hh_mua}
+    ${ten_hh_mua}       set variable     ${sp1_inf['Data'][0]['FullName']}
+    ${hh_mua_id}        set variable     ${sp1_inf['Data'][0]['Id']}
+    ${gia_hh_mua}       set variable     ${sp1_inf['Data'][0]['BasePrice']}
+    ${category_id}      set variable     ${sp1_inf['Data'][0]['CategoryId']}
+    ${unit_lodate}      set variable     ${sp1_inf['Data'][0]['UnitListStr']}
+    ${lodate1}    Lấy thông tin lô - hạn sử dụng của hàng lodate    ${ma_hh_mua}
+    ${hsd_hh1}    set variable     ${lodate1.json()['Data'][0]['Id']}
+    # tt hàng hóa khuyến mại
+    ${sp2_inf}    Lấy thông tin hàng hóa KV    ${ma_hh_giam_gia}
+    ${ten_hh_giam_gia}    set variable     ${sp2_inf['Data'][0]['FullName']}
+    ${hh_giam_gia_id}     set variable     ${sp2_inf['Data'][0]['Id']}
+    ${gia_hh_giam_gia}      set variable     ${sp2_inf['Data'][0]['BasePrice']}
+    ${lodate2}    Lấy thông tin lô - hạn sử dụng của hàng lodate    ${ma_hh_giam_gia}
+    ${hsd_hh2}    set variable     ${lodate2.json()['Data'][0]['Id']}
+    # Lấy thông tin khuyến mại trong mã KM
+    ${resp3}    Lấy thông tin chương trình khuyến mại    ${ma_ct_km}
+    ${percent}    get value from json    ${resp3.json()}     $..SalePromotions[?(@.ReceivedQuantity==${so_luong_hh})].ProductDiscountRatio
+    ${percent}    set variable if    ${percent}      ${percent}[0]    0
+    ${sale_id}    Get Value From Json    ${resp3.json()}     $..SalePromotions[?(@.ReceivedQuantity==${so_luong_hh})].Id
+    ${promotion_id}    set variable    ${resp3.json()['Data'][0]['Id']}
+    ${giam_gia}    evaluate     (${percent}*${gia_hh_giam_gia})/100
+    ${giam_gia_tong}    evaluate     (${so_luong_hh}*${percent}*${gia_hh_giam_gia})/100
+    ${tien_hang_truoc_km}    evaluate     (${gia_hh_mua}*${so_luong_hh}+${gia_hh_giam_gia}*${so_luong_hh})
+    ${tien_hang}    evaluate     ${tien_hang_truoc_km}-${giam_gia_tong}
+    ###
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    branchid=${BRANCH_ID}    Content-type=application/json   retailer=${RETAILER_NAME}
+    ${data}     set variable     {"Invoice":{"BranchId":${BRANCH_ID},"RetailerId":${retailer_id},"CustomerId":${cust_id},"SoldById":${sold_id},"SoldBy":{"IdOld":0,"CompareGivenName":"${given_name}","CompareIsLimitedByTrans":false,"CompareIsShowSumRow":true,"CompareUserName":"Admin","IsTimeSheetException":false,"HasNoTimeSheetPermisstion":false,"IsRequestFromCpanel":false,"Id":${sold_id},"Email":"","GivenName":"${given_name}","MobilePhone":"{phone}","CreatedDate":"","IsActive":true,"IsAdmin":true,"RetailerId":${retailer_id},"UserName":"Admin","Type":0,"CreatedBy":0,"CanAccessAnySite":false,"LocationName":"","WardName":"","isDeleted":false,"Permissions":[],"Apps":[],"Invoices":[],"Transfers1":[],"PriceBookUsers":[],"CashFlows":[],"Invoices1":[],"Orders":[],"Returns1":[],"Manufacturings":[],"DamageItems":[],"TokenApis":[],"SmsEmailTemplates":[],"BalanceAdjustments1":[],"PointAdjustments":[],"PointAdjustmentsCreatedBy":[],"NotificationSettings":[],"DamageItems1":[],"PurchaseOrders1":[],"PurchaseReturns1":[],"CostAdjustments":[],"Devices":[],"OrderSuppliers":[],"OrderSuppliers1":[],"UserDevices":[],"PayslipPayments":[],"PayslipPaymentAllocations":[]},"SaleChannelId":${sale_ch_id},"OrderCode":"","Code":"Hóa đơn 1","Discount":0,"DiscountRatio":null,"InvoiceDetails":[{"BasePrice":${gia_hh_mua},"IsLotSerialControl":false,"IsBatchExpireControl":true,"IsRewardPoint":false,"Note":"","Price":${gia_hh_mua},"ProductId":${hh_mua_id},"Quantity":1,"ProductCode":"${ma_hh_mua}","ProductName":"${ten_hh_mua}","Uuid":"${ui_id}","ProductBatchExpireId":${hsd_hh1},"Unit":"${unit_lodate}","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null},{"BasePrice":${gia_hh_mua},"IsLotSerialControl":false,"IsBatchExpireControl":true,"IsRewardPoint":false,"Note":"","Price":${gia_hh_mua},"ProductId":${hh_mua_id},"Quantity":1,"ProductCode":"${ma_hh_mua}","ProductName":"${ten_hh_mua}","Uuid":"16${ui_id}97","ProductBatchExpireId":${hsd_hh1},"Unit":"${unit_lodate}","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null},{"BasePrice":${gia_hh_giam_gia},"IsLotSerialControl":false,"IsBatchExpireControl":true,"IsRewardPoint":false,"Note":"","Price":${gia_hh_giam_gia},"ProductId":${hh_giam_gia_id},"Quantity":${so_luong_hh},"ProductCode":"${ma_hh_giam_gia}","Discount":${giam_gia},"DiscountRatio":${percent},"ProductName":"${ten_hh_giam_gia}","Uuid":"${ui_id}47","ProductBatchExpireId":${hsd_hh2},"Unit":"${unit_lodate}","SalePromotionId":${sale_id}[0]}],"InvoiceOrderSurcharges":[],"DeliveryDetail":{"PackageType":0,"Weight":500,"Length":1,"Width":1,"Height":1,"Price":0,"Type":0,"TypeName":"","Status":1,"UsingPriceCod":0,"UseDefaultPartner":false,"PartnerCode":null,"Receiver":"${ten_kh}","ContactNumber":"${sdt_kh}","LocationName":"","WardName":"","LastLocation":"","LastWard":"","CustomerId":${cust_id},"CustomerCode":"${ma_kh}","ExtraServicesData":{"ShipperNote":{},"PaymentBy":{}},"PartnerName":"","ExpectedDeliveryText":""},"UsingCod":1,"Payments":[{"Method":"Transfer","MethodStr":"Chuyển khoản","Amount":${tien_hang},"AccountId":0}],"Status":1,"Total":${tien_hang},"Surcharge":0,"Type":1,"Uuid":"${ui_id}","addToAccount":"0","PayingAmount":${tien_hang},"Customer":{"Id":${cust_id},"Type":0,"Code":"${ma_kh}","Name":"${ten_kh}","Gender":false,"ContactNumber":"${sdt_kh}","Email":"","RetailerId":${retailer_id},"Debt":${gia_hh_giam_gia},"ModifiedDate":"2023-03-14T10:29:20.1600000+07:00","CreatedDate":"2022-12-05T23:52:10.7670000+07:00","CreatedBy":${sold_id},"LocationName":"","Uuid":"${ui_id}","IsActive":true,"BranchId":${BRANCH_ID},"Avatar":"${avatar}","WardName":"","LastTradingDate":"2023-03-14T10:29:19.7030000+07:00","isDeleted":false,"Revision":"AAAAADhd/rc=","SearchNumber":"${sdt_kh}","HashNumber":"040875651DECD4386371099D4A6953071FA36701","HashLastestNumber":"4271EE4F2AE2C78F581108F8F4BEE79993456484","CustomerGroupDetails":[],"CustomerSocials":[],"AddressBooks":[],"PaymentAllocation":[],"CustomerSupplierCombines":[],"IdOld":0,"CompareCode":"${ma_kh}","CompareName":"${ten_kh}","GenderName":"","MustUpdateDebt":false,"MustUpdatePoint":false,"InvoiceCount":0,"IsCusSupCombine":false,"ConfirmAdjustDebt":0,"ActiveMergeCusSup":false,"DisableReplicateKyc":false,"IsOptimizeUpdateKyc":false,"ConversationId":"${conversation_id}"},"TotalBeforeDiscount":${tien_hang_truoc_km},"ProductDiscount":${giam_gia},"InvoicePromotions":[{"Type":3,"TargetType":0,"SalePromotionId":${sale_id}[0],"PromotionId":${promotion_id},"ProductId":${hh_giam_gia_id},"ProductQty":${so_luong_hh},"PromotionInfo":"","PrintPromotionInfo":"","ProductIds":"${hh_giam_gia_id}"}],"InvoiceWarranties":[],"Id":null,"FromFbPos":true}}
+    Log    ${data}
+    Create Session    lolo1    ${URL}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    Post Request    lolo1    /api/invoices   data=${data}  headers=${headers}
+    Log    ${resp.text}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    log to console     ${resp.json()['Code']}
+    [Return]     ${resp}
+
+Tạo hóa đơn lodate mua hàng tặng hàng KOL-18736
+    [Documentation]        Mua hàng 2 dòng, có đơn hàng gía trị 300k -> khuyến mại tặng 1 hàng lodate A, mua hàng có đơn giá > 400k tặng 2 hàng loadte B
+    [Arguments]    ${social_id}     ${page_id}     ${ma_ct_km}    ${ma_hh_mua}     ${ma_hh_giam_gia}    ${so_luong_hh}    ${so_luong_dc_tang}
+    ${retailer_id}    get retailerid
+    ${sale_ch_id}     Get Sale Channel Id    Facebook
+    # tt khách hàng
+    ${resp1}    Lấy thông tin khách hàng FB theo SocialId     ${social_id}     ${page_id}
+    ${cust_id}   set variable     ${resp1.json()['Id']}
+    ${ten_kh}    set variable     ${resp1.json()['Name']}
+    ${ma_kh}     set variable    ${resp1.json()['Code']}
+    ${sdt_kh}    set variable     ${resp1.json()['ContactNumber']}
+    ${avatar}    get value from json     ${resp1.json()}    $..Avatar
+    ${conversation_id}    get regexp matches     ${avatar}[0]    psid.(\\d+)     1
+    ${ui_id}    generate random string     12    [NUMBERS]
+    # tt người dùng
+    ${resp2}     Lấy thông tin tài khoản đang sử dụng
+    ${sold_id}    set variable     ${resp2.json()['Id']}
+    ${given_name}    set variable     ${resp2.json()['CompareGivenName']}
+    ${phone}    set variable     ${resp2.json()['MobilePhone']}
+    ## tt hàng hóa mua
+    ${sp1_inf}          Lấy thông tin hàng hóa KV    ${ma_hh_mua}
+    ${ten_hh_mua}       set variable     ${sp1_inf['Data'][0]['FullName']}
+    ${hh_mua_id}        set variable     ${sp1_inf['Data'][0]['Id']}
+    ${gia_hh_mua}       set variable     ${sp1_inf['Data'][0]['BasePrice']}
+    ${category_id}      set variable     ${sp1_inf['Data'][0]['CategoryId']}
+    ${unit_lodate}      set variable     ${sp1_inf['Data'][0]['UnitListStr']}
+    ${lodate1}    Lấy thông tin lô - hạn sử dụng của hàng lodate    ${ma_hh_mua}
+    ${hsd_hh1}    set variable     ${lodate1.json()['Data'][0]['Id']}
+    # tt hàng hóa khuyến mại
+    ${sp2_inf}    Lấy thông tin hàng hóa KV    ${ma_hh_giam_gia}
+    ${ten_hh_giam_gia}    set variable     ${sp2_inf['Data'][0]['FullName']}
+    ${hh_giam_gia_id}     set variable     ${sp2_inf['Data'][0]['Id']}
+    ${gia_hh_giam_gia}      set variable     ${sp2_inf['Data'][0]['BasePrice']}
+    ${lodate2}    Lấy thông tin lô - hạn sử dụng của hàng lodate    ${ma_hh_giam_gia}
+    ${hsd_hh2}    set variable     ${lodate2.json()['Data'][0]['Id']}
+    # Lấy thông tin khuyến mại trong mã KM
+    ${resp3}    Lấy thông tin chương trình khuyến mại    ${ma_ct_km}
+    ${sale_id}    Get Value From Json    ${resp3.json()}     $..SalePromotions[?(@.ReceivedQuantity==${so_luong_dc_tang})].Id
+    ${promotion_id}    set variable    ${resp3.json()['Data'][0]['Id']}
+    ${giam_gia}    evaluate     ${gia_hh_giam_gia}*${so_luong_dc_tang}
+    ${tien_hang_truoc_km}    evaluate     (${gia_hh_mua}*${so_luong_hh}+${gia_hh_giam_gia}*${so_luong_dc_tang})
+    ${tien_hang}    evaluate    (${gia_hh_mua}*${so_luong_hh})
+    ###
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    branchid=${BRANCH_ID}    Content-type=application/json   retailer=${RETAILER_NAME}
+    ${data}     set variable     {"Invoice":{"BranchId":${BRANCH_ID},"RetailerId":${retailer_id},"CustomerId":${cust_id},"SoldById":${sold_id},"SoldBy":{"IdOld":0,"CompareGivenName":"Hoàng Thị Sinh","CompareIsLimitedByTrans":false,"CompareIsShowSumRow":true,"CompareUserName":"Admin","IsTimeSheetException":false,"HasNoTimeSheetPermisstion":false,"IsRequestFromCpanel":false,"Id":${sold_id},"Email":"","GivenName":"${given_name}","MobilePhone":"${phone}","CreatedDate":"","IsActive":true,"IsAdmin":true,"RetailerId":${retailer_id},"UserName":"Admin","Type":0,"CreatedBy":0,"CanAccessAnySite":false,"LocationName":"","WardName":"","isDeleted":false,"Permissions":[],"Apps":[],"Invoices":[],"Transfers1":[],"PriceBookUsers":[],"CashFlows":[],"Invoices1":[],"Orders":[],"Returns1":[],"Manufacturings":[],"DamageItems":[],"TokenApis":[],"SmsEmailTemplates":[],"BalanceAdjustments1":[],"PointAdjustments":[],"PointAdjustmentsCreatedBy":[],"NotificationSettings":[],"DamageItems1":[],"PurchaseOrders1":[],"PurchaseReturns1":[],"CostAdjustments":[],"Devices":[],"OrderSuppliers":[],"OrderSuppliers1":[],"UserDevices":[],"PayslipPayments":[],"PayslipPaymentAllocations":[]},"SaleChannelId":${sale_ch_id},"OrderCode":"","Code":"Hóa đơn 1","Discount":0,"DiscountRatio":null,"InvoiceDetails":[{"BasePrice":${gia_hh_mua},"IsLotSerialControl":false,"IsBatchExpireControl":true,"IsRewardPoint":false,"Note":"","Price":${gia_hh_mua},"ProductId":${hh_mua_id},"Quantity":${so_luong_hh},"ProductCode":"${ma_hh_mua}","ProductName":"${ten_hh_mua}","Uuid":"${ui_id}","ProductBatchExpireId":${hsd_hh1},"Unit":"${unit_lodate}","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null},{"BasePrice":${gia_hh_giam_gia},"IsLotSerialControl":false,"IsBatchExpireControl":true,"IsRewardPoint":false,"Note":"","Price":${gia_hh_giam_gia},"ProductId":${hh_giam_gia_id},"Quantity":2,"ProductCode":"${ma_hh_giam_gia}","Discount":${gia_hh_giam_gia},"ProductName":"${ten_hh_giam_gia}","OriginPrice":${gia_hh_giam_gia},"Uuid":"1678${ui_id}4","ProductBatchExpireId":${hsd_hh2},"Unit":"${unit_lodate}","SalePromotionId":${sale_id}}],"InvoiceOrderSurcharges":[],"DeliveryDetail":{"PackageType":0,"Weight":500,"Length":1,"Width":1,"Height":1,"Price":0,"Type":0,"TypeName":"","Status":1,"UsingPriceCod":0,"UseDefaultPartner":false,"PartnerCode":null,"Receiver":"${ten_kh}","ContactNumber":"${sdt_kh}","LocationName":"","WardName":"","LastLocation":"","LastWard":"","CustomerId":${cust_id},"CustomerCode":"${ma_kh}","ExtraServicesData":{"ShipperNote":{},"PaymentBy":{}},"PartnerName":"","ExpectedDeliveryText":""},"UsingCod":1,"Payments":[{"Method":"Transfer","MethodStr":"Chuyển khoản","Amount":${tien_hang},"AccountId":0}],"Status":1,"Total":${tien_hang},"Surcharge":0,"Type":1,"Uuid":"167${ui_id}021","addToAccount":"0","PayingAmount":${tien_hang},"Customer":{"Id":${cust_id},"Type":0,"Code":"${ma_kh}","Name":"${ten_kh}","Gender":false,"ContactNumber":"${sdt_kh}","Email":"","RetailerId":${retailer_id},"Debt":100000,"ModifiedDate":"2023-03-15T14:13:03.0170000+07:00","CreatedDate":"2022-12-05T23:52:10.7670000+07:00","CreatedBy":${sold_id},"LocationName":"","Uuid":"1670${ui_id}169","IsActive":true,"BranchId":${BRANCH_ID},"Avatar":"${avatar}","WardName":"","LastTradingDate":"2023-03-15T14:13:02.6600000+07:00","isDeleted":false,"Revision":"AAAAADiJHDM=","SearchNumber":"${sdt_kh}","HashNumber":"040875651DECD4386371099D4A6953071FA36701","HashLastestNumber":"4271EE4F2AE2C78F581108F8F4BEE79993456484","CustomerGroupDetails":[],"CustomerSocials":[],"AddressBooks":[],"PaymentAllocation":[],"CustomerSupplierCombines":[],"IdOld":0,"CompareCode":"${ma_kh}","CompareName":"${ten_kh}","GenderName":"Nữ","MustUpdateDebt":false,"MustUpdatePoint":false,"InvoiceCount":0,"IsCusSupCombine":false,"ConfirmAdjustDebt":0,"ActiveMergeCusSup":false,"DisableReplicateKyc":false,"IsOptimizeUpdateKyc":false,"ConversationId":"${conversation_id}","CusDiscountGroups":[],"Groups":false},"TotalBeforeDiscount":${tien_hang_truoc_km},"ProductDiscount":${giam_gia},"InvoicePromotions":[{"Type":2,"TargetType":0,"SalePromotionId":${sale_id},"PromotionId":${promotion_id},"ProductId":${hh_giam_gia_id},"ProductQty":${so_luong_dc_tang},"ProductIds":"${hh_giam_gia_id}"}],"InvoiceWarranties":[],"Id":null,"FromFbPos":true}}
+    Log    ${data}
+    Create Session    lolo1    ${URL}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    Post Request    lolo1    /api/invoices   data=${data}  headers=${headers}
+    Log    ${resp.text}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    log to console     ${resp.json()['Code']}
+    [Return]     ${resp}
+
+Tạo hóa đơn theo CTKM giảm giá theo số lượng mua KOL-18716
+    [Arguments]    ${social_id}     ${page_id}     ${ma_ct_km}    ${ma_hh_mua}     ${ma_hh_giam_gia}    ${so_luong_hh}    ${so_luong_dc_tang}
+    ${retailer_id}    get retailerid
+    ${sale_ch_id}     Get Sale Channel Id    Facebook
+    # tt khách hàng
+    ${resp1}    Lấy thông tin khách hàng FB theo SocialId     ${social_id}     ${page_id}
+    ${cust_id}   set variable     ${resp1.json()['Id']}
+    ${ten_kh}    set variable     ${resp1.json()['Name']}
+    ${ma_kh}     set variable    ${resp1.json()['Code']}
+    ${sdt_kh}    set variable     ${resp1.json()['ContactNumber']}
+    ${avatar}    get value from json     ${resp1.json()}    $..Avatar
+    ${conversation_id}    get regexp matches     ${avatar}[0]    psid.(\\d+)     1
+    ${ui_id}    generate random string     12    [NUMBERS]
+    # tt người dùng
+    ${resp2}     Lấy thông tin tài khoản đang sử dụng
+    ${sold_id}    set variable     ${resp2.json()['Id']}
+    ${given_name}    set variable     ${resp2.json()['CompareGivenName']}
+    ${phone}    set variable     ${resp2.json()['MobilePhone']}
+    ## tt hàng hóa mua
+    ${sp1_inf}          Lấy thông tin hàng hóa KV    ${ma_hh_mua}
+    ${ten_hh_mua}       set variable     ${sp1_inf['Data'][0]['FullName']}
+    ${hh_mua_id}        set variable     ${sp1_inf['Data'][0]['Id']}
+    ${gia_hh_mua}       set variable     ${sp1_inf['Data'][0]['BasePrice']}
+    ${category_id}      set variable     ${sp1_inf['Data'][0]['CategoryId']}
+    ${unit_lodate}      set variable     ${sp1_inf['Data'][0]['UnitListStr']}
+    ${lodate1}    Lấy thông tin lô - hạn sử dụng của hàng lodate    ${ma_hh_mua}
+    ${hsd_hh1}    set variable     ${lodate1.json()['Data'][0]['Id']}
+    # tt hàng hóa khuyến mại
+    ${sp2_inf}    Lấy thông tin hàng hóa KV    ${ma_hh_giam_gia}
+    ${ten_hh_giam_gia}    set variable     ${sp2_inf['Data'][0]['FullName']}
+    ${hh_giam_gia_id}     set variable     ${sp2_inf['Data'][0]['Id']}
+    ${gia_hh_giam_gia}      set variable     ${sp2_inf['Data'][0]['BasePrice']}
+    ${lodate2}    Lấy thông tin lô - hạn sử dụng của hàng lodate    ${ma_hh_giam_gia}
+    ${hsd_hh2}    set variable     ${lodate2.json()['Data'][0]['Id']}
+    # Lấy thông tin khuyến mại trong mã KM
+    ${resp3}    Lấy thông tin chương trình khuyến mại    ${ma_ct_km}
+    ${sale_id}    Get Value From Json    ${resp3.json()}     $..SalePromotions[?(@.ReceivedQuantity==${so_luong_dc_tang})].Id
+    ${promotion_id}    set variable    ${resp3.json()['Data'][0]['Id']}
+    ${giam_gia}    evaluate     ${gia_hh_giam_gia}*${so_luong_dc_tang}
+    ${tien_hang_truoc_km}    evaluate     (${gia_hh_mua}*${so_luong_hh}+${gia_hh_giam_gia}*${so_luong_dc_tang})
+    ${tien_hang}    evaluate    (${gia_hh_mua}*${so_luong_hh})
+    ###
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    branchid=${BRANCH_ID}    Content-type=application/json   retailer=${RETAILER_NAME}
+    ${data}     set variable     {"Invoice":{"BranchId":${BRANCH_ID},"RetailerId":${retailer_id},"CustomerId":${cust_id},"SoldById":${sold_id},"SoldBy":{"IdOld":0,"CompareGivenName":"Hoàng Thị Sinh","CompareIsLimitedByTrans":false,"CompareIsShowSumRow":true,"CompareUserName":"Admin","IsTimeSheetException":false,"HasNoTimeSheetPermisstion":false,"IsRequestFromCpanel":false,"Id":${sold_id},"Email":"","GivenName":"${given_name}","MobilePhone":"${phone}","CreatedDate":"","IsActive":true,"IsAdmin":true,"RetailerId":${retailer_id},"UserName":"Admin","Type":0,"CreatedBy":0,"CanAccessAnySite":false,"LocationName":"","WardName":"","isDeleted":false,"Permissions":[],"Apps":[],"Invoices":[],"Transfers1":[],"PriceBookUsers":[],"CashFlows":[],"Invoices1":[],"Orders":[],"Returns1":[],"Manufacturings":[],"DamageItems":[],"TokenApis":[],"SmsEmailTemplates":[],"BalanceAdjustments1":[],"PointAdjustments":[],"PointAdjustmentsCreatedBy":[],"NotificationSettings":[],"DamageItems1":[],"PurchaseOrders1":[],"PurchaseReturns1":[],"CostAdjustments":[],"Devices":[],"OrderSuppliers":[],"OrderSuppliers1":[],"UserDevices":[],"PayslipPayments":[],"PayslipPaymentAllocations":[]},"SaleChannelId":${sale_ch_id},"OrderCode":"","Code":"Hóa đơn 1","Discount":0,"DiscountRatio":null,"InvoiceDetails":[{"BasePrice":${gia_hh_mua},"IsLotSerialControl":false,"IsBatchExpireControl":true,"IsRewardPoint":false,"Note":"","Price":${gia_hh_mua},"ProductId":${hh_mua_id},"Quantity":${so_luong_hh},"ProductCode":"${ma_hh_mua}","ProductName":"${ten_hh_mua}","Uuid":"${ui_id}","ProductBatchExpireId":${hsd_hh1},"Unit":"${unit_lodate}","SalePromotionId":null,"PriceByPromotion":null,"PromotionParentProductId":null},{"BasePrice":${gia_hh_giam_gia},"IsLotSerialControl":false,"IsBatchExpireControl":true,"IsRewardPoint":false,"Note":"","Price":${gia_hh_giam_gia},"ProductId":${hh_giam_gia_id},"Quantity":2,"ProductCode":"${ma_hh_giam_gia}","Discount":${gia_hh_giam_gia},"ProductName":"${ten_hh_giam_gia}","OriginPrice":${gia_hh_giam_gia},"Uuid":"1678${ui_id}4","ProductBatchExpireId":${hsd_hh2},"Unit":"${unit_lodate}","SalePromotionId":${sale_id}}],"InvoiceOrderSurcharges":[],"DeliveryDetail":{"PackageType":0,"Weight":500,"Length":1,"Width":1,"Height":1,"Price":0,"Type":0,"TypeName":"","Status":1,"UsingPriceCod":0,"UseDefaultPartner":false,"PartnerCode":null,"Receiver":"${ten_kh}","ContactNumber":"${sdt_kh}","LocationName":"","WardName":"","LastLocation":"","LastWard":"","CustomerId":${cust_id},"CustomerCode":"${ma_kh}","ExtraServicesData":{"ShipperNote":{},"PaymentBy":{}},"PartnerName":"","ExpectedDeliveryText":""},"UsingCod":1,"Payments":[{"Method":"Transfer","MethodStr":"Chuyển khoản","Amount":${tien_hang},"AccountId":0}],"Status":1,"Total":${tien_hang},"Surcharge":0,"Type":1,"Uuid":"167${ui_id}021","addToAccount":"0","PayingAmount":${tien_hang},"Customer":{"Id":${cust_id},"Type":0,"Code":"${ma_kh}","Name":"${ten_kh}","Gender":false,"ContactNumber":"${sdt_kh}","Email":"","RetailerId":${retailer_id},"Debt":100000,"ModifiedDate":"2023-03-15T14:13:03.0170000+07:00","CreatedDate":"2022-12-05T23:52:10.7670000+07:00","CreatedBy":${sold_id},"LocationName":"","Uuid":"1670${ui_id}169","IsActive":true,"BranchId":${BRANCH_ID},"Avatar":"${avatar}","WardName":"","LastTradingDate":"2023-03-15T14:13:02.6600000+07:00","isDeleted":false,"Revision":"AAAAADiJHDM=","SearchNumber":"${sdt_kh}","HashNumber":"040875651DECD4386371099D4A6953071FA36701","HashLastestNumber":"4271EE4F2AE2C78F581108F8F4BEE79993456484","CustomerGroupDetails":[],"CustomerSocials":[],"AddressBooks":[],"PaymentAllocation":[],"CustomerSupplierCombines":[],"IdOld":0,"CompareCode":"${ma_kh}","CompareName":"${ten_kh}","GenderName":"Nữ","MustUpdateDebt":false,"MustUpdatePoint":false,"InvoiceCount":0,"IsCusSupCombine":false,"ConfirmAdjustDebt":0,"ActiveMergeCusSup":false,"DisableReplicateKyc":false,"IsOptimizeUpdateKyc":false,"ConversationId":"${conversation_id}","CusDiscountGroups":[],"Groups":false},"TotalBeforeDiscount":${tien_hang_truoc_km},"ProductDiscount":${giam_gia},"InvoicePromotions":[{"Type":2,"TargetType":0,"SalePromotionId":${sale_id},"PromotionId":${promotion_id},"ProductId":${hh_giam_gia_id},"ProductQty":${so_luong_dc_tang},"ProductIds":"${hh_giam_gia_id}"}],"InvoiceWarranties":[],"Id":null,"FromFbPos":true}}
     Log    ${data}
     Create Session    lolo1    ${URL}   verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo1    /api/invoices   data=${data}  headers=${headers}
@@ -73,7 +239,7 @@ Tạo hóa đơn lodate tham gia khuyến mại hóa đơn
 
 Get Sale Channel Id
     [Arguments]    ${ten_kenh_ban}
-    ${headers}    Create Dictionary      Authorization=${fb_pos_bearertoken}     branchid=${BRANCH_ID}    Content-type=application/json     retailer=${RETAILER_NAME}
+    ${headers}    Create Dictionary      Authorization=${bearertoken}     branchid=${BRANCH_ID}    Content-type=application/json     retailer=${RETAILER_NAME}
     Create Session    lolo1     ${URL}   headers=${headers}    verify=True      timeout=${timeout}     max_retries=${max_retries}
     ${response}     Get Request    lolo1      /api/salechannel
     log    ${response.text}
@@ -86,10 +252,10 @@ Tạo đơn đặt hàng lodate
     ${product_id}   Get product id thr API    ${product_code}
     ${id_nhanvien}  Get User ID by UserName     Admin
     ${Sale_channel_id}     Get Sale Channel Id     ${ten_kenh_ban}
-    ${headers}    Create Dictionary     Authorization=${fb_pos_bearertoken}    branchid=${BRANCH_ID}    Content-type=application/json     retailer=${RETAILER_NAME}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    branchid=${BRANCH_ID}    Content-type=application/json     retailer=${RETAILER_NAME}
     ${data}     set variable    {"Order":{"BranchId":${BRANCH_ID},"RetailerId":${fb_pos_retailer_id},"CustomerId":${id_kh},"SoldById":${id_nhanvien},"SaleChannelId": ${Sale_channel_id},"OrderDetails":[{"BasePrice":340000,"IsRewardPoint":true,"Note":"","Price":340000,"ProductId":${product_id},"ProductBatchExpireId": null,"Quantity":${so_luong_ban}],"Payments":[{"Method":"Transfer","MethodStr":"Chuyểnkhoản","Amount":340000,"AccountId":0}],"Status":1,"Total":340000,"addToAccount":"0","PayingAmount":340000,"TotalBeforeDiscount":340000,"FromFbPos":true}}
     Log    ${data}
-    ${headers}    Create Dictionary     Authorization=${fb_pos_bearertoken}    branchid=${BRANCH_ID}    Content-type=application/json   retailer=${RETAILER_NAME}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    branchid=${BRANCH_ID}    Content-type=application/json   retailer=${RETAILER_NAME}
     Create Session    lolo1    ${URL}   verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo1    /api/orders   data=${data}  headers=${headers}
     Log    ${resp.text}
@@ -103,7 +269,7 @@ Tạo hóa đơn lodate
     ${id_nhanvien}  Get User ID by UserName     Admin
     ${Sale_channel_id}     Get Sale Channel Id     ${ten_kenh_ban}
     ${get_id_lo}    Get id lo tab Lo - HSD frm API     ${product_code}   ${input_tenlo}
-    ${headers}    Create Dictionary     Authorization=${fb_pos_bearertoken}    branchid=${BRANCH_ID}    Content-type=application/json   retailer=${RETAILER_NAME}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    branchid=${BRANCH_ID}    Content-type=application/json   retailer=${RETAILER_NAME}
     ${data}     set variable    {"Invoice":{"BranchId":${BRANCH_ID},"RetailerId":${fb_pos_retailer_id},"CustomerId":${id_kh},"SoldById":${id_nhanvien},"SaleChannelId": ${Sale_channel_id},"InvoiceDetails":[{"BasePrice":100000,"Price":100000,"ProductId":${product_id},"ProductBatchExpireId":${get_id_lo},"Quantity":${so_luong_ban}}],"Payments":[{"Method":"Transfer","MethodStr":"Chuyểnkhoản","Amount":100000,"AccountId":0}],"Total":100000,"Type":1,"addToAccount":"0","PayingAmount":100000,"TotalBeforeDiscount":100000,"FromFbPos":true}}
     Log    ${data}
     Create Session    lolo1    ${URL}   verify=True   timeout=${timeout}     max_retries=${max_retries}
@@ -119,7 +285,7 @@ Tạo hóa đơn lodate có nhiều dòng
     ${id_nhanvien}  Get User ID by UserName     Admin
     ${Sale_channel_id}     Get Sale Channel Id     ${ten_kenh_ban}
     ${get_id_lo}    Get id lo tab Lo - HSD frm API     ${product_code}   ${input_tenlo}
-    ${headers}    Create Dictionary     Authorization=${fb_pos_bearertoken}    branchid=${BRANCH_ID}    Content-type=application/json   retailer=${RETAILER_NAME}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    branchid=${BRANCH_ID}    Content-type=application/json   retailer=${RETAILER_NAME}
     ${data}     set variable    {"Invoice":{"BranchId":${BRANCH_ID},"RetailerId":${fb_pos_retailer_id},"CustomerId":${id_kh},"SoldById":${id_nhanvien},"SaleChannelId": ${Sale_channel_id},"InvoiceDetails":[{"BasePrice":100000,"Price":100000,"Note":"ghi chú dòng 1","ProductId":${product_id},"ProductBatchExpireId":${get_id_lo},"Quantity":${so_luong_ban}},{"BasePrice":50000,"Price":50000,"Note":"ghi chú dòng 2","ProductId":${product_id},"ProductBatchExpireId":${get_id_lo},"Quantity":${so_luong_ban}}],"Payments":[{"Method":"Transfer","MethodStr":"Chuyểnkhoản","Amount":100000,"AccountId":0}],"Total":100000,"Type":1,"addToAccount":"0","PayingAmount":100000,"TotalBeforeDiscount":100000,"FromFbPos":true}}
     Log    ${data}
     Create Session    lolo1    ${URL}   verify=True   timeout=${timeout}     max_retries=${max_retries}
@@ -140,7 +306,7 @@ Tạo hóa đơn lodate với số lượng bán > số lượng lô tồn trên
     ${ExpireDate_lo}        Convert date          ${check_enddate}[0]      result_format=%d/%m/%Y
     ${get_ton_kho_lo}       Get Onhand Lot in tab Lo - HSD frm API        ${product_code}    ${input_tenlo}
     ${so_luong_ban}         Evaluate     ${get_ton_kho_lo}+1
-    ${headers}      Create Dictionary     Authorization=${fb_pos_bearertoken}    branchid=${BRANCH_ID}    Content-type=application/json   retailer=${RETAILER_NAME}
+    ${headers}      Create Dictionary     Authorization=${bearertoken}    branchid=${BRANCH_ID}    Content-type=application/json   retailer=${RETAILER_NAME}
     ${data}         set variable    {"Invoice":{"BranchId":${BRANCH_ID},"RetailerId":${fb_pos_retailer_id},"CustomerId":${id_kh},"SoldById":${id_nhanvien},"SaleChannelId": ${Sale_channel_id},"InvoiceDetails":[{"BasePrice":100000,"Price":100000,"Note":"ghi chú dòng 1","ProductId":${product_id},"ProductBatchExpireId":${get_id_lo},"Quantity":${so_luong_ban}},{"BasePrice":50000,"Price":50000,"Note":"ghi chú dòng 2","ProductId":${product_id},"ProductBatchExpireId":${get_id_lo},"Quantity":${so_luong_ban}}],"Payments":[{"Method":"Transfer","MethodStr":"Chuyểnkhoản","Amount":100000,"AccountId":0}],"Total":100000,"Type":1,"addToAccount":"0","PayingAmount":100000,"TotalBeforeDiscount":100000,"FromFbPos":true}}
     Log    ${data}
     Create Session    lolo1    ${URL}   verify=True   timeout=${timeout}     max_retries=${max_retries}
@@ -151,14 +317,14 @@ Tạo hóa đơn lodate với số lượng bán > số lượng lô tồn trên
 Tạo hóa đơn lodate từ đơn đặt hàng
     [Arguments]     ${ten_kenh_ban}    ${ma_dh}    ${id_kh}    ${product_code}     ${input_tenlo}     ${so_luong_ban}
     ${product_id}   Get product id thr API    ${product_code}
-    ${headers}    Create Dictionary     Authorization=${fb_pos_bearertoken}    branchid=${BRANCH_ID}    Content-type=application/json   retailer=${RETAILER_NAME}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    branchid=${BRANCH_ID}    Content-type=application/json   retailer=${RETAILER_NAME}
     ${id_nhanvien}  Get User ID by UserName     Admin
     ${Sale_channel_id}     Get Sale Channel Id     ${ten_kenh_ban}
     ${get_id_order}        Get Order Id Thr API    ${ma_dh}
     ${get_id_lo}    Get id lo tab Lo - HSD frm API     ${product_code}   ${input_tenlo}
     ${data}     set variable    {"Invoice":{"BranchId":${BRANCH_ID},"RetailerId":${fb_pos_retailer_id},"CustomerId":${id_kh},"SoldById":${id_nhanvien}, "SaleChannelId": ${Sale_channel_id},"OrderCode": "${ma_dh}","OrderId":"${get_id_order}","InvoiceDetails":[{"BasePrice":100000,"Price":100000,"ProductId":${product_id},"ProductBatchExpireId":${get_id_lo},"Quantity":${so_luong_ban}}],"Payments":[{"Method":"Transfer","MethodStr":"Chuyểnkhoản","Amount":100000,"AccountId":0}],"Total":100000,"Type":1,"addToAccount":"0","PayingAmount":100000,"TotalBeforeDiscount":100000,"FromFbPos":true}}
     Log    ${data}
-    ${headers}    Create Dictionary     Authorization=${fb_pos_bearertoken}    branchid=${BRANCH_ID}    Content-type=application/json   retailer=${RETAILER_NAME}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    branchid=${BRANCH_ID}    Content-type=application/json   retailer=${RETAILER_NAME}
     Create Session    lolo1    ${URL}   verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    lolo1    /api/invoices   data=${data}  headers=${headers}
     Log    ${resp.text}
