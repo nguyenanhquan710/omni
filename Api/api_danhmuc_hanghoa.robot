@@ -165,11 +165,11 @@ Get cost and onhand incase unit product frm response API
 Get The kho Info frm API
     [Arguments]    ${input_sochungtu}    ${input_ma_hh}
     [Timeout]    3 minute
-    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}    ${input_ma_hh}
     ${list_toncuoi_in_chungtu}    Create List
     ${list_num_soluong_in_chungtu}    Create List
     ${jsonpath_productid}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_ma_hh}
-    ${get_product_id}    Get data from API    ${endpoint_danhmuc_hh_co_dvt}    ${jsonpath_productid}
+    ${get_product_id}    Get data from API    ${endpoint_danhmuc_hh_search_product_key}    ${jsonpath_productid}    ${input_ma_hh}
     ${endpoint_thekho_in_product}    StringFormat.Format String    ${endpoint_thekho}    ${get_product_id}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_thekho_in_product}
     ${jsonpath_soluong_in_chungtu}    StringFormat.Format String    $..Data[?(@.DocumentCode=="{0}")].Quantity    ${input_sochungtu}
@@ -185,7 +185,7 @@ Get The kho Info frm API
 Get code unit frm API
     [Arguments]    ${input_ma_sp}    ${unitname}
     [Timeout]    3 minute
-    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}   ${input_ma_sp}
     ${id_coban}    Get product id thr API    ${input_ma_sp}
     ${endpoint_pr}    StringFormat.Format String    ${enpoint_unit_detail}    ${id_coban}
     ${jsonpath_mahang_unit}    StringFormat.Format String    $..ProductUnits[?(@.Unit=="{0}")].Code    ${unitname}
@@ -224,7 +224,7 @@ Get DVQD frm API
 Get Gia ban Gia von Ton kho frm API after purchase
     [Arguments]    ${input_mahang}    ${input_ma_hd}
     [Timeout]    5 minute
-    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}    ${input_mahang}
     ${jsonpath_productid}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_mahang}
     ${get_product_id}    Get data from API    ${endpoint_danhmuc_hh_co_dvt}    ${jsonpath_productid}
     ${endpoint_thekho_in_product}    StringFormat.Format String    ${endpoint_thekho}    ${get_product_id}    ${BRANCH_ID}
@@ -869,7 +869,7 @@ Get Baseprice-Imei-OnHand frm API
 Get material product code and quantity lists of combo
     [Arguments]    ${input_combo_ui_code}
     [Timeout]    3 minute
-    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String   ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}   ${input_combo_ui_code}
     ${jsonpath_comboid}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_combo_ui_code}
     ${get_combo_id}    Get data from API    ${endpoint_danhmuc_hh_co_dvt}    ${jsonpath_comboid}
     ${endpoint_material_by_combo_id}    StringFormat.Format String    ${endpoint_material}    ${get_combo_id}

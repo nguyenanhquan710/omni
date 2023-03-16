@@ -353,7 +353,7 @@ Get new price after change pricebook
     [Timeout]    3 minutes
     ${jsonpath_id_hh}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_hh}
     ${jsonpath_id_dh}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
-    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}    ${input_ma_hh}
     ${get_id_hh}    Get data from API    ${endpoint_danhmuc_hh_co_dvt}    ${jsonpath_id_hh}
     ${get_id_dh}    Get data from API    ${endpoint_order}    ${jsonpath_id_dh}
     ${result_endpoint_order_detail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_dh}
