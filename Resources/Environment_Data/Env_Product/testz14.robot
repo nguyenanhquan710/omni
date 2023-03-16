@@ -77,5 +77,5 @@ ${fb_pos_bearertoken}       Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6I
 ${fb_extended_token}        EAAGINEDhQzIBAIQGcWpy4b6ZB4Dmay3tZAhlupJNCUu7hZCMVHO3qLGfvF3SYFbQdZBWyOTaKDWsR7MmiNtNiNQHLfQGMpk68y2RxRM4NRZBZCAHx0l03B49Qujznd4cqg41LeR8UKjhRZBr0jZCyrk6t2WoUXOr0WTbFNGLDufXG0pnwyZAv1Ub0iMSFXzDGgxz4o489BT0lpm8Bo4HjgZCqecyq8PBTgr6GMtCOFCfGb9QZDZD
 ${fb_pos_retailer_id}       1451256
 ${fb_pos_api_endpoint}      https://fbc.kiotapi.com
-
+${endpoint_kvpos_oders}     https://kol.kiotonline.com
 

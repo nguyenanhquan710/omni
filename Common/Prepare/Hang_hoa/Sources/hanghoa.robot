@@ -32,8 +32,8 @@ API thêm hàng hóa dịch vụ
     log    ${resp.json()}
     log    ${resp.status_code}
     ${jsonpath_product_id}    Format String    $..Data[?(@.Code=="{0}")].ProductId    ${ui_product_code}
-    ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
-    ${get_product_id}    Get data from API    ${endpoint_danhmuc_hh_co_dvt}    ${jsonpath_product_id}
+    ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}    ${ui_product_code}
+    ${get_product_id}    Get data from API    ${endpoint_danhmuc_hh_search_product_key}    ${jsonpath_product_id}   ${ui_product_code}
 
 Tạo Imei ngẫu nhiên cho Hàng hoá Imei qua API
     [Arguments]      ${ma_hh}    ${so_luong_imei}
@@ -98,7 +98,7 @@ Add imei product thr API
     log    ${resp1.status_code}
     Should Be Equal As Strings    ${resp1.status_code}    200
     Log to Console    ${resp1.json()}
-    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String   ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}    ${ui_product_code}
     ${jsonpath_product_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${ui_product_code}
     ${get_product_id}    Get data from API    ${endpoint_pr}    ${jsonpath_product_id}
     Return From Keyword    ${get_product_id}
@@ -124,7 +124,7 @@ Add service
     Should Be Equal As Strings    ${resp1.status_code}    200
     Log to Console    ${resp1.json()}
     ${jsonpath_product_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].ProductId    ${ui_product_code}
-    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}    ${ui_product_code}
     ${get_product_id}    Get data from API    ${endpoint_danhmuc_hh_co_dvt}    ${jsonpath_product_id}
     Return From Keyword    ${get_product_id}
 
@@ -151,7 +151,7 @@ Add combo products
 
 Deactive product
     [Arguments]    ${ui_product_code}
-    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}   ${ui_product_code}
     ${jsonpath_product_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].ProductId    ${ui_product_code}
     ${get_product_id}    Get data from API    ${endpoint_danhmuc_hh_co_dvt}    ${jsonpath_product_id}
     ${data_str}    StringFormat.Format String    {{"productId":{0},"CompareCode":"IP020","IsActive":true}}    ${get_product_id}
@@ -454,7 +454,7 @@ Add lodate product incl 1 unit thr API
     Log    ${resp1.status_code}
     Should Be Equal As Strings    ${resp1.status_code}    200
     Log To Console    ${resp1.json()}
-    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}   ${masp}
     ${jsonpath_product_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${masp}
     ${get_product_id}    Get data from API    ${endpoint_pr}    ${jsonpath_product_id}
     Return From Keyword    ${get_product_id}

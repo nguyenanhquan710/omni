@@ -1650,6 +1650,34 @@ Bật/Tắt đồng bộ đơn hàng
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response}
 
+Bật/Tắt xác nhận vận đơn chuyển hoàn
+    [Arguments]      ${san_tmdt}    ${is_confirm_Returning}=true
+    ${json}=                evaluate        json.loads('''${response.text}''')    json
+    ${isSyncOrder}          get from dictionary   ${json}   IsSyncOrder
+    ${isSyncOnHand}         get from dictionary   ${json}   IsSyncOnHand
+    ${isSyncPrice}          get from dictionary   ${json}   IsSyncPrice
+    set to dictionary       ${json['OmniChannelSettings']}    IsConfirmReturning     ${is_confirm_Returning}
+    set to dictionary       ${json}     IsConfirmReturning         ${is_confirm_Returning}
+    ${san_tmdt}    convert to title case    ${san_tmdt}
+    ${new_json}    create dictionary
+    ...     ${san_tmdt}App=${json}
+    ...     IsSyncPrice=${isSyncOnHand}
+    ...     IsSyncOnHand=${True}
+    ...     IsSyncOrder=${isSyncOrder}
+    ...     AuthId=${${san_tmdt}_auth_id}
+    log     ${new_json}
+    ${headers}   create dictionary
+    ...     Authorization=${bearertoken}
+    ...     branchid=${BRANCH_ID}
+    ...     retailer=${RETAILER_NAME}
+    ...     Content-Type=application/json     Accept=text/plain, */*
+    ${new_json}=      evaluate        json.dumps(${new_json})                 json
+    ${new_json}     replace string    ${new_json}   "${${san_tmdt}_auth_id}"    ${${san_tmdt}_auth_id}
+    log     ${new_json}
+    create session    API   ${CHANNEL_API_V2}  verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
+    log     ${response}
+
 Tùy chỉnh đồng bộ mapping hàng hóa
     [Arguments]    ${san_tmdt}    ${auto_mapping_product}=${False}
     ${json}=                evaluate        json.loads('''${response.text}''')    json
