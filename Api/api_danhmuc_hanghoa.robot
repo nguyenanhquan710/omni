@@ -2581,7 +2581,7 @@ Asssert value on order in Stock Card
 
 Kiểm tra hàng hóa KV đã được tạo
     [Arguments]     ${ma_hh}    ${ten_hh}   ${nhom_hh}=auto_test    ${gia_ban}=66000    ${giavon}=50000    ${ton}=1000
-    ${get_pr_id_1}    Get product ID    ${ten_hh}
+    ${get_pr_id_1}    Get product ID    ${ma_hh}
     run keyword if    '${get_pr_id_1}'=='0'    Tạo hàng hoá KV trên trang Danh mục qua API     ${ma_hh}     ${ten_hh}    ${nhom_hh}   ${gia_ban}    ${giavon}    ${ton}
 
 Kiểm tra hàng hóa lodate KV đã được tạo
