@@ -43,4 +43,4 @@ Check CTKM giá bán theo số lượng mua ( Theo điều kiên giá bán hàng
     Kiểm tra chương trình khuyến mại giá bán theo số lượng mua đã tồn tại       ${ctkm_gia_ban_theo_sl_mua}
     Lấy thông tin cấu hình thiết lập quản lý giao dịch
     Bật/tắt khuyến mại và tùy chọn chi tiết sử dụng tính năng khuyến mại        use_auto_promotion_for_invoice=false
-    Tạo đơn hàng khuyến mại giá bán hàng hóa theo số lượng mua
+    Tạo đơn hàng khuyến mại giá bán hàng hóa theo số lượng mua                  ${ctkm_gia_ban_theo_sl_mua}    ${product_code_fbpos}
