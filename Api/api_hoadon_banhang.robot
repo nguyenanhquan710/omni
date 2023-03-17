@@ -164,7 +164,7 @@ Get invoice info incl khach can tra
     ...    Tên Khách hàng
     ...    Mã sản phẩm trả
     [Timeout]    5 mins
-    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}    ${input_mahang}
     ${jsonpath_productid}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].ProductId    ${input_mahang}
     ${get_product_id}    Get data from API    ${endpoint_danhmuc_hh_co_dvt}    ${jsonpath_productid}
     ${endpoint_thekho_in_product}    StringFormat.Format String    ${endpoint_thekho}    ${get_product_id}    ${BRANCH_ID}
@@ -186,7 +186,7 @@ Get invoice info with new price
     [Arguments]    ${input_mahang}
     [Timeout]    5 mins
     ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
-    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}    ${input_mahang}
     ${jsonpath_productid}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].ProductId    ${input_mahang}
     ${get_product_id}    Get data from API    ${endpoint_danhmuc_hh_co_dvt}    ${jsonpath_productid}
     ${endpoint_thekho_in_product}    StringFormat.Format String    ${endpoint_thekho}    ${get_product_id}    ${BRANCH_ID}

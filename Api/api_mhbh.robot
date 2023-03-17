@@ -147,7 +147,7 @@ Add new invoice with imei product
     ${get_id_nguoitao}    Get RetailerID
     ${get_id_nguoiban}    Get User ID
     ${get_id_kh}    Get customer id thr API    ${input_ma_kh}
-    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}   ${BRANCH_ID}    ${input_mahang}
     ${get_resp_danhmuc_hh}    Get Request and return body    ${endpoint_danhmuc_hh_co_dvt}
     ${get_ton}    ${get_gia_ban}    Get Onhand and Baseprice frm API    ${input_mahang}
     ${get_id_sp}    Get product id thr API    ${input_mahang}

@@ -80,7 +80,7 @@ Create imei list by generating random imei code
 Import multi imei for product
     [Arguments]    ${input_ma_sp}    ${input_soluong}
     [Timeout]    5 mins
-    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}    ${input_ma_sp}
     ${get_resp}    Get Request and return body    ${endpoint_danhmuc_hh_co_dvt}
     ${jsonpath_id_sp}    StringFormat.Format String    $.Data[?(@.Code == '{0}')].Id    ${input_ma_sp}
     ${jsonpath_giavon}    StringFormat.Format String    $.Data[?(@.Code == '{0}')].Cost    ${input_ma_sp}
@@ -128,7 +128,7 @@ Create lot name list by generatin random
 Get lot name list and import lot for product
     [Arguments]    ${input_ma_sp}    ${input_soluong}
     [Timeout]    5 mins
-    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}    ${input_ma_sp}
     ${jsonpath_id_sp}    StringFormat.Format String    $.Data[?(@.Code == '{0}')].Id    ${input_ma_sp}
     ${jsonpath_giavon}    StringFormat.Format String    $.Data[?(@.Code == '{0}')].Cost    ${input_ma_sp}
     ${get_id_sp}    Get data from API by BranchID    ${BRANCH_ID}    ${endpoint_danhmuc_hh_co_dvt}    ${jsonpath_id_sp}

@@ -670,7 +670,7 @@ Get conversion value of unit product
 Get unit of basic product
     [Documentation]    lấy thông tin đơn vị của hàng hóa cơ bản
     [Arguments]     ${product_code}
-    ${endpoint_hh}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_hh}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}   ${product_code}
     ${resp}    Get Request and return body    ${endpoint_hh}
     ${jsonpath_unit}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Unit    ${product_code}
     ${get_unit}    Get data from response json    ${resp}    ${jsonpath_unit}
