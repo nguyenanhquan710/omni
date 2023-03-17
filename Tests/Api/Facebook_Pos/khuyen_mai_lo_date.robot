@@ -5,10 +5,7 @@ Suite Setup        Run keywords     Get BearerToken as suite variable    admin
 ...                AND
 ...                Kiểm tra hàng hóa KV đã được tạo      ${product_code_fbpos}    ${product_code_fbpos}
 *** Variables ***
-${ma_hh_lodate_7}               18716ld0001
-${ten_hh_lodate_7}              18716 hóa đơn lodate hàng mua 0001
-${ma_hh_lodate_8}               18716ld00022
-${ten_hh_lodate_8}              18736 hóa đơn lodate hàng tặng 0002
+
 *** Test Cases ***
 Check Khuyến mại Mua hàng giảm giá hàng lô. Với hàng được tặng là 1 hàng hóa cụ thể
     [Tags]     KOL-18749     fb-pos-api      system      dev    live
@@ -43,20 +40,15 @@ Check CTKM hóa đơn tặng hàng với hàng tặng km có nhiều dòng
 
 Check CTKM giá bán theo số lượng mua (theo điều kiên giảm giá hh) với hàng hóa nhiều dòng
     [Tags]     KOL-18716     fb-pos-api      system      dev    live
-#    Bật/tắt khuyến mại và tùy chọn chi tiết sử dụng tính năng khuyến mại        use_promotion=${true}    use_promotion_combine=${true}
-#                                                                     ...        use_promotion_for_order=${true}    use_auto_promotion_for_invoice=${false}
+    Bật/tắt khuyến mại và tùy chọn chi tiết sử dụng tính năng khuyến mại        use_promotion=${true}    use_promotion_combine=${true}
+                                                                     ...        use_promotion_for_order=${true}    use_auto_promotion_for_invoice=${false}
     Kiểm tra hàng hóa lodate KV đã được tạo                 ${ma_hh_lodate_7}       ${ten_hh_lodate_7}          gia_ban=110000     ten_lo=Lô B
-    Kiểm tra hàng hóa lodate KV đã được tạo                 ${ma_hh_lodate_8}       ${ten_hh_lodate_8}          gia_ban=8000     ten_lo=Lô C
     Kiểm tra chương trình khuyến mãi KOL-18716 hợp lệ       CTKM 18716 giảm giá theo số lượng mua    CTKM18716
-#    Tạo hóa đơn với chương trình khuyến mại KOL-18736       ${social_id}     ${page_id}     CTKM18736    ${ma_hh_lodate_5}    ${ma_hh_lodate_6}    4     2
-#    Kiểm tra thông tin hóa đơn                              ${ma_hoa_don}           "TotalQuantity":6          "PaidAmount":440000     ${ma_hh_lodate_3}       ${ma_hh_lodate_4}
+    Tạo hóa đơn với chương trình khuyến mại KOL-18716       ${social_id}     ${page_id}     CTKM18736    ${ma_hh_lodate_5}    ${ma_hh_lodate_6}    4     2
+    Kiểm tra thông tin hóa đơn                              ${ma_hoa_don}    "DiscountRatio":20     "TotalQuantity":3      ${ma_hh_lodate_7}
 
 Check khuyến mại mua hàng tặng hàng và thêm dòng cho hàng KM
 #    [Tags]    KOL-18697
     Kiểm tra chương trình khuyến mại theo hình thức mua hàng tặng hàng đã tồn tại    test 123456
     Lấy thông tin cấu hình thiết lập quản lý giao dịch
     Bật/tắt khuyến mại
-
-hddjdkk
-    Tạo chương trình khuyến mại hóa đơn theo hình thức giảm giá hàng hóa theo số lượng mua KOL-18716
-    ...    CTKM 18716 giảm giá theo số lượng mua          ${ma_hh_lodate_7}     2     10    3     20    campaign_code=CTKM18716
