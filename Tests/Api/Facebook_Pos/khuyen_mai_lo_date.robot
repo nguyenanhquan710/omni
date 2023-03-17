@@ -20,7 +20,8 @@ ${page_fb_1}                        Thời trang công sở
 ${ten_lo}                           ABC
 ${so_luong_ban}                     1
 ${ten_ctkm_mua_hang_tang_hang}      test 123456
-${ctkm_mua_2_hhA_giam_10%_hhB}      mua 2 hhA giảm 10% hhB
+${ctkm_mua_2_hhA_giam_10%_hhB}      mua 2 hhA giảm giá hhB
+${ctkm_gia_ban_theo_sl_mua}         CTKM giá bán theo số lượng mua
 
 *** Test Cases ***
 Check khuyến mại mua hàng tặng hàng và thêm dòng cho hàng KM
@@ -32,7 +33,14 @@ Check khuyến mại mua hàng tặng hàng và thêm dòng cho hàng KM
 
 Check CTKM mua hàng giảm giá hàng với hàng km có nhiều dòng
     [Tags]    KOL-18738     fb-pos-api      system
-    Kiểm tra chương trình khuyến mại theo hình thức mua 2 hàng lô A được giảm 10% 2 hàng lô B       ${ctkm_mua_2_hhA_giam_10%_hhB}
+    Kiểm tra chương trình khuyến mại theo hình thức mua 2 hàng lô A được giảm 10% 2 hàng lô B đã tồn tại       ${ctkm_mua_2_hhA_giam_10%_hhB}
     Lấy thông tin cấu hình thiết lập quản lý giao dịch
     Bật/tắt khuyến mại và tùy chọn chi tiết sử dụng tính năng khuyến mại
+    Tạo đơn hàng khách lẻ khuyến mại mua hàng giảm giá hàng với hàng KM có nhiều dòng     ${ctkm_mua_2_hhA_giam_10%_hhB}    ${product_code_fbpos}     ${hh_lodate_km_1}
 
+Check CTKM giá bán theo số lượng mua ( Theo điều kiên giá bán hàng hóa) với hàng hóa 1 dòng
+    [Tags]    KOL-18713     fb-pos-api      system
+    Kiểm tra chương trình khuyến mại giá bán theo số lượng mua đã tồn tại       ${ctkm_gia_ban_theo_sl_mua}
+    Lấy thông tin cấu hình thiết lập quản lý giao dịch
+    Bật/tắt khuyến mại và tùy chọn chi tiết sử dụng tính năng khuyến mại        use_auto_promotion_for_invoice=false
+    Tạo đơn hàng khuyến mại giá bán hàng hóa theo số lượng mua
