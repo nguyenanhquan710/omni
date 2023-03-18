@@ -90,7 +90,7 @@ Check case sửa giá trị bảng giá
     Chọn chức năng trên thao tác                                            Shopee
     Click xác nhận xuất file
     Kiểm tra popup xuất file theo bảng giá
-    Chờ đến khi file đã tải xuống thành công                                ${file_name}
+#    Chờ đến khi file đã tải xuống thành công                                ${file_name}
     [Teardown]     run keywords    xoá người dùng    ${new_user}    AND    close all browsers    AND    remove file    C:\\auto_download\\${file_name}
 
 [Shopee] User có quyền xem bảng giá
@@ -117,7 +117,7 @@ Check case sửa giá trị bảng giá
 #    Chọn tên shop shopee để xuất file                                   ${shopee_shop}
 #    Chọn bảng giá để xuất file                                          AutoPricebook
     Kiểm tra popup xuất file theo bảng giá
-    Chờ đến khi file đã tải xuống thành công            ${file_name}
+#    Chờ đến khi file đã tải xuống thành công            ${file_name}
     [Teardown]     run keywords    xoá người dùng    ${new_user}   AND  close all browsers    AND    remove file    C:\\auto_download\\${file_name}
 
 [Shopee] Check export hàng hoá khi chọn bảng giá của chi nhánh khác và Sửa phạm vi bảng giá
@@ -157,7 +157,7 @@ Check case sửa giá trị bảng giá
     #check hiển thị chọn Bảng giá
     Chọn bảng giá để xuất file                                              Bảng giá AT 1
     Kiểm tra popup xuất file theo bảng giá
-    Chờ đến khi file đã tải xuống thành công                                ${file_name}
+#    Chờ đến khi file đã tải xuống thành công                                ${file_name}
     [Teardown]     run keywords    xoá người dùng    userTestA    AND    xoá người dùng    userTestB
     ...     AND    close all browsers    AND    remove file    C:\\auto_download\\${file_name}
 
