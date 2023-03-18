@@ -35,11 +35,11 @@ ${sp_shopee_2}              AUTOPriceSync2
     Lấy id bảng giá                                                         AutoPricebook
     Thay đổi giá bán theo VND trong bảng giá qua API                        AutoPricebook        5000            ${pricebook_id}
     Lấy id hàng hóa trên KV                                                 ${ma_sp_kv}
-    Xóa hàng hóa khỏi bảng giá qua API                                      ${pricebook_id}      ${id_sp_KV}
-    Thêm mới hàng hóa vào bảng giá qua API                                  ${pricebook_id}      ${id_sp_KV}
+    Xóa hàng hóa khỏi bảng giá qua API                                      ${pricebook_id}      ${id_sp_KV}     ${ma_sp_kv}
+    Thêm mới hàng hóa vào bảng giá qua API                                  ${pricebook_id}      ${id_sp_KV}     ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập                                        shopee
     Bật đồng bộ giá                                                         shopee               ${pricebook_id}
-    Get thông tin bảng giá qua API                                          ${pricebook_id}      ${ma_sp_kv}
+    Get giá hàng hóa trong bảng giá qua API                                 ${pricebook_id}      ${ma_sp_kv}
     Get id hàng hóa trên shopee                                             ${sp_shopee_1}
     Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API
     [Teardown]     Bật đồng bộ giá        shopee    bang_gia=0
@@ -49,17 +49,17 @@ ${sp_shopee_2}              AUTOPriceSync2
     Kiểm tra hàng hóa KV đã được tạo                                ${ma_sp_kv}        ${ma_sp_kv}
     Lấy id bảng giá                                                         AutoPricebook
     Lấy id hàng hóa trên KV                                                 ${ma_sp_kv}
-    Thêm mới hàng hóa vào bảng giá qua API                                  ${pricebook_id}       ${id_sp_KV}
+    Thêm mới hàng hóa vào bảng giá qua API                                  ${pricebook_id}       ${id_sp_KV}     ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập                                        shopee
     Bật đồng bộ giá                                                         shopee                ${pricebook_id}
     Mapping hàng hóa trên sàn                                               ${sp_shopee_1}        ${ma_sp_kv}
     Lấy item id của sản phẩm trên shopee                                    ${sp_shopee_1}        id_hang_hoa
     Mapping hàng hóa trên sàn                                               ${sp_shopee_2}        ${ma_sp_kv}
     Get id hàng hóa trên shopee                                             ${sp_shopee_1}
-    Kiểm tra hàng hóa đã đồng bộ                                            AutoPricebook         ${ma_sp_kv}           ${sp_shopee_1}
-    Xóa hàng hóa khỏi bảng giá qua API                                      ${pricebook_id}       ${id_sp_KV}
+    Kiểm tra hàng hóa đã đồng bộ                                            AutoPricebook         ${ma_sp_kv}     ${sp_shopee_1}
+    Xóa hàng hóa khỏi bảng giá qua API                                      ${pricebook_id}       ${id_sp_KV}     ${ma_sp_kv}
     Lấy giá của hàng hóa đồng bộ theo bảng giá chung                        ${ma_sp_kv}
-    Thay đổi giá bán theo VND trong bảng giá qua API                        AutoPricebook         20000         ${pricebook_id}
+    Thay đổi giá bán theo VND trong bảng giá qua API                        AutoPricebook         20000           ${pricebook_id}
     Kiểm tra giá của hàng hóa không đồng bộ lên sàn                         ${id_sp_shopee}
     [Teardown]     Bật đồng bộ giá        shopee    bang_gia=0
 
@@ -67,15 +67,15 @@ ${sp_shopee_2}              AUTOPriceSync2
     [Tags]    KOL-7706    shopee     system    live   dev  api     price
     Lấy id bảng giá                                                         AutoPricebook
     Lấy id hàng hóa trên KV                                                 ${ma_sp_kv}
-    Xóa hàng hóa khỏi bảng giá qua API                                      ${pricebook_id}       ${id_sp_KV}
+    Xóa hàng hóa khỏi bảng giá qua API                                      ${pricebook_id}       ${id_sp_KV}      ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập                                        shopee
     Bật đồng bộ giá                                                         shopee                ${pricebook_id}
     Mapping hàng hóa trên sàn                                               ${sp_shopee_1}        ${ma_sp_kv}
     Lấy item id của sản phẩm trên shopee                                    ${sp_shopee_1}        id_hang_hoa
     Mapping hàng hóa trên sàn                                               ${sp_shopee_2}        ${ma_sp_kv}
-    Thay đổi giá bán theo VND trong bảng giá qua API                        AutoPricebook         10000      ${pricebook_id}
-    Thêm mới hàng hóa vào bảng giá qua API                                  ${pricebook_id}       ${id_sp_KV}
-    Get thông tin bảng giá qua API                                          ${pricebook_id}       ${ma_sp_kv}
+    Thay đổi giá bán theo VND trong bảng giá qua API                        AutoPricebook         10000           ${pricebook_id}
+    Thêm mới hàng hóa vào bảng giá qua API                                  ${pricebook_id}       ${id_sp_KV}     ${ma_sp_kv}
+    Get giá hàng hóa trong bảng giá qua API                                 ${pricebook_id}       ${ma_sp_kv}
     Get id hàng hóa trên shopee                                             ${sp_shopee_1}
     Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API       ${id_sp_shopee}
     [Teardown]     Bật đồng bộ giá        shopee    bang_gia=0
@@ -84,7 +84,7 @@ ${sp_shopee_2}              AUTOPriceSync2
     [Tags]    KOL-7705    shopee     system    live   dev  api     price
     Lấy id bảng giá                                                         AutoPricebook
     Lấy id hàng hóa trên KV                                                 ${ma_sp_kv}
-    Xóa hàng hóa khỏi bảng giá qua API                                      ${pricebook_id}       ${id_sp_KV}
+    Xóa hàng hóa khỏi bảng giá qua API                                      ${pricebook_id}       ${id_sp_KV}      ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập                                        shopee
     Bật đồng bộ giá                                                         shopee                ${id_bang_gia_chung}
     Mapping hàng hóa trên sàn                                               ${sp_shopee_1}        ${ma_sp_kv}
@@ -98,13 +98,13 @@ ${sp_shopee_2}              AUTOPriceSync2
     [Tags]    KOL-7704    shopee     system    live   dev  api     price
     Lấy id bảng giá                                                         AutoPricebook
     Lấy id hàng hóa trên KV                                                 ${ma_sp_kv}
-    Thêm mới hàng hóa vào bảng giá qua API                                  ${pricebook_id}       ${id_sp_KV}
+    Thêm mới hàng hóa vào bảng giá qua API                                  ${pricebook_id}       ${id_sp_KV}     ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập                                        shopee
     Bật đồng bộ giá                                                         shopee                ${pricebook_id}
     Mapping hàng hóa trên sàn                                               ${sp_shopee_1}        ${ma_sp_kv}
     Lấy item id của sản phẩm trên shopee                                    ${sp_shopee_1}        id_hang_hoa
-    Kiểm tra hàng hóa đã đồng bộ                                            AutoPricebook         ${ma_sp_kv}           ${sp_shopee_1}
-    Xóa hàng hóa khỏi bảng giá qua API                                      ${pricebook_id}       ${id_sp_KV}
+    Kiểm tra hàng hóa đã đồng bộ                                            AutoPricebook         ${ma_sp_kv}       ${sp_shopee_1}
+    Xóa hàng hóa khỏi bảng giá qua API                                      ${pricebook_id}       ${id_sp_KV}       ${ma_sp_kv}
     Lấy giá của hàng hóa đồng bộ theo bảng giá chung                        ${ma_sp_kv}
     Thay đổi giá bán theo VND trong bảng giá qua API                        AutoPricebook         20000      ${pricebook_id}
     Kiểm tra giá của hàng hóa không đồng bộ lên sàn                         ${id_sp_shopee}
@@ -114,14 +114,14 @@ ${sp_shopee_2}              AUTOPriceSync2
     [Tags]    KOL-7703    shopee     system    live   dev  api     price
     Lấy id bảng giá                                                         AutoPricebook
     Lấy id hàng hóa trên KV                                                 ${ma_sp_kv}
-    Xóa hàng hóa khỏi bảng giá qua API                                      ${pricebook_id}        ${id_sp_KV}
+    Xóa hàng hóa khỏi bảng giá qua API                                      ${pricebook_id}        ${id_sp_KV}     ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập                                        shopee
     Bật đồng bộ giá                                                         shopee                 ${pricebook_id}
     Mapping hàng hóa trên sàn                                               ${sp_shopee_1}         ${ma_sp_kv}
     Lấy item id của sản phẩm trên shopee                                    ${sp_shopee_1}         id_hang_hoa
     Thay đổi giá bán theo VND trong bảng giá qua API                        AutoPricebook          20000      ${pricebook_id}
-    Thêm mới hàng hóa vào bảng giá qua API                                  ${pricebook_id}        ${id_sp_KV}
-    Get thông tin bảng giá qua API                                          ${pricebook_id}        ${ma_sp_kv}
+    Thêm mới hàng hóa vào bảng giá qua API                                  ${pricebook_id}        ${id_sp_KV}     ${ma_sp_kv}
+    Get giá hàng hóa trong bảng giá qua API                                 ${pricebook_id}       ${ma_sp_kv}
     Get id hàng hóa trên shopee                                             ${sp_shopee_1}
     Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API       ${id_sp_shopee}
     [Teardown]     Bật đồng bộ giá        shopee    bang_gia=0
@@ -130,14 +130,14 @@ ${sp_shopee_2}              AUTOPriceSync2
     [Tags]    KOL-7702    shopee     system    live   dev  api     price
     Lấy id bảng giá                                                         AutoPricebook
     Lấy id hàng hóa trên KV                                                 ${ma_sp_kv}
-    Xóa hàng hóa khỏi bảng giá qua API                                      ${pricebook_id}       ${id_sp_KV}
+    Xóa hàng hóa khỏi bảng giá qua API                                      ${pricebook_id}       ${id_sp_KV}      ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập                                        shopee
     Bật đồng bộ giá                                                         shopee                ${pricebook_id}
     Mapping hàng hóa trên sàn                                               ${sp_shopee_1}        ${ma_sp_kv}
     Lấy item id của sản phẩm trên shopee                                    ${sp_shopee_1}        id_hang_hoa
-    Thêm mới hàng hóa vào bảng giá qua API                                  ${pricebook_id}       ${id_sp_KV}
+    Thêm mới hàng hóa vào bảng giá qua API                                  ${pricebook_id}       ${id_sp_KV}     ${ma_sp_kv}
     Thay đổi giá bán theo VND trong bảng giá qua API                        AutoPricebook         20000      ${pricebook_id}
-    Get thông tin bảng giá qua API                                          ${pricebook_id}       ${ma_sp_kv}
+    Get giá hàng hóa trong bảng giá qua API                                 ${pricebook_id}       ${ma_sp_kv}
     Get id hàng hóa trên shopee                                             ${sp_shopee_1}
 #    Kiểm tra Lịch sử đồng bộ                                                Kiểm tra nội dung đồng bộ trên lịch sử thao tác thành công
     Kiểm tra đồng bộ giá theo thiết lập giá trên Shopee thông qua API       ${id_sp_shopee}
