@@ -243,6 +243,15 @@ Tạo event time cho đơn hàng lazada qua API
     Log    ${resp.text}
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    200
+    [Return]       ${event_time}
+
+get purchase_date hóa đơn
+    [Arguments]    ${ma_hd_kv}
+    ${response}        Lấy thông tin hóa đơn       ${ma_hd_kv}
+    ${purchase_date}    get data from response json     ${response.json()}       $.PurchaseDate
+    ${purchase_date}    Convert Date    ${purchase_date}    result_format=epoch    date_format=%Y-%m-%dT%H:%M:%S.0000000%z
+    log    ${purchase_date}
+    [Return]        ${purchase_date}
 
 Create order Lazada
     [Arguments]     ${list_sku}   ${ten_kh}   ${sdt}    ${dia_chi}   ${khu_vuc}    ${phuong_xa}
