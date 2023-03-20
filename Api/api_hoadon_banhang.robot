@@ -800,6 +800,7 @@ Lấy thông tin hóa đơn
     Create Session    API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=     Get Request    API    ${path}
     log    ${response.text}
+    ${purchase_date}      get value from json      ${response.json()}       $.PurchaseDate
     [Return]     ${response}
 
 Kiểm tra trạng thái giao trong thông tin giao hàng

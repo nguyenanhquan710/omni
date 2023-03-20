@@ -1619,6 +1619,7 @@ Bật/Tắt đồng bộ đơn hàng
     [Documentation]    Note:    sync_order_formula:         0=Hôm nay    -1=Sau khi thiết lập    7=7 ngày qua
     ...                         sync_order_formula_type:    1=Tạo   2=Tạo hoặc cập nhật
     [Arguments]    ${san_tmdt}    ${is_sync_order}=${True}   ${auto_sync_batch_expire}=${False}  ${auto_create_product}=${True}  ${apply_all_batch_expire}=${False}    ${confirm_returning}=${False}  ${sync_order_formula_type}=2  ${sync_order_formula}=0
+    ...    ${sync_order_sale_time_type}=1
     ${json}=                evaluate        json.loads('''${response.text}''')    json
     ${isSyncOnHand}         get from dictionary   ${json}   IsSyncOnHand
     ${isSyncPrice}          get from dictionary   ${json}   IsSyncPrice
@@ -1629,6 +1630,7 @@ Bật/Tắt đồng bộ đơn hàng
     set to dictionary       ${json["OmniChannelSettings"]}     IsConfirmReturning       ${confirm_returning}
     set to dictionary       ${json["OmniChannelSettings"]}     SyncOrderFormulaType     ${sync_order_formula_type}
     set to dictionary       ${json["OmniChannelSettings"]}     IsAutoCreatingProduct    ${auto_create_product}
+    set to dictionary       ${json["OmniChannelSettings"]}     SyncOrderSaleTimeType    ${sync_order_sale_time_type}
     ${sync_order_schedule}  create dictionary                  IsRunning=${is_sync_order}
     run keyword and ignore error    add object to json         ${json}    $..OmniChannelSchedules[?(@.Type==4)]       ${sync_order_schedule}
     ${san_tmdt}    convert to title case    ${san_tmdt}
@@ -1790,6 +1792,21 @@ Bật Bán hàng, Chuyển hàng, Trả hàng nhập, Sản xuất, Xuất hủy
     Should Be Equal As Strings    ${resp1.status_code}    200
     should contain      ${resp1.text}     Thành công
 
+Bật/tắt đồng bộ đơn hàng và tùy chỉnh thời gian bán
+    [Documentation]    Note:    Sync_Order_Sale_Time_Type:        0:Thời gian đơn tạo trên sàn       1:Thời gian xác nhận đơn trên sàn \
+    [Arguments]    ${san_tmdt}    ${is_sync_order}=${True}   ${auto_sync_batch_expire}=${False}  ${auto_create_product}=${True}  ${apply_all_batch_expire}=${False}    ${confirm_returning}=${False}  ${sync_order_formula_type}=2  ${sync_order_formula}=0   ${Sync_Order_Sale_Time_Type}=1
+    ${json}=                evaluate        json.loads('''${response.text}''')    json
+    ${isSyncOnHand}         get from dictionary   ${json}   IsSyncOnHand
+    ${isSyncPrice}          get from dictionary   ${json}   IsSyncPrice
+    set to dictionary       ${json}     SyncOrderFormula    ${sync_order_formula}
+    set to dictionary       ${json}     IsSyncOrder         ${is_sync_order}
+    set to dictionary       ${json}     SyncOrderSaleTime   ${Sync_Order_Sale_Time_Type}
+    set to dictionary       ${json["OmniChannelSettings"]}     IsAutoSyncBatchExpire    ${auto_sync_batch_expire}
+    set to dictionary       ${json["OmniChannelSettings"]}     IsApplyAllBatchExpire    ${apply_all_batch_expire}
+    set to dictionary       ${json["OmniChannelSettings"]}     IsConfirmReturning       ${confirm_returning}
+    set to dictionary       ${json["OmniChannelSettings"]}     SyncOrderFormulaType     ${sync_order_formula_type}
+    set to dictionary       ${json["OmniChannelSettings"]}     IsAutoCreatingProduct    ${auto_create_product}
+
 Bật/tắt khuyến mại và tùy chọn chi tiết sử dụng tính năng khuyến mại
     [Documentation]    gọi Keyword "Lấy thông tin cấu hình thiết lập quản lý giao dịch"
     ...                ${use_promotion}=true -> bật khuyến mại;
@@ -1855,3 +1872,4 @@ Lấy thông tin đồng bộ khách hàng
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]     ${response}
+
