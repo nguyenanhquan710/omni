@@ -16,44 +16,44 @@ ${access_token_U_la_troi}       EAAGINEDhQzIBACmTDK0kj0A5rHDCgEITxZBctk5s9cZBtGu
 
 *** Test Cases ***
 Danh sách hội thoại hiển thị
-    [Tags]    KOL-17331    smoke    system    mobile-api    pro    dev
+    [Tags]    KOL-17331    smoke    system    api-mobile    pro    dev     facebook
     Kiểm tra danh sách fanpage đã được kết nối    ${fanpage_id_fb_pos_list}       ${fanpage_name_fb_pos_list}     ${access_token_fb_pos_list}
     Lấy thông tin danh sách hội thoại facebook    ${page_id}
     Kiểm tra danh sách hội thoại được sắp xếp theo time giảm dần      ${danh_sach_hoi_thoai}
     Kiểm tra hiển thị tin nhắn cuối cùng trong danh sách hội thoại    ${danh_sach_hoi_thoai}
 
 Gộp page
-    [Tags]    KOL-17334    smoke    system    mobile-api    pro    dev
+    [Tags]    KOL-17334    smoke    system    api-mobile    pro    dev      facebook
     Kiểm tra danh sách fanpage đã được kết nối    ${fanpage_id_fb_pos_list}       ${fanpage_name_fb_pos_list}     ${access_token_fb_pos_list}
     Lấy thông tin Fanpage đã kết nối tại màn hình hội thoại                       ${fanpage_id_fb_pos_list}[0]
     Gộp danh sách các page                        ${fanpage_id_fb_pos_list}       ${access_token_fb_pos_list}
 
 Reply tin nhắn của user trước 7 ngày
-    [Tags]    KOL-17356    smoke    system    mobile-api    pro    dev
+    [Tags]    KOL-17356    smoke    system    api-mobile    pro    dev      facebook
     Kiểm tra danh sách fanpage đã được kết nối    ${fanpage_id_fb_pos_list}         ${fanpage_name_fb_pos_list}     ${access_token_fb_pos_list}
     Lấy id khách hàng theo tên khách hàng trong messenger                           ${page_id}    Anh Quân Nguyễn
     Gửi tin nhắn cho khách hàng trong messenger   ${sender_id}        auto test     ${access_token_fb_pos_list}[0]
 
 Reply tin nhắn của user sau 7 ngày
-    [Tags]    KOL-17357    smoke    system    mobile-api    pro    dev
+    [Tags]    KOL-17357    smoke    system    api-mobile    pro    dev      facebook
     Kiểm tra danh sách fanpage đã được kết nối    ${fanpage_id_fb_pos_list}           ${fanpage_name_fb_pos_list}     ${access_token_fb_pos_list}
     Lấy id cuộc hội thoại theo thời gian lần gửi tin nhắn gần nhất                    ${page_id}
     Kiểm tra tin nhắn không gửi thành công cho user có tin nhắn cuối cùng sau 7 ngày  ${sender_id}      auto test     ${access_token_fb_pos_list}[0]
 
 Reply với text
-    [Tags]    KOL-17363    smoke    system    mobile-api    pro    dev
+    [Tags]    KOL-17363    smoke    system    api-mobile    pro    dev      facebook
     Kiểm tra danh sách fanpage đã được kết nối    ${fanpage_id_fb_pos_list}         ${fanpage_name_fb_pos_list}     ${access_token_fb_pos_list}
     Lấy cuộc hội thoại có tin nhắn là text        ${page_id}                        Anh Quân Nguyễn
     Gửi tin nhắn cho khách hàng trong messenger   ${sender_id}        auto test     ${access_token_fb_pos_list}[0]
 
 Lịch sử mua hàng
-    [Tags]    KOL-17391    smoke    mobile-api    pro    dev
+    [Tags]    KOL-17391    smoke    api-mobile    pro    dev        facebook
     Kiểm tra hàng hóa KV đã được tạo                ${ma_hh_kv}     hàng hóa test tạo đơn FB pos
     Kiểm tra khách hàng KV đã tồn tại               Huệ Nguyễn          0347856945
     Tạo phiếu mua hàng trên màn hình hội thoại facebook pos      Huệ Nguyễn    ${ma_hh_kv}     2    5000    sale_channel_id=369581
 
 Xóa bình luận gốc
-#    [Tags]     KOL-17372    smoke    mobile-api    pro    dev
+#    [Tags]     KOL-17372    smoke    api-mobile    pro    dev
     Tạo bình luận ngẫu nhiên
     Kiểm tra danh sách fanpage đã được kết nối          ${fanpage_id_fb_list_conversation}    ${fanpage_name_fb_list_conversation}    ${access_token_fb_list_conversation}
     Viết bình luận trên fanpage fb                      ${post_id_conversation}[0]  ${access_token_fb_list_conversation}[0]     ${binh_luan}
@@ -64,13 +64,14 @@ Xóa bình luận gốc
     ### đang lỗi chức năng xóa bình luận, nhưng bình luận không bị xóa trên màn hình hội thoại
 
 [Chi tiết bình luận] Thích bình luận
-    [Tags]     KOL-17373    smoke    mobile-api    pro    dev
+    [Tags]     KOL-17373    smoke    api-mobile    pro    dev       facebook
     Tạo bình luận ngẫu nhiên
     Kiểm tra danh sách fanpage đã được kết nối          ${fanpage_id_fb_list_conversation}    ${fanpage_name_fb_list_conversation}    ${access_token_fb_list_conversation}
     Viết bình luận trên fanpage fb                      ${post_id_conversation}[0]  ${access_token_fb_list_conversation}[0]     ${binh_luan}
     Chờ đến khi bình luận vừa tạo xuất hiện trên màn hình hội thoại                 ${app_user_id}     ${binh_luan}
     Like bình luận Facebook                ${id_comment}               ${access_token_fb_list_conversation}[0]
     Kiểm tra Like thành công
+
 *** Keywords ***
 Kiểm tra Like thành công
     wait until keyword succeeds     ${retry}x    ${retry_interval}    Kiểm tra bình luận đã được like
@@ -98,7 +99,7 @@ Lấy thông tin bình luận vừa tạo
 
 Tạo bình luận ngẫu nhiên
     ${binh_luan}    generate random string     8    [LETTERS][NUMBERS]
-    set test variable      ${binh_luan}     automation coment ${binh_luan}
+    set test variable      ${binh_luan}     automation comment ${binh_luan}
 
 Kiểm tra khách hàng KV đã tồn tại
     [Arguments]    ${sdt_kh}      ${ten_kh}=kh test don hang
@@ -189,3 +190,9 @@ Lấy cuộc hội thoại có tin nhắn là text
     [Arguments]    ${page_id}       ${ten_user}
     Lấy thông tin danh sách hội thoại facebook    ${page_id}
     Lấy id khách hàng theo tên khách hàng trong messenger      ${page_id}    ${ten_user}
+
+Lấy access token của fanpage facebook theo tên page
+    [Arguments]    ${access_token_user_fb}      ${ten_page}
+    ${response}    Lấy thông tin các Facebook Fanpage của tài khoản facebook       ${access_token_user_fb}
+    ${access_token_page}    get value from json    ${response.json()}   $.data[?(@.name=="${ten_page}")].access_token
+    set test variable    ${access_token_page}      ${access_token_page}[0]

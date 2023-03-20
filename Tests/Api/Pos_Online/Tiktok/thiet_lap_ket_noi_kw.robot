@@ -6,7 +6,7 @@ Resource           ../../../../Api/Pos_Online/api_tiktok.robot
 Resource           ../../../../Api/api_lich_su_thao_tac.robot
 
 *** Variables ***
-${ten_san_pham_tren_san}                      Balo mini dành cho bé 5 tuổi - Default
+${ten_san_pham_tren_san}                      Balo mini dành cho bé 5 tuổi - KOL Auto - Default
 ${ma_SKU_san_pham_tren_san}                   SP9555557633
 ${ma_SKU_san_pham_tren_san_02}                14301POSnoStockSKU
 ${ma_sp_kv}                                   SP9555557756
@@ -16,13 +16,13 @@ ${gia_sp_kv}                                  1000
 @{list_sku_san_pham_02}                       14301POSnoStockSKU
 #case liên kết 1-n
 ${ten_san_pham_tren_san_1}                    Dao rọc giấy tiện lợi văn phòng - Default
-${ma_SKU_san_pham_tren_san_1}                 ZINZIN03
+${ma_SKU_san_pham_tren_san_1}                 S232243360167
 ${sp_lo_date_kv}                              sp lô date tiktok
 ${ma_sp_lo_date_kv}                           SP9555561144
-@{sp_lo_date_san}                             SP9555557633
+@{sp_lo_date_san}                             S237744212438
 ${sp_imei_kv}                                 sp imei tiktok
 ${ma_sp_emei_kv}                              SP9555561146
-@{sp_emei_san}                                sadasd
+@{sp_emei_san}                                S231805871500
 
 *** Keywords ***
 Check liên kết 1 - N giữa SP sàn và KV
@@ -212,4 +212,13 @@ Xóa hàng hóa đã liên kết trên kv
     log    ${kvProductId}
     FOR    ${id}    IN     @{kvProductId}
         run keyword and ignore error    Delete product by product id thr API      ${id}
+    END
+
+Xóa hàng hóa tiktok hàng loạt
+    ${response}     Lấy thông tin hàng hóa trên danh sách đã liên kết          600     ${channel_id}
+    ${parentItemId}    get value from json      ${response.json()}    $..ParentItemId
+    ${id1}  set variable    none
+    FOR    ${id}    IN     @{parentItemId}
+        run keyword if    '${id1}'!='${id}'     run keyword and ignore error    Xóa hàng hóa tiktok      ${tiktok_shop}    ${id}
+        ${id1}  set variable    ${id}
     END

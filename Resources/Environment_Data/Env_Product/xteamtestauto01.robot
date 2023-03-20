@@ -5,6 +5,7 @@ ${retry}                    5
 ${retry_interval}           25s
 ${timeout}                  30
 ${max_retries}              3
+${fb_pos_web_url}           https://xteamtestauto01.kiotviet.vn
 
 #KV
 ${account}                  admin
@@ -48,12 +49,12 @@ ${sendo_auth_id}            923
 ${sendo_api_shop_id}        852139
 
 #Tiktok Shop
-${tiktok_shop}              KV Online
+${tiktok_shop}              TestBigSeller02
 ${tiktok_auth_id}           831
 ${tiktok_app_key}           4i6kpg
 ${tiktok_app_secret}        491abd465c7fcbd353af8e077a5810db764662fd
 ${tiktok_bearer_token}      ROW_g-hk6AAAAABStHkgIse9WUFEUs1cF4T71IXrTY11jqU1DifkfgxnG7miGrcnBacaY1n9gFWYVn7Ofde_f-kHJnPhLol5ushn
-${tiktok_api_shop_id}       7494940252510915095
+${tiktok_api_shop_id}       7494530586889194270
 
 #Api
 ${XTEAM_TOOL_URL}           https://xteam-internal-tools.kiotonline.com
@@ -72,9 +73,10 @@ ${PROMO_API}                https://kvpos.com:3209/api
 ${WARRANTY_API}             https://kvpos.com:53310/api
 ${TIMESHEET_API}            https://kvpos.com:55010
 ${API_REQUEST_URL}          https://api-man.kiotviet.vn/api
+${API_CAMPAIGN}             https://api-promotion1.kiotviet.vn/api
 
-${fb_pos_bearertoken}       Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6IndYYSJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxMzEwOTgwLCJpYXQiOjE2NzYwMDAxNTMsImV4cCI6MTY3ODQxOTM1MywicHJlZmVycmVkX3VzZXJuYW1lIjoiYWRtaW4iLCJyb2xlcyI6WyJVc2VyIl0sImt2dXNldGZhIjowLCJrdndhaXRvdHAiOjAsImt2c2VzIjoiZWUxY2M0ZDk4M2VmNDlhN2ExMmI3NjljNDI2ZmQxNmUiLCJrdnVpZCI6MTMxMDk4MCwia3Z1dHlwZSI6MCwia3Z1bGltaXQiOiJGYWxzZSIsImt2dWFkbWluIjoiVHJ1ZSIsImt2dWFjdCI6IlRydWUiLCJrdnVsaW1pdHRyYW5zIjoiRmFsc2UiLCJrdnVzaG93c3VtIjoiVHJ1ZSIsImt2YmlkIjoxMzA2MDAwLCJrdnJpbmRpZCI6OSwia3ZyY29kZSI6Inh0ZWFtdGVzdGF1dG8wMSIsImt2cmlkIjoxMTM5NTU1LCJrdnVyaWQiOjExMzk1NTUsImt2cmdpZCI6MzYsInBlcm1zIjoiIn0.v5ohX0b-dHJQ9uuLTpD_MAmDKFjRhaoBjtBmW2LlY84cneXV31sqvErxcvUkaxRmEGC7uP91AgVEz8t-d9urv99FbPCC92kGodOxryif-qiO-PDlttmIpRunWuNkf3Is62qUO5MS77j6-OVWCARpdyd3MYC91Pb3B41wJMwjX7MCw-ddvA88H2h1A5nv_TvncdeXYyvC2Fveyr2sMFpuzcESFiHVkCJ1XHIPHdNCVJ7Z5cllifzcXOvd6_frqyCzrI5SlTuh_ccQafB7vetvWGQXNsn3G8j0LVPyW77RmgyuQNWMs39hxs_QEb2eLqyeQsFI1ZnmnCEIwmBMnLLvvQ
-${fb_extended_token}        EAAGINEDhQzIBALBoc2K8CINANFjymI36nrsXMnjdOzl0f72LhWSFpfDwI796fSaMCYUsJkCnReFJzfIXn6JDKsKSmj9lCU5JrLRBBNyDnPOsh4V1Ksubdb5OZBtuqZCCFMc3I52m8cfoDHGwXtPGSCTul7zDkdyy7JqnTZAbetvr7Qo0bTp
+${fb_pos_bearertoken}       Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6IndYYSJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxMzEwOTgwLCJpYXQiOjE2Nzc2NTM3OTAsImV4cCI6MTY4MDA3Mjk5MCwicHJlZmVycmVkX3VzZXJuYW1lIjoiQWRtaW4iLCJyb2xlcyI6WyJVc2VyIl0sImt2dXNldGZhIjowLCJrdndhaXRvdHAiOjAsImt2c2VzIjoiZGZjMzhmMTMxZjI0NDljNWFjMmVhYjI0MGQwYWRkZjQiLCJrdnVpZCI6MTMxMDk4MCwia3Z1dHlwZSI6MCwia3Z1bGltaXQiOiJGYWxzZSIsImt2dWFkbWluIjoiVHJ1ZSIsImt2dWFjdCI6IlRydWUiLCJrdnVsaW1pdHRyYW5zIjoiRmFsc2UiLCJrdnVzaG93c3VtIjoiVHJ1ZSIsImt2YmlkIjoxMzA2MDAwLCJrdnJpbmRpZCI6OSwia3ZyY29kZSI6Inh0ZWFtdGVzdGF1dG8wMSIsImt2cmlkIjoxMTM5NTU1LCJrdnVyaWQiOjExMzk1NTUsImt2cmdpZCI6MzYsInBlcm1zIjoiIn0.T-HZxtUD3LihQhNMTE3uk9-amXUdFOZ95ZahFNQQY9Dqt5Jyj1JnXHMQB6c0irDqMmoCq9mOMUOwVsBy1IKOyseeR_ehIPZMK_vOl2-dm_-5lCKXphQY5TL-ph93vkYnm6DkLWeOPyFFvWeVnRIewIKRoubwifkXUZdFVd2QtYhu6zTxWlZgo5ObIfCIN0YJX7bcWYAJXI9x08l47LxcirMuV7Tf4V2gvugIi8DB2J2g4hGFPZqOv-kCF4XTDgGcCnB67lttmgrsjTySBZZN1M1NsueK42t5s6TVxKc9A1UYbCBxUGQdPS8bEkn3C60TTrtZP5WTNL5ssuBrEDvYzg
+${fb_extended_token}        EAAGINEDhQzIBAIQGcWpy4b6ZB4Dmay3tZAhlupJNCUu7hZCMVHO3qLGfvF3SYFbQdZBWyOTaKDWsR7MmiNtNiNQHLfQGMpk68y2RxRM4NRZBZCAHx0l03B49Qujznd4cqg41LeR8UKjhRZBr0jZCyrk6t2WoUXOr0WTbFNGLDufXG0pnwyZAv1Ub0iMSFXzDGgxz4o489BT0lpm8Bo4HjgZCqecyq8PBTgr6GMtCOFCfGb9QZDZD
 ${fb_pos_retailer_id}       1139555
 ${fb_pos_api_endpoint}      https://fbc.kiotapi.com
 ${endpoint_kvpos_oders}     https://kol.kiotonline.com
@@ -84,6 +86,7 @@ ${endpoint_messenger_fb}    https://graph.facebook.com
 ${Retailer}                 xteamtestauto01
 ${retailer_id}              1139555
 ${API_URL_MOBILE}           https://mobile.kiotapi.com
+${URL_register}             https://internal-api.citigo.com.vn
 
 #biến cho tc KOL-16233 kết nối tối đa fanpage facebook
 @{access_token_fb_pos_list}     EAAGINEDhQzIBACnv76ZBdDRDiyKcySXMSsaypaO1woGqLiAa7jHOAN2UYKN1hGnprYkBdQCoex8tNY1SkjmXxehukcj8jWNIQML5w4hnbBr3eYqSVPwXZCD3TvSzA5hlSInnfLj5h9PfdCOh20ON4mOIptgTN9YeUDDw0ZBiJneUVcit0in
@@ -93,3 +96,5 @@ ${API_URL_MOBILE}           https://mobile.kiotapi.com
                     ...         EAAGINEDhQzIBACZB7njEWUA2bkc86XBZwR13pIC36BV2WFJ1lfHZCIgGTNJnTm5O9wnZCuUAIE5vtsq5iUkx7IjhZCrBxYZBdolXQ3BXCYQiOgNTeuyY42sbvl8VkOFeNi6rOTapvN6sCPuJzLmzl4rpCJxZCG2lKcd6kl1SRMdjuXc1FkSkjfd
 @{fanpage_id_fb_pos_list}           102336728901336            205023670352648     103499714808323         171891621602866     111037168466134
 @{fanpage_name_fb_pos_list}         U là trời.                 Tracy 90            Thời trang công sở      Page zozobin        Page này dùng để test thôi nhé
+${access_token_fb_thuy_minh}    EAAFuyBcZAz88BABVWK4ZCVCdyk1LmOmW60dUrBHfW1tPT3xe87ZAuZBBKfIt3G6TaZCxmX3BDKBo6mwJURLIsQZBBYCKDB1zVFhh9SDNl5Ck71SFu9AqcxnzP6olBkzwEvRki62vwCPfx3AXKHuHN5l1fRwv5CbS0ZCQhKwzTkvZCvwwIuoepu5ZA72swv8cdCh7thOtlIzdBZAX0tzkhZCzLit
+${access_token_fb_thien_thien}  EAAGINEDhQzIBAN8lWqZBTmXiS9cTV3xOQGpcUTyxTawhMrK3jpOl9qyVBQ6cmDjB6NnhiQv46CMfBZAzBiKvbzWcalinJYTR8nWi82FO61vI3eRRiZB59UNiZBKCo3WZApcskm2Uo2vome5kVTh4SdRf00tp2ANGQbFdogXgeNbm7a2iVHW70SzLnCQvZBQTKNg0TfXayZB4ZBa94SE6fGmWMerCOAZCmYSY7AazZC1JEomQZDZD

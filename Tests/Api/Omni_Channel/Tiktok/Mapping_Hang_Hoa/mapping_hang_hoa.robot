@@ -10,7 +10,7 @@ ${ma_sp_kv}           TIKTOKMAP
 ${ma_sp_kv1}          TIKTOKNOMAP
 ${ten_sp_kv}          AUTO mapping TIKTOK
 ${ten_nhom}           auto_test
-${item_id}            1729588171872373751
+${item_id}            1729593251657517854
 
 *** Test Cases ***
 [Tiktok] Tạo hàng hóa mới trên KV và Tự động mapping hàng hoá nếu trùng SKU

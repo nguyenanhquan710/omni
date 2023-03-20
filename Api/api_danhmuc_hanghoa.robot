@@ -29,6 +29,18 @@ ${endpoint_ngung_kd}    /products/{0}/activeproduct
 ${endpoint_onhandbybranch}    /products/{0}/onhandbybranch?kvuniqueparam=2020    #product id
 
 *** Keywords ***
+Lấy thông tin lô - hạn sử dụng của hàng lodate
+    [Arguments]    ${ma_hh_loadte}
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}      retailer=${RETAILER_NAME}      accept=application/json    branchid=${BRANCH_ID}
+    ${product_id}     get product id thr api     ${ma_hh_loadte}
+    ${path}    set variable     /products/${product_id}/1/1/batchexpire?format=json&%24inlinecount=allpages&%24top=10
+    Create Session    lolo    ${API_URL}       verify=True      timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Get Request    lolo     /products/${product_id}/1/1/batchexpire?format=json&%24inlinecount=allpages&%24top=10    headers=${headers}
+    Log    ${resp1.text}
+    log    ${resp1.status_code}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    [Return]    ${resp1}
+
 Bật/Tắt Ngừng kinh doanh hàng hóa
     [Documentation]    Nếu ngừng KD hh thì đặt biến ${ngung_kinh_doanh_stt}=true, Ngược lại cho phép hh KD đặt ${ngung_kinh_doanh_stt}=false
     [Arguments]     ${ma_hang_hoa}     ${ngung_kinh_doanh_stt}=true
@@ -153,11 +165,11 @@ Get cost and onhand incase unit product frm response API
 Get The kho Info frm API
     [Arguments]    ${input_sochungtu}    ${input_ma_hh}
     [Timeout]    3 minute
-    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}    ${input_ma_hh}
     ${list_toncuoi_in_chungtu}    Create List
     ${list_num_soluong_in_chungtu}    Create List
     ${jsonpath_productid}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_ma_hh}
-    ${get_product_id}    Get data from API    ${endpoint_danhmuc_hh_co_dvt}    ${jsonpath_productid}
+    ${get_product_id}    Get data from API    ${endpoint_danhmuc_hh_search_product_key}    ${jsonpath_productid}    ${input_ma_hh}
     ${endpoint_thekho_in_product}    StringFormat.Format String    ${endpoint_thekho}    ${get_product_id}    ${BRANCH_ID}
     ${get_resp}    Get Request and return body    ${endpoint_thekho_in_product}
     ${jsonpath_soluong_in_chungtu}    StringFormat.Format String    $..Data[?(@.DocumentCode=="{0}")].Quantity    ${input_sochungtu}
@@ -173,7 +185,7 @@ Get The kho Info frm API
 Get code unit frm API
     [Arguments]    ${input_ma_sp}    ${unitname}
     [Timeout]    3 minute
-    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}   ${input_ma_sp}
     ${id_coban}    Get product id thr API    ${input_ma_sp}
     ${endpoint_pr}    StringFormat.Format String    ${enpoint_unit_detail}    ${id_coban}
     ${jsonpath_mahang_unit}    StringFormat.Format String    $..ProductUnits[?(@.Unit=="{0}")].Code    ${unitname}
@@ -212,7 +224,7 @@ Get DVQD frm API
 Get Gia ban Gia von Ton kho frm API after purchase
     [Arguments]    ${input_mahang}    ${input_ma_hd}
     [Timeout]    5 minute
-    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}    ${input_mahang}
     ${jsonpath_productid}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_mahang}
     ${get_product_id}    Get data from API    ${endpoint_danhmuc_hh_co_dvt}    ${jsonpath_productid}
     ${endpoint_thekho_in_product}    StringFormat.Format String    ${endpoint_thekho}    ${get_product_id}    ${BRANCH_ID}
@@ -857,7 +869,7 @@ Get Baseprice-Imei-OnHand frm API
 Get material product code and quantity lists of combo
     [Arguments]    ${input_combo_ui_code}
     [Timeout]    3 minute
-    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String   ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}   ${input_combo_ui_code}
     ${jsonpath_comboid}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_combo_ui_code}
     ${get_combo_id}    Get data from API    ${endpoint_danhmuc_hh_co_dvt}    ${jsonpath_comboid}
     ${endpoint_material_by_combo_id}    StringFormat.Format String    ${endpoint_material}    ${get_combo_id}
@@ -2663,3 +2675,33 @@ Lấy thông tin hàng hóa KV
     ${endpoint_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}    ${search_key}
     ${resp}    Get Request and return body    ${endpoint_hh_co_dvt}
     [Return]    ${resp}
+
+Get id lo tab Lo - HSD frm API
+    [Arguments]    ${input_product}    ${input_tenlo}
+    [Documentation]    get id của lô
+    [Timeout]    5 minutes
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${jsonpath_id_sp_actual}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_product}
+    ${jsonpath_id_sp}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_product}
+    ${get_id_sp}    Get data from API    ${endpoint_pr}    ${jsonpath_id_sp}
+    ${enpoint_batchexpire}    StringFormat.Format String    ${endpoint_batchexpire_dvt}    ${get_id_sp}    1
+    ${input_tenlo}    Convert To String    ${input_tenlo}
+    ${input_tenlo}    Replace sq blackets    ${input_tenlo}
+    ${jsonpath_id_lo}    StringFormat.Format String    $..Data[?(@.BatchName=="{0}")].Id    ${input_tenlo}
+    ${get_id_lo}    Get data from API    ${enpoint_batchexpire}    ${jsonpath_id_lo}
+    Return From Keyword    ${get_id_lo}
+
+Get ExpireDate lo tab Lo - HSD frm API
+    [Arguments]    ${input_product}    ${input_tenlo}
+    [Documentation]    Get hạn sử dụng lô
+    [Timeout]    5 minutes
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${jsonpath_id_sp_actual}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_product}
+    ${jsonpath_id_sp}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${input_product}
+    ${get_id_sp}    Get data from API    ${endpoint_pr}    ${jsonpath_id_sp}
+    ${enpoint_batchexpire}    StringFormat.Format String    ${endpoint_batchexpire_dvt}    ${get_id_sp}    1
+    ${input_tenlo}    Convert To String    ${input_tenlo}
+    ${input_tenlo}    Replace sq blackets    ${input_tenlo}
+    ${jsonpath_ExpireDate_lo}    StringFormat.Format String    $..Data[?(@.BatchName=="{0}")].ExpireDate    ${input_tenlo}
+    ${get_ExpireDate_lo}    Get data from API    ${enpoint_batchexpire}    ${jsonpath_ExpireDate_lo}
+    Return From Keyword    ${get_ExpireDate_lo}

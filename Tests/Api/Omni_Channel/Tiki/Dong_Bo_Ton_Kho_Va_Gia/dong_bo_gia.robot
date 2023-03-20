@@ -28,9 +28,9 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
     Lấy thông tin cấu hình thiết lập                        tiki
     Bật đồng bộ giá                                         tiki                  ${pricebook_id}
     Mapping hàng hóa trên sàn                               ${ma_sku_tiki}        ${ma_sp_kv}
-    Thêm mới hàng hóa vào bảng giá qua API                  ${pricebook_id}       ${id_sp_KV}
+    Thêm mới hàng hóa vào bảng giá qua API                  ${pricebook_id}       ${id_sp_KV}     ${ma_sp_kv}
     Thay đổi giá bán theo VND trong bảng giá qua API        AutoPricebook         5000            ${pricebook_id}
-    Get thông tin bảng giá qua API                          ${pricebook_id}       ${ma_sp_kv}
+    Get giá hàng hóa trong bảng giá qua API                 ${pricebook_id}       ${ma_sp_kv}
     Kiểm tra đồng bộ giá trên Tiki thông qua API            ${id_sp_tiki}
     [Teardown]    Bật đồng bộ giá      tiki     bang_gia=0
 
@@ -39,13 +39,13 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
     Lấy id bảng giá                                         AutoPricebook
     Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sku_tiki}
     Lấy id hàng hóa trên KV                                 ${ma_sp_kv}
-    Xóa hàng hóa khỏi bảng giá qua API                      ${pricebook_id}       ${id_sp_KV}
+    Xóa hàng hóa khỏi bảng giá qua API                      ${pricebook_id}       ${id_sp_KV}     ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập                        tiki
     Bật đồng bộ giá                                         tiki                  ${pricebook_id}
     Mapping hàng hóa trên sàn                               ${ma_sku_tiki}        ${ma_sp_kv}
     Thay đổi giá bán theo VND trong bảng giá qua API        AutoPricebook         5000            ${pricebook_id}
-    Thêm mới hàng hóa vào bảng giá qua API                  ${pricebook_id}       ${id_sp_KV}
-    Get thông tin bảng giá qua API                          ${pricebook_id}       ${ma_sp_kv}
+    Thêm mới hàng hóa vào bảng giá qua API                  ${pricebook_id}       ${id_sp_KV}     ${ma_sp_kv}
+    Get giá hàng hóa trong bảng giá qua API                 ${pricebook_id}       ${ma_sp_kv}
     Kiểm tra đồng bộ giá trên Tiki thông qua API            ${id_sp_tiki}
     [Teardown]    Bật đồng bộ giá      tiki     bang_gia=0
 
@@ -54,14 +54,14 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
     Lấy id bảng giá                                         AutoPricebook
     Lấy id hàng hóa trên KV                                 ${ma_sp_kv}
     Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sku_tiki}
-    Thêm mới hàng hóa vào bảng giá qua API                  ${pricebook_id}       ${id_sp_KV}
+    Thêm mới hàng hóa vào bảng giá qua API                  ${pricebook_id}       ${id_sp_KV}     ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập                        tiki
     Bật đồng bộ giá                                         tiki                  ${pricebook_id}
     Mapping hàng hóa trên sàn                               ${ma_sku_tiki}        ${ma_sp_kv}
-    Xóa hàng hóa khỏi bảng giá qua API                      ${pricebook_id}       ${id_sp_KV}
+    Xóa hàng hóa khỏi bảng giá qua API                      ${pricebook_id}       ${id_sp_KV}     ${ma_sp_kv}
     Kiểm tra hàng hóa đã đồng bộ                            ${ma_sp_kv}
     Lấy giá của hàng hóa trên sàn tmdt                      ${id_sp_tiki}
-    Thay đổi giá bán theo VND trong bảng giá qua API        AutoPricebook         20000                 ${pricebook_id}
+    Thay đổi giá bán theo VND trong bảng giá qua API        AutoPricebook         20000           ${pricebook_id}
     Kiểm tra giá của hàng hóa không đồng bộ lên sàn         ${id_sp_tiki}
     [Teardown]    Bật đồng bộ giá      tiki     bang_gia=0
 
@@ -82,11 +82,11 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
     Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sku_tiki}
     Lấy id hàng hóa trên KV                                 ${ma_sp_kv}
     Mapping hàng hóa trên sàn                               ${ma_sku_tiki}        ${ma_sp_kv}
-    Thêm mới hàng hóa vào bảng giá qua API                  ${pricebook_id}       ${id_sp_KV}
+    Thêm mới hàng hóa vào bảng giá qua API                  ${pricebook_id}       ${id_sp_KV}     ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập                        tiki
     Bật đồng bộ giá                                         tiki                  ${pricebook_id}
     Thay đổi giá bán theo VND trong bảng giá qua API        AutoPricebook         5000            ${pricebook_id}
-    Get thông tin bảng giá qua API                          ${pricebook_id}       ${ma_sp_kv}
+    Get giá hàng hóa trong bảng giá qua API                 ${pricebook_id}       ${ma_sp_kv}
     Kiểm tra đồng bộ giá trên Tiki thông qua API            ${id_sp_tiki}
     [Teardown]    Bật đồng bộ giá      tiki     bang_gia=0
 
@@ -101,7 +101,7 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
     Bật đồng bộ giá                                         tiki                  ${pricebook_id}
     Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sku_tiki}
     Lấy id hàng hóa trên KV                                 ${ma_sp_kv}
-    Thêm mới hàng hóa vào bảng giá qua API                  ${pricebook_id}       ${id_sp_KV}
+    Thêm mới hàng hóa vào bảng giá qua API                  ${pricebook_id}       ${id_sp_KV}      ${ma_sp_kv}
     Mapping hàng hóa trên sàn                               ${ma_sku_tiki}        ${ma_sp_kv}
     Ngừng hoạt động bảng giá                                tiki
     Kiểm tra hàng hóa đã đồng bộ                            ${ma_sp_kv}
@@ -112,10 +112,11 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
 
 [Tiki] Kiểm tra đồng bộ giá khi update giá tại "Thiết lập giá"
     [Tags]   KOL-10294   tiki    system    live      dev   api    price
+    Kiểm tra bảng giá đã được tạo                           AutoPricebook
     Lấy id bảng giá                                         AutoPricebook
     Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sku_tiki}
     Lấy id hàng hóa trên KV                                 ${ma_sp_kv}
-    Thêm mới hàng hóa vào bảng giá qua API                  ${pricebook_id}       ${id_sp_KV}
+    Thêm mới hàng hóa vào bảng giá qua API                  ${pricebook_id}       ${id_sp_KV}      ${ma_sp_kv}
     Mapping hàng hóa trên sàn                               ${ma_sku_tiki}        ${ma_sp_kv}
     Thay đổi giá bán của hàng hóa trong bảng giá            AutoPricebook         ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập                        tiki
@@ -131,7 +132,7 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
     Bật đồng bộ giá                                         tiki                  ${pricebook_id}
     Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sku_tiki}
     Lấy id hàng hóa trên KV                                 ${ma_sp_kv}
-    Thêm mới hàng hóa vào bảng giá qua API                  ${pricebook_id}       ${id_sp_KV}
+    Thêm mới hàng hóa vào bảng giá qua API                  ${pricebook_id}       ${id_sp_KV}      ${ma_sp_kv}
     Mapping hàng hóa trên sàn                               ${ma_sku_tiki}        ${ma_sp_kv}
     Thay đổi giá bán của hàng hóa trong bảng giá            AutoPricebook         ${ma_sp_kv}
     Kiểm tra đồng bộ giá trên Tiki thông qua API            ${id_sp_tiki}
@@ -148,7 +149,7 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
     Lấy id bảng giá                                         tiki
     Lấy item id của sản phẩm trên tiki                      ${tiki_shop}          ${ma_sku_tiki}
     Lấy id hàng hóa trên KV                                 ${ma_sp_kv}
-    Thêm mới hàng hóa vào bảng giá qua API                  ${pricebook_id}       ${id_sp_KV}
+    Thêm mới hàng hóa vào bảng giá qua API                  ${pricebook_id}       ${id_sp_KV}      ${ma_sp_kv}
     Mapping hàng hóa trên sàn                               ${ma_sku_tiki}        ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập                        tiki
     Bật đồng bộ giá                                         tiki                  ${pricebook_id}

@@ -139,6 +139,7 @@ ${ten_sp_kv_nkd}                sản phẩm test đơn hh ngừng kinh doanh
      Mapping hàng hóa trên sàn                                  ${tiktok_shop}       ${ma_Sku_sp_san[0]}    ${ma_sp_kv[0]}
      Tạo đơn đặt hàng tiktok                                    ${ma_Sku_sp_san}     ${tiktok_shop}
      Chờ đến khi đơn hàng tạo thành công                        ${ma_dh_kv}
+     Call webhook tiktok                                        ${order_id}          ${tiktok_shop}
      Cập nhật đơn đặt hàng tiktok qua API                       ${ma_Sku_sp_san}     ${tiktok_shop}         ${order_id}     order_status=122
      Call webhook tiktok                                        ${order_id}          ${tiktok_shop}
      Chờ đến khi hóa đơn tạo thành công                         ${ma_hd_kv}
@@ -210,6 +211,42 @@ ${ten_sp_kv_nkd}                sản phẩm test đơn hh ngừng kinh doanh
      Chờ đến khi hóa đơn tạo thành công                         ${ma_hd_kv}
      Kiểm tra trạng thái đơn hàng                               ${ma_dh_kv}          3
      Kiểm tra trạng thái hóa đơn                                ${ma_hd_kv}          Đang xử lý             Chờ xử lý
+
+[Tiktok] Check tắt xác nhận vận đơn chuyển hoàn đơn hàng đồng bộ về trạng thái đã chuyển hoàn
+    [Documentation]    Trạng thái đơn (Order status 140 + Cancel_reson :" Giao gói hàng thất bại" +Cancel_user: "SYSTEM")
+     [Tags]    KOL-14026    tiktok    dev   system   api   order
+     Lấy thông tin cấu hình thiết lập                           tiktok
+     Bật/Tắt đồng bộ đơn hàng                                   tiktok
+     Bật/Tắt xác nhận vận đơn chuyển hoàn                       tiktok        False
+     Kiểm tra hàng hóa KV đã được tạo                           ${ma_sp_kv[0]}       ${ten_sp_kv[0]}
+     Mapping hàng hóa trên sàn                                  ${tiktok_shop}       ${ma_Sku_sp_san[0]}    ${ma_sp_kv[0]}
+     Tạo đơn đặt hàng tiktok                                    ${ma_Sku_sp_san}     ${tiktok_shop}
+     Chờ đến khi đơn hàng tạo thành công                        ${ma_dh_kv}
+     Cập nhật đơn đặt hàng tiktok qua API                       ${ma_Sku_sp_san}     ${tiktok_shop}         ${order_id}     order_status=112
+     Call webhook tiktok                                        ${order_id}          ${tiktok_shop}
+     Chờ đến khi hóa đơn tạo thành công                         ${ma_hd_kv}
+     Cập nhật đơn đặt hàng tiktok qua API                       ${ma_sp_kv[0]}       ${tiktok_shop}         ${order_id}       order_status=140
+     Call webhook tiktok                                        ${order_id}          ${tiktok_shop}
+     Kiểm tra trạng thái đơn hàng                               ${ma_dh_kv}          3
+     Kiểm tra trạng thái hóa đơn                                ${ma_hd_kv}          Hoàn thành          Đã chuyển hoàn
+
+[Tiktok] Check bật xác nhận vận đơn chuyển hoàn đơn hàng đồng bộ về trạng thái đang chuyển hoàn
+    [Documentation]    Trạng thái đơn (Order status 140 + Cancel_reson :" Giao gói hàng thất bại" +Cancel_user: "SYSTEM")
+     [Tags]    KOL-14025    tiktok    dev   system   api   order
+     Lấy thông tin cấu hình thiết lập                           tiktok
+     Bật/Tắt đồng bộ đơn hàng                                   tiktok
+     Bật/Tắt xác nhận vận đơn chuyển hoàn                       tiktok
+     Kiểm tra hàng hóa KV đã được tạo                           ${ma_sp_kv[0]}       ${ten_sp_kv[0]}
+     Mapping hàng hóa trên sàn                                  ${tiktok_shop}       ${ma_Sku_sp_san[0]}    ${ma_sp_kv[0]}
+     Tạo đơn đặt hàng tiktok                                    ${ma_Sku_sp_san}     ${tiktok_shop}
+     Chờ đến khi đơn hàng tạo thành công                        ${ma_dh_kv}
+     Cập nhật đơn đặt hàng tiktok qua API                       ${ma_Sku_sp_san}     ${tiktok_shop}         ${order_id}     order_status=112
+     Call webhook tiktok                                        ${order_id}          ${tiktok_shop}
+     Chờ đến khi hóa đơn tạo thành công                         ${ma_hd_kv}
+     Cập nhật đơn đặt hàng tiktok qua API                       ${ma_sp_kv[0]}       ${tiktok_shop}         ${order_id}       order_status=140
+     Call webhook tiktok                                        ${order_id}          ${tiktok_shop}
+     Kiểm tra trạng thái đơn hàng                               ${ma_dh_kv}          3
+     Kiểm tra trạng thái hóa đơn                                ${ma_hd_kv}          Đang xử lý            Đang chuyển hoàn
 
 *** Keywords ***
 Login qua API

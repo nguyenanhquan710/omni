@@ -48,7 +48,7 @@ Kiểm tra thiết lập BẬT " Tự động chọn lô date khi tạo hóa đ�
     Chờ đến khi hóa đơn tạo thành công                          ${order_id}
     Kiểm tra Lịch sử đồng bộ                                    Tạo đơn đặt hàng: HDTTS_${order_id} (cho đơn đặt hàng DHTTS_${order_id})
 
-Kiểm tra thiết lập TẮT "Tự động chọn lô date khi tạo hóa đơn" khi thao tác trên màn hình POS
+Kiểm tra thiết lập TẮT Tự động chọn lô date khi tạo hóa đơn khi thao tác trên màn hình POS
     [Tags]    KOL-14307     pos-api    system     dev       tiktok
     Kiểm tra hàng hóa lodate KV đã được tạo                     ${ma_sp_lo_date_kv}     ${sp_lo_date_kv}
     Mapping hàng hóa trên Pos online                            ${tiktok_shop}          ${sp_lo_date_san}[0]       ${ma_sp_lo_date_kv}

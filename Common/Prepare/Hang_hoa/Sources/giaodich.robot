@@ -12,7 +12,7 @@ Resource          ../../../Lib/computation.robot
 *** Keywords ***
 Create new invoice w customer
     [Arguments]    ${ma_hh}    ${quantity}    ${customer}
-    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}    ${ma_hh}
     ${jsonpath_product_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].ProductId    ${ma_hh}
     ${cus_id}    Get Customer ID    ${customer}
     ${userid}    Get User ID

@@ -34,6 +34,11 @@ ${endpoint_invoice_omni}      /omnichannel/getChannelInvoiceSyncError?kvuniquepa
 ${endpoint_list_invoice}      /invoices/list?format=json&Includes=BranchName&Includes=Branch&Includes=DeliveryInfoes&Includes=DeliveryPackages&Includes=Customer&Includes=Payments&Includes=SoldBy&Includes=User&Includes=InvoiceOrderSurcharges&Includes=Order&ForSummaryRow=true&Includes=SaleChannel&Includes=Returns&Includes=InvoiceMedicine&Includes=PriceBook&UsingTotalApi=true&UsingStoreProcedure=false
 ${endpoint_hd_sreach}    /Orders?format=json&Includes=Branch&Includes=Customer&Includes=Payments&Includes=Seller&Includes=User&Includes=InvoiceOrderSurcharges&Includes=DeliveryInfoes&Includes=DeliveryPackages&ForSummaryRow=true&ForManageScreen=true&Includes=SaleChannel&Includes=Invoices&Includes=OrderPromotions&Includes=InvoiceWarranties&%24inlinecount=allpages&CodeKey={}&DescriptionKey=&DescriptionProductKey=&ProductCodeKey=&ProductNameKey=&CustomerKey=&UserNameKey=&UserNameCreatedKey=&InvoiceCode=&DeliveryCode=&ExpectedDeliveryFilterType=alltime&ListStatus=%5B1%2C5%2C2%2C3%5D&%24top=15&%24filter=(BranchId+eq+${BRANCH_ID}+and+PurchaseDate+eq+%27month%27+and+PurchaseDate+eq+%27month%27)
 *** Keywords ***
+Kiểm tra thông tin hóa đơn sau khi tắt thông tin KH
+    [Arguments]     ${ma_hd}     @{check_msg}
+    ${res}     Lấy thông tin hóa đơn       ${ma_hd}
+    should not contains     ${res.text}    @{check_msg}
+
 Click Thanh toán với đối tác giao hàng cho hóa đơn shopee
     [Arguments]    ${ma_dh}     ${cod_price}=none    #mã hóa đơn không có HDSPE ví dụ: KOL1666003300884    cod_price = số tiền khách đã trả
     ${id_hd}    get invoice id      ${ma_dh}
@@ -159,7 +164,7 @@ Get invoice info incl khach can tra
     ...    Tên Khách hàng
     ...    Mã sản phẩm trả
     [Timeout]    5 mins
-    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}    ${input_mahang}
     ${jsonpath_productid}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].ProductId    ${input_mahang}
     ${get_product_id}    Get data from API    ${endpoint_danhmuc_hh_co_dvt}    ${jsonpath_productid}
     ${endpoint_thekho_in_product}    StringFormat.Format String    ${endpoint_thekho}    ${get_product_id}    ${BRANCH_ID}
@@ -181,7 +186,7 @@ Get invoice info with new price
     [Arguments]    ${input_mahang}
     [Timeout]    5 mins
     ${endpoint_hoadon_by_branch}    StringFormat.Format String    ${endpoint_hoadon}    ${BRANCH_ID}
-    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}    ${input_mahang}
     ${jsonpath_productid}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].ProductId    ${input_mahang}
     ${get_product_id}    Get data from API    ${endpoint_danhmuc_hh_co_dvt}    ${jsonpath_productid}
     ${endpoint_thekho_in_product}    StringFormat.Format String    ${endpoint_thekho}    ${get_product_id}    ${BRANCH_ID}
@@ -1293,3 +1298,15 @@ Chọn 1 imei cho hóa đơn
     ${new_json}   evaluate        json.dumps(${new_json[0]})         json
     log     ${new_json}
     [Return]    ${new_json}
+
+Get thông tin hàng hóa trong hóa đơn
+    [Arguments]    ${invoice_code}
+    ${headers}        Create Dictionary      Authorization=${bearertoken}   Content-type=application/json  Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    accept=application/json
+    Create Session    lolo       ${API_REQUEST_URL}       headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${id_hd}          Get Invoice Id         ${invoice_code}
+    ${response}        Get Request    lolo    /invoices/${id_hd}/details?format=json&Includes=ProductName&Includes=ProductSName&Includes=ProductCode&Includes=SubTotal&Includes=Product&ForSale=true&Includes=ProductBatchExpire&Includes=ProductFormulaHistories&%24inlinecount=allpages
+    Log    ${response.text}
+    Log    ${response.status_code}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]          ${response}
+

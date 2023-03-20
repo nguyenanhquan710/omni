@@ -12,7 +12,7 @@ ${sp_shopee_1}              A8110
     [Documentation]     Hàng hóa có giá =0 khi đồng bộ giá hàng hóa thì Hàng hóa hiển thị trong DS đơn lỗi
     ...     Cập nhật giá hàng hóa = 10000
     ...     Expect : Hàng hóa mất khỏi danh sách hàng hóa lỗi
-    [Tags]      Shopee   smoke   system   live    dev  api    price
+    [Tags]      Shopee   smoke   system   live    dev  api    price     KOL-1111
     [Setup]    Kiểm tra hàng hóa KV đã được tạo                                ${ma_sp_kv}        ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập                                           shopee
     Bật đồng bộ giá                                                            shopee
@@ -52,7 +52,7 @@ Mapping hàng hóa trên sàn
 Kiểm tra hàng hóa nằm trong danh sách hàng hóa lỗi
     [Arguments]    ${ma_sp_kv}
     ${response}     get danh sách hàng hóa lỗi
-    wait until keyword succeeds   ${retry}x    ${retry_interval}   should contain      ${response.text}      ${ma_sp_kv}
+    should contain      ${response.text}      ${ma_sp_kv}
 
 Chờ đến khi hàng hóa xuất hiện trong danh sách hàng hóa lỗi
      [Arguments]    ${ma_sp_kv}

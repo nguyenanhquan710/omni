@@ -353,7 +353,7 @@ Get new price after change pricebook
     [Timeout]    3 minutes
     ${jsonpath_id_hh}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_hh}
     ${jsonpath_id_dh}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
-    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}    ${input_ma_hh}
     ${get_id_hh}    Get data from API    ${endpoint_danhmuc_hh_co_dvt}    ${jsonpath_id_hh}
     ${get_id_dh}    Get data from API    ${endpoint_order}    ${jsonpath_id_dh}
     ${result_endpoint_order_detail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_dh}
@@ -1420,6 +1420,11 @@ Lấy ID đơn đặt hàng
     run keyword if      '${get_id_order}'=='0'    FAIL     mã đơn hàng ${input_ma_dh} chưa tạo thành công
     [Return]      ${get_id_order}
 
+Kiểm tra thông tin đơn hàng sau khi tắt thông tin KH
+    [Arguments]     ${ma_dh}     @{check_msg}
+    ${res}     Lấy thông tin đơn đặt hàng       ${ma_dh}
+    should not contains     ${res.text}    @{check_msg}
+
 Lấy thông tin đơn đặt hàng
     [Arguments]     ${input_ma_dh}      # mã đơn hàng chỉ nhập phần sau dấu _ ex: KOL1661138557742     không nhập DHSPE_KOL1661138557742
     ####thông tin hàng hóa đặt hàng
@@ -1567,6 +1572,13 @@ Get trạng thái đơn đặt hàng
     ${endpoint_order_detail}    StringFormat.Format String    ${endpoint_order_detail}    ${get_id_order}
     ${get_trangthai_in_order}    Get data from API    ${endpoint_order_detail}    $.StatusValue
     Return From Keyword    ${get_trangthai_in_order}
+
+Get Order Id Thr API
+    [Arguments]    ${input_ma_dh}
+    [Timeout]    5 minutes
+    ${jsonpath_id_order}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_dh}
+    ${get_id_order}    Get data from API    ${endpoint_order}    ${jsonpath_id_order}
+    [Return]     ${get_id_order}
 
 Lấy danh sách đơn hàng lỗi
     [Arguments]    ${ma_dh_kv}=${EMPTY}

@@ -544,6 +544,7 @@ Lấy thông tin hàng hóa trên danh sách đã liên kết
     [Arguments]        ${so_luong}=20     ${channel_id}=${channel_id}
     # lấy thông tin hàng hóa trang 1
     ${path}    set variable    /omnichannel/getproductbychannelid?ChannelId=${channel_id}&BranchId=${BRANCH_ID}&channelType=5&%24top=${so_luong}&%24skip=0&IsConnected=true
+#    ${path}    set variable    /omnichannel/getproductbychannelid?ChannelId=${channel_id}&BranchId=${BRANCH_ID}&channelType=5&%24top=${so_luong}&%24skip=7800
     ${headers}    Create Dictionary     Authorization=${bearertoken}    content-type=application/json    retailer=${RETAILER_NAME}    Accept=application/json
     Create Session    lolo1    ${CHANNEL_API}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    get Request    lolo1    ${path}      headers=${headers}
