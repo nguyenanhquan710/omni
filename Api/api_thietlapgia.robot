@@ -285,8 +285,8 @@ Thay đổi giá bán theo VND trong bảng giá qua API
     [Return]    ${response}
 
 Thêm mới hàng hóa vào bảng giá qua API
-    [Arguments]    ${id_bang_gia}      ${id_hang_hoa}
-    ${resp}     Get thông tin bảng giá      ${id_bang_gia}
+    [Arguments]    ${id_bang_gia}      ${id_hang_hoa}       ${ma_sp_kv}
+    ${resp}    Kiểm tra hàng hóa trong bảng giá      ${id_bang_gia}     ${ma_sp_kv}
     ${check}    run keyword and return status      should contain               ${resp.text}         "Id":${id_hang_hoa}
     run keyword if    '${check}'=='False'     Thêm mới hàng hóa vào bảng giá    ${id_bang_gia}       ${id_hang_hoa}
 
@@ -301,8 +301,8 @@ Thêm mới hàng hóa vào bảng giá
     [Return]    ${response}
 
 Xóa hàng hóa khỏi bảng giá qua API
-    [Arguments]    ${id_bang_gia}      ${id_hang_hoa}
-    ${resp}     Get thông tin bảng giá      ${id_bang_gia}
+    [Arguments]    ${id_bang_gia}      ${id_hang_hoa}     ${ma_sp_kv}
+    ${resp}        Kiểm tra hàng hóa trong bảng giá      ${id_bang_gia}         ${ma_sp_kv}
     ${check}    run keyword and return status      should contain               ${resp.text}         "Id":${id_hang_hoa}
     run keyword if    '${check}'=='True'     Xóa hàng hóa khỏi bảng giá         ${id_bang_gia}       ${id_hang_hoa}
 
@@ -327,11 +327,32 @@ Get thông tin bảng giá qua API
     set test variable    ${gia_moi}     ${gia_moi}
     [Return]    ${gia_moi}
 
+Get giá hàng hóa trong bảng giá qua API
+    [Arguments]    ${id_bang_gia}       ${ma_sp_kv}
+    ${headers}     Create Dictionary    branchid=${BRANCH_ID}   retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json
+    Create Session    API    ${API_URL}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=    Get Request    API   /pricebook/getlistitems?PriceBookIds=${id_bang_gia}&%24inlinecount=allpages&ProductKeyword=${ma_sp_kv}&%24top=15    headers=${headers}
+    log    ${response.json()}
+    Should Be Equal As Strings    ${response.status_code}    200
+    ${gia_moi}      get value from json    ${response.json()}       $.Data[?(@.Code=='${ma_sp_kv}')].Pb1
+    ${gia_moi}      set variable    ${gia_moi}[0]
+    set test variable    ${gia_moi}     ${gia_moi}
+    [Return]    ${gia_moi}
+
+
 Get thông tin bảng giá
     [Arguments]    ${id_bang_gia}
     ${headers}     Create Dictionary    branchid=${BRANCH_ID}   retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json
     Create Session    API    ${API_URL}   verify=True   timeout=${timeout}     max_retries=${max_retries}
-    ${response}=    Get Request    API   /pricebook/getlistitems?PriceBookIds=${id_bang_gia}&%24inlinecount=allpages&%24top=50    headers=${headers}
+    ${response}=    Get Request    API     /pricebook/getlistitems?PriceBookIds=${id_bang_gia}&%24inlinecount=allpages&%24top=50   headers=${headers}
+    log    ${response.text}
+    [Return]    ${response}
+
+Kiểm tra hàng hóa trong bảng giá
+    [Arguments]    ${id_bang_gia}      ${ma_sp_kv}
+    ${headers}     Create Dictionary    branchid=${BRANCH_ID}   retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json
+    Create Session    API    ${API_URL}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=    Get Request    API  /pricebook/getlistitems?PriceBookIds=${id_bang_gia}&%24inlinecount=allpages&ProductKeyword=${ma_sp_kv}&%24top=15    headers=${headers}
     log    ${response.text}
     [Return]    ${response}
 
