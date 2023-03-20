@@ -1524,6 +1524,7 @@ Tắt đồng bộ giá
     create session    API   ${CHANNEL_API_V2}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
 
 Bật/Tắt tự động sao chép hàng hóa khi có hàng hóa mới tạo trên sàn
     [Documentation]     Tính năng này để mặc định là False
@@ -1767,6 +1768,7 @@ Tùy chọn cho phép đặt hàng khi hết tồn kho
     log     ${new_json}
     create session    API   ${API_URL}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /setting/pos   data=${new_json}  headers=${headers}
+    Should Be Equal As Strings    ${response.status_code}    200
 
 Bật Bán hàng, Chuyển hàng, Trả hàng nhập, Sản xuất, Xuất hủy khi hết tồn kho
     [Documentation]     AllowSellWhenOutStock = true Bật Bán hàng, Chuyển hàng, Trả hàng nhập, Sản xuất, Xuất hủy khi hết tồn kho
@@ -1788,14 +1790,21 @@ Bật Bán hàng, Chuyển hàng, Trả hàng nhập, Sản xuất, Xuất hủy
     Should Be Equal As Strings    ${resp1.status_code}    200
     should contain      ${resp1.text}     Thành công
 
-Bật/tắt khuyến mại
+Bật/tắt khuyến mại và tùy chọn chi tiết sử dụng tính năng khuyến mại
     [Documentation]    gọi Keyword "Lấy thông tin cấu hình thiết lập quản lý giao dịch"
-    ...                ${use_promotion}=true -> bật khuyến mại
-    [Arguments]     ${use_promotion}=true
+    ...                ${use_promotion}=true -> bật khuyến mại;
+    ...                ${use_promotion_combine}=Áp dụng gộp các chương trình khuyến mại
+    ...                ${use_promotion_for_order}=Áp dụng khuyến mại khi đặt hàng
+    ...                ${use_auto_promotion_for_invoice}=Áp dụng tự động khuyến mại cho hóa đơn
+    [Arguments]     ${use_promotion}=true    ${use_promotion_combine}=true     ${use_promotion_for_order}=true     ${use_auto_promotion_for_invoice}=true
     ${json}=                evaluate        json.loads('''${response}''')    json
-    set to dictionary       ${json}     UsePromotion    ${use_promotion}
+    set to dictionary       ${json}     UsePromotion                    ${use_promotion}
+    set to dictionary       ${json}     UseAutoPromotionForInvoice      ${use_auto_promotion_for_invoice}
+    set to dictionary       ${json}     UsePromotionCombine             ${use_promotion_combine}
+    set to dictionary       ${json}     UsePromotionForOrder            ${use_promotion_for_order}
     @{UpdateKeys}    create list
-    append to list      ${UpdateKeys}      ["UsePromotionCombine", "UsePromotionForOrder", "UseAutoPromotionForInvoice", "UsePromotion"]
+    append to list      ${UpdateKeys}      UsePromotionCombine    UsePromotionForOrder    UseAutoPromotionForInvoice    UsePromotion
+    log    ${UpdateKeys}
     ${new_json}    create dictionary
     ...     Key=UsePromotion
     ...     Settings=${json}
@@ -1806,9 +1815,14 @@ Bật/tắt khuyến mại
     ...     retailer=${RETAILER_NAME}
     ...     Content-Type=application/json     Accept=text/plain, */*
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
+    ${new_json}     replace string    ${new_json}   "UsePromotion": "${use_promotion}"    "UsePromotion": ${use_promotion}
+    ${new_json}     replace string    ${new_json}   "UseAutoPromotionForInvoice": "${use_auto_promotion_for_invoice}"    "UseAutoPromotionForInvoice": ${use_auto_promotion_for_invoice}
+    ${new_json}     replace string    ${new_json}   "UsePromotionCombine": "${use_promotion_combine}"    "UsePromotionCombine": ${use_promotion_combine}
+    ${new_json}     replace string    ${new_json}   "UsePromotionForOrder": "${use_promotion_for_order}"    "UsePromotionForOrder": ${use_promotion_for_order}
     log     ${new_json}
     create session    API   ${API_URL}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /setting/pos   data=${new_json}  headers=${headers}
+    Should Be Equal As Strings    ${response.status_code}    200
 
 Đồng bộ thông tin khách hàng
     [Documentation]    ${gia_tri} = true OR false, true là bật, false là tắt
