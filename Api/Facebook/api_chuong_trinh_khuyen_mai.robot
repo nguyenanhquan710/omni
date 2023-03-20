@@ -37,7 +37,7 @@ Xóa chương trình khuyến mại
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]      ${response}
 
-Tạo chương trình khuyến mại theo hàng hóa hình thức mua hàng giảm giá cho hàng lodate
+Tạo chương trình khuyến mại theo hàng hóa hình thức mua hàng giảm giá hàng cho sp lodate
     [Documentation]     ${so_luong} = Số lượng hh mua, Số lượng hàng giảm giá thì nhân theo số lượng mua.
     ...     ${discount_type}     = % hoặc VND
     [Arguments]     ${campaign_name}    ${ma_hh_mua}    ${ma_hh_giam_gia}    ${so_luong}     ${product_discount_ratio}    ${campaign_code}=random    ${discount_type}=%
@@ -90,7 +90,7 @@ Tạo chương trình khuyến mại theo hình thức mua hàng tặng hàng
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]      ${response}
 
-Tạo chương trình khuyến mại hóa đơn theo hình thức giảm giá hàng KOL-18737
+Tạo chương trình khuyến mại hóa đơn theo hình thức giảm giá hàng
     [Documentation]    Tạo CTKM "KM1"    + hóa đơn từ 100k giảm giá 10% 1 hàng lô B      + hóa đơn từ 200k giảm giá 20% 2 hàng lô B
     [Arguments]    ${campaign_name}    ${ma_hh_giam_gia}    ${tien_hd_1}    ${phan_tram_gg_1}        ${so_luong_hh1}
     ...     ${tien_hd_2}    ${phan_tram_gg_2}     ${so_luong_hh2}    ${campaign_code}=random
@@ -118,7 +118,7 @@ Tạo chương trình khuyến mại hóa đơn theo hình thức giảm giá h�
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]      ${response}
 
-Tạo chương trình khuyến mại hóa đơn theo hình thức tặng hàng KOL-18736
+Tạo chương trình khuyến mại hóa đơn theo hình thức tặng hàng
     [Documentation]    Tạo CTKM "KM1"    +  hóa đơn từ 300k tặng 1 hàng lô B      +  hóa đơn từ 400k tặng 2 hàng lô B    ${so_luong_hh2}= số lượng hàng đc tặng
     [Arguments]    ${campaign_name}    ${ma_hh_giam_gia}    ${tien_hd_1}       ${so_luong_hh1}      ${tien_hd_2}     ${so_luong_hh2}
     ...    ${campaign_code}=random
@@ -146,7 +146,7 @@ Tạo chương trình khuyến mại hóa đơn theo hình thức tặng hàng K
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]      ${response}
 
-Tạo chương trình khuyến mại hóa đơn theo hình thức giảm giá hàng hóa theo số lượng mua KOL-18716
+Tạo chương trình khuyến mại hóa đơn theo hình thức giảm giá hàng hóa theo số lượng mua
     [Documentation]    Tạo CTKM "KMx" có 2 lựa chọn   +  mua 2 hàng giảm giá 10%      +  mua 3 hàng giảm giá 30%    ${so_luong_hh2}= số lượng hàng đc mua
     ...     ${giam_gia_1}, ${giam_gia_2}    tính bằng %
     [Arguments]    ${campaign_name}    ${ma_hh_giam_gia}      ${so_luong_hh1}      ${giam_gia_1}    ${so_luong_hh2}     ${giam_gia_2}

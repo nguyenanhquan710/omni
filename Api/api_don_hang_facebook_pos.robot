@@ -15,7 +15,7 @@ Lấy thông tin khách hàng FB theo SocialId
     Should Be Equal As Strings    ${resp.status_code}    200
     [Return]     ${resp}
 
-Tạo hóa đơn lodate tham gia khuyến mại hóa đơn
+Tạo hóa đơn CTKM theo hàng hóa hình thức mua hàng giảm giá hàng cho sp lodate
     [Documentation]         Tạo CTKM "KM1" mua hàng lô A giảm giá 10 % hàng lô B (body của request là hàng hóa của 1 hàng A và 1 hàng B)
     ...     ${ma_ct_km}     = mã chương trình KM hoặc tên ct km
     [Arguments]    ${social_id}     ${page_id}     ${ma_ct_km}    ${ma_hh_mua}     ${ma_hh_giam_gia}    ${so_luong_hh}
@@ -26,10 +26,10 @@ Tạo hóa đơn lodate tham gia khuyến mại hóa đơn
     ${cust_id}   set variable     ${resp1.json()['Id']}
     ${ten_kh}    set variable     ${resp1.json()['Name']}
     ${ma_kh}     set variable    ${resp1.json()['Code']}
-    ${sdt_kh}    set variable     ${EMPTY}    #${resp1.json()['ContactNumber']}
-    ${avatar}    SET VARIABLE     ${EMPTY}    #${resp1.json()}    $..Avatar
-#    ${avatar}    get value from json     ${EMPTY}    #${resp1.json()}    $..Avatar
-#    ${conversation_id}    get regexp matches     ${EMPTY}     #${avatar}[0]    psid.(\\d+)     1
+    ${sdt_kh}    set variable     ${resp1.json()['ContactNumber']}
+    ${avatar}    set variable     ${resp1.json()}    $..Avatar
+    ${avatar}    get value from json     ${resp1.json()}    $..Avatar
+    ${conversation_id}    get regexp matches     ${avatar}[0]    psid.(\\d+)     1
     ${ui_id}    generate random string     12    [NUMBERS]
     # tt người dùng
     ${resp2}     Lấy thông tin tài khoản đang sử dụng
@@ -73,7 +73,7 @@ Tạo hóa đơn lodate tham gia khuyến mại hóa đơn
     log to console     ${resp.json()['Code']}
     [Return]     ${resp}
 
-Tạo hóa đơn lodate với khuyến mại nhiều dòng KOL-18737
+Tạo hóa đơn lodate với CTKM nhiều dòng giảm giá hàng khi mua hàng lô khác
     [Documentation]        1. Gian hàng bật áp dụng tự động KM , bật áp dụng gộp
     ...                    2. Tạo hóa đơn với  hàng A dòng 1 giá bán = 150k            3. Thêm dòng cho hàng A giá bán dòng 2 = 100k
     ...                    CTKM:               hóa đơn từ 100k giảm giá 10% 1 hàng lô B       hóa đơn từ 200k giảm giá 20% 2 hàng lô B
@@ -132,7 +132,7 @@ Tạo hóa đơn lodate với khuyến mại nhiều dòng KOL-18737
     log to console     ${resp.json()['Code']}
     [Return]     ${resp}
 
-Tạo hóa đơn lodate mua hàng tặng hàng KOL-18736
+Tạo hóa đơn lodate mua hàng tặng hàng lodate
     [Documentation]        Mua hàng 2 dòng, có đơn hàng gía trị 300k -> khuyến mại tặng 1 hàng lodate A, mua hàng có đơn giá > 400k tặng 2 hàng loadte B
     [Arguments]    ${social_id}     ${page_id}     ${ma_ct_km}    ${ma_hh_mua}     ${ma_hh_giam_gia}    ${so_luong_hh}    ${so_luong_dc_tang}
     ${retailer_id}    get retailerid
@@ -185,7 +185,7 @@ Tạo hóa đơn lodate mua hàng tặng hàng KOL-18736
     log to console     ${resp.json()['Code']}
     [Return]     ${resp}
 
-Tạo hóa đơn theo CTKM giảm giá theo số lượng mua KOL-18716
+Tạo hóa đơn theo CTKM giảm giá theo số lượng mua Khàng lodate
     [Arguments]    ${social_id}     ${page_id}     ${ma_ct_km}    ${ma_hh_mua}      ${so_luong_hh}
     ${retailer_id}    get retailerid
     ${sale_ch_id}     Get Sale Channel Id    Facebook
