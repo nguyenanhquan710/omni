@@ -898,7 +898,6 @@ Get shop config info and validate
     Should Be Equal As Strings    ${get_cofig_change_returndate}    True
     Should Be Equal As Strings    ${get_cofig_electronic}    ${input_electronic}
 
-
 Get status electronic - sms - manufac frm API
     ${resp_config}    Get Request and return body    ${endpoint_shop_config_list}
     ${get_cofig_manufac}    Get data from response json    ${resp_config}    $.UseManufacturing
@@ -1525,6 +1524,7 @@ Tắt đồng bộ giá
     create session    API   ${CHANNEL_API_V2}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
 
 Bật/Tắt tự động sao chép hàng hóa khi có hàng hóa mới tạo trên sàn
     [Documentation]     Tính năng này để mặc định là False
@@ -1652,6 +1652,34 @@ Bật/Tắt đồng bộ đơn hàng
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response}
 
+Bật/Tắt xác nhận vận đơn chuyển hoàn
+    [Arguments]      ${san_tmdt}    ${is_confirm_Returning}=true
+    ${json}=                evaluate        json.loads('''${response.text}''')    json
+    ${isSyncOrder}          get from dictionary   ${json}   IsSyncOrder
+    ${isSyncOnHand}         get from dictionary   ${json}   IsSyncOnHand
+    ${isSyncPrice}          get from dictionary   ${json}   IsSyncPrice
+    set to dictionary       ${json['OmniChannelSettings']}    IsConfirmReturning     ${is_confirm_Returning}
+    set to dictionary       ${json}     IsConfirmReturning         ${is_confirm_Returning}
+    ${san_tmdt}    convert to title case    ${san_tmdt}
+    ${new_json}    create dictionary
+    ...     ${san_tmdt}App=${json}
+    ...     IsSyncPrice=${isSyncOnHand}
+    ...     IsSyncOnHand=${True}
+    ...     IsSyncOrder=${isSyncOrder}
+    ...     AuthId=${${san_tmdt}_auth_id}
+    log     ${new_json}
+    ${headers}   create dictionary
+    ...     Authorization=${bearertoken}
+    ...     branchid=${BRANCH_ID}
+    ...     retailer=${RETAILER_NAME}
+    ...     Content-Type=application/json     Accept=text/plain, */*
+    ${new_json}=      evaluate        json.dumps(${new_json})                 json
+    ${new_json}     replace string    ${new_json}   "${${san_tmdt}_auth_id}"    ${${san_tmdt}_auth_id}
+    log     ${new_json}
+    create session    API   ${CHANNEL_API_V2}  verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
+    log     ${response}
+
 Tùy chỉnh đồng bộ mapping hàng hóa
     [Arguments]    ${san_tmdt}    ${auto_mapping_product}=${False}
     ${json}=                evaluate        json.loads('''${response.text}''')    json
@@ -1742,6 +1770,7 @@ Tùy chọn cho phép đặt hàng khi hết tồn kho
     log     ${new_json}
     create session    API   ${API_URL}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /setting/pos   data=${new_json}  headers=${headers}
+    Should Be Equal As Strings    ${response.status_code}    200
 
 Bật Bán hàng, Chuyển hàng, Trả hàng nhập, Sản xuất, Xuất hủy khi hết tồn kho
     [Documentation]     AllowSellWhenOutStock = true Bật Bán hàng, Chuyển hàng, Trả hàng nhập, Sản xuất, Xuất hủy khi hết tồn kho
@@ -1763,7 +1792,6 @@ Bật Bán hàng, Chuyển hàng, Trả hàng nhập, Sản xuất, Xuất hủy
     Should Be Equal As Strings    ${resp1.status_code}    200
     should contain      ${resp1.text}     Thành công
 
-
 Bật/tắt đồng bộ đơn hàng và tùy chỉnh thời gian bán
     [Documentation]    Note:    Sync_Order_Sale_Time_Type:        0:Thời gian đơn tạo trên sàn       1:Thời gian xác nhận đơn trên sàn \
     [Arguments]    ${san_tmdt}    ${is_sync_order}=${True}   ${auto_sync_batch_expire}=${False}  ${auto_create_product}=${True}  ${apply_all_batch_expire}=${False}    ${confirm_returning}=${False}  ${sync_order_formula_type}=2  ${sync_order_formula}=0   ${Sync_Order_Sale_Time_Type}=1
@@ -1779,5 +1807,69 @@ Bật/tắt đồng bộ đơn hàng và tùy chỉnh thời gian bán
     set to dictionary       ${json["OmniChannelSettings"]}     SyncOrderFormulaType     ${sync_order_formula_type}
     set to dictionary       ${json["OmniChannelSettings"]}     IsAutoCreatingProduct    ${auto_create_product}
 
+Bật/tắt khuyến mại và tùy chọn chi tiết sử dụng tính năng khuyến mại
+    [Documentation]    gọi Keyword "Lấy thông tin cấu hình thiết lập quản lý giao dịch"
+    ...                ${use_promotion}=true -> bật khuyến mại;
+    ...                ${use_promotion_combine}=Áp dụng gộp các chương trình khuyến mại
+    ...                ${use_promotion_for_order}=Áp dụng khuyến mại khi đặt hàng
+    ...                ${use_auto_promotion_for_invoice}=Áp dụng tự động khuyến mại cho hóa đơn
+    [Arguments]     ${use_promotion}=true    ${use_promotion_combine}=true     ${use_promotion_for_order}=true     ${use_auto_promotion_for_invoice}=true
+    ${json}=                evaluate        json.loads('''${response}''')    json
+    set to dictionary       ${json}     UsePromotion                    ${use_promotion}
+    set to dictionary       ${json}     UseAutoPromotionForInvoice      ${use_auto_promotion_for_invoice}
+    set to dictionary       ${json}     UsePromotionCombine             ${use_promotion_combine}
+    set to dictionary       ${json}     UsePromotionForOrder            ${use_promotion_for_order}
+    @{UpdateKeys}    create list
+    append to list      ${UpdateKeys}      UsePromotionCombine    UsePromotionForOrder    UseAutoPromotionForInvoice    UsePromotion
+    log    ${UpdateKeys}
+    ${new_json}    create dictionary
+    ...     Key=UsePromotion
+    ...     Settings=${json}
+    ...     UpdateKeys=${UpdateKeys}
+    ${headers}   create dictionary
+    ...     Authorization=${bearertoken}
+    ...     branchid=${BRANCH_ID}
+    ...     retailer=${RETAILER_NAME}
+    ...     Content-Type=application/json     Accept=text/plain, */*
+    ${new_json}=      evaluate        json.dumps(${new_json})                 json
+    ${new_json}     replace string    ${new_json}   "UsePromotion": "${use_promotion}"    "UsePromotion": ${use_promotion}
+    ${new_json}     replace string    ${new_json}   "UseAutoPromotionForInvoice": "${use_auto_promotion_for_invoice}"    "UseAutoPromotionForInvoice": ${use_auto_promotion_for_invoice}
+    ${new_json}     replace string    ${new_json}   "UsePromotionCombine": "${use_promotion_combine}"    "UsePromotionCombine": ${use_promotion_combine}
+    ${new_json}     replace string    ${new_json}   "UsePromotionForOrder": "${use_promotion_for_order}"    "UsePromotionForOrder": ${use_promotion_for_order}
+    log     ${new_json}
+    create session    API   ${API_URL}  verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=    post request     API     /setting/pos   data=${new_json}  headers=${headers}
+    Should Be Equal As Strings    ${response.status_code}    200
 
+Đồng bộ thông tin khách hàng
+    [Documentation]    ${gia_tri} = true OR false, true là bật, false là tắt
+    [Arguments]     ${ten_san_tmdt}    ${gia_tri}
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json    Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    ${ten_san_tmdt}    convert to title case     ${ten_san_tmdt}
+    ${data_update}    set variable    Is${ten_san_tmdt}SyncCustomer
+    ${resp1}    Lấy thông tin đồng bộ khách hàng
+    ${body}    set variable     ${resp1.json()['Result']['Data']}
+    ${old_value}    set variable     ${resp1.json()['Result']['Data']['${data_update}']}
+    ${key_update}    set variable     ${resp1.json()['Result']['Data']['KeyUpdate']}
+    log    ${old_value}
+    ${body}    convert to string    ${body}
+    ${body}    replace string      ${body}     '     "
+    ${body}    replace string      ${body}    "${data_update}": "${old_value}"        "${data_update}": "${gia_tri}"
+    ${body}    replace string      ${body}    "KeyUpdate": "${key_update}"        "KeyUpdate": "${data_update}"
+    log    ${body}
+    ${path}    set variable    /setting/createUpdateCustomer
+    Create Session    ss1    ${CHANNEL_API}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     Post Request        ss1     ${path}    data=${body}
+    log    ${response.text}
+    should contain     ${response.text}    Cập nhật thiết lập thành công
+    Should Be Equal As Strings    ${response.status_code}    200
 
+Lấy thông tin đồng bộ khách hàng
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json    Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    ${path}    set variable    /setting/getSettingsByRetailer
+    Create Session    ss1    ${CHANNEL_API}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     get Request        ss1     ${path}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]     ${response}
+>>>>>>> develop
