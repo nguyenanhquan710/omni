@@ -129,3 +129,24 @@ Kiểm tra chương trình khuyến mại theo hình thức mua hàng tặng hà
     ${total}     get value from json    ${response.json()}      $..Total
     ${check}      run keyword and return status     should be true      '${total}[0]'!='0'
     run keyword if    '${check}'=='False'    Tạo chương trình khuyến mại theo hình thức mua hàng tặng hàng      ${campaign_name}    ${campaign_code}     ${is_fixed_quantity}=false
+
+Kiểm tra chương trình khuyến mại theo hình thức mua hàng tặng hàng đã tồn tại
+    [Arguments]    ${campaign_name}    ${campaign_code}=random     ${is_fixed_quantity}=false
+    ${response}    Lấy thông tin chương trình khuyến mại       ${campaign_name}
+    ${total}     get value from json    ${response.json()}      $..Total
+    ${check}      run keyword and return status     should be true      '${total}[0]'!='0'
+    run keyword if    '${check}'=='False'    Tạo chương trình khuyến mại theo hình thức mua hàng tặng hàng      ${campaign_name}    ${campaign_code}     ${is_fixed_quantity}
+
+Kiểm tra chương trình khuyến mại theo hình thức mua 2 hàng lô A được giảm 10% 2 hàng lô B đã tồn tại
+    [Arguments]    ${campaign_name}    ${campaign_code}=random
+    ${response}    Lấy thông tin chương trình khuyến mại       ${campaign_name}
+    ${total}     get value from json    ${response.json()}      $..Total
+    ${check}      run keyword and return status     should be true      '${total}[0]'!='0'
+    run keyword if    '${check}'=='False'    Tạo chương trình khuyến mại mua 2 hàng lô A được giảm 10% 2 hàng lô B      ${campaign_name}    ${campaign_code}
+
+Kiểm tra chương trình khuyến mại giá bán theo số lượng mua đã tồn tại
+    [Arguments]    ${campaign_name}    ${gia_sp_sau_km}=20000      ${gia_giam}=10000      ${campaign_code}=random
+    ${response}    Lấy thông tin chương trình khuyến mại       ${campaign_name}
+    ${total}     get value from json    ${response.json()}      $..Total
+    ${check}      run keyword and return status     should be true      '${total}[0]'!='0'
+    run keyword if    '${check}'=='False'    Tạo chương trình khuyến mại giá bán theo số lượng mua      ${campaign_name}    ${gia_sp_sau_km}     ${gia_giam}      ${campaign_code}
