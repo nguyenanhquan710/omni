@@ -22,7 +22,7 @@ Suite Setup        run keywords     Login qua API
 
 *** Test Cases ***
 [Lazada] Kiểm tra thời gian đồng bộ hóa đơn bằng thời gian xác nhận đơn trên sàn
-    [Tags]    KOL-15923
+    [Tags]    KOL-15923    lazada    smoke    system   dev   api    order
     Lấy thông tin cấu hình thiết lập                                lazada
     Bật/Tắt đồng bộ đơn hàng                                        lazada     sync_order_sale_time_type=1
     Lấy item id của sản phẩm trên sàn                               ${lazada_shop}                          ${ma_SKU_san_pham_tren_san_case1[0]}
@@ -39,7 +39,7 @@ Suite Setup        run keywords     Login qua API
     kiểm tra event time với purchase_date hóa đơn                   ${ma_hd_kv}         ${event_time}
 
 [Lazada] Kiểm tra thời gian đồng bộ hóa đơn bằng thời gian xác nhận đơn trên sàn khi qua danh sách hóa đơn lỗi
-    [Tags]    KOL-15923.1
+    [Tags]    KOL-19398    lazada    smoke    system   dev   api    order
     Lấy thông tin cấu hình thiết lập                                lazada
     Bật/Tắt đồng bộ đơn hàng                                        lazada     sync_order_sale_time_type=1
     Lấy item id của sản phẩm trên sàn                               ${lazada_shop}                          ${ma_SKU_sp_tren_san_lodate[0]}

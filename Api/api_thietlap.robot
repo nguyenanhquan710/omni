@@ -1872,4 +1872,4 @@ Lấy thông tin đồng bộ khách hàng
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]     ${response}
->>>>>>> develop
+
