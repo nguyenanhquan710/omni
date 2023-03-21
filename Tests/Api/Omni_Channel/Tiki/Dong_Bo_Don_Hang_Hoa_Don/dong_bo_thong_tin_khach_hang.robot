@@ -20,12 +20,12 @@ ${ten_hh_kv}                                18941 tiki kiểm tra thông tin KH
     Tạo đơn đặt hàng trên sàn tiki                                  ${tiki_shop}       ${list_SKU_sp_tren_san_1}       ${list_ten_sp_tren_san_1}
                                                                     ...    ${list_gia_sp_1}       ${list_so_luong_sp_1}
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
-    Kiểm tra thông tin đơn hàng sau khi tắt thông tin KH            ${ma_dh_kv}     "CustomerId"     "Code":"KHLZD${ma_dh}"    "Name":"${ten_kh} "    "ContactNumber":"${ten_kh}"
+    Kiểm tra thông tin đơn hàng sau khi tắt thông tin KH            ${ma_dh_kv}     "CustomerId"     "Code":"KHLZD${get_ma_dh_tiki}"    "Name":"${ten_kh} "    "ContactNumber":"${ten_kh}"
     Kiểm tra thông tin đơn hàng                                     ${get_ma_dh_tiki}
     Chuyển trạng thái đơn hàng                                      ${get_ma_dh_tiki}                     picking
     Chuyển trạng thái đơn hàng                                      ${get_ma_dh_tiki}                     packaging
     Chuyển trạng thái đơn hàng                                      ${get_ma_dh_tiki}                     finished_packing
     Chuyển trạng thái đơn hàng                                      ${get_ma_dh_tiki}                     ready_to_ship
     Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                           Đã lấy hàng
-    Kiểm tra thông tin hóa đơn sau khi tắt thông tin KH             ${ma_hd_kv}      "CustomerId"     "Code":"KHLZD${ma_dh}"    "Name":"${ten_kh} "    "ContactNumber":"${ten_kh}"
+    Kiểm tra thông tin hóa đơn sau khi tắt thông tin KH             ${ma_hd_kv}      "CustomerId"     "Code":"KHLZD${get_ma_dh_tiki}"    "Name":"${ten_kh} "    "ContactNumber":"${ten_kh}"
     [Teardown]    Đồng bộ thông tin khách hàng                                    tiki                  ${true}

@@ -23,8 +23,8 @@ ${ma_sp_kv}                         SP9555561150
 @{ma_sp_lo_date_kv}                 SP9555561151
 @{sp_imei_kv}                       sp imei tiki
 @{ma_sp_emei_kv}                    SP9555561152
-@{ten_sp_emei_san}                  Gấu Teddy nhồi bông mini dễ thương kích thước 12cm - #1
-@{SKU_sp_emei_san}                  111111
+@{ten_sp_emei_san}                  Gấu Bông, Thú Bông Gối Ôm Văn Phòng Hình Chú Lợn Ủn Ỉn Cosplay Trái Chuối Ngộ Nghĩnh Siêu Mềm Mịn Làm Quà Tặng Đáng Yêu 50cm
+@{SKU_sp_emei_san}                  TIKI1101
 
 #Phương thức vận chuyển
 ${SUITE_DOCUMENTATION}              seller_delivery = Nhà bán vận hành
