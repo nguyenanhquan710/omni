@@ -21,7 +21,7 @@ Login qua API
     [Tags]    KOL-14296    pos-api    system     dev       tiktok
     Lấy thông tin cấu hình thiết lập                        tiktok
     Bật/Tắt đồng bộ đơn hàng                                tiktok
-    Lấy thông tin hàng hóa sàn Tiktok                   1729443314904434925
+    Lấy thông tin hàng hóa sàn Tiktok                   ${ma_SKU_san_pham_tren_san}
     Kiểm tra và hủy liên kết hh đối với sp trên sàn     ${ma_SKU_san_pham_tren_san}
     Tạo đơn đặt hàng tiktok                             ${list_sku_san_pham}
     Kiểm tra đơn hàng trong danh sách lỗi Pos Online    ${order_id}      Hàng hóa ${ten_hh_san} - ${ma_SKU_san_pham_tren_san} (${item_id}) chưa liên kết với hàng hóa nào trên KiotViet;

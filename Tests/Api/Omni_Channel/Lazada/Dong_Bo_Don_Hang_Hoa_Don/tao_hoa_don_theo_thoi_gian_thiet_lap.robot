@@ -40,6 +40,7 @@ Suite Setup        run keywords     Login qua API
 
 [Lazada] Kiểm tra thời gian đồng bộ hóa đơn bằng thời gian xác nhận đơn trên sàn khi qua danh sách hóa đơn lỗi
     [Tags]    KOL-19398    lazada    smoke    system   dev   api    order
+    Kiểm tra hàng hóa lodate KV đã được tạo                         ${ma_sp_KV_lodate[0]}   ${ten_sp_tren_KV_lodate[0]}       ten_lo=lô A
     Lấy thông tin cấu hình thiết lập                                lazada
     Bật/Tắt đồng bộ đơn hàng                                        lazada     sync_order_sale_time_type=1
     Lấy item id của sản phẩm trên sàn                               ${lazada_shop}                          ${ma_SKU_sp_tren_san_lodate[0]}
