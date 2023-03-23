@@ -87,6 +87,7 @@ ${ma_sp_kv}                 AUTOinventoryCaseTiki
     ...                 -không đồng bộ tồn kho lên sàn với hàng dịch vụ             -Không có lịch sử thao tác đồng bộ
     [Tags]     KOL-10288    tiki         system    live    dev   api    inventory
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                            mp00938
+    Kiểm tra số lượng hàng trước đồng bộ                                        mp00938      0
     Kiểm tra HH dịch vụ đã được tạo                                             mp00938         Tiki đồng bộ tồn kho với hàng dịch vụ 10288
     Lấy thông tin cấu hình thiết lập                                            tiki
     Tùy chỉnh đồng bộ mapping hàng hóa                                          tiki              auto_mapping_product=${True}
@@ -101,6 +102,7 @@ ${ma_sp_kv}                 AUTOinventoryCaseTiki
     ...                 -không đồng bộ tồn kho lên sàn với hàng combo            -Không có lịch sử thao tác đồng bộ
     [Tags]     KOL-10287    tiki         system    live    dev   api    inventory
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                        667567
+    Kiểm tra số lượng hàng trước đồng bộ                                    667567     0
     Kiểm tra hàng hóa KV đã được tạo                                        TP01macombo10287                hàng thành phần 01 combo10287
     Kiểm tra hàng hóa KV đã được tạo                                        TP02macombo10287                hàng thành phần 02 combo10287
     Lấy thông tin cấu hình thiết lập                                        tiki
@@ -136,6 +138,14 @@ ${ma_sp_kv}                 AUTOinventoryCaseTiki
     Kiểm tra đồng bộ giá trên Tiki thông qua API        ${id_sp_tiki}       ${gia_moi}
 
 *** Keywords ***
+Kiểm tra số lượng hàng trước đồng bộ
+    [Arguments]     ${sku_sp_san}     ${unexpect_inven}
+    ${resp}    API GET thông tin hàng hóa trên sàn Tiki    ${tiki_shop}    ${sku_sp_san}
+    ${item_id}    get value from json     ${resp.json()}     $.Data..ItemId
+    ${response}     Get item information via tiki api           ${item_id}[0]
+    ${ton}   set variable    ${response.json()['inventory']['warehouse_stocks'][0]['quantity_available']}
+    should not be equal as strings      ${ton}     ${unexpect_inven}
+
 Kiểm tra hàng hóa đã tự động mapping qua API
     [Arguments]    ${sku_sp_san}     ${ma_hh_kv}
     wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra hàng hóa đã mapping    ${sku_sp_san}    ${ma_hh_kv}

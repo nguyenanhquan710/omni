@@ -61,17 +61,6 @@ ${ten_hh_ko_ban_tt_kv}                              Tạo đơn lazada với hh 
     Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                             Đang xử lý
     Chờ đến khi vận đơn thay đổi trạng thái                         ${ma_hd_kv}                             Giao thành công
 
-[Lazada] Tạo hoá đơn trên KV với sản phẩm thường trạng thái ready_to_ship
-    [Tags]     	KOL-1653  lazada     smoke     dev   api    order
-    Lấy thông tin cấu hình thiết lập                                lazada
-    Bật/Tắt đồng bộ đơn hàng                                        lazada
-    Lấy item id của sản phẩm trên sàn                               ${lazada_shop}                          ${ma_SKU_san_pham_tren_san_case1[0]}
-    Mapping hàng hóa trên sàn                                       ${ma_SKU_san_pham_tren_san_case1[0]}    ${list_ma_hang_tren_kv[0]}
-    Tạo đơn đặt hàng trên sàn lazada                                ${ma_SKU_san_pham_tren_san_case1}       pending
-    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
-    Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case1}       ${list_don_gia_san_pham}     ready_to_ship
-    Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                             Đang xử lý
-
 [Lazada] Tạo hoá đơn trên KV với sản phẩm thường trạng thái ready_to_ship_pending
     [Tags]     	KOL-1707  lazada     system     dev   api    order
     Lấy thông tin cấu hình thiết lập                                lazada

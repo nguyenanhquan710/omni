@@ -60,6 +60,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     [Tags]     KOL-10321    sendo      system    live    dev   api    inventory
     Tạo biến hàng hóa sàn và KV                         5901761919264            5901761919264    Sendo đồng bộ tồn kho với hàng dịch vụ KOL-10321
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                            ${sku_hh_san}
+    Kiểm tra số lượng hàng trước đồng bộ                                        ${sku_hh_san}       0
     Kiểm tra HH dịch vụ đã được tạo                                             ${ma_hh_KV}         ${ten_hh_KV}
     Lấy thông tin cấu hình thiết lập                                            sendo
     Tùy chỉnh đồng bộ mapping hàng hóa                                          sendo              auto_mapping_product=${True}
@@ -75,6 +76,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     [Tags]     KOL-10320    sendo    system    live    dev   api    inventory
     Tạo biến hàng hóa sàn và KV                                             SD0000001242           SD0000001242        KOL-10320 Sendo đồng bộ tồn kho với hàng combo
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                        ${sku_hh_san}
+    Kiểm tra số lượng hàng trước đồng bộ                                    ${sku_hh_san}           0
     Kiểm tra hàng hóa KV đã được tạo                                        TP01macombo10320                hàng thành phần sendo 01 combo10320
     Kiểm tra hàng hóa KV đã được tạo                                        TP02macombo10320                hàng thành phần sendo 02 combo10320
     Lấy thông tin cấu hình thiết lập                                        sendo
@@ -121,6 +123,13 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
         ...            AND    run keyword and ignore error      Delete product thr API                    ${sku_sp_2}
 
 *** Keywords ***
+Kiểm tra số lượng hàng trước đồng bộ
+    [Arguments]     ${sku_sp_san}     ${unexpect_inven}
+    ${item_id}  Get item id in Sendo by product code thr API    ${sendo_shop}   ${sku_sp_san}
+    ${response}     Get item information via sendo api     ${item_id}
+    ${ton}   set variable     ${response.json()['result']['stock_quantity']}
+    should not be equal as strings      ${ton}     ${unexpect_inven}
+
 Kiểm tra hàng hóa đã tự động xóa mapping
     [Arguments]    ${sku_sp_san}    ${ma_hh_kv}
     ${retry_1}         evaluate     ${retry}-1

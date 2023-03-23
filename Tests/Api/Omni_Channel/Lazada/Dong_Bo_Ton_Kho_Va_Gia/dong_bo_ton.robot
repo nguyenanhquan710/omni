@@ -100,6 +100,7 @@ ${ten_nhom}           auto_test
     ...                 2: Liên kết hàng hóa với hàng trùng mã trên sàn             3: Kiểm tra đồng bộ tồn kho hàng hóa
     ...                 -không đồng bộ tồn kho lên sàn với hàng dịch vụ             -Không có lịch sử thao tác đồng bộ
     [Tags]     KOL-10271    lazada      system  live    dev   api    inventory
+    Kiểm tra số lượng hàng trước đồng bộ                                        combo10270      0
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                            1039720
     Kiểm tra HH dịch vụ đã được tạo                                             1039720             LAZADA đồng bộ tồn kho với hàng dịch vụ 10271
     Lấy thông tin cấu hình thiết lập                                            lazada
@@ -114,6 +115,7 @@ ${ten_nhom}           auto_test
     ...                 2: Liên kết hàng hóa với hàng trùng mã trên sàn             3: Kiểm tra đồng bộ tồn kho hàng hóa
     ...                 -không đồng bộ tồn kho lên sàn với hàng combo            -Không có lịch sử thao tác đồng bộ
     [Tags]     KOL-10270    lazada     system  live    dev   api    inventory
+    Kiểm tra số lượng hàng trước đồng bộ                                    combo10270      0
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                        combo10270
     Kiểm tra hàng hóa KV đã được tạo                                        TP01macombo10270                hàng thành phần 01 combo10270
     Kiểm tra hàng hóa KV đã được tạo                                        TP02macombo10270                hàng thành phần 02 combo10270
@@ -148,6 +150,11 @@ ${ten_nhom}           auto_test
     Kiểm tra không đồng bộ tồn KV lên sàn               ${ma_hh_KV}             ${sku_hh_san}    branch_name=Chi nhánh A
     Kiểm tra đồng bộ giá trên Lazada thông qua API                              ${sku_hh_san}          ${gia_moi}
 *** Keywords ***
+Kiểm tra số lượng hàng trước đồng bộ
+    [Arguments]     ${sku_sp_san}     ${unexpect_inven}
+    ${inven_0}    Lấy thông tin tồn kho của sp trên sàn lazada     ${sku_sp_san}
+    should not be equal as strings     ${inven_0}     ${unexpect_inven}
+
 Kiểm tra hàng hóa đã tự động mapping qua API
     [Arguments]    ${sku_sp_san}     ${ma_hh_kv}
     wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra hàng hóa đã mapping    ${sku_sp_san}    ${ma_hh_kv}
