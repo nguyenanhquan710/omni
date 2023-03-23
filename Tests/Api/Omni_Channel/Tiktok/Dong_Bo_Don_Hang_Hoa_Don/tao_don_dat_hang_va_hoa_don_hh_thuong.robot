@@ -248,12 +248,37 @@ ${ten_sp_kv_nkd}                sản phẩm test đơn hh ngừng kinh doanh
      Kiểm tra trạng thái đơn hàng                               ${ma_dh_kv}          3
      Kiểm tra trạng thái hóa đơn                                ${ma_hd_kv}          Đang xử lý            Đang chuyển hoàn
 
+Bổ sung thêm case với đơn chuyển hoàn TTS
+    [Tags]    KOL-19032    tiktok    dev   system   api   order
+    Lấy thông tin cấu hình thiết lập                           tiktok
+    Bật/Tắt đồng bộ đơn hàng                                   tiktok
+    Bật/Tắt xác nhận vận đơn chuyển hoàn                       tiktok
+    Kiểm tra hàng hóa KV đã được tạo                           ${ma_sp_kv[0]}       ${ten_sp_kv[0]}
+    Mapping hàng hóa trên sàn                                  ${tiktok_shop}       ${ma_Sku_sp_san[0]}    ${ma_sp_kv[0]}
+    Tạo đơn đặt hàng tiktok                                    ${ma_Sku_sp_san}     ${tiktok_shop}
+    Chờ đến khi đơn hàng tạo thành công                        ${ma_dh_kv}
+    Cập nhật đơn đặt hàng tiktok qua API                       ${ma_Sku_sp_san}     ${tiktok_shop}         ${order_id}     order_status=112
+    Call webhook tiktok                                        ${order_id}          ${tiktok_shop}
+    Chờ đến khi hóa đơn tạo thành công                         ${ma_hd_kv}
+    Cập nhật đơn đặt hàng tiktok qua API                       ${ma_sp_kv[0]}       ${tiktok_shop}         ${order_id}     order_status=121
+    Call webhook tiktok                                        ${order_id}          ${tiktok_shop}
+    Cập nhật đơn đặt hàng tiktok qua API                       ${ma_Sku_sp_san}     ${tiktok_shop}         ${order_id}     order_status=140
+    Call webhook tiktok                                        ${order_id}          ${tiktok_shop}
+    Tạo đơn hàng trả hàng hoàn tiền sàn Tiktok                 ${order_id}          100                    reverse_type=1
+    Kiểm tra trạng thái giao trong thông tin giao hàng         ${order_id}          5
+
 *** Keywords ***
 Login qua API
     Get BearerToken as suite variable    admin
     Lấy access token của sàn    tiktok
     ${channel_id}     Get tiktok channel id thr API      ${tiktok_shop}
     set suite variable    ${channel_id}     ${channel_id}
+
+Tạo đơn hàng trả hàng hoàn tiền sàn Tiktok
+    [Arguments]     ${order_id}    ${reverse_status_value}      ${input_tiktok}=${tiktok_shop}       ${reverse_type}=2     #    reverse_status_value đƠN Hủy về tab chưa xử lý, có hiện button đồng ý, từ chối hủy đơn trên tab đơn hủy
+    ${reverse_order_id}    Tạo - sửa đơn trả hàng hoàn tiền tiktok     ${order_id}    ${reverse_status_value}      ${input_tiktok}       ${reverse_type}
+    set test variable     ${reverse_order_id}    ${reverse_order_id}
+    Call webhook tiktok                             ${order_id}             ${tiktok_shop}
 
 Mapping hàng hóa trên sàn
     [Arguments]     ${input_tiktok}       ${ma_Sku_sp_san}      ${ma_hh_KV}
@@ -365,3 +390,7 @@ Kiểm tra danh sách đơn hàng lỗi
 Cập nhật hàng hóa theo API
     [Arguments]     ${loai_hh}   ${ma_hh}  ${ma_hh_up}   ${gia_ban}      ${ton_kho}    ${branch_name}=default     ${ban_truc_tiep}=true
     Update product thr API     ${loai_hh}   ${ma_hh}  ${ma_hh_up}   ${gia_ban}      ${ton_kho}    ${branch_name}     ${ban_truc_tiep}
+
+Kiểm tra thông tin giao hàng
+    [Arguments]      ${ma_dh}     ${expect_key}    @{msg_check}
+    wait until keyword succeeds     ${retry}x    ${retry_interval}    Kiểm tra trạng thái giao trong thông tin giao hàng    ${ma_dh}     ${expect_key}     @{msg_check}
