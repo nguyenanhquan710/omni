@@ -16,6 +16,19 @@ ${endpoint_make_return_order}                       /api/v1/returns/make-return-
 ${endpoint_get_return_order}                        /api/v1/returns/get
 
 *** Keywords ***
+Click xác nhận đơn hỏa tốc tại tab chưa xử lý
+    [Arguments]     ${order_id}
+    ${address_id}    Lấy thông tin hãng vận chuyển     ${order_id}
+    ${path}    set variable     /logistics/shopee/init
+    # GET req
+    ${body}    set variable     {"shopId":${shopee_api_shop_id},"orderId":"${order_id}","pickUp":{"addressId":${address_id}[0]}}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    Create Session    lolo1    ${endpoint_kvpos_oders}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Post request     lolo1    ${path}     headers=${headers}    data=${body}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    [Return]     ${resp1}
+
 Lấy tất cả danh sách hàng hóa lỗi sàn shopee
     ${path}    set variable     /omnichannel/getChannelProductSyncError?channelIds=&top=20&skip=0&channelType=2&ErrorType=&ProductSearchTerm=
     # GET req
@@ -295,6 +308,59 @@ Tạo đơn hàng sàn Shopee Pos Online
     ${get_ma_dh_shopee}      Get data from response json     ${resp.json()}      $..orderSn
     Cập nhật trạng thái đơn hàng    ${get_ma_dh_shopee}     ${order_Status}
     # bắn đơn hàng qua webhook
+    Post Webhook trạng thái đơn     ${input_shopee}    ${get_ma_dh_shopee}     ${order_Status}
+    ${info}    create dictionary
+    ...    ten_kh=${ten_kh}
+    ...    dia_chi=${dia_chi}
+    ...    phuong_xa=${phuong_xa}
+    ...    dien_thoai=${dien_thoai}
+    ...    ma_dh_shopee=${get_ma_dh_shopee}
+    ...    item_id=${get_item_id}
+    log to console    Đơn hàng có OrderSN '${get_ma_dh_shopee}' đã được tạo thành công
+    [Return]    ${info}
+
+Tạo đơn hàng Hỏa tốc sàn Shopee Pos Online
+    [Documentation]    Để tạo đơn nhà bán tự giao thêm 2 trường [ "shipping_carrier": "Người bán tự vận chuyển", "checkout_shipping_carrier": "null" ]     vào sau buyerUsername
+    [Arguments]    ${input_shopee}    ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${order_Status}
+    #Chuyển bị data 'thông tin người dùng'
+    ${rand_str}       generate random string    10
+    ${rand_num}       generate random string    8    [NUMBERS]
+    ${ten_kh}       catenate    AUTO hỏa tốc ${rand_str}
+    ${dia_chi}      catenate    AUTO_ADDRESS_${rand_str}
+    ${phuong_xa}    catenate    AUTO_ADDRESS2_${rand_str}
+    ${dien_thoai}   catenate    09${rand_num}
+    # Tạo đơn đặt hàng mới
+    ${length}     Get Length    ${list_sku_san_pham}
+    ${data_item}      Create List
+    FOR    ${index}      IN RANGE    ${length}
+        ${resp}    API GET thông tin hàng hóa trên sàn Shopee     ${input_shopee}     ${list_sku_san_pham[${index}]}
+        ${get_item_id}     set variable    ${resp.json()['Data'][0]['ItemId']}
+        ${get_parent_item_id}     set variable    ${resp.json()['Data'][0]['ParentItemId']}
+        ${get_item_sku}         set variable        ${resp.json()['Data'][0]['ItemSku']}
+        ${item_name}    set variable                ${resp.json()['Data'][0]['ItemName']}
+        IF     '${get_item_id}'=='${get_parent_item_id}'
+            Append To List     ${data_item}     { "itemId": ${get_item_id}, "itemSku": "${get_item_sku}", "itemName": "${item_name}", "variationOriginalPrice": ${list_gia_san_pham[${index}]}, "variationQuantityPurchased": ${list_so_luong_san_pham[${index}]} }
+        ELSE
+            Append To List     ${data_item}     {"itemId":${get_parent_item_id},"itemSku":"${get_item_sku}", "itemName": "${item_name}","variationId":${get_item_id}, "variationSku":"${get_item_sku}","variationOriginalPrice": ${list_gia_san_pham[${index}]},"variationQuantityPurchased": ${list_so_luong_san_pham[${index}]}}
+        END
+    END
+    Log     ${data_item}
+    ${data_item}    Convert List to String    ${data_item}
+    ${get_shopee_channel_id}      ${get_identitykey_id}     Get shopee channel id and identitykey id thr API    ${input_shopee}
+#    ${data}         Catenate    { "recipientAddress": { "name": "${ten_kh}", "phone": "${dien_thoai}", "city": "${dia_chi}", "district": "${phuong_xa}", "state": "${dia_chi}", "fullAddress": "${dia_chi}" }, "messageToSeller": "${phuong_xa}", "note": "${phuong_xa}", "orderItems": [${data_item}], "orderStatus":"RETRY_SHIP", "checkout_shipping_carrier":"Hỏa Tốc", "trackingNo":"", "buyerUsername": "${ten_kh}", "shopId": ${get_identitykey_id} }
+    ${data}         Catenate    { "recipientAddress": { "name": "${ten_kh}", "phone": "${dien_thoai}", "city": "${dia_chi}", "district": "${phuong_xa}", "state": "${dia_chi}", "fullAddress": "${dia_chi}" }, "messageToSeller": "gửi hàng phải đúng phân loại, k thì không nhận hàng", "note": "Maiores molestiae autem ut.","orderItems": [${data_item}], "trackingNo": "", "buyerUsername": "${ten_kh}", "shopId": "${get_identitykey_id}", "orderStatus": "RETRY_SHIP", "checkout_shipping_carrier": "Hỏa Tốc" }
+    Log    ${data}
+    ${headers}    Create Dictionary    Content-Type=application/json
+    Create Session    lolo    ${endpoint_shopee_tool}   verify=True   timeout=${timeout}     max_retries=${max_retries}     verify=True
+    ${resp}=    Post Request    lolo    ${endpoint_shopee_create_order}   data=${data}    headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.json()}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    201
+    #lấy ra orderSn và Cập nhật trạng thái đơn hàng
+    ${get_ma_dh_shopee}      Get data from response json     ${resp.json()}      $..orderSn
+#    Cập nhật trạng thái đơn hàng    ${get_ma_dh_shopee}     ${order_Status}
+     ###bắn đơn hàng qua webhook
     Post Webhook trạng thái đơn     ${input_shopee}    ${get_ma_dh_shopee}     ${order_Status}
     ${info}    create dictionary
     ...    ten_kh=${ten_kh}

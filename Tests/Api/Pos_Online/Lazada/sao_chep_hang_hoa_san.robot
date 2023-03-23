@@ -12,7 +12,8 @@ ${ma_sp_kv}              2111442275-1670292850259-1
 
 *** Test Cases ***
 [Lazada] Check sao chép tất cả trên 1 shop
-    [Tags]    KOL-15468    pos-api    system     dev       lazada    copyproduct    live
+#    [Tags]    KOL-15468    pos-api    system     dev       lazada    copyproduct    live
+    #auto không có shop cố định để chạy sao chép tất cả
     Xóa tất cả hàng hóa đã sao chép trên 1 shop            ${lzd_shop_1}
     Sao chép tất cả hàng hóa trên 1 shop                   ${lzd_shop_1}
     Kiểm tra hàng hóa sau khi sao chép                     ${lzd_shop_1}
