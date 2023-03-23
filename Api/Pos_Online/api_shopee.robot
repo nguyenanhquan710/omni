@@ -19,10 +19,14 @@ ${endpoint_get_return_order}                        /api/v1/returns/get
 Click xác nhận đơn hỏa tốc tại tab chưa xử lý
     [Arguments]     ${order_id}
     ${address_id}    Lấy thông tin hãng vận chuyển     ${order_id}
-    ${path}    set variable     /logistics/shopee/init
+    ${path}    set variable     /logistics/shopee/update_shipping_order
+    ${retailer_id}    get retailerid
+    ${user_id}     get user id
     # GET req
     ${body}    set variable     {"shopId":${shopee_api_shop_id},"orderId":"${order_id}","pickUp":{"addressId":${address_id}[0]}}
-    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    ${retail_object}    set variable     {"code":"${RETAILER_NAME}","id":${retailer_id},"branch_id":${BRANCH_ID},"user_id":${user_id},"user_name":"admin","zone_id":1}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    content-type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    ...     origin=${fb_pos_web_url}     retail_object=${retail_object}
     Create Session    lolo1    ${endpoint_kvpos_oders}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post request     lolo1    ${path}     headers=${headers}    data=${body}
     Log    ${resp1.text}
