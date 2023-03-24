@@ -19,6 +19,9 @@ ${email_fb}         minhthuy16032017@gmail.com
 ${pass_fb}          KiotOnline@1234567
 ${page_fb_1}        Page này Hồng tạo để đi comment dạo
 ${page_fb_2}        U là trời.
+${url_fb}           https://facebook.com
+${email_fb_mai_ho}  toantest000@gmail.com
+${pass_fb_mai_ho}   abc@123456
 
 *** Test Cases ***
 Check tin nhắn mới
@@ -75,29 +78,25 @@ Check page trả lời bình luận
     Bình luận vào page
     Chuyển về màn hình hội thoại của page đang nhắn tin           ${page_fb_1}
     Trả lời tin nhắn/bình luận từ facebook pos
-    Kiểm tra page đã trả lời bình luận                     ${binh_luan}
+    Kiểm tra page đã trả lời bình luận                            ${binh_luan}
 
 Check gửi tin nhắn từ bình luận
     [Tags]    KOL-8444      fb-pos      fb-pos-smoke
-    Đăng nhập quản lý trên Kiotviet                 ${web_url}    ${account}    ${password}
-    Đăng nhập Facebook Pos                          ${email_fb}   ${pass_fb}
     Lấy thông tin cấu hình thiết lập quản lý facebook             ${page_fb_1}
-    Bật/Tắt tự động trả lời khi có bình luận mới trên bài viết    ${page_fb_1}  false
-    Mở facebook messenger trên tab khác
-    Bình luận vào page
+    Bật/Tắt tự động trả lời khi có bình luận mới trên bài viết    ${page_fb_1}      false
+    Đăng nhập acc facebook mới trên trình duyệt mới và bình luận vào page           ${url_fb}    ${email_fb_mai_ho}    ${pass_fb_mai_ho}
+    Đăng nhập quản lý trên Kiotviet                               ${web_url}        ${account}   ${password}
+    Đăng nhập Facebook Pos                                        ${email_fb}       ${pass_fb}
     Chuyển về màn hình hội thoại của page đang nhắn tin           ${page_fb_1}
-    Chờ tin nhắn/bình luận cập nhật vào fb pos      ${binh_luan}
     Gửi tin nhắn từ bình luận facebook pos
-    Kiểm tra nội dung tin nhắn gửi tới messenger
+    Đăng nhập acc facebook mới để kiểm tra nội dung tin nhắn gửi tới messenger      ${url_fb}    ${email_fb_mai_ho}    ${pass_fb_mai_ho}
 
 Xóa bình luận
     [Tags]    KOL-8445      fb-pos      fb-pos-smoke
+    Đăng nhập acc facebook mới trên trình duyệt mới và bình luận vào page           ${url_fb}    ${email_fb_mai_ho}    ${pass_fb_mai_ho}
     Đăng nhập quản lý trên Kiotviet                 ${web_url}    ${account}    ${password}
     Đăng nhập Facebook Pos                          ${email_fb}   ${pass_fb}
-    Mở facebook messenger trên tab khác
-    Bình luận vào page
     Chuyển về màn hình hội thoại của page đang nhắn tin           ${page_fb_1}
-    Chờ tin nhắn/bình luận cập nhật vào fb pos      ${binh_luan}
     Xóa bình luận                                   ${binh_luan}
 
 Check bình luận tự động khi có bình luận mới
@@ -106,6 +105,35 @@ Check bình luận tự động khi có bình luận mới
     Đăng nhập Facebook Pos                          ${email_fb}   ${pass_fb}
 
 *** Keywords ***
+Đăng nhập acc facebook mới trên trình duyệt mới và bình luận vào page
+    [Arguments]    ${URL}    ${user_name}     ${password}    ${fb_link}=https://www.facebook.com/permalink.php?story_fbid=pfbid02AUStJ2g7EXVLVHmNBAFGv6ztBX3GsLXp3F3bwRGCyFfunEvRczAAmdAFYVWTdT13l&id=101837475110575
+    close all browsers
+    Open browser url                    ${URL}   ${browser}
+    Wait until page finish loading
+    wait element and input text         ${textbox_email}        ${user_name}
+    input text                          ${textbox_pass}         ${password}
+    click element                       ${button_login}
+    Wait until page finish loading
+    go to                               ${fb_link}
+    sleep   1s
+    ${random_str}                       generate random string      5     [LETTERS]
+    set test variable                   ${binh_luan}                ${random_str}
+    wait element and input text         ${input_nhap_binh_luan}     ${random_str}
+    press keys                          ${input_nhap_binh_luan}     ENTER
+    close all browsers
+
+Đăng nhập acc facebook mới để kiểm tra nội dung tin nhắn gửi tới messenger
+    [Arguments]    ${URL}    ${user_name}     ${password}    ${fb_link}=https://www.facebook.com/permalink.php?story_fbid=pfbid02AUStJ2g7EXVLVHmNBAFGv6ztBX3GsLXp3F3bwRGCyFfunEvRczAAmdAFYVWTdT13l&id=101837475110575
+    close all browsers
+    Open browser url                    ${URL}   ${browser}
+    Wait until page finish loading
+    wait element and input text         ${textbox_email}        ${user_name}
+    input text                          ${textbox_pass}         ${password}
+    click element                       ${button_login}
+    Wait until page finish loading
+    click element                       ${icon_messenger}
+    wait until element is visible       //span[text()='${tin_nhan_reply}']
+
 Kiểm tra page đã trả lời bình luận
     [Arguments]    ${binh_luan}
     @{windows}                          get window handles
@@ -173,6 +201,9 @@ Chuyển về màn hình hội thoại của page đang nhắn tin
     END
 
 *** Variables ***
-${hoi_thoai_dau_tien}               //div[@class='chat-list-item'][1]
-${button_dropdown_quan_ly_page}     //i[@class='far fa-angle-down']
-${button_close_popup_quangcao_fb}       //span[@aria-hidden="true"]
+${hoi_thoai_dau_tien}                //div[@class='chat-list-item'][1]
+${button_dropdown_quan_ly_page}      //i[@class='far fa-angle-down']
+${button_close_popup_quangcao_fb}    //span[@aria-hidden="true"]
+${textbox_email}                     //*[@id='email']
+${textbox_pass}                      //*[@id='pass']
+${button_login}                      //button[@name='login']
