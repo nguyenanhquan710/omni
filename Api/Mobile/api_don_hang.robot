@@ -990,3 +990,20 @@ Tạo đơn hàng với khách KV đã thanh toán - không giao hàng - trả t
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]     ${response}
+
+Tạo đơn hàng lodate nhiều dòng
+    [Arguments]     ${product_name}
+    ${bearer}    get bearer token from app    ${retailer}    ${user_name}    ${password}
+    ${cus_inf}        Get thông tin KH theo số điện thoại       ${sdt_kh}
+    ${cus_id}     set variable    ${cus_inf}[0]
+    ${cus_name}     set variable    ${cus_inf}[2]
+    ${id_hang_hoa}    Get ID hàng hóa theo tên hàng hóa         ${product_name}
+    ${product_code}    Get thông tin hàng hóa trên app         ${id_hang_hoa}
+    ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearertoken}      content-type=application/json
+    Create Session    session1    ${Endpoint_mobile}    headers=${headers}      verify=False    max_retries=${max_retries}
+    ${body}    catenate    { "Invoice": { "BranchId": ${BranchId}, "CustomerId": 1007247312, "DeliveryDetail": { "Address": "", "Height": 1, "Length": 1, "OrderService": "", "Price": 0, "Products": "[{"name":"AutoFBPosProductLodate-(cái)","quantity":1},{"name":"AutoFBPosProductLodate-(cái)","quantity":1}]", "Receiver": "McVPb", "SenderAddress": "1", "SenderLocationId": 0, "SenderMobile": "0374656378", "SenderWardId": 0, "Status": 1, "TotalPrice": 99000, "Type": 0, "UseDefaultPartner": false, "UsingPriceCod": 1, "Weight": 500, "Width": 1 }, "Discount": 0, "FromFbPos": true, "InvoiceDetails": [ { "Discount": 0, "IsBatchExpireControl": true, "IsMaster": true, "OrderDetailId": 0, "Price": 66000, "ProductBatchExpireId": 342076, "ProductCode": "AutoFBPosProductLodate", "ProductId": 2714639, "Quantity": 1 }, { "Discount": 33000, "DiscountRatio": 50, "IsBatchExpireControl": true, "IsMaster": false, "OrderDetailId": 0, "Price": 66000, "ProductBatchExpireId": 342076, "ProductCode": "AutoFBPosProductLodate", "ProductId": 2714639, "Quantity": 1 } ], "Payments": [ { "Amount": 99000, "Id": -1, "Method": "Transfer" } ], "PaymingAmount": 99000, "PriceBookId": 0, "SaleChannelId": 369581, "SoldById": 1310980, "Total": 99000, "TotalInvoice": 99000, "TotalPaymentInvoice": 99000, "UsingCod": 1 } }
+    log    ${body}
+    ${response}    POST REQUEST    session1    /fp/invoices?v=1    data=${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]     ${response}
