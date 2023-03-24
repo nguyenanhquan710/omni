@@ -3,7 +3,7 @@ Resource                                tao_hoa_don_hh_thuong_kw.robot
 Suite Setup                             Login qua API
 *** Variables ***
 @{lst_sku_hh_san}                       SP37964503
-@{list_gia_san_pham}                112000
+@{list_gia_san_pham}                    112000
 ${ma_hh_kv}                             18866order848rhh
 ${ten_hh_kv}                            18866 Tắt đồng bộ tt kh lazada
 *** Test Cases ***
