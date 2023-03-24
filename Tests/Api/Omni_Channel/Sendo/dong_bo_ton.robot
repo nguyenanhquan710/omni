@@ -125,8 +125,9 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
 *** Keywords ***
 Kiểm tra số lượng hàng trước đồng bộ
     [Arguments]     ${sku_sp_san}     ${unexpect_inven}
-    ${item_id}  Get item id in Sendo by product code thr API    ${sendo_shop}   ${sku_sp_san}
-    ${response}     Get item information via sendo api     ${item_id}
+    ${resp}  API GET thông tin hàng hóa trên sàn Sendo    ${sendo_shop}   ${sku_sp_san}
+    ${item_id}    get value from json     ${resp.json()}    $.Data..ItemId
+    ${response}     Get item information via sendo api     ${item_id}[0]
     ${ton}   set variable     ${response.json()['result']['stock_quantity']}
     should not be equal as strings      ${ton}     ${unexpect_inven}
 

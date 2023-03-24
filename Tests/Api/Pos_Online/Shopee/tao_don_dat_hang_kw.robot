@@ -3,7 +3,7 @@ Resource           ../../../../Resources/Environment_Data/Env_Product/${env}.rob
 Resource           ../../../../Api/Pos_Online/api_shopee.robot
 Resource           ../../../../Api/Pos_Online/api_pos.robot
 Resource           ../../../../Api/Pos_Online/api_thong_bao.robot
-Resource           ../../../../Api/api_shopee.robot
+Resource           ../../../../Api/api_lich_su_thao_tac.robot
 Library            DateTime
 
 *** Variables ***
@@ -20,6 +20,22 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
 @{SKU_sp_chi_nhanh_A}           SP000044
 #############               shopee10004l1
 *** Keywords ***
+Kiểm tra Lịch sử đồng bộ
+    [Arguments]      @{noi_dung}
+    ${res}     Lấy nội dung Lịch sử thao tác trang 1 qua API     2
+    should contains    ${res.text}    @{noi_dung}
+
+Kiểm tra nội dung đồng bộ trên lịch sử thao tác
+    [Arguments]    @{noi_dung}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}     Kiểm tra Lịch sử đồng bộ      @{noi_dung}
+
+Tạo đơn đặt hàng Hỏa tốc
+    [Arguments]    ${input_shopee}    ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${order_Status}
+    ${info}     Tạo đơn hàng Hỏa tốc sàn Shopee Pos Online     ${input_shopee}    ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${order_Status}
+    ${order_sn}     get from dictionary                 ${info}     ma_dh_shopee
+    set test variable                                   ${order_sn}         ${order_sn}
+    log to console      ${order_sn}
+
 Kiểm tra số lượng thông báo trước và sau
     [Arguments]     ${list_msg_before}    ${list_msg_affter}
     ${lg}    get length    ${list_msg_before}

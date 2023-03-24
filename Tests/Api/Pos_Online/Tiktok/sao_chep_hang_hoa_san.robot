@@ -11,7 +11,8 @@ ${ten_hh_kv_1}              bánh quy bơ sữa_bánh quy bơ sữa
 
 *** Test Cases ***
 [Tiktok] Check sao chép nhiều hàng hóa Trùng SKU trên 1 shop
-    [Tags]     KOL-15653     pos-api    system     dev       tiktok    copyproduct
+#    [Tags]     KOL-15653     pos-api    system     dev       tiktok    copyproduct
+    #Auto không có shop để chạy case này
     Lấy thông tin hàng hóa trùng sku sàn Tiktok               ${sku_hh_trung_sku}
     Kiểm tra và xóa hàng hóa KV trước khi sao chép            ${tiktok_shop}    ${sku_hh_trung_sku}      #${item_id_1}
     Sao chép hàng hóa trên sàn với hàng hóa trùng SKU         ${tiktok_shop}         ${sku_hh_trung_sku}
