@@ -490,3 +490,25 @@ Tạo đơn hàng khuyến mại giá bán hàng hóa theo số lượng mua
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]      ${response}
+
+Tạo đơn hàng lodate nhiều dòng
+    [Arguments]     ${product_name}
+    ${sp1_inf}          Lấy thông tin hàng hóa KV    ${product_name}
+    ${fullname}       set variable     ${sp1_inf['Data'][0]['FullName']}
+    ${price}          set variable    ${sp1_inf['Data'][0]['BasePrice']}
+    ${product_id}        set variable     ${sp1_inf['Data'][0]['Id']}
+    ${product_code}      set variable     ${sp1_inf['Data'][0]['Code']}
+    ${lodate1}    Lấy thông tin lô - hạn sử dụng của hàng lodate    ${product_name}
+    ${hsd}    set variable     ${lodate1.json()['Data'][0]['Id']}
+    ${discount}     evaluate    ${price}*50/100
+    ${price_after_discount}     evaluate     ${price}-${discount}
+    ${total_price}   evaluate    ${price_after_discount}+${price}
+    ${path}          catenate       /invoices?v=1&widgetVersion=v3
+    ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearertoken}      content-type=application/json
+    ${body}    catenate    { "Invoice": { "BranchId": ${BranchId}, "DeliveryDetail": { "Address": "", "Height": 1, "Length": 1, "OrderService": "", "Price": 0, "Products": "[{"name":"${fullname}","quantity":1},{"name":"${fullname}","quantity":1}]", "Receiver": "McVPb", "SenderAddress": "1", "SenderLocationId": 0, "SenderMobile": "0374656378", "SenderWardId": 0, "Status": 1, "TotalPrice": ${total_price}, "Type": 0, "UseDefaultPartner": false, "UsingPriceCod": 1, "Weight": 500, "Width": 1 }, "Discount": 0, "FromFbPos": true, "InvoiceDetails": [ { "Discount": 0, "IsBatchExpireControl": true, "IsMaster": true, "OrderDetailId": 0, "Price": ${price}, "ProductBatchExpireId": ${hsd}, "ProductCode": "${product_code}", "ProductId": ${product_id}, "Quantity": 1 }, { "Discount": ${price_after_discount}, "DiscountRatio": 50, "IsBatchExpireControl": true, "IsMaster": false, "OrderDetailId": 0, "Price": ${price}, "ProductBatchExpireId": ${hsd}, "ProductCode": "${product_code}", "ProductId": ${product_id}, "Quantity": 1 } ], "Payments": [ { "Amount": ${total_price}, "Id": -1, "Method": "Transfer" } ], "PaymingAmount": ${total_price}, "PriceBookId": 0, "SaleChannelId": 369581, "SoldById": 1310980, "Total": ${total_price}, "TotalInvoice": ${total_price}, "TotalPaymentInvoice": ${total_price}, "UsingCod": 1 } }
+    log    ${body}
+    Create Session    API     ${API_URL_MOBILE}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     Post Request    API    ${path}     data=${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]      ${response}
