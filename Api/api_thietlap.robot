@@ -1467,6 +1467,8 @@ Lấy thông tin cấu hình thiết lập
     ${response}=    get request     API     /${san_tmdt}/${channel_id}?    headers=${headers}
     log     ${response.text}
     set test variable    ${response}    ${response}
+    ${auth_id}    set variable          ${response.json()['OmniChannelAuth']['Id']}
+    set test variable    ${auth_id}     ${auth_id}
 
 Bật đồng bộ giá
     [Arguments]    ${san_tmdt}    ${bang_gia}=0      ${bang_gia_khuyen_mai}=0
@@ -1485,14 +1487,13 @@ Bật đồng bộ giá
     ...     IsSyncPrice=${True}
     ...     IsSyncOnHand=${isSyncOnHand}
     ...     IsSyncOrder=${isSyncOrder}
-    ...     AuthId=${${san_tmdt}_auth_id}
+    ...     AuthId=${auth_id}
     ${headers}   create dictionary
     ...     Authorization=${bearertoken}
     ...     branchid=${BRANCH_ID}
     ...     retailer=${RETAILER_NAME}
     ...     Content-Type=application/json     Accept=text/plain, */*
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
-    ${new_json}     replace string    ${new_json}   "${${san_tmdt}_auth_id}"    ${${san_tmdt}_auth_id}
     log     ${new_json}
     create session    API   ${CHANNEL_API_V2}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
@@ -1512,14 +1513,13 @@ Tắt đồng bộ giá
     ...     IsSyncPrice=${False}
     ...     IsSyncOnHand=${isSyncOnHand}
     ...     IsSyncOrder=${isSyncOrder}
-    ...     AuthId=${${san_tmdt}_auth_id}
+    ...     AuthId=${auth_id}
     ${headers}   create dictionary
     ...     Authorization=${bearertoken}
     ...     branchid=${BRANCH_ID}
     ...     retailer=${RETAILER_NAME}
     ...     Content-Type=application/json      Accept=text/plain, */*
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
-    ${new_json}     replace string    ${new_json}   "${${san_tmdt}_auth_id}"    ${${san_tmdt}_auth_id}
     log     ${new_json}
     create session    API   ${CHANNEL_API_V2}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
@@ -1541,7 +1541,7 @@ Bật/Tắt tự động sao chép hàng hóa khi có hàng hóa mới tạo tr�
     ...     IsSyncPrice=${isSyncOnHand}
     ...     IsSyncOnHand=${True}
     ...     IsSyncOrder=${isSyncOrder}
-    ...     AuthId=${${san_tmdt}_auth_id}
+    ...     AuthId=${auth_id}
     log     ${new_json}
     ${headers}   create dictionary
     ...     Authorization=${bearertoken}
@@ -1549,7 +1549,6 @@ Bật/Tắt tự động sao chép hàng hóa khi có hàng hóa mới tạo tr�
     ...     retailer=${RETAILER_NAME}
     ...     Content-Type=application/json     Accept=text/plain, */*
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
-    ${new_json}     replace string    ${new_json}   "${${san_tmdt}_auth_id}"    ${${san_tmdt}_auth_id}
     log     ${new_json}
     create session    API   ${CHANNEL_API_V2}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
@@ -1574,7 +1573,7 @@ Bật đồng bộ tồn
     ...     IsSyncPrice=${isSyncOnHand}
     ...     IsSyncOnHand=${True}
     ...     IsSyncOrder=${isSyncOrder}
-    ...     AuthId=${${san_tmdt}_auth_id}
+    ...     AuthId=${auth_id}
     log     ${new_json}
     ${headers}   create dictionary
     ...     Authorization=${bearertoken}
@@ -1582,7 +1581,6 @@ Bật đồng bộ tồn
     ...     retailer=${RETAILER_NAME}
     ...     Content-Type=application/json     Accept=text/plain, */*
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
-    ${new_json}     replace string    ${new_json}   "${${san_tmdt}_auth_id}"    ${${san_tmdt}_auth_id}
     log     ${new_json}
     create session    API   ${CHANNEL_API_V2}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
@@ -1602,14 +1600,13 @@ Tắt đồng bộ tồn
     ...     IsSyncPrice=${isSyncOnHand}
     ...     IsSyncOnHand=${False}
     ...     IsSyncOrder=${isSyncOrder}
-    ...     AuthId=${${san_tmdt}_auth_id}
+    ...     AuthId=${auth_id}
     ${headers}   create dictionary
     ...     Authorization=${bearertoken}
     ...     branchid=${BRANCH_ID}
     ...     retailer=${RETAILER_NAME}
     ...     Content-Type=application/json     Accept=text/plain, */*
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
-    ${new_json}     replace string    ${new_json}   "${${san_tmdt}_auth_id}"    ${${san_tmdt}_auth_id}
     log     ${new_json}
     create session    API   ${CHANNEL_API_V2}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
@@ -1639,14 +1636,13 @@ Bật/Tắt đồng bộ đơn hàng
     ...     IsSyncPrice=${isSyncPrice}
     ...     IsSyncOnHand=${isSyncOnHand}
     ...     IsSyncOrder=${is_sync_order}
-    ...     AuthId=${${san_tmdt}_auth_id}
+    ...     AuthId=${auth_id}
     ${headers}   create dictionary
     ...     Authorization=${bearertoken}
     ...     branchid=${BRANCH_ID}
     ...     retailer=${RETAILER_NAME}
     ...     Content-Type=application/json     Accept=application/json, text/plain, */*
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
-    ${new_json}     replace string    ${new_json}   "${${san_tmdt}_auth_id}"    ${${san_tmdt}_auth_id}
     log     ${new_json}
     create session    API   ${CHANNEL_API_V2}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
@@ -1666,7 +1662,7 @@ Bật/Tắt xác nhận vận đơn chuyển hoàn
     ...     IsSyncPrice=${isSyncOnHand}
     ...     IsSyncOnHand=${True}
     ...     IsSyncOrder=${isSyncOrder}
-    ...     AuthId=${${san_tmdt}_auth_id}
+    ...     AuthId=${auth_id}
     log     ${new_json}
     ${headers}   create dictionary
     ...     Authorization=${bearertoken}
@@ -1674,7 +1670,6 @@ Bật/Tắt xác nhận vận đơn chuyển hoàn
     ...     retailer=${RETAILER_NAME}
     ...     Content-Type=application/json     Accept=text/plain, */*
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
-    ${new_json}     replace string    ${new_json}   "${${san_tmdt}_auth_id}"    ${${san_tmdt}_auth_id}
     log     ${new_json}
     create session    API   ${CHANNEL_API_V2}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
@@ -1693,14 +1688,13 @@ Tùy chỉnh đồng bộ mapping hàng hóa
     ...     IsSyncPrice=${isSyncOnHand}
     ...     IsSyncOnHand=${isSyncOnHand}
     ...     IsSyncOrder=${isSyncOrder}
-    ...     AuthId=${${san_tmdt}_auth_id}
+    ...     AuthId=${auth_id}
     ${headers}   create dictionary
     ...     Authorization=${bearertoken}
     ...     branchid=${BRANCH_ID}
     ...     retailer=${RETAILER_NAME}
     ...     Content-Type=application/json     Accept=text/plain, */*
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
-    ${new_json}     replace string    ${new_json}   "${${san_tmdt}_auth_id}"    ${${san_tmdt}_auth_id}
     log     ${new_json}
     create session    API   ${CHANNEL_API_V2}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${san_tmdt}     convert to lower case     ${san_tmdt}
@@ -1720,14 +1714,13 @@ Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi
     ...     IsSyncPrice=${isSyncOnHand}
     ...     IsSyncOnHand=${isSyncOnHand}
     ...     IsSyncOrder=${isSyncOrder}
-    ...     AuthId=${${san_tmdt}_auth_id}
+    ...     AuthId=${auth_id}
     ${headers}   create dictionary
     ...     Authorization=${bearertoken}
     ...     branchid=${BRANCH_ID}
     ...     retailer=${RETAILER_NAME}
     ...     Content-Type=application/json     accept=text/plain, */*
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
-    ${new_json}     replace string    ${new_json}   "${${san_tmdt}_auth_id}"    ${${san_tmdt}_auth_id}
     log     ${new_json}
     create session    API   ${CHANNEL_API_V2}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${san_tmdt}     convert to lower case     ${san_tmdt}
