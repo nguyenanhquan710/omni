@@ -249,7 +249,7 @@ get purchase_date hóa đơn
     [Arguments]    ${ma_hd_kv}
     ${response}        Lấy thông tin hóa đơn       ${ma_hd_kv}
     ${purchase_date}    get data from response json     ${response.json()}       $.PurchaseDate
-    ${purchase_date}    Convert Date    ${purchase_date}    result_format=epoch    date_format=%Y-%m-%dT%H:%M:%S.0000000%z
+    ${purchase_date}    Convert Date    ${purchase_date}    result_format=epoch    date_format=%Y-%m-%dT%H:%M:%S.%f0%z
     log    ${purchase_date}
     [Return]        ${purchase_date}
 
