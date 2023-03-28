@@ -11,6 +11,8 @@ Suite Setup  Login qua API
 @{ten_sp_kv}                    AUTOinventoryCaseTIKTOK
 @{ma_Sku_sp_san}                AUTOinventoryCase
 
+
+
 @{ma_Sku_sp_san_2}              SP0004
 @{ma_sp_kv_2}                   AUTOorderTIKTOK
 @{ten_sp_kv_2}                  AUTOorderTIKTOK

@@ -1420,6 +1420,7 @@ Lấy ID đơn đặt hàng
     run keyword if      '${get_id_order}'=='0'    FAIL     mã đơn hàng ${input_ma_dh} chưa tạo thành công
     [Return]      ${get_id_order}
 
+
 Lấy thông tin đơn đặt hàng
     [Arguments]     ${input_ma_dh}      # mã đơn hàng chỉ nhập phần sau dấu _ ex: KOL1661138557742     không nhập DHSPE_KOL1661138557742
     ####thông tin hàng hóa đặt hàng
