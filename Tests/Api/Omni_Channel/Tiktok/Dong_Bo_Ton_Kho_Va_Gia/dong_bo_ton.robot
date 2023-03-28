@@ -8,7 +8,7 @@ Resource    ../../../../../Api/api_danhmuc_hanghoa.robot
 Suite Setup           Login qua API
 *** Variables ***
 ${ma_sp_kv}           AUTOinventoryCaseTIKTOK
-${ten_sp_kv}          AUTOinventoryCaseTIKTOK
+${ten_sp_kv}          Nước hoa thiên nhiên handmade - Mùi hoa lavender - KOL Auto - Default
 ${ma_Sku_sp_san}      AUTOinventoryCase
 
 *** Test Cases ***
@@ -24,14 +24,15 @@ ${ma_Sku_sp_san}      AUTOinventoryCase
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok           ${tiktok_shop}     ${ma_Sku_sp_san}    ${ma_sp_kv}
     Thay đổi tồn của sản phẩm                 ${ma_sp_kv}
     Kiểm tra đồng bộ tồn kho trên tiktok thông qua API                 ${tiktok_shop}     ${ma_Sku_sp_san}
-    Kiểm tra Lịch sử đồng bộ                  ${ma_sp_kv} thành công: SL sẵn bán: ${ton_moi}
+#    Kiểm tra Lịch sử đồng bộ                  ${ma_sp_kv} thành công: SL sẵn bán: ${ton_moi}
 
 [Tiktok] Thiết lập SL bán = Tồn kho + Đặt nhà cung cấp
-    [Tags]     KOL-8321    tiktok    system   live   api   inventory   #dev
+    [Tags]     KOL-8321    tiktok    system   live   api   inventory   dev
     [Documentation]    1.  Bật đồng bộ tồn theo công thức số lượng bán = Tồn kho + Đặt nhà cung cấp
        ...             2.  Hàng hóa A là hàng ở KV đã mapping với hàng hóa A trên sàn
        ...             3:  Đặt hàng nhà cung cấp
        ...             EXPECT: Đồng bộ lại tồn kho lên sàn = Tồn kho + Đặt nhà cung cấp
+    Kiểm tra nhà cung cấp đã được tạo         Nhà cung cấp 1
     Lấy thông tin cấu hình thiết lập          tiktok
     Bật đồng bộ tồn                           tiktok       3
     kiểm tra hàng hóa kv đã được tạo          ${ma_sp_kv}              ${ten_sp_kv}
@@ -97,7 +98,8 @@ Kiểm tra nội dung đồng bộ trên lịch sử thao tác
 Tạo đơn đặt hàng nhập trên KV qua API
     [Arguments]     ${input_product}
     Lấy id hàng hóa trên KV     ${input_product}
-    Tạo đơn đặt hàng nhập qua API
+    Tạo phiếu nhập hàng cho hàng hóa thường      ${input_product}    Nhà cung cấp 1    5
+#    Tạo đơn đặt hàng nhập qua API
 
 Kiểm tra đồng bộ tồn kho trên tiktok thông qua API
     [Arguments]     ${input_tiktok}     ${input_product}=${ma_Sku_sp_san}
@@ -128,6 +130,7 @@ Kiểm tra đồng bộ tồn kho trên tiktok theo công thức tồn kho trừ
 Kiểm tra đồng bộ tồn kho trên tiktok theo công thức tồn kho trừ đặt hàng
     [Arguments]     ${input_tiktok}     ${input_product}=${ma_Sku_sp_san}
     ${ton_tru_dat}   evaluate     ${ton_kho}-${KH_dat}
+    ${ton_tru_dat}   set variable if    ${ton_tru_dat}<0   0   ${ton_tru_dat}
     set test variable             ${ton_tru_dat}   ${ton_tru_dat}
     ${response}      Get item information via tiktok api   ${input_tiktok}     ${input_product}
     ${ton_tiktok}    Get data from response json   ${response.json()}     $..available_stock

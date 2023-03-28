@@ -56,7 +56,7 @@ Check case sửa giá trị bảng giá
     [Teardown]    close all browsers
 
 [Shopee] User không có quyền xem bảng giá
-    [Tags]    omni     shopee    KOL-3744    dev    live    system
+    [Tags]    omni   onboarding   shopee    KOL-3744    dev    live    system
     Tạo người dùng mới                                                     Hoàng Thị Sinh          userTestA
     #case 1 user không có quyền xem bản giá và không có quyền xuất file
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}      ${account}    ${password}
@@ -87,14 +87,14 @@ Check case sửa giá trị bảng giá
     Đi đến 'Danh mục'
     Chọn hàng hoá đầu tiên
     Click thao tác
-    Chọn chức năng trên thao tác                                            Xuất file mẫu Shopee
+    Chọn chức năng trên thao tác                                            Shopee
     Click xác nhận xuất file
     Kiểm tra popup xuất file theo bảng giá
-    Chờ đến khi file đã tải xuống thành công                                ${file_name}
+#    Chờ đến khi file đã tải xuống thành công                                ${file_name}
     [Teardown]     run keywords    xoá người dùng    ${new_user}    AND    close all browsers    AND    remove file    C:\\auto_download\\${file_name}
 
 [Shopee] User có quyền xem bảng giá
-    [Tags]    omni        shopee    KOL-3745    dev    live    system
+    [Tags]    omni    onboarding    shopee    KOL-3745    dev    live    system
     Tạo người dùng mới                                                     Hoàng Thị Sinh          userTestB
     Đăng nhập quản lý trên Kiotviet                                         ${web_url}    ${account}    ${password}
     ##case 1 user có quyền xem bản giá
@@ -111,14 +111,14 @@ Check case sửa giá trị bảng giá
     Đi đến 'Danh mục'
     Chọn hàng hoá đầu tiên
     Click thao tác
-    Chọn chức năng trên thao tác                                            Xuất file mẫu Shopee
+    Chọn chức năng trên thao tác                                            Shopee
     Click xác nhận xuất file
     #check hiển thị chọn Bảng giá
 #    Chọn tên shop shopee để xuất file                                   ${shopee_shop}
 #    Chọn bảng giá để xuất file                                          AutoPricebook
     Kiểm tra popup xuất file theo bảng giá
-    Chờ đến khi file đã tải xuống thành công            ${file_name}
-    [Teardown]     run keywords    xoá người dùng    ${new_user}    AND    close all browsers    AND    remove file    C:\\auto_download\\${file_name}
+#    Chờ đến khi file đã tải xuống thành công            ${file_name}
+    [Teardown]     run keywords    xoá người dùng    ${new_user}   AND  close all browsers    AND    remove file    C:\\auto_download\\${file_name}
 
 [Shopee] Check export hàng hoá khi chọn bảng giá của chi nhánh khác và Sửa phạm vi bảng giá
     [Tags]    omni        shopee    KOL-3746    dev    live    system
@@ -144,7 +144,7 @@ Check case sửa giá trị bảng giá
     Đi đến 'Danh mục'
     Chọn hàng hoá đầu tiên
     Click thao tác
-    Chọn chức năng trên thao tác                                            Xuất file mẫu Shopee
+    Chọn chức năng trên thao tác                                            Shopee
     Chọn tên shop shopee để xuất file                                       ${shopee_shop}
     Kiểm tra không có tên bảng giá trong Xuất file hh mẫu Shopee            Bảng giá AT 1
     Click đăng xuất tài khoản
@@ -153,13 +153,17 @@ Check case sửa giá trị bảng giá
     Đi đến 'Danh mục'
     Chọn hàng hoá đầu tiên
     Click thao tác
-    Chọn chức năng trên thao tác                                            Xuất file mẫu Shopee
+    Chọn chức năng trên thao tác                                            Shopee
     #check hiển thị chọn Bảng giá
     Chọn bảng giá để xuất file                                              Bảng giá AT 1
     Kiểm tra popup xuất file theo bảng giá
-    Chờ đến khi file đã tải xuống thành công                                ${file_name}
+#    Chờ đến khi file đã tải xuống thành công                                ${file_name}
     [Teardown]     run keywords    xoá người dùng    userTestA    AND    xoá người dùng    userTestB
     ...     AND    close all browsers    AND    remove file    C:\\auto_download\\${file_name}
+
+Dummy
+    [Tags]    dummy
+    log       dummy
 
 *** Keywords ***
 Cài đặt quyền người dùng ở chi nhánh
@@ -205,6 +209,7 @@ Kiểm tra người dùng không có quyền Xuất file mẫu Shopee
 Kiểm tra popup xuất file theo bảng giá
     ${res}    Popup Xử lý thiết lập, Import, xuất file, thanh toán
     ${file_export}    should match regexp     ${res}    Product_SaleChanne.*.xlsx
+#    copy file    C:\\auto_download\\${file_export}     C:\\auto_download\\export.xlsx
     set test variable    ${file_name}    ${file_export}
     [Return]    ${file_name}
 

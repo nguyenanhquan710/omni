@@ -25,8 +25,6 @@ if($testplan_id -ne ""){
 }
 
 $tags = [string]$tag
-# $tags = $tags.Replace("::"," -i ")
-# $tags = $tags.Replace(" ","AND")
 $includeTags += " --include " + $tags
 
 $index = $report_file.LastIndexOf("/") + 1
@@ -40,6 +38,15 @@ Invoke-Expression -Command $command1
 get-content -Raw -Encoding utf8 $report/$jobName/$jobNumber/output.xml | % {$_ -replace "\<errors((.|\n)*)errors\>",""} |  Out-File $report/$jobName/$jobNumber/output_new.xml -Encoding utf8
 Remove-Item $report/$jobName/$jobNumber/output.xml
 Rename-Item -Path $report/$jobName/$jobNumber/output_new.xml -Newname $report/$jobName/$jobNumber/output.xml
+
+if($jobName -eq "LOG-Lazada-Success-Rate"){
+    New-Item  $report/$jobName/$jobNumber/output.json
+    Set-Content $report/$jobName/$jobNumber/output.json '{"TOTAL":0,"PASS":0,"SKIP":0,"FAIL":0}'
+    ${comm} = "java -jar notification_tools.jar lazada"
+    Write-Host $comm
+    Invoke-Expression -Command $comm
+    Exit
+}
 
 if($rerun -eq "true"){
     ${command2} = "pabot --processes "+$thread_num+" -d " +$report+"/"+$jobName+"/"+$jobNumber+" --rerunfailed "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml --output rerun.xml --variable env:"+$store+" --variable retry:"+$retry+" --variable retry_interval:"+$retry_interval+" Tests/"
@@ -58,6 +65,12 @@ if($rerun -eq "true"){
 ${command4} = "java -Dstore="+$store +" -Denvironment="+$env +" -Dreport=https://automation02.kiotonline.shop/report/"+$jobName+"/"+$jobNumber+"/"+$html_report_file+".html -Djobname="+$jenkinsJobName+" -jar xteam_utilities.jar "+$report+"/"+$jobName+"/"+$jobNumber+"/output.xml "+$report+"/"+$jobName+"/"+$jobNumber+"/output.json"
 Write-Host $command4
 Invoke-Expression -Command $command4
+
+if($jobName -eq "AT-System-Test-Live"){
+    ${verifyShopee} = "java -jar notification_tools.jar shopee"
+    Write-Host $verifyShopee
+    Invoke-Expression -Command $verifyShopee
+}
 
 if($xray_importer -eq "true"){
     if($execution_id -eq "new"){

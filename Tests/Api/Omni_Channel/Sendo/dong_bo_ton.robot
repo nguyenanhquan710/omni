@@ -60,6 +60,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     [Tags]     KOL-10321    sendo      system    live    dev   api    inventory
     Tạo biến hàng hóa sàn và KV                         5901761919264            5901761919264    Sendo đồng bộ tồn kho với hàng dịch vụ KOL-10321
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                            ${sku_hh_san}
+    Kiểm tra số lượng hàng trước đồng bộ                                        ${sku_hh_san}       0
     Kiểm tra HH dịch vụ đã được tạo                                             ${ma_hh_KV}         ${ten_hh_KV}
     Lấy thông tin cấu hình thiết lập                                            sendo
     Tùy chỉnh đồng bộ mapping hàng hóa                                          sendo              auto_mapping_product=${True}
@@ -75,6 +76,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     [Tags]     KOL-10320    sendo    system    live    dev   api    inventory
     Tạo biến hàng hóa sàn và KV                                             SD0000001242           SD0000001242        KOL-10320 Sendo đồng bộ tồn kho với hàng combo
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                        ${sku_hh_san}
+    Kiểm tra số lượng hàng trước đồng bộ                                    ${sku_hh_san}           0
     Kiểm tra hàng hóa KV đã được tạo                                        TP01macombo10320                hàng thành phần sendo 01 combo10320
     Kiểm tra hàng hóa KV đã được tạo                                        TP02macombo10320                hàng thành phần sendo 02 combo10320
     Lấy thông tin cấu hình thiết lập                                        sendo
@@ -121,6 +123,14 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
         ...            AND    run keyword and ignore error      Delete product thr API                    ${sku_sp_2}
 
 *** Keywords ***
+Kiểm tra số lượng hàng trước đồng bộ
+    [Arguments]     ${sku_sp_san}     ${unexpect_inven}
+    ${resp}  API GET thông tin hàng hóa trên sàn Sendo    ${sendo_shop}   ${sku_sp_san}
+    ${item_id}    get value from json     ${resp.json()}    $.Data..ItemId
+    ${response}     Get item information via sendo api     ${item_id}[0]
+    ${ton}   set variable     ${response.json()['result']['stock_quantity']}
+    should not be equal as strings      ${ton}     ${unexpect_inven}
+
 Kiểm tra hàng hóa đã tự động xóa mapping
     [Arguments]    ${sku_sp_san}    ${ma_hh_kv}
     ${retry_1}         evaluate     ${retry}-1
@@ -139,7 +149,7 @@ Tạo đơn đặt hàng MHBH
 
 Kiểm tra hàng combo đã được tạo
     [Arguments]     ${ma_hh_combo}    ${ten_hh_combo}     ${ma_hh_combo1}    ${ma_hh_combo2}    ${nhom_hh}=auto_test
-    ${get_pr_id_1}    Get product ID    ${ma_hh_combo}
+    ${get_pr_id_1}    Get product ID    ${ten_hh_combo}
     run keyword if    '${get_pr_id_1}'=='0'    Add combo    ${ma_hh_combo}     ${ten_hh_combo}    ${nhom_hh}    100000    ${ma_hh_combo1}    50    ${ma_hh_combo2}    30
 
 Kiểm tra HH dịch vụ đã được tạo
@@ -238,6 +248,12 @@ Thay đổi tồn của sản phẩm
     set test variable           ${ton_moi}     ${ton_moi}
     Update product thr API      none  ${ma_sp_kv}  none  none   ${ton_moi}
 
+Thay đổi tồn của sản phẩm combo
+    [Arguments]    ${ma_sp_kv}
+    ${ton_moi}                  generate random string      3   123456789
+    set test variable           ${ton_moi}     ${ton_moi}
+    Update product thr API      combo  ${ma_sp_kv}  none  none   ${ton_moi}
+
 Kiểm tra đồng bộ tồn kho trên Sendo thông qua API
     [Arguments]     ${item_id}=${item_id}    ${ton}=${ton_moi}
     FOR     ${i}    IN RANGE    ${retry}
@@ -256,6 +272,7 @@ Mapping hàng hóa trên sàn
 
 Kiểm tra đồng bộ tồn kho trên Sendo theo công thức tồn kho trừ đặt hàng
     ${ton_tru_dat}   evaluate  ${ton_kho}-${KH_dat}
+    ${ton_tru_dat}    set variable if    ${ton_tru_dat}<0   0   ${ton_tru_dat}
     ${item_id}  Get item id in Sendo by product code thr API    ${sendo_shop}   ${ma_sp_kv_dong_bo_gia}
     ${response}     Get item information via sendo api     ${item_id}
     log    ${response.json()['result']['stock_quantity']}

@@ -7,6 +7,36 @@ Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 &{trang_thai_dh_dic}                        Phiếu tạm=1  Đang giao hàng=2  Hoàn thành=3  Đã hủy=4
 
 *** Keywords ***
+Kiểm tra thông tin phí trả ĐTGH tại Đối tác
+    [Arguments]    ${ma_hoa_don}    @{check_msg}
+    ${resp}    Lấy thông tin phí cần trả đối tác giao hàng sàn tiki theo mã hóa đơn    ${ma_hoa_don}
+    should contains      ${resp}    @{check_msg}
+
+Kiểm tra thông tin lịch sử giao hàng tại Đối tác
+    [Arguments]    ${ma_hoa_don}    @{check_msg}
+    ${resp}    Lấy thông tin lịch sử giao hàng của đối tác Tiki theo mã hóa đơn    ${ma_hoa_don}
+    should contains      ${resp}    @{check_msg}
+
+Kiểm tra phí trả đối tác giao hàng sau khi tạo hóa đơn
+    [Arguments]    ${dtgh_fee}    ${check_value}=30000
+    ${dtgh_fee_after}    Lấy thông tin tổng phí trả đối tác giao hàng sàn Tiki
+    ${check}    evaluate    ${dtgh_fee_after}-${dtgh_fee}
+    should be equal as strings      ${check_value}    ${check}
+
+Lấy thông tin phí trước khi tạo đơn
+    ${dtgh_fee_0}    Lấy thông tin tổng phí trả đối tác giao hàng sàn Tiki
+    set test variable    ${dtgh_fee_before}    ${dtgh_fee_0}
+
+Kiểm tra thông tin phí trả ĐTGH tại hóa đơn
+    [Arguments]    ${ma_hoa_don}    @{check_msg}
+    ${resp}    Lấy thông tin hóa đơn    ${ma_hoa_don}
+    should contains     ${resp.text}     @{check_msg}
+
+Kiểm tra thông tin phí trả ĐTGH tại đơn đặt hàng
+    [Arguments]    ${ma_don_hang}    @{check_msg}
+    ${resp}    Lấy thông tin đơn đặt hàng    ${ma_don_hang}
+    should contains     ${resp.text}     @{check_msg}
+
 Login qua API
     Get BearerToken as suite variable    admin
     Lấy access token của sàn    tiki
@@ -30,7 +60,7 @@ Lấy item id của sản phẩm
 Tạo đơn đặt hàng trên sàn Tiki
     [Arguments]    ${input_shop_tiki}    ${list_sku_san_pham}     ${list_ten_san_pham}    ${list_gia_san_pham}    ${list_so_luong_san_pham}
     ${info}    Tạo đơn đặt hàng sàn Tiki     ${input_shop_tiki}    ${list_sku_san_pham}   ${list_ten_san_pham}    ${list_gia_san_pham}    ${list_so_luong_san_pham}
-    ${get_ma_dh_tiki}     get from dictionary    ${info}     ma_dh_tiki
+    ${get_ma_dh_tiki}       get from dictionary    ${info}     ma_dh_tiki
     ${ten_kh}               get from dictionary    ${info}     ten_kh
     ${dien_thoai}           get from dictionary    ${info}     dien_thoai
     ${dia_chi}              get from dictionary    ${info}     dia_chi
@@ -87,13 +117,14 @@ Kiểm tra danh sách đơn hàng lỗi
     should contain    ${response.text}      ${ma_dh_kv}
 
 Kiểm tra hóa đơn trong danh sách lỗi
-    [Arguments]    ${ma_hd_kv}
-    wait until keyword succeeds    ${retry}x     ${retry_interval}     Kiểm tra danh sách hóa đơn lỗi   ${ma_hd_kv}
+    [Arguments]    ${ma_hd_kv}     @{check_msg}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}     Kiểm tra danh sách hóa đơn lỗi   ${ma_hd_kv}    @{check_msg}
 
 Kiểm tra danh sách hóa đơn lỗi
-    [Arguments]    ${ma_hd_kv}
+    [Arguments]    ${ma_hd_kv}    @{check_msg}
     ${response}     Lấy danh sách hóa đơn lỗi   ${ma_hd_kv}
-    should contain    ${response.text}      ${ma_hd_kv}
+    should contain    ${response.text}     ${ma_hd_kv}
+    should contains    ${response.text}      @{check_msg}
 
 Tăng tồn của sản phẩm so với đặt hàng
     [Arguments]    ${ma_sp_kv}    ${ton_tang}
@@ -134,3 +165,7 @@ Kiểm tra thông tin đơn hàng
     should be equal as strings      ${resp.json()['DeliveryDetail']['Receiver']}                    ${ten_kh}
     should be equal as strings      ${resp.json()['DeliveryDetail']['Address']}                     ${dia_chi}
     should be equal as strings      ${resp.json()['DeliveryDetail']['ContactNumber']}               ${dien_thoai}
+
+Cập nhật hàng hóa theo API
+    [Arguments]     ${loai_hh}   ${ma_hh}  ${ma_hh_up}   ${gia_ban}      ${ton_kho}    ${branch_name}=default     ${ban_truc_tiep}=true
+    Update product thr API     ${loai_hh}   ${ma_hh}  ${ma_hh_up}   ${gia_ban}      ${ton_kho}    ${branch_name}     ${ban_truc_tiep}

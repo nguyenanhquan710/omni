@@ -59,7 +59,7 @@ API Đổi chi nhánh
     run keyword if     '${branch_id}'=='0'    FAIL     chi nhánh "${branch_name}" chưa được tạo trên gian hàng ${RETAILER_NAME}
     ${data_str}    set variable     {"branchId":"${branch_id}"}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8    retailer=xteamtestauto01    branchid=${BRANCH_ID}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /branchs/changebranch    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -90,7 +90,7 @@ Toggle surcharge percentage
     ...    ${surcharge_name}    ${ratio}    ${autogen}    ${return_autogen}    ${status}    ${order}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /surcharge    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -121,7 +121,7 @@ Toggle surcharge VND
     ...    ${surcharge_name}    ${value}    ${autogen}    ${return_autogen}    ${status}    ${order}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /surcharge    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -175,7 +175,7 @@ Toggle status of promotion
     Log    ${json_payload}
     ${bearertoken1}    ${resp.cookies1}     Get BearerToken by Admin from API
     ${headers1}=    Create Dictionary    Authorization=${bearertoken1}    Content-Type=application/json;charset=utf-8    Retailer=${retailer_name}
-    Create Session    mai    ${PROMO_API}       verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    mai    ${PROMO_API}       verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    mai    /campaigns    data=${json_payload}    headers=${headers1}
     Should Be Equal As Strings    ${resp3.status_code}    401
 
@@ -330,7 +330,7 @@ Add new voucher code
     ${data_str}    StringFormat.Format String    {{"Vouchers":["{1}"],"CampaignId":{0}}}    ${voucher_issue_id}    ${list_voucher_code_tosend}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /voucher/save    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Return From Keyword    ${list_voucher_code}
@@ -351,7 +351,7 @@ Add new voucher and publish by API
     ${data_str}    StringFormat.Format String    {{"Vouchers":["{1}"],"CampaignId":{0}}}    ${voucher_issue_id}    ${list_voucher_code_tosend}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /voucher/save    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     #publish
@@ -898,7 +898,6 @@ Get shop config info and validate
     Should Be Equal As Strings    ${get_cofig_change_returndate}    True
     Should Be Equal As Strings    ${get_cofig_electronic}    ${input_electronic}
 
-
 Get status electronic - sms - manufac frm API
     ${resp_config}    Get Request and return body    ${endpoint_shop_config_list}
     ${get_cofig_manufac}    Get data from response json    ${resp_config}    $.UseManufacturing
@@ -1014,7 +1013,7 @@ Create new branch
     ${data_str}    StringFormat.Format String    {{"Branch":{{"timeSheetBranchSetting":{{"workingDays":[1,2,3,4,5,6,0]}},"temploc":"{0}","tempw":"{1}","LocationName":"{0}","WardName":"{1}","LocationId":{2},"WardId":{3},"Name":"{4}","ContactNumber":"{5}","Address":"{6}"}},"BranchSetting":{{"workingDays":[1,2,3,4,5,6,0]}},"IsAddMore":false,"IsRemove":false,"ApplyFrom":null}}    ${input_quanhuyen}      ${input_phuongxa}     ${get_id_khuvuc}    ${get_id_phuongxa}
     ...   ${input_tenchinhanh}      ${input_sdt}      ${input_diachi}
     log    ${data_str}
-    ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
+    ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8    retailer=${RETAILER_NAME}
     Create Session    lolo    ${API_URL}    cookies=${resp.cookies}   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /branchs    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
@@ -1464,7 +1463,7 @@ Lấy thông tin cấu hình thiết lập
     ...     branchid=${BRANCH_ID}
     ...     retailer=${RETAILER_NAME}
     ...     accept=application/json, text/plain, */*
-    create session    API      ${CHANNEL_API}    verify=False   timeout=${timeout}     max_retries=${max_retries}
+    create session    API      ${CHANNEL_API}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    get request     API     /${san_tmdt}/${channel_id}?    headers=${headers}
     log     ${response.text}
     set test variable    ${response}    ${response}
@@ -1480,6 +1479,7 @@ Bật đồng bộ giá
     ...     set to dictionary       ${json}     IsSyncPrice         ${True}
     set to dictionary       ${json}     BasePriceBookId     ${bang_gia}
     set to dictionary       ${json}     PriceBookId     ${bang_gia_khuyen_mai}
+    ${san_tmdt}    convert to title case    ${san_tmdt}
     ${new_json}    create dictionary
     ...     ${san_tmdt}App=${json}
     ...     IsSyncPrice=${True}
@@ -1492,8 +1492,9 @@ Bật đồng bộ giá
     ...     retailer=${RETAILER_NAME}
     ...     Content-Type=application/json     Accept=text/plain, */*
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
+    ${new_json}     replace string    ${new_json}   "${${san_tmdt}_auth_id}"    ${${san_tmdt}_auth_id}
     log     ${new_json}
-    create session    API   ${API_URL}  verify=False   timeout=${timeout}     max_retries=${max_retries}
+    create session    API   ${CHANNEL_API_V2}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response}
 
@@ -1505,6 +1506,7 @@ Tắt đồng bộ giá
     ${isSyncPrice}          get from dictionary   ${json}   IsSyncPrice
     run Keyword If    ${isSyncPrice}==${True}
     ...     set to dictionary       ${json}     IsSyncPrice         ${False}
+    ${san_tmdt}    convert to title case    ${san_tmdt}
     ${new_json}    create dictionary
     ...     ${san_tmdt}App=${json}
     ...     IsSyncPrice=${False}
@@ -1517,10 +1519,41 @@ Tắt đồng bộ giá
     ...     retailer=${RETAILER_NAME}
     ...     Content-Type=application/json      Accept=text/plain, */*
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
+    ${new_json}     replace string    ${new_json}   "${${san_tmdt}_auth_id}"    ${${san_tmdt}_auth_id}
     log     ${new_json}
-    create session    API   ${CHANNEL_API}  verify=False   timeout=${timeout}     max_retries=${max_retries}
+    create session    API   ${CHANNEL_API_V2}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+
+Bật/Tắt tự động sao chép hàng hóa khi có hàng hóa mới tạo trên sàn
+    [Documentation]     Tính năng này để mặc định là False
+    [Arguments]      ${san_tmdt}    ${is_auto_copy_product}=false
+    ${json}=                evaluate        json.loads('''${response.text}''')    json
+    ${isSyncOrder}          get from dictionary   ${json}   IsSyncOrder
+    ${isSyncOnHand}         get from dictionary   ${json}   IsSyncOnHand
+    ${isSyncPrice}          get from dictionary   ${json}   IsSyncPrice
+    set to dictionary       ${json['OmniChannelSettings']}    IsAutoCopyProduct     ${is_auto_copy_product}
+    set to dictionary       ${json}     IsAutoCopyProduct         ${is_auto_copy_product}
+    ${san_tmdt}    convert to title case    ${san_tmdt}
+    ${new_json}    create dictionary
+    ...     ${san_tmdt}App=${json}
+    ...     IsSyncPrice=${isSyncOnHand}
+    ...     IsSyncOnHand=${True}
+    ...     IsSyncOrder=${isSyncOrder}
+    ...     AuthId=${${san_tmdt}_auth_id}
+    log     ${new_json}
+    ${headers}   create dictionary
+    ...     Authorization=${bearertoken}
+    ...     branchid=${BRANCH_ID}
+    ...     retailer=${RETAILER_NAME}
+    ...     Content-Type=application/json     Accept=text/plain, */*
+    ${new_json}=      evaluate        json.dumps(${new_json})                 json
+    ${new_json}     replace string    ${new_json}   "${${san_tmdt}_auth_id}"    ${${san_tmdt}_auth_id}
+    log     ${new_json}
+    create session    API   ${CHANNEL_API_V2}  verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
+    log     ${response}
 
 Bật đồng bộ tồn
     [Documentation]     ${so_luong_ban} = 1 là đồng bộ theo tồn kho . ${so_luong_ban} = 2 là đồng bộ theo tồn kho - đặt hàng
@@ -1535,6 +1568,7 @@ Bật đồng bộ tồn
     run keyword if      '${distribute_multimapping}'!='no'    set to dictionary       ${json['OmniChannelSettings']}     DistributeMultiMapping    ${distribute_multimapping}
     set to dictionary       ${json}     SyncOnHandFormula    ${so_luong_ban}
     set to dictionary       ${json}     IsSyncOnHand         ${True}
+    ${san_tmdt}    convert to title case    ${san_tmdt}
     ${new_json}    create dictionary
     ...     ${san_tmdt}App=${json}
     ...     IsSyncPrice=${isSyncOnHand}
@@ -1548,8 +1582,9 @@ Bật đồng bộ tồn
     ...     retailer=${RETAILER_NAME}
     ...     Content-Type=application/json     Accept=text/plain, */*
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
+    ${new_json}     replace string    ${new_json}   "${${san_tmdt}_auth_id}"    ${${san_tmdt}_auth_id}
     log     ${new_json}
-    create session    API   ${CHANNEL_API}  verify=False   timeout=${timeout}     max_retries=${max_retries}
+    create session    API   ${CHANNEL_API_V2}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response}
 
@@ -1561,6 +1596,7 @@ Tắt đồng bộ tồn
     ${isSyncPrice}          get from dictionary   ${json}   IsSyncPrice
     set to dictionary       ${json}     SyncOnHandFormula    ${so_luong_ban}
     set to dictionary       ${json}     IsSyncOnHand         ${False}
+    ${san_tmdt}    convert to title case    ${san_tmdt}
     ${new_json}    create dictionary
     ...     ${san_tmdt}App=${json}
     ...     IsSyncPrice=${isSyncOnHand}
@@ -1573,15 +1609,17 @@ Tắt đồng bộ tồn
     ...     retailer=${RETAILER_NAME}
     ...     Content-Type=application/json     Accept=text/plain, */*
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
+    ${new_json}     replace string    ${new_json}   "${${san_tmdt}_auth_id}"    ${${san_tmdt}_auth_id}
     log     ${new_json}
-    create session    API   ${CHANNEL_API}  verify=False   timeout=${timeout}     max_retries=${max_retries}
+    create session    API   ${CHANNEL_API_V2}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response}
 
 Bật/Tắt đồng bộ đơn hàng
     [Documentation]    Note:    sync_order_formula:         0=Hôm nay    -1=Sau khi thiết lập    7=7 ngày qua
     ...                         sync_order_formula_type:    1=Tạo   2=Tạo hoặc cập nhật
-    [Arguments]    ${san_tmdt}    ${is_sync_order}=${True}   ${auto_sync_batch_expire}=${False}    ${apply_all_batch_expire}=${False}    ${confirm_returning}=${False}  ${sync_order_formula_type}=2  ${sync_order_formula}=0
+    [Arguments]    ${san_tmdt}    ${is_sync_order}=${True}   ${auto_sync_batch_expire}=${False}  ${auto_create_product}=${True}  ${apply_all_batch_expire}=${False}    ${confirm_returning}=${False}  ${sync_order_formula_type}=2  ${sync_order_formula}=0
+    ...    ${sync_order_sale_time_type}=1
     ${json}=                evaluate        json.loads('''${response.text}''')    json
     ${isSyncOnHand}         get from dictionary   ${json}   IsSyncOnHand
     ${isSyncPrice}          get from dictionary   ${json}   IsSyncPrice
@@ -1591,8 +1629,11 @@ Bật/Tắt đồng bộ đơn hàng
     set to dictionary       ${json["OmniChannelSettings"]}     IsApplyAllBatchExpire    ${apply_all_batch_expire}
     set to dictionary       ${json["OmniChannelSettings"]}     IsConfirmReturning       ${confirm_returning}
     set to dictionary       ${json["OmniChannelSettings"]}     SyncOrderFormulaType     ${sync_order_formula_type}
+    set to dictionary       ${json["OmniChannelSettings"]}     IsAutoCreatingProduct    ${auto_create_product}
+    set to dictionary       ${json["OmniChannelSettings"]}     SyncOrderSaleTimeType    ${sync_order_sale_time_type}
     ${sync_order_schedule}  create dictionary                  IsRunning=${is_sync_order}
     run keyword and ignore error    add object to json         ${json}    $..OmniChannelSchedules[?(@.Type==4)]       ${sync_order_schedule}
+    ${san_tmdt}    convert to title case    ${san_tmdt}
     ${new_json}    create dictionary
     ...     ${san_tmdt}App=${json}
     ...     IsSyncPrice=${isSyncPrice}
@@ -1605,8 +1646,37 @@ Bật/Tắt đồng bộ đơn hàng
     ...     retailer=${RETAILER_NAME}
     ...     Content-Type=application/json     Accept=application/json, text/plain, */*
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
+    ${new_json}     replace string    ${new_json}   "${${san_tmdt}_auth_id}"    ${${san_tmdt}_auth_id}
     log     ${new_json}
-    create session    API   ${CHANNEL_API}  verify=False   timeout=${timeout}     max_retries=${max_retries}
+    create session    API   ${CHANNEL_API_V2}  verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
+    log     ${response}
+
+Bật/Tắt xác nhận vận đơn chuyển hoàn
+    [Arguments]      ${san_tmdt}    ${is_confirm_Returning}=true
+    ${json}=                evaluate        json.loads('''${response.text}''')    json
+    ${isSyncOrder}          get from dictionary   ${json}   IsSyncOrder
+    ${isSyncOnHand}         get from dictionary   ${json}   IsSyncOnHand
+    ${isSyncPrice}          get from dictionary   ${json}   IsSyncPrice
+    set to dictionary       ${json['OmniChannelSettings']}    IsConfirmReturning     ${is_confirm_Returning}
+    set to dictionary       ${json}     IsConfirmReturning         ${is_confirm_Returning}
+    ${san_tmdt}    convert to title case    ${san_tmdt}
+    ${new_json}    create dictionary
+    ...     ${san_tmdt}App=${json}
+    ...     IsSyncPrice=${isSyncOnHand}
+    ...     IsSyncOnHand=${True}
+    ...     IsSyncOrder=${isSyncOrder}
+    ...     AuthId=${${san_tmdt}_auth_id}
+    log     ${new_json}
+    ${headers}   create dictionary
+    ...     Authorization=${bearertoken}
+    ...     branchid=${BRANCH_ID}
+    ...     retailer=${RETAILER_NAME}
+    ...     Content-Type=application/json     Accept=text/plain, */*
+    ${new_json}=      evaluate        json.dumps(${new_json})                 json
+    ${new_json}     replace string    ${new_json}   "${${san_tmdt}_auth_id}"    ${${san_tmdt}_auth_id}
+    log     ${new_json}
+    create session    API   ${CHANNEL_API_V2}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response}
 
@@ -1617,6 +1687,7 @@ Tùy chỉnh đồng bộ mapping hàng hóa
     ${isSyncOnHand}         get from dictionary   ${json}   IsSyncOnHand
     ${isSyncPrice}          get from dictionary   ${json}   IsSyncPrice
     set to dictionary       ${json}     IsAutoMappingProduct    ${auto_mapping_product}
+    ${san_tmdt}    convert to title case    ${san_tmdt}
     ${new_json}    create dictionary
     ...     ${san_tmdt}App=${json}
     ...     IsSyncPrice=${isSyncOnHand}
@@ -1629,11 +1700,12 @@ Tùy chỉnh đồng bộ mapping hàng hóa
     ...     retailer=${RETAILER_NAME}
     ...     Content-Type=application/json     Accept=text/plain, */*
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
+    ${new_json}     replace string    ${new_json}   "${${san_tmdt}_auth_id}"    ${${san_tmdt}_auth_id}
     log     ${new_json}
-    create session    API   ${CHANNEL_API}  verify=False   timeout=${timeout}     max_retries=${max_retries}
+    create session    API   ${CHANNEL_API_V2}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${san_tmdt}     convert to lower case     ${san_tmdt}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
-    log     ${response}
+    log     ${response.text}
 
 Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi
    [Arguments]    ${san_tmdt}    ${auto_delete_mapping_product}=${True}
@@ -1642,6 +1714,7 @@ Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi
     ${isSyncOnHand}         get from dictionary   ${json}   IsSyncOnHand
     ${isSyncPrice}          get from dictionary   ${json}   IsSyncPrice
     set to dictionary       ${json}     IsAutoDeleteMapping    ${auto_delete_mapping_product}
+    ${san_tmdt}    convert to title case    ${san_tmdt}
     ${new_json}    create dictionary
     ...     ${san_tmdt}App=${json}
     ...     IsSyncPrice=${isSyncOnHand}
@@ -1654,8 +1727,9 @@ Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi
     ...     retailer=${RETAILER_NAME}
     ...     Content-Type=application/json     accept=text/plain, */*
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
+    ${new_json}     replace string    ${new_json}   "${${san_tmdt}_auth_id}"    ${${san_tmdt}_auth_id}
     log     ${new_json}
-    create session    API   ${CHANNEL_API}  verify=False   timeout=${timeout}     max_retries=${max_retries}
+    create session    API   ${CHANNEL_API_V2}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${san_tmdt}     convert to lower case     ${san_tmdt}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
 
@@ -1664,7 +1738,7 @@ Lấy thông tin cấu hình thiết lập quản lý giao dịch
     ...     Authorization=${bearertoken}
     ...     branchid=${BRANCH_ID}
     ...     retailer=${RETAILER_NAME}
-    create session    API   ${API_URL}  verify=False   timeout=${timeout}     max_retries=${max_retries}
+    create session    API   ${API_URL}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    get request     API     /retailers/retailsession    headers=${headers}
     log     ${response.text}
     ${response}    Get Value From Json    ${response.json()}    $.kvSettings
@@ -1694,15 +1768,16 @@ Tùy chọn cho phép đặt hàng khi hết tồn kho
     ...     Content-Type=application/json     Accept=text/plain, */*
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
     log     ${new_json}
-    create session    API   ${API_URL}  verify=False   timeout=${timeout}     max_retries=${max_retries}
+    create session    API   ${API_URL}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /setting/pos   data=${new_json}  headers=${headers}
+    Should Be Equal As Strings    ${response.status_code}    200
 
 Bật Bán hàng, Chuyển hàng, Trả hàng nhập, Sản xuất, Xuất hủy khi hết tồn kho
     [Documentation]     AllowSellWhenOutStock = true Bật Bán hàng, Chuyển hàng, Trả hàng nhập, Sản xuất, Xuất hủy khi hết tồn kho
         ...             AllowSellWhenOutStock = false TẮT Bán hàng, Chuyển hàng, Trả hàng nhập, Sản xuất, Xuất hủy khi hết tồn kho
     [Arguments]     ${AllowSellWhenOutStock_stt}     #    AllowSellWhenOutStock = true Bật Bán hàng, Chuyển hàng, Trả hàng nhập, Sản xuất, Xuất hủy khi hết tồn kho
     ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
-    Create Session    lolo1    ${API_URL}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo1    ${API_URL}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    get request     lolo1    /api/retailers/retailsession     headers=${headers}
     Log    ${resp1.text}
     log    ${resp1.json()['session']['Setting']}
@@ -1711,8 +1786,90 @@ Bật Bán hàng, Chuyển hàng, Trả hàng nhập, Sản xuất, Xuất hủy
     ${new_json}    convert json to string     ${new_json}
     ${new_json}    catenate    {"Key":"AllowSellWhenOutStock","Settings":${new_json},"UpdateKeys":["AllowSellWhenOutStock","AllowSellWhenOrderOutStock"]}
     log    ${new_json}
-    Create Session    lolo1    ${API_URL}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo1    ${API_URL}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    post request     lolo1    /api/setting/pos     headers=${headers}     data=${new_json}
     Log    ${resp1.text}
     Should Be Equal As Strings    ${resp1.status_code}    200
     should contain      ${resp1.text}     Thành công
+
+Bật/tắt đồng bộ đơn hàng và tùy chỉnh thời gian bán
+    [Documentation]    Note:    Sync_Order_Sale_Time_Type:        0:Thời gian đơn tạo trên sàn       1:Thời gian xác nhận đơn trên sàn \
+    [Arguments]    ${san_tmdt}    ${is_sync_order}=${True}   ${auto_sync_batch_expire}=${False}  ${auto_create_product}=${True}  ${apply_all_batch_expire}=${False}    ${confirm_returning}=${False}  ${sync_order_formula_type}=2  ${sync_order_formula}=0   ${Sync_Order_Sale_Time_Type}=1
+    ${json}=                evaluate        json.loads('''${response.text}''')    json
+    ${isSyncOnHand}         get from dictionary   ${json}   IsSyncOnHand
+    ${isSyncPrice}          get from dictionary   ${json}   IsSyncPrice
+    set to dictionary       ${json}     SyncOrderFormula    ${sync_order_formula}
+    set to dictionary       ${json}     IsSyncOrder         ${is_sync_order}
+    set to dictionary       ${json}     SyncOrderSaleTime   ${Sync_Order_Sale_Time_Type}
+    set to dictionary       ${json["OmniChannelSettings"]}     IsAutoSyncBatchExpire    ${auto_sync_batch_expire}
+    set to dictionary       ${json["OmniChannelSettings"]}     IsApplyAllBatchExpire    ${apply_all_batch_expire}
+    set to dictionary       ${json["OmniChannelSettings"]}     IsConfirmReturning       ${confirm_returning}
+    set to dictionary       ${json["OmniChannelSettings"]}     SyncOrderFormulaType     ${sync_order_formula_type}
+    set to dictionary       ${json["OmniChannelSettings"]}     IsAutoCreatingProduct    ${auto_create_product}
+
+Bật/tắt khuyến mại và tùy chọn chi tiết sử dụng tính năng khuyến mại
+    [Documentation]    gọi Keyword "Lấy thông tin cấu hình thiết lập quản lý giao dịch"
+    ...                ${use_promotion}=true -> bật khuyến mại;
+    ...                ${use_promotion_combine}=Áp dụng gộp các chương trình khuyến mại
+    ...                ${use_promotion_for_order}=Áp dụng khuyến mại khi đặt hàng
+    ...                ${use_auto_promotion_for_invoice}=Áp dụng tự động khuyến mại cho hóa đơn
+    [Arguments]     ${use_promotion}=true    ${use_promotion_combine}=true     ${use_promotion_for_order}=true     ${use_auto_promotion_for_invoice}=true
+    ${json}=                evaluate        json.loads('''${response}''')    json
+    set to dictionary       ${json}     UsePromotion                    ${use_promotion}
+    set to dictionary       ${json}     UseAutoPromotionForInvoice      ${use_auto_promotion_for_invoice}
+    set to dictionary       ${json}     UsePromotionCombine             ${use_promotion_combine}
+    set to dictionary       ${json}     UsePromotionForOrder            ${use_promotion_for_order}
+    @{UpdateKeys}    create list
+    append to list      ${UpdateKeys}      UsePromotionCombine    UsePromotionForOrder    UseAutoPromotionForInvoice    UsePromotion
+    log    ${UpdateKeys}
+    ${new_json}    create dictionary
+    ...     Key=UsePromotion
+    ...     Settings=${json}
+    ...     UpdateKeys=${UpdateKeys}
+    ${headers}   create dictionary
+    ...     Authorization=${bearertoken}
+    ...     branchid=${BRANCH_ID}
+    ...     retailer=${RETAILER_NAME}
+    ...     Content-Type=application/json     Accept=text/plain, */*
+    ${new_json}=      evaluate        json.dumps(${new_json})                 json
+    ${new_json}     replace string    ${new_json}   "UsePromotion": "${use_promotion}"    "UsePromotion": ${use_promotion}
+    ${new_json}     replace string    ${new_json}   "UseAutoPromotionForInvoice": "${use_auto_promotion_for_invoice}"    "UseAutoPromotionForInvoice": ${use_auto_promotion_for_invoice}
+    ${new_json}     replace string    ${new_json}   "UsePromotionCombine": "${use_promotion_combine}"    "UsePromotionCombine": ${use_promotion_combine}
+    ${new_json}     replace string    ${new_json}   "UsePromotionForOrder": "${use_promotion_for_order}"    "UsePromotionForOrder": ${use_promotion_for_order}
+    log     ${new_json}
+    create session    API   ${API_URL}  verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=    post request     API     /setting/pos   data=${new_json}  headers=${headers}
+    Should Be Equal As Strings    ${response.status_code}    200
+
+Đồng bộ thông tin khách hàng
+    [Documentation]    ${gia_tri} = true OR false, true là bật, false là tắt
+    [Arguments]     ${ten_san_tmdt}    ${gia_tri}
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json    Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    ${ten_san_tmdt}    convert to title case     ${ten_san_tmdt}
+    ${data_update}    set variable    Is${ten_san_tmdt}SyncCustomer
+    ${resp1}    Lấy thông tin đồng bộ khách hàng
+    ${body}    set variable     ${resp1.json()['Result']['Data']}
+    ${old_value}    set variable     ${resp1.json()['Result']['Data']['${data_update}']}
+    ${key_update}    set variable     ${resp1.json()['Result']['Data']['KeyUpdate']}
+    log    ${old_value}
+    ${body}    convert to string    ${body}
+    ${body}    replace string      ${body}     '     "
+    ${body}    replace string      ${body}    "${data_update}": "${old_value}"        "${data_update}": "${gia_tri}"
+    ${body}    replace string      ${body}    "KeyUpdate": "${key_update}"        "KeyUpdate": "${data_update}"
+    log    ${body}
+    ${path}    set variable    /setting/createUpdateCustomer
+    Create Session    ss1    ${CHANNEL_API}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     Post Request        ss1     ${path}    data=${body}
+    log    ${response.text}
+    should contain     ${response.text}    Cập nhật thiết lập thành công
+    Should Be Equal As Strings    ${response.status_code}    200
+
+Lấy thông tin đồng bộ khách hàng
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json    Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    ${path}    set variable    /setting/getSettingsByRetailer
+    Create Session    ss1    ${CHANNEL_API}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     get Request        ss1     ${path}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]     ${response}
+

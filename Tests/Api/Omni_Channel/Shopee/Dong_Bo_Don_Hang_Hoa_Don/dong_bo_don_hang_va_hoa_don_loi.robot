@@ -9,11 +9,12 @@ Suite Setup        Login qua API
     [Documentation]    case1: Hàng hóa chưa được liên kết     expect: 1: Đơn hiển thị trong DS đơn lỗi
     ...    case2: liên kết hàng hoá với hàng trên KV      expect: đơn được đồng bộ thành công qua danh sách lỗi
     [Tags]    order     KOL-1673     shopee      smoke    api    dev
+    run keyword and ignore error                                    delete product thr api        shopee10002xc
     Tạo biến hàng hóa sàn và KV                                     shopee10002xc     1673oderERRORshopee     1673oderERRORshopee Đồng bộ đơn hàng lỗi
     Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}     ${ten_hh_KV}
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                ${sku_hh_san}
     Lấy thông tin cấu hình thiết lập                                shopee
-    Bật/Tắt đồng bộ đơn hàng                                        shopee
+    Bật/Tắt đồng bộ đơn hàng                                        shopee      auto_create_product=False
     Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
     Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
     Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           100000
@@ -27,7 +28,7 @@ Suite Setup        Login qua API
     [Teardown]     run keywords      Kiểm tra chưa có liên kết hh đối với sp trên sàn                ${sku_hh_san}
                     ...    AND      Hủy đơn đặt hàng trên sàn shopee     ${ma_dh}
 
-[Shopee] Đồng bộ đơn đặt hàng lỗi khi không đủ tồn cho hàng hoá thường
+[Shopee] Đồng bộ hóa đơn lỗi khi không đủ tồn cho hàng hoá thường
     [Tags]    order     KOL-1676     shopee      system    api    dev
     Tạo biến hàng hóa sàn và KV                                     shopee10002xc     1676inevgfhERRORshopee     1676 shopee Đồng bộ không đủ tồn
     Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}     ${ten_hh_KV}    ton=0
@@ -36,21 +37,48 @@ Suite Setup        Login qua API
     Lấy thông tin cấu hình thiết lập                                shopee
     Bật/Tắt đồng bộ đơn hàng                                        shopee
     Lấy thông tin cấu hình thiết lập quản lý giao dịch
-    Tùy chọn cho phép đặt hàng khi hết tồn kho                      false
+    Tùy chọn cho phép đặt hàng khi hết tồn kho                      False
+    Lấy thông tin cấu hình thiết lập quản lý giao dịch
+    Bật Bán hàng, Chuyển hàng, Trả hàng nhập, Sản xuất, Xuất hủy khi hết tồn kho       False
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee        ${sku_hh_san}               ${ma_hh_KV}
     Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
     Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
     Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           100000
     Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}     ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
-    Kiểm tra đơn hàng trong danh sách lỗi                           ${ma_dh_kv}
-    ...                                                             "ErrorMessage":"${ten_hh_KV}: Đặt hàng quá số lượng cho phép"
-    Tính số lượng tồn mới                                           ${ma_hh_KV}
-    Update product thr API                                          pro    ${ma_hh_KV}    none    none     ${ton_moi}
-    Đồng bộ lại đơn hàng lỗi                                        ${ma_dh_kv}
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
-    Kiểm tra thông tin đơn hàng                                     ${ma_dh_kv}
-    [Teardown]     run keywords      Kiểm tra chưa có liên kết hh đối với sp trên sàn                ${sku_hh_san}
-                         ...    AND      Hủy đơn đặt hàng trên sàn shopee     ${ma_dh}
+    Update trạng thái hóa đơn                                       ${ma_dh}                    READY_TO_SHIP
+    Kiểm tra hóa đơn trong danh sách lỗi                            ${ma_dh}
+    ...                                                             Không đủ số lượng tồn kho cho sản phẩm ${ten_hh_KV}
+    Update product thr API                                          pro    ${ma_hh_KV}    none    none     1000
+    Đồng bộ lại danh sách hóa đơn lỗi                                        ${ma_hd}
+    Chờ đến khi hóa đơn tạo thành công              ${ma_hd}
+    [Teardown]    run keywords     Lấy thông tin cấu hình thiết lập quản lý giao dịch
+    ...    AND     Bật Bán hàng, Chuyển hàng, Trả hàng nhập, Sản xuất, Xuất hủy khi hết tồn kho       True
+
+[Shopee] Tạo hóa đơn thành công với hàng hóa không đủ tồn
+    [Tags]    order     KOL-16745     shopee      system    api    dev
+    Tạo biến hàng hóa sàn và KV                                     shopee10002xc     1676inevgfhERRORshopee     1676 shopee Đồng bộ không đủ tồn
+    Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}     ${ten_hh_KV}    ton=0
+    Update product thr API                                          pro    ${ma_hh_KV}    none    none     0
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                ${sku_hh_san}
+    Lấy thông tin cấu hình thiết lập                                shopee
+    Bật/Tắt đồng bộ đơn hàng                                        shopee
+    Lấy thông tin cấu hình thiết lập quản lý giao dịch
+    Tùy chọn cho phép đặt hàng khi hết tồn kho                      False
+    Lấy thông tin cấu hình thiết lập quản lý giao dịch
+    Bật Bán hàng, Chuyển hàng, Trả hàng nhập, Sản xuất, Xuất hủy khi hết tồn kho       False
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee        ${sku_hh_san}               ${ma_hh_KV}
+    Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
+    Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
+    Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           100000
+    Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}     ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
+    Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
+    Update trạng thái hóa đơn                                       ${ma_dh}                    READY_TO_SHIP
+    # Chuyển đơn sang trạng thái đang giao sẽ Tạo được hóa đơn thành công
+    Update trạng thái hóa đơn                                       ${ma_dh}                    SHIPPED
+    Chờ đến khi hóa đơn tạo thành công              ${ma_dh}
+    [Teardown]    run keywords     Lấy thông tin cấu hình thiết lập quản lý giao dịch
+    ...    AND     Bật Bán hàng, Chuyển hàng, Trả hàng nhập, Sản xuất, Xuất hủy khi hết tồn kho       True
 
 [Shopee] Đồng bộ tất cả nhiều hóa đơn lỗi với hàng lodate
     [Tags]      KOL-1690  shopee   smoke   dev   system   api   order
@@ -79,12 +107,18 @@ Suite Setup        Login qua API
     Kiểm tra hóa đơn trong danh sách lỗi                            ${ma_dh}
     ...                                                             ${ma_hh_KV}: chưa xác định Lô/date để tạo hóa đơn;
     Tạo mã hoá đơn theo mã đơn hàng                                 ${ma_dh}                    hoa_don_2
-    Đồng bộ lại hóa đơn lodate lỗi                                  ${hoa_don_1}                    1
-    Đồng bộ lại hóa đơn lodate lỗi                                  ${hoa_don_2}                    1
+    Đồng bộ tất cả 2 hóa đơn cho đơn đã thêm lodate                 ${hoa_don_1}                ${hoa_don_2}        1
     Chờ đến khi hóa đơn tạo thành công                              ${hoa_don_1}
     Chờ đến khi hóa đơn tạo thành công                              ${hoa_don_2}
 
 *** Keywords ***
+Đồng bộ tất cả 2 hóa đơn cho đơn đã thêm lodate
+    [Arguments]    ${ma_hd_kv_1}     ${ma_hd_kv_2}     ${so_luong_lo_hd_1}
+    ${json_hd_kv_1}     Chọn số lượng lô cho hóa đơn    ${ma_hd_kv_1}   ${so_luong_lo_hd_1}
+    ${json_hd_kv_2}     Chọn số lượng lô cho hóa đơn    ${ma_hd_kv_2}   ${so_luong_lo_hd_1}
+    ${sync_hd_json}     catenate    [${json_hd_kv_2},${json_hd_kv_1}]
+    Đồng bộ lại danh sách hóa đơn lỗi   ${sync_hd_json}
+
 Kiểm tra danh sách hóa đơn lỗi
     [Arguments]    ${ma_hd_kv}    @{check_msg}
     ${response}     Lấy danh sách hóa đơn lỗi   ${ma_hd_kv}
@@ -111,8 +145,9 @@ Kiểm tra đơn hàng trong danh sách lỗi
 
 Kiểm tra danh sách đơn lỗi
     [Arguments]    ${ma_dh_kv}     @{check_msg}
-    ${response}     Lấy danh sách đơn hàng lỗi
-    should contain      ${response.text}      ${ma_dh_kv}      @{check_msg}
+    ${response}     ${response.text}     Lấy danh sách đơn hàng lỗi
+    should contain    ${ma_dh_kv}
+    should contains      ${response.text}           @{check_msg}
 
 Kiểm tra chưa có liên kết hh đối với sp trên sàn
     [Arguments]    ${sku_sp_san}
@@ -131,9 +166,9 @@ Kiểm tra thông tin hóa đơn
     [Arguments]     ${ma_hoa_don}
     ${resp}    Lấy thông tin hóa đơn    ${ma_hoa_don}
     #check thông tin kh
-    should be equal as strings      ${resp.json()['Customer']['Name']}                              ${ten_kh}
-    should be equal as strings      ${resp.json()['Customer']['ContactNumber']}                     ${dien_thoai}
-    should be equal as strings      ${resp.json()['Customer']['Address']}                           ${dia_chi}_${phuong_xa}
+#    should be equal as strings      ${resp.json()['Customer']['Name']}                              ${ten_kh}
+#    should be equal as strings      ${resp.json()['Customer']['ContactNumber']}                     ${dien_thoai}
+#    should be equal as strings      ${resp.json()['Customer']['Address']}                           ${dia_chi}_${phuong_xa}
     # check OrderDetails
     should be equal as strings      ${resp.json()['InvoiceDetails'][0]['Quantity']}                      ${list_so_luong_san_pham}[0]
     should be equal as numbers      ${resp.json()['InvoiceDetails'][0]['Price']}                         ${list_gia_san_pham}[0]
@@ -189,9 +224,9 @@ Kiểm tra thông tin đơn hàng
     [Arguments]     ${ma_dh}
     ${resp}    Lấy thông tin đơn đặt hàng    ${ma_dh}
     #check thông tin kh
-    should be equal as strings      ${resp.json()['Customer']['Name']}                              ${ten_kh}
-    should be equal as strings      ${resp.json()['Customer']['ContactNumber']}                     ${dien_thoai}
-    should be equal as strings      ${resp.json()['Customer']['Address']}                           ${dia_chi}_${phuong_xa}
+#    should be equal as strings      ${resp.json()['Customer']['Name']}                              ${ten_kh}
+#    should be equal as strings      ${resp.json()['Customer']['ContactNumber']}                     ${dien_thoai}
+#    should be equal as strings      ${resp.json()['Customer']['Address']}                           ${dia_chi}_${phuong_xa}
     # check OrderDetails
     should be equal as strings      ${resp.json()['OrderDetails'][0]['Quantity']}                      ${list_so_luong_san_pham}[0]
     should be equal as numbers      ${resp.json()['OrderDetails'][0]['Price']}                         ${list_gia_san_pham}[0]

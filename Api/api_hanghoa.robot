@@ -9,6 +9,29 @@ Resource          api_danhmuc_hanghoa.robot
 ${endpoint_addproduct}    /products/addmany
 
 *** Keywords ***
+Lấy Master Product Id cho hàng hóa phân loại
+    [Arguments]     ${search_key}     ${branchid}=${BRANCH_ID}
+    ${path}    set variable     /branchs/${branchid}/masterproducts?format=json&Includes=ProductAttributes&ForSummaryRow=true&CategoryId=0&AttributeFilter=%5B%5D&ProductKey=${search_key}&ProductTypes=&IsImei=2&IsFormulas=2&AllowSale=&IsBatchExpireControl=2&ShelvesIds=&TrademarkIds=&StockoutDate=alltime&supplierIds=&take=15&skip=0&page=1&pageSize=15&filter%5Blogic%5D=and
+    ${headers}    Create Dictionary    branchid=${branchid}       retailer=${RETAILER_NAME}           Authorization=${bearertoken}    content-type=application/json; charset=utf-8    accept=application/json
+    Create Session    session1    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    Get request    session1    ${path}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    ${master_product_id}     set variable     ${response.json()['Data'][1]['ProductId']}
+    [Return]     ${master_product_id}
+
+Tìm kiếm hàng hóa phân loại trên KV qua Api
+    [Arguments]     ${search_key}    ${branchid}=${BRANCH_ID}
+    ${master_product_id}    Lấy Master Product Id cho hàng hóa phân loại    ${search_key}    ${branchid}
+    ${path}    set variable     /branchs/${branchid}/masterproducts?format=json&Includes=ProductAttributes&MasterProductId=${master_product_id}&CategoryId=0&AttributeFilter=%5B%5D&ProductKey=testtongiashopee&ProductTypes=&IsImei=2&IsFormulas=2&IsActive=true&AllowSale=&IsBatchExpireControl=2&ShelvesIds=&TrademarkIds=&StockoutDate=alltime&supplierIds=&take=15&skip=0&page=1&pageSize=15&filter%5Blogic%5D=and
+    log     ${path}
+    ${headers}    Create Dictionary    branchid=${BRANCH_ID}       retailer=${RETAILER_NAME}           Authorization=${bearertoken}    content-type=application/json; charset=utf-8    accept=application/json
+    Create Session    session1    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    get request    session1    ${path}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]      ${response}
+
 Create basic product thr API
     ${product_group_name}      Set Variable      Đồ ăn vặt
     ${cat_id}    Hanghoa.Get category ID    ${product_group_name}
@@ -20,7 +43,7 @@ Create basic product thr API
     ${data}    Evaluate    (None, '[{${format_data}}]')
     ${payload}    Create Dictionary    ListProducts=${data}
     Log    ${payload}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    ${endpoint_addproduct}    files=${payload}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -80,11 +103,12 @@ Get list product reward point frm API
     END
     Return From Keyword    ${list_pr_point}
 
-Delete product by prodcut id thr API
+Delete product by product id thr API
     [Arguments]    ${product_id}
     [Timeout]    3 minutes
     ${endpoint_delete_prd}    StringFormat.Format String    ${endpoint_delete_product}    ${product_id}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${header}    Create Dictionary    Authorization=${bearertoken}     retailer=${RETAILER_NAME}   branchid=${branchid}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   headers=${header}    timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Delete Request    lolo    ${endpoint_delete_prd}
     Log    ${resp1.json()}
     log    ${resp1.status_code}
@@ -94,14 +118,14 @@ Delete product if product is visible thr API
     [Arguments]    ${input_prd_code}
     [Timeout]    3 minutes
     ${get_pr_id}    Get product ID    ${input_prd_code}
-    Run Keyword If    '${get_pr_id}'=='0'    Log    Ignore pr    ELSE       Delete product by prodcut id thr API    ${get_pr_id}
+    Run Keyword If    '${get_pr_id}'=='0'    Log    Ignore pr    ELSE       Delete product by product id thr API    ${get_pr_id}
 
 Delete list product if list product is visible thr API
     [Arguments]    ${list_product}
     [Timeout]    3 minutes
     ${get_list_pr_id}    Get list product id thr API      ${list_product}
     FOR      ${item_pr_id}      IN ZIP    ${get_list_pr_id}
-         Run Keyword If    '${item_pr_id}'=='0'    Log    Ignore pr    ELSE      Delete product by prodcut id thr API    ${item_pr_id}
+         Run Keyword If    '${item_pr_id}'=='0'    Log    Ignore pr    ELSE      Delete product by product id thr API    ${item_pr_id}
     END
 
 Add manufacture product thr API
@@ -118,7 +142,7 @@ Add manufacture product thr API
     ${branch_pr_cost}     Evaluate    (None, '[{${branch_pr_cost}}]')
     ${payload}    Create Dictionary    ListProducts=${data}     BranchForProductCosts=${branch_pr_cost}
     Log    ${payload}
-    Create Session    ali    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    ali    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}    Post Request    ali    /products/addmany    files=${payload}
     Log    ${resp1}
     Log    ${resp1.request.body}
@@ -148,7 +172,7 @@ Get list product infor thr API
     Return From Keyword    ${list_product_infor}
 
 Update product thr API
-    [Arguments]     ${loai_hh}   ${ma_hh}  ${ma_hh_up}   ${gia_ban}      ${ton_kho}    ${branch_name}=default
+    [Arguments]     ${loai_hh}   ${ma_hh}  ${ma_hh_up}   ${gia_ban}      ${ton_kho}    ${branch_name}=default     ${ban_truc_tiep}=true
     ${branchid_new}     run keyword if     '${branch_name}'!='default'     get branchid by branchname     ${branch_name}
     run keyword if     '${branchid_new}'=='0'    fail     Chi nhánh '${branch_name}' chưa được tạo trên gian hàng ${RETAILER_NAME}
     ${branchid}    set variable if      '${branchid_new}'!='None'    ${branchid_new}     ${BRANCH_ID}
@@ -160,14 +184,14 @@ Update product thr API
     ${pro_type}     Run Keyword If  '${loai_hh}'=='service'     Set Variable    3   ELSE IF   '${loai_hh}'=='combo'     Set Variable    1   ELSE    Set Variable    2
     ${is_serial}    Set Variable If    '${loai_hh}'=='imei'    true       false
     ${is_lodate}    Set Variable If    '${loai_hh}'=='lodate'    true       false
-    ${format_data}    Set Variable      "Id":${list_product_infor[0]},"ProductType":2,"CategoryId":${list_product_infor[2]},"CategoryName":"","isActive":true,"HasVariants":false,"VariantCount":0,"AllowsSale":true,"isDeleted":false,"Name":"${list_product_infor[1]}","FullName":"${list_product_infor[1]}","Code":"${ma_hh_up}","Description":"","BasePrice":${gia_ban},"Cost":${list_product_infor[4]},"LatestPurchasePrice":0,"OnHand":${ton_kho},"OnOrder":0,"OnHandCompareMin":0,"OnHandCompareMax":0,"CompareOnHand":${list_product_infor[5]},"CompareCost":${list_product_infor[4]},"CompareBasePrice":${list_product_infor[3]},"CompareCode":"${ma_hh}","CompareName":"${list_product_infor[1]}","CompareUnit":"","CompareProductShelves":[],"Reserved":0,"ActualReserved":0,"MinQuantity":0,"MaxQuantity":999999999,"CustomId":0,"CustomValue":0,"Unit":"","ConversionValue":1,"OrderTemplate":"","ProductAttributes":[],"ProductShelves":[],"ProductUnits":[],"IsLotSerialControl":${is_serial},"IsRewardPoint":false,"IsBatchExpireControl":${is_lodate},"FormulaCount":0,"TradeMarkName":"","MasterCode":"","GenuineGuarantees":[],"StoreGuarantees":[],"RepeatGuarantee":{"Uuid":-1,"TimeType":2,"ProductId":${list_product_infor[0]},"RetailerId":20201,"Description":"Toàn bộ sản phẩm"},"GuaranteesToDelete":[],"ProductFormulas":[],"ProductFormulasOld":[],"ProductImages":[],"ListPriceBookDetail":[]
+    ${format_data}    Set Variable      "Id":${list_product_infor[0]},"ProductType":2,"CategoryId":${list_product_infor[2]},"CategoryName":"","isActive":true,"HasVariants":false,"VariantCount":0,"AllowsSale":${ban_truc_tiep},"isDeleted":false,"Name":"${list_product_infor[1]}","FullName":"${list_product_infor[1]}","Code":"${ma_hh_up}","Description":"","BasePrice":${gia_ban},"Cost":${list_product_infor[4]},"LatestPurchasePrice":0,"OnHand":${ton_kho},"OnOrder":0,"OnHandCompareMin":0,"OnHandCompareMax":0,"CompareOnHand":${list_product_infor[5]},"CompareCost":${list_product_infor[4]},"CompareBasePrice":${list_product_infor[3]},"CompareCode":"${ma_hh}","CompareName":"${list_product_infor[1]}","CompareUnit":"","CompareProductShelves":[],"Reserved":0,"ActualReserved":0,"MinQuantity":0,"MaxQuantity":999999999,"CustomId":0,"CustomValue":0,"Unit":"","ConversionValue":1,"OrderTemplate":"","ProductAttributes":[],"ProductShelves":[],"ProductUnits":[],"IsLotSerialControl":${is_serial},"IsRewardPoint":false,"IsBatchExpireControl":${is_lodate},"FormulaCount":0,"TradeMarkName":"","MasterCode":"","GenuineGuarantees":[],"StoreGuarantees":[],"RepeatGuarantee":{"Uuid":-1,"TimeType":2,"ProductId":${list_product_infor[0]},"RetailerId":20201,"Description":"Toàn bộ sản phẩm"},"GuaranteesToDelete":[],"ProductFormulas":[],"ProductFormulasOld":[],"ProductImages":[],"ListPriceBookDetail":[]
     log    ${format_data}
     ${data}    Evaluate    (None, '{${format_data}}')
     ${data1}    Evaluate    (None, '[]')
     ${payload}    Create Dictionary    Product=${data}    ListUnitPriceBookDetail=${data1}
     Log    ${payload}
     ${header}    Create Dictionary    Authorization=${bearertoken}     retailer=${RETAILER_NAME}   branchid=${branchid}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   headers=${header}   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   headers=${header}   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /products/photo?kvuniqueparam=2020    files=${payload}
     Log    ${resp1.request.body}
     Log    ${resp1.text}
@@ -185,6 +209,7 @@ Computation list result order summary af excute
          Append To List    ${list_result_order_summary}    ${result_tongso_dh}
     END
     Return From Keyword        ${list_result_order_summary}
+
 Get list of total sale in case of changing product price
     [Arguments]    ${input_list_product}    ${input_list_num}    ${input_list_newprice}
     [Timeout]    5 minutes
@@ -216,3 +241,20 @@ create hh lodate incl 2 unit
     ${date}=    Get Current Date
     ${hsd}=    Add Time To Date    ${date}    300 days
     import Lot for prd    ${get_product_id}    ${sum_soluong}    ${tenlo}    ${hsd}    ${gianhap}    ${get_user_id}
+
+Get danh sách hàng hóa lỗi
+    ${headers}       Create Dictionary    Authorization=${bearertoken}   Content-type=application/json  Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    accept=application/json
+    Create Session     alias     ${CHANNEL_API}     headers=${headers}
+    ${response}      Get Request    alias      /omnichannel/getProductSyncError?channelIds=${channel_id}&top=20&skip=0&channelType=&ErrorType=&ProductSearchTerm=
+    Log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
+Đồng bộ lại hàng hóa lỗi
+    ${body}     Catenate     {"Type":3,"Orders":[],"Invoices":[]}
+    ${headers}     Create Dictionary     Authorization=${bearertoken}   Content-type=application/json  Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    accept=application/json
+    Create Session    alias     ${CHANNEL_API}     headers=${headers}
+    ${response}    Post Request    alias    /omnichannel/reSyncChannelError    data=${body}
+    Log     ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+

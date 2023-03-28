@@ -17,7 +17,7 @@ Delete price book thr API
     ${get_pricet_id}    Get price book id    ${name}
     ${endpoint_dl_price}    StringFormat.Format String    ${endpoint_delete_price_book}    ${get_pricet_id}
     ${headers}    create dictionary       Authorization=${bearertoken}     retailer=${RETAILER_NAME}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False       timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True       timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Delete Request    lolo    ${endpoint_dl_price}      headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -189,7 +189,7 @@ Changing price in price book thr API
     ${payload}    StringFormat.Format String    {{"PricebookId":"{0}","ItemCalc":{{"PricebookId":"{0}","ProductId":"{1}","PriceDirect":"{2}"}}}}    ${get_pb_id}    ${get_prd_id}    ${gia_moi}
     Log    ${payload}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8    Retailer=${RETAILER_NAME}       BranchId=${BRANCH_ID}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /pricebook/calcPriceForAllItems    data=${payload}    headers=${headers1}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -224,7 +224,7 @@ Add new price book had parent
     ${request_payload}    StringFormat.Format String    {{"PriceBook":{{"Id":0,"Name":"{0}","IsGlobal":true,"IsActive":true,"ForAllUser":true,"ForAllCusGroup":true,"StartDate":"2020-03-09T10:47:52.540Z","EndDate":"2025-03-09T10:47:52.540Z","price":0,"CommodityDisplayType":1,"discountTypes":{{"money":"VND","percent":"%"}},"CalcValueType":"%","CalcValue":{1},"CalcZone":true,"CalcPriceType":{2},"oparationTypes":{{"plus":"+","sub":"-"}},"oparation":"-","TotalPriceBookDetail":0,"UseAutoCreateProducts":false,"UseAutoRound":false,"UseAutoRoundValue":0,"selectedUser":[],"selectedBranch":[],"selectedCustomerGroup":[],"defaultCalcPriceType":-999999,"calcActive":1,"PriceBookCustomerGroups":[],"PriceBookUsers":[],"PriceBookBranches":[],"PriceBookDependencyDto":{{"ParentId":{2},"Value":null,"ValueRatio":-10,"IsAuto":true,"UseAutoRoundValue":null,"IsPlusSign":false,"UseAutoCreateProducts":false}}}},"IsUpdateProduct":false}}    ${input_banggia}     ${input_discount}     ${get_pb_cha_id}
     log    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /pricebook    data=${request_payload}    headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -239,7 +239,7 @@ Update price formula increase percent thr API
     ${request_payload}   Set Variable     {"PriceBook":{"IdOld":0,"CompareName":"${input_banggia}","CompareIsActive":true,"CompareStartDate":"","CompareEndDate":"","CompareCommodityDisplayType":1,"TotalPriceBookDetail":9,"Id":${get_bg_id},"Name":"${input_banggia}","IsActive":${input_active},"IsGlobal":true,"CreatedDate":"","CreatedBy":${get_user_id},"ModifiedDate":"","ModifiedBy":${get_user_id},"RetailerId":${get_retailer_id},"StartDate":"2020-11-24T14:14:54.5430000+07:00","EndDate":"2022-11-24T14:14:54.5430000+07:00","ForAllUser":true,"ForAllCusGroup":true,"CommodityDisplayType":1,"PriceBookBranches":[],"PriceBookDetails":[],"PriceBookCustomerGroups":[],"PriceBookUsers":[],"Invoices":[],"AdrApplications":[],"PriceBookDependency":{"PriceBookId":${get_bg_id},"RetailerId":${get_user_id},"ParentId":0,"IsAuto":true,"ValueRatio":${input_percent},"IsPlusSign":true},"Returns":[],"discountTypes":{"money":"VND","percent":"%"},"CalcValueType":"%","CalcValue":${input_percent},"CalcZone":true,"CalcPriceType":0,"oparationTypes":{"plus":"+","sub":"-"},"oparation":"+","UseAutoCreateProducts":false,"UseAutoRound":false,"UseAutoRoundValue":0,"selectedUser":[],"selectedBranch":[],"selectedCustomerGroup":[],"defaultCalcPriceType":-999999,"PriceBookDependencyDto":{"ParentId":0,"Value":null,"ValueRatio":${input_percent},"IsAuto":true,"UseAutoRoundValue":null,"IsPlusSign":true,"UseAutoCreateProducts":null}},"IsUpdateProduct":true}
     log    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /pricebook?kvuniqueparam=2020    data=${request_payload}    headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -253,7 +253,7 @@ Add product into pricebook thr API
     ${ton}      ${gia_ban}    Get Onhand and Baseprice frm API    ${input_ma_hh}
     ${request_payload}    Set Variable    {"ProductId":${get_pr_id},"PriceBookIds":[${get_bg_id}],"Price": ${gia_ban}}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /pricebook/addItemsIntoPricebookDetails?kvuniqueparam=2020    data=${request_payload}    headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -265,8 +265,8 @@ Remove product from pricebook thr API
     ${get_pr_id}      Get product id thr API    ${input_ma_hh}
     ${get_bg_id}      Get price book id    ${input_banggia}
     ${ton}      ${gia_ban}    Get Onhand and Baseprice frm API    ${input_ma_hh}
-    ${enpoint_xoa_hh_banggia}    Set Variable    /pricebook/pricebookdeleteitems?PriceBookIds=${get_bg_id}&ProductIds=${get_pr_id}&kvuniqueparam=2020
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${enpoint_xoa_hh_banggia}    Set Variable    /pricebook/pricebookdeleteitems?PriceBookIds=${get_bg_id}&ProductIds=${get_pr_id}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Delete Request    lolo    ${enpoint_xoa_hh_banggia}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -278,29 +278,39 @@ Thay đổi giá bán theo VND trong bảng giá qua API
     ${retailer_id}    get retailerid
     ${body}     set variable    { "PriceBook": { "IdOld": 0, "CompareName": "${ten_bang_gia}", "CompareIsActive": true, "CompareStartDate": "2022-01-04T15:00:23.1470000+07:00", "CompareEndDate": "2025-01-04T15:00:00.0000000+07:00", "CompareCommodityDisplayType": 1, "TotalPriceBookDetail": 3, "Id": ${id_bang_gia}, "Name": "${ten_bang_gia}", "IsActive": true, "IsGlobal": true, "CreatedDate": "2022-01-04T15:00:28.3370000+07:00", "CreatedBy": 1310980, "ModifiedDate": "2022-07-14T15:20:42.2300000+07:00", "ModifiedBy": 1310980, "RetailerId": ${retailer_id}, "StartDate": "2022-01-04T15:00:23.1470000+07:00", "EndDate": "2025-01-04T15:00:00.0000000+07:00", "ForAllUser": true, "ForAllCusGroup": true, "CommodityDisplayType": 1, "PriceBookBranches": [], "PriceBookDetails": [], "PriceBookCustomerGroups": [], "PriceBookUsers": [], "Invoices": [], "AdrApplications": [], "PriceBookDependency": { "PriceBookId": ${id_bang_gia}, "RetailerId": ${retailer_id}, "ParentId": -2, "IsAuto": false, "Value": 5000, "IsPlusSign": true }, "Returns": [], "discountTypes": { "money": "VND", "percent": "%" }, "CalcValueType": "VND", "CalcValue": ${gia_cong_them}, "CalcZone": false, "CalcPriceType": -2, "oparationTypes": { "plus": "+", "sub": "-" }, "oparation": "+", "UseAutoCreateProducts": false, "UseAutoRound": false, "UseAutoRoundValue": 0, "selectedUser": [], "selectedBranch": [], "selectedCustomerGroup": [], "defaultCalcPriceType": -999999, "PriceBookDependencyDto": { "ParentId": -2, "Value": ${gia_cong_them}, "ValueRatio": null, "IsAuto": false, "UseAutoRoundValue": null, "IsPlusSign": true, "UseAutoCreateProducts": null } }, "IsUpdateProduct": true }
     ${headers}     Create Dictionary    branchid=${BRANCH_ID}   retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json
-    Create Session    API    ${API_URL}   verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    API    ${API_URL}   verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    Post Request    API   /pricebook   data=${body}    headers=${headers}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
 
 Thêm mới hàng hóa vào bảng giá qua API
+    [Arguments]    ${id_bang_gia}      ${id_hang_hoa}       ${ma_sp_kv}
+    ${resp}    Kiểm tra hàng hóa trong bảng giá      ${id_bang_gia}     ${ma_sp_kv}
+    ${check}    run keyword and return status      should contain               ${resp.text}         "Id":${id_hang_hoa}
+    run keyword if    '${check}'=='False'     Thêm mới hàng hóa vào bảng giá    ${id_bang_gia}       ${id_hang_hoa}
+
+Thêm mới hàng hóa vào bảng giá
     [Arguments]    ${id_bang_gia}      ${id_hang_hoa}
-    run keyword and ignore error       wait until keyword succeeds    2x    5s      Xóa hàng hóa khỏi bảng giá qua API         ${id_bang_gia}      ${id_hang_hoa}
     ${body}     set variable    { "ProductId": ${id_hang_hoa}, "PriceBookIds": [ ${id_bang_gia} ] }
     ${headers}     Create Dictionary    branchid=${BRANCH_ID}   retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json
-    Create Session    API    ${API_URL}   verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    API    ${API_URL}   verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    Post Request    API   /pricebook/addItemsIntoPricebookDetails   data=${body}    headers=${headers}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
 
 Xóa hàng hóa khỏi bảng giá qua API
+    [Arguments]    ${id_bang_gia}      ${id_hang_hoa}     ${ma_sp_kv}
+    ${resp}        Kiểm tra hàng hóa trong bảng giá      ${id_bang_gia}         ${ma_sp_kv}
+    ${check}    run keyword and return status      should contain               ${resp.text}         "Id":${id_hang_hoa}
+    run keyword if    '${check}'=='True'     Xóa hàng hóa khỏi bảng giá         ${id_bang_gia}       ${id_hang_hoa}
+
+Xóa hàng hóa khỏi bảng giá
     [Arguments]    ${id_bang_gia}      ${id_hang_hoa}
-    ${body}     set variable    { "ProductId": ${id_hang_hoa}, "PriceBookIds": [ ${id_bang_gia} ] }
-    ${headers}     Create Dictionary    branchid=${BRANCH_ID}   retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json
-    Create Session    API    ${API_URL}   verify=False   timeout=${timeout}     max_retries=${max_retries}
-    ${response}=    Delete Request    API   /pricebook/pricebookdeleteitems?ProductIds=${id_hang_hoa}&PriceBookIds=${id_bang_gia}   data=${body}    headers=${headers}
+    ${headers}     Create Dictionary    branchid=${BRANCH_ID}   retailer=${RETAILER_NAME}    Authorization=${bearertoken}
+    Create Session    API    ${API_URL}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=    Delete Request    API   /pricebook/pricebookdeleteitems?ProductIds=${id_hang_hoa}&PriceBookIds=${id_bang_gia}    headers=${headers}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
@@ -308,14 +318,43 @@ Xóa hàng hóa khỏi bảng giá qua API
 Get thông tin bảng giá qua API
     [Arguments]    ${id_bang_gia}       ${ten_hang_hoa}
     ${headers}     Create Dictionary    branchid=${BRANCH_ID}   retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json
-    Create Session    API    ${API_URL}   verify=False   timeout=${timeout}     max_retries=${max_retries}
-    ${response}=    Get Request    API   /pricebook/getlistitems?PriceBookIds=${id_bang_gia}&%24inlinecount=allpages&%24top=10    headers=${headers}
+    Create Session    API    ${API_URL}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=    Get Request    API   /pricebook/getlistitems?PriceBookIds=${id_bang_gia}&%24inlinecount=allpages&%24top=50    headers=${headers}
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200
     ${gia_moi}      get value from json    ${response.json()}       $.Data[?(@.Name=='${ten_hang_hoa}')].Pb1
     ${gia_moi}      set variable    ${gia_moi}[0]
     set test variable    ${gia_moi}     ${gia_moi}
     [Return]    ${gia_moi}
+
+Get giá hàng hóa trong bảng giá qua API
+    [Arguments]    ${id_bang_gia}       ${ma_sp_kv}
+    ${headers}     Create Dictionary    branchid=${BRANCH_ID}   retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json
+    Create Session    API    ${API_URL}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=    Get Request    API   /pricebook/getlistitems?PriceBookIds=${id_bang_gia}&%24inlinecount=allpages&ProductKeyword=${ma_sp_kv}&%24top=15    headers=${headers}
+    log    ${response.json()}
+    Should Be Equal As Strings    ${response.status_code}    200
+    ${gia_moi}      get value from json    ${response.json()}       $.Data[?(@.Code=='${ma_sp_kv}')].Pb1
+    ${gia_moi}      set variable    ${gia_moi}[0]
+    set test variable    ${gia_moi}     ${gia_moi}
+    [Return]    ${gia_moi}
+
+
+Get thông tin bảng giá
+    [Arguments]    ${id_bang_gia}
+    ${headers}     Create Dictionary    branchid=${BRANCH_ID}   retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json
+    Create Session    API    ${API_URL}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=    Get Request    API     /pricebook/getlistitems?PriceBookIds=${id_bang_gia}&%24inlinecount=allpages&%24top=50   headers=${headers}
+    log    ${response.text}
+    [Return]    ${response}
+
+Kiểm tra hàng hóa trong bảng giá
+    [Arguments]    ${id_bang_gia}      ${ma_sp_kv}
+    ${headers}     Create Dictionary    branchid=${BRANCH_ID}   retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json
+    Create Session    API    ${API_URL}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=    Get Request    API  /pricebook/getlistitems?PriceBookIds=${id_bang_gia}&%24inlinecount=allpages&ProductKeyword=${ma_sp_kv}&%24top=15    headers=${headers}
+    log    ${response.text}
+    [Return]    ${response}
 
 Kiểm tra bảng giá đã được tạo
     [Arguments]    ${name}      ${input_ten_banggia}=${name}     ${ten_chi_nhanh}=Chi nhánh trung tâm
@@ -337,7 +376,7 @@ Ngừng hoạt động bảng giá
     ${request_payload}    set variable    { "PriceBook": { "IdOld": 0, "CompareName": "${ten_bang_gia}", "CompareIsActive": true, "CompareStartDate": "2022-01-27T09:56:17.0970000+07:00", "CompareEndDate": "2028-01-27T09:56:17.0970000+07:00", "CompareCommodityDisplayType": 1, "TotalPriceBookDetail": 0, "Id": ${get_id_banggia}, "Name": "${ten_bang_gia}", "IsActive": false, "IsGlobal": false, "CreatedDate": "2022-08-11T10:25:53.0200000+07:00", "CreatedBy": ${get_user_id}, "RetailerId": ${get_retailer_id}, "StartDate": "2022-01-27T09:56:17.0970000+07:00", "EndDate": "2028-01-27T09:56:17.0970000+07:00", "ForAllUser": true, "ForAllCusGroup": true, "CommodityDisplayType": 1, "PriceBookBranches": [ { "BranchId": ${get_branch_id} } ], "PriceBookDetails": [], "PriceBookCustomerGroups": [], "PriceBookUsers": [], "Invoices": [], "AdrApplications": [], "Returns": [], "discountTypes": { "money": "VND", "percent": "%" }, "CalcValueType": "%", "CalcValue": 0, "CalcZone": true, "CalcPriceType": -999999, "oparationTypes": { "plus": "+", "sub": "-" }, "oparation": "+", "UseAutoCreateProducts": false, "UseAutoRound": false, "UseAutoRoundValue": 0, "selectedUser": [], "selectedBranch": [ ${get_branch_id} ], "selectedCustomerGroup": [], "defaultCalcPriceType": -999999, "calcActive": 1 }, "IsUpdateProduct": false }
     log    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;      Retailer=${RETAILER_NAME}       BranchId=${BRANCH_ID}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /pricebook    data=${request_payload}    headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -354,7 +393,7 @@ Active hoạt động bảng giá
     ${request_payload}  set variable    { "PriceBook": { "IdOld": 0, "CompareName": "${ten_bang_gia}", "CompareIsActive": false, "CompareStartDate": "2022-01-27T09:56:17.0970000+07:00", "CompareEndDate": "2028-01-27T09:56:17.0970000+07:00", "CompareCommodityDisplayType": 1, "TotalPriceBookDetail": 0, "Id": ${get_id_banggia}, "Name": "${ten_bang_gia}", "IsActive": true, "IsGlobal": false, "CreatedDate": "2022-08-11T10:25:53.0200000+07:00", "CreatedBy": ${get_user_id}, "ModifiedDate": "2022-08-11T11:02:30.1900000+07:00", "ModifiedBy": ${get_user_id}, "RetailerId": ${get_retailer_id}, "StartDate": "2022-01-27T09:56:17.0970000+07:00", "EndDate": "2028-01-27T09:56:17.0970000+07:00", "ForAllUser": true, "ForAllCusGroup": true, "CommodityDisplayType": 1, "PriceBookBranches": [ { "BranchId": ${get_branch_id} } ], "PriceBookDetails": [], "PriceBookCustomerGroups": [], "PriceBookUsers": [], "Invoices": [], "AdrApplications": [], "Returns": [], "discountTypes": { "money": "VND", "percent": "%" }, "CalcValueType": "%", "CalcValue": 0, "CalcZone": true, "CalcPriceType": -999999, "oparationTypes": { "plus": "+", "sub": "-" }, "oparation": "+", "UseAutoCreateProducts": false, "UseAutoRound": false, "UseAutoRoundValue": 0, "selectedUser": [], "selectedBranch": [ ${get_branch_id} ], "selectedCustomerGroup": [], "defaultCalcPriceType": -999999, "calcActive": 1 }, "IsUpdateProduct": false }
     log    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;      Retailer=${RETAILER_NAME}       BranchId=${BRANCH_ID}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /pricebook    data=${request_payload}    headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}

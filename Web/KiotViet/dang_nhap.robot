@@ -33,8 +33,17 @@ Nhập 'Mật khẩu'
     Nhập 'Tên đăng nhập'        ${user_name}
     Nhập 'Mật khẩu'             ${password}
     Đăng nhập quản lý
-    Wait Element And Click      ${button_hoan_thanh}        30s
+    Tạo dữ liệu mẫu
+#    Wait Element And Click      ${button_hoan_thanh}        30s
     Wait until page finish loading
+
+Tạo dữ liệu mẫu
+    run keyword and ignore error    wait until element is visible    ${popup_tao_du_lieu_mau}
+    ${count}    get element count       ${popup_tao_du_lieu_mau}
+    run keyword if    ${count}>0    run keywords    click element    ${radio_sap_mo}
+    ...     AND     click element    ${combo_box_tai_cua_hang}
+    ...     AND     click element    ${radio_it_hon_5}
+    ...     AND     click element    ${button_hoan_thanh_data_mau}
 
 Tắt quảng cáo
     run keyword and ignore error    wait element and click     ${button_xem_ngay}
@@ -81,3 +90,8 @@ ${button_dung_thu_ngay_popup}        //omni-channel-popup-register-trial//button
 ${label_dang_ky_dung_thu_success}    //span[text()='Đăng kí dùng thử thành công']
 ${button_thiet_lap_kenh_ban}         //a[text()='Thiết lập kênh bán']
 ${label_tich_hop_kenh_ban}           //h3[text()='Tích hợp kênh bán']
+${popup_tao_du_lieu_mau}             //h3[text()='Tạo dữ liệu mẫu']
+${radio_sap_mo}                      //label[text()='Sắp mở']
+${combo_box_tai_cua_hang}            //label[text()='Tại cửa hàng']
+${radio_it_hon_5}                    //label[text()='Ít hơn 5']
+${button_hoan_thanh_data_mau}        //a[normalize-space()='Hoàn thành']

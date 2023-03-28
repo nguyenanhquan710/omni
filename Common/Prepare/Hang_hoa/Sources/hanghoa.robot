@@ -32,8 +32,8 @@ API thêm hàng hóa dịch vụ
     log    ${resp.json()}
     log    ${resp.status_code}
     ${jsonpath_product_id}    Format String    $..Data[?(@.Code=="{0}")].ProductId    ${ui_product_code}
-    ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
-    ${get_product_id}    Get data from API    ${endpoint_danhmuc_hh_co_dvt}    ${jsonpath_product_id}
+    ${endpoint_danhmuc_hh_co_dvt}    Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}    ${ui_product_code}
+    ${get_product_id}    Get data from API    ${endpoint_danhmuc_hh_search_product_key}    ${jsonpath_product_id}   ${ui_product_code}
 
 Tạo Imei ngẫu nhiên cho Hàng hoá Imei qua API
     [Arguments]      ${ma_hh}    ${so_luong_imei}
@@ -55,7 +55,7 @@ Tạo Imei ngẫu nhiên cho Hàng hoá Imei qua API
     ${data}    set variable      { "PurchaseOrder": { "Uuid": "${uuid}", "PurchaseOrderDetails": [ { "ProductId": ${product_id}, "ConversionValue": 1, "Product": { "Name": "${productname}", "Code": "${ma_hh}", "IsLotSerialControl": true, "IsBatchExpireControl": false, "ProductShelvesStr": "", "OnHand": 124, "Reserved": 0, "ActualReserved": 0 }, "ProductName": "${productname}", "ProductCode": "${ma_hh}", "Description": "", "BasePrice": ${baseprice}, "Price": ${baseprice}, "priceAfterDiscount": ${baseprice}, "Quantity": ${so_luong_imei}, "ShowUnit": false, "ListProductUnit": [ { "Id": ${product_id}, "Unit": "", "Code": "${ma_hh}", "Conversion": 0, "MasterUnitId": 0 } ], "Units": [ { "Id": ${product_id}, "Unit": "", "Code": "${ma_hh}", "Conversion": 0, "MasterUnitId": 0 } ], "Unit": "", "SelectedUnit": ${product_id}, "OnOrder": 0, "ProductBatchExpires": [], "ListProductSerialHavingTrans": [], "ListProductBatchExpireHavingTrans": [], "tabIndex": 100, "ViewIndex": 1, "TotalValue": null, "Discount": null, "SerialNumbers": "${list_imei_str}", "allSuggestSerial": [], "Allocation": 0, "AllocationSuppliers": 0, "AllocationThirdParty": 0, "OrderByNumber": 0 } ], "UserId": 20902, "CompareUserId": 20902, "User": { "id": 20902, "username": "admin", "givenName": "autotmdt01", "Id": 20902, "UserName": "admin", "GivenName": "autotmdt01", "IsAdmin": true, "IsLimitedByTrans": false, "IsShowSumRow": true, "Theme": null, "Language": null }, "Description": "", "CompareSupplierId": 0, "SubTotal": 180000, "Branch": { "id": 2911, "name": "autotmdt01", "Id": 2911, "Name": "autotmdt01", "Address": "2018_2019", "LocationName": "Hà Nội - Quận Hoàn Kiếm", "WardName": "Phường Trần Hưng Đạo", "ContactNumber": "0986789098", "SubContactNumber": null, "GmbStatus": 1 }, "Status": 1, "StatusValue": "Phiếu tạm", "CompareStatusValue": "Phiếu tạm", "Discount": 0, "CompareDiscount": 0, "DiscountRatio": 0, "Id": 0, "UpdatePurchaseId": 0, "Account": {}, "Total": ${bill_price}, "TotalQuantity": ${so_luong_imei}, "ExpensesOthersTitle": "", "ExpensesOthersRtpTitle": "", "PurchaseOrderExpensesOthers": [], "PurchaseOrderExpensesOthersRs": [], "PurchaseOrderExpensesOthersRtp": [], "PurchasePayments": [], "ExReturnSuppliers": 0, "ExReturnThirdParty": 0, "PaidAmount": 0, "PayingAmount": 0, "ChangeAmount": -${bill_price}, "paymentMethod": "", "BalanceDue": ${bill_price}, "DepositReturn": ${bill_price}, "OriginTotal": ${bill_price}, "PricebookDetail": [], "paymentMethodObj": null, "paymentReturnType": 0, "BranchId": ${BRANCH_ID} }, "PurchaseOrderLargeData": null, "Complete": true, "CopyFrom": 0, "PricebookDetail": [], "IsFinalizedOS": false }
     log    ${data}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}   branchid=${branch_id}     retailer=${RETAILER_NAME}    Content-Type=application/json;charset=utf-8
-    Create Session    ali    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    ali    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    ali    /purchaseOrders    data=${data}     headers=${headers1}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -73,7 +73,7 @@ Import product
     ...    ${get_ncc_id}    ${BRANCH_ID}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /purchaseOrders    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -91,14 +91,14 @@ Add imei product thr API
     ${payload}    Create Dictionary    ListProducts=${data}     BranchForProductCosts=${branch_pr_cost}
     ${header}    create dictionary     Authorization=${bearertoken}   retailer=${RETAILER_NAME}   branchid=${branch_id}
     Log    ${payload}
-    Create Session    ali    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    ali    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    ali    /products/addmany   headers=${header}  files=${payload}
     Log    ${resp1.request.body}
     Log    ${resp1.text}
     log    ${resp1.status_code}
     Should Be Equal As Strings    ${resp1.status_code}    200
     Log to Console    ${resp1.json()}
-    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String   ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}    ${ui_product_code}
     ${jsonpath_product_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${ui_product_code}
     ${get_product_id}    Get data from API    ${endpoint_pr}    ${jsonpath_product_id}
     Return From Keyword    ${get_product_id}
@@ -116,7 +116,7 @@ Add service
     ${branch_pr_cost}     Evaluate    (None, '[{${branch_pr_cost}}]')
     ${payload}    Create Dictionary    ListProducts=${data}     BranchForProductCosts=${branch_pr_cost}
     Log    ${payload}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1    headers=${header}   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1    headers=${header}   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /products/addmany    files=${payload}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -124,7 +124,7 @@ Add service
     Should Be Equal As Strings    ${resp1.status_code}    200
     Log to Console    ${resp1.json()}
     ${jsonpath_product_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].ProductId    ${ui_product_code}
-    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}    ${ui_product_code}
     ${get_product_id}    Get data from API    ${endpoint_danhmuc_hh_co_dvt}    ${jsonpath_product_id}
     Return From Keyword    ${get_product_id}
 
@@ -140,7 +140,7 @@ Add combo products
     ${payload}    Create Dictionary    ListProducts=${data}     BranchForProductCosts=${branch_pr_cost}
     Log    ${payload}
     ${headers}    create dictionary     retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    Authorization=${bearertoken}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1    headers=${headers}   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1    headers=${headers}   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /products/addmany    files=${payload}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -151,7 +151,7 @@ Add combo products
 
 Deactive product
     [Arguments]    ${ui_product_code}
-    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}   ${ui_product_code}
     ${jsonpath_product_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].ProductId    ${ui_product_code}
     ${get_product_id}    Get data from API    ${endpoint_danhmuc_hh_co_dvt}    ${jsonpath_product_id}
     ${data_str}    StringFormat.Format String    {{"productId":{0},"CompareCode":"IP020","IsActive":true}}    ${get_product_id}
@@ -175,7 +175,7 @@ Add product thr API
     ${branch_pr_cost}     Evaluate    (None, '[{${branch_pr_cost}}]')
     ${payload}    Create Dictionary    ListProducts=${data}     BranchForProductCosts=${branch_pr_cost}
     Log    ${payload}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /products/addmany    files=${payload}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -198,7 +198,7 @@ Add product to negative onhand
     ...    ${userid}    ${retailerid}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /invoices    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -227,8 +227,8 @@ Add product incl 2 units thrAPI
     ${branch_pr_cost}     Evaluate    (None, '[{${branch_pr_cost}}]')
     ${payload}    Create Dictionary    ListProducts=${data}     BranchForProductCosts=${branch_pr_cost}
     Log    ${payload}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
-    Create Dictionary    cookies=${resp.cookies}    verify=False    debug=1
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Dictionary    cookies=${resp.cookies}    verify=True    debug=1
     ${resp1}=    Post Request    lolo    /products/addmany    files=${payload}    #headers=${header}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -253,7 +253,7 @@ Add product incl 1 unit thrAPI
     ${branch_pr_cost}     Evaluate    (None, '[{${branch_pr_cost}}]')
     ${payload}    Create Dictionary    ListProducts=${data}     BranchForProductCosts=${branch_pr_cost}
     Log    ${payload}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /products/addmany    files=${payload}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -286,7 +286,7 @@ Add HH co trong luong thr API
     ${branch_pr_cost}     Evaluate    (None, '[{${branch_pr_cost}}]')
     ${payload}    Create Dictionary    ListProducts=${data}     BranchForProductCosts=${branch_pr_cost}
     Log    ${payload}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /products/addmany    files=${payload}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -298,7 +298,7 @@ Add categories thr API
     [Arguments]    ${ten_cat}
     #${credential}=    Create Dictionary    username=${USER_NAME}    password=${PASSWORD}
     #${header}=    Create Dictionary    Authorization=${bearertoken}    branchid={BRANCH_ID}
-    #Create Session    env    ${API_URL}    headers=${header}    verify=False   timeout=${timeout}     max_retries=${max_retries}
+    #Create Session    env    ${API_URL}    headers=${header}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     #${resp1}=    Post Request    env    /auth/credentials    data=${credential}
     #Should Be Equal As Strings    ${resp1.status_code}    200
     #Log    ${resp1.json()}
@@ -307,7 +307,7 @@ Add categories thr API
     ${data_str}    StringFormat.Format String    {{"Category":{{"Id":0,"Name":"{0}","ParentId":0}},"CompareCateName":""}}    ${ten_cat}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp2}=    Post Request    lolo    /categories    data=${data_str}    headers=${headers1}
     Log    ${resp2.request.body}
     Log    ${resp2.json()}
@@ -371,7 +371,7 @@ Get product kv Info thr API
     run keyword if     '${branchid_new}'=='0'    fail     Chi nhánh '${branch_name}' chưa được tạo trên gian hàng ${RETAILER_NAME}
     ${branchid_new}    set variable if      '${branchid_new}'!='None'    ${branchid_new}     ${BRANCH_ID}
     ${header}    create dictionary     Authorization=${bearertoken}    Retailer=${RETAILER_NAME}    retailer=${RETAILER_NAME}   branchid=${branchid_new}
-    create session      alias1    ${API_URL}    cookies=${resp.cookies}    verify=False   timeout=${timeout}     max_retries=${max_retries}
+    create session      alias1    ${API_URL}    cookies=${resp.cookies}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${uri_tim_hh}    replace string using regexp     ${uri_tim_hh}    {}    ${ma_hh}
     ${uri_tim_hh}     replace string     ${uri_tim_hh}    {0}    ${branchid_new}
     ${resp1}    get request      alias1    ${uri_tim_hh}     headers=${header}
@@ -385,7 +385,7 @@ Get category ID
     # post to get bearer token
     ${header}    Create Dictionary    Authorization=${bearertoken}  retailer=${RETAILER_NAME}   branchid=${BRANCH_ID}
     ${params}    Create Dictionary    format=json
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    RequestsLibrary.Get Request    lolo    /categories    params=${params}    headers=${header}
     Log   ${resp1.text}
     Should Be Equal As Strings    ${resp1.status_code}    200
@@ -401,7 +401,7 @@ Add new bang gia
     ${request_payload}    StringFormat.Format String    {{"PriceBook":{{"Id":0,"Name":"{0}","IsGlobal":true,"IsActive":true,"ForAllUser":true,"ForAllCusGroup":true,"StartDate":"2019-03-12T03:21:44.091Z","EndDate":"2025-03-12T03:21:44.091Z","selectedUser":[],"selectedBranch":[],"selectedCustomerGroup":[],"PriceBookCustomerGroups":[],"PriceBookUsers":[],"PriceBookBranches":[]}}}}    ${input_ten_bangia}
     log    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /pricebook    data=${request_payload}    headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -421,7 +421,7 @@ Add lodate product thr API
     ${payload}    Create Dictionary    ListProducts=${data}     BranchForProductCosts=${branch_pr_cost}
     ${header}    create dictionary     Authorization=${bearertoken}   retailer=${RETAILER_NAME}   branchid=${branch_id}
     Log    ${payload}
-    Create Session    ali    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1    headers=${header}    timeout=${timeout}     max_retries=${max_retries}
+    Create Session    ali    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1    headers=${header}    timeout=${timeout}     max_retries=${max_retries}
     ${resp1}    Post Request    ali    /products/addmany    files=${payload}
     Log    ${resp1}
     Log    ${resp1.request.body}
@@ -446,7 +446,7 @@ Add lodate product incl 1 unit thr API
     ${payload}    Create Dictionary    ListProducts=${data}     BranchForProductCosts=${branch_pr_cost}
     ${header}    create dictionary     Authorization=${bearertoken}   retailer=${RETAILER_NAME}   branchid=${branch_id}
     Log    ${payload}
-    Create Session    ali    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   headers=${header}   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    ali    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   headers=${header}   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}    Post Request    ali    /products/addmany    files=${payload}
     Log    ${resp1}
     Log    ${resp1.request.body}
@@ -454,7 +454,7 @@ Add lodate product incl 1 unit thr API
     Log    ${resp1.status_code}
     Should Be Equal As Strings    ${resp1.status_code}    200
     Log To Console    ${resp1.json()}
-    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_pr}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}   ${masp}
     ${jsonpath_product_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${masp}
     ${get_product_id}    Get data from API    ${endpoint_pr}    ${jsonpath_product_id}
     Return From Keyword    ${get_product_id}
@@ -474,7 +474,7 @@ Add lodate product incl 2 unit thr API
     ${payload}    Create Dictionary    ListProducts=${data}     BranchForProductCosts=${branch_pr_cost}
     Log    ${payload}
     ${header}    create dictionary     Authorization=${bearertoken}   retailer=${RETAILER_NAME}   branchid=${branch_id}
-    Create Session    ali    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    ali    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}    Post Request    ali    /products/addmany    headers=${header}   files=${payload}
     Log    ${resp1}
     Log    ${resp1.request.body}
@@ -492,7 +492,7 @@ Add attribute thr API
     ${request_payload}    StringFormat.Format String    {{"Attribute":{{"Id":0,"Name":"{0}"}}}}    ${input_thuoctinh}
     log    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /attributes    data=${request_payload}    headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -505,7 +505,7 @@ Add shelve thr API
     ${request_payload}    StringFormat.Format String    {{"Shelves":{{"Name":"{0}"}}}}    ${input_vitri}
     log    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /shelves    data=${request_payload}    headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -519,7 +519,7 @@ Add all category into price book thr API
     ${request_payload}    StringFormat.Format String    {{"CategoryId":0,"PriceBookId":{0},"ComparePriceBookName":""}}    ${pricebook_id}
     Log    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    ${endpoint_banggia_add_nhomhang}    data=${request_payload}    headers=${headers}
     Log    ${resp1.request.body}
     Should Be Equal As Strings    ${resp1.status_code}    200
@@ -530,7 +530,7 @@ Reduced price for all product in pricebook thr API
     ${request_payload}    StringFormat.Format String    {{"PriceBookId":{0},"PriceBookName":"","Operator":2,"CalcValue":{1},"CalcValueType":"%","CalcPriceType":"3","CalcPriceTypeName":"Giá chung","Keyword":"","CategoryId":0,"Number":1636}}    ${pricebook_id}    ${giamgia}
     Log    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    ${endpoint_banggia_chinhsua_gia}    data=${request_payload}    headers=${headers}
     Log    ${resp1.request.body}
     Should Be Equal As Strings    ${resp1.status_code}    200
@@ -541,7 +541,7 @@ Tạo bảng giá theo tên chi nhánh qua API
     ${request_payload}    set variable    {"PriceBook":{"Id":0,"Name":"${input_ten_bangia}","IsGlobal":false,"IsActive":true,"ForAllUser":true,"ForAllCusGroup":true,"StartDate":"2022-01-27T02:56:17.097Z","EndDate":"2028-01-27T02:56:17.097Z","price":0,"CommodityDisplayType":1,"discountTypes":{"money":"VND","percent":"%"},"CalcValueType":"%","CalcValue":0,"CalcZone":true,"CalcPriceType":-999999,"oparationTypes":{"plus":"+","sub":"-"},"oparation":"+","TotalPriceBookDetail":0,"UseAutoCreateProducts":false,"UseAutoRound":false,"UseAutoRoundValue":0,"selectedUser":[],"selectedBranch":[${get_branch_id}],"selectedCustomerGroup":[],"defaultCalcPriceType":-999999,"calcActive":1,"PriceBookCustomerGroups":[],"PriceBookUsers":[],"PriceBookBranches":[{"BranchId":${get_branch_id}}]},"IsUpdateProduct":false}
     log    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;      Retailer=${RETAILER_NAME}       BranchId=${BRANCH_ID}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /pricebook    data=${request_payload}    headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -564,7 +564,7 @@ Add new price book and add all category - discount %
 Get ID của bảng giá qua API
     [Arguments]    ${ten_bang_gia}
     ${uri}    set variable    api/pricebook/filter?includeAll=true&Includes=PriceBookBranches&Includes=PriceBookCustomerGroups&Includes=PriceBookUsers&Includes=PriceBookDependency&IncludeSortName=true&%24inlinecount=allpages
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${headers}    create dictionary      retailer=${RETAILER_NAME}        Authorization=${bearertoken}
     ${resp1}=    Get Request    lolo    /${uri}     headers=${headers}
     Log    ${resp1.request.body}
@@ -590,7 +590,7 @@ Add product have genuine guarantees
     ${branch_pr_cost}     Evaluate    (None, '[{${branch_pr_cost}}]')
     ${payload}    Create Dictionary    ListProducts=${data}     BranchForProductCosts=${branch_pr_cost}
     Log    ${payload}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /products/addmany    files=${payload}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -620,7 +620,7 @@ Add service have genuine guarantees
     ${branch_pr_cost}     Evaluate    (None, '[{${branch_pr_cost}}]')
     ${payload}    Create Dictionary    ListProducts=${data}     BranchForProductCosts=${branch_pr_cost}
     Log    ${payload}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /products/addmany    files=${payload}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -646,7 +646,7 @@ Add imei product have guarantees
     ${branch_pr_cost}     Evaluate    (None, '[{${branch_pr_cost}}]')
     ${payload}    Create Dictionary    ListProducts=${data}     BranchForProductCosts=${branch_pr_cost}
     Log    ${payload}
-    Create Session    ali    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    ali    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    ali    /products/addmany    files=${payload}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -676,8 +676,8 @@ Add product incl 2 units have guarantee
     ${branch_pr_cost}     Evaluate    (None, '[{${branch_pr_cost}}]')
     ${payload}    Create Dictionary    ListProducts=${data}     BranchForProductCosts=${branch_pr_cost}
     Log    ${payload}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
-    Create Dictionary    cookies=${resp.cookies}    verify=False    debug=1
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Dictionary    cookies=${resp.cookies}    verify=True    debug=1
     ${resp1}=    Post Request    lolo    /products/addmany    files=${payload}    #headers=${header}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -754,8 +754,8 @@ Add product incl 2 units for allow sale
     ${branch_pr_cost}     Evaluate    (None, '[{${branch_pr_cost}}]')
     ${payload}    Create Dictionary    ListProducts=${data}     BranchForProductCosts=${branch_pr_cost}
     Log    ${payload}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
-    Create Dictionary    cookies=${resp.cookies}    verify=False    debug=1
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Dictionary    cookies=${resp.cookies}    verify=True    debug=1
     ${resp1}=    Post Request    lolo    /products/addmany    files=${payload}    #headers=${header}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -768,7 +768,7 @@ Add new trade mark thr API
     ${request_payload}    StringFormat.Format String     {{"TradeMark":{{"Name":"{0}"}}}}       ${input_thuonghieu}
     log    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /trademark    data=${request_payload}    headers=${headers}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -789,7 +789,7 @@ Add product have min quantity and max quantity thr API
     ${branch_pr_cost}     Evaluate    (None, '[{${branch_pr_cost}}]')
     ${payload}    Create Dictionary    ListProducts=${data}     BranchForProductCosts=${branch_pr_cost}
     Log    ${payload}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /products/addmany    files=${payload}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -811,7 +811,7 @@ Add medicine thr API
     ${data}    Evaluate    (None, '[{${format_data}}]')
     ${payload}    Create Dictionary    ListProducts=${data}
     Log    ${payload}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /products/addmany    files=${payload}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -831,7 +831,7 @@ Add product manufacturing
     ${data}    Evaluate    (None, '[{${format_data}}]')
     ${payload}    Create Dictionary    ListProducts=${data}
     Log    ${payload}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /products/addmany    files=${payload}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -851,7 +851,7 @@ Add product have point thr API
     ${branch_pr_cost}     Evaluate    (None, '[{${branch_pr_cost}}]')
     ${payload}    Create Dictionary    ListProducts=${data}     BranchForProductCosts=${branch_pr_cost}
     Log    ${payload}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /products/addmany    files=${payload}
     Log    ${resp1.request.body}
     Log    ${resp1.json()}
@@ -874,7 +874,7 @@ Add category into price book thr API
     ${request_payload}    StringFormat.Format String  {{"CategoryId":{0},"PricebookIds":[{1}]}}    ${cat_id}    ${pricebook_id}
     Log    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /pricebook/addItemsIntoPricebookDetails?kvuniqueparam=2020    data=${request_payload}    headers=${headers}
     Log    ${resp1.request.body}
     Should Be Equal As Strings    ${resp1.status_code}    200

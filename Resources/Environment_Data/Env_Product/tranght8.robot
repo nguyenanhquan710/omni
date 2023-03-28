@@ -10,14 +10,6 @@ ${max_retries}              3
 ${account}                  admin
 ${password}                 1
 
-#Shopee Shop
-#${ban_hang_shopee}          https://banhang.test-stable.shopee.vn/
-#${shopee_shop}              Platform SANDBOX 3218 240f8e7da4611a92a8f6
-#${shopee_api_endpoint}      https://partner.test-stable.shopeemobile.com
-#${shopee_api_partner_id}    1004710
-#${shopee_api_secret_key}    c57f4ad73458d5b0ecf006c1847ecb714e4faf45c308602031f430e801c70e09
-#${shopee_api_shop_id}       2962
-#${shopee_webhook_url}       https://kvpos.com:53922
 ${shopee_auth_id}           829
 
 ${ban_hang_shopee}          https://banhang.shopee.vn/
@@ -46,19 +38,19 @@ ${tiki_auth_id}             828
 ${tiki_api_shop_id}         110571
 #Sendo Shop
 ${sendo_api_endpoint}       https://open.sendo.vn
-${sendo_shop_key}           4fae271f909940dcb81c570cdbc34f56
+${sendo_shop_key}           c052fa45895a468693f90f79cbd3f80e
 ${sendo_secret_key}         1d16c82e0ad94938ba5f31d2c49ae051
 ${sendo_shop}               KiotvietTest
 ${sendo_auth_id}            923
 ${sendo_api_shop_id}        852139
 
 #Tiktok Shop
-${tiktok_shop}              An95 Store
+${tiktok_shop}              TestBigSeller02
 ${tiktok_auth_id}           831
 ${tiktok_app_key}           4i6kpg
 ${tiktok_app_secret}        491abd465c7fcbd353af8e077a5810db764662fd
 ${tiktok_bearer_token}      ROW_5zLfPAAAAAD-FkkvC3Jr9hXMshgcbe_I-IRAl5Ycw6BH-rFKn_dTHWGPWi6iIVRHI08SzD_PwbRrLdk8LAvgE1CaBBCWWMiH5zKCrxzbm2RLbLCfc-bOWA
-${tiktok_api_shop_id}       7494627850020292845
+${tiktok_api_shop_id}       7494530586889194270
 
 #Tool
 ${endpoint_shopee_tool}         https://shopee-tool-dev.kiotonline.shop
@@ -74,6 +66,7 @@ ${endpoint_tiki_pos_tool}       https://tiki-tool-dev.kiotonline.shop
 ${XTEAM_TOOL_URL}           https://kol-xteam-internal-tools-dev.kiotonline.shop
 ${API_URL}                  https://api-dev.kiotonline.shop/api
 ${CHANNEL_API}              https://omni-channel-api-dev.kiotonline.shop
+${CHANNEL_API_v2}           https://omni-channel-api-dev.kiotonline.shop
 ${BRANCH_ID}                3216
 ${LATESTBRANCH}             LatestBranch_384313_140323
 ${URL}                      https://api-dev.kiotonline.shop

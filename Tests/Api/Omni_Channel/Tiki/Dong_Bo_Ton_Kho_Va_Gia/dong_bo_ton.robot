@@ -86,14 +86,15 @@ ${ma_sp_kv}                 AUTOinventoryCaseTiki
     ...                 2: Liên kết hàng hóa với hàng trùng mã trên sàn             3: Kiểm tra đồng bộ tồn kho hàng hóa
     ...                 -không đồng bộ tồn kho lên sàn với hàng dịch vụ             -Không có lịch sử thao tác đồng bộ
     [Tags]     KOL-10288    tiki         system    live    dev   api    inventory
-    Kiểm tra chưa có liên kết hh đối với sp trên sàn                            MATCAMBIEN
-    Kiểm tra HH dịch vụ đã được tạo                                             MATCAMBIEN         Tiki đồng bộ tồn kho với hàng dịch vụ 10288
+    Kiểm tra chưa có liên kết hh đối với sp trên sàn                            mp00938
+    Kiểm tra số lượng hàng trước đồng bộ                                        mp00938      0
+    Kiểm tra HH dịch vụ đã được tạo                                             mp00938         Tiki đồng bộ tồn kho với hàng dịch vụ 10288
     Lấy thông tin cấu hình thiết lập                                            tiki
     Tùy chỉnh đồng bộ mapping hàng hóa                                          tiki              auto_mapping_product=${True}
-    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết              MATCAMBIEN                 MATCAMBIEN
+    Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết              mp00938                 mp00938
     Kiểm tra Lịch sử đồng bộ                                                    Đồng bộ thông tin giá bán hàng hóa: Tiki shop: ${tiki_shop}
     ...                                                                         Bảng giá bán - MATCAMBIEN thành công: Giá bán: 100,000
-    Kiểm tra không đồng bộ tồn KV lên sàn                                       MATCAMBIEN       MATCAMBIEN
+    Kiểm tra không đồng bộ tồn KV lên sàn                                       mp00938       mp00938
 
 [Tiki] Kiểm tra đồng bộ tồn kho với hàng Combo
     [Documentation]     1: 1: Hàng hóa mã A1 là hàng combo trên KV
@@ -101,6 +102,7 @@ ${ma_sp_kv}                 AUTOinventoryCaseTiki
     ...                 -không đồng bộ tồn kho lên sàn với hàng combo            -Không có lịch sử thao tác đồng bộ
     [Tags]     KOL-10287    tiki         system    live    dev   api    inventory
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                        667567
+    Kiểm tra số lượng hàng trước đồng bộ                                    667567     0
     Kiểm tra hàng hóa KV đã được tạo                                        TP01macombo10287                hàng thành phần 01 combo10287
     Kiểm tra hàng hóa KV đã được tạo                                        TP02macombo10287                hàng thành phần 02 combo10287
     Lấy thông tin cấu hình thiết lập                                        tiki
@@ -136,6 +138,14 @@ ${ma_sp_kv}                 AUTOinventoryCaseTiki
     Kiểm tra đồng bộ giá trên Tiki thông qua API        ${id_sp_tiki}       ${gia_moi}
 
 *** Keywords ***
+Kiểm tra số lượng hàng trước đồng bộ
+    [Arguments]     ${sku_sp_san}     ${unexpect_inven}
+    ${resp}    API GET thông tin hàng hóa trên sàn Tiki    ${tiki_shop}    ${sku_sp_san}
+    ${item_id}    get value from json     ${resp.json()}     $.Data..ItemId
+    ${response}     Get item information via tiki api           ${item_id}[0]
+    ${ton}   set variable    ${response.json()['inventory']['warehouse_stocks'][0]['quantity_available']}
+    should not be equal as strings      ${ton}     ${unexpect_inven}
+
 Kiểm tra hàng hóa đã tự động mapping qua API
     [Arguments]    ${sku_sp_san}     ${ma_hh_kv}
     wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra hàng hóa đã mapping    ${sku_sp_san}    ${ma_hh_kv}
@@ -212,22 +222,19 @@ Kiểm tra nội dung đồng bộ trên lịch sử thao tác
 
 Kiểm tra hàng combo đã được tạo
     [Arguments]     ${ma_hh_combo}    ${ten_hh_combo}     ${ma_hh_combo1}    ${ma_hh_combo2}    ${nhom_hh}=auto_test
-    ${get_pr_id_1}    Get product ID    ${ma_hh_combo}
+    ${get_pr_id_1}    Get product ID    ${ten_hh_combo}
     run keyword if    '${get_pr_id_1}'=='0'    Add combo    ${ma_hh_combo}     ${ten_hh_combo}    ${nhom_hh}    100000    ${ma_hh_combo1}    50    ${ma_hh_combo2}    30
 
 Kiểm tra không đồng bộ tồn KV lên sàn
     [Documentation]     thời gian kiểm tra khoảng 75s
     [Arguments]         ${ma_hh_kv}      ${sku_sp_san}    ${branch_name}=default
-    ${inven_0}    Lấy thông tin tồn kho của sp trên sàn Tiki     ${sku_sp_san}
-    FOR    ${i}    IN RANGE     ${retry}
-        ${ton_sp_san}     Lấy thông tin tồn kho của sp trên sàn Tiki     ${sku_sp_san}
-        Lấy thông tin tồn kho hh KV    ${ma_hh_kv}    ${branch_name}
-        ${check}    run keyword and return status    should not be equal as strings     ${ton_kho}    ${ton_sp_san}
-        run keyword if     '${check}'=='False'    fail    vẫn đồng bộ tồn lên sàn ${ton_kho}=${ton_sp_san}
-        run keyword if     '${check}'=='True'       Sleep    ${retry_interval}
-        should be equal as strings      ${inven_0}    ${ton_sp_san}
-        exit for loop if      '${i}'=='3'
-    END
+    ${ton_sp_san_truoc}    Lấy thông tin tồn kho của sp trên sàn Tiki     ${sku_sp_san}
+    sleep    1m
+    ${ton_sp_san_sau}     Lấy thông tin tồn kho của sp trên sàn Tiki     ${sku_sp_san}
+    Lấy thông tin tồn kho hh KV    ${ma_hh_kv}    ${branch_name}
+    ${check}    run keyword and return status    should not be equal as strings     ${ton_kho}    ${ton_sp_san_sau}
+    run keyword if     '${check}'=='False'    fail    vẫn đồng bộ tồn lên sàn ${ton_kho}=${ton_sp_san_sau}
+    should be equal as strings      ${ton_sp_san_truoc}    ${ton_sp_san_sau}
 
 Kiểm tra HH dịch vụ đã được tạo
     [Arguments]     ${ma_hh_service}    ${ten_hh_service}         ${nhom_hh}=auto_test
@@ -287,6 +294,7 @@ Kiểm tra đồng bộ tồn kho trên tiki theo công thức tồn kho trừ �
 
 Kiểm tra đồng bộ tồn kho trên tiki theo công thức
    ${ton_tru_dat}   evaluate  ${ton_kho}-${KH_dat}
+   ${ton_tru_dat}   set variable if    ${ton_tru_dat}<0     0   ${ton_tru_dat}
    ${item_id}  Get item id in Tiki by product code thr API     ${tiki_shop}   ${ma_sp_kv}
    ${response}     Get item information via tiki api           ${item_id}
    log     ${response.json()['inventory']['warehouse_stocks'][0]['quantity_available']}

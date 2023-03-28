@@ -39,7 +39,7 @@ API tạo đơn đặt hàng tại màn hình bán hàng live
     ${data}    set variable     {"Order":{"BranchId":${BRANCH_ID},"RetailerId":${RETAILER_ID},"SoldById":${get_id_nguoiban},"SoldBy":{"CreatedBy":0,"CreatedDate":"2021-10-14T10:48:47.010Z","Email":"","GivenName":"admin","Id":${get_id_nguoiban},"IsActive":true,"IsAdmin":true,"MobilePhone":"","Type":0,"UserName":"admin","isDeleted":false},"SaleChannelId":0,"SaleChannel":null,"Seller":{"CreatedBy":0,"CreatedDate":"2021-10-14T10:48:47.010Z","Email":"","GivenName":"","Id":${get_id_nguoiban},"IsActive":true,"IsAdmin":true,"MobilePhone":"","Type":0,"UserName":"admin","isDeleted":false},"Code":"Đặt hàng 1","OrderDetails":[{"BasePrice":${get_gia_ban},"IsBatchExpireControl":false,"IsLotSerialControl":false,"IsRewardPoint":false,"Note":"","Price":${get_gia_ban},"ProductCode":"${ma_hh_kv}","ProductId":${get_id_sp},"ProductName":"${ten_hh_kv}","Quantity":${so_luong},"Uuid":"${Uuid_code}","OriginPrice":${get_gia_ban},"ProductBatchExpireId":null,"Formulas":null}],"InvoiceOrderSurcharges":[{"Code":"${ma_kh}","Name":"${ten_kh}","Price":50000,"RetailerId":${RETAILER_ID},"SurValue":50000,"SurchargeId":302486,"UsageFlag":true,"Value":50000,"isAuto":true}],"Payments":[],"UsingCod":0,"Status":1,"Total":${tong_tien},"Extra":"{\\"Amount\\":0,\\"Method\\":{\\"Id\\":\\"Cash\\",\\"Label\\":\\"Tiền mặt\\"},\\"ResetPromotion\\":false}","Surcharge":50000,"Type":2,"Uuid":"${Uuid_code}","addToAccount":"0","PayingAmount":0,"TotalBeforeDiscount":${tong_tien},"ProductDiscount":0,"CreatedBy":${get_id_nguoiban},"InvoiceWarranties":[]}}
     log    ${data}
     ${header}    Create Dictionary    Authorization=${bearertoken}     retailer=${RETAILER_NAME}   branchid=${BRANCH_ID}    Content-Type=application/json
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   headers=${header}   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   headers=${header}   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    Post Request    lolo    /orders   data=${data}
     Log    ${resp1.request.body}
     Log    ${resp1.text}
@@ -147,7 +147,7 @@ Add new invoice with imei product
     ${get_id_nguoitao}    Get RetailerID
     ${get_id_nguoiban}    Get User ID
     ${get_id_kh}    Get customer id thr API    ${input_ma_kh}
-    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}   ${BRANCH_ID}    ${input_mahang}
     ${get_resp_danhmuc_hh}    Get Request and return body    ${endpoint_danhmuc_hh_co_dvt}
     ${get_ton}    ${get_gia_ban}    Get Onhand and Baseprice frm API    ${input_mahang}
     ${get_id_sp}    Get product id thr API    ${input_mahang}
@@ -476,7 +476,7 @@ Add new invoice incase newprice with multi product - multi surcharge - get invoi
 Post request to create invoice
     [Arguments]    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=aplication/json    Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
-    Create Session    kiotvietapi    ${SALE_API_URL}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    kiotvietapi    ${SALE_API_URL}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    kiotvietapi    /invoices/save    data=${request_payload}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -487,7 +487,7 @@ Post request to create invoice
 Post request to create invoice and get resp
     [Arguments]    ${request_payload}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=UTF-8    Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    Zone=${env}
-    Create Session    kiotvietapi    ${SALE_API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    kiotvietapi    ${SALE_API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    kiotvietapi    /invoices/save    data=${request_payload}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}

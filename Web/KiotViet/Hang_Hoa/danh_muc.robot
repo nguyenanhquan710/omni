@@ -238,10 +238,11 @@ Click thao tác
 
 Chọn chức năng trên thao tác
     [Arguments]      ${ten_thao_tac}
-    ${list_select_thao_tac_n}    replace string using regexp     ${list_select_thao_tac}    {}     ${ten_thao_tac}
-    wait element and click      ${list_select_thao_tac_n}
+    wait element and click              //a[contains(text(),'Xuất file mẫu sàn TMĐT')]
+    wait element and click              //aside//label[text()='${ten_thao_tac}']
 
 Click xác nhận xuất file
+    sleep   5s
     wait element and click       ${button_xac_nhan_xuat_file}
 
 Chọn tên shop shopee để xuất file
@@ -263,8 +264,9 @@ Chọn bảng giá để xuất file
     wait until element is not visible     ${button_xac_nhan_bang_gia}
 
 Popup Xử lý thiết lập, Import, xuất file, thanh toán
-    wait until element is not visible      ${loading_import_export}
+    wait until element is not visible      ${loading_import_export}     30s
     ${text}     get text    ${content_import_export}
+#    wait element and click    ${button_tai_xuong}
     [Return]    ${text}
 
 Click đóng popup xuất file hàng hoá mẫu Shopee
@@ -382,3 +384,4 @@ ${button_select_bang_gia_xuat_file_mau}     //label[.='Bảng giá']/following-s
 ${input_tim_kiem_bang_gia_xuat_file}        //div[@class="k-animation-container"]//input
 ${button_xac_nhan_xuat_file}            //a[.="Xác nhận"]
 ${option_mau_file_shopee}               //label[text()='Mẫu file Shopee']
+${button_tai_xuong}                     //a[text()='Nhấn vào đây để tải xuống']

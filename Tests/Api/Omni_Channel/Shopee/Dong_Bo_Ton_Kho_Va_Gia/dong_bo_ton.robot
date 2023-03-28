@@ -116,6 +116,7 @@ ${id_bang_gia_chung}            0
     [Documentation]    1: Hàng hóa mã A1 là hàng combo trên KV       2: Liên kết hàng hóa với hàng trùng mã trên sàn        3: Kiểm tra đồng bộ tồn kho hàng hóa
     ...         EXPECT:    -không đồng bộ tồn kho lên sàn với hàng combo-Không có lịch sử thao tác đồng bộ
     ...         NOTE: Hàng combo không có tồn
+    Kiểm tra số lượng hàng trước đồng bộ                                    ${SKU_ma_hh_san_KV}     0
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                        ${SKU_ma_hh_san_KV}
     Kiểm tra hàng hóa KV đã được tạo                                        TP01macombo10176        hàng thành phần 01 ${SKU_ma_hh_san_KV}      ton=88
     Kiểm tra hàng hóa KV đã được tạo                                        TP02macombo10176        hàng thành phần 02 ${SKU_ma_hh_san_KV}      ton=98
@@ -132,6 +133,7 @@ ${id_bang_gia_chung}            0
     [Tags]     KOL-10177   shopee    system    live   dev     api    inventory
     Tạo biến hàng hóa sàn và KV                                         10177SHOPEEaddService        10177SHOPEEaddService     shopee đồng bộ tồn kho với hàng dịch vụ 10177
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                        ${sku_hh_san}     #${sku_hh_san}    ${ma_hh_KV}    ${ten_hh_KV}
+    Kiểm tra số lượng hàng trước đồng bộ                                    ${sku_hh_san}     0
     Kiểm tra HH dịch vụ đã được tạo                                         ${ma_hh_KV}     shopee đồng bộ tồn kho với hàng dịch vụ 10177
     Lấy thông tin cấu hình thiết lập                                        shopee
     Tùy chỉnh đồng bộ mapping hàng hóa                                      Shopee              auto_mapping_product=${True}
@@ -207,6 +209,13 @@ ${id_bang_gia_chung}            0
     Kiểm tra không đồng bộ tồn KV lên sàn                   ${ma_hh_KV}             ${sku_hh_san}    branch_name=Chi nhánh A
     Kiểm tra đồng bộ giá trên Shopee thông qua API                                  ${sku_hh_san}       ${gia_moi}
 *** Keywords ***
+Kiểm tra số lượng hàng trước đồng bộ
+    [Arguments]     ${sku_sp_san}     ${unexpect_inven}
+    ${get_map_id}   ${get_item_id}   ${get_parent_item_id}     Get map id, item id, parent item id in Shopee by item sku thr API     ${shopee_shop}    ${sku_sp_san}
+    ${response}     Get item information via shopee api     ${get_item_id}
+    ${ton}    set variable    ${response.json()['response']['item_list'][0]['stock_info_v2']['summary_info']['total_available_stock']}
+    should not be equal as strings      ${ton}     ${unexpect_inven}
+
 Kiểm tra hàng hóa đã tự động mapping qua API
     [Arguments]    ${sku_sp_san}     ${ma_hh_kv}
     wait until keyword succeeds    ${retry}x     ${retry_interval}    Kiểm tra hàng hóa đã mapping    ${sku_sp_san}    ${ma_hh_kv}
@@ -293,7 +302,7 @@ Kiểm tra hàng hóa đã mapping qua API
 
 Kiểm tra hàng combo đã được tạo
     [Arguments]     ${ma_hh_combo}    ${ten_hh_combo}     ${ma_hh_combo1}    ${ma_hh_combo2}    ${nhom_hh}=auto_test
-    ${get_pr_id_1}    Get product ID    ${ma_hh_combo}
+    ${get_pr_id_1}    Get product ID    ${ten_hh_combo}
     run keyword if    '${get_pr_id_1}'=='0'    Add combo    ${ma_hh_combo}     ${ten_hh_combo}    ${nhom_hh}    100000    ${ma_hh_combo1}    50    ${ma_hh_combo2}    30
 
 Kiểm tra không đồng bộ tồn KV lên sàn
@@ -321,6 +330,7 @@ Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết
     [Arguments]    ${sku_sp_san}    ${ma_hh_KV}
     ${resp}    API GET thông tin hàng hóa trên sàn Shopee           ${shopee_shop}        ${sku_sp_san}
     ${check}    run keyword and return status      should contain              ${resp.text}         KvProductSku":"${ma_hh_kv}"
+    run keyword if     	'${check}' == 'False'     run keyword and ignore error     Xóa mapping HH Shopee bằng sản phẩm trên sàn      ${shopee_shop}    ${sku_sp_san}
     run keyword if     	'${check}' == 'False'     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee      ${sku_sp_san}    ${ma_hh_KV}
 
 Kiểm tra lịch sử thao tác đã đồng bộ tồn

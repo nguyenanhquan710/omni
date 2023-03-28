@@ -7,9 +7,9 @@ Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Suite Setup           Login qua API
 *** Variables ***
 ${id_bang_gia_chung}            0
-${ma_sp_kv}           AUTOinventoryCaseTIKTOK
-${ten_sp_kv}          AUTOinventoryCaseTIKTOK
-${ma_Sku_sp_san}      AUTOinventoryCase
+${ma_sp_kv}           AUTOpriceCaseTIKTOK
+${ten_sp_kv}          AUTOpriceCaseTIKTOK
+${ma_Sku_sp_san}      AUTOpriceCase
 
 *** Test Cases ***
 [Tiktok] Kiểm tra đồng bộ giá bán khi liên kết hàng hóa
@@ -37,9 +37,9 @@ ${ma_Sku_sp_san}      AUTOinventoryCase
     Kiểm tra bảng giá đã được tạo             AutoPricebook
     Lấy id bảng giá                           AutoPricebook
     Lấy id hàng hóa trên KV                   ${ma_sp_kv}
-    Thêm mới hàng hóa vào bảng giá qua API    ${pricebook_id}      ${id_sp_KV}
+    Thêm mới hàng hóa vào bảng giá qua API    ${pricebook_id}      ${id_sp_KV}        ${ma_sp_kv}
     Thay đổi giá bán theo VND trong bảng giá qua API               AutoPricebook       20000         ${pricebook_id}
-    Get thông tin bảng giá qua API            ${pricebook_id}      ${ma_sp_kv}
+    Get giá hàng hóa trong bảng giá qua API                        ${pricebook_id}      ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập          tiktok
     Bật đồng bộ giá                           tiktok               ${pricebook_id}
     Kiểm tra đồng bộ giá trên tiktok thông qua API                 ${tiktok_shop}       ${gia_moi}    ${ma_Sku_sp_san}
@@ -56,11 +56,11 @@ ${ma_Sku_sp_san}      AUTOinventoryCase
      Kiểm tra bảng giá đã được tạo             AutoPricebook
      Lấy id bảng giá                           AutoPricebook
      Lấy id hàng hóa trên KV                   ${ma_sp_kv}
-     Thêm mới hàng hóa vào bảng giá qua API    ${pricebook_id}      ${id_sp_KV}
+     Thêm mới hàng hóa vào bảng giá qua API    ${pricebook_id}      ${id_sp_KV}        ${ma_sp_kv}
      Lấy thông tin cấu hình thiết lập          tiktok
      Bật đồng bộ giá                           tiktok               ${pricebook_id}
      Thay đổi giá bán theo VND trong bảng giá qua API               AutoPricebook        10000         ${pricebook_id}
-     Get thông tin bảng giá qua API            ${pricebook_id}      ${ma_sp_kv}
+     Get giá hàng hóa trong bảng giá qua API                        ${pricebook_id}      ${ma_sp_kv}
      Kiểm tra đồng bộ giá trên tiktok thông qua API                 ${tiktok_shop}       ${gia_moi}    ${ma_Sku_sp_san}
      [Teardown]    Bật đồng bộ giá      tiktok     bang_gia=0
 
@@ -75,7 +75,7 @@ ${ma_Sku_sp_san}      AUTOinventoryCase
     Kiểm tra bảng giá đã được tạo             AutoPricebook
     Lấy id bảng giá                           AutoPricebook
     Lấy id hàng hóa trên KV                   ${ma_sp_kv}
-    Thêm mới hàng hóa vào bảng giá qua API    ${pricebook_id}      ${id_sp_KV}
+    Thêm mới hàng hóa vào bảng giá qua API    ${pricebook_id}      ${id_sp_KV}      ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập          tiktok
     Tắt đồng bộ giá                           tiktok
     Lấy giá hàng hóa trên sàn                 ${tiktok_shop}       ${ma_Sku_sp_san}
@@ -97,9 +97,9 @@ ${ma_Sku_sp_san}      AUTOinventoryCase
     Lấy id hàng hóa trên KV                   ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập          tiktok
     Bật đồng bộ giá                           tiktok               ${pricebook_id}
-    Thêm mới hàng hóa vào bảng giá qua API    ${pricebook_id}      ${id_sp_KV}
-    Get thông tin bảng giá qua API            ${pricebook_id}      ${ma_sp_kv}
-    Kiểm tra đồng bộ giá trên tiktok thông qua API                 ${tiktok_shop}       ${gia_moi}    ${ma_Sku_sp_san}
+    Thêm mới hàng hóa vào bảng giá qua API    ${pricebook_id}      ${id_sp_KV}         ${ma_sp_kv}
+    Get giá hàng hóa trong bảng giá qua API                        ${pricebook_id}     ${ma_sp_kv}
+    Kiểm tra đồng bộ giá trên tiktok thông qua API                 ${tiktok_shop}      ${gia_moi}    ${ma_Sku_sp_san}
     Ngừng hoạt động bảng giá                  AutoPricebook
     Lấy giá hàng hóa trên sàn                 ${tiktok_shop}       ${ma_Sku_sp_san}
     Cập nhật giá hàng hóa API                 ${ma_sp_kv}        pro      50000
@@ -119,7 +119,7 @@ ${ma_Sku_sp_san}      AUTOinventoryCase
     Kiểm tra bảng giá đã được tạo             tiktok
     Lấy id bảng giá                           tiktok
     Lấy id hàng hóa trên KV                   ${ma_sp_kv}
-    Thêm mới hàng hóa vào bảng giá qua API    ${pricebook_id}      ${id_sp_KV}
+    Thêm mới hàng hóa vào bảng giá qua API    ${pricebook_id}      ${id_sp_KV}        ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập          tiktok
     Bật đồng bộ giá                           tiktok               ${pricebook_id}
     Xóa bảng giá qua API                      tiktok

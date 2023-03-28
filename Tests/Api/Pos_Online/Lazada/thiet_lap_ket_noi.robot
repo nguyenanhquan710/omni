@@ -31,7 +31,7 @@ ${ten_hh_lodate_1}          tên 14714posollazada check đơn lỗi lô date
     Bật/Tắt đồng bộ đơn hàng                                lazada
     Kiểm tra hàng hóa KV đã được tạo                        ${ma_hh_kv_1}                ${ten_hh_kv_1}
     Lấy thông tin hàng hóa sàn Lazada                       ${sku_sp_lazada_1}
-    Hủy kết nối giữa hh sàn và Kv nếu có                    ${sku_sp_lazada_1}
+    Hủy kết nối giữa hh sàn Lazada và Kv nếu có                    ${sku_sp_lazada_1}
     Tạo đơn đặt hàng sàn Lazada                             ${list_sku_san_pham}          pending
     Kiểm tra danh sách đơn hàng lỗi                             DHLZD_${ma_dh}
     ...     Hàng hóa  (${sku_sp_lazada_1}) chưa liên kết với hàng hóa nào trên KiotViet
@@ -48,7 +48,7 @@ ${ten_hh_lodate_1}          tên 14714posollazada check đơn lỗi lô date
     Tùy chọn cho phép đặt hàng khi hết tồn kho              ${False}
     Kiểm tra hàng hóa KV đã được tạo                        POShhkoTON14607     hh tạo đơn hàng khi không đủ tồn pos-api SÀN LAZADA
     update product thr api                                  pro     POShhkoTON14607    none     none      0
-    Hủy kết nối giữa hh sàn và Kv nếu có                    ${sku_sp_lazada_1}
+    Hủy kết nối giữa hh sàn Lazada và Kv nếu có                    ${sku_sp_lazada_1}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada                ${sku_sp_lazada_1}     POShhkoTON14607
     Tạo đơn đặt hàng sàn Lazada                             ${list_sku_san_pham}          pending
     Kiểm tra danh sách đơn hàng lỗi                         DHLZD_${ma_dh}
@@ -62,7 +62,7 @@ ${ten_hh_lodate_1}          tên 14714posollazada check đơn lỗi lô date
     Lấy thông tin cấu hình thiết lập                        lazada
     Bật/Tắt đồng bộ đơn hàng                                lazada
     Lấy thông tin hàng hóa sàn Lazada                       ${sku_sp_lazada_1}
-    Hủy kết nối giữa hh sàn và Kv nếu có                    ${sku_sp_lazada_1}
+    Hủy kết nối giữa hh sàn Lazada và Kv nếu có                    ${sku_sp_lazada_1}
     Tạo đơn đặt hàng sàn Lazada                            ${list_sku_san_pham}          pending
     Kiểm tra danh sách đơn hàng lỗi                         DHLZD_${ma_dh}
     ...     Hàng hóa  (${sku_sp_lazada_1}) chưa liên kết với hàng hóa nào trên KiotViet;
@@ -75,7 +75,7 @@ ${ten_hh_lodate_1}          tên 14714posollazada check đơn lỗi lô date
     Lấy thông tin cấu hình thiết lập                        lazada
     # Tắt tự động chọn lodate khi tạo hóa đơn đối với hàng lodate    auto_sync_batch_expire=${False}
     Bật/Tắt đồng bộ đơn hàng                                lazada       auto_sync_batch_expire=${False}
-    Hủy kết nối giữa hh sàn và Kv nếu có                    ${sku_sp_lazada_1}
+    Hủy kết nối giữa hh sàn Lazada và Kv nếu có                    ${sku_sp_lazada_1}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada                ${sku_sp_lazada_1}     ${ma_hh_lodate_1}
     Tạo đơn đặt hàng sàn Lazada                             ${list_sku_san_pham}          pending
 #    Chờ đến khi đơn hàng tạo thành công                     ${ma_dh}
@@ -90,7 +90,7 @@ ${ten_hh_lodate_1}          tên 14714posollazada check đơn lỗi lô date
     Lấy thông tin cấu hình thiết lập                        lazada
     # Tắt tự động chọn lodate khi tạo hóa đơn đối với hàng lodate    auto_sync_batch_expire=${False}
     Bật/Tắt đồng bộ đơn hàng                                lazada       auto_sync_batch_expire=${False}
-    Hủy kết nối giữa hh sàn và Kv nếu có                    ${sku_sp_lazada_1}
+    Hủy kết nối giữa hh sàn Lazada và Kv nếu có                    ${sku_sp_lazada_1}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada                ${sku_sp_lazada_1}     ${ma_hh_imei_1}
     Tạo đơn đặt hàng sàn Lazada                             ${list_sku_san_pham}          pending
 #    Chờ đến khi đơn hàng tạo thành công                     ${ma_dh}
@@ -107,7 +107,7 @@ ${ten_hh_lodate_1}          tên 14714posollazada check đơn lỗi lô date
     Tùy chọn cho phép đặt hàng khi hết tồn kho              AllowOrderWhenOutStock=${True}     AllowSellWhenOrderOutStock=${False}
     Kiểm tra hàng hóa KV đã được tạo                        14716NOstock      hh 14716NOstock không đủ tồn pos-api 1 lzd
     update product thr api                                  pro     14716NOstock    none     none      10
-    Hủy kết nối giữa hh sàn và Kv nếu có                    ${sku_sp_lazada_1}
+    Hủy kết nối giữa hh sàn Lazada và Kv nếu có                    ${sku_sp_lazada_1}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada                    ${sku_sp_lazada_1}     14716NOstock
     Tạo đơn đặt hàng sàn Lazada                             ${list_sku_san_pham}          pending
     Chờ đến khi đơn hàng tạo thành công                     DHLZD_${ma_dh}
@@ -126,11 +126,11 @@ ${ten_hh_lodate_1}          tên 14714posollazada check đơn lỗi lô date
     [Tags]    KOL-14717    pos-api    system     dev       lazada    config
     Lấy thông tin hàng hóa sàn Lazada                       ${sku_sp_lazada_1}
     Kiểm tra hàng hóa KV đã được tạo                        ${ma_hh_kv_1}                ${ten_hh_kv_1}
-    Hủy kết nối giữa hh sàn và Kv nếu có                    ${sku_sp_lazada_1}
+    Hủy kết nối giữa hh sàn Lazada và Kv nếu có                    ${sku_sp_lazada_1}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada                            ${sku_sp_lazada_1}     ${ma_hh_kv_1}
     Tạo đơn đặt hàng sàn Lazada                             ${list_sku_san_pham}          pending
     Chờ đến khi đơn hàng tạo thành công                     DHLZD_${ma_dh}
-    Hủy kết nối giữa hh sàn và Kv nếu có                    ${sku_sp_lazada_1}
+    Hủy kết nối giữa hh sàn Lazada và Kv nếu có                    ${sku_sp_lazada_1}
     Chuyển Trạng thái đơn hàng Lazada                       ${ma_dh}     ready_to_ship
     Kiểm tra danh sách hóa đơn lỗi                          ${ma_dh}
     ...      Hàng hóa  (${sku_sp_lazada_1}) chưa liên kết với hàng hóa nào trên KiotViet
@@ -141,10 +141,16 @@ ${ten_hh_lodate_1}          tên 14714posollazada check đơn lỗi lô date
 [Lazada] Kiểm tra xóa hóa đơn lỗi
     [Tags]    KOL-14718    pos-api    system     dev       lazada    config
     Kiểm tra hàng hóa imei KV đã được tạo                   ${ma_hh_imei_1}     ${ten_hh_imei_1}
-    Hủy kết nối giữa hh sàn và Kv nếu có                    ${sku_sp_lazada_1}
+    Hủy kết nối giữa hh sàn Lazada và Kv nếu có                    ${sku_sp_lazada_1}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada                    ${sku_sp_lazada_1}     ${ma_hh_imei_1}
     Tạo đơn đặt hàng sàn Lazada                             ${list_sku_san_pham}         pending
     Chuyển Trạng thái đơn hàng Lazada                       ${ma_dh}            ready_to_ship
     Kiểm tra danh sách hóa đơn lỗi                          ${ma_dh}     ${ma_hh_imei_1}: chưa được chọn Serial/IMEI để tạo hóa đơn;
     Xóa hóa đơn ra khỏi Danh sách hóa đơn lỗi               ${ma_dh}
     Kiểm tra hóa đơn không nằm trong danh sách lỗi          ${ma_dh}
+
+Xóa danh sách hàng hóa liên kết kv
+    [Tags]    prepare
+    Lấy thông tin cấu hình thiết lập                        lazada
+    Tùy chỉnh đồng bộ mapping hàng hóa                      lazada              auto_mapping_product=${True}
+    Xóa hàng hóa đã liên kết trên kv

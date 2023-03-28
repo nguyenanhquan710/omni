@@ -41,24 +41,25 @@ ${tiki_api_shop_id}         110571
 
 #Sendo Shop
 ${sendo_api_endpoint}       https://open.sendo.vn
-${sendo_shop_key}           4fae271f909940dcb81c570cdbc34f56
+${sendo_shop_key}           c052fa45895a468693f90f79cbd3f80e
 ${sendo_secret_key}         1d16c82e0ad94938ba5f31d2c49ae051
 ${sendo_shop}               KiotvietTest
 ${sendo_auth_id}            923
 ${sendo_api_shop_id}        852139
 
 #Tiktok Shop
-${tiktok_shop}              An95 Store
+${tiktok_shop}              TestBigSeller02
 ${tiktok_auth_id}           831
 ${tiktok_app_key}           4i6kpg
 ${tiktok_app_secret}        491abd465c7fcbd353af8e077a5810db764662fd
 ${tiktok_bearer_token}      ROW_g-hk6AAAAABStHkgIse9WUFEUs1cF4T71IXrTY11jqU1DifkfgxnG7miGrcnBacaY1n9gFWYVn7Ofde_f-kHJnPhLol5ushn
-${tiktok_api_shop_id}       7494627850020292845
+${tiktok_api_shop_id}       7494530586889194270
 
 #Api
 ${XTEAM_TOOL_URL}           https://xteam-internal-tools.kiotonline.com
 ${API_URL}                  https://testz2.kiotviet.vn/api     #https://api-man.kiotviet.vn/api
-${CHANNEL_API}              https://testz2.kiotviet.vn/api   #https://api-man.kiotviet.vn/api
+${CHANNEL_API}              https://omni.kiotapi.com
+${CHANNEL_API_v2}           https://omni.kiotapi.com
 ${BRANCH_ID}                41
 ${LATESTBRANCH}             LatestBranch_1139555_1310980
 ${URL}                      https://testz2.kiotviet.vn
@@ -75,3 +76,4 @@ ${API_REQUEST_URL}          https://api-man.kiotviet.vn/api
 ${fb_pos_bearertoken}       Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6IndYYSJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxMzEwOTgwLCJpYXQiOjE2NjQ5NDU0NTAsImV4cCI6MTY2NzM2NDY1MCwicHJlZmVycmVkX3VzZXJuYW1lIjoiYWRtaW4iLCJyb2xlcyI6WyJVc2VyIl0sImt2c2VzIjoiNGM0ZGU4ZjgyYjUwNGJmNWEwMzIyNmJlMTVkZTM3MTAiLCJrdnVpZCI6MTMxMDk4MCwia3Z1dHlwZSI6MCwia3Z1bGltaXQiOiJGYWxzZSIsImt2dWFkbWluIjoiVHJ1ZSIsImt2dWFjdCI6IlRydWUiLCJrdnVsaW1pdHRyYW5zIjoiRmFsc2UiLCJrdnVzaG93c3VtIjoiVHJ1ZSIsImt2YmlkIjoxMzA2MDAwLCJrdnJpbmRpZCI6OSwia3ZyY29kZSI6Inh0ZWFtdGVzdGF1dG8wMSIsImt2cmlkIjoxMTM5NTU1LCJrdnVyaWQiOjExMzk1NTUsImt2cmdpZCI6MzYsInBlcm1zIjoiIn0.oyNNevbeRkuO7ukCBqvXomR_j8JI8KsHpUc2XVy7CjCcA-EO6-XklFmYRTc8iF1oagkbhf2A_jJzpqOtOy1f-9Rc5b7989Cf4szFhUoUL13DLfkJDxULboqieAT6hVItxZ_0FR-fynzRXJycJ1wcPJ7QOr4RdVkmdUKcLbJsx3vFyf9qQ3SbCYl8-nZhAvvkdmDSOemRp1M6lAhGbD01CgXObJJU2vnYN-ll-33NBLpcwYoHm8EH66aUDDd0p0QEJ4LbIk3JJvSu53MtPCOQRKH0Qw1mYXhxnu3iTJ2YXc2ToLOzIaNc4zdFR59kka0h32NOn2noDljxULy1w2P9Tg
 ${fb_pos_retailer_id}       1139555
 ${fb_pos_api_endpoint}      https://fbc.kiotapi.com
+${endpoint_kvpos_oders}     https://kol.kiotonline.com

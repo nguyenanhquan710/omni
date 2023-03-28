@@ -30,10 +30,10 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     API GET thông tin hàng hóa trên sàn Sendo                               ${sku_hh_san}        ${ma_hh_KV}
     Lấy item id của sản phẩm                                                ${sendo_shop}        ${ma_hh_KV}
     Lấy id hàng hóa trên KV                                                 ${ma_hh_KV}
-    Xóa hàng hóa khỏi bảng giá qua API                                      ${pricebook_id}       ${id_sp_KV}
+    Xóa hàng hóa khỏi bảng giá qua API                                      ${pricebook_id}      ${id_sp_KV}    ${ma_hh_KV}
     Kiểm tra hàng hóa đã đồng bộ                                            ${ma_hh_KV}
     Lấy giá của hàng hóa trên sàn tmdt                                      ${item_id}
-    Thay đổi giá bán theo VND trong bảng giá qua API                        AutoPricebook         20000      ${pricebook_id}
+    Thay đổi giá bán theo VND trong bảng giá qua API                        AutoPricebook         20000         ${pricebook_id}
     Kiểm tra giá của hàng hóa không đồng bộ lên sàn                         ${item_id}
 
 [Sendo] Thêm hàng hóa vào bảng giá thiết lập
@@ -44,14 +44,14 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Kiểm tra hàng hóa KV đã được tạo                                        ${ma_hh_KV}         ${ten_hh_KV}
     Lấy id bảng giá                                                         AutoPricebook
     Lấy id hàng hóa trên KV                                                 ${ma_hh_KV}
-    Xóa hàng hóa khỏi bảng giá qua API                                      ${pricebook_id}        ${id_sp_KV}
+    Xóa hàng hóa khỏi bảng giá qua API                                      ${pricebook_id}        ${id_sp_KV}    ${ma_hh_KV}
     Lấy thông tin cấu hình thiết lập                                        sendo
     Bật đồng bộ giá                                                         sendo                 ${pricebook_id}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Sendo                 ${sku_hh_san}         ${ma_hh_KV}
     Thay đổi giá bán theo VND trong bảng giá qua API                        AutoPricebook          20000      ${pricebook_id}
-    Thêm mới hàng hóa vào bảng giá qua API                                  ${pricebook_id}        ${id_sp_KV}
-    Get thông tin bảng giá qua API                                          ${pricebook_id}         ${ten_hh_KV}
-    Lấy item id của sản phẩm                                                ${sendo_shop}        ${ma_hh_KV}
+    Thêm mới hàng hóa vào bảng giá qua API                                  ${pricebook_id}        ${id_sp_KV}    ${ma_hh_KV}
+    Get giá hàng hóa trong bảng giá qua API                                 ${pricebook_id}        ${ma_hh_KV}
+    Lấy item id của sản phẩm                                                ${sendo_shop}          ${ma_hh_KV}
     Kiểm tra đồng bộ giá trên Sendo thông qua API                           ${item_id}
 
 [Sendo] Thay đổi bảng giá đồng bộ trên Sendo
@@ -66,9 +66,9 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Lấy id hàng hóa trên KV                                                 ${ma_hh_kv}
     Lấy thông tin cấu hình thiết lập                                        sendo
     Bật đồng bộ giá                                                         sendo                  ${pricebook_id}
-    Thêm mới hàng hóa vào bảng giá qua API                                  ${pricebook_id}       ${id_sp_KV}
+    Thêm mới hàng hóa vào bảng giá qua API                                  ${pricebook_id}       ${id_sp_KV}     ${ma_hh_KV}
     Thay đổi giá bán theo VND trong bảng giá qua API                        AutoPricebook         5000            ${pricebook_id}
-    Get thông tin bảng giá qua API                                          ${pricebook_id}       ${ten_hh_kv}
+    Get giá hàng hóa trong bảng giá qua API                                 ${pricebook_id}       ${ma_hh_KV}
     Kiểm tra đồng bộ giá trên Sendo thông qua API                           ${item_id}
 
 [Sendo] Đồng bộ giá bán bằng cách update hàng hóa tại danh mục hàng hóa
@@ -83,6 +83,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Lấy id hàng hóa trên KV                                                 ${ma_hh_kv}
     Lấy thông tin cấu hình thiết lập                                        sendo
     Bật đồng bộ giá                                                         sendo
+    Lấy thông tin cấu hình thiết lập                                        sendo
     Tùy chỉnh đồng bộ mapping hàng hóa                                      sendo
     Thay đổi giá của sản phẩm                                               ${ma_hh_kv}
     Kiểm tra đồng bộ giá trên Sendo thông qua API                           ${item_id}
@@ -98,7 +99,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Lấy id bảng giá                                                         sendo
     Lấy item id của sản phẩm                                                ${sendo_shop}        ${ma_hh_KV}
     Lấy id hàng hóa trên KV                                                 ${ma_hh_KV}
-    Thêm mới hàng hóa vào bảng giá qua API                                  ${pricebook_id}      ${id_sp_KV}
+    Thêm mới hàng hóa vào bảng giá qua API                                  ${pricebook_id}      ${id_sp_KV}     ${ma_hh_KV}
     Lấy thông tin cấu hình thiết lập                                        sendo
     Bật đồng bộ giá                                                         sendo                ${pricebook_id}
     Xóa bảng giá qua API                                                    sendo
@@ -116,7 +117,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Lấy id bảng giá                                                         AutoPricebook
     Lấy item id của sản phẩm                                                ${sendo_shop}        ${ma_hh_KV}
     Lấy id hàng hóa trên KV                                                 ${ma_hh_KV}
-    Thêm mới hàng hóa vào bảng giá qua API                                  ${pricebook_id}       ${id_sp_KV}
+    Thêm mới hàng hóa vào bảng giá qua API                                  ${pricebook_id}       ${id_sp_KV}      ${ma_hh_KV}
     Lấy thông tin cấu hình thiết lập                                        sendo
     Tắt đồng bộ giá                                                         sendo
     Lấy giá của hàng hóa trên sàn tmdt                                      ${item_id}
@@ -133,7 +134,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Lấy id bảng giá                                                         AutoPricebook
     Lấy item id của sản phẩm                                                ${sendo_shop}        ${ma_hh_KV}
     Lấy id hàng hóa trên KV                                                 ${ma_hh_KV}
-    Thêm mới hàng hóa vào bảng giá qua API                                  ${pricebook_id}       ${id_sp_KV}
+    Thêm mới hàng hóa vào bảng giá qua API                                  ${pricebook_id}       ${id_sp_KV}      ${ma_hh_KV}
     Thay đổi giá bán của hàng hóa trong bảng giá                            AutoPricebook         ${ma_hh_KV}
     Lấy thông tin cấu hình thiết lập                                        sendo
     Bật đồng bộ giá                                                         sendo                  ${pricebook_id}
@@ -150,7 +151,7 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Lấy id bảng giá                                                         sendo
     Lấy item id của sản phẩm                                                ${sendo_shop}        ${ma_hh_KV}
     Lấy id hàng hóa trên KV                                                 ${ma_hh_KV}
-    Thêm mới hàng hóa vào bảng giá qua API                                  ${pricebook_id}      ${ma_hh_KV}
+    Thêm mới hàng hóa vào bảng giá qua API                                  ${pricebook_id}      ${id_sp_KV}     ${ma_hh_KV}
     Lấy thông tin cấu hình thiết lập                                        sendo
     Bật đồng bộ giá                                                         sendo                ${pricebook_id}
     Lấy giá của hàng hóa trên sàn tmdt                                      ${item_id}
@@ -168,13 +169,13 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Lấy thông tin cấu hình thiết lập                                        sendo
     Bật đồng bộ giá                                                         sendo
     Lấy id bảng giá                                                         AutoPricebook
-    Lấy item id của sản phẩm                                                ${sendo_shop}        ${ma_hh_KV}
+    Lấy item id của sản phẩm                                                ${sendo_shop}         ${ma_hh_KV}
     Lấy id hàng hóa trên KV                                                 ${ma_hh_KV}
-    Thêm mới hàng hóa vào bảng giá qua API                                  ${pricebook_id}       ${id_sp_KV}
+    Thêm mới hàng hóa vào bảng giá qua API                                  ${pricebook_id}       ${id_sp_KV}     ${ma_hh_KV}
     Lấy thông tin cấu hình thiết lập                                        sendo
-    Bật đồng bộ giá                                                         sendo                  ${pricebook_id}
+    Bật đồng bộ giá                                                         sendo                 ${pricebook_id}
     Thay đổi giá bán theo VND trong bảng giá qua API                        AutoPricebook         5000            ${pricebook_id}
-    Get thông tin bảng giá qua API                                          ${pricebook_id}       ${ten_hh_KV}
+    Get giá hàng hóa trong bảng giá qua API                                 ${pricebook_id}       ${ma_hh_KV}
     Kiểm tra đồng bộ giá trên Sendo thông qua API                           ${item_id}
 
 [Sendo] Kiểm tra đồng bộ giá bán khi liên kết hàng hóa
@@ -184,10 +185,11 @@ ${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                            ${sku_hh_san}
     Lấy thông tin cấu hình thiết lập                                            sendo
     Bật đồng bộ giá                                                             sendo
+    Lấy thông tin cấu hình thiết lập                                            sendo
     Tùy chỉnh đồng bộ mapping hàng hóa                                          sendo              auto_mapping_product=${True}
-    Kiểm tra hàng hóa đã tự động mapping qua API                                ${ma_hh_KV}          ${sku_hh_san}
-    Lấy item id của sản phẩm                                                    ${sendo_shop}        ${ma_hh_KV}
-    Kiểm tra đồng bộ giá khi vừa liên kết hàng hóa                              ${item_id}          ${ma_hh_KV}
+    Kiểm tra hàng hóa đã tự động mapping qua API                                ${ma_hh_KV}        ${sku_hh_san}
+    Lấy item id của sản phẩm                                                    ${sendo_shop}      ${ma_hh_KV}
+    Kiểm tra đồng bộ giá khi vừa liên kết hàng hóa                              ${item_id}         ${ma_hh_KV}
 
 *** Keywords ***
 Kiểm tra hàng hóa đã tự động mapping qua API

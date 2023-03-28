@@ -36,6 +36,7 @@ ${lazada_app_key}           101343
 ${lazada_sign_method}       sha256
 ${lazada_secret_key}        fq3PbbVkM8dGjPTUewuTBRCWAlO1yuql
 ${lazada_shop}              QUẦN ÁO BABY
+${lazada_api_shop_id}       200165964007
 
 #Tiki Shop
 ${tiki_api_endpoint}        https://api.tiki.vn
@@ -44,9 +45,17 @@ ${tiki_shop}                KiotViet
 
 #Sendo Shop
 ${sendo_api_endpoint}       https://open.sendo.vn
-${sendo_shop_key}           4fae271f909940dcb81c570cdbc34f56
+${sendo_shop_key}           c052fa45895a468693f90f79cbd3f80e
 ${sendo_secret_key}         1d16c82e0ad94938ba5f31d2c49ae051
 ${sendo_shop}               KiotvietTest
+
+#Tiktok Shop
+${tiktok_shop}              TestBigSeller02
+${tiktok_auth_id}           831
+${tiktok_app_key}           4sse9g
+${tiktok_app_secret}        cc8a4ed452ef113fb03955106e90990bd9c22247
+${tiktok_bearer_token}      ROW_5zLfPAAAAAD-FkkvC3Jr9hXMshgcbe_I-IRAl5Ycw6BH-rFKn_dTHWGPWi6iIVRHI08SzD_PwbRrLdk8LAvgE1CaBBCWWMiH5zKCrxzbm2RLbLCfc-bOWA
+${tiktok_api_shop_id}       7494530586889194270
 
 #Api
 ${XTEAM_TOOL_URL}           https://xteam-internal-tools.kiotonline.com
@@ -67,16 +76,16 @@ ${Endpoint_mobile}          https://mobile-api-free-dev.kiotonline.shop
 
 #Mobile
 ${user_name}                    admin
-${password}                    123
+${password}                     123
 ${Retailer}                     autofreeline02
 ${BranchId}                     3040
-${retailer}                   667336
+${retailer_id}                  667336
 ${ProductCode}                  SP3534711
 ${ProductId}                    63744
 ${Product_name}                 HH Test auto 111
 ${price}                        45000
 ${CustomerId}                   90389
-#${Endpoint_mobile}              https://kvpos.com:59121
+${Endpoint_mobile}              https://mobile-api-free-dev.kiotonline.shop
 ${CustomerName}                 KH tao auto N3fH
 ${Customer_address}             1A Yết Kiêu, Phường Trần Hưng Đạo, Hà Nội - Quận Hoàn Kiếm
 ${Customer_phone}               0994591252
@@ -85,3 +94,4 @@ ${SoldById}                     21108
 ${SenderMobile}                 0988777888
 ${DeliveryBy}                   30111
 ${Endpoint_kiotapi}             https://k8s.kvpos.com:53025
+${Endpoint_kiotonline_web_api}      https://autofreeline02.kvpos.com:59921/api

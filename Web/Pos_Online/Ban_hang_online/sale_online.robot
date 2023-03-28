@@ -5,15 +5,16 @@ Resource        ../../../Common/Lib/common_web_keywords.robot
 *** Keywords ***
 Đăng nhập Facebook Pos
     [Arguments]    ${email}     ${pass}
-    go to   ${url_sale_online}
+    go to       ${url_sale_online}
     wait element and click                  ${button_dang_nhap_fb}
     wait element and input text             ${input_email_fb}       ${email}
     input text                              ${input_password_fb}    ${pass}
     click element                           ${button_login_fb}
-    wait until keyword succeeds             3x   10s     wait element and click     ${button_tiep_tuc_duoi_tk_fb}
+    run keyword and ignore error            wait element and click      ${button_close_popup_quangcao_fb}       10s
+    run keyword and ignore error            wait element and click     ${button_tiep_tuc_duoi_tk_fb}
+    run keyword and ignore error            wait element and click    ${button_close_popup_quangcao_fb}
     wait until element is visible           ${view_chatbox}
     wait until element is not visible       ${icon_loading}         15s
-    run keyword and ignore error            wait element and click    ${button_tat_qc_fbpos}
 
 Thêm kết nối facebook
     [Arguments]    ${email}     ${pass}
@@ -62,14 +63,16 @@ Nhắn tin vào page
     click element                       //div[@role="gridcell"]//span[text()="${ten_page}"]
     ${random_str}                       generate random string      5     [LETTERS]
     set test variable                   ${tin_nhan}                 ${random_str}
-    sleep   1s
+    sleep   5s
+    wait until element is visible       ${input_nhap_tin_nhan}
     input text                          ${input_nhap_tin_nhan}      ${random_str}
     wait element and click              ${button_gui_tin_nhan}
     @{windows}                          get window handles
     switch window                       ${windows}[0]
 
 Bình luận vào page
-    [Arguments]    ${fb_link}=https://www.facebook.com/permalink.php?story_fbid=327857792508541&id=101837475110575       ${user}=Thiên Thiên
+#    [Arguments]    ${fb_link}=https://www.facebook.com/permalink.php?story_fbid=327857792508541&id=101837475110575       ${user}=Thiên Thiên
+    [Arguments]    ${fb_link}=https://www.facebook.com/permalink.php?story_fbid=pfbid02AUStJ2g7EXVLVHmNBAFGv6ztBX3GsLXp3F3bwRGCyFfunEvRczAAmdAFYVWTdT13l&id=101837475110575      ${user}=Thùy Minh
     go to                               ${fb_link}
     wait element and click              ${button_chon_vai_tro}
     wait element and click              //div[@role='menu']//span[text()='${user}']
@@ -87,12 +90,13 @@ Kiểm tra tin nhắn mới
 
 Kiểm tra bình luận mới
     [Arguments]    ${binh_luan}
-    wait until element is visible       //span[@class='conversation-description' and text()='${binh_luan}']     15s
+    wait until element is visible       //span[@class='conversation-description' and text()='${binh_luan}']     60s
 
 Kiểm tra chi tiết tin nhắn
     [Arguments]    ${tin_nhan}
-    wait until element is visible       //span[@class='conversation-description' and contains(text(),'${tin_nhan}')]     15s
-    wait element and click              //span[@class='conversation-description' and contains(text(),'${tin_nhan}')]
+    wait element and click              ${item_danh_sach_chat_1st}
+#    wait until element is visible       //span[@class='conversation-description' and contains(text(),'${tin_nhan}')]     15s
+#    wait element and click              //span[@class='conversation-description' and contains(text(),'${tin_nhan}')]
     wait until element is visible       //div[@class='message-box']//span[text()='${tin_nhan}']
 
 Kiểm tra chi tiết bình luận
@@ -119,6 +123,7 @@ Xóa bình luận
     [Arguments]    ${binh_luan}
     reload page
     run keyword and ignore error        wait until element is visible       ${label_loading_item}
+    wait element and click              ${menu_binh_luan}
     wait element and click              ${item_danh_sach_chat_1st}
     run keyword and ignore error        wait element and click              ${popup_tao_kh_map_voi_dia_chi}
     run keyword and ignore error        click element at coordinates        ${label_ten_fanpage}      0    0
@@ -131,6 +136,7 @@ Chờ tin nhắn/bình luận cập nhật vào fb pos
     wait until element is visible       //div[@class='conversation-info-chat']/span[text()='${text}']   30s
 
 Gửi tin nhắn từ bình luận facebook pos
+    wait element and click              ${menu_binh_luan}
     wait element and click              ${item_danh_sach_chat_1st}
     run keyword and ignore error        wait element and click              ${popup_tao_kh_map_voi_dia_chi}
     run keyword and ignore error        click element at coordinates        ${label_ten_fanpage}      0    0
@@ -146,7 +152,7 @@ Kiểm tra nội dung tin nhắn gửi tới messenger
     @{windows}                          get window handles
     switch window                       ${windows}[1]
     click element                       ${icon_messenger}
-    wait until element is visible       (//div[@data-testid='mw_message_list']//div[@role='row'])[last()]//div[text()='${tin_nhan_reply}']
+    wait until element is visible       //div[text()='${tin_nhan_reply}']
     switch window                       ${windows}[0]
 
 Đăng bài viết mới
@@ -254,7 +260,7 @@ Lấy tổng số hội thoại
     [Return]    ${tong}
 
 *** Variables ***
-${url_sale_online}                      https://autotmdt01.kvpos.com:59923/saleonlinev2/
+${url_sale_online}                      ${fb_pos_web_url}/saleonlinev2/#/
 ${button_fbpos}                         //kv-ol-fbpos-button
 ${button_dang_nhap_fb}                  //button[text()=' Đăng nhập Facebook ']
 ${input_email_fb}                       //input[@id='email']
@@ -315,3 +321,5 @@ ${icon_loading}                         //div[@class='spinner-container']
 ${menu_quan_ly_don_hang}                //span[text()='Quản lý đơn hàng']
 ${label_gop_page}                       //div[@class="show-fanpage-merged"]/span[text()='2 Fanpage']
 ${label_ten_fanpage}                    //div[@class="info-fanpage-container"]
+${menu_binh_luan}                       //span[@class='tab-title' and text()='Bình luận']
+${button_close_popup_quangcao_fb}       //span[@aria-hidden="true"]

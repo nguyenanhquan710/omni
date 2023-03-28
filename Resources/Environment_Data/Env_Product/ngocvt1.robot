@@ -15,10 +15,12 @@ ${shopee_auth_id}           829
 ${ban_hang_shopee}          https://banhang.shopee.vn/
 ${shopee_shop}              kiotviet_test2021
 ${shopee_api_endpoint}      https://partner.shopeemobile.com
-${shopee_api_partner_id}    2002879
-${shopee_api_secret_key}    ee722c09999b130b71294cabe9647a1cd79447d1baa72cb5461d6cbe1ee7d676
+${shopee_api_partner_id}    841312
+${shopee_api_secret_key}    bd0008a4a86d7d076480ce55ab4a9319493ffb141f150dac5b5b16081d4a5d62
 ${shopee_api_shop_id}       39732564
 
+#Pos
+${endpoint_kvpos_oders}     https://pos-order-service-dev.kiotonline.shop
 
 #Lazada Shop
 ${lazada_api_endpoint}      https://api.lazada.vn/rest
@@ -38,19 +40,19 @@ ${tiki_auth_id}             828
 ${tiki_api_shop_id}         110571
 #Sendo Shop
 ${sendo_api_endpoint}       https://open.sendo.vn
-${sendo_shop_key}           4fae271f909940dcb81c570cdbc34f56
+${sendo_shop_key}           c052fa45895a468693f90f79cbd3f80e
 ${sendo_secret_key}         1d16c82e0ad94938ba5f31d2c49ae051
 ${sendo_shop}               KiotvietTest
 ${sendo_auth_id}            923
 ${sendo_api_shop_id}        852139
 
 #Tiktok Shop
-${tiktok_shop}              An95 Store
+${tiktok_shop}              TestBigSeller02
 ${tiktok_auth_id}           831
-${tiktok_app_key}           4i6kpg
-${tiktok_app_secret}        491abd465c7fcbd353af8e077a5810db764662fd
+${tiktok_app_key}           4sse9g
+${tiktok_app_secret}        cc8a4ed452ef113fb03955106e90990bd9c22247
 ${tiktok_bearer_token}      ROW_5zLfPAAAAAD-FkkvC3Jr9hXMshgcbe_I-IRAl5Ycw6BH-rFKn_dTHWGPWi6iIVRHI08SzD_PwbRrLdk8LAvgE1CaBBCWWMiH5zKCrxzbm2RLbLCfc-bOWA
-${tiktok_api_shop_id}       7494627850020292845
+${tiktok_api_shop_id}       7494530586889194270
 
 #Tool
 ${endpoint_shopee_tool}         https://shopee-tool-dev.kiotonline.shop
@@ -66,6 +68,7 @@ ${endpoint_tiki_pos_tool}       https://tiki-tool-dev.kiotonline.shop
 ${XTEAM_TOOL_URL}           https://kol-xteam-internal-tools-dev.kiotonline.shop
 ${API_URL}                  https://api-dev.kiotonline.shop/api
 ${CHANNEL_API}              https://omni-channel-api-dev.kiotonline.shop
+${CHANNEL_API_V2}           https://omni-channel-api-dev.kiotonline.shop
 ${BRANCH_ID}                12
 ${LATESTBRANCH}             LatestBranch_384313_140323
 ${URL}                      https://api-dev.kiotonline.shop

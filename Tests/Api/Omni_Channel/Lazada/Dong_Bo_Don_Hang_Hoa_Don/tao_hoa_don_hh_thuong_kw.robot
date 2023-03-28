@@ -12,6 +12,52 @@ Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 @{list_don_gia_san_pham}                            90000
 
 *** Keywords ***
+Kiểm tra thông tin hóa đơn
+    [Documentation]     Keyword đi kèm tạo đơn đặt hàng, phải tạo các biến kiểm tra cho toàn TC trước khi sử dụng key
+    [Arguments]     ${ma_hoa_don}
+    ${resp}    Lấy thông tin hóa đơn    ${ma_hoa_don}
+    #check thông tin kh
+    should be equal as strings      ${resp.json()['Customer']['Name']}                              ${ten_kh}${SPACE}
+    should be equal as strings      ${resp.json()['Customer']['ContactNumber']}                     ${dien_thoai}
+#    should be equal as strings      ${resp.json()['Customer']['Address']}                           ${dia_chi}_${phuong_xa}     21/03/2022 Đã check
+    # check OrderDetails
+    should be equal as strings      ${resp.json()['InvoiceDetails'][0]['Quantity']}                      ${list_so_luong_san_pham}[0]
+    should be equal as numbers      ${resp.json()['InvoiceDetails'][0]['Price']}                         ${list_gia_san_pham}[0]
+    should be equal as strings      ${resp.json()['InvoiceDetails'][0]['ProductCode']}                   ${ma_hh_KV}
+    should be equal as strings      ${resp.json()['InvoiceDetails'][0]['ProductName']}                   ${ten_hh_KV}
+    ${SubTotal}    evaluate         ${list_gia_san_pham}[0]*${list_so_luong_san_pham}[0]
+    should be equal as numbers      ${resp.json()['InvoiceDetails'][0]['SubTotal']}                         ${SubTotal}
+    #check DeliveryDetail
+    should be equal as strings      ${resp.json()['InvoiceDelivery']['Receiver']}                    ${ten_kh}${SPACE}
+    should be equal as strings      ${resp.json()['InvoiceDelivery']['Address']}                     ${dia_chi}        #_${phuong_xa}
+    should be equal as strings      ${resp.json()['InvoiceDelivery']['ContactNumber']}               ${dien_thoai}
+
+Kiểm tra thông tin đơn hàng
+    [Documentation]     Keyword đi kèm tạo đơn đặt hàng, phải tạo các biến kiểm tra cho toàn TC trước khi sử dụng key
+    [Arguments]     ${ma_dh}
+    ${resp}    Lấy thông tin đơn đặt hàng    ${ma_dh}
+    #check thông tin kh
+    should be equal as strings      ${resp.json()['Customer']['Name']}                              ${ten_kh}${SPACE}
+    should be equal as strings      ${resp.json()['Customer']['ContactNumber']}                     ${dien_thoai}
+#    should be equal as strings      ${resp.json()['Customer']['Address']}                           ${dia_chi}_${phuong_xa}
+    # check OrderDetails
+    should be equal as strings      ${resp.json()['OrderDetails'][0]['Quantity']}                      ${list_so_luong_san_pham}[0]
+    should be equal as numbers      ${resp.json()['OrderDetails'][0]['Price']}                         ${list_gia_san_pham}[0]
+    should be equal as strings      ${resp.json()['OrderDetails'][0]['ProductCode']}                   ${ma_hh_KV}
+    should be equal as strings      ${resp.json()['OrderDetails'][0]['ProductName']}                   ${ten_hh_KV}
+    #check DeliveryDetail
+    should be equal as strings      ${resp.json()['DeliveryDetail']['Receiver']}                    ${ten_kh}${SPACE}
+    should be equal as strings      ${resp.json()['DeliveryDetail']['Address']}                     ${dia_chi}               #_${phuong_xa}
+    should be equal as strings      ${resp.json()['DeliveryDetail']['ContactNumber']}               ${dien_thoai}
+
+Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết
+    [Documentation]     Cho phép check case trùng SKU và ko trùng SKU
+    [Arguments]    ${sku_sp_san}    ${ma_hh_KV}
+    ${resp}    API GET Thông Tin Hàng Hóa Trên Sàn Lazada           ${lazada_shop}        ${sku_sp_san}
+    ${check}    run keyword and return status      should contain              ${resp.text}         KvProductSku":"${ma_hh_kv}"
+    run keyword if     	'${check}' == 'False'     run keyword and ignore error     Xóa Mapping HH Lazada Bằng Sản Phẩm Trên Sàn      ${lazada_shop}    ${sku_sp_san}
+    run keyword if     	'${check}' == 'False'     API Mapping Hàng Hóa Trên Sàn Với Sản Phẩm KV Sàn Lazada     ${sku_sp_san}    ${ma_hh_KV}
+
 Login qua API
     Get BearerToken as suite variable    admin
     Lấy access token của sàn      lazada
@@ -144,7 +190,7 @@ Kiểm tra đơn hàng trong danh sách lỗi
 
 Kiểm tra danh sách đơn lỗi
     [Arguments]    ${ma_dh_kv}
-    ${response}     Lấy danh sách đơn hàng lỗi
+    ${response}     Lấy danh sách đơn hàng lỗi     ${ma_dh_kv}
     should contain    ${response.text}      ${ma_dh_kv}
 
 Kiểm tra không đồng bộ thành công đơn hàng lỗi
@@ -158,13 +204,14 @@ Log mã hóa đơn
     set test variable    ${${log_ten_ma_hd_kv}}     ${ma_hd_kv}
 
 Kiểm tra hóa đơn trong danh sách lỗi
-    [Arguments]    ${ma_hd_kv}
-    wait until keyword succeeds    ${retry}x     ${retry_interval}     Kiểm tra danh sách hóa đơn lỗi   ${ma_hd_kv}
+    [Arguments]    ${ma_hd_kv}     @{check_msg}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}     Kiểm tra danh sách hóa đơn lỗi   ${ma_hd_kv}    @{check_msg}
 
 Kiểm tra danh sách hóa đơn lỗi
-    [Arguments]    ${ma_hd_kv}
+    [Arguments]    ${ma_hd_kv}     @{check_msg}
     ${response}     Lấy danh sách hóa đơn lỗi   ${ma_hd_kv}
     should contain    ${response.text}      ${ma_hd_kv}
+    should contains    ${response.text}      @{check_msg}
 
 Đồng bộ tất cả 2 hóa đơn bao gồm 1 đơn đã thêm lodate
     [Arguments]    ${ma_hd_kv_1}   ${so_luong_lo_hd_1}   ${ma_hd_kv_2}

@@ -2,7 +2,8 @@
 Resource           ../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource           ../../../../Api/Pos_Online/api_shopee.robot
 Resource           ../../../../Api/Pos_Online/api_pos.robot
-Resource           ../../../../Api/api_shopee.robot
+Resource           ../../../../Api/Pos_Online/api_thong_bao.robot
+Resource           ../../../../Api/api_lich_su_thao_tac.robot
 Library            DateTime
 
 *** Variables ***
@@ -19,6 +20,58 @@ ${ten_sp_chi_nhanh_A}           Áo Phông TK
 @{SKU_sp_chi_nhanh_A}           SP000044
 #############               shopee10004l1
 *** Keywords ***
+Kiểm tra Lịch sử đồng bộ
+    [Arguments]      @{noi_dung}
+    ${res}     Lấy nội dung Lịch sử thao tác trang 1 qua API     2
+    should contains    ${res.text}    @{noi_dung}
+
+Kiểm tra nội dung đồng bộ trên lịch sử thao tác
+    [Arguments]    @{noi_dung}
+    wait until keyword succeeds    ${retry}x     ${retry_interval}     Kiểm tra Lịch sử đồng bộ      @{noi_dung}
+
+Tạo đơn đặt hàng Hỏa tốc
+    [Arguments]    ${input_shopee}    ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${order_Status}
+    ${info}     Tạo đơn hàng Hỏa tốc sàn Shopee Pos Online     ${input_shopee}    ${list_sku_san_pham}   ${list_so_luong_san_pham}   ${list_gia_san_pham}    ${order_Status}
+    ${order_sn}     get from dictionary                 ${info}     ma_dh_shopee
+    set test variable                                   ${order_sn}         ${order_sn}
+    log to console      ${order_sn}
+
+Kiểm tra số lượng thông báo trước và sau
+    [Arguments]     ${list_msg_before}    ${list_msg_affter}
+    ${lg}    get length    ${list_msg_before}
+    FOR    ${i}    IN RANGE    ${lg}
+        ${check}     evaluate      ${list_msg_affter}[${i}]-${list_msg_before}[${i}]
+        should be equal as strings    ${check}     1
+    END
+
+Lấy số lượng thông báo
+    [Arguments]      ${list_msg_name}
+    ${list1}     create list
+    set test variable    ${${list_msg_name}}      ${list1}
+    ${resp}    Lấy danh sách thông báo     limit=10
+    ${total}     get regexp matches     ${resp.text}      total..(\\d+)     1
+    ${unseen}     get regexp matches    ${resp.text}     unseen..(\\d+)     1
+    ${unread}     get regexp matches    ${resp.text}     unread..(\\d+)     1
+    append to list       ${${list_msg_name}}     ${total}[0]     ${unseen}[0]    ${unread}[0]
+    log    ${${list_msg_name}}
+
+Lấy ID thông báo
+    [Arguments]    ${return_id}
+    ${id_thong_bao}    Lấy ID thông báo theo mã Return ID    ${return_id}
+    set test variable    ${id_thong_bao}     ${id_thong_bao}
+
+Kiểm tra thông báo trả hàng hoàn tiền
+    [Arguments]    ${return_id}     @{check_msg}
+    ${retry_1}    evaluate     ${retry}-1
+    FOR    ${i}    IN RANGE     ${retry}
+        ${resp}    Lấy danh sách thông báo     limit=25
+        ${check}    run keyword and return status     should contain     ${resp.text}     "ReturnId":${return_id}
+        exit for loop if     ${check}
+        run keyword if    '${check}'=='False'     sleep     ${retry_interval}
+        run keyword if     '${i}'=='${retry_1}'    FAIL    không có thông báo trả hàng hoàn tiền cho đơn ${return_id}
+    END
+    should contain regexp matches in string     ${resp.text}    @{check_msg}
+
 Kiểm tra đơn hàng không trong DS chưa in phiếu giao
     [Arguments]    ${order_sn}    # order_print_status=2 là tab chưa in phiếu giao
     ${check}    run keyword and return status    Tìm đơn đặt hàng theo tab    ${order_sn}    processed    order_print_status=1
@@ -36,7 +89,20 @@ Tạo đơn trả hàng hoàn tiền sàn shopee
     ${res}    Lấy danh sách đơn hàng hoàn trả
     should contain      ${res.text}    ${order_sn}
     set test variable      ${returnsn}     ${res.json()['returns'][0]['returnsn']}
+    log to console    Đơn trả hàng ${returnsn}
     set test variable      ${order_sn}     ${order_sn}
+
+Tạo đơn trả hàng hoàn tiền sàn shopee > 2
+    [Arguments]     ${so_luong_don}    ${SKU_sp_tren_san}     ${list_so_luong_sp}   ${list_gia_san_pham}    #${return_stt}=REQUESTED
+    ${list_order_sn}       Tạo > 2 đơn trả hàng hoàn tiền      ${so_luong_don}    ${shopee_shop}       ${SKU_sp_tren_san}     ${list_so_luong_sp}   ${list_gia_san_pham}    REQUESTED    tracking_No=532
+    ${res}    Lấy danh sách đơn hàng hoàn trả
+    FOR    ${i}    IN RANGE     ${so_luong_don}
+        should contain      ${res.text}    ${list_order_sn}[${i}]
+        ${returnsn}    get value from json      ${res.json()}       $..returns[?(@.ordersn=='${list_order_sn}[${i}]')].returnsn
+        set test variable      ${returnsn_${i}}     ${returnsn}[0]
+        log to console    Đơn trả hàng ${returnsn}
+        set test variable      ${order_sn_${i}}     ${list_order_sn}[${i}]
+    END
 
 Kiểm tra số lượng đơn chưa xử lý và đã xử lý
     [Arguments]     ${don_chua_xu_ly}    ${don_da_xu_ly}    ${so_luong}

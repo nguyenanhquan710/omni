@@ -12,7 +12,7 @@ Resource          ../../../Lib/computation.robot
 *** Keywords ***
 Create new invoice w customer
     [Arguments]    ${ma_hh}    ${quantity}    ${customer}
-    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}    ${ma_hh}
     ${jsonpath_product_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].ProductId    ${ma_hh}
     ${cus_id}    Get Customer ID    ${customer}
     ${userid}    Get User ID
@@ -22,7 +22,7 @@ Create new invoice w customer
     ...    ${cus_id}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8    Retailer=autobot    BranchId=62644
-    Create Session    lolo    https://sale.kiotapi.com/api     verify=False      #cookies=${resp.cookies}      verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    https://sale.kiotapi.com/api     verify=True      #cookies=${resp.cookies}      verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /invoices    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -46,7 +46,7 @@ import Lot for prd
     ...    ${hansudung}    ${userid}    ${BRANCH_ID}
     Log    ${data_str}
     ${headers1}    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8     retailer=${RETAILER_NAME}   branchid=${branch_id}
-    Create Session    ali    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    ali    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}    Post Request    ali    /purchaseOrders    data=${data_str}    headers=${headers1}
     sleep    3s
     Log    ${resp3.request.body}
@@ -58,7 +58,7 @@ Add new sale channel thr API
     ${data_str}    StringFormat.Format String    {{"SaleChannel":{{"IsActive":true,"Name":"{0}","Img":"fas fa-shopping-cart","Description":""}}}}    ${ten_kenh}
     Log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /salechannel    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}

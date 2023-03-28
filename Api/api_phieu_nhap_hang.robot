@@ -47,7 +47,7 @@ Tạo phiếu nhập hàng cho hàng hóa thường
     ${headers}      Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}  accept=application/json
     ${data}         catenate    {"PurchaseOrder":{"Uuid":"42ddcabe-c${ui_id}-1813e","PurchaseOrderDetails":[{"ProductId":${kv_pr_id},"MasterUnitId":${kv_pr_id},"ConversionValue":1,"Product":{"Name":"${ten_hh_kv}","Code":"${ma_hh_kv}","IsLotSerialControl":false,"MasterUnitId":${kv_pr_id},"IsBatchExpireControl":false,"ProductShelvesStr":"","OnHand":2},"ProductName":"${ten_hh_kv}","ProductCode":"${ma_hh_kv}","Description":"","BasePrice":${gia_ban},"Price":${gia_von},"priceAfterDiscount":${gia_von},"Quantity":${so_luong_nhap},"ShowUnit":false,"ListProductUnit":[],"Units":[],"Unit":"","SelectedUnit":${kv_pr_id},"ListProductSerialHavingTrans":[],"ListProductBatchExpireHavingTrans":[],"tabIndex":100,"ViewIndex":1,"TotalValue":${gia_nhap},"Discount":null,"Allocation":0,"AllocationSuppliers":0,"AllocationThirdParty":0,"OrderByNumber":0}],"UserId":${user_id},"CompareUserId":${user_id},"User":{"id":${user_id},"username":"admin","givenName":"${RETAILER_NAME}","Id":${user_id},"UserName":"admin","GivenName":"${RETAILER_NAME}","IsAdmin":true,"IsLimitedByTrans":false,"IsShowSumRow":true,"Theme":null,"Language":null,"MobilePhone":""},"Description":"","Supplier":{"IdOld":0,"TotalInvoiced":0,"CompareCode":"${ma_ncc}","CompareName":"${ten_nha_cc}","ComparePhone":"${sdt_ncc}","IsCusSupCombine":false,"Id":${id_ncc},"Name":"${ten_nha_cc}","Phone":"${sdt_ncc}","RetailerId":${retailer_id},"Code":"${ma_ncc}","CreatedDate":"","CreatedBy":${user_id},"Debt":0,"LocationName":"","WardName":"","BranchId":${BRANCH_ID},"isDeleted":false,"isActive":true,"SearchNumber":"${sdt_ncc}","PurchaseOrders":[],"PurchaseReturns":[],"PurchasePayments":[],"SupplierGroupDetails":[],"OrderSuppliers":[],"CustomerSupplierCombines":[]},"SupplierId":${id_ncc},"CompareSupplierId":0,"SubTotal":${gia_nhap},"Branch":{"id":${BRANCH_ID},"name":"${RETAILER_NAME}","Id":${BRANCH_ID},"Name":"${RETAILER_NAME}","Address":"","LocationName":"","WardName":"","ContactNumber":"","SubContactNumber":null,"GmbStatus":1,"PharmacySyncStatus":null},"Status":1,"StatusValue":"Phiếu tạm","CompareStatusValue":"Phiếu tạm","Discount":0,"CompareDiscount":0,"DiscountRatio":0,"Id":0,"UpdatePurchaseId":0,"Account":{},"Total":${gia_nhap},"TotalQuantity":${so_luong_nhap},"ExpensesOthersTitle":"","ExpensesOthersRtpTitle":"","PurchaseOrderExpensesOthers":[],"PurchaseOrderExpensesOthersRs":[],"PurchaseOrderExpensesOthersRtp":[],"PurchasePayments":[],"ExReturnSuppliers":0,"ExReturnThirdParty":0,"PaidAmount":0,"PayingAmount":0,"ChangeAmount":-${gia_nhap},"paymentMethod":"","BalanceDue":${gia_nhap},"DepositReturn":${gia_nhap},"OriginTotal":${gia_nhap},"PricebookDetail":[],"paymentMethodObj":null,"paymentReturnType":0,"BranchId":${BRANCH_ID}},"PurchaseOrderLargeData":null,"Complete":true,"CopyFrom":0,"PricebookDetail":[],"IsFinalizedOS":false}
     log             ${data}
-    Create Session    API    ${API_URL}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    API    ${API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=     Post Request    API    purchaseOrders     data=${data}
     log             ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -63,7 +63,7 @@ Import imei for product
     ...    ${BRANCH_ID}    ${user_id}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /purchaseOrders    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -80,7 +80,7 @@ Create imei list by generating random imei code
 Import multi imei for product
     [Arguments]    ${input_ma_sp}    ${input_soluong}
     [Timeout]    5 mins
-    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}    ${input_ma_sp}
     ${get_resp}    Get Request and return body    ${endpoint_danhmuc_hh_co_dvt}
     ${jsonpath_id_sp}    StringFormat.Format String    $.Data[?(@.Code == '{0}')].Id    ${input_ma_sp}
     ${jsonpath_giavon}    StringFormat.Format String    $.Data[?(@.Code == '{0}')].Cost    ${input_ma_sp}
@@ -128,7 +128,7 @@ Create lot name list by generatin random
 Get lot name list and import lot for product
     [Arguments]    ${input_ma_sp}    ${input_soluong}
     [Timeout]    5 mins
-    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_co_dvt}    ${BRANCH_ID}
+    ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}    ${input_ma_sp}
     ${jsonpath_id_sp}    StringFormat.Format String    $.Data[?(@.Code == '{0}')].Id    ${input_ma_sp}
     ${jsonpath_giavon}    StringFormat.Format String    $.Data[?(@.Code == '{0}')].Cost    ${input_ma_sp}
     ${get_id_sp}    Get data from API by BranchID    ${BRANCH_ID}    ${endpoint_danhmuc_hh_co_dvt}    ${jsonpath_id_sp}
@@ -186,7 +186,7 @@ Delete purchase receipt code
     ${endpoint_phieu_nhap_hang}    StringFormat.Format String    ${endpoint_phieu_nhap_hang}    ${BRANCH_ID}
     ${get_pur_oder_id}    Get data from API    ${endpoint_phieu_nhap_hang}    ${jsonpath_pur_order_id}
     ${endpoint_delete_pnh_by_id}    StringFormat.Format String    ${endpoint_delete_pnh}    ${get_pur_oder_id}
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/x-www-form-urlencoded
     ${resp}=    RequestsLibrary.Delete Request    lolo    ${endpoint_delete_pnh_by_id}    headers=${headers}    allow_redirects=True
     Log    ${resp.request.body}
@@ -228,7 +228,7 @@ Import multi products
     ${data_str}    StringFormat.Format String    {{"PurchaseOrder":{{"PurchaseOrderDetails":[{0}],"UserId":{1},"CompareUserId":{1},"User":{{"id":{1},"username":"admin","givenName":"admin","Id":{1},"UserName":"admin","GivenName":"admin","IsAdmin":true,"IsLimitedByTrans":false,"IsShowSumRow":true,"Theme":""}},"Description":"","Supplier":{{"TotalInvoiced":0,"CompareCode":"NCC0043","CompareName":"NCC TH true milk","ComparePhone":"2321632514","Id":{2},"Name":"NCC TH true milk","Phone":"2321632514","RetailerId":294113,"Code":"NCC0043","CreatedDate":"2019-08-10T15:59:58.9600000+07:00","CreatedBy":{1},"LocationName":"","WardName":"","BranchId":{3},"isDeleted":false,"isActive":true,"SearchNumber":"2321632514","PurchaseOrders":[],"PurchaseReturns":[],"PurchasePayments":[],"SupplierGroupDetails":[],"OrderSuppliers":[]}},"SupplierId":{2},"CompareSupplierId":0,"SubTotal":995000,"Branch":{{"id":{3},"name":"Chi nhánh trung tâm","Id":{3},"Name":"Chi nhánh trung tâm","Address":"Shop test - 1B yết Kiêu","LocationName":"Hà Nội - Quận Hoàn Kiếm","WardName":"","ContactNumber":"","SubContactNumber":""}},"Status":1,"StatusValue":"Phiếu tạm","CompareStatusValue":"Phiếu tạm","Discount":0,"CompareDiscount":0,"DiscountRatio":0,"Id":0,"Account":{{}},"Total":995000,"TotalQuantity":6,"ExpensesOthersTitle":"","ExpensesOthersRtpTitle":"","PurchaseOrderExpensesOthers":[],"PurchaseOrderExpensesOthersRs":[],"PurchaseOrderExpensesOthersRtp":[],"ExReturnSuppliers":0,"ExReturnThirdParty":0,"PaidAmount":0,"PayingAmount":0,"ChangeAmount":-995000,"paymentMethod":"","BalanceDue":995000,"DepositReturn":995000,"OriginTotal":995000,"PricebookDetail":[],"paymentMethodObj":null,"paymentReturnType":0,"BranchId":{3}}},"PurchaseOrderLargeData":null,"Complete":true,"CopyFrom":0,"PricebookDetail":[],"IsFinalizedOS":false}}    ${liststring_prs_importproducts_detail}    ${get_user_id}    ${supplier_id}    ${BRANCH_ID}
     log    ${data_str}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /purchaseOrders    data=${data_str}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -307,7 +307,7 @@ Add new purchase receipt thr API
     ...    ${actual_cantrancc}    ${get_id_nguoitao}
     Log    ${request_payload}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /purchaseOrders    data=${request_payload}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -372,7 +372,7 @@ Add new purchase receipt no payment thr API
     ...    ${actual_cantrancc}    ${get_id_nguoitao}
     Log    ${request_payload}
     ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}=    Post Request    lolo    /purchaseOrders    data=${request_payload}    headers=${headers1}
     Log    ${resp3.request.body}
     Log    ${resp3.json()}
@@ -448,7 +448,7 @@ Import multi lot for product
     ...    ${BRANCH_ID}
     Log    ${data_str}
     ${headers1}    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-    Create Session    ali    ${API_URL}    cookies=${resp.cookies}    verify=False    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    ali    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
     ${resp3}    Post Request    ali    /purchaseOrders    data=${data_str}    headers=${headers1}
     sleep    3s
     Log    ${resp3.request.body}
