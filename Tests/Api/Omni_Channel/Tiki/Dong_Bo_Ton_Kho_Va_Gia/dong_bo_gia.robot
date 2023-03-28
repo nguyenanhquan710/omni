@@ -32,7 +32,8 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
     Thay đổi giá bán theo VND trong bảng giá qua API        AutoPricebook         5000            ${pricebook_id}
     Get giá hàng hóa trong bảng giá qua API                 ${pricebook_id}       ${ma_sp_kv}
     Kiểm tra đồng bộ giá trên Tiki thông qua API            ${id_sp_tiki}
-    [Teardown]    Bật đồng bộ giá      tiki     bang_gia=0
+    [Teardown]    Run keywords                              Lấy thông tin cấu hình thiết lập      tiki
+    ...           AND                                       Bật đồng bộ giá                       tiki     bang_gia=0
 
 [Tiki] Thêm hàng hóa vào bảng giá thiết lập
     [Tags]   KOL-7695   tiki    system    live      dev   api    price
@@ -47,7 +48,8 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
     Thêm mới hàng hóa vào bảng giá qua API                  ${pricebook_id}       ${id_sp_KV}     ${ma_sp_kv}
     Get giá hàng hóa trong bảng giá qua API                 ${pricebook_id}       ${ma_sp_kv}
     Kiểm tra đồng bộ giá trên Tiki thông qua API            ${id_sp_tiki}
-    [Teardown]    Bật đồng bộ giá      tiki     bang_gia=0
+    [Teardown]    Run keywords                              Lấy thông tin cấu hình thiết lập      tiki
+    ...           AND                                       Bật đồng bộ giá                       tiki     bang_gia=0
 
 [Tiki] Xóa hàng hóa khỏi bảng giá thiết lập
     [Tags]   KOL-7696   tiki    system    live      dev   api    price
@@ -63,7 +65,8 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
     Lấy giá của hàng hóa trên sàn tmdt                      ${id_sp_tiki}
     Thay đổi giá bán theo VND trong bảng giá qua API        AutoPricebook         20000           ${pricebook_id}
     Kiểm tra giá của hàng hóa không đồng bộ lên sàn         ${id_sp_tiki}
-    [Teardown]    Bật đồng bộ giá      tiki     bang_gia=0
+    [Teardown]    Run keywords                              Lấy thông tin cấu hình thiết lập      tiki
+    ...           AND                                       Bật đồng bộ giá                       tiki     bang_gia=0
 
 [Tiki] Kiểm tra đồng bộ giá bán khi liên kết hàng hóa
     [Tags]   KOL-10290   tiki    system    live      dev   api    price
@@ -88,7 +91,8 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
     Thay đổi giá bán theo VND trong bảng giá qua API        AutoPricebook         5000            ${pricebook_id}
     Get giá hàng hóa trong bảng giá qua API                 ${pricebook_id}       ${ma_sp_kv}
     Kiểm tra đồng bộ giá trên Tiki thông qua API            ${id_sp_tiki}
-    [Teardown]    Bật đồng bộ giá      tiki     bang_gia=0
+    [Teardown]    Run keywords                              Lấy thông tin cấu hình thiết lập      tiki
+    ...           AND                                       Bật đồng bộ giá                       tiki     bang_gia=0
 
 [Tiki] Kiểm tra đồng bộ giá bán khi import hàng hóa
 #    [Tags]   KOL-10292   tiki    system    live      dev   api    price
@@ -123,7 +127,8 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
     Bật đồng bộ giá                                         tiki                  ${pricebook_id}
     Lấy giá của hàng hóa trên sàn tmdt                      ${id_sp_tiki}
     Kiểm tra đồng bộ giá trên Tiki thông qua API            ${id_sp_tiki}
-    [Teardown]    Bật đồng bộ giá      tiki     bang_gia=0
+    [Teardown]    Run keywords                              Lấy thông tin cấu hình thiết lập      tiki
+    ...           AND                                       Bật đồng bộ giá                       tiki     bang_gia=0
 
 [Tiki] Kiểm tra đồng bộ giá khi tắt tính năng đồng bộ giá
     [Tags]   KOL-10295   tiki    system    live      dev   api    price
@@ -141,7 +146,8 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
     Lấy giá của hàng hóa trên sàn tmdt                      ${id_sp_tiki}
     Thay đổi giá của sản phẩm                               ${ma_sp_kv}
     Kiểm tra giá của hàng hóa không đồng bộ lên sàn         ${id_sp_tiki}
-    [Teardown]    Bật đồng bộ giá      tiki     bang_gia=0
+    [Teardown]    Run keywords                              Lấy thông tin cấu hình thiết lập      tiki
+    ...           AND                                       Bật đồng bộ giá                       tiki     bang_gia=0
 
 [Tiki] Kiểm tra đồng bộ giá bán khi bảng giá bị xóa
     [Tags]   KOL-10296   tiki    system    live      dev   api    price
@@ -158,7 +164,8 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
     Lấy giá của hàng hóa trên sàn tmdt                      ${id_sp_tiki}
     Thay đổi giá của sản phẩm                               ${ma_sp_kv}
     Kiểm tra giá của hàng hóa không đồng bộ lên sàn         ${id_sp_tiki}
-    [Teardown]    Bật đồng bộ giá      tiki     bang_gia=0
+    [Teardown]    Run keywords                              Lấy thông tin cấu hình thiết lập      tiki
+    ...           AND                                       Bật đồng bộ giá                       tiki     bang_gia=0
 
 [Tiki] Đồng bộ giá bán bằng cách update hàng hóa tại danh mục hàng hóa
     [Tags]   KOL-10297   tiki    system    live      dev   api    price
@@ -171,7 +178,8 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
     Tùy chỉnh đồng bộ mapping hàng hóa                      Tiki
     Thay đổi giá của sản phẩm                               ${ma_sp_kv}
     Kiểm tra đồng bộ giá trên Tiki thông qua API            ${id_sp_tiki}
-    [Teardown]    Bật đồng bộ giá      tiki     bang_gia=0
+    [Teardown]    Run keywords                              Lấy thông tin cấu hình thiết lập      tiki
+    ...           AND                                       Bật đồng bộ giá                       tiki     bang_gia=0
 
 *** Keywords ***
 Login qua API

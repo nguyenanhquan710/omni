@@ -49,7 +49,8 @@ ${ma_sp_kv_3}         automapping1nlazada
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết          ${ma_sku_lazada}        ${ma_sp_kv}
     Xóa mapping hàng hóa trên kiotviet                                      ${ma_sku_lazada_2}
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết          ${ma_sku_lazada}        ${ma_sp_kv}
-    [Teardown]    Tùy chỉnh đồng bộ mapping hàng hóa                        lazada                  auto_mapping_product=${False}
+    [Teardown]    Run keywords      Lấy thông tin cấu hình thiết lập        lazada
+                                    Tùy chỉnh đồng bộ mapping hàng hóa      lazada                  auto_mapping_product=${False}
 
 [Lazada] Kiểm tra case thêm nhiều liên kết tại Danh sách liên kết ở Pos và Omni
     [Tags]    KOL-15435  lazada    system   live    dev   api    mapping
@@ -72,7 +73,7 @@ ${ma_sp_kv_3}         automapping1nlazada
     Kiểm tra hàng hóa chưa mapping                                          ${ma_sku_lazada_2}
     Kiểm tra hàng hóa chưa liên kết ở DMHH                                  ${ma_sku_lazada_2}
     [Teardown]     Run keywords     run keyword and ignore error            Delete product thr api  maskulzd15416
-    ...             AND             run keyword and ignore error        Xóa mapping HH Lazada bằng sản phẩm trên sàn     ${lazada_shop}    ${ma_sku_lazada_2}
+    ...             AND             run keyword and ignore error            Xóa mapping HH Lazada bằng sản phẩm trên sàn     ${lazada_shop}    ${ma_sku_lazada_2}
     ...            AND              Lấy thông tin cấu hình thiết lập        lazada
     ...            AND              Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi        lazada              auto_mapping_product=${False}
 
