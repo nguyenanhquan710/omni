@@ -309,7 +309,7 @@ API GET thông tin hàng hóa trên sàn tiktok
     ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}  accept=application/json
     ${path1}        catenate    /omnichannel/getproductbychannelid?ChannelId=${get_channel_id}&BranchId=${BRANCH_ID}&channelType=5&%24skip=0
     ${path2}        catenate    /omnichannel/getproductbychannelid?ChannelId=${get_channel_id}&BranchId=${BRANCH_ID}&channelType=5&%24top=10&%24skip=0&ItemSku=${item_sku}
-    ${path}    set variable if     '${item_sku}'=='no'    ${path1}    ${path2}
+    ${path}    set variable if     '${item_sku}[0]'=='no'    ${path1}    ${path2}
     Create Session    API      ${CHANNEL_API}     headers=${headers}    verify=True
     ${response}=      get Request    API      ${path}
     log         ${response.text}
@@ -348,24 +348,24 @@ API Mapping hàng hóa trên sàn không có SKU với sản phẩm KV sàn tikt
     ${get_channel_id}   Get tiktok channel id thr API                     ${input_tiktok}
     ${response}         API GET thông tin hàng hóa trên sàn tiktok        ${input_tiktok}     ${Item_id_sp_san}
     Log    ${response.text}
-#    ${ten_sp_tren_san}    get value from json      ${response.json()}    $..Data[?(@.ItemSku=='${ma_Sku_sp_san}')].ItemName
-#    ${ItemId}       get value from json            ${response.json()}    $..Data[?(@.ItemSku=='${ma_Sku_sp_san}')].ItemId
-#    ${ten_sp_tren_san}    set variable             ${ten_sp_tren_san}[0]
-#    ${ItemId_2}      set variable if     ${ItemId}    ${ItemId}[0]     0
-#    run keyword if       '${ItemId_2}'=='0'    Fail    Hàng hóa trên sàn có '${ma_Sku_sp_san}' không tồn tại
-#    ${ItemId}     set variable if     '${ItemId_1}'!='no'    ${ItemId_1}    ${ItemId_2}
-#    ${ParentItemId}       get value from json      ${response.json()}    $..Data[?(@.ItemId=='${ItemId}')].ParentItemId
-#    ${ParentItemId}       set variable             ${ParentItemId}[0]
-#    ${retailerID}   get retailerid
-#    ${kv_pr_id}     get product id     ${ma_hh_KV}
-#    ${ten_hh_kv}    ${none}    get product name and price frm api     ${ma_hh_KV}
-#    ${body}    catenate    {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://seller-vn.tiktok.com/product/edit/${ParentItemId}","Id":"${get_map_id}","ItemId":"${ItemId}","ItemName":"${ten_sp_tren_san}","ItemSku":"${ma_Sku_sp_san}","ParentItemId":"${ParentItemId}","ChannelType":2,"Type":1,"RetailerId":${retailerID},"RetailerCode":"${RETAILER_NAME}","BranchId":${branch_id},"ChannelId":${get_channel_id},"IsConnected":false,"KvProductId":${kv_pr_id},"KvProductSku":"${ma_hh_KV}","ErrorMessage":"","Status":"UNLIST","isSearch":true,"productSearchParam":"${ma_hh_KV}","KvProductFullName":"${ten_hh_kv}"}}
-#    log        ${body}
-#    ${headers}   create dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     branchid=${BRANCH_ID}    accept=application/json
-#    create session    session1    ${CHANNEL_API}    headers=${headers}    verify=False
-#    ${response}        post request      session1     /omnichannel/addproductandmapping    data=${body}
-#    log    ${response.text}
-#    Should Be Equal As Strings    ${response.status_code}    200
+   ${ten_sp_tren_san}    get value from json      ${response.json()}    $.Data..ItemName
+   ${ItemId}       get value from json            ${response.json()}    $.Data..ItemId
+   ${ten_sp_tren_san}    set variable             ${ten_sp_tren_san}[0]
+   ${ItemId_2}      set variable if     ${ItemId}    ${ItemId}[0]     0
+# run keyword if       '${ItemId_2}'=='0'    Fail    Hàng hóa trên sàn có '${ma_Sku_sp_san}' không tồn tại
+# ${ItemId}     set variable if     '${ItemId_1}'!='no'    ${ItemId_1}    ${ItemId_2}
+    ${ParentItemId}       get value from json      ${response.json()}    $.Data..ParentItemId
+    ${ParentItemId}       set variable             ${ParentItemId}[0]
+    ${retailerID}   get retailerid
+    ${kv_pr_id}     get product id     ${ma_hh_KV}
+   ${ten_hh_kv}    ${none}    get product name and price frm api     ${ma_hh_KV}
+   ${body}    catenate    {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://seller-vn.tiktok.com/product/edit/${ParentItemId}","ItemId":"${ItemId_2}","ItemName":"${ten_sp_tren_san}","ParentItemId":"${ParentItemId}","ChannelType":2,"Type":1,"RetailerId":${retailerID},"RetailerCode":"${RETAILER_NAME}","BranchId":${branch_id},"ChannelId":${get_channel_id},"IsConnected":false,"KvProductId":${kv_pr_id},"KvProductSku":"${ma_hh_KV}","ErrorMessage":"","Status":"UNLIST","isSearch":true,"productSearchParam":"${ma_hh_KV}","KvProductFullName":"${ten_hh_kv}"}}
+   log        ${body}
+   ${headers}   create dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     branchid=${BRANCH_ID}    accept=application/json
+   create session    session1    ${CHANNEL_API}    headers=${headers}    verify=False
+   ${response}        post request      session1     /omnichannel/addproductandmapping    data=${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
 
 
 
@@ -511,7 +511,7 @@ Tạo đơn đặt hàng tiktok chỉ có itemid
     ${length}           get length       ${parent_id}
     ${data_item}        Create List
     FOR     ${index}    IN RANGE    ${length}
-            ${resp}     api get thông tin hàng hóa trên sàn tiktok       ${input_tiktok}     ${parent_id}[${index}]
+            ${resp}     api get thông tin hàng hóa trên sàn tiktok       ${input_tiktok}     ${parent_id[${index}]}
             log    ${resp.text}
             ${get_item_id}     set variable      ${resp.json()['Data'][0]['ItemId']}
             ${get_parent_item_id}     set variable   ${resp.json()['Data'][0]['ParentItemId']}
@@ -524,7 +524,7 @@ Tạo đơn đặt hàng tiktok chỉ có itemid
     log     ${data_str}
     ${get_tiktok_identitykey_id}         Get tiktok identitykey id thr API       ${input_tiktok}
     ${headers}     Create dictionary     kv-shop-id=${get_tiktok_identitykey_id}   Authorization=${bearertoken}    content-type=application/json;charset=UTF-8    verify=False
-    create session      lolo     ${endpoint_tiktok_tool}      headers=${headers}    verify=False
+    create session      lolo     ${endpoint_tiktok_tool}      headers=${headers}    verify=True
     ${resp} =    post request    lolo    /mock/orders     data=${data_str}
     Log    ${resp.request.body}
     Log    ${resp.json()}

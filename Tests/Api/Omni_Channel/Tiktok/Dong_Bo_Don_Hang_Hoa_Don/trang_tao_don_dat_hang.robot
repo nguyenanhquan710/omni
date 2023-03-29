@@ -10,21 +10,19 @@ Suite Setup  Login qua API
 @{ma_sp_kv}                     AUTOinventoryCaseTIKTOK
 @{ten_sp_kv}                    AUTOinventoryCaseTIKTOK
 @{ma_Sku_sp_san}                144250
-${tiktok_shop}                  An95 Store
-@{parent_id}                    1729582413180143853
-@{Item_id_sp_san}               1729582414257424621
-@{ma_hh_kv}                     TP01macombo10287
+${tiktok_shop}                  TestBigSeller02
+@{parent_id}                    1729594204348713758
+${Item_id_sp_san}               1729594204348779294
+${ma_hh_kv}                     TP01macombo10287
 
 *** Test Cases ***
-Tạo đơn đặt hàng tiktok
+Tạo đơn đặt hàng sàn tiktok chỉ có ItemId
      [Tags]    1111
       Mapping hàng hóa trên sàn theo Itemid    ${tiktok_shop}     ${Item_id_sp_san}        ${ma_hh_KV}
-      #Tạo đơn đặt hàng tiktok     ${parent_id}      ${tiktok_shop}
-      #Chờ đến khi đơn hàng tạo thành công      ${ma_dh_kv}
-      #${id_don_hang}    Lấy ID đơn đặt hàng    ${ma_dh_kv}
-      #Kiểm tra thông tin đơn hàng vừa tạo      ${ma_dh_kv}     ${phone_number}    ${sub_total}    ${name}    ${dia_chi}
-
-
+      Tạo đơn đặt hàng tiktok     ${parent_id}      ${tiktok_shop}
+      Chờ đến khi đơn hàng tạo thành công      ${ma_dh_kv}
+      ${id_don_hang}    Lấy ID đơn đặt hàng    ${ma_dh_kv}
+      Kiểm tra thông tin đơn hàng vừa tạo      ${ma_dh_kv}     ${phone_number}    ${sub_total}    ${name}    ${dia_chi}
 
 
 *** Keywords ***
@@ -52,17 +50,13 @@ Xóa mapping hàng hóa tiktok
 Tạo đơn đặt hàng tiktok
     [Arguments]       ${parent_id}     ${input_tiktok}
     ${get_order_id}    ${name}      ${dia_chi}    ${district}       ${phone_number}    ${sub_total}     Tạo đơn đặt hàng tiktok chỉ có itemid   ${parent_id}    ${input_tiktok}
-#    LOG    ${order_info}
-#    ${order_id}    get dictionary items    ${order_info}
-#    ${order_value}    get dictionary values    ${order_info}
+
      set test variable      ${phone_number}      ${phone_number}
      set test variable      ${get_order_id}      ${get_order_id}
      set test variable      ${name}              ${name}
      set test variable      ${dia_chi}           ${dia_chi}
      set test variable      ${district}          ${district}
      set test variable      ${sub_total}         ${sub_total}
-#   set test variable
-#    ${order_id}    get dictionary keys          ${order_info}
 
   Call webhook tiktok                                         ${get_order_id}         ${input_tiktok}
    ${ma_dh_kv}   Catenate    DHTTS_${get_order_id}
@@ -121,9 +115,7 @@ Chờ đến khi đơn hàng tạo thành công
     [Arguments]     ${ma_dh_kv}
     Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert order exist succeed    ${ma_dh_kv}
 
-#Kiểm tra thông tin đơn hàng vừa tạo
-#    [Arguments]    ${id_don_hang}   ${ma_dh_kv}
-#    API Get thông tin chi tiết đơn đặt hàng tiktok     ${id_don_hang}   ${ma_dh_kv}
+
 
 
 
