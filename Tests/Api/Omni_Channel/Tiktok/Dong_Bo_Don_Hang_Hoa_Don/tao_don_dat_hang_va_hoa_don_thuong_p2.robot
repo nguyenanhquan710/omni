@@ -17,14 +17,19 @@ ${ma_hh_kv}                     TP01macombo10287
 
 *** Test Cases ***
 Tạo đơn đặt hàng sàn tiktok chỉ có ItemId
-     [Tags]    1111
+     [Tags]    KOL-19867    order    tiktok    api   system   dev
       Mapping hàng hóa trên sàn theo Itemid    ${tiktok_shop}     ${Item_id_sp_san}        ${ma_hh_KV}
       Tạo đơn đặt hàng tiktok     ${parent_id}      ${tiktok_shop}
       Chờ đến khi đơn hàng tạo thành công      ${ma_dh_kv}
-      ${id_don_hang}    Lấy ID đơn đặt hàng    ${ma_dh_kv}
+      Lấy ID đơn vừa tạo      ${ma_dh_kv}
       Kiểm tra thông tin đơn hàng vừa tạo      ${ma_dh_kv}     ${phone_number}    ${sub_total}    ${name}    ${dia_chi}
 
 *** Keywords ***
+Lấy ID đơn vừa tạo
+    [Arguments]    ${ma_dh_kv}
+    ${id_don_hang}    Lấy ID đơn đặt hàng    ${ma_dh_kv}
+    set test variable     ${id_don_hang}     ${id_don_hang}
+
 Login qua API
     Get BearerToken as suite variable    admin
     Lấy access token của sàn    tiktok
@@ -100,12 +105,6 @@ Cập nhật đơn hàng thành hóa đơn
     [Arguments]      ${list_sku_san_pham}      ${input_tiktok}       ${order_id}
     Cập nhật đơn đặt hàng tiktok qua API         ${list_sku_san_pham}      ${input_tiktok}      ${order_id}
     Call webhook tiktok      ${order_id}         ${input_tiktok}
-
-Kiểm tra đơn hàng chưa đồng bộ về
-    [Arguments]    ${ma_dh_kv}
-    sleep    30s
-    ${order_id}    run keyword and ignore error    Lấy ID đơn đặt hàng     ${ma_dh_kv}
-    should contain    ${order_id}      FAIL
 
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]     ${ma_dh_kv}
