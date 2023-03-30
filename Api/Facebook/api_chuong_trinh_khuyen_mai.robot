@@ -12,6 +12,26 @@ Resource          ../api_nhanvien.robot
 Resource          ../../Api/Mobile/api_facebook_pos_quan_ly_fanpage.robot
 *** Variables ***
 *** Keywords ***
+Tạo chương trình khuyến mại mobile giảm giá hóa đơn theo VNĐ
+    [Documentation]    mua 2 hàng hóa A -> giảm còn 20k, mua 3 hàng hóa A -> giảm giá 20k
+    [Arguments]     ${campaign_name}    ${han_muc_tien}     ${gia_giam_vnd}     ${campaign_code}=random
+    ${retailer_id}    get retailerid
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=utf-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    ${path}          catenate       /campaigns
+    #### pre body
+    ${random}     generate random string     6     0123456789
+    ${campaign_code}     run keyword if     '${campaign_code}'=='random'    catenate    KM${random}
+    ${start_date}    get time
+    ${end_date}     add time to date     ${start_date}     360 days
+    ${uu_id}    generate random string     18     [NUMBERS]
+    ${body}    set variable    {"Campaign":{"Id":0,"Name":"${campaign_name}","IsActive":true,"ApplyMonths":"","ApplyDates":"","Weekday":"","Hour":"","IsGlobal":true,"ForAllUser":true,"ForAllCusGroup":true,"Type":0,"PromotionType":1,"SalePromotions":[{"Uuid":"${uu_id}","Type":0,"PromotionType":1,"InvoiceValue":${han_muc_tien},"PrereqProductId":null,"PrereqCategoryId":null,"PrereqCategoryIds":null,"PrereqQuantity":null,"PrereqApplySameKind":false,"Discount":${gia_giam_vnd},"DiscountRatio":null,"DiscountType":"VND","ReceivedProductId":null,"ReceivedCategoryId":null,"ReceivedQuantity":null,"ReceivedApplySameKind":false,"ProductDiscount":null,"ProductDiscountRatio":null,"ProductDiscountType":"%","ReceivedVoucherCampaignIds":null,"RetailerId":${retailer_id},"GiftIsBuyProduct":false}],"StartDate":"${start_date}","EndDate":"${end_date}","BirthdayTimeType":1,"LimitPromotionUsageType":1,"RetailerId":${retailer_id},"InvoiceValueType":1,"selectedBranch":[],"selectedBranchObj":[],"selectedUser":[],"selectedUserObj":[],"selectedCustomerGroup":[],"selectedCustomerGroupObj":[],"Code":"${campaign_code}","CampaignBranches":[],"CampaignUsers":[],"CampainCustomerGroups":[]}}
+    log    ${body}
+    Create Session    API     ${API_CAMPAIGN}     headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     Post Request    API    ${path}     data=${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]      ${response}
+
 Lấy thông tin chương trình khuyến mại
     [Arguments]    ${key}    # ${key} là mã chương trình KM hoặc tên chương trình KM
     ${headers}     Create Dictionary    Authorization=${bearertoken}    accept=application/json, text/plain, /     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
