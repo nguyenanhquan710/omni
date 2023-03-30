@@ -80,8 +80,6 @@ ${fb_extended_token}        EAAGINEDhQzIBAIQGcWpy4b6ZB4Dmay3tZAhlupJNCUu7hZCMVHO
 ${fb_pos_retailer_id}       1139555
 ${fb_pos_api_endpoint}      https://fbc.kiotapi.com
 ${endpoint_kvpos_oders}     https://kol.kiotonline.com
-<<<<<<< HEAD
-=======
 ${endpoint_messenger_fb}    https://graph.facebook.com
 
 #Mobile
@@ -89,7 +87,6 @@ ${Retailer}                 xteamtestauto01
 ${retailer_id}              1139555
 ${API_URL_MOBILE}           https://mobile.kiotapi.com
 ${URL_register}             https://internal-api.citigo.com.vn
->>>>>>> feature/KOL-6000
 
 #biến cho tc KOL-16233 kết nối tối đa fanpage facebook
 @{access_token_fb_pos_list}     EAAGINEDhQzIBACnv76ZBdDRDiyKcySXMSsaypaO1woGqLiAa7jHOAN2UYKN1hGnprYkBdQCoex8tNY1SkjmXxehukcj8jWNIQML5w4hnbBr3eYqSVPwXZCD3TvSzA5hlSInnfLj5h9PfdCOh20ON4mOIptgTN9YeUDDw0ZBiJneUVcit0in

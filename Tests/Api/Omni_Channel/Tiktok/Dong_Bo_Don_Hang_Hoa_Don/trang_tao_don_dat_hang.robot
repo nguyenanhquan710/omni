@@ -24,7 +24,6 @@ Tạo đơn đặt hàng sàn tiktok chỉ có ItemId
       ${id_don_hang}    Lấy ID đơn đặt hàng    ${ma_dh_kv}
       Kiểm tra thông tin đơn hàng vừa tạo      ${ma_dh_kv}     ${phone_number}    ${sub_total}    ${name}    ${dia_chi}
 
-
 *** Keywords ***
 Login qua API
     Get BearerToken as suite variable    admin
@@ -42,7 +41,6 @@ Mapping hàng hóa trên sàn theo Itemid
     run keyword and ignore error          Xóa mapping hàng hóa theo Itemid Tiktok thr API        ${tiktok_shop}   ${Item_id_sp_san}[0]     # ${ma_hh_KV}
     API Mapping hàng hóa trên sàn không có SKU với sản phẩm KV sàn tiktok      ${tiktok_shop}       ${Item_id_sp_san}    ${ma_hh_KV}
 
-
 Xóa mapping hàng hóa tiktok
     [Arguments]     ${input_tiktok}       ${ma_Sku_sp_san}      ${ma_hh_KV}
     run keyword and ignore error          Delete product mapping Tiktok thr API        ${input_tiktok}     ${ma_Sku_sp_san}    ${ma_hh_KV}
@@ -50,19 +48,17 @@ Xóa mapping hàng hóa tiktok
 Tạo đơn đặt hàng tiktok
     [Arguments]       ${parent_id}     ${input_tiktok}
     ${get_order_id}    ${name}      ${dia_chi}    ${district}       ${phone_number}    ${sub_total}     Tạo đơn đặt hàng tiktok chỉ có itemid   ${parent_id}    ${input_tiktok}
-
-     set test variable      ${phone_number}      ${phone_number}
-     set test variable      ${get_order_id}      ${get_order_id}
-     set test variable      ${name}              ${name}
-     set test variable      ${dia_chi}           ${dia_chi}
-     set test variable      ${district}          ${district}
-     set test variable      ${sub_total}         ${sub_total}
-
-  Call webhook tiktok                                         ${get_order_id}         ${input_tiktok}
-   ${ma_dh_kv}   Catenate    DHTTS_${get_order_id}
-   ${ma_hd_kv}   Catenate    HDTTS_${get_order_id}
-   set test variable   ${ma_dh_kv}          ${ma_dh_kv}
-   set test variable   ${ma_hd_kv}          ${ma_hd_kv}
+    set test variable      ${phone_number}      ${phone_number}
+    set test variable      ${get_order_id}      ${get_order_id}
+    set test variable      ${name}              ${name}
+    set test variable      ${dia_chi}           ${dia_chi}
+    set test variable      ${district}          ${district}
+    set test variable      ${sub_total}         ${sub_total}
+    Call webhook tiktok                                         ${get_order_id}         ${input_tiktok}
+    ${ma_dh_kv}   Catenate    DHTTS_${get_order_id}
+    ${ma_hd_kv}   Catenate    HDTTS_${get_order_id}
+    set test variable   ${ma_dh_kv}          ${ma_dh_kv}
+    set test variable   ${ma_hd_kv}          ${ma_hd_kv}
 
 Tạo đơn đặt hàng tiktok với payment info
     [Arguments]     ${list_sku_san_pham}      ${input_tiktok}     ${sub_total}=1   ${platform_discount}=0   ${shipping_fee_seller_discount}=0
@@ -114,8 +110,3 @@ Kiểm tra đơn hàng chưa đồng bộ về
 Chờ đến khi đơn hàng tạo thành công
     [Arguments]     ${ma_dh_kv}
     Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    Assert order exist succeed    ${ma_dh_kv}
-
-
-
-
-

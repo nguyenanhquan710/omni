@@ -1,22 +1,16 @@
 *** Settings ***
 Resource           sao_chep_hang_hoa_san_kw.robot
 
-<<<<<<< HEAD
-Suite Setup        Login qua API    DauTshop
-*** Variables ***
-=======
 Suite Setup        Login qua API    ${lzd_shop_1}
 *** Variables ***
 ${lzd_shop_1}            DauTshop
 ${lzd_shop_2}            ${lazada_shop}
->>>>>>> feature/KOL-6000
 ${parent_item_id_1}      2107056961
 ${Item_id_1}             9930838169
 ${Item_id_2}             6183889561
 ${ma_sp_kv}              2111442275-1670292850259-1
-<<<<<<< HEAD
 ${ton_kho}               1000
-${giá}                   66,000
+${gia}                   66,000
 
 *** Test Cases ***
 [Lazada] Check sao chép tất cả trên 1 shop
@@ -73,10 +67,9 @@ ${giá}                   66,000
     Sao chép hàng hóa trên sàn theo ItemId                  DauTshop                      9930838169
     Kiểm tra nội dung đồng bộ trên lịch sử thao tác khi tắt đồng bộ tồn giá         Đồng bộ thông tin số lượng hàng hóa sẵn bán: Lazada shop: Nguyentrangtmk49@gmail.com,
     ...                                                          Số lượng sẵn bán: = Tồn kho - Đặt hàng ${ma_sp_kv} thành công: SL sẵn bán: ${ton_kho}
-
     #Kiểm tra đồng bộ tồn kho trên Lazada thông qua API     2111442275-1670292850259-1       ${ton_kho}
     Kiểm tra nội dung đồng bộ trên lịch sử thao tác khi tắt đồng bộ tồn giá       Đồng bộ thông tin giá bán hàng hóa: Lazada shop: Nguyentrangtmk49@gmail.com, Bảng giá bán:
-    ...                                                                         Bảng giá khuyến mãi: Bảng giá chung - ${ma_sp_kv} thành công: Giá bán:${giá}
+    ...                                                                         Bảng giá khuyến mãi: Bảng giá chung - ${ma_sp_kv} thành công: Giá bán:${gia}
     [Teardown]    run keyword and ignore error    Xóa HH vừa sao chép theo item_id        DauTshop       9930838169
 
 [Lazada] Check sao chép ở bước 2 sau khi kết nối shop bật đồng bộ tồn giá
@@ -88,8 +81,6 @@ ${giá}                   66,000
     Bật đồng bộ giá                                         lazada
     Kiểm tra nội dung đồng bộ trên lịch sử thao tác khi bật đồng bộ tồn giá        Đồng bộ thông tin số lượng hàng hóa sẵn bán: LAZADA shop: Nguyentrangtmk49@gmail.com, Số lượng sẵn bán: = Tồn kho - Đặt hàng - ${ma_sp_kv} thành công
     ...                                                          SL sẵn bán: ${ton_kho}
-#    Kiểm tra nội dung đồng bộ trên lịch sử thao tác        Đồng bộ thông tin giá bán hàng hóa: Lazada shop: Nguyentrangtmk49@gmail.com, Bảng giá bán:
-#    #...                                                                         Bảng giá khuyến mãi: Bảng giá chung - ${ma_sp_kv} thành công: Giá bán:${giá}
     [Teardown]    run keyword and ignore error    Xóa HH vừa sao chép theo item_id        DauTshop       9930838169
 
 [Lazada] Check chọn sẵn bảng giá KM đồng bộ sau đó sao chép
@@ -113,11 +104,6 @@ ${giá}                   66,000
    Sao chép hàng hóa trên sàn theo ItemId                   DauTshop          9904656065
    Kiểm tra thông tin hàng hóa trong bảng giá               20                20145        D001-Blue-35
    [Teardown]    run keyword and ignore error    Xóa HH vừa sao chép theo Parent_Id        DauTshop           ${parent_item_id_1}
-
-
-
-
-=======
 
 *** Test Cases ***
 [Lazada] Check sao chép tất cả trên 1 shop

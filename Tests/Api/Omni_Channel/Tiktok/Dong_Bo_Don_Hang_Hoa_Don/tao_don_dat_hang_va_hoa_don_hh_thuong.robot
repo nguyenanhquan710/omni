@@ -11,8 +11,6 @@ Suite Setup  Login qua API
 @{ten_sp_kv}                    Tạo đơn hàng Tiktok ordertiktok7w8q
 @{ma_Sku_sp_san}                sporrdercn17279
 
-
-
 @{ma_Sku_sp_san_2}              SP0004
 @{ma_sp_kv_2}                   AUTOorderTIKTOK
 @{ten_sp_kv_2}                  AUTOorderTIKTOK

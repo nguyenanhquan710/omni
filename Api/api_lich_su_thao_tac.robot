@@ -17,11 +17,8 @@ Lấy nội dung Lịch sử thao tác trang 1 qua API
     ${time}     get current date     result_format=%H
     ${yesterday}    subtract time from date     ${today}    1d    result_format=%Y-%m-%d
     ${lstt_path}    Set Variable  /logs?format=json&%24inlinecount=allpages&BranchIds=${BRANCH_ID}&ActionIds=&UserIds=&FunctionIds=&FromDate=${yesterday}T${time}%3A00%3A00.000Z&ToDate=${today}T${time}%3A00%3A00.000Z&%24top=90
-<<<<<<< HEAD
-=======
     ${lstt_path}     run keyword if     '${action_ids}'!='no'    replace string     ${lstt_path}     ActionIds=      ActionIds=${action_ids}
     ...    ELSE    set variable    ${lstt_path}
->>>>>>> feature/KOL-6000
     Log    ${lstt_path}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8    Retailer=${RETAILER_NAME}
     Create Session    ss1    ${API_URL}       verify=True   timeout=${timeout}     max_retries=${max_retries}

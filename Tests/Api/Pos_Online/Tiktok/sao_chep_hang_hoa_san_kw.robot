@@ -56,7 +56,7 @@ Kiểm tra hàng hóa đã sao chép đúng
     ${List_code_hh_kv}     get value from json    ${tt_hh.json()}     $.Data..KvProductSku
     ${length}    get length     ${List_id_hh_kv}
     ${List_item_sku}     get value from json    ${tt_hh.json()}     $.Data..ItemSku
-     FOR    ${i}    IN RANGE     ${length}
+    FOR    ${i}    IN RANGE     ${length}
         run keyword if     '${List_id_hh_kv[${i}]}'!='0'     should be equal as strings     ${List_item_sku[${i}]}     ${List_code_hh_kv[${i}]}
     END
     ${length}    get length     ${List_ten_hh_kv}
