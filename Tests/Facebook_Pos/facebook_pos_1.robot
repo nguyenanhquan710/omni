@@ -20,8 +20,8 @@ ${pass_fb}          KiotOnline@1234567
 ${page_fb_1}        Page này Hồng tạo để đi comment dạo
 ${page_fb_2}        U là trời.
 ${url_fb}           https://facebook.com
-${email_fb_mai_ho}  toantest000@gmail.com
-${pass_fb_mai_ho}   abc@123456
+${email_fb_mai_ho}  xteamtestauto01@gmail.com
+${pass_fb_mai_ho}   Citigo@123
 
 *** Test Cases ***
 Check tin nhắn mới
