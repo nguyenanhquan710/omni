@@ -149,7 +149,7 @@ Kiểm tra không đồng bộ các phí về phí trả DTGH
 Kiểm tra đồng bộ phí về phí trả DTGH
     [Arguments]    ${ma_dh}         ${phi_tra_DTGH}
     ${resp}    Lấy thông tin đơn đặt hàng    ${ma_dh}
-    ${Partner_invoiced}     get value from json    ${resp.json()}       $.InvoiceDeliveries..TotalPrice
+    ${Partner_invoiced}     get value from json    ${resp.json()}       $.InvoiceDeliveries..Price
     ${Partner_invoiced}     set variable    ${Partner_invoiced}[0]
     ${Partner_invoiced}     convert to string    ${Partner_invoiced}
     should be equal as numbers    ${Partner_invoiced}      ${phi_tra_DTGH}

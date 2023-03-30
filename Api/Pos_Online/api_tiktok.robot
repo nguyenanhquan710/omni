@@ -99,14 +99,13 @@ Bật/Tắt đồng bộ đơn hàng tiktok posonline
     ...     IsSyncPrice=${is_sync_price}
     ...     IsSyncOnHand=${is_sync_onhand}
     ...     IsSyncOrder=${is_sync_order}
-    ...     AuthId=${${san_tmdt}_auth_id_pos}
+    ...     AuthId=${auth_id}
     ${headers}   create dictionary
     ...     Authorization=${bearertoken}
     ...     branchid=${BRANCH_ID}
     ...     retailer=${RETAILER_NAME}
     ...     Content-Type=application/json
     ${new_json}=      evaluate        json.dumps(${new_json})                 json
-    ${new_json}     replace string    ${new_json}   "${${san_tmdt}_auth_id_pos}"    ${${san_tmdt}_auth_id_pos}
     log     ${new_json}
     create session    API   ${CHANNEL_API}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /tiktok   data=${new_json}  headers=${headers}

@@ -74,9 +74,10 @@ Bình luận vào page
 #    [Arguments]    ${fb_link}=https://www.facebook.com/permalink.php?story_fbid=327857792508541&id=101837475110575       ${user}=Thiên Thiên
     [Arguments]    ${fb_link}=https://www.facebook.com/permalink.php?story_fbid=pfbid02AUStJ2g7EXVLVHmNBAFGv6ztBX3GsLXp3F3bwRGCyFfunEvRczAAmdAFYVWTdT13l&id=101837475110575      ${user}=Thùy Minh
     go to                               ${fb_link}
-    wait element and click              ${button_chon_vai_tro}
-    wait element and click              //div[@role='menu']//span[text()='${user}']
-    sleep   1s
+    wait until page finish loading
+#    wait element and click              ${button_chon_vai_tro}
+#    wait element and click              //div[@role='menu']//span[text()='${user}']
+#    sleep   1s
     ${random_str}                       generate random string      5     [LETTERS]
     set test variable                   ${binh_luan}                ${random_str}
     wait element and input text         ${input_nhap_binh_luan}     ${random_str}
@@ -285,6 +286,7 @@ ${button_gui_tin_nhan_fbpos}            //a[@title='Gửi']
 ${button_dong_y}                        //button[text()=' Đồng ý ']
 ${popup_xoa_binh_luan_thanh_cong}       //div[@aria-label='Xóa bình luận thành công']
 ${button_chon_vai_tro}                  //button[@aria-label='Nút chọn vai trò']
+${nut_chon_vai_tro}                     //div[@aria-label="Công cụ chọn vai trò"]
 ${icon_gui_tin_nhan}                    //a[@title='Gửi tin nhắn']
 ${textarea_tin_nhan_reply}              //chat-private-reply//textarea[@id='chatReplyTextArea']
 ${icon_gui_tin_nhan_reply}              //div[preceding-sibling::div/h4[text()='Tin nhắn mới']]//a[@title='Gửi']
