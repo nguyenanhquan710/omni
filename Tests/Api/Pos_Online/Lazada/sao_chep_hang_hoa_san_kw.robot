@@ -7,7 +7,6 @@ Resource           ../../../../Api/Pos_Online/api_thiet_lap_hang_hoa_lazada.robo
 Resource           ../../../../Api/api_hanghoa.robot
 Resource           ../../../../Api/api_lich_su_thao_tac.robot
 
-*** Variables ***
 *** Keywords ***
 Kiểm tra đồng bộ tồn giá lên sàn
     [Arguments]    ${lazada_shop}     ${ma_sku_san}     ${ton_moi}    ${gia_moi}
@@ -100,7 +99,7 @@ Xóa tất cả hàng hóa đã sao chép trên 1 shop
     log     ${list_item_id}
     ${length}    get length     ${list_item_id}
     FOR    ${i}    IN RANGE     ${length}
-        run keyword and ignore error    delete product thr api         ${list_item_sku_san}[${i}]
+        run keyword and ignore error    delete product thr api         ${list_item_sku}[${i}]
         ${tt_hh}    api get thông tin hàng hóa trên sàn lazada    ${ten_shop}    ${list_item_id[${i}]}
         ${check}    run keyword and return status    Should contain    ${tt_hh.text}     KvProductSku":""
         run keyword if    '${check}'=='False'     api_lazada.Xóa mapping HH Lazada bằng sản phẩm trên sàn    ${ten_shop}    ${list_item_id[${i}]}
@@ -129,7 +128,7 @@ Kiểm tra mapping hàng hóa trước khi sao chép
     ${res}    API GET thông tin hàng hóa trên sàn Lazada          ${shop_name}       ${sku_sp_lazada}
     Log    ${res}
     ${check}    run keyword and return status      should contain               ${res.text}         "KvProductSku":""
-    run keyword if    '${check}'=='True'     run keyword    Sao chép hàng hóa trên sàn theo ItemId    ${shop_name}   ${sku_sp_lazada}
+    run keyword if    '${check}'=='True'     run keyword    Sao chép hàng hóa trên sàn theo ItemId
 
 Kiểm tra sau khi sao chép hàng đã có lk
     [Arguments]     ${ten_shop}     ${ten_hang_hoa}      ${code}
@@ -146,9 +145,9 @@ Sửa mã hàng kv sau khi sao chép
     Update product thr API      none     ${Ma_sp}    ${Ma_moi}    none   none
 
 Hủy lk hàng hóa khi đang bật auto mapping
-     [Arguments]    ${shop_name}    ${sku_sp_san}    @{check_msg_list}
-     ${resp}    Xóa mapping HH Lazada bằng sản phẩm trên sàn khi đang bật auto mapping       ${shop_name}    ${sku_sp_san}
-     should contains      ${resp.text}    @{check_msg_list}
+    [Arguments]    ${shop_name}    ${sku_sp_san}    @{check_msg_list}
+    ${resp}    Xóa mapping HH Lazada bằng sản phẩm trên sàn khi đang bật auto mapping       ${shop_name}    ${sku_sp_san}
+    should contains      ${resp.text}    @{check_msg_list}
 
 Kiểm tra đồng bộ giá trên lazada thông qua API
     [Arguments]     ${shop_name}      ${gia}       ${sku_sp_san}
@@ -203,6 +202,16 @@ Kiểm tra thông tin hàng hóa trong bảng giá
     Log    ${resp1}
     ${check}    run keyword and return status      should contain                ${resp1.text}      "Code":"${Code}"
     run keyword if    '${check}'=='False'     fail     Hàng hóa không có trong bảng giá
+
+Xóa HH vừa sao chép theo item_id
+     [Arguments]    ${ten_shop}    ${Item_id}
+    ${channel_id}    get lazada channel id thr api   ${ten_shop}
+    Lấy thông tin cấu hình thiết lập            lazada      ${channel_id}
+    Tùy chỉnh đồng bộ mapping hàng hóa          lazada    False
+    run keyword and ignore error    delete product thr api        ${Item_id}
+    ${tt_sp_san}    api get thông tin hàng hóa trên sàn lazada    ${ten_shop}    ${Item_id}
+    ${check}    run keyword and return status    Should contain    ${tt_sp_san.text}     KvProductSku":""
+    run keyword if    '${check}'=='False'     api_lazada.Xóa mapping HH Lazada bằng sản phẩm trên sàn    ${ten_shop}    ${Item_id}
 
 Xóa HH vừa sao chép theo item sku
     [Arguments]    ${ten_shop}    ${item_sku}    # có thể truyền item id, hoặc tên hàng hóa

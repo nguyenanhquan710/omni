@@ -9,7 +9,6 @@ Resource          ../Api/api_thietlap.robot
 
 *** Variables ***
 ${tiktok_host}                                      https://open-api.tiktokglobalshop.com
-#${endpoint_tiktok_tool}                                   https://kvpos.com:57822
 ${endpoint_tiktok_get_product_detail}               /api/products/details
 ${endpoint_tiktok}                                  /tiktoks
 ${endpoint_product_tiktok}                          /omnichannel/getproductbychannelid?ChannelId={0}&BranchId={1}&channelType=5&ItemSku={2}
@@ -253,7 +252,7 @@ Get item sku tiktok by kv product sku
     Return From Keyword                                            ${get_item_sku}
 
 Delete product mapping Tiktok thr API
-   [Arguments]     ${input_tiktok}     ${ma_Sku_sp_san}    ${ma_sp_KV}
+   [Arguments]     ${input_tiktok}     ${ma_Sku_sp_san}   ${ma_sp_KV}
     ${get_item_id}     ${get_map_id}       Get map id, item id in Tiktok by product code thr API     ${input_tiktok}    ${ma_Sku_sp_san}
     ${get_channel_id}   Get tiktok channel id thr API                     ${input_tiktok}
     ${get_product_id}   Get product id thr API                            ${ma_sp_KV}
@@ -261,6 +260,21 @@ Delete product mapping Tiktok thr API
     Log    ${data_str}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}      Content-Type=application/json;    accept=application/json
     Create Session    lolo    ${CHANNEL_API}    cookies=${resp.cookies}       verify=True
+    ${resp}=    Post Request    lolo    ${endpoint_delete_mapping}        data=${data_str}    headers=${headers}
+    Log    ${resp.request.body}
+    Log    ${resp.json()}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200
+
+Xóa mapping hàng hóa theo Itemid Tiktok thr API
+   [Arguments]     ${input_tiktok}    ${Item_id_sp_san}     #${ma_hh_kv}
+    ${get_channel_id}   Get tiktok channel id thr API                     ${input_tiktok}
+    ${resp}    API GET thông tin hàng hóa trên sàn tiktok             ${input_tiktok}      ${Item_id_sp_san}
+    ${get_kvproductid}    get value from json    ${resp.json()}    $.Data..KvProductId
+    ${data_str}    Set Variable     {"ChannelId":${get_channel_id},"KvProductId":${get_kvproductid}[0],"ChannelProductId":${Item_id_sp_san}}
+    Log    ${data_str}
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}      Content-Type=application/json;    accept=application/json
+    Create Session    lolo    ${CHANNEL_API}    cookies=${resp.cookies}       verify=False
     ${resp}=    Post Request    lolo    ${endpoint_delete_mapping}        data=${data_str}    headers=${headers}
     Log    ${resp.request.body}
     Log    ${resp.json()}
@@ -290,7 +304,7 @@ API GET thông tin hàng hóa trên sàn tiktok
     ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}  accept=application/json
     ${path1}        catenate    /omnichannel/getproductbychannelid?ChannelId=${get_channel_id}&BranchId=${BRANCH_ID}&channelType=5&%24skip=0
     ${path2}        catenate    /omnichannel/getproductbychannelid?ChannelId=${get_channel_id}&BranchId=${BRANCH_ID}&channelType=5&%24top=10&%24skip=0&ItemSku=${item_sku}
-    ${path}    set variable if     '${item_sku}'=='no'    ${path1}    ${path2}
+    ${path}    set variable if     '${item_sku}[0]'=='no'    ${path1}    ${path2}
     Create Session    API      ${CHANNEL_API}     headers=${headers}    verify=True
     ${response}=      get Request    API      ${path}
     log         ${response.text}
@@ -318,6 +332,29 @@ API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok
     log        ${body}
     ${headers}   create dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     branchid=${BRANCH_ID}    accept=application/json
     create session    session1    ${CHANNEL_API}    headers=${headers}    verify=True
+    ${response}        post request      session1     /omnichannel/addproductandmapping    data=${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+
+API Mapping hàng hóa trên sàn không có SKU với sản phẩm KV sàn tiktok
+    [Documentation]    ADD mapping hàng hóa tại danh sách hàng liên kết
+    [Arguments]         ${input_tiktok}      ${Item_id_sp_san}    ${ma_hh_KV}
+    ${get_channel_id}   Get tiktok channel id thr API                     ${input_tiktok}
+    ${response}         API GET thông tin hàng hóa trên sàn tiktok        ${input_tiktok}     ${Item_id_sp_san}
+    Log    ${response.text}
+    ${ten_sp_tren_san}    get value from json      ${response.json()}    $.Data..ItemName
+    ${ItemId}       get value from json            ${response.json()}    $.Data..ItemId
+    ${ten_sp_tren_san}    set variable             ${ten_sp_tren_san}[0]
+    ${ItemId_2}      set variable if     ${ItemId}    ${ItemId}[0]     0
+    ${ParentItemId}       get value from json      ${response.json()}    $.Data..ParentItemId
+    ${ParentItemId}       set variable             ${ParentItemId}[0]
+    ${retailerID}   get retailerid
+    ${kv_pr_id}     get product id     ${ma_hh_KV}
+    ${ten_hh_kv}    ${none}    get product name and price frm api     ${ma_hh_KV}
+    ${body}    catenate    {"ChannelProduct":{"BasePrice":0,"Price":0,"OnHand":0,"OnOrder":0,"Reserved":0,"EditChannelUrl":"https://seller-vn.tiktok.com/product/edit/${ParentItemId}","ItemId":"${ItemId_2}","ItemName":"${ten_sp_tren_san}","ParentItemId":"${ParentItemId}","ChannelType":2,"Type":1,"RetailerId":${retailerID},"RetailerCode":"${RETAILER_NAME}","BranchId":${branch_id},"ChannelId":${get_channel_id},"IsConnected":false,"KvProductId":${kv_pr_id},"KvProductSku":"${ma_hh_KV}","ErrorMessage":"","Status":"UNLIST","isSearch":true,"productSearchParam":"${ma_hh_KV}","KvProductFullName":"${ten_hh_kv}"}}
+    log        ${body}
+    ${headers}   create dictionary    Retailer=${RETAILER_NAME}    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     branchid=${BRANCH_ID}    accept=application/json
+    create session    session1    ${CHANNEL_API}    headers=${headers}    verify=False
     ${response}        post request      session1     /omnichannel/addproductandmapping    data=${body}
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -407,6 +444,104 @@ Tạo đơn đặt hàng tiktok qua API    #order_status = 111
     ${get_order_id}        Get data from response json     ${resp.json()}      $..order_id
     log to console      đã tạo đơn ${get_order_id}
     Return From Keyword    ${get_order_id}
+
+Tạo đơn đặt hàng tiktok qua API_1   #order_status = 111
+    [Arguments]    ${list_sku_sp_san}    ${input_tiktok}    ${order_status}=111      ${sub_total}=100000     ${shipping_fee}=1000    ${payment_method}=CASH_ON_DELIVERY
+    ${random_string}    generate random string    10
+    ${random_no}        generate random string    10    [NUMBERS]
+    ${dia_chi}          catenate        AUTO_ADDRESS_ ${random_string}
+    ${city}             catenate        AUTO_City_ ${random_string}
+    ${district}         catenate        AUTO_district_ ${random_string}
+    ${name}             catenate        AUTO_name_ ${random_string}
+    ${tracking_number}  catenate         ${random_no}
+    ${phone_number}     catenate         ${random_no}
+    ${length}           get length    ${list_sku_sp_san}
+    ${data_item}        Create List
+    FOR     ${index}    IN RANGE    ${length}
+            ${resp}     api get thông tin hàng hóa trên sàn tiktok      ${input_tiktok}   ${list_sku_sp_san}[${index}]
+            log    ${resp.text}
+            ${product_name}     set variable    ${resp.json()['Data'][0]['ItemName']}
+            ${get_item_id}     set variable     ${resp.json()['Data'][0]['ItemId']}
+            ${seller_SKU}      set variable     ${resp.json()['Data'][0]['ItemSku']}
+            ${item_image}      set variable     ${resp.json()['Data'][0]['ItemImages']}
+            ${get_parent_item_id}     set variable     ${resp.json()['Data'][0]['ParentItemId']}
+            ${get_map_id}     set variable     ${resp.json()['Data'][0]['Id']}
+            append to list    ${data_item}    {"product_id": "${get_parent_item_id}", "product_name": "${product_name}", "quantity": 1, "seller_sku": "${seller_SKU}", "sku_display_status": 111, "sku_ext_status": 0, "sku_id": "${get_item_id}", "sku_image": "${item_image}", "sku_name": "${list_sku_sp_san[${index}]}", "sku_original_price": 10000, "sku_platform_discount": 0, "sku_sale_price": 10000, "sku_seller_discount": 0, "sku_type": 3}
+    END
+    log     ${data_item}
+    ${data_item}    set variable    ${data_item}[0]
+    log     ${data_item}
+    ${data_str}     set variable     {"order_id": "","order_status": ${order_status}, "buyer_message": "", "buyer_uid": "7494476762061441701", "cancel_order_sla": 1653709017, "delivery_option": "STANDARD", "ext_status": 0, "fulfillment_type": 0, "item_list": [${data_item}],"order_line_list":[{"order_line_id": "576515151586167461", "sku_id": "${get_item_id}"}],"package_list": [ { "package_id": "1152951557126326949" } ], "payment_info": { "currency": "VND", "original_shipping_fee": 2315720, "original_total_product_price": 100000, "platform_discount": 0, "seller_discount": 0, "shipping_fee": "${shipping_fee}", "shipping_fee_platform_discount": 0, "shipping_fee_seller_discount": 2315720, "sub_total": ${sub_total}, "taxes": 0, "total_amount": 100000 }, "payment_method": "${payment_method}", "receiver_address_updated": 0, "recipient_address": { "address_detail": "${dia_chi}", "address_line_list": [], "city": "${city}", "district": "${district}", "full_address": "${dia_chi}", "name": "${name}", "phone": "${phone_number}", "region": "VN", "region_code": "VN", "state": "${city}", "town": "", "zipcode": "" }, "rts_sla": 1652672217, "shipping_provider": "TT Virtual JNT express", "shipping_provider_id": "6617675021119438849", "tracking_number": "${tracking_number}", "tts_sla": 1652845017 }
+    log     ${data_str}
+    ${get_tiktok_identitykey_id}         Get tiktok identitykey id thr API       ${input_tiktok}
+    ${headers}     Create dictionary     kv-shop-id=${get_tiktok_identitykey_id}   Authorization=${bearertoken}    content-type=application/json;charset=UTF-8    verify=False
+    create session      lolo     ${endpoint_tiktok_tool}      headers=${headers}    verify=False
+    ${resp} =    post request    lolo    /mock/orders     data=${data_str}
+    Log    ${resp.request.body}
+    Log    ${resp.json()}
+    log    ${resp.status_code}
+    Should Be Equal As Strings     ${resp.status_code}     200
+    ${get_order_id}        Get data from response json     ${resp.json()}      $..order_id
+    log to console      đã tạo đơn ${get_order_id}
+    Return From Keyword    ${get_order_id}
+
+Tạo đơn đặt hàng tiktok chỉ có itemid
+    [Arguments]    ${parent_id}   ${input_tiktok}    ${order_status}=111      ${sub_total}=100000     ${shipping_fee}=1000    ${payment_method}=CASH_ON_DELIVERY
+    ${random_string}    generate random string    10
+    ${random_no}        generate random string    10    [NUMBERS]
+    ${dia_chi}          catenate        AUTO_ADDRESS_ ${random_string}
+    ${city}             catenate        AUTO_City_ ${random_string}
+    ${district}         catenate        AUTO_district_ ${random_string}
+    ${name}             catenate        AUTO_name_ ${random_string}
+    ${tracking_number}  catenate         ${random_no}
+    ${phone_number}     catenate         ${random_no}
+    ${length}           get length       ${parent_id}
+    ${data_item}        Create List
+    FOR     ${index}    IN RANGE    ${length}
+            ${resp}     api get thông tin hàng hóa trên sàn tiktok       ${input_tiktok}     ${parent_id[${index}]}
+            log    ${resp.text}
+            ${get_item_id}     set variable      ${resp.json()['Data'][0]['ItemId']}
+            ${get_parent_item_id}     set variable   ${resp.json()['Data'][0]['ParentItemId']}
+            append to list    ${data_item}    {"product_id": "${get_parent_item_id}", "product_name": "", "quantity": 1, "seller_sku": "", "sku_display_status": 111, "sku_ext_status": 0, "sku_id": "${get_item_id}", "sku_image": "", "sku_name": "", "sku_original_price": 100000, "sku_platform_discount": 0, "sku_sale_price": 10000, "sku_seller_discount": 0, "sku_type": 3}
+    END
+    log     ${data_item}
+    ${data_item}    set variable    ${data_item}[0]
+    log     ${data_item}
+    ${data_str}     set variable     {"order_id": "","order_status": ${order_status}, "buyer_message": "", "buyer_uid": "7494476762061441701", "cancel_order_sla": 1653709017, "delivery_option": "STANDARD", "ext_status": 0, "fulfillment_type": 0, "item_list": [${data_item}],"order_line_list":[{"order_line_id": "576515151586167461", "sku_id": "${get_item_id}"}],"package_list": [ { "package_id": "1152951557126326949" } ], "payment_info": { "currency": "VND", "original_shipping_fee": 23157, "original_total_product_price": 100000, "platform_discount": 0, "seller_discount": 0, "shipping_fee": "${shipping_fee}", "shipping_fee_platform_discount": 0, "shipping_fee_seller_discount": 2315720, "sub_total": ${sub_total}, "taxes": 0, "total_amount": 100000 }, "payment_method": "${payment_method}", "receiver_address_updated": 0, "recipient_address": { "address_detail": "${dia_chi}", "address_line_list": [], "city": "${city}", "district": "${district}", "full_address": "${dia_chi}", "name": "${name}", "phone": "${phone_number}", "region": "VN", "region_code": "VN", "state": "${city}", "town": "", "zipcode": "" }, "rts_sla": 1652672217, "shipping_provider": "TT Virtual JNT express", "shipping_provider_id": "6617675021119438849", "tracking_number": "${tracking_number}", "tts_sla": 1652845017 }
+    log     ${data_str}
+    ${get_tiktok_identitykey_id}         Get tiktok identitykey id thr API       ${input_tiktok}
+    ${headers}     Create dictionary     kv-shop-id=${get_tiktok_identitykey_id}   Authorization=${bearertoken}    content-type=application/json;charset=UTF-8    verify=False
+    create session      lolo     ${endpoint_tiktok_tool}      headers=${headers}    verify=True
+    ${resp} =    post request    lolo    /mock/orders     data=${data_str}
+    Log    ${resp.request.body}
+    Log    ${resp.json()}
+    log    ${resp.status_code}
+    Should Be Equal As Strings     ${resp.status_code}     200
+    ${get_order_id}        Get data from response json     ${resp.json()}      $..order_id
+    log to console      đã tạo đơn ${get_order_id}
+    [Return]    ${get_order_id}    ${name}      ${dia_chi}    ${district}       ${phone_number}    ${sub_total}
+
+API Get thông tin chi tiết đơn đặt hàng tiktok
+    [Arguments]  ${id_don_hang}     ${input_ma_dh}      # mã đơn hàng chỉ nhập phần sau dấu _ ex: KOL1661138557742     không nhập DHSPE_KOL1661138557742
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    ${path}        catenate        orders/${id_don_hang}/details?format=json&Includes=Product&Includes=ProductFormulaHistory&%24inlinecount=allpages
+    ${path}    replace string using regexp        ${path}     {}     ${input_ma_dh}
+    log    ${path}
+    Create Session    API    ${API_URL}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     get Request    API    ${path}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
+Kiểm tra thông tin đơn hàng vừa tạo
+    [Arguments]         ${ma_dh_kv}    ${phone_number}    ${sub_total}    ${name}    ${dia_chi}
+    ${resp}    Lấy thông tin đơn đặt hàng   ${ma_dh_kv}
+    #${tt_dh}       API Get thông tin chi tiết đơn đặt hàng tiktok      ${id_don_hang}    ${ma_dh_kv}
+    should be equal as strings    ${resp.json()['InvoiceDeliveries'][0]['ContactNumber']}        ${phone_number}
+    ${SubTotal1}    convert to integer    ${resp.json()['SubTotal']}
+    should be equal as strings    ${SubTotal1}          ${sub_total}
+    should be equal as strings    ${resp.json()['InvoiceDeliveries'][0]['Receiver']}          ${name}
+    should be equal as strings    ${resp.json()['InvoiceDeliveries'][0]['Address']}         ${dia_chi}
 
 Tạo order settlements cho đơn tiktok
     [Arguments]     ${order_id}    ${input_tiktok}     ${payment_fee}=100   ${platform_commission}=100    ${flat_fee}=100     ${sales_fee}=100    ${affiliate_commission}=100    ${vat}=100   ${shipping_fee_adjustment}=100  ${shipping_fee}=100    ${settlement_amount}=100
@@ -542,4 +677,3 @@ Tạo - sửa đơn trả hàng hoàn tiền tiktok
     Should Be Equal As Strings     ${resp.status_code}     200
     ${reverse_order_id}     set variable     ${resp.json()['data']['reverse_order_id']}
     [Return]      ${reverse_order_id}
-
