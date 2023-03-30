@@ -12,7 +12,19 @@ Lấy thông tin hàng hóa đã sao chép tại danh mục hàng hóa
     ${pr_id}    get product id     ${ten_hang_hoa}
     ${path}    set variable    /branchs/${BRANCH_ID}/masterproducts?format=json&Includes=ProductAttributes&MasterProductId=${pr_id}
     ${headers}    Create Dictionary     Authorization=${bearertoken}    content-type=application/json    retailer=${RETAILER_NAME}    Accept=application/json
-    Create Session    lolo1    ${API_URL}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    Create Session    lolo1    ${API_URL}     verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    get Request    lolo1    ${path}      headers=${headers}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    [Return]     ${resp1}
+
+Lấy thông tin hàng hóa trên danh sách liên kết
+    [Documentation]    các hàng hóa cùng phân loại thì có cùng ParentItemId
+    [Arguments]        ${so_luong}=20     ${channel_id}=${channel_id}
+    # lấy thông tin hàng hóa trang 1
+    ${path}    set variable    /omnichannel/getproductbychannelid?ChannelId=${channel_id}&BranchId=${BRANCH_ID}&channelType=5&%24top=${so_luong}&%24skip=0
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    content-type=application/json    retailer=${RETAILER_NAME}    Accept=application/json
+    Create Session    lolo1    ${CHANNEL_API}     verify=False   timeout=${timeout}     max_retries=${max_retries}
     ${resp1}=    get Request    lolo1    ${path}      headers=${headers}
     Log    ${resp1.text}
     Should Be Equal As Strings    ${resp1.status_code}    200

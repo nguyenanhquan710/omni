@@ -92,7 +92,8 @@ ${ten_nhom}           auto_test
     Lấy thông tin tồn kho hh KV                                         ${sku_sp_2}
     Lấy item id của sản phẩm                                            ${lazada_shop}       ${sku_sp_2}
     Kiểm tra đồng bộ tồn kho trên Lazada thông qua API                  GHDT0011      ${ton_kho}
-    [Teardown]     run keywords      Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi             lazada                    auto_delete_mapping_product=${False}
+    [Teardown]     run keywords         Lấy thông tin cấu hình thiết lập                lazada
+    ...     AND    Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi             lazada                    auto_delete_mapping_product=${False}
     ...     AND    Cập nhật mã hàng hóa qua API       ${sku_sp_2}       pro     ${ma_hh_KV}    # đổi lại mã hh
 
 [Lazada] Kiểm tra đồng bộ tồn kho với hàng dịch vụ

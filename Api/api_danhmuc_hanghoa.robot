@@ -1863,6 +1863,18 @@ Get product id thr API
     ${get_prd_id}    Get data from response json    ${resp}    ${jsonpath_id_sp}
     Return From Keyword    ${get_prd_id}
 
+Get KV ProductID
+    [Arguments]  ${id_don_hang}     ${input_ma_dh}      # mã đơn hàng chỉ nhập phần sau dấu _ ex: KOL1661138557742     không nhập DHSPE_KOL1661138557742
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    ${path}        catenate        orders/${id_don_hang}/details?format=json&Includes=Product&Includes=ProductFormulaHistory&%24inlinecount=allpages
+    ${path}    replace string using regexp        ${path}     {}     ${input_ma_dh}
+    log    ${path}
+    Create Session    API    ${API_URL}    headers=${headers}    verify=False   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     get Request    API    ${path}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
 Assert data in case create unit product
     [Arguments]    ${input_mahang}    ${input_ten_sp}    ${input_nhomhang}    ${input_ton}    ${input_giavon}    ${input_giaban}
     [Timeout]    3 minutes

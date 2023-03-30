@@ -3,8 +3,12 @@ Resource    ../../../../../Api/import.robot
 Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 
 *** Variables ***
-${ten_sp_kv}          AUTO mapping hh case 1 bánh ngọt
-${ma_sp_kv}           automapcase11458796
+${ten_sp_kv}                    AUTO mapping hh case 1 bánh ngọt
+${ma_sp_kv}                     automapcase11458796
+${ma_sp_nhieu_thuoc_tinh_1}     abcc1124
+${ten_sp_nhieu_thuoc_tinh_1}    Aó phao lông vũ họa tiết GẤU BEAR xinh xắn - đỏ
+${ma_sp_nhieu_thuoc_tinh_2}     abcc1123
+${ten_sp_nhieu_thuoc_tinh_2}    Aó phao lông vũ họa tiết GẤU BEAR xinh xắn - xanh
 
 *** Test Cases ***
 [Lazada] Tự động mapping hàng hoá nếu trùng SKU
@@ -32,6 +36,12 @@ ${ma_sp_kv}           automapcase11458796
     Tạo hàng hoá KV trên trang Danh mục qua API                         AT2044themHH022222      HH KV LZD 2044 Kiểm tra thêm HH trên pp    auto_test   66000    50000    9000
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada            207128         AT2044themHH022222
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết      207128         AT2044themHH022222
+
+[Lazada] Kiểm tra thông tin hàng hóa đa thuộc tính
+    [Tags]       KOL-19608    lazada   system   smoke   live    dev   api
+    [Setup]   Login qua API
+    Kiểm tra hàng đa thuộc tính trong danh sách         ${ma_sp_nhieu_thuoc_tinh_1}      ${ten_sp_nhieu_thuoc_tinh_1}
+    Kiểm tra hàng đa thuộc tính trong danh sách         ${ma_sp_nhieu_thuoc_tinh_2}      ${ten_sp_nhieu_thuoc_tinh_2}
 
 *** Keywords ***
 Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết
@@ -86,3 +96,8 @@ Mapping hàng hóa trên sàn Lazada với sản phẩm KV
     ${retry}    evaluate    ${retry}+1
     ${check}    run keyword and return status    Wait Until Keyword Succeeds    ${retry}x    ${retry_interval}    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada   ${ma_Sku_sp_san}      ${ma_hh_KV}
     run keyword if    '${check}'=='False'    Fail    Không mapping thành công
+
+Kiểm tra hàng đa thuộc tính trong danh sách
+    [Arguments]    ${sku_sp}      ${ten_sp}
+    ${res}    API GET thông tin hàng hóa trên sàn Lazada           ${lazada_shop}       ${sku_sp}
+    should be equal    ${res.json()['Data'][0]['ItemName']}        ${ten_sp}
