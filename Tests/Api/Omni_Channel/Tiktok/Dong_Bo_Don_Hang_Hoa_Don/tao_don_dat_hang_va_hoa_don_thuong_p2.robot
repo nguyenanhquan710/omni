@@ -17,12 +17,12 @@ ${ma_hh_kv}                     TP01macombo10287
 
 *** Test Cases ***
 Tạo đơn đặt hàng sàn tiktok chỉ có ItemId
-     [Tags]    KOL-19867    order    tiktok    api   system   dev
-      Mapping hàng hóa trên sàn theo Itemid    ${tiktok_shop}     ${Item_id_sp_san}        ${ma_hh_KV}
-      Tạo đơn đặt hàng tiktok     ${parent_id}      ${tiktok_shop}
-      Chờ đến khi đơn hàng tạo thành công      ${ma_dh_kv}
-      Lấy ID đơn vừa tạo      ${ma_dh_kv}
-      Kiểm tra thông tin đơn hàng vừa tạo      ${ma_dh_kv}     ${phone_number}    ${sub_total}    ${name}    ${dia_chi}
+    [Tags]    KOL-19867    tiktok    dev   system   api   order
+    Mapping hàng hóa trên sàn theo Itemid    ${tiktok_shop}     ${Item_id_sp_san}        ${ma_hh_KV}
+    Tạo đơn đặt hàng tiktok     ${parent_id}      ${tiktok_shop}
+    Chờ đến khi đơn hàng tạo thành công      ${ma_dh_kv}
+    Lấy ID đơn vừa tạo      ${ma_dh_kv}
+    Kiểm tra thông tin đơn hàng vừa tạo      ${ma_dh_kv}     ${phone_number}    ${sub_total}    ${name}    ${dia_chi}
 
 *** Keywords ***
 Lấy ID đơn vừa tạo

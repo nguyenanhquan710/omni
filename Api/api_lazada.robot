@@ -589,7 +589,9 @@ Xóa mapping HH Lazada bằng sản phẩm trên sàn khi đang bật auto mappi
     Log    ${resp.request.body}
     Log    ${resp.json()}
     log    ${resp.status_code}
-     Should Be Equal As Strings    ${resp.status_code}    400
+    Should Be Equal As Strings    ${resp.status_code}    400
+    Lấy thông tin cấu hình thiết lập                                lazada
+    Tùy chỉnh đồng bộ mapping hàng hóa                              lazada              auto_mapping_product=${False}
 
 Lấy thông tin tồn kho của sp trên sàn lazada
     [Arguments]    ${item_sku}

@@ -128,7 +128,7 @@ Kiểm tra mapping hàng hóa trước khi sao chép
     ${res}    API GET thông tin hàng hóa trên sàn Lazada          ${shop_name}       ${sku_sp_lazada}
     Log    ${res}
     ${check}    run keyword and return status      should contain               ${res.text}         "KvProductSku":""
-    run keyword if    '${check}'=='True'     run keyword    Sao chép hàng hóa trên sàn theo ItemId
+    run keyword if    '${check}'=='True'     run keyword    Sao chép hàng hóa trên sàn theo ItemId     ${shop_name}   ${sku_sp_lazada}
 
 Kiểm tra sau khi sao chép hàng đã có lk
     [Arguments]     ${ten_shop}     ${ten_hang_hoa}      ${code}
