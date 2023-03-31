@@ -50,7 +50,7 @@ ${ma_sp_kv_3}         automapping1nlazada
     Xóa mapping hàng hóa trên kiotviet                                      ${ma_sku_lazada_2}
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết          ${ma_sku_lazada}        ${ma_sp_kv}
     [Teardown]    Run keywords      Lấy thông tin cấu hình thiết lập        lazada
-                                    Tùy chỉnh đồng bộ mapping hàng hóa      lazada                  auto_mapping_product=${False}
+    ...     AND                     Tùy chỉnh đồng bộ mapping hàng hóa      lazada                  auto_mapping_product=${False}
 
 [Lazada] Kiểm tra case thêm nhiều liên kết tại Danh sách liên kết ở Pos và Omni
     [Tags]    KOL-15435  lazada    system   live    dev   api    mapping
