@@ -12,6 +12,32 @@ Resource          ../api_nhanvien.robot
 Resource          ../../Api/Mobile/api_facebook_pos_quan_ly_fanpage.robot
 *** Variables ***
 *** Keywords ***
+Tạo chương trình khuyến mại mobile giảm giá hàng hóa theo VNĐ
+    [Documentation]    hóa đơn có số tiền lớn hơn ${han_muc_tien} thì giảm giá ${%_giam_gia}
+    [Arguments]     ${campaign_name}    ${han_muc_tien}     ${ma_hh_mua}     ${product_discount}    ${campaign_code}=random
+    ${retailer_id}    get retailerid
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=utf-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    ${path}          catenate       /campaigns
+    #### data hàng hóa
+    ${sp1_inf}          Lấy thông tin hàng hóa KV    ${ma_hh_mua}
+    ${ten_hh_mua}       set variable     ${sp1_inf['Data'][0]['FullName']}
+    ${hh_mua_id}        set variable     ${sp1_inf['Data'][0]['Id']}
+    ${gia_hh_mua}       set variable     ${sp1_inf['Data'][0]['BasePrice']}
+    ${category_id}      set variable     ${sp1_inf['Data'][0]['CategoryId']}
+    ### pre body
+    ${random}     generate random string     6     0123456789
+    ${campaign_code}     set variable if        '${campaign_code}'=='random'     ${code}     ${campaign_code}
+    ${start_date}    get time
+    ${end_date}     add time to date     ${start_date}     360 days
+    ${uu_id}    generate random string     18     [NUMBERS]
+    ${body}    set variable    {"Campaign":{"Id":0,"Name":"${campaign_name}","IsActive":true,"ApplyMonths":"","ApplyDates":"","Weekday":"","Hour":"","IsGlobal":true,"ForAllUser":true,"ForAllCusGroup":true,"Type":0,"PromotionType":3,"SalePromotions":[{"Uuid":"${uu_id}","Type":0,"PromotionType":3,"InvoiceValue":${han_muc_tien},"PrereqProductId":null,"PrereqCategoryId":null,"PrereqCategoryIds":null,"PrereqQuantity":null,"PrereqApplySameKind":false,"Discount":null,"DiscountRatio":null,"DiscountType":"%","ReceivedProductId":${hh_mua_id},"ReceivedCategoryId":null,"ReceivedQuantity":1,"ReceivedApplySameKind":false,"ProductDiscount":${product_discount},"ProductDiscountRatio":null,"ProductDiscountType":"VND","ReceivedVoucherCampaignIds":null,"RetailerId":${retailer_id},"GiftIsBuyProduct":false,"ReceivedProductCode":"${ma_hh_mua}","ReceivedProductIds":"${hh_mua_id}","ReceivedCategoryIds":null,"ReceivedEntity":{"__type":"KiotViet.Web.Api.ProductAndGroup, KiotViet.Web.Api","Id":${hh_mua_id},"Name":"${ma_hh_mua} - ${ten_hh_mua}","Code":"${ma_hh_mua}","Type":3,"Price":${gia_hh_mua},"MasterProductId":${hh_mua_id},"CategoryId":${category_id},"Unit":"","IsRewardPoint":false,"HasVariants":false,"ProductIds":"${hh_mua_id}","HasRelated":false,"MasterProductIds":[${hh_mua_id}],"ProductCodes":"${ma_hh_mua}","ApplySameKind":false,"GiftIsBuyProduct":false,"CurrentProductSelected":${hh_mua_id},"isInit":false,"hasVariantsMasterProductIds":[],"CategoryIds":"","Uuid":"${uu_id}"},"ReceivedProductCodes":"${ma_hh_mua}"}],"StartDate":"${start_date}","EndDate":"${end_date}","BirthdayTimeType":1,"LimitPromotionUsageType":1,"RetailerId":${retailer_id},"InvoiceValueType":1,"selectedBranch":[],"selectedBranchObj":[],"selectedUser":[],"selectedUserObj":[],"selectedCustomerGroup":[],"selectedCustomerGroupObj":[],"Code":"${campaign_code}","HasTransactions":false,"CampaignBranches":[],"CampaignUsers":[],"CampainCustomerGroups":[]}}
+    log    ${body}
+    Create Session    API     ${API_CAMPAIGN}     headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     Post Request    API    ${path}     data=${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]      ${response}
+
 Tạo chương trình khuyến mại mobile giảm giá hóa đơn theo %
     [Documentation]    hóa đơn có số tiền lớn hơn ${han_muc_tien} thì giảm giá ${%_giam_gia}
     [Arguments]     ${campaign_name}    ${han_muc_tien}     ${%_giam_gia}     ${campaign_code}=random

@@ -6,11 +6,20 @@ Resource                ../../../../../Api/Mobile_Pro/hoa_don_khuyen_mai.robot
 
 *** Variables ***
 *** Keywords ***
+Tạo đơn với chương trình khuyến mại gộp % và VNĐ
+    [Arguments]     ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}    ${promotion_code_1}     ${promotion_code_2}
+    ${resp}    Tạo hóa đơn áp dụng gộp 2 chương trình khuyến mại hóa đơn % và VNĐ    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}    ${promotion_code_1}     ${promotion_code_2}
+    set test variable        ${ma_hoa_don}      ${resp.json()['Code']}
+
+Tạo đơn hàng 2 dòng giảm giá theo %
+    [Arguments]     ${page_id}      ${social_id}     ${ma_hh_mua_1}    ${ma_hh_mua_2}     ${so_luong_hh}    ${promotion_code}
+    ${resp}    Tạo hóa đơn với CTKM giảm giá hóa đơn theo % với hh thường 2 dòng          ${page_id}      ${social_id}     ${ma_hh_mua_1}    ${ma_hh_mua_2}     ${so_luong_hh}    ${promotion_code}
+    set test variable        ${ma_hoa_don}      ${resp.json()['Code']}
 
 Tạo đơn hàng mua trên 100000 VNĐ giảm giá 5000 VNĐ
     [Arguments]    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}    ${promotion_code}
     ${resp}    Tạo hóa đơn với CTKM giảm giá hóa đơn theo VNĐ          ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}    ${promotion_code}
-    set test variable        ${ma_hoa_don}      ${resp.josn()['Code']}
+    set test variable        ${ma_hoa_don}      ${resp.json()['Code']}
 
 Kiểm tra đơn hàng trong DS hóa đơn
     [Arguments]    ${ma_hoa_don}
@@ -34,7 +43,13 @@ Kiểm tra chương trình khuyến mại giảm giá VNĐ đã được tạo
     run keyword if     '${check}'=='False'    Tạo chương trình khuyến mại mobile giảm giá hóa đơn theo VNĐ        ${campaign_name}    ${han_muc_tien}     ${gia_giam_vnd}     ${campaign_code}
 
 Kiểm tra chương trình khuyến mại giảm giá % đã được tạo
-    [Arguments]     ${campaign_name}      ${campaign_code}     ${han_muc_tien}     ${gia_giam_vnd}
+    [Arguments]     ${campaign_name}    ${campaign_code}      ${han_muc_tien}     ${%_giam_gia}
     ${resp}    Lấy thông tin chương trình khuyến mại                               ${campaign_code}
     ${check}    run keyword and return status        should match regexp    ${resp.text}     "Id":\\d+
-    run keyword if     '${check}'=='False'    Tạo chương trình khuyến mại mobile giảm giá hóa đơn theo %        ${campaign_name}    ${han_muc_tien}     ${gia_giam_vnd}     ${campaign_code}
+    run keyword if     '${check}'=='False'    Tạo chương trình khuyến mại mobile giảm giá hóa đơn theo %        ${campaign_name}    ${han_muc_tien}     ${%_giam_gia}     ${campaign_code}
+
+Kiểm tra chương trình khuyến mại giảm giá hàng hóa theo VNĐ đã được tạo
+    [Arguments]     ${campaign_name}    ${campaign_code}     ${han_muc_tien}     ${ma_hh_mua}     ${product_discount}
+    ${resp}    Lấy thông tin chương trình khuyến mại                               ${campaign_code}
+    ${check}    run keyword and return status        should match regexp    ${resp.text}     "Id":\\d+
+    run keyword if     '${check}'=='False'    Tạo chương trình khuyến mại mobile giảm giá hàng hóa theo VNĐ        ${campaign_name}    ${han_muc_tien}     ${ma_hh_mua}     ${product_discount}    ${campaign_code}
