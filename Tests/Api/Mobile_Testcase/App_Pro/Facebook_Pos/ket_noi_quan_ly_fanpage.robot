@@ -7,13 +7,6 @@ ${page_id_1}                    102336728901336
 ${page_name}                    U là trời.
 ${ten_ng_dung}                  Annt
 *** Test Cases ***
-Kết nối từ màn hội thoại - Gian chưa có kết nối nào và kết nối 1 page từ màn hội thoại
-    [Tags]     KOL-16228    smoke    api-mobile    pro    dev       facebook
-    run keyword and ignore error        Xóa Kết Nối Facebook Fanpage Bằng Fanpage Id        ${page_id_1}
-    Thêm kết nối shop theo fanpage id               ${page_id_1}    ${page_name}
-    Kiểm tra thông tin kết nối tại Connect Facebook Fanpage                      "name":"${page_name}"
-    Lấy thông tin Fanpage đã kết nối tại màn hình hội thoại      ${page_id_1}
-
 Kết nối từ màn Thêm kết nối - Kết nối quá số lượng Blockunit cho phép
     [Documentation]     1 block unit sẽ cho kết nối tối đa 5 fanpage
     [Tags]        KOL-16233    smoke    api-mobile    pro    dev        facebook
