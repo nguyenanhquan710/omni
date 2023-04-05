@@ -67,7 +67,7 @@ Tạo phí Lazada
     Should Be Equal As Strings    ${resp.status_code}    200
 
 Get lazada channel id thr API
-   [Arguments]     ${input_shop_lazada}
+    [Arguments]     ${input_shop_lazada}
     ${jsonpath_id_lzd}    StringFormat.Format String    $..Data[?(@.Name=~'{0}')].Id    ${input_shop_lazada}
     ${get_channel_lzd_id}    Get data from API    ${endpoint_lazada}    ${jsonpath_id_lzd}  URL=${CHANNEL_API}
     run keyword if     '${get_channel_lzd_id}'=='0'    FAIL    Kiểm tra lại kết nối shop

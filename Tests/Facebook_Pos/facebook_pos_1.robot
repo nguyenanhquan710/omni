@@ -13,15 +13,15 @@ Test Teardown      Close browser
 Suite Teardown     Close all browsers
 
 *** Variables ***
-#${email_fb}         an.nt1@citigo.com.vn
-#${pass_fb}          kiotonline@987654321
-${email_fb}         minhthuy16032017@gmail.com
-${pass_fb}          KiotOnline@1234567
-${page_fb_1}        Page này Hồng tạo để đi comment dạo
-${page_fb_2}        U là trời.
-${url_fb}           https://facebook.com
-${email_fb_mai_ho}  toantest000@gmail.com
-${pass_fb_mai_ho}   abc@123456
+#${email_fb}                 an.nt1@citigo.com.vn
+#${pass_fb}                  kiotonline@987654321
+${email_fb}                 minhthuy16032017@gmail.com
+${pass_fb}                  KiotOnline@1234567
+${page_fb_1}                Page này Hồng tạo để đi comment dạo
+${page_fb_2}                U là trời.
+${url_fb}                   https://facebook.com
+${email_fb_nguyen_thanh}    winndixiebingx@gmail.com
+${pass_fb_nguyen_thanh}     Citigo@123
 
 *** Test Cases ***
 Check tin nhắn mới
