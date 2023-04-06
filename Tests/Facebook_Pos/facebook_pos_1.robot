@@ -84,16 +84,16 @@ Check gửi tin nhắn từ bình luận
     [Tags]    KOL-8444      fb-pos      fb-pos-smoke
     Lấy thông tin cấu hình thiết lập quản lý facebook             ${page_fb_1}
     Bật/Tắt tự động trả lời khi có bình luận mới trên bài viết    ${page_fb_1}      false
-    Đăng nhập acc facebook mới trên trình duyệt mới và bình luận vào page           ${url_fb}    ${email_fb_mai_ho}    ${pass_fb_mai_ho}
+    Đăng nhập acc facebook mới trên trình duyệt mới và bình luận vào page           ${url_fb}    ${email_fb_nguyen_thanh}    ${pass_fb_nguyen_thanh}
     Đăng nhập quản lý trên Kiotviet                               ${web_url}        ${account}   ${password}
     Đăng nhập Facebook Pos                                        ${email_fb}       ${pass_fb}
     Chuyển về màn hình hội thoại của page đang nhắn tin           ${page_fb_1}
     Gửi tin nhắn từ bình luận facebook pos
-    Đăng nhập acc facebook mới để kiểm tra nội dung tin nhắn gửi tới messenger      ${url_fb}    ${email_fb_mai_ho}    ${pass_fb_mai_ho}
+    Đăng nhập acc facebook mới để kiểm tra nội dung tin nhắn gửi tới messenger      ${url_fb}    ${email_fb_nguyen_thanh}    ${pass_fb_nguyen_thanh}
 
 Xóa bình luận
     [Tags]    KOL-8445      fb-pos      fb-pos-smoke
-    Đăng nhập acc facebook mới trên trình duyệt mới và bình luận vào page           ${url_fb}    ${email_fb_mai_ho}    ${pass_fb_mai_ho}
+    Đăng nhập acc facebook mới trên trình duyệt mới và bình luận vào page           ${url_fb}    ${email_fb_nguyen_thanh}    ${pass_fb_nguyen_thanh}
     Đăng nhập quản lý trên Kiotviet                 ${web_url}    ${account}    ${password}
     Đăng nhập Facebook Pos                          ${email_fb}   ${pass_fb}
     Chuyển về màn hình hội thoại của page đang nhắn tin           ${page_fb_1}
@@ -193,6 +193,7 @@ Chuyển về màn hình hội thoại của page đang nhắn tin
     sleep   1s
     FOR    ${i}    IN RANGE    ${retry}
         run keyword and ignore error      wait element and click    ${button_dropdown_quan_ly_page}
+        sleep  1s
         run keyword and ignore error      Wait Element And Click    //span[@class='name-page' and text()='${ten_page}']
         ${check}    run keyword and return status      wait until element is visible    //div[@class='page-name']/span[text()='${ten_page}']
         exit for loop if     ${check}

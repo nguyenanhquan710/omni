@@ -126,6 +126,8 @@ Xóa bình luận
     run keyword and ignore error        wait until element is visible       ${label_loading_item}
     wait element and click              ${menu_binh_luan}
     wait element and click              ${item_danh_sach_chat_1st}
+    reload page
+    wait element and click              ${item_danh_sach_chat_1st}
     run keyword and ignore error        wait element and click              ${popup_tao_kh_map_voi_dia_chi}
     run keyword and ignore error        click element at coordinates        ${label_ten_fanpage}      0    0
     wait element and click              //div[preceding-sibling::div[@class='comment-content-primary' and div//span[text()='${binh_luan}']] and @class='comment-actions']//a[text()='Xóa']
