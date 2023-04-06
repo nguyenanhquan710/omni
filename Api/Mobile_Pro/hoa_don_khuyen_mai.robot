@@ -1,0 +1,215 @@
+*** Settings ***
+Resource          ../api_access.robot
+Resource          ../Pos_Online/api_facebook_pos.robot
+Resource          ../../Common/Prepare/Hang_hoa/Sources/thietlap.robot
+Resource          ../Facebook/api_chuong_trinh_khuyen_mai.robot
+Resource          ../api_dathang.robot
+*** Variables ***
+*** Keywords ***
+Lấy chi tiết hóa đơn
+    [Documentation]    Chú ý chỉ lấy đc ds 20 đơn hàng mới nhất trong DS đơn
+    [Arguments]    ${ma_hoa_don}
+    ${resp}    Lấy danh sách hóa đơn trong DS đơn hàng
+    ${id_lst}    get value from json    ${resp.json()}     $..Data[?(@.Code=='${ma_hoa_don}')].Id
+    ${id_don_hang}    set variable    ${id_lst}[0]
+    ${path}    set variable    /invoices/${id_don_hang}?Includes=Customer%2CInvoiceDetails
+    ${headers}    Create Dictionary      Authorization=${bearertoken}     branchid=${BRANCH_ID}    Content-type=application/json     retailer=${RETAILER_NAME}    App=iOS-fbpos-1.58.0
+    Create Session    lolo1     ${API_URL_MOBILE}    headers=${headers}    verify=True      timeout=${timeout}     max_retries=${max_retries}
+    ${response}     Get Request    lolo1      ${path}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
+Lấy danh sách hóa đơn trong DS đơn hàng
+    [Documentation]     Chỉ lấy được 20 đơn hàng mới nhất trong danh sách đơn
+    ${date1}     get current date     result_format=%Y-%m-%d
+    ${date2}    subtract time from date       	 ${date1}     	7days      result_format=%Y-%m-%d
+    ${path}    set variable    /invoices?BranchIds=${BRANCH_ID}&EndDate=${date1}T23%3A59%3A59&ExcludeSummary=1&IncludeInvoiceDetails=1&Includes=Customer&IsReturnAllData=0&SearchKey=&StartDate=${date2}T00%3A00%3A00&Status=3%2C1&Top=20&orderby=-PurchaseDate&skip=0
+    ####
+    ${headers}    Create Dictionary      Authorization=${bearertoken}     branchid=${BRANCH_ID}    Content-type=application/json     retailer=${RETAILER_NAME}    App=iOS-fbpos-1.58.0
+    Create Session    lolo1     ${API_URL_MOBILE}    headers=${headers}    verify=True      timeout=${timeout}     max_retries=${max_retries}
+    ${response}     Get Request    lolo1      ${path}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
+Get Sale Channel Id
+    [Arguments]    ${ten_kenh_ban}
+    ${headers}    Create Dictionary      Authorization=${bearertoken}     branchid=${BRANCH_ID}    Content-type=application/json     retailer=${RETAILER_NAME}
+    Create Session    lolo1     ${URL}   headers=${headers}    verify=True      timeout=${timeout}     max_retries=${max_retries}
+    ${response}     Get Request    lolo1      /api/salechannel
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    ${Sale_channel_id}    Get Data From Response Json      ${response.json()}     $..Data[?(@.Name=='${ten_kenh_ban}')].Id
+    [Return]    ${Sale_channel_id}
+
+Lấy thông tin khách hàng FB theo SocialId
+    [Arguments]      ${page_id}      ${social_id}
+    ${path}     set variable    /customers/findbysocialid?PageIdFacebook=${page_id}&SocialIds=${social_id}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-type=application/json   Retailer=${RETAILER_NAME}    App=iOS-fbpos-1.58.0
+    Create Session    lolo1    ${API_URL_MOBILE}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    Get Request    lolo1    ${path}    headers=${headers}
+    Log    ${resp.text}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    [Return]     ${resp}
+
+Tạo hóa đơn với CTKM giảm giá hóa đơn theo VNĐ
+    [Arguments]    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}    ${promotion_code}
+    ${retailer_id}    get retailerid
+    ${sale_ch_id}     Get Sale Channel Id    Facebook
+    # tt khách hàng
+    ${resp1}    Lấy thông tin khách hàng FB theo SocialId     ${page_id}      ${social_id}
+    ${cust_id}   set variable     ${resp1.json()['Id']}
+    ${ui_id}    generate random string     12    [NUMBERS]
+    # tt người dùng
+#    ${resp2}     Lấy thông tin tài khoản đang sử dụng
+    ${sold_id}    get user id
+    ## tt hàng hóa mua
+    ${sp_inf}          Lấy thông tin hàng hóa KV    ${ma_hh_mua}
+    ${product_id}    set variable      ${sp_inf['Data'][0]['ProductId']}
+    ${base_price}    set variable      ${sp_inf['Data'][0]['BasePrice']}
+    # Lấy thông tin khuyến mại trong mã KM
+    ${resp3}    Lấy thông tin chương trình khuyến mại    ${promotion_code}
+    ${promotion_name}     set variable     ${resp3.json()['Data'][0]['Name']}
+    ${promotion_id}     set variable     ${resp3.json()['Data'][0]['Id']}
+    ${sale_id}    set variable    ${resp3.json()['Data'][0]['SalePromotions'][0]['Id']}
+    ${discount}     set variable      ${resp3.json()['Data'][0]['SalePromotions'][0]['Discount']}
+    #Tính tiền
+    ${tien_hang_truoc_km}    evaluate     (${base_price}*${so_luong_hh})
+    ${tien_hang}    evaluate     ${tien_hang_truoc_km}-${discount}
+    ###
+    ${headers}    Create Dictionary     Authorization=${bearertoken}       Content-type=application/json   Retailer=${RETAILER_NAME}     App=iOS-fbpos-1.58.0
+    ${data}     set variable     {"Invoice":{"Discount":${discount},"CustomerId":${cust_id},"TotalInvoice":${tien_hang},"Total":${tien_hang},"BranchId":${BRANCH_ID},"SoldById":${sold_id},"InvoicePromotions":[{"PromotionInfo":"${promotion_name}","InvoiceValue":0,"PromotionApplicationType":"","RelatedProductQty":0,"ProductId":0,"TargetType":0,"Type":1,"DiscountRatio":0,"PromotionId":${promotion_id},"SalePromotionId":${sale_id},"TargetProductId":0,"InvoiceId":0,"ProductPrice":0,"RelatedProductId":0,"PrintPromotionInfo":"${promotion_name}","AttachedProducts":[],"Discount":${discount},"RelatedCategoryIds":"","PromotionName":"${promotion_name}","ProductQty":0}],"TotalPaymentInvoice":${tien_hang},"PriceBookId":0,"UsingCod":0,"FromFbPos":true,"PaymingAmount":${tien_hang},"SaleChannelId":${sale_ch_id},"InvoiceDetails":[{"ProductCode":"${ma_hh_mua}","Price":${base_price},"IsMaster":true,"ProductId":${product_id},"Uuid":"51${ui_id}ec34","Quantity":${so_luong_hh},"OrderDetailId":0,"Discount":0,"IsBatchExpireControl":false}],"Payments":[{"Method":"Transfer","Amount":${tien_hang},"Id":-1}],"Uuid":"04${ui_id}de0"}}
+    Log    ${data}
+    Create Session    lolo1    ${API_URL_MOBILE}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    Post Request    lolo1    /invoices?v=1&widgetVersion=v3   data=${data}  headers=${headers}
+    Log    ${resp.text}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    log to console     ${resp.json()['Code']}
+    [Return]     ${resp}
+
+Tạo hóa đơn với CTKM giảm giá hóa đơn theo % với hh thường 2 dòng
+    [Documentation]    ${so_luong_hh} Của hàng hóa 1 bằng với ${so_luong_hh} của hàng hóa 2, (2 sản phẩm mua với số lượng bằng nhau)
+    [Arguments]    ${page_id}      ${social_id}     ${ma_hh_mua_1}    ${ma_hh_mua_2}     ${so_luong_hh}    ${promotion_code}
+    ${retailer_id}    get retailerid
+    ${sale_ch_id}     Get Sale Channel Id    Facebook
+    # tt khách hàng
+    ${resp1}    Lấy thông tin khách hàng FB theo SocialId     ${page_id}      ${social_id}
+    ${cust_id}   set variable     ${resp1.json()['Id']}
+    ${ui_id}    generate random string     12    [NUMBERS]
+#   ### Lấy thông tin tài khoản đang sử dụng
+    ${sold_id}    get user id
+    ## tt hàng hóa mua 1
+    ${sp_inf}          Lấy thông tin hàng hóa KV    ${ma_hh_mua_1}
+    ${product_id_1}    set variable      ${sp_inf['Data'][0]['ProductId']}
+    ${base_price_1}    set variable      ${sp_inf['Data'][0]['BasePrice']}
+    ## tt hàng hóa mua 2
+    ${sp_inf}          Lấy thông tin hàng hóa KV    ${ma_hh_mua_2}
+    ${product_id_2}    set variable      ${sp_inf['Data'][0]['ProductId']}
+    ${base_price_2}    set variable      ${sp_inf['Data'][0]['BasePrice']}
+    # Lấy thông tin khuyến mại trong mã KM
+    ${resp3}    Lấy thông tin chương trình khuyến mại    ${promotion_code}
+    ${promotion_name}     set variable     ${resp3.json()['Data'][0]['Name']}
+    ${promotion_id}     set variable     ${resp3.json()['Data'][0]['Id']}
+    ${sale_id}    set variable    ${resp3.json()['Data'][0]['SalePromotions'][0]['Id']}
+    ${discount_ratio}     set variable      ${resp3.json()['Data'][0]['SalePromotions'][0]['DiscountRatio']}
+    #Tính tiền
+    ${tien_hang_truoc_km}    evaluate     (${base_price_1}+${base_price_2})*${so_luong_hh}
+    ${tien_km}    evaluate    (${discount_ratio}*${tien_hang_truoc_km})/100
+    ${tien_hang}    evaluate     ${tien_hang_truoc_km}-${tien_km}
+    ###
+    ${headers}    Create Dictionary     Authorization=${bearertoken}       Content-type=application/json   Retailer=${RETAILER_NAME}     App=iOS-fbpos-1.58.0
+    ${data}     set variable     {"Invoice":{"BranchId":${BRANCH_ID},"Uuid":"398${ui_id}0","UsingCod":0,"SoldById":${sold_id},"TotalInvoice":${tien_hang},"Payments":[{"Method":"Transfer","Id":-1,"Amount":${tien_hang}}],"InvoicePromotions":[{"PromotionInfo":"${promotion_name}","InvoiceValue":5,"PromotionApplicationType":"","RelatedProductQty":0,"ProductId":0,"TargetType":0,"Type":1,"DiscountRatio":${discount_ratio},"PromotionId":${promotion_id},"SalePromotionId":${sale_id},"TargetProductId":0,"InvoiceId":0,"ProductPrice":0,"RelatedProductId":0,"PrintPromotionInfo":"${promotion_name}","AttachedProducts":[],"Discount":${tien_km},"RelatedCategoryIds":"","PromotionName":"${promotion_name}","ProductQty":0}],"Total":${tien_hang},"PriceBookId":0,"FromFbPos":true,"Discount":${tien_km},"SaleChannelId":${sale_ch_id},"PaymingAmount":${tien_hang},"CustomerId":${cust_id},"TotalPaymentInvoice":${tien_hang},"InvoiceDetails":[{"OrderDetailId":0,"ProductId":${product_id_1},"Discount":0,"Price":${base_price_2},"IsBatchExpireControl":false,"IsMaster":true,"Uuid":"10${ui_id}bf2","Quantity":${so_luong_hh},"ProductCode":"${ma_hh_mua_1}"},{"ProductCode":"${ma_hh_mua_2}","Discount":0,"ProductId":${product_id_2},"IsMaster":true,"OrderDetailId":0,"Price":${base_price_2},"Uuid":"${ui_id}c578d7","Quantity":${so_luong_hh},"IsBatchExpireControl":false}]}}
+    Log    ${data}
+    Create Session    lolo1    ${API_URL_MOBILE}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    Post Request    lolo1    /invoices?v=1&widgetVersion=v3   data=${data}  headers=${headers}
+    Log    ${resp.text}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    log to console     ${resp.json()['Code']}
+    [Return]     ${resp}
+
+Tạo hóa đơn áp dụng gộp 2 chương trình khuyến mại hóa đơn % và VNĐ
+    [Arguments]    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}    ${promotion_code_1}     ${promotion_code_2}
+    ${retailer_id}    get retailerid
+    ${sale_ch_id}     Get Sale Channel Id    Facebook
+    # tt khách hàng
+    ${resp1}    Lấy thông tin khách hàng FB theo SocialId     ${page_id}      ${social_id}
+    ${cust_id}   set variable     ${resp1.json()['Id']}
+    ${ui_id}    generate random string     12    [NUMBERS]
+    # tt người dùng
+#    ${resp2}     Lấy thông tin tài khoản đang sử dụng
+    ${sold_id}    get user id
+    ## tt hàng hóa mua
+    ${sp_inf}          Lấy thông tin hàng hóa KV    ${ma_hh_mua}
+    ${product_id}    set variable      ${sp_inf['Data'][0]['ProductId']}
+    ${base_price}    set variable      ${sp_inf['Data'][0]['BasePrice']}
+    # Lấy thông tin khuyến mại trong mã KM 1
+    ${resp3}    Lấy thông tin chương trình khuyến mại    ${promotion_code_1}
+    ${promotion_name_1}     set variable     ${resp3.json()['Data'][0]['Name']}
+    ${promotion_id_1}     set variable     ${resp3.json()['Data'][0]['Id']}
+    ${sale_id_1}    set variable    ${resp3.json()['Data'][0]['SalePromotions'][0]['Id']}
+    ${discount_1}     set variable      ${resp3.json()['Data'][0]['SalePromotions'][0]['Discount']}
+    # Lấy thông tin khuyến mại trong mã KM
+    ${resp3}    Lấy thông tin chương trình khuyến mại    ${promotion_code_2}
+    ${promotion_name_2}     set variable     ${resp3.json()['Data'][0]['Name']}
+    ${promotion_id_2}     set variable     ${resp3.json()['Data'][0]['Id']}
+    ${sale_id_2}    set variable    ${resp3.json()['Data'][0]['SalePromotions'][0]['Id']}
+    ${discount_ratio_2}     set variable      ${resp3.json()['Data'][0]['SalePromotions'][0]['DiscountRatio']}
+    #Tính tiền
+    ${tien_hang_truoc_km}    evaluate     (${base_price}*${so_luong_hh})
+    ${khuyem_mai_2}    evaluate     (${tien_hang_truoc_km}*${discount_ratio_2})/100
+    ${chiet_khau}     evaluate      ${discount_1}+${khuyem_mai_2}
+    ${tien_hang}    evaluate     ${tien_hang_truoc_km}-${chiet_khau}
+    ###
+    ${headers}    Create Dictionary     Authorization=${bearertoken}       Content-type=application/json   Retailer=${RETAILER_NAME}     App=iOS-fbpos-1.58.0
+    ${data}     set variable     {"Invoice":{"FromFbPos":true,"TotalPaymentInvoice":${tien_hang},"TotalInvoice":${tien_hang},"Payments":[{"Amount":${tien_hang},"Id":-1,"Method":"Transfer"}],"Uuid":"6${ui_id}82","PriceBookId":0,"InvoiceDetails":[{"Uuid":"34${ui_id}3","Quantity":${so_luong_hh},"Discount":0,"OrderDetailId":0,"ProductId":${product_id},"IsBatchExpireControl":false,"Price":${base_price},"IsMaster":true,"ProductCode":"${ma_hh_mua}"}],"BranchId":${BRANCH_ID},"CustomerId":${cust_id},"InvoicePromotions":[{"PromotionInfo":"${promotion_name_1}","InvoiceValue":0,"PromotionApplicationType":"","RelatedProductQty":0,"ProductId":0,"TargetType":0,"Type":1,"DiscountRatio":0,"PromotionId":${promotion_id_1},"SalePromotionId":${sale_id_1},"TargetProductId":0,"InvoiceId":0,"ProductPrice":0,"RelatedProductId":0,"PrintPromotionInfo":"${promotion_name_1}","AttachedProducts":[],"Discount":${discount_1},"RelatedCategoryIds":"","PromotionName":"${promotion_name_1}","ProductQty":0},{"PromotionInfo":"${promotion_name_2}","InvoiceValue":5,"PromotionApplicationType":"","RelatedProductQty":0,"ProductId":0,"TargetType":0,"Type":1,"DiscountRatio":${discount_ratio_2},"PromotionId":${promotion_id_2},"SalePromotionId":${sale_id_2},"TargetProductId":0,"InvoiceId":0,"ProductPrice":0,"RelatedProductId":0,"PrintPromotionInfo":"${promotion_name_2}","AttachedProducts":[],"Discount":${khuyem_mai_2},"RelatedCategoryIds":"","PromotionName":"${promotion_name_2}","ProductQty":0}],"SoldById":${sold_id},"SaleChannelId":${sale_ch_id},"UsingCod":0,"Discount":${chiet_khau},"Total":${tien_hang},"PaymingAmount":${tien_hang}}}
+    Log    ${data}
+    Create Session    lolo1    ${API_URL_MOBILE}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    Post Request    lolo1    /invoices?v=1&widgetVersion=v3   data=${data}  headers=${headers}
+    Log    ${resp.text}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    log to console     ${resp.json()['Code']}
+    [Return]     ${resp}
+
+Tạo hóa đơn gộp hai chương trình khuyến mại hóa đơn theo VNĐ
+    [Arguments]    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}    ${promotion_code_1}     ${promotion_code_2}
+    ${retailer_id}    get retailerid
+    ${sale_ch_id}     Get Sale Channel Id    Facebook
+    # tt khách hàng
+    ${resp1}    Lấy thông tin khách hàng FB theo SocialId     ${page_id}      ${social_id}
+    ${cust_id}   set variable     ${resp1.json()['Id']}
+    ${ui_id}    generate random string     12    [NUMBERS]
+    # tt người dùng
+#    ${resp2}     Lấy thông tin tài khoản đang sử dụng
+    ${sold_id}    get user id
+    ## tt hàng hóa mua
+    ${sp_inf}          Lấy thông tin hàng hóa KV    ${ma_hh_mua}
+    ${product_id}    set variable      ${sp_inf['Data'][0]['ProductId']}
+    ${base_price}    set variable      ${sp_inf['Data'][0]['BasePrice']}
+    # Lấy thông tin khuyến mại trong mã KM 1
+    ${resp3}    Lấy thông tin chương trình khuyến mại    ${promotion_code_1}
+    ${promotion_name_1}     set variable     ${resp3.json()['Data'][0]['Name']}
+    ${promotion_id_1}     set variable     ${resp3.json()['Data'][0]['Id']}
+    ${sale_id_1}    set variable    ${resp3.json()['Data'][0]['SalePromotions'][0]['Id']}
+    ${discount_1}     set variable      ${resp3.json()['Data'][0]['SalePromotions'][0]['Discount']}
+    # Lấy thông tin khuyến mại trong mã KM
+    ${resp3}    Lấy thông tin chương trình khuyến mại    ${promotion_code_2}
+    ${promotion_name_2}     set variable     ${resp3.json()['Data'][0]['Name']}
+    ${promotion_id_2}     set variable     ${resp3.json()['Data'][0]['Id']}
+    ${sale_id_2}    set variable    ${resp3.json()['Data'][0]['SalePromotions'][0]['Id']}
+    ${discount_2}     set variable      ${resp3.json()['Data'][0]['SalePromotions'][0]['Discount']}
+    #Tính tiền
+    ${tien_hang_truoc_km}    evaluate     (${base_price}*${so_luong_hh})
+#    ${khuyem_mai_2}    evaluate     (${tien_hang_truoc_km}*${discount_ratio_2})/100
+    ${chiet_khau}     evaluate      ${discount_1}+${discount_2}
+    ${tien_hang}    evaluate     ${tien_hang_truoc_km}-${chiet_khau}
+    ###
+    ${headers}    Create Dictionary     Authorization=${bearertoken}       Content-type=application/json   Retailer=${RETAILER_NAME}     App=iOS-fbpos-1.58.0
+    ${data}     set variable     {"Invoice":{"Discount":${chiet_khau},"InvoiceDetails":[{"ProductCode":"${ma_hh_mua}","Price":${base_price},"ProductId":${product_id},"Quantity":${so_luong_hh},"OrderDetailId":0,"IsMaster":true,"Uuid":"0${ui_id}12","IsBatchExpireControl":false,"Discount":0}],"SoldById":${sold_id},"Payments":[{"Id":-1,"Method":"Transfer","Amount":${tien_hang}}],"CustomerId":${cust_id},"InvoicePromotions":[{"PromotionInfo":"${promotion_name_1}","InvoiceValue":0,"PromotionApplicationType":"","RelatedProductQty":0,"ProductId":0,"TargetType":0,"Type":1,"DiscountRatio":0,"PromotionId":${promotion_id_1},"SalePromotionId":${sale_id_1},"TargetProductId":0,"InvoiceId":0,"ProductPrice":0,"RelatedProductId":0,"PrintPromotionInfo":"${promotion_name_1}","AttachedProducts":[],"Discount":${discount_1},"RelatedCategoryIds":"","PromotionName":"${promotion_name_1}","ProductQty":0},{"PromotionInfo":"${promotion_name_2}","InvoiceValue":0,"PromotionApplicationType":"","RelatedProductQty":0,"ProductId":0,"TargetType":0,"Type":1,"DiscountRatio":0,"PromotionId":${promotion_id_2},"SalePromotionId":${sale_id_2},"TargetProductId":0,"InvoiceId":0,"ProductPrice":0,"RelatedProductId":0,"PrintPromotionInfo":"${promotion_name_2}","AttachedProducts":[],"Discount":${discount_2},"RelatedCategoryIds":"","PromotionName":"${promotion_name_2}","ProductQty":0}],"BranchId":${BRANCH_ID},"UsingCod":0,"PriceBookId":0,"Uuid":"2d${ui_id}b6","FromFbPos":true,"Total":${tien_hang},"SaleChannelId":${sale_ch_id},"TotalInvoice":${tien_hang},"PaymingAmount":${tien_hang},"TotalPaymentInvoice":${tien_hang}}}
+    Log    ${data}
+    Create Session    lolo1    ${API_URL_MOBILE}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    Post Request    lolo1    /invoices?v=1&widgetVersion=v3   data=${data}  headers=${headers}
+    Log    ${resp.text}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    log to console     ${resp.json()['Code']}
+    [Return]     ${resp}

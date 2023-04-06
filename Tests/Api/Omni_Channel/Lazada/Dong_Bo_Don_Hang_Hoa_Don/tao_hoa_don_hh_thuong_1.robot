@@ -135,12 +135,3 @@ ${ten_hh_ko_ban_tt_kv}                              Tạo đơn lazada với hh 
     Chuyển trạng thái đơn hàng                                      ${ma_SKU_san_pham_tren_san_case1}       ${list_don_gia_san_pham}     failed_delivery
     Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv}                             Đang xử lý
     Chờ đến khi vận đơn thay đổi trạng thái                         ${ma_hd_kv}                             Đang chuyển hoàn
-
-
-
-
-
-
-
-
-

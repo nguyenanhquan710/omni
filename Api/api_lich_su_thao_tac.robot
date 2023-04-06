@@ -40,5 +40,3 @@ Lấy nội dung chi tiết Lịch sử thao tác theo id lịch sử
     log    ${resp.status_code}
     Should Be Equal As Strings    ${resp.status_code}    200
     [Return]    ${resp}
-
-Lấy nội dung chi tiết Lịch sử thao tác theo id lịch sử
