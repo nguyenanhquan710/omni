@@ -35,8 +35,8 @@ ${social_id}                8968027713271419
     Kiểm tra chi tiết hóa đơn vừa tạo                                       ${ma_hoa_don}     "PromotionName":"Chương trình KM Mobile KOL-18986 0022"     "PromotionName":"Chương trình KM Mobile KOL-18985 001"
 
 [Hóa đơn] Tạo đơn hàng với gian hàng áp dụng gộp CTKM - giảm theo VNĐ + giảm theo VNĐ
-    [Tags]         KOL-18988    smoke    api-mobile    pro    live    dev        facebook
+    [Tags]     KOL-18988    smoke    api-mobile    pro    live    dev        facebook
     Kiểm tra hàng hóa KV đã được tạo                                        KOL189880001             hàng hóa test KOL18988 gộp KM VNĐ
     Kiểm tra chương trình khuyến mại giảm giá VNĐ đã được tạo               Chương trình KM Mobile KOL-18985 001        KOL18985001         100000      5000
     Kiểm tra chương trình khuyến mại giảm giá VNĐ đã được tạo               Chương trình KM Mobile KOL-18988 0002 gộp KM vnđ       KOL18988002        800000      4000
-    Tạo hóa đơn gộp hai chương trình khuyến mại hóa đơn theo VNĐ     ${page_id_facebook}      ${social_id}       KOL189880001         3    KOL18985001     KOL18988002
+    Tạo đơn với chương trình khuyến mại gộp VNĐ và VNĐ                      ${page_id_facebook}      ${social_id}       KOL189880001         3    KOL18985001     KOL18988002

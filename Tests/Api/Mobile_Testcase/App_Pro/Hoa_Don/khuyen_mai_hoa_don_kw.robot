@@ -6,6 +6,11 @@ Resource                ../../../../../Api/Mobile_Pro/hoa_don_khuyen_mai.robot
 
 *** Variables ***
 *** Keywords ***
+Tạo đơn với chương trình khuyến mại gộp VNĐ và VNĐ
+    [Arguments]     ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}    ${promotion_code_1}     ${promotion_code_2}
+    ${resp}    Tạo hóa đơn gộp hai chương trình khuyến mại VNĐ VÀ VNĐ    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}    ${promotion_code_1}     ${promotion_code_2}
+    set test variable        ${ma_hoa_don}      ${resp.json()['Code']}
+
 Tạo đơn với chương trình khuyến mại gộp % và VNĐ
     [Arguments]     ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}    ${promotion_code_1}     ${promotion_code_2}
     ${resp}    Tạo hóa đơn áp dụng gộp 2 chương trình khuyến mại hóa đơn % và VNĐ    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}    ${promotion_code_1}     ${promotion_code_2}
