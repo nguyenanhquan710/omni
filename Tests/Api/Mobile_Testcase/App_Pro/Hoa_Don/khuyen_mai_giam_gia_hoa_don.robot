@@ -40,3 +40,16 @@ ${social_id}                8968027713271419
     Kiểm tra chương trình khuyến mại giảm giá VNĐ đã được tạo               Chương trình KM Mobile KOL-18985 001        KOL18985001         100000      5000
     Kiểm tra chương trình khuyến mại giảm giá VNĐ đã được tạo               Chương trình KM Mobile KOL-18988 0002 gộp KM vnđ       KOL18988002        800000      4000
     Tạo đơn với chương trình khuyến mại gộp VNĐ và VNĐ                      ${page_id_facebook}      ${social_id}       KOL189880001         3    KOL18985001     KOL18988002
+    Kiểm tra chi tiết hóa đơn vừa tạo                                       ${ma_hoa_don}     "PromotionName":"Chương trình KM Mobile KOL-18985 001"     "PromotionName":"Chương trình KM Mobile KOL-18988 0002 gộp KM vnđ"
+
+[Hóa đơn] Tạo đơn đặt hàng với hàng hóa có nhiều dòng - gian hàng áp dụng gộp CTKM - giảm giá % + giảm giá %
+    [Tags]    KOL-18989    smoke    api-mobile    pro    live    dev        facebook
+    Kiểm tra hàng hóa KV đã được tạo                                        KOL18989000ZZZ             hàng hóa test KOL18989 18989 18989
+    Kiểm tra chương trình khuyến mại giảm giá % đã được tạo                 Chương trình KM Mobile KOL-18986 0022       KOL18986002      130000          5
+    Kiểm tra chương trình khuyến mại giảm giá % đã được tạo                 Chương trình KM Mobile KOL-18989 0011       KOL189890011      150000         7
+    Tạo đơn hàng 2 dòng và gộp 2 giảm giá hóa đơn theo %                    ${page_id_facebook}      ${social_id}       KOL18985001     KOL18989000ZZZ     2    KOL18986002     KOL189890011
+    Kiểm tra chi tiết hóa đơn vừa tạo                                       ${ma_hoa_don}     "PromotionName":"Chương trình KM Mobile KOL-18986 0022"     "PromotionName":"Chương trình KM Mobile KOL-18989 0011"
+
+[Hóa đơn] Tạo đơn hàng thỏa mãn KM hàng hóa (giá bán theo số lượng mua) và KM hóa đơn (giảm giá hóa đơn) - áp dụng gộp KM
+    [Tags]    KOL-18991    smoke    api-mobile    pro    live    dev        facebook
+    Tạo chương trình khuyến mại mobile giảm giá hàng hóa theo VNĐ

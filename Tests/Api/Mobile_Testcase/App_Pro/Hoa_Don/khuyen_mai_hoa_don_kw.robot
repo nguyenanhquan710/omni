@@ -21,6 +21,11 @@ Tạo đơn hàng 2 dòng giảm giá theo %
     ${resp}    Tạo hóa đơn với CTKM giảm giá hóa đơn theo % với hh thường 2 dòng          ${page_id}      ${social_id}     ${ma_hh_mua_1}    ${ma_hh_mua_2}     ${so_luong_hh}    ${promotion_code}
     set test variable        ${ma_hoa_don}      ${resp.json()['Code']}
 
+Tạo đơn hàng 2 dòng và gộp 2 giảm giá hóa đơn theo %
+    [Arguments]     ${page_id}      ${social_id}     ${ma_hh_mua_1}    ${ma_hh_mua_2}     ${so_luong_hh}    ${promotion_code_1}    ${promotion_code_2}
+    ${resp}    Tạo hóa đơn với 2 CTKM giảm giá hóa đơn theo % với hh thường 2 dòng          ${page_id}      ${social_id}     ${ma_hh_mua_1}    ${ma_hh_mua_2}     ${so_luong_hh}    ${promotion_code_1}    ${promotion_code_2}
+    set test variable        ${ma_hoa_don}      ${resp.json()['Code']}
+
 Tạo đơn hàng mua trên 100000 VNĐ giảm giá 5000 VNĐ
     [Arguments]    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}    ${promotion_code}
     ${resp}    Tạo hóa đơn với CTKM giảm giá hóa đơn theo VNĐ          ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}    ${promotion_code}
