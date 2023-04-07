@@ -75,11 +75,6 @@ Xóa bình luận gốc
     Chờ đến khi bình luận vừa tạo xuất hiện trên màn hình hội thoại                 ${app_user_id}     ${binh_luan}
     Like bình luận Facebook                ${id_comment}               ${access_token_fb_list_conversation}[0]
     Kiểm tra Like thành công
-
-hhhhjed
-    Lấy list danh sách access token của fanpage facebook     ${fb_extended_token}
-    ...     U là trời.     Tracy 90            Thời trang công sở      Page zozobin        Trang này tạo ra để test
-#    Lấy access token của fanpage facebook theo tên page chưa có kết nối      ${fb_extended_token}     Thời trang công sở
 *** Keywords ***
 Lấy list danh sách access token của fanpage facebook
     [Arguments]    ${fb_extended_token}     @{page_name}
