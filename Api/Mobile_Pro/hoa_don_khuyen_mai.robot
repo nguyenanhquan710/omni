@@ -171,7 +171,7 @@ Tạo hóa đơn áp dụng gộp 2 chương trình khuyến mại hóa đơn % 
     log to console     ${resp.json()['Code']}
     [Return]     ${resp}
 
-Tạo hóa đơn gộp hai chương trình khuyến mại hóa đơn theo VNĐ
+Tạo hóa đơn gộp hai chương trình khuyến mại VNĐ VÀ VNĐ
     [Arguments]    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}    ${promotion_code_1}     ${promotion_code_2}
     ${retailer_id}    get retailerid
     ${sale_ch_id}     Get Sale Channel Id    Facebook

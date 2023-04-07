@@ -82,3 +82,14 @@ Lấy thông tin các Facebook Fanpage của tài khoản facebook
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]     ${response}
+
+Lấy thông tin các fanpage Facbook chưa kết nối
+    [Arguments]    ${access_token_user_fb}
+    ${path}     set variable     /v15.0/me/accounts?access_token=${access_token_user_fb}&fields=id%2Cname%2Clink%2Caccess_token%2Cis_published%2Cpicture%7Burl%7D%2Ctasks%2Chas_transitioned_to_new_page_experience&limit=1000&method=get&pretty=0&sdk=joey&suppress_http_code=1
+    ${headers}    Create Dictionary    Accept=*/*   Content-Type=application/json; charset=utf-8
+    Create Session    session1    ${endpoint_messenger_fb}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    Get request    session1    ${path}
+    log    ${response.text}
+    log    ${response.json()}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]     ${response}
