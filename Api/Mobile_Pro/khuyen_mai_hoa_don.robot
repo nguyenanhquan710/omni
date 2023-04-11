@@ -261,3 +261,45 @@ Tạo hóa đơn với 2 CTKM giảm giá hóa đơn theo % với hh thường 2
     Should Be Equal As Strings    ${resp.status_code}    200
     log to console     ${resp.json()['Code']}
     [Return]     ${resp}
+
+Tạo hóa đơn gộp khuyến mại hàng hóa và hóa đơn 1 dòng
+    [Documentation]    ${promotion_code_1} Là mã khuyến mại hàng hóa,  ${promotion_code_2} là mã khuyến mại hóa đơn
+    [Arguments]    ${page_id}      ${social_id}     ${ma_hh_mua_1}       ${so_luong_hh}    ${promotion_code_1}    ${promotion_code_2}
+    ${retailer_id}    get retailerid
+    ${sale_ch_id}     Get Sale Channel Id    Facebook
+    # tt khách hàng
+    ${resp1}    Lấy thông tin khách hàng FB theo SocialId     ${page_id}      ${social_id}
+    ${cust_id}   set variable     ${resp1.json()['Id']}
+    ${ui_id}    generate random string     12    [NUMBERS]
+#   ### Lấy thông tin tài khoản đang sử dụng
+    ${sold_id}    get user id
+    ## tt hàng hóa mua 1
+    ${sp_inf}          Lấy thông tin hàng hóa KV    ${ma_hh_mua_1}
+    ${product_id_1}    set variable      ${sp_inf['Data'][0]['ProductId']}
+    ${base_price_1}    set variable      ${sp_inf['Data'][0]['BasePrice']}
+    # Lấy thông tin khuyến mại trong mã KM số 1
+    ${resp3}    Lấy thông tin chương trình khuyến mại    ${promotion_code_1}
+    ${promotion_name_1}     set variable     ${resp3.json()['Data'][0]['Name']}
+    ${promotion_id_1}     set variable     ${resp3.json()['Data'][0]['Id']}
+    ${sale_id_1}    set variable    ${resp3.json()['Data'][0]['SalePromotions'][0]['Id']}
+    ${discount_1}     set variable      ${resp3.json()['Data'][0]['SalePromotions'][0]['ProductDiscount']}
+    # Lấy thông tin khuyến mại trong mã KM số 2
+    ${resp3}    Lấy thông tin chương trình khuyến mại    ${promotion_code_2}
+    ${promotion_name_2}     set variable     ${resp3.json()['Data'][0]['Name']}
+    ${promotion_id_2}     set variable     ${resp3.json()['Data'][0]['Id']}
+    ${sale_id_2}    set variable    ${resp3.json()['Data'][0]['SalePromotions'][0]['Id']}
+    ${discount_2}     set variable      ${resp3.json()['Data'][0]['SalePromotions'][0]['Discount']}
+    #Tính tiền
+    ${tien_hang_truoc_km}    evaluate     ${base_price_1}*${so_luong_hh}
+    ${tien_km}    evaluate    ${discount_1}+${discount_2}
+    ${tien_hang}    evaluate     ${tien_hang_truoc_km}-${tien_km}
+    ###
+    ${headers}    Create Dictionary     Authorization=${bearertoken}       Content-type=application/json   Retailer=${RETAILER_NAME}     App=iOS-fbpos-1.58.0
+    ${data}     set variable    {"Invoice":{"SaleChannelId":${sale_ch_id},"FromFbPos":true,"InvoiceDetails":[{"Price":${base_price_1},"OrderDetailId":0,"IsBatchExpireControl":false,"ProductId":${product_id_1},"Quantity":${so_luong_hh},"IsMaster":true,"Discount":${discount_1},"ProductCode":"${ma_hh_mua_1}","Uuid":"${ui_id}4048a1"}],"PriceBookId":0,"Discount":${discount_2},"BranchId":${BRANCH_ID},"InvoicePromotions":[{"PromotionInfo":"${promotion_name_1}","InvoiceValue":0,"PromotionApplicationType":"","RelatedProductQty":0,"ProductId":${product_id_1},"TargetType":1,"RelatedProductIds":"${product_id_1}","Type":8,"DiscountRatio":0,"PromotionId":${promotion_id_1},"SalePromotionId":${sale_id_1},"TargetProductId":0,"InvoiceId":0,"ProductPrice":0,"RelatedProductId":${product_id_1},"GiftPointRatio":0,"PrintPromotionInfo":"${promotion_name_1}","GiftPoint":0,"AttachedProducts":[],"Discount":${discount_1},"RelatedCategoryIds":"","ProductQty":${so_luong_hh}},{"PromotionInfo":"${promotion_name_2}","InvoiceValue":0,"PromotionApplicationType":"","RelatedProductQty":0,"ProductId":0,"TargetType":0,"Type":1,"DiscountRatio":0,"PromotionId":${promotion_id_2},"SalePromotionId":${sale_id_2},"TargetProductId":0,"InvoiceId":0,"ProductPrice":0,"RelatedProductId":-1,"GiftPointRatio":0,"GiftPoint":0,"PrintPromotionInfo":"${promotion_name_2}","AttachedProducts":[],"Discount":${discount_2},"RelatedCategoryIds":"","ProductQty":0}],"CustomerId":${cust_id},"UsingCod":0,"Payments":[{"Id":-1,"Amount":${tien_hang},"Method":"Transfer"}],"PaymingAmount":${tien_hang},"Uuid":"62${ui_id}7a5","Total":${tien_hang},"SoldById":${sold_id},"TotalInvoice":${tien_hang},"TotalPaymentInvoice":${tien_hang}}}
+    Log    ${data}
+    Create Session    lolo1    ${API_URL_MOBILE}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    Post Request    lolo1    /invoices?v=1&widgetVersion=v3   data=${data}  headers=${headers}
+    Log    ${resp.text}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    log to console     ${resp.json()['Code']}
+    [Return]     ${resp}
