@@ -2,10 +2,15 @@
 Resource                ../../../../../Api/Facebook/api_chuong_trinh_khuyen_mai.robot
 Resource                ../../../../../Api/import.robot
 Resource                ../../../../../Common/Lib/common_keywords.robot
-Resource                ../../../../../Api/Mobile_Pro/hoa_don_khuyen_mai.robot
+Resource                ../../../../../Api/Mobile_Pro/khuyen_mai_hoa_don.robot
 
 *** Variables ***
 *** Keywords ***
+Tạo hóa đơn gộp KM hàng hóa và KM hóa đơn 1 dòng
+    [Arguments]    ${page_id}      ${social_id}     ${ma_hh_mua_1}       ${so_luong_hh}    ${promotion_code_1}    ${promotion_code_2}
+    ${resp}    Tạo hóa đơn gộp khuyến mại hàng hóa và hóa đơn 1 dòng           ${page_id}      ${social_id}     ${ma_hh_mua_1}       ${so_luong_hh}    ${promotion_code_1}    ${promotion_code_2}
+    set test variable        ${ma_hoa_don}      ${resp.json()['Code']}
+
 Tạo đơn với chương trình khuyến mại gộp VNĐ và VNĐ
     [Arguments]     ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}    ${promotion_code_1}     ${promotion_code_2}
     ${resp}    Tạo hóa đơn gộp hai chương trình khuyến mại VNĐ VÀ VNĐ    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}    ${promotion_code_1}     ${promotion_code_2}
@@ -19,6 +24,11 @@ Tạo đơn với chương trình khuyến mại gộp % và VNĐ
 Tạo đơn hàng 2 dòng giảm giá theo %
     [Arguments]     ${page_id}      ${social_id}     ${ma_hh_mua_1}    ${ma_hh_mua_2}     ${so_luong_hh}    ${promotion_code}
     ${resp}    Tạo hóa đơn với CTKM giảm giá hóa đơn theo % với hh thường 2 dòng          ${page_id}      ${social_id}     ${ma_hh_mua_1}    ${ma_hh_mua_2}     ${so_luong_hh}    ${promotion_code}
+    set test variable        ${ma_hoa_don}      ${resp.json()['Code']}
+
+Tạo đơn hàng 2 dòng và gộp 2 giảm giá hóa đơn theo %
+    [Arguments]     ${page_id}      ${social_id}     ${ma_hh_mua_1}    ${ma_hh_mua_2}     ${so_luong_hh}    ${promotion_code_1}    ${promotion_code_2}
+    ${resp}    Tạo hóa đơn với 2 CTKM giảm giá hóa đơn theo % với hh thường 2 dòng          ${page_id}      ${social_id}     ${ma_hh_mua_1}    ${ma_hh_mua_2}     ${so_luong_hh}    ${promotion_code_1}    ${promotion_code_2}
     set test variable        ${ma_hoa_don}      ${resp.json()['Code']}
 
 Tạo đơn hàng mua trên 100000 VNĐ giảm giá 5000 VNĐ
@@ -58,3 +68,10 @@ Kiểm tra chương trình khuyến mại giảm giá hàng hóa theo VNĐ đã 
     ${resp}    Lấy thông tin chương trình khuyến mại                               ${campaign_code}
     ${check}    run keyword and return status        should match regexp    ${resp.text}     "Id":\\d+
     run keyword if     '${check}'=='False'    Tạo chương trình khuyến mại mobile giảm giá hàng hóa theo VNĐ        ${campaign_name}    ${han_muc_tien}     ${ma_hh_mua}     ${product_discount}    ${campaign_code}
+
+Kiểm tra chương trình khuyến mại giảm giá hàng hóa VNĐ
+    [Arguments]     ${campaign_name}    ${campaign_code}     ${han_muc_tien}     ${ma_hh_mua}     ${product_discount}
+    ${resp}    Lấy thông tin chương trình khuyến mại                               ${campaign_code}
+    ${check}    run keyword and return status        should match regexp    ${resp.text}     "Id":\\d+
+    run keyword if     '${check}'=='False'    Tạo chương trình khuyến mại mobile giảm giá hàng hóa theo VNĐ        ${campaign_name}    ${han_muc_tien}     ${ma_hh_mua}     ${product_discount}    ${campaign_code}
+
