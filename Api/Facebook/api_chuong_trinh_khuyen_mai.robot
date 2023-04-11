@@ -12,6 +12,40 @@ Resource          ../api_nhanvien.robot
 Resource          ../../Api/Mobile/api_facebook_pos_quan_ly_fanpage.robot
 *** Variables ***
 *** Keywords ***
+Tạo chương trình khuyến mại hàng hóa mobile mua hàng tặng hàng
+    [Documentation]    ${is_fixed_quantity}=false Hàng giảm giá không nhân theo SL mua.     ${is_fixed_quantity}=true   Hàng giảm giá nhân theo SL mua.
+    ...      Ví dụ: Mua 2 áo phông nữ được giảm giá cho 1 đôi tất  - Không nhân theo số lượng mua: nếu mua 4 áo phông vẫn giảm giá 1 đôi tất
+    ...     - Nhân theo số lượng mua: nếu mua 4 áo phông sẽ được giảm giá cho 2 đôi tất
+    [Arguments]     ${campaign_name}     ${ma_hh_mua}     ${so_luong_hh_mua}     ${ma_hh_tang}     ${so_luong_hh_tang}    ${campaign_code}=random     ${is_fixed_quantity}=false
+    ${retailer_id}    get retailerid
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=utf-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    ${path}          catenate       /campaigns
+    #### data hàng hóa mua
+    ${sp1_inf}          Lấy thông tin hàng hóa KV    ${ma_hh_mua}
+    ${ten_hh_mua}       set variable     ${sp1_inf['Data'][0]['FullName']}
+    ${hh_mua_id}        set variable     ${sp1_inf['Data'][0]['Id']}
+    ${gia_hh_mua}       set variable     ${sp1_inf['Data'][0]['BasePrice']}
+    ${category_id_mua}      set variable     ${sp1_inf['Data'][0]['CategoryId']}
+    #### data hàng hóa tặng
+    ${sp1_inf}          Lấy thông tin hàng hóa KV    ${ma_hh_tang}
+    ${ten_hh_tang}       set variable     ${sp1_inf['Data'][0]['FullName']}
+    ${hh_tang_id}        set variable     ${sp1_inf['Data'][0]['Id']}
+    ${gia_hh_tang}       set variable     ${sp1_inf['Data'][0]['BasePrice']}
+    ${category_id_tang}      set variable     ${sp1_inf['Data'][0]['CategoryId']}
+    ### pre body
+    ${random}     generate random string     6     0123456789
+    ${campaign_code}     set variable if        '${campaign_code}'=='random'     ${code}     ${campaign_code}
+    ${start_date}    get time
+    ${end_date}     add time to date     ${start_date}     360 days
+    ${uu_id}    generate random string     18     [NUMBERS]
+    ${body}    set variable    {"Campaign":{"Id":0,"Name":"${campaign_name}","IsActive":true,"ApplyMonths":"","ApplyDates":"","Weekday":"","Hour":"","IsGlobal":true,"ForAllUser":true,"ForAllCusGroup":true,"Type":1,"PromotionType":6,"SalePromotions":[{"Uuid":"${uu_id}","Type":1,"PromotionType":6,"InvoiceValue":0,"PrereqProductId":${hh_mua_id},"PrereqCategoryId":null,"PrereqCategoryIds":null,"PrereqQuantity":${so_luong_hh_mua},"PrereqApplySameKind":false,"Discount":null,"DiscountRatio":null,"DiscountType":"%","ReceivedProductId":${hh_tang_id},"ReceivedCategoryId":null,"ReceivedQuantity":${so_luong_hh_tang},"ReceivedApplySameKind":false,"ProductDiscount":null,"ProductDiscountRatio":null,"ProductDiscountType":"%","ReceivedVoucherCampaignIds":null,"RetailerId":${retailer_id},"GiftIsBuyProduct":false,"PrereqProductCode":"${ma_hh_mua}","PrereqProductIds":"${hh_mua_id}","PrereqEntity":{"__type":"KiotViet.Web.Api.ProductAndGroup, KiotViet.Web.Api","Id":${hh_mua_id},"Name":"${ma_hh_mua} - ${ten_hh_mua}","Code":"${ma_hh_mua}","Type":3,"Price":${gia_hh_mua},"MasterProductId":${hh_mua_id},"CategoryId":${category_id_mua},"Unit":"","IsRewardPoint":false,"HasVariants":false,"ProductIds":"${hh_mua_id}","HasRelated":false,"MasterProductIds":[${hh_mua_id}],"ProductCodes":"${ma_hh_mua}","ApplySameKind":false,"GiftIsBuyProduct":false,"CurrentProductSelected":${hh_mua_id},"isInit":false,"hasVariantsMasterProductIds":[],"CategoryIds":"","Uuid":"${uu_id}"},"PrereqProductCodes":"${ma_hh_mua}","MasterProductIds":[${hh_mua_id}],"CategoryIds":"","ReceivedProductCode":"${ma_hh_tang}","ReceivedProductIds":"${hh_tang_id}","ReceivedCategoryIds":null,"ReceivedEntity":{"__type":"KiotViet.Web.Api.ProductAndGroup, KiotViet.Web.Api","Id":${hh_tang_id},"Name":"${ma_hh_tang} - ${ten_hh_tang}","Code":"${ma_hh_tang}","Type":3,"Price":${gia_hh_tang},"MasterProductId":${hh_tang_id},"CategoryId":${category_id_tang},"Unit":"","IsRewardPoint":false,"HasVariants":false,"ProductIds":"${hh_tang_id}","HasRelated":false,"MasterProductIds":[${hh_tang_id}],"ProductCodes":"${ma_hh_tang}","ApplySameKind":false,"GiftIsBuyProduct":false,"CurrentProductSelected":${hh_tang_id},"isInit":false,"hasVariantsMasterProductIds":[],"CategoryIds":"","Uuid":"${uu_id}"},"ReceivedProductCodes":"${ma_hh_tang}"}],"StartDate":"${start_date}","EndDate":"${end_date}","BirthdayTimeType":1,"LimitPromotionUsageType":1,"RetailerId":${retailer_id},"InvoiceValueType":1,"selectedBranch":[],"selectedBranchObj":[],"selectedUser":[],"selectedUserObj":[],"selectedCustomerGroup":[],"selectedCustomerGroupObj":[],"Code":"${campaign_code}","HasTransactions":false,"CampaignBranches":[],"IsFixedQuantity": ${is_fixed_quantity},"CampaignUsers":[],"CampainCustomerGroups":[]}}
+    log    ${body}
+    Create Session    API     ${API_CAMPAIGN}     headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     Post Request    API    ${path}     data=${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]      ${response}
+
 Tạo chương trình khuyến mại mobile giảm giá hàng hóa theo VNĐ
     [Documentation]    hóa đơn có số tiền lớn hơn ${han_muc_tien} thì giảm giá ${%_giam_gia}
     [Arguments]     ${campaign_name}    ${han_muc_tien}     ${ma_hh_mua}     ${product_discount}    ${campaign_code}=random
@@ -144,11 +178,11 @@ Tạo chương trình khuyến mại theo hình thức mua hàng tặng hàng
     ${path}          catenate       /campaigns
     #### pre body
     ${random}     generate random string     6     0123456789
-    ${campaign_code}     set variable if        '${campaign_code}'=='random'     ${campaign_code}    KM${random}
+    ${campaign_code}     set variable if        '${campaign_code}'=='random'    KM${random}    ${campaign_code}
     ${start_date}    get time
     ${end_date}     add time to date     ${start_date}     360 days
     ${uu_id}    generate random string     18     [NUMBERS]
-    ${body}    set variable    { "Campaign": { "Id": 0, "Name": "${campaign_name}", "IsActive": true, "ApplyMonths": "", "ApplyDates": "", "Weekday": "", "Hour": "", "IsGlobal": true, "ForAllUser": true, "ForAllCusGroup": true, "Type": 1, "PromotionType": 6, "SalePromotions": [ { "Uuid": "${uu_id}", "Type": 1, "PromotionType": 6, "InvoiceValue": 0, "PrereqProductId": null, "PrereqCategoryId": 0, "PrereqCategoryIds": "0", "PrereqQuantity": 1, "Discount": null, "DiscountRatio": null, "DiscountType": "%", "ReceivedProductId": null, "ReceivedCategoryId": 0, "ReceivedQuantity": 1, "ProductDiscount": null, "ProductDiscountRatio": null, "ProductDiscountType": "%", "ReceivedVoucherCampaignIds": null, "RetailerId": ${retailer_id}, "PrereqHirenchyCategoryStr": "sản phẩm bất kỳ trong mọi nhóm hàng", "PrereqProductIds": null, "PrereqEntity": { "Type": 4, "conditionUuid": "${uu_id}", "CategoryIds": "0", "HasVariants": false, "ProductIds": "", "MasterProductIds": [], "ProductCodes": "", "SubCategoryIds": [], "hasVariantsMasterProductIds": [], "Id": 0, "Name": "Tất cả nhóm hàng", "Uuid": "${uu_id}" }, "PrereqProductCodes": null, "MasterProductIds": null, "CategoryIds": null, "ReceivedHirenchyCategoryStr": "sản phẩm bất kỳ trong mọi nhóm hàng", "ReceivedProductIds": null, "ReceivedCategoryIds": "0", "ReceivedEntity": { "Type": 4, "conditionUuid": "${uu_id}", "CategoryIds": "0", "HasVariants": false, "ProductIds": "", "MasterProductIds": [], "ProductCodes": "", "SubCategoryIds": [], "hasVariantsMasterProductIds": [], "Id": 0, "Name": "Tất cả nhóm hàng", "Uuid": "${uu_id}" }, "ReceivedProductCodes": null } ], "StartDate": "${start_date}Z", "EndDate": "${end_date}Z", "BirthdayTimeType": 1, "LimitPromotionUsageType": 1, "RetailerId": ${retailer_id}, "InvoiceValueType": 1, "selectedBranch": [], "selectedBranchObj": [], "selectedUser": [], "selectedUserObj": [], "selectedCustomerGroup": [], "selectedCustomerGroupObj": [], "Code": "${campaign_code}", "HasTransactions": false, "IsFixedQuantity": ${is_fixed_quantity}, "CampaignBranches": [], "CampaignUsers": [], "CampainCustomerGroups": [] } }
+    ${body}    set variable    { "Campaign": { "Id": 0, "Name": "${campaign_name}", "IsActive": true, "ApplyMonths": "", "ApplyDates": "", "Weekday": "", "Hour": "", "IsGlobal": true, "ForAllUser": true, "ForAllCusGroup": true, "Type": 1, "PromotionType": 6, "SalePromotions": [ { "Uuid": "${uu_id}", "Type": 1, "PromotionType": 6, "InvoiceValue": 0, "PrereqProductId": null, "PrereqCategoryId": 0, "PrereqCategoryIds": "0", "PrereqQuantity": 1, "Discount": null, "DiscountRatio": null, "DiscountType": "%", "ReceivedProductId": null, "ReceivedCategoryId": 0, "ReceivedQuantity": 1, "ProductDiscount": null, "ProductDiscountRatio": null, "ProductDiscountType": "%", "ReceivedVoucherCampaignIds": null, "RetailerId": ${retailer_id}, "PrereqHirenchyCategoryStr": "sản phẩm bất kỳ trong mọi nhóm hàng", "PrereqProductIds": null, "PrereqEntity": { "Type": 4, "conditionUuid": "${uu_id}", "CategoryIds": "0", "HasVariants": false, "ProductIds": "", "MasterProductIds": [], "ProductCodes": "", "SubCategoryIds": [], "hasVariantsMasterProductIds": [], "Id": 0, "Name": "Tất cả nhóm hàng", "Uuid": "${uu_id}" }, "PrereqProductCodes": null, "MasterProductIds": null, "CategoryIds": null, "ReceivedHirenchyCategoryStr": "sản phẩm bất kỳ trong mọi nhóm hàng", "ReceivedProductIds": null, "ReceivedCategoryIds": "0", "ReceivedEntity": { "Type": 4, "conditionUuid": "${uu_id}", "CategoryIds": "0", "HasVariants": false, "ProductIds": "", "MasterProductIds": [], "ProductCodes": "", "SubCategoryIds": [], "hasVariantsMasterProductIds": [], "Id": 0, "Name": "Tất cả nhóm hàng", "Uuid": "${uu_id}" }, "ReceivedProductCodes": null } ], "StartDate": "${start_date}", "EndDate": "${end_date}", "BirthdayTimeType": 1, "LimitPromotionUsageType": 1, "RetailerId": ${retailer_id}, "InvoiceValueType": 1, "selectedBranch": [], "selectedBranchObj": [], "selectedUser": [], "selectedUserObj": [], "selectedCustomerGroup": [], "selectedCustomerGroupObj": [], "Code": "${campaign_code}", "HasTransactions": false, "IsFixedQuantity": ${is_fixed_quantity}, "CampaignBranches": [], "CampaignUsers": [], "CampainCustomerGroups": [] } }
     log    ${body}
     Create Session    API     ${API_CAMPAIGN}     headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=     Post Request    API    ${path}     data=${body}
