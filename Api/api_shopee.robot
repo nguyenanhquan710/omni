@@ -381,7 +381,7 @@ Cập nhật trạng thái logistic
 Call shopee webhook create order
     [Arguments]    ${ma_dh}    ${status}    ${shop_id}=${shopee_api_shop_id}   ${code}=3
     ${timestamp}    get timestamp
-    ${body}    set variable     {"shop_id":${shopid},"code":${code},"data":{"ordersn":"${ma_dh}","status":"${status}","update_time":"${timestamp}"}}
+    ${body}    set variable     {"shop_id":${shopid},"code":${code},"data":{"ordersn":"${ma_dh}","status":"${status}","update_time":${timestamp}}}
     ${headers}    Create Dictionary    Content-Type=application/json    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
     Create Session    webhook     ${endpoint_webhook_tool}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${resp}=    Post Request    webhook    /api/webhookshopee   data=${body}    headers=${headers}
