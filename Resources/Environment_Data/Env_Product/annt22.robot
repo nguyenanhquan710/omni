@@ -2,7 +2,7 @@
 ${browser}                  headlesschrome
 ${web_url}                  https://annt22.kiotonline.shop:9921/man/#
 ${retry}                    8
-${retry_interval}           15s
+${retry_interval}           20s
 ${timeout}                  30
 ${max_retries}              3
 ${fb_pos_web_url}           https://annt22.kiotonline.shop:9921
@@ -54,12 +54,12 @@ ${sendo_auth_id}            923
 ${sendo_api_shop_id}        852139
 
 #Tiktok Shop
-${tiktok_shop}              TestBigSeller02
+${tiktok_shop}              SANDBOX_7135792405617772294
 ${tiktok_auth_id}           831
 ${tiktok_app_key}           4sse9g
 ${tiktok_app_secret}        cc8a4ed452ef113fb03955106e90990bd9c22247
 ${tiktok_bearer_token}      ROW_5zLfPAAAAAD-FkkvC3Jr9hXMshgcbe_I-IRAl5Ycw6BH-rFKn_dTHWGPWi6iIVRHI08SzD_PwbRrLdk8LAvgE1CaBBCWWMiH5zKCrxzbm2RLbLCfc-bOWA
-${tiktok_api_shop_id}       7494530586889194270
+${tiktok_api_shop_id}       7494733401674254577
 
 #Tool
 ${endpoint_shopee_tool}         https://shopee-tool-dev.kiotonline.shop
@@ -74,6 +74,7 @@ ${endpoint_notifiation}         https://pos-notifiation-dev.kiotonline.shop
 #Api
 ${XTEAM_TOOL_URL}           https://kol-xteam-internal-tools-dev.kiotonline.shop
 ${API_URL}                  https://api-dev.kiotonline.shop/api
+${WARRENTY_API_URL}         https://kv-warranty-api-dev.kiotonline.shop
 ${CHANNEL_API}              https://omni-channel-api-dev.kiotonline.shop
 ${CHANNEL_API_V2}           https://omni-channel-api-dev.kiotonline.shop
 ${BRANCH_ID}                9

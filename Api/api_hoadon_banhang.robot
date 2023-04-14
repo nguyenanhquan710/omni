@@ -1310,3 +1310,9 @@ Get thông tin hàng hóa trong hóa đơn
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]          ${response}
 
+Kiểm tra hóa đơn tồn tại bảo hành bảo trì
+    [Arguments]    ${ma_hd_kv}
+    ${response}                     Lấy thông tin hóa đơn    ${ma_hd_kv}
+    ${use_warrenty}                 get value from json      ${response.json()}       $..UseWarranty
+    should be true                  ${use_warrenty}
+    list should not contain value   ${use_warrenty}     ${False}
