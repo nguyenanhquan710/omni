@@ -5,6 +5,54 @@ Resource                ../../../../../Common/Lib/common_keywords.robot
 Resource                ../../../../../Api/Mobile_Pro/khuyen_mai_don_hang.robot
 *** Variables ***
 *** Keywords ***
+Tạo đơn đặt hàng giảm giá hàng theo nhóm hàng hóa có nhân đôi theo số lượng mua %
+    [Arguments]     ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}    ${ma_hh_tang_1}     ${so_luong_hh_tang}      ${promotion_code}
+    ${resp}    Tạo đơn đặt hàng mua hàng giảm giá hàng theo nhóm hàng hóa có nhân đôi theo số lượng mua %
+     ...   ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}    ${ma_hh_tang_1}     ${so_luong_hh_tang}      ${promotion_code}
+    set test variable        ${ma_don_hang}      ${resp.json()['Code']}
+
+Tạo đơn đặt hàng mua hàng giảm giá hàng theo nhóm hàng hóa nhân đôi theo số lượng mua VNĐ
+    [Arguments]     ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}    ${ma_hh_tang_1}        ${promotion_code}
+    ${resp}    Tạo đơn đặt hàng mua hàng giảm giá hàng theo nhóm hàng hóa có nhân đôi theo số lượng mua VNĐ
+     ...   ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}    ${ma_hh_tang_1}        ${promotion_code}
+    set test variable        ${ma_don_hang}      ${resp.json()['Code']}
+
+Tạo đơn hàng có CTKM mua hàng tặng hàng theo nhóm hàng hóa với số lượng hàng tặng nhỏ hơn yêu cầu
+    [Arguments]     ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}    ${ma_hh_tang_1}     ${so_luong_hh_tang}      ${promotion_code}
+    ${resp}    Tạo đơn hàng có KM hàng hóa mua hàng tặng hàng theo nhóm hàng hóa có số lượng hàng tặng nhỏ hơn yêu cầu
+     ...   ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}    ${ma_hh_tang_1}     ${so_luong_hh_tang}      ${promotion_code}
+    set test variable        ${ma_don_hang}      ${resp.json()['Code']}
+
+Tạo đơn hàng có CTKM mua hàng tặng hàng theo nhóm hàng hóa
+    [Arguments]     ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}    ${ma_hh_tang_1}    ${ma_hh_tang_2}       ${promotion_code}
+    ${resp}    Tạo đơn hàng có KM hàng hóa mua hàng tặng hàng theo nhóm hàng hóa
+    ...   ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}    ${ma_hh_tang_1}    ${ma_hh_tang_2}       ${promotion_code}
+    set test variable        ${ma_don_hang}      ${resp.json()['Code']}
+
+Kiểm tra chi tiết hóa đơn vừa tạo
+    [Arguments]    ${ma_don_hang}    @{check_msg}
+    wait until keyword succeeds      2x     ${retry_interval}     Kiểm tra đơn đặt hàng trong DS đơn    ${ma_don_hang}
+    ${check}    Lấy chi tiết đơn đặt hàng      ${ma_don_hang}
+    should contains    ${check.text}    @{check_msg}
+
+Kiểm tra đơn đặt hàng trong DS đơn
+    [Arguments]    ${ma_don_hang}
+    ${resp}    Lấy danh sách đơn đặt hàng tại màn hình Đơn hàng
+    should contain     ${resp.text }    ${ma_don_hang}
+    [Return]    ${resp}
+
+Tạo đơn hàng có CTKM mua hàng tặng hàng
+    [Arguments]     ${page_id}       ${social_id}     ${ma_hh_mua}      ${so_luong_hh}    ${ma_hh_tang}    ${promotion_code_1}    ${promotion_code_2}
+    ${resp}    Tạo đơn hàng có KM hàng hóa hàng tặng hàng và giảm giá hóa đơn theo VNĐ nhiều dòng
+    ...    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}    ${ma_hh_tang}    ${promotion_code_1}    ${promotion_code_2}
+    set test variable        ${ma_don_hang}      ${resp.json()['Code']}
+
+Kiểm tra chương trình khuyến mại mua hàng tặng hàng đã được tạo
+    [Arguments]     ${campaign_name}     ${campaign_code}     ${ma_hh_mua}     ${so_luong_hh_mua}     ${ma_hh_tang}     ${so_luong_hh_tang}
+    ${resp}    Lấy thông tin chương trình khuyến mại                               ${campaign_code}
+    ${check}    run keyword and return status        should match regexp    ${resp.text}     "Id":\\d+
+    run keyword if     '${check}'=='False'    Tạo chương trình khuyến mại hàng hóa mobile mua hàng tặng hàng     ${campaign_name}     ${ma_hh_mua}     ${so_luong_hh_mua}     ${ma_hh_tang}     ${so_luong_hh_tang}    ${campaign_code}
+
 Tạo đơn hàng có giảm giá đơn hàng VNĐ 1 dòng
     [Arguments]     ${page_id}       ${social_id}     ${ma_hh_mua}     ${so_luong_hh}     ${promotion_code}
     ${resp}    Tạo đơn hàng thường thuộc CTKM giảm giá VNĐ 1 dòng    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}    ${promotion_code}
@@ -15,6 +63,24 @@ Kiểm tra chương trình khuyến mại giảm giá VNĐ đã được tạo
     ${resp}    Lấy thông tin chương trình khuyến mại                               ${campaign_code}
     ${check}    run keyword and return status        should match regexp    ${resp.text}     "Id":\\d+
     run keyword if     '${check}'=='False'    Tạo chương trình khuyến mại mobile giảm giá hóa đơn theo VNĐ        ${campaign_name}    ${han_muc_tien}     ${gia_giam_vnd}     ${campaign_code}
+
+Kiểm tra chương trình khuyến mại mua hàng tặng hàng theo nhóm hh
+    [Arguments]     ${campaign_name}      ${campaign_code}
+    ${resp}    Lấy thông tin chương trình khuyến mại                               ${campaign_code}
+    ${check}    run keyword and return status        should match regexp    ${resp.text}     "Id":\\d+
+    run keyword if     '${check}'=='False'    tạo chương trình khuyến mại theo hình thức mua hàng tặng hàng     ${campaign_name}    ${campaign_code}
+
+Kiểm tra CTKM giảm giá hàng hóa theo số lượng mua thuộc nhóm hàng hóa theo vnđ
+    [Arguments]     ${campaign_name}     ${campaign_code}     ${ten_nhom_hang}    ${so_tien_gg}
+    ${resp}    Lấy thông tin chương trình khuyến mại                               ${campaign_code}
+    ${check}    run keyword and return status        should match regexp    ${resp.text}     "Id":\\d+
+    run keyword if     '${check}'=='False'    Tạo chương trình khuyến mại cho hàng hóa theo hình thức mua hàng giảm giá hàng hóa theo nhóm VNĐ     ${campaign_name}     ${ten_nhom_hang}    ${so_tien_gg}    ${campaign_code}
+
+Kiểm tra CTKM giảm giá hàng hóa theo số lượng mua thuộc nhóm hàng hóa theo %
+    [Arguments]     ${campaign_name}     ${campaign_code}     ${ten_nhom_hang}    ${%_gg}
+    ${resp}    Lấy thông tin chương trình khuyến mại                               ${campaign_code}
+    ${check}    run keyword and return status        should match regexp    ${resp.text}     "Id":\\d+
+    run keyword if     '${check}'=='False'    Tạo chương trình khuyến mại cho hàng hóa theo hình thức mua hàng giảm giá hàng hóa theo nhóm %     ${campaign_name}     ${ten_nhom_hang}    ${%_gg}    ${campaign_code}
 
 Login qua API
     Get BearerToken as suite variable    admin

@@ -13,9 +13,9 @@ Resource          ../../Api/Mobile/api_facebook_pos_quan_ly_fanpage.robot
 
 *** Keywords ***
 Chuyển đổi page
-    [Arguments]    ${fanpage_name}
+    [Arguments]    ${fanpage_name}    ${access_token_user_fb}
     #    prepare body
-    ${resp}    Lấy thông tin các Facebook Fanpage của tài khoản facebook
+    ${resp}    Lấy thông tin các Facebook Fanpage của tài khoản facebook     ${access_token_user_fb}
     ${access_token}    get value from json     ${resp.json()}      $..data[?(@.name=='Tracy D')].access_token
     ${fanpage_id}    get value from json     ${resp.json()}      $..data[?(@.name=='Tracy D')].id
     ${body}    set variable    ${access_token}    {"retailerid":${BRANCH_ID},"pageid":"${fanpage_id}[0]","access_token":"${access_token}[0]","isRoleAdmin":"false","fbuser":{"Name":"Thùy Minh","Picture":"https://platform-lookaside.fbsbx.com/platform/profilepic/?asid=956642148491978&height=50&width=50&ext=1680061868&hash=AeTen1Ag190cEaRTypA","AppUserId":"956642148491978"}}
