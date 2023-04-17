@@ -16,6 +16,7 @@ Tạo chương trình khuyến mại hàng hóa mobile mua hàng tặng hàng
     [Documentation]    ${is_fixed_quantity}=false Hàng giảm giá không nhân theo SL mua.     ${is_fixed_quantity}=true   Hàng giảm giá nhân theo SL mua.
     ...      Ví dụ: Mua 2 áo phông nữ được giảm giá cho 1 đôi tất  - Không nhân theo số lượng mua: nếu mua 4 áo phông vẫn giảm giá 1 đôi tất
     ...     - Nhân theo số lượng mua: nếu mua 4 áo phông sẽ được giảm giá cho 2 đôi tất
+    ...     - Đây là ...     KM theo 1 hàng hóa cụ thể
     [Arguments]     ${campaign_name}     ${ma_hh_mua}     ${so_luong_hh_mua}     ${ma_hh_tang}     ${so_luong_hh_tang}    ${campaign_code}=random     ${is_fixed_quantity}=false
     ${retailer_id}    get retailerid
     ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=utf-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
@@ -148,7 +149,7 @@ Tạo chương trình khuyến mại theo hàng hóa hình thức mua hàng gi�
     ${path}          catenate       /campaigns
     #### pre body
     ${start_date}    get time
-    ${end_date}     add time to date     ${start_date}     90days
+    ${end_date}     add time to date     ${start_date}     365days
     ${ui_id}    generate random string     8     [LETTERS][NUMBERS]
     #
     ${sp1_inf}          Lấy thông tin hàng hóa KV    ${ma_hh_mua}
@@ -172,6 +173,7 @@ Tạo chương trình khuyến mại theo hàng hóa hình thức mua hàng gi�
 
 Tạo chương trình khuyến mại theo hình thức mua hàng tặng hàng
     [Documentation]     ${is_fixed_quantity} = option "Hàng tặng không nhân theo số lượng mua", giá trị = true thì mua 10 vẫn tặng 1, giá trị = false thì mua 10 tặng 10
+    ...     KM theo nhóm hàng hóa
     [Arguments]     ${campaign_name}    ${campaign_code}=random     ${is_fixed_quantity}=false
     ${retailer_id}    get retailerid
     ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=utf-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
@@ -240,7 +242,7 @@ Tạo chương trình khuyến mại hóa đơn theo hình thức giảm giá h�
     ${path}          catenate       /campaigns
     #### pre body
     ${start_date}    get time
-    ${end_date}     add time to date     ${start_date}     90days
+    ${end_date}     add time to date     ${start_date}     365days
     ${ui_id}    generate random string     8     [LETTERS][NUMBERS]
     #
     ${sp1_inf}          Lấy thông tin hàng hóa KV    ${ma_hh_giam_gia}
@@ -268,7 +270,7 @@ Tạo chương trình khuyến mại hóa đơn theo hình thức tặng hàng
     ${path}          catenate       /campaigns
     #### pre body
     ${start_date}    get time
-    ${end_date}     add time to date     ${start_date}     90days
+    ${end_date}     add time to date     ${start_date}     365days
     ${ui_id}    generate random string     8     [LETTERS][NUMBERS]
     #
     ${sp1_inf}          Lấy thông tin hàng hóa KV    ${ma_hh_giam_gia}
@@ -297,7 +299,7 @@ Tạo chương trình khuyến mại hóa đơn theo hình thức giảm giá h�
     ${path}          catenate       /campaigns
     #### pre body
     ${start_date}    get time
-    ${end_date}     add time to date     ${start_date}     90days
+    ${end_date}     add time to date     ${start_date}     365days
     ${ui_id}    generate random string     8     [LETTERS][NUMBERS]
     #
     ${sp1_inf}          Lấy thông tin hàng hóa KV    ${ma_hh_giam_gia}
@@ -308,6 +310,48 @@ Tạo chương trình khuyến mại hóa đơn theo hình thức giảm giá h�
     ${unit_lodate}      set variable     ${sp1_inf['Data'][0]['UnitListStr']}
     # post request
     ${body}    set variable     {"Campaign":{"Id":0,"Name":"${campaign_name}","IsActive":true,"ApplyMonths":"","ApplyDates":"","Weekday":"","Hour":"","IsGlobal":true,"ForAllUser":true,"ForAllCusGroup":true,"Type":1,"PromotionType":8,"SalePromotions":[{"PrereqProductId":${hh_gg_id},"PrereqProductIds":"${hh_gg_id}","PrereqCategoryId":null,"PrereqCategoryIds":null,"PrereqEntity":{"__type":"KiotViet.Web.Api.ProductAndGroup, KiotViet.Web.Api","Id":${hh_gg_id},"Name":"${ten_hh_gg}","Code":"${campaign_code}","Type":3,"Price":${gia_hh_gg},"MasterProductId":${hh_gg_id},"CategoryId":${category_id},"Unit":"cái","IsRewardPoint":false,"HasVariants":false,"ProductIds":"${hh_gg_id}","HasRelated":false,"MasterProductIds":[${hh_gg_id}],"ProductCodes":"${campaign_code}","ApplySameKind":false,"GiftIsBuyProduct":false,"CurrentProductSelected":${hh_gg_id},"isInit":false,"hasVariantsMasterProductIds":[],"CategoryIds":"","Uuid":"${ui_id}"},"Type":1,"PromotionType":8,"InvoiceValue":0,"PrereqQuantity":${so_luong_hh1},"PrereqApplySameKind":false,"ProductPrice":null,"ProductDiscount":null,"ProductDiscountRatio":${giam_gia_1},"RetailerId":${retailer_id},"PrereqProductCodes":"${campaign_code}"},{"PrereqProductId":${hh_gg_id},"PrereqProductIds":"${hh_gg_id}","PrereqCategoryId":null,"PrereqCategoryIds":null,"PrereqEntity":{"__type":"KiotViet.Web.Api.ProductAndGroup, KiotViet.Web.Api","Id":${hh_gg_id},"Name":"${ten_hh_gg}","Code":"${campaign_code}","Type":3,"Price":${gia_hh_gg},"MasterProductId":${hh_gg_id},"CategoryId":${category_id},"Unit":"${unit_lodate}","IsRewardPoint":false,"HasVariants":false,"ProductIds":"${hh_gg_id}","HasRelated":false,"MasterProductIds":[${hh_gg_id}],"ProductCodes":"${campaign_code}","ApplySameKind":false,"GiftIsBuyProduct":false,"CurrentProductSelected":${hh_gg_id},"isInit":false,"hasVariantsMasterProductIds":[],"CategoryIds":"","Uuid":"${ui_id}"},"Type":1,"PromotionType":8,"InvoiceValue":0,"PrereqQuantity":${so_luong_hh2},"PrereqApplySameKind":false,"ProductPrice":null,"ProductDiscount":null,"ProductDiscountRatio":${giam_gia_2},"RetailerId":${retailer_id},"PrereqProductCodes":"${campaign_code}"}],"StartDate":"${start_date}","EndDate":"${end_date}","BirthdayTimeType":1,"LimitPromotionUsageType":1,"RetailerId":${retailer_id},"InvoiceValueType":1,"selectedBranch":[],"selectedBranchObj":[],"selectedUser":[],"selectedUserObj":[],"selectedCustomerGroup":[],"selectedCustomerGroupObj":[],"Code":"${campaign_code}","HasTransactions":false,"CampaignBranches":[],"CampaignUsers":[],"CampainCustomerGroups":[]}}
+    log    ${body}
+    Create Session    API     ${API_CAMPAIGN}     headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     post Request    API    ${path}    data=${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]      ${response}
+
+Tạo chương trình khuyến mại cho hàng hóa theo hình thức mua hàng giảm giá hàng hóa theo nhóm VNĐ
+    [Arguments]     ${campaign_name}     ${ten_nhom_hang}    ${so_tien_gg}    ${campaign_code}=random
+    ${category_id}    get category id      ${ten_nhom_hang}
+    ${code}    generate random string         8    [LETTERS][NUMBERS]
+    ${campaign_code}    set variable if        '${campaign_code}'=='random'     ${code}     ${campaign_code}
+    ${retailer_id}    get retailerid
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=utf-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    ${path}          catenate       /campaigns
+    #### pre body
+    ${start_date}    get time
+    ${end_date}     add time to date     ${start_date}     365days
+    ${ui_id}    generate random string     8     [LETTERS][NUMBERS]
+    # post request
+    ${body}    set variable     {"Campaign":{"Id":0,"Name":"${campaign_name}","IsActive":true,"ApplyMonths":"","ApplyDates":"","Weekday":"","Hour":"","IsGlobal":true,"ForAllUser":true,"ForAllCusGroup":true,"Type":1,"PromotionType":5,"SalePromotions":[{"Uuid":"${ui_id}","Type":1,"PromotionType":5,"InvoiceValue":0,"PrereqProductId":null,"PrereqCategoryId":${category_id},"PrereqCategoryIds":"${category_id}","PrereqQuantity":1,"Discount":null,"DiscountRatio":null,"DiscountType":"%","ReceivedProductId":null,"ReceivedCategoryId":${category_id},"ReceivedQuantity":1,"ProductDiscount":${so_tien_gg},"ProductDiscountRatio":null,"ProductDiscountType":"VND","ReceivedVoucherCampaignIds":null,"RetailerId":${retailer_id},"PrereqHirenchyCategoryStr":" ${ten_nhom_hang}","PrereqProductIds":null,"PrereqEntity":{"__type":"KiotViet.Web.Api.ProductAndGroup, KiotViet.Web.Api","Id":${category_id},"Name":"Nhóm:  ${ten_nhom_hang}","Code":"","Type":4,"LongName":" ${ten_nhom_hang}","SubCategoryIds":[${category_id}],"IsRewardPoint":true,"HasVariants":false,"ProductIds":"","HasRelated":true,"MasterProductIds":[null],"ProductCodes":"","CategoryIds":"${category_id}","hasVariantsMasterProductIds":[],"Uuid":"${ui_id}"},"PrereqProductCodes":null,"MasterProductIds":null,"CategoryIds":null,"ReceivedHirenchyCategoryStr":" ${ten_nhom_hang}","ReceivedProductIds":null,"ReceivedCategoryIds":"${category_id}","ReceivedEntity":{"__type":"KiotViet.Web.Api.ProductAndGroup, KiotViet.Web.Api","Id":${category_id},"Name":"Nhóm:  ${ten_nhom_hang}","Code":"","Type":4,"LongName":" ${ten_nhom_hang}","SubCategoryIds":[${category_id}],"IsRewardPoint":true,"HasVariants":false,"ProductIds":"","HasRelated":true,"MasterProductIds":[null],"ProductCodes":"","CategoryIds":"${category_id}","hasVariantsMasterProductIds":[],"Uuid":"${ui_id}"},"ReceivedProductCodes":null}],"StartDate":"${start_date}","EndDate":"${end_date}","BirthdayTimeType":1,"LimitPromotionUsageType":1,"RetailerId":${retailer_id},"InvoiceValueType":1,"selectedBranch":[],"selectedBranchObj":[],"selectedUser":[],"selectedUserObj":[],"selectedCustomerGroup":[],"selectedCustomerGroupObj":[],"Code":"${campaign_code}","HasTransactions":false,"CampaignBranches":[],"CampaignUsers":[],"CampainCustomerGroups":[]}}
+    log    ${body}
+    Create Session    API     ${API_CAMPAIGN}     headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     post Request    API    ${path}    data=${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]      ${response}
+
+Tạo chương trình khuyến mại cho hàng hóa theo hình thức mua hàng giảm giá hàng hóa theo nhóm %
+    [Arguments]     ${campaign_name}     ${ten_nhom_hang}    ${phan_tram_gg}    ${campaign_code}=random
+    ${category_id}    get category id      ${ten_nhom_hang}
+    ${code}    generate random string         8    [LETTERS][NUMBERS]
+    ${campaign_code}    set variable if        '${campaign_code}'=='random'     ${code}     ${campaign_code}
+    ${retailer_id}    get retailerid
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=utf-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    accept=application/json, text/plain, */*
+    ${path}          catenate       /campaigns
+    #### pre body
+    ${start_date}    get time
+    ${end_date}     add time to date     ${start_date}     365days
+    ${ui_id}    generate random string     8     [LETTERS][NUMBERS]
+    # post request
+    ${body}    catenate     {"Campaign":{"Id":0,"Name":"${campaign_name}","IsActive":true,"ApplyMonths":"","ApplyDates":"","Weekday":"","Hour":"","IsGlobal":true,"ForAllUser":true,"ForAllCusGroup":true,"Type":1,"PromotionType":5,"SalePromotions":[{"Uuid":"${ui_id}","Type":1,"PromotionType":5,"InvoiceValue":0,"PrereqProductId":null,"PrereqCategoryId":${category_id},"PrereqCategoryIds":"${category_id}","PrereqQuantity":1,"Discount":null,"DiscountRatio":null,"DiscountType":"%","ReceivedProductId":null,"ReceivedCategoryId":${category_id},"ReceivedQuantity":1,"ProductDiscount":null,"ProductDiscountRatio":${phan_tram_gg},"ProductDiscountType":"%","ReceivedVoucherCampaignIds":null,"RetailerId":${retailer_id},"PrereqHirenchyCategoryStr":" ${ten_nhom_hang}","PrereqProductIds":null,"PrereqEntity":{"__type":"KiotViet.Web.Api.ProductAndGroup, KiotViet.Web.Api","Id":${category_id},"Name":"Nhóm:  ${ten_nhom_hang}","Code":"","Type":4,"LongName":" ${ten_nhom_hang}","SubCategoryIds":[${category_id}],"IsRewardPoint":true,"HasVariants":false,"ProductIds":"","HasRelated":true,"MasterProductIds":[null],"ProductCodes":"","CategoryIds":"${category_id}","hasVariantsMasterProductIds":[],"Uuid":"${ui_id}"},"PrereqProductCodes":null,"MasterProductIds":null,"CategoryIds":null,"ReceivedHirenchyCategoryStr":" ${ten_nhom_hang}","ReceivedProductIds":null,"ReceivedCategoryIds":"${category_id}","ReceivedEntity":{"__type":"KiotViet.Web.Api.ProductAndGroup, KiotViet.Web.Api","Id":${category_id},"Name":"Nhóm:  ${ten_nhom_hang}","Code":"","Type":4,"LongName":" ${ten_nhom_hang}","SubCategoryIds":[${category_id}],"IsRewardPoint":true,"HasVariants":false,"ProductIds":"","HasRelated":true,"MasterProductIds":[null],"ProductCodes":"","CategoryIds":"${category_id}","hasVariantsMasterProductIds":[],"Uuid":"${ui_id}"},"ReceivedProductCodes":null}],"StartDate":"${start_date}","EndDate":"${end_date}","BirthdayTimeType":1,"LimitPromotionUsageType":1,"RetailerId":${retailer_id},"InvoiceValueType":1,"selectedBranch":[],"selectedBranchObj":[],"selectedUser":[],"selectedUserObj":[],"selectedCustomerGroup":[],"selectedCustomerGroupObj":[],"Code":"${campaign_code}","HasTransactions":false,"CampaignBranches":[],"CampaignUsers":[],"CampainCustomerGroups":[]}}
     log    ${body}
     Create Session    API     ${API_CAMPAIGN}     headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=     post Request    API    ${path}    data=${body}
