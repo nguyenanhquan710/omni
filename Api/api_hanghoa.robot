@@ -258,3 +258,32 @@ Get danh sách hàng hóa lỗi
     Log     ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
 
+Lấy thông tin bảo hành bảo trì
+    [Arguments]     ${product_id}
+    ${retailer_id}    get retailerid
+    ${path}    set variable          /api/warranty?ProductIds=${product_id}&RetailerId=${retailer_id}
+    ${headers}    Create Dictionary    branchid=${branchid}       retailer=${RETAILER_NAME}           Authorization=${bearertoken}    content-type=application/json; charset=utf-8    accept=application/json
+    Create Session    session1    ${WARRENTY_API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    Get request    session1    ${path}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
+Tạo thông tin bảo hành bảo trì cho hàng hóa
+    [Arguments]     ${product_id}
+    ${retailer_id}    get retailerid
+    ${headers}        Create Dictionary    branchid=${branchid}       retailer=${RETAILER_NAME}           Authorization=${bearertoken}    content-type=application/json; charset=utf-8    accept=application/json
+    ${body}           set variable         {"productIdsToSaveForMany":null,"warranties":[{"Description":"Toànbộsảnphẩm","NumberTime":12,"TimeType":2,"WarrantyType":1,"ProductId":${product_id},"RetailerId":${retailer_id}}]}
+    Create Session    session     ${WARRENTY_API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    Post request    session    /api/warranty/save    ${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]    ${response}
+
+Kiểm tra hàng hóa tồn tại bảo hành bảo trì
+    [Arguments]    ${ma_hh_kv}
+    ${product_id}       Lấy Master Product Id cho hàng hóa phân loại     ${ma_hh_kv}
+    ${response}         Lấy thông tin bảo hành bảo trì                   ${product_id}
+    ${list}             Get value from json                              ${response.json()}       $[*]
+    ${length}           Get length                                       ${list}
+    run keyword if      ${length}==0        Tạo thông tin bảo hành bảo trì cho hàng hóa     ${product_id}

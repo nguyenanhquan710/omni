@@ -60,8 +60,8 @@ Kiểm tra DS hóa đơn lỗi với hàng hóa lô date
     Tạo đơn đặt hàng trên sàn Tiki                          ${tiki_shop}    ${SKU_sp_lo_date_san}     ${ten_sp_lo_date_san}    ${gia_san_pham}    ${so_luong_sp_tiki}
     Chuyển trạng thái đơn hàng                              ${get_ma_dh_tiki}                     picking
     Kiểm tra hóa đơn trong danh sách lỗi                    ${ma_hd_Kv}
-    Lấy thông tin cấu hình thiết lập                        tiktok
-    Bật/Tắt đồng bộ đơn hàng                                tiktok                  auto_sync_batch_expire=${True}
+    Lấy thông tin cấu hình thiết lập                        tiki
+    Bật/Tắt đồng bộ đơn hàng                                tiki                        auto_sync_batch_expire=${True}
     Đồng bộ lại hóa đơn lodate lỗi                          ${ma_hd_Kv}       1
 
 Kiểm tra DS hóa đơn lỗi với hàng hóa imei
