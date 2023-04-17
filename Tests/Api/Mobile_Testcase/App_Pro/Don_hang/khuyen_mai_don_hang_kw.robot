@@ -82,5 +82,11 @@ Kiểm tra CTKM giảm giá hàng hóa theo số lượng mua thuộc nhóm hàn
     ${check}    run keyword and return status        should match regexp    ${resp.text}     "Id":\\d+
     run keyword if     '${check}'=='False'    Tạo chương trình khuyến mại cho hàng hóa theo hình thức mua hàng giảm giá hàng hóa theo nhóm %     ${campaign_name}     ${ten_nhom_hang}    ${%_gg}    ${campaign_code}
 
+Kiểm tra tồn tại CTKM giảm % giá bán theo số lượng mua
+    [Arguments]    ${campaign_name}    ${so_luong_sp}      ${%_giam_gia}
+    ${resp}    Lấy thông tin chương trình khuyến mại                    ${campaign_name}
+    ${check}    run keyword and return status        should match regexp    ${resp.text}     "Id":\\d+
+    run keyword if     '${check}'=='False'    Tạo chương trình khuyến mại giảm % giá bán theo số lượng mua        ${campaign_name}    ${so_luong_sp}      ${%_giam_gia}
+
 Login qua API
     Get BearerToken as suite variable    admin

@@ -231,6 +231,24 @@ Tạo chương trình khuyến mại giá bán theo số lượng mua
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]      ${response}
 
+Tạo chương trình khuyến mại giảm % giá bán theo số lượng mua
+    [Documentation]    mua x hàng hóa A -> giảm còn y%
+    [Arguments]     ${campaign_name}    ${so_luong_sp}      ${%_giam_gia}
+    ${retailer_id}    get retailerid
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=utf-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    ${path}          catenate       /campaigns
+    #### pre body
+    ${start_date}    get time
+    ${end_date}     add time to date     ${start_date}     360 days
+    ${uu_id}    generate random string     18     [NUMBERS]
+    ${body}    set variable    {"Campaign":{"Id":0,"Name":"${campaign_name}","IsActive":true,"ApplyMonths":"","ApplyDates":"","Weekday":"","Hour":"","IsGlobal":true,"ForAllUser":true,"ForAllCusGroup":true,"Type":1,"PromotionType":8,"SalePromotions":[{"PrereqProductId":null,"PrereqProductIds":null,"PrereqCategoryId":0,"PrereqCategoryIds":"0","PrereqEntity":{"Type":4,"conditionUuid":"","CategoryIds":"0","HasVariants":false,"ProductIds":"","MasterProductIds":[],"ProductCodes":"","SubCategoryIds":[],"hasVariantsMasterProductIds":[],"Id":0,"Name":"Tất cả nhóm hàng","Uuid":""},"Type":1,"PromotionType":8,"InvoiceValue":0,"PrereqQuantity":${so_luong_sp},"ProductPrice":null,"ProductDiscount":null,"ProductDiscountRatio":${%_giam_gia},"RetailerId":${retailer_id},"PrereqHirenchyCategoryStr":"sản phẩm bất kỳ trong mọi nhóm hàng","PrereqProductCodes":null}],"StartDate":"${start_date}","EndDate":"${end_date}","BirthdayTimeType":1,"LimitPromotionUsageType":1,"RetailerId":${retailer_id},"InvoiceValueType":1,"selectedBranch":[],"selectedBranchObj":[],"selectedUser":[],"selectedUserObj":[],"selectedCustomerGroup":[],"selectedCustomerGroupObj":[],"HasTransactions":false,"CampaignBranches":[],"CampaignUsers":[],"CampainCustomerGroups":[]}}
+    log    ${body}
+    Create Session    API     ${API_CAMPAIGN}     headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     Post Request    API    ${path}     data=${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]      ${response}
+
 Tạo chương trình khuyến mại hóa đơn theo hình thức giảm giá hàng
     [Documentation]    Tạo CTKM "KM1"    + hóa đơn từ 100k giảm giá 10% 1 hàng lô B      + hóa đơn từ 200k giảm giá 20% 2 hàng lô B
     [Arguments]    ${campaign_name}    ${ma_hh_giam_gia}    ${tien_hd_1}    ${phan_tram_gg_1}        ${so_luong_hh1}
