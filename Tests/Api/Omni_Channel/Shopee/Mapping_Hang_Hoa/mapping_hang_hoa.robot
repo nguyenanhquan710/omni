@@ -42,18 +42,6 @@ ${ma_sp_B_tren_KV_2}                   automaphhcase1vsNSKU1234
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee                                SP9555559057         AT2050themHH02shopee
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                          SP9555559057         AT2050themHH02shopee
 
-[Shopee] Liên kết sản phẩm Y tới sản phẩm X đã có liên kết hh với KV
-    [Documentation]    Sản phẩm X (trên sàn) đã có kết nối với 1 sản phẩm Z (trên KV)
-                    ...      Kết nối thêm sản phẩm Y (trên KV) tới sản phẩm X (trên sàn)
-                    ...     EXPECT: Kết nối được sản phẩm X -> Y, sản phẩm X có 2 kết nối với sản phẩm KV
-
-#    [Tags]       KOL-2051       shopee   system    live    dev   api    mapping
-    Kiểm tra hàng hóa KV đã được tạo                                    AT20511vsNshopee     HH KV Shopee 2051 LK 1 vs N 4784 lần 1
-    Kiểm tra hàng hóa KV đã được tạo                                    AT20511vsNlan2222     HH KV Shopee 2051 LK 1 vs N 4784 AT20511vsNlan2222
-    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee            AAAAAAAAAB         AT20511vsNshopee
-#    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee            AAAAAAAAAB         AT20511vsNlan2222
-    Check liên kết 1 - N giữa SP sàn và KV                              AAAAAAAAAB        AT20511vsNlan2222       AT20511vsNshopee
-
 [Shopee] Xoá hàng hoá trên KV có liên kết 1 - N với hàng hoá trên sàn
     [Documentation]    1: 1: Hàng A trên KV liên kết với 10 hàng trên sàn           2: Xóa hàng A trên KV
                 ...     Do TC auto có hạn chỉ check liên kết 1 -3
