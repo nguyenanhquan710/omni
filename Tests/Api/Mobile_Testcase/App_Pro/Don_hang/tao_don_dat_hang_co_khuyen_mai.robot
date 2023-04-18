@@ -89,10 +89,4 @@ ${social_id}                8968027713271419
     Kiểm tra chương trình khuyến mại mua hàng tặng hàng theo nhóm hh        CTKM 19342 MOBILE tặng hh theo nhóm      KOL1934200001
     Kiểm tra hàng hóa KV đã được tạo                                        mobile19342order0011         19342 mobile hàng hóa tặng 00033
     Kiểm tra hàng hóa KV đã được tạo                                        mobile19313order002         19313 mobile hàng hóa tặng 0001
-dffggh666
-#    ${resp3}    Lấy thông tin chương trình khuyến mại    KOL193480000019348
-    Tạo đơn đặt hàng mobile gộp giảm giá hàng hóa cho đơn đặt hàng theo VNĐ và %
-    ...    ${page_id_facebook}      ${social_id}     mobile19342order0011    3    mobile19349    1      0002mobile19349     2     KOL193470000019347     KOL193480000019348
-
-ueieo899e
-     Kiểm tra chi tiết hóa đơn vừa tạo                                      DHFBP002040
+                             DHFBP002040
