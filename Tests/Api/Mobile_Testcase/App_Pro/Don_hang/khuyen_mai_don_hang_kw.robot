@@ -5,6 +5,14 @@ Resource                ../../../../../Common/Lib/common_keywords.robot
 Resource                ../../../../../Api/Mobile_Pro/khuyen_mai_don_hang.robot
 *** Variables ***
 *** Keywords ***
+Tạo đơn đặt hàng với gian hàng áp dụng gộp khuyến mại giảm giá % + giảm giá VNĐ
+    [Arguments]    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}    ${ma_hh_tang_1}     ${so_luong_hh_tang_1}
+    ...      ${ma_hh_tang_2}     ${so_luong_hh_tang_2}     ${promotion_code_1}     ${promotion_code_2}
+    ${resp}    Tạo đơn đặt hàng mobile gộp giảm giá hàng hóa cho đơn đặt hàng theo VNĐ và %
+    ...      ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}    ${ma_hh_tang_1}     ${so_luong_hh_tang_1}
+    ...      ${ma_hh_tang_2}     ${so_luong_hh_tang_2}     ${promotion_code_1}     ${promotion_code_2}
+    set test variable        ${ma_don_hang}      ${resp.json()['Code']}
+
 Tạo đơn đặt hàng giảm giá hàng theo nhóm hàng hóa có nhân đôi theo số lượng mua %
     [Arguments]     ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}    ${ma_hh_tang_1}     ${so_luong_hh_tang}      ${promotion_code}
     ${resp}    Tạo đơn đặt hàng mua hàng giảm giá hàng theo nhóm hàng hóa có nhân đôi theo số lượng mua %

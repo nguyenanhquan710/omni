@@ -51,9 +51,7 @@ ${id_bang_gia_chung}            0
     lấy thông tin cấu hình thiết lập                                                    shopee
     Bật đồng bộ tồn                                                                     shopee          distribute_multimapping=True
     Kiểm tra hàng hóa KV đã được tạo                                                ${sku_sp_san_kv_7693}        ${ten_sp_KV_7693}
-    Lấy thông tin cấu hình thiết lập                                                shopee
-    Bật đồng bộ tồn                                                                 shopee
-    Mapping hàng hóa trên sàn                                                       ${sku_sp_san_kv_7693}        ${sku_sp_san_kv_7693}
+    Kiểm tra và mapping hh kv với hh trùng SKU                                      ${sku_sp_san_kv_7693}        ${sku_sp_san_kv_7693}
     Thay đổi tồn của sản phẩm                                                       ${sku_sp_san_kv_7693}
     Tính số lượng tồn khi liên kết 1 hh KV và 3 hh sàn                              ${ton_moi}
     Kiểm tra lịch sử thao tác đã đồng bộ tồn                                        ${sku_sp_san_kv_7693}
@@ -69,7 +67,7 @@ ${id_bang_gia_chung}            0
     Kiểm tra hàng hóa KV đã được tạo                                                ${sku_sp_01_san_10181}       Kiểm tra đồng bộ tồn kho Shopee 1-n 789
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết                  ${sku_sp_01_san_10181}       ${sku_sp_01_san_10181}
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                                ${sku_sp_02_san_10181}
-    Mapping hàng hóa trên sàn                                                       ${sku_sp_02_san_10181}       ${sku_sp_01_san_10181}
+    Kiểm tra và mapping hh kv với hh trùng SKU                                      ${sku_sp_02_san_10181}       ${sku_sp_01_san_10181}
     Lấy thông tin tồn kho hh KV                                                     ${sku_sp_01_san_10181}
     Tính số lượng tồn khi liên kết 1 hh KV và 2 hh sàn                              ${ton_kho}
     Kiểm tra đồng bộ Tồn trên Shopee với liên kết 1 vs N khi mapping trùng SKU      ${sku_sp_02_san_10181}
@@ -207,8 +205,20 @@ ${id_bang_gia_chung}            0
     Update product thr API                              none  	${ma_hh_KV}     none          ${gia_moi}   444      branch_name=Chi nhánh A
     Kiểm tra Lịch sử đồng bộ        Đồng bộ thông tin giá bán hàng hóa: Shopee shop: ${shopee_shop}, Bảng giá bán: - ${ma_hh_KV} thành công: Giá bán: ${gia_moi_kv}
     Kiểm tra không đồng bộ tồn KV lên sàn                   ${ma_hh_KV}             ${sku_hh_san}    branch_name=Chi nhánh A
-    Kiểm tra đồng bộ giá trên Shopee thông qua API                                  ${sku_hh_san}       ${gia_moi}
+    Kiểm tra đồng bộ giá trên Shopee thông qua API                                  ${sku_hh_san}       ${gia_moi}\
+
 *** Keywords ***
+Kiểm tra và mapping hh kv với hh trùng SKU
+    [Arguments]    ${sku_hh_san}     ${ma_hh_kv}
+    ${resp}    API GET thông tin hàng hóa trên sàn Shopee     ${shopee_shop}     ${sku_hh_san}
+    ${list_iteam_id}     get value from json     ${resp.json()}    $..Data..ItemId
+    FOR    ${i}    IN    @{list_iteam_id}
+        ${resp}    API GET thông tin hàng hóa trên sàn Shopee      ${shopee_shop}     ${i}
+        ${check1}     run keyword and return status     should contain      ${resp.text}         KvProductSku":"${ma_hh_kv}"
+        run keyword if    '${check1}'=='False'     run keyword and ignore error     Xóa mapping HH Shopee bằng sản phẩm trên sàn     ${shopee_shop}     ${i}
+        run keyword if    '${check1}'=='False'     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee       ${i}     ${ma_hh_kv}
+    END
+
 Kiểm tra số lượng hàng trước đồng bộ
     [Arguments]     ${sku_sp_san}     ${unexpect_inven}
     ${get_map_id}   ${get_item_id}   ${get_parent_item_id}     Get map id, item id, parent item id in Shopee by item sku thr API     ${shopee_shop}    ${sku_sp_san}
@@ -384,7 +394,7 @@ Login qua API
 
 Mapping hàng hóa trên sàn
     [Arguments]    ${ma_sku_shopee}      ${ma_sp_kv}
-    Run keyword and ignore error            wait until keyword succeeds    3x   2s  Delete product mapping Shopee thr API    ${shopee_shop}   ${ma_sku_shopee}
+    Run keyword and ignore error            wait until keyword succeeds    3x   2s  Xóa mapping HH Shopee bằng sản phẩm trên sàn    ${shopee_shop}   ${ma_sku_shopee}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee          ${ma_sku_shopee}     ${ma_sp_kv}
 
 Thay đổi giá của sản phẩm
