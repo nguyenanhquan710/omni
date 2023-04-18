@@ -10,9 +10,9 @@ Suite Setup  Login qua API
 @{ma_sp_kv}                     AUTOinventoryCaseTIKTOK
 @{ten_sp_kv}                    AUTOinventoryCaseTIKTOK
 @{ma_Sku_sp_san}                144250
-${tiktok_shop}                  TestBigSeller02
-@{parent_id}                    1729594204348713758
-${Item_id_sp_san}               1729594204348779294
+#${tiktok_shop}                  TestBigSeller02
+@{parent_id}                    1729609114815072497
+${Item_id_sp_san}               1729609114815006961
 ${ma_hh_kv}                     TP01macombo10287
 
 *** Test Cases ***
