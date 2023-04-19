@@ -8,7 +8,6 @@ Library           ../Common/Lib/authorize.py
 Resource          ../Api/api_thietlap.robot
 
 *** Variables ***
-${tiktok_host}                                      https://open-api.tiktokglobalshop.com
 ${endpoint_tiktok_get_product_detail}               /api/products/details
 ${endpoint_tiktok}                                  /tiktoks
 ${endpoint_product_tiktok}                          /omnichannel/getproductbychannelid?ChannelId={0}&BranchId={1}&channelType=5&ItemSku={2}

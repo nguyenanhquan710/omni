@@ -5,6 +5,25 @@ Resource                ../../../../../Common/Lib/common_keywords.robot
 Resource                ../../../../../Api/Mobile_Pro/khuyen_mai_don_hang.robot
 *** Variables ***
 *** Keywords ***
+Tạo đơn đặt hàng áp dụng KM hóa đơn VNĐ và %
+    [Arguments]     ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}         ${promotion_code_1}     ${promotion_code_2}
+    ${resp}      Tạo đơn đặt hàng mobile áp dụng gộp KM hóa đơn VNĐ và %     ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}         ${promotion_code_1}     ${promotion_code_2}
+    set test variable        ${ma_don_hang}      ${resp.json()['Code']}
+
+Kiểm tra chương trình khuyến mại giảm giá % đã được tạo
+    [Arguments]     ${campaign_name}    ${campaign_code}      ${han_muc_tien}     ${%_giam_gia}
+    ${resp}    Lấy thông tin chương trình khuyến mại                               ${campaign_code}
+    ${check}    run keyword and return status        should match regexp    ${resp.text}     "Id":\\d+
+    run keyword if     '${check}'=='False'    Tạo chương trình khuyến mại mobile giảm giá hóa đơn theo %        ${campaign_name}    ${han_muc_tien}     ${%_giam_gia}     ${campaign_code}
+
+Tạo đơn đặt hàng với gian hàng áp dụng gộp khuyến mại giảm giá % + giảm giá VNĐ
+    [Arguments]    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}    ${ma_hh_tang_1}     ${so_luong_hh_tang_1}
+    ...      ${ma_hh_tang_2}     ${so_luong_hh_tang_2}     ${promotion_code_1}     ${promotion_code_2}
+    ${resp}    Tạo đơn đặt hàng mobile gộp giảm giá hàng hóa cho đơn đặt hàng theo VNĐ và %
+    ...      ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}    ${ma_hh_tang_1}     ${so_luong_hh_tang_1}
+    ...      ${ma_hh_tang_2}     ${so_luong_hh_tang_2}     ${promotion_code_1}     ${promotion_code_2}
+    set test variable        ${ma_don_hang}      ${resp.json()['Code']}
+
 Tạo đơn đặt hàng giảm giá hàng theo nhóm hàng hóa có nhân đôi theo số lượng mua %
     [Arguments]     ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}    ${ma_hh_tang_1}     ${so_luong_hh_tang}      ${promotion_code}
     ${resp}    Tạo đơn đặt hàng mua hàng giảm giá hàng theo nhóm hàng hóa có nhân đôi theo số lượng mua %
@@ -29,7 +48,7 @@ Tạo đơn hàng có CTKM mua hàng tặng hàng theo nhóm hàng hóa
     ...   ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}    ${ma_hh_tang_1}    ${ma_hh_tang_2}       ${promotion_code}
     set test variable        ${ma_don_hang}      ${resp.json()['Code']}
 
-Kiểm tra chi tiết hóa đơn vừa tạo
+Kiểm tra chi tiết đơn hàng vừa tạo
     [Arguments]    ${ma_don_hang}    @{check_msg}
     wait until keyword succeeds      2x     ${retry_interval}     Kiểm tra đơn đặt hàng trong DS đơn    ${ma_don_hang}
     ${check}    Lấy chi tiết đơn đặt hàng      ${ma_don_hang}
