@@ -5,6 +5,12 @@ Resource                ../../../../../Common/Lib/common_keywords.robot
 Resource                ../../../../../Api/Mobile_Pro/khuyen_mai_don_hang.robot
 *** Variables ***
 *** Keywords ***
+Tạo đơn đặt hàng với hàng hóa có nhiều dòng giảm giá hóa đơn %
+    [Arguments]    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh_1}    ${ma_hh_2}     ${so_luong_hh_2}    ${promotion_code_1}
+    ${resp}      Tạo đơn hàng mobile có giảm giá hóa đơn theo % hàng hóa 2 dòng
+    ...      ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh_1}    ${ma_hh_2}     ${so_luong_hh_2}    ${promotion_code_1}
+    set test variable        ${ma_don_hang}      ${resp.json()['Code']}
+
 Tạo đơn hàng giảm giá theo số lượng mua + giảm giá hóa đơn theo VNĐ
     [Arguments]     ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}         ${promotion_code_1}     ${promotion_code_2}
     ${resp}      Tạo đơn đặt hàng mobile áp dụng KM mua hàng giá bán theo số lượng mua và KM hóa đơn

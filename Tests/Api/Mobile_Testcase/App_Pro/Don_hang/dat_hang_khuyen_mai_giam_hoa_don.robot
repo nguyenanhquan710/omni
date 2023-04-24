@@ -38,10 +38,6 @@ ${social_id}                8968027713271419
     [Tags]     KOL-18976     system    api-mobile    pro    live    dev     facebook
     Kiểm tra chương trình khuyến mại giảm giá % đã được tạo                 Chương trình KM Mobile KOL-18986 0022       KOL18986002      130000         5
     Kiểm tra hàng hóa KV đã được tạo                                        KOL18981             hàng hóa test KOL18981     gia_ban=40000
-    Tạo đơn hàng có giảm giá đơn hàng VNĐ 1 dòng                            ${page_id_facebook}       ${social_id}     KOL18981     4     KOL18985001
-    Kiểm tra chi tiết đơn hàng vừa tạo                                       ${ma_don_hang}     "PromotionInfo":"Chương trình KM Mobile KOL-18985 001     "Discount":5000     "Total":155000
-
-
-
-dffghhyh
-    Kiểm tra chi tiết đơn hàng vừa tạo    DHFBP002137
+    Kiểm tra hàng hóa KV đã được tạo                                        KOL18976             hh test KOL18976     gia_ban=20000
+    Tạo đơn đặt hàng với hàng hóa có nhiều dòng giảm giá hóa đơn %          ${page_id_facebook}      ${social_id}     KOL18981     3    KOL18976     5    KOL18986002
+    Kiểm tra chi tiết đơn hàng vừa tạo                                       ${ma_don_hang}     "PromotionInfo":"Chương trình KM Mobile KOL-18986 0022     "Discount":11000     "Total":209000
