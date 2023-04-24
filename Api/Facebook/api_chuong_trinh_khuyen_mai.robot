@@ -219,7 +219,7 @@ Tạo chương trình khuyến mại giá bán theo số lượng mua
     ${path}          catenate       /campaigns
     #### pre body
     ${random}     generate random string     6     0123456789
-    ${campaign_code}     set variable if        '${campaign_code}'=='random'    ${campaign_code}    KM${random}
+    ${campaign_code}     set variable if        '${campaign_code}'=='random'        KM${random}     ${campaign_code}
     ${start_date}    get time
     ${end_date}     add time to date     ${start_date}     360 days
     ${uu_id}    generate random string     18     [NUMBERS]
