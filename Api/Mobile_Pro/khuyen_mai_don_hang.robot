@@ -483,3 +483,60 @@ Tạo đơn hàng mobile có giảm giá hóa đơn theo % hàng hóa 2 dòng
     Should Be Equal As Strings    ${resp.status_code}    200
     log to console     ${resp.json()['Code']}
     [Return]     ${resp}
+
+Tạo đơn đặt hàng mobile có KM đơn hàng theo hàng hóa % và KM mua hàng giảm giá hàng %
+    [Documentation]    ${promotion_code_1} mã giảm giá mua hảng giảm giá hàng tính theo %, (mua hàng giảm giá theo nhóm hàng hóa)
+    ...     ${promotion_code_2} mã giảm giá mua hàng giảm giá hàng theo số lượng mua - tính theo % (cả 2 KM đều thuộc KM hàng hóa)
+    ...     ex:    mua 12 sản phẩm ${ma_hh_mua_1} áp dụng giảm giá ${promotion_code_1} 10% cho hàng hóa ${ma_hh_mua_2}    + KM giảm giá ${promotion_code_2} 2% cho hàng hóa 1 khi mua trên 5 sp ${ma_hh_mua_1}
+    [Arguments]    ${page_id}      ${social_id}     ${ma_hh_mua_1}     ${so_luong_hh_1}    ${ma_hh_mua_2}     ${so_luong_hh_2}     ${promotion_code_1}     ${promotion_code_2}
+    ${retailer_id}    get retailerid
+    ${sale_ch_id}     Get Sale Channel Id    Facebook
+    # tt khách hàng
+    ${resp1}    Lấy thông tin khách hàng FB theo SocialId     ${page_id}      ${social_id}
+    ${cust_id}   set variable     ${resp1.json()['Id']}
+    ${ui_id}    generate random string     12    [NUMBERS]
+    # tt người dùng
+    ${sold_id}    get user id
+    #### data hàng hóa mua 1
+    ${sp1_inf}          Lấy thông tin hàng hóa KV    ${ma_hh_mua_1}
+    ${hh_mua_id_1}        set variable     ${sp1_inf['Data'][0]['Id']}
+    ${gia_hh_mua_1}       set variable     ${sp1_inf['Data'][0]['BasePrice']}
+    ${ten_hh_mua_1}       set variable     ${sp1_inf['Data'][0]['FullName']}
+    #### data hàng hóa mua 2
+    ${sp1_inf}          Lấy thông tin hàng hóa KV    ${ma_hh_mua_2}
+    ${hh_mua_id_2}        set variable     ${sp1_inf['Data'][0]['Id']}
+    ${gia_hh_mua_2}       set variable     ${sp1_inf['Data'][0]['BasePrice']}
+    ${ten_hh_mua_2}       set variable     ${sp1_inf['Data'][0]['FullName']}
+    # Lấy thông tin khuyến mại trong mã KM 1
+    ${resp3}    Lấy thông tin chương trình khuyến mại    ${promotion_code_1}
+    ${promotion_name_1}     set variable     ${resp3.json()['Data'][0]['Name']}
+    ${promotion_id_1}     set variable     ${resp3.json()['Data'][0]['Id']}
+    ${sale_id_1}    set variable    ${resp3.json()['Data'][0]['SalePromotions'][0]['Id']}
+    ${discount_ratio_1}    set variable    ${resp3.json()['Data'][0]['SalePromotions'][0]['ProductDiscountRatio']}
+    # Lấy thông tin khuyến mại trong mã KM 2
+    ${resp3}    Lấy thông tin chương trình khuyến mại    ${promotion_code_2}
+    ${promotion_name_2}     set variable     ${resp3.json()['Data'][0]['Name']}
+    ${promotion_id_2}     set variable     ${resp3.json()['Data'][0]['Id']}
+    ###
+    ${so_luong}    get value from json     ${resp3.json()}     $..Data..PrereqQuantity
+    ${prereq_quantity}    set variable if     ${so_luong_hh_2}>${so_luong}[0] and ${so_luong_hh_2}<${so_luong[1]}     ${so_luong}[0]      ${so_luong}[1]
+    ${sale_id_2}    get value from json     ${resp3.json()}     $..SalePromotions[?(@.PrereqQuantity==${prereq_quantity})].Id
+    ${sale_id_2}    set variable    ${sale_id_2}[0]
+    ${discount_ratio_2}    get value from json     ${resp3.json()}     $..SalePromotions[?(@.PrereqQuantity==${prereq_quantity})].ProductDiscountRatio
+    ${discount_ratio_2}    set variable     ${discount_ratio_2}[0]
+    #Tính tiền
+    ${km_0}     evaluate     ${gia_hh_mua_1}*${discount_ratio_1}/100
+    ${km_1}     evaluate     ${gia_hh_mua_1}*${discount_ratio_2}/100
+    ${km_2}     evaluate     (${gia_hh_mua_2}*${discount_ratio_1})/100
+    ${tien_km}    evaluate     (${km_1}*${so_luong_hh_1})+(${km_2}*${so_luong_hh_2})
+    ${tien_hang_truoc_km}    evaluate     ${gia_hh_mua_1}*${so_luong_hh_1}+${gia_hh_mua_2}*${so_luong_hh_2}
+    ${tien_hang}    evaluate     ${tien_hang_truoc_km}-${tien_km}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}       Content-type=application/json   Retailer=${RETAILER_NAME}     App=iOS-fbpos-1.58.0
+    ${data}     catenate     {"Order":{"Total":${tien_hang},"Status":0,"PriceBookId":0,"UsingCod":1,"Extra":"{\\"Amount\\":${tien_hang},\\"PriceBookId\\":{\\"Id\\":0,\\"Name\\":\\"Bảng giá chung\\"},\\"Method\\":{\\"Id\\":\\"Transfer\\",\\"Label\\":\\"Chuyển khoản\\"}}","TotalPaymentInvoice":${tien_hang},"SoldById":${sold_id},"Discount":0,"CustomerId":${cust_id},"TotalInvoice":${tien_hang},"OrderDetails":[{"Discount":${km_1},"Price":${gia_hh_mua_1},"IsBatchExpireControl":false,"ProductId":${hh_mua_id_1},"OrderDetailId":0,"IsMaster":true,"Uuid":"bc5${ui_id}ba1da","ProductCode":"${ma_hh_mua_1}","Quantity":${so_luong_hh_1}},{"Price":${gia_hh_mua_2},"OrderDetailId":0,"ProductId":${hh_mua_id_2},"Uuid":"48${ui_id}7a667b","Quantity":${so_luong_hh_2},"Discount":${km_2},"SalePromotionId":${promotion_id_1},"ProductCode":"${ma_hh_mua_2}","IsMaster":true,"IsBatchExpireControl":false}],"OrderPromotions":[{"PromotionInfo":"${promotion_name_1}: Mua ${so_luong_hh_1} ${ten_hh_mua_1} giảm giá ${discount_ratio_1}% cho ${so_luong_hh_2} ${ten_hh_mua_2}","InvoiceValue":0,"PromotionApplicationType":"","RelatedProductQty":0,"ProductId":0,"TargetType":1,"RelatedProductIds":"${hh_mua_id_1}","Type":5,"DiscountRatio":0,"PromotionId":${promotion_id_1},"SalePromotionId":${sale_id_1},"TargetProductId":0,"InvoiceId":0,"ProductPrice":0,"RelatedProductId":${hh_mua_id_1},"PrintPromotionInfo":"Mua ${so_luong_hh_1} ${ten_hh_mua_1} giảm giá ${discount_ratio_1}% cho ${so_luong_hh_2} ${ten_hh_mua_2}","AttachedProducts":[],"Discount":${km_0},"RelatedCategoryIds":"","ProductQty":${so_luong_hh_1}},{"PromotionInfo":"${promotion_name_2}: Mua ${so_luong_hh_1} ${ten_hh_mua_1} giảm giá ${discount_ratio_2}%","InvoiceValue":0,"PromotionApplicationType":"","RelatedProductQty":0,"ProductId":${hh_mua_id_1},"TargetType":1,"RelatedProductIds":"${hh_mua_id_1}","Type":8,"DiscountRatio":0,"PromotionId":${promotion_id_2},"SalePromotionId":${sale_id_2},"TargetProductId":0,"InvoiceId":0,"ProductPrice":0,"RelatedProductId":${hh_mua_id_1},"PrintPromotionInfo":"Mua ${so_luong_hh_1} ${ten_hh_mua_1} giảm giá ${discount_ratio_2}%","AttachedProducts":[],"Discount":${km_1},"RelatedCategoryIds":"","ProductQty":${so_luong_hh_2}}],"FromFbPos":true,"SaleChannelId":${sale_ch_id},"Payments":[{"Method":"Transfer","Id":-1,"Amount":${tien_hang}}],"Uuid":"21e${ui_id}3c964b","DeliveryDetail":{"Type":0,"DeliveryDetail":"[{\\"name\\":\\"${ten_hh_mua_1}\\",\\"quantity\\":${so_luong_hh_1}},{\\"name\\":\\"${ten_hh_mua_2}\\",\\"quantity\\":${so_luong_hh_2}}]","Status":1,"TotalPrice":${tien_hang},"Price":0,"Width":1,"SenderLocationId":0,"UsingPriceCod":1,"Weight":500,"Length":1,"Receiver":"","UseDefaultPartner":false,"SenderMobile":"0374656378","Address":"","Height":1,"SenderAddress":"1","WardName":"","SenderWardId":0,"OrderService":""},"PaymingAmount":${tien_hang},"BranchId":${BRANCH_ID}}}
+    Log    ${data}
+    Create Session    lolo1    ${API_URL_MOBILE}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    Post Request    lolo1    /orders?v=1&widgetVersion=v3   data=${data}  headers=${headers}
+    Log    ${resp.text}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    log to console     ${resp.json()['Code']}
+    [Return]     ${resp}

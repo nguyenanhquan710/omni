@@ -5,6 +5,19 @@ Resource                ../../../../../Common/Lib/common_keywords.robot
 Resource                ../../../../../Api/Mobile_Pro/khuyen_mai_don_hang.robot
 *** Variables ***
 *** Keywords ***
+Kiểm tra chương trình khuyến mại giá bán theo số lượng mua VNĐ
+    [Arguments]     ${campaign_name}    ${gia_sp_sau_km}=20000      ${gia_giam}=10000      ${campaign_code}=random
+    ${resp}    Lấy thông tin chương trình khuyến mại                               ${campaign_code}
+    ${check}    run keyword and return status        should match regexp    ${resp.text}     "Id":\\d+
+    run keyword if     '${check}'=='False'        Tạo chương trình khuyến mại giá bán theo số lượng mua
+    ...    ${campaign_name}    ${gia_sp_sau_km}=20000      ${gia_giam}=10000      ${campaign_code}=random
+
+Tạo đơn đặt hàng giảm giá hàng hóa % và KM mua hàng giảm giá hàng %
+    [Arguments]    ${page_id}      ${social_id}     ${ma_hh_mua_1}     ${so_luong_hh_1}    ${ma_hh_mua_2}     ${so_luong_hh_2}     ${promotion_code_1}     ${promotion_code_2}
+    ${resp}     Tạo đơn đặt hàng mobile có KM đơn hàng theo hàng hóa % và KM mua hàng giảm giá hàng %
+    ...      ${page_id}      ${social_id}     ${ma_hh_mua_1}     ${so_luong_hh_1}    ${ma_hh_mua_2}     ${so_luong_hh_2}     ${promotion_code_1}     ${promotion_code_2}
+    set test variable        ${ma_don_hang}      ${resp.json()['Code']}
+
 Tạo đơn đặt hàng với hàng hóa có nhiều dòng giảm giá hóa đơn %
     [Arguments]    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh_1}    ${ma_hh_2}     ${so_luong_hh_2}    ${promotion_code_1}
     ${resp}      Tạo đơn hàng mobile có giảm giá hóa đơn theo % hàng hóa 2 dòng

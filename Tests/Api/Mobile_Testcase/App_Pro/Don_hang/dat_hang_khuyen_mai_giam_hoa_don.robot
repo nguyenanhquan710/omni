@@ -15,7 +15,7 @@ ${social_id}                8968027713271419
     Kiểm tra chương trình khuyến mại giảm giá VNĐ đã được tạo               Chương trình KM Mobile KOL-18985 001        KOL18985001         100000      5000
     Kiểm tra chương trình khuyến mại giảm giá % đã được tạo                 Chương trình KM Mobile KOL-18986 0022       KOL18986002      130000         5
     Tạo đơn đặt hàng áp dụng KM hóa đơn VNĐ và %                            ${page_id_facebook}      ${social_id}     KOL18977     5         KOL18985001     KOL18986002
-    Kiểm tra chi tiết đơn hàng vừa tạo                                       ${ma_don_hang}     "PromotionName":"Chương trình KM Mobile KOL-18985 001"     "PromotionName":"Chương trình KM Mobile KOL-18986 0022"
+    Kiểm tra chi tiết đơn hàng vừa tạo                                       ${ma_don_hang}     "PromotionName":"Chương trình KM Mobile KOL-18985 001     "PromotionName":"Chương trình KM Mobile KOL-18986 0022"
     ...     "TotalPayment":308500     "Discount":21500
 
 [Đặt hàng] Tạo đơn đặt hàng thỏa mãn KM hàng hóa (giá bán theo số lượng mua) và KM hóa đơn (giảm giá hóa đơn) - áp dụng gộp KM
