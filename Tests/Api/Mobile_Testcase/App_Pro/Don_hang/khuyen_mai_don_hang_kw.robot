@@ -107,5 +107,11 @@ Kiểm tra tồn tại CTKM giảm % giá bán theo số lượng mua
     ${check}    run keyword and return status        should match regexp    ${resp.text}     "Id":\\d+
     run keyword if     '${check}'=='False'    Tạo chương trình khuyến mại giảm % giá bán theo số lượng mua        ${campaign_name}    ${so_luong_sp}      ${%_giam_gia}
 
+Kiểm tra tồn tại CTKM giảm tiền theo số lượng mua
+    [Arguments]    ${campaign_name}    ${so_luong_mua}      ${so_tien_giam_gia}
+    ${resp}    Lấy thông tin chương trình khuyến mại                    ${campaign_name}
+    ${check}    run keyword and return status        should match regexp    ${resp.text}     "Id":\\d+
+    run keyword if     '${check}'=='False'        Tạo chương trình khuyến mại giảm tiền theo số lượng mua        ${campaign_name}    ${so_luong_mua}      ${so_tien_giam_gia}
+
 Login qua API
     Get BearerToken as suite variable    admin

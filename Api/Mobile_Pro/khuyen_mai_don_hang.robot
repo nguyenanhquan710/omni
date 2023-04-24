@@ -394,3 +394,38 @@ Tạo đơn đặt hàng mobile áp dụng gộp KM hóa đơn VNĐ và %
     Should Be Equal As Strings    ${resp.status_code}    200
     log to console     ${resp.json()['Code']}
     [Return]     ${resp}
+
+Tạo đơn đặt hàng mobile áp dụng gộp 2 KM giảm tiền theo số lượng mua
+    [Arguments]     ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}    ${promotion_code}
+    ${retailer_id}    get retailerid
+    ${sale_ch_id}     Get Sale Channel Id    Facebook
+    # tt khách hàng
+    ${resp1}    Lấy thông tin khách hàng FB theo SocialId     ${page_id}      ${social_id}
+    ${cust_id}   set variable     ${resp1.json()['Id']}
+    # tt người dùng
+#    ${resp2}     Lấy thông tin tài khoản đang sử dụng
+    ${sold_id}    get user id
+    ## tt hàng hóa mua
+    ${sp_inf}          Lấy thông tin hàng hóa KV    ${ma_hh_mua}
+    ${product_id}    set variable      ${sp_inf['Data'][0]['ProductId']}
+    ${base_price}    set variable      ${sp_inf['Data'][0]['BasePrice']}
+    # Lấy thông tin khuyến mại trong mã KM
+    ${resp3}    Lấy thông tin chương trình khuyến mại    ${promotion_code}
+    ${promotion_name}     set variable     ${resp3.json()['Data'][0]['Name']}
+    ${promotion_id}     set variable     ${resp3.json()['Data'][0]['Id']}
+    ${sale_id}    set variable    ${resp3.json()['Data'][0]['SalePromotions'][0]['Id']}
+    ${discount}     set variable      ${resp3.json()['Data'][0]['SalePromotions'][0]['Discount']}
+    #Tính tiền
+    ${amount}
+    ${tien_hang_truoc_km}    evaluate     (${base_price}*${so_luong_hh})
+    ${tien_hang}    evaluate     ${tien_hang_truoc_km}-${discount}
+    ###
+    ${headers}  create dictionary    Authorization=${bearertoken}       Content-type=application/json   Retailer=${RETAILER_NAME}     App=iOS-fbpos-1.58.0
+    ${body}    catenate    { "Order": { "BranchId": ${BRANCH_ID}, "CustomerId": ${cust_id}, "Discount": 0, "Extra": "{"PriceBookId":{"Name":"Bảng giá chung","Id":0},"Amount":450000,"Method":{"Id":"Transfer","Label":"Chuyển khoản"}}", "FromFbPos": true, "OrderDetails": [ { "Discount": 70000, "IsBatchExpireControl": false, "IsMaster": true, "OrderDetailId": 0, "Price": ${base_price}, "ProductCode": "hh_km_giam_gia_theo_sl_mua", "ProductId": ${product_id}, "Quantity": 15, "Uuid": "" } ], "OrderPromotions": [ { "AttachedProducts": [], "Discount": 50000, "DiscountRatio": 0, "InvoiceId": 0, "InvoiceValue": 0, "PrintPromotionInfo": "Mua 15 hh test km giảm giá theo sl mua giảm giá 50,000", "ProductId": ${product_id}, "ProductPrice": 0, "ProductQty": 1, "PromotionApplicationType": "", "PromotionId": 500054871, "PromotionInfo": "giam_gia_theo_sl_mua: Mua 15 hh test km giảm giá theo sl mua giảm giá 50,000", "RelatedCategoryIds": "", "RelatedProductId": ${product_id}, "RelatedProductIds": "${product_id}", "RelatedProductQty": 0, "SalePromotionId": 500246795, "TargetProductId": 0, "TargetType": 1, "Type": 8 }, { "AttachedProducts": [], "Discount": 20000, "DiscountRatio": 0, "InvoiceId": 0, "InvoiceValue": 0, "PrintPromotionInfo": "Mua 15 hh test km giảm giá theo sl mua giảm giá 20,000", "ProductId": ${product_id}, "ProductPrice": 0, "ProductQty": 2, "PromotionApplicationType": "", "PromotionId": 500054875, "PromotionInfo": "giamtientheoslmua: Mua 15 hh test km giảm giá theo sl mua giảm giá 20,000", "RelatedCategoryIds": "", "RelatedProductId": ${product_id}, "RelatedProductIds": "${product_id}", "RelatedProductQty": 0, "SalePromotionId": 500246802, "TargetProductId": 0, "TargetType": 1, "Type": 8 } ], "Payments": [ { "Amount": 450000, "Id": -1, "Method": "Transfer" } ], "PaymingAmount": 450000, "PriceBookId": 0, "SaleChannelId": 369581, "SoldById": ${sold_id}, "Status": 0, "Total": 450000, "TotalInvoice": 450000, "TotalPaymentInvoice": 450000, "UsingCod": 0, "Uuid": "" } }
+    log    ${body}
+    create session    api    ${API_URL_MOBILE}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    post request    api     /orders?v=1&widgetVersion=v3   data=${body}  headers=${headers}
+    log    ${resp.text}
+    should be equal as strings    ${resp.status_code}    200
+    log to console    ${resp.json()['Code']}
+    [Return]     ${resp}
