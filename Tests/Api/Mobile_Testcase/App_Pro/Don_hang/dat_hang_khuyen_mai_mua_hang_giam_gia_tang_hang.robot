@@ -96,16 +96,6 @@ ${social_id}                8968027713271419
 
 [Đặt hàng] Tạo đơn đặt hàng với gian hàng áp dụng gộp CTKM giảm giá VNĐ + giảm giá VNĐ
     [Tags]    KOL-19352    smoke    api-mobile    pro    live    dev     facebook
-    Tạo chương trình khuyến mại giá bán theo số lượng mua
-    Kiểm tra CTKM giảm giá hàng hóa theo số lượng mua thuộc nhóm hàng hóa theo vnđ                 KOL-19347 giảm giá hàng hóa theo số lương mua nhóm auto test     KOL193470000019347     auto_test     3000
+    Kiểm tra tồn tại CTKM giảm tiền theo số lượng mua                       CTKM 19352 GG Theo sl mua     5      20000
     Kiểm tra hàng hóa KV đã được tạo                                        mobile19342order0011         19342 mobile hàng hóa tặng 00033
     Kiểm tra hàng hóa KV đã được tạo                                        KOL19352         hàng hóa test 19352 111     gia_ban=70000
-
-
-jjfkffk444
-    Tạo đơn đặt hàng mobile có KM đơn hàng theo hàng hóa % và KM mua hàng giảm giá hàng %
-    ...     ${page_id_facebook}      ${social_id}     KOL18981     4     mobile19342order0011     2     KOL193480000019348     KOL1898118981
-
-uuw7383939
-    ${i}    get product id      KOL18981
-    log to console    ${i}
