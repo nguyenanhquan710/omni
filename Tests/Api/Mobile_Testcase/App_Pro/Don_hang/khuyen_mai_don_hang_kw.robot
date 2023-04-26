@@ -98,6 +98,18 @@ Tạo đơn hàng có CTKM mua hàng tặng hàng
     ...    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}    ${ma_hh_tang}    ${promotion_code_1}    ${promotion_code_2}
     set test variable        ${ma_don_hang}      ${resp.json()['Code']}
 
+Tạo đơn đặt hàng áp dụng gộp CTKM giảm giá VNĐ + giảm giá VNĐ
+    [Arguments]    ${page_id}      ${social_id}     ${ma_hh_mua_1}     ${so_luong_hh_1}    ${ma_hh_mua_2}     ${so_luong_hh_2}     ${promotion_code_1}     ${promotion_code_2}
+    ${resp}     Tạo đơn đặt hàng mobile có KM đơn hàng theo hàng hóa VNĐ và KM mua hàng giảm giá hàng VNĐ
+    ...     ${page_id}      ${social_id}     ${ma_hh_mua_1}     ${so_luong_hh_1}    ${ma_hh_mua_2}     ${so_luong_hh_2}     ${promotion_code_1}     ${promotion_code_2}
+    set test variable        ${ma_don_hang}      ${resp.json()['Code']}
+
+Tạo đơn đặt hàng với hàng hóa có nhiều dòng áp dụng khuyến mại hóa đơn VNĐ
+    [Arguments]    ${page_id}      ${social_id}     ${ma_hh_mua_1}     ${so_luong_hh_1}    ${ma_hh_mua_2}     ${so_luong_hh_2}     ${promotion_code_1}
+    ${resp}     Tạo đơn hàng mobile áp dụng KM hóa đơn VNĐ với hàng hóa 2 dòng
+    ...     ${page_id}      ${social_id}     ${ma_hh_mua_1}     ${so_luong_hh_1}    ${ma_hh_mua_2}     ${so_luong_hh_2}     ${promotion_code_1}
+    set test variable        ${ma_don_hang}      ${resp.json()['Code']}
+
 Kiểm tra chương trình khuyến mại mua hàng tặng hàng đã được tạo
     [Arguments]     ${campaign_name}     ${campaign_code}     ${ma_hh_mua}     ${so_luong_hh_mua}     ${ma_hh_tang}     ${so_luong_hh_tang}
     ${resp}    Lấy thông tin chương trình khuyến mại                               ${campaign_code}
