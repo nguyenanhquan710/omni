@@ -73,4 +73,9 @@ ${social_id}                8968027713271419
     ...     TotalPayment":269400     "Discount":800     "Discount":5000
 
 [Đặt hàng] Tạo đơn đặt hàng với gian hàng không áp dụng gộp chương trình khuyến mãi - hàng hóa khuyến mại là hàng hóa thường - được giảm giá %
-#     [Tags]    KOL-19568    smoke    api-mobile    pro    live    dev     facebook
+    [Tags]    KOL-19568    system    api-mobile    pro    live    dev     facebook
+    Kiểm tra chương trình khuyến mại giảm giá % đã được tạo                 Chương trình KM Mobile KOL-18986 0022       KOL18986002      130000         5
+    Kiểm tra hàng hóa KV đã được tạo                                        KOL18981             hàng hóa test KOL18981     gia_ban=40000
+    Kiểm tra hàng hóa KV đã được tạo                                        KOL18976             hh test KOL18976     gia_ban=20000
+    Tạo đơn đặt hàng với hàng hóa có nhiều dòng giảm giá hóa đơn %          ${page_id_facebook}      ${social_id}     KOL18981     3    KOL18976     5    KOL18986002
+    Kiểm tra chi tiết đơn hàng vừa tạo                                      ${ma_don_hang}     "PromotionInfo":"Chương trình KM Mobile KOL-18986 0022     "Discount":11000     "Total":209000
