@@ -1,6 +1,6 @@
 *** Settings ***
-Resource    dong_bo_don_hang_hoa_don_kw.robot
-Suite Setup        Login qua API
+Resource            dong_bo_don_hang_hoa_don_kw.robot
+Suite Setup         Login qua API
 
 *** Variables ***
 @{list_SKU_sp_tren_san_1}                   12111800

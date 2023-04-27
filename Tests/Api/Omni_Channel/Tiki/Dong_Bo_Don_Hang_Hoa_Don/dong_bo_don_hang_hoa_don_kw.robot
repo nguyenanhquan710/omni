@@ -45,7 +45,7 @@ Login qua API
 
 Mapping hàng hóa trên sàn
     [Arguments]    ${ma_sku_tiki}      ${ma_sp_kv}
-    run keyword and ignore error                   Delete product mapping Tiki thr API         ${tiki_shop}    ${ma_sku_tiki}
+    run keyword and ignore error                   Xóa mapping HH Tiki bằng sản phẩm trên sàn        ${tiki_shop}    ${ma_sku_tiki}
     Mapping product with tiki thr API              ${tiki_shop}        ${ma_sku_tiki}          ${ma_sp_kv}
 
 Xóa mapping hàng hóa trên sàn
