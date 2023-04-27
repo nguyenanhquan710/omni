@@ -532,18 +532,17 @@ Tạo đơn đặt hàng mobile áp dụng giá bán khuyến mại theo số l�
     ${promotion_name}     set variable     ${resp3.json()['Data'][0]['Name']}
     ${promotion_id}     set variable     ${resp3.json()['Data'][0]['Id']}
     ${sale_id}    set variable    ${resp3.json()['Data'][0]['SalePromotions'][0]['Id']}
-    ${%_discount}     set variable      ${resp3.json()['Data'][0]['SalePromotions'][0]['ProductDiscountRatio']}
+    ${gia_sau_km}     set variable      ${resp3.json()['Data'][0]['SalePromotions'][0]['ProductPrice']}
+    ${discount}    evaluate    ${base_price}-${gia_sau_km}
     #Tính tiền
-    ${discount}     evaluate    ${base_price}*${%_discount}/100
-    ${gia_sau_km}   evaluate    ${base_price}-${discount}
     ${amount}   evaluate    ${gia_sau_km}*${so_luong_hh}
     ###
-#    ${headers}  create dictionary    Authorization=${bearertoken}       Content-type=application/json   Retailer=${RETAILER_NAME}     App=iOS-fbpos-1.58.0
-#    ${body}    catenate    { "Order": { "BranchId": ${BRANCH_ID}, "CustomerId": ${cust_id}, "Discount": 0, "Extra": "{\\"Amount\\":${amount},\\"Method\\":{\\"Id\\":\\"Transfer\\",\\"Label\\":\\"Chuyển khoản\\"},\\"PriceBookId\\":{\\"Id\\":0,\\"Name\\":\\"Bảng giá chung\\"}}", "FromFbPos": true, "OrderDetails": [ { "Discount": ${discount}, "IsBatchExpireControl": false, "IsMaster": true, "OrderDetailId": 0, "Price": ${base_price}, "ProductCode": "${product_code}", "ProductId": ${product_id}, "Quantity": ${so_luong_hh}, "Uuid": "" } ], "OrderPromotions": [ { "AttachedProducts": [], "Discount": ${discount}, "DiscountRatio": 0, "InvoiceId": 0, "InvoiceValue": 0, "PrintPromotionInfo": "Mua ${so_luong_hh} ${product_name} giảm giá ${%_discount}", "ProductId": ${product_id}, "ProductPrice": 0, "ProductQty": 1, "PromotionApplicationType": "", "PromotionId": ${promotion_id}, "PromotionInfo": "${promotion_name}: Mua ${so_luong_hh} ${product_name} giảm giá ${%_discount}", "RelatedCategoryIds": "", "RelatedProductId": ${product_id}, "RelatedProductIds": "${product_id}", "RelatedProductQty": 0, "SalePromotionId": ${sale_id}, "TargetProductId": 0, "TargetType": 1, "Type": 8 } ], "Payments": [ { "Amount": ${amount}, "Id": -1, "Method": "Transfer" } ], "PaymingAmount": ${amount}, "PriceBookId": 0, "SaleChannelId": ${sale_ch_id}, "SoldById": ${sold_id}, "Status": 0, "Total": ${amount}, "TotalInvoice": ${amount}, "TotalPaymentInvoice": ${amount}, "UsingCod": 0, "Uuid": "" } }
-#    log    ${body}
-#    create session    api    ${API_URL_MOBILE}   verify=True   timeout=${timeout}     max_retries=${max_retries}
-#    ${resp}=    post request    api     /orders?v=1&widgetVersion=v3   data=${body}  headers=${headers}
-#    log    ${resp.text}
-#    should be equal as strings    ${resp.status_code}    200
-#    log to console    ${resp.json()['Code']}
-#    [Return]     ${resp}    
+    ${headers}  create dictionary    Authorization=${bearertoken}       Content-type=application/json   Retailer=${RETAILER_NAME}     App=iOS-fbpos-1.58.0
+    ${body}    catenate    { "Order": { "BranchId": ${BRANCH_ID}, "CustomerId": ${cust_id}, "Discount": 0, "Extra": "{\\"PriceBookId\\":{\\"Name\\":\\"Bảng giá chung\\",\\"Id\\":0},\\"Method\\":{\\"Id\\":\\"Transfer\\",\\"Label\\":\\"Chuyển khoản\\"},\\"Amount\\":${amount}}", "FromFbPos": true, "OrderDetails": [ { "Discount": ${discount}, "IsBatchExpireControl": false, "IsMaster": true, "OrderDetailId": 0, "Price": ${base_price}, "ProductCode": "${product_code}", "ProductId": ${product_id}, "Quantity": ${so_luong_hh}, "Uuid": "" } ], "OrderPromotions": [ { "AttachedProducts": [], "Discount": ${discount}, "DiscountRatio": 0, "InvoiceId": 0, "InvoiceValue": 0, "PrintPromotionInfo": "Mua ${so_luong_hh} ${product_name} giá ${gia_sau_km}", "ProductId": ${product_id}, "ProductPrice": ${gia_sau_km}, "ProductQty": 1, "PromotionApplicationType": "", "PromotionId": ${promotion_id}, "PromotionInfo": "${promotion_name}: Mua ${so_luong_hh} ${product_name} giá ${gia_sau_km}", "RelatedCategoryIds": "", "RelatedProductId": ${product_id}, "RelatedProductIds": "${product_id}", "RelatedProductQty": 0, "SalePromotionId": ${sale_id}, "TargetProductId": 0, "TargetType": 1, "Type": 8 } ], "Payments": [ { "Amount": ${amount}, "Id": -1, "Method": "Transfer" } ], "PaymingAmount": ${amount}, "PriceBookId": 0, "SaleChannelId": ${sale_ch_id}, "SoldById": ${sold_id}, "Status": 0, "Total": ${amount}, "TotalInvoice": ${amount}, "TotalPaymentInvoice": ${amount}, "UsingCod": 0, "Uuid": "" } }
+    log    ${body}
+    create session    api    ${API_URL_MOBILE}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    post request    api     /orders?v=1&widgetVersion=v3   data=${body}  headers=${headers}
+    log    ${resp.text}
+    should be equal as strings    ${resp.status_code}    200
+    log to console    ${resp.json()['Code']}
+    [Return]     ${resp}

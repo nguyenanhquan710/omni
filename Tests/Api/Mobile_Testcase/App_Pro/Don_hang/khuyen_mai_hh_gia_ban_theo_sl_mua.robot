@@ -32,3 +32,4 @@ ${ten_lo}                           ABC
     [Tags]    KOL-18926        system    api-mobile    pro    live    dev     facebook
     Kiểm tra hàng hóa lodate KV đã được tạo        ${hh_lodate_km}          ${hh_lodate_km}     gia_ban=100000         ten_lo=${ten_lo}
     Kiểm tra tồn tại CTKM có giá bán khuyến mại theo giá lượng mua      mua 3 giảm còn 10k      mua_3_giam_con_10k     3    10000
+    Tạo đơn đặt hàng mobile áp dụng giá bán khuyến mại theo số lượng mua - không gộp CTKM    ${page_id_facebook}      ${social_id}     ${ma_hh_kv}     3    mua 3 giảm còn 10k
