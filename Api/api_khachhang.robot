@@ -33,6 +33,8 @@ ${endpoint_lichsu_tichdiem}     /customers/{0}/point?format=json&GroupCode=true&
 ${endpoint_search_kh_theo_3_so_cuoi_sdt}    /customers?format=json&Includes=TotalInvoiced&Includes=Location&Includes=WardName&ForManageScreen=true&ForSummaryRow=true&UsingTotalApi=true&UsingStoreProcedure=false&SwitchToOrmLite=true&%24inlinecount=allpages&InvoicedLower=0&GroupId=0&DateFilterType=alltime&NewCustomerDateFilterType=alltime&NewCustomerLastTradingDateFilterType=alltime&CustomerBirthDateFilterType=alltime&FindString={0}&IsActive=true
 ${endpoint_search_kh_theo_email}    /customers?format=json&Includes=TotalInvoiced&Includes=Location&Includes=WardName&ForManageScreen=true&ForSummaryRow=true&UsingTotalApi=true&UsingStoreProcedure=false&SwitchToOrmLite=true&%24inlinecount=allpages&InvoicedLower=0&GroupId=0&DateFilterType=alltime&NewCustomerDateFilterType=alltime&NewCustomerLastTradingDateFilterType=alltime&CustomerBirthDateFilterType=alltime&IsActive=true&EmailKeyword={0}
 ${endpoint_search_nhom_kh}          /api/customers/group?IsFilter=true&%24inlinecount=allpages
+${endpoint_search_customer_by_sdt}      /api/customers?format=json&Includes=TotalInvoiced&Includes=Location&Includes=WardName&ForManageScreen=true&ForSummaryRow=true&UsingTotalApi=true&UsingStoreProcedure=false&SwitchToOrmLite=true&%24inlinecount=allpages&InvoicedLower=0&GroupId=0&DateFilterType=alltime&NewCustomerDateFilterType=alltime&NewCustomerLastTradingDateFilterType=alltime&CustomerBirthDateFilterType=alltime&FindString={0}&IsActive=true&InvoiceCode=&Comments=&BranchIds=%5B{1}%5D&EmailKeyword=&%24top=150&%24filter=((substringof(%27{0}%2CCode)+or+endswith(ContactNumber%2C%27{0}%27)+or+substringof(%27{0}%27%2CContactNumber)+or+substringof(%27{0}%27%2CSearchNumber)+or+substringof(%27{0}%27%2CName)+or+substringof(%27{0}%27%2CTaxCode)+or+substringof(%27{0}%27%2COrganization))+and+BranchId+eq+{1}+and+IsActive+eq+true)
+
 *** Keywords ***
 Ngừng hoạt động KH qua API
     [Arguments]     ${sdt_kh}
@@ -784,19 +786,31 @@ Delete customer
     Should Be Equal As Strings    ${resp3.status_code}    200
 
 Delete customer by Customer Code
-        [Arguments]    ${customer_code}
-        [Timeout]    5 mins
-        ${response_khachhang_info}    Get Request and return body    ${endpoint_khachhang_info}
-        ${jsonpath_cus_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${customer_code}
-        ${customer_id}    Get data from response json    ${response_khachhang_info}    ${jsonpath_cus_id}
-        ${data_str}    StringFormat.Format String    {{"Ids":[{0}]}}    ${customer_id}
-        log    ${data_str}
-        ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
-        Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
-        ${resp3}=    Post Request    lolo    ${endpoint_delete_customer}    data=${data_str}    headers=${headers1}
-        Log    ${resp3.request.body}
-        Log    ${resp3.json()}
-        Should Be Equal As Strings    ${resp3.status_code}    200
+    [Arguments]    ${customer_code}
+    [Timeout]    5 mins
+    ${response_khachhang_info}    Get Request and return body    ${endpoint_khachhang_info}
+    ${jsonpath_cus_id}    StringFormat.Format String    $..Data[?(@.Code=="{0}")].Id    ${customer_code}
+    ${customer_id}    Get data from response json    ${response_khachhang_info}    ${jsonpath_cus_id}
+    ${data_str}    StringFormat.Format String    {{"Ids":[{0}]}}    ${customer_id}
+    log    ${data_str}
+    ${headers1}=    Create Dictionary    Authorization=${bearertoken}    Content-Type=application/json;charset=utf-8
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp3}=    Post Request    lolo    ${endpoint_delete_customer}    data=${data_str}    headers=${headers1}
+    Log    ${resp3.request.body}
+    Log    ${resp3.json()}
+    Should Be Equal As Strings    ${resp3.status_code}    200
+
+Delete customer by Customer List
+    [Arguments]    ${customer_list}
+    [Timeout]    5 mins
+    ${data_str}    set variable    {"Ids":${customer_list}}
+    log    ${data_str}
+    ${headers1}=    Create Dictionary     Authorization=${bearertoken}    branchid=${BRANCH_ID}    retailer=${RETAILER_NAME}    content-type=application/json
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp3}=    Post Request    lolo    ${endpoint_delete_customer}    data=${data_str}    headers=${headers1}
+    Log    ${resp3.request.body}
+    Log    ${resp3.json()}
+    Should Be Equal As Strings    ${resp3.status_code}    200
 
 Get ma phieu, gia tri, du no in tab No can thu tu khach
     [Arguments]   ${input_ma_kh}
@@ -1074,3 +1088,13 @@ Assert customer info
     ${get_ten_kh}   ${get_sdt_kh}   Get customer infor by customer code thr API    ${input_ma_kh}
     Should Be Equal As Strings    ${get_ten_kh}    ${input_ten_kh}
     Should Be Equal As Strings    ${get_sdt_kh}    ${input_sdt_kh}
+
+Lấy thông tin khách hàng theo sđt
+    [Arguments]     ${sdt}
+    ${endpoint_search_customer_by_sdt}    StringFormat.Format String     ${endpoint_search_customer_by_sdt}    ${sdt}    ${BRANCH_ID}
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}    content-type=application/json    retailer=${RETAILER_NAME}    Accept=application/json
+    Create session    ss1    ${API_URL}   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    GET REQUEST    ss1    ${endpoint_search_customer_by_sdt}    headers=${headers}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]     ${response}

@@ -32,7 +32,7 @@ Lien ket              [Tags]               LZD
                       TEST SELLER 3           piano1211                  GHDU004
                       TEST SELLER 3           GHDT0011                   GHDT001
                       TEST SELLER 3           1162509                    GHDCB004
-                      TEST SELLER 3           bepnuong 3-1171            GHDDV004
+                      TEST SELLER 3           bepnuong31171              GHDDV004
                       TEST SELLER 3           Trang-Trang                GHDU005
                       TEST SELLER 3           ketsatx                    GHDT002
                       TEST SELLER 3           410F                       GHDI005

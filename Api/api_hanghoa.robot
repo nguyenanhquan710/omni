@@ -172,7 +172,7 @@ Get list product infor thr API
     Return From Keyword    ${list_product_infor}
 
 Update product thr API
-    [Arguments]     ${loai_hh}   ${ma_hh}  ${ma_hh_up}   ${gia_ban}      ${ton_kho}    ${branch_name}=default     ${ban_truc_tiep}=true
+    [Arguments]     ${loai_hh}   ${ma_hh}  ${ma_hh_up}   ${gia_ban}      ${ton_kho}    ${branch_name}=default     ${ban_truc_tiep}=true     ${IsWarranty}=0
     ${branchid_new}     run keyword if     '${branch_name}'!='default'     get branchid by branchname     ${branch_name}
     run keyword if     '${branchid_new}'=='0'    fail     Chi nhánh '${branch_name}' chưa được tạo trên gian hàng ${RETAILER_NAME}
     ${branchid}    set variable if      '${branchid_new}'!='None'    ${branchid_new}     ${BRANCH_ID}
@@ -184,7 +184,7 @@ Update product thr API
     ${pro_type}     Run Keyword If  '${loai_hh}'=='service'     Set Variable    3   ELSE IF   '${loai_hh}'=='combo'     Set Variable    1   ELSE    Set Variable    2
     ${is_serial}    Set Variable If    '${loai_hh}'=='imei'    true       false
     ${is_lodate}    Set Variable If    '${loai_hh}'=='lodate'    true       false
-    ${format_data}    Set Variable      "Id":${list_product_infor[0]},"ProductType":2,"CategoryId":${list_product_infor[2]},"CategoryName":"","isActive":true,"HasVariants":false,"VariantCount":0,"AllowsSale":${ban_truc_tiep},"isDeleted":false,"Name":"${list_product_infor[1]}","FullName":"${list_product_infor[1]}","Code":"${ma_hh_up}","Description":"","BasePrice":${gia_ban},"Cost":${list_product_infor[4]},"LatestPurchasePrice":0,"OnHand":${ton_kho},"OnOrder":0,"OnHandCompareMin":0,"OnHandCompareMax":0,"CompareOnHand":${list_product_infor[5]},"CompareCost":${list_product_infor[4]},"CompareBasePrice":${list_product_infor[3]},"CompareCode":"${ma_hh}","CompareName":"${list_product_infor[1]}","CompareUnit":"","CompareProductShelves":[],"Reserved":0,"ActualReserved":0,"MinQuantity":0,"MaxQuantity":999999999,"CustomId":0,"CustomValue":0,"Unit":"","ConversionValue":1,"OrderTemplate":"","ProductAttributes":[],"ProductShelves":[],"ProductUnits":[],"IsLotSerialControl":${is_serial},"IsRewardPoint":false,"IsBatchExpireControl":${is_lodate},"FormulaCount":0,"TradeMarkName":"","MasterCode":"","GenuineGuarantees":[],"StoreGuarantees":[],"RepeatGuarantee":{"Uuid":-1,"TimeType":2,"ProductId":${list_product_infor[0]},"RetailerId":20201,"Description":"Toàn bộ sản phẩm"},"GuaranteesToDelete":[],"ProductFormulas":[],"ProductFormulasOld":[],"ProductImages":[],"ListPriceBookDetail":[]
+    ${format_data}    Set Variable      "Id":${list_product_infor[0]},"ProductType":2,"CategoryId":${list_product_infor[2]},"IsWarranty":1,"CategoryName":"","isActive":true,"HasVariants":false,"VariantCount":0,"AllowsSale":${ban_truc_tiep},"isDeleted":false,"Name":"${list_product_infor[1]}","FullName":"${list_product_infor[1]}","Code":"${ma_hh_up}","Description":"","BasePrice":${gia_ban},"Cost":${list_product_infor[4]},"LatestPurchasePrice":0,"OnHand":${ton_kho},"OnOrder":0,"OnHandCompareMin":0,"OnHandCompareMax":0,"CompareOnHand":${list_product_infor[5]},"CompareCost":${list_product_infor[4]},"CompareBasePrice":${list_product_infor[3]},"CompareCode":"${ma_hh}","CompareName":"${list_product_infor[1]}","CompareUnit":"","CompareProductShelves":[],"Reserved":0,"ActualReserved":0,"MinQuantity":0,"MaxQuantity":999999999,"CustomId":0,"CustomValue":0,"Unit":"","ConversionValue":1,"OrderTemplate":"","ProductAttributes":[],"ProductShelves":[],"ProductUnits":[],"IsLotSerialControl":${is_serial},"IsRewardPoint":false,"IsBatchExpireControl":${is_lodate},"FormulaCount":0,"TradeMarkName":"","MasterCode":"","GenuineGuarantees":[],"StoreGuarantees":[],"RepeatGuarantee":{"Uuid":-1,"TimeType":2,"ProductId":${list_product_infor[0]},"RetailerId":20201,"Description":"Toàn bộ sản phẩm"},"GuaranteesToDelete":[],"ProductFormulas":[],"ProductFormulasOld":[],"ProductImages":[],"ListPriceBookDetail":[]
     log    ${format_data}
     ${data}    Evaluate    (None, '{${format_data}}')
     ${data1}    Evaluate    (None, '[]')
@@ -274,6 +274,7 @@ Tạo thông tin bảo hành bảo trì cho hàng hóa
     ${retailer_id}    get retailerid
     ${headers}        Create Dictionary    branchid=${branchid}       retailer=${RETAILER_NAME}           Authorization=${bearertoken}    content-type=application/json; charset=utf-8    accept=application/json
     ${body}           set variable         {"productIdsToSaveForMany":null,"warranties":[{"Description":"Toànbộsảnphẩm","NumberTime":12,"TimeType":2,"WarrantyType":1,"ProductId":${product_id},"RetailerId":${retailer_id}}]}
+    log               ${body}
     Create Session    session     ${WARRENTY_API_URL}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}    Post request    session    /api/warranty/save    ${body}
     log    ${response.text}
@@ -286,4 +287,7 @@ Kiểm tra hàng hóa tồn tại bảo hành bảo trì
     ${response}         Lấy thông tin bảo hành bảo trì                   ${product_id}
     ${list}             Get value from json                              ${response.json()}       $[*]
     ${length}           Get length                                       ${list}
-    run keyword if      ${length}==0        Tạo thông tin bảo hành bảo trì cho hàng hóa     ${product_id}
+    run keyword if      ${length}==0        run keywords
+    ...     Update product thr API    none  ${ma_hh_kv}  none  none   none  IsWarranty=1
+    ...     AND
+    ...     Tạo thông tin bảo hành bảo trì cho hàng hóa     ${product_id}

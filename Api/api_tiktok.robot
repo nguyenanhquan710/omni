@@ -255,7 +255,7 @@ Delete product mapping Tiktok thr API
     ${get_item_id}     ${get_map_id}       Get map id, item id in Tiktok by product code thr API     ${input_tiktok}    ${ma_Sku_sp_san}
     ${get_channel_id}   Get tiktok channel id thr API                     ${input_tiktok}
     ${get_product_id}   Get product id thr API                            ${ma_sp_KV}
-    ${data_str}    Set Variable     {"ChannelId":${get_channel_id},"KvProductId":${get_product_id},"ChannelProductId":${get_item_id}}
+    ${data_str}    Set Variable     {"ChannelId":${get_channel_id},"KvProductId":${get_product_id},"ChannelProductId":"${get_item_id}"}
     Log    ${data_str}
     ${headers}=    Create Dictionary    Authorization=${bearertoken}      Content-Type=application/json;    accept=application/json
     Create Session    lolo    ${CHANNEL_API}    cookies=${resp.cookies}       verify=True
@@ -283,7 +283,7 @@ Xóa mapping hàng hóa theo Itemid Tiktok thr API
 Get map id, item id in Tiktok by product code thr API
     [Arguments]     ${input_tiktok}    ${input_product}       #${input_product}= mã sp sàn
     ${get_channel_id}   Get tiktok channel id thr API              ${input_tiktok}
-    ${endpoint_product_tiktok}      StringFormat.Format String     ${endpoint_product_tiktok}    ${get_channel_id}    ${BRANCH_ID}
+    ${endpoint_product_tiktok}      StringFormat.Format String     ${endpoint_product_tiktok}    ${get_channel_id}    ${BRANCH_ID}  ${input_product}
     ${get_resp}   Get Request and return body                      ${endpoint_product_tiktok}    URL=${CHANNEL_API}
     ${get_item_id}     Get data from response json                ${get_resp}     $..Data[?(@.ItemSku=='${input_product}')].ItemId
     ${get_map_id}      Get data from response json                ${get_resp}    $..Data[?(@.ItemSku=='${input_product}')].Id
@@ -430,7 +430,35 @@ Tạo đơn đặt hàng tiktok qua API    #order_status = 111
     END
     log     ${data_item}
     ${data_item}    Convert List to String    ${data_item}
-    ${data_str}     set variable     {"order_status": ${order_status}, "buyer_message": "", "buyer_uid": "7494476762061441701", "cancel_order_sla": 1653709017, "delivery_option": "STANDARD", "ext_status": 0, "fulfillment_type": 0, "item_list": [${data_item}],"package_list": [ { "package_id": "1152951557126326949" } ], "payment_info": { "currency": "VND", "original_shipping_fee": 0, "original_total_product_price": 100000, "platform_discount": ${platform_discount}, "seller_discount": 0, "shipping_fee": 0, "shipping_fee_platform_discount": 0, "shipping_fee_seller_discount": ${shipping_fee_seller_discount}, "sub_total": ${sub_total}, "taxes": 0, "total_amount": 100000 }, "payment_method": "${payment_method}", "receiver_address_updated": 0, "recipient_address": { "address_detail": "${dia_chi}", "address_line_list": [], "city": "${khu_vuc}", "district": "${phuong_xa}", "full_address": "${dia_chi}", "name": "${ten_kh}", "phone": "${dien_thoai}", "region": "VN", "region_code": "VN", "state": "${thanh_pho}", "town": "", "zipcode": "" }, "rts_sla": 1652672217, "shipping_provider": "TT Virtual JNT express", "shipping_provider_id": "6617675021119438849", "tracking_number": "111", "tts_sla": 1652845017 }
+    ${data_str}     set variable     {"order_status": ${order_status}, "buyer_message": "", "buyer_uid": "${rand_num}", "cancel_order_sla": 1653709017, "delivery_option": "STANDARD", "ext_status": 0, "fulfillment_type": 0, "item_list": [${data_item}],"package_list": [ { "package_id": "1152951557126326949" } ], "payment_info": { "currency": "VND", "original_shipping_fee": 0, "original_total_product_price": 100000, "platform_discount": ${platform_discount}, "seller_discount": 0, "shipping_fee": 0, "shipping_fee_platform_discount": 0, "shipping_fee_seller_discount": ${shipping_fee_seller_discount}, "sub_total": ${sub_total}, "taxes": 0, "total_amount": 100000 }, "payment_method": "${payment_method}", "receiver_address_updated": 0, "recipient_address": { "address_detail": "${dia_chi}", "address_line_list": [], "city": "${khu_vuc}", "district": "${phuong_xa}", "full_address": "${dia_chi}", "name": "${ten_kh}", "phone": "${dien_thoai}", "region": "VN", "region_code": "VN", "state": "${thanh_pho}", "town": "", "zipcode": "" }, "rts_sla": 1652672217, "shipping_provider": "TT Virtual JNT express", "shipping_provider_id": "6617675021119438849", "tracking_number": "111", "tts_sla": 1652845017 }
+    log     ${data_str}
+    ${get_tiktok_identitykey_id}         Get tiktok identitykey id thr API       ${input_tiktok}
+    ${headers}     Create dictionary     kv-shop-id=${get_tiktok_identitykey_id}         Authorization=${bearertoken}    content-type=application/json;charset=UTF-8    verify=True
+    create session      lolo     ${endpoint_tiktok_tool}      headers=${headers}    verify=True
+    ${resp} =    post request    lolo    /mock/orders     data=${data_str}
+    Log    ${resp.request.body}
+    Log    ${resp.json()}
+    log    ${resp.status_code}
+    Should Be Equal As Strings     ${resp.status_code}     200
+    ${get_order_id}        Get data from response json     ${resp.json()}      $..order_id
+    log to console      đã tạo đơn ${get_order_id}
+    Return From Keyword    ${get_order_id}
+
+Tạo đơn đặt hàng tiktok với thông tin khách hàng
+    [Arguments]     ${list_sku_san_pham}      ${input_tiktok}    ${ten_kh}   ${dia_chi}   ${thanh_pho}   ${khu_vuc}   ${phuong_xa}  ${dien_thoai}   ${buyer_uid}   ${payment_method}=CASH_ON_DELIVERY  ${order_status}=111     ${sub_total}=1   ${platform_discount}=0   ${shipping_fee_seller_discount}=0
+    ${length}       get length      ${list_sku_san_pham}
+    ${data_item}        Create List
+    FOR     ${index}    IN RANGE    ${length}
+            ${resp}     api get thông tin hàng hóa trên sàn tiktok      ${input_tiktok}    ${list_sku_san_pham}[${index}]
+            ${product_name}     set variable    ${resp.json()['Data'][0]['ItemName']}
+            ${get_item_id}     set variable     ${resp.json()['Data'][0]['ItemId']}
+            ${get_parent_item_id}     set variable     ${resp.json()['Data'][0]['ParentItemId']}
+            ${get_map_id}     set variable     ${resp.json()['Data'][0]['Id']}
+            append to list    ${data_item}    {"product_id": "${get_parent_item_id}", "product_name": "${product_name}", "quantity": 1, "seller_sku": "", "sku_display_status": 111, "sku_ext_status": 0, "sku_id": "${get_item_id}", "sku_image": "https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/27c0818bb43940e5b4a07f0e90486714~tplv-o3syd03w52-origin-jpeg.jpeg?", "sku_name": "${list_sku_san_pham[${index}]}", "sku_original_price": 10000, "sku_platform_discount": 0, "sku_sale_price": 10000, "sku_seller_discount": 0, "sku_type": 3}], "order_line_list": [ { "order_line_id": "576515151586167461", "sku_id": "${get_item_id}" }
+    END
+    log     ${data_item}
+    ${data_item}    Convert List to String    ${data_item}
+    ${data_str}     set variable     {"order_status": ${order_status}, "buyer_message": "", "buyer_uid": "${buyer_uid}", "cancel_order_sla": 1653709017, "delivery_option": "STANDARD", "ext_status": 0, "fulfillment_type": 0, "item_list": [${data_item}],"package_list": [ { "package_id": "1152951557126326949" } ], "payment_info": { "currency": "VND", "original_shipping_fee": 0, "original_total_product_price": 100000, "platform_discount": ${platform_discount}, "seller_discount": 0, "shipping_fee": 0, "shipping_fee_platform_discount": 0, "shipping_fee_seller_discount": ${shipping_fee_seller_discount}, "sub_total": ${sub_total}, "taxes": 0, "total_amount": 100000 }, "payment_method": "${payment_method}", "receiver_address_updated": 0, "recipient_address": { "address_detail": "${dia_chi}", "address_line_list": [], "city": "${khu_vuc}", "district": "${phuong_xa}", "full_address": "${dia_chi}", "name": "${ten_kh}", "phone": "${dien_thoai}", "region": "VN", "region_code": "VN", "state": "${thanh_pho}", "town": "", "zipcode": "" }, "rts_sla": 1652672217, "shipping_provider": "TT Virtual JNT express", "shipping_provider_id": "6617675021119438849", "tracking_number": "111", "tts_sla": 1652845017 }
     log     ${data_str}
     ${get_tiktok_identitykey_id}         Get tiktok identitykey id thr API       ${input_tiktok}
     ${headers}     Create dictionary     kv-shop-id=${get_tiktok_identitykey_id}         Authorization=${bearertoken}    content-type=application/json;charset=UTF-8    verify=True
