@@ -20,7 +20,7 @@ ${pass_fb}                  KiotOnline@1234567
 ${page_fb_1}                Page này Hồng tạo để đi comment dạo
 ${page_fb_2}                U là trời.
 ${url_fb}                   https://facebook.com
-${email_fb_nguyen_thanh}    winndixiebingx@gmail.com
+${email_fb_nguyen_thanh}    murakamiharukibingbon@gmail.com
 ${pass_fb_nguyen_thanh}     Citigo@123
 
 *** Test Cases ***
