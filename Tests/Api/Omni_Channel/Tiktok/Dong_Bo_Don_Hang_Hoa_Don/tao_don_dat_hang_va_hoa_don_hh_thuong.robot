@@ -24,6 +24,8 @@ ${ten_sp_kv_nkd}                sản phẩm test đơn hh ngừng kinh doanh
 *** Test Cases ***
 [Tiktok] Đồng bộ đơn hàng có chứa hàng hóa ngừng kinh doanh
      [Tags]    KOL-17279    order    tiktok    api   system   dev
+     Lấy thông tin cấu hình thiết lập                           tiktok
+     Bật/Tắt đồng bộ đơn hàng                                   tiktok
      Kiểm tra hàng hóa KV đã được tạo                           ${ma_sp_kv_nkd}     ${ten_sp_kv_nkd}
      Mapping hàng hóa trên sàn                                  ${tiktok_shop}      ${ma_sku_sp_san_nkd[0]}    ${ma_sp_kv_nkd}
      Ngừng kinh doanh hàng hóa                                  ${ma_sp_kv_nkd}
@@ -33,6 +35,8 @@ ${ten_sp_kv_nkd}                sản phẩm test đơn hh ngừng kinh doanh
 
 [Tiktok] Đồng bộ đơn hàng có chứa hàng hóa không bán trực tiếp
      [Tags]      KOL-17280    order    tiktok    api   system   dev
+     Lấy thông tin cấu hình thiết lập                           tiktok
+     Bật/Tắt đồng bộ đơn hàng                                   tiktok
      Kiểm tra hàng hóa KV đã được tạo                           ${ma_sp_kv_nkd}     ${ten_sp_kv_nkd}
      Mapping hàng hóa trên sàn                                  ${tiktok_shop}       ${ma_sku_sp_san_nkd[0]}    ${ma_sp_kv_nkd}
      Cập nhật hàng hóa theo API                                 pro                  ${ma_sp_kv_nkd}       none  none   none      ban_truc_tiep=false
@@ -42,6 +46,8 @@ ${ten_sp_kv_nkd}                sản phẩm test đơn hh ngừng kinh doanh
 
 [Tiktok] Check đồng bộ đặt hàng với trạng thái UNPAID
      [Tags]    KOL-7711    tiktok   smoke   dev   system   api   order
+     Lấy thông tin cấu hình thiết lập                           tiktok
+     Bật/Tắt đồng bộ đơn hàng                                   tiktok
      Kiểm tra hàng hóa KV đã được tạo                           ${ma_sp_kv[0]}       ${ten_sp_kv[0]}
      Lấy thông tin cấu hình thiết lập                           tiktok
      Bật/Tắt đồng bộ đơn hàng                                   tiktok

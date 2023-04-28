@@ -15,7 +15,7 @@ ${SUITE_DOCUMENTATION}    ...     Key: 1, Value: "Chờ xử lý"               
     [Tags]      KOL-19638  shopee   system   dev    api   order
     Lấy thông tin cấu hình thiết lập                                        shopee
     Bật/Tắt đồng bộ đơn hàng                                                shopee
-    Tạo biến hàng hóa sàn và KV                                             SP003563                    KOL1646OrderShopee     KOL-1646 Tạo đơn đặt hàng thường shopee
+    Tạo biến hàng hóa sàn và KV                                             hanghoawarrantyshopee       hanghoawarrantykvshopee     hanghoawarrantykvshopee
     Tạo list biến đầu vào cho đơn hàng                                      list_sku_san_pham           ${sku_hh_san}
     Tạo list biến đầu vào cho đơn hàng                                      list_so_luong_san_pham      1
     Tạo list biến đầu vào cho đơn hàng                                      list_gia_san_pham           98000
@@ -33,13 +33,13 @@ ${SUITE_DOCUMENTATION}    ...     Key: 1, Value: "Chờ xử lý"               
     [Tags]      KOL-19642  shopee   system   dev    api   order
     Lấy thông tin cấu hình thiết lập                                        shopee
     Bật/Tắt đồng bộ đơn hàng                                                shopee
-    Tạo biến hàng hóa sàn và KV                                             SP003563                    butbi19642combo     Warranty test 19642
+    Tạo biến hàng hóa sàn và KV                                             hanghoawarrantyshopee       hanghoawarrantykvcomboshopee     hanghoawarrantykvcomboshopee
     Tạo list biến đầu vào cho đơn hàng                                      list_sku_san_pham           ${sku_hh_san}
     Tạo list biến đầu vào cho đơn hàng                                      list_so_luong_san_pham      1
     Tạo list biến đầu vào cho đơn hàng                                      list_gia_san_pham           98000
     Kiểm tra hàng hóa KV đã được tạo                                        TP01macombo19642        hàng thành phần 01 ${ma_hh_KV}
     Kiểm tra hàng hóa KV đã được tạo                                        TP02macombo19642        hàng thành phần 02 ${ma_hh_KV}
-    Kiểm tra hàng combo đã được tạo                                         ${ma_hh_KV}          ${ten_hh_KV}    TP01macombo10176      TP02macombo10176
+    Kiểm tra hàng combo đã được tạo                                         ${ma_hh_KV}          ${ten_hh_KV}    TP01macombo19642      TP02macombo19642
     Kiểm tra hàng hóa tồn tại bảo hành bảo trì                              ${ma_hh_KV}
     Kiểm tra hh KV đã liên kết với sàn tại danh sách hàng liên kết          ${sku_hh_san}       ${ma_hh_KV}
     Tạo đơn đặt hàng trên sàn shopee                                        ${shopee_shop}      ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
@@ -53,7 +53,7 @@ ${SUITE_DOCUMENTATION}    ...     Key: 1, Value: "Chờ xử lý"               
     [Tags]     KOL-19634   shopee   system   dev    api   order
     Lấy thông tin cấu hình thiết lập                                        shopee
     Bật/Tắt đồng bộ đơn hàng                                                shopee
-    Tạo biến hàng hóa sàn và KV                                             SP003563                    KOL19634OrderShopee     KOL19634OrderShopee
+    Tạo biến hàng hóa sàn và KV                                             hanghoawarrantyshopee       KOL19634OrderShopee     KOL19634OrderShopee
     Tạo biến hàng hóa sàn và KV                                             HSLS013                     KOL19634OrderShopee     KOL19634OrderShopee     sku_hh_san_1    bien_ma_hh_kv=ma_hh_KV_1
     Tạo list biến đầu vào cho đơn hàng                                      list_sku_san_pham           ${sku_hh_san}           ${sku_hh_san_1}
     Tạo list biến đầu vào cho đơn hàng                                      list_so_luong_san_pham      1                       1
@@ -65,7 +65,7 @@ ${SUITE_DOCUMENTATION}    ...     Key: 1, Value: "Chờ xử lý"               
     Tạo đơn đặt hàng trên sàn shopee                                        ${shopee_shop}              ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
     Chờ đến khi đơn hàng tạo thành công                                     ${ma_dh}
     Kiểm tra thông tin đơn hàng                                             ${ma_dh}
-    Update trạng thái hóa đơn                                               ${ma_dh}           READY_TO_SHIP
+    Update trạng thái hóa đơn                                               ${ma_dh}                    READY_TO_SHIP
     Chờ đến khi hóa đơn tạo thành công                                      ${ma_dh}
     Kiểm tra hóa đơn tồn tại bảo hành bảo trì                               ${ma_hd}
 

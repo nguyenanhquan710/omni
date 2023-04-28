@@ -1866,3 +1866,20 @@ Lấy thông tin đồng bộ khách hàng
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]     ${response}
 
+Thay đổi config trong thiết lập cửa hàng
+    [Arguments]   ${key}    ${value}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-Type=application/json    retailer=${RETAILER_NAME}    Accept=*/*
+    Create Session    lolo1    ${API_URL}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    get request     lolo1    /api/retailers/retailsession     headers=${headers}
+    Log    ${resp1.text}
+    log    ${resp1.json()['session']['Setting']}
+    ${new_json}    set variable    ${resp1.json()['session']['Setting']}
+    ${new_json}    Update Value To Json     ${new_json}     $..${key}      ${value}
+    ${new_json}    convert json to string     ${new_json}
+    ${new_json}    catenate    {"Key":"${key}","Settings":${new_json},"UpdateKeys":["${key}"]}
+    log    ${new_json}
+    Create Session    lolo1    ${API_URL}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    post request     lolo1    /api/setting/pos     headers=${headers}     data=${new_json}
+    Log    ${resp1.text}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    should contain      ${resp1.text}     Thành công

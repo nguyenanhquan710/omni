@@ -6,9 +6,9 @@ Suite Setup        run keywords     Login qua API
 ...                AND              Kiểm tra hàng hóa KV đã được tạo           ${list_ma_hang_tren_kv[0]}         ${list_ten_san_pham_tren_kv[0]}
 
 *** Variables ***
-@{ma_SKU_san_pham_tren_san_case1}                   BSH
-@{list_ma_hang_tren_kv}                             GHDCB002
-@{list_ten_san_pham_tren_kv}                        auto LZD CREATE ODER Bộ mỹ phẩm 0423
+@{ma_SKU_san_pham_tren_san_case1}                   bepnuong31171
+@{list_ma_hang_tren_kv}                             hanghoathuongwarrantylzd
+@{list_ten_san_pham_tren_kv}                        hanghoathuongwarrantylzd
 @{list_don_gia_san_pham}                            90000
 
 *** Test Cases ***
