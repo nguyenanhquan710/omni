@@ -6,6 +6,13 @@ Resource                ../../../../../Api/Mobile_Pro/khuyen_mai_hoa_don.robot
 
 *** Variables ***
 *** Keywords ***
+Kiểm tra CTKM giảm giá % theo số lượng mua đã được tạo
+    [Arguments]    ${campaign_name}    ${campaign_code}     ${ma_hh_giam_gia}      ${so_luong_hh1}      ${giam_gia_1}    ${so_luong_hh2}     ${giam_gia_2}
+    ${resp}    Lấy thông tin chương trình khuyến mại                               ${campaign_code}
+    ${check}    run keyword and return status        should match regexp    ${resp.text}     "Id":\\d+
+    run keyword if     '${check}'=='False'    Tạo chương trình khuyến mại hóa đơn theo hình thức giảm giá hàng hóa theo số lượng mua
+    ...    ${campaign_name}     ${ma_hh_giam_gia}      ${so_luong_hh1}      ${giam_gia_1}    ${so_luong_hh2}     ${giam_gia_2}     ${campaign_code}
+
 Tạo hóa đơn gộp KM hàng hóa và KM hóa đơn 1 dòng
     [Arguments]    ${page_id}      ${social_id}     ${ma_hh_mua_1}       ${so_luong_hh}    ${promotion_code_1}    ${promotion_code_2}
     ${resp}    Tạo hóa đơn gộp khuyến mại hàng hóa và hóa đơn 1 dòng           ${page_id}      ${social_id}     ${ma_hh_mua_1}       ${so_luong_hh}    ${promotion_code_1}    ${promotion_code_2}
