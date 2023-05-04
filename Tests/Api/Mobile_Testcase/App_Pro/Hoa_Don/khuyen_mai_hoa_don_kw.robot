@@ -6,6 +6,24 @@ Resource                ../../../../../Api/Mobile_Pro/khuyen_mai_hoa_don.robot
 
 *** Variables ***
 *** Keywords ***
+Tạo đơn lodate áp dụng CTKM mua hàng giảm giá VNĐ theo số lượng mua
+    [Arguments]    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}         ${promotion_code_1}
+    ${resp}    Tạo hóa đơn mobile áp dụng KM hàng hóa giảm giá bán VNĐ theo số lượng mua % cho hàng lodate
+    ...     ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}         ${promotion_code_1}
+    set test variable        ${ma_hoa_don}      ${resp.json()['Code']}
+
+Kiểm tra CTKM giảm giá hàng hóa theo số lượng mua thuộc nhóm hàng hóa theo %
+    [Arguments]     ${campaign_name}     ${campaign_code}     ${ten_nhom_hang}    ${%_gg}
+    ${resp}    Lấy thông tin chương trình khuyến mại                               ${campaign_code}
+    ${check}    run keyword and return status        should match regexp    ${resp.text}     "Id":\\d+
+    run keyword if     '${check}'=='False'    Tạo chương trình khuyến mại cho hàng hóa theo hình thức mua hàng giảm giá hàng hóa theo nhóm %     ${campaign_name}     ${ten_nhom_hang}    ${%_gg}    ${campaign_code}
+
+Kiểm tra tồn tại CTKM giảm tiền theo số lượng mua
+    [Arguments]    ${campaign_name}    ${so_luong_mua}      ${so_tien_giam_gia}
+    ${resp}    Lấy thông tin chương trình khuyến mại                    ${campaign_name}
+    ${check}    run keyword and return status        should match regexp    ${resp.text}     "Id":\\d+
+    run keyword if     '${check}'=='False'        Tạo chương trình khuyến mại giảm tiền theo số lượng mua        ${campaign_name}    ${so_luong_mua}      ${so_tien_giam_gia}
+
 Kiểm tra CTKM giảm giá % theo số lượng mua đã được tạo
     [Arguments]    ${campaign_name}    ${campaign_code}     ${ma_hh_giam_gia}      ${so_luong_hh1}      ${giam_gia_1}    ${so_luong_hh2}     ${giam_gia_2}
     ${resp}    Lấy thông tin chương trình khuyến mại                               ${campaign_code}
