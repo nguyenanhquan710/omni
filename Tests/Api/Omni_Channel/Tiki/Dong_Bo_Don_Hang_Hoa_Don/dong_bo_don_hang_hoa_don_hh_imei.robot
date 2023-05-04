@@ -2,7 +2,7 @@
 Resource    dong_bo_don_hang_hoa_don_kw.robot
 Suite Setup        Run keywords     Login qua API
 ...                         AND     Kiểm tra hàng hóa imei KV đã được tạo               ${ma_hang_KV[0]}   ${ten_sp_KV[0]}
-...                         AND     Tạo Imei ngẫu nhiên cho Hàng hoá Imei qua API       ${ma_hang_KV[0]}   1
+...                         AND     Tạo Imei ngẫu nhiên cho Hàng hoá Imei qua API       ${ma_hang_KV[0]}   3
 
 *** Variables ***
 @{SKU_sp_tren_san}                   TMDT02
@@ -20,8 +20,8 @@ Suite Setup        Run keywords     Login qua API
     Bật/Tắt đồng bộ đơn hàng                                        tiki
     Lấy item id của sản phẩm                                        ${SKU_sp_tren_san[0]}
     Mapping hàng hóa trên sàn                                       ${SKU_sp_tren_san[0]}       ${ma_hang_KV[0]}
-    Tạo đơn đặt hàng trên sàn tiki                                  ${tiki_shop}                ${SKU_sp_tren_san}      ${ten_sp_tren_san[0]}
-                                                                    ...    ${gia_sp[0]}         ${so_luong_sp[0]}
+    Tạo đơn đặt hàng trên sàn tiki                                  ${tiki_shop}                ${SKU_sp_tren_san}      ${ten_sp_tren_san}
+                                                                    ...    ${gia_sp}         ${so_luong_sp}
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
     Chuyển trạng thái đơn hàng                                      ${get_ma_dh_tiki}           picking
     Kiểm tra hóa đơn trong danh sách lỗi                            ${ma_hd_kv}
@@ -43,8 +43,8 @@ Suite Setup        Run keywords     Login qua API
     Bật/Tắt đồng bộ đơn hàng                                        tiki
     Lấy item id của sản phẩm                                        ${SKU_sp_tren_san[0]}
     Mapping hàng hóa trên sàn                                       ${SKU_sp_tren_san[0]}       ${ma_hang_KV[0]}
-    Tạo đơn đặt hàng trên sàn tiki                                  ${tiki_shop}                ${SKU_sp_tren_san}      ${ten_sp_tren_san[0]}
-                                                                    ...    ${gia_sp[0]}         ${so_luong_sp[0]}
+    Tạo đơn đặt hàng trên sàn tiki                                  ${tiki_shop}                ${SKU_sp_tren_san}      ${ten_sp_tren_san}
+                                                                    ...    ${gia_sp}         ${so_luong_sp}
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
     Chuyển trạng thái đơn hàng                                      ${get_ma_dh_tiki}           picking
     Kiểm tra hóa đơn trong danh sách lỗi                            ${ma_hd_kv}
