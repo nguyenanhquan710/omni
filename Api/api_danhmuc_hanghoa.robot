@@ -2629,6 +2629,21 @@ Lấy thông tin tồn kho hh KV qua API
 #   run keyword if    '${ton_kho}'=='0'    run keyword and warn on failure     Hàng hóa có tồn bằng 0
     Return From Keyword     ${ton_kho}
 
+Lấy thông tin tồn kho của lô hàng hóa trong hàng hóa lodate
+    [Arguments]    ${ma_hh_lodate}     ${ten_lo}
+    ${sp1_inf}          Lấy thông tin hàng hóa KV    ${ma_hh_lodate}
+    ${product_id}        set variable     ${sp1_inf['Data'][0]['Id']}
+    ${path}    set variable     /api/products/${product_id}/1/1/batchexpire?format=json&%24inlinecount=allpages&%24top=10
+    ${headers}    create dictionary      Authorization=${bearertoken}    Content-Type=application/json;    retailer=${RETAILER_NAME}    accept=application/json     branchid=${BRANCH_ID}
+    create session    ss1     ${API_REQUEST_URL}    headers=${headers}     verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}    get request     ss1     ${path}
+    log    ${resp.text}
+    log    ${resp.status_code}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    ${ton_kho}    get value from json    ${resp.json()}     $..Data[?(@.BatchName=="${ten_lo}")].OnHand
+    ${ton_kho}    set variable    ${ton_kho}[0]
+    [Return]     ${ton_kho}
+
 Lấy thông tin khách hàng đặt qua API
     [Arguments]    ${ma_hh_kv}
     ${resp}    Get product kv Info thr API     ${ma_hh_kv}
