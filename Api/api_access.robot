@@ -562,3 +562,22 @@ Phân quyền cho người dùng
     should be equal as strings     ${resp1.status_code}    200
     [Return]     ${resp1}
 
+Get Sale Channel Id
+    [Arguments]    ${ten_kenh_ban}
+    ${headers}    Create Dictionary      Authorization=${bearertoken}     branchid=${BRANCH_ID}    Content-type=application/json     retailer=${RETAILER_NAME}
+    Create Session    lolo1     ${URL}   headers=${headers}    verify=True      timeout=${timeout}     max_retries=${max_retries}
+    ${response}     Get Request    lolo1      /api/salechannel
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    ${Sale_channel_id}    Get Data From Response Json      ${response.json()}     $..Data[?(@.Name=='${ten_kenh_ban}')].Id
+    [Return]    ${Sale_channel_id}
+
+Lấy thông tin khách hàng FB theo SocialId
+    [Arguments]      ${page_id}      ${social_id}
+    ${path}     set variable    /customers/findbysocialid?PageIdFacebook=${page_id}&SocialIds=${social_id}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-type=application/json   Retailer=${RETAILER_NAME}    App=iOS-fbpos-1.58.0
+    Create Session    lolo1    ${API_URL_MOBILE}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    Get Request    lolo1    ${path}    headers=${headers}
+    Log    ${resp.text}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    [Return]     ${resp}
