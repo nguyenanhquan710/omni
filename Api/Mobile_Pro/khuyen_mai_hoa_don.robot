@@ -585,3 +585,30 @@ Tạo hóa đơn lodate trên mobile với nhiều lô
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]      ${response}
+
+Tạo hóa đơn trên mobile có nhiều hàng lodate
+    [Arguments]     ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong}
+    ${sale_ch_id}     Get Sale Channel Id    Facebook
+    # tt khách hàng
+    ${resp1}    Lấy thông tin khách hàng FB theo SocialId     ${page_id}      ${social_id}
+    ${cust_id}   set variable     ${resp1.json()['Id']}
+    # tt người dùng
+#    ${resp2}     Lấy thông tin tài khoản đang sử dụng
+    ${sold_id}    get user id
+    ${sp1_inf}          Lấy thông tin hàng hóa KV    ${ma_hh_mua}
+    ${fullname}       set variable     ${sp1_inf['Data'][0]['FullName']}
+    ${price}          set variable    ${sp1_inf['Data'][0]['BasePrice']}
+    ${product_id}        set variable     ${sp1_inf['Data'][0]['Id']}
+    ${product_code}      set variable     ${sp1_inf['Data'][0]['Code']}
+    ${lodate1}    Lấy thông tin lô - hạn sử dụng của hàng lodate    ${ma_hh_mua}
+    ${hsd_lo_1}    set variable     ${lodate1.json()['Data'][0]['Id']}
+    ${amount}   evaluate     ${price}*${so_luong}
+    ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearertoken}      content-type=application/json
+    ${body}    catenate    { "Invoice": { "BranchId": ${BranchId}, "CustomerId": ${cust_id} , "Discount": 0, "FromFbPos": true, "InvoiceDetails": [ { "Discount": 0, "IsBatchExpireControl": true, "IsMaster": true, "OrderDetailId": 0, "Price": ${price}, "ProductBatchExpireId": ${hsd_lo_1}, "ProductCode": "${product_code}", "ProductId": ${product_id}, "Quantity": ${so_luong}, "Uuid": "" } ], "InvoicePromotions": [], "Payments": [ { "Amount": ${amount}, "Id": -1, "Method": "Transfer" } ], "PaymingAmount": ${amount}, "PriceBookId": 0, "SaleChannelId": ${sale_ch_id}, "SoldById": ${sold_id}, "Total": ${amount}, "TotalInvoice": ${amount}, "TotalPaymentInvoice": ${amount}, "UsingCod": 0, "Uuid": "" } }
+    log    ${body}
+    Create Session    API     ${API_URL_MOBILE}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     Post Request    API    /invoices?v=1&widgetVersion=v3     data=${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    ${response}  set variable   ${response.text}
+    [Return]      ${response}
