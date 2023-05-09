@@ -16,6 +16,6 @@ ${social_id}                8968027713271419
 
 [Hóa đơn] Tạo đơn hàng với hàng hóa có nhiều dòng thuộc nhóm hàng áp dụng CTKM - gian hàng không áp dụng gộp chương trình khuyến mãi - giá bán được giảm giá %
     [Documentation]    Tạo đơn hàng với 1 hh lodate, áp dụng ctkm mua 3 hàng này thì được giảm giá 5% hàng hóa khác
-    [Arguments]     KOL-18933    smoke    api-mobile    pro    live    dev     facebook
+    [Tags]     KOL-18933    smoke    api-mobile    pro    live    dev     facebook
     Kiểm tra CTKM giảm giá hàng hóa theo số lượng mua thuộc nhóm hàng hóa theo %                    KOL-19348 giảm giá hàng hóa theo số lương mua nhóm auto test theo phần trăm   KOL193480000019348     auto_test     8
     Kiểm tra hàng hóa lodate KV đã được tạo                      KOL1893418934    lodate test 18934    gia_ban=80000
