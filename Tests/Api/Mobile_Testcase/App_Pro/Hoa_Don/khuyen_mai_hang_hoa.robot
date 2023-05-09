@@ -32,9 +32,36 @@ ${social_id}                8968027713271419
 
 ############ Bộ TC KM Hàng hóa mua hàng giảm giá hàng
 [Hóa đơn] Tạo hóa đơn với gian hàng áp dụng gộp CTKM giảm giá VNĐ + giảm giá VNĐ
-    [Documentation]
-    [Tags]    KOL-19372    system    api-mobile    pro    live    dev     facebook
-    Kiểm tra tồn tại CTKM giảm tiền theo số lượng mua                       KMHH KOL-18963 giảm vnđ theo sl mua       3      2000
-    Kiểm tra tồn tại CTKM giảm tiền theo số lượng mua                       CTKM 19352 GG Theo sl mua     5      20000
-    Kiểm tra hàng hóa KV đã được tạo                                        KOL18932KOL18932    KOL-18932 test gg sl mua      gia_ban=50000
-    Tạo hóa đơn áp dụng gộp 2 KM hàng hóa thường giảm giá VNĐ
+    [Documentation]    Mua 6 sản phẩm KOL18932KOL18932 chọn CTKM số 1 giảm giá hh KOL193720001 3000, và chọ thêm ctkm số 2 giảm giá hh KOL193720002 10000
+    [Tags]    KOL-19372    smoke    api-mobile    pro    live    dev     facebook
+    Kiểm tra CTKM mua hàng hóa giảm giá hàng thuộc nhóm hàng hóa theo vnđ           KOL-19347 giảm giá hàng hóa theo số lương mua nhóm auto test     KOL193470000019347     auto_test     3000
+    Kiểm tra CTKM mua hàng hóa giảm giá hàng thuộc nhóm hàng hóa theo vnđ           KOL-19372 giảm giá hàng hóa mua hàng giảm hàng     KOL19372CTKM19372     auto_test     10000
+    Kiểm tra hàng hóa KV đã được tạo                                                KOL18932KOL18932     KOL-18932 test gg sl mua      gia_ban=50000
+    Kiểm tra hàng hóa KV đã được tạo                                                KOL193720001          hh gg 001       gia_ban=60000
+    Kiểm tra hàng hóa KV đã được tạo                                                KOL193720002          hh gg 002       gia_ban=82000
+    Tạo hóa đơn áp dụng gộp 2 KM hàng hóa thường mua hàng giảm giá hàng khác theo VNĐ
+    ...     ${page_id_facebook}      ${social_id}     KOL18932KOL18932    6     KOL193720001    2
+    ...     KOL193720002    3     KOL193470000019347     KOL19372CTKM19372
+    Kiểm tra chi tiết hóa đơn vừa tạo                                       ${ma_hoa_don}            "Total":63000
+
+[Hóa đơn] Tạo hóa đơn với gian hàng áp dụng gộp CTKM giảm giá % + giảm giá VNĐ
+    [Documentation]    Mua 4 sản phẩm KOL18932KOL18932 chọn CTKM số 1 giảm giá hh KOL193720001 3000, và chọ thêm ctkm số 2 giảm giá hh KOL193720002 9%
+    [Tags]     KOL-19369    smoke    api-mobile    pro    live    dev     facebook
+    Kiểm tra CTKM mua hàng hóa giảm giá hàng thuộc nhóm hàng hóa theo vnđ           KOL-19347 giảm giá hàng hóa theo số lương mua nhóm auto test     KOL193470000019347     auto_test     3000
+    Kiểm tra CTKM mua hàng hóa giảm giá hàng thuộc nhóm hàng hóa theo %             KOL-19369 mua hàng giảm giá hàng theo phần trăm     KOL19369CTKM19369     auto_test     9
+    Kiểm tra hàng hóa KV đã được tạo                                                KOL18932KOL18932     KOL-18932 test gg sl mua      gia_ban=50000
+    Kiểm tra hàng hóa KV đã được tạo                                                KOL193720001          hh gg 001       gia_ban=60000
+    Kiểm tra hàng hóa KV đã được tạo                                                KOL193720002          hh gg 002       gia_ban=82000
+    Tạo hóa đơn áp dụng gộp 2 KM hàng hóa thường mua hàng giảm giá hàng theo VNĐ + %
+    ...     ${page_id_facebook}      ${social_id}     KOL18932KOL18932    6     KOL193720001    2
+    ...     KOL193720002    3     KOL193470000019347     KOL19369CTKM19369
+    Kiểm tra chi tiết hóa đơn vừa tạo                                       ${ma_hoa_don}            "Total":637860
+
+[Hóa đơn] Hàng giảm giá không nhân theo SL mua - Số lượng chọn < số lượng được KM - giảm theo %
+    [Tags]    KOL-19363    system    api-mobile    pro    live    dev     facebook
+    Kiểm tra CTKM mua hàng hóa giảm giá hàng thuộc nhóm hàng hóa theo %             KOL-19369 mua hàng giảm giá hàng theo phần trăm     KOL19369CTKM19369     auto_test     9
+    Kiểm tra hàng hóa KV đã được tạo                                                KOL18932KOL18932     KOL-18932 test gg sl mua      gia_ban=50000
+    Kiểm tra hàng hóa KV đã được tạo                                                KOL193720001          hh gg 001       gia_ban=60000
+    Tạo hóa đơn áp dụng KM hàng hóa thường mua hàng giảm giá theo %
+    ...     ${page_id_facebook}      ${social_id}     KOL18932KOL18932    6     KOL193720001    2     KOL19369CTKM19369
+    Kiểm tra chi tiết hóa đơn vừa tạo                                       ${ma_hoa_don}            "Total":409200
