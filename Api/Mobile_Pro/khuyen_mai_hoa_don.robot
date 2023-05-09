@@ -33,26 +33,6 @@ Lấy danh sách hóa đơn trong DS đơn hàng
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]    ${response}
 
-Get Sale Channel Id
-    [Arguments]    ${ten_kenh_ban}
-    ${headers}    Create Dictionary      Authorization=${bearertoken}     branchid=${BRANCH_ID}    Content-type=application/json     retailer=${RETAILER_NAME}
-    Create Session    lolo1     ${URL}   headers=${headers}    verify=True      timeout=${timeout}     max_retries=${max_retries}
-    ${response}     Get Request    lolo1      /api/salechannel
-    log    ${response.text}
-    Should Be Equal As Strings    ${response.status_code}    200
-    ${Sale_channel_id}    Get Data From Response Json      ${response.json()}     $..Data[?(@.Name=='${ten_kenh_ban}')].Id
-    [Return]    ${Sale_channel_id}
-
-Lấy thông tin khách hàng FB theo SocialId
-    [Arguments]      ${page_id}      ${social_id}
-    ${path}     set variable    /customers/findbysocialid?PageIdFacebook=${page_id}&SocialIds=${social_id}
-    ${headers}    Create Dictionary     Authorization=${bearertoken}    Content-type=application/json   Retailer=${RETAILER_NAME}    App=iOS-fbpos-1.58.0
-    Create Session    lolo1    ${API_URL_MOBILE}   verify=True   timeout=${timeout}     max_retries=${max_retries}
-    ${resp}=    Get Request    lolo1    ${path}    headers=${headers}
-    Log    ${resp.text}
-    Should Be Equal As Strings    ${resp.status_code}    200
-    [Return]     ${resp}
-
 Tạo hóa đơn với CTKM giảm giá hóa đơn theo VNĐ
     [Arguments]    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}    ${promotion_code}
     ${retailer_id}    get retailerid
@@ -576,3 +556,32 @@ Tạo hóa đơn mobile áp dụng KM hàng hóa mua hàng giảm giá hàng the
     Should Be Equal As Strings    ${resp.status_code}    200
     log to console     ${resp.json()['Code']}
     [Return]     ${resp}
+
+Tạo hóa đơn lodate trên mobile với nhiều lô
+    [Arguments]     ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_lo_1}     ${so_luong_lo_2}
+    ${retailer_id}    get retailerid
+    ${sale_ch_id}     Get Sale Channel Id    Facebook
+    # tt khách hàng
+    ${resp1}    Lấy thông tin khách hàng FB theo SocialId     ${page_id}      ${social_id}
+    ${cust_id}   set variable     ${resp1.json()['Id']}
+    # tt người dùng
+#    ${resp2}     Lấy thông tin tài khoản đang sử dụng
+    ${sold_id}    get user id
+    ${sp1_inf}          Lấy thông tin hàng hóa KV    ${ma_hh_mua}
+    ${fullname}       set variable     ${sp1_inf['Data'][0]['FullName']}
+    ${price}          set variable    ${sp1_inf['Data'][0]['BasePrice']}
+    ${product_id}        set variable     ${sp1_inf['Data'][0]['Id']}
+    ${product_code}      set variable     ${sp1_inf['Data'][0]['Code']}
+    ${lodate1}    Lấy thông tin lô - hạn sử dụng của hàng lodate    ${ma_hh_mua}
+    ${hsd_lo_1}    set variable     ${lodate1.json()['Data'][0]['Id']}
+    ${hsd_lo_2}    set variable     ${lodate1.json()['Data'][1]['Id']}
+    ${amount}   evaluate     ${price}*${so_luong_lo_1}+${price}*${so_luong_lo_2}
+    ${so_luong}    evaluate    ${so_luong_lo_1}+${so_luong_lo_2}
+    ${headers}    Create Dictionary    Retailer=${retailer}    Authorization=${bearertoken}      content-type=application/json
+    ${body}    catenate    { "Invoice": { "BranchId": ${BranchId}, "CustomerId": ${cust_id} , "Discount": 0, "FromFbPos": true, "InvoiceDetails": [ { "Discount": 0, "IsBatchExpireControl": true, "IsMaster": true, "OrderDetailId": 0, "Price": ${price}, "ProductBatchExpireId": ${hsd_lo_1}, "ProductCode": "${product_code}", "ProductId": ${product_id}, "Quantity": ${so_luong_lo_1}, "Uuid": "" }, { "Discount": 0, "IsBatchExpireControl": true, "IsMaster": true, "OrderDetailId": 0, "Price": ${price}, "ProductBatchExpireId": ${hsd_lo_2}, "ProductCode": "${product_code}", "ProductId": ${product_id}, "Quantity": ${so_luong_lo_2}, "Uuid": "" } ], "InvoicePromotions": [], "Payments": [ { "Amount": ${amount}, "Id": -1, "Method": "Transfer" } ], "PaymingAmount": ${amount}, "PriceBookId": 0, "SaleChannelId": ${sale_ch_id}, "SoldById": ${sold_id}, "Total": ${amount}, "TotalInvoice": ${amount}, "TotalPaymentInvoice": ${amount}, "UsingCod": 0, "Uuid": "" } }
+    log    ${body}
+    Create Session    API     ${API_URL_MOBILE}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     Post Request    API    /invoices?v=1&widgetVersion=v3     data=${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]      ${response}
