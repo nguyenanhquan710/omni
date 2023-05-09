@@ -7,7 +7,7 @@ ${page_id_facebook}         101837475110575
 ${social_id}                8968027713271419
 *** Test Cases ***
 [Hóa đơn] Tạo đơn hàng với gian hàng không áp dụng gộp chương trình khuyến mãi - được giảm giá VNĐ
-    [Tags]    KOL-18985     smoke    api-mobile    pro    live    dev        facebook
+    [Tags]    KOL-18985     system    api-mobile    pro    live    dev        facebook
     Lấy thông tin cấu hình thiết lập quản lý giao dịch
     Bật/tắt khuyến mại và tùy chọn chi tiết sử dụng tính năng khuyến mại    use_promotion=${true}    use_promotion_combine=${false}
                                                                      ...    use_promotion_for_order=${false}    use_auto_promotion_for_invoice=${false}
@@ -35,7 +35,7 @@ ${social_id}                8968027713271419
     Kiểm tra chi tiết hóa đơn vừa tạo                                       ${ma_hoa_don}     "PromotionName":"Chương trình KM Mobile KOL-18986 0022"     "PromotionName":"Chương trình KM Mobile KOL-18985 001"
 
 [Hóa đơn] Tạo đơn hàng với gian hàng áp dụng gộp CTKM - giảm theo VNĐ + giảm theo VNĐ
-    [Tags]     KOL-18988    smoke    api-mobile    pro    live    dev        facebook
+    [Tags]     KOL-18988    system    api-mobile    pro    live    dev        facebook
     Kiểm tra hàng hóa KV đã được tạo                                        KOL189880001             hàng hóa test KOL18988 gộp KM VNĐ
     Kiểm tra chương trình khuyến mại giảm giá VNĐ đã được tạo               Chương trình KM Mobile KOL-18985 001        KOL18985001         100000      5000
     Kiểm tra chương trình khuyến mại giảm giá VNĐ đã được tạo               Chương trình KM Mobile KOL-18988 0002 gộp KM vnđ       KOL18988002        800000      4000
@@ -43,7 +43,7 @@ ${social_id}                8968027713271419
     Kiểm tra chi tiết hóa đơn vừa tạo                                       ${ma_hoa_don}     "PromotionName":"Chương trình KM Mobile KOL-18985 001"     "PromotionName":"Chương trình KM Mobile KOL-18988 0002 gộp KM vnđ"
 
 [Hóa đơn] Tạo đơn đặt hàng với hàng hóa có nhiều dòng - gian hàng áp dụng gộp CTKM - giảm giá % + giảm giá %
-    [Tags]    KOL-18989    smoke    api-mobile    pro    live    dev        facebook
+    [Tags]    KOL-18989    system    api-mobile    pro    live    dev        facebook
     Kiểm tra hàng hóa KV đã được tạo                                        KOL18989000ZZZ             hàng hóa test KOL18989 18989 18989
     Kiểm tra chương trình khuyến mại giảm giá % đã được tạo                 Chương trình KM Mobile KOL-18986 0022       KOL18986002      130000          5
     Kiểm tra chương trình khuyến mại giảm giá % đã được tạo                 Chương trình KM Mobile KOL-18989 0011       KOL189890011      150000         7

@@ -55,7 +55,7 @@ ${ten_sp_kv_nkd}                            sản phẩm test đơn hh ngừng k
     Kiểm tra thời gian đồng bộ hóa đơn                              ${ma_hd_kv}
 
 [Tiki] Check đồng bộ lại hóa đơn lỗi khi thiết lập = thời gian tạo đơn trên sàn
-    [Tags]    KOL-19004    lazada    smoke    system   dev   api    order
+    [Tags]    KOL-19004    tiki    smoke    system   dev   api    order
     Lấy thông tin cấu hình thiết lập                                tiki
     Bật/Tắt đồng bộ đơn hàng                                        tiki    sync_order_sale_time_type=1
     Lấy thông tin cấu hình thiết lập quản lý giao dịch
