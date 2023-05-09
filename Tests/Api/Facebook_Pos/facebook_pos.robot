@@ -54,15 +54,15 @@ Thêm mới KH gắn với hội thoại facebook
 
 Tạo đơn đặt hàng facebook
     [Tags]    KOL-8450      fb-pos-api      smoke       fb-pos-smoke
-    ${id_kh}    Thêm mới thông tin khách hàng trên facebook pos                 ${page_fb_1}
-    ${ma_dh}    Tạo đơn đặt với thông tin khách hàng trên facebook pos          ${page_fb_1}    ${id_kh}    ${product_code_fbpos}
-    Kiểm tra đơn hàng tạo thành công                                            ${ma_dh}        ${id_kh}
+        ${id_kh}    Thêm mới thông tin khách hàng trên facebook pos                 ${page_fb_1}
+        ${ma_dh}    Tạo đơn đặt với thông tin khách hàng trên facebook pos          ${page_fb_1}    ${id_kh}    ${product_code_fbpos}
+        Kiểm tra đơn hàng tạo thành công                                            ${ma_dh}        ${id_kh}
 
 Tạo hóa đơn facebook
     [Tags]    KOL-8451      fb-pos-api      smoke       fb-pos-smoke
-    ${id_kh}    Thêm mới thông tin khách hàng trên facebook pos                 ${page_fb_1}
-    ${ma_hd}    Tạo hóa đơn với thông tin khách hàng trên facebook pos          ${page_fb_1}    ${id_kh}    ${product_code_fbpos}
-    Kiểm tra hóa đơn tạo thành công                                             ${ma_hd}        ${id_kh}
+        ${id_kh}    Thêm mới thông tin khách hàng trên facebook pos                 ${page_fb_1}
+        ${ma_hd}    Tạo hóa đơn với thông tin khách hàng trên facebook pos          ${page_fb_1}    ${id_kh}    ${product_code_fbpos}
+        Kiểm tra hóa đơn tạo thành công                                             ${ma_hd}        ${id_kh}
 
 Check danh sách đơn đặt hàng trong quản lý đơn hàng
     [Tags]    KOL-8452      fb-pos-api      smoke       fb-pos-smoke
