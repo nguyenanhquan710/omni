@@ -4,7 +4,7 @@ Resource          khuyen_mai_hoa_don_kw.robot
 Suite Setup        Login qua API
 *** Variables ***
 ${page_id_facebook}         101837475110575
-${social_id}                8968027713271419
+${social_id}                6119009664854672
 
 *** Test Cases ***
 ############ Test Repository for project KiotOnline -> Hóa đơn -> Tạo hóa đơn - KM Hóa đơn -> giảm giá hàng
@@ -21,10 +21,18 @@ ${social_id}                8968027713271419
 [Hóa đơn] Tạo đơn hàng với gian hàng áp dụng gộp CTKM - hàng hóa khuyến mại đồng thời giảm theo % + giảm theo VNĐ
     [Documentation]
     [Tags]     KOL-19588     smoke      api-mobile     pro     live     dev     facebook
-    Kiểm tra CTKM hóa đơn giảm giá hàng theo % khi tổng tiền hàng thỏa mãn điều kiện      CTKM19587 Hóa đơn - giảm giá hàng     CTKM19587     250000    6
     Kiểm tra CTKM hóa đơn giảm giá hàng theo VNĐ khi tổng tiền hàng thỏa mãn điều kiện    CTKM-19588 giảm giá hàng vnđ     CTKM19588     230000    4000
-#    Kiểm tra hàng hóa KV đã được tạo                                                      code195870001               KOL-19587 HH test KM giảm giá hàng     gia_ban=140000
-#    Kiểm tra hàng hóa KV đã được tạo                                                      code1958700022               KOL-19587 hàng km số 1       gia_ban=20000
+    Kiểm tra CTKM hóa đơn giảm giá hàng theo % khi tổng tiền hàng thỏa mãn điều kiện      CTKM19587 Hóa đơn - giảm giá hàng     CTKM19587     250000    6
+
+    Kiểm tra hàng hóa KV đã được tạo                                                      code195870001               KOL-19587 HH test KM giảm giá hàng     gia_ban=140000
+
+    Kiểm tra hàng hóa KV đã được tạo                                                      code195880011               KOL-19588 hàng km số 2       gia_ban=15000
+    Kiểm tra hàng hóa KV đã được tạo                                                      code1958700022               KOL-19587 hàng km số 1       gia_ban=20000
+    Tạo hóa đơn
+
 
 kfkoroe
-    Lấy thông tin chương trình khuyến mại    CTKM19587
+#    ${i}    get product id     code1958700022
+#    log to console    ${i}
+    ${i}    get retailerid
+    log to console    ${i}
