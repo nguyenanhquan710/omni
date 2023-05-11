@@ -695,7 +695,8 @@ Tạo hóa đơn mobile áp dụng hai KM hóa đơn giảm giá hàng theo VNĐ
     log to console     ${resp.json()['Code']}
     [Return]     ${resp}
 
-Tạo hóa đơn mobile áp dụng KM hàng hóa giảm giá VNĐ theo số lượng mua + KM hóa đơn giảm giá hàng hóa
+Tạo hóa đơn mobile áp dụng KM hóa đơn giảm giá hàng hóa khi tổng tiền hàng thỏa mãn điều kiện
+    [Arguments]    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}      ${ma_hh_km}     ${so_luong_km}     ${promotion_code_1}    ${promotion_code_2}
     [Documentation]    Testcase: mua hàng hóa đủ 200k, chọn ct KM 1 giảm giá 2000 đồng cho HH1, và chọn CTKM2 giảm giá 9% cho hh 2
     ...    ${promotion_code_1} = mã Km mua hàng giảm giá hàng 1 theo VNĐ , ${promotion_code_2}= mã Km mua hàng giảm giá hàng 2 THEO %
     ...     ex: ${promotion_code_1} = mã Km giảm giá mua 5 hh A, giảm giá 20000 cho hàng B,     ${promotion_code_2} = mã Km giảm giá mua 3 giảm giá 9% cho hàng C

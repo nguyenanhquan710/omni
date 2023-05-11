@@ -98,4 +98,3 @@ ${URL_register}             https://internal-api.citigo.com.vn
 @{fanpage_id_fb_pos_list}           102336728901336            205023670352648     103499714808323         171891621602866     111037168466134
 @{fanpage_name_fb_pos_list}         U là trời.                 Tracy 90            Thời trang công sở      Page zozobin        Page này dùng để test thôi nhé
 ${access_token_fb_thuy_minh}    EAAGINEDhQzIBAPQZBEMgA8xZBuEMgMWFjkBI8O4T59pFZCPsIOnYm3wBPj5bpkFxLUIeS88iuGEylvwJr2BcD2G8ZCWZCBGjpLOEQ5K3AW8XVLubmqCaoTpD4ZC6arSrLmDgfsIZAEJlnJuZAhlreKYug7uFN6C9d20CFbxXpL18X4yajXHeGFB4cKe82ruVomlNB6lkkIOcYyvfqDX4CTjTIfSDHhBCPZBhqXcvkUlkmMAZDZD
-${access_token_fb_thien_thien}  EAAGINEDhQzIBAN8lWqZBTmXiS9cTV3xOQGpcUTyxTawhMrK3jpOl9qyVBQ6cmDjB6NnhiQv46CMfBZAzBiKvbzWcalinJYTR8nWi82FO61vI3eRRiZB59UNiZBKCo3WZApcskm2Uo2vome5kVTh4SdRf00tp2ANGQbFdogXgeNbm7a2iVHW70SzLnCQvZBQTKNg0TfXayZB4ZBa94SE6fGmWMerCOAZCmYSY7AazZC1JEomQZDZD
