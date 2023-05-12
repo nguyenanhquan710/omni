@@ -6,6 +6,25 @@ Resource                ../../../../../Api/Mobile_Pro/khuyen_mai_hoa_don.robot
 
 *** Variables ***
 *** Keywords ***
+Tạo hóa đơn gộp KM hàng hóa mua hàng tặng hàng + KM hóa đơn giảm giá hàng
+    [Arguments]     ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}      ${ma_hh_km_1}     ${so_luong_km_1}
+    ...     ${ma_hh_km_2}     ${so_luong_km_2}       ${promotion_code_1}     ${promotion_code_2}
+    ${resp}    Tạo hóa đơn mobile áp dụng KM hàng hóa mua hàng tặng hàng + KM hóa đơn giảm giá hàng     ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}      ${ma_hh_km_1}     ${so_luong_km_1}
+    ...     ${ma_hh_km_2}     ${so_luong_km_2}       ${promotion_code_1}     ${promotion_code_2}
+    set test variable        ${ma_hoa_don}      ${resp.json()['Code']}
+
+Kiểm tra chương trình khuyến mại mua hàng tặng hàng theo nhóm hh
+    [Arguments]     ${campaign_name}      ${campaign_code}
+    ${resp}    Lấy thông tin chương trình khuyến mại                               ${campaign_code}
+    ${check}    run keyword and return status        should match regexp    ${resp.text}     "Id":\\d+
+    run keyword if     '${check}'=='False'    tạo chương trình khuyến mại theo hình thức mua hàng tặng hàng     ${campaign_name}    ${campaign_code}
+
+Tạo hóa đơn gộp CTKM hàng hóa VNĐ + KM hóa đơn giảm giá hàng VNĐ
+    [Arguments]    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}      ${ma_hh_km}     ${so_luong_km}     ${promotion_code_1}    ${promotion_code_2}
+    ${resp}    Tạo hóa đơn mobile áp dụng KM hàng hóa giảm giá theo số lượng mua + KM hóa đơn giảm giá hàng theo VNĐ
+    ...    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}      ${ma_hh_km}     ${so_luong_km}     ${promotion_code_1}    ${promotion_code_2}
+    set test variable        ${ma_hoa_don}      ${resp.json()['Code']}
+
 Tạo hóa đơn gộp CTKM hóa đơn giảm giá hàng theo VNĐ + %
     [Arguments]    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}      ${ma_hh_km_1}     ${so_luong_km_1}
     ...     ${ma_hh_km_2}     ${so_luong_km_2}       ${promotion_code_1}     ${promotion_code_2}

@@ -10,7 +10,7 @@ ${social_id}                6119009664854672
 ############ Test Repository for project KiotOnline -> Hóa đơn -> Tạo hóa đơn - KM Hóa đơn -> giảm giá hàng
 [Hóa đơn] Tạo đơn hàng với hàng hóa có nhiều dòng - gian hàng không áp dụng gộp chương trình khuyến mãi
     [Documentation]     Tạo hóa đơn với ctkm mua hóa đơn trên 250k -> giảm giá 1 hàng hóa B 6%
-    [Tags]     KOL-19587     smoke      api-mobile     pro     live     dev     facebook
+    [Tags]     KOL-19587     smoke      api-mobile     pro     live     dev     facebook     system
     Kiểm tra CTKM hóa đơn giảm giá hàng theo % khi tổng tiền hàng thỏa mãn điều kiện    CTKM19587 Hóa đơn - giảm giá hàng     CTKM19587     250000    6
     Kiểm tra hàng hóa KV đã được tạo                                                    code195870001               KOL-19587 HH test KM giảm giá hàng     gia_ban=140000
     Kiểm tra hàng hóa KV đã được tạo                                                    code1958700022               KOL-19587 hàng km số 1       gia_ban=20000
@@ -20,7 +20,7 @@ ${social_id}                6119009664854672
 
 [Hóa đơn] Tạo đơn hàng với gian hàng áp dụng gộp CTKM - hàng hóa khuyến mại đồng thời giảm theo % + giảm theo VNĐ
     [Documentation]    tạo hóa đơn có tổng tiền hàng > 2 CTKM được chọn, chọn CTKM 1 giảm giá hàng theo vnđ cho hh 1, và CTKM 2 giảm giá hàng hóa theo % cho hàng hóa 2
-    [Tags]     KOL-19588     smoke      api-mobile     pro     live     dev     facebook
+    [Tags]     KOL-19588     smoke      api-mobile     pro     live     dev     facebook     system
     Kiểm tra CTKM hóa đơn giảm giá hàng theo VNĐ khi tổng tiền hàng thỏa mãn điều kiện    CTKM-19588 giảm giá hàng vnđ     CTKM19588     230000    4000
     Kiểm tra CTKM hóa đơn giảm giá hàng theo % khi tổng tiền hàng thỏa mãn điều kiện      CTKM19587 Hóa đơn - giảm giá hàng     CTKM19587     250000    6
     Kiểm tra hàng hóa KV đã được tạo                                                      code195870001               KOL-19587 HH test KM giảm giá hàng     gia_ban=140000
@@ -31,14 +31,33 @@ ${social_id}                6119009664854672
     Kiểm tra chi tiết hóa đơn vừa tạo                                                   ${ma_hoa_don}     "TotalPayment":328600
 
 [Hóa đơn] Tạo đơn hàng thỏa mãn KM hàng hóa (giá bán theo số lượng mua) và KM hóa đơn (giảm giá hàng) - áp dụng gộp KM
+    [Documentation]    mua 3 hàng hóa A + áp dụng KM giảm giá 2000đ cho hh A
+    ...    Tổng tiền hàng của hóa đơn khi mua 3 hh A > 230000đ Aps dụng KM 2 -> giảm giá 4000đ cho hàng hóa B
+    [Tags]     KOL-19591    smoke      api-mobile     pro     live     dev     facebook     system
+    Kiểm tra tồn tại CTKM giảm tiền theo số lượng mua                                       KMHH KOL-18963 giảm vnđ theo sl mua       3      2000
+    Kiểm tra CTKM hóa đơn giảm giá hàng theo VNĐ khi tổng tiền hàng thỏa mãn điều kiện      CTKM-19588 giảm giá hàng vnđ     CTKM19588     230000    4000
+    Kiểm tra hàng hóa KV đã được tạo                                                        code195870001               KOL-19587 HH test KM giảm giá hàng     gia_ban=140000
+    Kiểm tra hàng hóa KV đã được tạo                                                        code195880011               KOL-19588 hàng km số 2       gia_ban=15000
+    Tạo hóa đơn gộp CTKM hàng hóa VNĐ + KM hóa đơn giảm giá hàng VNĐ                        ${page_id_facebook}      ${social_id}     code195870001     3
+          ...     code195880011     2     KMHH KOL-18963 giảm vnđ theo sl mua       CTKM-19588 giảm giá hàng vnđ
+    Kiểm tra chi tiết hóa đơn vừa tạo                                                   ${ma_hoa_don}     "TotalPayment":436000
+
+[Hóa đơn] Tạo hóa đơn thỏa mãn KM hàng hóa (Mua hàng tặng hàng) và KM hóa đơn (giảm giá hàng) - áp dụng gộp KM
+    [Documentation]     TC: mua 4 hàng hóa KOL1934200001 được tặng 1 HH mobile19342order0011 và giảm giá 4000 khi mua hàng hóa code195880011
+    [Tags]     KOL-19593    smoke      api-mobile     pro     live     dev     facebook     system
+    Kiểm tra chương trình khuyến mại mua hàng tặng hàng theo nhóm hh      CTKM 19342 MOBILE tặng hh theo nhóm      KOL1934200001
+    Kiểm tra CTKM hóa đơn giảm giá hàng theo VNĐ khi tổng tiền hàng thỏa mãn điều kiện      CTKM-19588 giảm giá hàng vnđ     CTKM19588     230000    4000
+    Kiểm tra hàng hóa KV đã được tạo                                        mobile19342order0011         19342 mobile hàng hóa tặng 00033     #hàng hóa mua
+    Kiểm tra hàng hóa KV đã được tạo                                        mobile19313order002         19313 mobile hàng hóa tặng 0001     # hàng hóa tặng 0 đ
+    Kiểm tra hàng hóa KV đã được tạo                                                        code195880011               KOL-19588 hàng km số 2       gia_ban=15000     ##hàng hóa KM giảm giá
+    Tạo hóa đơn gộp KM hàng hóa mua hàng tặng hàng + KM hóa đơn giảm giá hàng     ${page_id_facebook}      ${social_id}     mobile19342order0011     4      mobile19313order002     1
+    ...     code195880011     1        CTKM 19342 MOBILE tặng hh theo nhóm     CTKM-19588 giảm giá hàng vnđ
+    Kiểm tra chi tiết hóa đơn vừa tạo                                                   ${ma_hoa_don}     "TotalPayment":275000
+
+[Hóa đơn] Tạo đơn hàng thỏa mãn KM hóa đơn (Giảm giá hóa đơn) và KM hóa đơn (giảm giá hàng) - áp dụng gộp KM
     [Documentation]
-    [Tags]     KOL-19591    smoke      api-mobile     pro     live     dev     facebook
-    Kiểm tra CTKM hóa đơn giảm giá hàng theo VNĐ khi tổng tiền hàng thỏa mãn điều kiện    CTKM-19588 giảm giá hàng vnđ     CTKM19588     230000    4000
-    Kiểm tra tồn tại CTKM giảm tiền theo số lượng mua                           KMHH KOL-18963 giảm vnđ theo sl mua       3      2000
-
-
+    [Tags]    KOL-19594    smoke      api-mobile     pro     live     dev     facebook     system
 kfkoroe
-#    ${i}    get product id     code1958700022
-#    log to console    ${i}
-    ${i}    get retailerid
+    ${i}    get product id     mobile19342order0011
     log to console    ${i}
+#    Lấy thông tin chương trình khuyến mại    KMHH KOL-18963 giảm vnđ theo sl mua
