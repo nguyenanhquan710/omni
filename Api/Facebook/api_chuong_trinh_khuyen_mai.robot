@@ -412,3 +412,47 @@ Tạo CTKM có giá bán khuyến mại theo giá lượng mua
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]      ${response}
+
+Tạo khuyến mại hóa đơn giảm giá hàng hóa theo phần trăm theo nhóm hàng hóa
+    [Tags]       Ví dụ: Tạo khuyến mại theo hóa đơn Hình thức giảm giá hàng    (CHÚ Ý: KM CHO HÀNG HÓA THƯỜNG - cho Tất cả các nhóm hàng)
+    ...     ex: Tổng tiền hàng > ${tong_tien_hd}=200,000 -> giảm giá ${phan_tram_giam_gia}=10% cho hàng hóa B
+    [Arguments]    ${campaign_name}     ${campaign_code}     ${tong_tien_hd}      ${phan_tram_giam_gia}
+    ${code}    generate random string         8    [LETTERS][NUMBERS]
+    ${campaign_code}    set variable if        '${campaign_code}'=='random'     ${code}     ${campaign_code}
+    ${retailer_id}    get retailerid
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=utf-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    accept=application/json, text/plain, */*
+    ${path}          catenate       /campaigns
+    #### pre body
+    ${start_date}    get time
+    ${end_date}     add time to date     ${start_date}     365days
+    ${ui_id}    generate random string     8     [LETTERS][NUMBERS]
+    # post request
+    ${body}    catenate     {"Campaign":{"Id":0,"Name":"${campaign_name}","IsActive":true,"ApplyMonths":"","ApplyDates":"","Weekday":"","Hour":"","IsGlobal":true,"ForAllUser":true,"ForAllCusGroup":true,"Type":0,"PromotionType":3,"SalePromotions":[{"Uuid":"${ui_id}","Type":0,"PromotionType":3,"InvoiceValue":${tong_tien_hd},"PrereqProductId":null,"PrereqCategoryId":null,"PrereqCategoryIds":null,"PrereqQuantity":null,"PrereqApplySameKind":false,"Discount":null,"DiscountRatio":null,"DiscountType":"%","ReceivedProductId":null,"ReceivedCategoryId":0,"ReceivedQuantity":1,"ProductDiscount":null,"ProductDiscountRatio":${phan_tram_giam_gia},"ProductDiscountType":"%","ReceivedVoucherCampaignIds":null,"RetailerId":${retailer_id},"GiftIsBuyProduct":false,"ReceivedHirenchyCategoryStr":"sản phẩm bất kỳ trong mọi nhóm hàng","ReceivedProductIds":null,"ReceivedCategoryIds":"0","ReceivedEntity":{"Type":4,"conditionUuid":"${ui_id}","CategoryIds":"0","HasVariants":false,"ProductIds":"","MasterProductIds":[],"ProductCodes":"","SubCategoryIds":[],"hasVariantsMasterProductIds":[],"Id":0,"Name":"Tất cả nhóm hàng","Uuid":"${ui_id}"},"ReceivedProductCodes":null}],"StartDate":"${start_date}","EndDate":"${end_date}","BirthdayTimeType":1,"LimitPromotionUsageType":1,"RetailerId":${retailer_id},"InvoiceValueType":1,"selectedBranch":[],"selectedBranchObj":[],"selectedUser":[],"selectedUserObj":[],"selectedCustomerGroup":[],"selectedCustomerGroupObj":[],"HasTransactions":false,"Code":"${campaign_code}","CampaignBranches":[],"CampaignUsers":[],"CampainCustomerGroups":[]}}
+    log    ${body}
+    Create Session    API     ${API_CAMPAIGN}     headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     post Request    API    ${path}    data=${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]      ${response}
+
+Tạo khuyến mại hóa đơn giảm giá hàng hóa theo VNĐ theo nhóm hàng hóa
+    [Tags]       Ví dụ: Tạo khuyến mại theo hóa đơn Hình thức giảm giá hàng    (CHÚ Ý: KM CHO HÀNG HÓA THƯỜNG - cho Tất cả các nhóm hàng)
+    ...     ex: Tổng tiền hàng > ${tong_tien_hd}=200,000 -> giảm giá ${tien_giam_gia}=10000 vnđ cho hàng hóa B
+    [Arguments]    ${campaign_name}     ${campaign_code}     ${tong_tien_hd}      ${tien_giam_gia}
+    ${code}    generate random string         8    [LETTERS][NUMBERS]
+    ${campaign_code}    set variable if        '${campaign_code}'=='random'     ${code}     ${campaign_code}
+    ${retailer_id}    get retailerid
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=utf-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    accept=application/json, text/plain, */*
+    ${path}          catenate       /campaigns
+    #### pre body
+    ${start_date}    get time
+    ${end_date}     add time to date     ${start_date}     365days
+    ${ui_id}    generate random string     8     [LETTERS][NUMBERS]
+    # post request
+    ${body}    catenate     {"Campaign":{"Id":0,"Name":"${campaign_name}","IsActive":true,"ApplyMonths":"","ApplyDates":"","Weekday":"","Hour":"","IsGlobal":true,"ForAllUser":true,"ForAllCusGroup":true,"Type":0,"PromotionType":3,"SalePromotions":[{"Uuid":"${ui_id}","Type":0,"PromotionType":3,"InvoiceValue":${tong_tien_hd},"PrereqProductId":null,"PrereqCategoryId":null,"PrereqCategoryIds":null,"PrereqQuantity":null,"PrereqApplySameKind":false,"Discount":null,"DiscountRatio":null,"DiscountType":"%","ReceivedProductId":null,"ReceivedCategoryId":0,"ReceivedQuantity":1,"ProductDiscount":${tien_giam_gia},"ProductDiscountRatio":null,"ProductDiscountType":"VND","ReceivedVoucherCampaignIds":null,"RetailerId":${retailer_id},"GiftIsBuyProduct":false,"ReceivedHirenchyCategoryStr":"sản phẩm bất kỳ trong mọi nhóm hàng","ReceivedProductIds":null,"ReceivedCategoryIds":"0","ReceivedEntity":{"Type":4,"conditionUuid":"${ui_id}","CategoryIds":"0","HasVariants":false,"ProductIds":"","MasterProductIds":[],"ProductCodes":"","SubCategoryIds":[],"hasVariantsMasterProductIds":[],"Id":0,"Name":"Tất cả nhóm hàng","Uuid":"${ui_id}"},"ReceivedProductCodes":null}],"StartDate":"${start_date}","EndDate":"${end_date}","BirthdayTimeType":1,"LimitPromotionUsageType":1,"RetailerId":${retailer_id},"InvoiceValueType":1,"selectedBranch":[],"selectedBranchObj":[],"selectedUser":[],"selectedUserObj":[],"selectedCustomerGroup":[],"selectedCustomerGroupObj":[],"HasTransactions":false,"Code":"${campaign_code}","CampaignBranches":[],"CampaignUsers":[],"CampainCustomerGroups":[]}}
+    log    ${body}
+    Create Session    API     ${API_CAMPAIGN}     headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     post Request    API    ${path}    data=${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]      ${response}
