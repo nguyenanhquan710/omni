@@ -56,8 +56,4 @@ ${social_id}                6119009664854672
 
 [Hóa đơn] Tạo đơn hàng thỏa mãn KM hóa đơn (Giảm giá hóa đơn) và KM hóa đơn (giảm giá hàng) - áp dụng gộp KM
     [Documentation]
-    [Tags]    KOL-19594    smoke      api-mobile     pro     live     dev     facebook     system
-kfkoroe
-    ${i}    get product id     mobile19342order0011
-    log to console    ${i}
-#    Lấy thông tin chương trình khuyến mại    KMHH KOL-18963 giảm vnđ theo sl mua
+#    [Tags]    KOL-19594    smoke      api-mobile     pro     live     dev     facebook     system
