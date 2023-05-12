@@ -412,3 +412,20 @@ Tạo CTKM có giá bán khuyến mại theo giá lượng mua
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]      ${response}
+
+Tạo CTKM mua hàng theo số lượng KM tặng thêm % tích điểm
+    [Arguments]     ${campaign_name}        ${so_luong_mua}      ${%_diem_tang_them}
+    ${retailer_id}    get retailerid
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=utf-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    ${path}          catenate       /campaigns
+    #### pre body
+    ${start_date}    get time
+    ${end_date}     add time to date     ${start_date}     360 days
+    ${uu_id}    generate random string     18     [NUMBERS]
+    ${body}    catenate    { "Campaign": { "Id": 0, "Name": "${campaign_name}", "IsActive": true, "ApplyMonths": "", "ApplyDates": "", "Weekday": "", "Hour": "", "IsGlobal": true, "ForAllUser": true, "ForAllCusGroup": true, "Type": 1, "PromotionType": 7, "SalePromotions": [ { "Uuid": "", "Type": 1, "PromotionType": 7, "InvoiceValue": 0, "PrereqProductId": null, "PrereqCategoryId": 0, "PrereqCategoryIds": "0", "PrereqQuantity": ${so_luong_mua}, "Discount": null, "DiscountRatio": null, "DiscountType": "%", "ReceivedProductId": null, "ReceivedCategoryId": null, "ReceivedQuantity": null, "ReceivedApplySameKind": false, "ProductDiscount": null, "ProductDiscountRatio": null, "ProductDiscountType": "%", "ReceivedVoucherCampaignIds": null, "RetailerId": ${retailer_id}, "PrereqHirenchyCategoryStr": "sản phẩm bất kỳ trong mọi nhóm hàng", "PrereqProductIds": null, "PrereqEntity": { "Type": 4, "conditionUuid": "", "CategoryIds": "0", "HasVariants": false, "ProductIds": "", "MasterProductIds": [], "ProductCodes": "", "SubCategoryIds": [], "hasVariantsMasterProductIds": [], "Id": 0, "Name": "Tất cả nhóm hàng", "Uuid": "" }, "PrereqProductCodes": null, "MasterProductIds": null, "CategoryIds": null, "GiftPointRatio": ${%_diem_tang_them} } ], "StartDate": "${start_date}", "EndDate": "${end_date}", "BirthdayTimeType": 1, "LimitPromotionUsageType": 1, "RetailerId": ${retailer_id}, "InvoiceValueType": 1, "selectedBranch": [], "selectedBranchObj": [], "selectedUser": [], "selectedUserObj": [], "selectedCustomerGroup": [], "selectedCustomerGroupObj": [], "HasTransactions": false, "CampaignBranches": [], "CampaignUsers": [], "CampainCustomerGroups": [] } }
+    log    ${body}
+    Create Session    API     ${API_CAMPAIGN}     headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     Post Request    API    ${path}     data=${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]      ${response}
