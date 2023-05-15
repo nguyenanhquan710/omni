@@ -1883,3 +1883,43 @@ Thay đổi config trong thiết lập cửa hàng
     Log    ${resp1.text}
     Should Be Equal As Strings    ${resp1.status_code}    200
     should contain      ${resp1.text}     Thành công
+
+Thiết lập tích điểm hóa đơn
+    [Documentation]
+    ...         ${HasProductPoint} = ${true}/${false} => bật/tắt thiết lập tích điểm hóa đơn
+    ...         ${HasRewardPoint}  = ${true}/${false} => bật/tắt thiết lập tích điểm hàng hóa
+    ...         ${RewardPoint_ForAllProduct}=${false}=>
+    ...         ${RewardPoint_ForDiscountProduct}=${false} => tắt thiết lập "không tích điểm cho sản phẩm giảm giá"
+    ...         ${RewardPoint_ForDiscountInvoice}=${false} => tắt thiết lập "không tích điểm cho hóa đơn giảm giá"
+    ...         ${RewardPoint_MoneyPerPoint} =    Tỷ lệ quy đổi điểm thưởng    (ví dụ 1000 VNĐ = 1 điểm thưởng)
+    ...         ${RewardPoint_ForInvoiceUsingVoucher}=${True} => bật thiết lập "không tích điểm cho hóa đơn thanh toán bằng voucher"
+    [Arguments]     ${HasProductPoint}     ${HasRewardPoint}     ${RewardPoint_ForAllProduct}=${false}      ${RewardPoint_MoneyPerPoint}=${1000}
+    ...         ${RewardPoint_ForDiscountInvoice}=${false}       ${RewardPoint_ForDiscountProduct}=${false}     ${RewardPoint_ForInvoiceUsingVoucher}=${True}   ${RewardPoint_Product_ForAllCustomer}=${True}
+    ${headers}   create dictionary
+    ...     Authorization=${bearertoken}
+    ...     Branchid=${BRANCH_ID}
+    ...     Retailer=${RETAILER_NAME}
+    ...     Accept=application/json, text/plain, */*
+    create session    API      ${API_REQUEST_URL}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=    get request     API     /api/setting/point    headers=${headers}
+    log     ${response.text}
+    ${response}    set variable    ${response}
+    ${json}=                evaluate        json.loads('''${response.text}''')    json
+    set to dictionary       ${json}     HasProductPoint              ${HasProductPoint}
+    set to dictionary       ${json}     HasRewardPoint               ${HasRewardPoint}
+    set to dictionary       ${json}     RewardPoint_ForAllProduct    ${RewardPoint_ForAllProduct}
+    set to dictionary       ${json}     RewardPoint_MoneyPerPoint    ${RewardPoint_MoneyPerPoint}
+    set to dictionary       ${json}     RewardPoint_ForDiscountInvoice     ${RewardPoint_ForDiscountInvoice}
+    set to dictionary       ${json}     RewardPoint_ForDiscountProduct     ${RewardPoint_ForDiscountProduct}
+    set to dictionary       ${json}     RewardPoint_ForInvoiceUsingVoucher  ${RewardPoint_ForInvoiceUsingVoucher}
+    set to dictionary       ${json}     RewardPoint_Product_ForAllCustomer  ${RewardPoint_Product_ForAllCustomer}
+    ${headers}   create dictionary
+    ...     Authorization=${bearertoken}
+    ...     branchid=${BRANCH_ID}
+    ...     retailer=${RETAILER_NAME}
+    ...     Content-Type=application/json     Accept=text/plain, */*
+    ${json}=      evaluate        json.dumps(${json})                 json
+    log     ${json}
+    create session    API1   ${API_REQUEST_URL}  verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=    post request     API1     /api/setting/point   data=${json}  headers=${headers}
+    Should Be Equal As Strings    ${response.status_code}    200
