@@ -55,6 +55,7 @@ ${tiktok_app_key}           4i6kpg
 ${tiktok_app_secret}        491abd465c7fcbd353af8e077a5810db764662fd
 ${tiktok_bearer_token}      ROW_g-hk6AAAAABStHkgIse9WUFEUs1cF4T71IXrTY11jqU1DifkfgxnG7miGrcnBacaY1n9gFWYVn7Ofde_f-kHJnPhLol5ushn
 ${tiktok_api_shop_id}       7494530586889194270
+${tiktok_host}              https://open-api.tiktokglobalshop.com
 
 #Api
 ${XTEAM_TOOL_URL}           https://xteam-internal-tools.kiotonline.com
@@ -73,11 +74,11 @@ ${PROMO_API}                https://kvpos.com:3209/api
 ${WARRANTY_API}             https://kvpos.com:53310/api
 ${TIMESHEET_API}            https://kvpos.com:55010
 ${API_REQUEST_URL}          https://api-man.kiotviet.vn/api
-${API_CAMPAIGN}             https://api-promotion1.kiotviet.vn/api
+${API_CAMPAIGN}             https://api-promotion2.kiotviet.vn/api
 
 ${fb_pos_bearertoken}       Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6IndYYSJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxMzEwOTgwLCJpYXQiOjE2Nzc2NTM3OTAsImV4cCI6MTY4MDA3Mjk5MCwicHJlZmVycmVkX3VzZXJuYW1lIjoiQWRtaW4iLCJyb2xlcyI6WyJVc2VyIl0sImt2dXNldGZhIjowLCJrdndhaXRvdHAiOjAsImt2c2VzIjoiZGZjMzhmMTMxZjI0NDljNWFjMmVhYjI0MGQwYWRkZjQiLCJrdnVpZCI6MTMxMDk4MCwia3Z1dHlwZSI6MCwia3Z1bGltaXQiOiJGYWxzZSIsImt2dWFkbWluIjoiVHJ1ZSIsImt2dWFjdCI6IlRydWUiLCJrdnVsaW1pdHRyYW5zIjoiRmFsc2UiLCJrdnVzaG93c3VtIjoiVHJ1ZSIsImt2YmlkIjoxMzA2MDAwLCJrdnJpbmRpZCI6OSwia3ZyY29kZSI6Inh0ZWFtdGVzdGF1dG8wMSIsImt2cmlkIjoxMTM5NTU1LCJrdnVyaWQiOjExMzk1NTUsImt2cmdpZCI6MzYsInBlcm1zIjoiIn0.T-HZxtUD3LihQhNMTE3uk9-amXUdFOZ95ZahFNQQY9Dqt5Jyj1JnXHMQB6c0irDqMmoCq9mOMUOwVsBy1IKOyseeR_ehIPZMK_vOl2-dm_-5lCKXphQY5TL-ph93vkYnm6DkLWeOPyFFvWeVnRIewIKRoubwifkXUZdFVd2QtYhu6zTxWlZgo5ObIfCIN0YJX7bcWYAJXI9x08l47LxcirMuV7Tf4V2gvugIi8DB2J2g4hGFPZqOv-kCF4XTDgGcCnB67lttmgrsjTySBZZN1M1NsueK42t5s6TVxKc9A1UYbCBxUGQdPS8bEkn3C60TTrtZP5WTNL5ssuBrEDvYzg
-${fb_extended_token}        EAAGINEDhQzIBALdqlUDcvb84e0HV8KsTwWN1hmwLwf1JDZC5BmZA9Ept8VZATQdmBu1nMF7PkT6CpKz2duZBVM3xxMZBZAmeNf7vKYRwPvjY0R7G4Xmhm6aZAhIv15HnVkowcV236n87qMxTAHhqZA98Npn9HiTh5YZBXttNzNiJE2KT4NGDfFZCjqwVrCSVoBCz5h7tkokSHL0CLTHeshltFZCzp8EnxN2fyCeK8hh0fKRbgZDZD
-${fb_pos_retailer_id}       500179295
+${fb_extended_token}        EAAGINEDhQzIBAPQZBEMgA8xZBuEMgMWFjkBI8O4T59pFZCPsIOnYm3wBPj5bpkFxLUIeS88iuGEylvwJr2BcD2G8ZCWZCBGjpLOEQ5K3AW8XVLubmqCaoTpD4ZC6arSrLmDgfsIZAEJlnJuZAhlreKYug7uFN6C9d20CFbxXpL18X4yajXHeGFB4cKe82ruVomlNB6lkkIOcYyvfqDX4CTjTIfSDHhBCPZBhqXcvkUlkmMAZDZD
+${fb_pos_retailer_id}       1139555
 ${fb_pos_api_endpoint}      https://fbc.kiotapi.com
 ${endpoint_kvpos_oders}     https://kol.kiotonline.com
 ${endpoint_messenger_fb}    https://graph.facebook.com
@@ -96,5 +97,4 @@ ${URL_register}             https://internal-api.citigo.com.vn
                     ...         EAAGINEDhQzIBACZB7njEWUA2bkc86XBZwR13pIC36BV2WFJ1lfHZCIgGTNJnTm5O9wnZCuUAIE5vtsq5iUkx7IjhZCrBxYZBdolXQ3BXCYQiOgNTeuyY42sbvl8VkOFeNi6rOTapvN6sCPuJzLmzl4rpCJxZCG2lKcd6kl1SRMdjuXc1FkSkjfd
 @{fanpage_id_fb_pos_list}           102336728901336            205023670352648     103499714808323         171891621602866     111037168466134
 @{fanpage_name_fb_pos_list}         U là trời.                 Tracy 90            Thời trang công sở      Page zozobin        Page này dùng để test thôi nhé
-${access_token_fb_thuy_minh}    EAAGINEDhQzIBALdqlUDcvb84e0HV8KsTwWN1hmwLwf1JDZC5BmZA9Ept8VZATQdmBu1nMF7PkT6CpKz2duZBVM3xxMZBZAmeNf7vKYRwPvjY0R7G4Xmhm6aZAhIv15HnVkowcV236n87qMxTAHhqZA98Npn9HiTh5YZBXttNzNiJE2KT4NGDfFZCjqwVrCSVoBCz5h7tkokSHL0CLTHeshltFZCzp8EnxN2fyCeK8hh0fKRbgZDZD
-${access_token_fb_thien_thien}  EAAGINEDhQzIBAN8lWqZBTmXiS9cTV3xOQGpcUTyxTawhMrK3jpOl9qyVBQ6cmDjB6NnhiQv46CMfBZAzBiKvbzWcalinJYTR8nWi82FO61vI3eRRiZB59UNiZBKCo3WZApcskm2Uo2vome5kVTh4SdRf00tp2ANGQbFdogXgeNbm7a2iVHW70SzLnCQvZBQTKNg0TfXayZB4ZBa94SE6fGmWMerCOAZCmYSY7AazZC1JEomQZDZD
+${access_token_fb_thuy_minh}    EAAGINEDhQzIBAPQZBEMgA8xZBuEMgMWFjkBI8O4T59pFZCPsIOnYm3wBPj5bpkFxLUIeS88iuGEylvwJr2BcD2G8ZCWZCBGjpLOEQ5K3AW8XVLubmqCaoTpD4ZC6arSrLmDgfsIZAEJlnJuZAhlreKYug7uFN6C9d20CFbxXpL18X4yajXHeGFB4cKe82ruVomlNB6lkkIOcYyvfqDX4CTjTIfSDHhBCPZBhqXcvkUlkmMAZDZD

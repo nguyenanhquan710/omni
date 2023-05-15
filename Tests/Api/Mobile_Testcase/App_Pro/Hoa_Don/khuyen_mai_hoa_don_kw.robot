@@ -6,6 +6,49 @@ Resource                ../../../../../Api/Mobile_Pro/khuyen_mai_hoa_don.robot
 
 *** Variables ***
 *** Keywords ***
+Tạo hóa đơn gộp KM hàng hóa mua hàng tặng hàng + KM hóa đơn giảm giá hàng
+    [Arguments]     ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}      ${ma_hh_km_1}     ${so_luong_km_1}
+    ...     ${ma_hh_km_2}     ${so_luong_km_2}       ${promotion_code_1}     ${promotion_code_2}
+    ${resp}    Tạo hóa đơn mobile áp dụng KM hàng hóa mua hàng tặng hàng + KM hóa đơn giảm giá hàng     ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}      ${ma_hh_km_1}     ${so_luong_km_1}
+    ...     ${ma_hh_km_2}     ${so_luong_km_2}       ${promotion_code_1}     ${promotion_code_2}
+    set test variable        ${ma_hoa_don}      ${resp.json()['Code']}
+
+Kiểm tra chương trình khuyến mại mua hàng tặng hàng theo nhóm hh
+    [Arguments]     ${campaign_name}      ${campaign_code}
+    ${resp}    Lấy thông tin chương trình khuyến mại                               ${campaign_code}
+    ${check}    run keyword and return status        should match regexp    ${resp.text}     "Id":\\d+
+    run keyword if     '${check}'=='False'    tạo chương trình khuyến mại theo hình thức mua hàng tặng hàng     ${campaign_name}    ${campaign_code}
+
+Tạo hóa đơn gộp CTKM hàng hóa VNĐ + KM hóa đơn giảm giá hàng VNĐ
+    [Arguments]    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}      ${ma_hh_km}     ${so_luong_km}     ${promotion_code_1}    ${promotion_code_2}
+    ${resp}    Tạo hóa đơn mobile áp dụng KM hàng hóa giảm giá theo số lượng mua + KM hóa đơn giảm giá hàng theo VNĐ
+    ...    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}      ${ma_hh_km}     ${so_luong_km}     ${promotion_code_1}    ${promotion_code_2}
+    set test variable        ${ma_hoa_don}      ${resp.json()['Code']}
+
+Tạo hóa đơn gộp CTKM hóa đơn giảm giá hàng theo VNĐ + %
+    [Arguments]    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}      ${ma_hh_km_1}     ${so_luong_km_1}
+    ...     ${ma_hh_km_2}     ${so_luong_km_2}       ${promotion_code_1}     ${promotion_code_2}
+    ${resp}    Tạo hóa đơn mobile áp dụng hai KM hóa đơn giảm giá hàng theo VNĐ + % khi tổng tiền thỏa mãn điều kiện    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}      ${ma_hh_km_1}     ${so_luong_km_1}
+    ...     ${ma_hh_km_2}     ${so_luong_km_2}       ${promotion_code_1}     ${promotion_code_2}
+    set test variable        ${ma_hoa_don}      ${resp.json()['Code']}
+
+Tạo hóa đơn có KM hóa đơn với hh thường giảm giá hàng theo % khi tiền hàng lớn hơn điều kiện
+    [Arguments]    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}      ${ma_hh_km_1}     ${so_luong_km_1}  ${promotion_code}
+    ${resp}    Tạo hóa đơn mobile áp dụng KM hóa đơn giảm giá hàng hóa khi tổng tiền hàng thỏa mãn điều kiện    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}      ${ma_hh_km_1}     ${so_luong_km_1}  ${promotion_code}
+    set test variable        ${ma_hoa_don}      ${resp.json()['Code']}
+
+Kiểm tra CTKM hóa đơn giảm giá hàng theo % khi tổng tiền hàng thỏa mãn điều kiện
+    [Arguments]     ${campaign_name}     ${campaign_code}     ${tong_tien_hd}      ${phan_tram_giam_gia}
+    ${resp}    Lấy thông tin chương trình khuyến mại                               ${campaign_code}
+    ${check}    run keyword and return status        should match regexp    ${resp.text}     "Id":\\d+
+    run keyword if     '${check}'=='False'    Tạo khuyến mại hóa đơn giảm giá hàng hóa theo phần trăm theo nhóm hàng hóa     ${campaign_name}     ${campaign_code}     ${tong_tien_hd}      ${phan_tram_giam_gia}
+
+Kiểm tra CTKM hóa đơn giảm giá hàng theo VNĐ khi tổng tiền hàng thỏa mãn điều kiện
+    [Arguments]     ${campaign_name}     ${campaign_code}     ${tong_tien_hd}      ${phan_tram_giam_gia}
+    ${resp}    Lấy thông tin chương trình khuyến mại                               ${campaign_code}
+    ${check}    run keyword and return status        should match regexp    ${resp.text}     "Id":\\d+
+    run keyword if     '${check}'=='False'    Tạo khuyến mại hóa đơn giảm giá hàng hóa theo VNĐ theo nhóm hàng hóa     ${campaign_name}     ${campaign_code}     ${tong_tien_hd}      ${phan_tram_giam_gia}
+
 Tạo hóa đơn áp dụng KM hàng hóa thường mua hàng giảm giá theo %
     [Arguments]    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}      ${ma_hh_km_1}     ${so_luong_km_1}  ${promotion_code}
     ${resp}    Tạo hóa đơn mobile áp dụng KM hàng hóa mua hàng giảm giá hàng theo %    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}      ${ma_hh_km_1}     ${so_luong_km_1}  ${promotion_code}
