@@ -225,7 +225,7 @@ Lấy giá của hàng hóa trên sàn tmdt lazada
     set test variable    ${gia_cu}     ${gia_cu}[0]
 
 Kiểm tra giá của hàng hóa không đồng bộ lên sàn lazada
-    sleep    60s
+    sleep    30s
     ${response}     Get item information via lazada api     ${parent_item_id}   ${item_id}
     log    ${response.json()}
     ${gia_lazada}      Get Value From Json          ${response.json()}     $..data..price

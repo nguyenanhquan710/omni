@@ -70,7 +70,6 @@ if($jobName -eq "AT-System-Test-Live"){
     ${verifyShopee} = "java -jar notification_tools.jar shopee"
     Write-Host $verifyShopee
     Invoke-Expression -Command $verifyShopee
-    Invoke-Expression -Command "pwd"
 }
 
 if($xray_importer -eq "true"){
