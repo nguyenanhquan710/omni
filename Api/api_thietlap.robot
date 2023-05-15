@@ -1885,7 +1885,7 @@ Thay đổi config trong thiết lập cửa hàng
     should contain      ${resp1.text}     Thành công
 
 Thiết lập tích điểm hóa đơn
-    [Documentation]    để dùng keyword này phải gọi keyword "Lấy thông tin thiết lập tích điểm" trước
+    [Documentation]
     ...         ${HasProductPoint} = ${true}/${false} => bật/tắt thiết lập tích điểm hóa đơn
     ...         ${HasRewardPoint}  = ${true}/${false} => bật/tắt thiết lập tích điểm hàng hóa
     ...         ${RewardPoint_ForAllProduct}=${false}=>

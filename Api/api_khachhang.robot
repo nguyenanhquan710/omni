@@ -1098,3 +1098,15 @@ Lấy thông tin khách hàng theo sđt
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]     ${response}
+
+Lấy thông tin lịch sử tích điểm của khách hàng
+    [Arguments]     ${page_id}      ${social_id}
+    ${resp1}    Lấy thông tin khách hàng FB theo SocialId     ${page_id}      ${social_id}
+    ${cust_id}   set variable     ${resp1.json()['Id']}
+    ${headers}=    Create Dictionary    Authorization=${bearertoken}    content-type=application/json    retailer=${RETAILER_NAME}    Accept=application/json
+    ${path}    set variable    /customers/7587717/point?format=json&GroupCode=true&%24inlinecount=allpages&%24top=10
+    Create session    ss1    ${API_REQUEST_URL}   timeout=${timeout}     max_retries=${max_retries}
+    ${response}    GET REQUEST    ss1    ${path}    headers=${headers}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]     ${response}
