@@ -55,5 +55,17 @@ ${social_id}                6119009664854672
     Kiểm tra chi tiết hóa đơn vừa tạo                                                   ${ma_hoa_don}     "TotalPayment":275000
 
 [Hóa đơn] Tạo đơn hàng thỏa mãn KM hóa đơn (Giảm giá hóa đơn) và KM hóa đơn (giảm giá hàng) - áp dụng gộp KM
+    [Documentation]    Tạo hóa đơn với hàng hóa A (tổng tiền hàng > 230k) giảm giá hóa đơn 5000
+    ...    chọn KM hóa đơn (giảm giá hàng) hàng hóa để chọn mua hàng giảm hàng với hh B (giảm giá 4000) -> Hoàn thành đơn
+    [Tags]    KOL-19594    smoke      api-mobile     pro     live     dev     facebook     system
+    Kiểm tra CTKM hóa đơn giảm giá hàng theo VNĐ khi tổng tiền hàng thỏa mãn điều kiện      CTKM-19588 giảm giá hàng vnđ     CTKM19588     230000    4000
+    Kiểm tra chương trình khuyến mại giảm giá VNĐ đã được tạo               Chương trình KM Mobile KOL-18985 001        KOL18985001         100000      5000
+    Kiểm tra hàng hóa KV đã được tạo                                        KOL18985001             hàng hóa test KOL18985001     #hàng hóa mua để được giảm giá hóa đơn
+    Kiểm tra hàng hóa KV đã được tạo                                        code195880011               KOL-19588 hàng km số 2       gia_ban=15000    # hàng hóa mua để được giảm giá hh
+    Tạo hóa đơn gộp KM hóa đơn giảm giá hóa đơn + giảm giá hàng theo VNĐ     ${page_id_facebook}      ${social_id}     KOL18985001     4
+    ...    code195880011    1     KOL18985001     CTKM19588
+    Kiểm tra chi tiết hóa đơn vừa tạo                                                   ${ma_hoa_don}     "TotalPayment":270000
+
+[Hóa đơn] Tạo đơn hàng thỏa mãn KM hóa đơn (Tặng hàng) và KM hóa đơn (giảm giá hàng) - áp dụng gộp KM
     [Documentation]
-#    [Tags]    KOL-19594    smoke      api-mobile     pro     live     dev     facebook     system
+    [Tags]     KOL-19595    smoke      api-mobile     pro     live     dev     facebook     system

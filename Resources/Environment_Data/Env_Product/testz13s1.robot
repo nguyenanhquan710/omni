@@ -79,6 +79,7 @@ ${fb_pos_retailer_id}       1139555
 ${fb_pos_api_endpoint}      https://fbc.kiotapi.com
 ${endpoint_kvpos_oders}     https://kol.kiotonline.com
 ${endpoint_messenger_fb}    https://graph.facebook.com
+${API_CAMPAIGN}             https://api-promotion2.kiotviet.vn/api
 
 #Mobile
 ${Retailer}                 xteamtestauto01
