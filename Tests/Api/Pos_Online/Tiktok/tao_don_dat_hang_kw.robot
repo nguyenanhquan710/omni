@@ -146,7 +146,7 @@ Tính số lượng hàng cần nhập theo số lượng khách đã đặt hà
 
 Kiểm tra đơn hàng không tồn tại trong danh sách đặt hàng
     [Arguments]     ${ma_dh_kv}
-    sleep  60s
+    sleep  30s
     ${response}    Tìm kiếm đơn hàng trong danh sách đặt hàng      ${ma_dh_kv}
     ${get_total_value}    Get Value From Json    ${response.json()}    $.Total
     should be equal as strings    ${get_total_value}[0]     0
