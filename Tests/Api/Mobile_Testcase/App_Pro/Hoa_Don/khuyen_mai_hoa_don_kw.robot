@@ -66,6 +66,13 @@ Kiểm tra CTKM mua hàng hóa giảm giá hàng thuộc nhóm hàng hóa theo %
     ${check}    run keyword and return status        should match regexp    ${resp.text}     "Id":\\d+
     run keyword if     '${check}'=='False'    Tạo chương trình khuyến mại cho hàng hóa theo hình thức mua hàng giảm giá hàng hóa theo nhóm %     ${campaign_name}     ${ten_nhom_hang}    ${phan_tram_gg}    ${campaign_code}
 
+Kiểm tra CTKM mua hàng theo số lượng KM tặng thêm % tích điểm
+    [Arguments]     ${campaign_name}        ${so_luong_mua}      ${%_diem_tang_them}
+    ${resp}    Lấy thông tin chương trình khuyến mại                               ${campaign_name}
+    ${check}    run keyword and return status        should match regexp    ${resp.text}     "Id":\\d+
+    run keyword if     '${check}'=='False'    Tạo CTKM mua hàng theo số lượng KM tặng thêm % tích điểm     ${campaign_name}        ${so_luong_mua}      ${%_diem_tang_them}
+
+
 Tạo hóa đơn áp dụng gộp 2 KM hàng hóa thường mua hàng giảm giá hàng khác theo VNĐ
     [Arguments]    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}      ${ma_hh_km_1}     ${so_luong_km_1}
     ...     ${ma_hh_km_2}     ${so_luong_km_2}       ${promotion_code_1}     ${promotion_code_2}
