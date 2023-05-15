@@ -69,3 +69,9 @@ ${social_id}                6119009664854672
 [Hóa đơn] Tạo đơn hàng thỏa mãn KM hóa đơn (Tặng hàng) và KM hóa đơn (giảm giá hàng) - áp dụng gộp KM
     [Documentation]
     [Tags]     KOL-19595    smoke      api-mobile     pro     live     dev     facebook     system
+    Kiểm tra chương trình khuyến mại hóa đơn tặng hàng đã được tạo                          CTKM19595 KM hóa đơn tặng hàng     CTKM19595      200000
+    Kiểm tra CTKM hóa đơn giảm giá hàng theo VNĐ khi tổng tiền hàng thỏa mãn điều kiện      CTKM-19588 giảm giá hàng vnđ     CTKM19588     230000    4000
+    Kiểm tra hàng hóa KV đã được tạo                                                        KOL19595hh19595     hh test gộp KM 19595     gia_ban=110000      #hàng hóa mua
+    Kiểm tra hàng hóa KV đã được tạo                                                        KOL19595hh00002    hh tặng cho 19595     gia_ban=6000      #hàng hóa mua
+    Kiểm tra hàng hóa KV đã được tạo                                                        code195880011               KOL-19588 hàng km số 2       gia_ban=15000    # hàng hóa đc tặng
+    Tạo hóa đơn gộp KM hóa đơn tặng hàng + KM hóa đơn giảm giá hàng

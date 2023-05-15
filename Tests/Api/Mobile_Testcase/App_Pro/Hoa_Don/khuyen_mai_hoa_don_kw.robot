@@ -12,6 +12,12 @@ Tạo hóa đơn gộp KM hóa đơn giảm giá hóa đơn + giảm giá hàng 
     ...    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}      ${ma_hh_km}     ${so_luong_km}     ${promotion_code_1}    ${promotion_code_2}
     set test variable        ${ma_hoa_don}      ${resp.json()['Code']}
 
+Tạo hóa đơn gộp KM hóa đơn tặng hàng + KM hóa đơn giảm giá hàng
+    [Arguments]     ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}      ${ma_hh_km}     ${so_luong_km}     ${promotion_code_1}    ${promotion_code_2}
+    ${resp}    Tạo hóa đơn mobile gộp KM hóa đơn tặng hàng + KM hóa đơn giảm giá hàng
+    ...    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}      ${ma_hh_km}     ${so_luong_km}     ${promotion_code_1}    ${promotion_code_2}
+    set test variable        ${ma_hoa_don}      ${resp.json()['Code']}
+
 Tạo hóa đơn gộp KM hàng hóa mua hàng tặng hàng + KM hóa đơn giảm giá hàng
     [Arguments]     ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}      ${ma_hh_km_1}     ${so_luong_km_1}
     ...     ${ma_hh_km_2}     ${so_luong_km_2}       ${promotion_code_1}     ${promotion_code_2}
@@ -54,6 +60,12 @@ Kiểm tra CTKM hóa đơn giảm giá hàng theo VNĐ khi tổng tiền hàng t
     ${resp}    Lấy thông tin chương trình khuyến mại                               ${campaign_code}
     ${check}    run keyword and return status        should match regexp    ${resp.text}     "Id":\\d+
     run keyword if     '${check}'=='False'    Tạo khuyến mại hóa đơn giảm giá hàng hóa theo VNĐ theo nhóm hàng hóa     ${campaign_name}     ${campaign_code}     ${tong_tien_hd}      ${phan_tram_giam_gia}
+
+Kiểm tra chương trình khuyến mại hóa đơn tặng hàng đã được tạo
+    [Arguments]    ${campaign_name}    ${campaign_code}    ${han_muc_hoa_don}
+    ${resp}    Lấy thông tin chương trình khuyến mại                               ${campaign_code}
+    ${check}    run keyword and return status        should match regexp    ${resp.text}     "Id":\\d+
+    run keyword if     '${check}'=='False'    Tạo chương trình khuyến mại hóa đơn tặng hàng    ${campaign_name}    ${campaign_code}    ${han_muc_hoa_don}
 
 Tạo hóa đơn áp dụng KM hàng hóa thường mua hàng giảm giá theo %
     [Arguments]    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}      ${ma_hh_km_1}     ${so_luong_km_1}  ${promotion_code}
