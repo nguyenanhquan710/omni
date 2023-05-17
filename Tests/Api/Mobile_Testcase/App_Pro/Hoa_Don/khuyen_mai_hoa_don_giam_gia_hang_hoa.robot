@@ -87,10 +87,18 @@ ${social_id}                6119009664854672
     Kiểm tra hàng hóa KV đã được tạo                                                        KOL19595hh19595     hh test gộp KM 19595     gia_ban=110000      #hàng hóa mua
     Kiểm tra hàng hóa KV đã được tạo                                                        KOL19595hh00002    hh tặng cho 19595     gia_ban=6000      #hàng hóa KM hàng hóa
     Kiểm tra hàng hóa KV đã được tạo                                                        code195880011               KOL-19588 hàng km số 2       gia_ban=15000    # hàng hóa KM hóa đơn
-    Tạo hóa đơn mobile gộp KM hàng hóa Mua hàng giảm giá hàng và KM hóa đơn giảm giá hàng       ${page_id_facebook}      ${social_id}    KOL19595hh19595     3
+    Tạo hóa đơn gộp KM hàng hóa Mua hàng giảm giá hàng và KM hóa đơn giảm giá hàng       ${page_id_facebook}      ${social_id}    KOL19595hh19595     3
     ...     KOL19595hh00002     1     code195880011     1      KOL193470000019347      CTKM19587
     Kiểm tra chi tiết hóa đơn vừa tạo                                                       ${ma_hoa_don}     "TotalPayment":347100
 
+############# Tạo hóa đơn - KMHĐ - tặng hàng ##########
+
 [Hóa đơn] Tạo hóa đơn với hàng hóa có nhiều dòng có tổng tiền hàng thỏa mãn CTKM
-    [Documentation]
-    [Tags]    KOL-19592    smoke      api-mobile     pro     live     dev     facebook     system
+    [Tags]    KOL-19623    smoke      api-mobile     pro     live     dev     facebook     system
+    Kiểm tra chương trình khuyến mại hóa đơn tặng hàng đã được tạo                          CTKM19623 KM hóa đơn tặng nhiều hàng     CTKM19623      200000     so_luong_hang_tang=2
+    Kiểm tra hàng hóa KV đã được tạo                                                        KOL19623hh19623     hh test KM tặng hàng 111     gia_ban=240000
+    Kiểm tra hàng hóa KV đã được tạo                                                        KOL19595hh00002    hh tặng cho 19595     gia_ban=6000      #hàng hóa tặng 1
+    Kiểm tra hàng hóa KV đã được tạo                                                        code195880011               KOL-19588 hàng km số 2       gia_ban=15000    # hàng hóa tặng số 2
+    Tạo hóa đơn áp dụng KM hóa đơn tặng nhiều hàng                                          ${page_id_facebook}      ${social_id}     KOL19623hh19623    2
+    ...     KOL19595hh00002     1     code195880011     1     CTKM19623
+    Kiểm tra chi tiết hóa đơn vừa tạo                                                       ${ma_hoa_don}     "TotalPayment":480000

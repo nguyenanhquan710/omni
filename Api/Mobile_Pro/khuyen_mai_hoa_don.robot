@@ -983,3 +983,52 @@ Tạo hóa đơn mobile gộp KM hàng hóa Mua hàng giảm giá hàng và KM h
     Should Be Equal As Strings    ${resp.status_code}    200
     log to console     ${resp.json()['Code']}
     [Return]     ${resp}
+
+Tạo hóa đơn mobile áp dụng KM hóa đơn tặng hai hàng hóa
+    [Documentation]    Exaple: Tạo hóa đơn với hàng hóa A (tổng tiền hàng thỏa mãn đk khuyến mại) giảm giá hàng sẽ được tặng kèm 2 hàng hóa
+    [Arguments]      ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}      ${ma_hh_km_1}     ${so_luong_km_1}
+    ...     ${ma_hh_km_2}     ${so_luong_km_2}      ${promotion_code}
+    ${retailer_id}    get retailerid
+    ${sale_ch_id}     Get Sale Channel Id    Facebook
+    # tt khách hàng
+    ${resp1}    Lấy thông tin khách hàng FB theo SocialId     ${page_id}      ${social_id}
+    ${cust_id}   set variable     ${resp1.json()['Id']}
+    ${cust_name}   set variable     ${resp1.json()['Name']}
+    ${ui_id}    generate random string     12    [NUMBERS]
+    # tt người dùng
+    ${sold_id}    get user id
+    #### data hàng hóa mua
+    ${sp1_inf}          Lấy thông tin hàng hóa KV     ${ma_hh_mua}
+    ${ten_hh_mua}       set variable     ${sp1_inf['Data'][0]['FullName']}
+    ${hh_mua_id}        set variable     ${sp1_inf['Data'][0]['Id']}
+    ${gia_hh_mua}       set variable     ${sp1_inf['Data'][0]['BasePrice']}
+    #### hàng tặng 1
+    ${sp1_inf}          Lấy thông tin hàng hóa KV     ${ma_hh_km_1}
+    ${ten_hh_km_1}       set variable     ${sp1_inf['Data'][0]['FullName']}
+    ${hh_km_1_id}        set variable     ${sp1_inf['Data'][0]['Id']}
+    ${gia_hh_km_1}       set variable     ${sp1_inf['Data'][0]['BasePrice']}
+    #### HÀNG tặng 2
+    ${sp1_inf}          Lấy thông tin hàng hóa KV     ${ma_hh_km_2}
+    ${ten_hh_km_2}       set variable     ${sp1_inf['Data'][0]['FullName']}
+    ${hh_km_2_id}        set variable     ${sp1_inf['Data'][0]['Id']}
+    ${gia_hh_km_2}       set variable     ${sp1_inf['Data'][0]['BasePrice']}
+    # Lấy thông tin khuyến mại trong mã KM tặng 2 hàng hóa
+    ${resp3}    Lấy thông tin chương trình khuyến mại    ${promotion_code}
+    ${promotion_name_1}     set variable     ${resp3.json()['Data'][0]['Name']}
+    ${promotion_id_1}     set variable     ${resp3.json()['Data'][0]['Id']}
+    ${sale_id_1}    set variable    ${resp3.json()['Data'][0]['SalePromotions'][0]['Id']}
+    ${invoice_value}    set variable    ${resp3.json()['Data'][0]['SalePromotions'][0]['InvoiceValue']}
+    ${invoice_value_1}     Convert To Integer      ${invoice_value}
+    ###
+    #Tính tiền
+    ${tien_hang}    evaluate     (${so_luong_hh}*${gia_hh_mua})
+    ###
+    ${headers}    Create Dictionary     Authorization=${bearertoken}       Content-type=application/json   Retailer=${RETAILER_NAME}     App=iOS-fbpos-1.58.0
+    ${data}     catenate     {"Invoice":{"UsingCod":1,"InvoiceDetails":[{"Discount":0,"Quantity":${so_luong_hh},"OrderDetailId":0,"IsBatchExpireControl":false,"IsMaster":true,"ProductId":${hh_mua_id},"Price":${gia_hh_mua},"ProductCode":"${ma_hh_mua}","Uuid":"37${ui_id}4f"},{"Discount":${gia_hh_km_1},"Quantity":${so_luong_km_1},"IsMaster":true,"Uuid":"ce${ui_id}264a","OrderDetailId":0,"ProductCode":"${ma_hh_km_1}","Price":${gia_hh_km_1},"SalePromotionId":${promotion_id_1},"ProductId":${hh_km_1_id},"IsBatchExpireControl":false},{"Quantity":${so_luong_km_2},"SalePromotionId":${promotion_id_1},"OrderDetailId":0,"Uuid":"a${ui_id}ac","ProductId":${hh_km_2_id},"ProductCode":"${ma_hh_km_2}","Price":${gia_hh_km_2},"IsBatchExpireControl":false,"Discount":${gia_hh_km_2},"IsMaster":true}],"Payments":[{"Id":-1,"Amount":${tien_hang},"Method":"Transfer"}],"CustomerId":${cust_id},"SaleChannelId":${sale_ch_id},"Total":${tien_hang},"InvoicePromotions":[{"PromotionInfo":"${promotion_name_1}: Tổng tiền hàng từ ${invoice_value_1} tặng ${so_luong_km_1} ${ten_hh_km_1}, ${so_luong_km_2} ${ten_hh_km_2} cho hoá đơn","SalePromotionId":${sale_id_1},"PromotionApplicationType":"","RelatedCategoryIds":"","RelatedProductQty":0,"InvoiceValue":0,"ProductId":0,"PromotionId":${promotion_id_1},"DiscountRatio":0,"AttachedProducts":[],"PrintPromotionInfo":"Tổng tiền hàng từ ${invoice_value_1} tặng ${so_luong_km_1} ${ten_hh_km_1}, ${so_luong_km_2} ${ten_hh_km_2} cho hoá đơn","InvoiceId":0,"Type":2,"ProductPrice":0,"RelatedProductId":-1,"ProductQty":2,"TargetProductId":0,"TargetType":0,"Discount":0}],"BranchId":${BRANCH_ID},"SoldById":${sold_id},"DeliveryDetail":{"Price":0,"Receiver":"${cust_name}","Weight":500,"UseDefaultPartner":false,"OrderService":"","SenderMobile":"","Type":0,"Status":1,"Length":1,"SenderWardId":0,"Width":1,"Height":1,"Address":"","TotalPrice":${tien_hang},"SenderAddress":"1","Products":"[{\\"name\\":\\"${ten_hh_mua}\\",\\"quantity\\":${so_luong_hh}},{\\"name\\":\\"${ten_hh_km_1}\\",\\"quantity\\":${so_luong_km_1}},{\\"name\\":\\"${ten_hh_km_2}\\",\\"quantity\\":${so_luong_km_2}}]","UsingPriceCod":1,"SenderLocationId":0},"Discount":0,"FromFbPos":true,"TotalPaymentInvoice":${tien_hang},"PriceBookId":0,"Uuid":"85${ui_id}65c","TotalInvoice":${tien_hang},"PaymingAmount":${tien_hang}}}
+    Log    ${data}
+    Create Session    lolo1    ${API_URL_MOBILE}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${resp}=    Post Request     lolo1    /invoices?v=1&widgetVersion=v3   data=${data}  headers=${headers}
+    Log    ${resp.text}
+    Should Be Equal As Strings    ${resp.status_code}    200
+    log to console     ${resp.json()['Code']}
+    [Return]     ${resp}
