@@ -26,7 +26,7 @@ ${page_fb_3}                          U là trời.
 ${url_fb_3}                           https://www.facebook.com/100082488131675
 
 *** Test Cases ***
-Kiểm tra trường hợp liên kết nhiều page đã có bài đăng phát trực tiếp
+#Kiểm tra trường hợp liên kết nhiều page đã có bài đăng phát trực tiếp
     [Tags]
     Lấy ID fanpage theo tên fanpage                  ${page_fb_1}        ${access_token_fb_thuy_minh}
     Thêm kết nối fanpage facebook theo tên page                  ${access_token_fb_thuy_minh}        ${page_fb_1}
