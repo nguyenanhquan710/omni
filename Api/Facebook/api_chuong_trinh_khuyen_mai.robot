@@ -12,6 +12,24 @@ Resource          ../api_nhanvien.robot
 Resource          ../../Api/Mobile/api_facebook_pos_quan_ly_fanpage.robot
 *** Variables ***
 *** Keywords ***
+Tạo chương trình khuyến mại hóa đơn tặng hàng
+    [Documentation]    KM này áp dụng tặng hàng cho Tất cả hh thuộc tất cả nhóm hàng
+    [Arguments]     ${campaign_name}    ${campaign_code}    ${han_muc_hoa_don}
+    ${retailer_id}    get retailerid
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=utf-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}
+    ${path}          catenate       /campaigns
+    ### pre body
+    ${start_date}    get time
+    ${end_date}     add time to date     ${start_date}     360 days
+    ${uu_id}    generate random string     18     [NUMBERS]
+    ${body}    catenate    {"Campaign":{"Id":0,"Name":"${campaign_name}","IsActive":true,"ApplyMonths":"","ApplyDates":"","Weekday":"","Hour":"","IsGlobal":true,"ForAllUser":true,"ForAllCusGroup":true,"Type":0,"PromotionType":2,"SalePromotions":[{"Uuid":"${uu_id}","Type":0,"PromotionType":2,"InvoiceValue":${han_muc_hoa_don},"PrereqProductId":null,"PrereqCategoryId":null,"PrereqCategoryIds":null,"PrereqQuantity":null,"PrereqApplySameKind":false,"Discount":null,"DiscountRatio":null,"DiscountType":"%","ReceivedProductId":null,"ReceivedCategoryId":0,"ReceivedQuantity":1,"ProductDiscount":null,"ProductDiscountRatio":null,"ProductDiscountType":"%","ReceivedVoucherCampaignIds":null,"RetailerId":${retailer_id},"GiftIsBuyProduct":false,"ReceivedHirenchyCategoryStr":"sản phẩm bất kỳ trong mọi nhóm hàng","ReceivedProductIds":null,"ReceivedCategoryIds":"0","ReceivedEntity":{"Type":4,"conditionUuid":"${uu_id}","CategoryIds":"0","HasVariants":false,"ProductIds":"","MasterProductIds":[],"ProductCodes":"","SubCategoryIds":[],"hasVariantsMasterProductIds":[],"Id":0,"Name":"Tất cả nhóm hàng","Uuid":"${uu_id}"},"ReceivedProductCodes":null}],"StartDate":"${start_date}","EndDate":"${end_date}","BirthdayTimeType":1,"LimitPromotionUsageType":1,"RetailerId":${retailer_id},"InvoiceValueType":1,"selectedBranch":[],"selectedBranchObj":[],"selectedUser":[],"selectedUserObj":[],"selectedCustomerGroup":[],"selectedCustomerGroupObj":[],"Code":"${campaign_code}","HasTransactions":false,"CampaignBranches":[],"CampaignUsers":[],"CampainCustomerGroups":[]}}
+    log    ${body}
+    Create Session    API     ${API_CAMPAIGN}     headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     Post Request    API    ${path}     data=${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]      ${response}
+
 Tạo chương trình khuyến mại hàng hóa mobile mua hàng tặng hàng
     [Documentation]    ${is_fixed_quantity}=false Hàng giảm giá không nhân theo SL mua.     ${is_fixed_quantity}=true   Hàng giảm giá nhân theo SL mua.
     ...      Ví dụ: Mua 2 áo phông nữ được giảm giá cho 1 đôi tất  - Không nhân theo số lượng mua: nếu mua 4 áo phông vẫn giảm giá 1 đôi tất
