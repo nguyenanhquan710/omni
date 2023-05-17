@@ -15,7 +15,9 @@ Resource          ../../Api/Mobile/api_facebook_pos_quan_ly_fanpage.robot
 Tạo sự kiên phát trực tiếp
     [Documentation]    @{list_cu_phap} quy tắc đặt hàng nhập cú pháp chốt đơn bao gồm 1,2 hoặc cả 3 keyword sau : "từ khóa", "số lượng", "số điện thoại"
     ...    các toggle true/false trong Arguments khi dùng keyword này nếu thay đổi giá trị mặc định cần viết hẳn ra theo dạng auto_printing=true để không vào @{list_cu_phap}
-    [Arguments]    ${ten_su_kien}    ${ten_page_fb}    ${access_token_user_fb}    @{list_cu_phap}    ${auto_printing}=true   ${auto_creating_order}=true   ${tu_dong_them_kh}=true   ${WarningOutOfQuantity}=false    ${warning_out_of_quantity}=false
+    [Arguments]    ${ten_page_fb}    ${access_token_user_fb}    @{list_cu_phap}     ${ten_su_kien}=random        ${auto_printing}=true   ${auto_creating_order}=true   ${tu_dong_them_kh}=true   ${warning_out_of_quantity}=false
+    ${random}     generate random string     6     0123456789
+    ${ten_su_kien}     set variable if        '${ten_su_kien}'=='random'     LIVE ${random}     ${ten_su_kien}
     ${length}    get length    ${list_cu_phap}
     ${fields}    create list
     FOR    ${i}    IN RANGE    ${length}
