@@ -1538,7 +1538,7 @@ Bật/Tắt tự động sao chép hàng hóa khi có hàng hóa mới tạo tr�
     ${san_tmdt}    convert to title case    ${san_tmdt}
     ${new_json}    create dictionary
     ...     ${san_tmdt}App=${json}
-    ...     IsSyncPrice=${isSyncOnHand}
+    ...     IsSyncPrice=${isSyncPrice}
     ...     IsSyncOnHand=${True}
     ...     IsSyncOrder=${isSyncOrder}
     ...     AuthId=${auth_id}
@@ -1570,7 +1570,7 @@ Bật đồng bộ tồn
     ${san_tmdt}    convert to title case    ${san_tmdt}
     ${new_json}    create dictionary
     ...     ${san_tmdt}App=${json}
-    ...     IsSyncPrice=${isSyncOnHand}
+    ...     IsSyncPrice=${isSyncPrice}
     ...     IsSyncOnHand=${True}
     ...     IsSyncOrder=${isSyncOrder}
     ...     AuthId=${auth_id}
@@ -1597,7 +1597,7 @@ Tắt đồng bộ tồn
     ${san_tmdt}    convert to title case    ${san_tmdt}
     ${new_json}    create dictionary
     ...     ${san_tmdt}App=${json}
-    ...     IsSyncPrice=${isSyncOnHand}
+    ...     IsSyncPrice=${isSyncPrice}
     ...     IsSyncOnHand=${False}
     ...     IsSyncOrder=${isSyncOrder}
     ...     AuthId=${auth_id}
@@ -1659,7 +1659,7 @@ Bật/Tắt xác nhận vận đơn chuyển hoàn
     ${san_tmdt}    convert to title case    ${san_tmdt}
     ${new_json}    create dictionary
     ...     ${san_tmdt}App=${json}
-    ...     IsSyncPrice=${isSyncOnHand}
+    ...     IsSyncPrice=${isSyncPrice}
     ...     IsSyncOnHand=${True}
     ...     IsSyncOrder=${isSyncOrder}
     ...     AuthId=${auth_id}
@@ -1685,7 +1685,7 @@ Tùy chỉnh đồng bộ mapping hàng hóa
     ${san_tmdt}    convert to title case    ${san_tmdt}
     ${new_json}    create dictionary
     ...     ${san_tmdt}App=${json}
-    ...     IsSyncPrice=${isSyncOnHand}
+    ...     IsSyncPrice=${isSyncPrice}
     ...     IsSyncOnHand=${isSyncOnHand}
     ...     IsSyncOrder=${isSyncOrder}
     ...     AuthId=${auth_id}
@@ -1711,7 +1711,7 @@ Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi
     ${san_tmdt}    convert to title case    ${san_tmdt}
     ${new_json}    create dictionary
     ...     ${san_tmdt}App=${json}
-    ...     IsSyncPrice=${isSyncOnHand}
+    ...     IsSyncPrice=${isSyncPrice}
     ...     IsSyncOnHand=${isSyncOnHand}
     ...     IsSyncOrder=${isSyncOrder}
     ...     AuthId=${auth_id}

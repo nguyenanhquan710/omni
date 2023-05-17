@@ -457,6 +457,38 @@ Thêm kết nối gian hàng tmdt
     click element                           //ul[@aria-hidden='false']/li[text()='${chi_nhanh}']
     Lưu cấu hình đồng bộ đơn hàng tạo kể từ hôm nay
 
+Liên kết tài khoản shopee
+    go to    ${web_url}/posonline/#/setting/connection/list
+    run keyword and ignore error    wait element and click    ${button_dong_qc}
+    ${count}        get element count      //td[preceding-sibling::td/div[text()='${shopee_shop}']]//div/span[@title='Xóa liên kết']
+    run keyword if    ${count}>0    run keywords
+    ...     click element    //td[preceding-sibling::td/div[text()='${shopee_shop}']]//div/span[@title='Xóa liên kết']
+    ...     AND
+    ...     wait element and click    ${button_xac_nhan}
+    wait element and click    ${button_thêm_gian_hang}
+    wait element and click    ${button_dang_nhap}
+    Đăng nhập tài khoản trên shopee
+    wait until element is visible    ${popup_them_moi_ket_noi_thanh_cong}      20s
+    go to    ${web_url}/posonline/#/setting/connection/list
+    wait element and click    //td[preceding-sibling::td/div[text()='${shopee_shop}']]//span[@title='Thiết lập tính năng']
+    wait element and click    ${option_dong_bo_don_hang}
+    wait element and click    ${button_luu_cau_hinh_thiet_lap}
+    wait until element is visible    ${popup_luu_thiet_lap_thanh_cong}    20s
+    run keyword and ignore error    wait until element is not visible    ${popup_luu_thiet_lap_thanh_cong}    20s
+
+Đăng nhập tài khoản trên shopee
+    [Arguments]    ${user}=0374656378      ${password}=KiotViet@2021
+    sleep   10s
+    @{windows}                              get window handles
+    switch window                           ${windows}[1]
+    wait element and click                  ${button_chon_dang_nhap_tk_shopee}
+    wait element and click                  ${option_chon_viet_nam}
+    input text                              ${input_tai_khoan_shopee}       ${user}
+    input text                              ${input_mat_khau_shopee}        ${password}
+    click element using js                  ${button_login_shopee}
+    wait element and click                  ${button_confirm_login_shopee}
+    switch window                           ${windows}[0]
+
 *** Variables ***
 ${button_dong_y}                                        //button[@class="btn-confirm btn btn-success" and text()='Đồng ý']
 ${popup_confirm_msg}                                    //p[@class="confirm-message"]
@@ -529,3 +561,11 @@ ${button_login_shopee}                                  //button[span[text()='Lo
 ${button_confirm_login_shopee}                          //button[span/span[text()='Confirm Authorization']]
 ${button_chon_chi_nhanh}                                //span[contains(text(),'Chọn chi nhánh')]
 ${url_thiet_lap_cua_hang}                               ${web_url}PosParameter#tab-product
+${button_dong_qc}                                       //a[normalize-space()='Đóng']
+${button_xac_nhan}                                      //button[normalize-space()='Xác nhận']
+${button_thêm_gian_hang}                                //kv-ol-shopee-list//button[normalize-space()='Thêm gian hàng']
+${button_dang_nhap}                                     //button[text()='Đăng nhập']
+${popup_them_moi_ket_noi_thanh_cong}                    //div[text()=' Thêm mới kết nối thành công ']
+${option_dong_bo_don_hang}                              //span[preceding-sibling::div/h3[text()='Đồng bộ đơn hàng']]
+${button_luu_cau_hinh_thiet_lap}                        //a[normalize-space()='Lưu']
+${popup_luu_thiet_lap_thanh_cong}                       //div[@aria-label='Thông tin kết nối được cập nhật thành công']
