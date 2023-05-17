@@ -1,6 +1,6 @@
 *** Variables ***
 ${browser}                  headlesschrome
-${web_url}                  https://annt22.kiotonline.shop:9921/man/#
+${web_url}                  https://annt22.kiotonline.shop:9921
 ${retry}                    8
 ${retry_interval}           20s
 ${timeout}                  30
@@ -77,7 +77,7 @@ ${XTEAM_TOOL_URL}           https://kol-xteam-internal-tools-dev.kiotonline.shop
 ${API_URL}                  https://api-dev.kiotonline.shop/api
 ${WARRENTY_API_URL}         https://kv-warranty-api-dev.kiotonline.shop
 ${CHANNEL_API}              https://omni-channel-api-dev.kiotonline.shop
-${CHANNEL_API_V2}           https://omni-channel-api-dev.kiotonline.shop
+${CHANNEL_API_V2}           https://omni-api-v2-dev.kiotonline.shop
 ${BRANCH_ID}                9
 ${LATESTBRANCH}             LatestBranch_384313_140323
 ${URL}                      https://api-dev.kiotonline.shop
