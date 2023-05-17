@@ -235,7 +235,7 @@ Lấy giá của hàng hóa trên sàn tmdt
     set test variable    ${gia_cu}     ${response.json()['result']['price']}
 
 Kiểm tra giá của hàng hóa không đồng bộ lên sàn
-    sleep    60s
+    sleep    30s
     ${response}     Get item information via sendo api     ${id_hang_hoa}
     should be equal      ${gia_cu}     ${response.json()['result']['price']}
 
