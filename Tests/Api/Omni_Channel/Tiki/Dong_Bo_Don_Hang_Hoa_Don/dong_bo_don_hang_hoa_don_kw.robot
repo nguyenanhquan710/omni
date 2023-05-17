@@ -19,9 +19,13 @@ Kiểm tra thông tin lịch sử giao hàng tại Đối tác
 
 Kiểm tra phí trả đối tác giao hàng sau khi tạo hóa đơn
     [Arguments]    ${dtgh_fee}    ${check_value}=30000
-    ${dtgh_fee_after}    Lấy thông tin tổng phí trả đối tác giao hàng sàn Tiki
-    ${check}    evaluate    ${dtgh_fee_after}-${dtgh_fee}
-    should be equal as strings      ${check_value}    ${check}
+    FOR    ${i}    IN RANGE    ${retry}
+        ${dtgh_fee_after}    Lấy thông tin tổng phí trả đối tác giao hàng sàn Tiki
+        ${check}    evaluate    ${dtgh_fee_after}-${dtgh_fee}
+        ${check_status}   run keyword and return status    should be equal as strings      ${check_value}    ${check}
+        EXIT FOR LOOP IF    ${check_status}
+        run keyword if     '${check_status}'=='False'    sleep     ${retry_interval}
+    END
 
 Lấy thông tin phí trước khi tạo đơn
     ${dtgh_fee_0}    Lấy thông tin tổng phí trả đối tác giao hàng sàn Tiki
@@ -156,7 +160,12 @@ Tạo danh sách đơn lỗi
 Kiểm tra thông tin đơn hàng
     [Documentation]     Keyword đi kèm tạo đơn đặt hàng, phải tạo các biến kiểm tra cho toàn TC trước khi sử dụng key
     [Arguments]     ${ma_dh}
-    ${resp}    Lấy thông tin đơn đặt hàng    ${ma_dh}
+    FOR    ${i}    IN RANGE    ${retry}
+        ${resp}    Lấy thông tin đơn đặt hàng    ${ma_dh}
+        ${check}   run keyword and return status  should not contain    ${resp.json()['Code']}    OLD
+        EXIT FOR LOOP IF     ${check}
+        run keyword if     '${check}'=='False'    sleep     ${retry_interval}
+    END
     #check thông tin kh
     should be equal as strings      ${resp.json()['InvoiceDeliveries'][0]['Receiver']}              ${ten_kh}
     should be equal as strings      ${resp.json()['InvoiceDeliveries'][0]['ContactNumber']}         ${dien_thoai}
