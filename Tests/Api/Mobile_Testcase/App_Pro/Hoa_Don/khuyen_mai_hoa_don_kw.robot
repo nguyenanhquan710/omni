@@ -13,9 +13,10 @@ Tạo hóa đơn gộp KM hóa đơn giảm giá hóa đơn + giảm giá hàng 
     set test variable        ${ma_hoa_don}      ${resp.json()['Code']}
 
 Tạo hóa đơn gộp KM hóa đơn tặng hàng + KM hóa đơn giảm giá hàng
-    [Arguments]     ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}      ${ma_hh_km}     ${so_luong_km}     ${promotion_code_1}    ${promotion_code_2}
-    ${resp}    Tạo hóa đơn mobile gộp KM hóa đơn tặng hàng + KM hóa đơn giảm giá hàng
-    ...    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}      ${ma_hh_km}     ${so_luong_km}     ${promotion_code_1}    ${promotion_code_2}
+    [Arguments]     ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}      ${ma_hh_km_1}     ${so_luong_km_1}
+    ...     ${ma_hh_km_2}     ${so_luong_km_2}       ${promotion_code_1}     ${promotion_code_2}
+    ${resp}    Tạo hóa đơn mobile gộp KM hóa đơn tặng hàng + KM hóa đơn giảm giá hàng     ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}      ${ma_hh_km_1}     ${so_luong_km_1}
+    ...     ${ma_hh_km_2}     ${so_luong_km_2}       ${promotion_code_1}     ${promotion_code_2}
     set test variable        ${ma_hoa_don}      ${resp.json()['Code']}
 
 Tạo hóa đơn gộp KM hàng hóa mua hàng tặng hàng + KM hóa đơn giảm giá hàng
@@ -89,7 +90,6 @@ Kiểm tra CTKM mua hàng theo số lượng KM tặng thêm % tích điểm
     ${resp}    Lấy thông tin chương trình khuyến mại                               ${campaign_name}
     ${check}    run keyword and return status        should match regexp    ${resp.text}     "Id":\\d+
     run keyword if     '${check}'=='False'    Tạo CTKM mua hàng theo số lượng KM tặng thêm % tích điểm     ${campaign_name}        ${so_luong_mua}      ${%_diem_tang_them}
-
 
 Tạo hóa đơn áp dụng gộp 2 KM hàng hóa thường mua hàng giảm giá hàng khác theo VNĐ
     [Arguments]    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}      ${ma_hh_km_1}     ${so_luong_km_1}

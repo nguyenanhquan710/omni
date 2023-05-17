@@ -47,12 +47,13 @@ ${sendo_auth_id}            923
 ${sendo_api_shop_id}        852139
 
 #Tiktok Shop
-${tiktok_shop}              TestBigSeller02
+${tiktok_shop}              SANDBOX_7135792405617772294
 ${tiktok_auth_id}           831
 ${tiktok_app_key}           4sse9g
 ${tiktok_app_secret}        cc8a4ed452ef113fb03955106e90990bd9c22247
 ${tiktok_bearer_token}      ROW_5zLfPAAAAAD-FkkvC3Jr9hXMshgcbe_I-IRAl5Ycw6BH-rFKn_dTHWGPWi6iIVRHI08SzD_PwbRrLdk8LAvgE1CaBBCWWMiH5zKCrxzbm2RLbLCfc-bOWA
-${tiktok_api_shop_id}       7494530586889194270
+${tiktok_api_shop_id}       7494733401674254577
+${tiktok_host}              https://open-api-sandbox.tiktokglobalshop.com/
 
 #Tool
 ${endpoint_shopee_tool}         https://shopee-tool-dev.kiotonline.shop
@@ -63,6 +64,7 @@ ${endpoint_sendo_tool}          https://sendo-tool-dev.kiotonline.shop
 ${endpoint_tiktok_tool}         https://tiktok-tool-dev.kiotonline.shop
 ${endpoint_lazada_pos_tool}     https://lazada-tool-dev.kiotonline.shop
 ${endpoint_tiki_pos_tool}       https://tiki-tool-dev.kiotonline.shop
+${endpoint_notifiation}         https://pos-notifiation-dev.kiotonline.shop
 
 #Api
 ${XTEAM_TOOL_URL}           https://kol-xteam-internal-tools-dev.kiotonline.shop

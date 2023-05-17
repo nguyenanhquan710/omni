@@ -67,11 +67,30 @@ ${social_id}                6119009664854672
     Kiểm tra chi tiết hóa đơn vừa tạo                                                   ${ma_hoa_don}     "TotalPayment":270000
 
 [Hóa đơn] Tạo đơn hàng thỏa mãn KM hóa đơn (Tặng hàng) và KM hóa đơn (giảm giá hàng) - áp dụng gộp KM
-    [Documentation]
+    [Documentation]     example: Tạo hóa đơn với hàng hóa A (tổng tiền hàng > 230k)  tặng 1 hh B giá 15k và giảm giá hàng hóa C 4000
     [Tags]     KOL-19595    smoke      api-mobile     pro     live     dev     facebook     system
     Kiểm tra chương trình khuyến mại hóa đơn tặng hàng đã được tạo                          CTKM19595 KM hóa đơn tặng hàng     CTKM19595      200000
     Kiểm tra CTKM hóa đơn giảm giá hàng theo VNĐ khi tổng tiền hàng thỏa mãn điều kiện      CTKM-19588 giảm giá hàng vnđ     CTKM19588     230000    4000
     Kiểm tra hàng hóa KV đã được tạo                                                        KOL19595hh19595     hh test gộp KM 19595     gia_ban=110000      #hàng hóa mua
-    Kiểm tra hàng hóa KV đã được tạo                                                        KOL19595hh00002    hh tặng cho 19595     gia_ban=6000      #hàng hóa mua
+    Kiểm tra hàng hóa KV đã được tạo                                                        KOL19595hh00002    hh tặng cho 19595     gia_ban=6000      #hàng hóa giảm giá hàng
     Kiểm tra hàng hóa KV đã được tạo                                                        code195880011               KOL-19588 hàng km số 2       gia_ban=15000    # hàng hóa đc tặng
-    Tạo hóa đơn gộp KM hóa đơn tặng hàng + KM hóa đơn giảm giá hàng
+    Tạo hóa đơn gộp KM hóa đơn tặng hàng + KM hóa đơn giảm giá hàng                         ${page_id_facebook}      ${social_id}    KOL19595hh19595     3
+    ...     KOL19595hh00002     1     code195880011     1      CTKM19595      CTKM19588
+    Kiểm tra chi tiết hóa đơn vừa tạo                                                   ${ma_hoa_don}     "TotalPayment":341000
+
+[Hóa đơn] Tạo đơn hàng thỏa mãn KM hàng hóa (Mua hàng giảm giá hàng) và KM hóa đơn (giảm giá hàng) - áp dụng gộp KM
+    [Documentation]    Exaple: Tạo hóa đơn với hàng hóa A (tổng tiền hàng thỏa mãn đk khuyến mại) áp dụng KM hàng hóa (Mua hàng giảm giá hàng theo vnđ) cho hàng B
+    ...     và KM hóa đơn (giảm giá hàng theo %) cho hàng C
+    [Tags]    KOL-19592    smoke      api-mobile     pro     live     dev     facebook     system
+    Kiểm tra CTKM mua hàng hóa giảm giá hàng thuộc nhóm hàng hóa theo vnđ                   KOL-19347 giảm giá hàng hóa theo số lương mua nhóm auto test     KOL193470000019347     auto_test     3000
+    Kiểm tra CTKM hóa đơn giảm giá hàng theo % khi tổng tiền hàng thỏa mãn điều kiện        CTKM19587 Hóa đơn - giảm giá hàng     CTKM19587     250000    6
+    Kiểm tra hàng hóa KV đã được tạo                                                        KOL19595hh19595     hh test gộp KM 19595     gia_ban=110000      #hàng hóa mua
+    Kiểm tra hàng hóa KV đã được tạo                                                        KOL19595hh00002    hh tặng cho 19595     gia_ban=6000      #hàng hóa KM hàng hóa
+    Kiểm tra hàng hóa KV đã được tạo                                                        code195880011               KOL-19588 hàng km số 2       gia_ban=15000    # hàng hóa KM hóa đơn
+    Tạo hóa đơn mobile gộp KM hàng hóa Mua hàng giảm giá hàng và KM hóa đơn giảm giá hàng       ${page_id_facebook}      ${social_id}    KOL19595hh19595     3
+    ...     KOL19595hh00002     1     code195880011     1      KOL193470000019347      CTKM19587
+    Kiểm tra chi tiết hóa đơn vừa tạo                                                       ${ma_hoa_don}     "TotalPayment":347100
+
+[Hóa đơn] Tạo hóa đơn với hàng hóa có nhiều dòng có tổng tiền hàng thỏa mãn CTKM
+    [Documentation]
+    [Tags]    KOL-19592    smoke      api-mobile     pro     live     dev     facebook     system
