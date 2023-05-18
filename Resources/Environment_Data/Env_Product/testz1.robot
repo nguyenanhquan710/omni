@@ -1,6 +1,6 @@
 *** Variables ***
 ${browser}                  headlesschrome
-${web_url}                  https://testz1.kiotviet.vn/man/#/
+${web_url}                  https://testz1.kiotviet.vn
 ${retry}                    5
 ${retry_interval}           25s
 ${timeout}                  30
@@ -8,7 +8,7 @@ ${max_retries}              3
 
 #KV
 ${account}                  admin
-${password}                 123
+${password}                 Kiotviet123456
 
 #Shopee Shop
 ${ban_hang_shopee}          https://banhang.shopee.vn/
@@ -65,7 +65,7 @@ ${LATESTBRANCH}             LatestBranch_1139555_1310980
 ${URL}                      https://testz1.kiotviet.vn
 ${USER_ADMIN}               admin
 ${USER_ND}                  admin
-${USER_PASSWORD}            123
+${USER_PASSWORD}            Kiotviet123456
 ${RETAILER_NAME}            testz1
 ${SALE_API_URL}             https://sale.kiotapi.com/api
 ${PROMO_API}                https://kvpos.com:3209/api
