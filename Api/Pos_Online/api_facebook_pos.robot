@@ -63,6 +63,7 @@ Thêm kết nối fanpage facebook theo tên page
 
 Lấy danh sách các fan page chưa liên kết với KV
     [Documentation]     ${access_token_fb_account}    = TOKEN khi đăng nhập tài khoản Fb
+    ...     Keyword này trả về thông tin của các page do fb_account làm admin, bao gồm id, access token, tên page, link page ...
     [Arguments]    ${access_token_fb_account}
     ${path}    set variable    /v15.0/me/accounts?access_token=${access_token_fb_account}&fields=id%2Caccess_token%2Cname%2Clink%2Cis_published%2Cpicture%7Burl%7D%2Ctasks&limit=1000&method=get&pretty=0&sdk=joey&suppress_http_code=1
     Create Session    lolo1     ${endpoint_messenger_fb}    verify=True   timeout=${timeout}     max_retries=${max_retries}
@@ -85,6 +86,7 @@ API post bài viết lên fanpage
     [Return]    ${resp}
 
 Lấy pageId trong danh sách facebook page
+    [Documentation]    api này get các fanpage đã kết nối với KV
     [Arguments]    ${ten_page}
     ${headers}    Create Dictionary     Authorization=${bearertoken}    branchid=${BRANCH_ID}
     Create Session    lolo1    ${fb_pos_api_endpoint}   verify=True   timeout=${timeout}     max_retries=${max_retries}
@@ -149,7 +151,6 @@ Lấy id bình luận đầu tiên
     ${conversation_id}    Get data from response json    ${resp.json()}     $[0]._id
     Log    ${conversation_id}
     [Return]     ${conversation_id}
-
 
 Lấy nội dung chat trong cuộc hội thoại
     [Arguments]    ${page_id}   ${conversation_id}

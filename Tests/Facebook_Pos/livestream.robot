@@ -26,19 +26,10 @@ ${page_fb_3}                          U là trời.
 ${url_fb_3}                           https://www.facebook.com/100082488131675
 
 *** Test Cases ***
-#Kiểm tra trường hợp liên kết nhiều page đã có bài đăng phát trực tiếp
-    [Tags]
-    Lấy ID fanpage theo tên fanpage                  ${page_fb_1}        ${access_token_fb_thuy_minh}
-    Thêm kết nối fanpage facebook theo tên page                  ${access_token_fb_thuy_minh}        ${page_fb_1}
-    Kiểm tra fanpage đã kết nối thành công                       "name":"${page_fb_1}"     "id":"${page_id}"
-    Tạo sự kiên phát trực tiếp                                  ${page_fb_1}    ${access_token_fb_thuy_minh}    số điện thoại       từ khóa     số lượng
+Kiểm tra trường hợp liên kết nhiều page đã có bài đăng phát trực tiếp
+#    Tạo sự kiên phát trực tiếp                                  ${page_fb_1}    ${access_token_fb_thuy_minh}    từ khóa     số lượng        số điện thoại
+    Get link livestream facebook trên page      ${page_fb_1}    ${access_token_fb_thuy_minh}
 *** Keywords ***
-Lấy ID fanpage theo tên fanpage
-    [Arguments]    ${page_name}     ${access_token_user_fb}    ${page_id_name}=page_id
-    ${res}    Lấy danh sách các fan page chưa liên kết với KV    ${access_token_user_fb}
-    ${page_id}    get value from json    ${res.json()}     $..data[?(@.name=='${page_name}')].id
-    set test variable    ${${page_id_name}}    ${page_id}[0]
-
 Kiểm tra fanpage đã kết nối thành công
     [Arguments]    @{check_msg}
     ${resp}    Lấy danh sách fanpage facebook đã kết nối

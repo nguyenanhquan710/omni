@@ -4,6 +4,7 @@ Library           RequestsLibrary
 Library           String
 Library           StringFormat
 Library           BuiltIn
+Resource          ../api_access.robot
 *** Variables ***
 *** Keywords ***
 Lấy thông tin Fanpage đã kết nối tại màn hình hội thoại
@@ -73,11 +74,11 @@ Lấy thông tin kết nối Facebook Fanpage
     [Return]     ${response}
 
 Lấy thông tin các Facebook Fanpage của tài khoản facebook
-    [Documentation]    api này get ra thông tin các page do tài khoản facebook làm admin, bao gồm page id, tên page, access_token...
+    [Documentation]    api này get ra thông tin các page DO TÀI KHOẢN FACEBOOK LÀM ADMIN, bao gồm page id, tên page, access_token...
     [Arguments]    ${access_token_user_fb}
     ${headers}    Create Dictionary    Accept=*/*   Content-Type=application/json; charset=utf-8
     Create Session    session1    ${endpoint_messenger_fb}    headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
-    ${response}    Get request    session1    /me/accounts?access_token=${access_token_user_fb}
+    ${response}    Get request    session1    /v15.0/me/accounts?access_token=${access_token_user_fb}&fields=id%2Cname%2Clink%2Caccess_token%2Cis_published%2Cpicture%7Burl%7D%2Ctasks%2Chas_transitioned_to_new_page_experience&limit=1000&method=get&pretty=0&sdk=joey&suppress_http_code=1
     log    ${response.text}
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200
@@ -93,3 +94,11 @@ Lấy thông tin các fanpage Facbook chưa kết nối
     log    ${response.json()}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]     ${response}
+
+Lấy page id theo tên page
+    [Arguments]    ${access_token_user_fb}      ${ten_page}
+    ${response}    Lấy thông tin các Facebook Fanpage của tài khoản facebook    ${access_token_user_fb}
+    ${page_id}    Get data from response json    ${response.json()}     $[data][?(@.name=='${ten_page}')].id
+    log to console    page id ${ten_page} là ${page_id}
+    run keyword if    '${page_id}' == '0'    FAIL     Không tìm thấy page ID
+    [Return]    ${page_id}
