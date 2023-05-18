@@ -1472,6 +1472,8 @@ Lấy thông tin cấu hình thiết lập
 
 Bật đồng bộ giá
     [Arguments]    ${san_tmdt}    ${bang_gia}=0      ${bang_gia_khuyen_mai}=0
+    ${bang_gia}                     convert to integer     ${bang_gia}
+    ${bang_gia_khuyen_mai}          convert to integer     ${bang_gia_khuyen_mai}
     ${json}=                evaluate        json.loads('''${response.text}''')    json
     ${isSyncOrder}          get from dictionary   ${json}   IsSyncOrder
     ${isSyncOnHand}         get from dictionary   ${json}   IsSyncOnHand
@@ -1479,8 +1481,9 @@ Bật đồng bộ giá
     set to dictionary       ${json}     BasePriceBookId     ${bang_gia}
     run Keyword If    ${isSyncPrice}==${False}
     ...     set to dictionary       ${json}     IsSyncPrice         ${True}
-    set to dictionary       ${json}     BasePriceBookId     ${bang_gia}
-    set to dictionary       ${json}     PriceBookId     ${bang_gia_khuyen_mai}
+    ${status}   run keyword and return status    should contain     ${json}     PriceBookId
+    run Keyword If          ${status}==${True}
+    ...     set to dictionary       ${json}     PriceBookId     ${bang_gia_khuyen_mai}
     ${san_tmdt}    convert to title case    ${san_tmdt}
     ${new_json}    create dictionary
     ...     ${san_tmdt}App=${json}
@@ -1497,7 +1500,8 @@ Bật đồng bộ giá
     log     ${new_json}
     create session    API   ${CHANNEL_API_V2}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
-    log     ${response}
+    log     ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
 
 Tắt đồng bộ giá
     [Arguments]    ${san_tmdt}
@@ -1552,13 +1556,15 @@ Bật/Tắt tự động sao chép hàng hóa khi có hàng hóa mới tạo tr�
     log     ${new_json}
     create session    API   ${CHANNEL_API_V2}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
-    log     ${response}
+    log     ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
 
 Bật đồng bộ tồn
     [Documentation]     ${so_luong_ban} = 1 là đồng bộ theo tồn kho . ${so_luong_ban} = 2 là đồng bộ theo tồn kho - đặt hàng
     ...     ${distribute_multimapping}    tính năng mới sàn shopee = Phân bổ số lượng bán của hàng nhiều liên kết, nếu DistributeMultiMapping":true phân bổ tồn 1-n,
     ...    ngược lại DistributeMultiMapping":false chỉ phân bổ tồn 1-1 dù hh có liên kết 1-n
     [Arguments]    ${san_tmdt}    ${so_luong_ban}=1     ${distribute_multimapping}=no
+    ${so_luong_ban}         convert to integer     ${so_luong_ban}
     ${json}=                evaluate        json.loads('''${response.text}''')    json
     ${isSyncOrder}          get from dictionary   ${json}   IsSyncOrder
     ${isSyncOnHand}         get from dictionary   ${json}   IsSyncOnHand
@@ -1584,10 +1590,12 @@ Bật đồng bộ tồn
     log     ${new_json}
     create session    API   ${CHANNEL_API_V2}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
-    log     ${response}
+    log     ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
 
 Tắt đồng bộ tồn
     [Arguments]    ${san_tmdt}    ${so_luong_ban}=1
+    ${so_luong_ban}         convert to integer     ${so_luong_ban}
     ${json}=                evaluate        json.loads('''${response.text}''')    json
     ${isSyncOrder}          get from dictionary   ${json}   IsSyncOrder
     ${isSyncOnHand}         get from dictionary   ${json}   IsSyncOnHand
@@ -1610,7 +1618,8 @@ Tắt đồng bộ tồn
     log     ${new_json}
     create session    API   ${CHANNEL_API_V2}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
-    log     ${response}
+    log     ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
 
 Bật/Tắt đồng bộ đơn hàng
     [Documentation]    Note:    sync_order_formula:         0=Hôm nay    -1=Sau khi thiết lập    7=7 ngày qua
@@ -1646,7 +1655,8 @@ Bật/Tắt đồng bộ đơn hàng
     log     ${new_json}
     create session    API   ${CHANNEL_API_V2}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
-    log     ${response}
+    log     ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
 
 Bật/Tắt xác nhận vận đơn chuyển hoàn
     [Arguments]      ${san_tmdt}    ${is_confirm_Returning}=true
@@ -1673,7 +1683,8 @@ Bật/Tắt xác nhận vận đơn chuyển hoàn
     log     ${new_json}
     create session    API   ${CHANNEL_API_V2}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
-    log     ${response}
+    log     ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
 
 Tùy chỉnh đồng bộ mapping hàng hóa
     [Arguments]    ${san_tmdt}    ${auto_mapping_product}=${False}
@@ -1700,6 +1711,7 @@ Tùy chỉnh đồng bộ mapping hàng hóa
     ${san_tmdt}     convert to lower case     ${san_tmdt}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
     log     ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
 
 Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi
    [Arguments]    ${san_tmdt}    ${auto_delete_mapping_product}=${True}
@@ -1725,6 +1737,8 @@ Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi
     create session    API   ${CHANNEL_API_V2}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${san_tmdt}     convert to lower case     ${san_tmdt}
     ${response}=    post request     API     /${san_tmdt}   data=${new_json}  headers=${headers}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
 
 Lấy thông tin cấu hình thiết lập quản lý giao dịch
     ${headers}   create dictionary
@@ -1763,6 +1777,7 @@ Tùy chọn cho phép đặt hàng khi hết tồn kho
     log     ${new_json}
     create session    API   ${API_URL}  verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=    post request     API     /setting/pos   data=${new_json}  headers=${headers}
+    log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
 
 Bật Bán hàng, Chuyển hàng, Trả hàng nhập, Sản xuất, Xuất hủy khi hết tồn kho
