@@ -59,15 +59,3 @@ Get link livestream facebook trên page
     Should Be Equal As Strings    ${response.status_code}    200
     set test variable    ${response}    ${response}
     [Return]    ${response}
-
-Kết nối
-    [Arguments]    ${ten_page_fb}    ${access_token_user_fb}
-    ${page_id}    Lấy page id theo tên page       ${access_token_user_fb}        ${ten_page_fb}
-    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    retailercode=${RETAILER_NAME}   retailerid=${retailer_id}
-    ${body}    set variable    {"LiveStreamFormula":{"Delimiter":{"Type":1,"Name":"Space","Value":" "},"UseFeature":true,"AutoPrinting":true,"AutoCreatingOrder":true,"WarningOutOfQuantity":false,"Fields":[{"Type":1,"Name":"ProductCode","Order":0},{"Type":2,"Name":"ProductQuantity","Order":1},{"Type":3,"Name":"PhoneNumber","Order":2}]},"priceBookId":0,"priceBookName":"Bảng giá chung","createdTime":1684401271486,"status":2,"totalComments":0,"totalValidComments":0,"totalOrders":0,"revenue":0,"_id":"6465ec778e5f340011922bf6","branchId":1306000,"deleted":0,"id":"LIVE000003","name":"AUTO LIVE 791290","pageId":"101077151865360","products":[],"retailerCode":"xteamtestauto01","retailerId":1139555,"livestreamId":"NOT_FOUND_244240134860745","videoId":"244240134860745"}
-    log    ${body}
-    Create Session    API     ${fb_pos_api_endpoint}   headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
-    ${response}=     Post Request    API    /livestream/script       data=${body}
-    log    ${response.text}
-    Should Be Equal As Strings    ${response.status_code}    200
-    [Return]      ${response}
