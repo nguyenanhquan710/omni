@@ -24,19 +24,41 @@ ${page_fb_2}                          Page xteam test bussiness
 ${url_fb_2}                           https://www.facebook.com/100066755769662
 ${page_fb_3}                          U là trời.
 ${url_fb_3}                           https://www.facebook.com/100082488131675
+@{list_cu_phap}                       từ khóa    số lượng    số điện thoại
 
 *** Test Cases ***
 Kiểm tra mã phát trực tiếp
-    Tạo sự kiên phát trực tiếp và lấy mã sự kiện      ${page_fb_1}    ${access_token_fb_thuy_minh}       từ khóa    số lượng    số điện thoại
+    [Tags]    KOL-20977-5       system      livestream
+    Tạo sự kiên phát trực tiếp và lấy mã sự kiện      ${page_fb_1}    ${access_token_fb_thuy_minh}       ${list_cu_phap}
     Tạo biến thứ tự cho mã sự kiện      ${live_id}    1
-    Tạo sự kiên phát trực tiếp và lấy mã sự kiện      ${page_fb_1}    ${access_token_fb_thuy_minh}       từ khóa    số lượng    số điện thoại
+    Tạo sự kiên phát trực tiếp và lấy mã sự kiện      ${page_fb_1}    ${access_token_fb_thuy_minh}       ${list_cu_phap}
     Tạo biến thứ tự cho mã sự kiện      ${live_id}    2
-    Kiểm tra mã phát trực tiếp tăng lên theo thứ tự tạo    LIVE000010    LIVE000011
+    Kiểm tra mã phát trực tiếp tăng lên theo thứ tự tạo    ${live_id_1}    ${live_id_2}
+    [Teardown]   run keywords     Xóa sự kiên phát trực tiếp      ${live_id_1}
+    ...          AND              Xóa sự kiên phát trực tiếp      ${live_id_2}
+
+Kiểm tra cột trạng thái bài đăng livetream đã lên lịch
+    [Documentation]    status = 1 : trạng thái Đã lên lịch
+    ...                status = 2 : trạng thái Đang diễn ra
+    ...                status = 3 : trạng thái Đã kết thúc
+    [Tags]    KOL-20977-8       system      livestream
+    Tạo sự kiên phát trực tiếp và lấy mã sự kiện            ${page_fb_1}    ${access_token_fb_thuy_minh}       ${list_cu_phap}
+    Kiểm tra trạng thái bài đăng livetream                  ${live_id}      1
+    [Teardown]   run keywords     Xóa sự kiên phát trực tiếp      ${live_id}
 
 *** Keywords ***
+Kiểm tra trạng thái bài đăng livetream
+    [Documentation]    status = 1 : trạng thái Đã lên lịch
+    ...                status = 2 : trạng thái Đang diễn ra
+    ...                status = 3 : trạng thái Đã kết thúc
+    [Arguments]    ${live_id}       ${trang_thai}
+    ${response}    Lấy thông tin tất cả sự kiện phát trực tiếp
+    ${status}    Get data from response json   ${response.json()}    $.data[?(@.id=='${live_id}')].status
+    should be equal as strings    ${status}    ${trang_thai}
+
 Tạo sự kiên phát trực tiếp và lấy mã sự kiện
-    [Arguments]    ${ten_page_fb}    ${access_token_user_fb}    @{list_cu_phap}     ${ten_su_kien}=random        ${auto_printing}=true   ${auto_creating_order}=true   ${tu_dong_them_kh}=true   ${warning_out_of_quantity}=false
-    ${response}    Tạo sự kiên phát trực tiếp     ${ten_page_fb}    ${access_token_user_fb}    @{list_cu_phap}     ${ten_su_kien}      ${auto_printing}   ${auto_creating_order}   ${tu_dong_them_kh}   ${warning_out_of_quantity}
+    [Arguments]    ${ten_page_fb}    ${access_token_user_fb}    ${list_cu_phap}     ${ten_su_kien}=random        ${auto_printing}=true   ${auto_creating_order}=true   ${tu_dong_them_kh}=true   ${warning_out_of_quantity}=false
+    ${response}    Tạo sự kiên phát trực tiếp     ${ten_page_fb}    ${access_token_user_fb}    ${list_cu_phap}     ${ten_su_kien}      ${auto_printing}   ${auto_creating_order}   ${tu_dong_them_kh}   ${warning_out_of_quantity}
     ${live_id}      get value from json      ${response.json()}    $..id
     set test variable    ${live_id}    ${live_id}[0]
 
