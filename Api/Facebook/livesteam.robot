@@ -6,16 +6,18 @@ Library           RequestsLibrary
 Library           String
 Library           StringFormat
 Library           BuiltIn
+Library           Common/Lib/authorize.py
 Resource          ../api_access.robot
 Resource          ../api_hanghoa.robot
 Resource          ../api_nhanvien.robot
 Resource          ../../Api/Mobile/api_facebook_pos_quan_ly_fanpage.robot
+Resource          ../../Api/Pos_Online/api_facebook_pos.robot
 *** Variables ***
 *** Keywords ***
 Tạo sự kiên phát trực tiếp
     [Documentation]    @{list_cu_phap} quy tắc đặt hàng nhập cú pháp chốt đơn bao gồm 1,2 hoặc cả 3 keyword sau : "từ khóa", "số lượng", "số điện thoại"
     ...    các toggle true/false trong Arguments khi dùng keyword này nếu thay đổi giá trị mặc định cần viết hẳn ra theo dạng auto_printing=true để không vào @{list_cu_phap}
-    [Arguments]    ${ten_page_fb}    ${access_token_user_fb}    @{list_cu_phap}     ${ten_su_kien}=random        ${auto_printing}=true   ${auto_creating_order}=true   ${tu_dong_them_kh}=true   ${warning_out_of_quantity}=false
+    [Arguments]    ${ten_page_fb}    ${access_token_user_fb}    ${list_cu_phap}     ${ten_su_kien}=random        ${auto_printing}=true   ${auto_creating_order}=true   ${tu_dong_them_kh}=true   ${warning_out_of_quantity}=false
     ${random}     generate random string     6     0123456789
     ${ten_su_kien}     set variable if        '${ten_su_kien}'=='random'     AUTO LIVE ${random}     ${ten_su_kien}
     ${length}    get length    ${list_cu_phap}
@@ -59,3 +61,42 @@ Get link livestream facebook trên page
     Should Be Equal As Strings    ${response.status_code}    200
     set test variable    ${response}    ${response}
     [Return]    ${response}
+
+Xóa sự kiên phát trực tiếp
+    [Documentation]    truyền vào mã sự kiện
+    [Arguments]     ${live_id}
+    ${response}    Lấy thông tin tất cả sự kiện phát trực tiếp
+    ${id}    Get data from response json    ${response.json()}    $.data[?(@.id=='${live_id}')]._id
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    retailercode=${RETAILER_NAME}   retailerid=${retailer_id}
+    ${body}    set variable    {"_id":"${id}"}
+    log    ${body}
+    Create Session    API     ${fb_pos_api_endpoint}   headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     Delete Request    API    /livestream/script       data=${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]      ${response}
+
+Lấy id fanpage đã kết nối
+    ${resp}    Lấy danh sách fanpage facebook đã kết nối
+    ${id_list}    get regexp matches     ${resp.text}     "id":"(\\d+)"      1
+    [Return]    ${id_list}
+
+Lấy thông tin tất cả sự kiện phát trực tiếp
+    ${time}    get current date    result_format=%Y-%m-%d
+    ${nextday}     add time to date      ${time}     1 days     result_format=%Y-%m-%d
+    ${nextday}     convert date     ${nextday}      epoch      #result_format=epoch
+    ${nextday}     convert to integer     ${nextday}
+    ${day_ago}    subtract time from date    ${time}     30 days     result_format=%Y-%m-%d
+    ${day_ago}     convert date     ${day_ago}      epoch
+    ${day_ago}     convert to integer    ${day_ago}
+    ${id_list}    Lấy id fanpage đã kết nối
+    ${id_list}     convert list to string    ${id_list}
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    retailercode=${RETAILER_NAME}   retailerid=${retailer_id}
+    ${body}    catenate    {"startTime":${day_ago}000,"endTime":${nextday}000,"pageIds":"${id_list}","skip":0,"limit":20,"status":0,"branchIds":${BRANCH_ID}}
+    log    ${body}
+    Create Session    API     ${fb_pos_api_endpoint}   headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     Post Request    API    /livestream/script/list       data=${body}
+    log    ${response.text}
+    should not contain    ${response.text}     {"total":0,"data":[]}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]      ${response}
