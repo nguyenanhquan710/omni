@@ -54,13 +54,43 @@ Tạo sự kiên phát trực tiếp
 
 Get link livestream facebook trên page
     [Arguments]    ${ten_page_fb}    ${access_token_user_fb}
+    ${time}    get current date    result_format=%Y-%m-%d
     ${page_id}    Lấy page id theo tên page       ${access_token_user_fb}        ${ten_page_fb}
     Create Session    lolo1    ${endpoint_messenger_fb}   verify=True   timeout=${timeout}     max_retries=${max_retries}
-    ${response}=    Get Request    lolo1    /v15.0/${page_id}/videos?fields=id,description,title,live_status,permalink_url,created_time,thumbnails{uri}&access_token=${access_token_user_fb}&since=2023-05-18
+    ${response}=    Get Request    lolo1    /v15.0/${page_id}/videos?fields=id,description,title,live_status,permalink_url,created_time,thumbnails{uri}&access_token=${access_token_user_fb}&since=${time}
     Log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     set test variable    ${response}    ${response}
     [Return]    ${response}
+
+Kết nối livetream với sự kiện phát trực tiếp
+    [Arguments]    ${ten_page_fb}       ${access_token_user_fb}    ${ma_su_kien}
+    ${page_id}    Lấy page id theo tên page       ${access_token_user_fb}        ${ten_page_fb}
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    retailercode=${RETAILER_NAME}   retailerid=${retailer_id}
+    ### pre body
+    ${resp}     Lấy thông tin tất cả sự kiện phát trực tiếp
+    ${event_inf}    get value from json    ${resp.json()}     $..data[?(@.id=='${ma_su_kien}')]
+    ${price_book_name}     set variable    ${event_inf[0]['priceBookName']}
+    ${created_time}     set variable    ${event_inf[0]['createdTime']}
+    ${_id}     set variable    ${event_inf[0]['_id']}
+    ${event_name}     set variable    ${event_inf[0]['name']}
+    ${page_id}     set variable    ${event_inf[0]['pageId']}
+    ${retailer_code}     set variable    ${event_inf[0]['retailerCode']}
+    ${retailer_id}     set variable    ${event_inf[0]['retailerId']}
+    ${fields}     set variable    ${event_inf[0]['LiveStreamFormula']['Fields']}
+    ${fields}     convert json to string     ${fields}
+    #### get video ID
+    ${resp1}    Get link livestream facebook trên page    ${ten_page_fb}    ${access_token_user_fb}
+    ${video_id_lst}    get value from json    ${resp1.json()}     $..data[?(@.live_status=='LIVE')].id
+    ${video_id}    set variable    ${video_id_lst}[0]
+    ###
+    ${body}    set variable    {"LiveStreamFormula":{"Delimiter":{"Type":1,"Name":"Space","Value":" "},"UseFeature":true,"AutoPrinting":true,"AutoCreatingOrder":true,"WarningOutOfQuantity":false,"Fields":${fields}},"priceBookId":0,"priceBookName":"${price_book_name}","createdTime":${created_time},"status":2,"totalComments":0,"totalValidComments":0,"totalOrders":0,"revenue":0,"_id":"${_id}","branchId":${BRANCH_ID},"deleted":0,"id":"${ma_su_kien}","name":"${event_name}","pageId":"${page_id}","products":[],"retailerCode":"${retailer_code}","retailerId":${retailer_id},"livestreamId":"NOT_FOUND_${video_id}","videoId":"${video_id}"}
+    log    ${body}
+    Create Session    API     ${fb_pos_api_endpoint}   headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     Post Request    API    /livestream/script       data=${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]      ${response}
 
 Xóa sự kiên phát trực tiếp
     [Documentation]    truyền vào mã sự kiện
