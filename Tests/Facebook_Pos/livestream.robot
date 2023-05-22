@@ -29,6 +29,9 @@ ${url_fb_3}                           https://www.facebook.com/100082488131675
 Kiểm tra trường hợp liên kết nhiều page đã có bài đăng phát trực tiếp
 #    Tạo sự kiên phát trực tiếp                                  ${page_fb_1}    ${access_token_fb_thuy_minh}    từ khóa     số lượng        số điện thoại
     Get link livestream facebook trên page      ${page_fb_1}    ${access_token_fb_thuy_minh}
+
+kdkkdldld
+    Kết nối livetream với sự kiện phát trực tiếp     ${page_fb_1}    ${access_token_fb_thuy_minh}      LIVE000010
 *** Keywords ***
 Kiểm tra fanpage đã kết nối thành công
     [Arguments]    @{check_msg}
