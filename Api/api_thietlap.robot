@@ -1626,6 +1626,9 @@ Bật/Tắt đồng bộ đơn hàng
     ...                         sync_order_formula_type:    1=Tạo   2=Tạo hoặc cập nhật
     [Arguments]    ${san_tmdt}    ${is_sync_order}=${True}   ${auto_sync_batch_expire}=${False}  ${auto_create_product}=${True}  ${apply_all_batch_expire}=${False}    ${confirm_returning}=${False}  ${sync_order_formula_type}=2  ${sync_order_formula}=0
     ...    ${sync_order_sale_time_type}=1
+    ${sync_order_formula_type}      convert to integer    ${sync_order_formula_type}
+    ${sync_order_formula}           convert to integer    ${sync_order_formula}
+    ${sync_order_sale_time_type}    convert to integer    ${sync_order_sale_time_type}
     ${json}=                evaluate        json.loads('''${response.text}''')    json
     ${isSyncOnHand}         get from dictionary   ${json}   IsSyncOnHand
     ${isSyncPrice}          get from dictionary   ${json}   IsSyncPrice

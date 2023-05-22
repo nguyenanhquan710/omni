@@ -24,15 +24,62 @@ ${page_fb_2}                          Page xteam test bussiness
 ${url_fb_2}                           https://www.facebook.com/100066755769662
 ${page_fb_3}                          U là trời.
 ${url_fb_3}                           https://www.facebook.com/100082488131675
+@{list_cu_phap}                       từ khóa    số lượng    số điện thoại
 
 *** Test Cases ***
 Kiểm tra trường hợp liên kết nhiều page đã có bài đăng phát trực tiếp
 #    Tạo sự kiên phát trực tiếp                                  ${page_fb_1}    ${access_token_fb_thuy_minh}    từ khóa     số lượng        số điện thoại
     Get link livestream facebook trên page      ${page_fb_1}    ${access_token_fb_thuy_minh}
 
-kdkkdldld
-    Kết nối livetream với sự kiện phát trực tiếp     ${page_fb_1}    ${access_token_fb_thuy_minh}      LIVE000010
+Kiểm tra mã phát trực tiếp
+    [Tags]    KOL-20977-5       system      livestream
+    Tạo sự kiên phát trực tiếp và lấy mã sự kiện      ${page_fb_1}    ${access_token_fb_thuy_minh}       ${list_cu_phap}
+    Tạo biến thứ tự cho mã sự kiện      ${live_id}    1
+    Tạo sự kiên phát trực tiếp và lấy mã sự kiện      ${page_fb_1}    ${access_token_fb_thuy_minh}       ${list_cu_phap}
+    Tạo biến thứ tự cho mã sự kiện      ${live_id}    2
+    Kiểm tra mã phát trực tiếp tăng lên theo thứ tự tạo    ${live_id_1}    ${live_id_2}
+    [Teardown]   run keywords     Xóa sự kiên phát trực tiếp      ${live_id_1}
+    ...          AND              Xóa sự kiên phát trực tiếp      ${live_id_2}
+
+Kiểm tra cột trạng thái bài đăng livetream đã lên lịch
+    [Documentation]    status = 1 : trạng thái Đã lên lịch
+    ...                status = 2 : trạng thái Đang diễn ra
+    ...                status = 3 : trạng thái Đã kết thúc
+    [Tags]    KOL-20977-8       system      livestream
+    Tạo sự kiên phát trực tiếp và lấy mã sự kiện            ${page_fb_1}    ${access_token_fb_thuy_minh}       ${list_cu_phap}
+    Kiểm tra trạng thái bài đăng livetream                  ${live_id}      1
+    [Teardown]   run keywords     Xóa sự kiên phát trực tiếp      ${live_id}
+
 *** Keywords ***
+Kiểm tra trạng thái bài đăng livetream
+    [Documentation]    status = 1 : trạng thái Đã lên lịch
+    ...                status = 2 : trạng thái Đang diễn ra
+    ...                status = 3 : trạng thái Đã kết thúc
+    [Arguments]    ${live_id}       ${trang_thai}
+    ${response}    Lấy thông tin tất cả sự kiện phát trực tiếp
+    ${status}    Get data from response json   ${response.json()}    $.data[?(@.id=='${live_id}')].status
+    should be equal as strings    ${status}    ${trang_thai}
+
+Tạo sự kiên phát trực tiếp và lấy mã sự kiện
+    [Arguments]    ${ten_page_fb}    ${access_token_user_fb}    ${list_cu_phap}     ${ten_su_kien}=random        ${auto_printing}=true   ${auto_creating_order}=true   ${tu_dong_them_kh}=true   ${warning_out_of_quantity}=false
+    ${response}    Tạo sự kiên phát trực tiếp     ${ten_page_fb}    ${access_token_user_fb}    ${list_cu_phap}     ${ten_su_kien}      ${auto_printing}   ${auto_creating_order}   ${tu_dong_them_kh}   ${warning_out_of_quantity}
+    ${live_id}      get value from json      ${response.json()}    $..id
+    set test variable    ${live_id}    ${live_id}[0]
+
+Tạo biến thứ tự cho mã sự kiện
+    [Documentation]    gán biến thứ tự cho live id
+    [Arguments]    ${live_id}       ${number}
+    set test variable    ${live_id_${number}}      ${live_id}
+
+Kiểm tra mã phát trực tiếp tăng lên theo thứ tự tạo
+    [Arguments]    ${live_id_1}     ${live_id_2}
+    ${live_id_1}    remove string    ${live_id_1}    LIVE
+    ${live_id_1}    convert to number    ${live_id_1}
+    ${live_id_2}    remove string    ${live_id_2}    LIVE
+    ${live_id_2}    convert to number    ${live_id_2}
+    ${check}    evaluate    ${live_id_2}-${live_id_1}
+    should be equal as numbers    ${check}    1
+
 Kiểm tra fanpage đã kết nối thành công
     [Arguments]    @{check_msg}
     ${resp}    Lấy danh sách fanpage facebook đã kết nối
@@ -77,14 +124,3 @@ Tạo hàng hóa livestream
         ${s}    set variable    ${s}[0]
         sleep   ${s}s
     END
-
-*** Variables ***
-${hoi_thoai_dau_tien}                //div[@class='chat-list-item'][1]
-${button_dropdown_quan_ly_page}      //i[@class='far fa-angle-down']
-${button_close_popup_quangcao_fb}    //span[@aria-hidden="true"]
-${textbox_email}                     //*[@id='email']
-${textbox_pass}                      //*[@id='pass']
-${button_login}                      //button[@name='login']
-${textbox_viet_binh_luan}            //span[text()='Chat trực tiếp']/following::div[text()='Viết bình luận...']/../div[@aria-label]/p
-${video_watch_livestream}            //div[@aria-label="Video trên Facebook Watch"]//following::video
-${btn_chat_truc_tiep}                //span[text()='Chat trực tiếp']

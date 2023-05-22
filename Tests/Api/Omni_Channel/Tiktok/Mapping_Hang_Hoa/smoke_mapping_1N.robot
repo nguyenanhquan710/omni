@@ -19,7 +19,7 @@ ${ten_nhom}                     auto_test
     Lấy thông tin cấu hình thiết lập                                tiktok
     Tùy chỉnh đồng bộ mapping hàng hóa                              tiktok                  auto_mapping_product=${True}
     lấy thông tin cấu hình thiết lập                                tiktok
-    Bật đồng bộ tồn                                                 tiktok                  distribute_multimapping=True
+    Bật đồng bộ tồn                                                 tiktok                  distribute_multimapping=${True}
     Tạo biến hàng hóa cho sp trùng sku và sp KV                     11132tiktokMAP          11132tiktokMAP     11132titok maping hh 1 - N khi thêm hh
     Tạo tồn ngẫu nhiên hh KV
     Tạo giá bán ngẫu nhiên hh KV

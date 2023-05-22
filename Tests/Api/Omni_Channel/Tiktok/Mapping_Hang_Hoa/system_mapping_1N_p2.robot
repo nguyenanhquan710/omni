@@ -14,7 +14,7 @@ Suite Setup        Login qua API
     [Tags]     KOL-11136    tiktok      system    live    dev       api     mapping
     [Setup]     run keyword and ignore error      Update product thr API     pro     11136tiktok11136     11136tiktokkhacSKU     none     none
     Lấy thông tin cấu hình thiết lập                                tiktok
-    Bật đồng bộ tồn                                                 tiktok                  distribute_multimapping=True
+    Bật đồng bộ tồn                                                 tiktok                  distribute_multimapping=${True}
     Tạo biến hàng hóa cho sp trùng sku và sp KV                     11136tiktok11136          11136tiktokkhacSKU     11136titok maping hh 1 - N khi khac sku 1114e54
     Lấy Item ID của sản phẩm                                        ${sku_hh_san}
     Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_kv}         ${ten_hh_kv}
@@ -32,7 +32,7 @@ Suite Setup        Login qua API
 [Tiktok] Kiểm tra chức năng xóa liên kết tại Thiết lập cửa hàng khi bật Tự động liên kết
     [Tags]    KOL-11157    tiktok      system    live    dev       api     mapping
     Lấy thông tin cấu hình thiết lập                                tiktok
-    Bật đồng bộ tồn                                                 tiktok                  distribute_multimapping=True
+    Bật đồng bộ tồn                                                 tiktok                  distribute_multimapping=${True}
     Tạo biến hàng hóa cho sp trùng sku và sp KV                     tiktokmap1N8789          tiktokmap1N8789     11158titok maping hh 1 - N khi xóa lk DMHH
     Lấy Item ID của sản phẩm                                        ${sku_hh_san}
     Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_kv}         ${ten_hh_kv}
@@ -89,7 +89,7 @@ Suite Setup        Login qua API
     [Tags]     KOL-11138     tiktok      system    live    dev       api     mapping
     [Setup]     run keyword and ignore error     Update product thr API     pro     11138tiktok11138     11138TiktokATCH38     none     none
     Lấy thông tin cấu hình thiết lập                                tiktok
-    Bật đồng bộ tồn                                                 tiktok                  distribute_multimapping=True
+    Bật đồng bộ tồn                                                 tiktok                  distribute_multimapping=${True}
     Tạo biến hàng hóa cho sp trùng sku và sp KV                     11138tiktok11138          11138TiktokATCH38     11158titok maping hh 1 - N khi xóa lk DMHH
     #Liên kết hàng A kv -B sàn
     Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_kv}         ${ten_hh_kv}
