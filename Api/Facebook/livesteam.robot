@@ -92,7 +92,7 @@ Kết nối livetream với sự kiện phát trực tiếp
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]      ${response}
 
-Xóa sự kiên phát trực tiếp
+Xóa sự kiện phát trực tiếp
     [Documentation]    truyền vào mã sự kiện
     [Arguments]     ${live_id}
     ${response}    Lấy thông tin tất cả sự kiện phát trực tiếp
