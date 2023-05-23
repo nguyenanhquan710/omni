@@ -52,7 +52,7 @@ Thêm kết nối fanpage facebook theo tên page
     [Documentation]     ${access_token_fb_account}    = TOKEN khi đăng nhập tài khoản Fb
     [Arguments]    ${access_token_fb_account}     ${fanpage_name}
     ### lấy page id qua page name
-    ${res}    Lấy danh sách các fan page chưa liên kết với KV    ${access_token_fb_account}
+    ${res}    Lấy danh sách các fanpage của tài khoản facebook    ${access_token_fb_account}
     ${page_id}    get value from json    ${res.json()}     $..data[?(@.name=='${fanpage_name}')].id
     ${access_token_fanpage}    get value from json    ${res.json()}     $..data[?(@.name=='${fanpage_name}')].access_token
     ${page_id}     set variable    ${page_id}[0]
@@ -61,7 +61,7 @@ Thêm kết nối fanpage facebook theo tên page
     ${response}     Thêm kết nối shop theo fanpage id     ${page_id}    ${fanpage_name}    access_token=${access_token_fanpage}
     [Return]    ${response.text}
 
-Lấy danh sách các fan page chưa liên kết với KV
+Lấy danh sách các fanpage của tài khoản facebook
     [Documentation]     ${access_token_fb_account}    = TOKEN khi đăng nhập tài khoản Fb
     ...     Keyword này trả về thông tin của các page do fb_account làm admin, bao gồm id, access token, tên page, link page ...
     [Arguments]    ${access_token_fb_account}
