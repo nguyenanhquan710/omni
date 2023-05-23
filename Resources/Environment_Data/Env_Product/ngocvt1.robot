@@ -1,6 +1,6 @@
 *** Variables ***
 ${browser}                  headlesschrome
-${web_url}                  https://ngocvt1.kiotonline.shop:9921/man/#/
+${web_url}                  https://ngocvt1.kiotonline.shop:9921
 ${retry}                    4
 ${retry_interval}           25s
 ${timeout}                  30
@@ -69,6 +69,7 @@ ${endpoint_notifiation}         https://pos-notifiation-dev.kiotonline.shop
 #Api
 ${XTEAM_TOOL_URL}           https://kol-xteam-internal-tools-dev.kiotonline.shop
 ${API_URL}                  https://api-dev.kiotonline.shop/api
+${WARRENTY_API_URL}         https://kv-warranty-api-dev.kiotonline.shop
 ${CHANNEL_API}              https://omni-channel-api-dev.kiotonline.shop
 ${CHANNEL_API_V2}           https://omni-channel-api-dev.kiotonline.shop
 ${BRANCH_ID}                12
