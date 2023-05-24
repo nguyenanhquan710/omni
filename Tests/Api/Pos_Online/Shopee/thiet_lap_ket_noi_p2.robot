@@ -38,7 +38,7 @@ ${sku_sp_shopee_1}                  pos997524227u
     [Tags]    KOL-14337    pos-api    system     dev       shopee    config
     Kiểm tra hàng hóa KV đã được tạo                        pos1vsNposAPI274           phân bổ tồn 1 N shopee pos ol pos1vsNposAPI274
     Lấy thông tin cấu hình thiết lập                                                    shopee
-    Bật đồng bộ tồn                                                                     shopee          distribute_multimapping=True
+    Bật đồng bộ tồn                                                                     shopee          distribute_multimapping=${True}
     Thay đổi tồn cho sản phẩm KV                           pos1vsNposAPI274
     Kiểm tra hàng hóa đã mapping đúng sản phẩm qua item id                          19557157161         pos1vsNposAPI274
     Kiểm tra hàng hóa đã mapping đúng sản phẩm qua item id                          20957156206         pos1vsNposAPI274
