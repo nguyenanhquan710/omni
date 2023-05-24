@@ -1662,7 +1662,7 @@ Bật/Tắt đồng bộ đơn hàng
     Should Be Equal As Strings    ${response.status_code}    200
 
 Bật/Tắt xác nhận vận đơn chuyển hoàn
-    [Arguments]      ${san_tmdt}    ${is_confirm_Returning}=true
+    [Arguments]      ${san_tmdt}    ${is_confirm_Returning}=${True}
     ${json}=                evaluate        json.loads('''${response.text}''')    json
     ${isSyncOrder}          get from dictionary   ${json}   IsSyncOrder
     ${isSyncOnHand}         get from dictionary   ${json}   IsSyncOnHand
