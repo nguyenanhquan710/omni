@@ -18,7 +18,7 @@ Nhập 'Mật khẩu'
 
 Đăng nhập quản lý trên Kiotviet
     [Arguments]     ${URL}    ${user_name}    ${password}
-    Open browser url      ${URL}   ${browser}
+    Open browser url      ${URL}/man/   ${browser}
     Wait until page finish loading
     Nhập 'Tên đăng nhập'    ${user_name}
     Nhập 'Mật khẩu'         ${password}
