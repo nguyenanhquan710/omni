@@ -8,12 +8,7 @@ Resource           ../../Api/api_shopee.robot
 Resource           ../../Api/Pos_Online/api_facebook_pos.robot
 Resource           ../../Api/Facebook/livestream.robot
 Resource           ../../Api/Pos_Online/api_facebook_pos.robot
-Resource           ../../Api/Facebook/livesteam.robot
 Library            DateTime
-
-Suite Setup        Get BearerToken as suite variable    admin
-#Test Teardown      Close browser
-#Suite Teardown     Close all browsers
 
 *** Keywords ***
 Kiểm tra danh sách fanpage đã được kết nối

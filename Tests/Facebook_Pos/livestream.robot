@@ -8,13 +8,11 @@ Resource           ../../Api/api_shopee.robot
 Resource           ../../Api/Pos_Online/api_facebook_pos.robot
 Resource           ../../Api/Facebook/livestream.robot
 Resource           ../../Api/Pos_Online/api_facebook_pos.robot
-Resource           ../../Api/Facebook/livesteam.robot
 Resource           livestream_kw.robot
+Resource           livestream_android_appium_kw.robot
 Library            DateTime
 
 Suite Setup        Get BearerToken as suite variable    admin
-#Test Teardown      Close browser
-#Suite Teardown     Close all browsers
 
 *** Variables ***
 ${url_fb}                             https://facebook.com
@@ -63,6 +61,9 @@ Kiểm tra cột trạng thái bài đăng livetream đã lên lịch
 
 Kiểm tra cột trạng thái bài đăng livetream đang diễn ra
     [Documentation]    chờ code giao diện bật livestream fb
+    [Tags]    KOL-20977-9       system      livestream
+    Mở app facebook và đăng nhập       ${email_fb}      ${pass_fb}
+
 Kiểm tra cột trạng thái bài đăng livetream đã kết thúc
     [Documentation]    chờ code giao diện bật livestream fb
 
