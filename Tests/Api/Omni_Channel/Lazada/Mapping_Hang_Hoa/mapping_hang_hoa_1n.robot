@@ -75,16 +75,19 @@ ${ma_sp_kv_3}         automapping1nlazada
     [Teardown]     Run keywords     run keyword and ignore error            Delete product thr api  maskulzd15416
     ...             AND             run keyword and ignore error            Xóa mapping HH Lazada bằng sản phẩm trên sàn     ${lazada_shop}    ${ma_sku_lazada_2}
     ...            AND              Lấy thông tin cấu hình thiết lập        lazada
-    ...            AND              Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi        lazada              auto_mapping_product=${False}
+    ...            AND              Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi        lazada              auto_delete_mapping_product=${False}
 
 [Lazada] Kiểm tra mapping 1-n khi Bật "Tự động liên kết các mặt hàng, nếu trùng Mã hàng - SKU" bằng cách update mã hàng ở KV trùng sku trên sàn
     [Tags]    KOL-15415  lazada    system   live    dev   api    mapping
+    [Setup]    run keyword and ignore error    Delete product thr api  ${ma_sku_lazada_3}
     Xóa mapping hàng hóa trên kiotviet                                      ${ma_sku_lazada_2}
     Xóa mapping hàng hóa trên kiotviet                                      ${ma_sku_lazada_3}
     Kiểm tra hàng hóa KV đã được tạo                                        ${ma_sp_kv_3}           ${ten_sp_kv_3}
     Mapping hàng hóa trên sàn Lazada với sản phẩm KV                        ${ma_sku_lazada_2}      ${ma_sp_kv_3}
     Lấy thông tin cấu hình thiết lập                                        lazada
     Tùy chỉnh đồng bộ mapping hàng hóa                                      lazada                  auto_mapping_product=${True}
+    Lấy thông tin cấu hình thiết lập                                        lazada
+    Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi                lazada                  auto_delete_mapping_product=${False}
     Lấy thông tin cấu hình thiết lập                                        lazada
     Bật đồng bộ tồn                                                         lazada
     Lấy thông tin cấu hình thiết lập                                        lazada
@@ -99,7 +102,7 @@ ${ma_sp_kv_3}         automapping1nlazada
     Kiểm tra đồng bộ giá trên Lazada thông qua API                          ${ma_sku_lazada_3}
     [Teardown]     Run keywords     run keyword and ignore error            Delete product thr api  ${ma_sku_lazada_3}
     ...            AND              Lấy thông tin cấu hình thiết lập        lazada
-    ...            AND              Tùy chỉnh đồng bộ mapping hàng hóa      lazada                  auto_mapping_product=${False}
+    ...            AND              Tùy chỉnh đồng bộ mapping hàng hóa      lazada          auto_mapping_product=${False}
 
 [Lazada] Kiểm tra hủy bỏ liên kết 1-n khi bật "Xóa liên kết hàng hóa nếu mã hàng thay đổi" bằng cách Update mã hàng hóa ở KV
     [Tags]    KOL-15411  lazada    system   live    dev   api    mapping

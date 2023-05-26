@@ -40,7 +40,7 @@ Check đồng bộ khách hàng khi Off tính năng đồng bộ khách hàng TT
     Xóa mapping hàng hóa tiktok                                                ${tiktok_shop}               ${ma_Sku_sp_san_2[0]}    ${ma_sp_kv_2_lodate[0]}
     Tạo đơn đặt hàng tiktok có thông tin KH                                    ${ma_Sku_sp_san_2}           ${tiktok_shop}
     Kiểm tra đơn hàng trong danh sách lỗi                                      ${ma_dh_kv}
-    Mapping hàng hóa trên sàn                                                  ${tiktok_shop}               ${ma_Sku_sp_san_2[0]}    ${ma_sp_kv_2[0]}
+    Mapping hàng hóa trên sàn                                                  ${tiktok_shop}               ${ma_Sku_sp_san_2[0]}    ${ma_sp_kv_2_lodate[0]}
     Đồng bộ lại đơn hàng lỗi                                                   ${ma_dh_kv}
     Chờ đến khi đơn hàng tạo thành công                                        ${ma_dh_kv}
     Kiểm tra thông tin đơn hàng và khách hàng sau khi bật thông tin KH         ${ma_dh_kv}

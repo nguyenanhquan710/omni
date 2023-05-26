@@ -31,10 +31,10 @@ ${ten_nhom}                     auto_test
     Kiểm tra đồng bộ Tồn trên Tiktok với liên kết 1 vs N khi mapping trùng SKU          ${tiktok_shop}    ${sku_hh_san}    ${sl_ton}
     Lấy thông tin cấu hình thiết lập                                tiktok
     Tùy chỉnh đồng bộ mapping hàng hóa                              tiktok              auto_mapping_product=${False}
-    Xóa mapping hàng hóa trên sàn tiktok qua danh mục hàng hóa      ${sku_hh_san}       ${item_id_0}
+    Xóa mapping hàng hóa trên sàn tiktok                            ${tiktok_shop}    ${sku_hh_san}       ${item_id_0}
     Kiểm tra hủy liên kết 1-N giữa sản phẩm KV và sp sàn            ${sku_hh_san}       ${item_id_0}
     Tính số lượng tồn khi liên kết 1 hh KV và 2 hh sàn              ${ton_kho}
-    Kiểm tra đồng bộ Tồn trên Tiktok bằng parent item id            ${tiktok_shop}      ${sl_ton}    ${parent_item_id_1}    ${parent_item_id_2}
+    Kiểm tra đồng bộ Tồn trên Tiktok bằng parent item id            ${tiktok_shop}      ${sl_ton}    ${sku_hh_san}  ${item_id_1}    ${item_id_2}
 
 [Tiktok] Kiểm tra chức năng xóa liên kết tại DMHH khi Bật Tự động liên kết
     [Tags]     KOL-11156    tiktok      system    live    dev       api     mapping
@@ -48,8 +48,7 @@ ${ten_nhom}                     auto_test
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok        ${tiktok_shop}      ${sku_hh_san}     ${ma_hh_kv}    ${item_id_2}
     Lấy thông tin cấu hình thiết lập                                tiktok
     Tùy chỉnh đồng bộ mapping hàng hóa                              tiktok                  auto_mapping_product=${True}
-    Xóa mapping hàng hóa trên sàn tiktok qua danh mục hàng hóa khi bật trùng sku      ${ma_hh_kv}   ${item_id_0}
-    ...     Hàng đang tự động liên kết khi trùng Mã hàng - SKU. Bạn không thể hủy liên kết.
+    Kiểm tra lỗi khi xóa mapping hàng hóa                           ${tiktok_shop}      ${sku_hh_san}     Hàng đang tự động liên kết khi trùng Mã hàng - SKU. Bạn không thể hủy liên kết.
 
 [Tiktok] Check xóa hàng KV khi liên kết hh 1-N
     [Tags]     KOL-11140     tiktok      system    live    dev       api     mapping
@@ -113,3 +112,35 @@ ${ten_nhom}                     auto_test
     [Teardown]     run keywords    run keyword and ignore error     Delete product thr API     tiktokmap1N8789_11137
     ...    AND    Lấy thông tin cấu hình thiết lập                                tiktok
     ...    AND    Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi        tiktok                  auto_delete_mapping_product=${False}
+
+[Tiktok] Kiểm tra chức năng xóa liên kết tại Thiết lập cửa hàng khi bật Tự động liên kết
+    [Tags]    KOL-11157    tiktok      system    live    dev       api     mapping
+    Lấy thông tin cấu hình thiết lập                                tiktok
+    Bật đồng bộ tồn                                                 tiktok                  distribute_multimapping=${True}
+    Tạo biến hàng hóa cho sp trùng sku và sp KV                     tiktokmap1N8789          tiktokmap1N8789     11158titok maping hh 1 - N khi xóa lk DMHH
+    Lấy Item ID của sản phẩm                                        ${sku_hh_san}
+    Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_kv}         ${ten_hh_kv}
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok        ${tiktok_shop}      ${sku_hh_san}     ${ma_hh_kv}    ${item_id_0}
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok        ${tiktok_shop}      ${sku_hh_san}     ${ma_hh_kv}    ${item_id_1}
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok        ${tiktok_shop}      ${sku_hh_san}     ${ma_hh_kv}    ${item_id_2}
+    Lấy thông tin cấu hình thiết lập                                tiktok
+    Tùy chỉnh đồng bộ mapping hàng hóa                              tiktok              auto_mapping_product=${True}
+    Xóa mapping hàng hóa trên sàn tiktok qua danh sách liên kết khi bật trùng sku         ${ma_hh_kv}   ${item_id_0}
+    ...     Hàng đang tự động liên kết khi trùng Mã hàng - SKU. Bạn không thể hủy liên kết.
+
+[Tiktok] Kiểm tra mapping 1-n khi Tắt/Bật "Tự động liên kết các mặt hàng, nếu trùng Mã hàng - SKU" bằng cách thêm mới hàng hóa kv tại DMHH
+    [Documentation]     1. Tắt Tự động liên kết các mặt hàng, nếu trùng Mã hàng - SKU    2. Trên sàn có 3 hàng SKU giống nhau là abc123 và chưa có liên kết nào
+    ...     3. Tại DMHH KV: Tạo hàng có mã: abc123    =>    Mã hàng abc123 KV KHÔNG tự động liên kết với 3 sản phẩm có SKU abc123 trên sàn
+    [Tags]     KOL-11141    tiktok      system    live    dev       api     mapping
+    [Setup]     run keyword and ignore error                        Delete product thr API      tiktokmap1N8789
+    Lấy thông tin cấu hình thiết lập                                tiktok
+    Tùy chỉnh đồng bộ mapping hàng hóa                              tiktok     auto_mapping_product=${False}
+    Tạo biến hàng hóa cho sp trùng sku và sp KV                     tiktokmap1N8789          tiktokmap1N8789     11158titok maping hh 1 - N khi xóa lk DMHH
+    Lấy Item ID của sản phẩm                                        ${sku_hh_san}
+    Kiểm tra và hủy liên kết hh đối với sp trên sàn                 ${sku_hh_san}
+    Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_kv}         ${ten_hh_kv}
+    #Sleep để check sau 1 khoảng thời gian không tự động liên kết HH lên sàn
+    Chờ không đồng bộ thay đổi lên sàn
+    Kiểm tra không có liên kết giữa hh KV và sàn                    ${ma_hh_kv}    ${item_id_0}
+    Kiểm tra không có liên kết giữa hh KV và sàn                    ${ma_hh_kv}    ${item_id_1}
+    Kiểm tra không có liên kết giữa hh KV và sàn                    ${ma_hh_kv}    ${item_id_2}

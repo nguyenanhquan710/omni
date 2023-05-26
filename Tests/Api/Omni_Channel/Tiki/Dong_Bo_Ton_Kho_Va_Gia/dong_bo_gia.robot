@@ -11,7 +11,7 @@ ${ma_sp_kv}          AUTOinventoryCaseTiki
 
 *** Test Cases ***
 [Tiki] Đồng bộ giá bán trên Tiki theo bảng giá chung
-    [Tags]   KOL-1632    tiki    smoke    live      dev   api    price
+    [Tags]   KOL-1632    tiki    smoke    live      dev   api    price  system
     [Setup]    Kiểm tra hàng hóa KV đã được tạo             ${ma_sp_kv}           ${ten_sp_kv}
     Lấy thông tin cấu hình thiết lập                        tiki
     Bật đồng bộ giá                                         tiki

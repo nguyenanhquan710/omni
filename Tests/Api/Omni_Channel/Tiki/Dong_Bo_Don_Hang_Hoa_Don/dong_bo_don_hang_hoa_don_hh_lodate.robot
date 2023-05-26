@@ -37,7 +37,7 @@ Suite Setup        Login qua API
     Đồng bộ tất cả 2 hóa đơn bao gồm 1 đơn đã thêm lodate           ${ma_hd_kv_1}   ${list_so_luong_sp_1[0]}   ${ma_hd_kv_2}
     Chờ đến khi hóa đơn thay đổi trạng thái                         ${ma_hd_kv_1}   Đã lấy hàng
     Kiểm tra hóa đơn trong danh sách lỗi                            ${ma_hd_kv_2}
-    ...      ${list_ma_hang_KV_1}[0]: chưa xác định Lô/date để tạo hóa đơn;
+    ...      ${list_ma_hang_KV_1}[0]: Bạn chưa nhập đủ số lượng cần giao;
 
 [Tiki] Lô date Tắt tự động chọn lodate khi tạo hoá đơn
     [Documentation]    NOTE: Tắt tự động chọn lô date khi tạo hoá đơn

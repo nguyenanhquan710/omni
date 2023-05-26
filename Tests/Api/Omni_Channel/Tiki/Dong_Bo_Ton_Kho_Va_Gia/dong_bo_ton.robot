@@ -50,7 +50,7 @@ ${ma_sp_kv}                 AUTOinventoryCaseTiki
     [Documentation]    Bật tự động xóa liên kết khi mã hàng thay đổi. Hàng hóa A1 đang liên kết với hàng hóa A1 trên sàn
        ...             Update mã hàng A1 thành B1 cũng trùng với hàng hóa trên sàn TIKI
        ...             Expected Result: Tự động xóa mapping hàng hóa A1 với hàng A1 và mapping với hàng A2 . Đồng bộ tồn kho lên sàn
-    [Setup]     run keyword and ignore error      Cập nhật mã hàng hóa qua API                         TIKI1101       pro     KOL10286xlkhhTIKI
+    [Setup]     Run keywords    run keyword and ignore error    Delete product thr API    AT2044themHH022222    AND     run keyword and ignore error    Delete product thr API     TIKI1101
     Tạo biến hàng hóa sàn và KV                                         SPKV020             KOL10286xlkhhTIKI         KOL-110286 tiki đồng bộ tồn khi thay đổi sku
                                                                         ...                 ten_bien_sku=sku_sp_1     ten_sp_san=ten_hh_san_1
     Tạo biến hàng hóa sàn và KV                                         TIKI1101            KOL10286xlkhhTIKI         KOL-110286 tiki đồng bộ tồn khi thay đổi sku
@@ -79,7 +79,7 @@ ${ma_sp_kv}                 AUTOinventoryCaseTiki
     Kiểm tra đồng bộ tồn kho trên Tiki thông qua API                    ${sku_sp_2}          ${ton_kho}
     [Teardown]     run keywords     Lấy thông tin cấu hình thiết lập                                tiki
     ...            AND              Bật/Tắt Xóa liên kết hàng hóa nếu Mã hàng - SKU thay đổi        tiki        auto_delete_mapping_product=${False}
-    ...            AND              Cập nhật mã hàng hóa qua API                                    ${sku_sp_2}      pro     ${ma_hh_KV}    # đổi lại mã hh
+#    ...            AND              Cập nhật mã hàng hóa qua API                                    ${sku_sp_2}      pro     ${ma_hh_KV}    # đổi lại mã hh
 
 [Tiki] Kiểm tra đồng bộ tồn kho với hàng dịch vụ
     [Documentation]     1: Hàng hóa mã B1 là hàng dịch vụ  trên KV

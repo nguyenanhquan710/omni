@@ -210,7 +210,7 @@ Tạo người dùng mới
     run keyword if    '${check}'=='PASS'    Wait until page finish loading
 
 *** Variables ***
-${url_quan_ly_nguoi_dung}                           ${web_url}Users/
+${url_quan_ly_nguoi_dung}                           ${web_url}/man/#/Users
 ${textbox_tim_ten_dang_nhap}                        //input[@placeholder='Tên đăng nhập, người dùng']
 ${lick_phan_quyen}                                  //span[.='Phân quyền']
 ${label_giao_dich_dat_hang}                         //h3[.='Giao dịch']/parent::div//label[.='Đặt hàng']
