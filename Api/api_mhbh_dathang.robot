@@ -29,6 +29,7 @@ Add new order frm API
     ${jsonpath_id_kh}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_kh}
     ${jsonpath_id_sp}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].Id    ${input_ma_hang}
     ${jsonpath_gia_ban}    StringFormat.Format String    $..Data[?(@.Code == '{0}')].BasePrice    ${input_ma_hang}
+    ${endpoint_khachhang}    StringFormat.Format String    ${endpoint_khachhang}    ${input_ma_kh}
     ${get_id_kh}    Get data from API    ${endpoint_khachhang}    ${jsonpath_id_kh}
     ${endpoint_danhmuc_hh_co_dvt}    StringFormat.Format String    ${endpoint_danhmuc_hh_search_product_key}    ${BRANCH_ID}    ${input_ma_hang}
     ${get_resp_danhmuc_hh}    Get Request and return body    ${endpoint_danhmuc_hh_co_dvt}
