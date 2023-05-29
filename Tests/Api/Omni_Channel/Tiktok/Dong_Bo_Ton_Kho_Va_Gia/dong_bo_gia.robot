@@ -125,6 +125,8 @@ ${ma_Sku_sp_san}      AUTOpriceCase
     Thêm mới hàng hóa vào bảng giá qua API    ${pricebook_id}      ${id_sp_KV}        ${ma_sp_kv}
     Lấy thông tin cấu hình thiết lập          tiktok
     Bật đồng bộ giá                           tiktok               ${pricebook_id}
+    Lấy giá hàng hóa trên KV                  ${ma_sp_kv}
+    Kiểm tra đồng bộ giá trên tiktok thông qua API                 ${tiktok_shop}      ${gia_sp_kv}    ${ma_Sku_sp_san}
     Xóa bảng giá qua API                      tiktok
     Lấy giá hàng hóa trên sàn                 ${tiktok_shop}       ${ma_Sku_sp_san}
     Cập nhật giá hàng hóa API                 ${ma_sp_kv}          pro      60000

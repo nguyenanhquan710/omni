@@ -11,18 +11,18 @@ Suite Setup  Login qua API
 @{ten_sp_kv}                    AUTOinventoryCaseTIKTOK
 @{ma_Sku_sp_san}                144250
 #${tiktok_shop}                  TestBigSeller02
-@{parent_id}                    1729609114815072497
+@{parent_id}                    1729617254933629169
 ${Item_id_sp_san}               1729609114815006961
 ${ma_hh_kv}                     TP01macombo10287
 
 *** Test Cases ***
 Tạo đơn đặt hàng sàn tiktok chỉ có ItemId
     [Tags]    KOL-19867    tiktok    dev   system   api   order
-    Mapping hàng hóa trên sàn theo Itemid    ${tiktok_shop}     ${Item_id_sp_san}        ${ma_hh_KV}
-    Tạo đơn đặt hàng tiktok     ${parent_id}      ${tiktok_shop}
-    Chờ đến khi đơn hàng tạo thành công      ${ma_dh_kv}
-    Lấy ID đơn vừa tạo      ${ma_dh_kv}
-    Kiểm tra thông tin đơn hàng vừa tạo      ${ma_dh_kv}     ${phone_number}    ${sub_total}    ${name}    ${dia_chi}
+    Mapping hàng hóa trên sàn theo Itemid               ${tiktok_shop}     ${Item_id_sp_san}        ${ma_hh_KV}
+    Tạo đơn đặt hàng tiktok                             ${parent_id}      ${tiktok_shop}
+    Chờ đến khi đơn hàng tạo thành công                 ${ma_dh_kv}
+    Lấy ID đơn vừa tạo                                  ${ma_dh_kv}
+    Kiểm tra thông tin đơn hàng vừa tạo                 ${ma_dh_kv}     ${phone_number}    ${sub_total}    ${name}    ${dia_chi}
 
 *** Keywords ***
 Lấy ID đơn vừa tạo

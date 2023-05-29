@@ -26,6 +26,8 @@ ${ten_hh_kv_1}              bánh quy bơ sữa_bánh quy bơ sữa
     #case 1 bật phân bổ số lượng tồn
     Lấy thông tin cấu hình thiết lập                        tiktok
     Bật đồng bộ tồn                                         tiktok     distribute_multimapping=${True}
+    Lấy thông tin cấu hình thiết lập                        tiktok
+    Bật đồng bộ giá                                         tiktok
     Lấy thông tin hàng hóa sàn Tiktok                       ${sku_hh_san}     ten_hh_san_1    item_id_hh_1     ParentItemId_1
     Lấy thông tin hàng hóa sàn Tiktok                       ${sku_hh_san_2}     ten_hh_san_2    item_id_hh_2     ParentItemId_2
     Kiểm tra và xóa hàng hóa KV trước khi sao chép          ${sku_hh_san}
@@ -33,15 +35,15 @@ ${ten_hh_kv_1}              bánh quy bơ sữa_bánh quy bơ sữa
     Sao chép 1 hàng hóa trên sàn                            ${tiktok_shop}         ${sku_hh_san}
     Kiểm tra hàng hóa đã sao chép                           ${sku_hh_san}     "KvProductSku":"${sku_hh_san}"     "KvProductFullName":"${ten_hh_san_1}"
     # đổi tồn kho và giá
-    Thay đổi tồn - giá của sản phẩm                        ${sku_hh_san}
+    Thay đổi tồn - giá của sản phẩm                         ${sku_hh_san}
     #maping hh này với sp khác
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok        ${tiktok_shop}         ${sku_hh_san_2}     ${sku_hh_san}
     #Kiểm tra đồng bộ giá
     Kiểm tra đồng bộ giá trên tiktok thông qua API          ${tiktok_shop}    ${gia_moi}     ${sku_hh_san}
     Kiểm tra đồng bộ giá trên tiktok thông qua API          ${tiktok_shop}    ${gia_moi}     ${sku_hh_san_2}
     # kiểm tra đồng bộ tồn
-    Tính số lượng tồn khi liên kết 1 hh KV và 2 hh sàn       ${ton_kho_moi}
-    Kiểm tra đồng bộ Tồn trên Tiktok bằng parent item id        ${tiktok_shop}     ${sl_ton}     ${ParentItemId_1}    ${ParentItemId_2}
+    Tính số lượng tồn khi liên kết 1 hh KV và 2 hh sàn      ${ton_kho_moi}
+    Kiểm tra đồng bộ Tồn trên Tiktok bằng parent item id    ${tiktok_shop}     ${sl_ton}     ${sku_hh_san}    ${item_id_hh_1}
     # CASE 2    Bật đồng bộ tồn
     [Teardown]     delete product thr api                   ${sku_hh_san}
 

@@ -223,7 +223,7 @@ ${ten_sp_kv_nkd}                sản phẩm test đơn hh ngừng kinh doanh
      [Tags]    KOL-14026    tiktok    dev   system   api   order
      Lấy thông tin cấu hình thiết lập                           tiktok
      Bật/Tắt đồng bộ đơn hàng                                   tiktok
-     Bật/Tắt xác nhận vận đơn chuyển hoàn                       tiktok        False
+     Bật/Tắt xác nhận vận đơn chuyển hoàn                       tiktok        ${False}
      Kiểm tra hàng hóa KV đã được tạo                           ${ma_sp_kv[0]}       ${ten_sp_kv[0]}
      Mapping hàng hóa trên sàn                                  ${tiktok_shop}       ${ma_Sku_sp_san[0]}    ${ma_sp_kv[0]}
      Tạo đơn đặt hàng tiktok                                    ${ma_Sku_sp_san}     ${tiktok_shop}

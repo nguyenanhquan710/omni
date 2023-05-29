@@ -6,6 +6,11 @@ Resource    ../../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Chờ không đồng bộ thay đổi lên sàn
     Sleep    1m
 
+Mapping hàng hóa trên sàn
+    [Arguments]     ${input_tiktok}       ${ma_Sku_sp_san}      ${ma_hh_KV}
+    run keyword and ignore error          Delete product mapping Tiktok thr API        ${input_tiktok}     ${ma_Sku_sp_san}    ${ma_hh_KV}
+    API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok       ${input_tiktok}     ${ma_Sku_sp_san}     ${ma_hh_KV}
+
 Xóa mapping hàng hóa trên sàn tiktok qua danh sách liên kết khi bật trùng sku
     [Arguments]     ${sku_hh_san}    ${item_id}    @{check_msg}
     ${resp}     xóa mapping hàng hóa trên sàn tiktok   ${tiktok_shop}    ${sku_hh_san}    ${item_id}    auto_mapping_pr=Yes
@@ -20,9 +25,14 @@ Kiểm tra không có liên kết giữa hh KV và sàn
 
 Xóa mapping hàng hóa trên sàn tiktok qua danh mục hàng hóa khi bật trùng sku
     [Arguments]     ${ma_hh_kv}    ${item_id}    @{check_msg}
-    ${check}    run keyword and return status    xóa mapping hàng hóa trên sàn tiktok qua danh mục hàng hóa     ${ma_hh_kv}    ${item_id}
+    ${check}    run keyword and return status    Xóa mapping hàng hóa trên sàn tiktok qua danh mục hàng hóa     ${ma_hh_kv}    ${item_id}
     should be equal as strings     ${check}    False
     ${resp}     xóa mapping hàng hóa trên sàn tiktok qua danh mục hàng hóa     ${ma_hh_kv}    ${item_id}    check_msg=yes
+    should contains       ${resp.text}    @{check_msg}
+
+Kiểm tra lỗi khi xóa mapping hàng hóa
+    [Arguments]     ${input_tiktok}     ${ma_Sku_sp_san}    ${auto_mapping_pr}=no   @{check_msg}
+    ${resp}     Xóa mapping hàng hóa trên sàn tiktok    ${input_tiktok}     ${ma_Sku_sp_san}    auto_mapping_pr=${auto_mapping_pr}
     should contains       ${resp.text}    @{check_msg}
 
 Lấy tồn kho HH KV
@@ -180,3 +190,8 @@ Tạo biến hàng hóa cho sp trùng sku và sp KV
     END
     set test variable     ${ma_hh_KV}    ${ma_hh_KV}
     set test variable     ${ten_hh_KV}    ${ten_hh_KV}
+
+Lấy product id của hàng hóa tiktok
+    [Arguments]    ${ma_sku_tiktok}
+    ${response}     Get item information via tiktok api    ${tiktok_shop}    ${ma_sku_tiktok}
+    set test variable    ${product_id_tiktok}       ${response.json()['data']['product_id']}

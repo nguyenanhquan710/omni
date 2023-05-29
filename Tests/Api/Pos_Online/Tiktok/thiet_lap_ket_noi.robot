@@ -44,7 +44,7 @@ ${ten_sp_kv}                        14289 Liên kết hh cho Tiktok thiết lậ
     [Documentation]    check liên kết 1-n trên danh mục hh đang lỗi ko hiển thị, đang chờ dev build trên staging
     [Tags]    KOL-14290     pos-api    system     dev       tiktok
     Lấy thông tin cấu hình thiết lập                                tiktok
-    Bật đồng bộ tồn                                                 tiktok                  distribute_multimapping=True
+    Bật đồng bộ tồn                                                 tiktok                  distribute_multimapping=${True}
     Tạo biến hàng hóa cho sp trùng sku và sp KV                     tiktokmap1N8789          tiktokmap1N8789     11158titok maping hh 1 - N khi xóa lk DMHH
     Lấy Item ID của sản phẩm                                        ${sku_hh_san}
     Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_kv}         ${ten_hh_kv}

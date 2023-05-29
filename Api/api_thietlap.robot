@@ -1573,9 +1573,9 @@ Bật đồng bộ tồn
     run keyword if      '${distribute_multimapping}'!='no'    set to dictionary       ${json['OmniChannelSettings']}     DistributeMultiMapping    ${distribute_multimapping}
     set to dictionary       ${json}     SyncOnHandFormula    ${so_luong_ban}
     set to dictionary       ${json}     IsSyncOnHand         ${True}
-    ${san_tmdt}    convert to title case    ${san_tmdt}
+    ${san_tmdt_param}    convert to title case    ${san_tmdt}
     ${new_json}    create dictionary
-    ...     ${san_tmdt}App=${json}
+    ...     ${san_tmdt_param}App=${json}
     ...     IsSyncPrice=${isSyncPrice}
     ...     IsSyncOnHand=${True}
     ...     IsSyncOrder=${isSyncOrder}
@@ -1662,7 +1662,7 @@ Bật/Tắt đồng bộ đơn hàng
     Should Be Equal As Strings    ${response.status_code}    200
 
 Bật/Tắt xác nhận vận đơn chuyển hoàn
-    [Arguments]      ${san_tmdt}    ${is_confirm_Returning}=true
+    [Arguments]      ${san_tmdt}    ${is_confirm_Returning}=${True}
     ${json}=                evaluate        json.loads('''${response.text}''')    json
     ${isSyncOrder}          get from dictionary   ${json}   IsSyncOrder
     ${isSyncOnHand}         get from dictionary   ${json}   IsSyncOnHand
