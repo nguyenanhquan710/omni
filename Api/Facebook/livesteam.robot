@@ -7,7 +7,6 @@ Library           RequestsLibrary
 Library           String
 Library           StringFormat
 Library           BuiltIn
-Library           Common/Lib/authorize.py
 Resource          ../api_access.robot
 Resource          ../api_hanghoa.robot
 Resource          ../api_nhanvien.robot
