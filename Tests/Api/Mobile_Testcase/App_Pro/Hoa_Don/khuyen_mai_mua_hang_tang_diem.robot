@@ -11,5 +11,6 @@ ${ma_hh_kv}                 hh_km_mua_hang_tang_diem
     [Documentation]
     [Tags]    KOL-20467    smoke    system    api-mobile    pro    live    dev     facebook
     Thiết lập tích điểm hóa đơn         ${true}        ${false}
-    Kiểm tra CTKM mua hàng theo số lượng KM tặng thêm % tích điểm     CTKM mua hang tang diem theo %      6     40
+    Kiểm tra CTKM mua hàng theo số lượng KM tặng thêm % tích điểm     CTKM20467 KM hàng hóa tặng điểm (mua 3 tặng 40% điểm)      CTKM20467     3     40
     Lấy thông tin lịch sử tích điểm của khách hàng      ${page_id_facebook}    ${social_id}
+    Kiểm tra hàng hóa KV đã được tạo     KOL20467HDTD     KOL-20467 hh tích điểm hd 1111      gia_ban=70000    ton=2000
