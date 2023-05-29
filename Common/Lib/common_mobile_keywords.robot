@@ -25,3 +25,8 @@ Click element mobile and wait
     Wait Element Mobile And Input Text    ${locator}    ${timeout}
     AppiumLibrary.click element    ${locator}
     Wait for element mobile to appear on page    ${expectedItem}    ${timeout}
+
+Click Element Mobile At Coordinates
+    [Arguments]     ${coordinate_X}     ${coordinate_y}
+    AppiumLibrary.Click Element At Coordinates    ${coordinate_X}     ${coordinate_y}
+
