@@ -7,7 +7,7 @@ ${page_fb_1}        Page này dùng để spam những kẻ đáng ghét ahihi
 ${page_fb_2}        U là trời.
 *** Test Cases ***
 Check trường hợp không có bài đang phát trực tiếp trên page
-    [Tags]     KOL-4       system      livestream
+    [Tags]     KOL-xxxxx       system      livestream
     Đăng nhập quản lý trên Kiotviet                 ${web_url}    ${account}    ${password}
     Đăng nhập Facebook Pos                          ${email_fb}   ${pass_fb}
     sale_online.Chuyển đổi page                     ${page_fb_1}
