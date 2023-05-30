@@ -64,6 +64,9 @@ Kiểm tra cột trạng thái bài đăng livetream đang diễn ra
     [Tags]    KOL-20977-9       system      livestream
     Mở app facebook và đăng nhập       ${email_fb}      ${pass_fb}
     Chuyển tài khoản sang page      ${page_fb_1}
+    Tạo livestream trên page
+    sleep    30s
+    Tắt livestream trên page
 
 Kiểm tra cột trạng thái bài đăng livetream đã kết thúc
     [Documentation]    chờ code giao diện bật livestream fb
