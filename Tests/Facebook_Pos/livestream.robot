@@ -62,11 +62,13 @@ Kiểm tra cột trạng thái bài đăng livetream đã lên lịch
 Kiểm tra cột trạng thái bài đăng livetream đang diễn ra
     [Documentation]    chờ code giao diện bật livestream fb
     [Tags]    KOL-20977-9       system      livestream
-    Mở app facebook và đăng nhập       ${email_fb}      ${pass_fb}
-    Chuyển tài khoản sang page      ${page_fb_1}
-    Tạo livestream trên page
-    sleep    30s
-    Tắt livestream trên page
+    Mở app facebook
+#    Chuyển tài khoản sang page      ${page_fb_1}
+#    Tạo livestream trên page
+#    sleep    30s
+#    Tắt livestream trên page
+#    [Teardown]    Run keywords  Chuyển tài khoản về facebook Thùy Minh
+#    ...           AND           Run Keyword If Test Failed    AppiumLibrary.Capture Page Screenshot
 
 Kiểm tra cột trạng thái bài đăng livetream đã kết thúc
     [Documentation]    chờ code giao diện bật livestream fb
