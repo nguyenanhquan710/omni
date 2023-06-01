@@ -9,7 +9,7 @@ Test Setup    Login qua API
 ${item_id}
 *** Test Cases ***
 [Shopee] Check On thiết lập tự động sao chép khi có hàng hóa mới
-    [Tags]    KOL-16473    shopee    smoke       dev  api    order
+    [Tags]    KOL-16473    shopee    smoke    dev  api    order     system
     Lấy thông tin cấu hình thiết lập                    shopee
     Bật/Tắt tự động sao chép hàng hóa khi có hàng hóa mới tạo trên sàn     shopee     is_auto_copy_product=${True}
     Đăng bán sản phẩm lên sàn với hàng không có phân loại
