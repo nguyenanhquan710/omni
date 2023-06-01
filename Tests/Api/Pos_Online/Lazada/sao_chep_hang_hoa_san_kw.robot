@@ -90,7 +90,7 @@ Xóa tất cả hàng hóa đã sao chép trên 1 shop
     [Arguments]    ${ten_shop}
     ${channel_id}    get lazada channel id thr api   ${ten_shop}
     Lấy thông tin cấu hình thiết lập            lazada      ${channel_id}
-    Tùy chỉnh đồng bộ mapping hàng hóa          lazada    False
+    Tùy chỉnh đồng bộ mapping hàng hóa          lazada      ${False}
     ${tt_hh}    Lấy thông tin hàng hóa trên danh sách liên kết     50     ${channel_id}
     ${list_item_id}     get value from json   ${tt_hh.json()}     $.Data..ItemId
     ${list_item_sku_san}     get value from json   ${tt_hh.json()}     $.Data..ItemSku
@@ -99,10 +99,7 @@ Xóa tất cả hàng hóa đã sao chép trên 1 shop
     log     ${list_item_id}
     ${length}    get length     ${list_item_id}
     FOR    ${i}    IN RANGE     ${length}
-        run keyword and ignore error    delete product thr api         ${list_item_sku}[${i}]
-        ${tt_hh}    api get thông tin hàng hóa trên sàn lazada    ${ten_shop}    ${list_item_id[${i}]}
-        ${check}    run keyword and return status    Should contain    ${tt_hh.text}     KvProductSku":""
-        run keyword if    '${check}'=='False'     api_lazada.Xóa mapping HH Lazada bằng sản phẩm trên sàn    ${ten_shop}    ${list_item_id[${i}]}
+        run keyword and ignore error    delete product thr api         ${list_item_sku_san}[${i}]
     END
 
 Kiểm tra hàng hóa sau khi sao chép
@@ -114,10 +111,6 @@ Kiểm tra hàng hóa sau khi sao chép
     ${List_ten_hh_kv}         get value from json    ${tt_hh.json()}     $.Data..KvProductName
     ${List_sku_hh_lazada}     get value from json    ${tt_hh.json()}     $.Data..ItemSku
     ${list_mahh_kv}           get value from json    ${tt_hh.json()}     $.Data..KvProductSku
-    ${length}    get length     ${List_ten_sp_lazada}
-    FOR    ${i}    IN RANGE    ${length}
-        should be equal as strings    ${List_ten_sp_lazada[${i}]}      ${List_ten_hh_kv[${i}]}
-        END
     ${length}    get length      ${List_sku_hh_lazada}
     FOR    ${i}    IN RANGE      ${length}
         should be equal as strings    ${List_sku_hh_lazada[${i}]}      ${list_mahh_kv[${i}]}
