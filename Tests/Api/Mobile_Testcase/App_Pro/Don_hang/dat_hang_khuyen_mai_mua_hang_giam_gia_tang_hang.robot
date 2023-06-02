@@ -12,7 +12,7 @@ ${social_id}                8968027713271419
     Kiểm tra chương trình khuyến mại giảm giá VNĐ đã được tạo               Chương trình KM Mobile KOL-18985 001        KOL18985001         100000      5000
     Tạo đơn hàng có giảm giá đơn hàng VNĐ 1 dòng                            ${page_id_facebook}       ${social_id}     mobile19313order     4     KOL18985001
     # lỗi kiểm tra đơn hàng => chờ việt check lại màn hình đặt hàng
-    Kiểm tra chi tiết đơn hàng vừa tạo                                       ${ma_don_hang}       "PromotionInfo":"19313 mobile tạo đơn đặt hàng có KM ĐH"
+    Kiểm tra chi tiết đơn hàng vừa tạo                                       ${ma_don_hang}       "PromotionInfo":"Chương trình KM Mobile KOL-18985 001
 
 [Đặt hàng] Tạo đơn đặt hàng với hàng hóa có nhiều dòng thuộc CTKM - gian hàng không áp dụng gộp chương trình khuyến mãi - mua nhiều hàng tặng nhiều hàng
     [Tags]     KOL-19316    smoke    api-mobile    pro    live    dev     facebook
