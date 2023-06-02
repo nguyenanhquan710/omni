@@ -17,8 +17,15 @@ Tạo hóa đơn Áp dụng gộp CTKM giá bán theo số lượng mua + CTKM t
     set test variable        ${ma_hoa_don}      ${resp.json()['Code']}
 
 Tạo hóa đơn Áp dụng gộp CTKM tặng hàng + CTKM tích điểm
-    [Arguments]     ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}      ${promotion_code_1}     ${promotion_code_2}
-    ${resp}    Tạo hóa đơn mobile Áp dụng gộp CTKM tặng hàng + CTKM tích điểm    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}      ${promotion_code_1}     ${promotion_code_2}
+    [Arguments]     ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}      ${ma_hh_km}     ${so_luong_hh_km}     ${promotion_code_1}     ${promotion_code_2}
+    ${resp}    Tạo hóa đơn mobile Áp dụng gộp CTKM tặng hàng + CTKM tích điểm    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}
+    ...    ${ma_hh_km}     ${so_luong_hh_km}     ${promotion_code_1}     ${promotion_code_2}
+    set test variable        ${ma_hoa_don}      ${resp.json()['Code']}
+
+Tạo hóa đơn áp dụng gộp CTKM hóa đơn giảm giá hàng + CTKM tích điểm
+    [Arguments]     ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}      ${ma_hh_tang}     ${so_luong_hh_tang}     ${promotion_code_1}     ${promotion_code_2}
+    ${resp}    Tạo hóa đơn mobile Áp dụng gộp CTKM hóa đơn giảm giá hàng + CTKM tích điểm    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}
+    ...    ${ma_hh_tang}     ${so_luong_hh_tang}    ${promotion_code_1}     ${promotion_code_2}
     set test variable        ${ma_hoa_don}      ${resp.json()['Code']}
 
 Tính điểm tích điểm theo điểm cộng cho hàng hóa sau khi bán hàng
