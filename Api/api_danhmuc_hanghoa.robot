@@ -1538,6 +1538,43 @@ Tạo hàng hoá KV trên trang Danh mục qua API
     Should Be Equal As Strings    ${resp1.status_code}    200
     Log to Console    ${resp1.json()}
 
+Tạo hàng hoá đơn vị tính có 1 giá trị quy đổi trang Danh mục qua API
+    [Documentation]     Ví dụ đơn vị cơ bản là chiếc thì khi thêm đơn vị tính là Thùng (hoặc hộp) với giá trị quy đổi là 10 (thì ta sẽ có 1 * HH 1 - THÙNG = 10 * HH1 - chiếc)
+    ...    Thì ta sẽ có HH đơn vị tính ĐV tính theo thùng (${don_vi_quy_doi}) + chiếc (${don_vi_co_ban} ) 1 thùng = 10 (${gia_tri_quy_doi}) chiếc
+    [Arguments]    ${ui_product_code}    ${ten_sp}    ${ten_nhom}    ${gia_ban}    ${giavon}    ${ton}     ${don_vi_co_ban}
+    ...    ${don_vi_quy_doi}     ${gia_tri_quy_doi}    ${is_reward_point}=false     ${diem_quy_doi}=10000
+    #Tính điểm nếu có tích điêm. ${diem_quy_doi} là ví dụ 10000 vnđ = 1 điểm, nếu giá hh là 90.000    -> thì hàng hóa này đc tích 9 điểm
+    ${tich_diem}    evaluate    ${gia_ban}//${diem_quy_doi}
+    ${tich_diem}     set variable if    '${is_reward_point}'=='false'         0      ${tich_diem}
+    ${tich_diem_dvt}     evaluate      ${tich_diem}*${gia_tri_quy_doi}
+    ${tich_diem_dvt}     set variable if    '${is_reward_point}'=='false'         0      ${tich_diem_dvt}
+    #
+    ${retailer_id}    get retailerid
+    ${cat_id}    Hanghoa.Get category ID    ${ten_nhom}
+    log    ${cat_id}
+    ###Tính các giá trị quy đổi từ ĐV cơ bản -> đơn vị quy đổi
+    ${ton_kho_qd}     evaluate    ${ton}/${gia_tri_quy_doi}
+    ${gia_ban_qd}     evaluate    ${gia_ban}
+    ###
+    ${format_data}    catenate    {"Id":0,"ProductType":2,"CategoryId":${cat_id},"CategoryName":"","isActive":false,"VariantCount":0,"AllowsSale":true,"isDeleted":false,"Code":"${ui_product_code}","BasePrice":${gia_ban},"Cost":${giavon},"LatestPurchasePrice":0,"OnHand":${ton},"OnOrder":0,"OnHandCompareMin":0,"OnHandCompareMax":0,"CompareOnHand":0,"CompareCost":0,"CompareBasePrice":0,"CompareCode":"","CompareBarcode":"","CompareUnit":"","Reserved":0,"ActualReserved":0,"MinQuantity":0,"MaxQuantity":999999999,"CustomId":0,"CustomValue":0,"MasterProductId":0,"Unit":"${don_vi_co_ban}","ConversionValue":1,"OrderTemplate":"","IsLotSerialControl":false,"IsRewardPoint":${is_reward_point},"FormulaCount":0,"Barcode":"","oldBaseUnit":"","Description":"","GenuineGuarantees":[],"StoreGuarantees":[],"RepeatGuarantee":{"Uuid":-1,"TimeType":2,"ProductId":0,"RetailerId":${retailer_id},"Description":"Toànbộsảnphẩm"},"ProductFormulas":[],"Name":"${ten_sp}","RewardPoint":${tich_diem},"ProductUnits":[{"Id":0,"Unit":"${don_vi_quy_doi}","Code":"${ui_product_code}-1","ConversionValue":${gia_tri_quy_doi},"BasePrice":${gia_ban}0,"AllowsSale":true,"Cost":${giavon}0,"OnHand":${ton_kho_qd},"RewardPoint":${tich_diem_dvt}}],"FullName":"","MasterCode":"","ListUnitPriceBookDetail":null,"MasterUnitIdClone":null,"ProductFormulasOld":[],"ProductImages":[]},{"Id":0,"ProductType":2,"CategoryId":${cat_id},"CategoryName":"","isActive":false,"VariantCount":0,"AllowsSale":true,"isDeleted":false,"Code":"${ui_product_code}-1","BasePrice":${gia_ban}0,"Cost":${giavon}0,"LatestPurchasePrice":0,"OnHand":${ton_kho_qd},"OnOrder":0,"OnHandCompareMin":0,"OnHandCompareMax":0,"CompareOnHand":0,"CompareCost":0,"CompareBasePrice":0,"CompareCode":"","CompareBarcode":"","CompareUnit":"","Reserved":0,"ActualReserved":0,"MinQuantity":0,"MaxQuantity":0,"CustomId":0,"CustomValue":0,"MasterProductId":0,"Unit":"${don_vi_quy_doi}","ConversionValue":${gia_tri_quy_doi},"OrderTemplate":"","IsLotSerialControl":false,"IsRewardPoint":true,"FormulaCount":0,"Barcode":"","oldBaseUnit":"","Description":"","GenuineGuarantees":[],"StoreGuarantees":[],"RepeatGuarantee":{"Uuid":-1,"TimeType":2,"ProductId":0,"RetailerId":${retailer_id},"Description":"Toànbộsảnphẩm"},"ProductFormulas":[],"Name":"${ten_sp}","RewardPoint":${tich_diem_dvt},"ProductUnits":[{"Id":0,"Unit":"${don_vi_quy_doi}","Code":"${ui_product_code}-1","ConversionValue":${gia_tri_quy_doi},"BasePrice":${gia_ban}0,"AllowsSale":true,"Cost":${giavon}0,"OnHand":${ton_kho_qd},"RewardPoint":${tich_diem_dvt}}],"FullName":"","MasterCode":"","MasterUnitIdClone":null,"ProductFormulasOld":[],"ProductImages":[]}
+#    ${format_data}    catenate    {"Id":0,"ProductType":2,"CategoryId":1322873,"CategoryName":"","isActive":false,"VariantCount":0,"AllowsSale":true,"isDeleted":false,"Code":"DVT001","BasePrice":22222,"Cost":1111,"LatestPurchasePrice":0,"OnHand":333,"OnOrder":0,"OnHandCompareMin":0,"OnHandCompareMax":0,"CompareOnHand":0,"CompareCost":0,"CompareBasePrice":0,"CompareCode":"","CompareBarcode":"","CompareUnit":"","Reserved":0,"ActualReserved":0,"MinQuantity":0,"MaxQuantity":999999999,"CustomId":0,"CustomValue":0,"MasterProductId":0,"Unit":"cái","ConversionValue":1,"OrderTemplate":"","IsLotSerialControl":false,"IsRewardPoint":true,"FormulaCount":0,"Barcode":"","oldBaseUnit":"","Description":"","GenuineGuarantees":[],"StoreGuarantees":[],"RepeatGuarantee":{"Uuid":-1,"TimeType":2,"ProductId":0,"RetailerId":1139555,"Description":"Toànbộsảnphẩm"},"ProductFormulas":[],"Name":"sinhtạoratestDVT","RewardPoint":2,"ProductUnits":[{"Id":0,"Unit":"Thùng","Code":"DVT001-1","ConversionValue":10,"BasePrice":222220,"AllowsSale":true,"Cost":11110,"OnHand":33.3,"RewardPoint":22}],"FullName":"","MasterCode":"","ListUnitPriceBookDetail":null,"MasterUnitIdClone":null,"ProductFormulasOld":[],"ProductImages":[]},{"Id":0,"ProductType":2,"CategoryId":1322873,"CategoryName":"","isActive":false,"VariantCount":0,"AllowsSale":true,"isDeleted":false,"Code":"DVT001-1","BasePrice":222220,"Cost":11110,"LatestPurchasePrice":0,"OnHand":33.3,"OnOrder":0,"OnHandCompareMin":0,"OnHandCompareMax":0,"CompareOnHand":0,"CompareCost":0,"CompareBasePrice":0,"CompareCode":"","CompareBarcode":"","CompareUnit":"","Reserved":0,"ActualReserved":0,"MinQuantity":0,"MaxQuantity":0,"CustomId":0,"CustomValue":0,"MasterProductId":0,"Unit":"Thùng","ConversionValue":10,"OrderTemplate":"","IsLotSerialControl":false,"IsRewardPoint":true,"FormulaCount":0,"Barcode":"","oldBaseUnit":"","Description":"","GenuineGuarantees":[],"StoreGuarantees":[],"RepeatGuarantee":{"Uuid":-1,"TimeType":2,"ProductId":0,"RetailerId":1139555,"Description":"Toànbộsảnphẩm"},"ProductFormulas":[],"Name":"sinhtạoratestDVT","RewardPoint":22,"ProductUnits":[{"Id":0,"Unit":"Thùng","Code":"DVT001-1","ConversionValue":10,"BasePrice":222220,"AllowsSale":true,"Cost":11110,"OnHand":33.3,"RewardPoint":22}],"FullName":"","MasterCode":"","MasterUnitIdClone":null,"ProductFormulasOld":[],"ProductImages":[]}
+#
+    log    ${format_data}
+    ${data}    Evaluate    (None, '[${format_data}]')
+    ${branch_pr_cost}   Set Variable    {"Id":${BRANCH_ID},"Name":"Chi nhánh trung tâm"}
+    ${branch_pr_cost}     Evaluate    (None, '[${branch_pr_cost}]')
+    ${payload}    Create Dictionary    ListProducts=${data}     BranchForProductCostss=${branch_pr_cost}
+    Log    ${payload}
+    ${header}    Create Dictionary    Authorization=${bearertoken}  retailer=${RETAILER_NAME}   branchid=${BRANCH_ID}     accept=application/json, text/plain, */*
+    Create Session    lolo    ${API_URL}    cookies=${resp.cookies}    verify=True    debug=1   timeout=${timeout}     max_retries=${max_retries}
+    ${resp1}=    Post Request    lolo    /products/addmany    files=${payload}  headers=${header}
+    Log    ${resp1.request.body}
+    Log    ${resp1.text}
+    Log    ${resp1.json()}
+    log    ${resp1.status_code}
+    Should Be Equal As Strings    ${resp1.status_code}    200
+    Log to Console    ${resp1.json()}
+
 Xoá hàng hoá KV qua API
     [Documentation]    xoá 1 hoặc nhiều hàng hoá trên KV qua API
     [Arguments]    @{list_product_codes}
@@ -2599,6 +2636,15 @@ Kiểm tra hàng hóa KV đã được tạo
     [Arguments]     ${ma_hh}    ${ten_hh}   ${nhom_hh}=auto_test    ${gia_ban}=66000    ${giavon}=50000    ${ton}=1000     ${is_reward_point}=false
     ${get_pr_id_1}    Get product ID    ${ma_hh}
     run keyword if    '${get_pr_id_1}'=='0'    Tạo hàng hoá KV trên trang Danh mục qua API     ${ma_hh}     ${ten_hh}    ${nhom_hh}   ${gia_ban}    ${giavon}    ${ton}     is_reward_point=${is_reward_point}
+
+Kiểm tra hàng hóa Đơn vị tính KV đã được tạo
+    [Documentation]    Ví dụ đơn vị cơ bản là chiếc thì khi thêm đơn vị tính là Thùng (hoặc hộp) với giá trị quy đổi là 10 (thì ta sẽ có 1 * HH 1 - THÙNG = 10 * HH1 - chiếc)
+    ...    Thì ta sẽ có HH đơn vị tính ĐV tính theo thùng (${don_vi_quy_doi}) + chiếc (${don_vi_co_ban} ) 1 thùng = 10 (${gia_tri_quy_doi}) chiếc
+    [Arguments]      ${ma_hh}    ${ten_sp}    ${ten_nhom}    ${gia_ban}    ${giavon}    ${ton}     ${don_vi_co_ban}
+    ...    ${don_vi_quy_doi}     ${gia_tri_quy_doi}    ${is_reward_point}=false
+    ${get_pr_id_1}    Get product ID    ${ma_hh}
+    run keyword if    '${get_pr_id_1}'=='0'    Tạo hàng hoá đơn vị tính có 1 giá trị quy đổi trang Danh mục qua API     ${ma_hh}    ${ten_sp}    ${ten_nhom}    ${gia_ban}    ${giavon}    ${ton}     ${don_vi_co_ban}
+    ...    ${don_vi_quy_doi}     ${gia_tri_quy_doi}    is_reward_point=${is_reward_point}
 
 Kiểm tra hàng hóa lodate KV đã được tạo
     [Arguments]     ${ma_hh}    ${ten_hh}   ${nhom_hh}=auto_test    ${gia_ban}=66000    ${dv_co_ban}=cái   ${ten_lo}=ABC    ${sum_soluong}=100000    ${gianhap}=1000

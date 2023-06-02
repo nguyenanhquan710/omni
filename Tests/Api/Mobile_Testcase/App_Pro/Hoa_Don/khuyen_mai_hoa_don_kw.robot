@@ -6,7 +6,31 @@ Resource                ../../../../../Api/Mobile_Pro/khuyen_mai_hoa_don.robot
 
 *** Variables ***
 *** Keywords ***
-Tính điểm tích điểm cho hàng hóa sau khi bán hàng
+Tạo hóa đơn được tặng điểm theo điểm cộng + % cho hàng hóa thường
+    [Arguments]     ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}      ${promotion_code_1}     ${promotion_code_2}
+    ${resp}    Tạo hóa đơn mobile được tặng điểm theo điểm cộng + % cho hàng hóa thường    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}      ${promotion_code_1}     ${promotion_code_2}
+    set test variable        ${ma_hoa_don}      ${resp.json()['Code']}
+
+Tạo hóa đơn Áp dụng gộp CTKM giá bán theo số lượng mua + CTKM tích điểm
+    [Arguments]     ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}      ${promotion_code_1}     ${promotion_code_2}
+    ${resp}    Tạo hóa đơn mobile Áp dụng gộp CTKM giá bán theo số lượng mua + CTKM tích điểm    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}      ${promotion_code_1}     ${promotion_code_2}
+    set test variable        ${ma_hoa_don}      ${resp.json()['Code']}
+
+Tạo hóa đơn Áp dụng gộp CTKM tặng hàng + CTKM tích điểm
+    [Arguments]     ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}      ${promotion_code_1}     ${promotion_code_2}
+    ${resp}    Tạo hóa đơn mobile Áp dụng gộp CTKM tặng hàng + CTKM tích điểm    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}      ${promotion_code_1}     ${promotion_code_2}
+    set test variable        ${ma_hoa_don}      ${resp.json()['Code']}
+
+Tính điểm tích điểm theo điểm cộng cho hàng hóa sau khi bán hàng
+    [Arguments]    ${ma_hh_kv}     ${so_luong_ban}      ${ma_khuyen_mai_tich_diem}
+    ${pr_inf}     get product kv info thr api     ${ma_hh_kv}
+    ${reward_point}    set variable     ${pr_inf.json()['Data'][1]['RewardPoint']}
+    ${resp}     Lấy thông tin chương trình khuyến mại     ${ma_khuyen_mai_tich_diem}
+    ${diem_thuong}    set variable    ${resp.json()['Data'][0]['SalePromotions'][0]['GiftPoint']}
+    ${diem_tich_diem}    evaluate     ${reward_point}*${so_luong_ban} +${diem_thuong}
+    set test variable    ${diem_tich_diem}    ${diem_tich_diem}
+
+Tính điểm tích điểm theo % cho hàng hóa sau khi bán hàng
     [Arguments]    ${ma_hh_kv}     ${so_luong_ban}      ${ma_khuyen_mai_tich_diem}
     ${pr_inf}     get product kv info thr api     ${ma_hh_kv}
     ${reward_point}    set variable     ${pr_inf.json()['Data'][1]['RewardPoint']}
@@ -36,6 +60,11 @@ So sánh lịch sử tích điểm sau khi tạo hóa đơn
 Tạo hóa đơn nằm trong CTKM là hàng hóa thuộc nhóm hàng cha được tích điểm
     [Arguments]     ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}       ${promotion_code}
     ${resp}    Tạo hóa đơn mobile nằm trong CTKM là hàng hóa thuộc nhóm hàng cha được tích điểm      ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}     ${promotion_code}
+    set test variable        ${ma_hoa_don}      ${resp.json()['Code']}
+
+Tạo hóa đơn được tặng điểm cho hàng hóa thường
+    [Arguments]     ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}       ${promotion_code}
+    ${resp}    Tạo hóa đơn mobile được tặng điểm cho hàng hóa thường     ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}     ${promotion_code}
     set test variable        ${ma_hoa_don}      ${resp.json()['Code']}
 
 Tạo hóa đơn gộp KM hàng hóa Mua hàng giảm giá hàng và KM hóa đơn giảm giá hàng
@@ -132,10 +161,16 @@ Kiểm tra CTKM mua hàng hóa giảm giá hàng thuộc nhóm hàng hóa theo %
     run keyword if     '${check}'=='False'    Tạo chương trình khuyến mại cho hàng hóa theo hình thức mua hàng giảm giá hàng hóa theo nhóm %     ${campaign_name}     ${ten_nhom_hang}    ${phan_tram_gg}    ${campaign_code}
 
 Kiểm tra CTKM mua hàng theo số lượng KM tặng thêm % tích điểm
-    [Arguments]     ${campaign_name}     ${campaign_code}     ${so_luong_han_muc}      ${phan_tram_diem_tang}
+    [Arguments]     ${campaign_name}     ${campaign_code}     ${so_luong_han_muc}      ${phan_tram_diem_tang}    ${is_fixed_quantity}=False
     ${resp}    Lấy thông tin chương trình khuyến mại                               ${campaign_code}
     ${check}    run keyword and return status        should match regexp    ${resp.text}     "Id":\\d+
-    run keyword if     '${check}'=='False'    Tạo CTKM hàng hóa mua hàng theo số lượng KM tặng thêm % tích điểm     ${campaign_name}     ${campaign_code}     ${so_luong_han_muc}      ${phan_tram_diem_tang}
+    run keyword if     '${check}'=='False'    Tạo CTKM hàng hóa mua hàng theo số lượng KM tặng thêm % tích điểm     ${campaign_name}     ${campaign_code}     ${so_luong_han_muc}      ${phan_tram_diem_tang}     is_fixed_quantity=${is_fixed_quantity}
+
+Kiểm tra CTKM mua hàng theo số lượng KM tặng thêm cộng điểm tích điểm
+    [Arguments]      ${campaign_name}     ${campaign_code}     ${so_luong_han_muc}      ${diem_tang}    ${is_fixed_quantity}=False
+    ${resp}    Lấy thông tin chương trình khuyến mại                               ${campaign_code}
+    ${check}    run keyword and return status        should match regexp    ${resp.text}     "Id":\\d+
+    run keyword if     '${check}'=='False'    Tạo CTKM hàng hóa mua hàng theo số lượng KM tặng thêm cộng điểm tích điểm      ${campaign_name}     ${campaign_code}     ${so_luong_han_muc}      ${diem_tang}    is_fixed_quantity=${is_fixed_quantity}
 
 Tạo hóa đơn áp dụng gộp 2 KM hàng hóa thường mua hàng giảm giá hàng khác theo VNĐ
     [Arguments]    ${page_id}      ${social_id}     ${ma_hh_mua}     ${so_luong_hh}      ${ma_hh_km_1}     ${so_luong_km_1}
