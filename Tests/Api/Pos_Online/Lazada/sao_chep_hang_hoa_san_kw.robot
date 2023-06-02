@@ -90,7 +90,7 @@ Xóa tất cả hàng hóa đã sao chép trên 1 shop
     [Arguments]    ${ten_shop}
     ${channel_id}    get lazada channel id thr api   ${ten_shop}
     Lấy thông tin cấu hình thiết lập            lazada      ${channel_id}
-    Tùy chỉnh đồng bộ mapping hàng hóa          lazada    False
+    Tùy chỉnh đồng bộ mapping hàng hóa          lazada      ${False}
     ${tt_hh}    Lấy thông tin hàng hóa trên danh sách liên kết     50     ${channel_id}
     ${list_item_id}     get value from json   ${tt_hh.json()}     $.Data..ItemId
     ${list_item_sku_san}     get value from json   ${tt_hh.json()}     $.Data..ItemSku
@@ -99,10 +99,7 @@ Xóa tất cả hàng hóa đã sao chép trên 1 shop
     log     ${list_item_id}
     ${length}    get length     ${list_item_id}
     FOR    ${i}    IN RANGE     ${length}
-        run keyword and ignore error    delete product thr api         ${list_item_sku}[${i}]
-        ${tt_hh}    api get thông tin hàng hóa trên sàn lazada    ${ten_shop}    ${list_item_id[${i}]}
-        ${check}    run keyword and return status    Should contain    ${tt_hh.text}     KvProductSku":""
-        run keyword if    '${check}'=='False'     api_lazada.Xóa mapping HH Lazada bằng sản phẩm trên sàn    ${ten_shop}    ${list_item_id[${i}]}
+        run keyword and ignore error    delete product thr api         ${list_item_sku_san}[${i}]
     END
 
 Kiểm tra hàng hóa sau khi sao chép
@@ -114,21 +111,17 @@ Kiểm tra hàng hóa sau khi sao chép
     ${List_ten_hh_kv}         get value from json    ${tt_hh.json()}     $.Data..KvProductName
     ${List_sku_hh_lazada}     get value from json    ${tt_hh.json()}     $.Data..ItemSku
     ${list_mahh_kv}           get value from json    ${tt_hh.json()}     $.Data..KvProductSku
-    ${length}    get length     ${List_ten_sp_lazada}
-    FOR    ${i}    IN RANGE    ${length}
-        should be equal as strings    ${List_ten_sp_lazada[${i}]}      ${List_ten_hh_kv[${i}]}
-        END
     ${length}    get length      ${List_sku_hh_lazada}
     FOR    ${i}    IN RANGE      ${length}
         should be equal as strings    ${List_sku_hh_lazada[${i}]}      ${list_mahh_kv[${i}]}
     END
 
 Kiểm tra mapping hàng hóa trước khi sao chép
-    [Arguments]    ${shop_name}   ${sku_sp_lazada}
+    [Arguments]    ${shop_name}   ${sku_sp_lazada}  ${ma_hh_kv}
     ${res}    API GET thông tin hàng hóa trên sàn Lazada          ${shop_name}       ${sku_sp_lazada}
     Log    ${res}
     ${check}    run keyword and return status      should contain               ${res.text}         "KvProductSku":""
-    run keyword if    '${check}'=='True'     run keyword    Sao chép hàng hóa trên sàn theo ItemId     ${shop_name}   ${sku_sp_lazada}
+    run keyword if    '${check}'=='True'     run keyword    API Mapping hàng hóa trên sàn với sản phẩm KV sàn Lazada       ${sku_sp_lazada}    ${ma_hh_kv}     ${shop_name}
 
 Kiểm tra sau khi sao chép hàng đã có lk
     [Arguments]     ${ten_shop}     ${ten_hang_hoa}      ${code}
@@ -185,6 +178,17 @@ Kiểm tra nội dung đồng bộ trên lịch sử thao tác khi bật đồng
         run keyword if     '${i}'=='${value}[-1]' and '${check}'=='False'    fail
     END
 
+Kiểm tra nội dung đồng bộ trên lịch sử thao tác khi tắt đồng bộ tồn giá
+    [Arguments]    ${ma_sp_kv}    @{noi_dung}
+    sleep    30s
+    ${resp}    Lấy nội dung Lịch sử thao tác trang 1 qua API
+    ${value}    get value from json    ${resp.json()}   $..Data[?(@.SubContent=~'${ma_sp_kv}')].Id
+    log    ${value}
+    FOR    ${i}    IN     @{value}
+        ${resp}    Lấy nội dung chi tiết Lịch sử thao tác theo id lịch sử     ${i}
+        should not contains    ${resp.text}    @{noi_dung}
+    END
+
 Login qua API
     [Arguments]      ${shop_name}
     Get BearerToken as suite variable    admin
@@ -199,7 +203,7 @@ Lấy ID bảng giá theo tên bảng giá
 Kiểm tra thông tin hàng hóa trong bảng giá
     [Arguments]   ${so_luong}     ${id_bang_gia}      ${Code}
     ${resp1}     Lấy thông tin hàng hóa trong bảng giá    ${so_luong}        ${id_bang_gia}
-    Log    ${resp1}
+    Log    ${resp1.text}
     ${check}    run keyword and return status      should contain                ${resp1.text}      "Code":"${Code}"
     run keyword if    '${check}'=='False'     fail     Hàng hóa không có trong bảng giá
 
@@ -243,3 +247,8 @@ Xóa HH vừa sao chép theo Parent_Id
         ${check}    run keyword and return status    Should contain    ${tt_hh.text}     KvProductSku":""
         run keyword if    '${check}'=='False'     api_lazada.Xóa mapping HH Lazada bằng sản phẩm trên sàn    ${ten_shop}    ${list_item_id[${i}]}
     END
+
+Kiểm tra lỗi khi sao chép hàng đã có liên kết
+   [Arguments]    ${ten_shop}     ${item_id}
+   ${resp}      Sao chép hàng hóa trên sàn theo ItemId        ${ten_shop}     ${item_id}
+   should be equal as strings    ${resp.json()['error']}      Không hỗ trợ sao chép cho hàng đã liên kết

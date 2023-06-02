@@ -53,7 +53,8 @@ ${ma_Sku_sp_san}      AUTOinventoryCase
     Bật đồng bộ tồn                           tiktok       2
     kiểm tra hàng hóa kv đã được tạo          ${ma_sp_kv}              ${ten_sp_kv}
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn tiktok           ${tiktok_shop}     ${ma_Sku_sp_san}    ${ma_sp_kv}
-    Tạo đơn đặt hàng qua API                  ${ma_sp_kv}
+#    Tạo đơn đặt hàng qua API                  ${ma_sp_kv}
+    Tạo đơn đặt hàng MHBH                     ${ma_sp_kv}     1
     Lấy thông tin tồn kho hh KV               ${ma_sp_kv}
     Lấy thông tin khách hàng đặt hh KV        ${ma_sp_kv}
     Kiểm tra đồng bộ tồn kho trên tiktok theo công thức tồn kho trừ đặt hàng thông qua API       ${tiktok_shop}     ${ma_Sku_sp_san}
@@ -154,3 +155,8 @@ Lấy thông tin đặt hàng nhập hh KV
      [Arguments]      ${ma_hh_kv}
      ${dat_hang_nhap}       Lấy thông tin đặt hàng nhập qua API       ${ma_hh_kv}
      set test variable      ${dat_hang_nhap}      ${dat_hang_nhap}
+
+Tạo đơn đặt hàng MHBH
+    [Arguments]      ${ma_hh_kv}    ${so_luong}
+    ${order_code}    API tạo đơn đặt hàng tại màn hình bán hàng live    0145789545    ${ma_hh_kv}    ${so_luong}
+    set test variable     ${order_code}     ${order_code}

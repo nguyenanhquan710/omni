@@ -1484,9 +1484,9 @@ Bật đồng bộ giá
     ${status}   run keyword and return status    should contain     ${json}     PriceBookId
     run Keyword If          ${status}==${True}
     ...     set to dictionary       ${json}     PriceBookId     ${bang_gia_khuyen_mai}
-    ${san_tmdt}    convert to title case    ${san_tmdt}
+    ${san_tmdt_key}    convert to title case    ${san_tmdt}
     ${new_json}    create dictionary
-    ...     ${san_tmdt}App=${json}
+    ...     ${san_tmdt_key}App=${json}
     ...     IsSyncPrice=${True}
     ...     IsSyncOnHand=${isSyncOnHand}
     ...     IsSyncOrder=${isSyncOrder}
@@ -1511,9 +1511,9 @@ Tắt đồng bộ giá
     ${isSyncPrice}          get from dictionary   ${json}   IsSyncPrice
     run Keyword If    ${isSyncPrice}==${True}
     ...     set to dictionary       ${json}     IsSyncPrice         ${False}
-    ${san_tmdt}    convert to title case    ${san_tmdt}
+    ${san_tmdt_key}    convert to title case    ${san_tmdt}
     ${new_json}    create dictionary
-    ...     ${san_tmdt}App=${json}
+    ...     ${san_tmdt_key}App=${json}
     ...     IsSyncPrice=${False}
     ...     IsSyncOnHand=${isSyncOnHand}
     ...     IsSyncOrder=${isSyncOrder}

@@ -92,7 +92,7 @@ Liên kết hàng hóa sàn và Kv pos bằng item id
 Xóa liên kết hàng hóa pos
     [Arguments]    ${shopee_name}    ${sku_sp}    ${item_id_2}=no
     Lấy thông tin cấu hình thiết lập     shopee
-    Tùy chỉnh đồng bộ mapping hàng hóa     shopee    False
+    Tùy chỉnh đồng bộ mapping hàng hóa     shopee    ${False}
     ${channel_id}    ${none}    get shopee channel id and identitykey id thr api     ${shopee_name}
     # lấy thông tin hh sàn
     ${resp}    Lấy thông tin hàng hóa sàn shopee tại KV    ${shopee_name}     ${sku_sp}

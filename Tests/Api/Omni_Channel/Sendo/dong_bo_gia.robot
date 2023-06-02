@@ -4,7 +4,7 @@ Resource    ../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Suite Setup        Login qua API
 *** Variables ***
 ${ma_sku_sendo_dong_bo_gia}     1481_46722643
-${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
+${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendoPrice
 
 *** Test Cases ***
 [Sendo] Đồng bộ giá bán trên Sendo theo bảng giá chung
