@@ -64,7 +64,7 @@ Kiểm tra cột trạng thái bài đăng livetream đã lên lịch, đang di�
     Kiểm tra trạng thái bài đăng livetream                  ${live_id}      2
     Tắt livestream trên page
     Kiểm tra trạng thái bài đăng livetream                  ${live_id}      3
-    [Teardown]    Run Keyword If Test Failed    AppiumLibrary.Capture Page Screenshot
+    [Teardown]    Xóa sự kiện phát trực tiếp        ${live_id}
 
 Check màn hình sao chép phát trực tiếp
     [Tags]    KOL-20977-35       system      livestream
