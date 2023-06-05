@@ -95,3 +95,15 @@ Tạo hàng hóa livestream
         ${s}    set variable    ${s}[0]
         sleep   ${s}s
     END
+
+Kiểm tra đã có livestream trên facebook và kết nối livetream với sự kiện phát trực tiếp
+    [Arguments]    ${ten_page_fb}       ${access_token_user_fb}    ${ma_su_kien}
+    FOR    ${i}    IN RANGE    ${retry}
+        ${resp1}   Get link livestream facebook trên page      ${ten_page_fb}    ${access_token_user_fb}
+        ${video_id_lst}    get value from json    ${resp1.json()}     $..data[?(@.live_status=='LIVE')].id
+        ${check}  run keyword and return status    Should Not Be Empty     ${video_id_lst}
+        run keyword if      ${check}   Kết nối livetream với sự kiện phát trực tiếp        ${ten_page_fb}       ${access_token_user_fb}    ${ma_su_kien}
+        exit for loop if    ${check}
+        run keyword if     '${check}' == 'False'       sleep    10s
+        run keyword if     '${i}'=='5'    fail    Không có livestream đang phát trực tiếp trên page
+    END
