@@ -50,7 +50,7 @@ ${ma_sp_kv}                 AUTOinventoryCaseTiki
     [Documentation]    Bật tự động xóa liên kết khi mã hàng thay đổi. Hàng hóa A1 đang liên kết với hàng hóa A1 trên sàn
        ...             Update mã hàng A1 thành B1 cũng trùng với hàng hóa trên sàn TIKI
        ...             Expected Result: Tự động xóa mapping hàng hóa A1 với hàng A1 và mapping với hàng A2 . Đồng bộ tồn kho lên sàn
-    [Setup]     Run keywords    run keyword and ignore error    Delete product thr API    AT2044themHH022222    AND     run keyword and ignore error    Delete product thr API     TIKI1101
+    [Setup]     Run keywords    run keyword and ignore error    Delete product thr API    KOL10286xlkhhTIKI    AND     run keyword and ignore error    Delete product thr API     TIKI1101
     Tạo biến hàng hóa sàn và KV                                         SPKV020             KOL10286xlkhhTIKI         KOL-110286 tiki đồng bộ tồn khi thay đổi sku
                                                                         ...                 ten_bien_sku=sku_sp_1     ten_sp_san=ten_hh_san_1
     Tạo biến hàng hóa sàn và KV                                         TIKI1101            KOL10286xlkhhTIKI         KOL-110286 tiki đồng bộ tồn khi thay đổi sku

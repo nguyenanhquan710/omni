@@ -31,7 +31,7 @@ Tạo chương trình khuyến mại hóa đơn tặng hàng
     [Return]      ${response}
 
 Tạo chương trình khuyến mại hàng hóa mobile mua hàng tặng hàng
-    [Documentation]    ${is_fixed_quantity}=false Hàng giảm giá không nhân theo SL mua.     ${is_fixed_quantity}=true   Hàng giảm giá nhân theo SL mua.
+    [Documentation]    ${is_fixed_quantity}=false Hàng giảm giá nhân theo SL mua.     ${is_fixed_quantity}=true   Hàng giảm giá không nhân theo SL mua.
     ...      Ví dụ: Mua 2 áo phông nữ được giảm giá cho 1 đôi tất  - Không nhân theo số lượng mua: nếu mua 4 áo phông vẫn giảm giá 1 đôi tất
     ...     - Nhân theo số lượng mua: nếu mua 4 áo phông sẽ được giảm giá cho 2 đôi tất
     ...     - Đây là ...     KM theo 1 hàng hóa cụ thể
@@ -468,6 +468,50 @@ Tạo khuyến mại hóa đơn giảm giá hàng hóa theo VNĐ theo nhóm hàn
     ${ui_id}    generate random string     8     [LETTERS][NUMBERS]
     # post request
     ${body}    catenate     {"Campaign":{"Id":0,"Name":"${campaign_name}","IsActive":true,"ApplyMonths":"","ApplyDates":"","Weekday":"","Hour":"","IsGlobal":true,"ForAllUser":true,"ForAllCusGroup":true,"Type":0,"PromotionType":3,"SalePromotions":[{"Uuid":"${ui_id}","Type":0,"PromotionType":3,"InvoiceValue":${tong_tien_hd},"PrereqProductId":null,"PrereqCategoryId":null,"PrereqCategoryIds":null,"PrereqQuantity":null,"PrereqApplySameKind":false,"Discount":null,"DiscountRatio":null,"DiscountType":"%","ReceivedProductId":null,"ReceivedCategoryId":0,"ReceivedQuantity":1,"ProductDiscount":${tien_giam_gia},"ProductDiscountRatio":null,"ProductDiscountType":"VND","ReceivedVoucherCampaignIds":null,"RetailerId":${retailer_id},"GiftIsBuyProduct":false,"ReceivedHirenchyCategoryStr":"sản phẩm bất kỳ trong mọi nhóm hàng","ReceivedProductIds":null,"ReceivedCategoryIds":"0","ReceivedEntity":{"Type":4,"conditionUuid":"${ui_id}","CategoryIds":"0","HasVariants":false,"ProductIds":"","MasterProductIds":[],"ProductCodes":"","SubCategoryIds":[],"hasVariantsMasterProductIds":[],"Id":0,"Name":"Tất cả nhóm hàng","Uuid":"${ui_id}"},"ReceivedProductCodes":null}],"StartDate":"${start_date}","EndDate":"${end_date}","BirthdayTimeType":1,"LimitPromotionUsageType":1,"RetailerId":${retailer_id},"InvoiceValueType":1,"selectedBranch":[],"selectedBranchObj":[],"selectedUser":[],"selectedUserObj":[],"selectedCustomerGroup":[],"selectedCustomerGroupObj":[],"HasTransactions":false,"Code":"${campaign_code}","CampaignBranches":[],"CampaignUsers":[],"CampainCustomerGroups":[]}}
+    log    ${body}
+    Create Session    API     ${API_CAMPAIGN}     headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     post Request    API    ${path}    data=${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]      ${response}
+
+Tạo CTKM hàng hóa mua hàng theo số lượng KM tặng thêm % tích điểm
+    [Tags]       Ví dụ: Tạo khuyến mại theo hàng hóa Hình thức mua hàng tặng điểm    (CHÚ Ý: KM CHO HÀNG HÓA THƯỜNG - cho Tất cả các nhóm hàng)
+    ...     ex:    mua 4 hàng hóa thuộc tất cả nhóm hàng - tặng 20% điểm cộng (ví dụ 1000đ= 1 điểm cộng)    ${IsFixedQuantity}    = nhân đôi theo số lượng mua
+    [Arguments]    ${campaign_name}     ${campaign_code}     ${so_luong_han_muc}      ${phan_tram_diem_tang}    ${is_fixed_quantity}=true
+    ${code}    generate random string         8    [LETTERS][NUMBERS]
+    ${campaign_code}    set variable if        '${campaign_code}'=='random'     ${code}     ${campaign_code}
+    ${retailer_id}    get retailerid
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=utf-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    accept=application/json, text/plain, */*
+    ${path}          catenate       /campaigns
+    #### pre body
+    ${start_date}    get time
+    ${end_date}     add time to date     ${start_date}     365days
+    ${ui_id}    generate random string     8     [LETTERS][NUMBERS]
+    # post request
+    ${body}    catenate     {"Campaign":{"Id":0,"Name":"${campaign_name}","IsActive":true,"ApplyMonths":"","ApplyDates":"","Weekday":"","Hour":"","IsGlobal":true,"ForAllUser":true,"ForAllCusGroup":true,"Type":1,"PromotionType":7,"SalePromotions":[{"Uuid":"${ui_id}","Type":1,"PromotionType":7,"InvoiceValue":0,"PrereqProductId":null,"PrereqCategoryId":0,"PrereqCategoryIds":"0","PrereqQuantity":2,"Discount":null,"DiscountRatio":null,"DiscountType":"%","ReceivedProductId":null,"ReceivedCategoryId":null,"ReceivedQuantity":null,"ReceivedApplySameKind":false,"ProductDiscount":null,"ProductDiscountRatio":null,"ProductDiscountType":"%","ReceivedVoucherCampaignIds":null,"RetailerId":${retailer_id},"PrereqHirenchyCategoryStr":"sản phẩm bất kỳ trong mọi nhóm hàng","PrereqProductIds":null,"PrereqEntity":{"Type":4,"conditionUuid":"${ui_id}","CategoryIds":"0","HasVariants":false,"ProductIds":"","MasterProductIds":[],"ProductCodes":"","SubCategoryIds":[],"hasVariantsMasterProductIds":[],"Id":0,"Name":"Tất cả nhóm hàng","Uuid":"${ui_id}"},"PrereqProductCodes":null,"MasterProductIds":null,"CategoryIds":null,"GiftPoint":null,"GiftPointRatio":${phan_tram_diem_tang}}],"StartDate":"${start_date}","EndDate":"${end_date}","BirthdayTimeType":1,"LimitPromotionUsageType":1,"RetailerId":${retailer_id},"InvoiceValueType":1,"selectedBranch":[],"selectedBranchObj":[],"selectedUser":[],"selectedUserObj":[],"selectedCustomerGroup":[],"selectedCustomerGroupObj":[],"Code":"${campaign_code}","HasTransactions":false,"CampaignBranches":[],"IsFixedQuantity":${is_fixed_quantity},"CampaignUsers":[],"CampainCustomerGroups":[]}}
+    log    ${body}
+    Create Session    API     ${API_CAMPAIGN}     headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=     post Request    API    ${path}    data=${body}
+    log    ${response.text}
+    Should Be Equal As Strings    ${response.status_code}    200
+    [Return]      ${response}
+
+Tạo CTKM hàng hóa mua hàng theo số lượng KM tặng thêm cộng điểm tích điểm
+    [Tags]       Ví dụ: Tạo khuyến mại theo hàng hóa Hình thức mua hàng tặng điểm    (CHÚ Ý: KM CHO HÀNG HÓA THƯỜNG - cho Tất cả các nhóm hàng)
+    ...     ex:    mua 4 hàng hóa thuộc tất cả nhóm hàng - tặng 5 điểm cộng   ${IsFixedQuantity}    = nhân đôi theo số lượng mua
+    [Arguments]    ${campaign_name}     ${campaign_code}     ${so_luong_han_muc}      ${diem_tang}    ${is_fixed_quantity}=true
+    ${code}    generate random string         8    [LETTERS][NUMBERS]
+    ${campaign_code}    set variable if        '${campaign_code}'=='random'     ${code}     ${campaign_code}
+    ${retailer_id}    get retailerid
+    ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=utf-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}    accept=application/json, text/plain, */*
+    ${path}          catenate       /campaigns
+    #### pre body
+    ${start_date}    get time
+    ${end_date}     add time to date     ${start_date}     365days
+    ${ui_id}    generate random string     8     [LETTERS][NUMBERS]
+    # post request
+    ${body}    catenate     {"Campaign":{"Id":0,"Name":"${campaign_name}","IsActive":true,"ApplyMonths":"","ApplyDates":"","Weekday":"","Hour":"","IsGlobal":true,"ForAllUser":true,"ForAllCusGroup":true,"Type":1,"PromotionType":7,"SalePromotions":[{"Uuid":"${ui_id}","Type":1,"PromotionType":7,"InvoiceValue":0,"PrereqProductId":null,"PrereqCategoryId":0,"PrereqCategoryIds":"0","PrereqQuantity":${so_luong_han_muc},"Discount":null,"DiscountRatio":null,"DiscountType":"Điểm","ReceivedProductId":null,"ReceivedCategoryId":null,"ReceivedQuantity":null,"ReceivedApplySameKind":false,"ProductDiscount":null,"ProductDiscountRatio":null,"ProductDiscountType":"%","ReceivedVoucherCampaignIds":null,"RetailerId":${retailer_id},"PrereqHirenchyCategoryStr":"sản phẩm bất kỳ trong mọi nhóm hàng","PrereqProductIds":null,"PrereqEntity":{"Type":4,"conditionUuid":"${ui_id}","CategoryIds":"0","HasVariants":false,"ProductIds":"","MasterProductIds":[],"ProductCodes":"","SubCategoryIds":[],"hasVariantsMasterProductIds":[],"Id":0,"Name":"Tất cả nhóm hàng","Uuid":"${ui_id}"},"PrereqProductCodes":null,"MasterProductIds":null,"CategoryIds":null,"GiftPoint":${diem_tang},"GiftPointRatio":null}],"StartDate":"${start_date}","EndDate":"${end_date}","BirthdayTimeType":1,"LimitPromotionUsageType":1,"RetailerId":${retailer_id},"InvoiceValueType":1,"selectedBranch":[],"selectedBranchObj":[],"selectedUser":[],"selectedUserObj":[],"selectedCustomerGroup":[],"selectedCustomerGroupObj":[],"Code":"${campaign_code}","HasTransactions":false,"IsFixedQuantity":${is_fixed_quantity},"CampaignBranches":[],"CampaignUsers":[],"CampainCustomerGroups":[]}}
     log    ${body}
     Create Session    API     ${API_CAMPAIGN}     headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
     ${response}=     post Request    API    ${path}    data=${body}

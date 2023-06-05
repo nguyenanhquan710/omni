@@ -162,7 +162,7 @@ Xóa mapping hàng hóa trên sàn tiktok Pos
 
 Lấy danh sách đã liên kết hàng hóa Tiktok
     ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}  accept=application/json
-    ${path}     set variable    /omnichannel/getproductbychannelid?ChannelId=${channel_id}&BranchId=${BRANCH_ID}&channelType=5&%24top=10&%24skip=0&IsConnected=true
+    ${path}     set variable    /omnichannel/getproductbychannelid?ChannelId=${channel_id}&BranchId=${BRANCH_ID}&channelType=5&%24top=50&%24skip=0&IsConnected=true
     Create Session    API      ${CHANNEL_API}     headers=${headers}    verify=True
     ${response}=      get Request    API    ${path}
     log         ${response.text}
@@ -171,7 +171,7 @@ Lấy danh sách đã liên kết hàng hóa Tiktok
 
 Lấy danh sách chưa liên kết hàng hóa Tiktok
     ${headers}     Create Dictionary    Authorization=${bearertoken}    content-type=application/json;charset=UTF-8     Retailer=${RETAILER_NAME}    BranchId=${BRANCH_ID}  accept=application/json
-    ${path}     set variable    /omnichannel/getproductbychannelid?ChannelId=${channel_id}&BranchId=${BRANCH_ID}&channelType=5&%24top=10&%24skip=0&IsConnected=false
+    ${path}     set variable    /omnichannel/getproductbychannelid?ChannelId=${channel_id}&BranchId=${BRANCH_ID}&channelType=5&%24top=50&%24skip=0&IsConnected=false
     Create Session    API      ${CHANNEL_API}     headers=${headers}    verify=True
     ${response}=      get Request    API    ${path}
     log         ${response.text}

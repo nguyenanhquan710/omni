@@ -74,8 +74,10 @@ ${WARRANTY_API}             https://kvpos.com:53310/api
 ${TIMESHEET_API}            https://kvpos.com:55010
 ${API_REQUEST_URL}          https://api-man.kiotviet.vn/api
 
+${API_CAMPAIGN}             https://api-promotion1.kiotviet.vn/api
+
 ${fb_pos_bearertoken}       Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6IndYYSJ9.eyJpc3MiOiJrdnNzand0Iiwic3ViIjoxMzEwOTgwLCJpYXQiOjE2Nzc2NTM3OTAsImV4cCI6MTY4MDA3Mjk5MCwicHJlZmVycmVkX3VzZXJuYW1lIjoiQWRtaW4iLCJyb2xlcyI6WyJVc2VyIl0sImt2dXNldGZhIjowLCJrdndhaXRvdHAiOjAsImt2c2VzIjoiZGZjMzhmMTMxZjI0NDljNWFjMmVhYjI0MGQwYWRkZjQiLCJrdnVpZCI6MTMxMDk4MCwia3Z1dHlwZSI6MCwia3Z1bGltaXQiOiJGYWxzZSIsImt2dWFkbWluIjoiVHJ1ZSIsImt2dWFjdCI6IlRydWUiLCJrdnVsaW1pdHRyYW5zIjoiRmFsc2UiLCJrdnVzaG93c3VtIjoiVHJ1ZSIsImt2YmlkIjoxMzA2MDAwLCJrdnJpbmRpZCI6OSwia3ZyY29kZSI6Inh0ZWFtdGVzdGF1dG8wMSIsImt2cmlkIjoxMTM5NTU1LCJrdnVyaWQiOjExMzk1NTUsImt2cmdpZCI6MzYsInBlcm1zIjoiIn0.T-HZxtUD3LihQhNMTE3uk9-amXUdFOZ95ZahFNQQY9Dqt5Jyj1JnXHMQB6c0irDqMmoCq9mOMUOwVsBy1IKOyseeR_ehIPZMK_vOl2-dm_-5lCKXphQY5TL-ph93vkYnm6DkLWeOPyFFvWeVnRIewIKRoubwifkXUZdFVd2QtYhu6zTxWlZgo5ObIfCIN0YJX7bcWYAJXI9x08l47LxcirMuV7Tf4V2gvugIi8DB2J2g4hGFPZqOv-kCF4XTDgGcCnB67lttmgrsjTySBZZN1M1NsueK42t5s6TVxKc9A1UYbCBxUGQdPS8bEkn3C60TTrtZP5WTNL5ssuBrEDvYzg
-${fb_extended_token}        EAAGINEDhQzIBAIQGcWpy4b6ZB4Dmay3tZAhlupJNCUu7hZCMVHO3qLGfvF3SYFbQdZBWyOTaKDWsR7MmiNtNiNQHLfQGMpk68y2RxRM4NRZBZCAHx0l03B49Qujznd4cqg41LeR8UKjhRZBr0jZCyrk6t2WoUXOr0WTbFNGLDufXG0pnwyZAv1Ub0iMSFXzDGgxz4o489BT0lpm8Bo4HjgZCqecyq8PBTgr6GMtCOFCfGb9QZDZD
+${fb_extended_token}        EAAGINEDhQzIBAAGv6eZBiMnZAm0jz3Yh06smmgSUheZBybQaDsus2U6CUk5labWZCcFgmCmJ9kZCmd1AQRug753j7UI1Gfb0u1CoQ5MFYuauZCU5zlKCJ4CSQLfqZBb7CZAkzbzmEESJ9IkGPa9hVL6Ves63swivLqQ3foripRfq5UWDJ9MHrK8OzcZCXnWXzl583u12R5JBZCvNOiFoJNOkAYKyRPgQ9PrbNmZCSCcCMx92AZDZD
 ${fb_pos_retailer_id}       883750
 ${fb_pos_api_endpoint}      https://fbc.kiotapi.com
 ${endpoint_kvpos_oders}     https://kol.kiotonline.com
@@ -95,5 +97,5 @@ ${URL_register}             https://internal-api.citigo.com.vn
                     ...         EAAGINEDhQzIBACZB7njEWUA2bkc86XBZwR13pIC36BV2WFJ1lfHZCIgGTNJnTm5O9wnZCuUAIE5vtsq5iUkx7IjhZCrBxYZBdolXQ3BXCYQiOgNTeuyY42sbvl8VkOFeNi6rOTapvN6sCPuJzLmzl4rpCJxZCG2lKcd6kl1SRMdjuXc1FkSkjfd
 @{fanpage_id_fb_pos_list}           102336728901336            205023670352648     103499714808323         171891621602866     111037168466134
 @{fanpage_name_fb_pos_list}         U là trời.                 Tracy 90            Thời trang công sở      Page zozobin        Page này dùng để test thôi nhé
-${access_token_fb_thuy_minh}    EAAFuyBcZAz88BABVWK4ZCVCdyk1LmOmW60dUrBHfW1tPT3xe87ZAuZBBKfIt3G6TaZCxmX3BDKBo6mwJURLIsQZBBYCKDB1zVFhh9SDNl5Ck71SFu9AqcxnzP6olBkzwEvRki62vwCPfx3AXKHuHN5l1fRwv5CbS0ZCQhKwzTkvZCvwwIuoepu5ZA72swv8cdCh7thOtlIzdBZAX0tzkhZCzLit
+${access_token_fb_thuy_minh}    EAAGINEDhQzIBAAGv6eZBiMnZAm0jz3Yh06smmgSUheZBybQaDsus2U6CUk5labWZCcFgmCmJ9kZCmd1AQRug753j7UI1Gfb0u1CoQ5MFYuauZCU5zlKCJ4CSQLfqZBb7CZAkzbzmEESJ9IkGPa9hVL6Ves63swivLqQ3foripRfq5UWDJ9MHrK8OzcZCXnWXzl583u12R5JBZCvNOiFoJNOkAYKyRPgQ9PrbNmZCSCcCMx92AZDZD
 ${access_token_fb_thien_thien}  EAAGINEDhQzIBAN8lWqZBTmXiS9cTV3xOQGpcUTyxTawhMrK3jpOl9qyVBQ6cmDjB6NnhiQv46CMfBZAzBiKvbzWcalinJYTR8nWi82FO61vI3eRRiZB59UNiZBKCo3WZApcskm2Uo2vome5kVTh4SdRf00tp2ANGQbFdogXgeNbm7a2iVHW70SzLnCQvZBQTKNg0TfXayZB4ZBa94SE6fGmWMerCOAZCmYSY7AazZC1JEomQZDZD

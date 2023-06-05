@@ -28,13 +28,15 @@ Thêm kết nối facebook
     wait element and click          ${button_tiep_tuc_duoi_tk_fb}
     wait until element is visible   ${view_chatbox}
     run keyword and ignore error    wait element and click    ${button_tat_qc_fbpos}
+    ${check}    run keyword and return status    wait until element is not visible     ${button_tat_qc_fbpos}
+    run keyword if     ${check}     click element using js     ${button_tat_qc_fbpos}
 
 Chuyển đổi page
     [Arguments]     ${ten_page}
-    click element                           ${dropdown_danh_sach_page}
+    wait element and click                          ${dropdown_danh_sach_page}
     sleep    1s
     wait element and click                  //span[@class='name-page' and text()='${ten_page}']
-    wait until element is not visible       ${icon_loading}         15s
+    wait until element is not visible       ${icon_loading}         30s
     run keyword and ignore error            wait until element is visible           ${label_loading_item}
     wait until element is not visible       ${label_loading_item}
 
@@ -262,8 +264,21 @@ Lấy tổng số hội thoại
     ${tong}     get text                ${label_tong_so_hoi_thoai}
     [Return]    ${tong}
 
+Click phát trực tiếp
+    wait element and click      ${menu_setting}     timeout=30s
+    wait element and click      ${lable_phat_truc_tiep}
+
+Bỏ qua guideline "Đã Hiểu"
+    ${check}    run keyword and return status    wait until element is visible    ${button_guideline}
+    run keyword if      ${check}     click element     ${button_guideline}
+
+Click kết nối sự kiện đã lên lịch đầu tiên
+    wait element and click      ${lable_event_dau_tien}
 *** Variables ***
 ${url_sale_online}                      ${fb_pos_web_url}/saleonlinev2/#/
+${button_guideline}                     //div[.='Chuẩn bị kịch bản phát trực tiếp để liên kết với bài livestream trên Facebook']/following-sibling::div[@class="introjs-tooltipbuttons"]/a
+${lable_event_dau_tien}                 (//span[.='Đã lên lịch']/parent::td/following-sibling::td//span[@class="btn-icon btn-icon-sm btn-icon-transparent"])[1]
+${lable_phat_truc_tiep}                 //span[text()='Phát trực tiếp']
 ${button_fbpos}                         //kv-ol-fbpos-button
 ${button_dang_nhap_fb}                  //button[text()=' Đăng nhập Facebook ']
 ${input_email_fb}                       //input[@id='email']

@@ -3,30 +3,32 @@ Resource    ../../../../Api/import.robot
 Resource    ../../../../Resources/Environment_Data/Env_Product/${env}.robot
 Library     ../../../../Common/Lib/number.py
 Resource    ../../../../Api/api_lich_su_thao_tac.robot
-Suite Setup        Login qua API
+Suite Setup        Run keywords     Login qua API
+...                AND              Delete product thr API                      ${ma_sp_kv_dong_bo_ton}
+...                AND              Kiểm tra hàng hóa KV đã được tạo            ${ma_sp_kv_dong_bo_ton}         ${ma_sp_kv_dong_bo_ton}
 *** Variables ***
 ${ma_sku_sendo_dong_bo_gia}     1481_46722643
-${ma_sp_kv_dong_bo_gia}         AUTOTLGBcaseSendo
+${ma_sp_kv_dong_bo_ton}         AUTOTLGBcaseSendo
 
 *** Test Cases ***
 [Sendo] Đồng bộ tồn kho trên Sendo
     [Tags]   KOL-1628  sendo    system  smoke   live   api    inventory
     Lấy thông tin cấu hình thiết lập                                            sendo
     Bật đồng bộ tồn                                                             sendo
-    Mapping hàng hóa trên sàn                                                   ${ma_sku_sendo_dong_bo_gia}     ${ma_sp_kv_dong_bo_gia}
-    Lấy item id của sản phẩm                                                    ${sendo_shop}                   ${ma_sp_kv_dong_bo_gia}
-    Thay đổi tồn của sản phẩm                                                   ${ma_sp_kv_dong_bo_gia}
+    Mapping hàng hóa trên sàn                                                   ${ma_sku_sendo_dong_bo_gia}     ${ma_sp_kv_dong_bo_ton}
+    Lấy item id của sản phẩm                                                    ${sendo_shop}                   ${ma_sp_kv_dong_bo_ton}
+    Thay đổi tồn của sản phẩm                                                   ${ma_sp_kv_dong_bo_ton}
     Kiểm tra đồng bộ tồn kho trên Sendo thông qua API
 
 [Sendo] Kiểm tra đồng bộ tồn kho hàng hóa = cách thay đổi công thức đồng bộ số lượng bán
-   [Tags]   KOL-10317  sendo    system     live   api    inventory
-    Tạo đơn đặt hàng MHBH                                                        ${ma_sp_kv_dong_bo_gia}     3
+    [Tags]   KOL-10317  sendo    system     live   api    inventory
+    Tạo đơn đặt hàng MHBH                                                        ${ma_sp_kv_dong_bo_ton}     3
     Lấy thông tin cấu hình thiết lập                                             sendo
     Bật đồng bộ tồn                                                              sendo     2
-    Mapping hàng hóa trên sàn                                                    ${ma_sku_sendo_dong_bo_gia}  ${ma_sp_kv_dong_bo_gia}
-    Lấy item id của sản phẩm                                                     ${sendo_shop}   ${ma_sp_kv_dong_bo_gia}
-    Lấy thông tin tồn kho hh KV                                                  ${ma_sp_kv_dong_bo_gia}
-    Lấy thông tin khách hàng đặt hh KV                                           ${ma_sp_kv_dong_bo_gia}
+    Mapping hàng hóa trên sàn                                                    ${ma_sku_sendo_dong_bo_gia}  ${ma_sp_kv_dong_bo_ton}
+    Lấy item id của sản phẩm                                                     ${sendo_shop}   ${ma_sp_kv_dong_bo_ton}
+    Lấy thông tin tồn kho hh KV                                                  ${ma_sp_kv_dong_bo_ton}
+    Lấy thông tin khách hàng đặt hh KV                                           ${ma_sp_kv_dong_bo_ton}
     Kiểm tra đồng bộ tồn kho trên Sendo theo công thức tồn kho trừ đặt hàng
     [Teardown]     run keyword and ignore error     Delete order frm Order code     ${order_code}
 
@@ -273,7 +275,7 @@ Mapping hàng hóa trên sàn
 Kiểm tra đồng bộ tồn kho trên Sendo theo công thức tồn kho trừ đặt hàng
     ${ton_tru_dat}   evaluate  ${ton_kho}-${KH_dat}
     ${ton_tru_dat}    set variable if    ${ton_tru_dat}<0   0   ${ton_tru_dat}
-    ${item_id}  Get item id in Sendo by product code thr API    ${sendo_shop}   ${ma_sp_kv_dong_bo_gia}
+    ${item_id}  Get item id in Sendo by product code thr API    ${sendo_shop}   ${ma_sp_kv_dong_bo_ton}
     ${response}     Get item information via sendo api     ${item_id}
     log    ${response.json()['result']['stock_quantity']}
     should be equal as numbers         ${response.json()['result']['stock_quantity']}     ${ton_tru_dat}
