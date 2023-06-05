@@ -8,13 +8,13 @@ Suite Setup        Login qua API
 [Shopee] Đồng bộ đơn hàng thành công qua danh sách lỗi
     [Documentation]    case1: Hàng hóa chưa được liên kết     expect: 1: Đơn hiển thị trong DS đơn lỗi
     ...    case2: liên kết hàng hoá với hàng trên KV      expect: đơn được đồng bộ thành công qua danh sách lỗi
-    [Tags]    order     KOL-1673     shopee      smoke    api    dev
+    [Tags]    order     KOL-1673     shopee      smoke    api    dev    system
     run keyword and ignore error                                    delete product thr api        shopee10002xc
     Tạo biến hàng hóa sàn và KV                                     shopee10002xc     1673oderERRORshopee     1673oderERRORshopee Đồng bộ đơn hàng lỗi
     Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}     ${ten_hh_KV}
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                ${sku_hh_san}
     Lấy thông tin cấu hình thiết lập                                shopee
-    Bật/Tắt đồng bộ đơn hàng                                        shopee      auto_create_product=False
+    Bật/Tắt đồng bộ đơn hàng                                        shopee
     Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
     Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
     Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           100000
@@ -146,7 +146,7 @@ Kiểm tra đơn hàng trong danh sách lỗi
 Kiểm tra danh sách đơn lỗi
     [Arguments]    ${ma_dh_kv}     @{check_msg}
     ${response}     ${response.text}     Lấy danh sách đơn hàng lỗi
-    should contain    ${ma_dh_kv}
+    should contain    ${response.text}      ${ma_dh_kv}
     should contains      ${response.text}           @{check_msg}
 
 Kiểm tra chưa có liên kết hh đối với sp trên sàn
