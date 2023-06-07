@@ -19,8 +19,9 @@ Suite Setup        Login qua API
     Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
     Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           100000
     Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}     ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
+    Lấy Item Id cho hàng hóa sàn                                    ${shopee_shop}     ${list_sku_san_pham[0]}
     Kiểm tra đơn hàng trong danh sách lỗi                           ${ma_dh_kv}
-                                  ...                               Hàng hóa ${ten_hh_san} - Item variation name (${sku_hh_san}) chưa liên kết với hàng hóa nào trên KiotViet;
+                                  ...                               Hàng hóa ${ten_hh_san} - Item variation name (${item_id}) chưa liên kết với hàng hóa nào trên KiotViet;
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee        ${sku_hh_san}     ${ma_hh_KV}
     Đồng bộ lại đơn hàng lỗi                                        ${ma_dh_kv}
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
@@ -112,6 +113,12 @@ Suite Setup        Login qua API
     Chờ đến khi hóa đơn tạo thành công                              ${hoa_don_2}
 
 *** Keywords ***
+Lấy Item Id cho hàng hóa sàn
+    [Arguments]     ${shopee_shop}     ${sku_sp_san}
+    ${resp}    API GET thông tin hàng hóa trên sàn Shopee     ${shopee_shop}     ${sku_sp_san}
+    ${get_item_id}     set variable    ${resp.json()['Data'][0]['ItemId']}
+    set test variable     ${item_id}    ${get_item_id}
+
 Đồng bộ tất cả 2 hóa đơn cho đơn đã thêm lodate
     [Arguments]    ${ma_hd_kv_1}     ${ma_hd_kv_2}     ${so_luong_lo_hd_1}
     ${json_hd_kv_1}     Chọn số lượng lô cho hóa đơn    ${ma_hd_kv_1}   ${so_luong_lo_hd_1}
@@ -145,7 +152,7 @@ Kiểm tra đơn hàng trong danh sách lỗi
 
 Kiểm tra danh sách đơn lỗi
     [Arguments]    ${ma_dh_kv}     @{check_msg}
-    ${response}     ${response.text}     Lấy danh sách đơn hàng lỗi
+    ${response}         Lấy danh sách đơn hàng lỗi
     should contain    ${response.text}      ${ma_dh_kv}
     should contains      ${response.text}           @{check_msg}
 
