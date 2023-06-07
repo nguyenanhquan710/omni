@@ -279,7 +279,7 @@ Bổ sung thêm case với đơn chuyển hoàn TTS
     Cập nhật đơn đặt hàng tiktok qua API với cancel reason     ${ma_Sku_sp_san}     ${tiktok_shop}         ${order_id}     order_status=140
     Tạo - sửa đơn trả hàng hoàn tiền tiktok                    ${order_id}          reverse_status_value=100      input_tiktok=${tiktok_shop}       reverse_type=1
     Call webhook tiktok                                        ${order_id}          ${tiktok_shop}
-    Kiểm tra trạng thái giao trong thông tin giao hàng         ${order_id}          5
+    Kiểm tra trạng thái giao trong thông tin giao hàng         ${order_id}          2
     Chờ đến khi hóa đơn cập nhật trạng thái                    ${ma_hd_kv}          Đang xử lý            Đang chuyển hoàn
 *** Keywords ***
 Login qua API
