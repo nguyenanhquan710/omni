@@ -1662,6 +1662,8 @@ Bật/Tắt đồng bộ đơn hàng
     Should Be Equal As Strings    ${response.status_code}    200
 
 Bật/Tắt xác nhận vận đơn chuyển hoàn
+    [Documentation]     is_confirm_Returning= True Bật xác nhận vận đơn chuyển hoàn -> hóa đơn khi đó ở trạng thái giao: Đang chuyển hoàn
+    ...                 is_confirm_Returning=False Tắt xác nhận vận đơn chuyển hoàn -> hóa đơn khi đó ở trạng thái giao: Đã chuyển hoàn
     [Arguments]      ${san_tmdt}    ${is_confirm_Returning}=${True}
     ${json}=                evaluate        json.loads('''${response.text}''')    json
     ${isSyncOrder}          get from dictionary   ${json}   IsSyncOrder
