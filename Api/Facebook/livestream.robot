@@ -130,3 +130,17 @@ Lấy thông tin tất cả sự kiện phát trực tiếp
     should not contain    ${response.text}     {"total":0,"data":[]}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]      ${response}
+
+Lấy thông tin id kết nối sự kiện phát trực tiếp và livestream facebook theo live_id
+    [Arguments]     ${live_id}
+    ${response}    Lấy thông tin tất cả sự kiện phát trực tiếp
+    ${_id}    get value from json       ${response.json()}    $..data[?(@.id=='${live_id}')]._id
+    ${_id}    set variable    ${_id}[0]
+    [Return]      ${_id}
+
+Lấy tổng số bình luận trực tiếp trên livestream
+    [Arguments]     ${live_id}
+    ${response}    Lấy thông tin tất cả sự kiện phát trực tiếp
+    ${total_comment}    get value from json       ${response.json()}    $..data[?(@.id=='${live_id}')].totalComments
+    ${total_comment}    set variable    ${total_comment}[0]
+    [Return]      ${total_comment}
