@@ -651,8 +651,10 @@ Cập nhật đơn đặt hàng tiktok qua API với cancel reason     #order_st
     ${length}       get length      ${list_sku_san_pham}
     ${data_item}        Create List
     FOR     ${index}    IN RANGE    ${length}
-            ${get_item_id}     ${get_map_id}     Get map id, item id in Tiktok by product code thr API        ${input_tiktok}    ${list_sku_san_pham[${index}]}
-            ${get_parent_item_id}                Get ParentItemId in Tiktok by product code thr API           ${input_tiktok}    ${list_sku_san_pham[${index}]}
+            ${resp}     api get thông tin hàng hóa trên sàn tiktok       ${input_tiktok}     ${list_sku_san_pham}[${index}]
+            log    ${resp.text}
+            ${get_item_id}     set variable      ${resp.json()['Data'][0]['ItemId']}
+            ${get_parent_item_id}     set variable   ${resp.json()['Data'][0]['ParentItemId']}
             append to list    ${data_item}    {"product_id": "${get_parent_item_id}", "product_name": "váy công sở", "quantity": 1, "seller_sku": "", "sku_display_status": ${order_status}, "sku_ext_status": 0, "sku_id": "${get_item_id}", "sku_image": "https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/27c0818bb43940e5b4a07f0e90486714~tplv-o3syd03w52-origin-jpeg.jpeg?", "sku_name": "SP0001", "sku_original_price": 10000, "sku_platform_discount": 0, "sku_sale_price": 10000, "sku_seller_discount": 0, "sku_type": 3}], "order_line_list": [ { "order_line_id": "576515151586167461", "sku_id": "${get_item_id}" }
     END
     log     ${data_item}
@@ -681,14 +683,18 @@ Call webhook tiktok
     should be equal as strings    ${resp.status_code}     200
 
 Tạo - sửa đơn trả hàng hoàn tiền tiktok
-    [Arguments]    ${order_id}    ${reverse_status_value}      ${input_tiktok}=${tiktok_shop}       ${reverse_type}=2
+    [Documentation]    Chú ý, đơn hàng đã chuyển hoàn hay trả hàng hoàn tiền thì   timestamp của reverse_update_time < timestamp reverse_request_time
+    ...    Thời gian phải xử lý yêu cầu trả hàng {reverse_request_time+2 ngày} Vui lòng phản hồi trước ngày dd/mm/yyyy
+    ...
+    [Arguments]      ${order_id}     ${reverse_status_value}      ${input_tiktok}       ${reverse_type}=2
     ${time_stam}    get timestamp
     ${date}    get time
-    ${time_return}    add time to date        ${date}    1 days
+    ${time_return}    add time to date        ${date}    2 days
     ${time_return}    convert date     ${time_return}       result_format=%d.%m.%Y
     ${return_order_line_gmt_create}    convert_date_string_to_timestamp    ${time_return}
+    ${reverse_order_id}    generate random string     19     [NUMBERS]
 #    ${reverse_request_time}    set variable    1269265858
-    ${data_str}    set variable    { "currency": "IDR", "order_id": ${order_id}, "refund_total": "5000", "return_item_list": [ { "product_images": "", "return_product_id": "", "return_product_name": "", "return_quantity": "", "seller_sku": "", "sku_id": "", "sku_name": "" } ], "return_reason": "Package wasn't received", "return_tracking_id": "E0h1y0j4l1F8G3U6X7p8", "reverse_order_id": "", "reverse_record_list": [ { "additional_image_list": "", "additional_message": "I want to return", "description": "", "reason_text": "Package wasn't received", "update_time": ${return_order_line_gmt_create} } ], "reverse_request_time": ${return_order_line_gmt_create} , "reverse_status_value": ${reverse_status_value}, "reverse_type": ${reverse_type}, "reverse_update_time": ${return_order_line_gmt_create} }
+    ${data_str}    set variable    { "currency": "IDR", "order_id": ${order_id}, "refund_total": "5000", "return_item_list": [ { "product_images": "", "return_product_id": "", "return_product_name": "", "return_quantity": "", "seller_sku": "", "sku_id": "", "sku_name": "" } ], "return_reason": "Package wasn't received", "return_tracking_id": "E0h1y0j4l1F8G3U6X7p8", "reverse_order_id": "${reverse_order_id}", "reverse_record_list": [ { "additional_image_list": "", "additional_message": "I want to return", "description": "", "reason_text": "Package wasn't received", "update_time":${time_stam}} ], "reverse_request_time": ${return_order_line_gmt_create} , "reverse_status_value": ${reverse_status_value}, "reverse_type": ${reverse_type}, "reverse_update_time":${time_stam}}
     log     ${data_str}
     ${get_tiktok_identitykey_id}         Get tiktok identitykey id thr API       ${input_tiktok}
     ${headers}     Create dictionary      kv-shop-id=${get_tiktok_identitykey_id}         Authorization=${bearertoken}      Authorization=${bearertoken}    content-type=application/json;charset=UTF-8    verify=True

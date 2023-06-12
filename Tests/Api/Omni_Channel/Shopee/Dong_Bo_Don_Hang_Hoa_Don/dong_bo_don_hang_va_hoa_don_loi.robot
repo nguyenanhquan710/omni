@@ -8,19 +8,20 @@ Suite Setup        Login qua API
 [Shopee] Đồng bộ đơn hàng thành công qua danh sách lỗi
     [Documentation]    case1: Hàng hóa chưa được liên kết     expect: 1: Đơn hiển thị trong DS đơn lỗi
     ...    case2: liên kết hàng hoá với hàng trên KV      expect: đơn được đồng bộ thành công qua danh sách lỗi
-    [Tags]    order     KOL-1673     shopee      smoke    api    dev
+    [Tags]    order     KOL-1673     shopee      smoke    api    dev    system
     run keyword and ignore error                                    delete product thr api        shopee10002xc
     Tạo biến hàng hóa sàn và KV                                     shopee10002xc     1673oderERRORshopee     1673oderERRORshopee Đồng bộ đơn hàng lỗi
     Kiểm tra hàng hóa KV đã được tạo                                ${ma_hh_KV}     ${ten_hh_KV}
     Kiểm tra chưa có liên kết hh đối với sp trên sàn                ${sku_hh_san}
     Lấy thông tin cấu hình thiết lập                                shopee
-    Bật/Tắt đồng bộ đơn hàng                                        shopee      auto_create_product=False
+    Bật/Tắt đồng bộ đơn hàng                                        shopee
     Tạo list biến đầu vào cho đơn hàng                              list_sku_san_pham           ${sku_hh_san}
     Tạo list biến đầu vào cho đơn hàng                              list_so_luong_san_pham      1
     Tạo list biến đầu vào cho đơn hàng                              list_gia_san_pham           100000
     Tạo đơn đặt hàng trên sàn shopee                                ${shopee_shop}     ${list_sku_san_pham}     ${list_so_luong_san_pham}     ${list_gia_san_pham}
+    Lấy Item Id cho hàng hóa sàn                                    ${shopee_shop}     ${list_sku_san_pham[0]}
     Kiểm tra đơn hàng trong danh sách lỗi                           ${ma_dh_kv}
-                                  ...                               Hàng hóa ${ten_hh_san} - Item variation name (${sku_hh_san}) chưa liên kết với hàng hóa nào trên KiotViet;
+                                  ...                               Hàng hóa ${ten_hh_san} - Item variation name (${item_id}) chưa liên kết với hàng hóa nào trên KiotViet;
     API Mapping hàng hóa trên sàn với sản phẩm KV sàn Shopee        ${sku_hh_san}     ${ma_hh_KV}
     Đồng bộ lại đơn hàng lỗi                                        ${ma_dh_kv}
     Chờ đến khi đơn hàng tạo thành công                             ${ma_dh_kv}
@@ -112,6 +113,12 @@ Suite Setup        Login qua API
     Chờ đến khi hóa đơn tạo thành công                              ${hoa_don_2}
 
 *** Keywords ***
+Lấy Item Id cho hàng hóa sàn
+    [Arguments]     ${shopee_shop}     ${sku_sp_san}
+    ${resp}    API GET thông tin hàng hóa trên sàn Shopee     ${shopee_shop}     ${sku_sp_san}
+    ${get_item_id}     set variable    ${resp.json()['Data'][0]['ItemId']}
+    set test variable     ${item_id}    ${get_item_id}
+
 Đồng bộ tất cả 2 hóa đơn cho đơn đã thêm lodate
     [Arguments]    ${ma_hd_kv_1}     ${ma_hd_kv_2}     ${so_luong_lo_hd_1}
     ${json_hd_kv_1}     Chọn số lượng lô cho hóa đơn    ${ma_hd_kv_1}   ${so_luong_lo_hd_1}
@@ -145,8 +152,8 @@ Kiểm tra đơn hàng trong danh sách lỗi
 
 Kiểm tra danh sách đơn lỗi
     [Arguments]    ${ma_dh_kv}     @{check_msg}
-    ${response}     ${response.text}     Lấy danh sách đơn hàng lỗi
-    should contain    ${ma_dh_kv}
+    ${response}         Lấy danh sách đơn hàng lỗi
+    should contain    ${response.text}      ${ma_dh_kv}
     should contains      ${response.text}           @{check_msg}
 
 Kiểm tra chưa có liên kết hh đối với sp trên sàn
