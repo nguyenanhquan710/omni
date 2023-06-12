@@ -10,11 +10,11 @@ Nhập 'Tên đăng nhập'
 
 Nhập 'Mật khẩu'
     [Arguments]     ${password}
-    input text      ${textbox_password}             ${password}
+    SeleniumLibrary.input text      ${textbox_password}             ${password}
 
 Đăng nhập quản lý
-    click button    ${button_quan_ly}
-    wait until page contains element    ${title_kiotviet}
+    SeleniumLibrary.click button    ${button_quan_ly}
+    SeleniumLibrary.wait until page contains element    ${title_kiotviet}
 
 Đăng nhập quản lý trên Kiotviet
     [Arguments]     ${URL}    ${user_name}    ${password}

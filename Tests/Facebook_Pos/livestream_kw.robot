@@ -9,7 +9,8 @@ Resource           ../../Api/Pos_Online/api_facebook_pos.robot
 Resource           ../../Api/Facebook/livestream.robot
 Resource           ../../Api/Pos_Online/api_facebook_pos.robot
 Library            DateTime
-
+*** Variables ***
+${lable_notfound_text}          //div[@class="livestream-connect-notfound-text"]
 *** Keywords ***
 Kiểm tra danh sách fanpage đã được kết nối
     [Arguments]    ${ten_page_fb}    ${access_token_user_fb}
@@ -107,3 +108,9 @@ Kiểm tra đã có livestream trên facebook và kết nối livetream với s�
         run keyword if     '${check}' == 'False'       sleep    10s
         run keyword if     '${i}'=='5'    fail    Không có livestream đang phát trực tiếp trên page
     END
+
+Kiểm tra không có sự kiện phát trực tiếp
+    [Arguments]    @{check_msg}
+    wait until element is visible     ${lable_notfound_text}
+    ${text}    get text    ${lable_notfound_text}
+    should contains        ${text}     @{check_msg}

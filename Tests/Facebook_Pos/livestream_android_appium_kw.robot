@@ -1,7 +1,6 @@
 *** Settings ***
 Resource           ../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource           ../../Common/Lib/common_mobile_keywords.robot
-Library            AppiumLibrary
 Library            SSHLibrary
 
 *** Variables ***
@@ -65,19 +64,16 @@ Kiểm tra giao diện facebook đang ở tài khoản Thùy Minh
 
 Kiểm tra giao diện facebook đang ở page 'Page này dùng để spam những kẻ đáng ghét ahihi'
     wait element mobile and click    ${button_menu}
-    AppiumLibrary.Capture Page Screenshot
     ${check}    run keyword and return status    Wait for element mobile to appear on page    ${btn_vao_page_spam_nhung_ke_dang_ghet_ahihi}   20
-    AppiumLibrary.Capture Page Screenshot
     run keyword if    '${check}'=='False'    Chuyển tài khoản sang page 'Page này dùng để spam những kẻ đáng ghét ahihi'
-    AppiumLibrary.Capture Page Screenshot
 
 Tạo livestream trên page
     run keyword and ignore error    wait element mobile and click    ${button_trang_chu}
     wait element mobile and click           ${button_ban_dang_nghi_gi}
     wait element mobile and click           ${button_video_truc_tiep}
     ${check}    run keyword and return status            Wait for element mobile to appear on page           ${popup_fb_truy_cap_camera}
-    run keyword if      ${check}        wait element mobile and click            ${btn_cho_phep_truy_cap_camera}        5s
-    run keyword if      ${check}        wait element mobile and click            ${btn_cho_phep_truy_cap_camera}        5s
+#    run keyword if      ${check}        wait element mobile and click            ${btn_cho_phep_truy_cap_camera}        5s
+#    run keyword if      ${check}        wait element mobile and click            ${btn_cho_phep_truy_cap_camera}        5s
     Click Element Mobile At Coordinates     650    2300     #click nút Phát trực tiếp bằng tọa độ
     sleep    5s     #    chờ đếm ngược 3 2 1
     Wait for element mobile to appear on page       ${btn_ket_thuc_livestream}

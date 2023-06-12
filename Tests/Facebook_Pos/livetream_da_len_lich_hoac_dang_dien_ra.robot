@@ -1,5 +1,7 @@
 *** Settings ***
-Resource     ../../Tests/Facebook_Pos/livetream_kw.robot
+Resource           ../../Api/Facebook/livestream.robot
+Resource           livestream_kw.robot
+Resource           livestream_android_appium_kw.robot
 *** Variables ***
 ${email_fb}         an.nt1@citigo.com.vn
 ${pass_fb}          kiotonline@987654321
@@ -19,6 +21,10 @@ Check trường hợp không có bài đang phát trực tiếp trên page
 Check trường hợp có 1 bài đang phát trực tiếp trên page
     [Tags]    KOL-21156       system      livestream
     # Tạo sự kiện và Live tream
+    Mở app facebook
+    Kiểm tra giao diện facebook đang ở page 'Page này dùng để spam những kẻ đáng ghét ahihi'
+    Tạo livestream trên page
+    ######
     Đăng nhập quản lý trên Kiotviet                 ${web_url}    ${account}    ${password}
     Đăng nhập Facebook Pos                          ${email_fb}   ${pass_fb}
     sale_online.Chuyển đổi page                     ${page_fb_1}
@@ -37,9 +43,6 @@ Check trường hợp có 1 bài đang phát trực tiếp trên page và bài p
     Click phát trực tiếp
     Bỏ qua guideline "Đã Hiểu"
     click kết nối sự kiện đã lên lịch đầu tiên
-
-Check trường hợp có nhiều bài đang phát trực tiếp trên page
-    [Tags]       KOL-21157       system      livestream
 
 Check trường hợp kết nối thành công
     [Tags]       KOL-21157       system      livestream
