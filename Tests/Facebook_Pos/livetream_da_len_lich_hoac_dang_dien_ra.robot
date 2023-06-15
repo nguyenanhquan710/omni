@@ -10,6 +10,17 @@ ${email_fb}         an.nt1@citigo.com.vn
 ${pass_fb}          kiotonline@987654321
 ${page_fb_1}        Page này dùng để spam những kẻ đáng ghét ahihi
 ${page_fb_2}        U là trời.
+${url_page_fb_1}    https://www.facebook.com/profile.php?id=100063774444747
+@{tu_khoa}          A1    A2    A3       A4      A5      A6      A7      A8
+@{list_comment}     inbox e hỏi
+${email_user_fb}    murakamiharukibingbon@gmail.com
+${pass_user_fb}     Citigo@123
+${url_fb}           https://facebook.com
+@{list_cu_phap}     từ khóa    số lượng    số điện thoại
+${binh_luan_cuoi_cung}                  (//div[@style="text-align: start;"])[last()]
+${button_edit_binh_luan_cuoi_cung}      (//div[@aria-label="Chỉnh sửa hoặc xóa bình luận này"])[last()]
+${button_chinh_sua}                  //span[text()='Chỉnh sửa']
+${textbox_sua_binh_luan}             //span[@data-lexical-text="true"]/parent::*
 
 *** Test Cases ***
 Check trường hợp không có bài đang phát trực tiếp trên page
@@ -49,7 +60,7 @@ Check trường hợp có 1 bài đang phát trực tiếp trên page và bài p
     click kết nối sự kiện đã lên lịch đầu tiên
 
 Check trường hợp kết nối thành công
-    [Tags]       KOL-21157       system      livestream
+    [Tags]       KOL-21165       system      livestream
     Tạo sự kiên phát trực tiếp và lấy mã sự kiện            ${page_fb_1}    ${access_token_fb_thuy_minh}       ${list_cu_phap}
     Kiểm tra trạng thái bài đăng livetream                  ${live_id}      1
     Mở app facebook
@@ -61,22 +72,44 @@ Check trường hợp kết nối thành công
     [Teardown]    Xóa sự kiện phát trực tiếp        ${live_id}
 
 Check tổng số bình luận khi có bình luận mới
-    [Tags]       KOL-21157       system      livestream
+    [Tags]       KOL-21168       system      livestream
     Tạo sự kiên phát trực tiếp và lấy mã sự kiện            ${page_fb_1}    ${access_token_fb_thuy_minh}       ${list_cu_phap}
     Kiểm tra trạng thái bài đăng livetream                  ${live_id}      1
+    Lấy tổng số bình luận của livestream và tạo biến gán cho tổng số bình luận     ${live_id}       1
     Mở app facebook
     Kiểm tra giao diện facebook đang ở page 'Page này dùng để spam những kẻ đáng ghét ahihi'
     Tạo livestream trên page
     Kiểm tra đã có livestream trên facebook và kết nối livetream với sự kiện phát trực tiếp            ${page_fb_1}    ${access_token_fb_thuy_minh}       ${live_id}
     Kiểm tra trạng thái bài đăng livetream                  ${live_id}      2
-    Lấy tổng số bình luận trực tiếp trên livestream         ${live_id}
+    Đăng nhập acc facebook và comment vào luồng Livestream     ${url_fb}    ${email_user_fb}     ${pass_user_fb}    ${url_page_fb_1}      ${list_comment}    ${tu_khoa}
+    Kiểm tra tổng số bình luận tăng khi có bình luận mới       ${live_id}    ${total_comment_1}
+    Tắt livestream trên page
+    [Teardown]  run keywords  Tắt livestream trên page
+    ...         AND           Xóa sự kiện phát trực tiếp        ${live_id}
 
-#Check hiệu suất phát trực tiếp:Bình luận đúng cú pháp khi chỉnh sửa bình luận k đúng cú pháp -> đúng cú pháp
-#    [Tags]       KOL-21171       system      livestream
-#
-#Check hiệu suất phát trực tiếp:Bình luận đúng cú pháp khi chỉnh sửa bình luận đúng cú pháp -> Không đúng cú pháp
-#    [Tags]       KOL-21172       system      livestream
-#
+Check hiệu suất phát trực tiếp:Bình luận đúng cú pháp khi chỉnh sửa bình luận k đúng cú pháp -> đúng cú pháp
+    [Tags]       KOL-21171       system      livestream
+    [Setup]     Kiểm tra hàng hóa KV đã được tạo        livestream0001      livestream0001
+    Tạo sự kiên phát trực tiếp có hàng hóa livestream và lấy mã sự kiện                     ${page_fb_1}    ${access_token_fb_thuy_minh}       ${list_cu_phap}     livestream0001
+    Kiểm tra trạng thái bài đăng livetream                                                  ${live_id}      1
+    Mở app facebook
+    Kiểm tra giao diện facebook đang ở page 'Page này dùng để spam những kẻ đáng ghét ahihi'
+    Tạo livestream trên page
+    Kiểm tra đã có livestream trên facebook và kết nối livetream với sự kiện phát trực tiếp              ${page_fb_1}    ${access_token_fb_thuy_minh}       ${live_id}
+    Kiểm tra trạng thái bài đăng livetream                                                  ${live_id}   2
+    Lấy số lượng bình luận sai cú pháp                                                      ${live_id}
+    Đăng nhập acc facebook và comment nội dung sai cú pháp vào luồng livestream             ${url_fb}    ${email_user_fb}     ${pass_user_fb}    ${url_page_fb_1}
+    Lấy số lượng bình luận đúng cú pháp                                                     ${live_id}
+    Kiểm tra có thêm bình luận sai cú pháp                                                  ${live_id}    ${so_binh_luan_sai_cu_phap}
+    Chỉnh sửa bình luận không đúng cú pháp thành đúng cú pháp                               LS0001
+    Kiểm tra cập nhật lại tổng số các bình luận ĐÚNG CÚ PHÁP trong buổi phát trực tiếp      ${live_id}    ${binh_luan_dung_cu_phap}
+    [Teardown]    close all browsers
+
+Check hiệu suất phát trực tiếp:Bình luận đúng cú pháp khi chỉnh sửa bình luận đúng cú pháp -> Không đúng cú pháp
+    [Tags]       KOL-21172       system      livestream
+
+
+
 #Check hiệu suất phát trực tiếp:tổng doanh thu
 #    [Tags]       KOL-21178       system      livestream
 #
@@ -100,3 +133,81 @@ Check tổng số bình luận khi có bình luận mới
 #
 #Kiểm tra số lượng đã chốt khi update bình luận đúng cú pháp thành không đúng cú pháp
 #    [Tags]       KOL-21222       system      livestream
+
+*** Keywords ***
+Chỉnh sửa bình luận không đúng cú pháp thành đúng cú pháp
+    [Arguments]    ${tu_khoa}
+    Mouse Over                ${binh_luan_cuoi_cung}
+    wait element and click    ${button_edit_binh_luan_cuoi_cung}
+    wait element and click    ${button_chinh_sua}
+    ${sdt}    generate random string    8    [NUMBERS]
+    ${sdt}      catenate            09${sdt}
+    ${so_luong}    Evaluate    random.sample(range(1, 9), 1)    random
+    ${so_luong}     set variable    ${so_luong}[0]
+    ${noi_dung}     catenate    ${tu_khoa} ${so_luong} ${sdt}
+    Press Keys      ${textbox_sua_binh_luan}      CTRL+a
+    sleep    1s
+    press keys    None    BACKSPACE
+    wait element and input text    (//div[@aria-label="Viết bình luận..."])[last()]    ${noi_dung}
+    press keys                          None     ENTER
+
+Lấy tổng số bình luận của livestream và tạo biến gán cho tổng số bình luận
+    [Arguments]    ${live_id}       ${number}
+    ${total_comment}    Lấy tổng số bình luận trực tiếp trên livestream         ${live_id}
+    set test variable    ${total_comment_${number}}      ${total_comment}
+
+Kiểm tra tổng số bình luận tăng khi có bình luận mới
+    [Arguments]    ${live_id}       ${tong_so_binh_luan_ban_dau}
+    FOR    ${i}    IN RANGE    ${retry}
+        ${tong_so_binh_luan_hien_tai}    Lấy tổng số bình luận trực tiếp trên livestream         ${live_id}
+        ${value}    evaluate    ${tong_so_binh_luan_hien_tai}-${tong_so_binh_luan_ban_dau}
+        ${check}    run keyword and return status    should be equal    1      ${value}
+        exit for loop if    ${check}
+        run keyword if     '${i}'=='4'    fail     tổng số bình luận KHÔNG tăng khi có bình luận mới
+        sleep    3s
+    END
+
+Lấy số lượng bình luận sai cú pháp
+    [Arguments]    ${live_id}
+    sleep    3s
+    ${response}    Lấy thông tin chi tiết của sự kiện phát trực tiếp       ${live_id}
+    ${total_comment}    set variable    ${response.json()['data']['totalComments']}
+    ${total_valid_comments}    set variable    ${response.json()['data']['totalValidComments']}
+    set test variable    ${binh_luan_dung_cu_phap}    ${total_valid_comments}
+    set test variable    ${total_comment}            ${total_comment}
+    ${binh_luan_sai_cu_phap}    evaluate    ${total_comment}-${binh_luan_dung_cu_phap}
+    set test variable    ${so_binh_luan_sai_cu_phap}   ${binh_luan_sai_cu_phap}
+
+Kiểm tra có thêm bình luận sai cú pháp
+    [Arguments]    ${live_id}    ${so_binh_luan_sai_cu_phap}
+    FOR    ${i}    IN RANGE    ${retry}
+        ${response}    Lấy thông tin chi tiết của sự kiện phát trực tiếp       ${live_id}
+        ${total_comment}    set variable    ${response.json()['data']['totalComments']}
+        ${total_valid_comments}    set variable    ${response.json()['data']['totalValidComments']}
+        ${binh_luan_sai_cu_phap}    evaluate    ${total_comment}-${total_valid_comments}
+        ${value}    evaluate    ${binh_luan_sai_cu_phap}-${so_binh_luan_sai_cu_phap}
+        ${check}    run keyword and return status    should be equal    ${value}    1
+        exit for loop if    ${check}
+        run keyword if     '${i}'=='4'    fail     KHÔNG có thêm bình luận sai cú pháp
+    END
+
+Lấy số lượng bình luận đúng cú pháp
+    [Arguments]    ${live_id}
+    sleep    3s
+    ${response}    Lấy thông tin chi tiết của sự kiện phát trực tiếp       ${live_id}
+    ${total_comment}    set variable    ${response.json()['data']['totalComments']}
+    ${total_valid_comments}    set variable    ${response.json()['data']['totalValidComments']}
+    set test variable    ${binh_luan_dung_cu_phap}    ${total_valid_comments}
+    set test variable    ${total_comment}            ${total_comment}
+
+Kiểm tra cập nhật lại tổng số các bình luận ĐÚNG CÚ PHÁP trong buổi phát trực tiếp
+    [Arguments]    ${live_id}    ${binh_luan_dung_cu_phap}
+    FOR    ${i}    IN RANGE    ${retry}
+        ${response}    Lấy thông tin chi tiết của sự kiện phát trực tiếp       ${live_id}
+        ${total_valid_comments}    set variable    ${response.json()['data']['totalValidComments']}
+        ${value}    evaluate    ${total_valid_comments}-${binh_luan_dung_cu_phap}
+        ${check}    run keyword and return status    should be equal    ${value}    1
+        exit for loop if    ${check}
+        run keyword if     '${i}'=='4'    fail     KHÔNG cập nhật lại tổng số các bình luận ĐÚNG CÚ PHÁP trong buổi phát trực tiếp
+        sleep    3s
+    END

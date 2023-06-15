@@ -142,8 +142,8 @@ Click element and wait
     [Arguments]    ${locator}    ${expectedItem}    ${timeout}=30
     [Documentation]    Try to click element at ${locator} and wait for ${expectedItem} appears
     ...    with the total timeout of ${timeout}
-    Wait Until Element Is Visible    ${locator}    ${timeout}
-    click element    ${locator}
+    SeleniumLibrary.Wait Until Element Is Visible    ${locator}    ${timeout}
+    SeleniumLibrary.click element    ${locator}
     Wait for element to appear on page    ${expectedItem}    ${timeout}
 
 Click element and wait for disappearing
@@ -233,22 +233,22 @@ Verify min value is correct
 Wait for element to appear on page
     [Arguments]    ${locator}    ${timeout}=30
     [Documentation]    Try to wait for element at ${locator} with the total timeout of ${timeout}
-    wait until keyword succeeds    ${timeout}s    1s    element should be visible    ${locator}
+    wait until keyword succeeds    ${timeout}s    1s    SeleniumLibrary.element should be visible    ${locator}
 
 Wait for element not to appear on page
     [Arguments]    ${locator}    ${timeout}=30
     [Documentation]    Try to wait for element at ${locator} with the total timeout of ${timeout}
-    wait until keyword succeeds    ${timeout}s    1s    element should not be visible    ${locator}
+    wait until keyword succeeds    ${timeout}s    1s    SeleniumLibrary.element should not be visible    ${locator}
 
 Wait for text to appear on page
     [Arguments]    ${text}    ${timeout}=30
     [Documentation]    Try to wait for selected text to appear with the total timeout of ${timeout}
-    wait until page contains        ${text}    ${timeout}
+    SeleniumLibrary.wait until page contains        ${text}    ${timeout}
 
 Wait for text not to appear on page
     [Arguments]    ${text}    ${timeout}=30
     [Documentation]     Try to wait for selected text not to appear with the total timeout of ${timeout}
-    wait until page does not contain        ${text}    ${timeout}
+    SeleniumLibrary.wait until page does not contain        ${text}    ${timeout}
 
 Wait for location to apper on page
     [Arguments]    ${URL}    ${timeout}=30
@@ -258,7 +258,7 @@ Input text into textbox
     [Arguments]    ${textbox_loc}    ${text}
     [Documentation]    Input text then save the text to use later
     wait until keyword succeeds    10s    1s    Element Should Be Visible    ${textbox_loc}
-    input text    ${textbox_loc}    ${text}
+    SeleniumLibrary.input text    ${textbox_loc}    ${text}
     [Return]    ${text}
 
 Get all data of similar html elements
