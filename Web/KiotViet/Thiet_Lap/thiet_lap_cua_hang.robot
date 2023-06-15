@@ -1,7 +1,11 @@
 *** Settings ***
+Library            BrowserMobProxyLibrary
+Library            JSONLibrary
 Resource        ../../../Common/Lib/common_web_keywords.robot
 Resource        ../../../Common/Lib/common_kiotviet_keywords.robot
 Resource        ../../../Common/Lib/common_keywords.robot
+Resource        ../../../Web/KiotViet/dang_nhap.robot
+Resource        ../../../Web/Pos_Online/Ban_hang_online/sale_online.robot
 Resource        ../../../Resources/Environment_Data/Env_Product/${env}.robot
 
 *** Keywords ***
@@ -488,6 +492,35 @@ Liên kết tài khoản shopee
     click element using js                  ${button_login_shopee}
     wait element and click                  ${button_confirm_login_shopee}
     switch window                           ${windows}[0]
+
+Lấy token của fb
+    [Arguments]    ${fb_user}       ${fb_pass}
+    Start Local Server                      ${CURDIR}/../../../Common/Lib/Browsermob_Proxy/bin/browsermob-proxy.bat   options={'port': 8090}
+    ${p}                                    Create dictionary    port=8100
+    ${BrowserMob_Proxy}=                    Create proxy    ${p}
+    New Har                                 HAR
+    ${chrome_options}=                      Evaluate    selenium.webdriver.ChromeOptions()
+    Call Method                             ${chrome_options}    add_argument    --proxy-server\=localhost:8100
+    Call Method                             ${chrome_options}    add_argument    --ignore-certificate-errors
+    Call Method                             ${chrome_options}    add_argument    --start-maximized
+    Create WebDriver                        Chrome    chrome_options=${chrome_options}  executable_path=${CURDIR}/Drivers/Windows/chromedriver.exe
+    Go to                                   ${web_url}/man/
+    Đăng nhập vào quản lý                   ${account}    ${password}
+    Go to                                   ${web_url}/man/#/PosParameter#tab-fanpagesetting
+    wait until element is visible           ${button_them_ket_noi}
+    sleep                                   3s
+    click element using js                  ${button_them_ket_noi}
+    Đăng nhập facebook                      ${fb_user}     ${fb_pass}
+    wait until element is visible           ${button_them_ket_noi}
+    sleep                                   3s
+    click element using js                  ${button_them_ket_noi}
+    sleep                                   5s
+    ${har}=                                 Get har as json
+    Create file                             ${CURDIR}/../../../log.har     ${har}
+    ${json_file}                            Load JSON From File    ${CURDIR}/../../../log.har
+    ${access_token}                         Get value from json    ${json_file}    $..queryString[?(@.name=='access_token')].value
+    Set suite variable                      ${fb_access_token}     ${access_token}[0]
+    close browser
 
 *** Variables ***
 ${button_dong_y}                                        //button[@class="btn-confirm btn btn-success" and text()='Đồng ý']

@@ -5,3 +5,9 @@ Results/
 Results1/
 Common/Lib/Drivers/Windows/chromedriver
 Log/
+bmp.log
+log.har
+server.log
+Common/Lib/bmp.log
+Common/Lib/log.har
+Common/Lib/server.log

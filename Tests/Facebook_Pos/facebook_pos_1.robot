@@ -16,7 +16,7 @@ Suite Teardown     Close all browsers
 #${email_fb}                 an.nt1@citigo.com.vn
 #${pass_fb}                  kiotonline@987654321
 ${email_fb}                 minhthuy16032017@gmail.com
-${pass_fb}                  KiotOnline@1234567
+${pass_fb}                  KiotOnline@12345678
 ${page_fb_1}                Page này Hồng tạo để đi comment dạo
 ${page_fb_2}                U là trời.
 ${url_fb}                   https://facebook.com

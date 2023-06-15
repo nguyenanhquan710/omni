@@ -3,8 +3,11 @@ Resource           ../../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource           ../../../Api/Pos_Online/api_facebook_pos.robot
 Resource           ../../../Api/Mobile/api_facebook_pos_quan_ly_fanpage.robot
 Resource           ../../../Api/Mobile/api_facebook_hoi_thoai.robot
+Resource           ../../../Web/KiotViet/Thiet_Lap/thiet_lap_cua_hang.robot
 
-Suite Setup        Run keywords     Get BearerToken as suite variable    admin
+Suite Setup        Run keywords     Lấy token của fb      ${email_fb}     ${pass_fb}
+...                AND
+...                Get BearerToken as suite variable    admin
 ...                AND
 ...                Kiểm tra hàng hóa KV đã được tạo      ${product_code_fbpos}    ${product_code_fbpos}
 
@@ -13,19 +16,21 @@ ${page_fb_1}                Thời trang công sở
 ${page_fb_2}                U là trời.
 ${product_code_fbpos}       AutoFBPosProduct
 ${page_fb_3}                Page xteam test bussiness
+${email_fb}                 minhthuy16032017@gmail.com
+${pass_fb}                  KiotOnline@12345678
 *** Test Cases ***
 Thêm kết nối facebook tại MHQL
     [Tags]    KOL-8435      fb-pos-api      smoke       fb-pos-smoke
-    [Setup]     Lấy ID fanpage theo tên fanpage                  ${page_fb_3}        ${access_token_fb_thuy_minh}
+    [Setup]     Lấy ID fanpage theo tên fanpage                  ${page_fb_3}        ${fb_access_token}
     Kiểm tra fanpage đã được xóa khỏi danh sách kết nối fanpage  ${page_id}
-    Thêm kết nối fanpage facebook theo tên page                  ${access_token_fb_thuy_minh}        ${page_fb_3}
+    Thêm kết nối fanpage facebook theo tên page                  ${fb_access_token}        ${page_fb_3}
     Kiểm tra facebook pos đồng bộ page                           ${page_fb_1}
     Kiểm tra fanpage đã kết nối thành công                       "name":"${page_fb_3}"     "id":"${page_id}"
 
 Check chuyển đổi page
     [Tags]    KOL-8436      fb-pos-api      smoke       fb-pos-smoke
-    Kiểm tra fanpage đã được kết nối        ${access_token_fb_thuy_minh}        ${page_fb_1}
-    Kiểm tra fanpage đã được kết nối        ${access_token_fb_thuy_minh}        ${page_fb_2}
+    Kiểm tra fanpage đã được kết nối        ${fb_access_token}        ${page_fb_1}
+    Kiểm tra fanpage đã được kết nối        ${fb_access_token}        ${page_fb_2}
     Kiểm tra facebook pos đồng bộ page      ${page_fb_1}
     Kiểm tra facebook pos đồng bộ page      ${page_fb_2}
 
@@ -45,8 +50,8 @@ Chi tiết hội thoại bình luận
 
 Thêm mới bài viết
     [Tags]    KOL-8448      fb-pos-api      smoke       fb-pos-smoke
-    Kiểm tra fanpage đã được kết nối        ${access_token_fb_thuy_minh}     ${page_fb_2}
-    Post bài viết lên fanpage               ${access_token_fb_thuy_minh}     ${page_fb_2}
+    Kiểm tra fanpage đã được kết nối        ${fb_access_token}     ${page_fb_2}
+    Post bài viết lên fanpage               ${fb_access_token}     ${page_fb_2}
 
 Thêm mới KH gắn với hội thoại facebook
     [Tags]    KOL-8449      fb-pos-api      smoke       fb-pos-smoke
@@ -108,7 +113,7 @@ Kiểm tra fanpage đã kết nối thành công
 
 Lấy ID fanpage theo tên fanpage
     [Arguments]    ${page_name}     ${access_token_user_fb}    ${page_id_name}=page_id
-    ${res}    Lấy danh sách các fan page chưa liên kết với KV    ${access_token_user_fb}
+    ${res}    Lấy danh sách các fanpage của tài khoản facebook    ${access_token_user_fb}
     ${page_id}    get value from json    ${res.json()}     $..data[?(@.name=='${page_name}')].id
     set test variable    ${${page_id_name}}    ${page_id}[0]
 

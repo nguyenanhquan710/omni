@@ -16,6 +16,14 @@ Resource        ../../../Common/Lib/common_web_keywords.robot
     wait until element is not visible       ${icon_loading}         15s
     run keyword and ignore error            wait element and click    ${button_close_popup_quangcao_fb}    20s
 
+Đăng nhập facebook
+    [Arguments]    ${email}     ${pass}
+    wait element and input text     ${input_email_fb}       ${email}
+    input text                      ${input_password_fb}    ${pass}
+    wait element and click          ${button_login_fb}
+    wait until element is visible   ${button_tiep_tuc_dang_nhap}
+    click element using js          ${button_tiep_tuc_dang_nhap}
+
 Thêm kết nối facebook
     [Arguments]    ${email}     ${pass}
     wait element and click          ${button_fbpos}
@@ -342,3 +350,4 @@ ${label_gop_page}                       //div[@class="show-fanpage-merged"]/span
 ${label_ten_fanpage}                    //div[@class="info-fanpage-container"]
 ${menu_binh_luan}                       //span[@class='tab-title' and text()='Bình luận']
 ${button_close_popup_quangcao_fb}       //span[@aria-hidden="true"]
+${button_tiep_tuc_dang_nhap}            //div[@role='button' and contains(@aria-label,'Tiếp tục')]
