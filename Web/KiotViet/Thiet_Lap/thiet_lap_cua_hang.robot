@@ -503,7 +503,7 @@ Lấy token của fb
     Call Method                             ${chrome_options}    add_argument    --proxy-server\=localhost:8100
     Call Method                             ${chrome_options}    add_argument    --ignore-certificate-errors
     Call Method                             ${chrome_options}    add_argument    --start-maximized
-    Create WebDriver                        Chrome    chrome_options=${chrome_options}  executable_path=${CURDIR}/Drivers/Windows/chromedriver.exe
+    Create WebDriver                        Chrome    chrome_options=${chrome_options}  executable_path=${CURDIR}/../../../Common/Lib/Drivers/Windows/chromedriver.exe
     Go to                                   ${web_url}/man/
     Đăng nhập vào quản lý                   ${account}    ${password}
     Go to                                   ${web_url}/man/#/PosParameter#tab-fanpagesetting
