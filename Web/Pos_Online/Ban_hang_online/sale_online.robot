@@ -274,10 +274,30 @@ Bỏ qua guideline "Đã Hiểu"
 
 Click kết nối sự kiện đã lên lịch đầu tiên
     wait element and click      ${lable_event_dau_tien}
+
+click xem chi tiết sự kiện phát trực tiếp đang diễn ra đầu tiên
+    wait element and click              ${label_xem_chi_tiet_event_dau_tien}
+
+Ẩn bình luận đầu tiên trong danh sách bình luận trực tiếp
+    wait element and click              ${button_3_cham_dau_tien}
+    wait element and click              ${button_an_binh_luan}
+    seleniumlibrary.wait until element is visible     ${noti_an_binh_luan_thanh_cong}   timeout=10s
+
+Hiển thị bình luận đầu tiên trong danh sách bình luận trực tiếp
+    wait element and click              ${button_3_cham_dau_tien}
+    wait element and click              ${button_hien_thi_binh_luan}
+    seleniumlibrary.wait until element is visible     ${noti_hien_binh_luan_thanh_cong}   timeout=10s
+
 *** Variables ***
 ${url_sale_online}                      ${fb_pos_web_url}/saleonlinev2/#/
 ${button_guideline}                     //div[.='Chuẩn bị kịch bản phát trực tiếp để liên kết với bài livestream trên Facebook']/following-sibling::div[@class="introjs-tooltipbuttons"]/a
 ${lable_event_dau_tien}                 (//span[.='Đã lên lịch']/parent::td/following-sibling::td//span[@class="btn-icon btn-icon-sm btn-icon-transparent"])[1]
+${label_xem_chi_tiet_event_dau_tien}    (//span[.='Đang diễn ra']/parent::td/following-sibling::td//span[@class="btn-icon btn-icon-sm btn-icon-transparent ng-star-inserted"])[1]
+${button_3_cham_dau_tien}               (//span[@class="btn-icon btn-icon-sm btn-icon-transparent ng-star-inserted" and @outsideclick="true"])[1]
+${button_an_binh_luan}                  //li[text()='Ẩn bình luận']
+${button_hien_thi_binh_luan}            //li[text()='Hiển thị']
+${noti_an_binh_luan_thanh_cong}         //div[text()=' Ẩn bình luận thành công ']
+${noti_hien_binh_luan_thanh_cong}       //div[text()=' Hiện bình luận thành công ']
 ${lable_phat_truc_tiep}                 //span[text()='Phát trực tiếp']
 ${button_fbpos}                         //kv-ol-fbpos-button
 ${button_dang_nhap_fb}                  //button[text()=' Đăng nhập Facebook ']

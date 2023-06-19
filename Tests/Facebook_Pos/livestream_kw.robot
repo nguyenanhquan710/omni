@@ -60,6 +60,27 @@ Tạo hàng hóa livestream
         sleep   ${s}s
     END
 
+Đăng nhập acc facebook và comment nội dung đúng cú pháp vào luồng livestream
+    [Arguments]    ${URL}    ${email_fb}     ${pass_fb}    ${url_fb}     ${tu_khoa}
+    Open browser url                    ${URL}   ${browser}
+#    Wait until page finish loading
+    wait element and input text         ${textbox_email}        ${email_fb}
+    wait element and input text         ${textbox_pass}         ${pass_fb}
+    wait element and click              ${button_login}
+    Wait until page finish loading
+    go to                               ${url_fb}
+    wait element and click              ${livestream_dang_phat_truc_tiep}
+    ${check}    run keyword and return status    Wait for element to appear on page       ${textbox_viet_binh_luan}
+    run keyword if    '${check}'=='False'        SeleniumLibrary.click element at coordinates        ${video_watch_livestream}      10    10
+    ${sdt}    generate random string    7    [NUMBERS]
+    ${sdt}      catenate            098${sdt}
+    ${so_luong}    Evaluate    random.sample(range(1, 9), 1)    random
+    ${so_luong}     set variable    ${so_luong}[0]
+    ${noi_dung}    catenate    ${tu_khoa} ${so_luong} ${sdt}
+    wait element and input text         ${textbox_viet_binh_luan}     ${noi_dung}
+    press keys                          None     ENTER
+    set test variable    ${so_luong}    ${so_luong}
+
 Đăng nhập acc facebook và comment nội dung sai cú pháp vào luồng livestream
     [Arguments]    ${URL}    ${email_fb}     ${pass_fb}    ${url_fb}
     Open browser url                    ${URL}   ${browser}
@@ -76,7 +97,6 @@ Tạo hàng hóa livestream
     ${sdt}      catenate            098${sdt}
     wait element and input text         ${textbox_viet_binh_luan}     ${sdt}
     press keys                          None     ENTER
-    set test variable    ${sdt}    ${sdt}
 
 Kiểm tra danh sách fanpage đã được kết nối
     [Arguments]    ${ten_page_fb}    ${access_token_user_fb}
@@ -140,6 +160,18 @@ Tạo hàng hóa livestream
         ${ma_hh}    catenate    LS0${random_number}
         ${ten_hh}       catenate    Áo livesteam 0${random_number}
         Kiểm tra hàng hóa KV đã được tạo    ${ma_hh}    ${ten_hh}
+    END
+
+Kiểm tra đã có livestream trên facebook và kết nối với sự kiện phát trực tiếp có từ khóa và hàng hóa livestream
+    [Arguments]    ${ten_page_fb}       ${access_token_user_fb}    ${ma_su_kien}        ${product_key}     ${ma_hh_kv}
+    FOR    ${i}    IN RANGE    ${retry}
+        ${resp1}   Get link livestream facebook trên page      ${ten_page_fb}    ${access_token_user_fb}
+        ${video_id_lst}    get value from json    ${resp1.json()}     $..data[?(@.live_status=='LIVE')].id
+        ${check}  run keyword and return status    Should Not Be Empty     ${video_id_lst}
+        run keyword if      ${check}   Kết nối livetream với sự kiện phát trực tiếp có từ khóa và hàng hóa livestream    ${ten_page_fb}       ${access_token_user_fb}    ${ma_su_kien}        ${product_key}     ${ma_hh_kv}
+        exit for loop if    ${check}
+        run keyword if     '${check}' == 'False'       sleep    10s
+        run keyword if     '${i}'=='5'    fail    Không có livestream đang phát trực tiếp trên page
     END
 
 Kiểm tra đã có livestream trên facebook và kết nối livetream với sự kiện phát trực tiếp
