@@ -28,6 +28,15 @@ Nhập 'Mật khẩu'
     Wait until page finish loading
 #    Tắt quảng cáo
 
+Đăng nhập vào quản lý
+    [Arguments]     ${user_name}    ${password}
+    Nhập 'Tên đăng nhập'    ${user_name}
+    Nhập 'Mật khẩu'         ${password}
+    Đăng nhập quản lý
+    Wait until page finish loading
+    wait until element is visible    ${label_tong_quan}        30s
+    Wait until page finish loading
+
 Đăng nhập lần đầu trên Kiotviet
     [Arguments]     ${URL}    ${user_name}    ${password}
     Nhập 'Tên đăng nhập'        ${user_name}
