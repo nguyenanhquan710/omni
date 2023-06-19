@@ -31,7 +31,8 @@ ${ma_sp_kv}                   AUTOinventoryCaseLazada
     Lấy thông tin cấu hình thiết lập                        lazada
     Bật đồng bộ giá                                         lazada               ${pricebook_id}        ${pricebook_id}
     Thêm mới hàng hóa vào bảng giá qua API                  ${pricebook_id}      ${id_sp_kv}            ${ma_sp_kv}
-    Thay đổi giá bán theo VND trong bảng giá qua API        AutoPricebook        20000                  ${pricebook_id}
+#    Thay đổi giá bán theo VND trong bảng giá qua API        AutoPricebook        20000                  ${pricebook_id}
+    Thay đổi giá bán trong bảng giá bằng việc cộng trừ VNĐ theo giá chung       AutoPricebook        20000        ${pricebook_id}    ${ma_sp_kv}
     Get giá hàng hóa trong bảng giá qua API                 ${pricebook_id}       ${ma_sp_kv}
     Lấy item id của sản phẩm                                ${lazada_shop}       ${ma_sp_kv}
     Kiểm tra đồng bộ giá trên Lazada thông qua API
