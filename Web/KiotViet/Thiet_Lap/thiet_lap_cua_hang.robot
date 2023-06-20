@@ -507,7 +507,8 @@ Lấy token của fb
     Go to                                   ${web_url}/man/
     Đăng nhập vào quản lý                   ${account}    ${password}
     Go to                                   ${web_url}/man/#/PosParameter#tab-fanpagesetting
-    wait until element is visible           ${button_them_ket_noi}
+    sleep                                   5s
+    wait until element is visible           ${button_them_ket_noi}      20s
     sleep                                   3s
     click element using js                  ${button_them_ket_noi}
     Đăng nhập facebook                      ${fb_user}     ${fb_pass}
