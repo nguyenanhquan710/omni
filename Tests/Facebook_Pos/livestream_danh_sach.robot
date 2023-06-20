@@ -8,13 +8,11 @@ Resource           ../../Api/api_shopee.robot
 Resource           ../../Api/Pos_Online/api_facebook_pos.robot
 Resource           ../../Api/Facebook/livestream.robot
 Resource           ../../Api/Pos_Online/api_facebook_pos.robot
-Resource           ../../Api/Facebook/livesteam.robot
 Resource           livestream_kw.robot
+Resource           livestream_android_appium_kw.robot
 Library            DateTime
 
 Suite Setup        Get BearerToken as suite variable    admin
-#Test Teardown      Close browser
-#Suite Teardown     Close all browsers
 
 *** Variables ***
 ${url_fb}                             https://facebook.com
@@ -52,19 +50,21 @@ Kiểm tra mã phát trực tiếp
     [Teardown]   run keywords     Xóa sự kiện phát trực tiếp      ${live_id_1}
     ...          AND              Xóa sự kiện phát trực tiếp      ${live_id_2}
 
-Kiểm tra cột trạng thái bài đăng livetream đã lên lịch
+Kiểm tra cột trạng thái bài đăng livetream đã lên lịch, đang diễn ra, đã kết thúc
     [Documentation]    status = 1 : trạng thái Đã lên lịch
     ...                status = 2 : trạng thái Đang diễn ra
     ...                status = 3 : trạng thái Đã kết thúc
-    [Tags]    KOL-20977-8       system      livestream      api
+    [Tags]   KOL-20977-8    KOL-20977-9     KOL-20977-10       system      livestream
     Tạo sự kiên phát trực tiếp và lấy mã sự kiện            ${page_fb_1}    ${access_token_fb_thuy_minh}       ${list_cu_phap}
     Kiểm tra trạng thái bài đăng livetream                  ${live_id}      1
-    [Teardown]   run keyword     Xóa sự kiện phát trực tiếp      ${live_id}
-
-Kiểm tra cột trạng thái bài đăng livetream đang diễn ra
-    [Documentation]    chờ code giao diện bật livestream fb
-Kiểm tra cột trạng thái bài đăng livetream đã kết thúc
-    [Documentation]    chờ code giao diện bật livestream fb
+    Mở app facebook
+    Kiểm tra giao diện facebook đang ở page 'Page này dùng để spam những kẻ đáng ghét ahihi'
+    Tạo livestream trên page
+    Kiểm tra đã có livestream trên facebook và kết nối livetream với sự kiện phát trực tiếp            ${page_fb_1}    ${access_token_fb_thuy_minh}       ${live_id}
+    Kiểm tra trạng thái bài đăng livetream                  ${live_id}      2
+    Tắt livestream trên page
+    Kiểm tra trạng thái bài đăng livetream                  ${live_id}      3
+    [Teardown]    Xóa sự kiện phát trực tiếp        ${live_id}
 
 Check màn hình sao chép phát trực tiếp
     [Tags]    KOL-20977-35       system      livestream
@@ -80,6 +80,7 @@ Check tính năng xóa sự kiện phát trực tiếp ở bài đã lên lịch
     [Tags]    KOL-20977-47       system      livestream
     Tạo sự kiên phát trực tiếp và lấy mã sự kiện        ${page_fb_1}    ${access_token_fb_thuy_minh}       ${list_cu_phap}
     Xóa sự kiện phát trực tiếp        ${live_id}
+
 *** Keywords ***
 Vào menu phát trực tiếp
     wait element and click              ${menu_setting}
