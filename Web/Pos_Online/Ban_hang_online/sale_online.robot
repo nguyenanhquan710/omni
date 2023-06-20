@@ -21,7 +21,7 @@ Resource        ../../../Common/Lib/common_web_keywords.robot
     wait element and input text     ${input_email_fb}       ${email}
     input text                      ${input_password_fb}    ${pass}
     wait element and click          ${button_login_fb}
-    wait until element is visible   ${button_tiep_tuc_dang_nhap}
+    wait until element is visible   ${button_tiep_tuc_dang_nhap}    30s
     click element using js          ${button_tiep_tuc_dang_nhap}
 
 Thêm kết nối facebook
