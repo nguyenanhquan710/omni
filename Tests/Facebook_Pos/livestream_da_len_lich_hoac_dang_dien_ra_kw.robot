@@ -219,24 +219,3 @@ Kiểm tra số lượng đã chốt khi xóa bình luận
         sleep    3s
     END
     set test variable    set test variable    ${sl_don_hang}    ${order_quantity}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
