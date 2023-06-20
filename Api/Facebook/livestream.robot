@@ -165,7 +165,6 @@ Kết nối livetream với sự kiện phát trực tiếp có từ khóa và h
     ${price}       set variable     ${info['Data'][0]['BasePrice']}
     ${quantity}     set variable    ${info['Data'][0]['OnHand']}
     ###
-#    ${body}    set variable    {"LiveStreamFormula":{"Delimiter":{"Type":1,"Name":"Space","Value":" "},"UseFeature":true,"AutoPrinting":true,"AutoCreatingOrder":true,"WarningOutOfQuantity":false,"Fields":${fields}},"priceBookId":0,"priceBookName":"${price_book_name}","createdTime":${created_time},"status":2,"totalComments":0,"totalValidComments":0,"totalOrders":0,"revenue":0,"_id":"${_id}","branchId":${BRANCH_ID},"deleted":0,"id":"${ma_su_kien}","name":"${event_name}","pageId":"${page_id}","products":[],"retailerCode":"${retailer_code}","retailerId":${retailer_id},"livestreamId":"NOT_FOUND_${video_id}","videoId":"${video_id}"}
     ${body}    set variable    {"LiveStreamFormula":{"Delimiter":{"Type":1,"Name":"Space","Value":" "},"UseFeature":true,"AutoPrinting":true,"AutoCreatingOrder":true,"WarningOutOfQuantity":false,"Fields":${fields}},"priceBookId":0,"priceBookName":"${price_book_name}","createdTime":${created_time},"status":2,"totalComments":0,"totalValidComments":0,"totalOrders":0,"revenue":0,"_id":"${_id}","branchId":${BRANCH_ID},"deleted":0,"id":"${ma_su_kien}","name":"${event_name}","pageId":"${page_id}","products":[{"ProductKey":["${product_key}"],"KvProductId":${id_hang_hoa},"KvProductCode":"${ma_hh_kv}","KvProductName":"${ten_hh}","KvProductImage":"","KvUnit":"","Price":${price},"SellQuantity":${quantity},"OrderQuantity":0}],"retailerCode":"${retailer_code}","retailerId":${retailer_id},"livestreamId":"NOT_FOUND_${video_id}","videoId":"${video_id}"}
     log    ${body}
     Create Session    API     ${fb_pos_api_endpoint}   headers=${headers}    verify=True   timeout=${timeout}     max_retries=${max_retries}
@@ -240,3 +239,38 @@ Lấy thông tin chi tiết của sự kiện phát trực tiếp
     log    ${response.text}
     Should Be Equal As Strings    ${response.status_code}    200
     [Return]      ${response}
+
+Tạo thiết lập livestream
+    [Documentation]    @{list_cu_phap} quy tắc đặt hàng nhập cú pháp chốt đơn bao gồm 1,2 hoặc cả 3 keyword sau : "tukhoa", "soluong", "sodienthoai"
+    ...    các toggle true/false trong Arguments khi dùng keyword này nếu thay đổi giá trị mặc định cần viết hẳn ra theo dạng auto_printing=true để không vào @{list_cu_phap_mac_dinh}
+    [Arguments]    ${ten_page_fb}    ${list_cu_phap_mac_dinh}    ${auto_printing}=true   ${auto_creating_order}=true   ${tu_dong_tao_kh}=true
+    ${length}    get length    ${list_cu_phap_mac_dinh}
+    ${fields}    create list
+    FOR    ${i}    IN RANGE    ${length}
+        IF   '${list_cu_phap_mac_dinh}[${i}]'=='tukhoa'
+             ${name}     set variable           ProductCode
+             ${type}    evaluate    1
+        ELSE IF     '${list_cu_phap_mac_dinh}[${i}]'=='soluong'
+             ${name}     set variable           ProductQuantity
+             ${type}    evaluate    2
+        ELSE IF     '${list_cu_phap_mac_dinh}[${i}]'=='sodienthoai'
+             ${name}     set variable           PhoneNumber
+             ${type}    evaluate    3
+        END
+        ${fields_1}      create dictionary     Type=${type}    Name=${name}   Order=${i}    alias_name=${list_cu_phap_mac_dinh}[${i}]
+        append to list    ${fields}    ${fields_1}
+        log    ${fields}
+    END
+    ${fields}    convert to string    ${fields}
+    ${fields}    Replace String       ${fields}    '    "
+    ${page_id}          Lấy pageId trong danh sách facebook page    ${ten_page_fb}
+    ${body}     catenate    { "settings": { "UseFeature": ${tu_dong_tao_kh}, "AutoPrinting": ${auto_printing}, "Delimiter": { "Type": 1, "Name": "Space", "Value": " " }, "Fields": ${fields}, "RetailerId": ${retailer_id}, "RetailerCode": "${RETAILER_NAME}", "BranchId": ${BRANCH_ID}, "BranchName": "Chi nhánh trung tâm", "AutoCreatingOrder": ${auto_creating_order} }, "extra": { "pageName": "${ten_page_fb}" }, "keySetting": "LiveStreamFormula" }
+    log    ${body}
+    ${headers}    Create Dictionary     Authorization=${bearertoken}     Content-type=application/json
+    Create Session    lolo1    ${fb_pos_api_endpoint}   verify=True   timeout=${timeout}     max_retries=${max_retries}
+    ${response}=    Post Request    lolo1    /page-setting/${retailer_id}/${page_id}        headers=${headers}     data=${body}
+    Log    ${response.text}
+    log    ${response.json()}
+    Should Be Equal As Strings    ${response.status_code}    200
+    set test variable    ${response}    ${response}
+    [Return]    ${response}
