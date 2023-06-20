@@ -2720,6 +2720,7 @@ Lấy giá hàng hóa trên KV
     ${resp}    Get product kv Info thr API     ${ma_hh_kv}
     ${gia_sp_kv}    get value from json    ${resp.json()}     $..Data[?(@.Code=="${ma_hh_kv}")].BasePrice
     set test variable    ${gia_sp_kv}   ${gia_sp_kv}[0]
+    [Return]    ${gia_sp_kv}
 
 Lấy thông tin sản phẩm trên sàn qua liên kết kênh bán
     [Arguments]     ${sku_hh_san}

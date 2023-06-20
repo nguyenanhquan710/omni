@@ -39,7 +39,7 @@ ${ten_sp_kv_nkd}                            sản phẩm test đơn hh ngừng k
 [Tiki] Tạo đơn đặt hàng trên KV trạng thái processing
     [Documentation]     NOTE: yêu cầu sản phẩm trên sàn có liên kết với hàng hoá trên KV
     [Tags]     KOL-7750    order    tiki    api   system   smoke   dev
-    [Setup]    Kiểm tra hàng hóa KV đã được tạo                     ${list_ma_hang_KV_1[0]}           ${list_ten_sp_tren_san_1[0]}
+    [Setup]    Kiểm tra hàng hóa KV đã được tạo                     ${list_ma_hang_KV_1[0]}           ${list_ten_sp_KV_1[0]}
     Lấy thông tin cấu hình thiết lập                                tiki
     Bật/Tắt đồng bộ đơn hàng                                        tiki
     Lấy item id của sản phẩm                                        ${list_SKU_sp_tren_san_1[0]}

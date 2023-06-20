@@ -46,7 +46,7 @@ Scroll To Element By Xpath with additional alignment
     [Documentation]    true - the top of the element will be aligned to the top of the visible area of the scrollable ancestor
     ...    false - the bottom of the element will be aligned to the bottom of the visible area of the scrollable ancestor
     ...    If omitted, it will scroll to the top of the element
-    wait until page contains element    ${locator}
+    SeleniumLibrary.wait until page contains element    ${locator}
     Execute Javascript    document.evaluate("${locator}", document, null, XPathResult.ANY_TYPE, null).iterateNext().scrollIntoView(${align_to});
 
 Scroll right on page
@@ -57,18 +57,18 @@ Scroll down on page
 
 Wait Element And Click
     [Arguments]    ${locator}   ${timeout}=10s
-    wait until element is visible    ${locator}    ${timeout}
-    click element    ${locator}
+    SeleniumLibrary.wait until element is visible    ${locator}    ${timeout}
+    SeleniumLibrary.click element    ${locator}
 
 Wait Element And Input Text
     [Arguments]    ${locator}   ${text}
-    wait until element is visible    ${locator}    timeout=10s
-    input text     ${locator}   ${text}
+    SeleniumLibrary.wait until element is visible    ${locator}    timeout=10s
+    SeleniumLibrary.input text     ${locator}   ${text}
 
 Wait Element And Get Text
     [Arguments]    ${locator}
-    wait until element is visible    ${locator}    timeout=10s
-    ${text}     get text     ${locator}
+    SeleniumLibrary.wait until element is visible    ${locator}    timeout=10s
+    ${text}     SeleniumLibrary.get text     ${locator}
     [Return]    ${text}
 
 Execute JavaScript Wait Till Element Has Value
@@ -94,7 +94,7 @@ Execute JavaScript Get Text
 Execute JavaScript Click On Element By Xpath
     [Arguments]    ${locator}
     [Documentation]    Execute JavaScript Click On Element By Xpath
-    wait until page contains element    ${locator}
+    SeleniumLibrary.wait until page contains element    ${locator}
     Execute JavaScript    document.evaluate("${locator}", document, null, XPathResult.ANY_TYPE, null).iterateNext().click()
 
 Click element using JS
@@ -121,7 +121,7 @@ Click element using JS and wait
     [Arguments]    ${locator}    ${expectedItem}    ${timeout}=30
     [Documentation]    Try to click element at ${locator} and wait for ${expectedItem} appears
     ...    with the total timeout of ${timeout} using JS
-    Wait Until Element Is Visible    ${locator}    ${timeout}
+    SeleniumLibrary.Wait Until Element Is Visible    ${locator}    ${timeout}
     click element using js   ${locator}
     Wait for element to appear on page    ${expectedItem}    ${timeout}
 
@@ -129,7 +129,7 @@ Input new text
     [Arguments]    ${locator}    ${text}
     [Documentation]    Clear current value of the element then input a new text into it
     clear element text using backspace    ${locator}
-    input text    ${locator}    ${text}
+    SeleniumLibrary.input text    ${locator}    ${text}
 
 Safely Click Element
     [Arguments]    ${locator}
@@ -142,8 +142,8 @@ Click element and wait
     [Arguments]    ${locator}    ${expectedItem}    ${timeout}=30
     [Documentation]    Try to click element at ${locator} and wait for ${expectedItem} appears
     ...    with the total timeout of ${timeout}
-    Wait Until Element Is Visible    ${locator}    ${timeout}
-    click element    ${locator}
+    SeleniumLibrary.Wait Until Element Is Visible    ${locator}    ${timeout}
+    SeleniumLibrary.click element    ${locator}
     Wait for element to appear on page    ${expectedItem}    ${timeout}
 
 Click element and wait for disappearing
@@ -233,22 +233,22 @@ Verify min value is correct
 Wait for element to appear on page
     [Arguments]    ${locator}    ${timeout}=30
     [Documentation]    Try to wait for element at ${locator} with the total timeout of ${timeout}
-    wait until keyword succeeds    ${timeout}s    1s    element should be visible    ${locator}
+    wait until keyword succeeds    ${timeout}s    1s    SeleniumLibrary.element should be visible    ${locator}
 
 Wait for element not to appear on page
     [Arguments]    ${locator}    ${timeout}=30
     [Documentation]    Try to wait for element at ${locator} with the total timeout of ${timeout}
-    wait until keyword succeeds    ${timeout}s    1s    element should not be visible    ${locator}
+    wait until keyword succeeds    ${timeout}s    1s    SeleniumLibrary.element should not be visible    ${locator}
 
 Wait for text to appear on page
     [Arguments]    ${text}    ${timeout}=30
     [Documentation]    Try to wait for selected text to appear with the total timeout of ${timeout}
-    wait until page contains        ${text}    ${timeout}
+    SeleniumLibrary.wait until page contains        ${text}    ${timeout}
 
 Wait for text not to appear on page
     [Arguments]    ${text}    ${timeout}=30
     [Documentation]     Try to wait for selected text not to appear with the total timeout of ${timeout}
-    wait until page does not contain        ${text}    ${timeout}
+    SeleniumLibrary.wait until page does not contain        ${text}    ${timeout}
 
 Wait for location to apper on page
     [Arguments]    ${URL}    ${timeout}=30
@@ -258,7 +258,7 @@ Input text into textbox
     [Arguments]    ${textbox_loc}    ${text}
     [Documentation]    Input text then save the text to use later
     wait until keyword succeeds    10s    1s    Element Should Be Visible    ${textbox_loc}
-    input text    ${textbox_loc}    ${text}
+    SeleniumLibrary.input text    ${textbox_loc}    ${text}
     [Return]    ${text}
 
 Get all data of similar html elements
