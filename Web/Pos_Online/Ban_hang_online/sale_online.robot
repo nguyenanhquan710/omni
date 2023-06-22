@@ -8,20 +8,20 @@ Resource        ../../../Common/Lib/common_web_keywords.robot
     go to       ${url_sale_online}
     wait element and click                  ${button_dang_nhap_fb}
     wait element and input text             ${input_email_fb}       ${email}
-    input text                              ${input_password_fb}    ${pass}
-    click element                           ${button_login_fb}
+    SeleniumLibrary.input text              ${input_password_fb}    ${pass}
+    SeleniumLibrary.click element                           ${button_login_fb}
     run keyword and ignore error            wait element and click      ${button_close_popup_quangcao_fb}       10s
     run keyword and ignore error            wait element and click     ${button_tiep_tuc_duoi_tk_fb}
-    wait until element is visible           ${view_chatbox}
-    wait until element is not visible       ${icon_loading}         15s
+    SeleniumLibrary.wait until element is visible           ${view_chatbox}
+    SeleniumLibrary.wait until element is not visible       ${icon_loading}         15s
     run keyword and ignore error            wait element and click    ${button_close_popup_quangcao_fb}    20s
 
 Đăng nhập facebook
     [Arguments]    ${email}     ${pass}
     wait element and input text     ${input_email_fb}       ${email}
-    input text                      ${input_password_fb}    ${pass}
+    SeleniumLibrary.input text                      ${input_password_fb}    ${pass}
     wait element and click          ${button_login_fb}
-    wait until element is visible   ${button_tiep_tuc_dang_nhap}
+    SeleniumLibrary.wait until element is visible   ${button_tiep_tuc_dang_nhap}
     click element using js          ${button_tiep_tuc_dang_nhap}
 
 Thêm kết nối facebook
@@ -277,8 +277,8 @@ Click phát trực tiếp
     wait element and click      ${lable_phat_truc_tiep}
 
 Bỏ qua guideline "Đã Hiểu"
-    ${check}    run keyword and return status    wait until element is visible    ${button_guideline}
-    run keyword if      ${check}     click element     ${button_guideline}
+    ${check}    run keyword and return status    seleniumlibrary.wait until element is visible    ${button_guideline}
+    run keyword if      ${check}     seleniumlibrary.click element     ${button_guideline}
 
 Click kết nối sự kiện đã lên lịch đầu tiên
     wait element and click      ${lable_event_dau_tien}

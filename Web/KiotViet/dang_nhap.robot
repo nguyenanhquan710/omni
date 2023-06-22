@@ -24,7 +24,7 @@ Nhập 'Mật khẩu'
     Nhập 'Mật khẩu'         ${password}
     Đăng nhập quản lý
     Wait until page finish loading
-    wait until element is visible    ${label_tong_quan}        30s
+    SeleniumLibrary.wait until element is visible    ${label_tong_quan}        30s
     Wait until page finish loading
 #    Tắt quảng cáo
 
