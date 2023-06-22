@@ -16,4 +16,4 @@ ${pass_fb}          kiotonline@987654321
 *** Test Cases ***
 Check thông tin hàng hóa hiển thị trong đơn khi thay đổi giá bảng giá thiết lập
     [Tags]    KOL-21287     system      livestream
-    
+
