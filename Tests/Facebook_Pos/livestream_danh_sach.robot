@@ -1,11 +1,7 @@
 *** Settings ***
 Resource           ../../Resources/Environment_Data/Env_Product/${env}.robot
 Resource           ../../Web/KiotViet/dang_nhap.robot
-Resource           ../../Web/Pos_Online/Ban_hang_online/ban_hang_online.robot
-Resource           ../../Web/Pos_Online/Ban_hang_online/chua_xu_ly.robot
 Resource           ../../Web/Pos_Online/Ban_hang_online/sale_online.robot
-Resource           ../../Api/api_shopee.robot
-Resource           ../../Api/Pos_Online/api_facebook_pos.robot
 Resource           ../../Api/Facebook/livestream.robot
 Resource           ../../Api/Pos_Online/api_facebook_pos.robot
 Resource           livestream_kw.robot
@@ -121,7 +117,6 @@ ${button_tao_su_kien}                   //span[text()='Tạo sự kiện']
 ${title_tao_su_kien_phat_truc_tiep}     //div[text()='Tạo sự kiện phát trực tiếp']
 ${livestream_ads_image}                 //div[@class='livestream-ads-image']
 ${tooltiptext_tao_su_kien}              //div[text()='Chuẩn bị kịch bản phát trực tiếp để liên kết với bài livestream trên Facebook']
-${button_da_hieu}                       //a[text()='Đã hiểu']
 ${button_tiep_theo}                     //a[text()='Tiếp theo']
 ${button_da_hieu}                       //a[text()='Đã hiểu']
 ${toggle_tu_dong_in_binh_luan_active}   //div[text()='Tự động in bình luận']/following-sibling::span[@class='toggle-new active']
